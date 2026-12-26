@@ -152,7 +152,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
       refine (productThin_iff (hQP.trans h1.symm)).mp ?_
       rw [h1, h1M, hQl]
       exact h
-    · obtain ⟨c, hc, hcl, hcc⟩ := (good_of_isCopy hCH hL hβ (hcopy hβ h)).2 K hK
+    · obtain ⟨c, hc, hcl, hcc⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
       refine b3_prod_hasCCC_of_sigmaCentred Q _ (isSigmaCentredIn_of_colours (M := M.carrier) Q
         (hQP ▸ hW) hc (hQP ▸ hcl.func) fun n _ A hA hAn ↦ ?_) (lift_hasCCC_of_prod hccc hP hK)
       rw [hQP] at hA ⊢
@@ -160,9 +160,9 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
       exact hcc {ξ | ξ ∈ A} ((mem_finSubsetsIn_iff hW).mp hA).2 n hAn
   · rcases hB β hβ with h | h
     · exact .inr (hnice hβ h K hK)
-    · obtain ⟨c, hc, hcl, -⟩ := (good_of_isCopy hCH hL hβ (hcopy hβ h)).2 K hK
+    · obtain ⟨c, hc, hcl, -⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
       exact .inl ⟨c, hc, hcl⟩
-  · refine not_meagreUniformity_and_not_meagreCovering hCH hJ hJi hL (fun γ hγ ↦ ?_) hG
+  · refine not_meagreUniformity_and_not_meagreCovering hJ hJi hL (fun γ hγ ↦ ?_) hG
     obtain ⟨α, hα, hγα, h⟩ := hlate γ hγ
     exact ⟨α, hα, hγα, hcopy hα h⟩
 

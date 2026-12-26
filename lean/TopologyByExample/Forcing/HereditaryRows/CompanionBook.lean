@@ -187,7 +187,7 @@ theorem preorder (h : Companion N I L R S) : (∀ ξ ∈ aleph1In N, ZFSet.pair 
       fun _ h1 _ h2 _ h3 ↦ h.trans h1 h2 h3⟩
 
 /-- Antichains are countable. -/
-theorem countable_antichain (h : Companion N I L R S) (hCH : CHIn N) (hL : L ∈ N)
+theorem countable_antichain (h : Companion N I L R S) (hL : L ∈ N)
     {A : ZFSet.{u}} (hA : A ∈ N) (hAW : A ⊆ aleph1In N)
     (hanti : ∀ ξ ∈ A, ∀ η ∈ A, ξ ≠ η →
       ¬∃ ρ ∈ aleph1In N, ZFSet.pair ρ ξ ∈ R ∧ ZFSet.pair ρ η ∈ R) : IsCountableIn N A := by
@@ -200,7 +200,7 @@ theorem countable_antichain (h : Companion N I L R S) (hCH : CHIn N) (hL : L ∈
       with h | h | h
     exacts [ZFSet.mem_insert_of_mem _ h, h ▸ ZFSet.mem_insert _ _, (hb ξ hξ h).elim]
   · exact hc.countable_antichain h.2 he hA hAW hanti
-  · obtain ⟨c, hcN, h1, h2, h3⟩ := hc.exists_clustered hCH hL aleph1In_mem he
+  · obtain ⟨c, hcN, h1, h2, h3⟩ := hc.exists_clustered hL aleph1In_mem he
     refine ⟨_, restrict_mem hcN hA, ⟨fun z hz ↦ ?_, fun ξ hξ ↦ ?_⟩, fun ξ hξ η hη n hn h4 h5 ↦ ?_⟩
     · obtain ⟨hz, ξ, hξ, n, rfl⟩ := mem_restrict.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hξ, (ZFSet.pair_mem_prod.mp (h1.func.1 hz)).2⟩
@@ -214,7 +214,7 @@ theorem countable_antichain (h : Companion N I L R S) (hCH : CHIn N) (hL : L ∈
 
 /-- The relation used by the iteration keeps catching families of subsets of `I`, or settles the
 relations with values in `I`. -/
-theorem keepsCatching_or_settles (h : Companion N I L R S) (hCH : CHIn N) (hL : L ∈ N) (hR : R ∈ N)
+theorem keepsCatching_or_settles (h : Companion N I L R S) (hL : L ∈ N) (hR : R ∈ N)
     (hRs : R ⊆ ZFSet.prod (aleph1In N) (aleph1In N)) (hI : I ∈ N) (hIc : IsCountableIn N I) :
     (∀ r ∈ N, ∀ E, (∀ e ∈ E, e ⊆ I) → Spined N (aleph1In N) I r E →
       Catches (aleph1In N) r E N → KeepsCatching N (aleph1In N) R r E) ∨
@@ -223,7 +223,7 @@ theorem keepsCatching_or_settles (h : Companion N I L R S) (hCH : CHIn N) (hL : 
   rcases h with ⟨h, rfl⟩ | ⟨h, e, he, hc⟩ | ⟨-, e, he, hc⟩
   · exact .inr h.2
   · exact .inl fun r hr E hE hs h' ↦ hc.keepsCatching h.2 hR he hI hIc hE hr hs h'
-  · obtain ⟨c, hcN, h1, -⟩ := hc.exists_clustered hCH hL aleph1In_mem he
+  · obtain ⟨c, hcN, h1, -⟩ := hc.exists_clustered hL aleph1In_mem he
     refine .inl fun r hr E _ hs h' ↦ h1.keepsCatching hr hR hcN hrefl (fun ξ η ζ h2 h3 ↦ ?_) hs h'
     obtain ⟨hξ, hη⟩ := ZFSet.pair_mem_prod.mp (hRs h2)
     exact htr ξ hξ η hη ζ (ZFSet.pair_mem_prod.mp (hRs h3)).2 h2 h3
@@ -286,8 +286,8 @@ theorem exists_companion_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) {I L : ZFSe
 variable {B : Book M} {I L F α : ZFSet.{u}} {hα : α ∈ aleph2In M.carrier}
 
 /-- The relations used by the iteration are ccc preorders. -/
-theorem UsesCompanion.good (h : B.UsesCompanion I L F hα) (hCH : CHIn M.carrier)
-    (hL : L ∈ M.carrier) : B.Good α := by
+theorem UsesCompanion.good (h : B.UsesCompanion I L F hα) (hL : L ∈ M.carrier) :
+    B.Good α := by
   have hF := name_mem (B := B) hα
   have hpre : FSIsPreorder M.carrier α (fsIterLe M.carrier B.f α) (apply B.f α) := by
     refine (fsIter_isPreorder_iff M B.mem B.func (B.index_lt hα) hF).mpr fun K hK ↦ ?_
@@ -299,13 +299,13 @@ theorem UsesCompanion.good (h : B.UsesCompanion I L F hα) (hCH : CHIn M.carrier
   refine ⟨hpre, (fsIter_isCCC_iff M B.mem B.func (B.index_lt hα) hF hpre
     (fsIter_hasCCC M B.mem B.func α (B.index_lt hα))).mpr fun K hK A hA hanti ↦ ?_⟩
   have ha := B.aleph1_stage (B.index_lt hα) hK
-  refine (h K hK).countable_antichain (B.chIn_stage hCH hα hK)
+  refine (h K hK).countable_antichain
     (subset_genericExtension _ hK.one_mem hL) hA (ha.symm ▸ hanti.1) fun p hp q hq hpq ⟨r, hr, h⟩ ↦
       hanti.2 p hp q hq hpq ⟨r, by rw [ha] at hr; exact hr, h.1, h.2⟩
 
 /-- All stages of the iteration keep catching families of subsets of `I`, or add no subset of
 `I`. -/
-theorem kept_of_companions (hCH : CHIn M.carrier) (hL : L ∈ M.carrier) (hI : I ∈ M.carrier)
+theorem kept_of_companions (hL : L ∈ M.carrier) (hI : I ∈ M.carrier)
     (hIc : IsCountableIn M.carrier I)
     (h : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∃ F ∈ fsNicePreorders M.carrier,
       B.UsesCompanion I L F hα) : B.Kept I := by
@@ -313,7 +313,7 @@ theorem kept_of_companions (hCH : CHIn M.carrier) (hL : L ∈ M.carrier) (hI : I
   obtain ⟨F, -, h⟩ := h β hβ
   have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have ha := B.aleph1_stage (B.index_lt hβ) hK
-  have := (h K hK).keepsCatching_or_settles (B.chIn_stage hCH hβ hK) (hs hL)
+  have := (h K hK).keepsCatching_or_settles (hs hL)
     (fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hs (name_mem (B := B) hβ)
       (genericSet_mem_genericExtension _ hK.toIsFilter)) (fun z hz ↦
         ha.symm ▸ (ZFSet.mem_sep.mp (show z ∈ fsEvalRel _ _ _ from hz)).1) (hs hI)

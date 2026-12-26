@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.IndependentSplitting.Uniform
 public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
-import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
@@ -23,8 +23,9 @@ only finitely many terms in each narrow set of the ground model.
 
 Conditions with the same sequence are compatible, so the forcing is ccc. A sequence of conditions
 `(s, Yₙ)` where all `Yₙ` have width `k` has a cluster point `(s, Y)`, where `Y` is the limit of the
-sets `Yₙ` along an ultrafilter. Under the continuum hypothesis the conditions can be coded by
-countable ordinals. The property of being a coded copy of this order is first-order.
+sets `Yₙ` along an ultrafilter. The conditions can be coded by the elements of each infinite set of
+size at least the continuum, and so by countable ordinals under the continuum hypothesis. The
+property of being a coded copy of this order is first-order.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -36,7 +37,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Narrow
 
-open TransitiveModel Hechler CanjarIteration
+open TransitiveModel Hechler CanjarIteration IndependentSplitting
 
 /-- The set `Y` is a narrow subset of `W`. Bounds for the levels are given by elements of `Q`. -/
 @[expose] def IsNarrow (W Q L Y : ZFSet.{u}) : Prop :=
@@ -55,6 +56,20 @@ structure IsCopy (N : Set ZFSet.{u}) (W Q L R O e : ZFSet.{u}) : Prop where
   le_iff : ∀ ξ ∈ O, ∀ η ∈ O, ∀ s ∈ Q, ∀ t ∈ Q, ∀ Y ∈ N, ∀ Z ∈ N, IsNarrow W Q L Y →
     IsNarrow W Q L Z → ZFSet.pair ξ (ZFSet.pair s Y) ∈ e → ZFSet.pair η (ZFSet.pair t Z) ∈ e →
       (ZFSet.pair ξ η ∈ R ↔ NLe W s Y t Z)
+
+/-- The nonprincipal ultrafilters of a model in the form used for limits of narrow sets. -/
+theorem _root_.TopologyByExample.IndependentSplitting.IsUltrafilterIn.isUltra
+    {N : Set ZFSet.{u}} [TransitiveModel N] {U : ZFSet.{u}} (h : IsUltrafilterIn N U)
+    (hs : U ⊆ powersetIn N ZFSet.omega) : Narrow.IsUltra N U where
+  top := (h.ultra _ omega_mem subset_rfl).resolve_right fun h' ↦ by
+    obtain ⟨m, -, -, hm⟩ := h.often _ h' ∅ ZFSet.omega_zero
+    exact (ZFSet.mem_sdiff.mp hm).2 (ZFSet.mem_sdiff.mp hm).1
+  sub := hs
+  unbounded := h.often
+  inter := h.inter
+  ultra A hA := by
+    obtain ⟨h1, h2⟩ := (mem_powersetIn omega_mem).mp hA
+    exact h.ultra A h1 h2
 
 /-- The property handed to the bookkeeping theorem. -/
 private def Property (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
@@ -129,12 +144,30 @@ theorem isNarrow_empty : IsNarrow ZFSet.omega FS L (∅ : ZFSet.{u}) :=
   ⟨ZFSet.empty_subset _, ∅, ZFSet.omega_zero, fun _ _ ↦ ⟨∅, empty_mem_finSeqs_omega,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩⟩
 
-/-- Under the continuum hypothesis the forcing has a copy on `ω₁`. -/
-theorem exists_isCopy (hCH : CHIn N) (hL : L ∈ N) :
-    ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧
-      ∃ e ∈ N, IsCopy N ZFSet.omega FS L R (aleph1In N) e := by
+/-- Every transitive model contains a nonprincipal ultrafilter. -/
+private theorem exists_isUltra : ∃ U ∈ N, IsUltra N U := by
+  obtain ⟨U, h⟩ := exists_isUltrafilterIn (N := N)
+  have hP := powersetIn_mem (omega_mem (M := N))
+  have hm {A : ZFSet.{u}} : A ∈ ZFSet.sep (· ∈ U) (powersetIn N ZFSet.omega) ↔
+      A ∈ powersetIn N ZFSet.omega ∧ A ∈ U := ZFSet.mem_sep
+  have hV := sep_mem_of_definable (DefinablePred.mem_const h.mem 0) hP
+  refine ⟨_, hV, IsUltrafilterIn.isUltra ⟨hV, fun A hA ↦ h.often A (hm.mp hA).2, fun A hA B hB ↦ ?_,
+    fun A hA B hB hBs hAB ↦ hm.mpr ⟨(mem_powersetIn omega_mem).mpr ⟨hB, hBs⟩,
+      h.upward A (hm.mp hA).2 B hB hBs hAB⟩, fun A hA hAs ↦ ?_⟩ ZFSet.sep_subset⟩
+  · obtain ⟨h1, h2⟩ := (mem_powersetIn omega_mem).mp (hm.mp hA).1
+    exact hm.mpr ⟨(mem_powersetIn omega_mem).mpr ⟨inter_mem h1 (trans hP (hm.mp hB).1),
+      fun _ h ↦ h2 (ZFSet.mem_inter.mp h).1⟩, h.inter A (hm.mp hA).2 B (hm.mp hB).2⟩
+  · refine (h.ultra A hA hAs).imp (fun h ↦ hm.mpr ⟨(mem_powersetIn omega_mem).mpr ⟨hA, hAs⟩, h⟩)
+      fun h ↦ hm.mpr ⟨(mem_powersetIn omega_mem).mpr ⟨sdiff_mem omega_mem hA, fun _ h ↦
+        (ZFSet.mem_sdiff.mp h).1⟩, h⟩
+
+/-- The forcing has a copy on every infinite set `O` of size at least the continuum with `O × O` of
+the size of `O`. -/
+theorem exists_isCopy_of_power {O : ZFSet.{u}} (h1 : O ∈ N) (hωO : ZFSet.omega ⊆ O)
+    (hOO : HasInjectionIn N (ZFSet.prod O O) O)
+    (hCH : HasInjectionIn N (powersetIn N ZFSet.omega) O) (hL : L ∈ N) :
+    ∃ R ∈ N, R ⊆ ZFSet.prod O O ∧ ∃ e ∈ N, IsCopy N ZFSet.omega FS L R O e := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have h1 : aleph1In N ∈ N := aleph1In_mem
   have hFS : FS.{u} ∈ N := FS_mem
   let F := ZFSet.sep (fun Y ↦ IsNarrow ZFSet.omega FS L Y) (powersetIn N ZFSet.omega)
   have hFM : F ∈ N := by
@@ -144,23 +177,23 @@ theorem exists_isCopy (hCH : CHIn N) (hL : L ∈ N) :
   have hF {Y : ZFSet.{u}} : Y ∈ F ↔ Y ∈ N ∧ IsNarrow ZFSet.omega FS L Y :=
     ZFSet.mem_sep.trans ⟨fun h ↦ ⟨((mem_powersetIn hW).mp h.1).1, h.2⟩, fun h ↦
       ⟨(mem_powersetIn hW).mpr ⟨h.1, h.2.1⟩, h.2⟩⟩
-  have hFi : HasInjectionIn N F (aleph1In N) := hasInjectionIn_trans hFM (powersetIn_mem hW) h1
+  have hFi : HasInjectionIn N F O := hasInjectionIn_trans hFM (powersetIn_mem hW) h1
     (hasInjectionIn_of_subset hFM ZFSet.sep_subset) hCH
   let S := ZFSet.prod FS.{u} F
   have hS : S ∈ N := prod_mem hFS hFM
   have hz0 : ZFSet.pair ∅ ∅ ∈ S := ZFSet.pair_mem_prod.mpr
     ⟨empty_mem_finSeqs_omega, hF.mpr ⟨empty_mem N, isNarrow_empty⟩⟩
-  have hSi : HasInjectionIn N S (aleph1In N) :=
+  have hSi : HasInjectionIn N S O :=
     hasInjectionIn_trans hS (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hFS hFM h1 h1
       (hasInjectionIn_trans hFS hW h1 isCountableIn_finSeqs_omega
-        (hasInjectionIn_of_subset hW omega_subset_aleph1In)) hFi)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
-  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed h1 hS (omega_subset_aleph1In ZFSet.omega_zero)
+        (hasInjectionIn_of_subset hW hωO)) hFi)
+      hOO
+  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed h1 hS (hωO ZFSet.omega_zero)
     hz0 (hasSurjectionIn_of_hasInjectionIn hS h1 hz0 hSi)
-  let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph1In N, ∃ η ∈ aleph1In N, p = ZFSet.pair ξ η ∧
+  let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ O, ∃ η ∈ O, p = ZFSet.pair ξ η ∧
     ∃ s ∈ FS.{u}, ∃ t ∈ FS.{u}, ∃ Y ∈ F, ∃ Z ∈ F, ZFSet.pair ξ (ZFSet.pair s Y) ∈ e ∧
       ZFSet.pair η (ZFSet.pair t Z) ∈ e ∧ NLe ZFSet.omega s Y t Z)
-        (ZFSet.prod (aleph1In N) (aleph1In N))
+        (ZFSet.prod O O)
   have hR : R ∈ N := by
     refine sep_mem' (prod_mem h1 h1) ?_
     unfold NLe
@@ -183,6 +216,13 @@ theorem exists_isCopy (hCH : CHIn N) (hL : L ∈ N) :
       exact hle
     · exact fun hle ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hη⟩, ξ, hξ, η, hη, rfl,
         s, hs, t, ht, Y, hF.mpr ⟨hY, hY'⟩, Z, hF.mpr ⟨hZ, hZ'⟩, h, h', hle⟩
+
+/-- Under the continuum hypothesis the forcing has a copy on `ω₁`. -/
+theorem exists_isCopy (hCH : CHIn N) (hL : L ∈ N) :
+    ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧
+      ∃ e ∈ N, IsCopy N ZFSet.omega FS L R (aleph1In N) e :=
+  exists_isCopy_of_power aleph1In_mem omega_subset_aleph1In
+    (hasInjectionIn_card_prod_self aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) hCH hL
 
 namespace IsCopy
 
@@ -250,7 +290,7 @@ private def Col (N : Set ZFSet.{u}) (L e J ξ n : ZFSet.{u}) : Prop :=
 
 /-- There is a clustered colouring such that finitely many elements of one colour have a common
 lower bound. -/
-theorem exists_clustered (hCH : CHIn N) (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
+theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
     ∃ c ∈ N, Clustered N O R c ∧ (∀ ξ ∈ O, ∀ η ∈ O, ∀ n, ZFSet.pair ξ n ∈ c → ZFSet.pair η n ∈ c →
       ∃ ρ ∈ O, ZFSet.pair ρ ξ ∈ R ∧ ZFSet.pair ρ η ∈ R) ∧
       ∀ A : Set ZFSet.{u}, A.Finite → ∀ n, (∀ ξ ∈ A, ZFSet.pair ξ n ∈ c) →
@@ -336,8 +376,8 @@ theorem exists_clustered (hCH : CHIn N) (hL : L ∈ N) (hO : O ∈ N) (he : e �
     rintro ⟨-, -, x, hx, hjx, Z, hZ, hZω, hZk, h2, hi⟩
     rw [← apply_eq_of_mem (isFunction_of_isFunc hzf) hjx] at h2
     rwa [(h.unique (hzY j hj).1 hs hs hY hZ ⟨hYω, k, hk, hYk⟩ ⟨hZω, k, hk, hZk⟩ h1 h2).2]
-  obtain ⟨U, hU, hU1, hU2, hU3, hU4, hU5⟩ := b3_exists_nonprincipal_ultrafilter_of_ch hCH
-  have hu : IsUltra N U := ⟨hU2, hU1, hU3, hU4, hU5⟩
+  obtain ⟨U, hU, hu⟩ := exists_isUltra (N := N)
+  have hU1 := hu.sub
   have hhits (i : ZFSet.{u}) (hi : i ∈ N) : hits T i ∈ powersetIn N ZFSet.omega :=
     (mem_powersetIn hW).mpr ⟨sep_mem' hW (by definable_terms), ZFSet.sep_subset⟩
   have hlim : lim U T ∈ N := by

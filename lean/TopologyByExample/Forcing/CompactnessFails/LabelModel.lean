@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.CompactnessFails.WideLabels
 import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 import TopologyByExample.Forcing.CompactnessFails.LabelReals
-import TopologyByExample.Forcing.CompactnessFails.NarrowCopy
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Forcing.LongMixedTower.WideStages
 import TopologyByExample.Forcing.CompactnessFails.WideRuns
@@ -61,7 +60,7 @@ theorem isTempered (h : IsLabelled hb hbf raw t d L) (hdW : d.W = aleph1In M.car
       (genericSet_mem_genericExtension _ hK.toIsFilter)
   rcases (h β hβ).2 K hK with ⟨hA, hR⟩ | ⟨-, e, he, hc⟩
   swap
-  · obtain ⟨c, hcN, hc, -⟩ := hc.exists_clustered_of_mem (hsub hL) (hsub I.W_mem) he
+  · obtain ⟨c, hcN, hc, -⟩ := hc.exists_clustered (hsub hL) (hsub I.W_mem) he
     exact .inl ⟨c, hcN, hc⟩
   generalize I.eval (apply raw β) (genericSet (I.before hb hbf hβ) K) = S at hS hA hR
   have hm {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) (hη : η ∈ aleph1In M.carrier) :

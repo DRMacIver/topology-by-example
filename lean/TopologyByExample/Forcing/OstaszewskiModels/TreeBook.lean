@@ -323,7 +323,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
         hc.tame hCHK hS hT (hMK hEM) hE (hMK hΦM) hΦ he P hP hR⟩
     · refine ⟨fun ξ hξ ↦ hc.refl hξ, fun ξ hξ ↦ hc.le_zero h0 hξ,
         fun ξ hξ η hη ζ hζ ↦ hc.trans hξ hη hζ, fun P hP hR ↦ ?_⟩
-      obtain ⟨c, hcN, h₁, h₂, -⟩ := hc.exists_clustered hCHK (hMK hL) (hMK hW) he
+      obtain ⟨c, hcN, h₁, h₂, -⟩ := hc.exists_clustered (hMK hL) (hMK hW) he
       have hccc : HasCCC (M.extend _ hK).carrier P :=
         hasCCC_of_colouring hcN (hP.symm ▸ h₁.func) (by rw [hP, hR]; exact h₂)
       rw [← h1] at h₁ hΦ hP ⊢
@@ -359,7 +359,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     obtain ⟨x, hx, hγx⟩ := hXu γ hγ
     exact ZFSet.mem_asymm hγx (hXγ hx)
   · obtain ⟨F, hF, hFp⟩ := exists_prod_name M
-    refine not_meagreUniformity_and_not_meagreCovering hCH hJ hJi hL (fun γ hγ ↦ ?_) hG
+    refine not_meagreUniformity_and_not_meagreCovering hJ hJi hL (fun γ hγ ↦ ?_) hG
     obtain ⟨α, hα, hγα, h⟩ := hlate F hF γ hγ
     refine ⟨α, hα, hγα, fun K hK ↦ ?_⟩
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem

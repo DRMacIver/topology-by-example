@@ -16,7 +16,6 @@ import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.CompactnessFails.NarrowCopy
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.IndependentSplitting.StageFormula
@@ -225,7 +224,7 @@ private theorem linked_or_centred {M : Set ZFSet.{u}} [TransitiveModel M]
     rw [hW] at h2 h3
     exact .inr (isSigmaCentredIn_pad hoM (omega_subset_aleph1In ZFSet.omega_zero) hoO aleph1In_mem
       hOM hQP (hQl.trans hR) hc h3 h2)
-  · obtain ⟨c, hcN, h1, -, h3⟩ := hc.exists_clustered_of_mem hL (hQP ▸ Q.P_mem) he
+  · obtain ⟨c, hcN, h1, -, h3⟩ := hc.exists_clustered hL (hQP ▸ Q.P_mem) he
     subst hQP hQl
     exact .inr (isSigmaCentredIn_of_colours (M := M) Q hOM hcN h1.func fun n _ A hA hAn ↦
       h3 {ξ | ξ ∈ A} ((mem_finSubsetsIn_iff hOM).mp hA).2 n hAn)
