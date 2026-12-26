@@ -69798,7 +69798,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.5.1 (o-tightness), Sec. 5.5, p. 328",
       "axioms_or_forcing_note": "ZFC (true when H is feathered or pseudocompact by Theorem 5.5.9 and Corollary 5.5.10).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Answered negatively in ZFC.",
       "rank": 2352,
       "id": "TBE-OP-2352"
     },
@@ -82191,7 +82191,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.5.2, Sec. 5.5, p. 328",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Answered negatively in ZFC.",
       "rank": 2791,
       "id": "TBE-OP-2791"
     },
@@ -114085,7 +114085,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.9, Open Problem 6.9.3 (first part), p. 395",
       "axioms_or_forcing_note": "ZFC (holds for topological groups by Corollary 6.9.10).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Answered positively in ZFC.",
       "rank": 3928,
       "id": "TBE-OP-3934"
     },
