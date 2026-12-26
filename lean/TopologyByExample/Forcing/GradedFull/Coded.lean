@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.SmallCode
 public import TopologyByExample.Forcing.GradedFull.SmallMaster
+public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
@@ -304,10 +305,10 @@ theorem map_nodes (H : IsoPair V θ K₁ K₂ h) (hP : codeConds V ∈ K₁)
 /-! ### Genericity -/
 
 /-- **Total properness together with the isomorphism condition**, for codes. -/
-theorem exists_coded_master (H : IsoPair V θ K₁ K₂ h) (hP : codeConds V ∈ K₁)
-    (hh : apply h (codeConds V) = codeConds V) (hE : E ∈ codeConds V) (hEK : E ∈ K₁) :
-    ∃ q, (codedPoset V).Le q E ∧ ∀ D ∈ K₁, D ⊆ codeConds V → (codedPoset V).IsDense D →
-      ∃ p ∈ D, p ∈ K₁ ∧ (codedPoset V).Le q p ∧ (codedPoset V).Le q (apply h p) := by
+theorem hasPairedMasters_codedPoset : HasPairedMasters V (codedPoset V) := by
+  intro θ K₁ K₂ h H hP hh _ _ E hE hEK
+  change codeConds V ∈ K₁ at hP
+  change apply h (codeConds V) = codeConds V at hh
   obtain ⟨-, -, x, hx, hEx⟩ := mem_codeConds.mp hE
   obtain ⟨hxK, -, -⟩ := map_codes H hP hh hE hEK hEx
   obtain ⟨r, h0, hr, hD, q, hq⟩ := exists_master H (nodes_mem_model H.model₁ hP)
@@ -327,25 +328,10 @@ theorem exists_coded_master (H : IsoPair V θ K₁ K₂ h) (hP : codeConds V ∈
     (coded_le_iff hq'm hp' hq' hpr').mpr (hq n).2⟩
 
 /-- **The poset of codes satisfies the isomorphism condition.** -/
-theorem isPicIn_codedPoset : IsPicIn V (codedPoset V) := by
-  intro θ K₁ K₂ h H _ hP hL hhP hhL p hp hpK
-  obtain ⟨q, hqp, hq⟩ := exists_coded_master H hP hhP hp hpK
-  let F : Set ZFSet.{u} :=
-    {p | (codedPoset V).Le q p ∧ (codedPoset V).Le q (apply h p)}
-  have hF (D) (hDK : D ∈ K₁) (hs : D ⊆ (codedPoset V).P) (hd : (codedPoset V).IsDense D) :
-      ∃ p ∈ F, p ∈ D ∧ p ∈ K₁ := by
-    obtain ⟨p, hpD, hpK, h⟩ := hq D hDK hs hd
-    exact ⟨p, h, hpD, hpK⟩
-  exact ⟨q, hqp, generic_of_filter hqp.mem_left hF fun _ h ↦ h.1,
-    moves_of_filter H hP hL hhL hF (fun _ h ↦ h.1) fun _ h ↦ h.2⟩
+theorem isPicIn_codedPoset : IsPicIn V (codedPoset V) := hasPairedMasters_codedPoset.isPicIn
 
 /-- **The poset of codes is totally proper.** -/
-theorem totallyProper_codedPoset : TotallyProper V (codedPoset V) := by
-  intro θ hθ hr h1 _ N hN hP _ T hT hTN
-  obtain ⟨i, I, hI⟩ := IsoPair.refl hθ hr h1 hN
-  obtain ⟨q, hqp, hq⟩ := exists_coded_master I hP (hI _ hP) hT hTN
-  refine ⟨q, hqp, fun D hDN hs hd ↦ ?_⟩
-  obtain ⟨p, hpD, hpN, hqp, -⟩ := hq D hDN hs hd
-  exact ⟨p, hpD, hpN, hqp⟩
+theorem totallyProper_codedPoset : TotallyProper V (codedPoset V) :=
+  hasPairedMasters_codedPoset.totallyProper
 
 end TopologyByExample.Forcing.PartitionForcing.SmallTrees

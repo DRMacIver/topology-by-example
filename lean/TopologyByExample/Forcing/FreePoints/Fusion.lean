@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
+public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.FreePoints.Proper
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -191,11 +191,11 @@ private theorem definable_restr (hX : X ∈ V) (ha' : a' ∈ V) : Definable2 V
 
 /-- **Total properness together with the isomorphism condition.** Below each condition `p` of `K₁`
 there is a condition which is below a member of each dense set of `K₁` and below its image. -/
-theorem exists_master (H : IsoPair V θ K₁ K₂ h) (hP : conds V X τ φ J ∈ K₁)
-    (hh : apply h (conds V X τ φ J) = conds V X τ φ J) (hL : S.poset.le ∈ K₁)
-    (hhL : apply h S.poset.le = S.poset.le) (hp : p ∈ conds V X τ φ J) (hpK : p ∈ K₁) :
-    ∃ q, S.poset.Le q p ∧ ∀ D ∈ K₁, D ⊆ conds V X τ φ J → S.poset.IsDense D →
-      ∃ r ∈ D, r ∈ K₁ ∧ S.poset.Le q r ∧ S.poset.Le q (apply h r) := by
+theorem hasPairedMasters : HasPairedMasters V S.poset := by
+  intro θ K₁ K₂ h H hP hh hL hhL p hp hpK
+  change conds V X τ φ J ∈ K₁ at hP
+  change apply h (conds V X τ φ J) = conds V X τ φ J at hh
+  change p ∈ conds V X τ φ J at hp
   obtain ⟨y₁, y₂, F⟩ := S.exists_frame H hP hh hL hhL hp hpK
   have S₀ := S.fams
   have hK := H.model₁
@@ -380,25 +380,12 @@ theorem exists_master (H : IsoPair V θ K₁ K₂ h) (hP : conds V X τ φ J ∈
     (F.map_cond r hrc hrK).1, (hqP (n + 1)).2.trans (F.map_le r hrc hrK _ (hPc _) (hPK _) hle')⟩⟩
 
 /-- **The poset is totally proper.** -/
-theorem totallyProper : RowHitting.TotallyProper V S.poset := by
-  intro θ hθ hr hl _ N hN hP hL p hp hpN
-  obtain ⟨i, I, hI⟩ := IsoPair.refl hθ hr hl hN
-  obtain ⟨q, hq, h⟩ := S.exists_master I hP (hI _ hP) hL (hI _ hL) hp hpN
-  exact ⟨q, hq, fun D hD hDs hd ↦
-    let ⟨r, h1, h2, h3, _⟩ := h D hD hDs hd
-    ⟨r, h1, h2, h3⟩⟩
+theorem totallyProper : RowHitting.TotallyProper V S.poset :=
+  S.hasPairedMasters.totallyProper
 
 /-- **The poset satisfies the isomorphism condition.** -/
-theorem isPicIn : IsPicIn V S.poset := by
-  intro θ K₁ K₂ h H _ hP hL hhP hhL p hp hpK
-  obtain ⟨q, hq, hD⟩ := S.exists_master H hP hhP hL hhL hp hpK
-  let F : Set ZFSet.{u} := {r | S.poset.Le q r ∧ S.poset.Le q (apply h r)}
-  have hF (D) (hDK : D ∈ K₁) (hs : D ⊆ S.poset.P) (hd : S.poset.IsDense D) :
-      ∃ p ∈ F, p ∈ D ∧ p ∈ K₁ :=
-    let ⟨r, h1, h2, h3, h4⟩ := hD D hDK hs hd
-    ⟨r, ⟨h3, h4⟩, h1, h2⟩
-  exact ⟨q, hq, generic_of_filter hq.mem_left hF fun _ h ↦ h.1,
-    moves_of_filter H hP hL hhL hF (fun _ h ↦ h.1) fun _ h ↦ h.2⟩
+theorem isPicIn : IsPicIn V S.poset :=
+  S.hasPairedMasters.isPicIn
 
 end Setting
 

@@ -30,15 +30,6 @@ namespace TopologyByExample.Forcing.RandomTrees
 
 open TransitiveModel PPointLimit TreePoset RowHitting
 
-/-- The poset is totally proper. -/
-theorem totallyProper_idealPoset {V : Set ZFSet.{u}} [TransitiveModel V] :
-    TotallyProper V (idealPoset V) := by
-  intro θ hθ hr h1 _ N hN hP _ T hT hTN
-  obtain ⟨r, h0, hrN, hD, q, hq⟩ := exists_ideal_total_master ⟨hθ, hr, h1, hN⟩ hP hT hTN
-  refine ⟨q, h0 ▸ hq 0, fun D hDN hs hd ↦ ?_⟩
-  obtain ⟨n, hn⟩ := hD D hDN hs hd
-  exact ⟨r n, hn, (hrN n).1, hq n⟩
-
 variable (M : CTM.{u}) {G : Set ZFSet.{u}} (hG : IsGeneric (idealPoset M.carrier) G)
 
 include hG

@@ -2762,6 +2762,7 @@ public import TopologyByExample.Forcing.ProperIteration.Frame
 public import TopologyByExample.Forcing.ProperIteration.Iterands
 public import TopologyByExample.Forcing.ProperIteration.Lift
 public import TopologyByExample.Forcing.ProperIteration.Master
+public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.ProperIteration.Names
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.ProperIteration.Souslin
