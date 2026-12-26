@@ -123,6 +123,20 @@ theorem testFilter (h : Chain S B P C Y) (hP : Positive S B P Y) (hd : Deciding 
     obtain ⟨l, -, hl⟩ := hP.witness (h.positive hP (mem_selections.mp hA).2.2)
     exact ⟨l, hl⟩
 
+/-- Every deciding chain generates a guide respecting all its requests. -/
+theorem toTestGuide (F : Frame V S X B) (hs : Stored V S B) (hP : Positive S B P Y)
+    (hc : C ∈ V) (h : Chain S B P C Y) (hd : Deciding F C Y)
+    (hi : ∀ u ∈ S, Along S C (Γ u) Y) : TestGuide V S B Y P Γ (selections S B C Y) := by
+  have hS := hs.domain
+  have hY := trans hs.tests hP.letters
+  have he {R} := h.large_selections (R := R) F.alg hP.letters
+  refine ⟨h.testFilter hP hd, ?_, ?_, fun _ ha ↦
+    h.positive hP (mem_selections.mp ha).2.2, fun u hu ↦ he.mpr (hi u hu)⟩
+  · exact sep_mem_of_definable (by unfold Along Requires row; zfdef) hs.tests
+  intro E hE
+  refine Read.of_iff F.alg.toDomain (h.measurable hs hc hd hP E hE) fun ρ _ ↦ ?_
+  exact (large_iff hS hc hY).trans he.symm
+
 end Chain
 
 /-- Construct a guide on any measurable alphabet, with additional dense tasks. -/
@@ -131,17 +145,10 @@ theorem testGuide (F : Frame V S X B) (hs : Stored V S B) (hP : Positive S B P Y
     ∃ U, TestGuide V S B Y P Γ U ∧ ∀ j ∈ J, Dense S B P (Δ j) Y →
       ∃ g ∈ B, Δ j g ∧ ∀ u ∈ S, Large U (row g u) := by
   obtain ⟨C, hc, h, hd, hi', hmore⟩ := deciding_chain F hs hP hi hΓ hΔ
-  have hS := hs.domain
-  have hY := trans hs.tests hP.letters
-  have he {R} := h.large_selections (R := R) F.alg hP.letters
-  refine ⟨_, ⟨h.testFilter hP hd, ?_, ?_, fun _ ha ↦
-    h.positive hP (Chain.mem_selections.mp ha).2.2, fun u hu ↦ he.mpr (hi' u hu)⟩, ?_⟩
-  · exact sep_mem_of_definable (by unfold Along Requires row; zfdef) hs.tests
-  · intro E hE
-    refine Read.of_iff F.alg.toDomain (h.measurable hs hc hd hP E hE) fun ρ _ ↦ ?_
-    exact (Chain.large_iff hS hc hY).trans he.symm
-  · intro j hj hdense
-    obtain ⟨g, hg, hh⟩ := hmore j hj hdense
-    exact ⟨g, h.sub hg, hh, fun u hu ↦ he.mpr ⟨g, hg, u, hu, fun _ _ ↦ id⟩⟩
+  refine ⟨_, h.toTestGuide F hs hP hc hd hi', ?_⟩
+  intro j hj hdense
+  obtain ⟨g, hg, hh⟩ := hmore j hj hdense
+  exact ⟨g, h.sub hg, hh, fun u hu ↦
+    (h.large_selections F.alg hP.letters).mpr ⟨g, hg, u, hu, fun _ _ ↦ id⟩⟩
 
 end TopologyByExample.Forcing.Capture.Trace

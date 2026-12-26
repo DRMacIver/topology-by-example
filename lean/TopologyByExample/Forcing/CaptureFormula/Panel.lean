@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CaptureFormula.Node
 public import TopologyByExample.Forcing.Internal.IndexedSelector
 public import TopologyByExample.Forcing.Capture.TestGuide
-import TopologyByExample.Forcing.FormulaMeta.Tactic
+import TopologyByExample.Forcing.FormulaMeta.Parameters
 
 /-!
 # An indexed family of measurable guides
@@ -32,7 +32,7 @@ namespace TopologyByExample.Forcing.CaptureFormula
 open TransitiveModel TreePoset Capture.Trace FormulaMeta
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {S B D I C K Ω U W g : ZFSet.{u}}
+  {S B D I C K Ω U W g : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- The filter axioms on the algebra restricted to the alphabet are uniform. -/
 theorem testFilter : Uniform.{u} fun _ _ ρ ↦ TestFilter (ρ 0) (ρ 1) (ρ 2) := by
@@ -73,28 +73,37 @@ theorem panel : Uniform.{u} fun V _ ρ ↦
   unfold Panel OnTests Large row
   uform_auto [testFilter, limits, listsFor]
 
+/-- Select a panel with a prescribed requirement at each index. -/
+theorem exists_panel_with (hs : S ∈ V) (hb : B ∈ V) (hd : D ∈ V) (hi : I ∈ V)
+    (hc : C ∈ V) (hk : K ∈ V) (ho : Ω ∈ V) (he : HasInjectionIn V B Ω)
+    (hp : Definable2 V P) (hne : ∀ η ∈ Ω, ∃ U ∈ V, OnTests V S B D I C K U ∧ P η U)
+    (h : ∀ g ∈ B, (∃ U ∈ V, OnTests V S B D I C K U ∧ ∀ x ∈ S, Large U (row g x)) →
+      ∀ η ∈ Ω, ∃ U ∈ V, OnTests V S B D I C K U ∧ P η U ∧ ∀ x ∈ S, Large U (row g x)) :
+    ∃ W ∈ V, Panel V S B D I C K Ω W ∧ ∀ η ∈ Ω, P η (apply W η) := by
+  have hon : Definable1 V (OnTests V S B D I C K) := by
+    zfparams [hs, hb, hd, hi, hc, hk] using [onTests]
+  have hq : Definable2 V fun η U ↦ OnTests V S B D I C K U ∧ P η U := by zfdef [hon, hp]
+  have hr : Definable2 V fun g U ↦ ∀ x ∈ S, Large U (row g x) := by unfold Large row; zfdef
+  have hm {Z} (hz : Z ∈ V) (hv : OnTests V S B D I C K Z) : Z ∈ powersetIn V B :=
+    (mem_powersetIn hb).mpr ⟨hz, hv.1.test⟩
+  obtain ⟨W, hw, _, hv, hh⟩ := he.selectFor hb ho (powersetIn_mem hb) hq hr
+    (fun η hη ↦ let ⟨_, hz, hv, hp⟩ := hne η hη
+      ⟨_, hm hz hv, hv, hp⟩)
+  refine ⟨_, hw, ⟨fun _ h ↦ (hv _ h).1, ?_⟩, fun _ h ↦ (hv _ h).2⟩
+  intro g hg h'
+  refine hh _ hg fun η hη ↦ ?_
+  obtain ⟨_, hz, hv, hp, hr⟩ := h _ hg h' η hη
+  exact ⟨_, hm hz hv, ⟨hv, hp⟩, hr⟩
+
 /-- Select the family using only an injection on the set of requests and a default guide. -/
 theorem exists_panel (hs : S ∈ V) (hb : B ∈ V) (hd : D ∈ V) (hi : I ∈ V)
     (hc : C ∈ V) (hk : K ∈ V) (ho : Ω ∈ V) (he : HasInjectionIn V B Ω)
     (hu : U ∈ V) (h : OnTests V S B D I C K U) :
     ∃ W ∈ V, Panel V S B D I C K Ω W := by
-  let A := ZFSet.sep (OnTests V S B D I C K) (powersetIn V B)
-  have ha : A ∈ V := by
-    have hr := ((((((uniform_toDefinablePred onTests V).spec hs).spec hb).spec hd).spec hi).spec
-      hc).spec hk
-    have hdef : Definable1 V (OnTests V S B D I C K) := hr.of_iff fun _ _ ↦ Iff.rfl
-    exact sep_mem_of_definable hdef (powersetIn_mem hb)
-  have hm {Z} : Z ∈ A ↔ Z ∈ V ∧ OnTests V S B D I C K Z := by
-    unfold A
-    rw [ZFSet.mem_sep, mem_powersetIn hb]
-    exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, h.2.1.test⟩, h.2⟩⟩
-  have hr : Definable2 V fun g U ↦ ∀ x ∈ S, Large U (row g x) := by
-    unfold Large row
-    zfdef
-  obtain ⟨W, hw, hf, hh⟩ := he.select hb ho ha ⟨_, hm.mpr ⟨hu, h⟩⟩ hr
-  refine ⟨_, hw, fun _ h ↦ (hm.mp (apply_mem_codomain hf h)).2, ?_⟩
-  rintro g hg ⟨Z, hz, hv, h⟩
-  exact hh _ hg ⟨_, hm.mpr ⟨hz, hv⟩, h⟩
+  obtain ⟨W, hw, hp, _⟩ := exists_panel_with hs hb hd hi hc hk ho he (P := fun _ _ ↦ True)
+    (by zfdef) (fun _ _ ↦ ⟨U, hu, h, trivial⟩)
+    (fun _ _ ⟨_, hz, hv, hr⟩ _ _ ↦ ⟨_, hz, hv, trivial, hr⟩)
+  exact ⟨W, hw, hp⟩
 
 /-- Coding a family of requests preserves its answers on an arbitrary test alphabet. -/
 theorem answers_code (ha : Algebra S B) (hd : D ∈ B) (hu : TestFilter B D U)
