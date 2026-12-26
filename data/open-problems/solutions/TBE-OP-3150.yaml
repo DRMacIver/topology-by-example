@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3150
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpBlocks.op3150
+notes: >-
+  No in ZFC. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers in
+  General Topology 41 (2023), Problem 41, p. 104,
+  https://doi.org/10.82665/qagt.41.2_75. The dense subspace Y is the
+  Gruenhage–Tkachuk example with real-sized blocks, as in Theorem 6
+  and Example 12 of Tkachuk's 2024 Carolinas Seminar slides,
+  https://webpages.charlotte.edu/adow/vvt-talk-sem-uncc-usa-2024.pdf#page=24.
+  On Y a selector can keep the values throughout the first n blocks
+  far from its value at the apex, off finitely many prescribed points.
+  Adjoin a cocountable limit to each block, with the limits converging to
+  the apex. In the larger space there are open conditions that force
+  every selection to have a continuous cluster function vanishing at the
+  apex, while all selected functions are positive there.
