@@ -194,7 +194,7 @@ impl CardReason {
                     let sid = if role == "source" { *source } else { *target };
                     (sid, prop.as_str(), *positive)
                 })
-                .chain(deriv.guards().into_iter().filter(|g| !g.is_condition).map(|g| (g.space, g.name, true)))
+                .chain(deriv.guards().into_iter().filter(|g| !g.is_condition).map(|g| (g.space, g.name, g.positive)))
                 .collect(),
             CardReason::ConstructionBound { guards, .. } => guards
                 .iter()

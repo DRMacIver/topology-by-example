@@ -1,11 +1,12 @@
 //! How a map between two spaces was obtained, and the Lean that rebuilds it.
 //!
 //! Every edge of a `RelationGraph` carries a `MapDeriv`: a tree whose leaves are maps that the
-//! query gives and whose nodes are the inferences made by `RelationGraph::close`. Replaying the
-//! tree yields a proof of the edge from the given relations, together with the compactness and
-//! Hausdorff hypotheses that the inferences used.
+//! query gives or the library proves, and whose nodes are the inferences made by
+//! `RelationGraph::close`. Replaying the tree yields a proof of the edge from the given
+//! relations and the properties of the spaces that the inferences used.
 
 use crate::ast::{EmbedQuals, MapQuals};
+use crate::image::{self, Image, ImageGuard};
 use std::sync::Arc;
 
 /// Module with the lemmas on fibres of composite maps.
@@ -25,15 +26,16 @@ pub struct SpaceGuard {
     pub space: usize,
     pub name: &'static str,
     pub is_condition: bool,
+    pub positive: bool,
 }
 
 impl SpaceGuard {
     pub fn property(space: usize, name: &'static str) -> Self {
-        Self { space, name, is_condition: false }
+        Self { space, name, is_condition: false, positive: true }
     }
 
     pub fn condition(space: usize, name: &'static str) -> Self {
-        Self { space, name, is_condition: true }
+        Self { space, name, is_condition: true, positive: true }
     }
 }
 
@@ -54,20 +56,28 @@ pub enum MapDeriv {
     Given { source: usize, target: usize, shape: MapShape },
     /// A given homeomorphism `left ≃ₜ right`, or its inverse.
     Homeo { left: usize, right: usize, inverse: bool },
-    /// A map of a construction, such as a factor of a product, with a proof that it exists.
-    Known { source: usize, target: usize, shape: MapShape, proof: MapProof },
+    /// A verified concrete map or a map of a construction, such as a factor of a product.
+    Known {
+        source: usize,
+        target: usize,
+        shape: MapShape,
+        proof: MapProof,
+        citation: Option<String>,
+    },
     /// A map for which no Lean proof is available.
     Unproved { source: usize, target: usize },
     /// The homeomorphism given by a closed embedding with dense range, or its inverse.
     ClosedDense { embedding: Arc<MapDeriv>, inverse: bool },
     /// The same map, which is closed since its source is compact and its target Hausdorff.
     CompactToT2(Arc<MapDeriv>),
+    /// An image rule whose endpoint hypotheses hold for this particular embedding.
+    ImageVia { embedding: Arc<MapDeriv>, rule: usize },
     /// The first map followed by the second.
     Comp(Arc<MapDeriv>, Arc<MapDeriv>),
 }
 
 /// Order in which derivations are preferred: those with a proof first, then those with the fewest
-/// compact-to-Hausdorff steps, then those with the fewest given maps.
+/// upgrades from endpoint properties, then those with the fewest given maps.
 pub type DerivCost = (u32, u32, u32);
 
 impl MapDeriv {
@@ -78,6 +88,7 @@ impl MapDeriv {
             Self::ClosedDense { embedding, inverse } => {
                 if *inverse { embedding.target() } else { embedding.source() }
             }
+            Self::ImageVia { embedding, .. } => embedding.source(),
             Self::CompactToT2(d) | Self::Comp(d, _) => d.source(),
         }
     }
@@ -89,6 +100,7 @@ impl MapDeriv {
             Self::ClosedDense { embedding, inverse } => {
                 if *inverse { embedding.source() } else { embedding.target() }
             }
+            Self::ImageVia { embedding, .. } => embedding.target(),
             Self::CompactToT2(d) | Self::Comp(_, d) => d.target(),
         }
     }
@@ -101,7 +113,7 @@ impl MapDeriv {
                 let (u, c, n) = embedding.cost();
                 (u, c, n + 1)
             }
-            Self::CompactToT2(d) => {
+            Self::CompactToT2(d) | Self::ImageVia { embedding: d, .. } => {
                 let (u, c, n) = d.cost();
                 (u, c + 1, n)
             }
@@ -125,6 +137,36 @@ impl MapDeriv {
         }
     }
 
+    fn image_guard(&self, guard: ImageGuard) -> SpaceGuard {
+        let (space, name, positive) = guard.property(self.source(), self.target());
+        SpaceGuard {
+            space,
+            name,
+            is_condition: false,
+            positive,
+        }
+    }
+
+    /// Strengthen one image under the known properties of its endpoints. The derivation
+    /// records only guards actually used. Each successful pass adds a new signed predicate.
+    pub(crate) fn qualify(
+        self: &Arc<Self>,
+        quals: EmbedQuals,
+        known: impl Fn(SpaceGuard) -> bool,
+    ) -> (Arc<Self>, EmbedQuals) {
+        let mut deriv = self.clone();
+        let q = quals.with_guards(
+            |guard| known(self.image_guard(guard)),
+            |rule| {
+                deriv = Arc::new(Self::ImageVia {
+                    embedding: deriv.clone(),
+                    rule,
+                })
+            },
+        );
+        (deriv, q)
+    }
+
     /// Properties of spaces that the derivation relies on.
     pub fn guards(&self) -> Vec<SpaceGuard> {
         fn add(guards: &[SpaceGuard], out: &mut Vec<SpaceGuard>) {
@@ -139,6 +181,12 @@ impl MapDeriv {
                 MapDeriv::Given { .. } | MapDeriv::Homeo { .. } | MapDeriv::Unproved { .. } => {}
                 MapDeriv::Known { proof, .. } => add(&proof.guards, out),
                 MapDeriv::ClosedDense { embedding, .. } => walk(embedding, out),
+                MapDeriv::ImageVia { embedding, rule } => {
+                    walk(embedding, out);
+                    for guard in image::GUARDED[*rule].2 {
+                        add(&[d.image_guard(*guard)], out);
+                    }
+                }
                 MapDeriv::CompactToT2(inner) => {
                     walk(inner, out);
                     add(
@@ -164,10 +212,7 @@ impl MapDeriv {
 /// One conjunct of the Lean statement about a map `f`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Field {
-    ClosedEmbedding,
-    OpenEmbedding,
-    Embedding,
-    Dense,
+    Image(Image),
     Quotient,
     Continuous,
     Open,
@@ -179,29 +224,33 @@ enum Field {
     TotallyDisconnectedFibres,
 }
 
-impl Field {
-    const ALL: [Self; 13] = [
-        Self::ClosedEmbedding,
-        Self::OpenEmbedding,
-        Self::Embedding,
-        Self::Dense,
-        Self::Quotient,
-        Self::Continuous,
-        Self::Open,
-        Self::Closed,
-        Self::Surjective,
-        Self::CompactFibres,
-        Self::ConnectedFibres,
-        Self::FiniteFibres,
-        Self::TotallyDisconnectedFibres,
-    ];
-
-    fn statement(self) -> &'static str {
+impl Image {
+    /// A signed statement about this very function, in the order used by the KB.
+    fn statement(self, f: &str) -> String {
         match self {
-            Self::ClosedEmbedding => "Topology.IsClosedEmbedding f",
-            Self::OpenEmbedding => "Topology.IsOpenEmbedding f",
-            Self::Embedding => "Topology.IsEmbedding f",
-            Self::Dense => "DenseRange f",
+            Self::Closed => format!("Topology.IsClosedEmbedding {f}"),
+            Self::Open => format!("Topology.IsOpenEmbedding {f}"),
+            Self::Embedding => format!("Topology.IsEmbedding {f}"),
+            Self::Dense => format!("DenseRange {f}"),
+            Self::NowhereDense => format!("IsNowhereDense (Set.range {f})"),
+            Self::LocallyClosed => format!("IsLocallyClosed (Set.range {f})"),
+            Self::CompactClosure => format!("IsCompact (closure (Set.range {f}))"),
+            Self::Proper => format!("¬ Function.Surjective {f}"),
+            Self::NotClosed => format!("¬ IsClosed (Set.range {f})"),
+            Self::NotOpen => format!("¬ IsOpen (Set.range {f})"),
+            Self::NotDense => format!("¬ DenseRange {f}"),
+            Self::NotNowhereDense => format!("¬ IsNowhereDense (Set.range {f})"),
+            Self::NotLocallyClosed => format!("¬ IsLocallyClosed (Set.range {f})"),
+            Self::NotCompactClosure => format!("¬ IsCompact (closure (Set.range {f}))"),
+            Self::Onto => format!("Function.Surjective {f}"),
+        }
+    }
+}
+
+impl Field {
+    fn statement(self) -> String {
+        match self {
+            Self::Image(i) => return i.statement("f"),
             Self::Quotient => "Topology.IsQuotientMap f",
             Self::Continuous => "Continuous f",
             Self::Open => "IsOpenMap f",
@@ -211,16 +260,27 @@ impl Field {
             Self::ConnectedFibres => "∀ y, IsConnected (f ⁻¹' {y})",
             Self::FiniteFibres => "∀ y, (f ⁻¹' {y}).Finite",
             Self::TotallyDisconnectedFibres => "∀ y, IsTotallyDisconnected (f ⁻¹' {y})",
-        }
+        }.to_string()
     }
 
     /// Name of the hypothesis stating this conjunct, as the rules of the knowledge base expect it.
     fn name(self) -> &'static str {
         match self {
-            Self::ClosedEmbedding => "hf_c",
-            Self::OpenEmbedding => "hf_o",
-            Self::Embedding | Self::Continuous => "hf",
-            Self::Dense => "hdense",
+            Self::Image(Image::Closed) => "hf_c",
+            Self::Image(Image::Open) => "hf_o",
+            Self::Image(Image::Embedding) | Self::Continuous => "hf",
+            Self::Image(Image::Dense) => "hdense",
+            Self::Image(Image::NowhereDense) => "hnowhere_dense",
+            Self::Image(Image::LocallyClosed) => "hlocally_closed",
+            Self::Image(Image::CompactClosure) => "hcompact_closure",
+            Self::Image(Image::Proper) => "hproper",
+            Self::Image(Image::NotClosed) => "hnot_closed",
+            Self::Image(Image::NotOpen) => "hnot_open",
+            Self::Image(Image::NotDense) => "hnot_dense",
+            Self::Image(Image::NotNowhereDense) => "hnot_nowhere_dense",
+            Self::Image(Image::NotLocallyClosed) => "hnot_locally_closed",
+            Self::Image(Image::NotCompactClosure) => "hnot_compact_closure",
+            Self::Image(Image::Onto) => "hnot_proper",
             Self::Quotient => "hq",
             Self::Open => "hopen",
             Self::Closed => "hclosed",
@@ -233,12 +293,15 @@ impl Field {
     }
 
     /// The conjunct for the identity map.
-    fn identity(self) -> &'static str {
-        match self {
-            Self::ClosedEmbedding => "Topology.IsClosedEmbedding.id",
-            Self::OpenEmbedding => "Topology.IsOpenEmbedding.id",
-            Self::Embedding => "Topology.IsEmbedding.id",
-            Self::Dense => "denseRange_id",
+    fn identity(self) -> Option<&'static str> {
+        Some(match self {
+            Self::Image(Image::Closed) => "Topology.IsClosedEmbedding.id",
+            Self::Image(Image::Open) => "Topology.IsOpenEmbedding.id",
+            Self::Image(Image::Embedding) => "Topology.IsEmbedding.id",
+            Self::Image(Image::Dense) => "denseRange_id",
+            Self::Image(Image::Onto) => "Function.surjective_id",
+            Self::Image(Image::LocallyClosed) => "Topology.IsOpenEmbedding.id.isOpen_range.isLocallyClosed",
+            Self::Image(_) => return None,
             Self::Quotient => "Topology.IsQuotientMap.id",
             Self::Continuous => "continuous_id",
             Self::Open => "IsOpenMap.id",
@@ -248,7 +311,7 @@ impl Field {
             Self::ConnectedFibres => "fun _ => by simpa using isConnected_singleton",
             Self::FiniteFibres => "fun _ => by simpa using Set.finite_singleton _",
             Self::TotallyDisconnectedFibres => "fun _ => by simpa using isTotallyDisconnected_singleton",
-        }
+        })
     }
 }
 
@@ -259,12 +322,7 @@ impl MapShape {
             fields.iter().filter(|(on, _)| *on).map(|(_, f)| *f).collect::<Vec<_>>()
         };
         match self {
-            Self::Embedding(q) => keep(&[
-                (q.closed, Field::ClosedEmbedding),
-                (q.open, Field::OpenEmbedding),
-                (!q.closed && !q.open, Field::Embedding),
-                (q.dense, Field::Dense),
-            ]),
+            Self::Embedding(q) => q.fields().map(Field::Image).collect(),
             Self::Surjection(q) => {
                 let q = q.close();
                 let quotient = q.quotient && !q.open && !q.closed;
@@ -300,9 +358,9 @@ impl MapShape {
     }
 
     /// A proof that the identity has this shape.
-    pub fn identity_term(self) -> String {
-        let facts: Vec<&str> = self.fields().into_iter().map(Field::identity).collect();
-        format!("⟨id, {}⟩", facts.join(", "))
+    pub fn identity_term(self) -> Option<String> {
+        let facts: Option<Vec<_>> = self.fields().into_iter().map(Field::identity).collect();
+        Some(format!("⟨id, {}⟩", facts?.join(", ")))
     }
 
     /// Introduce a map of this shape and the hypotheses `binders`, naming its properties as the
@@ -343,6 +401,8 @@ impl MapShape {
 pub enum MapGoal {
     /// `∃ f : source → target, …` with the given shape.
     Map(MapShape),
+    /// Incompatible consequences of predicates on one image.
+    ImageConflict(EmbedQuals),
     /// `Nonempty (source ≃ₜ target)`.
     Homeo,
 }
@@ -357,6 +417,7 @@ pub struct ReplayedMap {
     pub givens: usize,
     pub guards: Vec<SpaceGuard>,
     pub modules: Vec<String>,
+    pub cited_theorems: Vec<String>,
 }
 
 /// Lean terms for a map and for those of its properties that are known.
@@ -379,16 +440,41 @@ impl Facts {
         }
     }
 
+    /// Apply the same image rules as the graph. The explicit types also resolve implicit
+    /// arguments in the proofs of negative statements used by further inferences.
+    fn image_rule(&self, right: &Self, rule: image::Rule, function: &str) -> Option<String> {
+        let (out, a, b, term) = rule;
+        let first = self.get(Field::Image(a))?;
+        let second = right.get(Field::Image(b))?;
+        let embedding = right.get(Field::Image(Image::Embedding))?;
+        let proof = term(first, second, embedding);
+        Some(format!("(show {} from {proof})", out.statement(function)))
+    }
+
     /// Add the properties that follow from the others.
     fn complete(&mut self) {
         let embedding = self
-            .get(Field::ClosedEmbedding)
-            .or(self.get(Field::OpenEmbedding))
+            .get(Field::Image(Image::Closed))
+            .or(self.get(Field::Image(Image::Open)))
             .map(|h| format!("{h}.isEmbedding"));
-        self.set(Field::Embedding, embedding);
+        self.set(Field::Image(Image::Embedding), embedding);
+        if self.get(Field::Image(Image::Embedding)).is_some() {
+            loop {
+                let before = self.terms.len();
+                for &rule in image::INFER {
+                    let goal = Field::Image(rule.0);
+                    if self.get(goal).is_none() {
+                        self.set(goal, self.image_rule(self, rule, &self.function));
+                    }
+                }
+                if self.terms.len() == before {
+                    break;
+                }
+            }
+        }
         let continuous = self
             .get(Field::Quotient)
-            .or(self.get(Field::Embedding))
+            .or(self.get(Field::Image(Image::Embedding)))
             .map(|h| format!("{h}.continuous"));
         self.set(Field::Continuous, continuous);
         let surjective = self.get(Field::Quotient).map(|h| format!("{h}.surjective"));
@@ -409,10 +495,12 @@ impl Facts {
         Self {
             function: format!("⇑{e}"),
             terms: vec![
-                (Field::ClosedEmbedding, format!("{e}.isClosedEmbedding")),
-                (Field::OpenEmbedding, format!("{e}.isOpenEmbedding")),
-                (Field::Embedding, format!("{e}.isEmbedding")),
-                (Field::Dense, format!("{e}.surjective.denseRange")),
+                (Field::Image(Image::Closed), format!("{e}.isClosedEmbedding")),
+                (Field::Image(Image::Open), format!("{e}.isOpenEmbedding")),
+                (Field::Image(Image::Embedding), format!("{e}.isEmbedding")),
+                (Field::Image(Image::Dense), format!("{e}.surjective.denseRange")),
+                (Field::Image(Image::Onto), format!("{e}.surjective")),
+                (Field::Image(Image::LocallyClosed), format!("{e}.isOpenEmbedding.isOpen_range.isLocallyClosed")),
                 (Field::Quotient, format!("{e}.isQuotientMap")),
                 (Field::Continuous, format!("{e}.continuous")),
                 (Field::Open, format!("{e}.isOpenMap")),
@@ -429,14 +517,12 @@ impl Facts {
         }
     }
 
-    /// The properties of `f` followed by `g`, which mirror `EmbedQuals::intersect` and
+    /// The properties of `f` followed by `g`, which mirror `EmbedQuals::then` and
     /// `MapQuals::then`.
     fn comp(f: &Self, g: &Self) -> Self {
         let mut out = Self { function: format!("({} ∘ {})", g.function, f.function), terms: Vec::new() };
         for field in [
-            Field::ClosedEmbedding,
-            Field::OpenEmbedding,
-            Field::Embedding,
+            Field::Image(Image::Embedding),
             Field::Quotient,
             Field::Continuous,
             Field::Open,
@@ -446,12 +532,12 @@ impl Facts {
             let term = f.get(field).zip(g.get(field)).map(|(hf, hg)| format!("({hg}.comp {hf})"));
             out.set(field, term);
         }
-        let dense = f
-            .get(Field::Dense)
-            .zip(g.get(Field::Dense))
-            .zip(g.get(Field::Continuous))
-            .map(|((hf, hg), cont)| format!("({hg}.comp {hf} {cont})"));
-        out.set(Field::Dense, dense);
+        for &rule in image::COMPOSE {
+            let goal = Field::Image(rule.0);
+            if out.get(goal).is_none() {
+                out.set(goal, f.image_rule(g, rule, &out.function));
+            }
+        }
 
         // The fibres of `g ∘ f` are those of `f` if `g` is a bijection.
         let g_bijective = g.get(Field::ConnectedFibres).zip(g.get(Field::TotallyDisconnectedFibres)).map(
@@ -496,9 +582,9 @@ impl Facts {
     fn close_from_compact(&mut self) {
         let Some(hf) = self.get(Field::Continuous).map(str::to_string) else { return };
         let closed_embedding = self
-            .get(Field::Embedding)
+            .get(Field::Image(Image::Embedding))
             .map(|h| format!("({hf}.isClosedEmbedding {h}.injective)"));
-        self.set(Field::ClosedEmbedding, closed_embedding);
+        self.set(Field::Image(Image::Closed), closed_embedding);
         self.set(Field::Closed, Some(format!("{hf}.isClosedMap")));
         self.set(
             Field::CompactFibres,
@@ -514,6 +600,7 @@ struct Replay<'a> {
     patterns: Vec<String>,
     tactics: Vec<String>,
     modules: Vec<String>,
+    cited_theorems: Vec<String>,
     /// The guards of the whole derivation; the replay names the `i`-th of them `hg{i}`.
     guards: Vec<SpaceGuard>,
     counter: usize,
@@ -543,8 +630,7 @@ impl Replay<'_> {
         let i = self.fresh();
         let mut names = vec![format!("f{i}")];
         let mut facts = Facts { function: format!("f{i}"), terms: Vec::new() };
-        for field in shape.fields() {
-            let code = Field::ALL.iter().position(|f| *f == field).unwrap_or(0);
+        for (code, field) in shape.fields().into_iter().enumerate() {
             let name = format!("h{i}_{code}");
             facts.terms.push((field, name.clone()));
             names.push(name);
@@ -562,7 +648,11 @@ impl Replay<'_> {
                 self.patterns.push(pattern);
                 Some(facts)
             }
-            MapDeriv::Known { source, target, shape, proof: MapProof { lean, module, guards } } => {
+            MapDeriv::Known { source, target, shape, proof, citation } => {
+                let MapProof { lean, module, guards } = proof;
+                if let Some(id) = citation {
+                    self.cited_theorems.push(id.clone());
+                }
                 let known = self.exists(*source, *target, *shape)?;
                 let (pattern, facts) = self.unpack(*shape);
                 let mut term = if guards.is_empty() { lean.clone() } else { format!("({lean})") };
@@ -580,6 +670,23 @@ impl Replay<'_> {
                 Some(Facts::of_homeo(&self.homeo_term(d)?))
             }
             MapDeriv::Unproved { .. } => None,
+            MapDeriv::ImageVia { embedding, rule } => {
+                let mut facts = self.facts(embedding)?;
+                let (out, required, guards, term) = image::GUARDED[*rule];
+                if facts.get(Field::Image(out)).is_none() {
+                    let images: Option<Vec<_>> = required.iter().map(|&r| facts.get(Field::Image(r))).collect();
+                    let props: Option<Vec<_>> = guards.iter().map(|&g| {
+                        let i = self.guards.iter().position(|p| p == &d.image_guard(g))?;
+                        Some(format!("hg{i}"))
+                    }).collect();
+                    let e = facts.get(Field::Image(Image::Embedding))?;
+                    let proof = term(&images?.join(" "), &props?.join(" "), e);
+                    let statement = out.statement(&facts.function);
+                    facts.set(Field::Image(out), Some(format!("(show {statement} from {proof})")));
+                }
+                facts.complete();
+                Some(facts)
+            }
             MapDeriv::CompactToT2(inner) => {
                 let mut facts = self.facts(inner)?;
                 facts.close_from_compact();
@@ -609,7 +716,7 @@ impl Replay<'_> {
                 let facts = self.facts(embedding)?;
                 let statement = self.homeo(embedding.source(), embedding.target())?;
                 let name = format!("e{}", self.fresh());
-                let (closed, dense) = (facts.get(Field::ClosedEmbedding)?, facts.get(Field::Dense)?);
+                let (closed, dense) = (facts.get(Field::Image(Image::Closed))?, facts.get(Field::Image(Image::Dense))?);
                 self.tactics.push(format!(
                     "obtain ⟨{name}⟩ : {statement} := ⟨{closed}.isEmbedding.toHomeomorphOfSurjective \
                      (Set.range_eq_univ.1 ({closed}.isClosed_range.closure_eq.symm.trans \
@@ -639,10 +746,24 @@ impl MapDeriv {
             patterns: Vec::new(),
             tactics: Vec::new(),
             modules: Vec::new(),
+            cited_theorems: Vec::new(),
             guards: self.guards(),
             counter: 0,
         };
         let (conclusion, proof) = match goal {
+            MapGoal::ImageConflict(q) => {
+                let facts = replay.facts(self)?;
+                let (yes, no) = q.conflict()?;
+                let h = facts.get(Field::Image(yes))?;
+                let n = facts.get(Field::Image(no))?;
+                let contradiction = match yes {
+                    Image::Closed => format!("{n} {h}.isClosed_range"),
+                    Image::Open => format!("{n} {h}.isOpen_range"),
+                    Image::Proper => format!("{h} {n}"),
+                    _ => format!("{n} {h}"),
+                };
+                ("False".to_string(), format!("exact {contradiction}"))
+            }
             MapGoal::Map(shape) => {
                 let facts = replay.facts(self)?;
                 let terms: Option<Vec<&str>> = shape.fields().into_iter().map(|f| facts.get(f)).collect();
@@ -656,7 +777,7 @@ impl MapDeriv {
                 (replay.homeo(self.source(), self.target())?, format!("exact ⟨{term}⟩"))
             }
         };
-        let Replay { givens, mut patterns, tactics: prepare, mut modules, guards, .. } = replay;
+        let Replay { givens, mut patterns, tactics: prepare, mut modules, cited_theorems, guards, .. } = replay;
         let mut statement: String = givens.iter().map(|g| format!("({g}) → ")).collect();
         let mut tactics = Vec::new();
         for (i, guard) in guards.iter().enumerate() {
@@ -670,10 +791,16 @@ impl MapDeriv {
         }
         tactics.extend(prepare);
         tactics.push(proof);
+        if tactics.iter().any(|t| t.contains(image::LEMMAS)) {
+            modules.push(image::MODULE.to_string());
+        }
+        if tactics.iter().any(|t| t.contains(image::SUBSPACES)) {
+            modules.push(image::IMAGES_MODULE.to_string());
+        }
         if tactics.iter().any(|t| t.contains(FIBRES)) {
             modules.push(FIBRES_MODULE.to_string());
         }
-        Some(ReplayedMap { statement, tactics, givens: givens.len(), guards, modules })
+        Some(ReplayedMap { statement, tactics, givens: givens.len(), guards, modules, cited_theorems })
     }
 }
 

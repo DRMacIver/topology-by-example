@@ -3907,6 +3907,31 @@ homeomorphisms preserve the traces of suitable complementary pieces up to
 permutation. `UnknotRigid.lean` uses their multiplicities to construct a
 dense connected rigid open subspace of the complement.
 
+## Subspaces and image conditions
+
+- `Theorems/SubspaceMaps.lean` proves image and composition rules for embeddings, including
+  compactness of the closure, and distinguishes the two singleton images in Sierpiński space.
+- `Theorems/Subspaces/` provides proofs used by embedding queries. `Compacta`, `CorsonKernel`,
+  `Symmetric` and `PiBases` treat covering properties, metrizability and π-character.
+  `Closed`, `CompactTests`, `LocallyClosed`, `Refinements`, `Selection` and `Separation` give
+  restriction theorems for compact generation, weak bases, open covers and separation.
+  `Charts`, `Neighbourhoods`, `Open` and `Traces` treat subspaces, including chart restrictions,
+  local homotopy conditions, the strong Choquet game and regular open sets.
+  `Clopen` uses retractions for pseudocompactness, quasicomponents and zero sets.
+  `Saturation` treats specialisation, coherence and well-filteredness for locally closed images.
+  `Core`, `Dense`, `Images` and `Points` cover isolated points, discrete images and transfers from
+  a dense subspace to the ambient space.
+  `Sums` treats all seven image conditions under binary disjoint sums.
+  `Biconnected`, `Cuts`, `Dispersion` and `LocalOrder` treat connectedness, domain theory and
+  homotopy. `CWDimension` concerns weak infinite dimension. `OrdinalCozero` and `OrdinalOrder`
+  treat cozero complements and compatible orders on subspaces of ordinals.
+  `Arens`, `DoubleArrow`, `Dowker`, `Ordinal`, `Rectangles`, `Ultrafilters` and
+  `Remainder` give explicit placements.
+- Build `TopologyByExample.Wip.SubspaceExperiment` separately for the additional examples and
+  elementary results in the [inclusion experiment](../notes/subspaces/README.md).
+  Its `Placement`, `PairSeeds` and `MarkedSums` modules treat simultaneous choices of properties
+  of the subspace and ambient space while controlling the image in a finite sum.
+
 ## Polish spaces: rigid attachments, rigid sums and wedges
 
 - `Operators/DenseAttachment.lean` attaches pairs of identical rooted spaces at a dense
