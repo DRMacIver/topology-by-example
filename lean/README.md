@@ -4141,6 +4141,15 @@ space that fails to be a D-space. It uses finite patterns on trees of
 countable rank to select a countable subcover. The support of a point
 can encode the representatives of an entire closed discrete set.
 
+## Partially Prüferised half-planes
+
+`Spaces.PrueferCharts` and `Spaces.PrueferAtlas` describe the
+[Prüfer surfaces](../content/families/prufer-surfaces/index.md) over
+subsets of the real axis. `Spaces.PrueferCrossing` and
+`Spaces.PrueferPseudo` give the exact tests for normality, countable
+paracompactness and pseudonormality. `Spaces.PrueferExamples` includes
+an uncountable λ-set of centres, obtained using `Spaces.PsiScale`.
+
 ## Perfect normality and realcompactness
 
 `Spaces/ScatterPrediction` predicts the values of continuous tests on

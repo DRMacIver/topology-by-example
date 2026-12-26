@@ -1393,6 +1393,17 @@
     construction whose finite-zero patterns the bounded part of Bell's ladder space uses is the
     upstream proof's attribution, not checked against the paper.
 
+- id: baillif-2025-non-metrizable-manifolds
+  kind: reference
+  authors: [Mathieu Baillif]
+  title: Non-metrizable manifolds and contractibility
+  year: 2025
+  publisher: Applied General Topology 26(1), 303–339
+  url: https://doi.org/10.4995/agt.2025.21796
+  notes: >-
+    Section 5, pp. 315–316 describes the Prüfer surface on an arbitrary
+    subset of the axis and recalls its contractibility.
+
 - id: baillif-mo-124458
   kind: reference
   authors: [Mathieu Baillif]
