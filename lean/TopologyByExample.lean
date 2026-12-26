@@ -5901,3 +5901,7 @@ public import TopologyByExample.Spaces.DescendingSpheresLC
 public import TopologyByExample.Spaces.DescendingSpheresModel
 public import TopologyByExample.Spaces.DescendingSpheresProperties
 public import TopologyByExample.Spaces.DescendingCirclesProduct
+public import TopologyByExample.Spaces.BooleanCharacterGroup
+public import TopologyByExample.Spaces.BooleanCharacterFan
+public import TopologyByExample.Theorems.OpenExtensionFan
+public import TopologyByExample.Theorems.SumPiWeight

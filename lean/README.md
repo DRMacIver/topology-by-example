@@ -3982,3 +3982,14 @@ General results extracted from solutions of open problems:
   obstruction to weak local contractibility, also in the product with the right order interval.
 - `Spaces/DescendingCirclesProduct` gives a countable compact open basis and paths
   in the descending circles and lifts the four-point retract to the product.
+
+### Homology and networks
+
+- `Spaces/BooleanCharacterGroup` constructs the countable group of finite sums
+  of coordinate projections and proves sequential discreteness for pointwise
+  convergence of continuous additive maps from a compact group to a discrete group.
+- `Spaces/BooleanCharacterFan` distinguishes the two countable fan tightness
+  properties on this group by using disjoint infinite blocks of coordinates.
+- `Theorems/OpenExtensionFan` transports both fan tightness conditions across
+  an open extension.
+- `Theorems/SumPiWeight` characterizes countable π-weight of a topological sum.
