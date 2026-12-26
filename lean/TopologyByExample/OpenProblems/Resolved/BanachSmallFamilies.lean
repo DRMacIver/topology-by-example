@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
-import TopologyByExample.Theorems.BanachCK.FiniteRank
+public import TopologyByExample.Theorems.BanachCK.FiniteRank
 
 /-!
 # Small families and continuous functions under CH
@@ -36,12 +36,39 @@ private theorem boundedLinearCK {K L : Type*} [TopologicalSpace K] [TopologicalS
   exact ((T f).norm_coe_le_norm y).trans ((T.le_opNorm f).trans
     (mul_le_mul_of_nonneg_left hfr (norm_nonneg T)))
 
-private theorem isomorphic {K L : Type*} [TopologicalSpace K] [TopologicalSpace L]
+/-- A continuous linear equivalence satisfies the catalogue isomorphism test. -/
+public theorem isomorphic {K L : Type*} [TopologicalSpace K] [TopologicalSpace L]
     [CompactSpace K] [CompactSpace L] (e : Nonempty (C(K, ℝ) ≃L[ℝ] C(L, ℝ))) :
     AreBanachIsomorphicCK K L := by
   obtain ⟨T⟩ := e
   exact ⟨T, T.symm, boundedLinearCK T.toContinuousLinearMap,
     boundedLinearCK T.symm.toContinuousLinearMap, T.symm_apply_apply, T.apply_symm_apply⟩
+
+section
+
+variable {K L : Type*} [TopologicalSpace K] [TopologicalSpace L] [CompactSpace K] [CompactSpace L]
+
+private noncomputable def continuousLinearMap {T : C(K, ℝ) → C(L, ℝ)} (hT : IsBoundedLinearCK T) :
+    C(K, ℝ) →L[ℝ] C(L, ℝ) :=
+  LinearMap.mkContinuous
+    { toFun := T
+      map_add' f g := ContinuousMap.ext (hT.1 f g)
+      map_smul' c f := ContinuousMap.ext (hT.2.1 c f) }
+    hT.2.2.choose fun f ↦ by
+      obtain ⟨hm, hb⟩ := hT.2.2.choose_spec
+      refine (ContinuousMap.norm_le _ (mul_nonneg hm (norm_nonneg _))).mpr fun y ↦ ?_
+      rw [Real.norm_eq_abs]
+      exact hb f ‖f‖ (norm_nonneg f)
+        (fun x ↦ (Real.norm_eq_abs (f x)) ▸ f.norm_coe_le_norm x) y
+
+/-- Translate an isomorphism in the catalogue to a continuous linear equivalence. -/
+public theorem nonempty_equiv_of_isomorphic (h : AreBanachIsomorphicCK K L) :
+    Nonempty (C(K, ℝ) ≃L[ℝ] C(L, ℝ)) := by
+  obtain ⟨T, S, ht, hs, hst, hts⟩ := h
+  exact ⟨ContinuousLinearEquiv.ofContinuousLinearMap (continuousLinearMap ht)
+    (continuousLinearMap hs) (ContinuousLinearMap.ext hts) (ContinuousLinearMap.ext hst)⟩
+
+end
 
 private theorem finiteRank_psi (A : Set (Set ℕ)) :
     @FiniteCantorBendixsonRankSpace (ℕ ⊕ A) (psiTopology A) := by
@@ -72,7 +99,9 @@ private theorem finiteRank_psi (A : Set (Set ℕ)) :
     finiteCantorBendixsonRankSpace_of_discreteTopology
   exact finiteCantorBendixsonRankSpace_of_isOpen hu
 
-private theorem compactification {A : Set (Set ℕ)} (hA : #A < ℵ₁)
+/-- The one-point extension of the countable Ψ-space is countably infinite
+and has finite Cantor–Bendixson rank. -/
+public theorem compactification {A : Set (Set ℕ)} (hA : #A < ℵ₁)
     {K : Type} [TopologicalSpace K] [T2Space K] {p : K}
     (h : Nonempty (@Homeomorph (ℕ ⊕ A) {x : K // x ≠ p} (psiTopology A) _)) :
     Countable K ∧ Infinite K ∧ FiniteCantorBendixsonRankSpace K := by
