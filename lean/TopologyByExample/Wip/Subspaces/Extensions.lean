@@ -136,7 +136,8 @@ theorem closedExtension (Y : Type*) [TopologicalSpace Y] :
       ⟨ClosedExtension.isOpen_singleton_point, ClosedExtension.dense_singleton_point⟩).2
 
 omit [TopologicalSpace Y] [TopologicalSpace Z] in
-private theorem range_slice (p : Z) :
+/-- A horizontal slice is the fibre of the second projection. -/
+theorem range_slice (p : Z) :
     range (fun y : Y ↦ (y, p)) = Prod.snd ⁻¹' {p} := by
   ext ⟨y, z⟩
   exact ⟨fun ⟨_, h⟩ ↦ (congrArg Prod.snd h).symm, fun h ↦ ⟨y, Prod.ext rfl (Eq.symm h)⟩⟩

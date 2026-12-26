@@ -12,10 +12,11 @@ from topology_by_example.profile_dag import has_pyganak
 from topology_by_example.query_kb import compile_kb
 from topology_by_example.subspaces import CORE, coordinates
 from topology_by_example.subspaces.bounds import (
-    block_bound, distinct, index_rows, joint_bound, marginal_cubes, sum_bound,
+    block_bound, distinct, index_rows, joint_bound, marginal_cubes,
 )
 from topology_by_example.subspaces.core import core_bounds
 from topology_by_example.subspaces.examples import examples, witnesses
+from topology_by_example.subspaces.paired_sums import sum_bound
 from topology_by_example.subspaces.search import (
     RECIPES, load_recipes, replay_recipes, save_recipes, search,
 )
@@ -60,10 +61,24 @@ def run(args):
     for table in ('relational_transfers', 'operator_relations', 'concrete_relations',
                   'universal_relations'):
         print('Unconditional embedding records', table, len(list(embeddings(kb[table]))))
+    props = sorted(p for p, prop in content.properties.items() if args.all or prop.counted)
+
+    def sums():
+        with ExitStack() as stack:
+            stream = stack.enter_context(args.sums.open('w')) if args.sums else None
+            families, axes, laws = sum_bound(content, props, kb['operator_relations'], output=stream)
+        lower = sum(families.values())
+        print('Disjoint families', families)
+        print('Sum family', lower, log2(lower), 'on', len(axes), 'axes with', len(laws),
+              'neutral sum laws', flush=True)
+        return lower
+
+    if args.sums_only:
+        sums()
+        return
     with args.recipes.open() as stream:
         recipes = list(load_recipes(stream))
     variables, rules, profiles, placements = inventory(content, kb, recipes)
-    props = sorted(p for p, prop in content.properties.items() if args.all or prop.counted)
     with ExitStack() as stack:
         theory = stack.enter_context(closing(doubled(variables, rules, kb['relational_transfers'])))
         if args.rules:
@@ -91,9 +106,8 @@ def run(args):
             with args.gaps.open('w') as stream:
                 gap_report(stream, gaps, content if args.ordinary else None)
         packed = distinct(rows, ids, support)
-        lower, axes, laws = sum_bound(content, props)
-        print('Packed', packed, 'Sum family', lower, 'on', len(axes), 'axes with', len(laws),
-              'neutral sum laws')
+        print('Packed', packed, flush=True)
+        lower = sums()
         upper = block_bound(ids, conflicts, size=args.block_size)
         print('Block bound', upper, log2(upper), flush=True)
         if args.projected_upper or args.cells:
@@ -117,6 +131,8 @@ def main():
     parser.add_argument('--refutations', type=Path, help='TSV of sufficient rules for each exclusion')
     parser.add_argument('--core', type=Path, help='TSV of all core models and construction steps')
     parser.add_argument('--core-only', action='store_true', help='construct and count just the core')
+    parser.add_argument('--sums', type=Path, help='TSV of the extra subspace changes for the sum bound')
+    parser.add_argument('--sums-only', action='store_true', help='only replay and count the sum construction')
     parser.add_argument('--all', action='store_true', help='include uncounted properties')
     parser.add_argument('--recipes', type=Path, default=RECIPES, help='query recipes to replay')
     parser.add_argument('--block-size', type=int, default=160, help='variables per binary block')

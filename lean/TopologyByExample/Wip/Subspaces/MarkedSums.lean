@@ -6,20 +6,22 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.MarkedEuler
+public import TopologyByExample.Wip.Subspaces.Placement
 import all TopologyByExample.Theorems.MarkedEuler
 import all TopologyByExample.Theorems.FiniteSumMarker
 
 /-!
-# Nested marked sums
+# Marked sums for pairs of spaces
 
 Use a connected marker M and the Euler corrections of the single-space construction.
 For each finite set of changes and each integer there is a nonempty sum avoiding clopen
 copies of M with that change set and that Euler characteristic. Add M once to force
 the homeomorphism fixed point property, or double a space to make the property fail.
 
-This permits independent choices of the two extra signs on both sides of a proper
-clopen inclusion. The change set of the subspace can be any subset of the ambient
-change set.
+This permits independent choices of the two extra signs on both sides of a
+proper inclusion. Shared changes are realised on clopen summands. Each change
+needed only in the subspace is supplied by a further embedding. One initial
+pair controls the exact openness, closedness and local closedness of the image.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -83,19 +85,60 @@ private theorem blocks_of_basis {m : ℤ} (em : HasEuler M m) (nm : ∀ i, ¬ p.
   rw [p.sum_iff _ _ ax (p.closed _ _ ap an), p.sum_iff _ _ ap an]
   exact ⟨fun h ↦ h.elim (fx i) (Or.rec (fp i) (fn' i)), fun h ↦ Or.inl (cx i h)⟩
 
-variable {Y X : Type} [TopologicalSpace Y] [TopologicalSpace X]
+variable {Y X : Type} [TopologicalSpace Y] [TopologicalSpace X] {q : Placement}
 
-private def Inside (Y X : Type) [TopologicalSpace Y] [TopologicalSpace X] : Prop :=
-  ∃ f : Y → X, IsOpenEmbedding f ∧ IsClosedEmbedding f ∧ ¬ Surjective f
+/-- A summand that can be used without changing any coordinate outside the requested set. -/
+@[expose] public def Piece (M : Type) [TopologicalSpace M] (s : Finset ι)
+    (A : Type) [TopologicalSpace A] : Prop :=
+  p.admissible A ∧ FiniteRationalHomology A ∧ MarkerAvoids M A ∧
+    ∀ i, p.changed A i → i ∈ s
 
-private theorem Inside.comp {Z : Type} [TopologicalSpace Z] (h : Inside Y X)
-    {g : X → Z} (ho : IsOpenEmbedding g) (hc : IsClosedEmbedding g) : Inside Y Z := by
-  obtain ⟨f, hfo, hfc, hn⟩ := h
-  exact ⟨g ∘ f, ho.comp hfo, hc.comp hfc, fun hs ↦ hn (hs.of_comp_left ho.injective)⟩
+omit [Nontrivial M] in
+private theorem piece_sum [Nonempty Y] [Nonempty X] {s : Finset ι}
+    (hy : p.Piece M s Y) (hx : p.Piece M s X) :
+    p.Piece M s (Y ⊕ X) := by
+  refine ⟨p.closed _ _ hy.1 hx.1, sum_finiteRationalHomology_iff.mpr ⟨hy.2.1, hx.2.1⟩,
+    hy.2.2.1.sum hx.2.2.1, fun i hi ↦ ?_⟩
+  exact ((p.sum_iff _ _ hy.1 hx.1 i).mp hi).elim (hy.2.2.2 i) (hx.2.2.2 i)
 
-private theorem left (Y Z : Type) [TopologicalSpace Y] [TopologicalSpace Z] [Nonempty Z] :
-    Inside Y (Y ⊕ Z) := by
-  refine ⟨Sum.inl, .inl, .inl, fun hs ↦ ?_⟩
+/-- A pair of summands realising the changes in `u` on the subspace side. When `exactSigns`
+is true it supplies the exact image signs, otherwise only the required positive ones. -/
+@[expose] public def Pair (M : Type) [TopologicalSpace M] (q : Placement) (exactSigns : Bool)
+    (s t u : Finset ι) : Prop :=
+  ∃ (A : Type) (_ : TopologicalSpace A) (B : Type) (_ : TopologicalSpace B) (f : A → B),
+    Nonempty A ∧ Nonempty B ∧ (if exactSigns then q.Matches f else q.Allows f) ∧
+      p.Piece M s A ∧ p.Piece M t B ∧ ∀ i ∈ u, p.changed A i
+
+omit [Nontrivial M] in
+private theorem collect [DecidableEq ι] {s t u : Finset ι}
+    (seed : p.Pair M q true s t ∅)
+    (extra : ∀ i ∈ u, p.Pair M q false s t {i}) : p.Pair M q true s t u := by
+  induction u using Finset.induction_on with
+  | empty => exact seed
+  | @insert i u _ ih =>
+    obtain ⟨A, ta, B, tb, f, na, nb, hf, ha, hb, hc⟩ :=
+      ih fun j hj ↦ extra j (Finset.mem_insert_of_mem hj)
+    obtain ⟨C, tc, D, td, g, nc, nd, hg, hd, he, hi⟩ := extra i (Finset.mem_insert_self _ _)
+    change q.Matches f at hf
+    change q.Allows g at hg
+    refine ⟨A ⊕ C, inferInstance, B ⊕ D, inferInstance, _, inferInstance, inferInstance, hf.sum hg,
+      p.piece_sum ha hd, p.piece_sum hb he, fun j hj ↦ ?_⟩
+    rw [p.sum_iff _ _ ha.1 hd.1]
+    rcases Finset.mem_insert.mp hj with rfl | hj
+    · exact Or.inr (hi _ (Finset.mem_singleton_self _))
+    exact Or.inl (hc j hj)
+
+private def Inside (q : Placement) (Y X : Type) [TopologicalSpace Y] [TopologicalSpace X] : Prop :=
+  ∃ f : Y → X, q.Matches f ∧ ¬ Surjective f
+
+private theorem Inside.comp {Z : Type} [TopologicalSpace Z] (h : Inside q Y X)
+    {g : X → Z} (ho : IsOpenEmbedding g) (hc : IsClosedEmbedding g) : Inside q Y Z := by
+  obtain ⟨f, hf, hn⟩ := h
+  exact ⟨g ∘ f, hf.comp ho hc, fun hs ↦ hn (hs.of_comp_left ho.injective)⟩
+
+private theorem left {f : Y → X} (hf : q.Matches f) (Z : Type) [TopologicalSpace Z] [Nonempty Z] :
+    Inside q Y (X ⊕ Z) := by
+  refine ⟨Sum.inl ∘ f, hf.comp .inl .inl, fun hs ↦ ?_⟩
   obtain ⟨z⟩ := ‹Nonempty Z›
   obtain ⟨_, h⟩ := hs (.inr z)
   cases h
@@ -112,13 +155,13 @@ private theorem zero_iff (E : Prop) [Decidable E] (h : HasEuler X (if E then 0 e
 
 variable [HomeomorphismFixedPointProperty M]
 
-private theorem extend {s t : Finset ι} (hst : s ⊆ t) (blocks : p.Blocks M)
+private theorem extend {t : Finset ι} (blocks : p.Blocks M)
     {m : ℤ} (em : HasEuler M m) (am : p.admissible M) (nm : ∀ i, ¬ p.changed M i)
     {C : Type} [TopologicalSpace C] [Nonempty C] (ac : p.admissible C) (mc : MarkerAvoids M C)
-    {c : ℤ} (ec : HasEuler C c) (cc : ∀ i, p.changed C i ↔ i ∈ s)
-    (inside : ∀ (B : Type) [TopologicalSpace B] [Nonempty B], Inside Y (M ⊕ (C ⊕ B)))
+    {c : ℤ} (ec : HasEuler C c) (cc : ∀ i, p.changed C i → i ∈ t)
+    (inside : ∀ (B : Type) [TopologicalSpace B] [Nonempty B], Inside q Y (M ⊕ (C ⊕ B)))
     (F E : Prop) :
-    ∃ (X : Type) (_ : TopologicalSpace X), Inside Y X ∧
+    ∃ (X : Type) (_ : TopologicalSpace X), Inside q Y X ∧
       (HomeomorphismFixedPointProperty X ↔ F) ∧ (EulerCharacteristicZeroSpace X ↔ E) ∧
       ∀ i, p.changed X i ↔ i ∈ t := by
   classical
@@ -128,8 +171,8 @@ private theorem extend {s t : Finset ι} (hst : s ⊆ t) (blocks : p.Blocks M)
     omega
   have a := p.closed _ _ am (p.closed _ _ ac ab)
   have changed (i : ι) : p.changed (M ⊕ (C ⊕ B)) i ↔ i ∈ t := by
-    rw [p.sum_iff _ _ am (p.closed _ _ ac ab), p.sum_iff _ _ ac ab, cc, cb]
-    exact ⟨fun h ↦ h.elim (fun h ↦ (nm i h).elim) (Or.rec (fun h ↦ hst h) id),
+    rw [p.sum_iff _ _ am (p.closed _ _ ac ab), p.sum_iff _ _ ac ab, cb]
+    exact ⟨fun h ↦ h.elim (fun h ↦ (nm i h).elim) (Or.rec (cc i) id),
       fun h ↦ Or.inr (Or.inr h)⟩
   by_cases hf : F
   · exact ⟨_, _, inside B, iff_of_true
@@ -139,9 +182,11 @@ private theorem extend {s t : Finset ι} (hst : s ⊆ t) (blocks : p.Blocks M)
       iff_of_false (not_hfpp_double Z) hf, (euler_double_iff _).trans (zero_iff E e), fun i ↦ ?_⟩
     rw [p.sum_iff _ _ a a, or_self, changed]
 
-/-- In a marked Euler cube any two nested change sets occur on a proper clopen
-inclusion, with all four extra signs independently prescribed. -/
-public theorem realise_inclusion {s t : Finset ι} (hst : s ⊆ t)
+/-- Each change needed in the subspace alone can be supplied by its own pair.
+The two fixed point signs and the two Euler signs are independent of those choices. -/
+public theorem realise_pairs [DecidableEq ι] {s t : Finset ι}
+    (seed : p.Pair M q true s t ∅)
+    (extra : ∀ i ∈ s \ t, p.Pair M q false s t {i})
     (rm : FiniteRationalHomology M) (am : p.admissible M) (nm : ∀ i, ¬ p.changed M i)
     (neutral : ∀ (X : Type) [TopologicalSpace X] [Nontrivial X] [CWComplexSpace X]
       [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X]
@@ -153,36 +198,69 @@ public theorem realise_inclusion {s t : Finset ι} (hst : s ⊆ t)
         ∀ j, p.changed X j ↔ j = i)
     (Fy Ey Fx Ex : Prop) :
     ∃ (Y : Type) (_ : TopologicalSpace Y) (X : Type) (_ : TopologicalSpace X) (f : Y → X),
-      Nonempty Y ∧ IsOpenEmbedding f ∧ IsClosedEmbedding f ∧ ¬ Surjective f ∧
+      Nonempty Y ∧ q.Matches f ∧ ¬ Surjective f ∧
       (HomeomorphismFixedPointProperty Y ↔ Fy) ∧ (EulerCharacteristicZeroSpace Y ↔ Ey) ∧
       (HomeomorphismFixedPointProperty X ↔ Fx) ∧ (EulerCharacteristicZeroSpace X ↔ Ex) ∧
       (∀ i, p.changed Y i ↔ i ∈ s) ∧ ∀ i, p.changed X i ↔ i ∈ t := by
   classical
   obtain ⟨m, em⟩ := exists_hasEuler_iff.mpr rm
   have blocks := p.blocks_of_basis em nm neutral supply
+  obtain ⟨A, ta, B, tb, f, na, nb, hm, ha, hb, hu⟩ := p.collect seed extra
+  change q.Matches f at hm
+  obtain ⟨a, ea⟩ := exists_hasEuler_iff.mpr ha.2.1
+  obtain ⟨b, eb⟩ := exists_hasEuler_iff.mpr hb.2.1
+  obtain ⟨D, td, nd, ad, md, ed, cd⟩ :=
+    blocks (s ∩ t) ((if Ey then 0 else 1) - (if Fy then m else 0) - a)
+  let C := A ⊕ D
+  let J := B ⊕ D
+  let g : C → J := Sum.map f id
+  have mg : q.Matches g := hm.sum (.of_clopen .id .id)
+  have ac : p.admissible C := p.closed _ _ ha.1 ad
+  have mc : MarkerAvoids M C := ha.2.2.1.sum md
+  have aj : p.admissible J := p.closed _ _ hb.1 ad
+  have mj : MarkerAvoids M J := hb.2.2.1.sum md
+  have cj (i : ι) (hi : p.changed J i) : i ∈ t := by
+    rcases (p.sum_iff _ _ hb.1 ad i).mp hi with h | h
+    · exact hb.2.2.2 i h
+    exact (Finset.mem_inter.mp ((cd i).mp h)).2
+  have cc (i : ι) : p.changed C i ↔ i ∈ s := by
+    unfold C
+    rw [p.sum_iff _ _ ha.1 ad, cd, Finset.mem_inter]
+    refine ⟨fun h ↦ h.elim (ha.2.2.2 i) And.left, fun hs ↦ ?_⟩
+    by_cases ht : i ∈ t
+    · exact Or.inr ⟨hs, ht⟩
+    exact Or.inl (hu i (Finset.mem_sdiff.mpr ⟨hs, ht⟩))
   by_cases hf : Fy
-  · obtain ⟨D, td, nd, ad, md, ed, cd⟩ := blocks s ((if Ey then 0 else 1) - m)
-    have e : HasEuler (M ⊕ D) (if Ey then 0 else 1) := by
-      convert em.sum ed using 1
+  · have e : HasEuler (M ⊕ C) (if Ey then 0 else 1) := by
+      rw [ite_eq_left hf] at ed
+      convert em.sum (ea.sum ed) using 1
       omega
-    have inside (B : Type) [TopologicalSpace B] [Nonempty B] : Inside (M ⊕ D) (M ⊕ (D ⊕ B)) :=
-      (left _ B).comp (Homeomorph.sumAssoc M D B).isOpenEmbedding
-        (Homeomorph.sumAssoc M D B).isClosedEmbedding
-    obtain ⟨X, tx, ⟨f, ho, hc, hn⟩, fx, ex, cx⟩ :=
-      p.extend hst blocks em am nm ad md ed cd inside Fx Ex
-    refine ⟨M ⊕ D, inferInstance, X, tx, f, inferInstance, ho, hc, hn,
-      iff_of_true (HomeoGroups.sum_hfpp_of_left_of_inv md.invariant) hf,
+    have inside (Z : Type) [TopologicalSpace Z] [Nonempty Z] :
+        Inside q (M ⊕ C) (M ⊕ (J ⊕ Z)) :=
+      (left ((Placement.Allows.of_clopen (.id (X := M)) .id).sum mg) Z).comp
+        (Homeomorph.sumAssoc M J Z).isOpenEmbedding (Homeomorph.sumAssoc M J Z).isClosedEmbedding
+    obtain ⟨X, tx, ⟨k, hk, hn⟩, fx, ex, cx⟩ :=
+      p.extend blocks em am nm aj mj (eb.sum ed) cj inside Fx Ex
+    refine ⟨M ⊕ C, inferInstance, X, tx, k, inferInstance, hk, hn,
+      iff_of_true (HomeoGroups.sum_hfpp_of_left_of_inv mc.invariant) hf,
       zero_iff Ey e, fx, ex, fun i ↦ ?_, cx⟩
-    rw [p.sum_iff _ _ am ad, or_iff_right (nm i), cd]
-  · obtain ⟨D, td, nd, ad, md, ed, cd⟩ := blocks s (if Ey then 0 else 1)
-    have inside (B : Type) [TopologicalSpace B] [Nonempty B] :
-        Inside (D ⊕ D) (M ⊕ ((D ⊕ D) ⊕ B)) := (left _ B).comp .inr .inr
-    have c (i : ι) : p.changed (D ⊕ D) i ↔ i ∈ s := by
-      rw [p.sum_iff _ _ ad ad, or_self, cd]
-    obtain ⟨X, tx, ⟨f, ho, hc, hn⟩, fx, ex, cx⟩ :=
-      p.extend hst blocks em am nm (p.closed _ _ ad ad) (md.sum md) (ed.sum ed) c inside Fx Ex
-    exact ⟨D ⊕ D, inferInstance, X, tx, f, inferInstance, ho, hc, hn,
-      iff_of_false (not_hfpp_double D) hf, (euler_double_iff D).trans (zero_iff Ey ed),
+    rw [p.sum_iff _ _ am ac, or_iff_right (nm i), cc]
+  · have e : HasEuler C (if Ey then 0 else 1) := by
+      rw [ite_eq_right hf] at ed
+      convert ea.sum ed using 1
+      omega
+    have inside (Z : Type) [TopologicalSpace Z] [Nonempty Z] :
+        Inside q (C ⊕ C) (M ⊕ ((J ⊕ J) ⊕ Z)) := (left (mg.sum mg.allows) Z).comp .inr .inr
+    have c (i : ι) : p.changed (C ⊕ C) i ↔ i ∈ s := by
+      rw [p.sum_iff _ _ ac ac, or_self, cc]
+    have j (i : ι) (h : p.changed (J ⊕ J) i) : i ∈ t := by
+      rw [p.sum_iff _ _ aj aj, or_self] at h
+      exact cj i h
+    obtain ⟨X, tx, ⟨k, hk, hn⟩, fx, ex, cx⟩ :=
+      p.extend blocks em am nm (p.closed _ _ aj aj) (mj.sum mj)
+        ((eb.sum ed).sum (eb.sum ed)) j inside Fx Ex
+    exact ⟨C ⊕ C, inferInstance, X, tx, k, inferInstance, hk, hn,
+      iff_of_false (not_hfpp_double C) hf, (euler_double_iff C).trans (zero_iff Ey e),
       fx, ex, c, cx⟩
 
 end TopologyByExample.IndependentProjection.SumCoordinates

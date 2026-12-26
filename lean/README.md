@@ -3641,6 +3641,7 @@ dense connected rigid open subspace of the complement.
   `Saturation` treats specialisation, coherence and well-filteredness for locally closed images.
   `Core`, `Dense` and `Points` cover isolated points, discrete images and transfers from
   a dense subspace to the ambient space.
+  `Sums` treats all seven image conditions under binary disjoint sums.
   `Biconnected`, `Cuts`, `Dispersion` and `LocalOrder` treat connectedness, domain theory and
   homotopy. `CWDimension` concerns weak infinite dimension. `OrdinalCozero` and `OrdinalOrder`
   treat cozero complements and compatible orders on subspaces of ordinals.
@@ -3648,6 +3649,8 @@ dense connected rigid open subspace of the complement.
   `Remainder` give explicit placements.
 - Build `TopologyByExample.Wip.SubspaceExperiment` separately for the additional examples and
   elementary results in the [inclusion experiment](../notes/subspaces/README.md).
+  Its `Placement`, `PairSeeds` and `MarkedSums` modules treat simultaneous choices of properties
+  of the subspace and ambient space while controlling the image in a finite sum.
 
 ## Polish spaces: rigid attachments, rigid sums and wedges
 

@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from topology_by_example.pair_coverage import Theory
-from topology_by_example.subspaces import REL, bounds, search
+from topology_by_example.subspaces import REL, bounds, paired_sums, search
 from topology_by_example.subspaces.examples import Inclusion, structural, witnesses
 from topology_by_example.subspaces.survey import survey, write_cells, write_refutations, write_rules
 from topology_by_example.subspaces.theory import applies, doubled, embedding_rules, qualifiers
@@ -235,3 +235,44 @@ def test_joint_bound_retains_only_compatible_products():
         assert bounds.joint_bound(theory, variables, props, [((), 3)]) >= exact
         with pytest.raises(ValueError, match='compactness'):
             bounds.joint_bound(theory, variables, ['compact'], cells)
+
+
+def test_paired_sums_count_distinct_change_sets():
+    s = paired_sums
+    axes = 'abcd'
+    sets = [set(p for p, b in zip(axes, bits, strict=True) if b)
+            for bits in product((False, True), repeat=len(axes))]
+
+    def move(change, image, needs):
+        return s.Move(change, 'y', 'x', image, frozenset(needs), 'fixture')
+
+    # Mutually dependent, redundant and alternative suppliers. In particular
+    # the open and closed moves for a cannot be used as a single clopen map.
+    moves = [move('a', s.OPEN, 'b'), move('a', s.CLOSED, 'b'),
+             move('a', s.LOCAL, 'bc'), move('b', s.OPEN, 'a'),
+             move('c', s.LOCAL, ''), move('c', s.CLOSED, 'ab'),
+             move('d', s.CLOSED, 'a'), move('d', s.CLOSED, 'c')]
+    kept = s._undominated([*moves, moves[0]])
+    assert len(kept) == len(moves) - 1
+    for required in s.PATTERNS.values():
+        def realisable(x, y):
+            return all(any(m.change == p and m.needs <= x and required <= m.image
+                           for m in moves) for p in y - x)
+
+        expected = sum(realisable(x, y) for x, y in product(sets, repeat=2))
+        assert s.count_pairs(axes, kept, required) == expected
+        assert s.count_pairs(axes, moves, required) == expected
+        assert s.count_pairs(axes, [], required) == 3**len(axes)
+    for bad in (move('e', s.OPEN, ''), move('a', s.OPEN, 'e')):
+        with pytest.raises(ValueError, match='projection'):
+            s.count_pairs(axes, [bad], s.OPEN)
+
+
+def test_paired_sums_preserve_image_guarantees_in_products():
+    s = paired_sums
+    extensions = list(s._extensions('product(product(a,b),c)',
+                                    [('open-extension', s.OPEN, 'lemma')]))
+    assert len(extensions) == 6
+    assert ('product(product(a,open-extension(b)),c)', s.OPEN, 'left/right/lemma') in extensions
+    assert ('product(open-extension(product(product(a,b),c)),pointed-sign-triples)',
+            s.LOCAL, 'lemma/closed-point') in extensions

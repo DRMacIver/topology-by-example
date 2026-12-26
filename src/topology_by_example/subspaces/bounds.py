@@ -7,14 +7,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 from functools import lru_cache
-import json
 
 from pysat.solvers import Solver
-
-from .. import REPO_ROOT
-from ..cube_recipes import replay
-from ..finite_sums import EMPTY, EULER, GROUPS, HFPP
-from ..profile_dag import OperatorEngine, extract_theory_cnf
 
 
 def index_rows(rows, ids):
@@ -45,33 +39,6 @@ def packing(rows, ids, support):
 
 def distinct(rows, ids, support):
     return sum(1 for _ in packing(rows, ids, support))
-
-
-def sum_bound(content, props):
-    """Nested marked sums. See Wip/Subspaces/MarkedSums and notes/subspaces.
-
-    Each change has three choices, absent from both, present in X only, or
-    present in both. The marker and Euler switches are independent on BOTH
-    spaces. Identity and empty inclusions give disjoint extra classes.
-    """
-    certificate = json.loads((REPO_ROOT / 'notes/full-cubes/orbit-h34.json').read_text())
-    changes = set(certificate['changes'])
-    if (set(certificate) != {'marker', 'changes', 'euler'} or certificate['euler'] is not True
-            or not set(GROUPS) <= changes):
-        # With both group axes the replay checks finite clopens on every input.
-        # In particular it cannot use the repeated compact-open exception.
-        raise ValueError('Expected a marked Euler cube with both group axes')
-    with OperatorEngine(content, extract_theory_cnf(content)) as engine:
-        neutral = replay(engine, certificate)
-    if neutral.keys() != changes | {HFPP, EULER}:
-        raise ValueError('Unexpected axes in the marked sum certificate')
-    axes = sorted(neutral.keys() & set(props))
-    laws = {p: neutral[p] for p in axes if p in changes}
-    k, d = len(laws), len(axes)
-    count = 3**k * 4**(d-k) + 2**d
-    if EMPTY in props:
-        count += 2**d + 1  # Also include ∅ in ∅.
-    return count, axes, laws
 
 
 def projections(theory, ids):

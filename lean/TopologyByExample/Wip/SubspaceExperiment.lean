@@ -22,6 +22,7 @@ public import TopologyByExample.Wip.Subspaces.FSpace
 public import TopologyByExample.Wip.Subspaces.Grid
 public import TopologyByExample.Wip.Subspaces.Leaves
 public import TopologyByExample.Wip.Subspaces.MarkedSums
+public import TopologyByExample.Wip.Subspaces.PairSeeds
 public import TopologyByExample.Wip.Subspaces.Rationals
 public import TopologyByExample.Wip.Subspaces.Retract
 public import TopologyByExample.Wip.Subspaces.Shifts

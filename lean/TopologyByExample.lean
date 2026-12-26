@@ -4484,6 +4484,7 @@ public import TopologyByExample.Theorems.Subspaces.Remainder
 public import TopologyByExample.Theorems.Subspaces.Saturation
 public import TopologyByExample.Theorems.Subspaces.Selection
 public import TopologyByExample.Theorems.Subspaces.Separation
+public import TopologyByExample.Theorems.Subspaces.Sums
 public import TopologyByExample.Theorems.Subspaces.Symmetric
 public import TopologyByExample.Theorems.Subspaces.Traces
 public import TopologyByExample.Theorems.Subspaces.Ultrafilters
