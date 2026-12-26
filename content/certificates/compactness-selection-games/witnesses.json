@@ -17204,6 +17204,46 @@
     {
       "pattern": "1101111011100111111111111",
       "recipe": "ranked-block-compactification"
+    },
+    {
+      "pattern": "0000000000101110101000000",
+      "recipe": "sum(rational-height-lines, wedge-cylinder)"
+    },
+    {
+      "pattern": "1000000000101110101000000",
+      "recipe": "sum(rational-height-lines, plane)"
+    },
+    {
+      "pattern": "0000000000101111111000000",
+      "recipe": "sum(rational-height-lines, ray-tip)"
+    },
+    {
+      "pattern": "1000000000101111111000000",
+      "recipe": "rational-height-lines"
+    },
+    {
+      "pattern": "0000000000101110101000010",
+      "recipe": "sum(plane, private-extension(rational-height-lines))"
+    },
+    {
+      "pattern": "1000000000101110101000010",
+      "recipe": "sum(plane, alexandroff-duplicate(rational-height-lines))"
+    },
+    {
+      "pattern": "0000000000101111111000010",
+      "recipe": "private-extension(rational-height-lines)"
+    },
+    {
+      "pattern": "1000000000101111111000010",
+      "recipe": "alexandroff-duplicate(rational-height-lines)"
+    },
+    {
+      "pattern": "0000000000101110101000011",
+      "recipe": "sum(plane, closed-extension(rational-height-lines))"
+    },
+    {
+      "pattern": "0000000000101111111000011",
+      "recipe": "closed-extension(rational-height-lines)"
     }
   ]
 }
