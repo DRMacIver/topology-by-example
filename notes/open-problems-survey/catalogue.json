@@ -331452,7 +331452,7 @@
       "literature_search": "We checked the abstract of V. V. Fedorchuk and E. V. Osipov, Certain classes of weakly infinite-dimensional spaces and topological games (2008), doi:10.1016/j.topol.2007.11.007. It reports equality of the weak transfinite dimensions. We have not checked the detailed conventions against this formulation."
     },
     {
-      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff.SmallEfimovWithSouslinTree",
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SmallEfimovWithSouslinTree",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/CompactHausdorff.lean",
       "lean_line": 544,
