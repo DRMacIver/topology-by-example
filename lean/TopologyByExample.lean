@@ -320,6 +320,7 @@ public import TopologyByExample.Forcing.Boolean.Label.Relabel
 public import TopologyByExample.Forcing.Boolean.Label.Selection
 public import TopologyByExample.Forcing.Boolean.Label.Table
 public import TopologyByExample.Forcing.Boolean.Label.Total
+public import TopologyByExample.Forcing.Boolean.Definable
 public import TopologyByExample.Forcing.Boolean.Language
 public import TopologyByExample.Forcing.Boolean.Lottery.Atomic
 public import TopologyByExample.Forcing.Boolean.Lottery.Coin
