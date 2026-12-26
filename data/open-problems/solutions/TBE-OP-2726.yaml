@@ -15,5 +15,8 @@ notes: >-
   readings. The corrections converge uniformly. A continuous curve onto
   three-dimensional space with a right inverse continuous at zero recovers
   the remaining values at isolated points. Neither completeness nor
-  separability is required.
+  separability is required. The map is not claimed to be linear. The compact
+  case was already known: M. Krupski and W. Marciszewski,
+  https://arxiv.org/abs/1503.04229, Proposition 5.4. The question for all
+  Tychonoff spaces (TBE-OP-4383) is not settled here.
 points: 60
