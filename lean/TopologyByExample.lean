@@ -589,6 +589,7 @@ public import TopologyByExample.Forcing.Bridge.BorelInSyntax
 public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.CanjarIteration.Cardinals
+public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.CanjarIteration.Ground
 public import TopologyByExample.Forcing.CanjarIteration.Model
@@ -1131,7 +1132,6 @@ public import TopologyByExample.Forcing.CompactnessFails.LabelRows
 public import TopologyByExample.Forcing.CompactnessFails.Late
 public import TopologyByExample.Forcing.CompactnessFails.Levels
 public import TopologyByExample.Forcing.CompactnessFails.LongFamily
-public import TopologyByExample.Forcing.CompactnessFails.NarrowCopy
 public import TopologyByExample.Forcing.CompactnessFails.NoSouslin
 public import TopologyByExample.Forcing.CompactnessFails.QSet
 public import TopologyByExample.Forcing.CompactnessFails.RandomGeneric
@@ -2314,7 +2314,6 @@ public import TopologyByExample.Forcing.MixedIteration.Souslin
 public import TopologyByExample.Forcing.MixedIteration.Stages
 public import TopologyByExample.Forcing.NarrowColumns.ChainCondition
 public import TopologyByExample.Forcing.NarrowColumns.ClosedStage
-public import TopologyByExample.Forcing.NarrowColumns.Closure
 public import TopologyByExample.Forcing.NarrowColumns.Codes
 public import TopologyByExample.Forcing.NarrowColumns.CoherentBook
 public import TopologyByExample.Forcing.NarrowColumns.CoherentMartin
@@ -2322,7 +2321,6 @@ public import TopologyByExample.Forcing.NarrowColumns.CoherentProduct
 public import TopologyByExample.Forcing.NarrowColumns.Columns
 public import TopologyByExample.Forcing.NarrowColumns.Frame
 public import TopologyByExample.Forcing.NarrowColumns.Iterations
-public import TopologyByExample.Forcing.NarrowColumns.Preservation
 public import TopologyByExample.Forcing.NarrowColumns.Projection
 public import TopologyByExample.Forcing.NarrowColumns.Pseudo
 public import TopologyByExample.Forcing.NarrowColumns.Quotient

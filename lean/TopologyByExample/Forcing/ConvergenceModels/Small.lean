@@ -19,14 +19,19 @@ import TopologyByExample.Forcing.Layer015
 /-!
 # Testing columns after forcing with a small poset which adds no reals
 
-Let `P` be a poset of size at most `ℵ₁` which adds no sets of naturals, in a model `M` of
-`𝔠 = ℵ₂`. If in `M` every free filter and every dense family are tested by `ℵ₁` sets, then
-this also holds after forcing with `P`. Each condition `s` determines the filter of the sets which
-it forces into the given filter, and the family of the sets which some stronger condition forces
-into the given dense family. In the extension take the union of the families testing these pairs.
+Let `κ` be an infinite cardinal of a model `M`, and let `P` be a poset of size at most `κ` which
+adds no sets of naturals. If in `M` every free filter and every dense family are tested by `κ`
+sets, then this also holds after forcing with `P`. Each condition `s` determines the filter of the
+sets which it forces into the given filter, and the family of the sets which some stronger
+condition forces into the given dense family. In the extension take the union of the families
+testing these pairs.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+* `SplittingColumns.BoundedTestsIn.extend`: the statement for `κ`;
+* `SplittingColumns.SmallTestsIn.extend`: the case `κ = ℵ₁`;
+* `SplittingColumns.splittingColumnsIn_iff`: the splitting columns condition if `𝔠 = ℵ₂`.
+
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -37,11 +42,15 @@ namespace TopologyByExample.Forcing.SplittingColumns
 
 open TransitiveModel RowHitting CohenSymmetry PartitionForcing
 
+/-- Every free filter and dense family can be tested by at most `κ` sets. -/
+@[expose] def BoundedTestsIn (M : Set ZFSet.{u}) [TransitiveModel M] (κ : ZFSet.{u}) : Prop :=
+  ∀ F ∈ M, ∀ K ∈ M, FreeFilterIn M F → K ⊆ powersetIn M ZFSet.omega → DenseFamilyIn M K →
+    ∃ C ∈ M, C ⊆ powersetIn M ZFSet.omega ∧ HasInjectionIn M C κ ∧ TestsIn M F K C
+
 /-- Every free filter and every dense family of infinite sets of naturals are tested by at most
 `ℵ₁` sets. -/
 @[expose] def SmallTestsIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
-  ∀ F ∈ M, ∀ K ∈ M, FreeFilterIn M F → K ⊆ powersetIn M ZFSet.omega → DenseFamilyIn M K →
-    ∃ C ∈ M, C ⊆ powersetIn M ZFSet.omega ∧ HasInjectionIn M C (aleph1In M) ∧ TestsIn M F K C
+  BoundedTestsIn M (aleph1In M)
 
 /-- A set of size less than `𝔠 = ℵ₂` has size at most `ℵ₁`, and conversely. -/
 theorem not_continuum_le_iff {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -142,22 +151,19 @@ private theorem tests_def : PureFormula fun (_ : Set ZFSet.{u}) ρ ↦
     ρ 1 ∈ ρ 0 ∧ ∀ E ∈ ρ 2, E ∈ ρ 0 :=
   ((PureDelta0.mem 1 0).and (.ball 2 (.mem 0 1))).toPureFormula
 
-/-- **Forcing with a small poset which adds no reals.** If every free filter and every dense family
-are tested by `ℵ₁` sets, then this holds after forcing with a poset of size at most `ℵ₁` which
-adds no sets of naturals and preserves `ω₁`. -/
-theorem SmallTestsIn.extend (h : SmallTestsIn M.carrier)
-    (hP1 : HasInjectionIn M.carrier P.P (aleph1In M.carrier))
+/-- Small forcing adding no reals preserves the bound on the size of testing families. -/
+theorem BoundedTestsIn.extend {κ : ZFSet.{u}} (h : BoundedTestsIn M.carrier κ)
+    (hκ : κ ∈ M.carrier) (hcard : IsCardinalIn M.carrier κ) (hωκ : ZFSet.omega ⊆ κ)
+    (hPκ : HasInjectionIn M.carrier P.P κ)
     (hreal : ∀ H, ∀ hH : IsGeneric P H, powersetIn (M.extend P hH).carrier ZFSet.omega =
       powersetIn M.carrier ZFSet.omega)
-    (hG : IsGeneric P G) (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
-    SmallTestsIn (M.extend P hG).carrier := by
+    (hG : IsGeneric P G) : BoundedTestsIn (M.extend P hG).carrier κ := by
   rintro _ ⟨σ, hσ, hσn, rfl⟩ _ ⟨τ, hτ, hτn, rfl⟩ hF - hK
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hP := P.P_mem
   let R := powersetIn M.carrier ZFSet.omega
   have hR : R ∈ M.carrier := powersetIn_mem hω
   have hRR := powersetIn_mem (M := M.carrier) hR
-  have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have mR {x : ZFSet.{u}} : x ∈ R ↔ x ∈ M.carrier ∧ x ⊆ ZFSet.omega := mem_powersetIn hω
   have hMN {H} (hH : IsGeneric P H) : M.carrier ⊆ (M.extend P hH).carrier :=
     subset_genericExtension P hH.one_mem
@@ -197,7 +203,7 @@ theorem SmallTestsIn.extend (h : SmallTestsIn M.carrier)
   -- The ground model families given by a condition.
   let F (s : ZFSet.{u}) := ZFSet.sep (fun x ↦ D s x σ) R
   let K (s : ZFSet.{u}) := ZFSet.sep (fun x ↦ ∃ r ∈ P.P, P.Le r s ∧ D r x τ) R
-  let T (s C : ZFSet.{u}) : Prop := HasInjectionIn M.carrier C (aleph1In M.carrier) ∧
+  let T (s C : ZFSet.{u}) : Prop := HasInjectionIn M.carrier C κ ∧
     ∀ A ∈ R, D s A σ → ∀ B ∈ R, (∀ E ∈ C, B ⊆ E → D s E σ) →
       ∃ X ∈ R, (∃ r ∈ P.P, P.Le r s ∧ D r X τ) ∧ MeetsBoth X A B
   have hle : Definable2 M.carrier (fun r s ↦ P.Le r s) :=
@@ -266,15 +272,14 @@ theorem SmallTestsIn.extend (h : SmallTestsIn M.carrier)
     obtain ⟨y, hy, hx⟩ := ZFSet.mem_sUnion.mp hx
     obtain ⟨s, hs⟩ := mem_ran.mp hy
     exact ((mem_powersetIn hR).mp (ZFSet.pair_mem_prod.mp (hdf.1 hs)).2).2 hx
-  have hC1 : HasInjectionIn M.carrier C (aleph1In M.carrier) :=
-    hasInjectionIn_sUnion_of_indexed_card h1M isCardinalIn_aleph1In omega_subset_aleph1In hS
-      (hasInjectionIn_trans hS hP h1M (hasInjectionIn_of_subset hS ZFSet.sep_subset) hP1) hd
+  have hCκ : HasInjectionIn M.carrier C κ :=
+    hasInjectionIn_sUnion_of_indexed_card hκ hcard hωκ hS
+      (hasInjectionIn_trans hS hP hκ (hasInjectionIn_of_subset hS ZFSet.sep_subset) hPκ) hd
       (isFunction_of_isFunc hdf) (dom_eq_of_isFunc hdf) fun s hs ↦ (hdT hs).1
   refine ⟨C, hMN hG hC, ?_, ?_, fun A hA B hB hBω hBC ↦ ?_⟩
   · rw [hreal G hG]
     exact hCR
-  · rw [h1]
-    obtain ⟨i, hi, hii⟩ := hC1
+  · obtain ⟨i, hi, hii⟩ := hCκ
     exact ⟨i, hMN hG hi, hii⟩
   have hσN : val G σ ∈ (M.extend P hG).carrier := ⟨σ, hσ, hσn, rfl⟩
   have hAω := (hF.2.1 A hA).1
@@ -308,6 +313,19 @@ theorem SmallTestsIn.extend (h : SmallTestsIn M.carrier)
           (hqt hH h).2 E (ZFSet.mem_sep.mpr ⟨hEC, hBE⟩)
     exact ⟨r, hr, hrt, X, hX, hrX, hXm⟩
   exact ⟨X, (hDi (hG.subset hrG) hrX.1 hτ hτn).mp hrX G hG hrG, hX⟩
+
+/-- **Forcing with a small poset which adds no reals.** If every free filter and every dense family
+are tested by `ℵ₁` sets, then this holds after forcing with a poset of size at most `ℵ₁` which
+adds no sets of naturals and preserves `ω₁`. -/
+theorem SmallTestsIn.extend (h : SmallTestsIn M.carrier)
+    (hP1 : HasInjectionIn M.carrier P.P (aleph1In M.carrier))
+    (hreal : ∀ H, ∀ hH : IsGeneric P H, powersetIn (M.extend P hH).carrier ZFSet.omega =
+      powersetIn M.carrier ZFSet.omega)
+    (hG : IsGeneric P G) (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
+    SmallTestsIn (M.extend P hG).carrier := by
+  unfold SmallTestsIn
+  exact h1 ▸ BoundedTestsIn.extend h aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hP1
+    hreal hG
 
 end Forced
 

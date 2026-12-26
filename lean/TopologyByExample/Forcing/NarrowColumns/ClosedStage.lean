@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NarrowColumns.Closure
+public import TopologyByExample.Forcing.Miller.ReflectClosure
 public import TopologyByExample.Forcing.Layer009
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -79,7 +79,7 @@ theorem exists_closed_stage (hL : L = aleph3In W) (hA : A ∈ W)
         (ZFSet.mem_insert _ _) hp⟩
     · exact ⟨_, hl.2.2 _ hα, ZFSet.mem_insert _ _, hup α hα β hβ _ (hl.2.2 _ hα)
         (ZFSet.mem_insert_of_mem _ h) hp⟩
-  obtain ⟨ζ, hζ, hlζ, hb, hc⟩ := exists_regular_closure h2 aleph1In_mem_aleph2In
+  obtain ⟨ζ, hζ, hlζ, hb, hc⟩ := MillerReflect.exists_regular_closure h2 aleph1In_mem_aleph2In
     aleph3In_mem h3 aleph2In_mem isLimitOrdinal_aleph2In h23 hP hex hup
   refine ⟨ζ, hζ, hlζ, hb, fun β hβ x hx hbx ↦ ?_⟩
   obtain ⟨γ, hγ, hβγ, hp⟩ := hc β hβ
