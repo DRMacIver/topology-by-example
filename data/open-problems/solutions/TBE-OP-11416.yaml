@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11416
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11416_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH, the condensed Luzin set with countable deletions is ω-Rothberger. Every
+  countable subset is closed, so compact subsets are finite and the space is
+  k-Rothberger. Its coarser metric topology gives a Gδ diagonal. A countable set dense
+  in the coarser topology is closed discrete in the refinement. For any indexed choice
+  of open neighbourhoods of its points, each tail has dense union. The Baire theorem
+  rules out point finiteness, hence metacompactness. This proves the positive
+  consistency direction.

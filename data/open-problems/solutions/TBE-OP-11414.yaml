@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11414
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11414
+points: 10
+notes: >-
+  Moore’s L-space is a continuous image of the Rothberger paired Moore space. Allow
+  countable deletions from open sets. This preserves Hausdorffness and the Rothberger
+  property, while hereditary Lindelöfness and countable tightness of the original
+  topology force every regular subspace of the refinement to be countable. The
+  underlying set is uncountable, so the refinement cannot be countable-dimensional.
