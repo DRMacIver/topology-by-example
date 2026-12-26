@@ -776,6 +776,12 @@ directions to the checked CH models. Check their types with
 under CH that a metrizable Menger space can fail the ω-Menger property
 and have a non-Menger square.
 
+`Spaces/CoherentTraces.lean` topologises the countable ordinals using a coherent family
+of finite-to-one functions, and proves that points are Gδ. `Spaces/CoherentTraceHausdorff.lean`
+shows that its Hausdorff subspaces are countable, and `Spaces/CoherentTraceSelection.lean`
+that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the product of an
+ω-Rothberger space with a countable space is ω-Rothberger.
+
 ## Files
 
 - `TopologyByExample/Sanity.lean`: trivial instance-search facts that check the toolchain.
