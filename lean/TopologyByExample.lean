@@ -372,6 +372,7 @@ public import TopologyByExample.Forcing.Boolean.Reading.BorelSize
 public import TopologyByExample.Forcing.Boolean.Reading.DirectLimit
 public import TopologyByExample.Forcing.Boolean.Reading.DirectSystem
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
+public import TopologyByExample.Forcing.Boolean.Reading.NiceName
 public import TopologyByExample.Forcing.Boolean.Reading.ProdCCC
 public import TopologyByExample.Forcing.Boolean.Recipe
 public import TopologyByExample.Forcing.Boolean.RegularOpen
