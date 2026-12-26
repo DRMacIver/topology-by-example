@@ -49,7 +49,9 @@ theorem word_type (n : ℕ) (d : Arm) (j : ℕ) :
   rw [word]
   split
   · exact .inr rfl
-  · exact h _
+  · split
+    · exact h _
+    · exact stem_type _ _ _
 
 /-- Pairs of input radii on the designated arm and the reference blue arm. -/
 def radialSquare (n : ℕ) (p : Peak) : Set (ℝ × ℝ) :=
