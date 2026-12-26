@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Labels
-public import TopologyByExample.Forcing.FilterLaver.StemListing
-import TopologyByExample.Forcing.FilterLaver.StemChoose
+public import TopologyByExample.Forcing.StemForcing.Listing
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -15,10 +13,9 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 # States of the construction in the ambient model
 
 A state consists of a finite sequence, a condition in the submodel with this stem, and a good state
-  for the
-limits of the relative measures along the successors of the stem. The states form a set in the
-ambient model. At each immediate
-successor there is a condition below which a given dense set of the submodel is predense.
+for the limits of the relative measures along the successors of the stem. The states form a set in
+the ambient model. At each immediate successor there is a condition below which a given dense set of
+the submodel is predense.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -27,6 +24,16 @@ David R. MacIver.
 @[expose] public noncomputable section
 
 universe u
+
+namespace TopologyByExample.Forcing.RandomKept
+
+open PartitionTight MeasuredQSet Encodable
+
+/-- The data of a state. -/
+def stateData (x : Stage) (d : ℕ → Str → ℝ) : ZFSet.{u} :=
+  ZFSet.pair (zfNat (encode x)) (natSet (RandomKept.tab d))
+
+end TopologyByExample.Forcing.RandomKept
 
 namespace TopologyByExample.Forcing.RandomKept.Stem
 

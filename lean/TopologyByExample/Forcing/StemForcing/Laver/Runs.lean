@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.LaverDecision
-public import TopologyByExample.Forcing.Miller.Tree
+public import TopologyByExample.Forcing.StemForcing.Laver.Reading
+import TopologyByExample.Forcing.Miller.Tree
+import TopologyByExample.Forcing.Proper.LaverDecision
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.Internal.PairSelector
 import TopologyByExample.Forcing.Internal.Reachability
@@ -31,27 +32,11 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.RandomKept
+namespace TopologyByExample.Forcing.RandomKept.Stem
 
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {L Z v C z : ZFSet.{u}}
-
-/-- A state with node `v`, tree `C` and data `z`. -/
-abbrev lstate (v C z : ZFSet.{u}) : ZFSet.{u} := ZFSet.pair v (ZFSet.pair C z)
-
-/-- The set `L` consists of states whose trees have the node as their stem. -/
-structure LaverLabels (V : Set ZFSet.{u}) [TransitiveModel V] (L Z : ZFSet.{u}) : Prop where
-  mem : L ∈ V
-  data : Z ∈ V
-  sub : L ⊆ ZFSet.prod (finSeqs ZFSet.omega) (ZFSet.prod (laverP V) Z)
-  stem : ∀ {v C z}, lstate v C z ∈ L → IsLaverStem C v
-
-/-- The components of two equal states are equal. -/
-theorem lstate_inj {v' C' z' : ZFSet.{u}} (h : lstate v C z = lstate v' C' z') :
-    v = v' ∧ C = C' ∧ z = z' := by
-  obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp h
-  exact ⟨h1, ZFSet.pair_inj.mp h2⟩
 
 omit [TransitiveModel V] in
 private theorem snoc_inj {s t i j : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.omega)
@@ -245,7 +230,7 @@ private theorem length {n₀ : ℕ} (h₀ : dom v₀ = zfNat n₀) (n : ℕ) : �
 end Nest
 
 /-- The states which are reached by selected steps. -/
-private theorem exists_nest (h : LaverLabels V L Z)
+private theorem exists_nest (h : Labels (laverPoset V) (LaverStem V) L Z)
     {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable3 V R)
     (hstep : ∀ k ∈ ZFSet.omega, ∀ v C z, lstate v C z ∈ L → ∀ n ∈ ZFSet.omega,
       ∃ j ∈ ZFSet.omega, n ∈ j ∧ ∃ C' z', lstate (snoc v j) C' z' ∈ L ∧ C' ⊆ C ∧
@@ -336,16 +321,16 @@ private theorem exists_nest (h : LaverLabels V L Z)
   exact ⟨W, hW, E, hE, hT, (hWr _ hx₀).mpr (.inl rfl), hWA, fun he ↦ (hEstep he).2.2.2.2, hsucc⟩
 
 /-- **Fusion along definable steps.** -/
-theorem exists_run (h : LaverLabels V L Z) {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-    (hR : Definable3 V R)
+theorem exists_laver_run (h : Labels (laverPoset V) (LaverStem V) L Z)
+    {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable3 V R)
     (hstep : ∀ k ∈ ZFSet.omega, ∀ v C z, lstate v C z ∈ L → ∀ n ∈ ZFSet.omega,
       ∃ j ∈ ZFSet.omega, n ∈ j ∧ ∃ C' z', lstate (snoc v j) C' z' ∈ L ∧ C' ⊆ C ∧
         R k (lstate v C z) (lstate (snoc v j) C' z'))
     {v₀ C₀ z₀ : ZFSet.{u}} (h₀ : lstate v₀ C₀ z₀ ∈ L) :
-    ∃ q, (laverPoset V).Le q C₀ ∧ IsLaverStem q v₀ ∧ ∀ G, IsGeneric (laverPoset V) G → q ∈ G →
+    ∃ q, (laverPoset V).Le q C₀ ∧ LaverStem V q v₀ ∧ ∀ G, IsGeneric (laverPoset V) G → q ∈ G →
       ∃ s : ℕ → ZFSet.{u}, s 0 = lstate v₀ C₀ z₀ ∧ ∀ k, s k ∈ L ∧
         (∃ v C z, s k = lstate v C z ∧ C ∈ G) ∧ R (zfNat k) (s k) (s (k + 1)) ∧
-          ∀ p ∈ G, ∃ n ≥ k, ∃ v C z, s n = lstate v C z ∧ ∃ p' ∈ G, IsLaverStem p' v ∧
+          ∀ p ∈ G, ∃ n ≥ k, ∃ v C z, s n = lstate v C z ∧ ∃ p' ∈ G, LaverStem V p' v ∧
             (laverPoset V).Le p' p ∧ (laverPoset V).Le p' C := by
   have hω := omega_mem (M := V)
   have hF := finSeqs_mem_of_mem hω
@@ -369,13 +354,13 @@ theorem exists_run (h : LaverLabels V L Z) {R : ZFSet.{u} → ZFSet.{u} → ZFSe
       obtain ⟨-, hC, hz⟩ := hmem hxL
       exact ⟨_, hx, k, hk, C, hC, z, hz, rfl⟩
   have hC₀ : IsLaverTree V C₀ := mem_laverP.mp (hmem h₀).2.1
-  obtain ⟨q, hqC, hqs, hqQ⟩ := laver_prune hC₀ (h.stem h₀) hQ (hQi.mpr ⟨_, _, _, hx₀W⟩)
+  obtain ⟨q, hqC, hqs, hqQ⟩ := laver_prune hC₀ (h.stem h₀).2 hQ (hQi.mpr ⟨_, _, _, hx₀W⟩)
     fun t _ _ hQt n hn ↦ by
       obtain ⟨k, C, z, hx⟩ := hQi.mp hQt
       obtain ⟨j, hj, hnj, C', z', hy⟩ := hsucc hx n hn
-      exact ⟨j, hj, hnj, hT.nested' hx₀W hy (hT.above' hy) (h.stem (hWL hy).2).1,
+      exact ⟨j, hj, hnj, hT.nested' hx₀W hy (hT.above' hy) (h.stem (hWL hy).2).2.1,
         hQi.mpr ⟨_, _, _, hy⟩⟩
-  refine ⟨q, hqC, hqs, fun G hG hqG ↦ ?_⟩
+  refine ⟨q, hqC, ⟨hqC.mem_left, hqs⟩, fun G hG hqG ↦ ?_⟩
   have hle := definable_le (laverPoset V)
   have hnext (k : ℕ) (x : ZFSet.{u}) (hx : ZFSet.pair (zfNat k) x ∈ W ∧ ∃ v C z,
       x = lstate v C z ∧ C ∈ G) : ∃ y, (ZFSet.pair (zfNat (k + 1)) y ∈ W ∧ ∃ v C z,
@@ -400,7 +385,7 @@ theorem exists_run (h : LaverLabels V L Z) {R : ZFSet.{u} → ZFSet.{u} → ZFSe
         obtain ⟨htT, -, htC⟩ := laverPoset_le_iff.mp (ht.trans hrC)
         have htq := (laverPoset_le_iff.mp (ht.trans hrq)).2.2
         obtain ⟨u, hu⟩ := htT.2.2.2
-        have hvu := hu.subset_of_tree_subset (mem_laverP.mp hCP).2.1 htC (h.stem (hWL hx).2)
+        have hvu := hu.subset_of_tree_subset (mem_laverP.mp hCP).2.1 htC (h.stem (hWL hx).2).2
         -- a node of `t` which properly extends `v`
         obtain ⟨w, hw, j, hj, hjw⟩ : ∃ w ∈ t, ∃ j ∈ ZFSet.omega, snoc v j ⊆ w := by
           obtain ⟨j, hj, -, hjt⟩ := hu.2.2 u hu.1 (fun _ h ↦ h) _ ZFSet.omega_zero
@@ -439,11 +424,11 @@ theorem exists_run (h : LaverLabels V L Z) {R : ZFSet.{u} → ZFSet.{u} → ZFSe
             · exact (isLaverTree_laverSubtree htT hu hvt h1).1
         have hsub : laverSubtree t (snoc v j) ⊆ C' := fun w hw ↦ by
           obtain ⟨hwt, hw'⟩ := ZFSet.mem_sep.mp hw
-          have hst := h.stem hy2
+          have hst := (h.stem hy2).2
           rcases hw' with h1 | h1
           · exact (mem_laverP.mp hC').prefix_mem hst.1 (htT.2.1 hwt) h1
           · obtain ⟨l, D', a, hwW⟩ := hQi.mp (hqQ _ (htq hwt) fun _ ha ↦ h1 (hv₀ ha))
-            exact hT.nested' hy hwW h1 (h.stem (hWL hwW).2).1
+            exact hT.nested' hy hwW h1 (h.stem (hWL hwW).2).2.1
         exact ⟨laverSubtree t (snoc v j), mem_laverP.mpr hCt,
           laverPoset_le_iff.mpr ⟨hCt, htT, laverSubtree_subset _ _⟩, _, hy, j, hj, C', hC', z', hz',
           rfl, hE', laverPoset_le_iff.mpr ⟨hCt, mem_laverP.mp hC', hsub⟩⟩
@@ -473,7 +458,7 @@ theorem exists_run (h : LaverLabels V L Z) {R : ZFSet.{u} → ZFSet.{u} → ZFSe
   obtain ⟨hpt, hqt, hpq⟩ := laverPoset_le_iff.mp h6
   obtain ⟨r, hr⟩ := hpt.2.2.2
   obtain ⟨hCt, hpC⟩ := (laverPoset_le_iff.mp (h5.trans h3)).2
-  have hvr := hr.subset_of_tree_subset hCt.2.1 hpC (h.stem (hWL hsW).2)
+  have hvr := hr.subset_of_tree_subset hCt.2.1 hpC (h.stem (hWL hsW).2).2
   obtain ⟨n₀, hn₀⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega (hmem h₀).1)
   have hv₀ : v₀ ⊆ r := fun _ ha ↦ hvr (hT.above' hsW ha)
   obtain ⟨l, D', a, hrW⟩ := hQi.mp (hqQ r (hpq hr.1) hv₀)
@@ -486,21 +471,22 @@ theorem exists_run (h : LaverLabels V L Z) {R : ZFSet.{u} → ZFSet.{u} → ZFSe
   have hpD : (laverPoset V).Le p' D' := by
     refine laverPoset_le_iff.mpr ⟨hpt, hDt, fun w hw ↦ ?_⟩
     rcases hr.2.1 w hw with h7 | h7
-    · exact hDt.prefix_mem (h.stem (hWL hrW).2).1 (hpt.2.1 hw) h7
+    · exact hDt.prefix_mem (h.stem (hWL hrW).2).2.1 (hpt.2.1 hw) h7
     · obtain ⟨_, _, _, hwW⟩ := hQi.mp (hqQ w (hpq hw) fun _ ha ↦ h7 (hv₀ ha))
-      exact hT.nested' hrW hwW h7 (h.stem (hWL hwW).2).1
+      exact hT.nested' hrW hwW h7 (h.stem (hWL hwW).2).2.1
   obtain ⟨hnW, w, D, b, hsn', hDG⟩ := (s n).property
   rw [hsn'] at hnW
-  have hst := h.stem (hWL hnW).2
+  have hst := (h.stem (hWL hnW).2).2
   obtain ⟨i, hi⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega (hmem (hWL hnW).2).1)
   obtain ⟨n', hn', hin⟩ := hT.length hn₀ i hnW hi
   obtain rfl := zfNat_injective hn'
   obtain rfl := hG' hDG hst h4 hr (by rw [hi, hm, hin, hmn])
-  refine ⟨n, ?_, w, D, b, hsn', p', h4, hr, h5.trans h2, hT.unique' hnW hrW ▸ hpD⟩
+  refine ⟨n, ?_, w, D, b, hsn', p', h4, ⟨mem_laverP.mpr hpt, hr⟩, h5.trans h2,
+    hT.unique' hnW hrW ▸ hpD⟩
   have h7 : zfNat m' ⊆ (zfNat m : ZFSet.{u}) := by
     rw [← hm, ← hm']
     exact finSeqs_subset_dom_of_subset hvr
   have := zfNat_subset_iff.mp h7
   omega
 
-end TopologyByExample.Forcing.RandomKept
+end TopologyByExample.Forcing.RandomKept.Stem

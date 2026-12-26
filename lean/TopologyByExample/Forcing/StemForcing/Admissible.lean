@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
 public import TopologyByExample.Forcing.RandomGuess.Rates
-public import TopologyByExample.Forcing.RandomKept.Capture
+public import TopologyByExample.Forcing.StemForcing.Capture
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.CreatureQSet.Numbers

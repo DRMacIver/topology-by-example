@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Reading
-public import TopologyByExample.Forcing.RandomKept.Admissible
-public import TopologyByExample.Forcing.RandomKept.State
+public import TopologyByExample.Forcing.StemForcing.Information
+public import TopologyByExample.Forcing.StemForcing.Admissible
+public import TopologyByExample.Forcing.StemForcing.State
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.RandomGuess.RealChoice
 import TopologyByExample.Forcing.RandomGuess.Weight
 
 /-!
@@ -17,7 +18,7 @@ import TopologyByExample.Forcing.RandomGuess.Weight
 A family of densities is given by the set of its dyadic lower bounds. In terms of this set, the
 comparison of the densities with rational numbers is arithmetical, and so is the property that the
 densities stay below a number smaller than one along a point, in the point as additional parameter.
-Hence the states of the recursion for Laver forcing are definable in the model.
+Hence the states of the recursion for forcings with stems are definable in the model.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -127,6 +128,22 @@ def GoodState (a : ℕ → Bool) (S : ℕ → Set ℕ) (d : ℕ → Str → ℝ)
 /-- A code for a point and a sequence of sets. -/
 def pointCode (a : ℕ → Bool) (S : ℕ → Set ℕ) : Set ℕ :=
   {c | (∃ l, encode (0, encode (seg a l)) = c) ∨ ∃ q v, v ∈ S q ∧ encode (1, encode (q, v)) = c}
+
+/-- The code belongs to the family if the point and the sequence are arithmetical. -/
+theorem pointCode_mem (h𝒱 : ArithClosed 𝒱) {S : ℕ → Set ℕ}
+    (ha : Ar 𝒱 fun s : Str ↦ s = seg a s.length) (hS : Ar 𝒱 fun p : ℕ × ℕ ↦ p.2 ∈ S p.1) :
+    pointCode a S ∈ 𝒱 := by
+  obtain ⟨P, hP, h1⟩ : ∃ P : Str → Prop, Ar 𝒱 P ∧ ∀ s, s = seg a s.length ↔ P s :=
+    ⟨_, ha, fun _ ↦ Iff.rfl⟩
+  obtain ⟨Q, hQ, h2⟩ : ∃ Q : ℕ × ℕ → Prop, Ar 𝒱 Q ∧ ∀ q v, v ∈ S q ↔ Q (q, v) :=
+    ⟨_, hS, fun _ _ ↦ Iff.rfl⟩
+  have h3 : Ar 𝒱 fun c : ℕ ↦ (∃ s : Str, P s ∧ encode (0, encode s) = c) ∨
+      ∃ q v : ℕ, Q (q, v) ∧ encode (1, encode (q, v)) = c := by arith h𝒱 [hP, hQ]
+  refine mem_of_ar (h3.of_iff fun c ↦ or_congr ⟨?_, ?_⟩ ?_)
+  · rintro ⟨s, hs, h⟩
+    exact ⟨s.length, by rwa [← (h1 s).mpr hs]⟩
+  · exact fun ⟨l, h⟩ ↦ ⟨_, (h1 _).mp (by simp), h⟩
+  · simp only [h2]
 
 private theorem mem_pointCode_seg {S : ℕ → Set ℕ} {w : Str} :
     encode (0, encode w) ∈ pointCode a S ↔ seg a w.length = w := by

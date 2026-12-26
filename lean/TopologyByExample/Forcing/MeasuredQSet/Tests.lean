@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
-public import TopologyByExample.Forcing.RandomKept.Values
+public import TopologyByExample.Forcing.StemForcing.Values
 public import TopologyByExample.Forcing.RandomGuess.Merge
 public import TopologyByExample.Forcing.RandomGuess.System
 import TopologyByExample.Forcing.RandomGuess.MergeTests

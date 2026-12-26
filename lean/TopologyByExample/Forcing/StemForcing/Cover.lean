@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Density
+public import TopologyByExample.Forcing.StemForcing.Density
 import Mathlib.Algebra.BigOperators.Field
 
 /-!
@@ -103,16 +103,6 @@ theorem cnt_le : ∀ (n : ℕ) (u : Str), cnt L u n ≤ 2 ^ n := by
     have := ih (u ++ [false])
     have := ih (u ++ [true])
     omega
-
-/-- Longer strings are hit as well. -/
-theorem hit_mono (h : s <+: w) : hit L s ≤ hit L w := by
-  unfold hit
-  split_ifs with h1 h2
-  · rfl
-  · obtain ⟨t, ht, hts⟩ := h1
-    exact (h2 ⟨t, ht, hts.trans h⟩).elim
-  · exact Nat.zero_le _
-  · rfl
 
 /-- The relative measures form a density. -/
 theorem isDensity_dens (L : List Str) : IsDensity (dens L) := by

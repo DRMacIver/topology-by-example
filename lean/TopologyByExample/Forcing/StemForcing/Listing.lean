@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Choose
-public import TopologyByExample.Forcing.RandomKept.Rows
+public import TopologyByExample.Forcing.StemForcing.Choose
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
 public import TopologyByExample.Forcing.RandomGuess.Tables
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
@@ -32,12 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomKept
 
-open TransitiveModel PartitionTight ProperIteration PPointLimit RandomGuess MeasuredQSet Encodable
-
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {θ N D K p q s t v : ZFSet.{u}}
-  {I : Info.{u}} {r : ℕ → ℕ} {Row : ℕ → ZFSet.{u}} {κ : ℕ}
-
-/-! ### Finitely many decided tests suffice -/
+open PartitionTight RandomGuess MeasuredQSet Encodable
 
 /-- The tests in a finite list. -/
 def Listed (L : List (ℕ × ℕ × Test)) (e m : ℕ) (t : Test) : Prop := (e, m, t) ∈ L
@@ -92,14 +86,13 @@ theorem primrec_testList : Primrec testList := Primrec.option_getD.comp .decode 
 def HitCode (κ n c : ℕ) : Prop := ∃ (j : Index) (w : Str), encode (encode j, w) = c ∧
   j.1.length ≤ κ ∧ (∀ x ∈ testList n, x.1 < κ) ∧ Hit (Listed (testList n)) j w
 
+/-- The codes of the strings hit are given arithmetically. -/
 theorem ar_hitCode {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) :
     Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ HitCode p.1 p.2.1 p.2.2 := by
   have h1 := primrec_testList
   unfold HitCode Hit Long Vals fib Listed
   simp only [Set.mem_ofPred_eq, iff_def]
   arith h𝒩 [h1]
-
-/-! ### Names of open sets -/
 
 /-- The decided tests in the row `e` of `D` are given by the table `Row e`. -/
 def IsList (Row : ℕ → ZFSet.{u}) (D : ZFSet.{u}) : Prop := ∀ (p : ZFSet.{u}) (e m : ℕ) (t : Test),
@@ -112,9 +105,19 @@ def tests : ZFSet.{u} := natSet {n | ∃ t : Test, encode t = n}
 theorem mem_tests {z : ZFSet.{u}} : z ∈ tests ↔ ∃ t : Test, z = zfNat (encode t) :=
   mem_valueTests_A (V := Set.univ) (a := fun _ ↦ false) (S := fun _ ↦ ∅) (d := ∅)
 
+end TopologyByExample.Forcing.RandomKept
+
+namespace TopologyByExample.Forcing.RandomKept.Stem
+
+open TransitiveModel PartitionTight ProperIteration PPointLimit RandomGuess MeasuredQSet Encodable
+
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {ℙ : ForcingPoset M}
+  {St : ZFSet.{u} → ZFSet.{u} → Prop} {θ N D K p q s t v : ZFSet.{u}}
+  {I : Info.{u}} {r : ℕ → ℕ} {Row : ℕ → ZFSet.{u}} {κ : ℕ}
+
 /-- A list of tables satisfies the conditions for tables of rows. -/
-theorem IsList.rows (h : IsList Row D)
-    (hR : ∀ e, Table (laverPoset M) ZFSet.omega tests (rate (r e)) (Row e)) : Rows M r D where
+theorem rows_of_isList (h : IsList Row D)
+    (hR : ∀ e, Table ℙ ZFSet.omega tests (rate (r e)) (Row e)) : Rows ℙ r D where
   down p q e m t hq hp := (h _ _ _ _).mpr ((hR e).down hq ((h _ _ _ _).mp hp))
   unique p e m t t' h1 h2 := encode_injective (zfNat_injective ((hR e).unique ((h _ _ _ _).mp h1)
     ((h _ _ _ _).mp h2)))
@@ -125,8 +128,8 @@ theorem IsList.rows (h : IsList Row D)
     exact ⟨q, hq, t, (h _ _ _ _).mpr h1⟩
 
 /-- The definition of the names of open sets, in terms of finite lists of tests. -/
-theorem mem_nm (hD : ∀ p, Unique (Dec D p)) {c : ℕ} : ZFSet.pair p (zfNat c) ∈ nm M D κ ↔
-    p ∈ laverP M ∧ ∃ n : ℕ, (∀ x ∈ testList n, ZFSet.pair p (zfNat (encode x)) ∈ D) ∧
+theorem mem_nm (hD : ∀ p, Unique (Dec D p)) {c : ℕ} : ZFSet.pair p (zfNat c) ∈ nm ℙ D κ ↔
+    p ∈ ℙ.P ∧ ∃ n : ℕ, (∀ x ∈ testList n, ZFSet.pair p (zfNat (encode x)) ∈ D) ∧
       HitCode κ n c := by
   refine pair_mem_pairSep.trans ⟨?_, ?_⟩
   · rintro ⟨h1, -, j, w, h, h2, h3⟩
@@ -142,15 +145,15 @@ theorem mem_nm (hD : ∀ p, Unique (Dec D p)) {c : ℕ} : ZFSet.pair p (zfNat c)
 
 /-- The names of the open sets form a set in the model, uniformly in the number of rows. -/
 theorem exists_nm_rel (hDM : D ∈ M) (hD : ∀ p, Unique (Dec D p)) : ∃ W ∈ M, ∀ (κ : ℕ) p c,
-    ZFSet.pair (zfNat κ) (ZFSet.pair p c) ∈ W ↔ ZFSet.pair p c ∈ nm M D κ := by
+    ZFSet.pair (zfNat κ) (ZFSet.pair p c) ∈ W ↔ ZFSet.pair p c ∈ nm ℙ D κ := by
   have hA := arithClosed_reals (V := M)
   have h1 := primrec_testList
   obtain ⟨ρ, hρ, hρ'⟩ := exists_rel (M := M) (R := fun n x _ ↦ ∃ y ∈ testList n, encode y = x)
     (by arith hA [h1])
   obtain ⟨σ, hσ, hσ'⟩ := exists_rel (M := M) (ar_hitCode hA)
   have hω := omega_mem (M := M)
-  have hP := laverP_mem (M := M)
-  refine ⟨_, sep_mem_of_definable (P := fun z ↦ ∃ k ∈ ZFSet.omega, ∃ p ∈ laverP M,
+  have hP := ℙ.P_mem
+  refine ⟨_, sep_mem_of_definable (P := fun z ↦ ∃ k ∈ ZFSet.omega, ∃ p ∈ ℙ.P,
     ∃ c ∈ ZFSet.omega, z = ZFSet.pair k (ZFSet.pair p c) ∧ ∃ n ∈ ZFSet.omega,
       (∀ x ∈ ZFSet.omega, ZFSet.pair n (ZFSet.pair x x) ∈ ρ → ZFSet.pair p x ∈ D) ∧
         ZFSet.pair k (ZFSet.pair n c) ∈ σ) (by zfdef)
@@ -179,8 +182,8 @@ theorem exists_nm_rel (hDM : D ∈ M) (hD : ∀ p, Unique (Dec D p)) : ∃ W ∈
       zfNat_mem_omega κ, p, h2, _, h3, rfl, _, zfNat_mem_omega n, key.mpr h4, (hσ' _ _ _).mpr h5⟩
 
 /-- **The names which depend on finitely many rows belong to the submodel.** -/
-theorem LaverModel.nm_mem (h : LaverModel M θ N I) (hL : IsList Row D) (hRow : ∀ e, Row e ∈ N)
-    (hD : ∀ p, Unique (Dec D p)) (κ : ℕ) : nm M D κ ∈ N := by
+theorem StemModel.nm_mem (h : StemModel ℙ St θ N I) (hL : IsList Row D) (hRow : ∀ e, Row e ∈ N)
+    (hD : ∀ p, Unique (Dec D p)) (κ : ℕ) : nm ℙ D κ ∈ N := by
   have hm := h.arith.model
   have hne := h.arith.nonempty
   have hω := h.arith.omega
@@ -188,7 +191,7 @@ theorem LaverModel.nm_mem (h : LaverModel M θ N I) (hL : IsList Row D) (hRow : 
   have hA := h.arith.arithClosed
   -- the first rows
   have hcut (κ : ℕ) : ∃ D' ∈ N, ∀ p (x : ℕ × ℕ × Test), ZFSet.pair p (zfNat (encode x)) ∈ D' ↔
-      p ∈ laverP M ∧ x.1 < κ ∧ ZFSet.pair p (zfNat (encode x)) ∈ D := by
+      p ∈ ℙ.P ∧ x.1 < κ ∧ ZFSet.pair p (zfNat (encode x)) ∈ D := by
     induction κ with
     | zero =>
       refine ⟨_, sep_mem_model hm hω (R := fun z ↦ ¬ z = z) (by bdef hne), fun p x ↦ ?_⟩
@@ -200,7 +203,7 @@ theorem LaverModel.nm_mem (h : LaverModel M θ N I) (hL : IsList Row D) (hRow : 
         encode t = a ∧ encode (κ, m, t) = n) (by arith hA)
       have hR := hRow κ
       refine ⟨_, sep_mem_model hm (prod_mem_submodel hm hP hω) (R := fun z ↦ z ∈ D' ∨
-        ∃ p ∈ laverP M, ∃ n ∈ ZFSet.omega, z = ZFSet.pair p n ∧ ∃ m ∈ ZFSet.omega,
+        ∃ p ∈ ℙ.P, ∃ n ∈ ZFSet.omega, z = ZFSet.pair p n ∧ ∃ m ∈ ZFSet.omega,
           ∃ a ∈ ZFSet.omega, ZFSet.pair m (ZFSet.pair a n) ∈ ρ ∧
             ZFSet.pair p (ZFSet.pair m a) ∈ Row κ) (by bdef hne), fun p ⟨e, m, t⟩ ↦ ?_⟩
       rw [ZFSet.mem_sep, ZFSet.pair_mem_prod, ih]
@@ -228,12 +231,12 @@ theorem LaverModel.nm_mem (h : LaverModel M θ N I) (hL : IsList Row D) (hRow : 
     (by arith hA [h1])
   obtain ⟨σ, hσ, hσ'⟩ := exists_rel_model h.arith (ar_hitCode hA)
   have hk := h.arith.nat κ
-  have h2 := sep_mem_model hm (prod_mem_submodel hm hP hω) (R := fun z ↦ ∃ p ∈ laverP M,
+  have h2 := sep_mem_model hm (prod_mem_submodel hm hP hω) (R := fun z ↦ ∃ p ∈ ℙ.P,
     ∃ c ∈ ZFSet.omega, z = ZFSet.pair p c ∧ ∃ n ∈ ZFSet.omega,
       (∀ x ∈ ZFSet.omega, ZFSet.pair n (ZFSet.pair x x) ∈ ρ → ZFSet.pair p x ∈ D') ∧
         ZFSet.pair (zfNat κ) (ZFSet.pair n c) ∈ σ) (by bdef hne)
   refine Eq.mp (congrArg (· ∈ N) (ZFSet.ext fun z ↦ ?_)) h2
-  have key {p : ZFSet.{u}} (hp : p ∈ laverP M) {n c : ℕ} : ((∀ x ∈ ZFSet.omega,
+  have key {p : ZFSet.{u}} (hp : p ∈ ℙ.P) {n c : ℕ} : ((∀ x ∈ ZFSet.omega,
       ZFSet.pair (zfNat n) (ZFSet.pair x x) ∈ ρ → ZFSet.pair p x ∈ D') ∧
         ZFSet.pair (zfNat κ) (ZFSet.pair (zfNat n) (zfNat c)) ∈ σ) ↔
       (∀ x ∈ testList n, ZFSet.pair p (zfNat (encode x)) ∈ D) ∧ HitCode κ n c := by
@@ -261,11 +264,11 @@ theorem LaverModel.nm_mem (h : LaverModel M θ N I) (hL : IsList Row D) (hRow : 
 
 /-! ### The list -/
 
-private theorem table_empty : Table (laverPoset M) ZFSet.omega tests (rate 0)
-    (ZFSet.prod (laverP M) (ZFSet.prod ZFSet.omega {zfNat (encode (([], []) : Test))})) := by
-  have key {p m a : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair m a) ∈ ZFSet.prod (laverP M)
+private theorem table_empty : Table ℙ ZFSet.omega tests (rate 0)
+    (ZFSet.prod (ℙ.P) (ZFSet.prod ZFSet.omega {zfNat (encode (([], []) : Test))})) := by
+  have key {p m a : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair m a) ∈ ZFSet.prod (ℙ.P)
       (ZFSet.prod ZFSet.omega {zfNat (encode (([], []) : Test))}) ↔
-        p ∈ laverP M ∧ m ∈ ZFSet.omega ∧ a = zfNat (encode (([], []) : Test)) := by
+        p ∈ ℙ.P ∧ m ∈ ZFSet.omega ∧ a = zfNat (encode (([], []) : Test)) := by
     rw [ZFSet.pair_mem_prod, ZFSet.pair_mem_prod, ZFSet.mem_singleton]
   refine ⟨fun z hz ↦ ?_, fun {p q x} hq hx ↦ ?_, fun h1 h2 ↦ ?_, fun h1 ↦ ?_, fun p hp m hm ↦ ?_⟩
   · obtain ⟨p, hp, y, hy, rfl⟩ := ZFSet.mem_prod.mp hz
@@ -280,14 +283,14 @@ private theorem table_empty : Table (laverPoset M) ZFSet.omega tests (rate 0)
   · exact ⟨p, _, .refl hp, key.mpr ⟨hp, hm, rfl⟩⟩
 
 /-- The row `e` of a table of names of double sequences. -/
-def rowOf (M : Set ZFSet.{u}) [TransitiveModel M] (D₀ : ZFSet.{u}) (e : ℕ) : ZFSet.{u} :=
-  ZFSet.sep (fun z ↦ ∃ p ∈ laverP M, ∃ m ∈ ZFSet.omega, ∃ a ∈ tests,
+def rowOf (ℙ : ForcingPoset M) (D₀ : ZFSet.{u}) (e : ℕ) : ZFSet.{u} :=
+  ZFSet.sep (fun z ↦ ∃ p ∈ ℙ.P, ∃ m ∈ ZFSet.omega, ∃ a ∈ tests,
     (∃ y ∈ z, ∃ x ∈ y, x = ZFSet.pair m a ∧ z = ZFSet.pair p x) ∧
       ∃ x ∈ grid, x = ZFSet.pair (zfNat e) m ∧ ZFSet.pair p (ZFSet.pair x a) ∈ D₀)
-    (ZFSet.prod (laverP M) (ZFSet.prod ZFSet.omega tests))
+    (ZFSet.prod (ℙ.P) (ZFSet.prod ZFSet.omega tests))
 
-theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table (laverPoset M) grid tests W₀ D₀) {e : ℕ}
-    {m : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair m a) ∈ rowOf M D₀ e ↔
+theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table ℙ grid tests W₀ D₀) {e : ℕ}
+    {m : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair m a) ∈ rowOf ℙ D₀ e ↔
       ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) m) a) ∈ D₀ := by
   rw [rowOf, ZFSet.mem_sep]
   constructor
@@ -302,11 +305,11 @@ theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table (laverPoset M) grid tests
       ⟨{p, ZFSet.pair m a}, by simp [ZFSet.pair], _, ZFSet.mem_pair.mpr (.inr rfl), rfl, rfl⟩,
       _, hx, rfl, h1⟩
 
-private theorem table_rowOf {W₀ D₀ ρ : ZFSet.{u}} (h : Table (laverPoset M) grid tests W₀ D₀)
+private theorem table_rowOf {W₀ D₀ ρ : ZFSet.{u}} (h : Table ℙ grid tests W₀ D₀)
     {e : ℕ} (hρ : ∀ m a, ZFSet.pair (ZFSet.pair (zfNat e) m) a ∈ W₀ → ZFSet.pair m a ∈ ρ) :
-    Table (laverPoset M) ZFSet.omega tests ρ (rowOf M D₀ e) := by
+    Table ℙ ZFSet.omega tests ρ (rowOf ℙ D₀ e) := by
   refine ⟨ZFSet.sep_subset, fun {p q x} hq hx ↦ ?_, fun h1 h2 ↦ ?_, fun h1 ↦ ?_, fun p hp m hm ↦ ?_⟩
-  · obtain ⟨-, y, hy, rfl⟩ : p ∈ laverP M ∧ ∃ y ∈ ZFSet.prod ZFSet.omega tests, x = y := by
+  · obtain ⟨-, y, hy, rfl⟩ : p ∈ ℙ.P ∧ ∃ y ∈ ZFSet.prod ZFSet.omega tests, x = y := by
       have := ZFSet.pair_mem_prod.mp (ZFSet.sep_subset hx)
       exact ⟨this.1, x, this.2, rfl⟩
     obtain ⟨m, -, a, -, rfl⟩ := ZFSet.mem_prod.mp hy
@@ -319,12 +322,12 @@ private theorem table_rowOf {W₀ D₀ ρ : ZFSet.{u}} (h : Table (laverPoset M)
 
 /-- **The list of all names of sequences of tests in the submodel.** The first `c` rows are those of
 a given table. -/
-theorem LaverModel.exists_list (h : LaverModel M θ N I) (hA : tests ∈ N) (hR : rates ∈ N)
-    {W₀ D₀ : ZFSet.{u}} (hD₀ : D₀ ∈ N) (hT : Table (laverPoset M) grid tests W₀ D₀)
+theorem StemModel.exists_list (h : StemModel ℙ St θ N I) (hA : tests ∈ N) (hR : rates ∈ N)
+    {W₀ D₀ : ZFSet.{u}} (hD₀ : D₀ ∈ N) (hT : Table ℙ grid tests W₀ D₀)
     (hW : Rated rates W₀) (c : ℕ) : ∃ D ∈ M, ∃ (Row : ℕ → ZFSet.{u}) (r : ℕ → ℕ), IsList Row D ∧
-      (∀ e, Row e ∈ N ∧ Table (laverPoset M) ZFSet.omega tests (rate (r e)) (Row e)) ∧
-      (∀ e < c, Row e = rowOf M D₀ e) ∧ ∀ ρ ∈ rates, ∀ K ∈ N,
-        Table (laverPoset M) ZFSet.omega tests ρ K → ∃ e ≥ c, Row e = K := by
+      (∀ e, Row e ∈ N ∧ Table ℙ ZFSet.omega tests (rate (r e)) (Row e)) ∧
+      (∀ e < c, Row e = rowOf ℙ D₀ e) ∧ ∀ ρ ∈ rates, ∀ K ∈ N,
+        Table ℙ ZFSet.omega tests ρ K → ∃ e ≥ c, Row e = K := by
   classical
   have hm := h.arith.model
   have hne := h.arith.nonempty
@@ -342,17 +345,17 @@ theorem LaverModel.exists_list (h : LaverModel M θ N I) (hA : tests ∈ N) (hR 
   have hgM := hm.trans hgr
   have hJM := hm.trans hJ
   have hNM := hm.elem.1
-  let S := ZFSet.sep (fun K ↦ ∃ ρ ∈ rates, TableB (laverP M) (laverPoset M).le
-    (ZFSet.prod (laverP M) (ZFSet.prod ZFSet.omega tests)) ZFSet.omega tests ρ K) N
+  let S := ZFSet.sep (fun K ↦ ∃ ρ ∈ rates, TableB (ℙ.P) ℙ.le
+    (ZFSet.prod (ℙ.P) (ZFSet.prod ZFSet.omega tests)) ZFSet.omega tests ρ K) N
   have hS : S ∈ M := sep_mem_of_definable (by unfold TableB; zfdef) hNM
-  have hSi {K : ZFSet.{u}} : K ∈ S ↔ K ∈ N ∧ ∃ e, Table (laverPoset M) ZFSet.omega tests (rate e)
+  have hSi {K : ZFSet.{u}} : K ∈ S ↔ K ∈ N ∧ ∃ e, Table ℙ ZFSet.omega tests (rate e)
       K := by
     refine ZFSet.mem_sep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
     · rintro ⟨ρ, hρ, h1⟩
       obtain ⟨e, rfl⟩ := mem_rates.mp hρ
       exact ⟨e, tableB_iff.mp h1⟩
     · exact fun ⟨e, h1⟩ ↦ ⟨_, mem_rates.mpr ⟨e, rfl⟩, tableB_iff.mpr h1⟩
-  have hSne : ZFSet.prod (laverP M) (ZFSet.prod ZFSet.omega
+  have hSne : ZFSet.prod (ℙ.P) (ZFSet.prod ZFSet.omega
       {zfNat (encode (([], []) : Test))}) ∈ S := by
     refine hSi.mpr ⟨prod_mem_submodel hm hP (prod_mem_submodel hm hω ?_), 0, table_empty⟩
     have h0 := h.arith.nat (encode (([], []) : Test))
@@ -368,8 +371,8 @@ theorem LaverModel.exists_list (h : LaverModel M θ N I) (hA : tests ∈ N) (hR 
   have hfS (j : ℕ) := apply_mem_codomain hff (zfNat_mem_omega j)
   have hfj (j : ℕ) : ZFSet.pair (zfNat j) (apply f (zfNat j)) ∈ f :=
     pair_apply_mem hfn ((dom_eq_of_isFunc hff).symm ▸ zfNat_mem_omega j)
-  let Row (e : ℕ) : ZFSet.{u} := if e < c then rowOf M D₀ e else apply f (zfNat (e - c))
-  have h1 (e : ℕ) : ∃ r, Row e ∈ N ∧ Table (laverPoset M) ZFSet.omega tests (rate r) (Row e) := by
+  let Row (e : ℕ) : ZFSet.{u} := if e < c then rowOf ℙ D₀ e else apply f (zfNat (e - c))
+  have h1 (e : ℕ) : ∃ r, Row e ∈ N ∧ Table ℙ ZFSet.omega tests (rate r) (Row e) := by
     unfold Row
     split_ifs with he
     · obtain ⟨ρ, hρ, h2⟩ := hW _ (zfNat_mem_omega e)
@@ -386,7 +389,7 @@ theorem LaverModel.exists_list (h : LaverModel M θ N I) (hA : tests ∈ N) (hR 
     encode t = a ∧ encode (m, t) = x) (by arith hA')
   obtain ⟨τ, hτ, hτ'⟩ := exists_rel (M := M) (R := fun c j e ↦ e = c + j) (by arith hA')
   have hcM : zfNat c ∈ M := hm.trans (h.arith.nat c)
-  refine ⟨_, sep_mem_of_definable (P := fun z ↦ ∃ p ∈ laverP M, ∃ n ∈ ZFSet.omega,
+  refine ⟨_, sep_mem_of_definable (P := fun z ↦ ∃ p ∈ ℙ.P, ∃ n ∈ ZFSet.omega,
     z = ZFSet.pair p n ∧ ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ a ∈ ZFSet.omega,
       ∃ x ∈ ZFSet.omega, ZFSet.pair e (ZFSet.pair x n) ∈ ρ ∧ ZFSet.pair m (ZFSet.pair a x) ∈ σ ∧
         ((e ∈ zfNat c ∧ ZFSet.pair p (ZFSet.pair (ZFSet.pair e m) a) ∈ D₀) ∨
@@ -433,7 +436,7 @@ theorem LaverModel.exists_list (h : LaverModel M θ N I) (hA : tests ∈ N) (hR 
       obtain ⟨rfl, rfl⟩ := Prod.mk.inj (encode_injective h7)
       exact h5
     · intro h3
-      have hp : p ∈ laverP M := by
+      have hp : p ∈ ℙ.P := by
         rcases h3 with h3 | ⟨j, -, -, K, hK, -, h3⟩
         · exact (hT.mem h3.2).1
         · obtain ⟨-, r, h4⟩ := hSi.mp hK
@@ -450,4 +453,4 @@ theorem LaverModel.exists_list (h : LaverModel M θ N I) (hA : tests ∈ N) (hR 
     rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
     exact hfn.2 _ _ _ (hfj j) h2
 
-end TopologyByExample.Forcing.RandomKept
+end TopologyByExample.Forcing.RandomKept.Stem

@@ -32,6 +32,17 @@ namespace TopologyByExample.Forcing.RandomKept
 open PartitionTight RandomGuess Encodable
 open scoped ENNReal
 
+/-- The powers of one half are arbitrarily small. -/
+theorem exists_pow_lt {e : ℝ} (he : 0 < e) : ∃ n : ℕ, (2⁻¹ : ℝ) ^ n < e :=
+  exists_pow_lt_of_lt_one he (by norm_num)
+
+/-- Comparison of real numbers up to multiples of the powers of one half. -/
+theorem le_of_pow {a b c : ℝ} (hc : 0 < c) (h : ∀ n : ℕ, a ≤ b + c * 2⁻¹ ^ n) : a ≤ b := by
+  refine le_of_forall_pos_le_add fun e he ↦ ?_
+  obtain ⟨n, hn⟩ := exists_pow_lt (div_pos he hc)
+  have h1 := (lt_div_iff₀ hc).mp hn
+  linarith [h n]
+
 /-- A martingale on the binary tree with values between zero and one. -/
 structure IsDensity (d : Str → ℝ) : Prop where
   nonneg : ∀ u, 0 ≤ d u

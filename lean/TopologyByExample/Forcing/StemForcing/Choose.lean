@@ -5,13 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterLaver.StemReal
-import TopologyByExample.Forcing.RandomKept.Reading
+public import TopologyByExample.Forcing.StemForcing.Real
 public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.FilterMiller.Coding
+import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Internal.InfiniteSets
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Sequences of conditions in an elementary submodel
@@ -50,18 +53,62 @@ structure StemModel (ℙ : ForcingPoset M) (St : ZFSet.{u} → ZFSet.{u} → Pro
   correct : Correct ℙ St I
   info : I.In {x | x ∈ N}
 
-private theorem bdef_snoc {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : BTerm N t)
+/-- Appending a term to a finite sequence is a bounded operation. -/
+theorem bdef_snoc {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : BTerm N t)
     (hs : BTerm N s) (hr : BTerm N r) : BDef N (fun ρ ↦ t ρ = snoc (s ρ) (r ρ)) :=
   BDef.atom (B := fun a b c _ ↦ a = snoc b c) (fun i j k _ ↦ PureDelta0.isSnoc j k i)
     (fun _ _ _ _ _ ↦ Iff.rfl) ht hs hr ht
 
+/-- Natural numbers inject into the conditions of a forcing with stems. -/
+theorem Stemmed.omega_injects (hS : Stemmed ℙ St) : HasInjectionIn M ZFSet.omega ℙ.P := by
+  have hd := hS.definable
+  obtain ⟨t, ht⟩ := hS.exists_stem _ ℙ.one_mem_P
+  have htF := hS.seq ht
+  have htM : t ∈ M := trans (finSeqs_mem_of_mem omega_mem) htF
+  have hsn {i : ℕ} : DefTerm M (fun ρ ↦ snoc t (ρ i)) := .snoc (.const htM) (.var i)
+  let A := ZFSet.sep (fun Y ↦ ∃ k ∈ ZFSet.omega, St Y (snoc t k)) ℙ.P
+  have hA : A ∈ M := sep_mem_of_definable (by zfdef [hd, hsn]) ℙ.P_mem
+  obtain ⟨k₀, -, Y₀, hY₀, hs₀⟩ := hS.exists_succ ht 0
+  obtain ⟨f, hf, hff, -, hfs⟩ := exists_sequence_of_definable hA
+    (ZFSet.mem_sep.mpr ⟨hY₀.mem_left, _, zfNat_mem_omega k₀, hs₀⟩)
+    (R := fun _ X Y ↦ ∀ k ∈ ZFSet.omega, ∀ l ∈ ZFSet.omega, St X (snoc t k) → St Y (snoc t l) →
+      k ∈ l) (by zfdef [hd, hsn]) fun j _ X hX ↦ by
+      obtain ⟨-, k, hk, hXk⟩ := ZFSet.mem_sep.mp hX
+      obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
+      obtain ⟨l, hl, Y, hY, hYl⟩ := hS.exists_succ ht k
+      refine ⟨Y, ZFSet.mem_sep.mpr ⟨hY.mem_left, _, zfNat_mem_omega l, hYl⟩,
+        fun k' hk' l' hl' h h' ↦ ?_⟩
+      rw [snoc_inj htF hk' hk (hS.unique h hXk),
+        snoc_inj htF hl' (zfNat_mem_omega l) (hS.unique h' hYl)]
+      exact zfNat_mem_iff.mpr hl
+  have hk (n : ℕ) : ∃ k : ℕ, St (apply f (zfNat n)) (snoc t (zfNat k)) := by
+    obtain ⟨-, k, hk, h⟩ := ZFSet.mem_sep.mp (apply_mem_codomain hff (zfNat_mem_omega n))
+    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
+    exact ⟨k, h⟩
+  choose k hk using hk
+  have hkm : StrictMono k := strictMono_nat_of_lt_succ fun n ↦ zfNat_mem_iff.mp
+    (hfs _ (zfNat_mem_omega n) _ (zfNat_mem_omega _) _ (zfNat_mem_omega _) (hk n) (hk (n + 1)))
+  refine ⟨f, hf, ⟨fun z hz ↦ ?_, hff.2⟩, fun m hm n hn y _ h h' ↦ ?_⟩
+  · obtain ⟨n, hn, Y, hY, rfl⟩ := ZFSet.mem_prod.mp (hff.1 hz)
+    exact ZFSet.pair_mem_prod.mpr ⟨hn, (ZFSet.mem_sep.mp hY).1⟩
+  · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
+    have hfi := isFunction_of_isFunc hff
+    have h1 := hk m
+    rw [apply_eq_of_mem hfi h, ← apply_eq_of_mem hfi h'] at h1
+    rw [hkm.injective (zfNat_injective (snoc_inj htF (zfNat_mem_omega _) (zfNat_mem_omega _)
+      (hS.unique h1 (hk n))))]
+
 /-- **The information belongs to the submodel.** -/
 theorem exists_stemModel (hS : Stemmed ℙ St) (h : ArithModel M θ N) (hP : ℙ.P ∈ N)
-    (hle : ℙ.le ∈ N) (hp₁ : powersetIn M ZFSet.omega ∈ N)
-    (hp₂ : powersetIn M (ZFSet.prod ZFSet.omega ZFSet.omega) ∈ N) {st : ZFSet.{u}} (hst : st ∈ N)
+    (hle : ℙ.le ∈ N) (hpow : powersetIn M ℙ.P ∈ heredCardLtIn M θ) {st : ZFSet.{u}} (hst : st ∈ N)
     (hsti : ∀ X t, ZFSet.pair X t ∈ st ↔ St X t) : ∃ I, StemModel ℙ St θ N I := by
   have hne := h.nonempty
   have hω := h.omega
+  have hi := hS.omega_injects
+  have hp₁ := powerset_mem h.model ℙ.P_mem hpow hω hi
+  have hp₂ := powerset_mem h.model ℙ.P_mem hpow (prod_mem_submodel h.model hω hω)
+    (hasInjectionIn_prod_of_infinite ℙ.P_mem hi omega_mem omega_mem hi hi)
   have h𝒩 := h.arithClosed
   have hF : finSeqs ZFSet.omega.{u} ∈ N := elemSubmodel_finSeqs_mem h.model.mem h.model.regular
     h.model.omega h.model.elem.2.2 hω hω

@@ -5,19 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.Laver
-public import TopologyByExample.Forcing.RandomKept.Cover
+public import TopologyByExample.Forcing.StemForcing.Basic
+public import TopologyByExample.Forcing.StemForcing.Cover
 import Mathlib.Data.Set.Finite.List
 
 /-!
-# Names of open sets for Laver forcing
+# Names of open sets for forcings with stems
 
 A sequence of names of open subsets of the Cantor space is given by a set `E` of pairs of a
 condition and the code of a pair `(m, s)`. Such a pair says that the condition forces the interval
 of the string `s` to be contained in the `m`-th open set.
 
 Suppose that the relative measures of these open sets in the intervals converge along the successors
-of a node `t` of a Laver tree. The limits form densities. They are subadditive, they are the limits
+of the stem `t` of a condition. The limits form densities. They are subadditive, they are the limits
 of the corresponding densities at the successors of `t`, and a limit is one for each interval which
 is forced to be contained in the open set.
 
@@ -31,63 +31,67 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomKept
 
-open TransitiveModel PartitionTight Encodable Filter
-
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {E S S' X p q s t : ZFSet.{u}}
-  {d d' : ℕ → Str → ℝ} {m m₀ m₁ n : ℕ} {w : Str} {e x : ℝ}
+open PartitionTight Encodable
 
 /-- The strings whose intervals are forced by `p` to be contained in the `m`-th open set. -/
 def Dc (E : ZFSet.{u}) (m : ℕ) (p : ZFSet.{u}) : Set Str :=
   {w | ZFSet.pair p (zfNat (encode (m, w))) ∈ E}
 
+end TopologyByExample.Forcing.RandomKept
+
+namespace TopologyByExample.Forcing.RandomKept.Stem
+
+open TransitiveModel PartitionTight Encodable Filter
+
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {ℙ : ForcingPoset M}
+  {St : ZFSet.{u} → ZFSet.{u} → Prop} {E S S' X p q s t : ZFSet.{u}}
+  {d d' : ℕ → Str → ℝ} {m m₀ m₁ n : ℕ} {w : Str} {e x : ℝ}
+
 /-- The relation passes to stronger conditions. -/
-def Down (M : Set ZFSet.{u}) [TransitiveModel M] (E : ZFSet.{u}) : Prop :=
-  ∀ m p q, (laverPoset M).Le q p → Dc E m p ⊆ Dc E m q
+def Down (ℙ : ForcingPoset M) (E : ZFSet.{u}) : Prop :=
+  ∀ m p q, ℙ.Le q p → Dc E m p ⊆ Dc E m q
 
 /-- Below `X` the relative measure of the `m`-th open set in the interval of `w` differs from `x` by
 at most `e`. -/
-structure Near (M : Set ZFSet.{u}) [TransitiveModel M] (E : ZFSet.{u}) (m : ℕ) (X : ZFSet.{u})
+structure Near (ℙ : ForcingPoset M) (E : ZFSet.{u}) (m : ℕ) (X : ZFSet.{u})
     (w : Str) (e x : ℝ) : Prop where
-  lower : ∀ p, (laverPoset M).Le p X → ∃ q, (laverPoset M).Le q p ∧ ∃ L : List Str,
+  lower : ∀ p, ℙ.Le p X → ∃ q, ℙ.Le q p ∧ ∃ L : List Str,
     (∀ s ∈ L, s ∈ Dc E m q) ∧ x - e ≤ dens L w
-  upper : ∀ p, (laverPoset M).Le p X → ∀ L : List Str, (∀ s ∈ L, s ∈ Dc E m p) → dens L w ≤ x + e
+  upper : ∀ p, ℙ.Le p X → ∀ L : List Str, (∀ s ∈ L, s ∈ Dc E m p) → dens L w ≤ x + e
 
-/-- The relative measures converge to `d` along the successors of the node `t` of the tree `S`. -/
-def Reads (M : Set ZFSet.{u}) [TransitiveModel M] (E S t : ZFSet.{u}) (d : ℕ → Str → ℝ) : Prop :=
-  ∀ m w n, ∃ b : ℕ, ∀ k > b, ∀ X, (laverPoset M).Le X S → IsLaverStem X (snoc t (zfNat k)) →
-    Near M E m X w (2⁻¹ ^ n) (d m w)
+/-- The relative measures converge to `d` along the successors of the stem `t` of `S`. -/
+def Reads (ℙ : ForcingPoset M) (St : ZFSet.{u} → ZFSet.{u} → Prop) (E S t : ZFSet.{u})
+    (d : ℕ → Str → ℝ) : Prop :=
+  ∀ m w n, ∃ b : ℕ, ∀ k > b, ∀ X, ℙ.Le X S → St X (snoc t (zfNat k)) →
+    Near ℙ E m X w (2⁻¹ ^ n) (d m w)
 
-/-- Smaller trees give the same limits. -/
-theorem Reads.mono (h : Reads M E S t d) (hS : (laverPoset M).Le S' S) : Reads M E S' t d := by
+/-- Stronger conditions give the same limits. -/
+theorem Reads.mono (h : Reads ℙ St E S t d) (hS : ℙ.Le S' S) : Reads ℙ St E S' t d := by
   intro m w n
   obtain ⟨b, hb⟩ := h m w n
   exact ⟨b, fun k hk X hX ↦ hb k hk X (hX.trans hS)⟩
 
 /-- Approximations pass to stronger conditions. -/
-theorem Near.le (h : Near M E m X w e x) (hp : (laverPoset M).Le p X) : Near M E m p w e x :=
+theorem Near.le (h : Near ℙ E m X w e x) (hp : ℙ.Le p X) : Near ℙ E m p w e x :=
   ⟨fun q hq ↦ h.lower q (hq.trans hp), fun q hq ↦ h.upper q (hq.trans hp)⟩
 
-/-- The node `t` belongs to the tree and extends its stem. -/
-def IsNode (M : Set ZFSet.{u}) (S t : ZFSet.{u}) : Prop :=
-  IsLaverTree M S ∧ ∃ s, IsLaverStem S s ∧ t ∈ S ∧ s ⊆ t
+/-- The conditions have stems, and `t` is the stem of `S`. -/
+structure IsNode (ℙ : ForcingPoset M) (St : ZFSet.{u} → ZFSet.{u} → Prop) (S t : ZFSet.{u}) :
+    Prop where
+  stemmed : Stemmed ℙ St
+  stem : St S t
 
-/-- There are subtrees at arbitrarily large successors. -/
-theorem IsNode.exists_succ (h : IsNode M S t) (b : ℕ) : ∃ k > b, ∃ X, (laverPoset M).Le X S ∧
-    IsLaverStem X (snoc t (zfNat k)) := by
-  obtain ⟨hS, s, hs, ht, hst⟩ := h
-  obtain ⟨k, hk, hbk, hkS⟩ := hs.2.2 t ht hst _ (zfNat_mem_omega b)
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-  obtain ⟨h1, h2⟩ := isLaverTree_laverSubtree hS hs hkS fun _ h ↦ subset_snoc _ _ (hst h)
-  exact ⟨k, zfNat_mem_iff.mp hbk, _,
-    laverPoset_le_iff.mpr ⟨h1, hS, laverSubtree_subset _ _⟩, h2⟩
+/-- There are extensions at arbitrarily large successors. -/
+theorem IsNode.exists_succ (h : IsNode ℙ St S t) (b : ℕ) : ∃ k > b, ∃ X, ℙ.Le X S ∧
+    St X (snoc t (zfNat k)) := h.stemmed.exists_succ h.stem b
 
-/-- A common subtree on which finitely many limits are approximated. -/
-theorem Reads.exists_near (h : Reads M E S t d) (ht : IsNode M S t) (n : ℕ)
-    (F : List (ℕ × Str)) (b : ℕ) : ∃ k > b, ∃ X, (laverPoset M).Le X S ∧
-      IsLaverStem X (snoc t (zfNat k)) ∧
-      ∀ a ∈ F, Near M E a.1 X a.2 (2⁻¹ ^ n) (d a.1 a.2) := by
-  have key : ∃ c ≥ b, ∀ a ∈ F, ∀ k > c, ∀ X, (laverPoset M).Le X S →
-      IsLaverStem X (snoc t (zfNat k)) → Near M E a.1 X a.2 (2⁻¹ ^ n) (d a.1 a.2) := by
+/-- A common extension for which finitely many limits are approximated. -/
+theorem Reads.exists_near (h : Reads ℙ St E S t d) (ht : IsNode ℙ St S t) (n : ℕ)
+    (F : List (ℕ × Str)) (b : ℕ) : ∃ k > b, ∃ X, ℙ.Le X S ∧
+      St X (snoc t (zfNat k)) ∧
+      ∀ a ∈ F, Near ℙ E a.1 X a.2 (2⁻¹ ^ n) (d a.1 a.2) := by
+  have key : ∃ c ≥ b, ∀ a ∈ F, ∀ k > c, ∀ X, ℙ.Le X S →
+      St X (snoc t (zfNat k)) → Near ℙ E a.1 X a.2 (2⁻¹ ^ n) (d a.1 a.2) := by
     induction F with
     | nil => exact ⟨b, le_rfl, fun a ha ↦ (List.not_mem_nil ha).elim⟩
     | cons a F ih =>
@@ -102,11 +106,11 @@ theorem Reads.exists_near (h : Reads M E S t d) (ht : IsNode M S t) (n : ℕ)
   exact ⟨k, by omega, X, h1, h2, fun a ha ↦ hF a ha k hk X h1 h2⟩
 
 /-- One finite list approximates the relative measures in finitely many intervals. -/
-theorem exists_list (hE : Down M E) {f : Str → ℝ} (F : List Str)
-    (hX : (laverPoset M).Le X X) (h : ∀ w ∈ F, Near M E m X w e (f w)) :
-    ∃ p, (laverPoset M).Le p X ∧ ∃ L : List Str, (∀ s ∈ L, s ∈ Dc E m p) ∧
+theorem exists_list (hE : Down ℙ E) {f : Str → ℝ} (F : List Str)
+    (hX : ℙ.Le X X) (h : ∀ w ∈ F, Near ℙ E m X w e (f w)) :
+    ∃ p, ℙ.Le p X ∧ ∃ L : List Str, (∀ s ∈ L, s ∈ Dc E m p) ∧
       ∀ w ∈ F, f w - e ≤ dens L w ∧ dens L w ≤ f w + e := by
-  suffices ∃ p, (laverPoset M).Le p X ∧ ∃ L : List Str, (∀ s ∈ L, s ∈ Dc E m p) ∧
+  suffices ∃ p, ℙ.Le p X ∧ ∃ L : List Str, (∀ s ∈ L, s ∈ Dc E m p) ∧
       ∀ w ∈ F, f w - e ≤ dens L w by
     obtain ⟨p, hp, L, hL, h1⟩ := this
     exact ⟨p, hp, L, hL, fun w hw ↦ ⟨h1 w hw, (h w hw).upper p hp L hL⟩⟩
@@ -123,17 +127,8 @@ theorem exists_list (hE : Down M E) {f : Str → ℝ} (F : List Str)
       · exact h2.trans (dens_mono (fun s hs ↦ List.mem_append_right _ hs) _)
       · exact (h1 w hw).trans (dens_mono (fun s hs ↦ List.mem_append_left _ hs) _)
 
-theorem exists_pow_lt {e : ℝ} (he : 0 < e) : ∃ n : ℕ, (2⁻¹ : ℝ) ^ n < e :=
-  exists_pow_lt_of_lt_one he (by norm_num)
-
-theorem le_of_pow {a b c : ℝ} (hc : 0 < c) (h : ∀ n : ℕ, a ≤ b + c * 2⁻¹ ^ n) : a ≤ b := by
-  refine le_of_forall_pos_le_add fun e he ↦ ?_
-  obtain ⟨n, hn⟩ := exists_pow_lt (div_pos he hc)
-  have h1 := (lt_div_iff₀ hc).mp hn
-  linarith [h n]
-
 /-- **The limits form densities.** -/
-theorem Reads.isDensity (h : Reads M E S t d) (ht : IsNode M S t) (hE : Down M E) (m : ℕ) :
+theorem Reads.isDensity (h : Reads ℙ St E S t d) (ht : IsNode ℙ St S t) (hE : Down ℙ E) (m : ℕ) :
     IsDensity (d m) := by
   have key (F : List Str) (n : ℕ) : ∃ L : List Str, ∀ w ∈ F,
       d m w - 2⁻¹ ^ n ≤ dens L w ∧ dens L w ≤ d m w + 2⁻¹ ^ n := by
@@ -163,17 +158,17 @@ theorem Reads.isDensity (h : Reads M E S t d) (ht : IsNode M S t) (hE : Down M E
 
 /-- **Limits at the successors.** The limits at the node `t` are the limits of the values at its
 successors. -/
-theorem Reads.close (h : Reads M E S t d) (m : ℕ) (w : Str) (n : ℕ) : ∃ b : ℕ, ∀ k > b,
-    ∀ X d', (laverPoset M).Le X S → IsLaverStem X (snoc t (zfNat k)) →
-      IsNode M X (snoc t (zfNat k)) → Reads M E X (snoc t (zfNat k)) d' →
+theorem Reads.close (h : Reads ℙ St E S t d) (m : ℕ) (w : Str) (n : ℕ) : ∃ b : ℕ, ∀ k > b,
+    ∀ X d', ℙ.Le X S → St X (snoc t (zfNat k)) →
+      IsNode ℙ St X (snoc t (zfNat k)) → Reads ℙ St E X (snoc t (zfNat k)) d' →
         |d' m w - d m w| ≤ 2 * 2⁻¹ ^ n := by
   obtain ⟨b, hb⟩ := h m w n
   refine ⟨b, fun k hk X d' hX hXs hn hd' ↦ ?_⟩
   have h1 := hb k hk X hX hXs
   obtain ⟨-, -, Y, h2, -, h3⟩ := hd'.exists_near hn n [(m, w)] 0
-  have h4 : Near M E m Y w (2⁻¹ ^ n) (d' m w) := h3 (m, w) (by simp)
+  have h4 : Near ℙ E m Y w (2⁻¹ ^ n) (d' m w) := h3 (m, w) (by simp)
   have h5 := h1.le h2
-  have h6 : (laverPoset M).Le Y Y := .refl h2.mem_left
+  have h6 : ℙ.Le Y Y := .refl h2.mem_left
   obtain ⟨q, hq, L, hL, h7⟩ := h4.lower Y h6
   have h8 := h5.upper q hq L hL
   obtain ⟨q', hq', L', hL', h9⟩ := h5.lower Y h6
@@ -182,7 +177,7 @@ theorem Reads.close (h : Reads M E S t d) (m : ℕ) (w : Str) (n : ℕ) : ∃ b 
   constructor <;> linarith
 
 /-- **Subadditivity of the limits.** -/
-theorem Reads.le_add (h : Reads M E S t d) (ht : IsNode M S t) {m₂ : ℕ}
+theorem Reads.le_add (h : Reads ℙ St E S t d) (ht : IsNode ℙ St S t) {m₂ : ℕ}
     (hs : ∀ p, Dc E m₂ p ⊆ Dc E m₀ p ∪ Dc E m₁ p) (w : Str) :
     d m₂ w ≤ d m₀ w + d m₁ w := by
   classical
@@ -207,18 +202,19 @@ theorem Reads.le_add (h : Reads M E S t d) (ht : IsNode M S t) {m₂ : ℕ}
 long string belongs to the set with the index `m`, if it belongs to all sets with an index in the
 finite set `F`. Then the complement of the first set is covered by the complements of the other
 sets, for the limits. -/
-theorem Reads.one_sub_le (h : Reads M E S t d) (ht : IsNode M S t) (hE : Down M E) (F : Finset ℕ)
+theorem Reads.one_sub_le (h : Reads ℙ St E S t d) (ht : IsNode ℙ St S t) (hE : Down ℙ E)
+    (F : Finset ℕ)
     (hu : ∀ i ∈ F, ∀ p s w, s ∈ Dc E i p → s <+: w → w ∈ Dc E i p)
-    (hs : ∀ p, (laverPoset M).Le p S → ∃ q, (laverPoset M).Le q p ∧ ∃ N : ℕ, ∀ w : Str,
+    (hs : ∀ p, ℙ.Le p S → ∃ q, ℙ.Le q p ∧ ∃ N : ℕ, ∀ w : Str,
       N ≤ w.length → (∀ i ∈ F, w ∈ Dc E i q) → w ∈ Dc E m q) (w : Str) :
     1 - d m w ≤ ∑ i ∈ F, (1 - d i w) := by
   classical
   refine le_of_pow (c := F.card + 1) (by positivity) fun n ↦ ?_
   obtain ⟨-, -, X, h1, -, h2⟩ := h.exists_near ht n ((m, w) :: F.toList.map fun i ↦ (i, w)) 0
   have hm := h2 (m, w) (by simp)
-  have hF (i : ℕ) (hi : i ∈ F) : Near M E i X w (2⁻¹ ^ n) (d i w) := h2 (i, w) (by simp [hi])
+  have hF (i : ℕ) (hi : i ∈ F) : Near ℙ E i X w (2⁻¹ ^ n) (d i w) := h2 (i, w) (by simp [hi])
   -- lists for all indices in `F`
-  obtain ⟨p, hp, K, hK⟩ : ∃ p, (laverPoset M).Le p X ∧ ∃ K : ℕ → List Str, ∀ i ∈ F,
+  obtain ⟨p, hp, K, hK⟩ : ∃ p, ℙ.Le p X ∧ ∃ K : ℕ → List Str, ∀ i ∈ F,
       (∀ s ∈ K i, s ∈ Dc E i p) ∧ d i w - 2⁻¹ ^ n ≤ dens (K i) w := by
     clear hu hs h2
     induction F using Finset.induction_on with
@@ -264,8 +260,8 @@ theorem Reads.one_sub_le (h : Reads M E S t d) (ht : IsNode M S t) (hE : Down M 
   linarith
 
 /-- An interval which is forced to be contained in the open set has full measure. -/
-theorem Reads.one_le (h : Reads M E S t d) (hE : Down M E) (hp : (laverPoset M).Le p S)
-    (hpt : IsNode M p t) (hw : w ∈ Dc E m p) : 1 ≤ d m w := by
+theorem Reads.one_le (h : Reads ℙ St E S t d) (hE : Down ℙ E) (hp : ℙ.Le p S)
+    (hpt : IsNode ℙ St p t) (hw : w ∈ Dc E m p) : 1 ≤ d m w := by
   refine le_of_pow one_pos fun n ↦ ?_
   obtain ⟨-, -, X, h1, -, h2⟩ := (h.mono hp).exists_near hpt n [(m, w)] 0
   have h3 := (h2 (m, w) (by simp)).upper X (.refl h1.mem_left) [w] fun s hs ↦ by
@@ -275,8 +271,8 @@ theorem Reads.one_le (h : Reads M E S t d) (hE : Down M E) (hp : (laverPoset M).
   linarith
 
 /-- Bounds for the total measure pass to the limit. -/
-theorem Reads.le_bound (h : Reads M E S t d) (ht : IsNode M S t)
-    (hb : ∀ p, (laverPoset M).Le p S → ∀ L : List Str, (∀ s ∈ L, s ∈ Dc E m p) → dens L w ≤ x) :
+theorem Reads.le_bound (h : Reads ℙ St E S t d) (ht : IsNode ℙ St S t)
+    (hb : ∀ p, ℙ.Le p S → ∀ L : List Str, (∀ s ∈ L, s ∈ Dc E m p) → dens L w ≤ x) :
     d m w ≤ x := by
   refine le_of_pow one_pos fun n ↦ ?_
   obtain ⟨-, -, X, h1, -, h2⟩ := h.exists_near ht n [(m, w)] 0
@@ -286,9 +282,9 @@ theorem Reads.le_bound (h : Reads M E S t d) (ht : IsNode M S t)
   linarith
 
 /-- **Comparison of limits in an interval.** -/
-theorem Reads.le_of_ext (h : Reads M E S t d) (ht : IsNode M S t) {w : Str}
+theorem Reads.le_of_ext (h : Reads ℙ St E S t d) (ht : IsNode ℙ St S t) {w : Str}
     (hu : ∀ p s w, s ∈ Dc E m₁ p → s <+: w → w ∈ Dc E m₁ p)
-    (hs : ∀ p, (laverPoset M).Le p S → ∀ s, s ∈ Dc E m₁ p → w <+: s → s ∈ Dc E m₀ p) :
+    (hs : ∀ p, ℙ.Le p S → ∀ s, s ∈ Dc E m₁ p → w <+: s → s ∈ Dc E m₀ p) :
     d m₁ w ≤ d m₀ w := by
   classical
   refine le_of_pow (c := 2) (by norm_num) fun n ↦ ?_
@@ -313,19 +309,4 @@ theorem Reads.le_of_ext (h : Reads M E S t d) (ht : IsNode M S t) {w : Str}
   dsimp only at h5 h6
   linarith
 
-/-- Limits are unique. -/
-theorem Reads.unique (h : Reads M E S t d) (h' : Reads M E S t d') (ht : IsNode M S t) :
-    d = d' := by
-  have key {d d' : ℕ → Str → ℝ} (h : Reads M E S t d) (h' : Reads M E S t d') (m : ℕ) (w : Str) :
-      d m w ≤ d' m w := by
-    refine le_of_pow (c := 2) (by norm_num) fun n ↦ ?_
-    obtain ⟨b, hb⟩ := h' m w n
-    obtain ⟨k, hk, X, h1, h2, h3⟩ := h.exists_near ht n [(m, w)] b
-    obtain ⟨p, hp, L, hL, h4⟩ := (h3 (m, w) (by simp)).lower X (.refl h1.mem_left)
-    have := (hb k hk X h1 h2).upper p hp L hL
-    dsimp only at h4
-    linarith
-  funext m w
-  exact le_antisymm (key h h' m w) (key h' h m w)
-
-end TopologyByExample.Forcing.RandomKept
+end TopologyByExample.Forcing.RandomKept.Stem

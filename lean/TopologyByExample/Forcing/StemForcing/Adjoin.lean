@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Density
+public import TopologyByExample.Forcing.StemForcing.Density
 import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 import Mathlib.Analysis.SpecificLimits.Basic
 

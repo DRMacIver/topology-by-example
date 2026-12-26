@@ -5,16 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Real
-public import TopologyByExample.Forcing.FilterLaver.StemRows
+public import TopologyByExample.Forcing.StemForcing.Rows
 import TopologyByExample.Forcing.RandomGuess.Weight
 
 /-!
 # Good states at the successors of a node
 
-Let a good state be given at a node, and a sequence of trees at successors of the node which
+Let a good state be given at a stem, and a sequence of conditions at successors of the stem which
 belongs to a countable submodel, together with the limits of the relative measures. Then infinitely
-many of the trees have good states with one more row and with more prescribed values. The
+many of the conditions have good states with one more row and with more prescribed values. The
 construction of the first state is similar.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -25,10 +24,117 @@ David R. MacIver.
 
 universe u
 
+namespace TopologyByExample.Forcing.RandomKept
+
+open PartitionTight CreatureQSet RandomGuess MeasuredQSet Encodable
+
+variable {ν : List ℕ} {𝒩 : Set (Set ℕ)} {a : ℕ → Bool} {S : ℕ → Set ℕ} {c : ℕ}
+  {g : ℕ → ℕ → Test} {n : ℕ → ℕ}
+
+/-- The point `a` is random over the family of sets of natural numbers, and the sequence `S` catches
+all double sequences of tests with admissible values in the family. -/
+structure Caught (𝒩 : Set (Set ℕ)) (a : ℕ → Bool) (S : ℕ → Set ℕ) : Prop where
+  arith : ArithClosed 𝒩
+  random : RandomOver 𝒩 a
+  catches : ∀ e, Catches 𝒩 a S (Adm e)
+
+/-- A relation which is arithmetical in the point and gives admissible values is caught. -/
+theorem Caught.cap (h : Caught 𝒩 a S) (ε : ℕ) (R : ℕ → ℕ → List ℕ → Prop)
+    (hR : Ar (adjoin 𝒩 a) fun p : ℕ × ℕ × List ℕ ↦ R p.1 p.2.1 p.2.2)
+    (hRok : ∀ r q l, R r q l → Adm ε q l) (hu : ∀ r q l l', R r q l → R r q l' → l = l') :
+    ∃ N, ∀ r ≥ N, ∀ q ≥ r, ∀ l, R r q l → ∀ v ∈ l, v ∈ S q :=
+  Catches.adjoin h.arith h.random ((ar_adm h.arith).comp h.arith
+    (f := fun p : ℕ × List ℕ ↦ (ε, p)) (.pair (.const _) .id)) (finite_adm ε) (h.catches ε) hR
+      hRok hu
+
+/-- That densities stay below one along the point is arithmetical in the point. -/
+theorem ar_index {α : Type*} [Primcodable α] {𝒜 : Set (Set ℕ)} (h𝒜 : ArithClosed 𝒜)
+    (ha : Ar 𝒜 fun p : ℕ × Str ↦ seg a p.1 = p.2) {d : ℕ → ℕ → Str → ℝ}
+    (h : Ar 𝒜 fun p : ℕ × ℕ ↦ p.2 ∈ tab (d p.1)) {k : α → ℕ} (hk : Primrec k) {ν : α → List ℕ}
+    (hν : Primrec ν) {σ : α → Vseq} (hσ : Primrec σ) :
+    Ar 𝒜 fun x ↦ Below (d (k x) (encode (ν x, σ x))) a :=
+  (ar_below h𝒜 ha h).comp h𝒜 (f := fun x ↦ (k x, encode (ν x, σ x)))
+    (.pair hk (Primrec.encode.comp (.pair hν hσ)))
+
+/-- The interpreted tests in the first rows. -/
+def Known (c : ℕ) (g : ℕ → ℕ → Test) (e m : ℕ) (t : Test) : Prop := e < c ∧ t = g e m
+
+/-- There is one test in each place. -/
+theorem known_unique : Unique (Known c g) := fun _ _ _ _ h h' ↦ h.2.trans h'.2.symm
+
+/-- The thresholds of the first rows. -/
+def firstRows (c : ℕ) (n : ℕ → ℕ) : List ℕ := (List.range c).map fun e ↦ n e + 1
+
+/-- The entries of the first index. -/
+theorem firstRows_get {e k : ℕ} : (firstRows c n)[e]? = some (k + 1) ↔ e < c ∧ n e = k := by
+  rw [firstRows, List.getElem?_map]
+  by_cases he : e < c
+  · simp [he]
+  · simp [he]
+
+/-- The values at the point. -/
+def True' (a : ℕ → Bool) (dec : ℕ → ℕ → Test → Prop) (ν : List ℕ) (q : ℕ) : Set ℕ :=
+  {v | ∃ l, v ∈ Vals dec ν q (seg a l)}
+
+/-- Longer strings have more values. -/
+theorem vals_mono {dec : ℕ → ℕ → Test → Prop} {q : ℕ} {w w' : Str} (h : w <+: w') :
+    Vals dec ν q w ⊆ Vals dec ν q w' := fun _ ⟨e, n, m, t, h1, h2, h3, h4, s, h5, h6⟩ ↦
+  ⟨e, n, m, t, h1, h2, h3, h4, s, h5, h6.trans h⟩
+
+/-- The small values at the point are values at an initial segment. -/
+theorem exists_true {dec : ℕ → ℕ → Test → Prop} (q b : ℕ) :
+    ∃ l, ∀ v < b, v ∈ True' a dec ν q → v ∈ Vals dec ν q (seg a l) := by
+  induction b with
+  | zero => exact ⟨0, fun v hv ↦ by omega⟩
+  | succ b ih =>
+    obtain ⟨l, hl⟩ := ih
+    by_cases h : b ∈ True' a dec ν q
+    · obtain ⟨l', hl'⟩ := h
+      refine ⟨max l l', fun v hv hvt ↦ ?_⟩
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hv with h1 | rfl
+      · exact vals_mono (seg_prefix a (le_max_left _ _)) (hl v h1 hvt)
+      · exact vals_mono (seg_prefix a (le_max_right _ _)) hl'
+    · refine ⟨l, fun v hv hvt ↦ ?_⟩
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hv with h1 | rfl
+      · exact hl v h1 hvt
+      · exact (h hvt).elim
+
+/-- The initial segments of a segment of the point. -/
+theorem prefix_iff {s : Str} {l : ℕ} :
+    s <+: seg a l ↔ s.length ≤ l ∧ s = seg a s.length := by
+  constructor
+  · intro h
+    have h1 : s.length ≤ l := by simpa using h.length_le
+    exact ⟨h1, List.IsPrefix.eq_of_length
+      (List.prefix_of_prefix_length_le h (seg_prefix a h1) (by simp)) (by simp)⟩
+  · exact fun ⟨h1, h2⟩ ↦ h2 ▸ seg_prefix a h1
+
+/-- That a list consists of the values at the point is arithmetical in the point. -/
+theorem ar_true {𝒜 : Set (Set ℕ)} (h𝒜 : ArithClosed 𝒜)
+    (ha : Ar 𝒜 fun p : ℕ × Str ↦ seg a p.1 = p.2)
+    (hgA : Ar 𝒜 fun p : (ℕ × ℕ) × Test ↦ g p.1.1 p.1.2 = p.2) (ν : List ℕ) :
+    Ar 𝒜 fun τ : Vseq ↦ ∀ q l, τ[q]? = some l → ∀ v, v ∈ l ↔ v ∈ True' a (Known c g) ν q := by
+  obtain ⟨A, hA, hAi⟩ : ∃ A : ℕ × Str → Prop, Ar 𝒜 A ∧ ∀ l w, seg a l = w ↔ A (l, w) :=
+    ⟨_, ha, fun _ _ ↦ Iff.rfl⟩
+  obtain ⟨P, hP, h⟩ : ∃ P : (ℕ × ℕ) × Test → Prop, Ar 𝒜 P ∧ ∀ i m t, g i m = t ↔ P ((i, m), t) :=
+    ⟨_, hgA, fun _ _ _ ↦ Iff.rfl⟩
+  have h1 : Ar 𝒜 fun p : ℕ × ℕ ↦ ∃ (l : ℕ) (w : Str), A (l, w) ∧ ∃ e n m : ℕ, ∃ t : Test,
+      ν[e]? = some (n + 1) ∧ n ≤ m ∧ m ≤ p.1 ∧ (e < c ∧ P ((e, m), t)) ∧
+        ∃ s : Str, (p.1, s, p.2) ∈ t.2 ∧ s <+: w := by arith h𝒜 [hA, hP]
+  obtain ⟨Q, hQ, hQi⟩ : ∃ Q : ℕ × ℕ → Prop, Ar 𝒜 Q ∧ ∀ q v, v ∈ True' a (Known c g) ν q ↔
+      Q (q, v) := by
+    refine ⟨_, h1, fun q v ↦ ?_⟩
+    simp only [← hAi, ← h, exists_eq_left']
+    exact exists_congr fun l ↦ exists_congr fun e ↦ exists_congr fun n ↦ exists_congr fun m ↦
+      exists_congr fun t ↦ by rw [Known, eq_comm (a := t)]; rfl
+  simp only [hQi, iff_def]
+  arith h𝒜 [hQ]
+
+end TopologyByExample.Forcing.RandomKept
+
 namespace TopologyByExample.Forcing.RandomKept.Stem
 
 open TransitiveModel PartitionTight CreatureQSet RandomGuess MeasuredQSet Encodable Filter
-open RandomKept (Known True' ar_index ar_true exists_true known_unique prefix_iff)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {ℙ : ForcingPoset M}
   {St : ZFSet.{u} → ZFSet.{u} → Prop} {D C v : ZFSet.{u}} {X : ℕ → ZFSet.{u}}

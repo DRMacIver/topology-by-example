@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Reading
-public import TopologyByExample.Forcing.FilterLaver.StemNames
-public import TopologyByExample.Forcing.PartitionTight.Uniform
+public import TopologyByExample.Forcing.StemForcing.Information
+public import TopologyByExample.Forcing.StemForcing.Names
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -28,10 +27,28 @@ David R. MacIver.
 
 universe u
 
+namespace TopologyByExample.Forcing.RandomKept
+
+open PartitionTight Encodable
+
+/-- A set describes the strings in the lists: all codes in it belong to `E` if and only if the
+strings of the list are contained in the open set. -/
+theorem codes_iff {E ρ j p : ZFSet.{u}} {L m : ℕ} (hρ : ∀ c : ℕ, ZFSet.pair j
+    (ZFSet.pair (zfNat L) (zfNat c)) ∈ ρ ↔ ∃ s ∈ strList L, encode (m, s) = c) :
+    (∀ c ∈ ZFSet.omega, ZFSet.pair j (ZFSet.pair (zfNat L) c) ∈ ρ → ZFSet.pair p c ∈ E) ↔
+      ∀ s ∈ strList L, s ∈ Dc E m p := by
+  constructor
+  · exact fun h s hs ↦ h _ (zfNat_mem_omega _) ((hρ _).mpr ⟨s, hs, rfl⟩)
+  · intro h c hc hj
+    obtain ⟨c, rfl⟩ := mem_omega_iff.mp hc
+    obtain ⟨s, hs, rfl⟩ := (hρ _).mp hj
+    exact h s hs
+
+end TopologyByExample.Forcing.RandomKept
+
 namespace TopologyByExample.Forcing.RandomKept.Stem
 
 open TransitiveModel PartitionTight Encodable
-open RandomKept (exists_pow_lt)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {ℙ : ForcingPoset M}
   {St : ZFSet.{u} → ZFSet.{u} → Prop} {E S T V X p q s t : ZFSet.{u}}

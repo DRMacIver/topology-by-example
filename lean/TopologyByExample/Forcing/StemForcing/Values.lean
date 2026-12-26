@@ -181,30 +181,4 @@ theorem Hit.new_row (hn : σ.length ≤ n) (h : Hit dec (ν ++ [n + 1], σ) w) :
     refine .inl (.inr ⟨q, l, h1, (long_ext he hq).mp h2, ?_⟩)
     rwa [vals_ext he hq] at h3
 
-/-- All candidates for a value. -/
-def cands (b : ℕ) : List (List ℕ) := (List.range b).sublists
-
-/-- **All values at the next level.** If the string is hit for all possible values at the next
-level, then it is hit without prescribing a value there. -/
-theorem Hit.of_forall {b : ℕ}
-    (hb : ∀ e m t s v, dec e m t → (σ.length, s, v) ∈ t.2 → v < b)
-    (h : ∀ l ∈ cands b, Hit dec (ν, σ ++ [l]) w) : Hit dec (ν, σ) w := by
-  classical
-  let l := (List.range b).filter (· ∈ Vals dec ν σ.length w)
-  have hv (v : ℕ) : v ∈ l ↔ v ∈ Vals dec ν σ.length w := by
-    simp only [l, List.mem_filter, List.mem_range, decide_eq_true_eq, and_iff_right_iff_imp]
-    rintro ⟨e, n, m, t, -, -, -, h1, s, h2, -⟩
-    exact hb e m t s v h1 h2
-  rcases h l (List.mem_sublists.mpr List.filter_sublist) with h1 | ⟨q, l', h1, h2, h3⟩
-  · exact .inl h1
-  · dsimp only at h1
-    rcases Nat.lt_trichotomy q σ.length with h4 | rfl | h4
-    · rw [List.getElem?_append_left h4] at h1
-      exact .inr ⟨q, l', h1, h2, h3⟩
-    · rw [List.getElem?_append_right le_rfl] at h1
-      simp only [Nat.sub_self, List.getElem?_cons_zero, Option.some.injEq] at h1
-      exact (h3 (h1 ▸ hv)).elim
-    · rw [List.getElem?_eq_none (by simp; omega)] at h1
-      exact (Option.some_ne_none _ h1.symm).elim
-
 end TopologyByExample.Forcing.RandomKept

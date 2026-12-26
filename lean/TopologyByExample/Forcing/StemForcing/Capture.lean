@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Adjoin
-public import TopologyByExample.Forcing.RandomKept.Values
+public import TopologyByExample.Forcing.StemForcing.Adjoin
+public import TopologyByExample.Forcing.StemForcing.Values
 import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import Mathlib.Data.Set.Finite.List

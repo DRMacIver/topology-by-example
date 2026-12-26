@@ -5,20 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.LaverPureFusion
+public import TopologyByExample.Forcing.StemForcing.Basic
+import TopologyByExample.Forcing.Proper.LaverPureFusion
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Reading a sequence of names along the successors of the nodes
+# Reading a sequence of names along the successors of the stem of a Laver tree
 
 Let `Φ j i` be properties of Laver trees which pass to smaller trees and hold for a tree if they
 hold densely below it. For each `j`, suppose that finitely many of the properties `Φ j i` suffice
-below each condition. Then each Laver tree has a pure extension such that, for each of its nodes `t`
-above the stem and each `j`, one property `Φ j i` holds for the subtrees at almost all immediate
-successors of `t`.
+below each condition. Then each Laver tree has a pure extension such that, for each `j`, one
+property `Φ j i` holds for the subtrees at almost all immediate successors of the stem.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -28,40 +28,20 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.RandomKept
+namespace TopologyByExample.Forcing.RandomKept.Stem
 
 open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {T U V s t : ZFSet.{u}}
   {Φ : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
-/-- Properties of the conditions below `T` which pass to stronger conditions, hold if they hold
-densely, and of which finitely many suffice for each first index. -/
-structure Decidable (M : Set ZFSet.{u}) [TransitiveModel M] (T : ZFSet.{u})
-    (Φ : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) : Prop where
-  definable : Definable3 M Φ
-  mono : ∀ j i p q, (laverPoset M).Le q p → Φ j i p → Φ j i q
-  closed : ∀ j i p, p ∈ laverP M →
-    (∀ q, (laverPoset M).Le q p → ∃ r, (laverPoset M).Le r q ∧ Φ j i r) → Φ j i p
-  finite : ∀ j ∈ ZFSet.omega, ∃ n : ℕ, ∀ q, (laverPoset M).Le q T →
-    ∃ r, (laverPoset M).Le r q ∧ ∃ i < n, Φ j (zfNat i) r
-
-/-- For each `j` one of the properties holds for the subtrees of `V` at almost all successors of the
-node `t`. -/
-def ReadsAt (M : Set ZFSet.{u}) [TransitiveModel M]
-    (Φ : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (V t : ZFSet.{u}) : Prop :=
-  ∀ j ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, ∃ b ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, b ∈ k → ∀ X,
-    (laverPoset M).Le X V → IsLaverStem X (snoc t k) → Φ j i X
-
-/-- Smaller trees read the same. -/
-theorem ReadsAt.mono (h : ReadsAt M Φ V t) (hUV : (laverPoset M).Le U V) : ReadsAt M Φ U t := by
-  intro j hj
-  obtain ⟨i, hi, b, hb, h⟩ := h j hj
-  exact ⟨i, hi, b, hb, fun k hk hbk X hX ↦ h k hk hbk X (hX.trans hUV)⟩
+/-- The tree `X` is a condition of Laver forcing with the stem `t`. -/
+def LaverStem (M : Set ZFSet.{u}) [TransitiveModel M] (X t : ZFSet.{u}) : Prop :=
+  X ∈ laverP M ∧ IsLaverStem X t
 
 /-- Pure decision for one index. -/
-theorem Decidable.pure (h : Decidable M T Φ) (hU : (laverPoset M).Le U T) (hs : IsLaverStem U s)
-    {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega) :
+theorem Decidable.laver_pure (h : Decidable (laverPoset M) T Φ) (hU : (laverPoset M).Le U T)
+    (hs : IsLaverStem U s) {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega) :
     ∃ V, (laverPoset M).Le V U ∧ IsLaverStem V s ∧ ∃ i ∈ ZFSet.omega, Φ j i V := by
   obtain ⟨n, hn⟩ := h.finite j hj
   have hjM : j ∈ M := trans omega_mem hj
@@ -94,7 +74,7 @@ private structure Diag (U t f g : ZFSet.{u}) (G : ℕ → ℕ) : Prop where
   strict : StrictMono G
   succ : ∀ n : ℕ, snoc t (zfNat (G (n + 1))) ∈ apply f (zfNat (n + 1))
 
-private theorem exists_diag (h : Decidable M T Φ) (hU : (laverPoset M).Le U T)
+private theorem exists_diag (h : Decidable (laverPoset M) T Φ) (hU : (laverPoset M).Le U T)
     (ht : IsLaverStem U t) : ∃ f g G, Diag (M := M) U t f g G ∧
       (∀ m n : ℕ, m ≤ n → (laverPoset M).Le (apply f (zfNat n)) (apply f (zfNat m))) ∧
       ∀ n : ℕ, ∃ i ∈ ZFSet.omega, Φ (zfNat n) i (apply f (zfNat (n + 1))) := by
@@ -116,7 +96,7 @@ private theorem exists_diag (h : Decidable M T Φ) (hU : (laverPoset M).Le U T)
     (R := fun j x y ↦ (laverPoset M).Le y x ∧ ∃ i ∈ ZFSet.omega, Φ j i y) (by zfdef [hle, hd])
     fun j hj x hx ↦ by
       obtain ⟨-, h1, h2⟩ := ZFSet.mem_sep.mp hx
-      obtain ⟨V, h3, h4, h5⟩ := h.pure (h1.trans hU) h2 hj
+      obtain ⟨V, h3, h4, h5⟩ := h.laver_pure (h1.trans hU) h2 hj
       exact ⟨V, ZFSet.mem_sep.mpr ⟨h3.mem_left, h3.trans h1, h4⟩, h3, h5⟩
   have hfA (n : ℕ) : (laverPoset M).Le (apply f (zfNat n)) U ∧ IsLaverStem (apply f (zfNat n)) t :=
     (ZFSet.mem_sep.mp (apply_mem_codomain hff (zfNat_mem_omega n))).2
@@ -246,48 +226,16 @@ private theorem Diag.join {f g : ZFSet.{u}} {G : ℕ → ℕ} (h : Diag (M := M)
   exact ⟨n, hkn, (laverPoset_le_iff.mpr ⟨hXt, (laverPoset_le_iff.mp hle).1, hsub⟩).trans hle⟩
 
 /-- **Reading at the stem.** -/
-theorem Decidable.stem (h : Decidable M T Φ) (hU : (laverPoset M).Le U T) (ht : IsLaverStem U t) :
-    ∃ V, (laverPoset M).Le V U ∧ IsLaverStem V t ∧ ReadsAt M Φ V t := by
-  obtain ⟨f, g, G, hD, hfm, hfi⟩ := exists_diag h hU ht
-  obtain ⟨V, h1, h2, h3⟩ := hD.join (laverPoset_le_iff.mp hU).1 ht
-  refine ⟨V, h1, h2, fun j hj ↦ ?_⟩
+theorem Decidable.laver_reads (h : Decidable (laverPoset M) T Φ) (hU : (laverPoset M).Le U T)
+    (ht : LaverStem M U t) : ∃ V, (laverPoset M).Le V U ∧ LaverStem M V t ∧
+      ReadsAt (laverPoset M) (LaverStem M) Φ V t := by
+  obtain ⟨f, g, G, hD, hfm, hfi⟩ := exists_diag h hU ht.2
+  obtain ⟨V, h1, h2, h3⟩ := hD.join (laverPoset_le_iff.mp hU).1 ht.2
+  refine ⟨V, h1, ⟨h1.mem_left, h2⟩, fun j hj ↦ ?_⟩
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hj
   obtain ⟨i, hi, h4⟩ := hfi m
   refine ⟨i, hi, _, zfNat_mem_omega (G m), fun k hk hmk X hX hXs ↦ h.mono _ _ _ _ ?_ h4⟩
-  obtain ⟨n, rfl, hle⟩ := h3 k hk X hX hXs
+  obtain ⟨n, rfl, hle⟩ := h3 k hk X hX hXs.2
   exact hle.trans (hfm _ _ (hD.strict.lt_iff_lt.mp (zfNat_mem_iff.mp hmk)))
 
-/-- **Reading at all nodes.** -/
-theorem Decidable.exists_reads (h : Decidable M T Φ) (hT : IsLaverTree M T) (hs : IsLaverStem T s) :
-    ∃ S, (laverPoset M).Le S T ∧ IsLaverStem S s ∧ ∀ t ∈ S, s ⊆ t → ReadsAt M Φ S t := by
-  have hω := omega_mem (M := M)
-  have hP := laverP_mem (M := M)
-  have hTM := hT.1
-  have hd := h.definable
-  have hle := definable_le (laverPoset M)
-  have hls := definable2_laver_le_stem hT
-  have hsn {i j : ℕ} : DefTerm M (fun ρ ↦ snoc (ρ i) (ρ j)) := .snoc (.var i) (.var j)
-  let P (V : ZFSet.{u}) : Prop := ∃ t ∈ T, ((laverPoset M).Le V T ∧ IsLaverStem V t) ∧
-    ∀ j ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, ∃ b ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, b ∈ k →
-      ∀ X ∈ laverP M, (laverPoset M).Le X V →
-        ((laverPoset M).Le X T ∧ IsLaverStem X (snoc t k)) → Φ j i X
-  have hPd : Definable1 M P := by unfold P; zfdef [hd, hle, hls, hsn]
-  obtain ⟨S, hST, hSs, hS⟩ := laver_pure_fusion hT hs P hPd fun U hU t ht ↦ by
-    obtain ⟨V, h1, h2, h3⟩ := h.stem hU ht
-    refine ⟨V, h1, h2, t, (laverPoset_le_iff.mp (h1.trans hU)).2.2 h2.1, ⟨h1.trans hU, h2⟩,
-      fun j hj ↦ ?_⟩
-    obtain ⟨i, hi, b, hb, h4⟩ := h3 j hj
-    exact ⟨i, hi, b, hb, fun k hk hbk X _ hX hX' ↦ h4 k hk hbk X hX hX'.2⟩
-  refine ⟨S, hST, hSs, fun t ht hst j hj ↦ ?_⟩
-  obtain ⟨V, hVT, hVt, ⟨t', -, ⟨-, hVt'⟩, hV⟩, hSV⟩ := hS t ht hst
-  obtain rfl := hVt.unique (laverPoset_le_iff.mp hVT).1.2.1 hVt'
-  obtain ⟨i, hi, b, hb, h1⟩ := hV j hj
-  refine ⟨i, hi, b, hb, fun k hk hbk X hX hXs ↦ h1 k hk hbk X hX.mem_left ?_ ⟨hX.trans hST, hXs⟩⟩
-  obtain ⟨hXt, hSt, hXS⟩ := laverPoset_le_iff.mp hX
-  refine laverPoset_le_iff.mpr ⟨hXt, (laverPoset_le_iff.mp hVT).1, fun w hw ↦ hSV
-    (ZFSet.mem_sep.mpr ⟨hXS hw, ?_⟩)⟩
-  rcases hXs.2.1 w hw with h2 | h2
-  · exact finSeqs_prefix_linear (hXt.2.1 hw) (hSt.2.1 ht) (hXt.2.1 hXs.1) h2 (subset_snoc _ _)
-  · exact .inr fun _ h ↦ h2 (subset_snoc _ _ h)
-
-end TopologyByExample.Forcing.RandomKept
+end TopologyByExample.Forcing.RandomKept.Stem

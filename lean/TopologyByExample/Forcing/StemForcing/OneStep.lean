@@ -6,14 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Rates
-public import TopologyByExample.Forcing.FilterLaver.StemConstruct
-import TopologyByExample.Forcing.FilterLaver.StemListing
+public import TopologyByExample.Forcing.StemForcing.Construct
+import TopologyByExample.Forcing.StemForcing.Listing
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.RandomGuess.Names
 import TopologyByExample.Forcing.RandomGuess.TablesInModel
 import TopologyByExample.Forcing.RandomGuess.Translate
 import TopologyByExample.Forcing.MeasuredModel.Ground
+import TopologyByExample.Forcing.MeasuredModel.Largest
 import TopologyByExample.Forcing.RandomGuess.Thread
 
 /-!
@@ -130,16 +131,14 @@ theorem oneStepR_stemmed (hS : Stemmed ℙ St) {st : ZFSet.{u}}
     (hU : pointCode a S ∈ reals M.carrier)
     (hJ : MergesR (valueTests M.carrier a S d) rates O J)
     (hz : ∀ {θ N : ZFSet.{u}}, Model M.carrier θ N → z ∈ N → ℙ.P ∈ N → ℙ.le ∈ N →
-      (primSet ∈ N ∧ O ∈ N ∧ J ∈ N) ∧ ℙ.one ∈ N ∧ st ∈ N ∧
-        powersetIn M.carrier ZFSet.omega ∈ N ∧
-          powersetIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega) ∈ N) :
+      (primSet ∈ N ∧ O ∈ N ∧ J ∈ N) ∧ st ∈ N) :
     OneStepR M (valueTests M.carrier a S d) rates ℙ z := by
   intro θ N W D₀ r g c n hθ hθr hθ1 hpow hNe hP hl hzN hT hR hG hD₀ hW hTab hRt hr hg hI hfree
   have hm : Model M.carrier θ N := ⟨hθ, hθr, hθ1, hNe⟩
   have hQN : Has N ℙ := ⟨hP, hl⟩
-  obtain ⟨⟨hprim, hO, hJN⟩, hone, hstN, hp₁, hp₂⟩ := hz hm hzN hP hl
+  obtain ⟨⟨hprim, hO, hJN⟩, hstN⟩ := hz hm hzN hP hl
   have hmA : ArithModel M.carrier θ N := ⟨hm, hprim⟩
-  obtain ⟨I, h⟩ := exists_stemModel hS hmA hP hl hp₁ hp₂ hstN hst
+  obtain ⟨I, h⟩ := exists_stemModel hS hmA hP hl hpow hstN hst
   obtain ⟨D, hDM, Row, e₀, hL, hRow, hRow₀, hRow₁⟩ := h.exists_list hT.A hR hD₀ hTab hRt c
   have hRows : Rows ℙ e₀ D := rows_of_isList hL fun e ↦ (hRow e).2
   have hnm := h.nm_mem hL (fun e ↦ (hRow e).1) hRows.unique
@@ -174,8 +173,8 @@ theorem oneStepR_stemmed (hS : Stemmed ℙ St) {st : ZFSet.{u}}
       exact ht.not_bad hS hDM hRows hGg hk hm hw ((hL _ _ _ _).mpr hb) (mem_valueTests_bad.mp hbad)
     · obtain ⟨w, b, -, hb⟩ := hKt.dense q hq.mem_left _ (zfNat_mem_omega 0)
       exact (ZFSet.notMem_empty _ (hKt.mem hb).2.2).elim
-  refine ⟨q, hq.trans hC₀, hgen, fun G hGg hqG ↦ ⟨goodR_of_goodAt hm hpow hQN
-    hone hT hTI hR hG.trace hgen hgood hGg hqG, fun e he m hm p hp b hb hbad ↦ ?_⟩⟩
+  refine ⟨q, hq.trans hC₀, hgen, fun G hGg hqG ↦ ⟨MeasuredModel.goodR_of_goodAt' hm hpow hQN
+    hT hTI hR hG.trace hgen hgood hGg hqG, fun e he m hm p hp b hb hbad ↦ ?_⟩⟩
   obtain ⟨v, C, x, d', hx, ht⟩ := hrun G hGg hqG
   obtain ⟨t, rfl⟩ := mem_tests.mp (hTab.mem hb).2.2
   refine ht.not_bad hS hDM hRows hGg (k := 0) (e := e) (n := n e) ?_ hm hp ((hL _ _ _ _).mpr ?_)

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Runs
+public import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # Forcings whose conditions have stems
@@ -27,6 +27,19 @@ David R. MacIver.
 @[expose] public section
 
 universe u
+
+namespace TopologyByExample.Forcing.RandomKept
+
+/-- A state with node `v`, condition `C` and data `z`. -/
+abbrev lstate (v C z : ZFSet.{u}) : ZFSet.{u} := ZFSet.pair v (ZFSet.pair C z)
+
+/-- The components of two equal states are equal. -/
+theorem lstate_inj {v C z v' C' z' : ZFSet.{u}} (h : lstate v C z = lstate v' C' z') :
+    v = v' ∧ C = C' ∧ z = z' := by
+  obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp h
+  exact ⟨h1, ZFSet.pair_inj.mp h2⟩
+
+end TopologyByExample.Forcing.RandomKept
 
 namespace TopologyByExample.Forcing.RandomKept.Stem
 

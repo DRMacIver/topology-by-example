@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Assembly
-import TopologyByExample.Forcing.RandomKept.OneStep
+import TopologyByExample.Forcing.StemForcing.Laver.OneStep
 import TopologyByExample.Forcing.MeasuredModel.SetsOfNumbers
 import TopologyByExample.Forcing.MeasuredQSet.Tests
 import TopologyByExample.Forcing.PointKept.System
@@ -221,21 +221,6 @@ private theorem isIn_valueTests (hy : {i | y i = true} ∈ reals V) (hd : d ∈ 
   refine this.of_iff fun n ↦ exists_congr fun t ↦ and_congr_right fun _ ↦ ?_
   simp only [Bad, ← hPi, Set.mem_univ, not_true, and_false, exists_false, or_false]
 
-private theorem pointCode_mem' (hy : {i | y i = true} ∈ reals V) :
-    pointCode y (fun _ ↦ Set.univ) ∈ reals V := by
-  have hA := arithClosed_reals (V := V)
-  obtain ⟨P, hP, hPi⟩ : ∃ P : Str → Prop, Ar (reals V) P ∧ ∀ s, s = seg y s.length ↔ P s :=
-    ⟨_, ar_initial hy, fun _ ↦ Iff.rfl⟩
-  have : Ar (reals V) fun c : ℕ ↦ (∃ s : Str, P s ∧ encode (0, encode s) = c) ∨
-      ∃ q v : ℕ, encode (1, encode (q, v)) = c := by arith hA [hP]
-  refine mem_of_ar (this.of_iff fun c ↦ ?_)
-  simp only [pointCode, Set.mem_ofPred_eq, Set.mem_univ, true_and, ← hPi]
-  refine or_congr ⟨?_, ?_⟩ Iff.rfl
-  · rintro ⟨s, hs, h⟩
-    exact ⟨s.length, hs ▸ h⟩
-  · rintro ⟨l, h⟩
-    exact ⟨_, by simp, h⟩
-
 private theorem oneStepR_plainValues (hy : {i | y i = true} ∈ reals M.carrier)
     (hJ : ∀ d, RandomGuess.MergesR (valueTests M.carrier y (fun _ ↦ Set.univ) d)
       MeasuredQSet.rates O J)
@@ -244,12 +229,14 @@ private theorem oneStepR_plainValues (hy : {i | y i = true} ∈ reals M.carrier)
     OneStepR M (plainValues y) MeasuredQSet.rates (laverPoset M.carrier) z := by
   intro θ N Y D r g c n hθ hθr hθ1 hpow hNe hP hl hzN hT hR hG hD hY hTab hRt hr hg hI hfree
   have hm : Model M.carrier θ N := ⟨hθ, hθr, hθ1, hNe⟩
+  have hA := arithClosed_reals (V := M.carrier)
   obtain ⟨h1, h2, h3, h4, h5⟩ := hz θ N hm hzN
   let d := ZFSet.sep (fun x ↦ x ∈ N) (aleph1In M.carrier)
   have hNM := hNe.1
   have hd : d ∈ M.carrier := sep_mem_of_definable (by zfdef) aleph1In_mem
-  obtain ⟨q, hq, hqN, hqG⟩ := oneStepR_laver (z := z) (isIn_valueTests hy hd) (pointCode_mem' hy)
-    (hJ d) (fun {θ N} hm hz' ↦ let ⟨h1, h2, h3, _⟩ := hz θ N hm hz'; ⟨h1, h2, h3⟩) hθ hθr hθ1 hpow
+  obtain ⟨q, hq, hqN, hqG⟩ := oneStepR_laver (z := z) (isIn_valueTests hy hd)
+    (pointCode_mem hA (ar_initial hy) (.prim hA ⟨fun _ ↦ .isTrue trivial, .const true⟩)) (hJ d)
+    (fun {θ N} hm hz' ↦ let ⟨h1, h2, h3, _⟩ := hz θ N hm hz'; ⟨h1, h2, h3⟩) hθ hθr hθ1 hpow
     hNe hP hl hzN ⟨hT.A, h5, hT.B, hT.U, h4⟩ hR ⟨hG.avoid, fun t _ ht ↦
       (MeasuredQSet.not_single ht).elim, fun x hx ↦ ⟨fun h ↦ ZFSet.mem_sep.mpr ⟨hx, h⟩,
         fun h ↦ (ZFSet.mem_sep.mp h).2⟩⟩ hD hY hTab hRt hr hg
@@ -299,6 +286,20 @@ private theorem testCodes_mem (V : Set ZFSet.{u}) [TransitiveModel V] :
     (plainValues.{u} fun _ ↦ false).A ∈ V := by
   have hA := arithClosed_reals (V := V)
   exact PointKept.natSet_mem (by simp only [Set.mem_ofPred_eq]; arith hA)
+
+/-- The weakest condition of Laver forcing belongs to the submodel. -/
+private theorem one_mem_submodel (hm : Model M.carrier θ N) (hQN : Has N (laverPoset M.carrier)) :
+    (laverPoset M.carrier).one ∈ N := by
+  have hP := hQN.carrier
+  have hle := hQN.order
+  have hne : ∃ a, a ∈ N := ⟨_, hP⟩
+  obtain ⟨F, hF, h⟩ := hm.pick (sep_mem_model hm hP (R := fun F ↦ ∀ p ∈ (laverPoset M.carrier).P,
+    ZFSet.pair p F ∈ (laverPoset M.carrier).le) (by bdef hne)) ⟨(laverPoset M.carrier).one,
+      ZFSet.mem_sep.mpr ⟨(laverPoset M.carrier).one_mem_P, (laverPoset M.carrier).le_one⟩⟩
+  obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp h
+  suffices he : (laverPoset M.carrier).one = F from he ▸ hF
+  exact subset_antisymm (laverPoset_le_iff.mp (h2 _ (laverPoset M.carrier).one_mem_P)).2.2
+    (laverPoset_le_iff.mp ((laverPoset M.carrier).le_one F h1)).2.2
 
 /-- **The one-step property of Laver forcing** for the systems of tests of the points of the
 Cantor space in which every sequence of relations is caught. There is one parameter for all points
@@ -396,7 +397,7 @@ theorem exists_oneStep_laver (V : Set ZFSet.{u}) [TransitiveModel V] : ∃ z₁ 
   refine ⟨⟨fun g hg hd ↦ h6.avoid _ (ZFSet.mem_singleton.mpr rfl) g hg hd.func
     hd.small, fun t _ ht k ↦ ⟨k, le_rfl, single_hit ht k⟩, fun x hx ↦ ?_⟩, h7⟩
   have hQ : Has K (laverPoset N.carrier) := ⟨hP, hl⟩
-  have ho := RandomKept.one_mem hm hQ
+  have ho := one_mem_submodel hm hQ
   rw [← hG.trace x hx]
   constructor
   · intro hxN

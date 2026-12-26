@@ -5,13 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomKept.Tab
+public import TopologyByExample.Forcing.StemForcing.Reading
+public import TopologyByExample.Forcing.StemForcing.Tab
 import TopologyByExample.Forcing.RandomGuess.Weight
 
 /-!
 # Densities of states
 
-A table of rows of tests for Laver forcing gives, for each index consisting of thresholds and
+A table of rows of tests for a forcing gives, for each index consisting of thresholds and
 prescribed values, a name of an open set: the points which belong to one of the clopen sets of the
 rows from the thresholds on, or do not have the prescribed values. We prove the properties of the
 limits of the relative measures of these sets which are needed in the recursion:
@@ -31,61 +32,13 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomKept
 
-open TransitiveModel PartitionTight RandomGuess MeasuredQSet Encodable Filter
-open scoped ENNReal
+open PartitionTight RandomGuess MeasuredQSet Encodable
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {D S X p q t : ZFSet.{u}}
-  {d : ℕ → Str → ℝ} {κ κ' : ℕ} {ν : List ℕ} {σ : Vseq} {r : ℕ → ℕ} {w : Str}
-  {𝒱 : Set (Set ℕ)} {a : ℕ → Bool}
+variable {d : ℕ → Str → ℝ} {κ : ℕ} {w : Str}
 
 /-- The condition `p` decides that the test in the row `e` with the number `m` is `t`. -/
 def Dec (D p : ZFSet.{u}) (e m : ℕ) (t : Test) : Prop :=
   ZFSet.pair p (zfNat (encode (e, m, t))) ∈ D
-
-/-- A table of rows of names of tests for Laver forcing. The tests in the row `e` are small for the
-exponent `r e`. -/
-structure Rows (M : Set ZFSet.{u}) [TransitiveModel M] (r : ℕ → ℕ) (D : ZFSet.{u}) : Prop where
-  down : ∀ p q e m t, (laverPoset M).Le q p → Dec D p e m t → Dec D q e m t
-  unique : ∀ p, Unique (Dec D p)
-  small : ∀ p, SmallRows r (Dec D p)
-  dense : ∀ p ∈ laverP M, ∀ e m, ∃ q, (laverPoset M).Le q p ∧ ∃ t, Dec D q e m t
-
-/-- The name of the open sets for all indices with at most `κ` rows. -/
-def nm (M : Set ZFSet.{u}) [TransitiveModel M] (D : ZFSet.{u}) (κ : ℕ) : ZFSet.{u} :=
-  ZFSet.pairSep (fun p c ↦ ∃ (j : Index) (w : Str), c = zfNat (encode (encode j, w)) ∧
-    j.1.length ≤ κ ∧ Hit (Dec D p) j w) (laverP M) ZFSet.omega
-
-/-- The strings which are forced into the open sets. -/
-theorem mem_dc {j : Index} : w ∈ Dc (nm M D κ) (encode j) p ↔
-    p ∈ laverP M ∧ j.1.length ≤ κ ∧ Hit (Dec D p) j w := by
-  refine pair_mem_pairSep.trans ⟨?_, fun ⟨h1, h2, h3⟩ ↦ ⟨h1, zfNat_mem_omega _, j, w, rfl, h2, h3⟩⟩
-  rintro ⟨h1, -, j', w', h, h2, h3⟩
-  obtain ⟨h4, rfl⟩ := Prod.mk.inj (encode_injective (zfNat_injective h))
-  obtain rfl := encode_injective h4
-  exact ⟨h1, h2, h3⟩
-
-/-- There are no other indices. -/
-theorem exists_of_mem_dc {m : ℕ} (h : w ∈ Dc (nm M D κ) m p) : ∃ j : Index, encode j = m := by
-  obtain ⟨-, -, j', w', h, -⟩ := pair_mem_pairSep.mp h
-  exact ⟨j', (congrArg Prod.fst (encode_injective (zfNat_injective h))).symm⟩
-
-/-- The names pass to stronger conditions. -/
-theorem down_nm (hD : Rows M r D) (κ : ℕ) : Down M (nm M D κ) := by
-  intro m p q hq w hw
-  obtain ⟨j, rfl⟩ := exists_of_mem_dc hw
-  obtain ⟨-, h2, h3⟩ := mem_dc.mp hw
-  exact mem_dc.mpr ⟨hq.mem_left, h2, h3.mono (hD.unique q) fun e m t ↦ hD.down p q e m t hq⟩
-
-/-- Longer strings are forced into the open sets as well. -/
-theorem closed_nm (hD : Rows M r D) (m : ℕ) (p : ZFSet.{u}) (s w : Str)
-    (h : s ∈ Dc (nm M D κ) m p) (hw : s <+: w) : w ∈ Dc (nm M D κ) m p := by
-  obtain ⟨j, rfl⟩ := exists_of_mem_dc h
-  obtain ⟨h1, h2, h3⟩ := mem_dc.mp h
-  exact mem_dc.mpr ⟨h1, h2, h3.extend (hD.unique p) hw⟩
-
-/-- Trees are given with nodes. -/
-theorem isNode_stem (hX : X ∈ laverP M) (ht : IsLaverStem X t) : IsNode M X t :=
-  ⟨mem_laverP.mp hX, t, ht, ht.1, fun _ h ↦ h⟩
 
 /-- The densities for the indices with at most `κ` rows. -/
 def cutd (κ : ℕ) (d : ℕ → Str → ℝ) (m : ℕ) (w : Str) : ℝ :=
@@ -95,9 +48,73 @@ def cutd (κ : ℕ) (d : ℕ → Str → ℝ) (m : ℕ) (w : Str) : ℝ :=
 theorem cutd_encode {j : Index} (hj : j.1.length ≤ κ) : cutd κ d (encode j) w = d (encode j) w :=
   ite_eq_left ⟨j, rfl, hj⟩
 
+/-- The only entry different from zero of a row of zeros with one more entry. -/
+theorem replicate_get {k n n' e : ℕ}
+    (h : (List.replicate k 0 ++ [n + 1])[e]? = some (n' + 1)) : n' = n := by
+  rcases Nat.lt_or_ge e k with he | he
+  · rw [List.getElem?_append_left (by simpa), List.getElem?_replicate_of_lt he] at h
+    simp at h
+  · rw [List.getElem?_append_right (by simpa)] at h
+    obtain ⟨_, h3⟩ := List.getElem?_eq_some_iff.mp h
+    simp only [List.getElem_singleton] at h3
+    omega
+
+end TopologyByExample.Forcing.RandomKept
+
+namespace TopologyByExample.Forcing.RandomKept.Stem
+
+open TransitiveModel PartitionTight RandomGuess MeasuredQSet Encodable Filter
+open scoped ENNReal
+
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {ℙ : ForcingPoset M}
+  {St : ZFSet.{u} → ZFSet.{u} → Prop} {D S X p q t : ZFSet.{u}}
+  {d : ℕ → Str → ℝ} {κ κ' : ℕ} {ν : List ℕ} {σ : Vseq} {r : ℕ → ℕ} {w : Str}
+  {𝒱 : Set (Set ℕ)} {a : ℕ → Bool}
+
+/-- A table of rows of names of tests for a forcing. The tests in the row `e` are small for the
+exponent `r e`. -/
+structure Rows (ℙ : ForcingPoset M) (r : ℕ → ℕ) (D : ZFSet.{u}) : Prop where
+  down : ∀ p q e m t, ℙ.Le q p → Dec D p e m t → Dec D q e m t
+  unique : ∀ p, Unique (Dec D p)
+  small : ∀ p, SmallRows r (Dec D p)
+  dense : ∀ p ∈ ℙ.P, ∀ e m, ∃ q, ℙ.Le q p ∧ ∃ t, Dec D q e m t
+
+/-- The name of the open sets for all indices with at most `κ` rows. -/
+def nm (ℙ : ForcingPoset M) (D : ZFSet.{u}) (κ : ℕ) : ZFSet.{u} :=
+  ZFSet.pairSep (fun p c ↦ ∃ (j : Index) (w : Str), c = zfNat (encode (encode j, w)) ∧
+    j.1.length ≤ κ ∧ Hit (Dec D p) j w) (ℙ.P) ZFSet.omega
+
+/-- The strings which are forced into the open sets. -/
+theorem mem_dc {j : Index} : w ∈ Dc (nm ℙ D κ) (encode j) p ↔
+    p ∈ ℙ.P ∧ j.1.length ≤ κ ∧ Hit (Dec D p) j w := by
+  refine pair_mem_pairSep.trans ⟨?_, fun ⟨h1, h2, h3⟩ ↦ ⟨h1, zfNat_mem_omega _, j, w, rfl, h2, h3⟩⟩
+  rintro ⟨h1, -, j', w', h, h2, h3⟩
+  obtain ⟨h4, rfl⟩ := Prod.mk.inj (encode_injective (zfNat_injective h))
+  obtain rfl := encode_injective h4
+  exact ⟨h1, h2, h3⟩
+
+/-- There are no other indices. -/
+theorem exists_of_mem_dc {m : ℕ} (h : w ∈ Dc (nm ℙ D κ) m p) : ∃ j : Index, encode j = m := by
+  obtain ⟨-, -, j', w', h, -⟩ := pair_mem_pairSep.mp h
+  exact ⟨j', (congrArg Prod.fst (encode_injective (zfNat_injective h))).symm⟩
+
+/-- The names pass to stronger conditions. -/
+theorem down_nm (hD : Rows ℙ r D) (κ : ℕ) : Down ℙ (nm ℙ D κ) := by
+  intro m p q hq w hw
+  obtain ⟨j, rfl⟩ := exists_of_mem_dc hw
+  obtain ⟨-, h2, h3⟩ := mem_dc.mp hw
+  exact mem_dc.mpr ⟨hq.mem_left, h2, h3.mono (hD.unique q) fun e m t ↦ hD.down p q e m t hq⟩
+
+/-- Longer strings are forced into the open sets as well. -/
+theorem closed_nm (hD : Rows ℙ r D) (m : ℕ) (p : ZFSet.{u}) (s w : Str)
+    (h : s ∈ Dc (nm ℙ D κ) m p) (hw : s <+: w) : w ∈ Dc (nm ℙ D κ) m p := by
+  obtain ⟨j, rfl⟩ := exists_of_mem_dc h
+  obtain ⟨h1, h2, h3⟩ := mem_dc.mp h
+  exact mem_dc.mpr ⟨h1, h2, h3.extend (hD.unique p) hw⟩
+
 /-- Fewer rows. -/
-theorem Reads.cut (h : Reads M (nm M D κ') X t d) (hκ : κ ≤ κ') :
-    Reads M (nm M D κ) X t (cutd κ d) := by
+theorem Reads.cut (h : Reads ℙ St (nm ℙ D κ') X t d) (hκ : κ ≤ κ') :
+    Reads ℙ St (nm ℙ D κ) X t (cutd κ d) := by
   intro m w n
   obtain ⟨b, hb⟩ := h m w n
   refine ⟨b, fun k hk Y hY hYs ↦ ?_⟩
@@ -105,7 +122,7 @@ theorem Reads.cut (h : Reads M (nm M D κ') X t d) (hκ : κ ≤ κ') :
   by_cases hm : ∃ j : Index, encode j = m ∧ j.1.length ≤ κ
   · rw [cutd, ite_eq_left hm]
     obtain ⟨j, rfl, hj⟩ := hm
-    have key (p : ZFSet.{u}) : Dc (nm M D κ) (encode j) p = Dc (nm M D κ') (encode j) p := by
+    have key (p : ZFSet.{u}) : Dc (nm ℙ D κ) (encode j) p = Dc (nm ℙ D κ') (encode j) p := by
       ext w
       rw [mem_dc, mem_dc]
       have := hj.trans hκ
@@ -114,7 +131,7 @@ theorem Reads.cut (h : Reads M (nm M D κ') X t d) (hκ : κ ≤ κ') :
     obtain ⟨q, hq, L, hL, h2⟩ := h1.lower p hp
     exact ⟨q, hq, L, fun s hs ↦ key q ▸ hL s hs, h2⟩
   · rw [cutd, ite_eq_right hm]
-    have key (p : ZFSet.{u}) (s : Str) : s ∉ Dc (nm M D κ) m p := fun hs ↦ by
+    have key (p : ZFSet.{u}) (s : Str) : s ∉ Dc (nm ℙ D κ) m p := fun hs ↦ by
       obtain ⟨j, rfl⟩ := exists_of_mem_dc hs
       exact hm ⟨j, rfl, (mem_dc.mp hs).2.1⟩
     have h0 : (0 : ℝ) ≤ 2⁻¹ ^ n := by positivity
@@ -125,10 +142,11 @@ theorem Reads.cut (h : Reads M (nm M D κ') X t d) (hκ : κ ≤ κ') :
     linarith
 
 /-- **Convergence along the successors.** -/
-theorem tendsto_succ (hD : Reads M (nm M D κ) S t d) (hκ : κ ≤ κ') {X : ℕ → ZFSet.{u}} {g : ℕ → ℕ}
-    (hg : ∀ i, i ≤ g i) (hX : ∀ i, (laverPoset M).Le (X i) S)
-    (hXs : ∀ i, IsLaverStem (X i) (snoc t (zfNat (g i)))) {d' : ℕ → ℕ → Str → ℝ}
-    (hd' : ∀ i, Reads M (nm M D κ') (X i) (snoc t (zfNat (g i))) (d' i)) {j : Index}
+theorem tendsto_succ (hD : Reads ℙ St (nm ℙ D κ) S t d) (hκ : κ ≤ κ') {X : ℕ → ZFSet.{u}}
+    {g : ℕ → ℕ}
+    (ht : Stemmed ℙ St) (hg : ∀ i, i ≤ g i) (hX : ∀ i, ℙ.Le (X i) S)
+    (hXs : ∀ i, St (X i) (snoc t (zfNat (g i)))) {d' : ℕ → ℕ → Str → ℝ}
+    (hd' : ∀ i, Reads ℙ St (nm ℙ D κ') (X i) (snoc t (zfNat (g i))) (d' i)) {j : Index}
     (hj : j.1.length ≤ κ) (w : Str) :
     Tendsto (fun i ↦ d' i (encode j) w) atTop (nhds (d (encode j) w)) := by
   refine Metric.tendsto_atTop.mpr fun e he ↦ ?_
@@ -136,7 +154,7 @@ theorem tendsto_succ (hD : Reads M (nm M D κ) S t d) (hκ : κ ≤ κ') {X : �
   obtain ⟨b, hb⟩ := hD.close (encode j) w n
   refine ⟨b + 1, fun i hi ↦ ?_⟩
   have h1 := hb (g i) (by have := hg i; omega) (X i) _ (hX i) (hXs i)
-    (isNode_stem (hX i).mem_left (hXs i)) ((hd' i).cut hκ)
+    (⟨ht, hXs i⟩) ((hd' i).cut hκ)
   rw [cutd_encode hj] at h1
   rw [Real.dist_eq]
   linarith
@@ -144,7 +162,7 @@ theorem tendsto_succ (hD : Reads M (nm M D κ) S t d) (hκ : κ ≤ κ') {X : �
 /-! ### Continuations of the prescribed values -/
 
 /-- **Pigeonhole.** -/
-theorem extends_below (hD : Rows M r D) (hr : Reads M (nm M D κ) S t d) (ht : IsNode M S t)
+theorem extends_below (hD : Rows ℙ r D) (hr : Reads ℙ St (nm ℙ D κ) S t d) (ht : IsNode ℙ St S t)
     (hν : ν.length ≤ κ) {ε i : ℕ} (hε : ∀ dec : ℕ → ℕ → Test → Prop, Unique dec → SmallRows r dec →
       ∀ q ≥ ε, ∀ w, ∃ l, Adm ε q l ∧ ∀ v, v ∈ l ↔ v ∈ Vals dec ν q w) (hi : ε ≤ i)
     (h𝒱 : ArithClosed 𝒱) (ha : RandomOver 𝒱 a)
@@ -158,9 +176,9 @@ theorem extends_below (hD : Rows M r D) (hr : Reads M (nm M D κ) S t d) (ht : I
   have hF {l : List ℕ} (hl : Adm ε σ.length l) : encode ((ν, σ ++ [l]) : Index) ∈ F :=
     Finset.mem_image_of_mem _ (by simpa using hl)
   have hE := down_nm hD κ
-  have hs (p : ZFSet.{u}) (hp : (laverPoset M).Le p S) (w : Str)
-      (hw : ∀ m ∈ F, w ∈ Dc (nm M D κ) m p) :
-      w ∈ Dc (nm M D κ) (encode ((ν, σ) : Index)) p := by
+  have hs (p : ZFSet.{u}) (hp : ℙ.Le p S) (w : Str)
+      (hw : ∀ m ∈ F, w ∈ Dc (nm ℙ D κ) m p) :
+      w ∈ Dc (nm ℙ D κ) (encode ((ν, σ) : Index)) p := by
     obtain ⟨l, hl, hv⟩ := hε (Dec D p) (hD.unique p) (hD.small p) σ.length (hi.trans hσ) w
     obtain ⟨-, -, h1⟩ := mem_dc.mp (hw _ (hF hl))
     refine mem_dc.mpr ⟨hp.mem_left, hν, ?_⟩
@@ -184,7 +202,8 @@ theorem extends_below (hD : Rows M r D) (hr : Reads M (nm M D κ) S t d) (ht : I
 /-! ### New rows -/
 
 /-- The clopen sets of the rows from the threshold `n` on have small measure. -/
-theorem small_nil (hD : Rows M r D) (hr : Reads M (nm M D κ) S t d) (ht : IsNode M S t) {n : ℕ}
+theorem small_nil (hD : Rows ℙ r D) (hr : Reads ℙ St (nm ℙ D κ) S t d) (ht : IsNode ℙ St S t)
+    {n : ℕ}
     (hν : ∀ e k : ℕ, ν[e]? = some (k + 1) → n ≤ k) :
     d (encode ((ν, []) : Index)) [] ≤ 2 * ν.length * 2⁻¹ ^ n := by
   refine hr.le_bound ht fun p _ L hL ↦ ?_
@@ -226,18 +245,8 @@ theorem small_nil (hD : Rows M r D) (hr : Reads M (nm M D κ) S t d) (ht : IsNod
   obtain ⟨s', hs', rfl⟩ := List.mem_map.mp hs
   exact hf s' hs'
 
-theorem replicate_get {k n n' e : ℕ}
-    (h : (List.replicate k 0 ++ [n + 1])[e]? = some (n' + 1)) : n' = n := by
-  rcases Nat.lt_or_ge e k with he | he
-  · rw [List.getElem?_append_left (by simpa), List.getElem?_replicate_of_lt he] at h
-    simp at h
-  · rw [List.getElem?_append_right (by simpa)] at h
-    obtain ⟨_, h3⟩ := List.getElem?_eq_some_iff.mp h
-    simp only [List.getElem_singleton] at h3
-    omega
-
 /-- **A new row with a large threshold.** -/
-theorem below_new_row (hD : Rows M r D) (hr : Reads M (nm M D κ) S t d) (ht : IsNode M S t)
+theorem below_new_row (hD : Rows ℙ r D) (hr : Reads ℙ St (nm ℙ D κ) S t d) (ht : IsNode ℙ St S t)
     (hν : ν.length < κ) (h𝒱 : ArithClosed 𝒱) (ha : RandomOver 𝒱 a)
     (hd : ∀ q : ℚ, Ar 𝒱 fun p : ℕ × Str ↦ d p.1 p.2 ≤ q) (hb : Below (d (encode (ν, σ))) a) :
     ∃ N, ∀ n ≥ N, Below (d (encode (ν ++ [n + 1], σ))) a := by
@@ -260,4 +269,4 @@ theorem below_new_row (hD : Rows M r D) (hr : Reads M (nm M D κ) S t d) (ht : I
   · exact .inl (mem_dc.mpr ⟨h2, hν.le, h5⟩)
   · exact .inr (mem_dc.mpr ⟨h2, by simp [j]; omega, h5⟩)
 
-end TopologyByExample.Forcing.RandomKept
+end TopologyByExample.Forcing.RandomKept.Stem
