@@ -21,7 +21,14 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.op8159_iff_op7112
     points: 5
     notes: >-
-      Failure of well-filteredness gives an infinite compact subset, so the closed-point
-      argument for TBE-OP-7214 applies. Conversely TBE-OP-7876 supplies a sequentially
-      discrete space failing well-filteredness, still excluding βℕ. Existence remains open
-      as TBE-OP-7112.
+      Equivalent to TBE-OP-7112, which asks for a sequentially discrete space with an
+      infinite compact subset and no copy of βℕ. A space is sequentially discrete if every
+      convergent sequence is eventually equal to its limit.
+
+      A space whose compact subsets are all finite is well-filtered, so a witness here has
+      an infinite compact subset. The closed-point argument for TBE-OP-7214 then gives an
+      infinite compact sequentially discrete subspace, still without a copy of βℕ.
+
+      Conversely, a witness for TBE-OP-7112 gives, by the equivalence with TBE-OP-7876, a
+      sequentially discrete space without a copy of βℕ that is not well-filtered. Sequential
+      discreteness excludes injective convergent sequences.
