@@ -37,6 +37,8 @@ with the displayed ones.</p>
 <dt>ℵ₂, 𝔠⁺ and cf(𝔠)</dt>
 <dd>The successor of ℵ₁, the successor of the continuum, and the cofinality of
 the continuum. For regular 𝔠 we have cf(𝔠) = 𝔠.</dd>
+<dt>ℵ<sub>ω</sub> and ℵ<sub>ω+1</sub></dt>
+<dd>The supremum of the cardinals ℵ<sub>n</sub> for finite n and its successor, respectively.</dd>
 <dt>{{ cf.proof(t.namespace ~ "Standard.logPower", "log(2^𝔠)") }}</dt>
 <dd>The least κ with 2^𝔠 ≤ 2^κ. It lies between ℵ₁ and 𝔠 inclusive.</dd>
 <dt>{{ cf.proof(t.namespace ~ "Standard.countableSeparation", "sepω(𝔠)") }}</dt>
@@ -44,6 +46,13 @@ the continuum. For regular 𝔠 we have cf(𝔠) = 𝔠.</dd>
 by a countable union of the others. This gives the network weight of the
 cocountable topology on the reals.
 {{ cf.proof(t.namespace ~ "Standard.sepCountable_eq_aleph_one_of_le_aleph_two", "It equals ℵ₁ when 𝔠 ≤ ℵ₂") }}.</dd>
+<dt>{{ cf.proof("TopologyByExample.towerNumber", "𝔱") }}</dt>
+<dd>The least length of a strictly decreasing sequence of infinite subsets of ℕ
+under almost inclusion with no infinite almost lower bound. Here A is almost
+contained in B if A ∖ B is finite.</dd>
+<dt>{{ cf.proof("TopologyByExample.CardinalCharacteristics.boundingNumber", "𝔟") }}</dt>
+<dd>The least size of a family of functions from ℕ to ℕ with no common eventual
+upper bound. A function g eventually bounds f if f(n) ≤ g(n) for all but finitely many n.</dd>
 <dt>{{ cf.proof("TopologyByExample.CardinalCharacteristics.dominatingNumber", "𝔡") }}
 and {{ cf.proof(t.namespace ~ "Standard.dominatingOne", "𝔡(ω₁)") }}</dt>
 <dd>The least size of an eventually dominating family of functions from ω to ω,
