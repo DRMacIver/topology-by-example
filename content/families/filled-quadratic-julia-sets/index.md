@@ -99,3 +99,7 @@ Its complement is the [space of escaping pairs](../../spaces/quadratic-escape-pa
 Every sequence of [weak signs](results/signs.md) occurs along a bounded orbit.
 For real $c\le-2$ these orbits are [real](results/real-orbits.md)
 and [determined by the signs](results/sign-separation.md).
+The filled Julia sets have [no proper inclusions](results/containment.md).
+Their [convergence forces convergence of parameters](results/limit.md).
+Exchanging the roles of the parameter and the starting point gives
+the [marked Mandelbrot sets](../marked-mandelbrot-sets/index.md).

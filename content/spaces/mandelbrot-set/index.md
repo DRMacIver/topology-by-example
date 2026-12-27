@@ -45,3 +45,9 @@ One can [choose a fixed point continuously](results/right-fixed-point.md)
 on the Julia sets over all of $M$.
 The fixed point gives a [section over every subset of $M$](../quadratic-julia-graph/results/parameter-retracts.md)
 in both the Julia graph and the filled Julia graph.
+The [marked Mandelbrot sets](../../families/marked-mandelbrot-sets/index.md)
+replace the starting point zero by $z$. As $z\to0$ they
+[converge to $M$](../../families/marked-mandelbrot-sets/results/critical-limit.md)
+in Hausdorff distance even though every nonzero mark gives a
+disconnected space. The point zero is also the
+[only point common to all the filled Julia sets over $M$](results/common-points.md).

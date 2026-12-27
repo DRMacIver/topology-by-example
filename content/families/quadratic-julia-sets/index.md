@@ -119,3 +119,8 @@ The [real Julia strip](../../spaces/real-julia-strip/index.md)
 assembles this coding into a planar continuum. In every $J_c$
 the backward orbit of each $y\in J_c$ is a
 [dense copy of the rationals](results/rational-backward-orbits.md).
+The inclusion $J_c\subseteq K_b$ [forces $c=b$](results/containment.md).
+One can [recover $c$ continuously](results/recovery.md) from any compact
+set between $J_c$ and $K_c$. Even with this freedom there is a
+[uniform Hausdorff gap](../marked-mandelbrot-sets/results/separation.md)
+from the marked parameter sets.

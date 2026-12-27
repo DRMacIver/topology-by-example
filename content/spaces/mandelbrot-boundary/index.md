@@ -52,3 +52,7 @@ have $B$ as a retract.
 Both the [Misiurewicz parameters](results/rational-misiurewicz.md)
 and the [parabolic parameters](results/rational-parabolic.md)
 give dense copies of $\mathbb Q$ in $B$.
+The [marked boundaries](../../families/marked-mandelbrot-boundaries/index.md)
+[converge to $B$](../../families/marked-mandelbrot-sets/results/critical-limit.md)
+as the starting point tends to zero. Already over
+$B$ the filled Julia sets have [only zero in common](results/common-points.md).
