@@ -9,7 +9,7 @@ model: "GPT-6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TwinPatchSolution.op3856
 notes: >-
   A ZFC counterexample to the first countable case of Question 2.4(2)
-  in Gruenhage, Generalized Metrizable Spaces, p. 475. The paired
+  in Gruenhage, Generalized Metrizable Spaces, p. 473. The paired
   Cantor patch space is Tychonoff, locally compact, first countable
   and countably paracompact, with countable extent and a G-delta
   diagonal. Paired limits force every continuous map to a second

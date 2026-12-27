@@ -6,7 +6,7 @@ have the fixed-point property*, Trans. Amer. Math. Soc. **248** (1979),
 85–104, [doi:10.1090/S0002-9947-1979-0521694-X](https://doi.org/10.1090/S0002-9947-1979-0521694-X).
 The abstract indexed by OpenAlex confirms the result. Hagopian's survey
 *The plane fixed-point problem* also discusses his later criterion
-using the fundamental group. The original 1979 proof was inaccessible.
+using the fundamental group. The original 1979 proof was not consulted.
 The following argument was worked out independently for TBE-OP-0489.
 
 **Theorem.** Suppose a compact Hausdorff path-connected space embeds
@@ -436,7 +436,11 @@ whereas bit $d$ remains zero, interpreting the anchor coordinate as
 zero. This contradiction excludes $C$.
 
 The lifted self-map of the compact connected hereditarily unicoherent
-space $Y$ now has a fixed point by the fixed-point alternative. Its
-projection is a fixed point of the original map on $X$.
+space $Y$ now has a fixed point by the fixed-point alternative: a
+continuous self-map of a hereditarily unicoherent continuum has a fixed
+point or sends some point of a nondegenerate indecomposable subcontinuum
+back into it. That theorem is Deklan Webster's, from the solution of
+TBE-OP-0250 (`Theorems/SubcontinuumMaps.lean`). The projection of the
+fixed point is a fixed point of the original map on $X$.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

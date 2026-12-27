@@ -7,8 +7,8 @@ status: lean
 lean: TopologyByExample.TwinPatches.separable_counterexample
 references:
   - source: hart-van-mill-simon-2014-recent-progress-iii
-    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.3(1) and Question 2.4(2), author copy p. 5'
-    note: 'The theorem reports a separable example due to Buzyakova. The independent construction here answers the question with countable paracompactness, including the first countable and locally compact cases.'
+    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.3(1) and Question 2.4(2), p. 473'
+    note: 'The theorem reports a separable example due to Buzyakova. The space constructed here is also countably paracompact, which answers the question, including its first countable and locally compact cases.'
 ---
 ## Statement
 
