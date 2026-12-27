@@ -5,7 +5,7 @@ hypothesis: [countable, small]
 hypothesis_phrase: 'the countable support rule is used and $|A|\le 2^{\mathfrak c}$'
 witness:
   A: Unit
-  q: TopologyByExample.RankedP.Mode.countable
+  q: TopologyByExample.RankedSigma.Rule.basic TopologyByExample.RankedP.Mode.countable
 witness_proofs:
   countable: rfl
   small: TopologyByExample.RankedP.unit_small
@@ -14,7 +14,7 @@ example_name: 'the P-space of ranked supports with the countable support rule an
 order: 1
 construction: base
 lean:
-  module: TopologyByExample.Spaces.RankedPExamples
+  module: TopologyByExample.Spaces.RankedSigmaExamples
 forms:
   subject: 'a P-space of ranked supports with the countable support rule'
 ---

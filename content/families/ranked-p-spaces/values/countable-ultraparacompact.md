@@ -3,7 +3,7 @@ property: ultraparacompact
 value: true
 when: [countable]
 status: lean
-lean: TopologyByExample.RankedP.ultra_value
+lean: TopologyByExample.RankedSigma.ultra_value
 ---
 Given an open cover choose at each point an assigned cover
 member containing it. For the [locally constant choice of

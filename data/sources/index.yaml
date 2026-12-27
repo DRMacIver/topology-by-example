@@ -814,6 +814,17 @@
   url: https://matwbn.icm.edu.pl/ksiazki/fm/fm88/fm88113.pdf
   notes: Section 2 on pp. 128–129 was checked directly. Its finite-prefix diagonal argument and Katětov corollary give the obstruction to hereditary normality.
 
+- id: reznichenko-sipacheva-2025-weird
+  kind: reference
+  authors: [Evgenii Reznichenko, Ol’ga Sipacheva]
+  title: Weird ℝ-factorizable groups
+  year: 2025
+  url: https://arxiv.org/abs/2506.18733v1
+  notes: >-
+    See the definition of real factorization on p. 1 and the
+    statement of its consequence for narrowness immediately
+    after Definition 1.2 on p. 6.
+
 - id: roitman-williams-2015-box-products
   kind: reference
   authors: [Judith Roitman, Scott Williams]
