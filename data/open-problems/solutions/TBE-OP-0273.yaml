@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0273
+resolution: consistent
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WatsonMetacompact.op0273
+side: consistent
+forcing_declaration: TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC
+points: 90
+notes: >-
+  Diamond for stationary systems suffices for the stronger meta-Lindelöf result. Compact neighbourhoods remove the countable-tightness hypothesis from the regular-cardinal separation step. This establishes the positive consistency direction only. The countermodel of Gruenhage and Koszmider remains to be formalized.

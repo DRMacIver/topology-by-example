@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
+public import TopologyByExample.Theorems.PolishBiconnectedSeparators
 public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Baire.Lemmas
@@ -14,7 +14,7 @@ public import Mathlib.Data.Set.Card
 /-!
 # Structural obstructions and dichotomy for Conjecture 5
 
-This file extends `TopologyByExample.Theorems.CompactBiconnectedObstructions` with ZFC
+This file extends `TopologyByExample.Theorems.PolishBiconnectedSeparators` with ZFC
 structural theorems advancing Conjecture 5 (whether every completely metrizable,
 biconnected space without a dispersion point has at most one point).
 

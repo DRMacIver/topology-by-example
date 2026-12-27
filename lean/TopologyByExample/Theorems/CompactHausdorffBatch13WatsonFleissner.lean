@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffBatch12GruenhageKoszmider
+import TopologyByExample.Theorems.DiscreteLimit
 import Mathlib.Tactic.Lemma
 
 /-!
@@ -13,7 +14,7 @@ import Mathlib.Tactic.Lemma
 
 This file formalizes Fleissner's diamond for stationary systems (`DiamondForStationarySystems`),
 proves the Fleissner–Watson collectionwise normality and paracompactness theorem for normal,
-locally compact, Hausdorff, countably tight, metalindelöf spaces of arbitrary cardinality, and
+locally compact, Hausdorff, metalindelöf spaces of arbitrary cardinality, and
 deduces that under `DiamondForStationarySystems` every completely normal Corson (and hence
 Eberlein) compactum is hereditarily paracompact:
 
@@ -25,8 +26,8 @@ Eberlein) compactum is hereditarily paracompact:
    * `DiamondForStationarySystemsUniv.{u}` and `DiamondForStationarySystems` (`Type 0`).
 
 2. **Regular-cardinal character reduction and `♢_stat(κ)` step**:
-   * `normal_locallyCompact_t2_countablyTight_cwnCompact_regular_step`: in a normal, locally
-     compact, Hausdorff, countably tight space, `DiamondForStationarySystemsAt κ` upgrades
+   * `normal_locallyCompact_t2_cwnCompact_regular_step`: in a normal, locally
+     compact, Hausdorff space, `DiamondForStationarySystemsAt κ` upgrades
      `< κ`-collectionwise normality for discrete families of compact sets to `κ`-collectionwise
      normality for discrete families of compact sets.
 
@@ -34,7 +35,7 @@ Eberlein) compactum is hereditarily paracompact:
    * Combines the regular-cardinal `♢_stat(κ)` step, generalized Fodor pressing-down for regular
      filtrations, and Shelah-style singular compactness for both discrete compact families and
      closed subspaces to prove
-     `diamondStat_normal_locallyCompact_t2_countablyTight_metalindelof_paracompact`.
+     `diamondStat_normal_locallyCompact_t2_metalindelof_paracompact`.
 
 4. **Corson and Eberlein compacta**:
    * `diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact`
@@ -49,8 +50,8 @@ Eberlein) compactum is hereditarily paracompact:
 * W. S. Watson, *Locally compact normal spaces in the constructible universe*, Canad. J. Math. 34
   (1982), no. 5, 1091–1096.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and extended by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -265,14 +266,13 @@ private lemma exists_open_compactClosure_superset {X : Type u} [TopologicalSpace
 
 end OrdinalHelpers
 
-/-- Helper (character reduction): in a normal, locally compact, Hausdorff, countably tight space
+/-- Helper (character reduction): in a normal, locally compact, Hausdorff space
 with `< κ`-CWN for compact sets (for regular uncountable `κ`), every `κ.ord.ToType`-indexed
 discrete family `K'` of compact sets enlarges to a discrete family `C` of compact sets, each with a
 `κ`-indexed outer neighborhood base `N`. -/
 private lemma cwnCompact_regular_character_reduction
     {κ : Cardinal.{u}} (hκinf : (ℵ₀ : Cardinal.{u}) < κ) (hreg : κ.IsRegular)
     {X : Type u} [TopologicalSpace X] [NormalSpace X] [LocallyCompactSpace X] [T2Space X]
-    [hct : CountablyTightSpace X]
     (h_lt : ∀ (μ : Type u), #μ < κ →
       ∀ (K : μ → Set X), (∀ a, IsCompact (K a)) →
         (∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ {a : μ | (K a ∩ W).Nonempty}.Subsingleton) →
@@ -346,52 +346,14 @@ private lemma cwnCompact_regular_character_reduction
     exact (hUdisj γ (fun h ↦ hne (congrArg Subtype.val h))).mono (hCsubU h1) (hCsubU h2)
   have hCdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
       {β : I | (C β ∩ W).Nonempty}.Subsingleton := by
-    intro x
-    by_contra hnot
-    push Not at hnot
-    let S_x : Set X := ⋃ (β : I) (_ : x ∉ C β), C β
-    have hxcl : x ∈ closure S_x := by
-      rw [mem_closure_iff]
-      intro W hWo hxW
-      obtain ⟨β₁, hβ₁, β₂, hβ₂, hne⟩ := hnot W hWo hxW
-      change (C β₁ ∩ W).Nonempty at hβ₁
-      change (C β₂ ∩ W).Nonempty at hβ₂
-      by_cases hx1 : x ∈ C β₁
-      · have hx2 : x ∉ C β₂ := fun hx2 ↦ disjoint_left.1 (hCdisj hne) hx1 hx2
-        obtain ⟨y, hyC, hyW⟩ := hβ₂
-        exact ⟨y, hyW, mem_iUnion₂.2 ⟨β₂, hx2, hyC⟩⟩
-      · obtain ⟨y, hyC, hyW⟩ := hβ₁
-        exact ⟨y, hyW, mem_iUnion₂.2 ⟨β₁, hx1, hyC⟩⟩
-    obtain ⟨A, hAS, hAcnt, hxA⟩ := hct.out S_x x hxcl
-    have hpick : ∀ a : A, ∃ β : I, x ∉ C β ∧ a.val ∈ C β := fun a ↦ by
-      obtain ⟨β, h1, h2⟩ := mem_iUnion₂.1 (hAS a.property)
-      exact ⟨β, h1, h2⟩
-    choose βof hβnot hβmem using hpick
-    have hbdd : BddAbove (range βof) := by
-      by_contra hnb
-      rw [← not_isCofinal_iff_bddAbove, not_not] at hnb
-      have hle : Order.cof I ≤ #(range βof) := Order.cof_le hnb
-      rw [hI_cof] at hle
-      have : Countable A := hAcnt.to_subtype
-      have hcnt : #(range βof) ≤ (ℵ₀ : Cardinal.{u}) :=
-        Cardinal.le_aleph0_iff_set_countable.2 (countable_range βof)
-      exact hκinf.not_ge (hle.trans hcnt)
-    obtain ⟨γ₀, hγ₀⟩ := hbdd
-    let γ : I := Order.succ γ₀
-    have hβlt (a : A) : βof a < γ := lt_of_le_of_lt (hγ₀ ⟨a, rfl⟩) (Order.lt_succ γ₀)
-    obtain ⟨O₁, hO₁o, hxO₁, hO₁sub⟩ := hUdisc γ x
-    obtain ⟨a₀, ha₀O₁, ha₀A⟩ := mem_closure_iff.1 hxA O₁ hO₁o hxO₁
-    let δ₀ : Iio γ := ⟨βof ⟨a₀, ha₀A⟩, hβlt ⟨a₀, ha₀A⟩⟩
-    have ha₀U : a₀ ∈ U γ δ₀ := hCsubU (hβlt ⟨a₀, ha₀A⟩) (hβmem ⟨a₀, ha₀A⟩)
-    have hxnotC : x ∉ C δ₀.val := hβnot ⟨a₀, ha₀A⟩
-    let O₂ : Set X := O₁ \ C δ₀.val
-    have hO₂o : IsOpen O₂ := hO₁o.sdiff (hCc δ₀.val).isClosed
-    obtain ⟨a₁, ha₁O₂, ha₁A⟩ := mem_closure_iff.1 hxA O₂ hO₂o ⟨hxO₁, hxnotC⟩
-    have ha₁U : a₁ ∈ U γ ⟨βof ⟨a₁, ha₁A⟩, hβlt ⟨a₁, ha₁A⟩⟩ :=
-      hCsubU (hβlt ⟨a₁, ha₁A⟩) (hβmem ⟨a₁, ha₁A⟩)
-    have hEqδ : (⟨βof ⟨a₁, ha₁A⟩, hβlt ⟨a₁, ha₁A⟩⟩ : Iio γ) = δ₀ :=
-      hO₁sub ⟨a₁, ha₁U, ha₁O₂.1⟩ ⟨a₀, ha₀U, ha₀O₁⟩
-    exact ha₁O₂.2 ((congrArg Subtype.val hEqδ) ▸ hβmem ⟨a₁, ha₁A⟩)
+    have hcof : ℵ₀ < Order.cof I := hI_cof.symm ▸ hκinf
+    apply DiscreteLimit.discrete_of_initial hcof
+    intro γ x
+    obtain ⟨W, ho, hx, hw⟩ := hUdisc γ x
+    refine ⟨W, ho, hx, ?_⟩
+    rintro i ⟨y, hy, hyw⟩ j ⟨z, hz, hzw⟩
+    exact hw (x := i) (y := j) ⟨y, hCsubU i.property hy, hyw⟩
+      ⟨z, hCsubU j.property hz, hzw⟩
   have : Infinite I := Cardinal.aleph0_le_mk_iff.1 (hIcard.symm ▸ hκinf.le)
   have hIdxCard : #(Finset I × ULift.{u} ℕ) = #I := by
     rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id, Cardinal.mk_finset_of_infinite,
@@ -757,16 +719,15 @@ lemma cwnCompact_regular_nonstationary_sep
     exact (hPdisj (nextE β₂) hneB).mono hsub1 inter_subset_left
   · exact (hMdisj β₂ β₁ hgt).symm.mono inter_subset_right inter_subset_right
 
-/-- **Fleissner–Watson regular-cardinal step**: in a normal, locally compact, Hausdorff, countably
-tight space `X`, if `DiamondForStationarySystemsAt κ` holds for a regular uncountable cardinal `κ`
+/-- **Fleissner–Watson regular-cardinal step**: in a normal, locally compact, Hausdorff
+space `X`, if `DiamondForStationarySystemsAt κ` holds for a regular uncountable cardinal `κ`
 and every discrete family of `< κ` compact sets in `X` can be separated by pairwise disjoint open
 sets, then every discrete family of `≤ κ` compact sets in `X` can be separated by pairwise disjoint
 open sets. -/
-theorem normal_locallyCompact_t2_countablyTight_cwnCompact_regular_step
+theorem normal_locallyCompact_t2_cwnCompact_regular_step
     {κ : Cardinal.{u}} (hκinf : (ℵ₀ : Cardinal.{u}) < κ) (hreg : κ.IsRegular)
     (hdiam : DiamondForStationarySystemsAt κ)
     {X : Type u} [TopologicalSpace X] [NormalSpace X] [LocallyCompactSpace X] [T2Space X]
-    [CountablyTightSpace X]
     (h_lt : ∀ (μ : Type u), #μ < κ →
       ∀ (K : μ → Set X), (∀ a, IsCompact (K a)) →
         (∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ {a : μ | (K a ∩ W).Nonempty}.Subsingleton) →
@@ -2226,14 +2187,13 @@ private theorem normal_metalindelof_para_regular_step
     |>.isClosedEmbedding.paracompactSpace
 
 /-- **Combined mutual cardinal induction**: under `DiamondForStationarySystemsUniv.{u}`, in any
-normal, locally compact, Hausdorff, countably tight space `X : Type u` with a point-countable
+normal, locally compact, Hausdorff space `X : Type u` with a point-countable
 compact-closure open cover `U : ι → Set X`, for every cardinal `μ : Cardinal.{u}`:
 1. every discrete family of `≤ μ` compact sets in `X` is separated by pairwise disjoint open sets;
 2. every closed subspace of `X` covered by `≤ μ` members of `U` is paracompact. -/
 private theorem diamondStat_cwnCompact_and_para_of_card
     (hdiam : DiamondForStationarySystemsUniv.{u})
     {X : Type u} [TopologicalSpace X] [NormalSpace X] [LocallyCompactSpace X] [T2Space X]
-    [CountablyTightSpace X]
     {ι : Type u} {U : ι → Set X}
     (hUo : ∀ i, IsOpen (U i))
     (hUcomp : ∀ i, IsCompact (closure (U i)))
@@ -2284,7 +2244,7 @@ private theorem diamondStat_cwnCompact_and_para_of_card
               ∃ O : α → Set X, (∀ a, IsOpen (O a)) ∧ (∀ a, K a ⊆ O a) ∧
                 Pairwise fun a b ↦ Disjoint (O a) (O b) :=
           fun α hα K hKc hKdisc ↦
-            normal_locallyCompact_t2_countablyTight_cwnCompact_regular_step hκinf hreg
+            normal_locallyCompact_t2_cwnCompact_regular_step hκinf hreg
               (hdiam κ hκinf hreg) hCWN_lt hα hKc hKdisc
         exact ⟨hCWN_le, fun F hFc B hB hFB ↦
           normal_metalindelof_para_regular_step hκinf hreg hUo hUcomp hUpc hUcov hCWN_le
@@ -2301,11 +2261,10 @@ end MutualInduction
 /-! ## Part 4: Main paracompactness, cwH, and Corson/Eberlein theorems -/
 
 /-- **Fleissner–Watson paracompactness theorem under `♢` for stationary systems**: every normal,
-locally compact, Hausdorff, countably tight, metalindelöf space is paracompact. -/
-theorem diamondStat_normal_locallyCompact_t2_countablyTight_metalindelof_paracompact
+locally compact, Hausdorff, metalindelöf space is paracompact. -/
+theorem diamondStat_normal_locallyCompact_t2_metalindelof_paracompact
     (hdiam : DiamondForStationarySystemsUniv.{u})
     {X : Type u} [TopologicalSpace X] [NormalSpace X] [LocallyCompactSpace X] [T2Space X]
-    [CountablyTightSpace X]
     (hml : ∀ (𝒰 : Set (Set X)), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = Set.univ →
       ∃ (ι : Type u) (W : ι → Set X),
         (∀ i, IsOpen (W i)) ∧ (∀ i, ∃ U ∈ 𝒰, W i ⊆ U) ∧
@@ -2330,12 +2289,11 @@ theorem diamondStat_normal_locallyCompact_t2_countablyTight_metalindelof_paracom
   exact (Homeomorph.Set.univ X).symm.isClosedEmbedding.paracompactSpace
 
 /-- **Fleissner–Watson collectionwise Hausdorff theorem under `♢` for stationary systems**: every
-normal, locally compact, Hausdorff, countably tight, metalindelöf space is collectionwise
+normal, locally compact, Hausdorff, metalindelöf space is collectionwise
 Hausdorff. -/
-theorem diamondStat_normal_locallyCompact_t2_countablyTight_metalindelof_cwh
+theorem diamondStat_normal_locallyCompact_t2_metalindelof_cwh
     (hdiam : DiamondForStationarySystemsUniv.{u})
     {X : Type u} [TopologicalSpace X] [NormalSpace X] [LocallyCompactSpace X] [T2Space X]
-    [CountablyTightSpace X]
     (hml : ∀ (𝒰 : Set (Set X)), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = Set.univ →
       ∃ (ι : Type u) (W : ι → Set X),
         (∀ i, IsOpen (W i)) ∧ (∀ i, ∃ U ∈ 𝒰, W i ⊆ U) ∧
@@ -2376,21 +2334,17 @@ theorem diamondStat_normal_locallyCompact_t2_countablyTight_metalindelof_cwh
       D le_rfl (fun d ↦ {d.val}) (fun _ ↦ isCompact_singleton) hD_disc_fam
   exact ⟨O, hOo, fun d ↦ hDO d rfl, hOdisj⟩
 
-/-- Helper: countable tightness passes to subspaces. -/
-private lemma countablyTightSpace_subtype {X : Type u} [TopologicalSpace X]
-    [hct : CountablyTightSpace X] (U : Set X) : CountablyTightSpace U := ⟨fun A y hy ↦ by
-  have hyX : y.val ∈ closure (Subtype.val '' A) :=
-    image_closure_subset_closure_image continuous_subtypeVal ⟨y, hy, rfl⟩
-  obtain ⟨E, hEA, hEcnt, hyE⟩ := hct.out (Subtype.val '' A) y.val hyX
-  refine ⟨Subtype.val ⁻¹' E, fun z hz ↦ ?_, hEcnt.preimage Subtype.val_injective, ?_⟩
-  · obtain ⟨w, hwA, hwEq⟩ := hEA hz
-    exact (Subtype.ext hwEq) ▸ hwA
-  · rw [mem_closure_iff]
-    intro W hWo hyW
-    obtain ⟨O, hOo, rfl⟩ := isOpen_induced_iff.1 hWo
-    obtain ⟨x, hxO, hxE⟩ := mem_closure_iff.1 hyE O hOo hyW
-    obtain ⟨w, _, rfl⟩ := hEA hxE
-    exact ⟨w, hxO, hxE⟩⟩
+/-- Original name for regular-cardinal separation, now without a tightness hypothesis. -/
+alias normal_locallyCompact_t2_countablyTight_cwnCompact_regular_step :=
+  normal_locallyCompact_t2_cwnCompact_regular_step
+
+/-- Original name for paracompactness, now without a tightness hypothesis. -/
+alias diamondStat_normal_locallyCompact_t2_countablyTight_metalindelof_paracompact :=
+  diamondStat_normal_locallyCompact_t2_metalindelof_paracompact
+
+/-- Original name for collectionwise Hausdorffness, now without a tightness hypothesis. -/
+alias diamondStat_normal_locallyCompact_t2_countablyTight_metalindelof_cwh :=
+  diamondStat_normal_locallyCompact_t2_metalindelof_cwh
 
 /-- **Completely normal Corson compacta under `♢` for stationary systems (universe-polymorphic)**:
 every completely normal Corson compactum is hereditarily paracompact. -/
@@ -2400,14 +2354,11 @@ theorem diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact_univ
     HereditarilyParacompactSpace X := by
   have : CompactSpace X := corsonCompact_compact
   have : T2Space X := corsonCompact_t2
-  have : FrechetUrysohnSpace X := corsonCompact_frechetUrysohn
-  have : CountablyTightSpace X := sequential_countablyTight
   refine corsonCompact_completelyNormal_hereditarilyParacompact_of_open_cwh
     fun U hUo D hDc hDdisc ↦ ?_
   have : NormalSpace U := completelyNormalSpace_iff_forall_normalSpace.1 inferInstance U
   have : LocallyCompactSpace U := hUo.locallyCompactSpace
-  have : CountablyTightSpace U := countablyTightSpace_subtype U
-  refine diamondStat_normal_locallyCompact_t2_countablyTight_metalindelof_cwh hdiam (X := U)
+  refine diamondStat_normal_locallyCompact_t2_metalindelof_cwh hdiam (X := U)
     ?_ D hDc
   intro 𝒰 h𝒰o h𝒰cov
   have hOex : ∀ V : 𝒰, ∃ O : Set X, IsOpen O ∧ Subtype.val ⁻¹' O = V.val := fun V ↦
@@ -2457,5 +2408,3 @@ theorem diamondStat_eberleinCompact_completelyNormal_hereditarilyParacompact
   diamondStat_eberleinCompact_completelyNormal_hereditarilyParacompact_univ hdiam
 
 end TopologyByExample.CompactHausdorff
-
-

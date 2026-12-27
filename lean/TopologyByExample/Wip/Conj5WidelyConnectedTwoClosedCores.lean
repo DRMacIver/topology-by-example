@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Wip.Conj5ClosedCoreObstruction
-public import TopologyByExample.Theorems.MillerWideConnected
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5ClosedCoreObstruction
+public import TopologyByExample.Theorems.TinyBundle050
 public import Mathlib.Topology.UrysohnsLemma
 
 /-!

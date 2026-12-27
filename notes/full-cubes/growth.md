@@ -3197,8 +3197,14 @@ without changing the overlap.
 
 | Coarse | Fine | Overlap | Combined |
 | ---: | ---: | ---: | ---: |
-| 12,376,358,912 | 12,631,166,976 | 11,317,250,048 | 13,690,275,840 |
+| 12,376,358,912 | 13,976,344,576 | 12,320,079,872 | 14,032,623,616 |
 | 19,353,612,288 | 22,350,839,296 | 19,319,696,128 | 22,384,755,456 |
+
+The [cardinality of an open extension](../../content/theorems/open-extension-cardinality-2-to-c.md)
+settles the strict bound $|X| < 2^{\mathfrak c}$ for seven more inputs.
+With the other signs above this adds 342,347,776 outputs to the first
+calculation after subtracting the overlap. The second calculation omits
+the strict bound and does not use these signs.
 
 The [101-coordinate calculation](covers/orbit101.json) now compresses
 546 inputs to 514 distinct terms. In the split by the H-space property,

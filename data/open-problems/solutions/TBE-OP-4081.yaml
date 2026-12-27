@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4081
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ScreenableWings.refuted
+side: disproved
+points: 60
+notes: >-
+  A regular T₁ para-Lindelöf screenable space can fail to be normal. See M. Kurosaki, Topology Proceedings 65 (2025), 155–160. The proof here develops the sketch in P. Nyikos, Some screenable anti-Dowker spaces, Example 2, pp. 2–3, with explicit finite tests. Kurosaki’s full proof was unavailable.
