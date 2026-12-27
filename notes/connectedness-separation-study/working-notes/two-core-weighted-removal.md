@@ -6,7 +6,11 @@ Both assertions are now proved in
 and the countable family version in
 [UniformWeight](../../../lean/TopologyByExample/Theorems/WeightedRemoval/UniformWeight.lean).
 The versions for general ideals are in the same directory, in `Candidate`,
-`Survival` and `Uniform`.
+`Survival` and `Uniform`. The family argument is in the
+[guide to shared deletions](../../deferred-proofs/shared-deletions.md).
+The almost disjoint positive sets and the block examples under Scope are
+also proved, with a [guide](../../deferred-proofs/block-ideals.md). The
+remark there about the separator conclusion is informal.
 The [connected deletion proof](../../deferred-proofs/positive-deletions.md)
 uses two prescribed open sides to simplify the argument below.
 A candidate is a nontrivial Polish biconnected space without a dispersion point.

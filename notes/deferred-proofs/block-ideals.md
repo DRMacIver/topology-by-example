@@ -24,6 +24,8 @@ infinite weight, so the [common deletion theorem](shared-deletions.md)
 applies. When every block has at least two points, take the
 first position of each block and its complement. Each misses
 a point of every block, and at least one has infinite weight.
+Applying the common deletion theorem inside that set gives a deletion
+with divergent sum that includes no whole block.
 
 ## Bounded counts
 
