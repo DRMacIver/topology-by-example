@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.LaverHitting.Support
+public import TopologyByExample.Forcing.PartitionForcing.Different.Real
 public import TopologyByExample.Forcing.CreatureQSet.GenericMeagre
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 public import TopologyByExample.Forcing.CreatureTower.QSet

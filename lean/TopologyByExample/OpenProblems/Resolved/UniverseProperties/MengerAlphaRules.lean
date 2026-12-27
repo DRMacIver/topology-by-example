@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.UniverseProperties.AlphaHittingFamilies
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 import TopologyByExample.OpenProblems.Resolved.AlphaImplicationsLaver

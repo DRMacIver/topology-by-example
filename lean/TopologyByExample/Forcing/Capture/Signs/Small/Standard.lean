@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Envelope
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reflection
 public import TopologyByExample.Forcing.Capture.Signs.Small.Ranked
 public import TopologyByExample.Forcing.Capture.Signs.Small.Tagged
@@ -32,7 +33,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 namespace Levels
 
-open Germ CaptureVertices Filter
+open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
 variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
   {R : ZFSet.{u} → Prop}

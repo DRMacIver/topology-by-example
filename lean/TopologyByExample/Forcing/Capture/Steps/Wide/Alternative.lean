@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FormulaMeta.Lib
 public import TopologyByExample.Forcing.Boolean.SetFormula
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Carrier
 

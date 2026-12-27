@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Envelope
 public import TopologyByExample.Forcing.Capture.Signs.Small.ArithmeticMove
 public import TopologyByExample.Forcing.Capture.Signs.Small.Pieces
 public import TopologyByExample.Forcing.Capture.Signs.Small.Reindex

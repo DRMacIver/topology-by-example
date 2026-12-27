@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FormulaMeta.Lib
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Compare
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.RowFormula

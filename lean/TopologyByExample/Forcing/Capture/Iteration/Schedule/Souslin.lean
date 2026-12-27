@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
 public import TopologyByExample.Forcing.Capture.Frame.Start.Zero
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Chain
 
