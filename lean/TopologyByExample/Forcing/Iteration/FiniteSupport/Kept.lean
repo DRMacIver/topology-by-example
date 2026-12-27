@@ -162,6 +162,28 @@ theorem mem_of_restrict (hG : IsGeneric (I.poset book hb hbf (insert β β) hα)
   · have h5 := h2 γ (dom_restrict ▸ ZFSet.mem_inter.mpr ⟨hγ, hγβ⟩) hgγ
     rwa [apply_restrict hpf hγ hγβ] at h5
 
+/-- The empty stage adds no sets. -/
+theorem no_new_zero (hα : ∅ ∈ insert I.L I.L)
+    (hG : IsGeneric (I.poset book hb hbf ∅ hα) G) {X C : ZFSet.{u}} (hX : X ∈ M.carrier)
+    (hC : C ∈ (M.extend _ hG).carrier) (hCX : C ⊆ X) : C ∈ M.carrier := by
+  obtain ⟨E, hE, -, hCE⟩ := exists_decisions M _ hG hC hX
+  have hD : Definable1 M.carrier (fun i ↦ ZFSet.pair ∅ i ∈ E) :=
+    ((PureDelta0.pair_mem 1 0 2).toDefinable1 (M := M.carrier) [∅, E]
+      (by simp [empty_mem, hE])).of_iff fun _ _ ↦ Iff.rfl
+  have h0 {p : ZFSet.{u}} (hp : p ∈ G) : p = ∅ := (ZFSet.eq_empty _).mpr fun z hz ↦ by
+    obtain ⟨x, hx, -⟩ := ZFSet.mem_prod.mp
+      (((I.mem_conds (empty_mem M.carrier)).mp (hG.subset hp)).2.1 hz)
+    exact ZFSet.notMem_empty _ hx
+  have he : C = ZFSet.sep (fun i ↦ ZFSet.pair ∅ i ∈ E) X := by
+    ext i
+    rw [ZFSet.mem_sep]
+    constructor
+    · intro hi
+      obtain ⟨p, hp, h⟩ := (hCE i (hCX hi)).mp hi
+      exact ⟨hCX hi, h0 hp ▸ h⟩
+    · exact fun ⟨hi, h⟩ ↦ (hCE i hi).mpr ⟨_, hG.one_mem, (h0 hG.one_mem).symm ▸ h⟩
+  exact he ▸ sep_mem_of_definable hD hX
+
 /-- A stage whose name is not used adds no subset of a set of the ground model. -/
 theorem no_new_bad (hbad : ¬ I.Good β (I.le book β) (apply book β))
     (hG : IsGeneric (I.poset book hb hbf (insert β β) hα) G)

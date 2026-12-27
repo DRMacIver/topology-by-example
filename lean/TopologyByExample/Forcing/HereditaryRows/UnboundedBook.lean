@@ -56,7 +56,6 @@ theorem labelledUnbounded_extend (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hW1 := aleph1In_mem (M := M.carrier)
   have hI := prod_mem hω hω
-  have hIF := prod_mem hI hF
   -- the two forms of the property are equivalent
   have hto {α : ZFSet.{u}} (hα : B.Index α) {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset hα) G)
       (h : LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A Z F)
@@ -73,48 +72,21 @@ theorem labelledUnbounded_extend (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier) (
       ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hG
     rw [← h1] at h ⊢
     exact .of_catches (hMG hZ) (hMG hF) (hMG hA) h
-  induction α using ZFSet.inductionOn with | _ α ih
-  intro hα G hG
-  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hEI {k : ZFSet.{u}} : ∀ e ∈ starts M.carrier k, e ⊆ ZFSet.prod ZFSet.omega ZFSet.omega :=
-    fun e he ↦ subset_of_mem_starts he
-  have hnn (β : ZFSet.{u}) (hβ : β ∈ α)
-      (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β))
-      (hn : ∀ C ∈ (M.extend _ hG).carrier,
-        C ⊆ ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) F → C ∈ (M.extend _ hK).carrier) :
-      LabelledUnbounded (M.extend _ hG).carrier (aleph1In M.carrier) A Z F := by
-    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    exact hfrom hα hG fun k hk ↦ (hto _ hK (ih β hβ _ _ hK) hk).of_no_new
-      (fsIter_extend_subset B.mem B.func hα (B.index_of_mem hα hβ) (B.subset_of_mem hα hβ) hK hG
-        rfl) (hMK hW1) (hMK hZ) (hMK hF) (hMK hI) (hMK hA) (hMK (starts_mem hk)) hEI hn
-  rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
-  · exact hfrom hα hG fun k hk ↦ (h.catches hinc hW1 hZ hF h0 hA hk).of_no_new hMG hW1 hZ hF
-      hI hA (starts_mem hk) hEI fun C hC hCI ↦ no_new_zero hG hIF hC hCI
-  · have hK := res_generic hα (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
-    have hm := ZFSet.mem_insert β β
-    by_cases hgood : B.Good β
-    · have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      have hβc := ih β hm (B.index_lt hβ) _ hK
-      rcases hB β hβ hgood _ hK with hS | hS
-      · rcases hS hβc with hS | hS
-        · exact hfrom hα hG fun k hk ↦ catchesLabelled_succ hZ hF hβ hgood hG hK (hMK hA)
-            (hMK (starts_mem hk)) (hS k hk)
-        · exact unbounded_succ hZ hF hA hβ hgood hG hK hS
-      · exact hnn β hm hK fun C hC hCI ↦ no_new_settles hβ hgood hG hK hIF hS hC hCI
-    · exact hnn β hm hK fun C hC hCI ↦ no_new_bad hβ hgood hG hK hIF hC hCI
-  · refine hfrom hα hG fun k hk ↦ ?_
-    by_cases hno : ∀ K ∈ M.carrier, IsCountableIn M.carrier K → K ⊆ α → ∃ γ ∈ α, K ⊆ γ
-    · intro Y hY hYs hu
-      obtain ⟨β, hβ, hK, hC⟩ := no_new_limit hα h0 hlim omega_mem (fun _ h ↦ h) hno hG hIF hFc
-        (code_mem (hMG hW1) (hMG hZ) (hMG hF) (hMG hI) (hMG hA) hY) fun z hz ↦ by
-          obtain ⟨i, hi, O, hO, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-          exact ZFSet.pair_mem_prod.mpr ⟨hi, hO⟩
-      have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      exact (hto _ hK (ih β hβ _ _ hK) hk).of_code (hMK hW1) (hMK hZ) (hMK hF) (hMK hI)
-        (hMK hA) (hMK (starts_mem hk)) hEI hC hYs hu
-    · push Not at hno
-      obtain ⟨K, hK, hKc, hKα, hcof⟩ := hno
-      exact catchesLabelled_limit hZ hα h0 hlim hK hKc hKα hcof hG
-        fun β hβ hK ↦ hto _ hK (ih β hβ _ _ hK) hk
+  refine fun hα G hG ↦ hfrom hα hG fun k hk ↦ catchesLabelled_extend_of_succ
+    (ι := {k // k ∈ ZFSet.omega.{u}}) (E := fun k ↦ starts M.carrier k) hZ hF hI hFc (fun _ ↦ hA)
+    (fun k ↦ starts_mem k.property) (fun _ _ he ↦ subset_of_mem_starts he)
+    (fun k ↦ h.catches hinc hW1 hZ hF h0 hA k.property) (fun β hβ hgood ih G hG k ↦ ?_) α hα G hG
+    ⟨k, hk⟩
+  have hK := res_generic (B.index_succ hβ) (B.index_lt hβ)
+    (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
+  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  have hβc := ih β (fun _ h ↦ h) (B.index_lt hβ) _ hK
+  rcases hB β hβ hgood _ hK with hS | hS
+  · rcases hS (hfrom _ hK fun k hk ↦ hβc ⟨k, hk⟩) with hS | hS
+    · exact catchesLabelled_succ hZ hF hβ hgood hG hK (hMK hA) (hMK (starts_mem k.property))
+        (hS k k.property)
+    · exact hto _ hG (unbounded_succ hZ hF hA hβ hgood hG hK hS) k.property
+  · exact catchesLabelled_succ_of_settles hZ hF hI (fun _ he ↦ subset_of_mem_starts he) hβ hgood hG
+      hK (hMK hA) (hMK (starts_mem k.property)) hS (hβc k)
 
 end TopologyByExample.Forcing.Book

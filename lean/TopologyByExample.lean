@@ -1270,7 +1270,6 @@ public import TopologyByExample.Forcing.CompactnessFails.WideHechler
 public import TopologyByExample.Forcing.CompactnessFails.WideLabels
 public import TopologyByExample.Forcing.CompactnessFails.WideLevels
 public import TopologyByExample.Forcing.CompactnessFails.WideRuns
-public import TopologyByExample.Forcing.CompactnessFails.WideTables
 public import TopologyByExample.Forcing.Constructible.AxL
 public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Constructible.CondensationHull

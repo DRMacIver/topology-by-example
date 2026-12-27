@@ -380,6 +380,76 @@ theorem coord_mem {N : Set ZFSet.{u}} [TransitiveModel N] (hW : I.W ∈ N) {g : 
     (hg : g ∈ N) (hβ : β ∈ N) : I.coord g β ∈ N :=
   sep_mem_of_definable (by zfdef) hW
 
+/-- The last coordinates of the conditions in a generic filter of a successor stage meet the dense
+sets of the extension by the earlier stages. -/
+theorem coord_meets {G : Set ZFSet.{u}}
+    (hG : IsGeneric (I.poset book hb hbf (insert β β) hα) G)
+    (hK : IsGeneric (I.poset book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)) (I.res G β))
+    {D : ZFSet.{u}} (hD : D ∈ (M.extend _ hK).carrier) (hd : ∀ ξ ∈ I.W, ∃ η ∈ D, η ∈ I.W ∧
+      ZFSet.pair η ξ ∈ I.eval (apply book β) (genericSet (I.poset book hb hbf β
+        (ZFSet.mem_insert_of_mem _ hβ)) (I.res G β))) :
+    ∃ ξ ∈ I.coord (genericSet (I.poset book hb hbf (insert β β) hα) G) β, ξ ∈ D := by
+  have hβM : β ∈ M.carrier := I.stage_mem (ZFSet.mem_insert_of_mem _ hβ)
+  have hαM := I.stage_mem hα
+  have hW := I.W_mem
+  have hs : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
+  have hβ' := ZFSet.mem_insert_of_mem I.L hβ
+  let P := I.poset book hb hbf β hβ'
+  let Q := I.poset book hb hbf (insert β β) hα
+  let H := I.coord (genericSet Q G) β
+  have hres {p : ZFSet.{u}} (hp : p ∈ G) : restrict p β ∈ I.res G β :=
+    I.restrict_mem_res hb hbf hG hs hβ' hp
+  have hmem {ξ : ZFSet.{u}} : ξ ∈ H ↔ ξ ∈ I.W ∧ ∃ p ∈ G, ZFSet.pair β ξ ∈ p :=
+    I.mem_coord hG.subset
+  obtain ⟨τ, hτ, hn, rfl⟩ := hD
+  obtain ⟨g, hg, -, hgτ⟩ := ccc_nice_antichain_map M P hW hτ hn
+  have hAM := antichainsIn_mem (M := M.carrier) P
+  obtain ⟨hgM, hgf⟩ := (mem_funsIn hW hAM).mp hg
+  have hgn := isFunction_of_isFunc hgf
+  have hga {ξ : ZFSet.{u}} (hξ : ξ ∈ I.W) : ZFSet.pair ξ (apply g ξ) ∈ g :=
+    pair_apply_mem hgn (dom_eq_of_isFunc hgf ▸ hξ)
+  have hPM := P.P_mem
+  have hPle := P.le_mem
+  have hQM := Q.P_mem
+  have hQle := Q.le_mem
+  let U := ZFSet.sep (fun q ↦ ∃ η ∈ I.W, ZFSet.pair β η ∈ q ∧ ∃ A ∈ antichainsIn M.carrier P,
+    ZFSet.pair η A ∈ g ∧ ∃ t ∈ A, ZFSet.pair (restrict q β) t ∈ P.le) Q.P
+  have hU : U ∈ M.carrier := sep_mem_of_definable (by zfdef) hQM
+  have hhit {q : ZFSet.{u}} (hq : q ∈ G) (hqU : q ∈ U) : ∃ ξ ∈ H, ξ ∈ val (I.res G β) τ := by
+    obtain ⟨-, η, hη, hqη, A, hA, hηA, t, ht, hle⟩ := ZFSet.mem_sep.mp hqU
+    refine ⟨η, hmem.mpr ⟨hη, q, hq, hqη⟩, (hgτ η hη _ hK).mpr ⟨t, ?_, ?_⟩⟩
+    · rwa [apply_eq_of_mem hgn hηA]
+    · exact hK.upward (hres hq) (((mem_antichainsIn P).mp hA).2.1 ht) hle
+  let V := ZFSet.sep (fun q ↦ q ∈ U ∨ ∀ r ∈ U, ZFSet.pair r q ∉ Q.le) Q.P
+  have hV : V ∈ M.carrier := sep_mem_of_definable (by zfdef) hQM
+  obtain ⟨q, hqG, hqV⟩ := hG.meets_dense V hV fun p hp ↦ by
+    by_cases h : ∃ r ∈ U, ZFSet.pair r p ∈ Q.le
+    · obtain ⟨r, hr, hrp⟩ := h
+      exact ⟨r, ZFSet.mem_sep.mpr ⟨(ZFSet.mem_sep.mp hr).1, .inl hr⟩, hrp⟩
+    · exact ⟨p, ZFSet.mem_sep.mpr ⟨hp, .inr fun r hr hrp ↦ h ⟨r, hr, hrp⟩⟩, Q.le_refl p hp⟩
+  rcases (ZFSet.mem_sep.mp hqV).2 with hqU | hno
+  · exact hhit hqG hqU
+  · exfalso
+    have hq := hG.subset hqG
+    obtain ⟨ξ, hξ, hξq⟩ : ∃ ξ ∈ I.W, β ∈ dom q → apply q β = ξ := by
+      by_cases h : β ∈ dom q
+      · exact ⟨_, I.apply_mem_aleph1 hα hq h, fun _ ↦ rfl⟩
+      · exact ⟨∅, I.zero, fun h' ↦ (h h').elim⟩
+    obtain ⟨η, hηD, hη, hηξ⟩ := hd ξ hξ
+    obtain ⟨t, ht, htK⟩ := (hgτ η hη _ hK).mp hηD
+    have htβ := hK.subset htK
+    have htr := I.restrict_eq_self hβM htβ
+    have htd : β ∉ dom t := fun h ↦ by
+      obtain ⟨ζ, h⟩ := mem_dom.mp h
+      exact ZFSet.mem_irrefl _ (ZFSet.pair_mem_prod.mp (((I.mem_conds hβM).mp htβ).2.1 h)).1
+    obtain ⟨w, hw, hwK, hwη, hwq, hwt⟩ := I.exists_ext (hβ := hβ) (hα := hα) hK hq
+      (I.conds_mono hβM hαM hs htβ) (hres hqG) (htr.symm ▸ htK) hη
+      (fun h ↦ (hξq h).symm ▸ hηξ) fun h ↦ (htd h).elim
+    refine hno w (ZFSet.mem_sep.mpr ⟨hw, η, hη, hwη, _, apply_mem_codomain hgf hη, hga hη, t, ht,
+      ?_⟩) hwq
+    have := I.iter_le_restrict hα hβ' hs hwt
+    rwa [htr] at this
+
 /-- **The generic filter of an iterand.** The last coordinates of the conditions in a generic filter
 of a successor stage form a filter which meets the dense sets of the extension by the earlier
 stages. -/
@@ -394,18 +464,15 @@ theorem coord_succ (hgood : I.Good β (I.le book β) (apply book β)) {G : Set Z
       ∀ D ∈ (M.extend _ hK).carrier, (∀ ξ ∈ I.W, ∃ η ∈ D, η ∈ I.W ∧ ZFSet.pair η ξ ∈ R) →
         ∃ ξ ∈ H, ξ ∈ D := by
   intro H R
-  have hβM : β ∈ M.carrier := I.stage_mem (ZFSet.mem_insert_of_mem _ hβ)
   have hαM := I.stage_mem hα
-  have hW := I.W_mem
   have hs : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
   have hβ' := ZFSet.mem_insert_of_mem I.L hβ
-  let P := I.poset book hb hbf β hβ'
-  let Q := I.poset book hb hbf (insert β β) hα
   have hres {p : ZFSet.{u}} (hp : p ∈ G) : restrict p β ∈ I.res G β :=
     I.restrict_mem_res hb hbf hG hs hβ' hp
   have hmem {ξ : ZFSet.{u}} : ξ ∈ H ↔ ξ ∈ I.W ∧ ∃ p ∈ G, ZFSet.pair β ξ ∈ p :=
     I.mem_coord hG.subset
-  refine ⟨fun ξ hξ η hη h ↦ ?_, fun ξ hξ η hη ↦ ?_, fun D hD hd ↦ ?_⟩
+  refine ⟨fun ξ hξ η hη h ↦ ?_, fun ξ hξ η hη ↦ ?_, fun D hD hd ↦
+    I.coord_meets (hβ := hβ) hG hK hD hd⟩
   · obtain ⟨-, p, hp, hpξ⟩ := hmem.mp hξ
     exact hmem.mpr ⟨hη, I.exists_mem_of_rel (hβ := hβ) hG hK hgood hp hpξ h⟩
   · obtain ⟨-, p, hp, hpξ⟩ := hmem.mp hξ
@@ -415,54 +482,6 @@ theorem coord_succ (hgood : I.Good β (I.le book β) (apply book β)) {G : Set Z
     obtain ⟨ζ', hζ', h2⟩ := I.last_rel (hβ := hβ) (hα := hα) hK hgood hrq (hres hr) hqη
     obtain rfl := ((I.mem_conds hαM).mp (hG.subset hr)).2.2.1.2 _ _ _ hζ hζ'
     exact ⟨ζ, hmem.mpr ⟨(I.mem_eval.mp h1).1, r, hr, hζ⟩, h1, h2⟩
-  · obtain ⟨τ, hτ, hn, rfl⟩ := hD
-    obtain ⟨g, hg, -, hgτ⟩ := ccc_nice_antichain_map M P hW hτ hn
-    have hAM := antichainsIn_mem (M := M.carrier) P
-    obtain ⟨hgM, hgf⟩ := (mem_funsIn hW hAM).mp hg
-    have hgn := isFunction_of_isFunc hgf
-    have hga {ξ : ZFSet.{u}} (hξ : ξ ∈ I.W) : ZFSet.pair ξ (apply g ξ) ∈ g :=
-      pair_apply_mem hgn (dom_eq_of_isFunc hgf ▸ hξ)
-    have hPM := P.P_mem
-    have hPle := P.le_mem
-    have hQM := Q.P_mem
-    have hQle := Q.le_mem
-    let U := ZFSet.sep (fun q ↦ ∃ η ∈ I.W, ZFSet.pair β η ∈ q ∧ ∃ A ∈ antichainsIn M.carrier P,
-      ZFSet.pair η A ∈ g ∧ ∃ t ∈ A, ZFSet.pair (restrict q β) t ∈ P.le) Q.P
-    have hU : U ∈ M.carrier := sep_mem_of_definable (by zfdef) hQM
-    have hhit {q : ZFSet.{u}} (hq : q ∈ G) (hqU : q ∈ U) : ∃ ξ ∈ H, ξ ∈ val (I.res G β) τ := by
-      obtain ⟨-, η, hη, hqη, A, hA, hηA, t, ht, hle⟩ := ZFSet.mem_sep.mp hqU
-      refine ⟨η, hmem.mpr ⟨hη, q, hq, hqη⟩, (hgτ η hη _ hK).mpr ⟨t, ?_, ?_⟩⟩
-      · rwa [apply_eq_of_mem hgn hηA]
-      · exact hK.upward (hres hq) (((mem_antichainsIn P).mp hA).2.1 ht) hle
-    let V := ZFSet.sep (fun q ↦ q ∈ U ∨ ∀ r ∈ U, ZFSet.pair r q ∉ Q.le) Q.P
-    have hV : V ∈ M.carrier := sep_mem_of_definable (by zfdef) hQM
-    obtain ⟨q, hqG, hqV⟩ := hG.meets_dense V hV fun p hp ↦ by
-      by_cases h : ∃ r ∈ U, ZFSet.pair r p ∈ Q.le
-      · obtain ⟨r, hr, hrp⟩ := h
-        exact ⟨r, ZFSet.mem_sep.mpr ⟨(ZFSet.mem_sep.mp hr).1, .inl hr⟩, hrp⟩
-      · exact ⟨p, ZFSet.mem_sep.mpr ⟨hp, .inr fun r hr hrp ↦ h ⟨r, hr, hrp⟩⟩, Q.le_refl p hp⟩
-    rcases (ZFSet.mem_sep.mp hqV).2 with hqU | hno
-    · exact hhit hqG hqU
-    · exfalso
-      have hq := hG.subset hqG
-      obtain ⟨ξ, hξ, hξq⟩ : ∃ ξ ∈ I.W, β ∈ dom q → apply q β = ξ := by
-        by_cases h : β ∈ dom q
-        · exact ⟨_, I.apply_mem_aleph1 hα hq h, fun _ ↦ rfl⟩
-        · exact ⟨∅, I.zero, fun h' ↦ (h h').elim⟩
-      obtain ⟨η, hηD, hη, hηξ⟩ := hd ξ hξ
-      obtain ⟨t, ht, htK⟩ := (hgτ η hη _ hK).mp hηD
-      have htβ := hK.subset htK
-      have htr := I.restrict_eq_self hβM htβ
-      have htd : β ∉ dom t := fun h ↦ by
-        obtain ⟨ζ, h⟩ := mem_dom.mp h
-        exact ZFSet.mem_irrefl _ (ZFSet.pair_mem_prod.mp (((I.mem_conds hβM).mp htβ).2.1 h)).1
-      obtain ⟨w, hw, hwK, hwη, hwq, hwt⟩ := I.exists_ext (hβ := hβ) (hα := hα) hK hq
-        (I.conds_mono hβM hαM hs htβ) (hres hqG) (htr.symm ▸ htK) hη
-        (fun h ↦ (hξq h).symm ▸ hηξ) fun h ↦ (htd h).elim
-      refine hno w (ZFSet.mem_sep.mpr ⟨hw, η, hη, hwη, _, apply_mem_codomain hgf hη, hga hη, t, ht,
-        ?_⟩) hwq
-      have := I.iter_le_restrict hα hβ' hs hwt
-      rwa [htr] at this
 
 /-- There is a filter as in `coord_succ` in the extension. -/
 theorem stage_generic (hgood : I.Good β (I.le book β) (apply book β)) {G : Set ZFSet.{u}}

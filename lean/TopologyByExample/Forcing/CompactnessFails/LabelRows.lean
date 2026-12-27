@@ -73,8 +73,7 @@ private theorem LabelGround.exists_souslin {K M₀ M : CTM.{u}} {d : EscapeData.
   have hle := @souslinTreePoset_le_iff M.carrier _ S hS hST
   obtain ⟨P, G, hG, hP, hPT, hc, hp, hs, hb, hC, hn, hQ, hMA⟩ := hd.exists_model
     (souslinTreePoset S hS hST) (souslinTreePoset_hasCCC S hS hST)
-    (souslinTree_empty_and_inj hS hST).1 fun s hs s' hs' ↦
-      fun ⟨r, hr, h, h'⟩ ↦ ⟨r, hr, hle.mpr ⟨hr, hs, h⟩, hle.mpr ⟨hr, hs', h'⟩⟩
+    fun s hs s' hs' ⟨r, hr, h, h'⟩ ↦ ⟨r, hr, hle.mpr ⟨hr, hs, h⟩, hle.mpr ⟨hr, hs', h'⟩⟩
   exact ⟨M.extend P hG, hd.keeps.trans (keepsCardinals_of_ccc M P hP hG),
     subset_genericExtension P hG.one_mem, ccc_aleph1In_eq M P hP hG, ⟨hc, hp, hs, hb, hC, hn⟩, hQ,
     subset_genericExtension P hG.one_mem hS,
@@ -101,8 +100,7 @@ theorem realised_narrow_qset_noTree_towerFamily :
   obtain ⟨K, M₀, hKM, hK, h1, ht, hCH, hc, hp, -⟩ := exists_coherent_tower.{u}
   obtain ⟨M, d, hd, -⟩ := exists_labelGround hKM hK h1 ht hCH hc hp
   obtain ⟨P, G, hG, hP, -, hc', hp', hs, hb, hC, hn, hQ, hMA⟩ := hd.exists_model
-    (pointPoset M.carrier) pointPoset_hasCCC (ZFSet.mem_singleton.mpr rfl)
-    fun s hs s' hs' _ ↦ by
+    (pointPoset M.carrier) pointPoset_hasCCC fun s hs s' hs' _ ↦ by
       rw [ZFSet.mem_singleton.mp hs, ZFSet.mem_singleton.mp hs']
       have h := (pointPoset M.carrier).one_mem_P
       exact ⟨_, h, ForcingPoset.le_refl _ _ h, ForcingPoset.le_refl _ _ h⟩
