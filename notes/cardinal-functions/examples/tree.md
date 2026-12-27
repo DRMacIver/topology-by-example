@@ -2,7 +2,14 @@
 
 ## TBE-OP-11195. Informal model argument
 
-Formalisation gap. Let D be the countable alphabet of KannanUltrafilters.
+The [formal equivalence](../../../lean/TopologyByExample/OpenProblems/Resolved/TreePiWeights.lean)
+reduces the model question exactly to ℵ₁ < 𝔠, 𝔡 = ℵ₁ and the existence of a
+countably infinite sequence of pairwise Rudin–Keisler incomparable ultrafilters
+on ℕ with bases of size at most ℵ₁. The [topological arguments](../../../lean/TopologyByExample/Spaces/TreePiWeights)
+are in ZFC. In particular, one assignment always has π-weight 𝔠.
+The consistency of the joint hypotheses remains to be formalised.
+
+Let D be the countable alphabet of KannanUltrafilters.
 A valid assignment gives a nonprincipal ultrafilter u_x to each node x
 in the tree of finite sequences in D, extending the row filter, with
 distinct nodes Rudin–Keisler incomparable. To agree literally with the
@@ -144,3 +151,4 @@ results, not a cited resolution of the complete formulation.
 
 Written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
