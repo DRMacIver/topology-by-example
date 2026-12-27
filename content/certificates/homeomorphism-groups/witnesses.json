@@ -8408,6 +8408,14 @@
     {
       "recipe": "cantor-cube-continuum",
       "pattern": "00000111101101011110000"
+    },
+    {
+      "recipe": "bernstein-product-continuum",
+      "pattern": "00000111001100011101000"
+    },
+    {
+      "recipe": "bernstein-product-full",
+      "pattern": "00000111001100111101000"
     }
   ]
 }
