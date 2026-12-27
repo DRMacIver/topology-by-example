@@ -7,7 +7,8 @@ records two exact 296-point orders, identified by the initial strings
 and [Named02d](../../lean/TopologyByExample/Theorems/HigmanCores/Named02d.lean)
 give explicit order isomorphisms with contractions 11 and 28.
 There are forty choices of edge on the four crowns in the first
-wing. One proof works for every choice. No identification of the
+wing. One proof works for every choice. A contraction here is a
+quotient of the order and need not preserve homotopy type. No identification of the
 five unnamed historical codes is assumed.
 
 ## One set of image constraints
@@ -29,7 +30,7 @@ Group targets in W into 125 classes, retaining the attaching
 loops individually. Keep all projected comparisons and allow
 each input every class of a possible incomparable image.
 A common sequence of arc restrictions followed by two cases
-according to the image of vertex 268 gives a dichotomy.
+according to the image of vertex 268 of B gives a dichotomy.
 For at least one wing, g takes the wing into its retraction
 region and takes the four attaching vertices into the smaller
 region consisting of the wing and its attaching circle.
