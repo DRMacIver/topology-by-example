@@ -9,4 +9,10 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.lewis106RogersDimGtOne
 side: proved
 points: 60
 notes: >-
-  If the subcontinuum hyperspace of a compact metrizable space has finite covering dimension, the underlying space has dimension at most one. The proof adapts the Whitney-level selection of Levin and Sternfeld, Fund. Math. 150 (1996), §§1–2, and uses a sequence of three-sheet folds to transfer a zero-free extension property. The stronger property C result is not used.
+  If the subcontinuum hyperspace of a compact metrizable space has finite
+  covering dimension, the underlying space has dimension at most one. The
+  proof adapts the Whitney-level selection of Levin and Sternfeld, Fund.
+  Math. 150 (1996), §§1–2, and uses a sequence of three-sheet folds to
+  transfer a zero-free extension property. The stronger property C result is
+  not used. The Whitney levels come from Lucas Wiman's formalisation for
+  TBE-OP-0932.

@@ -6,9 +6,13 @@ github: DRMacIver
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.HoustonAndNadlerContinua.tymchatynSeparableMetricHlcDimAtMostOne
+side: proved
 points: 60
 notes: >-
-  The corrected statement includes connectedness, allows the singleton and requires no
-  compactness. The proof establishes countable separation and a dimension criterion
-  for a closed neighbourhood basis. Levin's 1999 survey, Theorem 4, was checked for the
-  nondegenerate case of the Levin–Tymchatyn result.
+  The catalogue statement has included connectedness since the correction of
+  2026-12-09 (PR 155), made before any award. It allows the singleton and
+  requires no compactness. The proof establishes the countable separation
+  theorem of T. Nishiura and E. D. Tymchatyn, Houston J. Math. 2 (1976),
+  581–599, and a dimension criterion for a closed neighbourhood basis. M.
+  Levin's 1999 survey, Theorem 4, was checked for the nondegenerate case of
+  the Levin–Tymchatyn result.

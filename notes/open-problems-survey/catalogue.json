@@ -37116,7 +37116,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 202, p. 395",
-      "axioms_or_forcing_note": "ZFC open problem; known for compacta (hereditarily locally connected continua are 1-dimensional curves) and implied by Houston Problem 205.",
+      "axioms_or_forcing_note": "ZFC (proved); also implied by an affirmative answer to Houston Problem 205.",
       "status_notes": "Resolved in ZFC. The 2026-12-09 correction includes connectedness, without which hereditary local connectedness on connected subspaces is automatic for totally disconnected spaces. The formal proof gives the bound of Levin and Tymchatyn, Proc. Amer. Math. Soc. 127 (1999), 2793–2795, DOI 10.1090/S0002-9939-99-04846-7, including direct proofs of countable separation and the dimension criterion. The nondegenerate statement was checked in M. Levin, Almost n-dimensional spaces, Theorem 4. The singleton also satisfies the bound.",
       "rank": 1195,
       "id": "TBE-OP-1195"
@@ -38290,7 +38290,7 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 106, p. 176",
-      "axioms_or_forcing_note": "ZFC (known for dim(X) > 2, locally connected X, HI X, and products)",
+      "axioms_or_forcing_note": "ZFC (proved for all compact metrizable X with dim(X) > 1).",
       "status_notes": "Yes in ZFC. The formal argument applies to arbitrary compact metrizable spaces of dimension greater than one. It uses the selection method in M. Levin and Y. Sternfeld, Hyperspaces of two-dimensional continua, Fund. Math. 150 (1996), 17–24, DOI 10.4064/fm-150-1-17-24. That paper also discusses their 1997 Proc. Amer. Math. Soc. theorem. The latter paper was not consulted directly.",
       "rank": 1236,
       "id": "TBE-OP-1236"
@@ -72979,7 +72979,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 64, p. 377",
-      "axioms_or_forcing_note": "ZFC open problem; related to Houston P65 (solved negatively by Prajs 1989).",
+      "axioms_or_forcing_note": "ZFC (negative answer); related to Houston P65 (solved negatively by Prajs 1989).",
       "status_notes": "Negative in ZFC. Answered by I. Krzemińska and J. R. Prajs, 'A non-g-contractible uniformly path connected continuum', Topology and its Applications 91 (1999), no. 2, 151-158, DOI 10.1016/S0166-8641(97)00194-6, whose abstract reports a uniformly path connected plane continuum with no null-homotopic self-surjection (abstract read, full text not read). Since resolved here, with a Lean proof of its negation; see the solutions list.",
       "rank": 2464,
       "id": "TBE-OP-2464"
@@ -73228,7 +73228,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 205, p. 395",
       "axioms_or_forcing_note": "ZFC open problem; Oversteegen and Tymchatyn (1992) proved condition (R₂) implies dim ≤ 1 (Houston P197/P204), and an affirmative answer to P205 implies P202.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Not yet formalised here. Reported answered positively: M. Levin, Almost n-dimensional spaces, RIMS Kôkyûroku 1107 (1999), 84–86, Theorem 2, attributes to M. Levin and E. D. Tymchatyn, Proc. Amer. Math. Soc. 127 (1999), 2793–2795, that the union of an almost 0-dimensional space and a 0-dimensional space has dimension at most 1 (separable metric spaces). The survey was read, the original paper was not. The survey's definition uses an open basis with closures, and its agreement with condition (R₂) as stated here has not been checked.",
       "rank": 2473,
       "id": "TBE-OP-2473"
     },
