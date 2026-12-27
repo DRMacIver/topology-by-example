@@ -40,7 +40,7 @@ of the Hilbert cube. Three gaps recurred in the applications.
 | Subject | Catalogue conclusions |
 | --- | --- |
 | Function spaces | 2188 follows from the example for 0752. Both 3417 and 3418 have positive CH and negative Cohen model certificates. |
-| Selections | 0945 and 2620 give the property C test. 3087, 3487 and 4057 give positive selection results. 1380, 2088, 2530, 2940, 2942, 4242 and the corrected 11740 have counterexamples. 0800 has a CH counterexample. 3352 reduces to 2089 by proving sufficiency. |
+| Selections | 0945 and 2620 give the property C test. 3087, 3487 and 4057 give positive selection results. 1380, 2088, 2530, 2940, 2942, 4242 and the corrected 11742 have counterexamples. 0800 has a CH counterexample. 3352 reduces to 2089 by proving sufficiency. |
 | Basic homogeneity | 2843 follows from Deklan Webster's proof of 2193 by comparing the two basis conventions. The power theorems also construct bases using Banach factors. |
 | [Unitary actions](parcels/unitary.md) | 0165 holds with a closed subgroup and a continuous section. The construction on generators proves 0675, 1445 and 2298. Changing scalars identifies 1446 with 0876. |
 | Other group representations | 0637 and 0836 are negative. 1148, 1974, 2404, 2745, 3270 and 4391 are positive. 1546, 1549, 1577, 1976, 2406 and 2407 have counterexamples. 2839 gives a precompactness test. |
@@ -49,7 +49,7 @@ of the Hilbert cube. Three gaps recurred in the applications.
 The equivalences already recorded for 0227, 1671, 1878, 1879, 2092,
 2621 and 3893 carry the corresponding conclusions. Existing awards on
 the main branch, including parallel solutions of selection and sequence
-space questions, are unchanged. The follow-up 11740 has its points
+space questions, are unchanged. The follow-up 11742 has its points
 waived because the corrected formulation was admitted in this batch.
 
 ## Limits of the applications

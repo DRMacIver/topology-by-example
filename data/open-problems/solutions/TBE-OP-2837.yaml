@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2837
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.GenericIsometry.extremelyAmenable
+points: 60
+notes: >-
+  Yes. For a comeagre set of isometries of the Urysohn universal space,
+  the closed cyclic subgroup has a fixed point in every continuous action
+  on a nonempty compact Hausdorff space. This is the one-generator case
+  of Melleray and Tsankov, arXiv:1107.1698v2, Theorem 6.3. The proof uses
+  finite cyclic approximations, a colouring test and Hamming concentration.

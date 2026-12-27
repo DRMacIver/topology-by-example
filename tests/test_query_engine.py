@@ -711,6 +711,15 @@ def test_timeout_raises_timeout_error(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+@pytest.mark.integration
+def test_conditional_cardinal_computations_pass_their_axioms(real_kb_engine: QueryEngine) -> None:
+    """The computation on a conditional space is a function of the space's axioms."""
+    res = real_kb_engine.run("|filippov-sphere| = c")
+    under_ch, = (h for h in res["conditional"] if h["axioms"] == ["ch"])
+    assert under_ch["answer"] == "yes"
+    assert "(TopologyByExample.FilippovSphere.cardinality h_ax0)" in under_ch["proof"]["lean"]
+
+
 def _run_queries_parallel(engine: QueryEngine, specs: list[tuple[str, dict]]) -> dict[tuple[str, tuple], dict]:
     """Run independent read-only queries against ``engine`` concurrently (Rust releases the GIL)."""
     from concurrent.futures import ThreadPoolExecutor

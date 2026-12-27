@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3969
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OmegaNarrow.refuted
+points: 60
+notes: >-
+  No. A coherent family of finite-to-one functions on countable
+  initial segments generates an ω-narrow P-group. An embedding in an
+  R-factorizable P-group would give a locally constant ordinal-valued
+  function with unbounded range, contradicting countability of ranges
+  of its continuous real functions. The proof uses no completion theorem.

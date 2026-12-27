@@ -109,8 +109,8 @@ theorem op2705 : ¬ GutevCwnBanachLscPartialSelectionOffZeroExtends := by
   rw [he x.val x.property]
   exact mem_singleton _
 
-/-- TBE-OP-11740 fails even on a countably compact PF-normal domain. -/
-theorem op11740 : ¬ GutevPointFinitePartitionsBanachLscGlobalMapOffZeroSelection := by
+/-- TBE-OP-11742 fails even on a countably compact PF-normal domain. -/
+theorem op11742 : ¬ GutevPointFinitePartitionsBanachLscGlobalMapOffZeroSelection := by
   intro h
   obtain ⟨F, hl, hv, he, hn⟩ := obstruction
   apply hn
@@ -119,10 +119,10 @@ theorem op11740 : ¬ GutevPointFinitePartitionsBanachLscGlobalMapOffZeroSelectio
   rw [he x hx]
   exact mem_singleton _
 
-/-- The obstruction for TBE-OP-11740 also refutes TBE-OP-3850. -/
+/-- The obstruction for TBE-OP-11742 also refutes TBE-OP-3850. -/
 theorem op3850 : ¬ GutevPfNormalBanachLscGlobalMapOffZeroSelection := by
   intro h
-  apply op11740
+  apply op11742
   intro X E _ _ _ hp
   exact h X E hp.isPfNormal
 
