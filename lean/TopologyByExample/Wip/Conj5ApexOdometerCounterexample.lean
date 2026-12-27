@@ -9,7 +9,7 @@ public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Theorems.DispersionPoint
 public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.TietzeExtension
-import TopologyByExample.Wip.Conj5IntersectionDispersionPair
+import TopologyByExample.Theorems.ConnectedCuts.Conj5IntersectionDispersionPair
 
 /-!
 # A Polish example from the 2-adic odometer

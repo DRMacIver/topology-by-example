@@ -126,7 +126,8 @@ sets are disjoint; the permutation groups intersect only at the identity,
 where H₀ and H₁ are disjoint. Hence the two subspaces are disjoint and
 nontrivial. This argument needs only continuity of the slice inclusions and
 also applies when these slices occur in a larger parameterized construction.
-It received an independent mathematical check; it is not yet a Lean theorem.
+The [permutation construction](../../lean/TopologyByExample/Theorems/ConnectedGluing/PermutationAmalgam.lean)
+and its obstruction are formalized in `ConnectedGluing.Permutation.profile`.
 
 The nonseparable example also excludes an attempted ideal argument without
 the separability hypothesis. In one bulk piece, take the midpoint set S of
@@ -140,9 +141,10 @@ is disconnected although both separate deletions preserve connectedness.
 Adding S to the original core gives a countable closed discrete dispersion
 set K containing A and B. Hence even for a complete biconnected space without
 a dispersion point, the subsets of K with connected complement need not form
-an ideal. This argument received an independent mathematical check and is
-not yet Lean-formalized; it uses the nonseparable CH example and does not
-settle the corresponding Polish question.
+an ideal. The [formal proof](../../lean/TopologyByExample/Theorems/ConnectedGluing/NonIdeal.lean)
+uses a retraction onto the exterior of the chosen piece.
+`ConnectedGluing.Complete.fails_union` treats the nonseparable CH example.
+The corresponding Polish question remains open.
 
 ### Countable compact transversals
 
@@ -224,7 +226,7 @@ until a result materially advances the main question.
 
 ### An unsplittable subgroup
 
-[`Conj5PolishCutSubgroup`](../../lean/TopologyByExample/Wip/Conj5PolishCutSubgroup.lean)
+[`Conj5PolishCutSubgroup`](../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5PolishCutSubgroup.lean)
 proves `Conj5PolishCutSubgroup.exists_nat_finFree_nonsplittable_subgroup`.
 There is a subgroup H of the Boolean group indexed by the natural numbers
 such that every nonzero member has infinite support, yet every two-coloring
@@ -285,8 +287,7 @@ nontrivial connected metric target, so the restriction is surjective and
 perfect. Compact inverse images of convergent sequences then show that
 the exceptional images are closed discrete. Clopen neighborhoods of the
 finite fibers, chosen to meet no other exceptional fiber, descend to a
-clopen basis downstairs, a contradiction. This proof was independently
-checked but is not Lean-formalized. It requires the actual quotient topology
+clopen basis downstairs, a contradiction. See the [metric quotient obstruction](../../lean/TopologyByExample/Theorems/ConnectedCuts/MetricQuotient.lean). It requires the actual quotient topology
 to be metrizable; it does not exclude an intermediate nonmetrizable quotient.
 
 Two subsequent direct results delimit this route further. The
@@ -305,8 +306,7 @@ a zero-dimensional Polish source with a nontrivial connected Hausdorff
 quotient, countably many two-point fibers, and a closed discrete matching.
 Its quotient is nonmetrizable. The constraints split into two independently
 sufficient families, so it does not supply the required unsplittability or
-a biconnected counterexample. These two follow-ups received independent
-mathematical review and are not Lean-formalized.
+a biconnected counterexample. Both follow-ups are now recorded in the [formal proof index](working-notes/formal-proof-index.md#connected-quotients-cut-algebras-and-closed-cores).
 
 Further tests in §§6–7 of the cut analysis exclude the explicit norm
 subgroup K for the usual port model when clopens separate distinct port
@@ -316,10 +316,9 @@ not exclude models with clopen-indistinguishable ports. In the other
 direction, a CH recursion now supplies an abstract Boolean cut algebra
 containing H, with no nonzero finite supports and only constant zero-cut
 functions. Its Stone space is separable compact and nonmetrizable. No
-Polish realization of that algebra has been obtained. These paper proofs
-also passed independent mathematical review.
+Polish realization of that algebra has been obtained. The obstruction and lift are formalised in the same group of modules.
 
-Sections 9–10 of the cut analysis give two further informal exclusions.
+Sections 9–10 of the cut analysis give two further formalised exclusions.
 No subgroup between H and the norm hull K has a separable Baire group
 topology with continuous coordinates: the finite norm kernels form a
 countable closed cover, but each has uncountable index. For zero-dimensional
@@ -345,9 +344,10 @@ resolution always has two disjoint nondegenerate connected subspaces, so
 biconnectedness does not transfer by this construction. A separate compact
 Cantor section of the unthinned seed is a proper compact clopen transversal;
 thus countability cannot be dropped from the compact-countable transversal
-theorem, even for a Polish ambient space. These are independently reviewed
-paper proofs; no additional Lean claims or resolution of the separable
-question is asserted.
+theorem, even for a Polish ambient space. See the proofs of the
+[light resolution](../../lean/TopologyByExample/Theorems/ConnectedGluing/Resolution.lean)
+and the [Cantor transversal](../../lean/TopologyByExample/Spaces/ClopenTransversalSeed.lean).
+The separable existence question remains open.
 
 The owner redirected the active separable work toward a universal impossibility
 proof on 5 December. The [impossibility-route note](conjecture-5-impossibility-route.md)
@@ -398,7 +398,7 @@ imports, canonical content and study counts have not changed.
 ### Verification of the intersection dispersion theorem
 
 Completed 5 December 2026. The theorem
-[`TopologyByExample.exists_countable_dispersion_subset_inter_of_polish_biconnected`](../../lean/TopologyByExample/Wip/Conj5IntersectionDispersion.lean)
+[`TopologyByExample.exists_countable_dispersion_subset_inter_of_polish_biconnected`](../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5IntersectionDispersion.lean)
 formalizes §16 of the [impossibility note](conjecture-5-impossibility-route.md).
 For two connected Polish subspaces C₀,C₁ of a biconnected space X, it gives
 a countable D⊂C₀∩C₁ such that C₀∖D or C₁∖D is totally disconnected.
@@ -406,7 +406,7 @@ The ambient space need not be Polish or satisfy any additional separation
 axiom. The subspaces need not be closed, nondegenerate, or without
 dispersion points.
 
-Four new modules remain isolated under `Wip/`:
+The four modules now reside under `Theorems/ConnectedCuts/`:
 
 * `Conj5IntersectionDispersionRobust` proves the least-closure extraction
   and its exact connectedness conclusion after all prescribed countable
@@ -436,8 +436,9 @@ transitive import closure and `lean/lakefile.toml`,
 This is an isolated-Wip verification: library-root imports, canonical
 content, generated assertions and study counts remain unchanged. A clean
 canonical build and full Python suite were not rerun for this checkpoint.
-The other separable reductions remain informal, and the separable
-conjecture is still unresolved.
+Subsequent work on the separable reductions is recorded in the
+[formal proof index](working-notes/formal-proof-index.md#connected-quotients-cut-algebras-and-closed-cores). The separable conjecture remains unresolved.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

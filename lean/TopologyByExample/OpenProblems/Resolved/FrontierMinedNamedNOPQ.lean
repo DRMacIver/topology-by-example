@@ -1221,12 +1221,13 @@ to `q` of length `M ≥ C_raw.length` whose first two link closures satisfy
 
 Subdividing `C_raw` monotonically to length `M` so that indices `0, 1` map to `0, 1` and all
 indices `k ≥ 2` map to `≥ 2` gives a base stage `S₀ = (C₀, D_raw)` for Bing's back-and-forth
-construction (`exists_backAndForth_step` + `exists_chainSystem_map`). The resulting
+construction (`homeomorph_matching_chains`). The resulting
 autohomeomorphism `h : P ≃ₜ P` sends every point of `C_raw.link 0` into `F`. In particular,
 `h '' F ⊆ F`, `h x₀ ∈ F`, and `x₀ ∉ F`, which precludes `h^[n] = id` for every `n > 0`.
 
 This file was written by Gemini (Google DeepMind's AI model, via Antigravity) working
-under the direction of Lucas Wiman (lucaswiman).
+under the direction of Lucas Wiman (lucaswiman). Codex (OpenAI's AI model) adapted the proof
+to the prescribed chain theorem under the direction of David R. MacIver.
 -/
 
 public section
@@ -1270,65 +1271,6 @@ private lemma dist_lt_length_mul_of_hasMesh {C : TautCoverChain PA} {ε : ℝ}
   have h1 := hwalk (C.length - 1) (Nat.sub_lt C.length_pos Nat.zero_lt_one) q hq
   have hlen : C.length - 1 + 1 = C.length := Nat.sub_add_cancel C.length_pos
   rwa [hlen] at h1
-
-/-- Running Bing's back-and-forth construction from an explicit stage `0` produces an
-autohomeomorphism whose stage-`0` link map sends each `x ∈ S0.C.link s` into
-`closure (S0.D.link s)`. -/
-private lemma homeomorph_of_stage0 {p q : PA} (hpq : q ∉ composant p)
-    (S0 : BackAndForthStage p q p q 0) :
-    ∃ h : PA ≃ₜ PA, ∀ x : PA,
-      h x ∈ ⋃ (s : Fin S0.C.length) (_ : x ∈ S0.C.link s),
-        closure (S0.D.link (finCongr S0.len_eq s)) := by
-  let step : ∀ m, BackAndForthStage p q p q m → BackAndForthStage p q p q (m + 1) :=
-    fun _ S ↦ Classical.choose (exists_backAndForth_step hpq hpq S)
-  let S : ∀ m, BackAndForthStage p q p q m := Nat.rec S0 step
-  have hstep : ∀ m, ∃ r : Fin (S (m + 1)).C.length → Fin (S m).C.length,
-      (∀ j, closure ((S (m + 1)).C.link j) ⊆ (S m).C.link (r j)) ∧
-      (∀ j, closure ((S (m + 1)).D.link (finCongr (S (m + 1)).len_eq j)) ⊆
-        (S m).D.link (finCongr (S m).len_eq (r j))) := fun m ↦
-    Classical.choose_spec (exists_backAndForth_step hpq hpq (S m))
-  choose rMap hCref hDref using hstep
-  obtain ⟨f, hf_cont, hf_mem, hf_uniq⟩ :=
-    exists_chainSystem_map (fun m ↦ (S m).C) (fun m ↦ (S m).D) (fun m ↦ (S m).len_eq)
-      (fun m ↦ (S m).D_mesh) rMap hCref hDref
-  let rMap' : ∀ m, Fin (S (m + 1)).D.length → Fin (S m).D.length := fun m j ↦
-    finCongr (S m).len_eq (rMap m (finCongr (S (m + 1)).len_eq.symm j))
-  have hDref' : ∀ m (j : Fin (S (m + 1)).D.length),
-      closure ((S (m + 1)).D.link j) ⊆ (S m).D.link (rMap' m j) := fun m j ↦ by
-    simpa only [finCongr_apply, Fin.cast_cast, Fin.cast_eq_self,
-        rMap'] using hDref m (finCongr (S (m + 1)).len_eq.symm j)
-  have hCref' : ∀ m (j : Fin (S (m + 1)).D.length),
-      closure ((S (m + 1)).C.link (finCongr (S (m + 1)).len_eq.symm j)) ⊆
-        (S m).C.link (finCongr (S m).len_eq.symm (rMap' m j)) := fun m j ↦ by
-    simpa only [finCongr_apply, Fin.cast_cast, Fin.cast_eq_self,
-        rMap'] using hCref m (finCongr (S (m + 1)).len_eq.symm j)
-  obtain ⟨g, hg_cont, hg_mem, hg_uniq⟩ :=
-    exists_chainSystem_map (fun m ↦ (S m).D) (fun m ↦ (S m).C) (fun m ↦ (S m).len_eq.symm)
-      (fun m ↦ (S m).C_mesh) rMap' hDref' hCref'
-  have hgf : ∀ x, g (f x) = x := fun x ↦ by
-    symm
-    apply hg_uniq (f x) x
-    intro m
-    obtain ⟨j, hxj, hfj⟩ := mem_iUnion₂.mp (hf_mem (m + 1) x)
-    refine mem_iUnion₂.mpr ⟨finCongr (S m).len_eq (rMap m j), hDref m j hfj, ?_⟩
-    simpa only [finCongr_apply, Fin.cast_cast,
-        Fin.cast_eq_self] using subset_closure (hCref m j (subset_closure hxj))
-  have hfg : ∀ y, f (g y) = y := fun y ↦ by
-    symm
-    apply hf_uniq (g y) y
-    intro m
-    obtain ⟨j, hyj, hgj⟩ := mem_iUnion₂.mp (hg_mem (m + 1) y)
-    refine mem_iUnion₂.mpr ⟨finCongr (S m).len_eq.symm (rMap' m j), hCref' m j hgj, ?_⟩
-    simpa only [finCongr_apply, Fin.cast_cast,
-        Fin.cast_eq_self] using subset_closure (hDref' m j (subset_closure hyj))
-  let h : PA ≃ₜ PA :=
-    { toFun := f
-      invFun := g
-      left_inv := hgf
-      right_inv := hfg
-      continuous_toFun := hf_cont
-      continuous_invFun := hg_cont }
-  exact ⟨h, hf_mem 0⟩
 
 open FrontierMined in
 /-- The homeomorphism group of the pseudo-arc is not torsion. -/
@@ -1420,25 +1362,10 @@ theorem solution : ¬PartialMatchPseudoArcHasTorsionHomeomorphismGroup := by
   have hsC_walk : IsWalk sC := fun i hi ↦ by dsimp only [sC]; omega
   obtain ⟨C0, hC0len, hC0p, hC0q, hC0sub⟩ := Craw.exists_monotone_subdivision hCraw2 hCraw_p hCraw_q
     hDraw2 sC hsC_mono hsC_walk (by simp [sC]) (by dsimp [sC]; omega)
-  have hC0_mesh : C0.HasMesh (1 / ((0 : ℕ) + 1 : ℝ)) := by
-    intro i x hx y hy
-    have h1 := hCraw_mesh (sC (finCongr hC0len i)) x (hC0sub i (subset_closure hx))
-      y (hC0sub i (subset_closure hy))
-    have hle : εC ≤ 1 / ((0 : ℕ) + 1 : ℝ) := by
-      norm_num
-      exact min_le_left _ _
-    exact lt_of_lt_of_le h1 hle
-  have hDraw_mesh1 : Draw.HasMesh (1 / ((0 : ℕ) + 1 : ℝ)) := by
-    intro i x hx y hy
-    have h1 := hDraw_mesh i x hx y hy
-    have hle : εD ≤ 1 / ((0 : ℕ) + 1 : ℝ) := by
-      norm_num
-      exact (min_le_left _ _).trans (min_le_left _ _)
-    exact lt_of_lt_of_le h1 hle
-  -- Step 5: Run Bing's back-and-forth from S0 = (C0, Draw) to build h : PA ≃ₜ PA.
-  let S0 : BackAndForthStage p q p q 0 :=
-    ⟨C0, Draw, by omega, hC0len, hC0_mesh, hDraw_mesh1, hC0p, hC0q, hDraw_p, hDraw_q⟩
-  obtain ⟨h, hh_mem⟩ := homeomorph_of_stage0 hpq S0
+  -- Step 5: Match the chosen subdivisions directly.
+  obtain ⟨h, _, _, hh_mem⟩ := homeomorph_matching_chains PseudoArcConstruction.hasNestedSubcontinua
+    (fun _ h ↦ exists_stageChain_hasMesh h) hpq hpq C0 Draw (by omega) hC0len
+    hC0p hC0q hDraw_p hDraw_q
   -- Step 6: Show F = closure (Draw.link 0) ∪ closure (Draw.link 1) satisfies
   -- F ⊆ Craw.link 0, x0 ∉ F, and h '' Craw.link 0 ⊆ F.
   let idx0 : Fin Draw.length := ⟨0, Draw.length_pos⟩
@@ -1469,7 +1396,8 @@ theorem solution : ¬PartialMatchPseudoArcHasTorsionHomeomorphismGroup := by
     linarith
   have hh_into_F : ∀ x ∈ Craw.link ⟨0, Craw.length_pos⟩, h x ∈ F := by
     intro x hx
-    obtain ⟨s, hxs, hfs⟩ := mem_iUnion₂.mp (hh_mem x)
+    obtain ⟨s, hxs, hs⟩ := hh_mem x
+    have hfs := subset_closure hs
     have hxCraw : x ∈ Craw.link (sC (finCongr hC0len s)) := hC0sub s (subset_closure hxs)
     have htaut := Craw.taut ⟨0, Craw.length_pos⟩ (sC (finCongr hC0len s))
       ⟨x, subset_closure hx, subset_closure hxCraw⟩

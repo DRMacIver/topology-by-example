@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Wip.Conj5IntersectionDispersionBernstein
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5IntersectionDispersionBernstein
 
 /-!
 # Countable families and closed separators of Polish biconnected spaces

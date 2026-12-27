@@ -3197,8 +3197,14 @@ without changing the overlap.
 
 | Coarse | Fine | Overlap | Combined |
 | ---: | ---: | ---: | ---: |
-| 12,378,374,144 | 12,633,214,976 | 11,318,970,368 | 13,692,618,752 |
+| 12,378,374,144 | 13,978,687,488 | 12,322,095,104 | 14,034,966,528 |
 | 19,355,627,520 | 22,353,182,208 | 19,321,711,360 | 22,387,098,368 |
+
+The [cardinality of an open extension](../../content/theorems/open-extension-cardinality-2-to-c.md)
+settles the strict bound $|X| < 2^{\mathfrak c}$ for seven more inputs.
+With the other signs above this adds 342,347,776 outputs to the first
+calculation after subtracting the overlap. The second calculation omits
+the strict bound and does not use these signs.
 
 The [W-space theorem for pointwise function spaces](../../content/theorems/pointwise-function-space-compact-scattered-w.md)
 settles the signs of $\alpha_1$ and $\alpha_{1.5}$

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4035
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Bellamy.not_preserved
+side: disproved
+points: 60
+notes: >-
+  A monotone surjection can destroy continuity of Jones’s set function T. See A. Illanes and R. Leonel, Topology Appl. 231 (2017), 136–158, DOI 10.1016/j.topol.2017.08.012. We checked the bibliographic record and gave a separate proof by collapsing an arc in an inverse limit of squares. The continuity on the domain holds on the full Vietoris hyperspace of nonempty closed sets.

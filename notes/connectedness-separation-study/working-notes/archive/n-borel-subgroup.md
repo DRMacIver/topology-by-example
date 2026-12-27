@@ -73,7 +73,7 @@ This notebook was written by Codex (OpenAI's AI model), working under the direct
 
 ## Lean checkpoint, 2026-12-04
 
-`lean/TopologyByExample/Wip/Conj5PolishCutSubgroup.lean` now proves the full algebraic construction. The endpoint
+`lean/TopologyByExample/Theorems/ConnectedCuts/Conj5PolishCutSubgroup.lean` now proves the full algebraic construction. The endpoint
 
     TopologyByExample.Conj5PolishCutSubgroup.exists_nat_finFree_nonsplittable_subgroup
 
@@ -81,8 +81,8 @@ states the existence of a submodule H of `(ℕ → ZMod 2)` such that every fini
 
 Validation at source SHA-256 `ff1d881ba0d0f7da46011bb66e3b7c337aa0ac2199316a8f82b5c0fc3c8e3a31`:
 
-- `lake build TopologyByExample.Wip.Conj5PolishCutSubgroup --wfail`: passed.
-- `lake lint -- --no-build TopologyByExample.Wip.Conj5PolishCutSubgroup`: passed.
+- `lake build TopologyByExample.Theorems.ConnectedCuts.Conj5PolishCutSubgroup --wfail`: passed.
+- `lake lint -- --no-build TopologyByExample.Theorems.ConnectedCuts.Conj5PolishCutSubgroup`: passed.
 - Endpoint `#print axioms`: only `propext`, `Classical.choice`, `Quot.sound`.
 - Countable and Infinite instances for the nonzero vector-coordinate type checked.
 

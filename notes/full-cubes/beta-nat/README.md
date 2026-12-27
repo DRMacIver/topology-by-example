@@ -55,17 +55,18 @@ Codex (OpenAI GPT-6) working under the direction of Evgenii Pavlov.
 
 | Space | Assumption | Result | Status |
 |---|---|---|---|
-| (a) | 𝔰 < 𝔟 | [it exists](not-pseudoradial.md) | paper, checked |
-| (a) | CH | [a criterion, and a partial exclusion](not-pseudoradial-ch.md) for spaces built by it; undecided | paper, the exclusion not checked separately |
+| (a) | 𝔰 < 𝔟 | [it exists](not-pseudoradial.md) | Lean |
+| (a) | CH | [a criterion, and a partial exclusion](not-pseudoradial-ch.md) for spaces built by it; undecided | Lean |
 | (b) | none | the [chain space](chain-properties.md) contains βℕ and is pseudoradial, α₁, Baire and pseudocompact with countable π-weight. It fails semiregularity and has infinitely many orbits | Lean |
-| (b) | CH | [a space with five orbits](five-orbits-ch.md) that is not coherent | paper, checked |
-| (b) | CH | [a coherent space](coherent-ch.md) with infinitely many orbits when built from βℕ | paper, checked |
+| (b) | CH | [a space with five orbits](five-orbits-ch.md) that is not coherent | Lean |
+| (b) | CH | [a coherent space](coherent-ch.md) with infinitely many orbits when built from βℕ | Lean |
 
-So under CH a space for (b) can be coherent or have finitely many orbits. No space with both, and no proof
-that there is none, was found. Some coordinates, such as the covering properties, were not examined for either
-space. For (a) the case 𝔟 ≤ 𝔰 is open, which includes CH.
-
-"Checked" means that a separate agent rederived the proof. None of the paper proofs is in Lean.
+The [Lean results](../../deferred-proofs/beta-cubes.md) include the two constructions for (b) under CH and their
+marked products. Each product has one known obstruction, coherence or the
+finite orbit condition respectively. The compact-open group condition is
+undetermined. Every other required sign is verified. For (a) the case
+𝔟 ≤ 𝔰 is open, including CH.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 The common-face calculation was added by Codex (OpenAI’s GPT-6) under the direction of Evgenii Pavlov.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

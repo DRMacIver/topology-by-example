@@ -21,7 +21,7 @@ and homotopy equivalent to $X$ for every separable Hausdorff $X$. So any pattern
 seven that a countable CW complex realises is also realised by a rigid space. No theorem can exclude such a pattern
 by adding rigidity alone.
 
-This does not prove that all $2^{21}$ patterns occur. For example, the argument does not cover patterns which also require a cut point, nowhere local compactness, failure of countable
+This argument alone does not prove that all $2^{21}$ patterns occur. A [later construction](core-cube.md) does. For example, this argument does not cover patterns which also require a cut point, nowhere local compactness, failure of countable
 $\pi$-character, failure of the cozero complement property, or mixed signs on the homeomorphism group properties.
 
 ## Lead 2: local contractibility

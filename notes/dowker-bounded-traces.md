@@ -1,8 +1,14 @@
 # Dowker spaces of size ℵ₁ and bounded deletions
 
-Research note for TBE-OP-0003, 13 December 2026. This is an informal argument.
-The extension of Moore's argument below has not been checked in Lean.
-The unrestricted problem remains unresolved here.
+Research note for TBE-OP-0003, 13 December 2026. The
+[bounded deletion arguments](../lean/TopologyByExample/Theorems/DowkerBounded)
+are formalised. They also allow separate finite budgets at distinct lower
+minima, prove an obstruction for regressive choices of the tail, and give
+a family of systems eventually meeting any countable list of unbounded sets.
+A single system for arbitrary finite deletions and simultaneous pairs suffices
+for a [Dowker space of size ℵ₁](../lean/TopologyByExample/OpenProblems/Resolved/DowkerBounded.lean).
+The existing construction supplies such a system under CH. The unrestricted
+ZFC problem remains unresolved here.
 
 ## Target and partial result
 
@@ -18,7 +24,7 @@ that for each unbounded $U$, a club of limit ordinals hits $U$ with budget
 $k$. In particular, countably many unbounded sets can be hit simultaneously
 on a club, with the same budget.
 
-The target in [Splitting.lean](../lean/TopologyByExample/OpenProblems/Solutions/TbeOp0067/Splitting.lean#L190)
+The target in [the trace system](../lean/TopologyByExample/OpenProblems/Resolved/SetTheoreticFlagship.lean#L2862)
 asks for a single sequence that works for *all* finite budgets, and only
 asks for arbitrarily high simultaneous hits for pairs. For that target,
 arbitrarily high can already be strengthened to stationary. Given a club
@@ -177,7 +183,7 @@ and these sets for $y\ge r$. For **every** unbounded $U$ there is
 $r_U<\omega_1$ such that $U\notin J_r$ for all $r\ge r_U$.
 
 This ideal calculation is the all-marked case of
-[`OmegaOne.eventually_avoids_finite_coordinates`](../lean/TopologyByExample/Theorems/OmegaOneFiniteAvoidance.lean).
+[`OmegaOne.eventually_avoids_finite_coordinates`](../lean/TopologyByExample/Theorems/LeafBundle021.lean).
 It only uses finiteness of the sublevel sets, independently of coherence.
 
 Indeed, otherwise recursively choose $\omega_1$ pairwise disjoint
@@ -219,7 +225,7 @@ but the $D(r,m)$ cover the tail above $r$. The decreasing-tail proof
 cannot use this ideal in place of countability without an additional
 argument.
 
-In [Layers.lean](../lean/TopologyByExample/OpenProblems/Solutions/TbeOp0067/Layers.lean#L39)
+In [the layered construction](../lean/TopologyByExample/OpenProblems/Resolved/SetTheoreticFlagship.lean#L3195)
 intersection of two neighbourhood conditions takes the union of their
 deletion sets. The countable disjointification in `children` also uses
 finite sets of unbounded sizes. Simply fixing a budget loses the filter
@@ -234,3 +240,4 @@ J. T. Moore, *A solution to the L space problem*, Lemmas 4.1–4.2.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

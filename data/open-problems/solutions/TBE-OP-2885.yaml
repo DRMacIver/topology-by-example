@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2885
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RationalDispersion.refuted
+side: disproved
+points: 60
+notes: >-
+  A connected space with a dispersion point embeds in a rational continuum. The construction adapts D. S. Lipham, Dispersion points and rational curves, Proc. Amer. Math. Soc. 148 (2020), DOI 10.1090/proc/14920, Example 1. The proof uses overlapping graphs with separate jump columns and a compactification by means of discrete boundaries.

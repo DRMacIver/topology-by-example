@@ -32,8 +32,8 @@ The proof. Fix a dense family `d` indexed by `ω₁`.
 * In a refinement of a cover, the points lying in exactly `k + 1` members and not yet covered fall
   into a discrete family of closed sets. Expand it, and use induction on `k`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex (OpenAI's AI
+model), working under the direction of David R. MacIver.
 -/
 
 public section
@@ -49,10 +49,11 @@ open SpecialAronszajn OrdinalCombinatorics
 variable {X : Type u} [TopologicalSpace X]
 
 /-- Every point has an open neighbourhood meeting at most one member of the family. -/
-def IsDiscreteFamily {I : Type*} (C : I → Set X) : Prop :=
+@[expose] def IsDiscreteFamily {I : Type*} (C : I → Set X) : Prop :=
   ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ {i | (C i ∩ W).Nonempty}.Subsingleton
 
-private theorem stages : #Stage = ℵ₁ := by
+/-- The index order has cardinality `ℵ₁`. -/
+theorem stages : #Stage = ℵ₁ := by
   rw [mk_toType, card_ord]
 
 /-- A dense family and the traces of a locally finite open family: every point of `U k` lying in the
@@ -179,17 +180,17 @@ theorem not_isStationary_meeting [CountablyParacompactSpace X]
     exact mem_closure_trace (ho _) (hs _ hxC) hxd
 
 /-- Initial segments of the stages are countable. -/
-private theorem countable_Iio (α : Stage) : (Iio α).Countable := by
+theorem countable_Iio (α : Stage) : (Iio α).Countable := by
   rw [← le_aleph0_iff_set_countable, ← lt_aleph_one_iff]
   exact CompactHausdorff.mk_Iio_ord_lt_wf α
 
-/-- Under CH and `♢_S` for stationary `S`, a discrete family of closed sets indexed by `ω₁`, in a
-countably paracompact space with a dense family indexed by `ω₁` and countable π-character, has a
-point-countable open expansion inside any given one. -/
-theorem exists_pointCountable_expansion_stage [CountablyParacompactSpace X]
-    [hpi : CountablePiCharacter X] (hch : (𝔠 : Cardinal.{0}) ≤ ℵ₁)
+/-- It suffices to test point-countability of open families on the chosen sequence. -/
+theorem expansion_of_test [CountablyParacompactSpace X]
+    (hch : (𝔠 : Cardinal.{0}) ≤ ℵ₁)
     (hdiam : ∀ S : Set Stage, IsStationary S → DiamondOn S)
-    {d : Stage → X} (hd : DenseRange d) {C G : Stage → Set X} (hc : ∀ i, IsClosed (C i))
+    {d : Stage → X} (test : ∀ W : Stage → Set X, (∀ i, IsOpen (W i)) →
+      (∀ β, {i | d β ∈ W i}.Countable) → ∀ x, {i | x ∈ W i}.Countable)
+    {C G : Stage → Set X} (hc : ∀ i, IsClosed (C i))
     (hC : IsDiscreteFamily C) (ho : ∀ i, IsOpen (G i)) (hG : ∀ i, C i ⊆ G i) :
     ∃ W : Stage → Set X, (∀ i, IsOpen (W i) ∧ C i ⊆ W i ∧ W i ⊆ G i) ∧
       ∀ x, {i | x ∈ W i}.Countable := by
@@ -220,27 +221,40 @@ theorem exists_pointCountable_expansion_stage [CountablyParacompactSpace X]
     refine (countable_Iio e).mono fun α hα ↦ ?_
     by_contra h
     exact hα.2 (subset_closure ⟨β, ⟨e, he, hb.trans_le hbe, not_lt.1 h⟩, rfl⟩)
-  intro x
+  exact test _ (fun α ↦ (ho α).sdiff isClosed_closure) hpt
+
+/-- Under CH and `♢_S` for stationary `S`, a discrete family of closed sets indexed by `ω₁`, in a
+countably paracompact space with a dense family indexed by `ω₁` and countable π-character, has a
+point-countable open expansion inside any given one. -/
+theorem exists_pointCountable_expansion_stage [CountablyParacompactSpace X]
+    [hpi : CountablePiCharacter X] (hch : (𝔠 : Cardinal.{0}) ≤ ℵ₁)
+    (hdiam : ∀ S : Set Stage, IsStationary S → DiamondOn S)
+    {d : Stage → X} (hd : DenseRange d) {C G : Stage → Set X} (hc : ∀ i, IsClosed (C i))
+    (hC : IsDiscreteFamily C) (ho : ∀ i, IsOpen (G i)) (hG : ∀ i, C i ⊆ G i) :
+    ∃ W : Stage → Set X, (∀ i, IsOpen (W i) ∧ C i ⊆ W i ∧ W i ⊆ G i) ∧
+      ∀ x, {i | x ∈ W i}.Countable := by
+  refine expansion_of_test hch hdiam (d := d) ?_ hc hC ho hG
+  intro W hW hpt x
   obtain ⟨B, hB, hBc⟩ := hpi.out x
-  have hcov : {α | x ∈ G α \ closure (d '' L α)} ⊆
-      ⋃ b ∈ B, {α | b ⊆ G α \ closure (d '' L α)} := fun α hα ↦ by
-    obtain ⟨b, hb, hsub⟩ := hB.2 _ ((ho α).sdiff isClosed_closure) hα
+  have hcov : {α | x ∈ W α} ⊆
+      ⋃ b ∈ B, {α | b ⊆ W α} := fun α hα ↦ by
+    obtain ⟨b, hb, hsub⟩ := hB.2 _ (hW α) hα
     exact mem_iUnion₂.2 ⟨b, hb, hsub⟩
   refine (hBc.biUnion fun b hb ↦ ?_).mono hcov
   obtain ⟨β, hβ⟩ := hd.exists_mem_open (hB.1 b hb).1 (hB.1 b hb).2
   exact (hpt β).mono fun α hα ↦ hα hβ
 
-/-- The expansion for discrete families with an arbitrary index type, using `2 ^ ℵ₁ = ℵ₂`. -/
-theorem exists_pointCountable_expansion [CountablyParacompactSpace X]
-    [CountablePiCharacter X] (hch : (𝔠 : Cardinal.{0}) ≤ ℵ₁)
-    (h2 : (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) ≤ succ ℵ₁)
-    (hdiam : ∀ S : Set Stage, IsStationary S → DiamondOn S)
-    {d : Stage → X} (hd : DenseRange d) {I : Type u} {C G : I → Set X} (hc : ∀ i, IsClosed (C i))
-    (hn : ∀ i, (C i).Nonempty) (hC : IsDiscreteFamily C) (ho : ∀ i, IsOpen (G i))
+/-- Transport an expansion along an injection of the index set. -/
+theorem expansion_of_embedding
+    (expand : ∀ {C G : Stage → Set X}, (∀ i, IsClosed (C i)) → IsDiscreteFamily C →
+      (∀ i, IsOpen (G i)) → (∀ i, C i ⊆ G i) →
+      ∃ W : Stage → Set X, (∀ i, IsOpen (W i) ∧ C i ⊆ W i ∧ W i ⊆ G i) ∧
+        ∀ x, {i | x ∈ W i}.Countable)
+    {I : Type u} (e : I ↪ Stage) {C G : I → Set X} (hc : ∀ i, IsClosed (C i))
+    (hC : IsDiscreteFamily C) (ho : ∀ i, IsOpen (G i))
     (hG : ∀ i, C i ⊆ G i) :
     ∃ W : I → Set X, (∀ i, IsOpen (W i) ∧ C i ⊆ W i ∧ W i ⊆ G i) ∧
       ∀ x, {i | x ∈ W i}.Countable := by
-  obtain ⟨e⟩ := nonempty_embedding_stage h2 hd hc hn hC
   let C' (α : Stage) : Set X := ⋃ i : {i // e i = α}, C i
   let G' (α : Stage) : Set X := ⋃ i : {i // e i = α}, G i
   have hsub : ∀ α, Subsingleton {i // e i = α} := fun α ↦
@@ -253,14 +267,29 @@ theorem exists_pointCountable_expansion [CountablyParacompactSpace X]
     obtain ⟨⟨i, rfl⟩, hi⟩ := mem_iUnion.1 hy
     obtain ⟨⟨j, rfl⟩, hj⟩ := mem_iUnion.1 hz
     exact congrArg e (hs ⟨y, hi, hyW⟩ ⟨z, hj, hzW⟩)
-  obtain ⟨W, hW, hWc⟩ := exists_pointCountable_expansion_stage hch hdiam hd
-    (C := C') (G := G') (fun α ↦ have := hfin α; isClosed_iUnion_of_finite fun i ↦ hc i) hC'
+  obtain ⟨W, hW, hWc⟩ := expand (C := C') (G := G')
+    (fun α ↦ have := hfin α; isClosed_iUnion_of_finite fun i ↦ hc i) hC'
     (fun α ↦ isOpen_iUnion fun i ↦ ho i) (fun α ↦ iUnion_mono fun i ↦ hG i)
   refine ⟨fun i ↦ W (e i), fun i ↦ ⟨(hW _).1, ?_, ?_⟩, fun x ↦ ?_⟩
   · exact (subset_iUnion (fun j : {j // e j = e i} ↦ C j) ⟨i, rfl⟩).trans (hW _).2.1
   · refine (hW _).2.2.trans (iUnion_subset fun j ↦ ?_)
     rw [e.injective j.property]
   · exact (hWc x).preimage e.injective
+
+/-- The expansion for discrete families with an arbitrary index type, using `2 ^ ℵ₁ = ℵ₂`. -/
+theorem exists_pointCountable_expansion [CountablyParacompactSpace X]
+    [CountablePiCharacter X] (hch : (𝔠 : Cardinal.{0}) ≤ ℵ₁)
+    (h2 : (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) ≤ succ ℵ₁)
+    (hdiam : ∀ S : Set Stage, IsStationary S → DiamondOn S)
+    {d : Stage → X} (hd : DenseRange d) {I : Type u} {C G : I → Set X} (hc : ∀ i, IsClosed (C i))
+    (hn : ∀ i, (C i).Nonempty) (hC : IsDiscreteFamily C) (ho : ∀ i, IsOpen (G i))
+    (hG : ∀ i, C i ⊆ G i) :
+    ∃ W : I → Set X, (∀ i, IsOpen (W i) ∧ C i ⊆ W i ∧ W i ⊆ G i) ∧
+      ∀ x, {i | x ∈ W i}.Countable := by
+  obtain ⟨e⟩ := nonempty_embedding_stage h2 hd hc hn hC
+  exact expansion_of_embedding
+    (fun hc hC ho hG ↦ exists_pointCountable_expansion_stage hch hdiam hd hc hC ho hG)
+    e hc hC ho hG
 
 /-- The members of a family containing a point. -/
 private def star (V : Set (Set X)) (x : X) : Set (Set X) := {v ∈ V | x ∈ v}
@@ -288,17 +317,18 @@ private theorem isClosed_order {V : Set (Set X)} (hV : ∀ v ∈ V, IsOpen v) (k
   omega
 
 /-- Induction on the order: the points in at most `k` members of an open refinement are covered by a
-point-countable family of open sets subordinate to the original cover. -/
+family of open sets subordinate to the original cover satisfying a union-stable bound. -/
 private theorem exists_family_of_order {A V : Set (Set X)} (hV : OpenRefinement A V)
+    {P : Set (Set X) → Prop} (h0 : P ∅)
+    (hU : ∀ {B D}, P B → P D → P (B ∪ D))
     (hexp : ∀ {I : Type u} {C G : I → Set X}, (∀ i, IsClosed (C i)) → (∀ i, (C i).Nonempty) →
       IsDiscreteFamily C → (∀ i, IsOpen (G i)) → (∀ i, C i ⊆ G i) →
-      ∃ W : I → Set X, (∀ i, IsOpen (W i) ∧ C i ⊆ W i ∧ W i ⊆ G i) ∧
-        ∀ x, {i | x ∈ W i}.Countable) (k : ℕ) :
+      ∃ W : I → Set X, (∀ i, IsOpen (W i) ∧ C i ⊆ W i ∧ W i ⊆ G i) ∧ P (range W)) (k : ℕ) :
     ∃ B : Set (Set X), (∀ b ∈ B, IsOpen b ∧ ∃ a ∈ A, b ⊆ a) ∧
-      (∀ x, {b ∈ B | x ∈ b}.Countable) ∧ {x | (star V x).encard ≤ k} ⊆ ⋃₀ B := by
+      P B ∧ {x | (star V x).encard ≤ k} ⊆ ⋃₀ B := by
   induction k with
   | zero =>
-    refine ⟨∅, by simp, by simp, fun x hx ↦ ?_⟩
+    refine ⟨∅, by simp, h0, fun x hx ↦ ?_⟩
     obtain ⟨v, hv, hxv⟩ := Refinements.member hV.cover x
     have h : star V x = ∅ := by simpa using hx
     exact (h ▸ (⟨hv, hxv⟩ : v ∈ star V x) : v ∈ (∅ : Set (Set X))).elim
@@ -343,7 +373,7 @@ private theorem exists_family_of_order {A V : Set (Set X)} (hV : OpenRefinement 
           exact (hy' hy.1).elim)
       (fun i ↦ isOpen_sInter_star hV.isOpen i.property.1 (finite_of_encard_eq_coe i.property.2.1))
       (fun i ↦ inter_subset_right)
-    refine ⟨B ∪ range W, ?_, fun x ↦ ?_, fun x hx ↦ ?_⟩
+    refine ⟨B ∪ range W, ?_, hU hBc hWc, fun x hx ↦ ?_⟩
     · rintro b (hb | ⟨i, rfl⟩)
       · exact hB b hb
       · obtain ⟨v, hv⟩ : i.val.Nonempty := by
@@ -351,10 +381,6 @@ private theorem exists_family_of_order {A V : Set (Set X)} (hV : OpenRefinement 
           exact_mod_cast k.succ_ne_zero
         obtain ⟨a, ha, hva⟩ := hV.refines v (i.property.1 hv)
         exact ⟨(hW i).1, a, ha, ((hW i).2.2.trans (sInter_subset_of_mem hv)).trans hva⟩
-    · refine ((hBc x).union ((hWc x).image W)).mono ?_
-      rintro b ⟨hb | ⟨i, rfl⟩, hxb⟩
-      · exact Or.inl ⟨hb, hxb⟩
-      · exact Or.inr ⟨i, hxb, rfl⟩
     · by_cases hxB : x ∈ ⋃₀ B
       · exact sUnion_subset_sUnion subset_union_left hxB
       · have hxZ : x ∈ Z := ⟨hx, hxB⟩
@@ -362,31 +388,20 @@ private theorem exists_family_of_order {A V : Set (Set X)} (hV : OpenRefinement 
         let i : I := ⟨star V x, fun v hv ↦ hv.1, hZcard x hxZ, x, hxs⟩
         exact ⟨W i, Or.inr ⟨i, rfl⟩, (hW i).2.1 hxs⟩
 
-/-- Assume CH, `2 ^ ℵ₁ = ℵ₂` and `♢_S` for every stationary `S ⊆ ω₁`. A countably paracompact,
-submetacompact space of density at most the continuum and countable π-character is
-meta-Lindelöf. -/
-theorem metaLindelofSpace_of_diamondOn [CountablyParacompactSpace X] [h : SubmetacompactSpace X]
-    [CountablePiCharacter X] (hch : (𝔠 : Cardinal.{0}) ≤ ℵ₁)
-    (h2 : (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) ≤ succ ℵ₁)
-    (hdiam : ∀ S : Set Stage, IsStationary S → DiamondOn S)
-    (hs : Cardinals.density X ≤ 𝔠) : MetaLindelofSpace X := by
-  constructor
-  intro A hA hcov
+/-- Pass a bound on expansions of discrete closed families to open refinements
+in a submetacompact space. The bound must be stable under countable unions. -/
+theorem refinement_of_expansions [h : SubmetacompactSpace X]
+    {P : Set (Set X) → Prop} (h0 : P ∅)
+    (hU : ∀ {B D}, P B → P D → P (B ∪ D))
+    (hω : ∀ B : ℕ → Set (Set X), (∀ n, P (B n)) → P (⋃ n, B n))
+    (hexp : ∀ {I : Type u} {C G : I → Set X}, (∀ i, IsClosed (C i)) → (∀ i, (C i).Nonempty) →
+      IsDiscreteFamily C → (∀ i, IsOpen (G i)) → (∀ i, C i ⊆ G i) →
+      ∃ W : I → Set X, (∀ i, IsOpen (W i) ∧ C i ⊆ W i ∧ W i ⊆ G i) ∧ P (range W))
+    {A : Set (Set X)} (hA : ∀ a ∈ A, IsOpen a) (hcov : ⋃₀ A = Set.univ) :
+    ∃ B, OpenRefinement A B ∧ P B := by
   obtain ⟨V, hV, hfin⟩ := h.refineCover A hA hcov
-  rcases isEmpty_or_nonempty X with hX | hX
-  · exact ⟨V, hV, fun x ↦ hX.elim x⟩
-  obtain ⟨d, hd⟩ : ∃ d : Stage → X, DenseRange d := by
-    obtain ⟨D, hD, hDs⟩ := Cardinals.exists_dense_mk_le_density X
-    have hch' : (𝔠 : Cardinal.{u}) ≤ ℵ₁ := by simpa using lift_le_aleph_one.{0, u}.mpr hch
-    have : Nonempty D := hD.nonempty.to_subtype
-    obtain ⟨e⟩ : Nonempty (D ↪ Stage) := by
-      rw [← lift_mk_le', stages]
-      simpa using hDs.trans (hs.trans hch')
-    refine ⟨fun α ↦ (Function.invFun e α : D), hD.mono fun x hx ↦ ⟨e ⟨x, hx⟩, ?_⟩⟩
-    simp only [Function.leftInverse_invFun e.injective _]
-  choose B hB hBc hBcov using fun n ↦ exists_family_of_order (hV n)
-    fun hc hn hC ho hG ↦ exists_pointCountable_expansion hch h2 hdiam hd hc hn hC ho hG
-  refine ⟨fun _ ↦ ⋃ n, ⋃ k, B n k, fun _ ↦ ⟨?_, ?_, ?_⟩, fun x ↦ ?_⟩
+  choose B hB hBc hBcov using fun n ↦ exists_family_of_order (hV n) h0 hU @hexp
+  refine ⟨⋃ n, ⋃ k, B n k, ⟨?_, ?_, ?_⟩, hω _ fun n ↦ hω _ (hBc n)⟩
   · intro b hb
     obtain ⟨n, k, hb⟩ := mem_iUnion₂.1 hb
     exact (hB n k b hb).1
@@ -398,10 +413,60 @@ theorem metaLindelofSpace_of_diamondOn [CountablyParacompactSpace X] [h : Submet
   · intro b hb
     obtain ⟨n, k, hb⟩ := mem_iUnion₂.1 hb
     exact (hB n k b hb).2
-  · refine (countable_iUnion fun n ↦ countable_iUnion fun k ↦ hBc n k x).mono ?_
-    rintro b ⟨hb, hxb⟩
-    obtain ⟨n, k, hb⟩ := mem_iUnion₂.1 hb
-    exact mem_iUnion₂.2 ⟨n, k, hb, hxb⟩
+
+/-- Point-countable expansions of discrete families give point-countable refinements
+in a submetacompact space. The expansion hypothesis uses a dense sequence indexed by ω₁. -/
+theorem metaLindelof_of_expansions [h : SubmetacompactSpace X]
+    (hch : (𝔠 : Cardinal.{0}) ≤ ℵ₁)
+    (expand : ∀ {d : Stage → X}, DenseRange d →
+      ∀ {I : Type u} {C G : I → Set X}, (∀ i, IsClosed (C i)) → (∀ i, (C i).Nonempty) →
+      IsDiscreteFamily C → (∀ i, IsOpen (G i)) → (∀ i, C i ⊆ G i) →
+      ∃ W : I → Set X, (∀ i, IsOpen (W i) ∧ C i ⊆ W i ∧ W i ⊆ G i) ∧
+        ∀ x, {i | x ∈ W i}.Countable)
+    (hs : Cardinals.density X ≤ 𝔠) : MetaLindelofSpace X := by
+  constructor
+  intro A hA hcov
+  rcases isEmpty_or_nonempty X with hX | hX
+  · exact ⟨fun _ ↦ A, fun _ ↦ ⟨hA, hcov, fun b hb ↦ ⟨b, hb, Subset.rfl⟩⟩, fun x ↦ hX.elim x⟩
+  obtain ⟨d, hd⟩ : ∃ d : Stage → X, DenseRange d := by
+    obtain ⟨D, hD, hDs⟩ := Cardinals.exists_dense_mk_le_density X
+    have hch' : (𝔠 : Cardinal.{u}) ≤ ℵ₁ := by simpa using lift_le_aleph_one.{0, u}.mpr hch
+    have : Nonempty D := hD.nonempty.to_subtype
+    obtain ⟨e⟩ : Nonempty (D ↪ Stage) := by
+      rw [← lift_mk_le', stages]
+      simpa using hDs.trans (hs.trans hch')
+    refine ⟨fun α ↦ (Function.invFun e α : D), hD.mono fun x hx ↦ ⟨e ⟨x, hx⟩, ?_⟩⟩
+    simp only [Function.leftInverse_invFun e.injective _]
+  let P (B : Set (Set X)) := ∀ x, {b ∈ B | x ∈ b}.Countable
+  suffices ∃ B, OpenRefinement A B ∧ P B by
+    obtain ⟨B, hb, hp⟩ := this
+    exact ⟨fun _ ↦ B, fun _ ↦ hb, hp⟩
+  refine refinement_of_expansions (P := P) (by simp [P]) ?_ ?_ ?_ hA hcov
+  · intro B D hB hD x
+    exact ((hB x).union (hD x)).mono fun b hb ↦
+      hb.1.imp (fun h ↦ ⟨h, hb.2⟩) (fun h ↦ ⟨h, hb.2⟩)
+  · intro B hB x
+    refine (countable_iUnion fun n ↦ hB n x).mono ?_
+    rintro b ⟨hb, hx⟩
+    obtain ⟨n, hn⟩ := mem_iUnion.mp hb
+    exact mem_iUnion.mpr ⟨n, hn, hx⟩
+  · intro I C G hc hn hC ho hG
+    obtain ⟨W, hW, hWc⟩ := expand hd hc hn hC ho hG
+    refine ⟨W, hW, fun x ↦ ((hWc x).image W).mono ?_⟩
+    rintro b ⟨⟨i, rfl⟩, hx⟩
+    exact ⟨i, hx, rfl⟩
+
+/-- Assume CH, `2 ^ ℵ₁ = ℵ₂` and `♢_S` for every stationary `S ⊆ ω₁`. A countably paracompact,
+submetacompact space of density at most the continuum and countable π-character is
+meta-Lindelöf. -/
+theorem metaLindelofSpace_of_diamondOn [CountablyParacompactSpace X] [h : SubmetacompactSpace X]
+    [CountablePiCharacter X] (hch : (𝔠 : Cardinal.{0}) ≤ ℵ₁)
+    (h2 : (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) ≤ succ ℵ₁)
+    (hdiam : ∀ S : Set Stage, IsStationary S → DiamondOn S)
+    (hs : Cardinals.density X ≤ 𝔠) : MetaLindelofSpace X :=
+  metaLindelof_of_expansions hch
+    (fun hd ↦ fun hc hn hC ho hG ↦
+      exists_pointCountable_expansion hch h2 hdiam hd hc hn hC ho hG) hs
 
 /-- Assume the generalized continuum hypothesis and `♢` for stationary systems. A countably
 paracompact, submetacompact space of density at most the continuum and countable π-character is

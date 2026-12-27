@@ -55,7 +55,7 @@ $W=Z\setminus\{p\}$, still a candidate by
 [finite removal](../../../lean/TopologyByExample/Theorems/CompactBiconnectedObstructions.lean#L508).
 For any nondegenerate connected $D\subseteq W$, the union $C\cup D$
 cannot have a dispersion point since the only possible one is $p$
-by [uniqueness](../../../lean/TopologyByExample/Wip/Conj5CounterexampleObstruction.lean#L61)
+by [uniqueness](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5CounterexampleObstruction.lean#L61)
 and $D$ misses it. Its trace must therefore meet that of every
 subcandidate inside $W$. Only $D$ can supply that meeting.
 
