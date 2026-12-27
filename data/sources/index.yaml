@@ -3696,6 +3696,15 @@
     spaces are collectionwise Hausdorff, and locally compact normal
     metacompact spaces are paracompact.
 
+- id: kladz-duda-szewczak-zdomskyy-2026-scheepers
+  kind: reference
+  authors: [Marta Kładź–Duda, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: Productively Scheepers spaces and their relatives
+  edition: arXiv preprint 2602.16046v2
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2602.16046v2
+
 - id: szewczak-tsaban-2017-general-menger
   kind: reference
   authors: [Piotr Szewczak, Boaz Tsaban]
