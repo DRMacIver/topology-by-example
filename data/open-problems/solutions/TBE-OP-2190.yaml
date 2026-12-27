@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2190
+resolution: consistent
+side: consistent_not
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VerticalSections.op2190
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a connected countable dense homogeneous metrizable Bernstein
+  subset of complex three-space has a connected homogeneous open subspace
+  that fails countable dense homogeneity. Match countable dense sets by
+  automorphisms preserving entire curves, permitting any scaled match of
+  two points off a distinguished hyperplane. Deleting that hyperplane
+  forces every self-homeomorphism of the open subspace to scale the first
+  coordinate. A dense set with distinct first coordinates cannot be matched
+  to a dense set with a repeated coordinate. This gives the negative
+  consistency direction of Fitzpatrick and Zhou, Problem 2′ (second
+  question), p. 256. The ZFC question remains open here.
