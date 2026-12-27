@@ -10,12 +10,13 @@ public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Closure
 import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
-# Four sentences about closed subsets of Cantor space
+# Sentences for Q-sets and for partitions into closed sets
 
-Use the closed codes in `Universe.Properties` and the nowhere dense
-trees in `CantorSpace.Basic`. The two category sentences work
-in every universe level. The Q-set and partition sentences use the
-same body test without imposing nowhere density on the codes.
+The existence of an uncountable Q-set, and the existence of a partition of Cantor space into `ℵ₁`
+closed sets, are given by closed sentences in every transitive model. Closed sets are the bodies of
+trees of finite binary sequences.
+
+* `existsQSet_sentence`, `closedPartition_sentence`: the two sentences.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

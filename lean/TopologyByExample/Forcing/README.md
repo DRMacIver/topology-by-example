@@ -9,7 +9,7 @@ inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
 ### `Iteration/`
 
 - `FiniteSupport/`: iterations with finite support, of any length `L`, whose iterands are preorders on a fixed set `W`.
-  A frame (`FSFrame`, in `Frame`) consists of `L`, `W`, the set of names and the class of the names which are used.
+  A frame (`FSFrame`, in `Frame`) consists of `L`, `W` and the class of the names which are used.
   `ChainCondition` has the countable chain condition, also for the product with a ccc poset of the ground model, `Bookkeeping`
   and `Recursion` have sequences of names, and `ForcingAxiom` has the forcing axiom for a class of names in the last model.
   `SigmaCentred` and `SouslinTree` treat $\sigma$-centred iterands. The module `FiniteSupport` is the case
@@ -102,8 +102,8 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
 | the section of a relation at a point | `Model/Sections` |
 | definability of values, unions, products and one-term extensions; choosing witnesses | `Definability/Operations`, `Definability/Choice` |
 | injections from definable relations; countable sets and countable unions | `Cardinals/Injection`, `Cardinals/Countable`, `Cardinals/CountableCovers` |
-| bounds of countably many countable ordinals; sets of size at most $\aleph_1$; unions of small sets | `Cardinals/AlephOneBounds`, `Cardinals/SmallSets`, `Cardinals/Unions` |
-| the set of finite, of countable, or of functional subsets of a set | `Cardinals/FiniteSubsets`, `Cardinals/CountableSubsets`, `Cardinals/PartialFunctions` |
+| bounds of finitely many, or of countably many, countable ordinals; sets of size at most $\aleph_1$; unions of small sets | `Cardinals/AlephOneBounds`, `Combinatorics/Club`, `Cardinals/SmallSets`, `Cardinals/Unions` |
+| the set of finite or countable subsets of a set, and of finite or countable partial functions between two sets | `Cardinals/FiniteSubsets`, `Cardinals/CountableSubsets`, `Cardinals/PartialFunctions` |
 | pairs, sets and finite sequences of natural numbers; nodes and subtrees | `Sequence/NaturalNumbers`, `Sequence/Nodes`, `Sequence/Subtrees` |
 | infinite subsets of $\omega$ and almost inclusion; arbitrarily large numbers with a property | `Combinatorics/InfiniteSets`, `Combinatorics/Often` |
 | thinning an uncountable family; the $\Delta$-system lemma | `Combinatorics/UncountableFamilies`, `Combinatorics/DeltaSystem` |
@@ -132,12 +132,13 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
   coideal of all infinite sets.
 - `CantorSpace/`: nowhere dense trees and codes of null sets inside a model, Luzin and Sierpiński sets, and the
   inequalities between the characteristics of category and measure.
-- `MartinAxiom/`: Martin's axiom inside a model, for all ccc posets and for $\sigma$-centred ones. `Statement` has the
-  axioms, by way of filters which meet given dense sets (`HasFiltersFor`), and `SmallSubposets` the reduction to posets of
-  size at most $\aleph_1$. `Centred` has criteria for $\sigma$-centred posets, and `Approximation` the poset of finite
-  approximations with finitely many promises, of which the posets in `MathiasPrikry` and `Hechler` are cases. `SouslinTrees`
-  and `ClubGuessing` have further consequences, `AlephOneModel`, `CentredModel` and `Models` the models, and `Sentences`
-  the independence of the axioms.
+- `MartinAxiom/`: Martin's axiom inside a model. `Statement` has the axioms at $\aleph_1$ for ccc and for $\sigma$-centred
+  posets of size at most $\aleph_1$, and the axiom for $\sigma$-centred posets and fewer than $\mathfrak c$ dense sets, with
+  the notion of filters which meet given dense sets (`HasFiltersFor`). `SmallSubposets` extends the axiom for
+  $\sigma$-centred posets to such posets of any size. `Centred` has criteria for $\sigma$-centred posets, and
+  `Approximation` the poset of finite approximations with finitely many promises, of which the posets in `MathiasPrikry`
+  and `Hechler` are cases. `SouslinTrees` and `ClubGuessing` have further consequences, `AlephOneModel`, `CentredModel`
+  and `Models` the models, and `Sentences` the independence of the axioms.
 - `HigherSouslin/`, `LeftSeparated/`: models of GCH with Souslin trees of larger heights, and with small neighbourhood
   bases on $\omega_2$.
 - `BorelConjecture/`, `PsiCohen/`, `NSVTower/`, `OpenColouring/`, `ProperForcingAxiom/`: the principles in their names, with
@@ -156,8 +157,8 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
   `UniverseProfile.realised_iff`, that a profile is realised if and only if it is in the list. `Spectrum/` states a
   profile as one closed sentence and combines the recipes into one Boolean forcing whose possible outcomes are exactly
   these profiles (`exists_spectrum_profiles`). `Joint/` does the same with joint requirements on further properties
-  (`packed_spectrum`). `TreeSentences/` has the sentences for Souslin trees; the one for Borel's conjecture is in
-  `Principles/BorelConjecture`.
+  (`packed_spectrum`). `TreeSentences/` has the sentences for uncountable Q-sets and for partitions of Cantor space
+  into $\aleph_1$ closed sets; the one for Borel's conjecture is in `Principles/BorelConjecture`.
 
 ## Cichoń's maximum
 

@@ -27,7 +27,9 @@ place. Search for a name before you use this list, since other work may have cha
   `PureFormula.hasInjectionIn`.
 - Some basic modules import modules about one construction. `Sequence/Append` and `Sequence/Finite` import `Proper` and
   `Laver`, and `Sequence/Binary` imports `Random`. Move the lemmas down.
-- `zfdef` and `uform_auto` are used in about 1,700 files, and a change to them rebuilds most of the library. Collect the low
+- `tvdef` (`Precaliber/Toolkit`, used in about 70 files) does the work of `zfdef` and also allows variables for natural
+  numbers. One tactic should do both.
+- `zfdef` and `uform_auto` are used in about 1,900 files, and a change to them rebuilds most of the library. Collect the low
   edits and build once.
 
 ## Copies of one notion or lemma

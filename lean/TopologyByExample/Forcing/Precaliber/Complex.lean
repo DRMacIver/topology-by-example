@@ -32,7 +32,7 @@ import TopologyByExample.Forcing.LeftSeparated.Sentences
 Let `M` be a transitive model satisfying the small precaliber principle, and let `E ∈ M` be
 uncountable and of size at most `ℵ₁` in `M`. Consider a definable property of the finite subsets
 of `E` which passes to subsets, holds for singletons, and is such that every uncountable family
-of good sets contains two different sets whose union is XX
+of good sets contains two different sets whose union is good.
 
 The good sets containing a suitable good set `F₀` form a ccc poset. The set `F₀` is chosen
 such that every good set above it can be extended by uncountably many single points.
