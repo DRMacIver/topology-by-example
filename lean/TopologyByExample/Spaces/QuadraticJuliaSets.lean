@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticShape
+public import TopologyByExample.Theorems.ComplexDynamics.QuadraticHomology
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticGroups
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticIntervals
 public import TopologyByExample.Theorems.PlaneTopology.ComplexSubspaces

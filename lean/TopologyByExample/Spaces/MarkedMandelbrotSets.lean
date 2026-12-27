@@ -7,9 +7,11 @@ module
 
 public import TopologyByExample.Spaces.Mandelbrot.MarkedActions
 public import TopologyByExample.Spaces.Mandelbrot.MarkedContinuity
+public import TopologyByExample.Spaces.Mandelbrot.MarkedHomology
 public import TopologyByExample.Theorems.ComplexDynamics.MarkedLevels
 public import TopologyByExample.Theorems.ComplexDynamics.MarkedRecurrence
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticRecovery
+public import TopologyByExample.Theorems.ComplexDynamics.QuadraticHomology
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticSeparation
 public import TopologyByExample.Theorems.CompactPlaneDimension
 public import TopologyByExample.Theorems.PlaneTopology.ComplexSubspaces
