@@ -38,13 +38,14 @@ theorem Earlier.reads (h : Earlier R M) (hb : Iic b ⊆ M.carrier)
   obtain ⟨q, hq⟩ := hr
   exact (h _ hb q v _ p hv hp (List.Subset.refl _)).congr hq
 
-theorem Earlier.relative (h : Earlier R M) (hs : Relative N M p)
+theorem Earlier.relative {s} (h : Earlier R M) (hs : Relative N M p s)
     (hp : Inside M.carrier p) : Earlier R N := by
   intro b hb q A v w r hv hr hw
   apply h.reads (hb.trans hs.sub) hv (inside_append.mpr ⟨hr.mono hs.sub, hp⟩)
   rw [constants, List.map_append]
   exact hs.eval q (fun _ hx ↦ List.mem_append_right _ (List.mem_append_right _ hx))
     (fun _ hx ↦ append_both (List.Subset.refl _) (List.subset_append_left _ _) (hw hx))
+    (((hv.mono hb).append (ranges_constants A hr)).sub hw |>.mono (hs.sub.trans hs.scope))
 
 theorem cut_earlier (h : b ∈ R.carrier) : Earlier R (R.cut b) := by
   intro _ _ q A v w p _ hp hw

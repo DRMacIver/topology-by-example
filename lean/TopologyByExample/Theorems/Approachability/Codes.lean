@@ -50,7 +50,7 @@ theorem AtCut.raise (h : AtCut R b v P) (hl : b ≤ d) : AtCut R d v P := by
   let w := v ++ constants A (b :: p)
   have hb : constants A [b] ⊆ w := by simp [w, constants]
   have hv : v ++ constants A p ⊆ w := by simp [w, constants]
-  exact (hr.eval q hb hv).congr hq
+  exact (hr.eval q hb hv (fun _ _ _ ↦ trivial)).congr hq
 
 theorem Coded.above (h : Coded R v P) (hb : b ∈ R.carrier) :
     ∃ d ∈ R.carrier, b ≤ d ∧ AtCut R d v P := by
