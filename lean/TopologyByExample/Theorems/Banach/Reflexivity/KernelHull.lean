@@ -73,7 +73,7 @@ theorem isEmbedding_kernel : IsEmbedding (kernel : E → E → ℝ) := by
     le_antisymm (tendsto_iff_comap.mp (hc.tendsto x)) ?_)
   refine Metric.nhds_basis_ball.ge_iff.mpr fun ε hε ↦ ?_
   have ht : Tendsto (fun y ↦ kernel y (-x)) (comap kernel (𝓝 (kernel x)))
-      (𝓝 (kernel x (-x))) := 
+      (𝓝 (kernel x (-x))) :=
     ((continuous_apply (-x)).tendsto (kernel x)).comp (tendsto_comap (f := kernel))
   have h : kernel x (-x) < min ε 1 := by simp [kernel, hε]
   filter_upwards [ht.eventually (gt_mem_nhds h)] with y hy

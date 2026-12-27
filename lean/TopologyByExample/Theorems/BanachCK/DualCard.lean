@@ -32,7 +32,7 @@ open Cardinal hiding univ
 open scoped ZeroAtInfty ENNReal
 
 namespace TopologyByExample.BanachCK
- 
+
 universe u v
 
 /-- Encode the support and its values by sequences. -/
