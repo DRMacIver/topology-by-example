@@ -25,14 +25,14 @@ universe u
 
 namespace TopologyByExample.Forcing.Tall
 
-open TransitiveModel CoherentTree _root_.TopologyByExample.Forcing.Frame HechlerSouslin
+open TransitiveModel CoherentTree _root_.TopologyByExample.Forcing.FSFrame HechlerSouslin
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {S W : ZFSet.{u}}
 
 /-- Pullbacks of posets with ccc product pass both tests. -/
 theorem pulls_tree (hW : W = aleph1In N) (hS : S ∈ N) (hT : IsBinarySouslinTreeIn N S) :
     Pulls N W (TreeAccept S W N)
-      (fun Q ↦ HasCCC N (b3ProdPoset Q (b3SouslinTreePoset S hS hT))) := by
+      (fun Q ↦ HasCCC N (prodPoset Q (souslinTreePoset S hS hT))) := by
   subst W
   intro Q hc R π hπ hπf hπ0 hπs hr
   exact ⟨pulls_accept Q (hasCCC_of_prod hc) R π hπ hπf hπ0 hπs hr,
@@ -43,11 +43,11 @@ theorem pulls_tree_sigma (hW : W = aleph1In N) (hS : S ∈ N)
     (hT : IsBinarySouslinTreeIn N S) :
     Pulls N W (TreeAccept S W N) (IsSigmaCentredIn N) :=
   fun Q hc ↦ pulls_tree hW hS hT Q
-    (b3_prod_hasCCC_of_sigmaCentred _ _ hc (b3SouslinTreePoset_hasCCC _ _ _))
+    (prod_hasCCC_of_sigmaCentred _ _ hc (souslinTreePoset_hasCCC _ _ _))
 
 theorem RowsFor.martin_tree (hW : W = aleph1In N) (hS : S ∈ N)
     (hT : IsBinarySouslinTreeIn N S) (h : RowsFor N W (TreeAccept S W N)) :
-    MartinAxiomFor N (b3SouslinTreePoset S hS hT) := by
+    MartinAxiomFor N (souslinTreePoset S hS hT) := by
   subst W
   intro Q hc hQ A hA hi hd
   have hm := h.meetAt aleph1In_mem (omega_subset_aleph1In ZFSet.omega_zero) (pulls_tree rfl hS hT)
@@ -79,10 +79,11 @@ theorem RowsFor.martin_tree (hW : W = aleph1In N) (hS : S ∈ N)
   · obtain ⟨x, hx, he⟩ := hit a ha
     exact ⟨x, sub hx, he⟩
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
-theorem TreeBook.policy (h : TreeBook I S hb hbf raw) (hW : I.W = aleph1In M.carrier) :
+theorem TreeBook.policy [I.AllPreorders] (h : TreeBook I S hb hbf raw)
+    (hW : I.W = aleph1In M.carrier) :
     Policy I hb hbf raw (TreeAccept S I.W) :=
   ⟨(h.toBook hW).ccc, fun α hα ↦ (h α hα).1, fun _ ↦ (h.toBook hW).good,
     fun α hα K hK ha ↦ (((h α hα).2 K hK).resolve_right fun hn ↦ hn.1 ha).2⟩

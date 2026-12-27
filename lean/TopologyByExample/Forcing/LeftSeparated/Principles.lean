@@ -72,25 +72,25 @@ def HasClosedDiscreteAleph2In (M : Set ZFSet.{u}) [TransitiveModel M]
 
 /-- `B` is a first-countable clopen base on `ω₂^M` whose disjoint families of basic sets have size
 at most `ℵ₁^M` and whose basic covers have subcovers of size at most `ℵ₁^M`. -/
-def IsBucketD1WitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] (B : ZFSet.{u}) : Prop :=
+def IsSmallLindelofBaseIn (M : Set ZFSet.{u}) [TransitiveModel M] (B : ZFSet.{u}) : Prop :=
   IsFirstCountableOmegaTwoBaseIn M B ∧
   HasBasicCellularityAleph1In M B ∧
   HasBasicLindelofAleph1In M B
 
-/-- The first principle: some `B ∈ M` satisfies `IsBucketD1WitnessIn M B`. -/
-def ExistsBucketD1WitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
-  ∃ B ∈ M, IsBucketD1WitnessIn M B
+/-- The first principle: some `B ∈ M` satisfies `IsSmallLindelofBaseIn M B`. -/
+def ExistsSmallLindelofBaseIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+  ∃ B ∈ M, IsSmallLindelofBaseIn M B
 
 /-- `B` is a first-countable clopen base on `ω₂^M` whose disjoint families of basic sets have size
 at most `ℵ₁^M` and which has a closed discrete set of size `ℵ₂^M`. -/
-def IsBucketD2WitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] (B : ZFSet.{u}) : Prop :=
+def IsClosedDiscreteBaseIn (M : Set ZFSet.{u}) [TransitiveModel M] (B : ZFSet.{u}) : Prop :=
   IsFirstCountableOmegaTwoBaseIn M B ∧
   HasBasicCellularityAleph1In M B ∧
   HasClosedDiscreteAleph2In M B
 
-/-- The second principle: some `B ∈ M` satisfies `IsBucketD2WitnessIn M B`. -/
-def ExistsBucketD2WitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
-  ∃ B ∈ M, IsBucketD2WitnessIn M B
+/-- The second principle: some `B ∈ M` satisfies `IsClosedDiscreteBaseIn M B`. -/
+def ExistsClosedDiscreteBaseIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+  ∃ B ∈ M, IsClosedDiscreteBaseIn M B
 
 end InternalPredicates
 

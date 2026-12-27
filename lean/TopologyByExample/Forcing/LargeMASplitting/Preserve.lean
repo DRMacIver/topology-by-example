@@ -167,17 +167,17 @@ abbrev Le (V : Set ZFSet.{u}) [TransitiveModel V] (book α p q : ZFSet.{u}) : Pr
   ZFSet.pair p q ∈ lmaIterLe V book α
 
 theorem Le.left (hα : IsStage V α) (h : Le V book α p q) : p ∈ fsDomain V α :=
-  ((mem_lmaIterLe_iff hα.sub hα.mem).mp h).1
+  (((lmaFrame V).mem_le_iff hα.sub hα.mem).mp h).1
 
 theorem Le.right (hα : IsStage V α) (h : Le V book α p q) : q ∈ fsDomain V α :=
-  ((mem_lmaIterLe_iff hα.sub hα.mem).mp h).2.1
+  (((lmaFrame V).mem_le_iff hα.sub hα.mem).mp h).2.1
 
 theorem le_refl (hα : IsStage V α) (h : p ∈ fsDomain V α) : Le V book α p p :=
-  (lmaIterLe_preorder_and_restrict α hα).1 p h
+  ((lmaFrame V).le_preorder_and_restrict α hα).1 p h
 
 theorem Le.trans (hα : IsStage V α) (h : Le V book α p q) (h' : Le V book α q r) :
     Le V book α p r :=
-  (lmaIterLe_preorder_and_restrict α hα).2.1 p q r h h'
+  ((lmaFrame V).le_preorder_and_restrict α hα).2.1 p q r h h'
 
 theorem restrict_dom (hα : IsStage V α) (hβ : IsStage V β) (hs : β ⊆ α) (h : p ∈ fsDomain V α) :
     restrict p β ∈ fsDomain V β :=
@@ -188,14 +188,14 @@ theorem restrict_self (hβ : IsStage V β) (h : p ∈ fsDomain V β) : restrict 
 
 theorem Le.lift (hα : IsStage V α) (hβ : IsStage V β) (hs : β ⊆ α) (h : Le V book β p q) :
     Le V book α p q :=
-  (lmaIter_le_iff_of_mem hα hβ hs (h.left hβ) (h.right hβ)).mpr h
+  ((lmaFrame V).iter_le_iff_of_mem hα hβ hs (h.left hβ) (h.right hβ)).mpr h
 
 /-- Amalgamation of a condition with a stronger condition at an earlier stage. -/
 theorem amalgamate (hα : IsStage V α) (hβ : IsStage V β) (hs : β ⊆ α) (hp : p ∈ fsDomain V α)
     (h : Le V book β q (restrict p β)) :
     q ∪ tail p β ∈ fsDomain V α ∧ restrict (q ∪ tail p β) β = q ∧
       Le V book α (q ∪ tail p β) q ∧ Le V book α (q ∪ tail p β) p :=
-  lmaIter_compat_of_le_restrict hα hβ hs hp (h.left hβ) h
+  (lmaFrame V).iter_compat_of_le_restrict hα hβ hs hp (h.left hβ) h
 
 theorem le_restrict (hα : IsStage V α) (hβ : IsStage V β) (hs : β ⊆ α) (hp : p ∈ fsDomain V α) :
     Le V book α p (restrict p β) := by
@@ -210,7 +210,7 @@ theorem le_restrict (hα : IsStage V α) (hβ : IsStage V β) (hs : β ⊆ α) (
 
 theorem Le.restrict (hα : IsStage V α) (hβ : IsStage V β) (hs : β ⊆ α) (h : Le V book α p q) :
     Le V book β (restrict p β) (restrict q β) :=
-  lmaIter_le_restrict hα hβ hs h
+  (lmaFrame V).iter_le_restrict hα hβ hs h
 
 theorem apply_eq_of_tail_eq {γ : ZFSet.{u}} (hp : IsFunction p) (hs : IsFunction s)
     (h : tail p β = tail s β) (hγ : γ ∈ dom p) (hβ : γ ∉ β) :
@@ -225,12 +225,12 @@ condition with the same tail as `p`. -/
 theorem le_of_tail_eq (hα : IsStage V α) (hβ : IsStage V β)
     (hp : p ∈ fsDomain V α) (h : Le V book α r s) (ht : tail p β = tail s β)
     (hr : Le V book β (restrict r β) (Forcing.restrict p β)) : Le V book α r p := by
-  obtain ⟨hrα, hsα, hd, hc⟩ := (mem_lmaIterLe_iff hα.sub hα.mem).mp h
-  obtain ⟨-, -, hd', hc'⟩ := (mem_lmaIterLe_iff hβ.sub hβ.mem).mp hr
+  obtain ⟨hrα, hsα, hd, hc⟩ := ((lmaFrame V).mem_le_iff hα.sub hα.mem).mp h
+  obtain ⟨-, -, hd', hc'⟩ := ((lmaFrame V).mem_le_iff hβ.sub hβ.mem).mp hr
   have hpf := ((mem_fsDomain hα.mem).mp hp).2.2.1
   have hsf := ((mem_fsDomain hα.mem).mp hsα).2.2.1
   have hrf := ((mem_fsDomain hα.mem).mp hrα).2.2.1
-  refine (mem_lmaIterLe_iff hα.sub hα.mem).mpr ⟨hrα, hp, fun γ hγ ↦ ?_, fun γ hγ hG ↦ ?_⟩
+  refine ((lmaFrame V).mem_le_iff hα.sub hα.mem).mpr ⟨hrα, hp, fun γ hγ ↦ ?_, fun γ hγ hG ↦ ?_⟩
   · by_cases hγβ : γ ∈ β
     · have := hd' (dom_restrict ▸ ZFSet.mem_inter.mpr ⟨hγ, hγβ⟩)
       rw [dom_restrict] at this
@@ -281,15 +281,14 @@ def Narrow (V : Set ZFSet.{u}) [TransitiveModel V] (book S W α : ZFSet.{u}) : P
 variable {α β X T u p : ZFSet.{u}}
 
 /-- Good conditions with a fixed tail outside `β` give good conditions at stage `β`. -/
-theorem Narrow.of_tail (hB : book ∈ V)
-    (hF : ZFSet.IsFunc (lmaLambda V) (lmaNicePreorders V) book) (hα : IsStage V α)
+theorem Narrow.of_tail (hB : book ∈ V) (hα : IsStage V α)
     (hβ : IsStage V β) (hs : β ⊆ α) (h : Narrow V book S W β) (hX : X ∈ V) (hu : u ∈ V)
     (hT : T ∈ V) (hc : ∀ ξ ∈ T, ξ ∈ S ∧ ξ ∈ β ∧ ∃ p ∈ fsDomain V α, tail p β = u ∧
       Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ) : IsSmall V T := by
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have hP := fsDomain_mem (M := V) hα.mem
   have hQ := fsDomain_mem (M := V) hβ.mem
-  have hle := lmaIterLe_mem hB hF hα
+  have hle : lmaIterLe V book α ∈ V := (lmaFrame V).le_mem hB hα
   have hβV := hβ.mem
   let Y := ZFSet.pairSep (fun m q ↦ ∃ r ∈ fsDomain V α, restrict r β = q ∧
     ∃ t ∈ fsDomain V α, ZFSet.pair m t ∈ X ∧ ZFSet.pair r t ∈ lmaIterLe V book α ∧
@@ -322,8 +321,7 @@ theorem eq_restrict_of_tail_eq_empty (h : tail p β = ∅) : ∀ z ∈ p, z ∈ 
   fun z hz ↦ ((tail_eq_iff.mp h).1 z hz).resolve_right (ZFSet.notMem_empty z)
 
 /-- The successor step of the induction. -/
-theorem narrow_succ (hB : book ∈ V)
-    (hF : ZFSet.IsFunc (lmaLambda V) (lmaNicePreorders V) book) (hW : W ∈ V)
+theorem narrow_succ (hB : book ∈ V) (hW : W ∈ V)
     (hα : IsStage V (insert β β)) (h : Narrow V book S W β) :
     Narrow V book S W (insert β β) := by
   intro X hX T hT hc
@@ -332,7 +330,7 @@ theorem narrow_succ (hB : book ∈ V)
   have hs := hα.subset_of_mem hβα
   have h1 := aleph1In_mem (M := V)
   have hP := fsDomain_mem (M := V) hα.mem
-  have hle := lmaIterLe_mem hB hF hα
+  have hle : lmaIterLe V book (insert β β) ∈ V := (lmaFrame V).le_mem hB hα
   have hβV := hβ.mem
   have hgood := definable3_good h1 hP hle hW
   have hT' : ZFSet.sep (· ∈ β) T ∈ V := sep_mem_of_definable (by zfdef) hT
@@ -363,7 +361,7 @@ theorem narrow_succ (hB : book ∈ V)
           ∃ p ∈ fsDomain V (insert β β), tail p β = u ∧ Good (aleph1In V)
             (fsDomain V (insert β β)) (lmaIterLe V book (insert β β)) X W p ξ) U ∈ V :=
         sep_mem_of_definable (by simp only [tail_eq_iff]; zfdef [hgood]) hU
-      have hsm (u : ZFSet.{u}) (hu : u ∈ V) := h.of_tail hB hF hα hβ hs hX hu (hsub u hu)
+      have hsm (u : ZFSet.{u}) (hu : u ∈ V) := h.of_tail hB hα hβ hs hX hu (hsub u hu)
         fun ξ hξ ↦ by
           obtain ⟨hξU, hp⟩ := ZFSet.mem_sep.mp hξ
           obtain ⟨hξT, hξβ⟩ := ZFSet.mem_sep.mp (hUT hξU)
@@ -465,8 +463,8 @@ theorem Catching.not_good (hC : Catching V book S W) (hα : IsStage V α) (hξS 
   have hrp : Le V book ξ (restrict r ξ) (restrict p' ξ) := by
     have h := (Le.restrict hα hσ' hsub' hrv).restrict hσ' hσ hss
     rwa [hvr, restrict_restrict_of_subset hss] at h
-  obtain ⟨hwP, hwp, -⟩ := lmaIter_succ_amalgamate (hα.sub hξ) hp' hp' hd hd hrξ hζ hrp hrp
-    fun _ ↦ ⟨hle _ hrξ, hle _ hrξ⟩
+  obtain ⟨hwP, -, hw⟩ := (lmaFrame V).insert_spec (book := book) (hα.sub hξ) hrξ hζ
+  have hwp := hw p' hp' hrp fun _ _ ↦ hle _ hrξ
   have hwr : Le V book (insert ξ ξ) (insert (ZFSet.pair ξ ζ) (restrict r ξ)) (restrict r ξ) := by
     have h := le_restrict (book := book) hσ' hσ hss hwP
     have he : restrict (insert (ZFSet.pair ξ ζ) (restrict r ξ)) ξ = restrict r ξ := by
@@ -529,8 +527,7 @@ theorem restrict_eq_of_dom_subset (hα : IsStage V α) (hp : p ∈ fsDomain V α
   exact pair_mem_restrict.mpr ⟨hz, h (mem_dom.mpr ⟨y, hz⟩)⟩
 
 /-- The limit step of the induction. -/
-theorem narrow_limit (hB : book ∈ V)
-    (hF : ZFSet.IsFunc (lmaLambda V) (lmaNicePreorders V) book) (hW : W ∈ V)
+theorem narrow_limit (hB : book ∈ V) (hW : W ∈ V)
     (hC : Catching V book S W) (hN : Thin V book S W α)
     (hα : IsStage V α) (hne : α ≠ ∅) (hl : ∀ β ∈ α, insert β β ∈ α)
     (h : ∀ β ∈ α, Narrow V book S W β) : Narrow V book S W α := by
@@ -543,13 +540,13 @@ theorem narrow_limit (hB : book ∈ V)
   have hw := omega_mem (M := V)
   have h1 := aleph1In_mem (M := V)
   have hP := fsDomain_mem (M := V) hα.mem
-  have hle := lmaIterLe_mem hB hF hα
+  have hle : lmaIterLe V book α ∈ V := (lmaFrame V).le_mem hB hα
   have hgood := definable3_good h1 hP hle hW
   -- the indices with a good condition bounded by `β` form a small set
   have small {β : ZFSet.{u}} (hβ : β ∈ α) {U : ZFSet.{u}} (hU : U ∈ V) (hUT : U ⊆ T)
       (hR : ∀ ξ ∈ U, ξ ∈ β ∧ ∃ p ∈ fsDomain V α, (∀ z ∈ p, z ∈ restrict p β) ∧
         Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ) : IsSmall V U :=
-    (h β hβ).of_tail hB hF hα (hα.down hβ) (hα.subset_of_mem hβ) hX (empty_mem V) hU
+    (h β hβ).of_tail hB hα (hα.down hβ) (hα.subset_of_mem hβ) hX (empty_mem V) hU
       fun ξ hξ ↦ by
         obtain ⟨hξβ, p, hp, hz, hg⟩ := hR ξ hξ
         exact ⟨(hc ξ (hUT hξ)).1, hξβ, p, hp, tail_eq_empty hz, hg⟩
@@ -579,7 +576,7 @@ theorem narrow_limit (hB : book ∈ V)
     obtain ⟨ξ₀, hξ₀, hno⟩ := hall
     obtain ⟨-, hξα, p₀, hp₀, hg₀⟩ := hc ξ₀ hξ₀
     obtain ⟨-, hd₀⟩ := (mem_fsDomain_iff_dom_subset hα.mem lmaLambda_mem hα.sub).mp hp₀
-    obtain ⟨β₁, hβ₁, hdβ⟩ := lma_exists_bound_finite_subset_limit hα.ord hne hl hd₀
+    obtain ⟨β₁, hβ₁, hdβ⟩ := exists_bound_finite_subset_limit hα.ord hne hl hd₀
       ((mem_fsDomain hα.mem).mp hp₀).2.2.2
     obtain ⟨β, hβα, hξβ, hdβ⟩ : ∃ β ∈ α, ξ₀ ∈ β ∧ dom p₀ ⊆ β := by
       rcases ZFSet.IsOrdinal.mem_trichotomous (hα.ord.mem hξα) (hα.ord.mem hβ₁) with h | rfl | h
@@ -623,8 +620,7 @@ theorem narrow_limit (hB : book ∈ V)
     rwa [restrict_self hβ hpβ]
 
 /-- At every stage a name has good conditions for a small set of indices only. -/
-theorem narrow (hB : book ∈ V)
-    (hF : ZFSet.IsFunc (lmaLambda V) (lmaNicePreorders V) book) (hW : W ∈ V)
+theorem narrow (hB : book ∈ V) (hW : W ∈ V)
     (hC : Catching V book S W) (hN : ∀ α, IsStage V α → Thin V book S W α) :
     ∀ α, IsStage V α → Narrow V book S W α := by
   intro α
@@ -636,7 +632,7 @@ theorem narrow (hB : book ∈ V)
     refine hasInjectionIn_of_subset hT fun ξ hξ ↦ (ZFSet.notMem_empty ξ ?_).elim
     exact hne ▸ (hc ξ hξ).2.1
   by_cases hl : ∀ β ∈ α, insert β β ∈ α
-  · exact narrow_limit hB hF hW hC (hN α hα) hα hne hl fun β hβ ↦ ih β hβ (hα.down hβ)
+  · exact narrow_limit hB hW hC (hN α hα) hα hne hl fun β hβ ↦ ih β hβ (hα.down hβ)
   · push Not at hl
     obtain ⟨β, hβ, hβ'⟩ := hl
     have he : α = insert β β := by
@@ -647,7 +643,7 @@ theorem narrow (hB : book ∈ V)
         · exact (ZFSet.mem_irrefl _ hβ).elim
         · exact (ZFSet.mem_irrefl _ (hα.subset_of_mem hβ h)).elim
     subst he
-    exact narrow_succ hB hF hW hα (ih β hβ (hα.down hβ))
+    exact narrow_succ hB hW hα (ih β hβ (hα.down hβ))
 
 end Good
 

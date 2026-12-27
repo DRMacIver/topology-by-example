@@ -100,7 +100,7 @@ theorem exists_reflects_limit (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) 
       (st_mono hG ht hα' (B.index_subset hα')) (h1.trans h1ξ.symm) hE'
       (ground_subset hG hξ' hY) (h1ξ.symm ▸ hT _) hFE
       (sep_mem_of_definable (P := fun u ↦ ∃ p ∈ gs (G := G) hα', Ψ K p u)
-        (by have := trans (b3FinSubsetsIn_mem (aleph1In_mem (M := St hG ht))) hK; tvdef [hΨ]) hA)
+        (by have := trans (finSubsetsIn_mem (aleph1In_mem (M := St hG ht))) hK; tvdef [hΨ]) hA)
       hs fun u hu ↦ by
         obtain ⟨huA, p, hp, ⟨t, ht', htf, hpY⟩, h3⟩ := ZFSet.mem_sep.mp hu
         obtain ⟨hpG, hpd⟩ := (mem_gs hG hα').mp hp

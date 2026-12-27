@@ -64,7 +64,7 @@ theorem exists_guess_book (M : CTM.{u})
   have hP : Definable3 M.carrier P := (DefinablePred.or hG (hE.not.and
     (FSBook.definable_loc_pair (M := M.carrier) φ hc 0 1 2 0))).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨C, hC, hu, hs⟩ := FSBook.exists_choice (M := M.carrier) hNM FSBook.empty_nice hP
-  obtain ⟨book, hb, hbf, hbC⟩ := b3_exists_dynamic_fsBook hC hu
+  obtain ⟨book, hb, hbf, hbC⟩ := exists_dynamic_fsBook hC hu
   let B : Book M := ⟨book, hb, hbf⟩
   refine ⟨B, fun α hα ↦ ?_⟩
   have hpM := pair_mem (trans aleph2In_mem hα) hc

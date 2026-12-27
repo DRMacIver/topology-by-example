@@ -2,11 +2,11 @@
 # Each source theorem gives ONE countable transitive model with the profile (or the values of the numbered model) and SC.
 # V follows from SC by SC_imp_V in every case. BL, SP: bounded localisation, slalom property.
 recorded:
-- {property: SC, holds: ['2'], kind: lean, source: exists_ctm_model2_cohen_splittingColumns}
-- {property: SC, holds: ['3'], kind: lean, source: exists_ctm_model3_cohen_splittingColumns}
+- {property: SC, holds: ['2'], kind: lean, source: exists_ctm_cohen_aleph2_splittingColumns}
+- {property: SC, holds: ['3'], kind: lean, source: exists_ctm_cohen_alephOmega_splittingColumns}
 - {property: SC, holds: [realised_cohen], kind: lean, source: realised_cohen_splittingColumns}
-- {property: SC, holds: ['13'], kind: lean, source: exists_ctm_model13_miller_splittingColumns, with: [BL]}
-- {property: SC, holds: [B], kind: lean, source: exists_ctm_modelB_sacks_splittingColumns, with: [SP, BL]}
+- {property: SC, holds: ['13'], kind: lean, source: exists_ctm_miller_splittingColumns, with: [BL]}
+- {property: SC, holds: [B], kind: lean, source: exists_ctm_sacks_splittingColumns, with: [SP, BL]}
 - {property: SC, holds: [realised_miller], kind: lean, source: realised_miller_splittingColumns, with: [BL]}
 - {property: SC, holds: [realised_miller_noTree], kind: lean, source: realised_miller_noTree_splittingColumns, with: [BL]}
 - {property: SC, holds: [realised_sacks], kind: lean, source: realised_sacks_splittingColumns, with: [SP, BL]}
@@ -19,11 +19,11 @@ recorded:
 - {property: V, fails: [realised_random_bounding], kind: lean, source: realised_random_bounding_towerFamily, with: [TF]}
 - {property: V, fails: [realised_random_martin], kind: lean, source: realised_random_martin_towerFamily, with: [TF]}
 - {property: DP, holds: [realised_miller_power], kind: lean, source: realised_miller_largePower_splittingDiamond, with: [BL, '~SC']}
-- {property: DP, holds: ['13'], kind: lean, source: exists_ctm_model13_miller_splittingDiamond, with: [BL, SC]}
+- {property: DP, holds: ['13'], kind: lean, source: exists_ctm_miller_splittingDiamond, with: [BL, SC]}
 - {property: DP, holds: [realised_miller], kind: lean, source: realised_miller_splittingDiamond, with: [BL, SC]}
 - {property: DP, holds: [realised_sacks], kind: lean, source: realised_sacks_splittingDiamond, with: [SP, BL, SC]}
 - {property: DP, holds: [realised_sacks_power], kind: lean, source: realised_sacks_largePower_splittingDiamond, with: [SP, BL, '~SC']}
-- {property: DP, holds: [B], kind: lean, source: exists_ctm_modelB_sacks_splittingDiamond, with: [SP, BL, SC]}
+- {property: DP, holds: [B], kind: lean, source: exists_ctm_sacks_splittingDiamond, with: [SP, BL, SC]}
 - {property: DP, holds: [realised_noPartition], kind: lean, source: realised_noPartition_splittingDiamond, with: [SP, BL, SC]}
 - {property: DP, holds: [realised_noPartition_power], kind: lean, source: realised_noPartition_largePower_splittingDiamond, with: [SP, BL, '~SC']}
 variants:

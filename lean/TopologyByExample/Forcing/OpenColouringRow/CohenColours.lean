@@ -48,12 +48,12 @@ private def Fit (M : Set ZFSet.{u}) [TransitiveModel M] (e : ZFSet.{u} → ZFSet
 
 private theorem exists_fit (hinj : ∀ α ∈ aleph1In M, ∀ β ∈ α, ∀ γ ∈ α, e α β = e α γ → β = γ)
     {X : ZFSet.{u}} (hX : X ∈ M)
-    (hXs : X ⊆ b3FinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega))
+    (hXs : X ⊆ finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega))
     (hXu : ¬ IsCountableIn M X) (L : ℕ) : ∃ x ∈ X, ∃ y ∈ X, x ≠ y ∧ Fit M e L x y := by
   have hO := aleph1In_mem (M := M)
   have ho := isOrdinal_aleph1In (M := M)
   have hP := prod_mem hO (omega_mem (M := M))
-  have hm {x : ZFSet.{u}} (hx : x ∈ X) := (mem_b3FinSubsetsIn hP).mp (hXs hx)
+  have hm {x : ZFSet.{u}} (hx : x ∈ X) := (mem_finSubsetsIn hP).mp (hXs hx)
   obtain ⟨B, hB, hBX, hBu, r, hr, hΔ⟩ := delta_system_lemma hX hXu fun s hs ↦ (hm hs).2.2
   obtain ⟨Z, hZ, hZB, hZc, hZi⟩ := exists_countable_infinite hB hBu
   have hU : ZFSet.sUnion Z ∈ M := sUnion_mem hZ
@@ -215,11 +215,11 @@ private theorem countableRows_colRel (he : Definable3 M (fun n x y ↦ de ℕ n 
     unfold R Joined
     generalize colRel M e C i = D at *
     tvdef
-  let 𝓕 := ZFSet.sep (fun F ↦ ∃ x ∈ aleph1In M, R F x) (b3FinSubsetsIn M δ)
-  have hfin : b3FinSubsetsIn M δ ∈ M := b3FinSubsetsIn_mem hδM
+  let 𝓕 := ZFSet.sep (fun F ↦ ∃ x ∈ aleph1In M, R F x) (finSubsetsIn M δ)
+  have hfin : finSubsetsIn M δ ∈ M := finSubsetsIn_mem hδM
   have h𝓕 : 𝓕 ∈ M := sep_mem_of_definable (by tvdef [hR]) hfin
   have h𝓕c : IsCountableIn M 𝓕 := isCountableIn_of_subset h𝓕 hfin ZFSet.sep_subset
-    (b3_hasInjectionIn_finSubsetsIn hδM omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+    (hasInjectionIn_finSubsetsIn hδM omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (isCountableIn_of_mem_aleph1In hδ))
   obtain ⟨α, hα, hb⟩ := exists_countable_bound h𝓕 h𝓕c hR fun F hF ↦ (ZFSet.mem_sep.mp hF).2
   have key {x : ZFSet.{u}} (hx : x ∈ aleph1In M) (hδx : δ ⊆ x) (hxf : δ = x ∨ δ ∈ x) :
@@ -275,7 +275,7 @@ private theorem hasCCC_colRel (M : CTM.{u}) {G : Set ZFSet.{u}}
   obtain ⟨X, hX, hXA, hXu⟩ := exists_ground_subset M hG hA hF (fun p hp ↦
     IndependentSplitting.fin_of_subset hP (CohenSymmetry.finite_out (hAm hp).2.2.1)
       (h1 ▸ (hAm hp).2.1)) hu
-  have hXs : X ⊆ b3FinSubsetsIn M.carrier (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) :=
+  have hXs : X ⊆ finSubsetsIn M.carrier (ZFSet.prod (aleph1In M.carrier) ZFSet.omega) :=
     fun p hp ↦ IndependentSplitting.fin_of_subset hP
       (CohenSymmetry.finite_out (hAm (hXA hp)).2.2.1) (h1 ▸ (hAm (hXA hp)).2.1)
   have hbits {a b : (ℕ → ZFSet.{u}) → ℕ} (ha : FilterMiller.Term M.carrier a)

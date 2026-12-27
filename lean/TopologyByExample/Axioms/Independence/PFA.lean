@@ -15,7 +15,7 @@ import Mathlib.Tactic.TypeStar
 
 The forcing library formalizes Baumgartner's Proper Forcing Axiom by the closed first-order
 sentence `pfaSentence`, equivalent in every transitive model `M` of ZFC to `PFAIn M`, and proves
-its relative consistency from a supercompact cardinal (`exists_ctm_model12_pfa_of_supercompact`
+its relative consistency from a supercompact cardinal (`exists_ctm_pfa_of_supercompact`
 in `TopologyByExample.Forcing.Examples.PFAModel`). Elsewhere in `TopologyByExample`, `PFA` is
 stated via the Baumgartner–Shelah properness game as `TopologyByExample.SetTheory.PFA`
 (`TopologyByExample.Axioms.ProperForcingAxiom`).
@@ -549,13 +549,13 @@ def pfaConsistentRelativeToSupercompact : ConsistentRelativeToSupercompact PFA w
   isSentence := isSentence_pfaSentence
   faithful := satisfies_pfaSentence_univ_iff
   model := fun M _ hSC =>
-    let ⟨M₁₂, _, hSat, _⟩ := exists_ctm_model12_pfa_of_supercompact M hSC
+    let ⟨M₁₂, _, hSat, _⟩ := exists_ctm_pfa_of_supercompact M hSC
     ⟨M₁₂, hSat⟩
 
 /-- **Unprovability of `PFA` in ZFC**: Model 1 (`L` / `CH`) refutes `pfaSentence` because `PFA`
 implies `MA(ℵ₁)`, which refutes `CH`. -/
 theorem exists_ctm_not_pfa : ∃ M : CTM.{0}, ¬ Satisfies M.carrier pfaSentence := by
-  obtain ⟨M, hCH, -⟩ := exists_ctm_model1_L_profile.{0}
+  obtain ⟨M, hCH, -⟩ := exists_ctm_constructible_profile.{0}
   exact ⟨M, fun hSat => chIn_implies_not_martinAxiomAleph1In hCH
     (pfaIn_implies_martinAxiomAleph1In (satisfies_pfaSentence.mp hSat))⟩
 
@@ -574,7 +574,7 @@ def sequenceClosureModel : ConsistentRelativeToSupercompact
   model := by
     intro M κ hκ
     obtain ⟨N, _, hp, _, ho, _, _, _, _, _, _, _, _, ht, _⟩ :=
-      exists_ctm_model12_pfa_of_supercompact M hκ
+      exists_ctm_pfa_of_supercompact M hκ
     have : TransitiveModel N.carrier := N.model
     exact ⟨N, hp, satisfies_towerNumberEqContinuumSentence_iff.mpr ht,
       satisfies_ocaAleph1Sentence.mpr ho⟩
@@ -594,7 +594,7 @@ def weakSeparationModel : ConsistentRelativeToSupercompact
   model := by
     intro M κ hκ
     obtain ⟨N, _, hp, _, _, _, _, _, _, _, _, _, _, ht, _⟩ :=
-      exists_ctm_model12_pfa_of_supercompact M hκ
+      exists_ctm_pfa_of_supercompact M hκ
     have : TransitiveModel N.carrier := N.model
     exact ⟨N, hp, satisfies_towerNumberEqContinuumSentence_iff.mpr ht⟩
 

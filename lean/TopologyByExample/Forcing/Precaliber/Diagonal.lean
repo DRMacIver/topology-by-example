@@ -108,7 +108,7 @@ sets with the finite intersection property. -/
 theorem exists_diagonal (hM : ¬ ExistsCccComplexIn M) {Ξ : ZFSet.{u}} (hΞ : Ξ ∈ M)
     (hΞi : HasInjectionIn M Ξ (aleph1In M)) {A : ZFSet.{u} → Set ℕ}
     (hA : Definable2 M (fun x n ↦ de ℕ n ∈ A x))
-    (hfin : ∀ F ∈ b3FinSubsetsIn M Ξ, ∀ i, ∃ v, ∀ ξ ∈ F, Nat.pair i v ∈ A ξ) :
+    (hfin : ∀ F ∈ finSubsetsIn M Ξ, ∀ i, ∃ v, ∀ ξ ∈ F, Nat.pair i v ∈ A ξ) :
     ∃ φ : ℕ → ℕ, Definable2 M (fun v i ↦ de ℕ v = φ (de ℕ i)) ∧
       ∀ ξ ∈ Ξ, ∃ i₀, ∀ i ≥ i₀, Nat.pair i (φ i) ∈ A ξ := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
@@ -124,7 +124,7 @@ theorem exists_diagonal (hM : ¬ ExistsCccComplexIn M) {Ξ : ZFSet.{u}} (hΞ : �
     exact h
   obtain ⟨X, hX, hX₁, hXu, hXR⟩ := exists_uniform hM h1 not_isCountableIn_aleph1In hR (by
       intro F hF i
-      have hF₁ := ((mem_b3FinSubsetsIn h1).mp hF).2.1
+      have hF₁ := ((mem_finSubsetsIn h1).mp hF).2.1
       have hT : {ξ | ξ ∈ Ξ ∧ ∃ β ∈ F, ∃ ζ ∈ β, ZFSet.pair ξ ζ ∈ h ∧ ev β ζ ≤ i}.Finite := by
         refine ((finite_of_mem_fin h1 hF).biUnion (t := fun β ↦
           {ξ | ξ ∈ Ξ ∧ ∃ ζ ∈ β, ZFSet.pair ξ ζ ∈ h ∧ ev β ζ ≤ i}) fun β hβ ↦ ?_).subset ?_

@@ -58,11 +58,11 @@ theorem exists_stem_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N.carrier
     rw [Code.st, apply_eq_of_mem hf h2]
     exact h3
   by_contra! hno
-  refine hAu (isCountableIn_of_cover (nsvFinSubsetsIn_mem hωω) hA (isCountableIn_nsvFinSubsetsIn hωω
+  refine hAu (isCountableIn_of_cover (finSubsetsIn_mem hωω) hA (isCountableIn_finSubsetsIn hωω
     (isCountableIn_prod hω hω isCountableIn_omega isCountableIn_omega)) hR (fun s hs ↦ ?_)
       fun q hq ↦ ?_)
   · by_contra hu
-    obtain ⟨q, hq, q', hq', h⟩ := hno _ (sep_mem₂ hR hA (trans (nsvFinSubsetsIn_mem hωω) hs))
+    obtain ⟨q, hq, q', hq', h⟩ := hno _ (sep_mem₂ hR hA (trans (finSubsetsIn_mem hωω) hs))
       ZFSet.sep_subset hu
     obtain ⟨hq, h1⟩ := ZFSet.mem_sep.mp hq
     obtain ⟨hq', h2⟩ := ZFSet.mem_sep.mp hq'
@@ -75,7 +75,7 @@ theorem exists_stem_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N.carrier
     have hP : Definable1 N.carrier fun z ↦ ZFSet.pair η (ZFSet.pair (apply q η) z) ∈ D.S := by
       zfdef
     have hsM := sep_mem_of_definable hP hωω
-    refine ⟨_, (mem_nsvFinSubsetsIn hωω).mpr ⟨hsM, ZFSet.sep_subset,
+    refine ⟨_, (mem_finSubsetsIn hωω).mpr ⟨hsM, ZFSet.sep_subset,
       CohenSymmetry.finite_in hsM ?_⟩, fun i hi j hj ↦ ?_⟩
     · refine ((hn.stem η hηq).finite.image fun x ↦ ZFSet.pair (zfNat x.1) (zfNat x.2)).subset ?_
       intro z hz
@@ -93,10 +93,10 @@ theorem exists_delta {α : ZFSet.{u}} (hα : B.Index α) (hA : A ∈ N.carrier)
     ∃ A' ∈ N.carrier, A' ⊆ A ∧ ¬ IsCountableIn N.carrier A' ∧ ∃ ρ : ZFSet.{u},
       ∀ q ∈ A', ∀ q' ∈ A', q ≠ q' → dom q ∩ dom q' = ρ := by
   have hαM := B.index_mem hα
-  obtain ⟨F, hF, hFf, hFd⟩ := exists_selector_of_definable hA (nsvFinSubsetsIn_mem hαM)
+  obtain ⟨F, hF, hFf, hFd⟩ := exists_selector_of_definable hA (finSubsetsIn_mem hαM)
     (P := fun q d ↦ d = dom q) (by zfdef) fun q hq ↦ by
       obtain ⟨hqM, -, -, hfin⟩ := (mem_fsDomain hαM).mp (hAd hq)
-      exact ⟨_, (mem_nsvFinSubsetsIn hαM).mpr
+      exact ⟨_, (mem_finSubsetsIn hαM).mpr
         ⟨dom_mem hqM, (cond_spec hα (hAd hq)).2.2.1, hfin⟩, rfl⟩
   obtain ⟨A', hA', hs, hu, ρ, -, -, -, h⟩ := exists_uncountable_delta_subset hA hαM hF hAu hFf
   refine ⟨A', hA', hs, hu, ρ, fun q hq q' hq' hne ↦ ?_⟩

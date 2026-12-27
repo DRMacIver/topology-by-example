@@ -51,9 +51,9 @@ theorem exists_coherent_ground : ∃ M₀ M : CTM.{u}, KeepsCardinals M₀ M ∧
     ∃ S ∈ M.carrier, CoherentTree.Coherent S ∧ IsBinarySouslinTreeIn M.carrier S := by
   obtain ⟨M, S, hS, hT, hco, hMA, hCH, hc, hp⟩ :=
     CoherentTree.exists_ctm_martinAxiomFor_coherent.{u}
-  have hMAs : b3MAaleph1SigmaCentred M.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hS hT))
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
+  have hMAs : MartinAxiomAleph1SigmaCentredIn M.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hS hT))
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   let P := cohenPoset M.carrier (aleph1In M.carrier) h1
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
@@ -116,7 +116,7 @@ theorem realised_hechler_noTree_towerFamily :
   obtain ⟨P, G, hG, hP, hc', hp', hs', hb, hC, -, hSN, hT, hMA⟩ :=
     exists_long_mixed_souslin M hc hp hA hs hS hST
   let W := M.extend P hG
-  obtain ⟨K, hK, -⟩ := exists_generic W (b3SouslinTreePoset S hSN hT) (ForcingPoset.one_mem_P _)
+  obtain ⟨K, hK, -⟩ := exists_generic W (souslinTreePoset S hSN hT) (ForcingPoset.one_mem_P _)
   have hWN : TreeStep W (W.extend _ hK) := .souslinTree hSN hT hK
   have hcN := hWN.lastStep.continuumEqAleph2In hc'
   have h0 := continuumEqAleph2In_implies_not_chIn hcN

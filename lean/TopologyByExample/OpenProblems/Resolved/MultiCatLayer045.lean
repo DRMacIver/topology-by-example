@@ -232,7 +232,7 @@ def counterexampleHypotheses :
       continuum.{0} ≠ aleph 1) :=
   splittingNumberEqAleph1IndependentOfZFC.toConsistentWithZFC.and
     chIndependentOfZFC.consistentNot (by
-      obtain ⟨M, hn, -, -, -, -, -, -, -, hs', -⟩ := exists_ctm_model9_random_aleph2.{0}
+      obtain ⟨M, hn, -, -, -, -, -, -, -, hs', -⟩ := exists_ctm_random_aleph2.{0}
       exact ⟨M, satisfies_splittingNumberEqAleph1Sentence_iff.mpr hs',
         fun h ↦ hn (satisfies_chSentence_iff.mp h)⟩)
 

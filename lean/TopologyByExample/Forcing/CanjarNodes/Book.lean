@@ -51,7 +51,7 @@ structure TaskBook (B : Book M) (d : EscapeData.{u}) (A : ZFSet.{u}) : Prop wher
 
 private theorem not_nice {N : Set ZFSet.{u}} (hW : d.W = aleph1In M.carrier)
     (h : IsSouslinOrder N (aleph1In M.carrier) S) :
-    ¬ Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S := by
+    ¬ Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S := by
   rintro ⟨_, _, _, _, hp, -⟩
   obtain ⟨_, _, _, _, he, hlt⟩ := h.lt _ (hp.refl ∅ (hW ▸ omega_subset_aleph1In ZFSet.omega_zero))
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -66,7 +66,7 @@ private theorem Input.centred {N : Set ZFSet.{u}} [TransitiveModel N] (h : Input
   have hO := aleph1In_mem (M := M.carrier)
   have h0 : ∅ ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
   have hW := h.index
-  by_cases hn' : Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S
+  by_cases hn' : Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S
   · have hc : IsCentredOrder N (aleph1In M.carrier) S := by
       obtain ⟨c, hc, e, -, hp, ⟨hl, hcol⟩ | ⟨hfalse, -⟩⟩ := hn'
       swap

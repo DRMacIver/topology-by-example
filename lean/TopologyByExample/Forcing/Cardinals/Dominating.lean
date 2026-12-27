@@ -310,7 +310,7 @@ theorem rnd_build_split_family {𝒟 : ZFSet.{u}} (h𝒟M : 𝒟 ∈ M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hPW := TransitiveModel.powersetIn_mem hW
   have hFinW := finSeqs_mem_of_mem (M := M) hW
-  obtain ⟨par, hParM, hParFn, hParDom, hParVal⟩ := b2_exists_omega_parity (M := M)
+  obtain ⟨par, hParM, hParFn, hParDom, hParVal⟩ := exists_omega_parity (M := M)
   let InSplit (f x : ZFSet.{u}) : Prop :=
     ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair k ∅ ∈ par ∧
     ∃ k1 ∈ ZFSet.omega.{u}, k1 = insert k k ∧

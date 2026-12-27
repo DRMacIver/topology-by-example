@@ -51,8 +51,8 @@ variable {M N : CTM.{u}} {C : Plan N.carrier true} {f X S : ZFSet.{u}} {I : C.It
 theorem prefix_ch (h : Localizing I X) (hv : FixedCounts V N.carrier) (hCH : CHIn V)
     (hi : i ∈ aleph2In V) (hg : IsGeneric I.poset G) : CHIn (N.extend _ hg).carrier := by
   have hc := h.here.ccc
-  have hb := b3_ch_ccc_powerset_omega_bound N _ hc aleph1In_mem omega_subset_aleph1In
-    (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch (hv.ch hCH)) (hv.prefix_size C hCH hi) hg
+  have hb := ch_ccc_powerset_omega_bound N _ hc aleph1In_mem omega_subset_aleph1In
+    (hasInjectionIn_funsIn_omega_aleph1_of_ch (hv.ch hCH)) (hv.prefix_size C hCH hi) hg
   unfold CHIn
   rwa [ccc_aleph1In_eq _ _ hc hg]
 

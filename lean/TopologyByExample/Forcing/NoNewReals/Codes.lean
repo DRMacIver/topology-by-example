@@ -115,14 +115,14 @@ section Codes
 
 variable (hS : Setting P C) (hG : IsGeneric P G) (hN : Base P C θ' N) (hqN : GenFor P N G)
   (hKN : K ∈ N) (hKc : IsCountableIn M.carrier K)
-  (hU : powersetIn M.carrier (ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K
+  (hU : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
     (binPairs M.carrier)))) ∈ N)
 
 include hS hG hN hqN hKN hKc hU
 
 /-- **Codes.** The set of codes of members of promises of level `δ` belongs to `N`. -/
 theorem exists_codes (hδN : δ ∈ N) : ∃ 𝒴 ∈ N, ∀ ζ B, ZFSet.pair ζ B ∈ 𝒴 ↔ ζ ∈ names P K ∧
-    B ∈ b3FinSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) ∧
+    B ∈ finSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) ∧
       IsCode (M.extend P hG).carrier G δ ζ B := by
   have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
   have hNG := hN.extend hS hG hqN
@@ -147,7 +147,7 @@ theorem exists_codes (hδN : δ ∈ N) : ∃ 𝒴 ∈ N, ∀ ζ B, ZFSet.pair ζ
       simp [heG, hCG, model_fins_mem hNG hCG, hN.sub hG hδN]) fun _ _ ↦ Iff.rfl
   set 𝒴 := ZFSet.sep _ _ with h𝒴d
   have hm (ζ B) : ZFSet.pair ζ B ∈ 𝒴 ↔ ζ ∈ names P K ∧
-      B ∈ b3FinSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) ∧
+      B ∈ finSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) ∧
         IsCode (M.extend P hG).carrier G δ ζ B := by
     rw [h𝒴d, ZFSet.mem_sep, ZFSet.pair_mem_prod, and_assoc]
     refine and_congr_right fun hζ ↦ and_congr_right fun hB ↦ ?_
@@ -162,7 +162,7 @@ theorem exists_codes (hδN : δ ∈ N) : ∃ 𝒴 ∈ N, ∀ ζ B, ZFSet.pair ζ
     · rintro ⟨s, hs, hB, h₁, h₂⟩
       exact ⟨ζ, B, rfl, s, hs, (evR_iff he hBA).mpr hB, ζ, _, (he _).mpr ⟨ζ, hζ, rfl⟩, rfl, h₁, h₂⟩
   refine ⟨𝒴, ?_, hm⟩
-  have hsub : 𝒴 ⊆ ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K (binPairs M.carrier))) := by
+  have hsub : 𝒴 ⊆ ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K (binPairs M.carrier))) := by
     intro w hw
     obtain ⟨ζ, hζ, B, hB, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hw)
     obtain ⟨hB, hBf⟩ := (mem_finSubsetsIn_iff (hN.model.trans hpA)).mp hB
@@ -170,8 +170,8 @@ theorem exists_codes (hδN : δ ∈ N) : ∃ 𝒴 ∈ N, ∀ ζ B, ZFSet.pair ζ
       binPairs_mem)).mpr ⟨fun b hb ↦ ?_, hBf⟩⟩
     obtain ⟨τ, hτ, x, hx, rfl⟩ := ZFSet.mem_prod.mp (hB hb)
     exact ZFSet.pair_mem_prod.mpr ⟨hAK hτ, hx⟩
-  have hprodM : ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K (binPairs M.carrier))) ∈
-      M.carrier := prod_mem (hN.model.trans hKN) (b3FinSubsetsIn_mem (prod_mem
+  have hprodM : ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K (binPairs M.carrier))) ∈
+      M.carrier := prod_mem (hN.model.trans hKN) (finSubsetsIn_mem (prod_mem
         (hN.model.trans hKN) binPairs_mem))
   have hcount : IsCountableIn (M.extend P hG).carrier 𝒴 := by
     refine isCountableIn_of_subset (hNG.trans h𝒴) hNG.elem.1 (fun w hw ↦ ?_) hNG.elem.2.1

@@ -37,7 +37,7 @@ open IdealCase StationaryIdeal
 has a homogeneous stationary subset of its domain. -/
 theorem Campaign.p22 (c : Campaign hg T) (hm : Merging T)
     (hp : PowBound (M.extend _ hg).carrier)
-    (hh : IsGeneric (b3SouslinTreePoset T c.last c.souslin) H) :
+    (hh : IsGeneric (souslinTreePoset T c.last c.souslin) H) :
     StationaryIdeal.InModel ((M.extend _ hg).extend _ hh).carrier := by
   intro S hs hst J hj hi
   by_contra hn

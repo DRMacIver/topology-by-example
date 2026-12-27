@@ -87,7 +87,7 @@ theorem Sound.tower_limit (h : Sound P A) (hf : Quiet P) (ht : IsChain M.carrier
   let X := ZFSet.sep (fun c ↦ Lev c γ) (nodes M.carrier)
   have hγv := trans (aleph1In_mem (M := M.carrier)) hγ
   have hx : X ∈ M.carrier := sep_mem_of_definable (by zfdef [def_lev]) nodes_mem
-  have hx' {B} : B ∈ b3FinSubsetsIn M.carrier X ↔ B ∈ fins M.carrier ∧ Level B γ := by
+  have hx' {B} : B ∈ finSubsetsIn M.carrier X ↔ B ∈ fins M.carrier ∧ Level B γ := by
     rw [mem_finSubsetsIn_iff hx, mem_fins]
     exact ⟨fun h ↦ ⟨⟨fun _ hc ↦ (ZFSet.mem_sep.mp (h.1 hc)).1, h.2⟩,
       fun _ hc ↦ (ZFSet.mem_sep.mp (h.1 hc)).2⟩, fun h ↦

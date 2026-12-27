@@ -66,8 +66,8 @@ private theorem exists_next (hA : A ∈ K) (hAu : ¬ IsCountableIn K A) (hZ : Z 
     (fun a ha ↦ ZFSet.mem_union.mpr (by
       by_cases h : a ∈ C
       exacts [.inr h, .inl (ZFSet.mem_sep.mpr ⟨ha, h⟩)])) (isCountableIn_union hA₁ hC h hCc))
-  have hF := b3FinSubsetsIn_mem hC
-  have hFc : IsCountableIn K (b3FinSubsetsIn K C) := b3_hasInjectionIn_finSubsetsIn hC omega_mem
+  have hF := finSubsetsIn_mem hC
+  have hFc : IsCountableIn K (finSubsetsIn K C) := hasInjectionIn_finSubsetsIn hC omega_mem
     (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hCc
   have hR : Definable2 K fun y H ↦ ManyCommon K W Z H ∧ ¬ ManyCommonWith K W Z H y := by
     unfold ManyCommon ManyCommonWith
@@ -75,7 +75,7 @@ private theorem exists_next (hA : A ∈ K) (hAu : ¬ IsCountableIn K A) (hZ : Z 
   obtain ⟨H, hH, hu⟩ := exists_uncountable_class hA₁ hF hFc hA₁u hR fun y hy ↦ by
     obtain ⟨hy, hyC⟩ := ZFSet.mem_sep.mp hy
     obtain ⟨H, hH, hHC, hHf, hm, hw⟩ := hn y hy hyC
-    exact ⟨H, (mem_b3FinSubsetsIn hC).mpr ⟨hH, hHC, hHf⟩, hm, hw⟩
+    exact ⟨H, (mem_finSubsetsIn hC).mpr ⟨hH, hHC, hHf⟩, hm, hw⟩
   have hHK := trans hF hH
   let A' := ZFSet.sep (fun y ↦ ManyCommon K W Z H ∧ ¬ ManyCommonWith K W Z H y) A₁
   have hA' : A' ∈ K := sep_mem_of_definable (by

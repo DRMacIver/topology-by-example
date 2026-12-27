@@ -93,7 +93,7 @@ theorem canopy_mem (ha : A ∈ V) (hk : K ∈ V) (hδ : δ ∈ aleph1In V) :
 
 /-- The initial protections plus the canopy are a pool of paths. -/
 theorem Paths.canopy (h : Paths V A K δ B) (hδ : δ ∈ aleph1In V)
-    (hx : C ∈ b3FinSubsetsIn V (B ∪ CaptureMarks.canopy V A K δ))
+    (hx : C ∈ finSubsetsIn V (B ∪ CaptureMarks.canopy V A K δ))
     (ha : A ∈ V) (hk : K ∈ V) (hb : B ∈ V) : Paths V A K δ C := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff (union_mem hb (canopy_mem ha hk hδ))).mp hx
   refine ⟨hf, ?_, ?_, ?_⟩

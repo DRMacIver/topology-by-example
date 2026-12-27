@@ -68,16 +68,16 @@ private theorem LabelGround.exists_souslin {K M₀ M : CTM.{u}} {d : EscapeData.
     ∃ N : CTM.{u}, KeepsCardinals M₀ N ∧ M.carrier ⊆ N.carrier ∧
       aleph1In N.carrier = aleph1In M.carrier ∧ Values N ∧ ExistsQSetIn N.carrier ∧
       ∃ (hSN : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S),
-        MartinAxiomTraces N.carrier (b3SouslinTreePoset S hSN hT) := by
-  have hle := @b3SouslinTreePoset_le_iff M.carrier _ S hS hST
+        MartinAxiomTraces N.carrier (souslinTreePoset S hSN hT) := by
+  have hle := @souslinTreePoset_le_iff M.carrier _ S hS hST
   obtain ⟨P, G, hG, hP, hPT, hc, hp, hs, hb, hC, hn, hQ, hMA⟩ := hd.exists_model
-    (b3SouslinTreePoset S hS hST) (b3SouslinTreePoset_hasCCC S hS hST)
+    (souslinTreePoset S hS hST) (souslinTreePoset_hasCCC S hS hST)
     (souslinTree_empty_and_inj hS hST).1 fun s hs s' hs' ↦
       fun ⟨r, hr, h, h'⟩ ↦ ⟨r, hr, hle.mpr ⟨hr, hs, h⟩, hle.mpr ⟨hr, hs', h'⟩⟩
   exact ⟨M.extend P hG, hd.keeps.trans (keepsCardinals_of_ccc M P hP hG),
     subset_genericExtension P hG.one_mem, ccc_aleph1In_eq M P hP hG, ⟨hc, hp, hs, hb, hC, hn⟩, hQ,
     subset_genericExtension P hG.one_mem hS,
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS hST hPT hG,
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS hST hPT hG,
     fun Q hQc hQt hQi 𝒟 h𝒟 h𝒟i h𝒟d ↦ hMA Q hQi (fun π hπ l hπf hπ0 hπs hl ↦
       admissible_of_poset hQc hQt hπ hπf hπ0 hπs hl) 𝒟 h𝒟 h𝒟i h𝒟d⟩
 
@@ -100,10 +100,10 @@ theorem realised_narrow_qset_noTree_towerFamily :
   obtain ⟨K, M₀, hKM, hK, h1, ht, hCH, hc, hp, -⟩ := exists_coherent_tower.{u}
   obtain ⟨M, d, hd, -⟩ := exists_labelGround hKM hK h1 ht hCH hc hp
   obtain ⟨P, G, hG, hP, -, hc', hp', hs, hb, hC, hn, hQ, hMA⟩ := hd.exists_model
-    (Frame.pointPoset M.carrier) (Frame.pointPoset_ccc M.carrier) (ZFSet.mem_singleton.mpr rfl)
+    (FSFrame.pointPoset M.carrier) (FSFrame.pointPoset_ccc M.carrier) (ZFSet.mem_singleton.mpr rfl)
     fun s hs s' hs' _ ↦ by
       rw [ZFSet.mem_singleton.mp hs, ZFSet.mem_singleton.mp hs']
-      have h := (Frame.pointPoset M.carrier).one_mem_P
+      have h := (FSFrame.pointPoset M.carrier).one_mem_P
       exact ⟨_, h, ForcingPoset.le_refl _ _ h, ForcingPoset.le_refl _ _ h⟩
   have hv : Values (M.extend P hG) := ⟨hc', hp', hs, hb, hC, hn⟩
   have hT := LongMixedTower.not_existsBinarySouslinTreeIn_of_martin
@@ -135,7 +135,7 @@ theorem realised_narrow_noTree_towerFamily :
   obtain ⟨M, d, hd, hsub, hT⟩ := exists_labelGround hKM hK h1 ht hCH hc hp
   obtain ⟨W, hW, -, -, ⟨hc', hp', hs, hb, hC, hn⟩, -, hSW, hTW, hMA⟩ :=
     hd.exists_souslin (hsub hS) (hT S hS hST)
-  obtain ⟨G, hG, -⟩ := exists_generic W (b3SouslinTreePoset S hSW hTW) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hSW hTW) (ForcingPoset.one_mem_P _)
   have hWN : TreeStep W (W.extend _ hG) := .souslinTree hSW hTW hG
   have hcN := hWN.lastStep.continuumEqAleph2In hc'
   have h0 := continuumEqAleph2In_implies_not_chIn hcN

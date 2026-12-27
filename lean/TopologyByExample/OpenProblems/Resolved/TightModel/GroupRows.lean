@@ -57,7 +57,7 @@ theorem across (hm : Merging D.T) (ha : a ∈ level D.T β) (hp : p ∈ level D.
 /-- A finite set of classes, with one finite family of tests for all of them. -/
 theorem groups (hm : Merging D.T) (hab : α ⊆ β)
     (ha : a ∈ level D.T β) (hb : b ∈ level D.T α)
-    (hh : D.Full (level D.T α) b H) (hj : J ∈ b3FinSubsetsIn V H) (hy : y ∈ D.Y)
+    (hh : D.Full (level D.T α) b H) (hj : J ∈ finSubsetsIn V H) (hy : y ∈ D.Y)
     (ht : t ∈ D.T) (hat : a ⊆ t) {P : Set ZFSet.{u}} (hP : P.Finite)
     (hp : ∀ p ∈ P, p ∈ level D.T β ∧ b ⊆ p) :
     ∃ d ∈ D.T, t ⊆ d ∧ ∃ z ∈ D.rows β,

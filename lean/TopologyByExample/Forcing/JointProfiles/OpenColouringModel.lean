@@ -33,7 +33,7 @@ hold in one countable transitive model. -/
 theorem realised_martinAxiom_ocaAleph1 : ∃ N : CTM.{u},
     martinAxiom.Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       Satisfies N.carrier ocaAleph1Sentence := by
-  obtain ⟨N, hO, hMA, hc, -⟩ := exists_ctm_model8_oca_aleph1_ma_aleph1.{u}
+  obtain ⟨N, hO, hMA, hc, -⟩ := exists_ctm_oca_aleph1_ma_aleph1.{u}
   exact ⟨N, holds_martinAxiom hMA, hc, satisfies_ocaAleph1Sentence.mpr hO⟩
 
 end TopologyByExample.Forcing.UniverseProfile

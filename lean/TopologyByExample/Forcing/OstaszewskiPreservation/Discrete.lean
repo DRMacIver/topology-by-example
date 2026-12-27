@@ -42,18 +42,18 @@ private def Disc (W w T F : ZFSet.{u}) : Prop :=
 private noncomputable def discs (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (Disc (aleph1In N) ZFSet.omega T)
-    (b3FinSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega))
+    (finSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega))
 
 private theorem mem_discs {F : ZFSet.{u}} : F ∈ discs N T ↔
     F ⊆ ZFSet.prod (aleph1In N) ZFSet.omega ∧ {p | p ∈ F}.Finite ∧
       Disc (aleph1In N) ZFSet.omega T F := by
-  rw [discs, ZFSet.mem_sep, isFins_b3FinSubsetsIn (prod_mem aleph1In_mem omega_mem), and_assoc]
+  rw [discs, ZFSet.mem_sep, isFins_finSubsetsIn (prod_mem aleph1In_mem omega_mem), and_assoc]
 
 private theorem discs_mem (hT : T ∈ N) : discs N T ∈ N := by
   have hW := aleph1In_mem (M := N)
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hTr := ran_mem hT
-  refine sep_mem' (b3FinSubsetsIn_mem (prod_mem hW hw)) ?_
+  refine sep_mem' (finSubsetsIn_mem (prod_mem hW hw)) ?_
   unfold Disc Nb
   zfdef
 
@@ -118,10 +118,10 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
   have hWo := isOrdinal_aleph1In (M := N)
   have hP := discs_mem hT
   have hTr := ran_mem hT
-  have hΦ := isFins_b3FinSubsetsIn hW
-  have hΦN := b3FinSubsetsIn_mem hW
-  have hE := isFins_b3FinSubsetsIn (prod_mem hw hW)
-  have hEN := b3FinSubsetsIn_mem (prod_mem hw hW)
+  have hΦ := isFins_finSubsetsIn hW
+  have hΦN := finSubsetsIn_mem hW
+  have hE := isFins_finSubsetsIn (prod_mem hw hW)
+  have hEN := finSubsetsIn_mem (prod_mem hw hW)
   have hin := isFunction_of_isFunc hif
   have hic {c : ZFSet.{u}} (hc : c ∈ aleph1In N) : apply i c ∈ discs N T :=
     hAa.1 (apply_mem_codomain hif hc)
@@ -137,7 +137,7 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
       exact ⟨n, by rwa [apply_eq_of_mem hin hF]⟩
     · obtain ⟨h₁, h₂⟩ := ZFSet.pair_mem_prod.mp ((mem_discs.mp (hic hc)).1 hn)
       exact ⟨hc, h₁, _, hic hc, hip hc, n, h₂, hn⟩
-  have hDf {c : ZFSet.{u}} (hc : c ∈ aleph1In N) : ∃ G ∈ b3FinSubsetsIn N (aleph1In N),
+  have hDf {c : ZFSet.{u}} (hc : c ∈ aleph1In N) : ∃ G ∈ finSubsetsIn N (aleph1In N),
       ∀ x, x ∈ G ↔ ZFSet.pair c x ∈ D := by
     obtain ⟨G, hG, hGm⟩ := hΦ.exists_eq (finite_points (mem_discs.mp (hic hc)).2.1) fun x ⟨n, hn⟩ ↦
       (ZFSet.pair_mem_prod.mp ((mem_discs.mp (hic hc)).1 hn)).1
@@ -146,8 +146,8 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
     ⟨_, isLimitOrdinal_aleph1In.2.2 β hβ, ZFSet.mem_insert _ _⟩
   -- the number of points can be fixed, and the points form a Δ-system
   obtain ⟨k, hk, hku⟩ := exists_unbounded_piece (N := N) hw isCountableIn_omega hW
-    (R := fun k c ↦ ∃ G ∈ b3FinSubsetsIn N (aleph1In N), (∀ x ∈ aleph1In N, ZFSet.pair c x ∈ D →
-      x ∈ G) ∧ Fits (b3FinSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N))) k G) (by
+    (R := fun k c ↦ ∃ G ∈ finSubsetsIn N (aleph1In N), (∀ x ∈ aleph1In N, ZFSet.pair c x ∈ D →
+      x ∈ G) ∧ Fits (finSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N))) k G) (by
         unfold Definable2 Fits; zfdef) hu subset_rfl fun c hc ↦ by
       obtain ⟨G, hG, hGm⟩ := hDf hc
       obtain ⟨k, hk⟩ := ((hΦ G).mp hG).2.exists_encard_eq_coe
@@ -155,8 +155,8 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
         (fits_iff hE ((hΦ G).mp hG).1 ((hΦ G).mp hG).2).mpr hk.le⟩
   have hkN := trans hw hk
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-  let J₁ := ZFSet.sep (fun c ↦ ∃ G ∈ b3FinSubsetsIn N (aleph1In N), (∀ x ∈ aleph1In N,
-    ZFSet.pair c x ∈ D → x ∈ G) ∧ Fits (b3FinSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N)))
+  let J₁ := ZFSet.sep (fun c ↦ ∃ G ∈ finSubsetsIn N (aleph1In N), (∀ x ∈ aleph1In N,
+    ZFSet.pair c x ∈ D → x ∈ G) ∧ Fits (finSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N)))
       (zfNat.{u} k) G) (aleph1In N)
   have hJ₁ : J₁ ∈ N := sep_mem' hW (by unfold Fits; zfdef)
   obtain ⟨J, hJ, hJJ, hJu, r, hr, hrJ, hrt⟩ := exists_root hD hJ₁ ZFSet.sep_subset
@@ -316,7 +316,7 @@ theorem not_existsDenseSystemIn_of_martinAxiomAleph1In (hMA : MartinAxiomAleph1I
   have hW := aleph1In_mem (M := N)
   have hWo := isOrdinal_aleph1In (M := N)
   have hP := discs_mem hT
-  have hE := isFins_b3FinSubsetsIn (prod_mem hW hw)
+  have hE := isFins_finSubsetsIn (prod_mem hW hw)
   obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hm⟩ := Filling.exists_dense_family (discPoset hT)
     (R := fun γ F ↦ ∃ x ∈ aleph1In N, γ ∈ x ∧ ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair x n ∈ F)
     (by unfold Definable2; zfdef) fun γ hγ F hF ↦ by
@@ -349,8 +349,8 @@ theorem not_existsDenseSystemIn_of_martinAxiomAleph1In (hMA : MartinAxiomAleph1I
       exact ⟨_, ZFSet.mem_sep.mpr ⟨hF', b, hb, hbK γ (.inl rfl), _, zfNat_mem_omega n,
         ZFSet.mem_insert _ _⟩, (le_iff hT).mpr ⟨hF', hF, fun p hp ↦ ZFSet.mem_insert_of_mem _ hp⟩⟩
   obtain ⟨H, hH, hHP, -, -, hd, hHD⟩ := hMA (discPoset hT) (hasCCC hT h)
-    (hasInjectionIn_trans hP (b3FinSubsetsIn_mem (prod_mem hW hw)) hW
-      (hasInjectionIn_of_subset hP ZFSet.sep_subset) (b3_hasInjectionIn_finSubsetsIn
+    (hasInjectionIn_trans hP (finSubsetsIn_mem (prod_mem hW hw)) hW
+      (hasInjectionIn_of_subset hP ZFSet.sep_subset) (hasInjectionIn_finSubsetsIn
         (prod_mem hW hw) hW isCardinalIn_aleph1In omega_subset_aleph1In
           (hasInjectionIn_prod_of_bounds hW isCardinalIn_aleph1In omega_subset_aleph1In hW hw
             (hasInjectionIn_refl hW) (hasInjectionIn_of_subset hw omega_subset_aleph1In))))

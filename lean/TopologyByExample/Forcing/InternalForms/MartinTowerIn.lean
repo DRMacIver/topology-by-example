@@ -175,8 +175,8 @@ private theorem mem_of_pair_mem {A C F₀ F₁ : ZFSet.{u}} (hA : A ∈ M) (hC :
     (h : ZFSet.pair F₀ F₁ ∈ nsvPosetP M A C) : F₀ ∈ M ∧ F₁ ∈ M := by
   obtain ⟨F₀', h₀, F₁', h₁, he, -⟩ := (mem_nsvPoset_P hA hC).mp h
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨((mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC)).mp h₀).1,
-    ((mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC)).mp h₁).1⟩
+  exact ⟨((mem_finSubsetsIn (nsvTriplesIn_mem hC)).mp h₀).1,
+    ((mem_finSubsetsIn (nsvTriplesIn_mem hC)).mp h₁).1⟩
 
 private theorem centredAt_iff {A C : ZFSet.{u}} (hA : A ∈ M) (hC : C ∈ M) :
     CentredAt M (nsvPosetP M A C) ZFSet.omega ↔ nsvIsSigmaCentredIn M (nsvPoset M A C hA hC) := by
@@ -185,7 +185,7 @@ private theorem centredAt_iff {A C : ZFSet.{u}} (hA : A ∈ M) (hC : C ∈ M) :
     forall₂_congr fun n _ ↦ ?_
   constructor
   · intro h F hF hn
-    obtain ⟨hFM, hs, hf⟩ := (mem_nsvFinSubsetsIn hP).mp hF
+    obtain ⟨hFM, hs, hf⟩ := (mem_finSubsetsIn hP).mp hF
     obtain ⟨K₀, -, K₁, -, hK, h⟩ := h F hFM
       ⟨hs, (isFiniteIn_iff_exists_hasInjectionIn_omega hFM).mp hf⟩ hn
     refine ⟨_, hK, fun p hp ↦ ?_⟩
@@ -193,7 +193,7 @@ private theorem centredAt_iff {A C : ZFSet.{u}} (hA : A ∈ M) (hC : C ∈ M) :
     obtain ⟨h₀, h₁⟩ := mem_of_pair_mem hA hC (hs hp)
     exact (nsvPoset_le_iff hA hC hK (hs hp)).mpr (h F₀ h₀ F₁ h₁ hp)
   · intro h F hFM ⟨hs, hf⟩ hn
-    obtain ⟨r, hr, h⟩ := h F ((mem_nsvFinSubsetsIn hP).mpr
+    obtain ⟨r, hr, h⟩ := h F ((mem_finSubsetsIn hP).mpr
       ⟨hFM, hs, (isFiniteIn_iff_exists_hasInjectionIn_omega hFM).mpr hf⟩) hn
     obtain ⟨K₀, -, K₁, -, rfl, -⟩ := (mem_nsvPoset_P hA hC).mp hr
     obtain ⟨h₀, h₁⟩ := mem_of_pair_mem hA hC hr

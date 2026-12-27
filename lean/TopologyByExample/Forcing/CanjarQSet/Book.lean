@@ -45,7 +45,7 @@ structure Input (M₀ M : CTM.{u}) (d : EscapeData.{u}) (A : ZFSet.{u}) : Prop w
   /-- Labels come from the starting model. -/
   labels : d.Z = powersetIn M₀.carrier ZFSet.omega
   /-- Finite subsets of `ω` from the starting model. -/
-  finite : d.F = b3FinSubsetsIn M₀.carrier ZFSet.omega
+  finite : d.F = finSubsetsIn M₀.carrier ZFSet.omega
   /-- The increasing family belongs to the larger model. -/
   mem : A ∈ M.carrier
   /-- Increasing modulo finite sets. -/
@@ -109,20 +109,20 @@ theorem Input.exists_formula (h : Input M₀ M d A) (hCH : CHIn M.carrier) :
 
 /-- The parameters of the nice relations belong to the model. -/
 theorem Input.niceParams_mem (h : Input M₀ M d A) (hI : I ∈ M.carrier) :
-    ∀ x ∈ niceParams d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I, x ∈ M.carrier := by
+    ∀ x ∈ niceParams d (finSubsetsIn M.carrier (aleph1In M.carrier)) I, x ∈ M.carrier := by
   have hd := h.data
   simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-  exact ⟨hd.W, hd.Z, hd.F, b3FinSubsetsIn_mem aleph1In_mem, hI, omega_mem, empty_mem _,
+  exact ⟨hd.W, hd.Z, hd.F, finSubsetsIn_mem aleph1In_mem, hI, omega_mem, empty_mem _,
     prod_mem hd.W hI⟩
 
 /-- There is an iteration whose stages are nice, or are locally compatible and are labelled stages
 if the family is unbounded with labels. The second case occurs at arbitrarily late stages. -/
 theorem Input.exists_iteration (h : Input M₀ M d A) (hGCH : GCHIn M.carrier) (hI : I ∈ M.carrier)
     (s : Prop) :
-    ∃ B : Book M, B.Returns d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s ∧
+    ∃ B : Book M, B.Returns d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s ∧
       (∀ β, ∀ hβ : β ∈ aleph2In M.carrier,
         (∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-          Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
+          Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
             (B.rel hβ K)) ∨ CompatibleAt B d A hβ) ∧
       ∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier,
         γ ∈ α ∧ CompatibleAt B d A hα := by

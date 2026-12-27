@@ -96,7 +96,7 @@ theorem not_provable_zfc_dominatingNumberEqAleph1 :
 theorem not_provable_zfc_not_dominatingNumberEqAleph1 :
     ¬ Provable zfcTheory (.not dominatingNumberEqAleph1Sentence) :=
   not_provable_zfc_not_of_ctm <|
-    let ⟨M, hCH, _⟩ := exists_ctm_model1_L_profile.{0}
+    let ⟨M, hCH, _⟩ := exists_ctm_constructible_profile.{0}
     ⟨M, satisfies_dominatingNumberEqAleph1Sentence_iff.mpr
       (chIn_implies_dominatingNumberEqAleph1In hCH)⟩
 

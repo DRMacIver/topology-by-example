@@ -80,8 +80,8 @@ theorem Along.subset (hb : Along h B C) (hd : Along h D E) (H : IsoPair V θ K�
 
 /-- Finite sets of paths in matching pools have corresponding images. -/
 theorem along_image (H : IsoPair V θ K₁ K₂ h) (hx : X ∈ V) (hy : Y ∈ V)
-    (hl : ∀ d ∈ X, ∃ c ∈ Y, Lift h d c) (hb : B ∈ b3FinSubsetsIn V X) :
-    ∃ C ∈ b3FinSubsetsIn V Y, Along h B C := by
+    (hl : ∀ d ∈ X, ∃ c ∈ Y, Lift h d c) (hb : B ∈ finSubsetsIn V X) :
+    ∃ C ∈ finSubsetsIn V Y, Along h B C := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff hx).mp hb
   let C := ZFSet.sep (fun c ↦ ∃ d ∈ B, Lift h d c) Y
   have hc : Set.Finite {x | x ∈ C} := by
@@ -96,8 +96,8 @@ theorem along_image (H : IsoPair V θ K₁ K₂ h) (hx : X ∈ V) (hy : Y ∈ V)
 
 /-- Finite sets of paths in matching pools have corresponding preimages. -/
 theorem along_preimage (H : IsoPair V θ K₁ K₂ h) (hx : X ∈ V) (hy : Y ∈ V)
-    (hl : ∀ c ∈ Y, ∃ d ∈ X, Lift h d c) (hc : C ∈ b3FinSubsetsIn V Y) :
-    ∃ B ∈ b3FinSubsetsIn V X, Along h B C := by
+    (hl : ∀ c ∈ Y, ∃ d ∈ X, Lift h d c) (hc : C ∈ finSubsetsIn V Y) :
+    ∃ B ∈ finSubsetsIn V X, Along h B C := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff hy).mp hc
   let B := ZFSet.sep (fun d ↦ ∃ c ∈ C, Lift h d c) X
   have hb : Set.Finite {x | x ∈ B} := by

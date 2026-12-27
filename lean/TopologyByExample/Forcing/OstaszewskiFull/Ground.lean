@@ -40,7 +40,7 @@ private theorem exists_below (hs : s ∈ codes M) (hsb : Below s d ZFSet.omega) 
   have hWo := isOrdinal_aleph1In (M := M)
   have hdd {β : ZFSet.{u}} (hβ : β ∈ d) := hWo.isTransitive.mem_trans hβ hd
   obtain ⟨t, ht⟩ := exists_decode (prod_mem aleph1In_mem omega_mem) (M := M) (z := s) (by
-    rw [mem_nsvFinSubsetsIn (prod_mem aleph1In_mem omega_mem), ← mem_b3FinSubsetsIn
+    rw [mem_finSubsetsIn (prod_mem aleph1In_mem omega_mem), ← mem_finSubsetsIn
       (prod_mem aleph1In_mem omega_mem)]
     exact hs)
   have hmem {p : ZFSet.{u}} (hp : p ∈ s) : ∃ q ∈ t, q.1.toZFSet ∈ d ∧
@@ -129,7 +129,7 @@ private theorem exists_list {D : ZFSet.{u}} (hD : D ∈ M)
   obtain ⟨f, hf, hff⟩ : HasSurjectionIn M (aleph1In M) (finSets M) :=
     hasSurjectionIn_of_hasInjectionIn finSets_mem h1
       (mem_finSets.mpr ⟨ZFSet.empty_subset _, by simp⟩)
-      (b3_hasInjectionIn_finSubsetsIn h1 h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
+      (hasInjectionIn_finSubsetsIn h1 h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
         (hasInjectionIn_refl h1))
   have hrD := ran_mem hD
   have hS := finSets_mem (N := M)

@@ -8,7 +8,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Diamond
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Joint
-import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.CoherentTree.Models
 
 /-!
 # Higher diamond in the tree model
@@ -34,7 +34,7 @@ open Forcing Forcing.TransitiveModel Forcing.CoherentTree
 /-- The last forcing is small enough to preserve all the large diamond instances. -/
 theorem tree_aboveTwo (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) (hd : HighDiamond.AboveTwo N.carrier) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) (hd : HighDiamond.AboveTwo N.carrier) :
     HighDiamond.AboveTwo (N.extend _ hG).carrier :=
   HighDiamond.transfer N _ (hasInjectionIn_trans hS aleph1In_mem aleph2In_mem
     (souslinTree_empty_and_inj hS hT).2 (hasInjectionIn_of_subset aleph1In_mem
@@ -43,39 +43,14 @@ theorem tree_aboveTwo (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
 private theorem ground :
     ∃ (N : CTM.{u}) (S : ZFSet.{u}) (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S),
       HighDiamond.AboveTwo N.carrier ∧
-      MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT) ∧ ¬ CHIn N.carrier ∧
+      MartinAxiomFor N.carrier (souslinTreePoset S hS hT) ∧ ¬ CHIn N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier := by
   obtain ⟨M, hL, hGCH, -, hD⟩ := exists_ctm_constructible.{u}
   obtain ⟨S, hS, hT, -⟩ := SouslinPair.diamondIn_exists_merging_souslin hD
-  let T := b3SouslinTreePoset S hS hT
-  have hTc : HasCCC M.carrier T := b3SouslinTreePoset_hasCCC S hS hT
-  obtain ⟨θ, Λ, f, g, hC⟩ := exists_isCode T (souslinTree_empty_and_inj hS hT).2
-  obtain ⟨b, hb, hbf, hgood, hhit⟩ := FilteredBook.exists_book hGCH (definable3_twistGood hC.mem')
-  have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
-  have hst : StagesProdCCC hb hbf T := stagesProdCCC_of_twistGood hb hbf hC hgood
+  obtain ⟨P, -, hPi, h⟩ := CoherentTree.exists_martinAxiomFor_extension M hGCH hS hT
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let N := (M.extend P hG).carrier
-  have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  have hTN : IsBinarySouslinTreeIn N S :=
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M P hS hT
-      (fsIter_prod_hasCCC hb hbf hTc hst _ hκ) hG
-  have hMA : MartinAxiomFor N (b3SouslinTreePoset S (hs hS) hTN) :=
-    martinAxiomFor_extension hb hbf hC hTc hst hhit hG
-  have hMAs : b3MAaleph1SigmaCentred N := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S (hs hS) hTN))
-  have hCH : ¬ CHIn N := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs
-      (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  exact ⟨M.extend P hG, S, hs hS, hTN, HighDiamond.from_constructible M hL P
-    hasInjectionIn_fsDomain_aleph2 hG, hMA, hCH, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2⟩
+  obtain ⟨hSN, hTN, hMA, hCH, hc, hp⟩ := h G hG
+  exact ⟨M.extend P hG, S, hSN, hTN, HighDiamond.from_constructible M hL P hPi hG, hMA, hCH, hc, hp⟩
 
 /-- A common model for the two lower bounds, both tree principles, the
 power equalities and the higher diamond instances. -/
@@ -83,18 +58,18 @@ theorem jointDiamond :
     ∃ M : CTM.{0}, Satisfies M.carrier arithmeticConsistent.sentence ∧
       Satisfies M.carrier HighDiamond.consistent.sentence := by
   obtain ⟨N, S, hS, hT, hd, hMA, hCH, hc2, hpow⟩ := ground.{0}
-  let P := b3SouslinTreePoset S hS hT
-  have hP : HasCCC N.carrier P := b3SouslinTreePoset_hasCCC S hS hT
-  have hMAs : b3MAaleph1SigmaCentred N.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ hP)
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc2
+  let P := souslinTreePoset S hS hT
+  have hP : HasCCC N.carrier P := souslinTreePoset_hasCCC S hS hT
+  have hMAs : MartinAxiomAleph1SigmaCentredIn N.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ hP)
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc2
   have ht : ¬ TowerNumberEqAleph1In N.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
         (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSC))
   obtain ⟨G, hG, -⟩ := exists_generic N P P.one_mem_P
   refine ⟨N.extend P hG, satisfies_arithmetic N hS hT hG
-    (b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
+    (ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
     (fun h ↦ ht (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In h)) hc2 hpow, ?_⟩
   exact HighDiamond.satisfies (tree_aboveTwo N hS hT hG hd)
 

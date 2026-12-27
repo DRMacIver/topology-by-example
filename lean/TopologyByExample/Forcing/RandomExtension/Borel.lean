@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+public import TopologyByExample.Forcing.Examples.StemForcing.Model
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
@@ -25,8 +25,8 @@ particular random reals preserve a failure of the conjecture. This is applied to
 one of Martin's axiom for σ-centred posets and one given by a finite-support iteration.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver. The proof of `exists_ctm_model7b_predicts` is adapted from
-`Forcing/Examples/SigmaCentredModel7b.lean`, written by Gemini (Google's AI model).
+David R. MacIver. The proof of `exists_ctm_souslin_predicts` is adapted from
+`Forcing/Examples/StemForcing/Model.lean`, written by Gemini (Google's AI model).
 -/
 
 public section
@@ -107,7 +107,7 @@ theorem exists_ctm_random_over_large_bounding_not_borelIn :
     ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
       ¬ BorelIn N.carrier := by
-  obtain ⟨M, hS, hMA, hCH, hc, hp, -, -, hb, -⟩ := exists_ctm_model7a_st_ma_sigma_centred.{u}
+  obtain ⟨M, hS, hMA, hCH, hc, hp, -, -, hb, -⟩ := exists_ctm_st_ma_sigma_centred.{u}
   obtain ⟨G, hG, -⟩ := exists_generic M (randomAleph2 M) (randomAleph2 M).one_mem_P
   have hB := randomPoset_not_borelIn M _ _ hG (not_borelIn_of_not_meagreCoveringEqAleph1In
       (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hMA hCH))
@@ -131,19 +131,19 @@ open BorelIn
 /-- Conditions whose stems take prescribed values at `0`. -/
 private theorem exists_stem_fun {M : Set ZFSet.{u}} [TransitiveModel M] {e : ZFSet.{u}}
     (he : e ∈ M) (hs : IsSurjection (aleph1In M)
-      (ZFSet.prod (ZFSet.prod (b3FinSubsetsIn M ZFSet.omega) (finSeqs ZFSet.omega))
+      (ZFSet.prod (ZFSet.prod (finSubsetsIn M ZFSet.omega) (finSeqs ZFSet.omega))
         (aleph1In M)) e) :
     ∃ c ∈ M, ZFSet.IsFunc ZFSet.omega (aleph1In M) c ∧ ∀ k : ℕ, ∃ t ∈ finSeqs ZFSet.omega,
       ZFSet.pair ∅ (zfNat k) ∈ t ∧
         ZFSet.pair (apply c (zfNat k)) (ZFSet.pair (ZFSet.pair ∅ t) ∅) ∈ e := by
-  let S := ZFSet.prod (b3FinSubsetsIn M ZFSet.omega) (finSeqs ZFSet.omega)
+  let S := ZFSet.prod (finSubsetsIn M ZFSet.omega) (finSeqs ZFSet.omega)
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have hT : finSeqs ZFSet.omega ∈ M := finSeqs_mem_of_mem hW
-  have hS : S ∈ M := prod_mem (b3FinSubsetsIn_mem hW) hT
+  have hS : S ∈ M := prod_mem (finSubsetsIn_mem hW) hT
   have hSO : ZFSet.prod S (aleph1In M) ∈ M := prod_mem hS aleph1In_mem
   have h01 : (∅ : ZFSet.{u}) ∈ aleph1In M := omega_subset_aleph1In ZFSet.omega_zero
-  have h0F : (∅ : ZFSet.{u}) ∈ b3FinSubsetsIn M ZFSet.omega :=
-    (mem_b3FinSubsetsIn hW).mpr ⟨empty_mem M, ZFSet.empty_subset _, isFiniteIn_empty⟩
+  have h0F : (∅ : ZFSet.{u}) ∈ finSubsetsIn M ZFSet.omega :=
+    (mem_finSubsetsIn hW).mpr ⟨empty_mem M, ZFSet.empty_subset _, isFiniteIn_empty⟩
   have hP : Definable2 M (fun k ξ ↦ ∃ t ∈ finSeqs ZFSet.omega, ∃ s ∈ S,
       ∃ q ∈ ZFSet.prod S (aleph1In M), s = ZFSet.pair ∅ t ∧ q = ZFSet.pair s ∅ ∧
         ZFSet.pair ∅ k ∈ t ∧ ZFSet.pair ξ q ∈ e) := by
@@ -222,7 +222,7 @@ private theorem exists_guess (M : CTM.{u}) {book α s c : ZFSet.{u}} (hb : book 
       (by simp [hW, hWW, hA, hFM, P.le_mem, hs, hc, aleph1In_mem, aleph2In_mem,
         TransitiveModel.trans hW (zfNat_mem_omega N)])).of_iff fun _ _ ↦ Iff.rfl) P.P_mem
   by_contra hno
-  obtain ⟨r, hr, -, hrE⟩ := b3_exists_cond_avoiding_of_generic P hG hG.one_mem hE
+  obtain ⟨r, hr, -, hrE⟩ := exists_cond_avoiding_of_generic P hG hG.one_mem hE
     fun p hp hpG ↦ by
       obtain ⟨-, n, hn, k, hk, z, hz, rfl, hNn, ⟨A, -, hzA, w, hw, hpw⟩, i, -, hni, ξ, -, hkξ,
         hiξ⟩ := ZFSet.mem_sep.mp hp
@@ -267,14 +267,12 @@ private theorem exists_guess (M : CTM.{u}) {book α s c : ZFSet.{u}} (hb : book 
 
 /-- After the finite-support iteration of the stem forcings, every family of `ℵ₁` functions is
 predicted along every function. -/
-theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈ M.carrier)
+theorem stemForcing_book_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (he : e ∈ M.carrier) (hes : IsSurjection (aleph1In M.carrier)
-      (ZFSet.prod (ZFSet.prod (b3FinSubsetsIn M.carrier ZFSet.omega) (finSeqs ZFSet.omega))
+      (ZFSet.prod (ZFSet.prod (finSubsetsIn M.carrier ZFSet.omega) (finSeqs ZFSet.omega))
         (aleph1In M.carrier)) e)
-    (hgood : ∀ γ ∈ aleph2In M.carrier,
-      b3FSStage7bGood M.carrier e γ (fsIterLe M.carrier book γ) (apply book γ) ∧
-        FSStageGood M.carrier γ (fsIterLe M.carrier book γ) (apply book γ)) {G : Set ZFSet.{u}}
+    (hbook : IsStemIteration M hb hbf e) {G : Set ZFSet.{u}}
     (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
       (ZFSet.mem_insert _ _)) G) :
     ∀ X ∈ (M.extend _ hG).carrier, X ⊆ omegaFunsIn (M.extend _ hG).carrier →
@@ -314,9 +312,9 @@ theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈
     have hγ := apply_mem_codomain hsf (zfNat_mem_omega n)
     have hGγ := fsIter_generic_restrict hb hbf hω2Ins (ZFSet.mem_insert_of_mem _ hγ)
       (isOrdinal_aleph2In.isTransitive _ hγ) hG
-    obtain ⟨-, hH1, -, -, hdir, -⟩ := fsIter_stage_filter_basic M hb hbf hγ (hgood _ hγ).2 hG
-    have hp := b3_all_generics_of_local7bGood M hb hbf hγ he (apply_mem_codomain hbf hγ)
-      (hgood _ hγ).1 hGγ hGγ.one_mem
+    obtain ⟨-, hH1, -, -, hdir, -⟩ := fsIter_stage_filter_basic M hb hbf hγ
+      (hbook.stageGood he hes hγ).choose hG
+    have hp := hbook _ hγ _ hGγ
     have hH (i : ℕ) (hi : ∃ p ∈ G, ZFSet.pair (apply s (zfNat n)) (apply c (zfNat i)) ∈ p) :
         apply c (zfNat i) ∈ ZFSet.sep (fun ξ ↦ ∃ p ∈ genericSet P G,
           ZFSet.pair (apply s (zfNat n)) ξ ∈ p) (aleph1In M.carrier) :=
@@ -327,8 +325,8 @@ theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈
     obtain ⟨y, hy, -⟩ := hes.1.2 ζ hζ1
     obtain ⟨st, hst, η, hη, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hes.1.1 hy)).2
     obtain ⟨s', hs', t', ht', rfl⟩ := ZFSet.mem_prod.mp hst
-    have h0F : (∅ : ZFSet.{u}) ∈ b3FinSubsetsIn M.carrier ZFSet.omega :=
-      (mem_b3FinSubsetsIn hW).mpr ⟨empty_mem _, ZFSet.empty_subset _, isFiniteIn_empty⟩
+    have h0F : (∅ : ZFSet.{u}) ∈ finSubsetsIn M.carrier ZFSet.omega :=
+      (mem_finSubsetsIn hW).mpr ⟨empty_mem _, ZFSet.empty_subset _, isFiniteIn_empty⟩
     have h01 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
     have hin (i : ℕ) (hi : ZFSet.pair ζ (apply c (zfNat i)) ∈ fsEvalRel M.carrier
         (apply book (apply s (zfNat n))) (genericSet (fsIterPoset M.carrier book hb hbf
@@ -392,7 +390,8 @@ theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈
       obtain ⟨m, h, h'⟩ := hbs n
       exact h'.symm.trans (congrArg a h.symm)
     exact this ▸ hb
-  obtain ⟨n, hn, h⟩ := exists_guess M hb hbf (fun γ hγ ↦ (hgood γ hγ).2) hα hs hsf hlt hsub hc hcf
+  obtain ⟨n, hn, h⟩ := exists_guess M hb hbf (fun γ hγ ↦ (hbook.stageGood he hes hγ).choose)
+    hα hs hsf hlt hsub hc hcf
     hG hGα hcomp N
   exact ⟨n, hn, hgs n _ h⟩
 
@@ -400,7 +399,7 @@ end Iteration
 
 /-- A model of `ℵ₁ < 𝔰`, `ℵ₁ < 𝔟` and `𝔠 = ℵ₂ < 2^ℵ₁` with a Souslin tree, in which every family
 of `ℵ₁` functions is predicted along every function. -/
-theorem exists_ctm_model7b_predicts :
+theorem exists_ctm_souslin_predicts :
     ∃ M : CTM.{u}, ExistsBinarySouslinTreeIn M.carrier ∧
       ¬ SplittingNumberEqAleph1In M.carrier ∧ ¬ BoundingNumberEqAleph1In M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧ ¬ PowerAleph1EqContinuumIn M.carrier ∧
@@ -408,8 +407,8 @@ theorem exists_ctm_model7b_predicts :
         HasInjectionIn M.carrier X (aleph1In M.carrier) →
         ∀ f : ℕ → ℕ, BorelIn.code.{u} f ∈ M.carrier →
           ∃ g : ℕ → ℕ, BorelIn.code.{u} g ∈ M.carrier ∧ BorelIn.Predicts X f g := by
-  obtain ⟨M, book, e, hb, hbf, G, hG, he, hes, hgood, hST, hs, hB, hc, hp, -⟩ :=
-    exists_ctm_model7b_iteration.{u}
-  exact ⟨_, hST, hs, hB, hc, hp, book7b_exists_predicts M hb hbf he hes hgood hG⟩
+  obtain ⟨M, book, e, hb, hbf, G, hG, he, hes, hbook, hST, hs, hB, hc, hp, -⟩ :=
+    exists_ctm_stemForcing_iteration.{u}
+  exact ⟨_, hST, hs, hB, hc, hp, stemForcing_book_predicts M hb hbf he hes hbook hG⟩
 
 end TopologyByExample.Forcing

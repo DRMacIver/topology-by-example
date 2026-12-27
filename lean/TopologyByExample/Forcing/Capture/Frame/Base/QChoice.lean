@@ -58,14 +58,14 @@ theorem count_test (h : Algebra S B) (hs : Stored V S B)
 /-- The level and label constraints, without the extra restrictions. -/
 def Accept (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
     (Y a q w : ZFSet.{u}) : Prop :=
-  q ∈ ZFSet.omega ∧ w ∈ pool V ∧ ∃ j ∈ ZFSet.omega, ∃ O ∈ b3FinSubsetsIn V ZFSet.omega,
+  q ∈ ZFSet.omega ∧ w ∈ pool V ∧ ∃ j ∈ ZFSet.omega, ∃ O ∈ finSubsetsIn V ZFSet.omega,
     w = ZFSet.pair j O ∧ Piece D Y a q j O
 
 /-- The constraint is definable with the finite set of indices as a variable. -/
 theorem accept_def (hmv : M ⊆ V) (D : Params M) (hy : Y ∈ V) :
     Definable3 V (Accept V D Y) := by
   have hω := omega_mem (M := V)
-  have ho := b3FinSubsetsIn_mem hω
+  have ho := finSubsetsIn_mem hω
   have hβ := hmv D.β_mem
   have he := hmv D.E_mem
   have hw := pool_mem (V := V)
@@ -76,7 +76,7 @@ theorem accept_def (hmv : M ⊆ V) (D : Params M) (hy : Y ∈ V) :
 theorem accept_test (hmv : M ⊆ V) (h : Algebra S B) (hs : Stored V S B)
     (D : Params M) (hy : Y ∈ V) (ha : a ∈ V) : Binary S B (Accept V D Y a) := by
   have hω := omega_mem (M := V)
-  have ho := b3FinSubsetsIn_mem hω
+  have ho := finSubsetsIn_mem hω
   have hβ := hmv D.β_mem
   have he := hmv D.E_mem
   unfold Accept Piece
@@ -140,7 +140,7 @@ theorem Chosen.unique {w' : ZFSet.{u}} (hw : Chosen V D Y e H a z q w)
 
 /-- The components of a chosen piece. -/
 theorem Chosen.piece (hw : Chosen V D Y e H a z q (ZFSet.pair j O)) :
-    j ∈ ZFSet.omega ∧ O ∈ b3FinSubsetsIn V ZFSet.omega ∧ Piece D Y a q j O := by
+    j ∈ ZFSet.omega ∧ O ∈ finSubsetsIn V ZFSet.omega ∧ Piece D Y a q j O := by
   obtain ⟨j', hj, O', ho, hh, hp⟩ := hw.1.2.2
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hh
   exact ⟨hj, ho, hp⟩

@@ -43,7 +43,7 @@ inductive IsIterand (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) (Q : ForcingPos
   | split {d g : ZFSet.{u}} (hd : d ∈ N.carrier) (hg : g ∈ N.carrier)
       (h : Q = F.E.poset N.carrier hN hd hg)
   | tree {T : ZFSet.{u}} (hT : T ∈ N.carrier) (hTS : IsBinarySouslinTreeIn N.carrier T)
-      (h : Q = b3SouslinTreePoset T hT hTS)
+      (h : Q = souslinTreePoset T hT hTS)
   | one (h : Q = onePoset N.carrier)
 
 /-- The properties of the last model of the iteration. -/

@@ -16,9 +16,9 @@ model keeps this property in a finite support iteration of posets of any size an
 provided that each iterand keeps it. An iterand keeps it if each name for an infinite set of natural
 numbers has countably many test sets.
 
-* `Frame.eventuallySplits_of_steps`: the limit stages keep the property.
-* `Frame.step_of_test_sets`: a stage with test sets keeps the property.
-* `Frame.IsHechlerBook.eventuallySplits`: the iteration of Hechler forcing keeps the property.
+* `FSFrame.eventuallySplits_of_steps`: the limit stages keep the property.
+* `FSFrame.step_of_test_sets`: a stage with test sets keeps the property.
+* `FSFrame.IsHechlerBook.eventuallySplits`: the iteration of Hechler forcing keeps the property.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerIteration.Preserve` and
 `TopologyByExample.Forcing.HechlerQSet.Preserve`.
@@ -35,19 +35,10 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel Hechler
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
-
-omit hb hbf in
-/-- Successors of the members of a stage are stages. -/
-theorem succ_stage {α γ : ZFSet.{u}} (hα : α ∈ insert I.L I.L) (hγ : γ ∈ α) :
-    insert γ γ ∈ insert I.L I.L := by
-  have h := FSCond.succ_mem_insert (I.ordinal hα) hγ
-  rcases ZFSet.mem_insert_iff.mp h with h | h
-  · rwa [h]
-  · exact I.stage_of_mem hα h
 
 /-- Every set of natural numbers has a code with countably many conditions for each number. -/
 private theorem exists_code {α x : ZFSet.{u}} (hα : α ∈ insert I.L I.L)
@@ -152,7 +143,7 @@ private theorem hit_of_rows {α Γ B S : ZFSet.{u}}
       rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
       · exact hγα
       · exact hoα.isTransitive _ hγα hx
-    have hδ := I.succ_stage hα hγα
+    have hδ := (I.succ_stage hα hγα).1
     obtain ⟨r, hr, hrp, hrq⟩ := hG.directed hp hqG
     have hqα := (hΓ.sub j q hjq).2
     have h2 := I.iter_le_restrict hα hδ hs hrp
@@ -233,7 +224,7 @@ private theorem limit {A α : ZFSet.{u}} (hA : A ∈ M.carrier)
     (hsub hS) (let ⟨e, he, hi⟩ := hSc; ⟨e, hsub he, hi⟩) hW fun γ hγS hoW ↦ by
       obtain ⟨j₀, hj₀, -, hj₀W⟩ := hoW ∅ ZFSet.omega_zero
       have hγα := ((hWm hγS hj₀).mp hj₀W).1
-      have hδ := I.succ_stage hα hγα
+      have hδ := (I.succ_stage hα hγα).1
       have hK := I.iter_generic_restrict hb hbf hα hδ (hle hγα) hG
       let K := {p | p ∈ G ∧ p ∈ I.conds (insert γ γ)}
       have hsubK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
@@ -275,7 +266,7 @@ private theorem limit {A α : ZFSet.{u}} (hA : A ∈ M.carrier)
       fun j hj h ↦ ⟨h.1, ((hWm hγS hj).mp h.2).2⟩
     obtain ⟨q, hqG, hq⟩ := (hΓx j hj).mp hjx
     exact (hWm hγS hj).mpr ⟨hγα, q, hq,
-      (I.restrict_mem_res hb hbf hG (hle hγα) (I.succ_stage hα hγα) hqG).1⟩
+      (I.restrict_mem_res hb hbf hG (hle hγα) (I.succ_stage hα hγα).1 hqG).1⟩
 
 /-- A stage keeps an eventually splitting sequence if each name for an infinite set of natural
 numbers in its iterand has countably many test sets in the previous model. Here `Neg` and `Pos`
@@ -323,7 +314,7 @@ theorem step_of_test_sets {A β : ZFSet.{u}} (hA : A ∈ M.carrier) (hβ : β �
   have hfn {p : ZFSet.{u}} (hp : p ∈ P.P) := ((I.mem_conds hαM).mp hp).2.2.1
   have hval {p ξ : ZFSet.{u}} (hp : p ∈ P.P) (h : ZFSet.pair β ξ ∈ p) : ξ ∈ I.W :=
     (ZFSet.pair_mem_prod.mp (((I.mem_conds hαM).mp hp).2.1 h)).2
-  have hRO : R ⊆ ZFSet.prod (I.W) (I.W) := ZFSet.sep_subset
+  have hRO : R ⊆ ZFSet.prod (I.W) (I.W) := nameValue_subset
   have h0 : (∅ : ZFSet.{u}) ∈ I.W := I.zero
   -- the two relations between numbers and conditions of the last iterand
   let Neg := ZFSet.sep (fun x ↦ ∃ j ∈ ZFSet.omega.{u}, ∃ ξ ∈ I.W,
@@ -505,8 +496,8 @@ theorem IsHechlerBook.eventuallySplits {hb : book ∈ M.carrier}
   exact I.step_of_test_sets hb hbf hA hβ hδ (h.ccc _) (h.ccc _) (h β hβ).1 hK hL rfl
     (fun _ ↦ hc.refl) (fun _ ↦ hc.le_zero I.zero) (fun _ hn _ hnm hpm hnp _ hex ↦
       Hechler.exists_test_sets hc (subset_genericExtension _ hL.one_mem I.W_mem) he hn hnm hpm hnp
-        ZFSet.sep_subset hex) hs
+        nameValue_subset hex) hs
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

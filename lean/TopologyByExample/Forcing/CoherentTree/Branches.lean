@@ -154,14 +154,14 @@ variable (hS : S ∈ K) (hT : IsBinarySouslinTreeIn K S)
 include hT
 
 /-- **Cofinal branches of a Souslin tree are generic.** -/
-theorem IsBranch.isGeneric (hb : IsBranch K S b) : IsGeneric (b3SouslinTreePoset S hS hT) b := by
-  have hle := @b3SouslinTreePoset_le_iff K _ S hS hT
+theorem IsBranch.isGeneric (hb : IsBranch K S b) : IsGeneric (souslinTreePoset S hS hT) b := by
+  have hle := @souslinTreePoset_le_iff K _ S hS hT
   have hz : (∅ : ZFSet.{u}) ∈ aleph1In K := omega_subset_aleph1In ZFSet.omega_zero
   refine ⟨⟨hb.subset, ?_, fun p q hp hq h ↦ hb.down p hp q hq (hle.mp h).2.2, fun p q hp hq ↦ ?_⟩,
     fun D hD hd ↦ ?_⟩
   · obtain ⟨s, hs, -⟩ := hb.cofinal ∅ hz
-    exact hb.down s hs _ (b2_empty_mem_souslinTree hT) (ZFSet.empty_subset s)
-  · have hr {s} (h : s ∈ b) := (b3SouslinTreePoset S hS hT).le_refl s (hb.subset s h)
+    exact hb.down s hs _ (empty_mem_souslinTree hT) (ZFSet.empty_subset s)
+  · have hr {s} (h : s ∈ b) := (souslinTreePoset S hS hT).le_refl s (hb.subset s h)
     rcases hb.chain p hp q hq with h | h
     · exact ⟨q, hq, hle.mpr ⟨hb.subset q hq, hb.subset p hp, h⟩, hr hq⟩
     exact ⟨p, hp, hr hp, hle.mpr ⟨hb.subset p hp, hb.subset q hq, h⟩⟩
@@ -177,10 +177,10 @@ theorem IsBranch.isGeneric (hb : IsBranch K S b) : IsGeneric (b3SouslinTreePoset
   exact ⟨d, hb.down s hs d hdS hds, hd⟩
 
 /-- A generic filter for a Souslin tree is a cofinal branch. -/
-theorem isBranch_of_isGeneric (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
+theorem isBranch_of_isGeneric (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     IsBranch K S b := by
-  have hle := @b3SouslinTreePoset_le_iff K _ S hS hT
-  refine ⟨hb.subset, fun s hs t ht ↦ b3_souslin_compat_comparable hS hT (hb.compat hs ht),
+  have hle := @souslinTreePoset_le_iff K _ S hS hT
+  refine ⟨hb.subset, fun s hs t ht ↦ souslin_compat_comparable hS hT (hb.compat hs ht),
     fun s hs t ht h ↦ hb.upward hs ht (hle.mpr ⟨hb.subset hs, ht, h⟩), fun α hα ↦ ?_⟩
   obtain ⟨s, hs, h, -⟩ := hb.meets_definable_denseBelow hb.one_mem (Q := fun s ↦ α ⊆ dom s)
     ((((PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).toDefinable1 (M := K) [α]
@@ -315,16 +315,16 @@ end
 /-- **Cofinal branches of a coherent Souslin tree generate the whole extension.** -/
 theorem extend_subset_of_branch (N : CTM.{u}) (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) (hc : Coherent S)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
-    (hb' : IsGeneric (b3SouslinTreePoset S hS hT) b') {c : ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS hT) b)
+    (hb' : IsGeneric (souslinTreePoset S hS hT) b') {c : ZFSet.{u}}
     (hcN : c ∈ (N.extend _ hb).carrier) (hcb : ∀ z, z ∈ c ↔ z ∈ b') :
     (N.extend _ hb).carrier ⊆ (N.extend _ hb').carrier := by
-  have hs (a) (ha : IsGeneric (b3SouslinTreePoset S hS hT) a) :
+  have hs (a) (ha : IsGeneric (souslinTreePoset S hS hT) a) :
       N.carrier ⊆ (N.extend _ ha).carrier :=
     subset_genericExtension _ ha.one_mem
   refine genericExtension_subset_of_mem _ hb.subset (hs b' hb') ?_
   refine IsBranch.sep_mem hT (hs b' hb' hS) hc
-    (ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb)
+    (ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb)
     (isBranch_of_isGeneric hS hT hb) (isBranch_of_isGeneric hS hT hb')
     (genericSet_mem_genericExtension _ hb.toIsFilter) hcN (fun z ↦ mem_genericSet hb.subset) hcb ?_
   have : c = genericSet _ b' := ZFSet.ext fun z ↦ (hcb z).trans (mem_genericSet hb'.subset).symm

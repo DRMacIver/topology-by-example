@@ -71,7 +71,7 @@ private theorem splittingColumnsIn_of_holds {v : UniverseProfile} {W N : CTM.{u}
     Bool.false_ne_true (hv.symm.trans (h.largePower.mpr h'))
 
 /-- **Model 13, the Miller model, with the splitting columns condition.** -/
-theorem exists_ctm_model13_miller_splittingColumns :
+theorem exists_ctm_miller_splittingColumns :
     ∃ N : CTM.{u}, (MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
       MillerApproximationIn N.carrier) ∧ ¬ CHIn N.carrier ∧
       BoundingNumberEqAleph1In N.carrier ∧ ¬ DominatingNumberEqAleph1In N.carrier ∧
@@ -93,7 +93,7 @@ theorem exists_ctm_model13_miller_splittingColumns :
     (splittingColumnsIn_iff hc).mpr ⟨hp, smallTestsIn_miller hCH hG⟩⟩
 
 /-- **Model B, the Sacks model, with the splitting columns condition.** -/
-theorem exists_ctm_modelB_sacks_splittingColumns :
+theorem exists_ctm_sacks_splittingColumns :
     ∃ N : CTM.{u}, ¬ CHIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       PowerAleph1EqContinuumIn N.carrier ∧ ¬ PowerContinuumGeAlephOmegaIn N.carrier ∧
       (DominatingNumberEqAleph1In N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
@@ -175,9 +175,9 @@ theorem realised_sacks_noTree_splittingColumns :
 end TopologyByExample.Forcing.SplittingColumns
 
 assert_standard_axioms
-  TopologyByExample.Forcing.SplittingColumns.exists_ctm_model13_miller_splittingColumns
+  TopologyByExample.Forcing.SplittingColumns.exists_ctm_miller_splittingColumns
 assert_standard_axioms
-  TopologyByExample.Forcing.SplittingColumns.exists_ctm_modelB_sacks_splittingColumns
+  TopologyByExample.Forcing.SplittingColumns.exists_ctm_sacks_splittingColumns
 assert_standard_axioms TopologyByExample.Forcing.SplittingColumns.realised_miller_splittingColumns
 assert_standard_axioms
   TopologyByExample.Forcing.SplittingColumns.realised_miller_noTree_splittingColumns

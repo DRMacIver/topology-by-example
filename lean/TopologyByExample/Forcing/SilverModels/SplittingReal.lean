@@ -161,7 +161,7 @@ private theorem exists_decides {V : Set ZFSet.{u}} [TransitiveModel V] {A f : ZF
   have hnV : zfNat.{u} n ∈ V := trans hω (zfNat_mem_omega n)
   let F := ZFSet.sep (fun i ↦ ∀ b ∈ zfNat.{u} 2, ZFSet.pair i b ∉ f) (zfNat n)
   have hFV : F ∈ V := sep_mem_of_definable (by zfdef) hnV
-  have hF : F ∈ b3FinSubsetsIn V ZFSet.omega := (mem_b3FinSubsetsIn hω).mpr ⟨hFV,
+  have hF : F ∈ finSubsetsIn V ZFSet.omega := (mem_finSubsetsIn hω).mpr ⟨hFV,
     fun i hi ↦ isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) (ZFSet.mem_sep.mp hi).1,
     isFiniteIn_of_subset hFV hnV ZFSet.sep_subset (isFiniteIn_zfNat n)⟩
   let g (j : ZFSet.{u}) := f ∪ bump F j

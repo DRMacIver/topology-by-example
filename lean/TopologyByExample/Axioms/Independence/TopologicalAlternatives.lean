@@ -35,7 +35,7 @@ public def maTopologicalHypotheses :
     ConsistentWithZFC (((𝔠 : Cardinal.{0}) = Cardinal.aleph 2 ∧ (2 : Cardinal.{0}) ^ ℵ₁ = 𝔠) ∧
       MartinsAxiomKappa ℵ₁) :=
   Classical.choice (by
-    obtain ⟨M, -, hc, -, -, -, hp, -, -, -, -, -, -, h⟩ := exists_ctm_model4_ma_aleph1_profile.{0}
+    obtain ⟨M, -, hc, -, -, -, hp, -, -, -, -, -, -, h⟩ := exists_ctm_ma_aleph1_profile.{0}
     exact ((CTM.Witnesses.arithmetic (M := M) hc hp).and
       ⟨martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC,
         satisfies_martinAxiomAleph1Sentence_iff.mpr h⟩).consistent)
@@ -45,7 +45,7 @@ public def sacksTopologicalHypotheses :
     ConsistentWithZFC (((𝔠 : Cardinal.{0}) = Cardinal.aleph 2 ∧ (2 : Cardinal.{0}) ^ ℵ₁ = 𝔠) ∧
       dominatingNumber = ℵ₁ ∧ ExistsLuzinSet ∧ SuslinLine.ExistsBinarySouslinTree) :=
   Classical.choice (by
-    obtain ⟨M, -, hc, hp, -, hd, -, -, -, -, -, hl, -, hs⟩ := exists_ctm_modelB_sacks.{0}
+    obtain ⟨M, -, hc, hp, -, hd, -, -, -, -, -, hl, -, hs⟩ := exists_ctm_sacks.{0}
     exact (CTM.Witnesses.and (M := M) (.arithmetic hc hp)
       (.and (.dominating_eq hd) (.and ⟨existsLuzinSetIndependentOfZFC.toConsistentWithZFC,
         satisfies_existsLuzinSetSentence_iff.mpr hl⟩ (.souslinTree hs)))).consistent)

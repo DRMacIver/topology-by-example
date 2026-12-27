@@ -38,12 +38,12 @@ variable (B : BranchLadder V)
 /-- When a bound is replaced by a later one, only finitely many points
 need to be excepted. -/
 theorem loss (hs : s ∈ B.T) (ht : t ∈ B.T) (hst : s ⊆ t) :
-    ∃ f ∈ b3FinSubsetsIn V (aleph1In V), ∀ i ∈ aleph1In V,
+    ∃ f ∈ finSubsetsIn V (aleph1In V), ∀ i ∈ aleph1In V,
       ZFSet.pair s i ∈ B.A → i ∈ f ∨ ZFSet.pair t i ∈ B.A := by
   have hf := B.inc s hs t ht hst
   obtain ⟨f, hv, -, he⟩ := CohenSymmetry.realise_finite (M := V) hf fun _ h ↦
     trans aleph1In_mem h.1
-  have hm : f ∈ b3FinSubsetsIn V (aleph1In V) := (mem_finSubsetsIn_iff aleph1In_mem).mpr
+  have hm : f ∈ finSubsetsIn V (aleph1In V) := (mem_finSubsetsIn_iff aleph1In_mem).mpr
     ⟨fun i hi ↦ ((he i).mp hi).1, hf.subset fun i hi ↦ (he i).mp hi⟩
   exact ⟨_, hm, fun i hi h ↦ or_iff_not_imp_right.mpr fun hn ↦ (he _).mpr ⟨hi, h, hn⟩⟩
 
@@ -61,7 +61,7 @@ theorem small (hp : p ∈ B.poset.P) : B.Small p := by
   exact B.vacuous fun x hx hy ↦ h ⟨x, hx, hy⟩
 
 /-- Finitely many extra ordinals preserve smallness. -/
-theorem add_finite (hp : B.Small p) (he : e ∈ b3FinSubsetsIn V (aleph1In V))
+theorem add_finite (hp : B.Small p) (he : e ∈ finSubsetsIn V (aleph1In V))
     (h : ∀ s i, ZFSet.pair s i ∈ q → i ∈ e) : B.Small (p ∪ q) := by
   intro s hs
   obtain ⟨d, hd, hsd, f, hf, hc⟩ := hp s hs
@@ -79,7 +79,7 @@ def Limited (u q : ZFSet.{u}) : Prop :=
 
 /-- A finite loss suffices at a later reading node d. -/
 theorem limited_cover (hu : u ∈ B.T) (ht : t ∈ B.T) (hut : u ⊆ t) (h : B.Limited u q) :
-    ∃ d ∈ B.T, t ⊆ d ∧ ∃ e ∈ b3FinSubsetsIn V (aleph1In V), B.Covered q d e := by
+    ∃ d ∈ B.T, t ⊆ d ∧ ∃ e ∈ finSubsetsIn V (aleph1In V), B.Covered q d e := by
   obtain ⟨p, hp, h⟩ := h
   obtain ⟨d, hd, htd, e, he, hc⟩ := B.small hp t ht
   have hud : u ⊆ d := fun _ h ↦ htd (hut h)

@@ -50,13 +50,13 @@ theorem conditions (ha : A ∈ M) (hc : IsCountableIn M A) :
   have hdc : IsCountableIn M D :=
     isCountableIn_prod (prod_mem ha hw) h2 (isCountableIn_prod ha hw hc isCountableIn_omega)
       (isCountableIn_of_isFiniteIn h2 (finite_in h2 (finite_integer (zfNat_mem_omega 2))))
-  have hf := b3FinSubsetsIn_mem hd
-  have hfc : IsCountableIn M (b3FinSubsetsIn M D) :=
-    b3_hasInjectionIn_finSubsetsIn hd hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hdc
+  have hf := finSubsetsIn_mem hd
+  have hfc : IsCountableIn M (finSubsetsIn M D) :=
+    hasInjectionIn_finSubsetsIn hd hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hdc
   have hm := inter_mem (CohenSymmetry.Add M).P_mem hf
   refine ⟨_, hm, isCountableIn_of_subset hm hf (fun _ h ↦ (ZFSet.mem_inter.mp h).2) hfc,
     fun p ↦ ?_⟩
-  rw [ZFSet.mem_inter, mem_b3FinSubsetsIn hd]
+  rw [ZFSet.mem_inter, mem_finSubsetsIn hd]
   constructor
   · rintro ⟨hp, _, hs, _⟩
     exact ⟨hp, fun i m b h ↦ (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hs h)).1).1⟩

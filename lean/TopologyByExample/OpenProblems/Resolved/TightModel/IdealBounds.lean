@@ -75,7 +75,7 @@ variable {M : CTM.{u}} (C : BranchLadder M.carrier) {G : Set ZFSet.{u}}
   {N : CTM.{u}} (hsub : (M.extend _ hg).carrier ⊆ N.carrier)
   (he : aleph1In N.carrier = aleph1In M.carrier)
   (hT : IsBinarySouslinTreeIn N.carrier C.T) {H : Set ZFSet.{u}}
-  (hh : IsGeneric (b3SouslinTreePoset C.T (hsub (C.tree_mem hg)) hT) H)
+  (hh : IsGeneric (souslinTreePoset C.T (hsub (C.tree_mem hg)) hT) H)
 
 include hh he
 
@@ -86,7 +86,7 @@ theorem solves (hf : Frequent N.carrier C.T (C.recorded G) ∅)
     (hx : traceOf (aleph1In M.carrier) C.X H ⊆ S) (hb : ∀ t ∈ H, C.bound t ∈ J) :
     Outcome (N.extend _ hh).carrier ZFSet.omega (aleph1In (N.extend _ hh).carrier) S J := by
   have := (N.extend _ hh).model
-  have h1 := (ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC _ _ _) hh).trans he
+  have h1 := (ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC _ _ _) hh).trans he
   have hr := hsub (C.recorded_mem hg)
   have hst := TreeTrace.stationary (hsub (C.tree_mem hg)) hT hh hr hh.one_mem hf
   rw [he] at hst

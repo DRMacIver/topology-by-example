@@ -57,12 +57,12 @@ theorem ProductThin.anti {W R P L : ZFSet.{u}} {N N' : Set ZFSet.{u}} (hN : N �
 /-- The property is the countable chain condition for the product. -/
 theorem productThin_iff {N : Set ZFSet.{u}} [TransitiveModel N] {Q T : ForcingPoset N}
     (hQ : Q.P = aleph1In N) :
-    ProductThin N (aleph1In N) Q.le T.P T.le ↔ HasCCC N (b3ProdPoset Q T) := by
-  have hm {x y : ZFSet.{u}} (hx : x ∈ (b3ProdPoset Q T).P) (hy : y ∈ (b3ProdPoset Q T).P) :
-      PairsMeet (aleph1In N) Q.le T.P T.le x y ↔ (b3ProdPoset Q T).Compat x y := by
+    ProductThin N (aleph1In N) Q.le T.P T.le ↔ HasCCC N (prodPoset Q T) := by
+  have hm {x y : ZFSet.{u}} (hx : x ∈ (prodPoset Q T).P) (hy : y ∈ (prodPoset Q T).P) :
+      PairsMeet (aleph1In N) Q.le T.P T.le x y ↔ (prodPoset Q T).Compat x y := by
     obtain ⟨ξ, hξ, a, ha, rfl⟩ := ZFSet.mem_prod.mp hx
     obtain ⟨η, hη, b, hb, rfl⟩ := ZFSet.mem_prod.mp hy
-    rw [b3ProdPoset_compat_iff hξ ha hη hb]
+    rw [prodPoset_compat_iff hξ ha hη hb]
     constructor
     · rintro ⟨ρ, hρ, t, ht, ξ', -, η', -, a', -, b', -, h1, h2, h3, h4, h5, h6⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
@@ -79,7 +79,7 @@ theorem productThin_iff {N : Set ZFSet.{u}} [TransitiveModel N] {Q T : ForcingPo
     obtain ⟨ξ, hξ, a, ha, rfl⟩ := ZFSet.mem_prod.mp (hanti.1 hx)
     exact ⟨ξ, hQ ▸ hξ, a, ha, rfl⟩
   · intro h A hA h1 h2 f hf hfi
-    have hAP : A ⊆ (b3ProdPoset Q T).P := fun x hx ↦ by
+    have hAP : A ⊆ (prodPoset Q T).P := fun x hx ↦ by
       obtain ⟨ξ, hξ, a, ha, rfl⟩ := h1 x hx
       exact ZFSet.pair_mem_prod.mpr ⟨hQ ▸ hξ, ha⟩
     exact not_isCountableIn_aleph1In (isCountableIn_of_hasInjectionIn aleph1In_mem hA ⟨f, hf, hfi⟩

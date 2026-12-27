@@ -67,7 +67,7 @@ theorem trace_mem {P : ForcingPoset V} {G : Set ZFSet.{u}} (hg : IsGeneric P G)
   simp only [mem_trace, ZFSet.mem_sep, mem_genericSet hg.subset]
 
 variable {M : CTM.{u}} (ht : T ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier T)
-  {G : Set ZFSet.{u}} (hg : IsGeneric (b3SouslinTreePoset T ht hT) G)
+  {G : Set ZFSet.{u}} (hg : IsGeneric (souslinTreePoset T ht hT) G)
 
 include hg in
 /-- Stationarity follows by taking a ground club inside each club
@@ -75,7 +75,7 @@ in the extension and meeting a dense set of labelled nodes. -/
 theorem stationary (hr : R ∈ M.carrier) (hb : b ∈ G) (h : Frequent M.carrier T R b) :
     IsStationaryIn (M.extend _ hg).carrier (traceOf (aleph1In M.carrier) R G) := by
   have := M.model
-  have hccc := b3SouslinTreePoset_hasCCC T ht hT
+  have hccc := souslinTreePoset_hasCCC T ht hT
   refine ⟨?_, fun C hc hcl ↦ ?_⟩
   · rw [ccc_aleph1In_eq M _ hccc hg]
     exact ZFSet.sep_subset
@@ -84,11 +84,11 @@ theorem stationary (hr : R ∈ M.carrier) (hb : b ∈ G) (h : Frequent M.carrier
   have hp : Definable1 M.carrier P := by unfold P; zfdef
   obtain ⟨w, hw, ⟨i, hi, s, hs, hsw, hsi⟩, -⟩ := hg.meets_definable_denseBelow hb hp (by
     intro r hr hle
-    obtain ⟨i, hi, hiD⟩ := (h r hr ((souslinTreePoset_le_iff M ht hT).mp hle).2.2).2 _ hd hd'
+    obtain ⟨i, hi, hiD⟩ := (h r hr ((souslinTreePoset_le_iff ht hT).mp hle).2.2).2 _ hd hd'
     obtain ⟨-, w, hw, hrw, s, hs, hsw, hsi⟩ := ZFSet.mem_sep.mp hi
-    exact ⟨_, hw, (souslinTreePoset_le_iff M ht hT).mpr ⟨hw, hr, hrw⟩,
+    exact ⟨_, hw, (souslinTreePoset_le_iff ht hT).mpr ⟨hw, hr, hrw⟩,
       _, hiD, _, hs, hsw, hsi⟩)
-  have hsg := hg.upward hw hs ((souslinTreePoset_le_iff M ht hT).mpr ⟨hg.subset hw, hs, hsw⟩)
+  have hsg := hg.upward hw hs ((souslinTreePoset_le_iff ht hT).mpr ⟨hg.subset hw, hs, hsw⟩)
   exact ⟨i, mem_trace.mpr ⟨hd'.1 hi, s, hsg, hsi⟩, hdc hi⟩
 
 /-- A proper extension preserves the cone criterion. -/

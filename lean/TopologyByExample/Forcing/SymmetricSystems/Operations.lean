@@ -118,9 +118,9 @@ noncomputable def hered (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
 
 /-- The finite sets of countable ordinals. -/
 noncomputable def fins (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  b3FinSubsetsIn V (aleph1In V)
+  finSubsetsIn V (aleph1In V)
 
-theorem fins_mem : fins V ∈ V := b3FinSubsetsIn_mem aleph1In_mem
+theorem fins_mem : fins V ∈ V := finSubsetsIn_mem aleph1In_mem
 
 theorem mem_fins : x ∈ fins V ↔ x ⊆ aleph1In V ∧ {y | y ∈ x}.Finite :=
   mem_finSubsetsIn_iff aleph1In_mem
@@ -169,7 +169,7 @@ theorem hered_of_countable (hx : x ∈ V) (hs : x ⊆ hered V) (hc : IsCountable
 
 theorem fins_mem_hered : fins V ∈ hered V := by
   refine hered_of_subset fins_mem (fun x hx ↦ ?_)
-    (b3_hasInjectionIn_finSubsetsIn aleph1In_mem aleph1In_mem isCardinalIn_aleph1In
+    (hasInjectionIn_finSubsetsIn aleph1In_mem aleph1In_mem isCardinalIn_aleph1In
       omega_subset_aleph1In (hasInjectionIn_of_subset aleph1In_mem fun _ h ↦ h))
   exact hered_subset aleph1_mem_hered (trans fins_mem hx) (mem_fins.mp hx).1
 

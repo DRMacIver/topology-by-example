@@ -38,7 +38,7 @@ structure Book.Ready {M : CTM.{u}} (B : Book M) (d : EscapeData.{u}) (I : ZFSet.
   zero_label : ∅ ∈ d.Z
   zero_finite : ∅ ∈ d.F
   questions : I ∈ M.carrier
-  returns : B.ReturnsValues d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s
+  returns : B.ReturnsValues d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s
 
 /-- A countable colouring `c` of a poset with directed colour classes and a labelling `e` for which
 compatibility is an open condition on labels. -/
@@ -108,37 +108,6 @@ theorem exists_comp (hW : W ∈ N) (hP : P ∈ N) (hπ : π ∈ N) (hπf : ZFSet
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
   · obtain ⟨y, hy, hu⟩ := hcf.2 _ (apply_mem_codomain hπf hξ)
     exact ⟨y, (hm ξ hξ y).mpr hy, fun y' hy' ↦ hu y' ((hm ξ hξ y').mp hy')⟩
-
-/-- Finite sets of one colour have lower bounds when the colour classes are directed. -/
-private theorem centredColours_of_directed {R c Fn : ZFSet.{u}} (h0 : ∅ ∈ W)
-    (hFn : ∀ A ∈ Fn, A ⊆ W ∧ Set.Finite {x | x ∈ A}) (hrefl : ∀ ξ ∈ W, ZFSet.pair ξ ξ ∈ R)
-    (htrans : ∀ ξ ∈ W, ∀ η ∈ W, ∀ ζ ∈ W, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R →
-      ZFSet.pair ξ ζ ∈ R)
-    (h : ∀ n ∈ ZFSet.omega, ∀ ξ ∈ W, ∀ η ∈ W, ZFSet.pair ξ n ∈ c → ZFSet.pair η n ∈ c →
-      ∃ ζ ∈ W, ZFSet.pair ζ n ∈ c ∧ ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R) :
-    CentredColours W Fn R c := by
-  intro n hn A hA hAc
-  obtain ⟨hAW, hAf⟩ := hFn A hA
-  have key : ∀ S : Set ZFSet.{u}, S.Finite → (∀ ξ ∈ S, ξ ∈ W ∧ ZFSet.pair ξ n ∈ c) →
-      S = ∅ ∨ ∃ ζ ∈ W, ZFSet.pair ζ n ∈ c ∧ ∀ ξ ∈ S, ZFSet.pair ζ ξ ∈ R := by
-    intro S hS
-    induction S, hS using Set.Finite.induction_on with
-    | empty => exact fun _ ↦ .inl rfl
-    | @insert x S _ _ ih =>
-      intro hall
-      obtain ⟨hx, hxn⟩ := hall x (Set.mem_insert _ _)
-      right
-      rcases ih fun ξ hξ ↦ hall ξ (Set.mem_insert_of_mem _ hξ) with rfl | ⟨ζ, hζ, hζn, hb⟩
-      · refine ⟨x, hx, hxn, fun ξ hξ ↦ ?_⟩
-        rcases hξ with rfl | hξ
-        exacts [hrefl _ hx, hξ.elim]
-      · obtain ⟨ζ', hζ', hn', h1, h2⟩ := h n hn x hx ζ hζ hxn hζn
-        refine ⟨ζ', hζ', hn', fun ξ hξ ↦ ?_⟩
-        rcases hξ with rfl | hξ
-        exacts [h1, htrans _ hζ' _ hζ _ (hall ξ (Set.mem_insert_of_mem _ hξ)).1 h2 (hb ξ hξ)]
-  rcases key _ hAf fun ξ hξ ↦ ⟨hAW hξ, hAc ξ hξ⟩ with he | ⟨ζ, hζ, -, h⟩
-  · exact ⟨∅, h0, fun ξ hξ ↦ ((Set.ext_iff.mp he ξ).mp hξ).elim⟩
-  · exact ⟨ζ, hζ, h⟩
 
 /-- A poset which is the image of `ω₁` gives a relation on `ω₁` which belongs to the class. -/
 theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} (hd : d.In N)
@@ -223,7 +192,7 @@ theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} (hd :
   · obtain ⟨c', hc', hcf, hcm⟩ := exists_comp hd.W Q.P_mem hπ hπf omega_mem hc hL.colour
     obtain ⟨e', he', hef, hem⟩ := exists_comp hd.W Q.P_mem hπ hπf hd.Z he hL.label
     refine ⟨c', hc', hcf.1, e', he', hef.1, hpre, .inl ⟨⟨hcf, hef,
-      fun ζ hζ η hη hle n hn hηn z hz hηz ↦ ?_⟩, centredColours_of_directed h0 hFn hrefl htrans
+      fun ζ hζ η hη hle n hn hηn z hz hηz ↦ ?_⟩, centredColours_of_directed ⟨∅, h0⟩ hFn hrefl htrans
         fun n hn ξ hξ η hη h1 h2 ↦ ?_⟩⟩
     · obtain ⟨O, hO, hOz, h⟩ := hL.compat _ _ ((hR ζ hζ η hη).mp hle) n hn ((hcm η hη n).mp hηn) z
         hz ((hem η hη z).mp hηz)
@@ -317,11 +286,11 @@ theorem Book.Ready.exists_filter {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}}
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
   have hdN := hr.data.mono hMN
-  have hFin (A : ZFSet.{u}) (hA : A ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier)) :
+  have hFin (A : ZFSet.{u}) (hA : A ∈ finSubsetsIn M.carrier (aleph1In M.carrier)) :
       A ⊆ d.W ∧ Set.Finite {x | x ∈ A} := by
-    obtain ⟨-, hA, hf⟩ := (mem_b3FinSubsetsIn hW).mp hA
+    obtain ⟨-, hA, hf⟩ := (mem_finSubsetsIn hW).mp hA
     exact ⟨hr.index ▸ hA, CohenSymmetry.finite_out hf⟩
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := b3_transfer_sc_surj Q hQ1
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := transfer_sc_surj Q hQ1
   have hWN : d.W = aleph1In (M.extend _ hG).carrier := hr.index.trans h1.symm
   rw [← hWN] at hπf hπs
   obtain ⟨R, hR, hRs, hRm, c, hc, hcs, e, he, hes, hnice⟩ :=
@@ -341,10 +310,10 @@ theorem Book.Ready.exists_filter {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}}
     rw [hr.index]
     exact hasInjectionIn_prod_of_bounds hW isCardinalIn_aleph1In (omega_subset_alephNatIn 1) hW hW
       h h
-  have hl : ∀ x ∈ niceParams d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I,
+  have hl : ∀ x ∈ niceParams d (finSubsetsIn M.carrier (aleph1In M.carrier)) I,
       x ∈ M.carrier := by
     simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    exact ⟨hr.data.W, hr.data.Z, hr.data.F, b3FinSubsetsIn_mem hW, hr.questions, omega_mem,
+    exact ⟨hr.data.W, hr.data.Z, hr.data.F, finSubsetsIn_mem hW, hr.questions, omega_mem,
       empty_mem M.carrier, prod_mem hr.data.W hr.questions⟩
   obtain ⟨α, hα, hgood, hrel, hXα⟩ := exists_stage hr.data hr.index hr.small hr.zero_label
     hr.zero_finite (fun A hA ↦ (hFin A hA).1) hl hr.returns hG hR hRs hc hcs he hes hnice hX

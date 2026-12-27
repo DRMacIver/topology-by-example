@@ -171,11 +171,12 @@ section Iteration
 variable (M : CTM.{u}) {book fam : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
 
-private theorem eval_bad {g : ZFSet.{u}} : fsEvalRel M.carrier (b3FBad M.carrier) g = ∅ := by
+private theorem eval_bad {g : ZFSet.{u}} : fsEvalRel M.carrier (emptyRelationName M.carrier) g =
+    ∅ := by
   refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
   obtain ⟨hz, t, ht, -⟩ := ZFSet.mem_sep.mp hz
   rw [apply_eq_of_mem (isFunction_of_isFunc ((mem_funsIn (prod_mem aleph1In_mem aleph1In_mem)
-    (cntSubsetsIn_mem (fsDomain_mem aleph2In_mem))).mp b3FBad_mem_fsNicePreorders).2)
+    (cntSubsetsIn_mem (fsDomain_mem aleph2In_mem))).mp emptyRelationName_mem).2)
       (ZFSet.pair_mem_prod.mpr ⟨hz, ZFSet.mem_singleton.mpr rfl⟩)] at ht
   exact ZFSet.notMem_empty _ ht
 
@@ -184,7 +185,7 @@ nowhere dense trees of that stage. -/
 private theorem exists_reals_copy (hfam : fam ∈ M.carrier) {β E : ZFSet.{u}}
     (hβ : β ∈ aleph2In M.carrier)
     (hgood : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β))
-    (hcopy : Avoid.AlwaysCopy M hb hbf fam (b3FBad M.carrier) (apply book β) hβ)
+    (hcopy : Avoid.AlwaysCopy M hb hbf fam (emptyRelationName M.carrier) (apply book β) hβ)
     (hEM : E ∈ M.carrier) (hE : Often (· ∈ E)) (hE' : Often (· ∉ E)) {G : Set ZFSet.{u}}
     (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
       (ZFSet.mem_insert _ _)) G)
@@ -236,7 +237,7 @@ theorem not_bounding_and_not_meagreCovering (hCH : CHIn M.carrier) (hfam : fam �
       ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier),
         (M.extend _ (FilteredBook.isGeneric_stage M hb hbf hβ hG)).carrier ⊆
           (M.extend _ (FilteredBook.isGeneric_stage M hb hbf hα hG)).carrier ∧
-        Avoid.AlwaysCopy M hb hbf fam (b3FBad M.carrier) (apply book α) hα := by
+        Avoid.AlwaysCopy M hb hbf fam (emptyRelationName M.carrier) (apply book α) hα := by
     obtain ⟨α, hα, hβα, hc⟩ := hcof β hβ
     have hs := (isOrdinal_aleph2In.mem hα).isTransitive _ hβα
     refine ⟨α, hα, fsIter_extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hα)
@@ -253,7 +254,7 @@ theorem not_bounding_and_not_meagreCovering (hCH : CHIn M.carrier) (hfam : fam �
         (mem_omegaFunsIn.mp (hFs hf)).2.1⟩) hFi
     obtain ⟨α, hα, hβα, hc⟩ := hlate β hβ
     obtain ⟨⟨h, hh, hd⟩, -⟩ := exists_reals_copy M hb hbf hfam hα
-      (hc.stageGood M hb hbf hfam b3FBad_mem_fsNicePreorders (apply_mem_codomain hbf hα)).1 hc hEM
+      (hc.stageGood M hb hbf hfam emptyRelationName_mem (apply_mem_codomain hbf hα)).1 hc hEM
         hE hE' hG (FilteredBook.isGeneric_stage M hb hbf hα hG)
     obtain ⟨f, hf, hn⟩ := hFu h hh
     exact hn (hd f (mem_omegaFunsIn.mpr ⟨hβα (hFβ f hf), (mem_omegaFunsIn.mp (hFs hf)).2⟩))
@@ -264,7 +265,7 @@ theorem not_bounding_and_not_meagreCovering (hCH : CHIn M.carrier) (hfam : fam �
         (hFn T hT).1⟩) hFi
     obtain ⟨α, hα, hβα, hc⟩ := hlate β hβ
     obtain ⟨-, c, hcr, hd⟩ := exists_reals_copy M hb hbf hfam hα
-      (hc.stageGood M hb hbf hfam b3FBad_mem_fsNicePreorders (apply_mem_codomain hbf hα)).1 hc hEM
+      (hc.stageGood M hb hbf hfam emptyRelationName_mem (apply_mem_codomain hbf hα)).1 hc hEM
         hE hE' hG (FilteredBook.isGeneric_stage M hb hbf hα hG)
     obtain ⟨T, hT, hcT⟩ := hFc c hcr
     exact hd T (hβα (hFβ T hT)) (hFn T hT) hcT

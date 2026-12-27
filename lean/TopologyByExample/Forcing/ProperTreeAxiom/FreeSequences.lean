@@ -41,11 +41,11 @@ variable {N : CTM.{u}} {W : ZFSet.{u}}
 /-- The axiom implies that no tower has length `ω₁`. -/
 theorem ProperTreeAxiomIn.not_towerNumberEqAleph1In (h : ProperTreeAxiomIn W N.carrier) :
     ¬ TowerNumberEqAleph1In N.carrier := by
-  have hT := b3SouslinTreePoset_hasCCC W h.1 h.2.1
+  have hT := souslinTreePoset_hasCCC W h.1 h.2.1
   refine MartinAxiomFor.not_towerNumberEqAleph1In hT fun Q hQ _ ↦ ?_
   refine h.hasFiltersIn Q (isProperIn_of_hasCCC Q fun A hA ha ↦ ?_) fun H hH ↦
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q h.1 h.2.1 hQ hH
-  obtain ⟨G, hG, -⟩ := exists_generic N _ (b3SouslinTreePoset W h.1 h.2.1).one_mem_P
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q h.1 h.2.1 hQ hH
+  obtain ⟨G, hG, -⟩ := exists_generic N _ (souslinTreePoset W h.1 h.2.1).one_mem_P
   exact isCountableIn_of_subset_model (N' := (N.extend _ hG).carrier)
     (subset_genericExtension _ hG.one_mem)
     (proper_preserves_aleph1 N _ (isProperIn_of_hasCCC _ hT) hG) hA

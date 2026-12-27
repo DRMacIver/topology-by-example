@@ -92,7 +92,7 @@ I read MHD, Theorem 6.6 and Lemmas 6.8-6.12, with proofs. The use of them is cor
 * *Meeting a challenge.* v comes from (b), then f_d is computed in W_1, then S and Z from (a). The order of these choices is right.
 * *Guessing.* For s_0 in T take the generic t through s_0. The f|e are in V_1, so t|e' decides f|e for some e', and similarly for the next member of the club. At a closure point d, s = t|d decides f|d and g|d and forces d in the club. The answer r_i lies in W^0, and h_s(i) forces g(d) = r_i. This is a density argument in V_1, so FG holds in W_2.
 
-**Models.** B is `exists_ctm_modelB_sacks` (Sacks over L), B1 `exists_ctm_sacks_large_power`, 13 `exists_ctm_model13_miller` with `exists_ctm_miller_souslin`, 13a `exists_ctm_miller_large_power`. All are countable-support iterations of length omega2 over a model of CH, so each value is claimed for the right model.
+**Models.** B is `exists_ctm_sacks` (Sacks over L), B1 `exists_ctm_sacks_large_power`, 13 `exists_ctm_miller` with `exists_ctm_miller_souslin`, 13a `exists_ctm_miller_large_power`. All are countable-support iterations of length omega2 over a model of CH, so each value is claimed for the right model.
 `realised_sacks` and `realised_sacks_power` come from a short ccc iteration (`exists_ctm_closedPartition_souslinPair`, `exists_ctm_closedPartition_large_power`), and are rightly left out.
 
 ### 2.5 The remark on MHD 6.6

@@ -60,7 +60,7 @@ lemma exists_bound_of_aleph1_subset_aleph2 {U : ZFSet.{u}}
     exact (apply_eq_of_mem (isFunction_of_isFunc hg2) hξx) ▸ hyB ξ hξ
 
 /-- Inner `PureDelta0` body definability. -/
-private lemma definable_bucketDHasCode_body {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
+private lemma definable_leftSepBaseHasCode_body {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
     let S := ZFSet.prod (d ∪ aleph1In M) (zfNat.{u} 2)
     let CS := cntSubsetsIn M S
     DefinablePred M (fun ρ =>
@@ -207,7 +207,7 @@ private lemma definable_bucketDHasCode_body {d : ZFSet.{u}} (hd2 : d ∈ aleph2I
 
 /-- Equivalence between expanded `PureDelta0` function transport clause and `IsFunc` +
 `apply`-transport. -/
-private lemma bucketDHasCode_func_iff {S D B C ψ Bc : ZFSet.{u}}
+private lemma leftSepBaseHasCode_func_iff {S D B C ψ Bc : ZFSet.{u}}
     (hSM : S ∈ M) (hCM' : C ∈ M) (hCSubS : C ⊆ S) (hCCnt : IsCountableIn M C)
     (hBFunc : ZFSet.IsFunc (ZFSet.prod D ZFSet.omega) (TransitiveModel.powersetIn M D) B)
     (hBij : IsBijection D C ψ) :
@@ -295,9 +295,9 @@ private lemma definable_codeTuple :
       have h5M' := TransitiveModel.pair_mem (hρ 2) h4M'
       exact ⟨_, h5M', _, h4M', _, h3M', _, h2M', _, h1M', rfl, rfl, rfl, rfl, rfl, h⟩
 
-/-- Definability of `BucketDHasCode M d p α n c` for fixed `d ∈ ω₂^M`. -/
-lemma definable_bucketDHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
-    DefinablePred M (fun ρ => BucketDHasCode M d (ρ 0) (ρ 1) (ρ 2) (ρ 3)) := by
+/-- Definability of `LeftSepBaseHasCode M d p α n c` for fixed `d ∈ ω₂^M`. -/
+lemma definable_leftSepBaseHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
+    DefinablePred M (fun ρ => LeftSepBaseHasCode M d (ρ 0) (ρ 1) (ρ 2) (ρ 3)) := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
@@ -308,7 +308,7 @@ lemma definable_bucketDHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
   have h1NatM : zfNat.{u} 1 ∈ M := hT hW (zfNat_mem_omega 1)
   have h2NatM : zfNat.{u} 2 ∈ M := hT hW (zfNat_mem_omega 2)
   have hCM : cntSubsetsIn M (aleph2In M) ∈ M := cntSubsetsIn_mem h2M
-  have hBM : bucketDBaseSpace M ∈ M := bucketDBaseSpace_mem
+  have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
   have hEM : limitOrdsOmega2 M ∈ M := limitOrdsOmega2_mem
   have hCdM : cntSubsetsIn M d ∈ M := cntSubsetsIn_mem hdM
   let S := ZFSet.prod (d ∪ aleph1In M) (zfNat.{u} 2)
@@ -327,7 +327,7 @@ lemma definable_bucketDHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
       exact ⟨fun ⟨pr, _, hpr, hq⟩ => hpr ▸ hq,
         fun h => ⟨ZFSet.pair (ρ 2) (ρ 3), TransitiveModel.pair_mem (hρ 2) (hρ 3), rfl, h⟩⟩
   have hCodeTuple := definable_codeTuple (M := M)
-  have hBodyDef := definable_bucketDHasCode_body hd2
+  have hBodyDef := definable_leftSepBaseHasCode_body hd2
   have hCore := DefinablePred.bex_const hT hCM (DefinablePred.bex_const hT hBM
     (DefinablePred.bex_const hT hBM (DefinablePred.bex_const hT hCdM
       (DefinablePred.bex_const hT h1M (DefinablePred.bex_const hT hCAM
@@ -344,14 +344,14 @@ lemma definable_bucketDHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
                    | 5 => 1 | 6 => 0 | 7 => 11 | n => n)).and
             (DefinablePred.ex (DefinablePred.ex hBodyDef)))))))))))))))))
   refine hCore.of_iff fun ρ _ => ?_
-  simp only [Function.comp_apply, envCons_zero, envCons_succ, BucketDHasCode]
+  simp only [Function.comp_apply, envCons_zero, envCons_succ, LeftSepBaseHasCode]
   have hFuncIff := fun {D B C ψ Bc} hCM' hCSubS hCCnt hBFunc hBij =>
-    bucketDHasCode_func_iff (S := S) (D := D) (B := B) (C := C) (ψ := ψ) (Bc := Bc)
+    leftSepBaseHasCode_func_iff (S := S) (D := D) (B := B) (C := C) (ψ := ψ) (Bc := Bc)
       hSM hCM' hCSubS hCCnt hBFunc hBij
   constructor
   · rintro ⟨D, hD, B1, hB1, B2, hB2, R, hR, θ, hθ, B1c, hB1c, B2c, hB2c, Ec, hEc, αc, hαc,
       hpEq, hL1, hL2, hαD, hαNd, hnW, hcEq, ψ, hψM, C, hCM', h1, h2, h3a, h3b⟩
-    have hCond : IsBucketDCond M D B1 B2 := ⟨hD, hT hBM hB1, hT hBM hB2, hL1, hL2⟩
+    have hCond : IsLeftSepBaseCond M D B1 B2 := ⟨hD, hT hBM hB1, hT hBM hB2, hL1, hL2⟩
     have hREq : R = D ∩ d := by
       ext r; rw [ZFSet.mem_inter]; exact ⟨h1.1.1 r, fun ⟨h1', h2'⟩ => h1.1.2 r h1' h2'⟩
     have hCEq : C = ZFSet.prod R {zfNat.{u} 0} ∪ ZFSet.prod θ {zfNat.{u} 1} := by
@@ -386,7 +386,7 @@ lemma definable_bucketDHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
         ((mem_cntSubsetsIn h2M).mp hD).2.2
     obtain ⟨hB1cF, hB1cIso⟩ := (hFuncIff hCM' hCSubS hCCnt hL1.1 hBij).mp h3a
     obtain ⟨hB2cF, hB2cIso⟩ := (hFuncIff hCM' hCSubS hCCnt hL2.1 hBij).mp h3b
-    have hcIn : ρ 3 ∈ bucketDCodeSpace M d := hcEq ▸ ZFSet.pair_mem_prod.mpr ⟨hR,
+    have hcIn : ρ 3 ∈ leftSepBaseCodeSpace M d := hcEq ▸ ZFSet.pair_mem_prod.mpr ⟨hR,
       ZFSet.pair_mem_prod.mpr ⟨hθ, ZFSet.pair_mem_prod.mpr ⟨hB1c,
         ZFSet.pair_mem_prod.mpr ⟨hB2c, ZFSet.pair_mem_prod.mpr ⟨hEc,
           ZFSet.pair_mem_prod.mpr ⟨hαc, hnW⟩⟩⟩⟩⟩⟩
@@ -451,8 +451,8 @@ lemma definable_bucketDHasCode {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
     have hCCnt : IsCountableIn M C :=
       isCountableIn_of_hasSurjectionIn hCM' ((mem_cntSubsetsIn h2M).mp hCond.1).1 ⟨ψ, hψM, hBij.2⟩
         ((mem_cntSubsetsIn h2M).mp hCond.1).2.2
-    refine ⟨D, hCond.1, B1, mem_bucketDBaseSpace_of_isLeftSepBase hCond.1 hCond.2.1 hCond.2.2.2.1,
-      B2, mem_bucketDBaseSpace_of_isLeftSepBase hCond.1 hCond.2.2.1 hCond.2.2.2.2,
+    refine ⟨D, hCond.1, B1, mem_leftSepBaseSpace_of_isLeftSepBase hCond.1 hCond.2.1 hCond.2.2.2.1,
+      B2, mem_leftSepBaseSpace_of_isLeftSepBase hCond.1 hCond.2.2.1 hCond.2.2.2.2,
       R, hR, θ, hθ, B1c, hB1c, B2c, hB2c, Ec, hEcIn, αc, hαc,
       hpEq, hCond.2.2.2.1, hCond.2.2.2.2, hαD, hαNd, hnW, hcEq, ψ, hψM, C, hCM', ?_, ?_,
       (hFuncIff hCM' hCSubS hCCnt hCond.2.2.2.1.1 hBij).mpr ⟨hB1cF, hB1cIso⟩,

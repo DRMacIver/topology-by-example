@@ -66,7 +66,7 @@ theorem pureDelta0_goodForm : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       (.bex 1 ((PureDelta0.subset 0 1).and (PureDelta0.mem 0 5).not)))))))).of_iff fun _ ↦ Iff.rfl
 
 theorem goodForm_iff (hI : I ∈ powersetIn V (ctbl V (aleph1In V))) :
-    GoodForm (aleph1In V) (ctbl V (aleph1In V)) (b3FinSubsetsIn V (aleph1In V))
+    GoodForm (aleph1In V) (ctbl V (aleph1In V)) (finSubsetsIn V (aleph1In V))
       (ctbl V (ctbl V (aleph1In V))) (powersetIn V (aleph1In V)) I ↔ IsGoodIdeal V I := by
   have hW := aleph1In_mem (M := V)
   have hC := ctbl_mem hW
@@ -102,15 +102,15 @@ theorem goods_mem : goods V ∈ V := by
   have hW := aleph1In_mem (M := V)
   have hC := ctbl_mem hW
   have h : goods V = ZFSet.sep (GoodForm (aleph1In V) (ctbl V (aleph1In V))
-      (b3FinSubsetsIn V (aleph1In V)) (ctbl V (ctbl V (aleph1In V))) (powersetIn V (aleph1In V)))
+      (finSubsetsIn V (aleph1In V)) (ctbl V (ctbl V (aleph1In V))) (powersetIn V (aleph1In V)))
       (powersetIn V (ctbl V (aleph1In V))) := ZFSet.ext fun I ↦ by
     rw [goods, ZFSet.mem_sep, ZFSet.mem_sep]
     exact and_congr_right fun hI ↦ (goodForm_iff hI).symm
   rw [h]
   exact sep_mem_of_definable ((pureDelta0_goodForm.toDefinable1 (M := V) [aleph1In V,
-    ctbl V (aleph1In V), b3FinSubsetsIn V (aleph1In V), ctbl V (ctbl V (aleph1In V)),
+    ctbl V (aleph1In V), finSubsetsIn V (aleph1In V), ctbl V (ctbl V (aleph1In V)),
     powersetIn V (aleph1In V)] (by
-      simp [hW, hC, ctbl_mem hC, b3FinSubsetsIn_mem hW, powersetIn_mem hW])).of_iff
+      simp [hW, hC, ctbl_mem hC, finSubsetsIn_mem hW, powersetIn_mem hW])).of_iff
         fun _ _ ↦ Iff.rfl) (powersetIn_mem hC)
 
 /-! ### Finite products -/
@@ -185,7 +185,7 @@ theorem isDirectedIdeal_prodIdeal (hF : F ∈ V) (hf : Set.Finite {I | I ∈ F})
   refine ⟨hX, prodIdeal_mem hF, fun x hx ↦ ((mem_prodIdeal hF).mp hx).1.2.1,
     fun x hx ↦ ((mem_prodIdeal hF).mp hx).1.2.2, fun e he ↦ ?_, fun x hx y hy hyx ↦ ?_,
     fun x hx y hy ↦ ?_, fun C hC hCI hCc ↦ ?_⟩
-  · have heV := trans (b3FinSubsetsIn_mem hX) he
+  · have heV := trans (finSubsetsIn_mem hX) he
     obtain ⟨hes, hef⟩ := (mem_finSubsetsIn_iff hX).mp he
     refine (mem_prodIdeal hF).mpr ⟨⟨heV, hes, CccPrecaliber.isCountableIn_of_finite heV hef⟩,
       fun I hIF ↦ ⟨ZFSet.sep (fun a ↦ ZFSet.pair I a ∈ e) (aleph1In V), (hI I hIF).finite _

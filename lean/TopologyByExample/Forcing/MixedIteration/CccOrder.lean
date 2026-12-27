@@ -90,8 +90,8 @@ theorem exists_isCccOrder {N : Set ZFSet.{u}} [TransitiveModel N] (Q : ForcingPo
       (∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
         ZFSet.pair ξ η ∈ R ↔ Q.Le (apply π ξ) (apply π η)) ∧ IsCccOrder N (aleph1In N) R := by
   have h0 : ∅ ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := b3_transfer_sc_surj Q hQ
-  obtain ⟨R, hR, hRs, hRπ⟩ := b3_transfer_sc_pullback_le Q hπ hπf
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := transfer_sc_surj Q hQ
+  obtain ⟨R, hR, hRs, hRπ⟩ := transfer_sc_pullback_le Q hπ hπf
   have hπi := isFunction_of_isFunc hπf
   have hm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) : apply π ξ ∈ Q.P := apply_mem_codomain hπf hξ
   have hg {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) : ZFSet.pair ξ (apply π ξ) ∈ π :=

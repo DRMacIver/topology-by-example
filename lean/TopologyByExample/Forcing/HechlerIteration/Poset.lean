@@ -533,11 +533,7 @@ theorem exists_book (M : CTM.{u}) (hCH : CHIn M.carrier) :
     have hccc := fsIter_hasCCC M hb hbf α (ZFSet.mem_insert_of_mem _ hα)
     have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
       ccc_aleph1In_eq M _ hccc hK
-    have hCH' : CHIn (M.extend _ hK).carrier := by
-      have := b3_ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
-        (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (b3_hasInjectionIn_fsDomain_aleph1 hα) hK
-      change HasInjectionIn _ (powersetIn _ ZFSet.omega) (aleph1In _)
-      rwa [h1]
+    have hCH' : CHIn (M.extend _ hK).carrier := fsIter_chIn M hb hbf hα hCH hK
     obtain ⟨R, hR, hRs, h⟩ := exists_isCopy hCH'
     rw [h1] at hRs h
     exact ⟨R, hR, hRs, (hspec _ _ _).mpr h⟩

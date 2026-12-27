@@ -19,15 +19,15 @@ at `ℵ₁` together with `ℵ_ω ≤ 𝔠` has a splitting family of size `ℵ�
 splitting number is `ℵ₂` there.
 
 * `exists_ctm_martin_manySplit`: the model.
-* `exists_ctm_model10_splitting`: the model, with the properties proved in
-  `exists_ctm_model10_ma_aleph1_large_continuum` and `𝔰 ≤ ℵ₂`.
+* `exists_ctm_martin_splitting_profile`: the model, with the properties proved in
+  `exists_ctm_ma_aleph1_large_continuum` and `𝔰 ≤ ℵ₂`.
 * `splittingNumberLeAleph2Sentence`: the sentence saying `𝔰 ≤ ℵ₂`, and its faithfulness.
 * `splittingAleph2ConsistentWithZFC`: the certificate for `𝔰 = ℵ₂ < 𝔠`.
 * `martinAxiomSplittingAleph2ConsistentWithZFC`: the certificate for Martin's axiom at `ℵ₁`,
   `𝔰 = ℵ₂` and `ℵ_ω ≤ 𝔠` together.
 
 The proof of `exists_ctm_martin_manySplit` follows that of
-`exists_ctm_model10_ma_aleph1_large_continuum`, which was written by Gemini (Google's AI model).
+`exists_ctm_ma_aleph1_large_continuum`, which was written by Gemini (Google's AI model).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -68,7 +68,7 @@ theorem exists_ctm_martin_manySplit : ∃ M : CTM.{u},
 /-- **Model 10 with its splitting number.** Some countable transitive model of ZFC satisfies
 Martin's axiom at `ℵ₁`, `ℵ_ω ≤ 𝔠` and `𝔰 = ℵ₂`: it has a splitting family of size at most `ℵ₂`, but
 none of size at most `ℵ₁`. -/
-theorem exists_ctm_model10_splitting :
+theorem exists_ctm_martin_splitting_profile :
     ∃ M : CTM.{u},
       SplittingNumberLeAleph2In M.carrier ∧
       ¬ SplittingNumberEqAleph1In M.carrier ∧
@@ -205,7 +205,7 @@ def splittingNumberLeAleph2ConsistentWithZFC : ConsistentWithZFC (splittingNumbe
   isSentence := isSentence_splittingNumberLeAleph2Sentence
   faithful := satisfies_splittingNumberLeAleph2Sentence_iff.trans splittingNumberLeAleph2In_univ_iff
   model := by
-    obtain ⟨M, h, -⟩ := exists_ctm_model10_splitting.{0}
+    obtain ⟨M, h, -⟩ := exists_ctm_martin_splitting_profile.{0}
     exact ⟨M, satisfies_splittingNumberLeAleph2Sentence_iff.mpr h⟩
 
 theorem splittingNumber_eq_aleph_two_iff :
@@ -223,7 +223,7 @@ theorem splittingNumber_eq_aleph_two_iff :
 def splittingNumberEqAleph2ConsistentWithZFC : ConsistentWithZFC (splittingNumber = ℵ_ 2) :=
   (splittingNumberLeAleph2ConsistentWithZFC.and
     splittingNumberEqAleph1IndependentOfZFC.consistentNot (by
-      obtain ⟨M, h, h', -⟩ := exists_ctm_model10_splitting.{0}
+      obtain ⟨M, h, h', -⟩ := exists_ctm_martin_splitting_profile.{0}
       exact ⟨M, satisfies_splittingNumberLeAleph2Sentence_iff.mpr h,
         fun hs ↦ h' (satisfies_splittingNumberEqAleph1Sentence_iff.mp hs)⟩)).congr
     splittingNumber_eq_aleph_two_iff
@@ -233,7 +233,7 @@ def splittingAleph2ConsistentWithZFC :
     ConsistentWithZFC (splittingNumber = ℵ_ 2 ∧ (ℵ_ 2 : Cardinal.{0}) < 𝔠) :=
   splittingNumberEqAleph2ConsistentWithZFC.and
     continuumGtAleph2IndependentOfZFC.toConsistentWithZFC (by
-      obtain ⟨M, h, h', hc, -⟩ := exists_ctm_model10_splitting.{0}
+      obtain ⟨M, h, h', hc, -⟩ := exists_ctm_martin_splitting_profile.{0}
       exact ⟨M, ⟨satisfies_splittingNumberLeAleph2Sentence_iff.mpr h,
         fun hs ↦ h' (satisfies_splittingNumberEqAleph1Sentence_iff.mp hs)⟩,
         satisfies_continuumGtAleph2Sentence_iff.mpr hc⟩)
@@ -246,11 +246,11 @@ def martinAxiomSplittingAleph2ConsistentWithZFC :
   martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC.and
     (splittingNumberEqAleph2ConsistentWithZFC.and
       continuumGeAlephOmegaIndependentOfZFC.toConsistentWithZFC (by
-        obtain ⟨M, h, h', -, -, hc, -⟩ := exists_ctm_model10_splitting.{0}
+        obtain ⟨M, h, h', -, -, hc, -⟩ := exists_ctm_martin_splitting_profile.{0}
         exact ⟨M, ⟨satisfies_splittingNumberLeAleph2Sentence_iff.mpr h,
           fun hs ↦ h' (satisfies_splittingNumberEqAleph1Sentence_iff.mp hs)⟩,
           satisfies_continuumGeAlephOmegaSentence_iff.mpr hc⟩)) (by
-      obtain ⟨M, h, h', -, hMA, hc, -⟩ := exists_ctm_model10_splitting.{0}
+      obtain ⟨M, h, h', -, hMA, hc, -⟩ := exists_ctm_martin_splitting_profile.{0}
       exact ⟨M, satisfies_martinAxiomAleph1Sentence_iff.mpr hMA,
         ⟨satisfies_splittingNumberLeAleph2Sentence_iff.mpr h,
           fun hs ↦ h' (satisfies_splittingNumberEqAleph1Sentence_iff.mp hs)⟩,

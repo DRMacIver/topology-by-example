@@ -110,7 +110,7 @@ variable {M : CTM.{u}}
 
 private theorem code_of_finite {A : ZFSet.{u}} (hA : A ∈ M.carrier) {s : Set ZFSet.{u}}
     (hs : s.Finite) (hsub : ∀ i ∈ s, i ∈ A) :
-    ∃ z ∈ nsvFinSubsetsIn M.carrier A, ∀ i, i ∈ z ↔ i ∈ s := by
+    ∃ z ∈ finSubsetsIn M.carrier A, ∀ i, i ∈ z ↔ i ∈ s := by
   obtain ⟨z, hz, he⟩ := PartitionForcing.finite_mem (V := M.carrier) hs
     (fun i hi ↦ trans hA (hsub i hi))
   have h : {i | i ∈ z} = s := Set.ext he
@@ -120,14 +120,14 @@ private theorem code_of_finite {A : ZFSet.{u}} (hA : A ∈ M.carrier) {s : Set Z
     rw [hasInjectionIn_iff_size hz (trans omega_mem (zfNat_mem_omega n))
       (size_zfNat n ▸ ENat.natCast_ne_top n), size_zfNat]
     exact hn.le
-  exact ⟨z, (mem_nsvFinSubsetsIn hA).mpr ⟨hz, fun i hi ↦ hsub _ ((he i).mp hi),
+  exact ⟨z, (mem_finSubsetsIn hA).mpr ⟨hz, fun i hi ↦ hsub _ ((he i).mp hi),
     isFiniteIn_of_hasInjectionIn_zfNat hz hI⟩, he⟩
 
 private noncomputable def wordSpace (M : CTM.{u}) : ZFSet.{u} :=
-  nsvFinSubsetsIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega)
+  finSubsetsIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega)
 
 private theorem wordSpace_mem (M : CTM.{u}) : wordSpace M ∈ M.carrier :=
-  nsvFinSubsetsIn_mem (prod_mem omega_mem omega_mem)
+  finSubsetsIn_mem (prod_mem omega_mem omega_mem)
 
 private theorem bit_mem (b : Bool) : Covering.bit.{u} b ∈ ZFSet.omega := zfNat_mem_omega _
 
@@ -199,7 +199,7 @@ private def clopenFamily (M : CTM.{u}) : ZFSet.{u} → Set (ZFSet.{u} → Bool) 
 
 private theorem level_code (M : CTM.{u}) {n : ℕ} {a : Fin n → ZFSet.{u}}
     (h : ∀ i, a i ∈ ZFSet.omega) (S : Finset (Fin n → Bool)) :
-    ∃ T ∈ nsvFinSubsetsIn M.carrier (wordSpace M),
+    ∃ T ∈ finSubsetsIn M.carrier (wordSpace M),
       clopenFamily M T = {r | (fun i ↦ r (a i)) ∈ S} := by
   choose w hw hw' using word_code M h
   obtain ⟨T, hT, he⟩ := code_of_finite (wordSpace_mem M) (S.finite_toSet.image w)
@@ -239,9 +239,9 @@ private theorem level_approx {e T : ZFSet.{u}} (hT : rndIsTree T) {ε : ℝ} (h�
 theorem oneRandom_dense (M : CTM.{u}) : Nonempty (DenseEvents (oneRandom M)) := by
   have hW := wordSpace_mem M
   have hw : IsCountableIn M.carrier (wordSpace M) :=
-    isCountableIn_nsvFinSubsetsIn (prod_mem omega_mem omega_mem) hasInjectionIn_omega_prod_omega
-  refine ⟨nsvFinSubsetsIn M.carrier (wordSpace M), nsvFinSubsetsIn_mem hW,
-    isCountableIn_nsvFinSubsetsIn hW hw, clopenFamily M,
+    isCountableIn_finSubsetsIn (prod_mem omega_mem omega_mem) hasInjectionIn_omega_prod_omega
+  refine ⟨finSubsetsIn M.carrier (wordSpace M), finSubsetsIn_mem hW,
+    isCountableIn_finSubsetsIn hW hw, clopenFamily M,
     measurableSet_pull (M := M) (R := fun T w ↦ w ∈ T) (measurableSet_cylinder M),
     (isEvent_cylinder M).pull (R := fun T w ↦ w ∈ T) (by zfdef), ?_, ?_⟩
   · obtain ⟨T, hT, he⟩ := level_code M (n := 0) (a := fun _ ↦ ∅) (fun _ ↦ ZFSet.omega_zero) ∅

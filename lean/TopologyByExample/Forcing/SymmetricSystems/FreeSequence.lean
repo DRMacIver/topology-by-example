@@ -83,7 +83,7 @@ theorem exists_sys_of_far (hCH : CHIn M.carrier) {R T : ZFSet.{u}} (hRM : R ∈ 
     (hf : IsFarOn ZFSet.omega (powersetIn M.carrier ZFSet.omega) R)
     (hs : IsSplittingFarOn ZFSet.omega (powersetIn M.carrier ZFSet.omega) R)
     (hTM : T ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier T)
-    (hno : ∀ b (hb : IsGeneric (b3SouslinTreePoset T hTM hT) b),
+    (hno : ∀ b (hb : IsGeneric (souslinTreePoset T hTM hT) b),
       ¬ HasFreeSequenceOver M.carrier (M.extend _ hb).carrier R)
     {U : Set ZFSet.{u}} (hU : IsGeneric (infPoset M.carrier) U) :
     ∃ E : Sys (M.extend _ hU).carrier, IsPicIn (M.extend _ hU).carrier (symPoset E) ∧

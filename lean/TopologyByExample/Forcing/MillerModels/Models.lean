@@ -44,7 +44,7 @@ open TransitiveModel ProperIteration ProperPreservation UniverseProfile
 inductive TreeStep (W : CTM.{u}) : CTM.{u} → Prop
   | refl : TreeStep W W
   | souslinTree {S : ZFSet.{u}} (hS : S ∈ W.carrier) (hT : IsBinarySouslinTreeIn W.carrier S)
-      {G : Set ZFSet.{u}} (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+      {G : Set ZFSet.{u}} (hG : IsGeneric (souslinTreePoset S hS hT) G) :
       TreeStep W (W.extend _ hG)
 
 namespace TreeStep
@@ -93,7 +93,7 @@ end TreeStep
 theorem SouslinPairIn.exists_treeStep (W : CTM.{u}) (h : SouslinPairIn W.carrier) :
     ∃ N, TreeStep W N ∧ RemovesQSets W.carrier N.carrier := by
   obtain ⟨S, T, hS, hT, hSS, hTT, hc⟩ := h
-  obtain ⟨G, hG, -⟩ := exists_generic W (b3SouslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
   exact ⟨W.extend _ hG, .souslinTree hS hSS hG, {
     ch := souslinTree_chIn_iff W hS hSS hG
     power := souslinTree_powerAleph1EqContinuumIn_iff W hS hSS hG
@@ -107,7 +107,7 @@ theorem SouslinPairIn.exists_treeStep (W : CTM.{u}) (h : SouslinPairIn W.carrier
     not_borel := fun h h' ↦ h (borelIn_of_souslinTree W hS hSS hG h')
     borel := fun hb h ↦ souslinTree_borelIn W hS hSS hG h hb
     souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-      b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree W _ hT hTT hc hG⟩
+      prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree W _ hT hTT hc hG⟩
     partition := souslinTree_closedPartitionIn W hS hSS hG }⟩
 
 namespace UniverseProfile
@@ -262,14 +262,14 @@ theorem realised_all_large_noTree_grouping :
       ContinuumEqAleph2In N.carrier ∧ MillerGroupingIn N.carrier := by
   obtain ⟨W, S, hS, hT, hco, hMA, hCH, hc, hp⟩ :=
     CoherentTree.exists_ctm_martinAxiomFor_coherent.{u}
-  have hMAs : b3MAaleph1SigmaCentred W.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hS hT))
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
+  have hMAs : MartinAxiomAleph1SigmaCentredIn W.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hS hT))
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
   have ht : ¬ TowerNumberEqAleph1In W.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
         (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSC))
-  obtain ⟨G, hG, -⟩ := exists_generic W (b3SouslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
   have hWN : TreeStep W (W.extend _ hG) := .souslinTree hS hT hG
   have hcN := hWN.lastStep.continuumEqAleph2In hc
   have h0 := continuumEqAleph2In_implies_not_chIn hcN
@@ -277,7 +277,7 @@ theorem realised_all_large_noTree_grouping :
   have hs := mt (souslinTree_splittingNumberEqAleph1In_iff W hS hT hG).mp
     (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht)
   have hb := mt (souslinTree_boundingNumberEqAleph1In_iff W hS hT hG).mp
-    (b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
+    (ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
   have hcov := mt (souslinTree_meagreCoveringEqAleph1In_iff W hS hT hG).mp
     (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hSC hCH)
   have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb

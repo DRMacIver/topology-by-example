@@ -81,7 +81,7 @@ Reasons.
   - 2, 3, 5b: Cohen reals over CH (3.2), PUBLISHED (read).
   - 11, 11a, 13, 13a, B, B1: the Laver property over CH (3.2), PUBLISHED (read) with the step of 3.2 PROVED HERE, CHECKED.
   - 8a, 12: OCA, LEAN (`trivial_autohomeo_of_oca`, `OpenProblems/Resolved/RemainderTrivialUnderOCA.lean`), together with OCA in the model (LEAN).
-- **diamond.** 1: LEAN. 5a: LEAN (`addOmega1Poset_forces_diamondIn`, `Forcing/Examples/SigmaCentredPart1.lean`; `exists_ctm_model5a_full`). Elsewhere F, since CH fails.
+- **diamond.** 1: LEAN. 5a: LEAN (`addOmega1Poset_forces_diamondIn`, `Forcing/Examples/SigmaCentredPart1.lean`; `exists_ctm_ch_largePower_profile`). Elsewhere F, since CH fails.
 - **DS.** 1: LEAN. DS gives diamond at every regular uncountable cardinal, hence GCH; 5a has 2^aleph1 > aleph2.
 - **t = c.** T in 4, 5a, 6, 6b, 7a, 8, 8a, 12 by CH, or by MA(sigma-centred) with c = aleph2. F in 7b (t < b there), and in 2, 3, 5b, the 9-family, 11, 13, A, B and their variants, where t = aleph1 < c. 10: 2.5.
 - **OCA.** F wherever OCA(aleph1) is F. T in 8a and 12 (LEAN: `exists_ctm_oca_ma_aleph1`; `oca_of_pfa` with Model 12).
@@ -89,7 +89,7 @@ Reasons.
   - F by OCA(aleph1) => b > aleph1 (2.8, PROVED HERE, CHECKED) in 1-3, 5a, 5b, 9-9c, 13, 13a, A, A1, B, B1. For 1 and 5a CH also gives it (2.10).
   - F in 6, 6b, 7a, 7b, 9d, 9e by 2.3 (NSV without NSVs, or NSVs with t > aleph1). In 6 and 9d, 9e also by MF (2.9).
   - F in 11, 11a by MF with the Laver property over CH (2.9 (d), PROVED HERE, CHECKED).
-  - T in 8 (LEAN, `exists_ctm_model8_oca_aleph1_ma_aleph1`), 8a (LEAN, from OCA) and 12 (LEAN, `ocaAleph1_of_pfa`).
+  - T in 8 (LEAN, `exists_ctm_oca_aleph1_ma_aleph1`), 8a (LEAN, from OCA) and 12 (LEAN, `ocaAleph1_of_pfa`).
 - **PFA.** F without MA(aleph1) or with c =/= aleph2. F in 4, 6, 8, 8a: these are set forcings of size aleph2 with the ccc over L, so they keep omega1, omega2 and the square sequence on omega2 of L; PFA refutes that square (Todorcevic; PUBLISHED, not read).
 - **NSV.**
   - 1, 5a: CH (2.1).

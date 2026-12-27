@@ -229,7 +229,7 @@ theorem compat_of_restrict (hs : β ⊆ α) (hβ : β ∈ insert (aleph2In M) (a
       · exact h
       · exact (he h).elim
       · exact (ZFSet.mem_irrefl _ (hs h)).elim
-    exact b3_fsIter_limit_amalgamate hb hbf hα hβα hp hq hd hr hβ h1 h2
+    exact fsIter_limit_amalgamate hb hbf hα hβα hp hq hd hr hβ h1 h2
 
 /-- The domain of a condition is a subset of its stage. -/
 theorem mem_dom_or_lt {p γ : ZFSet.{u}} (hα : α ∈ insert (aleph2In M) (aleph2In M))

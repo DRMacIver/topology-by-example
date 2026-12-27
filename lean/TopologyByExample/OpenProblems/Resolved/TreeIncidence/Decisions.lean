@@ -65,15 +65,15 @@ theorem exists_reading_levels {σ C : ZFSet.{u}} (hσ : σ ∈ M.carrier)
     (hn : IsName S σ) (hC : C ∈ M.carrier) :
     ∃ f ∈ M.carrier, ZFSet.IsFunc (aleph1In M.carrier) (aleph1In M.carrier) f ∧
       ∀ ξ δ, ZFSet.pair ξ δ ∈ f → ξ ∈ δ ∧
-        ∀ G H, IsGeneric (b3SouslinTreePoset S hS hT) G →
-          IsGeneric (b3SouslinTreePoset S hS hT) H →
+        ∀ G H, IsGeneric (souslinTreePoset S hS hT) G →
+          IsGeneric (souslinTreePoset S hS hT) H →
           IsFunction (val G σ) → ∀ t ∈ G, t ∈ H → δ ⊆ dom t →
           ∀ x ∈ C, ZFSet.pair ξ x ∈ val G σ → ZFSet.pair ξ x ∈ val H σ := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let Z := ZFSet.prod (aleph1In M.carrier) C
   have hZ : Z ∈ M.carrier := prod_mem aleph1In_mem hC
   obtain ⟨E, hE, hmono, hread⟩ := decisions_all_generics M P hσ hn hZ
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   obtain ⟨f, hf, hff, hs⟩ := exists_settling_level
     (fun p hp q hq hpq z ↦ hmono p q z (hle.mpr ⟨hq, hp, hpq⟩)) hS hT hC hZ hE
   refine ⟨f, hf, hff, fun ξ δ h ↦ ⟨(hs _ _ h).1, ?_⟩⟩

@@ -99,8 +99,8 @@ theorem strongIn (hb : b ∈ aleph2In M.carrier) : ∀ (a : ZFSet.{u}) (ha : a �
     (hT.jointlyLinked hD) (pull_mem (hN (S.ground hOV)) hD' hv (hN (S.ground hT.c_mem)) omega_mem)
       (pull_mem (hN (S.ground hOV)) hD' hv (hN (S.ground hT.z_mem)) (hN (S.ground hP)))
         (S.ground hP) (S.aleph1.symm ▸ HasInjectionIn.in_larger_model hV S.ground)
-          (S.ground (b3FinSubsetsIn_mem hw))
-            ((b3_hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+          (S.ground (finSubsetsIn_mem hw))
+            ((hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
               isCountableIn_omega).in_larger_model S.ground) (S.ground avoidRel_mem)
 
 /-- The covering property in the last model, for the indexing and the data of the iteration. -/

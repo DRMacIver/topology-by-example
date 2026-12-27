@@ -171,7 +171,7 @@ private theorem exists_family (hS : S ∈ M) (hST : IsBinarySouslinTreeIn M S) (
 tree adds no partition of Cantor space into `ℵ₁` closed sets. -/
 theorem Avoiding.not_closedPartitionIn (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
     (hST : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hST) G) (h : Avoiding M.carrier) :
+    (hG : IsGeneric (souslinTreePoset S hS hST) G) (h : Avoiding M.carrier) :
     ¬ClosedPartitionIn (M.extend _ hG).carrier := by
   intro hK
   obtain ⟨R, T, hp⟩ := exists_partitions hK
@@ -180,7 +180,7 @@ theorem Avoiding.not_closedPartitionIn (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈
   have h1K : aleph1In K = aleph1In M.carrier := souslinTree_aleph1In_eq M hS hST hG
   have hB := rndBinSeqs_mem (M := M.carrier)
   have h1 := aleph1In_mem (M := M.carrier)
-  have hle := @souslinTreePoset_le_iff M S hS hST
+  have hle := @souslinTreePoset_le_iff _ _ S hS hST
   have hT : IsSacksTree M.carrier T := ⟨souslinTree_subset_mem M hS hST hG hp.thin.1.1 hB
     isCountableIn_rndBinSeqs hp.thin.1.2.1, hp.thin.1.2⟩
   obtain ⟨E, hE, hmono, hRE⟩ := exists_decisions M _ hG hp.mem (prod_mem h1 hB)

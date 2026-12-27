@@ -70,7 +70,7 @@ theorem enlarge (hp : p ∈ conds V X U A) (ht' : t ∈ ctbl V (cells V X)) (hs 
 in a given dense set. -/
 theorem exists_bound (hp : p ∈ conds V X U A) (hDV : D ∈ V)
     (hd : ∀ q ∈ conds V X U A, ∃ r ∈ D, r ∈ conds V X U A ∧ CondLe V X U A r q)
-    (hv : v ∈ b3FinSubsetsIn V X) (hy : y ∈ aleph1In V) :
+    (hv : v ∈ finSubsetsIn V X) (hy : y ∈ aleph1In V) :
     ∃ a ∈ aleph1In V, ∀ z ∈ aleph1In V, a ∈ z → ∀ b ∈ boxes V X,
       ZFSet.IsFunc v (aleph1In V) b → Meets V X U A z b →
         ∃ q ∈ D, CondLe V X U A q p ∧ Catches V X U A v y p b q := by
@@ -80,7 +80,7 @@ theorem exists_bound (hp : p ∈ conds V X U A) (hDV : D ∈ V)
   have hA := S.closed_mem
   have hB := boxes_mem (V := V) hX
   have hC := cells_mem (V := V) hX
-  have hvV := trans (b3FinSubsetsIn_mem hX) hv
+  have hvV := trans (finSubsetsIn_mem hX) hv
   obtain ⟨hvX, hvf⟩ := (mem_finSubsetsIn_iff hX).mp hv
   have hyV := trans h1 hy
   have hpV := trans S.conds_mem hp
@@ -199,7 +199,7 @@ theorem isFunc_iff (hb : b ⊆ cells V X) :
 boxes in the submodel the extension can be found in the submodel. -/
 theorem exists_bound_model (hK : Model V θ K) (hL : S.poset.le ∈ K) (hp : p ∈ conds V X U A)
     (hpK : p ∈ K) (hDK : D ∈ K) (hDs : D ⊆ conds V X U A)
-    (hd : ∀ q ∈ conds V X U A, ∃ r ∈ D, CondLe V X U A r q) (hv : v ∈ b3FinSubsetsIn V X)
+    (hd : ∀ q ∈ conds V X U A, ∃ r ∈ D, CondLe V X U A r q) (hv : v ∈ finSubsetsIn V X)
     (hvK : v ∈ K) :
     ∃ B ∈ K, (∀ y ∈ aleph1In V, ∃ a ∈ aleph1In V, ZFSet.pair y a ∈ B) ∧
       ∀ y ∈ aleph1In V, y ∈ K → ∀ a, ZFSet.pair y a ∈ B → ∀ z ∈ aleph1In V, a ∈ z →

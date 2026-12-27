@@ -88,8 +88,8 @@ variable (V) in
 /-- The stages: a condition of the submodel, a finite set of good ideals of the submodel and a
 finite set of points. -/
 private def stages (K : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.prod (idealConds V ∩ K) (ZFSet.prod (b3FinSubsetsIn V (K ∩ goods V))
-    (b3FinSubsetsIn V (points V)))
+  ZFSet.prod (idealConds V ∩ K) (ZFSet.prod (finSubsetsIn V (K ∩ goods V))
+    (finSubsetsIn V (points V)))
 
 private theorem mem_stages (hK : K ∈ V) : ZFSet.pair p (ZFSet.pair A E) ∈ stages V K ↔
     (p ∈ idealConds V ∧ p ∈ K) ∧ (A ⊆ K ∩ goods V ∧ Set.Finite {I | I ∈ A}) ∧
@@ -99,7 +99,7 @@ private theorem mem_stages (hK : K ∈ V) : ZFSet.pair p (ZFSet.pair A E) ∈ st
 
 private theorem stages_mem (hK : K ∈ V) : stages V K ∈ V :=
   prod_mem (inter_mem idealConds_mem hK) (prod_mem
-    (b3FinSubsetsIn_mem (inter_mem hK goods_mem)) (b3FinSubsetsIn_mem points_mem))
+    (finSubsetsIn_mem (inter_mem hK goods_mem)) (finSubsetsIn_mem points_mem))
 
 private theorem exists_of_mem_stages (hs : s ∈ stages V K) :
     ∃ x S A E, s = ZFSet.pair (ZFSet.pair x S) (ZFSet.pair A E) := by
@@ -113,7 +113,7 @@ private theorem next_total (H : IsoPair V θ K₁ K₂ h) (Hi : IsoPair V θ K�
     (hh : apply h (idealConds V) = idealConds V) {k : ZFSet.{u} → ZFSet.{u}}
     (hL : IsBound V K₁ h L k) (hz : z ∈ K₁) (hs : s ∈ stages V K₁) :
     ∃ s' ∈ stages V K₁, Next (idealConds V) (goods V) (aleph1In V) (ctbl V (points V))
-      (b3FinSubsetsIn V (points V)) L i h z s s' := by
+      (finSubsetsIn V (points V)) L i h z s s' := by
   have hK := H.model₁
   have hKV := H.left.1
   obtain ⟨x, S, A, E, rfl⟩ := exists_of_mem_stages hs
@@ -139,8 +139,8 @@ private theorem next_total (H : IsoPair V θ K₁ K₂ h) (Hi : IsoPair V θ K�
   obtain ⟨A₁, E₁, hA₁, hA₁f, hE₁, hE₁f, hAA, hEE, hsafe⟩ : ∃ A₁ E₁ : ZFSet.{u},
       A₁ ⊆ K₁ ∩ goods V ∧ Set.Finite {I | I ∈ A₁} ∧ E₁ ⊆ points V ∧ Set.Finite {b | b ∈ E₁} ∧
       A ⊆ A₁ ∧ E ⊆ E₁ ∧ (z ∈ S → ∃ F Y, z = ZFSet.pair F Y ∧ F ⊆ A₁ ∧
-        Safe (aleph1In V) (ctbl V (points V)) (b3FinSubsetsIn V (points V)) L i F Y x' E₁ ∧
-        Safe (aleph1In V) (ctbl V (points V)) (b3FinSubsetsIn V (points V)) L h F Y x' E₁) := by
+        Safe (aleph1In V) (ctbl V (points V)) (finSubsetsIn V (points V)) L i F Y x' E₁ ∧
+        Safe (aleph1In V) (ctbl V (points V)) (finSubsetsIn V (points V)) L h F Y x' E₁) := by
     by_cases hzS : z ∈ S
     · have hzS' := (condLe_pair.mp hle).2 hzS
       obtain ⟨F, -, Y, -, rfl⟩ := ZFSet.mem_prod.mp ((mem_idealConds.mp hp).2.1.2.1 hzS)
@@ -209,14 +209,14 @@ theorem exists_ideal_master (H : IsoPair V θ K₁ K₂ h) (hP : idealConds V �
     ⟨⟨hp, hpK⟩, ⟨ZFSet.empty_subset _, by simp⟩, ZFSet.empty_subset _, by simp⟩
   obtain ⟨f, hf, hfA, s, v, hran, hsA, hs0, hsR, hv⟩ := exists_run (stages_mem hKV) h0 hKV
     H.left.2.1 hpK ((pureDelta0_next.toDefinable3 (M := V) [idealConds V, goods V, aleph1In V,
-      ctbl V (points V), b3FinSubsetsIn V (points V), L, i, h] (by
+      ctbl V (points V), finSubsetsIn V (points V), L, i, h] (by
         simp [idealConds_mem, goods_mem, aleph1In_mem, ctbl_mem points_mem,
-          b3FinSubsetsIn_mem points_mem, hLV, Hi.map_mem, H.map_mem])).of_iff fun _ _ ↦ Iff.rfl)
+          finSubsetsIn_mem points_mem, hLV, Hi.map_mem, H.map_mem])).of_iff fun _ _ ↦ Iff.rfl)
     fun z hz s hs ↦ next_total H Hi hi hP hh hL hz hs
   choose x S A E hs using fun n ↦ exists_of_mem_stages (hsA n)
   have hst (n) := (mem_stages hKV).mp (hs n ▸ hsA n)
   have hstep (n) : Next' (idealConds V) (goods V) (aleph1In V) (ctbl V (points V))
-      (b3FinSubsetsIn V (points V)) L i h (v n) (x n) (S n) (A n) (E n) (x (n + 1)) (S (n + 1))
+      (finSubsetsIn V (points V)) L i h (v n) (x n) (S n) (A n) (E n) (x (n + 1)) (S (n + 1))
         (A (n + 1)) (E (n + 1)) := Next.components (hs n ▸ hs (n + 1) ▸ hsR n)
   have mono {T : ℕ → ZFSet.{u}} (hT : ∀ n, T n ⊆ T (n + 1)) {m n : ℕ} (hmn : m ≤ n) :
       T m ⊆ T n := by
@@ -365,7 +365,7 @@ theorem exists_ideal_master (H : IsoPair V θ K₁ K₂ h) (hP : idealConds V �
       rw [J.map_pair hFK hYK] at he
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       obtain ⟨⟨hF, hf⟩, -⟩ := promise_of_mem (hst m).1.1 htS
-      have hs : Safe (aleph1In V) (ctbl V (points V)) (b3FinSubsetsIn V (points V)) L j F Y
+      have hs : Safe (aleph1In V) (ctbl V (points V)) (finSubsetsIn V (points V)) L j F Y
           (x (n + 1)) (E (n + 1)) := by
         rcases hj with rfl | rfl
         exacts [h₁, h₂]

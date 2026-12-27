@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.SequentialModels.MartinIterand
-import TopologyByExample.Forcing.CoherentTree.Martin
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 
 /-!
@@ -82,9 +82,11 @@ theorem UsesMartin.martinAxiomFor (hst : UsesMartin hΛ hb S) (hC : IsCode T θ 
       (aleph1In M.carrier) :=
     hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
   intro Q hQ hQi 𝒟 h𝒟 h𝒟i h𝒟d
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := b3_transfer_sc_surj Q hQi
-  obtain ⟨le, hle, hles, hlei⟩ := b3_transfer_sc_pullback_le Q hπ hπf
-  obtain ⟨E, hE, hEs, hEd, hEc⟩ := exists_dense_code Q hπ hπf hπs h𝒟 h𝒟i h𝒟d
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := transfer_sc_surj Q hQi
+  obtain ⟨le, hle, hles, hlei⟩ := transfer_sc_pullback_le Q hπ hπf
+  obtain ⟨E, hE, hEs, hEd, hEc'⟩ := exists_dense_relation Q aleph1In_mem hπ hπf hπs h𝒟 h𝒟i h𝒟d
+  have hEc (D) (hD : D ∈ 𝒟) : ∃ γ ∈ aleph1In N, ∀ ξ ∈ aleph1In N, ZFSet.pair γ ξ ∈ E →
+      apply π ξ ∈ D := (hEc' D hD).imp fun _ h ↦ ⟨h.1, fun ξ _ ↦ h.2 ξ⟩
   rw [hω] at hπf hπs hles hlei hEs hEd hEc
   have hv {ξ} (hξ : ξ ∈ aleph1In M.carrier) := apply_mem_codomain hπf hξ
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
@@ -145,7 +147,7 @@ theorem UsesMartin.martinAxiomFor (hst : UsesMartin hΛ hb S) (hC : IsCode T θ 
     (trans h2 hβ))) (genericSet_mem_genericExtension _ hK.toIsFilter) hcode
   have hgH {ξ} : ξ ∈ genericSet R H ↔ ξ ∈ H := mem_genericSet hH.subset
   have hle' {ξ η : ZFSet.{u}} (h : R.Le ξ η) : ZFSet.pair ξ η ∈ le := hr ▸ h
-  refine b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlei hEc
+  refine fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlei hEc
     (hsubN (genericSet_mem_genericExtension _ hH.toIsFilter)) (fun ξ hξ ↦ hH.subset (hgH.mp hξ))
     (hgH.mpr hH.one_mem) (fun ξ hξ η hη ↦ ?_) fun γ hγ ↦ ?_
   · obtain ⟨ζ, hζ, hζξ, hζη⟩ := hH.directed (hgH.mp hξ) (hgH.mp hη)
@@ -204,7 +206,7 @@ theorem small_withMartin (hAll : AllPic (withMartin hΛ hb R)) (hCH : CHIn M.car
 /-- The Souslin tree is a Souslin tree in the models of all stages of the mixed iteration, if the
 other iterands preserve it. -/
 theorem souslin_withMartin {X : ZFSet.{u}} (hX : X ∈ M.carrier)
-    (hT : IsBinarySouslinTreeIn M.carrier X) (hC : IsCode (b3SouslinTreePoset X hX hT) θ Λ f h)
+    (hT : IsBinarySouslinTreeIn M.carrier X) (hC : IsCode (souslinTreePoset X hX hT) θ Λ f h)
     (hAll : AllPic (withMartin hΛ hb R))
     (hR : Supplies R fun N Q ↦ IsBinarySouslinTreeIn N.carrier X →
       ∀ H (hH : IsGeneric Q H), IsBinarySouslinTreeIn (N.extend Q hH).carrier X)
@@ -223,7 +225,7 @@ small names, and preserves `X`. There is a countable support iteration of length
 `R` with posets on `ω₁`, such that in the last model `X` is a Souslin tree and Martin's axiom at
 `ℵ₁` holds for the posets whose product with `X` is ccc. -/
 theorem martinAxiomFor_withMartin {X : ZFSet.{u}} (hX : X ∈ M.carrier)
-    (hT : IsBinarySouslinTreeIn M.carrier X) (hC : IsCode (b3SouslinTreePoset X hX hT) θ Λ f h)
+    (hT : IsBinarySouslinTreeIn M.carrier X) (hC : IsCode (souslinTreePoset X hX hT) θ Λ f h)
     (hCH : CHIn M.carrier) (hRp : Supplies R fun N Q ↦ IsPicIn N.carrier Q)
     (hRs : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
       P.P ⊆ PartitionForcing.Small M.carrier →
@@ -236,7 +238,7 @@ theorem martinAxiomFor_withMartin {X : ZFSet.{u}} (hX : X ∈ M.carrier)
     {G : Set ZFSet.{u}}
     (hG : IsGeneric (csIterPoset M (withMartin hΛ hb R) (ZFSet.mem_insert _ _)) G) :
     ∃ (hXN : X ∈ (M.extend _ hG).carrier) (hTN : IsBinarySouslinTreeIn (M.extend _ hG).carrier X),
-      MartinAxiomFor (M.extend _ hG).carrier (b3SouslinTreePoset X hXN hTN) := by
+      MartinAxiomFor (M.extend _ hG).carrier (souslinTreePoset X hXN hTN) := by
   have hAll := allPic_withMartin hΛ hb hC hRp
   exact ⟨subset_genericExtension _ hG.one_mem hX,
     souslin_withMartin hΛ hb hX hT hC hAll hRt _ hG,

@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!
@@ -146,8 +147,8 @@ theorem Book.chIn_stage {M : CTM.{u}} (B : Book M) (hCH : CHIn M.carrier) {β : 
     (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hβ)) K) : CHIn (M.extend _ hK).carrier := by
   have hccc := fsIter_hasCCC M B.mem B.func β (B.index_lt hβ)
-  have h := b3_ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
-    (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (b3_hasInjectionIn_fsDomain_aleph1 hβ) hK
+  have h := ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
+    (hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (hasInjectionIn_fsDomain_aleph1 hβ) hK
   unfold CHIn
   rwa [ccc_aleph1In_eq M _ hccc hK]
 

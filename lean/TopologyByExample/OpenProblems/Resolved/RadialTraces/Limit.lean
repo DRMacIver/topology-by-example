@@ -93,7 +93,7 @@ private theorem projection_hit (hα : b.Index α) (hG : IsGeneric (b.poset hα) 
       [ZFSet.omega, m, P.P, F, P.le, fsDomain M.carrier δ, D] ?_).of_iff fun _ _ ↦ Iff.rfl) P.P_mem
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     exact ⟨hw, trans hw hm, P.P_mem, hF, P.le_mem, (b.poset hi).P_mem, hd⟩
-  obtain ⟨p, hp, -, hav⟩ := b3_exists_cond_avoiding_of_generic P hG hG.one_mem hE
+  obtain ⟨p, hp, -, hav⟩ := exists_cond_avoiding_of_generic P hG hG.one_mem hE
     fun r hr hrG ↦ by
       obtain ⟨-, j, hj, hmj, ⟨q, hq, hqF, hrq⟩, s, hs, hsD, hrs⟩ := ZFSet.mem_sep.mp hr
       have hsG := hG.upward hrG (domain_mono hα hi (b.subset_of_mem hα hδ) hs) hrs

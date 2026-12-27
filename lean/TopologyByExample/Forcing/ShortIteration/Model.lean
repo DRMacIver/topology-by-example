@@ -89,7 +89,7 @@ theorem exists_ctm_closedPartition_large_power :
       ContinuumEqAleph2In N.carrier ∧ ¬ PowerAleph1EqContinuumIn N.carrier ∧
       DominatingNumberEqAleph1In N.carrier ∧ MeagreUniformityEqAleph1In N.carrier ∧
       ClosedPartitionIn N.carrier := by
-  obtain ⟨M, hCH, -, -, -, hge, -, -, -, -, hD, -⟩ := exists_ctm_model5a_full.{u}
+  obtain ⟨M, hCH, -, -, -, hge, -, -, -, -, hD, -⟩ := exists_ctm_ch_largePower_profile.{u}
   obtain ⟨W, hW, hWT, hN⟩ := diamondIn_exists_souslinPair_code hD
   obtain ⟨G, hG, -⟩ := exists_generic M (sacksIterPoset M) (sacksIterPoset M).one_mem_P
   obtain ⟨hs, h1, hc, hd, hu, hp, ht⟩ := sacksIter_closedPartition_profile M hD hG

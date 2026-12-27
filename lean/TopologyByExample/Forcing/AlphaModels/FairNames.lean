@@ -110,7 +110,7 @@ theorem exists_forces_rows {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingP
     have h2 := P.le_mem
     have h3 := h.mem
     exact sep_mem_of_definable (by zfdef) P.P_mem
-  obtain ⟨p, hp, -, hav⟩ := b3_exists_cond_avoiding_of_generic P hG hG.one_mem hD
+  obtain ⟨p, hp, -, hav⟩ := exists_cond_avoiding_of_generic P hG hG.one_mem hD
     fun r hr hrG ↦ by
       obtain ⟨-, m, hm, hno⟩ := ZFSet.mem_sep.mp hr
       obtain ⟨j, hj, hmj, q, hq, hjq⟩ := ho m hm

@@ -54,7 +54,7 @@ theorem exists_isOrderTable {Le Su Lb Co : ZFSet.{u} → ZFSet.{u} → Prop} (hP
     (hzero : ∀ β, ¬ Su o β) (hC : C ∈ V) (hCc : IsCountableIn V C)
     (hcol : ∀ p ∈ P, ∃ k ∈ C, Co p k)
     (hjoint : ∀ p ∈ P, ∀ q ∈ P, Le p q → ∀ k ∈ C, Co q k →
-      ∃ Q ∈ b3FinSubsetsIn V ZFSet.omega, (∀ m ∈ Q, ¬ Lb q m) ∧ ∀ A : Set ZFSet.{u}, A.Finite →
+      ∃ Q ∈ finSubsetsIn V ZFSet.omega, (∀ m ∈ Q, ¬ Lb q m) ∧ ∀ A : Set ZFSet.{u}, A.Finite →
         (∀ r ∈ A, r ∈ P ∧ Co r k ∧ ∀ m ∈ Q, ¬ Lb r m) → ∃ t ∈ P, Le t p ∧ (∀ r ∈ A, Le t r) ∧
           ∀ β, Su t β → Su p β ∨ ∃ r ∈ A, Su r β) :
     ∃ c z, IsOrderTable V (codeRel (aleph1In V) s Le) (codeSupp (aleph1In V) s Su) c z ∧
@@ -242,11 +242,11 @@ theorem exists_cohenTable (h : Avoid.Codes V x i B) (hs : s ∈ V)
     tvdef
   obtain ⟨c, z, h1, -⟩ := exists_isOrderTable (V := V) (P := cohen V) (o := ∅)
     (Le := fun p q ↦ q ⊆ p) (Su := fun _ _ ↦ False) (Lb := CohenLabel V B)
-    (Co := fun p A ↦ Sep V B A p) (C := b3FinSubsetsIn V ZFSet.omega) cohen_mem hs hsf hss h0
+    (Co := fun p A ↦ Sep V B A p) (C := finSubsetsIn V ZFSet.omega) cohen_mem hs hsf hss h0
     (by tvdef) (((PureDelta0.mem 0 0).toDefinable2 (M := V) [] (by simp)).of_iff fun _ _ ↦
       iff_of_false (ZFSet.mem_irrefl _) id) hLb hS (fun _ _ _ h ↦ h)
     (fun _ _ ↦ ZFSet.empty_subset _) (fun _ _ _ _ _ _ h1 h2 _ h ↦ h1 (h2 h)) (fun _ h ↦ h)
-    (b3FinSubsetsIn_mem hw) (b3_hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0)
+    (finSubsetsIn_mem hw) (hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0)
       (fun _ h ↦ h) isCountableIn_omega) (fun p hp ↦ exists_sep h hp) fun p hp q hq hqp k _ hk ↦ by
       -- the new places of `p`
       let X := {ξ | (ZFSet.pair ξ ∅ ∈ p ∨ ZFSet.pair ξ {∅} ∈ p) ∧ ZFSet.pair ξ ∅ ∉ q ∧
@@ -312,33 +312,33 @@ theorem exists_cohenTable (h : Avoid.Codes V x i B) (hs : s ∈ V)
 
 /-- The order of the almost disjoint coding. -/
 def CodingLe (V : Set ZFSet.{u}) [TransitiveModel V] (B p q : ZFSet.{u}) : Prop :=
-  ∃ b ∈ b3FinSubsetsIn V ZFSet.omega, ∃ D ∈ b3FinSubsetsIn V (aleph1In V),
-    ∃ a ∈ b3FinSubsetsIn V ZFSet.omega, ∃ E ∈ b3FinSubsetsIn V (aleph1In V),
+  ∃ b ∈ finSubsetsIn V ZFSet.omega, ∃ D ∈ finSubsetsIn V (aleph1In V),
+    ∃ a ∈ finSubsetsIn V ZFSet.omega, ∃ E ∈ finSubsetsIn V (aleph1In V),
       p = ZFSet.pair b D ∧ q = ZFSet.pair a E ∧ a ⊆ b ∧ E ⊆ D ∧
         ∀ k ∈ b, k ∉ a → ∀ θ ∈ E, ZFSet.pair θ k ∉ B
 
 /-- The support of a condition of the almost disjoint coding. -/
 def CodingSupp (V : Set ZFSet.{u}) [TransitiveModel V] (p β : ZFSet.{u}) : Prop :=
-  ∃ a ∈ b3FinSubsetsIn V ZFSet.omega, ∃ E ∈ b3FinSubsetsIn V (aleph1In V),
+  ∃ a ∈ finSubsetsIn V ZFSet.omega, ∃ E ∈ finSubsetsIn V (aleph1In V),
     p = ZFSet.pair a E ∧ β ∈ E
 
 /-- The label of a condition of the almost disjoint coding. -/
 def CodingLabel (V : Set ZFSet.{u}) [TransitiveModel V] (B p m : ZFSet.{u}) : Prop :=
-  ∃ a ∈ b3FinSubsetsIn V ZFSet.omega, ∃ E ∈ b3FinSubsetsIn V (aleph1In V),
+  ∃ a ∈ finSubsetsIn V ZFSet.omega, ∃ E ∈ finSubsetsIn V (aleph1In V),
     p = ZFSet.pair a E ∧ ∃ θ ∈ E, ZFSet.pair θ m ∈ B
 
 /-- The conditions of the almost disjoint coding. -/
 noncomputable abbrev coding (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  ZFSet.prod (b3FinSubsetsIn V ZFSet.omega) (b3FinSubsetsIn V (aleph1In V))
+  ZFSet.prod (finSubsetsIn V ZFSet.omega) (finSubsetsIn V (aleph1In V))
 
 section Pairs
 
-variable {a b D E : ZFSet.{u}} (ha : a ∈ b3FinSubsetsIn V ZFSet.omega)
-  (hE : E ∈ b3FinSubsetsIn V (aleph1In V))
+variable {a b D E : ZFSet.{u}} (ha : a ∈ finSubsetsIn V ZFSet.omega)
+  (hE : E ∈ finSubsetsIn V (aleph1In V))
 include ha hE
 
-theorem codingLe_iff (hb : b ∈ b3FinSubsetsIn V ZFSet.omega)
-    (hD : D ∈ b3FinSubsetsIn V (aleph1In V)) :
+theorem codingLe_iff (hb : b ∈ finSubsetsIn V ZFSet.omega)
+    (hD : D ∈ finSubsetsIn V (aleph1In V)) :
     CodingLe V B (ZFSet.pair b D) (ZFSet.pair a E) ↔ a ⊆ b ∧ E ⊆ D ∧
       ∀ k ∈ b, k ∉ a → ∀ θ ∈ E, ZFSet.pair θ k ∉ B := by
   constructor
@@ -365,31 +365,31 @@ theorem codingLabel_iff : CodingLabel V B (ZFSet.pair a E) β ↔ ∃ θ ∈ E, 
 end Pairs
 
 theorem definable_codingLe (hB : B ∈ V) : Definable2 V (CodingLe V B) := by
-  have h1 := b3FinSubsetsIn_mem (omega_mem (M := V))
-  have h2 := b3FinSubsetsIn_mem (aleph1In_mem (M := V))
+  have h1 := finSubsetsIn_mem (omega_mem (M := V))
+  have h2 := finSubsetsIn_mem (aleph1In_mem (M := V))
   unfold CodingLe
-  generalize b3FinSubsetsIn V ZFSet.omega = P, b3FinSubsetsIn V (aleph1In V) = Q at *
+  generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
   tvdef
 
 theorem definable_codingSupp : Definable2 V (CodingSupp V) := by
-  have h1 := b3FinSubsetsIn_mem (omega_mem (M := V))
-  have h2 := b3FinSubsetsIn_mem (aleph1In_mem (M := V))
+  have h1 := finSubsetsIn_mem (omega_mem (M := V))
+  have h2 := finSubsetsIn_mem (aleph1In_mem (M := V))
   unfold CodingSupp
-  generalize b3FinSubsetsIn V ZFSet.omega = P, b3FinSubsetsIn V (aleph1In V) = Q at *
+  generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
   tvdef
 
 theorem definable_codingLabel (hB : B ∈ V) : Definable2 V (CodingLabel V B) := by
-  have h1 := b3FinSubsetsIn_mem (omega_mem (M := V))
-  have h2 := b3FinSubsetsIn_mem (aleph1In_mem (M := V))
+  have h1 := finSubsetsIn_mem (omega_mem (M := V))
+  have h2 := finSubsetsIn_mem (aleph1In_mem (M := V))
   unfold CodingLabel
-  generalize b3FinSubsetsIn V ZFSet.omega = P, b3FinSubsetsIn V (aleph1In V) = Q at *
+  generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
   tvdef
 
 /-- Finitely many finite sets of countable ordinals have a finite union. -/
 private theorem exists_union {A : Set ZFSet.{u}} (hA : A.Finite) {D : ZFSet.{u}}
-    (hD : D ∈ b3FinSubsetsIn V (aleph1In V))
-    (h : ∀ E ∈ A, E ∈ b3FinSubsetsIn V (aleph1In V)) :
-    ∃ U ∈ b3FinSubsetsIn V (aleph1In V), ∀ y, y ∈ U ↔ y ∈ D ∨ ∃ E ∈ A, y ∈ E := by
+    (hD : D ∈ finSubsetsIn V (aleph1In V))
+    (h : ∀ E ∈ A, E ∈ finSubsetsIn V (aleph1In V)) :
+    ∃ U ∈ finSubsetsIn V (aleph1In V), ∀ y, y ∈ U ↔ y ∈ D ∨ ∃ E ∈ A, y ∈ E := by
   have hO := aleph1In_mem (M := V)
   have hf : ({y | y ∈ D} ∪ ⋃ E ∈ A, {y | y ∈ E}).Finite :=
     (finite_of_mem_fin hO hD).union (hA.biUnion fun E hE ↦ finite_of_mem_fin hO (h E hE))
@@ -411,16 +411,16 @@ theorem exists_codingTable (hB : B ∈ V) (hs : s ∈ V)
           (codeSupp (aleph1In V) s (CodingSupp V)) c := by
   have hO := aleph1In_mem (M := V)
   have hw := omega_mem (M := V)
-  have hF := b3FinSubsetsIn_mem hw
-  have hF' := b3FinSubsetsIn_mem hO
-  have he {A : ZFSet.{u}} (hA : A ∈ V) : ∅ ∈ b3FinSubsetsIn V A := empty_mem_finSubsetsIn hA
-  have hCo : Definable2 V (fun p a ↦ ∃ E ∈ b3FinSubsetsIn V (aleph1In V), p = ZFSet.pair a E) := by
-    generalize b3FinSubsetsIn V (aleph1In V) = Q at *
+  have hF := finSubsetsIn_mem hw
+  have hF' := finSubsetsIn_mem hO
+  have he {A : ZFSet.{u}} (hA : A ∈ V) : ∅ ∈ finSubsetsIn V A := empty_mem_finSubsetsIn hA
+  have hCo : Definable2 V (fun p a ↦ ∃ E ∈ finSubsetsIn V (aleph1In V), p = ZFSet.pair a E) := by
+    generalize finSubsetsIn V (aleph1In V) = Q at *
     tvdef
   obtain ⟨c, z, h1, j, hj, h2⟩ := exists_isOrderTable (V := V) (P := coding V)
     (o := ZFSet.pair ∅ ∅) (Le := CodingLe V B) (Su := CodingSupp V) (Lb := CodingLabel V B)
-    (Co := fun p a ↦ ∃ E ∈ b3FinSubsetsIn V (aleph1In V), p = ZFSet.pair a E)
-    (C := b3FinSubsetsIn V ZFSet.omega) (prod_mem hF hF') hs hsf hss h0 (definable_codingLe hB)
+    (Co := fun p a ↦ ∃ E ∈ finSubsetsIn V (aleph1In V), p = ZFSet.pair a E)
+    (C := finSubsetsIn V ZFSet.omega) (prod_mem hF hF') hs hsf hss h0 (definable_codingLe hB)
     definable_codingSupp (definable_codingLabel hB) hCo (fun p hp ↦ by
       obtain ⟨a, ha, E, hE, rfl⟩ := ZFSet.mem_prod.mp hp
       exact (codingLe_iff ha hE ha hE).mpr ⟨fun _ h ↦ h, fun _ h ↦ h, fun _ h h' ↦ (h' h).elim⟩)
@@ -438,7 +438,7 @@ theorem exists_codingTable (hB : B ∈ V) (hs : s ∈ V)
       by_cases h7 : k ∈ a₂
       exacts [h6 k h7 hk' θ hθ, h3 k hk h7 θ (h5 hθ)])
     (fun β h ↦ ZFSet.notMem_empty _ ((codingSupp_iff (he hw) (he hO)).mp h)) hF
-    (b3_hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+    (hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       isCountableIn_omega) (fun p hp ↦ by
         obtain ⟨a, ha, E, hE, rfl⟩ := ZFSet.mem_prod.mp hp
         exact ⟨a, ha, E, hE, rfl⟩) fun p hp q hq hpq k _ hk ↦ by
@@ -453,7 +453,7 @@ theorem exists_codingTable (hB : B ∈ V) (hs : s ∈ V)
       · obtain ⟨θ, hθ, h2⟩ := (codingLabel_iff ha hE).mp h
         obtain ⟨h3, h4⟩ := (hQm m).mp hm
         exact hnew m h3 h4 θ hθ h2
-      have hAE (r : ZFSet.{u}) (hr : r ∈ A) : ∃ E₁ ∈ b3FinSubsetsIn V (aleph1In V),
+      have hAE (r : ZFSet.{u}) (hr : r ∈ A) : ∃ E₁ ∈ finSubsetsIn V (aleph1In V),
           r = ZFSet.pair a E₁ := (hAs r hr).2.1
       choose! ε hε hrε using hAE
       obtain ⟨U, hU, hUm⟩ := exists_union (hA.image ε) hD (by

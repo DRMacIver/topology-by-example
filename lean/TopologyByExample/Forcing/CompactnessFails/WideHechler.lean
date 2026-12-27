@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
-public import TopologyByExample.Forcing.CompactnessFails.WideCond
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.PartitionTight.Uniform
@@ -20,8 +20,8 @@ Each successor stage adds a function which dominates the functions of the earlie
 of the Cantor space outside the nowhere dense trees of the earlier stage.
 
 * `Hechler.exists_isCopy_of_power`: copies of Hechler forcing on large sets.
-* `Frame.exists_hechler_book`: the iteration.
-* `Frame.exists_hechler_reals`: the reals added at a successor stage.
+* `FSFrame.exists_hechler_book`: the iteration.
+* `FSFrame.IsHechlerBook.exists_reals`: the reals added at a successor stage.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerIteration`.
 
@@ -134,11 +134,11 @@ theorem exists_often : ∃ E ∈ N, Often (· ∈ E) ∧ Often (· ∉ E) := by
 
 end Hechler
 
-namespace Frame
+namespace FSFrame
 
 open Hechler
 
-variable {M : CTM.{u}} (I : Frame M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier)
 
 /-- The iterand at `β` is a copy of Hechler forcing. -/
 @[expose] def IsHechlerBook {book : ZFSet.{u}} (hb : book ∈ M.carrier)
@@ -150,14 +150,14 @@ variable {M : CTM.{u}} (I : Frame M.carrier)
         (I.eval (apply book β) (genericSet (I.before hb hbf hβ) K)) I.W e
 
 /-- A stage whose iterand is a copy of Hechler forcing. -/
-theorem hechler_stage {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+theorem hechler_stage [I.AllPreorders] {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (hc : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hβ) K),
       ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier
         (I.eval (apply book β) (genericSet (I.before hb hbf hβ) K)) I.W e) :
     I.Good β (I.le book β) (apply book β) ∧
       ∀ T : ForcingPoset M.carrier, I.StageCCC hb hbf T hβ := by
-  refine ⟨(I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
+  refine ⟨AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
     (apply_mem_codomain hbf hβ)).mpr fun K hK ↦ ?_, fun T ↦
       I.stageCCC_of_sigmaCentred hb hbf T hβ fun hg K hK ↦ ?_⟩
   · obtain ⟨e, he, hc⟩ := hc K hK
@@ -169,7 +169,7 @@ theorem hechler_stage {book : ZFSet.{u}} (hb : book ∈ M.carrier)
 
 /-- **The iteration of Hechler forcing.** If the continuum is at most the size of `W` at all stages
 of ccc iterations, then there is an iteration whose iterands are copies of Hechler forcing. -/
-theorem exists_hechler_book (hW : ZFSet.omega ⊆ I.W)
+theorem exists_hechler_book [I.AllPreorders] (hW : ZFSet.omega ⊆ I.W)
     (hWW : HasInjectionIn M.carrier (ZFSet.prod I.W I.W) I.W)
     (hpow : ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
       (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) →
@@ -198,7 +198,7 @@ variable {I}
 theorem IsHechlerBook.prod_ccc {book : ZFSet.{u}} {hb : book ∈ M.carrier}
     {hbf : ZFSet.IsFunc I.L I.names book} (h : I.IsHechlerBook hb hbf) {T : ForcingPoset M.carrier}
     (hT : HasCCC M.carrier T) {α : ZFSet.{u}} (hα : α ∈ insert I.L I.L) :
-    HasCCC M.carrier (b3ProdPoset (I.poset book hb hbf α hα) T) :=
+    HasCCC M.carrier (prodPoset (I.poset book hb hbf α hα) T) :=
   I.prod_ccc hb hbf T hT α hα fun β hβ _ ↦ (h β hβ).2.1 T
 
 /-- The iteration of Hechler forcing has the countable chain condition. -/
@@ -232,6 +232,6 @@ theorem IsHechlerBook.exists_reals {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   exact ⟨⟨_, mem_omegaFunsIn.mpr ⟨sUnion_mem hS, h.isFunc hE hE'⟩, fun f hf ↦
     h.dominates hE hE' hf⟩, h.exists_cohen (hsub hEM) hE hE' hNK hS⟩
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

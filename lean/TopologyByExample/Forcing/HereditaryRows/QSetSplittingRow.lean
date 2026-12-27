@@ -87,7 +87,7 @@ private theorem spined_of_down {N : Set ZFSet.{u}} [TransitiveModel N] {A k W : 
 /-- The rule of the iteration. -/
 private noncomputable def largeSplittingRule (M : CTM.{u}) (d : EscapeData.{u})
     (Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (A : ZFSet.{u}) : StageRule.{u} :=
-  ⟨d, b3FinSubsetsIn M.carrier (aleph1In M.carrier), d.questions, True, Φ,
+  ⟨d, finSubsetsIn M.carrier (aleph1In M.carrier), d.questions, True, Φ,
     params (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega)) A d.Z d.F⟩
 
 /-- The iteration, for a given increasing family which is unbounded with labels. The family stays
@@ -116,7 +116,7 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
   have hd := h.data
   have hW := h.index
   obtain ⟨Φ, hΦ, hspec⟩ := CanjarQSet.exists_property.{u}
-  have hr : (largeSplittingRule M d Φ A).In M.carrier := ⟨hd, hW, b3FinSubsetsIn_mem h1,
+  have hr : (largeSplittingRule M d Φ A).In M.carrier := ⟨hd, hW, finSubsetsIn_mem h1,
     h.questions_mem, pair_mem hω (pair_mem (singleton_mem (empty_mem _)) (pair_mem hA' (pair_mem hA
       (pair_mem hd.Z hd.F))))⟩
   have hiff {B : Book M} {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}

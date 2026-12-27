@@ -56,7 +56,7 @@ theorem chIn_implies_splittingNumberEqAleph1In (hCH : CHIn M) : SplittingNumberE
   exact ⟨S, ZFSet.mem_sep.mpr ⟨hSP, hSInf⟩, by rw [hInter]; exact hSInf, hASInf⟩
 
 /-- Diagonal sequence `seq : ω → ω` for a countably enumerated SFIP family `ℱ`. -/
-private theorem b2_diag_sfip_seq {ℱ e : ZFSet.{u}}
+private theorem diag_sfip_seq {ℱ e : ZFSet.{u}}
     (hℱM : ℱ ∈ M) (hSFIP : HasSFIPIn M ℱ) (heM : e ∈ M)
     (heFunc : ZFSet.IsFunc ZFSet.omega ℱ e) :
     ∃ seq ∈ M, IsFunction seq ∧ dom seq = ZFSet.omega ∧
@@ -198,7 +198,7 @@ private theorem b2_diag_sfip_seq {ℱ e : ZFSet.{u}}
     have hFnNe : Fn ≠ ∅ := fun h0 => by
       obtain ⟨X, h0X, _⟩ := henFunc.2 (zfNat 0) (zfNat_mem_iff.mpr (by omega))
       exact ZFSet.notMem_empty X (h0 ▸ mem_ran.mpr ⟨zfNat 0, h0X⟩)
-    have hFnFin : IsFiniteIn M Fn := isFiniteIn_ran_of_finSeq hℱM henM henFunc
+    have hFnFin : IsFiniteIn M Fn := isFiniteIn_ran_of_finSeq henM henFunc
     obtain ⟨x₁, hx₁W, hx₁B, hx₁Fn⟩ := hSFIP.2.2 Fn hFnM hFnSub hFnNe hFnFin B hBW
     have hex : ∃ x, x ∈ ZFSet.omega ∧
         (∀ y ∈ ran (wfRecGraph pickStep (zfNat n)), y ∈ x) ∧
@@ -260,7 +260,7 @@ theorem chIn_implies_pseudoIntersectionNumberEqContinuumIn (hCH : CHIn M) :
     exists_funsIn_ran_eq_of_isCountableIn hℱM hℱM (fun _ h => h) hℱCnt hX₀ℱ
   obtain ⟨heM, heFunc⟩ := (TransitiveModel.mem_funsIn hW hℱM).mp heFuns
   obtain ⟨seq, hSeqM, hSeqFn, hSeqDom, hSeqProps⟩ :=
-    b2_diag_sfip_seq hℱM hSFIP heM heFunc
+    diag_sfip_seq hℱM hSFIP heM heFunc
   have hRanSub : ran seq ⊆ ZFSet.omega := fun x hx => by
     obtain ⟨w, hwx⟩ := mem_ran.mp hx
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp (hSeqDom ▸ mem_dom.mpr ⟨x, hwx⟩)

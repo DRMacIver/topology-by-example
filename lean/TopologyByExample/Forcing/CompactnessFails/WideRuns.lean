@@ -15,7 +15,7 @@ Let `d` be a sequence of `ω₁` points of Cantor space, with labels, which esca
 first model. After a ccc iteration with tempered iterands the sequence still has long constant runs.
 Hence `𝔟 = 𝔰 = ℵ₁`. The continuum of the first model is arbitrary.
 
-* `Frame.bounding_and_splitting_of_escapes`: the theorem.
+* `FSFrame.bounding_and_splitting_of_escapes`: the theorem.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -25,11 +25,11 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.Frame
+namespace TopologyByExample.Forcing.FSFrame
 
 open TransitiveModel
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- **Small bounding and splitting numbers.** A sequence of points of Cantor space which escapes the
@@ -89,4 +89,4 @@ theorem bounding_and_splitting_of_escapes {d : EscapeData.{u}} (hd : d.In M.carr
   exact ⟨hruns.boundingNumberEqAleph1In (hMN hd.l) hlf,
     hruns.splittingNumberEqAleph1In (hMN hd.l) hlf⟩
 
-end TopologyByExample.Forcing.Frame
+end TopologyByExample.Forcing.FSFrame

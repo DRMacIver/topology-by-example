@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NarrowColumns.Projection
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -91,7 +91,7 @@ theorem Earlier.fewTraces_succ (he : Earlier Q P β) (hβ : β ∈ N)
   have h1 : aleph1In N ∈ N := aleph1In_mem
   let R (ξ p : ZFSet.{u}) := (ξ = aleph1In N ∧ β ∉ dom p) ∨ ZFSet.pair β ξ ∈ p
   refine isSmall_of_cover (R := R) hT (insert_mem h1 h1)
-    (b3_card_insert_self_inj h1 omega_subset_aleph1In) (by unfold R; zfdef) ?_ ?_
+    (card_insert_self_inj h1 omega_subset_aleph1In) (by unfold R; zfdef) ?_ ?_
   · intro p hp
     by_cases h : β ∈ dom p
     · obtain ⟨ξ, hξ⟩ := mem_dom.mp h
@@ -157,7 +157,7 @@ theorem fewTraces_limit (hα : α ∈ N) (ho : ZFSet.IsOrdinal α)
     obtain ⟨p, hp, hno⟩ := hall
     have hs : insert ζ (dom p) ⊆ α := fun _ hx ↦
       (ZFSet.mem_insert_iff.mp hx).elim (fun e ↦ e ▸ hζ) fun hd ↦ hcond.dom_subset (hTQ hp) hd
-    obtain ⟨β, hβ, hb⟩ := lma_exists_bound_finite_subset_limit ho
+    obtain ⟨β, hβ, hb⟩ := exists_bound_finite_subset_limit ho
       (fun h ↦ ZFSet.notMem_empty ζ (h ▸ hζ)) hl hs
       (isFiniteIn_insert hζN (dom_mem (trans hT hp)) (hcond _ (hTQ hp)).2.2)
     have hζβ := (ho.mem hβ).isTransitive _ (hb (ZFSet.mem_insert _ _))

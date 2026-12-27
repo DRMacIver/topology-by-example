@@ -85,12 +85,12 @@ theorem countableTraces_cohen {R : ZFSet.{u}} (h : IsCohenOrder M S.c R) :
     exact (hOo.mem hα).isTransitive _ hγ (h4 p hp h1 ξ hξ i hi h3)
   -- a bound for codes of the functions on subsets of `α`
   have hαt := prod_mem (trans hO hα) h2
-  have hct : IsCountableIn M.carrier (b3FinSubsetsIn M.carrier (ZFSet.prod α two)) :=
-    b3_hasInjectionIn_finSubsetsIn hαt omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+  have hct : IsCountableIn M.carrier (finSubsetsIn M.carrier (ZFSet.prod α two)) :=
+    hasInjectionIn_finSubsetsIn hαt omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (isCountableIn_prod (trans hO hα) h2 (isCountableIn_of_mem_aleph1In hα)
         (isCountableIn_of_finite h2 (((Set.finite_singleton _).insert _).subset
           fun x hx ↦ mem_two.mp hx)))
-  obtain ⟨δ', hδ', hb₁⟩ := exists_countable_bound (b3FinSubsetsIn_mem hαt) hct
+  obtain ⟨δ', hδ', hb₁⟩ := exists_countable_bound (finSubsetsIn_mem hαt) hct
     (R := fun q γ ↦ q ∈ cohen M.carrier → ZFSet.pair γ q ∈ S.c) (by
       generalize cohen M.carrier = Q, S.c = c at *
       tvdef) fun q _ ↦ by

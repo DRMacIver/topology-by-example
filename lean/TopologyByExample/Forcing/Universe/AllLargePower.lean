@@ -400,7 +400,7 @@ theorem exists_ctm_all_large_power :
     ∃ N : CTM.{u}, ExistsBinarySouslinTreeIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       ¬ PowerAleph1EqContinuumIn N.carrier ∧ ¬ SplittingNumberEqAleph1In N.carrier ∧
       ¬ BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier := by
-  obtain ⟨N, hT, hs, hb, hc, hp, hX⟩ := exists_ctm_model7b_predicts.{u}
+  obtain ⟨N, hT, hs, hb, hc, hp, hX⟩ := exists_ctm_souslin_predicts.{u}
   exact ⟨N, hT, hc, hp, hs, hb, Covering.not_meagreCoveringEqAleph1In_of_exists_predicts hb hX⟩
 
 namespace UniverseProfile

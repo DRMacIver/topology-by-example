@@ -32,21 +32,21 @@ private theorem esc_def (o k t u z : ℕ) :
 
 /-- Finite sets of ground elements are in the ground, with internal finiteness. -/
 theorem ground_finite {M L : Set Z} [TransitiveModel M] {Y p : Z}
-    (hy : Y ∈ M) (hp : p ⊆ Y) (hf : IsFiniteIn L p) : p ∈ b3FinSubsetsIn M Y := by
+    (hy : Y ∈ M) (hp : p ⊆ Y) (hf : IsFiniteIn L p) : p ∈ finSubsetsIn M Y := by
   obtain ⟨q, hq, hqf, he⟩ := CohenSymmetry.realise_finite (M := M) (CohenSymmetry.finite_out hf)
     (fun _ h ↦ trans hy (hp h))
   obtain rfl : q = p := ZFSet.ext he
-  exact (mem_b3FinSubsetsIn hy).mpr ⟨hq, hp, hqf⟩
+  exact (mem_finSubsetsIn hy).mpr ⟨hq, hp, hqf⟩
 
 
 variable (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S)
 
 local notation "κ" => aleph1In N.carrier
-local notation "P" => b3SouslinTreePoset S hS hT
+local notation "P" => souslinTreePoset S hS hT
 local notation "w" => ZFSet.omega
 
-variable {G : Set Z} (hg : IsGeneric (b3SouslinTreePoset S hS hT) G)
-local notation "K" => CTM.carrier (N.extend (b3SouslinTreePoset S hS hT) hg)
+variable {G : Set Z} (hg : IsGeneric (souslinTreePoset S hS hT) G)
+local notation "K" => CTM.carrier (N.extend (souslinTreePoset S hS hT) hg)
 
 variable {σ r f R B A u v : Z} {k : ℕ} {g : ℕ → Z}
 local notation "X" => Sites S (aleph1In N.carrier) f r
@@ -56,7 +56,7 @@ theorem Packet.sequence_mem (d : System N hS hT σ r f R) (c : Packet K X B A u 
     {z : Z} (hz : z ∈ K) (hzf : ZFSet.IsFunc w A z) : z ∈ N.carrier := by
   have hX := sites_mem hS aleph1In_mem d.levels_mem (trans hS d.root)
   have hY : Tokens X ∈ N.carrier := prod_mem hX omega_mem
-  apply souslinTree_sequence_mem N hS hT hg (b3FinSubsetsIn_mem hY) hz
+  apply souslinTree_sequence_mem N hS hT hg (finSubsetsIn_mem hY) hz
   refine ⟨fun x hx ↦ ?_, hzf.2⟩
   obtain ⟨m, hm, p, hp, rfl⟩ := ZFSet.mem_prod.mp (hzf.1 hx)
   exact ZFSet.pair_mem_prod.mpr ⟨hm, ground_finite hY (c.sub p hp) (c.fin p hp)⟩

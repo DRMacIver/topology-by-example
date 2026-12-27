@@ -54,7 +54,7 @@ theorem realised_miller_largePower_splittingDiamond :
     splittingDiamondIn_miller hCH hG⟩
 
 /-- **Model 13, the Miller model, with the splitting diamond.** Here `2^ℵ₁ = 𝔠`. -/
-theorem exists_ctm_model13_miller_splittingDiamond :
+theorem exists_ctm_miller_splittingDiamond :
     ∃ N : CTM.{u}, (MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
       MillerApproximationIn N.carrier) ∧ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
@@ -78,6 +78,6 @@ theorem exists_ctm_model13_miller_splittingDiamond :
 
 assert_standard_axioms splittingDiamondIn_miller
 assert_standard_axioms realised_miller_largePower_splittingDiamond
-assert_standard_axioms exists_ctm_model13_miller_splittingDiamond
+assert_standard_axioms exists_ctm_miller_splittingDiamond
 
 end TopologyByExample.Forcing.DiamondModels

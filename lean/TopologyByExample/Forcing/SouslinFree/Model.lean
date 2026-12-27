@@ -94,9 +94,9 @@ private theorem linkedPoset_of_countable {M N : Set ZFSet.{u}} [TransitiveModel 
 /-- A Souslin tree settles countably many questions. -/
 theorem settlingPoset_souslinTree {N : Set ZFSet.{u}} [TransitiveModel N] {T I : ZFSet.{u}}
     (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) (hI : I ∈ N) (hc : IsCountableIn N I) :
-    SettlingPoset I (b3SouslinTreePoset T hTN hT) := by
+    SettlingPoset I (souslinTreePoset T hTN hT) := by
   intro E hE hm p hp
-  have hle (s t : ZFSet.{u}) := b3SouslinTreePoset_le_iff hTN hT (s := s) (t := t)
+  have hle (s t : ZFSet.{u}) := souslinTreePoset_le_iff hTN hT (s := s) (t := t)
   have hP : Definable2 N (fun i x ↦ ZFSet.pair x i ∈ E) :=
     ((PureDelta0.pair_mem 1 0 2).toDefinable2 (M := N) [E] (by simp [hE])).of_iff
       fun _ _ ↦ Iff.rfl
@@ -147,9 +147,9 @@ theorem exists_ctm_noSouslin_noQSet_cohen :
   have h1W : ({∅} : ZFSet.{u}) ⊆ aleph1In M.carrier := fun x hx ↦
     (ZFSet.mem_singleton.mp hx) ▸ omega_subset_alephNatIn 1 (zfNat_mem_omega 0)
   obtain ⟨B, hBn, hBr⟩ := Book.exists_nice (d := d)
-    (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (I := rndBinSeqs) M hGCH True (by
+    (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (I := rndBinSeqs) M hGCH True (by
       simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-      exact ⟨hW, hd.Z, hd.F, b3FinSubsetsIn_mem hW, hI, omega_mem, empty_mem _, prod_mem hW hI⟩)
+      exact ⟨hW, hd.Z, hd.F, finSubsetsIn_mem hW, hI, omega_mem, empty_mem _, prod_mem hW hI⟩)
   have hready : B.Ready d rndBinSeqs True :=
     { data := hd
       index := rfl
@@ -184,7 +184,7 @@ theorem exists_ctm_noSouslin_noQSet_cohen :
     rintro ⟨T, hTN, hT⟩
     obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := hT.exists_not_filter hTN
     obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := exists_filter_dense hready hG
-      (b3SouslinTreePoset T hTN hT) (b3SouslinTreePoset_hasCCC T hTN hT)
+      (souslinTreePoset T hTN hT) (souslinTreePoset_hasCCC T hTN hT)
       (souslinTree_empty_and_inj hTN hT).2
       (.inr ⟨trivial, settlingPoset_souslinTree hTN hT rndBinSeqs_mem isCountableIn_rndBinSeqs⟩)
       h𝒟 h𝒟i h𝒟d

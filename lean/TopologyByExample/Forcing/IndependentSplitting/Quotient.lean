@@ -100,7 +100,7 @@ theorem union_mem_domain (hα : B.Index α) (hp : p ∈ fsDomain M.carrier α)
 
 theorem dom_finite (hα : B.Index α) (hp : p ∈ fsDomain M.carrier α) : {β | β ∈ dom p}.Finite := by
   obtain ⟨hpM, -, -, h⟩ := (mem_fsDomain (B.index_mem hα)).mp hp
-  exact finite_of_mem_fin (dom_mem hpM) ((mem_b3FinSubsetsIn (dom_mem hpM)).mpr
+  exact finite_of_mem_fin (dom_mem hpM) ((mem_finSubsetsIn (dom_mem hpM)).mpr
     ⟨dom_mem hpM, fun _ h ↦ h, h⟩)
 
 /-- Conditions `p` and `q` with disjoint supports outside `ζ` have a common extension with a given

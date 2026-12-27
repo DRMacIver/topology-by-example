@@ -71,7 +71,7 @@ theorem cones (hg : IsGeneric P₁.poset G) (hα : α ∈ aleph1In M.carrier) (h
 theorem on_branch (hg : IsGeneric P₁.poset G) {N : CTM.{u}}
     (hs : (M.extend P₁.poset hg).carrier ⊆ N.carrier)
     {ht : E.T ∈ N.carrier} {hu : IsBinarySouslinTreeIn N.carrier E.T}
-    (hh : IsGeneric (b3SouslinTreePoset E.T ht hu) H₀) (hα : α ∈ aleph1In M.carrier) :
+    (hh : IsGeneric (souslinTreePoset E.T ht hu) H₀) (hα : α ∈ aleph1In M.carrier) :
     ∃ a ∈ P₁.chosen G, α ∈ left a ∧ point a ∈ H₀ := by
   have ha := hs (subset_genericExtension P₁.poset hg.one_mem (trans aleph1In_mem hα))
   have hl := hs (P₁.chosen_mem hg)
@@ -84,7 +84,7 @@ theorem on_branch (hg : IsGeneric P₁.poset G) {N : CTM.{u}}
     intro t ht' _
     obtain ⟨a, h, ha, hs⟩ := P₁.cones hg hα ht'
     have hp := (E.unpack (ZFSet.mem_sep.mp h).1).2.2.1
-    exact ⟨_, hp, (@souslinTreePoset_le_iff N E.T ht hu _ _).mpr ⟨hp, ht', hs⟩, a, h, ha, rfl⟩)
+    exact ⟨_, hp, (@souslinTreePoset_le_iff _ _ E.T ht hu _ _).mpr ⟨hp, ht', hs⟩, a, h, ha, rfl⟩)
   exact ⟨a, h', ha', he ▸ h⟩
 
 end Selection

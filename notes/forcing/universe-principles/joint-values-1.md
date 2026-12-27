@@ -51,7 +51,7 @@ The theorem does not ask that the iterands be equal or definable; the diamond ch
 
 ## 3. V with Martin's axiom: c = aleph3. PROVED HERE
 
-**The ground V1.** 2^{aleph1} = aleph2 and 2^{aleph2} = aleph3 (so c <= aleph2). Two cases: (a) V1 = L. (b) V1 = model 6b built over L: a ccc extension of L by a poset of size aleph2, with c = 2^{aleph1} = aleph2 and a sigma-centred NSV tower (LEAN `exists_ctm_model6b_st_ma_sigma_centred_nsv`); 2^{aleph2} = aleph3 since the poset is small (this is read off from the construction; the Lean statement does not mention 2^{aleph2}, E3).
+**The ground V1.** 2^{aleph1} = aleph2 and 2^{aleph2} = aleph3 (so c <= aleph2). Two cases: (a) V1 = L. (b) V1 = model 6b built over L: a ccc extension of L by a poset of size aleph2, with c = 2^{aleph1} = aleph2 and a sigma-centred NSV tower (LEAN `exists_ctm_st_ma_sigma_centred_nsv`); 2^{aleph2} = aleph3 since the poset is small (this is read off from the construction; the Lean statement does not mention 2^{aleph2}, E3).
 
 **The iteration.** Put k = omega3. P = P_k has finite supports. Every iterand Q_a is a ccc poset with underlying set omega1 and largest element 0. To each a < k belongs a set S_a contained in a, |S_a| <= aleph1.
 * S contained in k is *closed* if S_b is contained in S for every b in S. Every set of size at most aleph1 has a closed hull of size at most aleph1.

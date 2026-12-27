@@ -59,24 +59,24 @@ theorem exists_ctm_martinAxiomSigmaCentred_noSouslin_notMartinAxiom :
       (h𝒟 : 𝒟 ∈ N.carrier) (h𝒟i : HasInjectionIn N.carrier 𝒟 (aleph1In N.carrier))
       (h𝒟d : ∀ D ∈ 𝒟, Q.IsDense D) := Filling.exists_filter hb hbf hf hfi hs hhit hG Q
         (h1 ▸ hQ) (h1 ▸ hQf) h𝒟 (h1 ▸ h𝒟i) h𝒟d
-  have hsc : b3MAaleph1SigmaCentred N.carrier := fun Q hQs hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦
+  have hsc : MartinAxiomAleph1SigmaCentredIn N.carrier := fun Q hQs hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦
     hMA Q hQ (Filling.fillsRel_of_isSigmaCentredIn hNf hQs) h𝒟 h𝒟i h𝒟d
   have hST : ¬ ExistsBinarySouslinTreeIn N.carrier := by
     rintro ⟨T, hTN, hT⟩
     obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := hT.exists_not_filter hTN
-    obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := hMA (b3SouslinTreePoset T hTN hT)
+    obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := hMA (souslinTreePoset T hTN hT)
       (souslinTree_empty_and_inj hTN hT).2 (Filling.fillsRel_souslinTree N hfN hNf hTN hT)
       h𝒟 h𝒟i h𝒟d
     exact hno H hH hHT hHd hHm
   have hCH : ¬ CHIn N.carrier := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
+    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
       (chIn_implies_boundingNumberEqAleph1In h)
   have h2 : HasInjectionIn N.carrier (aleph2In N.carrier) (powersetIn N.carrier ZFSet.omega) :=
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
   obtain ⟨h3, h4, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
     hGCH hG
   have hc : ContinuumEqAleph2In N.carrier := ⟨h2, h3⟩
-  exact ⟨N, b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hST,
+  exact ⟨N, ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hST,
     Filling.not_martinAxiomAleph1In hfN hfi hNf (h1 ▸ hrec), hCH, hc,
     hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
       h4 h2⟩

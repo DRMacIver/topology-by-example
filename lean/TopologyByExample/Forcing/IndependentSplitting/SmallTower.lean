@@ -265,11 +265,11 @@ theorem IndependentSplittingIn.towerNumberEqAleph1In (h : IndependentSplittingIn
   have hO := aleph1In_mem (M := N)
   have hV := hL.V_mem
   have hc := h s hL.s_mem hL.s_sub ∅ (empty_mem N) (ZFSet.empty_subset _) k hL.h_mem hL.branch
-  have hI := b3FinSubsetsIn_mem hO
+  have hI := finSubsetsIn_mem hO
   let Z : ZFSet.{u} := ZFSet.pairSep (fun F j ↦ ∀ γ ∈ F, ZFSet.pair j γ ∉ V)
-    (b3FinSubsetsIn N (aleph1In N)) ZFSet.omega
+    (finSubsetsIn N (aleph1In N)) ZFSet.omega
   have hZ : Z ∈ N := pairSep_mem (by tvdef) hI hw
-  have hZm {F j : ZFSet.{u}} (hF : F ∈ b3FinSubsetsIn N (aleph1In N))
+  have hZm {F j : ZFSet.{u}} (hF : F ∈ finSubsetsIn N (aleph1In N))
       (hj : j ∈ ZFSet.omega.{u}) : ZFSet.pair F j ∈ Z ↔ ∀ γ ∈ F, ZFSet.pair j γ ∉ V :=
     pair_mem_pairSep.trans ((and_iff_right hF).trans (and_iff_right hj))
   have hbase {F : Set ZFSet.{u}} (hF : F.Finite) (hFO : ∀ γ ∈ F, γ ∈ aleph1In N) :
@@ -286,7 +286,7 @@ theorem IndependentSplittingIn.towerNumberEqAleph1In (h : IndependentSplittingIn
       rcases hγ with rfl | hγ
       exacts [(h2 j h4).2, h1 γ hγ j h3]
   obtain ⟨D, hD, hDi, hDZ⟩ := exists_pseudoIntersection_of_not_towerNumberEqAleph1In ht hI
-    (b3_hasInjectionIn_finSubsetsIn hO hO isCardinalIn_aleph1In omega_subset_aleph1In
+    (hasInjectionIn_finSubsetsIn hO hO isCardinalIn_aleph1In omega_subset_aleph1In
       (hasInjectionIn_refl hO)) (let ⟨A, hA, _⟩ := exists_fin hO Set.finite_empty (by simp);
         ⟨A, hA⟩) hZ (fun F hF m hm ↦ by
       obtain ⟨A, hA, h1⟩ := hbase (finite_of_mem_fin hO hF) fun γ hγ ↦ fin_subset hO hF hγ

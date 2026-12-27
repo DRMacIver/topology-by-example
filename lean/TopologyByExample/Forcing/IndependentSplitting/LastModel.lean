@@ -32,10 +32,10 @@ variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N'] {e h A 
 
 /-- Finite witnesses of the covering property are witnesses in larger models. -/
 theorem covering_up (hN : N ⊆ N') (hO : aleph1In N' = aleph1In N)
-    (hF : F ∈ b3FinSubsetsIn N (aleph1In N))
-    (h1 : ∀ β ∈ aleph1In N, ∃ T ∈ b3FinSubsetsIn N (aleph1In N), T ⊆ A ∧
+    (hF : F ∈ finSubsetsIn N (aleph1In N))
+    (h1 : ∀ β ∈ aleph1In N, ∃ T ∈ finSubsetsIn N (aleph1In N), T ⊆ A ∧
       CoversBy (aleph1In N) e h F T β) :
-    F ∈ b3FinSubsetsIn N' (aleph1In N') ∧ ∀ β ∈ aleph1In N', ∃ T ∈ b3FinSubsetsIn N' (aleph1In N'),
+    F ∈ finSubsetsIn N' (aleph1In N') ∧ ∀ β ∈ aleph1In N', ∃ T ∈ finSubsetsIn N' (aleph1In N'),
       T ⊆ A ∧ CoversBy (aleph1In N') e h F T β := by
   rw [hO]
   exact ⟨fin_up hN aleph1In_mem hF, fun β hβ ↦

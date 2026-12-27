@@ -288,7 +288,7 @@ theorem farSequencesOverTree_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier)
       let R := decodeRel (stage hG hα).carrier α (val (upTo (S := S) α G) (apply ν α))
       IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R →
       IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R →
-      (∀ b (hb : IsGeneric (b3SouslinTreePoset T (ground_stage hG hα hTM) (hTst α hα)) b),
+      (∀ b (hb : IsGeneric (souslinTreePoset T (ground_stage hG hα hTM) (hTst α hα)) b),
         ¬ HasFreeSequenceOver (stage hG hα).carrier ((stage hG hα).extend _ hb).carrier R) →
       HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier R) :
     FarSequencesOverTree (finalModel hG) (ground_subset hG hTM) hTN := by
@@ -301,7 +301,7 @@ theorem farSequencesOverTree_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier)
   have hNb : N.carrier ⊆ (N.extend _ hb).carrier := subset_genericExtension _ hb.one_mem
   have h1 : aleph1In N.carrier = aleph1In V.carrier := stage_aleph1In_eq hG hAll hα
   have hTV : T ∈ V.carrier := ground_stage hG hα hTM
-  let PV := b3SouslinTreePoset T hTV (hTst α hα)
+  let PV := souslinTreePoset T hTV (hTst α hα)
   have hZ : triples M.carrier ∈ M.carrier :=
     prod_mem aleph2In_mem (prod_mem aleph2In_mem aleph2In_mem)
   have hR' : R' ∈ V.carrier := decodeRel_mem (ground_stage hG hα (trans aleph2In_mem hα))
@@ -337,11 +337,11 @@ theorem splittingFarHasFreeSequenceIn_of_step (hAll : AllPic S) (hCH : CHIn M.ca
       let R := decodeRel (stage hG hα).carrier α (val (upTo (S := S) α G) (apply ν α))
       IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R →
       IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R →
-      (∀ b (hb : IsGeneric (b3SouslinTreePoset T (ground_stage hG hα hTM) (hTst α hα)) b),
+      (∀ b (hb : IsGeneric (souslinTreePoset T (ground_stage hG hα hTM) (hTst α hα)) b),
         ¬ HasFreeSequenceOver (stage hG hα).carrier ((stage hG hα).extend _ hb).carrier R) →
       HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier R)
     (ht : ¬ TowerNumberEqAleph1In (finalModel hG).carrier) {b : Set ZFSet.{u}}
-    (hb : IsGeneric (b3SouslinTreePoset T (ground_subset hG hTM) hTN) b) :
+    (hb : IsGeneric (souslinTreePoset T (ground_subset hG hTM) hTN) b) :
     SplittingFarHasFreeSequenceIn ((finalModel hG).extend _ hb).carrier :=
   splittingFarHasFreeSequenceIn_extend _ _ _ ht
     (farSequencesOverTree_finalModel hG hAll hCH hTM hTs hm hTst hTN hν hνc hstep) hb

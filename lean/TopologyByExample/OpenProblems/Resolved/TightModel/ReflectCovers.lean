@@ -39,13 +39,13 @@ variable {U U' D' F Z m n w k s v : ZFSet.{u}} {K : Set ZFSet.{u}}
 
 /-- At the indicated condition there is an escaping point for the list. -/
 def skips (D : Reading V) (_f z a : ZFSet.{u}) :=
-  ∃ t ∈ D.T, ∃ F ∈ b3FinSubsetsIn V D.I, z = ZFSet.pair t F ∧ Avoid D t F a
+  ∃ t ∈ D.T, ∃ F ∈ finSubsetsIn V D.I, z = ZFSet.pair t F ∧ Avoid D t F a
 
 /-- The test is first order with parameters in the last iteration model. -/
 theorem skips_def (D : Reading V) : Definable3 V (skips D) := by
   have ht := D.tree
   have hr := D.table
-  have hf := b3FinSubsetsIn_mem D.opens
+  have hf := finSubsetsIn_mem D.opens
   unfold skips Avoid
   zfdef
 
@@ -62,7 +62,7 @@ theorem misses (c : Campaign hg T) (E : Reading (M.extend _ hg).carrier)
   refine ⟨_, hr, fun δ hcl K hk F hf ↦ ?_⟩
   obtain ⟨hd, hδ⟩ := hu δ hcl
   have hdκ := hcl.index
-  have hm := (mem_b3FinSubsetsIn E.opens).mp hf
+  have hm := (mem_finSubsetsIn E.opens).mp hf
   obtain ⟨a, ha, h⟩ := (uncovered_iff E hk).mp (hall K hk).2.2 F hf
   obtain ⟨t, ht, h⟩ := (avoid_iff E hk hm.1 ha).mp h
   obtain ⟨f, hm', hfn, _⟩ := constant (trans aleph2In_mem hdκ) hδ

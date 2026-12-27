@@ -44,10 +44,10 @@ theorem fits_mono (hd : d ∈ B.T) (ht : t ∈ B.T) (hdt : d ⊆ t) (h : Fits u 
 
 /-- A lower reading refines the upper one on all entries with ordinal
 below δ, provided finitely many more exceptions are made. -/
-theorem refine_mask (hδ : δ ∈ aleph1In V) (hu : u ∈ b3FinSubsetsIn V B.T)
+theorem refine_mask (hδ : δ ∈ aleph1In V) (hu : u ∈ finSubsetsIn V B.T)
     (hd : d ∈ B.T) (ht : t ∈ B.T) (hdt : d ⊆ t) (h : Fits u d)
-    (he : e ∈ b3FinSubsetsIn V (aleph1In V)) :
-    ∃ f ∈ b3FinSubsetsIn V δ, ∀ s i, i ∈ δ → ZFSet.pair s i ∈ B.mask (B.targets u t) e →
+    (he : e ∈ finSubsetsIn V (aleph1In V)) :
+    ∃ f ∈ finSubsetsIn V δ, ∀ s i, i ∈ δ → ZFSet.pair s i ∈ B.mask (B.targets u t) e →
       ZFSet.pair s i ∈ B.mask (B.targets u d) f := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff B.tree).mp hu
   have h' := B.fits_mono hd ht hdt h
@@ -61,7 +61,7 @@ theorem refine_mask (hδ : δ ∈ aleph1In V) (hu : u ∈ b3FinSubsetsIn V B.T)
   have hδv := trans aleph1In_mem hδ
   obtain ⟨f, -, -, heq⟩ := CohenSymmetry.realise_finite (M := V)
     (hE.inter_of_left {i | i ∈ δ}) fun _ h ↦ trans hδv h.2
-  have hfin : f ∈ b3FinSubsetsIn V δ := (mem_finSubsetsIn_iff hδv).mpr
+  have hfin : f ∈ finSubsetsIn V δ := (mem_finSubsetsIn_iff hδv).mpr
     ⟨fun i hi ↦ ((heq i).mp hi).2, hE.subset fun i hi ↦ ((heq i).mp hi).1⟩
   refine ⟨f, hfin, fun s i hi hx ↦ ?_⟩
   obtain ⟨hx, y, hy, hm, hn⟩ := B.mem_mask.mp hx
@@ -79,15 +79,15 @@ theorem refine_mask (hδ : δ ∈ aleph1In V) (hu : u ∈ b3FinSubsetsIn V B.T)
   exact .inr ha
 
 /-- A row at or above δ can be covered by a single restriction at δ. -/
-theorem cover_row (hδ : δ ∈ aleph1In V) (hu : u ∈ b3FinSubsetsIn V B.T)
+theorem cover_row (hδ : δ ∈ aleph1In V) (hu : u ∈ finSubsetsIn V B.T)
     (ht : t ∈ B.T) (hle : δ ⊆ dom t) (h : ∀ v ∈ u, dom v ⊆ δ)
-    (he : e ∈ b3FinSubsetsIn V (aleph1In V)) :
+    (he : e ∈ finSubsetsIn V (aleph1In V)) :
     ∃ z ∈ B.masks δ, ∀ s i, i ∈ δ → ZFSet.pair s i ∈ B.mask (B.targets u t) e →
       ZFSet.pair s i ∈ z := by
   obtain ⟨d, hd, heq, hdt⟩ := TreePoset.exists_restrict B.souslin ht hδ hle
   have hf : Fits u d := fun v hv ↦ heq.symm ▸ h v hv
   obtain ⟨f, hf', hr⟩ := B.refine_mask hδ hu hd ht hdt hf he
-  have hw : B.targets u d ∈ b3FinSubsetsIn V (level B.T δ) := heq ▸ B.finite_targets hu hd hf
+  have hw : B.targets u d ∈ finSubsetsIn V (level B.T δ) := heq ▸ B.finite_targets hu hd hf
   exact ⟨_, B.mask_in hδ hw hf', hr⟩
 
 end BranchLadder

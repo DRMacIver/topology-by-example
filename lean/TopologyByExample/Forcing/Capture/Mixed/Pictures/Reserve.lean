@@ -56,7 +56,7 @@ theorem honor (hR : S.Scene hg X R) (hj : IsGeneric (S.pat hg) J)
     have hh := (S.further_iff hg' hg hσ (h.names_sub hτ)).mp
       (show Further (val G' σ) (val G' τ) by rw [heσ]; exact hf')
     exact ⟨h.conditions hg ((h.spec _).mpr ⟨hσ, heσ.symm ▸ hp⟩), hz.further hh⟩
-  have possible : ∃ s ∈ b3FinSubsetsIn (world hg') (S.paths hg'), Request P K G' H ζ p s := by
+  have possible : ∃ s ∈ finSubsetsIn (world hg') (S.paths hg'), Request P K G' H ζ p s := by
     obtain ⟨σ, hσ, heσ⟩ := h.named hp
     have hσ' := h.names_sub hσ
     obtain ⟨hc, hz⟩ := eligible _ hσ' heσ

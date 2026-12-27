@@ -228,8 +228,8 @@ theorem exists_fsRandom_separation (power : Bool) :
     ⟨hasInjectionIn_trans aleph2In_mem cantorRealsIn_mem (powersetIn_mem omega_mem)
       (e2.symm ▸ fsRndReal_inj_aleph2 M hb hbf hef hw hgd hi hif his hG)
       hasInjectionIn_cantorRealsIn_powerset_omega,
-     e2.symm ▸ b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG⟩
+     e2.symm ▸ ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
+      (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG⟩
   have h0 := continuumEqAleph2In_implies_not_chIn hc
   have hp := power_of_ccc hM hccc hasInjectionIn_fsDomain_aleph2 hG hc
   have hcov := fsRandom_not_meagreCoveringEqAleph1In M hb hbf hef hw hgd hi hif his hG
@@ -340,14 +340,14 @@ theorem realised_all_large_noTree_separation :
       UnpredictabilityPrincipleIn N.carrier := by
   obtain ⟨W, S, hS, hT, hco, hMA, hCH, hc, hp⟩ :=
     CoherentTree.exists_ctm_martinAxiomFor_coherent.{u}
-  have hMAs : b3MAaleph1SigmaCentred W.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hS hT))
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
+  have hMAs : MartinAxiomAleph1SigmaCentredIn W.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hS hT))
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
   have ht : ¬ TowerNumberEqAleph1In W.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
         (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSC))
-  obtain ⟨G, hG, -⟩ := exists_generic W (b3SouslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
   have hWN : TreeExtension W (W.extend _ hG) := .mk hS hT hG
   have hcN := hWN.continuumEqAleph2In hc
   have h0 := continuumEqAleph2In_implies_not_chIn hcN
@@ -355,7 +355,7 @@ theorem realised_all_large_noTree_separation :
   have hs := mt (souslinTree_splittingNumberEqAleph1In_iff W hS hT hG).mp
     (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht)
   have hb := mt (souslinTree_boundingNumberEqAleph1In_iff W hS hT hG).mp
-    (b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
+    (ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
   have hcov := mt (souslinTree_meagreCoveringEqAleph1In_iff W hS hT hG).mp
     (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hSC hCH)
   have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb

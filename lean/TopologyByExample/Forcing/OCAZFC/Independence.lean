@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.OCAZFC.Model
 /-!
 # Independence of the Open Colouring Axiom and of the existence of NSV towers
 
-* `exists_ctm_model8_oca_aleph1_ma_aleph1`: a model of `OCA(ℵ₁)`, `MA(ℵ₁)` and `𝔠 = 2^{ℵ₁} = ℵ₂`,
+* `exists_ctm_oca_aleph1_ma_aleph1`: a model of `OCA(ℵ₁)`, `MA(ℵ₁)` and `𝔠 = 2^{ℵ₁} = ℵ₂`,
   with the values of the cardinal characteristics and of the other tracked axioms.
 * `ocaAleph1_independent_of_zfc`, `existsNSVTower_independent_of_zfc`: ZFC decides neither
   `OCA(ℵ₁)` nor the existence of an NSV tower. The second model for this is a model of `MA(ℵ₁)`
@@ -33,7 +33,7 @@ open ZFFormula OCAZFC
 `OCA(ℵ₁)`, `MA(ℵ₁)`, `MA(σ-centred)`, `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠` and `𝔭 = 𝔱 = 𝔠`. It satisfies none of
 `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, `𝔰 = ℵ₁`, `♢` and `♣*`, and it has
 neither a binary Souslin tree nor an NSV tower. -/
-theorem exists_ctm_model8_oca_aleph1_ma_aleph1 :
+theorem exists_ctm_oca_aleph1_ma_aleph1 :
     ∃ M₈ : CTM.{u},
       OCAAleph1In M₈.carrier ∧
       MartinAxiomAleph1In M₈.carrier ∧
@@ -71,7 +71,7 @@ theorem exists_ctm_model8_oca_aleph1_ma_aleph1 :
 /-- ZFC does not prove `OCA(ℵ₁)`, which fails in a model of `MA(ℵ₁)` with an NSV tower. -/
 theorem not_provable_zfc_ocaAleph1 : ¬ Provable zfcTheory ocaAleph1Sentence := by
   apply not_provable_zfc_of_ctm
-  obtain ⟨M, hMA, _, _, _, _, _, _, _, _, hNSV⟩ := exists_ctm_model6_nsv_ma_aleph1.{0}
+  obtain ⟨M, hMA, _, _, _, _, _, _, _, _, hNSV⟩ := exists_ctm_nsv_ma_aleph1.{0}
   exact ⟨M, fun h ↦ ocaAleph1In_and_maAleph1In_implies_not_existsNSVTowerIn
     (satisfies_ocaAleph1Sentence.mp h) hMA hNSV⟩
 

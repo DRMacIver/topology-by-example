@@ -332,7 +332,7 @@ theorem exists_nice_of_pow (M : CTM.{u}) (hpow : HasInjectionIn M.carrier
     exacts [prod_mem aleph1In_mem aleph1In_mem, hl x hx]
   obtain ⟨raw, hraw, hrawf, hhit⟩ := exists_fsBookkeeping_of_pow1To2 hpow
   have hrf := isFunction_of_isFunc hrawf
-  have hbad := b3FBad_mem_fsNicePreorders (M := M.carrier)
+  have hbad := emptyRelationName_mem (M := M.carrier)
   have hNM := fsNicePreorders_mem (M := M.carrier)
   let Good (α leα F : ZFSet.{u}) : Prop := ZFSet.pair α F ∈ raw ∧ α ∈ aleph2In M.carrier ∧
     UniformForces M.carrier (fsDomain M.carrier α) leα φ ∅
@@ -342,9 +342,9 @@ theorem exists_nice_of_pow (M : CTM.{u}) (hpow : HasInjectionIn M.carrier
       fun _ _ ↦ Iff.rfl).and (definable3_test hl φ)
   have hex : DefinablePred M.carrier (fun ρ ↦ ∃ F ∈ M.carrier, Good (ρ 0) (ρ 1) F) :=
     (hGd.reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).ex
-  obtain ⟨f, hf, hff, hspec⟩ := b3_exists_dynamic_fsBook
+  obtain ⟨f, hf, hff, hspec⟩ := exists_dynamic_fsBook
     (Choose := fun α leα F ↦ Good α leα F ∨
-      (¬ (∃ F' ∈ M.carrier, Good α leα F') ∧ F = b3FBad M.carrier))
+      (¬ (∃ F' ∈ M.carrier, Good α leα F') ∧ F = emptyRelationName M.carrier))
     (hGd.or (hex.not.and (DefinablePred.eq_const (i := 2) (trans hNM hbad)))) fun α _ leα _ ↦ by
       by_cases h : ∃ F' ∈ M.carrier, Good α leα F'
       · obtain ⟨F, hF, hG⟩ := h
@@ -362,7 +362,7 @@ theorem exists_nice_of_pow (M : CTM.{u}) (hpow : HasInjectionIn M.carrier
     · exact (htest (B.index_lt hβ) (name_mem hβ)).mp h.2.2 K hK
     · have h' : FSIsPreorder M.carrier β (fsIterLe M.carrier f β) (apply f β) := hgood.1
       rw [h] at h'
-      exact (b3_not_fsIsPreorder_fBad (B.poset (B.index_lt hβ)).one_mem_P
+      exact (not_fsIsPreorder_emptyRelationName (B.poset (B.index_lt hβ)).one_mem_P
         ((B.poset (B.index_lt hβ)).le_refl ∅ (B.poset (B.index_lt hβ)).one_mem_P) h').elim
   · obtain ⟨α, hα, hγα, hFα⟩ := hhit F hF γ hγ
     have hp : ZFSet.pair α F ∈ raw :=

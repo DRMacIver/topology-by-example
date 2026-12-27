@@ -130,7 +130,7 @@ theorem exists_treeBase_large_bounding (power : Bool) : ∃ V : CTM.{u}, TreeBas
     exact ⟨V, ⟨iff_of_false Bool.false_ne_true (not_not_intro (hc.power_iff.mpr hp)), fun _ ↦ hW,
       hW.imp fun _ h ↦ ⟨h.1, h.2.1⟩⟩, hc, hb, not_borelIn_of_not_meagreCoveringEqAleph1In
         (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hMA hCH)⟩
-  · obtain ⟨V, hS, -, hb, hc, hp, hX⟩ := exists_ctm_model7b_predicts.{u}
+  · obtain ⟨V, hS, -, hb, hc, hp, hX⟩ := exists_ctm_souslin_predicts.{u}
     exact ⟨V, ⟨iff_of_true rfl (mt hc.power_iff.mp hp), fun h ↦ (Bool.false_ne_true h.symm).elim,
       hS⟩, hc, hb, BorelIn.not_borelIn_of_exists_predicts hX⟩
 
@@ -175,7 +175,7 @@ theorem exists_random_martin :
       MartinAxiomAleph1In V.carrier ∧ ContinuumEqAleph2In V.carrier ∧
       ContinuumEqAleph2In (V.extend _ hG).carrier ∧
       (withoutTree false true true true false true false false).Holds (V.extend _ hG).carrier := by
-  obtain ⟨V, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{u}
+  obtain ⟨V, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_ma_aleph1_profile.{u}
   obtain ⟨G, hG, -⟩ := exists_generic V (randomAleph2 V) (randomAleph2 V).one_mem_P
   have h := randomPoset_martinProfile V aleph2In_mem isOrdinal_aleph2In
     (omega_subset_alephNatIn 2) (fun _ h ↦ h) hMA hG
@@ -243,7 +243,7 @@ theorem exists_random_martin_power :
       IsCardinalIn V.carrier κ ∧ aleph2In V.carrier ∈ κ ∧
       ContinuumGtAleph2In (V.extend _ hG).carrier ∧
       (withoutTree true true true true false true false false).Holds (V.extend _ hG).carrier := by
-  obtain ⟨V, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{u}
+  obtain ⟨V, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_ma_aleph1_profile.{u}
   obtain ⟨κ, hκ, hω, hcard, h2, H⟩ := exists_random_continuumGt V (hc.power_iff.mpr hp)
   obtain ⟨G, hG, -⟩ := exists_generic V (randomPoset V.carrier κ hκ hω)
     (ForcingPoset.one_mem_P _)

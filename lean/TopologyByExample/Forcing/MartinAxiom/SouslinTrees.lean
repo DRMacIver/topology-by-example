@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Boolean.Inclusion
 
 /-!
 # Martin's axiom and Souslin trees
@@ -32,39 +33,6 @@ section Consequences
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-! #### `MA(ℵ₁)` implies that there are no Souslin trees -/
-
-/-- Reversed-inclusion forcing poset `(T, ⊇, ∅)` on a normal binary Souslin tree `T ∈ M`. -/
-def souslinTreePoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet.{u}}
-    (hTM : T ∈ M) (hEmptyT : (∅ : ZFSet.{u}) ∈ T) : ForcingPoset M where
-  P := T
-  le := ZFSet.sep (fun pr => ∃ s ∈ T, ∃ t ∈ T, pr = ZFSet.pair s t ∧ t ⊆ s) (ZFSet.prod T T)
-  one := ∅
-  P_mem := hTM
-  le_mem := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ s ∈ ρ 1, ∃ t ∈ ρ 1, ρ 0 = ZFSet.pair s t ∧ ∀ z ∈ t, z ∈ s) :=
-      PureDelta0.bex 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
-        (PureDelta0.ball 0 (PureDelta0.mem 0 2))))
-    have hD1 := hRaw.toDefinable1 (M := M) [T] (fun z hz => by
-      simp only [List.mem_singleton] at hz; exact hz ▸ hTM)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]
-      exact Iff.rfl)
-      (TransitiveModel.prod_mem hTM hTM)
-  le_subset := ZFSet.sep_subset
-  one_mem := TransitiveModel.empty_mem M
-  one_mem_P := hEmptyT
-  le_refl s hs := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hs⟩, s, hs, s, hs, rfl,
-    fun _ h => h⟩
-  le_trans s t u hst htu := by
-    obtain ⟨_, s1, hs1, t1, _, h1, hts1⟩ := ZFSet.mem_sep.mp hst
-    obtain ⟨_, t2, _, u2, hu2, h2, hut2⟩ := ZFSet.mem_sep.mp htu
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
-    obtain ⟨htEq, rfl⟩ := ZFSet.pair_inj.mp h2
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs1, hu2⟩, s, hs1, u, hu2, rfl,
-      fun z hz => hts1 (htEq ▸ hut2 hz)⟩
-  le_one s hs := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hEmptyT⟩, s, hs, ∅, hEmptyT, rfl,
-    ZFSet.empty_subset _⟩
 
 /-- Every normal binary Souslin tree `T ∈ M` contains `∅` and injects into `ω₁^M`. -/
 theorem souslinTree_empty_and_inj {T : ZFSet.{u}} (hTM : T ∈ M)
@@ -213,17 +181,13 @@ theorem souslinTree_empty_and_inj {T : ZFSet.{u}} (hTM : T ∈ M)
 set of `s ∈ T` with `β ∈ dom s` for each `β ∈ ω₁^M`. -/
 theorem souslinTree_dense_family {T : ZFSet.{u}}
     (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T) (hEmptyT : ∅ ∈ T) :
-    let poset := souslinTreePoset M hTM hEmptyT
+    let poset := ForcingPoset.ofExtension hTM hEmptyT
     ∃ 𝒟 ∈ M, HasInjectionIn M 𝒟 (aleph1In M) ∧ (∀ D ∈ 𝒟, poset.IsDense D) ∧
       (∀ β ∈ aleph1In M, ZFSet.sep (fun s => β ∈ dom s) T ∈ 𝒟) := by
-  let poset := souslinTreePoset M hTM hEmptyT
+  let poset := ForcingPoset.ofExtension hTM hEmptyT
   have hω1M : aleph1In M ∈ M := aleph1In_mem
-  have hLeIff : ∀ s t, poset.Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s := fun s t => by
-    rw [ForcingPoset.Le]; simp only [poset, souslinTreePoset]
-    exact ⟨fun h => let ⟨_, s1, hs1, t1, ht1, hEq, hsub⟩ := ZFSet.mem_sep.mp h
-        let ⟨h1, h2⟩ := ZFSet.pair_inj.mp hEq; h1 ▸ h2 ▸ ⟨hs1, ht1, hsub⟩,
-      fun ⟨hs, ht, hsub⟩ => ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, ht⟩,
-        s, hs, t, ht, rfl, hsub⟩⟩
+  have hLeIff : ∀ s t, poset.Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s := fun _ _ =>
+    ForcingPoset.ofExtension_le
   let Dβ (β : ZFSet.{u}) := ZFSet.sep (fun s => β ∈ dom s) T
   let 𝒟 := ZFSet.sep (fun D => ∃ β ∈ aleph1In M,
       (∀ s ∈ D, β ∈ dom s) ∧ (∀ s ∈ T, β ∈ dom s → s ∈ D)) (TransitiveModel.powersetIn M T)
@@ -530,13 +494,9 @@ theorem martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn
     (hMA : MartinAxiomAleph1In M) : ¬ ExistsBinarySouslinTreeIn M := by
   rintro ⟨T, hTM, hT⟩
   obtain ⟨hEmptyT, hTInj⟩ := souslinTree_empty_and_inj hTM hT
-  let poset := souslinTreePoset M hTM hEmptyT
-  have hLeIff : ∀ s t, poset.Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s := fun s t => by
-    rw [ForcingPoset.Le]; simp only [poset, souslinTreePoset]
-    exact ⟨fun h => let ⟨_, s1, hs1, t1, ht1, hEq, hsub⟩ := ZFSet.mem_sep.mp h
-        let ⟨h1, h2⟩ := ZFSet.pair_inj.mp hEq; h1 ▸ h2 ▸ ⟨hs1, ht1, hsub⟩,
-      fun ⟨hs, ht, hsub⟩ => ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, ht⟩,
-        s, hs, t, ht, rfl, hsub⟩⟩
+  let poset := ForcingPoset.ofExtension hTM hEmptyT
+  have hLeIff : ∀ s t, poset.Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s := fun _ _ =>
+    ForcingPoset.ofExtension_le
   have hCCC : HasCCC M poset := fun A hAM ⟨hASub, hAAnti⟩ =>
     hT.2.2.2.2.2 A hAM hASub fun s hs t ht hne hst =>
       hAAnti s hs t ht hne ⟨t, hASub ht, (hLeIff t s).mpr ⟨hASub ht, hASub hs, hst⟩,

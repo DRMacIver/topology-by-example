@@ -190,7 +190,7 @@ Theorem A'
 7. End of the proof, then the rows.
 g3, in addition
 8. 2.3: a chain in 2^{<omega} with countably many values; one tower for all branches.
-9. P x S ccc: `prod_hasCCC_of_thinIn`, `b3_prod_hasCCC_of_sigmaCentred`, `exists_ctm_gch_souslinPair`.
+9. P x S ccc: `prod_hasCCC_of_thinIn`, `prod_hasCCC_of_sigmaCentred`, `exists_ctm_gch_souslinPair`.
 10. Killing for pairs (s, Y).
 Plain T of cells 5 and 3 can be stated here. These are the shortest targets.
 11. 2.5 for `colourPoset`; `hasCountableTraces_colourPoset` with `hanti`; `exists_thinOrder_antichain`; `not_existsBinarySouslinTreeIn`; the coherent tree from `diamondIn_exists_merging_souslin`.

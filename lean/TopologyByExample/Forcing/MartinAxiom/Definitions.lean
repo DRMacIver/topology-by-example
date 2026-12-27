@@ -180,7 +180,7 @@ theorem isSigmaCentredIn_implies_hasCCC (poset : ForcingPoset M)
       hqLe p₂ (ZFSet.mem_pair.mpr (Or.inr rfl))⟩
 
 /-- Parity function `par : ω → {0, 1}` in `M` with `par(n) = 0` for even `n` and `1` for odd `n`. -/
-theorem b2_exists_omega_parity :
+theorem exists_omega_parity :
     ∃ par ∈ M, IsFunction par ∧ dom par = ZFSet.omega ∧
       ∀ n : ℕ, apply par (zfNat.{u} n) = if n % 2 = 0 then ∅ else zfNat.{u} 1 := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -393,7 +393,7 @@ theorem exists_split_of_isInfiniteSubOmega {A : ZFSet.{u}}
       rw [hMinEq]
       exact ⟨hx₀P.1, fun k hkn => hgApp k ▸ hx₀P.2 _ (mem_ran.mpr ⟨zfNat k,
         mem_wfRecGraph.mpr ⟨zfNat k, zfNat_mem_iff.mpr hkn, rfl⟩⟩)⟩
-  obtain ⟨par, hParM, hParFn, hParDom, hParVal⟩ := b2_exists_omega_parity (M := M)
+  obtain ⟨par, hParM, hParFn, hParDom, hParVal⟩ := exists_omega_parity (M := M)
   -- Let `S = { x ∈ A | ∃ n ∈ ω, (n, x) ∈ g ∧ (n, 1) ∈ par }`.
   let S := ZFSet.sep (fun x => ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair n x ∈ g ∧
       ZFSet.pair n (zfNat.{u} 1) ∈ par) A

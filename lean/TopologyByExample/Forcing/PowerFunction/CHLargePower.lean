@@ -30,7 +30,7 @@ def chAndLargeContinuumPowerConsistentWithZFC :
       Cardinal.aleph.{0} ω ≤ 2 ^ (𝔠 : Cardinal.{0})) :=
   chIndependentOfZFC.toConsistentWithZFC.and
     powerContinuumGeAlephOmegaIndependentOfZFC.toConsistentWithZFC (by
-      obtain ⟨M, hCH, _, hPower, _⟩ := exists_ctm_model5a_ch_large_power.{0}
+      obtain ⟨M, hCH, _, hPower, _⟩ := exists_ctm_ch_large_powerContinuum.{0}
       exact ⟨M, (satisfies_chSentence_iff (M := M.carrier)).mpr hCH,
         (satisfies_powerContinuumGeAlephOmegaSentence_iff (M := M.carrier)).mpr hPower⟩)
 

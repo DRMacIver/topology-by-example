@@ -36,7 +36,7 @@ namespace TopologyByExample.Forcing
 /-- Some countable transitive model of ZFC satisfies `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠` and
 `𝔡 = 𝔟 = 𝔰 = 𝔱 = ℵ₁`. In it the statements `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `𝔱 = 𝔠`, `𝔭 = 𝔠`,
 `MA(σ-centred)`, `MA(ℵ₁)` and `♢` fail. -/
-theorem exists_ctm_model9_random_aleph2 :
+theorem exists_ctm_random_aleph2 :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧

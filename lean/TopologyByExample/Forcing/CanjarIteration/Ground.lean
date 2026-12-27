@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.CanjarIteration.Promise
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.PPoint.Recursion
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Cardinals.SmallSubsets
 
 /-!
 # The unbounded family of the ground model
@@ -164,7 +164,7 @@ private theorem exists_scale (hCH : CHIn N) : ∃ T ∈ N,
     isCountableIn_of_subset h0 hω (ZFSet.empty_subset _) isCountableIn_omega
   obtain ⟨z, hz, -⟩ := exists_above h0 hc h0 fun i hi ↦ (ZFSet.notMem_empty i hi).elim
   have hi : HasInjectionIn N (omegaFunsIn N) (aleph1In N) :=
-    b3_ch_omega_funs_inj_aleph1 hCH
+    hasInjectionIn_funsIn_omega_omega_of_ch hCH
   obtain ⟨f, hf, hff, hfs⟩ := hasSurjectionIn_of_hasInjectionIn hF h1 hz hi
   obtain ⟨T, hT, hTf, hTs⟩ := exists_recursion_of_definable h1 isOrdinal_aleph1In hF hz
     (definable_step hF hf)

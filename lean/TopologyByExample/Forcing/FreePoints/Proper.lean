@@ -145,7 +145,7 @@ theorem exists_kept (hK : Model V θ K) (P : HasPars V X τ φ J K)
     have hW'c := (hW' y (hzH hy.1)).2 ((ptF_iff hX (TransitiveModel.trans S₀.pts_mem hy.1)).mpr
       hy.1)
     exact fun h ↦ hy.2 W' hW'J hW'K (hW'c h)
-  have hG : gds V (X ∩ K) ∈ V := b3FinSubsetsIn_mem (prod_mem hu hω)
+  have hG : gds V (X ∩ K) ∈ V := finSubsetsIn_mem (prod_mem hu hω)
   have hyV := TransitiveModel.trans S₀.pts_mem hy.1
   have hheld := definable_held hX hyV
   obtain ⟨c, hc, hcf, hcv⟩ := exists_selector_of_definable (I := gds V (X ∩ K)) (B := J)

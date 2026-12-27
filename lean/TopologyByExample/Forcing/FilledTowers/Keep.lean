@@ -97,8 +97,8 @@ theorem exists_amalgam_pairs (ok : D.Ok N.carrier) (ht : IsTower D B) (hηT : η
 /-- A stage in `D.T` keeps the product of the iteration with a ccc poset ccc. -/
 theorem prod_hasCCC_tower (T : ForcingPoset N.carrier) (ok : D.Ok N.carrier) (ht : IsTower D B)
     (hηT : η ∈ D.T) (ih : ∀ β, ∀ hβ : B.Index β, β ⊆ η →
-      HasCCC N.carrier (b3ProdPoset (B.poset hβ) T)) (hα : B.Index (insert η η)) :
-    HasCCC N.carrier (b3ProdPoset (B.poset hα) T) := by
+      HasCCC N.carrier (prodPoset (B.poset hβ) T)) (hα : B.Index (insert η η)) :
+    HasCCC N.carrier (prodPoset (B.poset hα) T) := by
   intro A hA hAn
   by_contra hAu
   obtain ⟨e, he, hef, hei⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hA hAu
@@ -134,7 +134,7 @@ theorem prod_hasCCC_tower (T : ForcingPoset N.carrier) (ok : D.Ok N.carrier) (ht
       obtain ⟨hξ, q, hq, hV⟩ := ZFSet.mem_sep.mp hξ
       obtain ⟨p, hp, s, hs, h⟩ := hval hξ
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hq, hs⟩, q, hq, s, hs, rfl, hV, p, hp, h⟩
-  obtain ⟨hqq, hss⟩ := (b3ProdPoset_compat_iff hq hs hq' hs').mp hc
+  obtain ⟨hqq, hss⟩ := (prodPoset_compat_iff hq hs hq' hs').mp hc
   obtain ⟨p₁, p₂, hW₁, hW₂, hpp⟩ := h ξ ξ' q q' hne hqV hqV' hqq
   obtain ⟨-, -, s₁, -, h₁⟩ := pair_mem_pairSep.mp hW₁
   obtain ⟨-, -, s₂, -, h₂⟩ := pair_mem_pairSep.mp hW₂
@@ -142,7 +142,7 @@ theorem prod_hasCCC_tower (T : ForcingPoset N.carrier) (ok : D.Ok N.carrier) (ht
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hfe.2 _ _ _ hpe' h₂)
   have hz := (ZFSet.pair_mem_prod.mp (hef.1 hpe)).2
   refine hAn.2 _ hz _ (ZFSet.pair_mem_prod.mp (hef.1 hpe')).2 (fun h ↦ hne ?_)
-    ((b3ProdPoset_compat_iff hp hs hp' hs').mpr ⟨hpp, hss⟩)
+    ((prodPoset_compat_iff hp hs hp' hs').mpr ⟨hpp, hss⟩)
   exact hei _ (ZFSet.mem_sep.mp hξ).1 _ (ZFSet.mem_sep.mp hξ').1 _ hz hpe (h ▸ hpe')
 
 /-- If the free stages of the iteration use `σ`-centred posets, then the product of each stage with
@@ -154,7 +154,7 @@ theorem prod_hasCCC (T : ForcingPoset N.carrier) (hT : HasCCC N.carrier T) (ok :
       ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
         IsSigmaCentredIn (N.extend _ hK).carrier (fsStagePoset N B.mem B.func (B.index_lt hβ)
           (apply_mem_codomain B.func hβ) hg.1 hK)) {α : ZFSet.{u}} (hα : B.Index α) :
-    HasCCC N.carrier (b3ProdPoset (B.poset hα) T) := by
+    HasCCC N.carrier (prodPoset (B.poset hα) T) := by
   induction α using ZFSet.inductionOn with
   | _ α ih =>
     rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
@@ -170,7 +170,7 @@ theorem prod_hasCCC (T : ForcingPoset N.carrier) (hT : HasCCC N.carrier T) (ok :
             (((mem_fsDomain (empty_mem N.carrier)).mp (hF hp)).2.1 hz)
           exact ZFSet.notMem_empty _ hγ
         exact P.le_refl _ P.one_mem_P
-      exact b3_prod_hasCCC_of_sigmaCentred P T hP hT
+      exact prod_hasCCC_of_sigmaCentred P T hP hT
     · have hβi := B.index_lt hβ
       by_cases hβT : β ∈ D.T
       · refine prod_hasCCC_tower T ok ht hβT (fun γ hγ hγβ ↦ ih γ ?_ hγ) hα
@@ -178,9 +178,9 @@ theorem prod_hasCCC (T : ForcingPoset N.carrier) (hT : HasCCC N.carrier T) (ok :
         · exact ZFSet.mem_insert_of_mem _ h
         · exact ZFSet.mem_insert _ _
         · exact (ZFSet.mem_irrefl _ (hγβ h)).elim
-      · exact b3_fsIter_prod_hasCCC_succ N T B.mem B.func hβ hα (ih β (ZFSet.mem_insert _ _) hβi)
+      · exact fsIter_prod_hasCCC_succ N T B.mem B.func hβ hα (ih β (ZFSet.mem_insert _ _) hβi)
           (hs β hβ hβT)
-    · exact b3_fsIter_prod_hasCCC_limit T B.mem B.func hα h0 hlim fun β hβ ↦ ih β hβ _
+    · exact fsIter_prod_hasCCC_limit T B.mem B.func hα h0 hlim fun β hβ ↦ ih β hβ _
 
 /-- If the free stages of the iteration use `σ`-centred posets, then every Souslin tree of the
 ground model is a Souslin tree in the extension by each stage. -/
@@ -192,7 +192,7 @@ theorem keeps_souslin (ok : D.Ok N.carrier) (ht : IsTower D B)
           (apply_mem_codomain B.func hβ) hg.1 hK)) {α S : ZFSet.{u}} (hα : B.Index α)
     (hS : S ∈ N.carrier) (hSS : IsBinarySouslinTreeIn N.carrier S) {G : Set ZFSet.{u}}
     (hG : IsGeneric (B.poset hα) G) : IsBinarySouslinTreeIn (N.extend _ hG).carrier S :=
-  b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N _ hS hSS
-    (prod_hasCCC _ (b3SouslinTreePoset_hasCCC S hS hSS) ok ht hs hα) hG
+  prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N _ hS hSS
+    (prod_hasCCC _ (souslinTreePoset_hasCCC S hS hSS) ok ht hs hα) hG
 
 end TopologyByExample.Forcing.MixedTower

@@ -268,16 +268,16 @@ theorem exists_lower_generic (hα : α ∈ aleph1In M.carrier) (hf : f ∈ (M.ex
   have h1 := aleph1In_mem (M := M.carrier)
   have hαM := trans h1 hα
   replace hf := closed_func_mem M infPoset_isCountablyClosed hU hα hi hf hff
-  have hfin := b3FinSubsetsIn_mem h1
+  have hfin := finSubsetsIn_mem h1
   have halm := definable2_almostSubset (M := M.carrier)
   let D := ZFSet.sep (fun q ↦ (∀ ξ ∈ α, ∀ B ∈ infs M.carrier, ZFSet.pair ξ B ∈ f →
-      AlmostSubset q B) ∨ ∃ L ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), L ⊆ α ∧
+      AlmostSubset q B) ∨ ∃ L ∈ finSubsetsIn M.carrier (aleph1In M.carrier), L ⊆ α ∧
       ∃ m ∈ ZFSet.omega, ∀ j ∈ q, m ∈ j → ∃ ξ ∈ L, ∃ B ∈ infs M.carrier,
         ZFSet.pair ξ B ∈ f ∧ j ∉ B) (infs M.carrier)
   have hD : D ∈ M.carrier := sep_mem_of_definable (by zfdef [halm]) hi
   obtain ⟨q, hq, hqD⟩ := hU.meets_dense D hD fun b hb ↦ by
     replace hb : b ∈ infs M.carrier := hb
-    by_cases h : ∃ L ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), L ⊆ α ∧
+    by_cases h : ∃ L ∈ finSubsetsIn M.carrier (aleph1In M.carrier), L ⊆ α ∧
       ∃ m ∈ ZFSet.omega, ∀ j ∈ b, m ∈ j → ∃ ξ ∈ L, ∃ B ∈ infs M.carrier,
         ZFSet.pair ξ B ∈ f ∧ j ∉ B
     · exact ⟨b, ZFSet.mem_sep.mpr ⟨hb, .inr h⟩, (infPoset _).le_refl _ hb⟩

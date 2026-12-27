@@ -75,9 +75,9 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     exact ⟨rndBinSeqs_mem, hJ⟩
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
-  let r : StageRule.{u} := ⟨d, b3FinSubsetsIn M.carrier (aleph1In M.carrier), d.questions, True, Φ,
+  let r : StageRule.{u} := ⟨d, finSubsetsIn M.carrier (aleph1In M.carrier), d.questions, True, Φ,
     ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J))⟩
-  have hr : r.In M.carrier := ⟨hd, hW, b3FinSubsetsIn_mem h1, h.questions_mem,
+  have hr : r.In M.carrier := ⟨hd, hW, finSubsetsIn_mem h1, h.questions_mem,
     pair_mem omega_mem (pair_mem FS_mem hL)⟩
   obtain ⟨B, hB⟩ := StageRule.exists_book M h.gch hr hΦ fun B α hα K hK ↦ by
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem

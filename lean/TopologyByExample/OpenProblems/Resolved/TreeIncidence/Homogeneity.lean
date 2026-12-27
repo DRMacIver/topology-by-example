@@ -32,16 +32,16 @@ open TransitiveModel
 
 variable {S : ZFSet.{u}} (N : CTM.{u}) (hS : S ∈ N.carrier)
   (hT : IsBinarySouslinTreeIn N.carrier S) (hm : Merging S)
-  {b a : Set ZFSet.{u}} (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+  {b a : Set ZFSet.{u}} (hb : IsGeneric (souslinTreePoset S hS hT) b)
 
 include hm hb in
 /-- Formulas with ground parameters true in one generic extension by a merging tree
 are true in every such extension. -/
-theorem transfer_ground_formula (ha : IsGeneric (b3SouslinTreePoset S hS hT) a)
+theorem transfer_ground_formula (ha : IsGeneric (souslinTreePoset S hS hT) a)
     {P : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hP : PureFormula P)
     {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ N.carrier)
     (h : P (N.extend _ hb).carrier ρ) : P (N.extend _ ha).carrier ρ := by
-  let T := b3SouslinTreePoset S hS hT
+  let T := souslinTreePoset S hS hT
   have he {g} (hg : IsGeneric T g) : val g ∘ (check T.one ∘ ρ) = ρ :=
     funext fun i ↦ val_check hg.one_mem (ρ i)
   obtain ⟨s, hs, hf⟩ := hP.exists_forcing N T hb (ρ := check T.one ∘ ρ)
@@ -67,9 +67,9 @@ include hm hb in
 /-- The product of a ground poset with a merging Souslin tree is ccc exactly when the
 ground poset is ccc in the specified tree extension. -/
 theorem prod_hasCCC_iff (Q : ForcingPoset N.carrier) :
-    HasCCC N.carrier (b3ProdPoset Q (b3SouslinTreePoset S hS hT)) ↔
+    HasCCC N.carrier (prodPoset Q (souslinTreePoset S hS hT)) ↔
       ThinIn (N.extend _ hb).carrier Q := by
-  have hc := b3SouslinTreePoset_hasCCC S hS hT
+  have hc := souslinTreePoset_hasCCC S hS hT
   refine ⟨fun h ↦ thinIn_of_prod_hasCCC hc h hb, fun h ↦ prod_hasCCC_of_thinIn hc ?_⟩
   intro a ha
   let ρ : ℕ → ZFSet.{u}
@@ -84,7 +84,7 @@ include hm hb in
 /-- The ground filter supplied by the restricted axiom can be obtained by testing
 ccc in the extension in which it will be used. -/
 theorem ground_filter_of_thinIn
-    (hMA : MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT))
+    (hMA : MartinAxiomFor N.carrier (souslinTreePoset S hS hT))
     (Q : ForcingPoset N.carrier) (hc : ThinIn (N.extend _ hb).carrier Q)
     (hq : HasInjectionIn N.carrier Q.P (aleph1In N.carrier))
     {D : ZFSet.{u}} (hD : D ∈ N.carrier) (hd : HasInjectionIn N.carrier D (aleph1In N.carrier))

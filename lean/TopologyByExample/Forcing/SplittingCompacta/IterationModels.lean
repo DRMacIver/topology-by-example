@@ -54,8 +54,8 @@ theorem exists_ctm_fsRandom_large_power_splitting :
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
   have e2 : aleph2In N = aleph2In M.carrier := ccc_aleph2In_eq M P hccc hG
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := e2.symm ▸
-    b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
+    ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
+      (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
   have hge : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
     hasInjectionIn_trans aleph2In_mem cantorRealsIn_mem (powersetIn_mem omega_mem)
       (e2.symm ▸ fsRndReal_inj_aleph2 M hb hbf hef hw hgd hi hif his hG)

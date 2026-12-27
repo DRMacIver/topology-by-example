@@ -73,7 +73,7 @@ private theorem expandedCompact_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
     obtain ⟨hf, hself⟩ := (code_iff hS).mp hc
     exact ⟨S, hS, ⟨hf, hself, (stages_iff hf hself).mp hs, hd⟩, compactAt_iff.mp hcc⟩
   · rintro ⟨S, hS, ⟨hf, hself, hs, hd⟩, hcc⟩
-    have hF := nsvFinSubsetsIn_mem (prod_mem h1 hw)
+    have hF := finSubsetsIn_mem (prod_mem h1 hw)
     exact ⟨_, hw, rfl, _, h1, ⟨isOrdinal_cardSuccIn hw, not_hasInjectionIn_cardSuccIn hw,
       fun _ hb ↦ hasInjectionIn_of_mem_cardSuccIn hw hb⟩, _, hF, (fin_iff hF).mpr rfl, ∅,
       empty_mem M, rfl, S, hS, ⟨⟨(code_iff hS).mpr ⟨hf, hself⟩, (stages_iff hf hself).mpr hs⟩,

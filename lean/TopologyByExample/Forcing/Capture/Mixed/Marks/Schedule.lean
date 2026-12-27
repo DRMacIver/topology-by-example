@@ -49,7 +49,7 @@ theorem Run.restrict (h : Run V N X D p B Q) (hs : E ⊆ D) : Run V N X E p B Q 
 
 /-- Every schedule admits a run, even when empty. -/
 theorem Schedule.run (h : Schedule V N X D) (hn : N ∈ V) (hx : X ∈ V)
-    (hp : p ∈ N) (hb : B ∈ b3FinSubsetsIn V X) (hc : Clear p B) :
+    (hp : p ∈ N) (hb : B ∈ finSubsetsIn V X) (hc : Clear p B) :
     ∃ Q, Run V N X D p B Q := by
   have hs := stages_mem hn hx
   have hd : ∀ d ∈ insert (stages V N X) D, Dense V N X d := by
@@ -66,17 +66,17 @@ theorem Schedule.run (h : Schedule V N X D) (hn : N ∈ V) (hx : X ∈ V)
 def Visited (V : Set ZFSet.{u}) [TransitiveModel V] (X Q : ZFSet.{u})
     (R : ZFSet.{u} → ZFSet.{u} → Prop) :=
   ∀ a ∈ Q, ∃ q ∈ Q, Further q a ∧
-    ∃ C ∈ b3FinSubsetsIn V X, R q C ∧ ∀ r ∈ Q, Clear r C
+    ∃ C ∈ finSubsetsIn V X, R q C ∧ ∀ r ∈ Q, Clear r C
 
 /-- Construct a schedule from a countably indexed family of requirements. -/
 theorem schedule (hn : N ∈ V) (hx : X ∈ V) (hi : I ∈ V) (hc : IsCountableIn V I)
     {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hr : Definable3 V R)
-    (ht : ∀ i ∈ I, ∀ p ∈ N, ∀ B ∈ b3FinSubsetsIn V X, Clear p B →
-      ∃ q ∈ N, Further q p ∧ ∃ C ∈ b3FinSubsetsIn V X, B ⊆ C ∧ Clear q C ∧ R i q C) :
+    (ht : ∀ i ∈ I, ∀ p ∈ N, ∀ B ∈ finSubsetsIn V X, Clear p B →
+      ∃ q ∈ N, Further q p ∧ ∃ C ∈ finSubsetsIn V X, B ⊆ C ∧ Clear q C ∧ R i q C) :
     ∃ D, Schedule V N X D ∧
       ∀ ⦃p B Q⦄, Run V N X D p B Q → ∀ i ∈ I, Visited V X Q (R i) := by
-  have hf := b3FinSubsetsIn_mem hx
-  let T (i d : ZFSet.{u}) := ∀ p ∈ N, ∀ B ∈ b3FinSubsetsIn V X,
+  have hf := finSubsetsIn_mem hx
+  let T (i d : ZFSet.{u}) := ∀ p ∈ N, ∀ B ∈ finSubsetsIn V X,
     ZFSet.pair p B ∈ d ↔ R i p B
   have hd : Definable2 V T := by unfold T; zfdef [hr]
   obtain ⟨f, hfv, hff, hf'⟩ := exists_selector_of_definable hi

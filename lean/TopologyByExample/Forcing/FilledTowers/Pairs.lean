@@ -63,7 +63,7 @@ theorem exists_stem_code (ok : D.Ok N.carrier) (B : Book N) (hη : η ∈ aleph2
     refine ⟨fun h ↦ ⟨_, h1.1, h1.2, h⟩, fun ⟨a, _, h2, h3⟩ ↦ ?_⟩
     rw [Code.st, apply_eq_of_mem hf h2]
     exact h3
-  refine ⟨R, hR, _, nsvFinSubsetsIn_mem hωω, isCountableIn_nsvFinSubsetsIn hωω
+  refine ⟨R, hR, _, finSubsetsIn_mem hωω, isCountableIn_finSubsetsIn hωω
     (isCountableIn_prod hω hω isCountableIn_omega isCountableIn_omega),
     fun q hq hηq ⟨k, L, hn⟩ ↦ ?_,
       fun s q hq q' hq' hηq hηq' h h' ↦ funext fun i ↦ funext fun j ↦ propext
@@ -74,7 +74,7 @@ theorem exists_stem_code (ok : D.Ok N.carrier) (B : Book N) (hη : η ∈ aleph2
   have hP : Definable1 N.carrier fun z ↦ ZFSet.pair η (ZFSet.pair (apply q η) z) ∈ D.S := by
     zfdef
   have hsM := sep_mem_of_definable hP hωω
-  refine ⟨_, (mem_nsvFinSubsetsIn hωω).mpr ⟨hsM, ZFSet.sep_subset,
+  refine ⟨_, (mem_finSubsetsIn hωω).mpr ⟨hsM, ZFSet.sep_subset,
     CohenSymmetry.finite_in hsM ?_⟩, fun i hi j hj ↦ ?_⟩
   · refine ((hn.stem η hηq hηT).finite.image fun x ↦ ZFSet.pair (zfNat x.1) (zfNat x.2)).subset ?_
     intro z hz

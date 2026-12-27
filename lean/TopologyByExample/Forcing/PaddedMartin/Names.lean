@@ -27,10 +27,10 @@ namespace TopologyByExample.Forcing.PaddedMartin
 
 open TransitiveModel
 
-variable {N : Set ZFSet.{u}} [TransitiveModel N] {I : Frame N}
+variable {N : Set ZFSet.{u}} [TransitiveModel N] {I : FSFrame N}
 
 /-- Relation names with empty values outside the square of ω₁. -/
-@[expose] noncomputable def proposals (I : Frame N) : ZFSet.{u} :=
+@[expose] noncomputable def proposals (I : FSFrame N) : ZFSet.{u} :=
   ZFSet.sep (fun F ↦ ∀ z ∈ ZFSet.prod I.W I.W,
     z ∉ ZFSet.prod (aleph1In N) (aleph1In N) → ZFSet.pair z ∅ ∈ F) I.names
 
@@ -110,7 +110,7 @@ theorem proposals_le (h : aleph1In N ⊆ I.W) (hw : HasInjectionIn N I.W (aleph3
   exact ZFSet.ext fun _ ↦ ⟨fun h ↦ sub hF hF' hs hs' h, fun h ↦ sub hF' hF hs' hs h⟩
 
 
-variable {M : CTM.{u}} {J : Frame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} {J : FSFrame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc J.L J.names book} {G : Set ZFSet.{u}}
 
 /-- Every relation on ω₁ in the extension is proposed arbitrarily late. -/
@@ -164,7 +164,7 @@ theorem propose (h : aleph1In M.carrier ⊆ J.W)
   ext z
   by_cases hz1 : z ∈ X
   · rw [← hFe]
-    refine ZFSet.mem_sep.trans (Iff.trans ?_ ZFSet.mem_sep.symm)
+    refine mem_nameValue.trans (Iff.trans ?_ mem_nameValue.symm)
     refine and_congr_right fun hz ↦ ?_
     have he := apply_eq_of_mem (isFunction_of_isFunc hFf) ((hRs z hz).1 hz1)
     rw [← he]
@@ -174,7 +174,7 @@ theorem propose (h : aleph1In M.carrier ⊆ J.W)
       J.conds_mono (trans J.L_mem hβ) (trans J.L_mem hα)
         ((J.L_ord.mem hα).isTransitive _ hβα) h.2⟩⟩
   refine ⟨fun hz ↦ ?_, fun hz ↦ (hz1 (hSs hz)).elim⟩
-  obtain ⟨hzW, p, hp, -⟩ := ZFSet.mem_sep.mp hz
+  obtain ⟨hzW, p, hp, -⟩ := mem_nameValue.mp hz
   rw [(hRs z hzW).2 hz1] at hp
   exact (ZFSet.notMem_empty _ hp).elim
 

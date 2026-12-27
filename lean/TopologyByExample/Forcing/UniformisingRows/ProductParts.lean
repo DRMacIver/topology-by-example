@@ -83,7 +83,7 @@ private theorem mem_of_shape {p q : ZFSet.{u}} (hp : p ∈ nsvProdP V₀ B c)
     obtain ⟨hi, hv⟩ := ZFSet.pair_mem_prod.mp (hps h)
     exact ZFSet.pair_mem_prod.mpr
       ⟨ZFSet.pair_mem_prod.mpr ⟨(ZFSet.pair_mem_prod.mp hi).1, hk⟩, hv⟩
-  have hqV : q ∈ V₀ := trans (b3FinSubsetsIn_mem hX) ((mem_finSubsetsIn_iff hX).mpr ⟨hsub, hqf⟩)
+  have hqV : q ∈ V₀ := trans (finSubsetsIn_mem hX) ((mem_finSubsetsIn_iff hX).mpr ⟨hsub, hqf⟩)
   have hd : IsFiniteIn V₀ (dom q) := CohenSymmetry.finite_in (dom_mem hqV) <|
     finite_of_rel hqf (fun z i ↦ ∃ v, z = ZFSet.pair i v)
       (fun i hi ↦ by
@@ -371,18 +371,17 @@ theorem hasInjectionIn_nsvPart (hV : V₀ ⊆ V) (h1 : aleph1In V = aleph1In V�
     have hT : HasInjectionIn V₀ (nsvAllTriples V₀) (aleph1In V₀) :=
       hasInjectionIn_prod_of_bounds h1V h1c hω1 (prod_mem h1V h1V) hω
         (hasInjectionIn_prod_of_bounds h1V h1c hω1 h1V h1V hi hi) (hasInjectionIn_of_subset hω hω1)
-    have hFi : HasInjectionIn V₀ (nsvFinSubsetsIn V₀ (nsvAllTriples V₀)) (aleph1In V₀) := by
-      rw [nsvFinSubsetsIn_eq nsvAllTriples_mem]
-      exact b3_hasInjectionIn_finSubsetsIn nsvAllTriples_mem h1V h1c hω1 hT
-    have hF := nsvFinSubsetsIn_mem (nsvAllTriples_mem (M := V₀))
+    have hFi : HasInjectionIn V₀ (finSubsetsIn V₀ (nsvAllTriples V₀)) (aleph1In V₀) :=
+      hasInjectionIn_finSubsetsIn nsvAllTriples_mem h1V h1c hω1 hT
+    have hF := finSubsetsIn_mem (nsvAllTriples_mem (M := V₀))
     exact h1 ▸ (hasInjectionIn_prod_of_bounds h1V h1c hω1 hF hF hFi hFi).in_larger_model hV
   have hJω := prod_mem hJ hω
   have hX := prod_mem hJω (hV (nsvAllConds_mem (M := V₀)))
   have hXi := hasInjectionIn_prod_of_bounds h1V h1c hω1 hJω (hV nsvAllConds_mem)
     (hasInjectionIn_prod_of_bounds h1V h1c hω1 hJ hω hJi (hasInjectionIn_of_subset hω hω1)) hCi
-  refine hasInjectionIn_trans (nsvPart_mem hV hB hc hJ) (b3FinSubsetsIn_mem hX) h1V
+  refine hasInjectionIn_trans (nsvPart_mem hV hB hc hJ) (finSubsetsIn_mem hX) h1V
     (hasInjectionIn_of_subset (nsvPart_mem hV hB hc hJ) fun p hp ↦ ?_)
-      (b3_hasInjectionIn_finSubsetsIn hX h1V h1c hω1 hXi)
+      (hasInjectionIn_finSubsetsIn hX h1V h1c hω1 hXi)
   obtain ⟨hp, hpJ⟩ := ZFSet.mem_sep.mp hp
   refine (mem_finSubsetsIn_iff hX).mpr ⟨fun z hz ↦ ?_, (cond_facts hp).2.2.1⟩
   obtain ⟨C, -, n, hn, F₀, F₁, rfl⟩ := exists_of_mem_cond hp hz

@@ -53,14 +53,14 @@ theorem Suits.agree (h : Suits P K N g G) (h' : Suits P K N g G') (hg : MeetsDen
 section Common
 
 variable (hS : Setting P C) (hK : Base P C θ K) (hN : Base P C θ' N) (hKN : K ∈ N)
-  (hU : powersetIn M.carrier (ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K
+  (hU : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
     (binPairs M.carrier)))) ∈ N) (hg : MeetsDense P K g) (hG' : Suits P K N g G')
 
 /-- The sets of branches described by codes in `N` belong to the extension of `N`. -/
 theorem branches_mem (hS : Setting P C) (hN : Base P C θ' N) (hKN : K ∈ N)
     (hKc : IsCountableIn M.carrier K) (hG : IsGeneric P G) (hqN : GenFor P N G) (h𝒴 : 𝒴 ∈ N)
     (hζ : ζ ∈ names P K) (hs : ∀ ζ B, ZFSet.pair ζ B ∈ 𝒴 →
-      B ∈ b3FinSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier))) :
+      B ∈ finSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier))) :
     branches (M.extend P hG).carrier G (binPairs M.carrier) ζ 𝒴 ∈ genericSubmodel P N G := by
   have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
   have hNG := hN.extend hS hG hqN

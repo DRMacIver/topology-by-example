@@ -97,9 +97,9 @@ than `ℵ₁` in the last model. The stages of the second kind are locally compa
 theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : EscapeData.{u}}
     (hd : d.In M.carrier) (hdW : d.W = aleph1In M.carrier) {I : ZFSet.{u}} (hI : I ∈ M.carrier)
     (s : Prop) :
-    ∃ B : Book M, B.Returns d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s ∧
+    ∃ B : Book M, B.Returns d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s ∧
       (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-        Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
+        Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
           (B.rel hβ K) ∨
         (∃ J ∈ (M.extend _ hK).carrier, ∃ V ∈ (M.extend _ hK).carrier,
           IsCountableIn (M.extend _ hK).carrier J ∧
@@ -122,9 +122,9 @@ theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : Escape
     exact ⟨rndBinSeqs_mem, hJ⟩
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
   obtain ⟨B, hB, hBr, hBl⟩ := Book.exists_nice_or (d := d)
-    (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (I := I) M hGCH s (by
+    (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (I := I) M hGCH s (by
       simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-      exact ⟨hd.W, hd.Z, hd.F, b3FinSubsetsIn_mem hW, hI, omega_mem, empty_mem _,
+      exact ⟨hd.W, hd.Z, hd.F, finSubsetsIn_mem hW, hI, omega_mem, empty_mem _,
         prod_mem hd.W hI⟩) hdW hΦ
     (p := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J)))
     (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
@@ -216,7 +216,7 @@ theorem exists_ctm_noSouslin_noQSet_smallBounding :
     rintro ⟨T, hTN, hT⟩
     obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := hT.exists_not_filter hTN
     obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := exists_filter_dense hready hG
-      (b3SouslinTreePoset T hTN hT) (b3SouslinTreePoset_hasCCC T hTN hT)
+      (souslinTreePoset T hTN hT) (souslinTreePoset_hasCCC T hTN hT)
       (souslinTree_empty_and_inj hTN hT).2
       (.inr ⟨trivial, settlingPoset_souslinTree hTN hT questions_mem isCountableIn_questions⟩)
       h𝒟 h𝒟i h𝒟d

@@ -43,7 +43,7 @@ variable {w H p α ξ : ZFSet.{u}}
 
 /-- The value of a function at a level where the piece forces a particular bit. -/
 def Locked (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M) (w p : ZFSet.{u}) : Prop :=
-  w ∈ pool V ∧ p ∈ ZFSet.omega ∧ ∃ j ∈ ZFSet.omega, ∃ O ∈ b3FinSubsetsIn V ZFSet.omega,
+  w ∈ pool V ∧ p ∈ ZFSet.omega ∧ ∃ j ∈ ZFSet.omega, ∃ O ∈ finSubsetsIn V ZFSet.omega,
     w = ZFSet.pair j O ∧ ∃ α ∈ aleph1In M, ZFSet.pair α (ZFSet.pair j p) ∈ D.x ∧
       ∀ d ∈ O, ∀ d' ∈ O, ZFSet.pair (ZFSet.pair α j) d ∈ D.E ↔
         ZFSet.pair (ZFSet.pair α j) d' ∈ D.E
@@ -52,7 +52,7 @@ def Locked (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M) (w p : ZFSet.{
 theorem locked_test (hmv : M ⊆ V) (h : Algebra S B) (hs : Stored V S B) (D : Params M) :
     Binary S B (Locked V D) := by
   have hω := omega_mem (M := V)
-  have ho := b3FinSubsetsIn_mem hω
+  have ho := finSubsetsIn_mem hω
   have h1 := hmv (aleph1In_mem (M := M))
   have hx := hmv D.family.mem
   have he := hmv D.E_mem
@@ -72,7 +72,7 @@ theorem Locked.fixed {n k : ℕ} (hp : Locked V D (ZFSet.pair (zfNat n) O) p)
 /-- All recorded points at this level from all chosen pieces for the given index set. -/
 def obstacles (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
     (Y e H a z j p : ZFSet.{u}) : Prop :=
-  ∃ q ∈ ZFSet.omega, ∃ O ∈ b3FinSubsetsIn V ZFSet.omega,
+  ∃ q ∈ ZFSet.omega, ∃ O ∈ finSubsetsIn V ZFSet.omega,
     Chosen V D Y e H a z q (ZFSet.pair j O) ∧ Locked V D (ZFSet.pair j O) p
 
 /-- The obstacles are a measurable table over the alphabet of points. -/
@@ -83,7 +83,7 @@ theorem obstacle_table (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
   obtain ⟨A, hb, hb'⟩ := box (bound_P (M := M))
   have h := F.alg
   have hω := F.naturals
-  have ho := hs.countable h (b3FinSubsetsIn_mem omega_mem)
+  have ho := hs.countable h (finSubsetsIn_mem omega_mem)
     (fin_countable omega_mem isCountableIn_omega) (fin_sub V h.toDomain)
   refine ⟨A, hb, ?_, ?_⟩
   · unfold obstacles
@@ -97,7 +97,7 @@ theorem obstacle_table (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
 /-- One piece contributes at most the prescribed number of fixed points. -/
 theorem one_bound (hi : IsInjection (pool V) ZFSet.omega e) (D : Params M)
     (Y H a z q : ZFSet.{u}) (n : ℕ) :
-    {p | ∃ O ∈ b3FinSubsetsIn V ZFSet.omega,
+    {p | ∃ O ∈ finSubsetsIn V ZFSet.omega,
       Chosen V D Y e H a z q (ZFSet.pair (zfNat n) O) ∧
         Locked V D (ZFSet.pair (zfNat n) O) p}.encard ≤ D.sys.fix n := by
   by_cases ht : ∃ O, Chosen V D Y e H a z q (ZFSet.pair (zfNat n) O)
@@ -140,7 +140,7 @@ theorem budget_s' : Budget M Num.s' :=
 def Safe (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
     (S Y e H a ξ : ZFSet.{u}) : Prop :=
   ∀ α ∈ aleph1In M, ξ ⊆ α → ∀ z ∈ S, ∃ k ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega,
-    k ⊆ j → ∀ q ∈ ZFSet.omega, ∀ O ∈ b3FinSubsetsIn V ZFSet.omega,
+    k ⊆ j → ∀ q ∈ ZFSet.omega, ∀ O ∈ finSubsetsIn V ZFSet.omega,
       Chosen V D Y e H a z q (ZFSet.pair j O) →
         ∃ d ∈ O, ZFSet.pair (ZFSet.pair α j) d ∈ D.E ↔ α ∈ Y
 

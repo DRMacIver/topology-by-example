@@ -420,7 +420,7 @@ theorem holds_largeTowerNumber {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- `𝔱 > ℵ₁` with a Souslin tree is realised. -/
 theorem realised_largeTowerNumber_tree : (largeTowerNumber false).Realised.{u} := by
   obtain ⟨M, hT, hMA, hCH, -, -, -, -, -, ht, -, hM, -⟩ :=
-    exists_ctm_model7a_st_ma_sigma_centred.{u}
+    exists_ctm_st_ma_sigma_centred.{u}
   exact ⟨M, holds_largeTowerNumber ht
     (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hMA hCH) hM false
       (by simp [hT])⟩

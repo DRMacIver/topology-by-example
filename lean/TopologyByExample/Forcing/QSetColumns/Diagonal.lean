@@ -39,7 +39,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {Z S : ZFSet.{u}}
 
 /-- The set of conditions. -/
 private noncomputable abbrev diagP (N : Set ZFSet.{u}) [TransitiveModel N] (Z : ZFSet.{u}) :
-    ZFSet.{u} := ZFSet.prod (b3FinSubsetsIn N ZFSet.omega) (b3FinSubsetsIn N Z)
+    ZFSet.{u} := ZFSet.prod (finSubsetsIn N ZFSet.omega) (finSubsetsIn N Z)
 
 /-- The order: both coordinates grow, and new elements belong to the old sections. -/
 private def DiagLe (A D S p q : ZFSet.{u}) : Prop :=
@@ -47,11 +47,11 @@ private def DiagLe (A D S p q : ZFSet.{u}) : Prop :=
     ∀ m ∈ a, m ∉ b → ∀ e ∈ F, ZFSet.pair m e ∈ S
 
 private theorem diagP_mem (hZ : Z ∈ N) : diagP N Z ∈ N :=
-  prod_mem (b3FinSubsetsIn_mem omega_mem) (b3FinSubsetsIn_mem hZ)
+  prod_mem (finSubsetsIn_mem omega_mem) (finSubsetsIn_mem hZ)
 
 private theorem diagLe_iff {a E b F : ZFSet.{u}} :
     ZFSet.pair (ZFSet.pair a E) (ZFSet.pair b F) ∈ ZFSet.pairSep
-      (DiagLe (b3FinSubsetsIn N ZFSet.omega) (b3FinSubsetsIn N Z) S) (diagP N Z) (diagP N Z) ↔
+      (DiagLe (finSubsetsIn N ZFSet.omega) (finSubsetsIn N Z) S) (diagP N Z) (diagP N Z) ↔
       ZFSet.pair a E ∈ diagP N Z ∧ ZFSet.pair b F ∈ diagP N Z ∧ b ⊆ a ∧ F ⊆ E ∧
         ∀ m ∈ a, m ∉ b → ∀ e ∈ F, ZFSet.pair m e ∈ S := by
   rw [ZFSet.mem_pairSep]
@@ -73,16 +73,16 @@ private theorem one_mem_diagP (hZ : Z ∈ N) : ZFSet.pair ∅ ∅ ∈ diagP N Z 
 private noncomputable def diagPoset (N : Set ZFSet.{u}) [TransitiveModel N] (Z S : ZFSet.{u})
     (hZ : Z ∈ N) (hS : S ∈ N) : ForcingPoset N where
   P := diagP N Z
-  le := ZFSet.pairSep (DiagLe (b3FinSubsetsIn N ZFSet.omega) (b3FinSubsetsIn N Z) S) (diagP N Z)
+  le := ZFSet.pairSep (DiagLe (finSubsetsIn N ZFSet.omega) (finSubsetsIn N Z) S) (diagP N Z)
     (diagP N Z)
   one := ZFSet.pair ∅ ∅
   P_mem := diagP_mem hZ
   le_mem := by
-    have hA := b3FinSubsetsIn_mem (omega_mem (M := N))
-    have hD := b3FinSubsetsIn_mem hZ
-    have h : Definable2 N (DiagLe (b3FinSubsetsIn N ZFSet.omega) (b3FinSubsetsIn N Z) S) := by
-      change Definable2 N (fun p q ↦ ∃ a ∈ b3FinSubsetsIn N ZFSet.omega,
-        ∃ E ∈ b3FinSubsetsIn N Z, ∃ b ∈ b3FinSubsetsIn N ZFSet.omega, ∃ F ∈ b3FinSubsetsIn N Z,
+    have hA := finSubsetsIn_mem (omega_mem (M := N))
+    have hD := finSubsetsIn_mem hZ
+    have h : Definable2 N (DiagLe (finSubsetsIn N ZFSet.omega) (finSubsetsIn N Z) S) := by
+      change Definable2 N (fun p q ↦ ∃ a ∈ finSubsetsIn N ZFSet.omega,
+        ∃ E ∈ finSubsetsIn N Z, ∃ b ∈ finSubsetsIn N ZFSet.omega, ∃ F ∈ finSubsetsIn N Z,
           p = ZFSet.pair a E ∧ q = ZFSet.pair b F ∧ b ⊆ a ∧ F ⊆ E ∧
             ∀ m ∈ a, m ∉ b → ∀ e ∈ F, ZFSet.pair m e ∈ S)
       zfdef
@@ -126,23 +126,23 @@ private noncomputable def diagLabel (d : EscapeData.{u}) (Q A h E : ZFSet.{u}) :
 private theorem exists_linked {d : EscapeData.{u}} (hd : d.In N) (hZ : Z ∈ N) (hS : S ∈ N)
     {Q A h x : ZFSet.{u}} (hQ : Q ∈ N) (hA : A ∈ N)
     (hAf : ∀ b, b ∈ A ↔ b ⊆ ZFSet.prod Q d.F ∧ Set.Finite {y | y ∈ b}) (hh : h ∈ N)
-    (hhi : IsInjection A ZFSet.omega h) (hF : d.F = b3FinSubsetsIn N ZFSet.omega)
+    (hhi : IsInjection A ZFSet.omega h) (hF : d.F = finSubsetsIn N ZFSet.omega)
     (hZs : Z ⊆ ZFSet.prod Q d.Z)
     (hSm : ∀ m q z, ZFSet.pair m (ZFSet.pair q z) ∈ S ↔
       m ∈ ZFSet.omega ∧ ZFSet.pair q z ∈ Z ∧ Near d x q z m)
-    (hL : ∀ E ∈ b3FinSubsetsIn N Z, diagLabel d Q A h E ∈ d.Z) :
+    (hL : ∀ E ∈ finSubsetsIn N Z, diagLabel d Q A h E ∈ d.Z) :
     ∃ c ∈ N, ∃ e ∈ N, LinkedPoset d (diagPoset N Z S hZ hS) c e := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hAN := b3FinSubsetsIn_mem hω
-  have hDN := b3FinSubsetsIn_mem hZ
+  have hAN := finSubsetsIn_mem hω
+  have hDN := finSubsetsIn_mem hZ
   have hP := diagP_mem hZ
   have hdZ := hd.Z
   have hdF := hd.F
-  obtain ⟨k, hk, hki⟩ : IsCountableIn N (b3FinSubsetsIn N ZFSet.omega) :=
-    b3_hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+  obtain ⟨k, hk, hki⟩ : IsCountableIn N (finSubsetsIn N ZFSet.omega) :=
+    hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       isCountableIn_omega
   have hkf := isFunction_of_isFunc hki.1
-  have hC : Definable2 N (fun p n ↦ ∃ a ∈ b3FinSubsetsIn N ZFSet.omega, ∃ E ∈ b3FinSubsetsIn N Z,
+  have hC : Definable2 N (fun p n ↦ ∃ a ∈ finSubsetsIn N ZFSet.omega, ∃ E ∈ finSubsetsIn N Z,
       p = ZFSet.pair a E ∧ ZFSet.pair a n ∈ k) := by zfdef
   obtain ⟨c, hc, hcf, hcs⟩ := exists_selector_of_definable hP hω hC fun p hp ↦ by
     obtain ⟨a, ha, E, hE, rfl⟩ := ZFSet.mem_prod.mp hp
@@ -156,11 +156,11 @@ private theorem exists_linked {d : EscapeData.{u}} (hd : d.In N) (hZ : Z ∈ N) 
     constructor
     · exact fun h ↦ apply_eq_of_mem (isFunction_of_isFunc hcf) h ▸ hs
     · exact fun h ↦ hkf.2 _ _ _ hs h ▸ hcp
-  have hLd : Definable2 N (fun p y ↦ ∃ a ∈ b3FinSubsetsIn N ZFSet.omega, ∃ E ∈ b3FinSubsetsIn N Z,
+  have hLd : Definable2 N (fun p y ↦ ∃ a ∈ finSubsetsIn N ZFSet.omega, ∃ E ∈ finSubsetsIn N Z,
       p = ZFSet.pair a E ∧ ∀ n ∈ ZFSet.omega, n ∈ y ↔ ∃ b ∈ A, ZFSet.pair b n ∈ h ∧
         ∃ q ∈ Q, ∃ z ∈ d.Z, ZFSet.pair q z ∈ E ∧
           ∀ O ∈ d.F, ZFSet.pair q O ∈ b → ¬ ∀ i ∈ O, i ∉ z) := by zfdef
-  have hLb {E : ZFSet.{u}} (hE : E ∈ b3FinSubsetsIn N Z) :
+  have hLb {E : ZFSet.{u}} (hE : E ∈ finSubsetsIn N Z) :
       diagLabel d Q A h E ∈ ZFSet.sep (fun y ↦ y ⊆ ZFSet.omega) d.Z :=
     ZFSet.mem_sep.mpr ⟨hL E hE, ZFSet.sep_subset⟩
   have hY : ZFSet.sep (fun y ↦ y ⊆ ZFSet.omega) d.Z ∈ N := sep_mem_of_definable (by zfdef) hdZ
@@ -180,8 +180,8 @@ private theorem exists_linked {d : EscapeData.{u}} (hd : d.In N) (hZ : Z ∈ N) 
     exact ⟨fun hn ↦ ⟨hy hn, (hs n (hy hn)).mp hn⟩, fun ⟨hn, h⟩ ↦ (hs n hn).mpr h⟩
   have hfinω {a : ZFSet.{u}} := mem_finSubsetsIn_iff (a := a) hω
   have hfinZ {E : ZFSet.{u}} := mem_finSubsetsIn_iff (a := E) hZ
-  have hunion {E D : ZFSet.{u}} (hE : E ∈ b3FinSubsetsIn N Z) (hD : D ∈ b3FinSubsetsIn N Z) :
-      E ∪ D ∈ b3FinSubsetsIn N Z := by
+  have hunion {E D : ZFSet.{u}} (hE : E ∈ finSubsetsIn N Z) (hD : D ∈ finSubsetsIn N Z) :
+      E ∪ D ∈ finSubsetsIn N Z := by
     obtain ⟨hE1, hE2⟩ := hfinZ.mp hE
     obtain ⟨hD1, hD2⟩ := hfinZ.mp hD
     exact hfinZ.mpr ⟨fun z hz ↦ (ZFSet.mem_union.mp hz).elim (fun h ↦ hE1 h) fun h ↦ hD1 h,
@@ -269,7 +269,7 @@ theorem Book.Ready.exists_almost_subset {M : CTM.{u}} {B : Book M} {d : EscapeDa
     {I : ZFSet.{u}} {s : Prop} (hr : B.Ready d I s) {G : Set ZFSet.{u}}
     (hG : IsGeneric (B.poset B.index_top) G) {M₀ : Set ZFSet.{u}} [TransitiveModel M₀]
     (hM₀ : M₀ ⊆ M.carrier) (hZ₀ : d.Z = powersetIn M₀ ZFSet.omega)
-    (hF₀ : d.F = b3FinSubsetsIn M₀ ZFSet.omega) {Q x Z : ZFSet.{u}} (hQ : Q ∈ M₀)
+    (hF₀ : d.F = finSubsetsIn M₀ ZFSet.omega) {Q x Z : ZFSet.{u}} (hQ : Q ∈ M₀)
     (hQc : IsCountableIn M₀ Q) (hx : x ∈ (M.extend _ hG).carrier)
     (hZ : Z ∈ (M.extend _ hG).carrier) (hZs : Z ⊆ ZFSet.prod Q d.Z)
     (hinf : ∀ E, E ⊆ Z → Set.Finite {e | e ∈ E} → ∀ n ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, n ∈ m ∧
@@ -315,14 +315,14 @@ theorem Book.Ready.exists_almost_subset {M : CTM.{u}} {B : Book M} {d : EscapeDa
       obtain ⟨hq, hz⟩ := ZFSet.pair_mem_prod.mp (hZs hqz)
       exact ⟨⟨hm, hqz⟩, m, hm, q, hq, z, hz, rfl, h⟩
   -- The finite sets of pairs belong to the first model.
-  have hF₀M : d.F ∈ M₀ := hF₀ ▸ b3FinSubsetsIn_mem hω₀
+  have hF₀M : d.F ∈ M₀ := hF₀ ▸ finSubsetsIn_mem hω₀
   have hZ₀M : d.Z ∈ M₀ := hZ₀ ▸ powersetIn_mem hω₀
   have hQF := prod_mem hQ hF₀M
-  have hA₀ := b3FinSubsetsIn_mem hQF
-  have hFc : IsCountableIn M₀ d.F := hF₀ ▸ b3_hasInjectionIn_finSubsetsIn hω₀ hω₀
+  have hA₀ := finSubsetsIn_mem hQF
+  have hFc : IsCountableIn M₀ d.F := hF₀ ▸ hasInjectionIn_finSubsetsIn hω₀ hω₀
     (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) isCountableIn_omega
-  obtain ⟨h, hh, hhi⟩ : IsCountableIn M₀ (b3FinSubsetsIn M₀ (ZFSet.prod Q d.F)) :=
-    b3_hasInjectionIn_finSubsetsIn hQF hω₀ (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+  obtain ⟨h, hh, hhi⟩ : IsCountableIn M₀ (finSubsetsIn M₀ (ZFSet.prod Q d.F)) :=
+    hasInjectionIn_finSubsetsIn hQF hω₀ (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (isCountableIn_prod hQ hF₀M hQc hFc)
   obtain ⟨c, hc, e, he, hL⟩ := exists_linked hdN hZ hS hQN (hMN₀ hA₀)
     (fun b ↦ mem_finSubsetsIn_iff hQF) (hMN₀ hh) hhi (by
@@ -331,9 +331,9 @@ theorem Book.Ready.exists_almost_subset {M : CTM.{u}} {B : Book M} {d : EscapeDa
       rw [mem_finSubsetsIn_iff hω₀, mem_finSubsetsIn_iff hω]) hZs hSm fun E hE ↦ by
     obtain ⟨hE1, hE2⟩ := (mem_finSubsetsIn_iff hZ).mp hE
     have hQZ := prod_mem hQ hZ₀M
-    have hE₀ : E ∈ M₀ := trans (b3FinSubsetsIn_mem hQZ)
+    have hE₀ : E ∈ M₀ := trans (finSubsetsIn_mem hQZ)
       ((mem_finSubsetsIn_iff hQZ).mpr ⟨hE1.trans hZs, hE2⟩)
-    have hD : Definable1 M₀ (fun n ↦ ∃ b ∈ b3FinSubsetsIn M₀ (ZFSet.prod Q d.F),
+    have hD : Definable1 M₀ (fun n ↦ ∃ b ∈ finSubsetsIn M₀ (ZFSet.prod Q d.F),
         ZFSet.pair b n ∈ h ∧ ∃ q ∈ Q, ∃ z ∈ d.Z, ZFSet.pair q z ∈ E ∧
           ∀ O ∈ d.F, ZFSet.pair q O ∈ b → ¬ ∀ i ∈ O, i ∉ z) := by zfdef
     have h2 := sep_mem_of_definable hD hω₀
@@ -348,19 +348,19 @@ theorem Book.Ready.exists_almost_subset {M : CTM.{u}} {B : Book M} {d : EscapeDa
     (hasInjectionIn_prod_of_bounds h1 h1c hω1 hQN hdZ hQ1 hdZ1)
   have hP1 : HasInjectionIn (M.extend _ hG).carrier (diagPoset _ Z S hZ hS).P
       (aleph1In (M.extend _ hG).carrier) :=
-    hasInjectionIn_prod_of_bounds h1 h1c hω1 (b3FinSubsetsIn_mem hω) (b3FinSubsetsIn_mem hZ)
-      (b3_hasInjectionIn_finSubsetsIn hω h1 h1c hω1 hω1i)
-      (b3_hasInjectionIn_finSubsetsIn hZ h1 h1c hω1 hZ1)
+    hasInjectionIn_prod_of_bounds h1 h1c hω1 (finSubsetsIn_mem hω) (finSubsetsIn_mem hZ)
+      (hasInjectionIn_finSubsetsIn hω h1 h1c hω1 hω1i)
+      (hasInjectionIn_finSubsetsIn hZ h1 h1c hω1 hZ1)
   -- The dense sets.
   have hfinω {a : ZFSet.{u}} := mem_finSubsetsIn_iff (a := a) hω
   have hfinZ {E : ZFSet.{u}} := mem_finSubsetsIn_iff (a := E) hZ
-  have hAN := b3FinSubsetsIn_mem hω
-  have hDN := b3FinSubsetsIn_mem hZ
+  have hAN := finSubsetsIn_mem hω
+  have hDN := finSubsetsIn_mem hZ
   have hωZ := prod_mem hω hZ
   have hP := diagP_mem hZ
   have hΔ : Definable1 (M.extend _ hG).carrier (fun y ↦ ∃ n ∈ ZFSet.omega, ∃ e ∈ Z,
-      ∃ a ∈ b3FinSubsetsIn (M.extend _ hG).carrier ZFSet.omega,
-        ∃ E ∈ b3FinSubsetsIn (M.extend _ hG).carrier Z,
+      ∃ a ∈ finSubsetsIn (M.extend _ hG).carrier ZFSet.omega,
+        ∃ E ∈ finSubsetsIn (M.extend _ hG).carrier Z,
           y = ZFSet.pair (ZFSet.pair n e) (ZFSet.pair a E) ∧ e ∈ E ∧ ∃ m ∈ a, n ∈ m) := by zfdef
   obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := hr.exists_filter hG (diagPoset _ Z S hZ hS)
     (hL.hasCCC hc) hP1 (.inl ⟨c, hc, e, he, hL⟩) hωZ
@@ -371,10 +371,10 @@ theorem Book.Ready.exists_almost_subset {M : CTM.{u}} {B : Book M} {d : EscapeDa
       obtain ⟨ha1, ha2⟩ := hfinω.mp ha
       obtain ⟨hE1, hE2⟩ := hfinZ.mp hE
       obtain ⟨m, hm, hnm, hmE⟩ := hinf E hE1 hE2 n hn
-      have ha' : insert m a ∈ b3FinSubsetsIn (M.extend _ hG).carrier ZFSet.omega :=
+      have ha' : insert m a ∈ finSubsetsIn (M.extend _ hG).carrier ZFSet.omega :=
         hfinω.mpr ⟨fun z hz ↦ (ZFSet.mem_insert_iff.mp hz).elim (fun h ↦ h ▸ hm) fun h ↦ ha1 h,
           finite_insert ha2⟩
-      have hE' : insert e E ∈ b3FinSubsetsIn (M.extend _ hG).carrier Z :=
+      have hE' : insert e E ∈ finSubsetsIn (M.extend _ hG).carrier Z :=
         hfinZ.mpr ⟨fun z hz ↦ (ZFSet.mem_insert_iff.mp hz).elim (fun h ↦ h ▸ he) fun h ↦ hE1 h,
           finite_insert hE2⟩
       have hq := ZFSet.pair_mem_prod.mpr ⟨ha', hE'⟩
@@ -393,8 +393,8 @@ theorem Book.Ready.exists_almost_subset {M : CTM.{u}} {B : Book M} {d : EscapeDa
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h3
     exact ⟨a, E, hp, h2⟩
   have hTd : Definable1 (M.extend _ hG).carrier (fun m ↦
-      ∃ a ∈ b3FinSubsetsIn (M.extend _ hG).carrier ZFSet.omega,
-        ∃ E ∈ b3FinSubsetsIn (M.extend _ hG).carrier Z, ZFSet.pair a E ∈ H ∧ m ∈ a) := by zfdef
+      ∃ a ∈ finSubsetsIn (M.extend _ hG).carrier ZFSet.omega,
+        ∃ E ∈ finSubsetsIn (M.extend _ hG).carrier Z, ZFSet.pair a E ∈ H ∧ m ∈ a) := by zfdef
   refine ⟨_, sep_mem_of_definable hTd hω, ⟨ZFSet.sep_subset, fun n hn ↦ ?_⟩, fun q z hqz ↦ ?_⟩
   · obtain ⟨a, E, hp, -, m, hm, hnm⟩ := hmeet n hn e₀ he₀
     obtain ⟨ha, hE⟩ := ZFSet.pair_mem_prod.mp (hHP hp)

@@ -51,7 +51,7 @@ hypothesis with one theorem for each value of `power`.
 ### Finite support iterations
 
 `FSRandom` iterates random forcing with finite supports. It keeps 𝔟 = ℵ₁ and makes
-cov(ℳ) and non(ℳ) large (`exists_ctm_modelA_fsRandom`). `HechlerIteration` iterates
+cov(ℳ) and non(ℳ) large (`exists_ctm_finiteSupportRandom`). `HechlerIteration` iterates
 Hechler forcing and gets 𝔰 = ℵ₁ with 𝔟 and cov(ℳ) large; the profiles are in
 `Universe/RealisedHechler`. `CanjarIteration` uses posets given by ultrafilters which keep
 a family of functions unbounded, and gets 𝔟 = ℵ₁ with 𝔰 and cov(ℳ) large (`realised_canjar` and

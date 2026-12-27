@@ -155,7 +155,7 @@ theorem exists_row_fam (ho : o.toZFSet = aleph1In M) (hd : d < o) (hL : L ∈ M)
     (hrr : ∀ a < d, ∀ n : ℕ, Nb r a.toZFSet (zfNat n) a.toZFSet)
     (h : ∀ a < d, IsRow (sys r) a) :
     ∃ y ∈ rows M, StageFam ZFSet.omega o.toZFSet L
-      (nsvFinSubsetsIn M (ZFSet.prod o.toZFSet ZFSet.omega)) d.toZFSet r y := by
+      (finSubsetsIn M (ZFSet.prod o.toZFSet ZFSet.omega)) d.toZFSet r y := by
   classical
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 : o.toZFSet ∈ M := ho ▸ aleph1In_mem
@@ -194,7 +194,7 @@ theorem exists_row_fam (ho : o.toZFSet = aleph1In M) (hd : d < o) (hL : L ∈ M)
         rw [Ordinal.toZFSet_zero] at this
         exact ZFSet.notMem_empty _ this
       refine ⟨fun n _ ↦ ?_, fun s hs hsd ↦ ?_⟩
-      · obtain ⟨F, hFL, h, -⟩ := hact ∅ ((mem_nsvFinSubsetsIn (prod_mem h1 hw)).mpr
+      · obtain ⟨F, hFL, h, -⟩ := hact ∅ ((mem_finSubsetsIn (prod_mem h1 hw)).mpr
           ⟨empty_mem M, ZFSet.empty_subset _, isFiniteIn_empty⟩)
           fun _ h ↦ (ZFSet.notMem_empty _ h).elim
         exact ⟨F, hFL, h, fun x hx ↦ (hF h.2 hx).elim⟩
@@ -206,8 +206,8 @@ theorem exists_row_fam (ho : o.toZFSet = aleph1In M) (hd : d < o) (hL : L ∈ M)
   have hI : I ∈ M := insert_mem hdM hdM
   have hIc : IsCountableIn M I :=
     isCountableIn_of_mem_aleph1In (isLimitOrdinal_aleph1In.2.2 _ (ho ▸ hdo))
-  let Φ := b3FinSubsetsIn M ZFSet.omega.{u}
-  have hΦ : Φ ∈ M := b3FinSubsetsIn_mem hw
+  let Φ := finSubsetsIn M ZFSet.omega.{u}
+  have hΦ : Φ ∈ M := finSubsetsIn_mem hw
   have hΦm {t : ZFSet.{u}} : t ∈ Φ ↔ t ⊆ ZFSet.omega ∧ {x | x ∈ t}.Finite :=
     mem_finSubsetsIn_iff hw
   have hrL := ran_mem hL

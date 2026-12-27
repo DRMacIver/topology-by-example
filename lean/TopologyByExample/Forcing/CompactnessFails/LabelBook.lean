@@ -23,8 +23,8 @@ is used cofinally often. If `S` is a ccc order with countable traces whose produ
 or an order with a linked colouring and centred colours, then the iterand is this order. Otherwise
 the iterand adds a sequence which avoids narrow sets.
 
-* `Frame.exists_labelled_book`: the iteration.
-* `Frame.IsLabelled.prod_ccc`: its product with the tree is ccc.
+* `FSFrame.exists_labelled_book`: the iteration.
+* `FSFrame.IsLabelled.prod_ccc`: its product with the tree is ccc.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerQSet` and
 `TopologyByExample.Forcing.HechlerSouslin`.
@@ -148,7 +148,7 @@ end Settled
 private theorem isSigmaCentredIn_pad {N M : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel M]
     {o O S c : ZFSet.{u}} (hoM : o ∈ M) (h0 : ∅ ∈ o) (hoO : o ⊆ O) {Q : ForcingPoset N}
     (ho : o ∈ N) (hOM : O ∈ M) (hQP : Q.P = O) (hQl : Q.le = pad o S O) (hc : c ∈ N)
-    (hcf : ZFSet.IsFunc o ZFSet.omega c) (h : CentredColours o (b3FinSubsetsIn M o) S c) :
+    (hcf : ZFSet.IsFunc o ZFSet.omega c) (h : CentredColours o (finSubsetsIn M o) S c) :
     IsSigmaCentredIn N Q := by
   have hO : O ∈ N := hQP ▸ Q.P_mem
   have h0N := empty_mem N
@@ -206,7 +206,7 @@ theorem preorder {o : ZFSet.{u}} (h : Labelled N o t d Fn L S O R) (hW : d.W = o
 
 /-- The relation has a ccc product with the tree, or it is `σ`-centred. -/
 private theorem linked_or_centred {M : Set ZFSet.{u}} [TransitiveModel M]
-    (h : Labelled N (aleph1In N) t d (b3FinSubsetsIn M (aleph1In N)) L S O R)
+    (h : Labelled N (aleph1In N) t d (finSubsetsIn M (aleph1In N)) L S O R)
     (hW : d.W = aleph1In N) (hoM : aleph1In N ∈ M) (hOM : O ∈ M) (hL : L ∈ N)
     (hoO : aleph1In N ⊆ O) {Q : ForcingPoset N} (hQP : Q.P = O) (hQl : Q.le = R) :
     (Admissible N t (aleph1In N) S ∧ Q.le = pad (aleph1In N) S O) ∨ IsSigmaCentredIn N Q := by
@@ -224,18 +224,18 @@ private theorem linked_or_centred {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The product with a ccc poset on the tree is ccc. -/
 theorem prod_hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
-    (h : Labelled N (aleph1In N) t d (b3FinSubsetsIn M (aleph1In N)) L S O R)
+    (h : Labelled N (aleph1In N) t d (finSubsetsIn M (aleph1In N)) L S O R)
     (hW : d.W = aleph1In N) (hoM : aleph1In N ∈ M) (hOM : O ∈ M) (hL : L ∈ N)
     (hoO : aleph1In N ⊆ O) (ht : t ∈ N) {Q T : ForcingPoset N} (hQP : Q.P = O) (hQl : Q.le = R)
     (hTP : T.P = t) (hTc : ∀ s ∈ t, ∀ s' ∈ t, (∃ r ∈ t, s ⊆ r ∧ s' ⊆ r) → T.Compat s s')
-    (hT : HasCCC N T) : HasCCC N (b3ProdPoset Q T) := by
+    (hT : HasCCC N T) : HasCCC N (prodPoset Q T) := by
   rcases h.linked_or_centred hW hoM hOM hL hoO hQP hQl with ⟨hA, hR⟩ | h
   · exact hA.linked.pad_prod_hasCCC hoO ht hQP hR hTP hTc
-  · exact b3_prod_hasCCC_of_sigmaCentred Q _ h hT
+  · exact prod_hasCCC_of_sigmaCentred Q _ h hT
 
 /-- The relation is ccc. -/
 theorem hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
-    (h : Labelled N (aleph1In N) t d (b3FinSubsetsIn M (aleph1In N)) L S O R)
+    (h : Labelled N (aleph1In N) t d (finSubsetsIn M (aleph1In N)) L S O R)
     (hW : d.W = aleph1In N) (hoM : aleph1In N ∈ M) (hOM : O ∈ M) (hL : L ∈ N)
     (hoO : aleph1In N ⊆ O) (ht : t ∈ N) {Q T : ForcingPoset N} (hQP : Q.P = O) (hQl : Q.le = R)
     (hTP : T.P = t) (hTc : ∀ s ∈ t, ∀ s' ∈ t, (∃ r ∈ t, s ⊆ r ∧ s' ⊆ r) → T.Compat s s') :
@@ -246,7 +246,7 @@ theorem hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
 
 end Labelled
 
-namespace Frame
+namespace FSFrame
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names book)
@@ -258,7 +258,7 @@ at `β`, and the stages are ccc. -/
     HasCCC M.carrier ((wide M.carrier).before hb hbf hβ) ∧
     ∀ (K : Set ZFSet.{u}) (hK : IsGeneric ((wide M.carrier).before hb hbf hβ) K),
       Labelled (M.extend _ hK).carrier (aleph1In M.carrier) t d
-        (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) L
+        (finSubsetsIn M.carrier (aleph1In M.carrier)) L
         ((wide M.carrier).eval (apply raw β) (genericSet ((wide M.carrier).before hb hbf hβ) K))
         (wide M.carrier).W
         ((wide M.carrier).eval (apply book β) (genericSet ((wide M.carrier).before hb hbf hβ) K))
@@ -270,7 +270,7 @@ private theorem good_of_labelled {raw t L β : ZFSet.{u}} {d : EscapeData.{u}}
     (hdW : d.W = aleph1In M.carrier) (hβ : β ∈ (wide M.carrier).L)
     (h : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric ((wide M.carrier).before hb hbf hβ) K),
       Labelled (M.extend _ hK).carrier (aleph1In M.carrier) t d
-        (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) L
+        (finSubsetsIn M.carrier (aleph1In M.carrier)) L
         ((wide M.carrier).eval (apply raw β) (genericSet ((wide M.carrier).before hb hbf hβ) K))
         (wide M.carrier).W
         ((wide M.carrier).eval (apply book β)
@@ -312,7 +312,7 @@ theorem exists_labelled_book (hpow : HasInjectionIn M.carrier
   have hWW : HasInjectionIn M.carrier (ZFSet.prod I.W I.W) I.W :=
     hasInjectionIn_card_prod_self aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
   obtain ⟨Φ, hΦ, hs⟩ := exists_labelled_property.{u}
-  refine (I.exists_param_book hΦ (labelParams_mem ho ht hd (b3FinSubsetsIn_mem ho) hL) hr hrf
+  refine (I.exists_param_book hΦ (labelParams_mem ho ht hd (finSubsetsIn_mem ho) hL) hr hrf
     (fun book hb hbf α hα hc h ↦ ?_)
       fun book hb hbf α hα hc K hK ↦ ?_).imp fun book ↦ Exists.imp fun hb ↦ Exists.imp
         fun hbf h β hβ ↦ ⟨(h β hβ).1, fun K hK ↦ ?_⟩
@@ -325,7 +325,7 @@ theorem exists_labelled_book (hpow : HasInjectionIn M.carrier
       (h1 ▸ aleph1In_subset) (hsub ht)
       (Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hα) (apply_mem_codomain hbf hα) hg hK)
       rfl rfl (T := T.lift hsub) hTP hTc
-    refine prod_hasCCC_comm (b3_prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
+    refine prod_hasCCC_comm (prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
       (empty_mem _)), isCountableIn_singleton (singleton_mem (empty_mem _)), fun C hC ↦ ?_,
         fun p hp ↦ ⟨{∅}, ZFSet.mem_singleton.mpr rfl, hp⟩⟩ hQ)
     rw [ZFSet.mem_singleton.mp hC]
@@ -344,7 +344,7 @@ theorem exists_labelled_book (hpow : HasInjectionIn M.carrier
     have hw : ZFSet.omega ⊆ I.W := omega_subset_alephNatIn 2
     let S := I.eval (apply raw α) (genericSet (I.before hb hbf hα) K)
     by_cases hA : Settled (M.extend _ hK).carrier (aleph1In M.carrier) t d
-        (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) S
+        (finSubsetsIn M.carrier (aleph1In M.carrier)) S
     · exact ⟨_, pad_mem (hsub ho) hS (hsub I.W_mem), ZFSet.sep_subset,
         (hs _ _ _ _ _ _ _ _ _ (hsub hL)).mpr (.inl ⟨hA, rfl⟩)⟩
     · obtain ⟨R, hR, hRs, h⟩ := Narrow.exists_isCopy_of_power (hsub I.W_mem) hw hWW' hc2 (hsub hL)
@@ -384,7 +384,7 @@ theorem stage_hasCCC {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L) {K : Set
 /-- The product of each stage with a ccc poset on the tree is ccc. -/
 theorem prod_ccc (hT : HasCCC M.carrier T) (α : ZFSet.{u})
     (hα : α ∈ insert (wide M.carrier).L (wide M.carrier).L) :
-    HasCCC M.carrier (b3ProdPoset ((wide M.carrier).poset book hb hbf α hα) T) := by
+    HasCCC M.carrier (prodPoset ((wide M.carrier).poset book hb hbf α hα) T) := by
   induction α using ZFSet.inductionOn with
   | _ α ih =>
   refine (wide M.carrier).prod_ccc hb hbf T hT α hα fun β hβ hβα ↦
@@ -408,6 +408,6 @@ theorem ccc (hT : HasCCC M.carrier T) (α : ZFSet.{u})
 
 end IsLabelled
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

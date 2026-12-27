@@ -172,15 +172,15 @@ theorem exists_thin (hp : ZFSet.pair a F ∈ conds V) : ∃ G, ZFSet.pair a G �
     refine and_congr_right fun h ↦ ⟨?_, fun hT ↦ ⟨T, hT, x, (pair_mem_nodes.mp h).2, rfl⟩⟩
     rintro ⟨S, hS, y, -, he⟩
     exact (ZFSet.pair_inj.mp he).1 ▸ hS
-  have hB := b3FinSubsetsIn_mem hX
-  let W := ZFSet.prod (aleph1In V) (b3FinSubsetsIn V X)
+  have hB := finSubsetsIn_mem hX
+  let W := ZFSet.prod (aleph1In V) (finSubsetsIn V X)
   have hWV : W ∈ V := prod_mem h1 hB
   have hsub : ZFSet.omega ⊆ aleph1In V := omega_subset_alephNatIn 1
-  have hB1 := b3_hasInjectionIn_finSubsetsIn hX h1 isCardinalIn_aleph1In hsub hX1
+  have hB1 := hasInjectionIn_finSubsetsIn hX h1 isCardinalIn_aleph1In hsub hX1
   have hW1 : HasInjectionIn V W (aleph1In V) := hasInjectionIn_trans hWV (prod_mem h1 h1) h1
     (hasInjectionIn_prod_map h1 hB h1 h1 (hasInjectionIn_of_subset h1 fun _ h ↦ h) hB1)
     (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In hsub)
-  have hfs {s} (hs : s ∈ b3FinSubsetsIn V X) : s ∈ fins V := by
+  have hfs {s} (hs : s ∈ finSubsetsIn V X) : s ∈ fins V := by
     obtain ⟨h, hf⟩ := (mem_finSubsetsIn_iff hX).mp hs
     exact mem_fins.mpr ⟨fun _ hc ↦ ZFSet.sep_subset (h hc), hf⟩
   have hWs : W ⊆ Small V := fun z hz ↦ by

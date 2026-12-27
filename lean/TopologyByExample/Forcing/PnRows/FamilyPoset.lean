@@ -227,10 +227,10 @@ theorem exists_amalgam (h : IsBlocks V I g m)
   -- the set `ρ` contains the blocks of `s` outside this part
   let New (s ρ : ZFSet.{u}) : Prop := ∀ k ∈ s, k ∈ s₀ ∨ ∀ x ∈ T, ∀ n ∈ ZFSet.omega,
     Tr g k x n → x ∈ ρ
-  let Fin := b3FinSubsetsIn V T
+  let Fin := finSubsetsIn V T
   have hFin : Fin ∈ K := TreePoset.model_finSubsets_mem hK hTK
   have hFinP : Fin ⊆ powersetIn V T := fun a ha ↦ by
-    obtain ⟨haV, haT, -⟩ := (mem_b3FinSubsetsIn hT).mp ha
+    obtain ⟨haV, haT, -⟩ := (mem_finSubsetsIn hT).mp ha
     exact (mem_powersetIn hT).mpr ⟨haV, haT⟩
   let F := ZFSet.sep (fun z ↦ ∃ s ∈ P, s₀ ⊆ s ∧ ∃ o ∈ objects V S b, ∃ ρ ∈ Fin,
     z = ZFSet.pair o ρ ∧ ZFSet.pair s o ∈ D ∧ New s ρ) (ZFSet.prod (objects V S b) Fin)
@@ -258,7 +258,7 @@ theorem exists_amalgam (h : IsBlocks V I g m)
     obtain ⟨n', hn'⟩ := Classical.epsilon_spec
       (p := fun x' ↦ ∃ n', ZFSet.pair x n = ZFSet.pair x' n') ⟨x, n, rfl⟩
     exact (ZFSet.pair_inj.mp hn').1.symm
-  have hρF : ρ ∈ Fin := (mem_b3FinSubsetsIn hT).mpr
+  have hρF : ρ ∈ Fin := (mem_finSubsetsIn hT).mpr
     ⟨hρV, ZFSet.sep_subset, CohenSymmetry.finite_in hρV hρf⟩
   have hρm {k x n} (hk : k ∈ s) (hk' : k ∉ s₀) (hx : x ∈ T) (hn : n ∈ ZFSet.omega)
       (h : Tr g k x n) : x ∈ ρ := ZFSet.mem_sep.mpr ⟨hx, k, hk, fun h' ↦
@@ -269,7 +269,7 @@ theorem exists_amalgam (h : IsBlocks V I g m)
   obtain ⟨o', ρ', hcF, -, hfree⟩ := hcop θ K hK hLK F hF (fun z hz ↦ by
       obtain ⟨a, ha, c, hc, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hz)
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hFinP hc⟩)
-    (fun o ρ hz ↦ CohenSymmetry.finite_out ((mem_b3FinSubsetsIn hT).mp (hFm hz).2.1).2.2) o ρ hoF
+    (fun o ρ hz ↦ CohenSymmetry.finite_out ((mem_finSubsetsIn hT).mp (hFm hz).2.1).2.2) o ρ hoF
     (fun x hx hxK ↦ by
       obtain ⟨-, k, hk, hkK, n, hn, hxn⟩ := ZFSet.mem_sep.mp hx
       obtain ⟨k', hk'K, hk'I, n', -, hxn'⟩ := hK.witness hIK

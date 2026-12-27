@@ -102,7 +102,7 @@ theorem cohenPoset_cardSucc_splittingOver (M : CTM.{u}) (hGCH : GCHIn M.carrier)
 /-- **Model 3 with splitting reals with supports.** Adding one Cohen real and then `ℵ_{ω+1}` Cohen
 reals to a constructible model gives the known values of the model with `𝔠 = 2 ^ ℵ₁ = ℵ_{ω+1}`,
 together with `𝔠` splitting reals with countable supports. -/
-theorem exists_ctm_model3_splitting :
+theorem exists_ctm_cohen_alephOmega_splitting :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ¬ ContinuumEqAleph2In M.carrier ∧

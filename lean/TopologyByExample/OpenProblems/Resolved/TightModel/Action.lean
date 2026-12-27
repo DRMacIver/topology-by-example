@@ -51,14 +51,10 @@ theorem action_formula (ψ : ZFFormula) : ∃ φ, Interprets.{u} φ (Action ψ) 
 
 /-- The prescribed relation is the actual tree order. -/
 theorem order_iff (ht : T ∈ V) (hs : IsBinarySouslinTreeIn V T) (hl : L ∈ V) :
-    TreeOrderAt V T L ↔ L = (b3SouslinTreePoset T ht hs).le := by
-  let A := b3SouslinTreePoset T ht hs
-  have h (z) : z ∈ A.le ↔ ∃ s ∈ T, ∃ t ∈ T, z = ZFSet.pair s t ∧ t ⊆ s := by
-    simp only [A, b3SouslinTreePoset]
-    rw [ZFSet.mem_sep]
-    refine ⟨And.right, ?_⟩
-    rintro ⟨s, hs, t, ht, rfl, h⟩
-    exact ⟨ZFSet.pair_mem_prod.mpr ⟨hs, ht⟩, s, hs, t, ht, rfl, h⟩
+    TreeOrderAt V T L ↔ L = (souslinTreePoset T ht hs).le := by
+  let A := souslinTreePoset T ht hs
+  have h (z) : z ∈ A.le ↔ ∃ s ∈ T, ∃ t ∈ T, z = ZFSet.pair s t ∧ t ⊆ s :=
+    ZFSet.mem_pairSep
   refine ⟨fun hh ↦ ZFSet.ext fun z ↦ ⟨fun hz ↦ (h z).mpr ((hh _ (trans hl hz)).mp hz),
     fun hz ↦ (hh _ (trans A.le_mem hz)).mpr ((h z).mp hz)⟩, ?_⟩
   rintro rfl z _
@@ -68,16 +64,16 @@ theorem order_iff (ht : T ∈ V) (hs : IsBinarySouslinTreeIn V T) (hl : L ∈ V)
 theorem action_iff (M : CTM.{u}) (hψ : Interprets.{u} ψ Effect) (ht : T ∈ M.carrier)
     (hx : x ∈ M.carrier) (hm : Marked x T) :
     Action ψ M.carrier g x ↔ ∃ hs : IsBinarySouslinTreeIn M.carrier T,
-      ∀ H, ∀ hh : IsGeneric (b3SouslinTreePoset T ht hs) H,
-        Effect (M.extend _ hh).carrier (genericSet (b3SouslinTreePoset T ht hs) H) x := by
+      ∀ H, ∀ hh : IsGeneric (souslinTreePoset T ht hs) H,
+        Effect (M.extend _ hh).carrier (genericSet (souslinTreePoset T ht hs) H) x := by
   constructor
   · intro ha
     obtain ⟨hs, L, hl, ho, hd⟩ := ha T ht ((hm T).mpr rfl)
     obtain rfl := (order_iff ht hs hl).mp ho
-    exact ⟨hs, (mandate_iff (b3SouslinTreePoset T ht hs) rfl hψ hx).mp hd⟩
+    exact ⟨hs, (mandate_iff (souslinTreePoset T ht hs) rfl hψ hx).mp hd⟩
   rintro ⟨hs, h⟩ U _ hu
   obtain rfl := (hm U).mp hu
-  let Q := b3SouslinTreePoset U ht hs
+  let Q := souslinTreePoset U ht hs
   exact ⟨hs, _, Q.le_mem, (order_iff ht hs Q.le_mem).mpr rfl,
     (mandate_iff Q rfl hψ hx).mpr h⟩
 

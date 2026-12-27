@@ -58,18 +58,18 @@ theorem IsUltra.of_union (h : IsUltra V z) (hA : A ∈ reals V) (hC : C ∈ real
 many earlier sets and a member of `F`. -/
 private def Next (V : Set ZFSet.{u}) [TransitiveModel V] (e F α r y : ZFSet.{u}) : Prop :=
   (∃ A ∈ reals V, ZFSet.pair α A ∈ e ∧ (y = A ∨ y = co A)) ∧
-    ∀ L ∈ b3FinSubsetsIn V (aleph1In V), L ⊆ α → ∀ X ∈ F, ∃ n ∈ X, n ∈ y ∧
+    ∀ L ∈ finSubsetsIn V (aleph1In V), L ⊆ α → ∀ X ∈ F, ∃ n ∈ X, n ∈ y ∧
       ∀ ξ ∈ L, ∀ C ∈ reals V, ZFSet.pair ξ C ∈ r → n ∈ C
 
 private theorem next_def (he : e ∈ V) (hF : F ∈ V) : Definable3 V (Next V e F) := by
   have h1 := reals_mem (V := V)
-  have h2 := b3FinSubsetsIn_mem (aleph1In_mem (M := V))
+  have h2 := finSubsetsIn_mem (aleph1In_mem (M := V))
   unfold Next
   zfdef [definable_co]
 
 private theorem next_exists (he : ZFSet.IsFunc (aleph1In V) (reals V) e)
     (hFs : F ⊆ reals V) (hFi : ∀ A ∈ F, ∀ C ∈ F, A ∩ C ∈ F) (hα : α ∈ aleph1In V)
-    (h : ∀ L ∈ b3FinSubsetsIn V (aleph1In V), L ⊆ α → ∀ X ∈ F, ∃ n ∈ X,
+    (h : ∀ L ∈ finSubsetsIn V (aleph1In V), L ⊆ α → ∀ X ∈ F, ∃ n ∈ X,
       ∀ ξ ∈ L, ∀ C ∈ reals V, ZFSet.pair ξ C ∈ r → n ∈ C) :
     ∃ y ∈ reals V, Next V e F α r y := by
   have h1 := aleph1In_mem (M := V)
@@ -85,7 +85,7 @@ private theorem next_exists (he : ZFSet.IsFunc (aleph1In V) (reals V) e)
   obtain ⟨L', hL', hLα', X', hX', h3⟩ := h3 ⟨_, hA, hp, .inr rfl⟩
   obtain ⟨M, hM, hMm⟩ := exists_fin h1 ((CccPrecaliber.finite_of_mem_fin h1 hL).union
     (CccPrecaliber.finite_of_mem_fin h1 hL')) fun x hx ↦ hx.elim
-      (((mem_b3FinSubsetsIn h1).mp hL).2.1 ·) (((mem_b3FinSubsetsIn h1).mp hL').2.1 ·)
+      (((mem_finSubsetsIn h1).mp hL).2.1 ·) (((mem_finSubsetsIn h1).mp hL').2.1 ·)
   obtain ⟨n, hn, h4⟩ := h M hM (fun x hx ↦ ((hMm x).mp hx).elim (hLα ·) (hLα' ·)) _
     (hFi X hX X' hX')
   obtain ⟨hn, hn'⟩ := ZFSet.mem_inter.mp hn
@@ -114,7 +114,7 @@ theorem exists_isUltra (hCH : CHIn V) (hF : F ∈ V) (hFs : F ⊆ reals V)
       · obtain ⟨n, hn⟩ := (ZFSet.eq_empty_or_nonempty X).resolve_left fun h ↦ hF0 (h ▸ hX)
         exact ⟨n, hn, fun ξ hξ ↦ (h0.le hξ).elim⟩
       obtain ⟨μ, hμ, hmax⟩ := Set.exists_max_image _ ZFSet.rank hLf hne
-      have hLo {ξ} (hξ : ξ ∈ L) := ((mem_b3FinSubsetsIn h1).mp hL).2.1 hξ
+      have hLo {ξ} (hξ : ξ ∈ L) := ((mem_finSubsetsIn h1).mp hL).2.1 hξ
       obtain ⟨L', hL', hm⟩ := exists_fin h1 (s := {x | x ∈ L ∧ x ≠ μ})
         (hLf.subset fun x h ↦ h.1) fun x hx ↦ hLo hx.1
       have hlt {x} (hx : x ∈ L) (hxμ : x ≠ μ) : x ∈ μ := by

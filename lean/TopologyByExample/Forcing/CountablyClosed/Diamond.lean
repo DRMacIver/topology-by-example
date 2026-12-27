@@ -35,7 +35,7 @@ section
 `q' ≤ q`, `α < α'`, `q'` decides which `β < α` are in the set named by `σ`, `q'` forces some `γ`
 with `α < γ < α'` into the set named by `τ`, and every `α''` which `ψ` codes in the domain of `q` is
 below `α'`. -/
-private theorem b3_addOmega1_diamond_goodstep_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem addOmega1_diamond_goodstep_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ σ τ : ZFSet.{u}} (hκM : κ ∈ M) (h0κ : (∅ : ZFSet.{u}) ∈ κ) (hψM : ψ ∈ M) (hσM : σ ∈ M)
       (hτM : τ ∈ M) :
     let poset := addOmega1Poset M κ hκM
@@ -153,7 +153,7 @@ private theorem b3_addOmega1_diamond_goodstep_mem {M : Set ZFSet.{u}} [Transitiv
 
 /-- In `M` there is a sequence of pairs `(q_n, α_n)` with `q_0 = q₀` such that consecutive pairs are
 related by `GoodStep`. The conditions `q_n` are descending and lie below `p₀`. -/
-private theorem b3_addOmega1_diamond_chain {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem addOmega1_diamond_chain {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ σ τ p₀ q₀ GoodStep : ZFSet.{u}} (hκM : κ ∈ M)
     (hψInj : IsInjection (ZFSet.prod (aleph1In M) (aleph1In M)) (aleph1In M) ψ)
     (hq₀P : q₀ ∈ (addOmega1Poset M κ hκM).P) (hq₀p₀ : (addOmega1Poset M κ hκM).Le q₀ p₀)
@@ -348,7 +348,7 @@ private theorem b3_addOmega1_diamond_chain {M : Set ZFSet.{u}} [TransitiveModel 
 /-- The union `q_ω` of a descending sequence of conditions `q_n` is a condition below all `q_n`, and
 the union `α` of a sequence of countable ordinals `α_n` is a countable ordinal which contains all
 `α_n`. -/
-private theorem b3_addOmega1_diamond_limit_cond {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem addOmega1_diamond_limit_cond {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ q₀ qSeq αSeq : ZFSet.{u}} (hκM : κ ∈ M)
     (hqSeqM : qSeq ∈ M) (hαSeqM : αSeq ∈ M)
     (hqSeqFunc : ZFSet.IsFunc ZFSet.omega (addOmega1Poset M κ hκM).P qSeq)
@@ -540,7 +540,7 @@ private theorem b3_addOmega1_diamond_limit_cond {M : Set ZFSet.{u}} [TransitiveM
 /-- Suppose that `q_ω` forces `α` into the set named by `τ`, decides which `β < α` are in the set
 named by `σ`, and says nothing about the guess at `α`. Then some `r ≤ q₀` forces `α` into the set
 named by `τ` and makes the guess at `α` equal to the part below `α` of the set named by `σ`. -/
-private theorem b3_addOmega1_diamond_extend_y {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem addOmega1_diamond_extend_y {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ σ τ q₀ q_ω α : ZFSet.{u}} (hκM : κ ∈ M) (h0κ : (∅ : ZFSet.{u}) ∈ κ)
     (hψM : ψ ∈ M) (hσM : σ ∈ M)
     (hψInj : IsInjection (ZFSet.prod (aleph1In M) (aleph1In M)) (aleph1In M) ψ)
@@ -733,8 +733,8 @@ private theorem b3_addOmega1_diamond_extend_y {M : Set ZFSet.{u}} [TransitiveMod
         Or.inr ⟨fun hY => hNeg q_ω hq_ωP (poset.le_refl _ hq_ωP) (ZFSet.mem_sep.mp hY).2, rfl⟩⟩)⟩
 
 /-- If `p₀` forces `τ` to name an unbounded subset of `ω₁`, then for every condition `q ≤ p₀` and
-`α ∈ ω₁` some pair `(q', α')` is related to `(q, α)` as in `b3_addOmega1_diamond_goodstep_mem`. -/
-private theorem b3_addOmega1_diamond_onestep (M : CTM.{u}) {κ ψ σ τ p₀ : ZFSet.{u}}
+`α ∈ ω₁` some pair `(q', α')` is related to `(q, α)` as in `addOmega1_diamond_goodstep_mem`. -/
+private theorem addOmega1_diamond_onestep (M : CTM.{u}) {κ ψ σ τ p₀ : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (h0κ : (∅ : ZFSet.{u}) ∈ κ)
     (hψM : ψ ∈ M.carrier) (hσM : σ ∈ M.carrier) (hτM : τ ∈ M.carrier)
     (hτName : IsName (addOmega1Poset M.carrier κ hκM).P τ)
@@ -756,7 +756,7 @@ private theorem b3_addOmega1_diamond_onestep (M : CTM.{u}) {κ ψ σ τ p₀ : Z
   have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   dsimp only
   intro q hqP hqp₀ α hα1
-  obtain ⟨q₁, hq₁P, hq₁q, hDec₁⟩ := b3_addOmega1_decide_below M hκM hσM hqP hα1
+  obtain ⟨q₁, hq₁P, hq₁q, hDec₁⟩ := addOmega1_decide_below M hκM hσM hqP hα1
   obtain ⟨H, hH, hq₁H⟩ := exists_generic M poset hq₁P
   have hp₀H := hH.upward hq₁H hp₀P (poset.le_trans hq₁q hqp₀)
   obtain ⟨γ, hγτ, hαγ⟩ := (hClubUnb H hH hp₀H).2 α hα1
@@ -765,7 +765,7 @@ private theorem b3_addOmega1_diamond_onestep (M : CTM.{u}) {κ ψ σ τ p₀ : Z
     hτM (isName_check poset.one_mem_P γ) hτName).mp (by rwa [val_check hH.one_mem])
   obtain ⟨q', hq'H, hq'q₁, hq't⟩ := hH.directed hq₁H htH
   have hq'P : q' ∈ poset.P := hH.subset hq'H
-  obtain ⟨μ, hμ1, hμU⟩ := b3_addOmega1_diamond_dom_bound hκM h0κ hψM hψInj hqP
+  obtain ⟨μ, hμ1, hμU⟩ := addOmega1_diamond_dom_bound hκM h0κ hψM hψInj hqP
   let m := γ ∪ μ
   have hm1 : m ∈ aleph1In M.carrier := by
     dsimp only [m]
@@ -832,14 +832,14 @@ theorem addOmega1Poset_forces_diamondIn (M : CTM.{u}) {κ : ZFSet.{u}}
     h1M isCardinalIn_aleph1In omega_subset_aleph1In
   -- Define the `♢`-sequence `D : ω₁ → 𝒫^{MG}(ω₁)` in `MG` via coordinate `0 ∈ κ`:
   -- `D(α) = { β ∈ α | ∃ p ∈ G, ((0, ψ(α, β)), 1) ∈ p }`.
-  obtain ⟨D, hDMG, hDFunc, hDMem⟩ := b3_addOmega1_diamond_seq M hκM h0κ hG hψM hψInj
+  obtain ⟨D, hDMG, hDFunc, hDMem⟩ := addOmega1_diamond_seq M hκM h0κ hG hψM hψInj
   refine ⟨D, hDMG, hDFunc, fun α hα β hβ => ((hDMem α (h1Eq ▸ hα) β).mp hβ).1, fun A hAMG => ?_⟩
   refine ⟨ZFSet.sep_subset, fun C hCMG hCClub => ?_⟩
   obtain ⟨hAM, _⟩ := (TransitiveModel.mem_powersetIn (aleph1In_mem (M := MG))).mp hAMG
   obtain ⟨σ, hσM, hσName, hAeq⟩ := hAM
   obtain ⟨τ, hτM, hτName, hCeq⟩ := hCMG
   -- Formula `φClub` with env `[ω₁, τ]` saying `IsClubIn` for `τ`:
-  obtain ⟨φClub, ρC, hρCM, hρCN, hRealC⟩ := b3_addOmega1_diamond_club_formula M hκM hτM hτName
+  obtain ⟨φClub, ρC, hρCM, hρCN, hRealC⟩ := addOmega1_diamond_club_formula M hκM hτM hτName
   have hRealCG : Realize MG φClub (val G ∘ ρC) :=
     (hRealC G hG).mpr ⟨hCeq ▸ h1Eq ▸ hCClub.1, hCeq ▸ h1Eq ▸ hCClub.2.1, hCeq ▸ h1Eq ▸ hCClub.2.2⟩
   obtain ⟨p₀, hp₀G, hp₀F⟩ := (truth_lemma hG φClub hρCM hρCN).mp hRealCG
@@ -854,10 +854,10 @@ theorem addOmega1Poset_forces_diamondIn (M : CTM.{u}) {κ : ZFSet.{u}}
         ((∀ u ∈ poset.P, poset.Le u r → ¬ ForcesMem poset u (check poset.one β) σ) ∧
           ZFSet.pair (ZFSet.pair (∅ : ZFSet.{u}) (apply ψ (ZFSet.pair α β))) (∅ : ZFSet.{u}) ∈ r))
     poset.P
-  have hDHitM : D_hit ∈ M.carrier := b3_addOmega1_diamond_dhit_mem hκM h0κ hψM hσM hτM hψInj
+  have hDHitM : D_hit ∈ M.carrier := addOmega1_diamond_dhit_mem hκM h0κ hψM hσM hτM hψInj
   have hDHitDense : poset.IsDenseBelow p₀ D_hit := by
     intro q₀ hq₀P hq₀p₀
-    have hOneStep := b3_addOmega1_diamond_onestep M hκM h0κ hψM hσM hτM hτName hψInj hp₀P
+    have hOneStep := addOmega1_diamond_onestep M hκM h0κ hψM hσM hτM hτName hψInj hp₀P
       (fun H hH hp₀H => let hC := (hRealC H hH).mp ((truth_lemma hH φClub hρCM hρCN).mpr ⟨p₀, hp₀H,
         hp₀F⟩)
         ⟨hC.1, hC.2.1⟩)
@@ -872,13 +872,13 @@ theorem addOmega1Poset_forces_diamondIn (M : CTM.{u}) {κ : ZFSet.{u}}
             ZFSet.pair (ZFSet.pair α'' β'') ξ ∈ ψ → ZFSet.pair (∅ : ZFSet.{u}) ξ ∈ dom q →
               α'' ∈ α'))
       (ZFSet.prod P1 P1)
-    have hGoodStepM : GoodStep ∈ M.carrier := b3_addOmega1_diamond_goodstep_mem hκM h0κ hψM hσM hτM
+    have hGoodStepM : GoodStep ∈ M.carrier := addOmega1_diamond_goodstep_mem hκM h0κ hψM hσM hτM
     obtain ⟨ch, _, qSeq, hqSeqM, αSeq, hαSeqM, hqSeqFunc, hαSeqFunc, hChPair, hq0Eq, hChainGood,
-      hDesc⟩ := b3_addOmega1_diamond_chain hκM hψInj hq₀P hq₀p₀ hGoodStepM rfl hOneStep
+      hDesc⟩ := addOmega1_diamond_chain hκM hψInj hq₀P hq₀p₀ hGoodStepM rfl hOneStep
     let q_ω := ZFSet.sUnion (ran qSeq)
     let α := ZFSet.sUnion (ran αSeq)
     obtain ⟨hq_ωM, hαM, hq_ωP, hq_ωLe, hq_ωLe0, hα1, hαSeqSub⟩ :=
-      b3_addOmega1_diamond_limit_cond hκM hqSeqM hαSeqM hqSeqFunc hαSeqFunc hq0Eq hDesc
+      addOmega1_diamond_limit_cond hκM hqSeqM hαSeqM hqSeqFunc hαSeqFunc hq0Eq hDesc
     -- Prove `q_ω ⊩ check α ∈ τ` (since for every generic `H ∋ q_ω`, `τ^H ∩ α` is cofinal in `α` and
     -- `α ≠ ∅`)!
     have hq_ωTau : ForcesMem poset q_ω (check poset.one α) τ := by
@@ -961,7 +961,7 @@ theorem addOmega1Poset_forces_diamondIn (M : CTM.{u}) {κ : ZFSet.{u}}
       exact ZFSet.mem_irrefl α (hαSeqSub (zfNat (k + 1)) (zfNat_mem_omega (k + 1)) hαIn)
     -- Form the extension `extY = { ((0, ψ(α, β)), if q_ω ⊩ β ∈ σ then 1 else 0) | β ∈ α } ∈
     -- poset.P`!
-    exact b3_addOmega1_diamond_extend_y hκM h0κ hψM hσM hψInj hq_ωM hαM hq_ωP hq_ωLe0 hα1
+    exact addOmega1_diamond_extend_y hκM h0κ hψM hσM hψInj hq_ωM hαM hq_ωP hq_ωLe0 hα1
       hq_ωTau hq_ωDec hNotDom
   -- Meet `D_hit` below `p₀ ∈ G` to get `α ∈ C` with `apply D α = A ∩ α`!
   obtain ⟨r, hrG, hrHit, _⟩ := hG.meets_denseBelow hp₀G hDHitM hDHitDense

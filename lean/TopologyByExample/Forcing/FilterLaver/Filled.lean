@@ -77,8 +77,9 @@ theorem sequentialFamiliesFilledIn {M : CTM.{u}} (hGCH : GCHIn M.carrier) (B : B
   have hs := isSequentialIn_congr hvw hs
   generalize hwe : ZFSet.sep (· ∈ v) (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) = w
     at hw hs ⊢
-  obtain ⟨F, hF, -, hFw⟩ := b3_exists_fsNicePreorder_of_subset M B.mem B.func B.index_top hG hw
-    (hwe ▸ ZFSet.sep_subset)
+  obtain ⟨F, hF, -, hFw⟩ := (fsFrame M.carrier).exists_name_of_subset B.mem B.func
+    B.index_top (fsIter_hasCCC M B.mem B.func _ B.index_top) hG hw (hwe ▸ ZFSet.sep_subset)
+  change fsEvalRel M.carrier F (genericSet (B.poset B.index_top) G) = w at hFw
   have hF' : F ∈ ocaNames M.carrier (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) := hF
   obtain ⟨β, hβ, hsupp⟩ := exists_suppIn hOO (hasInjectionIn_card_prod_self hO
     isCardinalIn_aleph1In omega_subset_aleph1In) hF'

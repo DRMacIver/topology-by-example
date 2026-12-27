@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Axioms.HechlerBounding
-public import TopologyByExample.Forcing.CoherentTree.Martin
+public import TopologyByExample.Forcing.CoherentTree.Models
 public import TopologyByExample.Forcing.CompactnessFails.Ground
 import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 
@@ -33,7 +33,6 @@ universe u
 namespace TopologyByExample.Forcing.CompactnessFails
 
 open TransitiveModel TowerFamily CoherentTree
-open FilteredBook (exists_book)
 
 /-- A model of `𝔱 = 𝔠 = 2^ℵ₁ = ℵ₂` with a coherent Souslin tree over a model of the continuum
 hypothesis. -/
@@ -43,36 +42,14 @@ theorem exists_coherent_tower : ∃ K M : CTM.{u}, K.carrier ⊆ M.carrier ∧ C
       ∃ W ∈ M.carrier, Coherent W ∧ IsBinarySouslinTreeIn M.carrier W := by
   obtain ⟨M, -, hGCH, -, hD⟩ := exists_ctm_constructible.{u}
   obtain ⟨S, hS, hT, hm⟩ := SouslinPair.diamondIn_exists_merging_souslin hD
-  let T := b3SouslinTreePoset S hS hT
-  have hTc : HasCCC M.carrier T := b3SouslinTreePoset_hasCCC S hS hT
-  obtain ⟨θ, Λ, f, g, hC⟩ := exists_isCode T (souslinTree_empty_and_inj hS hT).2
-  obtain ⟨b, hb, hbf, hgood, hhit⟩ := exists_book hGCH (definable3_twistGood hC.mem')
-  have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
-  have hst : StagesProdCCC hb hbf T := stagesProdCCC_of_twistGood hb hbf hC hgood
+  obtain ⟨P, hccc, -, h⟩ := exists_martinAxiomFor_extension M hGCH hS hT
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let N := (M.extend P hG).carrier
-  have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  have hTN : IsBinarySouslinTreeIn N S :=
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M P hS hT
-      (fsIter_prod_hasCCC hb hbf hTc hst _ hκ) hG
-  have hMA : MartinAxiomFor N (b3SouslinTreePoset S (hs hS) hTN) :=
-    martinAxiomFor_extension hb hbf hC hTc hst hhit hG
-  have hMAs : b3MAaleph1SigmaCentred N := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S (hs hS) hTN))
-  have hCH : ¬ CHIn N := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs
-      (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  exact ⟨M, M.extend P hG, hs, gchIn_implies_chIn hGCH, ccc_aleph1In_eq M P hccc hG,
-    towerNumberEqContinuumIn_of_martin
-      (b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs ⟨h2, h0⟩), hCH, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2, S, hs hS, coherent_of_merging hS hT hm, hTN⟩
+  obtain ⟨hSN, hTN, hMA, hCH, hc, hp⟩ := h G hG
+  exact ⟨M, M.extend P hG, subset_genericExtension P hG.one_mem, gchIn_implies_chIn hGCH,
+    ccc_aleph1In_eq M P hccc hG, towerNumberEqContinuumIn_of_martin
+      (ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn (fun Q hQ ↦ hMA Q
+        (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hSN hTN))) hc),
+    hCH, hc, hp, S, hSN, coherent_of_merging hS hT hm, hTN⟩
 
 /-- A model of `𝔱 = 𝔠 = 2^ℵ₁ = ℵ₂` with a Souslin tree that has the pair property, over a model of
 the continuum hypothesis. -/
@@ -83,32 +60,13 @@ theorem exists_pair_tower : ∃ K M : CTM.{u}, K.carrier ⊆ M.carrier ∧ CHIn 
         ∀ (N : Set ZFSet.{u}) [TransitiveModel N], M.carrier ⊆ N →
           aleph1In N = aleph1In M.carrier → IsBinarySouslinTreeIn N W → SouslinPairIn N := by
   obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := exists_sigmaCentred_book_of_gch (M := M.carrier) hGCH
-  let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
+  obtain ⟨P, hccc, hP⟩ := exists_forces_sigmaCentred M hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let N := (M.extend P hG).carrier
-  have hMA : b3MAaleph1SigmaCentred N :=
-    b3_fsIter_satisfies_MA_aleph1_sigmaCentred M hb hbf hHit hG
-  have hB : ¬ BoundingNumberEqAleph1In N :=
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
-  have hCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  have hSCN := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA ⟨h2, h0⟩
-  have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
+  obtain ⟨hT, hc, hp, hMA, hCH, -, -⟩ := hP G hG
+  have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
   have h1N := ccc_aleph1In_eq M P hccc hG
   exact ⟨M, M.extend P hG, hs, gchIn_implies_chIn hGCH, h1N,
-    towerNumberEqContinuumIn_of_martin hSCN, hCH, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2, W, hs hW, fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
-      (fun β hβ hGood Gβ hGβ ↦ (b3_fsIter_isSigmaCentred_iff M hb hbf
-        (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hGood.1).mp
-        (hSC β hβ hGood) Gβ hGβ) hκ hG hW hWT,
+    towerNumberEqContinuumIn_of_martin hMA, hCH, hc, hp, W, hs hW, hT W hW hWT,
     fun K _ hK h1 hT ↦ hN K (hs.trans hK) (h1.trans h1N) hT⟩
 
 /-- A model `N` with an escaping sequence given by `d`, which keeps the cardinals of a model `M` of
@@ -125,7 +83,7 @@ structure LabelGround (K M N : CTM.{u}) (d : EscapeData.{u}) : Prop where
   index : d.W = aleph1In N.carrier
   points : d.L = cantorRealsIn N.carrier
   labels : d.Z = powersetIn K.carrier ZFSet.omega
-  finite : d.F = b3FinSubsetsIn K.carrier ZFSet.omega
+  finite : d.F = finSubsetsIn K.carrier ZFSet.omega
   join : ∃ j ∈ N.carrier, IsJoin d j
   escapes : d.Escapes N.carrier
 
@@ -149,10 +107,10 @@ theorem exists_labelGround {K M : CTM.{u}} (hKM : K.carrier ⊆ M.carrier) (hKCH
       (hasInjectionIn_of_subset aleph1In_mem
         (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In))
   have hZ := hKM (powersetIn_mem hω)
-  have hF := hKM (b3FinSubsetsIn_mem hω)
+  have hF := hKM (finSubsetsIn_mem hω)
   have hd := cohenData_in hG
   refine ⟨M.extend _ hG, { cohenData hG with
-      Z := powersetIn K.carrier ZFSet.omega, F := b3FinSubsetsIn K.carrier ZFSet.omega },
+      Z := powersetIn K.carrier ZFSet.omega, F := finSubsetsIn K.carrier ZFSet.omega },
     { keeps := keepsCardinals_of_ccc M _ hccc hG
       tower := ht
       not_ch := hCH
@@ -177,7 +135,7 @@ theorem exists_labelGround {K M : CTM.{u}} (hKM : K.carrier ⊆ M.carrier) (hKCH
       (((mem_powersetIn hω).mp hy).imp_left (hKM ·))
   · rw [cohenData_F]
     intro O hO
-    obtain ⟨h1, h2, n, f, hf, hfb⟩ := (mem_b3FinSubsetsIn hω).mp hO
-    exact (mem_b3FinSubsetsIn omega_mem).mpr ⟨hKM h1, h2, n, f, hKM hf, hfb⟩
+    obtain ⟨h1, h2, n, f, hf, hfb⟩ := (mem_finSubsetsIn hω).mp hO
+    exact (mem_finSubsetsIn omega_mem).mpr ⟨hKM h1, h2, n, f, hKM hf, hfb⟩
 
 end TopologyByExample.Forcing.CompactnessFails

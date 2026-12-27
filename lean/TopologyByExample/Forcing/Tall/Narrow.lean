@@ -54,13 +54,12 @@ theorem SplitsSmall.large (h : SplitsSmall N) : ContinuumGtAleph2In N := by
   exact (ZFSet.mem_sdiff.mp hm).2 (ZFSet.mem_sdiff.mp hm).1
 
 /-- Width ω₁ and length ω₃. -/
-noncomputable def narrow (N : Set ZFSet.{u}) [TransitiveModel N] : Frame N where
-  W := aleph1In N
-  L := aleph3In N
-  W_mem := aleph1In_mem
-  L_mem := aleph3In_mem
-  L_ord := isOrdinal_aleph3In
-  zero := omega_subset_aleph1In ZFSet.omega_zero
+noncomputable def narrow (N : Set ZFSet.{u}) [TransitiveModel N] : FSFrame N :=
+  .allPreorders (W := aleph1In N) (L := aleph3In N) aleph1In_mem aleph3In_mem isOrdinal_aleph3In
+    (omega_subset_aleph1In ZFSet.omega_zero)
+
+instance (N : Set ZFSet.{u}) [TransitiveModel N] : (narrow N).AllPreorders :=
+  ⟨id⟩
 
 variable {M : CTM.{u}}
 
@@ -102,7 +101,7 @@ theorem narrow_names (hp : HasInjectionIn N (powersetIn N (aleph2In N)) (aleph3I
     (PaddedMartin.sequences hp h₁₁ (hasInjectionIn_trans h₁₁ h₁ h₂
       (hasInjectionIn_card_prod_self h₁ isCardinalIn_aleph1In omega_subset_aleph1In) h₁₂))
 
-variable {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book} {G : Set ZFSet.{u}}
 
 /-- At length ω₃, a new splitting real beyond each stage splits any ℵ₂ given sets. -/

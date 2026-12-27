@@ -37,7 +37,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {S : ZFSet.{u}}
 
 /-- The order on `ω₁` induced by a map onto a poset with a ccc product with `T` is linked to the
 set of conditions of `T`. -/
-theorem linked_of_prod {Q T : ForcingPoset N} (hQ : HasCCC N (b3ProdPoset Q T)) (hTP : T.P = S)
+theorem linked_of_prod {Q T : ForcingPoset N} (hQ : HasCCC N (prodPoset Q T)) (hTP : T.P = S)
     (hTc : ∀ s ∈ S, ∀ s' ∈ S, T.Compat s s' → ∃ t ∈ S, s ⊆ t ∧ s' ⊆ t)
     {π l : ZFSet.{u}} (hπ : π ∈ N)
     (hπf : ZFSet.IsFunc (aleph1In N) Q.P π) (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
@@ -50,7 +50,7 @@ theorem linked_of_prod {Q T : ForcingPoset N} (hQ : HasCCC N (b3ProdPoset Q T)) 
   have hS := T.P_mem
   have h1 := aleph1In_mem (M := N)
   have hπi := isFunction_of_isFunc hπf
-  let P := b3ProdPoset Q T
+  let P := prodPoset Q T
   let Z := ZFSet.prod (aleph1In N) T.P
   have hZ : Z ∈ N := prod_mem h1 hS
   let U := ZFSet.sep (fun ξ ↦ ∃ z ∈ Z, ZFSet.pair ξ z ∈ W) (aleph1In N)
@@ -82,8 +82,8 @@ theorem linked_of_prod {Q T : ForcingPoset N} (hQ : HasCCC N (b3ProdPoset Q T)) 
     obtain ⟨r, hr, t, ht, rfl⟩ := ZFSet.mem_prod.mp (show w ∈ ZFSet.prod Q.P T.P from hw)
     rw [he] at h2
     rw [he'] at h3
-    obtain ⟨-, -, -, -, h4, h5⟩ := b3ProdPoset_le_iff.mp h2
-    obtain ⟨-, -, -, -, h6, h7⟩ := b3ProdPoset_le_iff.mp h3
+    obtain ⟨-, -, -, -, h4, h5⟩ := prodPoset_le_iff_mem.mp h2
+    obtain ⟨-, -, -, -, h6, h7⟩ := prodPoset_le_iff_mem.mp h3
     obtain ⟨ρ, hρ, rfl⟩ := hπs r hr
     refine hno ⟨ξ, (ZFSet.mem_sep.mp hξ).1, ξ', (ZFSet.mem_sep.mp hξ').1, hne, η, hη, η', hη',
       s, hs, s', hs', hWη, hWη', ⟨ρ, hρ, (hl ρ hρ η hη).mpr ?_, (hl ρ hρ η' hη').mpr ?_⟩,
@@ -154,7 +154,7 @@ theorem linked_full {T : ForcingPoset N} (hT : HasCCC N T)
       rfl
   have hea (ξ) (hξ : ξ ∈ w) : apply e ξ = ξ :=
     apply_eq_of_mem (isFunction_of_isFunc hef) (ZFSet.mem_pairSep.mpr ⟨ξ, hξ, ξ, hξ, rfl, rfl⟩)
-  exact linked_of_prod (Q := Q) (b3_prod_hasCCC_of_sigmaCentred Q _ hQ hT) rfl hTc he hef
+  exact linked_of_prod (Q := Q) (prod_hasCCC_of_sigmaCentred Q _ hQ hT) rfl hTc he hef
     (fun ξ hξ ↦ ⟨ξ, hξ, hea ξ hξ⟩) fun ξ hξ η hη ↦ by rw [hea ξ hξ, hea η hη]; exact Iff.rfl
 
 end Linked
@@ -210,7 +210,7 @@ theorem IsColourPair.allowed_full (h : IsColourPair N D) :
 /-- The order on `ω₁` induced by a map onto a poset with ccc products with both colouring posets is
 allowed. -/
 theorem IsColourPair.allowed_of_prod (h : IsColourPair N D) {Q : ForcingPoset N}
-    (hQ : ∀ i, HasCCC N (b3ProdPoset Q (colPoset N (D i) (h.mem i)))) {π l : ZFSet.{u}}
+    (hQ : ∀ i, HasCCC N (prodPoset Q (colPoset N (D i) (h.mem i)))) {π l : ZFSet.{u}}
     (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In N) Q.P π) (hπ0 : apply π ∅ = Q.one)
     (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
     (hls : l ⊆ ZFSet.prod (aleph1In N) (aleph1In N))
@@ -230,7 +230,7 @@ theorem Allowed.prod_hasCCC {Q T : ForcingPoset N} {D : Bool → ZFSet.{u}}
     (h : Allowed N (conds N (D true)) (conds N (D false)) Q.le (aleph1In N))
     (hQ : Q.P = aleph1In N) (i : Bool) (hTP : T.P = conds N (D i))
     (hTc : ∀ s ∈ T.P, ∀ s' ∈ T.P, (∃ t ∈ T.P, s ⊆ t ∧ s' ⊆ t) → T.Compat s s') :
-    HasCCC N (b3ProdPoset Q T) := by
+    HasCCC N (prodPoset Q T) := by
   refine Linked.prod_hasCCC hQ hTP (hTP ▸ hTc) ?_
   cases i
   exacts [h.linked₁, h.linked₀]
@@ -244,45 +244,21 @@ has ccc products with them in the extension. Then all stages have ccc products w
 theorem prod_hasCCC_of_step {M : CTM.{u}} (B : Book M) {T : Bool → ForcingPoset M.carrier}
     (hT : ∀ i, HasCCC M.carrier (T i))
     (h : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier),
-      (∀ i, HasCCC M.carrier (b3ProdPoset (B.poset (B.index_lt hβ)) (T i))) →
+      (∀ i, HasCCC M.carrier (prodPoset (B.poset (B.index_lt hβ)) (T i))) →
       ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (B.poset (B.index_lt hβ)) K)
         (Q : ForcingPoset (M.extend _ hK).carrier), Q.P = aleph1In M.carrier → Q.le = B.rel hβ K →
           ∀ i, HasCCC (M.extend _ hK).carrier
-            (b3ProdPoset Q ((T i).lift (subset_genericExtension _ hK.one_mem))))
+            (prodPoset Q ((T i).lift (subset_genericExtension _ hK.one_mem))))
     (α : ZFSet.{u}) (hα : B.Index α) (i : Bool) :
-    HasCCC M.carrier (b3ProdPoset (B.poset hα) (T i)) := by
-  have hb := B.mem
-  have hbf := B.func
-  induction α using ZFSet.inductionOn generalizing i with
-  | _ α ih =>
-  have hαM := B.index_mem hα
-  have hαo := B.index_ordinal hα
-  have hst : StagesProdCCC (trunc_mem hb hαM) (trunc_func (α := α) hbf) (T i) := by
-    intro β hβ hg K hK
-    have hβ' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hβ
-    by_cases hβα : β ∈ α
-    · have h : ProdAt (T i) (B.poset (B.index_lt hβ)) (apply B.f β) := fun K hK Q hQ hQ' ↦
-        h β hβ (fun i ↦ ih β hβα hβ' i) K hK Q hQ hQ' i
-      have h' : ProdAt (T i) (fsIterPoset M.carrier
-          (trunc M.carrier B.f α) (trunc_mem hb hαM) (trunc_func hbf) β hβ')
-            (apply (trunc M.carrier B.f α) β) := by
-        rw [poset_trunc hb hαM hbf β hβ' (hαo.isTransitive _ hβα), apply_trunc hbf hβ hβα]
-        exact h
-      exact h' K hK _ rfl rfl
-    · let P := fsIterPoset M.carrier (trunc M.carrier B.f α) (trunc_mem hb hαM)
-        (trunc_func hbf) β hβ'
-      have hp := hg.1
-      rw [apply_trunc_of_notMem hbf hβ hβα] at hp
-      exact (b3_not_fsIsPreorder_fBad P.one_mem_P (P.le_refl ∅ P.one_mem_P) hp).elim
-  have h := fsIter_prod_hasCCC _ _ (hT i) hst α hα
-  rwa [poset_trunc hb hαM hbf α hα fun _ h ↦ h] at h
+    HasCCC M.carrier (prodPoset (B.poset hα) (T i)) :=
+  CoherentTree.prod_hasCCC_of_step (fsFrame M.carrier) B.mem B.func hT h α hα i
 
 variable {M : CTM.{u}} {B : Book M} {D : Bool → ZFSet.{u}}
 
 /-- A ccc extension in which the colouring posets remain ccc has the same colour pair. -/
 theorem IsColourPair.extend (hD : IsColourPair M.carrier D) {P : ForcingPoset M.carrier}
     (hP : HasCCC M.carrier P)
-    (h : ∀ i, HasCCC M.carrier (b3ProdPoset P (colPoset M.carrier (D i) (hD.mem i))))
+    (h : ∀ i, HasCCC M.carrier (prodPoset P (colPoset M.carrier (D i) (hD.mem i))))
     {G : Set ZFSet.{u}} (hG : IsGeneric P G) : IsColourPair (M.extend P hG).carrier D := by
   have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hP hG

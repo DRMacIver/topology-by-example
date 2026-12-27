@@ -86,7 +86,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 public theorem fin_iff {F : ZFSet.{u}} (hF : F ∈ M) :
     FinAt M ZFSet.omega (aleph1In M) F ↔
-      F = nsvFinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega) := by
+      F = finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hA := prod_mem (aleph1In_mem (M := M)) hw
   have hb (s : ZFSet.{u}) : Below s (aleph1In M) ZFSet.omega ↔
@@ -104,7 +104,7 @@ public theorem fin_iff {F : ZFSet.{u}} (hF : F ∈ M) :
   constructor
   · intro h
     ext s
-    rw [mem_nsvFinSubsetsIn hA]
+    rw [mem_finSubsetsIn hA]
     constructor
     · intro hs
       have hsM := trans hF hs
@@ -113,7 +113,7 @@ public theorem fin_iff {F : ZFSet.{u}} (hF : F ∈ M) :
     · rintro ⟨hsM, h₁, h₂⟩
       exact (h s hsM).mpr ⟨(hb s).mpr h₁, (hf hsM).mpr h₂⟩
   · rintro rfl s hs
-    rw [mem_nsvFinSubsetsIn hA, and_iff_right hs, hb, hf hs]
+    rw [mem_finSubsetsIn hA, and_iff_right hs, hb, hf hs]
 
 public theorem code_iff {S : ZFSet.{u}} (hS : S ∈ M) :
     CodeAt ZFSet.omega (aleph1In M) S ↔ ZFSet.IsFunc (aleph1In M) (rows M) S ∧
@@ -141,7 +141,7 @@ public theorem code_iff {S : ZFSet.{u}} (hS : S ∈ M) :
 public theorem stages_iff {S : ZFSet.{u}} (hS : ZFSet.IsFunc (aleph1In M) (rows M) S)
     (hself : ∀ a ∈ aleph1In M, ∀ n ∈ ZFSet.omega.{u}, Nb S a n a) :
     StagesAt ZFSet.omega (aleph1In M) ∅
-      (nsvFinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega)) S ↔ IsSystem (sys S) := by
+      (finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega)) S ↔ IsSystem (sys S) := by
   have h1 := aleph1In_mem (M := M)
   obtain ⟨o, ho⟩ : ∃ o : Ordinal.{u}, o.toZFSet = aleph1In M :=
     ⟨_, (isOrdinal_aleph1In (M := M)).toZFSet_rank_eq⟩
@@ -154,7 +154,7 @@ public theorem stages_iff {S : ZFSet.{u}} (hS : ZFSet.IsFunc (aleph1In M) (rows 
     ZFSet.notMem_empty _ hz
   have key {d : Ordinal.{u}} (hd : d < o) {y : ZFSet.{u}} (hy : ZFSet.pair d.toZFSet y ∈ S) :
       StageIn ZFSet.omega (aleph1In M) ∅
-        (nsvFinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega)) d.toZFSet S y ↔
+        (finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega)) d.toZFSet S y ↔
         IsRow (sys S) d := by
     have hdo : d.toZFSet ∈ aleph1In M := ho ▸ Ordinal.toZFSet_mem_toZFSet_iff.mpr hd
     have hyr := (ZFSet.pair_mem_prod.mp (hS.1 hy)).2
@@ -197,7 +197,7 @@ private theorem expanded_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
     obtain ⟨hf, hself⟩ := (code_iff hS).mp hc
     exact ⟨S, hS, hf, hself, (stages_iff hf hself).mp hs, hd⟩
   · rintro ⟨S, hS, hf, hself, hs, hd⟩
-    have hF := nsvFinSubsetsIn_mem (prod_mem h1 hw)
+    have hF := finSubsetsIn_mem (prod_mem h1 hw)
     exact ⟨_, hw, rfl, _, h1, ⟨isOrdinal_cardSuccIn hw, not_hasInjectionIn_cardSuccIn hw,
       fun _ hb ↦ hasInjectionIn_of_mem_cardSuccIn hw hb⟩, _, hF, (fin_iff hF).mpr rfl, ∅,
       empty_mem M, rfl, S, hS, ⟨(code_iff hS).mpr ⟨hf, hself⟩, (stages_iff hf hself).mpr hs⟩, hd⟩

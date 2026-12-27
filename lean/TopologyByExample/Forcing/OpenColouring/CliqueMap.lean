@@ -91,13 +91,13 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {X A B y r idx π l : ZFSet.{u}
 theorem IsCliquePoset.hasInjectionIn (hQ : IsCliquePoset (aleph1In M) B y r Q) :
     HasInjectionIn M Q.P (aleph1In M) := by
   have hO := aleph1In_mem (M := M)
-  refine hasInjectionIn_trans Q.P_mem (b3FinSubsetsIn_mem hO) hO
+  refine hasInjectionIn_trans Q.P_mem (finSubsetsIn_mem hO) hO
     (hasInjectionIn_of_subset Q.P_mem fun F hF ↦ ?_)
-      (b3_hasInjectionIn_finSubsetsIn hO hO isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
+      (hasInjectionIn_finSubsetsIn hO hO isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
         (hasInjectionIn_of_subset hO fun _ h ↦ h))
   have hFM := trans Q.P_mem hF
   obtain ⟨-, h1, h2, -⟩ := (hQ.mem_iff F).mp hF
-  exact (mem_b3FinSubsetsIn hO).mpr ⟨hFM, h1, CohenSymmetry.finite_in hFM h2⟩
+  exact (mem_finSubsetsIn hO).mpr ⟨hFM, h1, CohenSymmetry.finite_in hFM h2⟩
 
 /-- Let `idx` be an injection of `X` into `ω₁` which sends the pairs of the first colour to pairs in
 `A`, and suppose that each condition of the clique poset can be extended by points with arbitrarily

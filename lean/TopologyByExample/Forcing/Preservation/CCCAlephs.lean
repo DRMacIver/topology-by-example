@@ -61,4 +61,49 @@ theorem ccc_alephOmegaIn_eq (M : CTM.{u}) (poset : ForcingPoset M.carrier)
   rw [mem_alephOmegaIn_iff, mem_alephOmegaIn_iff]
   exact exists_congr fun n => by rw [ccc_alephNatIn_eq M poset hccc hG n]
 
+/-- If `A ⊆ ω₁^M` is unbounded in `ω₁^M` and `HasCCC M P_α`, then
+`A` is uncountable in `M[K]`; conversely if `A ∈ M[K]` is uncountable and `A ⊆ ω₁^M`, it is
+unbounded in `ω₁^M`. -/
+theorem unbounded_aleph1_iff_not_isCountableIn_ext (M : CTM.{u})
+    (poset : ForcingPoset M.carrier) (hCCC : HasCCC M.carrier poset)
+    {K : Set ZFSet.{u}} (hK : IsGeneric poset K) {A : ZFSet.{u}}
+    (hAM : A ∈ (M.extend poset hK).carrier) (hASub : A ⊆ aleph1In M.carrier) :
+    (∀ γ ∈ aleph1In M.carrier, ∃ ξ ∈ A, γ ∈ ξ) ↔
+      ¬ IsCountableIn (M.extend poset hK).carrier A := by
+  let MK := (M.extend poset hK).carrier
+  have hω1Eq : aleph1In MK = aleph1In M.carrier := by
+    have h1 := ccc_alephNatIn_eq M poset hCCC hK 1
+    simpa only [alephNatIn, aleph1In] using h1
+  have hω1Ord : ZFSet.IsOrdinal (aleph1In M.carrier) := isOrdinal_aleph1In
+  constructor
+  · intro hUnb hCnt
+    have hSU : ZFSet.sUnion A ∈ MK := TransitiveModel.sUnion_mem hAM
+    have hSUCnt : IsCountableIn MK (ZFSet.sUnion A) :=
+      isCountableIn_sUnion_of_isCountableIn hAM hCnt fun ξ hξ =>
+        isCountableIn_of_mem_aleph1In (hω1Eq.symm ▸ hASub hξ)
+    have hNe : ZFSet.sUnion A ≠ aleph1In M.carrier := fun hEq =>
+      not_isCountableIn_aleph1In (M := MK) (hω1Eq ▸ hEq ▸ hSUCnt)
+    have hSub : ZFSet.sUnion A ⊆ aleph1In M.carrier := fun γ hγ => by
+      obtain ⟨ξ, hξA, hγξ⟩ := ZFSet.mem_sUnion.mp hγ
+      exact hω1Ord.isTransitive _ (hASub hξA) hγξ
+    have hEx : ∃ γ ∈ aleph1In M.carrier, γ ∉ ZFSet.sUnion A := by
+      by_contra hAll; push Not at hAll
+      exact hNe (ZFSet.ext fun z => ⟨fun hz => hSub hz, fun hz => hAll z hz⟩)
+    obtain ⟨γ, hγ1, hγNot⟩ := hEx
+    obtain ⟨ξ, hξA, hγξ⟩ := hUnb γ hγ1
+    exact hγNot (ZFSet.mem_sUnion.mpr ⟨ξ, hξA, hγξ⟩)
+  · intro hUnc γ hγ1
+    by_contra hNo; push Not at hNo
+    have hSub : A ⊆ insert γ γ := fun ξ hξA => by
+      rcases ZFSet.IsOrdinal.mem_trichotomous (hω1Ord.mem (hASub hξA)) (hω1Ord.mem hγ1) with
+        hlt | heq | hgt
+      · exact ZFSet.mem_insert_of_mem _ hlt
+      · exact heq ▸ ZFSet.mem_insert _ _
+      · exact (hNo ξ hξA hgt).elim
+    have hγMK : γ ∈ MK :=
+      subset_genericExtension poset hK.toIsFilter.one_mem (TransitiveModel.trans aleph1In_mem hγ1)
+    have hInsCnt : IsCountableIn MK (insert γ γ) :=
+      isCountableIn_insert hγMK hγMK (isCountableIn_of_mem_aleph1In (hω1Eq.symm ▸ hγ1))
+    exact hUnc (isCountableIn_of_subset hAM (TransitiveModel.insert_mem hγMK hγMK) hSub hInsCnt)
+
 end TopologyByExample.Forcing

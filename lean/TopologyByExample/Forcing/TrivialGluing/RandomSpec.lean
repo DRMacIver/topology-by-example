@@ -101,7 +101,6 @@ private theorem largeSet_mem : largeSet M ∈ M := by
   have hS := powersetIn_mem hB
   refine pairSep_mem ?_ omega_mem (prod_mem omega_mem hS)
   zfdef [hi]
-  exact .prod (DefTerm.insert (by zfdef) (by zfdef)) (by zfdef)
 
 variable {M}
 
@@ -154,7 +153,7 @@ private theorem consts_mem (i : ℕ) : consts M i ∈ M := by
 /-- The members of a tree of a given length form a set in the small model. -/
 private theorem level_mem (T : ZFSet.{u}) (n : ℕ) : T ∩ rndLevel (zfNat n) ∈ M := by
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
-  refine trans (b3FinSubsetsIn_mem hB) (finset_image_mem_b3FinSubsetsIn hB (rndLevelSet T n)
+  refine trans (finSubsetsIn_mem hB) (finset_image_mem_finSubsetsIn hB (rndLevelSet T n)
     rndOfFinBool (fun v _ ↦ mem_finSeqs.mpr ⟨_, zfNat_mem_omega n, rndOfFinBool_isFunc v⟩)
       fun z ↦ ?_)
   rw [ZFSet.mem_inter, mem_rndLevel (zfNat_mem_omega n)]

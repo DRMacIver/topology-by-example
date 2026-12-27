@@ -52,7 +52,7 @@ theorem Thin.anti {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N'
   · obtain ⟨hcA, hcf⟩ := (finitePartIn_iff hc).mp hf
     obtain ⟨c', hc', hm⟩ := CccPrecaliber.exists_finite_mem hA hcf.toFinset fun x hx ↦
       hcA (hcf.mem_toFinset.mp hx)
-    have hc' := (mem_b3FinSubsetsIn hA).mp hc' |>.1
+    have hc' := (mem_finSubsetsIn hA).mp hc' |>.1
     obtain rfl : c' = c := ZFSet.ext fun x ↦ (hm x).trans hcf.mem_toFinset
     rw [h1]
     exact hb c' hc' ((finitePartIn_iff hc').mpr ⟨hcA, hcf⟩)

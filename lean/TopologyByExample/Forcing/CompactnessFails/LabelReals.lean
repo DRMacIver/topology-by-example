@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel Narrow
 
-namespace Frame.IsLabelled
+namespace FSFrame.IsLabelled
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names book}
@@ -49,7 +49,7 @@ theorem exists_isCopy {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L)
   have hS : (wide M.carrier).eval (apply raw β)
       (genericSet ((wide M.carrier).before hb hbf hβ) K) = ∅ := by
     refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
-    obtain ⟨hz, x, hx, -⟩ := ZFSet.mem_sep.mp hz
+    obtain ⟨hz, x, hx, -⟩ := mem_nameValue.mp hz
     have hf := ((mem_funsIn (prod_mem (wide M.carrier).W_mem (wide M.carrier).W_mem)
       (cntSubsetsIn_mem ((wide M.carrier).conds_mem (wide M.carrier).L_mem))).mp
         (wide M.carrier).empty_nice).2
@@ -100,12 +100,12 @@ theorem not_meagreUniformity_and_not_meagreCovering {J : ZFSet.{u}} (hJM : J ∈
         ext p
         exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, I.conds_mono (trans I.L_mem hγ)
           (trans I.L_mem hβ) hle h.2⟩, h.2⟩⟩)
-  obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.exists_stage_filter hb hbf isLimitOrdinal_aleph2In.2.2 hβ
+  obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.exists_stage_filter hb hbf hβ
     (h.good hdW hβ) hG rfl
   obtain ⟨e, he, hc⟩ := h.exists_isCopy hdW hβ h0 _ hK
   obtain ⟨S, hS, h⟩ := exists_stems hc (hMK hL) (hMK I.W_mem) he hKG hH hHO hdir hgen
   exact ⟨_, (M.extend _ hK).model, hMK, hKG, fun X hX ↦ hγK (hγX X hX), S, hS, h⟩
 
-end Frame.IsLabelled
+end FSFrame.IsLabelled
 
 end TopologyByExample.Forcing

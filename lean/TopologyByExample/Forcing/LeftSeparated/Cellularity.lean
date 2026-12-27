@@ -43,20 +43,21 @@ section GenericBases
 /-- Suppose that for all `α ∈ ω₂^M` and `n ∈ ω` some `b ∈ ω₂^M` bounds the `ξ` for which a condition
 below `s` forces `(ξ, (α, n)) ∈ τ`. Then for each `γStar ∈ ω₂^M` some `B ∈ ω₂^M` is such that no
 condition below `s` forces `(B + 1, (α, n)) ∈ τ` for any `α ∈ γStar` and `n ∈ ω`. -/
-private lemma genericBucketDBase_cellularity_bound (M : CTM.{u})
-    {τ s γStar : ZFSet.{u}} (hτM : τ ∈ M.carrier) (hsP : s ∈ (bucketDPoset M.carrier).P)
+private lemma genericLeftSepBase_cellularity_bound (M : CTM.{u})
+    {τ s γStar : ZFSet.{u}} (hτM : τ ∈ M.carrier) (hsP : s ∈ (leftSepBasePoset M.carrier).P)
     (hγStar2 : γStar ∈ aleph2In M.carrier)
     (hUnb : ∀ α ∈ aleph2In M.carrier, ∀ n ∈ ZFSet.omega,
       ∃ b ∈ aleph2In M.carrier, ∀ ξ ∈ aleph2In M.carrier, b ∈ ξ →
-        ∀ q ∈ (bucketDPoset M.carrier).P, (bucketDPoset M.carrier).Le q s →
-          ¬ ForcesMem (bucketDPoset M.carrier) q
-              (check (bucketDPoset M.carrier).one (ZFSet.pair ξ (ZFSet.pair α n))) τ) :
+        ∀ q ∈ (leftSepBasePoset M.carrier).P, (leftSepBasePoset M.carrier).Le q s →
+          ¬ ForcesMem (leftSepBasePoset M.carrier) q
+              (check (leftSepBasePoset M.carrier).one (ZFSet.pair ξ (ZFSet.pair α n))) τ) :
     ∃ B ∈ aleph2In M.carrier, ∀ α ∈ γStar, ∀ n ∈ ZFSet.omega,
-      ∀ q ∈ (bucketDPoset M.carrier).P, (bucketDPoset M.carrier).Le q s →
-        ¬ ForcesMem (bucketDPoset M.carrier) q
-            (check (bucketDPoset M.carrier).one (ZFSet.pair (zfSucc B) (ZFSet.pair α n))) τ := by
+      ∀ q ∈ (leftSepBasePoset M.carrier).P, (leftSepBasePoset M.carrier).Le q s →
+        ¬ ForcesMem (leftSepBasePoset M.carrier) q
+            (check (leftSepBasePoset M.carrier).one (ZFSet.pair (zfSucc B) (ZFSet.pair α n)))
+              τ := by
   have : TransitiveModel M.carrier := M.model
-  let poset := bucketDPoset M.carrier
+  let poset := leftSepBasePoset M.carrier
   have hT := TransitiveModel.trans (M := M.carrier)
   have hNe := TransitiveModel.nonempty (M := M.carrier)
   have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
@@ -179,17 +180,17 @@ private lemma genericBucketDBase_cellularity_bound (M : CTM.{u})
 /-- If for one pair `(αs, ns)` conditions below `s` force `(ξ, (αs, ns)) ∈ τ` for unboundedly many
 `ξ ∈ ω₂^M`, then one condition below `s` forces `τ` to contain `(ξ1, (α1, n1))` and `(ξ2, (α2, n2))`
 with `ξ1 ≠ ξ2`, and its basic sets at `(α1, n1)` and `(α2, n2)` meet. -/
-private lemma genericBucketDBase_cellularity_case1 (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+private lemma exists_compatible_of_unbounded_cells (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     (useB1 : Bool) {τ s αs ns : ZFSet.{u}} (hτM : τ ∈ M.carrier)
-    (hsP : s ∈ (bucketDPoset M.carrier).P)
+    (hsP : s ∈ (leftSepBasePoset M.carrier).P)
     (hαs2 : αs ∈ aleph2In M.carrier) (hnsW : ns ∈ ZFSet.omega)
     (hUnbS : ∀ b ∈ aleph2In M.carrier, ∃ ξ ∈ aleph2In M.carrier, b ∈ ξ ∧
-      ∃ q ∈ (bucketDPoset M.carrier).P, (bucketDPoset M.carrier).Le q s ∧
-        ForcesMem (bucketDPoset M.carrier) q
-          (check (bucketDPoset M.carrier).one (ZFSet.pair ξ (ZFSet.pair αs ns))) τ) :
-    let poset := bucketDPoset M.carrier
+      ∃ q ∈ (leftSepBasePoset M.carrier).P, (leftSepBasePoset M.carrier).Le q s ∧
+        ForcesMem (leftSepBasePoset M.carrier) q
+          (check (leftSepBasePoset M.carrier).one (ZFSet.pair ξ (ZFSet.pair αs ns))) τ) :
+    let poset := leftSepBasePoset M.carrier
     let Sel : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} := fun B1 B2 => if useB1 then B1 else B2
-    ∃ Dr Br1 Br2, IsBucketDCond M.carrier Dr Br1 Br2 ∧
+    ∃ Dr Br1 Br2, IsLeftSepBaseCond M.carrier Dr Br1 Br2 ∧
       poset.Le (ZFSet.pair Dr (ZFSet.pair Br1 Br2)) s ∧
       ∃ ξ1 ∈ aleph2In M.carrier, ∃ ξ2 ∈ aleph2In M.carrier, ξ1 ≠ ξ2 ∧
       ∃ α1 ∈ Dr, ∃ n1 ∈ ZFSet.omega, ∃ α2 ∈ Dr, ∃ n2 ∈ ZFSet.omega,
@@ -200,13 +201,13 @@ private lemma genericBucketDBase_cellularity_case1 (M : CTM.{u}) (hGCH : GCHIn M
         ∃ z ∈ Dr, z ∈ apply (Sel Br1 Br2) (ZFSet.pair α1 n1) ∧
           z ∈ apply (Sel Br1 Br2) (ZFSet.pair α2 n2) := by
   have : TransitiveModel M.carrier := M.model
-  let poset := bucketDPoset M.carrier
+  let poset := leftSepBasePoset M.carrier
   have hT := TransitiveModel.trans (M := M.carrier)
   have hNe := TransitiveModel.nonempty (M := M.carrier)
   have h2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have hW : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem
   have hCM : cntSubsetsIn M.carrier (aleph2In M.carrier) ∈ M.carrier := cntSubsetsIn_mem h2M
-  have hBM : bucketDBaseSpace M.carrier ∈ M.carrier := bucketDBaseSpace_mem
+  have hBM : leftSepBaseSpace M.carrier ∈ M.carrier := leftSepBaseSpace_mem
   have hsM : s ∈ M.carrier := hT poset.P_mem hsP
   have hLeDef : DefinablePred M.carrier (fun ρ => poset.Le (ρ 0) (ρ 1)) :=
     (Delta0Pred.pair_mem_const hT hNe poset.le_mem 0 1).toDefinable
@@ -229,7 +230,7 @@ private lemma genericBucketDBase_cellularity_case1 (M : CTM.{u}) (hGCH : GCHIn M
   let Pred1 : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop := fun q ξ n =>
     poset.Le q s ∧ FVal q ξ αs ns ∧ n = ∅ ∧
     ∃ Dq ∈ cntSubsetsIn M.carrier (aleph2In M.carrier),
-    ∃ B1 ∈ bucketDBaseSpace M.carrier, ∃ B2 ∈ bucketDBaseSpace M.carrier,
+    ∃ B1 ∈ leftSepBaseSpace M.carrier, ∃ B2 ∈ leftSepBaseSpace M.carrier,
       q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ αs ∈ Dq ∧ ξ ∈ Dq
   have hPred1Def : Definable3 M.carrier Pred1 := by
     have hLeS : DefinablePred M.carrier (fun ρ => poset.Le (ρ 0) s) :=
@@ -247,32 +248,32 @@ private lemma genericBucketDBase_cellularity_case1 (M : CTM.{u}) (hGCH : GCHIn M
           ((((PureDelta0.mem 0 3).toDefinablePred (M := M.carrier)).spec (hT h2M hαs2)).and
            ((PureDelta0.mem 4 2).toDefinablePred (M := M.carrier)))))))))
     exact hD.of_iff fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ, Pred1]
-  obtain ⟨γStar, hγStar2, hRefl1⟩ := exists_bucketD_reflection_chain hGCH hPred1Def
+  obtain ⟨γStar, hγStar2, hRefl1⟩ := exists_leftSepBase_reflection_chain hGCH hPred1Def
   obtain ⟨ξ2, hξ22, hStarLt, q0, hq0P, hq0s, hq0F⟩ := hUnbS γStar hγStar2
-  obtain ⟨q1, hq1P, hq1q0, D1, B1a, B1b, hq1Eq, hαsD1⟩ := exists_bucketD_extend_domain hq0P hαs2
-  obtain ⟨q2, hq2P, hq2q1, Dq, Bq1, Bq2, rfl, hξ2Dq⟩ := exists_bucketD_extend_domain hq1P hξ22
+  obtain ⟨q1, hq1P, hq1q0, D1, B1a, B1b, hq1Eq, hαsD1⟩ := exists_leftSepBase_extend_domain hq0P hαs2
+  obtain ⟨q2, hq2P, hq2q1, Dq, Bq1, Bq2, rfl, hξ2Dq⟩ := exists_leftSepBase_extend_domain hq1P hξ22
   have hq2s : poset.Le (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) s :=
     poset.le_trans hq2q1 (poset.le_trans hq1q0 hq0s)
   have hq2F : FVal (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) ξ2 αs ns :=
     ForcesMem.mono hq0F (poset.le_trans hq2q1 hq1q0)
-  obtain ⟨Dq', Bq1', Bq2', hEq', hCQ⟩ := mem_bucketDPoset_P.mp hq2P
+  obtain ⟨Dq', Bq1', Bq2', hEq', hCQ⟩ := mem_leftSepBasePoset_P.mp hq2P
   obtain ⟨rfl, hEq2⟩ := ZFSet.pair_inj.mp hEq'; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq2
   have hαsDq : αs ∈ Dq := by
-    rw [hq1Eq, le_bucketDPoset_iff] at hq2q1; exact hq2q1.2.2.1.1 hαsD1
+    rw [hq1Eq, le_leftSepBasePoset_iff] at hq2q1; exact hq2q1.2.2.1.1 hαsD1
   have hξ2NStar : ξ2 ∉ γStar := fun hIn =>
     ZFSet.mem_irrefl γStar ((isOrdinal_aleph2In.mem hγStar2).isTransitive.mem_trans hStarLt hIn)
   have hPrQ : Pred1 (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) ξ2 ∅ :=
     ⟨hq2s, hq2F, rfl, Dq, hCQ.1,
-      Bq1, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
-      Bq2, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2, rfl, hαsDq, hξ2Dq⟩
+      Bq1, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
+      Bq2, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2, rfl, hαsDq, hξ2Dq⟩
   obtain ⟨Dp, Bp1, Bp2, ξ1, φ, hCP, hDpStar, hPrP, hξ1Dp, _, _, hφBij,
     hInitP, hInitQ, hOrder, hφFix, hφE, hφB1, hφB2, _⟩ :=
     hRefl1 Dq Bq1 Bq2 ξ2 ∅ hCQ hξ2Dq hξ2NStar ZFSet.omega_zero hPrQ
   have hξ1Ne : ξ1 ≠ ξ2 := fun hEq => hξ2NStar (hDpStar (hEq ▸ hξ1Dp))
   have h0M : (∅ : ZFSet.{u}) ∈ M.carrier := TransitiveModel.empty_mem M.carrier
-  obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, _, _⟩ := bucketD_amalgamate hCP hCQ h0M h0M h0M h0M
+  obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, _, _⟩ := leftSepBase_amalgamate hCP hCQ h0M h0M h0M h0M
     hInitP hInitQ hOrder hφBij hφFix hφE hφB1 hφB2 (Or.inl ⟨rfl, rfl⟩) (Or.inl ⟨rfl, rfl⟩)
-  obtain ⟨Dr', Br1', Br2', hEr, hCR⟩ := mem_bucketDPoset_P.mp hrP
+  obtain ⟨Dr', Br1', Br2', hEr, hCR⟩ := mem_leftSepBasePoset_P.mp hrP
   obtain ⟨rfl, hEr2⟩ := ZFSet.pair_inj.mp hEr; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEr2
   have hαsDr : αs ∈ Dp ∪ Dq := ZFSet.mem_union.mpr (Or.inr hαsDq)
   have hαsInU : αs ∈ apply (if useB1 then Br1 else Br2) (ZFSet.pair αs ns) := by
@@ -287,16 +288,16 @@ private lemma genericBucketDBase_cellularity_case1 (M : CTM.{u}) (hGCH : GCHIn M
 /-- Let `p₀` force `τ` to be a function from `ω₂` to `ω₂ × ω`. Below each `s ≤ p₀` some condition
 forces `τ` to contain `(ξ1, (α1, n1))` and `(ξ2, (α2, n2))` with `ξ1 ≠ ξ2`, and its basic sets at
 `(α1, n1)` and `(α2, n2)` meet. -/
-private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+private lemma genericLeftSepBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     (useB1 : Bool) {τ p₀ s : ZFSet.{u}} (hτM : τ ∈ M.carrier)
-    (hτName : IsName (bucketDPoset M.carrier).P τ)
-    (hp₀P : p₀ ∈ (bucketDPoset M.carrier).P)
-    (hp₀Spec : ∀ {G' : Set ZFSet.{u}}, IsGeneric (bucketDPoset M.carrier) G' → p₀ ∈ G' →
+    (hτName : IsName (leftSepBasePoset M.carrier).P τ)
+    (hp₀P : p₀ ∈ (leftSepBasePoset M.carrier).P)
+    (hp₀Spec : ∀ {G' : Set ZFSet.{u}}, IsGeneric (leftSepBasePoset M.carrier) G' → p₀ ∈ G' →
       ZFSet.IsFunc (aleph2In M.carrier) (ZFSet.prod (aleph2In M.carrier) ZFSet.omega) (val G' τ))
-    (hsP : s ∈ (bucketDPoset M.carrier).P) (hsp₀ : (bucketDPoset M.carrier).Le s p₀) :
-    let poset := bucketDPoset M.carrier
+    (hsP : s ∈ (leftSepBasePoset M.carrier).P) (hsp₀ : (leftSepBasePoset M.carrier).Le s p₀) :
+    let poset := leftSepBasePoset M.carrier
     let Sel : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} := fun B1 B2 => if useB1 then B1 else B2
-    ∃ Dr Br1 Br2, IsBucketDCond M.carrier Dr Br1 Br2 ∧
+    ∃ Dr Br1 Br2, IsLeftSepBaseCond M.carrier Dr Br1 Br2 ∧
       poset.Le (ZFSet.pair Dr (ZFSet.pair Br1 Br2)) s ∧
       ∃ ξ1 ∈ aleph2In M.carrier, ∃ ξ2 ∈ aleph2In M.carrier, ξ1 ≠ ξ2 ∧
       ∃ α1 ∈ Dr, ∃ n1 ∈ ZFSet.omega, ∃ α2 ∈ Dr, ∃ n2 ∈ ZFSet.omega,
@@ -307,14 +308,14 @@ private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M
         ∃ z ∈ Dr, z ∈ apply (Sel Br1 Br2) (ZFSet.pair α1 n1) ∧
           z ∈ apply (Sel Br1 Br2) (ZFSet.pair α2 n2) := by
   have : TransitiveModel M.carrier := M.model
-  let poset := bucketDPoset M.carrier
+  let poset := leftSepBasePoset M.carrier
   have hT := TransitiveModel.trans (M := M.carrier)
   have hNe := TransitiveModel.nonempty (M := M.carrier)
   have h2M : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have hW : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem
   have hPM : poset.P ∈ M.carrier := poset.P_mem
   have hCM : cntSubsetsIn M.carrier (aleph2In M.carrier) ∈ M.carrier := cntSubsetsIn_mem h2M
-  have hBM : bucketDBaseSpace M.carrier ∈ M.carrier := bucketDBaseSpace_mem
+  have hBM : leftSepBaseSpace M.carrier ∈ M.carrier := leftSepBaseSpace_mem
   have hsM : s ∈ M.carrier := hT hPM hsP
   have hLeDef : DefinablePred M.carrier (fun ρ => poset.Le (ρ 0) (ρ 1)) :=
     (Delta0Pred.pair_mem_const hT hNe poset.le_mem 0 1).toDefinable
@@ -341,12 +342,12 @@ private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M
       ∀ b ∈ aleph2In M.carrier, ∃ ξ ∈ aleph2In M.carrier, b ∈ ξ ∧
         ∃ q ∈ poset.P, poset.Le q s ∧ FVal q ξ αs ns
   · obtain ⟨αs, hαs2, ns, hnsW, hUnbS⟩ := hUnb
-    exact genericBucketDBase_cellularity_case1 M hGCH useB1 hτM hsP hαs2 hnsW hUnbS
+    exact exists_compatible_of_unbounded_cells M hGCH useB1 hτM hsP hαs2 hnsW hUnbS
   · push Not at hUnb
     let Pred2 : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop := fun q α n =>
       poset.Le q s ∧ (∃ ξ ∈ aleph2In M.carrier, FVal q ξ α n) ∧
       ∃ Dq ∈ cntSubsetsIn M.carrier (aleph2In M.carrier),
-      ∃ B1 ∈ bucketDBaseSpace M.carrier, ∃ B2 ∈ bucketDBaseSpace M.carrier,
+      ∃ B1 ∈ leftSepBaseSpace M.carrier, ∃ B2 ∈ leftSepBaseSpace M.carrier,
         q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ α ∈ Dq
     have hPred2Def : Definable3 M.carrier Pred2 := by
       have hExξ : DefinablePred M.carrier (fun ρ =>
@@ -362,8 +363,8 @@ private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M
              ((PureDelta0.mem 4 2).toDefinablePred (M := M.carrier)))))))
       exact hD.of_iff fun _ _ =>
         by simp only [Function.comp_apply, envCons_zero, envCons_succ, Pred2]
-    obtain ⟨γStar, hγStar2, hRefl2⟩ := exists_bucketD_reflection_chain hGCH hPred2Def
-    obtain ⟨B, hB2, hBNot⟩ := genericBucketDBase_cellularity_bound M hτM hsP hγStar2 hUnb
+    obtain ⟨γStar, hγStar2, hRefl2⟩ := exists_leftSepBase_reflection_chain hGCH hPred2Def
+    obtain ⟨B, hB2, hBNot⟩ := genericLeftSepBase_cellularity_bound M hτM hsP hγStar2 hUnb
     let ξ2 := zfSucc B
     have hξ22 : ξ2 ∈ aleph2In M.carrier :=
       zfSucc_mem_of_isCard h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2) hB2
@@ -382,16 +383,16 @@ private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M
         (isName_check poset.one_mem_P _) hτName).mp (by rwa [val_check hG'.one_mem])
       obtain ⟨q, hqG', hqs, hqt⟩ := hG'.directed hsG' htG'
       exact ⟨q, hG'.subset hqG', hqs, α, hα2, n, hnW, ForcesMem.mono htF hqt⟩
-    obtain ⟨q, hqP, hqq0, Dq, Bq1, Bq2, rfl, hα2Dq⟩ := exists_bucketD_extend_domain hq0P hα22
+    obtain ⟨q, hqP, hqq0, Dq, Bq1, Bq2, rfl, hα2Dq⟩ := exists_leftSepBase_extend_domain hq0P hα22
     have hqs : poset.Le (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) s := poset.le_trans hqq0 hq0s
     have hqF : FVal (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) ξ2 α2 n2 := ForcesMem.mono hq0F hqq0
-    obtain ⟨Dq', Bq1', Bq2', hEq', hCQ⟩ := mem_bucketDPoset_P.mp hqP
+    obtain ⟨Dq', Bq1', Bq2', hEq', hCQ⟩ := mem_leftSepBasePoset_P.mp hqP
     obtain ⟨rfl, hEq2⟩ := ZFSet.pair_inj.mp hEq'; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq2
     have hα2NStar : α2 ∉ γStar := fun hIn => hBNot α2 hIn n2 hn2W _ hqP hqs hqF
     have hPrQ : Pred2 (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) α2 n2 :=
       ⟨hqs, ⟨ξ2, hξ22, hqF⟩, Dq, hCQ.1,
-        Bq1, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
-        Bq2, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2, rfl, hα2Dq⟩
+        Bq1, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
+        Bq2, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2, rfl, hα2Dq⟩
     obtain ⟨Dp, Bp1, Bp2, α1, φ, hCP, hDpStar, hPrP, hα1Dp, hα1NDq, _, hφBij,
       hInitP, hInitQ, hOrder, hφFix, hφE, hφB1, hφB2, hφα1⟩ :=
       hRefl2 Dq Bq1 Bq2 α2 n2 hCQ hα2Dq hα2NStar hn2W hPrQ
@@ -428,10 +429,10 @@ private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M
         (apply_mem_codomain hCP.2.2.2.1.1 (ZFSet.pair_mem_prod.mpr ⟨hα1Dp, hn2W⟩))).1
       have hV1M : V1 ∈ M.carrier := ((TransitiveModel.mem_powersetIn hDqM).mp
         (apply_mem_codomain hCQ.2.2.2.1.1 (ZFSet.pair_mem_prod.mpr ⟨hα2Dq, hn2W⟩))).1
-      obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, hInc1, _⟩ := bucketD_amalgamate hCP hCQ
+      obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, hInc1, _⟩ := leftSepBase_amalgamate hCP hCQ
         hU1M hV1M h0M h0M hInitP hInitQ hOrder hφBij hφFix hφE hφB1 hφB2
         (Or.inr ⟨α1, hα1Dp, hα1NDq, n2, hn2W, rfl, by rw [hφα1]⟩) (Or.inl ⟨rfl, rfl⟩)
-      obtain ⟨Dr', Br1', Br2', hEr, hCR⟩ := mem_bucketDPoset_P.mp hrP
+      obtain ⟨Dr', Br1', Br2', hEr, hCR⟩ := mem_leftSepBasePoset_P.mp hrP
       obtain ⟨rfl, hEr2⟩ := ZFSet.pair_inj.mp hEr; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEr2
       have hU1Ne : U1 ≠ ∅ := fun h0 => ZFSet.notMem_empty α1 (h0 ▸ hCP.2.2.2.1.2.1 α1 hα1Dp n2 hn2W)
       exact ⟨Dp ∪ Dq, Br1, Br2, hCR, poset.le_trans hrLeQ hqs,
@@ -465,16 +466,16 @@ private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M
       have hφβ0Dq : apply φ β0 ∈ Dq := apply_mem_codomain hφBij.1.1 hβ0Dp
       have hV2M : V2 ∈ M.carrier := ((TransitiveModel.mem_powersetIn hDqM).mp
         (apply_mem_codomain hCQ.2.2.2.2.1 (ZFSet.pair_mem_prod.mpr ⟨hφβ0Dq, hm0W⟩))).1
-      obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, _, hInc2⟩ := bucketD_amalgamate hCP hCQ
+      obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, _, hInc2⟩ := leftSepBase_amalgamate hCP hCQ
         h0M h0M hU2M hV2M hInitP hInitQ hOrder hφBij hφFix hφE hφB1 hφB2
         (Or.inl ⟨rfl, rfl⟩) (Or.inr ⟨β0, hβ0Dp, hβ0NDq, m0, hm0W, rfl, rfl, hU2NE⟩)
-      obtain ⟨Dr', Br1', Br2', hEr, hCR⟩ := mem_bucketDPoset_P.mp hrP
+      obtain ⟨Dr', Br1', Br2', hEr, hCR⟩ := mem_leftSepBasePoset_P.mp hrP
       obtain ⟨rfl, hEr2⟩ := ZFSet.pair_inj.mp hEr; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEr2
       have hU2Ne : U2 ≠ ∅ := fun h0 => ZFSet.notMem_empty β0 (h0 ▸ hCP.2.2.2.2.2.1 β0 hβ0Dp m0 hm0W)
       have hzInQ : apply φ β0 ∈ apply Bq2 (ZFSet.pair α2 n2) :=
         hφα1 ▸ (hφB2 α1 hα1Dp n2 hn2W β0 hβ0Dp).mp hβ0U
       have hzIn2 : apply φ β0 ∈ apply Br2 (ZFSet.pair α2 n2) := by
-        rw [le_bucketDPoset_iff] at hrLeQ
+        rw [le_leftSepBasePoset_iff] at hrLeQ
         exact (ZFSet.mem_inter.mp ((hrLeQ.2.2.2.2.1 α2 hα2Dq n2 hn2W).symm ▸ hzInQ)).1
       exact ⟨Dp ∪ Dq, Br1, Br2, hCR, poset.le_trans hrLeQ hqs,
         ξ1, hξ12, ξ2, hξ22, hNeOfCompat _ hrP hrLeP hrLeQ,
@@ -486,15 +487,15 @@ private lemma genericBucketDBase_cellularity_dense (M : CTM.{u}) (hGCH : GCHIn M
 
 /-- Under GCH in `M`, disjoint families of basic sets of the first generic base (`useB1 = true`) and
 of the second (`useB1 = false`) have size at most `ℵ₁`. -/
-lemma genericBucketDBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (bucketDPoset M.carrier) G) (useB1 : Bool)
+lemma genericLeftSepBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (leftSepBasePoset M.carrier) G) (useB1 : Bool)
     {BG : ZFSet.{u}}
     (hIncG : ∀ D B1 B2, ZFSet.pair D (ZFSet.pair B1 B2) ∈ G → ∀ α ∈ D, ∀ n ∈ ZFSet.omega,
       ∀ z, z ∈ apply (if useB1 then B1 else B2) (ZFSet.pair α n) → z ∈ apply BG (ZFSet.pair α n)) :
-    let MG := (M.extend (bucketDPoset M.carrier) hG).carrier
+    let MG := (M.extend (leftSepBasePoset M.carrier) hG).carrier
     HasBasicCellularityAleph1In MG BG := by
   have : TransitiveModel M.carrier := M.model
-  let poset := bucketDPoset M.carrier
+  let poset := leftSepBasePoset M.carrier
   let MG := (M.extend poset hG).carrier
   have : TransitiveModel MG := (M.extend poset hG).model
   have hT := TransitiveModel.trans (M := M.carrier)
@@ -504,9 +505,9 @@ lemma genericBucketDBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hW : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem
   have hPM : poset.P ∈ M.carrier := poset.P_mem
   have hCM : cntSubsetsIn M.carrier (aleph2In M.carrier) ∈ M.carrier := cntSubsetsIn_mem h2M
-  have hBM : bucketDBaseSpace M.carrier ∈ M.carrier := bucketDBaseSpace_mem
-  have hClosed := bucketDPoset_countablyClosed (M := M.carrier)
-  have hCC := bucketDPoset_aleph2_cc (M := M.carrier) hGCH
+  have hBM : leftSepBaseSpace M.carrier ∈ M.carrier := leftSepBaseSpace_mem
+  have hClosed := leftSepBasePoset_countablyClosed (M := M.carrier)
+  have hCC := leftSepBasePoset_aleph2_cc (M := M.carrier) hGCH
   have hAleph2Eq : aleph2In MG = aleph2In M.carrier :=
     aleph2CC_and_countablyClosed_preserves_alephNat M poset hClosed hCC hG 2
   let Sel : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} := fun B1 B2 => if useB1 then B1 else B2
@@ -554,7 +555,7 @@ lemma genericBucketDBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       ∃ α1 ∈ aleph2In M.carrier, ∃ n1 ∈ ZFSet.omega, ∃ α2 ∈ aleph2In M.carrier, ∃ n2 ∈ ZFSet.omega,
       FVal r ξ1 α1 n1 ∧ FVal r ξ2 α2 n2 ∧
       ∃ Dr ∈ cntSubsetsIn M.carrier (aleph2In M.carrier),
-      ∃ Br1 ∈ bucketDBaseSpace M.carrier, ∃ Br2 ∈ bucketDBaseSpace M.carrier,
+      ∃ Br1 ∈ leftSepBaseSpace M.carrier, ∃ Br2 ∈ leftSepBaseSpace M.carrier,
         r = ZFSet.pair Dr (ZFSet.pair Br1 Br2) ∧ α1 ∈ Dr ∧ α2 ∈ Dr ∧
         ∃ z ∈ Dr,
           (∃ U1 ∈ ran (Sel Br1 Br2), ZFSet.pair (ZFSet.pair α1 n1) U1 ∈ Sel Br1 Br2 ∧ z ∈ U1) ∧
@@ -563,7 +564,7 @@ lemma genericBucketDBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hDhitM : Dhit ∈ M.carrier := by
     have hInBase : DefinablePred M.carrier (fun ρ =>
         ∃ Dr ∈ cntSubsetsIn M.carrier (aleph2In M.carrier),
-        ∃ Br1 ∈ bucketDBaseSpace M.carrier, ∃ Br2 ∈ bucketDBaseSpace M.carrier,
+        ∃ Br1 ∈ leftSepBaseSpace M.carrier, ∃ Br2 ∈ leftSepBaseSpace M.carrier,
           ρ 0 = ZFSet.pair Dr (ZFSet.pair Br1 Br2) ∧ ρ 1 ∈ Dr ∧ ρ 3 ∈ Dr ∧
           ∃ z ∈ Dr,
             (∃ U1 ∈ ran (Sel Br1 Br2), ZFSet.pair (ZFSet.pair (ρ 1) (ρ 2)) U1 ∈ Sel Br1 Br2 ∧
@@ -616,7 +617,7 @@ lemma genericBucketDBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     exact TransitiveModel.sep_mem_of_definable (hD.of_iff fun _ _ => by
       simp only [Function.comp_apply, envCons_zero, envCons_succ]) hPM
   -- Helper to pack `r ∈ Dhit` from concrete witnesses!
-  have hMkDhit : ∀ Dr Br1 Br2, IsBucketDCond M.carrier Dr Br1 Br2 →
+  have hMkDhit : ∀ Dr Br1 Br2, IsLeftSepBaseCond M.carrier Dr Br1 Br2 →
       ∀ ξ1 ∈ aleph2In M.carrier, ∀ ξ2 ∈ aleph2In M.carrier, ξ1 ≠ ξ2 →
       ∀ α1 ∈ Dr, ∀ n1 ∈ ZFSet.omega, ∀ α2 ∈ Dr, ∀ n2 ∈ ZFSet.omega,
       FVal (ZFSet.pair Dr (ZFSet.pair Br1 Br2)) ξ1 α1 n1 →
@@ -637,17 +638,17 @@ lemma genericBucketDBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     have hU2 :=
       pair_apply_mem (isFunction_of_isFunc hSF) (dom_eq_of_isFunc hSF ▸
       ZFSet.pair_mem_prod.mpr ⟨hα2D, hn2⟩)
-    exact ZFSet.mem_sep.mpr ⟨mem_bucketDPoset_P.mpr ⟨Dr, Br1, Br2, rfl, hCR⟩,
+    exact ZFSet.mem_sep.mpr ⟨mem_leftSepBasePoset_P.mpr ⟨Dr, Br1, Br2, rfl, hCR⟩,
       ξ1, hξ1, ξ2, hξ2, hne, α1, hSub2 hα1D, n1, hn1, α2, hSub2 hα2D, n2, hn2, hF1, hF2,
-      Dr, hCR.1, Br1, mem_bucketDBaseSpace_of_isLeftSepBase hCR.1 hCR.2.1 hCR.2.2.2.1,
-      Br2, mem_bucketDBaseSpace_of_isLeftSepBase hCR.1 hCR.2.2.1 hCR.2.2.2.2,
+      Dr, hCR.1, Br1, mem_leftSepBaseSpace_of_isLeftSepBase hCR.1 hCR.2.1 hCR.2.2.2.1,
+      Br2, mem_leftSepBaseSpace_of_isLeftSepBase hCR.1 hCR.2.2.1 hCR.2.2.2.2,
       rfl, hα1D, hα2D, z, hzD, ⟨_, mem_ran.mpr ⟨_, hU1⟩, hU1, hz1⟩, ⟨_, mem_ran.mpr ⟨_, hU2⟩, hU2,
         hz2⟩⟩
   have hDense : ∀ s ∈ poset.P, poset.Le s p₀ → ∃ r ∈ Dhit, poset.Le r s := by
     intro s hsP hsp₀
     obtain ⟨Dr, Br1, Br2, hCR, hrLe, ξ1, hξ1, ξ2, hξ2, hne, α1, hα1D, n1, hn1,
       α2, hα2D, n2, hn2, hF1, hF2, z, hzD, hz1, hz2⟩ :=
-      genericBucketDBase_cellularity_dense M hGCH useB1 hτM hτName hp₀P hp₀Spec hsP hsp₀
+      genericLeftSepBase_cellularity_dense M hGCH useB1 hτM hτName hp₀P hp₀Spec hsP hsp₀
     exact ⟨_, hMkDhit Dr Br1 Br2 hCR ξ1 hξ1 ξ2 hξ2 hne α1 hα1D n1 hn1 α2 hα2D n2 hn2
       hF1 hF2 z hzD hz1 hz2, hrLe⟩
   -- Meet `Dhit` below `p₀ ∈ G`!
@@ -669,7 +670,7 @@ lemma genericBucketDBase_cellularity (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     have := (forcesMem_iff_forall_generic M poset hrP (check_mem poset.one_mem hP2M) hτM
       (isName_check poset.one_mem_P _) hτName).mp hF2 G hG hrG
     rwa [val_check hG.one_mem] at this
-  obtain ⟨D', B1', B2', hEr, hCR⟩ := mem_bucketDPoset_P.mp hrP
+  obtain ⟨D', B1', B2', hEr, hCR⟩ := mem_leftSepBasePoset_P.mp hrP
   obtain ⟨rfl, hEr2⟩ := ZFSet.pair_inj.mp hEr
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEr2
   have hSF : ZFSet.IsFunc (ZFSet.prod Dr ZFSet.omega) (TransitiveModel.powersetIn M.carrier Dr)

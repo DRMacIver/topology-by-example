@@ -59,13 +59,13 @@ theorem exists_isCliquePoset {X B eW y : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ M
     ∃ Q : ForcingPoset M, IsCliquePoset (aleph1In M) B y ∅ Q ∧ HasCCC M Q := by
   have hO := aleph1In_mem (M := M)
   let P := ZFSet.sep (fun F ↦ ∀ a ∈ F, ∀ b ∈ F, a ≠ b → OCAOpenPair B (apply y a) (apply y b))
-    (nsvFinSubsetsIn M (aleph1In M))
-  have hF := nsvFinSubsetsIn_mem hO
+    (finSubsetsIn M (aleph1In M))
+  have hF := finSubsetsIn_mem hO
   have hP : P ∈ M := sep_mem_of_definable (by
     zfdef [definable_ocaOpenPair hB (.apply (.const hy) (.var _)) (.apply (.const hy) (.var _))]) hF
   have hPm (F : ZFSet.{u}) : F ∈ P ↔ F ⊆ aleph1In M ∧ {x | x ∈ F}.Finite ∧
       ∀ a ∈ F, ∀ b ∈ F, a ≠ b → OCAOpenPair B (apply y a) (apply y b) := by
-    refine ZFSet.mem_sep.trans ((and_congr_left' ((mem_nsvFinSubsetsIn hO).trans
+    refine ZFSet.mem_sep.trans ((and_congr_left' ((mem_finSubsetsIn hO).trans
       ⟨fun h ↦ ⟨h.2.1, CohenSymmetry.finite_out h.2.2⟩, fun h ↦ ?_⟩)).trans and_assoc)
     obtain ⟨F', hF', hfin, he⟩ := CohenSymmetry.realise_finite h.2 fun x hx ↦ trans hO (h.1 hx)
     obtain rfl : F' = F := ZFSet.ext he

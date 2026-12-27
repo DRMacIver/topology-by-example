@@ -81,7 +81,7 @@ theorem labels (hh : IsGeneric P H) (hx : X ∈ M.carrier)
 
 /-- A countable set of countable ordinals in the branch extension was already present. -/
 theorem old {ht : T ∈ M.carrier} {hs : IsBinarySouslinTreeIn M.carrier T}
-    (hh : IsGeneric (b3SouslinTreePoset T ht hs) H)
+    (hh : IsGeneric (souslinTreePoset T ht hs) H)
     (ha : A ∈ (M.extend _ hh).carrier) (hc : IsCountableIn (M.extend _ hh).carrier A)
     (hsu : A ⊆ aleph1In M.carrier) : A ∈ IdealRead.pool M.carrier := by
   obtain ⟨hm, hi⟩ := souslinTree_countable_mem M ht hs hh aleph1In_mem ha hc hsu

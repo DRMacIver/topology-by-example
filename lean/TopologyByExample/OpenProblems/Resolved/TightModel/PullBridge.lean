@@ -90,7 +90,7 @@ theorem many_groups {ι : Type (u + 1)} [Finite ι] (hm : Merging D.T)
     {g r : ι → ZFSet.{u}} (hg : ∀ i, g i ∈ H) (hr : ∀ i, r i ∈ level D.T β) :
     ∃ d ∈ D.T, t ⊆ d ∧ ∃ z ∈ D.rows β, ∀ i,
       ZFSet.pair (source b (r i) d) (D.view (level D.T α) (r i) z) ∈ g i := by
-  have hj : ZFSet.range g ∈ b3FinSubsetsIn V H := by
+  have hj : ZFSet.range g ∈ finSubsetsIn V H := by
     refine (mem_finSubsetsIn_iff hh.mem).mpr ⟨?_, (Set.finite_univ.image g).subset ?_⟩
     · intro x hx
       obtain ⟨i, rfl⟩ := ZFSet.mem_range.mp hx

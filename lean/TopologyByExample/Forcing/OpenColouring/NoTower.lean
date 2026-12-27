@@ -2289,18 +2289,18 @@ private theorem oca_nsv_half1_subposet_mem {C seq : ZFSet.{u}}
           (TransitiveModel.prod_mem h1M h1M) h1M
           (hasInjectionIn_prod_map (TransitiveModel.prod_mem h1M h1M) hW h1M h1M hP1
             (hasInjectionIn_of_subset hW omega_subset_aleph1In)) hP1)
-    have hFinInj : HasInjectionIn M (nsvFinSubsetsIn M (nsvTriplesIn M C)) (aleph1In M) :=
-      hasInjectionIn_nsvFinSubsetsIn hSM h1M isCardinalIn_aleph1In omega_subset_aleph1In hSInj
+    have hFinInj : HasInjectionIn M (finSubsetsIn M (nsvTriplesIn M C)) (aleph1In M) :=
+      hasInjectionIn_finSubsetsIn hSM h1M isCardinalIn_aleph1In omega_subset_aleph1In hSInj
     exact hasInjectionIn_trans hQPM P_full.P_mem h1M
       (hasInjectionIn_of_subset hQPM ZFSet.sep_subset)
       (hasInjectionIn_trans P_full.P_mem
-        (TransitiveModel.prod_mem (nsvFinSubsetsIn_mem hSM) (nsvFinSubsetsIn_mem hSM)) h1M
+        (TransitiveModel.prod_mem (finSubsetsIn_mem hSM) (finSubsetsIn_mem hSM)) h1M
         (hasInjectionIn_of_subset P_full.P_mem (by
           change nsvPosetP M A C ⊆ _; exact ZFSet.sep_subset))
         (hasInjectionIn_trans
-          (TransitiveModel.prod_mem (nsvFinSubsetsIn_mem hSM) (nsvFinSubsetsIn_mem hSM))
+          (TransitiveModel.prod_mem (finSubsetsIn_mem hSM) (finSubsetsIn_mem hSM))
           (TransitiveModel.prod_mem h1M h1M) h1M
-          (hasInjectionIn_prod_map (nsvFinSubsetsIn_mem hSM) (nsvFinSubsetsIn_mem hSM)
+          (hasInjectionIn_prod_map (finSubsetsIn_mem hSM) (finSubsetsIn_mem hSM)
             h1M h1M hFinInj hFinInj) hP1))
   exact ⟨hQPM, hQleM, hQInj⟩
 
@@ -2339,8 +2339,8 @@ private theorem oca_nsv_half1_D0_dense {A C seq : ZFSet.{u}}
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEqp
   obtain ⟨ξ, hξ1, η, hη1, μ, hμ1, hαEq, h1α, h2α⟩ := hSeqCoords α hα1
   have hSM := nsvTriplesIn_mem (M := M) hCM
-  obtain ⟨hF₀M, hF₀T, hF₀Fin⟩ := (mem_nsvFinSubsetsIn hSM).mp hF₀F
-  obtain ⟨_, _, hF₁Fin⟩ := (mem_nsvFinSubsetsIn hSM).mp hF₁F
+  obtain ⟨hF₀M, hF₀T, hF₀Fin⟩ := (mem_finSubsetsIn hSM).mp hF₀F
+  obtain ⟨_, _, hF₁Fin⟩ := (mem_finSubsetsIn hSM).mp hF₁F
   have hPairBnd : ∀ t₁ ∈ F₁, ∃ N ∈ ZFSet.omega.{u},
       ∀ ξ₁ α₁ k₁, t₁ = ZFSet.pair (ZFSet.pair ξ₁ α₁) k₁ →
         ∀ n, n ∈ nsvBasicSet A ξ η N → n ∉ nsvBasicSet A ξ₁ α₁ k₁ := by
@@ -2422,8 +2422,8 @@ private theorem oca_nsv_half1_D0_dense {A C seq : ZFSet.{u}}
         t = ZFSet.pair (ZFSet.pair ξ η) k) (nsvTriplesIn M C) :=
     ZFSet.mem_sep.mpr ⟨ht₀T, α, hα1, K, hKW, ξ, hξ1, η, hη1, μ, hμ1, hαPair, rfl⟩
   have ht₀M : t₀ ∈ M := hT hSM ht₀T
-  have hNewF₀ : insert t₀ F₀ ∈ nsvFinSubsetsIn M (nsvTriplesIn M C) :=
-    (mem_nsvFinSubsetsIn hSM).mpr ⟨TransitiveModel.insert_mem ht₀M hF₀M,
+  have hNewF₀ : insert t₀ F₀ ∈ finSubsetsIn M (nsvTriplesIn M C) :=
+    (mem_finSubsetsIn hSM).mpr ⟨TransitiveModel.insert_mem ht₀M hF₀M,
       fun t ht => (ZFSet.mem_insert_iff.mp ht).elim (fun h => h ▸ ht₀T) (fun h => hF₀T h),
       isFiniteIn_insert ht₀M hF₀M hF₀Fin⟩
   have hqP : ZFSet.pair (insert t₀ F₀) F₁ ∈ (nsvPoset M A C hAM hCM).P :=
@@ -2481,8 +2481,8 @@ private theorem oca_nsv_half1_D1_dense {A C seq : ZFSet.{u}}
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEqp
   obtain ⟨ξ, hξ1, η, hη1, μ, hμ1, hαEq, h1α, h2α⟩ := hSeqCoords α hα1
   have hSM := nsvTriplesIn_mem (M := M) hCM
-  obtain ⟨_, _, hF₀Fin⟩ := (mem_nsvFinSubsetsIn hSM).mp hF₀F
-  obtain ⟨hF₁M, hF₁T, hF₁Fin⟩ := (mem_nsvFinSubsetsIn hSM).mp hF₁F
+  obtain ⟨_, _, hF₀Fin⟩ := (mem_finSubsetsIn hSM).mp hF₀F
+  obtain ⟨hF₁M, hF₁T, hF₁Fin⟩ := (mem_finSubsetsIn hSM).mp hF₁F
   have hPairBnd : ∀ t₀ ∈ F₀, ∃ N ∈ ZFSet.omega.{u},
       ∀ ξ₀ α₀ k₀, t₀ = ZFSet.pair (ZFSet.pair ξ₀ α₀) k₀ →
         ∀ n, n ∈ nsvBasicSet A ξ₀ α₀ k₀ → n ∉ nsvBasicSet A η μ N := by
@@ -2563,8 +2563,8 @@ private theorem oca_nsv_half1_D1_dense {A C seq : ZFSet.{u}}
         t = ZFSet.pair (ZFSet.pair η μ) k) (nsvTriplesIn M C) :=
     ZFSet.mem_sep.mpr ⟨ht₁T, α, hα1, K, hKW, ξ, hξ1, η, hη1, μ, hμ1, hαPair, rfl⟩
   have ht₁M : t₁ ∈ M := hT hSM ht₁T
-  have hNewF₁ : insert t₁ F₁ ∈ nsvFinSubsetsIn M (nsvTriplesIn M C) :=
-    (mem_nsvFinSubsetsIn hSM).mpr ⟨TransitiveModel.insert_mem ht₁M hF₁M,
+  have hNewF₁ : insert t₁ F₁ ∈ finSubsetsIn M (nsvTriplesIn M C) :=
+    (mem_finSubsetsIn hSM).mpr ⟨TransitiveModel.insert_mem ht₁M hF₁M,
       fun t ht => (ZFSet.mem_insert_iff.mp ht).elim (fun h => h ▸ ht₁T) (fun h => hF₁T h),
       isFiniteIn_insert ht₁M hF₁M hF₁Fin⟩
   have hqP : ZFSet.pair F₀ (insert t₁ F₁) ∈ (nsvPoset M A C hAM hCM).P :=
@@ -2900,15 +2900,15 @@ private theorem oca_nsv_half1_subposet_ccc {A C S₀ S₁ : ZFSet.{u}}
   obtain ⟨_, hG₀F, _, hG₁F, hEqq, hDQ⟩ := (mem_nsvPoset_P hAM hCM).mp hqP
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEqq
   have hSM := nsvTriplesIn_mem (M := M) hCM
-  obtain ⟨hF₀M, hF₀T, hF₀Fin⟩ := (mem_nsvFinSubsetsIn hSM).mp hF₀F
-  obtain ⟨hF₁M, hF₁T, hF₁Fin⟩ := (mem_nsvFinSubsetsIn hSM).mp hF₁F
-  obtain ⟨hG₀M, hG₀T, hG₀Fin⟩ := (mem_nsvFinSubsetsIn hSM).mp hG₀F
-  obtain ⟨hG₁M, hG₁T, hG₁Fin⟩ := (mem_nsvFinSubsetsIn hSM).mp hG₁F
+  obtain ⟨hF₀M, hF₀T, hF₀Fin⟩ := (mem_finSubsetsIn hSM).mp hF₀F
+  obtain ⟨hF₁M, hF₁T, hF₁Fin⟩ := (mem_finSubsetsIn hSM).mp hF₁F
+  obtain ⟨hG₀M, hG₀T, hG₀Fin⟩ := (mem_finSubsetsIn hSM).mp hG₀F
+  obtain ⟨hG₁M, hG₁T, hG₁Fin⟩ := (mem_finSubsetsIn hSM).mp hG₁F
   have hrFull : ZFSet.pair (F₀ ∪ G₀) (F₁ ∪ G₁) ∈ P_full.P := (mem_nsvPoset_P hAM hCM).mpr
-    ⟨F₀ ∪ G₀, (mem_nsvFinSubsetsIn hSM).mpr ⟨TransitiveModel.union_mem hF₀M hG₀M,
+    ⟨F₀ ∪ G₀, (mem_finSubsetsIn hSM).mpr ⟨TransitiveModel.union_mem hF₀M hG₀M,
       fun _ ht => (ZFSet.mem_union.mp ht).elim (fun h => hF₀T h) (fun h => hG₀T h),
       isFiniteIn_union hF₀M hG₀M hF₀Fin hG₀Fin⟩,
-     F₁ ∪ G₁, (mem_nsvFinSubsetsIn hSM).mpr ⟨TransitiveModel.union_mem hF₁M hG₁M,
+     F₁ ∪ G₁, (mem_finSubsetsIn hSM).mpr ⟨TransitiveModel.union_mem hF₁M hG₁M,
       fun _ ht => (ZFSet.mem_union.mp ht).elim (fun h => hF₁T h) (fun h => hG₁T h),
       isFiniteIn_union hF₁M hG₁M hF₁Fin hG₁Fin⟩, rfl, fun t₀ ht₀ t₁ ht₁ => by
         rcases ZFSet.mem_union.mp ht₀ with h0 | h0 <;> rcases ZFSet.mem_union.mp ht₁ with h1 | h1

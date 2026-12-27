@@ -60,9 +60,9 @@ theorem old_table {W : ZFSet.{u}}
     (hq : CaptureStart.FixedCounts M.carrier V) (hk : K ∈ M.carrier)
     (hc : IsCountableIn M.carrier K) (hn : names P K ∈ M.carrier)
     (hw : W ∈ V) (hh : ZFSet.IsFunc K (codes P K) W) : W ∈ tablesIn M.carrier K := by
-  have hD := b3FinSubsetsIn_mem (prod_mem hn (binPairs_mem (V := M.carrier)))
+  have hD := finSubsetsIn_mem (prod_mem hn (binPairs_mem (V := M.carrier)))
   have hv := hq.func hk (hq.up hc) hD hw hh
-  have hu := b3FinSubsetsIn_mem (prod_mem hk (binPairs_mem (V := M.carrier)))
+  have hu := finSubsetsIn_mem (prod_mem hk (binPairs_mem (V := M.carrier)))
   refine (mem_powersetIn (prod_mem hk hu)).mpr ⟨hv, fun _ h ↦ ?_⟩
   obtain ⟨i, hi, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hh.1 h)
   exact ZFSet.pair_mem_prod.mpr ⟨hi, codes_sub hn hk hb⟩

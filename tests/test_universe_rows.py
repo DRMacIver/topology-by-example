@@ -390,7 +390,7 @@ def test_signed_universe_table(tables):
     assert lean.close({"CL": True})["LC"]
     assert lean.close({"CV": True})["LC"]
     assert lean.close({"M": False, "Hp": True})["E"]
-    model10, = [m for name, m in lean.realised.items() if "exists_ctm_model10_splitting_power" in name]
+    model10, = [m for name, m in lean.realised.items() if "exists_ctm_martin_splitting_power" in name]
     assert all(model10[p] for p in ("S2", "P2", "C", "Co", "K"))
     assert model10["T"] is False
     table = tool.triple_table(u)

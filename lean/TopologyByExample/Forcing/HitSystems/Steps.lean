@@ -144,7 +144,7 @@ theorem NoNewAleph1Sequences.existsHitSystemIn {N N' : Set ZFSet.{u}} [Transitiv
   have hf' : IsHitIn w N' T := fun Y hY hYs hYm hYu ↦ by
     rw [finSets_congr h1] at hYs
     have hi : HasInjectionIn N (finSets N) (aleph1In N) :=
-      b3_hasInjectionIn_finSubsetsIn hW hW isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
+      hasInjectionIn_finSubsetsIn hW hW isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
         (hasInjectionIn_refl hW)
     have hYN : Y ∈ N := (hN.small_mem hY finSets_mem hYs (by
       rw [h1]

@@ -242,7 +242,7 @@ theorem NoStrongPPointIn.extend_small {M : CTM.{u}} {P : ForcingPoset M.carrier}
 /-- Forcing with a Souslin tree adds no strong P-point to a model without one. -/
 theorem NoStrongPPointIn.souslinTree {M : CTM.{u}} (hM : NoStrongPPointIn M.carrier)
     {S : ZFSet.{u}} (hS : S ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier S)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+    {G : Set ZFSet.{u}} (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     NoStrongPPointIn (M.extend _ hG).carrier :=
   hM.extend_small (fun _ hK ↦ sameReals_souslinTree M hS hT hK)
     (fun _ hK ↦ souslinTree_powersetIn_omega_eq M hS hT hK) (souslinTree_empty_and_inj hS hT).2 hG

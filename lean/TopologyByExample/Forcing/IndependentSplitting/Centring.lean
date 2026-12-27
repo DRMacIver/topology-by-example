@@ -146,7 +146,7 @@ theorem isCentring_of_copy (h : Avoid.IsCopy F R O e) (hF : F ∈ N) (h0 : ∅ �
     (ZFSet.pair ξ ∅ ∈ p → ∀ k ∈ A, ZFSet.pair ξ k ∉ B)
 
 theorem exists_sep {x i B p : ZFSet.{u}} (h : Avoid.Codes N x i B) (hp : p ∈ cohen N) :
-    ∃ A ∈ b3FinSubsetsIn N ZFSet.omega, Sep N B A p := by
+    ∃ A ∈ finSubsetsIn N ZFSet.omega, Sep N B A p := by
   obtain ⟨hf, hs, hd⟩ := mem_cohen.mp hp
   have hT : {ξ : ZFSet.{u} | ZFSet.pair ξ {∅} ∈ p}.Finite :=
     (hf.preimage (f := fun ξ ↦ ZFSet.pair ξ {∅}) fun a _ b _ h ↦ (ZFSet.pair_inj.mp h).1)
@@ -205,10 +205,10 @@ theorem isCentring_cohen {x i B c : ZFSet.{u}} (h : Avoid.Codes N x i B) (hc : c
     unfold Sep
     generalize aleph1In N = O, ({∅} : ZFSet.{u}) = o at *
     tvdef
-  refine ⟨b3FinSubsetsIn N ZFSet.omega, ZFSet.pairSep (fun A ξ ↦ ∃ p ∈ cohen N,
-    ZFSet.pair ξ p ∈ c ∧ Sep N B A p) (b3FinSubsetsIn N ZFSet.omega) (aleph1In N),
-    b3FinSubsetsIn_mem hw, pairSep_mem ?_ (b3FinSubsetsIn_mem hw) hO,
-    b3_hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+  refine ⟨finSubsetsIn N ZFSet.omega, ZFSet.pairSep (fun A ξ ↦ ∃ p ∈ cohen N,
+    ZFSet.pair ξ p ∈ c ∧ Sep N B A p) (finSubsetsIn N ZFSet.omega) (aleph1In N),
+    finSubsetsIn_mem hw, pairSep_mem ?_ (finSubsetsIn_mem hw) hO,
+    hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       isCountableIn_omega, fun ξ hξ ↦ ?_, fun A hA ↦ ?_, fun A hA ξ hξ η hη h2 h3 ↦ ?_⟩
   · generalize cohen N = Q at *
     tvdef [hD]

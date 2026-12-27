@@ -278,7 +278,7 @@ theorem laverIter_catch_aleph1_family (M : CTM.{u}) (hCH : CHIn M.carrier)
 
 /-- A countable transitive model of ZFC in which the continuum, the bounding number and `2^ℵ₁` are
 `ℵ₂` and `2^𝔠` is below `ℵ_ω`. -/
-theorem exists_ctm_model11_laver :
+theorem exists_ctm_laver :
     ∃ N : CTM.{u},
       ContinuumEqAleph2In N.carrier ∧
       PowerAleph1EqContinuumIn N.carrier ∧

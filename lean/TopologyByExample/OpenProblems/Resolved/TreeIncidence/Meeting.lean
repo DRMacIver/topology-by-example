@@ -113,8 +113,8 @@ private theorem high_dense (z) (hz : z ∈ Tokens X) (p) (hp : p ∈ (poset hx h
 each column at every label. The set of labels need not be single-valued. -/
 theorem labels (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) (hm : Merging S) {G : Set Z}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
-    (hMA : MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT))
+    (hG : IsGeneric (souslinTreePoset S hS hT) G)
+    (hMA : MartinAxiomFor N.carrier (souslinTreePoset S hS hT))
     (hX : X ∈ N.carrier) (hR : R ∈ N.carrier)
     (hsize : HasInjectionIn N.carrier X (aleph1In N.carrier))
     (hc : ThinIn (N.extend _ hG).carrier (poset hX hR)) :
@@ -127,7 +127,7 @@ theorem labels (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier)
     small_prod hX omega_mem hsize (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
   have hq : HasInjectionIn N.carrier Q.P (aleph1In N.carrier) := by
     rw [show Q.P = _ from poset_carrier]
-    exact b3_hasInjectionIn_finSubsetsIn ht aleph1In_mem isCardinalIn_aleph1In
+    exact hasInjectionIn_finSubsetsIn ht aleph1In_mem isCardinalIn_aleph1In
       omega_subset_aleph1In hi
   obtain ⟨F, hf, hfi, hd, he⟩ := dense_family ht Q _ (high_def hX) high_dense
   obtain ⟨H, hH, hHP, -, -, hdir, hmeet⟩ := ground_filter_of_thinIn N hS hT hm hG hMA Q hc hq hf

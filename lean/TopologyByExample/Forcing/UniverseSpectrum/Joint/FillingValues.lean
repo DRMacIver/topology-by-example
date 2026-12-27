@@ -92,21 +92,21 @@ theorem filling_values {M : CTM.{u}} (B : Book M) (hg : GCHIn M.carrier)
       (h𝒟 : 𝒟 ∈ N.carrier) (h𝒟i : HasInjectionIn N.carrier 𝒟 (aleph1In N.carrier))
       (h𝒟d : ∀ D ∈ 𝒟, Q.IsDense D) := exists_filter B.mem B.func hf hfi hs hhit hG Q
         (h1 ▸ hQ) (h1 ▸ hQf) h𝒟 (h1 ▸ h𝒟i) h𝒟d
-  have hsc : b3MAaleph1SigmaCentred N.carrier := fun Q hQs hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦
+  have hsc : MartinAxiomAleph1SigmaCentredIn N.carrier := fun Q hQs hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦
     hMA Q hQ (fillsRel_of_isSigmaCentredIn hNf hQs) h𝒟 h𝒟i h𝒟d
   have hCH : ¬ CHIn N.carrier := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
+    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
       (chIn_implies_boundingNumberEqAleph1In h)
   have hc : ContinuumEqAleph2In N.carrier :=
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH,
       (ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2 hg hG).1⟩
   refine ⟨fillingMartinAxiomIn_of_forcingPoset hfN (h1.symm ▸ hff) hNf
       fun Q hQ hQf _ hD hi hd ↦ hMA Q hQ hQf hD hi hd,
-    b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, ?_,
+    ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, ?_,
     not_martinAxiomAleph1In hfN hfi hNf (h1 ▸ hrec), hCH, hc⟩
   rintro ⟨T, hTN, hT⟩
   obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := hT.exists_not_filter hTN
-  obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := hMA (b3SouslinTreePoset T hTN hT)
+  obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := hMA (souslinTreePoset T hTN hT)
     (souslinTree_empty_and_inj hTN hT).2 (fillsRel_souslinTree N hfN hNf hTN hT) h𝒟 h𝒟i h𝒟d
   exact hno H hH hHT hHd hHm
 

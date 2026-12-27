@@ -410,7 +410,7 @@ theorem diamondIn_exists_souslin_pair {M : Set ZFSet.{u}} [TransitiveModel M]
         IsBinarySouslinTreeIn N W →
         ∃ (hS : S ∈ N) (hT : T ∈ N) (hSS : IsBinarySouslinTreeIn N S)
           (hTT : IsBinarySouslinTreeIn N T),
-          HasCCC N (b3ProdPoset (b3SouslinTreePoset S hS hSS) (b3SouslinTreePoset T hT hTT)) := by
+          HasCCC N (prodPoset (souslinTreePoset S hS hSS) (souslinTreePoset T hT hTT)) := by
   have htr := TransitiveModel.trans (M := M)
   have hn := TransitiveModel.nonempty (M := M)
   obtain ⟨W, hW, hWS, hm⟩ := diamondIn_exists_merging_souslin hD
@@ -446,10 +446,10 @@ theorem diamondIn_exists_souslin_pair {M : Set ZFSet.{u}} [TransitiveModel M]
   obtain ⟨u, hu, hsu, hsu'⟩ := lies_common track_even hW hx hwx hsw hsx
   obtain ⟨v, hv, htv, htv'⟩ := lies_common track_odd hW hx hwx htw htx
   by_contra hne
-  exact hAa.2 _ hp _ hq hne ((b3ProdPoset_compat_iff hs ht hs' ht').mpr
-    ⟨⟨u, hu, (b3SouslinTreePoset_le_iff _ hSS).mpr ⟨hu, hs, hsu⟩,
-      (b3SouslinTreePoset_le_iff _ hSS).mpr ⟨hu, hs', hsu'⟩⟩,
-    ⟨v, hv, (b3SouslinTreePoset_le_iff _ hTT).mpr ⟨hv, ht, htv⟩,
-      (b3SouslinTreePoset_le_iff _ hTT).mpr ⟨hv, ht', htv'⟩⟩⟩)
+  exact hAa.2 _ hp _ hq hne ((prodPoset_compat_iff hs ht hs' ht').mpr
+    ⟨⟨u, hu, (souslinTreePoset_le_iff _ hSS).mpr ⟨hu, hs, hsu⟩,
+      (souslinTreePoset_le_iff _ hSS).mpr ⟨hu, hs', hsu'⟩⟩,
+    ⟨v, hv, (souslinTreePoset_le_iff _ hTT).mpr ⟨hv, ht, htv⟩,
+      (souslinTreePoset_le_iff _ hTT).mpr ⟨hv, ht', htv'⟩⟩⟩)
 
 end TopologyByExample.Forcing

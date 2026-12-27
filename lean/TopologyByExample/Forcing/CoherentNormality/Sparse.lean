@@ -183,7 +183,7 @@ private theorem countable_ordinal {a : ZFSet.{u}} (ha : a ∈ κ) : IsCountableI
 /-- **Sparse conflicts.** In the extension by a branch, two uncountable sets of triples have
 uncountable subsets such that each member of the first is in conflict with countably many members of
 the second. -/
-theorem exists_sparse (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+theorem exists_sparse (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS hT) b)
     {Y₁ Y₂ : ZFSet.{u}} (hY₁ : Y₁ ∈ (N.extend _ hb).carrier) (hY₂ : Y₂ ∈ (N.extend _ hb).carrier)
     (h₁ : Y₁ ⊆ X) (h₂ : Y₂ ⊆ X) (hu₁ : ¬ IsCountableIn (N.extend _ hb).carrier Y₁)
     (hu₂ : ¬ IsCountableIn (N.extend _ hb).carrier Y₂) :
@@ -193,7 +193,7 @@ theorem exists_sparse (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS
           (ZFSet.sep (fun y ↦ ZFSet.pair x y ∈ D ∨ ZFSet.pair y x ∈ D) Y₂') := by
   let K := (N.extend _ hb).carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
-  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   have hκ : κ ∈ K := hNK aleph1In_mem
   have hSK : S ∈ K := hNK hS
   have hw : ZFSet.omega.{u} ∈ K := omega_mem

@@ -96,7 +96,7 @@ Proposition 35, Lemmas 36 and 37 and the poset Q^T of `property-I-8.md`; cell 3 
 ## 7. One guess and one coin for all later stages (on paper; second reader: `property-I-check-10.md`, whose repairs R1-R6 are included)
 
 **Fixed in the ground model V (GCH and diamond).** P_nu consists of finite partial functions from nu to omega1; this set F_nu does not depend on the book (`fsDomain`), only its order does. Choose, once and for all, before the book is defined:
-* injections c_nu : F_nu -> omega1 and b_nu : nu -> omega1 for nu < omega2 (`b3_hasInjectionIn_fsDomain_aleph1`; the sequences need choice in V);
+* injections c_nu : F_nu -> omega1 and b_nu : nu -> omega1 for nu < omega2 (`hasInjectionIn_fsDomain_aleph1`; the sequences need choice in V);
 * pairwise different subsets e_mu of omega1, mu < omega2;
 * a diamond sequence (A_delta), read through a fixed coding as guessing the triples of section 7.1.
 

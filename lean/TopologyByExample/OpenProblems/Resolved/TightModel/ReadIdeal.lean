@@ -76,7 +76,7 @@ namespace Data
 variable (D : Data V)
 
 /-- Forcing with the reading tree. -/
-abbrev treePoset := b3SouslinTreePoset D.T D.tree D.souslin
+abbrev treePoset := souslinTreePoset D.T D.tree D.souslin
 
 /-- The domain on a branch. -/
 def domain (G : Set ZFSet.{u}) := traceOf (aleph1In V) D.X G
@@ -134,7 +134,7 @@ def Valid : Prop :=
 theorem accepts_iff (ht : t ∈ E.T) (ha : A ∈ pool M.carrier) :
     E.Accept t A ↔ ∀ G, IsGeneric E.treePoset G → t ∈ G → A ∈ E.ideal G := by
   have := M.model
-  have hle := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have hle := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   constructor
   · intro h G hg ht'
     have htV := E.tree

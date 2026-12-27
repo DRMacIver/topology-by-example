@@ -12,19 +12,12 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 /-!
 # Cohen stages in iterations with an arbitrary bookkeeping function
 
-A finite support iteration of length `ℵ_{ω+1}` adds `ℵ_{ω+1}` reals and gives `𝔰 ≤ ℵ₂` if a name `F`
-for the Cohen poset is used at arbitrarily late stages, whatever happens at the other stages.
+A finite support iteration of length `ℵ_{ω+1}` gives `𝔰 ≤ ℵ₂` if a name `F` for the Cohen poset is
+used at arbitrarily late stages, whatever happens at the other stages.
 
-* `IsCohenName`: `F` is a name for the finite binary sequences, coded by countable ordinals.
-* `exists_isCohenName`: there is such a name.
 * `IsCohenName.manySplitIn`: all but `ℵ₁` of `ℵ₂` Cohen reals split a given infinite set.
-* `IsCohenName.lambda_reals`: there are at least `ℵ_{ω+1}` reals.
 * `LargeMASplitting.manySplitIn` and `LargeMASplitting.splittingNumberLeAleph2In`: the case in which
   every name is used at arbitrarily late stages.
-
-The proof of `IsCohenName.lambda_reals` is adapted from
-`TopologyByExample.Forcing.Examples.LargeMAModel`, which was written by Gemini (Google's AI model)
-working under the direction of David R. MacIver.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -38,38 +31,8 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel LargeMASplitting
 
-/-- In the iteration with the bookkeeping function `book`, the name `F` is evaluated to the reverse
-inclusion of the finite binary sequences, which are enumerated by `dec`. -/
-structure IsCohenName (M : CTM.{u}) {book : ZFSet.{u}} (hB : book ∈ M.carrier)
-    (hF : ZFSet.IsFunc (lmaLambda M.carrier) (lmaNicePreorders M.carrier) book)
-    (dec F : ZFSet.{u}) : Prop where
-  /-- The enumeration belongs to the model. -/
-  dec_mem : dec ∈ M.carrier
-  /-- The enumeration is a function. -/
-  dec_func : ZFSet.IsFunc (aleph1In M.carrier) rndBinSeqs.{u} dec
-  /-- The empty sequence is the first one. -/
-  dec_empty : apply dec ∅ = ∅
-  /-- All finite binary sequences are enumerated. -/
-  dec_surj : ∀ s ∈ rndBinSeqs.{u}, ∃ ξ ∈ aleph1In M.carrier, apply dec ξ = s
-  /-- `F` is a nice name. -/
-  mem : F ∈ lmaNicePreorders M.carrier
-  /-- The value of the name. -/
-  eval : ∀ (α : ZFSet.{u}) (hα : α ∈ insert (lmaLambda M.carrier) (lmaLambda M.carrier))
-    (K : Set ZFSet.{u}), IsGeneric (lmaIterPoset M.carrier book hB hF α hα) K →
-      ∀ ξ η : ZFSet.{u}, ZFSet.pair ξ η ∈ fsEvalRel M.carrier F
-        (genericSet (lmaIterPoset M.carrier book hB hF α hα) K) ↔
-          ξ ∈ aleph1In M.carrier ∧ η ∈ aleph1In M.carrier ∧ apply dec η ⊆ apply dec ξ
-  /-- The name is valid at all stages. -/
-  good : ∀ α ∈ lmaLambda M.carrier, LMAStageGood M.carrier α (lmaIterLe M.carrier book α) F
-
 variable (M : CTM.{u}) {book : ZFSet.{u}} (hB : book ∈ M.carrier)
   (hF : ZFSet.IsFunc (lmaLambda M.carrier) (lmaNicePreorders M.carrier) book)
-
-/-- There is a name for the Cohen poset. -/
-theorem exists_isCohenName : ∃ dec F, IsCohenName M hB hF dec F := by
-  obtain ⟨dec, hD, hDf, hD0, hDs⟩ := lma_cohen_decode (M := M.carrier)
-  obtain ⟨F, hFN, hFe, hFg⟩ := lma_cohen_nice M hB hF hD hDf hD0
-  exact ⟨dec, F, hD, hDf, hD0, hDs, hFN, hFe, hFg⟩
 
 namespace IsCohenName
 
@@ -95,7 +58,7 @@ theorem catching : ∃ W₀ ∈ M.carrier, ∃ W₁ ∈ M.carrier,
       FSNameMem (fsDomain M.carrier ξ) (lmaIterLe M.carrier book ξ) F q ζ η ↔
         apply dec η ⊆ apply dec ζ := by
     have hσ := ZFSet.mem_insert_of_mem (lmaLambda M.carrier) hξ
-    rw [lmaNameMem_iff_forall_generic M hB hF hσ hFN hq hζ hη]
+    refine ((lmaFrame M.carrier).nameMem_iff_forall_generic hB hF hσ hFN hq hζ hη).trans ?_
     constructor
     · intro h
       obtain ⟨K, hK, hqK⟩ := exists_generic M (lmaIterPoset M.carrier book hB hF ξ hσ) hq
@@ -134,13 +97,14 @@ theorem catching : ∃ W₀ ∈ M.carrier, ∃ W₁ ∈ M.carrier,
       (isOrdinal_omega.mem hm).isTransitive _ hkm (dom_eq_of_isFunc hs ▸ hi))
       (zfNat_mem_iff.mpr hn)
     obtain ⟨ζ, hζ, rfl⟩ := hDs s' hs'
+    have hζ := omega_subset_aleph1In (M := M.carrier) hζ
     refine ⟨ζ, hζ, hWm.mpr ⟨hm, hζ, hms⟩, fun q hq ↦ ?_⟩
     rw [hbξ]
     exact (key hξL hq hζ hη).mpr hss
   · obtain ⟨hξL, hbξ⟩ := hS ξ hξ
     have hrP := hr.right hα
     have hrP' := hr.left hα
-    obtain ⟨-, -, hd, hc⟩ := (mem_lmaIterLe_iff hα.sub hα.mem).mp hr
+    obtain ⟨-, -, hd, hc⟩ := ((lmaFrame M.carrier).mem_le_iff hα.sub hα.mem).mp hr
     have hrf := ((mem_fsDomain hα.mem).mp hrP).2.2.1
     obtain ⟨-, hrs', hrf', -⟩ := (mem_fsDomain hα.mem).mp hrP'
     have hξd := mem_dom.mpr ⟨_, hr'⟩
@@ -186,7 +150,7 @@ theorem manySplitIn (hH : ∀ α₀ ∈ lmaLambda M.carrier,
     (hasInjectionIn_trans aleph2In_mem hLV hS h2L hLS)
   have nar {W : ZFSet.{u}} (hWV : W ∈ M.carrier) (h : W = W₀ ∨ W = W₁) :
       Narrow M.carrier book S W (lmaLambda M.carrier) :=
-    narrow hB hF hWV (hcoh S hSp W h).1 (fun α hα ↦ thin M hB hF hα (hcoh S hSp W h).2) _ hLs
+    narrow hB hWV (hcoh S hSp W h).1 (fun α hα ↦ thin M hB hF hα (hcoh S hSp W h).2) _ hLs
   -- the Cohen reals in the extension
   have hGS := genericSet_mem_genericExtension P hG.toIsFilter
   let A := ZFSet.pairSep (fun ξ m ↦ ∃ p ∈ genericSet P G, ∃ η ∈ aleph1In M.carrier,
@@ -351,130 +315,6 @@ theorem manySplitIn (hH : ∀ α₀ ∈ lmaLambda M.carrier,
       obtain ⟨p, hp, hg⟩ := good hW₁ hξ hk fun m hm hkm hmx q hq η hη hmη hξq ↦
         hin m hm hkm ((hAm hξ hm).mpr ⟨q, hq, η, hη, hmη, hξq⟩) hmx
       exact ⟨k, hk, p, hp, .inr hg⟩
-
-/-- **There are at least `ℵ_{ω+1}` reals**, if the name for the Cohen poset is used at arbitrarily
-late stages. -/
-theorem lambda_reals (hH : ∀ α₀ ∈ lmaLambda M.carrier,
-      ∃ α ∈ lmaLambda M.carrier, α₀ ∈ α ∧ apply book α = F)
-    {G : Set ZFSet.{u}}
-    (hG : IsGeneric (lmaIterPoset M.carrier book hB hF (lmaLambda M.carrier)
-      (ZFSet.mem_insert _ _)) G) :
-    let MG := (M.extend
-      (lmaIterPoset M.carrier book hB hF (lmaLambda M.carrier)
-      (ZFSet.mem_insert _ _)) hG).carrier
-    HasInjectionIn MG (lmaLambda M.carrier) (TransitiveModel.powersetIn MG ZFSet.omega.{u}) := by
-  let hLIns : lmaLambda M.carrier ∈ insert (lmaLambda M.carrier) (lmaLambda M.carrier) :=
-    ZFSet.mem_insert _ _
-  let PL := lmaIterPoset M.carrier book hB hF (lmaLambda M.carrier) hLIns
-  let MG := (M.extend PL hG).carrier
-  dsimp only
-  have hSubMG : M.carrier ⊆ MG := fun _ hx => subset_genericExtension PL hG.toIsFilter.one_mem hx
-  have hWM : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem (M := M.carrier)
-  have hω1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hBM : rndBinSeqs.{u} ∈ M.carrier := rndBinSeqs_mem (M := M.carrier)
-  have hLM : lmaLambda M.carrier ∈ M.carrier := lmaLambda_mem
-  have h1M : zfNat.{u} 1 ∈ M.carrier :=
-    TransitiveModel.trans (M := M.carrier) hWM (zfNat_mem_omega 1)
-  obtain ⟨hDecM, hDecFunc, hDec0, hDecSurj, hFcN, hFcEval, hFcGood⟩ := hC
-  have hFcM : F ∈ M.carrier := TransitiveModel.trans (M := M.carrier) lmaNicePreorders_mem hFcN
-  let S := ZFSet.sep (fun α => ZFSet.pair α F ∈ book) (lmaLambda M.carrier)
-  have hSM : S ∈ M.carrier := by
-    have : TransitiveModel M.carrier := M.model
-    have hD1 := (PureDelta0.pair_mem 0 1 2).toDefinable1 (M := M.carrier) [F, book]
-      (by simp [hFcM, hB])
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-        List.getD_cons_succ]) hLM
-  have hSInj : HasInjectionIn M.carrier (lmaLambda M.carrier) S :=
-    lma_unbounded_inj_lambda (M := M.carrier) hSM ZFSet.sep_subset fun α₀ hα₀ => by
-      obtain ⟨α, hαL, hα₀α, hApp⟩ := hH α₀ hα₀
-      exact ⟨α, ZFSet.mem_sep.mpr ⟨hαL, hApp ▸ pair_apply_mem (isFunction_of_isFunc hF)
-        ((dom_eq_of_isFunc hF).symm ▸ hαL)⟩, hα₀α⟩
-  let GSet := genericSet PL G
-  have hGSetMG : GSet ∈ MG := genericSet_mem_genericExtension PL hG.toIsFilter
-  have hWMG : ZFSet.omega.{u} ∈ MG := TransitiveModel.omega_mem (M := MG)
-  have hPowWMG : TransitiveModel.powersetIn MG ZFSet.omega.{u} ∈ MG :=
-    TransitiveModel.powersetIn_mem (M := MG) hWMG
-  let realOf (G' α : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun n =>
-    ∃ p ∈ G', ∃ ξ ∈ aleph1In M.carrier, ZFSet.pair α ξ ∈ p ∧
-      ∃ s ∈ rndBinSeqs.{u}, ZFSet.pair ξ s ∈ dec ∧ ZFSet.pair n (zfNat.{u} 1) ∈ s) ZFSet.omega.{u}
-  have hRealMem : ∀ (N : Set ZFSet.{u}) [TransitiveModel N], M.carrier ⊆ N →
-      ∀ G' ∈ N, ∀ α ∈ N, realOf G' α ∈ N := by
-    intro N _ hSubN G' hG'N α hαN
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ p ∈ ρ 1, ∃ ξ ∈ ρ 2, ZFSet.pair (ρ 3) ξ ∈ p ∧
-          ∃ s ∈ ρ 4, ZFSet.pair ξ s ∈ ρ 5 ∧ ZFSet.pair (ρ 0) (ρ 6) ∈ s) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.pair_mem 5 0 1).and
-        (PureDelta0.bex 6 ((PureDelta0.pair_mem 1 0 8).and (PureDelta0.pair_mem 3 9 0)))))
-    have hD1 := hRaw.toDefinable1 (M := N)
-      [G', aleph1In M.carrier, α, rndBinSeqs.{u}, dec, zfNat.{u} 1]
-      (by simp [hG'N, hSubN hω1M, hαN, hSubN hBM, hSubN hDecM, hSubN h1M])
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-        List.getD_cons_succ]) (hSubN hWM)
-  let R := ZFSet.sep (fun pr =>
-    ∃ α ∈ S, ∃ r ∈ TransitiveModel.powersetIn MG ZFSet.omega.{u}, pr = ZFSet.pair α r ∧
-      ∀ n ∈ ZFSet.omega.{u}, (n ∈ r ↔
-        ∃ p ∈ GSet, ∃ ξ ∈ aleph1In M.carrier, ZFSet.pair α ξ ∈ p ∧
-          ∃ s ∈ rndBinSeqs.{u}, ZFSet.pair ξ s ∈ dec ∧ ZFSet.pair n (zfNat.{u} 1) ∈ s))
-    (ZFSet.prod S (TransitiveModel.powersetIn MG ZFSet.omega.{u}))
-  have hRMG : R ∈ MG := by
-    have : TransitiveModel MG := (M.extend PL hG).model
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ α ∈ ρ 1, ∃ r ∈ ρ 2, ρ 0 = ZFSet.pair α r ∧
-          ∀ n ∈ ρ 3, (n ∈ r ↔
-            ∃ p ∈ ρ 4, ∃ ξ ∈ ρ 5, ZFSet.pair α ξ ∈ p ∧
-              ∃ s ∈ ρ 6, ZFSet.pair ξ s ∈ ρ 7 ∧ ZFSet.pair n (ρ 8) ∈ s)) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        (PureDelta0.ball 5 ((PureDelta0.mem 0 1).iff
-          (PureDelta0.bex 7 (PureDelta0.bex 9 ((PureDelta0.pair_mem 4 0 1).and
-            (PureDelta0.bex 11 ((PureDelta0.pair_mem 1 0 13).and
-              (PureDelta0.pair_mem 3 14 0))))))))))
-    have hD1 := hRaw.toDefinable1 (M := MG)
-      [S, TransitiveModel.powersetIn MG ZFSet.omega.{u}, ZFSet.omega.{u}, GSet,
-        aleph1In M.carrier, rndBinSeqs.{u}, dec, zfNat.{u} 1]
-      (by simp [hSubMG hSM, hPowWMG, hWMG, hGSetMG, hSubMG hω1M, hSubMG hBM, hSubMG hDecM,
-        hSubMG h1M])
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-        List.getD_cons_succ]) (TransitiveModel.prod_mem (hSubMG hSM) hPowWMG)
-  have hRChar : ∀ α ∈ S, ∀ r, ZFSet.pair α r ∈ R ↔ r = realOf GSet α := by
-    intro α hαS r
-    have hαMG : α ∈ MG := hSubMG (TransitiveModel.trans (M := M.carrier) hSM hαS)
-    have hrPow : realOf GSet α ∈ TransitiveModel.powersetIn MG ZFSet.omega.{u} :=
-      (TransitiveModel.mem_powersetIn (M := MG) hWMG).mpr
-        ⟨hRealMem MG hSubMG GSet hGSetMG α hαMG, ZFSet.sep_subset⟩
-    constructor
-    · intro hMem
-      obtain ⟨_, α', _, r', hr'Pow, hpr, hIff⟩ := ZFSet.mem_sep.mp hMem
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpr
-      have hrSub := ((TransitiveModel.mem_powersetIn (M := MG) hWMG).mp hr'Pow).2
-      ext n; rw [ZFSet.mem_sep]
-      exact ⟨fun hn => ⟨hrSub hn, (hIff n (hrSub hn)).mp hn⟩, fun ⟨hnW, h⟩ => (hIff n hnW).mpr h⟩
-    · rintro rfl
-      refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hαS, hrPow⟩, α, hαS, realOf GSet α,
-        hrPow, rfl, fun n hnW => ?_⟩
-      simp only [realOf, ZFSet.mem_sep, hnW, true_and]
-  have hSInjPow : HasInjectionIn MG S (TransitiveModel.powersetIn MG ZFSet.omega.{u}) := by
-    refine ⟨R, hRMG, ⟨ZFSet.sep_subset, fun α hαS => ⟨realOf GSet α, (hRChar α hαS _).mpr rfl,
-      fun r hr => (hRChar α hαS r).mp hr⟩⟩, fun α hαS β hβS r _ hαr hβr => ?_⟩
-    have hEqR : realOf GSet α = realOf GSet β :=
-      ((hRChar α hαS r).mp hαr).symm.trans ((hRChar β hβS r).mp hβr)
-    have hαL := (ZFSet.mem_sep.mp hαS).1
-    have hβL := (ZFSet.mem_sep.mp hβS).1
-    have hαOrd := isOrdinal_lmaLambda.mem hαL
-    have hβOrd := isOrdinal_lmaLambda.mem hβL
-    rcases ZFSet.IsOrdinal.mem_trichotomous hαOrd hβOrd with hlt | heq | hgt
-    · have hBookβ := apply_eq_of_mem (isFunction_of_isFunc hF) (ZFSet.mem_sep.mp hβS).2
-      exact (lma_cohen_stage_sep M hB hF hDecM hDecFunc hDecSurj hFcEval hFcGood hG
-        hαL hβL hBookβ hlt hEqR).elim
-    · exact heq
-    · have hBookα := apply_eq_of_mem (isFunction_of_isFunc hF) (ZFSet.mem_sep.mp hαS).2
-      exact (lma_cohen_stage_sep M hB hF hDecM hDecFunc hDecSurj hFcEval hFcGood hG
-        hβL hαL hBookα hgt hEqR.symm).elim
-  obtain ⟨fS, hfSM, hfSInj⟩ := hSInj
-  exact hasInjectionIn_trans (M := MG) (hSubMG hLM) (hSubMG hSM) hPowWMG
-    ⟨fS, hSubMG hfSM, hfSInj⟩ hSInjPow
 
 end IsCohenName
 

@@ -42,7 +42,7 @@ theorem nsvPosetP_eq_of_aleph1_eq {N : Set ZFSet.{u}} [TransitiveModel N]
   have hTrEq : nsvTriplesIn N C = nsvTriplesIn M C := by
     ext t; simp only [mem_nsvTriplesIn, h1Eq]
   unfold nsvPosetP
-  rw [hTrEq, nsvFinSubsetsIn_eq_of_subset hSub (nsvTriplesIn_mem hCM)]
+  rw [hTrEq, finSubsetsIn_eq_of_subset hSub (nsvTriplesIn_mem hCM)]
 
 /-- The set of clubs in `ω₁^M` inside `M`. -/
 def clubsIn (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
@@ -83,15 +83,15 @@ def nsvAllTriples (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
 
 /-- Universal domain of raw NSV condition pairs `(F₀, F₁)` of finite sets of triples in `M`. -/
 def nsvAllConds (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  ZFSet.prod (nsvFinSubsetsIn M (nsvAllTriples M)) (nsvFinSubsetsIn M (nsvAllTriples M))
+  ZFSet.prod (finSubsetsIn M (nsvAllTriples M)) (finSubsetsIn M (nsvAllTriples M))
 
 theorem nsvAllTriples_mem : nsvAllTriples M ∈ M :=
   TransitiveModel.prod_mem (TransitiveModel.prod_mem aleph1In_mem aleph1In_mem)
     TransitiveModel.omega_mem
 
 theorem nsvAllConds_mem : nsvAllConds M ∈ M :=
-  TransitiveModel.prod_mem (nsvFinSubsetsIn_mem nsvAllTriples_mem)
-    (nsvFinSubsetsIn_mem nsvAllTriples_mem)
+  TransitiveModel.prod_mem (finSubsetsIn_mem nsvAllTriples_mem)
+    (finSubsetsIn_mem nsvAllTriples_mem)
 
 /-- Raw ground-model conditions of the finite-support product `∏_{(C, n) ∈ Clubs(M) × ω} P(_, C)`:
 finite partial functions `q : (Clubs(M) × ω) ⇀ nsvAllConds M` whose value `(F₀, F₁)` at `(C, n)`
@@ -174,14 +174,14 @@ theorem hasInjectionIn_nsvProdRaw_aleph2_of_gch (hGCH : GCHIn M) :
         (hasInjectionIn_card_prod_self h1M isCardinalIn_aleph1In omega_subset_aleph1In)
         (hasInjectionIn_of_subset hW omega_subset_aleph1In))
       (hasInjectionIn_card_prod_self h1M isCardinalIn_aleph1In omega_subset_aleph1In)
-  have hFinTrTo1 : HasInjectionIn M (nsvFinSubsetsIn M (nsvAllTriples M)) (aleph1In M) :=
-    hasInjectionIn_nsvFinSubsetsIn nsvAllTriples_mem h1M isCardinalIn_aleph1In
+  have hFinTrTo1 : HasInjectionIn M (finSubsetsIn M (nsvAllTriples M)) (aleph1In M) :=
+    hasInjectionIn_finSubsetsIn nsvAllTriples_mem h1M isCardinalIn_aleph1In
       omega_subset_aleph1In hTrTo1
   have hCondTo2 : HasInjectionIn M (nsvAllConds M) (aleph2In M) :=
     hasInjectionIn_trans nsvAllConds_mem h1M h2M
       (hasInjectionIn_trans nsvAllConds_mem (TransitiveModel.prod_mem h1M h1M) h1M
-        (hasInjectionIn_prod_map (nsvFinSubsetsIn_mem nsvAllTriples_mem)
-          (nsvFinSubsetsIn_mem nsvAllTriples_mem) h1M h1M hFinTrTo1 hFinTrTo1)
+        (hasInjectionIn_prod_map (finSubsetsIn_mem nsvAllTriples_mem)
+          (finSubsetsIn_mem nsvAllTriples_mem) h1M h1M hFinTrTo1 hFinTrTo1)
         (hasInjectionIn_card_prod_self h1M isCardinalIn_aleph1In omega_subset_aleph1In))
       (hasInjectionIn_of_subset h1M (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In))
   -- Embed `nsvProdRaw M ⊆ finPartialFunsIn M (nsvProdIdx M) (nsvAllConds M)` into `finSeqs ω₂`.
@@ -191,7 +191,7 @@ theorem hasInjectionIn_nsvProdRaw_aleph2_of_gch (hGCH : GCHIn M) :
     hasInjectionIn_trans hBM (TransitiveModel.prod_mem h2M h2M) h2M
       (hasInjectionIn_prod_map nsvProdIdx_mem nsvAllConds_mem h2M h2M hIdxTo2 hCondTo2)
       (hasInjectionIn_card_prod_self h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
-  have hRawSubFin : nsvProdRaw M ⊆ nsvFinSubsetsIn M B := fun q hq => by
+  have hRawSubFin : nsvProdRaw M ⊆ finSubsetsIn M B := fun q hq => by
     obtain ⟨hqM, hqSub, hqFn, hqDomFin⟩ :=
       (mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mp (mem_nsvProdRaw.mp hq).1
     obtain ⟨k, e, heM, heBij⟩ := hqDomFin
@@ -228,11 +228,11 @@ theorem hasInjectionIn_nsvProdRaw_aleph2_of_gch (hGCH : GCHIn M) :
         obtain ⟨j, hj, hji⟩ := heBij.2.2 i (mem_dom.mpr ⟨v, hz⟩)
         exact ⟨j, hj, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hj, hz⟩,
           j, hj, ZFSet.pair i v, hz, rfl, i, v, rfl, hji⟩⟩
-    exact (mem_nsvFinSubsetsIn hBM).mpr ⟨hqM, hqSub, isFiniteIn_of_hasInjectionIn_zfNat hqM
+    exact (mem_finSubsetsIn hBM).mpr ⟨hqM, hqSub, isFiniteIn_of_hasInjectionIn_zfNat hqM
       (hasInjectionIn_of_hasSurjectionIn hqM (TransitiveModel.trans hW (zfNat_mem_omega k)) hSurj)⟩
-  exact hasInjectionIn_trans nsvProdRaw_mem (nsvFinSubsetsIn_mem hBM) h2M
+  exact hasInjectionIn_trans nsvProdRaw_mem (finSubsetsIn_mem hBM) h2M
     (hasInjectionIn_of_subset nsvProdRaw_mem hRawSubFin)
-    (hasInjectionIn_nsvFinSubsetsIn hBM h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2) hBTo2)
+    (hasInjectionIn_finSubsetsIn hBM h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2) hBTo2)
 
 /-- Predicate: `n ∈ u_B(t)` for a coded triple `t = ((ξ, α), k)`. -/
 def NSVBasicHit (B t n : ZFSet.{u}) : Prop :=
@@ -324,14 +324,14 @@ theorem nsvBadMap_mem_and_isFunc {B : ZFSet.{u}} (hBM : B ∈ M) :
     constructor
     · rintro ⟨p, hpq, i, v, rfl, F₀, F₁, rfl, t₀, ht₀, t₁, ht₁, h0, h1⟩
       obtain ⟨hF₀, hF₁⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hqSub hpq)).2
-      have ht₀T := ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₀).2.1 ht₀
-      have ht₁T := ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₁).2.1 ht₁
+      have ht₀T := ((mem_finSubsetsIn nsvAllTriples_mem).mp hF₀).2.1 ht₀
+      have ht₁T := ((mem_finSubsetsIn nsvAllTriples_mem).mp hF₁).2.1 ht₁
       exact ⟨i, F₀, F₁, hpq, t₀, ht₀, t₁, ht₁, (nsvBasicHit_iff_raw ht₀T).mp h0,
         (nsvBasicHit_iff_raw ht₁T).mp h1⟩
     · rintro ⟨i, F₀, F₁, hpq, t₀, ht₀, t₁, ht₁, h0, h1⟩
       obtain ⟨hF₀, hF₁⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hqSub hpq)).2
-      have ht₀T := ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₀).2.1 ht₀
-      have ht₁T := ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₁).2.1 ht₁
+      have ht₀T := ((mem_finSubsetsIn nsvAllTriples_mem).mp hF₀).2.1 ht₀
+      have ht₁T := ((mem_finSubsetsIn nsvAllTriples_mem).mp hF₁).2.1 ht₁
       exact ⟨_, hpq, i, _, rfl, F₀, F₁, rfl, t₀, ht₀, t₁, ht₁,
         (nsvBasicHit_iff_raw ht₀T).mpr h0, (nsvBasicHit_iff_raw ht₁T).mpr h1⟩
   have hBadSetM : ∀ q ∈ nsvProdRaw M, nsvBadSet B q ∈ M := fun q hq => by
@@ -447,21 +447,21 @@ theorem nsvCrossMap_mem_and_isFunc {B : ZFSet.{u}} (hBM : B ∈ M) :
       obtain ⟨hG₀, hG₁⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hq₂S hp₂)).2
       refine ⟨i, F₀, F₁, G₀, G₁, hp₁, hp₂, hDisj.elim
         (fun ⟨t₀, ht₀, t₁, ht₁, h0, h1⟩ => Or.inl ⟨t₀, ht₀, t₁, ht₁,
-          (nsvBasicHit_iff_raw (((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₀).2.1 ht₀)).mp h0,
-          (nsvBasicHit_iff_raw (((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hG₁).2.1 ht₁)).mp h1⟩)
+          (nsvBasicHit_iff_raw (((mem_finSubsetsIn nsvAllTriples_mem).mp hF₀).2.1 ht₀)).mp h0,
+          (nsvBasicHit_iff_raw (((mem_finSubsetsIn nsvAllTriples_mem).mp hG₁).2.1 ht₁)).mp h1⟩)
         (fun ⟨t₀, ht₀, t₁, ht₁, h0, h1⟩ => Or.inr ⟨t₀, ht₀, t₁, ht₁,
-          (nsvBasicHit_iff_raw (((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hG₀).2.1 ht₀)).mp h0,
-          (nsvBasicHit_iff_raw (((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₁).2.1 ht₁)).mp h1⟩)⟩
+          (nsvBasicHit_iff_raw (((mem_finSubsetsIn nsvAllTriples_mem).mp hG₀).2.1 ht₀)).mp h0,
+          (nsvBasicHit_iff_raw (((mem_finSubsetsIn nsvAllTriples_mem).mp hF₁).2.1 ht₁)).mp h1⟩)⟩
     · rintro ⟨i, F₀, F₁, G₀, G₁, hp₁, hp₂, hDisj⟩
       obtain ⟨hF₀, hF₁⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hq₁S hp₁)).2
       obtain ⟨hG₀, hG₁⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hq₂S hp₂)).2
       refine ⟨_, hp₁, i, _, rfl, F₀, F₁, rfl, _, hp₂, i, _, rfl, rfl, G₀, G₁, rfl, hDisj.elim
         (fun ⟨t₀, ht₀, t₁, ht₁, h0, h1⟩ => Or.inl ⟨t₀, ht₀, t₁, ht₁,
-          (nsvBasicHit_iff_raw (((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₀).2.1 ht₀)).mpr h0,
-          (nsvBasicHit_iff_raw (((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hG₁).2.1 ht₁)).mpr h1⟩)
+          (nsvBasicHit_iff_raw (((mem_finSubsetsIn nsvAllTriples_mem).mp hF₀).2.1 ht₀)).mpr h0,
+          (nsvBasicHit_iff_raw (((mem_finSubsetsIn nsvAllTriples_mem).mp hG₁).2.1 ht₁)).mpr h1⟩)
         (fun ⟨t₀, ht₀, t₁, ht₁, h0, h1⟩ => Or.inr ⟨t₀, ht₀, t₁, ht₁,
-          (nsvBasicHit_iff_raw (((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hG₀).2.1 ht₀)).mpr h0,
-          (nsvBasicHit_iff_raw (((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₁).2.1 ht₁)).mpr h1⟩)⟩
+          (nsvBasicHit_iff_raw (((mem_finSubsetsIn nsvAllTriples_mem).mp hG₀).2.1 ht₀)).mpr h0,
+          (nsvBasicHit_iff_raw (((mem_finSubsetsIn nsvAllTriples_mem).mp hF₁).2.1 ht₁)).mpr h1⟩)⟩
   have hCrossSetM : ∀ q₁ ∈ nsvProdRaw M, ∀ q₂ ∈ nsvProdRaw M, nsvCrossBad B q₁ q₂ ∈ M :=
     fun q₁ hq₁ q₂ hq₂ => by
       have hD1 := ((PureDelta0.mem 0 4).and hCrossRaw).toDefinable1 (M := M)

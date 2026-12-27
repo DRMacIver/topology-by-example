@@ -118,7 +118,7 @@ theorem exists_clique_poset {K : CTM.{u}} (hCH : CHIn K.carrier) {X B idx : ZFSe
         ∃ δ ∈ F', γ ∈ apply idx (apply y δ)) ∧
       ∀ T : ForcingPoset K.carrier, HasInjectionIn K.carrier T.P (aleph1In K.carrier) →
         HasCCC K.carrier T → HasCountableTraces K.carrier T →
-          HasCCC K.carrier (b3ProdPoset Q T) := by
+          HasCCC K.carrier (prodPoset Q T) := by
   have hXi : HasInjectionIn K.carrier X (aleph1In K.carrier) := ⟨idx, hi, hii⟩
   have hO := aleph1In_mem (M := K.carrier)
   have hF : finSeqs X ∈ K.carrier := finSeqs_mem_of_mem hX

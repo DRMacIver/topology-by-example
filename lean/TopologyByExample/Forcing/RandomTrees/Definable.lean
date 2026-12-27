@@ -55,11 +55,11 @@ theorem uniform_ctbl : Uniform.{u} fun V _ ρ ↦ ρ 0 = ctbl V (F V) := by
   exact ⟨fun h ↦ ⟨hρ 0, h⟩, fun h ↦ h.2⟩
 
 /-- The set of finite subsets of a uniformly definable set is uniformly definable. -/
-theorem uniform_finSubsetsIn : Uniform.{u} fun V _ ρ ↦ ρ 0 = b3FinSubsetsIn V (F V) := by
-  refine .eq_value (fun V _ ↦ b3FinSubsetsIn_mem (hm V)) ((Uniform.subst hm hF
+theorem uniform_finSubsetsIn : Uniform.{u} fun V _ ρ ↦ ρ 0 = finSubsetsIn V (F V) := by
+  refine .eq_value (fun V _ ↦ finSubsetsIn_mem (hm V)) ((Uniform.subst hm hF
     ((Uniform.bounded (PureDelta0.subset 1 0)).and
       (uniform_finite.reindex fun _ ↦ 1))).of_iff fun V _ ρ hρ ↦ ?_)
-  rw [mem_b3FinSubsetsIn (hm V)]
+  rw [mem_finSubsetsIn (hm V)]
   exact ⟨fun h ↦ ⟨hρ 0, h⟩, fun h ↦ h.2⟩
 
 include hm' hF'
@@ -83,7 +83,7 @@ theorem uniform_goods : Uniform.{u} fun V _ ρ ↦ ρ 0 = goods V := by
     (fun | 0 => 5 | 1 => 4 | 2 => 3 | 3 => 2 | 4 => 1 | _ => 0)
   refine .eq_value (fun _ ↦ goods_mem) ((Uniform.subst hW uniform_aleph1
     (Uniform.subst hC (uniform_ctbl hW uniform_aleph1)
-    (Uniform.subst (fun V _ ↦ b3FinSubsetsIn_mem (hW V)) (uniform_finSubsetsIn hW uniform_aleph1)
+    (Uniform.subst (fun V _ ↦ finSubsetsIn_mem (hW V)) (uniform_finSubsetsIn hW uniform_aleph1)
     (Uniform.subst (fun V _ ↦ ctbl_mem (hC V))
       (uniform_ctbl hC (uniform_ctbl hW uniform_aleph1))
     (Uniform.subst (fun V _ ↦ powersetIn_mem (hW V)) (uniform_powersetIn hW uniform_aleph1)
@@ -102,7 +102,7 @@ theorem uniform_points : Uniform.{u} fun V _ ρ ↦ ρ 0 = points V :=
 
 /-- The set of promises is uniformly definable. -/
 theorem uniform_promises : Uniform.{u} fun V _ ρ ↦ ρ 0 = promises V :=
-  uniform_prod (fun _ ↦ b3FinSubsetsIn_mem goods_mem)
+  uniform_prod (fun _ ↦ finSubsetsIn_mem goods_mem)
     (uniform_finSubsetsIn (fun _ ↦ goods_mem) uniform_goods)
     (fun _ ↦ powersetIn_mem (ctbl_mem points_mem))
     (uniform_powersetIn (fun _ ↦ ctbl_mem points_mem)
@@ -112,7 +112,7 @@ theorem uniform_promises : Uniform.{u} fun V _ ρ ↦ ρ 0 = promises V :=
 private theorem forall_holds_iff {V : Set ZFSet.{u}} [TransitiveModel V] {x S : ZFSet.{u}}
     (hS : S ⊆ promises V) : (∀ F Y, ZFSet.pair F Y ∈ S → Holds V x F Y) ↔
       ∀ t ∈ S, ∃ F Y, t = ZFSet.pair F Y ∧
-        HoldsForm (aleph1In V) (ctbl V (points V)) (b3FinSubsetsIn V (points V)) F Y x := by
+        HoldsForm (aleph1In V) (ctbl V (points V)) (finSubsetsIn V (points V)) F Y x := by
   constructor
   · intro h t ht
     obtain ⟨F, -, Y, -, rfl⟩ := ZFSet.mem_prod.mp (hS ht)
@@ -138,7 +138,7 @@ theorem uniform_idealConds : Uniform.{u} fun V _ ρ ↦ ρ 0 = idealConds V := b
     (Uniform.subst (fun _ ↦ promises_mem) uniform_promises
     (Uniform.subst (fun _ ↦ aleph1In_mem) uniform_aleph1
     (Uniform.subst (fun _ ↦ ctbl_mem points_mem) (uniform_ctbl (fun _ ↦ points_mem) uniform_points)
-    (Uniform.subst (fun _ ↦ b3FinSubsetsIn_mem points_mem)
+    (Uniform.subst (fun _ ↦ finSubsetsIn_mem points_mem)
       (uniform_finSubsetsIn (fun _ ↦ points_mem) uniform_points)
       (((uniform_countable.reindex (fun _ ↦ 1)).and
         (uniform_countable.and (.bounded h))).ex.ex))))))).of_iff fun V _ ρ _ ↦ ?_)

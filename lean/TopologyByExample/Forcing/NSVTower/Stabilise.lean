@@ -122,7 +122,7 @@ uncountable in `M`. -/
 theorem exists_uncountable_above_petal {U eMap Δ ν : ZFSet.{u}}
     (hUM : U ∈ M) (heM : eMap ∈ M) (hΔM : Δ ∈ M) (hν1 : ν ∈ aleph1In M)
     (hUUnc : ¬ IsCountableIn M U)
-    (heFunc : ZFSet.IsFunc U (nsvFinSubsetsIn M (aleph1In M)) eMap)
+    (heFunc : ZFSet.IsFunc U (finSubsetsIn M (aleph1In M)) eMap)
     (hDelta : ∀ γ₁ ∈ U, ∀ γ₂ ∈ U, γ₁ ≠ γ₂ → apply eMap γ₁ ∩ apply eMap γ₂ = Δ) :
     let U' := ZFSet.sep (fun γ => ∀ η ∈ apply eMap γ, η ∉ Δ → ν ∈ η) U
     U' ∈ M ∧ ¬ IsCountableIn M U' := by
@@ -193,7 +193,7 @@ theorem exists_uncountable_above_petal {U eMap Δ ν : ZFSet.{u}}
       have hEx : ∃ η ∈ apply eMap γ, η ∉ Δ ∧ η ∈ Bnd := by
         by_contra hNo; push Not at hNo
         refine hγNot (ZFSet.mem_sep.mpr ⟨hγU, fun η hη hηΔ => ?_⟩)
-        have hη1 : η ∈ aleph1In M := ((mem_nsvFinSubsetsIn h1M).mp
+        have hη1 : η ∈ aleph1In M := ((mem_finSubsetsIn h1M).mp
           (apply_mem_codomain heFunc hγU)).2.1 hη
         rcases ZFSet.IsOrdinal.mem_trichotomous (h1Ord.mem hν1) (h1Ord.mem hη1) with hlt | rfl | hgt
         · exact hlt
@@ -204,7 +204,7 @@ theorem exists_uncountable_above_petal {U eMap Δ ν : ZFSet.{u}}
       obtain ⟨η₀, hη₀B, hη₀r, hη₀E, hη₀Δ⟩ := WellFounded.min_mem
         (wellFounded_lt (α := Ordinal.{u})) S hSne
       have hη₀Ord : ZFSet.IsOrdinal η₀ := h1Ord.mem
-        (((mem_nsvFinSubsetsIn h1M).mp (apply_mem_codomain heFunc hγU)).2.1 hη₀E)
+        (((mem_finSubsetsIn h1M).mp (apply_mem_codomain heFunc hγU)).2.1 hη₀E)
       have hMin : ∀ η' ∈ η₀, η' ∈ apply eMap γ → η' ∈ Δ := fun η' hη' hη'E => by
         by_contra hη'Δ
         have hη'B : η' ∈ Bnd :=
@@ -216,7 +216,7 @@ theorem exists_uncountable_above_petal {U eMap Δ ν : ZFSet.{u}}
       obtain ⟨_, _, _, _, _, hp, h1E, h1Δ, h1Min⟩ := ZFSet.mem_sep.mp hη₁
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
       have hη₁Ord : ZFSet.IsOrdinal η₁ := h1Ord.mem
-        (((mem_nsvFinSubsetsIn h1M).mp (apply_mem_codomain heFunc hγU)).2.1 h1E)
+        (((mem_finSubsetsIn h1M).mp (apply_mem_codomain heFunc hγU)).2.1 h1E)
       rcases ZFSet.IsOrdinal.mem_trichotomous hη₁Ord hη₀Ord with hlt | heq | hgt
       · exact (h1Δ (hMin η₁ hlt h1E)).elim
       · exact heq
@@ -260,13 +260,13 @@ theorem exists_mem_ne_of_uncountable {U γ₁ : ZFSet.{u}} (hUM : U ∈ M)
 in `M` with `apply domMap γ = dom (apply qMap γ)`. -/
 theorem exists_dom_map {W qMap : ZFSet.{u}} (hWM : W ∈ M) (hqM : qMap ∈ M)
     (hqFunc : ZFSet.IsFunc W (nsvProdRaw M) qMap) :
-    ∃ domMap ∈ M, ZFSet.IsFunc W (nsvFinSubsetsIn M (nsvProdIdx M)) domMap ∧
+    ∃ domMap ∈ M, ZFSet.IsFunc W (finSubsetsIn M (nsvProdIdx M)) domMap ∧
       ∀ γ ∈ W, apply domMap γ = dom (apply qMap γ) := by
   have hIdxM : nsvProdIdx M ∈ M := nsvProdIdx_mem
-  have hFinIdxM : nsvFinSubsetsIn M (nsvProdIdx M) ∈ M := nsvFinSubsetsIn_mem hIdxM
-  let domMap := ZFSet.sep (fun pr => ∃ γ ∈ W, ∃ D ∈ nsvFinSubsetsIn M (nsvProdIdx M),
+  have hFinIdxM : finSubsetsIn M (nsvProdIdx M) ∈ M := finSubsetsIn_mem hIdxM
+  let domMap := ZFSet.sep (fun pr => ∃ γ ∈ W, ∃ D ∈ finSubsetsIn M (nsvProdIdx M),
       pr = ZFSet.pair γ D ∧ D = dom (apply qMap γ))
-    (ZFSet.prod W (nsvFinSubsetsIn M (nsvProdIdx M)))
+    (ZFSet.prod W (finSubsetsIn M (nsvProdIdx M)))
   have hDomMapM : domMap ∈ M := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ γ ∈ ρ 1, ∃ D ∈ ρ 2, ρ 0 = ZFSet.pair γ D ∧
@@ -277,7 +277,7 @@ theorem exists_dom_map {W qMap : ZFSet.{u}} (hWM : W ∈ M) (hqM : qMap ∈ M)
         (PureDelta0.bex_ran 5 ((PureDelta0.pair_mem 2 0 6).and
           ((PureDelta0.ball 1 (PureDelta0.bex 1 (PureDelta0.bex_pair 0 (PureDelta0.eq 1 3)))).and
            (PureDelta0.ball 0 (PureDelta0.bex_pair 0 (PureDelta0.mem 1 4))))))))
-    have hD1 := hRaw.toDefinable1 (M := M) [W, nsvFinSubsetsIn M (nsvProdIdx M), qMap]
+    have hD1 := hRaw.toDefinable1 (M := M) [W, finSubsetsIn M (nsvProdIdx M), qMap]
       (fun z hz => by
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
         rcases hz with rfl | rfl | rfl <;> assumption)
@@ -302,12 +302,12 @@ theorem exists_dom_map {W qMap : ZFSet.{u}} (hWM : W ∈ M) (hqM : qMap ∈ M)
         · obtain ⟨v, hv⟩ := mem_dom.mp hi; exact ⟨_, hv, i, v, rfl, rfl⟩
         · obtain ⟨i, v, rfl⟩ := hqFn.1 p hp'; exact ⟨i, v, rfl, mem_dom.mpr ⟨v, hp'⟩⟩)
       (TransitiveModel.prod_mem hWM hFinIdxM)
-  have hDomFin : ∀ γ ∈ W, dom (apply qMap γ) ∈ nsvFinSubsetsIn M (nsvProdIdx M) := fun γ hγW => by
+  have hDomFin : ∀ γ ∈ W, dom (apply qMap γ) ∈ finSubsetsIn M (nsvProdIdx M) := fun γ hγW => by
     obtain ⟨hqM', hqS, _, hqFin⟩ := (mem_finPartialFunsIn hIdxM nsvAllConds_mem).mp
       (mem_nsvProdRaw.mp (apply_mem_codomain hqFunc hγW)).1
-    exact (mem_nsvFinSubsetsIn hIdxM).mpr ⟨dom_mem hqM', fun i hi =>
+    exact (mem_finSubsetsIn hIdxM).mpr ⟨dom_mem hqM', fun i hi =>
       let ⟨v, hv⟩ := mem_dom.mp hi; (ZFSet.pair_mem_prod.mp (hqS hv)).1, hqFin⟩
-  have hFunc : ZFSet.IsFunc W (nsvFinSubsetsIn M (nsvProdIdx M)) domMap := by
+  have hFunc : ZFSet.IsFunc W (finSubsetsIn M (nsvProdIdx M)) domMap := by
     refine ⟨ZFSet.sep_subset, fun γ hγW => ⟨dom (apply qMap γ), ZFSet.mem_sep.mpr
       ⟨ZFSet.pair_mem_prod.mpr ⟨hγW, hDomFin γ hγW⟩, γ, hγW, _, hDomFin γ hγW, rfl, rfl⟩,
       fun D' hD' => ?_⟩⟩
@@ -320,14 +320,14 @@ theorem exists_dom_map {W qMap : ZFSet.{u}} (hWM : W ∈ M) (hqM : qMap ∈ M)
 
 /-- Ordinal support of a finite set of triples `F ⊆ nsvAllTriples M` is in `M` and finite. -/
 private theorem ordSupportOfFinTriples_isFiniteIn {F : ZFSet.{u}}
-    (hF : F ∈ nsvFinSubsetsIn M (nsvAllTriples M)) :
+    (hF : F ∈ finSubsetsIn M (nsvAllTriples M)) :
     let E := ZFSet.sep (fun η => ∃ t ∈ F, ∃ ξ α k,
       t = ZFSet.pair (ZFSet.pair ξ α) k ∧ (η = ξ ∨ η = α)) (aleph1In M)
     E ∈ M ∧ IsFiniteIn M E := by
   intro E
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  obtain ⟨hFM, hFSub, k, e, _, heBij⟩ := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF
+  obtain ⟨hFM, hFSub, k, e, _, heBij⟩ := (mem_finSubsetsIn nsvAllTriples_mem).mp hF
   have hInd : ∀ m : ℕ, m ≤ k →
       ∃ Em ∈ M, IsFiniteIn M Em ∧ ∀ η, η ∈ Em ↔
         η ∈ aleph1In M ∧ ∃ j : ℕ, j < m ∧ ∃ t, ZFSet.pair (zfNat j) t ∈ e ∧
@@ -384,12 +384,12 @@ def nsvOrdSupport (M : Set ZFSet.{u}) [TransitiveModel M] (R q : ZFSet.{u}) : ZF
 theorem exists_ordSupport_map {W₁ R qMap : ZFSet.{u}}
     (hW₁M : W₁ ∈ M) (hRM : R ∈ M) (hqM : qMap ∈ M) (hRFin : IsFiniteIn M R)
     (hqFunc : ZFSet.IsFunc W₁ (nsvProdRaw M) qMap) :
-    ∃ eMap ∈ M, ZFSet.IsFunc W₁ (nsvFinSubsetsIn M (aleph1In M)) eMap ∧
+    ∃ eMap ∈ M, ZFSet.IsFunc W₁ (finSubsetsIn M (aleph1In M)) eMap ∧
       ∀ γ ∈ W₁, apply eMap γ = nsvOrdSupport M R (apply qMap γ) := by
   have h1M : aleph1In M ∈ M := aleph1In_mem
-  have hFin1M : nsvFinSubsetsIn M (aleph1In M) ∈ M := nsvFinSubsetsIn_mem h1M
-  -- Prove `nsvOrdSupport M R q ∈ nsvFinSubsetsIn M (aleph1In M)` for every `q ∈ nsvProdRaw M`.
-  have hSupFin : ∀ q ∈ nsvProdRaw M, nsvOrdSupport M R q ∈ nsvFinSubsetsIn M (aleph1In M) := by
+  have hFin1M : finSubsetsIn M (aleph1In M) ∈ M := finSubsetsIn_mem h1M
+  -- Prove `nsvOrdSupport M R q ∈ finSubsetsIn M (aleph1In M)` for every `q ∈ nsvProdRaw M`.
+  have hSupFin : ∀ q ∈ nsvProdRaw M, nsvOrdSupport M R q ∈ finSubsetsIn M (aleph1In M) := by
     intro q hq
     have hqS := ((mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mp
       (mem_nsvProdRaw.mp hq).1).2.1
@@ -411,10 +411,10 @@ theorem exists_ordSupport_map {W₁ R qMap : ZFSet.{u}}
         by_cases hDom : ir ∈ dom q
         · obtain ⟨v, hqv⟩ := mem_dom.mp hDom
           obtain ⟨F₀, hF₀, F₁, hF₁, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hqS hqv)).2
-          have hU0 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₀
-          have hU1 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₁
-          have hF01 : F₀ ∪ F₁ ∈ nsvFinSubsetsIn M (nsvAllTriples M) :=
-            (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU0.1 hU1.1,
+          have hU0 := (mem_finSubsetsIn nsvAllTriples_mem).mp hF₀
+          have hU1 := (mem_finSubsetsIn nsvAllTriples_mem).mp hF₁
+          have hF01 : F₀ ∪ F₁ ∈ finSubsetsIn M (nsvAllTriples M) :=
+            (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU0.1 hU1.1,
               fun _ h => (ZFSet.mem_union.mp h).elim (fun hx => hU0.2.1 hx) (fun hx => hU1.2.1 hx),
               isFiniteIn_union hU0.1 hU1.1 hU0.2.2 hU1.2.2⟩
           obtain ⟨EcM, EcFin⟩ := ordSupportOfFinTriples_isFiniteIn hF01
@@ -455,11 +455,11 @@ theorem exists_ordSupport_map {W₁ R qMap : ZFSet.{u}}
         exact ⟨j, zfNat_mem_iff.mp hjW, i, hji, rest⟩
       · rintro ⟨j, hjm, i, hji, rest⟩
         exact ⟨i, (ZFSet.pair_mem_prod.mp (heBij.1.1.1 hji)).2, rest⟩
-    exact (mem_nsvFinSubsetsIn h1M).mpr ⟨hEq ▸ hEmM, ZFSet.sep_subset, hEq ▸ hEmFin⟩
+    exact (mem_finSubsetsIn h1M).mpr ⟨hEq ▸ hEmM, ZFSet.sep_subset, hEq ▸ hEmFin⟩
   -- Define `eMap ∈ M` via `PureDelta0`.
-  let eMap := ZFSet.sep (fun pr => ∃ γ ∈ W₁, ∃ E ∈ nsvFinSubsetsIn M (aleph1In M),
+  let eMap := ZFSet.sep (fun pr => ∃ γ ∈ W₁, ∃ E ∈ finSubsetsIn M (aleph1In M),
       pr = ZFSet.pair γ E ∧ E = nsvOrdSupport M R (apply qMap γ))
-    (ZFSet.prod W₁ (nsvFinSubsetsIn M (aleph1In M)))
+    (ZFSet.prod W₁ (finSubsetsIn M (aleph1In M)))
   -- `η ∈ nsvOrdSupport M R q` in env `0=η, 1=q, 2=R`:
   -- `∃ p ∈ q, ∃ i v, p=(i,v), i ∈ R ∧ ∃ F₀ F₁, v=(F₀,F₁), (∃ t ∈ F₀, ...) ∨ (∃ t ∈ F₁, ...)`
   -- Helper: `ρ ηI` is `ξ` or `α` of triple `ρ tI`.
@@ -484,7 +484,7 @@ theorem exists_ordSupport_map {W₁ R qMap : ZFSet.{u}}
         ((PureDelta0.ball 1 ((PureDelta0.mem 0 9).and (hSupRaw.reindex idxS))).and
          (PureDelta0.ball 8 ((hSupRaw.reindex idxS).imp (PureDelta0.mem 0 2))))))))
   have hD1 := hMapRaw.toDefinable1 (M := M)
-    [W₁, nsvFinSubsetsIn M (aleph1In M), qMap, R, aleph1In M] (fun z hz => by
+    [W₁, finSubsetsIn M (aleph1In M), qMap, R, aleph1In M] (fun z hz => by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl | rfl <;> assumption)
   have hMapM : eMap ∈ M := TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
@@ -522,7 +522,7 @@ theorem exists_ordSupport_map {W₁ R qMap : ZFSet.{u}}
       refine ⟨_, mem_ran.mpr ⟨γ, hp⟩, hp,
         fun η hη => ⟨(ZFSet.mem_sep.mp hη).1, (hSupIff η (ZFSet.mem_sep.mp hη).1).mpr hη⟩,
         fun η hη1 h => (hSupIff η hη1).mp h⟩) (TransitiveModel.prod_mem hW₁M hFin1M)
-  have hFunc : ZFSet.IsFunc W₁ (nsvFinSubsetsIn M (aleph1In M)) eMap := by
+  have hFunc : ZFSet.IsFunc W₁ (finSubsetsIn M (aleph1In M)) eMap := by
     refine ⟨ZFSet.sep_subset, fun γ hγW => ⟨nsvOrdSupport M R (apply qMap γ), ZFSet.mem_sep.mpr
       ⟨ZFSet.pair_mem_prod.mpr ⟨hγW, hSupFin _ (apply_mem_codomain hqFunc hγW)⟩, γ, hγW, _,
         hSupFin _ (apply_mem_codomain hqFunc hγW), rfl, rfl⟩, fun E' hE' => ?_⟩⟩
@@ -546,13 +546,13 @@ private theorem stabilize_single_low {U qMap i Δ : ZFSet.{u}}
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   let LowBox := ZFSet.prod (ZFSet.prod Δ Δ) ZFSet.omega
   have hBoxM : LowBox ∈ M := TransitiveModel.prod_mem (TransitiveModel.prod_mem hΔM hΔM) hW
-  let Cod := nsvFinSubsetsIn M LowBox
-  have hCodM : Cod ∈ M := nsvFinSubsetsIn_mem hBoxM
+  let Cod := finSubsetsIn M LowBox
+  have hCodM : Cod ∈ M := finSubsetsIn_mem hBoxM
   have hBoxCnt : IsCountableIn M LowBox :=
     isCountableIn_prod (TransitiveModel.prod_mem hΔM hΔM) hW
       (isCountableIn_prod hΔM hΔM (isCountableIn_of_isFiniteIn hΔM hΔFin)
         (isCountableIn_of_isFiniteIn hΔM hΔFin)) isCountableIn_omega
-  have hCodCnt : IsCountableIn M Cod := isCountableIn_nsvFinSubsetsIn hBoxM hBoxCnt
+  have hCodCnt : IsCountableIn M Cod := isCountableIn_finSubsetsIn hBoxM hBoxCnt
   let lowOf (q : ZFSet.{u}) : ZFSet.{u} :=
     ZFSet.sep (fun t => ∃ F₀ F₁, ZFSet.pair i (ZFSet.pair F₀ F₁) ∈ q ∧
       t ∈ (if side then F₁ else F₀)) LowBox
@@ -573,14 +573,14 @@ private theorem stabilize_single_low {U qMap i Δ : ZFSet.{u}}
     obtain ⟨F₀, hF₀, F₁, hF₁, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hqS hp)).2
     have hSideM : (if side then F₁ else F₀) ∈ M := by
       cases side
-      · exact ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₀).1
-      · exact ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₁).1
+      · exact ((mem_finSubsetsIn nsvAllTriples_mem).mp hF₀).1
+      · exact ((mem_finSubsetsIn nsvAllTriples_mem).mp hF₁).1
     have hSideFin : IsFiniteIn M (if side then F₁ else F₀) := by
       cases side
-      · exact ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₀).2.2
-      · exact ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF₁).2.2
+      · exact ((mem_finSubsetsIn nsvAllTriples_mem).mp hF₀).2.2
+      · exact ((mem_finSubsetsIn nsvAllTriples_mem).mp hF₁).2.2
     rw [hLowVal γ hγU F₀ F₁ hp]
-    exact (mem_nsvFinSubsetsIn hBoxM).mpr ⟨TransitiveModel.inter_mem hSideM hBoxM,
+    exact (mem_finSubsetsIn hBoxM).mpr ⟨TransitiveModel.inter_mem hSideM hBoxM,
       fun _ h => (ZFSet.mem_inter.mp h).2, isFiniteIn_of_subset
         (TransitiveModel.inter_mem hSideM hBoxM) hSideM (fun _ h => (ZFSet.mem_inter.mp h).1)
         hSideFin⟩
@@ -674,10 +674,10 @@ private theorem stabilize_single_trace {U qMap B i mStar : ZFSet.{u}}
   have hmFin : IsFiniteIn M mStar := by
     obtain ⟨d, rfl⟩ := mem_omega_iff.mp hmW
     exact isFiniteIn_zfNat d
-  let Cod := nsvFinSubsetsIn M mStar
-  have hCodM : Cod ∈ M := nsvFinSubsetsIn_mem hmM
+  let Cod := finSubsetsIn M mStar
+  have hCodM : Cod ∈ M := finSubsetsIn_mem hmM
   have hCodCnt : IsCountableIn M Cod :=
-    isCountableIn_nsvFinSubsetsIn hmM (isCountableIn_of_isFiniteIn hmM hmFin)
+    isCountableIn_finSubsetsIn hmM (isCountableIn_of_isFiniteIn hmM hmFin)
   let trOf (q : ZFSet.{u}) : ZFSet.{u} :=
     ZFSet.sep (fun n => ∃ F₀ F₁, ZFSet.pair i (ZFSet.pair F₀ F₁) ∈ q ∧
       ∃ t ∈ (if side then F₁ else F₀), NSVBasicHit B t n) mStar
@@ -703,15 +703,15 @@ private theorem stabilize_single_trace {U qMap B i mStar : ZFSet.{u}}
       obtain ⟨hF0, hF1⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hqS hp)).2
       have htT : t ∈ nsvAllTriples M := by
         cases side
-        · exact ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF0).2.1 htF
-        · exact ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF1).2.1 htF
+        · exact ((mem_finSubsetsIn nsvAllTriples_mem).mp hF0).2.1 htF
+        · exact ((mem_finSubsetsIn nsvAllTriples_mem).mp hF1).2.1 htF
       exact ⟨F₀, F₁, hp, t, htF, (nsvBasicHit_iff_raw htT).mp hHit⟩
     · rintro ⟨F₀, F₁, hp, t, htF, hHit⟩
       obtain ⟨hF0, hF1⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hqS hp)).2
       have htT : t ∈ nsvAllTriples M := by
         cases side
-        · exact ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF0).2.1 htF
-        · exact ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF1).2.1 htF
+        · exact ((mem_finSubsetsIn nsvAllTriples_mem).mp hF0).2.1 htF
+        · exact ((mem_finSubsetsIn nsvAllTriples_mem).mp hF1).2.1 htF
       exact ⟨_, hp, i, _, rfl, rfl, F₀, F₁, rfl, t, htF, (nsvBasicHit_iff_raw htT).mpr hHit⟩
   have hTrCod : ∀ γ ∈ U, trOf (apply qMap γ) ∈ Cod := fun γ hγU => by
     have hqR := apply_mem_codomain hqFunc hγU
@@ -736,7 +736,7 @@ private theorem stabilize_single_trace {U qMap B i mStar : ZFSet.{u}}
         by_cases hnm : ρ 0 ∈ mStar
         · exact (and_iff_right hnm).trans (hTrIff _ hqR (ρ 0) hnm)
         · exact ⟨fun h => (hnm h.1).elim, fun h => (hnm (ZFSet.mem_sep.mp h).1).elim⟩) hmM
-    exact (mem_nsvFinSubsetsIn hmM).mpr ⟨hTrM, ZFSet.sep_subset,
+    exact (mem_finSubsetsIn hmM).mpr ⟨hTrM, ZFSet.sep_subset,
       isFiniteIn_of_subset hTrM hmM ZFSet.sep_subset hmFin⟩
   let f := ZFSet.sep (fun pr => ∃ γ ∈ U, ∃ T ∈ Cod, pr = ZFSet.pair γ T ∧ T = trOf (apply qMap γ))
     (ZFSet.prod U Cod)

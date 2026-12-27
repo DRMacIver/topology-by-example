@@ -93,7 +93,7 @@ theorem exists_coherent (M : Set ZFSet.{u}) [TransitiveModel M] :
 places. -/
 @[expose] noncomputable def tree (N : Set ZFSet.{u}) [TransitiveModel N] (C : Set ℕ)
     (e : ZFSet.{u} → ZFSet.{u} → ℕ) (i : ℕ) : ZFSet.{u} :=
-  ZFSet.sep (fun t ↦ ∃ α ∈ aleph1In N, ∃ σ ∈ b3FinSubsetsIn N
+  ZFSet.sep (fun t ↦ ∃ α ∈ aleph1In N, ∃ σ ∈ finSubsetsIn N
     (ZFSet.prod (aleph1In N) ZFSet.omega), ZFSet.pair α σ ∈ pairs N ∧ Fits N C e i t α σ)
       (binSeqsIn N)
 
@@ -369,9 +369,9 @@ theorem exists_agree (M : CTM.{u}) {G : Set ZFSet.{u}}
       (hb : FilterMiller.Term M.carrier b) :
       DefinablePred M.carrier (fun ρ ↦ a ρ ∈ (↑(bits (b ρ)) : Set ℕ)) := mem_bits ha hb
   obtain ⟨q, hq, -, α, -, σ, -, η, -, τ, -, h2, h3, hαη, h0, h1⟩ := meets_nat hG (Φ := fun q ↦
-    ∃ α ∈ aleph1In M.carrier, ∃ σ ∈ b3FinSubsetsIn M.carrier
+    ∃ α ∈ aleph1In M.carrier, ∃ σ ∈ finSubsetsIn M.carrier
       (ZFSet.prod (aleph1In M.carrier) ZFSet.omega), ∃ η ∈ aleph1In M.carrier,
-      ∃ τ ∈ b3FinSubsetsIn M.carrier (ZFSet.prod (aleph1In M.carrier) ZFSet.omega),
+      ∃ τ ∈ finSubsetsIn M.carrier (ZFSet.prod (aleph1In M.carrier) ZFSet.omega),
       ZFSet.pair α σ ∈ X ∧ ZFSet.pair η τ ∈ X ∧ α ∈ η ∧
       (∀ β ∈ α, Same q e α σ η τ β 0) ∧ ∀ β ∈ α, Same q e α σ η τ β 1) (by
         unfold Same Known Val
@@ -416,16 +416,16 @@ theorem isBinarySouslinTreeIn_tree (M : CTM.{u}) {G : Set ZFSet.{u}}
   have hZ := pairs_mem (M := M.carrier)
   have hfit := definable_fits (i := i) heN hC
   have hnode {t : ZFSet.{u}} (ht : t ∈ A) : ∃ α ∈ aleph1In (M.extend _ hG).carrier,
-      ∃ σ ∈ b3FinSubsetsIn (M.extend _ hG).carrier
+      ∃ σ ∈ finSubsetsIn (M.extend _ hG).carrier
         (ZFSet.prod (aleph1In (M.extend _ hG).carrier) ZFSet.omega),
         ZFSet.pair α σ ∈ pairs M.carrier ∧ Fits (M.extend _ hG).carrier (real G) e i t α σ := by
     obtain ⟨-, α, hα, σ, hσ, hp, h⟩ := ZFSet.mem_sep.mp (hAT ht)
     refine ⟨α, hα, σ, hσ, mem_pairs.mpr ⟨h1 ▸ hα, ?_, (mem_pairs.mp hp).2.2⟩, h⟩
     refine IndependentSplitting.fin_of_subset hP (finite_of_mem_fin (prod_mem hOm omega_mem) hσ)
-      (h1 ▸ ((mem_b3FinSubsetsIn (prod_mem hOm omega_mem)).mp hσ).2.1)
+      (h1 ▸ ((mem_finSubsetsIn (prod_mem hOm omega_mem)).mp hσ).2.1)
   -- the codes of the members of `A`
   let R (x t : ZFSet.{u}) : Prop := ∃ α ∈ aleph1In (M.extend _ hG).carrier,
-    ∃ σ ∈ b3FinSubsetsIn (M.extend _ hG).carrier
+    ∃ σ ∈ finSubsetsIn (M.extend _ hG).carrier
       (ZFSet.prod (aleph1In (M.extend _ hG).carrier) ZFSet.omega),
       x = ZFSet.pair α σ ∧ Fits (M.extend _ hG).carrier (real G) e i t α σ
   have hR : Definable2 (M.extend _ hG).carrier R := by

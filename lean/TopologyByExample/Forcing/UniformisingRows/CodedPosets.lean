@@ -44,21 +44,16 @@ structure IsReduct (Q₀ : ForcingPoset V) (Q : ForcingPoset N) : Prop where
   le : ∀ p q, Q.Le p q → Q₀.Le p q
   reduce : ∀ r ∈ Q₀.P, ∃ r' ∈ Q.P, ∀ p ∈ Q.P, Q₀.Le r p → Q.Le r' p
 
-/-- The two notions of finite subsets in a model agree. -/
-theorem nsvFinSubsetsIn_eq {A : ZFSet.{u}} (hA : A ∈ V) :
-    nsvFinSubsetsIn V A = b3FinSubsetsIn V A :=
-  ZFSet.ext fun _ ↦ (mem_nsvFinSubsetsIn hA).trans (mem_b3FinSubsetsIn hA).symm
-
 /-- A finite set of conditions with one colour has a lower bound in a reduct. -/
 theorem IsReduct.exists_le {Q₀ : ForcingPoset V} {Q : ForcingPoset N} (h : IsReduct Q₀ Q)
-    {f n : ZFSet.{u}} (hc : ∀ F ∈ nsvFinSubsetsIn V Q₀.P, (∀ p ∈ F, ZFSet.pair p n ∈ f) →
+    {f n : ZFSet.{u}} (hc : ∀ F ∈ finSubsetsIn V Q₀.P, (∀ p ∈ F, ZFSet.pair p n ∈ f) →
       ∃ r ∈ Q₀.P, ∀ p ∈ F, Q₀.Le r p) {S : Set ZFSet.{u}} (hS : S.Finite)
     (hSQ : ∀ p ∈ S, p ∈ Q.P ∧ ZFSet.pair p n ∈ f) : ∃ r ∈ Q.P, ∀ p ∈ S, Q.Le r p := by
   have hm (p : ZFSet.{u}) : p ∈ ZFSet.sep (· ∈ S) Q₀.P ↔ p ∈ S := by
     rw [ZFSet.mem_sep]
     exact ⟨fun h ↦ h.2, fun hp ↦ ⟨h.subset (hSQ p hp).1, hp⟩⟩
   obtain ⟨r, hr, hrS⟩ := hc (ZFSet.sep (· ∈ S) Q₀.P) (by
-    rw [nsvFinSubsetsIn_eq Q₀.P_mem, mem_finSubsetsIn_iff Q₀.P_mem]
+    rw [mem_finSubsetsIn_iff Q₀.P_mem]
     exact ⟨ZFSet.sep_subset, hS.subset fun p hp ↦ (hm p).mp hp⟩)
       fun p hp ↦ (hSQ p ((hm p).mp hp)).2
   obtain ⟨r', hr', h'⟩ := h.reduce r hr
@@ -159,11 +154,11 @@ theorem exists_codedNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
       ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) :
     ∃ Y ∈ N, Y ⊆ ZFSet.prod (aleph1In V) (aleph1In V) ∧
       CodedNice (powersetIn V (ZFSet.prod (aleph1In V) (aleph1In V)))
-        (b3FinSubsetsIn V (aleph1In V)) I s N (aleph1In V) l Y := by
+        (finSubsetsIn V (aleph1In V)) I s N (aleph1In V) l Y := by
   have hWV := aleph1In_mem (M := V)
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hωW : ZFSet.omega ⊆ aleph1In V := omega_subset_aleph1In
-  have hfin (A : ZFSet.{u}) (hA : A ∈ b3FinSubsetsIn V (aleph1In V)) :=
+  have hfin (A : ZFSet.{u}) (hA : A ∈ finSubsetsIn V (aleph1In V)) :=
     (mem_finSubsetsIn_iff hWV).mp hA
   have hle {R : ZFSet.{u}} (hR : R ⊆ ZFSet.prod (aleph1In V) (aleph1In V))
       (hRπ : ∀ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V,
@@ -180,7 +175,7 @@ theorem exists_codedNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
   rcases hQ with ⟨Q₀, hred, ⟨i, hi, hii⟩, f, hf, hff, hfc⟩ | ⟨hs, hS⟩
   · -- the preorder is bounded
     obtain ⟨R, -, hRs, hR, c, -, -, e, -, -, hbd, -⟩ := exists_pullback (d := d)
-      (Fn := b3FinSubsetsIn V (aleph1In V)) (I := ∅) (s := True) hd hW
+      (Fn := finSubsetsIn V (aleph1In V)) (I := ∅) (s := True) hd hW
       (fun A hA ↦ hdW ▸ hfin A hA) (empty_mem N) Q hccc (.inr ⟨trivial, fun E _ _ p hp ↦
         ⟨p, Q.le_refl p hp, fun i hi ↦ (ZFSet.notMem_empty i hi).elim⟩⟩) hπ (hdW ▸ hπf) hπ0
           (hdW ▸ hπs)

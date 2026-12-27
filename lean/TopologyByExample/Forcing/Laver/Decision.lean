@@ -333,17 +333,6 @@ end Predense
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {T s : ZFSet.{u}}
 
-omit [TransitiveModel M] in
-/-- An internally finite set is finite externally. -/
-theorem IsFiniteIn.finite {A : ZFSet.{u}} (ha : IsFiniteIn M A) : A.toSet.Finite := by
-  obtain ⟨n, f, -, hf⟩ := ha
-  let g (i : Fin n) := apply f (zfNat i)
-  refine (Set.finite_range g).subset fun x hx ↦ ?_
-  obtain ⟨i, hi, hix⟩ := hf.2.2 x hx
-  obtain ⟨m, rfl⟩ := mem_omega_iff.mp
-    (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hi)
-  exact ⟨⟨m, zfNat_mem_iff.mp hi⟩, apply_eq_of_mem (isFunction_of_isFunc hf.2.1) hix⟩
-
 /-- Pure decision for any finite list of definable downward closed predicates
 satisfying the density lemma, if their disjunction holds densely below the tree. -/
 theorem laver_pure_alternative (hT : IsLaverTree M T) (hs : IsLaverStem T s)

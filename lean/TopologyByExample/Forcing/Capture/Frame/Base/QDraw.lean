@@ -42,7 +42,7 @@ variable {r : ZFSet.{u}}
 /-- At cutoff `q` use the prescriptions numbered below `q`. -/
 def Draw (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
     (Y e H δ r z q w : ZFSet.{u}) : Prop :=
-  ∃ a ∈ b3FinSubsetsIn V δ, (∃ i ∈ q, row r a i) ∧ Chosen V D Y e H a z q w
+  ∃ a ∈ finSubsetsIn V δ, (∃ i ∈ q, row r a i) ∧ Chosen V D Y e H a z q w
 
 /-- Pack a draw from a single prescription as a test on one configuration. -/
 def Packed (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
@@ -54,14 +54,14 @@ def Packed (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
 theorem draw_test (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
     (D : Params M) (hy : Y ∈ V) (he : e ∈ V) (hi : IsInjection (pool V) ZFSet.omega e)
     (hH : H ∈ B) (hδ : δ ∈ aleph1In V) (hr : r ∈ V)
-    (hf : IsInjection (b3FinSubsetsIn V δ) ZFSet.omega r) :
+    (hf : IsInjection (finSubsetsIn V δ) ZFSet.omega r) :
     Ternary S B (Draw V D Y e H δ r) := by
   have h := F.alg
   have hS := hs.domain
   have hh := trans hs.tests hH
   have hp := pool_mem (V := V)
   have hd := trans aleph1In_mem hδ
-  have ha := b3FinSubsetsIn_mem hd
+  have ha := finSubsetsIn_mem hd
   have hu : Definable2 V (Packed V D S Y e H r) := by
     unfold Packed Chosen first OptionAt row
     zfdef [accept_def hmv D hy]
@@ -90,25 +90,25 @@ theorem draw_test (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
 /-- Use all letters in the pieces drawn at this cutoff. -/
 def sample (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
     (Y e H δ r z q l : ZFSet.{u}) : Prop :=
-  ∃ j ∈ ZFSet.omega, ∃ O ∈ b3FinSubsetsIn V ZFSet.omega,
+  ∃ j ∈ ZFSet.omega, ∃ O ∈ finSubsetsIn V ZFSet.omega,
     Draw V D Y e H δ r z q (ZFSet.pair j O) ∧ ∃ d ∈ O, Paired j d l
 
 /-- Membership in the sample is measurable. -/
 theorem sample_test (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
     (D : Params M) (hy : Y ∈ V) (he : e ∈ V) (hi : IsInjection (pool V) ZFSet.omega e)
     (hH : H ∈ B) (hδ : δ ∈ aleph1In V) (hr : r ∈ V)
-    (hf : IsInjection (b3FinSubsetsIn V δ) ZFSet.omega r) :
+    (hf : IsInjection (finSubsetsIn V δ) ZFSet.omega r) :
     Ternary S B (sample V D Y e H δ r) := by
   have h := F.alg
   have hω := F.naturals
-  have ho := hs.countable h (b3FinSubsetsIn_mem omega_mem)
+  have ho := hs.countable h (finSubsetsIn_mem omega_mem)
     (fin_countable omega_mem isCountableIn_omega) (fin_sub V h.toDomain)
   unfold sample
   trace_def h [draw_test hmv F hs D hy he hi hH hδ hr hf, paired_test h hs]
 
 /-- Each requested prescription contributes its chosen piece at all late cutoffs. -/
 theorem sample_tail (hc : Closed V D S Y e H δ) (hz : z ∈ S) (hd : δ ∈ V)
-    (hf : IsInjection (b3FinSubsetsIn V δ) ZFSet.omega r)
+    (hf : IsInjection (finSubsetsIn V δ) ZFSet.omega r)
     (ht : ∀ a, Small δ a → ∀ n : ℕ, ∃ j O,
       Chosen V D Y e H a z (zfNat n) (ZFSet.pair (zfNat j) O))
     (hh : ∀ᶠ n in atTop, ∀ l ∈ ZFSet.omega, sample V D Y e H δ r z (zfNat n) l → R l) :

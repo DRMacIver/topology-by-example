@@ -157,7 +157,7 @@ private theorem hasInjectionIn_of_encard {Y : ZFSet.{u}} (hY : Y ∈ V) {k : ℕ
       exact ⟨x'.property, rfl⟩
     · rintro ⟨h, rfl⟩
       exact ⟨⟨x, h⟩, Finset.mem_attach _ _, rfl⟩
-  have hgV : g ∈ V := trans (b3FinSubsetsIn_mem (prod_mem hY hk)) hg
+  have hgV : g ∈ V := trans (finSubsetsIn_mem (prod_mem hY hk)) hg
   refine ⟨g, hgV, ⟨fun z hz ↦ ?_, fun x hx ↦ ?_⟩, fun x _ y _ z _ h1 h2 ↦ ?_⟩
   · obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp ((hgi z).mp hz)
     exact ZFSet.pair_mem_prod.mpr ⟨hm x, hlt x⟩

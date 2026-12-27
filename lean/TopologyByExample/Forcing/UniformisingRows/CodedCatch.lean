@@ -53,7 +53,7 @@ of the two ways. -/
 private theorem exists_covers_or_bounds_coded {V N : Set ZFSet.{u}} [TransitiveModel V]
     [TransitiveModel N] (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V) (hd : d.In N)
     (hW : d.W = aleph1In N) (hZ : d.Z = powersetIn V ZFSet.omega)
-    (hF : d.F = b3FinSubsetsIn V ZFSet.omega) {j T e H : ZFSet.{u}} (hj : j ∈ N)
+    (hF : d.F = finSubsetsIn V ZFSet.omega) {j T e H : ZFSet.{u}} (hj : j ∈ N)
     (hJ : IsJoin d j) (Q : ForcingPoset N) (hQ : HasCCC N Q) (hQP : Q.P = d.W) (hT : T ∈ N)
     (hI : I ∈ N) (hIc : IsCountableIn N (ZFSet.prod I d.F)) (hr : r ∈ N) (hEI : ∀ e ∈ E, e ⊆ I)
     (hTd : ∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ Q.le → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T)
@@ -131,7 +131,7 @@ spines in the ground model, with labels in `V`, then they do so in the extension
 theorem catchesLabelled_extend_coded {V : Set ZFSet.{u}} [TransitiveModel V] (hV : V ⊆ M.carrier)
     (h1V : aleph1In M.carrier = aleph1In V) (hd : d.In M.carrier)
     (hW : d.W = aleph1In M.carrier) (hZ : d.Z = powersetIn V ZFSet.omega)
-    (hF : d.F = b3FinSubsetsIn V ZFSet.omega) {j : ZFSet.{u}} (hj : j ∈ M.carrier)
+    (hF : d.F = finSubsetsIn V ZFSet.omega) {j : ZFSet.{u}} (hj : j ∈ M.carrier)
     (hJ : IsJoin d j) (hFb : ∀ O ∈ d.F, ∃ k ∈ ZFSet.omega.{u}, O ⊆ k)
     (hFs : ∀ y ∈ d.Z, ∀ k ∈ ZFSet.omega.{u}, k \ y ∈ d.F) {H : ZFSet.{u}} (hH : H ∈ V)
     (hI : I ∈ M.carrier) (hIc : IsCountableIn M.carrier (ZFSet.prod I d.F))

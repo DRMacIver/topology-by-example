@@ -34,13 +34,13 @@ section
 
 /-- Some countable transitive model satisfies `𝔰 = ℵ₁`, `𝔭 = 𝔠`, `MA(σ-centred)` and `¬ MA(ℵ₁)`. The
 proof takes a model of CH. -/
-theorem exists_ctm_model1_batch2_axioms :
+theorem exists_ctm_ch_centredMartin :
     ∃ M : CTM.{u},
       SplittingNumberEqAleph1In M.carrier ∧
       PseudoIntersectionNumberEqContinuumIn M.carrier ∧
       MartinAxiomSigmaCentredIn M.carrier ∧
       ¬ MartinAxiomAleph1In M.carrier := by
-  obtain ⟨M, hCH, _⟩ := exists_ctm_model1_L_profile.{u}
+  obtain ⟨M, hCH, _⟩ := exists_ctm_constructible_profile.{u}
   exact ⟨M,
     chIn_implies_splittingNumberEqAleph1In hCH,
     chIn_implies_pseudoIntersectionNumberEqContinuumIn hCH,
@@ -49,7 +49,7 @@ theorem exists_ctm_model1_batch2_axioms :
 
 /-- Some countable transitive model satisfies `𝔰 = ℵ₁`, `¬ (𝔭 = 𝔠)`, `¬ MA(σ-centred)` and
 `¬ MA(ℵ₁)`. The proof adds `ℵ₂` Cohen reals to a model of GCH. -/
-theorem exists_ctm_model2_batch2_axioms :
+theorem exists_ctm_cohen_centredMartin :
     ∃ M : CTM.{u},
       SplittingNumberEqAleph1In M.carrier ∧
       ¬ PseudoIntersectionNumberEqContinuumIn M.carrier ∧
@@ -74,13 +74,13 @@ theorem exists_ctm_model2_batch2_axioms :
 
 /-- Some countable transitive model satisfies `¬ (𝔰 = ℵ₁)`, `𝔭 = 𝔠`, `MA(σ-centred)` and `MA(ℵ₁)`.
 The proof takes a model of `MA(ℵ₁)` with `𝔠 = ℵ₂`. -/
-theorem exists_ctm_model4_batch2_axioms :
+theorem exists_ctm_martin_centredMartin :
     ∃ M : CTM.{u},
       ¬ SplittingNumberEqAleph1In M.carrier ∧
       PseudoIntersectionNumberEqContinuumIn M.carrier ∧
       MartinAxiomSigmaCentredIn M.carrier ∧
       MartinAxiomAleph1In M.carrier := by
-  obtain ⟨M, _, hC2, _, _, _, _, _, _, _, _, _, _, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{u}
+  obtain ⟨M, _, hC2, _, _, _, _, _, _, _, _, _, _, hMA⟩ := exists_ctm_ma_aleph1_profile.{u}
   have hMAS := martinAxiomAleph1In_and_continuumEqAleph2In_implies_martinAxiomSigmaCentredIn hMA hC2
   exact ⟨M,
     martinAxiomAleph1In_implies_not_splittingNumberEqAleph1In hMA,

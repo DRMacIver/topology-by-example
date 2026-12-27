@@ -167,7 +167,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- The code of a finite set of indices. -/
 theorem exists_code {o d : Ordinal.{u}} (ho : o.toZFSet ∈ M) (hd : d ≤ o)
     (s : Finset (Ordinal.{u} × ℕ)) (hs : ∀ p ∈ s, p.1 < d) :
-    ∃ z ∈ nsvFinSubsetsIn M (ZFSet.prod o.toZFSet ZFSet.omega), Below z d.toZFSet ZFSet.omega ∧
+    ∃ z ∈ finSubsetsIn M (ZFSet.prod o.toZFSet ZFSet.omega), Below z d.toZFSet ZFSet.omega ∧
       ∀ (a : Ordinal.{u}) (k : ℕ), ZFSet.pair a.toZFSet (zfNat k) ∈ z ↔ (a, k) ∈ s := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hm {p : Ordinal.{u} × ℕ} (hp : p ∈ s) :
@@ -179,7 +179,7 @@ theorem exists_code {o d : Ordinal.{u}} (ho : o.toZFSet ∈ M) (hd : d ≤ o)
     (s.finite_toSet.image _) (by
       rintro _ ⟨p, hp, rfl⟩
       exact pair_mem (trans ho (hm hp).2) (trans hw (zfNat_mem_omega _)))
-  refine ⟨z, (mem_nsvFinSubsetsIn (prod_mem ho hw)).mpr ⟨hz, fun p hp ↦ ?_, hzf⟩,
+  refine ⟨z, (mem_finSubsetsIn (prod_mem ho hw)).mpr ⟨hz, fun p hp ↦ ?_, hzf⟩,
     fun p hp ↦ ?_, fun a k ↦ (hzm _).trans ⟨?_, fun h ↦ ⟨_, h, rfl⟩⟩⟩
   · obtain ⟨q, hq, rfl⟩ := (hzm _).mp hp
     exact ZFSet.pair_mem_prod.mpr ⟨(hm hq).2, zfNat_mem_omega _⟩
@@ -190,10 +190,10 @@ theorem exists_code {o d : Ordinal.{u}} (ho : o.toZFSet ∈ M) (hd : d ≤ o)
     exact (Prod.ext (Ordinal.toZFSet_injective h₁) (zfNat_injective h₂) : p = (a, k)) ▸ hp
 
 /-- The finite set of indices coded by a set. -/
-theorem exists_decode {A z : ZFSet.{u}} (hA : A ∈ M) (hz : z ∈ nsvFinSubsetsIn M A) :
+theorem exists_decode {A z : ZFSet.{u}} (hA : A ∈ M) (hz : z ∈ finSubsetsIn M A) :
     ∃ s : Finset (Ordinal.{u} × ℕ), ∀ (a : Ordinal.{u}) (k : ℕ),
       ZFSet.pair a.toZFSet (zfNat k) ∈ z ↔ (a, k) ∈ s := by
-  have hf := CohenSymmetry.finite_out ((mem_nsvFinSubsetsIn hA).mp hz).2.2
+  have hf := CohenSymmetry.finite_out ((mem_finSubsetsIn hA).mp hz).2.2
   have hf' : Set.Finite {p : Ordinal.{u} × ℕ | ZFSet.pair p.1.toZFSet (zfNat p.2) ∈ z} := by
     refine Set.Finite.preimage (f := fun p : Ordinal.{u} × ℕ ↦
       ZFSet.pair p.1.toZFSet (zfNat p.2)) (fun p _ q _ he ↦ ?_) hf
@@ -222,7 +222,7 @@ theorem stageIn_iff (ho : o.toZFSet ∈ M) (hd : d < o)
     (hy : y ⊆ ZFSet.prod ZFSet.omega o.toZFSet)
     (hr : ∀ a n b, Nb r a n b → b ∈ o.toZFSet)
     (hrr : ∀ a < d, ∀ n : ℕ, Nb r a.toZFSet (zfNat n) a.toZFSet) :
-    StageIn ZFSet.omega o.toZFSet H (nsvFinSubsetsIn M (ZFSet.prod o.toZFSet ZFSet.omega))
+    StageIn ZFSet.omega o.toZFSet H (finSubsetsIn M (ZFSet.prod o.toZFSet ZFSet.omega))
       d.toZFSet r y ↔ IsStage (sys r) (listed H) d (rowOf y) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hyo {n : ℕ} {b : Ordinal.{u}} (h : b ∈ rowOf y n) : b.toZFSet ∈ o.toZFSet :=

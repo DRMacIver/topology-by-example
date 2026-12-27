@@ -71,9 +71,9 @@ theorem exists_ctm_noSouslin_noQSet_tracedFiltration :
   have h1W : ({∅} : ZFSet.{u}) ⊆ aleph1In M.carrier := fun x hx ↦
     (ZFSet.mem_singleton.mp hx) ▸ omega_subset_alephNatIn 1 (zfNat_mem_omega 0)
   obtain ⟨B, hBn, hBr⟩ := Book.exists_nice (d := d)
-    (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (I := I) M hGCH True (by
+    (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (I := I) M hGCH True (by
       simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-      exact ⟨hW, hd.Z, hd.F, b3FinSubsetsIn_mem hW, hI, omega_mem, empty_mem _, prod_mem hW hI⟩)
+      exact ⟨hW, hd.Z, hd.F, finSubsetsIn_mem hW, hI, omega_mem, empty_mem _, prod_mem hW hI⟩)
   have hready : B.Ready d I True :=
     { data := hd
       index := rfl

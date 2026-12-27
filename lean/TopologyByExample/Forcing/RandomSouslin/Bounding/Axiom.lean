@@ -241,7 +241,7 @@ private theorem exists_book_default {M : Set ZFSet.{u}} [TransitiveModel M]
   let Choose (α l F : ZFSet.{u}) : Prop := Good α l F ∨ (¬ ∃ F' ∈ M, Good α l F') ∧ F = F₀
   have hC : Definable3 M Choose :=
     DefinablePred.or hG (hE.not.and (DefinablePred.eq_const (trans hN hF₀) 2))
-  obtain ⟨book, hb, hbf, hbs⟩ := b3_exists_dynamic_fsBook hC fun α _ l _ ↦ by
+  obtain ⟨book, hb, hbf, hbs⟩ := exists_dynamic_fsBook hC fun α _ l _ ↦ by
     by_cases h : ∃ F' ∈ M, Good α l F'
     · obtain ⟨F, hF, hFG⟩ := h
       refine ⟨F, ⟨hFG.2.1, .inl hFG⟩, fun F' ⟨_, h'⟩ ↦ ?_⟩

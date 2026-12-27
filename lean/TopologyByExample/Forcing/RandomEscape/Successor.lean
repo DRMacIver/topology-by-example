@@ -192,7 +192,7 @@ theorem hits_succ (M : CTM.{u}) {book eBook β U : ZFSet.{u}}
   obtain ⟨m, hm, hNm, K₀, hK₀, wV, hwV, hInV, w₁, hw₁, hw₁w₀, hw₁wV, hc⟩ :=
     hhit w₀ hw₀ N hNW
   obtain ⟨F, hFFin, S, hSFin, hSFromF, hWCov⟩ := hV m hm K₀ hK₀ wV hwV hInV
-  obtain ⟨hSM, hSSub, hSFinIn⟩ := (mem_b3FinSubsetsIn aleph1In_mem).mp hSFin
+  obtain ⟨hSM, hSSub, hSFinIn⟩ := (mem_finSubsetsIn aleph1In_mem).mp hSFin
   have h₁₀ := (mem_fsIterLe_iff_aleph2 hβSub hβM hw₁ hw₀).mpr hw₁w₀
   have h₁V := (mem_fsIterLe_iff_aleph2 hβSub hβM hw₁ hwV).mpr hw₁wV
   -- In a generic extension through w₁ both covers hold on the same cylinder.
@@ -204,7 +204,7 @@ theorem hits_succ (M : CTM.{u}) {book eBook β U : ZFSet.{u}}
   obtain ⟨ξ, hξS, hμ⟩ := overlap (e := apply eBook β) (G := genericSet P K') (ξ := ξp)
     hs hSFinIn hMeasP hMeasS
   obtain ⟨k, hk, r, hr, hInF, hwVr, hξr⟩ := hSFromF ξ hξS
-  have hInU := ((mem_b3FinSubsetsIn hUM).mp hFFin).2.1 hInF
+  have hInU := ((mem_finSubsetsIn hUM).mp hFFin).2.1 hInF
   obtain ⟨ζ, hζ, v, hv, hvp, hvξ⟩ := common_label M hBookM hBookFunc hβ2 (apply_mem heBookM hβM)
     (heBookSpec β hβ2) hξp (hSSub hξS) hK' hμ
   -- Append the common label below w₁. The resulting condition also extends p and r.

@@ -35,10 +35,10 @@ open RowHitting (TotallyProper)
 /-- Forcing with a Souslin tree is totally proper. -/
 theorem totallyProper_souslinTree {V : Set ZFSet.{u}} [TransitiveModel V] {S : ZFSet.{u}}
     (hS : S ∈ V) (hT : IsBinarySouslinTreeIn V S) :
-    TotallyProper V (b3SouslinTreePoset S hS hT) := by
+    TotallyProper V (souslinTreePoset S hS hT) := by
   intro θ hθ hr h1 hp N hn hP hl t ht htN
-  have hle (s t : ZFSet.{u}) := b3SouslinTreePoset_le_iff hS hT (s := s) (t := t)
-  obtain ⟨y, -, hyt, -, hy⟩ := isProperIn_of_hasCCC _ (b3SouslinTreePoset_hasCCC S hS hT)
+  have hle (s t : ZFSet.{u}) := souslinTreePoset_le_iff hS hT (s := s) (t := t)
+  obtain ⟨y, -, hyt, -, hy⟩ := isProperIn_of_hasCCC _ (souslinTreePoset_hasCCC S hS hT)
     θ hθ hr h1 hp N hn hP hl t ht htN
   have hNV : N ∈ V := hn.1
   obtain ⟨z, hz, hyz, h⟩ := hT.exists_settling hS hNV hn.2.1

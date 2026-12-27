@@ -87,20 +87,20 @@ theorem MeetFor.pseudo {W : ZFSet.{u}} (h : MeetFor N W (IsSigmaCentredIn N))
   have hi := hasInjectionIn_of_subset hw hw2
   have hWW := prod_mem hW hW
   have hp := hasInjectionIn_card_prod_self hW hc hw2
-  let Q := b2MathiasPrikryPoset N 𝓕 hf
+  let Q := mathiasPrikryPoset N 𝓕 hf
   have hF := finSubsetsIn_mem hf
   have hs := finSubsetsIn_mem hw
   have hQ : HasInjectionIn N Q.P W :=
     hasInjectionIn_trans Q.P_mem hWW hW (hasInjectionIn_prod_map hs hF hW hW
-      (b3_hasInjectionIn_finSubsetsIn hw hW hc hw2 hi)
-      (b3_hasInjectionIn_finSubsetsIn hf hW hc hw2 hfi)) hp
+      (hasInjectionIn_finSubsetsIn hw hW hc hw2 hi)
+      (hasInjectionIn_finSubsetsIn hf hW hc hw2 hfi)) hp
   have hA := prod_mem hf hw
   have hAi := hasInjectionIn_trans hA hWW hW (hasInjectionIn_prod_map hf hw hW hW hfi hi) hp
   let D (i p : ZFSet.{u}) := ∃ a ∈ 𝓕, ∃ n ∈ ZFSet.omega, i = ZFSet.pair a n ∧
     ∃ s ∈ finSubsetsIn N ZFSet.omega, ∃ F ∈ finSubsetsIn N 𝓕,
       p = ZFSet.pair s F ∧ a ∈ F ∧ ∃ m ∈ s, n ∈ m
   have hd : Definable2 N D := by zfdef
-  obtain ⟨H, hH, hHQ, hdir, hmeet⟩ := h Q (b2MathiasPrikryPoset_isSigmaCentred hf)
+  obtain ⟨H, hH, hHQ, hdir, hmeet⟩ := h Q (mathiasPrikryPoset_isSigmaCentred hf)
     hQ _ hA hAi D hd fun i hi p hp ↦ by
       obtain ⟨a, ha, n, hn, rfl⟩ := ZFSet.mem_prod.mp hi
       obtain ⟨s, hs, F, hF, rfl⟩ := ZFSet.mem_prod.mp hp
@@ -117,7 +117,7 @@ theorem MeetFor.pseudo {W : ZFSet.{u}} (h : MeetFor N W (IsSigmaCentredIn N))
           (fun h ↦ hsw h), isFiniteIn_insert (trans hw hm) hsN hsf'⟩
       refine ⟨_, ZFSet.pair_mem_prod.mpr ⟨hs', hF'⟩, ⟨a, ha, n, hn, rfl, _, hs', _, hF', rfl,
         ZFSet.mem_insert _ _, m, ZFSet.mem_insert _ _, hnm⟩,
-        (b2MathiasPrikryPoset_le_iff hf _ _ _ _).mpr ⟨hs', hF', hs, hF,
+        (mathiasPrikryPoset_le_iff hf _ _ _ _).mpr ⟨hs', hF', hs, hF,
           fun _ h ↦ ZFSet.mem_insert_of_mem _ h, fun _ h ↦ ZFSet.mem_insert_of_mem _ h, ?_⟩⟩
       intro b hb hbs x hx
       rcases ZFSet.mem_insert_iff.mp hb with rfl | hb
@@ -141,8 +141,8 @@ theorem MeetFor.pseudo {W : ZFSet.{u}} (h : MeetFor N W (IsSigmaCentredIn N))
     obtain ⟨-, t, -, G, -, hq, hnt⟩ := ZFSet.mem_sep.mp hn
     obtain ⟨r, hr, hrp, hrq⟩ := hdir _ hp _ hq
     obtain ⟨u, -, B, -, rfl⟩ := ZFSet.mem_prod.mp (hHQ hr)
-    have h₁ := (b2MathiasPrikryPoset_le_iff hf _ _ _ _).mp hrp
-    have h₂ := (b2MathiasPrikryPoset_le_iff hf _ _ _ _).mp hrq
+    have h₁ := (mathiasPrikryPoset_le_iff hf _ _ _ _).mp hrp
+    have h₂ := (mathiasPrikryPoset_le_iff hf _ _ _ _).mp hrq
     exact h₁.2.2.2.2.2.2 n (h₂.2.2.2.2.1 hnt)
       (fun h ↦ ZFSet.mem_irrefl _ (ZFSet.mem_sUnion.mpr ⟨n, h, hsn⟩)) a haf
 

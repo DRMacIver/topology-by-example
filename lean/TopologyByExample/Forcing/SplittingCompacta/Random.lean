@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SplittingCompacta.Over
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomExtension.Splitting
@@ -412,6 +412,6 @@ theorem randomPoset_cardinal_supportedSplittingIn (hκ : κ ∈ M.carrier)
         (hasInjectionIn_card_prod_self hκ hcard hω))
   obtain ⟨π, hπ, hπi, hπω⟩ := exists_digits hκ hcard h2
   exact randomPoset_supportedSplittingIn M hκ hω hπ hπi hπω hG
-    (b3_ch_ccc_powerset_omega_bound M P (randomPoset_hasCCC hκ hω) hκ hω hF hP hG)
+    (ch_ccc_powerset_omega_bound M P (randomPoset_hasCCC hκ hω) hκ hω hF hP hG)
 
 end TopologyByExample.Forcing.SplittingCompacta

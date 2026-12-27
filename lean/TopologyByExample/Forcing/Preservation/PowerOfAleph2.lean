@@ -32,7 +32,7 @@ section
 
 /-- In any forcing extension `M[G]` where `poset.P` injects into `κ` (`κ` an infinite cardinal in
 `M`), `𝒫^{M[G]}(κ)` injects into `𝒫^M(κ)`. -/
-theorem b3_powerset_le_ground_of_inj (M : CTM.{u}) (poset : ForcingPoset M.carrier)
+theorem powerset_le_ground_of_inj (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric poset G) {κ : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hκCard : IsCardinalIn M.carrier κ) (hWκ : ZFSet.omega.{u} ⊆ κ)
     (hPInj : HasInjectionIn M.carrier poset.P κ) :
@@ -56,7 +56,7 @@ theorem b3_powerset_le_ground_of_inj (M : CTM.{u}) (poset : ForcingPoset M.carri
     (hSub (TransitiveModel.powersetIn_mem hκM)) hBound ⟨e, hSub heM, heInj⟩
 
 /-- If `𝔠 = ℵ₂` and `𝒫(ℵ₂)` injects into `ℵ_k` in `M`, then `¬ (ℵ_ω ≤ 2^𝔠)`. -/
-theorem b3_not_powerContinuumGeAlephOmega_of_alephNat {M : Set ZFSet.{u}}
+theorem not_powerContinuumGeAlephOmega_of_alephNat {M : Set ZFSet.{u}}
     [TransitiveModel M] {k : ℕ} (hC2 : ContinuumEqAleph2In M)
     (hPow2ToK : HasInjectionIn M (TransitiveModel.powersetIn M (aleph2In M)) (alephNatIn M k)) :
     ¬ PowerContinuumGeAlephOmegaIn M := by
@@ -80,7 +80,7 @@ theorem b3_not_powerContinuumGeAlephOmega_of_alephNat {M : Set ZFSet.{u}}
   exact not_hasInjectionIn_cardSuccIn (alephNatIn_mem k) hSuccToK
 
 /-- If `M₀` satisfies GCH, then `2 ^ ℵ₂ ≤ ℵ₅` in the extension of `M₀` by `Add(ω₁, ℵ₃)`. -/
-theorem b3_addOmega1_aleph3_pow2_le_aleph5 (M₀ : CTM.{u}) (hGCH₀ : GCHIn M₀.carrier)
+theorem addOmega1_aleph3_pow2_le_aleph5 (M₀ : CTM.{u}) (hGCH₀ : GCHIn M₀.carrier)
     {G₁ : Set ZFSet.{u}}
     (hG₁ : IsGeneric (addOmega1Poset M₀.carrier (aleph3In M₀.carrier)
       (aleph3In_mem (M := M₀.carrier))) G₁) :

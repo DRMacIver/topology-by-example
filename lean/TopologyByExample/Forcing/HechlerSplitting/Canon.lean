@@ -449,8 +449,8 @@ theorem exists_coded_book (M : CTM.{u}) (hCH : CHIn M.carrier) {J : ZFSet.{u}}
     have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
       ccc_aleph1In_eq M _ hccc hK
     have hCH' : CHIn (M.extend _ hK).carrier := by
-      have := b3_ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
-        (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (b3_hasInjectionIn_fsDomain_aleph1 hα) hK
+      have := ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
+        (hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (hasInjectionIn_fsDomain_aleph1 hα) hK
       change HasInjectionIn _ (powersetIn _ ZFSet.omega) (aleph1In _)
       rwa [h1]
     obtain ⟨R, hR, hRs, h⟩ := exists_coded_copy (h1.symm ▸ hJi) hCH' (hsub hJ)

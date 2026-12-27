@@ -27,13 +27,13 @@ universe u
 
 namespace TopologyByExample.Forcing.PaddedMartin
 
-open TransitiveModel Frame HechlerSouslin CoherentTree
+open TransitiveModel FSFrame HechlerSouslin CoherentTree
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- At each stage the proposal is tested in that extension. -/
-def Book (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+def Book (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) (raw : ZFSet.{u}) : Prop :=
   ∀ α, ∀ hα : α ∈ I.L, HasCCC M.carrier (I.before hb hbf hα) ∧
     ∀ K, ∀ hK : IsGeneric (I.before hb hbf hα) K, Uses (M.extend _ hK).carrier
@@ -58,7 +58,7 @@ private theorem stage (hw : I.W = aleph3In M.carrier) {α : ZFSet.{u}} (hα : α
   rw [← h1] at hm
   have hQ := hm.ccc (Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hα)
     (apply_mem_codomain hbf hα) hg hK) (h1 ▸ sub_width hw)
-  refine prod_hasCCC_comm (b3_prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
+  refine prod_hasCCC_comm (prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
     (empty_mem _)), isCountableIn_singleton (singleton_mem (empty_mem _)), fun C hC ↦ ?_,
       fun p hp ↦ ⟨{∅}, ZFSet.mem_singleton.mpr rfl, hp⟩⟩ hQ)
   rw [ZFSet.mem_singleton.mp hC]
@@ -103,9 +103,9 @@ theorem Book.ccc (h : Book I hb hbf raw) (hw : I.W = aleph3In M.carrier) :
   I.ccc hb hbf _ _ fun β hβ _ ↦ stage hw hβ (h β hβ).1 (h β hβ).2
 
 /-- The order named at each stage is a preorder. -/
-theorem Book.good (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
+theorem Book.good [I.AllPreorders] (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
     I.Good α (I.le book α) (apply book α) := by
-  refine (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
+  refine AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
     (apply_mem_codomain hbf hα)).mpr fun K hK ↦ ?_
   let R := I.eval (apply book α) (genericSet (I.before hb hbf hα) K)
   have hits {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ R) := I.mem_eval.mp h
@@ -114,13 +114,13 @@ theorem Book.good (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
   exact ⟨hre, ht, fun x y z a b ↦ htr x (hits a).1 y (hits a).2.1 z (hits b).2.1 a b⟩
 
 /-- An empty proposal gives Hechler forcing. -/
-theorem Book.hechler (h : Book I hb hbf raw) {β : ZFSet.{u}} (hβ : β ∈ I.L)
+theorem Book.hechler [I.AllPreorders] (h : Book I hb hbf raw) {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (h0 : apply raw β = ZFSet.prod (ZFSet.prod I.W I.W) {∅}) :
     I.IsHechlerStage hb hbf hβ := by
   refine ⟨h.good hβ, fun K hK ↦ ?_⟩
   rcases (h β hβ).2 K hK with ⟨ha, -⟩ | ⟨-, hc⟩
   · have hz : ∅ ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
-    obtain ⟨hz, x, hx, -⟩ := ZFSet.mem_sep.mp (ha.1 _ hz)
+    obtain ⟨hz, x, hx, -⟩ := mem_nameValue.mp (ha.1 _ hz)
     have hf := ((mem_funsIn (prod_mem I.W_mem I.W_mem)
       (cntSubsetsIn_mem (I.conds_mem I.L_mem))).mp I.empty_nice).2
     rw [h0, apply_eq_of_mem (isFunction_of_isFunc hf)

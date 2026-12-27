@@ -50,7 +50,7 @@ structure IsOrderTable (V : Set ZFSet.{u}) [TransitiveModel V] (L D c z : ZFSet.
   colour : ZFSet.IsFunc (aleph1In V) ZFSet.omega c
   label : ZFSet.IsFunc (aleph1In V) (powersetIn V ZFSet.omega) z
   joint : ∀ ζ ∈ aleph1In V, ∀ η ∈ aleph1In V, ZFSet.pair ζ η ∈ L → ∀ n, ZFSet.pair η n ∈ c →
-    ∀ u, ZFSet.pair η u ∈ z → ∃ Q ∈ b3FinSubsetsIn V ZFSet.omega, Avoids Q u ∧
+    ∀ u, ZFSet.pair η u ∈ z → ∃ Q ∈ finSubsetsIn V ZFSet.omega, Avoids Q u ∧
       ∀ A : Set ZFSet.{u}, A.Finite → (∀ ξ ∈ A, ξ ∈ aleph1In V ∧ ZFSet.pair ξ n ∈ c ∧
         ∃ u, ZFSet.pair ξ u ∈ z ∧ Avoids Q u) → ∃ s ∈ aleph1In V, ZFSet.pair s ζ ∈ L ∧
           (∀ ξ ∈ A, ZFSet.pair s ξ ∈ L) ∧
@@ -122,10 +122,10 @@ theorem pull_func (h0 : ∅ ∈ O) (ht : ZFSet.IsFunc O Y t) :
 
 /-- The relation which tells which sets of numbers are disjoint from a finite set. -/
 noncomputable def avoidRel (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  ZFSet.pairSep Avoids (b3FinSubsetsIn V ZFSet.omega) (powersetIn V ZFSet.omega)
+  ZFSet.pairSep Avoids (finSubsetsIn V ZFSet.omega) (powersetIn V ZFSet.omega)
 
 theorem avoidRel_mem : avoidRel V ∈ V := by
-  refine pairSep_mem ?_ (b3FinSubsetsIn_mem omega_mem) (powersetIn_mem omega_mem)
+  refine pairSep_mem ?_ (finSubsetsIn_mem omega_mem) (powersetIn_mem omega_mem)
   exact ((PureDelta0.avoids 0 1).toDefinable2 (M := V) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl
 
 namespace IsOrderTable
@@ -210,7 +210,7 @@ theorem twist_joint (hζ : ζ ∈ aleph1In V) (hη : η ∈ aleph1In V)
     (hle : ZFSet.pair ζ η ∈ twist (aleph1In V) L D v) {u : ZFSet.{u}}
     (hn : ZFSet.pair η n ∈ pull (aleph1In V) D v c ZFSet.omega)
     (hu : ZFSet.pair η u ∈ pull (aleph1In V) D v z (powersetIn V ZFSet.omega)) :
-    ∃ Q ∈ b3FinSubsetsIn V ZFSet.omega, Avoids Q u ∧
+    ∃ Q ∈ finSubsetsIn V ZFSet.omega, Avoids Q u ∧
       ∀ A : Set ZFSet.{u}, A.Finite → (∀ ξ ∈ A, ξ ∈ aleph1In V ∧
         ZFSet.pair ξ n ∈ pull (aleph1In V) D v c ZFSet.omega ∧
         ∃ u, ZFSet.pair ξ u ∈ pull (aleph1In V) D v z (powersetIn V ZFSet.omega) ∧ Avoids Q u) →
@@ -232,7 +232,7 @@ theorem twist_joint (hζ : ζ ∈ aleph1In V) (hη : η ∈ aleph1In V)
 
 /-- The twist is linked. -/
 theorem linked {d : EscapeData.{u}} (hW : d.W = aleph1In V) (hZ : d.Z = powersetIn V ZFSet.omega)
-    (hF : d.F = b3FinSubsetsIn V ZFSet.omega) : Linked d (twist (aleph1In V) L D v)
+    (hF : d.F = finSubsetsIn V ZFSet.omega) : Linked d (twist (aleph1In V) L D v)
       (pull (aleph1In V) D v c ZFSet.omega)
       (pull (aleph1In V) D v z (powersetIn V ZFSet.omega)) := by
   refine ⟨?_, ?_, ?_⟩
@@ -252,7 +252,7 @@ theorem linked {d : EscapeData.{u}} (hW : d.W = aleph1In V) (hZ : d.Z = powerset
 /-- The twist is jointly linked. -/
 theorem jointlyLinked : JointlyLinked (aleph1In V) (twist (aleph1In V) L D v)
     (pull (aleph1In V) D v c ZFSet.omega) (pull (aleph1In V) D v z (powersetIn V ZFSet.omega))
-      (powersetIn V ZFSet.omega) (b3FinSubsetsIn V ZFSet.omega) (avoidRel V) where
+      (powersetIn V ZFSet.omega) (finSubsetsIn V ZFSet.omega) (avoidRel V) where
   color ξ hξ := by
     have hf := pull_func (D := D) (v := v) zero_mem h.colour
     obtain ⟨n, hn, -⟩ := hf.2 ξ hξ

@@ -143,7 +143,7 @@ private theorem exists_part (hX : X ∈ N) (hj : j ∈ N)
 
 /-- The square of a ccc colouring poset is ccc. -/
 theorem square_hasCCC {hX : X ∈ N} {hD : D ∈ N} (h : HasCCC N (colourPoset N X D hX hD)) :
-    HasCCC N (b3ProdPoset (colourPoset N X D hX hD) (colourPoset N X D hX hD)) := by
+    HasCCC N (prodPoset (colourPoset N X D hX hD) (colourPoset N X D hX hD)) := by
   intro A hA hanti
   have hw : (ZFSet.omega : ZFSet.{u}) ∈ N := omega_mem
   obtain ⟨j, hj, hji⟩ : HasInjectionIn N (ZFSet.prod ZFSet.omega ZFSet.omega) ZFSet.omega :=
@@ -183,7 +183,7 @@ theorem square_hasCCC {hX : X ∈ N} {hD : D ∈ N} (h : HasCCC N (colourPoset N
           ZFSet.pair (ZFSet.pair n i) m ∈ j := by
       obtain ⟨m, hm, -⟩ := hji.1.2 _ (ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩)
       exact ⟨m, (ZFSet.pair_mem_prod.mp (hji.1.1 hm)).2, hm⟩
-    refine (b3ProdPoset_compat_iff hp hq hp' hq').mpr ⟨?_, ?_⟩
+    refine (prodPoset_compat_iff hp hq hp' hq').mpr ⟨?_, ?_⟩
     · obtain ⟨s, hs1, hst⟩ := exists_part hX hj hji h0w ht
       have hsub {p q r : ZFSet.{u}} (hp : p ∈ P) (hs : Splits X j p q r) (hrt : r ⊆ t) :
           p ⊆ s := fun z hz ↦ by
@@ -257,7 +257,7 @@ products have filters for `ℵ₁` dense sets. -/
 theorem IsColourPair.not_existsBinarySouslinTreeIn {N : CTM.{u}} {D : Bool → ZFSet.{u}}
     (hD : IsColourPair N.carrier D)
     (hF : ∀ Q : ForcingPoset N.carrier, HasInjectionIn N.carrier Q.P (aleph1In N.carrier) →
-      (∀ i, HasCCC N.carrier (b3ProdPoset Q (colPoset N.carrier (D i) (hD.mem i)))) →
+      (∀ i, HasCCC N.carrier (prodPoset Q (colPoset N.carrier (D i) (hD.mem i)))) →
         HasFilters N.carrier Q) : ¬ ExistsBinarySouslinTreeIn N.carrier := by
   rintro ⟨T, hTN, hT⟩
   have hi := (souslinTree_empty_and_inj hTN hT).2

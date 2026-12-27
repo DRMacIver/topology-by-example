@@ -55,7 +55,7 @@ variable (S : Tame V X U A)
 include S
 
 /-- A box contains the closure of a box around each of its points. -/
-theorem exists_nest (hv : v ∈ b3FinSubsetsIn V X) (ht : t ∈ tuples V X v) (hw : w ⊆ v)
+theorem exists_nest (hv : v ∈ finSubsetsIn V X) (ht : t ∈ tuples V X v) (hw : w ⊆ v)
     (he : e ∈ tuples V X w) (h : Within V X U t ∅ e) :
     ∃ o ∈ tuples V X v, Within V X U t ∅ o ∧ Inside V X U A o ∅ e := by
   have hX := S.index_mem
@@ -75,7 +75,7 @@ theorem exists_nest (hv : v ∈ b3FinSubsetsIn V X) (ht : t ∈ tuples V X v) (h
   exact (hP i hi).2 hiw
 
 /-- For a single box and a limit number a smaller number suffices. -/
-theorem exists_height (hv : v ∈ b3FinSubsetsIn V X) (hz : z ∈ aleph1In V) (hl : Lim z)
+theorem exists_height (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) (hl : Lim z)
     (hb : b ∈ tuples V X v) (ho : o ∈ tuples V X v) (he : e ∈ boxes V X)
     (hoe : Inside V X U A o ∅ e) (h : Inside V X U A b z o) :
     ∃ y ∈ z, Inside V X U A b y e := by
@@ -98,7 +98,7 @@ theorem exists_height (hv : v ∈ b3FinSubsetsIn V X) (hz : z ∈ aleph1In V) (h
 
 /-- **Boxes of a submodel.** -/
 theorem exists_box_model (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK : A ∈ K)
-    (hv : v ∈ b3FinSubsetsIn V X) (hvK : v ⊆ K) (hz : z ∈ aleph1In V) (hzK : z ∈ K) (hl : Lim z)
+    (hv : v ∈ finSubsetsIn V X) (hvK : v ⊆ K) (hz : z ∈ aleph1In V) (hzK : z ∈ K) (hl : Lim z)
     (ho : o ∈ tuples V X v) (hb : b ∈ tuples V X v)
     (h : ∀ i ∈ v, ∃ x ∈ aleph1In V, At A i z x ∧ At U i (apply o i) x ∧ At U i (apply b i) x) :
     ∃ d ∈ tuples V X v, d ∈ K ∧ Meets V X U A z d ∧ ∃ y ∈ z, Inside V X U A d y o ∧

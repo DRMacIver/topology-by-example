@@ -31,25 +31,6 @@ open TransitiveModel
 
 namespace Hechler
 
-theorem delta0_isRestrict (r q δ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    ρ r ⊆ ρ q ∧ ∀ z ∈ ρ q, z ∈ ρ r ↔ ∃ a b, z = ZFSet.pair a b ∧ a ∈ ρ δ) :=
-  (PureDelta0.subset r q).and (PureDelta0.ball q ((PureDelta0.mem 0 (r + 1)).iff
-    (PureDelta0.bex_pair 0 (PureDelta0.mem 1 (δ + 3)))))
-
-theorem isRestrict_iff {r q δ : ZFSet.{u}} :
-    (r ⊆ q ∧ ∀ z ∈ q, z ∈ r ↔ ∃ a b, z = ZFSet.pair a b ∧ a ∈ δ) ↔ r = restrict q δ := by
-  have h (z : ZFSet.{u}) : z ∈ restrict q δ ↔ z ∈ q ∧ ∃ a b, z = ZFSet.pair a b ∧ a ∈ δ := by
-    rw [mem_restrict]
-    exact and_congr_right fun _ ↦ ⟨fun ⟨a, ha, b, h⟩ ↦ ⟨a, b, h, ha⟩,
-      fun ⟨a, b, h, ha⟩ ↦ ⟨a, ha, b, h⟩⟩
-  constructor
-  · rintro ⟨h1, h2⟩
-    ext z
-    rw [h]
-    exact ⟨fun hz ↦ ⟨h1 hz, (h2 z (h1 hz)).mp hz⟩, fun hz ↦ (h2 z hz.1).mpr hz.2⟩
-  · rintro rfl
-    exact ⟨fun z hz ↦ ((h z).mp hz).1, fun z hz ↦ (h z).trans (and_iff_right hz)⟩
-
 section Poset
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -75,7 +56,7 @@ theorem IsCode.exists_avoid {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : IsCode P 
     exact sep_mem_of_definable ((hraw.toDefinable1 (M := M) [ZFSet.omega, m, B, P.P, Γ, P.le] (by
       simp [omega_mem, trans omega_mem hm, hB, P.P_mem, h.mem, P.le_mem])).of_iff
         fun _ _ ↦ Iff.rfl) P.P_mem
-  obtain ⟨r, hr, hrp, hav'⟩ := b3_exists_cond_avoiding_of_generic P hG hp hE fun r hr hrG ↦ by
+  obtain ⟨r, hr, hrp, hav'⟩ := exists_cond_avoiding_of_generic P hG hp hE fun r hr hrG ↦ by
     obtain ⟨hrP, j, hj, hmj, hjB, q, hq, hjq, hle⟩ := ZFSet.mem_sep.mp hr
     exact hav j hj hmj hjB q (hG.upward hrG hq hle) hjq
   refine ⟨r, hr, hrp, fun j hj hmj hjB q hjq ⟨s, hs, hsr, hsq⟩ ↦ ?_⟩
@@ -95,7 +76,7 @@ theorem IsCode.exists_forces_often {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : Is
         ((PureDelta0.pair_mem 0 4 8).and (PureDelta0.pair_mem 0 1 8))).not))))
     exact sep_mem_of_definable ((hraw.toDefinable1 (M := M) [ZFSet.omega, P.P, Γ, P.le] (by
       simp [omega_mem, P.P_mem, h.mem, P.le_mem])).of_iff fun _ _ ↦ Iff.rfl) P.P_mem
-  obtain ⟨p, hp, -, hav⟩ := b3_exists_cond_avoiding_of_generic P hG hG.one_mem hE
+  obtain ⟨p, hp, -, hav⟩ := exists_cond_avoiding_of_generic P hG hG.one_mem hE
     fun r hr hrG ↦ by
       obtain ⟨-, m, hm, hno⟩ := ZFSet.mem_sep.mp hr
       obtain ⟨j, hj, hmj, q, hq, hjq⟩ := ho m hm
@@ -120,23 +101,22 @@ theorem exists_code_of_subset_omega {α x : ZFSet.{u}}
     ∃ Γ, IsCode (fsIterPoset M.carrier book hb hbf α hα) Γ ∧
       (∀ j ∈ ZFSet.omega.{u}, j ∈ x ↔ ∃ q ∈ G, ZFSet.pair j q ∈ Γ) ∧
       ∃ S ∈ M.carrier, IsCountableIn M.carrier S ∧ ∀ j q, ZFSet.pair j q ∈ Γ → dom q ⊆ S := by
-  obtain ⟨g, hg, hgx⟩ := b3_exists_fsCntFun_of_subset M hb hbf hα hG hx
-  have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hP2 : fsDomain M.carrier (aleph2In M.carrier) ∈ M.carrier := fsDomain_mem h2
   have hP := (fsIterPoset M.carrier book hb hbf α hα).P_mem
-  obtain ⟨hgM, hgf⟩ := (mem_funsIn h1 (cntSubsetsIn_mem hP2)).mp hg
-  obtain ⟨D, hD, hDm⟩ := exists_graph h1 hP hgM hgf
-  let Γ := D ∩ ZFSet.prod ZFSet.omega (fsDomain M.carrier α)
-  have hΓm (j q : ZFSet.{u}) : ZFSet.pair j q ∈ Γ ↔
-      j ∈ ZFSet.omega.{u} ∧ q ∈ fsDomain M.carrier α ∧ q ∈ apply g j := by
-    rw [ZFSet.mem_inter, hDm, ZFSet.pair_mem_prod]
-    exact ⟨fun h ↦ ⟨h.2.1, h.2.2, h.1.2.2⟩,
-      fun h ↦ ⟨⟨omega_subset_aleph1In h.1, h.2.1, h.2.2⟩, h.1, h.2.1⟩⟩
-  have hΓ : Γ ∈ M.carrier := inter_mem hD (prod_mem hw hP)
+  obtain ⟨τ, hτ, hτn, hτx⟩ := inter_mem hx (subset_genericExtension _ hG.one_mem hw)
+  obtain ⟨g, hg, -, hgx⟩ := (fsFrame M.carrier).exists_nice_name hb hbf hα
+    (fsIter_hasCCC M hb hbf α hα) hw hτ hτn
+  replace hgx := hgx G hG (hτx ▸ fun _ h ↦ (ZFSet.mem_inter.mp h).2)
+  replace hgx (j : ZFSet.{u}) (hj : j ∈ ZFSet.omega) :
+      j ∈ x ↔ ∃ q ∈ apply g j, q ∈ genericSet (fsIterPoset M.carrier book hb hbf α hα) G := by
+    rw [← and_iff_left (a := j ∈ x) hj, ← ZFSet.mem_inter, ← hτx, ← hgx, mem_nameValue]
+    exact and_iff_right hj
+  obtain ⟨hgM, hgf⟩ := (mem_funsIn hw (cntSubsetsIn_mem hP2)).mp hg
+  obtain ⟨Γ, hΓ, hΓm⟩ := exists_graph hw hP hgM hgf
   refine ⟨Γ, ⟨hΓ, fun j q h ↦ ⟨((hΓm j q).mp h).1, ((hΓm j q).mp h).2.1⟩⟩, fun j hj ↦ ?_, ?_⟩
-  · rw [hgx j (omega_subset_aleph1In hj)]
+  · rw [hgx j hj]
     constructor
     · rintro ⟨q, hq, hqG⟩
       have hqG := (mem_genericSet hG.subset).mp hqG
@@ -149,7 +129,7 @@ theorem exists_code_of_subset_omega {α x : ZFSet.{u}}
     have hQc : IsCountableIn M.carrier Q := by
       refine isCountableIn_sUnion_of_isCountableIn hF hFi fun s hs ↦ ?_
       obtain ⟨j, hj, rfl⟩ := hFe s hs
-      have hc := (mem_cntSubsetsIn hP2).mp (apply_mem_codomain hgf (omega_subset_aleph1In hj))
+      have hc := (mem_cntSubsetsIn hP2).mp (apply_mem_codomain hgf hj)
       exact hasInjectionIn_trans (trans hF hs) hc.1 hw (hasInjectionIn_of_subset (trans hF hs)
         fun q hq ↦ ((hΓm j q).mp (ZFSet.mem_sep.mp hq).2).2.2) hc.2.2
     let T := ZFSet.sep (fun p ↦ ∃ q ∈ Q, ∃ γ ∈ aleph2In M.carrier, p = ZFSet.pair q γ ∧ γ ∈ dom q)

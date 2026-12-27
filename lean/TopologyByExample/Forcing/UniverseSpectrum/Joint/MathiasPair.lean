@@ -33,9 +33,9 @@ open TransitiveModel UniverseProfile
 
 theorem strict_souslin {M : CTM.{u}} {S : ZFSet.{u}} (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     M.carrier ⊂ (M.extend _ hG).carrier := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   refine ⟨subset_genericExtension P hG.one_mem, fun hs ↦ ?_⟩
   obtain ⟨D, hD, -, hd, hno⟩ := hT.exists_not_filter hS
   have hmem : genericSet P G ∈ M.carrier := hs (genericSet_mem_genericExtension P hG.toIsFilter)
@@ -53,7 +53,7 @@ theorem next_of_pair (W : CTM.{u}) {s b d c n B P : Bool}
     (hB : B = true → b = true) (hP : P = false → d = true) :
     W.Next fun N ↦ TreeStep W N ∧ (withTree false s b d c n B P).Holds N.carrier := by
   obtain ⟨S, T, hS, hT, hSS, hTT, hc⟩ := hT
-  refine ⟨b3SouslinTreePoset S hS hSS, fun G hG ↦ ?_⟩
+  refine ⟨souslinTreePoset S hS hSS, fun G hG ↦ ?_⟩
   have hN := RemovesQSets.of_pair W hS hSS hG hT hTT hc
   have ht : TowerNumberEqAleph1In (W.extend _ hG).carrier := by
     by_contra hn

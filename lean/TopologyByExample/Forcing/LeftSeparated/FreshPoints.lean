@@ -856,15 +856,15 @@ private lemma exists_fresh_leftSepBase {Dp γ : ZFSet.{u}}
       hBaseE.2.2.2.2.2.1, hBaseE.2.2.2.2.2.2.1, fun _ _ _ _ _ _ h => (ZFSet.notMem_empty _ h).elim⟩
   exact ⟨D2, hD2Cnt, B2, hB2M, hγD2, hDisjD, hBase0, hBaseE⟩
 
-/-- Domain-extension density: every condition in `bucketDPoset M` extends to one whose domain
+/-- Domain-extension density: every condition in `leftSepBasePoset M` extends to one whose domain
 contains any prescribed `γ ∈ ω₂^M`. -/
-lemma exists_bucketD_extend_domain {p γ : ZFSet.{u}}
-    (hp : p ∈ (bucketDPoset M).P) (hγ : γ ∈ aleph2In M) :
-    ∃ q ∈ (bucketDPoset M).P, (bucketDPoset M).Le q p ∧
+lemma exists_leftSepBase_extend_domain {p γ : ZFSet.{u}}
+    (hp : p ∈ (leftSepBasePoset M).P) (hγ : γ ∈ aleph2In M) :
+    ∃ q ∈ (leftSepBasePoset M).P, (leftSepBasePoset M).Le q p ∧
       ∃ Dq Bq1 Bq2, q = ZFSet.pair Dq (ZFSet.pair Bq1 Bq2) ∧ γ ∈ Dq := by
-  obtain ⟨Dp, Bp1, Bp2, rfl, hCondP⟩ := mem_bucketDPoset_P.mp hp
+  obtain ⟨Dp, Bp1, Bp2, rfl, hCondP⟩ := mem_leftSepBasePoset_P.mp hp
   by_cases hIn : γ ∈ Dp
-  · exact ⟨ZFSet.pair Dp (ZFSet.pair Bp1 Bp2), hp, (bucketDPoset M).le_refl _ hp,
+  · exact ⟨ZFSet.pair Dp (ZFSet.pair Bp1 Bp2), hp, (leftSepBasePoset M).le_refl _ hp,
       Dp, Bp1, Bp2, rfl, hIn⟩
   · obtain ⟨D2, hD2, B2, hB2M, hγD2, hDisj, hBase0, hBaseE⟩ :=
       exists_fresh_leftSepBase hCondP.1 hγ hIn
@@ -872,12 +872,12 @@ lemma exists_bucketD_extend_domain {p γ : ZFSet.{u}}
       leftSep_disjoint_union hCondP.1 hD2 hCondP.2.1 hB2M hDisj hCondP.2.2.2.1 hBase0
     obtain ⟨_, hB2U, hBase2U, hLe2⟩ :=
       leftSep_disjoint_union hCondP.1 hD2 hCondP.2.2.1 hB2M hDisj hCondP.2.2.2.2 hBaseE
-    have hCondQ : IsBucketDCond M (Dp ∪ D2) (Bp1 ∪ B2) (Bp2 ∪ B2) :=
+    have hCondQ : IsLeftSepBaseCond M (Dp ∪ D2) (Bp1 ∪ B2) (Bp2 ∪ B2) :=
       ⟨hDU, hB1U, hB2U, hBase1U, hBase2U⟩
     refine ⟨ZFSet.pair (Dp ∪ D2) (ZFSet.pair (Bp1 ∪ B2) (Bp2 ∪ B2)),
-      mem_bucketDPoset_P.mpr ⟨_, _, _, rfl, hCondQ⟩, ?_,
+      mem_leftSepBasePoset_P.mpr ⟨_, _, _, rfl, hCondQ⟩, ?_,
       Dp ∪ D2, Bp1 ∪ B2, Bp2 ∪ B2, rfl, ZFSet.mem_union.mpr (Or.inr hγD2)⟩
-    rw [le_bucketDPoset_iff]
+    rw [le_leftSepBasePoset_iff]
     exact ⟨hCondP, hCondQ, hLe1, hLe2⟩
 
 end

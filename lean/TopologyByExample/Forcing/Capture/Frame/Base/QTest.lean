@@ -104,10 +104,10 @@ theorem enough_test (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
   have hd' : Definable2 V (fun a z ↦ ¬ Enough V D Y H a z) := by
     unfold Enough row
     zfdef [accept_def hmv D hy]
-  have ht := hs.union (b3FinSubsetsIn_mem hd) (fin_countable hd
+  have ht := hs.union (finSubsetsIn_mem hd) (fin_countable hd
     (isCountableIn_of_mem_aleph1In hδ)) hd' (by
       intro a ha
-      have ha' := trans (b3FinSubsetsIn_mem hd) ha
+      have ha' := trans (finSubsetsIn_mem hd) ha
       apply Unary.test
       unfold Enough
       trace_def h [accept_test hmv h hs D hy ha', binary_row h hH])
@@ -135,7 +135,7 @@ theorem positive (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
       (hv.aleph1.symm ▸ hc.count)) fun ρ hρ ↦ ?_
     let z := ρ 0
     have hz : z ∈ S := hρ 0
-    have hh' (n j : ℕ) {O : ZFSet.{u}} (ho : O ∈ b3FinSubsetsIn V ZFSet.omega) :
+    have hh' (n j : ℕ) {O : ZFSet.{u}} (ho : O ∈ finSubsetsIn V ZFSet.omega) :
         row H z (ZFSet.pair (zfNat n) (ZFSet.pair (zfNat j) O)) ↔
           ∀ d ∈ nums O, G z (letter j d) :=
       (hh z hz _ (h.nat (zfNat_mem_omega n)) _

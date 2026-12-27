@@ -178,7 +178,7 @@ theorem IsDirectedIdeal.exists_trace {K N : Set ZFSet.{u}} [TransitiveModel K] [
     exact isCountableIn_of_subset hxK (trans hw hδ) hxδ (isCountableIn_of_mem_aleph1In hδ)
   · obtain ⟨hew, hef⟩ := (mem_finSubsetsIn_iff hw).mp he
     exact hJm.mpr ⟨h.finite e ((mem_finSubsetsIn_iff hwN).mpr ⟨hew, hef⟩),
-      trans (b3FinSubsetsIn_mem hw) he⟩
+      trans (finSubsetsIn_mem hw) he⟩
   · -- a countable subfamily
     rcases (isCountableIn_iff_empty_or_surj hC).mp hCc with rfl | ⟨f, hf, hff, hfs⟩
     · exact ⟨∅, hJm.mpr ⟨h.finite ∅ ((mem_finSubsetsIn_iff hwN).mpr

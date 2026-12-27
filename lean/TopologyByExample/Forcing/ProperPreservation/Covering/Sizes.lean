@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
 public import TopologyByExample.Forcing.ProperPreservation.SlalomName
 import Mathlib.Data.Set.Finite.Powerset
+import Mathlib.Tactic.Linarith
 
 /-!
 # Catching functions by relations with small sections

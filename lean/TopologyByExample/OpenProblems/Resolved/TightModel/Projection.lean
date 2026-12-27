@@ -100,10 +100,10 @@ theorem cone (ht : T ∈ V) (hT : IsBinarySouslinTreeIn V T)
 theorem some_stationary {M : CTM.{u}} (ht : T ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier T)
     (hr : R ∈ M.carrier) (hsub : R ⊆ ZFSet.prod T (aleph1In M.carrier))
     (h : IsStationaryIn M.carrier (ran R)) :
-    ∃ G, ∃ hg : IsGeneric (b3SouslinTreePoset T ht hT) G,
+    ∃ G, ∃ hg : IsGeneric (souslinTreePoset T ht hT) G,
       IsStationaryIn (M.extend _ hg).carrier (traceOf (aleph1In M.carrier) R G) := by
   obtain ⟨b, hb, h⟩ := cone ht hT hr hsub h
-  obtain ⟨G, hg, hbg⟩ := exists_generic M (b3SouslinTreePoset T ht hT) hb
+  obtain ⟨G, hg, hbg⟩ := exists_generic M (souslinTreePoset T ht hT) hb
   exact ⟨G, hg, stationary ht hT hg hr hbg h⟩
 
 end TreeTrace

@@ -78,7 +78,7 @@ theorem FreeOrBoundedIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
 theorem finitePartIn_iff {M : Set ZFSet.{u}} [TransitiveModel M] {A c : ZFSet.{u}} (hc : c ∈ M) :
     FinitePartIn M A c ↔ c ⊆ A ∧ {x | x ∈ c}.Finite := by
   refine and_congr_right fun _ ↦ (isFiniteIn_iff_exists_hasInjectionIn_omega hc).symm.trans
-    ⟨CohenSymmetry.finite_out, PartitionPromise.isFiniteIn_of_finite hc⟩
+    ⟨CohenSymmetry.finite_out, isFiniteIn_of_finite hc⟩
 
 /-- **The principle in the universe.** If the internal form holds in the universe of all sets, then
 the principle holds. -/

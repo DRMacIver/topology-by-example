@@ -642,14 +642,14 @@ theorem realised_qset_largeSplitting_noTree_continuum : ∃ N : CTM.{u},
 theorem realised_martinAxiom_continuum : ∃ N : CTM.{u},
     martinAxiom.Holds N.carrier ∧ ContinuumEqAleph2In N.carrier := by
   obtain ⟨V, -, hc, -, -, -, -, -, -, -, -, -, -, hMA⟩ :=
-    exists_ctm_model4_ma_aleph1_profile.{u}
+    exists_ctm_ma_aleph1_profile.{u}
   exact ⟨V, holds_martinAxiom hMA, hc⟩
 
 /-- `𝔱 > ℵ₁` and a Souslin tree, with `𝔠 = ℵ₂`. -/
 theorem realised_largeTowerNumber_tree_continuum : ∃ N : CTM.{u},
     (largeTowerNumber false).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier := by
   obtain ⟨M, hT, hMA, hCH, hc, -, -, -, -, ht, -, hM, -⟩ :=
-    exists_ctm_model7a_st_ma_sigma_centred.{u}
+    exists_ctm_st_ma_sigma_centred.{u}
   exact ⟨M, holds_largeTowerNumber ht
       (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In
     hMA hCH) hM false (iff_of_false Bool.false_ne_true (not_not_intro hT)), hc⟩

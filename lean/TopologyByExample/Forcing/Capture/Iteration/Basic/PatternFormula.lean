@@ -54,11 +54,11 @@ theorem guide_term (ht : Term t) (hs : Term s) :
   exact hh
 
 private theorem finites (ht : Term t) :
-    Term fun V _ ρ ↦ b3FinSubsetsIn V (t V ρ) := by
-  have h : Term.{u} fun V _ ρ ↦ b3FinSubsetsIn V (ρ 0) := by
-    refine Term.of_mem (fun _ _ _ h ↦ b3FinSubsetsIn_mem (h 0)) ?_
+    Term fun V _ ρ ↦ finSubsetsIn V (t V ρ) := by
+  have h : Term.{u} fun V _ ρ ↦ finSubsetsIn V (ρ 0) := by
+    refine Term.of_mem (fun _ _ _ h ↦ finSubsetsIn_mem (h 0)) ?_
     have hp : Uniform.{u} fun V _ ρ ↦ ρ 0 ⊆ ρ 1 ∧ IsFiniteIn V (ρ 0) := by uform_auto
-    exact hp.of_iff fun _ _ _ h ↦ (and_iff_right (h 0)).symm.trans (mem_b3FinSubsetsIn (h 1)).symm
+    exact hp.of_iff fun _ _ _ h ↦ (and_iff_right (h 0)).symm.trans (mem_finSubsetsIn (h 1)).symm
   exact h.substitute (.last ht)
 
 /-- Coherence of two assignments is uniformly definable. -/

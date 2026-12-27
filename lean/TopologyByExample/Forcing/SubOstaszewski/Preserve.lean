@@ -154,7 +154,7 @@ theorem exists_isBad (hP : HasCCC M.carrier P) {G : Set ZFSet.{u}} (hG : IsGener
         [aleph1In M.carrier, P.P, D, P.le, x, n, T] (by
           simp [P.P_mem, h1, hD, P.le_mem, hT, trans h1 hx, trans hw hn])).of_iff
             fun _ _ ↦ Iff.rfl) P.P_mem
-    obtain ⟨r, hr, hrq, hav⟩ := b3_exists_cond_avoiding_of_generic P hG hq hE fun s hs hsG ↦ by
+    obtain ⟨r, hr, hrq, hav⟩ := exists_cond_avoiding_of_generic P hG hq hE fun s hs hsG ↦ by
       obtain ⟨hsP, b, hb, hbx, q', hq', hbq, hle⟩ := ZFSet.mem_sep.mp hs
       exact hxn b ((hDY b hb).mpr ⟨q', hG.upward hsG hq' hle, hbq⟩) hbx
     have hrP := hG.subset hr

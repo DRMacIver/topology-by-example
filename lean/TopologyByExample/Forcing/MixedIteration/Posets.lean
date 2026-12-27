@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.Boolean.Inclusion
 import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
@@ -142,8 +143,8 @@ theorem Fills.of_functions {N : Set ZFSet.{u}} [TransitiveModel N] (hs : M ⊆ N
 theorem fillsRel_souslinTree (N : CTM.{u}) (hf : f ∈ N.carrier)
     (h : Fills N.carrier (aleph1In N.carrier) f) {T : ZFSet.{u}} (hT : T ∈ N.carrier)
     (hTs : IsBinarySouslinTreeIn N.carrier T) :
-    FillsRel N.carrier (aleph1In N.carrier) f T (b3SouslinTreePoset T hT hTs).le :=
-  fillsRel_of_fills N _ (b3SouslinTreePoset_hasCCC T hT hTs) fun G hG ↦ by
+    FillsRel N.carrier (aleph1In N.carrier) f T (souslinTreePoset T hT hTs).le :=
+  fillsRel_of_fills N _ (souslinTreePoset_hasCCC T hT hTs) fun G hG ↦ by
     have : TransitiveModel (N.extend _ hG).carrier := (N.extend _ hG).model
     exact h.of_functions (N := (N.extend _ hG).carrier) (subset_genericExtension _ hG.one_mem)
       aleph1In_mem hf fun y hy hyf ↦ souslinTree_subset_mem N hT hTs hG hy
@@ -193,7 +194,7 @@ private theorem exists_missing {F F' : ZFSet.{u}} (hf : IsFunction f) {i n : ℕ
 private noncomputable def missing (M : Set ZFSet.{u}) [TransitiveModel M] (f : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (fun F ↦ ∀ n ∈ ZFSet.omega, zfNat.{u} 1 ∈ n → ∃ v ∈ n, ∀ ξ ∈ F, ¬ Val f ξ n v)
-    (nsvFinSubsetsIn M (aleph1In M))
+    (finSubsetsIn M (aleph1In M))
 
 private theorem missing_mem (hf : f ∈ M) : missing M f ∈ M := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ n ∈ ρ 1, ρ 2 ∈ n → ∃ v ∈ n, ∀ ξ ∈ ρ 0,
@@ -202,12 +203,12 @@ private theorem missing_mem (hf : f ∈ M) : missing M f ∈ M := by
       (pureDelta0_val 6 0 2 1).not)))
   exact sep_mem_of_definable ((h.toDefinable1 (M := M) [ZFSet.omega, zfNat 1, f]
     (by simp [omega_mem (M := M), trans (omega_mem (M := M)) (zfNat_mem_omega 1), hf])).of_iff
-      fun _ _ ↦ Iff.rfl) (nsvFinSubsetsIn_mem aleph1In_mem)
+      fun _ _ ↦ Iff.rfl) (finSubsetsIn_mem aleph1In_mem)
 
 private theorem mem_missing {F : ZFSet.{u}} : F ∈ missing M f ↔
     (F ∈ M ∧ F ⊆ aleph1In M ∧ IsFiniteIn M F) ∧
       ∀ n : ℕ, 1 < n → ∃ v ∈ zfNat.{u} n, ∀ ξ ∈ F, ¬ Val f ξ (zfNat n) v := by
-  rw [missing, ZFSet.mem_sep, mem_nsvFinSubsetsIn aleph1In_mem]
+  rw [missing, ZFSet.mem_sep, mem_finSubsetsIn aleph1In_mem]
   refine and_congr Iff.rfl ⟨fun h n hn ↦ h _ (zfNat_mem_omega n) (zfNat_mem_iff.mpr hn),
     fun h n hn h1 ↦ ?_⟩
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
@@ -219,12 +220,8 @@ private theorem empty_mem_missing : (∅ : ZFSet.{u}) ∈ missing M f :=
       fun ξ hξ ↦ (ZFSet.notMem_empty ξ hξ).elim⟩⟩
 
 private theorem le_iff {T : ZFSet.{u}} (hT : T ∈ M) (h0 : ∅ ∈ T) {s t : ZFSet.{u}} :
-    (souslinTreePoset M hT h0).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s := by
-  rw [ForcingPoset.Le]; simp only [souslinTreePoset]
-  exact ⟨fun h ↦ let ⟨_, s1, hs1, t1, ht1, hEq, hsub⟩ := ZFSet.mem_sep.mp h
-      let ⟨h1, h2⟩ := ZFSet.pair_inj.mp hEq; h1 ▸ h2 ▸ ⟨hs1, ht1, hsub⟩,
-    fun ⟨hs, ht, hsub⟩ ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, ht⟩,
-      s, hs, t, ht, rfl, hsub⟩⟩
+    (ForcingPoset.ofExtension hT h0).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
+  ForcingPoset.ofExtension_le
 
 private theorem missing_union (hff : IsFunction f) {F F' : ZFSet.{u}} (hF : F ∈ missing M f)
     (hF' : F' ∈ missing M f) {i : ℕ} (hi : HasInjectionIn M F (zfNat i))
@@ -276,7 +273,7 @@ private theorem isFiniteIn_prod_zfNat (a b : ℕ) :
     · exact ZFSet.mem_union.mpr (.inl (ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩))
 
 private theorem missing_hasCCC (hf : f ∈ M) (hff : IsFunction f) :
-    HasCCC M (souslinTreePoset M (missing_mem hf) empty_mem_missing) := by
+    HasCCC M (ForcingPoset.ofExtension (missing_mem hf) empty_mem_missing) := by
   intro A hA ⟨hAP, hAi⟩
   by_contra hAc
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
@@ -298,7 +295,7 @@ private theorem missing_hasCCC (hf : f ∈ M) (hff : IsFunction f) :
   have hJO : ZFSet.prod ZFSet.omega ZFSet.omega ∈ M := prod_mem hW hW
   have hjs : zfNat.{u} j ⊆ ZFSet.omega := isOrdinal_omega.isTransitive _ (zfNat_mem_omega j)
   -- finite traces distinguish these conditions
-  obtain ⟨t, ht, htf, htR⟩ := Singular.select_rel hBM (nsvFinSubsetsIn_mem hJO)
+  obtain ⟨t, ht, htf, htR⟩ := Singular.select_rel hBM (finSubsetsIn_mem hJO)
     (R := fun F s ↦ ∀ n ∈ zfNat.{u} j, ∀ v ∈ zfNat.{u} j,
       ZFSet.pair n v ∈ s ↔ ∃ ξ ∈ F, Val f ξ n v)
     ((((PureDelta0.ball 2 (PureDelta0.ball 3 ((PureDelta0.pair_mem 1 0 3).iff
@@ -309,13 +306,13 @@ private theorem missing_hasCCC (hf : f ∈ M) (hff : IsFunction f) :
         ((PureDelta0.bex 2 (pureDelta0_val 4 0 1 2)).toDefinable2 (M := M) [F, f]
           (by simp [hFM, hf])).of_iff fun _ _ ↦ Iff.rfl
       have hs := pairSep_mem hd hj hj
-      refine ⟨_, (mem_nsvFinSubsetsIn hJO).mpr ⟨hs, fun z hz ↦ ?_,
+      refine ⟨_, (mem_finSubsetsIn hJO).mpr ⟨hs, fun z hz ↦ ?_,
         isFiniteIn_of_subset hs hJ pairSep_subset (isFiniteIn_prod_zfNat j j)⟩,
         fun n hn v hv ↦ pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hn, hv, h⟩⟩⟩
       obtain ⟨n, hn, v, hv, rfl⟩ := ZFSet.mem_prod.mp (pairSep_subset hz)
       exact ZFSet.pair_mem_prod.mpr ⟨hjs hn, hjs hv⟩
-  refine hB (hasInjectionIn_trans hBM (nsvFinSubsetsIn_mem hJO) hW
-    ⟨t, ht, htf, fun F hF F' hF' s _ h h' ↦ ?_⟩ (isCountableIn_nsvFinSubsetsIn hJO
+  refine hB (hasInjectionIn_trans hBM (finSubsetsIn_mem hJO) hW
+    ⟨t, ht, htf, fun F hF F' hF' s _ h h' ↦ ?_⟩ (isCountableIn_finSubsetsIn hJO
       (isCountableIn_prod hW hW (hasInjectionIn_refl hW) (hasInjectionIn_refl hW))))
   obtain ⟨hFA, hFi⟩ := ZFSet.mem_sep.mp hF
   obtain ⟨hFA', hFi'⟩ := ZFSet.mem_sep.mp hF'
@@ -418,7 +415,7 @@ theorem not_martinAxiomAleph1In (hf : f ∈ M) (hff : IsFunction f)
     (h : Fills M (aleph1In M) f) (hr : Recurs (aleph1In M) f) : ¬ MartinAxiomAleph1In M := by
   intro hMA
   have h1 := aleph1In_mem (M := M)
-  let P := souslinTreePoset M (missing_mem hf) empty_mem_missing
+  let P := ForcingPoset.ofExtension (missing_mem hf) empty_mem_missing
   have hle {s t : ZFSet.{u}} : P.Le s t ↔ s ∈ missing M f ∧ t ∈ missing M f ∧ t ⊆ s := le_iff _ _
   obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, h𝒟m⟩ := exists_dense_family P (R := fun γ F ↦ ∃ ξ ∈ F, γ ∈ ξ)
     ((PureDelta0.bex 1 (PureDelta0.mem 1 0)).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl)
@@ -426,9 +423,9 @@ theorem not_martinAxiomAleph1In (hf : f ∈ M) (hff : IsFunction f)
       obtain ⟨F', hF', hFF, h⟩ := missing_dense hff hr hF hγ
       exact ⟨F', ZFSet.mem_sep.mpr ⟨hF', h⟩, hle.mpr ⟨hF', hF, hFF⟩⟩
   have hinj : HasInjectionIn M (missing M f) (aleph1In M) :=
-    hasInjectionIn_trans (missing_mem hf) (nsvFinSubsetsIn_mem h1) h1
+    hasInjectionIn_trans (missing_mem hf) (finSubsetsIn_mem h1) h1
       (hasInjectionIn_of_subset (missing_mem hf) ZFSet.sep_subset)
-      (b3_hasInjectionIn_finSubsetsIn h1 h1 isCardinalIn_aleph1In omega_subset_aleph1In
+      (hasInjectionIn_finSubsetsIn h1 h1 isCardinalIn_aleph1In omega_subset_aleph1In
         (hasInjectionIn_refl h1))
   obtain ⟨H, hH, hHP, hH1, hHu, hHd, hHm⟩ := hMA P (missing_hasCCC hf hff) hinj 𝒟 h𝒟 h𝒟i h𝒟d
   have hfil : IsFilter P {p | p ∈ H} :=

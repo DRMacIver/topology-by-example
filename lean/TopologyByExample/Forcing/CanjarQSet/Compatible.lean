@@ -79,13 +79,13 @@ theorem exists_compatibleStage {N₀ N : Set ZFSet.{u}} [TransitiveModel N₀] [
     (hmono : ∀ ξ n k v, k ∈ ZFSet.omega → n ⊆ k → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
       ZFSet.pair ξ (ZFSet.pair k v) ∈ B)
     (hu : LabelledUnbounded N (aleph1In N) B (powersetIn N₀ ZFSet.omega)
-      (b3FinSubsetsIn N₀ ZFSet.omega)) :
+      (finSubsetsIn N₀ ZFSet.omega)) :
     ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧ CompatibleStage N (aleph1In N)
       (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega)) B (powersetIn N₀ ZFSet.omega)
-        (b3FinSubsetsIn N₀ ZFSet.omega) R := by
+        (finSubsetsIn N₀ ZFSet.omega) R := by
   obtain ⟨U, _, R, hU, h, hR⟩ := exists_labelled_order hN hch hB hinc hdown hmono hu
   exact ⟨R, h.rel, h.sub, hR,
-    h.locallyCompatible hU.mem (hN (b3FinSubsetsIn_mem omega_mem)) hU.inter⟩
+    h.locallyCompatible hU.mem (hN (finSubsetsIn_mem omega_mem)) hU.inter⟩
 
 /-- The statement that a relation is locally compatible. The variables are the length, the relation
 and the index set. -/

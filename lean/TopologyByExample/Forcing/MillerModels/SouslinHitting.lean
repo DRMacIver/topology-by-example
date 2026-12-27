@@ -36,12 +36,12 @@ open TransitiveModel PartitionForcing
 
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+  (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 /-- Every sequence of infinite subsets of `ω` in the extension, coded by a relation, agrees on `ω`
 with one in the ground model. -/
 private theorem exists_ground_sequence {D : ZFSet.{u}}
-    (hD : D ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) :
+    (hD : D ∈ (M.extend (souslinTreePoset S hS hT) hG).carrier) :
     ∃ D' ∈ M.carrier, D' ⊆ ZFSet.prod ZFSet.omega ZFSet.omega ∧
       ∀ n ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, ZFSet.pair n i ∈ D' ↔ ZFSet.pair n i ∈ D := by
   have hW : ZFSet.prod ZFSet.omega ZFSet.omega.{u} ∈ M.carrier := prod_mem omega_mem omega_mem
@@ -51,8 +51,8 @@ private theorem exists_ground_sequence {D : ZFSet.{u}}
   rw [ZFSet.mem_sep, and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩)]
 
 private theorem smallHittingIn_up (h : SmallHittingIn M.carrier) :
-    SmallHittingIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier := by
-  let P := b3SouslinTreePoset S hS hT
+    SmallHittingIn (M.extend (souslinTreePoset S hS hT) hG).carrier := by
+  let P := souslinTreePoset S hS hT
   let N := (M.extend P hG).carrier
   let κ := aleph1In M.carrier
   let R := ZFSet.sep IsInfiniteSubOmega (powersetIn M.carrier ZFSet.omega)
@@ -62,7 +62,7 @@ private theorem smallHittingIn_up (h : SmallHittingIn M.carrier) :
   have hR : R ∈ M.carrier := infiniteSubs_mem
   have hQ : Q ∈ M.carrier := powersetIn_mem (prod_mem hω hω)
   have hPR : powersetIn M.carrier R ∈ M.carrier := powersetIn_mem hR
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   have up {b : ZFSet.{u}} (hb : b ∈ M.carrier) : b ∈ N := ground_mem M hS hT hG hb
   intro H hH hHi hHh
   have hHR : H ⊆ R := fun B hB ↦ ZFSet.mem_sep.mpr ⟨souslinTree_powersetIn_omega_eq M hS hT hG ▸
@@ -147,7 +147,7 @@ private theorem smallHittingIn_up (h : SmallHittingIn M.carrier) :
 /-- Forcing with a Souslin tree does not change whether every `ω`-hitting family has an `ω`-hitting
 subfamily of size at most `ℵ₁`. -/
 theorem souslinTree_smallHittingIn_iff :
-    SmallHittingIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    SmallHittingIn (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       SmallHittingIn M.carrier := by
   refine ⟨fun h H hH hHi hHh ↦ ?_, smallHittingIn_up M hS hT hG⟩
   obtain ⟨K, hK, hKH, hK1, hKh⟩ := h H (ground_mem M hS hT hG hH) hHi fun D hD hDi ↦ by

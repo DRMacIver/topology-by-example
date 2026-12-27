@@ -65,7 +65,7 @@ def ZoneAt (V : Set ZFSet.{u}) [TransitiveModel V] (X U A v W i x : ZFSet.{u}) :
 
 /-- The zone of some track. -/
 def Good (V : Set ZFSet.{u}) [TransitiveModel V] (X U A K ζ T : ZFSet.{u}) : Prop :=
-  ∃ v ∈ b3FinSubsetsIn V X, v ⊆ K ∧ ∃ W ∈ trips V X, Track V X U A K ζ v W ∧
+  ∃ v ∈ finSubsetsIn V X, v ⊆ K ∧ ∃ W ∈ trips V X, Track V X U A K ζ v W ∧
     ∀ i ∈ X, ∀ x ∈ aleph1In V, ZFSet.pair i x ∈ T ↔ i ∈ K ∧ x ∈ K ∧ ZoneAt V X U A v W i x
 
 /-- A cluster point of the products of the boxes and the closed sets with the limit numbers. -/
@@ -144,7 +144,7 @@ theorem definable_good (hK : K ∈ V) (hζ : ζ ∈ V) : Definable1 V (Good V X 
   have h2 := aleph1In_mem (M := V)
   have h3 := boxes_mem (V := V) h1
   have h4 := trips_mem (V := V) h1
-  have h5 := b3FinSubsetsIn_mem (M := V) h1
+  have h5 := finSubsetsIn_mem (M := V) h1
   have h6 := S.open_mem
   have h7 := S.closed_mem
   have h8 := S.definable_track hK hζ
@@ -167,7 +167,7 @@ theorem exists_number (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK :
 
 /-- **More indices.** A track can be extended to a larger finite set of indices. -/
 theorem exists_extend (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK : A ∈ K)
-    (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X) (hw : w ∈ b3FinSubsetsIn V X) (hwK : w ⊆ K)
+    (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X) (hw : w ∈ finSubsetsIn V X) (hwK : w ⊆ K)
     (hvw : v ⊆ w) (hWV : W ∈ trips V X) (hW : Track V X U A K ζ v W) :
     ∃ W' ∈ trips V X, Track V X U A K ζ w W' ∧ ∀ i x, ZoneAt V X U A w W' i x →
       ZoneAt V X U A v W i x := by
@@ -214,7 +214,7 @@ theorem exists_extend (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK :
     exact ⟨k, hk, b, hb, y, hy, hbW, hxA, fun γ hγ h ↦ hxU γ hγ (hbd h)⟩
 
 /-- **Zones of sequences.** -/
-theorem exists_good (hKV : K ∈ V) (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X)
+theorem exists_good (hKV : K ∈ V) (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X)
     (hvK : v ⊆ K) {N' : ZFSet.{u}} (hN'V : N' ∈ V) (hN' : IsInfiniteSubOmega N') (hNN : N' ⊆ N)
     (hβV : β ∈ V) (hβ : ZFSet.IsFunc N (tuples V X v) β) (hυV : υ ∈ V)
     (hυ : ZFSet.IsFunc N (aleph1In V) υ)
@@ -273,7 +273,7 @@ theorem exists_good (hKV : K ∈ V) (Z : Heights V K ζ) (hv : v ∈ b3FinSubset
 
 /-! ### Limits -/
 
-theorem definable_limit (hζ : ζ ∈ V) (hv : v ∈ b3FinSubsetsIn V X) (hW : W ∈ V) :
+theorem definable_limit (hζ : ζ ∈ V) (hv : v ∈ finSubsetsIn V X) (hW : W ∈ V) :
     Definable1 V (Limit V X U A ζ v W) := by
   have hX := S.index_mem
   have h1 := aleph1In_mem (M := V)
@@ -286,7 +286,7 @@ theorem definable_limit (hζ : ζ ∈ V) (hv : v ∈ b3FinSubsetsIn V X) (hW : W
   zfdef [h5]
 
 /-- A sequence of points in the boxes of a track has a cluster point, and this is a limit. -/
-theorem exists_limit (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X) (hN : N ∈ V)
+theorem exists_limit (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V)
     (hNi : IsInfiniteSubOmega N) (hs : s ∈ V) (hsf : ZFSet.IsFunc N (tuples V X v) s)
     (h : ∀ k ∈ N, Chooses V A v (apply ζ k) (apply s k) ∧ ∃ b ∈ boxes V X, ∃ y ∈ aleph1In V,
       ZFSet.pair k (ZFSet.pair b y) ∈ W ∧ Within V X U (apply s k) ∅ b) :
@@ -301,7 +301,7 @@ theorem exists_limit (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X) (hN : 
   rwa [(Z.pair_iff (hNi.1 hk)).mp hz]
 
 /-- Each track has a limit. -/
-theorem exists_limit_track (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X) (hWV : W ∈ trips V X)
+theorem exists_limit_track (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X) (hWV : W ∈ trips V X)
     (hW : Track V X U A K ζ v W) : ∃ t ∈ tuples V X v, Limit V X U A ζ v W t := by
   have hX := S.index_mem
   have h1 := aleph1In_mem (M := V)
@@ -336,7 +336,7 @@ theorem exists_limit_track (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X) 
   exact ⟨t, ht, hl⟩
 
 /-- Limits belong to the closed sets with numbers in the submodel. -/
-theorem limit_chooses (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X) (ht : t ∈ tuples V X v)
+theorem limit_chooses (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X) (ht : t ∈ tuples V X v)
     (h : Limit V X U A ζ v W t) (hy : y ∈ aleph1In V) (hyK : y ∈ K) : Chooses V A v y t := by
   have hX := S.index_mem
   refine ⟨(mem_tuples.mp ht).2, fun i hi x hx hix ↦ ?_⟩
@@ -364,7 +364,7 @@ theorem limit_chooses (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X) (ht :
 /-- **Boxes around a limit.** In each neighbourhood of a limit there are infinitely many boxes of
 the submodel whose closures are contained in boxes of the track. -/
 theorem exists_around (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK : A ∈ K)
-    (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X) (hvK : v ⊆ K) (hWV : W ∈ trips V X)
+    (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X) (hvK : v ⊆ K) (hWV : W ∈ trips V X)
     (hW : Track V X U A K ζ v W) (h : Limit V X U A ζ v W t) (ho : o ∈ tuples V X v)
     (hto : Within V X U t ∅ o) :
     ∃ N ∈ V, IsInfiniteSubOmega N ∧ ∃ β ∈ V, ZFSet.IsFunc N (tuples V X v) β ∧ ∃ υ ∈ V,

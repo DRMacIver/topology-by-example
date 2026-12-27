@@ -47,10 +47,10 @@ def OnAll (E : Reading M.carrier) :=
 /-- Testing only generics over a larger model suffices. -/
 theorem all_of_larger {N : CTM.{u}} (E : Reading M.carrier) (l : M.carrier ⊆ N.carrier)
     (hs : IsBinarySouslinTreeIn N.carrier E.T)
-    (h : ∀ K, ∀ hk : IsGeneric (b3SouslinTreePoset E.T (l E.tree) hs) K,
+    (h : ∀ K, ∀ hk : IsGeneric (souslinTreePoset E.T (l E.tree) hs) K,
       Good (M.extend _ (TreeTrace.restrict_generic l E.tree E.souslin hk)).carrier
         E.X (E.basis K)) : OnAll E := by
-  have h0 := b2_empty_mem_souslinTree E.souslin
+  have h0 := empty_mem_souslinTree E.souslin
   obtain ⟨σ, hm, hn, hv⟩ := basis_name E
   intro H hh
   have h' := Through.all_branches (F := fun V _ ↦ Good V) l E.tree E.souslin hs uniform
@@ -94,13 +94,13 @@ theorem shift_basis (D : Reading V) (hv : v ∈ D.T)
 /-- A noncompact thin example on one branch gives one name which
 works on all branches and remains thin on this branch. -/
 theorem reading (ht : T ∈ M.carrier) (hs : IsBinarySouslinTreeIn M.carrier T) (hm : Merging T)
-    (hh : IsGeneric (b3SouslinTreePoset T ht hs) H) (hp : PowBound (M.extend _ hh).carrier)
+    (hh : IsGeneric (souslinTreePoset T ht hs) H) (hp : PowBound (M.extend _ hh).carrier)
     (hn : ¬ SmallCompact.InModel (M.extend _ hh).carrier) :
     ∃ E : Reading M.carrier, E.T = T ∧ E.X = aleph2In M.carrier ∧ E.I = aleph1In M.carrier ∧
       OnAll E ∧ ThinAt (M.extend _ hh).carrier ZFSet.omega E.X (E.basis H) := by
   obtain ⟨D, hT, hd, h⟩ := on_branch ht hs hh hp hn
   obtain ⟨σ, hσ, hn, he⟩ := basis_name D
-  have h0 := b2_empty_mem_souslinTree D.souslin
+  have h0 := empty_mem_souslinTree D.souslin
   obtain ⟨v, hv, hcone⟩ := Through.cone (F := fun V _ ↦ Good V) uniform
     (check_mem (empty_mem _) D.points)
     hσ (isName_check h0 _) hn hd (by

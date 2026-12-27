@@ -41,7 +41,7 @@ structure ColourReading (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
     Reading N hS hT (ZFSet.prod (ZFSet.prod (aleph1In N.carrier) ZFSet.omega) (aleph1In N.carrier))
       E R where
   node : s₀ ∈ S
-  hyp : ∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b), s₀ ∈ b →
+  hyp : ∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b), s₀ ∈ b →
     ColouringHypotheses (N.extend _ hb).carrier (aleph1In N.carrier) ZFSet.omega (R b)
 
 /-- The node `s` puts the triple of `a`, `m` and `c` into the relation read from `E`. -/
@@ -72,7 +72,7 @@ variable {N : CTM.{u}} {S : ZFSet.{u}} {hS : S ∈ N.carrier}
   {hT : IsBinarySouslinTreeIn N.carrier S} {b : Set ZFSet.{u}}
 
 /-- A branch has nodes of each length above each of its nodes. -/
-theorem exists_above (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {s₀ α : ZFSet.{u}}
+theorem exists_above (hb : IsGeneric (souslinTreePoset S hS hT) b) {s₀ α : ZFSet.{u}}
     (hs₀ : s₀ ∈ b) (hα : α ∈ aleph1In N.carrier) : ∃ s ∈ b, s₀ ⊆ s ∧ α ⊆ dom s := by
   have hbr := isBranch_of_isGeneric hS hT hb
   obtain ⟨t, ht, hαt⟩ := hbr.cofinal α hα
@@ -83,7 +83,7 @@ theorem exists_above (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {s₀ α : 
   exact mem_dom.mpr ⟨y, h hy⟩
 
 /-- A node of a branch whose length is less than that of another node is contained in it. -/
-theorem subset_of_dom_mem (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {s t α : ZFSet.{u}}
+theorem subset_of_dom_mem (hb : IsGeneric (souslinTreePoset S hS hT) b) {s t α : ZFSet.{u}}
     (hs : s ∈ b) (ht : t ∈ b) (hα : dom s ∈ α) (hαt : α ⊆ dom t) : s ⊆ t := by
   rcases (isBranch_of_isGeneric hS hT hb).chain s hs t ht with h | h
   · exact h
@@ -104,18 +104,18 @@ theorem triple_mem {a m c : ZFSet.{u}} (ha : a ∈ κ) (hm : m ∈ ZFSet.omega) 
 include r
 
 /-- The relation at a triple is read from the set `E`. -/
-theorem rel_iff (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {a m c : ZFSet.{u}} (ha : a ∈ κ)
+theorem rel_iff (hb : IsGeneric (souslinTreePoset S hS hT) b) {a m c : ZFSet.{u}} (ha : a ∈ κ)
     (hm : m ∈ ZFSet.omega) (hc : c ∈ κ) : Rel (R b) a m c ↔ ∃ s ∈ b, Puts E s a m c :=
   r.read b hb _ (triple_mem ha hm hc)
 
 /-- A node decides the relation correctly at the ordinals whose section it decides. -/
-theorem rel_iff_of_decides (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {s a m c : ZFSet.{u}}
+theorem rel_iff_of_decides (hb : IsGeneric (souslinTreePoset S hS hT) b) {s a m c : ZFSet.{u}}
     (hs : s ∈ b) (hd : DecidesSection N S E s₀ s a) (ha : a ∈ κ) (hm : m ∈ ZFSet.omega)
     (hc : c ∈ κ) : Rel (R b) a m c ↔ Puts E s a m c :=
   r.mem_iff hb hs (triple_mem ha hm hc) (hd.2.2 m hm c hc)
 
 /-- The rows of the relation read from a branch are countable. -/
-theorem countable_row (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (hs₀ : s₀ ∈ b)
+theorem countable_row (hb : IsGeneric (souslinTreePoset S hS hT) b) (hs₀ : s₀ ∈ b)
     {a m : ZFSet.{u}} (ha : a ∈ κ) (hm : m ∈ ZFSet.omega) :
     IsCountableIn (N.extend _ hb).carrier (ZFSet.sep (fun c ↦ Rel (R b) a m c) κ) := by
   have hNK : N.carrier ⊆ (N.extend _ hb).carrier := subset_genericExtension _ hb.one_mem
@@ -149,11 +149,11 @@ theorem countable_puts {s a m : ZFSet.{u}} (hs : s ∈ S) (hs₀ : s₀ ⊆ s) (
   exact ZFSet.mem_sep.mpr ⟨hc, (r.rel_iff hb ha hm hc).mpr ⟨s, h s hs fun _ h ↦ h, hp⟩⟩
 
 /-- Every branch through `s₀` has a node which decides the section at a given ordinal. -/
-theorem exists_decides (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (hs₀ : s₀ ∈ b)
+theorem exists_decides (hb : IsGeneric (souslinTreePoset S hS hT) b) (hs₀ : s₀ ∈ b)
     {a : ZFSet.{u}} (ha : a ∈ κ) : ∃ s ∈ b, DecidesSection N S E s₀ s a := by
   let K := (N.extend _ hb).carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
-  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   have hκN : κ ∈ N.carrier := aleph1In_mem
   have hκ : κ ∈ K := hNK hκN
   have hw : ZFSet.omega.{u} ∈ K := omega_mem
@@ -192,7 +192,7 @@ theorem exists_decides (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (hs₀ : 
       have hcα := (isOrdinal_aleph1In.mem hα).isTransitive _ hγ (h' c hc h)
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hm, hcα⟩, m, hm, c, hcα, rfl, h⟩
   -- one node puts all members of the section into the relation
-  let g := genericSet (b3SouslinTreePoset S hS hT) b
+  let g := genericSet (souslinTreePoset S hS hT) b
   have hg : g ∈ K := genericSet_mem_genericExtension _ hb.toIsFilter
   have hgm {z} : z ∈ g ↔ z ∈ b := mem_genericSet hb.subset
   obtain ⟨α', hα', hαb'⟩ := exists_countable_bound (N := K) hYK
@@ -224,7 +224,7 @@ theorem exists_decides (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (hs₀ : 
   · exact .inr fun t ht hst hp ↦ h t ht hst ⟨m, hm, c, hc, hz, hp⟩
 
 /-- Every branch through `s₀` contains a minimal node deciding the section at a given ordinal. -/
-theorem exists_node (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (hs₀ : s₀ ∈ b)
+theorem exists_node (hb : IsGeneric (souslinTreePoset S hS hT) b) (hs₀ : s₀ ∈ b)
     {a : ZFSet.{u}} (ha : a ∈ κ) : ∃ s ∈ b, ZFSet.pair a s ∈ nodes N S E s₀ := by
   obtain ⟨s, hs, hd⟩ := r.exists_decides hb hs₀ ha
   have hbr := isBranch_of_isGeneric hS hT hb

@@ -71,7 +71,7 @@ theorem no_block (h : B.Thick) (H : Model V θ K) (hK : B.Ready K)
     ¬ B.Block p b u f a v c y (Model.height V K) := by
   obtain ⟨hk, hp'⟩ := ZFSet.mem_inter.mp hp
   have hm := B.table.forcing.mem_conds.mp hp'
-  have hu : u ∈ b3FinSubsetsIn V B.T := (B.table.issued.mp (hm.2.2.2 _ hx)).2.1
+  have hu : u ∈ finSubsetsIn V B.T := (B.table.issued.mp (hm.2.2.2 _ hx)).2.1
   have hxk := H.countable_subset hk hm.2.2.1 hx
   obtain ⟨hf', ha⟩ := H.unpair (H.unpair (H.unpair hxk).2).2
   obtain ⟨hb', hf⟩ := H.unpair hf'

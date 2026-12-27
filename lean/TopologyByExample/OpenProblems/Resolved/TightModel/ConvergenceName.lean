@@ -88,7 +88,7 @@ theorem realizes (hh : IsGeneric E.poset H) (hf : f ∈ M.carrier)
     (hx : x ∈ M.carrier) (hr : r ∈ M.carrier) :
     ConvergesAt ZFSet.omega E.X (E.basis H) f x r ↔ ∃ t ∈ H, d.confirms f t x r := by
   have h0 : ∅ ∈ H := hh.one_mem
-  have hP := b2_empty_mem_souslinTree E.souslin
+  have hP := empty_mem_souslinTree E.souslin
   have hm (i) : d.params f x r i ∈ M.carrier := by
     cases i with
     | zero => exact check_mem (empty_mem _) E.points

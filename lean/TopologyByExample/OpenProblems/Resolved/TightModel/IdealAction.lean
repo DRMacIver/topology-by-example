@@ -63,10 +63,10 @@ variable {E : Data M.carrier}
 /-- The concrete order and its selected stationary set give the required effect. -/
 theorem realizes (d : IdealGuess E x) (hv : E.Valid) (u : Schedule E f g C)
     (hg : IsGeneric u.ladder.poset G)
-    (hh : IsGeneric (b3SouslinTreePoset E.T (u.ladder.tree_mem hg)
+    (hh : IsGeneric (souslinTreePoset E.T (u.ladder.tree_mem hg)
       (u.ladder.souslin_extension hg)) H) :
     Positive ((M.extend _ hg).extend _ hh).carrier (genericSet
-      (b3SouslinTreePoset E.T (u.ladder.tree_mem hg) (u.ladder.souslin_extension hg)) H) x E.T := by
+      (souslinTreePoset E.T (u.ladder.tree_mem hg) (u.ladder.souslin_extension hg)) H) x E.T := by
   let N := M.extend _ hg
   let W := N.extend _ hh
   have hn : M.carrier ⊆ N.carrier := subset_genericExtension _ hg.one_mem

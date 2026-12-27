@@ -243,8 +243,8 @@ theorem trivial_step (hX : X ∈ N.carrier) (hr : r ∈ N.carrier) (h : IsOrderO
         IsBinarySouslinTreeIn (N.extend _ hH).carrier S) := by
   rw [orderPoset_trivial hX hr h hr']
   exact ⟨isPicIn_onePoset, fun hT H hH ↦
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N _ hS hT
-      (CodedMartin.onePoset_prod_hasCCC (b3SouslinTreePoset_hasCCC S hS hT)) hH⟩
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N _ hS hT
+      (CodedMartin.onePoset_prod_hasCCC (souslinTreePoset_hasCCC S hS hT)) hH⟩
 
 /-! ### Chosen orders -/
 

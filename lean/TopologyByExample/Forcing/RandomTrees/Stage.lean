@@ -135,10 +135,10 @@ theorem covers_promiseN :
     Covers G (promiseN M.carrier P.P) (promises (M.extend P hG).carrier) := by
   have h0P := hG.subset (ho ▸ hG.one_mem : (∅ : ZFSet.{u}) ∈ G)
   have hf : Covers G (powN M.carrier P.P (goodN M.carrier P.P))
-      (b3FinSubsetsIn (M.extend P hG).carrier (goods (M.extend P hG).carrier)) :=
+      (finSubsetsIn (M.extend P hG).carrier (goods (M.extend P hG).carrier)) :=
     (covers_goodN M ho hG h1).pow M hG (goodN_mem P.P_mem) (fun _ ↦ isName_goodN P.P_mem h0P)
-      fun y hy ↦ ⟨((mem_b3FinSubsetsIn goods_mem).mp hy).1,
-        ((mem_b3FinSubsetsIn goods_mem).mp hy).2.1⟩
+      fun y hy ↦ ⟨((mem_finSubsetsIn goods_mem).mp hy).1,
+        ((mem_finSubsetsIn goods_mem).mp hy).2.1⟩
   have hx : Covers G (powN M.carrier P.P (pointN M.carrier P.P))
       (ctbl (M.extend P hG).carrier (points (M.extend P hG).carrier)) :=
     (covers_pointN M ho hG h1).pow M hG (pointN_mem P.P_mem) (fun _ ↦ isName_pointN P.P_mem h0P)

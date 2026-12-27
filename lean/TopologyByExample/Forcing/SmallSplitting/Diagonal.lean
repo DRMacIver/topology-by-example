@@ -39,7 +39,7 @@ have a common value there is a function whose value at `i` is good for `ξ` for 
 `i`, for each `ξ`. -/
 def DiagonalIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ A : ZFSet.{u} → Set ℕ, Definable2 M (fun x n ↦ de ℕ n ∈ A x) →
-    (∀ F ∈ b3FinSubsetsIn M (aleph1In M), ∀ i, ∃ v, ∀ ξ ∈ F, Nat.pair i v ∈ A ξ) →
+    (∀ F ∈ finSubsetsIn M (aleph1In M), ∀ i, ∃ v, ∀ ξ ∈ F, Nat.pair i v ∈ A ξ) →
     ∃ φ : ℕ → ℕ, FilterMiller.Term M (fun ρ ↦ φ (de ℕ (ρ 0))) ∧
       ∀ ξ ∈ aleph1In M, ∃ i₀, ∀ i ≥ i₀, Nat.pair i (φ i) ∈ A ξ
 
@@ -91,7 +91,7 @@ theorem DiagonalIn.extend (M : CTM.{u}) (h : DiagonalIn M.carrier) {G : Set ZFSe
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := fun _ hx ↦
     subset_genericExtension _ hG.one_mem hx
   have hO : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hFin := b3FinSubsetsIn_mem hO
+  have hFin := finSubsetsIn_mem hO
   obtain ⟨E, hEd, hEm, hE⟩ := exists_nat_table M hG
     (Y := ZFSet.pairSep (fun ξ n ↦ de ℕ n ∈ A ξ) (aleph1In M.carrier) ZFSet.omega)
     (pairSep_mem hA (hsub hO) omega_mem) (prod_mem hO omega_mem)
@@ -110,12 +110,12 @@ theorem DiagonalIn.extend (M : CTM.{u}) (h : DiagonalIn M.carrier) {G : Set ZFSe
   have hE'm {ξ : ZFSet.{u}} {n p q : ℕ} (hqp : Ext q p) (h : E' ξ n p) : E' ξ n q := hEm _ _ _ hqp h
   -- some condition forces the hypothesis
   obtain ⟨p₀, hp₀, -, hp₀E⟩ := meets_nat hG (Φ := fun p ↦
-      (∀ F ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), ∀ i, ∀ q, Ext q p → ∃ r, Ext r q ∧
+      (∀ F ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∀ i, ∀ q, Ext q p → ∃ r, Ext r q ∧
         ∃ v, ∀ ξ ∈ F, E' ξ (Nat.pair i v) r) ∨
-      ∃ F ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), ∃ i, ∀ r, Ext r p →
+      ∃ F ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∃ i, ∀ r, Ext r p →
         ∀ v, ¬ ∀ ξ ∈ F, E' ξ (Nat.pair i v) r) (by tvdef [pred_ext, hE'd]) (zero_mem_nums hG)
     fun q _ ↦ by
-      by_cases h : ∀ F ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), ∀ i, ∀ p, Ext p q →
+      by_cases h : ∀ F ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∀ i, ∀ p, Ext p q →
         ∃ r, Ext r p ∧ ∃ v, ∀ ξ ∈ F, E' ξ (Nat.pair i v) r
       · exact ⟨q, .refl q, .inl h⟩
       · push Not at h
@@ -124,8 +124,8 @@ theorem DiagonalIn.extend (M : CTM.{u}) (h : DiagonalIn M.carrier) {G : Set ZFSe
           let ⟨ξ, h1, h2⟩ := h r hr v; h2 (h' ξ h1)⟩⟩
   have hp₀E := hp₀E.resolve_right fun ⟨F, hF, i, hn⟩ ↦ by
     have hFf := finite_of_mem_fin hO hF
-    have hFs := ((mem_b3FinSubsetsIn hO).mp hF).2.1
-    have hF' : F ∈ b3FinSubsetsIn (M.extend _ hG).carrier (aleph1In (M.extend _ hG).carrier) := by
+    have hFs := ((mem_finSubsetsIn hO).mp hF).2.1
+    have hF' : F ∈ finSubsetsIn (M.extend _ hG).carrier (aleph1In (M.extend _ hG).carrier) := by
       rw [h1]
       obtain ⟨F', hF', he⟩ := exists_finite_mem (hsub hO) hFf.toFinset fun x hx ↦
         hFs (hFf.mem_toFinset.mp hx)

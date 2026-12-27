@@ -48,7 +48,7 @@ def Chosen (S : CSIterSpec M κ) (Φ N σA σC a c : ZFSet.{u}) (K : Set ZFSet.{
   ∃ s ∈ Φ, s ⊆ N ∩ aleph1In M.carrier ∧ Tr (val K σC) (N ∩ aleph1In M.carrier) n s ∧
     ∃ t ∈ N, (top S).Le t a ∧ restrict t c ∈ K ∧ ∀ ξ ∈ s, PutsIn (top S) t ξ σA
 
-theorem fins_mem : Φ ∈ M.carrier := H.fins ▸ b3FinSubsetsIn_mem aleph1In_mem
+theorem fins_mem : Φ ∈ M.carrier := H.fins ▸ finSubsetsIn_mem aleph1In_mem
 
 /-- Infinitely many numbers are chosen. -/
 theorem exists_chosen (hK : IsGeneric (P S hx) K) {q a : ZFSet.{u}} (hqK : q ∈ K)

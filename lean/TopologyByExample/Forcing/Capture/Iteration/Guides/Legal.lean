@@ -48,7 +48,7 @@ theorem instances_mem : instances S Ω B ∈ V :=
 
 /-- The internal test using positive letter sets. -/
 def Legal (V : Set ZFSet.{u}) [TransitiveModel V] (S B Ω π I C : ZFSet.{u}) : Prop :=
-  C ⊆ ZFSet.prod Ω B ∧ ∀ t ∈ b3FinSubsetsIn V (instances S Ω B),
+  C ⊆ ZFSet.prod Ω B ∧ ∀ t ∈ finSubsetsIn V (instances S Ω B),
     (∀ z ∈ t, (unpack z).1 ∈ C) → ∀ β ∈ Ω, (∀ z ∈ t, level z ⊆ β) →
       ∃ A ∈ I, A ⊆ ZFSet.omega ∧ ∀ l ∈ ZFSet.omega, l ∈ A ↔ ∀ z ∈ t, holds π β z l
 
@@ -92,7 +92,7 @@ theorem legal_iff : Legal V S B Ω π I C ↔ Consistent S B Ω π P C := by
   intro h
   refine ⟨h.sub, fun t ht hc β hβ he ↦ ?_⟩
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff K.instances_mem).mp ht
-  have ht' := trans (b3FinSubsetsIn_mem K.instances_mem) ht
+  have ht' := trans (finSubsetsIn_mem K.instances_mem) ht
   have hp := h.joint _ hf (by
     intro z hz
     obtain ⟨x, _, u, hu, rfl⟩ := ZFSet.mem_prod.mp (hs hz)
@@ -106,7 +106,7 @@ theorem consistent_def : Definable1 V (Consistent S B Ω π P) := by
   have hπ := K.levels.mem
   have hI := K.presents.mem
   have hω := omega_mem (M := V)
-  have hF := b3FinSubsetsIn_mem K.instances_mem
+  have hF := finSubsetsIn_mem K.instances_mem
   have hB := prod_mem hΩ K.stored.tests
   have hl := internal_left (V := V)
   have hr := internal_right (V := V)

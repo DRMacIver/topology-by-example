@@ -34,7 +34,7 @@ variable {T α β γ δ Ω μ a b e t u x y z l g D S R : ZFSet.{u}}
 /-- Every regular Hausdorff sequentially compact space with basis of
 size at most ω₁ and countable spread is compact in the final model. -/
 theorem Campaign.smallPPI (c : Campaign hg T) (hm : Merging T)
-    (hh : IsGeneric (b3SouslinTreePoset T c.last c.souslin) H)
+    (hh : IsGeneric (souslinTreePoset T c.last c.souslin) H)
     (hp : PowBound ((M.extend _ hg).extend _ hh).carrier) :
     SmallCompact.InModel ((M.extend _ hg).extend _ hh).carrier := by
   by_contra hn

@@ -43,7 +43,7 @@ theorem exists_centred (hM : ¬ ExistsCccComplexIn M) (poset : ForcingPoset M)
     (hccc : HasCCC M poset) {E : ZFSet.{u}} (hE : E ∈ M) (hEu : ¬ IsCountableIn M E)
     {B : ZFSet.{u} → ZFSet.{u} → Prop}
     (hB : Definable2 M B) (h : ∀ x ∈ E, ∃ p ∈ poset.P, B x p) :
-    ∃ X ∈ M, X ⊆ E ∧ ¬ IsCountableIn M X ∧ ∀ F ∈ b3FinSubsetsIn M E, F ⊆ X →
+    ∃ X ∈ M, X ⊆ E ∧ ¬ IsCountableIn M X ∧ ∀ F ∈ finSubsetsIn M E, F ⊆ X →
       ∃ u ∈ poset.P, ∀ x ∈ F, ∃ p ∈ poset.P, B x p ∧ poset.Le u p := by
   have hPM := poset.P_mem
   have hleM := poset.le_mem
@@ -103,7 +103,7 @@ theorem exists_centred (hM : ¬ ExistsCccComplexIn M) (poset : ForcingPoset M)
 theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E ∈ M)
     (hEu : ¬ IsCountableIn M E) {R : ZFSet.{u} → Set ℕ}
     (hR : Definable2 M (fun x n ↦ de ℕ n ∈ R x))
-    (hfin : ∀ F ∈ b3FinSubsetsIn M E, ∀ i, ∃ v, ∀ β ∈ F, Nat.pair i v ∈ R β) :
+    (hfin : ∀ F ∈ finSubsetsIn M E, ∀ i, ∃ v, ∀ β ∈ F, Nat.pair i v ∈ R β) :
     ∃ X ∈ M, X ⊆ E ∧ ¬ IsCountableIn M X ∧ ∀ i, ∃ v, ∀ β ∈ X, Nat.pair i v ∈ R β := by
   classical
   have hRm {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} {a : (ℕ → ZFSet.{u}) → ℕ} (ht : DefTerm M t)
@@ -114,10 +114,10 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
     ∀ x ∈ S, ∀ y ∈ S, ¬ x = y → ∃ m, m < k ∧ ¬ (m ∈ R x ↔ m ∈ R y)) →
       ∃ v, Nat.pair i v < k ∧ ∀ β ∈ F, Nat.pair i v ∈ R β
   have hGood : Definable1 M Good := by tvdef [hRm, definable_hasInjectionIn]
-  have good_iff {F : ZFSet.{u}} (hF : F ∈ b3FinSubsetsIn M E) :
+  have good_iff {F : ZFSet.{u}} (hF : F ∈ finSubsetsIn M E) :
       Good F ↔ TraceGood R (fset F) := by
     have hFf := finite_of_mem_fin hE hF
-    have hFm := ((mem_b3FinSubsetsIn hE).mp hF).1
+    have hFm := ((mem_finSubsetsIn hE).mp hF).1
     refine forall_congr' fun k ↦ forall_congr' fun i ↦ imp_congr ⟨?_, ?_⟩ ?_
     · rintro ⟨S, hS, hSF, hc, hs⟩
       have hSf : {x | x ∈ S}.Finite := hFf.subset fun x hx ↦ hSF hx
@@ -128,7 +128,7 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
         exact hs x ((mem_fset hSf).mp hx) y ((mem_fset hSf).mp hy) hne
     · rintro ⟨S, hS, hc, hs⟩
       obtain ⟨S', hS', hm⟩ := exists_finite_mem hFm S fun x hx ↦ (mem_fset hFf).mp (hS hx)
-      obtain ⟨h1, h2, -⟩ := (mem_b3FinSubsetsIn hFm).mp hS'
+      obtain ⟨h1, h2, -⟩ := (mem_finSubsetsIn hFm).mp hS'
       have hSf : {x | x ∈ S'}.Finite := hFf.subset fun x hx ↦ h2 hx
       have he : fset S' = S := Finset.ext fun x ↦ (mem_fset hSf).trans (hm x)
       refine ⟨S', h1, h2, fun n hn hni ↦ ?_, fun x hx y hy hne ↦
@@ -220,7 +220,7 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
         ZFSet.mem_union])
   refine ⟨X, hX, hXE, hXu, fun i ↦ ?_⟩
   have hrep (T : Finset ZFSet.{u}) (hT : (T : Set ZFSet.{u}) ⊆ {x | x ∈ X}) :
-      ∃ F ∈ b3FinSubsetsIn M E, F ⊆ X ∧ fset F = T := by
+      ∃ F ∈ finSubsetsIn M E, F ⊆ X ∧ fset F = T := by
     obtain ⟨F, hF, hm⟩ := exists_finite_mem hE T fun x hx ↦ hXE (hT hx)
     exact ⟨F, hF, fun x hx ↦ hT ((hm x).mp hx),
       Finset.ext fun x ↦ (mem_fset_fin hE hF).trans (hm x)⟩

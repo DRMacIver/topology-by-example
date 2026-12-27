@@ -102,11 +102,11 @@ theorem exists_setup (M : CTM.{u}) {raw : ZFSet.{u}} (hr : raw ∈ M.carrier)
     · exact ZFSet.omega_zero
     · exact (ZFSet.ext fun x ↦ by simp : insert ∅ ∅ = ({∅} : ZFSet.{u})) ▸
         ZFSet.omega_succ ZFSet.omega_zero
-  have hcs : cohen M.carrier ⊆ b3FinSubsetsIn M.carrier (ZFSet.prod (aleph1In M.carrier) two) :=
+  have hcs : cohen M.carrier ⊆ finSubsetsIn M.carrier (ZFSet.prod (aleph1In M.carrier) two) :=
     ZFSet.sep_subset
   have hci : HasInjectionIn M.carrier (cohen M.carrier) (aleph1In M.carrier) :=
-    hasInjectionIn_trans cohen_mem (b3FinSubsetsIn_mem hOt) hO
-      (hasInjectionIn_of_subset cohen_mem hcs) (b3_hasInjectionIn_finSubsetsIn hOt hO
+    hasInjectionIn_trans cohen_mem (finSubsetsIn_mem hOt) hO
+      (hasInjectionIn_of_subset cohen_mem hcs) (hasInjectionIn_finSubsetsIn hOt hO
         isCardinalIn_aleph1In omega_subset_aleph1In hOti)
   have h0 : ∅ ∈ cohen M.carrier := mem_cohen.mpr
     ⟨by simp, ZFSet.empty_subset _, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
@@ -145,7 +145,7 @@ theorem IsBook.alwaysCopy (hB : IsBook S B) {a F₀ : ZFSet.{u}} (ha : a ∈ ale
 @[expose] noncomputable def bad (M : CTM.{u}) : ZFSet.{u} :=
   ZFSet.prod (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) {∅}
 
-theorem bad_mem : bad M ∈ fsNicePreorders M.carrier := b3FBad_mem_fsNicePreorders
+theorem bad_mem : bad M ∈ fsNicePreorders M.carrier := emptyRelationName_mem
 
 /-- What the iteration gives if the empty name is used cofinally often. -/
 structure Result (M : CTM.{u}) (B : Book M) (G : Set ZFSet.{u})

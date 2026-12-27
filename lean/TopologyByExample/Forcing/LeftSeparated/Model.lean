@@ -48,43 +48,43 @@ section
 /-- There is a countable transitive model of GCH with two first-countable clopen bases on `ω₂` in
 which disjoint families of basic sets have size at most `ℵ₁`: in the first every basic cover has a
 subcover of size at most `ℵ₁`, in the second some closed discrete set has size `ℵ₂`. -/
-theorem exists_ctm_gch_bucketD :
-    ∃ M : CTM.{u}, GCHIn M.carrier ∧ ExistsBucketD1WitnessIn M.carrier ∧
-      ExistsBucketD2WitnessIn M.carrier := by
+theorem exists_ctm_gch_leftSepBase :
+    ∃ M : CTM.{u}, GCHIn M.carrier ∧ ExistsSmallLindelofBaseIn M.carrier ∧
+      ExistsClosedDiscreteBaseIn M.carrier := by
   obtain ⟨M₀, _, hGCH₀, _, _⟩ := exists_ctm_constructible.{u}
   have : TransitiveModel M₀.carrier := M₀.model
-  let poset := bucketDPoset M₀.carrier
+  let poset := leftSepBasePoset M₀.carrier
   obtain ⟨G, hG, _⟩ := exists_generic M₀ poset poset.one_mem_P
   let M₁ := M₀.extend poset hG
   have : TransitiveModel M₁.carrier := M₁.model
-  have hClosed := bucketDPoset_countablyClosed (M := M₀.carrier)
-  have hCC := bucketDPoset_aleph2_cc (M := M₀.carrier) hGCH₀
-  have hSize := bucketDPoset_P_size (M := M₀.carrier) hGCH₀
+  have hClosed := leftSepBasePoset_countablyClosed (M := M₀.carrier)
+  have hCC := leftSepBasePoset_aleph2_cc (M := M₀.carrier) hGCH₀
+  have hSize := leftSepBasePoset_P_size (M := M₀.carrier) hGCH₀
   have hGCH₁ : GCHIn M₁.carrier :=
     countablyClosed_aleph2CC_small_preserves_gchIn M₀ poset hGCH₀ hClosed hCC hSize hG
-  obtain ⟨B1G, hB1M, hB1Base, hB1Inc, _, _⟩ := genericBucketDBase_spec M₀ hGCH₀ hG true
-  obtain ⟨B2G, hB2M, hB2Base, hB2Inc, _, hB2CD⟩ := genericBucketDBase_spec M₀ hGCH₀ hG false
+  obtain ⟨B1G, hB1M, hB1Base, hB1Inc, _, _⟩ := genericLeftSepBase_spec M₀ hGCH₀ hG true
+  obtain ⟨B2G, hB2M, hB2Base, hB2Inc, _, hB2CD⟩ := genericLeftSepBase_spec M₀ hGCH₀ hG false
   have hB1Cell : HasBasicCellularityAleph1In M₁.carrier B1G :=
-    genericBucketDBase_cellularity M₀ hGCH₀ hG true hB1Inc
+    genericLeftSepBase_cellularity M₀ hGCH₀ hG true hB1Inc
   have hB2Cell : HasBasicCellularityAleph1In M₁.carrier B2G :=
-    genericBucketDBase_cellularity M₀ hGCH₀ hG false hB2Inc
+    genericLeftSepBase_cellularity M₀ hGCH₀ hG false hB2Inc
   have hB1Lind : HasBasicLindelofAleph1In M₁.carrier B1G :=
-    genericBucketDBase1_lindelof M₀ hGCH₀ hG hB1Base.2.1 hB1Inc
+    genericLeftSepBase_lindelof M₀ hGCH₀ hG hB1Base.2.1 hB1Inc
   exact ⟨M₁, hGCH₁, ⟨B1G, hB1M, hB1Base, hB1Cell, hB1Lind⟩,
     ⟨B2G, hB2M, hB2Base, hB2Cell, hB2CD rfl⟩⟩
 
 /-- The same with sentences: some countable transitive model satisfies the sentence
-`gchSentence ∧ (existsBucketD1Sentence ∧ existsBucketD2Sentence)`. -/
-theorem exists_ctm_satisfies_gch_and_bucketD :
+`gchSentence ∧ (existsSmallLindelofBaseSentence ∧ existsClosedDiscreteBaseSentence)`. -/
+theorem exists_ctm_satisfies_gch_and_leftSepBase :
     ∃ M : CTM.{u}, Satisfies M.carrier
-      (gchSentence.and (existsBucketD1Sentence.and existsBucketD2Sentence)) := by
-  obtain ⟨M, hGCH, hD1, hD2⟩ := exists_ctm_gch_bucketD.{u}
+      (gchSentence.and (existsSmallLindelofBaseSentence.and existsClosedDiscreteBaseSentence)) := by
+  obtain ⟨M, hGCH, hD1, hD2⟩ := exists_ctm_gch_leftSepBase.{u}
   have : TransitiveModel M.carrier := M.model
   refine ⟨M, ?_⟩
   simp only [Satisfies, Realize]
   exact ⟨(satisfies_gchSentence_iff (M := M.carrier)).mpr hGCH,
-    (satisfies_existsBucketD1Sentence_iff (M := M.carrier)).mpr hD1,
-    (satisfies_existsBucketD2Sentence_iff (M := M.carrier)).mpr hD2⟩
+    (satisfies_existsSmallLindelofBaseSentence_iff (M := M.carrier)).mpr hD1,
+    (satisfies_existsClosedDiscreteBaseSentence_iff (M := M.carrier)).mpr hD2⟩
 
 end
 

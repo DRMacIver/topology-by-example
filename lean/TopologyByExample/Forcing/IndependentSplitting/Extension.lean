@@ -77,12 +77,12 @@ theorem isStationaryIn_down (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N) {T :
   ⟨hT, fun C hC hCc ↦ let ⟨α, h2, h3⟩ := hS.2 C (hN hC) ((isClubIn_congr h1).mpr hCc)
     ⟨α, hST h2, h3⟩⟩
 
-theorem fin_up (hN : N ⊆ N') {O A : ZFSet.{u}} (hO : O ∈ N) (hA : A ∈ b3FinSubsetsIn N O) :
-    A ∈ b3FinSubsetsIn N' O :=
+theorem fin_up (hN : N ⊆ N') {O A : ZFSet.{u}} (hO : O ∈ N) (hA : A ∈ finSubsetsIn N O) :
+    A ∈ finSubsetsIn N' O :=
   fin_of_subset (hN hO) (finite_of_mem_fin hO hA) (fin_subset hO hA)
 
-theorem fin_down (hN : N ⊆ N') {O A : ZFSet.{u}} (hO : O ∈ N) (hA : A ∈ b3FinSubsetsIn N' O) :
-    A ∈ b3FinSubsetsIn N O :=
+theorem fin_down (hN : N ⊆ N') {O A : ZFSet.{u}} (hO : O ∈ N) (hA : A ∈ finSubsetsIn N' O) :
+    A ∈ finSubsetsIn N O :=
   fin_of_subset hO (finite_of_mem_fin (hN hO) hA) (fin_subset (hN hO) hA)
 
 namespace IsGenExt
@@ -184,7 +184,7 @@ theorem works_of_dense (hX : IsGenExt N N' P R H) (hi : IsIndexing (aleph1In N) 
     {F : ZFSet.{u}} {Φ : ZFSet.{u} → ZFSet.{u} → Prop} (hΦ : Definable2 N Φ) {p : ZFSet.{u}}
     (hp : p ∈ H) (hd : ∀ β ∈ aleph1In N, ∀ q ∈ P, ZFSet.pair q p ∈ R →
       ∃ r ∈ P, ZFSet.pair r q ∈ R ∧ Φ r β)
-    (hH : ∀ β ∈ aleph1In N, ∀ r ∈ H, Φ r β → ∃ T ∈ b3FinSubsetsIn N (aleph1In N), T ⊆ S ∧
+    (hH : ∀ β ∈ aleph1In N, ∀ r ∈ H, Φ r β → ∃ T ∈ finSubsetsIn N (aleph1In N), T ⊆ S ∧
       CoversBy (aleph1In N) e h F T β) : Works N' e h S F := by
   rw [works_iff (hX.aleph1_eq ▸ hi), hX.aleph1_eq]
   intro β hβ
@@ -523,9 +523,9 @@ theorem exists_works_of_supports (hX : IsGenExt N N' P R H) (hs : HasSupports N 
     (hY : Y ∈ N) (hT : IsTable P R H (aleph1In N) S Y)
     (hS : IsStationaryIn N (ZFSet.sep (fun γ ↦ ∃ p ∈ P, ZFSet.pair p γ ∈ Y ∧
       ∀ η ∈ γ, ZFSet.pair p η ∉ σ) (aleph1In N))) :
-    ∃ F ∈ b3FinSubsetsIn N (aleph1In N), Works N' e h S F := by
+    ∃ F ∈ finSubsetsIn N (aleph1In N), Works N' e h S F := by
   have hO := aleph1In_mem (M := N)
-  have hFin := b3FinSubsetsIn_mem hO
+  have hFin := finSubsetsIn_mem hO
   have hP := hX.P_mem
   have hR := hX.R_mem
   obtain ⟨T, f, hf, hd⟩ := hs.exists_spread (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) hP (by tvdef) hS
@@ -533,7 +533,7 @@ theorem exists_works_of_supports (hX : IsGenExt N N' P R H) (hs : HasSupports N 
   have hFN := fin_mem hO hF
   have hcv := definable_covIn he hh
   obtain ⟨p, hp⟩ := hX.nonempty
-  refine ⟨F, hF, hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ b3FinSubsetsIn N (aleph1In N),
+  refine ⟨F, hF, hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ finSubsetsIn N (aleph1In N),
     (∀ γ ∈ A, ZFSet.pair q γ ∈ Y) ∧ CovIn N (aleph1In N) e h F A β) (by tvdef [hcv]) hp
     (fun β hβ q hq _ ↦ ?_) fun β hβ r hr ⟨A, hA, h1, h2⟩ ↦ ⟨A, hA, fun γ hγ ↦
       (hT.mem_iff γ (fin_subset hO hA hγ)).mpr ⟨r, hr, h1 γ hγ⟩,

@@ -172,7 +172,7 @@ theorem uniform_fins : Uniform.{u} fun V _ ρ ↦ ρ 0 = fins V := by
   refine .eq_value (fun _ ↦ fins_mem) ((Uniform.subst (fun _ ↦ nodes_mem) uniform_nodes
     ((Uniform.bounded (PureDelta0.subset 1 0)).and
       (uniform_finite.reindex (fun _ ↦ 1)))).of_iff fun V _ ρ hρ ↦ ?_)
-  rw [fins, mem_b3FinSubsetsIn nodes_mem]
+  rw [fins, mem_finSubsetsIn nodes_mem]
   exact ⟨fun h ↦ ⟨hρ 0, h⟩, fun h ↦ h.2⟩
 
 /-- The set of promises is uniformly definable. -/

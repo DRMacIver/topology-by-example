@@ -596,7 +596,7 @@ theorem cohenPoset_preserves_boundingNumberEqAleph1 (M : CTM.{u}) (hCH : CHIn M.
     obtain ⟨hqM, hqSub, hqFn, hqFin⟩ := (mem_cohenPoset_P hκM).mp hqP
     let r := ZFSet.sep (fun z => ∃ α' ∈ I, ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
       z = ZFSet.pair (ZFSet.pair α' m) b) q
-    obtain ⟨hrP, hrP'⟩ := b2_cohenPoset_restrict_coord_mem hκM hIM hqP
+    obtain ⟨hrP, hrP'⟩ := cohenPoset_restrict_coord_mem hκM hIM hqP
     obtain ⟨m₀, hm₀W, hm₀Spec⟩ := hfDiag r hrP
     -- Take `n = max(m₀, N) ∈ ω`.
     obtain ⟨k₁, rfl⟩ := mem_omega_iff.mp hm₀W

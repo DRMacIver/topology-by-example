@@ -39,7 +39,7 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
 /-- Product predensity can be imposed by a countable schedule in one model. -/
 theorem product_schedule (h : Sound P A) (hf : Quiet P) (hk : Model M.carrier θ K)
     (hp : Parameters P A K) (hx : X ∈ M.carrier)
-    (hb : ∀ B ∈ b3FinSubsetsIn M.carrier X, Paths M.carrier A K (Model.height M.carrier K) B) :
+    (hb : ∀ B ∈ finSubsetsIn M.carrier X, Paths M.carrier A K (Model.height M.carrier K) B) :
     ∃ D, Schedule M.carrier (conditions P A ∩ K) X D ∧
       ∀ ⦃p B Q⦄, Run M.carrier (conditions P A ∩ K) X D p B Q →
         ProductTrace (poset P h.mem) P K Q := by

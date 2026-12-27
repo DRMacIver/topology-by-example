@@ -885,11 +885,11 @@ private lemma leftSep_amalgamate {E Dp Bp Dq Bq φ U0 V0 : ZFSet.{u}}
   · intro α hαP hαQ n hn hNe hSub z hzV
     exact (hBrP α hαP hαQ n hn z).mpr (Or.inr ⟨hNe, hSub, hzV⟩)
 
-/-- Isomorphic conditions `(Dp, (Bp1, Bp2))` and `(Dq, (Bq1, Bq2))` of `bucketDPoset M` have a
+/-- Isomorphic conditions `(Dp, (Bp1, Bp2))` and `(Dq, (Bq1, Bq2))` of `leftSepBasePoset M` have a
 common extension with domain `Dp ∪ Dq`. The sets `(U1, V1)` for the first base and `(U2, V2)` for
 the second are chosen independently, as in `leftSep_amalgamate`. -/
-lemma bucketD_amalgamate {Dp Bp1 Bp2 Dq Bq1 Bq2 φ U1 V1 U2 V2 : ZFSet.{u}}
-    (hCondP : IsBucketDCond M Dp Bp1 Bp2) (hCondQ : IsBucketDCond M Dq Bq1 Bq2)
+lemma leftSepBase_amalgamate {Dp Bp1 Bp2 Dq Bq1 Bq2 φ U1 V1 U2 V2 : ZFSet.{u}}
+    (hCondP : IsLeftSepBaseCond M Dp Bp1 Bp2) (hCondQ : IsLeftSepBaseCond M Dq Bq1 Bq2)
     (hU1M : U1 ∈ M) (hV1M : V1 ∈ M) (hU2M : U2 ∈ M) (hV2M : V2 ∈ M)
     (hInitP : ∀ r ∈ Dp, r ∈ Dq → ∀ x ∈ Dp, x ∉ Dq → r ∈ x)
     (hInitQ : ∀ r ∈ Dp, r ∈ Dq → ∀ y ∈ Dq, y ∉ Dp → r ∈ y)
@@ -910,9 +910,9 @@ lemma bucketD_amalgamate {Dp Bp1 Bp2 Dq Bq1 Bq2 φ U1 V1 U2 V2 : ZFSet.{u}}
         ∀ z ∈ U2, z ∉ limitOrdsOmega2 M) :
     ∃ Br1 Br2,
       let r := ZFSet.pair (Dp ∪ Dq) (ZFSet.pair Br1 Br2)
-      r ∈ (bucketDPoset M).P ∧
-      (bucketDPoset M).Le r (ZFSet.pair Dp (ZFSet.pair Bp1 Bp2)) ∧
-      (bucketDPoset M).Le r (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) ∧
+      r ∈ (leftSepBasePoset M).P ∧
+      (leftSepBasePoset M).Le r (ZFSet.pair Dp (ZFSet.pair Bp1 Bp2)) ∧
+      (leftSepBasePoset M).Le r (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) ∧
       (∀ α ∈ Dp, α ∉ Dq → ∀ n ∈ ZFSet.omega,
         U1 ≠ ∅ → U1 ⊆ apply Bp1 (ZFSet.pair α n) → V1 ⊆ apply Br1 (ZFSet.pair α n)) ∧
       (∀ α ∈ Dp, α ∉ Dq → ∀ n ∈ ZFSet.omega,
@@ -938,10 +938,10 @@ lemma bucketD_amalgamate {Dp Bp1 Bp2 Dq Bq1 Bq2 φ U1 V1 U2 V2 : ZFSet.{u}}
   obtain ⟨Br2, hBr2M, hBase2, hLe2P, hLe2Q, hInc2⟩ := leftSep_amalgamate hCondP.1 hCondQ.1
     hCondP.2.2.1 hCondQ.2.2.1 hU2M hV2M hCondP.2.2.2.2 hCondQ.2.2.2.2
     hInitP hInitQ hOrder hφBij hφFix hφE hφB2 hT2
-  have hCondR : IsBucketDCond M (Dp ∪ Dq) Br1 Br2 := ⟨hDrCnt, hBr1M, hBr2M, hBase1, hBase2⟩
-  refine ⟨Br1, Br2, mem_bucketDPoset_P.mpr ⟨_, _, _, rfl, hCondR⟩, ?_, ?_, hInc1, hInc2⟩
-  · rw [le_bucketDPoset_iff]; exact ⟨hCondP, hCondR, hLe1P, hLe2P⟩
-  · rw [le_bucketDPoset_iff]; exact ⟨hCondQ, hCondR, hLe1Q, hLe2Q⟩
+  have hCondR : IsLeftSepBaseCond M (Dp ∪ Dq) Br1 Br2 := ⟨hDrCnt, hBr1M, hBr2M, hBase1, hBase2⟩
+  refine ⟨Br1, Br2, mem_leftSepBasePoset_P.mpr ⟨_, _, _, rfl, hCondR⟩, ?_, ?_, hInc1, hInc2⟩
+  · rw [le_leftSepBasePoset_iff]; exact ⟨hCondP, hCondR, hLe1P, hLe2P⟩
+  · rw [le_leftSepBasePoset_iff]; exact ⟨hCondQ, hCondR, hLe1Q, hLe2Q⟩
 
 end
 

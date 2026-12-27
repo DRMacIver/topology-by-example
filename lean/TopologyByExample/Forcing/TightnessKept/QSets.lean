@@ -42,10 +42,10 @@ open TransitiveModel UniverseProfile
 /-- The natural numbers inject into the pairs of a finite sequence and a finite set. -/
 theorem omega_injects_neighbourhoods {N : Set ZFSet.{u}} [TransitiveModel N] :
     HasInjectionIn N ZFSet.omega
-      (ZFSet.prod rndBinSeqs (b3FinSubsetsIn N ZFSet.omega)) := by
+      (ZFSet.prod rndBinSeqs (finSubsetsIn N ZFSet.omega)) := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hF := b3FinSubsetsIn_mem hω
-  have hmF {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : n ∈ b3FinSubsetsIn N ZFSet.omega := by
+  have hF := finSubsetsIn_mem hω
+  have hmF {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : n ∈ finSubsetsIn N ZFSet.omega := by
     refine (mem_finSubsetsIn_iff hω).mpr ⟨isOrdinal_omega.isTransitive _ hn, ?_⟩
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
     exact (Set.finite_range fun i : Fin k ↦ zfNat.{u} i).subset fun x hx ↦ by
@@ -54,7 +54,7 @@ theorem omega_injects_neighbourhoods {N : Set ZFSet.{u}} [TransitiveModel N] :
   have h0 : (∅ : ZFSet.{u}) ∈ rndBinSeqs := empty_mem_rndBinSeqs
   have h0N := empty_mem N
   have hm {n j : ZFSet.{u}} : ZFSet.pair n j ∈ ZFSet.pairSep (fun n j ↦ j = ZFSet.pair ∅ n)
-      ZFSet.omega (ZFSet.prod rndBinSeqs (b3FinSubsetsIn N ZFSet.omega)) ↔
+      ZFSet.omega (ZFSet.prod rndBinSeqs (finSubsetsIn N ZFSet.omega)) ↔
         n ∈ ZFSet.omega ∧ j = ZFSet.pair ∅ n := by
     rw [ZFSet.mem_pairSep]
     constructor

@@ -202,33 +202,33 @@ theorem exists_bound_of_finite {K δ : ZFSet.{u}} (hK : {x | x ∈ K}.Finite) (h
 /-- The pressing-down lemma for finite subsets. -/
 theorem IsStationaryIn.press_finite (hS : IsStationaryIn M S)
     (hSM : S ∈ M) (hR : Definable2 M R)
-    (h : ∀ γ ∈ S, ∃ K ∈ b3FinSubsetsIn M (aleph1In M), K ⊆ γ ∧ R K γ) :
-    ∃ K ∈ b3FinSubsetsIn M (aleph1In M), IsStationaryIn M (ZFSet.sep (R K) S) := by
+    (h : ∀ γ ∈ S, ∃ K ∈ finSubsetsIn M (aleph1In M), K ⊆ γ ∧ R K γ) :
+    ∃ K ∈ finSubsetsIn M (aleph1In M), IsStationaryIn M (ZFSet.sep (R K) S) := by
   have hO := aleph1In_mem (M := M)
-  have hF := b3FinSubsetsIn_mem hO
-  obtain ⟨c, hc, hcf, hci⟩ := b3_hasInjectionIn_finSubsetsIn hO hO isCardinalIn_aleph1In
+  have hF := finSubsetsIn_mem hO
+  obtain ⟨c, hc, hcf, hci⟩ := hasInjectionIn_finSubsetsIn hO hO isCardinalIn_aleph1In
     omega_subset_aleph1In (hasInjectionIn_refl hO)
-  have hca {K : ZFSet.{u}} (hK : K ∈ b3FinSubsetsIn M (aleph1In M)) :
+  have hca {K : ZFSet.{u}} (hK : K ∈ finSubsetsIn M (aleph1In M)) :
       ZFSet.pair K (apply c K) ∈ c :=
     pair_apply_mem (isFunction_of_isFunc hcf) ((dom_eq_of_isFunc hcf).symm ▸ hK)
   obtain ⟨E, hE, hEc, hEs⟩ := exists_club_closed (M := M)
-      (R := fun η β ↦ ∀ K ∈ b3FinSubsetsIn M (aleph1In M), K ⊆ η → ∃ v ∈ β, ZFSet.pair K v ∈ c)
+      (R := fun η β ↦ ∀ K ∈ finSubsetsIn M (aleph1In M), K ⊆ η → ∃ v ∈ β, ZFSet.pair K v ∈ c)
       (by tvdef) fun η hη ↦ by
     have hηM := trans hO hη
-    have hc' : IsCountableIn M (b3FinSubsetsIn M η) :=
-      b3_hasInjectionIn_finSubsetsIn hηM omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+    have hc' : IsCountableIn M (finSubsetsIn M η) :=
+      hasInjectionIn_finSubsetsIn hηM omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
         (isCountableIn_of_mem_aleph1In hη)
-    have hup {K : ZFSet.{u}} (hK : K ∈ b3FinSubsetsIn M η) : K ∈ b3FinSubsetsIn M (aleph1In M) := by
-      obtain ⟨h1, h2, h3⟩ := (mem_b3FinSubsetsIn hηM).mp hK
-      exact (mem_b3FinSubsetsIn hO).mpr ⟨h1, fun x hx ↦ mem_aleph1_trans (h2 hx) hη, h3⟩
+    have hup {K : ZFSet.{u}} (hK : K ∈ finSubsetsIn M η) : K ∈ finSubsetsIn M (aleph1In M) := by
+      obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn hηM).mp hK
+      exact (mem_finSubsetsIn hO).mpr ⟨h1, fun x hx ↦ mem_aleph1_trans (h2 hx) hη, h3⟩
     obtain ⟨β, hβ, hb⟩ := Forcing.exists_countable_bound (N := M)
-      (R := fun K v ↦ ZFSet.pair K v ∈ c) (b3FinSubsetsIn_mem hηM) hc' (by tvdef) fun K hK ↦
+      (R := fun K v ↦ ZFSet.pair K v ∈ c) (finSubsetsIn_mem hηM) hc' (by tvdef) fun K hK ↦
         ⟨_, apply_mem_codomain hcf (hup hK), hca (hup hK)⟩
-    refine ⟨β, hβ, fun K hK hs ↦ hb K ((mem_b3FinSubsetsIn hηM).mpr ?_)⟩
-    obtain ⟨h1, -, h3⟩ := (mem_b3FinSubsetsIn hO).mp hK
+    refine ⟨β, hβ, fun K hK hs ↦ hb K ((mem_finSubsetsIn hηM).mpr ?_)⟩
+    obtain ⟨h1, -, h3⟩ := (mem_finSubsetsIn hO).mp hK
     exact ⟨h1, hs, h3⟩
   obtain ⟨ξ, -, hs⟩ := (hS.inter_club hE hEc).press (inter_mem hSM hE)
-    (R := fun ξ γ ↦ ∃ K ∈ b3FinSubsetsIn M (aleph1In M), ZFSet.pair K ξ ∈ c ∧ R K γ)
+    (R := fun ξ γ ↦ ∃ K ∈ finSubsetsIn M (aleph1In M), ZFSet.pair K ξ ∈ c ∧ R K γ)
     (by tvdef [hR]) fun γ hγ ↦ by
       obtain ⟨hγS, hγE⟩ := ZFSet.mem_inter.mp hγ
       obtain ⟨K, hK, hKγ, hr⟩ := h γ hγS

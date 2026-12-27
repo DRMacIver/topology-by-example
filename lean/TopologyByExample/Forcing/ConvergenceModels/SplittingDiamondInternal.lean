@@ -52,7 +52,7 @@ def IsColoring (w W G : ZFSet.{u}) : Prop :=
 def SplittingDiamondIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ C ∈ M, ∃ G ∈ M, IsColoring ZFSet.omega (aleph1In M) G ∧
     ∀ A ∈ M, A ⊆ aleph1In M → ∀ E ∈ M, IsClubIn M E →
-      ∃ δ ∈ E, SplitsAt ZFSet.omega (b3FinSubsetsIn M (aleph1In M)) C G A δ
+      ∃ δ ∈ E, SplitsAt ZFSet.omega (finSubsetsIn M (aleph1In M)) C G A δ
 
 /-! ### A sentence -/
 
@@ -100,12 +100,12 @@ private theorem diamondAt_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
     DiamondAt M ZFSet.omega (aleph1In M) ↔ SplittingDiamondIn M := by
   constructor
   · rintro ⟨Φ, -, hf, h⟩
-    have hΦ : Φ = b3FinSubsetsIn M (aleph1In M) := ZFSet.ext fun y ↦
-      ((finsAt_iff isOrdinal_aleph1In).mp hf y).trans (isFins_b3FinSubsetsIn aleph1In_mem y).symm
+    have hΦ : Φ = finSubsetsIn M (aleph1In M) := ZFSet.ext fun y ↦
+      ((finsAt_iff isOrdinal_aleph1In).mp hf y).trans (isFins_finSubsetsIn aleph1In_mem y).symm
     subst hΦ
     exact h
-  · exact fun h ↦ ⟨_, b3FinSubsetsIn_mem aleph1In_mem,
-      (finsAt_iff isOrdinal_aleph1In).mpr (isFins_b3FinSubsetsIn aleph1In_mem), h⟩
+  · exact fun h ↦ ⟨_, finSubsetsIn_mem aleph1In_mem,
+      (finsAt_iff isOrdinal_aleph1In).mpr (isFins_finSubsetsIn aleph1In_mem), h⟩
 
 private theorem diamondSentence_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
     DiamondSentence M ↔ SplittingDiamondIn M := by
@@ -196,9 +196,9 @@ private theorem fs_subset_pt {s : Finset OmegaOne} {δ : OmegaOne} : fs s ⊆ pt
     have ⟨_, ha, he⟩ := mem_fs.mp hz
     he ▸ pt_mem_pt.mpr (h ha)⟩
 
-private noncomputable abbrev Fins : ZFSet.{0} := b3FinSubsetsIn U (aleph1In U)
+private noncomputable abbrev Fins : ZFSet.{0} := finSubsetsIn U (aleph1In U)
 
-private theorem isFins : IsFins (aleph1In U) Fins := isFins_b3FinSubsetsIn aleph1In_mem
+private theorem isFins : IsFins (aleph1In U) Fins := isFins_finSubsetsIn aleph1In_mem
 
 private theorem infinite_iff {P : ℕ → Prop} : {n | P n}.Infinite ↔ ∀ m, ∃ n, m < n ∧ P n :=
   ⟨fun h m ↦ (h.exists_gt m).imp fun _ h ↦ ⟨h.2, h.1⟩, fun h ↦ infinite_of_forall_exists_gt

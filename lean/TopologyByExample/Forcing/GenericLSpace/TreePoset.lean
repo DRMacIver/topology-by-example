@@ -112,9 +112,9 @@ attribute [local irreducible] code
 variable (V) in
 /-- The finite sets of pairs of nodes. -/
 @[expose] noncomputable def finRels : ZFSet.{u} :=
-  b3FinSubsetsIn V (ZFSet.prod (nodes V) (nodes V))
+  finSubsetsIn V (ZFSet.prod (nodes V) (nodes V))
 
-theorem finRels_mem : finRels V ∈ V := b3FinSubsetsIn_mem (prod_mem nodes_mem nodes_mem)
+theorem finRels_mem : finRels V ∈ V := finSubsetsIn_mem (prod_mem nodes_mem nodes_mem)
 
 theorem mem_finRels {x : ZFSet.{u}} : x ∈ finRels V ↔
     x ⊆ ZFSet.prod (nodes V) (nodes V) ∧ {z | z ∈ x}.Finite :=

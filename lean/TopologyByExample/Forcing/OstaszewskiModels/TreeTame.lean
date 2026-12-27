@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.OstaszewskiModels.TreePoset
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.IndependentSplitting.Uniform
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -324,7 +324,7 @@ theorem hasCCC (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN : E ∈ N)
       (hR.symm ▸ h₄ : ZFSet.pair c η ∈ P.le)⟩
 
 /-- **The poset of a tree is tame.** -/
-theorem tame (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN : E ∈ N)
+theorem tame (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN : E ∈ N)
     (hE : IsFins (ZFSet.prod ZFSet.omega (aleph1In N)) E) (hΦN : Φ ∈ N)
     (hΦ : IsFins (aleph1In N) Φ) (he : e ∈ N) (P : ForcingPoset N) (hP : P.P = aleph1In N)
     (hR : P.le = R) : Tame N (aleph1In N) Φ R := by
@@ -386,7 +386,8 @@ theorem tame (hCH : CHIn N) (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN :
   have hzs {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega) := (ZFSet.mem_sep.mp (hzC j hj)).2
   have hzp {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega) : ZFSet.pair j (apply z j) ∈ z :=
     pair_apply_mem hzi ((dom_eq_of_isFunc hzf).symm ▸ hj)
-  obtain ⟨𝒰, h𝒰, hU1, hU2, hU3, hU4, hU5⟩ := b3_exists_nonprincipal_ultrafilter_of_ch hCH
+  obtain ⟨𝒰, h𝒰, hU1, hU2, hU3, hU4, hU5⟩ := 
+    IndependentSplitting.exists_isUltrafilterIn_subset (N := N)
   -- the indices whose conditions have `x` in the first or second coordinate
   let s (T x : ZFSet.{u}) := ZFSet.sep (fun j ↦ ∃ ζ ∈ aleph1In N, ZFSet.pair j ζ ∈ z ∧
     ZFSet.pair ζ x ∈ T) ZFSet.omega

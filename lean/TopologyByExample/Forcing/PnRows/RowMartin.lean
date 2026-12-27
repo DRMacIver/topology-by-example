@@ -70,7 +70,7 @@ theorem exists_colours {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset
     obtain ⟨a, ha, haF⟩ := CccPrecaliber.exists_finite_mem hP (F.image (apply π)) fun p hp ↦ by
       obtain ⟨ξ, hξ, rfl⟩ := Finset.mem_image.mp hp
       exact apply_mem_codomain hπf (hF ξ hξ).1
-    obtain ⟨haN, -, haf⟩ := (mem_b3FinSubsetsIn hP).mp ha
+    obtain ⟨haN, -, haf⟩ := (mem_finSubsetsIn hP).mp ha
     obtain ⟨q, hq, h⟩ := (hc C hC).2 a haN (fun p hp ↦ by
       obtain ⟨ξ, hξ, rfl⟩ := Finset.mem_image.mp ((haF p).mp hp)
       obtain ⟨C', hC', hCn', h⟩ := hE (hF ξ hξ).2
@@ -100,7 +100,7 @@ theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
   let N := (M.extend _ hG).carrier
   have hNT : TransitiveModel N := (M.extend _ hG).model
   have h1N : aleph1In N = aleph1In M.carrier := ccc_aleph1In_eq M _ hccc hG
-  have hsc : b3MAaleph1SigmaCentred N := fun Q hQs hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦ by
+  have hsc : MartinAxiomAleph1SigmaCentredIn N := fun Q hQs hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦ by
     -- add the whole poset to the family
     obtain ⟨π, hπ, l, hl, E, hE, hπf, hπ0, hπs, hls, hlπ, hEs, hEd, hED⟩ :=
       FilteredBook.exists_transfer (N := N) Q hQ (𝒟 := 𝒟 ∪ {Q.P})
@@ -164,7 +164,7 @@ theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
     obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
       fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
     rw [show fsEvalRel M.carrier (apply B.f α) _ = val G σ from hrel] at hHu hHd hHm
-    obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
+    obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
       hH0 hHd fun γ hγ ↦ by
         have hγK := hsK (trans h1 hγ)
         have h1M := hsK h1
@@ -176,14 +176,14 @@ theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
         exact ⟨η, hη, (ZFSet.mem_sep.mp hηE).2⟩
     exact ⟨H', hH', h3, h4, h5, h6, fun D hD ↦ h7 D (ZFSet.mem_union.mpr (.inl hD))⟩
   have hCH : ¬ CHIn N := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
+    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
       (chIn_implies_boundingNumberEqAleph1In h)
   have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
   obtain ⟨h3, h4, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
     hGCH hG
   have hc : ContinuumEqAleph2In N := ⟨h2, h3⟩
-  exact ⟨b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hc,
+  exact ⟨ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hc,
     hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
       h4 h2⟩
 

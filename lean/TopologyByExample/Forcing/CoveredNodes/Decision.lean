@@ -57,11 +57,11 @@ theorem exists_decision {P le Z A B C : ZFSet.{u}} (hP : P ∈ N) (hle : le ∈ 
   have h01 : zfNat.{u} 0 ≠ zfNat.{u} 1 := fun h ↦ by simpa using zfNat_injective h
   obtain ⟨θ, hθ, hθo, e, he, hef, hes⟩ := TransitiveModel.choice hZ
   have hei := isFunction_of_isFunc hef
-  have hT₀ := b3FinSubsetsIn_mem hθ
-  have hC₀ := b3FinSubsetsIn_mem hC
+  have hT₀ := finSubsetsIn_mem hθ
+  have hC₀ := finSubsetsIn_mem hC
   -- the answer `yes` at `α` is consistent with the answers `r` given before
-  let G (α r : ZFSet.{u}) : Prop := ∀ s ∈ b3FinSubsetsIn N θ, (∀ β ∈ s, β = α ∨ β ∈ α) →
-    ∀ c ∈ b3FinSubsetsIn N C, ∃ p ∈ P, (∀ k ∈ c, ZFSet.pair p k ∈ le) ∧ ∀ β ∈ s, ∀ z ∈ Z,
+  let G (α r : ZFSet.{u}) : Prop := ∀ s ∈ finSubsetsIn N θ, (∀ β ∈ s, β = α ∨ β ∈ α) →
+    ∀ c ∈ finSubsetsIn N C, ∃ p ∈ P, (∀ k ∈ c, ZFSet.pair p k ∈ le) ∧ ∀ β ∈ s, ∀ z ∈ Z,
       ZFSet.pair β z ∈ e → ((β = α ∨ ZFSet.pair β (zfNat 1) ∈ r) → ZFSet.pair p z ∈ A) ∧
         (¬ (β = α ∨ ZFSet.pair β (zfNat 1) ∈ r) → ZFSet.pair p z ∈ B)
   obtain ⟨T, hT, hTf, hTs⟩ := exists_recursion_of_definable (M := N)
@@ -116,8 +116,8 @@ theorem exists_decision {P le Z A B C : ZFSet.{u}} (hP : P ∈ N) (hle : le ∈ 
         have h4 := h2 β ((hms β).mpr hβ) z hz hβz
         rwa [h3] at h4
       · -- the positive answer is inconsistent, so that all lower bounds allow the negative one
-        obtain ⟨s', hs', hsα, F', hF', hno⟩ : ∃ s' ∈ b3FinSubsetsIn N θ,
-            (∀ β ∈ s', β = α ∨ β ∈ α) ∧ ∃ c ∈ b3FinSubsetsIn N C, ¬ ∃ p ∈ P,
+        obtain ⟨s', hs', hsα, F', hF', hno⟩ : ∃ s' ∈ finSubsetsIn N θ,
+            (∀ β ∈ s', β = α ∨ β ∈ α) ∧ ∃ c ∈ finSubsetsIn N C, ¬ ∃ p ∈ P,
               (∀ k ∈ c, ZFSet.pair p k ∈ le) ∧ ∀ β ∈ s', ∀ z ∈ Z, ZFSet.pair β z ∈ e →
                 ((β = α ∨ ZFSet.pair β (zfNat 1) ∈ restrict T α) → ZFSet.pair p z ∈ A) ∧
                   (¬ (β = α ∨ ZFSet.pair β (zfNat 1) ∈ restrict T α) → ZFSet.pair p z ∈ B) := by
@@ -125,13 +125,13 @@ theorem exists_decision {P le Z A B C : ZFSet.{u}} (hP : P ∈ N) (hle : le ∈ 
           simp only [G, not_forall] at h
           obtain ⟨s', hs', h1, c, hc, h⟩ := h
           exact ⟨s', hs', h1, c, hc, h⟩
-        have hsf := CohenSymmetry.finite_out ((mem_b3FinSubsetsIn hθ).mp hs').2.2
-        have hFf := CohenSymmetry.finite_out ((mem_b3FinSubsetsIn hC).mp hF').2.2
+        have hsf := CohenSymmetry.finite_out ((mem_finSubsetsIn hθ).mp hs').2.2
+        have hFf := CohenSymmetry.finite_out ((mem_finSubsetsIn hC).mp hF').2.2
         obtain ⟨p, hp, hpF, hpA⟩ := hlow ((s ∪ hsf.toFinset).filter (· ∈ α))
           (fun β hβ ↦ (Finset.mem_filter.mp hβ).2) (F ∪ hFf.toFinset) fun c hc ↦ by
             rcases Finset.mem_union.mp hc with h | h
             · exact hF c h
-            · exact ((mem_b3FinSubsetsIn hC).mp hF').2.1 (hFf.mem_toFinset.mp h)
+            · exact ((mem_finSubsetsIn hC).mp hF').2.1 (hFf.mem_toFinset.mp h)
         obtain ⟨z, hz, hαz⟩ : ∃ z ∈ Z, ZFSet.pair α z ∈ e :=
           ⟨_, apply_mem_codomain hef hα, pair_apply_mem hei ((dom_eq_of_isFunc hef).symm ▸ hα)⟩
         obtain ⟨q, hq, hqp, h⟩ := hd p hp z hz

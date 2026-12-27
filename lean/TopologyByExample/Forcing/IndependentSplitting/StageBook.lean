@@ -158,8 +158,8 @@ include hCH in
 theorem chIn_stage (B : Book M) (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hα)) K) : CHIn (M.extend _ hK).carrier := by
   have hccc := fsIter_hasCCC M B.mem B.func α (B.index_lt hα)
-  have := b3_ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
-    (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (b3_hasInjectionIn_fsDomain_aleph1 hα) hK
+  have := ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
+    (hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (hasInjectionIn_fsDomain_aleph1 hα) hK
   change HasInjectionIn _ (powersetIn _ ZFSet.omega) (aleph1In _)
   rwa [ccc_aleph1In_eq M _ hccc hK]
 

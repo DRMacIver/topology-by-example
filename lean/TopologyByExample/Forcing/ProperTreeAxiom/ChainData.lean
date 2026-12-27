@@ -42,7 +42,7 @@ intersection of interiors of neighbourhoods which contains a point that meets th
 def Witness (S : ForcingPoset V) (Pt inn ok : ZFSet.{u}) (Y : ZFSet.{u} → ZFSet.{u} → Prop)
     (t c b : ZFSet.{u}) : Prop :=
   IsCountableIn V c ∧ c ⊆ Pt ∧ (∀ y ∈ c, ∃ s ∈ S.P, S.Le t s ∧ Y y s) ∧
-    ∀ x ∈ Pt, ZFSet.pair b x ∈ ok → ∀ J ∈ b3FinSubsetsIn V Pt,
+    ∀ x ∈ Pt, ZFSet.pair b x ∈ ok → ∀ J ∈ finSubsetsIn V Pt,
       (∀ j ∈ J, ZFSet.pair x j ∈ inn) → ∃ y ∈ c, ∀ j ∈ J, ZFSet.pair y j ∈ inn
 
 /-- A ccc poset with a set of points and a set of requirements. -/
@@ -66,7 +66,7 @@ structure ChainData (V : Set ZFSet.{u}) [TransitiveModel V] where
   /-- The set of points is small. -/
   Pt_small : Pt ∈ heredCardLtIn V θ
   /-- The set of finite sets of points is small. -/
-  fins_small : b3FinSubsetsIn V Pt ∈ heredCardLtIn V θ
+  fins_small : finSubsetsIn V Pt ∈ heredCardLtIn V θ
   /-- The set of requirements. -/
   B : ZFSet.{u}
   /-- The set of requirements is small. -/
@@ -103,7 +103,7 @@ variable (D : ChainData V)
 noncomputable def H : ZFSet.{u} := heredCardLtIn V D.θ
 
 /-- The finite sets of points. -/
-noncomputable def F : ZFSet.{u} := b3FinSubsetsIn V D.Pt
+noncomputable def F : ZFSet.{u} := finSubsetsIn V D.Pt
 
 theorem omega_mem_θ : ZFSet.omega.{u} ∈ D.θ :=
   D.θ_reg.1.1.isTransitive.mem_trans omega_mem_aleph1In D.θ_large
@@ -188,7 +188,7 @@ theorem definable_posW : DefinablePred V fun ρ ↦ D.PosW (ρ 0) (ρ 1) (ρ 2) 
   have := D.inn_mem
   have := D.ok_mem
   have := D.Pt_mem
-  have : b3FinSubsetsIn V D.Pt ∈ V := D.F_mem
+  have : finSubsetsIn V D.Pt ∈ V := D.F_mem
   unfold PosW Witness
   zfdef [h₁, h₂, h₃]
   exact fun _ h _ h' ↦ insert_mem h h'

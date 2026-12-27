@@ -60,7 +60,7 @@ theorem Book.Ready.smallTestsIn {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} 
     (hωI : HasInjectionIn M.carrier ZFSet.omega I) {j : ZFSet.{u}} (hj : j ∈ M.carrier)
     (hJ : IsJoin d j) {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)
     {M₀ : Set ZFSet.{u}} [TransitiveModel M₀] (hM₀ : M₀ ⊆ M.carrier)
-    (hZ₀ : d.Z = powersetIn M₀ ZFSet.omega) (hF₀ : d.F = b3FinSubsetsIn M₀ ZFSet.omega) :
+    (hZ₀ : d.Z = powersetIn M₀ ZFSet.omega) (hF₀ : d.F = finSubsetsIn M₀ ZFSet.omega) :
     SmallTestsIn (M.extend _ hG).carrier := by
   intro F hF K hK ⟨hF1, hF2, hF3, hF4⟩ hKs hKd
   have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
@@ -72,8 +72,8 @@ theorem Book.Ready.smallTestsIn {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} 
   have hQc : IsCountableIn M₀ Q := hQe ▸ isCountableIn_prod h2₀ hω₀
     (hasInjectionIn_of_subset h2₀ (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))
       isCountableIn_omega
-  have hF₀M : d.F ∈ M₀ := hF₀ ▸ b3FinSubsetsIn_mem hω₀
-  have hFc : IsCountableIn M₀ d.F := hF₀ ▸ b3_hasInjectionIn_finSubsetsIn hω₀ hω₀
+  have hF₀M : d.F ∈ M₀ := hF₀ ▸ finSubsetsIn_mem hω₀
+  have hFc : IsCountableIn M₀ d.F := hF₀ ▸ hasInjectionIn_finSubsetsIn hω₀ hω₀
     (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) isCountableIn_omega
   have hQF := prod_mem hQ hF₀M
   have hJ₀ := prod_mem hω₀ hQF

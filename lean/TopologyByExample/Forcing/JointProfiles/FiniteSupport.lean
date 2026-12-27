@@ -52,8 +52,8 @@ theorem continuumEqAleph2In_of_ccc {M : CTM.{u}} (hCH : CHIn M.carrier)
     ContinuumEqAleph2In (M.extend P hG).carrier :=
   ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem h,
     (ccc_aleph2In_eq M P hccc hG).symm ▸
-      b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-        (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG⟩
+      ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
+        (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG⟩
 
 /-! ### Random forcing -/
 
@@ -234,7 +234,7 @@ theorem holds_withoutTree_souslinTree {s : Bool} {V : CTM.{u}} {S : ZFSet.{u}}
     (hc : ContinuumEqAleph2In V.carrier)
     (hp : PowerAleph1EqContinuumIn V.carrier) (hs : s ↔ SplittingNumberEqAleph1In V.carrier)
     (hb : ¬ BoundingNumberEqAleph1In V.carrier) (hcov : ¬ MeagreCoveringEqAleph1In V.carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (souslinTreePoset S hS hT) G)
     (hN : ¬ ExistsBinarySouslinTreeIn (V.extend _ hG).carrier) :
     LastStep V (V.extend _ hG) ∧
       (withoutTree false s true true true true false false).Holds (V.extend _ hG).carrier := by
@@ -252,25 +252,25 @@ theorem holds_withoutTree_souslinTree {s : Bool} {V : CTM.{u}} {S : ZFSet.{u}}
 a model of Martin's axiom for the posets whose product with `S` is ccc. -/
 theorem exists_all_large_noTree :
     ∃ (V : CTM.{u}) (S : ZFSet.{u}) (hS : S ∈ V.carrier) (hT : IsBinarySouslinTreeIn V.carrier S)
-      (G : Set ZFSet.{u}) (hG : IsGeneric (b3SouslinTreePoset S hS hT) G),
+      (G : Set ZFSet.{u}) (hG : IsGeneric (souslinTreePoset S hS hT) G),
       CoherentTree.Coherent S ∧
-      CoherentTree.MartinAxiomFor V.carrier (b3SouslinTreePoset S hS hT) ∧
+      CoherentTree.MartinAxiomFor V.carrier (souslinTreePoset S hS hT) ∧
       ContinuumEqAleph2In V.carrier ∧ LastStep V (V.extend _ hG) ∧
       (withoutTree false false true true true true false false).Holds (V.extend _ hG).carrier := by
   obtain ⟨V, S, hS, hT, hco, hMA, hCH, hc, hp⟩ :=
     CoherentTree.exists_ctm_martinAxiomFor_coherent.{u}
-  have hMAs : b3MAaleph1SigmaCentred V.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hS hT))
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
+  have hMAs : MartinAxiomAleph1SigmaCentredIn V.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hS hT))
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
   have ht : ¬ TowerNumberEqAleph1In V.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
         (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSC))
-  obtain ⟨G, hG, -⟩ := exists_generic V (b3SouslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic V (souslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
   obtain ⟨hL, h⟩ := holds_withoutTree_souslinTree (s := false) hS hT hc hp
     (iff_of_false Bool.false_ne_true
       (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht))
-    (b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
+    (ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
     (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hSC hCH) hG
     (CoherentTree.not_existsBinarySouslinTreeIn V hS hT hco hMA hG)
   exact ⟨V, S, hS, hT, G, hG, hco, hMA, hc, hL, h⟩
@@ -280,14 +280,14 @@ model of `𝔰 = ℵ₁` and of Martin's axiom for the posets which have countab
 with `S`. -/
 theorem exists_hechler_noTree :
     ∃ (V : CTM.{u}) (S : ZFSet.{u}) (hS : S ∈ V.carrier) (hT : IsBinarySouslinTreeIn V.carrier S)
-      (G : Set ZFSet.{u}) (hG : IsGeneric (b3SouslinTreePoset S hS hT) G),
+      (G : Set ZFSet.{u}) (hG : IsGeneric (souslinTreePoset S hS hT) G),
       CoherentTree.Coherent S ∧
-      HechlerSouslin.MartinAxiomTraces V.carrier (b3SouslinTreePoset S hS hT) ∧
+      HechlerSouslin.MartinAxiomTraces V.carrier (souslinTreePoset S hS hT) ∧
       ContinuumEqAleph2In V.carrier ∧ LastStep V (V.extend _ hG) ∧
       (withoutTree false true true true true true false false).Holds (V.extend _ hG).carrier := by
   obtain ⟨V, S, hS, hT, hco, hMA, hc, hp, hs, hb, hC⟩ :=
     HechlerSouslin.exists_ctm_martinAxiomTraces.{u}
-  obtain ⟨G, hG, -⟩ := exists_generic V (b3SouslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic V (souslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
   obtain ⟨hL, h⟩ := holds_withoutTree_souslinTree (s := true) hS hT hc hp (iff_of_true rfl hs) hb hC
     hG (HechlerSouslin.not_existsBinarySouslinTreeIn V hS hT hco hMA hG)
   exact ⟨V, S, hS, hT, G, hG, hco, hMA, hc, hL, h⟩

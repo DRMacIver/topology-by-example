@@ -49,7 +49,7 @@ noncomputable def linkedCell (Ω P B Z Y U V c l n O k α : ZFSet.{u}) : ZFSet.{
 def Decisive (N : Set ZFSet.{u}) [TransitiveModel N] (P B Z K W Y U V c l e h q : ZFSet.{u}) :
     Prop :=
   ∃ δ ∈ aleph1In N, ∃ ρ ∈ B, ZFSet.pair q (ZFSet.pair δ ρ) ∈ Y ∧ ∃ n ∈ (ZFSet.omega : ZFSet.{u}),
-    ZFSet.pair q n ∈ c ∧ ∃ z ∈ Z, ZFSet.pair q z ∈ l ∧ ∃ F ∈ b3FinSubsetsIn N (aleph1In N),
+    ZFSet.pair q n ∈ c ∧ ∃ z ∈ Z, ZFSet.pair q z ∈ l ∧ ∃ F ∈ finSubsetsIn N (aleph1In N),
       ∀ k ∈ K, ZFSet.pair k ρ ∈ U → ∀ O ∈ W, ZFSet.pair O z ∈ V → ∀ α ∈ aleph1In N,
         Works N e h (linkedCell (aleph1In N) P B Z Y U V c l n O k α) F
 
@@ -79,7 +79,7 @@ theorem definable_decisive (hP : P ∈ N) (hB : B ∈ N) (hZ : Z ∈ N) (hK : K 
     Definable1 N (Decisive N P B Z K W Y U V c l e h) := by
   have hO := aleph1In_mem (M := N)
   have hw := omega_mem (M := N)
-  have hF := b3FinSubsetsIn_mem hO
+  have hF := finSubsetsIn_mem hO
   have hcv := definable_covIn he hh
   unfold Decisive Works linkedCell
   simp only [ZFSet.subset_def, ZFSet.mem_sep]
@@ -199,9 +199,9 @@ theorem IsGenExt.strongIn_of_linked (hX : IsGenExt N N' P R H) (hN : M ⊆ N)
   have hkN := trans (hN hK) hk
   have hαN := trans hO hα
   have hcv := definable_covIn he hh
-  have hFin := b3FinSubsetsIn_mem hO
+  have hFin := finSubsetsIn_mem hO
   have hFN := fin_mem hO hF
-  refine hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ b3FinSubsetsIn N (aleph1In N),
+  refine hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ finSubsetsIn N (aleph1In N),
     (∀ γ ∈ A, α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧ ZFSet.pair q (ZFSet.pair γ ρ) ∈ Y) ∧
       CovIn N (aleph1In N) e h F A β) (by tvdef [hcv]) hq₀
     (fun β hβ q hq hqq ↦ ?_) fun β hβ q hq ⟨A, hA, h3, h4⟩ ↦ ⟨A, hA, fun γ hγ ↦ ?_,

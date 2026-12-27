@@ -17,10 +17,10 @@ import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 Consider the iteration of `TopologyByExample.Forcing.CompactnessFails.LabelBook`, where every name
 for a relation on `ω₁` occurs cofinally often.
 
-* `Frame.IsLabelled.exists_filter`: in the final model, a poset of size at most `ℵ₁` whose copies on
-  `ω₁` are settled has a filter which meets any `ℵ₁` given dense sets.
-* `Frame.IsLabelled.isQSetIn`: the reals of a small inner model form a `Q`-set if the labels are its
-  sets of natural numbers.
+* `FSFrame.IsLabelled.exists_filter`: in the final model, a poset of size at most `ℵ₁` whose copies
+  on `ω₁` are settled has a filter which meets any `ℵ₁` given dense sets.
+* `FSFrame.IsLabelled.isQSetIn`: the reals of a small inner model form a `Q`-set if the labels are
+  its sets of natural numbers.
 
 The proofs are adapted from `TopologyByExample.Forcing.MixedIteration.Book` and
 `TopologyByExample.Forcing.QSetIteration.SeparatingPoset`.
@@ -37,7 +37,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel HechlerSouslin
 
-namespace Frame
+namespace FSFrame
 
 namespace IsLabelled
 
@@ -59,7 +59,7 @@ theorem exists_stage_of_relation {S : ZFSet.{u}} (hS : S ∈ (M.extend _ hG).car
     (hβ : β ∈ (wide M.carrier).L) :
     ∃ α, ∃ hα : α ∈ (wide M.carrier).L, β ∈ α ∧
       Labelled (M.extend _ ((wide M.carrier).isGeneric_stage hb hbf hα hG)).carrier
-        (aleph1In M.carrier) t d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) L S
+        (aleph1In M.carrier) t d (finSubsetsIn M.carrier (aleph1In M.carrier)) L S
         (wide M.carrier).W
         ((wide M.carrier).eval (apply book α) (genericSet ((wide M.carrier).before hb hbf hα)
           ((wide M.carrier).res G α))) ∧
@@ -96,7 +96,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
       (∀ ξ ∈ aleph1In M.carrier, ∀ η ∈ aleph1In M.carrier,
         ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) →
       Settled (M.extend _ hG).carrier (aleph1In M.carrier) t d
-        (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) l)
+        (finSubsetsIn M.carrier (aleph1In M.carrier)) l)
     {𝒟 : ZFSet.{u}} (h𝒟 : 𝒟 ∈ (M.extend _ hG).carrier)
     (h𝒟i : HasInjectionIn (M.extend _ hG).carrier 𝒟 (aleph1In (M.extend _ hG).carrier))
     (h𝒟d : ∀ D ∈ 𝒟, Q.IsDense D) :
@@ -142,7 +142,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
   obtain ⟨c, hcN, hcX, e, heN, heX, hset⟩ : ∃ c ∈ N, c ⊆ ZFSet.prod (aleph1In M.carrier) V ∧
       ∃ e ∈ N, e ⊆ ZFSet.prod (aleph1In M.carrier) V ∧ ∀ K : Set ZFSet.{u}, K ⊆ N → c ∈ K →
         e ∈ K → Settled K (aleph1In M.carrier) t d
-          (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) l := by
+          (finSubsetsIn M.carrier (aleph1In M.carrier)) l := by
     rcases hA with hA | ⟨c, hc, e, he, hce⟩
     · exact ⟨∅, empty_mem N, ZFSet.empty_subset _, ∅, empty_mem N, ZFSet.empty_subset _,
         fun K hK _ _ ↦ .inl (hA.anti hK)⟩
@@ -184,7 +184,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
     rcases hm with ⟨-, h'⟩ | ⟨h', -⟩
     exacts [h', (h' (hset _ hKN (hβK (hFβ c (hFm.mpr (.inr (.inl rfl)))))
       (hβK (hFβ e (hFm.mpr (.inr (.inr rfl))))))).elim]
-  obtain ⟨H, hH, hHs, hHd, hHm⟩ := I.exists_stage_filter hb hbf isLimitOrdinal_aleph2In.2.2 hα
+  obtain ⟨H, hH, hHs, hHd, hHm⟩ := I.exists_stage_filter hb hbf hα
     (h.good hdW hα) hG hR.symm
   have hoW : aleph1In M.carrier ⊆ I.W := isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
   have hpad {ξ a : ZFSet.{u}} (ha : a ∈ aleph1In M.carrier) :
@@ -194,10 +194,10 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
     exact and_congr_right fun _ ↦ and_iff_right (hoW ha)
   let H' := ZFSet.sep (fun a ↦ ∃ ξ ∈ H, ZFSet.pair ξ a ∈ pad (aleph1In M.carrier) l I.W)
     (aleph1In M.carrier)
-  have hH' : H' ∈ N := Frame.below_mem (hsN h1) hH (pad_mem (hsN h1) hl (hsN I.W_mem))
+  have hH' : H' ∈ N := FSFrame.below_mem (hsN h1) hH (pad_mem (hsN h1) hl (hsN I.W_mem))
   obtain ⟨ξ₀, hξ₀, -⟩ := hHm I.W (hsK I.W_mem) fun ξ hξ ↦ ⟨ξ, hξ, hξ, (pair_mem_pad h0).mpr
     ⟨hξ, hξ, hrefl _ (ret_mem h0)⟩⟩
-  obtain ⟨H₁, hH₁, h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH'
+  obtain ⟨H₁, hH₁, h3, h4, h5, h6, h7⟩ := fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH'
     ZFSet.sep_subset (ZFSet.mem_sep.mpr ⟨h0, ξ₀, hξ₀, (hpad h0).mpr ⟨hHs hξ₀,
       htop _ (ret_mem h0)⟩⟩) (fun a ha b hb ↦ by
         obtain ⟨ha, ξ, hξ, hξa⟩ := ZFSet.mem_sep.mp ha
@@ -208,7 +208,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
           htrans _ hr _ (ret_mem h0) _ ha ((pair_mem_pad h0).mp h1).2.2 ((hpad ha).mp hξa).2,
           htrans _ hr _ (ret_mem h0) _ hb ((pair_mem_pad h0).mp h2).2.2 ((hpad hb).mp hηb).2⟩)
     fun γ hγ ↦ by
-      obtain ⟨η, hη, hηE⟩ := hHm _ (Frame.row_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
+      obtain ⟨η, hη, hηE⟩ := hHm _ (FSFrame.row_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
         obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ _ (ret_mem (a := ξ) h0)
         exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hoW hη, (pair_mem_pad h0).mpr
           ⟨hoW hη, hξ, by rwa [ret_of_mem hη]⟩⟩
@@ -249,7 +249,7 @@ theorem exists_filter_linked (hd : d.In M.carrier)
     (fun π hπ l hl hls hπf hπ0 hπs hlπ ↦ by
       rw [← hdW] at hls hπf hπs hlπ
       obtain ⟨R, -, hRs, hRl, c', hc', -, e', he', -, hn⟩ := exists_pullback (N := N)
-        (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (I := ∅) (s := False)
+        (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (I := ∅) (s := False)
         (hd.mono hsN) (hdW.trans h1N.symm) (fun A hA ↦ by
           rw [hdW]
           exact (mem_finSubsetsIn_iff aleph1In_mem).mp hA) (empty_mem N) Q (hQL.hasCCC hc)
@@ -282,7 +282,7 @@ set of reals of that model is a `Q`-set in the final model. -/
 theorem isQSetIn (hd : d.In M.carrier)
     (hZ1 : HasInjectionIn M.carrier d.Z (aleph1In M.carrier))
     {M₀ : Set ZFSet.{u}} [TransitiveModel M₀] (hM₀ : M₀ ⊆ M.carrier)
-    (hZ : d.Z = powersetIn M₀ ZFSet.omega) (hF : d.F = b3FinSubsetsIn M₀ ZFSet.omega)
+    (hZ : d.Z = powersetIn M₀ ZFSet.omega) (hF : d.F = finSubsetsIn M₀ ZFSet.omega)
     {X : ZFSet.{u}} (hX : X ∈ M₀) (hXC : X ⊆ cantorRealsIn M₀)
     (hX1 : HasInjectionIn M.carrier X (aleph1In M.carrier)) :
     IsQSetIn (M.extend _ hG).carrier X := by
@@ -311,7 +311,7 @@ theorem isQSetIn (hd : d.In M.carrier)
     have hE1' : E ⊆ ZFSet.prod ZFSet.omega X := fun z hz ↦ by
       obtain ⟨n, hn, x, hx, rfl⟩ := ZFSet.mem_prod.mp (hE1 hz)
       exact ZFSet.pair_mem_prod.mpr ⟨hn, hYX hx⟩
-    have hE₀ : E ∈ M₀ := trans (b3FinSubsetsIn_mem hWX₀)
+    have hE₀ : E ∈ M₀ := trans (finSubsetsIn_mem hWX₀)
       ((mem_finSubsetsIn_iff hWX₀).mpr ⟨hE1', hE2⟩)
     have hWS₀ := prod_mem hW₀ hS₀
     rw [hZ, mem_powersetIn hW₀]
@@ -342,10 +342,10 @@ theorem isQSetIn (hd : d.In M.carrier)
         obtain ⟨a, ha, E, hE, rfl, -⟩ := exists_of_mem_sepP hz
         exact ZFSet.pair_mem_prod.mpr ⟨ha, hE⟩)
       (hasInjectionIn_prod_of_bounds h1 h1c hω1 sepA_mem (sepB_mem hY)
-        (b3_hasInjectionIn_finSubsetsIn (prod_mem hW rndBinSeqs_mem) h1 h1c hω1
+        (hasInjectionIn_finSubsetsIn (prod_mem hW rndBinSeqs_mem) h1 h1c hω1
           (hasInjectionIn_prod_of_bounds h1 h1c hω1 hW rndBinSeqs_mem hω1i
             (hasInjectionIn_trans rndBinSeqs_mem hW h1 isCountableIn_rndBinSeqs hω1i)))
-        (b3_hasInjectionIn_finSubsetsIn (prod_mem hW hY) h1 h1c hω1
+        (hasInjectionIn_finSubsetsIn (prod_mem hW hY) h1 h1c hω1
           (hasInjectionIn_prod_of_bounds h1 h1c hω1 hW hY hω1i hY1)))
   have hJP := prod_mem (prod_mem hW hXN) (sepP_mem hY)
   obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := h.exists_filter_linked hdW hL hTP hTc hT hhit hG hd hZ1
@@ -361,6 +361,6 @@ theorem isQSetIn (hd : d.In M.carrier)
 
 end IsLabelled
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

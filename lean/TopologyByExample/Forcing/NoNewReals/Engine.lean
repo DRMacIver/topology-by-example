@@ -96,10 +96,10 @@ theorem exists_lower {a F : ℕ → ZFSet.{u}} (hR : R ∈ V)
 
 /-- Finite sets of pairs of a tree and a countable binary sequence. -/
 @[expose] def fbr (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  b3FinSubsetsIn V (ZFSet.prod (trees V) (binPairs V))
+  finSubsetsIn V (ZFSet.prod (trees V) (binPairs V))
 
 /-- The set `fbr V` belongs to the model. -/
-theorem fbr_mem : fbr V ∈ V := b3FinSubsetsIn_mem (prod_mem trees_mem binPairs_mem)
+theorem fbr_mem : fbr V ∈ V := finSubsetsIn_mem (prod_mem trees_mem binPairs_mem)
 
 /-- The defining property of `fbr V`. -/
 theorem mem_fbr : B ∈ fbr V ↔ B ⊆ ZFSet.prod (trees V) (binPairs V) ∧ Set.Finite {x | x ∈ B} :=

@@ -58,7 +58,7 @@ theorem DiagonalIn.not_towerNumberEqAleph1In (h : DiagonalIn M) : ¬ TowerNumber
       tvdef [h1]
     exact h) fun F hF i ↦ by
       have hFf := finite_of_mem_fin hO hF
-      have hFs := ((mem_b3FinSubsetsIn hO).mp hF).2.1
+      have hFs := ((mem_finSubsetsIn hO).mp hF).2.1
       obtain ⟨η, hη, hb⟩ := IndependentSplitting.exists_finite_bound hFf fun x hx ↦ hFs hx
       have hN (ξ : ZFSet.{u}) (hξ : ξ ∈ F) : ∃ m : ℕ, ∀ v, m < v → zfNat v ∈ apply T η →
           zfNat v ∈ apply T ξ := by

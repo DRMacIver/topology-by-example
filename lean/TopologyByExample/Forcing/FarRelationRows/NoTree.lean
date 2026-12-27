@@ -296,7 +296,7 @@ theorem noSouslinTree_withTree {G : Set ZFSet.{u}}
   have hP : powersetIn N.carrier ZFSet.omega ∈ N.carrier := powersetIn_mem omega_mem
   have hRN := treeRel_mem hTN hcN
   have h := guess_of_poset pure_longChainF B (trans aleph2In_mem hs2) _ rfl (generic_upTo hG hs2)
-    hcc hs hpw h1 h2 (b3SouslinTreePoset T hTN hSN) (souslinTree_small hTN hSN)
+    hcc hs hpw h1 h2 (souslinTreePoset T hTN hSN) (souslinTree_small hTN hSN)
     (isPicIn_souslinTree hTN hSN) (totallyProper_souslinTree hTN hSN) (fun K hK ↦ by
       rw [hguess]
       have hsK : N.carrier ⊆ (N.extend _ hK).carrier := subset_genericExtension _ hK.one_mem

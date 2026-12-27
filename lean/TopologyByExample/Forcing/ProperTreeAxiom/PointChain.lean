@@ -83,7 +83,7 @@ which meets the requirement of `j` contains `C j`. -/
 theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ reals M.carrier,
       Far R A a ∧ In k j A ∧ a ∈ z) (hWN : W ∈ (M.extend _ hG).carrier)
     (hW' : IsBinarySouslinTreeIn (M.extend _ hG).carrier W) :
-    ∃ D : ChainData (M.extend _ hG).carrier, D.S = b3SouslinTreePoset W hWN hW' ∧ D.Pt = I ∧
+    ∃ D : ChainData (M.extend _ hG).carrier, D.S = souslinTreePoset W hWN hW' ∧ D.Pt = I ∧
       ∃ X ∈ (M.extend _ hG).carrier, ∃ C ∈ (M.extend _ hG).carrier,
         ZFSet.IsFunc I (reals M.carrier) X ∧ ZFSet.IsFunc I (reals M.carrier) C ∧
           (∀ j ∈ I, Far R (co (apply X j)) (apply C j)) ∧
@@ -96,7 +96,7 @@ theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈
   have hrN : reals M.carrier ∈ N := hsub reals_mem
   have hRN : R ∈ N := hsub S.fam.rel_mem
   have hkN : k ∈ N := hsub S.fam.filt_mem
-  have hle := @souslinTreePoset_le_iff (M.extend _ hG) W hWN hW'
+  have hle := @souslinTreePoset_le_iff _ _ W hWN hW'
   have had : Definable2 N _ := definable_adh_of_subset hsub S.fam.rel_mem S.fam.filt_mem
   obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ q, q ∈ H ↔ q ∈ G :=
     ⟨_, genericSet_mem_genericExtension _ hG.toIsFilter, fun q ↦ mem_genericSet hG.subset⟩
@@ -123,7 +123,7 @@ theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈
   let ok := ZFSet.pairSep Ok 𝒴 I
   have hok : ok ∈ N := pairSep_mem hOk h𝒴 hIN
   have hmo {b i : ZFSet.{u}} : ZFSet.pair b i ∈ ok ↔ b ∈ 𝒴 ∧ i ∈ I ∧ Ok b i := pair_mem_sep
-  have hfin : b3FinSubsetsIn N I ∈ N := b3FinSubsetsIn_mem hIN
+  have hfin : finSubsetsIn N I ∈ N := finSubsetsIn_mem hIN
   obtain ⟨θ, hθ, hθr, hθ1, hs⟩ := exists_regular_uncountable_cardinal_with
     (pair_mem (pair_mem hIN hfin) (pair_mem hWN h𝒴))
   have htr {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ heredCardLtIn N θ) :
@@ -136,9 +136,9 @@ theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈
     θ_mem := hθ
     θ_reg := hθr
     θ_large := hθ1
-    S := b3SouslinTreePoset W hWN hW'
+    S := souslinTreePoset W hWN hW'
     small := (htr (htr hs).2).1
-    ccc := b3SouslinTreePoset_hasCCC W hWN hW'
+    ccc := souslinTreePoset_hasCCC W hWN hW'
     Pt := I
     Pt_small := (htr (htr hs).1).1
     fins_small := (htr (htr hs).1).2

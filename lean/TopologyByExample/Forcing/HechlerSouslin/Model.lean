@@ -104,7 +104,7 @@ neither `𝔟` nor `cov(ℳ)` is `ℵ₁`, and Martin's axiom at `ℵ₁` holds 
 traces and a ccc product with `S`. -/
 theorem exists_ctm_martinAxiomTraces :
     ∃ (N : CTM.{u}) (S : ZFSet.{u}) (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S),
-      Coherent S ∧ MartinAxiomTraces N.carrier (b3SouslinTreePoset S hS hT) ∧
+      Coherent S ∧ MartinAxiomTraces N.carrier (souslinTreePoset S hS hT) ∧
       ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
       SplittingNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       ¬ MeagreCoveringEqAleph1In N.carrier := by
@@ -148,7 +148,7 @@ theorem exists_ctm_noSouslin_noQSet :
       ¬ MeagreCoveringEqAleph1In N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
       ¬ ExistsBinarySouslinTreeIn N.carrier := by
   obtain ⟨N, S, hS, hT, hc, hMA, hc2, hp, hs, hB, hC⟩ := exists_ctm_martinAxiomTraces.{u}
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   obtain ⟨G, hG, -⟩ := exists_generic N P P.one_mem_P
   refine ⟨N.extend P hG, ?_, (souslinTree_powerAleph1EqContinuumIn_iff N hS hT hG).mpr hp,
     (souslinTree_splittingNumberEqAleph1In_iff N hS hT hG).mpr hs,
@@ -157,7 +157,7 @@ theorem exists_ctm_noSouslin_noQSet :
     souslinTree_not_existsQSetIn N hS hT hG, not_existsBinarySouslinTreeIn N hS hT hc hMA hG⟩
   unfold ContinuumEqAleph2In at hc2 ⊢
   rw [souslinTree_powersetIn_omega_eq N hS hT hG,
-    ccc_aleph2In_eq N P (b3SouslinTreePoset_hasCCC S hS hT) hG]
+    ccc_aleph2In_eq N P (souslinTreePoset_hasCCC S hS hT) hG]
   exact ⟨(souslinTree_hasInjectionIn_iff N hS hT hG aleph2In_mem (powersetIn_mem omega_mem)).mpr
     hc2.1, (souslinTree_hasInjectionIn_iff N hS hT hG (powersetIn_mem omega_mem)
       aleph2In_mem).mpr hc2.2⟩

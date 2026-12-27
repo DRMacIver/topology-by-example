@@ -48,8 +48,8 @@ structure Bridge (V : Set ZFSet.{u}) [TransitiveModel V] (N N' X Y h : ZFSet.{u}
   target : Y ∈ V
   forth : ∀ p ∈ N, apply h p ∈ N'
   back : ∀ q ∈ N', ∃ p ∈ N, apply h p = q
-  up : ∀ B ∈ b3FinSubsetsIn V X, ∃ C ∈ b3FinSubsetsIn V Y, Along h B C
-  down : ∀ C ∈ b3FinSubsetsIn V Y, ∃ B ∈ b3FinSubsetsIn V X, Along h B C
+  up : ∀ B ∈ finSubsetsIn V X, ∃ C ∈ finSubsetsIn V Y, Along h B C
+  down : ∀ C ∈ finSubsetsIn V Y, ∃ B ∈ finSubsetsIn V X, Along h B C
   grow : ∀ ⦃B C D E⦄, Along h B C → Along h D E → (B ⊆ D ↔ C ⊆ E)
   order : ∀ p ∈ N, ∀ q ∈ N, Further p q ↔ Further (apply h p) (apply h q)
   free : ∀ p ∈ N, ∀ ⦃B C⦄, Along h B C → (Clear p B ↔ Clear (apply h p) C)
@@ -71,10 +71,10 @@ theorem image (hq : Q ∈ V) (hs : Q ⊆ N) : ∃ Q' ∈ V, Q' ⊆ N' ∧ Mirror
 theorem pull (hd : Schedule V N' Y D) :
     ∃ E, Schedule V N X E ∧ ∀ ⦃p Q⦄, Run V N X E p ∅ Q →
       ∃ Q', Mirrors h Q Q' ∧ Run V N' Y D (apply h p) ∅ Q' := by
-  let R (d p B : ZFSet.{u}) := ∃ C ∈ b3FinSubsetsIn V Y, Along h B C ∧
+  let R (d p B : ZFSet.{u}) := ∃ C ∈ finSubsetsIn V Y, Along h B C ∧
     ZFSet.pair (apply h p) C ∈ d
   have hv := J₀.map_mem
-  have hy := b3FinSubsetsIn_mem J₀.target
+  have hy := finSubsetsIn_mem J₀.target
   have hr : Definable3 V R := by unfold R; zfdef [def_along hv, def_app, app_mem]
   obtain ⟨E, he, hE⟩ := schedule J₀.left J₀.source hd.mem hd.count hr
       fun d hd' p hp B hb hc ↦ by

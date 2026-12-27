@@ -57,14 +57,14 @@ private theorem pureDelta0_bounds (F D p γ β : ℕ) :
 private theorem exists_bounds (S : System V E L) (hD : D ∈ V)
     (hDs : D ⊆ conds V (param (aleph1In V) E L)) (hp : p ∈ V) (hΦ : Φ ∈ V)
     (hΦc : IsCountableIn V Φ) (hγ : γ ∈ aleph1In V) : ∃ β ∈ aleph1In V,
-      Bounds (b3FinSubsetsIn V (ZFSet.prod Φ (ZFSet.prod (aleph1In V) ZFSet.omega))) D p γ β := by
+      Bounds (finSubsetsIn V (ZFSet.prod Φ (ZFSet.prod (aleph1In V) ZFSet.omega))) D p γ β := by
   have h1 : aleph1In V ∈ V := aleph1In_mem
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hγV := trans h1 hγ
   have hA : ZFSet.prod Φ (ZFSet.prod γ ZFSet.omega) ∈ V := prod_mem hΦ (prod_mem hγV hω)
   have hAc := isCountableIn_prod hΦ (prod_mem hγV hω) hΦc
     (isCountableIn_prod hγV hω (isCountableIn_of_mem_aleph1In hγ) isCountableIn_omega)
-  have hI := isCountableIn_nsvFinSubsetsIn hA hAc
+  have hI := isCountableIn_finSubsetsIn hA hAc
   let R (t β : ZFSet.{u}) := (∃ q ∈ D, p ⊆ q ∧ t ⊆ q) → ∃ q ∈ D, p ⊆ q ∧ t ⊆ q ∧ Low β q
   have hR : Definable2 V R := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ (∃ q ∈ ρ 2, ρ 3 ⊆ q ∧ ρ 0 ⊆ q) →
@@ -72,15 +72,15 @@ private theorem exists_bounds (S : System V E L) (hD : D ∈ V)
       (PureDelta0.bex 2 ((PureDelta0.subset 4 0).and (PureDelta0.subset 1 0))).imp
         (.bex 2 ((PureDelta0.subset 4 0).and ((PureDelta0.subset 1 0).and (pureDelta0_low 2 0))))
     exact (h.toDefinable2 (M := V) [D, p] (by simp [hD, hp])).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨β, hβ, hb⟩ := exists_countable_bound (nsvFinSubsetsIn_mem hA) hI hR fun t _ ↦ by
+  obtain ⟨β, hβ, hb⟩ := exists_countable_bound (finSubsetsIn_mem hA) hI hR fun t _ ↦ by
     by_cases h : ∃ q ∈ D, p ⊆ q ∧ t ⊆ q
     · obtain ⟨q, hq, h₁, h₂⟩ := h
       obtain ⟨β, hβ, h₃⟩ := S.exists_height (hDs hq)
       exact ⟨β, hβ, fun _ ↦ ⟨q, hq, h₁, h₂, fun f c h y k he ↦ h₃ f y k (by subst he; exact h)⟩⟩
     · exact ⟨_, zero_mem_aleph1, fun h' ↦ (h h').elim⟩
   refine ⟨β, hβ, fun t ht hl h ↦ ?_⟩
-  obtain ⟨htV, hts, htf⟩ := (mem_b3FinSubsetsIn (prod_mem hΦ (prod_mem h1 hω))).mp ht
-  obtain ⟨β', hβ', h'⟩ := hb t ((mem_nsvFinSubsetsIn hA).mpr ⟨htV, fun z hz ↦ by
+  obtain ⟨htV, hts, htf⟩ := (mem_finSubsetsIn (prod_mem hΦ (prod_mem h1 hω))).mp ht
+  obtain ⟨β', hβ', h'⟩ := hb t ((mem_finSubsetsIn hA).mpr ⟨htV, fun z hz ↦ by
     obtain ⟨f, hf, c, hc, rfl⟩ := ZFSet.mem_prod.mp (hts hz)
     obtain ⟨y, hy, k, hk, rfl⟩ := ZFSet.mem_prod.mp hc
     exact ZFSet.pair_mem_prod.mpr ⟨hf, ZFSet.pair_mem_prod.mpr ⟨hl _ _ hz _ _ rfl, hk⟩⟩, htf⟩)
@@ -105,10 +105,10 @@ theorem System.exists_step (S : System V E L) (hN : Model V θ N)
   obtain ⟨hpV, hpg, -⟩ := S.mem_conds.mp hp
   have hδ1 : δ ∈ aleph1In V := hN.height_mem
   have hΦc : IsCountableIn V Φ := isCountableIn_of_isFiniteIn hΦV
-    ((mem_b3FinSubsetsIn hΦV).mp ((mem_finSubsetsIn_iff hΦV).mpr ⟨fun _ h ↦ h, hΦf⟩)).2.2
+    ((mem_finSubsetsIn hΦV).mp ((mem_finSubsetsIn_iff hΦV).mpr ⟨fun _ h ↦ h, hΦf⟩)).2.2
   set A := ZFSet.prod Φ (ZFSet.prod (aleph1In V) ZFSet.omega) with hA
   have hAV : A ∈ V := prod_mem hΦV (prod_mem h1 hω)
-  have hFN : b3FinSubsetsIn V A ∈ N := TreePoset.model_finSubsets_mem hN
+  have hFN : finSubsetsIn V A ∈ N := TreePoset.model_finSubsets_mem hN
     (TreePoset.model_prod_mem hN hΦN (TreePoset.model_prod_mem hN h1N hωN))
   -- a bound for the given condition
   obtain ⟨β₀, hβ₀N, hβ₀, hlow⟩ := hN.witness h1N (P := fun β ↦ Low β p) (pureDelta0_low 0 1) [p]
@@ -116,13 +116,13 @@ theorem System.exists_step (S : System V E L) (hN : Model V θ N)
       obtain ⟨β, hβ, h⟩ := S.exists_height hp
       exact ⟨β, hβ, fun f c hc y k he ↦ h f y k (by subst he; exact hc)⟩)
   -- an ordinal closed under the bounding function
-  have hB : Definable2 V (Bounds (b3FinSubsetsIn V A) D p) :=
-    ((pureDelta0_bounds 2 3 4 0 1).toDefinable2 (M := V) [b3FinSubsetsIn V A, D, p] (by
+  have hB : Definable2 V (Bounds (finSubsetsIn V A) D p) :=
+    ((pureDelta0_bounds 2 3 4 0 1).toDefinable2 (M := V) [finSubsetsIn V A, D, p] (by
       simp [hN.trans hFN, hDV, hpV])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨b, hbN, hb1, hβb, hb⟩ := hN.witness h1N (P := fun b ↦ β₀ ∈ b ∧ ∀ γ ∈ b, ∃ β ∈ b,
-      γ ∈ β ∧ ∃ β' ∈ β, Bounds (b3FinSubsetsIn V A) D p γ β')
+      γ ∈ β ∧ ∃ β' ∈ β, Bounds (finSubsetsIn V A) D p γ β')
     ((PureDelta0.mem 1 0).and (.ball 0 (.bex 1 ((PureDelta0.mem 1 0).and
-      (.bex 0 (pureDelta0_bounds 5 6 7 2 0)))))) [β₀, b3FinSubsetsIn V A, D, p]
+      (.bex 0 (pureDelta0_bounds 5 6 7 2 0)))))) [β₀, finSubsetsIn V A, D, p]
     (by simp [hβ₀N, hFN, hDN, hpN]) (fun _ _ ↦ Iff.rfl) (by
       obtain ⟨C, hC, hCc, hcl⟩ := exists_club_closed hB fun γ hγ ↦
         exists_bounds S hDV hDs hpV hΦV hΦc hγ
@@ -182,7 +182,7 @@ theorem System.exists_step (S : System V E L) (hN : Model V θ N)
     obtain ⟨f, hf, y, hy, k, hk, rfl⟩ := hcells hz
     exact hN.pair (hN.countable_subset hΦN hΦc hf) (hN.pair (hδN (hbN' (ZFSet.mem_sep.mp hy).1))
       (hN.countable_subset hωN isCountableIn_omega hk))
-  have htF : t ∈ b3FinSubsetsIn V A := (mem_finSubsetsIn_iff hAV).mpr ⟨htA, htf⟩
+  have htF : t ∈ finSubsetsIn V A := (mem_finSubsetsIn_iff hAV).mpr ⟨htA, htf⟩
   -- some member of the dense set contains the prescribed values
   have hex : ∃ q ∈ D, p ⊆ q ∧ t ⊆ q := by
     obtain ⟨Ψ, hΨ, hΨc, hΨf, hm⟩ := S.exists_colours hp

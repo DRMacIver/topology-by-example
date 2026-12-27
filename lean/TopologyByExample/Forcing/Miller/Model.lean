@@ -64,7 +64,7 @@ theorem exists_ctm_millerPrinciples : ∃ N : CTM.{u}, MillerReapingIn N.carrier
 
 /-- The joint principles hold with 𝔟 = cov(ℳ) = ℵ₁ < 𝔡, failure of CH and failure
 of Martin's axiom at ℵ₁, all in the same extension. -/
-theorem exists_ctm_model13_miller :
+theorem exists_ctm_miller :
     ∃ N : CTM.{u}, (MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
       MillerApproximationIn N.carrier) ∧ ¬ CHIn N.carrier ∧
         BoundingNumberEqAleph1In N.carrier ∧ ¬ DominatingNumberEqAleph1In N.carrier ∧

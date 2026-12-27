@@ -43,10 +43,10 @@ theorem exists_all_large_noTree_splittingNumberSmall_freeOrBounded : ∃ N : CTM
       SplittingNumberLeAleph2In N.carrier ∧ SplittingNumberSmallIn N.carrier ∧
         FreeOrBoundedIn N.carrier := by
   obtain ⟨M, S, hS, hT, hcoh, hMA, hs2, hc⟩ := exists_ctm_martinAxiomFor_splitting.{u}
-  have hP : HasCCC M.carrier (b3SouslinTreePoset S hS hT) := b3SouslinTreePoset_hasCCC S hS hT
+  have hP : HasCCC M.carrier (souslinTreePoset S hS hT) := souslinTreePoset_hasCCC S hS hT
   have ht := hMA.not_towerNumberEqAleph1In hP
   have hp := (existsQSetIn_of_not_towerNumberEqAleph1In ht).powerAleph1EqContinuumIn
-  obtain ⟨G, hG, -⟩ := exists_generic M (b3SouslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic M (souslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
   have h2 := hs2.souslinTree M hS hT hG
   have h3 := (continuumGeAlephOmegaIn_implies_continuumGtAleph2In hc).souslinTree M hS hT hG
   have hT' := not_existsBinarySouslinTreeIn M hS hT hcoh hMA hG

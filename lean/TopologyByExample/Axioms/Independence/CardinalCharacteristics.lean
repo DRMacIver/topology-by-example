@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Examples.RandomModel
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.StemForcing.Model
 
 /-!
 # Cardinal characteristics of the continuum: faithfulness and independence
@@ -431,7 +431,7 @@ def dominatingNumberEqAleph1IndependentOfZFC :
   isSentence := isSentence_dominatingNumberEqAleph1Sentence
   faithful := satisfies_dominatingNumberEqAleph1Sentence_univ_iff
   model := by
-    obtain ⟨M, hCH, -⟩ := exists_ctm_model1_L_profile.{0}
+    obtain ⟨M, hCH, -⟩ := exists_ctm_constructible_profile.{0}
     exact ⟨M, satisfies_dominatingNumberEqAleph1Sentence_iff.mpr
       (chIn_implies_dominatingNumberEqAleph1In hCH)⟩
   model_not := by
@@ -505,10 +505,10 @@ def splittingNumberEqAleph1IndependentOfZFC :
   isSentence := isSentence_splittingNumberEqAleph1Sentence
   faithful := satisfies_splittingNumberEqAleph1Sentence_univ_iff
   model := by
-    obtain ⟨M, hS1, -⟩ := exists_ctm_model1_batch2_axioms.{0}
+    obtain ⟨M, hS1, -⟩ := exists_ctm_ch_centredMartin.{0}
     exact ⟨M, satisfies_splittingNumberEqAleph1Sentence_iff.mpr hS1⟩
   model_not := by
-    obtain ⟨M, hNotS1, -⟩ := exists_ctm_model4_batch2_axioms.{0}
+    obtain ⟨M, hNotS1, -⟩ := exists_ctm_martin_centredMartin.{0}
     exact ⟨M, fun hs => hNotS1 (satisfies_splittingNumberEqAleph1Sentence_iff.mp hs)⟩
 
 /-! ### `𝔱 = ℵ₁` and `𝔱 = 𝔠`: faithfulness and independence -/
@@ -844,10 +844,10 @@ def pseudoIntersectionNumberEqContinuumIndependentOfZFC :
   isSentence := isSentence_pseudoIntersectionNumberEqContinuumSentence
   faithful := satisfies_pseudoIntersectionNumberEqContinuumSentence_univ_iff
   model := by
-    obtain ⟨M, -, hPC, -⟩ := exists_ctm_model1_batch2_axioms.{0}
+    obtain ⟨M, -, hPC, -⟩ := exists_ctm_ch_centredMartin.{0}
     exact ⟨M, satisfies_pseudoIntersectionNumberEqContinuumSentence_iff.mpr hPC⟩
   model_not := by
-    obtain ⟨M, -, hNotPC, -⟩ := exists_ctm_model2_batch2_axioms.{0}
+    obtain ⟨M, -, hNotPC, -⟩ := exists_ctm_cohen_centredMartin.{0}
     exact ⟨M, fun hs => hNotPC (satisfies_pseudoIntersectionNumberEqContinuumSentence_iff.mp hs)⟩
 
 /-! ### Joint consistency certificates for flagship van Douwen forcing models -/
@@ -895,22 +895,22 @@ def randomAleph2VanDouwenConsistentWithZFC :
         (splittingNumberEqAleph1IndependentOfZFC.toConsistentWithZFC.and
           towerNumberEqAleph1IndependentOfZFC.toConsistentWithZFC
           (by
-            obtain ⟨M, -, -, -, -, -, -, -, -, hS1, hT1, -⟩ := exists_ctm_model9_random_aleph2.{0}
+            obtain ⟨M, -, -, -, -, -, -, -, -, hS1, hT1, -⟩ := exists_ctm_random_aleph2.{0}
             exact ⟨M, satisfies_splittingNumberEqAleph1Sentence_iff.mpr hS1,
               satisfies_towerNumberEqAleph1Sentence_iff.mpr hT1⟩))
         (by
-          obtain ⟨M, -, -, -, -, -, -, -, hB1, hS1, hT1, -⟩ := exists_ctm_model9_random_aleph2.{0}
+          obtain ⟨M, -, -, -, -, -, -, -, hB1, hS1, hT1, -⟩ := exists_ctm_random_aleph2.{0}
           exact ⟨M, satisfies_boundingNumberEqAleph1Sentence_iff.mpr hB1,
             satisfies_splittingNumberEqAleph1Sentence_iff.mpr hS1,
             satisfies_towerNumberEqAleph1Sentence_iff.mpr hT1⟩))
       (by
-        obtain ⟨M, -, -, -, -, -, -, hD1, hB1, hS1, hT1, -⟩ := exists_ctm_model9_random_aleph2.{0}
+        obtain ⟨M, -, -, -, -, -, -, hD1, hB1, hS1, hT1, -⟩ := exists_ctm_random_aleph2.{0}
         exact ⟨M, satisfies_dominatingNumberEqAleph1Sentence_iff.mpr hD1,
           satisfies_boundingNumberEqAleph1Sentence_iff.mpr hB1,
           satisfies_splittingNumberEqAleph1Sentence_iff.mpr hS1,
           satisfies_towerNumberEqAleph1Sentence_iff.mpr hT1⟩))
     (by
-      obtain ⟨M, -, hC2, -, -, -, -, hD1, hB1, hS1, hT1, -⟩ := exists_ctm_model9_random_aleph2.{0}
+      obtain ⟨M, -, hC2, -, -, -, -, hD1, hB1, hS1, hT1, -⟩ := exists_ctm_random_aleph2.{0}
       exact ⟨M, satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
         satisfies_dominatingNumberEqAleph1Sentence_iff.mpr hD1,
         satisfies_boundingNumberEqAleph1Sentence_iff.mpr hB1,
@@ -933,25 +933,25 @@ def souslinPseudoIntersectionConsistentWithZFC :
           boundingNumberEqAleph1IndependentOfZFC.consistentNot
           (by
             obtain ⟨M, -, -, -, -, -, -, hTC, hNotB1, -⟩ :=
-              exists_ctm_model7a_st_ma_sigma_centred.{0}
+              exists_ctm_st_ma_sigma_centred.{0}
             exact ⟨M, satisfies_towerNumberEqContinuumSentence_iff.mpr hTC,
               fun hs => hNotB1 (satisfies_boundingNumberEqAleph1Sentence_iff.mp hs)⟩))
         (by
           obtain ⟨M, -, -, -, -, -, hPC, hTC, hNotB1, -⟩ :=
-            exists_ctm_model7a_st_ma_sigma_centred.{0}
+            exists_ctm_st_ma_sigma_centred.{0}
           exact ⟨M, satisfies_pseudoIntersectionNumberEqContinuumSentence_iff.mpr hPC,
             satisfies_towerNumberEqContinuumSentence_iff.mpr hTC,
             fun hs => hNotB1 (satisfies_boundingNumberEqAleph1Sentence_iff.mp hs)⟩))
       (by
         obtain ⟨M, -, -, -, hC2, -, hPC, hTC, hNotB1, -⟩ :=
-          exists_ctm_model7a_st_ma_sigma_centred.{0}
+          exists_ctm_st_ma_sigma_centred.{0}
         exact ⟨M, satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
           satisfies_pseudoIntersectionNumberEqContinuumSentence_iff.mpr hPC,
           satisfies_towerNumberEqContinuumSentence_iff.mpr hTC,
           fun hs => hNotB1 (satisfies_boundingNumberEqAleph1Sentence_iff.mp hs)⟩))
     (by
       obtain ⟨M, hST, -, -, hC2, -, hPC, hTC, hNotB1, -⟩ :=
-        exists_ctm_model7a_st_ma_sigma_centred.{0}
+        exists_ctm_st_ma_sigma_centred.{0}
       exact ⟨M, satisfies_existsBinarySouslinTreeSentence_iff.mpr hST,
         satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
         satisfies_pseudoIntersectionNumberEqContinuumSentence_iff.mpr hPC,
@@ -969,7 +969,7 @@ def model7bNotSplittingAleph1AndNotPowerAleph1ConsistentWithZFC :
     powerAleph1EqContinuumIndependentOfZFC.consistentNot
     (by
       obtain ⟨M, -, hNotS1, -, -, -, hNotPow1, -⟩ :=
-        exists_ctm_model7b_st_not_s1_large_2aleph1.{0}
+        exists_ctm_st_not_s1_large_2aleph1.{0}
       exact ⟨M,
         fun hs => hNotS1 (satisfies_splittingNumberEqAleph1Sentence_iff.mp hs),
         fun hs => hNotPow1 (satisfies_powerAleph1EqContinuumSentence_iff.mp hs)⟩)
@@ -984,7 +984,7 @@ def model9SplittingAleph1AndPowerAleph1ConsistentWithZFC :
     powerAleph1EqContinuumIndependentOfZFC.toConsistentWithZFC
     (by
       obtain ⟨M, -, -, -, -, -, hPow, -, -, hS1, -⟩ :=
-        exists_ctm_model9_random_aleph2.{0}
+        exists_ctm_random_aleph2.{0}
       exact ⟨M,
         satisfies_splittingNumberEqAleph1Sentence_iff.mpr hS1,
         satisfies_powerAleph1EqContinuumSentence_iff.mpr hPow⟩)

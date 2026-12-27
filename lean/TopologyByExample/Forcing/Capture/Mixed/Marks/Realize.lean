@@ -97,7 +97,7 @@ theorem Offers.realize (h : Offers P A K N δ U) (hn : Pool P A K N δ)
 /-- Fusion in any pool, with extra dense duties supplied by the caller. -/
 theorem Pool.fuse (h : Pool P A K N δ) (hs : Sound P A) (hf : Quiet P)
     (hx : X ∈ M.carrier) (hsub : canopy M.carrier A K δ ⊆ X)
-    (hp : p ∈ N) (hb : B ∈ b3FinSubsetsIn M.carrier X) (hc : Clear p B)
+    (hp : p ∈ N) (hb : B ∈ finSubsetsIn M.carrier X) (hc : Clear p B)
     (hd : Schedule M.carrier N X D) :
     ∃ Q, Run M.carrier N X D p B Q ∧ Realized P A δ Q := by
   obtain ⟨U, hu⟩ := h.offers hs hf

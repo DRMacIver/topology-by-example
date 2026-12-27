@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing
 
 section
 
-theorem b2_cohenPoset_restrict_coord_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem cohenPoset_restrict_coord_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ I q : ZFSet.{u}} (hκM : κ ∈ M) (hIM : I ∈ M) (hqP : q ∈ (cohenPoset M κ hκM).P) :
     let r := ZFSet.sep (fun z => ∃ α' ∈ I, ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
       z = ZFSet.pair (ZFSet.pair α' m) b) q
@@ -68,7 +68,7 @@ theorem b2_cohenPoset_restrict_coord_mem {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Build the interleaved sequence `seq : ω → ω × ω` of strictly increasing pairs `(a_m, b_m)`
 hitting every `(r, K) ∈ GoodI × ω` for Cohen splitting-family preservation. -/
-private theorem b2_cohenPoset_split_seq {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohenPoset_split_seq {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ I F p₀ : ZFSet.{u}} (hκM : κ ∈ M) (hIM : I ∈ M) (hICnt : IsCountableIn M I)
     (hFFuns : F ∈ TransitiveModel.funsIn M ZFSet.omega (antichainsIn M (cohenPoset M κ hκM)))
     (hp₀P : p₀ ∈ (cohenPoset M κ hκM).P)
@@ -115,7 +115,7 @@ private theorem b2_cohenPoset_split_seq {M : Set ZFSet.{u}} [TransitiveModel M]
   let r₀ := ZFSet.sep (fun z => ∃ α' ∈ I, ∃ m ∈ ZFSet.omega.{u},
       ∃ b ∈ zfNat.{u} 2, z = ZFSet.pair (ZFSet.pair α' m) b) p₀
   have hr₀Good : r₀ ∈ GoodI := by
-    obtain ⟨hr₀I, hr₀κ⟩ := b2_cohenPoset_restrict_coord_mem hκM hIM hp₀P
+    obtain ⟨hr₀I, hr₀κ⟩ := cohenPoset_restrict_coord_mem hκM hIM hp₀P
     exact ZFSet.mem_sep.mpr ⟨hr₀I, p₀, hp₀P, poset.le_refl p₀ hp₀P,
       (cohenPoset_le_iff hκM).mpr ⟨hp₀P, hr₀κ, ZFSet.sep_subset⟩⟩
   let Pairs := ZFSet.prod GoodI ZFSet.omega.{u}
@@ -205,7 +205,7 @@ private theorem b2_cohenPoset_split_seq {M : Set ZFSet.{u}} [TransitiveModel M]
     (ZFSet.pair_mem_prod.mpr ⟨ZFSet.omega_zero, ZFSet.omega_zero⟩) hStepDef hStepEx
   exact ⟨enum, hEnumFuns, hEnumRan, seq, hSeqFuns, hSeq0, hSeqStep⟩
 
-private theorem b2_cohenPoset_build_split_set {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohenPoset_build_split_set {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ I F p₀ : ZFSet.{u}} (hκM : κ ∈ M) (hIM : I ∈ M) (hICnt : IsCountableIn M I)
     (hFFuns : F ∈ TransitiveModel.funsIn M ZFSet.omega (antichainsIn M (cohenPoset M κ hκM)))
     (hp₀P : p₀ ∈ (cohenPoset M κ hκM).P)
@@ -227,7 +227,7 @@ private theorem b2_cohenPoset_build_split_set {M : Set ZFSet.{u}} [TransitiveMod
   let GoodI := ZFSet.sep (fun r => poset.Compat p₀ r) posI.P
   let Pairs := ZFSet.prod GoodI ZFSet.omega.{u}
   obtain ⟨enum, hEnumFuns, hEnumRan, seq, hSeqFuns, hSeq0, hSeqStep⟩ :=
-    b2_cohenPoset_split_seq hκM hIM hICnt hFFuns hp₀P hHit
+    cohenPoset_split_seq hκM hIM hICnt hFFuns hp₀P hHit
   have hGoodIM : GoodI ∈ M := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ w ∈ ρ 1, ZFSet.pair w (ρ 2) ∈ ρ 3 ∧ ZFSet.pair w (ρ 0) ∈ ρ 3) :=
@@ -470,7 +470,7 @@ theorem cohenPoset_preserves_splitting_aleph1 (M : CTM.{u}) (hCH : CHIn M.carrie
     obtain ⟨w, hwH, hww₀, hwu⟩ := hH.directed hw₀H huH
     exact ⟨a, haW, hBa, u, huF, w, hH.subset hwH, poset.le_trans hww₀ hw₀r, hwu⟩
   obtain ⟨S, hSP, hSInf, hSSplit⟩ :=
-    b2_cohenPoset_build_split_set (M := M.carrier) hκM hIM hICnt hFFuns (hG.subset hp₀G) hHit
+    cohenPoset_build_split_set (M := M.carrier) hκM hIM hICnt hFFuns (hG.subset hp₀G) hHit
   have hSIn𝒮 : S ∈ 𝒮 := h𝒮Mem S hSP hSInf
   -- Helper: any `T ∈ 𝒫^M(ω)` witnessing `∀ r, K, ∃ n ∈ T, K ∈ n ∧ ∃ u ∈ F(n), Compat r u`
   -- has `val G τ ∩ T` infinite.
@@ -505,7 +505,7 @@ theorem cohenPoset_preserves_splitting_aleph1 (M : CTM.{u}) (hCH : CHIn M.carrie
       obtain ⟨_, hqSub, _, _⟩ := (mem_cohenPoset_P hκM).mp hqP
       let r := ZFSet.sep (fun z => ∃ α' ∈ I, ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
         z = ZFSet.pair (ZFSet.pair α' m) b) q
-      obtain ⟨hrI, hrκ⟩ := b2_cohenPoset_restrict_coord_mem hκM hIM hqP
+      obtain ⟨hrI, hrκ⟩ := cohenPoset_restrict_coord_mem hκM hIM hqP
       have hrComp : poset.Compat p₀ r :=
         ⟨q, hqP, hqp₀, (cohenPoset_le_iff hκM).mpr ⟨hqP, hrκ, ZFSet.sep_subset⟩⟩
       obtain ⟨n, hnT, hKn, u, huF, w₀, hw₀P, hw₀r, hw₀u⟩ := hTHit r hrI hrComp K hKW

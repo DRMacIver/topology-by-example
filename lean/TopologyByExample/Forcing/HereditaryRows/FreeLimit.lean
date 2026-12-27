@@ -246,7 +246,7 @@ theorem Thin.exists_limit (hS : Thin N S) (hA : A ∈ N) (hAW : A ⊆ aleph1In N
       · exact hHB (hHf.mem_toFinset.mp hy)
       · obtain ⟨l, -, rfl⟩ := Finset.mem_image.mp hy
         exact hz l
-  replace hF := TransitiveModel.trans (b3FinSubsetsIn_mem hBd) hF
+  replace hF := TransitiveModel.trans (finSubsetsIn_mem hBd) hF
   have hHF : H ⊆ F := fun y hy ↦
     (hFm y).mpr (Finset.mem_union_left _ (hHf.mem_toFinset.mpr hy))
   have hzF {l : ℕ} (hl : l < k) : z l ∈ F :=

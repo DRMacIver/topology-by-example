@@ -80,9 +80,7 @@ theorem BorelSteps.exists_exam_table (B : BorelSteps L X S)
   have hE := C.eventSpace_mem hS
   have hent : Program.entries S ∈ M.carrier := trans hs.tests (Program.entries_test m)
   obtain ⟨t, ht, W, hW, htW, hconst⟩ := exists_selector_in_model hE
-    (R := fun A a ↦ ∀ i ∈ insert δ δ, apply a i = A) (by
-      zfdef
-      exact DefTerm.apply (.var 2) (.var 0))
+    (R := fun A a ↦ ∀ i ∈ insert δ δ, apply a i = A) (by zfdef)
     fun A hA ↦ by
       have hA' := trans hE hA
       obtain ⟨a, ha, -, h⟩ := CaptureVertices.collect_sets hI hA'

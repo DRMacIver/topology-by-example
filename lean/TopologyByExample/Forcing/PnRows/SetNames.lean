@@ -75,7 +75,8 @@ theorem exists_setName (B : Book M) {α U : ZFSet.{u}} (hα : α ∈ aleph2In M.
   · rintro ⟨t, ht, htK⟩
     exact ⟨t, (mem_genericSet hK.subset).mp htK, h1 t ht⟩
   · rintro ⟨q, hq, hqU⟩
-    obtain ⟨w, hw, t, ht, hwt⟩ := FSBook.meets hK hq haM fun v hv hvq ↦ h2 v hv (hm _ _ _ hvq hqU)
+    obtain ⟨w, hw, t, ht, hwt⟩ := hK.exists_le_of_predense hq haM
+      fun v hv hvq ↦ h2 v hv (hm _ _ _ hvq hqU)
     exact ⟨t, ht, (mem_genericSet hK.subset).mpr (hK.upward hw (haa.1 ht) hwt)⟩
 
 /-- **Lower bounds in the next stage.** Finitely many conditions of the next stage have a lower
@@ -123,7 +124,7 @@ stage. -/
 theorem poset_congr {B B' : Book M} {α : ZFSet.{u}} (hα : B.Index α)
     (h : ∀ β ∈ α, apply B'.f β = apply B.f β) : B'.poset hα = B.poset hα := by
   have h := fsIterLe_congr hα h
-  unfold poset fsIterPoset
+  dsimp only [poset, fsIterPoset]
   congr 1
 
 /-- **Forcing first-order statements about named relations.** The conditions which force a statement

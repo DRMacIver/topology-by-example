@@ -44,7 +44,7 @@ theorem nsvIsSigmaCentredIn.isSigmaCentredIn {Q : ForcingPoset N} (h : nsvIsSigm
     IsSigmaCentredIn N Q := by
   obtain ⟨f, hf, hff, hfc⟩ := h
   exact isSigmaCentredIn_of_colours (M := N) Q Q.P_mem hf hff fun n hn A hA ↦
-    hfc n hn A (nsvFinSubsetsIn_eq Q.P_mem ▸ hA)
+    hfc n hn A hA
 
 /-- A reduct of a `σ`-centred poset is `σ`-centred. -/
 theorem IsReduct.isSigmaCentredIn (hVN : V ⊆ N) {Q₀ : ForcingPoset V} {Q : ForcingPoset N}
@@ -56,7 +56,7 @@ theorem IsReduct.isSigmaCentredIn (hVN : V ⊆ N) {Q₀ : ForcingPoset V} {Q : F
     exact ZFSet.pair_mem_prod.mpr ⟨hp, (ZFSet.pair_mem_prod.mp (hff.1 hz)).2⟩
   · obtain ⟨y, hy, hu⟩ := hff.2 p (h.subset hp)
     exact ⟨y, mem_restrict.mpr ⟨hy, p, hp, y, rfl⟩, fun y' hy' ↦ hu y' (mem_restrict.mp hy').1⟩
-  · rw [nsvFinSubsetsIn_eq Q.P_mem, mem_finSubsetsIn_iff Q.P_mem] at hF
+  · rw [mem_finSubsetsIn_iff Q.P_mem] at hF
     exact h.exists_le (hfc n hn) hF.2 fun p hp ↦ ⟨hF.1 hp, (mem_restrict.mp (hFn p hp)).1⟩
 
 /-- **Copies on `ω₁` belong to the class.** Let `π` be a map from `ω₁` onto a poset `Q` whose
@@ -64,7 +64,7 @@ product with `T` is ccc. If `Q` is a reduct of a poset of size `ℵ₁` in `V`, 
 questions in `I`, then the relation on `ω₁` induced by `π` belongs to the class `ProductNice`. -/
 theorem exists_productNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
     (h1 : aleph1In N = aleph1In V) (hW : d.W = aleph1In N) {I : ZFSet.{u}} {s : Prop} (hI : I ∈ N)
-    (T Q : ForcingPoset N) (hccc : HasCCC N (b3ProdPoset Q T))
+    (T Q : ForcingPoset N) (hccc : HasCCC N (prodPoset Q T))
     (hQ : (∃ Q₀ : ForcingPoset V, IsReduct Q₀ Q ∧ HasInjectionIn V Q₀.P (aleph1In V)) ∨
       (s ∧ SettlingPoset I Q)) {π l : ZFSet.{u}}
     (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In V) Q.P π) (hπ0 : apply π ∅ = Q.one)
@@ -114,10 +114,10 @@ theorem exists_productNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hπP hξ, ha⟩, ξ, hξ, _, hπP hξ, a, ha, rfl, rfl, hπp hξ⟩
     · rintro x - x' - y - y' - ⟨ξ, hξ, q, hq, a, ha, rfl, rfl, h⟩
         ⟨η, hη, q', hq', b, hb, rfl, rfl, h'⟩ hc
-      obtain ⟨hc1, hc2⟩ := (b3ProdPoset_compat_iff hq ha hq' hb).mp hc
+      obtain ⟨hc1, hc2⟩ := (prodPoset_compat_iff hq ha hq' hb).mp hc
       have hf := isFunction_of_isFunc hπf
       rw [← apply_eq_of_mem hf h, ← apply_eq_of_mem hf h'] at hc1
-      exact (b3ProdPoset_compat_iff (P := L) hξ ha hη hb).mpr ⟨hcomp hξ hη hc1, hc2⟩
+      exact (prodPoset_compat_iff (P := L) hξ ha hη hb).mpr ⟨hcomp hξ hη hc1, hc2⟩
   rcases hQ with ⟨Q₀, hred, i, hi, hii⟩ | ⟨hs, hS⟩
   · -- the preorder is bounded
     obtain ⟨R, -, hRs, hR, c, -, -, e, -, -, hbd, -⟩ := exists_pullback (d := d)
@@ -168,7 +168,7 @@ structure ProductMartin (V N : Set ZFSet.{u}) [TransitiveModel V] [TransitiveMod
   aleph1 : aleph1In N = aleph1In V
   thin : HasCCC N (T.lift subset)
   filter : ∀ Q : ForcingPoset N, HasInjectionIn N Q.P (aleph1In N) →
-    HasCCC N (b3ProdPoset Q (T.lift subset)) →
+    HasCCC N (prodPoset Q (T.lift subset)) →
     ((∃ Q₀ : ForcingPoset V, IsReduct Q₀ Q ∧ HasInjectionIn V Q₀.P (aleph1In V)) ∨
       (s ∧ SettlingPoset I Q)) →
     ∀ J ∈ N, HasInjectionIn N J (aleph1In N) → ∀ Δ ∈ N,
@@ -183,7 +183,7 @@ variable {T : ForcingPoset V} {I : ZFSet.{u}} {s : Prop}
 
 /-- The axiom for a definable family of dense sets. -/
 theorem exists_filter (h : ProductMartin V N T I s) {Q : ForcingPoset N}
-    (hQ : HasInjectionIn N Q.P (aleph1In N)) (hccc : HasCCC N (b3ProdPoset Q (T.lift h.subset)))
+    (hQ : HasInjectionIn N Q.P (aleph1In N)) (hccc : HasCCC N (prodPoset Q (T.lift h.subset)))
     (hc : (∃ Q₀ : ForcingPoset V, IsReduct Q₀ Q ∧ HasInjectionIn V Q₀.P (aleph1In V)) ∨
       (s ∧ SettlingPoset I Q))
     {J : ZFSet.{u}} (hJ : J ∈ N) (hJi : HasInjectionIn N J (aleph1In N))
@@ -212,7 +212,7 @@ theorem exists_filter_centred (h : ProductMartin V N T I s) {Q₀ : ForcingPoset
       (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧ ∀ j ∈ J, ∃ q ∈ H, R j q :=
   h.exists_filter (hasInjectionIn_trans Q.P_mem (h.subset Q₀.P_mem) aleph1In_mem
     (hasInjectionIn_of_subset Q.P_mem hr.subset) (h.aleph1 ▸ hi.in_larger_model h.subset))
-      (b3_prod_hasCCC_of_sigmaCentred _ _ hc.isSigmaCentredIn h.thin) (.inl ⟨Q₀, hr, hi⟩) hJ hJi hR
+      (prod_hasCCC_of_sigmaCentred _ _ hc.isSigmaCentredIn h.thin) (.inl ⟨Q₀, hr, hi⟩) hJ hJi hR
         hdense
 
 /-- The axiom applies to all reducts of `σ`-centred posets of size `ℵ₁` in `V`. -/
@@ -221,22 +221,22 @@ theorem codedMartin (h : ProductMartin V N T I s) : CodedMartin V N I False wher
   aleph1 := h.aleph1
   filter Q hQ _ hc := by
     obtain ⟨Q₀, hr, hi, hc⟩ := hc.resolve_right fun h ↦ h.1
-    exact h.filter Q hQ (b3_prod_hasCCC_of_sigmaCentred _ _
+    exact h.filter Q hQ (prod_hasCCC_of_sigmaCentred _ _
       (hr.isSigmaCentredIn h.subset hc).isSigmaCentredIn h.thin) (.inl ⟨Q₀, hr, hi⟩)
 
 /-- If settling posets are used and the products of Souslin trees with `T` are ccc, then there are
 no Souslin trees. -/
 theorem not_existsBinarySouslinTreeIn (h : ProductMartin V N T I s) (hs : s) (hI : I ∈ N)
     (hIc : IsCountableIn N I) (hT : ∀ S, ∀ hS : S ∈ N, ∀ hST : IsBinarySouslinTreeIn N S,
-      HasCCC N (b3ProdPoset (b3SouslinTreePoset S hS hST) (T.lift h.subset))) :
+      HasCCC N (prodPoset (souslinTreePoset S hS hST) (T.lift h.subset))) :
     ¬ ExistsBinarySouslinTreeIn N := by
   rintro ⟨S, hS, hST⟩
   have h1 := aleph1In_mem (M := N)
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset S hS hST).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
-    b3SouslinTreePoset_le_iff hS hST
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset S hS hST).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hS hST
   have hR : Definable2 N (fun α t ↦ α ∈ dom t) :=
     ((PureDelta0.mem_dom 0 1).toDefinable2 (M := N) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := h.exists_filter (Q := b3SouslinTreePoset S hS hST)
+  obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := h.exists_filter (Q := souslinTreePoset S hS hST)
     (souslinTree_empty_and_inj hS hST).2 (hT S hS hST)
     (.inr ⟨hs, souslinTree_settling hS hST hI hIc⟩) h1 (hasInjectionIn_of_subset h1 fun _ h ↦ h)
     hR fun α hα t ht ↦ by
@@ -261,7 +261,7 @@ end ProductMartin
 of the larger model. -/
 theorem isBinarySouslinTreeIn_of_hasCCC (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V) {S : ZFSet.{u}}
     (hS : S ∈ V) (hST : IsBinarySouslinTreeIn V S)
-    (hc : HasCCC N ((b3SouslinTreePoset S hS hST).lift hVN)) : IsBinarySouslinTreeIn N S := by
+    (hc : HasCCC N ((souslinTreePoset S hS hST).lift hVN)) : IsBinarySouslinTreeIn N S := by
   rw [SouslinPair.isBinarySouslinTreeIn_iff] at hST ⊢
   rw [h1]
   -- two members of `S` below a common member are comparable
@@ -273,7 +273,7 @@ theorem isBinarySouslinTreeIn_of_hasCCC (hVN : V ⊆ N) (h1 : aleph1In N = aleph
     exact hb'
   refine ⟨hST.1, fun A hA hAS hanti ↦ hc A hA ⟨hAS, fun s hs t ht hne hst ↦ ?_⟩⟩
   obtain ⟨r, hr, h, h'⟩ := hst
-  have hle {s t : ZFSet.{u}} := b3SouslinTreePoset_le_iff (s := s) (t := t) hS
+  have hle {s t : ZFSet.{u}} := souslinTreePoset_le_iff (s := s) (t := t) hS
     (SouslinPair.isBinarySouslinTreeIn_iff.mpr hST)
   have hsr := (hle.mp h).2.2
   have htr := (hle.mp h').2.2

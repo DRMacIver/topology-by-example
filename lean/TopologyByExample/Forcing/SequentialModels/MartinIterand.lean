@@ -108,7 +108,7 @@ end Decode
 
 /-- The product of the poset with one condition and a ccc poset is ccc. -/
 theorem onePoset_prod_hasCCC {N : Set ZFSet.{u}} [TransitiveModel N] {T : ForcingPoset N}
-    (hT : HasCCC N T) : HasCCC N (b3ProdPoset (onePoset N) T) := by
+    (hT : HasCCC N T) : HasCCC N (prodPoset (onePoset N) T) := by
   intro A hA ha
   have hP := T.P_mem
   have hTA {t : ZFSet.{u}} (h : ZFSet.pair ∅ t ∈ A) : t ∈ T.P :=
@@ -127,7 +127,7 @@ theorem onePoset_prod_hasCCC {N : Set ZFSet.{u}} [TransitiveModel N] {T : Forcin
   · obtain ⟨htP, htA⟩ := ZFSet.mem_sep.mp ht
     obtain ⟨hsP, hsA⟩ := ZFSet.mem_sep.mp hs
     exact ha.2 _ htA _ hsA (fun he ↦ hne (ZFSet.pair_inj.mp he).2)
-      ((b3ProdPoset_compat_iff h0P htP h0P hsP).mpr
+      ((prodPoset_compat_iff h0P htP h0P hsP).mpr
         ⟨⟨∅, h0P, (onePoset N).le_refl _ h0P, (onePoset N).le_refl _ h0P⟩, hc⟩)
   · obtain ⟨t, rfl⟩ := hform hx
     exact ⟨t, ZFSet.mem_sep.mpr ⟨hTA hx, hx⟩, ∅, ZFSet.mem_singleton.mpr rfl, rfl⟩
@@ -165,7 +165,7 @@ private theorem exists_identity : ∃ φ ∈ N, ZFSet.IsFunc (aleph1In M) (aleph
 
 /-- **The product of the iterand with `T` is ccc** in every model in which `T` is ccc. -/
 theorem martinStage_prod_hasCCC (hC : IsCode T θ Λ f h) (hT : HasCCC N (T.lift hMN)) :
-    HasCCC N (b3ProdPoset (martinStage N Λ (hMN aleph1In_mem) hc hg) (T.lift hMN)) := by
+    HasCCC N (prodPoset (martinStage N Λ (hMN aleph1In_mem) hc hg) (T.lift hMN)) := by
   by_cases hr : IsMartinCode N (aleph1In M) Λ (relOf (aleph1In M) c g)
   · rw [martinStage_code hr]
     obtain ⟨φ, hφ, hφf, hφi⟩ := exists_identity hMN
@@ -178,7 +178,7 @@ theorem martinStage_prod_hasCCC (hC : IsCode T θ Λ f h) (hT : HasCCC N (T.lift
 
 /-- A described preorder is admissible if its product with `T` is ccc. -/
 theorem isMartinCode_of_prod (hC : IsCode T θ Λ f h) (Q : ForcingPoset N) (hQP : Q.P = aleph1In M)
-    (hQ1 : Q.one = ∅) (hQ : HasCCC N (b3ProdPoset Q (T.lift hMN))) :
+    (hQ1 : Q.one = ∅) (hQ : HasCCC N (prodPoset Q (T.lift hMN))) :
     IsMartinCode N (aleph1In M) Λ Q.le := by
   obtain ⟨φ, hφ, hφf, hφi⟩ := exists_identity hMN
   refine ⟨hQ1 ▸ hQP ▸ Q.one_mem_P, fun ξ hξ ↦ Q.le_refl ξ (hQP ▸ hξ),
@@ -376,12 +376,12 @@ theorem martin_names_small {P : ForcingPoset M.carrier} (hcc : HasAleph2CC M.car
 /-- **The iterands preserve the Souslin tree** with the given code. -/
 theorem supplies_martin_souslin {S : ZFSet.{u}} (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S)
-    (hC : IsCode (b3SouslinTreePoset S hS hT) θ Λ f h) :
+    (hC : IsCode (souslinTreePoset S hS hT) θ Λ f h) :
     Supplies ((martinData M hΛ).spec hb) fun N Q ↦ IsBinarySouslinTreeIn N.carrier S →
       ∀ H (hH : IsGeneric Q H), IsBinarySouslinTreeIn (N.extend Q hH).carrier S :=
   (martinData M hΛ).supplies_spec hb fun N hN _ _ hc hg hTN _ hH ↦
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N _ (hN hS) hTN
-      (martinStage_prod_hasCCC hN hc hg hC (b3SouslinTreePoset_hasCCC S (hN hS) hTN)) hH
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N _ (hN hS) hTN
+      (martinStage_prod_hasCCC hN hc hg hC (souslinTreePoset_hasCCC S (hN hS) hTN)) hH
 
 end Spec
 

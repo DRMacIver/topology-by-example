@@ -38,12 +38,12 @@ open TransitiveModel
 
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+  (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 /-- Forcing with a Souslin tree does not change whether there is a reaping family of size at most
 `ℵ₁`. -/
 theorem souslinTree_millerReapingIn_iff :
-    MillerReapingIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    MillerReapingIn (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       MillerReapingIn M.carrier := by
   unfold MillerReapingIn
   rw [souslinTree_powersetIn_omega_eq M hS hT hG]
@@ -62,9 +62,9 @@ theorem souslinTree_millerReapingIn_iff :
 extension. -/
 private theorem small_up_of_subset {F C : ZFSet.{u}} (hC : C ∈ M.carrier)
     (h : HasInjectionIn M.carrier C (aleph1In M.carrier))
-    (hF : F ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) (hFC : F ⊆ C) :
-    HasInjectionIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier F
-      (aleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) :=
+    (hF : F ∈ (M.extend (souslinTreePoset S hS hT) hG).carrier) (hFC : F ⊆ C) :
+    HasInjectionIn (M.extend (souslinTreePoset S hS hT) hG).carrier F
+      (aleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier) :=
   hasInjectionIn_trans hF (ground_mem M hS hT hG hC) aleph1In_mem
     (hasInjectionIn_of_subset hF hFC) (small_up M hS hT hG hC h)
 
@@ -85,8 +85,8 @@ private theorem interval_iff {f a : ZFSet.{u}}
     fun hi ↦ hi _ (apply_mem_codomain hf hn) h⟩
 
 private theorem millerGroupingIn_up (h : MillerGroupingIn M.carrier) :
-    MillerGroupingIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier := by
-  let P := b3SouslinTreePoset S hS hT
+    MillerGroupingIn (M.extend (souslinTreePoset S hS hT) hG).carrier := by
+  let P := souslinTreePoset S hS hT
   let N := (M.extend P hG).carrier
   let κ := aleph1In M.carrier
   let R := powersetIn M.carrier ZFSet.omega
@@ -100,7 +100,7 @@ private theorem millerGroupingIn_up (h : MillerGroupingIn M.carrier) :
   have hSκ : ZFSet.prod S κ ∈ M.carrier := prod_mem hS hκ
   have hκN : κ ∈ N := ground_mem M hS hT hG hκ
   have hRN : R ∈ N := ground_mem M hS hT hG hR
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   intro D hD hD1 hDf
   rw [souslinTree_powersetIn_omega_eq M hS hT hG, souslinTree_omegaFunsIn_eq M hS hT hG] at hDf
   have up {b : ZFSet.{u}} (hb : b ∈ M.carrier) : b ∈ N := ground_mem M hS hT hG hb
@@ -200,7 +200,7 @@ private theorem millerGroupingIn_up (h : MillerGroupingIn M.carrier) :
 /-- Forcing with a Souslin tree does not change whether the grouping principle for Menger products
 holds. -/
 theorem souslinTree_millerGroupingIn_iff :
-    MillerGroupingIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    MillerGroupingIn (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       MillerGroupingIn M.carrier := by
   refine ⟨fun h D hD hD1 hDf ↦ ?_, millerGroupingIn_up M hS hT hG⟩
   obtain ⟨b, hb, hbi, h⟩ := h D (ground_mem M hS hT hG hD) (small_up M hS hT hG hD hD1) (by
@@ -210,7 +210,7 @@ theorem souslinTree_millerGroupingIn_iff :
 /-! ### Approximation -/
 
 private theorem funsIn_omega_eq {Z : ZFSet.{u}} (hZ : Z ∈ M.carrier) :
-    funsIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ZFSet.omega Z =
+    funsIn (M.extend (souslinTreePoset S hS hT) hG).carrier ZFSet.omega Z =
       funsIn M.carrier ZFSet.omega Z := by
   ext f
   rw [mem_funsIn omega_mem (ground_mem M hS hT hG hZ), mem_funsIn omega_mem hZ]
@@ -220,15 +220,15 @@ private theorem funsIn_omega_eq {Z : ZFSet.{u}} (hZ : Z ∈ M.carrier) :
 /-- A function in the extension whose values are sets of at most `ℵ₁` elements of a ground-model set
 is bounded by a function of the ground model with the same property. -/
 private theorem exists_bounding_function {A Z F : ZFSet.{u}} (hA : A ∈ M.carrier)
-    (hZ : Z ∈ M.carrier) (hF : F ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier)
+    (hZ : Z ∈ M.carrier) (hF : F ∈ (M.extend (souslinTreePoset S hS hT) hG).carrier)
     (hFf : ZFSet.IsFunc A
-      (powersetIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier Z) F)
-    (h1 : ∀ a ∈ A, HasInjectionIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier (apply F a)
-      (aleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier)) :
+      (powersetIn (M.extend (souslinTreePoset S hS hT) hG).carrier Z) F)
+    (h1 : ∀ a ∈ A, HasInjectionIn (M.extend (souslinTreePoset S hS hT) hG).carrier (apply F a)
+      (aleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier)) :
     ∃ F' ∈ M.carrier, ZFSet.IsFunc A (powersetIn M.carrier Z) F' ∧
       ∀ a ∈ A, HasInjectionIn M.carrier (apply F' a) (aleph1In M.carrier) ∧
         apply F a ⊆ apply F' a := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let N := (M.extend P hG).carrier
   let κ := aleph1In M.carrier
   have hκ : κ ∈ M.carrier := aleph1In_mem
@@ -286,7 +286,7 @@ private theorem exists_bounding_function {A Z F : ZFSet.{u}} (hA : A ∈ M.carri
         obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hIf) hi
         exact (hc ⟨c', hc', hci⟩).elim
   obtain ⟨Φ, hΦ, hΦf, hΦd, hΦc, hΦm⟩ := ccc_countable_approx M P
-    (b3SouslinTreePoset_hasCCC S hS hT) hG hAκ hZ hφ hφf
+    (souslinTreePoset_hasCCC S hS hT) hG hAκ hZ hφ hφf
   have hΦp {a ξ : ZFSet.{u}} (ha : a ∈ A) (hξ : ξ ∈ κ) :
       ZFSet.pair (ZFSet.pair a ξ) (apply Φ (ZFSet.pair a ξ)) ∈ Φ :=
     pair_apply_mem hΦf (hΦd.symm ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hξ⟩)
@@ -340,7 +340,7 @@ private theorem exists_bounding_function {A Z F : ZFSet.{u}} (hA : A ∈ M.carri
 /-- Forcing with a Souslin tree does not change whether the approximation principle for Menger
 products holds. -/
 theorem souslinTree_millerApproximationIn_iff :
-    MillerApproximationIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    MillerApproximationIn (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       MillerApproximationIn M.carrier := by
   have hΩ : omegaFunsIn M.carrier ∈ M.carrier := omegaFunsIn_mem
   have hA := funsIn_omega_eq M hS hT hG (powersetIn_mem (M := M.carrier) omega_mem)

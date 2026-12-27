@@ -54,7 +54,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] (P : ForcingPoset M)
 
 /-- The condition `p₀` forces that only finitely many members of `x` are related to `α`. -/
 @[expose] def FinBelow (p₀ E x α : ZFSet.{u}) : Prop :=
-  ∀ q ∈ P.P, P.Le q p₀ → ∃ r ∈ P.P, P.Le r q ∧ ∃ e ∈ b3FinSubsetsIn M (aleph1In M),
+  ∀ q ∈ P.P, P.Le q p₀ → ∃ r ∈ P.P, P.Le r q ∧ ∃ e ∈ finSubsetsIn M (aleph1In M),
     ∀ β ∈ x, β ∉ e → ∀ t ∈ P.P, P.Le t r → ZFSet.pair t (ZFSet.pair β α) ∉ E
 
 variable {P}
@@ -66,10 +66,10 @@ theorem definable3_hit {E : ZFSet.{u}} (hE : E ∈ M) : Definable3 M (Hit E) := 
 theorem definable2_finBelow {p₀ E : ZFSet.{u}} (hp : p₀ ∈ M) (hE : E ∈ M) :
     Definable2 M (FinBelow P p₀ E) := by
   have hP := P.P_mem
-  have hF := b3FinSubsetsIn_mem (M := M) aleph1In_mem
+  have hF := finSubsetsIn_mem (M := M) aleph1In_mem
   have hle := definable_le P
   unfold FinBelow
-  generalize b3FinSubsetsIn M (aleph1In M) = F at *
+  generalize finSubsetsIn M (aleph1In M) = F at *
   zfdef [hle]
 
 /-- The conditions below which a definable property is dense form a regular set. -/
@@ -179,21 +179,21 @@ end
 `α`, then for some finite set `e` it is unlikely that a member of `x \ e` is related to `α`. -/
 theorem FinBelow.exists_small (h : FinBelow P p₀ E x α) (hp : p₀ ∈ P.P) (hE : E ∈ M.carrier)
     (hx : x ∈ M.carrier) (hα : α ∈ M.carrier) (n : ℕ) :
-    ∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), Small m p₀ E (x \ e) α n := by
+    ∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier), Small m p₀ E (x \ e) α n := by
   classical
   have hW : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hP := P.P_mem
-  have hF := b3FinSubsetsIn_mem (M := M.carrier) hW
+  have hF := finSubsetsIn_mem (M := M.carrier) hW
   have hle := definable_le P
   have hpM := trans hP hp
   -- `T q e`: the condition `q` forces that all predecessors in `x` are in `e`
   let T (q e : ZFSet.{u}) := ∀ β ∈ x, β ∉ e → ∀ t ∈ P.P, P.Le t q →
     ZFSet.pair t (ZFSet.pair β α) ∉ E
-  let D (q : ZFSet.{u}) := (∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), T q e) ∨
+  let D (q : ZFSet.{u}) := (∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier), T q e) ∨
     ∀ s ∈ P.P, P.Le s q → ¬ P.Le s p₀
   have hD : Definable1 M.carrier D := by
     unfold D T
-    generalize b3FinSubsetsIn M.carrier (aleph1In M.carrier) = F at *
+    generalize finSubsetsIn M.carrier (aleph1In M.carrier) = F at *
     zfdef [hle]
   have hpos := m.pos p₀ hp
   obtain ⟨Q, hQ, -, hε⟩ := m.exhaust_dense hD (fun p hpP ↦ by
@@ -206,7 +206,7 @@ theorem FinBelow.exists_small (h : FinBelow P p₀ E x α) (hp : p₀ ∈ P.P) (
     (show 0 < m.μ.real (m.c p₀) / 2 ^ n by positivity)
   have hex (q : ZFSet.{u}) : ∃ e : ZFSet.{u}, e ⊆ aleph1In M.carrier ∧ {a | a ∈ e}.Finite ∧
       (D q → T q e ∨ ∀ s ∈ P.P, P.Le s q → ¬ P.Le s p₀) := by
-    by_cases hq : ∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), T q e
+    by_cases hq : ∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier), T q e
     · obtain ⟨e, he, hT⟩ := hq
       obtain ⟨h1, h2⟩ := (mem_finSubsetsIn_iff hW).mp he
       exact ⟨e, h1, h2, fun _ ↦ .inl hT⟩

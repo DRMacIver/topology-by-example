@@ -85,7 +85,7 @@ variable {M : CTM.{u}}
 numbers and `W`. -/
 private noncomputable def params (T : Set ZFSet.{u}) [TransitiveModel T] (X B W : ZFSet.{u}) :
     ℕ → ZFSet.{u}
-  | 0 => nsvFinSubsetsIn T X
+  | 0 => finSubsetsIn T X
   | 1 => B
   | 2 => X
   | 3 => aleph1In T
@@ -96,7 +96,7 @@ private noncomputable def params (T : Set ZFSet.{u}) [TransitiveModel T] (X B W 
 private theorem good_iff {φ : ZFFormula} {N : CTM.{u}} {X B W A L o E : ZFSet.{u}}
     (hA : A ∈ N.carrier) (hL : L ∈ N.carrier) (ho : o ∈ N.carrier) (hW : W ∈ N.carrier) :
     Good φ N.carrier (envCons E (envCons o (envCons L (envCons A (params M.carrier X B W))))) ↔
-      ∃ hraw : IsRawForcingPoset A L o, IsPointPoset N.carrier (nsvFinSubsetsIn M.carrier X) B X
+      ∃ hraw : IsRawForcingPoset A L o, IsPointPoset N.carrier (finSubsetsIn M.carrier X) B X
         (aleph1In M.carrier) E (mkForcingPosetOfRaw hA hL ho hraw) ∧
         Keeps φ W N (mkForcingPosetOfRaw hA hL ho hraw) := by
   unfold Good
@@ -121,13 +121,13 @@ theorem collapsePoset_exists_pointPoset {X B W : ZFSet.{u}} {φ : ZFFormula} (hX
     ∃ Q : ForcedPosetData M (collapsePoset M.carrier), ∃ E ∈ M.carrier,
       IsName (collapsePoset M.carrier).P E ∧
       ∀ G (hG : IsGeneric (collapsePoset M.carrier) G),
-        IsPointPoset (M.extend _ hG).carrier (nsvFinSubsetsIn M.carrier X) B X
+        IsPointPoset (M.extend _ hG).carrier (finSubsetsIn M.carrier X) B X
           (aleph1In M.carrier) (val G E) (Q.eval hG) ∧ Keeps φ W (M.extend _ hG) (Q.eval hG) := by
   let P := collapsePoset M.carrier
   let c₀ := params M.carrier X B W
   have hc₀ (i) : c₀ i ∈ M.carrier := by
     rcases i with _ | _ | _ | _ | _ | _ | i
-    exacts [nsvFinSubsetsIn_mem hX, hB, hX, aleph1In_mem, finSeqs_mem_of_mem omega_mem, hW,
+    exacts [finSubsetsIn_mem hX, hB, hX, aleph1In_mem, finSeqs_mem_of_mem omega_mem, hW,
       empty_mem _]
   let c (i : ℕ) : ZFSet.{u} := check P.one (c₀ i)
   have hc (i) : c i ∈ M.carrier := check_mem P.one_mem (hc₀ i)
@@ -154,7 +154,7 @@ theorem collapsePoset_exists_pointPoset {X B W : ZFSet.{u}} {φ : ZFFormula} (hX
       (hs hG hB) hBs (sigmaClosed_preserves_not_ocaSigmaK1HomIn M P collapsePoset_isSigmaClosed hG
         hX hXs hn)
     rw [h1] at hei hQd
-    rw [nsvFinSubsetsIn_eq_of_subset (hs hG) hX] at hQs
+    rw [finSubsetsIn_eq_of_subset (hs hG) hX] at hQs
     have hraw : IsRawForcingPoset Q.P Q.le Q.one := ⟨Q.one_mem_P, Q.le_subset, Q.le_refl,
       fun _ _ _ _ _ _ h h' ↦ Q.le_trans h h', Q.le_one⟩
     have he' : mkForcingPosetOfRaw Q.P_mem Q.le_mem Q.one_mem hraw = Q :=

@@ -64,20 +64,15 @@ section Extension
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S)
 
-/-- The order of a Souslin tree as a poset is reverse inclusion. -/
-theorem souslinTreePoset_le_iff {s t : ZFSet.{u}} :
-    (b3SouslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
-  b3SouslinTreePoset_le_iff hS hT
-
-variable {G : Set ZFSet.{u}} (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+variable {G : Set ZFSet.{u}} (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 include hT in
 /-- Forcing with a Souslin tree adds no subset of a countable ground-model set. -/
 theorem souslinTree_subset_mem {I Y : ZFSet.{u}}
-    (hY : Y ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) (hI : I ∈ M.carrier)
+    (hY : Y ∈ (M.extend (souslinTreePoset S hS hT) hG).carrier) (hI : I ∈ M.carrier)
     (hc : IsCountableIn M.carrier I) (hYI : Y ⊆ I) : Y ∈ M.carrier := by
   obtain ⟨E, hE, hmono, hYE⟩ := exists_decisions M _ hG hY hI
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   have hP : Definable2 M.carrier (fun i x ↦ ZFSet.pair x i ∈ E) :=
     (Delta0Pred.pair_mem_const trans nonempty hE 1 0).toDefinable
   have hQ : Definable1 M.carrier (fun x ↦ ∀ i ∈ I, ZFSet.pair x i ∈ E ∨

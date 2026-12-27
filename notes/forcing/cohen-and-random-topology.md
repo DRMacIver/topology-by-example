@@ -49,7 +49,7 @@ because $\mathsf{PFA}$ implies $\mathsf{MA}(\aleph_1)$. Its separate constructio
 [`PFAModel.lean`](../../lean/TopologyByExample/Forcing/Examples/PFAModel.lean)
 assumes a countable transitive ground model with a supercompact cardinal $\kappa$.
 For row 10 we also assume $2^\kappa = \kappa^+$ in that ground model, as in
-`exists_ctm_model12_pfa_of_supercompact_gchAtKappa`.
+`exists_ctm_pfa_of_supercompact_gchAtKappa`.
 
 ---
 
@@ -424,7 +424,7 @@ the exact same Cohen+Random core produces two cleaner forcing universes:
   gives a [splitting family](../../lean/TopologyByExample/Forcing/FSRandom/Splitting.lean)
   of size $\aleph_1$ even though the dominating number is large. (The set-theoretic hypotheses are formalised in
   [`FSRandom/Model.lean`](../../lean/TopologyByExample/Forcing/FSRandom/Model.lean) as
-  `TopologyByExample.Forcing.exists_ctm_modelA_fsRandom`; canonical page
+  `TopologyByExample.Forcing.exists_ctm_finiteSupportRandom`; canonical page
   [`fs-iterated-random-model.md`](../../content/theorems/fs-iterated-random-model.md).)
 
 - **Model B (Length-$\omega_2$ countable-support iteration of Sacks forcing over $L$):**
@@ -440,7 +440,7 @@ the exact same Cohen+Random core produces two cleaner forcing universes:
   The cardinal arithmetic also implies that every Hausdorff space of size $\aleph_1$ is totally path
   disconnected and has weight $\le \mathfrak{c}$. (The set-theoretic hypotheses are formalised in
   [`Sacks/Model.lean`](../../lean/TopologyByExample/Forcing/Sacks/Model.lean) as
-  `TopologyByExample.Forcing.exists_ctm_modelB_sacks`; canonical page
+  `TopologyByExample.Forcing.exists_ctm_sacks`; canonical page
   [`sacks-model.md`](../../content/theorems/sacks-model.md).)
 
 Together with Models 2 and 9, these establish the Lean-verified **Four-Model Diagonal Regrouping Theorem**
@@ -478,8 +478,8 @@ Luzin/Sierpiński existence patterns are realised by countable transitive models
 - [`lean/TopologyByExample/Forcing/Examples/CichonCohen.lean`](../../lean/TopologyByExample/Forcing/Examples/CichonCohen.lean) — Internal CH constructions (`CHIn → ExistsLuzinSetIn ∧ ExistsSierpinskiSetIn`) and Cohen Model 2 certifications (`¬MeagreCoveringEqAleph1In`, `¬ExistsSierpinskiSetIn`, `ExistsLuzinSetIn`, `MeagreUniformityEqAleph1In`).
 - [`lean/TopologyByExample/Forcing/Examples/RandomCichonBase.lean`](../../lean/TopologyByExample/Forcing/Examples/RandomCichonBase.lean) — Random forcing base: binary Souslin tree preservation (`randomPoset_preserves_binarySouslinTree`), random real coding, support bounds, tree measure algebra, cylinder trees, product measure, and fixed-support finite exhaustion.
 - [`lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean`](../../lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean) — Random Model 9 certifications (`randomPoset_existsSierpinskiSetIn`, `randomPoset_not_meagreUniformityEqAleph1In`, `randomPoset_not_existsLuzinSetIn`), full CTM profiles for Models 1, 2, 4, and 9, and `four_universes_cichon_separation`.
-- [`lean/TopologyByExample/Forcing/FSRandom/`](../../lean/TopologyByExample/Forcing/FSRandom/Model.lean) — **Model A** (length-$\omega_2$ finite-support iteration of single-real random forcing over $L$): tree-name bookkeeping, random real coding, cardinal arithmetic, $\mathrm{cov}(\mathcal{M}) > \aleph_1$ via $0$-th-bit Cohen reals, $\mathrm{non}(\mathcal{M}) > \aleph_1$ via Rothberger-XOR covering, $\mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \aleph_1$ via a uniform bound and alternating intervals, productive ccc and binary Souslin tree preservation, and `exists_ctm_modelA_fsRandom`.
-- [`lean/TopologyByExample/Forcing/Sacks/`](../../lean/TopologyByExample/Forcing/Sacks/Model.lean) — **Model B** (length-$\omega_2$ countable-support iteration of Sacks forcing over $L$): perfect binary trees, fusion, finite antichain narrowing and the Sacks slalom property, cardinal arithmetic, $\mathfrak{d} = \mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \mathrm{cov}(\mathcal{M}) = \aleph_1$, Luzin and Sierpiński set preservation (yielding $\mathrm{non}(\mathcal{M}) = \aleph_1$), binary Souslin tree preservation, `exists_ctm_modelB_sacks`, and `four_models_diagonal_regrouping`.
+- [`lean/TopologyByExample/Forcing/FSRandom/`](../../lean/TopologyByExample/Forcing/FSRandom/Model.lean) — **Model A** (length-$\omega_2$ finite-support iteration of single-real random forcing over $L$): tree-name bookkeeping, random real coding, cardinal arithmetic, $\mathrm{cov}(\mathcal{M}) > \aleph_1$ via $0$-th-bit Cohen reals, $\mathrm{non}(\mathcal{M}) > \aleph_1$ via Rothberger-XOR covering, $\mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \aleph_1$ via a uniform bound and alternating intervals, productive ccc and binary Souslin tree preservation, and `exists_ctm_finiteSupportRandom`.
+- [`lean/TopologyByExample/Forcing/Sacks/`](../../lean/TopologyByExample/Forcing/Sacks/Model.lean) — **Model B** (length-$\omega_2$ countable-support iteration of Sacks forcing over $L$): perfect binary trees, fusion, finite antichain narrowing and the Sacks slalom property, cardinal arithmetic, $\mathfrak{d} = \mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \mathrm{cov}(\mathcal{M}) = \aleph_1$, Luzin and Sierpiński set preservation (yielding $\mathrm{non}(\mathcal{M}) = \aleph_1$), binary Souslin tree preservation, `exists_ctm_sacks`, and `four_models_diagonal_regrouping`.
 
 ### Canonical Content Records (`content/`)
 

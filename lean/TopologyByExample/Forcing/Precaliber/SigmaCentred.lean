@@ -84,7 +84,7 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
     (hgQ : ∀ β j p, g β j p → p ∈ poset.P)
     (hLab : ∀ t : ℕ × Finset ℕ × ℕ, Definable2 M (fun F p ↦
       p ∈ labelled (· ∈ ·) ev r g {x | x ∈ F} t.1 t.2.1 t.2.2))
-    {𝒜 : ZFSet.{u}} (h𝒜 : 𝒜 ∈ M) (h𝒜E : 𝒜 ⊆ b3FinSubsetsIn M (aleph1In M))
+    {𝒜 : ZFSet.{u}} (h𝒜 : 𝒜 ∈ M) (h𝒜E : 𝒜 ⊆ finSubsetsIn M (aleph1In M))
     (h𝒜g : ∀ F ∈ 𝒜, LabelGood (· ∈ ·) ev r g {p | p ∈ poset.P} poset.Le {x | x ∈ F})
     (h𝒜u : ¬ IsCountableIn M 𝒜) : ∃ F ∈ 𝒜, ∃ G ∈ 𝒜, F ≠ G ∧
       LabelGood (· ∈ ·) ev r g {p | p ∈ poset.P} poset.Le {x | x ∈ F ∪ G} := by
@@ -99,7 +99,7 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
   obtain ⟨N, h𝒜₁, h𝒜₁u⟩ := exists_uncountable_piece h𝒜 h𝒜u hBd (by
     intro F hF
     have hFf := finite_of_mem_fin h1 (h𝒜E hF)
-    have hF₁ := ((mem_b3FinSubsetsIn h1).mp (h𝒜E hF)).2.1
+    have hF₁ := ((mem_finSubsetsIn h1).mp (h𝒜E hF)).2.1
     obtain ⟨k, hk⟩ := exists_separated (R := r) (fset F) fun β hβ γ hγ he ↦
       hri β (hF₁ ((mem_fset hFf).mp hβ)) γ (hF₁ ((mem_fset hFf).mp hγ)) he
     refine ⟨max k ((fset F ×ˢ fset F).sup fun x ↦ ev x.1 x.2), fun β hβ α hα _ ↦ ?_,
@@ -110,9 +110,9 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
       obtain ⟨m, hm, h⟩ := hk β ((mem_fset hFf).mpr hβ) γ ((mem_fset hFf).mpr hγ) hne
       exact h (he m (hm.trans_le (le_max_left _ _))))
   obtain ⟨𝒜₂, h𝒜₂, h𝒜₂₁, h𝒜₂u, ρ, hρ, hroot⟩ := delta_system_lemma h𝒜₁ h𝒜₁u fun F hF ↦
-    ((mem_b3FinSubsetsIn h1).mp (h𝒜E (ZFSet.mem_sep.mp hF).1)).2.2
+    ((mem_finSubsetsIn h1).mp (h𝒜E (ZFSet.mem_sep.mp hF).1)).2.2
   have h𝒜₂𝒜 : 𝒜₂ ⊆ 𝒜 := fun F hF ↦ (ZFSet.mem_sep.mp (h𝒜₂₁ hF)).1
-  have h𝒜₂E : 𝒜₂ ⊆ b3FinSubsetsIn M (aleph1In M) := fun F hF ↦ h𝒜E (h𝒜₂𝒜 hF)
+  have h𝒜₂E : 𝒜₂ ⊆ finSubsetsIn M (aleph1In M) := fun F hF ↦ h𝒜E (h𝒜₂𝒜 hF)
   let L : Finset (ℕ × Finset ℕ × ℕ) := ((Finset.range (N + 1)) ×ˢ
     ((Finset.range (N + 1)).powerset ×ˢ Finset.range (N + 1))).filter fun t ↦ t.2.2 ≤ t.1
   obtain ⟨𝒟, h𝒟, h𝒟₂, h𝒟u, hthin⟩ := exists_thin hM poset hccc h𝒜₂ h𝒜₂u
@@ -121,7 +121,7 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
       obtain ⟨v, hv, hb⟩ := h𝒜g F (h𝒜₂𝒜 hF) t.1 t.2.1 t.2.2 (Finset.mem_filter.mp ht).2
       exact ⟨v, hv, fun p _ hp ↦ hb p hp⟩
   have h𝒟₁ {F x : ZFSet.{u}} (hF : F ∈ 𝒟) (hx : x ∈ F) : x ∈ aleph1In M :=
-    ((mem_b3FinSubsetsIn h1).mp (h𝒜₂E (h𝒟₂ hF))).2.1 hx
+    ((mem_finSubsetsIn h1).mp (h𝒜₂E (h𝒟₂ hF))).2.1 hx
   have h𝒟N {F : ZFSet.{u}} (hF : F ∈ 𝒟) : Bd F N := (ZFSet.mem_sep.mp (h𝒜₂₁ (h𝒟₂ hF))).2
   -- infinitely many members bounded in `ω₁`, and one member above them
   obtain ⟨𝒟₀, h𝒟₀, h𝒟₀𝒟, h𝒟₀c, h𝒟₀i⟩ := exists_countable_infinite h𝒟 h𝒟u
@@ -130,7 +130,7 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
       obtain ⟨F, hF, hx⟩ := ZFSet.mem_sUnion.mp hx
       exact h𝒟₁ (h𝒟₀𝒟 hF) hx)
     (isCountableIn_sUnion_of_isCountableIn h𝒟₀ h𝒟₀c fun F hF ↦ by
-      obtain ⟨h2, -, h3⟩ := (mem_b3FinSubsetsIn h1).mp (h𝒜₂E (h𝒟₂ (h𝒟₀𝒟 hF)))
+      obtain ⟨h2, -, h3⟩ := (mem_finSubsetsIn h1).mp (h𝒜₂E (h𝒟₂ (h𝒟₀𝒟 hF)))
       exact isCountableIn_of_isFiniteIn h2 h3)
   have hδM := trans h1 hδ
   obtain ⟨G, hG, hG₀, hGδ⟩ : ∃ G ∈ 𝒟, G ∉ 𝒟₀ ∧ ∀ β ∈ G, β ∈ δ → β ∈ ρ := by
@@ -253,7 +253,7 @@ theorem exists_centred_cover (hM : ¬ ExistsCccComplexIn M) (poset : ForcingPose
     exact hhi _ hp _ hq _ (ZFSet.pair_mem_prod.mp (hhf.1 hpξ)).2 hpξ hqη
   have hgQ : ∀ β j p, g' β j p → p ∈ Q := fun β j p h ↦ h.2.1
   have hQ : Q.Nonempty := ⟨_, poset.one_mem_P⟩
-  have hFin := b3FinSubsetsIn_mem h1
+  have hFin := finSubsetsIn_mem h1
   obtain ⟨X, hX, hX₁, hXu, hXg⟩ := exists_homogeneous hM h1 not_isCountableIn_aleph1In hGood
     (fun F hF G hG hFG h ↦ good_iff.mpr ((good_iff.mp h).mono fun x hx ↦ hFG hx))
     (fun x hx ↦ by

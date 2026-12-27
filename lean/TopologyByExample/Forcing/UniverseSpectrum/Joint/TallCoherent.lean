@@ -46,7 +46,7 @@ theorem builds_coherent_splittingColumns :
   refine builds_coherent_stage.step fun M h ↦ ?_
   obtain ⟨hx, S, hS, hT, hcoh, hMA⟩ := h
   have hpow := (existsQSetIn_of_not_towerNumberEqAleph1In hx.tower).powerAleph1EqContinuumIn
-  refine ⟨b3SouslinTreePoset S hS hT, fun G hG ↦ ?_⟩
+  refine ⟨souslinTreePoset S hS hT, fun G hG ↦ ?_⟩
   obtain ⟨hs, hb, hcov, hwb, hse, huc, h2, hV, hc', hp', hsplit⟩ :=
     Tall.tree_values M hS hT hG hx.tower hx.splits hx.continuum hx.power hx.small hx.tests
   have hT' := not_existsBinarySouslinTreeIn M hS hT hcoh hMA hG

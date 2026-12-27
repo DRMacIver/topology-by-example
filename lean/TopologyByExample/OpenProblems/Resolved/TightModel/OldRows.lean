@@ -46,7 +46,7 @@ variable {D : Chart V} (S : D.Filters) {γ c : ZFSet.{u}}
 
 /-- Above some countable level the required tuples exist on the cone. -/
 theorem bound (S : D.Filters) (ha : α ∈ aleph1In V)
-    (hj : J ∈ b3FinSubsetsIn V (apply S.f α)) :
+    (hj : J ∈ finSubsetsIn V (apply S.f α)) :
     ∃ β ∈ aleph1In V, ∀ t ∈ D.T, β ⊆ dom t → apply S.c α ⊆ t →
       ∃ z ∈ D.rows α, Passes J t z := by
   let b := apply S.c α
@@ -57,7 +57,7 @@ theorem bound (S : D.Filters) (ha : α ∈ aleph1In V)
   have hb : b ∈ V := hv
   have ht := D.tree
   have hr := D.rows_mem ha
-  have hm := trans (b3FinSubsetsIn_mem hh.mem) hj
+  have hm := trans (finSubsetsIn_mem hh.mem) hj
   have hd : Definable1 V R := by unfold R Passes; zfdef
   have hup (s) (_ : s ∈ D.T) (t) (_ : t ∈ D.T) (hst : s ⊆ t) (h : R s) : R t :=
     fun _ hd htd ↦ h _ hd fun _ h ↦ htd (hst h)
@@ -81,7 +81,7 @@ include P N
 /-- A source at the model level admits a common tuple on an earlier prefix.
 Both the prefix and the tuple belong to the submodel. -/
 theorem common (ha : α ∈ Model.height V K)
-    (hj : J ∈ b3FinSubsetsIn V (apply S.f α)) (hk : J ∈ K)
+    (hj : J ∈ finSubsetsIn V (apply S.f α)) (hk : J ∈ K)
     (ht : t ∈ level D.T (Model.height V K)) (hbt : apply S.c α ⊆ t) :
     ∃ s ∈ D.T, s ⊆ t ∧ apply S.c α ⊆ s ∧ dom s ∈ Model.height V K ∧
       ∃ z ∈ D.rows α, z ∈ K ∧ Passes J s z := by

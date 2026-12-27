@@ -63,7 +63,7 @@ theorem domain_eq (hα : α ∈ M.carrier) : fsDomain N.carrier α = fsDomain M.
     obtain ⟨F, hF, he⟩ := CccPrecaliber.exists_finite_mem hA hp.toFinset fun x hx ↦
       hs (hp.mem_toFinset.mp hx)
     obtain rfl : F = p := ZFSet.ext fun x ↦ (he x).trans hp.mem_toFinset
-    have hpM := ((mem_b3FinSubsetsIn hA).mp hF).1
+    have hpM := ((mem_finSubsetsIn hA).mp hF).1
     exact ⟨hpM, hs, hf, CohenSymmetry.finite_in (dom_mem hpM) hd⟩
   · rintro ⟨hp, hs, hf, hfin⟩
     exact ⟨h.sub hp, hs, hf, CohenSymmetry.finite_in (dom_mem (h.sub hp))
@@ -167,8 +167,8 @@ variable {B : Book M} {S : ZFSet.{u}}
 /-- The product of each stage of the iteration with a Souslin tree is ccc. -/
 theorem prod_hasCCC (ok : D.Ok M.carrier) (ht : IsTower D B) (hα : B.Index α)
     (hSM : S ∈ M.carrier) (hS : IsBinarySouslinTreeIn M.carrier S) :
-    HasCCC M.carrier (b3ProdPoset (B.poset hα) (b3SouslinTreePoset S hSM hS)) := by
-  have hc := b3SouslinTreePoset_hasCCC S hSM hS
+    HasCCC M.carrier (prodPoset (B.poset hα) (souslinTreePoset S hSM hS)) := by
+  have hc := souslinTreePoset_hasCCC S hSM hS
   refine prod_hasCCC_of_thinIn hc fun H hH ↦ Larger.thinIn (D := D) ⟨?_, ?_, ?_⟩ ok ht hα
   exacts [subset_genericExtension _ hH.one_mem, ccc_aleph1In_eq M _ hc hH,
     ccc_aleph2In_eq M _ hc hH]
@@ -177,7 +177,7 @@ theorem prod_hasCCC (ok : D.Ok M.carrier) (ht : IsTower D B) (hα : B.Index α)
 theorem keeps_souslin (ok : D.Ok M.carrier) (ht : IsTower D B) (hα : B.Index α)
     (hSM : S ∈ M.carrier) (hS : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
     (hG : IsGeneric (B.poset hα) G) : IsBinarySouslinTreeIn (M.extend _ hG).carrier S :=
-  b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hSM hS
+  prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hSM hS
     (prod_hasCCC ok ht hα hSM hS) hG
 
 /-- **The iteration of tower forcings.** Over a model of the continuum hypothesis there is a finite

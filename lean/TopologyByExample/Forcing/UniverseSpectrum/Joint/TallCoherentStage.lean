@@ -35,7 +35,7 @@ open TransitiveModel CoherentTree Tall
 def CoherentStage (N : CTM.{u}) : Prop :=
   ColumnsStage N ∧
     ∃ (S : ZFSet.{u}) (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S),
-      Coherent S ∧ MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT)
+      Coherent S ∧ MartinAxiomFor N.carrier (souslinTreePoset S hS hT)
 
 theorem builds_coherent_stage : CTM.Builds Ground.{u} CoherentStage := by
   refine CTM.Builds.single fun M hg ↦ ?_
@@ -61,7 +61,7 @@ theorem builds_coherent_stage : CTM.Builds Ground.{u} CoherentStage := by
   have hw := hW.trans (ccc_aleph1In_eq M P hp.ccc hG).symm
   have href := reflects_tree (S := S) narrow_long hG
   have hma := (hp.rowsAt narrow_long hhit hG href).martin_tree hw (hMN hS) hT'
-  have ht := hma.not_towerNumberEqAleph1In (b3SouslinTreePoset_hasCCC _ _ _)
+  have ht := hma.not_towerNumberEqAleph1In (souslinTreePoset_hasCCC _ _ _)
   have hs := splitsSmall_of_stages hL hp.ccc hG fun _ hβ ↦ hp.splits_stage narrow_long
     hhit hG href (pulls_tree_sigma hw (hMN hS) hT') hβ
   obtain ⟨hc, hpow, -⟩ := hs.values (preserve_power h2 hp.ccc narrow_conds hG)

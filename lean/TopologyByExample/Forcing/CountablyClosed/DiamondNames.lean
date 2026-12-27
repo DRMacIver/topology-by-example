@@ -32,7 +32,7 @@ section
 
 /-- In `Add(ω₁, κ)`, any condition `q₀` can be extended to decide `check β ∈ σ` for every `β ∈ α`
 (for a given countable ordinal `α ∈ ω₁`). -/
-theorem b3_addOmega1_decide_below (M : CTM.{u}) {κ σ q₀ α : ZFSet.{u}}
+theorem addOmega1_decide_below (M : CTM.{u}) {κ σ q₀ α : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hσM : σ ∈ M.carrier)
     (hq₀P : q₀ ∈ (addOmega1Poset M.carrier κ hκM).P) (hα1 : α ∈ aleph1In M.carrier) :
     let poset := addOmega1Poset M.carrier κ hκM
@@ -164,7 +164,7 @@ theorem b3_addOmega1_decide_below (M : CTM.{u}) {κ σ q₀ α : ZFSet.{u}}
 
 /-- The sequence of guesses `D` belongs to `M[G]`. For `β ∈ α` we have `β ∈ D(α)` iff the union of
 the generic filter has the value `1` at `(0, ψ(α, β))`. -/
-theorem b3_addOmega1_diamond_seq (M : CTM.{u}) {κ ψ : ZFSet.{u}}
+theorem addOmega1_diamond_seq (M : CTM.{u}) {κ ψ : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (h0κ : (∅ : ZFSet.{u}) ∈ κ)
     {G : Set ZFSet.{u}} (hG : IsGeneric (addOmega1Poset M.carrier κ hκM) G)
     (hψM : ψ ∈ M.carrier)
@@ -332,7 +332,7 @@ theorem b3_addOmega1_diamond_seq (M : CTM.{u}) {κ ψ : ZFSet.{u}}
 
 /-- A formula, with names as parameters, which holds in the extension iff the value of `τ` is a
 closed unbounded subset of `ω₁`. -/
-theorem b3_addOmega1_diamond_club_formula (M : CTM.{u}) {κ τ : ZFSet.{u}}
+theorem addOmega1_diamond_club_formula (M : CTM.{u}) {κ τ : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hτM : τ ∈ M.carrier)
     (hτName : IsName (addOmega1Poset M.carrier κ hκM).P τ) :
     let poset := addOmega1Poset M.carrier κ hκM
@@ -392,7 +392,7 @@ theorem b3_addOmega1_diamond_club_formula (M : CTM.{u}) {κ τ : ZFSet.{u}}
 /-- The following set of conditions belongs to `M`: those `r` for which there is `α ∈ ω₁` such that
 `r` forces `α` into the set named by `τ` and makes the guess at `α` equal to the part below `α` of
 the set named by `σ`. -/
-theorem b3_addOmega1_diamond_dhit_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem addOmega1_diamond_dhit_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ σ τ : ZFSet.{u}} (hκM : κ ∈ M) (h0κ : (∅ : ZFSet.{u}) ∈ κ) (hψM : ψ ∈ M) (hσM : σ ∈ M)
       (hτM : τ ∈ M)
     (hψInj : IsInjection (ZFSet.prod (aleph1In M) (aleph1In M)) (aleph1In M) ψ) :
@@ -501,7 +501,7 @@ theorem b3_addOmega1_diamond_dhit_mem {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- For every condition `q` there is a countable ordinal above all `α''` such that
 `(0, ψ(α'', β''))` is in the domain of `q` for some `β''`. -/
-theorem b3_addOmega1_diamond_dom_bound {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem addOmega1_diamond_dom_bound {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ ψ q : ZFSet.{u}} (hκM : κ ∈ M) (h0κ : (∅ : ZFSet.{u}) ∈ κ)
     (hψM : ψ ∈ M) (hψInj : IsInjection (ZFSet.prod (aleph1In M) (aleph1In M)) (aleph1In M) ψ)
     (hqP : q ∈ (addOmega1Poset M κ hκM).P) :

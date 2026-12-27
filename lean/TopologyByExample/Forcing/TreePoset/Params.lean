@@ -90,7 +90,7 @@ theorem model_nodes_mem (h : Model V θ K) (hP : conds V ∈ K) : nodes V ∈ K 
   model_nodes_mem_of_iff h hP fun _ ↦ mem_nodes_iff
 
 /-- A submodel containing a set contains the set of its finite subsets. -/
-theorem model_finSubsets_mem (h : Model V θ K) (hA : A ∈ K) : b3FinSubsetsIn V A ∈ K := by
+theorem model_finSubsets_mem (h : Model V θ K) (hA : A ∈ K) : finSubsetsIn V A ∈ K := by
   have hAV := h.trans hA
   have hAH := h.hered hA
   have hH := heredCardLtIn_isTransitive h.mem h.regular.1
@@ -100,9 +100,9 @@ theorem model_finSubsets_mem (h : Model V θ K) (hA : A ∈ K) : b3FinSubsetsIn 
     refine h.of_unique hS (pureDelta0_isFinSeqs 1 2 0) [ZFSet.omega, A] (by simp [hw, hA]) ⟨A, hA⟩
       fun x _ ↦ ?_
     exact isFinSeqs_iff
-  have hsur := hasSurjectionIn_finSeqs_nsvFinSubsetsIn hAV
-  have hFV : b3FinSubsetsIn V A ∈ V := b3FinSubsetsIn_mem hAV
-  have hmem {E} : E ∈ b3FinSubsetsIn V A ↔ ∃ t ∈ finSeqs A, E = ran t := by
+  have hsur := hasSurjectionIn_finSeqs_finSubsetsIn hAV
+  have hFV : finSubsetsIn V A ∈ V := finSubsetsIn_mem hAV
+  have hmem {E} : E ∈ finSubsetsIn V A ↔ ∃ t ∈ finSeqs A, E = ran t := by
     constructor
     · intro hE
       obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff hAV).mp hE
@@ -114,7 +114,7 @@ theorem model_finSubsets_mem (h : Model V θ K) (hA : A ∈ K) : b3FinSubsetsIn 
       obtain ⟨n, -, hf⟩ := mem_finSeqs.mp ht
       obtain ⟨i, hi⟩ := mem_ran.mp hx
       exact (ZFSet.pair_mem_prod.mp (hf.1 hi)).2
-  have hFH : b3FinSubsetsIn V A ∈ heredCardLtIn V θ := by
+  have hFH : finSubsetsIn V A ∈ heredCardLtIn V θ := by
     refine mem_heredCardLtIn_of_subset h.mem h.regular h.omega hFV (fun E hE ↦ ?_) ?_
     · exact subset_mem_heredCardLtIn_of_mem h.mem h.regular.1 (trans hFV hE) hAH
         ((mem_finSubsetsIn_iff hAV).mp hE).1

@@ -39,15 +39,15 @@ variable {D : Chart V} (Q : D.Selection) {α g : ZFSet.{u}}
 
 /-- Every input to a table is a finite subset of the common row space. -/
 theorem block (ha : α ∈ aleph1In V) :
-    D.blocks α ⊆ b3FinSubsetsIn V D.allRows := by
+    D.blocks α ⊆ finSubsetsIn V D.allRows := by
   intro X hx
-  obtain ⟨hv, hs, hf⟩ := (mem_b3FinSubsetsIn (D.rows_mem ha)).mp hx
-  exact (mem_b3FinSubsetsIn D.allRows_mem).mpr
+  obtain ⟨hv, hs, hf⟩ := (mem_finSubsetsIn (D.rows_mem ha)).mp hx
+  exact (mem_finSubsetsIn D.allRows_mem).mpr
     ⟨hv, fun _ h ↦ D.to_all ha (hs h), hf⟩
 
 /-- The graph of each actual table is a small subset of one product. -/
 theorem table (ha : α ∈ aleph1In V) (hg : g ∈ Q.filters.tables α) :
-    g ∈ pieces V (ZFSet.prod (b3FinSubsetsIn V D.allRows)
+    g ∈ pieces V (ZFSet.prod (finSubsetsIn V D.allRows)
       (powersetIn V (ZFSet.prod D.T D.allRows))) := by
   have hm := trans (Q.filters.tables_mem (trans aleph1In_mem ha)) hg
   have hf := Q.filters.table_func ha hg
@@ -83,7 +83,7 @@ theorem bound (hb : PowBound V) : HasInjectionIn V Q.poset.P (aleph2In V) := by
       change Q.data.tokens Q.tag ⊆ Q.data.tagged Q.tag
       exact ZFSet.sep_subset)
   exact (hx.fin.sub Q.poset.P_mem (by
-    change Q.deck.lists ⊆ b3FinSubsetsIn V Q.deck.X
+    change Q.deck.lists ⊆ finSubsetsIn V Q.deck.X
     exact ZFSet.sep_subset)).inj
 
 end SelectionSize

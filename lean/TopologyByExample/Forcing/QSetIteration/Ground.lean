@@ -168,7 +168,7 @@ private theorem mem_cohenSeq (hG : IsGeneric (addOne M) G) {ξ x : ZFSet.{u}} :
   l := cohenSeq hG
   L := cantorRealsIn (M.extend _ hG).carrier
   Z := powersetIn M.carrier ZFSet.omega
-  F := b3FinSubsetsIn M.carrier ZFSet.omega
+  F := finSubsetsIn M.carrier ZFSet.omega
 
 /-- The index set is `ω₁`. -/
 theorem cohenData_W (hG : IsGeneric (addOne M) G) : (cohenData hG).W = aleph1In M.carrier := by
@@ -184,7 +184,7 @@ theorem cohenData_Z (hG : IsGeneric (addOne M) G) :
 
 /-- The neighbourhoods are given by the finite subsets of `ω`. -/
 theorem cohenData_F (hG : IsGeneric (addOne M) G) :
-    (cohenData hG).F = b3FinSubsetsIn M.carrier ZFSet.omega := by rfl
+    (cohenData hG).F = finSubsetsIn M.carrier ZFSet.omega := by rfl
 
 /-- The data belong to the extension. -/
 theorem cohenData_in (hG : IsGeneric (addOne M) G) :
@@ -202,7 +202,7 @@ theorem cohenData_in (hG : IsGeneric (addOne M) G) :
         [ZFSet.omega, zfNat 2, ZFSet.sUnion (genericSet (addOne M) G)]
           (by simp [hω, trans hω (zfNat_mem_omega 2), hU])).of_iff fun _ _ ↦ Iff.rfl
   refine ⟨hW, pairSep_mem hR hW cantorRealsIn_mem, cantorRealsIn_mem,
-    hsub (powersetIn_mem omega_mem), hsub (b3FinSubsetsIn_mem omega_mem), fun z hz ↦ ?_,
+    hsub (powersetIn_mem omega_mem), hsub (finSubsetsIn_mem omega_mem), fun z hz ↦ ?_,
     fun ξ hξ ↦ ⟨_, (mem_cohenSeq hG).mpr ⟨hξ, rfl⟩, fun x hx ↦ ((mem_cohenSeq hG).mp hx).2⟩⟩
   obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
   exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
@@ -211,22 +211,22 @@ theorem cohenData_in (hG : IsGeneric (addOne M) G) :
 escapes the code. The hypotheses describe a name `τ` for the code by a map `Φ` to antichains. -/
 private theorem not_misses {τ Φ ξ y : ZFSet.{u}} (hG : IsGeneric (addOne M) G) (hτ : τ ∈ M.carrier)
     (hτn : IsName (addOne M).P τ)
-    (hΦ : Φ ∈ funsIn M.carrier (ZFSet.prod rndBinSeqs (b3FinSubsetsIn M.carrier ZFSet.omega))
+    (hΦ : Φ ∈ funsIn M.carrier (ZFSet.prod rndBinSeqs (finSubsetsIn M.carrier ZFSet.omega))
       (antichainsIn M.carrier (addOne M)))
-    (hΦτ : ∀ x ∈ ZFSet.prod rndBinSeqs (b3FinSubsetsIn M.carrier ZFSet.omega),
+    (hΦτ : ∀ x ∈ ZFSet.prod rndBinSeqs (finSubsetsIn M.carrier ZFSet.omega),
       ∀ H, IsGeneric (addOne M) H → (x ∈ val H τ ↔ ∃ q ∈ apply Φ x, q ∈ H))
     (hξ : ξ ∈ aleph1In M.carrier)
-    (hfree : ∀ x ∈ ZFSet.prod rndBinSeqs (b3FinSubsetsIn M.carrier ZFSet.omega), ∀ r ∈ apply Φ x,
+    (hfree : ∀ x ∈ ZFSet.prod rndBinSeqs (finSubsetsIn M.carrier ZFSet.omega), ∀ r ∈ apply Φ x,
       ∀ m ∈ ZFSet.omega, ∀ b ∈ zfNat.{u} 2, ZFSet.pair (ZFSet.pair ξ m) b ∉ r)
-    (hy : y ∈ M.carrier) (hw : WideAt (b3FinSubsetsIn M.carrier ZFSet.omega) (val G τ) y) :
-    ¬ Misses (b3FinSubsetsIn M.carrier ZFSet.omega) (val G τ) (cohenReal M aleph1In_mem G ξ) y := by
+    (hy : y ∈ M.carrier) (hw : WideAt (finSubsetsIn M.carrier ZFSet.omega) (val G τ) y) :
+    ¬ Misses (finSubsetsIn M.carrier ZFSet.omega) (val G τ) (cohenReal M aleph1In_mem G ξ) y := by
   intro hmiss
   have hW := aleph1In_mem (M := M.carrier)
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have h2 : zfNat.{u} 2 ∈ M.carrier := trans hω (zfNat_mem_omega 2)
   have hS : rndBinSeqs.{u} ∈ M.carrier := rndBinSeqs_mem
-  have hF : b3FinSubsetsIn M.carrier ZFSet.omega ∈ M.carrier := b3FinSubsetsIn_mem hω
-  generalize b3FinSubsetsIn M.carrier ZFSet.omega = F at *
+  have hF : finSubsetsIn M.carrier ZFSet.omega ∈ M.carrier := finSubsetsIn_mem hω
+  generalize finSubsetsIn M.carrier ZFSet.omega = F at *
   have hA := antichainsIn_mem (addOne M)
   have hSF := prod_mem hS hF
   obtain ⟨hΦM, hΦf⟩ := (mem_funsIn hSF hA).mp hΦ
@@ -361,10 +361,10 @@ theorem cohenData_escapes (hG : IsGeneric (addOne M) G) :
   have hW := aleph1In_mem (M := M.carrier)
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hS : rndBinSeqs.{u} ∈ M.carrier := rndBinSeqs_mem
-  have hF : b3FinSubsetsIn M.carrier ZFSet.omega ∈ M.carrier := b3FinSubsetsIn_mem hω
+  have hF : finSubsetsIn M.carrier ZFSet.omega ∈ M.carrier := finSubsetsIn_mem hω
   have hSF := prod_mem hS hF
-  have hFc : IsCountableIn M.carrier (b3FinSubsetsIn M.carrier ZFSet.omega) :=
-    b3_hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+  have hFc : IsCountableIn M.carrier (finSubsetsIn M.carrier ZFSet.omega) :=
+    hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       isCountableIn_omega
   obtain ⟨Φ, hΦ, -, hΦτ⟩ := ccc_nice_antichain_map M (addOne M) hSF hτ hτn
   obtain ⟨hI, hIc⟩ := cohenPoset_support_card_le hW hSF hω isOrdinal_omega (fun _ h ↦ h)
@@ -445,7 +445,7 @@ theorem cohenData_exists_join (hG : IsGeneric (addOne M) G) :
   · obtain ⟨hO1, hO2⟩ := (mem_finSubsetsIn_iff hω).mp hO
     obtain ⟨hU1, hU2⟩ := (mem_finSubsetsIn_iff hω).mp hU
     let V := ZFSet.sep (R O U) ZFSet.omega
-    have hV : V ∈ b3FinSubsetsIn M.carrier ZFSet.omega := by
+    have hV : V ∈ finSubsetsIn M.carrier ZFSet.omega := by
       refine (mem_finSubsetsIn_iff hω).mpr ⟨ZFSet.sep_subset,
         ((hO2.image fun n ↦ apply i (ZFSet.pair ∅ n)).union
           (hU2.image fun n ↦ apply i (ZFSet.pair (zfNat 1) n))).subset fun k hk ↦ ?_⟩

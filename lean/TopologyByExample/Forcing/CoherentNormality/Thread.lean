@@ -51,24 +51,24 @@ private theorem finite_outside (hc : Coherent S) (hb : IsBranch N.carrier S b)
 
 /-- Each uncountable set of nodes in the extension by a branch has an uncountable subset which
 converges to a branch with the same extension. -/
-theorem exists_thread (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+theorem exists_thread (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS hT) b)
     {T : ZFSet.{u}} (hTK : T ∈ (N.extend _ hb).carrier) (hTS : T ⊆ S)
     (hu : ¬ IsCountableIn (N.extend _ hb).carrier T) :
     ∃ T₁ ∈ (N.extend _ hb).carrier, T₁ ⊆ T ∧ ¬ IsCountableIn (N.extend _ hb).carrier T₁ ∧
-      ∃ b' : Set ZFSet.{u}, ∃ hb' : IsGeneric (b3SouslinTreePoset S hS hT) b',
+      ∃ b' : Set ZFSet.{u}, ∃ hb' : IsGeneric (souslinTreePoset S hS hT) b',
         (N.extend _ hb').carrier = (N.extend _ hb).carrier ∧
         ∀ u ∈ b', ∃ P ∈ (N.extend _ hb).carrier, IsCountableIn (N.extend _ hb).carrier P ∧
           ∀ t ∈ T₁, ¬ u ⊆ t → t ∈ P := by
   let K := (N.extend _ hb).carrier
   let κ := aleph1In N.carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
-  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   have hSK : S ∈ K := hNK hS
   have h2 : zfNat.{u} 2 ∈ K := trans omega_mem (zfNat_mem_omega 2)
   have h2c : IsCountableIn K (zfNat.{u} 2) := isCountableIn_of_subset h2 omega_mem
     (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)) isCountableIn_omega
   have hbr := isBranch_of_isGeneric hS hT hb
-  let g := genericSet (b3SouslinTreePoset S hS hT) b
+  let g := genericSet (souslinTreePoset S hS hT) b
   have hg : g ∈ K := genericSet_mem_genericExtension _ hb.toIsFilter
   let B := ZFSet.sUnion g
   have hBK : B ∈ K := sUnion_mem hg
@@ -161,7 +161,7 @@ theorem exists_thread (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS
     · have hzC : ZFSet.pair ξ d ∈ C := ZFSet.pair_mem_prod.mpr ⟨hξ, hd⟩
       exact ((htr ht htP hzC).mpr ((htr ht₀ h₀ hzC).mp ⟨hut hz, hzB⟩)).1
   have hb' := hbr'.isGeneric hS hT
-  have hgc : genericSet (b3SouslinTreePoset S hS hT) {t | t ∈ c} = c :=
+  have hgc : genericSet (souslinTreePoset S hS hT) {t | t ∈ c} = c :=
     ZFSet.ext fun z ↦ mem_genericSet hb'.subset
   refine ⟨T₁, hT₁, hT₁T, hu₁, {t | t ∈ c}, hb', Set.Subset.antisymm ?_ ?_, fun u hu ↦
     (ZFSet.mem_sep.mp hu).2⟩

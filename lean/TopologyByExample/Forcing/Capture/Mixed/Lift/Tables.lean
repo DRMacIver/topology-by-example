@@ -55,14 +55,14 @@ theorem omega_pairs : HasInjectionIn V ZFSet.omega (binPairs V) := by
 the cardinal of an infinite alphabet. -/
 theorem packets_size (ha : A ∈ V) (hi : HasInjectionIn V ZFSet.omega A)
     (hk : K ∈ V) (hc : IsCountableIn V K) :
-    HasInjectionIn V (ZFSet.prod K (b3FinSubsetsIn V (ZFSet.prod K A))) A := by
+    HasInjectionIn V (ZFSet.prod K (finSubsetsIn V (ZFSet.prod K A))) A := by
   have hp := prod_mem hk ha
   have hki := hasInjectionIn_trans hk omega_mem ha hc hi
   have hpi := hasInjectionIn_prod_of_infinite ha hi hk ha hki (hasInjectionIn_refl ha)
   have hκ := cardIn_mem ha
-  refine hasInjectionIn_prod_of_infinite ha hi hk (b3FinSubsetsIn_mem hp) hki ?_
-  exact hasInjectionIn_trans (b3FinSubsetsIn_mem hp) hκ ha
-    (b3_hasInjectionIn_finSubsetsIn hp hκ (isCardinalIn_cardIn ha) (omega_subset_cardIn ha hi)
+  refine hasInjectionIn_prod_of_infinite ha hi hk (finSubsetsIn_mem hp) hki ?_
+  exact hasInjectionIn_trans (finSubsetsIn_mem hp) hκ ha
+    (hasInjectionIn_finSubsetsIn hp hκ (isCardinalIn_cardIn ha) (omega_subset_cardIn ha hi)
       (hasInjectionIn_trans hp ha hκ hpi (hasInjectionIn_cardIn ha)))
     (hasInjectionIn_cardIn_rev ha)
 

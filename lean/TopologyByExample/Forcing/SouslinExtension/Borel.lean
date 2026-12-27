@@ -265,13 +265,13 @@ end Ground
 
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+  (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 /-- If Borel's conjecture holds after forcing with a Souslin tree, it held before. -/
 theorem borelIn_of_souslinTree
-    (h : BorelIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) : BorelIn M.carrier := by
+    (h : BorelIn (M.extend (souslinTreePoset S hS hT) hG).carrier) : BorelIn M.carrier := by
   intro X hX hXs h1 hb hn hc
-  have hs : M.carrier ⊆ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier :=
+  have hs : M.carrier ⊆ (M.extend (souslinTreePoset S hS hT) hG).carrier :=
     subset_genericExtension _ hG.one_mem
   have hF := souslinTree_omegaFunsIn_eq M hS hT hG
   refine (souslinTree_hasInjectionIn_iff M hS hT hG hX omega_mem).mp
@@ -288,7 +288,7 @@ private theorem exists_catching_node {E C X f : ZFSet.{u}} (hE : E ∈ M.carrier
       ∃ h ∈ omegaFunsIn M.carrier, ∀ x ∈ X, Caught f g h x) :
     ∃ t ∈ G, CatchAt (omegaFunsIn M.carrier) S E C t f := by
   obtain ⟨g, hg, h, hh, hc⟩ := hX
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   obtain ⟨t, htG, ht, -⟩ := hG.meets_definable_denseBelow hG.one_mem (definable1_decides hS hE hC
     (mem_omegaFunsIn.mp hf).1 (mem_omegaFunsIn.mp hg).1 (mem_omegaFunsIn.mp hh).1) fun q hq _ ↦ by
       by_cases hall : ∀ x ∈ C, Possible S E q x → Caught f g h x
@@ -303,8 +303,8 @@ private theorem exists_catching_node {E C X f : ZFSet.{u}} (hE : E ∈ M.carrier
 /-- Forcing with a Souslin tree preserves Borel's conjecture if `𝔟 > ℵ₁`. -/
 theorem souslinTree_borelIn (hB : BorelIn M.carrier)
     (hb : ¬ BoundingNumberEqAleph1In M.carrier) :
-    BorelIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier := by
-  let P := b3SouslinTreePoset S hS hT
+    BorelIn (M.extend (souslinTreePoset S hS hT) hG).carrier := by
+  let P := souslinTreePoset S hS hT
   let N := (M.extend P hG).carrier
   intro X hX hXs h1 hbd hn hc
   have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
@@ -344,12 +344,12 @@ theorem souslinTree_borelIn (hB : BorelIn M.carrier)
     rw [pair_mem_iff (hfun y hy) hjω] at hyj
     rw [pair_mem_iff (hfun y hy) hiω] at hyi
     exact hxi ▸ hyi ▸ hn x hx y hy i hiω j hjω hij (hxj.trans hyj.symm)
-  obtain ⟨C, hC, hC1, hCZ, hXC⟩ := ccc_exists_ground_cover M P (b3SouslinTreePoset_hasCCC S hS hT)
+  obtain ⟨C, hC, hC1, hCZ, hXC⟩ := ccc_exists_ground_cover M P (souslinTreePoset_hasCCC S hS hT)
     hG hX (obeying_mem hr) (fun x hx ↦ ZFSet.mem_sep.mpr ⟨hXs hx, fun p hp q hq ↦
       (hrm p q).mpr ⟨(hfun x hx).1 hp, (hfun x hx).1 hq, x, hx, hp, hq⟩, fun i hi a _ h ↦
         (pair_mem_iff (hfun x hx) hi).mp h ▸ hbd x hx i hi⟩) h1
   obtain ⟨E, hE, hmono, hXE⟩ := exists_decisions M P hG hX hC
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   have hGN : genericSet P G ∈ N := genericSet_mem_genericExtension P hG.toIsFilter
   have hG1 : HasInjectionIn N (genericSet P G) (aleph1In N) :=
     hasInjectionIn_trans hGN (hs hS) aleph1In_mem

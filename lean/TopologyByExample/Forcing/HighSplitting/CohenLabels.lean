@@ -42,7 +42,7 @@ private theorem witness_def (D : ForcingPoset V) {p₀ τ : ZFSet.{u}}
   have hx : DefinablePred V (fun ρ ↦ ∃ z ∈ V, z = pair (ρ x) (ρ q) ∧
       ForcesMem D (ρ p) (check D.one z) τ) :=
     DefinablePred.ex ((Delta0Pred.isPair ht hn (x+1) (q+1) 0).toDefinable.and
-      ((b2_definable2_forcesCheckMem D hτ).reindex (fun | 0 => p+1 | _ => 0)))
+      ((definable2_forcesCheckMem D hτ).reindex (fun | 0 => p+1 | _ => 0)))
   refine hl.and (hx.of_iff fun ρ hρ ↦ ?_)
   exact ⟨fun ⟨_, _, he, hf⟩ ↦ he ▸ hf,
     fun hf ↦ ⟨_, TransitiveModel.pair_mem (hρ x) (hρ q), rfl, hf⟩⟩

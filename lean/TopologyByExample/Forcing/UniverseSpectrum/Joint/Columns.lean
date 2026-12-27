@@ -37,11 +37,11 @@ open TransitiveModel UniverseProfile TopologyByExample.Forcing.SplittingColumns
 /-- The set of questions is infinite. -/
 private theorem hasInjectionIn_omega_prod {M₀ M : Set ZFSet.{u}} [TransitiveModel M₀]
     [TransitiveModel M] {F : ZFSet.{u}} (hω₀ : ZFSet.omega.{u} ∈ M₀)
-    (hF : F = b3FinSubsetsIn M₀ ZFSet.omega) (hM : M₀ ⊆ M) (hI : ZFSet.prod rndBinSeqs.{u} F ∈ M) :
+    (hF : F = finSubsetsIn M₀ ZFSet.omega) (hM : M₀ ⊆ M) (hI : ZFSet.prod rndBinSeqs.{u} F ∈ M) :
     HasInjectionIn M ZFSet.omega (ZFSet.prod rndBinSeqs.{u} F) := by
   have hω := hM hω₀
   have h0 := empty_mem M
-  have hFM : F ∈ M := hM (hF ▸ b3FinSubsetsIn_mem hω₀)
+  have hFM : F ∈ M := hM (hF ▸ finSubsetsIn_mem hω₀)
   have hD : Definable2 M (fun n y ↦ ∃ a ∈ F, y = ZFSet.pair ∅ a ∧ n ∈ a ∧ ∀ m ∈ a, m = n) := by
     zfdef
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable hω hI hD fun n hn ↦ by

@@ -261,9 +261,9 @@ theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
   obtain ⟨Y, hY, hYX, hYc, hYt⟩ := exists_types hX hD hXi hirr htr htree hpred hanti hC
     ZFSet.sep_subset hCc
   have hZ := prod_mem hY hw
-  let F := b3FinSubsetsIn K (ZFSet.prod Y ZFSet.omega)
-  have hF : F ∈ K := b3FinSubsetsIn_mem hZ
-  have hFc : IsCountableIn K F := b3_hasInjectionIn_finSubsetsIn hZ hw (isCardinalIn_alephNatIn 0)
+  let F := finSubsetsIn K (ZFSet.prod Y ZFSet.omega)
+  have hF : F ∈ K := finSubsetsIn_mem hZ
+  have hFc : IsCountableIn K F := hasInjectionIn_finSubsetsIn hZ hw (isCardinalIn_alephNatIn 0)
     (fun _ h ↦ h) (isCountableIn_prod hY hw hYc isCountableIn_omega)
   let R (t p : ZFSet.{u}) := ∀ k ∈ 𝒦, (∀ b ∈ p, Free O k b) ↔ ∀ b ∈ t, Free O k b
   have hfree (k b o : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Free (ρ o) (ρ k) (ρ b)) :=
@@ -281,7 +281,7 @@ theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
       have he : p = ∅ := (ZFSet.eq_empty _).mpr fun z hz ↦ by
         obtain ⟨i, hi, _⟩ := hf.2.2 z hz
         exact ZFSet.notMem_empty _ hi
-      exact ⟨∅, (mem_b3FinSubsetsIn hZ).mpr ⟨empty_mem K, ZFSet.empty_subset _, isFiniteIn_empty⟩,
+      exact ⟨∅, (mem_finSubsetsIn hZ).mpr ⟨empty_mem K, ZFSet.empty_subset _, isFiniteIn_empty⟩,
         fun k _ ↦ he ▸ Iff.rfl⟩
     | succ n ih =>
       intro p hp hpX f hf hfb
@@ -289,9 +289,9 @@ theorem hasCountableTraces_colourPoset {hX : X ∈ K} {hD : D ∈ K}
       obtain ⟨t, ht, hRt⟩ := ih _ h1 (fun z hz ↦ hpX (ZFSet.mem_sdiff.mp hz).1) _ h2 h3
       obtain ⟨x, hx, m, hmω, rfl⟩ := ZFSet.mem_prod.mp (hpX ha)
       obtain ⟨y, hy, hxy⟩ := hYt x hx
-      obtain ⟨htK, htZ, htf⟩ := (mem_b3FinSubsetsIn hZ).mp ht
+      obtain ⟨htK, htZ, htf⟩ := (mem_finSubsetsIn hZ).mp ht
       have hz := ZFSet.pair_mem_prod.mpr ⟨hy, hmω⟩
-      refine ⟨insert (ZFSet.pair y m) t, (mem_b3FinSubsetsIn hZ).mpr
+      refine ⟨insert (ZFSet.pair y m) t, (mem_finSubsetsIn hZ).mpr
         ⟨insert_mem (trans hZ hz) htK, fun z h ↦ ?_, isFiniteIn_insert (trans hZ hz) htK htf⟩,
           fun k hk ↦ ?_⟩
       · rcases ZFSet.mem_insert_iff.mp h with rfl | h

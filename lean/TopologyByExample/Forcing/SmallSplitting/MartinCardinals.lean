@@ -97,7 +97,7 @@ theorem MartinAxiomFor.not_towerNumberEqAleph1In {T' : ForcingPoset M} (hT' : Ha
       (hasInjectionIn_card_prod_self hω1M isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
   obtain ⟨𝒟, h𝒟M, h𝒟Inj, h𝒟Dense, hDα, hEk⟩ := mathiasTower_dense_family hTM hTower
   obtain ⟨H, hHM, hHSub, _, _, hHDir, hHMeet⟩ :=
-    hMA poset (b3_prod_hasCCC_of_sigmaCentred poset T' hSC hT') hPInj 𝒟 h𝒟M h𝒟Inj h𝒟Dense
+    hMA poset (prod_hasCCC_of_sigmaCentred poset T' hSC hT') hPInj 𝒟 h𝒟M h𝒟Inj h𝒟Dense
   let S := ZFSet.sep (fun n => ∃ p ∈ H, ∃ s ∈ finSubsetsIn M ZFSet.omega,
       ∃ F ∈ finSubsetsIn M (aleph1In M), p = ZFSet.pair s F ∧ n ∈ s) ZFSet.omega
   have hSM : S ∈ M := by
@@ -141,15 +141,15 @@ theorem MartinAxiomFor.not_towerNumberEqAleph1In {T' : ForcingPoset M} (hT' : Ha
 `𝔟 > ℵ₁`. -/
 theorem MartinAxiomFor.not_boundingNumberEqAleph1In {T : ForcingPoset M} (hT : HasCCC M T)
     (hMA : MartinAxiomFor M T) : ¬ BoundingNumberEqAleph1In M :=
-  b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q T hQ hT)
+  ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q T hQ hT)
 
 /-- Martin's axiom at `ℵ₁` for the posets whose product with a ccc poset is ccc implies
 `cov(ℳ) > ℵ₁`. -/
 theorem MartinAxiomFor.not_meagreCoveringEqAleph1In {T : ForcingPoset M} (hT : HasCCC M T)
     (hMA : MartinAxiomFor M T) : ¬ MeagreCoveringEqAleph1In M :=
   not_meagreCoveringEqAleph1In_of_countable_forcing fun P hP ↦
-    hMA P (b3_prod_hasCCC_of_sigmaCentred P T (isSigmaCentredIn_of_isCountableIn P hP) hT)
+    hMA P (prod_hasCCC_of_sigmaCentred P T (isSigmaCentredIn_of_isCountableIn P hP) hT)
       (hasInjectionIn_trans P.P_mem omega_mem aleph1In_mem hP
         (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In))
 

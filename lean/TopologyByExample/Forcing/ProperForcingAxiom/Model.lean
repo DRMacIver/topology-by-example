@@ -38,7 +38,7 @@ section
 countable transitive model of `PFA`, `MA(ℵ₁)` and `OCA(ℵ₁)` in which `𝔱 = 𝔠 = 2^ℵ₁ = ℵ₂`, the
 bounding number is not `ℵ₁`, there is no binary Souslin tree and no NSV tower, and `♣*` fails
 (Baumgartner 1984). If `2^κ = κ⁺` in `M`, then also `2^𝔠 < ℵ_ω` in this model. -/
-theorem exists_ctm_model12_pfa_of_supercompact (M : CTM.{u}) {κ : ZFSet.{u}}
+theorem exists_ctm_pfa_of_supercompact (M : CTM.{u}) {κ : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) :
     ∃ M₁₂ : CTM.{u},
       PFAIn M₁₂.carrier ∧
@@ -87,9 +87,9 @@ theorem exists_ctm_model12_pfa_of_supercompact (M : CTM.{u}) {κ : ZFSet.{u}}
     hNotB1, hNotT1, hTC, hNotPowC⟩
 
 /-- If `κ` is supercompact in `M` and `2^κ = κ⁺` holds in `M`, then there is a countable transitive
-model of `PFA` with all the properties in `exists_ctm_model12_pfa_of_supercompact` and with
+model of `PFA` with all the properties in `exists_ctm_pfa_of_supercompact` and with
 `2^𝔠 < ℵ_ω`. -/
-theorem exists_ctm_model12_pfa_of_supercompact_gchAtKappa (M : CTM.{u}) {κ : ZFSet.{u}}
+theorem exists_ctm_pfa_of_supercompact_gchAtKappa (M : CTM.{u}) {κ : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ)
     (hGCHκ : HasInjectionIn M.carrier
       (TransitiveModel.powersetIn M.carrier κ) (cardSuccIn M.carrier κ)) :
@@ -109,7 +109,7 @@ theorem exists_ctm_model12_pfa_of_supercompact_gchAtKappa (M : CTM.{u}) {κ : ZF
       TowerNumberEqContinuumIn M₁₂.carrier ∧
       ¬ PowerContinuumGeAlephOmegaIn M₁₂.carrier := by
   obtain ⟨M₁₂, hPFA, hSat, hMA, hOCA, hC2, hPow1, hNotCH, hNotST, hNotNSV, hNotClub,
-    hNotB1, hNotT1, hTC, hNotPowC⟩ := exists_ctm_model12_pfa_of_supercompact M hSC
+    hNotB1, hNotT1, hTC, hNotPowC⟩ := exists_ctm_pfa_of_supercompact M hSC
   exact ⟨M₁₂, hPFA, hSat, hMA, hOCA, hC2, hPow1, hNotCH, hNotST, hNotNSV, hNotClub,
     hNotB1, hNotT1, hTC, hNotPowC hGCHκ⟩
 
@@ -159,7 +159,7 @@ theorem not_provable_zfc_not_pfa_of_supercompact
   obtain ⟨M, hSat⟩ := hSC
   have : TransitiveModel M.carrier := M.model
   obtain ⟨κ, _, hκSC⟩ := satisfies_existsSupercompactSentence.mp hSat
-  obtain ⟨M₁₂, _, hPFASat, _⟩ := exists_ctm_model12_pfa_of_supercompact M hκSC
+  obtain ⟨M₁₂, _, hPFASat, _⟩ := exists_ctm_pfa_of_supercompact M hκSC
   exact not_provable_zfc_not_of_ctm ⟨M₁₂, hPFASat⟩
 
 /-- If there is a countable transitive model of `ZFC + "there exists a supercompact cardinal"`,
@@ -172,7 +172,7 @@ theorem not_provable_zfc_not_pfa_profile_of_supercompact
   have : TransitiveModel M.carrier := M.model
   obtain ⟨κ, _, hκSC⟩ := satisfies_existsSupercompactSentence.mp hSat
   obtain ⟨M₁₂, _, hPFASat, hMA, hOCA, hC2, hPow1, hNotCH, hNotST, hNotNSV, hNotClub,
-    hNotB1, hNotT1, hTC, _⟩ := exists_ctm_model12_pfa_of_supercompact M hκSC
+    hNotB1, hNotT1, hTC, _⟩ := exists_ctm_pfa_of_supercompact M hκSC
   have : TransitiveModel M₁₂.carrier := M₁₂.model
   refine not_provable_zfc_not_of_ctm ⟨M₁₂, ?_⟩
   simp only [pfaProfileSentence, Satisfies, realize_and, realize_not]

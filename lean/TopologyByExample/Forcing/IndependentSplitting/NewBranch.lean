@@ -262,7 +262,7 @@ theorem exists_ready (hG : IsGeneric (B.poset B.index_top) G)
     (hEm : ∀ p ∈ fsDomain M.carrier α, ∀ q ∈ fsDomain M.carrier α, ∀ δ, (B.poset hα).Le q p →
       ZFSet.pair p δ ∈ E → ZFSet.pair q δ ∈ E)
     (hTa : ∀ δ ∈ T, ∃ a ∈ α, IsLim a ∧ IsSup α i a δ) :
-    ∃ ζ ∈ α, ∃ F ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), ∃ T' ∈ St hG hα, T' ⊆ T ∧
+    ∃ ζ ∈ α, ∃ F ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∃ T' ∈ St hG hα, T' ⊆ T ∧
       IsStationaryIn (St hG hα) T' ∧ ∀ δ ∈ T', ∃ p ∈ B.res G α, Ready M α i E e d c ζ F p δ := by
   have hN := ground_subset hG hα
   have hg := gs_mem hG hα

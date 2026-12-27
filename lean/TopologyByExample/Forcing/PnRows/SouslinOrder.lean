@@ -596,16 +596,16 @@ theorem exists_finiteListing (N : Set ZFSet.{u}) [TransitiveModel N] :
   have hw := omega_mem (M := N)
   have hW := prod_mem hO hw
   have hs := omega_subset_alephNatIn (M := N) 1
-  let F := b3FinSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega)
-  have hF : F ∈ N := b3FinSubsetsIn_mem hW
-  have hFm {p} : p ∈ F ↔ _ := mem_b3FinSubsetsIn hW
+  let F := finSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega)
+  have hF : F ∈ N := finSubsetsIn_mem hW
+  have hFm {p} : p ∈ F ↔ _ := mem_finSubsetsIn hW
   have h0 : ∅ ∈ F := hFm.mpr ⟨empty_mem N, ZFSet.empty_subset _, isFiniteIn_empty⟩
   have hi : HasInjectionIn N (ZFSet.prod (aleph1In N) ZFSet.omega) (aleph1In N) :=
     hasInjectionIn_trans hW (prod_mem hO hO) hO (hasInjectionIn_prod_map hO hw hO hO
       (hasInjectionIn_of_subset hO fun _ h ↦ h) (hasInjectionIn_of_subset hw hs))
         (hasInjectionIn_card_prod_self hO isCardinalIn_aleph1In hs)
   obtain ⟨e, he, hef, hes⟩ := hasSurjectionIn_of_hasInjectionIn hF hO h0
-    (b3_hasInjectionIn_finSubsetsIn hW hO isCardinalIn_aleph1In hs hi)
+    (hasInjectionIn_finSubsetsIn hW hO isCardinalIn_aleph1In hs hi)
   have hei := isFunction_of_isFunc hef
   -- the member with the number `η` gets the number `η + 1`
   let ρ := ZFSet.pairSep (fun ξ a ↦ ∃ η ∈ ξ, (∀ x ∈ ξ, x ∈ η ∨ x = η) ∧ ∃ p ∈ F,

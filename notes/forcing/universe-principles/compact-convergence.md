@@ -112,7 +112,7 @@ almost inclusion. Let D'_a be the set of A in V forced into D_a by every node. I
 using t > aleph1) and choosing t >= s which forces the current A into D_a; a pseudointersection of all the steps is forced into D_a by a dense set of nodes, so by all of S.
 As t = c, recursion gives a decreasing sequence A_a (a < c) with A_a in D'_a. The cluster sets of (z_k)_{k in A_a} are nonempty, closed and decreasing, and their
 intersection contains no x_a. Contradiction. (S is ccc, adds no reals and keeps c and 2^aleph1.) QED
-Applications: model 7a and `realised_largeTowerNumber_tree` (`exists_ctm_model7a_st_ma_sigma_centred`: t = c = aleph2 = 2^aleph1); `realised_all_large`
+Applications: model 7a and `realised_largeTowerNumber_tree` (`exists_ctm_st_ma_sigma_centred`: t = c = aleph2 = 2^aleph1); `realised_all_large`
 (`exists_ctm_sigmaCentred_souslinPair`: MA(sigma-centred), c = 2^aleph1 = aleph2, followed in `realised_of_pair` by forcing with one tree of the pair);
 `realised_all_large_noTree` (`CoherentTree.exists_ctm_noSouslin_noQSet`: forcing with a coherent Souslin tree over a model of MA(sigma-centred) with c = 2^aleph1 = aleph2).
 So T holds in cell 1 plain T and plain S (REALISED).
@@ -269,7 +269,7 @@ MHD Proposition 5.1: s^omega lies below non(M) and non(N) in the Borel Tukey ord
   - *Partitions.* P_g is an initial segment of the iteration, so `fsRandom_ground_bound` (LEAN: every new function g has a ground b bounding all ground functions eventually below g) applies. For a P_g-name Y of an infinite set, ccc gives countably many
     possible bounds for its next-point function and one ground b above them all. Take b strictly increasing with b(n) > n, cut omega into intervals whose right ends exceed the value of b at their left ends, and colour them so that each of infinitely many
     colours occurs infinitely often. If Y met colour k finitely, the next-point function of the complement of colour k would be eventually below that of Y, hence eventually below b; it exceeds b at the left ends of the intervals of colour k. So every piece splits Y.
-  - *Construction.* The ground has diamond: L for A; for A1, the ground of `exists_ctm_ch_large_power` is model 5a, whose theorem `exists_ctm_model5a_full` includes `DiamondIn`. At a limit d decode the guess; if it is a name for a subset of d, let Y name the set
+  - *Construction.* The ground has diamond: L for A; for A1, the ground of `exists_ctm_ch_large_power` is model 5a, whose theorem `exists_ctm_ch_largePower_profile` includes `DiamondIn`. At a limit d decode the guess; if it is a name for a subset of d, let Y name the set
     F(d, B|d, D cap d) of MHD 5.2 (or omega where that set is not infinite) and use the partition of the previous step as g(d).
   - *In the extension.* Stationary sets stay stationary and compactness of countable open sets is absolute. If D does not have compact closure, then D cap d does not have compact closure in d for club many d (otherwise, by pressing down, D is countable with compact
     closure). So at some d the guess is right, D cap d accumulates at every d+n, and as in MHD the closure of D is co-bounded. The space is as in 4.1, and A fails.
@@ -392,7 +392,7 @@ So **J holds in all CH, power and plain rows**.
 The rules `O1 => J`, `E => J`, `X => ~V` and `TC => ~V` are in Lean: `O1_imp_J` and `E_imp_J` (`OpenProblems/Resolved/UniverseProperties/TightnessRules.lean`), `X_imp_not_V` and `TC_imp_not_V` (`OpenProblems/Resolved/UniverseProperties/SequentialCompactnessRules.lean`); I have not read these declarations, they are reported by reader 3. The paper proof:
 In `Theorems/CompactHausdorffBatch13NSVOCA.lean`, `oca_compact_t2_separable_completelyNormal_countablyTight` passes the hypothesis to `oca_not_completelyNormal_gammaN` (`Spaces/CompactHausdorffBatch10NSVGammaN.lean`) after reductions without axioms. That theorem applies OCA once, to
 S = range (tripleCode A), indexed by omega1; `oca_half1_contradiction` and `oca_half2_contradiction` use only the resulting set H or cover C. To use `SetTheory.OCAAleph1` (subsets of omega^omega of size aleph1, colourings open in the whole square): an injection of Bool^3 into omega gives a closed
-embedding j of omega -> Bool^3 into omega^omega; for the colouring U, the set {(x,y) : x, y not both in the range of j} u (j x j)[U] is open, symmetric, and agrees with U on j[S]. Apply OCA(aleph1) to j[S] and pull back. So J holds in 8 (`exists_ctm_model8_oca_aleph1_ma_aleph1`) and in 8a.
+embedding j of omega -> Bool^3 into omega^omega; for the colouring U, the set {(x,y) : x, y not both in the range of j} u (j x j)[U] is open, symmetric, and agrees with U on j[S]. Apply OCA(aleph1) to j[S] and pull back. So J holds in 8 (`exists_ctm_oca_aleph1_ma_aleph1`) and in 8a.
 *Consequence used in 11.3.* The two halves show that an uncountable K0-homogeneous H, or a countable cover by K1-homogeneous sets, of range (tripleCode A) is incompatible with complete normality of gamma(A); both are upward absolute, so once one of them exists, gamma(A) is not completely normal in any further extension preserving omega1.
 
 ### 5.4 Failures
@@ -411,7 +411,7 @@ Under CH list the countable Z as Z_v (v < omega1) and take a club C whose consec
 Each Q(A,C,S0,S1) is sigma-centred, by the pieces of P(A,C).
 
 ### 5.6 Not J in cell 8 with an uncountable Q-set (PROVED HERE)
-**Variant 8Q-NSV** (PROVED HERE; the proof of the nonmeagre property is reader 3's, CHECKED by me). Let V0 be model 6b (`exists_ctm_model6b_st_ma_sigma_centred_nsv`: a Souslin tree, MA(sigma-centred), c = 2^aleph1 = aleph2, a sigma-centred NSV tower A) and **fix in V0** a set X of aleph1 reals.
+**Variant 8Q-NSV** (PROVED HERE; the proof of the nonmeagre property is reader 3's, CHECKED by me). Let V0 be model 6b (`exists_ctm_st_ma_sigma_centred_nsv`: a Souslin tree, MA(sigma-centred), c = 2^aleph1 = aleph2, a sigma-centred NSV tower A) and **fix in V0** a set X of aleph1 reals.
 Add aleph1 Cohen reals c_b (b < omega1). Then iterate omega2 times with finite supports, the stages being, by bookkeeping: (i) the posets of "making one ground set a Q-set" (`universe-combinations.md`) for the subsets Y of X in the current model; (ii) Cohen forcing; (iii) the posets Q(A,C,S0,S1) for all clubs C and sets of triples S0, S1 of the current model;
 and, for the Q S version, (iv) forcing with each Souslin tree of the current model. Every iterand is ccc, so the iteration is ccc of length omega2 with iterands of size aleph1, and c = 2^aleph1 = aleph2 at the end.
 (X must be chosen in V0: an uncountable Q-set is meagre, since after removing countably many points it is dense in itself and its complement of a countable dense subset is a countable union of relatively closed sets missing a dense set; so X cannot contain uncountably many of the c_b, which are to stay nonmeagre.)

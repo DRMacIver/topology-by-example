@@ -93,18 +93,18 @@ theorem IsPart.compat (h : IsPart Q e S) {p q : ZFSet.{u}} (hp : p ∈ S) (hq : 
 
 /-- **The chain condition.** If `U × Q` is ccc in `N`, then so is `S × (U × Q)`. -/
 theorem Copies.hasCCC_prod (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e S) (hVN : V ⊆ N)
-    (hc : HasCCC N ((b3ProdPoset U Q).lift hVN)) :
-    HasCCC N (b3ProdPoset (hS.poset.lift hVN) ((b3ProdPoset U Q).lift hVN)) := by
-  have hR : Definable2 N (fun x y ↦ ∃ q ∈ S, ∃ a ∈ (b3ProdPoset U Q).P, ∃ t ∈ U.P, ∃ p ∈ Q.P,
+    (hc : HasCCC N ((prodPoset U Q).lift hVN)) :
+    HasCCC N (prodPoset (hS.poset.lift hVN) ((prodPoset U Q).lift hVN)) := by
+  have hR : Definable2 N (fun x y ↦ ∃ q ∈ S, ∃ a ∈ (prodPoset U Q).P, ∃ t ∈ U.P, ∃ p ∈ Q.P,
       ∃ r ∈ Q.P, x = ZFSet.pair q a ∧ a = ZFSet.pair t p ∧ y = ZFSet.pair t r ∧
         ZFSet.pair (ZFSet.pair (zfNat 0) q) r ∈ e ∧ ZFSet.pair (ZFSet.pair (zfNat 1) p) r ∈ e) :=
     ((PureDelta0.bex 2 (PureDelta0.bex 4 (PureDelta0.bex 6 (PureDelta0.bex 8 (PureDelta0.bex 9
       ((PureDelta0.isPair 4 3 5).and ((PureDelta0.isPair 2 1 3).and ((PureDelta0.isPair 2 0 6).and
         ((PureDelta0.tripleMem 12 4 0 11).and
           (PureDelta0.tripleMem 13 1 0 11)))))))))).toDefinable2 (M := N)
-            [S, (b3ProdPoset U Q).P, U.P, Q.P, e, zfNat 0, zfNat 1] (by
+            [S, (prodPoset U Q).P, U.P, Q.P, e, zfNat 0, zfNat 1] (by
               simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-              exact ⟨hVN hS.mem, hVN (b3ProdPoset U Q).P_mem, hVN U.P_mem, hVN Q.P_mem, hVN he,
+              exact ⟨hVN hS.mem, hVN (prodPoset U Q).P_mem, hVN U.P_mem, hVN Q.P_mem, hVN he,
                 trans omega_mem (zfNat_mem_omega 0), trans omega_mem (zfNat_mem_omega 1)⟩)).of_iff
                   fun _ _ ↦ Iff.rfl
   refine HasCCC.of_relation hc hR (fun x hx ↦ ?_) ?_
@@ -116,10 +116,10 @@ theorem Copies.hasCCC_prod (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e S) (
   · rintro x - x' - y - y' - ⟨q, hq, a, ha, t, ht, p, hp, r, hr, rfl, rfl, rfl, h1, h2⟩
       ⟨q', hq', a', ha', t', ht', p', hp', r', hr', rfl, rfl, rfl, h1', h2'⟩ hyy
     obtain ⟨htt, s, hs, hsr, hsr'⟩ :=
-      (b3ProdPoset_compat_iff (P := U) (Q := Q) ht hr ht' hr').mp hyy
-    refine (b3ProdPoset_compat_iff (P := hS.poset.lift hVN) (Q := (b3ProdPoset U Q).lift hVN)
+      (prodPoset_compat_iff (P := U) (Q := Q) ht hr ht' hr').mp hyy
+    refine (prodPoset_compat_iff (P := hS.poset.lift hVN) (Q := (prodPoset U Q).lift hVN)
       hq ha hq' ha').mpr ⟨hS.compat hq hq' ?_,
-        (b3ProdPoset_compat_iff (P := U) (Q := Q) ht hp ht' hp').mpr ⟨htt, ?_⟩⟩
+        (prodPoset_compat_iff (P := U) (Q := Q) ht hp ht' hp').mpr ⟨htt, ?_⟩⟩
     · obtain ⟨z, hz, hle⟩ := h.back _ (zfNat_mem_omega 0) s hs
       exact ⟨z, hz, hle q (hS.subset hq) (h.mono _ _ _ _ h1 hsr),
         hle q' (hS.subset hq') (h.mono _ _ _ _ h1' hsr')⟩
@@ -134,7 +134,7 @@ variable {T : ForcingPoset V} {I : ZFSet.{u}} {s : Prop}
 
 /-- A filter on a part of size `ℵ₁` which meets `ℵ₁` definable dense sets. -/
 theorem IsPart.exists_filter (hS : IsPart Q e S) (hM : ProductMartin V N T I s)
-    (hc : HasCCC N (b3ProdPoset (hS.poset.lift hM.subset) (T.lift hM.subset)))
+    (hc : HasCCC N (prodPoset (hS.poset.lift hM.subset) (T.lift hM.subset)))
     (hSi : HasInjectionIn V S (aleph1In V)) {J : ZFSet.{u}} (hJ : J ∈ N)
     (hJi : HasInjectionIn N J (aleph1In N)) {R : ZFSet.{u} → ZFSet.{u} → Prop}
     (hR : Definable2 N R) (hd : ∀ j ∈ J, ∀ p ∈ S, ∃ q ∈ S, Q.Le q p ∧ R j q) :
@@ -152,7 +152,7 @@ theorem IsPart.exists_filter (hS : IsPart Q e S) (hM : ProductMartin V N T I s)
 /-- **The parts are `σ`-centred.** -/
 theorem Copies.isSigmaCentredIn (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e S)
     (hM : ProductMartin V N T I s)
-    (hc : HasCCC N (b3ProdPoset (hS.poset.lift hM.subset) (T.lift hM.subset)))
+    (hc : HasCCC N (prodPoset (hS.poset.lift hM.subset) (T.lift hM.subset)))
     (hSi : HasInjectionIn V S (aleph1In V)) :
     nsvIsSigmaCentredIn N (hS.poset.lift hM.subset) := by
   have hVN := hM.subset
@@ -173,8 +173,7 @@ theorem Copies.isSigmaCentredIn (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e
           obtain ⟨r, hr, m, hm, h⟩ := hm p hp
           exact ⟨m, hm, r, hr, h⟩
   refine ⟨f, hf, hff, fun n hn F hF hFn ↦ ?_⟩
-  rw [nsvFinSubsetsIn_eq (hS.poset.lift hVN).P_mem,
-    mem_finSubsetsIn_iff (hS.poset.lift hVN).P_mem] at hF
+  rw [mem_finSubsetsIn_iff (hS.poset.lift hVN).P_mem] at hF
   obtain ⟨r, hr, hrF⟩ := exists_mem_filter_forall (Q := Q) h1 hd
     (K := fun p r ↦ ZFSet.pair (ZFSet.pair n p) r ∈ e) (fun p r r' ↦ h.mono n p r r') hF.2
       fun p hp ↦ by

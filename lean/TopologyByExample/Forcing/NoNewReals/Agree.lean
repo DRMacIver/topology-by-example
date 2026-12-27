@@ -45,7 +45,7 @@ theorem Agree.symm (h : Agree P K G G') : Agree P K G' G := fun D hD hs hd ↦ b
 /-- The branches described by the codes for `ζ` in `𝒴`. -/
 @[expose] def branches (V : Set ZFSet.{u}) [TransitiveModel V] (G : Set ZFSet.{u})
     (b ζ 𝒴 : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun t ↦ ∃ B, ZFSet.pair ζ B ∈ 𝒴 ∧ Ev G B t) (b3FinSubsetsIn V (ZFSet.prod (trees V) b))
+  ZFSet.sep (fun t ↦ ∃ B, ZFSet.pair ζ B ∈ 𝒴 ∧ Ev G B t) (finSubsetsIn V (ZFSet.prod (trees V) b))
 
 section Agree
 
@@ -82,7 +82,7 @@ include hqK hqK'
 theorem valid_branches (hζ : ζ ∈ names P K)
     (hu : Used (conds (M.extend P hG').carrier) (val G' ζ))
     (h𝒴 : ∀ ζ B, ZFSet.pair ζ B ∈ 𝒴 ↔ ζ ∈ names P K ∧
-      B ∈ b3FinSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) ∧
+      B ∈ finSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) ∧
         IsCode (M.extend P hG).carrier G (Model.height M.carrier K) ζ B) :
     Valid (M.extend P hG').carrier (genericSubmodel P K G') (Model.height M.carrier K) (val G' ζ)
       (branches (M.extend P hG').carrier G' (binPairs M.carrier) ζ 𝒴) := by
@@ -139,7 +139,7 @@ theorem valid_branches (hζ : ζ ∈ names P K)
     (Set.finite_range fun c ↦ ZFSet.pair (val G' (τ c)) (x c)) (by
       rintro _ ⟨c, rfl⟩
       exact pair_mem ⟨_, TransitiveModel.trans hAM (hτ c), (mem_names.mp (hτ c)).2, rfl⟩ (hx' c))
-  have hBf : B ∈ b3FinSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) := by
+  have hBf : B ∈ finSubsetsIn M.carrier (ZFSet.prod (names P K) (binPairs M.carrier)) := by
     refine (mem_finSubsetsIn_iff (prod_mem hAM binPairs_mem)).mpr ⟨fun b hb ↦ ?_,
       (Set.finite_range _).subset fun b hb ↦ (hB b).mp hb⟩
     obtain ⟨c, rfl⟩ := (hB b).mp hb

@@ -31,7 +31,7 @@ section
 
 /-- A formula, with names as parameters, which holds in the extension iff the value of `σ` relates
 every `α ∈ ω₁` to some `q ∈ Q.P` and conditions related to different `α` are incompatible. -/
-private theorem b3_cohen_ccc_formula (M : CTM.{u}) {κ σ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
+private theorem cohen_ccc_formula (M : CTM.{u}) {κ σ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (Q : ForcingPoset M.carrier) (hσM : σ ∈ M.carrier)
     (hσName : IsName (cohenPoset M.carrier κ hκM).P σ) :
     let poset := cohenPoset M.carrier κ hκM
@@ -142,7 +142,7 @@ private theorem b3_cohen_ccc_formula (M : CTM.{u}) {κ σ : ZFSet.{u}} (hκM : �
 
 /-- In `M` there is a function which sends every `α ∈ ω₁` to a pair `(r, q)` such that `r ≤ p₀` lies
 below a member of `F(α, q)`. -/
-private theorem b3_cohen_ccc_build_sel (M : CTM.{u}) {κ σ p₀ F : ZFSet.{u}} (hκM : κ ∈ M.carrier)
+private theorem cohen_ccc_build_sel (M : CTM.{u}) {κ σ p₀ F : ZFSet.{u}} (hκM : κ ∈ M.carrier)
     (Q : ForcingPoset M.carrier) (hp₀P : p₀ ∈ (cohenPoset M.carrier κ hκM).P)
     (hFFuns : F ∈ TransitiveModel.funsIn M.carrier (ZFSet.prod (aleph1In M.carrier) Q.P)
       (antichainsIn M.carrier (cohenPoset M.carrier κ hκM)))
@@ -270,7 +270,7 @@ private theorem b3_cohen_ccc_build_sel (M : CTM.{u}) {κ σ p₀ F : ZFSet.{u}} 
   exact ⟨hrp₀, t, hSEq ▸ htS, hrt⟩
 
 /-- The two coordinates `f : ω₁ → P` and `h : ω₁ → Q` of `sel` belong to `M`. -/
-private theorem b3_cohen_ccc_extract_fh {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohen_ccc_extract_fh {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset Q : ForcingPoset M) {p₀ F sel : ZFSet.{u}}
     (hSelM : sel ∈ M)
     (hSelFunc : ZFSet.IsFunc (aleph1In M) (ZFSet.prod poset.P Q.P) sel)
@@ -397,7 +397,7 @@ theorem cohenPoset_preserves_hasCCC (M : CTM.{u}) {κ : ZFSet.{u}} (hκM : κ �
   obtain ⟨σ, hσM, hσName, rfl⟩ := hgMG
   -- Formula `φAnti` with env `[ω₁, Q.P, Q.le, σ]`: `∀ α ∈ ω₁, ∃ q ∈ Q.P, (α, q) ∈ σ` and
   -- distinct `α, β ∈ ω₁` map to incompatible elements of `Q`!
-  obtain ⟨φAnti, ρ, hρM, hρN, hReal⟩ := b3_cohen_ccc_formula M hκM Q hσM hσName
+  obtain ⟨φAnti, ρ, hρM, hρN, hReal⟩ := cohen_ccc_formula M hκM Q hσM hσName
   have hRealG : Realize MG φAnti (val G ∘ ρ) := (hReal G hG).mpr ⟨fun α hα => by
       obtain ⟨q, hαq, _⟩ := hgInj.1.2 α (h1Eq.symm ▸ hα)
       exact ⟨q, hAnti.1 (ZFSet.pair_mem_prod.mp (hgInj.1.1 hαq)).2, hαq⟩,
@@ -415,14 +415,14 @@ theorem cohenPoset_preserves_hasCCC (M : CTM.{u}) {κ : ZFSet.{u}} (hκM : κ �
   obtain ⟨F, hFFuns, _, hFIff⟩ := ccc_nice_antichain_map M poset h1QM hσM hσName
   obtain ⟨hFM, hFFunc⟩ := (TransitiveModel.mem_funsIn h1QM (antichainsIn_mem poset)).mp hFFuns
   -- Pick `f : ω₁ → poset.P` and `h : ω₁ → Q.P` in `M` with `f(α) ≤ p₀` forcing `(α, h(α)) ∈ σ`!
-  obtain ⟨sel, hSelM, hSelFunc, hSelSpec⟩ := b3_cohen_ccc_build_sel M hκM Q hp₀P hFFuns hFIff
+  obtain ⟨sel, hSelM, hSelFunc, hSelSpec⟩ := cohen_ccc_build_sel M hκM Q hp₀P hFFuns hFIff
     (fun α hα => by
       obtain ⟨H, hH, hp₀H⟩ := exists_generic M poset hp₀P
       obtain ⟨q₀, hq₀P, hαq₀H⟩ :=
         ((hReal H hH).mp ((truth_lemma hH φAnti hρM hρN).mpr ⟨p₀, hp₀H, hp₀F⟩)).1 α hα
       exact ⟨H, hH, hp₀H, q₀, hq₀P, hαq₀H⟩)
   obtain ⟨f, hfM, h, hhM, hfFunc, hhFunc, hPickSpec⟩ :=
-    b3_cohen_ccc_extract_fh poset Q hSelM hSelFunc hSelSpec
+    cohen_ccc_extract_fh poset Q hSelM hSelFunc hSelSpec
   -- Apply `cohenPoset_precaliber_aleph1` to `f`!
   obtain ⟨U, hUM, hUSub, hUUnc, hUCompat⟩ := cohenPoset_precaliber_aleph1 hκM hfM hfFunc
   let B := ran (restrict h U)

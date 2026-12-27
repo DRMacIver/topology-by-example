@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Lift
-public import TopologyByExample.Forcing.CompactnessFails.WideChain
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentTree.Iteration
@@ -20,7 +20,8 @@ iteration whose iterands are orders on a larger set.
 
 * `pad`: the extended order.
 * `Linked.pad_prod_hasCCC`: its product with a poset `T` is ccc if the first order is linked to `T`.
-* `Frame.stageCCC_of_prod`: an iterand whose product with `T` is ccc is ccc in the extension by `T`.
+* `FSFrame.stageCCC_of_prod`: an iterand whose product with `T` is ccc is ccc in the extension by
+  `T`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -135,7 +136,7 @@ theorem Linked.pad_prod_hasCCC {O S R : ZFSet.{u}} (hoO : aleph1In N ⊆ O) (hS 
     {Q T : ForcingPoset N} (hQP : Q.P = O)
     (hQl : Q.le = pad (aleph1In N) R O) (hTP : T.P = S)
     (hTc : ∀ s ∈ S, ∀ s' ∈ S, (∃ t ∈ S, s ⊆ t ∧ s' ⊆ t) → T.Compat s s')
-    (h : Linked N S (aleph1In N) R) : HasCCC N (b3ProdPoset Q T) := by
+    (h : Linked N S (aleph1In N) R) : HasCCC N (prodPoset Q T) := by
   have ho := aleph1In_mem (M := N)
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
   intro A hA hAa
@@ -165,14 +166,14 @@ theorem Linked.pad_prod_hasCCC {O S R : ZFSet.{u}} (hoO : aleph1In N ⊆ O) (hS 
     exact ⟨hoO hρ, hζ, h⟩
   refine hAa.2 _ ha _ ha' (fun he ↦ hne (hii ξ hξ ξ' hξ' _ ha hi1 (he ▸ hi2))) ?_
   exact ⟨ZFSet.pair ρ t, ZFSet.pair_mem_prod.mpr ⟨hQP ▸ hoO hρ, htP⟩,
-    b3ProdPoset_le_iff.mpr ⟨hQP ▸ hoO hρ, htP, hQP ▸ hζ, hTP ▸ hs, hle hζ h3, h5⟩,
-    b3ProdPoset_le_iff.mpr ⟨hQP ▸ hoO hρ, htP, hQP ▸ hζ', hTP ▸ hs', hle hζ' h4, h6⟩⟩
+    prodPoset_le_iff_mem.mpr ⟨hQP ▸ hoO hρ, htP, hQP ▸ hζ, hTP ▸ hs, hle hζ h3, h5⟩,
+    prodPoset_le_iff_mem.mpr ⟨hQP ▸ hoO hρ, htP, hQP ▸ hζ', hTP ▸ hs', hle hζ' h4, h6⟩⟩
 
 end HechlerSouslin
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- If the iterand at `β` has a ccc product with `T` in the extensions by the earlier part, then it
@@ -180,23 +181,23 @@ is ccc in the further extensions by `T`. -/
 theorem stageCCC_of_prod (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (h : ∀ (hg : I.Good β (I.le book β) (apply book β)) (K : Set ZFSet.{u})
       (hK : IsGeneric (I.before hb hbf hβ) K), HasCCC (M.extend _ hK).carrier
-        (b3ProdPoset (I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hβ)
+        (prodPoset (I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hβ)
           (apply_mem_codomain hbf hβ) hg hK) (T.lift (subset_genericExtension _ hK.one_mem)))) :
     I.StageCCC hb hbf T hβ := by
   intro hg H hH A hA hAW hanti
   let P := I.before hb hbf hβ
   let N := (M.extend _ hH).carrier
-  obtain ⟨hK, he⟩ := b3ProdPoset_fst_generic hH
+  obtain ⟨hK, he⟩ := prodPoset_fst_generic hH
   let K : Set ZFSet.{u} := {p | ∃ t ∈ T.P, ZFSet.pair p t ∈ H}
   let H₂ : Set ZFSet.{u} := {t | ∃ p ∈ P.P, ZFSet.pair p t ∈ H}
   let MK := M.extend P hK
   have hMK : M.carrier ⊆ MK.carrier := subset_genericExtension _ hK.one_mem
   let T' : ForcingPoset MK.carrier := T.lift hMK
-  have hH₂ : IsGeneric T' H₂ := b3ProdPoset_snd_generic hH hK rfl
+  have hH₂ : IsGeneric T' H₂ := prodPoset_snd_generic hH hK rfl
   let N₂ := (MK.extend T' hH₂).carrier
   have hKN₂ : MK.carrier ⊆ N₂ := subset_genericExtension _ hH₂.one_mem
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hH.one_mem
-  have hHN := genericSet_mem_genericExtension (b3ProdPoset P T) hH.toIsFilter
+  have hHN := genericSet_mem_genericExtension (prodPoset P T) hH.toIsFilter
   have hKN : MK.carrier ⊆ N := genericExtension_subset_of_mem P hK.subset hsub (by
     rw [he]
     exact dom_mem hHN)
@@ -204,7 +205,7 @@ theorem stageCCC_of_prod (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (hβ : β
     ZFSet.pair_mem_prod.mp (hH.subset h)
   -- the two extensions are equal
   have hN₂N : N₂ ⊆ N := genericExtension_subset_of_mem T' hH₂.subset hKN (by
-    have : genericSet T' H₂ = ran (genericSet (b3ProdPoset P T) H) := by
+    have : genericSet T' H₂ = ran (genericSet (prodPoset P T) H) := by
       ext t
       rw [mem_genericSet hH₂.subset, mem_ran]
       constructor
@@ -216,7 +217,7 @@ theorem stageCCC_of_prod (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (hβ : β
     rw [this]
     exact ran_mem hHN)
   have hNN₂ : N ⊆ N₂ := genericExtension_subset_of_mem _ hH.subset (hMK.trans hKN₂) (by
-    have : genericSet (b3ProdPoset P T) H = ZFSet.prod (genericSet P K) (genericSet T' H₂) := by
+    have : genericSet (prodPoset P T) H = ZFSet.prod (genericSet P K) (genericSet T' H₂) := by
       ext z
       rw [mem_genericSet hH.subset, ZFSet.mem_prod]
       constructor
@@ -229,11 +230,11 @@ theorem stageCCC_of_prod (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (hβ : β
         obtain ⟨p', hp', h2⟩ := (mem_genericSet hH₂.subset).mp ht
         obtain ⟨w, hw, h3, h4⟩ := hH.directed h1 h2
         obtain ⟨r, hr, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hH.subset hw)
-        have h3 := b3ProdPoset_le_iff.mp h3
-        have h4 := b3ProdPoset_le_iff.mp h4
+        have h3 := prodPoset_le_iff_mem.mp h3
+        have h4 := prodPoset_le_iff_mem.mp h4
         have hpP := (hm h1).1
         have htT := (hm h2).2
-        exact hH.upward hw (ZFSet.pair_mem_prod.mpr ⟨hpP, htT⟩) (b3ProdPoset_le_iff.mpr
+        exact hH.upward hw (ZFSet.pair_mem_prod.mpr ⟨hpP, htT⟩) (prodPoset_le_iff_mem.mpr
           ⟨hr, hv, hpP, htT, h3.2.2.2.2.1, h4.2.2.2.2.2⟩)
     rw [this]
     exact prod_mem (hKN₂ (genericSet_mem_genericExtension _ hK.toIsFilter))
@@ -243,6 +244,6 @@ theorem stageCCC_of_prod (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (hβ : β
   obtain ⟨i, hi, hin⟩ := thinIn_of_prod_hasCCC hT' hp hH₂ A (hNN₂ hA) hAW hanti
   exact ⟨i, hN₂N hi, hin⟩
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

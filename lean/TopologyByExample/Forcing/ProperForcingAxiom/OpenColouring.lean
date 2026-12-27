@@ -71,7 +71,7 @@ theorem exists_homogeneous_of_hasFiltersIn (M : CTM.{u}) {X B E : ZFSet.{u}} (hX
     (hE : E ∈ M.carrier) (hEn : IsName (collapsePoset M.carrier).P E)
     (Q : ForcedPosetData M (collapsePoset M.carrier))
     (hQ : ∀ G (hG : IsGeneric (collapsePoset M.carrier) G), IsPointPoset (M.extend _ hG).carrier
-      (nsvFinSubsetsIn M.carrier X) B X (aleph1In M.carrier) (val G E) (Q.eval hG))
+      (finSubsetsIn M.carrier X) B X (aleph1In M.carrier) (val G E) (Q.eval hG))
     (hF : HasFiltersIn M.carrier (twoStepPoset M (collapsePoset M.carrier) Q)) :
     ∃ Y ∈ M.carrier, Y ⊆ X ∧ ¬ IsCountableIn M.carrier Y ∧
       ∀ x ∈ Y, ∀ y ∈ Y, x ≠ y → OCAOpenPair B x y := by
@@ -129,7 +129,7 @@ theorem exists_homogeneous_of_hasFiltersIn (M : CTM.{u}) {X B E : ZFSet.{u}} (hX
       have hτG : val G τ ∈ (Q.eval hG).P := Q.eval_P hG ▸
         (truth_mem hG (trans hQB hτ) Q.Q_P_mem (Q.B_names τ hτ) Q.Q_P_name).mpr ⟨p, hpG, hτP⟩
       obtain ⟨q, hq, hqτ, x, hxq, hx⟩ := hG'.unbounded γ hγ _ hτG
-      have hqX := (mem_nsvFinSubsetsIn hX).mp (hG'.subset hq)
+      have hqX := (mem_finSubsetsIn hX).mp (hG'.subset hq)
       have hxX := hqX.2.1 hxq
       obtain ⟨δ, hδ, -⟩ := hG'.isFunc.2 x hxX
       have hxδ := hG'.isFunc.1 hδ

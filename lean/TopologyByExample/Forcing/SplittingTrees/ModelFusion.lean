@@ -81,15 +81,15 @@ theorem family_of_model (hm : Model V θ N) (hPN : (split hV).P ∈ N) :
 
 /-- Externally finite subsets of a set in the model are finite in the model. -/
 private theorem exists_finite {E : ZFSet.{u}} (hE : E ∈ V) {F : Set ZFSet.{u}} (hF : F.Finite)
-    (h : ∀ a ∈ F, a ∈ E) : ∃ B ∈ b3FinSubsetsIn V E, ∀ a, a ∈ B ↔ a ∈ F := by
+    (h : ∀ a ∈ F, a ∈ E) : ∃ B ∈ finSubsetsIn V E, ∀ a, a ∈ B ↔ a ∈ F := by
   induction F, hF using Set.Finite.induction_on with
-  | empty => exact ⟨∅, (mem_b3FinSubsetsIn hE).mpr
+  | empty => exact ⟨∅, (mem_finSubsetsIn hE).mpr
       ⟨empty_mem V, ZFSet.empty_subset _, isFiniteIn_empty⟩, fun a ↦ by simp⟩
   | @insert a F _ _ ih =>
     obtain ⟨B, hB, hBF⟩ := ih fun b hb ↦ h b (.inr hb)
-    obtain ⟨h1, h2, h3⟩ := (mem_b3FinSubsetsIn hE).mp hB
+    obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn hE).mp hB
     have haE := h a (.inl rfl)
-    refine ⟨insert a B, (mem_b3FinSubsetsIn hE).mpr ⟨insert_mem (trans hE haE) h1, fun z hz ↦ ?_,
+    refine ⟨insert a B, (mem_finSubsetsIn hE).mpr ⟨insert_mem (trans hE haE) h1, fun z hz ↦ ?_,
       isFiniteIn_insert (trans hE haE) h1 h3⟩, fun b ↦ by
         rw [ZFSet.mem_insert_iff, hBF, Set.mem_insert_iff]⟩
     rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
@@ -158,9 +158,9 @@ theorem split_finitelyMeeting : FinitelyMeeting V (split hV) := by
   have hEi {c} : c ∈ E ↔ c ∈ N ∧ IsCode c := by
     rw [ZFSet.mem_inter, mem_split]
     exact ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, trans hNV h.1, h.2⟩⟩
-  let B := b3FinSubsetsIn V E
-  have hB : B ∈ V := b3FinSubsetsIn_mem hE
-  have h0 : (∅ : ZFSet.{u}) ∈ B := (mem_b3FinSubsetsIn hE).mpr
+  let B := finSubsetsIn V E
+  have hB : B ∈ V := finSubsetsIn_mem hE
+  have h0 : (∅ : ZFSet.{u}) ∈ B := (mem_finSubsetsIn hE).mpr
     ⟨empty_mem V, ZFSet.empty_subset _, isFiniteIn_empty⟩
   obtain ⟨e, he, hef, g, F, hg0, -, hgF, hstep⟩ := partial_sequence hE hB
     (hEi.mpr ⟨hpN, ((mem_split hV).mp hp).2⟩) h0
@@ -244,14 +244,14 @@ theorem split_finitelyMeeting : FinitelyMeeting V (split hV) := by
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact (huniq (n := n + 1) h).2 ▸ ha
     · exact fun h ↦ ZFSet.mem_pairSep.mpr ⟨_, zfNat_mem_omega n, a,
-        ((mem_b3FinSubsetsIn hE).mp (hmem (n + 1)).2).2.1 h, rfl, _, zfNat_mem_omega (n + 1), rfl,
+        ((mem_finSubsetsIn hE).mp (hmem (n + 1)).2).2.1 h, rfl, _, zfNat_mem_omega (n + 1), rfl,
           _, (hmem (n + 1)).1, _, (hmem (n + 1)).2, hpe (n + 1), h⟩
   refine ⟨q, (split_le hV).mpr ⟨hqP, hp, fun t ht ↦ hqi.mpr ⟨0, hg0 ▸ ht⟩⟩, A, hA, fun z hz ↦ ?_,
     fun n ↦ ⟨?_, fun r hr ↦ ?_⟩⟩
   · obtain ⟨n, hn', a, -, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn'
     exact (hn n).2.2.2.1 a (hAi.mp hz)
-  · exact ((mem_b3FinSubsetsIn hE).mp (hmem (n + 1)).2).2.2.finite.subset fun a ha ↦ hAi.mp ha
+  · exact ((mem_finSubsetsIn hE).mp (hmem (n + 1)).2).2.2.finite.subset fun a ha ↦ hAi.mp ha
   · obtain ⟨hrP, -, hqr⟩ := (split_le hV).mp hr
     obtain ⟨a, ha, r', hr', hrr, har⟩ := (hn n).2.2.2.2 r hrP fun t ht ↦ hqr (hqi.mpr ⟨_, ht⟩)
     have haP : a ∈ Q.P := (hDN _ _ ((hn n).2.2.2.1 a ha)).2

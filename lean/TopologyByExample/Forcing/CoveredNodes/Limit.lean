@@ -64,14 +64,14 @@ private theorem exists_thin (B : Book M) (hα : B.Index α) (h0 : α ≠ ∅)
   have hαM := B.index_mem hα
   have hfi := isFunction_of_isFunc hff
   have hP := fsDomain_mem (M := M.carrier) hαM
-  obtain ⟨d, hd, hdf, hds⟩ := Singular.select_rel hI (nsvFinSubsetsIn_mem hαM)
+  obtain ⟨d, hd, hdf, hds⟩ := Singular.select_rel hI (finSubsetsIn_mem hαM)
     (R := fun i s ↦ ∃ p ∈ fsDomain M.carrier α, ZFSet.pair i p ∈ f ∧ dom p = s)
     ((DefinablePred.bex_const trans hP
       ((Delta0Pred.pair_mem_const trans nonempty hf 1 0).toDefinable.and
         (pureDelta0_dom_eq 0 2).toDefinablePred)).of_iff fun _ _ ↦ Iff.rfl) fun i hi ↦ by
       have hp := apply_mem_codomain hff (hIO hi)
       obtain ⟨hpM, hps, -, hpn⟩ := (mem_fsDomain hαM).mp hp
-      exact ⟨dom (apply f i), (mem_nsvFinSubsetsIn hαM).mpr ⟨dom_mem hpM, fun δ hδ ↦ by
+      exact ⟨dom (apply f i), (mem_finSubsetsIn hαM).mpr ⟨dom_mem hpM, fun δ hδ ↦ by
         obtain ⟨y, hy⟩ := mem_dom.mp hδ
         exact (ZFSet.pair_mem_prod.mp (hps hy)).1, hpn⟩, _, hp,
           pair_apply_mem hfi ((dom_eq_of_isFunc hff).symm ▸ hIO hi), rfl⟩
@@ -81,7 +81,7 @@ private theorem exists_thin (B : Book M) (hα : B.Index α) (h0 : α ≠ ∅)
     rw [← he, apply_eq_of_mem hfi hp]
   obtain ⟨U, hU, hUI, hUc, r, hr, hrf, hrs, hΔ⟩ := exists_uncountable_delta_subset hI hαM hd
     (not_isCountableIn_of_cofinal hI hIO hIu) hdf
-  obtain ⟨β, hβ, hrβ⟩ := b3_exists_bound_fin_limit (B.index_ordinal hα) h0 hl hr hrs hrf
+  obtain ⟨β, hβ, hrβ⟩ := exists_bound_finite_subset_limit (B.index_ordinal hα) h0 hl hrs hrf
   refine ⟨U, hU, hUI, isCofinal_of_uncountable hU (fun i hi ↦ hIO (hUI hi)) hUc, β, hβ,
     fun i hi j hj hij ↦ ?_⟩
   rw [← hda (hUI hi), ← hda (hUI hj), hΔ i hi j hj hij]

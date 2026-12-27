@@ -14,9 +14,9 @@ public import TopologyByExample.Forcing.CompactnessFails.WideLevels
 Consider ccc iterations with finite supports of length `ω₂` whose iterands are posets on `ω₂`. The
 continuum of the first model may be `ℵ₂`.
 
-* `Frame.exists_stage`: a family of `ℵ₁` subsets of a set of size `ℵ₁` belongs to an earlier
+* `FSFrame.exists_stage`: a family of `ℵ₁` subsets of a set of size `ℵ₁` belongs to an earlier
   extension.
-* `Frame.not_bounding_and_not_meagreCovering`: if copies of Hechler forcing are used cofinally
+* `FSFrame.not_bounding_and_not_meagreCovering`: if copies of Hechler forcing are used cofinally
   often, then neither the bounding number nor the covering number of the meagre ideal is `ℵ₁`.
 
 The proofs are adapted from `TopologyByExample.Forcing.FSRandom.Cichon` and
@@ -34,16 +34,15 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CompactnessFails
 
-namespace Frame
+namespace FSFrame
 
 /-- The frame of an iteration of length `ω₂` whose iterands are posets on `ω₂`. -/
-def wide (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M where
-  W := aleph2In M
-  L := aleph2In M
-  W_mem := aleph2In_mem
-  L_mem := aleph2In_mem
-  L_ord := isOrdinal_aleph2In
-  zero := omega_subset_alephNatIn 2 ZFSet.omega_zero
+def wide (M : Set ZFSet.{u}) [TransitiveModel M] : FSFrame M :=
+  .allPreorders (W := aleph2In M) (L := aleph2In M) aleph2In_mem aleph2In_mem isOrdinal_aleph2In
+    (omega_subset_alephNatIn 2 ZFSet.omega_zero)
+
+instance (N : Set ZFSet.{u}) [TransitiveModel N] : (wide N).AllPreorders :=
+  ⟨id⟩
 
 /-- The stages have size at most `ℵ₂`. -/
 theorem hasInjectionIn_conds_wide {M : Set ZFSet.{u}} [TransitiveModel M] {α : ZFSet.{u}}
@@ -54,7 +53,7 @@ theorem hasInjectionIn_conds_wide {M : Set ZFSet.{u}} [TransitiveModel M] {α : 
     (omega_subset_alephNatIn 2) (hasInjectionIn_of_subset hαM ((wide M).stage_subset hα))
     (hasInjectionIn_refl aleph2In_mem)
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- The generic filter below an earlier stage. -/
@@ -219,6 +218,6 @@ theorem not_bounding_and_not_meagreCovering (hL : I.L = aleph2In M.carrier)
     obtain ⟨T, hT, hcT⟩ := hFc c hcr
     exact hd T (hFβ T hT) (hFn T hT) hcT
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

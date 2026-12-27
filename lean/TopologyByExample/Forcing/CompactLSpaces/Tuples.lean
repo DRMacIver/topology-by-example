@@ -161,13 +161,13 @@ theorem isApprox (hS : S ∈ V) (hb : b ∈ V) (hc : ∀ d ∈ aleph1In V, ∀ e
   · exact sep_mem_of_definable (by unfold SameDom Same; zfdef [h]) (prod_mem hO (prod_mem hW hs))
   · have hγV := TransitiveModel.trans hW hγ
     have hγ' := insert_mem hγV hγV
-    have hFγ := b3FinSubsetsIn_mem hγ'
+    have hFγ := finSubsetsIn_mem hγ'
     have h1 := isCountableIn_insert hγV hγV (isCountableIn_of_mem_aleph1In hγ)
     refine isCountableIn_of_subset (sep_mem_of_definable (by
       zfdef) hO) (prod_mem (singleton_mem hγV) (prod_mem hs hFγ)) (fun o ho ↦ ?_)
       (isCountableIn_prod (singleton_mem hγV) (prod_mem hs hFγ) (isCountableIn_singleton hγV)
         (isCountableIn_prod hs hFγ isCountableIn_finSeqs_omega
-          (b3_hasInjectionIn_finSubsetsIn hγ' hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) h1)))
+          (hasInjectionIn_finSubsetsIn hγ' hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) h1)))
     obtain ⟨hoO, hl⟩ := ZFSet.mem_sep.mp ho
     obtain ⟨d, f, a, rfl⟩ := exists_of_mem_objects hoO
     obtain ⟨_, -, _, -, he, q, -, he'⟩ := ZFSet.mem_pairSep.mp hl
@@ -255,6 +255,6 @@ theorem objects_small (hS : S ∈ V) (hb : b ∈ V) :
     (hasInjectionIn_prod_of_bounds hW hc hω hs hF
       (hasInjectionIn_trans hs omega_mem hW isCountableIn_finSeqs_omega
         (hasInjectionIn_of_subset omega_mem hω))
-      (b3_hasInjectionIn_finSubsetsIn hW hW hc hω (hasInjectionIn_refl hW)))
+      (hasInjectionIn_finSubsetsIn hW hW hc hω (hasInjectionIn_refl hW)))
 
 end TopologyByExample.Forcing.CompactLSpaces

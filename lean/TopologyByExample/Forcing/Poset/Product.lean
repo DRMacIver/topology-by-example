@@ -92,6 +92,28 @@ theorem prodPoset_le_iff {P Q : ForcingPoset M} {p₁ q₁ p₂ q₂ : ZFSet.{u}
     exact ⟨⟨⟨hP.mem_left, hQ.mem_left⟩, hP.mem_right, hQ.mem_right⟩,
       p₁, hP.mem_left, q₁, hQ.mem_left, p₂, hP.mem_right, q₂, hQ.mem_right, rfl, hP, hQ⟩
 
+/-- `prodPoset_le_iff`, with the four conditions among the conclusions. -/
+theorem prodPoset_le_iff_mem {P Q : ForcingPoset M} {p₁ q₁ p₂ q₂ : ZFSet.{u}} :
+    (prodPoset P Q).Le (ZFSet.pair p₁ q₁) (ZFSet.pair p₂ q₂) ↔
+      p₁ ∈ P.P ∧ q₁ ∈ Q.P ∧ p₂ ∈ P.P ∧ q₂ ∈ Q.P ∧ P.Le p₁ p₂ ∧ Q.Le q₁ q₂ :=
+  prodPoset_le_iff.trans ⟨fun ⟨hP, hQ⟩ ↦
+    ⟨hP.mem_left, hQ.mem_left, hP.mem_right, hQ.mem_right, hP, hQ⟩, fun h ↦ h.2.2.2.2⟩
+
+theorem prodPoset_compat_iff {P Q : ForcingPoset M} {p₁ q₁ p₂ q₂ : ZFSet.{u}}
+    (hp₁ : p₁ ∈ P.P) (hq₁ : q₁ ∈ Q.P) (hp₂ : p₂ ∈ P.P) (hq₂ : q₂ ∈ Q.P) :
+    (prodPoset P Q).Compat (ZFSet.pair p₁ q₁) (ZFSet.pair p₂ q₂) ↔
+      P.Compat p₁ p₂ ∧ Q.Compat q₁ q₂ := by
+  constructor
+  · rintro ⟨w, hwP, h1, h2⟩
+    obtain ⟨u, huP, v, hvQ, rfl⟩ := ZFSet.mem_prod.mp hwP
+    obtain ⟨_, _, _, _, hu1, hv1⟩ := prodPoset_le_iff_mem.mp h1
+    obtain ⟨_, _, _, _, hu2, hv2⟩ := prodPoset_le_iff_mem.mp h2
+    exact ⟨⟨u, huP, hu1, hu2⟩, ⟨v, hvQ, hv1, hv2⟩⟩
+  · rintro ⟨⟨u, huP, hu1, hu2⟩, ⟨v, hvQ, hv1, hv2⟩⟩
+    exact ⟨ZFSet.pair u v, ZFSet.pair_mem_prod.mpr ⟨huP, hvQ⟩,
+      prodPoset_le_iff_mem.mpr ⟨huP, hvQ, hp₁, hq₁, hu1, hv1⟩,
+      prodPoset_le_iff_mem.mpr ⟨huP, hvQ, hp₂, hq₂, hu2, hv2⟩⟩
+
 /-- Left canonical complete embedding `p ↦ (p, 1_Q)` from `P` into `P × Q`. -/
 def prodInl (P Q : ForcingPoset M) : CompleteEmbedding P (prodPoset P Q) where
   fn := ZFSet.sep (fun pr => ∃ p ∈ P.P, pr = ZFSet.pair p (ZFSet.pair p Q.one))

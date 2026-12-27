@@ -63,25 +63,25 @@ theorem subset_cells (hF : F ⊆ ZFSet.omega) (hs : ZFSet.IsFunc F (zfNat.{u} 2)
   exact ZFSet.pair_mem_prod.mpr ⟨hF hi, hb⟩
 
 /-- A finite set of natural numbers with one more element. -/
-theorem insert_mem_fin (hi : i ∈ ZFSet.omega) (hF : F ∈ b3FinSubsetsIn V ZFSet.omega) :
-    insert i F ∈ b3FinSubsetsIn V ZFSet.omega := by
-  obtain ⟨h1, h2, h3⟩ := (mem_b3FinSubsetsIn omega_mem).mp hF
-  refine (mem_b3FinSubsetsIn omega_mem).mpr ⟨insert_mem (trans omega_mem hi) h1, fun z hz ↦ ?_,
+theorem insert_mem_fin (hi : i ∈ ZFSet.omega) (hF : F ∈ finSubsetsIn V ZFSet.omega) :
+    insert i F ∈ finSubsetsIn V ZFSet.omega := by
+  obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn omega_mem).mp hF
+  refine (mem_finSubsetsIn omega_mem).mpr ⟨insert_mem (trans omega_mem hi) h1, fun z hz ↦ ?_,
     isFiniteIn_insert (trans omega_mem hi) h1 h3⟩
   rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
   exacts [hi, h2 hz]
 
 /-- Finite sets of natural numbers of the model are bounded. -/
-theorem exists_bound (hF : F ∈ b3FinSubsetsIn V ZFSet.omega) :
+theorem exists_bound (hF : F ∈ finSubsetsIn V ZFSet.omega) :
     ∃ k : ℕ, ∀ i : ℕ, zfNat.{u} i ∈ F → i < k := by
-  obtain ⟨-, -, hfin⟩ := (mem_b3FinSubsetsIn omega_mem).mp hF
+  obtain ⟨-, -, hfin⟩ := (mem_finSubsetsIn omega_mem).mp hF
   have h : {i : ℕ | zfNat.{u} i ∈ F}.Finite :=
     hfin.finite.preimage (zfNat_injective.injOn)
   obtain ⟨k, hk⟩ := h.bddAbove
   exact ⟨k + 1, fun i hi ↦ Nat.lt_succ_of_le (hk hi)⟩
 
 /-- A condition has free places outside a finite set and beyond a given number. -/
-theorem IsSilver.exists_free (hf : IsSilver f) (hF : F ∈ b3FinSubsetsIn V ZFSet.omega)
+theorem IsSilver.exists_free (hf : IsSilver f) (hF : F ∈ finSubsetsIn V ZFSet.omega)
     (hn : n ∈ ZFSet.omega) : ∃ m ∈ ZFSet.omega, n ⊆ m ∧ Free f m ∧ m ∉ F := by
   obtain ⟨k, hk⟩ := exists_bound hF
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
@@ -91,10 +91,10 @@ theorem IsSilver.exists_free (hf : IsSilver f) (hF : F ∈ b3FinSubsetsIn V ZFSe
   exact ⟨_, hm, zfNat_subset_iff.mpr (by omega), hfm, fun h ↦ by have := hk m h; omega⟩
 
 /-- A condition may be extended by a compatible function on a finite set. -/
-theorem IsSilver.union (hf : IsSilver f) (hF : F ∈ b3FinSubsetsIn V ZFSet.omega)
+theorem IsSilver.union (hf : IsSilver f) (hF : F ∈ finSubsetsIn V ZFSet.omega)
     (hs : ZFSet.IsFunc F (zfNat.{u} 2) s)
     (hc : ∀ i b c, ZFSet.pair i b ∈ f → ZFSet.pair i c ∈ s → b = c) : IsSilver (f ∪ s) := by
-  have hFω := ((mem_b3FinSubsetsIn omega_mem).mp hF).2.1
+  have hFω := ((mem_finSubsetsIn omega_mem).mp hF).2.1
   have hsf := isFunction_of_isFunc hs
   refine ⟨fun z hz ↦ (ZFSet.mem_union.mp hz).elim (hf.1 ·) (subset_cells hFω hs ·),
     fun i hi b hb c hc' h h' ↦ ?_, fun n hn ↦ ?_⟩
@@ -174,17 +174,17 @@ structure Pool (V : Set ZFSet.{u}) [TransitiveModel V] (E D : ZFSet.{u}) : Prop 
   mem : E ∈ V
   rel : D ∈ V
   silver : ∀ f ∈ E, IsSilver f
-  add : ∀ f ∈ E, ∀ F ∈ b3FinSubsetsIn V ZFSet.omega, ∀ s, ZFSet.IsFunc F (zfNat.{u} 2) s →
+  add : ∀ f ∈ E, ∀ F ∈ finSubsetsIn V ZFSet.omega, ∀ s, ZFSet.IsFunc F (zfNat.{u} 2) s →
     (∀ i ∈ F, Free f i) → f ∪ s ∈ E
-  cut : ∀ f ∈ E, ∀ F ∈ b3FinSubsetsIn V ZFSet.omega, cut f F ∈ E
+  cut : ∀ f ∈ E, ∀ F ∈ finSubsetsIn V ZFSet.omega, cut f F ∈ E
   dense : ∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ E, ∃ a ∈ E, ZFSet.pair n a ∈ D ∧ r ⊆ a
 
 /-- One step of the fusion: finitely many functions on the kept places are treated. -/
 private theorem Pool.exists_extension (hE : Pool V E D) (hf : f ∈ E)
-    (hF : F ∈ b3FinSubsetsIn V ZFSet.omega) (hfree : ∀ i ∈ F, Free f i) (hn : n ∈ ZFSet.omega) :
+    (hF : F ∈ finSubsetsIn V ZFSet.omega) (hfree : ∀ i ∈ F, Free f i) (hn : n ∈ ZFSet.omega) :
     ∃ g ∈ E, f ⊆ g ∧ (∀ i ∈ F, Free g i) ∧ ∀ s, ZFSet.IsFunc F (zfNat.{u} 2) s →
       ∃ a ∈ E, ZFSet.pair n a ∈ D ∧ a ⊆ g ∪ s := by
-  obtain ⟨-, hFω, hfin⟩ := (mem_b3FinSubsetsIn omega_mem).mp hF
+  obtain ⟨-, hFω, hfin⟩ := (mem_finSubsetsIn omega_mem).mp hF
   have key (S : Set ZFSet.{u}) (hS : S.Finite) : (∀ s ∈ S, ZFSet.IsFunc F (zfNat.{u} 2) s) →
       ∃ g ∈ E, f ⊆ g ∧ (∀ i ∈ F, Free g i) ∧ ∀ s ∈ S,
         ∃ a ∈ E, ZFSet.pair n a ∈ D ∧ a ⊆ g ∪ s := by
@@ -246,11 +246,11 @@ theorem Pool.exists_fusion (hE : Pool V E D) (hf : f ∈ E) :
   have hEV := hE.mem
   have hDV := hE.rel
   have hC := cells_mem (V := V)
-  let B := b3FinSubsetsIn V ZFSet.omega.{u}
-  have hB : B ∈ V := b3FinSubsetsIn_mem hω
+  let B := finSubsetsIn V ZFSet.omega.{u}
+  have hB : B ∈ V := finSubsetsIn_mem hω
   let S := powersetIn V cells.{u}
   have hS : S ∈ V := powersetIn_mem hC
-  have h0 : (∅ : ZFSet.{u}) ∈ B := (mem_b3FinSubsetsIn hω).mpr
+  have h0 : (∅ : ZFSet.{u}) ∈ B := (mem_finSubsetsIn hω).mpr
     ⟨empty_mem V, ZFSet.empty_subset _, isFiniteIn_empty⟩
   obtain ⟨f₀, hf₀, hff₀, -, hfr₀⟩ := hE.exists_extension hf h0
     (fun i hi ↦ (ZFSet.notMem_empty i hi).elim) ZFSet.omega_zero
@@ -298,7 +298,7 @@ theorem Pool.exists_fusion (hE : Pool V E D) (hf : f ∈ E) :
     | zero => simp [hF0]
     | succ n ih =>
       obtain ⟨-, -, ⟨m, -, -, -, -, he⟩, -⟩ := (hinv n).2
-      have hfin := ((mem_b3FinSubsetsIn hω).mp (hmem n).2).2.2.finite
+      have hfin := ((mem_finSubsetsIn hω).mp (hmem n).2).2.2.finite
       refine (Set.ncard_le_ncard (fun x hx ↦ he x hx) (hfin.insert m)).trans ?_
       exact (Set.ncard_insert_le _ _).trans (Nat.succ_le_succ ih)
   have hfront (n : ℕ) : Front V E D (zfNat n) (g n) (F n) := by
@@ -360,7 +360,7 @@ theorem Pool.exists_fusion (hE : Pool V E D) (hf : f ∈ E) :
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     obtain ⟨s, -, hs, rfl⟩ := hAi hz
     exact (hPi (hcP _ hs)).2.1
-  · obtain ⟨-, -, hfin⟩ := (mem_b3FinSubsetsIn hω).mp (hmem n).2
+  · obtain ⟨-, -, hfin⟩ := (mem_finSubsetsIn hω).mp (hmem n).2
     have hsub : {a | ZFSet.pair (zfNat n) a ∈ A} ⊆ (fun s ↦ apply c (ZFSet.pair (zfNat n) s)) ''
         {s | ZFSet.IsFunc (F n) (zfNat.{u} 2) s} := fun a ha ↦ by
       obtain ⟨s, -, hs, rfl⟩ := hAi ha
@@ -370,7 +370,7 @@ theorem Pool.exists_fusion (hE : Pool V E D) (hf : f ∈ E) :
     exact pow_le_pow_right₀ one_le_two (hcard n)
   · -- A function on the kept places which is compatible with `r`.
     have hFV : F n ∈ V := trans hB (hmem n).2
-    have hFω := ((mem_b3FinSubsetsIn hω).mp (hmem n).2).2.1
+    have hFω := ((mem_finSubsetsIn hω).mp (hmem n).2).2.1
     let s := ZFSet.pairSep (fun i b ↦ ZFSet.pair i b ∈ r ∨
       ((∀ c ∈ zfNat.{u} 2, ZFSet.pair i c ∉ r) ∧ b = ∅)) (F n) (zfNat 2)
     have hsV : s ∈ V := pairSep_mem (by zfdef) hFV h2

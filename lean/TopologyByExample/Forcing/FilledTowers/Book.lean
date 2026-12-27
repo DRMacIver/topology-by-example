@@ -104,7 +104,7 @@ theorem exists_book' (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   obtain ⟨raw, hr, hrf, hrh⟩ := exists_fsBookkeeping_of_gch (M := M.carrier) hGCH
   have hri := isFunction_of_isFunc hrf
   have hNM : fsNicePreorders M.carrier ∈ M.carrier := fsNicePreorders_mem
-  have hbad : b3FBad M.carrier ∈ fsNicePreorders M.carrier := b3FBad_mem_fsNicePreorders
+  have hbad : emptyRelationName M.carrier ∈ fsNicePreorders M.carrier := emptyRelationName_mem
   have hTM : limitStages M.carrier ∈ M.carrier := limitStages_mem
   let G (α l F : ZFSet.{u}) : Prop := (∃ γ ∈ α, α = insert γ γ ∧ ZFSet.pair γ F ∈ raw) ∧
     α ∈ aleph2In M.carrier ∧ F ∈ fsNicePreorders M.carrier ∧ A α l F
@@ -117,7 +117,7 @@ theorem exists_book' (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   let P (α l F : ZFSet.{u}) : Prop :=
     (α ∈ limitStages M.carrier ∧ FSBook.Loc M.carrier φ (ZFSet.pair α c) α l ∅ F) ∨
     (α ∉ limitStages M.carrier ∧
-      (G α l F ∨ ((¬ ∃ F' ∈ M.carrier, G α l F') ∧ F = b3FBad M.carrier)))
+      (G α l F ∨ ((¬ ∃ F' ∈ M.carrier, G α l F') ∧ F = emptyRelationName M.carrier)))
   have hP : Definable3 M.carrier P := by
     have hT : DefinablePred M.carrier (fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 ∈ limitStages M.carrier) :=
       (show Definable1 M.carrier (· ∈ limitStages M.carrier) by zfdef).reindex fun _ ↦ 0
@@ -125,12 +125,12 @@ theorem exists_book' (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       (hT.not.and (DefinablePred.or hG
         (hE.not.and (DefinablePred.eq_const (trans hNM hbad) 2)))))).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨C, hC, hu, hs⟩ := FSBook.exists_choice (M := M.carrier) hNM FSBook.empty_nice hP
-  obtain ⟨book, hb, hbf, hbC⟩ := b3_exists_dynamic_fsBook hC hu
+  obtain ⟨book, hb, hbf, hbC⟩ := exists_dynamic_fsBook hC hu
   let B : Book M := ⟨book, hb, hbf⟩
   have hfree (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (hT : α ∉ limitStages M.carrier) :
       G α (fsIterLe M.carrier book α) (apply book α) ∨
         ((¬ ∃ F' ∈ M.carrier, G α (fsIterLe M.carrier book α) F') ∧
-          apply book α = b3FBad M.carrier) := by
+          apply book α = emptyRelationName M.carrier) := by
     refine ((hs _ _ _ (hbC α hα) ?_).resolve_left fun h ↦ hT h.1).2
     by_cases h : ∃ F' ∈ M.carrier, G α (fsIterLe M.carrier book α) F'
     · obtain ⟨F, -, hF⟩ := h
@@ -162,7 +162,7 @@ theorem exists_book' (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     · let P := fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)
       have hg : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β) := hg
       rw [h] at hg
-      exact (b3_not_fsIsPreorder_fBad P.one_mem_P (P.le_refl ∅ P.one_mem_P) hg.1).elim
+      exact (not_fsIsPreorder_emptyRelationName P.one_mem_P (P.le_refl ∅ P.one_mem_P) hg.1).elim
   · obtain ⟨γ, hγ, hα₀γ, hrγ⟩ := hrh F hF α₀ hα₀
     have hα : insert γ γ ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 γ hγ
     have hlt : α₀ ∈ insert γ γ := ZFSet.mem_insert_of_mem _ hα₀γ

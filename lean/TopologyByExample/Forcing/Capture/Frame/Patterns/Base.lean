@@ -205,7 +205,7 @@ theorem union_assignment (hD : D ∈ V) (hs : s ∈ assignments V D wide)
 
 /-- A copy of coherence using only bounded quantifiers in the model. -/
 def CoherentIn (V : Set ZFSet.{u}) [TransitiveModel V] (D s t : ZFSet.{u}) : Prop :=
-  ∃ E ∈ b3FinSubsetsIn V D, ∀ i ∈ D, i ∉ E → ∀ j ∈ aleph1In V, ∀ k ∈ aleph1In V,
+  ∃ E ∈ finSubsetsIn V D, ∀ i ∈ D, i ∉ E → ∀ j ∈ aleph1In V, ∀ k ∈ aleph1In V,
     ZFSet.pair i j ∈ s → ZFSet.pair i k ∈ t → j = k
 
 /-- The internal and external definitions coincide on assignments. -/
@@ -232,7 +232,7 @@ theorem coherentIn_iff (hD : D ∈ V) (hs : s ∈ assignments V D wide)
 
 /-- Coherence is a definable relation on the set of assignments. -/
 theorem definable_coherentIn (hD : D ∈ V) : Definable2 V (CoherentIn V D) := by
-  have hF := b3FinSubsetsIn_mem hD
+  have hF := finSubsetsIn_mem hD
   have h1 := aleph1In_mem (M := V)
   unfold CoherentIn
   zfdef

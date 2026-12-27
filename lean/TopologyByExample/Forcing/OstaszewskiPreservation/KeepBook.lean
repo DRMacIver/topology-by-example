@@ -268,7 +268,7 @@ theorem exists_keep_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hT : T ∈ M.ca
   obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
     fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
   rw [show fsEvalRel M.carrier (apply B.f α) _ = val G σ from hrel] at hHu hHd hHm
-  obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
+  obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
     hH0 hHd fun γ hγ ↦ by
       have hγK := hsK hα hK (trans h1 hγ)
       have h1M := hsK hα hK h1

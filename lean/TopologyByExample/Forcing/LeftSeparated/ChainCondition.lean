@@ -34,22 +34,22 @@ section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- `bucketDPoset M` satisfies the `ℵ₂`-chain condition under `GCHIn M`. -/
-theorem bucketDPoset_aleph2_cc (hGCH : GCHIn M) : HasAleph2CC M (bucketDPoset M) := by
+/-- `leftSepBasePoset M` satisfies the `ℵ₂`-chain condition under `GCHIn M`. -/
+theorem leftSepBasePoset_aleph2_cc (hGCH : GCHIn M) : HasAleph2CC M (leftSepBasePoset M) := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hCM : cntSubsetsIn M (aleph2In M) ∈ M := cntSubsetsIn_mem h2M
-  have hBM : bucketDBaseSpace M ∈ M := bucketDBaseSpace_mem
+  have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
   intro A hAM hAnti
   have hASub := hAnti.1
   have hAntichain := hAnti.2
-  -- Apply `exists_bucketD_reflection_chain` to `Pred p α n := p ∈ A ∧ α ∈ Dom(p) ∧ n = ∅`!
+  -- Apply `exists_leftSepBase_reflection_chain` to `Pred p α n := p ∈ A ∧ α ∈ Dom(p) ∧ n = ∅`!
   let Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop := fun p α n =>
-    p ∈ A ∧ n = ∅ ∧ ∃ D ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-      ∃ B2 ∈ bucketDBaseSpace M, p = ZFSet.pair D (ZFSet.pair B1 B2) ∧ α ∈ D
+    p ∈ A ∧ n = ∅ ∧ ∃ D ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+      ∃ B2 ∈ leftSepBaseSpace M, p = ZFSet.pair D (ZFSet.pair B1 B2) ∧ α ∈ D
   have hPredDef : Definable3 M Pred := by
     have hTriple : DefinablePred M (fun ρ => ρ 0 = ZFSet.pair (ρ 1) (ZFSet.pair (ρ 2) (ρ 3))) :=
       (DefinablePred.ex (((Delta0Pred.isPair hT hNe 3 4 0).and
@@ -64,7 +64,7 @@ theorem bucketDPoset_aleph2_cc (hGCH : GCHIn M) : HasAleph2CC M (bucketDPoset M)
             ((hTriple.reindex (fun | 0 => 3 | 1 => 2 | 2 => 1 | 3 => 0 | n => n)).and
              ((PureDelta0.mem 4 2).toDefinablePred (M := M)))))))
     exact hD.of_iff fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ, Pred]
-  obtain ⟨γStar, hγStar2, hRefl⟩ := exists_bucketD_reflection_chain hGCH hPredDef
+  obtain ⟨γStar, hγStar2, hRefl⟩ := exists_leftSepBase_reflection_chain hGCH hPredDef
   -- Only `≤ ℵ₁` conditions in `P` have `Dom(p) ⊆ γStar`, and `A` CANNOT contain any `q` with
   -- `∃ β ∈ Dq, β ∉ γStar` (by reflection + simple amalgamation)!
   have hγStarM : γStar ∈ M := hT h2M hγStar2
@@ -95,14 +95,14 @@ theorem bucketDPoset_aleph2_cc (hGCH : GCHIn M) : HasAleph2CC M (bucketDPoset M)
   have hSmallP1 : HasInjectionIn M SmallP (aleph1In M) :=
     hComb hCntγM (TransitiveModel.prod_mem hBAmbM hBAmbM) hCntγ1 (hComb hBAmbM hBAmbM hBAmb1 hBAmb1)
   have hNoOut : ∀ q ∈ A, ∀ Dq Bq1 Bq2, q = ZFSet.pair Dq (ZFSet.pair Bq1 Bq2) →
-      IsBucketDCond M Dq Bq1 Bq2 → ∀ β ∈ Dq, β ∈ γStar := by
+      IsLeftSepBaseCond M Dq Bq1 Bq2 → ∀ β ∈ Dq, β ∈ γStar := by
     intro q hqA Dq Bq1 Bq2 hqEq hCQ β hβDq
     by_contra hβNStar
     subst hqEq
     have hPrQ : Pred (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) β ∅ :=
       ⟨hqA, rfl, Dq, hCQ.1,
-        Bq1, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
-        Bq2, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2, rfl, hβDq⟩
+        Bq1, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
+        Bq2, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2, rfl, hβDq⟩
     obtain ⟨Dp, Bp1, Bp2, α, φ, hCP, hDpStar, hPrP, _, _, _, hφBij,
       hInitP, hInitQ, hOrder, hφFix, hφE, hφB1, hφB2, _⟩ :=
       hRefl Dq Bq1 Bq2 β ∅ hCQ hβDq hβNStar ZFSet.omega_zero hPrQ
@@ -112,11 +112,11 @@ theorem bucketDPoset_aleph2_cc (hGCH : GCHIn M) : HasAleph2CC M (bucketDPoset M)
       have hDEq := (ZFSet.pair_inj.mp hEq).1
       exact hβNStar (hDpStar (hDEq ▸ hβDq))
     have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
-    obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, _, _⟩ := bucketD_amalgamate hCP hCQ h0M h0M h0M h0M
+    obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, _, _⟩ := leftSepBase_amalgamate hCP hCQ h0M h0M h0M h0M
       hInitP hInitQ hOrder hφBij hφFix hφE hφB1 hφB2 (Or.inl ⟨rfl, rfl⟩) (Or.inl ⟨rfl, rfl⟩)
     exact hAntichain _ hpA _ hqA hpNeq ⟨_, hrP, hrLeP, hrLeQ⟩
   have hASubSmall : A ⊆ SmallP := fun q hqA => by
-    obtain ⟨Dq, Bq1, Bq2, rfl, hCQ⟩ := mem_bucketDPoset_P.mp (hASub hqA)
+    obtain ⟨Dq, Bq1, Bq2, rfl, hCQ⟩ := mem_leftSepBasePoset_P.mp (hASub hqA)
     have hDqSubγ : Dq ⊆ γStar := fun β hβ => hNoOut _ hqA Dq Bq1 Bq2 rfl hCQ β hβ
     obtain ⟨hDqM, _, hDqCnt⟩ := (mem_cntSubsetsIn h2M).mp hCQ.1
     have hDqIn : Dq ∈ cntSubsetsIn M γStar := (mem_cntSubsetsIn hγStarM).mpr ⟨hDqM, hDqSubγ, hDqCnt⟩

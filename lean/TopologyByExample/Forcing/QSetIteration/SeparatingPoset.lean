@@ -41,8 +41,8 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- The internally finite subsets of a member of a model are its finite subsets. -/
 theorem mem_finSubsetsIn_iff {A a : ZFSet.{u}} (hA : A ∈ N) :
-    a ∈ b3FinSubsetsIn N A ↔ a ⊆ A ∧ Set.Finite {x | x ∈ a} := by
-  rw [mem_b3FinSubsetsIn hA]
+    a ∈ finSubsetsIn N A ↔ a ⊆ A ∧ Set.Finite {x | x ∈ a} := by
+  rw [mem_finSubsetsIn hA]
   refine ⟨fun h ↦ ⟨h.2.1, CohenSymmetry.finite_out h.2.2⟩, fun ⟨h, hf⟩ ↦ ?_⟩
   obtain ⟨b, hb, -, hba⟩ := CohenSymmetry.realise_finite hf fun _ hx ↦ trans hA (h hx)
   obtain rfl : b = a := ZFSet.ext hba
@@ -64,19 +64,19 @@ theorem finite_insert {x a : ZFSet.{u}} (ha : Set.Finite {x | x ∈ a}) :
 
 /-- The possible first coordinates. -/
 noncomputable abbrev sepA (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
-  b3FinSubsetsIn N (ZFSet.prod ZFSet.omega rndBinSeqs)
+  finSubsetsIn N (ZFSet.prod ZFSet.omega rndBinSeqs)
 
 /-- The possible second coordinates. -/
 noncomputable abbrev sepB (N : Set ZFSet.{u}) [TransitiveModel N] (Y : ZFSet.{u}) : ZFSet.{u} :=
-  b3FinSubsetsIn N (ZFSet.prod ZFSet.omega Y)
+  finSubsetsIn N (ZFSet.prod ZFSet.omega Y)
 
 /-- The set of first coordinates belongs to the model. -/
-theorem sepA_mem : sepA N ∈ N := b3FinSubsetsIn_mem (prod_mem omega_mem rndBinSeqs_mem)
+theorem sepA_mem : sepA N ∈ N := finSubsetsIn_mem (prod_mem omega_mem rndBinSeqs_mem)
 
 variable {Y : ZFSet.{u}}
 
 /-- The set of second coordinates belongs to the model. -/
-theorem sepB_mem (hY : Y ∈ N) : sepB N Y ∈ N := b3FinSubsetsIn_mem (prod_mem omega_mem hY)
+theorem sepB_mem (hY : Y ∈ N) : sepB N Y ∈ N := finSubsetsIn_mem (prod_mem omega_mem hY)
 
 /-- The set of conditions. -/
 @[expose] noncomputable def sepP (N : Set ZFSet.{u}) [TransitiveModel N] (Y : ZFSet.{u}) :
@@ -134,7 +134,7 @@ theorem sepLe_iff {a E b D : ZFSet.{u}} :
     exact ⟨_, hp, _, hq, rfl, a, ha, E, hE, b, hb, D, hD, rfl, rfl, h⟩
 
 /-- The empty set is a finite subset. -/
-theorem empty_mem_finSubsetsIn {A : ZFSet.{u}} (hA : A ∈ N) : ∅ ∈ b3FinSubsetsIn N A :=
+theorem empty_mem_finSubsetsIn {A : ZFSet.{u}} (hA : A ∈ N) : ∅ ∈ finSubsetsIn N A :=
   (mem_finSubsetsIn_iff hA).mpr ⟨ZFSet.empty_subset _, by simp⟩
 
 theorem one_mem_sepP (hY : Y ∈ N) : ZFSet.pair ∅ ∅ ∈ sepP N Y :=
@@ -186,7 +186,7 @@ theorem one_mem_sepP (hY : Y ∈ N) : ZFSet.pair ∅ ∅ ∈ sepP N Y :=
 theorem exists_sepLinked {d : EscapeData.{u}} (hY : Y ∈ N) (hd : d.In N)
     {h : ZFSet.{u}} (hh : h ∈ N)
     (hhi : IsInjection (ZFSet.prod ZFSet.omega rndBinSeqs.{u}) ZFSet.omega h)
-    (hF : d.F = b3FinSubsetsIn N ZFSet.omega) (hZ : ∀ E ∈ sepB N Y, sepLabel h E ∈ d.Z) :
+    (hF : d.F = finSubsetsIn N ZFSet.omega) (hZ : ∀ E ∈ sepB N Y, sepLabel h E ∈ d.Z) :
     ∃ c ∈ N, ∃ e ∈ N, LinkedPoset d (sepPoset N Y hY) c e := by
   have hAN := sepA_mem (N := N)
   have hBN := sepB_mem hY
@@ -195,7 +195,7 @@ theorem exists_sepLinked {d : EscapeData.{u}} (hY : Y ∈ N) (hd : d.In N)
   have hP := sepP_mem hY
   have hWS := prod_mem hW hS
   obtain ⟨k, hk, hki⟩ : IsCountableIn N (sepA N) :=
-    b3_hasInjectionIn_finSubsetsIn hWS hW (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) ⟨h, hh, hhi⟩
+    hasInjectionIn_finSubsetsIn hWS hW (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) ⟨h, hh, hhi⟩
   have hkf := isFunction_of_isFunc hki.1
   -- The colouring.
   let C (p n : ZFSet.{u}) := ∃ a ∈ sepA N, ∃ E ∈ sepB N Y, p = ZFSet.pair a E ∧ ZFSet.pair a n ∈ k
@@ -484,7 +484,7 @@ of the iteration, is a `Q`-set in the last model. -/
 theorem Book.Ready.isQSetIn {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I : ZFSet.{u}}
     {s : Prop} (hr : B.Ready d I s) {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)
     {M₀ : Set ZFSet.{u}} [TransitiveModel M₀] (hM₀ : M₀ ⊆ M.carrier)
-    (hZ : d.Z = powersetIn M₀ ZFSet.omega) (hF : d.F = b3FinSubsetsIn M₀ ZFSet.omega)
+    (hZ : d.Z = powersetIn M₀ ZFSet.omega) (hF : d.F = finSubsetsIn M₀ ZFSet.omega)
     {X : ZFSet.{u}} (hX : X ∈ M₀) (hXC : X ⊆ cantorRealsIn M₀)
     (hX1 : HasInjectionIn M.carrier X (aleph1In M.carrier)) :
     IsQSetIn (M.extend _ hG).carrier X := by
@@ -513,7 +513,7 @@ theorem Book.Ready.isQSetIn {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I :
     have hE1' : E ⊆ ZFSet.prod ZFSet.omega X := fun z hz ↦ by
       obtain ⟨n, hn, x, hx, rfl⟩ := ZFSet.mem_prod.mp (hE1 hz)
       exact ZFSet.pair_mem_prod.mpr ⟨hn, hYX hx⟩
-    have hE₀ : E ∈ M₀ := trans (b3FinSubsetsIn_mem hWX₀)
+    have hE₀ : E ∈ M₀ := trans (finSubsetsIn_mem hWX₀)
       ((mem_finSubsetsIn_iff hWX₀).mpr ⟨hE1', hE2⟩)
     have hWS₀ := prod_mem hW₀ hS₀
     rw [hZ, mem_powersetIn hW₀]
@@ -544,10 +544,10 @@ theorem Book.Ready.isQSetIn {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I :
         obtain ⟨a, ha, E, hE, rfl, -⟩ := exists_of_mem_sepP hz
         exact ZFSet.pair_mem_prod.mpr ⟨ha, hE⟩)
       (hasInjectionIn_prod_of_bounds h1 h1c hω1 sepA_mem (sepB_mem hY)
-        (b3_hasInjectionIn_finSubsetsIn (prod_mem hW rndBinSeqs_mem) h1 h1c hω1
+        (hasInjectionIn_finSubsetsIn (prod_mem hW rndBinSeqs_mem) h1 h1c hω1
           (hasInjectionIn_prod_of_bounds h1 h1c hω1 hW rndBinSeqs_mem hω1i
             (hasInjectionIn_trans rndBinSeqs_mem hW h1 isCountableIn_rndBinSeqs hω1i)))
-        (b3_hasInjectionIn_finSubsetsIn (prod_mem hW hY) h1 h1c hω1
+        (hasInjectionIn_finSubsetsIn (prod_mem hW hY) h1 h1c hω1
           (hasInjectionIn_prod_of_bounds h1 h1c hω1 hW hY hω1i hY1)))
   have hJP := prod_mem (prod_mem hW hXN) (sepP_mem hY)
   obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := hr.exists_filter hG (sepPoset _ Y hY) (hL.hasCCC hc) hP1

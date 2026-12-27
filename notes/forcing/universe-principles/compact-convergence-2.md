@@ -43,7 +43,7 @@ thirteen exact properties: by 1.3, it can change inside a row when the ground mo
 
 ### 1.3 Models and variants (PROVED HERE from the cited Lean constructions)
 * **Model 9d** (`exists_ctm_random_over_large_bounding`, `Forcing/RandomExtension/Model.lean`: random reals `randomAleph2` over model 7a,
-  `exists_ctm_model7a_st_ma_sigma_centred`, which has MA(sigma-centred), c = aleph2, 2^aleph1 = c and t > aleph1). The measure algebra on aleph2
+  `exists_ctm_st_ma_sigma_centred`, which has MA(sigma-centred), c = aleph2, 2^aleph1 = c and t > aleph1). The measure algebra on aleph2
   coordinates is ccc of size aleph2^aleph0 = aleph2. By 1.2, **V fails in 9d**. (Also in the not-Borel variant `exists_ctm_random_over_large_bounding_not_borelIn`, same ground.)
 * **`realised_random_bounding`** (`Forcing/Universe/Realised.lean`): ground `exists_ctm_sigmaCentred_souslinPair` (MA(sigma-centred), c = 2^aleph1 = aleph2, t > aleph1),
   then `exists_random_souslinPair` (random reals, ccc of size aleph2) and `realised_of_pair` (forcing with a Souslin tree: ccc, no new reals). **V fails.**

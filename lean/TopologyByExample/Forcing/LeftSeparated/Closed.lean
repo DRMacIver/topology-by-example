@@ -33,7 +33,7 @@ section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! ### Countable Closure of `bucketDPoset M` -/
+/-! ### Countable Closure of `leftSepBasePoset M` -/
 
 /-- The union of an `ω`-indexed family of countable sets in `M` is countable in `M`. -/
 lemma isCountableIn_sUnion_omega {F : ZFSet.{u}} (hFM : F ∈ M)
@@ -511,28 +511,28 @@ private lemma leftSep_union {E Dseq Bseq : ZFSet.{u}} (hDM : Dseq ∈ M) (hBM : 
     obtain ⟨k, hkW, hαk, hβk⟩ := (hMemB α hα n hn β).mp hβU
     exact (hBase k hkW).2.2.2.2.2.2.2 α hαk n hn β hβk hβE
 
-/-- The poset `bucketDPoset M` is countably closed. -/
-theorem bucketDPoset_countablyClosed : IsCountablyClosedIn M (bucketDPoset M) := by
+/-- The poset `leftSepBasePoset M` is countably closed. -/
+theorem leftSepBasePoset_countablyClosed : IsCountablyClosedIn M (leftSepBasePoset M) := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hCM : cntSubsetsIn M (aleph2In M) ∈ M := cntSubsetsIn_mem aleph2In_mem
-  have hBM : bucketDBaseSpace M ∈ M := bucketDBaseSpace_mem
+  have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
   intro f hfFuns hDesc
-  obtain ⟨hfM, hfFunc⟩ := (TransitiveModel.mem_funsIn hW (bucketDPoset M).P_mem).mp hfFuns
+  obtain ⟨hfM, hfFunc⟩ := (TransitiveModel.mem_funsIn hW (leftSepBasePoset M).P_mem).mp hfFuns
   -- Extract the 3 coordinate `ω`-sequences `Dseq, B1seq, B2seq ∈ M`!
   let Dseq := ZFSet.sep (fun pr => ∃ k ∈ ZFSet.omega, ∃ D ∈ cntSubsetsIn M (aleph2In M),
-      pr = ZFSet.pair k D ∧ ∃ B1 ∈ bucketDBaseSpace M, ∃ B2 ∈ bucketDBaseSpace M,
+      pr = ZFSet.pair k D ∧ ∃ B1 ∈ leftSepBaseSpace M, ∃ B2 ∈ leftSepBaseSpace M,
         ZFSet.pair k (ZFSet.pair D (ZFSet.pair B1 B2)) ∈ f)
     (ZFSet.prod ZFSet.omega (cntSubsetsIn M (aleph2In M)))
-  let B1seq := ZFSet.sep (fun pr => ∃ k ∈ ZFSet.omega, ∃ B1 ∈ bucketDBaseSpace M,
-      pr = ZFSet.pair k B1 ∧ ∃ D ∈ cntSubsetsIn M (aleph2In M), ∃ B2 ∈ bucketDBaseSpace M,
+  let B1seq := ZFSet.sep (fun pr => ∃ k ∈ ZFSet.omega, ∃ B1 ∈ leftSepBaseSpace M,
+      pr = ZFSet.pair k B1 ∧ ∃ D ∈ cntSubsetsIn M (aleph2In M), ∃ B2 ∈ leftSepBaseSpace M,
         ZFSet.pair k (ZFSet.pair D (ZFSet.pair B1 B2)) ∈ f)
-    (ZFSet.prod ZFSet.omega (bucketDBaseSpace M))
-  let B2seq := ZFSet.sep (fun pr => ∃ k ∈ ZFSet.omega, ∃ B2 ∈ bucketDBaseSpace M,
-      pr = ZFSet.pair k B2 ∧ ∃ D ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
+    (ZFSet.prod ZFSet.omega (leftSepBaseSpace M))
+  let B2seq := ZFSet.sep (fun pr => ∃ k ∈ ZFSet.omega, ∃ B2 ∈ leftSepBaseSpace M,
+      pr = ZFSet.pair k B2 ∧ ∃ D ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
         ZFSet.pair k (ZFSet.pair D (ZFSet.pair B1 B2)) ∈ f)
-    (ZFSet.prod ZFSet.omega (bucketDBaseSpace M))
+    (ZFSet.prod ZFSet.omega (leftSepBaseSpace M))
   have hQuad : DefinablePred M
       (fun ρ => ZFSet.pair (ρ 0) (ZFSet.pair (ρ 1) (ZFSet.pair (ρ 2) (ρ 3))) ∈ f) :=
     (DefinablePred.ex (DefinablePred.ex (((Delta0Pred.isPair hT hNe 4 5 0).and
@@ -565,40 +565,40 @@ theorem bucketDPoset_countablyClosed : IsCountablyClosedIn M (bucketDPoset M) :=
       fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ])
     (TransitiveModel.prod_mem hW hBM)
   have hUnpack : ∀ k ∈ ZFSet.omega, ∃ D B1 B2,
-      apply f k = ZFSet.pair D (ZFSet.pair B1 B2) ∧ IsBucketDCond M D B1 B2 := fun k hk =>
-    mem_bucketDPoset_P.mp (apply_mem_codomain hfFunc hk)
+      apply f k = ZFSet.pair D (ZFSet.pair B1 B2) ∧ IsLeftSepBaseCond M D B1 B2 := fun k hk =>
+    mem_leftSepBasePoset_P.mp (apply_mem_codomain hfFunc hk)
   have hDFunc : ZFSet.IsFunc ZFSet.omega (cntSubsetsIn M (aleph2In M)) Dseq := by
     refine ⟨ZFSet.sep_subset, fun k hk => ?_⟩
     obtain ⟨D, B1, B2, hEq, hC⟩ := hUnpack k hk
     have hMem : ZFSet.pair k (ZFSet.pair D (ZFSet.pair B1 B2)) ∈ f :=
       hEq ▸ pair_apply_mem (isFunction_of_isFunc hfFunc) (dom_eq_of_isFunc hfFunc ▸ hk)
     refine ⟨D, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hk, hC.1⟩, k, hk, D, hC.1, rfl,
-      B1, mem_bucketDBaseSpace_of_isLeftSepBase hC.1 hC.2.1 hC.2.2.2.1,
-      B2, mem_bucketDBaseSpace_of_isLeftSepBase hC.1 hC.2.2.1 hC.2.2.2.2, hMem⟩, fun D' hD' => ?_⟩
+      B1, mem_leftSepBaseSpace_of_isLeftSepBase hC.1 hC.2.1 hC.2.2.2.1,
+      B2, mem_leftSepBaseSpace_of_isLeftSepBase hC.1 hC.2.2.1 hC.2.2.2.2, hMem⟩, fun D' hD' => ?_⟩
     obtain ⟨_, _, _, _, _, hE', B1', _, B2', _, hM'⟩ := ZFSet.mem_sep.mp hD'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE'
     exact (ZFSet.pair_inj.mp ((isFunction_of_isFunc hfFunc).2 k _ _ hM' hMem)).1
-  have hB1Func : ZFSet.IsFunc ZFSet.omega (bucketDBaseSpace M) B1seq := by
+  have hB1Func : ZFSet.IsFunc ZFSet.omega (leftSepBaseSpace M) B1seq := by
     refine ⟨ZFSet.sep_subset, fun k hk => ?_⟩
     obtain ⟨D, B1, B2, hEq, hC⟩ := hUnpack k hk
     have hMem : ZFSet.pair k (ZFSet.pair D (ZFSet.pair B1 B2)) ∈ f :=
       hEq ▸ pair_apply_mem (isFunction_of_isFunc hfFunc) (dom_eq_of_isFunc hfFunc ▸ hk)
-    have hB1In := mem_bucketDBaseSpace_of_isLeftSepBase hC.1 hC.2.1 hC.2.2.2.1
+    have hB1In := mem_leftSepBaseSpace_of_isLeftSepBase hC.1 hC.2.1 hC.2.2.2.1
     refine ⟨B1, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hk, hB1In⟩, k, hk, B1, hB1In, rfl,
-      D, hC.1, B2, mem_bucketDBaseSpace_of_isLeftSepBase hC.1 hC.2.2.1 hC.2.2.2.2, hMem⟩,
+      D, hC.1, B2, mem_leftSepBaseSpace_of_isLeftSepBase hC.1 hC.2.2.1 hC.2.2.2.2, hMem⟩,
       fun B1' hB1' => ?_⟩
     obtain ⟨_, _, _, _, _, hE', D', _, B2', _, hM'⟩ := ZFSet.mem_sep.mp hB1'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE'
     exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp
       ((isFunction_of_isFunc hfFunc).2 k _ _ hM' hMem)).2).1
-  have hB2Func : ZFSet.IsFunc ZFSet.omega (bucketDBaseSpace M) B2seq := by
+  have hB2Func : ZFSet.IsFunc ZFSet.omega (leftSepBaseSpace M) B2seq := by
     refine ⟨ZFSet.sep_subset, fun k hk => ?_⟩
     obtain ⟨D, B1, B2, hEq, hC⟩ := hUnpack k hk
     have hMem : ZFSet.pair k (ZFSet.pair D (ZFSet.pair B1 B2)) ∈ f :=
       hEq ▸ pair_apply_mem (isFunction_of_isFunc hfFunc) (dom_eq_of_isFunc hfFunc ▸ hk)
-    have hB2In := mem_bucketDBaseSpace_of_isLeftSepBase hC.1 hC.2.2.1 hC.2.2.2.2
+    have hB2In := mem_leftSepBaseSpace_of_isLeftSepBase hC.1 hC.2.2.1 hC.2.2.2.2
     refine ⟨B2, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hk, hB2In⟩, k, hk, B2, hB2In, rfl,
-      D, hC.1, B1, mem_bucketDBaseSpace_of_isLeftSepBase hC.1 hC.2.1 hC.2.2.2.1, hMem⟩,
+      D, hC.1, B1, mem_leftSepBaseSpace_of_isLeftSepBase hC.1 hC.2.1 hC.2.2.2.1, hMem⟩,
       fun B2' hB2' => ?_⟩
     obtain ⟨_, _, _, _, _, hE', D', _, B1', _, hM'⟩ := ZFSet.mem_sep.mp hB2'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE'
@@ -606,13 +606,13 @@ theorem bucketDPoset_countablyClosed : IsCountablyClosedIn M (bucketDPoset M) :=
       ((isFunction_of_isFunc hfFunc).2 k _ _ hM' hMem)).2).2
   have hAppEq : ∀ k ∈ ZFSet.omega,
       apply f k = ZFSet.pair (apply Dseq k) (ZFSet.pair (apply B1seq k) (apply B2seq k)) ∧
-      IsBucketDCond M (apply Dseq k) (apply B1seq k) (apply B2seq k) := by
+      IsLeftSepBaseCond M (apply Dseq k) (apply B1seq k) (apply B2seq k) := by
     intro k hk
     obtain ⟨D, B1, B2, hEq, hC⟩ := hUnpack k hk
     have hMem : ZFSet.pair k (ZFSet.pair D (ZFSet.pair B1 B2)) ∈ f :=
       hEq ▸ pair_apply_mem (isFunction_of_isFunc hfFunc) (dom_eq_of_isFunc hfFunc ▸ hk)
-    have hB1In := mem_bucketDBaseSpace_of_isLeftSepBase hC.1 hC.2.1 hC.2.2.2.1
-    have hB2In := mem_bucketDBaseSpace_of_isLeftSepBase hC.1 hC.2.2.1 hC.2.2.2.2
+    have hB1In := mem_leftSepBaseSpace_of_isLeftSepBase hC.1 hC.2.1 hC.2.2.2.1
+    have hB2In := mem_leftSepBaseSpace_of_isLeftSepBase hC.1 hC.2.2.1 hC.2.2.2.2
     have hDApp : apply Dseq k = D := apply_eq_of_mem (isFunction_of_isFunc hDFunc)
       (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hk, hC.1⟩, k, hk, D, hC.1, rfl,
         B1, hB1In, B2, hB2In, hMem⟩)
@@ -629,8 +629,8 @@ theorem bucketDPoset_countablyClosed : IsCountablyClosedIn M (bucketDPoset M) :=
         by
     intro k hk
     have hD := hDesc k hk
-    change (bucketDPoset M).Le (apply f (zfSucc k)) (apply f k) at hD
-    rw [(hAppEq (zfSucc k) (zfSucc_mem_omega hk)).1, (hAppEq k hk).1, le_bucketDPoset_iff] at hD
+    change (leftSepBasePoset M).Le (apply f (zfSucc k)) (apply f k) at hD
+    rw [(hAppEq (zfSucc k) (zfSucc_mem_omega hk)).1, (hAppEq k hk).1, le_leftSepBasePoset_iff] at hD
     exact ⟨hD.2.2.1, hD.2.2.2⟩
   obtain ⟨hDCntU, B1, hB1Mem, hB1Base, hB1Le⟩ := leftSep_union hDM hB1M
     (isFunction_of_isFunc hDFunc) (dom_eq_of_isFunc hDFunc)
@@ -642,11 +642,11 @@ theorem bucketDPoset_countablyClosed : IsCountablyClosedIn M (bucketDPoset M) :=
     (isFunction_of_isFunc hB2Func) (dom_eq_of_isFunc hB2Func)
     (fun k hk => (hAppEq k hk).2.1) (fun k hk => (hAppEq k hk).2.2.2.2.2)
     (fun k hk => (hStepLe k hk).2)
-  have hCondU : IsBucketDCond M (ZFSet.sUnion (ran Dseq)) B1 B2 :=
+  have hCondU : IsLeftSepBaseCond M (ZFSet.sUnion (ran Dseq)) B1 B2 :=
     ⟨hDCntU, hB1Mem, hB2Mem, hB1Base, hB2Base⟩
   refine ⟨ZFSet.pair (ZFSet.sUnion (ran Dseq)) (ZFSet.pair B1 B2),
-    mem_bucketDPoset_P.mpr ⟨_, _, _, rfl, hCondU⟩, fun k hk => ?_⟩
-  rw [(hAppEq k hk).1, le_bucketDPoset_iff]
+    mem_leftSepBasePoset_P.mpr ⟨_, _, _, rfl, hCondU⟩, fun k hk => ?_⟩
+  rw [(hAppEq k hk).1, le_leftSepBasePoset_iff]
   exact ⟨(hAppEq k hk).2, hCondU, hB1Le k hk, hB2Le k hk⟩
 
 end

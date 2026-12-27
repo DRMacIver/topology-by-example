@@ -135,9 +135,9 @@ theorem cohenPoset_one_preserves_binarySouslinTree (M₀ : CTM.{u})
           (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2))
           (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))
     have hFinCnt : IsCountableIn M₀.carrier
-        (nsvFinSubsetsIn M₀.carrier
+        (finSubsetsIn M₀.carrier
           (ZFSet.prod (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2))) :=
-      isCountableIn_nsvFinSubsetsIn
+      isCountableIn_finSubsetsIn
         (TransitiveModel.prod_mem (TransitiveModel.prod_mem h1NatM TransitiveModel.omega_mem)
           (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2)))
         hProd
@@ -145,24 +145,24 @@ theorem cohenPoset_one_preserves_binarySouslinTree (M₀ : CTM.{u})
         M₀.carrier :=
       TransitiveModel.prod_mem (TransitiveModel.prod_mem h1NatM TransitiveModel.omega_mem)
         (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2))
-    refine isCountableIn_of_subset poset.P_mem (nsvFinSubsetsIn_mem hDomP) (fun p hp => ?_) hFinCnt
+    refine isCountableIn_of_subset poset.P_mem (finSubsetsIn_mem hDomP) (fun p hp => ?_) hFinCnt
     obtain ⟨hpM, hpSub, hpFn, hpFin⟩ := (mem_cohenPoset_P h1NatM).mp hp
-    exact (mem_nsvFinSubsetsIn hDomP).mpr
+    exact (mem_finSubsetsIn hDomP).mpr
       ⟨hpM, hpSub, isFiniteIn_of_isFunction_dom_finite hpM hpFn hpFin⟩
-  exact b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M₀ poset hT₀M hST₀
-    (b3_prod_hasCCC_of_sigmaCentred poset (b3SouslinTreePoset T₀ hT₀M hST₀)
-      (isSigmaCentredIn_of_isCountableIn poset hCnt) (b3SouslinTreePoset_hasCCC T₀ hT₀M hST₀))
+  exact prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M₀ poset hT₀M hST₀
+    (prod_hasCCC_of_sigmaCentred poset (souslinTreePoset T₀ hT₀M hST₀)
+      (isSigmaCentredIn_of_isCountableIn poset hCnt) (souslinTreePoset_hasCCC T₀ hT₀M hST₀))
     hGc
 
-/-- In `b3SouslinTreePoset T`, compatibility is equivalent to `⊆`-comparability. -/
+/-- In `souslinTreePoset T`, compatibility is equivalent to `⊆`-comparability. -/
 private theorem souslin_compat_iff_comparable {M : Set ZFSet.{u}} [TransitiveModel M]
     {T : ZFSet.{u}} (hTM : T ∈ M) (hST : IsBinarySouslinTreeIn M T) {s t : ZFSet.{u}}
     (hs : s ∈ T) (ht : t ∈ T) :
-    (b3SouslinTreePoset T hTM hST).Compat s t ↔ s ⊆ t ∨ t ⊆ s := by
+    (souslinTreePoset T hTM hST).Compat s t ↔ s ⊆ t ∨ t ⊆ s := by
   constructor
   · rintro ⟨u, huT, hus, hut⟩
-    have hsu : s ⊆ u := ((b3SouslinTreePoset_le_iff hTM hST).mp hus).2.2
-    have htu : t ⊆ u := ((b3SouslinTreePoset_le_iff hTM hST).mp hut).2.2
+    have hsu : s ⊆ u := ((souslinTreePoset_le_iff hTM hST).mp hus).2.2
+    have htu : t ⊆ u := ((souslinTreePoset_le_iff hTM hST).mp hut).2.2
     obtain ⟨α, hα1, hsF⟩ := hST.1 s hs
     obtain ⟨β, hβ1, htF⟩ := hST.1 t ht
     obtain ⟨γ, _, huF⟩ := hST.1 u huT
@@ -186,10 +186,10 @@ private theorem souslin_compat_iff_comparable {M : Set ZFSet.{u}} [TransitiveMod
       have hbEq : b = b' := (isFunction_of_isFunc huF).2 ξ b b' (htu hz) (hsu hξb')
       exact hbEq ▸ hξb'
   · rintro (hst | hts)
-    · exact ⟨t, ht, (b3SouslinTreePoset_le_iff hTM hST).mpr ⟨ht, hs, hst⟩,
-        (b3SouslinTreePoset_le_iff hTM hST).mpr ⟨ht, ht, fun _ h => h⟩⟩
-    · exact ⟨s, hs, (b3SouslinTreePoset_le_iff hTM hST).mpr ⟨hs, hs, fun _ h => h⟩,
-        (b3SouslinTreePoset_le_iff hTM hST).mpr ⟨hs, ht, hts⟩⟩
+    · exact ⟨t, ht, (souslinTreePoset_le_iff hTM hST).mpr ⟨ht, hs, hst⟩,
+        (souslinTreePoset_le_iff hTM hST).mpr ⟨ht, ht, fun _ h => h⟩⟩
+    · exact ⟨s, hs, (souslinTreePoset_le_iff hTM hST).mpr ⟨hs, hs, fun _ h => h⟩,
+        (souslinTreePoset_le_iff hTM hST).mpr ⟨hs, ht, hts⟩⟩
 
 private def prodSlice (Q_P T A t : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun x => ∃ q ∈ Q_P, ∃ s ∈ T, x = ZFSet.pair q s ∧ (s ⊆ t ∨ t ⊆ s)) A
@@ -386,12 +386,12 @@ private theorem prod_ccc_ground_cover (M₁ : CTM.{u}) (poset : ForcingPoset M�
 private theorem prod_ccc_slice_countable_of_sub {M : Set ZFSet.{u}} [TransitiveModel M]
     (Q : ForcingPoset M) {T A S t₁ : ZFSet.{u}}
     (hTM : T ∈ M) (hST : IsBinarySouslinTreeIn M T)
-    (hAM : A ∈ M) (hAAnti : (b3ProdPoset Q (b3SouslinTreePoset T hTM hST)).IsAntichain A)
+    (hAM : A ∈ M) (hAAnti : (prodPoset Q (souslinTreePoset T hTM hST)).IsAntichain A)
     (hSM : S ∈ M) (hSCnt : IsCountableIn M S) (ht₁M : t₁ ∈ M)
     (hSubS : ∀ x ∈ prodSlice Q.P T A t₁, ∀ q s, x = ZFSet.pair q s → q ∈ S) :
     IsCountableIn M (prodSlice Q.P T A t₁) := by
-  let Tpos := b3SouslinTreePoset T hTM hST
-  have hTCCC : HasCCC M Tpos := b3SouslinTreePoset_hasCCC T hTM hST
+  let Tpos := souslinTreePoset T hTM hST
+  have hTCCC : HasCCC M Tpos := souslinTreePoset_hasCCC T hTM hST
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hT₁ := TransitiveModel.trans (M := M)
   let Fib (q : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun x => ∃ s ∈ T, x = ZFSet.pair q s) A
@@ -423,10 +423,10 @@ private theorem prod_ccc_slice_countable_of_sub {M : Set ZFSet.{u}} [TransitiveM
       obtain ⟨hs₂T, h2A⟩ := ZFSet.mem_sep.mp hs₂
       have hqP : q ∈ Q.P := (ZFSet.pair_mem_prod.mp (hAAnti.1 h1A)).1
       obtain ⟨u, huT, hus₁, hus₂⟩ := hComp
-      have hProdComp : (b3ProdPoset Q Tpos).Compat (ZFSet.pair q s₁) (ZFSet.pair q s₂) :=
+      have hProdComp : (prodPoset Q Tpos).Compat (ZFSet.pair q s₁) (ZFSet.pair q s₂) :=
         ⟨ZFSet.pair q u, ZFSet.pair_mem_prod.mpr ⟨hqP, huT⟩,
-          b3ProdPoset_le_iff.mpr ⟨hqP, huT, hqP, hs₁T, Q.le_refl q hqP, hus₁⟩,
-          b3ProdPoset_le_iff.mpr ⟨hqP, huT, hqP, hs₂T, Q.le_refl q hqP, hus₂⟩⟩
+          prodPoset_le_iff_mem.mpr ⟨hqP, huT, hqP, hs₁T, Q.le_refl q hqP, hus₁⟩,
+          prodPoset_le_iff_mem.mpr ⟨hqP, huT, hqP, hs₂T, Q.le_refl q hqP, hus₂⟩⟩
       exact hAAnti.2 _ h1A _ h2A (fun hEq => hne (ZFSet.pair_inj.mp hEq).2) hProdComp
     have hTsCnt : IsCountableIn M Ts := hTCCC Ts hTsM hTsAnti
     let π := ZFSet.sep (fun pr => ∃ s ∈ Ts, pr = ZFSet.pair (ZFSet.pair q s) s)
@@ -518,16 +518,16 @@ private theorem prod_ccc_slice_countable_of_sub {M : Set ZFSet.{u}} [TransitiveM
 private theorem prod_ccc_D_dense (M₁ : CTM.{u}) (Q : ForcingPoset M₁.carrier)
     {T A : ZFSet.{u}} (hTM : T ∈ M₁.carrier) (hST : IsBinarySouslinTreeIn M₁.carrier T)
     (hAM : A ∈ M₁.carrier)
-    (hAAnti : (b3ProdPoset Q (b3SouslinTreePoset T hTM hST)).IsAntichain A)
-    (hGenCCC : ∀ (G_T : Set ZFSet.{u}) (hG_T : IsGeneric (b3SouslinTreePoset T hTM hST) G_T),
-      ∀ U ∈ (M₁.extend (b3SouslinTreePoset T hTM hST) hG_T).carrier,
+    (hAAnti : (prodPoset Q (souslinTreePoset T hTM hST)).IsAntichain A)
+    (hGenCCC : ∀ (G_T : Set ZFSet.{u}) (hG_T : IsGeneric (souslinTreePoset T hTM hST) G_T),
+      ∀ U ∈ (M₁.extend (souslinTreePoset T hTM hST) hG_T).carrier,
         U ⊆ Q.P → (∀ q₁ ∈ U, ∀ q₂ ∈ U, q₁ ≠ q₂ → ¬ Q.Compat q₁ q₂) →
-        IsCountableIn (M₁.extend (b3SouslinTreePoset T hTM hST) hG_T).carrier U) :
-    (b3SouslinTreePoset T hTM hST).IsDense
+        IsCountableIn (M₁.extend (souslinTreePoset T hTM hST) hG_T).carrier U) :
+    (souslinTreePoset T hTM hST).IsDense
       (ZFSet.sep (fun t => IsCountableIn M₁.carrier (prodSlice Q.P T A t)) T) := by
   have : TransitiveModel M₁.carrier := M₁.model
-  let Tpos := b3SouslinTreePoset T hTM hST
-  have hTCCC : HasCCC M₁.carrier Tpos := b3SouslinTreePoset_hasCCC T hTM hST
+  let Tpos := souslinTreePoset T hTM hST
+  have hTCCC : HasCCC M₁.carrier Tpos := souslinTreePoset_hasCCC T hTM hST
   have hT₁ := TransitiveModel.trans (M := M₁.carrier)
   intro t htT
   obtain ⟨G_T, hG_T, htG⟩ := exists_generic M₁ Tpos htT
@@ -556,10 +556,10 @@ private theorem prod_ccc_D_dense (M₁ : CTM.{u}) (Q : ForcingPoset M₁.carrier
     have hs₂G' : s₂ ∈ G_T := (mem_genericSet hG_T.subset).mp hs₂G
     obtain ⟨u, huG, hus₁, hus₂⟩ := hG_T.directed hs₁G' hs₂G'
     obtain ⟨r, hrQ, hr1, hr2⟩ := hQComp
-    have hProdComp : (b3ProdPoset Q Tpos).Compat (ZFSet.pair q₁ s₁) (ZFSet.pair q₂ s₂) :=
+    have hProdComp : (prodPoset Q Tpos).Compat (ZFSet.pair q₁ s₁) (ZFSet.pair q₂ s₂) :=
       ⟨ZFSet.pair r u, ZFSet.pair_mem_prod.mpr ⟨hrQ, hG_T.subset huG⟩,
-        b3ProdPoset_le_iff.mpr ⟨hrQ, hG_T.subset huG, hq₁P, hG_T.subset hs₁G', hr1, hus₁⟩,
-        b3ProdPoset_le_iff.mpr ⟨hrQ, hG_T.subset huG, hq₂P, hG_T.subset hs₂G', hr2, hus₂⟩⟩
+        prodPoset_le_iff_mem.mpr ⟨hrQ, hG_T.subset huG, hq₁P, hG_T.subset hs₁G', hr1, hus₁⟩,
+        prodPoset_le_iff_mem.mpr ⟨hrQ, hG_T.subset huG, hq₂P, hG_T.subset hs₂G', hr2, hus₂⟩⟩
     exact hAAnti.2 _ h1A _ h2A (fun hEq => hne (ZFSet.pair_inj.mp hEq).1) hProdComp
   have hAGCnt : IsCountableIn MG.carrier AG := hGenCCC G_T hG_T AG hAGMG ZFSet.sep_subset hAGAnti
   obtain ⟨S, hSM₁, hSCnt, hAGSubS⟩ :=
@@ -639,17 +639,17 @@ private theorem prod_ccc_D_dense (M₁ : CTM.{u}) (Q : ForcingPoset M₁.carrier
   exact ⟨t₁, ZFSet.mem_sep.mpr ⟨ht₁T, prod_ccc_slice_countable_of_sub Q hTM hST hAM hAAnti
     hSM₁ hSCnt (hT₁ hTM ht₁T) hSliceSubS⟩, ht₁t⟩
 
-/-- Let `T` be a binary Souslin tree in `M₁`, let `Tpos = b3SouslinTreePoset T`, and let `Q` be a
+/-- Let `T` be a binary Souslin tree in `M₁`, let `Tpos = souslinTreePoset T`, and let `Q` be a
 poset in `M₁`. If for every `Tpos`-generic `G_T` over `M₁` every antichain of `Q` in `M₁[G_T]` is
-countable in `M₁[G_T]`, then `b3ProdPoset Q Tpos` has ccc in `M₁`. -/
+countable in `M₁[G_T]`, then `prodPoset Q Tpos` has ccc in `M₁`. -/
 theorem prod_ccc_of_generic_ccc_for_souslin (M₁ : CTM.{u})
     (Q : ForcingPoset M₁.carrier) {T : ZFSet.{u}}
     (hTM : T ∈ M₁.carrier) (hST : IsBinarySouslinTreeIn M₁.carrier T)
-    (hGenCCC : ∀ (G_T : Set ZFSet.{u}) (hG_T : IsGeneric (b3SouslinTreePoset T hTM hST) G_T),
-      ∀ U ∈ (M₁.extend (b3SouslinTreePoset T hTM hST) hG_T).carrier,
+    (hGenCCC : ∀ (G_T : Set ZFSet.{u}) (hG_T : IsGeneric (souslinTreePoset T hTM hST) G_T),
+      ∀ U ∈ (M₁.extend (souslinTreePoset T hTM hST) hG_T).carrier,
         U ⊆ Q.P → (∀ q₁ ∈ U, ∀ q₂ ∈ U, q₁ ≠ q₂ → ¬ Q.Compat q₁ q₂) →
-        IsCountableIn (M₁.extend (b3SouslinTreePoset T hTM hST) hG_T).carrier U) :
-    HasCCC M₁.carrier (b3ProdPoset Q (b3SouslinTreePoset T hTM hST)) := by
+        IsCountableIn (M₁.extend (souslinTreePoset T hTM hST) hG_T).carrier U) :
+    HasCCC M₁.carrier (prodPoset Q (souslinTreePoset T hTM hST)) := by
   have : TransitiveModel M₁.carrier := M₁.model
   have hT₁ := TransitiveModel.trans (M := M₁.carrier)
   intro A hAM hAAnti
@@ -721,7 +721,7 @@ theorem prod_ccc_of_generic_ccc_for_souslin (M₁ : CTM.{u})
       exact (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp heMinD).1).2)
   obtain ⟨q, hqP, s, hsT, rfl⟩ := ZFSet.mem_prod.mp (hAAnti.1 hxA)
   obtain ⟨t, htD, hts⟩ := hDDense s hsT
-  have hst : s ⊆ t := ((b3SouslinTreePoset_le_iff hTM hST).mp hts).2.2
+  have hst : s ⊆ t := ((souslinTreePoset_le_iff hTM hST).mp hts).2.2
   -- Pick `e ∈ D` with `e ⊆ t` of minimal `(dom u).rank`: then `e ∈ MinD` and `s, e` are comparable!
   let RSet : Set Ordinal.{u} := { o | ∃ u ∈ D, u ⊆ t ∧ o = (dom u).rank }
   have hRne : RSet.Nonempty := ⟨(dom t).rank, t, htD, fun _ h => h, rfl⟩
@@ -758,8 +758,8 @@ theorem prod_ccc_of_generic_ccc_for_souslin (M₁ : CTM.{u})
   have hseComp : s ⊆ e ∨ e ⊆ s :=
     (souslin_compat_iff_comparable hTM hST hsT heT).mp
       ⟨t, htT,
-       (b3SouslinTreePoset_le_iff hTM hST).mpr ⟨htT, hsT, hst⟩,
-       (b3SouslinTreePoset_le_iff hTM hST).mpr ⟨htT, heT, het⟩⟩
+       (souslinTreePoset_le_iff hTM hST).mpr ⟨htT, hsT, hst⟩,
+       (souslinTreePoset_le_iff hTM hST).mpr ⟨htT, heT, het⟩⟩
   exact ZFSet.mem_sUnion.mpr ⟨prodSlice Q.P T A e,
     (hSFamSpec _).mpr ⟨prodSlice_mem Q.P_mem hTM hAM (hT₁ hMinDM heMinD), e, heMinD, rfl⟩,
     ZFSet.mem_sep.mpr ⟨hxA, q, hqP, s, hsT, rfl, hseComp⟩⟩

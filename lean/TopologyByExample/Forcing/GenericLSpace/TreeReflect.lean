@@ -194,7 +194,7 @@ theorem treePoset_small : HasInjectionIn V (treePoset V).P (aleph1In V) := by
   have hN := prod_mem (nodes_mem (V := V)) nodes_mem
   exact hasInjectionIn_trans (treePoset V).P_mem finRels_mem hW
     (hasInjectionIn_of_subset (treePoset V).P_mem fun x hx ↦ (mem_treePoset.mp hx).1)
-    (b3_hasInjectionIn_finSubsetsIn hN hW hc hω
+    (hasInjectionIn_finSubsetsIn hN hW hc hω
       (hasInjectionIn_prod_of_bounds hW hc hω nodes_mem nodes_mem hn hn))
 
 /-- Infinitely many levels lie between a level of the submodel and its height. -/

@@ -37,7 +37,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Pushes any base `B : (D × ω) → 𝒫^M(D)` forward along a bijection `ψ : D ↔ C` where `C ⊆ S` is
 countable. -/
-private lemma push_bucketD_base_along_bij {D C S ψ B : ZFSet.{u}}
+private lemma push_leftSepBase_base_along_bij {D C S ψ B : ZFSet.{u}}
     (hDM : D ∈ M) (hCM : C ∈ M) (hSM : S ∈ M) (hψM : ψ ∈ M) (hBM : B ∈ M)
     (hCSubS : C ⊆ S) (hCCnt : IsCountableIn M C)
     (hψBij : IsBijection D C ψ)
@@ -207,11 +207,11 @@ private lemma push_bucketD_base_along_bij {D C S ψ B : ZFSet.{u}}
     exact hEqZ ▸ hz'U
 
 /-- Every `(p, α, n)` with `p = (D, (B1, B2)) ∈ P`, `α ∈ D \ d`, `n ∈ ω` has a canonical code
-`c ∈ bucketDCodeSpace M d`. -/
-lemma exists_bucketD_code {d D B1 B2 α n : ZFSet.{u}}
-    (hd2 : d ∈ aleph2In M) (hCond : IsBucketDCond M D B1 B2)
-    (hαD : α ∈ D) (hαNd : α ∉ d) (hnW : n ∈ ZFSet.omega) :
-    ∃ c ∈ bucketDCodeSpace M d, BucketDHasCode M d (ZFSet.pair D (ZFSet.pair B1 B2)) α n c := by
+`c ∈ leftSepBaseCodeSpace M d`. -/
+lemma exists_leftSepBase_code {d D B1 B2 α n : ZFSet.{u}} (hd2 : d ∈ aleph2In M)
+    (hCond : IsLeftSepBaseCond M D B1 B2) (hαD : α ∈ D) (hαNd : α ∉ d) (hnW : n ∈ ZFSet.omega) :
+    ∃ c ∈ leftSepBaseCodeSpace M d,
+      LeftSepBaseHasCode M d (ZFSet.pair D (ZFSet.pair B1 B2)) α n c := by
   have hT := TransitiveModel.trans (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
@@ -365,9 +365,9 @@ lemma exists_bucketD_code {d D B1 B2 α n : ZFSet.{u}}
             (dom_eq_of_isFunc hψFunc ▸ (ZFSet.mem_sep.mp hxT).1)⟩⟩⟩
   have hCCnt : IsCountableIn M C := isCountableIn_of_hasSurjectionIn hCM hDM ⟨ψ, hψM, hψBij.2⟩ hDCnt
   obtain ⟨B1c, hB1cIn, hB1cFunc, hB1cIso⟩ :=
-    push_bucketD_base_along_bij hDM hCM hSM hψM hCond.2.1 hCSubS hCCnt hψBij hCond.2.2.2.1.1
+    push_leftSepBase_base_along_bij hDM hCM hSM hψM hCond.2.1 hCSubS hCCnt hψBij hCond.2.2.2.1.1
   obtain ⟨B2c, hB2cIn, hB2cFunc, hB2cIso⟩ :=
-    push_bucketD_base_along_bij hDM hCM hSM hψM hCond.2.2.1 hCSubS hCCnt hψBij hCond.2.2.2.2.1
+    push_leftSepBase_base_along_bij hDM hCM hSM hψM hCond.2.2.1 hCSubS hCCnt hψBij hCond.2.2.2.2.1
   let Ec := ZFSet.sep (fun z => ∃ x ∈ D, x ∈ limitOrdsOmega2 M ∧ ZFSet.pair x z ∈ ψ) C
   have hEcM : Ec ∈ M := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -387,7 +387,7 @@ lemma exists_bucketD_code {d D B1 B2 α n : ZFSet.{u}}
       isCountableIn_of_subset hEcM hCM ZFSet.sep_subset hCCnt⟩
   let c := ZFSet.pair R (ZFSet.pair θ (ZFSet.pair B1c (ZFSet.pair B2c
     (ZFSet.pair Ec (ZFSet.pair αc n)))))
-  have hcIn : c ∈ bucketDCodeSpace M d := ZFSet.pair_mem_prod.mpr ⟨hRCnt,
+  have hcIn : c ∈ leftSepBaseCodeSpace M d := ZFSet.pair_mem_prod.mpr ⟨hRCnt,
     ZFSet.pair_mem_prod.mpr ⟨hθ1, ZFSet.pair_mem_prod.mpr ⟨hB1cIn,
       ZFSet.pair_mem_prod.mpr ⟨hB2cIn, ZFSet.pair_mem_prod.mpr ⟨hEcIn,
         ZFSet.pair_mem_prod.mpr ⟨hαc1, hnW⟩⟩⟩⟩⟩⟩
@@ -411,8 +411,8 @@ lemma exists_bucketD_code {d D B1 B2 α n : ZFSet.{u}}
     hB1cFunc, hB1cIso, hB2cFunc, hB2cIso⟩
 
 /-- Uniqueness of the canonical code of `(p, α, n)` over `d`. -/
-lemma bucketDHasCode_unique {d p α n c1 c2 : ZFSet.{u}}
-    (h1 : BucketDHasCode M d p α n c1) (h2 : BucketDHasCode M d p α n c2) : c1 = c2 := by
+lemma leftSepBaseHasCode_unique {d p α n c1 c2 : ZFSet.{u}}
+    (h1 : LeftSepBaseHasCode M d p α n c1) (h2 : LeftSepBaseHasCode M d p α n c2) : c1 = c2 := by
   obtain ⟨D, B1, B2, rfl, hCond, _, _, _, R1, θ1, B1c1, B2c1, Ec1, αc1, rfl, hc1In, hR1,
     ψ1, hψ1M, hBij1, hFix1, hTail1, hOrd1, hα1, hEc1, hF1a, hIso1a, hF1b, hIso1b⟩ := h1
   obtain ⟨D', B1', B2', hEqP, _, _, _, _, R2, θ2, B1c2, B2c2, Ec2, αc2, rfl, hc2In, hR2,
@@ -555,10 +555,10 @@ lemma bucketDHasCode_unique {d p α n c1 c2 : ZFSet.{u}}
   rw [hαcEq, hEcEq, hEqBase hF1a hF2a hIso1a hIso2a, hEqBase hF1b hF2b hIso1b hIso2b]
 
 /-- Two triples `(p1, α1, n1)` and `(p2, α2, n2)` sharing the same canonical code `c` over `d`
-have `n1 = n2` and `BucketDIsomOver M d p1 α1 p2 α2`. -/
-lemma bucketDIsomOver_of_same_code {d p1 α1 n1 p2 α2 n2 c : ZFSet.{u}}
-    (h1 : BucketDHasCode M d p1 α1 n1 c) (h2 : BucketDHasCode M d p2 α2 n2 c) :
-    n1 = n2 ∧ BucketDIsomOver M d p1 α1 p2 α2 := by
+have `n1 = n2` and `LeftSepBaseIsomOver M d p1 α1 p2 α2`. -/
+lemma leftSepBaseIsomOver_of_same_code {d p1 α1 n1 p2 α2 n2 c : ZFSet.{u}}
+    (h1 : LeftSepBaseHasCode M d p1 α1 n1 c) (h2 : LeftSepBaseHasCode M d p2 α2 n2 c) :
+    n1 = n2 ∧ LeftSepBaseIsomOver M d p1 α1 p2 α2 := by
   obtain ⟨D1, B1a, B1b, rfl, hC1, hα1D, _, _, R1, θ1, B1c, B2c, Ec, αc, rfl, _, hR1,
     ψ1, hψ1M, hBij1, hFix1, _, _, hα1, hEc1, _, hIso1a, _, hIso1b⟩ := h1
   obtain ⟨D2, B2a, B2b, rfl, hC2, hα2D, _, _, R2, θ2, B1c', B2c', Ec', αc', hEqC, _, hR2,

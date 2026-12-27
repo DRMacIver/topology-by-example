@@ -362,10 +362,10 @@ def ocaAleph1IndependentOfZFC : IndependentOfZFC OCAAleph1 where
   isSentence := isSentence_ocaAleph1Sentence
   faithful := satisfies_ocaAleph1Sentence_univ_iff
   model := by
-    obtain ⟨M, hOCA, _⟩ := exists_ctm_model8_oca_aleph1_ma_aleph1.{0}
+    obtain ⟨M, hOCA, _⟩ := exists_ctm_oca_aleph1_ma_aleph1.{0}
     exact ⟨M, satisfies_ocaAleph1Sentence.mpr hOCA⟩
   model_not := by
-    obtain ⟨M₆, hMA, _, _, _, _, _, _, _, _, hNSV⟩ := exists_ctm_model6_nsv_ma_aleph1.{0}
+    obtain ⟨M₆, hMA, _, _, _, _, _, _, _, _, hNSV⟩ := exists_ctm_nsv_ma_aleph1.{0}
     exact ⟨M₆, fun hSat =>
       ocaAleph1In_and_maAleph1In_implies_not_existsNSVTowerIn
         (satisfies_ocaAleph1Sentence.mp hSat) hMA hNSV⟩
@@ -382,18 +382,18 @@ def model8ConsistentWithZFC :
         existsNSVTowerIndependentOfZFC.neg.toConsistentWithZFC
         (by
           obtain ⟨M, _, _, hC2, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNotNSV⟩ :=
-            exists_ctm_model8_oca_aleph1_ma_aleph1.{0}
+            exists_ctm_oca_aleph1_ma_aleph1.{0}
           exact ⟨M, satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
             fun h => hNotNSV (satisfies_existsNSVTowerSentence.mp h)⟩))
       (by
         obtain ⟨M, _, hMA, hC2, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNotNSV⟩ :=
-          exists_ctm_model8_oca_aleph1_ma_aleph1.{0}
+          exists_ctm_oca_aleph1_ma_aleph1.{0}
         exact ⟨M, satisfies_martinAxiomAleph1Sentence_iff.mpr hMA,
           satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
           fun h => hNotNSV (satisfies_existsNSVTowerSentence.mp h)⟩))
     (by
       obtain ⟨M, hOCA, hMA, hC2, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hNotNSV⟩ :=
-        exists_ctm_model8_oca_aleph1_ma_aleph1.{0}
+        exists_ctm_oca_aleph1_ma_aleph1.{0}
       exact ⟨M, satisfies_ocaAleph1Sentence.mpr hOCA,
         satisfies_martinAxiomAleph1Sentence_iff.mpr hMA,
         satisfies_continuumEqAleph2Sentence_iff.mpr hC2,

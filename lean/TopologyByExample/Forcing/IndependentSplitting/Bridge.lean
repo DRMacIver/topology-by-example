@@ -149,15 +149,15 @@ private theorem image_val (A : Set OmegaOne) : val '' A = {x | x ∈ code A} :=
   Set.ext fun _ ↦ mem_code.symm
 
 private theorem code_mem_fin (F : Finset OmegaOne) :
-    code F ∈ b3FinSubsetsIn U (aleph1In U) := by
-  refine (mem_b3FinSubsetsIn (Set.mem_univ _)).mpr ⟨Set.mem_univ _, code_subset _,
+    code F ∈ finSubsetsIn U (aleph1In U) := by
+  refine (mem_finSubsetsIn (Set.mem_univ _)).mpr ⟨Set.mem_univ _, code_subset _,
     CohenSymmetry.finite_in (Set.mem_univ _) ?_⟩
   rw [← image_val]
   exact F.finite_toSet.image _
 
-private theorem exists_finset {F : ZFSet.{0}} (hF : F ∈ b3FinSubsetsIn U (aleph1In U)) :
+private theorem exists_finset {F : ZFSet.{0}} (hF : F ∈ finSubsetsIn U (aleph1In U)) :
     ∃ F' : Finset OmegaOne, code F' = F := by
-  obtain ⟨A, rfl⟩ := exists_code_eq ((mem_b3FinSubsetsIn (Set.mem_univ _)).mp hF).2.1
+  obtain ⟨A, rfl⟩ := exists_code_eq ((mem_finSubsetsIn (Set.mem_univ _)).mp hF).2.1
   have hA : A.Finite := by
     have := CccPrecaliber.finite_of_mem_fin (Set.mem_univ _) hF
     rw [← image_val] at this

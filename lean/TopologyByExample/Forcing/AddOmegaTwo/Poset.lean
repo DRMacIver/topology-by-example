@@ -197,7 +197,7 @@ theorem addOmega2Poset_union_compat {κ p₁ p₂ : ZFSet.{u}} (hκM : κ ∈ M)
     (addOmega2Poset_le_iff hκM).mpr ⟨hrP, hp₁, fun z hz => ZFSet.mem_union.mpr (Or.inl hz)⟩,
     (addOmega2Poset_le_iff hκM).mpr ⟨hrP, hp₂, fun z hz => ZFSet.mem_union.mpr (Or.inr hz)⟩⟩
 
-private theorem b2_addOmega2_dense_split_pair {κ ξ₁ ξ₂ : ZFSet.{u}}
+private theorem addOmega2_dense_split_pair {κ ξ₁ ξ₂ : ZFSet.{u}}
     (hκM : κ ∈ M) (hξ₁ : ξ₁ ∈ κ) (hξ₂ : ξ₂ ∈ κ) (hne : ξ₁ ≠ ξ₂) :
     let D := ZFSet.sep (fun p => ∃ α ∈ aleph2In M,
       ZFSet.pair (ZFSet.pair ξ₁ α) (zfNat.{u} 1) ∈ p ∧
@@ -498,7 +498,7 @@ theorem addOmega2Poset_adds_kappa_subsets (M : CTM.{u}) {κ : ZFSet.{u}} (hκM :
     have hWitness : ∃ p ∈ G, ∃ α ∈ aleph2In M.carrier,
         ZFSet.pair (ZFSet.pair ξ₁ α) (zfNat.{u} 1) ∈ p ∧
         ZFSet.pair (ZFSet.pair ξ₂ α) (zfNat.{u} 0) ∈ p := by
-      obtain ⟨hDM, hDDense⟩ := b2_addOmega2_dense_split_pair (M := M.carrier) hκM hξ₁ hξ₂ hne
+      obtain ⟨hDM, hDDense⟩ := addOmega2_dense_split_pair (M := M.carrier) hκM hξ₁ hξ₂ hne
       obtain ⟨p, hpG, hpD⟩ := hG.meets_dense _ hDM hDDense
       exact ⟨p, hpG, (ZFSet.mem_sep.mp hpD).2⟩
     obtain ⟨p, hpG, α, hα1, h1p, h2p⟩ := hWitness

@@ -27,9 +27,9 @@ universe u
 
 namespace TopologyByExample.Forcing.PaddedMartin
 
-open TransitiveModel Frame HechlerSouslin
+open TransitiveModel FSFrame HechlerSouslin
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
 private theorem directed {N : Set ZFSet.{u}} {H c W S : ZFSet.{u}} (h0 : ∅ ∈ c)
@@ -52,7 +52,7 @@ private theorem directed {N : Set ZFSet.{u}} {H c W S : ZFSet.{u}} (h0 : ∅ ∈
 
 /-- If all orders on ω₁ are proposed cofinally often, the final extension satisfies
 Martin's axiom for ℵ₁ dense sets. -/
-theorem Book.martin (h : Book I hb hbf raw) (hw : I.W = aleph3In M.carrier)
+theorem Book.martin [I.AllPreorders] (h : Book I hb hbf raw) (hw : I.W = aleph3In M.carrier)
     (hlim : IsLimitOrdinal I.L)
     (hbound : ∀ K ∈ M.carrier, HasInjectionIn M.carrier K (aleph1In M.carrier) →
       K ⊆ I.L → ∃ γ ∈ I.L, K ⊆ γ)
@@ -89,7 +89,7 @@ theorem Book.martin (h : Book I hb hbf raw) (hw : I.W = aleph3In M.carrier)
   have hu := (h α hα).2 _ hK
   rw [he] at hu
   have hused := (hu.resolve_right fun hn ↦ hn.1 (hr.restrict hKN)).2
-  obtain ⟨H, hH, -, hdir, hmeet⟩ := I.exists_stage_filter hb hbf hlim.2.2 hα
+  obtain ⟨H, hH, -, hdir, hmeet⟩ := I.exists_stage_filter hb hbf hα
     (h.good hα) hG hused.symm
   refine ⟨H ∩ c, inter_mem hH (hKN (hsub hc)), fun _ hx ↦ (ZFSet.mem_inter.mp hx).2,
     directed h0 hr hdir, fun i hi ↦ ?_⟩

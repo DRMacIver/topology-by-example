@@ -23,11 +23,11 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.Frame
+namespace TopologyByExample.Forcing.FSFrame
 
 open TransitiveModel
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book α β : ZFSet.{u}}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book α β : ZFSet.{u}}
   (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
   {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
 
@@ -117,7 +117,7 @@ theorem stageRead_iff (hα : α ∈ I.L) (x : ZFSet.{u}) :
 
 /-- Only the ground-model power bound at `ℵ₁` is needed to count codes at
 an intermediate stage. -/
-theorem stage_power_le_aleph2 {I : Frame M.carrier} (hW : I.W = aleph1In M.carrier)
+theorem stage_power_le_aleph2 {I : FSFrame M.carrier} (hW : I.W = aleph1In M.carrier)
     (hL : I.L = aleph3In M.carrier)
     (hg : HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
       (aleph2In M.carrier))
@@ -142,4 +142,4 @@ theorem stage_power_le_aleph2 {I : Frame M.carrier} (hW : I.W = aleph1In M.carri
           (hasInjectionIn_powersetIn_of_hasInjectionIn hb h1
             (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)) hg))
 
-end TopologyByExample.Forcing.Frame
+end TopologyByExample.Forcing.FSFrame

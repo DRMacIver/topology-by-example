@@ -88,15 +88,15 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {S : ZFSet.{u}} {hS : S ∈ N}
   {hT : IsBinarySouslinTreeIn N S}
 
 theorem tree_compat {s s' : ZFSet.{u}} (hs : s ∈ S) (hs' : s' ∈ S) :
-    (b3SouslinTreePoset S hS hT).Compat s s' ↔ ∃ t ∈ S, s ⊆ t ∧ s' ⊆ t := by
-  have hle := @b3SouslinTreePoset_le_iff N _ S hS hT
+    (souslinTreePoset S hS hT).Compat s s' ↔ ∃ t ∈ S, s ⊆ t ∧ s' ⊆ t := by
+  have hle := @souslinTreePoset_le_iff N _ S hS hT
   exact ⟨fun ⟨t, _, h, h'⟩ ↦ ⟨t, (hle.mp h).1, (hle.mp h).2.2, (hle.mp h').2.2⟩,
     fun ⟨t, ht, h, h'⟩ ↦ ⟨t, ht, hle.mpr ⟨ht, hs, h⟩, hle.mpr ⟨ht, hs', h'⟩⟩⟩
 
 /-- An order on `ω₁` which is linked to the tree has a ccc product with it. -/
 theorem Linked.prod_hasCCC {Q T : ForcingPoset N} (hQP : Q.P = aleph1In N) (hTP : T.P = S)
     (hTc : ∀ s ∈ S, ∀ s' ∈ S, (∃ t ∈ S, s ⊆ t ∧ s' ⊆ t) → T.Compat s s')
-    (h : Linked N S (aleph1In N) Q.le) : HasCCC N (b3ProdPoset Q T) := by
+    (h : Linked N S (aleph1In N) Q.le) : HasCCC N (prodPoset Q T) := by
   intro A hA hAa
   by_contra hu
   obtain ⟨i, hi, hif, hii⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hA hu
@@ -114,13 +114,13 @@ theorem Linked.prod_hasCCC {Q T : ForcingPoset N} (hQP : Q.P = aleph1In N) (hTP 
   have ha' := (ZFSet.pair_mem_prod.mp (hif.1 h2)).2
   refine hAa.2 _ ha _ ha' (fun he ↦ hne (hii ξ hξ ξ' hξ' _ ha h1 (he ▸ h2))) ?_
   exact ⟨ZFSet.pair ρ t, ZFSet.pair_mem_prod.mpr ⟨hQP ▸ hρ, htP⟩,
-    b3ProdPoset_le_iff.mpr ⟨hQP ▸ hρ, htP, hQP ▸ hη, hTP ▸ hs, h3, h5⟩,
-    b3ProdPoset_le_iff.mpr ⟨hQP ▸ hρ, htP, hQP ▸ hη', hTP ▸ hs', h4, h6⟩⟩
+    prodPoset_le_iff_mem.mpr ⟨hQP ▸ hρ, htP, hQP ▸ hη, hTP ▸ hs, h3, h5⟩,
+    prodPoset_le_iff_mem.mpr ⟨hQP ▸ hρ, htP, hQP ▸ hη', hTP ▸ hs', h4, h6⟩⟩
 
 /-- The order on `ω₁` induced by a map onto a poset with a ccc product with the tree is linked to
 the tree. -/
 theorem linked_of_prod_hasCCC {Q : ForcingPoset N}
-    (hQ : HasCCC N (b3ProdPoset Q (b3SouslinTreePoset S hS hT))) {π l : ZFSet.{u}} (hπ : π ∈ N)
+    (hQ : HasCCC N (prodPoset Q (souslinTreePoset S hS hT))) {π l : ZFSet.{u}} (hπ : π ∈ N)
     (hπf : ZFSet.IsFunc (aleph1In N) Q.P π) (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
     (hl : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
       ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) :
@@ -129,7 +129,7 @@ theorem linked_of_prod_hasCCC {Q : ForcingPoset N}
   by_contra hno
   have h1 := aleph1In_mem (M := N)
   have hπi := isFunction_of_isFunc hπf
-  let P := b3ProdPoset Q (b3SouslinTreePoset S hS hT)
+  let P := prodPoset Q (souslinTreePoset S hS hT)
   let Z := ZFSet.prod (aleph1In N) S
   have hZ : Z ∈ N := prod_mem h1 hS
   let U := ZFSet.sep (fun ξ ↦ ∃ z ∈ Z, ZFSet.pair ξ z ∈ W) (aleph1In N)
@@ -161,8 +161,8 @@ theorem linked_of_prod_hasCCC {Q : ForcingPoset N}
     obtain ⟨r, hr, t, ht, rfl⟩ := ZFSet.mem_prod.mp (show w ∈ ZFSet.prod Q.P S from hw)
     rw [he] at h2
     rw [he'] at h3
-    obtain ⟨-, -, -, -, h4, h5⟩ := b3ProdPoset_le_iff.mp h2
-    obtain ⟨-, -, -, -, h6, h7⟩ := b3ProdPoset_le_iff.mp h3
+    obtain ⟨-, -, -, -, h4, h5⟩ := prodPoset_le_iff_mem.mp h2
+    obtain ⟨-, -, -, -, h6, h7⟩ := prodPoset_le_iff_mem.mp h3
     obtain ⟨ρ, hρ, rfl⟩ := hπs r hr
     refine hno ⟨ξ, (ZFSet.mem_sep.mp hξ).1, ξ', (ZFSet.mem_sep.mp hξ').1, hne, η, hη, η', hη',
       s, hs, s', hs', hWη, hWη', ⟨ρ, hρ, (hl ρ hρ η hη).mpr ?_, (hl ρ hρ η' hη').mpr ?_⟩,
@@ -198,7 +198,7 @@ theorem linked_of_prod_hasCCC {Q : ForcingPoset N}
 /-- The order on `ω₁` induced by a map onto a poset with countable traces and a ccc product with
 the tree is admissible. -/
 theorem admissible_of_poset {Q : ForcingPoset N}
-    (hQ : HasCCC N (b3ProdPoset Q (b3SouslinTreePoset S hS hT))) (hQt : HasCountableTraces N Q)
+    (hQ : HasCCC N (prodPoset Q (souslinTreePoset S hS hT))) (hQt : HasCountableTraces N Q)
     {π l : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In N) Q.P π)
     (hπ0 : apply π ∅ = Q.one) (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
     (hl : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
@@ -252,7 +252,7 @@ theorem admissible_full (hS : S ∈ N) (hT : IsBinarySouslinTreeIn N S) :
     apply_eq_of_mem (isFunction_of_isFunc hef) (ZFSet.mem_pairSep.mpr ⟨ξ, hξ, ξ, hξ, rfl, rfl⟩)
   have hlink : Linked N S w (ZFSet.prod w w) :=
     linked_of_prod_hasCCC (Q := Q) (hS := hS) (hT := hT)
-      (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hS hT)) he hef
+      (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hS hT)) he hef
         (fun ξ hξ ↦ ⟨ξ, hξ, hea ξ hξ⟩) fun ξ hξ η hη ↦ by rw [hea ξ hξ, hea η hη]; exact Iff.rfl
   exact ⟨⟨∅, h0, ZFSet.pair_mem_prod.mpr ⟨h0, h0⟩⟩, fun ξ hξ ↦ ZFSet.pair_mem_prod.mpr ⟨hξ, hξ⟩,
     fun ξ hξ e he _ ↦ ZFSet.pair_mem_prod.mpr ⟨hξ, he⟩, fun ξ hξ η _ ζ hζ _ _ ↦

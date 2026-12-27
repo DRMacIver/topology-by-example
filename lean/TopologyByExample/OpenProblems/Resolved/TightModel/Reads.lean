@@ -40,7 +40,7 @@ variable {θ K L h : ZFSet.{u}}
 /-- The first submodel contains the target set of a pattern read at
 a node below its height. -/
 theorem targets_internal (H : Model V θ K) (hp : B.poset.P ∈ K)
-    (hu : u ∈ b3FinSubsetsIn V B.T) (hd : d ∈ B.T)
+    (hu : u ∈ finSubsetsIn V B.T) (hd : d ∈ B.T)
     (hdk : dom d ∈ Model.height V K) (h : Fits u d) : B.targets u d ∈ K := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff
     (level_mem B.tree (B.souslin.isOrdinal_dom hd))).mp (B.finite_targets hu hd h)
@@ -52,9 +52,9 @@ theorem targets_internal (H : Model V θ K) (hp : B.poset.P ∈ K)
 /-- Read the requested simultaneous restriction from a node below the
 height, with the row and the forbidden set in the model. -/
 theorem read_below (H : Model V θ K) (hp : B.poset.P ∈ K)
-    (hu : u ∈ b3FinSubsetsIn V B.T)
+    (hu : u ∈ finSubsetsIn V B.T)
     (ht : t ∈ level B.T (Model.height V K)) (hβ : β ∈ Model.height V K)
-    (huβ : ∀ v ∈ u, dom v = β) (he : e ∈ b3FinSubsetsIn V (Model.height V K))
+    (huβ : ∀ v ∈ u, dom v = β) (he : e ∈ finSubsetsIn V (Model.height V K))
     (hα : α ∈ Model.height V K) :
     ∃ d ∈ B.T, d ∈ K ∧ d ⊆ t ∧ α ⊆ dom d ∧ ∃ y ∈ powersetIn V B.X, y ∈ K ∧
       ZFSet.pair u (ZFSet.pair d y) ∈ B.rules ∧

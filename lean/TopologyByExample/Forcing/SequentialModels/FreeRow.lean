@@ -48,18 +48,18 @@ theorem exists_all_large_noTree_free :
       FreeOrBoundedIn N.carrier := by
   obtain ⟨V, S, hS, hT, hco, hMA, hCH, hc, hp, hfree⟩ :=
     NamedOrder.exists_ctm_martinAxiomFor_free.{u}
-  have hMAs : b3MAaleph1SigmaCentred V.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hS hT))
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
+  have hMAs : MartinAxiomAleph1SigmaCentredIn V.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hS hT))
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
   have ht : ¬ TowerNumberEqAleph1In V.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
         (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSC))
-  obtain ⟨G, hG, -⟩ := exists_generic V (b3SouslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic V (souslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
   obtain ⟨hL, h⟩ := holds_withoutTree_souslinTree (s := false) hS hT hc hp
     (iff_of_false Bool.false_ne_true
       (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht))
-    (b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
+    (ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
     (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hSC hCH) hG
     (CoherentTree.not_existsBinarySouslinTreeIn V hS hT hco hMA hG)
   have hVN : TreeExtension V (V.extend _ hG) := .mk hS hT hG

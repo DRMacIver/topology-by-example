@@ -65,11 +65,11 @@ structure Tame (V : Set ZFSet.{u}) [TransitiveModel V] (X U A : ZFSet.{u}) : Pro
   regular : ∀ i ∈ X, ∀ x ∈ aleph1In V, ∀ γ ∈ aleph1In V, At U i γ x →
     ∃ β ∈ aleph1In V, At U i β x ∧ InsideAt V U A i β ∅ γ
   /-- Sequences in finite products have cluster points. -/
-  cluster : ∀ v ∈ b3FinSubsetsIn V X, ∀ N ∈ V, IsInfiniteSubOmega N → ∀ s ∈ V,
+  cluster : ∀ v ∈ finSubsetsIn V X, ∀ N ∈ V, IsInfiniteSubOmega N → ∀ s ∈ V,
     ZFSet.IsFunc N (tuples V X v) s → ∃ t ∈ tuples V X v, ∀ o ∈ tuples V X v,
       Within V X U t ∅ o → ∀ n ∈ ZFSet.omega, ∃ k ∈ N, n ∈ k ∧ Within V X U (apply s k) ∅ o
   /-- Closed subsets of finite products have countable local pi-bases. -/
-  local_pibase : ∀ v ∈ b3FinSubsetsIn V X, ∀ L ∈ V, L ⊆ tuples V X v →
+  local_pibase : ∀ v ∈ finSubsetsIn V X, ∀ L ∈ V, L ⊆ tuples V X v →
     (∀ t ∈ tuples V X v, t ∉ L → ∃ o ∈ tuples V X v, Within V X U t ∅ o ∧
       ∀ s ∈ L, ¬ Within V X U s ∅ o) →
     ∀ t ∈ L, ∃ P ∈ V, P ⊆ tuples V X v ∧ IsCountableIn V P ∧
@@ -77,14 +77,14 @@ structure Tame (V : Set ZFSet.{u}) [TransitiveModel V] (X U A : ZFSet.{u}) : Pro
       ∀ o ∈ tuples V X v, Within V X U t ∅ o → ∃ p ∈ P, ∀ s ∈ L, Within V X U s ∅ p →
         Within V X U s ∅ o
   /-- The products of the closed sets with one number have countable pi-bases. -/
-  pibase : ∀ v ∈ b3FinSubsetsIn V X, ∀ z ∈ aleph1In V, ∃ E ∈ V,
+  pibase : ∀ v ∈ finSubsetsIn V X, ∀ z ∈ aleph1In V, ∃ E ∈ V,
     E ⊆ ZFSet.prod ZFSet.omega (boxes V X) ∧
       (∀ n ∈ ZFSet.omega, ∀ b ∈ boxes V X, ∀ d ∈ boxes V X, ZFSet.pair n b ∈ E →
         ZFSet.pair n d ∈ E → b = d) ∧
       ∀ o ∈ tuples V X v, Meets V X U A z o → ∃ n ∈ ZFSet.omega, ∃ b ∈ tuples V X v,
         ZFSet.pair n b ∈ E ∧ Meets V X U A z b ∧ Inside V X U A b z o
   /-- For a sequence of boxes and of limit numbers, smaller numbers can be chosen uniformly. -/
-  uniform : ∀ v ∈ b3FinSubsetsIn V X, ∀ N ∈ V, IsInfiniteSubOmega N → ∀ ζ ∈ V,
+  uniform : ∀ v ∈ finSubsetsIn V X, ∀ N ∈ V, IsInfiniteSubOmega N → ∀ ζ ∈ V,
     ZFSet.IsFunc N (aleph1In V) ζ → (∀ k ∈ N, Lim (apply ζ k)) → ∀ s ∈ V,
       ZFSet.IsFunc N (tuples V X v) s → ∃ r ∈ V, ZFSet.IsFunc N (aleph1In V) r ∧
         (∀ k ∈ N, apply r k ∈ apply ζ k) ∧ ∀ o ∈ tuples V X v, ∀ e ∈ boxes V X,
@@ -118,14 +118,14 @@ theorem pair_mem_tuple (hb : b ∈ tuples V X v) :
 theorem tuple_apply_mem (hb : b ∈ tuples V X v) (hi : i ∈ v) : apply b i ∈ aleph1In V :=
   apply_mem_codomain (mem_tuples.mp hb).2 hi
 
-theorem fin_sub (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X) : v ⊆ X :=
+theorem fin_sub (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) : v ⊆ X :=
   ((mem_finSubsetsIn_iff hX).mp hv).1
 
-theorem fin_mem (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X) : v ∈ V :=
-  trans (b3FinSubsetsIn_mem hX) hv
+theorem fin_mem (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) : v ∈ V :=
+  trans (finSubsetsIn_mem hX) hv
 
 /-- Tuples can be given by their values. -/
-theorem exists_tuple (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X) {P : ZFSet.{u} → ZFSet.{u} → Prop}
+theorem exists_tuple (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) {P : ZFSet.{u} → ZFSet.{u} → Prop}
     (h : ∀ i ∈ v, ∃ γ ∈ aleph1In V, P i γ) : ∃ b ∈ tuples V X v, ∀ i ∈ v, P i (apply b i) := by
   classical
   obtain ⟨hvX, hvf⟩ := (mem_finSubsetsIn_iff hX).mp hv
@@ -152,7 +152,7 @@ theorem exists_tuple (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X) {P : ZFSet.{
   rw [(hm'.mp (mem_of_func hbf hi)).2]
   exact hP i hi
 
-theorem within_iff (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X) (hw : w ⊆ v)
+theorem within_iff (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hw : w ⊆ v)
     (ht : t ∈ tuples V X v) (hb : b ∈ tuples V X w) :
     Within V X U t ∅ b ↔ ∀ i ∈ w, At U i (apply b i) (apply t i) := by
   constructor
@@ -164,7 +164,7 @@ theorem within_iff (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X) (hw : w ⊆ v)
     obtain ⟨hi, rfl⟩ := (pair_mem_tuple hb).mp hγ
     exact h i hi
 
-theorem inside_iff (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X)
+theorem inside_iff (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X)
     (hb : b ∈ tuples V X v) (he : e ∈ tuples V X v) :
     Inside V X U A b z e ↔ ∀ i ∈ v, InsideAt V U A i (apply b i) z (apply e i) := by
   constructor
@@ -175,7 +175,7 @@ theorem inside_iff (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X)
     obtain ⟨-, rfl⟩ := (pair_mem_tuple he).mp hγ
     exact h i hi
 
-theorem meets_iff (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X) (hb : b ∈ tuples V X v) :
+theorem meets_iff (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hb : b ∈ tuples V X v) :
     Meets V X U A z b ↔ ∀ i ∈ v, ∃ x ∈ aleph1In V, At A i z x ∧ At U i (apply b i) x := by
   constructor
   · exact fun h i hi ↦ h i (fin_sub hX hv hi) _ (tuple_apply_mem hb hi)

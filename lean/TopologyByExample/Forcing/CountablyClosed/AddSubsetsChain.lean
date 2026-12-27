@@ -37,7 +37,7 @@ section AddOmega1Aleph2CC
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Under `CH`, `|cntPartialFunsIn M ω₁ 2| ≤ ℵ₁` inside `M`. -/
-private theorem b2_hasInjectionIn_cntPartialFunsIn_aleph1_two_of_ch (hCH : CHIn M) :
+private theorem hasInjectionIn_cntPartialFunsIn_aleph1_two_of_ch (hCH : CHIn M) :
     HasInjectionIn M (cntPartialFunsIn M (aleph1In M) (zfNat.{u} 2)) (aleph1In M) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
@@ -168,7 +168,7 @@ private theorem b2_hasInjectionIn_cntPartialFunsIn_aleph1_two_of_ch (hCH : CHIn 
     (hasInjectionIn_sUnion_of_aleph1 hFamM hFamInj1 hEachInj1)
 
 /-- Under `CH`, for any `δ ∈ ω₂^M`, `|cntPartialFunsIn M δ 2| ≤ ℵ₁^M`. -/
-theorem b2_hasInjectionIn_cntPartialFunsIn_of_mem_aleph2_of_ch (hCH : CHIn M)
+theorem hasInjectionIn_cntPartialFunsIn_of_mem_aleph2_of_ch (hCH : CHIn M)
     {δ : ZFSet.{u}} (hδ2 : δ ∈ aleph2In M) :
     HasInjectionIn M (cntPartialFunsIn M δ (zfNat.{u} 2)) (aleph1In M) := by
   have hTrans := TransitiveModel.trans (M := M)
@@ -301,9 +301,9 @@ theorem b2_hasInjectionIn_cntPartialFunsIn_of_mem_aleph2_of_ch (hCH : CHIn M)
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
         rwa [hιInj.2 x hx x' hx' y hy1 hxy hx'y]
   exact hasInjectionIn_trans hCδM hC1M h1M ⟨push, hPushM, hPushInj⟩
-    (b2_hasInjectionIn_cntPartialFunsIn_aleph1_two_of_ch hCH)
+    (hasInjectionIn_cntPartialFunsIn_aleph1_two_of_ch hCH)
 
-private theorem b2_addOmega1_cc_bound_D2 (hCH : CHIn M) {F δ₀ : ZFSet.{u}}
+private theorem addOmega1_cc_bound_D2 (hCH : CHIn M) {F δ₀ : ZFSet.{u}}
     (hFM : F ∈ M)
     (hFFunc : ZFSet.IsFunc (aleph2In M) (cntPartialFunsIn M (aleph2In M) (zfNat.{u} 2)) F)
     (hδ₀2 : δ₀ ∈ aleph2In M) :
@@ -319,7 +319,7 @@ private theorem b2_addOmega1_cc_bound_D2 (hCH : CHIn M) {F δ₀ : ZFSet.{u}}
   let Cδ₀ := cntPartialFunsIn M δ₀ (zfNat.{u} 2)
   have hCδ₀M : Cδ₀ ∈ M := cntPartialFunsIn_mem hδ₀M hTwoM
   have hCδ₀Inj1 : HasInjectionIn M Cδ₀ (aleph1In M) :=
-    b2_hasInjectionIn_cntPartialFunsIn_of_mem_aleph2_of_ch hCH hδ₀2
+    hasInjectionIn_cntPartialFunsIn_of_mem_aleph2_of_ch hCH hδ₀2
   let D₂ := ZFSet.sep (fun ξ => ∃ h ∈ Cδ₀, (∃ T ∈ ran F, ZFSet.pair ξ T ∈ F ∧ h ⊆ T) ∧
     ∀ ξ' ∈ ξ, ∀ T' ∈ ran F, ZFSet.pair ξ' T' ∈ F → ¬ (h ⊆ T')) (aleph2In M)
   have hD₂M : D₂ ∈ M := by
@@ -440,7 +440,7 @@ private theorem b2_addOmega1_cc_bound_D2 (hCH : CHIn M) {F δ₀ : ZFSet.{u}}
 
 /-- Builds the `ω₁`-chain `γ : ω₁ → ω₂` closing under domains and restrictions of `F : ω₂ →
 cntPartialFunsIn M ω₂ 2`. -/
-private theorem b2_addOmega1_cc_closing_chain (hCH : CHIn M) {F : ZFSet.{u}}
+private theorem addOmega1_cc_closing_chain (hCH : CHIn M) {F : ZFSet.{u}}
     (hFM : F ∈ M)
     (hFFunc : ZFSet.IsFunc (aleph2In M) (cntPartialFunsIn M (aleph2In M) (zfNat.{u} 2)) F) :
     ∃ γ ∈ TransitiveModel.funsIn M (aleph1In M) (aleph2In M),
@@ -585,7 +585,7 @@ private theorem b2_addOmega1_cc_closing_chain (hCH : CHIn M) {F : ZFSet.{u}}
         (hasInjectionIn_of_subset hW (omega_subset_alephNatIn 1))
     obtain ⟨δ₁, hδ₁2, hδ₁Bound⟩ :=
       exists_bound_of_hasInjectionIn_aleph1_aleph2 hD₁M ZFSet.sep_subset hD₁Inj1
-    obtain ⟨δ₂, hδ₂2, hδ₂Spec⟩ := b2_addOmega1_cc_bound_D2 hCH hFM hFFunc hδ₀2
+    obtain ⟨δ₂, hδ₂2, hδ₂Spec⟩ := addOmega1_cc_bound_D2 hCH hFM hFFunc hδ₀2
     -- Take `y = max(δ₀, δ₁, δ₂) ∈ ω₂`!
     obtain ⟨y, hy2, hδ₀y, hδ₁y, hδ₂y⟩ : ∃ y ∈ aleph2In M, δ₀ ⊆ y ∧ δ₁ ⊆ y ∧ δ₂ ⊆ y := by
       have hMax : ∀ a ∈ aleph2In M, ∀ b ∈ aleph2In M, ∃ c ∈ aleph2In M, a ⊆ c ∧ b ⊆ c := by
@@ -635,7 +635,7 @@ private theorem b2_addOmega1_cc_closing_chain (hCH : CHIn M) {F : ZFSet.{u}}
 
 /-- Reindexes an `ω₂`-indexed antichain of `Add(ω₁, κ)` onto domain `ω₂`, yielding `F : ω₂ →
 cntPartialFunsIn M ω₂ 2` with pairwise disagreeing values. -/
-private theorem b2_addOmega1_cc_reindex_to_aleph2 {κ A e : ZFSet.{u}}
+private theorem addOmega1_cc_reindex_to_aleph2 {κ A e : ZFSet.{u}}
     (hκM : κ ∈ M) (hAM : A ∈ M) (hAAnti : (addOmega1Poset M κ hκM).IsAntichain A)
     (heM : e ∈ M) (heInj : IsInjection (aleph2In M) A e) :
     ∃ F ∈ M, ZFSet.IsFunc (aleph2In M) (cntPartialFunsIn M (aleph2In M) (zfNat.{u} 2)) F ∧
@@ -837,8 +837,8 @@ theorem addOmega1Poset_aleph2_cc_of_ch (hCH : CHIn M) {κ : ZFSet.{u}} (hκM : �
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hTwoM : zfNat.{u} 2 ∈ M := hTrans hW (zfNat_mem_omega 2)
   obtain ⟨e, heM, heInj⟩ := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hAM h1M hNotInj
-  obtain ⟨F, hFM, hFFunc, hFDisj⟩ := b2_addOmega1_cc_reindex_to_aleph2 hκM hAM hAAnti heM heInj
-  obtain ⟨γ, hγFuns, hγMono, hγDom, hγRefl⟩ := b2_addOmega1_cc_closing_chain hCH hFM hFFunc
+  obtain ⟨F, hFM, hFFunc, hFDisj⟩ := addOmega1_cc_reindex_to_aleph2 hκM hAM hAAnti heM heInj
+  obtain ⟨γ, hγFuns, hγMono, hγDom, hγRefl⟩ := addOmega1_cc_closing_chain hCH hFM hFFunc
   obtain ⟨hγM, hγFunc⟩ := (TransitiveModel.mem_funsIn h1M h2M).mp hγFuns
   -- `γStar = sUnion (ran γ) ∈ ω₂`.
   have hRanγInj1 : HasInjectionIn M (ran γ) (aleph1In M) :=
