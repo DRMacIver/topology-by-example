@@ -8,11 +8,13 @@ module
 public import TopologyByExample.Theorems.HigmanCores.FirstWing
 
 /-!
-# The Higman orders at the ends of the cylinder diagram
+# The Higman order and its ten contractions on one crown
 
-The ten positions on the first crown give ten modified Higman orders.
-Index ten denotes the unmodified order. Cyclically permuting the four
-generators and relators transports these cases to all four crowns.
+Index ten is the 97-point finite model of the presentation complex of
+Higman's group. For i < 10, order i is obtained from it by merging
+edge i of the first coned crown and its two endpoints into one minimum,
+and taking the order generated. This quotient has 95 points and need
+not have the homotopy type of the original.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

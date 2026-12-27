@@ -15,9 +15,8 @@ import Mathlib.Tactic.FinCases
 /-!
 # Fixed points on the eleven Higman orders
 
-The fixed-point argument for a contracted cylinder diagram can use
-either wing. Here all ten modified orders and the original order are
-treated together.
+All ten contracted orders and the original 97-point order have the
+fixed-point property.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
