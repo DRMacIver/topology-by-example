@@ -720,6 +720,25 @@ def test_conditional_cardinal_computations_pass_their_axioms(real_kb_engine: Que
     assert "(TopologyByExample.FilippovSphere.cardinality h_ax0)" in under_ch["proof"]["lean"]
 
 
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "predicate,product",
+    [
+        ("~t0", "cantor-cube-two-to-c-times-indiscrete-pair"),
+        ("locally-relatively-compact", "diagonal-sequence-line-times-chen"),
+        ("injectively-path-connected", "gap-grid-times-l1"),
+    ],
+)
+def test_named_product_proofs_import_both_factors(real_content, real_kb_engine, predicate, product):
+    result = real_kb_engine.run(f"{predicate}({product})", sweep_axioms=False, timeout_ms=5000)
+    assert result["status"] == "yes"
+    lines = result["proof"]["lean"].splitlines()
+    assert "import TopologyByExample" not in lines
+    for factor in real_content.spaces[product].args:
+        module = real_content.spaces[factor].lean["module"]
+        assert f"import {module}" in lines
+
+
 def _run_queries_parallel(engine: QueryEngine, specs: list[tuple[str, dict]]) -> dict[tuple[str, tuple], dict]:
     """Run independent read-only queries against ``engine`` concurrently (Rust releases the GIL)."""
     from concurrent.futures import ThreadPoolExecutor
