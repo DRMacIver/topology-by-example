@@ -18049,8 +18049,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 5 (Weiss), Question C1, p. 81",
-      "axioms_or_forcing_note": "Foundational topological Ramsey problem; every space of cardinality ≤ c fails even for 2 colors via Bernstein-type partitions, while existence of an arbitrary regular T_1 witness in ZFC is open.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported independent of ZFC: under V = L every Hausdorff space has a 2-colouring with no monochromatic copy of the Cantor set (W. Weiss), while a consistent positive answer from a supercompact cardinal is reported from Shelah (reported in issue #47 via later accounts; not verified here); not yet formalised here.",
+      "axioms_or_forcing_note": "Constructibility rules out a regular T₁ witness. The published positive consistency argument assumes a supercompact cardinal.",
+      "status_notes": "Weiss's negative direction is formalised under V = L. Every Hausdorff space admits a two-colouring splitting every embedded Cantor set. The same conclusion holds in ZFC for spaces of size at most ℵ_ω. Shelah, On Arhangelskii’s problem, arXiv:math/9906025, Conclusion 2.4, gives a positive consistency result from a supercompact cardinal. That direction is not formalised here.",
       "rank": 520,
       "id": "TBE-OP-0520"
     },
@@ -23914,7 +23914,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 5 (Weiss), Question C2, p. 82",
       "axioms_or_forcing_note": "Metrizable version of Weiss's Cantor-set topological partition arrow problem.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported not provable in ZFC: under V = L every Hausdorff space has a 2-colouring with no monochromatic copy of the Cantor set (W. Weiss) (reported in issue #47 via later accounts; not verified here); not yet formalised here.",
+      "status_notes": "Weiss's negative direction is formalised under V = L. Every Hausdorff space admits a two-colouring splitting every embedded Cantor set. The same conclusion holds in ZFC for spaces of size at most ℵ_ω. Whether a metrizable witness can consistently exist remains unsettled here.",
       "rank": 727,
       "id": "TBE-OP-0727"
     },
