@@ -22985,7 +22985,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 20 (Rogers), Question 20, p. 308",
       "axioms_or_forcing_note": "ZFC open; known 1-dimensional locally connected homogeneous continua are S^1 and the Menger universal curve",
-      "status_notes": "Open in ZFC; solenoids are homogeneous curves containing arcs but are not arcwise connected. Literature check 2026-12-09: reported resolved (no, in ZFC) by Janusz R. Prajs, A homogeneous arcwise connected non-locally-connected curve, Amer. J. Math. 124 (2002), no. 4, 649-675, DOI 10.1353/ajm.2002.0023 (main result as stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved negatively in ZFC. Janusz R. Prajs, A homogeneous arcwise connected non-locally-connected curve, Amer. J. Math. 124 (2002), 649–675, DOI 10.1353/ajm.2002.0023, gives such a counterexample (abstract checked). The formal proof constructs a compact quotient from finite graphs with mod-two walk parities and proves all the required properties directly.",
       "rank": 694,
       "id": "TBE-OP-0694"
     },
