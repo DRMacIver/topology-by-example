@@ -3,7 +3,7 @@ name: The diamond row space
 family: diamond-row-powers
 requires: [diamond]
 hypothesis: [finite]
-hypothesis_phrase: '$J$ consists of one index'
+hypothesis_phrase: '$J$ is finite, here a singleton'
 witness:
   C: 'TopologyByExample.DiamondRows.Construction.ofDiamond required_pos_diamond'
   J: 'Unit'

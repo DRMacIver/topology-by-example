@@ -3,7 +3,7 @@ name: The square of the diamond row space
 family: diamond-row-powers
 requires: [diamond]
 hypothesis: [finite]
-hypothesis_phrase: '$J$ has two elements'
+hypothesis_phrase: '$J$ is finite, here a two-element set'
 witness:
   C: 'TopologyByExample.DiamondRows.Construction.ofDiamond required_pos_diamond'
   J: 'Fin 2'
