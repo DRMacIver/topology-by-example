@@ -34,7 +34,11 @@ class CardinalTables:
                                     "novak-cofinite-extension-square", "countable-power-novak-cofinite-extension")},
     }
     functions = cf.FUNCTIONS
-    domain_labels = cf.DOMAIN_LABELS
+    domain_labels = {
+        **cf.DOMAIN_LABELS,
+        "functionally-hausdorff": "functional Hausdorffness",
+        "urysohn": "the Urysohn axiom",
+    }
     unfloored_functions = cf.UNFLOORED
     symbols = cf.SYMBOLS
     orders = cf.ORDERS

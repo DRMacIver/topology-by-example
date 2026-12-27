@@ -207,6 +207,9 @@ def test_separation_domains():
         p = infer(frozenset({"t1", "~t2", "first-countable"}))
         assert p.values["pseudocharacter"].exact == "aleph0"
         assert p.values["closedPseudocharacter"].domain == "Undefined outside T₂"
+        assert p.values["iWeight"].domain == "Functional Hausdorffness unknown"
+        assert infer(frozenset({"~functionally-hausdorff"})).values["iWeight"].domain == (
+            "Undefined outside functionally Hausdorff spaces")
         assert p.order.binary("countable-closed-pseudocharacter") is None
         q = infer(frozenset({"t1", "t2", "lindelof", "gdelta-points"}))
         assert q.order.binary("countable-closed-pseudocharacter")

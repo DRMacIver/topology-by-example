@@ -2345,8 +2345,12 @@ def _domain_values(facts: frozenset[str], values: dict[str, Value]) -> dict[str,
     for name, domain in DOMAINS.items():
         if domain not in facts:
             label = DOMAIN_LABELS[domain]
-            values[name] = Value(domain=f"Undefined outside {label}" if "~" + domain in facts
-                                 else f"{label} status unknown")
+            if "~" + domain in facts:
+                values[name] = Value(domain=f"Undefined outside {label}")
+            elif domain == "functionally-hausdorff":
+                values[name] = Value(domain="Functional Hausdorffness unknown")
+            else:
+                values[name] = Value(domain=f"{label} status unknown")
     return values
 
 
