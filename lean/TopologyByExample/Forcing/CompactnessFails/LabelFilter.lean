@@ -184,7 +184,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
     rcases hm with ⟨-, h'⟩ | ⟨h', -⟩
     exacts [h', (h' (hset _ hKN (hβK (hFβ c (hFm.mpr (.inr (.inl rfl)))))
       (hβK (hFβ e (hFm.mpr (.inr (.inr rfl))))))).elim]
-  obtain ⟨H, hH, hHs, hHd, hHm⟩ := I.exists_stage_filter hb hbf isLimitOrdinal_aleph2In.2.2 hα
+  obtain ⟨H, hH, hHs, hHd, hHm⟩ := I.exists_stage_filter hb hbf hα
     (h.good hdW hα) hG hR.symm
   have hoW : aleph1In M.carrier ⊆ I.W := isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
   have hpad {ξ a : ZFSet.{u}} (ha : a ∈ aleph1In M.carrier) :

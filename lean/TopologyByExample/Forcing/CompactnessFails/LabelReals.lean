@@ -100,7 +100,7 @@ theorem not_meagreUniformity_and_not_meagreCovering {J : ZFSet.{u}} (hJM : J ∈
         ext p
         exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, I.conds_mono (trans I.L_mem hγ)
           (trans I.L_mem hβ) hle h.2⟩, h.2⟩⟩)
-  obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.exists_stage_filter hb hbf isLimitOrdinal_aleph2In.2.2 hβ
+  obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.exists_stage_filter hb hbf hβ
     (h.good hdW hβ) hG rfl
   obtain ⟨e, he, hc⟩ := h.exists_isCopy hdW hβ h0 _ hK
   obtain ⟨S, hS, h⟩ := exists_stems hc (hMK hL) (hMK I.W_mem) he hKG hH hHO hdir hgen

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Lift
-public import TopologyByExample.Forcing.CompactnessFails.WideChain
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentTree.Iteration

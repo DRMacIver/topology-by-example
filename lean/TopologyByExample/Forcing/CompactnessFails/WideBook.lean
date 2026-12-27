@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactnessFails.WideChain
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.CompactnessFails.WideRecursion
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Recursion
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!
@@ -288,11 +288,11 @@ theorem mem_evalRel_iff {F G : ZFSet.{u}}
     pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hz)
   constructor
   · intro h
-    obtain ⟨hz, t, ht, hG⟩ := ZFSet.mem_sep.mp h
+    obtain ⟨hz, t, ht, hG⟩ := mem_nameValue.mp h
     exact ⟨by simpa only [ZFSet.mem_prod] using hz, _, mem_ran.mpr ⟨z, ha hz⟩, ha hz, t, ht, hG⟩
   · rintro ⟨⟨a, h1, b, h2, rfl⟩, A, -, hA, t, ht, hG⟩
     have hz := ZFSet.pair_mem_prod.mpr ⟨h1, h2⟩
-    exact ZFSet.mem_sep.mpr ⟨hz, t, (isFunction_of_isFunc hf).2 _ _ _ hA (ha hz) ▸ ht, hG⟩
+    exact mem_nameValue.mpr ⟨hz, t, (isFunction_of_isFunc hf).2 _ _ _ hA (ha hz) ▸ ht, hG⟩
 
 /-- The names for the assignment `F, G, W, p, α, α, …`. -/
 def fnames (P F O p a : ZFSet.{u}) : ℕ → ZFSet.{u} :=
@@ -463,7 +463,7 @@ theorem exists_name_of_subset {α : ZFSet.{u}}
     ZFSet.ext fun z => ?_⟩
   constructor
   · intro hz
-    obtain ⟨ξ', hξ', ξ, hξ, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hz)
+    obtain ⟨ξ', hξ', ξ, hξ, rfl⟩ := ZFSet.mem_prod.mp (nameValue_subset hz)
     obtain ⟨_, _, t, htF, htG⟩ := I.mem_eval.mp hz
     rw [← hREq]
     exact (hFIff _ (ZFSet.pair_mem_prod.mpr ⟨hξ', hξ⟩) G hG).mpr ⟨t, htF,
@@ -563,7 +563,7 @@ theorem glue {A f : ZFSet.{u}} (hc : HasCCC M.carrier (I.before hb hbf hα))
   obtain ⟨w, hw, q, hq, hwq⟩ := FSBook.meets hK hK.one_mem hAM fun v hv _ ↦ hm v hv
   have hqK : q ∈ K := hK.upward hw (hAa.1 hq) hwq
   refine ⟨q, hqK, hq, ZFSet.ext fun z ↦ ?_⟩
-  simp only [eval, ZFSet.mem_sep]
+  simp only [eval, mem_nameValue]
   refine and_congr_right fun hz ↦ ?_
   obtain ⟨hFz, h1, h2⟩ := hg z hz
   constructor

@@ -54,13 +54,9 @@ theorem SplitsSmall.large (h : SplitsSmall N) : ContinuumGtAleph2In N := by
   exact (ZFSet.mem_sdiff.mp hm).2 (ZFSet.mem_sdiff.mp hm).1
 
 /-- Width ω₁ and length ω₃. -/
-noncomputable def narrow (N : Set ZFSet.{u}) [TransitiveModel N] : Frame N where
-  W := aleph1In N
-  L := aleph3In N
-  W_mem := aleph1In_mem
-  L_mem := aleph3In_mem
-  L_ord := isOrdinal_aleph3In
-  zero := omega_subset_aleph1In ZFSet.omega_zero
+noncomputable def narrow (N : Set ZFSet.{u}) [TransitiveModel N] : Frame N :=
+  .allPreorders (W := aleph1In N) (L := aleph3In N) aleph1In_mem aleph3In_mem isOrdinal_aleph3In
+    (omega_subset_aleph1In ZFSet.omega_zero)
 
 variable {M : CTM.{u}}
 

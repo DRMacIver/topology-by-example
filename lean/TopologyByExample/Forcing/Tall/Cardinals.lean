@@ -30,13 +30,9 @@ namespace TopologyByExample.Forcing.Tall
 open TransitiveModel
 
 /-- The width and length of the iteration. -/
-def frame (N : Set ZFSet.{u}) [TransitiveModel N] : Frame N where
-  W := aleph2In N
-  L := aleph3In N
-  W_mem := aleph2In_mem
-  L_mem := aleph3In_mem
-  L_ord := isOrdinal_aleph3In
-  zero := omega_subset_alephNatIn 2 ZFSet.omega_zero
+def frame (N : Set ZFSet.{u}) [TransitiveModel N] : Frame N :=
+  .allPreorders (W := aleph2In N) (L := aleph3In N) aleph2In_mem aleph3In_mem isOrdinal_aleph3In
+    (omega_subset_alephNatIn 2 ZFSet.omega_zero)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 

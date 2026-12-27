@@ -116,7 +116,7 @@ theorem poset_trunc (hb : book ∈ M) (hαM : α ∈ M)
       obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp
         ((fsIterPoset M book hb hbf γ hγ).le_subset hz)
       exact (hiff p q).mpr hz
-  unfold fsIterPoset
+  dsimp only [fsIterPoset, Frame.poset]
   simp only [hle]
 
 end Truncate

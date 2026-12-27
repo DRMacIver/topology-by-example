@@ -89,7 +89,7 @@ theorem Book.martin (h : Book I hb hbf raw) (hw : I.W = aleph3In M.carrier)
   have hu := (h α hα).2 _ hK
   rw [he] at hu
   have hused := (hu.resolve_right fun hn ↦ hn.1 (hr.restrict hKN)).2
-  obtain ⟨H, hH, -, hdir, hmeet⟩ := I.exists_stage_filter hb hbf hlim.2.2 hα
+  obtain ⟨H, hH, -, hdir, hmeet⟩ := I.exists_stage_filter hb hbf hα
     (h.good hα) hG hused.symm
   refine ⟨H ∩ c, inter_mem hH (hKN (hsub hc)), fun _ hx ↦ (ZFSet.mem_inter.mp hx).2,
     directed h0 hr hdir, fun i hi ↦ ?_⟩

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactnessFails.WideOrder
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.CompactnessFails.WideLevels
 
 /-!

@@ -122,7 +122,7 @@ stage. -/
 theorem poset_congr {B B' : Book M} {α : ZFSet.{u}} (hα : B.Index α)
     (h : ∀ β ∈ α, apply B'.f β = apply B.f β) : B'.poset hα = B.poset hα := by
   have h := fsIterLe_congr hα h
-  unfold poset fsIterPoset
+  dsimp only [poset, fsIterPoset]
   congr 1
 
 /-- **Forcing first-order statements about named relations.** The conditions which force a statement

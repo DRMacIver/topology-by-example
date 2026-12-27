@@ -161,7 +161,7 @@ theorem Policy.meets_earlier (h : Policy I hb hbf raw A) (hl : Long I)
   have hu := h.choose α hα _ hK
   rw [he, hread α hα hγα] at hu
   have hused := hu (hlate α hα hξα)
-  obtain ⟨H, hH, hHW, hdir, hmeet⟩ := I.exists_stage_filter hb hbf hl.lim.2.2 hα
+  obtain ⟨H, hH, hHW, hdir, hmeet⟩ := I.exists_stage_filter hb hbf hα
     (h.good α hα) hG hused.symm
   exact ⟨H, hH, hHW, hdir, fun D hD ↦ hmeet D (hEK hD)⟩
 

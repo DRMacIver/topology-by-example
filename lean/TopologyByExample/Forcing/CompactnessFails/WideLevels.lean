@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.Levels
-public import TopologyByExample.Forcing.CompactnessFails.WideCond
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Iterations of length `ω₁` with a large continuum
@@ -142,13 +142,9 @@ private theorem section_mem {N : Set ZFSet.{u}} [TransitiveModel N] {A Q f g : Z
 namespace Frame
 
 /-- The frame of an iteration of length `ω₁` whose iterands are posets on `ω₂`. -/
-def short (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M where
-  W := aleph2In M
-  L := aleph1In M
-  W_mem := aleph2In_mem
-  L_mem := aleph1In_mem
-  L_ord := isOrdinal_aleph1In
-  zero := omega_subset_alephNatIn 2 ZFSet.omega_zero
+def short (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M :=
+  .allPreorders (W := aleph2In M) (L := aleph1In M) aleph2In_mem aleph1In_mem isOrdinal_aleph1In
+    (omega_subset_alephNatIn 2 ZFSet.omega_zero)
 
 /-- The stages have size at most `ℵ₂`. -/
 theorem hasInjectionIn_conds_short {M : Set ZFSet.{u}} [TransitiveModel M] {α : ZFSet.{u}}

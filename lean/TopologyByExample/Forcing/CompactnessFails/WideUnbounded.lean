@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
-public import TopologyByExample.Forcing.CompactnessFails.WideCond
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.HechlerIteration.Preserve
 
 /-!

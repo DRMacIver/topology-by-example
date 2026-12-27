@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactnessFails.WideCond
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.NarrowColumns.ChainCondition
 public import TopologyByExample.Forcing.NarrowColumns.Iterations
 import TopologyByExample.Crosswalk.AssertDecl

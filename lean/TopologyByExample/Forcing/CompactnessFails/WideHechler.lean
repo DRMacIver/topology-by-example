@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
-public import TopologyByExample.Forcing.CompactnessFails.WideCond
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.PartitionTight.Uniform

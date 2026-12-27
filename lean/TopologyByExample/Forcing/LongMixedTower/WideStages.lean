@@ -37,13 +37,9 @@ open TransitiveModel CompactnessFails
 namespace Frame
 
 /-- The frame of an iteration of length `ω₂` whose iterands are posets on `ω₂`. -/
-def wide (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M where
-  W := aleph2In M
-  L := aleph2In M
-  W_mem := aleph2In_mem
-  L_mem := aleph2In_mem
-  L_ord := isOrdinal_aleph2In
-  zero := omega_subset_alephNatIn 2 ZFSet.omega_zero
+def wide (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M :=
+  .allPreorders (W := aleph2In M) (L := aleph2In M) aleph2In_mem aleph2In_mem isOrdinal_aleph2In
+    (omega_subset_alephNatIn 2 ZFSet.omega_zero)
 
 /-- The stages have size at most `ℵ₂`. -/
 theorem hasInjectionIn_conds_wide {M : Set ZFSet.{u}} [TransitiveModel M] {α : ZFSet.{u}}

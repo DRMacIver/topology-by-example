@@ -64,5 +64,4 @@ theorem eq_succ_of_notMem {α β : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) (hβ : 
   · exact (ZFSet.mem_irrefl _ hβ).elim
   · exact (ZFSet.mem_irrefl _ (hα.isTransitive _ hβ he)).elim
 
-
 end TopologyByExample.Forcing

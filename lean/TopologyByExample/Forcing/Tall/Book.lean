@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Iteration
-public import TopologyByExample.Forcing.CompactnessFails.WideChain
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 import TopologyByExample.Forcing.LongMixedTower.WidePad
 import TopologyByExample.Forcing.LongMixedTower.WideParam

@@ -119,7 +119,7 @@ private theorem catchesLabelled_succ {d : EscapeData.{u}} (hd : d.In M.carrier)
   have hR : R ∈ (M.extend _ hK).carrier := hRe ▸
     I.eval_mem_ext hMK hF (genericSet_mem_genericExtension _ hK.toIsFilter)
   obtain ⟨hrefl, htop, htr⟩ := (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ) hF).mp
-    hgood _ hK
+    (I.good_preorder hgood) _ hK
   have hB := hB _ hK
   change ∀ ξ ∈ I.W, ZFSet.pair ξ ξ ∈ I.eval (apply book β)
     (genericSet (I.before hb hbf hβ) (I.res G β)) at hrefl
