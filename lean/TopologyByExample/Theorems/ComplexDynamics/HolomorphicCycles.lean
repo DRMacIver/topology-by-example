@@ -30,6 +30,16 @@ namespace TopologyByExample
 
 variable {c z : ℂ} {p : ℕ}
 
+/-- An iterate of a holomorphic marking varies holomorphically. -/
+theorem differentiableOn_iterate_quadraticSection {g : ℂ → ℂ} {U : Set ℂ}
+    (hg : DifferentiableOn ℂ g U) (n : ℕ) :
+    DifferentiableOn ℂ (fun b ↦ (quadraticMap b)^[n] (g b)) U := by
+  induction n with
+  | zero => exact hg
+  | succ n ih =>
+    simp only [iterate_succ_apply']
+    exact (ih.pow 2).add differentiableOn_id
+
 /-- A periodic Julia point has multiplier of modulus at least one. -/
 theorem one_le_norm_deriv_of_periodic_julia (hp : 0 < p) (hz : z ∈ juliaSet c)
     (ht : IsPeriodicPt (quadraticMap c) p z) :

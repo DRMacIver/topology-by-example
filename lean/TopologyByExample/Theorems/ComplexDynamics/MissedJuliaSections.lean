@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ComplexDynamics.HolomorphicJuliaSections
+public import TopologyByExample.Theorems.ComplexDynamics.HolomorphicCycles
 import TopologyByExample.Theorems.ComplexDynamics.JuliaBackwardTopology
 import TopologyByExample.Theorems.FiniteOrbits
 import TopologyByExample.Theorems.ComponentAccumulation
@@ -37,7 +38,8 @@ theorem exists_julia_section_avoiding_orbit (z : ℂ) (hv : IsOpen V)
     ∃ U ∈ 𝓝 c, ∃ (s : ℂ → ℂ) (n : ℕ), DifferentiableOn ℂ s U ∧ s c ∉ S ∧
       s c ∉ range (fun j : ℕ ↦ (quadraticMap c)^[j] z) ∧
       ∀ b ∈ U, s b ∈ juliaSet b ∩ V ∧
-        IsPeriodicPt (quadraticMap b) 2 ((quadraticMap b)^[n] (s b)) := by
+        IsPeriodicPt (quadraticMap b) 2 ((quadraticMap b)^[n] (s b)) ∧
+        1 < ‖deriv ((quadraticMap b)^[2]) ((quadraticMap b)^[n] (s b))‖ := by
   obtain ⟨x, hx, hxv⟩ := hn
   have hi := infinite_inter_of_mem_derivedSet
     ((perfect_juliaSet c).preperfect x hx) (hv.mem_nhds hxv)
@@ -54,8 +56,14 @@ theorem exists_julia_section_avoiding_orbit (z : ℂ) (hv : IsOpen V)
     exists_holomorphic_julia_section (hv.inter hd.isClosed.isOpen_compl) hne
   have h₀ := h c (mem_of_mem_nhds hu)
   have hsc : s c ∉ D := h₀.1.2.2
-  refine ⟨U, hu, s, n, he, fun h' ↦ hsc (hsd h'), ?_, fun b hb ↦
-    ⟨⟨(h b hb).1.1, (h b hb).1.2.1⟩, (h b hb).2⟩⟩
+  refine ⟨interior U, interior_mem_nhds.mpr hu, s, n, he.mono interior_subset,
+    fun h' ↦ hsc (hsd h'), ?_, fun b hb ↦ ?_⟩
+  case refine_2 =>
+    obtain ⟨⟨hj, hv', -⟩, ht⟩ := h b (interior_subset hb)
+    refine ⟨⟨hj, hv'⟩, ht, one_lt_norm_deriv_of_holomorphic_periodic_julia
+      (mem_interior_iff_mem_nhds.mp hb) (differentiableOn_iterate_quadraticSection he n)
+      two_pos (fun d hd ↦ ?_)⟩
+    exact ⟨(iterate_quadraticMap_mem_juliaSet_iff n).mpr (h d hd).1.1, (h d hd).2⟩
   rintro ⟨j, hj⟩
   apply hsc
   refine ho ?_ ⟨j, hj⟩
@@ -73,7 +81,8 @@ theorem exists_pair_julia_sections_avoiding_orbit (z : ℂ) (hv : IsOpen V)
       (∀ d ∈ U, b d ≠ a d) ∧
       (∀ j : ℕ, (quadraticMap c)^[j] z ≠ a c ∧ (quadraticMap c)^[j] z ≠ b c) ∧
       ∀ d ∈ U, ∀ y ∈ ({a d, b d} : Set ℂ), y ∈ juliaSet d ∩ V ∧
-        ∃ n, IsPeriodicPt (quadraticMap d) 2 ((quadraticMap d)^[n] y) := by
+        ∃ n, IsPeriodicPt (quadraticMap d) 2 ((quadraticMap d)^[n] y) ∧
+          1 < ‖deriv ((quadraticMap d)^[2]) ((quadraticMap d)^[n] y)‖ := by
   obtain ⟨U, hu, a, k, ha, -, hma, hea⟩ :=
     exists_julia_section_avoiding_orbit z hv hn finite_empty
   obtain ⟨W, hw, b, l, hb, hne, hmb, heb⟩ :=

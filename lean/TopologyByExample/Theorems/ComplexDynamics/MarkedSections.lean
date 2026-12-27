@@ -42,15 +42,6 @@ theorem quadraticSectionLocus_const (z : ℂ) :
 theorem isClosed_quadraticSectionLocus (hg : Continuous g) : IsClosed (quadraticSectionLocus g) :=
   isClosed_graph_filledJuliaSet.preimage (continuous_id.prodMk hg)
 
-/-- An iterate of a holomorphic marking varies holomorphically. -/
-theorem differentiableOn_iterate_quadraticSection (hg : DifferentiableOn ℂ g U) (n : ℕ) :
-    DifferentiableOn ℂ (fun b ↦ (quadraticMap b)^[n] (g b)) U := by
-  induction n with
-  | zero => exact hg
-  | succ n ih =>
-    simp only [iterate_succ_apply']
-    exact (ih.pow 2).add differentiableOn_id
-
 /-- Nearby distinct parameters with a late visit to an open set
 meeting the Julia set and a marked orbit eventually of period dividing two. -/
 theorem exists_late_quadraticSection_visit (hu : U ∈ 𝓝 c) (hg : DifferentiableOn ℂ g U)
@@ -58,7 +49,8 @@ theorem exists_late_quadraticSection_visit (hu : U ∈ 𝓝 c) (hg : Differentia
     (hv : IsOpen V) (hj : (juliaSet c ∩ V).Nonempty) (N : ℕ) :
     ∃ b ∈ U, b ≠ c ∧ g b ∈ juliaSet b ∧
       (∃ j ≥ N, (quadraticMap b)^[j] (g b) ∈ V) ∧
-      ∃ n, IsPeriodicPt (quadraticMap b) 2 ((quadraticMap b)^[n] (g b)) := by
+      ∃ n, IsPeriodicPt (quadraticMap b) 2 ((quadraticMap b)^[n] (g b)) ∧
+        1 < ‖deriv ((quadraticMap b)^[2]) ((quadraticMap b)^[n] (g b))‖ := by
   obtain ⟨W, hw, a, d, ha, hd, hs, hm, ht⟩ :=
     exists_pair_julia_sections_avoiding_orbit (g c) hv hj
   obtain ⟨b, ⟨hb, hb'⟩, hne, j, hj', he⟩ :=
