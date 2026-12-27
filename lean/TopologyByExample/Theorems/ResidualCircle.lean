@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CircleTurns
-public import Mathlib.Topology.GDelta.Basic
+public import TopologyByExample.Theorems.ResidualAvoidance
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Connected.Clopen
@@ -29,22 +29,6 @@ David R. MacIver.
 open Filter Metric Set Topology
 
 namespace TopologyByExample
-
-/-- In a nontrivial preconnected T₁ space the complement of any
-countable set is residual. -/
-theorem compl_mem_residual_of_preconnected {X : Type*} [TopologicalSpace X]
-    [PreconnectedSpace X] [T1Space X] [Nontrivial X] {S : Set X} (hs : S.Countable) :
-    Sᶜ ∈ residual X := by
-  have : Countable S := hs.to_subtype
-  have ho (x : X) : Dense ({x}ᶜ : Set X) := by
-    rw [dense_compl_singleton_iff_not_open]
-    intro h
-    have he := IsClopen.eq_univ ⟨isClosed_singleton, h⟩ (singleton_nonempty x)
-    obtain ⟨y, hy⟩ := exists_ne x
-    exact hy (show y ∈ ({x} : Set X) by rw [he]; trivial)
-  have h : (⋂ x : S, {x.val}ᶜ) ∈ residual X :=
-    countable_iInter_mem.mpr fun x ↦ residual_of_dense_open isOpen_compl_singleton (ho x.val)
-  exact mem_of_superset h fun x hx hh ↦ mem_iInter.mp hx ⟨x, hh⟩ rfl
 
 /-- The points of finite multiplicative order are dense on the circle. -/
 theorem dense_isOfFinOrder_sphere :
