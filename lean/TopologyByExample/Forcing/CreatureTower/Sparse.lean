@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Avoid
+public import TopologyByExample.Forcing.Mathias.CoidealAvoid
 public import TopologyByExample.Forcing.CreatureTower.Step
 public import TopologyByExample.Forcing.CreatureQSet.Class
 import TopologyByExample.Forcing.MixedIteration.Basic
@@ -134,7 +134,7 @@ section Sparse
 
 variable (N : CTM.{u}) {L W : Set ZFSet.{u}} [TransitiveModel L] [TransitiveModel W]
   {H : ZFSet.{u}} {hH : Coideal N.carrier H} {G : Set ZFSet.{u}}
-  (hG : IsGeneric (towerPoset hH) G) {𝒳 g : ZFSet.{u}}
+  (hG : IsGeneric (coidealPoset hH) G) {𝒳 g : ZFSet.{u}}
 
 omit [TransitiveModel L] in
 /-- **Sparse agreement.** If a larger model localizes functions along the generic set, then the
@@ -150,8 +150,8 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
       ∃ m ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, m ⊆ n →
         apply x (apply (real N.carrier G) n) ≠ apply g n := by
   have hω : ZFSet.omega.{u} ∈ W := omega_mem
-  have hrV := (mem_omegaFunsIn.mp (real_mem_extend N hH hG)).1
-  have hrf := isFunc_real hG
+  have hrV := (mem_omegaFunsIn.mp (Coideal.real_mem_omegaFunsIn N hH hG)).1
+  have hrf := Coideal.isFunc_real hG
   have hrW := hNW hrV
   have hri := isFunction_of_isFunc hrf
   obtain ⟨hgW, hgf⟩ := mem_omegaFunsIn.mp hg
@@ -164,7 +164,7 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
   choose ρ hρ using hrn
   have hρa (n : ℕ) : apply r (zfNat n) = zfNat (ρ n) := apply_eq_of_mem hri (hρ n)
   have hρm : StrictMono ρ := strictMono_nat_of_lt_succ fun n ↦ by
-    have := real_strictMono hG (zfNat_mem_omega (n + 1)) (zfNat_mem_iff.mpr n.lt_succ_self)
+    have := Coideal.real_strictMono hG (zfNat_mem_omega (n + 1)) (zfNat_mem_iff.mpr n.lt_succ_self)
     rw [hρa, hρa] at this
     exact zfNat_mem_iff.mp this
   have hρi {n a : ZFSet.{u}} (h : ZFSet.pair n a ∈ r) : ∃ i : ℕ, n = zfNat i ∧ a = zfNat (ρ i) := by
@@ -261,7 +261,7 @@ theorem exists_avoiding (hLN : L ⊆ N.carrier) (hNW : (N.extend _ hG).carrier �
     ⟨fun h ↦ (hAi.mp (mem_dom.mp h).choose_spec).1, fun h ↦ mem_dom.mpr ⟨_, hAi.mpr ⟨h, rfl⟩⟩⟩
   have hAa {n} (hn : n ∈ ZFSet.omega) : apply A n = sl n := apply_eq_of_mem hAf (hAi.mpr ⟨hn, rfl⟩)
   obtain ⟨U, hU, hUf, hUv⟩ := exists_stemWidth (V := N.carrier) ⟨hLN hγ.mem, hγ.func, hγ.val⟩
-  obtain ⟨C, hC, -, hCc, hav⟩ := avoid N hG h𝒳 hsub hbd hsep hA hAf hAd hU hUf fun n hn ↦ by
+  obtain ⟨C, hC, -, hCc, hav⟩ := Coideal.avoid N hG h𝒳 hsub hbd hsep hA hAf hAd hU hUf fun n hn ↦ by
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     rw [hAa hn]
     refine ⟨fun m hm ↦ ?_, fun t ht hd htr ↦ ?_⟩

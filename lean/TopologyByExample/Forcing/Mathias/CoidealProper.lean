@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Decide
+public import TopologyByExample.Forcing.Mathias.CoidealDecide
 public import TopologyByExample.Forcing.FilterMiller.Param
 import TopologyByExample.Forcing.LaverHitting.Fusion
 
@@ -24,9 +24,9 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing.Mathias
 
-open TransitiveModel Mathias PPointLimit
+open TransitiveModel PPointLimit
 open LaverHitting (definable2_predense)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {H K s t v A B D X Y f p q r k m θ : ZFSet.{u}}
@@ -47,10 +47,10 @@ theorem exists_closed (hH : Coideal V H) :
     ∃ c ∈ V, ∀ θ K, Model V θ K → c ∈ K → Closed V H K := by
   have hF : finSeqs ZFSet.omega.{u} ∈ V := finSeqs_mem_of_mem omega_mem
   have hHV := hH.mem
-  have hP := (towerPoset hH).P_mem
+  have hP := (coidealPoset hH).P_mem
   obtain ⟨T₁, h₁, hT₁⟩ := code_sections (V := V) (domains := [H, ZFSet.omega]) omega_mem
     (by simp [hHV, omega_mem]) (R := fun ν ↦ ν 0 ∈ ν 1 ∧ ν 2 ∈ ν 0) (by zfdef)
-  obtain ⟨T₂, h₂, hT₂⟩ := code_sections (V := V) (domains := [(towerPoset hH).P,
+  obtain ⟨T₂, h₂, hT₂⟩ := code_sections (V := V) (domains := [(coidealPoset hH).P,
     finSeqs ZFSet.omega]) omega_mem (by simp [hP, hF])
     (R := fun ν ↦ snoc (ν 2) (ν 0) ∈ ν 1) (by zfdef [dt_snoc (N := V) (.var 2) (.var 0)])
   refine ⟨_, pair_mem hF (pair_mem h₁ h₂), fun θ K hm hK ↦ ?_⟩
@@ -79,8 +79,8 @@ theorem Closed.fusion (hH : Coideal V H) (hcl : Closed V H K) (h : HCond V H s A
     (hs : ∀ n, HHereditary V H s A (R n))
     (hd : ∀ n : ℕ, ∀ t X, Node s A t → HCond V H t X → X ∈ K → X ⊆ A →
       ∃ Y ∈ H, Y ∈ K ∧ Y ⊆ X ∧ R (zfNat n) t Y) :
-    ∃ B, HCond V H s B ∧ B ⊆ A ∧ ∀ (n : ℕ) r, (towerPoset hH).Le r (code s B) →
-      ∃ t X, HCond V H t X ∧ (towerPoset hH).Le (code t X) r ∧ Node s A t ∧ X ⊆ A ∧
+    ∃ B, HCond V H s B ∧ B ⊆ A ∧ ∀ (n : ℕ) r, (coidealPoset hH).Le r (code s B) →
+      ∃ t X, HCond V H t X ∧ (coidealPoset hH).Le (code t X) r ∧ Node s A t ∧ X ⊆ A ∧
         R (zfNat n) t X := by
   let R' (n t X : ZFSet.{u}) := ∀ i ∈ insert n n, R i t X
   have hR' : Definable3 V R' := by unfold R'; zfdef [hR]
@@ -90,7 +90,8 @@ theorem Closed.fusion (hH : Coideal V H) (hcl : Closed V H K) (h : HCond V H s A
     (inter_mem hH.mem hcl.mem) (fun _ h ↦ (ZFSet.mem_inter.mp h).1)
     (ZFSet.mem_inter.mpr ⟨h.part, hAK⟩) (fun X hX n hn ↦ by
       obtain ⟨hX, hXK⟩ := ZFSet.mem_inter.mp hX
-      exact ZFSet.mem_inter.mpr ⟨hH.beyond_mem hX hn, hcl.beyond X hX hXK n hn⟩)
+      exact ⟨_, ZFSet.mem_inter.mpr ⟨hH.beyond_mem hX hn, hcl.beyond X hX hXK n hn⟩, beyond_subset,
+        fun k hk ↦ (mem_beyond.mp hk).2⟩)
     fun n t X ht hX hXK hXA ↦ by
       have key (j : ℕ) : ∃ Y ∈ H, Y ∈ K ∧ Y ⊆ X ∧ ∀ i < j, R (zfNat i) t Y := by
         induction j with
@@ -121,8 +122,8 @@ theorem Closed.fusion (hH : Coideal V H) (hcl : Closed V H K) (h : HCond V H s A
       (tail_mono hXB) (hBR.last hB.inf.1 ht (hXB hk) hak _ (ZFSet.mem_insert_of_mem _ hnk))⟩
 
 /-- **Mathias forcing relative to a selective coideal is proper.** -/
-theorem towerPoset_isProper (hH : Coideal V H) : IsProperIn V (towerPoset hH) := by
-  let P := towerPoset hH
+theorem coidealPoset_isProper (hH : Coideal V H) : IsProperIn V (coidealPoset hH) := by
+  let P := coidealPoset hH
   have hP := P.P_mem
   have hF : finSeqs ZFSet.omega.{u} ∈ V := finSeqs_mem_of_mem omega_mem
   have hHV := hH.mem
@@ -145,7 +146,7 @@ theorem towerPoset_isProper (hH : Coideal V H) : IsProperIn V (towerPoset hH) :=
   obtain ⟨n₁, n₂⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hK
   have hcl := hclc θ K hm hcK
   have hKV := hcl.mem
-  obtain ⟨s, A, h, rfl⟩ := (mem_towerP hH).mp hx
+  obtain ⟨s, A, h, rfl⟩ := (mem_coidealP hH).mp hx
   obtain ⟨e, he, hen⟩ := hasSurjectionIn_of_hasInjectionIn hKV omega_mem hxK hm.elem.2.1
   let Good (D : ZFSet.{u}) := D ⊆ P.P ∧ ∀ x ∈ P.P, ∃ y ∈ D, P.Le y x
   let R (n t X : ZFSet.{u}) := ∀ D ∈ K, ZFSet.pair n D ∈ e → Good D →
@@ -193,4 +194,4 @@ theorem towerPoset_isProper (hH : Coideal V H) : IsProperIn V (towerPoset hH) :=
   obtain ⟨a, ha, w, hw, hwX, hwa⟩ := hXR D hD hnD ⟨hDP, hDd⟩ _ (.refl hXr.mem_left)
   exact ⟨a, ha, w, hw, hwX.trans hXr, hwa⟩
 
-end TopologyByExample.Forcing.CreatureTower
+end TopologyByExample.Forcing.Mathias

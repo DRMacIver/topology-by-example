@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CoidealTree
 
-open TransitiveModel Mathias CreatureTower ProperIteration
+open TransitiveModel Mathias ProperIteration
 
 section Filter
 

@@ -136,21 +136,6 @@ cofinal. -/
     Coideal (M.extend _ hK).carrier (positive (M.extend _ hK).carrier
       (tower (M.extend _ hK).carrier E (genericSet (P S (ZFSet.mem_insert_of_mem κ hξ)) K)))
 
-/-- A smallest member gives a countable base. -/
-theorem base_of_min {N : Set ZFSet.{u}} [TransitiveModel N] {T A : ZFSet.{u}}
-    (hTN : T ∈ N) (hA : A ∈ T) (h : ∀ B ∈ T, AlmostSubset A B) : HasCountableBase N T := by
-  have hAN := trans hTN hA
-  have hf : ZFSet.IsFunc ZFSet.omega T (ZFSet.prod ZFSet.omega {A}) := by
-    refine ⟨fun z hz ↦ ?_, fun n hn ↦ ⟨A, ZFSet.pair_mem_prod.mpr
-      ⟨hn, ZFSet.mem_singleton.mpr rfl⟩, fun y hy ↦
-        ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
-    obtain ⟨n, hn, B, hB, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.mem_singleton.mp hB ▸ hA⟩
-  refine ⟨_, prod_mem omega_mem (singleton_mem hAN), hf, fun B hB ↦ ⟨0, ?_⟩⟩
-  rw [apply_eq_of_mem (isFunction_of_isFunc hf) (ZFSet.pair_mem_prod.mpr
-    ⟨zfNat_mem_omega 0, ZFSet.mem_singleton.mpr rfl⟩)]
-  exact h B hB
-
 variable (hS : UsesSteps S E O)
 
 include hS
@@ -177,7 +162,7 @@ theorem exists_coord_ordinary (hG : IsGeneric (P S hγ) G) (hξ : ξ ∈ κ) (h�
     (hξγ : ξ ∈ γ) (hH : SelectiveAt S E hξ) :
     let hK := csIter_generic_restrict S (ZFSet.mem_insert_of_mem κ hξ) hγ
       ((csIter_isOrdinal S hγ).isTransitive _ hξγ) hG
-    ∃ H, ∃ hH' : IsGeneric (towerPoset (hH _ hK)) H,
+    ∃ H, ∃ hH' : IsGeneric (coidealPoset (hH _ hK)) H,
       (∀ (hs : insert ξ ξ ∈ insert κ κ)
         (hJ : IsGeneric (P S hs) {p | p ∈ (P S hs).P ∧ p ∈ G}),
         (M.extend _ hJ).carrier = ((M.extend _ hK).extend _ hH').carrier) ∧
@@ -188,7 +173,7 @@ theorem exists_coord_ordinary (hG : IsGeneric (P S hγ) G) (hξ : ξ ∈ κ) (h�
   dsimp only at h
   rw [(hS.ordinary ξ hξ hξO _ hK).trans (stepPoset_pos (hH _ hK))] at h
   obtain ⟨H, hH', h1, h2, -, h3⟩ := h
-  exact ⟨H, hH', h1, h2, h3.trans (readSet_towerPoset hH')⟩
+  exact ⟨H, hH', h1, h2, h3.trans (readSet_coidealPoset hH')⟩
 
 /-- The members of the tower are the decoded sets. -/
 theorem mem_tower_iff (hG : IsGeneric (P S hγ) G)
@@ -241,7 +226,7 @@ theorem coordSet_almostSubset {ξ' : ZFSet.{u}}
 /-- The tower is directed. -/
 theorem directed_tower
     (hsel : ∀ ξ (hξ : ξ ∈ κ), ξ ∈ E → ξ ∈ γ → SelectiveAt S E hξ) (hG : IsGeneric (P S hγ) G) :
-    Directed (M.extend _ hG).carrier
+    AlmostDirected (M.extend _ hG).carrier
       (tower (M.extend _ hG).carrier E (genericSet (P S hγ) G)) := by
   have hγo := csIter_isOrdinal S hγ
   have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
@@ -282,7 +267,7 @@ private theorem base_of_countable
   have hTN : tower N E g ∈ N := hdir.mem
   have hmem {T : ZFSet.{u}} : T ∈ tower N E g ↔ _ := mem_tower_iff hS hG hsel
   rcases (isCountableIn_iff_empty_or_surj hC).mp hCc with rfl | ⟨e, he, hef, hes⟩
-  · refine base_of_min hTN hdir.top fun B hB ↦ ?_
+  · refine hasCountableBase_of_min hTN hdir.top fun B hB ↦ ?_
     rcases hmem.mp hB with rfl | ⟨ξ, hξ, hξE, -⟩
     · exact .of_subset fun _ h ↦ h
     · obtain ⟨c, hc, -⟩ := h ξ hξ hξE
@@ -314,7 +299,7 @@ private theorem decides_of_not_countable
     (hO : ∀ c ∈ γ, ∃ ξ ∈ γ, ξ ∈ O ∧ c ∈ ξ)
     (hsel : ∀ ξ (hξ : ξ ∈ κ), ξ ∈ E → ξ ∈ γ → SelectiveAt S E hξ) (hG : IsGeneric (P S hγ) G)
     (h : ¬ ∃ C ∈ (M.extend _ hG).carrier, IsCountableIn (M.extend _ hG).carrier C ∧ C ⊆ γ ∧
-      ∀ ξ ∈ γ, ξ ∈ E → ∃ c ∈ C, ξ ⊆ c) : Decides (M.extend _ hG).carrier
+      ∀ ξ ∈ γ, ξ ∈ E → ∃ c ∈ C, ξ ⊆ c) : DecidesSequences (M.extend _ hG).carrier
         (tower (M.extend _ hG).carrier E (genericSet (P S hγ) G)) := by
   intro f hf hff hd
   let N := (M.extend _ hG).carrier
@@ -412,11 +397,12 @@ theorem selectiveAt (hE : SpacedBy κ E O) : ∀ γ (hγ : γ ∈ κ), γ ∈ E 
     refine coideal_positive hdir ?_
     have hmem {T : ZFSet.{u}} := mem_tower_iff (T := T) hS hG hsel
     rcases hE γ hγκ hγE with h | ⟨ξ, hξ, hξE, h⟩ | h
-    · refine .inl (base_of_min hdir.mem hdir.top fun B hB ↦ ?_)
+    · refine .inl (hasCountableBase_of_min hdir.mem hdir.top fun B hB ↦ ?_)
       rcases hmem.mp hB with rfl | ⟨ξ, hξ, hξE, -⟩
       · exact .of_subset fun _ h ↦ h
       · exact (h ξ hξ hξE).elim
-    · refine .inl (base_of_min hdir.mem (hmem.mpr (.inr ⟨ξ, hξ, hξE, rfl⟩)) fun B hB ↦ ?_)
+    · refine .inl (hasCountableBase_of_min hdir.mem (hmem.mpr (.inr ⟨ξ, hξ, hξE, rfl⟩))
+        fun B hB ↦ ?_)
       rcases hmem.mp hB with rfl | ⟨ξ', hξ', hξE', rfl⟩
       · exact .of_subset ZFSet.sep_subset
       · exact coordSet_almostSubset hS hsel hG hξ hξE hξ' hξE' (h ξ' hξ' hξE')

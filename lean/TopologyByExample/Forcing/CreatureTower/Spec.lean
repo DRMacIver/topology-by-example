@@ -40,24 +40,23 @@ variable {M : CTM.{u}} {E O : ZFSet.{u}}
     CSIterSpec M (aleph2In M.carrier) :=
   (towerData M.carrier hE).spec (empty_mem _)
 
-/-- What Mathias forcing and its versions relative to selective coideals have in common is
-supplied by the iterand which prolongs the tower. -/
+/-- What Mathias forcing relative to a selective coideal has is supplied by the iterand which
+prolongs the tower. -/
 theorem supplies_towerSpec (hE : E ∈ M.carrier)
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
-    (h1 : ∀ (N : CTM.{u}) H (hH : Coideal N.carrier H), Φ N (towerPoset hH))
-    (h2 : ∀ N : CTM.{u}, Φ N (mathiasPoset N.carrier)) : Supplies (towerSpec M hE) Φ :=
-  (towerData M.carrier hE).supplies_spec _ fun N _ _ _ _ _ ↦
-    stepPoset_cases (Φ := Φ N) (h1 N) (h2 N)
+    (h1 : ∀ (N : CTM.{u}) H (hH : Coideal N.carrier H), Φ N (coidealPoset hH)) :
+    Supplies (towerSpec M hE) Φ :=
+  (towerData M.carrier hE).supplies_spec _ fun N _ _ _ _ _ ↦ stepPoset_cases (Φ := Φ N) (h1 N)
 
 /-- The iterand which prolongs the tower satisfies the isomorphism condition. -/
 theorem supplies_towerSpec_isPicIn (hE : E ∈ M.carrier) :
     Supplies (towerSpec M hE) fun N Q ↦ IsPicIn N.carrier Q :=
-  supplies_towerSpec hE (fun _ _ hH ↦ towerPoset_isPicIn hH) fun _ ↦ isPicIn_mathias
+  supplies_towerSpec hE fun _ _ hH ↦ coidealPoset_isPicIn hH
 
 /-- The iterand which prolongs the tower is proper. -/
 theorem supplies_towerSpec_isProperIn (hE : E ∈ M.carrier) :
     Supplies (towerSpec M hE) fun N Q ↦ IsProperIn N.carrier Q :=
-  supplies_towerSpec hE (fun _ _ hH ↦ towerPoset_isProper hH) fun _ ↦ mathiasPoset_isProper
+  supplies_towerSpec hE fun _ _ hH ↦ coidealPoset_isProper hH
 
 /-- The iterand at a stage of an iteration which uses this iterand. -/
 theorem towerSpec_eval (hE : E ∈ M.carrier) {B : CSIterSpec M (aleph2In M.carrier)}
@@ -83,7 +82,7 @@ theorem usesSteps_towerSpec (hE : E ∈ M.carrier) {B : CSIterSpec M (aleph2In M
     simp only [mix, ite_eq_left hβE]
     rfl
   step β hβ hβE K hK hT :=
-    (towerSpec_eval hE hβ hβE hK).trans (stepPoset_pos hT) ▸ prolongs_towerPoset _ hT
+    (towerSpec_eval hE hβ hβE hK).trans (stepPoset_pos hT) ▸ prolongs_coidealPoset _ hT
   ordinary _ hβ hβE _ hK := towerSpec_eval hE hβ hβE hK
   proper := allProper_mix hE (supplies_towerSpec_isProperIn hE) hB
 
@@ -128,7 +127,7 @@ include hS hE
 
 /-- What Mathias forcing relative to a selective coideal has occurs cofinally. -/
 theorem UsesSteps.cofinally {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
-    (h : ∀ (N : CTM.{u}) H (hH : Coideal N.carrier H), Φ N (towerPoset hH))
+    (h : ∀ (N : CTM.{u}) H (hH : Coideal N.carrier H), Φ N (coidealPoset hH))
     (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ O) :
     Cofinally S Φ := fun α hα ↦
   let ⟨β, hβ, hαβ, hβO⟩ := hcof α hα

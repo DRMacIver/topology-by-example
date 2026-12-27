@@ -339,9 +339,9 @@ theorem last_model (hGCH : GCHIn M.carrier)
     (hA.avoiding hb hT hbf _ hG).meagreCoveringEqAleph1In
       (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) hx.mem fun l hl j ↦ ?_, hn,
     hAll.not_bounding hCH hG (hU.cofinally hA.spaced
-      (fun N _ hH ↦ addsDominating_towerPoset N hH) hA.cofinal),
+      (fun N _ hH ↦ addsDominating_coidealPoset N hH) hA.cofinal),
     hAll.not_splitting hCH hG (hU.cofinally hA.spaced
-      (fun N _ hH ↦ addsUnsplit_towerPoset N hH) hA.cofinal),
+      (fun N _ hH ↦ addsUnsplit_coidealPoset N hH) hA.cofinal),
     ⟨hc, hAll.continuum_le hCH hG⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem)
       aleph2In_mem (powersetIn_mem omega_mem) (powerset_aleph1_le hGCH hprop (hAll.aleph2CC hCH)
         (hA.small_conditions hb hT hCH) hG) hc⟩

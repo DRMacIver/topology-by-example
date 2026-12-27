@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Coideal
-public import TopologyByExample.Forcing.Mathias.Decide
+public import TopologyByExample.Forcing.Mathias.Coideal
 import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 
 /-!
@@ -24,9 +23,9 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing.Mathias
 
-open TransitiveModel Mathias
+open TransitiveModel
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {H s t v A B D X Y f p q r k m : ZFSet.{u}}
 
@@ -144,17 +143,17 @@ theorem hPure_decision (h : HCond N H s A) {R : ZFSet.{u} → ZFSet.{u} → Prop
 
 /-- A condition below `s, A` with stem `t` lies below the part of `A` above `t`. -/
 theorem HCond.le_node (h : HCond N H s A) (ht : Node s A t) (hX : HCond N H t X) (hXA : X ⊆ A) :
-    (towerPoset hH).Le (code t X) (code t (tail t A)) :=
+    (coidealPoset hH).Le (code t X) (code t (tail t A)) :=
   (h.node hH ht).le_shrink hH hX (hX.toCond.subset_tail hXA)
 
 /-- A set is predense below a condition if it is predense below all one-term extensions. -/
 theorem hPredense_join (h : HCond N H s A)
-    (hk : ∀ k ∈ A, IsPredenseBelow (towerPoset hH) D (code (snoc s k) (tail (snoc s k) A))) :
-    IsPredenseBelow (towerPoset hH) D (code s A) := by
+    (hk : ∀ k ∈ A, IsPredenseBelow (coidealPoset hH) D (code (snoc s k) (tail (snoc s k) A))) :
+    IsPredenseBelow (coidealPoset hH) D (code s A) := by
   intro r hr
   obtain ⟨t, X, hX, rfl, ht, hXA⟩ := h.of_le hH hr
   have key : ∀ {t X}, HCond N H t X → Node s A t → X ⊆ A → t ≠ s →
-      ∃ a ∈ D, (towerPoset hH).Compat (code t X) a := by
+      ∃ a ∈ D, (coidealPoset hH).Compat (code t X) a := by
     intro t X hX ht hXA hne
     obtain rfl | ⟨k, hkA, hka, ht⟩ := ht.eq_or_first
     · exact (hne rfl).elim
@@ -174,11 +173,11 @@ theorem hPredense_join (h : HCond N H s A)
 
 /-- Being predense is decided by shrinking the infinite part. -/
 theorem hDecide_predense (h : HCond N H s A) (hD : D ∈ N) :
-    ∃ B, HCond N H s B ∧ B ⊆ A ∧ (IsPredenseBelow (towerPoset hH) D (code s B) ∨
-      ∀ q, (towerPoset hH).Le q (code s B) → ¬ IsPredenseBelow (towerPoset hH) D q) := by
-  have hd := definable_predenseBelow (towerPoset hH) hD
+    ∃ B, HCond N H s B ∧ B ⊆ A ∧ (IsPredenseBelow (coidealPoset hH) D (code s B) ∨
+      ∀ q, (coidealPoset hH).Le q (code s B) → ¬ IsPredenseBelow (coidealPoset hH) D q) := by
+  have hd := definable_predenseBelow (coidealPoset hH) hD
   obtain ⟨B, hB, hBA, h'⟩ := hPure_decision hH h
-    (R := fun t X ↦ IsPredenseBelow (towerPoset hH) D (code t X))
+    (R := fun t X ↦ IsPredenseBelow (coidealPoset hH) D (code t X))
     (hd.app (dt_code (.var 0) (.var 1)))
     (fun t X Y _ hX hY _ hYX h ↦ predense_mono _ h (hX.le_shrink hH hY hYX))
     (fun t X _ hX _ hk ↦ hPredense_join hH hX hk)
@@ -189,10 +188,10 @@ theorem hDecide_predense (h : HCond N H s A) (hD : D ∈ N) :
 /-- If finitely many sets together are predense below a condition, one of them is predense below
 a condition with a smaller infinite part. -/
 theorem hExists_colour (h : HCond N H s A) {ι : Type*} [Finite ι] (E : ι → ZFSet.{u})
-    (hE : ∀ i, E i ∈ N) (hcov : ∀ r, (towerPoset hH).Le r (code s A) →
-      ∃ i, ∃ a ∈ E i, (towerPoset hH).Le a r) :
-    ∃ B, HCond N H s B ∧ B ⊆ A ∧ ∃ i, IsPredenseBelow (towerPoset hH) (E i) (code s B) := by
-  let P := towerPoset hH
+    (hE : ∀ i, E i ∈ N) (hcov : ∀ r, (coidealPoset hH).Le r (code s A) →
+      ∃ i, ∃ a ∈ E i, (coidealPoset hH).Le a r) :
+    ∃ B, HCond N H s B ∧ B ⊆ A ∧ ∃ i, IsPredenseBelow (coidealPoset hH) (E i) (code s B) := by
+  let P := coidealPoset hH
   have key (U : Set ι) (hU : U.Finite) : ∃ B, HCond N H s B ∧ B ⊆ A ∧
       ((∃ i, IsPredenseBelow P (E i) (code s B)) ∨
         ∀ i ∈ U, ∀ q, P.Le q (code s B) → ¬ IsPredenseBelow P (E i) q) := by
@@ -219,10 +218,10 @@ theorem hExists_colour (h : HCond N H s A) {ι : Type*} [Finite ι] (E : ι → 
 /-- Shrinking the infinite part, a dense set has a countable subset which is predense below the
 condition. -/
 theorem hExists_countable (h : HCond N H s A) (hD : D ∈ N)
-    (hd : ∀ r, (towerPoset hH).Le r (code s A) → ∃ a ∈ D, (towerPoset hH).Le a r) :
+    (hd : ∀ r, (coidealPoset hH).Le r (code s A) → ∃ a ∈ D, (coidealPoset hH).Le a r) :
     ∃ B, HCond N H s B ∧ B ⊆ A ∧ ∃ C ∈ N, C ⊆ D ∧ IsCountableIn N C ∧
-      IsPredenseBelow (towerPoset hH) C (code s B) := by
-  let P := towerPoset hH
+      IsPredenseBelow (coidealPoset hH) C (code s B) := by
+  let P := coidealPoset hH
   have hHN := hH.mem
   have hle := definable_le P
   have hR0 : Definable2 N (fun t X ↦ ∃ a ∈ D, P.Le (code t X) a) :=
@@ -265,4 +264,4 @@ theorem hExists_countable (h : HCond N H s A) (hD : D ∈ N)
 
 end
 
-end TopologyByExample.Forcing.CreatureTower
+end TopologyByExample.Forcing.Mathias

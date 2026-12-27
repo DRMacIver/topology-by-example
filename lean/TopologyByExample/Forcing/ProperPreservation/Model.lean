@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Laver.TreeFusion
+import TopologyByExample.Forcing.Mathias.CoidealLaver
 import TopologyByExample.Forcing.Miller.TreeFusion
 import TopologyByExample.Forcing.ProperPreservation.Category
 
@@ -48,8 +49,7 @@ theorem hasLaverProperty_miller : HasLaverProperty (millerPoset V) :=
 
 /-- Mathias forcing has the Laver property. -/
 theorem hasLaverProperty_mathias : HasLaverProperty (mathiasPoset V) :=
-  let _ := mathiasTreeFusion.{u}
-  hasLaverProperty_poset
+  Mathias.coidealPoset_parts (N := V) ▸ Mathias.hasLaverProperty_coidealPoset Mathias.coideal_parts
 
 /-- A poset with one condition is totally proper. -/
 theorem totallyProper_of_subsingleton {Q : ForcingPoset V} (h : ∀ p ∈ Q.P, p = Q.one) :

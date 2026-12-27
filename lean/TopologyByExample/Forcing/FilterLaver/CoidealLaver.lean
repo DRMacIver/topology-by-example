@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Laver
+public import TopologyByExample.Forcing.Mathias.CoidealLaver
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 import Mathlib.Data.Set.Finite.Lattice
 
@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CoidealTree
 
-open TransitiveModel Mathias PartitionForcing ProperPreservation CreatureTower
+open TransitiveModel Mathias PartitionForcing ProperPreservation
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {B C D F G R₀ X Y Z s t v f p q r i x y k l n μ : ZFSet.{u}}
@@ -621,7 +621,7 @@ theorem hasLaverProperty_poset : HasLaverProperty (poset hC) := by
       have he := Classical.epsilon_spec (p := fun x ↦ ∀ k ∈ sec (K t) t, ∀ l ∈ ZFSet.omega,
         ZFSet.pair k l ∈ μ t → zfNat (ρ i) ⊆ l →
           Settles P D (zfNat i) x (ZFSet.pair (snoc t k) (K t))) ⟨x', hx'⟩
-      exact CreatureTower.Settles.unique hD (he k hk l hl hkl hal) hx ((hT.body t ht).mem_P hC
+      exact Mathias.Settles.unique hD (he k hk l hl hkl hal) hx ((hT.body t ht).mem_P hC
         (snoc_mem_finSeqs ht ((hT.body t ht).omega hk)))
     refine (Set.encard_le_encard hsub).trans ((Set.encard_image_le _ _).trans
       ((hT.low_le hs _).trans ?_))

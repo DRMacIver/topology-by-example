@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperPreservation.BoundedReals
 public import TopologyByExample.Forcing.ProperPreservation.Model
+import TopologyByExample.Forcing.Laver.AgreementSlalom
 import TopologyByExample.Forcing.Mathias.Slalom
 
 /-!

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Decide
+public import TopologyByExample.Forcing.Mathias.CoidealDecide
 public import TopologyByExample.Forcing.ProperPreservation.OneStep
 import Mathlib.Data.Set.Finite.Lattice
 
@@ -25,9 +25,9 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing.Mathias
 
-open TransitiveModel Mathias PartitionForcing ProperPreservation
+open TransitiveModel PartitionForcing ProperPreservation
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {H D F Z s t v A B X Y p q r i x y l : ZFSet.{u}}
@@ -139,11 +139,11 @@ theorem Settles.unique {P : ForcingPoset V} (hD : Table P p Z D) (h : Settles P 
 variable (hH : Coideal V H)
 
 /-- One value is decided by shrinking the infinite part. -/
-private theorem exists_settles (hF : ∀ n, (slice F n).Finite) (hD : Table (towerPoset hH) p Z D)
+private theorem exists_settles (hF : ∀ n, (slice F n).Finite) (hD : Table (coidealPoset hH) p Z D)
     (hDF : ∀ s n x, ZFSet.pair s (ZFSet.pair n x) ∈ D → ZFSet.pair n x ∈ F)
-    (h : HCond V H s A) (hA : (towerPoset hH).Le (code s A) p) (i : ℕ) :
-    ∃ B, HCond V H s B ∧ B ⊆ A ∧ ∃ x ∈ Z, Settles (towerPoset hH) D (zfNat i) x (code s B) := by
-  let P := towerPoset hH
+    (h : HCond V H s A) (hA : (coidealPoset hH).Le (code s A) p) (i : ℕ) :
+    ∃ B, HCond V H s B ∧ B ⊆ A ∧ ∃ x ∈ Z, Settles (coidealPoset hH) D (zfNat i) x (code s B) := by
+  let P := coidealPoset hH
   have hDV := hD.mem
   have hiV : zfNat.{u} i ∈ V := trans omega_mem (zfNat_mem_omega i)
   have := (hF i).to_subtype
@@ -164,9 +164,9 @@ private theorem exists_settles (hF : ∀ n, (slice F n).Finite) (hD : Table (tow
   exact ⟨B, hB, hBA, x, (hD.sub _ _ _ hw).2.2, hset⟩
 
 /-- **Mathias forcing relative to a selective coideal has the Laver property.** -/
-theorem hasLaverProperty_towerPoset : HasLaverProperty (towerPoset hH) := by
+theorem hasLaverProperty_coidealPoset : HasLaverProperty (coidealPoset hH) := by
   refine .of_hit fun c γ hc hg h1 Z p₀ D F _ hF hD hDF hp₀ ↦ ?_
-  let P := towerPoset hH
+  let P := coidealPoset hH
   obtain ⟨ρ, R₀, hρ, hρg, hρc⟩ := hc.exists_log hg h1
   have hR₀ := hρ.mem
   have hDV := hD.mem
@@ -174,7 +174,7 @@ theorem hasLaverProperty_towerPoset : HasLaverProperty (towerPoset hH) := by
   have hset := definable_settles P hDV
   obtain ⟨M, hM⟩ := hρg 1
   obtain ⟨p, hp, hpd⟩ := hD.decide_many (.refl hp₀) M
-  obtain ⟨s, A, h, rfl⟩ := (mem_towerP hH).mp hp.mem_left
+  obtain ⟨s, A, h, rfl⟩ := (mem_coidealP hH).mp hp.mem_left
   let R (n t X : ZFSet.{u}) := ∀ i ∈ ZFSet.omega.{u}, ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair i a ∈ R₀ →
     a ⊆ insert n n → ∃ x ∈ Z, Settles P D i x (code t X)
   have hR : Definable3 V R := by
@@ -323,4 +323,4 @@ theorem hasLaverProperty_towerPoset : HasLaverProperty (towerPoset hH) := by
     have : j < m := not_le.mp fun h ↦ hgap j h (zfNat_mem_iff.mp hjl) hj
     exact zfNat_mem_iff.mpr (show j + 1 < ρ i by omega)
 
-end TopologyByExample.Forcing.CreatureTower
+end TopologyByExample.Forcing.Mathias

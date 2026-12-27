@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Decide
-public import TopologyByExample.Forcing.Mathias.Real
+public import TopologyByExample.Forcing.Mathias.CoidealDecide
 
 /-!
 # The generic real of Mathias forcing relative to a selective coideal
@@ -24,9 +23,9 @@ David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing.Mathias
 
-open TransitiveModel Mathias
+open TransitiveModel
 
 section Filter
 
@@ -34,14 +33,16 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {G : Set ZFSet.{u}}
   {H s t v A B X Y Z n k p q g : ZFSet.{u}} {hH : Coideal N H}
 
 /-- Codes in the filter are codes of conditions relative to the coideal. -/
-theorem hCond_of_mem (hG : IsGeneric (towerPoset hH) G) (h : Cond N s A) (hs : code s A ∈ G) :
+theorem hCond_of_mem (hG : IsGeneric (coidealPoset hH) G) (h : Cond N s A) (hs : code s A ∈ G) :
     HCond N H s A := by
-  obtain ⟨t, B, h', he⟩ := (mem_towerP hH).mp (hG.subset hs)
+  obtain ⟨t, B, h', he⟩ := (mem_coidealP hH).mp (hG.subset hs)
   obtain ⟨rfl, rfl⟩ := h.code_inj h'.toCond he
   exact h'
 
+namespace Coideal
+
 /-- The filter contains conditions with arbitrarily long stems. -/
-theorem exists_long_mem (hG : IsGeneric (towerPoset hH) G) (hn : n ∈ ZFSet.omega) :
+theorem exists_long_mem (hG : IsGeneric (coidealPoset hH) G) (hn : n ∈ ZFSet.omega) :
     ∃ s A, HCond N H s A ∧ code s A ∈ G ∧ n ∈ dom s := by
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   have hHN := hH.mem
@@ -50,19 +51,16 @@ theorem exists_long_mem (hG : IsGeneric (towerPoset hH) G) (hn : n ∈ ZFSet.ome
   obtain ⟨q, hq, ⟨s, hs, A, hA, rfl, hns⟩, -⟩ := hG.meets_definable_denseBelow hG.one_mem
     (Q := fun q ↦ ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ H, q = code s A ∧ zfNat m ∈ dom s)
     (by zfdef [dt_code (N := N) (.var 1) (.var 0)]) fun q hq _ ↦ by
-      obtain ⟨s, A, h, rfl⟩ := (mem_towerP hH).mp hq
+      obtain ⟨s, A, h, rfl⟩ := (mem_coidealP hH).mp hq
       obtain ⟨t, ht, hmt⟩ := exists_long h.toCond m
       have hc := h.node hH ht
       exact ⟨_, hc.mem_P hH, h.le hH hc ht (tail_subset _ _), t, hc.seq, _, hc.part, rfl, hmt⟩
-  obtain ⟨s', A', h, he⟩ := (mem_towerP hH).mp (hG.subset hq)
-  obtain ⟨k, hk⟩ := nonempty_of_inf h.inf
-  obtain ⟨l, hl, hkl⟩ := (mem_code hs (hH.inf A hA).1).mp
-    (he ▸ (snoc_mem_code h.seq h.inf.1 (h.inf.1 hk)).mpr hk)
-  obtain rfl := snoc_stem_inj h.seq hs (h.inf.1 hk) ((hH.inf A hA).1 hl) hkl
-  exact ⟨_, A', h, he ▸ hq, hns⟩
+  obtain ⟨s', A', h, he⟩ := (mem_coidealP hH).mp (hG.subset hq)
+  obtain ⟨rfl, rfl⟩ := h.eq_of_code hH hs hA he
+  exact ⟨_, _, h, hq, hns⟩
 
 /-- Two conditions of the filter have a common extension in it. -/
-theorem exists_common_mem (hG : IsGeneric (towerPoset hH) G) (h : HCond N H s A)
+theorem exists_common_mem (hG : IsGeneric (coidealPoset hH) G) (h : HCond N H s A)
     (hs : code s A ∈ G) (h' : HCond N H t B) (ht : code t B ∈ G) :
     ∃ v X, HCond N H v X ∧ code v X ∈ G ∧ Node s A v ∧ X ⊆ A ∧ Node t B v ∧ X ⊆ B := by
   obtain ⟨r, hr, h1, h2⟩ := hG.directed hs ht
@@ -72,7 +70,7 @@ theorem exists_common_mem (hG : IsGeneric (towerPoset hH) G) (h : HCond N H s A)
   exact ⟨v, X, hX, hr, hn, hXA, h3, h4⟩
 
 /-- The generic real is a function on the natural numbers. -/
-theorem isFunc_real (hG : IsGeneric (towerPoset hH) G) :
+theorem isFunc_real (hG : IsGeneric (coidealPoset hH) G) :
     ZFSet.IsFunc ZFSet.omega ZFSet.omega (real N G) := by
   refine ⟨ZFSet.sep_subset, fun n hn ↦ ?_⟩
   obtain ⟨s, A, h, hs, hns⟩ := exists_long_mem hG hn
@@ -84,7 +82,7 @@ theorem isFunc_real (hG : IsGeneric (towerPoset hH) G) :
   exact (finSeqs_isFunction hX.seq).2 _ _ _ (h2.subset hl) (h1.subset hk)
 
 /-- The part of the generic real beyond the stem of a condition of the filter. -/
-theorem exists_branch (hG : IsGeneric (towerPoset hH) G) (h : HCond N H s B)
+theorem exists_branch (hG : IsGeneric (coidealPoset hH) G) (h : HCond N H s B)
     (hs : code s B ∈ G) (hn : n ∈ ZFSet.omega) (hns : n ∉ dom s) :
     ∃ t k, Node s B t ∧ k ∈ B ∧ Above t k ∧ dom t = n ∧ apply (real N G) n = k ∧
       code (snoc t k) (tail (snoc t k) B) ∈ G := by
@@ -99,48 +97,46 @@ theorem exists_branch (hG : IsGeneric (towerPoset hH) G) (h : HCond N H s B)
       (h4.of_subset hc.seq h.inf.1 .base h4.subset) fun l hl ↦ ?_)⟩
   exact mem_tail.mpr ⟨hXB hl, h4.above (hX.above l hl)⟩
 
-/-- A fusion gives a condition of the filter. -/
-theorem generic_fusion (hG : IsGeneric (towerPoset hH) G) {R : ZFSet.{u} → ZFSet.{u} → Prop}
-    (hR : Definable2 N R)
-    (hs : ∀ t X Y, HCond N H t X → HCond N H t Y → Y ⊆ X → R t X → R t Y)
-    (hd : ∀ t X, HCond N H t X → ∃ Y, HCond N H t Y ∧ Y ⊆ X ∧ R t Y) :
-    ∃ s B, HCond N H s B ∧ code s B ∈ G ∧ ∀ t, Node s B t → R t (tail t B) := by
+/-- A fusion below a condition of the filter gives a condition of the filter. -/
+theorem generic_fusion_below (hG : IsGeneric (coidealPoset hH) G) (h₀ : HCond N H s A)
+    (hp : code s A ∈ G) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
+    (hs : ∀ t X Y, Node s A t → X ⊆ A → HCond N H t X → HCond N H t Y → Y ⊆ X → R t X → R t Y)
+    (hd : ∀ t X, Node s A t → X ⊆ A → HCond N H t X → ∃ Y, HCond N H t Y ∧ Y ⊆ X ∧ R t Y) :
+    ∃ s' B, HCond N H s' B ∧ code s' B ∈ G ∧ Node s A s' ∧ B ⊆ A ∧
+      ∀ t, Node s' B t → R t (tail t B) := by
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   have hHN := hH.mem
   have hf : Definable3 N Flat := (delta0_flat 0 1 2).toDefinablePred
   have hR' : Definable2 N (fun t B ↦ R t (tail t B)) := hR.app (.var 0) (dt_tail (.var 0) (.var 1))
-  have hi : Definable1 N (fun s ↦ Node ∅ ZFSet.omega s ∨ s ∉ finSeqs ZFSet.omega) := by
-    refine ((delta0_increasing 0).toDefinablePred.or
-      (DefinablePred.mem' (.var 0) (.const hF)).not).of_iff fun ρ _ ↦ ?_
-    by_cases h : ρ 0 ∈ finSeqs ZFSet.omega
-    · exact or_congr_left (increasing_iff h).symm
-    · exact iff_of_true (.inr h) (.inr h)
-  obtain ⟨q, hq, ⟨s, hsF, B, hB, rfl, hall⟩, -⟩ := hG.meets_definable_denseBelow hG.one_mem
+  obtain ⟨q, hq, ⟨s', hsF, B, hB, rfl, hall⟩, hle⟩ := hG.meets_definable_denseBelow hp
     (Q := fun q ↦ ∃ s ∈ finSeqs ZFSet.omega, ∃ B ∈ H, q = code s B ∧
       ∀ t ∈ finSeqs ZFSet.omega, Flat s q t → R t (tail t B))
-    (by zfdef [hf, hR', dt_code (N := N) (.var 1) (.var 0)]) fun q hq _ ↦ by
-      obtain ⟨s, A, h, rfl⟩ := (mem_towerP hH).mp hq
-      obtain ⟨B, hB, hBA, hall⟩ := hFusion hH h hR
-        (fun t X Y _ hX hY _ hYX ↦ hs t X Y hX hY hYX) fun t X _ hX _ ↦ hd t X hX
-      exact ⟨_, hB.mem_P hH, h.le_shrink hH hB hBA, s, h.seq, B, hB.part, rfl,
-        fun t ht hf ↦ hall t ((node_iff h.seq hB.inf.1 ht).mpr hf)⟩
-  have hBo := (hH.inf B hB).1
-  obtain ⟨s', B', h, he⟩ := (mem_towerP hH).mp (hG.subset hq)
-  obtain ⟨k, hk⟩ := nonempty_of_inf h.inf
-  obtain ⟨l, hl, hkl⟩ := (mem_code hsF hBo).mp
-    (he ▸ (snoc_mem_code h.seq h.inf.1 (h.inf.1 hk)).mpr hk)
-  obtain rfl := snoc_stem_inj h.seq hsF (h.inf.1 hk) (hBo hl) hkl
-  obtain rfl : B' = B := ZFSet.ext fun k ↦
-    ⟨fun hk ↦ (snoc_mem_code hsF hBo (h.inf.1 hk)).mp
-      (he ▸ (snoc_mem_code hsF h.inf.1 (h.inf.1 hk)).mpr hk),
-      fun hk ↦ (snoc_mem_code hsF h.inf.1 (hBo hk)).mp
-        (he ▸ (snoc_mem_code hsF hBo (hBo hk)).mpr hk)⟩
-  refine ⟨_, _, h, hq, fun t ht ↦ ?_⟩
-  have hts := ht.seq hsF hBo
-  exact hall t hts ((node_iff hsF hBo hts).mp ht)
+    (by zfdef [hf, hR', dt_code (N := N) (.var 1) (.var 0)]) fun q hq hqp ↦ by
+      obtain ⟨v, X, hX, rfl, hv, hXA⟩ := h₀.of_le hH hqp
+      obtain ⟨B, hB, hBX, hall⟩ := hFusion hH hX hR
+        (fun t Y Z ht hY hZ hYX hZY ↦ hs t Y Z (hv.trans (ht.mono hXA) fun _ h ↦ h)
+          (fun _ h ↦ hXA (hYX h)) hY hZ hZY)
+        fun t Y ht hY hYX ↦ hd t Y (hv.trans (ht.mono hXA) fun _ h ↦ h) (fun _ h ↦ hXA (hYX h)) hY
+      exact ⟨_, hB.mem_P hH, hX.le_shrink hH hB hBX, v, hX.seq, B, hB.part, rfl,
+        fun t ht hf ↦ hall t ((node_iff hX.seq hB.inf.1 ht).mpr hf)⟩
+  obtain ⟨v, B', h, he, hv, hBA⟩ := h₀.of_le hH hle
+  obtain ⟨rfl, rfl⟩ := h.eq_of_code hH hsF hB he
+  refine ⟨_, _, h, hq, hv, hBA, fun t ht ↦ ?_⟩
+  have hts := ht.seq hsF h.inf.1
+  exact hall t hts ((node_iff hsF h.inf.1 hts).mp ht)
+
+/-- A fusion gives a condition of the filter. -/
+theorem generic_fusion (hG : IsGeneric (coidealPoset hH) G) {R : ZFSet.{u} → ZFSet.{u} → Prop}
+    (hR : Definable2 N R)
+    (hs : ∀ t X Y, HCond N H t X → HCond N H t Y → Y ⊆ X → R t X → R t Y)
+    (hd : ∀ t X, HCond N H t X → ∃ Y, HCond N H t Y ∧ Y ⊆ X ∧ R t Y) :
+    ∃ s B, HCond N H s B ∧ code s B ∈ G ∧ ∀ t, Node s B t → R t (tail t B) :=
+  let ⟨s, B, hB, hBG, _, _, h⟩ := generic_fusion_below hG ⟨cond_top, hH.top⟩ hG.one_mem hR
+    (fun t X Y _ _ ↦ hs t X Y) fun t X _ _ ↦ hd t X
+  ⟨s, B, hB, hBG, h⟩
 
 /-- The generic real eventually dominates every function of the ground model. -/
-theorem real_dominates (hG : IsGeneric (towerPoset hH) G) (hg : g ∈ omegaFunsIn N) :
+theorem real_dominates (hG : IsGeneric (coidealPoset hH) G) (hg : g ∈ omegaFunsIn N) :
     ∃ m ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, m ⊆ n → apply g n ∈ apply (real N G) n := by
   obtain ⟨hgN, hgf⟩ := mem_omegaFunsIn.mp hg
   have hgi := isFunction_of_isFunc hgf
@@ -170,7 +166,7 @@ theorem real_dominates (hG : IsGeneric (towerPoset hH) G) (hg : g ∈ omegaFunsI
 
 /-- The values of the generic real beyond the stem of a condition of the filter lie in its
 infinite part. -/
-theorem real_mem_part (hG : IsGeneric (towerPoset hH) G) (h : HCond N H s B) (hs : code s B ∈ G)
+theorem real_mem_part (hG : IsGeneric (coidealPoset hH) G) (h : HCond N H s B) (hs : code s B ∈ G)
     (hn : n ∈ ZFSet.omega) (hsn : dom s ⊆ n) : apply (real N G) n ∈ B := by
   obtain ⟨t, k, -, hk, -, -, he, -⟩ := exists_branch hG h hs hn
     fun h ↦ ZFSet.mem_irrefl _ (hsn h)
@@ -178,7 +174,7 @@ theorem real_mem_part (hG : IsGeneric (towerPoset hH) G) (h : HCond N H s B) (hs
 
 /-- If the coideal contains a subset of each of its members on which a property holds, the
 property holds for almost all values of the generic real. -/
-theorem real_almost (hG : IsGeneric (towerPoset hH) G) {R : ZFSet.{u} → Prop}
+theorem real_almost (hG : IsGeneric (coidealPoset hH) G) {R : ZFSet.{u} → Prop}
     (hR : Definable1 N R) (hd : ∀ X ∈ H, ∃ Y ∈ H, Y ⊆ X ∧ R Y) :
     ∃ m ∈ ZFSet.omega, ∃ Y ∈ H, R Y ∧ ∀ n ∈ ZFSet.omega, m ⊆ n → apply (real N G) n ∈ Y := by
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
@@ -186,22 +182,18 @@ theorem real_almost (hG : IsGeneric (towerPoset hH) G) {R : ZFSet.{u} → Prop}
   obtain ⟨q, hq, ⟨s, hsF, B, hB, hRB, X, hX, hXB, rfl⟩, -⟩ := hG.meets_definable_denseBelow
     hG.one_mem (Q := fun q ↦ ∃ s ∈ finSeqs ZFSet.omega, ∃ B ∈ H, R B ∧ ∃ X ∈ H, X ⊆ B ∧
       q = code s X) (by zfdef [hR, dt_code (N := N) (.var 2) (.var 0)]) fun q hq _ ↦ by
-      obtain ⟨s, A, h, rfl⟩ := (mem_towerP hH).mp hq
+      obtain ⟨s, A, h, rfl⟩ := (mem_coidealP hH).mp hq
       obtain ⟨Y, hY, hYA, hRY⟩ := hd A h.part
       have hc := h.shrink hH hY hYA
       exact ⟨_, hc.mem_P hH, h.le_shrink hH hc hYA, s, h.seq, Y, hY, hRY, Y, hY, fun _ h ↦ h, rfl⟩
-  obtain ⟨t, C, h, he⟩ := (mem_towerP hH).mp (hG.subset hq)
-  refine ⟨dom t, finSeqs_dom_mem_omega h.seq, B, hB, hRB, fun n hn hm ↦ hXB ?_⟩
-  have hk := real_mem_part hG h (he ▸ hq) hn hm
-  have hXo := (hH.inf X hX).1
-  obtain ⟨l, hl, hkl⟩ := (mem_code hsF hXo).mp
-    (he ▸ (snoc_mem_code h.seq h.inf.1 (h.inf.1 hk)).mpr hk)
-  obtain rfl := snoc_stem_inj h.seq hsF (h.inf.1 hk) (hXo hl) hkl
-  exact snoc_inj h.seq (h.inf.1 hk) (hXo hl) hkl ▸ hl
+  obtain ⟨t, C, h, he⟩ := (mem_coidealP hH).mp (hG.subset hq)
+  obtain ⟨rfl, rfl⟩ := h.eq_of_code hH hsF hX he
+  exact ⟨dom t, finSeqs_dom_mem_omega h.seq, B, hB, hRB, fun n hn hm ↦
+    hXB (real_mem_part hG h hq hn hm)⟩
 
 /-- The range of the generic real is almost contained in or almost disjoint from every set of
 the ground model. -/
-theorem real_homogeneous (hG : IsGeneric (towerPoset hH) G) (hZ : Z ∈ N) :
+theorem real_homogeneous (hG : IsGeneric (coidealPoset hH) G) (hZ : Z ∈ N) :
     ∃ m ∈ ZFSet.omega, (∀ n ∈ ZFSet.omega, m ⊆ n → apply (real N G) n ∈ Z) ∨
       ∀ n ∈ ZFSet.omega, m ⊆ n → apply (real N G) n ∉ Z := by
   obtain ⟨m, hm, Y, -, h, hall⟩ := real_almost hG
@@ -215,7 +207,7 @@ theorem real_homogeneous (hG : IsGeneric (towerPoset hH) G) (hZ : Z ∈ N) :
 
 /-- The range of the generic real is almost contained in every set which meets the members of the
 coideal in members of the coideal. -/
-theorem real_almost_mem (hG : IsGeneric (towerPoset hH) G) (hZ : Z ∈ N)
+theorem real_almost_mem (hG : IsGeneric (coidealPoset hH) G) (hZ : Z ∈ N)
     (h : ∀ X ∈ H, X ∩ Z ∈ H) :
     ∃ m ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, m ⊆ n → apply (real N G) n ∈ Z := by
   obtain ⟨m, hm, Y, -, h, hall⟩ := real_almost hG (R := fun Y ↦ Y ⊆ Z) (by zfdef) fun X hX ↦
@@ -223,7 +215,7 @@ theorem real_almost_mem (hG : IsGeneric (towerPoset hH) G) (hZ : Z ∈ N)
   exact ⟨m, hm, fun n hn hmn ↦ h (hall n hn hmn)⟩
 
 /-- Terms of the generic real beyond a stem increase. -/
-theorem real_strictMono (hG : IsGeneric (towerPoset hH) G) {i j : ZFSet.{u}}
+theorem real_strictMono (hG : IsGeneric (coidealPoset hH) G) {i j : ZFSet.{u}}
     (hj : j ∈ ZFSet.omega) (hij : i ∈ j) : apply (real N G) i ∈ apply (real N G) j := by
   obtain ⟨s, A, h, hs, hjs⟩ := exists_long_mem hG hj
   have hi : i ∈ dom s := (isOrdinal_omega.mem
@@ -235,6 +227,35 @@ theorem real_strictMono (hG : IsGeneric (towerPoset hH) G) {i j : ZFSet.{u}}
     apply_eq_of_mem hf (mem_real.mpr ⟨s, A, h.toCond, hs, hb⟩)]
   exact (increasing_iff h.seq).mp h.incr _ _ hb _ _ ha hij
 
+end Coideal
+
 end Filter
 
-end TopologyByExample.Forcing.CreatureTower
+/-- The generic real belongs to the extension. -/
+theorem Coideal.real_mem_omegaFunsIn (M : CTM.{u}) {H : ZFSet.{u}} (hH : Coideal M.carrier H)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (coidealPoset hH) G) :
+    real M.carrier G ∈ omegaFunsIn (M.extend _ hG).carrier := by
+  refine mem_omegaFunsIn.mpr ⟨?_, isFunc_real hG⟩
+  have : TransitiveModel (genericExtension M.carrier (coidealPoset hH).P G) :=
+    (M.extend _ hG).model
+  have hGs := genericSet_mem_genericExtension (coidealPoset hH) hG.toIsFilter
+  have he : real M.carrier G = ZFSet.sep (fun x ↦ ∃ p ∈ genericSet (coidealPoset hH) G,
+      ∃ s ∈ finSeqs ZFSet.omega, CodeOn p s ZFSet.omega ∧ x ∈ s)
+        (ZFSet.prod ZFSet.omega ZFSet.omega) := by
+    ext x
+    rw [real, ZFSet.mem_sep, ZFSet.mem_sep]
+    refine and_congr_right fun _ ↦ ⟨?_, ?_⟩
+    · rintro ⟨s, A, h, hs, hx⟩
+      exact ⟨_, (mem_genericSet hG.subset).mpr hs, s, h.seq,
+        (codeOn_iff (trans (coidealPoset hH).P_mem (hG.subset hs)) h.seq).mpr ⟨A, h, rfl⟩, hx⟩
+    · rintro ⟨p, hp, s, hs, hc, hx⟩
+      have hp := (mem_genericSet hG.subset).mp hp
+      obtain ⟨A, h, rfl⟩ := (codeOn_iff (trans (coidealPoset hH).P_mem (hG.subset hp)) hs).mp hc
+      exact ⟨s, A, h, hp, hx⟩
+  rw [he]
+  exact sep_mem_of_definable ((((PureDelta0.bex 2 (PureDelta0.bex 1
+    ((delta0_codeOn 1 0 3).and (PureDelta0.mem 5 0)))).toDefinablePred.spec
+      (finSeqs_mem_of_mem omega_mem) |>.spec omega_mem).spec hGs).of_iff
+        fun _ _ ↦ by simp only [envCons_zero, envCons_succ]) (prod_mem omega_mem omega_mem)
+
+end TopologyByExample.Forcing.Mathias

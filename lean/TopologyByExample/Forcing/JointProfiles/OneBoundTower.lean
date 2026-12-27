@@ -60,7 +60,7 @@ private theorem exists_comp {V : Set ZFSet.{u}} [TransitiveModel V] {f g : ℕ �
 section Generic
 
 variable {N : CTM.{u}} {H : ZFSet.{u}} {hH : Coideal N.carrier H} {G : Set ZFSet.{u}}
-  (hG : IsGeneric (towerPoset hH) G)
+  (hG : IsGeneric (coidealPoset hH) G)
 
 /-- Members of the coideal have sparse subsets in the coideal. -/
 private theorem exists_sparse {N : Set ZFSet.{u}} [TransitiveModel N] {H X : ZFSet.{u}}
@@ -122,7 +122,7 @@ theorem exists_real_sparse {h : ℕ → ℕ} {η : ZFSet.{u}} (hη : Width N.car
     ∃ ρ : ℕ → ℕ, Width (N.extend _ hG).carrier ρ (real N.carrier G) ∧ StrictMono ρ ∧
       (∀ n, Next (towerSet N.carrier G) (zfNat (ρ n)) (zfNat (ρ (n + 1)))) ∧
       ∃ m, ∀ n ≥ m, h (ρ n) < ρ (n + 1) := by
-  have hrf := isFunc_real hG
+  have hrf := Coideal.isFunc_real hG
   have hri := isFunction_of_isFunc hrf
   have hrn (n : ℕ) : ∃ a : ℕ, ZFSet.pair (zfNat n) (zfNat a) ∈ real N.carrier G := by
     obtain ⟨a, ha⟩ := mem_omega_iff.mp (apply_mem_codomain hrf (zfNat_mem_omega n))
@@ -130,10 +130,11 @@ theorem exists_real_sparse {h : ℕ → ℕ} {η : ZFSet.{u}} (hη : Width N.car
   choose ρ hρ using hrn
   have hρa (n : ℕ) : apply (real N.carrier G) (zfNat n) = zfNat (ρ n) := apply_eq_of_mem hri (hρ n)
   have hρm : StrictMono ρ := strictMono_nat_of_lt_succ fun n ↦ by
-    have := real_strictMono hG (zfNat_mem_omega (n + 1)) (zfNat_mem_iff.mpr n.lt_succ_self)
+    have := Coideal.real_strictMono hG (zfNat_mem_omega (n + 1)) (zfNat_mem_iff.mpr n.lt_succ_self)
     rw [hρa, hρa] at this
     exact zfNat_mem_iff.mp this
-  refine ⟨ρ, ⟨(mem_omegaFunsIn.mp (real_mem_extend N hH hG)).1, hrf, hρ⟩, hρm, fun n ↦ ?_, ?_⟩
+  refine ⟨ρ, ⟨(mem_omegaFunsIn.mp (Coideal.real_mem_omegaFunsIn N hH hG)).1, hrf, hρ⟩, hρm,
+    fun n ↦ ?_, ?_⟩
   · refine ⟨mem_ran.mpr ⟨_, hρ _⟩, zfNat_mem_iff.mpr (hρm n.lt_succ_self), fun i hi hni ↦ ?_⟩
     obtain ⟨a, ha⟩ := mem_ran.mp hi
     obtain ⟨a, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hrf.1 ha)).1
@@ -141,7 +142,7 @@ theorem exists_real_sparse {h : ℕ → ℕ} {η : ZFSet.{u}} (hη : Width N.car
     exact zfNat_subset_iff.mpr (hρm.monotone (hρm.lt_iff_lt.mp (zfNat_mem_iff.mp hni)))
   · have hηm := hη.mem
     have hω : ZFSet.omega.{u} ∈ N.carrier := omega_mem
-    obtain ⟨m, hm, Y, -, hY, hall⟩ := real_almost hG (R := fun Y ↦ ∀ a ∈ Y, ∀ k ∈ Y, a ∈ k →
+    obtain ⟨m, hm, Y, -, hY, hall⟩ := Coideal.real_almost hG (R := fun Y ↦ ∀ a ∈ Y, ∀ k ∈ Y, a ∈ k →
       ∀ v ∈ ZFSet.omega.{u}, ZFSet.pair a v ∈ η → v ∈ k) (by zfdef) fun X hX ↦
         exists_sparse hH hη hX
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Decide
+public import TopologyByExample.Forcing.Mathias.CoidealDecide
 
 /-!
 # Laver forcing relative to a family of coideals
@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CoidealTree
 
-open TransitiveModel Mathias CreatureTower
+open TransitiveModel Mathias
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {C F G R X Y s t u v x y k l p q : ZFSet.{u}}
 
@@ -282,45 +282,30 @@ theorem body_top (hC : Family N C) :
   exact (hC.coideal t ht).top
 
 /-- Laver forcing relative to a family of selective coideals. -/
-noncomputable def poset (hC : Family N C) : ForcingPoset N where
-  P := ZFSet.prod (finSeqs ZFSet.omega) (bodies N C)
-  le := ZFSet.pairSep Stronger (ZFSet.prod (finSeqs ZFSet.omega) (bodies N C))
-    (ZFSet.prod (finSeqs ZFSet.omega) (bodies N C))
-  one := ZFSet.pair ∅ (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega)
-  P_mem := prod_mem (finSeqs_mem_of_mem omega_mem) (bodies_mem hC.mem)
-  le_mem := pairSep_mem definable_stronger
+noncomputable def poset (hC : Family N C) : ForcingPoset N :=
+  .ofRelation (A := ZFSet.prod (finSeqs ZFSet.omega) (bodies N C)) (R := Stronger)
+    (o := ZFSet.pair ∅ (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega))
     (prod_mem (finSeqs_mem_of_mem omega_mem) (bodies_mem hC.mem))
-    (prod_mem (finSeqs_mem_of_mem omega_mem) (bodies_mem hC.mem))
-  one_mem := pair_mem (empty_mem _) (body_top hC).mem
-  one_mem_P := ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega, mem_bodies.mpr (body_top hC)⟩
-  le_subset := fun z hz ↦ by
-    obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun p hp ↦ by
-    obtain ⟨s, -, F, -, rfl⟩ := ZFSet.mem_prod.mp hp
-    exact ZFSet.mem_pairSep.mpr ⟨_, hp, _, hp, rfl, stronger_iff.mpr ⟨.refl, .refl⟩⟩
-  le_trans := fun p q r h h' ↦ by
-    obtain ⟨_, hp, _, hq, he, h1⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨_, -, _, hr, he, h2⟩ := ZFSet.mem_pairSep.mp h'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨u, hu, X, -, rfl⟩ := ZFSet.mem_prod.mp hp
-    obtain ⟨t, ht, G, -, rfl⟩ := ZFSet.mem_prod.mp hq
-    obtain ⟨s, -, F, -, rfl⟩ := ZFSet.mem_prod.mp hr
-    obtain ⟨h1, h1'⟩ := stronger_iff.mp h1
-    obtain ⟨h2, h2'⟩ := stronger_iff.mp h2
-    exact ZFSet.mem_pairSep.mpr ⟨_, hp, _, hr, rfl, stronger_iff.mpr
-      ⟨h2.trans (h1.mono h2') ht hu, h1'.trans (h2'.mono h1.1)⟩⟩
-  le_one := fun p hp ↦ by
-    obtain ⟨s, hs, F, hF, rfl⟩ := ZFSet.mem_prod.mp hp
-    have h1 {u k : ZFSet.{u}} (hu : u ∈ finSeqs ZFSet.omega) (hk : k ∈ ZFSet.omega) :
-        k ∈ sec (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega) u :=
-      mem_sec.mpr (ZFSet.pair_mem_prod.mpr ⟨hu, hk⟩)
-    exact ZFSet.mem_pairSep.mpr ⟨_, hp, _, ZFSet.pair_mem_prod.mpr
-      ⟨empty_mem_finSeqs_omega, mem_bodies.mpr (body_top hC)⟩, rfl, stronger_iff.mpr
-        ⟨⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun u hu k hk _ _ ↦ h1 hu hk⟩,
-          fun u hu _ k hk ↦ h1 hu (ZFSet.pair_mem_prod.mp
-            ((mem_bodies.mp hF).sub (mem_sec.mp hk))).2⟩⟩
+    (ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega, mem_bodies.mpr (body_top hC)⟩)
+    definable_stronger
+    (fun p hp ↦ by
+      obtain ⟨s, -, F, -, rfl⟩ := ZFSet.mem_prod.mp hp
+      exact stronger_iff.mpr ⟨.refl, .refl⟩)
+    (fun p q r hp hq hr h h' ↦ by
+      obtain ⟨u, hu, X, -, rfl⟩ := ZFSet.mem_prod.mp hp
+      obtain ⟨t, ht, G, -, rfl⟩ := ZFSet.mem_prod.mp hq
+      obtain ⟨s, -, F, -, rfl⟩ := ZFSet.mem_prod.mp hr
+      obtain ⟨h1, h1'⟩ := stronger_iff.mp h
+      obtain ⟨h2, h2'⟩ := stronger_iff.mp h'
+      exact stronger_iff.mpr ⟨h2.trans (h1.mono h2') ht hu, h1'.trans (h2'.mono h1.1)⟩)
+    fun p hp ↦ by
+      obtain ⟨s, hs, F, hF, rfl⟩ := ZFSet.mem_prod.mp hp
+      have h1 {u k : ZFSet.{u}} (hu : u ∈ finSeqs ZFSet.omega) (hk : k ∈ ZFSet.omega) :
+          k ∈ sec (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega) u :=
+        mem_sec.mpr (ZFSet.pair_mem_prod.mpr ⟨hu, hk⟩)
+      exact stronger_iff.mpr ⟨⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun u hu k hk _ _ ↦
+        h1 hu hk⟩, fun u hu _ k hk ↦ h1 hu (ZFSet.pair_mem_prod.mp
+          ((mem_bodies.mp hF).sub (mem_sec.mp hk))).2⟩
 
 /-- The conditions are the pairs of a finite sequence and a set of permitted terms. -/
 theorem mem_poset : p ∈ (poset hC).P ↔

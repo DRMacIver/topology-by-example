@@ -130,62 +130,37 @@ theorem codes_one (hC : Family N C) (J : ZFSet.{u}) :
   ⟨∅, empty_mem_finSeqs_omega, _, body_top hC, rfl, .inl ⟨rfl, rfl, rfl⟩⟩
 
 /-- The poset of the codes. -/
-noncomputable def codedPoset : ForcingPoset N where
-  P := codeSet hC J
-  le := ZFSet.pairSep (CodeLe hC J) (codeSet hC J) (codeSet hC J)
-  one := code ∅ ZFSet.omega
-  P_mem := by
-    have h1 := codeMap_mem hC hJ
-    have h2 := (poset hC).P_mem
-    exact sep_mem_of_definable (by zfdef) (powersetIn_mem (finSeqs_mem_of_mem omega_mem))
-  le_mem := by
-    have h1 := codeMap_mem hC hJ
-    have h2 := (poset hC).P_mem
-    have h3 := (poset hC).le_mem
-    have h4 : codeSet hC J ∈ N :=
-      sep_mem_of_definable (by zfdef) (powersetIn_mem (finSeqs_mem_of_mem omega_mem))
-    exact pairSep_mem (by unfold CodeLe; zfdef) h4 h4
-  one_mem := code_mem (empty_mem _) omega_mem
-  one_mem_P := (mem_codeSet hC hJ).mpr ⟨_, codes_one hC J⟩
-  le_subset := fun z hz ↦ by
-    obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun x hx ↦ by
-    obtain ⟨p, hp⟩ := (mem_codeSet hC hJ).mp hx
-    exact ZFSet.mem_pairSep.mpr ⟨x, hx, x, hx, rfl, (codeLe_iff hC hJ).mpr ⟨p, p, hp, hp,
-      (poset hC).le_refl p ((mem_poset hC).mpr (by
-        obtain ⟨s, hs, F, hF, rfl, -⟩ := hp
-        exact ⟨s, hs, F, hF, rfl⟩))⟩⟩
-  le_trans := fun x y z h h' ↦ by
-    obtain ⟨_, hx, _, hy, he, h1⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨_, -, _, hz, he, h2⟩ := ZFSet.mem_pairSep.mp h'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨p, q, hp, hq, hpq⟩ := (codeLe_iff hC hJ).mp h1
-    obtain ⟨q', r, hq', hr, hqr⟩ := (codeLe_iff hC hJ).mp h2
-    obtain rfl := hq.inj hJc hC hq'
-    exact ZFSet.mem_pairSep.mpr ⟨x, hx, z, hz, rfl, (codeLe_iff hC hJ).mpr
-      ⟨p, r, hp, hr, (poset hC).le_trans hpq hqr⟩⟩
-  le_one := fun x hx ↦ by
-    obtain ⟨p, hp⟩ := (mem_codeSet hC hJ).mp hx
-    exact ZFSet.mem_pairSep.mpr ⟨x, hx, _, (mem_codeSet hC hJ).mpr ⟨_, codes_one hC J⟩, rfl,
-      (codeLe_iff hC hJ).mpr ⟨p, _, hp, codes_one hC J, (poset hC).le_one p ((mem_poset hC).mpr (by
-        obtain ⟨s, hs, F, hF, rfl, -⟩ := hp
-        exact ⟨s, hs, F, hF, rfl⟩))⟩⟩
+noncomputable def codedPoset : ForcingPoset N :=
+  have h1 := codeMap_mem hC hJ
+  have h2 := (poset hC).P_mem
+  have h3 := (poset hC).le_mem
+  have hp {p x} (h : Codes N C J p x) : p ∈ (poset hC).P :=
+    let ⟨s, hs, F, hF, he, _⟩ := h; (mem_poset hC).mpr ⟨s, hs, F, hF, he⟩
+  .ofRelation (A := codeSet hC J) (R := CodeLe hC J)
+    (sep_mem_of_definable (by zfdef) (powersetIn_mem (finSeqs_mem_of_mem omega_mem)))
+    ((mem_codeSet hC hJ).mpr ⟨_, codes_one hC J⟩) (by unfold CodeLe; zfdef)
+    (fun x hx ↦ by
+      obtain ⟨p, h⟩ := (mem_codeSet hC hJ).mp hx
+      exact (codeLe_iff hC hJ).mpr ⟨p, p, h, h, (poset hC).le_refl p (hp h)⟩)
+    (fun x y z _ _ _ h h' ↦ by
+      obtain ⟨p, q, hp, hq, hpq⟩ := (codeLe_iff hC hJ).mp h
+      obtain ⟨q', r, hq', hr, hqr⟩ := (codeLe_iff hC hJ).mp h'
+      obtain rfl := hq.inj hJc hC hq'
+      exact (codeLe_iff hC hJ).mpr ⟨p, r, hp, hr, (poset hC).le_trans hpq hqr⟩)
+    fun x hx ↦ by
+      obtain ⟨p, h⟩ := (mem_codeSet hC hJ).mp hx
+      exact (codeLe_iff hC hJ).mpr ⟨p, _, h, codes_one hC J, (poset hC).le_one p (hp h)⟩
 
 /-- The conditions of the poset. -/
 theorem mem_codedPoset : x ∈ (codedPoset hC hJ hJc).P ↔ ∃ p, Codes N C J p x := mem_codeSet hC hJ
 
 /-- The order of the poset. -/
 theorem codedPoset_le : (codedPoset hC hJ hJc).Le x y ↔
-    ∃ p q, Codes N C J p x ∧ Codes N C J q y ∧ (poset hC).Le p q := by
-  refine Iff.trans ⟨fun h ↦ ?_, fun h ↦ ?_⟩ (codeLe_iff hC hJ)
-  · obtain ⟨_, -, _, -, he, h⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact h
-  · obtain ⟨p, q, hp, hq, -⟩ := (codeLe_iff hC hJ).mp h
-    exact ZFSet.mem_pairSep.mpr ⟨x, (mem_codeSet hC hJ).mpr ⟨p, hp⟩, y,
-      (mem_codeSet hC hJ).mpr ⟨q, hq⟩, rfl, h⟩
+    ∃ p q, Codes N C J p x ∧ Codes N C J q y ∧ (poset hC).Le p q :=
+  (ForcingPoset.mem_relation.trans ⟨fun h ↦ h.2.2, fun h ↦
+    let ⟨p, q, hp, hq, _⟩ := (codeLe_iff hC hJ).mp h
+    ⟨(mem_codeSet hC hJ).mpr ⟨p, hp⟩, (mem_codeSet hC hJ).mpr ⟨q, hq⟩, h⟩⟩).trans
+      (codeLe_iff hC hJ)
 
 /-- The greatest condition of the poset. -/
 theorem codedPoset_one : (codedPoset hC hJ hJc).one = code ∅ ZFSet.omega := rfl

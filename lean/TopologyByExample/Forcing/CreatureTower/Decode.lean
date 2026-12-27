@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.CreatureTower.Step
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.ProperPreservation.Found
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-import TopologyByExample.Forcing.CreatureTower.Laver
-import TopologyByExample.Forcing.CreatureTower.Souslin
+import TopologyByExample.Forcing.Mathias.CoidealLaver
+import TopologyByExample.Forcing.Mathias.CoidealSouslin
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!
@@ -44,17 +44,17 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {H : ZFSet.{u}} {hH : Coideal N
 
 /-- The values of the generic real are determined by the elements which are common to all members
 of a condition of the filter. -/
-theorem mem_towerSet_iff (hG : IsGeneric (towerPoset hH) G) {n : ZFSet.{u}} :
+theorem mem_towerSet_iff (hG : IsGeneric (coidealPoset hH) G) {n : ZFSet.{u}} :
     n ∈ towerSet N G ↔ ∃ k ∈ ZFSet.omega, ∃ c ∈ G, ∀ t ∈ c, ZFSet.pair k n ∈ t := by
   rw [towerSet, mem_ran]
   refine exists_congr fun k ↦ ⟨fun h ↦ ?_, ?_⟩
-  · refine ⟨(ZFSet.pair_mem_prod.mp ((isFunc_real hG).1 h)).1, ?_⟩
+  · refine ⟨(ZFSet.pair_mem_prod.mp ((Coideal.isFunc_real hG).1 h)).1, ?_⟩
     obtain ⟨s, A, hA, hs, hk⟩ := mem_real.mp h
     refine ⟨_, hs, fun t ht ↦ ?_⟩
     obtain ⟨l, -, rfl⟩ := (mem_code hA.seq hA.inf.1).mp ht
     exact subset_snoc _ _ hk
   · rintro ⟨-, c, hc, h⟩
-    obtain ⟨s, A, hA, rfl⟩ := (mem_towerP hH).mp (hG.subset hc)
+    obtain ⟨s, A, hA, rfl⟩ := (mem_coidealP hH).mp (hG.subset hc)
     refine mem_real.mpr ⟨s, A, hA.toCond, hc, ?_⟩
     obtain ⟨a, ha⟩ := nonempty_of_inf hA.inf
     obtain ⟨b, hb, hab⟩ := hA.inf.2 a (hA.inf.1 ha)
@@ -76,8 +76,8 @@ theorem mem_readSet {H : Set ZFSet.{u}} {n : ZFSet.{u}} : n ∈ readSet H ↔ n 
     ∃ k ∈ ZFSet.omega.{u}, ∃ c ∈ H, ∀ t ∈ c, ZFSet.pair k n ∈ t := ZFSet.mem_sep
 
 /-- The set read from a generic filter of the forcing for a tower is the generic set. -/
-theorem readSet_towerPoset {N : Set ZFSet.{u}} [TransitiveModel N] {H : ZFSet.{u}}
-    {hH : Coideal N H} {G : Set ZFSet.{u}} (hG : IsGeneric (towerPoset hH) G) :
+theorem readSet_coidealPoset {N : Set ZFSet.{u}} [TransitiveModel N] {H : ZFSet.{u}}
+    {hH : Coideal N H} {G : Set ZFSet.{u}} (hG : IsGeneric (coidealPoset hH) G) :
     readSet G = towerSet N G :=
   ZFSet.ext fun _ ↦ mem_readSet.trans ((and_congr_right fun _ ↦ (mem_towerSet_iff hG).symm).trans
     (and_iff_right_of_imp fun h ↦ (towerSet_inf hG).1 h))
@@ -97,13 +97,13 @@ structure Prolongs (N : CTM.{u}) (Q : ForcingPoset N.carrier) (T : ZFSet.{u}) : 
     (∀ A ∈ positive N.carrier T, A ∩ Y ∈ positive N.carrier T) → AlmostSubset (readSet H) Y
 
 /-- Mathias forcing relative to the coideal of a tower prolongs the tower. -/
-theorem prolongs_towerPoset (N : CTM.{u}) {T : ZFSet.{u}}
-    (h : Coideal N.carrier (positive N.carrier T)) : Prolongs N (towerPoset h) T where
-  laver := hasLaverProperty_towerPoset h
-  souslin _ hG _ hT hTS := towerPoset_preserves_souslin N h hT hTS hG
-  mem _ hG := readSet_towerPoset hG ▸ towerSet_mem N h hG
-  inf _ hG := readSet_towerPoset hG ▸ towerSet_inf hG
-  almost _ hG _ hY hA := readSet_towerPoset hG ▸ towerSet_almostSubset hG hY hA
+theorem prolongs_coidealPoset (N : CTM.{u}) {T : ZFSet.{u}}
+    (h : Coideal N.carrier (positive N.carrier T)) : Prolongs N (coidealPoset h) T where
+  laver := hasLaverProperty_coidealPoset h
+  souslin _ hG _ hT hTS := coidealPoset_preserves_souslin N h hT hTS hG
+  mem _ hG := readSet_coidealPoset hG ▸ towerSet_mem N h hG
+  inf _ hG := readSet_coidealPoset hG ▸ towerSet_inf hG
+  almost _ hG _ hY hA := readSet_coidealPoset hG ▸ towerSet_almostSubset hG hY hA
 
 variable {M : CTM.{u}} {κ E O : ZFSet.{u}} {S : CSIterSpec M κ}
 

@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CoidealTree
 
-open TransitiveModel Mathias CreatureTower
+open TransitiveModel Mathias
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
   {A C D F G R S X Y s t u v x y k l p q x₀ : ZFSet.{u}}

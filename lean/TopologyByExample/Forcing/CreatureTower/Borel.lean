@@ -69,7 +69,7 @@ theorem sparseAgreementIn_of_tower (hS : UsesSteps S E O) (hE : SpacedBy (aleph2
   have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hin : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
     (subset_genericExtension _ hH.one_mem).trans hle
-  have hr := mem_omegaFunsIn.mp (real_mem_extend _ _ hH)
+  have hr := mem_omegaFunsIn.mp (Coideal.real_mem_omegaFunsIn _ _ hH)
   refine ⟨_, mem_omegaFunsIn.mpr ⟨hle hr.1, hr.2⟩, fun g hg ↦ ?_⟩
   obtain ⟨C, hC, ⟨i, hi, hi'⟩, h⟩ := exists_avoiding (M.extend _ hK) hH hMK hle hcap hXK
     (fun x hx ↦ mem_omegaFunsIn.mpr ⟨trans hXK hx, (mem_omegaFunsIn.mp (hs hx)).2⟩) hbd hsep hg

@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module -- shake: keep-all
 
 public import TopologyByExample.Forcing.BoundedQSet.Formula
-public import TopologyByExample.Forcing.CreatureTower.Tower
-public import TopologyByExample.Forcing.Mathias.Pieces
+public import TopologyByExample.Forcing.Mathias.Fusion
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -295,23 +294,22 @@ open Classical in
 /-- Mathias forcing relative to the coideal of a family if this is selective, and Mathias forcing
 otherwise. -/
 def stepPoset (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) : ForcingPoset N :=
-  if h : Coideal N (positive N T) then towerPoset h else mathiasPoset N
+  if h : Coideal N (positive N T) then coidealPoset h else mathiasPoset N
 
 /-- The forcing for a selective coideal. -/
-theorem stepPoset_pos (h : Coideal N (positive N T)) : stepPoset N T = towerPoset h :=
+theorem stepPoset_pos (h : Coideal N (positive N T)) : stepPoset N T = coidealPoset h :=
   dite_eq_left h
 
 /-- The forcing for a coideal which is not selective. -/
 theorem stepPoset_neg (h : ¬ Coideal N (positive N T)) : stepPoset N T = mathiasPoset N :=
   dite_eq_right h
 
-/-- A property of both kinds of forcings holds for the forcing of a stage. -/
+/-- A property of the forcings for all selective coideals holds for the forcing of a stage. -/
 theorem stepPoset_cases {Φ : ForcingPoset N → Prop}
-    (h1 : ∀ H (h : Coideal N H), Φ (towerPoset h)) (h2 : Φ (mathiasPoset N)) :
-    Φ (stepPoset N T) := by
+    (h1 : ∀ H (h : Coideal N H), Φ (coidealPoset h)) : Φ (stepPoset N T) := by
   by_cases h : Coideal N (positive N T)
   · exact stepPoset_pos h ▸ h1 _ h
-  · exact stepPoset_neg h ▸ h2
+  · exact (stepPoset_neg h).trans coidealPoset_parts.symm ▸ h1 _ coideal_parts
 
 theorem stageOn_iff (hρ : ∀ i, ρ i ∈ N) (hg : g ∈ N)
     (h2 : ρ 2 = finSeqs ZFSet.omega) (h3 : ρ 3 = E) (h4 : ρ 4 = checkGraph)
@@ -355,11 +353,11 @@ theorem stageOn_iff (hρ : ∀ i, ρ i ∈ N) (hg : g ∈ N)
       rwa [show SelOn N (ρ 7) _ ↔ _ from h7 ▸ selOn_iff hpos]
   rw [hst]
   by_cases h : Coideal N (positive N (tower N E g))
-  · rw [stepPoset_pos h, towerPoset_le, h2, h7]
+  · rw [stepPoset_pos h, coidealPoset_le, h2, h7]
     have ho : ∀ A ∈ positive N (tower N E g), A ⊆ ZFSet.omega := fun A hA ↦ (h.inf A hA).1
     simp only [h, true_imp_iff, hCodeOn_iff ho (hρ 0), hCodeOn_iff ho (hρ 1)]
     rw [and_assoc]
-    exact and_congr (mem_towerP h).symm (and_congr (mem_towerP h).symm Iff.rfl)
+    exact and_congr (mem_coidealP h).symm (and_congr (mem_coidealP h).symm Iff.rfl)
   · rw [stepPoset_neg h]
     simp only [h, false_imp_iff, true_and]
 
@@ -378,12 +376,9 @@ theorem consts_mem (hE : E ∈ N) (i : ℕ) : consts E i ∈ N := by
 
 /-- The conditions are sets of finite sequences. -/
 theorem stepPoset_subset : ∀ p ∈ (stepPoset N T).P, p ⊆ finSeqs ZFSet.omega :=
-  stepPoset_cases (Φ := fun Q ↦ ∀ p ∈ Q.P, p ⊆ finSeqs ZFSet.omega)
-    (fun H h p hp ↦ by
-      obtain ⟨s, A, -, rfl⟩ := (mem_towerP h).mp hp
-      exact ZFSet.sep_subset) fun p hp ↦ by
-      obtain ⟨s, A, -, rfl⟩ := mem_mathiasP.mp hp
-      exact ZFSet.sep_subset
+  stepPoset_cases (Φ := fun Q ↦ ∀ p ∈ Q.P, p ⊆ finSeqs ZFSet.omega) fun H h p hp ↦ by
+    obtain ⟨s, A, -, rfl⟩ := (mem_coidealP h).mp hp
+    exact ZFSet.sep_subset
 
 /-- The forcings which prolong the tower, as posets given by a formula. -/
 def towerData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) : BoundedQSet.Described M where
@@ -398,7 +393,7 @@ def towerData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) : BoundedQS
   one_subset := ZFSet.sep_subset
   poset := fun N _ _ _ g _ _ ↦ stepPoset N (tower N E g)
   poset_one := fun N _ _ _ _ _ _ ↦
-    stepPoset_cases (Φ := fun Q ↦ Q.one = code ∅ ZFSet.omega) (fun _ _ ↦ rfl) rfl
+    stepPoset_cases (Φ := fun Q ↦ Q.one = code ∅ ZFSet.omega) fun _ _ ↦ rfl
   poset_subset := fun _ _ _ _ _ _ _ ↦ stepPoset_subset
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
     refine stageOn_iff (ρ := BoundedQSet.assign (consts E) c g σ τ) (fun i ↦ ?_) hg rfl rfl

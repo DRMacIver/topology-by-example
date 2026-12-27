@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Real
-import TopologyByExample.Forcing.CreatureTower.Thin
+public import TopologyByExample.Forcing.Mathias.CoidealReal
+import TopologyByExample.Forcing.Mathias.CoidealThin
 import TopologyByExample.Forcing.PartitionForcing.Table
 
 /-!
@@ -31,53 +31,9 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing.Mathias.Coideal
 
-open TransitiveModel Mathias PartitionForcing
-
-section Fusion
-
-variable {N : Set ZFSet.{u}} [TransitiveModel N] {G : Set ZFSet.{u}}
-  {H s t A B X p : ZFSet.{u}} {hH : Coideal N H}
-
-/-- A fusion below a condition of the filter gives a condition of the filter. -/
-theorem generic_fusion_below (hG : IsGeneric (towerPoset hH) G) (h₀ : HCond N H s A)
-    (hp : code s A ∈ G) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
-    (hs : ∀ t X Y, Node s A t → X ⊆ A → HCond N H t X → HCond N H t Y → Y ⊆ X → R t X → R t Y)
-    (hd : ∀ t X, Node s A t → X ⊆ A → HCond N H t X → ∃ Y, HCond N H t Y ∧ Y ⊆ X ∧ R t Y) :
-    ∃ s' B, HCond N H s' B ∧ code s' B ∈ G ∧ Node s A s' ∧ B ⊆ A ∧
-      ∀ t, Node s' B t → R t (tail t B) := by
-  have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
-  have hHN := hH.mem
-  have hf : Definable3 N Flat := (delta0_flat 0 1 2).toDefinablePred
-  have hR' : Definable2 N (fun t B ↦ R t (tail t B)) := hR.app (.var 0) (dt_tail (.var 0) (.var 1))
-  obtain ⟨q, hq, ⟨s', hsF, B, hB, rfl, hall⟩, hle⟩ := hG.meets_definable_denseBelow hp
-    (Q := fun q ↦ ∃ s ∈ finSeqs ZFSet.omega, ∃ B ∈ H, q = code s B ∧
-      ∀ t ∈ finSeqs ZFSet.omega, Flat s q t → R t (tail t B))
-    (by zfdef [hf, hR', dt_code (N := N) (.var 1) (.var 0)]) fun q hq hqp ↦ by
-      obtain ⟨v, X, hX, rfl, hv, hXA⟩ := h₀.of_le hH hqp
-      obtain ⟨B, hB, hBX, hall⟩ := hFusion hH hX hR
-        (fun t Y Z ht hY hZ hYX hZY ↦ hs t Y Z (hv.trans (ht.mono hXA) fun _ h ↦ h)
-          (fun _ h ↦ hXA (hYX h)) hY hZ hZY)
-        fun t Y ht hY hYX ↦ hd t Y (hv.trans (ht.mono hXA) fun _ h ↦ h) (fun _ h ↦ hXA (hYX h)) hY
-      exact ⟨_, hB.mem_P hH, hX.le_shrink hH hB hBX, v, hX.seq, B, hB.part, rfl,
-        fun t ht hf ↦ hall t ((node_iff hX.seq hB.inf.1 ht).mpr hf)⟩
-  have hBo := (hH.inf B hB).1
-  obtain ⟨v, B', h, he, hv, hBA⟩ := h₀.of_le hH hle
-  obtain ⟨k, hk⟩ := nonempty_of_inf h.inf
-  obtain ⟨l, hl, hkl⟩ := (mem_code hsF hBo).mp
-    (he ▸ (snoc_mem_code h.seq h.inf.1 (h.inf.1 hk)).mpr hk)
-  obtain rfl := snoc_stem_inj h.seq hsF (h.inf.1 hk) (hBo hl) hkl
-  obtain rfl : B' = B := ZFSet.ext fun k ↦
-    ⟨fun hk ↦ (snoc_mem_code hsF hBo (h.inf.1 hk)).mp
-      (he ▸ (snoc_mem_code hsF h.inf.1 (h.inf.1 hk)).mpr hk),
-      fun hk ↦ (snoc_mem_code hsF h.inf.1 (hBo hk)).mp
-        (he ▸ (snoc_mem_code hsF hBo (hBo hk)).mpr hk)⟩
-  refine ⟨_, _, h, hq, hv, hBA, fun t ht ↦ ?_⟩
-  have hts := ht.seq hsF hBo
-  exact hall t hts ((node_iff hsF hBo hts).mp ht)
-
-end Fusion
+open TransitiveModel PartitionForcing
 
 /-! ### Decided lists -/
 
@@ -117,23 +73,23 @@ private theorem small_iff (hW : ZFSet.IsFunc (finSeqs ZFSet.omega) ZFSet.omega W
 /-- The value with index the length of `u` without its last term is densely decided to be `a`,
 unless it is not small. -/
 private def Settled (hH : Coideal N H) (D W u a q : ZFSet.{u}) : Prop :=
-  ∀ v, (towerPoset hH).Le v q → ∃ w, (towerPoset hH).Le w v ∧ ∃ a' ∈ powersetIn N ZFSet.omega,
+  ∀ v, (coidealPoset hH).Le v q → ∃ w, (coidealPoset hH).Le w v ∧ ∃ a' ∈ powersetIn N ZFSet.omega,
     ∃ t ∈ finSeqs ZFSet.omega, ∃ k ∈ ZFSet.omega, u = snoc t k ∧
       ZFSet.pair w (ZFSet.pair (dom t) a') ∈ D ∧ (Small N W u a' → a' = a)
 
 private theorem Settled.below (h : Settled hH D W u a q)
-    (hp : (towerPoset hH).Le p q) : Settled hH D W u a p := fun v hv ↦ h v (hv.trans hp)
+    (hp : (coidealPoset hH).Le p q) : Settled hH D W u a p := fun v hv ↦ h v (hv.trans hp)
 
 private theorem definable_settled (hD : D ∈ N) (hW : W ∈ N) :
     Definable3 N (Settled hH D W) := by
-  have hP := (towerPoset hH).P_mem
-  have hle := definable_le (towerPoset hH)
+  have hP := (coidealPoset hH).P_mem
+  have hle := definable_le (coidealPoset hH)
   have hi := definable_small hW
   have hs := definable_snoc3 (N := N)
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   have hZ : powersetIn N ZFSet.omega.{u} ∈ N := powersetIn_mem omega_mem
-  have h1 : Definable3 N (fun u a q ↦ ∀ v ∈ (towerPoset hH).P,
-      (towerPoset hH).Le v q → ∃ w ∈ (towerPoset hH).P, (towerPoset hH).Le w v ∧
+  have h1 : Definable3 N (fun u a q ↦ ∀ v ∈ (coidealPoset hH).P,
+      (coidealPoset hH).Le v q → ∃ w ∈ (coidealPoset hH).P, (coidealPoset hH).Le w v ∧
         ∃ a' ∈ powersetIn N ZFSet.omega, ∃ t ∈ finSeqs ZFSet.omega, ∃ k ∈ ZFSet.omega,
           u = snoc t k ∧ ZFSet.pair w (ZFSet.pair (dom t) a') ∈ D ∧
             (Small N W u a' → a' = a)) := by
@@ -143,13 +99,13 @@ private theorem definable_settled (hD : D ∈ N) (hW : W ∈ N) :
       fun h v _ hv ↦ let ⟨w, h⟩ := h v hv; ⟨w, h.1.mem_left, h⟩⟩
 
 /-- A one-term extension decides a small set after shrinking its infinite part. -/
-private theorem exists_settled (hD : Table (towerPoset hH) p (powersetIn N ZFSet.omega) D)
+private theorem exists_settled (hD : Table (coidealPoset hH) p (powersetIn N ZFSet.omega) D)
     (hW : W ∈ N) (hWf : ZFSet.IsFunc (finSeqs ZFSet.omega) ZFSet.omega W)
     (h : HCond N H (snoc t k) X) (ht : t ∈ finSeqs ZFSet.omega) (hk : k ∈ ZFSet.omega)
-    (hp : (towerPoset hH).Le (code (snoc t k) X) p) :
+    (hp : (coidealPoset hH).Le (code (snoc t k) X) p) :
     ∃ Y, HCond N H (snoc t k) Y ∧ Y ⊆ X ∧ ∃ a ∈ powersetIn N ZFSet.omega,
       Small N W (snoc t k) a ∧ Settled hH D W (snoc t k) a (code (snoc t k) Y) := by
-  let P := towerPoset hH
+  let P := coidealPoset hH
   have hZ : powersetIn N ZFSet.omega.{u} ∈ N := powersetIn_mem omega_mem
   have hbω := apply_mem_codomain hWf ht
   let L := AgreementSlalom.lists N k (apply W t)
@@ -239,7 +195,7 @@ end Decide
 section Generic
 
 variable (M : CTM.{u}) {H : ZFSet.{u}} {hH : Coideal M.carrier H} {G : Set ZFSet.{u}}
-  (hG : IsGeneric (towerPoset hH) G) {S W 𝒳 : ZFSet.{u}}
+  (hG : IsGeneric (coidealPoset hH) G) {S W 𝒳 : ZFSet.{u}}
 
 include hG in
 /-- **Avoidance.** Let `S` be a sequence of finite sets of the extension, such that `S n` consists
@@ -280,7 +236,7 @@ by
     have hn : n ∈ ZFSet.omega := hdom ▸ mem_dom.mpr ⟨y, hz⟩
     exact ZFSet.pair_mem_prod.mpr ⟨hn, apply_eq_of_mem ha hz ▸ hm hn⟩
   obtain ⟨p, hp, D, hD, hDS⟩ := exists_table hG hZ hS hSf
-  obtain ⟨s₀, B₀, h₀, rfl⟩ := (mem_towerP hH).mp (hG.subset hp)
+  obtain ⟨s₀, B₀, h₀, rfl⟩ := (mem_coidealP hH).mp (hG.subset hp)
   -- the first fusion decides the sets
   have hsm := definable_small hW
   have hset := definable_settled hH hD.mem hW
@@ -400,4 +356,4 @@ by
 
 end Generic
 
-end TopologyByExample.Forcing.CreatureTower
+end TopologyByExample.Forcing.Mathias.Coideal
