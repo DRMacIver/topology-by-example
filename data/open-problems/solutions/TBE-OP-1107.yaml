@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1107
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WhyburnMenger.op1107
+forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+notes: >-
+  A separable metrizable space whose space of continuous real functions, with the topology
+  of pointwise convergence, is a Whyburn space has the Menger property (Tkachuk and
+  Yaschenko, 2001): from open covers without finite subcovers one builds functions tending
+  pointwise to the constants 1/n, and a subset with the zero function as its only new limit
+  contains finitely many of them for each n. Under the combinatorial principles of the
+  Miller model, finite products of metrizable spaces with the Menger property have the
+  Menger property (Zdomskyy, 2018), so all finite powers have it. The proof uses these
+  principles and does not decide the question in ZFC.
+points: 30

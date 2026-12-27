@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3189
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MeasureCaliber.op3189
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the continuum hypothesis the Stone space X of the measure algebra of the unit
+  interval is an example, and it is even compact. The Lebesgue measure gives a finite Borel
+  measure on X which is positive on all nonempty open sets. By a classical theorem of
+  Grothendieck, Eberlein and Šmulian, compact subsets of C_p(X) are Fréchet–Urysohn, so by
+  dominated convergence the metrizable topology of convergence in measure agrees with the
+  pointwise topology on every compact subset of C_p(X); hence C_p(X) is jointly metrizable
+  on compacta. Under the continuum hypothesis the real line is an increasing union of ω₁
+  countable sets; the clopen sets given by compact sets of positive measure which avoid
+  these countable sets show that ω₁ is not a caliber of X. The question asks for an example
+  in ZFC. This shows only that a positive answer is consistent; whether such a space exists
+  in ZFC is not answered.
+points: 30

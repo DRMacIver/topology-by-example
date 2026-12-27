@@ -1,0 +1,26 @@
+problem_id: TBE-OP-2740
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CaliberCosmic.op2740
+notes: >-
+  Let X be a Tychonoff space such that C_p(X) is a Lindelöf Σ-space with caliber ω₁. Then X
+  has a countable network. The definition of a Lindelöf Σ-space gives a countable family N
+  of subsets of C_p(X), and for each point x every function lies in a member of N which is
+  bounded at x. If these bounds eventually agree for the points of a sequence, then all
+  continuous functions have limits along an ultrafilter on the sequence, and every countable
+  set of these limits is attained at a single point of X. Suppose that no countable set of
+  functions separates the points of X. Then choose pairs of points, one for each countable
+  ordinal, which are not separated by a countable set of functions that approximates the
+  members of the sets in N on the earlier points. By the caliber one function f separates
+  uncountably many of the pairs, with a uniform distance of the values. Functions in a
+  compact set which agree with f on the earlier points but do not separate the limits of the
+  two points of the pairs then lead to a contradiction by a double limit. So countably many
+  functions separate the points, and together with the bounds they give a countable network.
+  The proof does not use the Hewitt realcompactification or the theorems of Baturov and of
+  Arhangel'skii and Pytkeev. V. V. Tkachuk had proved the case in which ω₁ is a caliber of
+  X.
+points: 60

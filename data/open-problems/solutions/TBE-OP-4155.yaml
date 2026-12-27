@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4155
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IteratedMetacompact.op4155
+notes: >-
+  An uncountable point-finite family of nonempty open sets in a Tychonoff space Z gives an
+  embedding into C_p(Z) of the countable power of the one-point compactification of a
+  discrete space of size aleph_1. That power has a subspace which is not metacompact.
+  Applied to Z = C_p(X), this shows that if C_p(X) and C_p(C_p(X)) are hereditarily
+  metacompact, then point-finite open refinements in C_p(X) are countable, so C_p(X) is
+  hereditarily Lindelöf.
+points: 60
