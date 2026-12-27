@@ -13195,7 +13195,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hoehn–Oversteegen–Tymchatyn, Continuum Theory, Problem 1.7 (general case), p. 583",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Hoehn's non-chainable span-zero continuum is not hereditarily indecomposable, leaving the hereditarily indecomposable case of Lelek's problem open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. C. Hoehn and L. G. Oversteegen, A complete classification of homogeneous plane continua, Acta Math. 216 (2016), 177-216; arXiv:1409.6324 (v2, 29 Aug 2016). Theorem 1 (stated in the introduction and proved in Section 7, p. 29-30 of the arXiv version); full text audited; not yet formalised here.",
+      "status_notes": "Yes in ZFC. Hereditary indecomposability and span zero give interval surjections with arbitrarily small fibres. The proof also works with surjective semispan zero. See L. C. Hoehn and L. G. Oversteegen, A complete classification of homogeneous plane continua, Acta Math. 216 (2016), 177–216, arXiv:1409.6324v2, Theorem 1 and Section 8.",
       "rank": 350,
       "id": "TBE-OP-0350"
     },
@@ -17919,7 +17919,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hoehn–Oversteegen–Tymchatyn, Continuum Theory, Problem 1.7 (planar case), p. 583",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Planar specialization of Problem 1.7. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. C. Hoehn and L. G. Oversteegen, A complete classification of homogeneous plane continua, Acta Math. 216 (2016) 177-216, arXiv:1409.6324, Theorem 1 (stated in the introduction, p. 4 of the arXiv version; proved in Section 7); full text audited; not yet formalised here.",
+      "status_notes": "Yes in ZFC. This is the planar special case of TBE-OP-0350. The argument needs no assumption on a plane embedding. See L. C. Hoehn and L. G. Oversteegen, A complete classification of homogeneous plane continua, Acta Math. 216 (2016), 177–216, arXiv:1409.6324v2, Theorem 1.",
       "rank": 516,
       "id": "TBE-OP-0516"
     },
