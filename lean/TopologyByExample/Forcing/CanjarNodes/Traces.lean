@@ -71,7 +71,7 @@ theorem select_section (hccc : HasCCC N Q) (htr : HasCountableTraces N Q) (hF : 
     ∃ ρ ∈ aleph1In N, ∀ p ∈ Q.P, ∀ y ∈ Z,
       (∀ n ∈ ZFSet.omega.{u}, ∃ q ∈ Q.P, Q.Le q p ∧ ∃ v ∈ ZFSet.omega.{u},
         ∃ U ∈ F, (∀ k ∈ U, k ∉ y) ∧ ZFSet.pair q (ZFSet.pair n (ZFSet.pair v U)) ∈ D) →
-      Codes.Hits B ρ (fun n v ↦ ∃ q ∈ Q.P, Q.Compat q p ∧ ∃ U ∈ F, (∀ k ∈ U, k ∉ y) ∧
+      Hits B ρ (fun n v ↦ ∃ q ∈ Q.P, Q.Compat q p ∧ ∃ U ∈ F, (∀ k ∈ U, k ∉ y) ∧
         ZFSet.pair q (ZFSet.pair n (ZFSet.pair v U)) ∈ D) := by
   have hw : ZFSet.omega ∈ N := omega_mem
   have hJ := prod_mem hw (prod_mem hw hF)
@@ -93,7 +93,7 @@ theorem select_section (hccc : HasCCC N Q) (htr : HasCountableTraces N Q) (hF : 
       (∀ j ∈ ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega F), j ∈ X ↔ ∃ a ∈ A,
         ZFSet.pair a j ∈ D ∧ ∃ r ∈ Q.P, ZFSet.pair r a ∈ Q.le ∧ ZFSet.pair r q ∈ Q.le) ∧
       ∀ y ∈ Z, (∀ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, At F X y n v) →
-        Codes.Hits B ξ (At F X y)) (by unfold At Codes.Hits; zfdef) fun q hq ↦ by
+        Hits B ξ (At F X y)) (by unfold At Hits; zfdef) fun q hq ↦ by
       obtain ⟨ξ, hξ, h⟩ := hu _ (hC hq)
       exact ⟨ξ, hξ, _, (mem_powersetIn hJ).mpr ⟨hC hq, ZFSet.sep_subset⟩,
         fun _ hj ↦ ZFSet.mem_sep.trans (and_iff_right hj), h⟩
@@ -103,7 +103,7 @@ theorem select_section (hccc : HasCCC N Q) (htr : HasCountableTraces N Q) (hF : 
   have hj {n v U : ZFSet.{u}} (hn : n ∈ ZFSet.omega) (hv : v ∈ ZFSet.omega) (hU : U ∈ F) :
       ZFSet.pair n (ZFSet.pair v U) ∈ ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega F) :=
     ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.pair_mem_prod.mpr ⟨hv, hU⟩⟩
-  have hh : Codes.Hits B ξ (At F X y) := hh y hy fun n hn ↦ by
+  have hh : Hits B ξ (At F X y) := hh y hy fun n hn ↦ by
     obtain ⟨a, ha, hap, v, hv, U, hU, hUy, hd⟩ := htot n hn
     obtain ⟨k, hk, hkD, r, hr, hrk, hra⟩ := hread _ (hj hn hv hU) _ ha hd
     exact ⟨v, hv, U, hU, hUy, (hX _ (hj hn hv hU)).mpr ⟨k, hk, hkD, (he _ hk).mp

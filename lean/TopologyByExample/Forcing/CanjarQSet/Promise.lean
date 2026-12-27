@@ -305,7 +305,7 @@ private theorem exists_bound (hd : d.In N) {V : ZFSet.{u}} (hV : IsPPointIn N V)
 private theorem exists_uniform (hd : d.In N) {j : ZFSet.{u}} (hj : j ∈ N) :
     ∃ ρ ∈ d.O, ∀ σ ∈ finSeqs ZFSet.omega.{u}, ∀ w ∈ d.Z,
       (∀ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, Bound d N j σ m L w) →
-        Codes.Hits d.B ρ fun m L ↦ Bound d N j σ m L w := by
+        Hits d.B ρ fun m L ↦ Bound d N j σ m L w := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hO : d.O ∈ N := hd.index ▸ aleph1In_mem
   obtain ⟨hB, hZ, hF, hS, hC, hp⟩ := And.intro hd.B (And.intro hd.Z (And.intro hd.F
@@ -314,8 +314,8 @@ private theorem exists_uniform (hd : d.In N) {j : ZFSet.{u}} (hj : j ∈ N) :
   obtain ⟨ρ, hρ, h⟩ := exists_countable_bound hSω isCountableIn_finSeqs_omega
     (R := fun σ ρ ↦ ∀ w ∈ d.Z,
       (∀ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, Bound d N j σ m L w) →
-        Codes.Hits d.B ρ fun m L ↦ Bound d N j σ m L w) (by
-      unfold Definable2 Codes.Hits Bound Hit Rel Cap
+        Hits d.B ρ fun m L ↦ Bound d N j σ m L w) (by
+      unfold Definable2 Hits Bound Hit Rel Cap
       zfdef) fun σ hσ ↦ by
       have hσN := trans hSω hσ
       let D := ZFSet.sep (fun x ↦ ∃ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, ∃ V ∈ d.F,

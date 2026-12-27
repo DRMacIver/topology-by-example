@@ -42,20 +42,9 @@ open TransitiveModel CanjarIteration
 given by labels for which the relation is total. -/
 @[expose] def LabelledUnbounded (N : Set ZFSet.{u}) (O B Z F : ZFSet.{u}) : Prop :=
   ∀ D ∈ N, ∃ ρ ∈ O, ∀ y ∈ Z, (∀ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, At F D y n v) →
-    Codes.Hits B ρ (At F D y)
+    Hits B ρ (At F D y)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {O B Z F : ZFSet.{u}}
-
-/-- Larger sections meet the same relations. -/
-theorem Hits.up {ξ η : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → Prop} (hB : Increasing O B)
-    (hξ : ξ ∈ O) (hη : η ∈ O) (hlt : ξ ∈ η) (h : Codes.Hits B ξ P) : Codes.Hits B η P := by
-  intro m hm
-  obtain ⟨k, hk, hkB⟩ := hB ξ hξ η hη hlt
-  obtain ⟨a, rfl⟩ := mem_omega_iff.mp hm
-  obtain ⟨b, rfl⟩ := mem_omega_iff.mp hk
-  obtain ⟨n, hn, hmn, v, hv, hP, h⟩ := h _ (zfNat_mem_omega (max a b))
-  exact ⟨n, hn, (zfNat_subset_iff.mpr (le_max_left a b)).trans hmn, v, hv, hP,
-    hkB n hn ((zfNat_subset_iff.mpr (le_max_right a b)).trans hmn) v h⟩
 
 /-- An unbounded family catches the rows, with labels. -/
 theorem LabelledUnbounded.catches {N₀ : Set ZFSet.{u}} [TransitiveModel N₀]
@@ -124,7 +113,7 @@ theorem LabelledUnbounded.of_catches {N₀ : Set ZFSet.{u}} [TransitiveModel N�
     (fun β hβ ↦ ⟨insert β β, isLimitOrdinal_aleph1In.2.2 β hβ, ZFSet.mem_insert _ _⟩) (fun _ h ↦ h)
     fun ξ hξ ↦ by
       obtain ⟨y, hy, ht, hh⟩ := hno ξ hξ
-      unfold Codes.Hits at hh
+      unfold Hits at hh
       push Not at hh
       obtain ⟨k, hk, hh⟩ := hh
       exact ⟨k, hk, y, hy, ht, fun n hn hkn v hv ha ↦ hh n hn hkn v hv ha⟩
