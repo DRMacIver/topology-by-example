@@ -33,16 +33,12 @@ open Gate
 
 variable {A : Set (B × I)} {r : C(A, B)}
 
-private theorem no_collapse {j : Index} {w : Parameters × I} (hp : Pass r w j)
-    (hin : Inside j w.1)
-    (ha : ∀ m, (changeOne w.1 j m (.inl hin), w.2) ∈ A)
-    (hout : ∀ m, ¬ Inside j (projection (r ⟨(changeOne w.1 j m (.inl hin), w.2), ha m⟩))) :
-    False := by
-  obtain ⟨h, hh⟩ := hp
-  let e : C(Cell, A) := ⟨fun m ↦ ⟨(changeOne w.1 j m (.inl hin), w.2), ha m⟩,
-    ((continuous_changeOne (j := j) continuous_const continuous_id
-      (fun _ ↦ .inl hin)).prodMk continuous_const).subtype_mk _⟩
-  let f := (coordinate j).comp (r.comp e)
+/-- The first coordinate of a map into the rim cannot have the
+homotopy class of squaring after restricting its domain to the rim. -/
+theorem no_rim_collapse (f : C(Cell, Cell))
+    (hout : ∀ m, ((f m).1 : ℂ) = (f m).2 ^ 2)
+    (hh : square.Homotopic ⟨fun z ↦ (f (rim z)).1,
+      (f.continuous.comp continuous_rim).fst⟩) : False := by
   let k : C(I × Circle, Cell) := f.comp ⟨shrink, continuous_shrink⟩
   let l : C(Circle, Cell) := k.comp ⟨fun z ↦ (1, z), continuous_const.prodMk continuous_id⟩
   let a : C(Circle, Circle) := ⟨fun z ↦ (l z).1, l.continuous.fst⟩
@@ -50,7 +46,7 @@ private theorem no_collapse {j : Index} {w : Parameters × I} (hp : Pass r w j)
   have he (z) : g (-z) = g z := by
     change (f (shrink (1, -z))).2 = (f (shrink (1, z))).2
     rw [shrink_one_neg]
-  have hs (z) : (a z : ℂ) = g z ^ 2 := restricted (hout (shrink (1, z)))
+  have hs (z) : (a z : ℂ) = g z ^ 2 := hout (shrink (1, z))
   apply not_homotopic_even_square he hs
   apply hh.trans
   refine ⟨{
@@ -62,7 +58,19 @@ private theorem no_collapse {j : Index} {w : Parameters × I} (hp : Pass r w j)
   rw [shrink_zero]
   rfl
 
-private theorem rational_interval {x y : ℝ} (h : x ≠ y) :
+private theorem no_collapse {j : Index} {w : Parameters × I} (hp : Pass r w j)
+    (hin : Inside j w.1)
+    (ha : ∀ m, (changeOne w.1 j m (.inl hin), w.2) ∈ A)
+    (hout : ∀ m, ¬ Inside j (projection (r ⟨(changeOne w.1 j m (.inl hin), w.2), ha m⟩))) :
+    False := by
+  obtain ⟨h, hh⟩ := hp
+  let e : C(Cell, A) := ⟨fun m ↦ ⟨(changeOne w.1 j m (.inl hin), w.2), ha m⟩,
+    ((continuous_changeOne (j := j) continuous_const continuous_id
+      (fun _ ↦ .inl hin)).prodMk continuous_const).subtype_mk _⟩
+  exact no_rim_collapse ((coordinate j).comp (r.comp e)) (fun m ↦ restricted (hout m)) hh
+
+/-- Separate two real values by a closed rational interval around the first. -/
+theorem rational_interval {x y : ℝ} (h : x ≠ y) :
     ∃ a b : ℚ, x ∈ Icc (a : ℝ) (b : ℝ) ∧ y ∉ Icc (a : ℝ) (b : ℝ) := by
   rcases h.lt_or_gt with he | he
   · obtain ⟨a, ha⟩ := exists_rat_lt x

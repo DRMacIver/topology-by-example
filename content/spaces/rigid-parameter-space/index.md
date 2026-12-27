@@ -41,6 +41,14 @@ forces the parameters along the section to stay fixed under any
 deformation of the identity. This is the rigidity used in the
 [gate space](../gate-space/index.md).
 
+In fact deformations of the identity map
+[each parameter fibre](../../theorems/rigid-parameter-fibres.md)
+into itself, and a homotopy
+equivalence [acts on the parameters by a homeomorphism](../../theorems/rigid-parameter-equivalences.md).
+Points can still move within their fibres. A
+[simultaneous rotation](results/fixed-point-free.md) moves every
+point and is homotopic to the identity.
+
 At the zero parameter infinitely many whole cylinders are available.
 Reading their first coordinates gives a [retraction onto a countable
 torus](../../theorems/rigid-parameter-torus.md).
