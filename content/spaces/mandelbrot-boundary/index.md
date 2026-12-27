@@ -45,3 +45,7 @@ Cremer parameters are [dense](results/cremer.md) and
 The dynamics on the Julia sets within the quadratic family lose
 [structural stability](results/structural-stability.md) precisely on $B$.
 In the Euclidean metric it [fails bounded turning](results/bounded-turning.md).
+The [Julia graph over $B$](../boundary-quadratic-julia-graph/index.md)
+is a connected Polish space with no compact neighbourhoods.
+Both it and the [filled graph over $B$](../boundary-filled-quadratic-julia-graph/index.md)
+have $B$ as a retract.

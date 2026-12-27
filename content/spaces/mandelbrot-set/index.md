@@ -43,3 +43,5 @@ are $-2,-1,0$.
 The cusp shows that $M$ [fails bounded turning](results/bounded-turning.md).
 One can [choose a fixed point continuously](results/right-fixed-point.md)
 on the Julia sets over all of $M$.
+The fixed point gives a [section over every subset of $M$](../quadratic-julia-graph/results/parameter-retracts.md)
+in both the Julia graph and the filled Julia graph.

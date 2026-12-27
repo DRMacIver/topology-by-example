@@ -93,3 +93,6 @@ For any starting point $z$, the parameters with $z\in K_c$ satisfy a
 The [closed quasidiscs](results/quasidisc.md) occur precisely on the
 open main cardioid. At the [cusp](../quadratic-julia-sets/results/jordan-locus.md),
 $K_{1/4}$ is still a [closed topological disc](results/closed-disc.md), but [fails bounded turning](results/cusp.md).
+The [filled graph](../../spaces/filled-quadratic-julia-graph/index.md)
+has proper projections onto both the parameter and the dynamical plane.
+Its complement is the [space of escaping pairs](../../spaces/quadratic-escape-pairs/index.md).

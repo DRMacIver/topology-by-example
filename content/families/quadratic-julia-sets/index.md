@@ -109,3 +109,6 @@ cardioid and its cusp. Exactly the open cardioid gives
 [quasicircles](results/quasicircle.md). Away from the Mandelbrot boundary
 one can move $J_c$ locally in parameter space by a
 [holomorphic motion of the plane](results/ambient-motion.md).
+The [graph of these sets](../../spaces/quadratic-julia-graph/index.md)
+is connected. [Local holomorphic sections](../../spaces/quadratic-julia-graph/results/sections.md)
+pass through a dense set of points of every fibre.
