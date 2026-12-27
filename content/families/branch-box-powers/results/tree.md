@@ -7,14 +7,15 @@ when: [cantor]
 ---
 ## Statement
 
-Given a continuous injection $e:2^{\mathbb N}\to A$, there is a
-tree of marked words in which each node has infinitely many
-incompatible children. The $k$th child occurs at a higher level
-than its parent and at a level greater than $k$. Along any
-infinite path a single test in the image of $e$ succeeds at all
-the marked words.
+Let $e:2^{\mathbb N}\to A$ be a continuous injection, and form the
+tree of marked words described below. Along any infinite path a
+single test in the image of $e$ succeeds at all the marked words.
 
 ## Proof
+
+We build a tree in which each node has infinitely many incompatible
+children. The $k$th child occurs at a higher level than its parent
+and at a level greater than $k$.
 
 A node at level $N$ has a name $c\in 2^{\mathbb N}$ and word
 $c_N(e(c))$. The root is at level zero. A test **fits** a node

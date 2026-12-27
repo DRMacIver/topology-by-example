@@ -18,3 +18,10 @@ notes: >-
   enlargement has a limit point with only finitely many marks, so
   normality fails. The alphabet itself is discrete, so a different
   compatible uniformity gives a discrete power. TBE-OP-3727 is separate.
+  A negative answer also follows from earlier work. After Example 2.4 Nyikos
+  points to the nonnormal box power of the irrationals, which contains a
+  closed copy of the product shown nonnormal by E. K. van Douwen, Fund.
+  Math. 88 (1975), 127–132. With the uniformity of all clopen partitions
+  on ω × P, where P is the space of irrationals, the uniform power contains
+  that box power as a clopen subspace. The closed graph and Baire category
+  argument here are similar in outline to van Douwen's.

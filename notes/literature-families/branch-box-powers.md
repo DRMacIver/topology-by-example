@@ -2,8 +2,14 @@
 
 Problem 3 on p. 83 of Nyikos, *Proximal and semi-proximal spaces*,
 asks about normality with respect to a specified proximal uniformity.
-Example 2.4 suggests keeping the alphabet discrete and changing the
-entourages. Here a test asks whether a finite word matches a particular
+Example 2.4 keeps a metrizable space, $\omega\times(\omega+1)$, and
+refines its uniformity to the one given by all clopen partitions. Nyikos
+remarks that this suggests a negative answer, since the box power of the
+irrationals is not normal. Indeed the same uniformity on $\omega\times P$,
+with $P$ the irrationals, gives a uniform power containing that box power
+as a clopen subspace, and van Douwen (Fund. Math. 88 (1975), 127–132)
+gives the nonnormality. The example below instead has a countable
+discrete alphabet. Here a test asks whether a finite word matches a particular
 branch. All the basic entourages are equivalence relations. Thus
 replacing one step by four in the printed game leaves these moves
 unchanged. Increasing the level bound alone wins the game.

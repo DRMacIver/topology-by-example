@@ -5,6 +5,10 @@ status: lean
 lean: TopologyByExample.BranchBox.rich_not_normal
 lean_proof: 'TopologyByExample.BranchBox.rich_not_normal h_cantor'
 when: [cantor]
+references:
+  - source: van-douwen-1975-box-products
+    locator: 'pp. 127–132'
+    note: 'A nonnormal box product with one factor the irrationals and the others convergent sequences.'
 ---
 Choose a continuous injection $e:2^{\mathbb N}\to A$.
 Use the [tree of tests](../results/tree.md) it determines. Given
