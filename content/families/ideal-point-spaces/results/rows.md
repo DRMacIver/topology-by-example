@@ -7,14 +7,16 @@ lean: TopologyByExample.IdealPoint.Ranked.rows
 ## Statement
 
 In the [ranked example](../../../spaces/ranked-ideal-point/index.md)
-there are disjoint nonempty small sets $R_\alpha$, for
-$\alpha<\omega_1$, such that a collection of these rows can all be
-met by a single compact set if and only if it is countable.
+there are pairwise disjoint nonempty small sets $R_\alpha$, for
+$\alpha<\omega_1$, with the following property. For $A\subseteq\omega_1$
+there is a member of $\mathcal I^\perp$ meeting $R_\alpha$ for every
+$\alpha\in A$ if and only if $A$ is countable.
 
 ## Proof
 
-Write $S(b)$ for the support of a label $b$. Recall the
-[admission rule](../../ranked-support-products/index.md).
+Write $S(b)$ for the support of a label $b$. The
+[admission rule](../../ranked-support-products/index.md) covers each
+support by finitely many sparse pieces.
 If a sparse piece contains an admitted label $b$, it contains only finitely many
 labels with the same support as $b$, by the test at $b$.
 Consequently any admitted support meets each such class only finitely.
@@ -34,7 +36,7 @@ These finite supports determine $n$ and $s$.
 For fixed $n$ and $f\in\mathbb N^{\mathbb N}$ the supports
 corresponding to the prefixes of $f$ increase to a support admissible
 at rank $\lambda$. Indeed, it has only finitely many labels at
-each level $i$, so the [missing mark test](array.md) gives sparsity
+each level $i$, so the [test by marks](array.md) gives sparsity
 at every admitted label. No admitted support contains all the
 $d(n,f|_k)$. Any sparse piece containing even one has bound above
 $\lambda+1$ and must pass the test at the limit support. It therefore
@@ -65,14 +67,20 @@ from $S(b)$, while the supports in this row eventually contain it.
 in distinct columns. Their supports are disjoint. Each coordinate
 is therefore eventually zero. Every sparse piece meeting the chosen
 set has positive bound and can be tested at the empty support of rank
-zero. It meets the chosen set only finitely, so adjoining $p$ makes
-that set [compact](compact.md).
+zero. It meets the chosen set only finitely, so that set
+belongs to $\mathcal I^\perp$.
 
-If a compact set met uncountably many rows, it would contain
+If a member of $\mathcal I^\perp$ met uncountably many rows, it would contain
 $x_{\alpha,n}$ for a fixed $n$ and uncountably many $\alpha$.
 Choose [simultaneous descents](descents.md), taking all auxiliary
 parameters constant. The resulting labels $x_{\alpha_k,n}$ form
 an infinite small set. Indeed, at each admitted $b$ some
 $d(n,f|_j)$ is missing from $S(b)$, whereas it belongs to
 $S(x_{\alpha_k,n})$ for every $k\ge j$. This contradicts
-[compactness](compact.md). $\blacksquare$
+membership in $\mathcal I^\perp$. $\blacksquare$
+
+By the [description of compact sets](compact.md), a collection of these
+rows can all be met by a single compact set if and only if it is
+countable. Indeed, adjoining $p$ to a member of $\mathcal I^\perp$ gives
+a compact set, and the labels in any compact set form a member of
+$\mathcal I^\perp$.

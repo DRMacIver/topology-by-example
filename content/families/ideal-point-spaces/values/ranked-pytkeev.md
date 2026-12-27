@@ -24,7 +24,8 @@ where $x_d$ is the characteristic function of the support of $d$.
 Each such set is infinite, for we could otherwise add its members to
 $K$ to witness sparsity. There are only countably many different
 sets for fixed $r$. Only the coordinates in $A_r$ or in the supports
-of its members or of $b_r$ can matter.
+of its members or of $b_r$ can matter. Since $\theta$ is countable,
+there are only countably many in all.
 
 Cover any small set by finitely many [sparse pieces](../../ranked-support-products/index.md).
 Take $r$ to be the maximum of zero and the piece bounds strictly

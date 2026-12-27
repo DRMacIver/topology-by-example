@@ -15,7 +15,8 @@ In this array $x_{\alpha,0}$ denotes a label.
 By [simultaneous choice of prefixes](../results/descents.md),
 there are distinct $\alpha_k$ such that $t_{\alpha_k}\to t$
 and a single sequence whose first $k$ terms code a descent for
-$\alpha_k$. Hence $S=\{x_{\alpha_k,0}:k\in\mathbb N\}$ is small.
+$\alpha_k$. As in the [last step for the rows](../results/rows.md),
+the set $S=\{x_{\alpha_k,0}:k\in\mathbb N\}$ is therefore small.
 By [compactness](../results/compact.md), $K_t$ meets $S$ only
 finitely. The complement of $S\setminus K_t$ is open and contains
 $K_t$, yet fails to contain $K_{t_{\alpha_k}}$ for all sufficiently

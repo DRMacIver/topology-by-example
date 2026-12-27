@@ -1,7 +1,7 @@
 # Compact tests at a ranked ideal point
 
-The continuum of admitted labels gives countable tightness in the
-one-point space because the support ideal is Lindelöf. Minimise the
+The support ideal is Lindelöf, which gives countable tightness in
+the one-point space. Minimise the
 rank of a positive initial segment to get the stronger Pytkeev
 property. The rows of marks still obstruct α₄.
 

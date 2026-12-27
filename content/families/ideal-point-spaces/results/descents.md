@@ -6,8 +6,8 @@ lean: TopologyByExample.IdealPoint.Ranked.Tree.branch_injective
 ---
 ## Statement
 
-For each countable ordinal $\alpha$ fix a surjection
-$v_\alpha:\mathbb N\to[0,\alpha]$. Say that a finite string $s$
+There are surjections $v_\alpha:\mathbb N\to[0,\alpha]$, one for each
+countable ordinal $\alpha$, with the following property. Say that a finite string $s$
 *codes a descent for* $\alpha$ if the values $v_\alpha(s(i))$
 strictly decrease.
 
@@ -19,7 +19,7 @@ a descent for $\alpha_k$ and $t_{\alpha_k}|_k=t|_k$.
 
 ## Proof
 
-Start with height $\alpha+1$ at $\alpha$. After each step the
+Any choice of surjections will do. Start with height $\alpha+1$ at $\alpha$. After each step the
 height is the last value of the descent. Keep the heights unbounded
 among the indices realising both prefixes chosen so far.
 
