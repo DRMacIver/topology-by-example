@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3617
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.charatonikDendriteMonotoneIsolatedIffFiniteRamification
+side: proved
+points: 60
+notes: >-
+  A dendrite is isolated under mutual monotone surjections exactly when its branch set is finite. This also holds with arbitrary Hausdorff comparison spaces. The proof adapts V. Martínez-de-la-Vega and C. Mouron, Monotone classes of dendrites, Canad. J. Math. 68 (2016), Theorem 1.1. It compares labelled orders of cuts and distinguishes the case of uncountably many sequences of successive branch points.

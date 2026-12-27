@@ -105323,7 +105323,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 16 / Conjecture 3.7, p. 325",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. Martínez-de-la-Vega and C. Mouron, Monotone classes of dendrites (the journal name, which begins \"Canad.\", was lost in an earlier edit and has not been restored); full text audited; not yet formalised here. Page number corrected 2026-12-18 from p. 323 to p. 325 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Yes in ZFC. V. Martínez-de-la-Vega and C. Mouron, Monotone classes of dendrites, Canad. J. Math. 68 (2016), no. 3, 675–697, Theorem 1.1, DOI 10.4153/CJM-2015-027-1. The formal proof covers the catalogue formulation and arbitrary Hausdorff comparison spaces. The problem page number was corrected 2026-12-18 from p. 323 to p. 325, as reported in issue #46.",
       "rank": 3617,
       "id": "TBE-OP-3617"
     },
