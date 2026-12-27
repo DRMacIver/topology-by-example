@@ -493,6 +493,25 @@ def test_grid_complete(cells):
     assert problems == [], "\n".join(problems)
 
 
+def test_construction_premises_have_factor_proofs(content):
+    """A local inference about a factor is not a proof on the factor's page.
+
+    Check secondary properties too, even when the product fact is negative
+    and does not currently appear on the page.
+    """
+    from topology_by_example.content import space_row
+
+    for sid, space in content.spaces.items():
+        if not space.args:
+            continue
+        for pid, proof in space_row(content, sid).derivations.items():
+            for factor, prop, value in proof.premises:
+                if factor != sid:
+                    assert space_row(content, factor).get(prop) is value, (
+                        sid, pid, proof.theorem, factor, prop, value
+                    )
+
+
 def _run_slice_check_one(
     content,
     digest,

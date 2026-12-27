@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2548
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_bellaAlmostHereditarilyLindelofClosedPseudocharLeC
+points: 60
+notes: >-
+  Vertices record outgoing arrows and finitely many additional arrows.
+  Opposite orientations separate two vertices. For a family of basic
+  open sets, a countable selection preserves avoidance of every finite
+  obstruction. Its closures cover the original union apart from at most
+  countably many targets, which can be covered separately. The closure
+  of every basic neighbourhood contains all but finitely many plain
+  vertices, so more than continuum many names force closed pseudocharacter
+  greater than the continuum.

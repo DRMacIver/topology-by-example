@@ -1,8 +1,7 @@
 ---
 name: Strict Fréchet–Urysohn selection in induced topologies
 kind: general
-concerns:
-  properties: [frechet-urysohn]
+concerns: {properties: [frechet-urysohn, strictly-frechet-urysohn]}
 status: lean
 lean: TopologyByExample.StrictlyFrechetUrysohn.inducing
 ---

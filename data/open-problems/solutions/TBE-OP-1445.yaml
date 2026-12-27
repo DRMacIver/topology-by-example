@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1445
+resolution: proved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UnitaryFreeGroups.op1445
+notes: >-
+  For each identity neighborhood, translations on the cyclic span of a
+  bounded right uniformly continuous function give a test in a Polish
+  isometry group. A continuous section of a quotient from a closed unitary
+  subgroup lifts the test on the generators. Extend by freeness and take the
+  Hilbert sum of all the resulting representations. This proves the compact
+  case, and the construction also works whenever all continuous metric
+  images of the generating space are separable.

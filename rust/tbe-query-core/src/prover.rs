@@ -183,6 +183,53 @@ fn delta_imps_satisfied_by_forced(
         .is_some_and(|m| bits_satisfy_delta_imps(m, delta_imps))
 }
 
+/// Rule out a constant family only when a required product literal already
+/// contradicts verified consequences of the named member's profile. This avoids
+/// building SAT variables for the member, power and square on a failed attempt.
+/// Unknown bits, including those left by an incomplete closure, never suffice.
+fn constant_product_conflicts(
+    kb: &KbIndex,
+    axioms: &HashSet<String>,
+    member: &SpaceExpr,
+    exponent: Option<&CardExpr>,
+    requirements: &[(usize, bool)],
+) -> bool {
+    use crate::research::{
+        eval_operator_bits, has_bit, propagate_single_space_bits, set_bit, space_bits_under_axioms,
+    };
+    if requirements.is_empty() {
+        return false;
+    }
+    let SpaceExpr::Named { id } = member else { return false };
+    let Some(&si) = kb.space_idx.get(id) else { return false };
+    let (pos, neg, conds) = space_bits_under_axioms(kb, si, axioms);
+    let arg = (pos.as_slice(), neg.as_slice(), conds);
+    let mut product = match exponent {
+        None => eval_operator_bits(kb, "countable-power", &[arg], axioms),
+        Some(CardExpr::Nat { value: 2 }) => eval_operator_bits(kb, "product", &[arg, arg], axioms),
+        _ => eval_operator_bits(kb, "power", &[arg], axioms),
+    };
+    if !product.consistent || product.uses_hypothetical {
+        return false;
+    }
+    let mut changed = false;
+    for &(prop, _, _) in crate::env::POWER_PRESERVED {
+        if let Some(&pi) = kb.prop_idx.get(prop) {
+            if has_bit(&pos, pi) {
+                changed |= set_bit(&mut product.verified_pos, pi);
+            }
+        }
+    }
+    if changed && !propagate_single_space_bits(
+        kb, &mut product.verified_pos, &mut product.verified_neg, &mut product.conds, axioms,
+    ) {
+        return false;
+    }
+    requirements.iter().any(|&(pi, positive)| {
+        has_bit(if positive { &product.verified_neg } else { &product.verified_pos }, pi)
+    })
+}
+
 struct ProverState<'a> {
     kb: &'a KbIndex,
     budget: SearchBudget,
@@ -1066,6 +1113,19 @@ impl<'a> ProverState<'a> {
                 // countability. Try the first plausible counterexample size first.
                 let mut parts = Vec::new();
                 flatten_and_conjuncts(body, &mut parts);
+                let product_requirements: Vec<_> = parts.iter().filter_map(|&part| {
+                    let (atom, positive) = match part {
+                        Formula::Not(inner) => (inner.as_ref(), false),
+                        _ => (part, true),
+                    };
+                    let Formula::Atom(Atom::Prop {
+                        prop, space: SpaceExpr::IndexedProd { family },
+                    }) = atom else { return None };
+                    if family != var {
+                        return None;
+                    }
+                    Some((*self.kb.prop_idx.get(prop)?, positive))
+                }).collect();
                 for part in parts {
                     let Formula::Not(inner) = part else { continue };
                     if let Formula::Atom(Atom::Prop {
@@ -1088,6 +1148,11 @@ impl<'a> ProverState<'a> {
                         self.deadline.check()?;
                         if self.nodes_visited >= self.budget.max_prover_nodes {
                             break;
+                        }
+                        if constant_product_conflicts(
+                            self.kb, &env.axioms, member, idx_exp.as_ref(), &product_requirements,
+                        ) {
+                            continue;
                         }
                         let prod = match &idx_exp {
                             None => SpaceExpr::Op {

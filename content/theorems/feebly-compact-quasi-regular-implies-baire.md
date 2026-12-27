@@ -1,10 +1,10 @@
 ---
 name: Feebly compact quasi-regular spaces are Baire
-kind: general
+kind: implication
+hypotheses: [feebly-compact, quasi-regular]
+conclusion: baire
 status: lean
-lean: TopologyByExample.FeeblyCompactBaire.baireSpace
-concerns:
-  properties: [baire, regular, countably-compact, pseudocompact]
+lean: TopologyByExample.FeeblyCompactSpace.baire
 ---
 ## Statement
 

@@ -22,6 +22,8 @@ lean:
     statement: "If $\\mathfrak{t} = \\mathfrak{c}$, the Franklin–Rajagopalan space is not completely normal."
   - declaration: TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_eq_aleph_one
     statement: "Under the continuum hypothesis the Franklin–Rajagopalan space is not completely normal."
+  - declaration: TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_oca
+    statement: "Under the Open Colouring Axiom the Franklin–Rajagopalan space is not completely normal."
   - declaration: TopologyByExample.FranklinRajagopalanInitial.instNormalSpace
     statement: "The initial part of the Franklin–Rajagopalan space is normal."
   - declaration: TopologyByExample.FranklinRajagopalanInitial.two_pow_aleph_one_le_continuum
@@ -30,6 +32,8 @@ lean:
     statement: "If $\\mathfrak{c} < 2^{\\aleph_1}$, the initial part of the Franklin–Rajagopalan space is not completely normal."
   - declaration: TopologyByExample.FranklinRajagopalanInitial.not_completelyNormalSpace_of_continuum_eq_aleph_one
     statement: "Under the continuum hypothesis the initial part of the Franklin–Rajagopalan space is not completely normal."
+  - declaration: TopologyByExample.FranklinRajagopalanInitial.not_completelyNormalSpace_of_oca
+    statement: "Under the Open Colouring Axiom the initial part of the Franklin–Rajagopalan space is not completely normal."
   - declaration: TopologyByExample.FranklinRajagopalanInitial.completelyNormalSpace_of_completelyNormalSpace
     statement: "If the Franklin–Rajagopalan space is completely normal, so is its initial part."
   - declaration: TopologyByExample.FranklinRajagopalan.initialSet_eq_univ_iff
@@ -108,9 +112,11 @@ that for every partial order with the countable chain condition and every family
 $\mathfrak{c}$ dense subsets, there is a filter meeting every set in the family; *Martin's axiom
 for $\aleph_1$ dense sets* makes the same assertion for families of $\aleph_1$ dense subsets.
 Results in the literature show that the Open Colouring Axiom is consistent with ZFC together
-with Martin's axiom and $\mathfrak{c} = \aleph_2$, and that under the Open Colouring Axiom no
-$\gamma\mathbb{N}$-space is completely normal. So under the Open Colouring Axiom neither $X_1$
-nor $X$ is completely normal.
+with Martin's axiom and $\mathfrak{c} = \aleph_2$, and
+[under the Open Colouring Axiom no $\gamma\mathbb{N}$-space is completely normal](../theorems/oca-no-completely-normal-gamma-n.md).
+So under this axiom neither
+[$X_1$](../theorems/oca-franklin-rajagopalan-initial-not-completely-normal.md) nor
+[$X$](../theorems/oca-franklin-rajagopalan-not-completely-normal.md) is completely normal.
 
 Further results in the literature show that there is a model of Martin's axiom with
 $\mathfrak{c} \ge \aleph_2$ in which some $\gamma\mathbb{N}$-space is completely normal. On the

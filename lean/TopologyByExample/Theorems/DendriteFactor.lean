@@ -9,7 +9,7 @@ public import TopologyByExample.Theorems.CubeFactor
 public import TopologyByExample.Theorems.LightDimension
 public import TopologyByExample.Theorems.MonotoneCircle
 public import TopologyByExample.Theorems.MonotoneLight
-import TopologyByExample.Theorems.TinyBundle020
+import TopologyByExample.Theorems.DendriteMaps
 
 /-!
 # Dendrite factorization and asphericity in dimension one
@@ -75,20 +75,12 @@ theorem dendrite_factor [SecondCountableTopology A] [ConnectedSpace A] [LocallyC
         (∀ x, IsTotallyDisconnected (q ⁻¹' {x})) ∧ q.comp p = f :=
   factor f fun p hp hc ↦ noSimpleClosedCurve_of_monotone_lifts p hp hc hl
 
-private theorem contract {Y : Type*} [TopologicalSpace Y] (h : DendriteSpace Y) :
-    ContractibleSpace Y := by
-  obtain ⟨hc, hm, hk, ho, hn⟩ := h
-  let := metrizableSpaceMetric Y
-  have : LocallyPathConnectedSpace Y :=
-    locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
-  exact hn.contractibleSpace
-
 /-- Contraction of the intermediate space makes the original map nullhomotopic. -/
 theorem nullhomotopic [SecondCountableTopology A] [ConnectedSpace A] [LocallyConnectedSpace A]
     (hl : ∀ h : C(A, Circle), ∃ g : C(A, ℝ), ∀ a, Circle.exp (g a) = h a) (f : C(A, X)) :
     f.Nullhomotopic := by
   obtain ⟨Y, t, hY, p, q, _, _, _, he⟩ := dendrite_factor hl f
-  have := contract hY
+  have := hY.contractibleSpace
   rw [← he]
   exact ((id_nullhomotopic Y).comp_left p).comp_right q
 
@@ -100,7 +92,7 @@ theorem aspherical : AsphericalSpace X := by
   have trivial (f : GenLoop (Fin n) X x) : GenLoop.Homotopic f GenLoop.const := by
     obtain ⟨Y, t, hY, p, q, _, _, hl, he⟩ :=
       factor f.val (fun p hp hf ↦ noSimpleClosedCurve_of_monotone p hp hf)
-    have := contract hY
+    have := hY.contractibleSpace
     exact contract_based hn f p q hl he
   exact ⟨fun a b ↦ Quotient.inductionOn₂ a b fun p q ↦
     Quotient.sound ((trivial p).trans (trivial q).symm)⟩

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1549
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformHilbert.op1549
+notes: >-
+  The affine group of a countable power of a uniformly bounded
+  action by tree shears embeds left-uniformly into real Hilbert
+  space. In every strongly continuous unitary representation the
+  unit translations in the shear directions converge strongly to
+  the identity. They do not converge in the group itself.

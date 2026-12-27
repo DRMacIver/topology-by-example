@@ -300,7 +300,7 @@ variation note; TBE-OP-4619 keeps its printed statement, with a note that RH(κ)
 - TBE-OP-4182, 3960 — already-fixed | axioms notes already say cf |G| = ω is immediate and the open case is uncountable cofinality | none
 - TBE-OP-1114 — already-fixed (resolved, faithful as printed) | note records the discrete counterexample; added note that the non-discrete version is reported answered by Michalewski (unchecked), no follow-up | catalogue only
 - TBE-OP-1596 / 2021 — already-fixed | resolved for compact Hausdorff continua (proofs avoid metrizability); notes say so | none
-- TBE-OP-0613 — undetermined | conflicting notes (Debs–Saint Raymond vs Just–Wicke); conflict recorded | catalogue only
+- TBE-OP-0613 — refuted in ZFC (2026-12-26) | the conflict is settled in `notes/deferred-proofs/inductive-perfect.md` | catalogue only
 - TBE-OP-1189 = 1662 — still-present (duplicate) | cross-references added (equivalence reported Lean-checked; definitions inspected) | catalogue only
 - TBE-OP-3324 = 4227 — still-present (duplicate) | cross-references added (equivalence reported Lean-checked, not reproduced) | catalogue only
 - TBE-OP-3642 ⊂ 1596, 4033 ⊂ 2021 — still-present (near-duplicate) | cross-references added | catalogue only

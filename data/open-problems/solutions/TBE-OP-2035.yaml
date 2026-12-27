@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2035
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OdLike.cook_ingram_lelek
+points: 60
+notes: >-
+  Yes. In the fourth level of the stationary inverse limits, every
+  nondegenerate proper subcontinuum is an arc. The proper-triod lemma
+  then gives atriodicity. The planar target models are homeomorphic to
+  the corresponding coordinate stars. See TBE-OP-3324.
