@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3593
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidSplit.op3593
+notes: >-
+  The counterexample is the group of sequences of integers modulo two with the points of a
+  rigid subgroup doubled, a zero-dimensional homogeneous compact Hausdorff space in which
+  every continuous injection of the space into itself is a homeomorphism. If finitely many
+  right translates of a neighbourhood of the identity covered the semigroup, some finite set
+  could not be moved by a homeomorphism into a certain nonempty clopen set. But finite sets
+  can be moved freely.
+points: 60

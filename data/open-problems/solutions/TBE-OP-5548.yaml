@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5548
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BucketOrbits.op5548
+notes: >-
+  The bucket-handle continuum has infinitely many orbits. Every homeomorphism fixes the end
+  point and acts on the ray at this point by an increasing bijection. If the homeomorphism
+  changes the first coordinate by at most 1/16, then it moves the points of the ray by at
+  most 2 along the ray, and by density and compactness it moves every point along its
+  composant. The homeomorphism group is separable, so an orbit contains only countably many
+  of the uncountably many points with first coordinate 1/2. The conclusion also follows from
+  the known description of the homeomorphisms up to isotopy, which is not used.
+points: 20

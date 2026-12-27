@@ -1,0 +1,33 @@
+problem_id: TBE-OP-0312
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.HfdGroup.op0312
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis a generic subgroup of the power of the two-element group
+      with exponent omega_1 is hereditarily finally dense and has full countable projections. So
+      it is hereditarily normal and countably compact, but not compact. A group of this kind is
+      due to Hajnal and Juhász (General Topology Appl. 6 (1976)).
+    points: 90
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.NoSGroups.op0312_not
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Under the Proper Forcing Axiom hereditarily normal countably compact spaces are
+      sequentially compact (Nyikos, Soukup and Veličković). So an infinite group of this kind
+      has a nontrivial convergent sequence, its identity is a G-delta point by an argument of
+      Katětov, and the group is metrizable and compact. Compare R. Buzyakova, Fund. Math. 219
+      (2012).
+    points: 90

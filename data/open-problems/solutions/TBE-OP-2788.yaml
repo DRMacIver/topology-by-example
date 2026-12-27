@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2788
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PengWuSquare.op2788
+notes: >-
+  The group of Peng and Wu (Adv. Math. 325 (2018)) is hereditarily Lindelöf and its square
+  is not Lindelöf. Every subspace of the group is Lindelöf, and so is every continuous image
+  of a subspace. So no subspace of the group maps continuously onto the square.
+points: 60

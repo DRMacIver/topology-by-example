@@ -1,13 +1,28 @@
 problem_id: TBE-OP-8411
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op8411
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Under CH take Todorčević’s strong S-space X. Its product with its one-point compactification has hereditarily separable finite powers. Separating the diagonal from the copy at infinity would give a countable compact cover of X by taking sections over a countable dense set. The free Boolean group on the product contains a closed copy of it, preventing perfect normality. Its word images give hereditary separability. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OnePointStrongS.op8411
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH take Todorčević’s strong S-space X. Its product with its one-point compactification has hereditarily separable finite powers. Separating the diagonal from the copy at infinity would give a countable compact cover of X by taking sections over a countable dense set. The free Boolean group on the product contains a closed copy of it, preventing perfect normality. Its word images give hereditary separability. Consistency of nonexistence remains open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.NoSGroups.op8411_not
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Under the Proper Forcing Axiom every regular space of countable spread is hereditarily
+      Lindelöf (Todorčević). So a hereditarily separable topological group is hereditarily
+      Lindelöf, and a regular hereditarily Lindelöf space is perfectly normal.
+    points: 5

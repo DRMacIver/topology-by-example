@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1532
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudocompactDensity.op1532_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+notes: >-
+  The formula holds under the generalized continuum hypothesis. A compact group is a
+  continuous image of a Cantor cube, and the map depends on a set of coordinates which is
+  not larger than the weight; a family of functions which realises all countable patterns
+  gives a dense pseudocompact subgroup of the required size in ZFC. For the lower bound the
+  Baire category theorem shows that the size of a dense pseudocompact subgroup is not a
+  cardinal of countable cofinality equal to the logarithm of the weight. The failure of the
+  formula in a model of ZFC is not treated; it needs a failure of the singular cardinals
+  hypothesis.
+points: 30

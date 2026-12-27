@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2380
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongGroup.op2380_not
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a generic subgroup of the power of the two-element
+  group with exponent omega_1 which has full countable projections and all of whose finite
+  powers are hereditarily separable. The group is countably compact and not compact, so it
+  is not metrizable. By a theorem of Velichko and Zenor its space of continuous real
+  functions with the topology of pointwise convergence is hereditarily Lindelöf, so it is
+  normal.
+points: 30

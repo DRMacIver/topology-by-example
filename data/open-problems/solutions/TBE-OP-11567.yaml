@@ -1,0 +1,22 @@
+problem_id: TBE-OP-11567
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentLine.op11567
+notes: >-
+  The space is a connected linearly ordered space without end points. Its points are the
+  cuts of the lexicographic order on the finite modifications of a coherent sequence of
+  finite-to-one functions defined on the countable ordinals. Every cut is resolved at a
+  countable level, where the order is a countable dense order of isomorphic pieces, so
+  Cantor's theorem gives homeomorphisms with support in a given interval that move any point
+  of the interval to any other. Adding 1 to the first value of every sequence is a
+  homeomorphism without fixed points. A homeomorphism interchanging two points would reverse
+  the order; the pressing down lemma excludes this. Ordered continua all of whose intervals
+  are isomorphic and which admit no order-reversing homeomorphism were constructed earlier
+  by K. P. Hart and J. van Mill (A method for constructing ordered continua, Topology Appl.
+  21 (1985), 35-49), and such a continuum without its end points also answers the question;
+  the proof given here does not follow that paper.
+points: 10
