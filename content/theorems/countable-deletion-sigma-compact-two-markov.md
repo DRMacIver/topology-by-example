@@ -19,4 +19,4 @@ is at most $\aleph_1$, so the countable-deletion refinement of
 $K_n$ is [2-Markov Menger](../families/countable-deletions/results/two-markov.md).
 The inclusions remain continuous after refinement, since an open
 set with countably many deletions restricts to one of the same
-form. Apply the [countable union theorem for continuous images](countable-images-menger-games.md). $\blacksquare$
+form. Apply the [countable union theorem for continuous images](menger-countable-images.md). $\blacksquare$

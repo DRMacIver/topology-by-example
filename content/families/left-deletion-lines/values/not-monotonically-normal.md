@@ -7,7 +7,8 @@ lean_proof: 'by subst I; exact TopologyByExample.LeftDeletion.Line.not_monotone'
 when: [dyadic]
 ---
 Suppose $\mu$ is a [monotone normality operator](../../../properties/monotonically-normal.md).
-For $t<0$ put $U_t=\mu(t,(-\infty,0))$. On each window
+For $t<0$ put $U_t=\mu(t,(-\infty,0))$. Each $U_t$ is an ordinary
+$F_\sigma$ set by the [description of open sets](gdelta-space.md), hence measurable. On each window
 $W_n=[-2^{-n},0)$, choose finitely many $t\in W_n$ whose sets $U_t$
 cover more than half the window by ordinary length. Indeed the
 window is [Lindelöf](hereditarily-lindelof.md), so use a countable

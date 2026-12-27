@@ -19,6 +19,7 @@ forms:
 references:
   - source: van-mill-2013-n-homogeneity
     locator: '§6, pp. 867–868, Lemmas 6.1–6.3'
+    note: 'The definition by the dyadic sum on successive intervals, with regularity, the Lindelöf property, countable dense homogeneity, connectedness and the failure of strong 2-homogeneity.'
 ---
 ## Definition
 

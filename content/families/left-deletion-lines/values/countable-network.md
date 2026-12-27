@@ -7,7 +7,7 @@ lean_proof: 'TopologyByExample.LeftDeletion.Line.not_network I'
 ---
 Suppose there is a countable network. It is nonempty since the line
 is nonempty. List its members as $N_0,N_1,\ldots$ with repetitions
-if necessary. Each $N_n$ has only countably many points $x$ with
+if necessary. For each $n$ only countably many $x\in N_n$ satisfy
 $N_n\cap(a,x)=\varnothing$ for some $a<x$, since their chosen
 gaps are disjoint and contain distinct rationals.
 

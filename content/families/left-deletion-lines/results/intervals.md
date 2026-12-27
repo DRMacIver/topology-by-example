@@ -10,7 +10,8 @@ references:
 ---
 ## Statement
 
-Every interval of $\mathbb R$ is preconnected in $X_{\mathcal I}$.
+No interval of $\mathbb R$ is the union of two disjoint nonempty sets that
+are relatively open in the topology of $X_{\mathcal I}$.
 
 ## Proof
 

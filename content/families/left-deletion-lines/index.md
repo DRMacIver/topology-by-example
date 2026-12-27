@@ -49,7 +49,8 @@ references:
 
 For each $x\in\mathbb R$ let $\mathcal I_x$ be a collection of subsets
 of $\mathbb R$, called *small at $x$*, closed under taking subsets and
-finite unions. Require that it contain every countable set and no
+finite unions. The family $\mathcal I$ is called the *rule*.
+Require that each $\mathcal I_x$ contain every countable set and no
 interval $(a,x)$ with $a<x$. Also require
 $$
 F\in\mathcal I_x \;\Longrightarrow\; h[F]\in\mathcal I_{h(x)}

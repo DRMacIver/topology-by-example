@@ -4,6 +4,7 @@ order: 18
 status: lean
 lean: TopologyByExample.LeftDeletion.Line.two_markov
 when: [countable]
+axioms: [ch]
 ---
 ## Statement
 
@@ -17,4 +18,4 @@ The ordinary real line is $\sigma$-compact and now has cardinality
 $\aleph_1$. Use the [two-cover strategy](../../../theorems/countable-deletion-sigma-compact-two-markov.md)
 on its countable-deletion refinement. The [identity map](../values/omega-menger.md)
 from that refinement to the present line is continuous and onto,
-so the [strategy transfers](../../../theorems/countable-images-menger-games.md). $\blacksquare$
+so the [strategy transfers](../../../theorems/menger-countable-images.md). $\blacksquare$

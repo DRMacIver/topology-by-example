@@ -1,5 +1,5 @@
 ---
-name: 'Continuous images of the Sorgenfrey line are D-spaces under the first separation axiom'
+name: '$T_1$ continuous images of the Sorgenfrey line are D-spaces'
 kind: general
 concerns:
   properties: [t1, van-douwen-d-space]

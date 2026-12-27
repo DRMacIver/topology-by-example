@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.LeftExtraParallel
+public import TopologyByExample.Operators.StrategicMenger
 public import TopologyByExample.Spaces.MoreDeletionMarkov
 public import TopologyByExample.Spaces.MoreDeletionLift
 
@@ -33,7 +33,7 @@ simulation on each turn. -/
 theorem two_markov_sigma (hc : #X ≤ aleph 1) :
     Wins .point .fin .two (CountableDeletion X) := by
   let f (i : ℕ) (x : CountableDeletion ↥(compactCovering X i)) := mk (X := X) (out x).val
-  refine Wins.countable_images f ?_ ?_ ?_
+  refine SumMenger.finite_countable_images f ?_ ?_ ?_
   · intro i
     exact continuous_injective continuous_subtypeVal Subtype.val_injective
   · intro x
