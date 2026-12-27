@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.GroupingStep
 public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.Mathias.Real
-import TopologyByExample.Forcing.Miller.GroupingBound
+public import TopologyByExample.Forcing.Miller.Grouping
 
 /-!
 # Generic sets almost contained in members of families with late intervals

@@ -245,15 +245,6 @@ theorem pair_mem_binSeqOfFin_iff (n : ℕ) (f : Fin n → Bool) (i : Fin n) (c :
     · exact zfNat_one_mem_two
     · exact empty_mem_zfNat_two
 
-theorem binSeqOfFin_injective (n : ℕ) : Function.Injective (binSeqOfFin.{u} n) := by
-  intro f g hfg
-  funext i
-  have h := (pair_mem_binSeqOfFin_iff n g i (if f i then zfNat.{u} 1 else ∅)).mp
-    (hfg ▸ (pair_mem_binSeqOfFin_iff n f i _).mpr rfl)
-  cases hf : f i <;> cases hg : g i <;> simp only [hf, hg, Bool.false_eq_true, ↓reduceIte] at h ⊢
-  · exact (empty_ne_zfNat_one h).elim
-  · exact (empty_ne_zfNat_one h.symm).elim
-
 theorem exists_binSeqOfFin_of_mem_rndLevel {n : ℕ} {s : ZFSet.{u}}
     (hs : s ∈ rndLevel (zfNat.{u} n)) : ∃ f : Fin n → Bool, s = binSeqOfFin.{u} n f := by
   classical

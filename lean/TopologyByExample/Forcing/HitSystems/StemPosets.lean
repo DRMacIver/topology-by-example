@@ -5,15 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HitSystems.Common
-public import TopologyByExample.Forcing.IndependentSplitting.Extension
 public import TopologyByExample.Forcing.HechlerQSet.Poset
+public import TopologyByExample.Forcing.HitSystems.Common
 public import TopologyByExample.Forcing.HitSystems.PointHits
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Miller.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.IndependentSplitting.Extension
 import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Miller.Tree
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Posets with stems keep systems which are hit by single points

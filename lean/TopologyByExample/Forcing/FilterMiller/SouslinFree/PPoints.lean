@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Reaping
+public import TopologyByExample.Forcing.PPoint.Iteration
 public import TopologyByExample.Forcing.ProperModels.Assembly
 
 /-!
@@ -29,10 +30,6 @@ universe u
 namespace TopologyByExample.Forcing.ProperIteration
 
 open TransitiveModel PPointLimit PartitionForcing RowHitting
-
-/-- Each P-point of the ground model generates an ultrafilter in all generic extensions. -/
-@[expose] def PreservesPPoints (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
-  ∀ U, IsPPointIn N.carrier U → ∀ H (hH : IsGeneric Q H), Generates (N.extend Q hH).carrier U
 
 /-- Totally proper posets preserve P-points. -/
 theorem _root_.TopologyByExample.Forcing.RowHitting.TotallyProper.preservesPPoints {N : CTM.{u}}
@@ -83,25 +80,6 @@ theorem supplies_treePoset_totallyProper {κ : ZFSet.{u}} (hκ : κ ∈ M.carrie
       rcases TreePoset.orderPoset_le_iff.mp (ForcingPoset.le_refl _ _ hp) with h | h
       exacts [(hw h.1).elim, h.2.1]
     exact totallyProper_of_subsingleton fun p hp q hq ↦ (key p hp).trans (key q hq).symm
-
-/-- **P-points in iterations.** If all iterands of a countable support iteration are proper and
-preserve P-points, then every P-point of the ground model generates an ultrafilter in the models of
-all stages. -/
-theorem csIter_generates {κ U : ZFSet.{u}} {S : CSIterSpec M κ} (hprop : CSIterAllProper M S)
-    (hS : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem κ hγ)) K),
-      PreservesPPoints (M.extend _ hK) ((csIterStageQ M S hγ).eval hK))
-    (hu : IsPPointIn M.carrier U) :
-    ∀ β (hβ : β ∈ insert κ κ) (G : Set ZFSet.{u}) (hG : IsGeneric (csIterPoset M S hβ) G),
-      Generates (M.extend _ hG).carrier U := by
-  refine stage_induction (fun h _ hG ↦ csIter_pPoint_zero S hu h hG)
-    (fun γ hγ h ih J hJ ↦ ?_) (fun β hβ hne hl ih G hG ↦ csIter_pPoint_limit S
-      hprop hu hβ hne hl (fun k hk _ hK ↦ ih k hk _ _ hK) hG) S
-  obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-  rw [he]
-  have hp := csIter_isProper_of_shelahIH S (ZFSet.mem_insert_of_mem _ hγ)
-    (csIter_shelah_extension S hprop (ZFSet.mem_insert_of_mem _ hγ))
-  have hk := hu.extend hp hK (ih K hK)
-  exact (hk.extend (hprop γ hγ K hK) hH (hS γ hγ K hK _ hk H hH)).generates_of_generated
 
 variable {A : CSIterSpec M (aleph2In M.carrier)}
 

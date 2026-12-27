@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Poset
-public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.DiamondModels.Image
+public import TopologyByExample.Forcing.Miller.Tree
+public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

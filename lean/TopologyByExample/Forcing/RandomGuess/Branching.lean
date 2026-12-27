@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Poset
-public import TopologyByExample.Forcing.Miller.Stem
+public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

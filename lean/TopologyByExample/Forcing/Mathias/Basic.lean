@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Definable
+public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Sacks.Fusion
 
 /-!

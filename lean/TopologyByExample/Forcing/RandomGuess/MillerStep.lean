@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Switch
+public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.RandomGuess.Basic
+public import TopologyByExample.Forcing.RandomGuess.Merge
+public import TopologyByExample.Forcing.RandomGuess.Switch
+import TopologyByExample.Forcing.RandomGuess.Limit
 import TopologyByExample.Forcing.RandomGuess.MillerFan
 import TopologyByExample.Forcing.RandomGuess.MillerGame
 import TopologyByExample.Forcing.RandomGuess.Names
-public import TopologyByExample.Forcing.RandomGuess.Merge
-public import TopologyByExample.Forcing.Miller.Poset
-import TopologyByExample.Forcing.RandomGuess.Limit
 
 /-!
 # Miller forcing has the one-step property

@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureTower.Coideal
-public import TopologyByExample.Forcing.Laver.AgreementThin
-import TopologyByExample.Forcing.Laver.AgreementThinPartition
+public import TopologyByExample.Forcing.Internal.AgreementThin
 
 /-!
 # Thinning coordinates inside a selective coideal

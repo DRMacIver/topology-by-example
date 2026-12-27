@@ -7,17 +7,17 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
+public import TopologyByExample.Forcing.Capture.Signs.Models.ArrayCode
+public import TopologyByExample.Forcing.Capture.Signs.Stages.FanFlags
+public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Stages.NameArithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
 public import TopologyByExample.Forcing.Capture.Steps.Fan.ChildLabels
 public import TopologyByExample.Forcing.Capture.Steps.Fan.CompareLabels
 public import TopologyByExample.Forcing.Capture.Steps.Fan.LabelRanks
 public import TopologyByExample.Forcing.Capture.Steps.Fan.ParameterLabels
 public import TopologyByExample.Forcing.Capture.Steps.Fan.TotalLabels
-public import TopologyByExample.Forcing.Miller.Definable
-public import TopologyByExample.Forcing.Capture.Signs.Stages.FanFlags
-public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
-public import TopologyByExample.Forcing.Capture.Signs.Stages.NameArithmetic
-public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
-public import TopologyByExample.Forcing.Capture.Signs.Models.ArrayCode
+public import TopologyByExample.Forcing.Miller.Tree
 import TopologyByExample.Forcing.Examples.CohenGaps
 import TopologyByExample.Forcing.Iteration.Listing
 

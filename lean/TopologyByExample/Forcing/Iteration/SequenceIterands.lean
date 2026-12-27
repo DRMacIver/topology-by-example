@@ -5,22 +5,25 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Proper
+public import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
-# The chain condition for Miller iteration
+# The chain condition for iterations of posets of sets of finite sequences
 
-A condition in a tree iterand is a subset of a fixed countable set.
-The lifted isomorphism of the two generic submodels fixes the checked
-names of that set and each of its members. This argument generalizes
-the Laver iteration proof by Gemini (Google's AI model) and Codex
+Let every condition of every iterand be a set of finite sequences of natural numbers. The lifted
+isomorphism of two generic submodels fixes the checked name of the set of all finite sequences and
+the names of its members, so it fixes the conditions. Hence the iteration satisfies the isomorphism
+condition, and over a model of the continuum hypothesis it has the `ℵ₂`-chain condition. The chain
+condition of an iteration passes to its initial stages.
+
+The argument generalizes the one for the Laver iteration by Gemini (Google's AI model) and Codex
 (OpenAI's AI model).
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
-@[expose] public noncomputable section
+public section
 
 universe u
 
@@ -108,18 +111,6 @@ theorem csIterStageIsoFixed_of_finSeqs (N : CTM.{u}) {κ : ZFSet.{u}} (spec : CS
     exact h'.symm
   exact ZFSet.ext fun x ↦ ⟨fun hx ↦ (hf x (hsub' hx)).mp hx, fun hx ↦ (hf x (hsub hx)).mpr hx⟩
 
-theorem millerIterSpec_isoFixed (N : CTM.{u}) : CSIterStageIsoFixed N (millerIterSpec N) := by
-  apply csIterStageIsoFixed_of_finSeqs
-  intro γ hγ K hK T ht
-  rw [millerIterStageQ_eval N hγ hK] at ht
-  exact (mem_millerP.mp ht).2.1
-
-/-- Under CH the countable-support Miller iteration has the ℵ₂-chain condition. -/
-theorem millerIterPoset_hasAleph2CC (N : CTM.{u}) (hCH : CHIn N.carrier) :
-    HasAleph2CC N.carrier (millerIterPoset N) :=
-  (hasKappaCC_aleph2In_iff _).mp
-    (csIter_hasAleph2CC_of_ch _ hCH (millerIterSpec_allProper N) (millerIterSpec_isoFixed N))
-
 /-- The ℵ₂-chain condition of a countable-support iteration passes
 to every initial stage. -/
 theorem csIter_stage_hasAleph2CC {N : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec N κ)
@@ -143,10 +134,5 @@ theorem csIter_stage_hasAleph2CC {N : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSp
   rw [hres (ha.1 hp)] at hl'
   rw [hres (ha.1 hq)] at hr'
   exact ha.2 p hp q hq hne ⟨_, hl'.mem_left, hl', hr'⟩
-
-theorem millerIter_stage_hasAleph2CC (N : CTM.{u}) (hCH : CHIn N.carrier)
-    {γ : ZFSet.{u}} (hγ : γ ∈ insert (aleph2In N.carrier) (aleph2In N.carrier)) :
-    HasAleph2CC N.carrier (csIterPoset N (millerIterSpec N) hγ) :=
-  csIter_stage_hasAleph2CC _ (millerIterPoset_hasAleph2CC N hCH) hγ
 
 end TopologyByExample.Forcing

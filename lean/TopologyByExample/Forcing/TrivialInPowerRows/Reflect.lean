@@ -9,9 +9,9 @@ public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.ReachingStages
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reads
+import TopologyByExample.Forcing.Internal.BoundedClosure
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Layer030
-import TopologyByExample.Forcing.Miller.ReflectBound
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.ProperIteration.CH

@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.SequenceIterands
+public import TopologyByExample.Forcing.Miller.Proper
+public import TopologyByExample.Forcing.Miller.Spec
 public import TopologyByExample.Forcing.Sacks.Fusion
-public import TopologyByExample.Forcing.Miller.Stage
-public import TopologyByExample.Forcing.Miller.ChainCondition
 import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
@@ -33,7 +34,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-! ## Section 1: Uniform Order Test and Stage Names -/
+/-! ### The test for the order and the names at a stage -/
 
 section StageNames
 
@@ -184,7 +185,7 @@ theorem definable_sacksStageQle (M : Set ZFSet.{u}) [TransitiveModel M] :
 
 end StageNames
 
-/-! ## Section 2: Stage Evaluation, Iteration Specification, Properness, and ℵ₂-c.c. -/
+/-! ### Evaluation of the iterand, properness and the chain condition -/
 
 section StageEval
 
@@ -359,10 +360,5 @@ theorem sacksIterPoset_hasAleph2CC (hCH : CHIn M.carrier) :
     HasAleph2CC M.carrier (sacksIterPoset M) :=
   (hasKappaCC_aleph2In_iff _).mp
     (csIter_hasAleph2CC_of_ch _ hCH (sacksIterSpec_allProper M) (sacksIterSpec_isoFixed M))
-
-theorem sacksIter_stage_hasAleph2CC (hCH : CHIn M.carrier)
-    {γ : ZFSet.{u}} (hγ : γ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) :
-    HasAleph2CC M.carrier (csIterPoset M (sacksIterSpec M) hγ) :=
-  csIter_stage_hasAleph2CC _ (sacksIterPoset_hasAleph2CC M hCH) hγ
 
 end TopologyByExample.Forcing

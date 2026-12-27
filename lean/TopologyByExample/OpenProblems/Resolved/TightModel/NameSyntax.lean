@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.PicSyntax
-public import TopologyByExample.Forcing.Miller.Uniform
+public import TopologyByExample.Forcing.Iteration.UniformForces
 
 /-!
 # Forcing with a variable order in a uniform specification

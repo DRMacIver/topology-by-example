@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.SequenceIterands
 public import TopologyByExample.Forcing.Mathias.Pieces
-public import TopologyByExample.Forcing.Miller.Stage
-public import TopologyByExample.Forcing.Miller.ChainCondition
+public import TopologyByExample.Forcing.Miller.Proper
+public import TopologyByExample.Forcing.Miller.Spec
 public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
 import TopologyByExample.Forcing.Examples.LaverModel
 

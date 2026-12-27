@@ -99,17 +99,10 @@ theorem iter_generates (M : CTM.{u}) (hu : IsPPointIn M.carrier U) :
     ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) (G : Set ZFSet.{u})
       (hG : IsGeneric (csIterPoset M (iterSpec M) hβ) G),
       Generates (M.extend _ hG).carrier U := by
-  refine stage_induction (fun h _ hG ↦ csIter_pPoint_zero (iterSpec M) hu h hG)
-    (fun γ hγ h ih J hJ ↦ ?_) (fun β hβ hne hl ih G hG ↦ csIter_pPoint_limit (iterSpec M)
-      (iterSpec_allProper M) hu hβ hne hl (fun k hk _ hK ↦ ih k hk _ _ hK) hG) (iterSpec M)
-  obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-  rw [he]
-  have hp := csIter_isProper_of_shelahIH (iterSpec M) (ZFSet.mem_insert_of_mem _ hγ)
-    (csIter_shelah_extension (iterSpec M) (iterSpec_allProper M) (ZFSet.mem_insert_of_mem _ hγ))
-  have hk := hu.extend hp hK (ih K hK)
+  refine ProperIteration.csIter_generates (iterSpec_allProper M) (fun γ hγ K hK U hU H hH ↦ ?_) hu
   revert H
   rw [iterStageQ_eval M hγ hK]
-  exact fun H hH _ ↦ (hk.extend_fm hH).generates_of_generated
+  exact fun H hH ↦ generates_of_decisions hU (fun _ _ h _ hx ↦ decisions hU h hx) hH
 
 /-- Over a model of CH, the iteration has a reaping family of size at most `ℵ₁`. -/
 theorem iter_reaping (M : CTM.{u}) (hCH : CHIn M.carrier) {G : Set ZFSet.{u}}

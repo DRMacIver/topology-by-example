@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Capture.Mixed.Final.BoundsCore
 import TopologyByExample.Forcing.Boolean.Uniform
 import TopologyByExample.Forcing.Capture.Mixed.Targets.Check
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Miller.Uniform
+import TopologyByExample.Forcing.Iteration.UniformForces
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

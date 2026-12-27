@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
-public import TopologyByExample.Forcing.Miller.ReflectGround
-public import TopologyByExample.Forcing.Miller.GroupingIntervals
+public import TopologyByExample.Forcing.Miller.Grouping
+public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 
 /-!
 # Reflecting families of sets with late intervals to a stage of an iteration

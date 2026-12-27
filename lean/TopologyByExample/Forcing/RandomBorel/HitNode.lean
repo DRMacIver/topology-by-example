@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Laver.AgreementNodeCountable
+public import TopologyByExample.Forcing.Laver.AgreementNode
 public import TopologyByExample.Forcing.RandomBorel.HitAvoid
-import TopologyByExample.Forcing.Laver.AgreementNodeJoin
 
 /-!
 # Thinning a Laver tree against a sparse hit relation

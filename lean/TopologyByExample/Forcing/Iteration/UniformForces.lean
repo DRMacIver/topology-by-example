@@ -15,6 +15,9 @@ carrier and ordering as variables. The same holds for compound weak
 forcing. In particular, the predicate describing an iterand can use a
 single first-order formula evaluated over each preceding forcing.
 
+At the end there are two facts which describe the names for the carrier and the order of an iterand
+by formulas.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
@@ -93,5 +96,29 @@ theorem DefinablePred.uniformForces (φ : ZFFormula) (P le p : ℕ) (σ : ℕ �
       ((PureDelta0.pair_mem 0 (p + 1) (le + 1)).toDefinablePred.imp
         (bex trans (P + 1) ((PureDelta0.pair_mem 0 1 (le + 2)).toDefinablePred.and
           (ex ((isName (P + 3) 0).and h))))))
+
+/-- A uniformly definable membership predicate defines its set-valued function. -/
+theorem DefinablePred.eq_value_of_mem {F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
+    (hm : ∀ {a b}, a ∈ M → b ∈ M → F a b ∈ M)
+    (hd : DefinablePred M (fun ρ ↦ ρ 0 ∈ F (ρ 1) (ρ 2))) :
+    DefinablePred M (fun ρ ↦ ρ 2 = F (ρ 0) (ρ 1)) := by
+  refine (all ((mem nonempty 0 3).iff hd)).of_iff fun ρ hρ ↦ ?_
+  change (∀ x ∈ M, x ∈ ρ 2 ↔ x ∈ F (ρ 0) (ρ 1)) ↔ _
+  constructor
+  · intro h
+    exact ZFSet.ext fun x ↦ ⟨fun hx ↦ (h x (trans (hρ 2) hx)).mp hx,
+      fun hx ↦ (h x (trans (hm (hρ 0) (hρ 1)) hx)).mpr hx⟩
+  · intro he x _
+    rw [he]
+
+/-- Definability of a pair whose first member is the name of an ordered pair. -/
+theorem DefinablePred.pairOpairName (z σ τ p : ℕ) :
+    DefinablePred M (fun ρ ↦ ρ z = ZFSet.pair (opairName ∅ (ρ σ) (ρ τ)) (ρ p)) := by
+  have he := empty_mem M
+  have hop := (definable3_opairName he).reindex (fun | 0 => σ + 1 | 1 => τ + 1 | _ => 0)
+  refine (DefinablePred.ex (hop.and
+    (PureDelta0.isPair 0 (p + 1) (z + 1)).toDefinablePred)).of_iff fun ρ hρ ↦ ?_
+  simp only [Function.comp_apply, envCons_zero, envCons_succ]
+  exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, opairName_mem he (hρ σ) (hρ τ), rfl, h⟩⟩
 
 end TopologyByExample.Forcing

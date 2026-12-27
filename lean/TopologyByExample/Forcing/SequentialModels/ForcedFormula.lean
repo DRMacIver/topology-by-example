@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SequentialModels.PicFormula
-public import TopologyByExample.Forcing.Miller.Uniform
+public import TopologyByExample.Forcing.Iteration.UniformForces
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Stage
 

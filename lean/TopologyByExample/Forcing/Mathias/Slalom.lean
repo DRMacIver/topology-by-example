@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Internal.AgreementThin
+public import TopologyByExample.Forcing.Laver.AgreementSlalom
 public import TopologyByExample.Forcing.Mathias.Real
-public import TopologyByExample.Forcing.Laver.AgreementThin
-public import TopologyByExample.Forcing.Laver.AgreementSlalomFinite
-public import TopologyByExample.Forcing.Laver.AgreementSlalomRequirement
 import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 
 /-!

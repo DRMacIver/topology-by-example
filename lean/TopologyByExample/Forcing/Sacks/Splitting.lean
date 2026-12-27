@@ -612,10 +612,4 @@ theorem sacksLeAt_zero_iff {R T : ZFSet.{u}} :
     fun _ hi => (ZFSet.notMem_empty _ hi).elim,
     fun _ hi => (ZFSet.notMem_empty _ hi).elim⟩
 
-theorem sacksLeAt_one_iff {R T : ZFSet.{u}} :
-    SacksLeAt M (zfNat.{u} 1) R T ↔ (sacksPoset M).Le R T := by
-  refine ⟨SacksLeAt.le, fun h => (sacksLeAt_succ_iff_splitAt h).mpr fun _ => ?_⟩
-  obtain ⟨hR, hT, hRT⟩ := sacksPoset_le_iff.mp h
-  exact sacksMinSplit_mem_of_le hR hT hRT hR.2.2.1
-
 end TopologyByExample.Forcing

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Localize.Words.Project
-public import TopologyByExample.Forcing.Miller.ReflectGround
+public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 
 /-!
 # Ground records for a fixed pattern
