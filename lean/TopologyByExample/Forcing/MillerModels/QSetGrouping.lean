@@ -19,7 +19,7 @@ import TopologyByExample.Forcing.FiniteNorm.Souslin
 import TopologyByExample.Forcing.JointProfiles.QSetLocalization
 import TopologyByExample.Forcing.MillerModels.GoodFamilyGrouping
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Model
 
 /-!
 # Miller grouping with uncountable `Q`-sets

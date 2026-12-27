@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Model
-import TopologyByExample.Forcing.RandomGuess.CodeOneStep
+public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 
 /-!
 # A large dominating number and small `non(ℳ)` with an uncountable `Q`-set
@@ -22,27 +21,54 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.UniverseProfile
+namespace TopologyByExample.Forcing
 
-open TransitiveModel RandomGuess
+open TransitiveModel
 
-theorem exists_codingGround (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
-    Nonempty (CodingGround M) :=
-  nonempty_codingGround (gchIn_implies_chIn hGCH) fun h ↦
-    let ⟨p, hp, H⟩ := exists_oneStep_codePoset h
-    ⟨p, hp, fun N hVN hs T hT Y hY z hz ↦
-      H N hVN hs T hT Y hY z fun θ K hK hzK ↦ (hz θ K hK hzK).1⟩
+/-- There is a model with an uncountable `Q`-set and a Souslin tree in which
+`𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁` and `𝔡 = 𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem RandomGuess.exists_ctm_coding_souslin :
+    ∃ N : CTM.{u}, ExistsBinarySouslinTreeIn N.carrier ∧ ¬DominatingNumberEqAleph1In N.carrier ∧
+      ExistsQSetIn N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
+      MeagreUniformityEqAleph1In N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
+      SplittingNumberEqAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
+      PowerAleph1EqContinuumIn N.carrier := by
+  obtain ⟨_, _, _, _, _, _, _, -, -, -, hc, h⟩ := exists_qSet_coding.{u} false
+  have hf {p : Prop} (h : false = true ↔ ¬p) : p := not_not.mp fun hp ↦ Bool.noConfusion (h.mpr hp)
+  exact ⟨_, hf h.souslinHypothesis, h.largeDominating.mp rfl, hf h.noQSet,
+    hf h.largeCovering, hf h.largeUniformity, hf h.largeBounding, h.smallSplitting.mp rfl, hc,
+    hf h.largePower⟩
+
+/-- There is a model with an uncountable `Q`-set and without Souslin trees in which
+`𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁` and `𝔡 = 𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem RandomGuess.exists_ctm_coding_noSouslin :
+    ∃ N : CTM.{u}, ¬ExistsBinarySouslinTreeIn N.carrier ∧ ¬DominatingNumberEqAleph1In N.carrier ∧
+      ExistsQSetIn N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
+      MeagreUniformityEqAleph1In N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
+      SplittingNumberEqAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
+      PowerAleph1EqContinuumIn N.carrier := by
+  obtain ⟨_, _, _, _, _, _, _, -, -, -, hc, h⟩ := exists_qSet_coding.{u} true
+  have hf {p : Prop} (h : false = true ↔ ¬p) : p := not_not.mp fun hp ↦ Bool.noConfusion (h.mpr hp)
+  exact ⟨_, h.souslinHypothesis.mp rfl, h.largeDominating.mp rfl, hf h.noQSet,
+    hf h.largeCovering, hf h.largeUniformity, hf h.largeBounding, h.smallSplitting.mp rfl, hc,
+    hf h.largePower⟩
+
+namespace UniverseProfile
 
 /-- It is consistent that `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁ < 𝔡` with `2^ℵ₁ = 𝔠`, and that there are an
 uncountable `Q`-set and a Souslin tree. -/
 theorem realised_qSet_coding :
     (withQSet true false true false false false false false).Realised.{u} :=
-  realised_qSet_coding_of exists_codingGround
+  let ⟨_, _, _, _, _, _, _, _, _, _, _, h⟩ := exists_qSet_coding false
+  ⟨_, h⟩
 
 /-- It is consistent that `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁ < 𝔡` with `2^ℵ₁ = 𝔠`, and that there is an
 uncountable `Q`-set and there are no Souslin trees. -/
 theorem realised_qSet_coding_noSouslin :
     (withQSet true false true false false false false true).Realised.{u} :=
-  realised_qSet_coding_noSouslin_of exists_codingGround
+  let ⟨_, _, _, _, _, _, _, _, _, _, _, h⟩ := exists_qSet_coding true
+  ⟨_, h⟩
 
-end TopologyByExample.Forcing.UniverseProfile
+end UniverseProfile
+
+end TopologyByExample.Forcing

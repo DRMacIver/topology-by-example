@@ -247,20 +247,22 @@ theorem oneBoundLocalizationIn_of_capturesAlong {L W : Set ZFSet.{u}} [Transitiv
 
 end Generic
 
-variable {M : CTM.{u}} {E : ZFSet.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {E O : ZFSet.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
 /-- **Localisation below one bound from a tower.** The principle holds after an iteration of length
 `ω₂` over a model of the continuum hypothesis which localises functions along the sets of a tower
 added by the iteration. -/
-theorem oneBoundLocalizationIn_of_tower (hS : UsesTower S E) (hE : Spaced (aleph2In M.carrier) E)
-    (hne : ∃ β ∈ aleph2In M.carrier, β ∈ E) (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem oneBoundLocalizationIn_of_tower (hS : UsesSteps S E O)
+    (hE : SpacedBy (aleph2In M.carrier) E O) (hne : ∃ β ∈ aleph2In M.carrier, β ∈ O)
+    (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) (hL : CapturesTower S E hG) :
     OneBoundLocalizationIn (M.extend _ hG).carrier := by
-  obtain ⟨β, hβ, hβE⟩ := hne
+  obtain ⟨β, hβ, hβO⟩ := hne
+  have hβE := hS.ordinary_subset hβO
   have hβ' := isLimitOrdinal_aleph2In.2.2 _ hβ
   have hd := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hβ'
   have hJ := csIter_generic_restrict S hd (ZFSet.mem_insert _ _) (csIter_subset_kappa S hd) hG
-  obtain ⟨H, hH, he, hle, -, hc⟩ := exists_coord_succ hS hG hβ hβE hβ (selectiveAt hS hE β hβ hβE)
+  obtain ⟨H, hH, he, hle, hc⟩ := exists_coord_ordinary hS hG hβ hβO hβ (selectiveAt hS hE β hβ hβE)
   have hcap := hL β hβ hβE hd hJ
   have hCH' := ProperIteration.csIter_ch S hCH hAll hβ' hJ
   have ha := (iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG).trans

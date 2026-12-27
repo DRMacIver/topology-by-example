@@ -61,12 +61,12 @@ private theorem realised (sh : Bool) : ∃ N : CTM.{u},
     ⟨∅, omega_subset_alephNatIn 1 ZFSet.omega_zero⟩
   have hA := isEvenPart_fillSpec aleph1In_mem hne hJ hJc hc hE hcl
   have key {T : CSIterSpec M (aleph2In M.carrier)} (hT : IsPartner T) {G : Set ZFSet.{u}}
-      (hG : IsGeneric (csIterPoset M (iter (fillSpec hE aleph1In_mem hne hJ hJc hc) F hb T)
+      (hG : IsGeneric (csIterPoset M (F.iterOver hb (fillSpec hE aleph1In_mem hne hJ hJc hc) T)
         (ZFSet.mem_insert _ _)) G)
       (hs : sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :
       ∃ N : CTM.{u}, (withQSet false true true false true true false sh).Holds N.carrier ∧
         ContinuumEqAleph2In N.carrier ∧ SequentialFamiliesFilledIn N.carrier := by
-    obtain ⟨hQ, hB, hcov, hn, hbd, hsp, hcc, -⟩ := last_model hb hA hT hGCH hbf hbs hG
+    obtain ⟨hQ, hB, hcov, hn, hbd, hsp, hcc, -⟩ := hA.last_model hb hT hGCH hbf hbs hG
     have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd
     have h0 := Bool.false_ne_true
     have hV : InvariantValues (M.extend _ hG).carrier false true true false true true false :=
@@ -76,39 +76,39 @@ private theorem realised (sh : Bool) : ∃ N : CTM.{u},
     exact ⟨M.extend _ hG, hV.holds_withQSet hcc hQ
       (towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov) hs, hcc,
       sequentialFamiliesFilledIn_mix hCH hE hne hJ hJc hc hcl hcs (hT.pic_odd hb)
-        (small_conditions hb hA hT hCH) hG⟩
+        (hA.small_conditions hb hT hCH) hG⟩
   cases sh with
   | false =>
     have hT := isPartner_miller (M := M)
     obtain ⟨G, hG, -⟩ := Forcing.exists_generic M (csIterPoset M
-      (iter (fillSpec hE aleph1In_mem hne hJ hJc hc) F hb (millerIterSpec M))
+      (F.iterOver hb (fillSpec hE aleph1In_mem hne hJ hJc hc) (millerIterSpec M))
         (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
     exact key hT hG (iff_of_false Bool.false_ne_true (not_not_intro
-      ⟨W, subset_genericExtension _ hG.one_mem hW, preserves_souslin hb hA hT
+      ⟨W, subset_genericExtension _ hG.one_mem hW, hA.preserves_souslin hb hT
         (supplies_miller.mono fun N _ h ↦ h ▸ CreatureModel.preservesSouslin_miller N) hG hW hWS⟩))
   | true =>
     have hT := isPartner_trees hb hk
     obtain ⟨G, hG, -⟩ := Forcing.exists_generic M (csIterPoset M
-      (iter (fillSpec hE aleph1In_mem hne hJ hJc hc) F hb (withTrees hb hk (millerIterSpec M)))
+      (F.iterOver hb (fillSpec hE aleph1In_mem hne hJ hJc hc) (withTrees hb hk (millerIterSpec M)))
         (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
     refine key hT hG (iff_of_true rfl ?_)
-    refine not_existsBinarySouslinTreeIn_of_trees hb hk hkf (allPic hb hA hT) hCH
-      (small_conditions hb hA hT hCH) (fun β hβ x hx h0 K hK ↦ ?_) hbf (fun x hx α hα ↦ ?_) hG
+    refine not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hA.allPic hb hT) hCH
+      (hA.small_conditions hb hT hCH) (fun β hβ x hx h0 K hK ↦ ?_) hbf (fun x hx α hα ↦ ?_) hG
     · have he : β ∉ evens (aleph2In M.carrier) := fun he ↦
         ZFSet.notMem_empty _ (hbe β he x hx ▸ h0)
       have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hx).mp h).2 h0
       have ht : β ∈ tagged M b := (mem_tagged hf hβ hx).mpr h0
       refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
       · exact (csIterStageQ_QP _ hβ).trans (by
-          simp only [iter, oddSpec, withTrees, mix, ite_eq_right he, ite_eq_right hs,
+          simp only [iterOver, oddSpec, withTrees, mix, ite_eq_right he, ite_eq_right hs,
             ite_eq_left ht]
           rfl)
       · exact (csIterStageQ_Qle _ hβ).trans (by
-          simp only [iter, oddSpec, withTrees, mix, ite_eq_right he, ite_eq_right hs,
+          simp only [iterOver, oddSpec, withTrees, mix, ite_eq_right he, ite_eq_right hs,
             ite_eq_left ht]
           rfl)
       · exact (csIterStageQ_Qone _ hβ).trans (by
-          simp only [iter, oddSpec, withTrees, mix, ite_eq_right he, ite_eq_right hs,
+          simp only [iterOver, oddSpec, withTrees, mix, ite_eq_right he, ite_eq_right hs,
             ite_eq_left ht]
           rfl)
     · obtain ⟨β, hβ, hαβ, -, h⟩ := hbs x hx α hα

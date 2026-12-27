@@ -9,20 +9,12 @@ public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 
 /-!
-# An uncountable `Q`-set with small `𝔰`, `𝔟`, `cov(ℳ)` and large `𝔡`, `non(ℳ)`
+# Partners of the splitting posets
 
-We iterate splitting posets and Miller forcing with countable support. In the last model there is an
-uncountable `Q`-set, `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡 = non(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂`. A Souslin tree of the
-first model is still a Souslin tree. If in addition the Souslin trees of the intermediate models are
-used as iterands, then there are no Souslin trees in the last model.
-
-The existence of the splitting posets over models of GCH is a hypothesis of the theorems.
+We iterate splitting posets and Miller forcing with countable support. Miller forcing can be used at
+the stages without a task, also together with the Souslin trees of the intermediate models.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -96,93 +88,4 @@ theorem _root_.TopologyByExample.Forcing.sameStage_withSplitting {F : SplittingP
     SameStage (F.withSplitting hb R) R β :=
   sameStage_tasks hb hB hβ h
 
-/-- If splitting posets exist over models of GCH, then there is a model with an uncountable `Q`-set
-and a Souslin tree in which `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡 = non(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂`. -/
-theorem exists_ctm_splitting_souslin
-    (hF : ∀ M : CTM.{u}, GCHIn M.carrier → Nonempty (SplittingPoset M)) :
-    ∃ N : CTM.{u}, ExistsBinarySouslinTreeIn N.carrier ∧ ¬DominatingNumberEqAleph1In N.carrier ∧
-      ExistsQSetIn N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
-      ¬MeagreUniformityEqAleph1In N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
-      SplittingNumberEqAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-      PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
-  have hCH := gchIn_implies_chIn hGCH
-  obtain ⟨F⟩ := hF M hGCH
-  obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book hGCH
-  have hT := isPartner_miller F
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (F.withSplitting hb (millerIterSpec M))
-    (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  have hAll := hT.allPic hb
-  have hS := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH hTK ↦
-    F.withSplitting_stage hb (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ F.souslin N hN hd hg)
-      (supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N) hγ hK H hH W
-        (subset_genericExtension _ hK.one_mem hW) hTK) hW hWT _ (ZFSet.mem_insert _ _) G hG
-  refine ⟨M.extend _ hG, ⟨W, subset_genericExtension _ hG.one_mem hW, hS⟩,
-    hAll.not_dominating hCH hG fun α hα ↦ ?_, hT.last_model hb hGCH hbf hbs hG⟩
-  obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
-  exact ⟨β, hβ, hαβ, fun hβ K hK ↦ mix_of_notMem _ supplies_miller_addsUnbounded hβ
-    (fun hs ↦ ((mem_tasks (isFunction_of_isFunc hbf) hβ hβb).mp hs).1 rfl) hK⟩
-
-/-- If splitting posets exist over models of GCH, then there is a model with an uncountable `Q`-set
-and without Souslin trees in which `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡 = non(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂`. -/
-theorem exists_ctm_splitting_noSouslin
-    (hF : ∀ M : CTM.{u}, GCHIn M.carrier → Nonempty (SplittingPoset M)) :
-    ∃ N : CTM.{u}, ¬ExistsBinarySouslinTreeIn N.carrier ∧ ¬DominatingNumberEqAleph1In N.carrier ∧
-      ExistsQSetIn N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
-      ¬MeagreUniformityEqAleph1In N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
-      SplittingNumberEqAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-      PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, hGCH, -⟩ := exists_ctm_gch_souslinPair.{u}
-  have hCH := gchIn_implies_chIn hGCH
-  obtain ⟨F⟩ := hF M hGCH
-  obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book hGCH
-  obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-  have hT := isPartner_trees F hb hk
-  obtain ⟨G, hG, -⟩ := exists_generic M
-    (csIterPoset M (F.withSplitting hb (withTrees hb hk (millerIterSpec M)))
-      (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  have hAll := hT.allPic hb
-  refine ⟨M.extend _ hG, not_existsBinarySouslinTreeIn_of_trees hb hk hkf hAll hCH
-    (hT.small_conditions hb hCH) (usesTrees_mix hb hk (isFunction_of_isFunc hbf)) hbf hbs hG,
-    hAll.not_dominating hCH hG fun α hα ↦ ?_, hT.last_model hb hGCH hbf hbs hG⟩
-  obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
-  exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((sameStage_withSplitting hb ⟨hbf, hbs⟩ hβ hβb).trans
-    (sameStage_withTrees hb hk ⟨hbf, hbs⟩ hβ hβb)).stage supplies_miller_addsUnbounded hβ hK⟩
-
-end CreatureModel
-
-namespace UniverseProfile
-
-open CreatureModel
-
-/-- If splitting posets exist over models of GCH, then it is consistent that
-`𝔰 = 𝔟 = cov(ℳ) = ℵ₁ < 𝔡 = non(ℳ)` with `2^ℵ₁ = 𝔠`, and that there are an uncountable `Q`-set and a
-Souslin tree. -/
-theorem realised_qSet_splitting_of
-    (hF : ∀ M : CTM.{u}, GCHIn M.carrier → Nonempty (SplittingPoset M)) :
-    (withQSet true false true false true false false false).Realised.{u} := by
-  obtain ⟨M, hT, hd, hQ, hcov, hn, hb, hs, hc, hp⟩ := exists_ctm_splitting_souslin.{u} hF
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hB := not_borelIn_of_boundingNumberEqAleph1In hb
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine realised_withQSet M ?_ (by simp [hT]) hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb)
-  constructor <;> simp [withQSet, withTree, *]
-
-/-- If splitting posets exist over models of GCH, then it is consistent that
-`𝔰 = 𝔟 = cov(ℳ) = ℵ₁ < 𝔡 = non(ℳ)` with `2^ℵ₁ = 𝔠`, and that there is an uncountable `Q`-set and
-there are no Souslin trees. -/
-theorem realised_qSet_splitting_noSouslin_of
-    (hF : ∀ M : CTM.{u}, GCHIn M.carrier → Nonempty (SplittingPoset M)) :
-    (withQSet true false true false true false false true).Realised.{u} := by
-  obtain ⟨M, hT, hd, hQ, hcov, hn, hb, hs, hc, hp⟩ := exists_ctm_splitting_noSouslin.{u} hF
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hB := not_borelIn_of_boundingNumberEqAleph1In hb
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine realised_withQSet M ?_ (by simp [hT]) hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb)
-  constructor <;> simp [withQSet, withTree, *]
-
-end UniverseProfile
-
-end TopologyByExample.Forcing
+end TopologyByExample.Forcing.CreatureModel

@@ -13,12 +13,12 @@ import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.CreatureTower.Facts
-import TopologyByExample.Forcing.CreatureTower.Final
+import TopologyByExample.Forcing.CreatureTower.Model
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.FiniteNorm.Instance
 import TopologyByExample.Forcing.MeasuredModel.Final
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
@@ -299,6 +299,48 @@ theorem exists_qSet_unsplit :
 
 /-! ### Splitting posets along a tower -/
 
+/-- **Splitting posets along a tower, with the profile.** For all posets which split graphs along a
+tower there is an iteration of these posets, of the prolongation of a tower, of Miller forcing and
+of Souslin trees such that the last model has an uncountable `Q`-set, Borel's conjecture holds and
+`cov(ℳ) = ℵ₁ < 𝔰, 𝔟, non(ℳ)`. The argument `sh` says whether there are no Souslin trees. -/
+theorem CreatureTower.SplittingAlong.exists_holds {D : Params M.carrier}
+    (F : CreatureTower.SplittingAlong D) (hM : IsGround M.carrier false) :
+    ∃ (b : ZFSet.{u}) (hb : b ∈ M.carrier) (T : CSIterSpec M (aleph2In M.carrier))
+      (G : Set ZFSet.{u})
+      (hG : IsGeneric (csIterPoset M (F.iter hb T) (ZFSet.mem_insert _ _)) G),
+      IsBookkeeping M b ∧ CreatureTower.SplittingAlong.IsPartner T ∧
+      ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      (withQSet false true true false true true false sh).Holds (M.extend _ hG).carrier := by
+  have hCH := hM.ch
+  obtain ⟨b, hb, hbf, hbs, hbe⟩ := CreatureTower.exists_oddBook_empty (hM.gch rfl)
+  have hB : IsBookkeeping M b := ⟨hbf, fun x hx α hα ↦
+    let ⟨β, hβ, hαβ, _, h⟩ := hbs x hx α hα
+    ⟨β, hβ, hαβ, h⟩⟩
+  have hA := CreatureTower.isEvenPart_towerSpec (M := M)
+  obtain ⟨T, hT, htree⟩ : ∃ T, CreatureTower.SplittingAlong.IsPartner T ∧ ∀ G
+      (hG : IsGeneric (csIterPoset M (F.iter hb T) (ZFSet.mem_insert _ _)) G),
+      (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
+    cases sh
+    · have hT := CreatureTower.SplittingAlong.isPartner_miller (M := M)
+      obtain ⟨W, hW, hWT⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
+      exact ⟨_, hT, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
+        ⟨W, subset_genericExtension _ hG.one_mem hW, hA.preserves_souslin hb hT
+          supplies_miller_preservesSouslin hG hW hWT⟩)⟩
+    · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
+      have hT := CreatureTower.SplittingAlong.isPartner_trees hb hk
+      exact ⟨_, hT, fun G hG ↦ iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf
+        (hA.allPic hb hT) hCH (hA.small_conditions hb hT hCH)
+        (F.usesTrees_iter hb hk (isFunction_of_isFunc hbf) hbe) hB.1 hB.2 hG)⟩
+  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (F.iter hb T) (ZFSet.mem_insert _ _))
+    (ForcingPoset.one_mem_P _)
+  obtain ⟨hQ, hBo, hcov, hn, hbd, hs, hc, hp⟩ := hA.last_model hb hT (hM.gch rfl) hbf hbs hG
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  refine ⟨b, hb, T, G, hG, hB, hT, hc, holds_withQSet ?_ (htree G hG) hQ
+    (CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov)⟩
+  constructor <;> simp [withQSet, withTree, CreatureTower.SplittingAlong.iter, *]
+
 /-- **An uncountable `Q`-set with Borel's conjecture and `cov(ℳ) = ℵ₁ < 𝔰, 𝔟, non(ℳ)`, with the
 profile.** The model is an iteration of splitting posets along a tower, of Miller forcing and of
 Souslin trees. The argument says whether there are no Souslin trees. -/
@@ -310,35 +352,9 @@ theorem exists_qSet_borel :
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       (withQSet false true true false true true false sh).Holds (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  have hCH := hM.ch
   obtain ⟨D, ⟨F⟩⟩ := UniverseProfile.exists_splittingAlong M (hM.gch rfl)
-  obtain ⟨b, hb, hbf, hbs, hbe⟩ := CreatureTower.exists_oddBook_empty (hM.gch rfl)
-  have hB : IsBookkeeping M b := ⟨hbf, fun x hx α hα ↦
-    let ⟨β, hβ, hαβ, _, h⟩ := hbs x hx α hα
-    ⟨β, hβ, hαβ, h⟩⟩
-  obtain ⟨T, hT, htree⟩ : ∃ T, CreatureTower.SplittingAlong.IsPartner T ∧ ∀ G
-      (hG : IsGeneric (csIterPoset M (F.iter hb T) (ZFSet.mem_insert _ _)) G),
-      (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
-    cases sh
-    · have hT := CreatureTower.SplittingAlong.isPartner_miller (M := M)
-      obtain ⟨W, hW, hWT⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
-      exact ⟨_, hT, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
-        ⟨W, subset_genericExtension _ hG.one_mem hW, hT.preserves_souslin hb
-          supplies_miller_preservesSouslin hG hW hWT⟩)⟩
-    · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-      have hT := CreatureTower.SplittingAlong.isPartner_trees hb hk
-      exact ⟨_, hT, fun G hG ↦ iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf
-        (hT.allPic hb) hCH (hT.small_conditions hb hCH)
-        (F.usesTrees_iter hb hk (isFunction_of_isFunc hbf) hbe) hB.1 hB.2 hG)⟩
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (F.iter hb T) (ZFSet.mem_insert _ _))
-    (ForcingPoset.one_mem_P _)
-  obtain ⟨hQ, hBo, hcov, hn, hbd, hs, hc, hp⟩ := hT.last_model hb (hM.gch rfl) hbf hbs hG
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine ⟨M, D, F, b, hb, T, G, hG, hM, hB, hT, hc, holds_withQSet ?_ (htree G hG) hQ
-    (CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov)⟩
-  constructor <;> simp [withQSet, withTree, *]
+  obtain ⟨b, hb, T, G, hG, hB, hT, h⟩ := F.exists_holds sh hM
+  exact ⟨M, D, F, b, hb, T, G, hG, hM, hB, hT, h⟩
 
 /-! ### Coding posets which preserve random guesses -/
 

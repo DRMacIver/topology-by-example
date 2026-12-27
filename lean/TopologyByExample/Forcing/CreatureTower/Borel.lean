@@ -13,11 +13,11 @@ import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 # Borel's conjecture from a tower
 
 Let a countable support iteration of length `ω₂` over a model of the continuum hypothesis add a
-tower at cofinally many stages. Suppose that the last model localizes functions along each generic
-set `T` of the tower over the model of the next stage: functions bounded by the next element of `T`
-lie in slaloms whose widths are in the ground model. Then the last model has the sparse agreement
-property, so it satisfies Borel's conjecture. The iterands at the other stages need not have the
-Laver property.
+tower, with cofinally many ordinary stages. Suppose that the last model localizes functions along
+each generic set `T` of the tower over the model of the next stage: functions bounded by the next
+element of `T` lie in slaloms whose widths are in the ground model. Then the last model has the
+sparse agreement property, so it satisfies Borel's conjecture. The iterands at the other stages
+need not have the Laver property.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.CreatureTower
 
 open TransitiveModel Mathias PPointLimit ProperIteration ProperPreservation
 
-variable {M : CTM.{u}} {E : ZFSet.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {E O : ZFSet.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
 /-- The last model localizes functions along each set of the tower over the model of the stage
 after the one which adds it. -/
@@ -44,8 +44,8 @@ after the one which adds it. -/
         (coordSet (genericSet (P S (ZFSet.mem_insert _ _)) G) ξ)
 
 /-- **Sparse agreement from a tower.** -/
-theorem sparseAgreementIn_of_tower (hS : UsesTower S E) (hE : Spaced (aleph2In M.carrier) E)
-    (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ E)
+theorem sparseAgreementIn_of_tower (hS : UsesSteps S E O) (hE : SpacedBy (aleph2In M.carrier) E O)
+    (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ O)
     (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) (hL : CapturesTower S E hG) :
     SparseAgreementIn (M.extend _ hG).carrier := by
@@ -57,10 +57,12 @@ theorem sparseAgreementIn_of_tower (hS : UsesTower S E) (hE : Spaced (aleph2In M
       (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 1))) hX
     (fun f hf ↦ (mem_omegaFunsIn.mp (hs hf)).2.1) hi
   obtain ⟨β, hβ, hαβ, hβE⟩ := hcof α hα
+  have hβO := hβE
+  have hβE := hS.ordinary_subset hβO
   have hXK := hαX β hβ hαβ
   have hd := ZFSet.mem_insert_of_mem (aleph2In M.carrier) (isLimitOrdinal_aleph2In.2.2 _ hβ)
   have hJ := csIter_generic_restrict S hd (ZFSet.mem_insert _ _) (csIter_subset_kappa S hd) hG
-  obtain ⟨H, hH, he, hle, -, hc⟩ := exists_coord_succ hS hG hβ hβE hβ (selectiveAt hS hE β hβ hβE)
+  obtain ⟨H, hH, he, hle, hc⟩ := exists_coord_ordinary hS hG hβ hβO hβ (selectiveAt hS hE β hβ hβE)
   have hcap := hL β hβ hβE hd hJ
   rw [he hd hJ, hc] at hcap
   have hK := generic_upTo hG hβ
@@ -74,8 +76,8 @@ theorem sparseAgreementIn_of_tower (hS : UsesTower S E) (hE : Spaced (aleph2In M
   exact ⟨C, hin hC, ⟨i, hin hi, hi'⟩, h⟩
 
 /-- **Borel's conjecture from a tower.** -/
-theorem borelIn_of_tower (hS : UsesTower S E) (hE : Spaced (aleph2In M.carrier) E)
-    (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ E)
+theorem borelIn_of_tower (hS : UsesSteps S E O) (hE : SpacedBy (aleph2In M.carrier) E O)
+    (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ O)
     (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) (hL : CapturesTower S E hG) :
     BorelIn (M.extend _ hG).carrier :=

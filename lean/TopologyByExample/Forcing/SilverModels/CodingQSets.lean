@@ -9,7 +9,7 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.SilverModels.FreeStages
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.SilverModels.DecisiveStep
 
 /-!

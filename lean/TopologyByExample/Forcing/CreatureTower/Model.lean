@@ -10,20 +10,15 @@ public import TopologyByExample.Forcing.CreatureTower.Assembly
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.CreatureTower.Facts
 
 /-!
-# An uncountable `Q`-set and Borel's conjecture with small `cov(ℳ)` and large `𝔰` and `𝔟`
+# Partners of the posets which split graphs along a tower
 
 We iterate the prolongation of a tower, posets which split graphs along the sets of the tower, and
-Miller forcing, with countable support. In the last model there is an uncountable `Q`-set, Borel's
-conjecture holds, `cov(ℳ) = ℵ₁`, and `𝔰`, `𝔟`, `𝔡` and `non(ℳ)` are equal to `𝔠 = 2^ℵ₁ = ℵ₂`. A
-Souslin tree of the first model is still a Souslin tree. If in addition the Souslin trees of the
-intermediate models are used as iterands, then there are no Souslin trees in the last model.
-
-The existence of the splitting posets over models of GCH is a hypothesis of the theorems.
+Miller forcing, with countable support. Miller forcing can be used at the odd stages without a task,
+also together with the Souslin trees of the intermediate models. The posets which split graphs exist
+over models of GCH.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -33,7 +28,9 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.CreatureTower
+namespace TopologyByExample.Forcing
+
+namespace CreatureTower
 
 open TransitiveModel PartitionForcing PartitionForcing.Different BoundedQSet ProperIteration
 open ProperPreservation CreatureQSet
@@ -81,89 +78,12 @@ theorem usesTrees_iter {D : Params M.carrier} (F : SplittingAlong D) (hb : b ∈
 
 end SplittingAlong
 
-open SplittingAlong
-
-/-- If the splitting posets exist over models of GCH, then there is a model with an uncountable
-`Q`-set and a Souslin tree in which Borel's conjecture holds, `cov(ℳ) = ℵ₁`, and `𝔰`, `𝔟` and
-`non(ℳ)` are larger than `ℵ₁`. -/
-theorem exists_ctm_tower_souslin (hF : ∀ M : CTM.{u}, GCHIn M.carrier →
-      ∃ D : Params M.carrier, Nonempty (SplittingAlong D)) :
-    ∃ N : CTM.{u}, ExistsBinarySouslinTreeIn N.carrier ∧
-      ExistsQSetIn N.carrier ∧ BorelIn N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
-      ¬MeagreUniformityEqAleph1In N.carrier ∧ ¬BoundingNumberEqAleph1In N.carrier ∧
-      ¬SplittingNumberEqAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-      PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨D, ⟨F⟩⟩ := hF M hGCH
-  obtain ⟨b, hb, hbf, hbs⟩ := exists_oddBook hGCH
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (F.iter hb (millerIterSpec M))
-    (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  exact ⟨M.extend _ hG, ⟨W, subset_genericExtension _ hG.one_mem hW,
-    isPartner_miller.preserves_souslin hb
-      (supplies_miller.mono fun N _ h ↦ h ▸ CreatureModel.preservesSouslin_miller N) hG hW hWT⟩,
-    isPartner_miller.last_model hb hGCH hbf hbs hG⟩
-
-/-- If the splitting posets exist over models of GCH, then there is a model with an uncountable
-`Q`-set and without Souslin trees in which Borel's conjecture holds, `cov(ℳ) = ℵ₁`, and `𝔰`, `𝔟`
-and `non(ℳ)` are larger than `ℵ₁`. -/
-theorem exists_ctm_tower_noSouslin (hF : ∀ M : CTM.{u}, GCHIn M.carrier →
-      ∃ D : Params M.carrier, Nonempty (SplittingAlong D)) :
-    ∃ N : CTM.{u}, ¬ExistsBinarySouslinTreeIn N.carrier ∧
-      ExistsQSetIn N.carrier ∧ BorelIn N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
-      ¬MeagreUniformityEqAleph1In N.carrier ∧ ¬BoundingNumberEqAleph1In N.carrier ∧
-      ¬SplittingNumberEqAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-      PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, hGCH, -⟩ := exists_ctm_gch_souslinPair.{u}
-  have hCH := gchIn_implies_chIn hGCH
-  obtain ⟨D, ⟨F⟩⟩ := hF M hGCH
-  obtain ⟨b, hb, hbf, hbs, hbe⟩ := exists_oddBook_empty hGCH
-  obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-  have hT := isPartner_trees hb hk
-  obtain ⟨G, hG, -⟩ := exists_generic M
-    (csIterPoset M (F.iter hb (withTrees hb hk (millerIterSpec M))) (ZFSet.mem_insert _ _))
-      (ForcingPoset.one_mem_P _)
-  refine ⟨M.extend _ hG, not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hT.allPic hb) hCH
-    (hT.small_conditions hb hCH) (F.usesTrees_iter hb hk (isFunction_of_isFunc hbf) hbe) hbf
-    (fun x hx α hα ↦ ?_) hG, hT.last_model hb hGCH hbf hbs hG⟩
-  obtain ⟨β, hβ, hαβ, -, h⟩ := hbs x hx α hα
-  exact ⟨β, hβ, hαβ, h⟩
-
 end CreatureTower
 
-namespace UniverseProfile
-
-open CreatureTower CreatureQSet
-
-/-- If the splitting posets exist over models of GCH, then it is consistent that
-`cov(ℳ) = ℵ₁ < 𝔰, 𝔟, non(ℳ)` with `2^ℵ₁ = 𝔠` and Borel's conjecture, and that there are an
-uncountable `Q`-set and a Souslin tree. -/
-theorem realised_qSet_borel_of (hF : ∀ M : CTM.{u}, GCHIn M.carrier →
-      ∃ D : Params M.carrier, Nonempty (SplittingAlong D)) :
-    (withQSet false true true false true true false false).Realised.{u} := by
-  obtain ⟨M, hT, hQ, hB, hcov, hn, hb, hs, hc, hp⟩ := exists_ctm_tower_souslin.{u} hF
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hd : ¬DominatingNumberEqAleph1In M.carrier := fun h ↦
-    hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In h)
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine realised_withQSet M ?_ (by simp [hT]) hQ
-    (towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov)
-  constructor <;> simp [withQSet, withTree, *]
-
-/-- If the splitting posets exist over models of GCH, then it is consistent that
-`cov(ℳ) = ℵ₁ < 𝔰, 𝔟, non(ℳ)` with `2^ℵ₁ = 𝔠` and Borel's conjecture, and that there is an
-uncountable `Q`-set and there are no Souslin trees. -/
-theorem realised_qSet_borel_noSouslin_of (hF : ∀ M : CTM.{u}, GCHIn M.carrier →
-      ∃ D : Params M.carrier, Nonempty (SplittingAlong D)) :
-    (withQSet false true true false true true false true).Realised.{u} := by
-  obtain ⟨M, hT, hQ, hB, hcov, hn, hb, hs, hc, hp⟩ := exists_ctm_tower_noSouslin.{u} hF
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hd : ¬DominatingNumberEqAleph1In M.carrier := fun h ↦
-    hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In h)
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  refine realised_withQSet M ?_ (by simp [hT]) hQ
-    (towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov)
-  constructor <;> simp [withQSet, withTree, *]
-
-end UniverseProfile
+/-- Over a model of GCH there are posets which split graphs along the sets of a tower. -/
+theorem UniverseProfile.exists_splittingAlong (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+    ∃ D : CreatureQSet.Params M.carrier, Nonempty (CreatureTower.SplittingAlong D) := by
+  obtain ⟨D⟩ := CreatureQSet.exists_params (gchIn_implies_chIn hGCH)
+  exact ⟨D, (CreatureTower.treeFacts D).nonempty_splittingAlong⟩
 
 end TopologyByExample.Forcing

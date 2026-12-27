@@ -5,22 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Borel
+public import TopologyByExample.Forcing.CreatureTower.Bounds
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.Square.Bound
-import TopologyByExample.Forcing.CreatureTower.Souslin
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
-# Iterations which add a tower at even stages
+# Iterations which prolong a tower
 
-A countable support iteration of length `ω₂` alternates the forcings which prolong a tower with an
-arbitrary proper iterand. At each even stage the coideal of the tower added so far is selective,
-so the iterand is Mathias forcing relative to this coideal. In the last model `𝔟` and `𝔰` are
-larger than `ℵ₁`. Borel's conjecture holds if the last model localizes functions along the sets of
-the tower, and a Souslin tree of the ground model remains Souslin if the other iterand preserves
-it.
+Consider a countable support iteration of length `ω₂` which prolongs a tower. What Mathias forcing
+relative to a selective coideal adds occurs cofinally often if the ordinary stages are cofinal, and
+a Souslin tree of the ground model remains Souslin if the iterands at the stages outside the tower
+preserve it. The basic example uses Mathias forcing relative to the coideal of the tower at all
+stages of a given set, for instance at all even stages, and an arbitrary proper iterand at the
+other stages.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -32,9 +31,9 @@ universe u
 
 namespace TopologyByExample.Forcing.CreatureTower
 
-open TransitiveModel Mathias PPointLimit ProperIteration
+open TransitiveModel Mathias PPointLimit ProperIteration ProperPreservation
 
-variable {M : CTM.{u}} {E : ZFSet.{u}}
+variable {M : CTM.{u}} {E O : ZFSet.{u}}
 
 /-- The iterand which prolongs the tower added at the stages in `E`. -/
 @[expose] noncomputable def towerSpec (M : CTM.{u}) (hE : E ∈ M.carrier) :
@@ -60,26 +59,38 @@ theorem supplies_towerSpec_isProperIn (hE : E ∈ M.carrier) :
     Supplies (towerSpec M hE) fun N Q ↦ IsProperIn N.carrier Q :=
   supplies_towerSpec hE (fun _ _ hH ↦ towerPoset_isProper hH) fun _ ↦ mathiasPoset_isProper
 
+/-- The iterand at a stage of an iteration which uses this iterand. -/
+theorem towerSpec_eval (hE : E ∈ M.carrier) {B : CSIterSpec M (aleph2In M.carrier)}
+    {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hβE : β ∈ E) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (P (mix (towerSpec M hE) B hE) (ZFSet.mem_insert_of_mem _ hβ)) K) :
+    (csIterStageQ M (mix (towerSpec M hE) B hE) hβ).eval hK = stepPoset (M.extend _ hK).carrier
+      (tower (M.extend _ hK).carrier E (genericSet (P (mix (towerSpec M hE) B hE)
+        (ZFSet.mem_insert_of_mem _ hβ)) K)) := by
+  refine ((towerData M.carrier hE).eval_eq (empty_mem _) (trans aleph2In_mem hβ) _ rfl _
+    ?_ ?_ ?_ hK).trans rfl
+  · exact (csIterStageQ_QP _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
+  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
+  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
+
 /-- An iteration which prolongs the tower at the stages in `E` and uses a proper iterand at the
 other stages. -/
-theorem usesTower_mix (hE : E ∈ M.carrier) {B : CSIterSpec M (aleph2In M.carrier)}
+theorem usesSteps_towerSpec (hE : E ∈ M.carrier) {B : CSIterSpec M (aleph2In M.carrier)}
     (hB : Supplies B fun N Q ↦ IsProperIn N.carrier Q) :
-    UsesTower (mix (towerSpec M hE) B hE) E where
+    UsesSteps (mix (towerSpec M hE) B hE) E E where
   mem := hE
+  ordinary_subset _ h := h
   names β _ hβE P le := by
     simp only [mix, ite_eq_left hβE]
     rfl
-  eval β hβ hβE K hK := by
-    refine ((towerData M.carrier hE).eval_eq (empty_mem _) (trans aleph2In_mem hβ) _ rfl _
-      ?_ ?_ ?_ hK).trans rfl
-    · exact (csIterStageQ_QP _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
+  step β hβ hβE K hK hT :=
+    (towerSpec_eval hE hβ hβE hK).trans (stepPoset_pos hT) ▸ prolongs_towerPoset _ hT
+  ordinary _ hβ hβE _ hK := towerSpec_eval hE hβ hβE hK
   proper := allProper_mix hE (supplies_towerSpec_isProperIn hE) hB
 
 /-- The even stages are spaced: below an even stage there is no even stage, a last one, or they
 are cofinal. -/
-theorem spaced_evens : Spaced (aleph2In M.carrier) (evens (aleph2In M.carrier)) := by
+theorem spaced_evens : SpacedBy (aleph2In M.carrier) (evens (aleph2In M.carrier))
+    (evens (aleph2In M.carrier)) := by
   intro γ hγ hγE
   have hκo : ZFSet.IsOrdinal (aleph2In M.carrier) := isOrdinal_aleph2In
   have hγo := hκo.mem hγ
@@ -110,105 +121,37 @@ theorem spaced_evens : Spaced (aleph2In M.carrier) (evens (aleph2In M.carrier)) 
     · exact ⟨_, h2, (succ_mem_evens (hsub h1) (hsub h2)).mpr h,
         ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _)⟩
 
-section Stage
-
-variable {S : CSIterSpec M (aleph2In M.carrier)} (hS : UsesTower S E)
-  (hE : Spaced (aleph2In M.carrier) E)
+variable {S : CSIterSpec M (aleph2In M.carrier)} (hS : UsesSteps S E O)
+  (hE : SpacedBy (aleph2In M.carrier) E O) {G : Set ZFSet.{u}}
 
 include hS hE
 
-/-- At the stages in `E` the iterand is Mathias forcing relative to a selective coideal. -/
-theorem UsesTower.stage {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
-    (h : ∀ (N : CTM.{u}) H (hH : Coideal N.carrier H), Φ N (towerPoset hH)) {β : ZFSet.{u}}
-    (hβ : β ∈ aleph2In M.carrier) (hβE : β ∈ E) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem _ hβ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M S hβ).eval hK) := by
-  rw [hS.eval β hβ hβE K hK, stepPoset_pos (selectiveAt hS hE β hβ hβE K hK)]
-  exact h _ _ _
-
 /-- What Mathias forcing relative to a selective coideal has occurs cofinally. -/
-theorem UsesTower.cofinally {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+theorem UsesSteps.cofinally {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : ∀ (N : CTM.{u}) H (hH : Coideal N.carrier H), Φ N (towerPoset hH))
-    (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ E) :
+    (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ O) :
     Cofinally S Φ := fun α hα ↦
-  let ⟨β, hβ, hαβ, hβE⟩ := hcof α hα
-  ⟨β, hβ, hαβ, fun hβ _ hK ↦ hS.stage hE h hβ hβE hK⟩
+  let ⟨β, hβ, hαβ, hβO⟩ := hcof α hα
+  ⟨β, hβ, hαβ, fun hβ K hK ↦ by
+    rw [hS.ordinary β hβ hβO K hK, stepPoset_pos
+      (selectiveAt hS hE β hβ (hS.ordinary_subset hβO) K hK)]
+    exact h _ _ _⟩
 
 /-- A Souslin tree of the ground model remains Souslin if the iterands at the stages outside `E`
 preserve it. -/
-theorem UsesTower.preserves_souslin {T : ZFSet.{u}} (hT : T ∈ M.carrier)
+theorem UsesSteps.preserves_souslin {T : ZFSet.{u}} (hT : T ∈ M.carrier)
     (hTS : IsBinarySouslinTreeIn M.carrier T)
     (hB : ∀ β (hβ : β ∈ aleph2In M.carrier), β ∉ E → ∀ K
       (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem _ hβ)) K) H
       (hH : IsGeneric ((csIterStageQ M S hβ).eval hK) H),
         IsBinarySouslinTreeIn (M.extend _ hK).carrier T →
           IsBinarySouslinTreeIn ((M.extend _ hK).extend _ hH).carrier T)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) :
+    (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) :
     IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
   refine PartitionForcing.Different.souslin_iteration_of_step hS.proper
     (fun γ hγ K hK H hH h ↦ ?_) hT hTS _ (ZFSet.mem_insert _ _) G hG
   by_cases hγE : γ ∈ E
-  · exact hS.stage hE (Φ := fun N Q ↦ ∀ H (hH : IsGeneric Q H), T ∈ N.carrier →
-      IsBinarySouslinTreeIn N.carrier T → IsBinarySouslinTreeIn (N.extend _ hH).carrier T)
-      (fun N _ hH _ hG hT hTS ↦ towerPoset_preserves_souslin N hH hT hTS hG) hγ hγE hK H hH
-        (subset_genericExtension _ hK.one_mem hT) h
+  · exact (hS.stage hE hγ hγE hK).souslin H hH T (subset_genericExtension _ hK.one_mem hT) h
   · exact hB γ hγ hγE K hK H hH h
-
-end Stage
-
-section Even
-
-variable {B : CSIterSpec M (aleph2In M.carrier)}
-
-/-- The iteration of length `ω₂` which prolongs a tower at even stages and uses the iterand of `B`
-at odd stages. -/
-@[expose] noncomputable def towerIter (B : CSIterSpec M (aleph2In M.carrier)) :
-    CSIterSpec M (aleph2In M.carrier) :=
-  mix (towerSpec M (evens_mem B.κ_mem)) B (evens_mem B.κ_mem)
-
-variable (hB : Supplies B fun N Q ↦ IsPicIn N.carrier Q) (hCH : CHIn M.carrier)
-  {G : Set ZFSet.{u}} (hG : IsGeneric (P (towerIter B) (ZFSet.mem_insert _ _)) G)
-
-include hB
-
-/-- All iterands satisfy the isomorphism condition. -/
-theorem allPic_towerIter : AllPic (towerIter B) :=
-  allPic_mix _ (supplies_towerSpec_isPicIn _) hB
-
-/-- The iteration prolongs a tower at even stages. -/
-theorem usesTower_towerIter : UsesTower (towerIter B) (evens (aleph2In M.carrier)) :=
-  usesTower_mix _ (hB.mono fun _ _ h ↦ IsPicIn.proper h)
-
-include hCH
-
-/-- In the last model `𝔟` is larger than `ℵ₁`. -/
-theorem towerIter_not_bounding : ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier :=
-  (allPic_towerIter hB).not_bounding hCH hG ((usesTower_towerIter hB).cofinally spaced_evens
-    (fun N _ hH ↦ addsDominating_towerPoset N hH) fun _ h ↦ (exists_even_odd h).1)
-
-/-- In the last model `𝔰` is larger than `ℵ₁`. -/
-theorem towerIter_not_splitting : ¬ SplittingNumberEqAleph1In (M.extend _ hG).carrier :=
-  (allPic_towerIter hB).not_splitting hCH hG ((usesTower_towerIter hB).cofinally spaced_evens
-    (fun N _ hH ↦ addsUnsplit_towerPoset N hH) fun _ h ↦ (exists_even_odd h).1)
-
-/-- Borel's conjecture holds in the last model if functions are localized along the sets of the
-tower. -/
-theorem towerIter_borelIn (hL : CapturesTower (towerIter B) (evens (aleph2In M.carrier)) hG) :
-    BorelIn (M.extend _ hG).carrier :=
-  borelIn_of_tower (usesTower_towerIter hB) spaced_evens (fun _ h ↦ (exists_even_odd h).1)
-    (allPic_towerIter hB) hCH hG hL
-
-omit hCH in
-/-- A Souslin tree of the ground model which the iterand at odd stages preserves remains Souslin in
-the last model. -/
-theorem towerIter_preserves_souslin {T : ZFSet.{u}} (hT : T ∈ M.carrier)
-    (hTS : IsBinarySouslinTreeIn M.carrier T)
-    (hBS : Supplies B PartitionForcing.Different.PreservesSouslin) :
-    IsBinarySouslinTreeIn (M.extend _ hG).carrier T :=
-  (usesTower_towerIter hB).preserves_souslin spaced_evens hT hTS
-    (fun _ hβ hβE _ hK H hH ↦ mix_of_notMem _ hBS hβ hβE hK H hH T
-      (subset_genericExtension _ hK.one_mem hT)) hG
-
-end Even
 
 end TopologyByExample.Forcing.CreatureTower

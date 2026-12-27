@@ -30,7 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
 open TransitiveModel MillerReflect ProperIteration StageReflect TrivialAutomorphisms OCAZFC
-open PartitionForcing PPointLimit CoidealTree
+open PartitionForcing PPointLimit CoidealTree CreatureTower
 
 /-- **Bookkeeping on stationary sets.** One function gives each small set at some stage of
 uncountable cofinality which is closed under any given test, and gives the empty set at the
@@ -142,7 +142,7 @@ theorem sequentialFamiliesFilledIn_mix (hCH : CHIn M.carrier)
       exact small_pair (ho hi) (ho (hsub ht))
   intro v hv hs
   rw [hN1] at hs ⊢
-  obtain ⟨F, hF, α₀, hα₀, hFv⟩ := Different.exists_smallName_of_small (hAll.aleph2CC hCH) hPs hG
+  obtain ⟨F, hF, -, α₀, hα₀, hFv⟩ := exists_smallName_of_small (hAll.aleph2CC hCH) hPs hG
     hZ hZs hZ1 hv
   obtain ⟨T, hP, hPs'⟩ := exists_closureTest_sequential hG hAll hCH (ground_subset hG h1) hv hs
   have hα₀M := trans h2 hα₀

@@ -17,7 +17,7 @@ import TopologyByExample.Forcing.HitSystems.GoodRows
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.SilverModels.CodingQSets
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition

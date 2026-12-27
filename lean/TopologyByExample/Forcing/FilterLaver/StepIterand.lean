@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CreatureTower.Assembly
 public import TopologyByExample.Forcing.FilterLaver.StepFormula
-public import TopologyByExample.Forcing.FilterLaver.StepAssembly
 
 /-!
 # The iterand which fills families and prolongs a tower

@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.UnseparatedSteps.CodingRow

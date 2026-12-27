@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CreatureTower.Decode
 public import TopologyByExample.Forcing.FilterLaver.CoidealMixed
 public import TopologyByExample.Forcing.FilterLaver.StepCode
-public import TopologyByExample.Forcing.FilterLaver.StepDecode
 
 /-!
 # One step which prolongs a tower and fills a family
@@ -240,7 +240,7 @@ consists of the values of the generic real at the odd places. -/
 theorem exists_generic (hG : IsGeneric (codedPoset hC hJ hJc) G) :
     ∃ H, ∃ hH : IsGeneric (poset hC) H,
       (M.extend _ hH).carrier ⊆ (M.extend _ hG).carrier ∧
-        read G = values H (ZFSet.omega \ evens ZFSet.omega) := by
+        readSet G = values H (ZFSet.omega \ evens ZFSet.omega) := by
   let c := copy_codedPoset hC hJ hJc
   have hH := c.embedding.preimage_isGeneric hG
   have hm {p x : ZFSet.{u}} (h : Codes M.carrier C J p x) :
@@ -260,7 +260,7 @@ theorem exists_generic (hG : IsGeneric (codedPoset hC hJ hJc) G) :
       and_congr_right fun hi ↦ ⟨?_, fun h ↦ (apply_eq_of_mem hfi h).symm⟩)
     rintro rfl
     exact pair_apply_mem hfi ((dom_eq_of_isFunc hf).symm ▸ (ZFSet.mem_sdiff.mp hi).1)
-  rw [hv, mem_read]
+  rw [hv, mem_readSet]
   constructor
   · rintro ⟨-, k, hk, x, hx, h⟩
     obtain ⟨p, hp⟩ := (mem_codedPoset hC hJ hJc).mp (hG.subset hx)

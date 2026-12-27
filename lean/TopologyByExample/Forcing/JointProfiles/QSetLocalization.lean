@@ -72,10 +72,11 @@ theorem exists_qSet_borel_localization (sh : Bool) : ∃ N : CTM.{u},
     (withQSet false true true false true true false sh).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ OneBoundLocalizationIn N.carrier := by
   obtain ⟨M, D, F, b, hb, T, G, hG, hM, hB, hT, hc, h⟩ := exists_qSet_borel.{u} sh
-  have hU := hT.usesTower (F := F) hb
+  have hA := CreatureTower.isEvenPart_towerSpec (M := M)
+  have hU := hA.usesSteps (F := F) hb hT
   exact ⟨_, h, hc, CreatureTower.oneBoundLocalizationIn_of_tower hU CreatureTower.spaced_evens
     ⟨_, omega_subset_alephNatIn 2 ZFSet.omega_zero, CreatureTower.empty_mem_evens
-      (omega_subset_alephNatIn 2 ZFSet.omega_zero)⟩ (hT.allPic hb) hM.ch hG
+      (omega_subset_alephNatIn 2 ZFSet.omega_zero)⟩ (hA.allPic hb hT) hM.ch hG
     (CreatureTower.capturesTower hU CreatureTower.spaced_evens (hT.localizesBelow hb hB.1) hG)⟩
 
 /-- The profile `realised_qSet_splitting` with localisation below one bound. -/

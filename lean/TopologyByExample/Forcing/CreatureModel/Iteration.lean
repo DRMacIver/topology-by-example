@@ -127,57 +127,21 @@ theorem splits (hCH : CHIn M.carrier)
     ∃ D ∈ (M.extend _ hG).carrier, Splits (aleph1In M.carrier) F.x D Y := by
   have hAll := hT.allPic hb
   have hprop := hAll.proper
-  have h1 := aleph1In_mem (M := M.carrier)
-  have h2 := aleph2In_mem (M := M.carrier)
-  have hs0 : ({∅} : ZFSet.{u}) ∈ M.carrier := singleton_mem (empty_mem M.carrier)
-  have hp0 := prod_mem h1 hs0
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hsm {i} (hi : i ∈ aleph1In M.carrier) : i ∈ PartitionForcing.Small M.carrier :=
-    ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In
-      (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hi)
-  have hX : ZFSet.prod (ZFSet.sep (· ∈ Y) (aleph1In M.carrier)) {∅} ∈ (M.extend _ hG).carrier :=
-    prod_mem (sep_mem_of_definable (by zfdef) (hsub h1)) (hsub hs0)
-  have hinj : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) {∅})
-      (aleph1In M.carrier) := by
-    refine hasInjectionIn_trans hp0 (prod_mem h1 h1) h1 (hasInjectionIn_of_subset hp0 ?_)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
-    intro z hz
-    obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.mem_singleton.mp hx ▸
-      omega_subset_alephNatIn 1 ZFSet.omega_zero⟩
-  obtain ⟨E, hE, ⟨-, hE1⟩, α, hα, hEY⟩ := exists_taskName (hAll.aleph2CC hCH)
-    (hT.small_conditions hb hCH) hG hp0 (fun z hz ↦ by
-      obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp hz
-      exact small_pair (hsm hi) (ZFSet.mem_singleton.mp hx ▸ small_empty)) hinj hX
-  have hEs : insert ∅ E ∈ PartitionForcing.Small M.carrier := small_insert small_empty hE
-  obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs _ hEs α hα
+  obtain ⟨c, hc, h0, hc1, α, hα, hcY⟩ := exists_targetCode (hAll.aleph2CC hCH)
+    (hT.small_conditions hb hCH) hG hY
+  obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs c hc α hα
+  obtain rfl := entry_eq (isFunction_of_isFunc hbf) hbβ
   have hK := ProperIteration.generic_upTo hG hβ
-  let P := csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert_of_mem _ hβ)
-  let K := ProperIteration.upTo (S := F.withSplitting hb T) β G
-  have hen : entry b β = insert ∅ E := entry_eq (isFunction_of_isFunc hbf) hbβ
-  have hgK {p} : p ∈ genericSet P K ↔ p ∈ K := mem_genericSet hK.subset
-  have hpair {p i : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair i ∅) ≠ ∅ := fun h ↦ by
-    have : ({p} : ZFSet.{u}) ∈ ZFSet.pair p (ZFSet.pair i ∅) := ZFSet.mem_pair.mpr (.inl rfl)
-    exact ZFSet.notMem_empty _ (h ▸ this)
-  have ht {i} (hi : i ∈ aleph1In M.carrier) :
-      i ∈ target (aleph1In M.carrier) (entry b β) (genericSet P K) ↔ i ∈ Y := by
-    refine (ZFSet.mem_sep.trans (and_iff_right hi)).trans ?_
-    have := hEY β hβ hαβ (ZFSet.pair i ∅)
-      (ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.mem_singleton.mpr rfl⟩)
-    rw [ZFSet.pair_mem_prod, ZFSet.mem_sep] at this
-    simp only [ZFSet.mem_singleton, and_true, hi, true_and] at this
-    rw [this, hen]
-    exact exists_congr fun p ↦ and_congr hgK (ZFSet.mem_insert_iff.trans (or_iff_right hpair))
   obtain ⟨H, hH, hsubW⟩ := ProperIteration.exists_step hG hβ
   have hev := F.eval_task hb (T := T) (isFunction_of_isFunc hbf) hβ hbβ
-    (fun h ↦ ZFSet.notMem_empty _ (h ▸ ZFSet.mem_insert ∅ E))
-    (fun h ↦ (ZFSet.mem_insert_iff.mp h).elim tag_ne_empty hE1) hK
+    (fun h ↦ ZFSet.notMem_empty _ (h ▸ h0)) hc1 hK
   revert hH
   rw [hev]
   intro hH hsubW
-  obtain ⟨D, hD, hs⟩ := F.splits (M.extend P hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
+  obtain ⟨D, hD, hs⟩ := F.splits (M.extend _ hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
     (hT.avoiding hb _ hK) H hH
-  exact ⟨D, hsubW hD, fun i hi ↦ (hs i hi).mono fun j h a ha ↦ (h a ha).trans (ht hi)⟩
+  exact ⟨D, hsubW hD, fun i hi ↦ (hs i hi).mono fun j h a ha ↦
+    (h a ha).trans (hcY β hβ hαβ i hi)⟩
 
 /-- If CH fails in the last model of the mixed iteration over a model of GCH, then this model has an
 uncountable `Q`-set, `cov(ℳ) = ℵ₁` and `2^ℵ₁ = 𝔠 = ℵ₂`. -/
