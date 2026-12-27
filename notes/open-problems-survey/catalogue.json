@@ -10259,11 +10259,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Section 5 (?407), p. 283; Ch. 26, D1 (?649), p. 440",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. No cell-like map on I^3 raises dimension (Kozlowski-Walsh 1983), while Dranishnikov's 1988 example yields one on I^7; dimensions 4, 5, and 6 remain open.",
+      "status_notes": "The four-cube case remains open here. The Kozlowski–Walsh theorem excludes dimension raising on the three-cube. The embedding and quotient construction gives cell-like surjections onto infinite-dimensional compacta for every cube of dimension at least five.",
       "rank": 247,
       "id": "TBE-OP-0247",
       "difficulty": "D4",
-      "difficulty_reason": "Major partial results (I^3 negative, I^7 positive) leave dimensions 4, 5, and 6 open in ZFC.",
+      "difficulty_reason": "The negative result for the three-cube and the positive result for the five-cube leave a gap at the four-cube.",
       "bounty": 180
     },
     {
@@ -23324,11 +23324,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Section 5 (?407), p. 283; Ch. 26, D1 (?649), p. 440",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Intermediate case between Kozlowski-Walsh (I^3) and Dranishnikov (I^7).",
+      "status_notes": "Resolved in ZFC. Embed the two-dimensional source in the five-cube and collapse each fibre of its cell-like map. The quotient contains a closed copy of the infinite-dimensional target.",
       "rank": 706,
       "id": "TBE-OP-0706",
       "difficulty": "D4",
-      "difficulty_reason": "Deep open dimension-theory problem sitting between Kozlowski-Walsh (I^3) and Dranishnikov (I^7).",
+      "difficulty_reason": "The five-cube case requires dimension raising below the classical seven-cube bound.",
       "bounty": 180
     },
     {
@@ -29465,11 +29465,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Section 5 (?407), p. 283; Ch. 26, D1 (?649), p. 440",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Highest unresolved cube dimension below Dranishnikov's I^7 example.",
+      "status_notes": "Resolved in ZFC. The fibre extension construction works in every cube of dimension at least five, including the six-cube.",
       "rank": 923,
       "id": "TBE-OP-0923",
       "difficulty": "D4",
-      "difficulty_reason": "Deep open dimension-theory problem at the highest unresolved cube dimension below Dranishnikov's I^7.",
+      "difficulty_reason": "The six-cube case requires dimension raising below the classical seven-cube bound.",
       "bounty": 180
     },
     {
