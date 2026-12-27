@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Read
 import TopologyByExample.Forcing.CreatureTower.Selective
+import TopologyByExample.Forcing.Proper.CountableCover
 
 /-!
 # Continuity of the sets of ordinal sequences at high cofinality

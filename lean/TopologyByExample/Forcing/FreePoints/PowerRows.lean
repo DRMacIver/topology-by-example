@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.FreePoints.Frame
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.PartitionTight.Wide

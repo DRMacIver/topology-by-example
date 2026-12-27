@@ -43,16 +43,30 @@ theorem _root_.TopologyByExample.Forcing.PartitionForcing.Slalom.bounding
     (fun n ↦ show 1 ≤ n + 1 by omega) X hX f hf hfun
   exact ⟨S, ⟨hS.mem, hS.sub, fun n ↦ Set.finite_of_encard_le_coe (hS.bound n)⟩, hfS⟩
 
-section Iteration
-
-variable {M : CTM.{u}} {κ T : ZFSet.{u}} {S : CSIterSpec M κ}
-
 /-- A relation whose sections are finite of any size is a sequence of finite sets. -/
 private theorem sized_prod {V : Set ZFSet.{u}} {X S : ZFSet.{u}} :
     Covering.Sized V (ZFSet.prod ZFSet.omega ZFSet.omega) X S ↔ Fat V X S :=
   ⟨fun h ↦ ⟨h.mem, h.sub, h.finite⟩, fun h ↦ ⟨h.mem, h.sub, fun n ↦ ⟨(slice S n).ncard,
     ⟨_, le_rfl, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, zfNat_mem_omega _⟩⟩,
       (h.fin n).cast_ncard_eq.ge⟩⟩⟩
+
+/-- A sequence of finite sets in the extension is covered by one of the ground model. -/
+theorem Bounding.cover {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] (hVW : V ⊆ W)
+    (hs : Bounding V W) {X U : ZFSet.{u}} (hX : X ∈ V) (hU : Fat W X U) :
+    ∃ T, Fat V X T ∧ U ⊆ T := by
+  have h : Covering.Catches (Covering.finiteSets V) (fun _ ↦ True) V W :=
+    Covering.catches_true.mpr fun _ hγ X hX f hf hfun ↦ by
+      obtain ⟨S, hS, hfS⟩ := hs X hX f hf hfun
+      exact ⟨S, hγ ▸ sized_prod.mpr hS, hfS⟩
+  obtain ⟨T, hT, hUT⟩ := h.cover (σ := ZFSet.prod ZFSet.omega ZFSet.omega) subset_rfl hVW rfl
+    (prod_mem omega_mem omega_mem) (fun _ a b _ _ ↦ ⟨a * b, le_rfl,
+      ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, zfNat_mem_omega _⟩⟩) hX (prod_mem omega_mem hX)
+    trivial (sized_prod.mpr hU) hU.sub
+  exact ⟨T, sized_prod.mp hT, hUT⟩
+
+section Iteration
+
+variable {M : CTM.{u}} {κ T : ZFSet.{u}} {S : CSIterSpec M κ}
 
 /-- **Bounding iterations.** A countable support iteration of proper posets is bounding if each
 iterand gives a bounding extension of the preceding model. -/

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Tuples
 public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
+import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 
 /-!
 # Compact L-spaces in bounding extensions

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
 public import TopologyByExample.Forcing.TestSystems.Merge
 public import TopologyByExample.Forcing.TestSystems.Stages
 import Mathlib.Order.Filter.Cofinite
-import TopologyByExample.Forcing.ProperPreservation.Stages
+import TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!
 # The limit step for test systems
@@ -502,9 +502,10 @@ theorem extendsAt_of_succ (hI : T.IsIn M.carrier) (hBd : BadName S h₀ O Bd)
     (hsucc : ∀ γ (hγ : γ ∈ κ), ExtendsAt S T β₀ Bd R O J z (ZFSet.mem_insert_of_mem _ hγ) →
       ExtendsAt S T β₀ Bd R O J z (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
     ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ExtendsAt S T β₀ Bd R O J z hα :=
-  fun {α} hα ↦ PartitionForcing.stage_induction_of_limit
-    (C := fun _ h ↦ ExtendsAt S T β₀ Bd R O J z h) (fun γ hγ _ ↦ hsucc γ hγ)
-    (fun _ _ hl ih ↦ extendsAt_limit hI hBd hJ hl fun k hk hd ↦ ih k hd hk) S α hα
+  fun {α} hα ↦ PartitionForcing.stage_induction (C := fun _ h ↦ ExtendsAt S T β₀ Bd R O J z h)
+    (fun _ ↦ extendsAt_limit hI hBd hJ (fun _ h ↦ (ZFSet.notMem_empty _ h).elim)
+      fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim) (fun γ hγ _ ↦ hsucc γ hγ)
+    (fun _ _ _ hl ih ↦ extendsAt_limit hI hBd hJ hl fun k hk hd ↦ ih k hd hk) S α hα
 
 end Limit
 
