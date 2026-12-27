@@ -701,6 +701,24 @@ def real_kb_engine(real_content, _bg_kb_reference_check) -> QueryEngine:
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize(
+    ("conditions", "theorem"),
+    [
+        ("proximal(x) & t1(y) & countable-extent(y)", "proximal_countableExtent"),
+        ("corson-compact(x) & scattered(x) & normal(y)", "scattered_corson"),
+        ("corson-compact(x) & scattered(y) & locally-compact(y) & normal(y)", "locallyCompact_scattered"),
+    ],
+)
+def test_dowker_subspace_obstructions(real_kb_engine: QueryEngine, conditions: str, theorem: str) -> None:
+    result = real_kb_engine.run(
+        f"forall(x, y, (embeds(y, x) & {conditions}) -> countably-paracompact(y))",
+        sweep_axioms=False,
+    )
+    assert result["status"] == "yes"
+    assert f"countablyParacompact_of_{theorem}" in result["proof"]["lean"]
+
+
+@pytest.mark.integration
 def test_timeout_raises_timeout_error(real_kb_engine: QueryEngine) -> None:
     engine = real_kb_engine
     with pytest.raises(TimeoutError, match="query timed out after 1ms"):
