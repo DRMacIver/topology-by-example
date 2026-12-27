@@ -1,8 +1,13 @@
 # Removing a set of infinite weight
 
-This is an informal extension of [infinite removal](two-core-infinite-removal.md).
-It has not been formalized in Lean. A candidate is a nontrivial Polish
-biconnected space without a dispersion point.
+This extends [infinite removal](two-core-infinite-removal.md).
+Both assertions are now proved in
+[CandidateWeight](../../../lean/TopologyByExample/Theorems/WeightedRemoval/CandidateWeight.lean),
+and the countable family version in
+[UniformWeight](../../../lean/TopologyByExample/Theorems/WeightedRemoval/UniformWeight.lean).
+The [connected deletion proof](../../deferred-proofs/positive-deletions.md)
+uses two prescribed open sides to simplify the argument below.
+A candidate is a nontrivial Polish biconnected space without a dispersion point.
 
 Let $A$ be a countably infinite subset of a candidate $X$. Give
 its points finite nonnegative weights of infinite total sum.
