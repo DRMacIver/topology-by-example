@@ -28,7 +28,7 @@ David R. MacIver.
 open Set Topology TopologicalSpace
 
 namespace TopologyByExample
- 
+
 open PolishSpaces
 
 variable {X : Type*} [TopologicalSpace X]
