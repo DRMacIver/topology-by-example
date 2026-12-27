@@ -60,8 +60,8 @@ private theorem exists_covers_or_bounds_coded {V N : Set ZFSet.{u}} [TransitiveM
     (hH : H ∈ V) (he : e ∈ N) (hL : CompatCoded H d.W Q.le e)
     (h : CatchesLabelled d.W d.Z d.F r E N) {η₀ : ZFSet.{u}} (hη₀ : η₀ ∈ d.W) :
     ∃ q ∈ d.W, ZFSet.pair q η₀ ∈ Q.le ∧
-      (LabelCoversAt d.W d.Z d.F r E Q.le T q ∨ LabelBoundsAt d.W d.Z Q.le T q) := by
-  by_cases hno : LabelBoundsAt d.W d.Z Q.le T η₀
+      (LabelCoversAt d.W d.W d.Z d.F r E Q.le T q ∨ LabelBoundsAt d.W d.W d.Z Q.le T q) := by
+  by_cases hno : LabelBoundsAt d.W d.W d.Z Q.le T η₀
   · exact ⟨η₀, hη₀, Q.le_refl _ (hQP ▸ hη₀), .inr hno⟩
   have hWN := hd.W
   have hZN := hd.Z
@@ -146,63 +146,26 @@ theorem catchesLabelled_extend_coded {V : Set ZFSet.{u}} [TransitiveModel V] (hV
     (h : CatchesLabelled (aleph1In M.carrier) d.Z d.F r E M.carrier) (α : ZFSet.{u}) :
     ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G,
       CatchesLabelled (aleph1In M.carrier) d.Z d.F r E (M.extend _ hG).carrier := by
-  induction α using ZFSet.inductionOn with | _ α ih
-  intro hα G hG
-  have hW1 := aleph1In_mem (M := M.carrier)
-  have hIF := prod_mem hI hd.F
-  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  -- No new subsets of `I × F` since an earlier stage.
-  have hnn (β : ZFSet.{u}) (hβ : β ∈ α)
-      (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β))
-      (hn : ∀ C ∈ (M.extend _ hG).carrier, C ⊆ ZFSet.prod I d.F → C ∈ (M.extend _ hK).carrier) :
-      CatchesLabelled (aleph1In M.carrier) d.Z d.F r E (M.extend _ hG).carrier := by
-    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    exact (ih β hβ _ _ hK).of_no_new (fsIter_extend_subset B.mem B.func hα (B.index_of_mem hα hβ)
-      (B.subset_of_mem hα hβ) hK hG rfl) (hMK hW1) (hMK hd.Z) (hMK hd.F) (hMK hI) (hMK hr)
-        (hMK hE) hEI hn
-  rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
-  · exact h.of_no_new hMG hW1 hd.Z hd.F hI hr hE hEI fun C hC hCI ↦ no_new_zero hG hIF hC hCI
-  · have hK := res_generic hα (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
-    have hm := ZFSet.mem_insert β β
-    by_cases hgood : B.Good β
-    · have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      have hccc := fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)
-      have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-        ccc_aleph1In_eq M _ hccc hK
-      have hβc := ih β hm (B.index_lt hβ) _ hK
-      rcases hB β hβ hgood _ hK with ⟨c, hc, hcol⟩ | ⟨e, he, hL⟩ | hS
-      · have hR : B.rel hβ (B.res G β) ∈ (M.extend _ hK).carrier :=
-          fsEvalRel_mem_ext hMK (name_mem hβ) (genericSet_mem_genericExtension _ hK.toIsFilter)
-        obtain ⟨hrefl, -, htr⟩ :=
-          (fsIter_isPreorder_iff M B.mem B.func (B.index_lt hβ) (name_mem hβ)).mp hgood.1 _ hK
-        exact catchesLabelled_succ hd.Z hd.F hβ hgood hG hK (hMK hr) (hMK hE) fun T hT hTd η hη ↦
-          hcol.exists_covers_or_bounds h1.symm (hMK hd.Z) (hMK hr) hR hT hc hFb hFs hrefl htr hTd
-            (hs.mono hMK) hβc hη
-      · refine catchesLabelled_succ hd.Z hd.F hβ hgood hG hK (hMK hr) (hMK hE)
-          fun T hT hTd η hη ↦ ?_
-        let Q := fsStagePoset M B.mem B.func (B.index_lt hβ) (name_mem hβ) hgood.1 hK
-        have hQ : HasCCC (M.extend _ hK).carrier Q :=
-          (fsIter_isCCC_iff M B.mem B.func (B.index_lt hβ) (name_mem hβ) hgood.1 hccc).mp hgood.2 _
-            hK
-        have := exists_covers_or_bounds_coded (hV.trans hMK) (h1.trans h1V) (hd.mono hMK)
-          (hW.trans h1.symm) hZ hF (hMK hj) hJ Q hQ hW.symm hT (hMK hI)
-          (hIc.in_larger_model hMK) (hMK hr) hEI hTd hH he (hW.symm ▸ hL) (hW.symm ▸ hβc)
-          (hW.symm ▸ hη)
-        rwa [hW] at this
-      · exact hnn β hm hK fun C hC hCI ↦ no_new_settles hβ hgood hG hK hIF hS hC hCI
-    · exact hnn β hm hK fun C hC hCI ↦ no_new_bad hβ hgood hG hK hIF hC hCI
-  · by_cases hno : ∀ K ∈ M.carrier, IsCountableIn M.carrier K → K ⊆ α → ∃ γ ∈ α, K ⊆ γ
-    · intro Y hY hYs hu
-      obtain ⟨β, hβ, hK, hC⟩ := no_new_limit hα h0 hlim omega_mem (fun _ h ↦ h) hno hG hIF hIc
-        (code_mem (hMG hW1) (hMG hd.Z) (hMG hd.F) (hMG hI) (hMG hr) hY) fun z hz ↦ by
-          obtain ⟨i, hi, O, hO, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-          exact ZFSet.pair_mem_prod.mpr ⟨hi, hO⟩
-      have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      exact (ih β hβ _ _ hK).of_code (hMK hW1) (hMK hd.Z) (hMK hd.F) (hMK hI) (hMK hr) (hMK hE) hEI
-        hC hYs hu
-    · push Not at hno
-      obtain ⟨K, hK, hKc, hKα, hcof⟩ := hno
-      exact catchesLabelled_limit hd.Z hα h0 hlim hK hKc hKα hcof hG fun β hβ hK ↦ ih β hβ _ _ hK
+  refine fun hα G hG ↦ catchesLabelled_extend_of_succ (ι := Unit) hd.Z hd.F hI hIc (fun _ ↦ hr)
+    (fun _ ↦ hE) (fun _ ↦ hEI) (fun _ ↦ h) (fun β hβ hgood ih G hG _ ↦ ?_) α hα G hG ()
+  have hK := res_generic (B.index_succ hβ) (B.index_lt hβ)
+    (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
+  have hβc := ih β (fun _ h ↦ h) (B.index_lt hβ) _ hK ()
+  have htemp := catchesLabelled_succ_of_tempered hd hW hj hJ hFb hFs hI hr hE hEI hs hβ hgood hG hK
+  rcases hB β hβ hgood _ hK with hc | ⟨e, he, hL⟩ | hS
+  · exact htemp (.inl hc) hβc
+  · have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+    have hccc := fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)
+    have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier := ccc_aleph1In_eq M _ hccc hK
+    refine catchesLabelled_succ hd.Z hd.F hβ hgood hG hK (hMK hr) (hMK hE) fun T hT hTd η hη ↦ ?_
+    let Q := fsStagePoset M B.mem B.func (B.index_lt hβ) (name_mem hβ) hgood.1 hK
+    have hQ : HasCCC (M.extend _ hK).carrier Q :=
+      (fsIter_isCCC_iff M B.mem B.func (B.index_lt hβ) (name_mem hβ) hgood.1 hccc).mp hgood.2 _ hK
+    have := exists_covers_or_bounds_coded (hV.trans hMK) (h1.trans h1V) (hd.mono hMK)
+      (hW.trans h1.symm) hZ hF (hMK hj) hJ Q hQ hW.symm hT (hMK hI) (hIc.in_larger_model hMK)
+      (hMK hr) hEI hTd hH he (hW.symm ▸ hL) (hW.symm ▸ hβc) (hW.symm ▸ hη)
+    rwa [hW] at this
+  · exact htemp (.inr (.inr hS)) hβc
 
 end Book
 

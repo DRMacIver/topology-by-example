@@ -6,22 +6,28 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
-public import TopologyByExample.Forcing.QSetIteration.Class
-public import TopologyByExample.Forcing.UniformisingRows.LargeTower
-import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
+public import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 
 /-!
-# Bookkeeping for a class of posets with witnesses
+# Forcing axioms for a class of posets with a first-order property
 
-Let `Ψ` be a first-order property of a relation on `ω₁`, a second relation, which is a witness,
+Let `Φ` be a first-order property of relations on `ω₁` with a parameter. Suppose that a finite
+support iteration of length `ω₂` uses each name which is forced to have the property `Φ` at all late
+stages. In the last model let `Q` be a poset of size at most `ℵ₁`, and suppose that the orders on
+`ω₁` induced by maps onto `Q` have the property `Φ`. Then `Q` has filters which meet `ℵ₁` given
+dense sets.
+
+There is a form for a property with a witness. Let `Ψ` be a first-order property of a relation on
+`ω₁`, a second relation, which is a witness,
 `ω₁` and a parameter `p`. Suppose that `2^ℵ₁ = ℵ₂`. Then there is a finite-support iteration of
 length `ω₂` whose iterands have witnesses for `Ψ`, and which uses each name which is forced to
 have a witness at all late stages. In the last model every poset of size at most `ℵ₁` which has a
 witness has a filter meeting `ℵ₁` given dense sets.
 
 * `FSBook.exists_book_always`: the iteration.
-* `FSBook.exists_filter_witness`: the filters.
+* `FSBook.exists_filter_always`: the filters for a property `Φ`.
+* `FSBook.exists_filter_witness`: the filters for a property `Ψ` with a witness.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -80,6 +86,56 @@ theorem stageGood_of_always {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop
     FSStageGood M.carrier α (fsIterLe M.carrier book α) F := by
   exact FSFrame.cccPreorders_good hb aleph2In_mem isOrdinal_aleph2In hbf hα hF
     fun K hK ↦ hΦ _ _ (h K hK)
+
+/-- **The forcing axiom for a property.** Let `Φ` be a first-order property which implies that a
+relation on `ω₁` is a preorder with bounded antichains, which passes to smaller models, and which
+the full relation has in the extensions by all stages. Suppose that the book uses each name which
+has property `Φ` at all late stages. In the final model let `Q` be a poset of size at most `ℵ₁` such
+that the orders on `ω₁` induced by maps onto `Q` have property `Φ`. Then there is a filter on `Q`
+which meets any `ℵ₁` given dense sets. -/
+theorem exists_filter_always {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΦ : PureFormula Φ)
+    (hp : p ∈ M.carrier)
+    (hpre : ∀ (N : Set ZFSet.{u}) (R : ZFSet.{u}), Φ N (env R (aleph1In M.carrier) p) →
+      BoundedPreorder N (aleph1In M.carrier) R)
+    (hdown : ∀ N N' : Set ZFSet.{u}, N ⊆ N' → ∀ X,
+      Φ N' (env X (aleph1In M.carrier) p) → Φ N (env X (aleph1In M.carrier) p))
+    (hfull : ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
+      (hK : IsGeneric (before M hb hbf hα) K),
+        aleph1In (M.extend _ hK).carrier = aleph1In M.carrier → Φ (M.extend _ hK).carrier
+          (env (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) (aleph1In M.carrier) p))
+    (hhit : ∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
+      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α → Always M hb hbf Φ p F hα) →
+        ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply book α = F)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (FilteredBook.final M hb hbf) G)
+    {Q : ForcingPoset (M.extend _ hG).carrier}
+    (hQ : HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier))
+    (hQΦ : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier →
+      ∀ π ∈ (M.extend _ hG).carrier, ∀ l ∈ (M.extend _ hG).carrier,
+      ZFSet.IsFunc (aleph1In (M.extend _ hG).carrier) Q.P π → apply π ∅ = Q.one →
+      (∀ p ∈ Q.P, ∃ ξ ∈ aleph1In (M.extend _ hG).carrier, apply π ξ = p) →
+      (∀ ξ ∈ aleph1In (M.extend _ hG).carrier, ∀ η ∈ aleph1In (M.extend _ hG).carrier,
+        ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) →
+      Φ (M.extend _ hG).carrier (env l (aleph1In (M.extend _ hG).carrier) p))
+    {𝒟 : ZFSet.{u}} (h𝒟 : 𝒟 ∈ (M.extend _ hG).carrier)
+    (h𝒟i : HasInjectionIn (M.extend _ hG).carrier 𝒟 (aleph1In (M.extend _ hG).carrier))
+    (h𝒟d : ∀ D ∈ 𝒟, Q.IsDense D) :
+    ∃ H ∈ (M.extend _ hG).carrier, H ⊆ Q.P ∧ Q.one ∈ H ∧
+      (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
+      (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧ ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D := by
+  have h1 := ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf _ (ZFSet.mem_insert _ _)) hG
+  have hQΦ := hQΦ h1
+  rw [h1] at hQ h𝒟i hQΦ
+  refine FilteredBook.exists_filter hb hbf
+    (A := fun α _ F ↦ ∀ hα : α ∈ aleph2In M.carrier, Always M hb hbf Φ p F hα)
+    (fun F hF α₀ hα₀ h ↦ hhit F hF α₀ hα₀ fun α hα h0 ↦ h α hα h0 hα) hG Q hQ
+    (fun π hπ l hl hπf hπ0 hπs hls hlπ ↦ ?_) h𝒟 h𝒟i h𝒟d
+  obtain ⟨F, hF, α₀, hα₀, hFα⟩ := FilteredBook.exists_name hb hbf hΦ
+    (σ := envCons (aleph1In M.carrier) fun _ ↦ p) (fun | 0 => aleph1In_mem | _ + 1 => hp)
+    (fun N N' hN X _ ↦ hdown _ _ hN X) (fun α hα K hK ↦ hfull α hα K hK
+      (ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf _ (ZFSet.mem_insert_of_mem _ hα)) hK))
+    hG hl hls (hQΦ π hπ l hl hπf hπ0 hπs hlπ)
+  exact ⟨F, hF, α₀, hα₀, fun α hα h0 ↦ ⟨fun _ ↦ (hFα α hα h0).1,
+    stageGood_of_always hb hbf hpre hα hF (hFα α hα h0).1, (hFα α hα h0).2⟩⟩
 
 /-- A family of dense sets given by the sections of a relation is a set of dense sets of at
 most the same size. -/

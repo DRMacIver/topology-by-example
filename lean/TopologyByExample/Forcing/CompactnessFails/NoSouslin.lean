@@ -38,17 +38,6 @@ namespace TopologyByExample.Forcing.CompactnessFails
 open TransitiveModel UniverseProfile TowerFamily
 open FilteredBook (exists_max)
 
-/-- A relation which settles all questions in a set settles those in each subset. -/
-private theorem settles_of_subset {N : Set ZFSet.{u}} {W I J R : ZFSet.{u}} (h : Settles N W I R)
-    (hJ : J ⊆ I) : Settles N W J R := by
-  intro E hE hEs hm ζ hζ
-  have hEJ {ξ i : ZFSet.{u}} (h : ZFSet.pair ξ i ∈ E) : i ∈ J := (ZFSet.pair_mem_prod.mp (hEs h)).2
-  obtain ⟨ζ', hζ', hle, h⟩ := h E hE (fun z hz ↦ by
-    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hEs hz)
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hJ hb⟩)
-    (fun ζ hζ η hη hle i _ hi ↦ hm ζ hζ η hη hle i (hEJ hi) hi) ζ hζ
-  exact ⟨ζ', hζ', hle, fun i hi ↦ h i (hJ hi)⟩
-
 /-- There is a model of Souslin's hypothesis with `𝔠 = 2^ℵ₁ = ℵ₂`, no uncountable `Q`-set,
 `non(ℳ) = ℵ₁ < cov(ℳ)` and a large tower family. -/
 theorem exists_ctm_noSouslin_noQSet_towerFamily :
@@ -113,12 +102,12 @@ theorem exists_ctm_noSouslin_noQSet_towerFamily :
   have hTame : B.Tame d (ZFSet.prod rndBinSeqs d.F) := by
     intro β hβ hg H hH
     obtain ⟨c, hc, e, he, -, h⟩ := hNice β hβ hg H hH
-    exact h.imp (fun h ↦ ⟨c, hc, e, he, h.1⟩) fun h ↦ settles_of_subset (hdW ▸ h.2) hSFI
+    exact h.imp (fun h ↦ ⟨c, hc, e, he, h.1⟩) fun h ↦ Settles.of_subset (hdW ▸ h.2) hSFI
   have hMild : B.Mild rndBinSeqs := by
     intro β hβ hg H hH
     obtain ⟨c, hc, e, he, -, h⟩ := hNice β hβ hg H hH
     exact h.imp (fun h ↦ ⟨c, hc, hdW ▸ hdT.coloured h.1⟩) fun h ↦
-      settles_of_subset (hdW ▸ h.2) hSI
+      Settles.of_subset (hdW ▸ h.2) hSI
   obtain ⟨F₀, hF₀, hF₀R⟩ := exists_constant_name (M := M.carrier) (R := bitRel (aleph1In M.carrier))
     (pairSep_mem ((((PureDelta0.eq 1 2).or (PureDelta0.eq 1 3)).imp
       (PureDelta0.eq 0 1)).toDefinable2 (M := M.carrier) [zfNat 1, zfNat 2] (by

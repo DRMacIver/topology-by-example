@@ -66,26 +66,18 @@ theorem eventuallySplits_iteration (M : CTM.{u}) {book A : ZFSet.{u}} (hb : book
     (α : ZFSet.{u}) (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
     (G : Set ZFSet.{u}) (hG : IsGeneric (fsIterPoset M.carrier book hb hbf α hα) G) :
     EventuallySplits (M.extend _ hG).carrier A (aleph1In M.carrier) := by
-  induction α using ZFSet.inductionOn generalizing G with
-  | h α ih =>
-    refine limit M hb hbf hA h0 hα (fun β hβα hδ K hK ↦ ?_) hG
-    have hβ := FSCond.stage_sub hα hβα
-    have hβ' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hβ
-    have hL := fsIter_generic_restrict hb hbf hδ hβ' (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hK
-    have hO := subset_genericExtension (FSBook.before M hb hbf hβ) hL.one_mem
-      (aleph1In_mem (M := M.carrier))
-    rcases (hbook β hβ).2 _ hL with ht | ⟨e, he, hc⟩ | ⟨X, hX, S, hS, e, he, hc⟩ |
-      ⟨v, hv, hs, e, he, hc⟩
-    · exact eventuallySplits_of_countableTraces M (B := ⟨book, hb, hbf⟩) hA hβ (hbook β hβ).1
-        hK hL ht (ih β hβα hβ' _ hL)
-    · exact step M hb hbf hA hβ hδ (hbook β hβ).1 hK hL he hc (ih β hβα hβ' _ hL)
-    · exact Avoid.step_of_test_sets M hb hbf hA hβ hδ (hbook β hβ).1 hK hL rfl (fun _ ↦ hc.refl)
-        (fun _ ↦ hc.le_zero) (fun _ hn _ hnm hpm hnp _ hex ↦ Avoid.exists_test_sets hc hX hS hO he
-          hn hnm hpm hnp ZFSet.sep_subset hex) (ih β hβα hβ' _ hL)
-    · exact Avoid.step_of_test_sets M hb hbf hA hβ hδ (hbook β hβ).1 hK hL rfl (fun _ ↦ hc.refl)
-        (fun _ ↦ hc.le_zero) (fun _ hn _ hnm hpm hnp _ hex ↦ exists_test_sets hc hs hO hv
-          ⟨∅, omega_subset_aleph1In ZFSet.omega_zero⟩ hO he hn hnm hpm hnp ZFSet.sep_subset hex)
-        (ih β hβα hβ' _ hL)
+  refine (fsFrame M.carrier).eventuallySplits (hb := hb) (hbf := hbf) (fsIter_hasCCC M hb hbf) hA h0
+    (fun β hβ hgood K hK C hC hN ↦ ?_) hα hG
+  have hO := subset_genericExtension (FSBook.before M hb hbf hβ) hK.one_mem
+    (aleph1In_mem (M := M.carrier))
+  rcases (hbook β hβ).2 K hK with ht | ⟨e, he, hc⟩ | ⟨X, hX, S, hS, e, he, hc⟩ |
+    ⟨v, hv, hs, e, he, hc⟩
+  · obtain ⟨hQ, hQt⟩ := fsStagePoset_traces M hb hbf hβ hgood hK ht
+    exact hN.robust_of_traces hC hQ hQt
+  · exact hc.robust hO he nameValue_subset hC hN
+  · exact hc.robust hX hS hO he nameValue_subset hC hN
+  · exact hN.robust_of_test hC fun _ hn _ hnm hpm hnp _ hex ↦ exists_test_sets hc hs hO hv hO he hn
+      hnm hpm hnp nameValue_subset hex
 
 /-- The iteration, with or without the ccc posets with countable traces, whose final model fills all
 sequential families and has an uncountable `Q`-set and `𝔰 = ℵ₁ < 𝔟, cov(ℳ)`. The iterands are

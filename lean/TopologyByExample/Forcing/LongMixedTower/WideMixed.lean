@@ -9,11 +9,8 @@ public import TopologyByExample.Forcing.HechlerQSet.Poset
 public import TopologyByExample.Forcing.LongMixedTower.WidePad
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.HechlerQSet.Step
-import TopologyByExample.Forcing.LongMixedTower.WideAvoid
+import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.LongMixedTower.WideParam
-import TopologyByExample.Forcing.LongMixedTower.WideSplitting
-import TopologyByExample.Forcing.LongMixedTower.WideTraces
 
 /-!
 # A mixed iteration with a large continuum
@@ -109,7 +106,7 @@ theorem preorder {o : ZFSet.{u}} (h : Mixed N o B t S O R) (h0 : ∅ ∈ o) (h0O
   rcases h with ⟨-, e, -, hc⟩ | ⟨-, hA, rfl⟩ | ⟨-, -, e, -, hc⟩
   · exact ⟨fun ξ ↦ hc.refl, fun ξ ↦ hc.le_zero h0O, fun ξ hξ η hη ζ hζ ↦ hc.trans hξ hη hζ⟩
   · refine ⟨fun ξ hξ ↦ (pair_mem_pad h0).mpr ⟨hξ, hξ, hA.refl _ (ret_mem h0)⟩, fun ξ hξ ↦
-      (pair_mem_pad h0).mpr ⟨hξ, h0O, hA.top _ (ret_mem h0) _ (ret_mem h0) (ret_of_mem h0)⟩,
+      (pair_mem_pad h0).mpr ⟨hξ, h0O, (ret_of_mem h0).symm ▸ hA.top _ (ret_mem h0)⟩,
       fun ξ hξ η hη ζ hζ h1 h2 ↦ (pair_mem_pad h0).mpr ⟨hξ, hζ, ?_⟩⟩
     exact hA.trans _ (ret_mem h0) _ (ret_mem h0) _ (ret_mem h0) ((pair_mem_pad h0).mp h1).2.2
       ((pair_mem_pad h0).mp h2).2.2
@@ -152,9 +149,6 @@ at `β`, and the stages are ccc. -/
         (wide M.carrier).W
         ((wide M.carrier).eval (apply book β) (genericSet ((wide M.carrier).before hb hbf hβ) K))
 
-private theorem aleph1In_subset : aleph1In M.carrier ⊆ (wide M.carrier).W :=
-  isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
-
 private theorem good_of_mixed {raw B t β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L)
     (h : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric ((wide M.carrier).before hb hbf hβ) K),
       Mixed (M.extend _ hK).carrier (aleph1In M.carrier) B t
@@ -170,16 +164,6 @@ private theorem good_of_mixed {raw B t β : ZFSet.{u}} (hβ : β ∈ (wide M.car
   refine ⟨h1, h2, fun ξ η ζ h h' ↦ ?_⟩
   obtain ⟨hξ, hη, -⟩ := I.mem_eval.mp h
   exact h3 ξ hξ η hη ζ (I.mem_eval.mp h').2.1 h h'
-
-private theorem raw_eval_mem {raw : ZFSet.{u}}
-    (hrf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names raw) {β : ZFSet.{u}}
-    (hβ : β ∈ (wide M.carrier).L) {K : Set ZFSet.{u}}
-    (hK : IsGeneric ((wide M.carrier).before hb hbf hβ) K) :
-    (wide M.carrier).eval (apply raw β) (genericSet ((wide M.carrier).before hb hbf hβ) K) ∈
-      (M.extend _ hK).carrier :=
-  (wide M.carrier).eval_mem_ext (N := (M.extend _ hK).carrier)
-    (subset_genericExtension _ hK.one_mem) (apply_mem_codomain hrf hβ)
-      (genericSet_mem_genericExtension _ hK.toIsFilter)
 
 /-- **The mixed iteration.** If `2^ℵ₁ = ℵ₂` then there is an iteration whose iterands are of the
 kinds given by the relations which `raw` names. Here `T` is a poset on the tree `t`. -/
@@ -204,10 +188,10 @@ theorem exists_mixed_book (hpow : HasInjectionIn M.carrier
   · refine I.stageCCC_of_prod hb hbf _ hα fun hg K hK ↦ ?_
     have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier := ccc_aleph1In_eq M _ hc hK
-    have hS := raw_eval_mem hb hbf hrf hα hK
+    have hS := eval_apply_mem _ hb hbf hrf hα hK
     have hm := (hs _ _ _ _ _ _ _ (hsub hB) hS).mp (h K hK)
     rw [← h1] at hm
-    have hQ := hm.hasCCC (hsub hB) (hsub ht) hS (h1 ▸ aleph1In_subset)
+    have hQ := hm.hasCCC (hsub hB) (hsub ht) hS (h1 ▸ aleph1In_subset_wide)
       (Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hα) (apply_mem_codomain hbf hα) hg hK)
       rfl rfl (T := T.lift hsub) hTP hTc
     refine prod_hasCCC_comm (prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
@@ -218,7 +202,7 @@ theorem exists_mixed_book (hpow : HasInjectionIn M.carrier
     rw [ZFSet.mem_singleton.mp (hF hp)]
     exact ForcingPoset.le_refl _ _ (ZFSet.mem_singleton.mpr rfl)
   · have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    have hS := raw_eval_mem hb hbf hrf hα hK
+    have hS := eval_apply_mem _ hb hbf hrf hα hK
     have hc2 : HasInjectionIn (M.extend _ hK).carrier
         (powersetIn (M.extend _ hK).carrier ZFSet.omega) I.W := by
       have h := (ccc_aleph2_poset_pow1To2_of_pow1To2 M _ hc
@@ -237,7 +221,7 @@ theorem exists_mixed_book (hpow : HasInjectionIn M.carrier
     · obtain ⟨R, hR, hRs, h⟩ := Avoid.exists_isCopy_of_power (hsub I.W_mem) hw hWW' hc2 (hsub hB) hS
       exact ⟨R, hR, hRs, (hs _ _ _ _ _ _ _ (hsub hB) hS).mpr (.inr (.inr ⟨hS0, hA, h⟩))⟩
   · exact (hs (M.extend _ hK).carrier _ _ _ _ _ _ (subset_genericExtension _ hK.one_mem hB)
-      (raw_eval_mem hb hbf hrf hβ hK)).mp ((h β hβ).2 K hK)
+      (eval_apply_mem _ hb hbf hrf hβ hK)).mp ((h β hβ).2 K hK)
 
 namespace IsMixed
 
@@ -264,8 +248,8 @@ theorem stage_hasCCC {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L) {K : Set
     ccc_aleph1In_eq M _ (h β hβ).1 hK
   have hm := (h β hβ).2 K hK
   rw [← h1] at hm
-  exact hm.hasCCC (hsub hB) (hsub (hTP ▸ T.P_mem)) (raw_eval_mem hb hbf hrf hβ hK)
-    (h1 ▸ aleph1In_subset) rfl rfl (T := T.lift hsub) hTP hTc
+  exact hm.hasCCC (hsub hB) (hsub (hTP ▸ T.P_mem)) (eval_apply_mem _ hb hbf hrf hβ hK)
+    (h1 ▸ aleph1In_subset_wide) rfl rfl (T := T.lift hsub) hTP hTc
 
 /-- The product of each stage with a ccc poset on the tree is ccc. -/
 theorem prod_ccc (hT : HasCCC M.carrier T) (α : ZFSet.{u})
@@ -282,8 +266,8 @@ theorem prod_ccc (hT : HasCCC M.carrier T) (α : ZFSet.{u})
   rw [← h1] at hm
   have hTt := thinIn_of_prod_hasCCC (h β hβ).1
     (prod_hasCCC_comm (ih β hβα (ZFSet.mem_insert_of_mem _ hβ))) hK
-  exact hm.prod_hasCCC (hsub hB) (hsub (hTP ▸ T.P_mem)) (raw_eval_mem hb hbf hrf hβ hK)
-    (h1 ▸ aleph1In_subset) rfl rfl (T := T.lift hsub) hTP hTc fun A hA h ↦ hTt A hA h.1 h.2
+  exact hm.prod_hasCCC (hsub hB) (hsub (hTP ▸ T.P_mem)) (eval_apply_mem _ hb hbf hrf hβ hK)
+    (h1 ▸ aleph1In_subset_wide) rfl rfl (T := T.lift hsub) hTP hTc fun A hA h ↦ hTt A hA h.1 h.2
 
 /-- Each stage is ccc. -/
 theorem ccc (hT : HasCCC M.carrier T) (α : ZFSet.{u})
@@ -298,27 +282,17 @@ theorem eventuallySplits (hT : HasCCC M.carrier T) {A : ZFSet.{u}} (hA : A ∈ M
     (hG : IsGeneric ((wide M.carrier).poset book hb hbf α hα) G) :
     Hechler.EventuallySplits (M.extend _ hG).carrier A (aleph1In M.carrier) := by
   let I := wide M.carrier
-  have hc := h.ccc hrf hB hTP hTc hT
-  refine I.eventuallySplits_of_steps hb hbf hA h0 hc (fun β hβ hδ K hK hL hs ↦ ?_) α hα G hG
-  have hsub : M.carrier ⊆ (M.extend _ hL).carrier := subset_genericExtension _ hL.one_mem
-  have hS := raw_eval_mem hb hbf hrf hβ hL
-  have h1 : aleph1In (M.extend _ hL).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (h β hβ).1 hL
-  have hm := (h β hβ).2 _ hL
-  obtain ⟨hr, hz, -⟩ := hm.preorder (omega_subset_aleph1In ZFSet.omega_zero) I.zero
-  refine I.step_of_test_sets hb hbf hA hβ hδ (hc _ _) (hc _ _) (h.good hβ) hK hL rfl hr hz
-    (fun Neg hn Pos hnm hpm hnp ξ₀ hex ↦ ?_) hs
-  rcases hm with ⟨-, e, he, hc⟩ | ⟨-, hA, hR⟩ | ⟨-, -, e, he, hc⟩
-  · exact Hechler.exists_test_sets hc (hsub I.W_mem) he hn hnm hpm hnp nameValue_subset hex
-  · have hQ := h.stage_hasCCC hrf hB hTP hTc hβ hL
-    rw [hR] at hnm hpm hex ⊢
-    rw [← h1] at hA hnm hpm hex hR ⊢
-    let Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ)
-      (h.good hβ) hL
-    exact CountableTraces.exists_test_sets (h1 ▸ aleph1In_subset) hS hA.traces (Q := Q)
-      rfl hR hQ hA.trans hn hnm hpm hnp hex
-  · exact Avoid.exists_test_sets hc (hsub hB) hS (hsub I.W_mem) he hn hnm hpm hnp
-      nameValue_subset hex
+  refine I.eventuallySplits (h.ccc hrf hB hTP hTc hT) hA h0 (fun β hβ _ K hK C hC hN ↦ ?_) hα hG
+  have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  have hS := eval_apply_mem _ hb hbf hrf hβ hK
+  have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
+    ccc_aleph1In_eq M _ (h β hβ).1 hK
+  rcases (h β hβ).2 K hK with ⟨-, e, he, hc⟩ | ⟨-, hA, hR⟩ | ⟨-, -, e, he, hc⟩
+  · exact hc.robust (hsub I.W_mem) he nameValue_subset hC hN
+  · rw [← h1] at hA hR
+    exact hN.robust_of_traces hC (h.stage_hasCCC hrf hB hTP hTc hβ hK)
+      (hA.traces.hasCountableTraces_pad (h1 ▸ aleph1In_subset_wide) rfl hR)
+  · exact hc.robust (hsub hB) hS (hsub I.W_mem) he nameValue_subset hC hN
 
 omit hrf hB hTP hTc in
 /-- A stage at which `raw` names the empty relation uses Hechler forcing. -/

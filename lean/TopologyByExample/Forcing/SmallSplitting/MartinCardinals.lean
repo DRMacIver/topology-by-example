@@ -44,7 +44,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- The conditions of the Mathias poset of a tower are centred by their first coordinates. -/
 theorem mathiasTowerPoset_isCentring {T : ZFSet.{u}} (hTM : T ∈ M)
     (hT : ZFSet.IsFunc (aleph1In M) (powersetIn M ZFSet.omega) T) :
-    IndependentSplitting.IsCentring M (mathiasTowerPoset M hTM hT).P (mathiasTowerPoset M hTM hT).le
+    IsCentring M (mathiasTowerPoset M hTM hT).P (mathiasTowerPoset M hTM hT).le
       (finSubsetsIn M ZFSet.omega) (ZFSet.pairSep (fun s p ↦ ∃ F ∈ finSubsetsIn M (aleph1In M),
         p = ZFSet.pair s F) (finSubsetsIn M ZFSet.omega) (mathiasTowerPoset M hTM hT).P) := by
   have h1 := aleph1In_mem (M := M)

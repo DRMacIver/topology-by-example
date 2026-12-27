@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.Uniform
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!
@@ -178,43 +179,16 @@ theorem exists_isCopy_of_power {O : ZFSet.{u}} (h1 : O ∈ N) (hωO : ZFSet.omeg
       ⟨(mem_powersetIn hW).mpr ⟨h.1, h.2.1⟩, h.2⟩⟩
   have hFi : HasInjectionIn N F O := hasInjectionIn_trans hFM (powersetIn_mem hW) h1
     (hasInjectionIn_of_subset hFM ZFSet.sep_subset) hCH
-  let S := ZFSet.prod FS.{u} F
-  have hS : S ∈ N := prod_mem hFS hFM
-  have hz0 : ZFSet.pair ∅ ∅ ∈ S := ZFSet.pair_mem_prod.mpr
-    ⟨empty_mem_finSeqs_omega, hF.mpr ⟨empty_mem N, isNarrow_empty⟩⟩
-  have hSi : HasInjectionIn N S O :=
-    hasInjectionIn_trans hS (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hFS hFM h1 h1
-      (hasInjectionIn_trans hFS hW h1 isCountableIn_finSeqs_omega
-        (hasInjectionIn_of_subset hW hωO)) hFi)
-      hOO
-  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed h1 hS (hωO ZFSet.omega_zero)
-    hz0 (hasSurjectionIn_of_hasInjectionIn hS h1 hz0 hSi)
-  let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ O, ∃ η ∈ O, p = ZFSet.pair ξ η ∧
-    ∃ s ∈ FS.{u}, ∃ t ∈ FS.{u}, ∃ Y ∈ F, ∃ Z ∈ F, ZFSet.pair ξ (ZFSet.pair s Y) ∈ e ∧
-      ZFSet.pair η (ZFSet.pair t Z) ∈ e ∧ NLe ZFSet.omega s Y t Z)
-        (ZFSet.prod O O)
-  have hR : R ∈ N := by
-    refine sep_mem' (prod_mem h1 h1) ?_
-    unfold NLe
-    zfdef
-  refine ⟨R, hR, ZFSet.sep_subset, e, he, ⟨fun ξ hξ ↦ ?_, fun s hs Y hY hY' ↦ ?_, ?_, ?_⟩⟩
-  · obtain ⟨c, hc, -⟩ := hef.2 ξ hξ
-    obtain ⟨s, hs, Y, hY, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hef.1 hc)).2
+  obtain ⟨R, hR, hRs, e, he, -, het, hes, he0, hRe⟩ := exists_relation_copy_prod
+    (L := NLe ZFSet.omega) h1 hFS hFM hOO (hasInjectionIn_trans hFS hW h1
+      isCountableIn_finSeqs_omega (hasInjectionIn_of_subset hW hωO)) hFi (hωO ZFSet.omega_zero)
+    empty_mem_finSeqs_omega (hF.mpr ⟨empty_mem N, isNarrow_empty⟩) (by unfold NLe; zfdef)
+  refine ⟨R, hR, hRs, e, he, fun ξ hξ ↦ ?_, fun s hs Y hY hY' ↦ hes s hs Y (hF.mpr ⟨hY, hY'⟩), ?_,
+    fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ h h' ↦ hRe _ _ _ _ _ _ h h'⟩
+  · obtain ⟨s, hs, Y, hY, hc⟩ := het ξ hξ
     exact ⟨s, hs, Y, (hF.mp hY).1, (hF.mp hY).2, hc⟩
-  · obtain ⟨ξ, hξ, h⟩ := hes _ (ZFSet.pair_mem_prod.mpr ⟨hs, hF.mpr ⟨hY, hY'⟩⟩)
-    exact ⟨ξ, hξ, h⟩
   · rintro _ - rfl
     exact he0
-  · intro ξ hξ η hη s hs t ht Y hY Z hZ hY' hZ' h h'
-    constructor
-    · intro hp
-      obtain ⟨-, ξ', -, η', -, hp, s', -, t', -, Y', -, Z', -, h1, h2, hle⟩ := ZFSet.mem_sep.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h h1)
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h' h2)
-      exact hle
-    · exact fun hle ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hη⟩, ξ, hξ, η, hη, rfl,
-        s, hs, t, ht, Y, hF.mpr ⟨hY, hY'⟩, Z, hF.mpr ⟨hZ, hZ'⟩, h, h', hle⟩
 
 /-- Under the continuum hypothesis the forcing has a copy on `ω₁`. -/
 theorem exists_isCopy (hCH : CHIn N) (hL : L ∈ N) :

@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilledTowers.Order
 import TopologyByExample.Forcing.FilledTowers.Fills
-import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedPreorder
 import TopologyByExample.Forcing.QSetIteration.Preserve
 
 /-!
@@ -33,40 +32,9 @@ universe u
 
 namespace TopologyByExample.Forcing.MixedTower
 
-open TransitiveModel CccPrecaliber Tower Filling
+open TransitiveModel Tower Filling
 
 variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {η : ZFSet.{u}}
-
-/-- Among uncountably many indexed conditions of a ccc poset, two with different indices are
-compatible. -/
-theorem exists_compat_of_hasCCC {Q : ForcingPoset N.carrier} (hQ : HasCCC N.carrier Q)
-    {I : ZFSet.{u}} (hI : I ∈ N.carrier) (hIu : ¬ IsCountableIn N.carrier I)
-    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N.carrier R)
-    (h : ∀ ξ ∈ I, ∃ z ∈ Q.P, R ξ z) :
-    ∃ ξ ∈ I, ∃ ξ' ∈ I, ξ ≠ ξ' ∧ ∃ z z', R ξ z ∧ R ξ' z' ∧ Q.Compat z z' := by
-  by_contra! hno
-  obtain ⟨g, hg, hgf, hgR⟩ := exists_selector_of_definable hI Q.P_mem hR h
-  have hgi := isFunction_of_isFunc hgf
-  have key {ξ ξ' : ZFSet.{u}} (hξ : ξ ∈ I) (hξ' : ξ' ∈ I)
-      (hc : Q.Compat (apply g ξ) (apply g ξ')) : ξ = ξ' := by
-    by_contra hne
-    exact hno ξ hξ ξ' hξ' hne _ _ (hgR ξ hξ) (hgR ξ' hξ') hc
-  have hran {z : ZFSet.{u}} (hz : z ∈ ran g) : ∃ ξ ∈ I, apply g ξ = z := by
-    obtain ⟨ξ, h⟩ := mem_ran.mp hz
-    exact ⟨ξ, (ZFSet.pair_mem_prod.mp (hgf.1 h)).1, apply_eq_of_mem hgi h⟩
-  have hrc := hQ _ (ran_mem hg) ⟨fun z hz ↦ by
-      obtain ⟨ξ, hξ, rfl⟩ := hran hz
-      exact apply_mem_codomain hgf hξ, fun z hz z' hz' hne hc ↦ by
-      obtain ⟨ξ, hξ, rfl⟩ := hran hz
-      obtain ⟨ξ', hξ', rfl⟩ := hran hz'
-      exact hne (key hξ hξ' hc ▸ rfl)⟩
-  refine hIu (isCountableIn_of_injective (R := fun z ξ ↦ ZFSet.pair ξ z ∈ g) hI (ran_mem hg) hrc
-    (by zfdef) (fun ξ hξ ↦ ?_) fun z hz ξ hξ ξ' hξ' h h' ↦ key hξ hξ' ?_)
-  · have h := pair_apply_mem hgi ((dom_eq_of_isFunc hgf).symm ▸ hξ)
-    exact ⟨_, mem_ran.mpr ⟨ξ, h⟩, h⟩
-  · rw [apply_eq_of_mem hgi h, apply_eq_of_mem hgi h']
-    have hzP := (ZFSet.pair_mem_prod.mp (hgf.1 h)).2
-    exact ⟨z, hzP, Q.le_refl z hzP, Q.le_refl z hzP⟩
 
 /-- The case of two conditions in `exists_amalgam_family`. -/
 theorem exists_amalgam_pairs (ok : D.Ok N.carrier) (ht : IsTower D B) (hηT : η ∈ D.T)
@@ -120,20 +88,14 @@ theorem prod_hasCCC_tower (T : ForcingPoset N.carrier) (ok : D.Ok N.carrier) (ht
       exact ⟨_, hξ, p, hp, ZFSet.mem_insert _ _, pair_mem_pairSep.mpr ⟨hξ, hp, h⟩⟩
   have hPβ : fsDomain N.carrier β ∈ N.carrier := fsDomain_mem (B.index_mem hβ)
   -- the corresponding members of the product with the stage `β`
-  have hId : Definable1 N.carrier fun ξ ↦ ∃ q ∈ fsDomain N.carrier β, ZFSet.pair ξ q ∈ V := by
-    zfdef
-  have hI := sep_mem_of_definable hId hO
-  obtain ⟨ξ, hξ, ξ', hξ', hne, z, z', ⟨q, hq, s, hs, rfl, hqV, p, hp, hpe⟩,
-    ⟨q', hq', s', hs', rfl, hqV', p', hp', hpe'⟩, hc⟩ := exists_compat_of_hasCCC (ih β hβ hβη) hI
-    (SubOstaszewski.not_isCountableIn_of_unbounded hI ZFSet.sep_subset fun γ hγ ↦
-      let ⟨ξ, hξ, q, hq, hγξ, h⟩ := hVu γ hγ
-      ⟨ξ, ZFSet.mem_sep.mpr ⟨hξ, q, hq, h⟩, hγξ⟩)
+  obtain ⟨ξ, hξ, ξ', hξ', hne, _, -, _, -, ⟨q, hq, s, hs, rfl, hqV, p, hp, hpe⟩,
+    ⟨q', hq', s', hs', rfl, hqV', p', hp', hpe'⟩, hc⟩ := (ih β hβ hβη).exists_compat
     (R := fun ξ z ↦ ∃ q ∈ fsDomain N.carrier β, ∃ s ∈ T.P, z = ZFSet.pair q s ∧
       ZFSet.pair ξ q ∈ V ∧ ∃ p ∈ fsDomain N.carrier (insert η η),
-        ZFSet.pair ξ (ZFSet.pair p s) ∈ e) (by zfdef) fun ξ hξ ↦ by
-      obtain ⟨hξ, q, hq, hV⟩ := ZFSet.mem_sep.mp hξ
+        ZFSet.pair ξ (ZFSet.pair p s) ∈ e) (by zfdef) fun γ hγ ↦ by
+      obtain ⟨ξ, hξ, q, hq, hγξ, hV⟩ := hVu γ hγ
       obtain ⟨p, hp, s, hs, h⟩ := hval hξ
-      exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hq, hs⟩, q, hq, s, hs, rfl, hV, p, hp, h⟩
+      exact ⟨ξ, hξ, hγξ, _, ZFSet.pair_mem_prod.mpr ⟨hq, hs⟩, q, hq, s, hs, rfl, hV, p, hp, h⟩
   obtain ⟨hqq, hss⟩ := (prodPoset_compat_iff hq hs hq' hs').mp hc
   obtain ⟨p₁, p₂, hW₁, hW₂, hpp⟩ := h ξ ξ' q q' hne hqV hqV' hqq
   obtain ⟨-, -, s₁, -, h₁⟩ := pair_mem_pairSep.mp hW₁
@@ -143,7 +105,7 @@ theorem prod_hasCCC_tower (T : ForcingPoset N.carrier) (ok : D.Ok N.carrier) (ht
   have hz := (ZFSet.pair_mem_prod.mp (hef.1 hpe)).2
   refine hAn.2 _ hz _ (ZFSet.pair_mem_prod.mp (hef.1 hpe')).2 (fun h ↦ hne ?_)
     ((prodPoset_compat_iff hp hs hp' hs').mpr ⟨hpp, hss⟩)
-  exact hei _ (ZFSet.mem_sep.mp hξ).1 _ (ZFSet.mem_sep.mp hξ').1 _ hz hpe (h ▸ hpe')
+  exact hei _ hξ _ hξ' _ hz hpe (h ▸ hpe')
 
 /-- If the free stages of the iteration use `σ`-centred posets, then the product of each stage with
 a ccc poset is ccc. -/

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
@@ -181,6 +182,30 @@ theorem mem_cohen {p : ZFSet.{u}} : p ∈ cohen N ↔ {z | z ∈ p}.Finite ∧
     fin_subset prod_two_mem h1, fun ξ h ↦ h2 ξ ?_ h⟩, fun ⟨h1, h2, h3⟩ ↦
       ⟨fin_of_subset prod_two_mem h1 h2, fun ξ _ ↦ h3 ξ⟩⟩
   exact (ZFSet.pair_mem_prod.mp (fin_subset prod_two_mem h1 h)).1
+
+/-- The finite partial functions can be listed in the type `ω₁`. -/
+theorem exists_cohenList : ∃ c ∈ N, ZFSet.IsFunc (aleph1In N) (cohen N) c ∧
+    (∀ p ∈ cohen N, ∃ ξ ∈ aleph1In N, ZFSet.pair ξ p ∈ c) ∧ ZFSet.pair ∅ ∅ ∈ c := by
+  have hO := aleph1In_mem (M := N)
+  have hOt := prod_two_mem (N := N)
+  have hOti : HasInjectionIn N (ZFSet.prod (aleph1In N) two) (aleph1In N) := by
+    refine hasInjectionIn_trans hOt (prod_mem hO hO) hO (hasInjectionIn_of_subset hOt fun z hz ↦ ?_)
+      (hasInjectionIn_card_prod_self hO isCardinalIn_aleph1In omega_subset_aleph1In)
+    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
+    refine ZFSet.pair_mem_prod.mpr ⟨ha, omega_subset_aleph1In ?_⟩
+    rcases ZFSet.mem_pair.mp hb with rfl | rfl
+    · exact ZFSet.omega_zero
+    · exact (ZFSet.ext fun x ↦ by simp : insert ∅ ∅ = ({∅} : ZFSet.{u})) ▸
+        ZFSet.omega_succ ZFSet.omega_zero
+  have hcs : cohen N ⊆ finSubsetsIn N (ZFSet.prod (aleph1In N) two) := ZFSet.sep_subset
+  have hci : HasInjectionIn N (cohen N) (aleph1In N) :=
+    hasInjectionIn_trans cohen_mem (finSubsetsIn_mem hOt) hO
+      (hasInjectionIn_of_subset cohen_mem hcs) (hasInjectionIn_finSubsetsIn hOt hO
+        isCardinalIn_aleph1In omega_subset_aleph1In hOti)
+  have h0 : ∅ ∈ cohen N := mem_cohen.mpr
+    ⟨by simp, ZFSet.empty_subset _, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
+  exact exists_pointed_surjection hO cohen_mem (omega_subset_aleph1In ZFSet.omega_zero) h0
+    (hasSurjectionIn_of_hasInjectionIn cohen_mem hO h0 hci)
 
 /-- The ordinals at which the condition `p` is defined and `r` is not. -/
 noncomputable def cohenSupp (N : Set ZFSet.{u}) [TransitiveModel N] (r : ZFSet.{u}) : ZFSet.{u} :=

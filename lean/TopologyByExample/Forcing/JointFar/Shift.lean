@@ -210,7 +210,7 @@ private theorem JointSetting.exists_family_model (S : JointSetting V E Z k B)
     (by bdef hne)
   set C' := ZFSet.sep (fun O ↦ ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair n O ∈ g) (reals V)
   have hC'c : IsCountableIn V C' := by
-    refine CccPrecaliber.isCountableIn_biUnion hωV hP isCountableIn_omega
+    refine isCountableIn_biUnion hωV hP isCountableIn_omega
       (R := fun n O ↦ ZFSet.pair n O ∈ g) (by zfdef) fun n hn ↦ ?_
     rcases ZFSet.eq_empty_or_nonempty (ZFSet.sep (fun O ↦ ZFSet.pair n O ∈ g) (reals V)) with
       h | ⟨O, hO⟩

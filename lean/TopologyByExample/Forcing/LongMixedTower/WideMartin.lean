@@ -129,11 +129,6 @@ section Point
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-private theorem first_mem {W o : ZFSet.{u}} (hW : W ∈ N) (ho : o ∈ N) :
-    ZFSet.pairSep (fun ξ η ↦ ZFSet.pair ξ (ZFSet.pair η ∅) ∈ W) o o ∈ N := by
-  have h0 := empty_mem N
-  exact pairSep_mem (by zfdef) ho ho
-
 /-- The copies of a ccc poset with countable traces are admissible for the tree with one element. -/
 theorem admissible_point {Q : ForcingPoset N} (hQ : HasCCC N Q)
     (hQt : HasCountableTraces N Q) {π l : ZFSet.{u}} (hπ : π ∈ N)
@@ -141,62 +136,23 @@ theorem admissible_point {Q : ForcingPoset N} (hQ : HasCCC N Q)
     (hπ0 : apply π ∅ = Q.one) (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
     (hl : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
       ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) :
-    Admissible N {∅} (aleph1In N) l := by
-  have h := Avoid.slim_of_poset hQ hQt hπ hπf hπ0 hπs hl
-  refine ⟨h.nonempty, h.refl, h.top, h.trans, fun W hW hu ↦ ?_, h.traces⟩
-  have hm {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η ∈ aleph1In N) :
-      ZFSet.pair ξ η ∈ ZFSet.pairSep (fun ξ η ↦ ZFSet.pair ξ (ZFSet.pair η ∅) ∈ W) (aleph1In N)
-        (aleph1In N) ↔ ZFSet.pair ξ (ZFSet.pair η ∅) ∈ W :=
-    pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hξ, hη, h⟩⟩
-  have h0 : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
-  obtain ⟨ξ, hξ, ξ', hξ', hne, η, hη, η', hη', h1, h2, h3⟩ := h.linked _
-    (first_mem hW aleph1In_mem) fun γ hγ ↦ by
-      obtain ⟨ξ, hξ, hγξ, η, hη, s, hs, h⟩ := hu γ hγ
-      rw [ZFSet.mem_singleton.mp hs] at h
-      exact ⟨ξ, hξ, hγξ, η, hη, (hm hξ hη).mpr h⟩
-  exact ⟨ξ, hξ, ξ', hξ', hne, η, hη, η', hη', ∅, h0, ∅, h0, (hm hξ hη).mp h1, (hm hξ' hη').mp h2,
-    h3, ∅, h0, subset_rfl, subset_rfl⟩
+    Admissible N {∅} (aleph1In N) l :=
+  ⟨boundedPreorder_of_map hQ hπ hπf hπ0 hπs hl,
+    linked_of_prod (prod_hasCCC_comm (pointPoset_prod_hasCCC hQ)) rfl
+      (fun s hs s' hs' _ ↦ ⟨s, hs, subset_rfl, by
+        rw [ZFSet.mem_singleton.mp hs, ZFSet.mem_singleton.mp hs']⟩) hπ hπf hπs hl,
+    hQt.pullback hπ hπf hπs hl⟩
 
 /-- Martin's axiom at `ℵ₁` for the ccc posets with countable traces implies that there are no
 Souslin trees. -/
 theorem not_existsBinarySouslinTreeIn_of_martin
-    (hMA : MartinAxiomTraces N (pointPoset N)) : ¬ ExistsBinarySouslinTreeIn N := by
-  rintro ⟨T, hT, hST⟩
-  have h1 := aleph1In_mem (M := N)
-  have hle {s t : ZFSet.{u}} : (souslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
-    souslinTreePoset_le_iff hT hST
-  -- the family of the sets of nodes above a level
-  have hR : Definable2 N (fun α A ↦ ∀ t ∈ T, t ∈ A ↔ α ∈ dom t) :=
-    ((PureDelta0.ball 2 ((PureDelta0.mem 0 2).iff (PureDelta0.mem_dom 1 0))).toDefinable2
-      (M := N) [T] (by simpa using hT)).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable h1 (powersetIn_mem hT) hR fun α hα ↦
-    ⟨ZFSet.sep (fun t ↦ α ∈ dom t) T, (mem_powersetIn hT).mpr ⟨sep_mem_of_definable
-      (((PureDelta0.mem_dom 1 0).toDefinable1 (M := N) [α] (by simpa using trans h1 hα)).of_iff
-        fun _ _ ↦ Iff.rfl) hT, ZFSet.sep_subset⟩, fun t ht ↦ by simp [ZFSet.mem_sep, ht]⟩
-  have hgi := isFunction_of_isFunc hgf
-  have hinj : HasInjectionIn N T (aleph1In N) := (souslinTree_empty_and_inj hT hST).2
-  obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := hMA (souslinTreePoset T hT hST)
-    (prod_hasCCC_comm (pointPoset_prod_hasCCC (souslinTreePoset_hasCCC T hT hST)))
-    (Avoid.hasCountableTraces_souslinTree hT hST) hinj (ran g) (ran_mem hg)
-    (hasInjectionIn_ran_of_func h1 hg hgf) fun D hD t ht ↦ by
-      obtain ⟨α, hα⟩ := mem_ran.mp hD
-      obtain ⟨hα1, -⟩ := ZFSet.pair_mem_prod.mp (hgf.1 hα)
-      have hDα := hgs α hα1
-      rw [apply_eq_of_mem hgi hα] at hDα
-      replace ht : t ∈ T := ht
-      have hs1 := isLimitOrdinal_aleph1In.2.2 α hα1
-      have ho := isOrdinal_aleph1In (M := N)
-      have hd := hST.isOrdinal_dom ht
-      obtain ⟨r, hr, hrd, htr⟩ := hST.2.2.2.2.1 t ht (insert α α ∪ dom t)
-        (union_mem_of_isOrdinal ho hs1 hd) fun _ h ↦ ZFSet.mem_union.mpr (.inr h)
-      exact ⟨r, (hDα r hr).mpr (hrd ▸ ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert _ _))),
-        hle.mpr ⟨hr, ht, htr⟩⟩
-  refine souslinTree_no_filter hT hST hH hHT (fun r hr t ht ↦ ?_) fun α hα ↦ ?_
-  · obtain ⟨w, hw, h, h'⟩ := hHd r hr t ht
-    exact ⟨w, hw, (hle.mp h).2.2, (hle.mp h').2.2⟩
-  · have hα' := pair_apply_mem hgi ((dom_eq_of_isFunc hgf).symm ▸ hα)
-    obtain ⟨t, ht, hD⟩ := hHm _ (mem_ran.mpr ⟨α, hα'⟩)
-    exact ⟨t, ht, (hgs α hα t (hHT ht)).mp hD⟩
+    (hMA : MartinAxiomTraces N (pointPoset N)) : ¬ ExistsBinarySouslinTreeIn N :=
+  Avoid.not_existsBinarySouslinTreeIn_of_filters fun T hT hST 𝒟 h𝒟 h𝒟i h𝒟d ↦ by
+    obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := hMA (souslinTreePoset T hT hST)
+      (prod_hasCCC_comm (pointPoset_prod_hasCCC (souslinTreePoset_hasCCC T hT hST)))
+      (Avoid.hasCountableTraces_souslinTree hT hST) (souslinTree_empty_and_inj hT hST).2 𝒟 h𝒟 h𝒟i
+      h𝒟d
+    exact ⟨H, hH, hHT, hHd, hHm⟩
 
 end Point
 

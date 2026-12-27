@@ -240,6 +240,6 @@ theorem fillsRel_stages (ok : D.Ok N.carrier) (ht : IsTower D B) (hf : IsFunctio
       · exact ZFSet.mem_insert_of_mem _ h
       · exact ZFSet.mem_insert _ _
       · exact (ZFSet.mem_irrefl _ (hγβ h)).elim
-    · exact fillsRel_succ B.mem B.func hβ2 (ih β hβ hβi) (hs β hβ2 hT)
+    · exact fillsRel_succ hβ2 (ih β hβ hβi) (hs β hβ2 hT)
 
 end TopologyByExample.Forcing.MixedTower

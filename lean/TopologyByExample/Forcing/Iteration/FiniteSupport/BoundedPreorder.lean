@@ -18,8 +18,10 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
   antichains are bounded.
 * `pureFormula_boundedPreorder`: this is given by a formula.
 * `boundedPreorder_prod`: the full relation is an example.
-* `boundedPreorder_pullback`: the preorder induced by a map onto a poset with the countable chain
-  condition is an example.
+* `boundedPreorder_of_map`, `boundedPreorder_pullback`: the preorder induced by a map onto a poset
+  with the countable chain condition is an example.
+* `HasCCC.exists_compat`: in a family of conditions of a poset with the countable chain condition,
+  indexed by an unbounded subset of `ω₁`, two conditions with different indices are compatible.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -33,6 +35,46 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel ZFFormula
 
+/-- Let `R` relate conditions of a ccc poset to unboundedly many countable ordinals. Then two
+conditions which are related to different ordinals are compatible. -/
+theorem HasCCC.exists_compat {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
+    (hQ : HasCCC N Q) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
+    (h : ∀ γ ∈ aleph1In N, ∃ ξ ∈ aleph1In N, γ ∈ ξ ∧ ∃ p ∈ Q.P, R ξ p) :
+    ∃ ξ ∈ aleph1In N, ∃ ξ' ∈ aleph1In N, ξ ≠ ξ' ∧ ∃ p ∈ Q.P, ∃ p' ∈ Q.P,
+      R ξ p ∧ R ξ' p' ∧ Q.Compat p p' := by
+  by_contra! hno
+  have hw := aleph1In_mem (M := N)
+  have hP := Q.P_mem
+  let I := ZFSet.sep (fun ξ ↦ ∃ p ∈ Q.P, R ξ p) (aleph1In N)
+  have hI : I ∈ N := sep_mem_of_definable (by zfdef [hR]) hw
+  obtain ⟨g, hg, hgf, hgR⟩ := exists_selector_of_definable hI hP hR
+    fun ξ hξ ↦ (ZFSet.mem_sep.mp hξ).2
+  have hgi := isFunction_of_isFunc hgf
+  have key {ξ ξ' : ZFSet.{u}} (hξ : ξ ∈ I) (hξ' : ξ' ∈ I)
+      (hc : Q.Compat (apply g ξ) (apply g ξ')) : ξ = ξ' := by
+    by_contra hne
+    exact hno ξ (ZFSet.mem_sep.mp hξ).1 ξ' (ZFSet.mem_sep.mp hξ').1 hne _
+      (apply_mem_codomain hgf hξ) _ (apply_mem_codomain hgf hξ') (hgR ξ hξ) (hgR ξ' hξ') hc
+  have hran {p : ZFSet.{u}} (hp : p ∈ ran g) : ∃ ξ ∈ I, apply g ξ = p := by
+    obtain ⟨ξ, h⟩ := mem_ran.mp hp
+    exact ⟨ξ, (ZFSet.pair_mem_prod.mp (hgf.1 h)).1, apply_eq_of_mem hgi h⟩
+  have hc : IsCountableIn N (ran g) := hQ _ (ran_mem hg) ⟨fun p hp ↦ by
+      obtain ⟨ξ, hξ, rfl⟩ := hran hp
+      exact apply_mem_codomain hgf hξ, fun p hp p' hp' hne hc ↦ by
+      obtain ⟨ξ, hξ, rfl⟩ := hran hp
+      obtain ⟨ξ', hξ', rfl⟩ := hran hp'
+      exact hne (key hξ hξ' hc ▸ rfl)⟩
+  obtain ⟨β, hβ, hb⟩ := exists_bound_of_isCountableIn_aleph1 hI ZFSet.sep_subset
+    (hasInjectionIn_trans hI (ran_mem hg) omega_mem ⟨g, hg, ⟨fun z hz ↦ by
+      obtain ⟨ξ, hξ, p, -, rfl⟩ := ZFSet.mem_prod.mp (hgf.1 hz)
+      exact ZFSet.pair_mem_prod.mpr ⟨hξ, mem_ran.mpr ⟨ξ, hz⟩⟩, hgf.2⟩, fun ξ hξ ξ' hξ' p _ h h' ↦
+        key hξ hξ' (by
+          rw [apply_eq_of_mem hgi h, apply_eq_of_mem hgi h']
+          have hp := (ZFSet.pair_mem_prod.mp (hgf.1 h)).2
+          exact ⟨p, hp, Q.le_refl p hp, Q.le_refl p hp⟩)⟩ hc)
+  obtain ⟨ξ, hξ, hβξ, h⟩ := h β hβ
+  exact ZFSet.mem_asymm hβξ (hb ξ (ZFSet.mem_sep.mpr ⟨hξ, h⟩))
+
 /-- A relation on `ω₁` is a preorder with largest element `∅` and its antichains in `N` are
 bounded. -/
 structure BoundedPreorder (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop where
@@ -41,6 +83,11 @@ structure BoundedPreorder (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop where
   trans : ∀ ξ ∈ W, ∀ η ∈ W, ∀ ζ ∈ W, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R
   bounded : ∀ A ∈ N, (∀ p ∈ A, p ∈ W ∧ ∀ q ∈ A, p ≠ q →
     ¬ ∃ ρ ∈ W, ZFSet.pair ρ p ∈ R ∧ ZFSet.pair ρ q ∈ R) → ∃ α ∈ W, ∀ ξ ∈ A, α ∉ ξ
+
+/-- A preorder with bounded antichains is one in smaller models. -/
+theorem BoundedPreorder.anti {N N' : Set ZFSet.{u}} (hN : N ⊆ N') {W R : ZFSet.{u}}
+    (h : BoundedPreorder N' W R) : BoundedPreorder N W R :=
+  ⟨h.refl, h.top, h.trans, fun A hA ↦ h.bounded A (hN hA)⟩
 
 /-- Being a preorder with bounded antichains is given by a formula. -/
 theorem pureFormula_preorder : PureFormula (fun (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) ↦
@@ -67,6 +114,18 @@ theorem pureFormula_boundedPreorder (r w e : ℕ) : PureFormula.{u} fun N ρ ↦
       exact ⟨fun h ↦ ⟨h.1, fun ξ hξ ↦ (this ξ).mpr (h.2.1 ξ hξ), h.2.2.1, h.2.2.2⟩,
         fun h ↦ ⟨h.refl, fun ξ hξ ↦ (this ξ).mp (h.top ξ hξ), h.trans, h.bounded⟩⟩
 
+/-- The formula of `pureFormula_boundedPreorder` without a variable for the empty set. -/
+theorem pureFormula_boundedPreorder' (r w : ℕ) : PureFormula.{u} fun N ρ ↦
+    BoundedPreorder N (ρ w) (ρ r) := by
+  refine (pureFormula_boundedPreorder (r + 1) (w + 1) 0).all.of_iff fun N hN ρ hρ ↦
+    ⟨fun h ↦ h ∅ ?_ rfl, fun h _ _ _ ↦ h⟩
+  have h (x : ZFSet.{u}) : x ∈ N → ∅ ∈ N := by
+    induction x using ZFSet.inductionOn with | _ x ih
+    intro hx
+    rcases x.eq_empty_or_nonempty with rfl | ⟨y, hy⟩
+    exacts [hx, ih y hy (hN hx hy)]
+  exact h _ (hρ 0)
+
 /-- The full relation is a preorder with bounded antichains. -/
 theorem boundedPreorder_prod {N : Set ZFSet.{u}} {W : ZFSet.{u}} (h0 : ∅ ∈ W) :
     BoundedPreorder N W (ZFSet.prod W W) where
@@ -87,56 +146,35 @@ theorem boundedPreorder_prod {N : Set ZFSet.{u}} {W : ZFSet.{u}} (h0 : ∅ ∈ W
 
 /-- The preorder on `ω₁` induced by a map onto a poset with the countable chain condition has
 bounded antichains. -/
+theorem boundedPreorder_of_map {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
+    (hQ : HasCCC N Q) {π l : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In N) Q.P π)
+    (hπ0 : apply π ∅ = Q.one) (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
+    (hl : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
+      ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) : BoundedPreorder N (aleph1In N) l := by
+  have h0 : ∅ ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
+  have hπP {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) : apply π ξ ∈ Q.P := apply_mem_codomain hπf hξ
+  refine ⟨fun ξ hξ ↦ (hl ξ hξ ξ hξ).mpr (Q.le_refl _ (hπP hξ)),
+    fun ξ hξ ↦ (hl ξ hξ ∅ h0).mpr (hπ0 ▸ Q.le_one _ (hπP hξ)), fun ξ hξ η hη ζ hζ h1 h2 ↦
+      (hl ξ hξ ζ hζ).mpr (Q.le_trans ((hl ξ hξ η hη).mp h1) ((hl η hη ζ hζ).mp h2)),
+    fun A hA hanti ↦ ?_⟩
+  by_contra! hu
+  obtain ⟨ξ, -, η, -, hne, _, -, _, -, ⟨hξ, rfl⟩, ⟨hη, rfl⟩, r, hr, h1, h2⟩ :=
+    hQ.exists_compat (R := fun ξ p ↦ ξ ∈ A ∧ p = apply π ξ) (by zfdef) fun γ hγ ↦ by
+      obtain ⟨ξ, hξ, hγξ⟩ := hu γ hγ
+      exact ⟨ξ, (hanti ξ hξ).1, hγξ, _, hπP (hanti ξ hξ).1, hξ, rfl⟩
+  obtain ⟨ρ, hρ, rfl⟩ := hπs r hr
+  exact (hanti ξ hξ).2 η hη hne ⟨ρ, hρ, (hl ρ hρ ξ (hanti ξ hξ).1).mpr h1,
+    (hl ρ hρ η (hanti η hη).1).mpr h2⟩
+
+/-- The form of `boundedPreorder_of_map` for the preorder as a set of pairs. -/
 theorem boundedPreorder_pullback {N : Set ZFSet.{u}} [TransitiveModel N] (Q : ForcingPoset N)
     (hQ : HasCCC N Q) {π : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In N) Q.P π)
     (hπ0 : apply π ∅ = Q.one) (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p) :
     BoundedPreorder N (aleph1In N) (ZFSet.pairSep (fun ξ η ↦ Q.Le (apply π ξ) (apply π η))
-      (aleph1In N) (aleph1In N)) := by
-  have hw : aleph1In N ∈ N := aleph1In_mem
-  have h0 : ∅ ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
-  have hπP {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) : apply π ξ ∈ Q.P := apply_mem_codomain hπf hξ
-  have hl {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η ∈ aleph1In N) : ZFSet.pair ξ η ∈
-      ZFSet.pairSep (fun ξ η ↦ Q.Le (apply π ξ) (apply π η)) (aleph1In N) (aleph1In N) ↔
-        Q.Le (apply π ξ) (apply π η) := by
+      (aleph1In N) (aleph1In N)) :=
+  boundedPreorder_of_map hQ hπ hπf hπ0 hπs fun ξ hξ η hη ↦ by
     rw [ZFSet.mem_pairSep]
     exact ⟨fun ⟨a, _, b, _, he, h⟩ ↦ by obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he; exact h,
       fun h ↦ ⟨ξ, hξ, η, hη, rfl, h⟩⟩
-  refine ⟨fun ξ hξ ↦ (hl hξ hξ).mpr (Q.le_refl _ (hπP hξ)),
-    fun ξ hξ ↦ (hl hξ h0).mpr (hπ0 ▸ Q.le_one _ (hπP hξ)),
-    fun ξ hξ η hη ζ hζ h1 h2 ↦ (hl hξ hζ).mpr (Q.le_trans ((hl hξ hη).mp h1) ((hl hη hζ).mp h2)),
-    fun A hA hanti ↦ ?_⟩
-  have hinj {ξ η : ZFSet.{u}} (hξ : ξ ∈ A) (hη : η ∈ A)
-      (h : Q.Compat (apply π ξ) (apply π η)) : ξ = η := by
-    by_contra hne
-    obtain ⟨r, hr, h1, h2⟩ := h
-    obtain ⟨ρ, hρ, rfl⟩ := hπs r hr
-    exact (hanti ξ hξ).2 η hη hne ⟨ρ, hρ, (hl hρ (hanti ξ hξ).1).mpr h1,
-      (hl hρ (hanti η hη).1).mpr h2⟩
-  -- the image of an antichain is an antichain of the same size
-  have hB : ZFSet.sep (fun p ↦ ∃ ξ ∈ A, p = apply π ξ) Q.P ∈ N :=
-    sep_mem_of_definable (by zfdef) Q.P_mem
-  have hBc := hQ _ hB ⟨ZFSet.sep_subset, fun p hp q hq hpq h ↦ by
-    obtain ⟨-, ξ, hξ, rfl⟩ := ZFSet.mem_sep.mp hp
-    obtain ⟨-, η, hη, rfl⟩ := ZFSet.mem_sep.mp hq
-    exact hpq (by rw [hinj hξ hη h])⟩
-  have hAc : IsCountableIn N A := by
-    refine hasInjectionIn_trans hA hB omega_mem ⟨_, pairSep_mem (P := fun ξ p ↦ p = apply π ξ)
-      (by zfdef) hA hB, ⟨fun z hz ↦ ?_, fun ξ hξ ↦ ⟨apply π ξ, ZFSet.mem_pairSep.mpr ⟨ξ, hξ, _,
-        ZFSet.mem_sep.mpr ⟨hπP (hanti ξ hξ).1, ξ, hξ, rfl⟩, rfl, rfl⟩, fun y hy ↦ ?_⟩⟩,
-          fun ξ hξ η hη p _ h1 h2 ↦ ?_⟩ hBc
-    · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-    · obtain ⟨a, -, b, -, he, rfl⟩ := ZFSet.mem_pairSep.mp hy
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      rfl
-    · obtain ⟨a, -, b, -, he, rfl⟩ := ZFSet.mem_pairSep.mp h1
-      obtain ⟨a', -, b', -, he', h⟩ := ZFSet.mem_pairSep.mp h2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
-      have hP := hπP (hanti ξ hξ).1
-      exact hinj hξ hη ⟨_, hP, Q.le_refl _ hP, h ▸ Q.le_refl _ hP⟩
-  obtain ⟨β, hβ, hb⟩ := exists_bound_of_isCountableIn_aleph1 hA (fun ξ hξ ↦ (hanti ξ hξ).1) hAc
-  exact ⟨β, hβ, fun ξ hξ hβξ ↦ ZFSet.mem_irrefl β
-    ((isOrdinal_aleph1In.mem hβ).isTransitive _ (hb ξ hξ) hβξ)⟩
 
 end TopologyByExample.Forcing

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
+import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.LongMixedTower.CohenSplitting
-import TopologyByExample.Forcing.LongMixedTower.WideSplitting
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!
@@ -27,9 +27,26 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.LongMixedTower
+namespace TopologyByExample.Forcing
 
-open TransitiveModel UniverseProfile TowerFamily CompactnessFails Hechler
+open TransitiveModel Hechler
+
+/-- **The iteration of Hechler forcing keeps the splitting number small.** An eventually splitting
+sequence of the first model remains eventually splitting. -/
+theorem FSFrame.IsHechlerBook.eventuallySplits {M : CTM.{u}} {I : FSFrame M.carrier}
+    {book : ZFSet.{u}} {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
+    (h : I.IsHechlerBook hb hbf) {A : ZFSet.{u}} (hA : A ∈ M.carrier)
+    (h0 : EventuallySplits M.carrier A (aleph1In M.carrier))
+    {α : ZFSet.{u}} (hα : α ∈ insert I.L I.L) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (I.poset book hb hbf α hα) G) :
+    EventuallySplits (M.extend _ hG).carrier A (aleph1In M.carrier) := by
+  refine I.eventuallySplits (fun _ hγ ↦ h.ccc hγ) hA h0 (fun β hβ _ K hK C hC hN ↦ ?_) hα hG
+  obtain ⟨e, he, hc⟩ := (h β hβ).2.2 _ hK
+  exact hc.robust (subset_genericExtension _ hK.one_mem I.W_mem) he nameValue_subset hC hN
+
+namespace LongMixedTower
+
+open UniverseProfile TowerFamily CompactnessFails
 
 /-- A model of `𝔠 = 2^ℵ₁ = ℵ₂` with an eventually splitting sequence, which is a ccc extension of a
 model of `𝔱 = 𝔠 = ℵ₂`, with a Souslin tree which has the pair property in all extensions with the
@@ -118,4 +135,6 @@ theorem realised_hechler_towerFamily :
   exact ⟨N, h, hcN, ((hM.trans (keepsCardinals_of_ccc M P hP hG)).trans
     hMN.keepsCardinals).largeTowerFamilyIn ht hCH hcN.2⟩
 
-end TopologyByExample.Forcing.LongMixedTower
+end LongMixedTower
+
+end TopologyByExample.Forcing

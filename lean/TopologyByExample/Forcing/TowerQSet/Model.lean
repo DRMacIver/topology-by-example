@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerQSet.Step
 public import TopologyByExample.Forcing.TightnessKept.Stems
 public import TopologyByExample.Forcing.TowerQSet.Book
 public import TopologyByExample.Forcing.TowerQSet.Step
+import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
@@ -59,14 +59,12 @@ theorem robust_stage (M : CTM.{u}) (hCH : CHIn M.carrier) {book A B α : ZFSet.{
   rcases h with h | ⟨F₀, hF₀, h⟩ | h
   · obtain ⟨e, he, hc⟩ := h K hK
     rw [← h1] at hN hc hRO hO ⊢
-    exact hN.robust_of_test (hsub hA) fun Neg hn Pos hnm hpm hnp ξ₀ hex ↦
-      exists_test_sets hc hO he hn hnm hpm hnp hRO hex
+    exact hc.robust hO he hRO (hsub hA) hN
   · obtain ⟨e, he, hc⟩ := h K hK
     have hS := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsub hF₀
       (genericSet_mem_genericExtension _ hK.toIsFilter)
     rw [← h1] at hN hc hRO hO ⊢
-    exact hN.robust_of_test (hsub hA) fun Neg hn Pos hnm hpm hnp ξ₀ hex ↦
-      Avoid.exists_test_sets hc (hsub hB) hS hO he hn hnm hpm hnp hRO hex
+    exact hc.robust (hsub hB) hS hO he hRO (hsub hA) hN
   · obtain ⟨U, hU, hg, e, he, hc⟩ := h.exists_good M hb hbf hCH hA hK hN
     rw [← h1] at hN hc hRO hAi hg ⊢
     exact robust_dual hc hU hg he (hsub hA) hN hAi hRO

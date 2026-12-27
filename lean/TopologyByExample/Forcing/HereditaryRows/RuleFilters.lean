@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.HereditaryRows.FreeReduction
 import TopologyByExample.Forcing.HereditaryRows.StageFilters
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
+import TopologyByExample.Forcing.SouslinFree.Ground
 
 /-!
 # Free or bounded sets after an iteration given by a rule

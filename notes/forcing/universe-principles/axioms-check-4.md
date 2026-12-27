@@ -120,7 +120,7 @@ So a property "for every real z, psi(z)", psi absolute, with parameters in V[G_m
 
 | Property kept | Used for | Definition |
 |---|---|---|
-| a tower of V is without pseudointersection, `Narrow` | t = aleph1; cell 1 Q | `TowerQSet/Narrow.lean` |
+| a tower of V is without pseudointersection, `Narrow` | t = aleph1; cell 1 Q | `Iteration/FiniteSupport/Narrow.lean` |
 | an increasing unbounded family, `LabelledUnbounded` | b = aleph1; cell 3 | `CanjarQSet/Labelled.lean`, `CanjarIteration/Bounding.lean` |
 | `EventuallySplits` | s = aleph1; cell 5 | `HechlerQSet/Preserve.lean` |
 | `CatchesLabelled` | b = s = aleph1 with non(M) > aleph1; cell 7 Q | `RandomTreeIteration/Labels.lean` |

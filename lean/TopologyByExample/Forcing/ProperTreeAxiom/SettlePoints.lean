@@ -172,7 +172,7 @@ theorem exists_good_or_poor (hq₀ : q₀ ∈ closers V I R k z) (ht₀ : t₀ �
       have hd : Definable2 V fun n y ↦ m ⊆ n ∧ y ∈ apply g n :=
         .and (.subset' (.const hmV) (.var 0)) (.mem' (.var 1) (defTerm_apply hg (.var 0)))
       refine ⟨ZFSet.sep (U m) I, (mem_closers hI).mpr ⟨hE, ZFSet.sep_subset,
-        CccPrecaliber.isCountableIn_biUnion hω hI (hasInjectionIn_refl hω) hd fun n hn ↦ ?_,
+        isCountableIn_biUnion hω hI (hasInjectionIn_refl hω) hd fun n hn ↦ ?_,
         (S.adh (hgm hm)).mono fun y hy ↦ ZFSet.mem_sep.mpr
           ⟨S.sub (hgm hm) hy, m, hm, fun _ h ↦ h, hy⟩⟩, fun y hy ↦ by
             rw [ZFSet.mem_sep, and_iff_right hy]⟩

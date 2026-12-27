@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.UniformisingRows.CodedStep
-import TopologyByExample.Forcing.UniformisingRows.NamedBook
+import TopologyByExample.Forcing.MixedIteration.NamedBook
 
 /-!
 # A model of the forcing axiom for reducts with `non(ℳ) = ℵ₁`

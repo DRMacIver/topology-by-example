@@ -94,37 +94,20 @@ theorem not_existsBinarySouslinTreeIn_of_slimKeeps {Ψ : Set ZFSet.{u} → (ℕ 
   obtain ⟨Q, hQ, hQk, hQt, 𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := Runs.exists_antichain_poset hS hST
   have hdG := hd _ B.index_top G hG
   have hQk := hQk T hdG
-  have hw := aleph1In_mem (M := M.carrier)
-  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ _) hG
-  rw [h1] at hQ h𝒟i
-  have hsys : HasCCC (M.extend _ hG).carrier Q := hQk.hasCCC hTs
-  have hp : ZFSet.pair T ZFSet.omega ∈ M.carrier := pair_mem hT omega_mem
-  obtain ⟨H, hH, hHQ, -, -, hHd, hHm⟩ := FilteredBook.exists_filter B.mem B.func
-    (A := fun α _ F ↦ ∀ hα : α ∈ aleph2In M.carrier,
-      FSBook.Always M B.mem B.func Ψ (ZFSet.pair T ZFSet.omega) F hα)
-    (fun F hF α₀ hα₀ h ↦ hhit F hF α₀ hα₀ fun α hα h0 ↦ h α hα h0 hα) hG Q hQ
-    (fun π hπ l hl hπf hπ0 hπs hls hlπ ↦ by
-      rw [← h1] at hπf hπs hlπ
-      have hadm := Avoid.slim_of_poset hsys hQt hπ hπf hπ0 hπs hlπ
-      have hk := hQk.pullback aleph1In_mem Q.P_mem hπ hπf hπs hlπ
-      rw [h1] at hadm hk
-      obtain ⟨F, hF, α₀, hα₀, hFα⟩ := FilteredBook.exists_name B.mem B.func (Φ := Ψ)
-        (σ := envCons (aleph1In M.carrier) fun _ ↦ ZFSet.pair T ZFSet.omega) hΨ
-        (fun | 0 => hw | _ + 1 => hp)
-        (fun N N' hN X _ h ↦ (hΨi _ _ _ _).mpr (((hΨi _ _ _ _).mp h).imp (Avoid.Slim.anti hN)
-          fun h ρ hρ υ hυ ↦ h ρ (hN hρ) υ (hN hυ)))
-        (fun α hα K hK ↦ by
-          have hα' := B.index_lt hα
-          have h := Avoid.slim_full (N := (M.extend _ hK).carrier)
-          rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα') hK] at h
-          exact (hΨi _ _ _ _).mpr ⟨h, (keeps_iff_noBad (B := B) hα' hK).mp
-            (keeps_prod (hd α hα' K hK))⟩) hG hl hls
-        ((hΨi _ _ _ _).mpr ⟨hadm, (keeps_iff_noBad B.index_top hG).mp hk⟩)
-      exact ⟨F, hF, α₀, hα₀, fun α hα h0 ↦ ⟨fun _ ↦ (hFα α hα h0).1,
-        Avoid.stageGood_of_always B.mem B.func (s := True) (p := ∅) hα hF fun K hK ↦
-          ⟨trivial, ((hΨi _ _ _ _).mp ((hFα α hα h0).1 K hK)).1⟩, (hFα α hα h0).2⟩⟩)
-    h𝒟 h𝒟i h𝒟d
+  obtain ⟨H, hH, hHQ, -, -, hHd, hHm⟩ := FSBook.exists_filter_always B.mem B.func hΨ
+    (pair_mem hT omega_mem) (fun _ _ h ↦ ((hΨi _ _ _ _).mp h).1.toBoundedPreorder)
+    (fun N N' hN X h ↦ (hΨi _ _ _ _).mpr (((hΨi _ _ _ _).mp h).imp (Avoid.Slim.anti hN)
+      fun h ρ hρ υ hυ ↦ h ρ (hN hρ) υ (hN hυ)))
+    (fun α hα K hK h1 ↦ by
+      have h := Avoid.slim_full (N := (M.extend _ hK).carrier)
+      rw [h1] at h
+      exact (hΨi _ _ _ _).mpr ⟨h, (keeps_iff_noBad (B := B) (B.index_lt hα) hK).mp
+        (keeps_prod (hd α (B.index_lt hα) K hK))⟩) hhit hG hQ
+    (fun h1 π hπ l _ hπf hπ0 hπs hlπ ↦ (hΨi _ _ _ _).mpr
+      ⟨Avoid.slim_of_poset (hQk.hasCCC hTs) hQt hπ hπf hπ0 hπs hlπ, by
+        have hk := hQk.pullback aleph1In_mem Q.P_mem hπ hπf hπs hlπ
+        rw [h1] at hk ⊢
+        exact (keeps_iff_noBad B.index_top hG).mp hk⟩) h𝒟 h𝒟i h𝒟d
   exact hno H hH hHQ hHd hHm
 
 end TopologyByExample.Forcing.SubOstaszewski
