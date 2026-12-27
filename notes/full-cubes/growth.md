@@ -3211,6 +3211,16 @@ The [101-coordinate calculation](covers/orbit101.json) now compresses
 the 1,185 inputs give 303 terms on the negative side and 592 on the
 positive side.
 
+The [W-space theorem for pointwise function spaces](../../content/theorems/pointwise-function-space-compact-scattered-w.md)
+settles the signs of $\alpha_1$ and $\alpha_{1.5}$
+for $C_p([0,\omega_1])$ and several spaces built from it. Including
+these signs adds 2,342,912 outputs to each combined count above. In the
+[101-coordinate calculation](covers/orbit101.json) these two signs
+become neutral in three inputs, and the 546 inputs compress to
+512 distinct terms. In the split by the H-space property, seven inputs
+gain these signs. The 1,185 inputs give 301 terms on the negative side
+and 590 on the positive side.
+
 ### A consistent obstruction found by growing another family
 
 There is another way to get 44 starting sets of 28 coordinates.
