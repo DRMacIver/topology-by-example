@@ -40,7 +40,7 @@ conditions:
 lean:
   binders: '(D : Type) [Infinite D] (I : TopologyByExample.IdealPoint.System D)'
   space: 'I.Domain'
-  module: TopologyByExample.Spaces.IdealPointStudy
+  module: TopologyByExample.Spaces.IdealPointMore
 forms:
   subject: 'a space with a point adjoined by an ideal'
 references:
