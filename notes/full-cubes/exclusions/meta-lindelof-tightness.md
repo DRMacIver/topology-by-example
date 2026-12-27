@@ -1,6 +1,6 @@
 # V = L: the same with countable tightness
 
-Status: informal, 2026-12-22, not in Lean. A separate agent rederived every step and found it correct.
+The informal proof of 2026-12-22 has a [formal counterpart](../../../lean/TopologyByExample/Theorems/DiamondCovers/Tight.lean) using the stationary obstruction for discrete families. See also the [exposition under diamond for stationary systems](../../../content/theorems/diamond-stat-countable-tightness-meta-lindelof.md). A separate agent rederived every step and found it correct.
 A [companion result](meta-lindelof-pi-character.md) has countable pi-character in place of countable tightness. A quick search (three queries, summaries only) did not turn up either statement. Nearby work: S. Watson, *Separation in countably paracompact spaces*, Trans. AMS 290 (1985), https://www.ams.org/tran/1985-290-02/S0002-9947-1985-0792831-X/
 
 **Theorem.** Assume ◇(E) for every stationary E ⊂ ω₁ (true if V = L). Let X be countably paracompact, submetacompact and countably tight, with density at most c. Then X is meta-Lindelöf.
@@ -59,4 +59,4 @@ stationary E' on which the s_δ are distinct. By (2) the sets cl{x_δ}, δ ∈ E
 Use ◇(E') to get (A^δ), δ ∈ E', with A^δ = (A^δ_n) a sequence of subsets of D_δ, such that for each sequence (A_n) of subsets of D there is δ ∈ E' with A^δ_n = A_n ∩ D_δ for all n. Choose f: E' → ω with f(δ) ∉ {n : x_δ ∈ cl A^δ_n} whenever that set is finite.
 By (1) there are locally finite open V_n in X with x_δ ∈ V_{f(δ)}. Take δ ∈ E' with A^δ_n = V_n ∩ D_δ for all n. By local finiteness {n : x_δ ∈ cl A^δ_n} is finite. But x_δ ∈ L_δ = cl D_δ and V_{f(δ)} is a neighbourhood of x_δ, so x_δ ∈ cl(V_{f(δ)} ∩ D_δ), a contradiction. ∎
 
-This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

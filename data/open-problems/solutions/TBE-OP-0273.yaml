@@ -1,0 +1,24 @@
+problem_id: TBE-OP-0273
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WatsonMetacompact.op0273_of_martinsAxiom
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/347
+points: 90
+notes: >-
+  MA(ℵ₁) implies that every normal locally compact Hausdorff meta-Lindelöf
+  space is paracompact, by G. Gruenhage and P. Koszmider, "The Arkhangel'skiĭ–Tall
+  problem under Martin's Axiom", Fund. Math. 149 (1996), 275–285. Lucas Wiman
+  proved this in Lean for TBE-OP-3691 (pull request #347, 10 December 2026),
+  and the metacompact case asked here is an immediate corollary, stated for
+  this award in a session directed by David R. MacIver. Credit goes to the
+  first proof. A later proof from diamond for stationary systems, by David R.
+  MacIver with Codex, is
+  TopologyByExample.OpenProblems.Solutions.WatsonMetacompact.op0273.
+  This establishes the positive consistency direction only. The countermodel
+  of Gruenhage and Koszmider remains to be formalized.

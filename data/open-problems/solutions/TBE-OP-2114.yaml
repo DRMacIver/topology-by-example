@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2114
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ShiftIdeals.no_chain
+side: disproved
+points: 60
+notes: >-
+  Zelenyuk's ascending chain theorem gives the negative answer recorded by Hart and van Mill,
+  Problems 31–32. A direct bounded-oscillation argument for countable groups rules out
+  strictly increasing sequences of shift orbit closures in the remainder of ℤ.
+  The equivalence with TBE-OP-3735 was separately credited.

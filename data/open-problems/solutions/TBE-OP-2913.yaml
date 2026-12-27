@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2913
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Opit2Ch57To70.not_chatyrkoSnakeLikeCompactBrouwerDgOne
+side: disproved
+points: 60
+notes: >-
+  There is a connected nondegenerate snake-like compact Hausdorff space with
+  two disjoint closed levels such that every closed cut between them
+  contains an arc. Its Brouwer Dimensionsgrad therefore exceeds one. This
+  adapts the resolution idea of M. G. Charalambous and J. Krzempek, Fund.
+  Math. 209 (2010), 243–265, Theorem 5.7 and Remark 5.8(2), using the tent
+  inverse limit and stretched intervals in place of the pseudo-arc. The
+  proof makes no claim about hereditary indecomposability or the exact value
+  of the Dimensionsgrad.

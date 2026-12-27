@@ -4,7 +4,10 @@
 owner has requested that the main effort now address a universal impossibility
 proof rather than continue excluding individual constructions. The countable
 dispersion theorem in §2 and intersection theorem in §16 are Lean-verified.
-The other reductions remain informal; none resolves the separable question.
+The [formal proof index](working-notes/formal-proof-index.md#connected-quotients-cut-algebras-and-closed-cores)
+also covers the component certificates and upper bounds in §18, the
+restoration alternative and the closed-core reductions in §22. The separable
+question remains open.
 
 ## 1. The universal target
 
@@ -727,7 +730,7 @@ the universal intersection restriction without yet producing a dispersion
 point or settling the conjecture.
 
 The theorem is now formalized in
-[`Conj5IntersectionDispersion.lean`](../../lean/TopologyByExample/Wip/Conj5IntersectionDispersion.lean)
+[`Conj5IntersectionDispersion.lean`](../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5IntersectionDispersion.lean)
 as `exists_countable_dispersion_subset_inter_of_polish_biconnected`.
 The Lean statement also covers degenerate connected subspaces, where the
 empty dispersion set suffices. It assumes only biconnectedness of the
@@ -826,7 +829,7 @@ to which §16 could be applied before the limit. Nor has the ultrafilter
 been shown to have the Baire property. The argument is a universal
 restriction on a hypothetical counterexample, not an impossibility proof.
 The complete alternative and the consequences above are formalized in
-[`Conj5Restoration`](../../lean/TopologyByExample/Wip/Conj5Restoration.lean),
+[`Conj5Restoration`](../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5Restoration.lean),
 with endpoint `two_cores_or_free_ultrafilter`. The definitions and normalization
 are split into the accompanying `Basic`, `Filter`, `Normalization`, and
 `Splitting` modules. The proof uses only the standard logical axioms;
@@ -910,9 +913,10 @@ the restoration family has the Baire property, §17 yields a Polish
 subcandidate with two disjoint countable dispersion sets. That case
 remains unresolved.
 
-The certificate argument and the bound have received independent
-mathematical checks. They are informal; neither component incidence nor
-the assignment of a maximal component has been shown Borel.
+The [certificate](../../lean/TopologyByExample/Theorems/ConnectedCuts/ComponentCertificate.lean)
+and the [upper bound](../../lean/TopologyByExample/Theorems/ConnectedCuts/ConnectedFibers.lean)
+are formalised. Neither component incidence nor the assignment of a maximal
+component has been shown Borel.
 
 The general Π¹₂ bound is sharp. Debs and Saint Raymond, *The descriptive
 complexity of connectedness in Polish spaces*, Fundamenta Mathematicae
@@ -1251,8 +1255,8 @@ contained in F_S∩Y. Intersecting over the relative closed countable sets
 defining K_Y proves K_Y⊂K_X∩Y. Applying the preceding argument to Y
 proves that K_Y is uncountable.
 
-This argument has received an independent mathematical check and remains
-informal. It controls descents obtained from closed countable deletions;
+The [formal descent argument](../../lean/TopologyByExample/Theorems/ConnectedCuts/ClosedDescent.lean)
+controls descents obtained from closed countable deletions, and
 it does not realize the arbitrary closed choices in §12 by such deletions.
 The resulting uncountable closed dispersion set has not been excluded,
 and the alternative of a closed countable core remains unresolved too.
@@ -1270,3 +1274,4 @@ problem; none is substituted for its unresolved conclusion.
 
 This note was written by Codex (OpenAI's AI model), working under the
 direction of David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

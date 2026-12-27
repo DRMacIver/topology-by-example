@@ -20,7 +20,8 @@ This file was written by Gemini (Google's AI model) working under the direction 
 David R. MacIver, who reviews it and is responsible for it. Codex (OpenAI's AI model)
 generalized the endpoint and chain matching lemmas under the direction of Lucas Wiman.
 It was split across three modules by Antigravity (Google's AI model) working under
-the direction of David R. MacIver.
+the direction of David R. MacIver. Codex generalised the back-and-forth to prescribed
+starting chains under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -1062,7 +1063,7 @@ private theorem TautCoverChain.prepend_singleton_cap {X : Type*} [MetricSpace X]
 /-- Bing's 2-endpoint theorem for a chainable continuum with nested subcontinua.
 Any two points in distinct composants are simultaneous exclusive opposite endpoints
 of arbitrarily fine taut covering chains. -/
-private theorem endpoints_of_nested {X : Type*} [MetricSpace X] [CompactSpace X]
+theorem endpoints_of_nested {X : Type*} [MetricSpace X] [CompactSpace X]
     [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
     (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε)
     {p q : X}
@@ -1377,8 +1378,9 @@ private theorem matching_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
     (hDref : ∀ m (j : Fin (C (m + 1)).length),
       closure ((D (m + 1)).link (finCongr (hlen (m + 1)) j)) ⊆
         (D m).link (finCongr (hlen m) (r m j))) :
-    ∃ h : X ≃ₜ X, ∀ x y, (∀ m, ∃ i, x ∈ (C m).link i ∧
-        y ∈ (D m).link (finCongr (hlen m) i)) → h x = y := by
+    ∃ h : X ≃ₜ X, (∀ x y, (∀ m, ∃ i, x ∈ (C m).link i ∧
+        y ∈ (D m).link (finCongr (hlen m) i)) → h x = y) ∧
+      ∀ x m, ∃ i, x ∈ (C m).link i ∧ h x ∈ (D m).link (finCongr (hlen m) i) := by
   obtain ⟨f, hf_cont, hf_mem, hf_uniq⟩ :=
     exists_chainSystem_map C D hlen hDmesh r hCref hDref
   let r' : ∀ m, Fin (D (m + 1)).length → Fin (D m).length :=
@@ -1417,9 +1419,12 @@ private theorem matching_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
       right_inv := hfg
       continuous_toFun := hf_cont
       continuous_invFun := hg_cont }
-  refine ⟨h, fun x y hxy ↦ (hf_uniq x y fun m ↦ ?_).symm⟩
-  obtain ⟨i, hxi, hyi⟩ := hxy m
-  exact mem_iUnion₂.mpr ⟨i, hxi, subset_closure hyi⟩
+  refine ⟨h, fun x y hxy ↦ (hf_uniq x y fun m ↦ ?_).symm, ?_⟩
+  · obtain ⟨i, hxi, hyi⟩ := hxy m
+    exact mem_iUnion₂.mpr ⟨i, hxi, subset_closure hyi⟩
+  · intro x m
+    obtain ⟨j, hxj, hfj⟩ := mem_iUnion₂.mp (hf_mem (m + 1) x)
+    exact ⟨r m j, hCref m j (subset_closure hxj), hDref m j hfj⟩
 
 /-- A symmetric refining system of matching taut covering chains induces an autohomeomorphism
 carrying the exclusive endpoints of `C` to those of `D`. -/
@@ -1439,9 +1444,10 @@ private theorem homeomorph_of_chain_system {X : Type*} [MetricSpace X] [CompactS
     (hq : ∀ m (s : Fin (C m).length), q ∈ (C m).link s → s.val = (C m).length - 1)
     (hp' : ∀ m (s : Fin (D m).length), p' ∈ (D m).link s → s.val = 0)
     (hq' : ∀ m (s : Fin (D m).length), q' ∈ (D m).link s → s.val = (D m).length - 1) :
-    ∃ h : X ≃ₜ X, h p = p' ∧ h q = q' := by
-  obtain ⟨h, hmatch⟩ := matching_homeomorph C D hlen hCmesh hDmesh r hCref hDref
-  refine ⟨h, hmatch p p' ?_, hmatch q q' ?_⟩
+    ∃ h : X ≃ₜ X, h p = p' ∧ h q = q' ∧
+      ∀ x m, ∃ i, x ∈ (C m).link i ∧ h x ∈ (D m).link (finCongr (hlen m) i) := by
+  obtain ⟨h, hmatch, hgraph⟩ := matching_homeomorph C D hlen hCmesh hDmesh r hCref hDref
+  refine ⟨h, hmatch p p' ?_, hmatch q q' ?_, hgraph⟩
   · intro m
     obtain ⟨s, hs⟩ := (C m).exists_mem p
     obtain ⟨t, ht⟩ := (D m).exists_mem p'
@@ -1455,14 +1461,14 @@ private theorem homeomorph_of_chain_system {X : Type*} [MetricSpace X] [CompactS
       change s.val = t.val; rw [hq m s hs, hq' m t ht, hlen m])
     exact ⟨s, hs, hst ▸ ht⟩
 
-/-- Data carried at stage `m` of the back-and-forth construction between `(p, q)` and `(p', q')`. -/
-private structure BackAndForthStage (p q p' q' : PseudoArcConstruction.Space) (m : ℕ) where
-  C : TautCoverChain PseudoArcConstruction.Space
-  D : TautCoverChain PseudoArcConstruction.Space
+/-- One stage of the back-and-forth between `(p, q)` and `(p', q')`. -/
+private structure BackAndForthStage {X : Type*} [MetricSpace X] (p q p' q' : X) (δ : ℝ) where
+  C : TautCoverChain X
+  D : TautCoverChain X
   len_ge : 2 ≤ C.length
   len_eq : C.length = D.length
-  C_mesh : C.HasMesh (1 / (m + 1 : ℝ))
-  D_mesh : D.HasMesh (1 / (m + 1 : ℝ))
+  C_mesh : C.HasMesh δ
+  D_mesh : D.HasMesh δ
   p_excl : ∀ s : Fin C.length, p ∈ C.link s → s.val = 0
   q_excl : ∀ s : Fin C.length, q ∈ C.link s → s.val = C.length - 1
   p'_excl : ∀ s : Fin D.length, p' ∈ D.link s → s.val = 0
@@ -1472,7 +1478,7 @@ private structure BackAndForthStage (p q p' q' : PseudoArcConstruction.Space) (m
 endpoint chains by monotone subdivision. -/
 private theorem exists_backAndForth_base {p q p' q' : PseudoArcConstruction.Space}
     (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p') :
-    Nonempty (BackAndForthStage p q p' q' 0) := by
+    Nonempty (BackAndForthStage p q p' q' 1) := by
   obtain ⟨C0, hC02, hC0m, hC0p, hC0q⟩ :=
     exists_tautCoverChain_endpoints hpq (by norm_num : (0 : ℝ) < 1)
   obtain ⟨D0, hD02, hD0m, hD0p, hD0q⟩ :=
@@ -1496,38 +1502,38 @@ private theorem exists_backAndForth_base {p q p' q' : PseudoArcConstruction.Spac
   refine ⟨⟨C, D, by omega, by omega, ?_, ?_, hCp, hCq, hDp, hDq⟩⟩
   · intro i x hx y hy
     have h1 := hC0m _ x (hCsub i (subset_closure hx)) y (hCsub i (subset_closure hy))
-    simpa only [CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true, div_self,
-        gt_iff_lt] using h1
+    exact h1
   · intro i x hx y hy
     have h1 := hD0m _ x (hDsub i (subset_closure hx)) y (hDsub i (subset_closure hy))
-    simpa only [CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true, div_self,
-        gt_iff_lt] using h1
+    exact h1
 
 /-- Inductive step (`m → m + 1`) of the back-and-forth construction: refine `C`, realize in `D`,
 then refine `D'`, realize in `C'`. -/
-private theorem exists_backAndForth_step {p q p' q' : PseudoArcConstruction.Space}
-    (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p') {m : ℕ}
-    (S : BackAndForthStage p q p' q' m) :
-    ∃ (S' : BackAndForthStage p q p' q' (m + 1))
+private theorem exists_backAndForth_step {X : Type*} [MetricSpace X] [CompactSpace X]
+    [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
+    (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε)
+    {p q p' q' : X} (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p') {δ μ : ℝ}
+    (S : BackAndForthStage p q p' q' δ) (hμ : 0 < μ) :
+    ∃ (S' : BackAndForthStage p q p' q' μ)
       (r : Fin S'.C.length → Fin S.C.length),
       (∀ j : Fin S'.C.length, closure (S'.C.link j) ⊆ S.C.link (r j)) ∧
       (∀ j : Fin S'.C.length,
         closure (S'.D.link (finCongr S'.len_eq j)) ⊆
           S.D.link (finCongr S.len_eq (r j))) := by
-  have hchain_pq : ∀ ε > 0, ∃ E : TautCoverChain PseudoArcConstruction.Space, E.HasMesh ε ∧
+  have hchain_pq : ∀ ε > 0, ∃ E : TautCoverChain X, E.HasMesh ε ∧
       (∀ s : Fin E.length, p ∈ E.link s → s.val = 0) ∧
       (∀ s : Fin E.length, q ∈ E.link s → s.val = E.length - 1) := fun ε hε ↦ by
-    obtain ⟨E, _, h1, h2, h3⟩ := exists_tautCoverChain_endpoints hpq hε; exact ⟨E, h1, h2, h3⟩
-  have hchain_p'q' : ∀ ε > 0, ∃ E : TautCoverChain PseudoArcConstruction.Space, E.HasMesh ε ∧
+    obtain ⟨E, _, h1, h2, h3⟩ := endpoints_of_nested hNest hfine hpq hε
+    exact ⟨E, h1, h2, h3⟩
+  have hchain_p'q' : ∀ ε > 0, ∃ E : TautCoverChain X, E.HasMesh ε ∧
       (∀ s : Fin E.length, p' ∈ E.link s → s.val = 0) ∧
       (∀ s : Fin E.length, q' ∈ E.link s → s.val = E.length - 1) := fun ε hε ↦ by
-    obtain ⟨E, _, h1, h2, h3⟩ := exists_tautCoverChain_endpoints hp'q' hε; exact ⟨E, h1, h2, h3⟩
-  let μ : ℝ := 1 / ((m + 1 : ℕ) + 1 : ℝ)
-  have hμ : 0 < μ := by dsimp only [μ]; positivity
+    obtain ⟨E, _, h1, h2, h3⟩ := endpoints_of_nested hNest hfine hp'q' hε
+    exact ⟨E, h1, h2, h3⟩
   -- Half-step 1: refine S.C to C' of mesh < min μ δ_C, realize pattern in S.D to get D'.
   obtain ⟨δC, hδC, hrefC⟩ := S.C.exists_fine_refinement_walk
   obtain ⟨C', hC'2, hC'm, hC'p, hC'q⟩ :=
-    exists_tautCoverChain_endpoints hpq (lt_min hμ hδC)
+    endpoints_of_nested hNest hfine hpq (lt_min hμ hδC)
   have hC'm_μ : C'.HasMesh μ := fun i x hx y hy ↦ (hC'm i x hx y hy).trans_le (min_le_left _ _)
   have hC'm_δ : C'.HasMesh δC := fun i x hx y hy ↦ (hC'm i x hx y hy).trans_le (min_le_right _ _)
   obtain ⟨r₁, hr₁_walk, hr₁_sub, hr₁_uniq⟩ := hrefC C' hC'm_δ
@@ -1545,7 +1551,7 @@ private theorem exists_backAndForth_step {p q p' q' : PseudoArcConstruction.Spac
     rw [← hsl, hl]
   let r₁D : Fin C'.length → Fin S.D.length := fun j ↦ finCongr S.len_eq (r₁ j)
   obtain ⟨D', hD'len, hD'p', hD'q', hD'sub⟩ :=
-    TautCoverChain.exists_pattern_realization PseudoArcConstruction.hasNestedSubcontinua hchain_p'q'
+    TautCoverChain.exists_pattern_realization hNest hchain_p'q'
       (C'.length - S.D.length) S.D (by have := S.len_ge; have := S.len_eq; omega)
       S.p'_excl S.q'_excl hC'2 r₁D rfl hr₁_walk hr₁_0 (by
         change (r₁ ⟨C'.length - 1, by omega⟩).val = S.D.length - 1
@@ -1553,7 +1559,7 @@ private theorem exists_backAndForth_step {p q p' q' : PseudoArcConstruction.Spac
   -- Half-step 2: refine D' to D'' of mesh < min μ δ_D', realize pattern in C' to get C''.
   obtain ⟨δD', hδD', hrefD'⟩ := D'.exists_fine_refinement_walk
   obtain ⟨D'', hD''2, hD''m, hD''p', hD''q'⟩ :=
-    exists_tautCoverChain_endpoints hp'q' (lt_min hμ hδD')
+    endpoints_of_nested hNest hfine hp'q' (lt_min hμ hδD')
   have hD''m_μ : D''.HasMesh μ := fun i x hx y hy ↦ (hD''m i x hx y hy).trans_le (min_le_left _ _)
   have hD''m_δ : D''.HasMesh δD' := fun i x hx y hy ↦
     (hD''m i x hx y hy).trans_le (min_le_right _ _)
@@ -1570,13 +1576,13 @@ private theorem exists_backAndForth_step {p q p' q' : PseudoArcConstruction.Spac
     rw [← hsl, hl]
   let r₂C : Fin D''.length → Fin C'.length := fun j ↦ finCongr hD'len (r₂ j)
   obtain ⟨C'', hC''len, hC''p, hC''q, hC''sub⟩ :=
-    TautCoverChain.exists_pattern_realization PseudoArcConstruction.hasNestedSubcontinua hchain_pq
+    TautCoverChain.exists_pattern_realization hNest hchain_pq
       (D''.length - C'.length) C' hC'2 hC'p hC'q hD''2 r₂C rfl hr₂_walk hr₂_0 (by
         change (r₂ ⟨D''.length - 1, by omega⟩).val = C'.length - 1
         rw [hr₂_last, hD'len])
   have hC''m_μ : C''.HasMesh μ := fun j x hx y hy ↦
     hC'm_μ _ x (hC''sub j (subset_closure hx)) y (hC''sub j (subset_closure hy))
-  let S' : BackAndForthStage p q p' q' (m + 1) :=
+  let S' : BackAndForthStage p q p' q' μ :=
     ⟨C'', D'', by omega, hC''len, hC''m_μ, hD''m_μ, hC''p, hC''q, hD''p', hD''q'⟩
   let r : Fin S'.C.length → Fin S.C.length := fun j ↦ r₁ (r₂C (finCongr hC''len j))
   refine ⟨S', r, ?_, ?_⟩
@@ -1597,6 +1603,47 @@ private theorem exists_backAndForth_step {p q p' q' : PseudoArcConstruction.Spac
       apply Fin.ext; rfl
     exact h1.trans (hidx ▸ h2)
 
+/-- Prescribe the starting chains in Bing's back-and-forth. Matching holds in the open
+links themselves, since the closures at the first refinement are subordinate to them. -/
+theorem homeomorph_matching_chains {X : Type*} [MetricSpace X] [CompactSpace X]
+    [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
+    (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε)
+    {p q p' q' : X} (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p')
+    (C D : TautCoverChain X) (hlen : 2 ≤ C.length) (heq : C.length = D.length)
+    (hp : ∀ s, p ∈ C.link s → s.val = 0)
+    (hq : ∀ s, q ∈ C.link s → s.val = C.length - 1)
+    (hp' : ∀ s, p' ∈ D.link s → s.val = 0)
+    (hq' : ∀ s, q' ∈ D.link s → s.val = D.length - 1) :
+    ∃ h : X ≃ₜ X, h p = p' ∧ h q = q' ∧
+      ∀ x, ∃ i, x ∈ C.link i ∧ h x ∈ D.link (finCongr heq i) := by
+  let δ := Metric.diam (univ : Set X) + 1
+  have hδ (E : TautCoverChain X) : E.HasMesh δ := by
+    intro i x hx y hy
+    exact lt_of_le_of_lt (Metric.dist_le_diam_of_mem isCompact_univ.isBounded
+      (mem_univ x) (mem_univ y)) (lt_add_one _)
+  let T : BackAndForthStage p q p' q' δ :=
+    ⟨C, D, hlen, heq, hδ C, hδ D, hp, hq, hp', hq'⟩
+  let b (m : ℕ) := 1 / (m + 1 : ℝ)
+  have hb (m) : 0 < b m := by unfold b; positivity
+  obtain ⟨S₁, r₁, hc, hd⟩ := exists_backAndForth_step hNest hfine hpq hp'q' T (hb 0)
+  have next := fun m (S : BackAndForthStage p q p' q' (b m)) ↦
+    exists_backAndForth_step hNest hfine hpq hp'q' S (hb (m + 1))
+  let step : ∀ m, BackAndForthStage p q p' q' (b m) → BackAndForthStage p q p' q' (b (m + 1)) :=
+    fun m S ↦ Classical.choose (next m S)
+  let S : ∀ m, BackAndForthStage p q p' q' (b m) := Nat.rec S₁ step
+  have hstep : ∀ m, ∃ r : Fin (S (m + 1)).C.length → Fin (S m).C.length,
+      (∀ j, closure ((S (m + 1)).C.link j) ⊆ (S m).C.link (r j)) ∧
+      (∀ j, closure ((S (m + 1)).D.link (finCongr (S (m + 1)).len_eq j)) ⊆
+        (S m).D.link (finCongr (S m).len_eq (r j))) := fun m ↦
+    Classical.choose_spec (next m (S m))
+  choose r hCref hDref using hstep
+  obtain ⟨h, hp₁, hq₁, hg⟩ := homeomorph_of_chain_system (fun m ↦ (S m).C) (fun m ↦ (S m).D)
+    (fun m ↦ (S m).len_eq) (fun m ↦ (S m).C_mesh) (fun m ↦ (S m).D_mesh) r hCref hDref
+    (fun m ↦ (S m).p_excl) (fun m ↦ (S m).q_excl) (fun m ↦ (S m).p'_excl) (fun m ↦ (S m).q'_excl)
+  refine ⟨h, hp₁, hq₁, fun x ↦ ?_⟩
+  obtain ⟨i, hi, hi'⟩ := hg x 0
+  exact ⟨r₁ i, hc i (subset_closure hi), hd i (subset_closure hi')⟩
+
 /-- Any pair of points in distinct composants of the pseudo-arc can be sent to any other pair of
 points in distinct composants by an autohomeomorphism. -/
 theorem pseudoArc_homeomorph_of_not_mem_composant
@@ -1604,19 +1651,11 @@ theorem pseudoArc_homeomorph_of_not_mem_composant
     (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p') :
     ∃ h : PseudoArcConstruction.Space ≃ₜ PseudoArcConstruction.Space,
       h p = p' ∧ h q = q' := by
-  let S0 : BackAndForthStage p q p' q' 0 := Classical.choice (exists_backAndForth_base hpq hp'q')
-  let step : ∀ m, BackAndForthStage p q p' q' m → BackAndForthStage p q p' q' (m + 1) :=
-    fun _ S ↦ Classical.choose (exists_backAndForth_step hpq hp'q' S)
-  let S : ∀ m, BackAndForthStage p q p' q' m := Nat.rec S0 step
-  have hstep : ∀ m, ∃ r : Fin (S (m + 1)).C.length → Fin (S m).C.length,
-      (∀ j, closure ((S (m + 1)).C.link j) ⊆ (S m).C.link (r j)) ∧
-      (∀ j, closure ((S (m + 1)).D.link (finCongr (S (m + 1)).len_eq j)) ⊆
-        (S m).D.link (finCongr (S m).len_eq (r j))) := fun m ↦
-    Classical.choose_spec (exists_backAndForth_step hpq hp'q' (S m))
-  choose r hCref hDref using hstep
-  exact homeomorph_of_chain_system (fun m ↦ (S m).C) (fun m ↦ (S m).D)
-    (fun m ↦ (S m).len_eq) (fun m ↦ (S m).C_mesh) (fun m ↦ (S m).D_mesh) r hCref hDref
-    (fun m ↦ (S m).p_excl) (fun m ↦ (S m).q_excl) (fun m ↦ (S m).p'_excl) (fun m ↦ (S m).q'_excl)
+  obtain ⟨S⟩ := exists_backAndForth_base hpq hp'q'
+  obtain ⟨h, hp, hq, _⟩ := homeomorph_matching_chains PseudoArcConstruction.hasNestedSubcontinua
+    (fun _ h ↦ exists_stageChain_hasMesh h) hpq hp'q' S.C S.D S.len_ge S.len_eq
+    S.p_excl S.q_excl S.p'_excl S.q'_excl
+  exact ⟨h, hp, hq⟩
 
 /-- Bing's theorem (1948): the pseudo-arc is homogeneous. -/
 theorem pseudoArc_homogeneous : HomogeneousSpace PseudoArcConstruction.Space := by

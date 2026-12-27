@@ -3134,6 +3134,18 @@
   notes: >-
     Preprint (arXiv:2605.11326). Proves in ZFC that adp = dp, adp₂ = ap,
     and q_{1Δ} = at = q₂, settling questions of Banakh and Bazylevych.
+- id: vural-cardinal-point-countable-base
+  kind: reference
+  authors:
+  - Çetin Vural
+  title: Cardinal Extension of the Point-Countable Base Problem
+  year: 2004
+  journal: G.U. Journal of Science
+  volume: '17'
+  number: '2'
+  pages: 53–61
+  url: https://dergipark.org.tr/tr/download/article-file/83214
+
 - id: vidnyanszky-2014
   kind: reference
   authors:
@@ -3861,3 +3873,24 @@
   number: 3
   pages: 201–207
   url: https://www.mathnet.ru/eng/rm3526
+
+- id: hirata-yajima-2015-d-products
+  kind: reference
+  authors: [Yasushi Hirata, Yukinobu Yajima]
+  title: On the D-property of certain products
+  year: 2015
+  journal: Topology and its Applications
+  volume: 195
+  pages: 297–311
+  doi: 10.1016/j.topol.2015.09.036
+
+- id: barriga-acosta-gartside-2021-d-products
+  kind: reference
+  authors: [Hector A. Barriga-Acosta, Paul M. Gartside]
+  title: Box and nabla products that are D-spaces
+  edition: arXiv preprint 2111.10482
+  year: 2021
+  url: https://arxiv.org/abs/2111.10482
+  notes: >-
+    Published in Indagationes Mathematicae 34 (2023), 1237–1253, doi
+    10.1016/j.indag.2023.04.002. Page numbers refer to the preprint.

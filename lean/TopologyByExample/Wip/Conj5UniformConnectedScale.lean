@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Conj5CounterexampleObstruction
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5CounterexampleObstruction
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 

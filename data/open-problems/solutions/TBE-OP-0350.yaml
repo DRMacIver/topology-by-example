@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0350
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.hoehnOversteegenTymchatynHereditarilyIndecomposableSpanZeroChainable
+side: proved
+points: 180
+notes: >-
+  A hereditarily indecomposable metric continuum of span zero admits
+  interval surjections with arbitrarily small fibres. The proof also gives
+  this conclusion from surjective semispan zero. The finite closed-set
+  argument adapts L. C. Hoehn and L. G. Oversteegen, A complete
+  classification of homogeneous plane continua, Acta Math. 216 (2016),
+  177–216, arXiv:1409.6324v2, Theorem 1, Sections 5–7, and Theorem 1′ in
+  Section 8.

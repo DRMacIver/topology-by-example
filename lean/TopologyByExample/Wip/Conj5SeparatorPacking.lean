@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Wip.Conj5SeparatorObstruction
-public import TopologyByExample.Wip.Conj5RestorationBasic
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5RestorationBasic
 public import Mathlib.Topology.Compactness.LocallyFinite
 
 /-!

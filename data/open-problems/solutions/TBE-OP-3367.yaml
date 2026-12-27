@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3367
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IngramPlaneCopies.copies
+side: proved
+points: 60
+notes: >-
+  Uncountably many pairwise disjoint copies of a single non-chainable tree-like continuum embed in the plane. The proof gives an embedding of the product with Cantor space. It adapts L. C. Hoehn, Non-chainable Continua and Lelek’s Problem, Toronto dissertation (2011), Chapter 3, Proposition 5 and Chapter 4, Example 2. See also the article in Proc. Amer. Math. Soc. 141 (2013), 2543–2556, DOI 10.1090/S0002-9939-2013-11760-0.

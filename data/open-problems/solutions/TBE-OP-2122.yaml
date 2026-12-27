@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2122
+resolution: literature_resolution
+side: disproved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LeftDeletions.op2122
+points: 60
+notes: >-
+  Van Mill, On Countable Dense and n-homogeneity, Canadian Mathematical
+  Bulletin 56 (2013), §6, pp. 867–868, gives a regular connected countable
+  dense homogeneous line on which no two distinct points can be exchanged.
+  We prove this for the dyadic deletion rule in ZFC. Increasing bi-Lipschitz
+  homeomorphisms of the ordinary line match countable dense sets and
+  preserve the smallness test. Connected intervals and the asymmetry of
+  convergent sequences force every self-homeomorphism to preserve order.
+  Watson's definition in Chapter 4 of Open Problems in Topology, pp. 59–60,
+  requires the two assigned images, as does the catalogue. The positive
+  theorem for unordered pairs is compatible with this counterexample. The
+  separable metrizable variant is a separate question. An earlier record for
+  the unordered statement was withdrawn when the catalogue was corrected to
+  the printed ordered form, following a report by Lucas Wiman in issue 46.

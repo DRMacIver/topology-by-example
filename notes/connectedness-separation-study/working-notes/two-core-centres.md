@@ -29,7 +29,7 @@ be their respective closures in $X$. Write $Z=Z_p\cup Z_q$.
 This is a closed candidate. Indeed it is connected by biconnectedness
 and inherits biconnectedness. A dispersion point would have to belong
 to both witnesses and disperse both, contradicting
-[uniqueness](../../../lean/TopologyByExample/Wip/Conj5CounterexampleObstruction.lean#L61).
+[uniqueness](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5CounterexampleObstruction.lean#L61).
 
 We prove that every countable $D\subset Z$ missing both
 centres admits a topological embedding in Cantor space for which

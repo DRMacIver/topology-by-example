@@ -6,8 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Wip.Conj5BridgeTrack
-public import TopologyByExample.Wip.Conj5BridgeSeed
-public import TopologyByExample.Wip.Conj5Restoration
+public import TopologyByExample.Theorems.ConnectedGluing.Conj5BridgeSeed
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5Restoration
 
 /-!
 # Two dense kinds of identifications
