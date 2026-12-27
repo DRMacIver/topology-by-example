@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3797
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SineResolution.op3797
+notes: >-
+  The space is the resolution of the unit interval at every point p into a copy of [-1,1] by
+  the map sin(1/|q-p|), realized as a closed subspace of a product of intervals. Every
+  nonempty open set contains the preimage of a nondegenerate interval, which is a
+  subcontinuum with nonempty interior, so the space is almost connected im kleinen at every
+  point. A connected neighbourhood of a point must contain whole fibres over points
+  arbitrarily near to its projection, so no point has small connected neighbourhoods.
+points: 60

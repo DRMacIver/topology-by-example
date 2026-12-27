@@ -1,0 +1,40 @@
+problem_id: TBE-OP-3446
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.EberleinSubspaces.op3446_of_ma
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    notes: >-
+      Under Martin's axiom for ℵ₁ dense sets, a ccc poset of finite sets of points and finite
+      sets of forbidden rational intervals yields, inside a nonmetrizable Eberlein compactum
+      embedded in a c₀-product, ω₁ points all of whose coordinate projections are nowhere dense.
+      Their closure is zero-dimensional and nonmetrizable. In particular the statement holds for
+      all Eberlein compacta of weight greater than ℵ₁. This side is Theorem 4.13 of W.
+      Marciszewski, On two problems concerning Eberlein compacta, arXiv:2103.03153.
+    points: 30
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.EberleinSubspaces.op3446_of_large
+    forcing_declaration: TopologyByExample.Forcing.CohenPairs.largeConsistent
+    notes: >-
+      After adding ℵ₂ Cohen reals there is a set X of ℵ₂ points in the unit interval which meets
+      every nowhere dense set in a countable set. The interval with an isolated point attached
+      over each point of X, taken in the Alexandroff duplicate, is an Eberlein compactum of
+      weight ℵ₂. A closed zero-dimensional subspace contains only countably many of the isolated
+      points, since otherwise it would contain an interval, so it is metrizable. The hypothesis
+      used in the theorem is the existence of an array of binary sequences with more than ℵ₁
+      rows such that every dense relation on pairs of finite strings is met by all pairs of
+      distinct rows outside a countable set. This side is Corollary 4.9 of W. Marciszewski, On
+      two problems concerning Eberlein compacta, arXiv:2103.03153. Since the statement follows
+      from Martin's axiom for ℵ₁ dense sets, it is independent of ZFC.
+    points: 30

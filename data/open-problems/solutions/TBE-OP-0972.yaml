@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0972
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Positional.op0972
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.Positional.chCertificate
+notes: >-
+  Under CH the successor of the continuum is ℵ₂, so the construction of López-Abad and
+  Todorcevic gives a counterexample at this cardinal. The consistency of the positive
+  assertion for convergence along the ordinal remains undecided here.
+points: 30

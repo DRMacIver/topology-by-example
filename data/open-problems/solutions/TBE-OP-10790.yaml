@@ -1,17 +1,32 @@
 problem_id: TBE-OP-10790
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op10790
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: Under CH take the pointwise group of continuous integer-valued functions on
-  Todorčević’s strong S-space. Hereditary separability of finite powers of the domain
-  gives hereditary Lindelöfness of the function space. The constant one is in the
-  closure of the countably supported functions but of no countable subfamily. Regularity
-  gives perfect normality, and translations act transitively. Consistency of nonexistence
-  remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op10790
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: Under CH take the pointwise group of continuous integer-valued functions on
+      Todorčević’s strong S-space. Hereditary separability of finite powers of the domain
+      gives hereditary Lindelöfness of the function space. The constant one is in the
+      closure of the countably supported functions but of no countable subfamily. Regularity
+      gives perfect normality, and translations act transitively. Consistency of nonexistence
+      remains open.
+  - resolution: proved
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ColumnGroup.op10790
+    notes: >-
+      The points are the finite subsets of ω × ω₁, a Boolean group under symmetric difference. A
+      neighbourhood of a point consists of the finite sets with the same trace on a set that is
+      countable outside finitely many columns. Every open set is a countable union of clopen
+      sets, which gives perfect normality. The empty set is in the closure of the set of
+      one-point sets but not in the closure of a countable part of it.
+    points: 5
