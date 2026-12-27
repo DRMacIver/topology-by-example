@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.StampLabel
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnGuides
+public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.ColumnGuides
 
 /-!
 # Certified tree columns

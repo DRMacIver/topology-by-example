@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Joint.ConeExtension
+public import TopologyByExample.Forcing.Boolean.Below.Extension
 public import TopologyByExample.Forcing.Boolean.Joint.Semantics
 
 /-!

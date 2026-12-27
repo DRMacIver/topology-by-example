@@ -8,9 +8,9 @@ module
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Node
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Guard
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
-public import TopologyByExample.Forcing.Capture.Signs.Models.FamilyRelations
-public import TopologyByExample.Forcing.Capture.Signs.Models.NumericExtension
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ExamCodes
+public import TopologyByExample.Forcing.Capture.Signs.Exams.FamilyRelations
+public import TopologyByExample.Forcing.Capture.Signs.Exams.NumericExtension
 
 /-!
 # Uniform repair of codes for exams

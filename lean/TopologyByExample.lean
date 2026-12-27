@@ -275,6 +275,9 @@ public import TopologyByExample.Forcing.Boolean.Algebra.Product
 public import TopologyByExample.Forcing.Boolean.Algebra.Pullback
 public import TopologyByExample.Forcing.Boolean.Algebra.SmallCompletion
 public import TopologyByExample.Forcing.Boolean.Algebra.Subobjects
+public import TopologyByExample.Forcing.Boolean.Below.Basic
+public import TopologyByExample.Forcing.Boolean.Below.Extension
+public import TopologyByExample.Forcing.Boolean.Below.Generic
 public import TopologyByExample.Forcing.Boolean.Builds
 public import TopologyByExample.Forcing.Boolean.ByRecipe
 public import TopologyByExample.Forcing.Boolean.CCC
@@ -359,9 +362,6 @@ public import TopologyByExample.Forcing.Boolean.IdealTukey
 public import TopologyByExample.Forcing.Boolean.Internal
 public import TopologyByExample.Forcing.Boolean.Joint.Canonical
 public import TopologyByExample.Forcing.Boolean.Joint.Capture
-public import TopologyByExample.Forcing.Boolean.Joint.Cone
-public import TopologyByExample.Forcing.Boolean.Joint.ConeExtension
-public import TopologyByExample.Forcing.Boolean.Joint.ConeGeneric
 public import TopologyByExample.Forcing.Boolean.Joint.Diagram
 public import TopologyByExample.Forcing.Boolean.Joint.Earlier
 public import TopologyByExample.Forcing.Boolean.Joint.EarlierExamples
@@ -601,7 +601,6 @@ public import TopologyByExample.Forcing.Capture.Frame.Fibres.Requests
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.SectionRules
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.JointNames
-public import TopologyByExample.Forcing.Capture.Frame.Rank.FanTrace
 public import TopologyByExample.Forcing.Capture.Frame.Start.Choice
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastGraph
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.ReflectQuotient
@@ -611,6 +610,8 @@ public import TopologyByExample.Forcing.Capture.Iteration.Projection.Replacement
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.TraceLimit
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.WitnessLimit
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PureHom
+public import TopologyByExample.Forcing.Capture.Iteration.Wide.Limit
+public import TopologyByExample.Forcing.Capture.Iteration.Wide.PatternBounds
 public import TopologyByExample.Forcing.Capture.Localize.Words.Wide
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Cuts
@@ -627,8 +628,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Branch.Words
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Array
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Preservation
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Tests
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Limit
-public import TopologyByExample.Forcing.Capture.Steps.Wide.PatternBounds
+public import TopologyByExample.Forcing.Capture.Steps.Fan.Trace
 public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.Cardinals.Alephs
 public import TopologyByExample.Forcing.Cardinals.BinarySequences

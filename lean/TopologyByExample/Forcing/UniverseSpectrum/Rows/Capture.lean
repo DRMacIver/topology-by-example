@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.Capture.Mixed.Final.Models
 import TopologyByExample.Forcing.Capture.Models.QSetNoTree
 import TopologyByExample.Forcing.Capture.Models.SignedNoTree
 import TopologyByExample.Forcing.Capture.Models.Trees
-import TopologyByExample.Forcing.Capture.Signs.Small.Model
+import TopologyByExample.Forcing.OneRandomReal.Model
 import TopologyByExample.Forcing.PowerCollapse.Realised
 import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Sentence
 

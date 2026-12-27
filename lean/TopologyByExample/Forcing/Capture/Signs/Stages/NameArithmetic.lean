@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
-public import TopologyByExample.Forcing.Capture.Signs.Models.NumericExtension
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ExamCodes
+public import TopologyByExample.Forcing.Capture.Signs.Exams.NumericExtension
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameLanguage
 
 /-!

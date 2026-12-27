@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Answer
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Lists
+public import TopologyByExample.Forcing.FanOrder.Lists
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Quotient.Poset
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Quotient
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Generic
+public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Generic
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
 
 /-!

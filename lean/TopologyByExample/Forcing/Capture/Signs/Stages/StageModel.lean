@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
 public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidedProjection
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnGuides
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ExpandedCodes
+public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.ColumnGuides
 public import TopologyByExample.Forcing.PartitionTight.Closure
 
 /-!

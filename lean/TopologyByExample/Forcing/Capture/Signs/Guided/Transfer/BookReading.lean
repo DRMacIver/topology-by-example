@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.RowReading
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamBook
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamReading
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ExamBook
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ExamReading
 
 /-!
 # Reading a projected family from its book of exams

@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.Capture.Iteration.Global.Localizes
-public import TopologyByExample.Forcing.Capture.Iteration.Global.Uniform
+public import TopologyByExample.Forcing.Capture.Localize.Words.GlobalLists
+public import TopologyByExample.Forcing.Capture.Localize.Words.Uniform
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Match
 public import TopologyByExample.Forcing.Capture.Localize.Words.Along
 public import TopologyByExample.Forcing.Capture.Localize.Words.Safe

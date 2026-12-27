@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Base.Cylinders
 public import TopologyByExample.Forcing.Capture.Frame.Base.Ordinary
 public import TopologyByExample.Forcing.Capture.Frame.Base.SelectLists
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Basic
+public import TopologyByExample.Forcing.FanOrder.Basic
 
 /-!
 # An ultrafilter for predicting the nested family

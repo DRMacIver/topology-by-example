@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Tags
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Pool
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Values
+public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Values
 public import TopologyByExample.Forcing.Boolean.Uniform
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Pool

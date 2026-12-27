@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Extension
+public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Extension
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Pair
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Quotient
 

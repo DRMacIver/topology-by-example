@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.PositivePattern
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Coverage
+public import TopologyByExample.Forcing.Capture.Iteration.Wide.Coverage
 
 /-!
 # Descending positivity through a limit of guided orders

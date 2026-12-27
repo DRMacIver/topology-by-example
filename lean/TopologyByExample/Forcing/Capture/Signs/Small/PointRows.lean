@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 public import TopologyByExample.Forcing.Capture.Signs.Small.Parameters
 public import TopologyByExample.Forcing.Capture.Signs.Small.PointBasis
-public import TopologyByExample.Forcing.Capture.Signs.Small.SplittingRows
+public import TopologyByExample.Forcing.OneRandomReal.SplittingRows
 
 /-!
 # Reading a splitting family from the good rows

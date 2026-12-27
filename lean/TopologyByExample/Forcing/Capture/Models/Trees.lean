@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.LargePower.Base
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Cell
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Continuum
-import TopologyByExample.Forcing.Capture.Models.Ready
-import TopologyByExample.Forcing.Capture.Signs.Small.Model
+import TopologyByExample.Forcing.Capture.Iteration.Schedule.Ready
+import TopologyByExample.Forcing.OneRandomReal.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.PowerCollapse.Realised
 

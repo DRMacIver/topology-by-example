@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.Agreement
 public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Fan
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Pure
+public import TopologyByExample.Forcing.FanOrder.Pure
 
 /-!
 # The Boolean operations on pure values

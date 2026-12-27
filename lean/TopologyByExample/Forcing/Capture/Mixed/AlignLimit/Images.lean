@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Restriction
+public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Restriction
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Site
 public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Long
 

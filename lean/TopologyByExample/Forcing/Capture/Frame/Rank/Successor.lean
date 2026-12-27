@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Boolean
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Borel
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Centred
+public import TopologyByExample.Forcing.FanOrder.Centred
 
 /-!
 # Preservation of Borel pure truth at one step

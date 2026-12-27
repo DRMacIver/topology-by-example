@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Start.Zero
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Zero
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Step
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Apply
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Chain

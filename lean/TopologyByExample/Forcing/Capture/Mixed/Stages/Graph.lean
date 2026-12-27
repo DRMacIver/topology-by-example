@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Generic
+public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Generic
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Pairs
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
 

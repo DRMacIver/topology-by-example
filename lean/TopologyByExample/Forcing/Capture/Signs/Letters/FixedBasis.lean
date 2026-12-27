@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConeBasisSupport
 public import TopologyByExample.Forcing.Capture.Signs.Letters.RangeOfArray
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigArray
-public import TopologyByExample.Forcing.Capture.Signs.Models.ArrayCode
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ArrayCode
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Preservation
 
 /-!

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.VariableProjection
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Internal
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Intervals
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Preserved
+public import TopologyByExample.Forcing.Capture.Iteration.Wide.Preserved
 
 /-!
 # Borel one-step projections of labels

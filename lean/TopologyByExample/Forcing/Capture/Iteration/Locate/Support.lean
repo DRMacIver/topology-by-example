@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Ignoring
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Safe
+public import TopologyByExample.Forcing.Capture.Iteration.Wide.Safe
 
 /-!
 # Using a frozen Borel test at an arbitrary matching generic

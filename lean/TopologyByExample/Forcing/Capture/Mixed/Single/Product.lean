@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Reflect
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Values
+public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Values
 
 /-!
 # Projections of products

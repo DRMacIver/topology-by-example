@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Generated
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Stop
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Join
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Prune
+public import TopologyByExample.Forcing.FanOrder.Join
+public import TopologyByExample.Forcing.FanOrder.Prune
 
 /-!
 # Pure truth at a stem

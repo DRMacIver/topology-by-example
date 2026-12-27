@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Basic.Lift
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Chain
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.ProfileFormula
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Split
-public import TopologyByExample.Forcing.Capture.Models.Ready
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Ready
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Continuum
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Outcome

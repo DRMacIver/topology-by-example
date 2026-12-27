@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
-public import TopologyByExample.Forcing.Capture.Signs.Models.ArrayCode
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ArrayCode
 public import TopologyByExample.Forcing.Capture.Signs.Stages.FanFlags
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameArithmetic
-public import TopologyByExample.Forcing.Capture.Steps.Fan.LabelRanks
-public import TopologyByExample.Forcing.Capture.Steps.Fan.ParameterLabels
+public import TopologyByExample.Forcing.Capture.Signs.Steps.Fan.LabelRanks
+public import TopologyByExample.Forcing.Capture.Signs.Steps.Fan.ParameterLabels
 
 /-!
 # Labels at the children of a stem

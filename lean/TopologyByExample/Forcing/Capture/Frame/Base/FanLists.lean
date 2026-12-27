@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Arrays
 public import TopologyByExample.Forcing.Capture.Frame.Base.Numbering
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Lists
+public import TopologyByExample.Forcing.FanOrder.Lists
 
 /-!
 # Using the lists in a Laver fan

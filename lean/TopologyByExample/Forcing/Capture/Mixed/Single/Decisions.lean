@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Suborder
+public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Suborder
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Thin
 
 /-!

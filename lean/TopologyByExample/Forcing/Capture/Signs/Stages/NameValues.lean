@@ -7,12 +7,12 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
-public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodParameters
+public import TopologyByExample.Forcing.Capture.Signs.Elementary.GoodParameters
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Support
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.MasterPattern
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
-public import TopologyByExample.Forcing.Capture.Steps.Wide.PrefixPool
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ExamCodes
+public import TopologyByExample.Forcing.Capture.Iteration.Wide.PrefixPool
 public import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!

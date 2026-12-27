@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.MarkedCuts
+public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.MarkedCuts
 public import TopologyByExample.Forcing.Capture.Signs.Stages.BookExams
 public import TopologyByExample.Forcing.Capture.Signs.Stages.CoveredStep
 

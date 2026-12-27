@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Stages.BookPlan
-public import TopologyByExample.Forcing.Capture.Signs.Models.ChangeTables
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ChangeTables
 
 /-!
 # The table of projected exams

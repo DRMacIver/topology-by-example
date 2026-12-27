@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Start.Positive
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Maps
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.PositivePattern
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Descent
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Accurate
+public import TopologyByExample.Forcing.Capture.Iteration.Wide.Accurate
 
 /-!
 # Trace orders and positive tests after a disjoint suffix

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Stages.AlgebraModel
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StepNames
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SuccessorForcing
-public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodHeights
+public import TopologyByExample.Forcing.Capture.Signs.Elementary.GoodHeights
 
 /-!
 # Good models containing the signed iteration

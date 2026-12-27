@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Events.BorelReplacement
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.ReadProjection
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Limit
+public import TopologyByExample.Forcing.Capture.Iteration.Wide.Limit
 
 /-!
 # Replacement rules at a limit of guided orders

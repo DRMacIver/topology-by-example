@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionGuide
 public import TopologyByExample.Forcing.Capture.Frame.Base.FanLists
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Localize
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Centred
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Reals
+public import TopologyByExample.Forcing.FanOrder.Centred
+public import TopologyByExample.Forcing.FanOrder.Reals
 
 /-!
 # A prediction step

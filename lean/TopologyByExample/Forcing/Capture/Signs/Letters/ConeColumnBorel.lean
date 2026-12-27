@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConeBorelLabels
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ConeColumns
+public import TopologyByExample.Forcing.Capture.Signs.Steps.Wide.ConeColumns
 
 /-!
 # Borel labels on the consecutive pools of a cone column

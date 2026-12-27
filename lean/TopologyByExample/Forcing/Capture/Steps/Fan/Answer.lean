@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Pure
+public import TopologyByExample.Forcing.FanOrder.Pure
 public import TopologyByExample.Forcing.PartitionForcing.Table
 
 /-!

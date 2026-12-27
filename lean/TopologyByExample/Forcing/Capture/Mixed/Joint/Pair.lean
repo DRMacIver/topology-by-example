@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Tail
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Extension
+public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Extension
 public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 

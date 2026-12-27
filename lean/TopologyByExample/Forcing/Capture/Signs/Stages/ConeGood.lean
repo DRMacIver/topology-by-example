@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Stamp
+public import TopologyByExample.Forcing.Capture.Signs.Steps.Cone.Stamp
 
 /-!
 # The signs are good for every cone station of the model

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Response
+public import TopologyByExample.Forcing.Capture.Interface.Service
 
 /-!
 # The test algebra in an elementary submodel

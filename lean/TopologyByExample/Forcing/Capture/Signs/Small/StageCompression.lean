@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.DiamondTable
+public import TopologyByExample.Forcing.Capture.Signs.Elementary.DiamondTable
 public import TopologyByExample.Forcing.Boolean.Elementary.Height
 
 /-!

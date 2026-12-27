@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodHeights
+public import TopologyByExample.Forcing.Capture.Signs.Elementary.GoodHeights
 public import TopologyByExample.Forcing.Capture.Signs.Small.RowHeights
-public import TopologyByExample.Forcing.Capture.Models.Present
+public import TopologyByExample.Forcing.Capture.Iteration.Wide.Present
 
 /-!
 # Applying the grade inequality at models with a generic pattern

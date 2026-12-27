@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.CalendarProfile
-public import TopologyByExample.Forcing.Capture.Steps.Wide.GraphGround
-public import TopologyByExample.Forcing.Capture.Steps.Wide.GraphService
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Rules
+public import TopologyByExample.Forcing.Capture.Interface.CalendarProfile
+public import TopologyByExample.Forcing.Capture.Interface.GraphGround
+public import TopologyByExample.Forcing.Capture.Interface.GraphService
+public import TopologyByExample.Forcing.Capture.Interface.ServiceRules
 
 /-!
 # An uncountable Q-set and the Souslin hypothesis with large splitting number

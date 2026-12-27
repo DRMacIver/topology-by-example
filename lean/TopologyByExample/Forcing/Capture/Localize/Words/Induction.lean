@@ -7,7 +7,7 @@ module
 
 
 public import TopologyByExample.Forcing.Capture.Localize.Words.Segments
-public import TopologyByExample.Forcing.Capture.Iteration.Global.Global
+public import TopologyByExample.Forcing.Capture.Localize.Words.Global
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Successor
 
 /-!

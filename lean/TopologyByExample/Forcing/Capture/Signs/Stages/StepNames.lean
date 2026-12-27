@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodParameters
+public import TopologyByExample.Forcing.Capture.Signs.Elementary.GoodParameters
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.SuccessorGerms
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamBook
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ExamBook
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
 
 /-!

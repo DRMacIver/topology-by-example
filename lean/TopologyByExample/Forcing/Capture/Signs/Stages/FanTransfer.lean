@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidedProjection
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
+public import TopologyByExample.Forcing.Capture.Signs.Exams.ExpandedCodes
 public import TopologyByExample.Forcing.Capture.Signs.Stages.FanEstimate
 
 /-!
