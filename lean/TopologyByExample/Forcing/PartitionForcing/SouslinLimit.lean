@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 
 /-!
 # Souslin trees at limits of countable support iterations

@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.PartitionForcing
 
-open TransitiveModel PPointLimit PPointLimit.Setup
+open TransitiveModel PPointLimit
 
 /-- A list, in the model, of nodes such that each node of large height is above one of them, and
 each of them has in `N` a predecessor of any height belonging to `N`. -/

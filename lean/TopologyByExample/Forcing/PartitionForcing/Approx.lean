@@ -10,12 +10,12 @@ import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!
-# Approximations to a function at a stage of an iteration
+# Deciding a function step by step at a stage of an iteration
 
-A slalom approximates a function given by a table, relative to a stage `k` of an iteration, when
-in the extension at stage `k` any finite number of values of the function can be put into the
-slalom by extending the given condition inside the quotient. If the extension at stage `k` has
-the slalom property then such approximations by slaloms of any width exist.
+Let a condition of an iteration force that a name is a function on the natural numbers. In the
+extension at a stage `k` there is a function each of whose finite parts is forced to agree with the
+name by a condition of the quotient. We also show that a transitive model has choice functions for
+the sequences of nonempty sets which belong to it.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -64,82 +64,9 @@ theorem exists_selection {W : Set ZFSet.{u}} [TransitiveModel W] {A F : ZFSet.{u
     · rintro rfl
       exact ZFSet.mem_pairSep.mpr ⟨_, zfNat_mem_omega n, _, (hmem _).1, rfl, (hent (n+1) _).mpr rfl⟩
 
-/-- Any finite number of values can be put into the slalom below `s`, with the projection to `k`
-of the witnessing condition arbitrarily refined. -/
-def App {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (D k s S : ZFSet.{u}) : Prop :=
-  ∀ m ∈ ZFSet.omega.{u}, ∀ t, Q.Le t s →
-    ∃ q, Q.Le q s ∧ Q.Le q (restrict t k) ∧ ∀ n ∈ m, Hit Q D q S n
-
-/-- The approximation relation of a table is definable. -/
-theorem Table.definable_app {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    {p X D : ZFSet.{u}} (hD : Table Q p X D) : Definable3 V (App Q D) := by
-  have hP := Q.P_mem
-  have hh := hD.definable_hit
-  have hle := definable_le Q
-  have hd : Definable3 V fun k s S ↦ ∀ m ∈ ZFSet.omega.{u}, ∀ t ∈ Q.P, Q.Le t s →
-      ∃ q ∈ Q.P, Q.Le q s ∧ Q.Le q (restrict t k) ∧ ∀ n ∈ m, Hit Q D q S n := by
-    zfdef [hh, hle]
-  refine hd.of_iff fun _ _ ↦ forall_congr' fun m ↦ imp_congr Iff.rfl (forall_congr' fun t ↦
-    ⟨fun h ht ↦ ?_, fun h _ ht ↦ ?_⟩)
-  · obtain ⟨q, -, h⟩ := h ht.mem_left ht
-    exact ⟨q, h⟩
-  · obtain ⟨q, h⟩ := h ht
-    exact ⟨q, h.1.mem_left, h⟩
-
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {β k s p X D Z : ZFSet.{u}} {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ}
   {G : Set ZFSet.{u}}
-
-/-- An approximation is realised in the generic extension. -/
-theorem App.generic (hb : k ⊆ β) (hD : Table (P S hβ) p X D) (hZ : Z ∈ M.carrier)
-    (h : App (P S hβ) D k s Z) (hs : s ∈ (P S hβ).P)
-    (hG : IsGeneric (P S hk) G) (hg : restrict s k ∈ G) {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega) :
-    ∃ q, (P S hβ).Le q s ∧ restrict q k ∈ G ∧ ∀ n ∈ m, Hit (P S hβ) D q Z n := by
-  have hP := (P S hβ).P_mem
-  have hh := hD.definable_hit
-  have hle := definable_le (P S hβ)
-  have hle' := definable_le (P S hk)
-  have hsV : s ∈ M.carrier := trans hP hs
-  have hkV := csIter_mem_M S hk
-  have hmV : m ∈ M.carrier := trans omega_mem hm
-  obtain ⟨t, ht, ⟨q, -, hqs, htq, hq⟩, -⟩ := hG.meets_definable_denseBelow hg
-    (Q := fun t ↦ ∃ q ∈ (P S hβ).P, (P S hβ).Le q s ∧ (P S hk).Le t (restrict q k) ∧
-      ∀ n ∈ m, Hit (P S hβ) D q Z n) (by zfdef [hh, hle, hle']) (fun v hv hvs ↦ by
-      obtain ⟨hc, he, hcs, -⟩ := csIterConcat_props S hk hβ hb hv hs hvs
-      obtain ⟨q, hqs, hqt, hq⟩ := h m hm _ hcs
-      rw [he] at hqt
-      have hqv := proj_le hk hqt hv
-      exact ⟨_, hqv.mem_left, hqv, q, hqs.mem_left, hqs, .refl hqv.mem_left, hq⟩)
-  exact ⟨q, hqs, hG.upward ht htq.mem_right htq, hq⟩
-
-/-- Finite approximations in the generic extension come from a single condition. -/
-theorem exists_app_of_generic (hb : k ⊆ β) (hD : Table (P S hβ) p X D) (hZ : Z ∈ M.carrier)
-    (hs : s ∈ (P S hβ).P) (hG : IsGeneric (P S hk) G) (hg : restrict s k ∈ G)
-    (ha : ∀ m ∈ ZFSet.omega, ∃ q, (P S hβ).Le q s ∧ restrict q k ∈ G ∧
-      ∀ n ∈ m, Hit (P S hβ) D q Z n) :
-    ∃ r, (P S hβ).Le r s ∧ restrict r k ∈ G ∧ App (P S hβ) D k r Z := by
-  have hP := (P S hβ).P_mem
-  have hh := hD.definable_hit
-  have hle := definable_le (P S hβ)
-  have hle' := definable_le (P S hk)
-  have hsV : s ∈ M.carrier := trans hP hs
-  have hkV := csIter_mem_M S hk
-  obtain ⟨u, hu, hus, hd⟩ := simultaneous_dense hG hg omega_mem
-    (R := fun m t ↦ ∃ q ∈ (P S hβ).P, (P S hβ).Le q s ∧ (P S hk).Le t (restrict q k) ∧
-      ∀ n ∈ m, Hit (P S hβ) D q Z n) (by zfdef [hh, hle, hle'])
-    (fun _ _ _ ⟨q, hq, hqs, htq, h⟩ _ hv ↦ ⟨q, hq, hqs, hv.trans htq, h⟩) (fun m hm ↦ by
-      obtain ⟨q, hqs, hq, h⟩ := ha m hm
-      exact ⟨_, hq, q, hqs.mem_left, hqs, .refl (hG.subset hq), h⟩)
-  obtain ⟨-, he, hrs, hru⟩ := csIterConcat_props S hk hβ hb hus.mem_left hs hus
-  refine ⟨_, hrs, he.symm ▸ hu, fun m hm t ht ↦ ?_⟩
-  have htu := csIter_le_restrict S hk hβ ht
-  rw [he] at htu
-  obtain ⟨v, hv, q, hq, hqs, hvq, h⟩ := hd m hm _ htu
-  obtain ⟨-, he', hwq, hwv⟩ := csIterConcat_props S hk hβ hb hvq.mem_left hq hvq
-  refine ⟨_, ?_, hwv.trans (lift_le hβ hb hv), fun n hn ↦ (h n hn).below hwq⟩
-  refine CSIter.le_concat S hk hβ hb hus (hwq.trans hqs) ?_
-  rw [he']
-  exact hv.trans htu
 
 /-- In the extension at stage `k` there is a function whose values are decided, step by step, by
 conditions of the quotient. -/
@@ -239,24 +166,5 @@ theorem exists_run (hb : k ⊆ β) (hD : Table (P S hβ) p X D) (hs : (P S hβ).
       | succ j ih => exact (hinv _).2.2.1.trans ih
     obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le (Nat.succ_le_iff.mpr hn)
     exact hD.down _ _ _ _ h (hmono j)
-
-/-- If the extension at stage `k` has the slalom property, there are approximations by slaloms of
-any width. -/
-theorem Slalom.exists_app (hb : k ⊆ β) (hD : Table (P S hβ) p X D) (hs : (P S hβ).Le s p)
-    (hG : IsGeneric (P S hk) G) (hg : restrict s k ∈ G)
-    (hsl : Slalom M.carrier (M.extend _ hG).carrier) {c : ℕ → ℕ} {γ : ZFSet.{u}}
-    (hc : Width M.carrier c γ) (hcg : Grows c) (h1 : ∀ n, 1 ≤ c n) :
-    ∃ r, (P S hβ).Le r s ∧ restrict r k ∈ G ∧ ∃ Z, Slim M.carrier X c Z ∧
-      App (P S hβ) D k r Z := by
-  obtain ⟨f, hf, hfun, h⟩ := exists_run hb hD hs hG hg
-  obtain ⟨Z, hZ, hfZ⟩ := hsl c γ hc hcg h1 X hD.set f hf hfun
-  obtain ⟨r, hr, hrG, ha⟩ := exists_app_of_generic hb hD hZ.mem hs.mem_left hG hg (fun m hm ↦ by
-    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    obtain ⟨q, hqs, hq, h⟩ := h m
-    refine ⟨q, hqs, hq, fun n hn t ht ↦ ?_⟩
-    obtain ⟨n, hnm, rfl⟩ := mem_zfNat_nat_iff.mp hn
-    obtain ⟨x, hxf, hx⟩ := h n hnm
-    exact ⟨t, .refl ht.mem_left, x, hD.down _ _ _ _ hx ht, hfZ hxf⟩)
-  exact ⟨r, hr, hrG, Z, hZ, ha⟩
 
 end TopologyByExample.Forcing.PartitionForcing

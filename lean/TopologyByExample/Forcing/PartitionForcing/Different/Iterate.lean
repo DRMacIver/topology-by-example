@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.BoundingLimit
+public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
 public import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
+import TopologyByExample.Forcing.ProperPreservation.Covering.Iterate
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -29,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.PartitionForcing.Different
 
-open TransitiveModel PPointLimit
+open TransitiveModel PPointLimit ProperPreservation
 
 /-- Extensions with the slalom property are bounding. -/
 theorem _root_.TopologyByExample.Forcing.PartitionForcing.Slalom.bounding
@@ -46,6 +47,13 @@ section Iteration
 
 variable {M : CTM.{u}} {κ T : ZFSet.{u}} {S : CSIterSpec M κ}
 
+/-- A relation whose sections are finite of any size is a sequence of finite sets. -/
+private theorem sized_prod {V : Set ZFSet.{u}} {X S : ZFSet.{u}} :
+    Covering.Sized V (ZFSet.prod ZFSet.omega ZFSet.omega) X S ↔ Fat V X S :=
+  ⟨fun h ↦ ⟨h.mem, h.sub, h.finite⟩, fun h ↦ ⟨h.mem, h.sub, fun n ↦ ⟨(slice S n).ncard,
+    ⟨_, le_rfl, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, zfNat_mem_omega _⟩⟩,
+      (h.fin n).cast_ncard_eq.ge⟩⟩⟩
+
 /-- **Bounding iterations.** A countable support iteration of proper posets is bounding if each
 iterand gives a bounding extension of the preceding model. -/
 theorem bounding_iteration (hprop : CSIterAllProper M S)
@@ -54,13 +62,14 @@ theorem bounding_iteration (hprop : CSIterAllProper M S)
         Bounding (M.extend _ hK).carrier ((M.extend _ hK).extend _ hH).carrier) :
     ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G),
       Bounding M.carrier (M.extend _ hG).carrier := by
-  refine stage_induction (fun _ _ hG ↦ (slalom_zero hG).bounding) (fun γ hγ h ih J hJ ↦ ?_)
-    (fun β hβ hne hl ih G hG ↦ bounding_limit hprop hne hl (fun k hk hk' ↦ ih k hk hk') hG) S
-  obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-  rw [he]
-  have := (M.extend _ hK).model
-  exact Bounding.trans (W := (M.extend _ hK).carrier) (subset_genericExtension _ hK.one_mem)
-    (ih K hK) (hS γ hγ K hK H hH)
+  intro β hβ G hG X hX f hf hfun
+  have h := Covering.catches_iteration (𝒲 := Covering.finiteSets M.carrier) (Covering.noBound _)
+    (fun _ ↦ rfl) hprop (fun γ hγ K hK H hH ↦ by
+      rintro _ rfl X hX _ _ _ _ f hf hfun _
+      obtain ⟨S, hS, hfS⟩ := hS γ hγ K hK H hH X (subset_genericExtension _ hK.one_mem hX) f hf hfun
+      exact ⟨S, sized_prod.mpr hS, hfS⟩) hβ hG
+  obtain ⟨S, hS, hfS⟩ := Covering.catches_true.mp h _ rfl X hX f hf hfun
+  exact ⟨S, sized_prod.mp hS, hfS⟩
 
 /-- **Souslin trees in iterations.** A countable support iteration of proper posets preserves a
 Souslin tree if each iterand preserves it over the preceding model. -/

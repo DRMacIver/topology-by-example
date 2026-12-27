@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FilterMiller
 
-open TransitiveModel PPointLimit PPointLimit.Setup PartitionForcing
+open TransitiveModel PPointLimit PartitionForcing
 
 variable (M : CTM.{u})
 

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.PPoint.LimitPreservation
 import TopologyByExample.Forcing.Boolean.Minimality
+import TopologyByExample.Forcing.PPoint.Proper
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!

@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.PartitionForcing
 
-open TransitiveModel PPointLimit PPointLimit.Setup
+open TransitiveModel PPointLimit
 
 /-- A relation between conditions and nodes of `T`, naming a dense upward closed set. -/
 structure Marks {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (p T E : ZFSet.{u}) :

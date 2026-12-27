@@ -2425,8 +2425,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
-public import TopologyByExample.Forcing.PartitionForcing.Different.BoundingLimit
-public import TopologyByExample.Forcing.PartitionForcing.Different.BoundingStep
 public import TopologyByExample.Forcing.PartitionForcing.Different.Code
 public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
@@ -2456,8 +2454,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Ray
 public import TopologyByExample.Forcing.PartitionForcing.Rows
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
-public import TopologyByExample.Forcing.PartitionForcing.SlalomLimit
-public import TopologyByExample.Forcing.PartitionForcing.SlalomStep
 public import TopologyByExample.Forcing.PartitionForcing.Souslin
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
 public import TopologyByExample.Forcing.PartitionForcing.SouslinLimit

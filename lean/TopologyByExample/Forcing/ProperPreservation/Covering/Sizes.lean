@@ -236,6 +236,12 @@ theorem Catches.trans {W' : Set ZFSet.{u}} [TransitiveModel W] (hMV : M ⊆ V) (
     fun _ h ↦ (ZFSet.mem_inter.mp h).2
   exact ⟨T, hT, fun _ h ↦ hUT (ZFSet.mem_inter.mpr ⟨hfU h, hfF h⟩)⟩
 
+/-- Catching functions without a restriction on the relations above them. -/
+theorem catches_true : Catches 𝒲 (fun _ ↦ True) M W ↔ ∀ γ, 𝒲.Wide γ → ∀ X ∈ M, ∀ f ∈ W,
+    ZFSet.IsFunc ZFSet.omega X f → ∃ S, Sized M γ X S ∧ f ⊆ S :=
+  ⟨fun h γ hγ X hX f hf hfun ↦ h γ hγ X hX _ (prod_mem omega_mem hX) (fun _ h ↦ h) trivial f hf hfun
+    hfun.1, fun h γ hγ X hX _ _ _ _ f hf hfun _ ↦ h γ hγ X hX f hf hfun⟩
+
 /-! ### Slaloms and sequences of finite sets -/
 
 section Systems

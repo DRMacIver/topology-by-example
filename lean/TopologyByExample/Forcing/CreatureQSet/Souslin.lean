@@ -34,7 +34,7 @@ end TopologyByExample.Forcing.PartitionForcing
 
 namespace TopologyByExample.Forcing.CreatureQSet
 
-open TransitiveModel PartitionForcing PartitionForcing.Different PPointLimit PPointLimit.Setup
+open TransitiveModel PartitionForcing PartitionForcing.Different PPointLimit
 open ProperIteration
 
 namespace Params
