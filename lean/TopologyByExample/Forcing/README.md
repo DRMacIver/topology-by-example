@@ -8,8 +8,11 @@ inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
 
 ### `Iteration/`
 
-- `FiniteSupport`, `CountableSupport`, `Support`, `Splice`: iterations with finite and with countable support, bounds
-  on domains and supports, and splicing.
+- `FiniteSupport`, `Support`, `Splice`: iterations with finite support, bounds on domains and supports, and splicing.
+- `TwoStep/`: the iteration of two posets, with names for the second.
+- `CS/`: iterations with countable support. `Recursion`, `Poset` and `Restrict` define them and compare the stages;
+  `Proper` has the theorem that an iteration of proper posets is proper, whose limit step is in `LimitStep`; `KappaCC` and
+  `Aleph2CC` have the chain conditions. A file which only defines or reads an iteration needs no more than `Restrict`.
 - `Capture`, `CaptureFamilies`: small subsets, and small families of subsets, of a ground set are read in an earlier
   extension. The size of the ground set does not matter.
 - `Maximum`: the maximum principle.
@@ -58,10 +61,20 @@ model of several principles and cardinal characteristics.
   the truth lemma, and the extension as a model of ZFC.
 - `Cardinals/`, `Combinatorics/`, `Submodels/`, `Definability/`, `Internal/`: cardinal arithmetic, clubs, diamonds and
   Souslin trees, elementary submodels and definable sets, all inside a model.
-- `Preservation/`, `Proper/`: chain conditions, closed forcing and proper forcing.
+- `Preservation/`: chain conditions, closed forcing and bounds on powers in an extension.
+- `Proper/`: proper forcing. `Definition` has the definitions; `Closed` and `AxiomA` show that posets with the ccc,
+  countably closed posets and posets with Axiom A are proper; `HTheta*` and `GenericSubmodel*` treat $H(\theta)$ of an
+  extension, and `IsomorphicSubmodels` finds isomorphic submodels under CH.
 - `Constructible/`, `LargeCardinals/`: the constructible universe, and models with supercompact cardinals.
-- `Cohen/`, `Collapse/`, `AddOmegaOne/`, `AddOmegaTwo/`, `PowerFunction/`, `HighSplitting/`, `Square/`, `Sacks/`, `Miller/`,
-  `Laver/`, `Mathias/`: the basic posets with their models.
+- `Cohen/`, `Random/`, `CountablyClosed/`, `Collapse/`, `AddOmegaOne/`, `AddOmegaTwo/`, `PowerFunction/`,
+  `HighSplitting/`, `Square/`, `Sacks/`, `Miller/`, `Laver/`, `Mathias/`: the basic posets with their models.
+  `Mathias/Coideal*` treats Mathias forcing with a selective coideal, and plain Mathias forcing is its case for the
+  coideal of all infinite sets.
+- `CantorSpace/`: nowhere dense trees and codes of null sets inside a model, Luzin and Sierpiński sets, and the
+  inequalities between the characteristics of category and measure.
+- `MartinAxiom/`: Martin's axiom inside a model, for all ccc posets and for $\sigma$-centred ones, and its consequences.
+- `HigherSouslin/`, `LeftSeparated/`: models of GCH with Souslin trees of larger heights, and with small neighbourhood
+  bases on $\omega_2$.
 - `Bridge/`, `Sentences/`, `Certificates/`: statements inside a model as closed sentences, their meaning in the universe,
   and the resulting consistency and independence theorems.
 - `Examples/`: longer constructions of single models, among them those for Martin's axiom and the proper forcing axiom.
