@@ -233,6 +233,11 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
     return mod_to_path, root_globs
 
 
+def _header_keyword(st: bytes) -> bytes:
+    """Return a stripped header line without a trailing ``--`` comment."""
+    return st.split(b"--", 1)[0].rstrip()
+
+
 def _scan_header_imports(raw: bytes) -> tuple[set[str], bool]:
     """Extract top-of-file imports from raw Lean bytes; return ``(imports, finished_header)``."""
     ds: set[str] = set()
@@ -253,7 +258,7 @@ def _scan_header_imports(raw: bytes) -> tuple[set[str], bool]:
             if in_block < 0:
                 in_block = 0
             continue
-        if st == b"module" or st == b"prelude":
+        if _header_keyword(st) in (b"module", b"prelude"):
             continue
         m = IMPORT_LINE_RE.match(line)
         if m:
@@ -693,9 +698,9 @@ def _file_is_lean_module(raw: bytes) -> bool:
             if in_block < 0:
                 in_block = 0
             continue
-        if st == b"prelude":
+        if _header_keyword(st) == b"prelude":
             continue
-        return st == b"module"
+        return _header_keyword(st) == b"module"
     return False
 
 

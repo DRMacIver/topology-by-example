@@ -1285,7 +1285,7 @@ fn scan_header_imports_prefix(path: &std::path::Path) -> Result<Vec<String>, Str
                     if in_block < 0 {
                         in_block = 0;
                     }
-                } else if st != b"module" && st != b"prelude" {
+                } else if !is_header_keyword(st) {
                     if let Some(mod_name) = match_import_line(st) {
                         if !ds.iter().any(|s| s == mod_name) {
                             ds.push(mod_name.to_string());
@@ -1332,7 +1332,7 @@ fn scan_header_imports_bytes(raw: &[u8]) -> Vec<String> {
             }
             continue;
         }
-        if st == b"module" || st == b"prelude" {
+        if is_header_keyword(st) {
             continue;
         }
         if let Some(mod_name) = match_import_line(st) {
@@ -1344,6 +1344,15 @@ fn scan_header_imports_bytes(raw: &[u8]) -> Vec<String> {
         break;
     }
     ds
+}
+
+/// Whether a trimmed header line is `module` or `prelude`, possibly followed by a line comment.
+fn is_header_keyword(st: &[u8]) -> bool {
+    let code = match st.windows(2).position(|w| w == b"--") {
+        Some(i) => trim_ascii_bytes(&st[..i]),
+        None => st,
+    };
+    code == b"module" || code == b"prelude"
 }
 
 fn trim_ascii_bytes(b: &[u8]) -> &[u8] {

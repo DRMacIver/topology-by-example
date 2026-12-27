@@ -1009,6 +1009,19 @@ def test_merge_pre_and_post_lint_targets_partition(tmp_path: Path, capsys):
     assert pre | post == set(plan["merge"]["lint_modules"])
 
 
+def test_header_scan_accepts_a_comment_after_module(tmp_path: Path):
+    shards = _load_shards_module()
+    source = b"/- licence -/\nmodule -- a note\n\npublic import Foo.Bar\nimport Baz\n\npublic section\n"
+    assert shards._scan_header_imports(source) == ({"Foo.Bar", "Baz"}, True)
+    assert shards._file_is_lean_module(source)
+    if shards._NATIVE_SCAN_HEADERS is not None:
+        path = tmp_path / "Header.lean"
+        path.write_bytes(source)
+        for want_lines in (False, True):
+            [(imports, _)] = shards._NATIVE_SCAN_HEADERS([str(path)], [want_lines])
+            assert sorted(imports) == ["Baz", "Foo.Bar"]
+
+
 def test_plan_scans_full_root_imports_past_8kb():
     """Large aggregator files (>8 KiB, e.g. TopologyByExample.lean) must not truncate imports."""
     shards = _load_shards_module()
