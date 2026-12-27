@@ -11,6 +11,10 @@ points: 60
 notes: >-
   The example has covering dimension exactly two. Marked groups of
   fibres in distinct composants of a pseudo-arc force rigidity.
-  Krzempek and Pol, arXiv:1704.06782, §§2–3, were checked for the
-  condensation method and the attribution to M. Reńska (2002).
-  Reńska’s primary paper was unavailable.
+  The answer is due to M. Reńska, Rigid hereditarily indecomposable
+  continua, Topology Appl. 126 (2002), 145–152, as recorded in
+  Pearl (ed.), Problems from Topology Proceedings, arXiv:math/0312456,
+  solution note at F44 (F45 is the same question). Reńska's paper was
+  unavailable. The condensation method was checked in Krzempek and
+  Pol, arXiv:1704.06782, Theorem 2.5. Their Theorem 3.1, based on
+  E. Pol (2005), also gives rigid examples in every dimension.

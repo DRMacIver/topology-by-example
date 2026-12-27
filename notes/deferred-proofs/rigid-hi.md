@@ -9,14 +9,17 @@ bounds on its covering dimension.
 
 ## Sources
 
-J. Krzempek and E. Pol, [The non-existence of common models for
-some classes of higher-dimensional hereditarily indecomposable
-continua](https://arxiv.org/abs/1704.06782), §§2–3, discuss condensation
-and rigidity and credit M. Reńska, *Rigid hereditarily indecomposable
-continua*, Topology Appl. 126 (2002), 145–152. The former paper
-was checked. Reńska's paper was unavailable. The argument here uses
-one type of exceptional fibre, distinguishing groups of fibres by
-their sizes.
+M. Reńska, *Rigid hereditarily indecomposable continua*, Topology Appl.
+126 (2002), 145–152, proved that rigid examples exist in every dimension,
+as recorded in the solution note at F44 in E. Pearl (ed.),
+[Problems from Topology Proceedings](https://arxiv.org/abs/math/0312456).
+Reńska's paper was unavailable. J. Krzempek and E. Pol, [The non-existence
+of common models for some classes of higher-dimensional hereditarily
+indecomposable continua](https://arxiv.org/abs/1704.06782), was checked for
+the condensation method (Theorem 2.5) and for strongly rigid examples
+(Theorem 3.1, based on E. Pol's paper of 2005). The argument here uses
+one type of exceptional fibre, distinguishing groups of fibres by their
+sizes.
 
 ## A rigid extension
 

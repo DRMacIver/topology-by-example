@@ -74587,7 +74587,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Rogers), Question 2, p. 160",
       "axioms_or_forcing_note": "ZFC (rigid 1-dimensional HI continua exist, e.g., Cook's continuum)",
-      "status_notes": "Resolved positively in ZFC. The construction over the pseudo-arc gives a rigid hereditarily indecomposable metric continuum of covering dimension exactly two. Krzempek and Pol (2007), §§2–3, arXiv:1704.06782, discuss condensation and attribute the higher-dimensional result to M. Reńska (2002). The proof here distinguishes finite groups of exceptional fibres by their sizes.",
+      "status_notes": "Resolved positively in ZFC by M. Reńska, Rigid hereditarily indecomposable continua, Topology Appl. 126 (2002), 145–152, DOI 10.1016/S0166-8641(02)00075-5, as recorded in Pearl (ed.), Problems from Topology Proceedings, arXiv:math/0312456, solution note at F44 (F45 is the same question). Reńska's paper was not available to us. The proof formalised here is a condensation over the pseudo-arc (method: Krzempek and Pol (2007), arXiv:1704.06782, Theorem 2.5) and gives covering dimension exactly two. It distinguishes finite groups of exceptional fibres by their sizes.",
       "rank": 2522,
       "id": "TBE-OP-2522"
     },
@@ -129170,7 +129170,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems F44, p. 30",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems F44, p. 30; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open. Pearl (2003), Contributed Problems F44, p. 30, prints a solution note here citing Reńska's rigid continua. That answers F45 (TBE-OP-2522), not this question.",
       "rank": 4463,
       "id": "TBE-OP-4469"
     },
