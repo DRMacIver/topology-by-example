@@ -46,6 +46,37 @@ of blocks. Existence follows from well quasi ordering of sets of generated
 words. Every smaller open interval dominates that set, so the dense sum
 rule makes the interval generated, contradicting the condensation.
 
+## Countable order trees
+
+[Semilinear.family](../../lean/TopologyByExample/Theorems/TreeEmbedding/Families.lean)
+orders any family of countable partial orders with linearly ordered
+predecessors by order embeddings. It gives a better quasi order. In
+particular every sequence admits an embedding from an earlier member to
+a later one.
+
+Decompose a tree through a designated point along a maximal chain.
+Group the side trees by their cuts on the chain. This gives a countable
+word of chain points and side trees. Earlier chain points lie below
+every later block. Earlier side blocks are incomparable to later blocks.
+A description can use previously constructed trees as side labels and
+can also refer recursively to other states in the same description.
+Comparison of the words by domination gives an embedding. At each
+recursive step require the decomposition to use the least remaining
+point of the enumeration on the chain. Every source element is therefore
+placed at a finite step. Two elements are compared when they first
+enter different blocks or reach a nonrecursive label.
+
+Minimising a bad array by construction rank reduces the comparison to
+the relative word theorem on the smaller side labels and the domination
+theorem on sets of patterns. If any tree escapes these descriptions,
+consider all patterns realised on its subsets, marking escaping side
+trees for recursion. Choose an escaping tree whose set of patterns is
+minimal for domination. Its escaping subsets all dominate this set.
+They therefore give the states of a single recursive description, a
+contradiction. No well-foundedness of the tree order is required.
+
+## Reassembly
+
 For the topological application the
 [reassembly lemma](../../lean/TopologyByExample/Theorems/DendriteC2/Reassembly.lean)
 now only assumes dendrites. If there is branching, each closed edge meets
