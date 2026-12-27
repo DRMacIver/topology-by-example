@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3336
+resolution: disproved
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.illanes_shore
+points: 60
+notes: >-
+  A folded Cantor fan is a dendroid. Fold the spokes in two disjoint
+  dense countable families at heights 1 and 3, with radii tending to
+  zero. The images of the two levels are disjoint closed shore sets,
+  since spines on spokes folded at either level are jointly dense and
+  avoid that level. A subcontinuum meeting both a neighbourhood of the
+  vertex and the top region must cross an unfolded level, so the union
+  is not shore.
