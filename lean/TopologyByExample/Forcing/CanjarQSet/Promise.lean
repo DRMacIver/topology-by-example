@@ -10,7 +10,6 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.Proper.Laver
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.CanjarIteration.Step
 
 /-!

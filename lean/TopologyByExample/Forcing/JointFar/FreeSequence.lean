@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Free sequences given by a generic filter for the joint poset

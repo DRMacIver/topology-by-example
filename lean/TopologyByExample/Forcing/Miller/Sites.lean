@@ -65,9 +65,6 @@ theorem MillerProtected.sites (hu : MillerProtected n T u) (hn : n ∈ ZFSet.ome
     exact (ZFSet.mem_irrefl _ (hg (ZFSet.mem_union.mpr (.inr h)))).elim
   exact ⟨k, hk, hmk, hu.site hk hchild fun hb ↦ ZFSet.mem_irrefl _ (hnk hb.snoc_index)⟩
 
-theorem snoc_not_subset_self (t k : ZFSet.{u}) : ¬ snoc t k ⊆ t :=
-  fun hs ↦ ZFSet.mem_irrefl (dom t) (mem_dom.mpr ⟨k, hs (mem_snoc.mpr (.inl rfl))⟩)
-
 theorem MillerSite.not_below (hv : MillerSite n T v) (hT : IsMillerTree M T)
     (hw : MillerProtected n T w) : ¬ v ⊆ w := by
   obtain ⟨hv, hb, u, hu, hp, k, hk, rfl⟩ := hv

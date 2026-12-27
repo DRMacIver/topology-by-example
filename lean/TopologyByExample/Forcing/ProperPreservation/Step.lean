@@ -108,26 +108,33 @@ theorem exists_nclosed (hβ : β ∈ V) (hX : X ∈ V) (hD : D ∈ V) (hB : B �
   have ht := definable_thr hρ
   have hs := definable_named (R := R) hX hρ hB
   have hs' := definable_small (Q := R) hX (definable_narrow hσ)
+  have hf : DefinablePred V fun ν ↦ NFound R Q D ρ σ X B (ν 1) (ν 2) (ν 3) (ν 4) (ν 0) := by
+    unfold NFound NGood NMeet NCand NBig Covers; zfdef [hle, hh, ha, ht, hs, hs']
   obtain ⟨T₁, h₁, hT₁⟩ := code_sections (V := V)
     (domains := [β, β, Q.P, names R X]) hP
     (by simp [hβ, hP, hY]) (R := fun ν ↦ ν 0 = restrict (ν 0) (ν 1) ∧
     (NFound R Q D ρ σ X B (ν 1) (ν 2) (ν 3) (ν 4) (ν 0) ∨ ∀ u ∈ Q.P, u = restrict u (ν 1) →
       Q.Le u (ν 0) → ¬ NFound R Q D ρ σ X B (ν 1) (ν 2) (ν 3) (ν 4) u))
-    (by unfold NFound NGood NMeet NCand NBig Covers; zfdef [hle, hh, ha, ht, hs, hs'])
+    ((by zfdef : DefinablePred V fun ν ↦ ν 0 = restrict (ν 0) (ν 1)).and
+      (hf.or (DefinablePred.ball_const trans hP ((by zfdef : DefinablePred V fun ν ↦
+        ν 0 = restrict (ν 0) (ν 2)).imp ((by zfdef [hle] : DefinablePred V fun ν ↦
+          Q.Le (ν 0) (ν 1)).imp (hf.reindex fun | 0 => 0 | n + 1 => n + 2).not)))))
   obtain ⟨T₂, h₂, hT₂⟩ := code_sections (V := V)
     (domains := [β, β, Q.P, names R X, Q.P]) hY
     (by simp [hβ, hP, hY]) (R := fun ν ↦ Small R X (Narrow V σ) (ν 0) ∧
     NGood R Q D ρ X B (ν 1) (ν 2) (ν 3) (ν 4) (ν 0) (ν 5))
     (by unfold NGood NMeet NCand NBig Covers; zfdef [hle, hh, ha, ht, hs, hs'])
+  have hdom : ∀ D ∈ [β, β, Q.P, names R X, names R X, ZFSet.omega, Q.P], D ∈ V := by
+    simp [hβ, hP, hY, hω]
   obtain ⟨T₃, h₃, hT₃⟩ := code_sections (V := V)
     (domains := [β, β, Q.P, names R X, names R X, ZFSet.omega, Q.P]) hP
-    (by simp [hβ, hP, hY, hω]) (R := fun ν ↦
+    hdom (R := fun ν ↦
     ν 0 = restrict (ν 0) (ν 1) ∧ ((¬ ∃ v ∈ Q.P, Q.Le v (ν 0) ∧ Q.Le v (ν 7)) ∨
       NMeet R Q D ρ X B (ν 1) (ν 2) (ν 3) (ν 4) (ν 5) (ν 6) (ν 0)))
     (by unfold NMeet NCand NBig Covers; zfdef [hle, hh, ha, ht, hs, hs'])
   obtain ⟨T₄, h₄, hT₄⟩ := code_sections (V := V)
     (domains := [β, β, Q.P, names R X, names R X, ZFSet.omega, Q.P]) (prod_mem hP hY)
-    (by simp [hβ, hP, hY, hω]) (R := fun ν ↦
+    hdom (R := fun ν ↦
     ∃ q ∈ Q.P, ∃ Z' ∈ names R X, ν 0 = ZFSet.pair q Z' ∧
       (Q.Le (ν 7) (restrict q (ν 1)) ∧ Q.Le q (ν 7)) ∧
       NCand R Q D ρ X B (ν 2) (ν 3) (ν 4) (ν 6) q Z' ∧ NBig Q ρ X (ν 5) (ν 6) Z' (ν 7))

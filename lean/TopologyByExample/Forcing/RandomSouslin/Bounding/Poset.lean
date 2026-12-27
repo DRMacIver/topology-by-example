@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Residual
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.PartitionForcing.Width
 

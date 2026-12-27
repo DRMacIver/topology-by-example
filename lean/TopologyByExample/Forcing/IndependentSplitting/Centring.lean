@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.Cohen
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.TowerQSet.Poset
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.HechlerIteration.Ground

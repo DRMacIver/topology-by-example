@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-public import TopologyByExample.Forcing.TreeIteration.Basic
+public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
 import TopologyByExample.Forcing.PPoint.LimitDense
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import Mathlib.Data.Set.Finite.Lattice
@@ -34,6 +34,7 @@ universe u
 namespace TopologyByExample.Forcing.ProperPreservation
 
 open TransitiveModel PPointLimit PartitionForcing
+open TreeFusion (AtLevel definable_atLevel atLevel_iff)
 
 section Reduction
 
@@ -79,36 +80,19 @@ end Reduction
 
 section Tree
 
-variable [TreeIteration.{u}] {V : Set ZFSet.{u}} [TransitiveModel V]
+variable [TreeFusion.{u}] {V : Set ZFSet.{u}} [TransitiveModel V]
   {X D F T T' p E : ZFSet.{u}} {c : ℕ → ℕ} {ρ : ZFSet.{u}}
-
-/-- The bounded test for a fusion comparison. -/
-private def AtLevel (n R T : ZFSet.{u}) : Prop := TreeIteration.test (treeParams n R T)
-
-private theorem definable_atLevel : Definable3 V (AtLevel.{u}) := by
-  let e : ℕ → ℕ := fun | 0 => 1 | 1 => 2 | 2 => 3 | 3 => 4 | _ => 0
-  have h := (TreeIteration.pure.{u}.reindex e).toDefinable3 (M := V)
-    [ZFSet.omega, finSeqs ZFSet.omega] (by
-      simp only [List.mem_cons, List.not_mem_nil, or_false]
-      rintro _ (rfl | rfl)
-      exacts [omega_mem, finSeqs_mem_of_mem omega_mem])
-  refine h.of_iff fun ρ _ ↦ iff_of_eq (congrArg TreeIteration.test (funext fun i ↦ ?_))
-  rcases i with _ | _ | _ | _ | i <;> rfl
-
-private theorem atLevel_iff {n R T : ZFSet.{u}} (hR : R ∈ (TreeIteration.poset V).P)
-    (hT : T ∈ (TreeIteration.poset V).P) : AtLevel n R T ↔ TreeIteration.leAt V n R T :=
-  TreeIteration.test_iff hR hT
 
 /-- A finite block of values can be put into few sets, keeping a level of the condition. -/
 private theorem exists_block (hF : ∀ n, (slice F n).Finite)
-    (hD : Table (TreeIteration.poset V) p X D)
+    (hD : Table (TreeFusion.poset V) p X D)
     (hDF : ∀ s n x, ZFSet.pair s (ZFSet.pair n x) ∈ D → ZFSet.pair n x ∈ F)
-    (hT : (TreeIteration.poset V).Le T p) (j m : ℕ) :
-    ∃ S, TreeIteration.leAt V (zfNat j) S T ∧ ∃ E ∈ V, E ⊆ ZFSet.prod ZFSet.omega X ∧
-      ∀ n < m, (slice E n).encard ≤ TreeIteration.width.{u} j ∧
-        Hit (TreeIteration.poset V) D S E (zfNat n) := by
+    (hT : (TreeFusion.poset V).Le T p) (j m : ℕ) :
+    ∃ S, TreeFusion.leAt V (zfNat j) S T ∧ ∃ E ∈ V, E ⊆ ZFSet.prod ZFSet.omega X ∧
+      ∀ n < m, (slice E n).encard ≤ TreeFusion.width.{u} j ∧
+        Hit (TreeFusion.poset V) D S E (zfNat n) := by
   classical
-  let Q := TreeIteration.poset V
+  let Q := TreeFusion.poset V
   have hP := Q.P_mem
   have hX := hD.set
   have hDm := hD.mem
@@ -154,12 +138,12 @@ private theorem exists_block (hF : ∀ n, (slice F n).Finite)
     · refine Eq.mp (congrArg (· ∈ V) ?_) (empty_mem V)
       refine (ZFSet.eq_empty _).mpr (fun s hs ↦ hg fun n ↦ ?_) |>.symm
       exact (hD.sub _ _ _ ((ZFSet.mem_sep.mp hs).2 n)).2.2
-  obtain ⟨S, hS, _, -, -, f, hf⟩ := TreeIteration.narrow hT.mem_left j hAV hAa hpre D' hD'
+  obtain ⟨S, hS, _, -, -, f, hf⟩ := TreeFusion.narrow hT.mem_left j hAV hAa hpre D' hD'
     (fun _ ↦ ZFSet.sep_subset) fun a ha ↦ hdec ha
   -- the values which remain
-  let E' : Set ZFSet.{u} := {z | ∃ (n : Fin m) (i : Fin (TreeIteration.width.{u} j)),
+  let E' : Set ZFSet.{u} := {z | ∃ (n : Fin m) (i : Fin (TreeFusion.width.{u} j)),
     g (f i) n ∈ X ∧ z = ZFSet.pair (zfNat n) (g (f i) n)}
-  have hE' : E'.Finite := (Set.finite_range fun q : Fin m × Fin (TreeIteration.width.{u} j) ↦
+  have hE' : E'.Finite := (Set.finite_range fun q : Fin m × Fin (TreeFusion.width.{u} j) ↦
     ZFSet.pair (zfNat.{u} q.1) (g (f q.2) q.1)).subset fun z ⟨n, i, _, hz⟩ ↦ ⟨(n, i), hz.symm⟩
   obtain ⟨E, hE, hEi⟩ := finite_mem (V := V) hE' (by
     rintro _ ⟨n, i, h, rfl⟩
@@ -167,7 +151,7 @@ private theorem exists_block (hF : ∀ n, (slice F n).Finite)
   refine ⟨S, hS, E, hE, fun z hz ↦ ?_, fun n hn ↦ ⟨?_, fun s hs ↦ ?_⟩⟩
   · obtain ⟨n, i, h, rfl⟩ := (hEi z).mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, h⟩
-  · have hsub : slice E n ⊆ Set.range fun i : Fin (TreeIteration.width.{u} j) ↦
+  · have hsub : slice E n ⊆ Set.range fun i : Fin (TreeFusion.width.{u} j) ↦
         g (f i) ⟨n, hn⟩ := fun x hx ↦ by
       obtain ⟨n', i, h, he⟩ := (hEi _).mp hx
       obtain ⟨h₁, rfl⟩ := ZFSet.pair_inj.mp he
@@ -177,7 +161,7 @@ private theorem exists_block (hF : ∀ n, (slice F n).Finite)
     rw [← Set.image_univ]
     refine (Set.encard_image_le _ _).trans ?_
     simp
-  · have hSl := TreeIteration.le hS
+  · have hSl := TreeFusion.le hS
     obtain ⟨a, ha, t, ht, hts, hta⟩ := hpre s (hs.trans hSl)
     obtain ⟨-, i, hi⟩ := hf a ha ⟨t, ht, hts.trans hs, hta⟩
     have hx := (ZFSet.mem_sep.mp hi).2 ⟨n, hn⟩
@@ -187,24 +171,24 @@ private theorem exists_block (hF : ∀ n, (slice F n).Finite)
 /-- The block from `m` to `m'` is put into the slalom `E` of width `ρ` below `S`. -/
 private def Blk (V : Set ZFSet.{u}) [TransitiveModel V] (X D ρ m m' S E : ZFSet.{u}) : Prop :=
   ∀ n ∈ m', n ∉ m → (∃ y ∈ TransitiveModel.powersetIn V X, Narrow V ρ n y ∧
-    ∀ x ∈ X, ZFSet.pair n x ∈ E → x ∈ y) ∧ Hit (TreeIteration.poset V) D S E n
+    ∀ x ∈ X, ZFSet.pair n x ∈ E → x ∈ y) ∧ Hit (TreeFusion.poset V) D S E n
 
 /-- From `m` on, blocks of any length can be treated at level `j`. -/
 private def Ready (V : Set ZFSet.{u}) [TransitiveModel V] (X D ρ p j m : ZFSet.{u}) : Prop :=
-  ∀ T ∈ (TreeIteration.poset V).P, (TreeIteration.poset V).Le T p → ∀ m' ∈ ZFSet.omega.{u},
-    ∃ S ∈ (TreeIteration.poset V).P, AtLevel j S T ∧
+  ∀ T ∈ (TreeFusion.poset V).P, (TreeFusion.poset V).Le T p → ∀ m' ∈ ZFSet.omega.{u},
+    ∃ S ∈ (TreeFusion.poset V).P, AtLevel j S T ∧
       ∃ E ∈ TransitiveModel.powersetIn V (ZFSet.prod ZFSet.omega X), Blk V X D ρ m m' S E
 
 private theorem exists_ready (hc : Width V c ρ) (hg : Grows c) (hF : ∀ n, (slice F n).Finite)
-    (hD : Table (TreeIteration.poset V) p X D)
+    (hD : Table (TreeFusion.poset V) p X D)
     (hDF : ∀ s n x, ZFSet.pair s (ZFSet.pair n x) ∈ D → ZFSet.pair n x ∈ F) (j k : ℕ) :
     ∃ m, k < m ∧ Ready V X D ρ p (zfNat j) (zfNat m) := by
   have hX := hD.set
-  obtain ⟨m, hm⟩ := hg (TreeIteration.width.{u} j)
+  obtain ⟨m, hm⟩ := hg (TreeFusion.width.{u} j)
   refine ⟨max m (k+1), by omega, fun T _ hT m' hm' ↦ ?_⟩
   obtain ⟨m', rfl⟩ := mem_omega_iff.mp hm'
   obtain ⟨S, hS, E, hE, hEX, h⟩ := exists_block hF hD hDF hT j m'
-  have hSl := TreeIteration.le hS
+  have hSl := TreeFusion.le hS
   refine ⟨S, hSl.mem_left, (atLevel_iff hSl.mem_left hSl.mem_right).mpr hS, E,
     (mem_powersetIn (prod_mem omega_mem hX)).mpr ⟨hE, hEX⟩, fun n hn hnm ↦ ?_⟩
   obtain ⟨n, hn', rfl⟩ := mem_zfNat_nat_iff.mp hn
@@ -221,25 +205,25 @@ private theorem exists_ready (hc : Width V c ρ) (hg : Grows c) (hF : ∀ n, (sl
 
 /-- A fusion sequence treating successive blocks. -/
 private theorem exists_blocks (hc : Width V c ρ) (hg : Grows c) (hF : ∀ n, (slice F n).Finite)
-    (hD : Table (TreeIteration.poset V) p X D)
+    (hD : Table (TreeFusion.poset V) p X D)
     (hDF : ∀ s n x, ZFSet.pair s (ZFSet.pair n x) ∈ D → ZFSet.pair n x ∈ F)
-    (hp : p ∈ (TreeIteration.poset V).P) :
+    (hp : p ∈ (TreeFusion.poset V).P) :
     ∃ (h : ZFSet.{u}) (a e : ℕ → ZFSet.{u}) (μ : ℕ → ℕ), h ∈ V ∧
-      ZFSet.IsFunc ZFSet.omega (ZFSet.prod (TreeIteration.poset V).P (ZFSet.prod ZFSet.omega
+      ZFSet.IsFunc ZFSet.omega (ZFSet.prod (TreeFusion.poset V).P (ZFSet.prod ZFSet.omega
         (TransitiveModel.powersetIn V (ZFSet.prod ZFSet.omega X)))) h ∧
       (∀ i, apply h (zfNat i) = ZFSet.pair (a i) (ZFSet.pair (zfNat (μ i)) (e i))) ∧
-      (TreeIteration.poset V).Le (a 0) p ∧
+      (TreeFusion.poset V).Le (a 0) p ∧
       (∀ n < μ 0, ∃ x, ZFSet.pair (a 0) (ZFSet.pair (zfNat n) x) ∈ D) ∧
-      ∀ i, TreeIteration.leAt V (zfNat i) (a (i+1)) (a i) ∧ μ i < μ (i+1) ∧
+      ∀ i, TreeFusion.leAt V (zfNat i) (a (i+1)) (a i) ∧ μ i < μ (i+1) ∧
         Blk V X D ρ (zfNat (μ i)) (zfNat (μ (i+1))) (a (i+1)) (e (i+1)) := by
-  let Q := TreeIteration.poset V
+  let Q := TreeFusion.poset V
   let Y := TransitiveModel.powersetIn V (ZFSet.prod ZFSet.omega X)
-  have hP : (TreeIteration.poset V).P ∈ V := Q.P_mem
+  have hP : (TreeFusion.poset V).P ∈ V := Q.P_mem
   have hX := hD.set
   have hY : Y ∈ V := powersetIn_mem (prod_mem omega_mem hX)
   have hPX : TransitiveModel.powersetIn V X ∈ V := powersetIn_mem hX
   have hpV : p ∈ V := trans hP hp
-  have hle := definable_le (TreeIteration.poset V)
+  have hle := definable_le (TreeFusion.poset V)
   have hh := hD.definable_hit
   have hn := definable_narrow hc.mem
   have hl := definable_atLevel (V := V)
@@ -273,7 +257,7 @@ private theorem exists_blocks (hc : Width V c ρ) (hg : Grows c) (hF : ∀ n, (s
     | succ i ih =>
       obtain ⟨m, -, E, -, -, m', hm', E', hE', hb', hl, -, hr, -⟩ := hnext i ih
       obtain ⟨m', rfl⟩ := mem_omega_iff.mp hm'
-      exact ⟨(TreeIteration.le ((atLevel_iff (hmem _) (hmem _)).mp hl)).trans ih.1, m', E', hE',
+      exact ⟨(TreeFusion.le ((atLevel_iff (hmem _) (hmem _)).mp hl)).trans ih.1, m', E', hE',
         hb', hr⟩
   choose hap μ e heY hbe hr using hI
   refine ⟨h, a, e, μ, hh, hhf, fun i ↦ (hab i).trans (by rw [hbe]), hap 0, fun n hn ↦ ?_,
@@ -291,11 +275,11 @@ private theorem exists_blocks (hc : Width V c ρ) (hg : Grows c) (hF : ∀ n, (s
     exact ⟨(atLevel_iff (hmem _) (hmem _)).mp hl, zfNat_injective he ▸ hk, hB⟩
 
 /-- **Tree posets have the Laver property.** -/
-theorem hasLaverProperty_poset : HasLaverProperty (TreeIteration.poset V) := by
+theorem hasLaverProperty_poset : HasLaverProperty (TreeFusion.poset V) := by
   refine .of_hit fun c ρ hc hg h1 X p D F hFV hF hD hDF hp ↦ ?_
-  let Q := TreeIteration.poset V
+  let Q := TreeFusion.poset V
   let Y := TransitiveModel.powersetIn V (ZFSet.prod ZFSet.omega X)
-  have hP : (TreeIteration.poset V).P ∈ V := Q.P_mem
+  have hP : (TreeFusion.poset V).P ∈ V := Q.P_mem
   have hX := hD.set
   have hDm := hD.mem
   have hY : Y ∈ V := powersetIn_mem (prod_mem omega_mem hX)
@@ -336,13 +320,13 @@ theorem hasLaverProperty_poset : HasLaverProperty (TreeIteration.poset V) := by
       exact ⟨a i, (hsi i _).mpr rfl, fun t ht ↦ (hsi i t).mp ht⟩
   have hsa (i : ℕ) : apply s (zfNat i) = a i :=
     apply_eq_of_mem (isFunction_of_isFunc hsf) ((hsi i _).mpr rfl)
-  obtain ⟨T, hT, hTa⟩ := TreeIteration.fusion hs hsf fun n hn ↦ by
+  obtain ⟨T, hT, hTa⟩ := TreeFusion.fusion hs hsf fun n hn ↦ by
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
-    change TreeIteration.leAt V _ (apply s (zfNat (i+1))) _
+    change TreeFusion.leAt V _ (apply s (zfNat (i+1))) _
     rw [hsa, hsa]
     exact (hstep i).1
   have hTa (i : ℕ) : Q.Le T (a i) := by
-    have := TreeIteration.le (hTa _ (zfNat_mem_omega i))
+    have := TreeFusion.le (hTa _ (zfNat_mem_omega i))
     rwa [hsa] at this
   -- the slalom
   let R n x := (n ∈ zfNat.{u} (μ 0) ∧ ZFSet.pair (a 0) (ZFSet.pair n x) ∈ D) ∨

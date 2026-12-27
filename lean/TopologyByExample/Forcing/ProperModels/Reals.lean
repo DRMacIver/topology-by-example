@@ -70,6 +70,11 @@ def Cofinally (spec : CSIterSpec M (aleph2In M.carrier))
     (hK : IsGeneric (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hβ)) K),
       Φ (M.extend _ hK) ((csIterStageQ M spec hβ).eval hK)
 
+/-- A property of all iterands holds at arbitrarily late stages. -/
+theorem Supplies.cofinally {A : CSIterSpec M (aleph2In M.carrier)}
+    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies A Φ) : Cofinally A Φ :=
+  fun α hα ↦ ⟨α, hα, subset_rfl, fun hα K hK ↦ h.stage α hα K hK⟩
+
 section Alternate
 
 variable {A B : CSIterSpec M (aleph2In M.carrier)}

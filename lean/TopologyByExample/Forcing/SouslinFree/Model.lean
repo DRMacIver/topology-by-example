@@ -15,7 +15,6 @@ import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting

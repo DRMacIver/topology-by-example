@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Sacks.Tree
+public import TopologyByExample.Forcing.Sacks.Splitting
 public import TopologyByExample.Forcing.Proper.Basic
 
 /-!

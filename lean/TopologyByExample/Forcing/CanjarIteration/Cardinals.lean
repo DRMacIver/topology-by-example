@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Ground
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Cardinal characteristics after the iteration

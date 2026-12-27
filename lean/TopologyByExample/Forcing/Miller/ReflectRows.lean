@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.ReflectTests
+public import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # Encoding an ω-sequence of sets of naturals by its rows

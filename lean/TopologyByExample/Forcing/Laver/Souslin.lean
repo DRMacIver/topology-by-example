@@ -5,19 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreeIteration.Laver
-public import TopologyByExample.Forcing.TreeIteration.Souslin
-import TopologyByExample.Forcing.Proper.Laver
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+public import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.ProperPreservation.TreeSouslin
+import TopologyByExample.Forcing.Laver.TreeFusion
+import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
-# Souslin trees survive the Laver iteration
+# Laver forcing preserves Souslin trees
 
 Let `D` be a dense set of pairs of a Laver condition and a node of a Souslin tree `S`. Choose a
 node `x` of `S` which settles, for every node `t` of a Laver tree `T`, whether some condition
 with stem `t` has a predense row of `D`. Each node must then have such a condition for `x`.
 Otherwise prune `T` to the nodes that do not. A pair in `D` below the pruned tree gives a
-contradiction at its stem.
+contradiction at its stem. So Laver forcing and its countable support iterations preserve Souslin
+trees.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -29,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel TreeIterLocal
+open TransitiveModel TreeFusion
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {S T D x₀ : ZFSet.{u}}
 
@@ -102,12 +104,12 @@ private theorem laver_predense_row (hS : S ∈ N) (hB : IsBinarySouslinTreeIn N 
   obtain ⟨d, hd, v, hv, hvw, hvd⟩ := (hF i).2 w hwi
   exact ⟨d, hd, v, hv, hvw.trans hwr, hvd⟩
 
-/-- Laver forcing decides dense sets of pairs with nodes of a Souslin tree. -/
-theorem laver_souslinDecides :
-    letI := laverTreeIteration.{u}; TreeIteration.SouslinDecides.{u} :=
-  letI := laverTreeIteration.{u}
-  .of_predense (fun {_ _ n _ _ _} h h' ↦ LaverLeAt.trans (zfNat_mem_omega n) h h')
-    fun n hS hB hp hD hd hm hx ↦ laver_predense_row hS hB (mem_laverP.mp hp) hD hd hm n hx
+/-- **Laver forcing preserves Souslin trees.** -/
+theorem LaverAlternation.preservesSouslin_laver (N : CTM.{u}) :
+    PartitionForcing.Different.PreservesSouslin N (laverPoset N.carrier) :=
+  letI := laverTreeFusion.{u}
+  TreeFusion.preservesSouslin N (fun n hS hB hp hD hd hm hx ↦
+    laver_predense_row hS hB (mem_laverP.mp hp) hD hd hm n hx) laverPoset_isProper
 
 /-- The countable-support iteration of Laver forcing keeps every normal binary Souslin tree
 Souslin. -/
@@ -115,8 +117,8 @@ theorem laverIter_preserves_binarySouslinTree (M : CTM.{u}) (hS : S ∈ M.carrie
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
     (hG : IsGeneric (laverIterPoset M) G) :
     IsBinarySouslinTreeIn (M.extend (laverIterPoset M) hG).carrier S :=
-  letI := laverTreeIteration.{u}
-  haveI := laver_souslinDecides.{u}
-  treeIter_preserves_binarySouslinTree M (ZFSet.mem_insert _ _) hS hT hG
+  (ProperIteration.supplies_laver.mono fun _ _ h ↦
+    h ▸ LaverAlternation.preservesSouslin_laver _).preserves_binarySouslinTree
+      (laverIterSpec_allProper M) hS hT hG
 
 end TopologyByExample.Forcing

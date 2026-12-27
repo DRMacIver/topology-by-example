@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.SouslinExtension.QSet
 public import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # Cardinal characteristics after forcing with a Souslin tree

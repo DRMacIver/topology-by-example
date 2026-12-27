@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.HechlerIteration.Reals

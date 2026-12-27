@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Real
+public import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # Definable tests at a split along the Miller real

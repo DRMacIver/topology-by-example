@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Sacks.Tree
 public import TopologyByExample.Forcing.PartitionForcing.Width
 public import TopologyByExample.Forcing.MixedIteration.Basic
 

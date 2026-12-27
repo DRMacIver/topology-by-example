@@ -117,4 +117,24 @@ theorem millerReal_not_mem_ground (hG : IsGeneric (millerPoset M) G) :
   exact millerReal_unbounded_ground hG (mem_omegaFunsIn.mpr ⟨h, isFunc_millerReal hG⟩)
     ⟨_, ZFSet.omega_zero, fun _ _ _ _ hx ↦ hx⟩
 
+/-- Every member of a Miller generic contains each finite prefix of the generic real. -/
+theorem miller_prefix_mem {N : Set ZFSet.{u}} [TransitiveModel N] {H : Set ZFSet.{u}}
+    (hH : IsGeneric (millerPoset N) H) {T u : ZFSet.{u}} (ht : T ∈ H)
+    (hu : u ∈ finSeqs ZFSet.omega) (hsub : u ⊆ val H (millerRealName N)) : u ∈ T := by
+  obtain ⟨R, hr, r, hrr, hstem, hd⟩ := miller_exists_stem_dom hH (finSeqs_dom_mem_omega hu)
+  have hR := mem_millerP.mp (hH.subset hr)
+  have hdr := (isOrdinal_omega.mem (finSeqs_dom_mem_omega (hR.2.1 hrr))).isTransitive _ hd
+  have hur : u ⊆ r := by
+    intro z hz
+    obtain ⟨k, i, rfl⟩ := (finSeqs_isFunction hu).1 _ hz
+    obtain ⟨j, hj⟩ := mem_dom.mp (hdr (mem_dom.mpr ⟨_, hz⟩))
+    have he := (isFunction_of_isFunc (isFunc_millerReal hH)).2 k i j
+      (hsub hz) (hstem.subset_real hH hr hj)
+    rwa [he]
+  obtain ⟨W, -, hwt, hwr⟩ := hH.directed ht hr
+  obtain ⟨hW, hT, hs⟩ := millerPoset_le_iff.mp hwt
+  obtain ⟨w, hw⟩ := hW.exists_stem
+  have hrw := hw.subset_of_tree_subset hR.2.1 (millerPoset_le_iff.mp hwr).2.2 hstem
+  exact hT.prefix_mem (hs hw.1) hu (fun _ hx ↦ hrw (hur hx))
+
 end TopologyByExample.Forcing

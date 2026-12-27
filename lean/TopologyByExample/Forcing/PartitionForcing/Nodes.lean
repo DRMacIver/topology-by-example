@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sacks.Poset
 
 /-!
 # Finite binary sequences and the points they approximate

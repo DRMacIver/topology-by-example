@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Tree
+import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # Bounded formulas for Miller trees
@@ -24,31 +25,6 @@ open TransitiveModel
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 namespace PureDelta0
-
-/-- Appending to a finite sequence is a bounded operation. This
-formula also works on arbitrary sets by using the domain of the graph. -/
-theorem isSnoc (t k v : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    ρ v = snoc (ρ t) (ρ k)) := by
-  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ p ∈ ρ v,
-      ρ v = insert p (ρ t) ∧ ∃ d i, p = ZFSet.pair d i ∧ i = ρ k ∧
-        (∀ a ∈ d, a ∈ dom (ρ t)) ∧ (∀ a ∈ dom (ρ t), a ∈ d)) :=
-    bex v ((isInsert 0 (t + 1) (v + 1)).and (bex_pair 0
-      ((eq 0 (k + 3)).and ((ball 1 (mem_dom 0 (t + 4))).and (ball_dom (t + 3) (mem 0 2))))))
-  refine h.of_iff fun ρ ↦ ⟨?_, ?_⟩
-  · rintro ⟨p, -, hp, d, i, rfl, rfl, h1, h2⟩
-    have hd := ZFSet.ext fun a ↦ ⟨h1 a, h2 a⟩
-    rwa [hd] at hp
-  · intro he
-    refine ⟨ZFSet.pair (dom (ρ t)) (ρ k), ?_, he, _, _, rfl, rfl, fun _ h ↦ h, fun _ h ↦ h⟩
-    rw [he]
-    exact ZFSet.mem_insert _ _
-
-/-- Membership of an immediate successor in a tree. -/
-theorem snoc_mem (T t k : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    snoc (ρ t) (ρ k) ∈ ρ T) :=
-  (bex T (isSnoc (t + 1) (k + 1) 0)).of_iff fun ρ ↦ by
-    change (∃ v ∈ ρ T, v = snoc (ρ t) (ρ k)) ↔ _
-    simp
 
 /-- Unbounded branching with a variable for the natural numbers. -/
 theorem millerSplit (w T t : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦

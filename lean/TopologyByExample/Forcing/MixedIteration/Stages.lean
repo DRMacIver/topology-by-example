@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Layer026
 public import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.FSRandom.BoundingStep
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.FSRandom.BoundingStep
 
 /-!
 # Filling families in finite-support iterations

@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.CoherentTree.Antichains
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 

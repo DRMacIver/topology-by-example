@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.CodeDecode
+public import TopologyByExample.Forcing.Layer008
+public import TopologyByExample.Forcing.Miller.CodeRows
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

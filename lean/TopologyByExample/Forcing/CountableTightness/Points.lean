@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.CountableTightness.Poset
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Adding points to a condition

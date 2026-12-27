@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.TightnessKept.Continuum
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Steps of a tower and sets which meet all rows

@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.DifferentSide
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.CompactnessFails.WideUnbounded
-import TopologyByExample.Forcing.Sacks.Tree
+import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Eventually different forcing as a stage

@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.TightnessModels.ClubAlternation
 import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 import TopologyByExample.Forcing.CreatureModel.Instance
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.LaverAlternation.Souslin
+import TopologyByExample.Forcing.Laver.Souslin
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SilverModels.FreeStages

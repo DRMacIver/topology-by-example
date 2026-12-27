@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 public import TopologyByExample.Forcing.FSRandom.Model
-public import TopologyByExample.Forcing.Sacks.Sierpinski
+public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.Sacks.Souslin
 
 /-!

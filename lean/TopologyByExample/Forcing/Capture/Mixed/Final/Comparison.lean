@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
 public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Earlier
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Precaliber.Uniform
-import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.LindelofCones.Syntax
 

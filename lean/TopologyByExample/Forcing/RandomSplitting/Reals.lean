@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.HechlerQSet.Separate
 import TopologyByExample.Forcing.QSetIteration.Ground

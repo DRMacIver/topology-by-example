@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.Miller.Definable
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Sequence.Finite
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Iteration.Listing
 
 /-!

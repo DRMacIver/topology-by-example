@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Spec
 public import TopologyByExample.Forcing.PartitionForcing.NewPoint
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.Iteration.Continuum
+public import TopologyByExample.Forcing.PartitionForcing.Spec
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.Iteration.Continuum
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.PartitionForcing.Width
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Families of closed sets after the iteration

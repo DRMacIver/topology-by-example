@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Cohen
 import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

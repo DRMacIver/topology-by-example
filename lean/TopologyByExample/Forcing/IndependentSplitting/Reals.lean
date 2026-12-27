@@ -10,7 +10,6 @@ import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base

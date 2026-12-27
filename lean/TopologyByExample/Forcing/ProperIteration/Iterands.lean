@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Forcing.Mathias.Real
 import TopologyByExample.Forcing.Miller.Real
 import TopologyByExample.Forcing.Boolean.Inclusion
-import TopologyByExample.Forcing.Sacks.Cardinals
+import TopologyByExample.Forcing.Sacks.ThinTrees
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
@@ -162,9 +162,12 @@ theorem addsReal_miller : AddsReal N (millerPoset N.carrier) :=
     isFunc_millerReal hH, millerReal_not_mem_ground hH⟩
 
 /-- Sacks forcing adds a real. -/
-theorem addsReal_sacks : AddsReal N (sacksPoset N.carrier) := fun _ hH ↦
-  let ⟨h, hn⟩ := sacks_generic_new_subset N hH
-  ⟨_, h, ZFSet.sep_subset, hn⟩
+theorem addsReal_sacks : AddsReal N (sacksPoset N.carrier) :=
+  addsReal_of_function fun _ hH ↦ by
+    obtain ⟨y, hy, hf, hn⟩ := sacks_exists_new_point N hH
+    refine ⟨y, hy, ⟨fun z hz ↦ ?_, hf.2⟩, hn⟩
+    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
+    exact ZFSet.pair_mem_prod.mpr ⟨ha, isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb⟩
 
 /-- Mathias forcing adds a real. -/
 theorem addsReal_mathias : AddsReal N (mathiasPoset N.carrier) :=

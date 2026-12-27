@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.Constructible.DiamondStat
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.JointProfiles.QSets
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.SouslinFree.Countable.Meagre
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.UnseparatedSteps.Iterate

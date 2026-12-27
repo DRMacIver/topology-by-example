@@ -53,11 +53,6 @@ open PartitionForcing.Different PartitionPromise RowHitting
 
 namespace Silver
 
-/-- Finitely decisive posets have the Laver property. -/
-theorem hasLaverProperty_of_finitelyDecisive {V : Set ZFSet.{u}} [TransitiveModel V]
-    {Q : ForcingPoset V} (h : FinitelyDecisive V Q) : HasLaverProperty Q :=
-  fun _ hH c γ hc hg h1 X hX _ _ _ _ f hf hff _ ↦ h.slalom hH c γ hc hg h1 X hX f hf hff
-
 /-- A poset which adds a set splitting the infinite sets of the model adds a real. -/
 theorem AddsSplitting.addsReal {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (h : AddsSplitting N Q) : AddsReal N Q := fun H hH ↦ by

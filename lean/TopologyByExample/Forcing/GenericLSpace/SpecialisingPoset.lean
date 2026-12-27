@@ -13,7 +13,6 @@ public import TopologyByExample.Forcing.GenericLSpace.KeepingOrder
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.HechlerSouslin.Trees

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.AutomorphismModels.Run
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # Cohen reals as sets of natural numbers

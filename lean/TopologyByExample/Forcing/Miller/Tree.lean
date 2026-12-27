@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Proper.Laver
+import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # Miller trees of finite sequences
@@ -75,23 +76,6 @@ theorem IsMillerTree.split_of_two (h : IsMillerTree M T) (ht : t ∈ T)
     {i j : ZFSet.{u}} (hi : i ∈ ZFSet.omega) (hj : j ∈ ZFSet.omega)
     (hne : i ≠ j) (hti : snoc t i ∈ T) (htj : snoc t j ∈ T) : MillerSplit T t :=
   h.2.2.2.2.2 _ ht _ hi _ hj hne hti htj
-
-/-- Two immediate successors of a node on one branch agree. -/
-theorem snoc_index_eq_of_subset {i j : ZFSet.{u}} (hu : u ∈ finSeqs ZFSet.omega)
-    (hi : snoc t i ⊆ u) (hj : snoc t j ⊆ u) : i = j :=
-  (finSeqs_isFunction hu).2 (dom t) i j (hi (mem_snoc.mpr (.inl rfl)))
-    (hj (mem_snoc.mpr (.inl rfl)))
-
-/-- A child comparable with another node must be a prefix of it,
-unless that node is already a prefix of the parent. -/
-theorem snoc_subset_of_comparable (ht : t ∈ finSeqs ZFSet.omega)
-    (hu : u ∈ finSeqs ZFSet.omega) (hk : k ∈ ZFSet.omega)
-    (hn : ¬ u ⊆ t) (hc : snoc t k ⊆ u ∨ u ⊆ snoc t k) : snoc t k ⊆ u := by
-  rcases hc with h | h
-  · exact h
-  rcases (subset_snoc_iff hu ht hk).mp h with rfl | h
-  · exact fun _ a ↦ a
-  exact (hn h).elim
 
 /-- Every node comparable with the entire tree is a prefix of each
 splitting node. -/

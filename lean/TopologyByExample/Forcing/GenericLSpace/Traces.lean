@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Posets with countably many traces keep catching sequences

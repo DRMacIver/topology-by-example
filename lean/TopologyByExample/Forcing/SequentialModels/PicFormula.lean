@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.Sacks.Luzin
 
 /-!
 # A formula for Shelah's isomorphism condition

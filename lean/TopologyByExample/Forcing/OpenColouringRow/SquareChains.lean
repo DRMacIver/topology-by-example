@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.CoherentTree.Skeleton
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentTree.Branches

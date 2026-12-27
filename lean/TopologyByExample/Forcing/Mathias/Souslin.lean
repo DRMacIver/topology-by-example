@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.Mathias.SouslinChain
-public import TopologyByExample.Forcing.TreeIteration.Souslin
+public import TopologyByExample.Forcing.ProperPreservation.TreeSouslin
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # Mathias forcing preserves Souslin trees
@@ -15,7 +16,7 @@ public import TopologyByExample.Forcing.TreeIteration.Souslin
 Given a dense set of pairs of a condition and a node of a Souslin tree, there are a node and an
 `n`-extension of a given condition, such that the conditions paired with this node are predense
 below the extension. The infinite part is found by a fusion, all of whose steps are made at one
-node of the tree. So Souslin trees of the ground model survive the iteration of Mathias forcing.
+node of the tree. So Mathias forcing and its countable support iterations preserve Souslin trees.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -72,7 +73,7 @@ private theorem exists_pure_row (hS : S ∈ N) (hT : IsBinarySouslinTreeIn N S)
     (h : Cond N s A) (hD : D ∈ N) (hd : Dense N S D (code s A))
     (hm : ∀ r y z, ZFSet.pair r y ∈ D → y ⊆ z → z ∈ S → ZFSet.pair r z ∈ D) (hx : x₀ ∈ S) :
     ∃ x ∈ S, x₀ ⊆ x ∧ ∃ B, Cond N s B ∧ B ⊆ A ∧
-      IsPredenseBelow (mathiasPoset N) (TreeIterLocal.row (mathiasPoset N).P D x) (code s B) := by
+      IsPredenseBelow (mathiasPoset N) (TreeFusion.row (mathiasPoset N).P D x) (code s B) := by
   let P := mathiasPoset N
   let ι := {x : ZFSet.{u} // x ∈ S}
   let : Preorder ι := {
@@ -129,7 +130,7 @@ private theorem exists_row (n : ℕ) (hS : S ∈ N) (hT : IsBinarySouslinTreeIn 
     (hp : p ∈ (mathiasPoset N).P) (hD : D ∈ N) (hd : Dense N S D p)
     (hm : ∀ r y z, ZFSet.pair r y ∈ D → y ⊆ z → z ∈ S → ZFSet.pair r z ∈ D) (hx : x₀ ∈ S) :
     ∃ x ∈ S, x₀ ⊆ x ∧ ∃ q, LeAt N (zfNat n) q p ∧
-      IsPredenseBelow (mathiasPoset N) (TreeIterLocal.row (mathiasPoset N).P D x) q := by
+      IsPredenseBelow (mathiasPoset N) (TreeFusion.row (mathiasPoset N).P D x) q := by
   let P := mathiasPoset N
   obtain ⟨s, A, h, rfl⟩ := mem_mathiasP.mp hp
   let ι := {x : ZFSet.{u} // x ∈ S}
@@ -138,7 +139,7 @@ private theorem exists_row (n : ℕ) (hS : S ∈ N) (hT : IsBinarySouslinTreeIn 
     le_refl := fun _ _ h ↦ h
     le_trans := fun _ _ _ h k _ hx ↦ k (h hx) }
   obtain ⟨j, hj, B, hB, hBA, hk, F, hF, hr⟩ := keep_pieces (ι := ι)
-    (P := fun x q ↦ IsPredenseBelow P (TreeIterLocal.row P.P D x.val) q)
+    (P := fun x q ↦ IsPredenseBelow P (TreeFusion.row P.P D x.val) q)
     (fun i j q hij hi r hr ↦ by
       obtain ⟨d, hdr, hc⟩ := hi r hr
       obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp hdr
@@ -154,20 +155,20 @@ private theorem exists_row (n : ℕ) (hS : S ∈ N) (hT : IsBinarySouslinTreeIn 
 
 end Mathias
 
-/-- One Mathias forcing decides dense sets of pairs at a node of a Souslin tree. -/
-theorem mathias_souslinDecides :
-    letI := mathiasTreeIteration.{u}; TreeIteration.SouslinDecides.{u} :=
-  letI := mathiasTreeIteration.{u}
-  TreeIteration.SouslinDecides.of_predense (fun h k ↦ LeAt.trans h k)
-    fun n hS hT hp hD hd hm hx ↦ exists_row n hS hT hp hD hd hm hx
+/-- **Mathias forcing preserves Souslin trees.** -/
+theorem PartitionForcing.preservesSouslin_mathias (N : CTM.{u}) :
+    PartitionForcing.Different.PreservesSouslin N (mathiasPoset N.carrier) :=
+  letI := mathiasTreeFusion.{u}
+  TreeFusion.preservesSouslin N (fun n hS hT hp hD hd hm hx ↦ exists_row n hS hT hp hD hd hm hx)
+    mathiasPoset_isProper
 
 /-- Souslin trees of the ground model remain Souslin after the iteration of Mathias forcing. -/
 theorem mathiasIter_preserves_binarySouslinTree (M : CTM.{u}) {T : ZFSet.{u}}
     (hTM : T ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier T)
     {G : Set ZFSet.{u}} (hG : IsGeneric (mathiasIterPoset M) G) :
     IsBinarySouslinTreeIn (M.extend (mathiasIterPoset M) hG).carrier T :=
-  letI := mathiasTreeIteration.{u}
-  letI := mathias_souslinDecides.{u}
-  treeIter_preserves_binarySouslinTree M (ZFSet.mem_insert _ _) hTM hT hG
+  (ProperIteration.supplies_mathias.mono fun _ _ h ↦
+    h ▸ PartitionForcing.preservesSouslin_mathias _).preserves_binarySouslinTree
+      (mathiasIterSpec_allProper M) hTM hT hG
 
 end TopologyByExample.Forcing

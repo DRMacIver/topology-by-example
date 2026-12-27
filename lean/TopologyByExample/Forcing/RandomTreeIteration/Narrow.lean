@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerIteration.Poset
 public import Mathlib.Data.Set.Card
+public import TopologyByExample.Forcing.HechlerIteration.Poset
+public import TopologyByExample.Forcing.Sequence.Binary
 import TopologyByExample.Forcing.MixedIteration.Basic
-public import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # Narrow sets

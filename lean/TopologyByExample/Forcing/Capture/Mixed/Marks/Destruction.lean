@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Mark
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Simultaneous destruction of the target trees

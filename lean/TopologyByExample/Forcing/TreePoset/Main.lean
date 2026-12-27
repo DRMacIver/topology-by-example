@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreePoset.Params
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 
 /-!
 # Meeting a dense set while keeping finitely many branches free

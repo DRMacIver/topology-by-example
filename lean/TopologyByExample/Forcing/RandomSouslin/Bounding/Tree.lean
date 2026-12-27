@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Tree
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 import TopologyByExample.Forcing.Constructible.Condensation
 import TopologyByExample.Forcing.PPoint.Recursion

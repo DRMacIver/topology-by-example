@@ -10,7 +10,6 @@ import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

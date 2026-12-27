@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.CountableCover
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Names of countable sets and closed sets of finite sequences

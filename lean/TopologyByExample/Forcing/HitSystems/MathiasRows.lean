@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.OstaszewskiFull.TreeRows
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
-import TopologyByExample.Forcing.TightnessModels.MathiasSouslin
+import TopologyByExample.Forcing.Mathias.Souslin
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.HitSystems.Mathias
 import TopologyByExample.Forcing.JointProfiles.IteratedStrongPPoint

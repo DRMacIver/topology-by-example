@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Le
+public import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # Bounded formulas for the Miller fusion order

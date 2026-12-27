@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.SymmetricSystems.Far
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 
 /-!

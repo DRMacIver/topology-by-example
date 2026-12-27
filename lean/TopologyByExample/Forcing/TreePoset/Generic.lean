@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.TreePoset.Properness
 public import TopologyByExample.Forcing.ProperIteration.Souslin
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

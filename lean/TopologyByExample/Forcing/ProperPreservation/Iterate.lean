@@ -39,6 +39,11 @@ theorem Localizes.of_subset {M M' V W : Set ZFSet.{u}} (hM : M ⊆ M') (h : Loca
     Prop :=
   ∀ H, IsGeneric Q H → Localizes V V (genericExtension V Q.P H)
 
+/-- Finitely decisive posets have the Laver property. -/
+theorem hasLaverProperty_of_finitelyDecisive {V : Set ZFSet.{u}} [TransitiveModel V]
+    {Q : ForcingPoset V} (h : FinitelyDecisive V Q) : HasLaverProperty Q :=
+  fun _ hH c γ hc hg h1 X hX _ _ _ _ f hf hff _ ↦ h.slalom hH c γ hc hg h1 X hX f hf hff
+
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
 
 /-- The extension at a successor stage is a generic extension by the iterand, with the previous

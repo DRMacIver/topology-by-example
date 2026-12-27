@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Tall.Transfer
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
-import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic

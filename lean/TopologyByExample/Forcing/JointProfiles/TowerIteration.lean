@@ -5,13 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
+public import TopologyByExample.Forcing.Iteration.Splice
 public import TopologyByExample.Forcing.JointProfiles.TowerRows
-import TopologyByExample.Forcing.LaverHitting.Successor
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
+public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.SouslinFree.Countable.Family
 
 /-!
 # Iterations keep towers

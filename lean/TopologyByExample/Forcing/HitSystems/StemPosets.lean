@@ -12,7 +12,6 @@ public import TopologyByExample.Forcing.HitSystems.PointHits
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Miller.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.HechlerIteration.Reals
 

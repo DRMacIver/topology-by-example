@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.Miller.ConeWidth
 public import TopologyByExample.Forcing.Miller.Poset
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # Choosing bounded width refinements at the children of a split

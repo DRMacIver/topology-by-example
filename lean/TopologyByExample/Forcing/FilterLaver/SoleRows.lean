@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Constructible.DiamondStat
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.LaverAlternation.Souslin
+import TopologyByExample.Forcing.Laver.Souslin
 import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.SuppliedRates.Base

@@ -8,12 +8,13 @@ module
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.UniformisingRows.ProductClass
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Layer024
+import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.UniformisingRows.CodedStep
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Coded iterands keep families of sets caught with labels

@@ -10,7 +10,6 @@ import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Sacks.Luzin
 
 /-!
 # Copies of a member in an elementary submodel

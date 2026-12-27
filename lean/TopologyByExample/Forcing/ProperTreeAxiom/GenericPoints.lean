@@ -5,14 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.ProperTreeAxiom.SettlePoints
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
+import TopologyByExample.Forcing.CompactPoints.ClosedTower
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomSouslin.Tree
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.CompactPoints.ClosedTower
 
 /-!
 # Points which meet countably many requirements in the first extension

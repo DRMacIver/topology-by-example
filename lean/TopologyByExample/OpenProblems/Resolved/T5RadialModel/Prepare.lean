@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Tall
+public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Diagonal
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Tall
 import TopologyByExample.Forcing.Internal.HTheta
 
 /-!

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.TowerQSet.Poset
 public import TopologyByExample.Forcing.TowerQSet.Ultrafilter
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.HechlerQSet.Step

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Poset
-public import TopologyByExample.Forcing.Sacks.Tree
 public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers

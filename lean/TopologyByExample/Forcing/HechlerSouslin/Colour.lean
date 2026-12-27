@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+public import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # The specialising poset has countable traces

@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Across
-import all TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import all TopologyByExample.OpenProblems.Resolved.TreeIncidence.Split
 
 /-!
 # A partition principle for sequence tails

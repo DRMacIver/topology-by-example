@@ -91,11 +91,6 @@ theorem SubOstaszewski.meetsDense_of_meetsTraces {V : Set ZFSet.{u}} [Transitive
   obtain ⟨a, ha, har⟩ := h _ (mem_ran.mpr ⟨_, hFi.mpr ⟨zfNat_mem_omega n, rfl⟩⟩) r hr
   exact ⟨a, (ZFSet.mem_sep.mp ha).2, har⟩
 
-/-- A property of all iterands holds at arbitrarily late stages. -/
-theorem ProperIteration.Supplies.cofinally {M : CTM.{u}} {A : CSIterSpec M (aleph2In M.carrier)}
-    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies A Φ) : Cofinally A Φ :=
-  fun α hα ↦ ⟨α, hα, subset_rfl, fun hα K hK ↦ h.stage α hα K hK⟩
-
 /-- The iterands of the Sacks iteration keep full systems. -/
 theorem SubOstaszewski.supplies_sacks_keepsFull {M : CTM.{u}} :
     Supplies (sacksIterSpec M) KeepsFull :=

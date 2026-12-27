@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.Layer014
 import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.TreePoset.Nodes
 import TopologyByExample.Forcing.CoherentNormality.Decide
 import TopologyByExample.Forcing.CoherentNormality.Reading

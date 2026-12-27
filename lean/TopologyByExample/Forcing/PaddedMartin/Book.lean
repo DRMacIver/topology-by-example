@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.PaddedMartin.Power
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!

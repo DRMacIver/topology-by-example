@@ -10,7 +10,6 @@ import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.OpenColouringRow.SquareChains
 import TopologyByExample.Forcing.CoherentTree.Poset
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base

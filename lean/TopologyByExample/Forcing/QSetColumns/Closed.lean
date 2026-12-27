@@ -5,16 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.QSetIteration.Ground
+public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.FSRandom.Spec
 import TopologyByExample.Forcing.Internal.HTheta
+import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.Miller.ReflectClosure
+import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # Closed stages of a finite support iteration

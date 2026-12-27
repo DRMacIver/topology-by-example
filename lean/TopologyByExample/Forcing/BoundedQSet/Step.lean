@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
 public import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Extending coding conditions inside a countable submodel

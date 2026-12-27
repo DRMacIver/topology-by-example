@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Tactic.Linarith
 import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Miller.Uniformity
+import TopologyByExample.Forcing.Sequence.Binary
 import Mathlib.Data.Set.Finite.Range
 
 /-!
@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.ProperPreservation
 
-open TransitiveModel PartitionForcing MillerUniformity
+open TransitiveModel PartitionForcing BinarySequence
 
 /-- A finite binary sequence with prescribed values. -/
 theorem exists_seq (N : ℕ) (g : ℕ → ℕ) (hg : ∀ i, g i < 2) :

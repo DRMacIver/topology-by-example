@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Fault
+public import TopologyByExample.Forcing.Layer009
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

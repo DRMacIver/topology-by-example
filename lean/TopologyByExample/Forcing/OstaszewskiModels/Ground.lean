@@ -16,7 +16,6 @@ import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Proper.LaverDecision
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

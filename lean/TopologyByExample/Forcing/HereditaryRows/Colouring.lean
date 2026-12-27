@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.HereditaryRows.BoundedAntichains
+public import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

@@ -7,14 +7,15 @@ module
 
 public import TopologyByExample.Forcing.HechlerQSet.Book
 public import TopologyByExample.Forcing.Universe.Properties
+import TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Iteration.Listing
+import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.PowerCollapse.Sequences
-import TopologyByExample.Forcing.Sacks.Tree
-import TopologyByExample.Forcing.Layer028
+import TopologyByExample.Forcing.Sequence.Binary
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # An uncountable `Q`-set from the avoiding posets

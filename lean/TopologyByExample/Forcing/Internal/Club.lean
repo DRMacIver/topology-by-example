@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Layer020
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

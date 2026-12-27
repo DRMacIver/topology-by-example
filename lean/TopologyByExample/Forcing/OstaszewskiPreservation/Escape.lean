@@ -10,12 +10,12 @@ public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.OstaszewskiModels.Ground
 import TopologyByExample.Forcing.OstaszewskiModels.Width
 import TopologyByExample.Forcing.PPoint.Recursion
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Finite sets escaping from compact sets

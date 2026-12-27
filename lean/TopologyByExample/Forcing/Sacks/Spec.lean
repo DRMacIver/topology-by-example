@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Sacks.Fusion
 public import TopologyByExample.Forcing.Miller.Stage
 public import TopologyByExample.Forcing.Miller.ChainCondition
-public import TopologyByExample.Forcing.TreeIteration.Basic
 import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
@@ -22,8 +21,6 @@ transitive model `M`:
 - `sacksIterSpec` and `sacksIterPoset`: the `CSIterSpec` and forcing poset of length `ω₂^M`.
 - `sacksIterPoset_isProper` and `sacksIterPoset_hasAleph2CC`: properness and (under CH) the
   `ℵ₂`-chain condition.
-- `sacksTreeIteration : TreeIteration`: wires Sacks into the generic `TreeIteration` fusion
-  framework with `width n = 2 ^ (n - 1)`.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
@@ -367,24 +364,5 @@ theorem sacksIter_stage_hasAleph2CC (hCH : CHIn M.carrier)
     {γ : ZFSet.{u}} (hγ : γ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) :
     HasAleph2CC M.carrier (csIterPoset M (sacksIterSpec M) hγ) :=
   csIter_stage_hasAleph2CC _ (sacksIterPoset_hasAleph2CC M hCH) hγ
-
-/-- Uniform fusion, narrowing, and definability instance for the Sacks iteration. -/
-@[instance_reducible] def sacksTreeIteration : TreeIteration.{u} where
-  spec := sacksIterSpec
-  proper := sacksIterSpec_allProper
-  poset := sacksPoset
-  eval := fun N {_} hξ {_} hG => sacksIterStageQ_eval N hξ hG
-  leAt := SacksLeAt
-  le h := h.le
-  refl h := SacksLeAt.refl (mem_sacksP.mp h)
-  test ρ := ρ 0 ⊆ ρ 1 ∧ SacksKeepOn (ρ 2) (ρ 3) (ρ 4) (ρ 0) (ρ 1)
-  pure := (PureDelta0.subset 0 1).and (PureDelta0.sacksKeepOn 2 3 4 0 1)
-  test_iff hr ht :=
-    ⟨fun h => ⟨sacksPoset_le_iff.mpr ⟨mem_sacksP.mp hr, mem_sacksP.mp ht, h.1⟩, h.2⟩,
-      fun h => ⟨h.subset, h.2⟩⟩
-  fusion hs hf hd := sacks_fusion hs hf hd
-  width := sacksWidth
-  narrow := fun {_} [_] {_ _} hT n hA ha hd {_} [_] D =>
-    sacks_narrow_antichain (mem_sacksP.mp hT) n hA ha hd D
 
 end TopologyByExample.Forcing

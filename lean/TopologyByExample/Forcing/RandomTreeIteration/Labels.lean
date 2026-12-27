@@ -5,15 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.QSetIteration.Escape
 public import TopologyByExample.Forcing.QSetIteration.Step
+public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.SouslinFree.Preserve
 
 /-!

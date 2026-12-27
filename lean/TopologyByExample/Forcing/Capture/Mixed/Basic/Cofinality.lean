@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Context
 public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
-public import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!

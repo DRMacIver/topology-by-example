@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Recoding a partition of Cantor space

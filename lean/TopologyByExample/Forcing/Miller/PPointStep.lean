@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Poset
+public import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # Successor steps between Miller conditions

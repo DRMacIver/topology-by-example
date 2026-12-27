@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Issue
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Boundedness of bad rows for the product with a Souslin tree

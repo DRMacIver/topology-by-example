@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.CompactLSpaces.Internal
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Approximation of active nodes as a catching property
