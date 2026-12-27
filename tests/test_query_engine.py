@@ -701,6 +701,17 @@ def real_kb_engine(real_content, _bg_kb_reference_check) -> QueryEngine:
 
 
 @pytest.mark.integration
+def test_proximal_subspace_of_countable_extent(real_kb_engine: QueryEngine) -> None:
+    result = real_kb_engine.run(
+        "forall(x, y, (proximal(x) & embeds(y, x) & t1(y) & countable-extent(y)) "
+        "-> countably-paracompact(y))",
+        sweep_axioms=False,
+    )
+    assert result["status"] == "yes"
+    assert "countablyParacompact_of_proximal_countableExtent" in result["proof"]["lean"]
+
+
+@pytest.mark.integration
 def test_timeout_raises_timeout_error(real_kb_engine: QueryEngine) -> None:
     engine = real_kb_engine
     with pytest.raises(TimeoutError, match="query timed out after 1ms"):

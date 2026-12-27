@@ -340,6 +340,9 @@ def _subspace_transfers():
                      "(TopologyByExample.CountablePiCharacter.congr hf.toHomeomorph).mpr "
                      "(TopologyByExample.Subspaces.piCharacter_of_compactClosure hcompact_closure)",
                      image="compact-closure", guards=(("target", "countable-tightness", True),))
+    yield _embedding("proximal", "countably-paracompact", modules + "Proximal",
+                     ns + "countablyParacompact_of_proximal_countableExtent hf hg1",
+                     guards=(("source", "t1", True), ("source", "countable-extent", True)))
     for premise, conclusion, module, term in (
         ("corson-compact", "meta-lindelof", "Compacta", "metaLindelof_of_corson hf"),
         ("corson-compact", "van-douwen-d-space", "CorsonKernel", "dSpace_of_corsonCompact hf"),
