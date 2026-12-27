@@ -14,8 +14,10 @@ inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
   `Proper` has the theorem that an iteration of proper posets is proper, whose limit step is in `LimitStep`; `KappaCC` and
   `Aleph2CC` have the chain conditions. A file which only defines or reads an iteration needs no more than `Restrict`.
 - `Capture`, `CaptureFamilies`: small subsets, and small families of subsets, of a ground set are read in an earlier
-  extension. The size of the ground set does not matter.
-- `Maximum`: the maximum principle.
+  extension. The size of the ground set does not matter. The argument is Theorem 16.4.10 of Vinicius de Oliveira
+  Rodrigues, *Teoria dos Conjuntos*: bound one function in the last extension.
+- `Maximum`: the maximum principle for properties given by a formula. If every generic extension through a condition has
+  a witness, one name supplies all of them.
 - `CH`, `CHIso`, `CHRows`, `Continuum`, `PowerBounds`, `SmallFamilies`, `ValuationGraph`: the continuum hypothesis at
   the stages, and bounds on powers.
 - `Mix*`, `Succ*`: mixing of conditions, functions and names, and the successor stages.
@@ -152,8 +154,7 @@ splitting family and keeps an uncountable Q-set, Souslin trees and $\mathrm{cov}
 ### The other directories
 
 Each of the other directories is one construction or one preservation theorem, described in the comments at the top
-of its files. The [README of the Lean library](../../README.md#fourteen-further-properties-of-a-universe) groups
-those for the properties of a universe by subject. The table
+of its files. [MODELS.md](MODELS.md) groups them by subject. The table
 [universe-theorems.yaml](../../../notes/forcing/universe-theorems.yaml) lists the theorems which realise values of
 these properties, and `uv run python -m topology_by_example.universes table` prints the models.
 

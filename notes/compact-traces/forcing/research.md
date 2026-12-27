@@ -29,7 +29,7 @@ with the specified stationary set and any test club.
 The Lean proof uses `meets_of_cofinal` to reduce density to conditions
 in the generic filter. The existing conditional result is in
 `Spaces/PoolExample`. The new application is in `Spaces/PoolRothberger`.
-See [the proof map](../../../lean/README.md#escape-in-the-cohen-extension)
+See [the proof map](../../../lean/TopologyByExample/Forcing/MODELS.md#escape-from-partial-rules)
 for the statements checked in the extension and their ambient consequences.
 
 The [iteration argument](random-iteration.md) investigates Model A
