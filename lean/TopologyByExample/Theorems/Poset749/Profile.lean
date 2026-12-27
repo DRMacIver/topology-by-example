@@ -18,7 +18,7 @@ import Mathlib.Tactic.Abel
 # The complete profiles of two 27-point orders
 
 The original order and the order with four comparisons removed have
-the same 32 properties. Both are rigid and admit a common free map.
+the same 32 properties. Both are rigid and admit a common fixed-point-free map.
 Their positive integral homology is free with ranks three and two in
 degrees one and two and vanishes above those degrees.
 
