@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.LoopLifting
+import all TopologyByExample.Theorems.LocalHomotopy
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -112,5 +113,36 @@ theorem uncountable_abelianization (h : HasSmallSeparatedLoopsAt x) :
   exact hχ (congrArg χ hab)
 
 end HasSmallSeparatedLoopsAt
+
+/-- A local selection for a relation gives small loops in its
+graph over a subspace, whenever that subspace has small loops. -/
+theorem HasSmallSeparatedLoopsAt.graph {A : Set X} (a : A)
+    (h : HasSmallSeparatedLoopsAt a) {G : Set (X × Y)}
+    {s : X → Y} {U : Set X} (hu : U ∈ 𝓝 a.val)
+    (hc : ContinuousOn s U) (hs : ∀ x ∈ U, (x, s x) ∈ G) :
+    HasSmallSeparatedLoopsAt
+      (⟨(a.val, s a.val), hs _ (mem_of_mem_nhds hu), a.property⟩ : ↥(G ∩ Prod.fst ⁻¹' A)) := by
+  let V : Set A := Subtype.val ⁻¹' U
+  have hv : V ∈ 𝓝 a := continuous_subtypeVal.continuousAt.preimage_mem_nhds hu
+  let r : C(↥(G ∩ Prod.fst ⁻¹' A), A) :=
+    ⟨fun p ↦ ⟨p.val.1, p.property.2⟩, continuous_subtypeVal.fst.subtype_mk _⟩
+  have hb : Continuous (fun b : V ↦ b.val.val) :=
+    continuous_subtypeVal.comp continuous_subtypeVal
+  let i : C(↥V, ↥(G ∩ Prod.fst ⁻¹' A)) :=
+    ⟨fun b ↦ ⟨(b.val.val, s b.val.val), hs _ b.property, b.val.property⟩,
+      (hb.prodMk (hc.comp_continuous hb (fun b ↦ b.property))).subtype_mk _⟩
+  exact h.lift hv i r (fun _ ↦ rfl)
+
+/-- Dense points with small loops exclude semilocal simple
+connectivity on every nonempty open subspace. -/
+theorem not_semiSimple_of_dense_smallSeparatedLoops
+    (hd : Dense {x : X | HasSmallSeparatedLoopsAt x})
+    {U : Set X} (hu : IsOpen U) (hn : U.Nonempty) : ¬LocalHomotopy.SemiSimple U := by
+  obtain ⟨x, hx, h⟩ := dense_iff_inter_open.mp hd U hu hn
+  have ht := HasSmallSeparatedLoopsAt.subtype h (hu.mem_nhds hx)
+  intro hs
+  obtain ⟨V, hv, hv'⟩ := hs ⟨x, hx⟩
+  obtain ⟨p, hp, he⟩ := ht.exists_essential hv
+  exact he (hv' _ hp)
 
 end TopologyByExample
