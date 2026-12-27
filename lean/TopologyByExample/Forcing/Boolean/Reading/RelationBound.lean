@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.NiceName
+import TopologyByExample.Forcing.Cardinals.Hessenberg
+import TopologyByExample.Forcing.Cardinals.Regular
 
 /-!
 # Cardinal bounds for nice names

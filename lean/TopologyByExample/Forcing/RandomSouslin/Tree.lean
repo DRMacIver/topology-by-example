@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.Cardinals.Cardinality
+import TopologyByExample.Forcing.Internal.NamePools
 
 /-!
 # The order of a Souslin tree on countable ordinals

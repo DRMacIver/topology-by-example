@@ -1419,7 +1419,6 @@ public import TopologyByExample.Forcing.Examples.PFADefs
 public import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 public import TopologyByExample.Forcing.Examples.PFAModel
 public import TopologyByExample.Forcing.Examples.PFAModelCore
-public import TopologyByExample.Forcing.Examples.PFAModelOCA
 public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
 public import TopologyByExample.Forcing.Examples.RandomCichonBase
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
@@ -1871,7 +1870,10 @@ public import TopologyByExample.Forcing.Internal.CountableSubsets
 public import TopologyByExample.Forcing.Internal.DependentChoice
 public import TopologyByExample.Forcing.Internal.ElementarySeparation
 public import TopologyByExample.Forcing.Internal.FiniteBound
+public import TopologyByExample.Forcing.Internal.FiniteSubsets
+public import TopologyByExample.Forcing.Internal.ForcingFormula
 public import TopologyByExample.Forcing.Internal.LeastClosure
+public import TopologyByExample.Forcing.Internal.NamePools
 public import TopologyByExample.Forcing.Internal.NameSubset
 public import TopologyByExample.Forcing.Internal.Naturals
 public import TopologyByExample.Forcing.Internal.PairSelector
@@ -2318,6 +2320,9 @@ public import TopologyByExample.Forcing.OpenColouring.CliqueOrder
 public import TopologyByExample.Forcing.OpenColouring.CliquePoset
 public import TopologyByExample.Forcing.OpenColouring.Covers
 public import TopologyByExample.Forcing.OpenColouring.FiniteCliques
+public import TopologyByExample.Forcing.OpenColouring.NamedPoset
+public import TopologyByExample.Forcing.OpenColouring.PointPoset
+public import TopologyByExample.Forcing.OpenColouring.SigmaClosed
 public import TopologyByExample.Forcing.OpenColouringRow.CliquePoset
 public import TopologyByExample.Forcing.OpenColouringRow.CohenColours
 public import TopologyByExample.Forcing.OpenColouringRow.ColourBook
@@ -2750,7 +2755,6 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.Guide
 public import TopologyByExample.Forcing.ProperTreeAxiom.Kept
 public import TopologyByExample.Forcing.ProperTreeAxiom.Model
 public import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
-public import TopologyByExample.Forcing.ProperTreeAxiom.NamedPoset
 public import TopologyByExample.Forcing.ProperTreeAxiom.Names
 public import TopologyByExample.Forcing.ProperTreeAxiom.OpenColouringAxiom
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointChain

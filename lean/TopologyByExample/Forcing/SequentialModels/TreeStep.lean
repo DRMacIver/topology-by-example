@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.SequentialModels.FarCore
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.Internal.NamePools
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.SequentialModels.DenseFamilies
 import TopologyByExample.Forcing.SouslinExtension.Cardinals

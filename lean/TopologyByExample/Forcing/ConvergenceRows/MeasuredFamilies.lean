@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.Souslin.Levels
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.Internal.NamePools
 
 /-!
 # Families of closed sets in a measured extension

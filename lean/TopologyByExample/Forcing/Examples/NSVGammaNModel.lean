@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.ModelProfiles
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.Internal.FiniteSubsets
 public import TopologyByExample.Forcing.Logic.CountableModels
 
 /-!
@@ -909,53 +909,6 @@ end Step1CohenTower
 section NSVProductSetup
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- Helper: every finite subset of a set `S ∈ M` inside an outer model `N ⊇ M` already lies in `M`
-and is finite in `M`. -/
-theorem nsvFinSubsetsIn_eq_of_subset {N : Set ZFSet.{u}} [TransitiveModel N]
-    (hSub : M ⊆ N) {S : ZFSet.{u}} (hSM : S ∈ M) :
-    nsvFinSubsetsIn N S = nsvFinSubsetsIn M S := by
-  have hSN : S ∈ N := hSub hSM
-  ext F
-  rw [mem_nsvFinSubsetsIn hSN, mem_nsvFinSubsetsIn hSM]
-  constructor
-  · rintro ⟨_, hFS, k, e, _, heBij⟩
-    have hInd : ∀ m : ℕ, m ≤ k →
-        ∃ F' ∈ M, IsFiniteIn M F' ∧
-          ∀ x, x ∈ F' ↔ ∃ j : ℕ, j < m ∧ ZFSet.pair (zfNat j) x ∈ e := by
-      intro m hm; induction m with
-      | zero =>
-        exact ⟨∅, TransitiveModel.empty_mem M, isFiniteIn_empty, fun x =>
-          ⟨fun h => (ZFSet.notMem_empty _ h).elim, fun ⟨_, hj, _⟩ => by omega⟩⟩
-      | succ m ih =>
-        obtain ⟨F', hF'M, hF'Fin, hF'Iff⟩ := ih (by omega)
-        obtain ⟨x, hmx, _⟩ := heBij.1.1.2 (zfNat m) (zfNat_mem_iff.mpr (by omega))
-        have hxS : x ∈ S := hFS (ZFSet.pair_mem_prod.mp (heBij.1.1.1 hmx)).2
-        have hxM : x ∈ M := TransitiveModel.trans hSM hxS
-        refine ⟨insert x F', TransitiveModel.insert_mem hxM hF'M,
-          isFiniteIn_insert hxM hF'M hF'Fin, fun y => ?_⟩
-        rw [ZFSet.mem_insert_iff, hF'Iff]
-        constructor
-        · rintro (rfl | ⟨j, hjm, hjy⟩)
-          · exact ⟨m, by omega, hmx⟩
-          · exact ⟨j, by omega, hjy⟩
-        · rintro ⟨j, hj, hjy⟩
-          rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hj) with hjm | hjeq
-          · exact Or.inr ⟨j, hjm, hjy⟩
-          · exact Or.inl ((isFunction_of_isFunc heBij.1.1).2 (zfNat m) y x (hjeq ▸ hjy) hmx)
-    obtain ⟨F', hF'M, hF'Fin, hF'Iff⟩ := hInd k le_rfl
-    have hEq : F = F' := ZFSet.ext fun x => by
-      rw [hF'Iff]
-      constructor
-      · intro hxF
-        obtain ⟨jW, hjW, hjx⟩ := heBij.2.2 x hxF
-        obtain ⟨j, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega k) hjW)
-        exact ⟨j, zfNat_mem_iff.mp hjW, hjx⟩
-      · rintro ⟨j, hjk, hjx⟩
-        exact (ZFSet.pair_mem_prod.mp (heBij.1.1.1 hjx)).2
-    exact ⟨hEq ▸ hF'M, hFS, hEq ▸ hF'Fin⟩
-  · rintro ⟨hFM, hFS, k, e, heM, heBij⟩
-    exact ⟨hSub hFM, hFS, k, e, hSub heM, heBij⟩
 
 /-- Absoluteness of `nsvPosetP` between transitive models `M ⊆ N` sharing the same `ω₁`. -/
 theorem nsvPosetP_eq_of_aleph1_eq {N : Set ZFSet.{u}} [TransitiveModel N]

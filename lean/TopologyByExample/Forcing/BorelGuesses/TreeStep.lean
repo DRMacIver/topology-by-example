@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentNormality.Reading
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.Internal.NamePools
 import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
