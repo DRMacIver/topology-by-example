@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2522
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.oxfordRogers2HigherDimRigidHiContinuum
+side: proved
+points: 60
+notes: >-
+  The example has covering dimension exactly two. Marked groups of
+  fibres in distinct composants of a pseudo-arc force rigidity.
+  The answer is due to M. Reńska, Rigid hereditarily indecomposable
+  continua, Topology Appl. 126 (2002), 145–152, as recorded in
+  Pearl (ed.), Problems from Topology Proceedings, arXiv:math/0312456,
+  solution note at F44 (F45 is the same question). Reńska's paper was
+  unavailable. The condensation method was checked in Krzempek and
+  Pol, arXiv:1704.06782, Theorem 2.5. Their Theorem 3.1, based on
+  E. Pol (2005), also gives rigid examples in every dimension.

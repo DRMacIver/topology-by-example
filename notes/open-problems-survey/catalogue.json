@@ -5642,7 +5642,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Problem 5 (?407), p. 283",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Equivalent to whether there exists an infinite-dimensional compactum of integral cohomological dimension 2; Dranishnikov (1988) constructed a 3-dimensional example, while 1-dimensional compacta cannot raise dimension (Walsh). Literature check 2026-12-09: reported true by J. Dydak and J. J. Walsh, Infinite dimensional compacta having cohomological dimension two: an application of the Sullivan conjecture, Topology 32 (1993) 93-104, with the Edwards-Walsh resolution (reported in issue #47; consistent with the equivalence stated above; the paper was not read here); not yet formalised here.",
+      "status_notes": "Resolved positively in ZFC. The cell-like map is constructed from a compact metrizable space of dimension exactly two onto an infinite-dimensional compact metrizable space. The proof reconstructs the result of Dydak and Walsh (Topology 32 (1993), 93–104) with the resolution step, using Dranishnikov’s survey and Miller’s work on towers. The full Dydak–Walsh article was not available for this proof. An earlier literature check in issue #47 reported the answer from Corollary 1 of that article. The formal theorem permits any exact finite source dimension at least two.",
       "rank": 87,
       "id": "TBE-OP-0087"
     },
@@ -10259,11 +10259,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Section 5 (?407), p. 283; Ch. 26, D1 (?649), p. 440",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. No cell-like map on I^3 raises dimension (Kozlowski-Walsh 1983), while Dranishnikov's 1988 example yields one on I^7; dimensions 4, 5, and 6 remain open.",
+      "status_notes": "The four-cube case remains open here. The Kozlowski–Walsh theorem excludes dimension raising on the three-cube. The embedding and quotient construction gives cell-like surjections onto infinite-dimensional compacta for every cube of dimension at least five.",
       "rank": 247,
       "id": "TBE-OP-0247",
       "difficulty": "D4",
-      "difficulty_reason": "Major partial results (I^3 negative, I^7 positive) leave dimensions 4, 5, and 6 open in ZFC.",
+      "difficulty_reason": "The negative result for the three-cube and the positive result for the five-cube leave a gap at the four-cube.",
       "bounty": 180
     },
     {
@@ -23324,11 +23324,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Section 5 (?407), p. 283; Ch. 26, D1 (?649), p. 440",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Intermediate case between Kozlowski-Walsh (I^3) and Dranishnikov (I^7).",
+      "status_notes": "Resolved in ZFC. Embed the two-dimensional source in the five-cube and collapse each fibre of its cell-like map. The quotient contains a closed copy of the infinite-dimensional target. The result is attributed to Dydak and Walsh (Topology 32 (1993), 93–104) in Yokoi’s note (RIMS Kôkyûroku 1126 (2000), 61–65).",
       "rank": 706,
       "id": "TBE-OP-0706",
       "difficulty": "D4",
-      "difficulty_reason": "Deep open dimension-theory problem sitting between Kozlowski-Walsh (I^3) and Dranishnikov (I^7).",
+      "difficulty_reason": "The five-cube case requires dimension raising below the classical seven-cube bound.",
       "bounty": 180
     },
     {
@@ -29465,11 +29465,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Section 5 (?407), p. 283; Ch. 26, D1 (?649), p. 440",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Highest unresolved cube dimension below Dranishnikov's I^7 example.",
+      "status_notes": "Resolved in ZFC. The fibre extension construction works in every cube of dimension at least five, including the six-cube. An earlier six-cube example is attributed to Dranishnikov (Trans. Amer. Math. Soc. 335 (1993), 91–103) in Yokoi’s note (RIMS Kôkyûroku 1126 (2000), 61–65).",
       "rank": 923,
       "id": "TBE-OP-0923",
       "difficulty": "D4",
-      "difficulty_reason": "Deep open dimension-theory problem at the highest unresolved cube dimension below Dranishnikov's I^7.",
+      "difficulty_reason": "The six-cube case requires dimension raising below the classical seven-cube bound.",
       "bounty": 180
     },
     {
@@ -36366,7 +36366,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 4.4, p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; compact Mal'tsev spaces are Dugundji compacta (Uspenskii), but whether every one is a retract of a compact group remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by R. Cauty, 'Espaces de Maltsev compacts qui ne sont pas des retractes de groupes compacts', Bull. Polish Acad. Sci. Math. 46 (1998), no. 1, 67-70 (primary; not read); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Refuted in ZFC. A procyclic quotient of a countable power of the unit quaternions is a compact Hausdorff Mal'tsev space that is not a retract of any compact Hausdorff group. The negative resolution by R. Cauty (1998) is reported in Peter Flor's review Zbl 0893.22002. The proof here uses a different construction. The review was checked, the original paper was unavailable.",
       "rank": 1168,
       "id": "TBE-OP-1168"
     },
@@ -74587,7 +74587,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Rogers), Question 2, p. 160",
       "axioms_or_forcing_note": "ZFC (rigid 1-dimensional HI continua exist, e.g., Cook's continuum)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether there exists a rigid finite-dimensional HI continuum of dimension > 1. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Reńska, Rigid hereditarily indecomposable continua, Topology Appl. 126 (2002) 145-152, DOI 10.1016/S0166-8641(02)00075-5 (Zbl 1017.54018); full text audited; not yet formalised here.",
+      "status_notes": "Resolved positively in ZFC by M. Reńska, Rigid hereditarily indecomposable continua, Topology Appl. 126 (2002), 145–152, DOI 10.1016/S0166-8641(02)00075-5, as recorded in Pearl (ed.), Problems from Topology Proceedings, arXiv:math/0312456, solution note at F44 (F45 is the same question). Reńska's paper was not available to us. The proof formalised here is a condensation over the pseudo-arc (method: Krzempek and Pol (2007), arXiv:1704.06782, Theorem 2.5) and gives covering dimension exactly two. It distinguishes finite groups of exceptional fibres by their sizes.",
       "rank": 2522,
       "id": "TBE-OP-2522"
     },
@@ -88570,7 +88570,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 5, p. 207",
       "axioms_or_forcing_note": "Consistency question; relates Borel-order hierarchies on special sets of reals to analytic separation.",
-      "status_notes": "Open as of 2026. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. W. Miller, On relatively analytic and Borel subsets, J. Symbolic Logic 70(1) (2005) 346-352, arXiv:math/0305036, Theorem 8 (pp. 8-10 of arXiv version); full text audited; not yet formalised here.",
+      "status_notes": "A. W. Miller, On relatively analytic and Borel subsets, J. Symbolic Logic 70 (2005), 346–352, arXiv:math/0305036, Theorem 8, proves relative consistency of a positive answer. The descriptive-set argument is formalised in MauldinTraces.mauldin_aleph_one, conditional on an analytic trace with no coanalytic representative on a set of size ℵ₁ and the approximation of a fixed universal Π⁰₃ set by Σ⁰₃ sets on every set of size at most ℵ₁. No model satisfying both hypotheses is formalised here, so neither consistency direction is certified and no award is recorded. The negation is also reported consistent, by secondary accounts of A. W. Miller, On the length of Borel hierarchies, Ann. Math. Logic 16 (1979), 233–267, which has a model where every uncountable set of reals has Borel order ω₁.",
       "rank": 3016,
       "id": "TBE-OP-3016"
     },
@@ -104374,7 +104374,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 4.6, p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; generalizes Problem 4.4 from compacta to Lindelof Sigma-spaces.",
+      "status_notes": "Open in ZFC. Peter Flor's review Zbl 0893.22002 recalls that every compact Mal'tsev space is a retract of its free topological group (Gartside, Reznichenko and Sipacheva, 1997). The negative answer to Problem 4.4 (TBE-OP-1168) concerns retracts of compact groups and does not settle this question.",
       "rank": 3582,
       "id": "TBE-OP-3582"
     },
@@ -129170,7 +129170,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems F44, p. 30",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems F44, p. 30; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open. Pearl (2003), Contributed Problems F44, p. 30, prints a solution note here citing Reńska's rigid continua. That answers F45 (TBE-OP-2522), not this question.",
       "rank": 4463,
       "id": "TBE-OP-4469"
     },
