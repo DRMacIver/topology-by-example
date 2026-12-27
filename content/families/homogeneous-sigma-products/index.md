@@ -30,8 +30,8 @@ conditions:
     implies: [path-connected]
     implies_proof: TopologyByExample.HomogeneousSigma.paths_of_weak h_weak
   - {id: power-fixed, statement: '$X^{\mathbb N}$ has the fixed-point property', lean: 'TopologyByExample.FixedPointProperty (ℕ → X)'}
-  - {id: continuum, statement: '$\max\{|X|,|I|\}=\mathfrak c$', lean: 'max (Cardinal.mk X) (Cardinal.mk I) = Cardinal.continuum'}
-  - {id: power-size, statement: '$\max\{|X|,|I|\}=2^{\mathfrak c}$', lean: 'max (Cardinal.mk X) (Cardinal.mk I) = 2 ^ Cardinal.continuum'}
+  - {id: continuum, statement: 'the maximum of $|X|$ and $|I|$ is $\mathfrak c$', lean: 'max (Cardinal.mk X) (Cardinal.mk I) = Cardinal.continuum'}
+  - {id: power-size, statement: 'the maximum of $|X|$ and $|I|$ is $2^{\mathfrak c}$', lean: 'max (Cardinal.mk X) (Cardinal.mk I) = 2 ^ Cardinal.continuum'}
 lean:
   binders: '(X I : Type) [TopologicalSpace X] [T1Space X] [Nontrivial X] [Uncountable I]'
   space: 'TopologyByExample.HomogeneousSigma.Space X I'

@@ -3,7 +3,7 @@ name: 'Homogeneous $\Sigma$-products of separable compact spaces containing $\be
 aliases: ['Homogeneous $\Sigma$-product of $\beta\mathbb N$']
 family: homogeneous-sigma-products
 hypothesis: [compact, hausdorff, completely-regular, separable, totally-disconnected, contains-beta, not-sequentially-compact, power-size]
-hypothesis_phrase: '$X$ is separable compact Hausdorff, totally disconnected and contains a copy of $\beta\mathbb N$, and $\max\{|X|,|I|\}=2^{\mathfrak c}$'
+hypothesis_phrase: '$X$ is separable compact Hausdorff, totally disconnected and contains a copy of $\beta\mathbb N$, and the maximum of $|X|$ and $|I|$ is $2^{\mathfrak c}$'
 order: 4
 witness:
   X: 'Ultrafilter ℕ'

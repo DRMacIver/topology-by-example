@@ -3,7 +3,7 @@ name: 'Homogeneous $\Sigma$-products of compact metric factors with pointed cont
 aliases: ['Homogeneous $\Sigma$-product of the unit interval']
 family: homogeneous-sigma-products
 hypothesis: [compact, metrizable, second-countable, game, sequentially-compact, pointed, power-fixed, continuum]
-hypothesis_phrase: '$X$ is compact metrizable and admits all pointed contractions, $X^{\mathbb N}$ has the fixed-point property and $\max\{|X|,|I|\}=\mathfrak c$'
+hypothesis_phrase: '$X$ is compact metrizable and admits all pointed contractions, $X^{\mathbb N}$ has the fixed-point property and the maximum of $|X|$ and $|I|$ is $\mathfrak c$'
 order: 2
 witness:
   X: unitInterval

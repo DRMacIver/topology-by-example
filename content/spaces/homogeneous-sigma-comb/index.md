@@ -3,7 +3,7 @@ name: 'Weakly contractible homogeneous $\Sigma$-products failing semilocal contr
 aliases: ['Homogeneous $\Sigma$-product of the comb']
 family: homogeneous-sigma-products
 hypothesis: [compact, metrizable, second-countable, game, sequentially-compact, weak, not-locally-connected, not-pointed, power-fixed, continuum]
-hypothesis_phrase: '$X$ is compact metrizable and weakly contractible but not locally connected, $X^{\mathbb N}$ has the fixed-point property and $\max\{|X|,|I|\}=\mathfrak c$'
+hypothesis_phrase: '$X$ is compact metrizable and weakly contractible but not locally connected, $X^{\mathbb N}$ has the fixed-point property and the maximum of $|X|$ and $|I|$ is $\mathfrak c$'
 order: 3
 witness:
   X: TopologyByExample.CombSpace

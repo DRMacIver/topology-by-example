@@ -3,7 +3,7 @@ name: 'Homogeneous $\Sigma$-products with fixed points and an unbounded real fun
 aliases: ['Homogeneous $\Sigma$-product of the complete Erdős dispersion space']
 family: homogeneous-sigma-products
 hypothesis: [metrizable, second-countable, game, connected, pathless, power-fixed, not-pseudocompact, continuum]
-hypothesis_phrase: '$X$ is connected, totally path disconnected, separable metrizable and not pseudocompact, $X^{\mathbb N}$ has the fixed-point property and $\max\{|X|,|I|\}=\mathfrak c$'
+hypothesis_phrase: '$X$ is connected, totally path disconnected, separable metrizable and not pseudocompact, $X^{\mathbb N}$ has the fixed-point property and the maximum of $|X|$ and $|I|$ is $\mathfrak c$'
 order: 1
 witness:
   X: TopologyByExample.CompleteErdosInfinity
