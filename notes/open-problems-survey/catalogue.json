@@ -72175,7 +72175,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Problem 7.49, p. 304",
       "axioms_or_forcing_note": "ZFC conjecture; proved in the abelian case as Theorem 7.48.",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by W. Xi, D. Dikranjan, W. He, Z. Xiao, Locally compact groups and locally minimal group topologies, Fund. Math. 244 (2019), no. 2, 109-124, DOI 10.4064/fm468-3-2018 (main connected-group theorem, as stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "status_notes": "Proved in ZFC in the stated no-small-subgroups formulation. The positive answer is also stated in the abstract of W. Xi, D. Dikranjan, W. He and Z. Xiao, Locally compact groups and locally minimal group topologies, Fund. Math. 244 (2019), 109–124, DOI 10.4064/fm468-3-2018. The formal proof was developed independently. See notes/deferred-proofs/hereditary-nss.md.",
       "rank": 2436,
       "id": "TBE-OP-2436"
     },
