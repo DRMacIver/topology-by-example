@@ -96,4 +96,19 @@ theorem exists_circle_lift_of_tendsto_cobounded {𝕜 : Type*}
   rw [show Circle.exp ∘ L = g from he]
   simp [g, h]
 
+/-- Every circle-valued map on the complement of a set which extends
+continuously to infinity with value one admits a continuous real argument.
+The condition on the value at infinity removes the obstruction of winding
+around the omitted set as a whole. -/
+@[expose] def HasCircleLiftsAtInfinity {X : Type*} [TopologicalSpace X] [Bornology X]
+    (H : Set X) : Prop :=
+  ∀ g : X → Circle, ContinuousOn g Hᶜ → Tendsto g (cobounded X) (𝓝 1) →
+    ∃ L : X → ℝ, ContinuousOn L Hᶜ ∧ EqOn (Circle.exp ∘ L) g Hᶜ
+
+/-- A singleton has the circle lifting property at infinity. -/
+theorem hasCircleLiftsAtInfinity_singleton {𝕜 : Type*}
+    [NormedDivisionRing 𝕜] [NormedSpace ℝ 𝕜] (p : 𝕜) :
+    HasCircleLiftsAtInfinity ({p} : Set 𝕜) :=
+  fun _ hc ht ↦ exists_circle_lift_of_tendsto_cobounded hc ht
+
 end TopologyByExample

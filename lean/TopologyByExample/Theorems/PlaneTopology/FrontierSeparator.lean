@@ -81,26 +81,28 @@ theorem exists_compactly_supported_separator_of_closed_cover
 
 variable {F : X → ℂ} {K : Set ℂ} {p : ℂ}
 
-/-- Two boundary points cannot be separated in the punctured boundary
-by a relatively clopen partition if their images are in a common
-component of the punctured omitted set. -/
-theorem inter_nonempty_of_mem_connectedComponentIn_boundary_image
+/-- Deleting a subset of the omitted set with the circle lifting property
+at infinity preserves the following implication. If the images of two
+remaining boundary points are in one component, no relatively clopen
+partition of the remaining boundary separates the points. -/
+theorem inter_nonempty_of_mem_connectedComponentIn_boundary_image_of_lifts
     (hd : IsPreconnected D) (hb : IsBounded (frontier D))
     (hf : ContinuousOn F (closure D))
     (hproper : ∀ A ⊆ closure D, IsClosed A → IsClosed (F '' A))
     (hk : IsClosed K) (hbij : BijOn F D Kᶜ) (hm : MapsTo F (frontier D) K)
-    (hp : p ∈ K) {C E : Set X} (hc : IsClosed C) (he' : IsClosed E)
-    (hsub : frontier D \ F ⁻¹' {p} ⊆ C ∪ E)
-    {x y : X} (hx : x ∈ frontier D \ F ⁻¹' {p}) (hxc : x ∈ C)
-    (hy : y ∈ frontier D \ F ⁻¹' {p}) (hye : y ∈ E)
-    (hconn : F y ∈ connectedComponentIn (K \ {p}) (F x)) :
-    ((frontier D \ F ⁻¹' {p}) ∩ (C ∩ E)).Nonempty := by
+    {H : Set ℂ} (hHK : H ⊆ K) (hlift : HasCircleLiftsAtInfinity H)
+    {C E : Set X} (hc : IsClosed C) (he' : IsClosed E)
+    (hsub : frontier D \ F ⁻¹' H ⊆ C ∪ E)
+    {x y : X} (hx : x ∈ frontier D \ F ⁻¹' H) (hxc : x ∈ C)
+    (hy : y ∈ frontier D \ F ⁻¹' H) (hye : y ∈ E)
+    (hconn : F y ∈ connectedComponentIn (K \ H) (F x)) :
+    ((frontier D \ F ⁻¹' H) ∩ (C ∩ E)).Nonempty := by
   classical
-  let S := closure D ∩ F ⁻¹' {p}ᶜ
+  let S := closure D ∩ F ⁻¹' Hᶜ
   have hdS : D ⊆ S := fun z hz ↦
-    ⟨subset_closure hz, fun he ↦ hbij.mapsTo hz ((show F z = p from he).symm ▸ hp)⟩
+    ⟨subset_closure hz, fun he ↦ hbij.mapsTo hz (hHK he)⟩
   have hS : IsPreconnected S := hd.subset_closure hdS inter_subset_left
-  have he : frontier D \ F ⁻¹' {p} = frontier D ∩ S :=
+  have he : frontier D \ F ⁻¹' H = frontier D ∩ S :=
     Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1, h.1.1, h.2⟩, fun h ↦ ⟨h.1, h.2.2⟩⟩
   rw [he] at hx hy hsub ⊢
   by_contra hn
@@ -116,7 +118,7 @@ theorem inter_nonempty_of_mem_connectedComponentIn_boundary_image
       rw [ite_eq_right (hbij.mapsTo h), hbij.injOn.leftInvOn_invFunOn h]
     · have hfr : z ∈ frontier D := ⟨hz.1, fun hi ↦ h (interior_subset hi)⟩
       exact (hgK _ (hm hfr)).trans (hexp z ⟨hfr, hz⟩).symm
-  have hgc : ContinuousOn g {p}ᶜ :=
+  have hgc : ContinuousOn g Hᶜ :=
     continuousOn_of_closed_image_cover isClosed_closure hk
       (hbij.image_eq.symm.le.trans (image_mono subset_closure)) hproper
       (continuousOn_const.congr (fun z hz ↦ hgK z hz.1))
@@ -132,23 +134,41 @@ theorem inter_nonempty_of_mem_connectedComponentIn_boundary_image
       have hwa : w ∉ A := fun hw' ↦ hz ⟨w, ⟨hw', subset_closure hw⟩, rfl⟩
       rw [hgf w (hdS hw), ha0 hwa]
       exact Circle.exp_zero.symm
-  obtain ⟨L, hl, heL⟩ := exists_circle_lift_of_tendsto_cobounded hgc ht
-  have h₁ (z : ℂ) (hz : z ∈ K \ {p}) : Circle.exp (L z) = 1 :=
+  obtain ⟨L, hl, heL⟩ := hlift g hgc ht
+  have h₁ (z : ℂ) (hz : z ∈ K \ H) : Circle.exp (L z) = 1 :=
     (heL hz.2).trans (hgK _ hz.1)
   have h₂ (z : X) (hz : z ∈ S) : Circle.exp ((L ∘ F) z - v z) = 1 := by
     rw [Circle.exp_sub, Function.comp_apply, show Circle.exp (L (F z)) = g (F z) from heL hz.2,
       hgf z hz, div_self']
-  have hT := connectedComponentIn_subset (K \ {p}) (F x)
+  have hT := connectedComponentIn_subset (K \ H) (F x)
   have heq := Circle.isCoveringMap_exp.constOn_of_comp isPreconnected_connectedComponentIn
-    (hl.mono (hT.trans (show K \ {p} ⊆ {p}ᶜ from fun _ h ↦ h.2)))
+    (hl.mono (hT.trans (show K \ H ⊆ Hᶜ from fun _ h ↦ h.2)))
     (fun a ha b hb ↦ (h₁ a (hT ha)).trans (h₁ b (hT hb)).symm)
-    (mem_connectedComponentIn (show F x ∈ K \ {p} from ⟨hm hx.1, hx.2.2⟩)) hconn
+    (mem_connectedComponentIn (show F x ∈ K \ H from ⟨hm hx.1, hx.2.2⟩)) hconn
   have hlF := hl.comp (hf.mono (show S ⊆ closure D from inter_subset_left)) (fun _ h ↦ h.2)
   have hdif := Circle.isCoveringMap_exp.constOn_of_comp hS (hlF.sub hv)
     (fun a ha b hb ↦ (h₂ a ha).trans (h₂ b hb).symm) hx.2 hy.2
   change L (F x) - v x = L (F y) - v y at hdif
   rw [heq] at hdif
   exact hxy (sub_right_injective hdif)
+
+/-- Two boundary points cannot be separated in the punctured boundary
+by a relatively clopen partition if their images are in a common
+component of the punctured omitted set. -/
+theorem inter_nonempty_of_mem_connectedComponentIn_boundary_image
+    (hd : IsPreconnected D) (hb : IsBounded (frontier D))
+    (hf : ContinuousOn F (closure D))
+    (hproper : ∀ A ⊆ closure D, IsClosed A → IsClosed (F '' A))
+    (hk : IsClosed K) (hbij : BijOn F D Kᶜ) (hm : MapsTo F (frontier D) K)
+    (hp : p ∈ K) {C E : Set X} (hc : IsClosed C) (he' : IsClosed E)
+    (hsub : frontier D \ F ⁻¹' {p} ⊆ C ∪ E)
+    {x y : X} (hx : x ∈ frontier D \ F ⁻¹' {p}) (hxc : x ∈ C)
+    (hy : y ∈ frontier D \ F ⁻¹' {p}) (hye : y ∈ E)
+    (hconn : F y ∈ connectedComponentIn (K \ {p}) (F x)) :
+    ((frontier D \ F ⁻¹' {p}) ∩ (C ∩ E)).Nonempty :=
+  inter_nonempty_of_mem_connectedComponentIn_boundary_image_of_lifts hd hb hf hproper hk hbij hm
+    (singleton_subset_iff.mpr hp) (hasCircleLiftsAtInfinity_singleton p) hc he' hsub hx hxc hy hye
+    hconn
 
 /-- If the omitted set remains preconnected after deleting a point,
 the parametrising boundary remains preconnected after deleting the whole

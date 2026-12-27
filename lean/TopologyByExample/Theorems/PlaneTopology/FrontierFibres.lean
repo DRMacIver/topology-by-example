@@ -60,6 +60,40 @@ theorem mem_connectedComponentIn_of_inter_nonempty
 variable {X : Type*} [MetricSpace X] [ProperSpace X] {D : Set X}
   [LocallyConnectedSpace (frontier D)] {F : X → ℂ} {K : Set ℂ}
 
+/-- A closed subset admitting circle lifts at infinity can be deleted
+together with its whole preimage on the parametrising frontier. Components
+on the remaining frontier correspond to components of the remaining
+omitted set which meet the boundary image. -/
+theorem mem_connectedComponentIn_frontier_sdiff_preimage_iff_of_lifts
+    (hd : IsPreconnected D) (hb : IsBounded (frontier D))
+    (hf : ContinuousOn F (closure D))
+    (hproper : ∀ A ⊆ closure D, IsClosed A → IsClosed (F '' A))
+    (hk : IsClosed K) (hbij : BijOn F D Kᶜ) (hm : MapsTo F (frontier D) K)
+    {H : Set ℂ} (hHK : H ⊆ K) (hH : IsClosed H) (hlift : HasCircleLiftsAtInfinity H)
+    {x y : X}
+    (hx : x ∈ frontier D \ F ⁻¹' H) (hy : y ∈ frontier D \ F ⁻¹' H) :
+    y ∈ connectedComponentIn (frontier D \ F ⁻¹' H) x ↔
+      F y ∈ connectedComponentIn (K \ H) (F x) := by
+  let S := frontier D \ F ⁻¹' H
+  have hsub : S ⊆ frontier D := sdiff_subset
+  have hc := hf.mono (frontier_subset_closure (s := D))
+  constructor
+  · intro h
+    have hmaps : MapsTo F S (K \ H) := fun _ hz ↦ ⟨hm hz.1, hz.2⟩
+    exact connectedComponentIn_mono _ hmaps.image_subset
+      ((hc.mono hsub).image_connectedComponentIn_subset hx (mem_image_of_mem F h))
+  · intro h
+    have ho : IsOpen ((Subtype.val : frontier D → X) ⁻¹' S) := by
+      have he : (Subtype.val : frontier D → X) ⁻¹' S =
+          (frontier D).domRestrict F ⁻¹' Hᶜ :=
+        Set.ext fun z ↦ ⟨fun hz ↦ hz.2, fun hz ↦ ⟨z.property, hz⟩⟩
+      rw [he]
+      exact hH.isOpen_compl.preimage hc.domRestrict
+    have : LocallyConnectedSpace S := (IsOpenEmbedding.inclusion hsub ho).locallyConnectedSpace
+    exact mem_connectedComponentIn_of_inter_nonempty hx hy fun _ _ ha he hsub hxa hye ↦
+      inter_nonempty_of_mem_connectedComponentIn_boundary_image_of_lifts hd hb hf hproper
+        hk hbij hm hHK hlift ha he hsub hx hxa hy hye h
+
 /-- For a locally connected parametrising boundary, two points outside
 the deleted fibre lie in a common remaining component precisely when
 their images lie in a common component of the punctured omitted set. -/
@@ -71,26 +105,9 @@ theorem mem_connectedComponentIn_frontier_sdiff_preimage_iff
     {p : ℂ} (hp : p ∈ K) {x y : X}
     (hx : x ∈ frontier D \ F ⁻¹' {p}) (hy : y ∈ frontier D \ F ⁻¹' {p}) :
     y ∈ connectedComponentIn (frontier D \ F ⁻¹' {p}) x ↔
-      F y ∈ connectedComponentIn (K \ {p}) (F x) := by
-  let S := frontier D \ F ⁻¹' {p}
-  have hsub : S ⊆ frontier D := sdiff_subset
-  have hc := hf.mono (frontier_subset_closure (s := D))
-  constructor
-  · intro h
-    have hmaps : MapsTo F S (K \ {p}) := fun _ hz ↦ ⟨hm hz.1, hz.2⟩
-    exact connectedComponentIn_mono _ hmaps.image_subset
-      ((hc.mono hsub).image_connectedComponentIn_subset hx (mem_image_of_mem F h))
-  · intro h
-    have ho : IsOpen ((Subtype.val : frontier D → X) ⁻¹' S) := by
-      have he : (Subtype.val : frontier D → X) ⁻¹' S =
-          (frontier D).domRestrict F ⁻¹' {p}ᶜ :=
-        Set.ext fun z ↦ ⟨fun hz ↦ hz.2, fun hz ↦ ⟨z.property, hz⟩⟩
-      rw [he]
-      exact isClosed_singleton.isOpen_compl.preimage hc.domRestrict
-    have : LocallyConnectedSpace S := (IsOpenEmbedding.inclusion hsub ho).locallyConnectedSpace
-    exact mem_connectedComponentIn_of_inter_nonempty hx hy fun _ _ ha he hsub hxa hye ↦
-      inter_nonempty_of_mem_connectedComponentIn_boundary_image hd hb hf hproper hk hbij hm
-        hp ha he hsub hx hxa hy hye h
+      F y ∈ connectedComponentIn (K \ {p}) (F x) :=
+  mem_connectedComponentIn_frontier_sdiff_preimage_iff_of_lifts hd hb hf hproper hk hbij hm
+    (singleton_subset_iff.mpr hp) isClosed_singleton (hasCircleLiftsAtInfinity_singleton p) hx hy
 
 /-- Deleting a fibre partitions the source frontier by pulling back the
 components of the punctured omitted set. -/
