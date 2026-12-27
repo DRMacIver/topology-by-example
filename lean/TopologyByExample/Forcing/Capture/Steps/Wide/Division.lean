@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Product.Filters
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Projection
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 
 /-!
 # Splitting the preparation into two independent factors

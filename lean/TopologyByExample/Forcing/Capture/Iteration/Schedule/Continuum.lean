@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Numbers
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # The continuum and the power of the first uncountable cardinal

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Ideal
+public import TopologyByExample.Forcing.Boolean.Tukey
 
 /-!
 # Four cardinal characteristics of a Boolean-valued ideal

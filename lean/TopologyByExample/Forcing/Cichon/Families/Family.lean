@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer006
+public import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Internal families of Baire reals

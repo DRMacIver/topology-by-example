@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Frozen
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Route
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Simultaneous
 
 /-!

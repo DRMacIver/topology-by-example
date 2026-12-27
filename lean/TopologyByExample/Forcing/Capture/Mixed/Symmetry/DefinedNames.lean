@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Language
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Transport
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
-import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
-import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Names for sets which are defined in every extension

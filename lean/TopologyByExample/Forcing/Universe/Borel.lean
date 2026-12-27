@@ -7,17 +7,11 @@ module
 
 public import TopologyByExample.Forcing.Bridge.BorelIn
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer011
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.Proper.Laver
-import TopologyByExample.Forcing.Examples.RandomModel
 import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Order.Interval.Set.Infinite
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Counterexamples to Borel's conjecture inside a transitive model

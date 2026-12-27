@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.TowerAutomorphisms.Meaning
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import TopologyByExample.Forcing.IndependentSplitting.GenericBook
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

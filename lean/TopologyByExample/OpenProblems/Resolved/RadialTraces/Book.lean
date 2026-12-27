@@ -5,10 +5,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Iteration
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Property
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerQSet.Book
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Bookkeeping for growth families

@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.MillerModels.GroupingModels
 public import TopologyByExample.Forcing.MillerModels.UltraApproximation
-import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.JointProfiles.NoPartition
-import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.MillerModels.BigFamilyGrouping
 import TopologyByExample.Forcing.MillerModels.CollapseModels

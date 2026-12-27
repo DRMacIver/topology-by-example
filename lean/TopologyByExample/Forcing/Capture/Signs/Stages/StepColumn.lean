@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StageModel
+public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.BorelLabels
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideTable
+public import TopologyByExample.Forcing.Capture.Signs.Stages.StageModel
 
 /-!
 # One step of the signed iteration

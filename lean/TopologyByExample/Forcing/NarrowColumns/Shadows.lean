@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.NarrowColumns.Pseudo
 public import TopologyByExample.Forcing.OpenColouringRow.NamedSlices
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

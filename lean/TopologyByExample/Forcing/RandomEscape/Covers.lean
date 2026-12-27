@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FSRandom.BoundingStep
 public import TopologyByExample.Forcing.RandomEscape.Order
-public import TopologyByExample.Forcing.RandomEscape.Projections
+public import TopologyByExample.Forcing.Square.Poset
 
 /-!
 # Transporting finite covers across an earlier change of bits

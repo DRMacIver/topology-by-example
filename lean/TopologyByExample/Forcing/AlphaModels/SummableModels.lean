@@ -5,24 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MillerModels.Models
 public import TopologyByExample.Forcing.AlphaModels.SummableReals
-public import TopologyByExample.Forcing.AlphaModels.HittingIn
-public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.MillerModels.Models
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.AlphaModels.FairGround
+import TopologyByExample.Forcing.AlphaModels.FairMixed
 import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.AlphaModels.FairGround
-import TopologyByExample.Forcing.AlphaModels.FairMixed
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Models with a small splitting number and without small hitting subfamilies

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.FixedLimit
 public import TopologyByExample.Forcing.ProperPreservation.Tests
-public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
+public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorLift
 import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!

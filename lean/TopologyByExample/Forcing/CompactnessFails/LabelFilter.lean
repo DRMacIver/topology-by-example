@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Apply
-public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.CompactnessFails.LabelBook
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.LongMixedTower.WideNames
+public import TopologyByExample.Forcing.QSetIteration.Apply
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # Filters and `Q`-sets from the iteration with labels

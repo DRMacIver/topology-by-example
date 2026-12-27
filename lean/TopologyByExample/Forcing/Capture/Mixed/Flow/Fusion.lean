@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Flow.Thread
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Detection
 
 /-!
 # Forcing all choices along a branch of the mixture

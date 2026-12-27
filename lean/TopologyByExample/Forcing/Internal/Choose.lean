@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Internal.IndexedSelector
-import TopologyByExample.Forcing.FormulaMeta.ElemTactic
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Choosing witnesses with no prescribed range

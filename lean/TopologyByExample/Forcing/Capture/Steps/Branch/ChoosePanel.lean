@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.PanelTest
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Initial
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Run
+public import TopologyByExample.Forcing.Capture.Steps.Branch.FamilyTest
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Lists
 import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
-import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
 import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.FormulaMeta.Substitution
 import TopologyByExample.Forcing.Internal.Choose
 
 /-!

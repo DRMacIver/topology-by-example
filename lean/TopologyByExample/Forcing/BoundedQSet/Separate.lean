@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Hereditary
-public import TopologyByExample.Forcing.BoundedQSet.Slalom
+public import TopologyByExample.Forcing.BoundedQSet.Decide
 public import TopologyByExample.Forcing.BoundedQSet.QSet
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 
 /-!
 # The generic function separates

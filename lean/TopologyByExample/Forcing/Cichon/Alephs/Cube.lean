@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Alephs.Edges
+public import TopologyByExample.Forcing.Cichon.Reflection.Patterns
 
 /-!
 # The 512 patterns in one generic extension

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Source
-import TopologyByExample.Forcing.Internal.CountableSubsets
 import TopologyByExample.Forcing.Internal.ProjectionSize
 import TopologyByExample.Forcing.QSetIteration.Truth
 

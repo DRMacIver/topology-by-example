@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!

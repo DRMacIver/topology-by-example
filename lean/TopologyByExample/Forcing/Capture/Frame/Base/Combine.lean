@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Positive
+public import TopologyByExample.Forcing.Capture.Frame.Base.Uniform
 
 /-!
 # Adjoining measurable answers to a scheme

@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.StageLists
-public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
-public import TopologyByExample.Forcing.SequentialModels.FreeSteps
-public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.FarRelationRows.Guess
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.SequentialModels.CodedOrder
+public import TopologyByExample.Forcing.SequentialModels.FreeSteps
 import TopologyByExample.Forcing.Unpredictable.Extend
 
 /-!

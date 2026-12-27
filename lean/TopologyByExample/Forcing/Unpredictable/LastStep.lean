@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Unpredictable.Joint
-import TopologyByExample.Forcing.Unpredictable.Principle
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.PowerCollapse.Sequences
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.ProperModels.Cohen
 
 /-!
 # The unpredictability principle after the last step

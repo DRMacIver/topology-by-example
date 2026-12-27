@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer029
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 
 /-!
 # Internal injections between Baire space and the powerset of ω

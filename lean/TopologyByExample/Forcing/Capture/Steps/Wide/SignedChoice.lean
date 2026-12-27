@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Signed
 public import TopologyByExample.Forcing.Capture.Steps.Wide.SignedCone
 public import TopologyByExample.Forcing.Capture.Steps.Wide.TreeChoice
-public import TopologyByExample.Forcing.FormulaMeta.Parameters
-public import TopologyByExample.Forcing.Internal.Choose
 
 /-!
 # Assigning signed panels to branch requests

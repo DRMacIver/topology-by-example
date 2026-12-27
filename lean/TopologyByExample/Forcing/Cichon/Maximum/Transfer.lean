@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Collapse.Aleph
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Laws
+public import TopologyByExample.Forcing.Cichon.InternalNull.Laws
 public import TopologyByExample.Forcing.Cichon.Maximum.Exact
-public import TopologyByExample.Forcing.Cichon.Diagram.Diagram
 
 /-!
 # Transferring the full diagram to every generic

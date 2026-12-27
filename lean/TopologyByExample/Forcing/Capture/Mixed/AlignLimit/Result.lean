@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Choices
+public import TopologyByExample.Forcing.Capture.Mixed.Flow.Fusion
 
 /-!
 # The fused condition aligns the two traces

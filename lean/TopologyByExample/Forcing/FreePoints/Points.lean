@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.PointFamilies.Internal
-import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.FiniteBound
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability

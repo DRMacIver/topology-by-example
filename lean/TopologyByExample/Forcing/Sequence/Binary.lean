@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 public import TopologyByExample.Forcing.Examples.RandomModel
 public import TopologyByExample.Forcing.Sequence.Finite
 import Mathlib.Data.Set.Finite.Powerset

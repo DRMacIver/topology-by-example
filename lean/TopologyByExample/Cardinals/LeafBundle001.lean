@@ -13,27 +13,26 @@ public import TopologyByExample.Cardinals.StandardNovakDouble
 public import TopologyByExample.Cardinals.StandardOrdered
 public import TopologyByExample.Cardinals.StandardPlank
 public import TopologyByExample.Forcing.Examples.JointBucketD
-public import TopologyByExample.Forcing.Layer026
-import all TopologyByExample.Operators.DuplicateTransfers
-import all TopologyByExample.Spaces.CountableCoreProfile
-import all TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.LongLexicographicProduct
 public import TopologyByExample.Spaces.NoetherianMAD
-import all TopologyByExample.Spaces.NoetherianMAD
-import all TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.ScaleDcpo
-import all TopologyByExample.Spaces.ScaleDcpo
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.SparseGapGrid
-import all TopologyByExample.Spaces.SparseGapGrid
-import all TopologyByExample.Spaces.SparseTwin023
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 import TopologyByExample.Theorems.MediumCluster9MainClosures
+import all TopologyByExample.Operators.DuplicateTransfers
+import all TopologyByExample.Spaces.CountableCoreProfile
+import all TopologyByExample.Spaces.DomainTheorySpaces
+import all TopologyByExample.Spaces.NoetherianMAD
+import all TopologyByExample.Spaces.NovakCofiniteExtension
+import all TopologyByExample.Spaces.ScaleDcpo
+import all TopologyByExample.Spaces.SparseGapGrid
+import all TopologyByExample.Spaces.SparseTwin023
 
 /-!
 # `TopologyByExample.Cardinals.LeafBundle001`

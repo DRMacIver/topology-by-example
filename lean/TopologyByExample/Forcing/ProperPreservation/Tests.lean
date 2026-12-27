@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
+public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

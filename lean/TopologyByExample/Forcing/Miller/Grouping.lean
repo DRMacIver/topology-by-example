@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.Miller.Graft
 public import TopologyByExample.Forcing.Miller.Real
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # The Miller real groups the intervals of the ground model

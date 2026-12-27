@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Ordinary
-public import TopologyByExample.Forcing.CreatureQSet.Thin
-public import TopologyByExample.Forcing.CreatureQSet.Slaloms
-public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+public import TopologyByExample.Forcing.Capture.Frame.Base.Reach
+public import TopologyByExample.Forcing.CreatureQSet.Poset
 import Mathlib.Order.Filter.Finite
 
 /-!

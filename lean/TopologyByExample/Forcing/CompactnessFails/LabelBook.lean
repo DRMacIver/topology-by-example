@@ -5,21 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerSouslin.Admissible
+public import TopologyByExample.Forcing.LongMixedTower.WidePad
+public import TopologyByExample.Forcing.LongMixedTower.WideStages
 public import TopologyByExample.Forcing.QSetIteration.Class
 public import TopologyByExample.Forcing.RandomTreeIteration.Copy
-public import TopologyByExample.Forcing.RandomTreeIteration.Step
-public import TopologyByExample.Forcing.LongMixedTower.WideNames
-public import TopologyByExample.Forcing.LongMixedTower.WidePad
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.HechlerQSet.Poset
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.LongMixedTower.WideParam
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.IndependentSplitting.StageFormula
+import TopologyByExample.Forcing.LongMixedTower.WideParam
 import TopologyByExample.Forcing.QSetIteration.Model
 
 /-!

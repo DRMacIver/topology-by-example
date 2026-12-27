@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # The Laver property for functions which are bounded somewhere

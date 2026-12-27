@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Transition.Quiet
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Step
+public import TopologyByExample.Forcing.Capture.Mixed.Masters.NoNew
+public import TopologyByExample.Forcing.Capture.Mixed.Preserve.Product
 public import TopologyByExample.Forcing.Capture.Mixed.Targets.Order
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Quiet
 
 /-!
 # The recipe for marking all compatible trees

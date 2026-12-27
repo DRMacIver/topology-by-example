@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidePoint
-public import TopologyByExample.Forcing.Capture.Signs.Letters.NamedPatterns
 public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
 public import TopologyByExample.Forcing.Capture.Frame.Events.OpenVariables
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.DenseBorel
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.AssignedVariable
+public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidePoint
+public import TopologyByExample.Forcing.Capture.Signs.Letters.NamedPatterns
 
 /-!
 # Joint readings on the last forcing

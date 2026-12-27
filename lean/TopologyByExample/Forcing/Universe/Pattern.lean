@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Rows
 
 /-!
 # The sixteen cells of universes with a large continuum and a small tower number

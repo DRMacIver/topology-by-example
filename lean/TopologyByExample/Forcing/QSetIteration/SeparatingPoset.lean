@@ -7,12 +7,11 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Universe.QSet
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # The poset making a set of reals relatively `F_σ`

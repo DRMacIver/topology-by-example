@@ -6,7 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.BadReading
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.OpenProblems.Resolved.TightModel.BasisName
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Labels
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Truth
 
 /-!
 # Globally valid readings and the larger model test

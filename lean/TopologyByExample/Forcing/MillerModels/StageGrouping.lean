@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.Miller.Grouping
-public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 
 /-!
 # Reflecting families of sets with late intervals to a stage of an iteration

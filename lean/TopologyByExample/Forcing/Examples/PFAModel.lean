@@ -6,8 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Examples.PFAModelCore
 public import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+public import TopologyByExample.Forcing.Examples.PFAModelCore
+public import TopologyByExample.Forcing.LargeCardinals.Laver.Diamond
+public import TopologyByExample.Forcing.Sentences.Cardinals
+public import TopologyByExample.Forcing.Sentences.Reals
 
 /-!
 # Model 12: Baumgartner's Consistency of Full `PFA` from a Supercompact Cardinal

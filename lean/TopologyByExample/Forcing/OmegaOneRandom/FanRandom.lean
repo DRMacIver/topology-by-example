@@ -5,16 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.OmegaOneRandom.Fans
 public import TopologyByExample.Forcing.RandomSouslin.Random
-import TopologyByExample.Forcing.OmegaOneRandom.FanName
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Sets
-import TopologyByExample.Forcing.PartitionTight.Switch
-import TopologyByExample.Forcing.RandomSouslin.Destroy
-import TopologyByExample.Forcing.RandomSouslin.Points
 import Mathlib.Algebra.Order.Field.GeomSum
+import TopologyByExample.Forcing.OmegaOneRandom.FanName
+import TopologyByExample.Forcing.PartitionTight.Sets
+import TopologyByExample.Forcing.RandomSouslin.Points
 import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!

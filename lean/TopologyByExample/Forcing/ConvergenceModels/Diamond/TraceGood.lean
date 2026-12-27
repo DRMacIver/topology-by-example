@@ -5,12 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Quotient
-public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
 public import TopologyByExample.Forcing.Unpredictable.Extend
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Conditions which meet external sets of conditions of a submodel

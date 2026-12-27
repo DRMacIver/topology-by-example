@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OmegaOneRandom.Common
+public import TopologyByExample.Forcing.OmegaOneRandom.Meagre
 public import TopologyByExample.Forcing.RandomTrees.GroundModels
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Random reals over the Miller model, without Souslin trees

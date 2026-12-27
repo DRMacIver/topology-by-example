@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Size
-public import TopologyByExample.Forcing.Layer009
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

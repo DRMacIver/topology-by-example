@@ -6,11 +6,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.CH
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Stages
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.SmallFamilies
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # The power gap for iterations with common labels

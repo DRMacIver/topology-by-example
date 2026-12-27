@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.EfimovTree.Refine
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Families with levels which are cofinal in a limit

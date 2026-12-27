@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.ForcingFamily
 public import TopologyByExample.Forcing.Boolean.Reading.NiceName
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.ForcingFamily
 import TopologyByExample.Forcing.Boolean.Expressions
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Recursion across different generic extensions

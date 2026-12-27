@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Joint.Observe
-public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
-import TopologyByExample.Forcing.Boolean.Extension
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Examples.MartinAxiom
 

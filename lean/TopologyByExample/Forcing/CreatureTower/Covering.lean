@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Universe.AllLargePower
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.Examples.CichonInternal
+import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Nodes
 import TopologyByExample.Forcing.Proper.LaverDecision
+import TopologyByExample.Forcing.Universe.AllLargePower
 import TopologyByExample.Forcing.Universe.QSet
-import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # The tower number and coverings by meagre sets

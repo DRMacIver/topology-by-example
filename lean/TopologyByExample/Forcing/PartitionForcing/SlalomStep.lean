@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitCofinal
 public import TopologyByExample.Forcing.PartitionForcing.Approx
-import TopologyByExample.Forcing.PPoint.LimitDense
 import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!

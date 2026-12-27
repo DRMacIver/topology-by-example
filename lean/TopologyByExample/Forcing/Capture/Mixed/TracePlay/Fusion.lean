@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Detection
 public import TopologyByExample.Forcing.Capture.Mixed.TracePlay.Path
 
 /-!

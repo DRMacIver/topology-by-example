@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterLaver.Poset
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.HechlerQSet.Separate
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Universe.QSet
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Filter-Laver forcing fills its family

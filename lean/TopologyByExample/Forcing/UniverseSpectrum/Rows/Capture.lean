@@ -5,15 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
+public import TopologyByExample.Forcing.AddOmegaOne.Bounds
 public import TopologyByExample.Forcing.Boolean.Lottery.Selection
+public import TopologyByExample.Forcing.Boolean.Steps
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 import TopologyByExample.Forcing.Capture.Mixed.Final.Models
 import TopologyByExample.Forcing.Capture.Models.QSetNoTree
 import TopologyByExample.Forcing.Capture.Models.SignedNoTree
 import TopologyByExample.Forcing.Capture.Models.Trees
 import TopologyByExample.Forcing.Capture.Signs.Small.Model
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.PowerCollapse.Realised
 import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Sentence
 

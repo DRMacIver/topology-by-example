@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.ArithmeticMove
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointPositions
+public import TopologyByExample.Forcing.Capture.Signs.Small.Pieces
+public import TopologyByExample.Forcing.Capture.Signs.Small.Reindex
 public import TopologyByExample.Forcing.Capture.Signs.Small.SampleTests
-public import TopologyByExample.Forcing.Capture.Signs.Small.Motive
 
 /-!
 # Joint requests on a common basis

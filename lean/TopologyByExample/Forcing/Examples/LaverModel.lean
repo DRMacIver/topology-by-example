@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Iteration.SmallFamilies
 public import TopologyByExample.Forcing.Proper.Laver
+import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 
 /-!
 # Model 11: The Laver Model (Pure `Con(ZFC)`)

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Covering
 public import TopologyByExample.Forcing.Capture.Steps.Wide.JointTest
-public import TopologyByExample.Forcing.Capture.Steps.Wide.OrdersLift
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Response
 
 /-!

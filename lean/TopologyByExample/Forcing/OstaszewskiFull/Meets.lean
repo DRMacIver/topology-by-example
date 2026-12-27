@@ -7,11 +7,9 @@ module
 
 
 
-public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.OstaszewskiFull.Usable
+public import TopologyByExample.Forcing.PartitionForcing.Poset
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Posets which meet dense subsets of countable elementary submodels

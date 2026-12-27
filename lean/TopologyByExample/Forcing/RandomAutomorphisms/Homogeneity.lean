@@ -8,17 +8,10 @@ module
 public import TopologyByExample.Forcing.ColumnModels.RandomValues
 public import TopologyByExample.Forcing.RandomAutomorphisms.CoinMaps
 import TopologyByExample.Forcing.Boolean.Measure
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Unpredictable.Extend
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
-import TopologyByExample.Forcing.RandomExtension.PartitionReading
-import TopologyByExample.Forcing.RandomSouslin.QSet
-import TopologyByExample.Forcing.RandomSouslin.Random
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.RandomSouslin.QSet
+import TopologyByExample.Forcing.Unpredictable.Extend
 
 /-!
 # Homogeneity of random forcing

@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Protection
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Schedule
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Thin
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Product
 
 /-!

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.GermTables
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigurationReading
 public import TopologyByExample.Forcing.Capture.Steps.Cone.ElementReading
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Tests

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Atomic
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Eventual
-public import TopologyByExample.Forcing.Capture.Frame.Traces.Letters
 
 /-!
 # Eventual inclusion in a list as a Borel test

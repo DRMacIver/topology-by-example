@@ -9,19 +9,15 @@ public import TopologyByExample.Forcing.InternalForms.Splitting
 public import TopologyByExample.Forcing.LargeMASplitting.Splitting
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.LargeMASplitting.Model
-import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.Precaliber.MartinAxiom
+import TopologyByExample.Forcing.RestrictedMartin.CoverValues
+import TopologyByExample.Forcing.RestrictedMartin.PowerExtension
 import TopologyByExample.Forcing.SmallSplitting.CohenSplitting
 import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
 import TopologyByExample.Forcing.SmallSplitting.Model
-import TopologyByExample.Forcing.Universe.AllLargePower
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.RestrictedMartin.CoverValues
-import TopologyByExample.Forcing.RestrictedMartin.PowerExtension
-import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # Large characteristics, `2^ℵ₁ > 𝔠`, a Souslin tree and a small splitting number

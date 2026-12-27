@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Filled
+public import TopologyByExample.Forcing.Capture.Signs.Germs.CutDiagram
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Gaps
 
 /-!

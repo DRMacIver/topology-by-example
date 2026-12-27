@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.QObstacles
+public import TopologyByExample.Forcing.CreatureQSet.Thin
 import Mathlib.Order.Filter.Finite
 
 /-!

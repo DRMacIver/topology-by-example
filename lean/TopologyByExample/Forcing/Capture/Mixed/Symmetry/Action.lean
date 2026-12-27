@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Transport
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Preparation
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # Permutation action on the symmetric preparation

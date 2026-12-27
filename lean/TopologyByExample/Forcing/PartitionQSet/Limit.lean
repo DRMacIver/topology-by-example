@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionQSet.Moves
-public import TopologyByExample.Forcing.PartitionTight.Reading
-import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # The limit of the stages

@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.TreeIterand
-public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.FarRelationRows.CopyForm
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

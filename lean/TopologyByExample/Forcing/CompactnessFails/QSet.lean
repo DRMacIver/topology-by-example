@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.CompactnessFails.Ground
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.Universe.Partition

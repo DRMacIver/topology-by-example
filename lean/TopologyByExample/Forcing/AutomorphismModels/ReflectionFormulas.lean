@@ -5,14 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AutomorphismModels.Reflect
-public import TopologyByExample.Forcing.AutomorphismModels.GluingNames
-public import TopologyByExample.Forcing.AutomorphismModels.LocalRows
-public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
-import TopologyByExample.Forcing.Unpredictable.Relation
-import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
+public import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 
 /-!
 # First-order formulas for lifted automorphisms

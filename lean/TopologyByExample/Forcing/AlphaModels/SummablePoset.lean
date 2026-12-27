@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.StringMeasure.Weight
 public import TopologyByExample.Forcing.AlphaModels.RealPoset
 
 /-!

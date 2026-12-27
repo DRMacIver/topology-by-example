@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StepNames
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanLabels
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ConeColumns
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LabelTableName
+public import TopologyByExample.Forcing.Capture.Signs.Stages.StepNames
 public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeColumn
+public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnLift
+public import TopologyByExample.Forcing.Capture.Steps.Wide.ConeColumns
+public import TopologyByExample.Forcing.Capture.Steps.Wide.FanLabels
 
 /-!
 # Choosing the names for one step of the signed iteration

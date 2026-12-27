@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer026
+public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.Constructible.Condensation
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import TopologyByExample.Forcing.PPoint.Recursion
 
 /-!
 # The order of a Souslin tree on countable ordinals

@@ -5,7 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Product.Extension
+public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Tail
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pattern
 public import TopologyByExample.Forcing.Capture.Iteration.Succ.Freeze
+public import TopologyByExample.Forcing.Capture.Iteration.Succ.Support
 
 /-!
 # Reading supported truth by a Borel event

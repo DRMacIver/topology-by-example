@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Approx
 public import TopologyByExample.Forcing.PartitionForcing.SlalomStep
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
+public import TopologyByExample.Forcing.ProperPreservation.Approx
 
 /-!
 # One step in the construction of a named slalom at a limit stage

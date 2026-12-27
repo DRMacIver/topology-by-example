@@ -5,17 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.CoherentNormality.Internal
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.CoherentTree.Models
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.SouslinExtension.QSet
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CoherentNormality.Colouring
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
+import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # A model of the colouring principle and the separation principle

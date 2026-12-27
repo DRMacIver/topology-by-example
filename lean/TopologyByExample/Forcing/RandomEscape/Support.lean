@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.TreeSpec
-import TopologyByExample.Forcing.PPoint.Recursion
+import TopologyByExample.Forcing.AddOmegaTwo.Closed
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
+import TopologyByExample.Forcing.PPoint.Recursion
 
 /-!
 # Hereditary supports for the finite-support random iteration

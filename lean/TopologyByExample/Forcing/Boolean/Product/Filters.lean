@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Name
+public import TopologyByExample.Forcing.Poset.Product
 
 /-!
 # Products of filters and names

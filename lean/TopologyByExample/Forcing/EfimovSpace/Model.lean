@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.EfimovSpace.Internal
 public import TopologyByExample.Forcing.EfimovSpace.Separate
-import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.EfimovTree.Refl
 
 /-!
 # The last model has a system of nodes with refinements

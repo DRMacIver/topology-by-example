@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Outer
+public import TopologyByExample.Forcing.Capture.Signs.Small.Specify
 
 /-!
 # A sequence of trials at one threshold

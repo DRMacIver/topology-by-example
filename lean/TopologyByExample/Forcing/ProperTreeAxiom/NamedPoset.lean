@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
-import TopologyByExample.Forcing.ProperTreeAxiom.Cardinals
-import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Iteration.NamedPoset
 public import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 public import TopologyByExample.Forcing.ProperTreeAxiom.ThinKeeps
 import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.Iteration.NamedPoset
+import TopologyByExample.Forcing.ProperTreeAxiom.Cardinals
+import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 
 /-!
 # Names for posets for open colourings which keep a Souslin tree

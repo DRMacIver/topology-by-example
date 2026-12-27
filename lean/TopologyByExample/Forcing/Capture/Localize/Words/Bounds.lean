@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Localize.Lists.Names
 public import TopologyByExample.Forcing.Capture.Localize.Words.Pure
 
 /-!

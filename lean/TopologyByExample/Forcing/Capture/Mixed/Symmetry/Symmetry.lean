@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Invariance
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Source
-import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Bounding
 
 /-!

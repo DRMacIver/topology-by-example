@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomSplitting.Strong
-import TopologyByExample.Forcing.Layer020
-import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # The uniform covering property and linked orders

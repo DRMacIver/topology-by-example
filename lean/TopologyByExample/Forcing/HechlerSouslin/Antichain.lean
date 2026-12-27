@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Specialise
-import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # The auxiliary order of a Souslin tree has no uncountable antichain

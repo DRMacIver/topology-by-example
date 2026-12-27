@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FSRandom.Model
+public import TopologyByExample.Forcing.RandomEscape.Extension
 public import TopologyByExample.Forcing.SplittingCompacta.Iteration
-public import TopologyByExample.Forcing.RandomEscape.Model
 public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
-import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.LargePower.Models
-import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 

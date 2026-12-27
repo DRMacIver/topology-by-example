@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Campaign
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Substitute
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Switch
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
-import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # Reading shifted branches by positive labels

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Diagram.Diagram
 public import TopologyByExample.Forcing.Cichon.Diagram.Labels
 
 /-!

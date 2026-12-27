@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
-public import TopologyByExample.Forcing.FiniteNorm.Iterand
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition

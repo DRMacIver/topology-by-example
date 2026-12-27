@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Germs.CutDiagram
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Stabilize
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Construct
 
 /-!
 # The empty parts of the chart as a family of Boolean events

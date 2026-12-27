@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Step
 public import TopologyByExample.Forcing.QSetIteration.NoNew
 
 /-!

@@ -6,15 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Step
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.SplittingCompacta.Cohen
-import TopologyByExample.Forcing.CohenSymmetry.Names
+import TopologyByExample.Forcing.CohenSymmetry.Bounds
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import TopologyByExample.Forcing.Layer015
+import TopologyByExample.Forcing.PartitionForcing.Width
+import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 
 /-!
 # Testing columns after forcing with a small poset which adds no reals

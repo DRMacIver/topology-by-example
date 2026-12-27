@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.Budget
+public import TopologyByExample.Forcing.Cichon.Reflection.Sequences
 
 /-!
 # A chart for small clopens of Cantor space

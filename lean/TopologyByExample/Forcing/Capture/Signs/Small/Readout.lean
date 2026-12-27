@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Series
+public import TopologyByExample.Forcing.Capture.Signs.Small.Scalar
 
 /-!
 # Reading numerical values stored in a function

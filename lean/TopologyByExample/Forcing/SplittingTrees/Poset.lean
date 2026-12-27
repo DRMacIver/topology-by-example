@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingTrees.Split
-public import TopologyByExample.Forcing.FilterMiller.Calculus
-public import TopologyByExample.Forcing.ProperModels.Bounded
 public import Mathlib.Computability.Primrec.List
+public import TopologyByExample.Forcing.FilterMiller.Reals
 public import TopologyByExample.Forcing.Internal.Naturals
+public import TopologyByExample.Forcing.ProperModels.Bounded
+public import TopologyByExample.Forcing.SplittingTrees.Split
 import TopologyByExample.Forcing.FiniteNorm.Definable
 
 /-!

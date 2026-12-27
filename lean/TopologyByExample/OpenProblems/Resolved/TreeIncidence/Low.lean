@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Packet
-import TopologyByExample.Forcing.Layer020
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Read
 
 /-!
 # Countably many labels exclude only countably many petals

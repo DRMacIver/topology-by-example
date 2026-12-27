@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Interval.Transport
 public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Lists
 
 /-!

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
-import TopologyByExample.Forcing.Layer015
 
 /-!
 # The countable covering property of proper forcing

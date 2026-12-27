@@ -5,18 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Borel
 public import Mathlib.Order.Filter.AtTopBot.Defs
-public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.PartitionTight.Pieces
 public import TopologyByExample.Forcing.PartitionTight.Uniform
+public import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.MeasuredQSet.Codes
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Strings
-import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.RandomGuess.Uniformity
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Families.Internal
-public import TopologyByExample.Forcing.Cichon.Families.Small
+public import TopologyByExample.Forcing.Cichon.Families.RealRead
 
 /-!
 # Real-coded ideals and their four cardinal invariants

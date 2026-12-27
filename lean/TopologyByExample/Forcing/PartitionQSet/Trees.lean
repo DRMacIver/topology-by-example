@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.BoundedQSet.Tree
+public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.PartitionQSet.Preserve
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Souslin trees preserve lines

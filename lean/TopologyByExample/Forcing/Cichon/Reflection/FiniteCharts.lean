@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.Sequences
+public import TopologyByExample.Forcing.Cichon.Reflection.Charts
 public import TopologyByExample.Forcing.PartitionForcing.Width
 public import TopologyByExample.Forcing.Proper.LaverSlalomFinite
 

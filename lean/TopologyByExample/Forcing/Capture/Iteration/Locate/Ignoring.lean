@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Product.Extension
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Freezing
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Composition
 public import TopologyByExample.Forcing.Capture.Iteration.Succ.Pull
 
 /-!

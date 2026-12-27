@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SymmetricSystems.Poset
+public import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # The main lemma

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FanGuessing.Internal
-public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.ProperPreservation.Localize
+public import TopologyByExample.Forcing.OstaszewskiModels.Runs
+import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!

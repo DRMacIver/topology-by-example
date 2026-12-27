@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.Skolem
 public import TopologyByExample.Forcing.Boolean.Elementary.StationaryHeight
 public import TopologyByExample.Forcing.Boolean.GuidedIter.MasterMarked
 public import TopologyByExample.Forcing.Boolean.GuidedIter.ThreadGeneric
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
-import TopologyByExample.Forcing.Boolean.Elementary.Relations
 import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
-import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
-import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Boolean.Elementary.Relations
 
 /-!
 # Good countable elementary submodels with a generic pattern trace

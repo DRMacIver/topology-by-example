@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
 public import TopologyByExample.Forcing.CompactLSpaces.Tuples
-import TopologyByExample.Forcing.OstaszewskiFull.Steps
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
+public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
 
 /-!
 # Compact L-spaces in bounding extensions

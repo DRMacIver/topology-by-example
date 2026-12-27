@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.Bridge
-public import TopologyByExample.Forcing.EfimovTree.Principle
 public import TopologyByExample.Forcing.EfimovTree.Internal
+public import TopologyByExample.Forcing.EfimovTree.Principle
+public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 import TopologyByExample.Forcing.FanGuessing.Bridge
-import TopologyByExample.Forcing.Layer011
-import TopologyByExample.Forcing.Layer013
-import TopologyByExample.Forcing.Layer014
 
 /-!
 # Tree splittings in the universe

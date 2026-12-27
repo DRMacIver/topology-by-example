@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.RandomSouslin.Points
-public import TopologyByExample.Forcing.PartitionForcing.Rows
 import Mathlib.MeasureTheory.Integral.Indicator
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.RandomSouslin.Cross
-import TopologyByExample.Forcing.RandomSouslin.Destroy
 
 /-!
 # Covers by closed sets in random extensions

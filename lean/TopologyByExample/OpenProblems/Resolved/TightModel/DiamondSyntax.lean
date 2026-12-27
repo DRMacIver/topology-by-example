@@ -6,8 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Transfer
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.LindelofCones.Syntax
 

@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
-public import TopologyByExample.Forcing.TowerAutomorphisms.Merge
+public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.TowerAutomorphisms.Dense
 import TopologyByExample.Forcing.TowerAutomorphisms.Exists
 import TopologyByExample.Forcing.TowerAutomorphisms.Good
 

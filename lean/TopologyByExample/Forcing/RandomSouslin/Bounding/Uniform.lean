@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Keep
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Order
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer010
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Residual
 
 /-!
 # Uniform families of points with thresholds

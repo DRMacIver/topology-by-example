@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reduce
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reflect
-import TopologyByExample.Forcing.PPoint.LimitPairs
 import Mathlib.Tactic.Linarith
 
 /-!

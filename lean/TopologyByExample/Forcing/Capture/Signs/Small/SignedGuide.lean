@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Honour
-public import TopologyByExample.Forcing.Capture.Signs.Small.ReplyConsistency
+public import TopologyByExample.Forcing.Capture.Signs.Small.CloseTemplates
 public import TopologyByExample.Forcing.Capture.Signs.Small.EarlyRecord
+public import TopologyByExample.Forcing.Capture.Signs.Small.Honour
+public import TopologyByExample.Forcing.Capture.Signs.Small.ReplyAgreement
+public import TopologyByExample.Forcing.Capture.Signs.Small.ReplyConsistency
+public import TopologyByExample.Forcing.Capture.Signs.Small.RuleReplies
 
 /-!
 # A guide respecting prescribed signs on a club

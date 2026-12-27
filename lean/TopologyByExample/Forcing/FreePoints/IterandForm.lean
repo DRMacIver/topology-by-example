@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FarRelationRows.CopyForm
 public import TopologyByExample.Forcing.PointFamilies.Internal
 public import TopologyByExample.Forcing.SequentialModels.ForcedFormula
 public import TopologyByExample.Forcing.SequentialModels.LeastOrder
-public import TopologyByExample.Forcing.FarRelationRows.CopyForm
-import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # A formula for orders which add free sets to all point families

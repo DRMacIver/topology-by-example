@@ -6,13 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Step
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.TowerAutomorphisms.Dense
-import TopologyByExample.Forcing.TowerAutomorphisms.Good
+import TopologyByExample.Forcing.TowerAutomorphisms.Chain
 import TopologyByExample.Forcing.TowerAutomorphisms.Follow
+import TopologyByExample.Forcing.TowerAutomorphisms.Good
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
 import TopologyByExample.Forcing.TowerAutomorphisms.Swap
 

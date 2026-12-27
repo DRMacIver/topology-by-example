@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Models
-public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Conclusion
-public import TopologyByExample.Forcing.Internal.Selector
-public import TopologyByExample.Forcing.ProperIteration.Lift
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Table
 
 /-!
 # Isomorphisms on tables and orders

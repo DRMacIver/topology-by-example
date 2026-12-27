@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NarrowColumns.Shadows
 public import TopologyByExample.Forcing.LargeMASplitting.Preserve
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.NarrowColumns.Shadows
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Compatibility traces of conditions with a common tail

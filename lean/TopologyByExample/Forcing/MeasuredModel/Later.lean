@@ -7,15 +7,9 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.Reflect
 public import TopologyByExample.Forcing.PointKept.Cover
-import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredModel.Param
-import TopologyByExample.Forcing.PartitionForcing.Avoid
-import TopologyByExample.Forcing.TestSystems.Quotient
-import TopologyByExample.Forcing.TestSystems.LastValue
-import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!
 # Generic sets which keep a point off the narrow slaloms

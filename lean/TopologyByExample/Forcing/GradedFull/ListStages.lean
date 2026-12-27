@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.GradedFull.WideRow
 public import TopologyByExample.Forcing.GradedFull.LateFull
+public import TopologyByExample.Forcing.GradedFull.Row
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
-import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.HitSystems.Generic
-import TopologyByExample.Forcing.GradedFull.Keep
 
 /-!
 # Iterations with posets which destroy Souslin trees

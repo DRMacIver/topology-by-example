@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionLocalization.Homogeneous
 public import TopologyByExample.Forcing.CreatureQSet.Localize
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.PartitionForcing.Slalom
+public import TopologyByExample.Forcing.PartitionLocalization.Homogeneous
+public import TopologyByExample.Forcing.PartitionLocalization.Model
 
 /-!
 # Localization for the poset of fat trees

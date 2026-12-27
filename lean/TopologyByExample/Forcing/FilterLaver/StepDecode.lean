@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Decode
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import TopologyByExample.Forcing.PartitionForcing.Iterate
+public import TopologyByExample.Forcing.ProperPreservation.Iterate
 import TopologyByExample.Forcing.CreatureTower.Laver
 import TopologyByExample.Forcing.CreatureTower.Souslin
-import TopologyByExample.Forcing.Iteration.Succ
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Towers which are prolonged by different forcings

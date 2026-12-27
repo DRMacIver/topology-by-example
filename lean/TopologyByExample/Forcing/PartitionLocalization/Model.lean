@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionLocalization.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
-public import TopologyByExample.Forcing.ProperIteration.Pic
-import TopologyByExample.Forcing.PartitionTight.Fusion
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.FilterMiller.Param
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.Internal.DependentChoice
+public import TopologyByExample.Forcing.PartitionLocalization.Poset
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.FilterMiller.Param
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # The poset of fat trees is proper and bounding

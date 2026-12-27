@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionQSet.Advance
 public import TopologyByExample.Forcing.PartitionQSet.Tables
-public import TopologyByExample.Forcing.PartitionTight.Relations
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.TreePoset.Promise
 

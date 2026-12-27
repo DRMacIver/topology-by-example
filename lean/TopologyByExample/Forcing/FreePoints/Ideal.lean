@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FreePoints.Boxes
 import TopologyByExample.Forcing.PPoint.Recursion
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 

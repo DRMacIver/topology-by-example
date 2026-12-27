@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Columns
 public import TopologyByExample.Forcing.Capture.Signs.Small.Events
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import TopologyByExample.Forcing.CreatureModel.Covering
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.MixedIteration.Basic
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # Preservation of small meagre covers

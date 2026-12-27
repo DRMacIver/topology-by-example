@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.MathiasGround
+public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 public import TopologyByExample.Forcing.ShortMathias.Model
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.MathiasGround
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

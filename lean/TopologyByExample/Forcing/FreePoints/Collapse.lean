@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.PointFamilies.Internal
 import TopologyByExample.Forcing.FarRelationRows.Collapse
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer008
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Point families after a collapse

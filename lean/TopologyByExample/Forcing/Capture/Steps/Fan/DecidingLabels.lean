@@ -5,6 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.PartialGraph
+public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Frame
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Successor
 public import TopologyByExample.Forcing.Capture.Steps.Fan.ParameterLabels
 
 /-!

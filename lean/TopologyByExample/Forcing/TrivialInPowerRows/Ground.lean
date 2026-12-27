@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.ReachingStages
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 import TopologyByExample.Forcing.Examples.SigmaCentredPart1
-import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SequentialModels.GroundBound
 
 /-!

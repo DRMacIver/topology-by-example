@@ -6,13 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.RandomCohen
-public import TopologyByExample.Forcing.MillerModels.RandomModels
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
-import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 public import TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
 public import TopologyByExample.Forcing.ColumnModels.RandomSystem
+public import TopologyByExample.Forcing.InternalForms.NullCovering
+public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.MillerModels.RandomModels
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.RandomExtension.Partition
 
 /-!

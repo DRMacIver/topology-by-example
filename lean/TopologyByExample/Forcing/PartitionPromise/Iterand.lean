@@ -5,18 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionPromise.Definable
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.TreePoset.Stage
 import TopologyByExample.Forcing.Boolean.Equality
-import TopologyByExample.Forcing.Boolean.Inclusion
-import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.Miller.Spec
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Decisive
-import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # The forcing with promises as an iterand

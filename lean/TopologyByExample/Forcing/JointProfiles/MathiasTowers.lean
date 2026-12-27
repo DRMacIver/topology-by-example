@@ -6,14 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Mathias.Real
-public import TopologyByExample.Forcing.Mathias.Slalom
-import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
+import Mathlib.Order.Interval.Set.Infinite
 import TopologyByExample.Forcing.Examples.HigherSouslinGCH
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 
 /-!
 # Mathias forcing keeps towers

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigurationReading
 public import TopologyByExample.Forcing.Capture.Signs.Letters.OracleTransfer
 public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
 

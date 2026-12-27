@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.SuccBasic
-public import TopologyByExample.Forcing.PartitionForcing.SlalomLimit
 public import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
-import TopologyByExample.Forcing.Iteration.Succ
+public import TopologyByExample.Forcing.PartitionForcing.SlalomLimit
+import TopologyByExample.Forcing.Iteration.SuccRecover
 
 /-!
 # Iterations of finitely decisive posets

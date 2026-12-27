@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSouslin.Bounding.Residual
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Levels
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Types
 import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!

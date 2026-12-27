@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.EfimovTree.Sides
+public import TopologyByExample.Forcing.IndependentSplitting.NewData
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

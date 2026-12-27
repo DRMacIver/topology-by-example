@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Material
+public import TopologyByExample.Forcing.Capture.Frame.Base.Limits
 public import TopologyByExample.Forcing.Capture.Signs.Small.LettersFilter
-public import TopologyByExample.Forcing.Capture.Signs.Small.RatioLimit
+public import TopologyByExample.Forcing.Capture.Signs.Small.Material
 
 /-!
 # Arithmetic decisions by an ultrafilter

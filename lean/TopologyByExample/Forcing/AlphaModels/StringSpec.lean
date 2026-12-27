@@ -8,11 +8,6 @@ module
 public import TopologyByExample.Forcing.AlphaModels.SummableReals
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.Stem
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.Cohen
-import TopologyByExample.Forcing.AlphaModels.RealPoset
 import TopologyByExample.Forcing.RandomGuess.Uniformity
 
 /-!

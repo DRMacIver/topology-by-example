@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Phrase
+public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
 
 /-!
 # Enforcing a bound without changing the prefix

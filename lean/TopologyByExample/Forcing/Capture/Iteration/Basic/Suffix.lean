@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Factor
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Interval
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Meet
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Splice
 
 /-!
 # Amalgamation over a fixed prefix

@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Borel.Origin
+public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionStep
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Frame
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Link
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Origin
 
 /-!
 # A common stage criterion

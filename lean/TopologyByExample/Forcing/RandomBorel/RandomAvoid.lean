@@ -9,10 +9,6 @@ public import TopologyByExample.Forcing.RandomBorel.HitIteration
 public import TopologyByExample.Forcing.RandomBorel.RandomHits
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.Precaliber.Diagonal
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.RandomBorel.HitThin
-import TopologyByExample.Forcing.RandomBorel.RandomOpen
 
 /-!
 # Coordinates at which guesses are unlikely

@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Iteration
-public import TopologyByExample.Forcing.PPoint.LimitGeneric
-public import TopologyByExample.Forcing.Examples.MartinAxiom
+public import TopologyByExample.Forcing.SouslinFree.Countable.Table
 
 /-!
 # Uniform hitting requirements along an iteration

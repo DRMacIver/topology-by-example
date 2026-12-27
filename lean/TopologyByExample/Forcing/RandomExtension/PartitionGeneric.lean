@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Partition
 public import TopologyByExample.Forcing.RandomExtension.PartitionReading
-public import TopologyByExample.Forcing.Examples.RandomCichonBase
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Examples.RandomModel
 import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.Internal.Selector
 

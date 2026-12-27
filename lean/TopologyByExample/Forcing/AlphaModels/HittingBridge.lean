@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Tests
 public import TopologyByExample.Forcing.AlphaModels.HittingIn
 public import TopologyByExample.Forcing.AlphaModels.HittingSubfamilies
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.Bridge.SmallHittingBridge
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # A sentence for small hitting subfamilies

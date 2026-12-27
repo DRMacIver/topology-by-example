@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.OCADefs
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

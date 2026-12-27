@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Tails.Test
+public import TopologyByExample.Forcing.Capture.Mixed.Walk.Tables
 
 /-!
 # Uniform access to the traces of all model sets

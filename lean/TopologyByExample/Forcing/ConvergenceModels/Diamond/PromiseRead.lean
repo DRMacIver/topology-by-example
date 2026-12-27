@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.DiamondModels.SacksRead
-public import TopologyByExample.Forcing.PartitionPromise.Iterand
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceFinal
-import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
-import TopologyByExample.Forcing.PartitionPromise.Rows
+public import TopologyByExample.Forcing.DiamondModels.SacksRead
 import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceValues
+import TopologyByExample.Forcing.PartitionPromise.Rows
 
 /-!
 # The splitting diamond after the iteration of the forcing with promises

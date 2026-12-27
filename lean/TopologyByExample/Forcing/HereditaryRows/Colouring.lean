@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.HereditaryRows.BoundedAntichains
-public import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.HighSplitting.Select
 
 /-!
 # Martin's axiom for a Souslin tree and colourings with free colours

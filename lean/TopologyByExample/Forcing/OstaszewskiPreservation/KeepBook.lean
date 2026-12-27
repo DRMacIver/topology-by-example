@@ -7,13 +7,10 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Stages
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.Layer007
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.HereditaryRows.ListedBook
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Martin's axiom for the posets which keep a dense system

@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Covering
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Parameters
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Construct
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Covering
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Jobs
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Source
 
 /-!
 # Choosing the data for a scheduled iteration

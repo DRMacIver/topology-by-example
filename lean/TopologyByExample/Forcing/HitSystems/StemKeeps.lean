@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HitSystems.Steps
-public import TopologyByExample.Forcing.HechlerIteration.Poset
-public import TopologyByExample.Forcing.HittingRows.AvoidRows
 public import TopologyByExample.Forcing.HitSystems.StemPosets
+public import TopologyByExample.Forcing.HitSystems.Steps
+public import TopologyByExample.Forcing.HittingRows.AvoidRows
 
 /-!
 # Hechler forcing and avoiding posets keep systems which are hit by single points

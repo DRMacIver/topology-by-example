@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.Sentence
-public import TopologyByExample.Forcing.Layer009
+public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Theorems.CountableTightness.Families
-import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.InternalForms.Codes
-import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Separated families in a transitive model

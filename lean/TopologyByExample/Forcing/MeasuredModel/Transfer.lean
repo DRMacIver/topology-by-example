@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.TestSystems.Basic
-public import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.TestSystems.Names
 import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!

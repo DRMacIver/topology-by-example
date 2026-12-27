@@ -7,13 +7,12 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.WideStage
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.SubOstaszewski.Iteration
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
-import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.SubOstaszewski.Iteration
 
 /-!
 # Chain conditions for finite support iterations of large posets

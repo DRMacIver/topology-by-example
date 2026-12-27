@@ -5,7 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Sets
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Uniform
 public import TopologyByExample.OpenProblems.Resolved.TightModel.P22Model
+public import TopologyByExample.OpenProblems.Resolved.TightModel.SequenceSyntax
 import all TopologyByExample.OpenProblems.Resolved.TightModel.SequenceSyntax
 
 /-!

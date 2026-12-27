@@ -7,12 +7,11 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
-import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 import TopologyByExample.Forcing.ProperTreeAxiom.ChainSequence
 import TopologyByExample.Forcing.ProperTreeAxiom.FreeFilter
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
+import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 
 /-!
 # Free sequences from the proper forcing axiom for a Souslin tree

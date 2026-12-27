@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OpenColouringRow.NamedSlices
-import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # The clique poset of an open colouring and posets with countable traces

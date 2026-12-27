@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.FreshSlots
-public import TopologyByExample.Forcing.Capture.Signs.Small.FiniteSigns
 public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
 import Mathlib.Tactic.Linarith
 

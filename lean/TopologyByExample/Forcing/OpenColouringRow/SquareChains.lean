@@ -6,13 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Antichains
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.CoherentTree.Skeleton
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Posets with a ccc square add no uncountable chains to Souslin trees

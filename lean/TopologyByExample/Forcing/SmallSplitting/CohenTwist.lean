@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.SmallSplitting.CohenStages
+public import TopologyByExample.Forcing.SmallSplitting.IterationProduct
 public import TopologyByExample.Forcing.SmallSplitting.LargeIteration
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # The product of the Cohen poset and a ccc poset at a stage of an iteration

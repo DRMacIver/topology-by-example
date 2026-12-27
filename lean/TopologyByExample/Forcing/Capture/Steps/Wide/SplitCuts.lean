@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.PointRows
-public import TopologyByExample.Forcing.Capture.Steps.Wide.CalendarRules
+public import TopologyByExample.Forcing.Capture.Steps.Wide.EarlierTask
+public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalRules
+public import TopologyByExample.Forcing.Capture.Steps.Wide.RequestDomain
 
 /-!
 # Splitting by one family throughout the iteration

@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Ordinary
-public import TopologyByExample.Forcing.Capture.Frame.Base.SelectLists
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 
 /-!
 # Systems of countable levels

@@ -5,17 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.ProperModels.LimitStages
-public import TopologyByExample.Forcing.SilverModels.FreeStages
-public import TopologyByExample.Forcing.UnseparatedSteps.Linked
 public import TopologyByExample.Forcing.FarRelationRows.Reflect
 public import TopologyByExample.Forcing.LadderRows.TwoIterands
-import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.ProperIteration.Stages
-import TopologyByExample.Forcing.FarRelationRows.Collapse
+public import TopologyByExample.Forcing.ProperIteration.SameStage
+public import TopologyByExample.Forcing.UnseparatedSteps.Linked
 import TopologyByExample.Forcing.FarRelationRows.Alternation
+import TopologyByExample.Forcing.FarRelationRows.Collapse
+import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 
 /-!
 # Iterations with a totally proper iterand at the limit stages

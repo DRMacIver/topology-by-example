@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SubOstaszewski.Bridge
 public import TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Catalogue
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
-public import TopologyByExample.Forcing.OstaszewskiPreservation.Consistent
 import TopologyByExample.OpenProblems.Resolved.UniverseRules
 
 /-!

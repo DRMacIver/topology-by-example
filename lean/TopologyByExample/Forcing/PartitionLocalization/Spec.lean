@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.PartitionLocalization.Localize
 public import TopologyByExample.Forcing.PartitionLocalization.Souslin
-public import TopologyByExample.Forcing.BoundedQSet.Formula
-public import TopologyByExample.Forcing.CreatureTower.Described
-public import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Fat trees as iterands

@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.PositiveArrays
-public import TopologyByExample.Forcing.Boolean.SetOrder
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Lists
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
+public import TopologyByExample.Forcing.Capture.Signs.Small.PositiveArrays
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Lists
 
 /-!
 # Prescribed signs on positive cones

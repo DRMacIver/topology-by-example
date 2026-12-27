@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Mathias.Model
-public import TopologyByExample.Forcing.ProperIteration.Stages
+public import TopologyByExample.Forcing.Iteration.Succ
 public import TopologyByExample.Forcing.JointProfiles.TowerIteration
+public import TopologyByExample.Forcing.Mathias.Model
 
 /-!
 # The Mathias iteration keeps towers

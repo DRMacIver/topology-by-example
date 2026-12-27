@@ -6,13 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Examples.LaverModel
 import TopologyByExample.Forcing.Examples.SigmaCentredPart1
-import TopologyByExample.Forcing.Layer014
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SequentialModels.GroundBound
 
 /-!
 # Ground models with a definable choice

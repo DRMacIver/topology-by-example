@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Thinning.Heights
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.SetTheory.Cardinal.Continuum
+public import TopologyByExample.Forcing.Cichon.Thinning.Jump
 
 /-!
 # Choosing every pattern of ties

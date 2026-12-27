@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FreePoints.Poset
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.TreePoset.Iso
-public import TopologyByExample.Forcing.TreePoset.Model
-public import TopologyByExample.Forcing.FreePoints.Poset
 import TopologyByExample.Forcing.Internal.FiniteBound
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!
 # Limits of points of a submodel

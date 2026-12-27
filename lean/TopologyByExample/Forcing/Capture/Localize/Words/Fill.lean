@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Pointwise
+public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
 
 /-!
 # Combining a projected word with an eventual bound

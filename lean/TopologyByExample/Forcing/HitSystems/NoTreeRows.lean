@@ -5,21 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HitSystems.Steps
-public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
-import TopologyByExample.Forcing.SilverModels.CodingQSets
+public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.CreatureTower.Facts
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.FiniteNorm.AlternateModel
 import TopologyByExample.Forcing.HitSystems.Coding
 import TopologyByExample.Forcing.HitSystems.CreatureRows
 import TopologyByExample.Forcing.HitSystems.GoodRows
 import TopologyByExample.Forcing.HitSystems.SmallTree
-import TopologyByExample.Forcing.CreatureModel.Instance
-import TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.CreatureTower.Facts
-import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.SilverModels.CodingQSets
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Pruned
 public import TopologyByExample.Forcing.Capture.Signs.Small.Pick
+public import TopologyByExample.Forcing.Capture.Signs.Small.Pruning
 
 /-!
 # A path through the surviving finite sets

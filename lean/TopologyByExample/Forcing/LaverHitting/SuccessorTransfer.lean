@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
+public import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Pulling a hit back to the two-step order

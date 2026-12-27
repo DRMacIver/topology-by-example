@@ -7,31 +7,13 @@ module
 
 public import TopologyByExample.Forcing.TreeNormality.Extension
 import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.LaverModel
 import TopologyByExample.Forcing.FilterMiller.Model
-import TopologyByExample.Forcing.FilterMiller.Reaping
-import TopologyByExample.Forcing.FilterMiller.Spec
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.JointProfiles.Localization
 import TopologyByExample.Forcing.Laver.Splitting
-import TopologyByExample.Forcing.LaverHitting.Model
-import TopologyByExample.Forcing.LindelofCones.SlalomIn
-import TopologyByExample.Forcing.Miller.CardinalsReaping
-import TopologyByExample.Forcing.Miller.Category
-import TopologyByExample.Forcing.Miller.Model
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionForcing.Different.Model
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
+import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting

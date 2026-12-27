@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Capture.Steps.Wide.CalendarProfile
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GraphGround
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GraphService
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Rules
-public import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # An uncountable Q-set and the Souslin hypothesis with large splitting number

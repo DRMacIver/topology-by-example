@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Select
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
 
 /-!
 # Amalgamation at agreeing guides

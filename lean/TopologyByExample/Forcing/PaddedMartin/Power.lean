@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LongMixedTower.WideNames
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.CompactnessFails.WideLevels
 
 /-!
 # Counting names over a model with a large continuum

@@ -9,10 +9,8 @@ public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
 public import TopologyByExample.Forcing.JointProfiles.TowerMathias
 import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
 import TopologyByExample.Forcing.MillerModels.StageGrouping
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Iterations without strong P-points

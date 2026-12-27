@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountableTightness.Zones
-import TopologyByExample.Forcing.FanGuessing.GuessTable
-import TopologyByExample.Forcing.FarRelationRows.Setting
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # Conditions on the single spaces which make a family tame

@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Tests
-public import TopologyByExample.Forcing.PPoint.LimitMaster
+public import TopologyByExample.Forcing.Submodels.Elementary
 
 /-!
 # Common parameters for two stages

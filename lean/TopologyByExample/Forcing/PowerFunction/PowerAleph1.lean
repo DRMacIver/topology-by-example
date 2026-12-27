@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Bridge.Basic
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephSeven
 public import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
+public import TopologyByExample.Forcing.Sentences.Cardinals
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 
 /-!
 # Many subsets of `ω₁` with a small continuum

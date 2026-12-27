@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Masters.Prune
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Packets
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Transfer
+public import TopologyByExample.Forcing.Capture.Mixed.Twins.Paths
 
 /-!
 # Transfer of finite reservations

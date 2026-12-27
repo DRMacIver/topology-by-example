@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Follow
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Cuts
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Matches
 
 /-!
 # Covering a deciding support by proper cuts

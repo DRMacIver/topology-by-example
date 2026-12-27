@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.PFADefs
-public import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Iteration.MixName
 import TopologyByExample.Forcing.QSetIteration.Truth
 

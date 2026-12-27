@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Category.Growth
+public import TopologyByExample.Forcing.Cichon.Category.Words
 
 /-!
 # Dense open sets from long zero blocks

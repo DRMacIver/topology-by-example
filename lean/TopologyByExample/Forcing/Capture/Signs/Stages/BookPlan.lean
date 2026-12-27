@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StepNames
-public import TopologyByExample.Forcing.Capture.Signs.Small.StagePools
-public import TopologyByExample.Forcing.Boolean.Evaluation
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.AugmentedFamily
 public import TopologyByExample.Forcing.Capture.Signs.Letters.BorelSuccessor
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideFormula
-public import TopologyByExample.Forcing.Capture.Steps.Wide.StepFormula
+public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 
 /-!
 # The label plan of the signed iteration

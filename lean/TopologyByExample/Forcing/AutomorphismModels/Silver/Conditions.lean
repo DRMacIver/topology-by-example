@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AutomorphismModels.Silver.Trace
+public import TopologyByExample.Forcing.AutomorphismModels.CohenReal
+public import TopologyByExample.Forcing.AutomorphismModels.Glue
 public import TopologyByExample.Forcing.SilverModels.Poset
 
 /-!

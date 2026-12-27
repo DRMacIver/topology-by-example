@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Decay
 public import TopologyByExample.Forcing.Capture.Signs.Small.Reduction
+public import TopologyByExample.Forcing.Capture.Signs.Small.Survival
 
 /-!
 # Polynomial tests for a block of letters

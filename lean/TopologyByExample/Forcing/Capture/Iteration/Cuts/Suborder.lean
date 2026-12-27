@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.BookDef
+public import TopologyByExample.Forcing.Boolean.Lift
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Complete suborders with literal inclusions

@@ -7,10 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OpenColouringRow.CliquePoset
 public import TopologyByExample.Forcing.OpenColouringRow.ColourBook
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.OCAModel
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # An allowed relation for an open colouring

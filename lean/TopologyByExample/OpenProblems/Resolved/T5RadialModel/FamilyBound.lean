@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Diagonal
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Prepare
-import TopologyByExample.Forcing.CohenSymmetry.Sequence
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer029
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 
 /-!
 # Simultaneous bounds for earlier terms and scheduled sets

@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.BookDef
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
 public import TopologyByExample.Forcing.Boolean.Definable
 
 /-!

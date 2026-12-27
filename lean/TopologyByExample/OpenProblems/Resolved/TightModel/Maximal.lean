@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.TupleWitness
+public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Maximal
+public import TopologyByExample.OpenProblems.Resolved.TightModel.TupleWitness
 
 /-!
 # Maximal extension of a family with a finite character condition

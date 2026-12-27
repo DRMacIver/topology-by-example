@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilledTowers.Amalgam
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.FilledTowers.Dense
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TowerAutomorphisms.Pairs
-import TopologyByExample.Forcing.FilledTowers.Dense
 
 /-!
 # Uncountable sets of normal conditions

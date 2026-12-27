@@ -9,9 +9,7 @@ public import TopologyByExample.Forcing.FiniteNorm.Proper
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 
 /-!

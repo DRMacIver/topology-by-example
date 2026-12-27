@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.EfimovTree.LimitCase
 public import TopologyByExample.Forcing.EfimovTree.SuccCase
-public import TopologyByExample.Forcing.IndependentSplitting.StageBook
-public import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Every family of nodes has a refinement

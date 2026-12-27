@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.NarrowColumns.CoherentBook
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.LongMixedTower.WidePad
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerSouslin.Admissible
 
 /-!
 # Preserving a fixed Souslin tree

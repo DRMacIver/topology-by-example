@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Extensions
+public import TopologyByExample.Forcing.Capture.Signs.Small.Summaries
 
 /-!
 # Solving a group of dense requirements by successive extensions

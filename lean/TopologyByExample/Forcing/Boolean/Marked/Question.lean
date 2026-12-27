@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Joint.Meet
 public import TopologyByExample.Forcing.Boolean.Marked.Basic
-public import TopologyByExample.Forcing.Boolean.Joint.Transport
 
 /-!
 # Questions on marked objects

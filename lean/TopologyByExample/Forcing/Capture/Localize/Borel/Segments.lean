@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Succ.Successor
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Criterion
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Limit
 
 /-!
 # Borel projections on every segment

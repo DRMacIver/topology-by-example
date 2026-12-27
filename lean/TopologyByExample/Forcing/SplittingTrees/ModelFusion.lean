@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingTrees.Catching
-public import TopologyByExample.Forcing.SplittingTrees.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.PartitionPromise.Rows
+public import TopologyByExample.Forcing.SplittingTrees.Poset
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Fusion of splitting trees in a model

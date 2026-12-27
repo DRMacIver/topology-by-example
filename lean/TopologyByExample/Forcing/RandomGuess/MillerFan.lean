@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.RandomGuess.Switch
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.PartitionTight.Closure
 
 /-!
 # Fans of interpreted Miller trees

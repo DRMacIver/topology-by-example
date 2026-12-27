@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Limit
+public import TopologyByExample.Forcing.Capture.Localize.Lists.Names
 public import TopologyByExample.Forcing.Capture.Localize.Words.Hypotheses
+public import TopologyByExample.Forcing.Capture.Localize.Words.Pure
+public import TopologyByExample.Forcing.Capture.Localize.Words.Record
 
 /-!
 # Canonical names for individual letters

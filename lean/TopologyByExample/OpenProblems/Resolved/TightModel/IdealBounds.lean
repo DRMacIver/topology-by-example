@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.CoverBranch
 public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Lifting homogeneous selections across later forcing

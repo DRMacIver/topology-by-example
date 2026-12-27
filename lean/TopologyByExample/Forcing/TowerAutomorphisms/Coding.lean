@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.FSRandom.Spec
-import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # A coding of the conditions of tower forcings

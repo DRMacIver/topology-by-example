@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.OstaszewskiModels.TreePoset
+public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.RandomTreeIteration.Narrow
-import TopologyByExample.Forcing.SouslinFree.Catch
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Tame posets

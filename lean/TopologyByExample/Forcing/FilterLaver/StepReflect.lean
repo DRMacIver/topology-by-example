@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.FilterLaver.Reflect
 public import TopologyByExample.Forcing.SequentialModels.GroundBound
-import TopologyByExample.Forcing.Layer030
+import TopologyByExample.Forcing.Square.Density
 
 /-!
 # Sequential families at closed stages of countable support iterations

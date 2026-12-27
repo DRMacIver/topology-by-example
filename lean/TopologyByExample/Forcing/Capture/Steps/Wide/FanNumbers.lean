@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FamilyRequest
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Task
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Reals
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!

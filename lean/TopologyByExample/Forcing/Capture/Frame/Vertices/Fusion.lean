@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Narrow
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Front
 import TopologyByExample.Forcing.Internal.DependentChoice
 
 /-!

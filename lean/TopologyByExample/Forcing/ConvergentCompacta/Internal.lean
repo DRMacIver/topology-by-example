@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Internal
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Node systems without convergent sequences in a transitive model

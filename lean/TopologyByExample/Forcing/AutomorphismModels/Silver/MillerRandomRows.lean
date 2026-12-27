@@ -5,17 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.CreatureModel.MillerSouslin
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.BranchingTower.RandomReal
-import TopologyByExample.Forcing.TrivialMiller.Values
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
+import TopologyByExample.Forcing.BranchingTower.RandomReal
+import TopologyByExample.Forcing.CreatureModel.MillerSouslin
+import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.TrivialMiller.Values
 
 /-!
 # Trivial automorphisms with `𝔟 = cov(ℳ) = ℵ₁` and large `𝔡` and `non(ℳ)`

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Factorization.Reading
 public import TopologyByExample.Forcing.Boolean.Total.Selector
 
 /-!

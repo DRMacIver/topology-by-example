@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 public import TopologyByExample.Forcing.OneSidedCoding.Copies
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
-import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.OneSidedCoding.WideGood
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.OneSidedCoding.WideGood
 
 /-!
 # Wide trees preserve rows with at most two elements

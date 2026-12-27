@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FarRelationRows.Components
+public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 public import TopologyByExample.Forcing.FarRelationRows.Promise
 
 /-!

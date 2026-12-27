@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.NoNew
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
+public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.SouslinFree.Preserve
-import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # The successor step for tame iterands

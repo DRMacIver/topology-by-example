@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-public import TopologyByExample.Forcing.Examples.RandomCichonBase
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # Single-Real Random Tree Names and Forcing Semantics for FS-Iterated Random Forcing

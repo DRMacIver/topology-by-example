@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Climb.Both
-public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Products
-public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Limit
+public import TopologyByExample.Forcing.Capture.Mixed.Climb.Climb
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Guides
 
 /-!
 # Three readings of the forcing along a tower of models

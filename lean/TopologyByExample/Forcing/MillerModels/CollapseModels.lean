@@ -8,18 +8,11 @@ module
 public import TopologyByExample.Forcing.JointProfiles.Iterations
 public import TopologyByExample.Forcing.MillerModels.Collapse
 import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.Bridge.BorelIn
-import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.Miller.CardinalsReaping
-import TopologyByExample.Forcing.Miller.PPoint
 import TopologyByExample.Forcing.MillerModels.Souslin
 import TopologyByExample.Forcing.MillerModels.SouslinHitting
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting

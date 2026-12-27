@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Guide
-public import TopologyByExample.Forcing.Capture.Frame.Base.CountableLists
+public import TopologyByExample.Forcing.Capture.Frame.Base.CountableSamples
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Lists
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Guide
 
 /-!
 # Uniform discrepancy lists on a positive cone

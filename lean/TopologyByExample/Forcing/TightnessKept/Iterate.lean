@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Preserve
 public import TopologyByExample.Forcing.TightnessKept.Steps
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.SouslinFree.Preserve

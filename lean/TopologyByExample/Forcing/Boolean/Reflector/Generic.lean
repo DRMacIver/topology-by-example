@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Reflector.Separative
+public import TopologyByExample.Forcing.Boolean.Reflector.Universal
 
 /-!
 # Completion and generic pullback

@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.Alephs
-public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceBase
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceBlock
+public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceLimit
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceNames
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.PPoint.LimitMaster
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # The chosen numbers at a countable ordinal of the submodel

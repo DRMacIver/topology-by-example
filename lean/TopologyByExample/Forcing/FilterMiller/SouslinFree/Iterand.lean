@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FilterMiller.Reaping
 public import TopologyByExample.Forcing.FilterMiller.Spec
-public import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+public import TopologyByExample.Forcing.ProperModels.Reals
+import TopologyByExample.Forcing.Boolean.Equality
 import TopologyByExample.Forcing.FilterMiller.Real
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.Boolean.Inclusion
-import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # The forcing with big families as an iterand

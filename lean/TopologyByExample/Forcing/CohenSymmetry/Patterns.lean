@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Rows
 public import TopologyByExample.Forcing.CohenSymmetry.Thinning
 
 /-!

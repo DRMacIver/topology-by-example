@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Label.Comparison
 public import TopologyByExample.Forcing.Boolean.Factorization.Split
-public import TopologyByExample.Forcing.Boolean.Extension
+public import TopologyByExample.Forcing.Boolean.Label.Comparison
 
 /-!
 # Quantifying over the two-stage extension

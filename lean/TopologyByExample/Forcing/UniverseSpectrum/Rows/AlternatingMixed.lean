@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Alternating
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
-import TopologyByExample.Forcing.Mathias.Real
+import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.Miller.CardinalsReaping
 import TopologyByExample.Forcing.Miller.Category
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.ProperModels.Subgraphs

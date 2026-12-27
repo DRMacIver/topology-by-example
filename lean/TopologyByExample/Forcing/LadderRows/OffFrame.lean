@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.ChainCondition
 public import TopologyByExample.Forcing.LadderRows.HeightModel
+public import TopologyByExample.Forcing.ProperIteration.Frame
 import TopologyByExample.Forcing.TreePoset.Iso
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Frames with height in a stationary set

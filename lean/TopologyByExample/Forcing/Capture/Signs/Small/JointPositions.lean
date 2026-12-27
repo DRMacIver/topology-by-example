@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.AlphabetLimits
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointTables
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointField
 public import TopologyByExample.Forcing.Capture.Signs.Small.VariableList
 
 /-!

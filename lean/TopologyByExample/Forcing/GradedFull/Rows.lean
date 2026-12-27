@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.ProperModels.TraceReflect

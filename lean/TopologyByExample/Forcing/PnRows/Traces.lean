@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PnRows.FamilyPoset
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PnRows.FamilyPoset
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Countable traces on the poset of finite families of incomparable blocks

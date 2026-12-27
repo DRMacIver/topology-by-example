@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Exceptions
+public import TopologyByExample.Forcing.Capture.Signs.Small.Present
 import TopologyByExample.Forcing.CreatureQSet.Thin
 
 /-!

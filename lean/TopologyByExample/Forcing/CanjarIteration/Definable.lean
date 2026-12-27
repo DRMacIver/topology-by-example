@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.CH
-public import TopologyByExample.Forcing.HechlerIteration.Book
-public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Definability.Pure
+public import TopologyByExample.Forcing.Model.Separation
 
 /-!
 # Uniform formulas built from variables

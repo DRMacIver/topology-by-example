@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
-public import TopologyByExample.Forcing.QSetIteration.Hit
 public import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 
 /-!
 # Bookkeeping with a default property

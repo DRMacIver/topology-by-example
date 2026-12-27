@@ -6,16 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
-public import TopologyByExample.Forcing.PnRows.SetNames
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
+public import TopologyByExample.Forcing.PnRows.SetNames
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.CoherentTree.Poset
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Souslin orders on the first uncountable ordinal and orders which destroy them

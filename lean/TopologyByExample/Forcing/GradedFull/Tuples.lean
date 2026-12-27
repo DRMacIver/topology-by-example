@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.GradedFull.Rows
-public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 public import TopologyByExample.Forcing.BoundedQSet.Coding
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 
 /-!
 # Graded finite sets

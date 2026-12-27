@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Rows
 public import TopologyByExample.Forcing.RandomSplitting.Cover
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 
 /-!

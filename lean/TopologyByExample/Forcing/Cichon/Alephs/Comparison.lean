@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Alephs.Targets
-public import TopologyByExample.Forcing.Cichon.Shift.Together
+public import TopologyByExample.Forcing.Cichon.Alephs.Indices
+public import TopologyByExample.Forcing.Cichon.Alephs.Levels
 public import TopologyByExample.Forcing.Cichon.Maximum.Exact
+public import TopologyByExample.Forcing.Cichon.Shift.Continuum
+public import TopologyByExample.Forcing.Cichon.Shift.Ground
 
 /-!
 # The interpretation of finite indices in the two ground models

@@ -6,13 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.TowerSteps
-public import TopologyByExample.Forcing.ProperPreservation.Splitting
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Posets which preserve hitting sets keep towers

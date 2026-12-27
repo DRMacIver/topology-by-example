@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
 public import TopologyByExample.Forcing.Boolean.Reflector.Principal
 
 /-!

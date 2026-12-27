@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Line
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.System
 
 /-!
 # The direct union of a nonempty line of complete suborders

@@ -5,7 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Rare
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Syntax
 import TopologyByExample.Forcing.CoherentTree.Antichains
 
 /-!

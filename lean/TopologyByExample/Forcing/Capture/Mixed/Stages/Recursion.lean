@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Rules
-public import TopologyByExample.Forcing.Constructible.Axioms
-public import TopologyByExample.Forcing.Iteration.PowerBounds
 
 /-!
 # The internal table of canonical names

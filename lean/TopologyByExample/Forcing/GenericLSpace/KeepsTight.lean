@@ -7,12 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
-public import TopologyByExample.Forcing.QSetIteration.Stage
-import TopologyByExample.Forcing.QSetIteration.NoNew
-import TopologyByExample.Forcing.QSetIteration.Step
-import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.SouslinFree.Preserve
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Orders on `ω₁` which keep an approximation system tight

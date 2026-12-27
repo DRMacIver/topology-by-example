@@ -5,16 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.Filter.AtTopBot.Basic
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.MillerModels.SparseHitting
-public import Mathlib.Order.Filter.AtTopBot.Basic
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.MeasuredQSet.Codes
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionTight.Uniform
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!

@@ -6,22 +6,21 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CanjarQSet.Model
+import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.HechlerQSet.Model
-import TopologyByExample.Forcing.MixedIteration.Model
-import TopologyByExample.Forcing.NoNewReals.Main
-import TopologyByExample.Forcing.QSetIteration.Model
-import TopologyByExample.Forcing.RandomTreeIteration.QSet
-import TopologyByExample.Forcing.TowerQSet.Model
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.JointProfiles.NoPartition
 import TopologyByExample.Forcing.JointProfiles.RandomCohen
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.MixedIteration.Model
+import TopologyByExample.Forcing.NoNewReals.Main
+import TopologyByExample.Forcing.RandomTreeIteration.QSet
+import TopologyByExample.Forcing.TowerQSet.Model
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # The profiles together with the value of the continuum

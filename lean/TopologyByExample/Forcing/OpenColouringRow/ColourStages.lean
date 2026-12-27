@@ -5,20 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
-public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.OpenColouringRow.ColourPair
-import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.CoherentTree.Poset
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.HechlerSouslin.Stages
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Iterations which keep two colouring posets ccc

@@ -6,14 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-public import TopologyByExample.Forcing.RandomSouslin.Unbounded
-public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.HereditaryRows.Principle
+public import TopologyByExample.Forcing.RandomSouslin.Unbounded
+public import TopologyByExample.Forcing.SouslinFree.Catch
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.RandomSouslin.Unrelated
-import TopologyByExample.Forcing.HereditaryRows.Limits
 
 /-!
 # Finite free sets with finitely many bounded sets to be avoided

@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Iteration
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
+public import TopologyByExample.Forcing.CoherentTree.Book
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.CoherentTree.Book
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Finite support iterations of an arbitrary length

@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FarRelationRows.SmallCopy
-public import TopologyByExample.Forcing.CompactPoints.FreeSequence
-public import TopologyByExample.Forcing.CompactPoints.Proper
 public import TopologyByExample.Forcing.CompactPoints.DescendStage
 public import TopologyByExample.Forcing.CompactPoints.Family
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.CompactPoints.FreeSequence
+public import TopologyByExample.Forcing.CompactPoints.Proper
+public import TopologyByExample.Forcing.FarRelationRows.SmallCopy
 import TopologyByExample.Forcing.CompactPoints.Small
 
 /-!

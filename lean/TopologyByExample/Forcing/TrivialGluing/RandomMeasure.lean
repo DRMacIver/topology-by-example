@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import TopologyByExample.Forcing.RandomSouslin.Compare
+public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 import TopologyByExample.Forcing.RandomSouslin.Random
 
 /-!

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Mixed
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Hull
 
 /-!
 # Separating finitely many perfect trees

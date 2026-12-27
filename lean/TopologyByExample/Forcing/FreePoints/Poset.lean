@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FreePoints.Boxes
 public import TopologyByExample.Forcing.FarRelationRows.Components
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.FreePoints.Boxes
 
 /-!
 # A poset which adds a set of points to each point family

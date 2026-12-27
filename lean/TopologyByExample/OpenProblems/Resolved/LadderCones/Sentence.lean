@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
+public import TopologyByExample.Forcing.Definability.Pure
 
 /-!
 # The ladder principle and its forcing statement as first-order sentences

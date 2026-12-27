@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.SequentialModels.Homogeneous
 public import TopologyByExample.Forcing.SequentialModels.TreeStep
-import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.SequentialModels.FreeCriterion
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # Free sequences in different extensions by a Souslin tree

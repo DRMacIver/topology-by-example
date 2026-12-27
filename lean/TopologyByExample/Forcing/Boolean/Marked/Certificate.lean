@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Marked.Question
+public import TopologyByExample.Forcing.Boolean.Joint.Transport
 public import TopologyByExample.Forcing.Boolean.Marked.Ground
+public import TopologyByExample.Forcing.Boolean.Marked.Question
 
 /-!
 # Which facts about marked names survive?

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.SectionTransfer
+public import TopologyByExample.Forcing.Cichon.Families.Laws
 
 /-!
 # Uncountability of ideal covering and cofinality

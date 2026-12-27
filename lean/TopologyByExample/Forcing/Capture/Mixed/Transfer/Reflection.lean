@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Relations
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
 
 /-!
 # Reflecting a choice in the commuted extension

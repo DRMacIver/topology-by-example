@@ -6,14 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PnRows.CentredOrder
-public import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.MixedIteration.Base
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
 # Martin's axiom for σ-centred posets in the last model

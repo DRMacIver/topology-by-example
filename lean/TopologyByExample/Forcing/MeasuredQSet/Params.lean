@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Params
 public import TopologyByExample.Forcing.MeasuredQSet.Instances
-public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 import TopologyByExample.Forcing.MeasuredQSet.InModel
 
 /-!

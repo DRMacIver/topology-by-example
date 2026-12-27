@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSequences
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!

@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Final.BridgeFins
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Destruction
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Closure
 public import TopologyByExample.Forcing.Capture.Mixed.Targets.Targets
-public import TopologyByExample.Forcing.Capture.Mixed.Targets.Check
-public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recursion
-public import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.KappaCCPreservation
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Antichains of pairs of a tree node and a condition

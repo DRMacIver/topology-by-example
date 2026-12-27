@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SmallSplitting.TreeDense
 import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.IndependentSplitting.Extension
-import TopologyByExample.Forcing.Precaliber.Complex
+import TopologyByExample.Forcing.IndependentSplitting.Covering
 
 /-!
 # Uncountable sets of finite modifications

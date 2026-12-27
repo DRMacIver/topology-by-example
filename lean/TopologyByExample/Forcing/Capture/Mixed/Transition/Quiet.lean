@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Transition.World
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Commute
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Thin
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.World
 import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.LongMixedTower.WideQSet
 public import TopologyByExample.Forcing.Tall.Book
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer029
+public import TopologyByExample.Forcing.Tall.Cardinals
 
 /-!
 # Filters for small orders

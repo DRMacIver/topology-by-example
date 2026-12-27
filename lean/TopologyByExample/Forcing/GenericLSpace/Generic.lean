@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.GenericLSpace.TreeReflect
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The nodes given by a generic tree

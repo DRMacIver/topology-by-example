@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Model.Countable
 public import TopologyByExample.OpenProblems.Resolved.LadderCones.Poset
 public import TopologyByExample.OpenProblems.Resolved.LadderCones.Transfer
-public import TopologyByExample.Forcing.Bridge.Basic
 
 /-!
 # The ladder principle is consistent

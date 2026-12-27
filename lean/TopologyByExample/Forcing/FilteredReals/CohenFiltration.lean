@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.RandomCohen
 public import TopologyByExample.Forcing.FilteredReals.Internal
+public import TopologyByExample.Forcing.JointProfiles.RandomCohen
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.CohenSymmetry.Names
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.UltrafilterTower.PPointTower

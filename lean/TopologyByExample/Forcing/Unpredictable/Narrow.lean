@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
+public import TopologyByExample.Forcing.Unpredictable.Bounded
 public import TopologyByExample.Forcing.Unpredictable.FirstValue
-import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 
 /-!
 # The unpredictability principle in the models with narrow sets

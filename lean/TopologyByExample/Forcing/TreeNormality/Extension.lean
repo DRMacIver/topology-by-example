@@ -5,20 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentNormality.Internal
 public import TopologyByExample.Forcing.MillerModels.Models
 public import TopologyByExample.Forcing.PartitionForcing.NoPartition
 public import TopologyByExample.Forcing.SplittingCompacta.TreeModels
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
 import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.SouslinExtension.Borel
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.SouslinExtension.QSet
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Extensions by a Souslin tree and their profiles

@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.AutomorphismModels.Silver.QSetRows
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasMix
+import TopologyByExample.Forcing.AutomorphismModels.Silver.QSetRows
 
 /-!
 # Trivial automorphisms with an uncountable `Q`-set and `𝔰, 𝔟 > ℵ₁`

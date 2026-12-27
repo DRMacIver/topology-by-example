@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
-import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer020
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Tables on a Souslin tree

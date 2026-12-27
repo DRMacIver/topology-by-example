@@ -5,19 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-public import TopologyByExample.Forcing.PartitionQSet.Codes
 public import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.BoundedQSet.Ground
+public import TopologyByExample.Forcing.PartitionQSet.Codes
+import TopologyByExample.Forcing.BoundedQSet.Realised
+import TopologyByExample.Forcing.BoundedQSet.SouslinFree
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
+import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.PartitionQSet.Partition
+import TopologyByExample.Forcing.PartitionQSet.Realised
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.BoundedQSet.SouslinFree
-import TopologyByExample.Forcing.PartitionQSet.Realised
-import TopologyByExample.Forcing.BoundedQSet.Realised
-import TopologyByExample.Forcing.FSRandom.Bounding
 
 /-!
 # Uncountable `Q`-sets with small dominating number and their profiles

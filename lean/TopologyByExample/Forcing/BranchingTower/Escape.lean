@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BranchingTower.Reading
-public import TopologyByExample.Forcing.BranchingTower.Fusion
-public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 public import TopologyByExample.Forcing.BoundedQSet.Decide
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.BranchingTower.Fusion
+public import TopologyByExample.Forcing.BranchingTower.Reading
+public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.PartitionPromise.Rows
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.BoundedQSet.Extend
 
 /-!
 # Coding along a separated tower keeps escapes

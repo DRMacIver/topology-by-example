@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.Ordered
-public import TopologyByExample.Forcing.Cichon.Reflection.SectionTransfer
 
 /-!
 # Making every position equal to the first uncountable cardinal

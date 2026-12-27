@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Glue
 public import TopologyByExample.Forcing.AutomorphismModels.Reflect
-public import TopologyByExample.Forcing.TrivialGluing.Core
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Reflection of locally induced automorphisms

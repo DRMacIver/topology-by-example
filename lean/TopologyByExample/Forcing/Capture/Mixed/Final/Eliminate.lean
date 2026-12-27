@@ -7,12 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Interface
-public import TopologyByExample.Forcing.Capture.Mixed.Context.Sources
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Successor
 public import TopologyByExample.Forcing.Capture.Mixed.Transition.Marking
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Destruction
-public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
-public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
-public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
 
 /-!
 # Orders and promises which depend only on earlier data

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Family
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Requested
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Meet
 
 /-!

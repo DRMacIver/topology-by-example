@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Frozen
 
 /-!

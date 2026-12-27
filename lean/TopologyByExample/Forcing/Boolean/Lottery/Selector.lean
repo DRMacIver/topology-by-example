@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer008
+public import TopologyByExample.Forcing.Model.Functions
+public import TopologyByExample.Forcing.Poset.Generic
 
 /-!
 # The atomic selector

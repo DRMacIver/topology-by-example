@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 public import TopologyByExample.Forcing.Proper.Basic
-public import TopologyByExample.Forcing.Layer016
 
 /-!
 # Countable-Support Iterated Proper Forcing, Shelah's Preservation Theorem, and Chain Conditions

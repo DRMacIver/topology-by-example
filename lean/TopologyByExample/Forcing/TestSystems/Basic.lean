@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Tests
+public import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Systems of tests which are avoided almost always and caught infinitely often

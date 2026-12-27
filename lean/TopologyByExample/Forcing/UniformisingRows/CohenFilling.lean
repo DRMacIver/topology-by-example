@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.Sequence.Finite
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.MixedIteration.Base
-import TopologyByExample.Forcing.Precaliber.Diagonal
-import TopologyByExample.Forcing.SmallSplitting.Diagonal
 
 /-!
 # A filling family from one Cohen real

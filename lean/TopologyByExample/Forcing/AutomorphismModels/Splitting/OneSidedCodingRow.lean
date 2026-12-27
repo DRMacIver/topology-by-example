@@ -6,23 +6,19 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.Witnesses
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Theorems.QSetExtent
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
+import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedMix
 import TopologyByExample.Forcing.BoundedQSet.Avoid
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SequentialModels.QSetSentence
-import TopologyByExample.Forcing.SouslinFree.Countable.Meagre
 import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.UnseparatedSteps.Iterate
-import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedMix
-import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
+import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.OneSidedCoding.FreeTasks
 import TopologyByExample.Forcing.OneSidedCoding.WideRows
+import TopologyByExample.Forcing.SequentialModels.QSetSentence
+import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
 
 /-!
 # Free sequences and an uncountable `Q`-set with small `𝔡`

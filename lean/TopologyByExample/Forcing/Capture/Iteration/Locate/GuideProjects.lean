@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Tags
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.DenseBorel
 
 /-!
 # Borel projection through arbitrary successor orders

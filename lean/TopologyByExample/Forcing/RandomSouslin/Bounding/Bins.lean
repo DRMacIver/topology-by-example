@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSouslin.Unrelated
-public import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.RandomSouslin.Cross
 import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 
 /-!

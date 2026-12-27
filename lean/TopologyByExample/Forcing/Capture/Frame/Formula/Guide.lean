@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Classes
-public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionStep
+public import TopologyByExample.Forcing.Capture.Frame.Base.Arrays
+public import TopologyByExample.Forcing.Capture.Frame.Base.Limits
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
 
 /-!
 # Uniform definition of the filter requirements

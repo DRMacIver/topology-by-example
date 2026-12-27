@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
-public import TopologyByExample.Forcing.SmallSplitting.CohenStages
+public import TopologyByExample.Forcing.SmallSplitting.Model
 public import TopologyByExample.Forcing.SmallSplitting.Power
-import TopologyByExample.Forcing.Layer023
-import TopologyByExample.Forcing.Examples.LargeMAModel
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
 
 /-!
 # A long iteration giving a splitting family and a power bound

@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Proper
-import TopologyByExample.Forcing.CreatureQSet.Params
 import TopologyByExample.Forcing.CreatureQSet.Homogeneous
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.Internal.DependentChoice
 
 /-!
 # Localization for the poset

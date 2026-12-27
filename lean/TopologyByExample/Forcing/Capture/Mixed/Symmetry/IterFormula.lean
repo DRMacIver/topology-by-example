@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.ProfileFormula
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.PatternFormula
-public import TopologyByExample.Forcing.FormulaMeta.HTheta
 
 /-!
 # A formula for the iterations

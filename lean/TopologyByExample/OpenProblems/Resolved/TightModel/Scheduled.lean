@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Spec
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Size
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Specification
-import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.Iteration.PowerBounds
 
 /-!

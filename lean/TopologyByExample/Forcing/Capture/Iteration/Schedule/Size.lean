@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Bound
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Size
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Catalog
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!

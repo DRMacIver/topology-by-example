@@ -9,12 +9,8 @@ public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 

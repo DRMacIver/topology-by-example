@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.IterationModels
 public import TopologyByExample.Forcing.DiamondModels.MillerSplit
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.Miller.Model
-import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.JointProfiles.IterationPower
 
 /-!

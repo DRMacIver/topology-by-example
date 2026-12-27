@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Coding
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Tagged
-import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
-import TopologyByExample.Forcing.FiniteNorm.Alternate
-import TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import TopologyByExample.Forcing.FiniteNorm.AlternateTrees
+import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.FiniteNorm.Instance
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

@@ -5,18 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
-public import TopologyByExample.Forcing.Capture.Signs.Stages.SubsetCodes
-public import TopologyByExample.Forcing.Capture.Iteration.Locate.Support
-public import TopologyByExample.Forcing.TestSystems.Quotient
-public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
+public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
+public import TopologyByExample.Forcing.Boolean.Elementary.Relations
 public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodParameters
-public import TopologyByExample.Forcing.Capture.Steps.Wide.PrefixPool
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.MasterPattern
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Later
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Support
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
-import TopologyByExample.Forcing.Examples.CohenGaps
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.MasterPattern
+public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
+public import TopologyByExample.Forcing.Capture.Steps.Wide.PrefixPool
+public import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!
 # Values of names along a pattern of an elementary submodel

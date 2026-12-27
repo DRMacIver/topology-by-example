@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Submodel
 public import TopologyByExample.Forcing.RandomGuess.PureArith
+public import TopologyByExample.Forcing.RandomGuess.Recursion
 public import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.Arithmetic.Choice
 import TopologyByExample.Forcing.Arithmetic.Submodel

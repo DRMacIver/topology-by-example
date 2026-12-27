@@ -8,8 +8,7 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.SmallCode
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.FarRelationRows.InfStage
-import TopologyByExample.Forcing.Layer032
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.PowerFunction.PeakSecond
 
 /-!
 # Models after totally proper posets and after small posets

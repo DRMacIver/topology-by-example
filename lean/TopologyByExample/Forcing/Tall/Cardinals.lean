@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LongMixedTower.WideNames
+public import TopologyByExample.Forcing.CompactnessFails.WideBook
+public import TopologyByExample.Forcing.CompactnessFails.WideLevels
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.ModelProfiles
 import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 
 /-!

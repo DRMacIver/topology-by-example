@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Syntax
+public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Stop
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 
 /-!
 # Pruning finite approximations to a function

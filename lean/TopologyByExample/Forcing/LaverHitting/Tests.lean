@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.SmallHitting
-public import TopologyByExample.Forcing.Layer007
+public import TopologyByExample.Forcing.Definability.Pure
 
 /-!
 # Formulas for tests and for ω-hitting families

@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
-public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.CompactPoints.Family
-public import TopologyByExample.Forcing.ProperTreeAxiom.TreeGround
-import TopologyByExample.Forcing.ConvergenceModels.LastStep
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.ProperTreeAxiom.FreeFilter
+import TopologyByExample.Forcing.ProperTreeAxiom.FreeSequences
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 import TopologyByExample.Forcing.ProperTreeAxiom.PointSequence
 import TopologyByExample.Forcing.ProperTreeAxiom.Pseudointersection
-import TopologyByExample.Forcing.ProperTreeAxiom.FreeSequences
 
 /-!
 # Families of ultrafilters under the proper forcing axiom for a Souslin tree

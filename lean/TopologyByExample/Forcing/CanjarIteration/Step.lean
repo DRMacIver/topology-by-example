@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Promise
+public import TopologyByExample.Forcing.Cardinals.CountableUnions
+public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.PPoint.Basic
 
 /-!
 # Adding one promise

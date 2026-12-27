@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Forcing a sequence which avoids the members of an ideal

@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
-public import TopologyByExample.Forcing.CoherentTree.Twist
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.CoherentTree.Antichains
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Finite free sets for a relation without uncountable bounded sets

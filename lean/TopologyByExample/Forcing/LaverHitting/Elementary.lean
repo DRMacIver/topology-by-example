@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LaverHitting.Fusion
+import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # Reflection of pure witnesses to countable elementary submodels

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Walk.Move
+public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Conclusion
+public import TopologyByExample.Forcing.Capture.Mixed.Walk.Orders
 
 /-!
 # Membership on the model names at the endpoint

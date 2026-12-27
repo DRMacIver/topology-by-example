@@ -6,13 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.Coded
-public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.TestSystems.TotallyProper
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # An iterand with small names which destroys all Souslin trees

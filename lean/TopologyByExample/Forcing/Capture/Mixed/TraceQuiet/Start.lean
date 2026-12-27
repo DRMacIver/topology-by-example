@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Successor
-public import TopologyByExample.Forcing.NoNewReals.Induct
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Law
 
 /-!
 # Starting with the trivial trace

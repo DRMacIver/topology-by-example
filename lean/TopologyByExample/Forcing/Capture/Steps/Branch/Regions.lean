@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Guides.Initial
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Levels
 
 /-!
 # Regions in a tree of countable levels

@@ -6,15 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
-public import TopologyByExample.Forcing.UnseparatedSteps.FreeBook
 public import TopologyByExample.Forcing.OneSidedCoding.Copies
 public import TopologyByExample.Forcing.OneSidedCoding.LastModel
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.UnseparatedSteps.FreeBook
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.ProperPreservation.TotallyProper
-import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
 
 /-!

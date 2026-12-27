@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Countable traces for colouring posets

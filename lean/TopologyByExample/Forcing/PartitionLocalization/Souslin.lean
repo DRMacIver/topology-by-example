@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionLocalization.Model
-public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.PartitionForcing.Slalom
 
 /-!
 # The poset of fat trees preserves Souslin trees

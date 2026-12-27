@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Chains
+public import TopologyByExample.Forcing.Capture.Frame.Base.Positive
+public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
 
 /-!
 # Packing countably many binary tests into one

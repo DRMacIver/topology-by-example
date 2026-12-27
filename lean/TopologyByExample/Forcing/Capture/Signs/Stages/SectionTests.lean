@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Arithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Small.AlphabetLimits
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointTables
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Sections of the tests of an elementary submodel

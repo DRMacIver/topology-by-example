@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Tokens
 public import TopologyByExample.Forcing.Capture.Signs.Small.RuleHonours
 
 /-!

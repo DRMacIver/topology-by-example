@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Tall.Tree
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallSigma
-import TopologyByExample.Forcing.SouslinExtension.Profile
-import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Forcing with one of two trees after the σ-centred iteration

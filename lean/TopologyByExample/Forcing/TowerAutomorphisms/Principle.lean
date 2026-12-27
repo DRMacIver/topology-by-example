@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.Sentence
-public import TopologyByExample.Forcing.Layer009
-import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.InternalForms.Codes
 
 /-!

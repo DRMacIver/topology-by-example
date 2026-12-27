@@ -6,12 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TowerAutomorphisms.Dense
-import TopologyByExample.Forcing.TowerAutomorphisms.Good
 import TopologyByExample.Forcing.TowerAutomorphisms.Extend
-import TopologyByExample.Forcing.TowerAutomorphisms.Names
+import TopologyByExample.Forcing.TowerAutomorphisms.Good
 
 /-!
 # Later permutations of the tower keep all earlier sets

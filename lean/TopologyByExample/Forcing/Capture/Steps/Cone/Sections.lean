@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Filter
-public import TopologyByExample.Forcing.Capture.Frame.Fibres.Fubini
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Requests
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Filter
 
 /-!
 # Positive sections below a condition

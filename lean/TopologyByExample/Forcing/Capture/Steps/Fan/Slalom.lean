@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Plan
+public import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Pure localization of finite tables

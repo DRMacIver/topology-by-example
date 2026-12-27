@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.CoherentNormality.Internal
+public import TopologyByExample.Forcing.CoherentTree.Poset
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CoherentNormality.Finite
 import TopologyByExample.Forcing.CoherentNormality.Sparse
 import TopologyByExample.Forcing.CoherentNormality.Thin
+import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The colouring principle after forcing with a coherent Souslin tree

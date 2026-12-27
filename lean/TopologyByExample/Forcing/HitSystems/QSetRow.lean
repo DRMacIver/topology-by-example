@@ -6,25 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.HechlerQSet.Separate
-public import TopologyByExample.Forcing.SouslinExtension.Profile
 public import TopologyByExample.Forcing.HitSystems.StemIteration
+import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.HechlerSouslin.Model
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.OstaszewskiFull.Ground
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.JointProfiles.Continuum
-import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.Universe.Borel
 
 /-!

@@ -8,11 +8,9 @@ module
 public import Mathlib.Data.Set.Card
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
-import Mathlib.Order.Lattice.Nat
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Internal.Selector
+import Mathlib.Order.Lattice.Nat
 import TopologyByExample.Forcing.SouslinFree.Catch
 
 /-!

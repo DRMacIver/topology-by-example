@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Total.Embedding
 public import TopologyByExample.Forcing.Boolean.Total.Graph
 
 /-!

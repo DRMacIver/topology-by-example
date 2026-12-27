@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Succ.Support
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Matches
+public import TopologyByExample.Forcing.Capture.Iteration.Succ.Settles
 
 /-!
 # Fixing the remaining pattern in a product event

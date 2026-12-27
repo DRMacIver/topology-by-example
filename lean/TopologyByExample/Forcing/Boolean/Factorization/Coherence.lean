@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Factorization.Generic
+public import TopologyByExample.Forcing.Boolean.Factorization.Positive
 public import TopologyByExample.Forcing.Boolean.Factorization.Split
+public import TopologyByExample.Forcing.Boolean.Factorization.Values
 public import TopologyByExample.Forcing.Boolean.Quotient.Projection
 
 /-!

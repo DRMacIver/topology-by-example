@@ -9,12 +9,11 @@ public import TopologyByExample.Forcing.Boolean.History
 public import TopologyByExample.Forcing.LargePower.Base
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Cell
+import TopologyByExample.Forcing.Capture.Iteration.Schedule.Continuum
 import TopologyByExample.Forcing.Capture.Models.Ready
 import TopologyByExample.Forcing.Capture.Signs.Small.Model
-import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.PowerCollapse.Realised
-import TopologyByExample.Forcing.Universe.Rows
 
 /-!
 # Small category covering and failure of Borel's conjecture with a Souslin tree

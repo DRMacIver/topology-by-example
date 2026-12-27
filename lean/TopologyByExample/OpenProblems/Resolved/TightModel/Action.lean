@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Effects
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Demanding the effects after the tree

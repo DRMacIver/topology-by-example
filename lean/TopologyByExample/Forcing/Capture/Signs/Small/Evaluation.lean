@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Series
-public import TopologyByExample.Forcing.Capture.Signs.Small.Bundle
+public import TopologyByExample.Forcing.Capture.Signs.Small.Weight
 
 /-!
 # Describing bounded series and their evaluations

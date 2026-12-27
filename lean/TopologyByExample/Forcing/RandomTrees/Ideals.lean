@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Nodes
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!

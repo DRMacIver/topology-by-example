@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Bundle
+public import TopologyByExample.Forcing.Capture.Mixed.Uniform.Transfer
 
 /-!
 # Changing the horizontal universe

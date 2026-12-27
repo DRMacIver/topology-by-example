@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
-public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.SubOstaszewski.Syntax
 
 /-!

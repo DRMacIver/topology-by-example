@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Product.Filters
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Suffix
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Projection
-public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
 
 /-!
 # Pure truth after a fixed pattern has been chosen

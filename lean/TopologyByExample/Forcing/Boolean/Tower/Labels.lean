@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Label.Basic
-public import TopologyByExample.Forcing.Layer011
 
 /-!
 # A ground set of labels for an order in one extension

@@ -8,14 +8,8 @@ module
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer008
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SequentialModels.FreeTransfer
-import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Free sequences for relations of being far, after a collapse

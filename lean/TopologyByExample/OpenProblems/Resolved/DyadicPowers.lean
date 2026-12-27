@@ -5,13 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.AxiomConsistency
 public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-import TopologyByExample.Axioms.Independence.CH
-import TopologyByExample.Forcing.Layer011
-import TopologyByExample.Forcing.Layer026
 import Mathlib.Topology.Separation.Hausdorff
+import TopologyByExample.Axioms.Independence.CH
+import TopologyByExample.Forcing.PowerFunction.Plateau
 
 /-!
 # A small dyadic compactum which is not separable (TBE-OP-10826, consistency)

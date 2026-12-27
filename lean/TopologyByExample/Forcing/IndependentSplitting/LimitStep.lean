@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Limit stages, and no new branches

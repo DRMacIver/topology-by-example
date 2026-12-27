@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Diagram.Maximum
+public import TopologyByExample.Forcing.Cichon.Thinning.Patterns
 
 /-!
 # Nested realizations of many prescribed diagrams

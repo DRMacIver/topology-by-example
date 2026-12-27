@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalNull.Nodes
+public import TopologyByExample.Forcing.Cichon.Families.Sections
+public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Internal sequences of subsets of the binary words

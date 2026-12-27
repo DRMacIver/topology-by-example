@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallNsv
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallStage
-public import TopologyByExample.Forcing.Tall.Sigma
+public import TopologyByExample.Forcing.NarrowColumns.Columns
+public import TopologyByExample.Forcing.NarrowColumns.Tree
 public import TopologyByExample.Forcing.NarrowSplitting.Family
 public import TopologyByExample.Forcing.SmallSplitting.Reaping
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.Tall.Sigma
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallNsv
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallStage
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # A σ-centred recipe preserving the tree and tower

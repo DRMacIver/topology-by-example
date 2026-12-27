@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Regular
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Descent
 public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
 
 /-!

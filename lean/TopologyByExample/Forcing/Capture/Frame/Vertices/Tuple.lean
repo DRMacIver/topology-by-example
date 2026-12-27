@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Width
-public import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # Finite powers in a transitive model

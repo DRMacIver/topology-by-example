@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Suffix
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Compare
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Models
 
 /-!
 # Conditions on a prefix in the smaller preparation

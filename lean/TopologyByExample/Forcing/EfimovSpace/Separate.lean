@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.EfimovTree.Refl
-public import TopologyByExample.Forcing.IndependentSplitting.LastModel
-import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.EfimovTree.Codes
 
 /-!
 # Nodes of the last model separate sequences from points

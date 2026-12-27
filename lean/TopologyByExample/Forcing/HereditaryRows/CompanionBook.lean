@@ -7,12 +7,10 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.FreeCopy
 public import TopologyByExample.Forcing.HereditaryRows.ListedBook
-public import TopologyByExample.Forcing.RandomTreeIteration.Copy
 public import TopologyByExample.Forcing.QSetIteration.Class
+public import TopologyByExample.Forcing.RandomTreeIteration.Copy
 import TopologyByExample.Forcing.HereditaryRows.FreeFormula
-import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # An iteration of three kinds of posets

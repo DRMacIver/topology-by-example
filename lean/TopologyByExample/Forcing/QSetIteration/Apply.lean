@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.QSetIteration.Hit
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 
 /-!
 # A forcing axiom in the last model

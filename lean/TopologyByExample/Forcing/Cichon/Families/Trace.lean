@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Families.Graph
+public import TopologyByExample.Forcing.Cichon.Reflection.Frame
 
 /-!
 # Coding Boolean predicates by ground relations

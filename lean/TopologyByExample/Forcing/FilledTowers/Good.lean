@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilledTowers.Merge
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.TowerAutomorphisms.Good
+public import TopologyByExample.Forcing.FilledTowers.Order
 import TopologyByExample.Forcing.FilledTowers.Dense
 import TopologyByExample.Forcing.FilledTowers.Pairs
+import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
+import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.Square.Closure
+import TopologyByExample.Forcing.TowerAutomorphisms.Good
 
 /-!
 # The iteration uses the tower forcing at every stage in `D.T`

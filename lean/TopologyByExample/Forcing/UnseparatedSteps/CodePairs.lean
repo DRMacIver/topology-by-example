@@ -10,12 +10,9 @@ public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 public import TopologyByExample.Forcing.UnseparatedSteps.FarPoints
 public import TopologyByExample.Forcing.UnseparatedSteps.HitStep
 public import TopologyByExample.Forcing.UnseparatedSteps.SetNames
+import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # The forcing which codes a set keeps rows with two members

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.AtStep
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.FailureThread
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Later
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Composition
 
 /-!
 # Matching witnesses at a limit

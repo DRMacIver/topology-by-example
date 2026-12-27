@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Layer018
 
 /-!
 # Adding `ℵ₂` Cohen reals

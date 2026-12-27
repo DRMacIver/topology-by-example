@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Proper
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Long
+public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Setup
 
 /-!
 # Compatibility from separated reductions

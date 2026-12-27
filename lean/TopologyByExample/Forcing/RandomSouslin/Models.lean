@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSouslin.QSet
-public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.RandomExtension.Borel
+public import TopologyByExample.Forcing.RandomExtension.Bounding
+public import TopologyByExample.Forcing.RandomSouslin.QSet
 import TopologyByExample.Forcing.RandomExtension.Splitting
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # Random reals over a model of Martin's axiom

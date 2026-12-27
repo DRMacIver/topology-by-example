@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.NoNew
+public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 import TopologyByExample.Forcing.FilledTowers.CatchStep
 import TopologyByExample.Forcing.QSetIteration.Preserve
 

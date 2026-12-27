@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Factor
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Commute
-import TopologyByExample.Forcing.CoherentTree.ProductChain
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Chain
 import TopologyByExample.Forcing.CoherentTree.Iteration
 
 /-!

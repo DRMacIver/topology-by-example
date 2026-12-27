@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.CohenStage
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.IndependentSplitting.NewData
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

@@ -7,24 +7,17 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.InternalForms.MartinTowerIn
-public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
-import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.QSetIteration.Ground
+import TopologyByExample.Forcing.UniformisingRows.ProductModel
+import TopologyByExample.Forcing.UniformisingRows.ProductTower
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UniformisingRows.ProductModel
-import TopologyByExample.Forcing.UniformisingRows.ProductTower
-import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerSouslin.Stages
-import TopologyByExample.Forcing.Boolean.ChainCondition
 
 /-!
 # A `Q`-set and a tower with Martin's axiom, without small nonmeagre sets

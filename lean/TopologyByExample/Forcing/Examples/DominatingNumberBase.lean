@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AxiomConsistency
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.Examples.CohenGaps
+public import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.Logic.CountableModels
+public import TopologyByExample.Forcing.Sentences.BlocksReals
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Dominating Number (`𝔡 = ℵ₁`) and Cohen Separation

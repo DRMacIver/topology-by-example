@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
-public import TopologyByExample.Forcing.TightnessModels.FreeStages
+public import TopologyByExample.Forcing.TightnessModels.ClubTower
 public import TopologyByExample.Forcing.TightnessModels.FamilyPoset
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.BoundedQSet.Tasks
-import TopologyByExample.Forcing.CreatureQSet.Params
+public import TopologyByExample.Forcing.TightnessModels.FreeStages
 
 /-!
 # Uniformising towers in iterations which localize functions

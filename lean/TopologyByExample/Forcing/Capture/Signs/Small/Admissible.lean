@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Recognize
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Family
+public import TopologyByExample.Forcing.Capture.Signs.Small.Outer
+public import TopologyByExample.Forcing.Capture.Signs.Small.Recognize
 
 /-!
 # The finite demands on a row of signs

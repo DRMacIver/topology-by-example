@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Twist
+public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.KappaCCPreservation
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomExtension.Partition
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 
 /-!

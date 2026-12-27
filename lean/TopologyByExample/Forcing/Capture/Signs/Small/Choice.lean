@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Paths
+public import TopologyByExample.Forcing.Capture.Signs.Small.Syntax
 import Mathlib.Order.Filter.Finite
 
 /-!

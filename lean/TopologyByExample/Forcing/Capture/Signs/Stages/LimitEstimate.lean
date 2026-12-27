@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BookReading
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.RowStep
+public import TopologyByExample.Forcing.Capture.Signs.Letters.AssignedProjection
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameValues
 public import TopologyByExample.Forcing.Capture.Signs.Stages.StageReady
-public import TopologyByExample.Forcing.Capture.Signs.Letters.AssignedProjection
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BookProjection
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.RowTransfer
 
 /-!
 # The estimate for a single step inside a good model

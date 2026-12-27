@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.GuardStage
 public import TopologyByExample.Forcing.PPoint.LimitMixture
+public import TopologyByExample.Forcing.SouslinFree.Countable.GuardStage
+public import TopologyByExample.Forcing.SouslinFree.Countable.Iteration
 import TopologyByExample.Forcing.Iteration.Mix
 
 /-!

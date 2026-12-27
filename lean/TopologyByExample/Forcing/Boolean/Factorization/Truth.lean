@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Factorization.Parameters
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Dense
+public import TopologyByExample.Forcing.Boolean.Factorization.Parameters
+public import TopologyByExample.Forcing.Boolean.Factorization.Values
 
 /-!
 # Forcing with parameters carried through the factorization

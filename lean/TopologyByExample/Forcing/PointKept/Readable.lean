@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Names
-public import TopologyByExample.Forcing.PointKept.System
-public import TopologyByExample.Forcing.CreatureQSet.Proper
+public import TopologyByExample.Forcing.CreatureQSet.Trees
 public import TopologyByExample.Forcing.MeasuredQSet.Codes
-public import TopologyByExample.Forcing.TestSystems.Selection
+public import TopologyByExample.Forcing.PointKept.Names
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.Lattice
 

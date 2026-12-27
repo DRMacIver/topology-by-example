@@ -6,18 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
-public import TopologyByExample.Forcing.ProperModels.Assembly
-public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.OstaszewskiFull.Basic
-import TopologyByExample.Forcing.OstaszewskiFull.Ground
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.PowerCollapse.Sequences
-import TopologyByExample.Forcing.ProperModels.TreeIterand
+public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
+public import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.HitSystems.Countable
 import TopologyByExample.Forcing.HitSystems.Iterate
 import TopologyByExample.Forcing.HitSystems.Tree
+import TopologyByExample.Forcing.NoNewReals.Successor
+import TopologyByExample.Forcing.OstaszewskiFull.Ground
+import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 
 /-!
 # Systems with hits in iterated extensions

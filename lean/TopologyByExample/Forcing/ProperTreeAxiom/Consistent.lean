@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Bridge
 public import TopologyByExample.Forcing.ProperTreeAxiom.Model
-public import TopologyByExample.Axioms.Independence.CH
 import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!

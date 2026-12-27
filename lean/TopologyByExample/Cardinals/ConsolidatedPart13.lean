@@ -8,11 +8,14 @@ module
 public import TopologyByExample.Cardinals.LargePowerPeak
 public import TopologyByExample.Cardinals.LargePowerPeakApex
 public import TopologyByExample.Cardinals.LargePowerPeakCone
-public import TopologyByExample.Cardinals.SparseTwin004
 public import TopologyByExample.Cardinals.LargePowerPlateauRecipes
+public import TopologyByExample.Cardinals.SparseTwin004
 public import TopologyByExample.Cardinals.SpectrumRelative
 public import TopologyByExample.Cardinals.StandardOrdinals
-public import TopologyByExample.Forcing.Layer039
+public import TopologyByExample.Forcing.CountablePower.Exact
+public import TopologyByExample.Forcing.CountablePower.PeakGap
+public import TopologyByExample.Forcing.PowerFunction.CHLargePower
+public import TopologyByExample.Forcing.PowerFunction.TwoGaps
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Models.LabelColumns
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.AugmentedFamily
+public import TopologyByExample.Forcing.Capture.Signs.Models.CollectArrays
+public import TopologyByExample.Forcing.Capture.Signs.Models.LabelColumns
 
 /-!
 # Collecting all projections of an event

@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Force
-public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
 public import TopologyByExample.Forcing.Iteration.SuccFilter
-import TopologyByExample.Forcing.LaverHitting.SuccessorTable
+public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
+public import TopologyByExample.Forcing.PartitionTight.OneStep
+public import TopologyByExample.Forcing.PartitionTight.Submodel
 import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
-import TopologyByExample.Forcing.PPoint.LimitOrder
+import TopologyByExample.Forcing.LaverHitting.SuccessorTable
 
 /-!
 # Tables at the last coordinate of a successor stage

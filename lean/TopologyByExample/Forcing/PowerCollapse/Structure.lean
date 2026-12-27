@@ -6,14 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
-public import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Structures in the extension by a collapse

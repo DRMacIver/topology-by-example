@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Order
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Node
-public import TopologyByExample.Forcing.Boolean.Expressions
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Positive
+public import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!
 # Names for the conditions on a positive cone

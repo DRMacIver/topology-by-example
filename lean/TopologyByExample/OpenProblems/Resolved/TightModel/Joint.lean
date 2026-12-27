@@ -6,15 +6,12 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.TailModel
+public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Bridge
-import all TopologyByExample.OpenProblems.Resolved.CccIncidence.Bridge
+public import TopologyByExample.OpenProblems.Resolved.TightModel.TailModel
 public import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.TinyBundle001
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.Iteration.Continuum
+import all TopologyByExample.OpenProblems.Resolved.CccIncidence.Bridge
 
 /-!
 # Two partition principles and two cardinal bounds in one extension

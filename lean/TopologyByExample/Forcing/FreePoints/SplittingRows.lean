@@ -5,22 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.FreePoints.Partners
-import TopologyByExample.Forcing.CreatureModel.Instance
-import TopologyByExample.Forcing.CreatureModel.MillerSouslin
+public import TopologyByExample.Forcing.PointFamilies.Internal
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FiniteNorm.Instance
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.FreePoints.Iterand
-import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.FiniteNorm.AlternateModel
 import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.ProperModels.TreeReals
 
 /-!
 # Uncountable `Q`-sets and free sets of points with `𝔟 = cov(ℳ) = ℵ₁ < 𝔡`

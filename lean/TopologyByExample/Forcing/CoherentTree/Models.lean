@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.CoherentTree.Martin
-public import TopologyByExample.Forcing.SouslinExtension.Profile
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.SouslinExtension.QSet
+public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # Souslin's hypothesis without uncountable Q-sets and with large cardinal invariants

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Joint.Transport
+public import TopologyByExample.Forcing.Boolean.ChangeGround.Transport
+public import TopologyByExample.Forcing.Boolean.Semantics
 
 /-!
 # Asking about an intermediate extension

@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.UniformisingRows.CodedClass
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Layer025
 
 /-!
 # Reductions of posets of an inner model

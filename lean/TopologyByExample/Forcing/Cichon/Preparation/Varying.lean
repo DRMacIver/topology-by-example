@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Diagram.Separation
-public import TopologyByExample.Forcing.Cichon.Preparation.Extensional
 public import TopologyByExample.Forcing.Cichon.Preparation.Weighted
 
 /-!

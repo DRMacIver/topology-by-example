@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.Skolem
-import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
-import TopologyByExample.Forcing.FormulaMeta.Tactic
+public import TopologyByExample.Forcing.Boolean.Elementary.Model
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Heights of Skolem hulls

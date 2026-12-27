@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperIteration.Master
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The `ℵ₂`-chain condition from the isomorphism condition

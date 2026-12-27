@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Events.Extension
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Basic
+public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # The size of one step in the Borel hierarchy

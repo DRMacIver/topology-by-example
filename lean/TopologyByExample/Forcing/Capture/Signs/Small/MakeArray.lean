@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Relations
+public import TopologyByExample.Forcing.Capture.Signs.Small.LettersFilter
 
 /-!
 # Coding a measurable list of configurations

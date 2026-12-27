@@ -8,10 +8,8 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.NoNewReals.Chain
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Closures in a countably compact family of points

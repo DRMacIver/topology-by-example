@@ -5,6 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Proper.CountableWitnesses
+public import TopologyByExample.Forcing.SouslinExtension.Sequences
+public import TopologyByExample.OpenProblems.Resolved.TightModel.BranchLadder
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ConeTrace
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Recorded
 
 /-!

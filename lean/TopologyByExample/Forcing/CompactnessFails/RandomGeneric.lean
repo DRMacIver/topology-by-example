@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
+public import TopologyByExample.Forcing.RandomSouslin.Random
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import TopologyByExample.Forcing.RandomSouslin.Compare
 
 /-!
 # Random filters over submodels

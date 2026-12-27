@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.Limits
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Levels
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Expressions
-public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!
 # Finite intersections of requests on different levels

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Thinning.Jump
-public import TopologyByExample.Forcing.Cichon.Thinning.Blocks
 
 /-!
 # Cofinal lists of small subsets

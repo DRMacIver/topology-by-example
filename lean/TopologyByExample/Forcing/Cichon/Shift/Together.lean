@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Reflection.SameReals
 public import TopologyByExample.Forcing.Cichon.Shift.Ground
-public import TopologyByExample.Forcing.Cichon.SmallChange.Aleph
-public import TopologyByExample.Forcing.Cichon.System.Exchange
 
 /-!
 # The effect of the same collapse in two grounds

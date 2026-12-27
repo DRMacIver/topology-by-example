@@ -6,20 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Cell
-import TopologyByExample.Forcing.Bridge.BorelIn
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.Laver.Splitting
-import TopologyByExample.Forcing.Miller.Category
 import TopologyByExample.Forcing.Miller.Uniformity
 import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.SplittingCompacta.RandomModels
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting

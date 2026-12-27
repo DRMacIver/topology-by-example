@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer006
+public import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Quantifiers over the natural numbers of a model

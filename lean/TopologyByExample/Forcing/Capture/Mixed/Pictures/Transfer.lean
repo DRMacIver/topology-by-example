@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Ground
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Stage
 
 /-!
 # Invariance of the inner order

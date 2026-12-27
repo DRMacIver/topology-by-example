@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.Model
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Response
-public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
-public import TopologyByExample.Forcing.FormulaMeta.HTheta
 
 /-!
 # The test algebra in an elementary submodel

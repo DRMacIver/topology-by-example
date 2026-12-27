@@ -8,9 +8,8 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.CompactPoints.Principle
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.ProperTreeFreeRule
-import TopologyByExample.Forcing.CompactPoints.Internal
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.CompactPointsRule
 import TopologyByExample.Forcing.ProperTreeAxiom.PointsFull
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.CompactPointsRule
 
 /-!
 # The property `A` under the proper forcing axiom for a Souslin tree

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Joint.Semantics
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Absolute
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Dense
+public import TopologyByExample.Forcing.Boolean.Joint.Meet
 
 /-!
 # Transporting joint certificates

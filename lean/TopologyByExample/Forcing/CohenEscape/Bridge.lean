@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Ordinals
 public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Spaces.PoolBounds
-public import TopologyByExample.Forcing.Layer011
 
 /-!
 # From finite positive observations to escape on stationary sets

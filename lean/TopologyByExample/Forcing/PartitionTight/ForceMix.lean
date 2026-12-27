@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.LaverHitting.Names
 public import TopologyByExample.Forcing.PartitionTight.Force
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.LaverHitting.Read
-import TopologyByExample.Forcing.PPoint.LimitGeneric
-import TopologyByExample.Forcing.PPoint.LimitMixture
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.BookDef
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.FanCode
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
 
 /-!
 # The uniform tests on trees and tree names

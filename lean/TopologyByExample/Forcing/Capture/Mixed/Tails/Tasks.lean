@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Tails.Master
+public import TopologyByExample.Forcing.Capture.Mixed.Tails.Read
+public import TopologyByExample.Forcing.Capture.Mixed.Walk.Scheme
 
 /-!
 # Recording the requirements for models passed in one step

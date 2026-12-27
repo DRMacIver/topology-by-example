@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 public import TopologyByExample.Forcing.Capture.Signs.Small.SignedStages
 public import TopologyByExample.Forcing.Capture.Signs.Small.SignedStation
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Presented

@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Step
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!
 # Fusion of coding conditions

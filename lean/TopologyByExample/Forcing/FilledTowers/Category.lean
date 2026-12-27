@@ -5,19 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.TowerAutomorphisms.Category
-import TopologyByExample.Forcing.TowerAutomorphisms.PermTower
 import TopologyByExample.Forcing.FilledTowers.Automorphism
 import TopologyByExample.Forcing.FilledTowers.Martin
-import TopologyByExample.Forcing.FilledTowers.Permutations
+import TopologyByExample.Forcing.TowerAutomorphisms.Category
 
 /-!
 # The uniformity of the meagre ideal after a mixed iteration

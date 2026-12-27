@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Initial
 public import TopologyByExample.Forcing.Capture.Signs.Small.CertifiedGuide
-public import TopologyByExample.Forcing.Capture.Signs.Small.Extra
+public import TopologyByExample.Forcing.Capture.Signs.Small.Node
+public import TopologyByExample.Forcing.Capture.Signs.Small.Requests
 
 /-!
 # Signed guides for the three kinds of stages

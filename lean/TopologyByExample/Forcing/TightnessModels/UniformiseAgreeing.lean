@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Separate
-public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
+public import TopologyByExample.Forcing.BoundedQSet.QSet
 public import TopologyByExample.Forcing.TightnessModels.AgreeingTower
+public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TightnessModels.IncreasingEnumeration
 
 /-!

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Preserved
 public import TopologyByExample.Forcing.Capture.Steps.Wide.TraceTransfer
-import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Trace properties in augmented generics

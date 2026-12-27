@@ -7,19 +7,13 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
-public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
 public import TopologyByExample.Forcing.TightnessModels.ClubAlternation
-import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-import TopologyByExample.Forcing.CreatureModel.Instance
+public import TopologyByExample.Forcing.TightnessModels.FamilyTasks
+import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.Laver.Souslin
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.SilverModels.FreeStages
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.TightnessModels.FamilyTasks
 
 /-!
 # Uniformising towers with an uncountable `Q`-set and Borel's conjecture

@@ -10,8 +10,6 @@ public import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.QSetColumns.Limit
 import TopologyByExample.Forcing.QSetColumns.Step
 import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.NoNew
 
 /-!
 # Shadows in the whole iteration

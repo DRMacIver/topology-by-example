@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.OstaszewskiModels.Ground
-public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.InternalForms.Alephs
-public import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import TopologyByExample.Forcing.FillingAxiom.Consistent
-import TopologyByExample.Forcing.LindelofCones.Sentences
 import TopologyByExample.Forcing.OstaszewskiModels.Sentence
 
 /-!

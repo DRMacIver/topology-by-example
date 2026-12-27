@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Schedule
 public import TopologyByExample.Forcing.Capture.Mixed.Twins.Along
 
 /-!

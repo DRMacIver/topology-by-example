@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Samples
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # Recognising dense traces in the smaller model

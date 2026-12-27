@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Outcome
 public import TopologyByExample.Forcing.Capture.Frame.Start.Zero
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Chain
 
 /-!
 # Preservation of a ground Souslin tree

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Forcing.Soundness
+public import TopologyByExample.Forcing.Logic.ZFC
 
 /-!
 # Hypotheses certified consistent with, or independent of, ZFC

@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HereditaryRows.ListedBook
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.MixedIteration.Rule
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Listed iterations whose stages have a given property

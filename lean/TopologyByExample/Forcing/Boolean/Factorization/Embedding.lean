@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.ChainCondition
+public import TopologyByExample.Forcing.Boolean.Embedding.Composition
 public import TopologyByExample.Forcing.Boolean.Factorization.Comparison
 public import TopologyByExample.Forcing.Boolean.Factorization.Name
-public import TopologyByExample.Forcing.Boolean.ChainCondition
 
 /-!
 # Ground factorization of every complete embedding

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.FormulaMeta.Tuples
+public import TopologyByExample.Forcing.FormulaMeta.Expresses
 
 /-!
 # Formulas for finite binary words and closed codes

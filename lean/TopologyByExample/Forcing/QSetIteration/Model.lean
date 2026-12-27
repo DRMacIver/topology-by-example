@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.QSetIteration.Preserve
 public import TopologyByExample.Forcing.QSetIteration.Start
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!

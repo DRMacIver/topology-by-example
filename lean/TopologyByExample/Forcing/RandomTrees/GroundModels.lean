@@ -5,26 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Uniformity
+public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.Miller.Spec
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
 public import TopologyByExample.Forcing.ProperModels.Cohen
-public import TopologyByExample.Forcing.Sacks.Spec
 public import TopologyByExample.Forcing.RandomTrees.Frame
+public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.PartitionPromise.Rows
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.PartitionTight.SacksRows
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.ProperPreservation.Model
+import TopologyByExample.Forcing.RandomTrees.OddStages
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.RandomTrees.OddStages
 
 /-!
 # Miller, Cohen and Sacks models with the principle for directed ideals

@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Lifts
 public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Graph
+public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Models
+public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Small
 
 /-!
 # The common ground parameters and horizontal lifts

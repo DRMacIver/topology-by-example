@@ -6,15 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
-public import TopologyByExample.Forcing.RandomSouslin.Points
-public import TopologyByExample.Forcing.RandomSouslin.Random
-import TopologyByExample.Forcing.RandomExtension.PartitionReading
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import TopologyByExample.Forcing.RandomSouslin.QSet
+public import TopologyByExample.Forcing.RandomSouslin.Compare
+public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.RandomSouslin.QSet
 
 /-!
 # Continuous codes for sets of naturals in a random extension

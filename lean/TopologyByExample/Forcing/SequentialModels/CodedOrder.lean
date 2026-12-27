@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SequentialModels.NamedOrder
 public import TopologyByExample.Forcing.SequentialModels.Transport
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The order on pairs of ordinals which describes a poset

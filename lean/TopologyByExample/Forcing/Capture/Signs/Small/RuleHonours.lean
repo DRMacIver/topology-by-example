@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.RuleTerms
+public import TopologyByExample.Forcing.Capture.Signs.Small.SignedGuide
 
 /-!
 # Reading the sign requirements by a single formula

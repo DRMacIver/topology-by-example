@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Extension
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.DenseMap
+public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Generic
+public import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # The separative order on a fixed presentation

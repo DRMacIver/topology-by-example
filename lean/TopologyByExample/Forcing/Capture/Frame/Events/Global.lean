@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Agreement
+public import TopologyByExample.Forcing.Capture.Frame.Events.Represent
 
 /-!
 # A single representative in every generic extension

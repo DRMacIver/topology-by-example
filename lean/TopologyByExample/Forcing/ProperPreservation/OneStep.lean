@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
 public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.SetTheory.Cardinal.NatCard
-import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 
 /-!
 # Single posets with the Laver property

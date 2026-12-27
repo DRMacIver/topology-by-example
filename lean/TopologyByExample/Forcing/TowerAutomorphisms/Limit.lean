@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Uniform
+public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
-public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TowerAutomorphisms.Names

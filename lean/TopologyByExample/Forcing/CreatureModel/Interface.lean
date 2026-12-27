@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Backdrop
+public import TopologyByExample.Forcing.BoundedQSet.Formula
+public import TopologyByExample.Forcing.BoundedQSet.Mixed
 public import TopologyByExample.Forcing.CreatureModel.QSet
-public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 
 /-!
 # Posets which split the graphs of a family of functions

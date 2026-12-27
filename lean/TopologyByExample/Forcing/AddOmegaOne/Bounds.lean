@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.Combinatorics.AxiomsCardinal
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Examples.GchRegularBounds
 
 /-!

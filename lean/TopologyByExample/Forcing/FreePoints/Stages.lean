@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FreePoints.LimitStages
 public import TopologyByExample.Forcing.FarRelationRows.AtStages
 public import TopologyByExample.Forcing.FreePoints.Iterand
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.SequentialModels.SizeBound
-import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # Free sets of points and free sequences in one model

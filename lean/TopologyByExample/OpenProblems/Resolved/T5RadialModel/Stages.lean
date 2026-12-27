@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Schedule
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Spec
-import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # Every stage of the actual iteration has an answer

@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Borel.Support
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.CoverCuts
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Seen
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Dependence
 
 /-!
 # Finding a later witness to a Borel event

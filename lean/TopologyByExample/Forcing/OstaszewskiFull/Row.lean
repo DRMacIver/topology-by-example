@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OstaszewskiPreservation.Escape
 public import TopologyByExample.Forcing.OstaszewskiFull.Split
+public import TopologyByExample.Forcing.OstaszewskiModels.Runs
+public import TopologyByExample.Forcing.SubOstaszewski.Internal
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Theorems.SubOstaszewski.Stage
-import TopologyByExample.Forcing.SubOstaszewski.Internal
 
 /-!
 # Rows of a system which treat families of finite sets

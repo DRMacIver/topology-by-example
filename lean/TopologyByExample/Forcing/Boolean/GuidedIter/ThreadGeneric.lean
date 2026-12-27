@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Models
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Fixed
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Threads
 
 /-!

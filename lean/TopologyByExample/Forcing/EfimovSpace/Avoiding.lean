@@ -6,16 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.EfimovSpace.General
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.IndependentSplitting.Ideals
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerQSet.Poset
-import TopologyByExample.Forcing.IndependentSplitting.StageFormula
-import TopologyByExample.Forcing.FilledTowers.Book
 
 /-!
 # Cohen reals at the limit stages and avoiding posets at the successor stages

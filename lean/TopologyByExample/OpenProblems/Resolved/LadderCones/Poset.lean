@@ -5,11 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
+public import Mathlib.SetTheory.Cardinal.Aleph
+public import Mathlib.SetTheory.ZFC.Ordinal
+public import TopologyByExample.Forcing.Satisfaction.CodedFormulas
 public import TopologyByExample.OpenProblems.Resolved.LadderCones.Key
 public import TopologyByExample.OpenProblems.Resolved.LadderCones.Names
 public import TopologyByExample.OpenProblems.Resolved.LadderCones.Sentence
-public import Mathlib.SetTheory.ZFC.Ordinal
-public import Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # The forcing statement holds in the universe

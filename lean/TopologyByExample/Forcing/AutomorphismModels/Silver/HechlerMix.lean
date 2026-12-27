@@ -5,26 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HittingRows.QSetModels
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.TowerModels
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Constructible.DiamondStat
+public import TopologyByExample.Forcing.HittingRows.QSetModels
+import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.HittingRows.Models
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.MillerModels.IterationGrouping
-import TopologyByExample.Forcing.OstaszewskiFull.Linked
-import TopologyByExample.Forcing.PartitionPromise.Rows
-import TopologyByExample.Forcing.ProperModels.Cohen
-import TopologyByExample.Forcing.ProperModels.HechlerPoset
-import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.TrivialGluing.Separable
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.TrivialGluing.Linked
-import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 
 /-!
 # An uncountable `Q`-set with Hechler, Cohen and Silver reals

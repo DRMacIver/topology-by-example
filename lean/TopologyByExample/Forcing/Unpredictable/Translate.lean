@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Relation
-import TopologyByExample.Forcing.Unpredictable.Choose
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.Unpredictable.Choose
 
 /-!
 # Translating conditions along twins

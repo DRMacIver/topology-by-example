@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.FilterLaver.CoidealRun
 public import TopologyByExample.Forcing.FilterLaver.SoleFormula
 public import TopologyByExample.Forcing.StemForcing.GroundSystems
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The one-step property of the forcings which fill families

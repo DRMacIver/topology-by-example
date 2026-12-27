@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.OstaszewskiFull.Basic
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.Layer008
 import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!

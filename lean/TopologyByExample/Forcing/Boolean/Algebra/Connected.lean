@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Algebra.Basic
 public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.CategoryTheory.Limits.HasLimits
+public import TopologyByExample.Forcing.Boolean.Algebra.Basic
+public import TopologyByExample.Forcing.Boolean.Subalgebra
 
 /-!
 # Connected limits of forcing algebras

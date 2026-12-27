@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.OstaszewskiModels.Width
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Tame posets keep catching families with spines

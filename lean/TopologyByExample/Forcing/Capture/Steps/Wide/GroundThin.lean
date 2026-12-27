@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalThin
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Possible
 
 /-!
 # Decorating the vertices by forcing conditions

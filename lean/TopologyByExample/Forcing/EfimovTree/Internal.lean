@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # The tree splitting principle in a transitive model

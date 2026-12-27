@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Stages
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.PFAModelCore
 import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.CoherentTree.Truth
 
 /-!
 # Names for proper posets which keep a property

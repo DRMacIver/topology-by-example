@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Preservation.CountablyClosed
 
 /-!
 # Lower bounds of countable chains

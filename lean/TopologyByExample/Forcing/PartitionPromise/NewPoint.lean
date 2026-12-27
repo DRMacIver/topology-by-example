@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.PartitionForcing.NewPoint
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # The generic point of the forcing with promises

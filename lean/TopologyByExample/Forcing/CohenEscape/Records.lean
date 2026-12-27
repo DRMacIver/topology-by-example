@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Forcing.CohenSymmetry.Density
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 

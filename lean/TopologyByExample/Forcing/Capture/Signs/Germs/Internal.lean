@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Germs.Intervals
-public import TopologyByExample.Forcing.Internal.LeastClosure
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Maps
 
 /-!
 # Canonical tables for all projections in the ground model

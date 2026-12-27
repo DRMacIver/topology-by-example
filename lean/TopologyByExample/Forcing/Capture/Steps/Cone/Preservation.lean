@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Induction
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Last
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Chain
 
 /-!
 # Preserving both section properties on a positive cone

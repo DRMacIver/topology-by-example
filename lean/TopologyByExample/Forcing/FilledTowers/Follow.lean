@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.FilledTowers.Dense
 import TopologyByExample.Forcing.FilledTowers.Good
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Later permutations of the tower keep all earlier sets

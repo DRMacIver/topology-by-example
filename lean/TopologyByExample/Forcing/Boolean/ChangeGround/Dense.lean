@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.ChangeGround.Transport
+public import TopologyByExample.Forcing.Boolean.ChangeGround.Truth
 public import TopologyByExample.Forcing.Boolean.Reflector.Endpoints
 
 /-!

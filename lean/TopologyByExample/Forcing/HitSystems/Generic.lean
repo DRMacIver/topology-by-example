@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Minimality
 public import TopologyByExample.Forcing.GradedFull.SmallCode
 public import TopologyByExample.Forcing.HitSystems.Steps
 import TopologyByExample.Forcing.HitSystems.Tree
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Generic
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # Generic extensions by small conditions

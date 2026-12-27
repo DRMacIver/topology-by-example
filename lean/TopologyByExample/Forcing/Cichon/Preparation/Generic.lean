@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Preparation.Layout
-public import TopologyByExample.Forcing.Cichon.Preparation.Names
+public import TopologyByExample.Forcing.Boolean.Label.Step
 
 /-!
 # Local interfaces for a stage of the iteration

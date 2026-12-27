@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Numerics
 public import TopologyByExample.Forcing.Capture.Signs.Small.Ranks
 public import TopologyByExample.Forcing.Capture.Signs.Small.VariableMaps
-public import TopologyByExample.Forcing.Capture.Signs.Small.Material
 
 /-!
 # Arithmetic selection of variables

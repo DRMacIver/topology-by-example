@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Context.Read
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Interval
 
 /-!
 # Master conditions and intersections with a generic filter

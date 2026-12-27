@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Forcing.Model.Mostowski
+public import TopologyByExample.Forcing.Model.Naturals
 import Mathlib.ModelTheory.Skolem
 
 /-!

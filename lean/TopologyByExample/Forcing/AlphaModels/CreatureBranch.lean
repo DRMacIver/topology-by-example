@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureModel.Instance
 public import TopologyByExample.Forcing.AlphaModels.ThinSets
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.MeasuredQSet.Codes
+public import TopologyByExample.Forcing.CreatureModel.Instance
 import TopologyByExample.Forcing.CreatureQSet.Generic
+import TopologyByExample.Forcing.MeasuredQSet.Codes
 
 /-!
 # The branch of a tree of creatures avoids thin sets

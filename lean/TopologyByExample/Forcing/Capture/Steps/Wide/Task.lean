@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Size
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Stage
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Centred
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Size
 
 /-!
 # Witnessing ordinary requests by intermediate fan extensions

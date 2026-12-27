@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Borel.Limit
 public import TopologyByExample.Forcing.Capture.Frame.Start.Zero
-public import TopologyByExample.Forcing.Capture.Iteration.Succ.Successor
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Step
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Apply
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Chain
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Prefix
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Sections
 
 /-!
 # Transferring trace properties from the initial cut

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Coverage
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ProjectThin
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 
 /-!
 # The chain condition at limits

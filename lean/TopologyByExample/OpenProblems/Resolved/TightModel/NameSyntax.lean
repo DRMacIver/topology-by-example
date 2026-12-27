@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Sets
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Uniform
 public import TopologyByExample.OpenProblems.Resolved.TightModel.PicSyntax
-public import TopologyByExample.Forcing.Iteration.UniformForces
 
 /-!
 # Forcing with a variable order in a uniform specification

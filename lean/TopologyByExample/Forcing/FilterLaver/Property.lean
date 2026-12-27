@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerQSet.Book
 public import TopologyByExample.Forcing.FilterLaver.Poset
-import TopologyByExample.Forcing.HechlerQSet.Poset
-import TopologyByExample.Forcing.FilterLaver.Internal
 
 /-!
 # The first-order property of the filter-Laver iterands

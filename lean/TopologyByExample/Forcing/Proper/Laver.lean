@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Proper.Basic
+import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 
 /-!
 # Laver Forcing is Axiom A and Proper

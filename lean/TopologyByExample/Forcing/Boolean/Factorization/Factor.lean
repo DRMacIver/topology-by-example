@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Factorization.Truth
+public import TopologyByExample.Forcing.Boolean.Factorization.Coherence
 
 /-!
 # Uniform two-step factorization over a fixed ground

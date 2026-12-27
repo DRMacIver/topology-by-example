@@ -5,20 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Table
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Nodes
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Canjar
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.ColouringModel
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Columns
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallMartin
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallTree
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallPadded
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallCoherent
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.PowerCohen
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingBook
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingMartin
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingTower
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.ColouringModel
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.MathiasModel
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Nodes
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallCoherent
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallMartin
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallPadded
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallTree
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Table
 
 /-!
 # Nineteen joint requirements

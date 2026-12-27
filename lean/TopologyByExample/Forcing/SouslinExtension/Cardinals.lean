@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SouslinExtension.QSet
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!

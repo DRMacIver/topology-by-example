@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Stages
-public import TopologyByExample.Forcing.MeasuredQSet.Arith
 
 /-!
 # The complexity of stages

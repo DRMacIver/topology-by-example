@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Interpret
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Promise
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Protecting promises

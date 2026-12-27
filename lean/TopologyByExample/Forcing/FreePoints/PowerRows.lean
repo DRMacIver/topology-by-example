@@ -5,30 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.PointFamilies.Internal
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.FilterMiller.Real
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+import TopologyByExample.Forcing.FreePoints.Frame
 import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.Laver.Splitting
-import TopologyByExample.Forcing.Mathias.Real
-import TopologyByExample.Forcing.Miller.CardinalsReaping
-import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionPromise.Rows
+import TopologyByExample.Forcing.PartitionPromise.Uniformity
+import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionTight.SacksRows
-import TopologyByExample.Forcing.PartitionTight.SouslinFree
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.BigFamilyRows
 import TopologyByExample.Forcing.ProperModels.Subgraphs
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
@@ -36,7 +26,6 @@ import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.FreePoints.Frame
 
 /-!
 # Free sets of points in models without Souslin trees

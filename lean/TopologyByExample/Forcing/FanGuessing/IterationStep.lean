@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FanGuessing.Iteration
 public import TopologyByExample.Forcing.FanGuessing.Predictive
 
 /-!

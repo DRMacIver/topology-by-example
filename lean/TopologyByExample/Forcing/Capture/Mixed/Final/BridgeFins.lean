@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.Reflect
 public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
-public import TopologyByExample.Forcing.CoherentTree.Truth
-public import TopologyByExample.Forcing.FormulaMeta.Tactic
+public import TopologyByExample.Forcing.Boolean.Elementary.Reflect
 
 /-!
 # Invariance of `TreePoset.fins` under `PaneBridge`

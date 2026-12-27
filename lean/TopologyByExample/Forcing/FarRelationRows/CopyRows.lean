@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.TreeIterand
-public import TopologyByExample.Forcing.FarRelationRows.Uniformity
 public import TopologyByExample.Forcing.FarRelationRows.NoQSet
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.TreePoset.Iso
+public import TopologyByExample.Forcing.FarRelationRows.NoTree
 
 /-!
 # Row preserving copies, and iterations with free sequences and without `Q`-sets

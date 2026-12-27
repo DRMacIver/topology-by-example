@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Fixed
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Closed
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Rectangle
-public import TopologyByExample.Forcing.Capture.Steps.Wide.PairModel
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

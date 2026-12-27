@@ -5,9 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Finite
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Restrictions
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Rows
 public import TopologyByExample.OpenProblems.Resolved.TightModel.RuleTable
 import TopologyByExample.Forcing.NoNewReals.Chain
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!
 # The forcing for one family of branch bounds

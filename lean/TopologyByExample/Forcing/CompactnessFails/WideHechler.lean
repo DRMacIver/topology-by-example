@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CompactnessFails.WideBook
 public import TopologyByExample.Forcing.CompactnessFails.WideCond
 public import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
-import TopologyByExample.Forcing.Miller.Tree
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Uniform
 
 /-!

@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Intervals
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
-import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.ProperPreservation.Intervals
 import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Narrow sets and reals which are constant on intervals

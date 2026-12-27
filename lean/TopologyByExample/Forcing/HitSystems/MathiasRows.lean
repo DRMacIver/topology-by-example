@@ -5,22 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 public import TopologyByExample.Forcing.HitSystems.Rows
-import TopologyByExample.Forcing.JointProfiles.Localization
-import TopologyByExample.Forcing.JointProfiles.TowerSteps
-import TopologyByExample.Forcing.MillerModels.CollapseModels
-import TopologyByExample.Forcing.OstaszewskiFull.Linked
-import TopologyByExample.Forcing.OstaszewskiFull.TreeRows
-import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
-import TopologyByExample.Forcing.Mathias.Souslin
-import TopologyByExample.Forcing.Universe.Borel
+public import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 import TopologyByExample.Forcing.HitSystems.Mathias
-import TopologyByExample.Forcing.JointProfiles.IteratedStrongPPoint
+import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.MillerModels.GroupingModels
-import TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.OstaszewskiFull.Linked
+import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Models with `𝔰, 𝔟 > ℵ₁` and a countably compact dense system

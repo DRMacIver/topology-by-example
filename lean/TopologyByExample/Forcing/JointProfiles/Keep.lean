@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.PowerCollapse.Sequences
 public import TopologyByExample.Forcing.ProperPreservation.Localize
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.PartitionForcing.Cardinals
+import TopologyByExample.Forcing.PartitionForcing.NowhereDense
 
 /-!
 # Localisation in extensions with the same reals

@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
-public import TopologyByExample.Forcing.MixedIteration.Book
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+import TopologyByExample.Forcing.MixedIteration.Rule
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerQSet.Book
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # An iteration with prescribed limit stages and free successor stages

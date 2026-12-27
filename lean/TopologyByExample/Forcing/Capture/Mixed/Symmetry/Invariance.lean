@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Chain
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Tokens
 
 /-!
 # Invariance of the pattern orders and discrete lifts

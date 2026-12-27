@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Basic
-import TopologyByExample.Forcing.Layer028
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-public import TopologyByExample.Forcing.ProperIteration.Iterands
+public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
+public import TopologyByExample.Forcing.Proper.LaverDecision
+public import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # The chain condition and tree preservation for ultrafilter Laver forcing

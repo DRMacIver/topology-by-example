@@ -6,20 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
-public import TopologyByExample.Forcing.PPoint.Limit
-public import TopologyByExample.Forcing.PartitionQSet.Partition
 public import TopologyByExample.Forcing.OmegaOneRandom.FanRandom
-import TopologyByExample.Forcing.PartitionTight.Force
-import TopologyByExample.Forcing.PartitionTight.Limit
-import TopologyByExample.Forcing.PartitionTight.Successor
-import TopologyByExample.Forcing.PartitionTight.Switch
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.TreePoset.Promise
+public import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.OmegaOneRandom.FanName
-import TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.PartitionTight.Force
 import TopologyByExample.Forcing.PartitionTight.Iterate
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
+import TopologyByExample.Forcing.PartitionTight.Submodel
+import TopologyByExample.Forcing.ProperIteration.Stages
+import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Iterations add no fans

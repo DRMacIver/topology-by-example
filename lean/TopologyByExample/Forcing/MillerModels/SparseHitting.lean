@@ -6,15 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.HittingIn
-public import TopologyByExample.Forcing.Bridge.SmallHitting
-public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.PartitionTight.Row
-import TopologyByExample.Forcing.MeasuredQSet.Codes
+public import TopologyByExample.Forcing.PartitionTight.Arithmetic
+public import TopologyByExample.Forcing.PartitionTight.Labels
 import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Order.Interval.Set.Infinite
+import TopologyByExample.Forcing.MeasuredQSet.Arith
+import TopologyByExample.Forcing.MeasuredQSet.Codes
 
 /-!
 # Sparse sets form an `ω`-hitting family

@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.Boolean.Preservation
 public import TopologyByExample.Forcing.Boolean.SetOrder
 public import TopologyByExample.Forcing.Boolean.Uniform
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Membership
 
 /-!

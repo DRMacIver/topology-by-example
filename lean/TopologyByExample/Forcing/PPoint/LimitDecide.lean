@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitDense
+public import TopologyByExample.Forcing.PPoint.Limit
 import TopologyByExample.Forcing.Internal.DependentChoice
 
 /-!

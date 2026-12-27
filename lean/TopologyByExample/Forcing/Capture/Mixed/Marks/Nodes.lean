@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Generic
-public import TopologyByExample.Forcing.Capture.Frame.Events.Bound
-public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # Marked trees and the remaining pattern order

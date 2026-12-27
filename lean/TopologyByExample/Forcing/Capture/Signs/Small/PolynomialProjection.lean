@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.CompareStages
 public import TopologyByExample.Forcing.Capture.Signs.Small.Probe
+public import TopologyByExample.Forcing.Capture.Signs.Small.TwoStages
 
 /-!
 # Projecting a sequence of polynomials

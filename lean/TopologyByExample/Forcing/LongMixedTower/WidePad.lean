@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerSouslin.Admissible
+public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.CompactnessFails.WideChain
+public import TopologyByExample.Forcing.HechlerSouslin.Admissible
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Padded orders

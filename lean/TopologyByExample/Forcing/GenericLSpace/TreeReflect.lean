@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OstaszewskiFull.Late
-public import TopologyByExample.Forcing.PartitionTight.Closure
-public import TopologyByExample.Forcing.TreePoset.Model
 public import TopologyByExample.Forcing.CompactLSpaces.Tuples
 public import TopologyByExample.Forcing.GenericLSpace.TreePoset
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # The poset of finite trees and countable elementary submodels

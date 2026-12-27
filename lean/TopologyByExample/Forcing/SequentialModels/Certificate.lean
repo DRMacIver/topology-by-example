@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.SequentialModels.FarRelation
 public import TopologyByExample.Theorems.QSetExtent
-import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.SequentialModels.FreeRow
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
 

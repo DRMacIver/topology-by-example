@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Iteration.ValuationGraph
 

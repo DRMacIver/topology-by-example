@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.HTheta
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.Forcing.Submodels.Elementary
 
 /-!
 # Proper Forcing, Axiom A, and Preservation of `ω₁`

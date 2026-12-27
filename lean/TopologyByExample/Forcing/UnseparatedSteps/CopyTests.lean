@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FarRelationRows.AtStages
 public import TopologyByExample.Forcing.HittingRows.AvoidRows
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.UnseparatedSteps.HechlerSteps
-public import TopologyByExample.Forcing.FarRelationRows.AtStages
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 
 /-!

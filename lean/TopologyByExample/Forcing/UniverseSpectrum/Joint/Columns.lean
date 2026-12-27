@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.Internal
+public import TopologyByExample.Forcing.Sequence.Binary
+public import TopologyByExample.Forcing.TightnessKept.Internal
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Prepared
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CodingCohen
-public import TopologyByExample.Forcing.ConvergenceModels.Internal
-public import TopologyByExample.Forcing.TightnessKept.Iterate
 import TopologyByExample.Forcing.QSetColumns.Tests
 import TopologyByExample.Forcing.TightnessKept.QSets
 

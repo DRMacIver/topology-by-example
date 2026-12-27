@@ -4,18 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
-public import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
-public import TopologyByExample.Forcing.Unpredictable.LimitMix
+public import TopologyByExample.Forcing.Bridge.SmallHitting
+public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.Unpredictable.LimitMix
 import TopologyByExample.Forcing.HitSystems.HechlerRows
 import TopologyByExample.Forcing.HitSystems.MathiasRows
-import TopologyByExample.Forcing.HittingRows.Models
-import TopologyByExample.Forcing.MillerModels.GroupingModels
-import TopologyByExample.Forcing.Unpredictable.Hechler
-import TopologyByExample.Forcing.Unpredictable.Trees
 import TopologyByExample.Forcing.HittingRows.Iteration
 import TopologyByExample.Forcing.MillerModels.CollapseModels
+import TopologyByExample.Forcing.MillerModels.GroupingModels
+import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
+import TopologyByExample.Forcing.Unpredictable.Hechler
 
 /-!
 # Models with `𝔟 > ℵ₁`, a compact dense system and the unpredictability principle

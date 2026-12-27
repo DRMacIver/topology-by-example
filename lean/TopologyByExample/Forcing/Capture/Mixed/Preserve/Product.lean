@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Preserve.Test
-public import TopologyByExample.Forcing.Capture.Mixed.Masters.NoNew
 
 /-!
 # Ordinary and product masters when the right factor stays ccc

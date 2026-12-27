@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Boolean
+public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
 
 /-!
 # Constant regions and complements of open events

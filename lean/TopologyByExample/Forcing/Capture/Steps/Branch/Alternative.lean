@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Requests
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Fixed
+public import TopologyByExample.Forcing.Boolean.Preservation
 public import TopologyByExample.Forcing.Capture.Frame.Start.Choice
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Order
 

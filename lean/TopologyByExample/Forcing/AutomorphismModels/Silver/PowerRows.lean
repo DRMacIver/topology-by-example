@@ -5,20 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.JointProfiles.Iterations
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.OstaszewskiFull.Linked
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.ProperModels.Cohen
-import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 
 /-!
 # Trivial automorphisms with `non(ℳ) = ℵ₁` and `cov(ℳ) = ℵ₂`

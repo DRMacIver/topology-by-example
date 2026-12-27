@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 public import TopologyByExample.Forcing.Internal.AgreementThin
-public import TopologyByExample.Forcing.Internal.Selector
-public import TopologyByExample.Forcing.Layer008
 public import TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!

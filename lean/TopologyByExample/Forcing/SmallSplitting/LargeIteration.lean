@@ -7,10 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.LargeMAModel
 public import TopologyByExample.Forcing.SmallSplitting.DynamicBook
-public import TopologyByExample.Forcing.SmallSplitting.IterationProduct
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # The iteration of length `ℵ_{ω+1}` as an iteration of an arbitrary length

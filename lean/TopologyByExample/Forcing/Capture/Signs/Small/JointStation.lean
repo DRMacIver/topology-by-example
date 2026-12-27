@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointPositions
-public import TopologyByExample.Forcing.Capture.Signs.Small.Probe
-public import TopologyByExample.Forcing.Capture.Signs.Small.Relabel
+public import TopologyByExample.Forcing.Capture.Signs.Small.AlphabetLimits
+public import TopologyByExample.Forcing.Capture.Signs.Small.Basis
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointTables
+public import TopologyByExample.Forcing.Capture.Signs.Small.Tagged
+public import TopologyByExample.Forcing.Capture.Signs.Small.VariableList
 
 /-!
 # Stations over a configuration alphabet

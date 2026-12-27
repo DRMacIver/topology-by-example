@@ -6,24 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.IterationModels
-public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.DiamondModels.SacksSplit
-public import TopologyByExample.Forcing.FanGuessing.Labels
-public import TopologyByExample.Forcing.TreeNormality.Extension
 public import TopologyByExample.Forcing.FanGuessing.Predictive
 public import TopologyByExample.Forcing.FanGuessing.SacksReading
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.TreeNormality.Extension
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.DiamondModels.Category
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
-import TopologyByExample.Forcing.FanGuessing.Iteration
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.JointProfiles.Localization
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreeNormality.Iterations
 import TopologyByExample.Forcing.FanGuessing.CollapseStep
 import TopologyByExample.Forcing.FanGuessing.IterationStep
-import TopologyByExample.Forcing.JointProfiles.IterationPower
+import TopologyByExample.Forcing.JointProfiles.Localization
 
 /-!
 # The fan guessing principle with the profile of the Sacks model

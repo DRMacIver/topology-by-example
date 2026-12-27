@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Formula
 public import TopologyByExample.Forcing.CreatureTower.Step
-public import TopologyByExample.Forcing.ProperPreservation.Iterate
+public import TopologyByExample.Forcing.ProperPreservation.Found
 import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.Iteration.Succ
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Decoding the tower from the generic filter

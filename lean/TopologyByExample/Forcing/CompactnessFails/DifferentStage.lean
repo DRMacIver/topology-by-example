@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Bounding
-public import TopologyByExample.Forcing.CompactnessFails.WideCond
+public import TopologyByExample.Forcing.CanjarIteration.Promise
+public import TopologyByExample.Forcing.CompactnessFails.WideBook
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.FSRandom.Cichon
+public import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

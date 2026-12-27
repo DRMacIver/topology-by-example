@@ -7,9 +7,6 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Labels
-import TopologyByExample.Forcing.ProperIteration.Coordinate
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!
 # The successor coordinate with common labels

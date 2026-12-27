@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.PPoint
+public import TopologyByExample.Forcing.PPoint.CH
 public import TopologyByExample.Forcing.PPoint.Iteration
 
 /-!

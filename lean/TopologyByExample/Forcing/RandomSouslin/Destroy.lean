@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomSouslin.Unrelated
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # No Souslin tree in a measure extension of a model of Martin's axiom

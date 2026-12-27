@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Relations
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Sources
 
 /-!
 # Reading a later dense set at an earlier stage

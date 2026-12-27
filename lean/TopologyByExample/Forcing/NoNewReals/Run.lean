@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.TreeChain
-public import TopologyByExample.Forcing.TreePoset.Main
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!

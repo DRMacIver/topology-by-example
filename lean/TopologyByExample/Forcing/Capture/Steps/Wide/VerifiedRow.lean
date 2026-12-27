@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GuideTableLift
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideLink
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Localizing
 
 /-!

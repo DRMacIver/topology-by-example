@@ -8,9 +8,6 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.Small
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.QSetColumns.Closed
 import TopologyByExample.Forcing.QSetColumns.Diagonal
 import TopologyByExample.Forcing.QSetColumns.Extend

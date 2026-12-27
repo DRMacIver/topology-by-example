@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reduce
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Tactic.Linarith
 
 /-!

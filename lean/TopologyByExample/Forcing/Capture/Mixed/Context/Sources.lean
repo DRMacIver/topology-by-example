@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Context.Lifts
 public import TopologyByExample.Forcing.Boolean.Elementary.Components
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
 
 /-!
 # Names from the earlier forcing for elements of old sets

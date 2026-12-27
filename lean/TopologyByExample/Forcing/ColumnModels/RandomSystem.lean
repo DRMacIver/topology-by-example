@@ -7,13 +7,9 @@ module
 
 public import TopologyByExample.Forcing.ColumnModels.RandomLarge
 public import TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
-import TopologyByExample.Forcing.ColumnModels.RandomValues
-import TopologyByExample.Forcing.SplittingCompacta.RandomPart
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinFree.Model
+import TopologyByExample.Forcing.SplittingCompacta.RandomPart
 
 /-!
 # Random readings in a random extension

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Streams
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 
 /-!
 # Localization on configurations

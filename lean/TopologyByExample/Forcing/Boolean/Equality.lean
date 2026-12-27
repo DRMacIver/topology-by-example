@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer006
+public import TopologyByExample.Forcing.Poset.Basic
 
 /-!
 # Equality of coded orders

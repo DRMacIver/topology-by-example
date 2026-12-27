@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Spec
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.PartitionForcing.Names
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.ProperIteration.Alternate
+public import TopologyByExample.Forcing.Square.Bound
 import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!

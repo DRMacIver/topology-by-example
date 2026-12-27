@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Edits
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Label
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Priority
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Dovetail
-public import TopologyByExample.Forcing.Layer016
+public import TopologyByExample.Forcing.Poset.Product
 
 /-!
 # The closed order of conditions with a distinguished assignment

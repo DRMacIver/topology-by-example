@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.Sentences.BlocksReals
 
 /-!
 # Internal NSV Tower Definitions and First-Order Sentence

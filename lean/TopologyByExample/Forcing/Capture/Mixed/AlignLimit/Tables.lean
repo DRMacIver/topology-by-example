@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Images
+public import TopologyByExample.Forcing.Capture.Mixed.Climb.Series
 public import TopologyByExample.Forcing.Capture.Mixed.Climb.Table
 
 /-!

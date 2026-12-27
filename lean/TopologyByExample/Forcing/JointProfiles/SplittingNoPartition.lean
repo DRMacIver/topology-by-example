@@ -6,16 +6,19 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.BoundedQSet.Avoid
 public import TopologyByExample.Forcing.CreatureModel.Interface
 public import TopologyByExample.Forcing.CreatureQSet.Params
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 public import TopologyByExample.Forcing.JointProfiles.QSets
-public import TopologyByExample.Forcing.PartitionPromise.Uniformity
+public import TopologyByExample.Forcing.PartitionPromise.Iterand
+public import TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.CreatureModel.Instance
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts
+import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding

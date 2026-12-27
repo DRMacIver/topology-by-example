@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Decisions
-public import TopologyByExample.Forcing.Capture.Signs.Small.VariableCode
+public import TopologyByExample.Forcing.Capture.Signs.Small.RatioLimit
 public import TopologyByExample.Forcing.Capture.Signs.Small.ResidualCode
+public import TopologyByExample.Forcing.Capture.Signs.Small.VariableCode
 
 /-!
 # Coding a projected field

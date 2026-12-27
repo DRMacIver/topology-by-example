@@ -5,15 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
-import TopologyByExample.Forcing.FilledTowers.Automorphism
-import TopologyByExample.Forcing.FilledTowers.Keep
-import TopologyByExample.Forcing.FilledTowers.CanjarBook
-import TopologyByExample.Forcing.FilledTowers.Unbounded
-import TopologyByExample.Forcing.CanjarQSet.Model
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.CanjarQSet.Ground
+import TopologyByExample.Forcing.CanjarQSet.Model
+import TopologyByExample.Forcing.FilledTowers.Automorphism
+import TopologyByExample.Forcing.FilledTowers.CanjarBook
+import TopologyByExample.Forcing.FilledTowers.Keep
+import TopologyByExample.Forcing.FilledTowers.Unbounded
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel

@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-public import TopologyByExample.Forcing.PartitionPromise.Rows
 public import TopologyByExample.Forcing.SplittingTrees.ModelFusion
 
 /-!

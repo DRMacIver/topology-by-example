@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Submodel.Graph
+public import TopologyByExample.Forcing.Boolean.Dense
 public import TopologyByExample.Forcing.Cichon.Reflection.Frame
+public import TopologyByExample.Forcing.Cichon.Submodel.Graph
 
 /-!
 # Collapsing complete embeddings along with both posets

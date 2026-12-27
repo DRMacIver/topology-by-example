@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.PowerBase
 public import TopologyByExample.Forcing.Boolean.Steps
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.PowerBase
+import TopologyByExample.Forcing.Precaliber.MartinAxiom
 import TopologyByExample.Forcing.SmallSplitting.CohenSplitting
 import TopologyByExample.Forcing.SmallSplitting.CohenTree
 import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
-import TopologyByExample.Forcing.Precaliber.MartinAxiom
-import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # A Cohen extension retaining a small splitting family

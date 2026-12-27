@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Cardinals
 public import TopologyByExample.Forcing.Boolean.Matrix
+public import TopologyByExample.Forcing.Boolean.Subalgebra
+public import TopologyByExample.Forcing.Cichon.Preparation.Descent
 public import TopologyByExample.Forcing.Cichon.Preparation.Extensional
-public import TopologyByExample.Forcing.Cichon.Diagram.NameClosure
 
 /-!
 # The continuum in a restricted forcing algebra

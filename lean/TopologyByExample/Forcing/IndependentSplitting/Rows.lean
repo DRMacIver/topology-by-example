@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.IndependentSplitting.StageBook
 public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.IndependentSplitting.LastModel
-import TopologyByExample.Forcing.JointProfiles.FiniteSupport
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.IndependentSplitting.Reals
 import TopologyByExample.Forcing.IndependentSplitting.SmallTower
 import TopologyByExample.Forcing.IndependentSplitting.Splitting
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 
 /-!
 # The independent splitting principle in three rows

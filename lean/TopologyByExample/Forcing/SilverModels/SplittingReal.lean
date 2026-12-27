@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.SilverModels.Poset
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Silver forcing splits the infinite sets of the ground model

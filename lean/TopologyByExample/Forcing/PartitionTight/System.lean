@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Stage
 public import TopologyByExample.Forcing.BoundedQSet.Extend
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.PartitionTight.Stage
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.ShortIteration.Guess
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.ShortIteration.Guess
 
 /-!
 # The recursion for the partition and the tower

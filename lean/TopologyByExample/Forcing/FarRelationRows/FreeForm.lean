@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.CopyForm
 public import TopologyByExample.Forcing.SequentialModels.ForcedFormula
-public import TopologyByExample.Forcing.SequentialModels.LeastOrder
-public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
-import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-import TopologyByExample.Forcing.CoherentTree.Truth
+public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
+public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 
 /-!
 # A formula for orders which add a free sequence

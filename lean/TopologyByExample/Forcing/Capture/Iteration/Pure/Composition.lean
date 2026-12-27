@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Fuse
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Read
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Support
 
 /-!
 # Composition of pure truth

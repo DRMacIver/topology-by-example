@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Tall.Transfer
-public import TopologyByExample.Forcing.Constructible.Axioms
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer017
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.Square.Closure
 
 /-!
 # A model of 𝔱 = 𝔠 = 2^ℵ₂ = ℵ₃

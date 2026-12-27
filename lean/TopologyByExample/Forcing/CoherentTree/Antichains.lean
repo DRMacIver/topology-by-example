@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.Proper.CountableWitnesses
+import TopologyByExample.Forcing.HighSplitting.Select
 
 /-!
 # Finite antichains of a tree without uncountable chains

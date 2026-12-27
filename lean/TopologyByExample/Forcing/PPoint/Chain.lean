@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 public import TopologyByExample.Forcing.PPoint.Basic
-public import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

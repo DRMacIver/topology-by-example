@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Proper.LaverDecision
 import TopologyByExample.Forcing.Internal.PairSelector
 import TopologyByExample.Forcing.Internal.Reachability
 import TopologyByExample.Forcing.Proper.LaverStates
-import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # Simultaneous pure extensions along a Laver tree

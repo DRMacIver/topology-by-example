@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperIteration.Coordinate
-public import TopologyByExample.Forcing.ProperIteration.Extension
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Iteration.Splice
 
 /-!
 # Isomorphic submodels for a countable support iteration

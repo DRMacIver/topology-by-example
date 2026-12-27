@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.LadderRows.Generic
 public import TopologyByExample.Forcing.LindelofCones.Sentences
-import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # Ladder uniformisation from the uniformisation of coded colourings

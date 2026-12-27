@@ -6,15 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.IndependentSplitting.Rows
 public import TopologyByExample.Forcing.EfimovSpace.Bridge
 public import TopologyByExample.Forcing.EfimovSpace.Persist
+public import TopologyByExample.Forcing.IndependentSplitting.Rows
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TreeSplittingRule
-import TopologyByExample.Forcing.JointProfiles.FiniteSupport
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.EfimovSpace.Model
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.IndependentSplitting.SmallTower
+import TopologyByExample.Forcing.JointProfiles.Values
 
 /-!
 # A hereditarily separable compact space without convergent sequences in three rows

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Start.Fibres
+public import TopologyByExample.Forcing.Capture.Frame.Base.Numbering
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
 
 /-!
 # Numbering the letters in a Borel map

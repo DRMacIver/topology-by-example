@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.EfimovSpace.Bridge
 public import TopologyByExample.Forcing.RandomSplitting.QSetRow
-import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TreeSplittingRule
 import TopologyByExample.Forcing.EfimovSpace.Model
 

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Partition
-public import TopologyByExample.Forcing.Examples.RandomModel
 public import TopologyByExample.Forcing.Universe.Borel
+public import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

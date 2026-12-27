@@ -6,13 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Ground
-public import TopologyByExample.Forcing.Layer017
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.CohenSymmetry.Names
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Layer016
-import TopologyByExample.Forcing.Layer018
+import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SplittingCompacta.Cohen
 
 /-!

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Families.Decode
 public import TopologyByExample.Forcing.Cichon.Families.Forward
 public import TopologyByExample.Forcing.Cichon.Families.Recover
-public import TopologyByExample.Forcing.Cichon.Families.Decode
-public import TopologyByExample.Forcing.Cichon.Families.Sections
 
 /-!
 # Recovering every internal sequence from one visible code

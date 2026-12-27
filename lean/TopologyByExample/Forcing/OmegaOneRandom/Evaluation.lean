@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OmegaOneRandom.SmallNonmeagre
-import TopologyByExample.Forcing.StringMeasure.Guesses
 import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.Arithmetic.Choice
 

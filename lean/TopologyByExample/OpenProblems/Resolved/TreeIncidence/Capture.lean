@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.EscapeTruth
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Patterns
-import TopologyByExample.Forcing.SouslinPair.Coherent
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Threat
 
 /-!
 # Capturing the diagonal sequence below a single level

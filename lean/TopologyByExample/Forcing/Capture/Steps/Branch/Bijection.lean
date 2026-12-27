@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.High
-public import TopologyByExample.Forcing.TreePoset.Nodes
-public import TopologyByExample.Forcing.RandomSouslin.Tree
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Internal Cantor–Schröder–Bernstein for labelling countable levels

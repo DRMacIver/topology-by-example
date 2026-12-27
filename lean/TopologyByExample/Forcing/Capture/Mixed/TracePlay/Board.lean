@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.TracePlay.Codes
+public import TopologyByExample.Forcing.Capture.Mixed.Uniform.Advance
 
 /-!
 # The data for a countable construction

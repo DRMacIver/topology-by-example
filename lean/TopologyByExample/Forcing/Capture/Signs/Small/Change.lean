@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.MotiveTest
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Lift
+public import TopologyByExample.Forcing.Capture.Signs.Small.MakeArray
 
 /-!
 # Changing parameters and lifting letters

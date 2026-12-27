@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LadderRows.Last
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.LadderRows.Last
 public import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.LadderRows.Collapse
-import TopologyByExample.Forcing.LadderRows.Ground
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.ProperIteration.Alternate
+import TopologyByExample.Forcing.LadderRows.Collapse
+import TopologyByExample.Forcing.LadderRows.Ground
 
 /-!
 # Ladder uniformisation together with two iterands

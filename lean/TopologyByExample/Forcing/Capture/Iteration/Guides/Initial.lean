@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Guides.Run
+public import TopologyByExample.Forcing.Capture.Frame.Base.Ultrafilter
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Family
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.State
 
 /-!
 # Starting a guide

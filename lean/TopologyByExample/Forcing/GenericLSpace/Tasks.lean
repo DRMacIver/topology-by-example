@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GenericLSpace.Reading
-public import TopologyByExample.Forcing.GenericLSpace.TreeReflect
+public import TopologyByExample.Forcing.OstaszewskiFull.Basic
+public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.CompactLSpaces.Transfer
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!
 # Lists of tasks and exhaustions

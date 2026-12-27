@@ -9,9 +9,7 @@ public import TopologyByExample.Forcing.CompactLSpaces.CommonPoints
 public import TopologyByExample.Forcing.PnRows.Blocks
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CoveredNodes.Delta
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # The poset of finite families of incomparable blocks

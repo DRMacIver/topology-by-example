@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.Recursion
 public import TopologyByExample.Forcing.Capture.Frame.Base.Thick
+public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!
 # Coding the large pieces in the model

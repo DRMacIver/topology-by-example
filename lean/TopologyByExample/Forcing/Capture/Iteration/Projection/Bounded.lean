@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Earlier
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Depends
 
 /-!

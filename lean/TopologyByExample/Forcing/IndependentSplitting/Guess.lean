@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.IndependentSplitting.NewData
 public import TopologyByExample.Forcing.IndependentSplitting.Limits
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.IndependentSplitting.NewData
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

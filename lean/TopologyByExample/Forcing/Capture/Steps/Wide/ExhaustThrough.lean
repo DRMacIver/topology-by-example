@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Comparison
 public import TopologyByExample.Forcing.Capture.Steps.Wide.EarlierTask
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Link
 
 /-!
 # A nonzero occurrence of a calendar request

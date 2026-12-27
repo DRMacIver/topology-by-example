@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterMiller.Poset
+public import TopologyByExample.Forcing.ProperModels.BigFamilyRows
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.FilterMiller.Decide
-import TopologyByExample.Forcing.FilterMiller.Proper
-import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.ProperModels.BigFamilyRows
 
 /-!
 # The forcing with big families keeps escapes

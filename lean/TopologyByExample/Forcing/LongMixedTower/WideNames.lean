@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
-public import TopologyByExample.Forcing.CompactnessFails.WideBook
-public import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Listing the names of small relations

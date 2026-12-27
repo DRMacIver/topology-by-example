@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Step
-public import TopologyByExample.Forcing.NoNewReals.Glue
 
 /-!
 # Uniform extension of filters at limit stages

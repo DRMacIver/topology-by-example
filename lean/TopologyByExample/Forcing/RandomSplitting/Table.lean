@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
-public import TopologyByExample.Forcing.QSetIteration.Preserve
+public import TopologyByExample.Forcing.QSetIteration.Step
 public import TopologyByExample.Forcing.RandomSplitting.Strong
 import TopologyByExample.Forcing.MixedIteration.Basic
 

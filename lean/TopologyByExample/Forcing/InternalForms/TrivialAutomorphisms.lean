@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Theorems.TrivialAutomorphisms.Towers
-import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.InternalForms.Codes
 
 /-!

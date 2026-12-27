@@ -6,15 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.OstaszewskiModels.Ground
-import TopologyByExample.Forcing.OstaszewskiModels.Width
 import TopologyByExample.Forcing.PPoint.Recursion
+import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Elementary.VStageReflect
 public import TopologyByExample.Forcing.Capture.Mixed.Final.TreeBounds
 import TopologyByExample.Forcing.Boolean.Elementary.Skolem
-import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Reflection for the recursion of the vertical orders

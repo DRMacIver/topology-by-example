@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeRead
-public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
-import TopologyByExample.Forcing.MeasuredQSet.Codes
-import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.MeasuredQSet.Codes
 
 /-!
 # Names of sets which meet all rows of a relation

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer009
-import TopologyByExample.Forcing.Layer007
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+public import TopologyByExample.Forcing.Cardinals.AlephOne
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Splitting reals with supports in a transitive model

@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Maximum.Transfer
-public import TopologyByExample.Forcing.Boolean.Steps
+public import TopologyByExample.Forcing.Cichon.Category.Read
+public import TopologyByExample.Forcing.Cichon.Diagram.NewReal
+public import TopologyByExample.Forcing.Cichon.Families.RealRead
+public import TopologyByExample.Forcing.Cichon.Families.Reverse
 
 /-!
 # Real additions in the reflected extensions

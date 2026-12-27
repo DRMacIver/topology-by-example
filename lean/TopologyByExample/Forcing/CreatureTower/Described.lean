@@ -8,13 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CreatureTower.Formula
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.FilterLaver.CoidealTree
-import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.FilterLaver.CoidealTree
 
 /-!
 # The posets of trees along the sets of a tower, given by a formula

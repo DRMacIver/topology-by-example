@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NarrowColumns.Read
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.LongMixedTower.WideQSet
 public import TopologyByExample.Forcing.NarrowColumns.ClosedStage
-import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.NarrowColumns.Read
 
 /-!
 # Reflecting witnesses for codes in an iteration of length ω₃

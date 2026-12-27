@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Balanced
-public import TopologyByExample.Forcing.Capture.Signs.Small.Random
 public import TopologyByExample.Forcing.Capture.Signs.Small.SplittingRows
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # A small splitting family after adding one random real

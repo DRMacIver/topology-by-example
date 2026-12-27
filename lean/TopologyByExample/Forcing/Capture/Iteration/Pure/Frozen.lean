@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Active
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 
 /-!
 # A suffix pattern fixing an entire decision

@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.FirstValue
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomGuess.System
 
 /-!
 # Involutions of coded sets

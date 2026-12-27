@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.FSRandom.TreeSpec
-import TopologyByExample.Forcing.Internal.HTheta
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 

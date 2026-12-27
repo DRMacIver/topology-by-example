@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Extensions with no new `ω₁`-sequences

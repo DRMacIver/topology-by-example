@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.OCAModel
+public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

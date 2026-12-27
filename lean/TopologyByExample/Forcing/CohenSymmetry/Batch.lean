@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-public import TopologyByExample.Forcing.CohenSymmetry.Traces
+public import TopologyByExample.Forcing.CohenSymmetry.Matrix
 
 /-!
 # Finite tests of a matrix of nice names

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Promise
+public import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # Internal chains of countable elementary submodels

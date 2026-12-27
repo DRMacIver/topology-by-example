@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.LargeCardinals.Supercompact
-import TopologyByExample.Forcing.Layer026
+public import TopologyByExample.Forcing.Cardinals.Regular
+import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

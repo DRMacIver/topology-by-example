@@ -10,20 +10,14 @@ public import TopologyByExample.Forcing.MeasuredModel.Ground
 public import TopologyByExample.Forcing.MeasuredQSet.Splitting
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.MeasuredModel.Param
-import TopologyByExample.Forcing.PartitionForcing.Avoid
 import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.StemForcing.Laver.OneStep
-import TopologyByExample.Forcing.SuppliedRates.Base
 import TopologyByExample.Forcing.SuppliedRates.Large
 import TopologyByExample.Forcing.SuppliedRates.Splitting
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.CreatureModel.Instance
 
 /-!
 # An uncountable `Q`-set and Borel's conjecture with small splitting number

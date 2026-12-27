@@ -5,19 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.BorelIn
 public import TopologyByExample.Forcing.RandomBorel.HitIteration
-public import TopologyByExample.Forcing.RandomSouslin.Random
+import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.RandomBorel.RandomAvoid
 import TopologyByExample.Forcing.RandomBorel.RandomNames
-import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.RandomSouslin.QSet
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import TopologyByExample.Forcing.RandomBorel.RandomTable
-import TopologyByExample.Forcing.RandomBorel.RandomOpen
-import TopologyByExample.Forcing.RandomBorel.RandomTypes
 
 /-!
 # Borel's conjecture after adding random reals

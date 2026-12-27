@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Budget
-public import TopologyByExample.Forcing.Capture.Signs.Small.Start
+public import TopologyByExample.Forcing.Capture.Signs.Small.Tail
 import TopologyByExample.Forcing.Capture.Frame.Base.QTest
 
 /-!

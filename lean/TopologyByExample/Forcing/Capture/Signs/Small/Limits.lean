@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Rows
 public import Mathlib.Order.Filter.AtTopBot.Basic
+public import TopologyByExample.Forcing.Examples.CichonInternal
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
 
 /-!

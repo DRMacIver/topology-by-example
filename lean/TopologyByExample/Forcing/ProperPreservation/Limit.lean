@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Found
 public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
+public import TopologyByExample.Forcing.ProperPreservation.Found
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The Laver property at limits of countable support iterations

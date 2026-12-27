@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Step
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Fusion in countable elementary submodels

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.StemForcing.Rows
-import TopologyByExample.Forcing.StringMeasure.Weight
+public import TopologyByExample.Forcing.StemForcing.Tab
 
 /-!
 # Good states at the successors of a node

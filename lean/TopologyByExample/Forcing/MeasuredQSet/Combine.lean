@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredQSet.Supply
+public import TopologyByExample.Forcing.CreatureQSet.Proper
 public import TopologyByExample.Forcing.MeasuredQSet.Start
-import TopologyByExample.Forcing.TestSystems.Merge
-import TopologyByExample.Forcing.RandomGuess.System
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.MeasuredQSet.Supply
 
 /-!
 # The trees for the first stage

@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.PowerCollapse.Collapse
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PowerCollapse.Collapse
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Realised

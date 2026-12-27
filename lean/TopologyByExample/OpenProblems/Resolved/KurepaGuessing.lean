@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.KurepaPairs
-import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Jensen's guessing of sets together with clubs: the theorem

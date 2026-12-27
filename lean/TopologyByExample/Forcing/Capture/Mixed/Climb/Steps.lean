@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Climb.Climb
+public import TopologyByExample.Forcing.Capture.Mixed.Climb.Series
 
 /-!
 # Choosing a cofinal walk through a tower

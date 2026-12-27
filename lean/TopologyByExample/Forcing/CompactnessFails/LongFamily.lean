@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Ground
 public import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PPoint.Recursion
 
 /-!
 # Unbounded families of length `ω₂`

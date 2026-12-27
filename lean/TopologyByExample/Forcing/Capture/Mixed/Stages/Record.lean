@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Stages.Step
+public import TopologyByExample.Forcing.Boolean.CheckTerm
+public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recipe
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

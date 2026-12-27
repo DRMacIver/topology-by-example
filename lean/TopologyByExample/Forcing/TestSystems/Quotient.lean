@@ -7,12 +7,8 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Tail
 public import TopologyByExample.Forcing.TestSystems.Stages
-public import TopologyByExample.Forcing.TestSystems.Names
 public import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
-import TopologyByExample.Forcing.NoNewReals.Eval
-import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.PPoint.LimitOrder
 
 /-!
 # Generic sets at a successor stage

@@ -5,6 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.ClubRegular
+public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.TightModel.OldStationary
 
 /-!

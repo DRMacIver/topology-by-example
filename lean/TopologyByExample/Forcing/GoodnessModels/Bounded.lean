@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Definability.Pure
 
 /-!
 # Bounded formulas with terms

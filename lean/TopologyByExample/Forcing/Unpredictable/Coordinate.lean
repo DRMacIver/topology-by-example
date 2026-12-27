@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.Unpredictable.Follow
-public import TopologyByExample.Forcing.ProperIteration.Frame
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.ProperIteration.Coordinate
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Unpredictable.Choose
-import TopologyByExample.Forcing.Unpredictable.Translate
 import TopologyByExample.Forcing.Unpredictable.Trace
 
 /-!

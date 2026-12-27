@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Interpret
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
-import TopologyByExample.Forcing.TreePoset.Main
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Promise
 
 /-!
 # Pruning a conditional collection of tuples

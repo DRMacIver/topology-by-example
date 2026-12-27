@@ -6,26 +6,23 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.LaverAlternation.Iteration
-public import TopologyByExample.Forcing.MeasuredModel.Rows
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.FilterLaver.SoleIterand
-import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.CreatureTower.Assembly
+public import TopologyByExample.Forcing.FilterLaver.StepFilled
+public import TopologyByExample.Forcing.MeasuredModel.Rows
+public import TopologyByExample.Forcing.ProperModels.LimitStages
+public import TopologyByExample.Forcing.SilverModels.FreeStages
+import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.Laver.Souslin
-import TopologyByExample.Forcing.MeasuredModel.Param
-import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.SuppliedRates.Base
-import TopologyByExample.Forcing.SuppliedRates.Splitting
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.FilterLaver.SoleOneStep
 import TopologyByExample.Forcing.FreePoints.LargeStages
 import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+import TopologyByExample.Forcing.Laver.Souslin
 import TopologyByExample.Forcing.MeasuredModel.Final
-import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.SuppliedRates.Splitting
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Filled sequential families with a `Q`-set, Borel's conjecture and small splitting number

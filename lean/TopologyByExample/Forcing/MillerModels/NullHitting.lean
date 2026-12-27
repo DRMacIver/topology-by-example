@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.CichonDiagram
+public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.HittingPrinciples
-public import TopologyByExample.Theorems.UniverseProperties.AlphaHittingFamilies
 import Mathlib.Data.Int.CardIntervalMod
 import TopologyByExample.Theorems.MengerNotHurewicz
 import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber

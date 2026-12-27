@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.DiamondModels.Image
 public import TopologyByExample.Forcing.Internal.NameSubset
 public import TopologyByExample.Forcing.Unpredictable.Twin
-public import TopologyByExample.Forcing.DiamondModels.Image
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

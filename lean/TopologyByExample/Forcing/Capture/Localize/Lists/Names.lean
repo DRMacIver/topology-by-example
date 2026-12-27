@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Lists.Lists
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Frame
+public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
+public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Boolean
 
 /-!
 # Names of Borel words on a finite power

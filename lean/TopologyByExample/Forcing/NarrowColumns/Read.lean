@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LongMixedTower.WideQSet
+public import TopologyByExample.Forcing.LongMixedTower.WideStages
 public import TopologyByExample.Forcing.SmallSplitting.Initial
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Layer032
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.PowerFunction.PeakSecond
 
 /-!
 # Recognising the subsets of ω₁ of an intermediate extension

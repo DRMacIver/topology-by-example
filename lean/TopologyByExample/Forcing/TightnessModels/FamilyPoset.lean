@@ -6,16 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureModel.Instance
-public import TopologyByExample.Forcing.TightnessModels.LineTasks
+public import TopologyByExample.Forcing.TightnessModels.ClubFamily
 public import TopologyByExample.Forcing.TightnessModels.FamilyParams
+public import TopologyByExample.Forcing.TightnessModels.LineTasks
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CreatureQSet.Proper
 import TopologyByExample.Forcing.CreatureTower.Facts
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.FilterLaver.CoidealTree
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Posets which code relations on the differences of a tower, given by a formula

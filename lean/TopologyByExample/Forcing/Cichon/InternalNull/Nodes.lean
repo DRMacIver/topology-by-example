@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalNull.Projection
-public import TopologyByExample.Forcing.Cichon.Reflection.BitTable
+public import TopologyByExample.Forcing.Cichon.Reflection.Charts
+public import TopologyByExample.Forcing.Examples.CichonInternal
 
 /-!
 # Binary nodes and the internal level counts

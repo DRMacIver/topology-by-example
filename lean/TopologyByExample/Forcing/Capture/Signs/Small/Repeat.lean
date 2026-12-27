@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Schedule
-public import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

@@ -5,18 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Book
-public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.QSetIteration.Bookkeeping
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.FilledTowers.FreeBook
 import TopologyByExample.Forcing.MixedIteration.Rule
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Tower forcings, nice relations and a default property

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Calculus
 public import TopologyByExample.Forcing.TrivialGluing.Core
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Gluing countably many partial functions in a transitive model

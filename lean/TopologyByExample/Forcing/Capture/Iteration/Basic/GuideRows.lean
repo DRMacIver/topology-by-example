@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideTable
-public import TopologyByExample.Forcing.Internal.Choose
 
 /-!
 # Presenting a guide family by a relation

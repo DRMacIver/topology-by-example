@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Reflect
-public import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.PPoint.LimitMaster
 
 /-!

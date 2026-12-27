@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Preparation
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SouslinPair.Coherent
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Stabilising labels along a decreasing chain

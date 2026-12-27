@@ -5,21 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.HechlerIteration.Poset
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.HittingRows.Models
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 
 /-!
 # Trivial automorphisms with Hechler forcing and with narrow sets

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Listing
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Tests
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Variables
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Sections
 
 /-!
 # Countable witnesses with a new last vertex

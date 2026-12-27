@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Point
 public import TopologyByExample.Forcing.Boolean.Joint.Cone
-public import TopologyByExample.Forcing.Layer018
+public import TopologyByExample.Forcing.Boolean.Point
+public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Ground events in the Boolean completion

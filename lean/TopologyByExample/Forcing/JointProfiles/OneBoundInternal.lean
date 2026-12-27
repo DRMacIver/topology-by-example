@@ -6,14 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedLocalization.Internal
-public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Theorems.BoundedLocalization.OneBound
-public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Layer007
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Theorems.OrdinalCardinalities
 import TopologyByExample.Forcing.Bridge.AgreementInBridge
 import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # Localisation below one bound in transitive models

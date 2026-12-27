@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerQSet.Poset
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Copies of the avoiding posets on large sets

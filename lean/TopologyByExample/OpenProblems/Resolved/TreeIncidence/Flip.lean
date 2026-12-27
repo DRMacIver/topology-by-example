@@ -5,9 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Decisions
-import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Flipping a fresh bit in a Souslin extension

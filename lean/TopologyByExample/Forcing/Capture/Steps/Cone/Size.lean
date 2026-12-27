@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Sizes
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Guide
 import TopologyByExample.Forcing.Capture.Frame.Configurations.Blocks
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Coding positive conditions by reals

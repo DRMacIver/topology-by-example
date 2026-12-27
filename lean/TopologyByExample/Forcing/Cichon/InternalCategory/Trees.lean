@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalCategory.Stage
 public import TopologyByExample.Forcing.Cichon.Families.Collection
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Links
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Stage
 
 /-!
 # Closed nowhere dense trees of a meagre code

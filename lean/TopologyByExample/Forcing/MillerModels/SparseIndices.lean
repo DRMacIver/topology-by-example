@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.PPoint
-public import TopologyByExample.Forcing.FilterMiller.Windows
 
 /-!
 # Sparse sets of indices for a P-point

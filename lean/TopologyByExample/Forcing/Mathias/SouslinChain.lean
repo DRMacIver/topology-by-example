@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer026
+public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.Souslin.Levels
 

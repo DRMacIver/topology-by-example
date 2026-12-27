@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.PartitionForcing.Fusion
-public import TopologyByExample.Forcing.PPoint.LimitChoice
-import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!

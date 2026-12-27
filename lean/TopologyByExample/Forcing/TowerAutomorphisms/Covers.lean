@@ -6,14 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Limit
+public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.MixedIteration.Rule
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TowerAutomorphisms.Amalgam
 import TopologyByExample.Forcing.TowerAutomorphisms.Dense
 import TopologyByExample.Forcing.TowerAutomorphisms.Extend
 import TopologyByExample.Forcing.TowerAutomorphisms.Good
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
-import TopologyByExample.Forcing.MixedIteration.Rule
 
 /-!
 # Cluster points of sequences of conditions of the iteration of tower forcings

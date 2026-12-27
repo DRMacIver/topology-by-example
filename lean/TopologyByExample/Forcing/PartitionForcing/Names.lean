@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Spec
+public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.PartitionForcing.Test
-import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Names for the forcing at a stage

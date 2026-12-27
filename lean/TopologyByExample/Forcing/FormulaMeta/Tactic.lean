@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FormulaMeta.Apply
-public import TopologyByExample.Forcing.FormulaMeta.Combinators
+public import TopologyByExample.Forcing.FormulaMeta.Attr
 public meta import Lean.Elab.Tactic
 public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 

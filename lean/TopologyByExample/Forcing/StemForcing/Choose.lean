@@ -5,17 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.StemForcing.Real
 public import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.MeasuredQSet.Codes
-import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.ProperModels.TraceReflect
+public import TopologyByExample.Forcing.StemForcing.Reading
+import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.InfiniteSets
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.MeasuredQSet.Codes
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # Sequences of conditions in an elementary submodel

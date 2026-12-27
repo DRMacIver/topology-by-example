@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Families.Bounding
 public import TopologyByExample.Forcing.Cichon.Families.Power
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # The continuum via the internal powerset

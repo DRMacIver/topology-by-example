@@ -6,13 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerQSet.Separate
-public import TopologyByExample.Forcing.SouslinExtension.Profile
 public import TopologyByExample.Forcing.TightnessKept.Stems
+import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
-import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.HechlerSouslin.Model
-import TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!
 # A `Q`-set with a small splitting number and a large bounding number

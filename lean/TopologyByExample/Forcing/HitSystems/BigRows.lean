@@ -7,28 +7,15 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Spec
 public import TopologyByExample.Forcing.HitSystems.Steps
-public import TopologyByExample.Forcing.JointProfiles.Values
-public import TopologyByExample.Forcing.OstaszewskiTrees.Model
-import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
-import TopologyByExample.Forcing.HitSystems.Rows
+import TopologyByExample.Forcing.HitSystems.BigFull
 import TopologyByExample.Forcing.HitSystems.MathiasRows
-import TopologyByExample.Forcing.ProperModels.BigFamilyRows
-import TopologyByExample.Forcing.ProperModels.Subgraphs
-import TopologyByExample.Forcing.JointProfiles.NoPartition
-import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.MillerModels.CollapseModels
-import TopologyByExample.Forcing.Miller.CardinalsReaping
-import TopologyByExample.Forcing.Miller.Category
-import TopologyByExample.Forcing.OstaszewskiFull.Steps
-import TopologyByExample.Forcing.OstaszewskiFull.TreeRows
+import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
-import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
+import TopologyByExample.Forcing.ProperModels.Subgraphs
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.HitSystems.BigFull
-import TopologyByExample.Forcing.OstaszewskiFull.Linked
 
 /-!
 # Large splitting number, small bounding number and compact dense systems

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSouslin.Bounding.Types
-public import TopologyByExample.Forcing.FilterMiller.Calculus
-public import TopologyByExample.Forcing.TreePoset.Nodes
+public import TopologyByExample.Forcing.FilterMiller.Reals
+public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
+public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.RandomSouslin.Destroy
 

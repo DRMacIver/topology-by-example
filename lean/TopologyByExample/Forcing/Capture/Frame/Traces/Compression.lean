@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Symbols
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Rectangles
 import Mathlib.Data.Fin.SuccPred
 
 /-!

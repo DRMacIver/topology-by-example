@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Model
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.RandomSouslin.Tree
+public import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Nodes of the Souslin trees of a model

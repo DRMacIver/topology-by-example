@@ -6,15 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HereditaryRows.StageRule
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.HereditaryRows.FreeReduction
 import TopologyByExample.Forcing.HereditaryRows.StageFilters
-import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.QSetIteration.Apply
-import TopologyByExample.Forcing.SouslinFree.Model
+import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
 
 /-!
 # Free or bounded sets after an iteration given by a rule

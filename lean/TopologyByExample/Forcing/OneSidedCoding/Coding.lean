@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Extend
+public import TopologyByExample.Forcing.BoundedQSet.Coding
 
 /-!
 # One-sided coding of a subset of an almost disjoint family

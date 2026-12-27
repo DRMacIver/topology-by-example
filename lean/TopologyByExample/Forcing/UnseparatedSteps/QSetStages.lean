@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.HittingRows.AvoidIteration
 public import TopologyByExample.Forcing.UnseparatedSteps.FreeBook
-public import TopologyByExample.Forcing.FarRelationRows.AtStages
-import TopologyByExample.Forcing.BoundedQSet.Tasks
-import TopologyByExample.Forcing.HechlerQSet.Separate
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
 
 /-!

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
 public import TopologyByExample.Forcing.LaverHitting.Names
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.PPoint.LimitReflect
 
 /-!
 # Passing a successor table to the two-step order

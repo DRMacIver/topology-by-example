@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer028
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 

@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.AddOmegaOne.Bounds
-import TopologyByExample.Forcing.Examples.GchRegularBounds
+public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.PowerFunction.PowerAleph1
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.Examples.GchRegularBounds
 
 /-!
 # Equal powers of `ℵ₁` and of the continuum

@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.QSetIteration.Class
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 
 /-!
 # Bookkeeping for a class of relations given by a formula

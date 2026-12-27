@@ -5,14 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
-import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.FilledTowers.Automorphism
 import TopologyByExample.Forcing.FilledTowers.Catching
 import TopologyByExample.Forcing.FilledTowers.Category
 import TopologyByExample.Forcing.FilledTowers.Keep
 import TopologyByExample.Forcing.FilledTowers.Nice
+import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition

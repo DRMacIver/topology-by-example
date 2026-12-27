@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.DensePull
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastDense
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
-public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
 
 /-!
 # Reflecting quotient assertions to a prefix cone

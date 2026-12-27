@@ -6,15 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.LabelledFusion.Rules
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Iteration.Mix
 import TopologyByExample.Forcing.LaverHitting.LimitFusion
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PPoint.LimitCompare
-import TopologyByExample.Forcing.PPoint.LimitFollow
-import TopologyByExample.Forcing.PPoint.LimitMixture
 import TopologyByExample.Forcing.PPoint.LimitPairs
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The labelled fusion at limit stages

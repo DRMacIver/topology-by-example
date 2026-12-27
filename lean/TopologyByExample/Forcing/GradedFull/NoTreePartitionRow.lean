@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Iterate
 public import TopologyByExample.Forcing.GradedFull.ListStages
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
+public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.PartitionQSet.Realised
 
 /-!
 # Uncountable `Q`-sets and closed partitions without Souslin trees

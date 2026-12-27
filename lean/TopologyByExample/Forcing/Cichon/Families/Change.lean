@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Families.Aleph
+public import TopologyByExample.Forcing.Cichon.Families.Covers
 
 /-!
 # Changing witnesses for uncountable minima

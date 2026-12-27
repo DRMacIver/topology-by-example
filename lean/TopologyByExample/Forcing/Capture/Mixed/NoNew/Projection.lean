@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.NoNew.Trace
-import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 
 /-!
 # Extending prescribed traces

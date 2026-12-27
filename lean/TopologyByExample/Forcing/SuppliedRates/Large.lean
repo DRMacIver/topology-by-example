@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LaverAlternation.Iteration
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.RandomGuess.System
 
 /-!
 # A large regular cardinal for all stages of an iteration

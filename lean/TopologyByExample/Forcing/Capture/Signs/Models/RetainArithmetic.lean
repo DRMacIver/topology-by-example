@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Selecting
-public import TopologyByExample.Forcing.Capture.Signs.Models.SelectedExam
+public import TopologyByExample.Forcing.Capture.Signs.Small.Uniform
+public import TopologyByExample.Forcing.Capture.Signs.Small.VariableCode
 
 /-!
 # Arithmetic of first occurrences

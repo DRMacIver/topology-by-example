@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Slice
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.DensePull
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Successor
 
 /-!
 # Passing an event at a successor to the forcing of trees at the last coordinate

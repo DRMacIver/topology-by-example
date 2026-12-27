@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.Layer008
 
 /-!
 # Dense systems of neighbourhoods in generic extensions

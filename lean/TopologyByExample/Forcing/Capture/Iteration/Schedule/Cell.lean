@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Numbers
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Outcome
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Run
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Universe.Partition

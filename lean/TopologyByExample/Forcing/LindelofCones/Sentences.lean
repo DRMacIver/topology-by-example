@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LindelofCones.SlalomIn
 public import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.LindelofCones.SlalomIn
 
 /-!
 # Lindelöf cones, slaloms and ladder uniformisation in models of set theory

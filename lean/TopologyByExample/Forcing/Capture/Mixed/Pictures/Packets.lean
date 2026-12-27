@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Transfer
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Ground
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Ground packets of paths

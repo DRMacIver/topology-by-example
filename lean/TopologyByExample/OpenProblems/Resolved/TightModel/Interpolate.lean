@@ -5,7 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealBounds
+public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ShortMathias.Stage
 public import TopologyByExample.Forcing.CompactnessFails.Levels
+public import TopologyByExample.Forcing.ShortMathias.Stage
 public import TopologyByExample.Forcing.UltrafilterTower.Internal
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PPoint.CH
 import TopologyByExample.Forcing.Miller.Cardinals
+import TopologyByExample.Forcing.PPoint.CH
 
 /-!
 # Towers from unsplit reals over increasing levels

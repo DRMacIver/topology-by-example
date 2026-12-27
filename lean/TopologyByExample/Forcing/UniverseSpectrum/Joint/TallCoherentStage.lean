@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallStage
 public import TopologyByExample.Forcing.NarrowColumns.CoherentMartin
+public import TopologyByExample.Forcing.NarrowColumns.CoherentProduct
+public import TopologyByExample.Forcing.NarrowColumns.Columns
 public import TopologyByExample.Forcing.NarrowSplitting.Family
-import TopologyByExample.Forcing.SouslinPair.Coherent
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallStage
 import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Preserving a coherent tree in the iteration of length ω₃

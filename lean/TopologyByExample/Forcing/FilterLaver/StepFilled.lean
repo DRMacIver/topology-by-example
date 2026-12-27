@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FilterLaver.Filled
 public import TopologyByExample.Forcing.FilterLaver.StepIterand
 public import TopologyByExample.Forcing.FilterLaver.StepReflect
-public import TopologyByExample.Forcing.FilterLaver.Stationary
-public import TopologyByExample.Forcing.FilterLaver.Filled
-import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!

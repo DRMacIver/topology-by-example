@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.Guards
 public import TopologyByExample.Forcing.PartitionForcing.Souslin
-import TopologyByExample.Forcing.CoherentTree.Branches
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Guards
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Jobs
 
 /-!
 # Tree tasks and bounded dense markings

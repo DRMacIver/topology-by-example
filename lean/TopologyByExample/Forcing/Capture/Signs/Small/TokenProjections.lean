@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Expressions
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
 
 /-!
 # Decoding tokens in uniform formulas

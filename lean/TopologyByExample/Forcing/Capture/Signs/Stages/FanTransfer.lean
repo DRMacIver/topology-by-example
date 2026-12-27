@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Images
 public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidedProjection
-public import TopologyByExample.Forcing.Capture.Signs.Stages.FanEstimate
 public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
-import TopologyByExample.Forcing.Examples.CohenGaps
+public import TopologyByExample.Forcing.Capture.Signs.Stages.FanEstimate
 
 /-!
 # Projections of exams at a stem respect the signs

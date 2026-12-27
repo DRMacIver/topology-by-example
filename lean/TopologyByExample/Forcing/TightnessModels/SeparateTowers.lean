@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TightnessModels.SeparateLines
-public import TopologyByExample.Forcing.TightnessModels.TowerTasks
 
 /-!
 # Separation for all towers of the last model

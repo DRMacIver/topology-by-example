@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
 public import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
 
 /-!
 # Pane bridges, `ℵ₂`-cc generic lifting, and uniform forcing formulas

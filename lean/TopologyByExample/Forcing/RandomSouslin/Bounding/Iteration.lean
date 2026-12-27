@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.HechlerIteration.Reals
+public import TopologyByExample.Forcing.HechlerIteration.Cond
 
 /-!
 # Iterations of orders which keep an unbounded family

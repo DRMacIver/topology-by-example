@@ -6,14 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Poset
-public import TopologyByExample.Forcing.MeasuredQSet.Params
-public import TopologyByExample.Forcing.TightnessModels.ClubTower
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.MeasuredQSet.InModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.MeasuredQSet.Instances
+public import TopologyByExample.Forcing.TightnessModels.LevelFunctions
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.MeasuredQSet.InModel
 
 /-!
 # Posets of trees for families of larger models

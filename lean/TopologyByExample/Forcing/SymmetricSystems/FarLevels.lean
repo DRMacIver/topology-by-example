@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 public import TopologyByExample.Forcing.SymmetricSystems.Far
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SymmetricSystems.Decide
 
 /-!

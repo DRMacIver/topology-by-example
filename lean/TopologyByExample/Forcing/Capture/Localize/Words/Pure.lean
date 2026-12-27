@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Answers
 public import TopologyByExample.Forcing.Capture.Localize.Words.Cylinder
 
 /-!

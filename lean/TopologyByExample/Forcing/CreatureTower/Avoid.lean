@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Real
 import TopologyByExample.Forcing.CreatureTower.Thin
-import TopologyByExample.Forcing.Internal.AgreementThin
 import TopologyByExample.Forcing.PartitionForcing.Table
-import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # Slaloms avoided along a generic real

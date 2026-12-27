@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Read.Cone
+public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
+public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
 
 /-!
 # Default letters outside a cone

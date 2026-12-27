@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Avoid
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Ground

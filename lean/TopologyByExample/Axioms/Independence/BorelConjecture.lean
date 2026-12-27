@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.SparseAgreement
-public import TopologyByExample.Forcing.Bridge.BorelInSyntax
+public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.BorelInBridge
+public import TopologyByExample.Forcing.Bridge.BorelInSyntax
+public import TopologyByExample.Forcing.Laver.SparseAgreement
 public import TopologyByExample.Theorems.BorelSequencesEquiv
 
 /-!

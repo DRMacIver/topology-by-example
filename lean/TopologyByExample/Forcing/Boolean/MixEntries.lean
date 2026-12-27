@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Evaluation
-public import TopologyByExample.Forcing.Boolean.Choice
+public import TopologyByExample.Forcing.Boolean.Expressions
 public import TopologyByExample.Forcing.Boolean.Factorization.Relation
 
 /-!

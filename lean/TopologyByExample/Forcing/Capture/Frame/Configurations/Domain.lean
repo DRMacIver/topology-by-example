@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Build
-public import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # The hereditarily finite configurations over a set of reals

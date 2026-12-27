@@ -5,12 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.VStageReflect
-public import TopologyByExample.Forcing.Capture.Mixed.Final.BridgeFins
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Recursion
-public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recursion
-public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Selection
-public import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # The value of a recipe at a stage, as a formula

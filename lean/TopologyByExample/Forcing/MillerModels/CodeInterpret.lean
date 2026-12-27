@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.CodeFusion
 public import TopologyByExample.Forcing.MillerModels.CodeReading
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.RandomGuess.MergeTests
-import TopologyByExample.Forcing.Arithmetic.Choice
+public import TopologyByExample.Forcing.PPoint.LimitColour
 
 /-!
 # Interpretations of names for the forcing which codes a set

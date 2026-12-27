@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TowerQSet.Narrow
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.PPoint.CH
 
 /-!

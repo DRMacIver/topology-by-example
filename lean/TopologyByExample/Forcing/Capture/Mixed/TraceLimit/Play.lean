@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Choose
+public import TopologyByExample.Forcing.Capture.Mixed.TracePlay.Solution
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Successor
 
 /-!
 # Meeting all duties

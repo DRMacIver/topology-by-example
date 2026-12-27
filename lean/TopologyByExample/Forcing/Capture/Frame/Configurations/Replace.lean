@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Fresh
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Occurs
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.SwapCode
 
 /-!
 # Replacement by fresh constants

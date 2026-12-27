@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Algebra.SmallCompletion
 public import TopologyByExample.Forcing.Boolean.Algebra.ConeEmbedding
 
 /-!

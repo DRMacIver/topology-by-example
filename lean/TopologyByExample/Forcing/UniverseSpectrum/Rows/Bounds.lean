@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Universe.Pattern
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Which entries need proofs in a cell?

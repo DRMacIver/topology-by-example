@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Paint
+public import TopologyByExample.Forcing.Capture.Signs.Small.Core
+public import TopologyByExample.Forcing.Capture.Signs.Small.Pack
+public import TopologyByExample.Forcing.Capture.Signs.Small.Pool
 
 /-!
 # Partial assignments of tests to slots

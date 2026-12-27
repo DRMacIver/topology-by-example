@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Core
+public import TopologyByExample.Forcing.Capture.Frame.Base.Reach
+public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
+public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # Families of finite sets in a transitive model

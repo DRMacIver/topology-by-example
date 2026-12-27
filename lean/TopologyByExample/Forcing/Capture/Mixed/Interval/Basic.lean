@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Transition.Advance
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Lifts
 
 /-!
 # The extension form of the interval assertion

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Wishes
+public import TopologyByExample.Forcing.Capture.Signs.Small.Demand
+public import TopologyByExample.Forcing.Capture.Signs.Small.Parameters
 
 /-!
 # The two kinds of requests and their codes

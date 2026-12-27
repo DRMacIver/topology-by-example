@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Presentation
-public import TopologyByExample.Forcing.Capture.Frame.Start.Zero
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Full
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Presentation
 
 /-!
 # The prefix induction for wide traces

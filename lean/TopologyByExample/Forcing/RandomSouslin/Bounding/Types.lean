@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSouslin.Bounding.Homogeneous
+public import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.RandomSouslin.Cross
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Predecessors of points in a forced Souslin relation

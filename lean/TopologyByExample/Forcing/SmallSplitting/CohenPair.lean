@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinExtension.Profile
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
-import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.IndependentSplitting.Extension
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer015
-import TopologyByExample.Forcing.Precaliber.Complex
-import TopologyByExample.Forcing.SmallSplitting.TreeAntichain
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.SouslinExtension.Profile
+import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.SmallSplitting.CohenTree
 
 /-!

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Category.Words
 public import TopologyByExample.Forcing.Cichon.Reflection.FiniteCharts
-public import TopologyByExample.Forcing.Cichon.InternalCategory.Codes
 
 /-!
 # Finite Baire words as graphs

@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideChain
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodOrder
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GuideLink
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Localizing
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PreserveSuccessor
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideChain
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideAnswers
 
 /-!
 # Preservation through a mixed row of guides

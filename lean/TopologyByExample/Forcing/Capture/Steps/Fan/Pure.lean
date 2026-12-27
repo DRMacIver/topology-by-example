@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Join
+public import TopologyByExample.Forcing.Capture.Steps.Fan.Prune
 
 /-!
 # Pure finite decision for ultrafilter Laver forcing

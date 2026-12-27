@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.TreeCCC
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Fixed
-public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Numbered
 
 /-!
 # The region filter gives a branch in every later model

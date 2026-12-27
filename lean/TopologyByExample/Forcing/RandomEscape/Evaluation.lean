@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Total
+public import TopologyByExample.Forcing.RandomEscape.Book
+public import TopologyByExample.Forcing.RandomEscape.Names
 
 /-!
 # Evaluation at corresponding filters

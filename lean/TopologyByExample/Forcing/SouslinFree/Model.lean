@@ -5,20 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Preserve
 public import TopologyByExample.Forcing.QSetIteration.Apply
+public import TopologyByExample.Forcing.SouslinFree.Preserve
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Souslin
-import TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.ProperIteration.Alternate
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
 # Souslin's hypothesis with a large covering number and no uncountable `Q`-set

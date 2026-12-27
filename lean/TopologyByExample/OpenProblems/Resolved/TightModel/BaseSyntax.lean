@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.CohenSymmetry.Syntax
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Formulas for a small basis and its covers

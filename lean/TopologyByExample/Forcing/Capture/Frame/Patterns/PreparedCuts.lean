@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.PreparedRecursion
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Restricting a sequence of prepared rows

@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HereditaryRows.CompanionBook
+public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.HereditaryRows.FreeFormula
-import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Iterations of nice relations and posets of finite free sets

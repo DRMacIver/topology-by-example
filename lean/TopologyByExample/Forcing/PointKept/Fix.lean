@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Steps
-public import TopologyByExample.Forcing.PointKept.Cuts
-public import TopologyByExample.Forcing.PointKept.Limit
-public import TopologyByExample.Forcing.PointKept.Names
 public import TopologyByExample.Forcing.MeasuredQSet.Params
-public import TopologyByExample.Forcing.CreatureQSet.Slaloms
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.PointKept.Cuts
+public import TopologyByExample.Forcing.PointKept.Steps
 
 /-!
 # Big sets of labels and their fixed points

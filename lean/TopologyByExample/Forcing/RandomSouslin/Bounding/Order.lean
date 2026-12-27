@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Thin
-public import TopologyByExample.Forcing.RandomSouslin.Bounding.Keep
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.RandomSouslin.Bounding.Poset
+public import TopologyByExample.Forcing.RandomSouslin.Unrelated
 
 /-!
 # The poset of points with thresholds

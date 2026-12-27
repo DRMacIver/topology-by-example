@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
-public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Sequence.Finite
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Hechler forcing on finite sequences

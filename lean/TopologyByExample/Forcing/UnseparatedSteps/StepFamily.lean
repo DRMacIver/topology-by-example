@@ -4,14 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
-public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
-import TopologyByExample.Forcing.HechlerIteration.Step
+public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.TightnessKept.Continuum
 
 /-!
 # Steps of a tower and sets which meet all rows

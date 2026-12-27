@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Bound
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Interpret
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Order
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Spread
 
 /-!

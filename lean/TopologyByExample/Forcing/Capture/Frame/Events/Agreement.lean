@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Events.Represent
+public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
 
 /-!
 # Local equality of interpretations

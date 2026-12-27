@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FSRandom.Spec
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.Constructible.Condensation
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Matching conditions after a change at one stage

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The forcing with promises at the odd stages

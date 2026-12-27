@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OmegaOneRandom.Fans
-public import TopologyByExample.Forcing.SouslinFree.Countable.Family
+public import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionTight.Sets
-import TopologyByExample.Forcing.PartitionTight.Switch
 
 /-!
 # Names of fans

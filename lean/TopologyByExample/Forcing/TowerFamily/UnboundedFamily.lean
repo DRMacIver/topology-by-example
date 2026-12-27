@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Ground
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PPoint.Recursion
+public import TopologyByExample.Forcing.CanjarIteration.Codes
+public import TopologyByExample.Forcing.CanjarIteration.Promise
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 import TopologyByExample.Forcing.CompactnessFails.LongFamily
 
 /-!

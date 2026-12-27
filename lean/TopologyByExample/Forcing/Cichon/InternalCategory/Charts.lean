@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalCategory.Binary
+public import TopologyByExample.Forcing.Cichon.Reflection.Words
 
 /-!
 # Lifting word maps to internal reals

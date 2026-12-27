@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FarRelationRules
+public import TopologyByExample.Forcing.ProperTreeAxiom.Consequences
 public import TopologyByExample.Forcing.ProperTreeAxiom.FreeConsequences
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FarRelationRules
 
 /-!
 # The property `B` under the proper forcing axiom for a Souslin tree

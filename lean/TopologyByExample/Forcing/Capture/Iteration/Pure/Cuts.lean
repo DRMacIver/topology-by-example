@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Composition
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Route
 
 /-!
 # Sequences of cuts for fusion

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.ChainCondition
 public import TopologyByExample.Forcing.Iteration.CHStages
+public import TopologyByExample.Forcing.ProperIteration.ChainCondition
 import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # The continuum hypothesis at the stages before the last

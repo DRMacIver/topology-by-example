@@ -5,7 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.OpenProblems.Resolved.TightModel.CommonLimit
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Level
 
 /-!
 # Point names on a Souslin level

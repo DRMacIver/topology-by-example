@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerQSet.Property
-public import TopologyByExample.Forcing.PnRows.SouslinOrder
 public import TopologyByExample.Forcing.PnRows.CentredOrder
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.OstaszewskiFull.Basic
-import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.PnRows.RowBook
-import TopologyByExample.Forcing.PnRows.RowMartin
+public import TopologyByExample.Forcing.PnRows.SouslinOrder
+public import TopologyByExample.Forcing.TowerQSet.Property
 import TopologyByExample.Forcing.PnRows.RowSouslin
 
 /-!

@@ -6,16 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
-public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 public import TopologyByExample.Forcing.OstaszewskiFull.Usable
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.OstaszewskiModels.Runs
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.ProperPreservation.NarrowTests
+public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

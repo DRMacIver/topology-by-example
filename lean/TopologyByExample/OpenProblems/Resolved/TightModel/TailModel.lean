@@ -5,10 +5,13 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Tail
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Across
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Decisions
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Models
-import all TopologyByExample.OpenProblems.Resolved.TreeIncidence.Across
 import TopologyByExample.Forcing.CoherentTree.Truth
+import all TopologyByExample.OpenProblems.Resolved.TreeIncidence.Across
 
 /-!
 # The asymmetric partition principle after forcing with a Souslin tree

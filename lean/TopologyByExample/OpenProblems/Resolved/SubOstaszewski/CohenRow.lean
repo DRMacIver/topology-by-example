@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.SubOstaszewski.CompactRow
-public import TopologyByExample.Forcing.OstaszewskiFull.CohenRow
 
 /-!
 # The properties `K` and `N` fail without CH and without Souslin trees

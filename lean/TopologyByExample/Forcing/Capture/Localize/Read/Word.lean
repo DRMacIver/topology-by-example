@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Lists.Pure
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Cone
-public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Rows
 
 /-!
 # Reading a word in a generic extension

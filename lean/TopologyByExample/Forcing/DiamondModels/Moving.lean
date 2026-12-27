@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.Alephs
 public import TopologyByExample.Forcing.DiamondModels.Colouring
 public import TopologyByExample.Forcing.DiamondModels.Flip
-import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.NoNewReals.Reflect
+public import TopologyByExample.Forcing.InternalForms.Alephs
+import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Unpredictable.Limit
-import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Moving a filter at the coordinate of an ordinal

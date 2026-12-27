@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterMiller.Reaping
+public import TopologyByExample.Forcing.PPoint.CH
 public import TopologyByExample.Forcing.PPoint.Iteration
 public import TopologyByExample.Forcing.ProperModels.Assembly
 

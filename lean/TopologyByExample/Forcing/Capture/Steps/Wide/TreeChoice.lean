@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Alternative
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Presented
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Requests
 public import TopologyByExample.Forcing.Capture.Steps.Wide.OrdersLift
 
 /-!

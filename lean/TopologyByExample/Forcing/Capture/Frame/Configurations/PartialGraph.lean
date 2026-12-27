@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Algebra
-public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
 
 /-!
 # Borel restrictions of graphs

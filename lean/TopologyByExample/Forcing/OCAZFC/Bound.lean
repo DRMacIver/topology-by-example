@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.OCAZFC.Iteration
 public import TopologyByExample.Forcing.OCAZFC.TreeCode
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.OCAModel
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # A bound in the ground model for the failure of tree codes

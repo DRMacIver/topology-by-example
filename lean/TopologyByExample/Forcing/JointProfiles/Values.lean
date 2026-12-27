@@ -6,14 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.RandomExtension.Model
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Profiles from the values of the invariants

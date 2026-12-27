@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Width
 

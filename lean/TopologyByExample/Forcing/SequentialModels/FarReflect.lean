@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Minimality
 public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
 public import TopologyByExample.Forcing.SequentialModels.Restrict
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # Free sequences in the last model of an iteration

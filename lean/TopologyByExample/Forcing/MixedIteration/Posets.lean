@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Layer026
+public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!

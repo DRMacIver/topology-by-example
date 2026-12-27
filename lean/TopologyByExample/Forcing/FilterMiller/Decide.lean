@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterMiller.Submodel
+public import TopologyByExample.Forcing.FilterMiller.Coding
 
 /-!
 # Pure decision for the forcing with big families

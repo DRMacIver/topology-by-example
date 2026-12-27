@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.Internal.InfiniteSets
-import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

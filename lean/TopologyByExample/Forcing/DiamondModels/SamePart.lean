@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Twin
-public import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.NoNewReals.Reflect
+import TopologyByExample.Forcing.Internal.NameSubset
 import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.DiamondModels.Flip
+import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Generic filters with the same part in a countable model

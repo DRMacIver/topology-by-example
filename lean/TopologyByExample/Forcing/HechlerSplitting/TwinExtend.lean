@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Twin
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Extending twins

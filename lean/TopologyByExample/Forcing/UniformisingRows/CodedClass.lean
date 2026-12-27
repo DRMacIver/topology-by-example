@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.QSetIteration.Class
-import TopologyByExample.Forcing.Constructible.Condensation
 
 /-!
 # Relations on `ω₁` whose compatibility is coded in an inner model

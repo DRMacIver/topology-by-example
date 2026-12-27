@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomBorel.RandomTypes
 public import TopologyByExample.Forcing.RandomBorel.RandomCodes
+public import TopologyByExample.Forcing.RandomBorel.RandomTypes
 import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.RandomSouslin.Random
-import TopologyByExample.Forcing.RandomBorel.RandomOpen
 
 /-!
 # Sets of types realized by one guess

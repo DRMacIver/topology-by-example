@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactPoints.Adherence
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Countable sets of points with a given ultrafilter in their closures

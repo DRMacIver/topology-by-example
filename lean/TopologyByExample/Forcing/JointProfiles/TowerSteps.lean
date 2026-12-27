@@ -7,10 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.JointProfiles.TowerMathias
-public import TopologyByExample.Forcing.ProperIteration.Alternate
-public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Posets which keep towers

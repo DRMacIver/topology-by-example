@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Station
+public import TopologyByExample.Forcing.Capture.Signs.Small.VariableList
 
 /-!
 # Sign commitments at a level

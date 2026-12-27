@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Global.Localizes
 public import TopologyByExample.Forcing.Capture.Iteration.Global.Eventual
-public import TopologyByExample.Forcing.Capture.Localize.Lists.Interpret
+public import TopologyByExample.Forcing.Capture.Iteration.Global.Localizes
 
 /-!
 # Ground lists at a single tuple

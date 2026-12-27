@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreePoset.Poset
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

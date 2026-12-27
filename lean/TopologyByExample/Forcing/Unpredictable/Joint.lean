@@ -7,15 +7,9 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.ProperModels.Cohen
-public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.Unpredictable.Principle
 public import TopologyByExample.Forcing.Unpredictable.Swap
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 

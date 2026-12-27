@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.PaddedMartin.Book
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Tall.Transfer
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Martin's axiom at ℵ₁ in the mixed iteration

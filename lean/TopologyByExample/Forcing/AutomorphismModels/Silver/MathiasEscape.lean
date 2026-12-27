@@ -9,12 +9,9 @@ public import TopologyByExample.Forcing.Mathias.Basic
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.HitSystems.MathiasFusion
-import TopologyByExample.Forcing.Mathias.Decide
 import TopologyByExample.Forcing.Mathias.Pieces
 import TopologyByExample.Forcing.Mathias.Real
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.TreePoset.Promise
+import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # Mathias forcing keeps escapes

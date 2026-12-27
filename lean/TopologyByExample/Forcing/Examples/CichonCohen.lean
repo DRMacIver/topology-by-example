@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Examples.RandomModel
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Probe
+public import TopologyByExample.Forcing.Capture.Signs.Small.Compact
 public import TopologyByExample.Forcing.Capture.Signs.Small.Cylinder
+public import TopologyByExample.Forcing.Capture.Signs.Small.Probe
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
 

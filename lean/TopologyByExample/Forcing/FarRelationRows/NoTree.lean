@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FarRelationRows.Alternation
 public import TopologyByExample.Forcing.FarRelationRows.CohenModel
+public import TopologyByExample.Forcing.FarRelationRows.GuessForm
+public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 public import TopologyByExample.Forcing.FarRelationRows.TreeChain
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.ProperIteration.Souslin
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Free sequences without Souslin trees

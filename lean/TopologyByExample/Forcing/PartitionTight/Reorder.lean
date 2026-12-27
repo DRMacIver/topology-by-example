@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Forced
 public import TopologyByExample.Forcing.PartitionTight.Quotient
-import TopologyByExample.Forcing.PartitionTight.Switch
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

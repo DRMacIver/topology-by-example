@@ -6,20 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Spec
-public import TopologyByExample.Forcing.PartitionPromise.Uniformity
 public import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.Examples.CichonCohen
+public import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.Miller.CardinalsReaping
 import TopologyByExample.Forcing.Miller.Category
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 

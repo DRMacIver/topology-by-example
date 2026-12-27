@@ -5,7 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.MillerPrinciples
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+public import TopologyByExample.Forcing.Miller.Model
 public import TopologyByExample.OpenProblems.Resolved.LeastUniverse
 
 /-!

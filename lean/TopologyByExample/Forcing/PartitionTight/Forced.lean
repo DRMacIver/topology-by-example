@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Reading
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-import TopologyByExample.Forcing.PartitionTight.Quotient
-import TopologyByExample.Forcing.PartitionTight.Switch
-import TopologyByExample.Forcing.ProperModels.TraceReflect
+public import TopologyByExample.Forcing.PartitionTight.Sets
+public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # Forcings with fusion and forced tables

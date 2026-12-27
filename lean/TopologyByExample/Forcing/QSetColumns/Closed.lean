@@ -8,13 +8,8 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.QSetIteration.Ground
 public import TopologyByExample.Forcing.QSetIteration.Stage
-import TopologyByExample.Forcing.FSRandom.Spec
 import TopologyByExample.Forcing.Internal.BoundedClosure
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

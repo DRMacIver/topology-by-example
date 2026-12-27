@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.LaverHitting.LimitFusion
 public import TopologyByExample.Forcing.PPoint.LimitCompare
 import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Labelled fusion at limits of countable support iterations

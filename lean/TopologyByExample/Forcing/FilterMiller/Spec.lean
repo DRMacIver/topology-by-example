@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.FilterMiller.Poset
 public import TopologyByExample.Forcing.Iteration.SequenceIterands
-public import TopologyByExample.Forcing.Miller.Proper
-public import TopologyByExample.Forcing.Miller.Spec
-import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.Iteration.UniformForces
 
 /-!
 # The iteration of the forcing with big families

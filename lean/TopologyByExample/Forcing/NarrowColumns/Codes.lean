@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NarrowColumns.Shadows
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.NarrowColumns.Pseudo
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

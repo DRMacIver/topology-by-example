@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 

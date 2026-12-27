@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Law
-public import TopologyByExample.Forcing.Capture.Mixed.Transition.Step
-public import TopologyByExample.Forcing.Capture.Mixed.Twins.Alignment
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Step
+public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Action
 
 /-!
 # The name for the marking order is fixed

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.DiamondModels.Image
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.Unpredictable.LocalSwap
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Involutions of posets given by bounded formulas

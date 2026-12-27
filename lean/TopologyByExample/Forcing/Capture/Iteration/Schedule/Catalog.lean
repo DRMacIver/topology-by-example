@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Construct
 public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
+public import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Coding names for subsets by one countable set per element

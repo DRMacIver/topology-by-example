@@ -5,32 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureModel.Instance
-public import TopologyByExample.Forcing.CreatureModel.Iteration
-public import TopologyByExample.Forcing.CreatureTower.Assembly
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
-public import TopologyByExample.Forcing.RandomGuess.LastModel
-public import TopologyByExample.Forcing.LaverAlternation.Iteration
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.MeasuredModel.Rows
+public import TopologyByExample.Forcing.RandomGuess.LastModel
+import TopologyByExample.Forcing.CreatureModel.MillerSouslin
+import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.CreatureTower.Facts
+import TopologyByExample.Forcing.CreatureTower.Final
+import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.FiniteNorm.Instance
-import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.MeasuredModel.Final
 import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.RandomGuess.Final
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.CreatureModel.Final
-import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.CreatureTower.Final
-import TopologyByExample.Forcing.CreatureTower.Model
-import TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import TopologyByExample.Forcing.MeasuredModel.Final
-import TopologyByExample.Forcing.RandomGuess.Final
-import TopologyByExample.Forcing.RandomGuess.Model
-import TopologyByExample.Forcing.CreatureModel.MillerSouslin
-import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Fusion
 public import TopologyByExample.Forcing.BranchingTower.Separated
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.BoundedQSet.Fusion
+import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!
 # Fusion with values in the submodel

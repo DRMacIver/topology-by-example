@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Factorization.Positive
+public import TopologyByExample.Forcing.Boolean.Embedding.Comparison
+public import TopologyByExample.Forcing.Boolean.Factorization.Embedding
+public import TopologyByExample.Forcing.Boolean.Reflector.Principal
 
 /-!
 # The Boolean isomorphism and its restriction to the prefix

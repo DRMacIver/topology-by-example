@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointFar.Setting
+public import TopologyByExample.Forcing.FarRelationRows.InfStage
 public import TopologyByExample.Forcing.JointFar.JoinFree
+public import TopologyByExample.Forcing.JointFar.Setting
 public import TopologyByExample.Forcing.JointFar.Wide
 
 /-!

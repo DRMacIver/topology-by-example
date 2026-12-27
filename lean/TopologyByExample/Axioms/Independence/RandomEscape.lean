@@ -9,7 +9,6 @@ public import TopologyByExample.Axioms.Independence.CohenEscape
 public import TopologyByExample.Forcing.Bridge.MeagreUniformity
 public import TopologyByExample.Forcing.Bridge.MeagreUniformitySyntax
 public import TopologyByExample.Forcing.RandomEscape.Model
-import TopologyByExample.Forcing.Examples.MartinAxiom
 
 /-!
 # Finite observations with both category invariants large

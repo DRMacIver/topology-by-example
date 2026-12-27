@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 
 /-!
 # Towers whose differences can be uniformised

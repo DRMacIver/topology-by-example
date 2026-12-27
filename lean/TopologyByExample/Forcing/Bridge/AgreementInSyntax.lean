@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Bridge.AgreementIn
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Layer007
 
 /-!
 # A first-order sentence for sparse agreement

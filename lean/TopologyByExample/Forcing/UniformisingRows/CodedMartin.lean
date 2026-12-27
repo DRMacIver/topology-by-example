@@ -5,16 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.Universe.QSet
 public import TopologyByExample.Forcing.UniformisingRows.CodedPosets
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.QSetIteration.Model
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.QSetIteration.Model
 
 /-!
 # Consequences of a forcing axiom for reducts of posets of an inner model

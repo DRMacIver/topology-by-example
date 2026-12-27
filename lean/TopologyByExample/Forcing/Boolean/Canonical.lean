@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Positive
+public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 
 /-!
 # The canonical complete embedding into the Boolean completion

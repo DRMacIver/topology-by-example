@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Parity
 public import TopologyByExample.Forcing.Capture.Signs.Small.Frequency
+public import TopologyByExample.Forcing.Capture.Signs.Small.Majorant
+public import TopologyByExample.Forcing.Capture.Signs.Small.Parity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 

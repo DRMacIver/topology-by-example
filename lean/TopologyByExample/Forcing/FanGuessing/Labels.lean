@@ -6,13 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.MillerSplit
+public import TopologyByExample.Forcing.Miller.Proper
 public import TopologyByExample.Forcing.ProperPreservation.Localize
 import TopologyByExample.Forcing.ConvergenceModels.IterationModels
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.DiamondModels.Category
-import TopologyByExample.Forcing.DiamondModels.Swap
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # Countable ordinals read from a function

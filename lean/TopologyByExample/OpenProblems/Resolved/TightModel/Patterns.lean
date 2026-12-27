@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.RefineMask
-import TopologyByExample.Forcing.CoherentTree.Branches
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Tag
 import Mathlib.Data.Set.Finite.Range
 
 /-!

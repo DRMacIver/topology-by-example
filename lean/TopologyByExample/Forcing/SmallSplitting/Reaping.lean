@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Forcing.Tall.Narrow
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import all TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # The reaping number is the continuum

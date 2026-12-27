@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Fusion
-public import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
-import TopologyByExample.Forcing.FilterMiller.Param
+public import TopologyByExample.Forcing.PartitionForcing.Poset
 import Mathlib.Data.Set.Card
+import TopologyByExample.Forcing.FilterMiller.Param
 
 /-!
 # Properness and slaloms for the coding forcing

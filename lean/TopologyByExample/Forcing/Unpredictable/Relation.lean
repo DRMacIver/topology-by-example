@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Twin
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Iteration.ValuationGraph
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

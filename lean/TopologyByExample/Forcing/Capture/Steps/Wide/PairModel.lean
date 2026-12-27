@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Minimality
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Threads
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # The closed presentation of the pattern extension

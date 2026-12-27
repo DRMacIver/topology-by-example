@@ -5,11 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+public import TopologyByExample.Forcing.Square.Closure
 public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Select
 public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Syntax
-public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer025
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Masters.Reflection
-public import TopologyByExample.Forcing.NoNewReals.TreeChain
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Realize
 
 /-!
 # Restricting finite protections

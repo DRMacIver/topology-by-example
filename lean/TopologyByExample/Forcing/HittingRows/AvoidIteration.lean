@@ -6,12 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
+public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.HittingRows.AvoidRows
-import TopologyByExample.Forcing.SouslinFree.Countable.TreeStep
-import TopologyByExample.Forcing.HittingRows.Iteration
-import TopologyByExample.Forcing.BoundedQSet.Tasks
+import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
 import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.ProperModels.Stem
+import TopologyByExample.Forcing.SouslinFree.Countable.TreeStep
+import TopologyByExample.Forcing.Universe.Rows
 
 /-!
 # Uncountable `Q`-sets in tame countable support iterations

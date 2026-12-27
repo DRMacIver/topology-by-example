@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Guides.Coherent
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Filter
 
 /-!
 # List constraints on each level

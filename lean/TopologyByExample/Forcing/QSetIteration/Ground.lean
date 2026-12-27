@@ -6,15 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-public import TopologyByExample.Forcing.QSetIteration.Preserve
-public import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Layer023
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.QSetIteration.Truth
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.PowerFunction.Plateau
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # The ground model of the iteration

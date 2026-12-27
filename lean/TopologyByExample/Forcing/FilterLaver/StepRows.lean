@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.FilterLaver.StepAssembly
+public import TopologyByExample.Forcing.BoundedQSet.Tree
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.FilterLaver.StepFilled
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Constructible.DiamondStat
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.CreatureTower.Facts

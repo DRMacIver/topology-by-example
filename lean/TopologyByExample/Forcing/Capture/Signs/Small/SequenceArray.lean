@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.MakeArray
 public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Capture.Signs.Small.MakeArray
 
 /-!
 # Internal sequences as constant arrays

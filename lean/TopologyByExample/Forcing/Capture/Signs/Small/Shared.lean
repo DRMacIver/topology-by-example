@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Exceptions
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Powerset
+public import TopologyByExample.Forcing.Capture.Frame.Base.Arrays
+public import TopologyByExample.Forcing.Capture.Signs.Small.Big
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.Powerset
 
 /-!
 # Agreement on the first columns of an array

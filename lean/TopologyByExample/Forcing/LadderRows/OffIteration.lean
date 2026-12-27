@@ -8,11 +8,8 @@ module
 public import TopologyByExample.Forcing.LadderRows.OffFrame
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.TreePoset.Iso
 import TopologyByExample.Forcing.PPoint.LimitMaster
-import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # Iterations with the isomorphism condition at stationarily many heights

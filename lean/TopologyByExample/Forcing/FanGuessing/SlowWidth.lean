@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.Internal
-public import TopologyByExample.Forcing.ProperPreservation.Localize
+public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!

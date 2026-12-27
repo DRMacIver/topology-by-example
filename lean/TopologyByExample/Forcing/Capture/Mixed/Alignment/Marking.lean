@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Event
 public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Tag
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
+public import TopologyByExample.Forcing.Capture.Mixed.Twins.Alignment
 
 /-!
 # Aligned master conditions at a marking step

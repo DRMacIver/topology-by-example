@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reflector.Atoms
+public import TopologyByExample.Forcing.Boolean.Reflector.Localization
 
 /-!
 # Initial objects before and after completion

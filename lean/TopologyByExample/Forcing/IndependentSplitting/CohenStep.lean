@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.NewBranch
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

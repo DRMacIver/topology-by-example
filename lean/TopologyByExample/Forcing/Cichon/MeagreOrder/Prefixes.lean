@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.MeagreOrder.Domination
-public import TopologyByExample.Forcing.Cichon.Category.Codes
 public import TopologyByExample.Forcing.Cichon.Category.Search
+public import TopologyByExample.Forcing.Cichon.Category.Words
+public import TopologyByExample.Forcing.Cichon.MeagreOrder.Domination
 import Mathlib.Data.Nat.Pairing
 
 /-!

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Conditions
+public import TopologyByExample.Forcing.Mathias.Basic
 
 /-!
 # Coding of conditions, and skeletons in a transitive model

@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Poset
-public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.CompactLSpaces.CommonPoints
 public import TopologyByExample.Forcing.CompactLSpaces.SouslinThin
 public import TopologyByExample.Forcing.GenericLSpace.KeepingOrder
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.TreePoset.Params
-import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.HechlerSouslin.Trees
+import TopologyByExample.Forcing.PartitionForcing.Slalom
 
 /-!
 # The specialising poset of a Souslin tree keeps the systems of sequences of nodes

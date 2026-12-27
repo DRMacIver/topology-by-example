@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitGeneric
-public import TopologyByExample.Forcing.PPoint.LimitMixture
+public import TopologyByExample.Forcing.PPoint.LimitChoice
+public import TopologyByExample.Forcing.PPoint.LimitMaster
+public import TopologyByExample.Forcing.PPoint.LimitState
 
 /-!
 # Data for the preservation construction at a limit

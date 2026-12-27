@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Submodels.HTheta
 
 /-!
 # Bounds on choices of witnesses in a transitive model

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Reflector.Generic
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.Names.Valuation
+import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!
 # Forcing to choose a ground atom

@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Params
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.TreePoset.Iso
-public import TopologyByExample.Forcing.TreePoset.Main
+public import TopologyByExample.Forcing.TreePoset.Poset
 import TopologyByExample.Forcing.SymmetricSystems.Operations
+import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # Small conditions which destroy Souslin trees

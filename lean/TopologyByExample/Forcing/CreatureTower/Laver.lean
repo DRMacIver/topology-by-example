@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Decide
 public import TopologyByExample.Forcing.ProperPreservation.OneStep
-import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

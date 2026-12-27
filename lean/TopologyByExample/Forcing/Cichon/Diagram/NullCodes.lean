@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Preparation.Names
-public import TopologyByExample.Forcing.Cichon.Thinning.Spec
 
 /-!
 # Boolean values of membership and inclusion for null codes

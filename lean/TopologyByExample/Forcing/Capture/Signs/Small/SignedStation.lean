@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Station
-public import TopologyByExample.Forcing.Capture.Signs.Small.RuleStamp
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Initial
-public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionStep
-import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
+public import TopologyByExample.Forcing.Capture.Signs.Small.RuleStamp
+public import TopologyByExample.Forcing.Capture.Signs.Small.Station
 
 /-!
 # Reading the stations of a signed guide

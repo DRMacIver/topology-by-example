@@ -8,10 +8,8 @@ module
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 public import TopologyByExample.Forcing.TreePoset.Iterand
-import TopologyByExample.Forcing.TreePoset.Generic
-import TopologyByExample.Forcing.TreePoset.Properness
-import TopologyByExample.Forcing.Boolean.Inclusion
 import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.TreePoset.Generic
 
 /-!
 # The tree poset as an iterand

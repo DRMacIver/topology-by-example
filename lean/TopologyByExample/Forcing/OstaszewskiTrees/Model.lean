@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactSyntax
+public import TopologyByExample.Forcing.TreePoset.Iterand
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.NoNewReals.Main
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiTrees.Iterate

@@ -7,18 +7,13 @@ module
 
 public import Mathlib.Order.Filter.AtTopBot.Defs
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.Proper.LaverDecision
-import TopologyByExample.Forcing.Layer010
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!
 # Uncountable `Q`-sets when the tower number is large

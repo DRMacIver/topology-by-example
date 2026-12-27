@@ -12,9 +12,9 @@ public import TopologyByExample.Forcing.Laver.SparseAgreement
 public import TopologyByExample.Forcing.LaverHitting.Model
 public import TopologyByExample.Forcing.Miller.Model
 public import TopologyByExample.Forcing.Miller.Souslin
-public import TopologyByExample.Forcing.Sacks.Model
+public import TopologyByExample.Forcing.Sacks.Cardinals
+public import TopologyByExample.Forcing.Sacks.Souslin
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 
 /-!

@@ -7,14 +7,9 @@ module
 
 public import TopologyByExample.Forcing.LadderRows.Principle
 public import TopologyByExample.Forcing.LadderRows.Supplies
-public import TopologyByExample.Forcing.LadderRows.OffIteration
-public import TopologyByExample.Forcing.PartitionPromise.Avoid
-public import TopologyByExample.Forcing.ProperIteration.Continuum
-public import TopologyByExample.Forcing.ProperIteration.Souslin
-public import TopologyByExample.Forcing.ProperModels.LimitStages
 public import TopologyByExample.Forcing.ProperModels.Assembly
+public import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.LadderRows.Stationary
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Ladder uniformisation in the last model

@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Calendar
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Successor
 
 /-!

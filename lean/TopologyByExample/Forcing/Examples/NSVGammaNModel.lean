@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.Logic.CountableModels
 
 /-!
 # Model 6: Nyikos–Soukup–Veličković `MA(ℵ₁)` + Hereditarily Normal `γN`-Tower

@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Chart
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Decisive
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Switch
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.CoherentTree.Branches
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Translations
 
 /-!
 # Initial segment substitution for level coordinates

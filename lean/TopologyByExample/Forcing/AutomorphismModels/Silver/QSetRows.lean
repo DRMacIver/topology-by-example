@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.HechlerMix
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.ProperIteration.Continuum
+public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
 import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 
 /-!

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomEscape.Evaluation
 public import TopologyByExample.Forcing.RandomEscape.Requirements
-public import TopologyByExample.Forcing.FSRandom.Real
+public import TopologyByExample.Forcing.RandomEscape.Successor
 import TopologyByExample.Forcing.RandomEscape.Gaps
-import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # Reading the zero requirements in the generic filter

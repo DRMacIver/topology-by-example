@@ -7,18 +7,15 @@ module
 
 public import TopologyByExample.Forcing.BorelGuesses.Steps
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
+public import TopologyByExample.Forcing.InternalForms.NullCovering
+public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.MillerModels.RandomModels
-public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
-public import TopologyByExample.Forcing.OmegaOneRandom.Meagre
 public import TopologyByExample.Forcing.RandomTrees.NoTree
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
-import TopologyByExample.Forcing.RandomExtension.Bounding
-import TopologyByExample.Forcing.RandomExtension.Splitting
-import TopologyByExample.Forcing.RandomExtension.Model
 
 /-!
 # Random reals over models of the principle for directed ideals

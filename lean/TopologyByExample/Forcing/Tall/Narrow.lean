@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Tall.Cohen
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.SmallSplitting.Model
 public import TopologyByExample.Forcing.SmallSplitting.Power
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Tall.Cohen
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.PaddedMartin.Power
 
 /-!

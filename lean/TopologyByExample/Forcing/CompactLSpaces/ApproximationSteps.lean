@@ -5,21 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OstaszewskiFull.Steps
+public import TopologyByExample.Forcing.CompactLSpaces.ApproximationMeets
+public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Miller.Spec
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
-public import TopologyByExample.Forcing.CompactLSpaces.ApproximationMeets
-import TopologyByExample.Forcing.OstaszewskiFull.Miller
-import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
-import TopologyByExample.Forcing.ProperPreservation.Iterate
-import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.NoNewReals.Main
 import TopologyByExample.Forcing.CompactLSpaces.ApproximationLimit
 import TopologyByExample.Forcing.CompactLSpaces.ApproximationWide
+import TopologyByExample.Forcing.NoNewReals.Successor
+import TopologyByExample.Forcing.OstaszewskiFull.Miller
+import TopologyByExample.Forcing.ProperPreservation.Model
 
 /-!
 # Iterations which keep approximation systems tight

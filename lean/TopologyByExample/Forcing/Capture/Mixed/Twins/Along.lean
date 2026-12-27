@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Realize
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.TreePoset.Fusion
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

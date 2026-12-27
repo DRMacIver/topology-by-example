@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.TestSystems.Names
 public import TopologyByExample.Forcing.TestSystems.Quotient
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.PPoint.LimitOrder
-import TopologyByExample.Forcing.PartitionTight.ForceMix
-import TopologyByExample.Forcing.PartitionTight.Tail
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

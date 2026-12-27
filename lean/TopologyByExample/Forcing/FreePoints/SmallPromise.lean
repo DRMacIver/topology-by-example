@@ -6,13 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FreePoints.SmallNames
-public import TopologyByExample.Forcing.PartitionPromise.NewPoint
-public import TopologyByExample.Forcing.PartitionPromise.Rows
-public import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
+public import TopologyByExample.Forcing.PartitionPromise.Iterand
 public import TopologyByExample.Forcing.SequentialModels.NamedOrder
 import TopologyByExample.Forcing.FreePoints.FamilyNames
-import TopologyByExample.Forcing.Miller.Spec
-import TopologyByExample.Forcing.PartitionPromise.Iterand
 
 /-!
 # The forcing with promises with small names for its conditions

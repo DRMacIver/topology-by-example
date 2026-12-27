@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Label.Total
-public import TopologyByExample.Forcing.Layer016
+public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 
 /-!
 # Prefix of a two-stage Boolean order

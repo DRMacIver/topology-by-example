@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Localization.Singleton
-public import TopologyByExample.Forcing.Cichon.Localization.Equivalence
+public import TopologyByExample.Forcing.Cichon.Localization.Grouped
+public import TopologyByExample.Forcing.Cichon.Localization.Witness
 
 /-!
 # A basis for the Boolean-valued null ideal

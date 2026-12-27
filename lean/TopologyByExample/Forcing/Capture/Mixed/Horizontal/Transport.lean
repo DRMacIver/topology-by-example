@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Split
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
+public import TopologyByExample.Forcing.Boolean.Product.Extension
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Generic
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.OrderMatch
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Split
+public import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # Relabelling pattern systems and splitting preparations

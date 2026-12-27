@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.ClassLimit
-public import TopologyByExample.Forcing.ProperPreservation.Iterate
 import TopologyByExample.Forcing.ProperPreservation.Model
 
 /-!

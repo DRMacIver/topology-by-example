@@ -7,12 +7,9 @@ module
 
 public import TopologyByExample.Forcing.DiamondModels.Iteration
 public import TopologyByExample.Forcing.DiamondModels.Swap
-public import TopologyByExample.Forcing.JointProfiles.Iterations
+public import TopologyByExample.Forcing.Miller.Spec
 import TopologyByExample.Forcing.ConvergenceModels.IterationModels
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.DiamondModels.Category
-import TopologyByExample.Forcing.Miller.Tree
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!

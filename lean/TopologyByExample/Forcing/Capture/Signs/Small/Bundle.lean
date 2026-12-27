@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Works
+public import TopologyByExample.Forcing.Capture.Signs.Small.Inner
 public import TopologyByExample.Forcing.Capture.Signs.Small.Subsequence
+public import TopologyByExample.Forcing.Capture.Signs.Small.Works
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

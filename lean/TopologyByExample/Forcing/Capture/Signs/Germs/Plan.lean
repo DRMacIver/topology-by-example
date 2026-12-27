@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.EventFilter
 public import TopologyByExample.Forcing.Capture.Frame.Events.GermTables
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.PureHom
 
 /-!
 # One-step data for an iteration of projections of names

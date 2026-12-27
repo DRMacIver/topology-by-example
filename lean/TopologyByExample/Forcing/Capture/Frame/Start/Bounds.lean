@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Start.Numbers
 public import TopologyByExample.Forcing.Capture.Frame.Base.Samples
+public import TopologyByExample.Forcing.Capture.Frame.Start.Fibres
+public import TopologyByExample.Forcing.Capture.Frame.Start.Numbers
 
 /-!
 # Changing the model supplying the bounds

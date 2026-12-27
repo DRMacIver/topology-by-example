@@ -5,10 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.Local
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Finite
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Local
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Merging
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
-import TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Increasing bounds along branches

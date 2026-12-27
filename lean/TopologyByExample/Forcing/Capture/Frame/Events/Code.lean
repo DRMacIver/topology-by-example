@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Events.Extension
+public import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Names for subsets of a fixed domain

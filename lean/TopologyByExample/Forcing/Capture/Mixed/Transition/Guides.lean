@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Long
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Successor
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Across
 public import TopologyByExample.Forcing.Capture.Mixed.Transition.Control
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Marking
 
 /-!
 # Hypotheses and consequences of horizontal control

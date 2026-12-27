@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Step
+public import TopologyByExample.Forcing.GradedFull.Rows
 public import TopologyByExample.Forcing.GradedFull.Tuples
-public import TopologyByExample.Forcing.BoundedQSet.Fusion
 public import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.TreePoset.Params
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!
 # The extension step for graded finite sets

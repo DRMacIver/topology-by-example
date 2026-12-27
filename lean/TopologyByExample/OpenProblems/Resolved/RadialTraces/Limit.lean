@@ -5,15 +5,11 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.QSetIteration.Hit
+public import TopologyByExample.Forcing.TowerQSet.Narrow
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Step
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.TowerQSet.Narrow
+import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Narrow families from an intermediate stage

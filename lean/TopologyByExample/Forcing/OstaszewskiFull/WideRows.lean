@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.NoPartition
-public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
-import TopologyByExample.Forcing.HitSystems.Iterate
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.PartitionPromise.Iterand
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
-import TopologyByExample.Forcing.OstaszewskiFull.Wide
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.OstaszewskiFull.Wide
+import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 
 /-!
 # Models of `𝔡 = ℵ₁ < non(ℳ)` with a countably compact dense system

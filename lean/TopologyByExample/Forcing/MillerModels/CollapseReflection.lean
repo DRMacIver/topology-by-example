@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer027
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.SouslinExtension.Basic

@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.FiniteCharts
-public import TopologyByExample.Forcing.Cichon.Reflection.RelationSyntax
+public import TopologyByExample.Forcing.Cichon.Reflection.ProblemSyntax
+public import TopologyByExample.Forcing.Cichon.Reflection.Sequences
 
 /-!
 # The first-order localization problem

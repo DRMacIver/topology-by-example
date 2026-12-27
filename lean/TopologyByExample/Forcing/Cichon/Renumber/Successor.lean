@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer015
+public import TopologyByExample.Forcing.Cardinals.Alephs
+public import TopologyByExample.Forcing.Extension.Model
 import TopologyByExample.Forcing.Examples.HigherSouslinGCH
 
 /-!

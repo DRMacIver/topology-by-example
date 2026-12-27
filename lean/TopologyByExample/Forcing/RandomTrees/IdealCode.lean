@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTrees.Principle
+public import TopologyByExample.Forcing.Cardinals.AlephOne
 import TopologyByExample.Forcing.FanGuessing.GuessTable
-import TopologyByExample.Forcing.OCAZFC.Books
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SmallSplitting.Coherent
 import TopologyByExample.Forcing.IndependentSplitting.Cohen
+import TopologyByExample.Forcing.OCAZFC.Books
+import TopologyByExample.Forcing.SmallSplitting.Coherent
 
 /-!
 # Codes for bounded subsets of `ω₁`

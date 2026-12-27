@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
 public import TopologyByExample.Forcing.Unpredictable.LastStep
-public import TopologyByExample.Forcing.Unpredictable.GenericSwap
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Automorphisms of dense open sets of conditions

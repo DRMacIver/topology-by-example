@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Interval.Basic
+public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Extension
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
 
 /-!
 # Choosing a reduction in an elementary submodel

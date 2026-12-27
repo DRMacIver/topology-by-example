@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Fusion
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Narrow
+public import TopologyByExample.Forcing.PartitionForcing.Width
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Set.Finite.Range
 

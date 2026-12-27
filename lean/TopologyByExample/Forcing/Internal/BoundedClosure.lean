@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Cardinals.Regular
 public import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 

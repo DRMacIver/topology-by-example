@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Panel
 public import TopologyByExample.Forcing.Capture.Steps.Cone.GuideValues
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Induction
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Panel
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Positive
 
 /-!

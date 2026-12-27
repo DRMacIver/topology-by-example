@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Panel
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Requested
+public import TopologyByExample.Forcing.Capture.Steps.Branch.High
 
 /-!
 # A default system for unused tree stages

@@ -6,11 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.NoTree
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.SouslinFree.Countable.Meagre
 import TopologyByExample.Forcing.Universe.Splitting
 

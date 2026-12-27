@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Fat trees

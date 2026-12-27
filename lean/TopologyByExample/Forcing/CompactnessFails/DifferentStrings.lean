@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
 public import TopologyByExample.Forcing.CompactnessFails.Levels
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionTight.Strings
 
 /-!

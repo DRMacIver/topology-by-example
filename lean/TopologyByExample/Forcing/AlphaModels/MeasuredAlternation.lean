@@ -9,16 +9,14 @@ public import TopologyByExample.Forcing.AlphaModels.CreatureBranch
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.MeasuredModel.Rows
 public import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.LaverAlternation.Iteration
-import TopologyByExample.Forcing.MeasuredModel.Final
-import TopologyByExample.Forcing.SuppliedRates.Large
 import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.JointProfiles.Iterations
+import TopologyByExample.Forcing.JointProfiles.SouslinFree
+import TopologyByExample.Forcing.MeasuredModel.Final
 import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.SuppliedRates.Large
 import TopologyByExample.Forcing.SuppliedRates.Splitting
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 

@@ -8,16 +8,12 @@ module
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.MeasuredModel.Rows
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.UnseparatedSteps.Fillers
-import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.FreePoints.MeasuredRow
-import TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import TopologyByExample.Forcing.LaverAlternation.Iteration
-import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
+import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.MeasuredModel.Final
 import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 
 /-!
 # Free sequences with an uncountable `Q`-set, Borel's conjecture and `𝔰 = ℵ₁ < 𝔟`

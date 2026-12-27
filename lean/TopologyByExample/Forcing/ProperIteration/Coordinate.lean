@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Lift
 public import TopologyByExample.Forcing.ProperIteration.Names
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.LaverHitting.Names
 
 /-!
 # A name for a generic condition moving the filter of the iterand

@@ -5,20 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
 public import TopologyByExample.Forcing.PartitionTight.Ground
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
-import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionTight.Cover
+import TopologyByExample.Forcing.PartitionTight.Force
 import TopologyByExample.Forcing.PartitionTight.Limit
 import TopologyByExample.Forcing.PartitionTight.Successor
-import TopologyByExample.Forcing.PartitionTight.Switch
-import TopologyByExample.Forcing.PartitionTight.Force
-import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.TreePoset.Promise
+import TopologyByExample.Forcing.ProperPreservation.Decided
 
 /-!
 # Iterations which preserve lines

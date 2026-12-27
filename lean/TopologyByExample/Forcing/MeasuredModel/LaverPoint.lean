@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Laver.AgreementSlalom
 public import TopologyByExample.Forcing.MeasuredModel.Family
-import TopologyByExample.Forcing.CreatureQSet.Numbers
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # Points of a family after a Laver real

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
-public import TopologyByExample.Forcing.Layer007
+public import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 

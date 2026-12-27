@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.Assembly
 public import TopologyByExample.Forcing.PartitionQSet.Partition
+public import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.PartitionQSet.Preserve
 import TopologyByExample.Forcing.PartitionTight.SacksRows
@@ -14,8 +14,6 @@ import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.ProperModels.TreeIterand
 
 /-!
 # A partition into `ℵ₁` closed sets with Souslin's hypothesis

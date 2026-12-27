@@ -5,10 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Columns
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Below
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Columns
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!

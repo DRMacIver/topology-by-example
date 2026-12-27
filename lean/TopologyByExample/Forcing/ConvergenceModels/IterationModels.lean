@@ -5,13 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.ConvergenceModels.Iterations
 public import TopologyByExample.Forcing.ConvergenceModels.LastStep
-public import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
-import TopologyByExample.Forcing.PartitionTight.SacksRows
-import TopologyByExample.Forcing.JointProfiles.IterationPower
+public import TopologyByExample.Forcing.Miller.Spec
+public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Forcing.BoundedLocalization.Models
+import TopologyByExample.Forcing.JointProfiles.IterationPower
+import TopologyByExample.Forcing.JointProfiles.Localization
+import TopologyByExample.Forcing.PartitionTight.SacksRows
+import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 
 /-!
 # The splitting columns condition in the Miller and Sacks models

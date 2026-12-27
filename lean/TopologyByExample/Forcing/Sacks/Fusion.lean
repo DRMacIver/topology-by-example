@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Sacks.Splitting
-public import TopologyByExample.Forcing.Proper.Basic
 
 /-!
 # Fusion of Sacks trees, Axiom A and properness

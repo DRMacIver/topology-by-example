@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Total.Isomorphism
-public import TopologyByExample.Forcing.Boolean.Total.Generics
-public import TopologyByExample.Forcing.Boolean.ChangeGround.Names
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Dense
+public import TopologyByExample.Forcing.Boolean.ChangeGround.Names
+public import TopologyByExample.Forcing.Boolean.Total.Generics
 
 /-!
 # Reusing names and forcing proofs on the total presentation

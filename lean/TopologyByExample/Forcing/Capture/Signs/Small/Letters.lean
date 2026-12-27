@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Pool
-public import TopologyByExample.Forcing.Capture.Signs.Small.Catalog
+public import TopologyByExample.Forcing.Capture.Signs.Small.Ticket
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 
 /-!

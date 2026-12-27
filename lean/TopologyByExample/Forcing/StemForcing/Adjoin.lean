@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.StemForcing.Density
-import TopologyByExample.Forcing.StringMeasure.Guesses
 import Mathlib.Analysis.SpecificLimits.Basic
 import TopologyByExample.Forcing.Arithmetic.Choice
 

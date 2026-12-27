@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
-public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
-public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 public import TopologyByExample.Forcing.IndependentSplitting.Uniform
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
+public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 
 /-!
 # Neighbourhoods for a relation of being far

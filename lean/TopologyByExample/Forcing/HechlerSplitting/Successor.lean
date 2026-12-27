@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Shift
-import TopologyByExample.Forcing.HechlerSplitting.Twin
-import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.HechlerSplitting.TestSets
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

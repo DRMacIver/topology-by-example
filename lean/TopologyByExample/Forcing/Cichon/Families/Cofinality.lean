@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Families.Comparison
+public import TopologyByExample.Forcing.Cichon.Families.Covers
 
 /-!
 # Internal cofinality and additivity

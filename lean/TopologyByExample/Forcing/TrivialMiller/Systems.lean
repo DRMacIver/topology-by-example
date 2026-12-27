@@ -9,11 +9,9 @@ public import TopologyByExample.Forcing.RandomGuess.Assembly
 public import TopologyByExample.Forcing.TrivialMiller.RandomStep
 import TopologyByExample.Forcing.RandomGuess.Fatou
 import TopologyByExample.Forcing.RandomGuess.MergeTests
-import TopologyByExample.Forcing.RandomGuess.MillerStep
 import TopologyByExample.Forcing.RandomGuess.SystemCodes
-import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.SilverModels.DecisiveStep
-import TopologyByExample.Forcing.TestSystems.Supply
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # Points which stay random through an iteration

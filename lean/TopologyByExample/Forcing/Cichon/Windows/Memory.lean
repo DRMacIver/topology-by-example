@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Windows.Union
 public import TopologyByExample.Forcing.Cichon.Preparation.Descent
+public import TopologyByExample.Forcing.Cichon.Windows.Intersection
 
 /-!
 # The least window of a real name

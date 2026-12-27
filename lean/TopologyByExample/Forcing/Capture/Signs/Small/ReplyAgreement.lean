@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.RuleReplies
+public import TopologyByExample.Forcing.Capture.Signs.Small.Prompts
 
 /-!
 # Agreement on the replies at closed stages

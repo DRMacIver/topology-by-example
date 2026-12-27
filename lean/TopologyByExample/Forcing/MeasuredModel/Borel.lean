@@ -5,20 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredModel.Reflect
 public import TopologyByExample.Forcing.LaverAlternation.Iteration
-public import TopologyByExample.Forcing.Bridge.BorelIn
+public import TopologyByExample.Forcing.MeasuredModel.Reflect
+import TopologyByExample.Forcing.Internal.NameSubset
 import TopologyByExample.Forcing.MeasuredModel.EarlyNames
-import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.MeasuredModel.LaverPoint
 import TopologyByExample.Forcing.MeasuredModel.Later
+import TopologyByExample.Forcing.MeasuredModel.LaverPoint
 import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.PartitionForcing.Avoid
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
-import TopologyByExample.Forcing.ProperPreservation.Found
-import TopologyByExample.Forcing.RandomGuess.Stage
-import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.Examples.MartinAxiom
 
 /-!
 # Borel's conjecture after an iteration with Laver reals

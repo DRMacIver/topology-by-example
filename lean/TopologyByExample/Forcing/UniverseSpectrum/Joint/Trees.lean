@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
-public import TopologyByExample.Forcing.GenericLSpace.GroundModel
-public import TopologyByExample.Forcing.PnRows.Thin
+public import TopologyByExample.Forcing.Boolean.Strict
+public import TopologyByExample.Forcing.GenericLSpace.TreeReflect
 
 /-!
 # Splitting the forcing of finite trees

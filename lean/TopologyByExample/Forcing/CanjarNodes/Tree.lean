@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.GenericLSpace.GroundModel
+public import TopologyByExample.Forcing.GenericLSpace.TreeReflect
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Countable traces for the forcing of finite trees

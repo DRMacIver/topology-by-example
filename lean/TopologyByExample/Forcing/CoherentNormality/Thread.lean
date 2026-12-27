@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomSouslin.Tree
-import TopologyByExample.Forcing.TreePoset.Nodes
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CoherentNormality.Trace
+import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # Uncountable sets of nodes of a coherent Souslin tree in the extension by a branch

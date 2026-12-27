@@ -7,16 +7,9 @@ module
 
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.Universe.Properties
+import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 import TopologyByExample.Forcing.RandomExtension.PartitionStage
-import TopologyByExample.Forcing.RandomExtension.PartitionReading
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # Closed partitions after adding random reals to a model of CH

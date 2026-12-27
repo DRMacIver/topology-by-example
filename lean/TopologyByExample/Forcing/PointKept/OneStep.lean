@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CreatureQSet.Proper
 public import TopologyByExample.Forcing.PointKept.Rows
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.MeasuredModel.Family
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.TestSystems.TotallyProper
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # The splitting posets preserve covering by narrow tests

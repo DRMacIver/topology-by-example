@@ -5,12 +5,12 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerIteration.Ground
+public import TopologyByExample.Forcing.HechlerQSet.Poset
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Poset
+import TopologyByExample.Forcing.HechlerQSet.Step
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerQSet.Poset
-import TopologyByExample.Forcing.HechlerQSet.Step
 
 /-!
 # Growth sets with new possible values

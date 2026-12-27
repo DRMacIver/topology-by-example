@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Collapse.CH
 public import TopologyByExample.Forcing.Examples.OCAInternalNSV
 public import TopologyByExample.Forcing.Examples.PFAModelOCA
 

@@ -9,9 +9,7 @@ public import TopologyByExample.Forcing.Capture.Steps.Wide.FanNumbers
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FanOutcome
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Rows
 
 /-!
 # The Q-set profiles with Souslin's hypothesis and small meagre covering

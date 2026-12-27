@@ -5,17 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyInternal
+public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Forcing.CompactnessFails.Ground
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.QSetIteration.Model
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.CompactnessFails.QSet
 import TopologyByExample.Forcing.CompactnessFails.Rows
-import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Large tower families with Souslin's hypothesis and `non(ℳ) = ℵ₁ < cov(ℳ)`

@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerQSet.Narrow
 public import TopologyByExample.Forcing.FilterLaver.Poset
+public import TopologyByExample.Forcing.TowerQSet.Narrow
+import TopologyByExample.Forcing.HechlerQSet.Step
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerQSet.Poset
-import TopologyByExample.Forcing.HechlerQSet.Step
 
 /-!
 # Test sets for filter-Laver forcing

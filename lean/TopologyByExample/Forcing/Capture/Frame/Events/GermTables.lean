@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Principal
-public import TopologyByExample.Forcing.Capture.Frame.Events.Boolean
+public import TopologyByExample.Forcing.Boolean.GermMap
+public import TopologyByExample.Forcing.Capture.Frame.Events.Code
 
 /-!
 # Internal tables for projections of single labels

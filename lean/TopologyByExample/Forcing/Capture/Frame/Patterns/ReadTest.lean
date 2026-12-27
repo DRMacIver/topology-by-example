@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.ProjectedRows
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
 import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 

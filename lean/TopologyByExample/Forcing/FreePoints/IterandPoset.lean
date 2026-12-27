@@ -7,14 +7,8 @@ module
 
 public import TopologyByExample.Forcing.FreePoints.Generic
 public import TopologyByExample.Forcing.FreePoints.IterandCopy
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.TreePoset.Params
-import TopologyByExample.Forcing.FreePoints.Ideal
 import TopologyByExample.Forcing.CompactPoints.Small
-import TopologyByExample.Forcing.FreePoints.Poset
+import TopologyByExample.Forcing.FreePoints.Ideal
 import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!

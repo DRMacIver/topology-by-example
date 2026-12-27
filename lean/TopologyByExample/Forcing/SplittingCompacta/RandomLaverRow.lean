@@ -5,18 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.LargePower.Models
-import TopologyByExample.Forcing.LaverHitting.Model
-import TopologyByExample.Forcing.RandomExtension.Model
+import TopologyByExample.Forcing.RandomBorel.RandomBorel
 import TopologyByExample.Forcing.RandomSouslin.QSet
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.RandomBorel.RandomBorel
 
 /-!
 # Random reals over the Laver model

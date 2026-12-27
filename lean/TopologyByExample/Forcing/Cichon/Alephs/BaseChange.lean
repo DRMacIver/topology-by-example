@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Maximum.List
 public import TopologyByExample.Forcing.Cichon.Easton.Sequences
+public import TopologyByExample.Forcing.Cichon.Maximum.Systems
 
 /-!
 # Changing the ground of a whole diagram

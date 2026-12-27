@@ -9,8 +9,6 @@ public import TopologyByExample.Forcing.CompactLSpaces.Boxes
 public import TopologyByExample.Forcing.CompactLSpaces.Families
 public import TopologyByExample.Forcing.CompactLSpaces.Incomparable
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Two members of a wide family with a common point

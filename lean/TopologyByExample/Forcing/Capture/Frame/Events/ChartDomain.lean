@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.GermMap
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.PartialGraph
-public import TopologyByExample.Forcing.Capture.Frame.Events.VariableEvents
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.TupleTests
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
 
 /-!

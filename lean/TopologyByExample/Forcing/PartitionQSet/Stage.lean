@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Decide
 public import TopologyByExample.Forcing.PartitionQSet.System
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-public import TopologyByExample.Forcing.BoundedQSet.Decide
-import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallNsv
 public import TopologyByExample.Forcing.NarrowColumns.Columns
 public import TopologyByExample.Forcing.NarrowSplitting.Family
 public import TopologyByExample.Forcing.SmallSplitting.Reaping
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallNsv
 import TopologyByExample.Forcing.NarrowColumns.Tree
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # The narrow Martin iteration over two grounds

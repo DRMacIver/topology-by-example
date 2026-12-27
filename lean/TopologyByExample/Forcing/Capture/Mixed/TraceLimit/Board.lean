@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Site
+public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Tables
+public import TopologyByExample.Forcing.Capture.Mixed.TracePlay.Board
 
 /-!
 # Simultaneous data in the universe of the supremum

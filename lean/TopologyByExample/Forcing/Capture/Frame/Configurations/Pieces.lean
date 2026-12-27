@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Comparison
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Occurs
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Sorted
 
 /-!

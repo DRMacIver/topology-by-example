@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.NiceName
-public import TopologyByExample.Forcing.Boolean.Internal
-public import TopologyByExample.Forcing.Proper.CountableCover
-public import TopologyByExample.Forcing.TreePoset.Poset
 public import TopologyByExample.Forcing.FormulaMeta.Parameters
-public import TopologyByExample.Forcing.FormulaMeta.Lib
+public import TopologyByExample.Forcing.Proper.CountableCover
 
 /-!
 # Reading ccc forcing names via `ForcingPoset.readRelation`

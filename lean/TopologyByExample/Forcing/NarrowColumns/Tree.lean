@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConvergenceModels.Small
-public import TopologyByExample.Forcing.SmallSplitting.Power
+public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.ConvergenceModels.LastStep
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Examples.SigmaCentredPart1
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
+public import TopologyByExample.Forcing.ConvergenceModels.Small
+public import TopologyByExample.Forcing.SmallSplitting.Model
+public import TopologyByExample.Forcing.SmallSplitting.Power
 
 /-!
 # Splitting columns after a Souslin tree when the continuum is a successor

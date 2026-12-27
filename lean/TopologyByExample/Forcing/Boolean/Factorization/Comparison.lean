@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Factorization.Presentation
-public import TopologyByExample.Forcing.Boolean.Canonical
+public import TopologyByExample.Forcing.Boolean.Factorization.Refinement
 
 /-!
 # Dense comparison of the iteration with the completed forcing

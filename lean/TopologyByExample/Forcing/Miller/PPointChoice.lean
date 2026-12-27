@@ -7,13 +7,13 @@ module
 
 public import TopologyByExample.Forcing.Internal.PairSelector
 public import TopologyByExample.Forcing.Internal.Reachability
-public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.PPoint.Basic
 public import TopologyByExample.Forcing.PPoint.Diagonal
 public import TopologyByExample.Forcing.PPoint.Limit
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.Sequence.Finite
+import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 
 /-!
 # Approximations to a colour along steps of Miller forcing

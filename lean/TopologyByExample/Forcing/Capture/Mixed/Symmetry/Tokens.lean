@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Action
-import TopologyByExample.Forcing.Layer016
 
 /-!
 # Equivariant token bijections and slot permutations

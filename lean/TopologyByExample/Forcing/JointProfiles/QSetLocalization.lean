@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 import TopologyByExample.Forcing.JointProfiles.OneBoundTower
 
 /-!

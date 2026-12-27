@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Tall.SigmaBook
 public import TopologyByExample.Forcing.Tall.Model
 public import TopologyByExample.Forcing.Tall.Narrow
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Tall.SigmaBook
 
 /-!
 # The narrow σ-centred iteration

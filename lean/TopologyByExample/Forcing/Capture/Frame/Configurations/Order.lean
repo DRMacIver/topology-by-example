@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Swap
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Sections
 
 /-!
 # Ordering the vertices

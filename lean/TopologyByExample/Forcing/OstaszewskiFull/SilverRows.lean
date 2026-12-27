@@ -6,17 +6,18 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
-public import TopologyByExample.Forcing.SilverModels.Models
-public import TopologyByExample.Forcing.OstaszewskiFull.Steps
 public import TopologyByExample.Forcing.OstaszewskiFull.Meets
+public import TopologyByExample.Forcing.OstaszewskiFull.Steps
+public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
+public import TopologyByExample.Forcing.SilverModels.Models
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.ConvergenceModels.IterationModels
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.MillerModels.CollapseModels
-import TopologyByExample.Forcing.PartitionPromise.Rows
-import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.OstaszewskiFull.Miller
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
+import TopologyByExample.Forcing.PartitionPromise.Rows
+import TopologyByExample.Forcing.ProperModels.TreeReals
 
 /-!
 # Models of Miller and Silver forcing with a countably compact dense system

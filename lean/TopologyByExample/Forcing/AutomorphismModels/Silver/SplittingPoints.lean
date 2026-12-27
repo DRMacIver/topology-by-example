@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.TrivialMiller.Systems
 import TopologyByExample.Forcing.PointKept.System
 import TopologyByExample.Forcing.SuppliedRates.Splitting
-import TopologyByExample.Forcing.RandomGuess.PureArith
 import TopologyByExample.Forcing.TrivialMiller.Covering
 
 /-!

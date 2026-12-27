@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.AgreementIn
-public import TopologyByExample.Forcing.Layer011
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Theorems.BoundedLocalization.RemainderSlaloms
-public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Layer007
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Theorems.OrdinalCardinalities
 import TopologyByExample.Forcing.Bridge.AgreementInBridge
 import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # Bounded localisation in transitive models

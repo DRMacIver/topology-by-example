@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Approx
 public import TopologyByExample.Forcing.Capture.Signs.Small.Penalty
 public import TopologyByExample.Forcing.Capture.Signs.Small.Restrict
 import Mathlib.Tactic.Linarith

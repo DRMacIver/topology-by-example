@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PPoint.Basic
 public import TopologyByExample.Forcing.Proper.CountableCover
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Generating a P-point in a proper forcing extension

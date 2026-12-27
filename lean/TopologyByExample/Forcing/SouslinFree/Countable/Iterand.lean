@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Iteration
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.LaverHitting.Decision
+public import TopologyByExample.Forcing.SouslinFree.Countable.Table
 
 /-!
 # Iterands preserving sets which meet rows

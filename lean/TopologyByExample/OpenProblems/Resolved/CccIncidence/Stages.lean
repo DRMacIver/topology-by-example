@@ -7,12 +7,9 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 
-public import TopologyByExample.OpenProblems.Resolved.CccIncidence.CH
 public import TopologyByExample.Forcing.ProperIteration.Stages
-import TopologyByExample.Forcing.Iteration.Succ
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.SmallFamilies
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.CH
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Chain
 
 /-!
 # Cardinal preservation for iterations with common labels

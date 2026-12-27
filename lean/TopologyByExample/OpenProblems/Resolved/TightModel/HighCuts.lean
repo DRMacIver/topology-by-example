@@ -5,7 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
+public import TopologyByExample.Forcing.Proper.CountableCover
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Clubs
 public import TopologyByExample.OpenProblems.Resolved.TightModel.ClubPullback
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Subsets
 
 /-!
 # Diamond on the stages of uncountable cofinality

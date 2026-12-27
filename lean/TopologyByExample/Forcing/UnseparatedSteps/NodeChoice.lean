@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeStep
-public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!

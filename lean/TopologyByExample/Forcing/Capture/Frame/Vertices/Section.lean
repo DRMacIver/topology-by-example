@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Branch
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Requests
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Separate
 
 /-!
 # A new vertex and the sections of predense sets

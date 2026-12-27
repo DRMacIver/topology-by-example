@@ -7,10 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceSuccessor
 import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # One step towards a good condition of a limit stage

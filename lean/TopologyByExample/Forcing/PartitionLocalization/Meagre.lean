@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionLocalization.Model
 public import TopologyByExample.Forcing.CreatureQSet.GenericMeagre
-public import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.CreatureQSet.Numbers
+public import TopologyByExample.Forcing.PartitionForcing.Different.Real
+public import TopologyByExample.Forcing.PartitionLocalization.Poset
 
 /-!
 # Pruning fat trees, and the generic sequence of labels

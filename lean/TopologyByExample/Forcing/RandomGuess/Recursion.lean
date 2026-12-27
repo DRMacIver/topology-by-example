@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.PartitionTight.Uniform
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

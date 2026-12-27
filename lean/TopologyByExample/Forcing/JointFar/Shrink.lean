@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.JointFar.Usable
 import TopologyByExample.Forcing.NoNewReals.Chain
-import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.SouslinFree.Catch
 
 /-!

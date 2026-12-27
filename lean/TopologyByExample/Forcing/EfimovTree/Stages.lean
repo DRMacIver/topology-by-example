@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.EfimovTree.Principle
+public import TopologyByExample.Theorems.SplittingCompacta.Space
 import Mathlib.SetTheory.Cardinal.Aleph
 
 /-!

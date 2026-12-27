@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Route
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pattern
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Stable
 
 /-!
 # Simultaneous choice of suffix patterns

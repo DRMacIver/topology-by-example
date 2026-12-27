@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Offers
-public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Forcing.CohenEscape.Records
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.CohenEscape.Statement
+public import TopologyByExample.Forcing.RandomEscape.Offers
 
 /-!
 # Reading offers in a generic filter

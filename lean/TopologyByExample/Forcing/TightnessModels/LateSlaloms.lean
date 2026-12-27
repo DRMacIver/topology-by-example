@@ -6,17 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredModel.Rows
+public import TopologyByExample.Forcing.TightnessModels.ClubFamily
 public import TopologyByExample.Forcing.TightnessModels.FamilyParams
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.CreatureTower.Facts
-import TopologyByExample.Forcing.MeasuredQSet.InModel
-import TopologyByExample.Forcing.MeasuredQSet.Splitting
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import TopologyByExample.Forcing.TightnessModels.ClubFamily
-import TopologyByExample.Forcing.CreatureQSet.Numbers
+import TopologyByExample.Forcing.CreatureTower.Facts
+import TopologyByExample.Forcing.MeasuredQSet.InModel
 
 /-!
 # Coded families which avoid the slaloms of the measured ground model

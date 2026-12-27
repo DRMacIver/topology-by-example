@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.CCC
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!

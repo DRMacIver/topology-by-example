@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Category.Words
+public import TopologyByExample.Forcing.Cichon.Category.Read
 public import TopologyByExample.Forcing.Cichon.Category.Search
 import Mathlib.Logic.Function.Iterate
 

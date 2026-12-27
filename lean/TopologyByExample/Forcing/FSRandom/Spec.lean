@@ -7,12 +7,9 @@ module
 
 public import TopologyByExample.Forcing.FSRandom.TreeSpec
 import Mathlib.Algebra.BigOperators.Fin
-import TopologyByExample.Forcing.Layer023
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Examples.RandomCichonBase
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.Examples.RandomCichonBase
 
 /-!
 # Dynamic Bookkeeping for FS-Iterated Random Forcing

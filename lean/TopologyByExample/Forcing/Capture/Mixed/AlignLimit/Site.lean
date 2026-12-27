@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Successor
-public import TopologyByExample.Forcing.Capture.Mixed.Flow.Fusion
+public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Law
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Ladder
 public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Duties
 
 /-!

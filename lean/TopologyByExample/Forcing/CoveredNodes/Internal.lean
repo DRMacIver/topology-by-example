@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.CoveredNodes.Principle
-import TopologyByExample.Forcing.SplittingCompacta.Bridge
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 

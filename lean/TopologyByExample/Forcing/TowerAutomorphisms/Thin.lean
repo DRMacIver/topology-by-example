@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Limit
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.TowerAutomorphisms.Chain
 import TopologyByExample.Forcing.TowerAutomorphisms.Pairs
 
 /-!

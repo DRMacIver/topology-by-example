@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Boolean.CheckTerm
 public import TopologyByExample.Forcing.Boolean.Reading.TableCode
 public import TopologyByExample.Forcing.Boolean.Uniform
-public import TopologyByExample.Forcing.FormulaMeta.Apply
 
 /-!
 # Enumerations inside uniform forcing assertions

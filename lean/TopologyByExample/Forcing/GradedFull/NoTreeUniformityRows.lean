@@ -6,18 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.NoTreePartitionRow
-import TopologyByExample.Forcing.GradedFull.WideRow
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.BoundedQSet.Separate
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.PartitionQSet.Realised
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
+import TopologyByExample.Forcing.GradedFull.WideRow
+import TopologyByExample.Forcing.PartitionQSet.Partition
+import TopologyByExample.Forcing.PartitionTight.Wide
 
 /-!
 # Uncountable `Q`-sets and `𝔡 = ℵ₁ < non(ℳ)` without Souslin trees

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Strings
+public import TopologyByExample.Forcing.PartitionTight.Pieces
 
 /-!
 # Tests with values

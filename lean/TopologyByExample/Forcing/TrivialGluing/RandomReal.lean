@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TrivialGluing.Separable
 public import TopologyByExample.Forcing.RandomSouslin.Random
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import TopologyByExample.Forcing.RandomSouslin.Compare
+public import TopologyByExample.Forcing.TrivialGluing.Separable
 
 /-!
 # Random forcing is separable

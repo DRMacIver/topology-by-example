@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer027
+public import TopologyByExample.Forcing.AddOmegaTwo.Poset
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
-import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.SouslinExtension.Basic
 

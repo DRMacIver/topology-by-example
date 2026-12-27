@@ -5,24 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
+public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionForcing.Model
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.ProperIteration.Continuum
+import TopologyByExample.Forcing.Boolean.Equality
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.Boolean.Inclusion
-import TopologyByExample.Forcing.ProperModels.Bounded
-import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # A model with `𝔡 = ℵ₁ < non(ℳ)` in which Cantor space has no partition into `ℵ₁` closed sets

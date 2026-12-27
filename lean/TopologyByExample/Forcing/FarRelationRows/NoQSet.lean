@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.FarRelationRows.AvoidingPair
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Iterations without uncountable `Q`-sets

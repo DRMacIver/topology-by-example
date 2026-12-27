@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Step
-public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Common
 
 /-!
 # Projections at a tagged successor

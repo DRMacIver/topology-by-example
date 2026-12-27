@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.LongMixedTower.WideStages
 public import TopologyByExample.Forcing.PaddedMartin.Power
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # Names of small relations in a wide iteration

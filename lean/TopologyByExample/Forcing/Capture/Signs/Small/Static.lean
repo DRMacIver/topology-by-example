@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.ProbeCode
 public import TopologyByExample.Forcing.Capture.Signs.Small.Inspect
+public import TopologyByExample.Forcing.Capture.Signs.Small.Works
 
 /-!
 # The finite table of robust witnesses

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Category.Proposals
+public import TopologyByExample.Forcing.Cichon.Category.Read
 
 /-!
 # From agreement on total functions to agreement on a partial domain

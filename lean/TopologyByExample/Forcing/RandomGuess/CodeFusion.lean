@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeCatch
 public import TopologyByExample.Forcing.RandomGuess.CodeGeneric
+public import TopologyByExample.Forcing.RandomGuess.CodePoset
 
 /-!
 # Fusion for the forcing which codes a set

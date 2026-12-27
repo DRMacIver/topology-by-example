@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Coordinates
+public import TopologyByExample.Forcing.Capture.Signs.Small.EarlyOps
+public import TopologyByExample.Forcing.Capture.Signs.Small.Shades
 import Mathlib.Data.Set.Finite.Powerset
 
 /-!

@@ -5,30 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.TreeNormality.Extension
 import TopologyByExample.Forcing.CanjarIteration.Model
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.HechlerIteration.Model
-import TopologyByExample.Forcing.RandomExtension.Model
-import TopologyByExample.Forcing.SplittingCompacta.TreeModels
-import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Universe.RealisedHechler
-import TopologyByExample.Forcing.Universe.RealisedRandom
 import TopologyByExample.Forcing.CoherentNormality.Colouring
 import TopologyByExample.Forcing.CoherentTree.Models
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.LargePower.Ground
+import TopologyByExample.Forcing.HechlerIteration.Model
 import TopologyByExample.Forcing.MillerModels.Grouping
 import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.SouslinPair.Diamond
-import TopologyByExample.Forcing.SplittingCompacta.IterationModels
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.RandomExtension.Partition
+import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Separation and unpredictability in the models with a last Souslin tree over a ccc extension

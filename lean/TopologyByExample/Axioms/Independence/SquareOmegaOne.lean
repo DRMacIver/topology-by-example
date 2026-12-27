@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer031
+public import TopologyByExample.Forcing.Ambient.Ordinals
+public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Square.Generic
 public import TopologyByExample.Theorems.SparseTwin064
 
 /-!

@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Answers
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideDecisions
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Slice
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideTag
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Slice
 
 /-!
 # Pure decisions for a successor chosen in the prefix extension

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Factorization.Event
-public import TopologyByExample.Forcing.Boolean.Factorization.Refinement
+public import TopologyByExample.Forcing.Boolean.Factorization.Reading
 public import TopologyByExample.Forcing.Boolean.Quotient.Generic
 
 /-!

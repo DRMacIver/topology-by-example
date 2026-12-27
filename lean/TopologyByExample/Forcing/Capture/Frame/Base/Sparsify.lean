@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Ordinary
+public import TopologyByExample.Forcing.Capture.Frame.Base.Samples
 
 /-!
 # Removing an eventual list from an array

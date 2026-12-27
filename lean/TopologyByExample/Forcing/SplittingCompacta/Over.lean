@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.NamedExtension
-import TopologyByExample.Forcing.SplittingCompacta.Extension
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Layer012
 
 /-!
 # Splitting reals with supports over a ground model

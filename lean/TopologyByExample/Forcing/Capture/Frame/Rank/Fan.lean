@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Stop
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Pure
 public import TopologyByExample.Forcing.Capture.Frame.Base.Generated
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Stop
+public import TopologyByExample.Forcing.Capture.Steps.Fan.Join
+public import TopologyByExample.Forcing.Capture.Steps.Fan.Prune
 
 /-!
 # Pure truth at a stem

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.StringMeasure.Guesses
+public import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Trees whose exceptions lie in a light set

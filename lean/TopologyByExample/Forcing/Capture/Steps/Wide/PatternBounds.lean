@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Coverage
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Agreement
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reflection
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Coverage
 
 /-!
 # Capturing unboundedly many patterns on a suffix

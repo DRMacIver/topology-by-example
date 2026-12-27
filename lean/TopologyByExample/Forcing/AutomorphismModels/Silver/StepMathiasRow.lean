@@ -8,20 +8,15 @@ module
 public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Theorems.QSetExtent
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasCopies
+import TopologyByExample.Forcing.BranchingTower.KeptTowers
+import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.SequentialModels.QSetSentence
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
-import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
-import TopologyByExample.Forcing.BranchingTower.KeptTowers
-import TopologyByExample.Forcing.UnseparatedSteps.FreeSteps
-import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasCopies
 import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
-import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
-import TopologyByExample.Forcing.SequentialModels.QSetSentence
 
 /-!
 # Free sequences with an uncountable `Q`-set and large splitting number

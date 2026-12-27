@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Source
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Chain
+public import TopologyByExample.Forcing.CreatureQSet.Poset
+public import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.CreatureModel.Covering
-import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
-import TopologyByExample.Forcing.CreatureQSet.Params
 
 /-!
 # Applying localization to the graph parameters and the covering number

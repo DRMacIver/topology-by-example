@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.SubOstaszewski.Tree
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
 import TopologyByExample.Theorems.CompactHausdorffCore
 

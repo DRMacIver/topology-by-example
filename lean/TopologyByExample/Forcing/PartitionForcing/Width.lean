@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.Finite
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Finite sets and widths in a transitive model

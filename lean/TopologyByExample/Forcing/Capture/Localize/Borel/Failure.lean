@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Invariant
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Later
 
 /-!
 # Failure of the solution rules out the entire join

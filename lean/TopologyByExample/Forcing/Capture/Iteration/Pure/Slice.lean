@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Limit
+public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.ProjectedDecision
 
 /-!
 # Reading a product event after one remaining pattern

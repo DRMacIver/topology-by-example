@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.NoNew
-public import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!
 # Products of generic filters

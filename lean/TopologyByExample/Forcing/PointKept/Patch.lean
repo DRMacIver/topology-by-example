@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Readable
 public import TopologyByExample.Forcing.PointKept.Cuts
-import TopologyByExample.Forcing.CreatureQSet.Numbers
+public import TopologyByExample.Forcing.PointKept.Readable
 
 /-!
 # Families of trees with a uniform treatment of degenerate cases

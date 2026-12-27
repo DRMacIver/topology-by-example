@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterLaver.StepSelective
 public import TopologyByExample.Forcing.CreatureTower.Bounds
-public import TopologyByExample.Forcing.CreatureTower.Borel
-import TopologyByExample.Forcing.CreatureTower.Formula
-import TopologyByExample.Forcing.CreatureTower.Selective
+public import TopologyByExample.Forcing.FilterLaver.StepSelective
+public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.CreatureTower.Laver
-import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 
 /-!

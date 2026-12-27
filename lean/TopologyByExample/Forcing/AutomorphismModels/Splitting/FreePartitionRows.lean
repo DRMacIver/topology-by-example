@@ -5,28 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionQSet.Partition
-public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
-public import TopologyByExample.Forcing.GradedFull.SmallSpec
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodes
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UnseparatedSteps.Iterate
+public import TopologyByExample.Forcing.GradedFull.SmallSpec
+public import TopologyByExample.Forcing.PartitionQSet.Partition
+public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
+public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
+import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.OneSidedCoding.WideRows
-import TopologyByExample.Forcing.PartitionQSet.Realised
-import TopologyByExample.Forcing.UnseparatedSteps.FreeCodingRow
+import TopologyByExample.Forcing.PartitionTight.TotallyProper
+import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
-import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodingRow
-import TopologyByExample.Forcing.BoundedQSet.Uniformity
+import TopologyByExample.Forcing.UnseparatedSteps.FreeCodingRow
 
 /-!
 # Free sequences with an uncountable `Q`-set and a partition of Cantor space

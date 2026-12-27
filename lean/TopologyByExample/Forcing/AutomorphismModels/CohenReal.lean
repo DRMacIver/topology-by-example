@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.AutomorphismModels.Run
+public import TopologyByExample.Forcing.ProperModels.Reals
+public import TopologyByExample.Forcing.Sequence.Binary
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!

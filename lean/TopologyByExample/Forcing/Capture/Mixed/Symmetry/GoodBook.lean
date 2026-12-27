@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.IterFormula
 public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
-public import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Capture.Frame.Formula.Terms
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.IterFormula
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.ProfileFormula
+public import TopologyByExample.Forcing.FormulaMeta.HTheta
 import TopologyByExample.Forcing.Internal.InfiniteSets
 import TopologyByExample.Forcing.Iteration.PowerExtension
 

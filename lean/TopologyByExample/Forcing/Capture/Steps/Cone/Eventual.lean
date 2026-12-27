@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Filter
+public import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Transferring eventual statements through a generic cone

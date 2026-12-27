@@ -5,28 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.CompactPoints.Stages
-import TopologyByExample.Forcing.Constructible.DiamondStat
+public import TopologyByExample.Forcing.FarRelationRows.Uniformity
+import TopologyByExample.Forcing.CompactPoints.ModelPoints
+import TopologyByExample.Forcing.FarRelationRows.TreePosets
+import TopologyByExample.Forcing.FarRelationRows.TreeRows
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.PartitionTight.Sacks
-import TopologyByExample.Forcing.PartitionTight.SacksRows
-import TopologyByExample.Forcing.PartitionTight.SouslinFree
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SequentialModels.SizeBound
-import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UnseparatedSteps.Iterate
-import TopologyByExample.Forcing.CompactPoints.ModelPoints
-import TopologyByExample.Forcing.FarRelationRows.TreeRows
-import TopologyByExample.Forcing.FarRelationRows.TreePosets
 
 /-!
 # Sequentially compact families without `Q`-sets

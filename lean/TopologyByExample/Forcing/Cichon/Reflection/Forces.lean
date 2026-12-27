@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.RelationSyntax
+public import TopologyByExample.Forcing.Cichon.Reflection.Charts
+public import TopologyByExample.Forcing.Cichon.Reflection.Transfer
 
 /-!
 # From a Boolean estimate to the forcing relation on a poset

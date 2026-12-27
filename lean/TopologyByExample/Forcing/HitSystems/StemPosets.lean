@@ -9,11 +9,7 @@ public import TopologyByExample.Forcing.HechlerQSet.Poset
 public import TopologyByExample.Forcing.HitSystems.Common
 public import TopologyByExample.Forcing.HitSystems.PointHits
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Miller.Tree
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Posets with stems keep systems which are hit by single points

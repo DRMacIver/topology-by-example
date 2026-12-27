@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Algebra.CompletionCone
-public import TopologyByExample.Forcing.Cichon.Ambient.Dense
+public import TopologyByExample.Forcing.Boolean.Algebra.SmallCompletion
 public import TopologyByExample.Forcing.Boolean.ChainCondition
 public import TopologyByExample.Forcing.Boolean.Subalgebra
+public import TopologyByExample.Forcing.Cichon.Ambient.Dense
 
 /-!
 # Equivalent ambient forcing orders

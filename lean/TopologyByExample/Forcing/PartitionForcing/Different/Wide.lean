@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
 public import TopologyByExample.Forcing.PartitionForcing.Different.Code
-public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.ProperModels.Reals
 import TopologyByExample.Forcing.PartitionForcing.Different.Real
-import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.Proper.Laver
 
 /-!
 # The forcing with wide trees as an iterand

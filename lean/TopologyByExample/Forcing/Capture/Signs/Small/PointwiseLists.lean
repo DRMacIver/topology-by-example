@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Traces.Lists
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Localization
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 

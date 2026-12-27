@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.ClosedPoset
 import TopologyByExample.Forcing.CreatureQSet.Fusion
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Conditions inside `ℵ₁` sets

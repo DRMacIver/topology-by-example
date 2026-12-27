@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Core
+public import TopologyByExample.Forcing.Capture.Frame.Base.Traces
 
 /-!
 # Coding finite sets by hereditarily finite sets

@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Final.CutHelpers
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Symmetry
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Interface
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
 
 /-!
 # Finite sequences of nodes in `H(θ)`, and conditions with the same compatible conditions

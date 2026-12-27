@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Transition.Marking
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Reflect
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.Boolean.Product.Extension
 

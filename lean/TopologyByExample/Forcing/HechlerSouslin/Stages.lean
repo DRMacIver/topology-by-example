@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 public import TopologyByExample.Forcing.HechlerSouslin.Book
-import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # Iterations of Hechler forcing and admissible orders

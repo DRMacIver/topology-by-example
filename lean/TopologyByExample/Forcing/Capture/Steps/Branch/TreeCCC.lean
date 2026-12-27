@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Ancestors
-public import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.Capture.Steps.Branch.High
 
 /-!
 # Chain condition for the regions of a numbered Souslin tree

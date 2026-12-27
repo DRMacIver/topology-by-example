@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NoNewReals.NameChain
-public import TopologyByExample.Forcing.NoNewReals.MixName
-public import TopologyByExample.Forcing.NoNewReals.TreeChain
 public import TopologyByExample.Forcing.NoNewReals.Extension
+public import TopologyByExample.Forcing.NoNewReals.MixName
+public import TopologyByExample.Forcing.NoNewReals.NameChain
+public import TopologyByExample.Forcing.NoNewReals.TreeChain
 public import TopologyByExample.Forcing.ProperModels.TreeIterand
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Single steps of the iteration of the tree poset

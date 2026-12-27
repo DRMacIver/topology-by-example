@@ -5,18 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Avoid
+public import TopologyByExample.Forcing.BranchingTower.Stages
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
-public import TopologyByExample.Forcing.BranchingTower.Stages
-public import TopologyByExample.Forcing.ReachingStages
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.MillerModels.IterationGrouping
+import TopologyByExample.Forcing.BranchingTower.Tower
+import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.SilverModels.FreeStages
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.BranchingTower.Tower
 
 /-!
 # An uncountable `Q`-set over a branching tower with random and Silver reals

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Catches
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Panel
 
 /-!
 # One list works for every guide on a fixed level

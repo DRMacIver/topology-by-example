@@ -9,16 +9,14 @@ public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Theorems.QSetExtent
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.HittingRows.Iteration
-import TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.SequentialModels.QSetSentence
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
 import TopologyByExample.Forcing.UnseparatedSteps.FreeSteps
 import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
-import TopologyByExample.Forcing.SequentialModels.QSetSentence
 
 /-!
 # Free sequences with an uncountable `Q`-set and without Souslin trees

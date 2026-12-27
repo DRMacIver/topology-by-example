@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.NoTree
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Bookkeeping at the free stages

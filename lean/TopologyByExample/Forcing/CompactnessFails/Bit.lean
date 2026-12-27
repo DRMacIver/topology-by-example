@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Hit
+public import TopologyByExample.Forcing.QSetIteration.Class
 public import TopologyByExample.Forcing.SouslinFree.Preserve
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # A stage which adds one bit

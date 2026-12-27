@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 public import TopologyByExample.Forcing.Souslin.Levels
 import Mathlib.Data.Finset.Max
 import Mathlib.Order.Interval.Finset.Nat

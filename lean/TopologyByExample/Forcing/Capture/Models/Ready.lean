@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Run
 public import TopologyByExample.Forcing.Capture.Models.Present
 
 /-!

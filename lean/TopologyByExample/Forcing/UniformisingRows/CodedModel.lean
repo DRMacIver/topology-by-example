@@ -6,15 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
-import TopologyByExample.Forcing.QSetIteration.Ground
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.UniformisingRows.CodedStep
 import TopologyByExample.Forcing.UniformisingRows.NamedBook
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # A model of the forcing axiom for reducts with `non(ℳ) = ℵ₁`

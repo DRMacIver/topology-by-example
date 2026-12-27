@@ -5,19 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Preserve
 public import TopologyByExample.Forcing.FilteredReals.Internal
+public import TopologyByExample.Forcing.SouslinFree.Preserve
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # The filtration of the reals of a finite support iteration

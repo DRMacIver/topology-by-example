@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Principal
 public import TopologyByExample.Forcing.Capture.Frame.Events.GraphCodes
-public import TopologyByExample.Forcing.Boolean.Indexed
+public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 
 /-!
 # A represented map of germs from a table of output names

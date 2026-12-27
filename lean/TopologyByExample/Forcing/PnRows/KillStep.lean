@@ -7,12 +7,10 @@ module
 
 public import TopologyByExample.Forcing.PnRows.SouslinOrder
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.SubOstaszewski.Iteration
-import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.CoveredNodes.Delta
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.SubOstaszewski.Iteration
 
 /-!
 # Names of orders which destroy a Souslin order

@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.Masters
-public import TopologyByExample.Forcing.TreePoset.Iso
 public import TopologyByExample.Forcing.JointFar.Poset
+public import TopologyByExample.Forcing.ProperIteration.Masters
+import TopologyByExample.Forcing.JointFar.Step
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.TreePoset.Fusion
-import TopologyByExample.Forcing.JointFar.Step
 
 /-!
 # The poset for a family of relations of being far is totally proper

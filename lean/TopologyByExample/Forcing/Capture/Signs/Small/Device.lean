@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Change
+public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
 
 /-!
 # Programs used in constructing a guide

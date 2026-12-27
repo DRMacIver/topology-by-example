@@ -7,16 +7,9 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 public import TopologyByExample.Forcing.PnRows.SetNames
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerSouslin.Book
-import TopologyByExample.Forcing.HechlerQSet.Book
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # σ-centred orders on `ω₁` in the stages of an iteration

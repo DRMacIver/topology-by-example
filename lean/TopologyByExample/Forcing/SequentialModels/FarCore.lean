@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The largest interpolating part of a relation

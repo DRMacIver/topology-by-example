@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 public import TopologyByExample.Forcing.OstaszewskiModels.Width
-import TopologyByExample.Forcing.CoherentTree.Antichains
-import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.CoherentTree.Skeleton
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

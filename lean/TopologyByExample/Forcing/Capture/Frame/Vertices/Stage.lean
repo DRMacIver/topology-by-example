@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.History
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Act
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Guess
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Sealing
 
 /-!
 # One stage of the construction

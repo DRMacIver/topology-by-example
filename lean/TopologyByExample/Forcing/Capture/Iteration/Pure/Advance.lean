@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Segments
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Seen
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Spanning
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Tasks
 
 /-!

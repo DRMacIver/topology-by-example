@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Twins.Moves
+public import TopologyByExample.Forcing.Capture.Mixed.Twins.Runs
+public import TopologyByExample.Forcing.Capture.Mixed.Twins.Union
 
 /-!
 # Simultaneous product masters on isomorphic models

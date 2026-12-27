@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.FreePoints.Proper
+public import TopologyByExample.Forcing.ProperIteration.Masters
 import TopologyByExample.Forcing.NoNewReals.Chain
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.TreePoset.Fusion
 
 /-!

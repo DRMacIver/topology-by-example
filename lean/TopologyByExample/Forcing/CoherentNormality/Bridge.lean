@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Forcing.CoherentNormality.Finite
 public import TopologyByExample.Forcing.CoherentNormality.Principles
+public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Layer011
-import TopologyByExample.Forcing.Layer013
-import TopologyByExample.Forcing.Layer014
 
 /-!
 # The colouring and separation principles in the universe

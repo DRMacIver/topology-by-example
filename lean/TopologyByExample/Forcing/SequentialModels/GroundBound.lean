@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
-import TopologyByExample.Forcing.Layer026
+public import TopologyByExample.Forcing.Internal.BoundedClosure
+public import TopologyByExample.Forcing.Proper.Basic
+import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.CountableCover
 import TopologyByExample.Forcing.QSetIteration.Truth

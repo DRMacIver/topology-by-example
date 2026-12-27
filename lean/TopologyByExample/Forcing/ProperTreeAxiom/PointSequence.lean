@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
+public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLevels
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointChain
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 
 /-!

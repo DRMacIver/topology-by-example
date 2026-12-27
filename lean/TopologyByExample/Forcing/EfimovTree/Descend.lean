@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.EfimovTree.Reflect
-import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.IndependentSplitting.StageBook
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

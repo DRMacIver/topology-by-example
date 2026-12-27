@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.TreeNormality.Unpredictable
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.CoherentNormality.Bridge
-import TopologyByExample.Forcing.SplittingCompacta.Bridge
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The unpredictability principle in the universe

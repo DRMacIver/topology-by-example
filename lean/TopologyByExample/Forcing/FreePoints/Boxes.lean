@@ -7,12 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.FreePoints.Points
-import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.FiniteBound
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.NoNewReals.Chain
-import TopologyByExample.Forcing.PPoint.Recursion
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 

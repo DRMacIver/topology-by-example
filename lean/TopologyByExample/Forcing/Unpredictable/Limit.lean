@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Translate
-import TopologyByExample.Forcing.Iteration.SuccRecover
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!

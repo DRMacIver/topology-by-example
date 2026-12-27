@@ -7,12 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.Bit
 public import TopologyByExample.Forcing.CompactnessFails.Late
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.FSRandom.BoundingStep
-import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.QSetIteration.Hit
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Bits from late stages catch rows

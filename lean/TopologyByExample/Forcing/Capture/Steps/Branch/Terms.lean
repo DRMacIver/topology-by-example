@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Absolute
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Decode
+public import TopologyByExample.Forcing.FormulaMeta.Combinators
 
 /-!
 # Uniform terms used to describe tree slots

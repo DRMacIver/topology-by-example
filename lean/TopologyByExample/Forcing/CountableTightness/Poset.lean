@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountableTightness.Spaces
+public import TopologyByExample.Forcing.FarRelationRows.Components
 
 /-!
 # A poset adding large sets of points with small countable subsets

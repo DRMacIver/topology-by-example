@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Thinning.Avoidance
 public import Mathlib.Order.WellFounded
 
 /-!

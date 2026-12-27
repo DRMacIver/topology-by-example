@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionPromise.State
 public import Mathlib.Data.Set.Card
+public import TopologyByExample.Forcing.PartitionPromise.Doubling
+public import TopologyByExample.Forcing.PartitionPromise.State
 import Mathlib.Data.Set.Finite.List
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Fusion
 
 /-!

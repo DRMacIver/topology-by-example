@@ -6,12 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureModel.Iteration
-public import TopologyByExample.Forcing.SilverModels.FreeStages
-public import TopologyByExample.Forcing.FilterLaver.StepFilled
 public import TopologyByExample.Forcing.FilterLaver.SoleFormula
+public import TopologyByExample.Forcing.FilterLaver.StepReflect
+public import TopologyByExample.Forcing.ProperIteration.SameStage
 import TopologyByExample.Forcing.FilterLaver.Filled
-import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
-import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # The iterand which fills families

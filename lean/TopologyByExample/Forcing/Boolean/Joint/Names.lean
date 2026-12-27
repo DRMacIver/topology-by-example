@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Joint.Request
 public import TopologyByExample.Forcing.Boolean.Name
-public import TopologyByExample.Forcing.Layer007
 
 /-!
 # Asking questions with named parameters

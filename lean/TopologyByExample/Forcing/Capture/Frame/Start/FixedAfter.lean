@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Commute
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Commute
+public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
 
 /-!
 # Agreement on countable sets after forcing with a common ccc order

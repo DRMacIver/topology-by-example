@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionQSet.Limit
-import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.PartitionQSet.Moves
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

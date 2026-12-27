@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Formula
-public import TopologyByExample.Forcing.FilledTowers.Normal
 
 /-!
 # The order of a tower forcing at some stages as a formula

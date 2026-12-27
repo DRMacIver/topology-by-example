@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Envelope
+public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
 public import TopologyByExample.Forcing.Capture.Signs.Small.Motive
 
 /-!

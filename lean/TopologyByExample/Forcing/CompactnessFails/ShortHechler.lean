@@ -5,17 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-public import TopologyByExample.Forcing.SouslinExtension.Models
-public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.CompactnessFails.WideHechler
 public import TopologyByExample.Forcing.CompactnessFails.WideLevels
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.MillerModels.Models
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
+public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

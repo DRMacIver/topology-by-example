@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MixedIteration.Axiom
-public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.MixedIteration.Base
+public import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Posets
-import TopologyByExample.Forcing.MixedIteration.Souslin
-import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # A model of Martin's axiom for filling posets

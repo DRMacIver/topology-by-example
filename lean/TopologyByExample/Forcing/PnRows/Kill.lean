@@ -9,9 +9,6 @@ public import TopologyByExample.Forcing.PnRows.KillStep
 public import TopologyByExample.Forcing.PnRows.NextStage
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerSouslin.Book
 
 /-!
 # Destroying a Souslin order at a stage of an iteration

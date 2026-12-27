@@ -6,14 +6,12 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Homogeneity
-public import TopologyByExample.Forcing.CoherentTree.Models
+public import TopologyByExample.Forcing.Axioms.HechlerBounding
+public import TopologyByExample.Forcing.CoherentTree.Martin
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Iteration.Continuum
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Homogeneity
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Merging
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.RandomExtension.Borel
 
 /-!
 # A merging tree with the restricted Martin's axiom and its extension

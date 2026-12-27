@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Closure
-public import TopologyByExample.Forcing.TestSystems.Basic
+public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.RandomGuess.Stage
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.TestSystems.Basic
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

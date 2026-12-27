@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Quotient.Evaluation
+public import TopologyByExample.Forcing.Boolean.Dense
 
 /-!
 # Generators for the event of a two-step condition

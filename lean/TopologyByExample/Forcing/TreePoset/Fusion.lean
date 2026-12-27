@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreePoset.Iso
-import TopologyByExample.Forcing.Internal.DependentChoice
+public import TopologyByExample.Forcing.TreePoset.Main
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.Internal.DependentChoice
 
 /-!
 # The steps of the fusion

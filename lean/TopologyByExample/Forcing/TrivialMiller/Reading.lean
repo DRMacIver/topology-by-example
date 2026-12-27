@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Submodel
-public import TopologyByExample.Forcing.TestSystems.Merge
 public import TopologyByExample.Forcing.TrivialMiller.Generic
-import TopologyByExample.Forcing.CreatureQSet.Fusion
-import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.PartitionTight.Strings
-import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.CreatureQSet.Fusion
 
 /-!
 # Reading of names for random forcing

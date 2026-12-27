@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.DenseMap
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Order
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Tags
 
 /-!

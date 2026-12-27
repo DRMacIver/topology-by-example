@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+public import TopologyByExample.Forcing.FilterMiller.Spec
+public import TopologyByExample.Forcing.MillerModels.IterationApproximation
 public import TopologyByExample.Forcing.MillerModels.UltraLimit
 public import TopologyByExample.Forcing.MillerModels.UltraPredictor
-public import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
-import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # Simultaneous approximation in iterations which preserve P-points

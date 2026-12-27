@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Borel.Dependence
+public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Represent
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Rules
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Dependence
 
 /-!
 # Countable supports of Borel names

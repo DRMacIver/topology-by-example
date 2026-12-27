@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Avoid
+public import TopologyByExample.Forcing.BoundedQSet.Iterate
 public import TopologyByExample.Forcing.GradedFull.ListStages
+public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.JointProfiles.QSets
 
 /-!
 # Uncountable `Q`-sets and countably compact dense systems without Souslin trees

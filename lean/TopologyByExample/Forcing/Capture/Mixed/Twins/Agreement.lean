@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Twins.Runs
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Prune
+public import TopologyByExample.Forcing.Capture.Mixed.Twins.Bridge
+public import TopologyByExample.Forcing.Capture.Mixed.Twins.Twin
 
 /-!
 # Common labels carry identical marks

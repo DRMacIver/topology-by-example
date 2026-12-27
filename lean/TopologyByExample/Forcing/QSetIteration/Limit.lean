@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.QSetIteration.Step
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

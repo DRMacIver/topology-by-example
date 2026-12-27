@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.CodeProper
 public import TopologyByExample.Forcing.HitSystems.FullTests
+public import TopologyByExample.Forcing.RandomGuess.CodeProper
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.RandomGuess.CodeSouslin
 
 /-!
 # Full systems and the forcing which codes a set of ordinals

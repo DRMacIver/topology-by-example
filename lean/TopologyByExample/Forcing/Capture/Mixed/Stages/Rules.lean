@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Finish
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Graph
 
 /-!

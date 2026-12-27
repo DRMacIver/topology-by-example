@@ -5,11 +5,8 @@ Authors: Deklan Webster, David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Model
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Model
 
 /-!
 # A binary Souslin tree alongside simultaneous splitting

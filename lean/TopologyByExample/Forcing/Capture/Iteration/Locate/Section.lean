@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Locate.Return
+public import TopologyByExample.Forcing.Boolean.Product.Filters
+public import TopologyByExample.Forcing.Capture.Frame.Events.Global
 import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!

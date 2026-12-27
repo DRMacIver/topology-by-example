@@ -5,8 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.SouslinExtension.Cardinals
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Labels
 public import TopologyByExample.OpenProblems.Resolved.TightModel.TallTest
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Truth
 
 /-!
 # A single valid ideal reading from one branch

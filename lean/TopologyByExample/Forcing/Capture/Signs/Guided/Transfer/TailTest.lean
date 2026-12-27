@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.RowReading
-import TopologyByExample.Forcing.Boolean.Language
-import TopologyByExample.Forcing.Boolean.Expressions
 
 /-!
 # A single condition bounding the whole tail of an exam

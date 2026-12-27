@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Theorems.SubOstaszewski.Stage
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Sequence.Finite
 import TopologyByExample.Forcing.TreePoset.Model
 
 /-!

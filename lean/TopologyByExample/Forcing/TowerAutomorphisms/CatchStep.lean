@@ -8,11 +8,8 @@ module
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.TowerAutomorphisms.Covers
 import TopologyByExample.Forcing.TowerAutomorphisms.Dense
 import TopologyByExample.Forcing.TowerAutomorphisms.Good

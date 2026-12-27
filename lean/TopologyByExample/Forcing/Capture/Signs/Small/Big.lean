@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Letters
-public import TopologyByExample.Forcing.Capture.Frame.Base.Recursion
 
 /-!
 # Positive sets of letters

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallHit
 public import TopologyByExample.Forcing.Tall.Narrow
 public import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
-import TopologyByExample.Forcing.Examples.NSVGammaNModel
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallBase
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallHit
 
 /-!
 # A two-step recipe for the NSV ground

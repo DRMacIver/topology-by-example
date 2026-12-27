@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Iteration
 public import TopologyByExample.Forcing.FilterMiller.Prune
-public import TopologyByExample.Forcing.Miller.Reaping
-public import TopologyByExample.Forcing.PPoint.LimitPreservation
+public import TopologyByExample.Forcing.PPoint.CH
+public import TopologyByExample.Forcing.PPoint.Iteration
+public import TopologyByExample.Forcing.PPoint.Proper
 
 /-!
 # P-points along the iteration of the forcing with big families

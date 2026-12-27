@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Maximum.Strict
+public import TopologyByExample.Forcing.Boolean.ByRecipe
 public import TopologyByExample.Forcing.Boolean.ChainCondition
+public import TopologyByExample.Forcing.Cichon.Diagram.Maximum
+public import TopologyByExample.Forcing.Cichon.Maximum.Strict
+public import TopologyByExample.Forcing.Cichon.Maximum.Transfer
 
 /-!
 # Cichoń’s maximum over countable transitive grounds

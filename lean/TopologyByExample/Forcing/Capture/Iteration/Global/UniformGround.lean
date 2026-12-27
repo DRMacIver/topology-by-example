@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Global.Eventual
 public import TopologyByExample.Forcing.Capture.Iteration.Global.Uniform
-import TopologyByExample.Forcing.Capture.Localize.Lists.Interpret
 
 /-!
 # A simultaneous ground slalom for every generic

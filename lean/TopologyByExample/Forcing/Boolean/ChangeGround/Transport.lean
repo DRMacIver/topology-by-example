@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Truth
-public import TopologyByExample.Forcing.Boolean.ChangeGround.Naturality
+public import TopologyByExample.Forcing.Boolean.ChangeGround.Values
+public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
 
 /-!
 # Boolean values and truth across two grounds

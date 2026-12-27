@@ -6,19 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedLocalization.Models
-public import TopologyByExample.Forcing.JointProfiles.Iterations
-public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.HitSystems.Steps
-import TopologyByExample.Forcing.JointProfiles.Localize
-import TopologyByExample.Forcing.JointProfiles.IterationPower
-import TopologyByExample.Forcing.Laver.Souslin
-import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.OstaszewskiFull.TreeRows
+public import TopologyByExample.Forcing.JointProfiles.Iterations
+public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.HitSystems.Laver
-import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 import TopologyByExample.Forcing.Laver.Splitting
+import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 
 /-!
 # Models with `𝔟 > ℵ₁` and a countably compact dense system

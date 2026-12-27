@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Fusion
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.BoundedQSet.Extend
+public import TopologyByExample.Forcing.PPoint.LimitReflect
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Separated rows

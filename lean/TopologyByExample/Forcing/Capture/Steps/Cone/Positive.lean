@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Induction
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Sections
 public import TopologyByExample.Forcing.Capture.Frame.Events.Replacement
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Reading
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Sections
 
 /-!
 # Generic positivity is read by positive sections

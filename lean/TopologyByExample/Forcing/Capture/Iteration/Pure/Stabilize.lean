@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Column
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Composition
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Follow
 
 /-!
 # Propagating an event to a cut with a pure answer

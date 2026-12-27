@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterLaver.StepPoset
-public import TopologyByExample.Forcing.CreatureTower.Formula
-import TopologyByExample.Forcing.FilterLaver.Internal
 import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!

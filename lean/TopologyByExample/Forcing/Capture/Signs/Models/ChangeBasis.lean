@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Models.PairOracle
+public import TopologyByExample.Forcing.Capture.Signs.Models.SelectedExam
 
 /-!
 # Uniform changes of basis in an exam

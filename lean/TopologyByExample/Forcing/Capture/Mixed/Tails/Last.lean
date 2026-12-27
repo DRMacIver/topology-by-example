@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Climb.Both
 public import TopologyByExample.Forcing.Capture.Mixed.Tails.Advance
 
 /-!

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Row
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Guide
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Mix
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.TreeTest
 
 /-!
 # Fulfilling the requirement at one stage

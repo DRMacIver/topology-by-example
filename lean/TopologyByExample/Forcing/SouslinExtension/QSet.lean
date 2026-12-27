@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer026
+public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.SouslinExtension.Basic
 public import TopologyByExample.Forcing.Universe.Rows
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Forcing with a Souslin tree removes the uncountable `Q`-sets

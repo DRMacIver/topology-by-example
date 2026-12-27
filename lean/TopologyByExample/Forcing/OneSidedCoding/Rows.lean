@@ -6,14 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OneSidedCoding.Reading
-public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
+public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionPromise.Rows
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Internal.ElementarySeparation
+public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.CoherentTree.Branches
+import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # The one-sided coding is row preserving and bounding

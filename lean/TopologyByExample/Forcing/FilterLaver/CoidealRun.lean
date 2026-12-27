@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealReal
 public import TopologyByExample.Forcing.FilterLaver.CoidealStem
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Laver forcing with selective coideals has stems

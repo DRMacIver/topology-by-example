@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-public import TopologyByExample.Forcing.PPoint.Chain
 public import TopologyByExample.Forcing.JointProfiles.StrongPPoint
+public import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.PPoint.Basic
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # Strong P-points in transitive models

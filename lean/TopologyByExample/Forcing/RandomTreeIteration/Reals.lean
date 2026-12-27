@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomTreeIteration.Copy
-public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
 
 /-!

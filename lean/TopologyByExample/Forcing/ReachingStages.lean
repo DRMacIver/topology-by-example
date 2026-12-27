@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperIteration.Stages
-public import TopologyByExample.Forcing.OCAZFC.Stages
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SequentialModels.GroundBound
 
 /-!

@@ -5,32 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Iterate
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
-public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.CreatureModel.Instance
-import TopologyByExample.Forcing.CreatureTower.Assembly
+import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FiniteNorm.Instance
-import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.HitSystems.SmallTree
-import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.FiniteNorm.AlternateModel
 import TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.PartitionQSet.Realised
+import TopologyByExample.Forcing.PartitionQSet.Partition
+import TopologyByExample.Forcing.PartitionTight.Wide
+import TopologyByExample.Forcing.ProperModels.TreeReals
 
 /-!
 # Free sequences with an uncountable `Q`-set and `cov(ℳ) = 𝔟 = ℵ₁`

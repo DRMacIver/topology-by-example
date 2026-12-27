@@ -6,15 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Stage
-public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.CanjarQSet.Coding
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.FilledTowers.FreeBook
 import TopologyByExample.Forcing.FilledTowers.NiceBook
+import TopologyByExample.Forcing.SouslinFree.Ground
 
 /-!
 # Tower forcings and ultrafilter posets

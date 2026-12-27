@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Diagram.Clopens
-public import TopologyByExample.Forcing.Cichon.Diagram.NullCodes
+import Mathlib.Data.Nat.Pairing
 import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Data.Nat.Pairing
 
 /-!
 # Clopen limsup codes are cofinal in the null ideal

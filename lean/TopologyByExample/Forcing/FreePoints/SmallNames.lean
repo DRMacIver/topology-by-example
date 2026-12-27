@@ -5,18 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
-public import TopologyByExample.Forcing.ProperModels.LimitStages
-public import TopologyByExample.Forcing.ProperIteration.CH
-public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.FilterMiller.Spec
 public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.Miller.Spec
-public import TopologyByExample.Forcing.Sacks.Spec
+public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
+public import TopologyByExample.Forcing.Sacks.Spec
 
 /-!
 # Iterands with small names for their conditions

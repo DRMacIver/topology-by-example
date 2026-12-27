@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Iterate
 public import TopologyByExample.Forcing.JointProfiles.Iterations
+public import TopologyByExample.Forcing.ProperPreservation.Iterate
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.JointProfiles.Localize
 
 /-!

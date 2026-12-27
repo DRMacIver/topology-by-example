@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.SequentialModels.GuessedSets
 import TopologyByExample.Forcing.PartitionForcing.Width
 

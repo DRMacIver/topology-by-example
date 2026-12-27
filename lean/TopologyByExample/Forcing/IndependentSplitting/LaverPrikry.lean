@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerQSet.Poset
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
-public import TopologyByExample.Forcing.IndependentSplitting.ModelTrace
 public import TopologyByExample.Forcing.IndependentSplitting.Limits
-public import TopologyByExample.Forcing.TowerQSet.Poset
+public import TopologyByExample.Forcing.IndependentSplitting.ModelTrace
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerQSet.Poset
 
 /-!
 # The covering property after Laver-Prikry forcing

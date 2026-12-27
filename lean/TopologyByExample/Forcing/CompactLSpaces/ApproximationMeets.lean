@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OstaszewskiFull.Meets
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
-import TopologyByExample.Forcing.TreePoset.Promise
+public import TopologyByExample.Forcing.OstaszewskiFull.Meets
 
 /-!
 # Posets which meet dense sets keep approximation systems tight

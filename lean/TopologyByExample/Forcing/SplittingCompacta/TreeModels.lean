@@ -5,24 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SouslinExtension.Models
 public import TopologyByExample.Forcing.SplittingCompacta.CohenOver
 public import TopologyByExample.Forcing.SplittingCompacta.Iteration
 public import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 public import TopologyByExample.Forcing.SplittingCompacta.SouslinTree
-public import TopologyByExample.Forcing.SouslinExtension.Models
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Universe.RealisedRandom
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.SouslinExtension.Borel
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.SouslinExtension.QSet
-import TopologyByExample.Forcing.SouslinPair.Diamond
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.RealisedRandom
 
 /-!
 # Splitting reals with supports in models with a final Souslin tree

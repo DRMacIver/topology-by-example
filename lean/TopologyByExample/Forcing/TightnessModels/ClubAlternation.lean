@@ -5,20 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverAlternation.Iteration
-public import TopologyByExample.Forcing.MeasuredModel.Borel
 public import TopologyByExample.Forcing.TightnessModels.ClubSteps
-public import TopologyByExample.Forcing.TightnessModels.FamilyTasks
+import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.MeasuredQSet.Keeps
 import TopologyByExample.Forcing.PointKept.Keeps
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.SuppliedRates.Base
-import TopologyByExample.Forcing.SuppliedRates.Splitting
-import TopologyByExample.Forcing.TestSystems.TotallyProper
-import TopologyByExample.Forcing.MeasuredModel.Rows
 import TopologyByExample.Forcing.SuppliedRates.Large
-import TopologyByExample.Forcing.MeasuredModel.Param
+import TopologyByExample.Forcing.SuppliedRates.Splitting
 
 /-!
 # Laver forcing, splitting posets and posets for codes

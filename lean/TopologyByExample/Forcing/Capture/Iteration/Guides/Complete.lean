@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Schedule
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Task
 
 /-!
 # The full set of requests

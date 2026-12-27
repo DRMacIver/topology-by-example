@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PrefixPool
 import TopologyByExample.Forcing.Boolean.Equality
 

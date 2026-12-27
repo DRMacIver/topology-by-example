@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
-public import TopologyByExample.Forcing.Layer015
+public import TopologyByExample.Forcing.Definability.Pure
+public import TopologyByExample.Forcing.Extension.Model
 import TopologyByExample.Forcing.Iteration.UniformForces
 
 /-!

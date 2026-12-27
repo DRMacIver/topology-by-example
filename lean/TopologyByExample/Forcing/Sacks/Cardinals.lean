@@ -10,10 +10,8 @@ public import TopologyByExample.Forcing.PartitionForcing.Slalom
 public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PartitionForcing.NullSets
-import TopologyByExample.Forcing.ProperIteration.Continuum
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.Reals
 import TopologyByExample.Forcing.Sacks.ThinTrees

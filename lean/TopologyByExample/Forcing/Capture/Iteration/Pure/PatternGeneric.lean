@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternElements
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.EventFilter
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternElements
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternTruth
 
 /-!
 # Genericity of a prefix together with an assigned tail

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Segment
+public import TopologyByExample.Forcing.PPoint.Recursion
 
 /-!
 # The transfinite recursion

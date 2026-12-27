@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Positive
 public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Approximation
 
 /-!

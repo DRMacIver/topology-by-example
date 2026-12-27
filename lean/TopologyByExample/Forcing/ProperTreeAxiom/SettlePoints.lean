@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeGround
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.RandomSouslin.Tree
 import TopologyByExample.Forcing.ProperTreeAxiom.CountableClosure
+import TopologyByExample.Forcing.RandomSouslin.Tree
 
 /-!
 # Settling relations between points and nodes of a Souslin tree

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Submodels.HTheta
 
 /-!
 # Ambient `H(θ)^V` space and cardinal-size bounds

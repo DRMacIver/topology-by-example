@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.Masters
-public import TopologyByExample.Forcing.TreePoset.Iso
 public import TopologyByExample.Forcing.CompactPoints.Dense
+public import TopologyByExample.Forcing.ProperIteration.Masters
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.TreePoset.Fusion
 

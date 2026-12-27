@@ -8,10 +8,8 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Extension
 public import TopologyByExample.Forcing.PartitionTight.Tail
 import TopologyByExample.Forcing.LaverHitting.Successor
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.PartitionTight.ForceMix
-import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.PPoint.LimitOrder
+import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # Successor stages for lines

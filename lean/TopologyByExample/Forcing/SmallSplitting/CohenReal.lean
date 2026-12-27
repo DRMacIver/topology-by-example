@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Layer015
 
 /-!
 # Adding one Cohen real

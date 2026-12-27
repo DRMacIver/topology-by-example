@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Alternative
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Absolute
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Fixed
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ChoiceTransfer
-public import TopologyByExample.Forcing.Boolean.ChangeGround.GroundPoint
 
 /-!
 # Preserving the resolution of a tree request

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Iterands.Density
+public import TopologyByExample.Forcing.Cichon.Preparation.Generic
 
 /-!
 # A Boolean name for the real added by a stem order

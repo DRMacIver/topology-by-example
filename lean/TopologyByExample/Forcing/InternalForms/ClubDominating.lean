@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer009
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Theorems.UniverseProperties.ClubDominating
 import TopologyByExample.Axioms.Independence.Club
-import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.InternalForms.Codes
 
 /-!

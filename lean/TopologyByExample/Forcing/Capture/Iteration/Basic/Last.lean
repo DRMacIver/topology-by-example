@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Push
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Tail
 
 /-!
 # Comparison at successor cuts

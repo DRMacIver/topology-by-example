@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.ChartAnswers
-public import TopologyByExample.Forcing.Capture.Iteration.Locate.ProjectChart
-public import TopologyByExample.Forcing.Capture.Iteration.Locate.ProjectConfigurations
+public import TopologyByExample.Forcing.Capture.Frame.Events.ChartDomain
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.EventFilter
 
 /-!
 # Terminal answers for an array of labels

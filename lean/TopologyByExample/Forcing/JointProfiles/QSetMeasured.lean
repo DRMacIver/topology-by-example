@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.JointProfiles.OneBoundModels
-public import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.CreatureModel.Iteration
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.MeasuredModel.Final
-import TopologyByExample.Forcing.MeasuredModel.Rows
 import TopologyByExample.Forcing.PartitionQSet.Trees
 
 /-!

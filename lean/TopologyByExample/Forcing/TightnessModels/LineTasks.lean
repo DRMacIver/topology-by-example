@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
-public import TopologyByExample.Forcing.PartitionQSet.Codes
 public import TopologyByExample.Forcing.TightnessModels.AgreeingTower
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!

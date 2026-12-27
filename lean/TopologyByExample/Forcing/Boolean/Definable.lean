@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FormulaMeta.Substitution
 public import TopologyByExample.Forcing.Boolean.Language
-public import TopologyByExample.Forcing.Iteration.UniformForces
+public import TopologyByExample.Forcing.FormulaMeta.Substitution
 
 /-!
 # A definable forcing relation with arbitrary parameters

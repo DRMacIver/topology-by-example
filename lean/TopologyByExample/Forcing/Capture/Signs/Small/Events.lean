@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Bins
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Levels
 public import TopologyByExample.Forcing.RandomSouslin.Points
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Definable events in a measure representation

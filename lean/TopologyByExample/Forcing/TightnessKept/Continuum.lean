@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 public import TopologyByExample.Forcing.TightnessKept.Internal
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

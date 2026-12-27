@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
-public import TopologyByExample.Forcing.PartitionForcing.Names
-public import TopologyByExample.Forcing.Miller.Proper
-public import TopologyByExample.Forcing.Iteration.SequenceIterands
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Boolean.Inclusion
-import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
+public import TopologyByExample.Forcing.TreePoset.Stage
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

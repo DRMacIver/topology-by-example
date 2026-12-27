@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
-public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
+public import TopologyByExample.Forcing.Unpredictable.Bounded
 public import TopologyByExample.Forcing.Unpredictable.Codes
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
-import TopologyByExample.Forcing.RandomGuess.System
 
 /-!
 # The unpredictability principle in the models with wide trees

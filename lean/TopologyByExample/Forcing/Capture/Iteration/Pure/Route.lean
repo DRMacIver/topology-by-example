@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Support
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Decision
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Projection
 
 /-!
 # Countable families of disjoint segments

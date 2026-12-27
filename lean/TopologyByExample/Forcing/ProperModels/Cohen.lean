@@ -7,9 +7,10 @@ module
 
 public import TopologyByExample.Forcing.ProperModels.Bounded
 public import TopologyByExample.Forcing.ProperModels.Reals
+public import TopologyByExample.Forcing.Sequence.Binary
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # Cohen forcing as an iterand

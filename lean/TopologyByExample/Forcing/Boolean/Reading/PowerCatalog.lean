@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Expressions
+public import TopologyByExample.Forcing.Boolean.NameGraphs
 public import TopologyByExample.Forcing.Boolean.Reading.Catalog
 public import TopologyByExample.Forcing.Boolean.Reading.NiceName
-public import TopologyByExample.Forcing.Boolean.NameGraphs
 public import TopologyByExample.Forcing.Internal.Choose
-public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Catalogs from nice names

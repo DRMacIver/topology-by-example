@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.ProdCCC
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Closed
-public import TopologyByExample.Forcing.Capture.Frame.Events.Global
-public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
 
 /-!
 # Countably many possible labels

@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Axioms.Independence.ClosedPartition.Cover
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-public import TopologyByExample.Forcing.Internal.HTheta
-public import TopologyByExample.Forcing.Layer028
 
 /-!
 # Countable families of disjoint trees

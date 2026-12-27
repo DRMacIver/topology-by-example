@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Trace
+public import TopologyByExample.Forcing.Capture.Mixed.NoNew.Projection
 
 /-!
 # Uniform trace extension at a successor

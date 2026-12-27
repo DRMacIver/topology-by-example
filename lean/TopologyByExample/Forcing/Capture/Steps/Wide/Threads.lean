@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Closed
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Distinguished
 
 /-!

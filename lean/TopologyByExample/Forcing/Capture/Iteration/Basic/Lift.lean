@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Fixed
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Stage
 import TopologyByExample.Forcing.Boolean.ChainCondition
-import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 import TopologyByExample.Forcing.Capture.Frame.Start.FixedAfter
 import TopologyByExample.Forcing.Capture.Iteration.Basic.Size
 

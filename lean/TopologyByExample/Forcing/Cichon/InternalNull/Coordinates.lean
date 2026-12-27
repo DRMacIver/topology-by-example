@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.InternalNull.Nodes
 public import TopologyByExample.Forcing.Cichon.InternalNull.Table
+public import TopologyByExample.Forcing.Cichon.Reflection.BitTable
 
 /-!
 # A real coding a sequence of binary trees

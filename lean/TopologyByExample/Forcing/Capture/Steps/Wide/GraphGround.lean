@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.RequestDomain
-public import TopologyByExample.Forcing.Capture.Frame.Fibres.Initial
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Parameters
-public import TopologyByExample.Forcing.CreatureQSet.Params
+public import TopologyByExample.Forcing.Capture.Frame.Fibres.Initial
+public import TopologyByExample.Forcing.Capture.Steps.Wide.RequestDomain
 
 /-!
 # Choosing the ground parameters for the common calendar

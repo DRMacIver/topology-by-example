@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Compare
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.RowFormula
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 
 /-!
 # The prefix order in a uniform formula

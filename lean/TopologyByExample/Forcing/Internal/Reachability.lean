@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer003
+public import TopologyByExample.Forcing.Model.Separation
 
 /-!
 # Reachability inside a transitive model

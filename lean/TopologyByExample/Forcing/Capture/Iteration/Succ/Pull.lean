@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Succ.Read
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.DenseBorel
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pull
 
 /-!
 # Pulling Borel events to the last forcing

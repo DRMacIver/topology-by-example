@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointRequest
-public import TopologyByExample.Forcing.Capture.Signs.Small.Joint
+public import TopologyByExample.Forcing.Capture.Signs.Small.Preserves
 
 /-!
 # Initial sign assignments

@@ -8,10 +8,6 @@ module
 public import TopologyByExample.Forcing.CoveredNodes.Internal
 public import TopologyByExample.Forcing.Precaliber.MartinAxiom
 import TopologyByExample.Forcing.CompactLSpaces.Transfer
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.OstaszewskiFull.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomTrees.TreeIdeal
 
 /-!
 # Martin's axiom refutes the principle of finite covers

@@ -8,10 +8,9 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.HighSplitting.Select
 
 /-!
 # Destroying the Souslin trees of an extension

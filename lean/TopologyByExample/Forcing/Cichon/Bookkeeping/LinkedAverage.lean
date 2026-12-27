@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Bookkeeping.Trim
 public import TopologyByExample.Forcing.Cichon.Bookkeeping.CellAverage
+public import TopologyByExample.Forcing.Cichon.Bookkeeping.Trim
+public import TopologyByExample.Forcing.Cichon.Preparation.Generic
 
 /-!
 # Linkedness and intersection numbers of the random step

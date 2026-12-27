@@ -6,15 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.Guess
+public import TopologyByExample.Forcing.GradedFull.OneStep
 public import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.PartitionQSet.Realised
 import TopologyByExample.Forcing.BoundedQSet.Realised
+import TopologyByExample.Forcing.PartitionQSet.Partition
+import TopologyByExample.Forcing.PartitionQSet.Realised
 
 /-!
 # Uncountable `Q`-sets and countably compact dense systems

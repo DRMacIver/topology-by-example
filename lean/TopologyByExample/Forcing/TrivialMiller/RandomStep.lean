@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TrivialMiller.Reading
+public import TopologyByExample.Forcing.RandomGuess.System
 public import TopologyByExample.Forcing.TestSystems.Merge
-public import TopologyByExample.Forcing.TrivialMiller.Generic
-import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.TestSystems.Names
+public import TopologyByExample.Forcing.TrivialMiller.Reading
 import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.TestSystems.Names
 import TopologyByExample.Forcing.TrivialMiller.Fubini
 
 /-!

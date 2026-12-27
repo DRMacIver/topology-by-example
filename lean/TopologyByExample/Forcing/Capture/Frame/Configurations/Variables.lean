@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Tests
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.ChartValues
 
 /-!
 # Borel vertex-valued variables

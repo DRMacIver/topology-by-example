@@ -5,19 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Minimality
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.TrivialGluing.Embedding
 public import TopologyByExample.Forcing.TrivialGluing.RandomSpec
-import TopologyByExample.Forcing.OstaszewskiFull.Linked
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.RandomCichonBase
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.FSRandom.Real
-import TopologyByExample.Forcing.FSRandom.TreeSpec
-import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 import Mathlib.Algebra.Order.Ring.Star
+import TopologyByExample.Forcing.OstaszewskiFull.Linked
 
 /-!
 # The random real, bounding and Souslin trees

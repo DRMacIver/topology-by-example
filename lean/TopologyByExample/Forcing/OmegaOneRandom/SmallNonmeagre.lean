@@ -6,14 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Strings
-import TopologyByExample.Forcing.Proper.CountableWitnesses
+public import TopologyByExample.Forcing.PartitionTight.Pieces
+import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.RandomGuess.Uniformity
-import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Small families which are not meagre

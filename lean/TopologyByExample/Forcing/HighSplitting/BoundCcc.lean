@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.Cardinals.Regular
 public import TopologyByExample.Forcing.PowerFunction.CountableBound
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Countable sequences in extensions with the countable chain condition

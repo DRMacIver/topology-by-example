@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Quotient.Boolean
 public import TopologyByExample.Forcing.Boolean.Quotient.Image
+public import TopologyByExample.Forcing.Boolean.Quotient.Projection
 
 /-!
 # Every new quotient value is represented by an old value

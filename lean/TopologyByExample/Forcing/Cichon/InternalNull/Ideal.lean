@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Families.Ideal
 public import TopologyByExample.Forcing.Cichon.InternalNull.Projection
 
 /-!

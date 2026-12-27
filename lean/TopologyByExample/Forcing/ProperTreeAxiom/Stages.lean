@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Guide
-import TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
 # Iterations with a filtered guide keep the property

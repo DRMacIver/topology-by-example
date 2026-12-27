@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
 public import TopologyByExample.Forcing.OneSidedCoding.Rows
-import TopologyByExample.Forcing.BoundedQSet.Souslin
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The one-sided coding preserves Souslin trees

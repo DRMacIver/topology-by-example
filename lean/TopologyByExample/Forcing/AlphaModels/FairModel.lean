@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.Catching
 public import TopologyByExample.Forcing.AlphaModels.FairStep
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Fair sequences of sets of natural numbers

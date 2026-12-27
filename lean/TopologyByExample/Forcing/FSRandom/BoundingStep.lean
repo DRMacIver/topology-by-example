@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FSRandom.Exhaust
 public import TopologyByExample.Forcing.Examples.BucketDGCH
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.FSRandom.TreeSpec
-import TopologyByExample.Forcing.FSRandom.Spec
+public import TopologyByExample.Forcing.FSRandom.Exhaust
 
 /-!
 # Bounding Number Step Lemmas for FS-Iterated Random Forcing

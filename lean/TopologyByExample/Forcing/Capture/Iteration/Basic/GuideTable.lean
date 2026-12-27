@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Reading.TableCode
+public import TopologyByExample.Forcing.Boolean.Reading.Enumeration
 public import TopologyByExample.Forcing.Boolean.SetOrder
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.EntryNames
 

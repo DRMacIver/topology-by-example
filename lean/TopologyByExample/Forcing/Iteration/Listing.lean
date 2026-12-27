@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
-public import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.Layer018
+public import TopologyByExample.Forcing.Cardinals.Hessenberg
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

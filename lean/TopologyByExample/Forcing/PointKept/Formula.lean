@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Seq
-import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.PointKept.Readable
 
 /-!
 # Steps in the language of set theory

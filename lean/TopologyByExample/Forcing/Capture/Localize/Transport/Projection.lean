@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Start.Positive
 public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
+public import TopologyByExample.Forcing.Capture.Frame.Start.Borel
 
 /-!
 # Transport of Borel events along patterns

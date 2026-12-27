@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.SouslinPair.Coherent
 

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Locate.Section
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Pull
+public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Section
 
 /-!
 # Disjoint tests after one factor of a product

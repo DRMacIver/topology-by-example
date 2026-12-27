@@ -6,6 +6,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.HighSplitting.Select
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Homogeneity
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Poset
 import Mathlib.Data.Fintype.Order
 

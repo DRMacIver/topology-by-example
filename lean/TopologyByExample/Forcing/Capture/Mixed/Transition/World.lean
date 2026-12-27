@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Transition.Step
+public import TopologyByExample.Forcing.Iteration.ValuationGraph
 
 /-!
 # Equality of the tagged and two-step generic extensions

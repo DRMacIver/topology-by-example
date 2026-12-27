@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Patterns
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!

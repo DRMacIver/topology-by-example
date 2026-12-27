@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.ProblemSyntax
 public import TopologyByExample.Forcing.Cichon.Reflection.Charts
+public import TopologyByExample.Forcing.Cichon.Reflection.Problems
 public import TopologyByExample.Forcing.Internal.Selector
 
 /-!

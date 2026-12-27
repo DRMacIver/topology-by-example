@@ -5,16 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.CreatureModel.Iteration
-public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 public import TopologyByExample.Forcing.JointProfiles.SplittingNoPartition
-public import TopologyByExample.Forcing.JointProfiles.Values
-public import TopologyByExample.Forcing.ProperModels.LimitStages
-public import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.CreatureModel.Instance
-import TopologyByExample.Forcing.CreatureModel.LocalTests
+public import TopologyByExample.Forcing.ProperPreservation.Intervals
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts

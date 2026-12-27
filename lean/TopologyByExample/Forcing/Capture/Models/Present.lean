@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Generation
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Jobs
 public import TopologyByExample.Forcing.Capture.Localize.Words.Induction
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Run
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Localization
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # The preservation hypotheses at every proper prefix

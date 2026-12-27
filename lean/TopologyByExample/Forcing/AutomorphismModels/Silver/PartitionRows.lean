@@ -5,21 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
-import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionTight.SouslinFree
-import TopologyByExample.Forcing.Proper.LaverDecision
-import TopologyByExample.Forcing.ProperModels.Assembly
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.BranchingTower.RandomReal
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.PartitionPromise.SouslinFree
+import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
+import TopologyByExample.Forcing.PartitionTight.SouslinFree
 import TopologyByExample.Forcing.TrivialGluing.RandomLines
 import TopologyByExample.Forcing.TrivialGluing.SilverLines
-import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 
 /-!
 # Trivial automorphisms, `𝔡 = ℵ₁ < non(ℳ)` and a partition of Cantor space

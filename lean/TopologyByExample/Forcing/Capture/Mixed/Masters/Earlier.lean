@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.High
+public import TopologyByExample.Forcing.Capture.Mixed.Masters.Reflection
 
 /-!
 # Reflecting earlier parts of a tower

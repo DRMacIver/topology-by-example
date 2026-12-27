@@ -10,17 +10,13 @@ public import TopologyByExample.Forcing.JointProfiles.NoPartition
 public import TopologyByExample.Forcing.JointProfiles.SmallInvariants
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
+public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
-import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.HitSystems.Iterate
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.PartitionPromise.Iterand
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
+import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiFull.Meets
 import TopologyByExample.Forcing.OstaszewskiFull.Narrow
-import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 
 /-!
 # More models with a countably compact dense system

@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HittingRows.Models
 public import TopologyByExample.Forcing.HitSystems.Rows
-import TopologyByExample.Forcing.MillerModels.CollapseModels
-import TopologyByExample.Forcing.OstaszewskiFull.TreeRows
-import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.HittingRows.Iteration
-import TopologyByExample.Forcing.Universe.Borel
+public import TopologyByExample.Forcing.HittingRows.Models
 import TopologyByExample.Forcing.HitSystems.StemKeeps
+import TopologyByExample.Forcing.HittingRows.Iteration
+import TopologyByExample.Forcing.MillerModels.CollapseModels
+import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
+import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # The Hechler model has a countably compact dense system

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Order
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Room
 
 /-!
 # Activating a promise below a pattern condition

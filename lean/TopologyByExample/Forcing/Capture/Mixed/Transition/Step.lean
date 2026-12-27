@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Preserve.Product
-public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Successor
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Through
 
 /-!
 # Recovering both generic filters at a tagged successor

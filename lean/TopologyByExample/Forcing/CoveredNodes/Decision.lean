@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSouslin.Unbounded
+public import TopologyByExample.Forcing.Model.Basic
+import Mathlib.Data.Finset.Max
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import Mathlib.Data.Finset.Max
 
 /-!
 # Decisions along a centred family

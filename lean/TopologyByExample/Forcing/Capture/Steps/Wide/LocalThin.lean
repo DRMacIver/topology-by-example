@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Possible
+public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Readings
 
 /-!
 # Localizing a chain condition in a generic extension

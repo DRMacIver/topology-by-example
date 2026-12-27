@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.High
+public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
 public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Requested
+public import TopologyByExample.Forcing.Capture.Steps.Branch.High
 
 /-!
 # Tree regions add no new countable sets of ground objects

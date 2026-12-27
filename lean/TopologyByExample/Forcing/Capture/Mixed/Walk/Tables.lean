@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Climb.Series
+public import TopologyByExample.Forcing.Capture.Mixed.Climb.Table
+public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Tables
 public import TopologyByExample.Forcing.Capture.Mixed.Walk.Models
 
 /-!

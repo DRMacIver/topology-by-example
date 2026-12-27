@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.CanjarIteration.Cardinals
-public import TopologyByExample.Forcing.Universe.Splitting
-public import TopologyByExample.Forcing.LargePower.Ground
+public import TopologyByExample.Forcing.CanjarIteration.Ground
 public import TopologyByExample.Forcing.SouslinExtension.Profile
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Models with a small bounding number and a large splitting number

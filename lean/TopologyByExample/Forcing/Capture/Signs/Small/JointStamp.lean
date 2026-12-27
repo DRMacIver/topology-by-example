@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.RuleStamp
+public import TopologyByExample.Forcing.Capture.Signs.Small.Stamp
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Answers
 import TopologyByExample.Forcing.FormulaMeta.Combinators
 

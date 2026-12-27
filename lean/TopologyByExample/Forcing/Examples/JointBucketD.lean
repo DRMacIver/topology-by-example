@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Examples.BucketDGCH
-import TopologyByExample.Forcing.LargeCardinals.Supercompact
 
 /-!
 # Joint Preservation of Bucket D Witnesses under Higher Souslin Forcing

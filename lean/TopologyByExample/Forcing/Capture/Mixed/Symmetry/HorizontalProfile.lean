@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.ChainCondition
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Source
 public import TopologyByExample.Forcing.RestrictedMartin.CoverValues
 import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer

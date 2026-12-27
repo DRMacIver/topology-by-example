@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.SmallPoset
 public import TopologyByExample.Forcing.TreePoset.Iso
-import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.SymmetricSystems.Operations
 

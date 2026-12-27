@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Traces.Compress
-public import TopologyByExample.Forcing.Capture.Frame.Traces.Predense
-public import TopologyByExample.Forcing.Capture.Frame.Traces.Eventual
 public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Eventual
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Predense
 
 /-!
 # From a positive set of words to all words

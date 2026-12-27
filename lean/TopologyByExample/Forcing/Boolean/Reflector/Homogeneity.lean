@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reflector.Density
+public import TopologyByExample.Forcing.Poset.Automorphism
 
 /-!
 # A zero-one law for invariant Boolean values

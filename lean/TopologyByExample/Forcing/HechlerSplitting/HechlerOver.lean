@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.Over
 public import TopologyByExample.Forcing.HechlerSplitting.Hereditary
-import TopologyByExample.Forcing.SplittingCompacta.Random
-import TopologyByExample.Forcing.SplittingCompacta.Iteration
-import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Layer018
+public import TopologyByExample.Forcing.SplittingCompacta.Over
 import TopologyByExample.Forcing.HechlerSplitting.Successor
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.SplittingCompacta.Iteration
+import TopologyByExample.Forcing.SplittingCompacta.Random
 
 /-!
 # Iterations of Hechler forcing with prescribed codes split with supports

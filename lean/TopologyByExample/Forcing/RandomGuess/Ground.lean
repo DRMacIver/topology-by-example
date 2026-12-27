@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.RandomGuess.System
-import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # An uncountable set of points and slaloms for all countable submodels

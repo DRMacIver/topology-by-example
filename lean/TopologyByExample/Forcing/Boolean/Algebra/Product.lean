@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Algebra.Presentation
 public import TopologyByExample.Forcing.Boolean.Algebra.Pullback
-public import TopologyByExample.Forcing.Boolean.Algebra.Axes
+public import TopologyByExample.Forcing.Boolean.Embedding.Product
 public import TopologyByExample.Forcing.Boolean.Reflector.Initial
 
 /-!

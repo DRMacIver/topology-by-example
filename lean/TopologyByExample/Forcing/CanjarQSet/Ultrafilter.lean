@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Promise
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # An ultrafilter that keeps a family unbounded with labels

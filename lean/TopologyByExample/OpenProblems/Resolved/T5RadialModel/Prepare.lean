@@ -5,10 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Below
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Diagonal
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Tall
-import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # Preparing a tall orthogonal ideal at a high limit

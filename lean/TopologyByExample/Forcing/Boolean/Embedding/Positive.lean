@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Embedding.Families
+public import TopologyByExample.Forcing.Boolean.Embedding.Internal
 
 /-!
 # Acting on the positive parts of the internal algebras

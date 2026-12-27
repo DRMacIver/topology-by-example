@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Cardinality
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.RandomSouslin.Cross
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Finite sets of probably unrelated points

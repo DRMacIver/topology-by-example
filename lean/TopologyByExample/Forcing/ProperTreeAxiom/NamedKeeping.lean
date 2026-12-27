@@ -6,14 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Iteration.NamedPoset
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.PFAModelCore
-import TopologyByExample.Forcing.Iteration.MixName
-import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.Iteration.NamedPoset
 
 /-!
 # Names for posets with a property

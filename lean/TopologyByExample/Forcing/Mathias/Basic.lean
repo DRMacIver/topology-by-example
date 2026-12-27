@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Tree
-public import TopologyByExample.Forcing.Sacks.Fusion
+public import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # Mathias forcing inside a transitive model

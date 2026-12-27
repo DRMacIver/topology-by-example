@@ -8,15 +8,10 @@ module
 public import TopologyByExample.Forcing.CompactnessFails.LabelFilter
 public import TopologyByExample.Forcing.CompactnessFails.LabelGround
 public import TopologyByExample.Forcing.CompactnessFails.WideLabels
-import TopologyByExample.Forcing.RandomTreeIteration.QSet
-import TopologyByExample.Forcing.CompactnessFails.ShortHechler
+public import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.CompactnessFails.LabelReals
-import TopologyByExample.Forcing.LongMixedTower.WideQSet
-import TopologyByExample.Forcing.LongMixedTower.WideStages
+import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 import TopologyByExample.Forcing.CompactnessFails.WideRuns
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.Universe.QSet
 
 /-!

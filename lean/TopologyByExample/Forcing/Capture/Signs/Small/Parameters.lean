@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.EarlyOps
+public import TopologyByExample.Forcing.Capture.Signs.Small.Basis
+public import TopologyByExample.Forcing.Capture.Signs.Small.Device
+public import TopologyByExample.Forcing.Capture.Signs.Small.Ranked
+public import TopologyByExample.Forcing.Capture.Signs.Small.Relations
 
 /-!
 # The finite parameters of a simultaneous request

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.SlalomName
 public import TopologyByExample.Forcing.PartitionForcing.Table
-import TopologyByExample.Forcing.PPoint.LimitDense
+public import TopologyByExample.Forcing.ProperPreservation.SlalomName
 
 /-!
 # Tables of decisions and names for slaloms

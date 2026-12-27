@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerSouslin.Traces
-public import TopologyByExample.Forcing.RandomTreeIteration.Labels
-public import TopologyByExample.Forcing.CompactnessFails.WideChain
 public import TopologyByExample.Forcing.LongMixedTower.WidePad
+public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Catching with labels and large posets

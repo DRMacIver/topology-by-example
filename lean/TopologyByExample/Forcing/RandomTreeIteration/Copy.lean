@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.IndependentSplitting.Uniform
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
-public import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Sequences that avoid narrow sets

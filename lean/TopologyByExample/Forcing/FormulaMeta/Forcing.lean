@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Maximum
-public import TopologyByExample.Forcing.Boolean.Indexed
-public import TopologyByExample.Forcing.FormulaMeta.Lib
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!

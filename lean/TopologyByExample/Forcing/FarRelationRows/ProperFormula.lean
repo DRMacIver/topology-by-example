@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.PicFormula
 public import TopologyByExample.Forcing.SequentialModels.CodedOrder
+public import TopologyByExample.Forcing.SequentialModels.PicFormula
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Total properness of the order which describes a poset

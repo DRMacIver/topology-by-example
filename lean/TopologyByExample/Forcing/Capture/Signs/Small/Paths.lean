@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.PathChoice
-public import TopologyByExample.Forcing.Capture.Signs.Small.Projection
+public import TopologyByExample.Forcing.Capture.Signs.Small.Pruned
 
 /-!
 # Uniform selection of viable sequences

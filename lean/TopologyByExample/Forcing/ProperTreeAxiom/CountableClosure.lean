@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeFusion
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Countable sets closed under choices, with a node of a Souslin tree

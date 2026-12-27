@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
 public import TopologyByExample.Forcing.Boolean.ConeBasis
-public import TopologyByExample.Forcing.Capture.Frame.Events.Region
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideProjection
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
 
 /-!
 # Germs at an assigned successor

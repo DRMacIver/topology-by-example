@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.QSetIteration.Bookkeeping
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.FilledTowers.Exists
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Tower forcings and all nice relations

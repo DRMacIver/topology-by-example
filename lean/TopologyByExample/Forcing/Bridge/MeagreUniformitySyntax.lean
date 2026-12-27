@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A first-order sentence for the uniformity number of category

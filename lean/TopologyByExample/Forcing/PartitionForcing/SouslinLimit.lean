@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.PPoint.LimitDense
 
 /-!
 # Souslin trees at limits of countable support iterations

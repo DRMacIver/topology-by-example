@@ -6,11 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.BoundingStep
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.FSRandom.TreeSpec
-import TopologyByExample.Forcing.FSRandom.Spec
-import TopologyByExample.Forcing.FSRandom.Exhaust
 
 /-!
 # Skolem Closure Helpers for Bounding Number `𝔟 = ℵ₁` in FS-Iterated Random Forcing

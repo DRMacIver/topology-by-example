@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
-public import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
-import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Strong P-points after a collapse

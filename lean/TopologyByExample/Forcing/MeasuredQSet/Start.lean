@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredQSet.StageArith
 public import TopologyByExample.Forcing.MeasuredQSet.Fuse
-import TopologyByExample.Forcing.StringMeasure.Weight
-import TopologyByExample.Forcing.StringMeasure.Guesses
+public import TopologyByExample.Forcing.MeasuredQSet.StageArith
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # The first stage

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Decide
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # Steps of a fusion

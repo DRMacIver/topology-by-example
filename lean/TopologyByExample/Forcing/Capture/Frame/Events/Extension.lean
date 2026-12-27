@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Hull
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Borel
 
 /-!
 # Ground Borel sets in extensions

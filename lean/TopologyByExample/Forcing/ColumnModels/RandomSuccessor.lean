@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.ColumnModels.ContinuumReadings
 public import TopologyByExample.Forcing.ColumnModels.RandomSystem
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomExtension.Model
 
 /-!
 # Adding `μ⁺` random reals

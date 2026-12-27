@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.PanelRows
-import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
+public import TopologyByExample.Forcing.Capture.Steps.Branch.PanelTest
+public import TopologyByExample.Forcing.FormulaMeta.Lib
 import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideFormula
-import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!
 # A uniform specification of the table of marked regions

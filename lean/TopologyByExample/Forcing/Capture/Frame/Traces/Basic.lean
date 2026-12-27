@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reading
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 
 /-!
 # Generated σ-algebras in a transitive model

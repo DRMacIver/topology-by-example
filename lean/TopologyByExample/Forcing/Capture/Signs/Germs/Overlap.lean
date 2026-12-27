@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Germs.Construct
+public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.EventFilter
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Rule
 
 /-!
 # The Boolean meaning of the graph tests

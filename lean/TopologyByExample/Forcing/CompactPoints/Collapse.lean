@@ -8,14 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.FarRelationRows.Joint
 import TopologyByExample.Forcing.FarRelationRows.Collapse
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer008
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.PowerCollapse.Structure
-import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
 # Sequentially compact families of ultrafilters, after a collapse

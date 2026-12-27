@@ -7,12 +7,6 @@ module
 
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
-public import TopologyByExample.Forcing.HitSystems.Tree
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-public import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Usable parts of the members of a family

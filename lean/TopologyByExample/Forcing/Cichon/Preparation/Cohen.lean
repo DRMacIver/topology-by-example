@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Preparation.Cell
+public import TopologyByExample.Forcing.Cichon.Preparation.Names
 
 /-!
 # Reading Cohen coordinates

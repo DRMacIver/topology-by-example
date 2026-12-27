@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Families.Ideal
 public import TopologyByExample.Forcing.Cichon.InternalCategory.Interprets
 public import TopologyByExample.Forcing.Cichon.InternalCategory.Minimum
-public import TopologyByExample.Forcing.Cichon.InternalCategory.Ordinary
 
 /-!
 # All four meagre invariants in generic extensions

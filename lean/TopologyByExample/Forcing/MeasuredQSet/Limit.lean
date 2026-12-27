@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.First
 import TopologyByExample.Forcing.PointKept.Choose
-import TopologyByExample.Forcing.PointKept.Enumerate
-import TopologyByExample.Forcing.PointKept.System
 
 /-!
 # Generic conditions below which no test is bad

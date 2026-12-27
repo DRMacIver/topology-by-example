@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Code
 public import TopologyByExample.Forcing.CompactPoints.Iterand
+public import TopologyByExample.Forcing.FarRelationRows.AtStages
 public import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
 
 /-!

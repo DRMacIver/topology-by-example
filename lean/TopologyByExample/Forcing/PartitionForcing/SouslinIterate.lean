@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Poset
+public import TopologyByExample.Forcing.PartitionForcing.Slalom
 public import TopologyByExample.Forcing.PartitionForcing.Souslin
 public import TopologyByExample.Forcing.Souslin.Levels
-import TopologyByExample.Forcing.PPoint.LimitDense
 import TopologyByExample.Forcing.Souslin.Submodel
 
 /-!

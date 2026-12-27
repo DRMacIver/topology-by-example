@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Requests
-public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionStep
+public import TopologyByExample.Forcing.Capture.Signs.Small.Start
 
 /-!
 # Node filters for the coding stages

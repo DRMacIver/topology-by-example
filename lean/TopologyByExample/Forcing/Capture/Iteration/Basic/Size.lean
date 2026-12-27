@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Pool
+public import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # Sizes at proper cuts and at the full length

@@ -5,8 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Diagram.Separation
+public import TopologyByExample.Forcing.Cichon.Families.Relation
 public import TopologyByExample.Forcing.Cichon.InternalNull.Ideal
-public import TopologyByExample.Forcing.Cichon.Diagram.Null
+public import TopologyByExample.Forcing.Cichon.Localization.Equivalence
+public import TopologyByExample.Forcing.Cichon.Localization.Grouped
+public import TopologyByExample.Forcing.Cichon.Reflection.Transfer
 
 /-!
 # Null characteristics in generic extensions

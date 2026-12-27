@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Precaliber.Toolkit
+public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.FilterMiller.Reals
 import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.IndependentSplitting.Extension
 import TopologyByExample.Forcing.Precaliber.Diagonal
 
 /-!

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!

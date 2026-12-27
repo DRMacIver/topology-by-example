@@ -9,10 +9,6 @@ public import TopologyByExample.Forcing.TrivialMiller.Systems
 import Mathlib.Algebra.Order.Group.Indicator
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Set.Finite.List
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.StringMeasure.Guesses
-import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.PartitionTight.Strings
 import TopologyByExample.Forcing.RandomGuess.Uniformity
 
 /-!

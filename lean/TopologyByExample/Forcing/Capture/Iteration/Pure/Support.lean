@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Read
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Seen
 
 /-!
 # Support by a condition from truth throughout its cone

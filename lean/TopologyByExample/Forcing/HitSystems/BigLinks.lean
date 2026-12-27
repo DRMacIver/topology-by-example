@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Proper
 public import TopologyByExample.Forcing.FiniteNorm.Model
-public import TopologyByExample.Forcing.ProperModels.BigFamilyWindows
 public import TopologyByExample.Forcing.HitSystems.FullTests
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Pure extensions for big families whose nodes put sets near a point

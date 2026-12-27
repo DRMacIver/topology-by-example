@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterLaver.CoidealMixed
-public import TopologyByExample.Forcing.FilterLaver.StepDecode
-public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
-import TopologyByExample.Forcing.Layer026
+public import TopologyByExample.Forcing.FilterLaver.CoidealTree
+public import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
 # Conditions of coideal Laver forcing as sets of finite sequences

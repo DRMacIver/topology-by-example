@@ -10,9 +10,7 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Data.Set.Card
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CoherentTree.Antichains
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # A dichotomy for relations between uncountable sets

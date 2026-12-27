@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 public import TopologyByExample.Forcing.PartitionForcing.Different.BoundingStep
-import TopologyByExample.Forcing.PPoint.LimitPairs
+public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

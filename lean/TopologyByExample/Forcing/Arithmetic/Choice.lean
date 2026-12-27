@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Arithmetical choices

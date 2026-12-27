@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SplittingTrees.Catching
 public import TopologyByExample.Forcing.SplittingTrees.ModelFusion
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Unpredictable.Values
 
 /-!

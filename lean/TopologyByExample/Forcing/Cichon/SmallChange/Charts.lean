@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalCategory.TreeValues
+public import TopologyByExample.Forcing.Cichon.InternalCategory.TreeCover
 public import TopologyByExample.Forcing.Cichon.InternalNull.TreeValues
 public import TopologyByExample.Forcing.Cichon.Reflection.SameReals
 

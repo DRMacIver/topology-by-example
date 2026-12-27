@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 public import TopologyByExample.Forcing.FarRelationRows.AtStages
-import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 

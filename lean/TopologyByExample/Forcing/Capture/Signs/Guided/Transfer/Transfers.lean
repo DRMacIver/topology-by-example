@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Answers
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Boolean
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternElements
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.PureHom
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternTruth
 
 /-!
 # Transfer of an event along a fixed assignment

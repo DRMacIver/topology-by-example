@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FilterMiller.Param
 public import TopologyByExample.Forcing.FiniteNorm.Decide
-public import TopologyByExample.Forcing.FiniteNorm.Iterand
 public import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!

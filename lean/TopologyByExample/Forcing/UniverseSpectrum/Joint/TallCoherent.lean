@@ -5,19 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallCoherentStage
-public import TopologyByExample.Forcing.SmallSplitting.Reaping
-public import TopologyByExample.Forcing.CoherentNormality.Models
 public import TopologyByExample.Forcing.HereditaryRows.Principle
-import TopologyByExample.Forcing.HereditaryRows.Martin
+public import TopologyByExample.Forcing.SmallSplitting.Reaping
+public import TopologyByExample.Forcing.Tall.Tree
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallCoherentStage
 import TopologyByExample.Forcing.CoherentNormality.Colouring
-import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.SouslinExtension.QSet
+import TopologyByExample.Forcing.HereditaryRows.Martin
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # The final coherent tree forcing

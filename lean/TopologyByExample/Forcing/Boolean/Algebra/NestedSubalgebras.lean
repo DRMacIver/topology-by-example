@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Algebra.ConeRecovery
+public import TopologyByExample.Forcing.Boolean.Algebra.ConeEmbedding
 public import TopologyByExample.Forcing.Boolean.Subalgebra
 
 /-!

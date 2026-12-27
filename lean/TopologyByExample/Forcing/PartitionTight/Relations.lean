@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Closure
-public import TopologyByExample.Forcing.PartitionTight.Switch
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

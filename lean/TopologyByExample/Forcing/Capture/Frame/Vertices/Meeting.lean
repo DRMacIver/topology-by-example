@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Localization
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Thin
 import Mathlib.Data.Finset.Basic
 
 /-!

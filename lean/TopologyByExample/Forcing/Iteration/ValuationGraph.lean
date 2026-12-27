@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Minimality
+public import TopologyByExample.Forcing.Poset.Generic
 
 /-!
 # A set of values for the names at a successor stage

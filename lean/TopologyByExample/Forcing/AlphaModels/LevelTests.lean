@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.FairGround
-import TopologyByExample.Forcing.AlphaModels.FairNames
-import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.AlphaModels.FairModel
+public import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Countably many tests for a relation between stems and measures

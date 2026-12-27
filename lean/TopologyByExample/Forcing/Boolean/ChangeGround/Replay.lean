@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.ChangeGround.Naturality
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Names
+public import TopologyByExample.Forcing.Boolean.ChangeGround.Naturality
+public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
 
 /-!
 # Replaying names through the comparison

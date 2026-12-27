@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Fan.GuideRows
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideFilter
-public import TopologyByExample.Forcing.Boolean.Expressions
+public import TopologyByExample.Forcing.Capture.Steps.Fan.GuideRows
 
 /-!
 # Pure decision at a stem as a filter

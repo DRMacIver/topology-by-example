@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Twist
+public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Countably closed forcing keeps posets of the ground model ccc

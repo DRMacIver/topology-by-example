@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Preserves
 public import TopologyByExample.Forcing.Capture.Signs.Small.RecordNames
-public import TopologyByExample.Forcing.Capture.Signs.Small.CloseTemplates
 
 /-!
 # Joint positivity of finite requests

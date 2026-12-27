@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Mix
 public import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # Thinning conditions

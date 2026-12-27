@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreePoset.Poset
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.Layer023
 
 /-!
 # The number of countable subsets

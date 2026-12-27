@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ProperIteration.Continuum
 public import TopologyByExample.Forcing.ProperIteration.Souslin
-import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # Alternating two kinds of iterands

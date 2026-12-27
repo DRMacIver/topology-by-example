@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Sequence.Binary
 import TopologyByExample.Forcing.Souslin.Levels
 import TopologyByExample.Forcing.SouslinFree.Catch
 

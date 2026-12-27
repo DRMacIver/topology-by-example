@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 

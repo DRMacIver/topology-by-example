@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Factor
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # Surjective maps between forcing orders

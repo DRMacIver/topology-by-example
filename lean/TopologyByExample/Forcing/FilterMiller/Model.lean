@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.FilterMiller.Reaping
 public import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.FilterMiller.Real
-import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Iteration.Succ
 import TopologyByExample.Forcing.Mathias.Catch
 import TopologyByExample.Forcing.Miller.CardinalsReaping

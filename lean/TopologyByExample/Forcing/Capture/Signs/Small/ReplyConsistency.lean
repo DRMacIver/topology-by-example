@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Joint
 public import TopologyByExample.Forcing.Capture.Signs.Small.ReplyCount
+public import TopologyByExample.Forcing.Capture.Signs.Small.Wishes
 
 /-!
 # Consistency of the simultaneous replies

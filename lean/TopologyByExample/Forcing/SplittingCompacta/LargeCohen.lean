@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.Cohen
+public import TopologyByExample.Forcing.Examples.CichonCohen
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart1
-public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Layer023
-import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.SplittingCompacta.Cohen
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 
 /-!
 # A Cohen model with a large continuum and splitting reals with supports

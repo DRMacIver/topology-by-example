@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Generic
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Label
+public import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # Restricting the preparation

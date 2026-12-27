@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LabelLaw
 public import TopologyByExample.Forcing.Capture.Signs.Small.StageTags
 import TopologyByExample.Forcing.Capture.Frame.Configurations.Expressions
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Recording the pools together

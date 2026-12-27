@@ -6,13 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureTower.Decode
-import TopologyByExample.Forcing.Proper.CountableCover
-import TopologyByExample.Forcing.Iteration.SmallFamilies
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.PartitionForcing.Width
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 
 /-!
 # The coideals of the tower are selective

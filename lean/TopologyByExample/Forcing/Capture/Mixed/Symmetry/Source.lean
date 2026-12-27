@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.TableDefs
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.TableNames
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Invariance
 
 /-!
 # The iterations as names over the preparation

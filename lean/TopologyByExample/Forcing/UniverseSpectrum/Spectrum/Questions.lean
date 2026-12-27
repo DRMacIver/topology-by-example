@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
-public import TopologyByExample.Forcing.UniverseSpectrum.BorelSentence.Borel
 public import TopologyByExample.Forcing.Boolean.Lottery.Sentence
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.Sentences.Cardinals
+public import TopologyByExample.Forcing.Sentences.Reals
+public import TopologyByExample.Forcing.UniverseSpectrum.BorelSentence.Borel
+public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 
 /-!
 # Closed questions for thirteen model predicates

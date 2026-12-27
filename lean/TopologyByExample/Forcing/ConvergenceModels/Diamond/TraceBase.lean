@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceIteration
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.TestSystems.Tables
 
 /-!
 # Generic conditions which are good

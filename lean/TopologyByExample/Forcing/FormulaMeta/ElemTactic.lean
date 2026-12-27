@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.Bridge
+public import TopologyByExample.Forcing.Boolean.Elementary.Model
 public meta import Lean.Elab.Tactic
 public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 

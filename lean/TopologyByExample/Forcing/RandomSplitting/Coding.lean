@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomSplitting.Table
-public import TopologyByExample.Forcing.HechlerQSet.Separate
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.IndependentSplitting.Centring
-import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!
 # The tables of the iteration

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.RandomBorel.Heavy
 public import TopologyByExample.Forcing.RandomBorel.RandomTable
 import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.RandomSouslin.Random
 
 /-!
 # Open sets of conditions for guesses and tables

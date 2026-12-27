@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NoNewReals.Filter
 public import TopologyByExample.Forcing.NoNewReals.Complete
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.NoNewReals.Filter
 
 /-!
 # Filters on submodels at a single step

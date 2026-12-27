@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Embedding.TwoStep
+public import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Reading conditions of a two-step forcing

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Sets
-public import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

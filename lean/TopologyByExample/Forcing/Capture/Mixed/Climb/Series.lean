@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Interval.Successor
-public import TopologyByExample.Forcing.Capture.Mixed.Flow.Fusion
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Ladder
 
 /-!
 # Internal sequences and tables along a ladder

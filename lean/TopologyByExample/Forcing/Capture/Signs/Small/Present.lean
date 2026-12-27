@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.Recursion
 public import TopologyByExample.Forcing.Capture.Signs.Small.Inspect
 
 /-!

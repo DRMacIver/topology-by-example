@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Uniform.Transfer
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Interval
 public import TopologyByExample.Forcing.NoNewReals.Tower
-import TopologyByExample.Forcing.NoNewReals.NameChain
 
 /-!
 # Segments of lifted towers

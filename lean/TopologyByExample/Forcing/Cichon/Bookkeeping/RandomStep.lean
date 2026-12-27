@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Bookkeeping.Coin
-public import TopologyByExample.Forcing.Cichon.Preparation.Generic
 public import Mathlib.SetTheory.Cardinal.Arithmetic
+public import TopologyByExample.Forcing.Boolean.Label.Step
+public import TopologyByExample.Forcing.Cichon.Bookkeeping.Coin
 
 /-!
 # A small forcing to avoid null sets

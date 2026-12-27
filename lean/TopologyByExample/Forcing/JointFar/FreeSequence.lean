@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointFar.Fusion
-public import TopologyByExample.Forcing.JointFar.Wide
+public import TopologyByExample.Forcing.FarRelationRows.InfStage
+public import TopologyByExample.Forcing.JointFar.Poset
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.NoNewReals.Chain
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Proper.Basic
 
 /-!
 # Free sequences given by a generic filter for the joint poset

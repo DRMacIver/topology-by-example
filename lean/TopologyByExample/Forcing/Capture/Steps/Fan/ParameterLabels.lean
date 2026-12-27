@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.BorelVariables
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Sections
 public import TopologyByExample.Forcing.Capture.Steps.Fan.TotalLabels
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.PartialGraph
-public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Frame
 
 /-!
 # Labels depending on a configuration

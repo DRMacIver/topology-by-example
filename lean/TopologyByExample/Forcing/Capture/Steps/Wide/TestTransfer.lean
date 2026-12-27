@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Start.Bounds
-public import TopologyByExample.Forcing.Capture.Frame.Start.Borel
 
 /-!
 # Configuration tests and lists in paired extensions

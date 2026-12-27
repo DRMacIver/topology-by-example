@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.FamilyBound
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
 import TopologyByExample.Forcing.Examples.OCADefs
-import TopologyByExample.Forcing.Layer020
 
 /-!
 # Generating a ladder in the orthogonal ideal

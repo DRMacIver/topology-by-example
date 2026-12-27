@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Coding
 import TopologyByExample.Forcing.HechlerQSet.Model
 import TopologyByExample.Forcing.TowerQSet.Model

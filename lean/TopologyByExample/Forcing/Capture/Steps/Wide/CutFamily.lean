@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
+public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
 public import TopologyByExample.Forcing.Capture.Steps.Wide.CutClosure
 
 /-!

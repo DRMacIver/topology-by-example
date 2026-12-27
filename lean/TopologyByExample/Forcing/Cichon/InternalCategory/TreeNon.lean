@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Families.Laws
 public import TopologyByExample.Forcing.Cichon.InternalCategory.TreeCover
 
 /-!

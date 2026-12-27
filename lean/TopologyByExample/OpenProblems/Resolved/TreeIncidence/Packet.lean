@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Data.Set.Finite.Lattice
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Delta
-import TopologyByExample.Forcing.CoherentTree.Antichains
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Lift
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Rare
 
 /-!
 # A double Δ-system with numbered tokens

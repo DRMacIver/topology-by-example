@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Submodel.Extensions
+public import TopologyByExample.Forcing.Cichon.Localization.ReadReal
 public import TopologyByExample.Forcing.Cichon.Reflection.Generics
+public import TopologyByExample.Forcing.Cichon.Submodel.Extensions
 
 /-!
 # Reading all names at a common Boolean point

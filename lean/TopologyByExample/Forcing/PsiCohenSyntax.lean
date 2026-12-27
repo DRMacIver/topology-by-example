@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.PsiCohenStatement
-import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # A sentence for failure of countable separation

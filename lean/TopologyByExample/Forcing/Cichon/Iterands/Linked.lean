@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Iterands.Density
+public import TopologyByExample.Forcing.Cichon.Preparation.Generic
 import Mathlib.Data.Finset.Union
 
 /-!

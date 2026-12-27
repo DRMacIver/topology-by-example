@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Models
+public import TopologyByExample.Forcing.Capture.Steps.Wide.PairModel
 
 /-!
 # A suffix of the pattern order

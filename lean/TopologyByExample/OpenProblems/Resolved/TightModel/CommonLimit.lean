@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.OpenProblems.Resolved.TightModel.ChartBranch
+public import TopologyByExample.OpenProblems.Resolved.TightModel.IndexUniform
 
 /-!
 # A ground subsequence converging on every branch

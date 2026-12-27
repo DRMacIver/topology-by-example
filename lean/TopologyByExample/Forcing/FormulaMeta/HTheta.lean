@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FormulaMeta.Tactic
 public import TopologyByExample.Forcing.FormulaMeta.Lib
-public import TopologyByExample.Forcing.Internal.HTheta
 public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 
 /-!

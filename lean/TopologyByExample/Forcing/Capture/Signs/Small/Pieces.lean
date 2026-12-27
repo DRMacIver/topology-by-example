@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Reindex
-public import TopologyByExample.Forcing.Capture.Signs.Small.Uniform
+public import TopologyByExample.Forcing.Capture.Signs.Small.Evaluation
 
 /-!
 # Combining a finite list of formulas

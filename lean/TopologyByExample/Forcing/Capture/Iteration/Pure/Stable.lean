@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Decision
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Agreement
 public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Augment
+public import TopologyByExample.Forcing.CoherentTree.Thin
 
 /-!
 # Distributivity at a cut

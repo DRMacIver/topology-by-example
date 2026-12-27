@@ -5,18 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.BranchingTower.RandomReal
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.Laver.Souslin
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.ProperModels.TreeReals
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.AutomorphismModels.Silver.LaverEscape
 import TopologyByExample.Forcing.AutomorphismModels.Silver.LaverRandomSteps
+import TopologyByExample.Forcing.JointProfiles.Iterations
+import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.TrivialMiller.Values
-import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 
 /-!
 # Trivial automorphisms with Borel's conjecture and `𝔰 = ℵ₁ < 𝔟`

@@ -5,15 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerQSet.Book
-public import TopologyByExample.Forcing.TowerQSet.Narrow
-public import TopologyByExample.Forcing.TowerQSet.Step
 public import TopologyByExample.Forcing.PnRows.QSet
-import TopologyByExample.Forcing.HechlerQSet.Preserve
-import TopologyByExample.Forcing.TowerQSet.Splitting
-import TopologyByExample.Forcing.PnRows.KindBook
-import TopologyByExample.Forcing.HechlerSouslin.Model
+public import TopologyByExample.Forcing.TowerQSet.Book
+public import TopologyByExample.Forcing.TowerQSet.Step
 import TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.HechlerQSet.Preserve
+import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.PnRows.KindBook
+import TopologyByExample.Forcing.TowerQSet.Splitting
 
 /-!
 # The cardinal invariants after an iteration with four kinds of iterands

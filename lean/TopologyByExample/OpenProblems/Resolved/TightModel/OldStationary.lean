@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.OldClub
-import TopologyByExample.Forcing.Constructible.DiamondStat
 
 /-!
 # Ground stationary sets inside new stationary sets

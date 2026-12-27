@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Coding
-public import TopologyByExample.Forcing.Examples.BucketDGCH
+public import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # Extending coding conditions

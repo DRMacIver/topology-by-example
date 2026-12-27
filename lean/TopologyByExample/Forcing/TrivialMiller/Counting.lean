@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Arithmetic
-public import TopologyByExample.Forcing.RandomGuess.System
-public import TopologyByExample.Forcing.StringMeasure.Points
 public import Mathlib.Data.Set.Finite.List
-import TopologyByExample.Forcing.StringMeasure.Weight
+public import TopologyByExample.Forcing.StringMeasure.Points
 
 /-!
 # Approximations of a function on the Cantor space

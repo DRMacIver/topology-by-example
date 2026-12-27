@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 public import TopologyByExample.Forcing.MillerModels.UltraApproximation
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.ProperPreservation.TotallyProper
-import TopologyByExample.Forcing.RandomGuess.CodeSouslin
 import TopologyByExample.Forcing.MillerModels.CodeInterpret
+import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.RandomGuess.CodeSouslin
 
 /-!
 # P-points and the forcing which codes a set

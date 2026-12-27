@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Iterands.Grid
 public import TopologyByExample.Forcing.Cichon.Preparation.Pattern
-public import TopologyByExample.Forcing.Cichon.Preparation.Fresh
 public import TopologyByExample.Forcing.Cichon.Preparation.Profile
 
 /-!

@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideRows
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideDecisions
-public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideEstimate
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Full
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Detection
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.GuideProjects
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Detection
+public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideEstimate
 
 /-!
 # A covered forcing preserving the wide iteration hypotheses

@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.DiamondModels.SouslinColumns
 public import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Layer020
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # The splitting diamond after forcing with a Souslin tree

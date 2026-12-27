@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.History
-public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalNoTree
-public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalCovering
 public import TopologyByExample.Forcing.Capture.Steps.Wide.CalendarRuns
+public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalCovering
+public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalNoTree
 
 /-!
 # Local rules for a common calendar

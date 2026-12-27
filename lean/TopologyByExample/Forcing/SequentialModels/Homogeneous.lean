@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Souslin trees closed under merging are homogeneous

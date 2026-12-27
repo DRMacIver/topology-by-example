@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Mixed
 public import TopologyByExample.Forcing.PartitionQSet.Preserve
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionForcing.Different.Model
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Boolean.Inclusion
 import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # Preservation of lines by the coding forcing of another tower

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitPairs
 public import TopologyByExample.Forcing.PartitionPromise.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Conditions around a point

@@ -5,17 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Borel
 public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
 public import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.CreatureTower.Formula
-import TopologyByExample.Forcing.CreatureTower.Selective
+public import TopologyByExample.Forcing.CreatureTower.Borel
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.CreatureTower.Laver
 import TopologyByExample.Forcing.QSetIteration.Truth
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Bounds given by the sets of a tower

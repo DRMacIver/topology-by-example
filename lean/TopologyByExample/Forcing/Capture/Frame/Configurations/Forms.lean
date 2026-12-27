@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Domain
 public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Data.Set.Finite.Range
+public import TopologyByExample.Forcing.Capture.Frame.Base.Reach
 
 /-!
 # Finite expressions for configurations

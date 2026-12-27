@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.MixedIteration.Basic
-public import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.Examples.DominatingNumberBase
 
 /-!

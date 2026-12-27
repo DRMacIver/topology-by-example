@@ -5,15 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerQSet.Step
+public import TopologyByExample.Forcing.TightnessKept.Stems
 public import TopologyByExample.Forcing.TowerQSet.Book
 public import TopologyByExample.Forcing.TowerQSet.Step
-public import TopologyByExample.Forcing.HechlerQSet.Separate
-public import TopologyByExample.Forcing.SouslinExtension.Profile
-public import TopologyByExample.Forcing.TightnessKept.Stems
 import TopologyByExample.Forcing.HechlerQSet.Slim
+import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.TowerQSet.Splitting
-import TopologyByExample.Forcing.HechlerSouslin.Model
 
 /-!
 # A `Q`-set with a small tower number and a large splitting number

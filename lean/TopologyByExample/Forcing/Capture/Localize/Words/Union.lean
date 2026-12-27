@@ -6,7 +6,10 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Along
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Cuts
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Matches
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pattern
 
 /-!
 # Union along disjoint intervals

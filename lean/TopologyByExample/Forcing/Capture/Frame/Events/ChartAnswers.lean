@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Events.ChartDomain
 public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
 
 /-!

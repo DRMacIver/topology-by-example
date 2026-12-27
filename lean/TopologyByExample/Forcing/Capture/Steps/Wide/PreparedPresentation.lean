@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.PreparedBook
-public import TopologyByExample.Forcing.Capture.Steps.Wide.TraceInduction
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.PreparedCuts
+public import TopologyByExample.Forcing.Capture.Steps.Wide.EarlierRows
 
 /-!
 # Preservation from locally chosen comparison rows

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Tables
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Earlier
 
 /-!
 # Locating the dense traces

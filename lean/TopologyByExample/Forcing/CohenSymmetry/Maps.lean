@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Coding
+public import TopologyByExample.Forcing.CohenSymmetry.Statement
 
 /-!
 # Coding functions and linear orders

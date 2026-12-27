@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Lists
+public import TopologyByExample.Forcing.Capture.Frame.Traces.SectionProperty
 
 /-!
 # A set of reals with the three trace properties

@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceGood
+public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.DiamondModels.Colouring
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
-public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
-public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceGood
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.DiamondModels.SamePart
 
 /-!
 # A colouring read from some coordinates

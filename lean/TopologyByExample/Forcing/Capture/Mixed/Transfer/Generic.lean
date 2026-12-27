@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Quotient
 public import TopologyByExample.Forcing.Boolean.Quotient.Extension
-public import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Quotient
 
 /-!
 # Generic filters for a quotient

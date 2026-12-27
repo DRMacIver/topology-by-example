@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointDemand
-public import TopologyByExample.Forcing.Capture.Frame.Base.Pack
+public import TopologyByExample.Forcing.Capture.Signs.Small.Prompts
 
 /-!
 # Countably many sign and evaluation tests at one stage

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Countable sets and cardinals in a model

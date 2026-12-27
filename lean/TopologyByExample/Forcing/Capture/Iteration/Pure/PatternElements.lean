@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternTruth
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Slice
 public import TopologyByExample.Forcing.Capture.Frame.Events.GraphCodes
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Frozen
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Slice
 
 /-!
 # Reading one variable at an assigned pattern

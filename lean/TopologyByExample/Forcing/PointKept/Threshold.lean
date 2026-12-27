@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PointKept.Enumerate
+public import TopologyByExample.Forcing.PointKept.Fix
+public import TopologyByExample.Forcing.PointKept.Patch
 import TopologyByExample.Forcing.MeasuredModel.Family
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Uniform thresholds

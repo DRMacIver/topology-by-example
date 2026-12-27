@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Guard
-public import TopologyByExample.Forcing.Capture.Signs.Models.FamilyRelations
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
-public import TopologyByExample.Forcing.Boolean.TruthFilter
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
-public import TopologyByExample.Forcing.Capture.Signs.Models.NumericExtension
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Node
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Guard
+public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
+public import TopologyByExample.Forcing.Capture.Signs.Models.FamilyRelations
+public import TopologyByExample.Forcing.Capture.Signs.Models.NumericExtension
 
 /-!
 # Uniform repair of codes for exams

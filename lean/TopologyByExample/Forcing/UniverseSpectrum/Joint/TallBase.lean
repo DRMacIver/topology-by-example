@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+import TopologyByExample.Forcing.Cardinals.Powerset
 
 /-!
 # A common ground for the iterations of length ω₃

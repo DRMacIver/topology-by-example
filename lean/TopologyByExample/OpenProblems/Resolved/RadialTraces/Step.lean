@@ -7,12 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Last
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Tests
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.HechlerQSet.Separate
-import TopologyByExample.Forcing.HechlerQSet.Poset
-import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Creation and preservation at a successor

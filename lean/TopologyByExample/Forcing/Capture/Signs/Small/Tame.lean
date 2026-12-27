@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Motive
 public import TopologyByExample.Forcing.Capture.Signs.Small.NumericalTests
 
 /-!

@@ -5,9 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Sets
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Uniform
-public import TopologyByExample.Forcing.ProperIteration.Pic
-import TopologyByExample.Forcing.Constructible.Condensation
 
 /-!
 # Elementary submodels in uniform stage specifications

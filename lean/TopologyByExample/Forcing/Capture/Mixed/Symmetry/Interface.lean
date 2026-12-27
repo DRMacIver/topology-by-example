@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Layout
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Quotient
-public import TopologyByExample.Forcing.Capture.Mixed.Basic.All
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 
 /-!
 # Symmetry data for the final stage

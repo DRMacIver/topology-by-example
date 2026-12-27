@@ -7,13 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GenericLSpace.GroundModel
 public import TopologyByExample.Forcing.GenericLSpace.KeepingIteration
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.FillingAxiom.Model
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 import TopologyByExample.Forcing.GenericLSpace.SpecialisingPoset
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # The systems of sequences of nodes in a finite support iteration

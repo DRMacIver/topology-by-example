@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Decode
+public import TopologyByExample.Forcing.Capture.Steps.Branch.High
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Accurate
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Safe
 
 /-!
 # Absoluteness of the tree forcing and of the slot tests

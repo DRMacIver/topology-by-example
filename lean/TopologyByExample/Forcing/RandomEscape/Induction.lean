@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Requirements
 public import TopologyByExample.Forcing.RandomEscape.Decide
+public import TopologyByExample.Forcing.RandomEscape.Projections
+public import TopologyByExample.Forcing.RandomEscape.Requirements
+public import TopologyByExample.Forcing.RandomEscape.Successor
 import TopologyByExample.Forcing.RandomEscape.Covers
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Meeting invariant predense relations with prescribed bits

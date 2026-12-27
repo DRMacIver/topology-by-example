@@ -9,6 +9,7 @@ public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.PiLex
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
+public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs

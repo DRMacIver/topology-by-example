@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
 public import TopologyByExample.Forcing.PartitionForcing.Cardinals
-public import TopologyByExample.Operators.DyadicStepFunctions
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.Sequence.Binary
 

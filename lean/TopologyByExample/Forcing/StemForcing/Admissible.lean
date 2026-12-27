@@ -6,13 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
-public import TopologyByExample.Forcing.TestSystems.Basic
+public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.StemForcing.Capture
-import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.CreatureQSet.Numbers
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List
+import TopologyByExample.Forcing.RandomGuess.Submodel
 
 /-!
 # Admissible values

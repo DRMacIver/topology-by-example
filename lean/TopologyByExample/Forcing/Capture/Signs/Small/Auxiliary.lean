@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.SignedStages
-public import TopologyByExample.Forcing.Capture.Frame.Start.Borel
+public import TopologyByExample.Forcing.Capture.Signs.Small.Extra
+public import TopologyByExample.Forcing.Capture.Signs.Small.RuleStamp
 
 /-!
 # Uniform auxiliary conditions on the guides

@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.Universe.Borel

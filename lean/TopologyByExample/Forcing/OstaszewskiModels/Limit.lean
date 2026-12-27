@@ -7,15 +7,8 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Step
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.Proper.LaverDecision
-import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.SouslinExtension.Basic
 

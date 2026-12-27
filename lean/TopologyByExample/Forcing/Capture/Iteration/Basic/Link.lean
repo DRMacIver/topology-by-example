@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastProjection
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Last
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Construct
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Built
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastMap
 
 /-!
 # Interpreting a successor condition

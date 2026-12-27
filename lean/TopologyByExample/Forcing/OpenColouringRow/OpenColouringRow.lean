@@ -9,14 +9,10 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Examples.OCADefs
 public import TopologyByExample.Forcing.OpenColouringRow.CohenColours
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.MixedIteration.Axiom
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.OpenColouringRow.ColourTrees
 import TopologyByExample.Forcing.OpenColouringRow.OpenColouringStep
-import TopologyByExample.Forcing.Examples.OCAModel
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.RandomExtension.Borel
 
 /-!
 # The open colouring axiom and Souslin's hypothesis without `MA(ℵ₁)`

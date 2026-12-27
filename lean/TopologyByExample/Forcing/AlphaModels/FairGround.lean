@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.FairModel
-public import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.StringMeasure.Guesses
 import TopologyByExample.Forcing.Arithmetic.Choice
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Fair sequences under the continuum hypothesis

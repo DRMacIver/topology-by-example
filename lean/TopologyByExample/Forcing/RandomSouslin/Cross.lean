@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Tree
 import Mathlib.Algebra.BigOperators.Field
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Large values of a forced Souslin relation

@@ -7,17 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.LongMixedTower.CohenSplitting
 import TopologyByExample.Forcing.LongMixedTower.WideSplitting
-import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Large tower families with `𝔰 = ℵ₁ < 𝔟, cov(ℳ)`

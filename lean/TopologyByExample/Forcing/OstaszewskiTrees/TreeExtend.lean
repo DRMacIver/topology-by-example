@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Main
 public import TopologyByExample.Forcing.OstaszewskiTrees.Late
 public import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
+public import TopologyByExample.Forcing.Sequence.Finite
+public import TopologyByExample.Forcing.TreePoset.Main
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

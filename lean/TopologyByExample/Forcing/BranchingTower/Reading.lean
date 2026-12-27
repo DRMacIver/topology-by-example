@@ -8,9 +8,6 @@ module
 public import TopologyByExample.Forcing.BranchingTower.Step
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.BoundedQSet.Extend
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureQSet.Class
-public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
 public import TopologyByExample.Forcing.TightnessModels.ClubFamily
+public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The uniformising tower given by the graphs of partial functions

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Splitting families in countable support iterations

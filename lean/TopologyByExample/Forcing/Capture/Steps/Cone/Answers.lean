@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.RuleHonours
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Scheme
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Closure
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointAnswers
-public import TopologyByExample.Forcing.Capture.Signs.Small.ChainEarly
+public import TopologyByExample.Forcing.Capture.Signs.Small.RuleHonours
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Closure
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Scheme
 
 /-!
 # Successful stages of a signed guide

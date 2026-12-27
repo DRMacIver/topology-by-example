@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Safe
+public import TopologyByExample.Forcing.Boolean.Lift
+public import TopologyByExample.Forcing.Capture.Frame.Events.Global
+public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
 
 /-!
 # Regular values over an extension with no new countable sequences

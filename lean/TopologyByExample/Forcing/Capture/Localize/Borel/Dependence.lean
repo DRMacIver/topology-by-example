@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Limit
-public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Solution
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Splice
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Augment
 
 /-!
 # Dependence on an initial segment

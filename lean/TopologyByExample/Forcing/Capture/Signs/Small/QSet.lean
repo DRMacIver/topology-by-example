@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Dense
 public import TopologyByExample.Forcing.Capture.Signs.Small.Limits
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.Sequence.Binary
+public import TopologyByExample.Forcing.Universe.Rows
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!
 # Preserving a small Q-set under one random real

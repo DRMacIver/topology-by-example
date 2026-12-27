@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.Projection
-public import TopologyByExample.Forcing.PPoint.LimitGeneric
+public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
 public import TopologyByExample.Forcing.TestSystems.Stages
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!

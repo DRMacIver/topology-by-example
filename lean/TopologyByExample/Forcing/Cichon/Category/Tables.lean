@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Category.Growth
+public import TopologyByExample.Forcing.Cichon.Category.Search
+public import TopologyByExample.Forcing.Cichon.Category.Words
 
 /-!
 # Tables of extensions for dense sets of words

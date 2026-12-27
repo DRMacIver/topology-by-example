@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Local
 public import TopologyByExample.Forcing.AutomorphismModels.ReflectionFormulas
-public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.LocalStep
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
+public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 import TopologyByExample.Forcing.Unpredictable.Relation
-import TopologyByExample.Forcing.TrivialGluing.Core
 
 /-!
 # Density of the induced parts of an automorphism

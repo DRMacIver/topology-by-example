@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.Points
 public import TopologyByExample.Forcing.Cichon.Collapse.Poset
 public import TopologyByExample.Forcing.Cichon.Families.Family
+public import TopologyByExample.Forcing.Cichon.Localization.ReadReal
+public import TopologyByExample.Forcing.Cichon.Reflection.Points
 
 /-!
 # Internal minima of covering relations on Baire space

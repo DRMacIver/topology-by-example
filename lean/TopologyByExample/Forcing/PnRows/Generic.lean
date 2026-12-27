@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PnRows.FamilyPoset
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # An unbounded family of incomparable blocks

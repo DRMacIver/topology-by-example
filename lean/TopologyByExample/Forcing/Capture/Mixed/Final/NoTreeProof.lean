@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Final.TreeBounds
 public import TopologyByExample.Forcing.Capture.Mixed.Final.TreeNames
-import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
 import TopologyByExample.Forcing.Capture.Mixed.Marks.Destruction
-import TopologyByExample.Forcing.Capture.Mixed.Transition.Marking
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Names for a Souslin tree of the last extension

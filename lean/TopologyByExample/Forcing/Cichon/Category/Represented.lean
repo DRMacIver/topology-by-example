@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Category.Samples
+public import TopologyByExample.Forcing.Cichon.Localization.Represented
 
 /-!
 # Operations on discrete variables

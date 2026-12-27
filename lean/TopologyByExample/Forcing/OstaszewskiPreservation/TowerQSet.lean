@@ -5,22 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
-import TopologyByExample.Forcing.JointProfiles.FiniteSupport
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.HechlerSouslin.Model
-import TopologyByExample.Forcing.HechlerSouslin.Preserve
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
-import TopologyByExample.Forcing.TowerQSet.Splitting
-import TopologyByExample.Forcing.TowerQSet.Step
 import TopologyByExample.Forcing.OstaszewskiPreservation.SlimKeeps
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Ground
+import TopologyByExample.Forcing.OstaszewskiPreservation.Stages
 import TopologyByExample.Forcing.TowerQSet.Model
+import TopologyByExample.Forcing.TowerQSet.Splitting
 
 /-!
 # A dense system with a `Q`-set and `𝔱 = ℵ₁ < 𝔰, 𝔟`, without Souslin trees

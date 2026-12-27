@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Run
 public import TopologyByExample.Forcing.TrivialGluing.Core
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # From locally induced to induced automorphisms

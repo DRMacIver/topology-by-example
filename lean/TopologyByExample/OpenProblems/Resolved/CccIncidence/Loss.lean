@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Ladder
 import Mathlib.Data.Set.Finite.Lattice
 

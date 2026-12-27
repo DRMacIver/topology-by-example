@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.CompactnessFails.DifferentSide
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
-import TopologyByExample.Forcing.CompactnessFails.WideUnbounded
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

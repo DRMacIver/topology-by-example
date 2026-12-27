@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.ChainCondition
+public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Preservation.CCC
 
 /-!
 # Counting labels by incompatible witnesses

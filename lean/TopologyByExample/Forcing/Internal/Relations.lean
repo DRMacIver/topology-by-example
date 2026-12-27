@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.Internal.Selector
-public import TopologyByExample.Forcing.Capture.Frame.Events.Code
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Internal tables of uniformly definable relations

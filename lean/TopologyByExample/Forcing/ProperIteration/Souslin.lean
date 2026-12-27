@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ProperIteration.Stages
 import TopologyByExample.Forcing.MixedIteration.Souslin
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 
 /-!
 # Destroying Souslin trees in a countable support iteration

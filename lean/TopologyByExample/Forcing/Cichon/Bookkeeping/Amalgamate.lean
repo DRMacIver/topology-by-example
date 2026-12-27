@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Bookkeeping.Coherent
 public import TopologyByExample.Forcing.Cichon.Preparation.Fresh
 import Mathlib.Data.Set.Finite.Lattice
 

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer015
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Poset.Basic
 
 /-!
 # The countable chain condition in a larger model

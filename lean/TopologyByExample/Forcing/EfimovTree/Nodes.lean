@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.EfimovTree.Generic
 public import TopologyByExample.Forcing.EfimovTree.Internal
+public import TopologyByExample.Forcing.IndependentSplitting.CohenStep
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

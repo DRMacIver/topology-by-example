@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-public import TopologyByExample.Forcing.TrivialGluing.Model
 public import TopologyByExample.Forcing.AutomorphismModels.Reflect
+public import TopologyByExample.Forcing.TrivialGluing.Model
 
 /-!
 # Locally induced automorphisms in a transitive model

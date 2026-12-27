@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Codes
 public import TopologyByExample.Forcing.Cichon.Reflection.BitTable
+public import TopologyByExample.Forcing.Cichon.Reflection.ProblemSyntax
 public import TopologyByExample.Forcing.Cichon.Reflection.Words
 
 /-!

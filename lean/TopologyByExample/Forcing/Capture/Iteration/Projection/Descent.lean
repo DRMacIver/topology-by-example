@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.PositivePattern
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Coverage
 

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Germs.Internal
 public import TopologyByExample.Forcing.Capture.Frame.Events.VariableProjection
-public import TopologyByExample.Forcing.Capture.Iteration.Locate.TerminalGraph
-public import TopologyByExample.Forcing.Capture.Steps.Wide.AugmentedFull
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Internal
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Intervals
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Preserved
 
 /-!
 # Borel one-step projections of labels

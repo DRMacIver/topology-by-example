@@ -5,17 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.CoherentTree.Martin
 public import TopologyByExample.Forcing.CompactnessFails.Ground
-public import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.CompactnessFails.ShortHechler
-import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Grounds for iterations with labels

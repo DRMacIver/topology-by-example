@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Start.Borel
 public import TopologyByExample.Forcing.Capture.Frame.Base.Numbering
+public import TopologyByExample.Forcing.Capture.Frame.Start.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
 
 /-!
 # Recovering a map from its Borel fibres

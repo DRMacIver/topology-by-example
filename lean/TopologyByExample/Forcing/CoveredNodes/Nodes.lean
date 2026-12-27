@@ -6,14 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Transfer
-public import TopologyByExample.Forcing.CoveredNodes.Transfer
 public import TopologyByExample.Forcing.CoveredNodes.Definable
+public import TopologyByExample.Forcing.CoveredNodes.Transfer
 public import TopologyByExample.Forcing.RandomTreeIteration.Runs
-public import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperTreeAxiom.Kept
 import TopologyByExample.Forcing.ProperTreeAxiom.Names
-import TopologyByExample.Forcing.CompactLSpaces.Internal
 
 /-!
 # The class of extensions which keep the nodes of a compact L-space

@@ -5,8 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Reflect
+public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Clubs
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Reflect
 
 /-!
 # Column thinning in intermediate models

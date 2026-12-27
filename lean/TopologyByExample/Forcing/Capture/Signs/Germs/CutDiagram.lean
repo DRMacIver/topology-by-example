@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.GermChart
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Coherent
-public import TopologyByExample.Forcing.Capture.Frame.Events.Filled
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Induct
 
 /-!
 # The diagram at a limit of the mixed iteration

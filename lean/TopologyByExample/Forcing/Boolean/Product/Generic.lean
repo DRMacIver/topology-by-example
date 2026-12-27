@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Product.Filters
 public import TopologyByExample.Forcing.Boolean.Joint.Names
-public import TopologyByExample.Forcing.Boolean.Lift
+public import TopologyByExample.Forcing.Boolean.Product.Filters
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

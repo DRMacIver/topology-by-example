@@ -6,18 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
-public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.JointProfiles.QSets
-public import TopologyByExample.Forcing.UnseparatedSteps.FreeBook
+public import TopologyByExample.Forcing.RandomGuess.LastModel
 public import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
-public import TopologyByExample.Forcing.FarRelationRows.Uniformity
-import TopologyByExample.Forcing.CreatureModel.LocalTests
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.PartitionQSet.Codes
 
 /-!
 # Free sequences beside the posets which add `Q`-sets

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastProjection
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideTable
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.AppendRow
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideTable
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastMap
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.MixGuide
 
 /-!

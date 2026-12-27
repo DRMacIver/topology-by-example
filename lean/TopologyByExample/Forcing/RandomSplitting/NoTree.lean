@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.RandomTrees.Principle
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
-import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 import TopologyByExample.Forcing.RandomExtension.Splitting
 import TopologyByExample.Forcing.RandomTrees.NoTree

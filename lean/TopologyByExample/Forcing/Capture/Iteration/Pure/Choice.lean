@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Spanning
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Matches
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Route
 
 /-!
 # Choosing a matching continuation on every positive piece

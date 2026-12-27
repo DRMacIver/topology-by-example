@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Order
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Tag
-import TopologyByExample.Forcing.CoherentTree.Branches
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

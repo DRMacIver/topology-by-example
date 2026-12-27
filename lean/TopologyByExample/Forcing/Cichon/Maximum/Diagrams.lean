@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Maximum.Configuration
 public import TopologyByExample.Forcing.Cichon.Diagram.Marked
+public import TopologyByExample.Forcing.Cichon.Maximum.Configuration
+public import TopologyByExample.Forcing.Cichon.Maximum.Transfer
 public import TopologyByExample.Forcing.Cichon.Submodel.Simultaneous
 
 /-!

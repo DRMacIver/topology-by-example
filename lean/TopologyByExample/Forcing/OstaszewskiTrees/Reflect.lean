@@ -8,11 +8,9 @@ module
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Escape
 public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer010
+import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Reflection of dense systems of neighbourhoods

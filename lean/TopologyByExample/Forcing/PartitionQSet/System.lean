@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionQSet.Lists
-import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

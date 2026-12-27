@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Inverse
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Symbols
 
 /-!

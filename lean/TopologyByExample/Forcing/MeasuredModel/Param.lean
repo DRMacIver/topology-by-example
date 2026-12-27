@@ -6,12 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredModel.Coded
-public import TopologyByExample.Forcing.MeasuredModel.Bounded
-public import TopologyByExample.Forcing.RandomGuess.Submodel
+public import TopologyByExample.Forcing.ProperPreservation.Iterate
+import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredModel.Point
 import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Parameters of the one-step property

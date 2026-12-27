@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Pieces
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Tests
 
 /-!
 # Elementary subsets of finite powers

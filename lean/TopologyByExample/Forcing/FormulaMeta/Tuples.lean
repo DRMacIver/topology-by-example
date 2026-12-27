@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.FormulaMeta.Expresses
-import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Sentences for finite patterns of internal cardinals

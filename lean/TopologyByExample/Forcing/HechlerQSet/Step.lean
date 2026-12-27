@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Avoiding an ideal adds no unsplit set

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PreserveLimit
-public import TopologyByExample.Forcing.Capture.Steps.Wide.EarlierRows
 
 /-!
 # Reducing preservation on a wide iteration to individual steps

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Embedding.TwoStep
 public import TopologyByExample.Forcing.Boolean.Factorization.Coordinate
 public import TopologyByExample.Forcing.Boolean.Factorization.Refinement
 public import TopologyByExample.Forcing.Boolean.Quotient.Poset
-public import TopologyByExample.Forcing.Boolean.Canonical
 
 /-!
 # The second stage is a dense image of the quotient by the first

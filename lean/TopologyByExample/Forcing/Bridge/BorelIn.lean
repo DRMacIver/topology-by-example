@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.AgreementIn
-import TopologyByExample.Forcing.Layer011
+public import TopologyByExample.Forcing.Cardinals.CountableUnions
+import TopologyByExample.Forcing.Ambient.Ordinals
 
 /-!
 # A nested-sequence form of Borel's conjecture inside a transitive model

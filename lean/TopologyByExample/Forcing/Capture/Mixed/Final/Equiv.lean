@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Final.AtCut
+public import TopologyByExample.Forcing.Capture.Mixed.Final.BridgeFins
 public import TopologyByExample.Forcing.Capture.Mixed.Final.Eliminate
 public import TopologyByExample.Forcing.Capture.Mixed.Final.FinalCut
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
-import TopologyByExample.Forcing.Capture.Mixed.Basic.All
-import TopologyByExample.Forcing.Capture.Mixed.Stages.Finish
-import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
 
 /-!
 # Steps for the comparison of the vertical orders

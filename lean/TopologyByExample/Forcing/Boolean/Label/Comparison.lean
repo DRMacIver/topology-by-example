@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Label.Product
-public import TopologyByExample.Forcing.Boolean.Label.Graph
 public import TopologyByExample.Forcing.Boolean.Embedding.Families
-public import TopologyByExample.Forcing.Boolean.Embedding.Values
-public import TopologyByExample.Forcing.Boolean.Embedding.Composition
+public import TopologyByExample.Forcing.Boolean.Label.Checks
+public import TopologyByExample.Forcing.Boolean.Label.Graph
+public import TopologyByExample.Forcing.Boolean.Label.Product
 
 /-!
 # The Boolean stage as a standard iteration

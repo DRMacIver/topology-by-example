@@ -10,9 +10,7 @@ public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.SouslinFree.Catch
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.OstaszewskiFull.Late
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # Posets with countable traces keep catching sequences

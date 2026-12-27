@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pattern
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.ProjectedDecision
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Stable
 
 /-!
 # The countable part of a product antichain seen on one pattern

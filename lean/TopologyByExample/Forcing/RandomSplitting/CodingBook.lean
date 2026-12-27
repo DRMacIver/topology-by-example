@@ -7,13 +7,7 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.StageBook
 public import TopologyByExample.Forcing.RandomSplitting.Table
-import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.IndependentSplitting.StageFormula
 
 /-!
 # An iteration with coding

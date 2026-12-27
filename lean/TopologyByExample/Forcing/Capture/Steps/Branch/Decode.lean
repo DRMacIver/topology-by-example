@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Flat
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Safe
 
 /-!
 # Coding a tree with a subset of a fixed set

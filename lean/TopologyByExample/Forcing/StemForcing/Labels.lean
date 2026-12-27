@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.StemForcing.Listing
+public import TopologyByExample.Forcing.StemForcing.Tab
 import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # States of the construction in the ambient model

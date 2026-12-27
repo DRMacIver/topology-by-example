@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Successor
 public import TopologyByExample.Forcing.PPoint.Recursion
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 

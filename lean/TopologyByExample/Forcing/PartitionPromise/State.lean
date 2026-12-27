@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.Ray
-public import TopologyByExample.Forcing.PartitionPromise.Doubling
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Easton.Nice
-import TopologyByExample.Forcing.Layer025
 
 /-!
 # Short sequences after a common ccc forcing

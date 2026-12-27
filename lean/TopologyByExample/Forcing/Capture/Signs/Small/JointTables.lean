@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.LettersFilter
+public import TopologyByExample.Forcing.Capture.Frame.Base.Limits
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.Capture.Signs.Small.Classes
+public import TopologyByExample.Forcing.Capture.Signs.Small.LettersFilter
 
 /-!
 # Comparison of germs on arbitrary alphabets

@@ -8,11 +8,9 @@ module
 public import TopologyByExample.Forcing.MeasuredModel.Rows
 public import TopologyByExample.Forcing.PointKept.Sequence
 import TopologyByExample.Forcing.MeasuredQSet.OneStep
-import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.PointKept.Keeps
 import TopologyByExample.Forcing.PointKept.OneStep
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # The splitting posets with measured creatures keep the tests with values

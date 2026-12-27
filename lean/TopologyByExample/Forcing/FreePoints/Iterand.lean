@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.FreePoints.IterandForm
 public import TopologyByExample.Forcing.FreePoints.IterandPoset
 public import TopologyByExample.Forcing.FreePoints.Partners
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.FarRelationRows.SmallCopy
-import TopologyByExample.Forcing.FreePoints.LimitStages
 
 /-!
 # Existence of freeing iterands

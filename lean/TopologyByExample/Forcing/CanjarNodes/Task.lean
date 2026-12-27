@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PnRows.Kinds
-public import TopologyByExample.Forcing.CanjarQSet.Iteration
-import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.QSetIteration.Class
+public import TopologyByExample.Forcing.CanjarQSet.Stage
+public import TopologyByExample.Forcing.PnRows.SouslinOrder
+public import TopologyByExample.Forcing.QSetIteration.Class
 import TopologyByExample.Forcing.PnRows.RowBook
 
 /-!

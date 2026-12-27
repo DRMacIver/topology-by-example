@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnGuides
-public import TopologyByExample.Forcing.Capture.Steps.Wide.OrdersLift
 public import TopologyByExample.Forcing.Capture.Steps.Wide.RowLink
 
 /-!

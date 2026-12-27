@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Builds
 public import TopologyByExample.Forcing.Universe.Pattern
-import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # Forcing recipes over a common ground

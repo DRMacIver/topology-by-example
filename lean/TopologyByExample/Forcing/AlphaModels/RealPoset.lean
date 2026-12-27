@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerIteration.Poset
+public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.IndependentSplitting.Centring
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Closure
 
 /-!
 # Posets of sets of natural numbers

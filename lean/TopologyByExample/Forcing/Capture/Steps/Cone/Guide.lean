@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.TestGuide
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Countable
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Tests
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 
 /-!
 # Measurable guides on positive cones

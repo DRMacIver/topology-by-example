@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Numerics
+public import TopologyByExample.Forcing.Capture.Signs.Small.Evaluation
+public import TopologyByExample.Forcing.Capture.Signs.Small.Signals
 
 /-!
 # Representing series by traces

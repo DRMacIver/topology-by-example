@@ -6,12 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomEscape.Induction
-import TopologyByExample.Forcing.RandomEscape.Support
-import TopologyByExample.Forcing.RandomEscape.Decide
-import TopologyByExample.Forcing.RandomEscape.Fixed
+public import TopologyByExample.Forcing.RandomEscape.Order
 import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Random reals of a finite-support iteration meet decided sets

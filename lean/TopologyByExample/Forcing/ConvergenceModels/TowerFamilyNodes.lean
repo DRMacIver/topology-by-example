@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyInternal
-import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.PPoint.Chain
 
 /-!

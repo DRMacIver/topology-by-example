@@ -6,12 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.LimitStep
-import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

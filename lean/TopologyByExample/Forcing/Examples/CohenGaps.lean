@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Cohen.Poset
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Extension.Model
 import Mathlib.Tactic.TypeStar
 
 /-!

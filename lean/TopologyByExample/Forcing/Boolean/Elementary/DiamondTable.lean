@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
-import TopologyByExample.Forcing.Layer012
 
 /-!
 # Predicting binary relations at heights of elementary models

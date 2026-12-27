@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Quotient.Boolean
+public import TopologyByExample.Forcing.Boolean.Embedding.Positive
+public import TopologyByExample.Forcing.Boolean.Quotient.Reduction
 public import TopologyByExample.Forcing.Boolean.Retraction
 
 /-!

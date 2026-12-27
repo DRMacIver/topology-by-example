@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Turning definable rows into a splitting family

@@ -6,11 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MillerModels.UltraName
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.PartitionForcing.Approx
-import TopologyByExample.Forcing.ProperPreservation.Approx
 
 /-!
 # One step in the construction of a named relation at a limit stage

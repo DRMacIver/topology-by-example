@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FormulaMeta.HTheta
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
-public import TopologyByExample.Forcing.FormulaMeta.Lib
 
 /-!
 # Tests for `FormulaMeta`

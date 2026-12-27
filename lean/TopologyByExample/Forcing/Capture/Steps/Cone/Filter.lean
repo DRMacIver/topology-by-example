@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Countable
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Order
 
 /-!
 # The generic filter on Borel tests

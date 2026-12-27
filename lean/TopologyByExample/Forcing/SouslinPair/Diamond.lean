@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer012
+import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.SouslinPair.Doubling
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Two Souslin trees with a ccc product

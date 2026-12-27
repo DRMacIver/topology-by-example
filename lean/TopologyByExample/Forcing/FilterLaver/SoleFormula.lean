@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterLaver.StepFormula
-import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!

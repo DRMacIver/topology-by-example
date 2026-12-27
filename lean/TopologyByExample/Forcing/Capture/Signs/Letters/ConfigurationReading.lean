@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Induction
-public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
+public import TopologyByExample.Forcing.Boolean.TruthFilter
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Extension
+public import TopologyByExample.Forcing.Capture.Frame.Events.Boolean
+public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Value
 
 /-!
 # Reading configuration tests on a positive cone

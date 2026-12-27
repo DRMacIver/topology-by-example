@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Flow.Levels
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Fusion
 
 /-!
 # The coherent thread of choices

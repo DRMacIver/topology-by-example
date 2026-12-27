@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Precaliber.Complex
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.Layer015
 import TopologyByExample.Forcing.Precaliber.Diagonal
 
 /-!

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Small
+public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Agreement
 
 /-!
 # A graph between horizontal lifts

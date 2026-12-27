@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FormulaMeta.Tuples
 public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Basic
 
 /-!

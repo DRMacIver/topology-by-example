@@ -5,31 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.LindelofCones.Sentences
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.LadderRows.General
-import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.JointProfiles.Localize
+import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.BoundedQSet.Iterate
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.JointProfiles.Localization
-import TopologyByExample.Forcing.FilterMiller.Real
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.Miller.CardinalsReaping
-import TopologyByExample.Forcing.PartitionForcing.Cardinals
+import TopologyByExample.Forcing.JointProfiles.Iterations
+import TopologyByExample.Forcing.JointProfiles.Localize
+import TopologyByExample.Forcing.JointProfiles.SouslinFree
+import TopologyByExample.Forcing.LadderRows.General
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
+import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionTight.SacksRows
-import TopologyByExample.Forcing.PartitionTight.SouslinFree
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.ProperModels.BigFamilyRows
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting

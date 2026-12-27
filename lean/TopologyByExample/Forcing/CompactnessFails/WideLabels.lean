@@ -6,15 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.WideCaught
-public import TopologyByExample.Forcing.HechlerSouslin.Admissible
-public import TopologyByExample.Forcing.Layer024
-public import TopologyByExample.Forcing.LongMixedTower.WideStages
+public import TopologyByExample.Forcing.HechlerIteration.Cond
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CompactnessFails.WideTables
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.RandomTreeIteration.Labels
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

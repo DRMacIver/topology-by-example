@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Combine
-import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

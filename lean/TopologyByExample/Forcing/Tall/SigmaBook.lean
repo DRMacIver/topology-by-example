@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Tall.Centred
 import TopologyByExample.Forcing.LongMixedTower.WideParam
-import TopologyByExample.Forcing.CoherentTree.ProductChain
 
 /-!
 # Iterating σ-centred orders

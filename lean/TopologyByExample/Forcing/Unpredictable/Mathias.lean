@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Mathias.Basic
-public import TopologyByExample.Forcing.Unpredictable.LastStep
+public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
+public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.Unpredictable.Swap
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Unpredictable.Trees

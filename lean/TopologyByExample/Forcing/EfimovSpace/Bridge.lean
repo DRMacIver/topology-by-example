@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.EfimovSpace.Internal
 public import TopologyByExample.Forcing.EfimovSpace.Space
 public import TopologyByExample.Forcing.EfimovTree.Bridge
-import TopologyByExample.Forcing.SplittingCompacta.Bridge
-import TopologyByExample.Forcing.FanGuessing.Bridge
 
 /-!
 # Systems of nodes with refinements in the universe

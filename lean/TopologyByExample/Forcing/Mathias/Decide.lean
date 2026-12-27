@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.Mathias.Fusion
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
-public import TopologyByExample.Forcing.Layer026
 
 /-!
 # Pure decisions in Mathias forcing

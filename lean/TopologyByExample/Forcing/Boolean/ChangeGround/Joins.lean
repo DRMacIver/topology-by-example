@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Values
+public import TopologyByExample.Forcing.Boolean.Embedding.Internal
 
 /-!
 # Existing joins under change of ground

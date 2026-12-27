@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Alephs.Indices
 public import TopologyByExample.Forcing.Cichon.Alephs.Levels
 import Mathlib.Tactic.FinCases
 

@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.Pic
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.ProperIteration.Pic
 import TopologyByExample.Forcing.IndependentSplitting.Ultrafilter
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Layer010
 
 /-!
 # Infinite sets of natural numbers modulo finite sets

@@ -5,18 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
 public import TopologyByExample.Forcing.SplittingCompacta.Over
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Examples.RandomCichonBase
-import TopologyByExample.Forcing.RandomExtension.Splitting
+public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer018
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.RandomExtension.Splitting
 
 /-!
 # Random reals split with supports

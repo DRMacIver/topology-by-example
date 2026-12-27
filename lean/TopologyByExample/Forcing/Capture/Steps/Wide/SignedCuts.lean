@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.SignedMarkers
-public import TopologyByExample.Forcing.Capture.Steps.Wide.SplitCuts
 public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalPresent
+public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalizedSequence
 
 /-!
 # Testing the signs at a proper cut

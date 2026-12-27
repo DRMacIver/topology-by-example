@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.Cichon
+public import TopologyByExample.Forcing.Collapse.CH
 import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Layer021
-import TopologyByExample.Forcing.Layer023
+import TopologyByExample.Forcing.PowerFunction.CohenAlephSeven
+import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
 
 /-!
 # A nonmeagre set of size ℵ₁ with continuum ℵ₃

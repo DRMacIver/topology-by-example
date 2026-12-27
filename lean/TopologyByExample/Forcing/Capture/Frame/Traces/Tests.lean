@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Deciders
 
 /-!
 # Operations on Borel predicates

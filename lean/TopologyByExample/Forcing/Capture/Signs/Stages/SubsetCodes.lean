@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
-public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
+public import TopologyByExample.Forcing.Capture.Frame.Events.Code
 public import TopologyByExample.Forcing.NoNewReals.Eval
-public import TopologyByExample.Forcing.Capture.Frame.Events.Boolean
 
 /-!
 # Codes for subsets in an elementary submodel

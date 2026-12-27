@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.PartitionForcing.Rows
-public import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 
 /-!
 # No partition after forcing with a Souslin tree

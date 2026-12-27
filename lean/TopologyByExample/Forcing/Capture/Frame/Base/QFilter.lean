@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.QFew
 public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionStep
-public import TopologyByExample.Forcing.CreatureTower.QSet
+public import TopologyByExample.Forcing.Capture.Frame.Base.QFew
 
 /-!
 # A guiding ultrafilter coding one prescribed set of indices

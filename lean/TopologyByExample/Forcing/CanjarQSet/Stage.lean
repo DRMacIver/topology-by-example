@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stage
 public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
+public import TopologyByExample.Forcing.HechlerIteration.Book
 import TopologyByExample.Forcing.CanjarIteration.Book
-import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

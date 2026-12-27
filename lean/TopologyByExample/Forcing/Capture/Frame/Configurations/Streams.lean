@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Tests
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
 
 /-!
 # Reading a table along a chart

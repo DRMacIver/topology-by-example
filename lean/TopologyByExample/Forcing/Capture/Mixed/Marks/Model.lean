@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Avoid
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Obstruction
+public import TopologyByExample.Forcing.TreePoset.Main
 
 /-!
 # Data in a countable submodel

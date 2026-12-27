@@ -8,11 +8,7 @@ module
 public import TopologyByExample.Forcing.PnRows.RowBook
 public import TopologyByExample.Forcing.PnRows.RowMartin
 public import TopologyByExample.Forcing.PnRows.SouslinCode
-public import TopologyByExample.Forcing.CoveredNodes.CentredBook
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!

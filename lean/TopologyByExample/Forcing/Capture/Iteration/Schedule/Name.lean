@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Bound
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Catalog
 public import TopologyByExample.Forcing.TreePoset.Stage
 
 /-!

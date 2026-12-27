@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FillingAxiom.Consistent
-public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
 public import TopologyByExample.Forcing.OstaszewskiModels.Guess
-public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A sentence for the guessing principle

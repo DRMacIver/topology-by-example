@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Uniform
 public import TopologyByExample.Forcing.RandomSouslin.Destroy
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # No Souslin tree in a measure extension of a model with a restricted Martin's axiom

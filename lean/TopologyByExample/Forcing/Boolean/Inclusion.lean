@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer006
+public import TopologyByExample.Forcing.Model.Functions
+public import TopologyByExample.Forcing.Poset.Basic
 
 /-!
 # Constructing a forcing order from a definable relation

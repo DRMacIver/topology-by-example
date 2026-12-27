@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Mixed
 public import TopologyByExample.Forcing.GradedFull.CodeStep
 public import TopologyByExample.Forcing.GradedFull.Successor
 public import TopologyByExample.Forcing.OstaszewskiFull.Meets
-public import TopologyByExample.Forcing.BoundedQSet.Spec
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # One step of the iteration

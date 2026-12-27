@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.GradedFull.OneStep
+public import TopologyByExample.Forcing.GradedFull.Successor
+public import TopologyByExample.Forcing.GradedFull.Tuples
+public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.OstaszewskiFull.Unbounded
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 

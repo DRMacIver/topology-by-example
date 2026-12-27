@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.HighSplitting.CohenLabels
 public import TopologyByExample.Forcing.HighSplitting.Colors
 public import TopologyByExample.Forcing.HighSplitting.Levels
+public import TopologyByExample.Forcing.Preservation.CCCAlephs
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # A model with a high splitting family

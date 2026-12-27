@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitGeneric
 public import TopologyByExample.Forcing.PPoint.LimitSetup
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.LaverHitting.LimitFusion
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # Reading a small subset in an earlier extension

@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SubOstaszewski.Space
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
-import TopologyByExample.Forcing.OstaszewskiModels.Rows
-import TopologyByExample.Theorems.SubOstaszewski.System
+public import TopologyByExample.Theorems.SubOstaszewski.Space
 import TopologyByExample.Forcing.OstaszewskiModels.Guess
 
 /-!

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
-public import TopologyByExample.Forcing.Soundness
+public import TopologyByExample.Forcing.Definability.Pure
+public import TopologyByExample.Forcing.Logic.ZFC
 
 /-!
 # First-order formulas with specified parameters in transitive models

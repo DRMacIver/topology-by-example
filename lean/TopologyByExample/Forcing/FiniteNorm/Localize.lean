@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FiniteNorm.Bounding
 public import TopologyByExample.Forcing.CreatureQSet.Localize
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.FiniteNorm.Count
+public import TopologyByExample.Forcing.FiniteNorm.Bounding
 import Mathlib.Data.List.GetD
+import TopologyByExample.Forcing.FiniteNorm.Count
 
 /-!
 # Localization for the forcing with good families

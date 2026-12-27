@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ConeRows
 public import TopologyByExample.Forcing.Capture.Steps.Cone.LabelLaw
-public import TopologyByExample.Forcing.Capture.Signs.Small.StagePools
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnGuides
+public import TopologyByExample.Forcing.Capture.Steps.Wide.ConeRows
 
 /-!
 # Certified cone columns at a proper cut

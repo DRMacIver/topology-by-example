@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Families.Ideal
-public import TopologyByExample.Forcing.Cichon.Reflection.Base
+public import TopologyByExample.Forcing.Cichon.Families.Covers
+public import TopologyByExample.Forcing.Cichon.Families.Regions
 
 /-!
 # Sigma-ideal laws from the cardinal bounds

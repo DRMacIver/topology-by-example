@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.RuleStamp
+public import TopologyByExample.Forcing.Square.Closure
 
 /-!
 # Internal guides carrying their own certificates

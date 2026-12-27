@@ -5,16 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.StageName
+public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.SequentialModels.MartinLast
-public import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.SequentialModels.PrepareOrder
+public import TopologyByExample.Forcing.SequentialModels.StageName
+import TopologyByExample.Forcing.Boolean.Extension
 import TopologyByExample.Forcing.CreatureTower.Book
+import TopologyByExample.Forcing.MixedIteration.Rule
+import TopologyByExample.Forcing.SequentialModels.PrepareOrder
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.SymmetricSystems.Size
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.Boolean.Extension
-import TopologyByExample.Forcing.MixedIteration.Rule
 
 /-!
 # The iteration which adds free sequences

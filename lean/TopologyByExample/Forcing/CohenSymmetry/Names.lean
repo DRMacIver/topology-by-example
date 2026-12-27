@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.Closed
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
-import TopologyByExample.Forcing.Layer030
+import TopologyByExample.Forcing.HighSplitting.Support
 
 /-!
 # Countable supports for Cohen names

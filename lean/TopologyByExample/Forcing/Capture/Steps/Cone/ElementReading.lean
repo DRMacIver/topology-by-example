@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.ReadingArray
 public import TopologyByExample.Forcing.Boolean.TruthFilter
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Filter
-public import TopologyByExample.Forcing.Capture.Frame.Events.Global
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Algebra
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.TupleTests
+public import TopologyByExample.Forcing.Capture.Frame.Events.Global
+public import TopologyByExample.Forcing.Capture.Signs.Small.ReadingArray
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Filter
 
 /-!
 # Reading one element on a positive cone

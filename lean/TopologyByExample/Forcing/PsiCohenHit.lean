@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 public import TopologyByExample.Forcing.PsiCohenRepeat
-public import TopologyByExample.Forcing.CohenSymmetry.Principle
 
 /-!
 # An omitted row meets the same generic real

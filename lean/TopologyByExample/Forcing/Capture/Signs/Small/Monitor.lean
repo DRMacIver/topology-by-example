@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Pledge
+public import TopologyByExample.Forcing.Capture.Signs.Small.Compare
+public import TopologyByExample.Forcing.Capture.Signs.Small.NumericalTests
+public import TopologyByExample.Forcing.Capture.Signs.Small.Recognize
 
 /-!
 # Initial segments closed under tests on the levels

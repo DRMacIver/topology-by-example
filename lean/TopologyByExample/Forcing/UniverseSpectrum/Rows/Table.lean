@@ -9,14 +9,11 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CodingTable
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Ordinary
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Special
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Rows
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.FSRandom.Bounding
 
 /-!
 # The realised profiles of the thirteen properties

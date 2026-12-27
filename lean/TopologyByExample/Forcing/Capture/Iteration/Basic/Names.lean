@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Mix
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Nice
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.TreeTest
 
 /-!
 # Names for conditions at a fixed stem

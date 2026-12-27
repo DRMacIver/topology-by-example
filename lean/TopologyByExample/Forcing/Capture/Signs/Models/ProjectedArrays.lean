@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Germs.BorelIntervals
 public import TopologyByExample.Forcing.Capture.Signs.Models.ProjectedLists
 
 /-!

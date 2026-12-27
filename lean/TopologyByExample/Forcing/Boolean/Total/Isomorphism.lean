@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Total.Projection
-public import TopologyByExample.Forcing.Boolean.Reflector.Density
 public import TopologyByExample.Forcing.Boolean.ChainCondition
+public import TopologyByExample.Forcing.Boolean.Embedding.Comparison
+public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
+public import TopologyByExample.Forcing.Boolean.Reflector.Density
+public import TopologyByExample.Forcing.Boolean.Total.Projection
 
 /-!
 # The canonical comparison of completed presentations

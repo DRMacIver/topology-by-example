@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Total.Presentation
-public import TopologyByExample.Forcing.Boolean.Label.Comparison
+public import TopologyByExample.Forcing.Boolean.Label.Name
+public import TopologyByExample.Forcing.Boolean.Total.Table
 
 /-!
 # Comparisons survive the passage from Boolean stages to names and back

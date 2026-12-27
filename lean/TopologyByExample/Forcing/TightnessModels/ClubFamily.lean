@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CreatureModel.QSet
 public import TopologyByExample.Forcing.TightnessModels.LevelFunctions
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The family of functions given by a closed unbounded set and a relation

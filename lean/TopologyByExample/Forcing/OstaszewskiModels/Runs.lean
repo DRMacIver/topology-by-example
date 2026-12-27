@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer018
+public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Internal.Selector
 

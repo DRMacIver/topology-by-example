@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.Consequences
+public import TopologyByExample.Forcing.ProperTreeAxiom.Consistent
 public import TopologyByExample.Forcing.SequentialModels.FarRelation
 public import TopologyByExample.Theorems.QSetExtent
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.ProperTreeAxiom.FreeSequences
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Sequential compactness under the proper forcing axiom for a Souslin tree

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.MeasuredModel.Bounded
 public import TopologyByExample.Forcing.PointKept.System
 public import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 
 /-!
 # Points which avoid narrow slaloms, and posets with the Laver property

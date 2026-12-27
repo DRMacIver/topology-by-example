@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Factorization.Coherence
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Names
+public import TopologyByExample.Forcing.Boolean.Factorization.Generic
+public import TopologyByExample.Forcing.Boolean.Factorization.Positive
 
 /-!
 # Transport of actual names in the factorization square

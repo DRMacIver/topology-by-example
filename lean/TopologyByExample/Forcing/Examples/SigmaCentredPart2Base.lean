@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # Kunen VII Exercise H10 and Dynamic FS Bookkeeping

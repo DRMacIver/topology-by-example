@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainFar
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperTreeAxiom.Names
+public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLevels
 import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.SymmetricSystems.FarLevels
-import TopologyByExample.Forcing.SymmetricSystems.FreeSequence
 
 /-!
 # The forcing with finite chains adds a free sequence

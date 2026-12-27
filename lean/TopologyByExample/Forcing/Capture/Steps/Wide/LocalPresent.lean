@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalCovering
 public import TopologyByExample.Forcing.Capture.Models.Present
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalCovering
 
 /-!
 # Parameters available in the earlier prefix extension

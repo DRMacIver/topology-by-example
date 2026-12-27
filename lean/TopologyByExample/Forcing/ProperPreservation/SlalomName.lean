@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Localize
+public import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.PPoint.LimitDense
 
 /-!

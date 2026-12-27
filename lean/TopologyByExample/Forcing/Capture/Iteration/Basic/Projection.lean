@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Splice
 
 /-!

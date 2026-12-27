@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Axioms.SmallSubposets
+public import TopologyByExample.Forcing.Examples.MartinAxiom
 
 /-!
 # Finite support iterations of `σ`-centred posets

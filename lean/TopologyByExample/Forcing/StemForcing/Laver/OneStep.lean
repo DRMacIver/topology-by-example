@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.StemForcing.GroundSystems
+public import TopologyByExample.Forcing.StemForcing.Laver.Reading
 import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.StemForcing.Laver.Stems
 
 /-!

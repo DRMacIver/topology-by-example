@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.StemForcing.Basic
-import TopologyByExample.Forcing.Proper.LaverPureFusion
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!
 # Reading a sequence of names along the successors of the stem of a Laver tree

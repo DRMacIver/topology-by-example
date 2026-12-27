@@ -5,8 +5,7 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.TowerQSet.Poset
-public import TopologyByExample.Forcing.TowerQSet.Narrow
+public import TopologyByExample.Forcing.HechlerIteration.Step
 import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.HechlerQSet.Poset
 

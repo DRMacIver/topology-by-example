@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Basic.Interval
-public import TopologyByExample.Forcing.TreePoset.Nodes
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.All
 
 /-!
 # Parameters for elementary models along the horizontal system

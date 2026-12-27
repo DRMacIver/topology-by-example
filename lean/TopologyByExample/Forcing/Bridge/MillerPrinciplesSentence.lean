@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-public import TopologyByExample.Forcing.Bridge.Basic
 
 /-!
 # One sentence for the three Miller principles

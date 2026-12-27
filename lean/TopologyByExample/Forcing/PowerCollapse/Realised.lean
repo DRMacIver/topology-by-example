@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Rows
 
 /-!
 # From `2^ℵ₁ > 𝔠` to `2^ℵ₁ = 𝔠`

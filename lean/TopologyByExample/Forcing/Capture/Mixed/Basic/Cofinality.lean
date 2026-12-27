@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Basic.Context
 public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
-import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Finish
 
 /-!
 # Countable cofinality along the horizontal forcing

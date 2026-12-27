@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Rows
+public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
 
 /-!
 # Making a conditionally Borel event Borel everywhere

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.EfimovTree.Principle
 public import TopologyByExample.Forcing.EfimovTree.Stages
 import TopologyByExample.Forcing.EfimovTree.Cohesive
 

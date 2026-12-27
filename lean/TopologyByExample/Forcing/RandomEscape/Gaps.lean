@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
-import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.CohenSymmetry.Bounds
+import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Column gaps from the first bits of iterated random reals

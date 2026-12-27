@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Projection
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Match
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Chain
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Sections
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Projection
 
 /-!
 # Transport from pure truth at the empty cut

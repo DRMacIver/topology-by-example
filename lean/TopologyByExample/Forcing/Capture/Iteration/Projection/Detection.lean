@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
 public import TopologyByExample.Forcing.Capture.Frame.Start.Borel
-public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
-import TopologyByExample.Forcing.Capture.Frame.Start.Positive
-import TopologyByExample.Forcing.Capture.Frame.Events.Agreement
 import TopologyByExample.Forcing.Capture.Frame.Rank.Thin
 
 /-!

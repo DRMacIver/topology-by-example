@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Avoid
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Model
 
 /-!

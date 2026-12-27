@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Index
 public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Table
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Sources
 public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Earlier
 
 /-!

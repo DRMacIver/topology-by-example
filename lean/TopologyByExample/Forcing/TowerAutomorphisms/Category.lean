@@ -7,14 +7,12 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 public import TopologyByExample.Forcing.PartitionTight.Labels
-public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.TowerAutomorphisms.Generic
+import TopologyByExample.Forcing.TowerAutomorphisms.Permutations
 
 /-!
 # The covering number and the uniformity of the meagre ideal after the tower

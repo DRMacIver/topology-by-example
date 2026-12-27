@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Coding
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.BoundedQSet.Ground
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Partial functions which increase along a tower and avoid small slaloms

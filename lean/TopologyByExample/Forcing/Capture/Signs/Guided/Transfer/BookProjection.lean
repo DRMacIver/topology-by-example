@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BookReading
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.AtPoint
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BookReading
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.RowProjection
 
 /-!
 # A coherent family of rows from a book of exams

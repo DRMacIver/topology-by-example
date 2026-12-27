@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Cube
+public import TopologyByExample.Forcing.OCAZFC.Books
 
 /-!
 # Automorphisms covered by countably many partial functions

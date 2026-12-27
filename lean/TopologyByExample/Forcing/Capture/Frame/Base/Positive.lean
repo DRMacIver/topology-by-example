@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Uniform
+public import TopologyByExample.Forcing.Capture.Frame.Base.SwapTests
 
 /-!
 # Positive finite intersections of requests

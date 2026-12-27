@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorTransfer
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorTable
-public import TopologyByExample.Forcing.SouslinFree.Countable.GuardStage
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorTransfer
 
 /-!
 # Lifting the hitting and master properties through a successor stage

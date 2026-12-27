@@ -5,17 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Probe
-public import TopologyByExample.Forcing.Capture.Signs.Small.StationSigns
+public import TopologyByExample.Forcing.Boolean.Elementary.Relations
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
 public import TopologyByExample.Forcing.Capture.Signs.Small.ArithmeticMove
 public import TopologyByExample.Forcing.Capture.Signs.Small.Canonical
+public import TopologyByExample.Forcing.Capture.Signs.Small.Commute
+public import TopologyByExample.Forcing.Capture.Signs.Small.FieldCode
 public import TopologyByExample.Forcing.Capture.Signs.Small.Images
-public import TopologyByExample.Forcing.Boolean.Elementary.Relations
-public import TopologyByExample.Forcing.ProperModels.Stem
+public import TopologyByExample.Forcing.Capture.Signs.Small.Reindex
+public import TopologyByExample.Forcing.Capture.Signs.Small.StationSigns
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
-import TopologyByExample.Forcing.Examples.CohenGaps
-import TopologyByExample.Forcing.Iteration.Listing
+public import TopologyByExample.Forcing.ProperModels.Stem
 
 /-!
 # Limits of values at the signs of names

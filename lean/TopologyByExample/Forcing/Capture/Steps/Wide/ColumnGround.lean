@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.GraphGround
-public import TopologyByExample.Forcing.Capture.Signs.Small.Letters
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Parameters
+public import TopologyByExample.Forcing.Capture.Frame.Fibres.Fresh
 public import TopologyByExample.Forcing.Capture.Signs.Small.Origin
-import TopologyByExample.Forcing.CreatureQSet.Params
+public import TopologyByExample.Forcing.Capture.Steps.Wide.RequestDomain
 
 /-!
 # Preparing the sign assignments and column parameters

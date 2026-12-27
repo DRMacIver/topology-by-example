@@ -7,15 +7,10 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Small
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.CohenSymmetry.Bounds
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.SplittingCompacta.Cohen
-import TopologyByExample.Forcing.CohenSymmetry.Names
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # Testing columns after the last step

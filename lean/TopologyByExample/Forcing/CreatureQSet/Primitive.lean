@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Width
 public import Mathlib.Computability.Primrec.Basic
+public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

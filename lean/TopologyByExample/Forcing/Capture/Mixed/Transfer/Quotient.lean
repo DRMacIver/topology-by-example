@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
 public import TopologyByExample.Forcing.Boolean.Quotient.Poset
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Quotient
+public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Generic
 
 /-!
 # Quotients of complete suborders

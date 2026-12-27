@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Alternating
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.ProperModels.HechlerPoset
-import TopologyByExample.Forcing.ProperModels.NarrowPoset
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps

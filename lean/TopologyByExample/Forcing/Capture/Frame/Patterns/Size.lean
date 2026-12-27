@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Patterns
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Preparation
 public import TopologyByExample.Forcing.Internal.CountableSubsets
 
 /-!

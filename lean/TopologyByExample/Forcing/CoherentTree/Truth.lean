@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer015
-public import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.Definability.Pure
+public import TopologyByExample.Forcing.Extension.Model
 
 /-!
 # The truth lemma for predicates given by a formula

@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Extend
-import TopologyByExample.Forcing.Unpredictable.Choose
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TestSystems.LastValue
+import TopologyByExample.Forcing.Unpredictable.Choose
 
 /-!
 # Membership in a generic filter at a limit stage

@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.ChainCondition
 public import TopologyByExample.Forcing.Capture.Mixed.Final.NoTreeProof
-import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
-import TopologyByExample.Forcing.MeasuredModel.EarlyNames
-import TopologyByExample.Forcing.Boolean.Product.Extension
+public import TopologyByExample.Forcing.Capture.Mixed.Final.ReflectCut
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Symmetry
+import TopologyByExample.Forcing.Internal.NameSubset
 
 /-!
 # No binary Souslin tree in the last extension

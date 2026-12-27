@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomTrees.Product
-import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Uncountable sets inside all good ideals: the poset

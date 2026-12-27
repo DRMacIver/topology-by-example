@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TightnessKept.Steps
 public import TopologyByExample.Forcing.CanjarQSet.Stage
-import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.TightnessKept.Steps
 import TopologyByExample.Forcing.CanjarQSet.Coding
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 
 /-!
 # Locally compatible stages given by ultrafilters

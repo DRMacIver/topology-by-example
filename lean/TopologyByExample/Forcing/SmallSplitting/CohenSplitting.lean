@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 public import TopologyByExample.Forcing.SmallSplitting.ManySplit
-import TopologyByExample.Forcing.Layer015
 
 /-!
 # Splitting families after adding a Cohen real

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Name
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Pool
 import TopologyByExample.Forcing.Boolean.Equality
 

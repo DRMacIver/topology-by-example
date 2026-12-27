@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Easton.Chain
 public import TopologyByExample.Forcing.Collapse.Closed
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # Short enumerations in the ground model

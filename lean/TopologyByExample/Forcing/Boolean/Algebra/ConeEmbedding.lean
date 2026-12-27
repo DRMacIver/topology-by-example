@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Ordinals
+public import TopologyByExample.Forcing.Boolean.Embedding.Composition
 public import TopologyByExample.Forcing.Boolean.Poset
 public import TopologyByExample.Forcing.Boolean.Retraction
-public import TopologyByExample.Forcing.Boolean.Embedding.Values
 
 /-!
 # From a complete Boolean embedding to an embedding of coded positive cones

@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Models.Present
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Requests
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Orders
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Task
 public import TopologyByExample.Forcing.Capture.Steps.Wide.RequestDomain
-public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalPresent
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Task
 
 /-!
 # The meaning of a successful mixed stage

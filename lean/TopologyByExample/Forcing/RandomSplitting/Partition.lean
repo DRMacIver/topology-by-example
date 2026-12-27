@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.RandomSplitting.Scheme
-public import TopologyByExample.Forcing.RandomSouslin.QSet
 import TopologyByExample.Forcing.Boolean.Joint.Names
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # No partition into closed sets after adding random reals

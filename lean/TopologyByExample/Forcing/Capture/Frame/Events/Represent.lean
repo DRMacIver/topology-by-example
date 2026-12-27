@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Tests
 
 /-!
 # The Borel algebra is the interpretation of the ground codes

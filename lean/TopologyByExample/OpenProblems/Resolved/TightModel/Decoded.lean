@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Codec
 
 /-!

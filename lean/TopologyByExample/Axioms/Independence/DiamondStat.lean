@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.Diamond
-public import TopologyByExample.Forcing.Constructible.DiamondStat
-public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
 
 /-!

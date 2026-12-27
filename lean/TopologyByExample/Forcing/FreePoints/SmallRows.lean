@@ -5,19 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.FreePoints.Partners
+public import TopologyByExample.Forcing.BoundedQSet.Iterate
+public import TopologyByExample.Forcing.PartitionForcing.Cardinals
+public import TopologyByExample.Forcing.PointFamilies.Internal
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.CreatureTower.Assembly
+import TopologyByExample.Forcing.FreePoints.Iterand
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.FreePoints.Iterand
-import TopologyByExample.Forcing.BoundedQSet.SouslinFree
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.PartitionQSet.Realised
 
 /-!
 # Uncountable `Q`-sets and free sets of points with small dominating number

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeSelect
-public import TopologyByExample.Forcing.RandomGuess.CodeGeneric
 
 /-!
 # A fusion which keeps names away from a point

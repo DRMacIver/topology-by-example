@@ -9,7 +9,7 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.Proper.LaverSlalomFinite
 import Mathlib.Data.Set.Finite.Range
-import TopologyByExample.Forcing.Proper.Laver
+import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 
 /-!
 # Grafting Miller trees

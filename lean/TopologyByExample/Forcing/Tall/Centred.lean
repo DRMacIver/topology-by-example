@@ -7,11 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Tall.Transfer
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 
 /-!
 # Testing a countable colouring for centredness

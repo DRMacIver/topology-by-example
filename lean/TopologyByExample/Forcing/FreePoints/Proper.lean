@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FreePoints.Limits
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!
 # Extending conditions near the limits

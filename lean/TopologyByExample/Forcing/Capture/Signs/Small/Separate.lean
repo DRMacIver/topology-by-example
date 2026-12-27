@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.MeetServices
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 
 /-!

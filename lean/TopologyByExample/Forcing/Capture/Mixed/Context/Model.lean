@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Height
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Table
+public import TopologyByExample.Forcing.PPoint.LimitMaster
 
 /-!
 # An elementary model with the data of a forcing order

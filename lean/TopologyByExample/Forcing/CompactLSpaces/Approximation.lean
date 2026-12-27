@@ -7,10 +7,6 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
-public import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.OstaszewskiFull.Usable
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Approximation systems on countable ordinals

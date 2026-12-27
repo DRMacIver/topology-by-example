@@ -7,8 +7,6 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Coord
-import TopologyByExample.Forcing.ProperIteration.Master
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Iteration.Splice
 
 /-!

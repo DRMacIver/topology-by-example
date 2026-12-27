@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 public import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 
 /-!
 # Row tables in a two-step extension

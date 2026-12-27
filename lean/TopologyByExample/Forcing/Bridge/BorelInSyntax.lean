@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 public import TopologyByExample.Forcing.Bridge.BorelIn
-public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Layer007
 
 /-!
 # A first-order sentence for the nested-sequence principle

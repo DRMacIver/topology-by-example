@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.Capture.Signs.Small.Classes
+public import TopologyByExample.Forcing.Capture.Signs.Small.Transversal
 
 /-!
 # Catalogues of names

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.Ground
 public import TopologyByExample.Forcing.StemForcing.OneStep
-import TopologyByExample.Forcing.MeasuredQSet.Arith
 
 /-!
 # The one-step property for the systems of a ground model

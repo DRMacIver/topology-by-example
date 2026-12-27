@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreeNormality.Extension
+public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.IteratedStrongPPoint
-import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
-import TopologyByExample.Forcing.MillerModels.GroupingModels
+public import TopologyByExample.Forcing.TreeNormality.Extension
 import TopologyByExample.Forcing.BoundedLocalization.Models
+import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
 import TopologyByExample.Forcing.MillerModels.CollapseModels
+import TopologyByExample.Forcing.MillerModels.GroupingModels
 
 /-!
 # The Mathias models without strong P-points

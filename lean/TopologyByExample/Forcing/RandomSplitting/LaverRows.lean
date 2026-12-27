@@ -6,23 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BorelGuesses.Steps
-public import TopologyByExample.Forcing.RandomBorel.HitIteration
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
-public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
+public import TopologyByExample.Forcing.InternalForms.NullCovering
+public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.MillerModels.RandomModels
-public import TopologyByExample.Forcing.JointProfiles.NoPartition
-public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
+public import TopologyByExample.Forcing.RandomBorel.HitIteration
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
-import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.RandomBorel.RandomBorel
 
 /-!

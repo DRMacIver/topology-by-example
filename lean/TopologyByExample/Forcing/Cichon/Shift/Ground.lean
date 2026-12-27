@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Shift.Continuum
-public import TopologyByExample.Forcing.Cichon.Renumber.Successor
 public import TopologyByExample.Forcing.Boolean.Over
-public import TopologyByExample.Forcing.Layer024
+public import TopologyByExample.Forcing.Cichon.Renumber.Successor
+public import TopologyByExample.Forcing.Cichon.Shift.Countable
+public import TopologyByExample.Forcing.PowerFunction.PowerAleph1
 
 /-!
 # Prescribing the ground for the Cichoń diagram

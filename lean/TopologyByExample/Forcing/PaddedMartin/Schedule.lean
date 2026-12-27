@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Regular
 public import TopologyByExample.Forcing.PaddedMartin.Blocks
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Layer029
 
 /-!
 # Bookkeeping with a small cofinal set of designated stages

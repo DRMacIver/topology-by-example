@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Reflection.Steps
 public import TopologyByExample.Forcing.Cichon.Renumber.Interval
-public import TopologyByExample.Forcing.Cichon.Reflection.Patterns
 
 /-!
 # Erasing exactly the gaps in one interval

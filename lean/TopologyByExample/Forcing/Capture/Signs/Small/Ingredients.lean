@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Relations
+public import TopologyByExample.Forcing.Capture.Frame.Base.Arity
+public import TopologyByExample.Forcing.Capture.Signs.Small.LettersFilter
 
 /-!
 # Countable sets of constants for variable names

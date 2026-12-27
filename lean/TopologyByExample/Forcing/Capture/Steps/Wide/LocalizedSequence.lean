@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.VerifiedRow
+public import TopologyByExample.Forcing.Capture.Steps.Wide.PreparedBook
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PreparedPresentation
+public import TopologyByExample.Forcing.Capture.Steps.Wide.VerifiedRow
 
 /-!
 # From individual rows to a localized iteration

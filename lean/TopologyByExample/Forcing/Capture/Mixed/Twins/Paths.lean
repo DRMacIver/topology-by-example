@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Pool
 public import TopologyByExample.Forcing.Capture.Mixed.Twins.Twin
+public import TopologyByExample.Forcing.TreePoset.Fusion
 
 /-!
 # Correspondence of paths through the common height

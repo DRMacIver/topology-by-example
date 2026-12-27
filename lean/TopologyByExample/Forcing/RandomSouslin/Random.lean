@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Compare
 public import TopologyByExample.Forcing.RandomSouslin.Destroy
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!
 # Random reals over a model of Martin's axiom add no Souslin tree

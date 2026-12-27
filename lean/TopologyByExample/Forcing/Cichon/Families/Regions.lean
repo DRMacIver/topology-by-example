@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Families.IdealDefs
+public import TopologyByExample.Forcing.Cichon.Families.Small
 
 /-!
 # Cofinal families of internal coded sets

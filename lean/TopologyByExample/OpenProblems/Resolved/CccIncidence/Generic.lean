@@ -6,10 +6,9 @@ Authors: Deklan Webster
 module
 
 
-public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Conditions
-public import TopologyByExample.Forcing.NoNewReals.Induct
 public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.TreePoset.Nodes
+public import TopologyByExample.Forcing.NoNewReals.Induct
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Conditions
 
 /-!
 # Capturing countable sets in the generic union

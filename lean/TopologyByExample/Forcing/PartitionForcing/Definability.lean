@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.Recursion
-public import TopologyByExample.Forcing.Sequence.Binary
+public import TopologyByExample.Forcing.Model.Functions
+public import TopologyByExample.Forcing.Model.Naturals
+public import TopologyByExample.Forcing.Poset.Basic
 
 /-!
 # Definability of composite terms

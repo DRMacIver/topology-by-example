@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.BridgeForces
+public import TopologyByExample.Forcing.Boolean.Elementary.Generic
 
 /-!
 # Ground intersection and generic lifting of `ElemBridge`

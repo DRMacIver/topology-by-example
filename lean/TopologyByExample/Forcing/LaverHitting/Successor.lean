@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Read
-public import TopologyByExample.Forcing.LaverHitting.SuccessorTable
-public import TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
+public import TopologyByExample.Forcing.PPoint.LimitReflect
 
 /-!
 # The predecessor of a successor stage in an elementary submodel

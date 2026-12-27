@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Minimality
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Quotient
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # Reassembling the quotient and prefix filters

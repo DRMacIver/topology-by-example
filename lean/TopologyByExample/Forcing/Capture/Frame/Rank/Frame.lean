@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Successor
-public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionStep
+public import TopologyByExample.Forcing.Capture.Frame.Base.Limits
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Algebra
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.TupleTests
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Borel
 
 /-!
 # Passing from configuration limits to limits on tuples

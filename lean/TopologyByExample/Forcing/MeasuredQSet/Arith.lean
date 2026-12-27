@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import Mathlib.Data.Finset.Card
-import TopologyByExample.Forcing.PartitionTight.Row
-import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.PartitionTight.Uniform
 import Mathlib.Data.Finset.Dedup
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # Numbers of elements in arithmetical definitions

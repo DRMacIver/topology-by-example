@@ -5,7 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Read
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Syntax
 
 /-!
 # Countable exceptional sets in an internal Δ-system

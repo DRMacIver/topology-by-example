@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.LongMixedTower.WideStages
 public import TopologyByExample.Forcing.PaddedMartin.Order
 public import TopologyByExample.Forcing.PaddedMartin.Power
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.LongMixedTower.WideParam
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Iterating small ccc orders and Hechler forcing

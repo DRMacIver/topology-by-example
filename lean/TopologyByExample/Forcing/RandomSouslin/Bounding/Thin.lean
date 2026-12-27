@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Bins
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Poset
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.RandomSouslin.Unrelated
-import TopologyByExample.Forcing.RandomSouslin.Cross
 
 /-!
 # Thinning families of finite sets of points

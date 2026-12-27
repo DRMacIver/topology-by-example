@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer009
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Theorems.UniverseProperties.TowerlessCompactum
 import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 

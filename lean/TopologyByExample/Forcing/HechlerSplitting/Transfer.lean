@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Canon
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

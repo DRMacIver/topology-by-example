@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BoundCode
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.TransferLimit
 
 /-!
 # Propagation of an error with a fixed margin

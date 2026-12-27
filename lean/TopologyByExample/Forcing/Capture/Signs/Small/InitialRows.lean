@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.BalancedRows
+public import TopologyByExample.Forcing.Capture.Signs.Small.Independent
+public import TopologyByExample.Forcing.Capture.Signs.Small.Sampling
+public import TopologyByExample.Forcing.Capture.Signs.Small.Ticket
 
 /-!
 # Initial certificates from the character table

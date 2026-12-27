@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LargeCardinals.Supercompact
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+public import TopologyByExample.Forcing.Extension.Model
+public import TopologyByExample.Forcing.LargeCardinals.SupercompactCardinals
 import TopologyByExample.Forcing.Examples.KappaCCPreservation
+import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
 # Small forcing keeps supercompact cardinals

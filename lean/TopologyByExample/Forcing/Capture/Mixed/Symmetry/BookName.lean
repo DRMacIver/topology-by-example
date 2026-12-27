@@ -5,16 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.ProfileFormula
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Chain
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Lift
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Early
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Chain
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.ProfileFormula
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Split
+public import TopologyByExample.Forcing.Capture.Models.Ready
 import TopologyByExample.Forcing.Boolean.ChainCondition
-import TopologyByExample.Forcing.Capture.Iteration.Schedule.Numbers
-import TopologyByExample.Forcing.Capture.Iteration.Schedule.Outcome
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Continuum
-import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
-import TopologyByExample.Forcing.Examples.KappaCCPreservation
-import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.Capture.Iteration.Schedule.Outcome
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!

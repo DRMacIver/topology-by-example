@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Lists
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Analysis.SpecificLimits.Normed
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # Balanced coins split every infinite name

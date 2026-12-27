@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.SouslinFree.Countable.Meagre
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.PowerCollapse.Realised
-import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Souslin's hypothesis with a large power of `ℵ₁`

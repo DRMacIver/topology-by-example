@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionQSet.Start
 public import TopologyByExample.Forcing.OneSidedCoding.LineStage
-import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.PartitionQSet.Start
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!
 # The sequence of stages for the one-sided coding

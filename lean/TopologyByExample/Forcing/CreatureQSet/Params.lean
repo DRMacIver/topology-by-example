@@ -6,17 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
-public import TopologyByExample.Forcing.CreatureQSet.Creature
 public import TopologyByExample.Forcing.CreatureQSet.Numbers
 public import TopologyByExample.Forcing.MeasuredQSet.System
+import Mathlib.Computability.Primrec.List
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import TopologyByExample.Forcing.CreatureQSet.Family
 import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MeasuredQSet.Instances
-import Mathlib.Computability.Primrec.List
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # The parameters in the ground model

@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Unpredictable.Trees
-public import TopologyByExample.Forcing.Unpredictable.Bounded
 public import TopologyByExample.Forcing.ProperModels.Stem
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomGuess.System
+public import TopologyByExample.Forcing.Unpredictable.Trees
 
 /-!
 # The exchange of two first values for conditions with stems

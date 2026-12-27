@@ -7,16 +7,9 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.CoherentTree.Poset
-public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.SequentialModels.MartinIterand
-import TopologyByExample.Forcing.ConvergenceModels.StageReflect
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
-import TopologyByExample.Forcing.BoundedQSet.Separate
-import TopologyByExample.Forcing.BoundedQSet.Tasks
 import TopologyByExample.Forcing.CoherentTree.Martin
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 
 /-!
 # Martin's axiom for a Souslin tree after a countable support iteration

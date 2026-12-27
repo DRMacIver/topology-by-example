@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.DischargeGuides
-public import TopologyByExample.Forcing.Capture.Steps.Wide.TaskStage
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Guides
-public import TopologyByExample.Forcing.Capture.Steps.Wide.OrdersLift
+public import TopologyByExample.Forcing.Capture.Steps.Wide.LocalPresent
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Response
+public import TopologyByExample.Forcing.Capture.Steps.Wide.TaskStage
 public import TopologyByExample.Forcing.Capture.Steps.Wide.VerifiedRow
 
 /-!

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+public import TopologyByExample.Forcing.CompactnessFails.WideCond
 import TopologyByExample.Forcing.HechlerIteration.Preserve
 
 /-!

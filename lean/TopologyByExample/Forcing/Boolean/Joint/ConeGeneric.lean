@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Joint.Cone
+public import TopologyByExample.Forcing.Poset.Generic
 
 /-!
 # Generic filters for restriction below a condition

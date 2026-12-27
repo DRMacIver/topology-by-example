@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerSouslin.Colour
-public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.GenericLSpace.KeepsTight
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.HechlerIteration.Book
+public import TopologyByExample.Forcing.HechlerSouslin.Colour
 
 /-!
 # The class of orders which keep a set of approximation systems

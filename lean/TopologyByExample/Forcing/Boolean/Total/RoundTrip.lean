@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Total.ReturnOrder
+public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
+public import TopologyByExample.Forcing.Boolean.Label.Comparison
+public import TopologyByExample.Forcing.Boolean.Reflector.Density
+public import TopologyByExample.Forcing.Boolean.Total.Generics
+public import TopologyByExample.Forcing.Boolean.Total.ReturnLabels
 
 /-!
 # Returning from a named iteration to its Boolean presentation

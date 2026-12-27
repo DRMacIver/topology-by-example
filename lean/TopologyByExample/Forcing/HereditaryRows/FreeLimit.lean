@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HereditaryRows.Limits
 public import TopologyByExample.Forcing.HereditaryRows.FreePoset
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionPromise.Fusion
+public import TopologyByExample.Forcing.HereditaryRows.Limits
+public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.RandomSouslin.Unrelated
 
 /-!
 # Limits of finite free sets

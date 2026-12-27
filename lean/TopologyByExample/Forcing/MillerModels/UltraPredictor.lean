@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MillerModels.UltraBigFamily
-public import TopologyByExample.Forcing.MillerModels.IterationApproximation
 
 /-!
 # The forcing with big families adds a predictor

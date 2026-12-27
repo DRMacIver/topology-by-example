@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UnseparatedSteps.Iterate
-public import TopologyByExample.Forcing.ProperPreservation.Tests
 public import TopologyByExample.Forcing.ProperModels.Stem
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
+public import TopologyByExample.Forcing.ProperPreservation.Tests
 public import TopologyByExample.Forcing.SequentialModels.Transport
-import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
+public import TopologyByExample.Forcing.UnseparatedSteps.Iterate
 import TopologyByExample.Forcing.RandomTreeIteration.Copy
 
 /-!

@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.ProperIteration.SameStage
-public import TopologyByExample.Forcing.ProperIteration.Souslin
-import TopologyByExample.Forcing.BoundedQSet.Tasks
 
 /-!
 # Destroying Souslin trees one at a time

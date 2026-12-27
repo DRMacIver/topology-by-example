@@ -5,26 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSplitting.Partition
 public import TopologyByExample.Forcing.BorelGuesses.Steps
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
-public import TopologyByExample.Forcing.JointProfiles.NoPartition
-public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
+public import TopologyByExample.Forcing.InternalForms.NullCovering
+public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.MillerModels.RandomModels
-public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
+public import TopologyByExample.Forcing.PartitionPromise.Avoid
+public import TopologyByExample.Forcing.RandomSplitting.Partition
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Random reals over the iteration of the forcing with promises

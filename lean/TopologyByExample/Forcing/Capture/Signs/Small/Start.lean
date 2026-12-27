@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Positive
+public import TopologyByExample.Forcing.Capture.Frame.Base.Finite
 public import TopologyByExample.Forcing.Capture.Frame.Base.Ultrafilter
-import TopologyByExample.Forcing.Capture.Signs.Small.InitialRows
+public import TopologyByExample.Forcing.Capture.Signs.Small.Inspect
+public import TopologyByExample.Forcing.Capture.Signs.Small.Specify
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.Capture.Signs.Small.InitialRows
 
 /-!
 # Starting the guide construction

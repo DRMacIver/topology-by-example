@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
-import TopologyByExample.Forcing.Layer009
 
 /-!
 # Check names as uniform terms

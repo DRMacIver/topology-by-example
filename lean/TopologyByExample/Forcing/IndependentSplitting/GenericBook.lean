@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.QSetIteration.Stage
-import TopologyByExample.Forcing.HechlerQSet.Book
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Iterations whose iterands are defined from the generic filter

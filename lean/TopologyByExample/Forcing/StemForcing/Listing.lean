@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.StemForcing.Choose
-public import TopologyByExample.Forcing.MeasuredQSet.Tests
-public import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.ProperModels.TraceReflect
+public import TopologyByExample.Forcing.StemForcing.Rows
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.MeasuredQSet.Codes
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # A list of all names of sequences of tests in a submodel

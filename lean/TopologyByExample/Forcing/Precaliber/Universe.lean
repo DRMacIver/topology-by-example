@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Axioms.Independence.SmallPrecaliber
+public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Precaliber.MartinAxiom
 
 /-!

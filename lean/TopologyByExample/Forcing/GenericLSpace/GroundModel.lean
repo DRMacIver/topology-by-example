@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Ground
 public import TopologyByExample.Forcing.CompactLSpaces.Splitting
+public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.GenericLSpace.Generic
 public import TopologyByExample.Forcing.GenericLSpace.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.QSetIteration.Ground
 
 /-!
 # A ground model with the nodes of a compact L-space

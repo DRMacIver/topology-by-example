@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Product.Filters
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.OrderMatch
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Pair
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 
 /-!
 # Generics of a normalized product

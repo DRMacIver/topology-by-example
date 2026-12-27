@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Agreement
-public import TopologyByExample.Forcing.Iteration.ValuationGraph
 
 /-!
 # A table of atomic truth in the intermediate model

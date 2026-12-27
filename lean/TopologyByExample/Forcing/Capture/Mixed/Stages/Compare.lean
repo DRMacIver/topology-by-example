@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Pairs
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Step
 
 /-!
 # Uniform formulas for two-step orders and their separative preorder

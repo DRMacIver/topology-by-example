@@ -5,14 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.IteratedStrongPPoint
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointCollapse
 public import TopologyByExample.Forcing.JointProfiles.TowerSteps
-import TopologyByExample.Forcing.MillerModels.GroupingModels
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.MillerModels.CollapseModels
+import TopologyByExample.Forcing.MillerModels.GroupingModels
 
 /-!
 # Models without strong P-points and without Souslin trees

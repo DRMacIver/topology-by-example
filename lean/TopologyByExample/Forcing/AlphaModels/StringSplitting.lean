@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AlphaModels.StringSpec
+public import TopologyByExample.Forcing.AlphaModels.LevelFamily
 public import TopologyByExample.Forcing.AlphaModels.LevelMeasures
+public import TopologyByExample.Forcing.AlphaModels.StringSpec
 public import TopologyByExample.Forcing.ProperModels.Assembly
-public import TopologyByExample.Forcing.ProperModels.TreeIterand
 import TopologyByExample.Forcing.AlphaModels.LevelPosets
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.CH
 
 /-!
 # The poset of strings, Souslin trees and the splitting number

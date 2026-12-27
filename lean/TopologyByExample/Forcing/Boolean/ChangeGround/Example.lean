@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.ChangeGround.Comparison
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Connectives
-public import TopologyByExample.Forcing.Boolean.ChangeGround.Tests
-public import TopologyByExample.Forcing.Boolean.ChangeGround.Strict
+public import TopologyByExample.Forcing.Boolean.ChangeGround.Transport
 public import TopologyByExample.Forcing.Boolean.Reflector.Endpoints
 
 /-!

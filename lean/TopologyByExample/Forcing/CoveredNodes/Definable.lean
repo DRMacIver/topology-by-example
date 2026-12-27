@@ -6,12 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.OstaszewskiFull.Basic
-import TopologyByExample.Forcing.Iteration.UniformForces
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.ProperTreeAxiom.Kept
 import TopologyByExample.Forcing.ProperTreeAxiom.Names
 
 /-!

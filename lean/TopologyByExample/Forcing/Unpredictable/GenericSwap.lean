@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.Unpredictable.Crossing
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.DiamondModels.Flip
+import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.MeasuredModel.EarlyNames
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TestSystems.Quotient
 import TopologyByExample.Forcing.Unpredictable.Choose
 import TopologyByExample.Forcing.Unpredictable.NameRelation
 import TopologyByExample.Forcing.Unpredictable.Values

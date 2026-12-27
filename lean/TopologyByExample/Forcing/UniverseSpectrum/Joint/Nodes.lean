@@ -5,12 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Trees
-public import TopologyByExample.Forcing.PnRows.Row
-public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.PnRows.KindBook
 public import TopologyByExample.Forcing.PnRows.Martin
+public import TopologyByExample.Forcing.PnRows.Row
+public import TopologyByExample.Forcing.PnRows.Thin
 public import TopologyByExample.Forcing.PnRows.Values
+public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Trees
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.Universe.Partition
 

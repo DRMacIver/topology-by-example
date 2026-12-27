@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.TrivialGluing.Embedding
 public import TopologyByExample.Forcing.TrivialGluing.Linked
-public import TopologyByExample.Forcing.Examples.RandomModel
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.TrivialGluing.RandomReal
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!
 # The poset of binary trees of positive measure

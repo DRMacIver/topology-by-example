@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
-import TopologyByExample.Forcing.Examples.CohenGaps
+public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Primitive recursive functions in an elementary submodel

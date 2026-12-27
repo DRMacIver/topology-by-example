@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Basic
-import TopologyByExample.Forcing.PPoint.Recursion
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.OstaszewskiFull.Row
-import TopologyByExample.Forcing.SubOstaszewski.Internal
+import TopologyByExample.Forcing.PPoint.Recursion
 
 /-!
 # Systems which treat countably many families at each stage

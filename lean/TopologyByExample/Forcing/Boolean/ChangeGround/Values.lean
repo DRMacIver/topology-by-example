@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Over
-public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
 
 /-!
 # The old Boolean algebra in a larger ground

@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Book
-public import TopologyByExample.Forcing.FilledTowers.Meaning
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.Truth
+public import TopologyByExample.Forcing.HechlerIteration.Book
 import TopologyByExample.Forcing.FilledTowers.Exists
 import TopologyByExample.Forcing.FilledTowers.GuessBook
 

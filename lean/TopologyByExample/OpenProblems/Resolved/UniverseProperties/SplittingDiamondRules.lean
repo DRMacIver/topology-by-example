@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
 import TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Catalogue

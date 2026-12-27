@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.CountableCover
+public import TopologyByExample.Forcing.Proper.Basic
 
 /-!
 # Tree forcings with fusion orders

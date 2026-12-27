@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Early
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Stage
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Reals
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Chain
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Calendar
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Stage
 
 /-!
 # The generic functions at prediction and coding stages

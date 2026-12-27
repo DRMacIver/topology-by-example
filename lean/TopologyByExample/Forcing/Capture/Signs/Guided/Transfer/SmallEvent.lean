@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.FiniteAgreement
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.ExamValue
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.HasValue
 public import TopologyByExample.Forcing.Capture.Signs.Small.SelectedProjection
 
 /-!

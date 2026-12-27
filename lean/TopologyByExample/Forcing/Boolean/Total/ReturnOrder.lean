@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
+public import TopologyByExample.Forcing.Boolean.Reflector.Density
+public import TopologyByExample.Forcing.Boolean.Total.Reading
 public import TopologyByExample.Forcing.Boolean.Total.ReturnLabels
 
 /-!

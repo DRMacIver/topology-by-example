@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FarRelationRows.FreeStage
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.FarRelationRows.FreeForm
+public import TopologyByExample.Forcing.FarRelationRows.Guess
+public import TopologyByExample.Forcing.FarRelationRows.SmallCopy
 
 /-!
 # Iterands for guessed relations

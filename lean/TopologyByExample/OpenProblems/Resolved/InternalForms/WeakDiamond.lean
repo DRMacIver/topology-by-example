@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Axioms.Independence.Club
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.LindelofCones.Sentences
 
 /-!
 # The weak diamond on all stationary sets in a transitive model

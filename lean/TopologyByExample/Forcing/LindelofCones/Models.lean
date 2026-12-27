@@ -5,21 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Properties
-public import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 public import TopologyByExample.Forcing.LindelofCones.SlalomIn
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.BoundedQSet.Backdrop
+public import TopologyByExample.Forcing.PartitionForcing.Avoid
+public import TopologyByExample.Forcing.Universe.Properties
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-import TopologyByExample.Forcing.BoundedQSet.Uniformity
-import TopologyByExample.Forcing.PartitionQSet.Codes
-import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BoundedQSet.SouslinFree
+import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!
 # A model with the slalom property and an uncountable `Q`-set, without Souslin trees

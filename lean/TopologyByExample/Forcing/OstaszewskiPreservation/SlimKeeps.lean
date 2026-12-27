@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerQSet.Slim
-public import TopologyByExample.Forcing.OstaszewskiPreservation.Stages
+public import TopologyByExample.Forcing.OstaszewskiPreservation.Keep
+import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.OstaszewskiPreservation.Antichain
 import TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook
 

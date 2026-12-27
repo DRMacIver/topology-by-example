@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.Arrays
 public import TopologyByExample.Forcing.Capture.Frame.Base.Numbering
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Lists
-import TopologyByExample.Forcing.CohenSymmetry.Rows
 
 /-!
 # Using the lists in a Laver fan

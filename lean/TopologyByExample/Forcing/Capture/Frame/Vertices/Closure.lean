@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Construction
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Plan
 
 /-!
 # Closing a diamond guess under witnesses

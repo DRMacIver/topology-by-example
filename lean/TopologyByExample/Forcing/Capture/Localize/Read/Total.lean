@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Read.Outside
+public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
 
 /-!
 # Borel events on the whole forcing

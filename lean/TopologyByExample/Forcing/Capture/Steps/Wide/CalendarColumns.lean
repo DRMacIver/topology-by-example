@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Steps.Wide.CalendarRules
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FanColumns
 public import TopologyByExample.Forcing.Capture.Steps.Wide.SplitCuts
 

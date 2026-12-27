@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Preimage
 public import TopologyByExample.Forcing.Boolean.Inclusion
-public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
-public import TopologyByExample.Forcing.Layer018
 
 /-!
 # Elementary submodels and orders of partial functions

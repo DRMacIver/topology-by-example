@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Spec
-public import TopologyByExample.Forcing.ProperIteration.Alternate
+public import TopologyByExample.Forcing.RandomTrees.Definable
 public import TopologyByExample.Forcing.RandomTrees.Stage
 public import TopologyByExample.Forcing.TreePoset.Iterand
 import TopologyByExample.Forcing.Boolean.Equality
-import TopologyByExample.Forcing.Boolean.Inclusion
-import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # The iterand of the poset for all good ideals

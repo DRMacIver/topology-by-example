@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.ReplyAgreement
+public import TopologyByExample.Forcing.Capture.Signs.Small.Prompts
 
 /-!
 # Acceptance implies the required sign laws

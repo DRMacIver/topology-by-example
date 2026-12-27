@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FarRelationRows.CopyRows
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.PartitionQSet.Partition
 public import TopologyByExample.Forcing.ProperPreservation.Model
-public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UnseparatedSteps.Iterate
-public import TopologyByExample.Forcing.FarRelationRows.CopyRows
-public import TopologyByExample.Forcing.FarRelationRows.CopyLines
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 
 /-!

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Start.Positive
 public import TopologyByExample.Forcing.Capture.Frame.Start.Bounds
+public import TopologyByExample.Forcing.Capture.Frame.Start.Positive
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 
 /-!
 # The initial trace properties

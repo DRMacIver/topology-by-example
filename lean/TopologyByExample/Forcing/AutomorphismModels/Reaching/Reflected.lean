@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.ReflectionFormulas
+public import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.Unpredictable.Relation
-import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 
 /-!
 # Stages to which an automorphism reflects with its local traces

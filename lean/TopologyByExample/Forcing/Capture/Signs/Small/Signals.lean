@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Program
 public import TopologyByExample.Forcing.Capture.Signs.Small.MakeArray
+public import TopologyByExample.Forcing.Capture.Signs.Small.Program
 public import TopologyByExample.Forcing.Capture.Signs.Small.Readout
-public import TopologyByExample.Forcing.Capture.Signs.Small.Evaluation
+public import TopologyByExample.Forcing.Capture.Signs.Small.Weight
 
 /-!
 # Coding coefficients and signs

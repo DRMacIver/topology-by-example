@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterMiller.Real
 public import TopologyByExample.Forcing.FilterMiller.PPoint
+public import TopologyByExample.Forcing.FilterMiller.Real
 import TopologyByExample.Forcing.FilterMiller.Reaping
-import TopologyByExample.Forcing.PPoint.LimitGenerate
 
 /-!
 # Stable reading of names for the forcing with big families

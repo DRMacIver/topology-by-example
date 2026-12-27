@@ -5,18 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-public import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.SequentialModels.FarCore
-import TopologyByExample.Forcing.SequentialModels.DenseFamilies
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.SequentialModels.FarCore
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.SouslinExtension.Sequences
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.PartitionTight.Closure
+import TopologyByExample.Forcing.SequentialModels.DenseFamilies
+import TopologyByExample.Forcing.SouslinExtension.Cardinals
+import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Free sequences of pairs in the extension by a Souslin tree

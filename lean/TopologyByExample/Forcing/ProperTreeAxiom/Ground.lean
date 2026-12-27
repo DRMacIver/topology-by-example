@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.SmallForcing
 public import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.SouslinPair.Coherent
+public import TopologyByExample.Forcing.ProperTreeAxiom.SmallForcing
 import TopologyByExample.Forcing.Examples.PFAModelCore
 import TopologyByExample.Forcing.Examples.SigmaCentredPart1
 

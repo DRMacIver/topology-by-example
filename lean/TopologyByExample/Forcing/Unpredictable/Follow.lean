@@ -6,15 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Limit
-public import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PPoint.LimitMaster
-import TopologyByExample.Forcing.Unpredictable.Relation
-import TopologyByExample.Forcing.Unpredictable.Translate
 import TopologyByExample.Forcing.Unpredictable.Trace
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Conditions which make the twin follow a generic filter on a submodel

@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.DiamondModels.SacksRead
 public import TopologyByExample.Forcing.DiamondModels.SacksSwap
 public import TopologyByExample.Forcing.FanGuessing.BlockReading
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # A function read from a generic filter of perfect trees

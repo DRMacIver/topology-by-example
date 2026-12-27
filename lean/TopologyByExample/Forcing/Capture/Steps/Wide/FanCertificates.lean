@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.RuleStamp
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FanTest
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GuideRowsLift
-public import TopologyByExample.Forcing.Capture.Signs.Small.SignedStation
-public import TopologyByExample.Forcing.Internal.Choose
 
 /-!
 # Choosing the signed filters of a fan

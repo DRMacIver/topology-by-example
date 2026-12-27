@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 public import TopologyByExample.Forcing.RestrictedMartin.Covers
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.SmallSplitting.CohenTree
+public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.RestrictedMartin.ClosedChain
 import TopologyByExample.Forcing.RestrictedMartin.CoverValues
+import TopologyByExample.Forcing.SmallSplitting.CohenTree
 
 /-!
 # Many subsets of `ω₁` below a ccc extension

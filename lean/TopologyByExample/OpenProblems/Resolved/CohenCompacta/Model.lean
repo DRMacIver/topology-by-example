@@ -5,11 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Density
 public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Cohen.AlephTwo
+public import TopologyByExample.Forcing.Constructible.Consequences
+public import TopologyByExample.Forcing.Sentences.Cardinals
+public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Density
 import TopologyByExample.Forcing.Proper.CountableCover
-import TopologyByExample.Forcing.AxiomConsistency
-import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # Simultaneous splitting after adding Cohen reals

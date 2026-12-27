@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Descent
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.ReadProjection
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Agreement
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Thin
 
 /-!
 # Patterns preserving positivity of a test

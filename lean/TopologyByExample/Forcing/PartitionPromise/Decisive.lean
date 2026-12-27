@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionPromise.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Poset
+public import TopologyByExample.Forcing.PartitionPromise.Poset
 public import TopologyByExample.Forcing.ProperIteration.Pic
-import TopologyByExample.Forcing.PartitionPromise.Fusion
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Decide
 public import TopologyByExample.Forcing.FilterMiller.Param
-import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+import TopologyByExample.Forcing.LaverHitting.Fusion
 
 /-!
 # Mathias forcing relative to a selective coideal is proper

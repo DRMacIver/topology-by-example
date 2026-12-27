@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Grid
+public import TopologyByExample.Forcing.Capture.Signs.Small.Records
+public import TopologyByExample.Forcing.Capture.Signs.Small.TableCheck
 
 /-!
 # Uniform selection of the probe arrays

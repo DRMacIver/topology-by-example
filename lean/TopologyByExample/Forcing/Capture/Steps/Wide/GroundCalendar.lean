@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Size
 public import TopologyByExample.Forcing.Capture.Steps.Wide.TaskBounds
-import TopologyByExample.Forcing.Capture.Iteration.Schedule.Repeat
 import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.Capture.Iteration.Schedule.Repeat
 
 /-!
 # Scheduling the two-step readings in the original ground

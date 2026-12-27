@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Spectral
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import TopologyByExample.Forcing.Capture.Signs.Small.Characters
 import Mathlib.Tactic.Linarith
 
 /-!

@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Params
+public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Layer007
 
 /-!
 # Localisation below one bound in extensions

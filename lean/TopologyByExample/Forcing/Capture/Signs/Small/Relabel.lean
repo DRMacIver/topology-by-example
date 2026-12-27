@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Initial
+public import TopologyByExample.Forcing.Capture.Signs.Small.Tagged
 
 /-!
 # Measurability of the label assignment

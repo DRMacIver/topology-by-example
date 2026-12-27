@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerQSet.Book
-public import TopologyByExample.Forcing.QSetIteration.Hit
+public import TopologyByExample.Forcing.MixedIteration.Rule
 
 /-!
 # Iterations computed from a list of relations

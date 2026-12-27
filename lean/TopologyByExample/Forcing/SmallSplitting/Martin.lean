@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.AddOmegaTwo.Poset
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer027
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # Martin's axiom at `ℵ₁` in extensions with no new `ω₁`-sequences

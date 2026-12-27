@@ -7,13 +7,11 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.IterationModels
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
-import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.DiamondModels.MillerSplit
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.JointProfiles.IterationPower
 import TopologyByExample.Forcing.DiamondModels.SacksSplit
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
+import TopologyByExample.Forcing.JointProfiles.IterationPower
+import TopologyByExample.Forcing.JointProfiles.Localization
 
 /-!
 # The splitting diamond with the profiles of the Miller and Sacks models

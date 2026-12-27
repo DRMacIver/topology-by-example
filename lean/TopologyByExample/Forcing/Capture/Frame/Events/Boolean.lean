@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Event
 public import TopologyByExample.Forcing.Boolean.Factorization.Relation
 public import TopologyByExample.Forcing.Boolean.Name
-public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
+public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
 
 /-!
 # Boolean semantics for open event codes

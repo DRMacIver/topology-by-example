@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.PreparationFamily
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GroundRecursion
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.ReadTest
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.GroundRecursion
 
 /-!
 # Coherent interpretation of all preceding rows

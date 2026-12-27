@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalCategory.Tukey
+public import TopologyByExample.Forcing.Cichon.Families.IdealDefs
+public import TopologyByExample.Forcing.Cichon.Families.Relation
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Boolean
 public import TopologyByExample.Forcing.Cichon.Reflection.Transfer
-public import TopologyByExample.Forcing.Cichon.Families.Ideal
 
 /-!
 # Reading meagre membership and inclusion in generic extensions

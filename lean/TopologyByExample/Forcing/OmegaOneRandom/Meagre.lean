@@ -9,25 +9,13 @@ public import TopologyByExample.Forcing.ColumnModels.RandomValues
 public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.OmegaOneRandom.Evaluation
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.MeasuredQSet.Codes
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Strings
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting
-import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
-import TopologyByExample.Forcing.RandomExtension.PartitionReading
 import TopologyByExample.Forcing.RandomSouslin.Random
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
-import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Cardinal invariants after adding at most `ℵ₁` random reals

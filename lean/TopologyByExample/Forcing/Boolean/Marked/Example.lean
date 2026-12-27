@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Marked.Product
-public import TopologyByExample.Forcing.Boolean.Marked.Power
-public import TopologyByExample.Forcing.Boolean.Marked.Certificate
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Example
 public import TopologyByExample.Forcing.Boolean.Joint.Observe
+public import TopologyByExample.Forcing.Boolean.Marked.Power
+public import TopologyByExample.Forcing.Boolean.Marked.Product
+public import TopologyByExample.Forcing.Boolean.Marked.Push
+public import TopologyByExample.Forcing.Boolean.Marked.Question
 
 /-!
 # A retained pair of names whose answer changes

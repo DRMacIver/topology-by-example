@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Truth
-public import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.CoherentTree.Antichains
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.Layer026
+import TopologyByExample.Forcing.HighSplitting.Select
 
 /-!
 # One node on every level of a Souslin tree

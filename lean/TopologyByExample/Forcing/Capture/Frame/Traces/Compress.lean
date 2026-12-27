@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Represent
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
 
 /-!

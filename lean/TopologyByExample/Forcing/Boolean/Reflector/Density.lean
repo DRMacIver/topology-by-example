@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Embedding.Families
+public import TopologyByExample.Forcing.Boolean.Embedding.Positive
 public import TopologyByExample.Forcing.Boolean.Reflector.Inverse
-public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
 
 /-!
 # Arrows inverted by positive Boolean completion

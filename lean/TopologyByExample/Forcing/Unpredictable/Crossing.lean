@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Unpredictable.Extension
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.Unpredictable.Trace
 
 /-!

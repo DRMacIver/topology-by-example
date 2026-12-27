@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Arrays
+public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
+public import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.PartitionForcing.Slalom
 
 /-!
 # Numbering finite alphabets in a transitive model

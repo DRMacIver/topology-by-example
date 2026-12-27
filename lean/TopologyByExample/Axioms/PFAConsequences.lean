@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.OCAReduction
 public import TopologyByExample.Axioms.Independence.PFA
-public import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+public import TopologyByExample.Axioms.OCAReduction
 
 /-!
 # Lean-level consequences of the Proper Forcing Axiom

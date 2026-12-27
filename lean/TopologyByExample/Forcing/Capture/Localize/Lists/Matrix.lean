@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.Arrays
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Cells
 
 /-!

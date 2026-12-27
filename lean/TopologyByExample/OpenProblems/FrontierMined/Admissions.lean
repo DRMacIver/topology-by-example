@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Cardinals.CoreCoverage
 public import TopologyByExample.Cardinals.TinyBundle003
-public import TopologyByExample.Forcing.Layer037
+public import TopologyByExample.Forcing.CountablePower.Sentence
+public import TopologyByExample.Forcing.LargeCardinals.SupercompactCardinals
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Theorems.BabelCubeRefinement

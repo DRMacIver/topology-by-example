@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Real
+public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import Mathlib.Order.Interval.Finset.Nat
+public import TopologyByExample.Forcing.Sequence.Binary
 import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.RandomTreeIteration.Runs
 
 /-!
 # Nowhere dense trees from a bounded function

@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.Combinatorial
 public import TopologyByExample.Forcing.ProperTreeAxiom.Cardinals
+public import TopologyByExample.Forcing.ProperTreeAxiom.Combinatorial
 public import TopologyByExample.Forcing.ProperTreeAxiom.Ground
 public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.Proper.Basic
+import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # The model of the proper forcing axiom for a coherent Souslin tree

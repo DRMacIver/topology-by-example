@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CohenGaps
+public import TopologyByExample.Forcing.Definability.PureBridges
+public import TopologyByExample.Forcing.Definability.PurePairs
+public import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # A definable set of successful Cohen conditions

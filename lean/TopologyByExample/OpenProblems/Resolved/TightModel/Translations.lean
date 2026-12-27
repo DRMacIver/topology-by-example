@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.BranchLadder
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.CoherentTree.Branches
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Level
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
 
 /-!
 # Finite patterns of translated nodes

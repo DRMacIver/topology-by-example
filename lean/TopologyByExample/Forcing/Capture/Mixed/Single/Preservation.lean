@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Limits
+public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Limit
+public import TopologyByExample.Forcing.Capture.Mixed.TraceQuiet.Quiet
 
 /-!
 # Simultaneous preservation in the mixed iteration

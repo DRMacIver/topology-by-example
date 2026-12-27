@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SequentialModels.CodedOrder
 public import TopologyByExample.Forcing.SequentialModels.FreeSteps
 public import TopologyByExample.Forcing.SymmetricSystems.FreeSequence
-import TopologyByExample.Forcing.SymmetricSystems.Size
-import TopologyByExample.Forcing.SequentialModels.SizeBound
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 import TopologyByExample.Forcing.Boolean.Extension
+import TopologyByExample.Forcing.SymmetricSystems.Size
 
 /-!
 # Preparing orders exist

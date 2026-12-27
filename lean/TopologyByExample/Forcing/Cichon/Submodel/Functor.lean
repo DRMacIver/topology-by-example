@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Submodel.Collapse
+public import TopologyByExample.Forcing.Boolean.Embedding.Composition
 public import TopologyByExample.Forcing.Cichon.Collapse.Poset
+public import TopologyByExample.Forcing.Cichon.Submodel.Collapse
 
 /-!
 # Coherence of collapsed embeddings

@@ -5,24 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Iterations
+public import TopologyByExample.Forcing.BoundedLocalization.Internal
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
-public import TopologyByExample.Forcing.JointProfiles.Localization
-public import TopologyByExample.Forcing.ProperModels.LimitStages
+public import TopologyByExample.Forcing.Bridge.SmallHitting
+public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
+public import TopologyByExample.Forcing.ProperModels.Assembly
+public import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.JointProfiles.NoPartition
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.Miller.PPoint
-import TopologyByExample.Forcing.MillerModels.CollapseModels
-import TopologyByExample.Forcing.MillerModels.Models
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.MillerModels.BigFamilyGrouping
+import TopologyByExample.Forcing.MillerModels.CollapseModels
 
 /-!
 # Miller grouping with full profiles

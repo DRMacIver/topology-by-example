@@ -5,23 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedMix
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.BoundedQSet.Avoid
+public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Constructible.DiamondStat
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.HittingRows.AvoidIteration
 import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.MillerModels.IterationGrouping
 import TopologyByExample.Forcing.PartitionForcing.Rows
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ReachingStages
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 
 /-!
 # Trivial automorphisms with an uncountable `Q`-set and `𝔡 = non(ℳ) = ℵ₁`

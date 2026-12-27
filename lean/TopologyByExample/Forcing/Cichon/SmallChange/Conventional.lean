@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Families.Change
+public import TopologyByExample.Forcing.Cichon.InternalCategory.TreeNon
 public import TopologyByExample.Forcing.Cichon.SmallChange.Bits
 public import TopologyByExample.Forcing.Cichon.SmallChange.Charts
 

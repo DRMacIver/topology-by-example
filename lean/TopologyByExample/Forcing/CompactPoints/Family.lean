@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.CompactPoints.Adherence
+public import TopologyByExample.Forcing.CompactPoints.Internal
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The list of points of a sequentially compact family

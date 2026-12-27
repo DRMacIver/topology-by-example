@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Fibres.Joint
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Product
+public import TopologyByExample.Forcing.Capture.Frame.Fibres.Last
 
 /-!
 # Uniform last-coordinate witnesses in a joint test

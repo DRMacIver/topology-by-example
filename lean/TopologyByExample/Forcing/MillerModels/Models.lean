@@ -10,20 +10,11 @@ public import TopologyByExample.Forcing.MillerModels.Souslin
 public import TopologyByExample.Forcing.MillerModels.SouslinHitting
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.CoherentTree.Models
-import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Laver.Splitting
-import TopologyByExample.Forcing.LaverHitting.Model
-import TopologyByExample.Forcing.Miller.Model
-import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.MillerModels.Grouping
-import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Miller's principles and small hitting families with full profiles

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Alephs.Master
 public import TopologyByExample.Forcing.Cichon.Alephs.Spacing
-public import TopologyByExample.Forcing.Cichon.Alephs.Criterion
 public import TopologyByExample.Forcing.Cichon.SmallChange.Profile
 
 /-!

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.IndexedEval
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.ProjectedLabels
 
 /-!

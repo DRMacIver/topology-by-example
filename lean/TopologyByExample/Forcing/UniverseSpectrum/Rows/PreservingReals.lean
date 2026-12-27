@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Preserving
-import TopologyByExample.Forcing.Bridge.BorelIn
 import TopologyByExample.Forcing.FilterMiller.Model
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.Mathias.Model
-import TopologyByExample.Forcing.Miller.Category
 import TopologyByExample.Forcing.Miller.Uniformity
 import TopologyByExample.Forcing.Universe.Splitting
 

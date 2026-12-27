@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Run
 public import TopologyByExample.Forcing.Capture.Signs.Small.Pledge
 
 /-!

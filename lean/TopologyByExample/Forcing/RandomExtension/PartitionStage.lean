@@ -6,14 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomExtension.PartitionReading
-import TopologyByExample.Forcing.PPoint.Recursion
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Internal.HTheta
+import TopologyByExample.Forcing.PPoint.Recursion
 
 /-!
 # A sequence of disjoint closed sets chosen by recursion

@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.CreatureTower.Borel
 public import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.CreatureTower.Bounds
-import TopologyByExample.Forcing.CreatureTower.Decode
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

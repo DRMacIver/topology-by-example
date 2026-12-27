@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Guides.Task
+public import TopologyByExample.Forcing.Capture.Frame.Base.Tasks
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 
 /-!
 # Recursion with requests depending on the current state

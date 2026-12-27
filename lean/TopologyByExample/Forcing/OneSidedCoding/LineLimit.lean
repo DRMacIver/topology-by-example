@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.OneSidedCoding.LineRun
 public import TopologyByExample.Forcing.OneSidedCoding.Rows
-import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # The limit of the stages for the one-sided coding

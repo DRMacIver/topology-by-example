@@ -6,8 +6,9 @@ Authors: Deklan Webster
 module
 
 
+public import TopologyByExample.Forcing.HighSplitting.Select
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Outer
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.SpacePic
-public import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # Inner limits below the common height

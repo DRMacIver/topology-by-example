@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Interval
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Size
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
+public import TopologyByExample.Forcing.Internal.CountableSubsets
 
 /-!
 # Entries and guides in the coherent iteration

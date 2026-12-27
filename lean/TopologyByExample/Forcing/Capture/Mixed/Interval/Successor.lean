@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Interval.Extend
 public import TopologyByExample.Forcing.Capture.Mixed.Interval.Mark
+public import TopologyByExample.Forcing.Capture.Mixed.Interval.Transport
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Advance
 
 /-!
 # The tower assertion at successor stages

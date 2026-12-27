@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.ProperModels.Cohen
-import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting

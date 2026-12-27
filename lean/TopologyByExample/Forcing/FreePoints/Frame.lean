@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FreePoints.Collapse
+public import TopologyByExample.Forcing.FreePoints.Partners
 public import TopologyByExample.Forcing.FreePoints.SmallNames
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
 public import TopologyByExample.Forcing.LadderRows.TwoIterands
-public import TopologyByExample.Forcing.FreePoints.Partners
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.HitSystems.SmallTree
+import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.FreePoints.Iterand
-import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.ProperIteration.Alternate
+import TopologyByExample.Forcing.HitSystems.SmallTree
 
 /-!
 # Profiles in which point families have uncountable free sets

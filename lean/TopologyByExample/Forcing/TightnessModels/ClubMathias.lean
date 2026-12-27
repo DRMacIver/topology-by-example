@@ -5,24 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
-import TopologyByExample.Forcing.CreatureModel.Instance
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.Laver.Souslin
-import TopologyByExample.Forcing.Mathias.Basic
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.TightnessModels.ClubMeasured
 import TopologyByExample.Forcing.Mathias.Souslin
-import TopologyByExample.Forcing.BoundedQSet.Separate
-import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.TightnessModels.FamilyTasks
+import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.TightnessModels.ClubMeasured
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Uniformising towers with an uncountable `Q`-set, Borel's conjecture and large `𝔰`

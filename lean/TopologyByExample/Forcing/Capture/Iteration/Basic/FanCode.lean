@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Guide
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Basic
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Guide
 
 /-!
 # Uniform codes for node-dependent ultrafilters

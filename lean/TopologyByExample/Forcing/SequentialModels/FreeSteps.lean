@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SequentialModels.FreeFormula
-public import TopologyByExample.Forcing.SequentialModels.CodedOrder
+public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
+public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
 public import TopologyByExample.Forcing.SequentialModels.MartinIterand
-import TopologyByExample.Forcing.Boolean.Inclusion
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Total.Density
+import TopologyByExample.Forcing.Boolean.Language
 import TopologyByExample.Forcing.FormulaMeta.Forcing
+import TopologyByExample.Forcing.FormulaMeta.Lib
 
 /-!
 # A density bound from existence in every extension

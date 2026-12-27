@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Ultrafilter
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Nonempty traces with nonempty limits

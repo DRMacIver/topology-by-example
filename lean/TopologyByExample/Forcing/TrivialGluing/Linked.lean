@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.TrivialGluing.Separable
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.RandomTreeIteration.Copy
-import TopologyByExample.Forcing.Proper.Basic
 
 /-!
 # `σ`-linked posets preserve escaping pairs

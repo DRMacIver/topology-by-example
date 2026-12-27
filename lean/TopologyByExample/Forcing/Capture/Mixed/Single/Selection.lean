@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
+public import TopologyByExample.Forcing.Capture.Mixed.Interval.Choose
+public import TopologyByExample.Forcing.Capture.Mixed.Masters.Reflection
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Product
-public import TopologyByExample.Forcing.Capture.Mixed.Single.Decisions
-public import TopologyByExample.Forcing.Capture.Mixed.Walk.Move
 
 /-!
 # Meeting one task inside the model

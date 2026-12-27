@@ -5,31 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 public import TopologyByExample.Axioms.Independence.Witnesses
-public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Theorems.QSetExtent
-public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.ProperIteration.Iterands
+public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
+public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
+import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.MergeTests
+import TopologyByExample.Forcing.RandomGuess.Final
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
-import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UnseparatedSteps.Iterate
-import TopologyByExample.Forcing.HitSystems.SmallTree
-import TopologyByExample.Forcing.UnseparatedSteps.CodePairs
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.RandomGuess.Model
-import TopologyByExample.Forcing.AutomorphismModels.Silver.StepMathiasRow
-import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 import TopologyByExample.Forcing.UnseparatedSteps.CodingRow
-import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 
 /-!
 # Free sequences with an uncountable `Q`-set and `non(ℳ) < 𝔡`

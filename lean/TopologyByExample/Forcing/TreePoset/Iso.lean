@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Main
 public import TopologyByExample.Forcing.ProperIteration.Pic
+public import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # Isomorphisms of submodels acting on nodes and conditions

@@ -8,10 +8,8 @@ module
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.Examples.BucketDGCH
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.FilledTowers.Exists
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # An iteration of tower forcings which satisfies Martin's axiom

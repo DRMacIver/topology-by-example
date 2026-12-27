@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.AnswerSeeds
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.CoverCuts
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Bounded
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Later
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.SeededCompletion
 
 /-!
 # A common sequence of cuts for a graph

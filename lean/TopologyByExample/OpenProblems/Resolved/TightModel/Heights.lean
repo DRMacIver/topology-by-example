@@ -5,8 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.HighSplitting.Select
+public import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Insert
-import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
 
 /-!

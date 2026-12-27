@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Proper
-public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.CreatureQSet.Decide
 
 /-!
 # Souslin trees and the poset of trees

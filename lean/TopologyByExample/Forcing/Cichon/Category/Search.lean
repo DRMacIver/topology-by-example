@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Category.Read
 public import Mathlib.Data.Finset.Lattice.Fold
+public import TopologyByExample.Forcing.Cichon.Category.Simple
 
 /-!
 # Encoding and searching countable choices

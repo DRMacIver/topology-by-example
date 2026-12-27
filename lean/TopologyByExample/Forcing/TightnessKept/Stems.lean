@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.HechlerQSet.Poset
 public import TopologyByExample.Forcing.RandomTreeIteration.Copy
 public import TopologyByExample.Forcing.TightnessKept.Iterate
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Inseparable steps and posets of stems with side conditions

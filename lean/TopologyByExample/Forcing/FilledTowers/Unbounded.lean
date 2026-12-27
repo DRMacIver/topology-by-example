@@ -6,13 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Stage
-public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.FilledTowers.CatchStep
-import TopologyByExample.Forcing.CanjarIteration.Book
 import TopologyByExample.Forcing.CanjarQSet.Iteration
-import TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.FilledTowers.CatchStep
 
 /-!
 # Mixed iterations keep a family unbounded with labels

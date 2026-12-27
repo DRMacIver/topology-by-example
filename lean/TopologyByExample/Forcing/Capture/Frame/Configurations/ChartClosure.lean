@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Charts
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Support
 
 /-!
 # Countability and induction for charts

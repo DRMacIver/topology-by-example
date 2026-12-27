@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionStep
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Classes
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Guide
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 
 /-!
 # The common part of the specification of the iterand

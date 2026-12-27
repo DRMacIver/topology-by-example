@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Ordinals
 public import TopologyByExample.Forcing.Bridge.AgreementIn
 public import TopologyByExample.Theorems.BorelAgreement
-public import TopologyByExample.Forcing.Layer011
 
 /-!
 # Sparse agreement in the ambient universe

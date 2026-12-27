@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Union
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Bounded
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Later
+public import TopologyByExample.Forcing.Capture.Localize.Words.Phrase
 
 /-!
 # Reading a word on countably many cuts of a limit

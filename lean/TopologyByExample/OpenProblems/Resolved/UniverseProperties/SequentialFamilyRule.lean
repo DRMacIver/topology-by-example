@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
-public import TopologyByExample.Forcing.FilterLaver.Internal
+public import TopologyByExample.Theorems.SequentialFamilies.Principle
 
 /-!
 # The filling principle implies the universe property `N`

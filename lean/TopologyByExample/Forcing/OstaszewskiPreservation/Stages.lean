@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Keep
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.SubOstaszewski.Iteration
+public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.HechlerIteration.Cond
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.SubOstaszewski.Iteration
 
 /-!
 # Iterations whose stages keep a dense system

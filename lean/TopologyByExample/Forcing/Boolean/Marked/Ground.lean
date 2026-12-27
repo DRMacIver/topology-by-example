@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Marked.Boolean
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Replay
-public import TopologyByExample.Forcing.Boolean.ChangeGround.Naturality
+public import TopologyByExample.Forcing.Boolean.Marked.Boolean
 
 /-!
 # Changing the ground of a marked presentation

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Terms
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
 
 /-!
 # Defining a uniform term by membership

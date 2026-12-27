@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Across
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Decisions
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Models
 
 /-!

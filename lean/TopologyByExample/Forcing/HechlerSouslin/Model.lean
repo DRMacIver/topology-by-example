@@ -5,24 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerSouslin.Trees
-public import TopologyByExample.Forcing.HechlerSouslin.Book
 public import TopologyByExample.Forcing.HechlerIteration.Ground
-public import TopologyByExample.Forcing.SouslinExtension.Profile
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+public import TopologyByExample.Forcing.HechlerSouslin.Book
+public import TopologyByExample.Forcing.HechlerSouslin.Trees
+public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerSouslin.Preserve
 import TopologyByExample.Forcing.HechlerSouslin.Stages
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.SouslinExtension.QSet
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # Souslin's hypothesis with a small splitting number and a large bounding number

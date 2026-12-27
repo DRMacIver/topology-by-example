@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.Oracle
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Early
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Activated
-import TopologyByExample.Forcing.ProperModels.LimitStages
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Oracle
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Scheduled
 
 /-!
 # Numberings of the bounded-support conditions

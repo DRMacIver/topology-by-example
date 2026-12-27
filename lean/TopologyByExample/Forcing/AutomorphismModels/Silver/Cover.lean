@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Conditions
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.AutomorphismModels.Silver.Trace
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 

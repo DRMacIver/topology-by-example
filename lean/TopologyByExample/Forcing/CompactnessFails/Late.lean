@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Stage
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.Combinatorics.Club
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

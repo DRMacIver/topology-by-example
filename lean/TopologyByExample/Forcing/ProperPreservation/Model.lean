@@ -5,15 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
-public import TopologyByExample.Forcing.ProperModels.Reals
-public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.ProperIteration.Iterands
+public import TopologyByExample.Forcing.ProperModels.TreeIterand
+public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Laver.TreeFusion
 import TopologyByExample.Forcing.Miller.TreeFusion
 import TopologyByExample.Forcing.ProperPreservation.Category
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!
 # The Laver property of alternating iterations

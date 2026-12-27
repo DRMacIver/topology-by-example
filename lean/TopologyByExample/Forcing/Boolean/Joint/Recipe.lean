@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Builds
 public import TopologyByExample.Forcing.Boolean.Joint.Canonical
 public import TopologyByExample.Forcing.Boolean.Joint.Strict
-public import TopologyByExample.Forcing.Boolean.Steps
 
 /-!
 # Turning a joint certificate into a recipe

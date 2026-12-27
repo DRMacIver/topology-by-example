@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Tail
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Transport
 public import TopologyByExample.Forcing.Capture.Mixed.Joint.Cuts
-public import TopologyByExample.Forcing.Capture.Mixed.Joint.Decompose
-public import TopologyByExample.Forcing.Capture.Mixed.Transition.Guides
-public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Small
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Size
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.NoNew
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Marking
+public import TopologyByExample.Forcing.CoherentTree.Iteration
 
 /-!
 # The guided horizontal chain

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Height
+public import TopologyByExample.Forcing.Capture.Signs.Small.Origin
 public import TopologyByExample.Forcing.Capture.Signs.Small.PointRows
 
 /-!

@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
 public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Dense
+public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Long
+public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Samples
 
 /-!
 # Boundedness of the model conditions and dense traces at long limits

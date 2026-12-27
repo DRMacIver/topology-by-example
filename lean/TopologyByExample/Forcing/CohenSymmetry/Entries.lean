@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Maps
+public import TopologyByExample.Forcing.CohenSymmetry.Coding
+public import TopologyByExample.Forcing.CohenSymmetry.Statement
 
 /-!
 # Reading and writing pairs of columns

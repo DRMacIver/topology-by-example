@@ -6,13 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.BoundedQSet.NoSouslin
+import TopologyByExample.Forcing.BoundedQSet.Iterate
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
-import TopologyByExample.Forcing.TightnessModels.Iterate
 import TopologyByExample.Forcing.JointProfiles.QSets
+import TopologyByExample.Forcing.PartitionForcing.Cardinals
+import TopologyByExample.Forcing.TightnessModels.Iterate
 
 /-!
 # Uniformising towers with an uncountable `Q`-set and `𝔡 = ℵ₁`

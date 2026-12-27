@@ -10,12 +10,10 @@ public import TopologyByExample.Forcing.MixedIteration.Book
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.Listing
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.Sequence.Binary
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # An uncountable `Q`-set from the avoiding posets

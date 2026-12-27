@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Slalom
 public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionForcing.Slalom
+import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Sequence.Binary
-import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 # Nowhere dense sets and the slalom property

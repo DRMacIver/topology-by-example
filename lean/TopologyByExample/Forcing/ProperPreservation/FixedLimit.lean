@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitCompare
+public import TopologyByExample.Forcing.PPoint.LimitPairs
 public import TopologyByExample.Forcing.ProperPreservation.FixedName
-public import TopologyByExample.Forcing.SouslinFree.Countable.Limit
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!

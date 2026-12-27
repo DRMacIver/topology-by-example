@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.PFAModelCore
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!
 # Posets which keep a property of a set

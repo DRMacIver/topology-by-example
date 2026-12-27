@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
-public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Stamp
-import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # The signs are good for every cone station of the model

@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HitSystems.FullTests
 public import TopologyByExample.Forcing.CreatureQSet.Proper
+public import TopologyByExample.Forcing.HitSystems.FullTests
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # Full systems and the poset of trees with big sets of labels

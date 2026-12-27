@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.ProperIteration.Pic
-import TopologyByExample.Forcing.Iteration.ValuationGraph
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Unpredictable.GoodModel
 
 /-!

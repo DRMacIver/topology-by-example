@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Commute
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.NoNew
 
 /-!
 # Pattern orders on intervals

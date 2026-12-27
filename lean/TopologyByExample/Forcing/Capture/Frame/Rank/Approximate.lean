@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Thin
-public import TopologyByExample.Forcing.PPoint.Recursion
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reflection
 
 /-!
 # Iterating a definable operator through the countable ordinals

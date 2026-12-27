@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 public import TopologyByExample.Forcing.Capture.Frame.Base.QPieces
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
+public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.Forcing.CohenSymmetry.Finite
 public import TopologyByExample.Forcing.Internal.DependentChoice
 

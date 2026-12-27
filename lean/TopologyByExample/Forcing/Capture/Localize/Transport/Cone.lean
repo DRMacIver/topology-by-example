@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Local
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Local
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Rows
 
 /-!
 # A common cone for all rows

@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PPoint.LimitMaster
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.SuppliedRates.Large
 
 /-!

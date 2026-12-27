@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Internal
 public import TopologyByExample.Forcing.Boolean.Trace
 
 /-!

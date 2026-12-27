@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerQSet.Step
 public import TopologyByExample.Forcing.AlphaModels.StemFair
+public import TopologyByExample.Forcing.HechlerQSet.Step
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Avoiding an ideal keeps fair sequences

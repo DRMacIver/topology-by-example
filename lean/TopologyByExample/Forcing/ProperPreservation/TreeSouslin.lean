@@ -6,13 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.Recursion
 
 /-!
 # Tree forcings which preserve Souslin trees

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.OstaszewskiModels.Rows
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.SubOstaszewski.Space
-public import TopologyByExample.Theorems.SubOstaszewski.System
-public import TopologyByExample.Forcing.OstaszewskiModels.Rows
 
 /-!
 # A guessing principle for finite sets and countably compact sub-Ostaszewski spaces

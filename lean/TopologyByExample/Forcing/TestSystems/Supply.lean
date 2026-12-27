@@ -6,20 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TestSystems.Successor
-import TopologyByExample.Forcing.TestSystems.TotallyProper
-import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.TestSystems.Names
-import TopologyByExample.Forcing.TestSystems.Quotient
-import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.TestSystems.Stages
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.FilterMiller.Param
-import TopologyByExample.Forcing.LaverHitting.Successor
-import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # Good submodels for a set of rates at all stages of an iteration

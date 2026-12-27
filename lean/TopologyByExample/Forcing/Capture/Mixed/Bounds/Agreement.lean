@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Long
-public import TopologyByExample.Forcing.NoNewReals.Transfer
+public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Extension
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Generic
 public import TopologyByExample.Forcing.NoNewReals.Codes
+public import TopologyByExample.Forcing.NoNewReals.Transfer
 
 /-!
 # Truth on a countable elementary model from an earlier cut

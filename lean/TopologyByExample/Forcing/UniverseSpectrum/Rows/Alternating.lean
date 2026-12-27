@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Collapse
 public import TopologyByExample.Forcing.ProperModels.Assembly
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Collapse
 import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 
 /-!

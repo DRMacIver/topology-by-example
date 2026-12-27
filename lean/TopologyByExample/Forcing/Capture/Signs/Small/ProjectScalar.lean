@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.FilterLimits
+public import TopologyByExample.Forcing.Boolean.TruthFilter
 public import TopologyByExample.Forcing.Capture.Signs.Small.RatioLimit
 
 /-!

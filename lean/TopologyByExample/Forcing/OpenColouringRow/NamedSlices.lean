@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.Examples.OCAModel
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.HechlerSouslin.Colour
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.CountableCover
 import TopologyByExample.Forcing.SouslinExtension.Basic

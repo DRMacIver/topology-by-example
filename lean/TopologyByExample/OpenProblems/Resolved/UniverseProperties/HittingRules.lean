@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
-import TopologyByExample.Forcing.MillerModels.NullHitting
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MengerAlphaRules
+import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 
 /-!
 # Topological properties of universes: small hitting and the covering number of the null ideal

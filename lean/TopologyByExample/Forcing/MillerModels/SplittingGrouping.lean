@@ -7,14 +7,10 @@ module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
-import TopologyByExample.Forcing.SplittingCompacta.Extension
+import TopologyByExample.Forcing.Cardinals.Powerset
 import TopologyByExample.Forcing.FilterMiller.Calculus
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.SplittingCompacta.Extension
 
 /-!
 # Miller grouping fails with splitting reals with supports

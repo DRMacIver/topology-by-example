@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.SequentialModels.NamedOrder
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.LaverHitting.Names
 import TopologyByExample.Forcing.QSetIteration.Truth
 

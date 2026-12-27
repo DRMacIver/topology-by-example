@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
-public import TopologyByExample.Forcing.HechlerQSet.Poset
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.CompactnessFails.WideRecursion
-import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Iterations whose iterands depend on listed names

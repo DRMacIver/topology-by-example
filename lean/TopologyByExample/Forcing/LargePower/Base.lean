@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart1
 
 /-!
 # Grounds with diamond and a large power of `ω₁`

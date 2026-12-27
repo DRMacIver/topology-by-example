@@ -5,15 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import Mathlib.Data.Set.Card
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Set.Finite.Powerset
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!

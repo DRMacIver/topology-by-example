@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SmallSplitting.Reaping
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # A closed sentence for the reaping number being the continuum

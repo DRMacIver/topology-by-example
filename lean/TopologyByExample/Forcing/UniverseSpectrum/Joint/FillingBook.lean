@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingValues
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
 import TopologyByExample.Forcing.MixedIteration.Base
-import TopologyByExample.Forcing.MixedIteration.Posets
 
 /-!
 # The filtered iteration for Martin's axiom for filling posets

@@ -5,18 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.OpenColouringRow.ColourStages
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.Layer007
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.HereditaryRows.ListedBook
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.CoherentTree.Poset
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerSouslin.Stages
 
 /-!
 # Martin's axiom for the posets which keep two colouring posets ccc

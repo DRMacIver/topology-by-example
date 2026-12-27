@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Duties
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Law
 
 /-!
 # A model and its cofinal cuts in the mixed iteration

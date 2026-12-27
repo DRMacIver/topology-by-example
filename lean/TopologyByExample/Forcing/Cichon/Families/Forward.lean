@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Families.Subsets
+public import TopologyByExample.Forcing.Cichon.Localization.ReadReal
 
 /-!
 # Internal graphs of visible families

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.ClosedPartition.Family
-import TopologyByExample.Forcing.Examples.RandomModel
+public import TopologyByExample.Forcing.Examples.CichonInternal
 
 /-!
 # A partition of the Cantor set into `ℵ₁` closed sets without the continuum hypothesis

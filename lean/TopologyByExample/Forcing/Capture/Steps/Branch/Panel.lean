@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Borel
-public import TopologyByExample.Forcing.Capture.Frame.Start.Fibres
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Family
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Requested
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Regions
 
 /-!
 # Indexing the guides for a tree

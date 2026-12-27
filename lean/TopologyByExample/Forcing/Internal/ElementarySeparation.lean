@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Submodels.Elementary
 
 /-!
 # Bounded separation in elementary submodels of H(θ)

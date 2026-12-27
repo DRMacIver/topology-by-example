@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.ProperModels.Bounded
 public import TopologyByExample.Forcing.SilverModels.Fusion
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!

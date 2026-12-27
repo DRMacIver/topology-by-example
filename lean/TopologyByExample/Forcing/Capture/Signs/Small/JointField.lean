@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.AlphabetLimits
-public import TopologyByExample.Forcing.Capture.Signs.Small.VariableCode
+public import TopologyByExample.Forcing.Capture.Signs.Small.RatioLimit
 public import TopologyByExample.Forcing.Capture.Signs.Small.ResidualCode
+public import TopologyByExample.Forcing.Capture.Signs.Small.VariableCode
 
 /-!
 # Projecting a joint field of series

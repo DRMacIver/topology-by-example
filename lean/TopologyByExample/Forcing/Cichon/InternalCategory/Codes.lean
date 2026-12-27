@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Category.Codes
 public import Mathlib.Data.Nat.Pairing
+public import TopologyByExample.Forcing.Cichon.Category.Words
 
 /-!
 # A real code for a sequence of dense open sets

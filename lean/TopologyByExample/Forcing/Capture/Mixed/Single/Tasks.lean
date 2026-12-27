@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Duties
+public import TopologyByExample.Forcing.Capture.Mixed.Single.Selection
+public import TopologyByExample.Forcing.Capture.Mixed.Walk.Move
 
 /-!
 # Solving the tasks at successive cuts

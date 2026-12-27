@@ -6,12 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.Internal.CountableSubsets
-public import TopologyByExample.Forcing.Layer018
-public import TopologyByExample.Forcing.Layer023
-public import TopologyByExample.Forcing.Layer028
 
 /-!
 # Wide `ω₂` catalog and cofinal calendar bookkeeping

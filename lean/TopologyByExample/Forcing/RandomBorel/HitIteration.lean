@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperPreservation.Model
 public import TopologyByExample.Forcing.RandomBorel.HitThin
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
+import TopologyByExample.Forcing.ProperPreservation.BoundedReals
 import TopologyByExample.Forcing.RandomBorel.HitLaver
-import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # Sparse hit relations in the Laver model

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Ground
+public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.HechlerIteration.Cond
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.Sequence.Binary
 

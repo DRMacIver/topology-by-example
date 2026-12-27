@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.CodeGood
-public import TopologyByExample.Forcing.RandomGuess.CodeProper
-public import TopologyByExample.Forcing.TestSystems.Names
+public import TopologyByExample.Forcing.RandomGuess.CodeRead
 
 /-!
 # The names of a submodel

@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.Axiom
+public import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 import TopologyByExample.Forcing.SequentialModels.FreeCriterion
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 
 /-!
 # Free sequences from filters

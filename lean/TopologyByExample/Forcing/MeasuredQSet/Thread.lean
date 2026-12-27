@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredQSet.Fuse
 public import TopologyByExample.Forcing.MeasuredQSet.GoodArith
+public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PointKept.Fix
-import TopologyByExample.Forcing.TestSystems.Merge
-import TopologyByExample.Forcing.RandomGuess.System
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # The limit of a sequence of good steps

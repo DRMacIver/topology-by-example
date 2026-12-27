@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Formula
 public import TopologyByExample.Forcing.SilverModels.Poset
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
 
 /-!
 # Silver forcing with small names

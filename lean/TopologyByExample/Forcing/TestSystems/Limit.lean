@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
+public import TopologyByExample.Forcing.TestSystems.Merge
 public import TopologyByExample.Forcing.TestSystems.Stages
 import Mathlib.Order.Filter.Cofinite
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!

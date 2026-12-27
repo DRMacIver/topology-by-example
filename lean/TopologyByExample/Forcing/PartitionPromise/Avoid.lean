@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionPromise.Catch
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionPromise.Catch
 import TopologyByExample.Forcing.PartitionForcing.Rows
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Point-countable families omit points after the iteration

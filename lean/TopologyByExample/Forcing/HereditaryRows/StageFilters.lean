@@ -6,16 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HereditaryRows.CompanionBook
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.HereditaryRows.FreeReduction
-import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.QSetIteration.Apply
-import TopologyByExample.Forcing.SouslinFree.Model
-import TopologyByExample.Forcing.ProperIteration.Alternate
 import TopologyByExample.Forcing.MixedIteration.Souslin
+import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
+import TopologyByExample.Forcing.ProperIteration.Alternate
+import TopologyByExample.Forcing.SouslinFree.Model
 
 /-!
 # Generic filters of the stages

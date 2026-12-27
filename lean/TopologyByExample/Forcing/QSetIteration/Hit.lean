@@ -7,12 +7,9 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 public import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.Internal.NameSubset
 import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Every relation of the class is used

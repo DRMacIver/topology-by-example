@@ -7,10 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.ApproximationSteps
 public import TopologyByExample.Forcing.CompactLSpaces.Transfer
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.NoNewReals.Main
-import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.NoNewReals.Successor
 
 /-!
 # Compact L-spaces in iterations

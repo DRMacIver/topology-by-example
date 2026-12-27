@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigurationReading
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Algebra
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.TupleTests
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Filter
 
 /-!
 # Countable quantifiers on jointly Borel cone predicates

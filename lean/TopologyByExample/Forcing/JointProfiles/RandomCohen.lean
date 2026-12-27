@@ -5,20 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomExtension.Borel
-public import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 public import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
+public import TopologyByExample.Forcing.RandomSouslin.Models
 import TopologyByExample.Forcing.RandomExtension.Partition
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.RandomExtension.Model
-import TopologyByExample.Forcing.RandomSouslin.Models
 
 /-!
 # Cohen and random extensions with their profiles

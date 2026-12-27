@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Preserve
-public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Sequences which hit all large sets of natural numbers

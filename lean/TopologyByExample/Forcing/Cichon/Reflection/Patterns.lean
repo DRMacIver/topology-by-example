@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.ExactForcing
+public import TopologyByExample.Forcing.Cichon.Reflection.Sentence
 public import TopologyByExample.Forcing.Cichon.Reflection.Steps
 
 /-!

@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Table
 public import TopologyByExample.Forcing.PointKept.Meaning
 import TopologyByExample.Forcing.CreatureQSet.Proper
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of good steps

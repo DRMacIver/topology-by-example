@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Cardinals.Regular
 
 /-!
 # Extensions with no new short sequences

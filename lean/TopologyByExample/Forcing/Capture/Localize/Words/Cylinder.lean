@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Borel.Segments
-public import TopologyByExample.Forcing.Capture.Localize.Lists.Pure
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Operator
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Ignoring
 
 /-!
 # Events ignoring the pattern factor

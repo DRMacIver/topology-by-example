@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Evaluation
-public import TopologyByExample.Forcing.Boolean.Dense
 public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 
 /-!

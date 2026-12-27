@@ -7,10 +7,9 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.RandomSouslin.Points
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.CreatureQSet.Thin
+public import TopologyByExample.Forcing.Souslin.Levels
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 

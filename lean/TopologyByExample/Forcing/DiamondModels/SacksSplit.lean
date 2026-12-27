@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.DiamondModels.Iteration
-public import TopologyByExample.Forcing.Sacks.Spec
 public import TopologyByExample.Forcing.DiamondModels.SacksRead
+public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Forcing.ConvergenceModels.IterationModels
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.DiamondModels.Category
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.DiamondModels.SacksSwap
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # The splitting diamond in the Sacks model

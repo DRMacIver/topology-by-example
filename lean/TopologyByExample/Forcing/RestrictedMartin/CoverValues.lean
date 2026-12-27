@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.BorelIn
-public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 public import TopologyByExample.Forcing.LargeMASplitting.Splitting
-public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.RestrictedMartin.Covers
+public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!

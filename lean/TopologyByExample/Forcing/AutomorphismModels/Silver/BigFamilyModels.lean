@@ -5,22 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.FilterMiller.Model
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
-import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.ProperModels.BigFamilyRows
-import TopologyByExample.Forcing.ProperModels.Cohen
-import TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.ProperModels.Subgraphs
+import TopologyByExample.Forcing.TrivialInPowerRows.BigFamilyEscape
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
-import TopologyByExample.Forcing.TrivialInPowerRows.BigFamilyEscape
 
 /-!
 # Trivial automorphisms with the forcing with big families

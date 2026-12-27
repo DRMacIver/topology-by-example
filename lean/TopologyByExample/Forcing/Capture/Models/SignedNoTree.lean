@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Models.QSetNoTree
 public import TopologyByExample.Forcing.Capture.Signs.Stages.AllCuts
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeStep
 public import TopologyByExample.Forcing.Capture.Signs.Stages.FanStep

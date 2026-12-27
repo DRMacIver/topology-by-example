@@ -6,14 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
-public import TopologyByExample.Forcing.PartitionPromise.Iterand
-public import TopologyByExample.Forcing.Unpredictable.Trees
 public import TopologyByExample.Forcing.Unpredictable.LocalSwap
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionPromise.Definable
-import TopologyByExample.Forcing.PartitionPromise.NewPoint
-import TopologyByExample.Forcing.RandomGuess.System
+public import TopologyByExample.Forcing.Unpredictable.Trees
 
 /-!
 # The unpredictability principle in the models with promises

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
+public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recipe
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Pairs
 
 /-!
 # A common bound for parameters of the horizontal extensions

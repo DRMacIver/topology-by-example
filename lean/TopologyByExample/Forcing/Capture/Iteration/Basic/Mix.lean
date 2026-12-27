@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Language
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Nice
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
 
 /-!
 # The maximum principle for uniform requirements

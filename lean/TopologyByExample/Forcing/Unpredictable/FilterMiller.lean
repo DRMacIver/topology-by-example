@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
+public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.Unpredictable.LocalSwap
 import TopologyByExample.Forcing.Unpredictable.Trees
 

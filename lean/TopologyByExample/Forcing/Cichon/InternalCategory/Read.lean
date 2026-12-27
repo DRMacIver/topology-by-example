@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Category.Codes
 public import TopologyByExample.Forcing.Cichon.InternalCategory.Codes
 
 /-!

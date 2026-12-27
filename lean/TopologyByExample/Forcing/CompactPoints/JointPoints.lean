@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactPoints.Reflect
 public import TopologyByExample.Forcing.CompactPoints.Family
+public import TopologyByExample.Forcing.CompactPoints.Reflect
 public import TopologyByExample.Forcing.FarRelationRows.Joint
 import TopologyByExample.Forcing.FarRelationRows.Alternation
-import TopologyByExample.Forcing.ProperIteration.Stages
 
 /-!
 # Sequentially compact families and an iterand at the limit stages

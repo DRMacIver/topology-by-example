@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalCategory.Recode
 public import TopologyByExample.Forcing.Cichon.Families.Small
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Recode
+public import TopologyByExample.Forcing.Examples.CichonInternal
 
 /-!
 # The block map on internal points

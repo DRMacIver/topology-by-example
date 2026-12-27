@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Stable
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Decision
 
 /-!
 # Remaining patterns on the interval after a cut

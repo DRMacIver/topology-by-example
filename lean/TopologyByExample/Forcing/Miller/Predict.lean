@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.Miller.Real
 public import TopologyByExample.Forcing.Sequence.Finite

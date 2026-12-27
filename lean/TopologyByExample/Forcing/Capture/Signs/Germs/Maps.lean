@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Germs.Induct
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Intro
 
 /-!
 # Realizing the simultaneous relation by maps of germs

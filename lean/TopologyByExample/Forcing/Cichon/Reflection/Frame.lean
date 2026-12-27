@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.Hull
 public import TopologyByExample.Forcing.Boolean.Poset
-public import TopologyByExample.Forcing.Cichon.Localization.ReadReal
+public import TopologyByExample.Forcing.Cichon.Localization.Evaluation
+public import TopologyByExample.Forcing.Cichon.Preparation.Names
+public import TopologyByExample.Forcing.Cichon.Reflection.Hull
 
 /-!
 # Boolean evaluations over the collapse of a positive cone

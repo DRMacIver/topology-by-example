@@ -6,10 +6,10 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Syntax
-public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Homogeneity
+public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Homogeneity
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Syntax
 
 /-!
 # Finite assignments with increasing restraint levels

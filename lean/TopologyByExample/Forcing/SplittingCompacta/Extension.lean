@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.Internal
+public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.SplittingCompacta.Internal
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Layer012
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Supports in a generic extension

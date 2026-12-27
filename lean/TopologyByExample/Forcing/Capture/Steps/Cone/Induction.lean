@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Reading
 
 /-!

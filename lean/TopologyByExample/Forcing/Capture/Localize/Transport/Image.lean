@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Apart
 public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Apart
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Projection
 
 /-!
 # Uniform names for the projected events

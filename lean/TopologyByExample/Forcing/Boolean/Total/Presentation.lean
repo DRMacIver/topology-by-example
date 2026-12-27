@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Total.Names
+public import TopologyByExample.Forcing.Boolean.Total.Isomorphism
+public import TopologyByExample.Forcing.Boolean.Total.Reading
 
 /-!
 # A Boolean presentation for every named iterand

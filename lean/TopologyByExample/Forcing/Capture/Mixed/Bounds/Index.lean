@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Across
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
 
 /-!
 # Finding an earlier cut inside an elementary model

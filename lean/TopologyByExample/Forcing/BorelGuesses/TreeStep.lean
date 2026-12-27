@@ -5,18 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinExtension.Basic
 public import TopologyByExample.Forcing.BorelGuesses.Model
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import TopologyByExample.Forcing.Layer014
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.TreePoset.Nodes
-import TopologyByExample.Forcing.CoherentNormality.Decide
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentNormality.Reading
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
+import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # Borel guesses are missed after forcing with a Souslin tree

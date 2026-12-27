@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
-public import TopologyByExample.Forcing.TestSystems.Merge
+public import TopologyByExample.Forcing.PPoint.LimitSetup
+public import TopologyByExample.Forcing.TestSystems.Selection
 
 /-!
 # Good conditions at the stages of an iteration

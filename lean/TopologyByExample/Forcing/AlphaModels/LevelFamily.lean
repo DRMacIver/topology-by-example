@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelStep
 public import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
 
 /-!
 # Families of hitting sets for a sequence of relations

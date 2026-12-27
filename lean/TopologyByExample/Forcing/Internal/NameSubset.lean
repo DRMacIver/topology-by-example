@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer009
+public import TopologyByExample.Forcing.Names.Basic
 
 /-!
 # Names for a smaller set of conditions

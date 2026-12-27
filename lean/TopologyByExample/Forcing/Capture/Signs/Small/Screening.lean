@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Predicates
+public import TopologyByExample.Forcing.Capture.Signs.Small.Envelope
 public import TopologyByExample.Forcing.Capture.Signs.Small.Parameters
 
 /-!

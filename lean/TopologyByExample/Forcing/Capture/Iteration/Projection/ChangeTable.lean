@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Maps
+public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Changes
 
 /-!
 # The table of changes along one assignment

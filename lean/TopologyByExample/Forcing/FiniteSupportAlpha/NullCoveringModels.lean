@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
 public import TopologyByExample.Forcing.FiniteSupportAlpha.RandomSubmodels
 public import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
-import TopologyByExample.Forcing.Examples.RandomModel
+public import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.CohenSymmetry.Bounds
+import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # The equation `cov(𝒩) = 𝔠` after adding random reals

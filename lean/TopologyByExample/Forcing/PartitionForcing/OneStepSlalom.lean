@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Table
 
 /-!

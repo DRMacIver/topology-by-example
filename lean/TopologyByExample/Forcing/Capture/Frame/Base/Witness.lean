@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Predictions
 public import TopologyByExample.Forcing.Bridge.BorelIn
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Capture.Frame.Base.Predictions
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
 import TopologyByExample.Forcing.Universe.Borel
 

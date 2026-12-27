@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Nodes
 public import TopologyByExample.Forcing.PPoint.LimitPairs
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionForcing.Nodes
 
 /-!
 # Trees thin for a family of closed sets

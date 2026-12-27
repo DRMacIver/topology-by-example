@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # The bounding number from Miller reaping

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomExtension.Splitting
-import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PPoint.Chain
 

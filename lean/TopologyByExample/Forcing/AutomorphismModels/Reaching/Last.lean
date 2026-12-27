@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.GluingNames
+public import TopologyByExample.Forcing.AutomorphismModels.LocalRows
 public import TopologyByExample.Forcing.AutomorphismModels.Reaching.Reflected
 import TopologyByExample.Forcing.Unpredictable.Relation
 

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.Internal.Selector
-public import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Model.Naturals
 
 /-!
 # Internal dependent choice along the natural numbers

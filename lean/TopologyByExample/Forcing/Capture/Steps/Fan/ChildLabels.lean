@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Fan.DecidingLabels
 public import TopologyByExample.Forcing.Capture.Signs.Small.PartialArray
-public import TopologyByExample.Forcing.Capture.Signs.Small.Relabel
+public import TopologyByExample.Forcing.Capture.Steps.Fan.DecidingLabels
 
 /-!
 # The label graph at a successor rank

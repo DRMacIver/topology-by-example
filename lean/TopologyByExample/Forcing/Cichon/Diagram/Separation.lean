@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Diagram.Continuum
+public import TopologyByExample.Forcing.Cichon.Diagram.NameClosure
 public import TopologyByExample.Forcing.Cichon.Thinning.Thin
 
 /-!

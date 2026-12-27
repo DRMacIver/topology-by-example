@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Patches
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Algebra
 
 /-!
 # Countable families of measurable maps

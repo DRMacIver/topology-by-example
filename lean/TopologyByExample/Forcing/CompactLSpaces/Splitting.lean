@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Tuples
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Splitting nodes

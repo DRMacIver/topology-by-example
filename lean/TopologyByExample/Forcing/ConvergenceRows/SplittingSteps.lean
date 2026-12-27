@@ -5,18 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.TightnessKept.Iterate
-import TopologyByExample.Forcing.ConvergenceRows.CompatibleIteration
-import TopologyByExample.Forcing.CanjarQSet.Model
-import TopologyByExample.Forcing.JointProfiles.Continuum
-import TopologyByExample.Forcing.TightnessKept.NarrowRows
+public import TopologyByExample.Forcing.TightnessKept.Internal
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.CanjarQSet.Ground
 import TopologyByExample.Forcing.CanjarQSet.Iteration
+import TopologyByExample.Forcing.CanjarQSet.Model
+import TopologyByExample.Forcing.ConvergenceRows.CompatibleIteration
 import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.SouslinExtension.Models
+import TopologyByExample.Forcing.TightnessKept.NarrowRows
 import TopologyByExample.Forcing.TightnessKept.QSets
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting

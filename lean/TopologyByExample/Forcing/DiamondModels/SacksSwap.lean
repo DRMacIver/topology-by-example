@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.Swap
-public import TopologyByExample.Forcing.Examples.BucketDGCH
 public import TopologyByExample.Forcing.Sacks.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

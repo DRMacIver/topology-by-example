@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer020
-public import TopologyByExample.Forcing.Capture.Signs.Small.Tagged
+public import TopologyByExample.Forcing.Capture.Signs.Small.Represent
+public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 
 /-!
 # Countable searches for presentations

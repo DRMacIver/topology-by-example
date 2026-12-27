@@ -7,15 +7,11 @@ module
 
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.ProperIteration.AddTop
-import TopologyByExample.Forcing.DiamondModels.SamePart
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.FarRelationRows.Components
+import TopologyByExample.Forcing.ProperIteration.AddTop
 import TopologyByExample.Forcing.ProperIteration.Coordinate
 import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
-import TopologyByExample.Forcing.Iteration.ValuationGraph
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.NoNewReals.Base
-import TopologyByExample.Forcing.NoNewReals.Chain
 
 /-!
 # Two steps with the isomorphism condition and total properness

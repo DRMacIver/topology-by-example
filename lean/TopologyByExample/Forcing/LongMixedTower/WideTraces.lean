@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LongMixedTower.WidePad
 public import TopologyByExample.Forcing.HechlerIteration.Step
+public import TopologyByExample.Forcing.LongMixedTower.WidePad
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.HechlerSouslin.Traces
 
 /-!
 # Test sets for posets with countable traces

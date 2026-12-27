@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Names
-import TopologyByExample.Forcing.AxiomConsistency
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
 # Kept properties in ultrapowers

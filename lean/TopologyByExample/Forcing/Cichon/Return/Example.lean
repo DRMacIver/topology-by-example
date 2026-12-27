@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Alephs.Gaps
+public import TopologyByExample.Forcing.Cichon.Alephs.Lookup
 public import TopologyByExample.Forcing.Cichon.Return.Routes
-public import TopologyByExample.Forcing.Cichon.Alephs.Profiles
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Table
 
 /-!
 # From any vertex of the cube to either CH profile

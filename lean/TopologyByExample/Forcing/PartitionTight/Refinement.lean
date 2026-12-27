@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitSetup
-public import TopologyByExample.Forcing.PartitionTight.Extension
-import TopologyByExample.Forcing.ProperModels.TraceReflect
+public import TopologyByExample.Forcing.PartitionTight.OneStep
+public import TopologyByExample.Forcing.PartitionTight.Submodel
 
 /-!
 # Labels with tables

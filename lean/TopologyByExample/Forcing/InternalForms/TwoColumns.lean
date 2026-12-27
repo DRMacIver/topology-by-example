@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LindelofCones.Sentences
-public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
+public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
-import all TopologyByExample.Theorems.Consolidated.GeneralLayer025
-import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.InternalForms.Codes
+import all TopologyByExample.Theorems.Consolidated.GeneralLayer025
 
 /-!
 # The two-column principle in a transitive model

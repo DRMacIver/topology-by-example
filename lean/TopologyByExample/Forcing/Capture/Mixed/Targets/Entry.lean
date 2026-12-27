@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Targets.Targets
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Ceiling
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Obstruction
 
 /-!
 # Uniform formulas for the promises

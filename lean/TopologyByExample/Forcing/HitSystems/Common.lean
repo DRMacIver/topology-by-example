@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Systems which are hit by single points

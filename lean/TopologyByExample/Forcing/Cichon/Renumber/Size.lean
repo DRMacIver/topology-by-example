@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Collapse.Poset
-public import TopologyByExample.Forcing.Cichon.Renumber.Countable
 public import TopologyByExample.Forcing.Cichon.Reflection.Ordered
-import TopologyByExample.Forcing.Layer025
+public import TopologyByExample.Forcing.Cichon.Renumber.Countable
+public import TopologyByExample.Forcing.Collapse.Poset
 
 /-!
 # The size of the collapse to a successor

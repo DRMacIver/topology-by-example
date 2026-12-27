@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Limits
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.Levels
-public import TopologyByExample.Forcing.Capture.Signs.Small.Transversal
 
 /-!
 # Ultrafilter comparisons of variable names

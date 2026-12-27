@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Pack
+public import TopologyByExample.Forcing.Capture.Signs.Small.Core
 
 /-!
 # Arithmetical formulas with a function variable

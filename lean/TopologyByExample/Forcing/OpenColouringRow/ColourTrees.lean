@@ -7,13 +7,9 @@ module
 
 public import TopologyByExample.Forcing.OpenColouringRow.ColourPair
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.OpenColouringRow.SquareChains
-import TopologyByExample.Forcing.CoherentTree.Poset
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.OpenColouringRow.SquareChains
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Souslin trees and colour pairs

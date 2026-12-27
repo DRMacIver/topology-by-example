@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenEscape.Statement
-public import TopologyByExample.Forcing.Layer007
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.CohenSymmetry.Syntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
+import TopologyByExample.Forcing.CohenSymmetry.Syntax
 
 /-!
 # A closed sentence for escape from finite positive observations

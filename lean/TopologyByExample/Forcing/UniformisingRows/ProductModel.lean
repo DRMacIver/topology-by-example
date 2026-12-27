@@ -5,23 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTreeIteration.Runs
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.GenericLSpace.MixedBook
-import TopologyByExample.Forcing.QSetIteration.Ground
-import TopologyByExample.Forcing.RandomTreeIteration.QSet
-import TopologyByExample.Forcing.SouslinExtension.Sequences
-import TopologyByExample.Forcing.UniformisingRows.CodedCatch
-import TopologyByExample.Forcing.UniformisingRows.NamedBook
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.QSetIteration.Model
-import TopologyByExample.Forcing.RandomTreeIteration.Model
+public import TopologyByExample.Forcing.UniformisingRows.ProductStages
 import TopologyByExample.Forcing.Boolean.ChainCondition
+import TopologyByExample.Forcing.GenericLSpace.MixedBook
+import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.SouslinFree.Ground
+import TopologyByExample.Forcing.UniformisingRows.CodedCatch
+import TopologyByExample.Forcing.UniformisingRows.NamedBook
 
 /-!
 # An iteration of coded posets and posets of sequences that avoid narrow sets

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.SubOstaszewski.Bridge
 public import TopologyByExample.Forcing.SubOstaszewski.Syntax
-import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
 
 /-!

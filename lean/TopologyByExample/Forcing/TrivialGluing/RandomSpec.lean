@@ -8,14 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Formula
 public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.CreatureTower.Described
-import TopologyByExample.Forcing.FSRandom.TreeSpec
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.RandomExtension.PartitionReading
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Random forcing as an iterand

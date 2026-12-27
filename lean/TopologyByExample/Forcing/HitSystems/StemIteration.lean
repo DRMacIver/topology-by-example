@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HitSystems.StemPosets
+public import TopologyByExample.Forcing.HitSystems.Steps
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Stages
-public import TopologyByExample.Forcing.HitSystems.StemPosets
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Systems which are hit by single points in finite support iterations

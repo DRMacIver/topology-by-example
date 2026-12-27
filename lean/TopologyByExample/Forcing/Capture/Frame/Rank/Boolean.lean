@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Events.Agreement
+public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Fan
+public import TopologyByExample.Forcing.Capture.Steps.Fan.Pure
 
 /-!
 # The Boolean operations on pure values

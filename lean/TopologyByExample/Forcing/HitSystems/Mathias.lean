@@ -7,13 +7,9 @@ module
 
 public import TopologyByExample.Forcing.HitSystems.Common
 public import TopologyByExample.Forcing.Mathias.Basic
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Mathias.Decide
+import TopologyByExample.Forcing.HitSystems.MathiasFusion
 import TopologyByExample.Forcing.Mathias.Pieces
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.HitSystems.MathiasFusion
 
 /-!
 # Mathias forcing keeps systems which are hit by single points

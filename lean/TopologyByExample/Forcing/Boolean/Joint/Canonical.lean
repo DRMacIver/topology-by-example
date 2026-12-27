@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Joint.ConeExtension
 public import TopologyByExample.Forcing.Boolean.Joint.Semantics
-public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
 
 /-!
 # The canonical forcing for simultaneous answers

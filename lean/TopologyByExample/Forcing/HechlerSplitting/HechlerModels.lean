@@ -5,20 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
 public import TopologyByExample.Forcing.SplittingCompacta.TreeModels
-import TopologyByExample.Forcing.Universe.RealisedHechler
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Examples.PFAModelOCA
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
+import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.HechlerSplitting.Canon
 import TopologyByExample.Forcing.HechlerSplitting.HechlerOver
+import TopologyByExample.Forcing.Universe.RealisedHechler
 
 /-!
 # Hechler models with splitting reals with supports

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Comparison
+public import TopologyByExample.Forcing.Boolean.Embedding.Positive
 
 /-!
 # Naturality of the comparison

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Rectangles
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Thin
 public import TopologyByExample.Forcing.PartitionForcing.Table
 
 /-!

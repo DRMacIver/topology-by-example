@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
 public import TopologyByExample.Forcing.Miller.Tree
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Sacks.Poset
 import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

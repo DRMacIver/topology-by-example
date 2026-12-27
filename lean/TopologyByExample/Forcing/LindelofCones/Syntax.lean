@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
-public import TopologyByExample.Forcing.Layer009
+public import TopologyByExample.Forcing.Cardinals.AlephOne
 
 /-!
 # Sentences about the first uncountable ordinal

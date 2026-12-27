@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Label.Density
-public import TopologyByExample.Forcing.Boolean.Total.Reading
 public import TopologyByExample.Forcing.Boolean.Total.Embedding
-import TopologyByExample.Forcing.NoNewReals.MixName
+public import TopologyByExample.Forcing.Boolean.Total.Reading
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
+import TopologyByExample.Forcing.NoNewReals.MixName
 
 /-!
 # Dense presentations from a named enumeration

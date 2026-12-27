@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 
 /-!
 # Pure decision

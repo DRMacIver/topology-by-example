@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
-public import TopologyByExample.Forcing.Capture.Frame.Events.GermTables
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Tests
+public import TopologyByExample.Forcing.Capture.Frame.Events.GermTables
 
 /-!
 # Projection of parameterized variables

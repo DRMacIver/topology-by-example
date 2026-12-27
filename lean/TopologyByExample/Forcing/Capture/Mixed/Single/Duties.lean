@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Single.Selection
-public import TopologyByExample.Forcing.Capture.Mixed.Tails.Last
+public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Products
+public import TopologyByExample.Forcing.Capture.Mixed.Single.Decisions
+public import TopologyByExample.Forcing.Capture.Mixed.Tails.Test
+public import TopologyByExample.Forcing.Capture.Mixed.Walk.Models
 
 /-!
 # Countably many tasks for the product with the patterns

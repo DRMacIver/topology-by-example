@@ -5,8 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Interval.Basic
+public import TopologyByExample.Forcing.Capture.Mixed.Interval.Family
 public import TopologyByExample.Forcing.Capture.Mixed.Interval.Pair
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Step
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Tower
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Quiet
 
 /-!
 # Lifting a tower through a simultaneous marking step

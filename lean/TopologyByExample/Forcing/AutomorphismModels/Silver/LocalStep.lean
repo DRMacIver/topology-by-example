@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Names
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
-public import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 import TopologyByExample.Forcing.TrivialGluing.Tail
-import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.Unpredictable.Relation
 
 /-!

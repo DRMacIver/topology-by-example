@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.ChangeTable
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Portions
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.ChangeTable
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Regular
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Suffix
 
 /-!

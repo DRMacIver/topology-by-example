@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Batch
+public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+public import TopologyByExample.Forcing.CohenSymmetry.Traces
 
 /-!
 # Independent rows of a Cohen matrix

@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
+public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.Miller.PPoint
 public import TopologyByExample.Forcing.MillerModels.UltraApproximation
-public import TopologyByExample.Forcing.MillerModels.UltraPredictor
-import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+public import TopologyByExample.Forcing.RandomGuess.LastModel
 import TopologyByExample.Forcing.MillerModels.CodeUltra
 import TopologyByExample.Forcing.MillerModels.MillerUltraPredictor
 import TopologyByExample.Forcing.MillerModels.QSetGrouping

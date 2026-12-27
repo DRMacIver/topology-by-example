@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionQSet.Stage
+public import TopologyByExample.Forcing.PartitionQSet.Lists
 public import TopologyByExample.Forcing.PartitionTight.Quotient
-import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # Definability of the stages

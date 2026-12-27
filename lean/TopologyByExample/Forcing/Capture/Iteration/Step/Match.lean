@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Tags
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Reflect
-public import TopologyByExample.Forcing.Capture.Iteration.Step.Pull
 
 /-!
 # Matching the prescribed value at the final coordinate

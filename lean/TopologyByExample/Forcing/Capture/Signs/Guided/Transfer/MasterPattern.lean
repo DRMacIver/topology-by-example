@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Matches
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pattern
 
 /-!
 # Matching a condition on designated coordinates

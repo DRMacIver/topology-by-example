@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Safe
+public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
 
 /-!
 # Choosing one list over all prefix generics

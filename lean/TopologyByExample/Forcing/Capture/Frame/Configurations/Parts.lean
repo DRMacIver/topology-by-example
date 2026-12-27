@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Blocks
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Pieces
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.TupleTests
 
 /-!
 # Borel sets in restricted charts

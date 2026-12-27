@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLevels
+public import TopologyByExample.Forcing.ProperTreeAxiom.ChainData
 public import TopologyByExample.Forcing.ProperTreeAxiom.GenericPoints
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

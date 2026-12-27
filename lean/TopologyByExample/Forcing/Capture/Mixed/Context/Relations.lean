@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Context.Sources
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Choose
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Lifts
 
 /-!
 # Representing subsets of old sets by relations on names

@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 public import TopologyByExample.Forcing.OpenColouringRow.ColourPair
+public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.IndependentSplitting.Covering
-import TopologyByExample.Forcing.Layer015
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Complex
 import TopologyByExample.Forcing.QSetIteration.Ground
-import TopologyByExample.Forcing.CoherentTree.Poset
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.SmallSplitting.CohenTree
 
 /-!

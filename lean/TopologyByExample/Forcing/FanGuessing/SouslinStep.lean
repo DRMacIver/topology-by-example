@@ -5,19 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.FanGuessing.Predictive
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer020
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.FanGuessing.Internal
 import TopologyByExample.Forcing.FanGuessing.Iteration
+import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # The fan guessing principle after forcing with a Souslin tree

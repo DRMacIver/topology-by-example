@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-public import TopologyByExample.Forcing.Layer011
+public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Theorems.SparseTwin009
 import all TopologyByExample.Axioms.Independence.CardinalCharacteristics
 
 /-!

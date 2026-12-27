@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Easton.Short
 public import TopologyByExample.Forcing.Boolean.Over
+public import TopologyByExample.Forcing.Cichon.Easton.Short
+public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Descending nice names through an extension

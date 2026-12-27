@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NarrowColumns.Witness
 public import TopologyByExample.Forcing.ConvergenceModels.Small
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.NarrowColumns.Codes
+public import TopologyByExample.Forcing.NarrowColumns.Stage
+public import TopologyByExample.Forcing.NarrowColumns.Witness
 
 /-!
 # Splitting columns in the narrow iteration

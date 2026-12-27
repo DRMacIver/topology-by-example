@@ -7,11 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.SplittingTrees.Branch
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.SplittingTrees.Split
-import TopologyByExample.Forcing.SplittingTrees.ModelFusion
 
 /-!
 # Forcing with splitting trees preserves that positive trees meet a line

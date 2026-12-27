@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Hechler forcing adds no unsplit set

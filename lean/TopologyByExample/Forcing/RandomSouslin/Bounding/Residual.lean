@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Homogeneous
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Types
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Homogeneous residual measures

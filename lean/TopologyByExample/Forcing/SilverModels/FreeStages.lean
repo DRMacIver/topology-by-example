@@ -6,17 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
-public import TopologyByExample.Forcing.JointProfiles.QSets
-public import TopologyByExample.Forcing.ProperIteration.SameStage
-public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.Forcing.SilverModels.Described
-import TopologyByExample.Forcing.CreatureModel.LocalTests
+public import TopologyByExample.Forcing.SilverModels.SplittingReal
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Assembly
-import TopologyByExample.Forcing.CreatureTower.Book
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 
 /-!
 # Two iterands at the stages without a task

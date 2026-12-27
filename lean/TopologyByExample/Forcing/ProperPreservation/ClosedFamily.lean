@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 public import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
+public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
 
 /-!
 # Families of closed sets in countable support iterations

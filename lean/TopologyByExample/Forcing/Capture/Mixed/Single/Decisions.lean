@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Suborder
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Thin
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Values
 
 /-!
 # Deciding the trace of a pattern filter on a model

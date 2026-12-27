@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.Bridge
-public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
+public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Theorems.CompactLSpaces.Principle
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 
 /-!

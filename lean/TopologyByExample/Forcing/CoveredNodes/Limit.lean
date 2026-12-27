@@ -8,13 +8,6 @@ module
 public import TopologyByExample.Forcing.CoveredNodes.CentredBook
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.MixedIteration.Stages
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.CoherentTree.Antichains
-import TopologyByExample.Forcing.PartitionPromise.Fusion
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Centred families at limit stages of finite support iterations

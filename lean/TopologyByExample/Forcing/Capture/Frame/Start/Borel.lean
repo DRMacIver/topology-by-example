@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Sections
 
 /-!
 # Borel traces do not change

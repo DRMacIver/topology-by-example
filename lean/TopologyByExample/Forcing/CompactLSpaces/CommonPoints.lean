@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Copies
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
+public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!

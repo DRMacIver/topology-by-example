@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Expressions
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Data.Nat.Pairing
+public import TopologyByExample.Forcing.Capture.Signs.Small.Arithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Small.Expressions
 
 /-!
 # Arithmetic renumbering

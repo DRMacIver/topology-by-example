@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Internal.Club
 public import TopologyByExample.Forcing.LadderRows.Poset
-public import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.TreePoset.Params
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # Meeting a dense set while guessing along a ladder

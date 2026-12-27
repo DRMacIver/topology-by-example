@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Bookings
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Label
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Pool
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Sequence
 
 /-!
 # Uniting a series of marked conditions

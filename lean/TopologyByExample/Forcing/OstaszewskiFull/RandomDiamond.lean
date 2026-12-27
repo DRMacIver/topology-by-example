@@ -8,20 +8,9 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.PFAModelOCA
-import TopologyByExample.Forcing.OstaszewskiModels.Runs
-import TopologyByExample.Forcing.SplittingCompacta.Random
-import TopologyByExample.Forcing.OstaszewskiFull.RandomDigits
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.NSVGammaNModel
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Layer020
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.OstaszewskiFull.RandomDigits
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!

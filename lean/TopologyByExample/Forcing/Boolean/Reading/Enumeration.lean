@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.Table
-public import TopologyByExample.Forcing.Boolean.Reading.Bookkeeping
+public import TopologyByExample.Forcing.Boolean.Reading.Transport
+public import TopologyByExample.Forcing.Internal.CountableSubsets
 
 /-!
 # Enumerating a named family of sets

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Standard
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Requested
+public import TopologyByExample.Forcing.Capture.Signs.Small.CompareTables
+public import TopologyByExample.Forcing.Capture.Signs.Small.Recognize
 
 /-!
 # Decisions already made by a family of requests

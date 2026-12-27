@@ -7,12 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.RandomLevels
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
-import TopologyByExample.Forcing.MillerModels.Models
-import TopologyByExample.Forcing.RandomExtension.Bounding
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Large tower families with `𝔡 = ℵ₁ < non(ℳ)` and a partition into `ℵ₁` closed sets

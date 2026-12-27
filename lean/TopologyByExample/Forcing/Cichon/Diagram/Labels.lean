@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Diagram.Diagram
+public import TopologyByExample.Forcing.Boolean.Matrix
+public import TopologyByExample.Forcing.Boolean.Subalgebra
+public import TopologyByExample.Forcing.Cichon.Preparation.Extensional
+public import TopologyByExample.Forcing.Cichon.Thinning.Avoidance
 public import TopologyByExample.Forcing.Cichon.Thinning.Labelled
 
 /-!

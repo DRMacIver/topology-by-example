@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
 public import TopologyByExample.Forcing.TestSystems.Names
-import TopologyByExample.Forcing.TestSystems.Submodels
 import Mathlib.Computability.Primrec.Basic
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!
 # Tests with finite sections and the Laver property

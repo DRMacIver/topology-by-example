@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.EfimovSpace.Internal
-public import TopologyByExample.Forcing.EfimovSpace.Separate
-import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.EfimovTree.Reduce
 import TopologyByExample.Forcing.EfimovSpace.Model
 
 /-!

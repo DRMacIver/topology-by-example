@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.LimitEstimate
-public import TopologyByExample.Forcing.Capture.Signs.Stages.ExamTable
-public import TopologyByExample.Forcing.Capture.Signs.Stages.SubsetCodes
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BookProjection
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.RowsAtLimit
-public import TopologyByExample.Forcing.Capture.Iteration.Locate.Ignoring
+public import TopologyByExample.Forcing.Capture.Signs.Stages.ExamTable
+public import TopologyByExample.Forcing.Capture.Signs.Stages.LimitEstimate
 
 /-!
 # The signs of a good model at a limit stage

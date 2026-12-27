@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.AgreementIn
-public import TopologyByExample.Forcing.LargePower.Ground
 public import TopologyByExample.Forcing.Mathias.Souslin
 public import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Bridge.BorelIn
 import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 
 /-!

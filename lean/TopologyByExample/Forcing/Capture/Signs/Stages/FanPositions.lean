@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.SampleArithmetic
-public import TopologyByExample.Forcing.Capture.Signs.Letters.RationalLimit
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameArithmetic
-public import TopologyByExample.Forcing.Capture.Signs.Small.Selecting
-public import TopologyByExample.Forcing.Capture.Signs.Models.SelectedExam
 
 /-!
 # Permutations of positions and finite parts of a series

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Extension
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Generation
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Sizes
 
 /-!

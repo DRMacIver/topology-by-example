@@ -5,20 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CompactnessFails.WideLevels
 public import TopologyByExample.Forcing.ShortMathias.Book
 public import TopologyByExample.Forcing.ShortMathias.Tower
-public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.MillerModels.Models
-import TopologyByExample.Forcing.UltrafilterTower.PPointTower
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # The short iteration of Hechler and Mathias forcing

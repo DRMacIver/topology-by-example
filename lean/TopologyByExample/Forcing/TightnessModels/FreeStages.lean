@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 
 /-!
 # A second bookkeeping function for the stages without a task

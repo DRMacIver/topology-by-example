@@ -6,36 +6,24 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Spec
-public import TopologyByExample.Forcing.JointProfiles.Iterations
+public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.PartitionPromise.Uniformity
 public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.ProperModels.LimitStages
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
-public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-public import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.BoundedQSet.Iterate
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.FilterMiller.Real
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
-import TopologyByExample.Forcing.Mathias.Real
+import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.Miller.CardinalsReaping
 import TopologyByExample.Forcing.Miller.Category
-import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionTight.SouslinFree
 import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.BigFamilyRows
 import TopologyByExample.Forcing.ProperModels.Subgraphs
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
-import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition

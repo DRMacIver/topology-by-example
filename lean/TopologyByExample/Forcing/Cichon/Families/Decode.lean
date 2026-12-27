@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Families.Cells
+public import TopologyByExample.Forcing.Cichon.Families.Family
 public import TopologyByExample.Forcing.Cichon.Localization.Choose
+public import TopologyByExample.Forcing.Cichon.Localization.ReadReal
 
 /-!
 # Normalizing arbitrary Boolean graphs into real names

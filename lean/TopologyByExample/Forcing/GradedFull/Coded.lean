@@ -8,9 +8,6 @@ module
 public import TopologyByExample.Forcing.GradedFull.SmallCode
 public import TopologyByExample.Forcing.GradedFull.SmallMaster
 public import TopologyByExample.Forcing.ProperIteration.Masters
-public import TopologyByExample.Forcing.ProperModels.TreeIterand
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.SymmetricSystems.Operations
 

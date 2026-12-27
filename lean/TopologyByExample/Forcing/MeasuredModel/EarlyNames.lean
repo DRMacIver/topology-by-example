@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.NameSubset
+public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.MeasuredModel.CodeName
 public import TopologyByExample.Forcing.MeasuredModel.Family
-public import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.PartitionForcing.Avoid
 import TopologyByExample.Forcing.TestSystems.LastValue
-import TopologyByExample.Forcing.TestSystems.Names
-import TopologyByExample.Forcing.Examples.MartinAxiom
 
 /-!
 # Names for a nested family and for two predictors

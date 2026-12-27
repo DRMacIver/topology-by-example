@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.CutFamily
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Safe
 
 /-!
 # Covering all patterns at a limit by countably many suffixes

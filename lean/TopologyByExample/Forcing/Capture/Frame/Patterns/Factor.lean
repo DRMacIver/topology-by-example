@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Assignment
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.OrderMatch
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Patterns
 
 /-!
 # Finite factorisation of the pattern order

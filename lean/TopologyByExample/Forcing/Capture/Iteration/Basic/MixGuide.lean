@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Built
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.MixEntry
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Successor
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Select
 
 /-!
 # Mixing over the support of a guide

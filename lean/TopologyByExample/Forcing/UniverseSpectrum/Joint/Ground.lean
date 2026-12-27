@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ByRecipe
-public import TopologyByExample.Forcing.Boolean.Strict
-public import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Constructible.Consequences
 
 /-!
 # A shared ground for the signed examples

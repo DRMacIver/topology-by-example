@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
-import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.IndependentSplitting.Extension
-import TopologyByExample.Forcing.Precaliber.Complex
 
 /-!
 # Finite modifications of a Cohen real along coherent injections

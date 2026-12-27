@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.Generic
+public import TopologyByExample.Forcing.Boolean.Elementary.Bridge
 
 /-!
 # Transfer of `IsName`, `ForcesEq`, `ForcesMem`, and `ForcesInHTheta` across `ElemBridge`

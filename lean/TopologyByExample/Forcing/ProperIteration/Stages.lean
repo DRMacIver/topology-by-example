@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.ProperIteration.CH
 import TopologyByExample.Forcing.Iteration.Succ
-import TopologyByExample.Forcing.Iteration.SmallFamilies
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Small sets appear at earlier stages

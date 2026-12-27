@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Unpredictable.Extend
 public import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Slalom
+public import TopologyByExample.Forcing.Unpredictable.Extend
 
 /-!
 # Codes for sets of natural numbers in an iteration

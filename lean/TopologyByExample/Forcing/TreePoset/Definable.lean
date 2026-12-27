@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TreePoset.Poset
-public import TopologyByExample.Forcing.AxiomConsistency
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A uniform definition of the poset

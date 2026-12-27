@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 public import TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Catalogue
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
-public import TopologyByExample.Forcing.OstaszewskiTrees.Model
 
 /-!
 # The properties `K` and `N` fail under CH without Souslin trees

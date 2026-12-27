@@ -6,12 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.Iterations
+public import TopologyByExample.Forcing.BoundedLocalization.Internal
+public import TopologyByExample.Forcing.LindelofCones.SlalomIn
+public import TopologyByExample.Forcing.ProperIteration.Frame
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.JointProfiles.NoPartition
 import TopologyByExample.Forcing.JointProfiles.QSets
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.LindelofCones.SlalomIn
-import TopologyByExample.Forcing.PartitionPromise.Iterand
 
 /-!
 # Slaloms in the models with small invariants

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Label.Evaluation
-public import TopologyByExample.Forcing.Boolean.Factorization.Relation
 public import TopologyByExample.Forcing.Boolean.Equality
-public import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Boolean.Factorization.Relation
+public import TopologyByExample.Forcing.Boolean.Label.Evaluation
 
 /-!
 # Compiling a Boolean stage into a named iteration

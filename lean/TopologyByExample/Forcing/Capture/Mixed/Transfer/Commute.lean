@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Lifts
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Generic
 import TopologyByExample.Forcing.Boolean.Product.Extension
 

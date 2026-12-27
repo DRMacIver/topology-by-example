@@ -5,20 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.TowerSteps
-public import TopologyByExample.Forcing.ProperIteration.Iterands
-public import TopologyByExample.Forcing.ProperModels.Reals
-public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
-public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
 public import TopologyByExample.Forcing.FarRelationRows.AtStages
-import TopologyByExample.Forcing.Mathias.Basic
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.FarRelationRows.TreePosets
+public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
+public import TopologyByExample.Forcing.JointProfiles.TowerSteps
+public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasEscape
+import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.FarRelationRows.TreePosets
 
 /-!
 # Copies of Mathias forcing

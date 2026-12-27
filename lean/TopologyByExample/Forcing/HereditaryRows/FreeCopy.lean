@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HereditaryRows.FreePoset
+public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import TopologyByExample.Forcing.Examples.OCADefs
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomSouslin.Unrelated
 import TopologyByExample.Forcing.HereditaryRows.FreeLimit
-import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Copies on `ω₁` of the poset of finite free sets

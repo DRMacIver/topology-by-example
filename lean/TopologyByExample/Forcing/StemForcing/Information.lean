@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Omega
 public import TopologyByExample.Forcing.StemForcing.Cover
-public import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Arithmetical information about densities

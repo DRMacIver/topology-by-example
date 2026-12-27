@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.MixTrees
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Table
 
 /-!

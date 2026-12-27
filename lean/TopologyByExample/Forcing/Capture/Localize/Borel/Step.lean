@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Boolean
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Operator
+public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Arrays
 
 /-!
 # Projection to the preceding cut

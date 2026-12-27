@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Front
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Forest
 
 /-!
 # Simultaneous choices of leaves

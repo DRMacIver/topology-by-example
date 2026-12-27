@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.CanjarNodes.Task
 public import TopologyByExample.Forcing.PnRows.KindBook
 import TopologyByExample.Forcing.CanjarQSet.Coding
-import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.PnRows.CentredStep
 import TopologyByExample.Forcing.PnRows.Kill
+import TopologyByExample.Forcing.QSetIteration.Model
 
 /-!
 # Building the Canjar iteration with covered nodes

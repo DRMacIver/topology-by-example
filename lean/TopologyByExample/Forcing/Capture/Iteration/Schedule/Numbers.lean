@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Early
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Jobs
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 

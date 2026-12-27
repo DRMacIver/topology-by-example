@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SubOstaszewski.Internal
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+public import TopologyByExample.Forcing.SubOstaszewski.Internal
 
 /-!
 # A sentence for dense systems of neighbourhoods

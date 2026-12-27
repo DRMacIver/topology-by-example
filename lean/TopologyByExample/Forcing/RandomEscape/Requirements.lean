@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomEscape.Bits
-public import TopologyByExample.Forcing.RandomEscape.Projections
-public import TopologyByExample.Forcing.RandomEscape.Successor
-public import TopologyByExample.Forcing.RandomEscape.Order
 
 /-!
 # Requirements at intermediate stages

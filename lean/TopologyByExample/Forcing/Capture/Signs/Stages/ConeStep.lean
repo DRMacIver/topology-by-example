@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Canonical
-public import TopologyByExample.Forcing.Capture.Signs.Small.Images
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ConeColumnBorel
+public import TopologyByExample.Forcing.Capture.Signs.Letters.ExamLimit
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeChart
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCross
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeGood

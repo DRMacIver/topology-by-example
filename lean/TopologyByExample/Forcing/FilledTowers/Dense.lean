@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerAutomorphisms.Dense
 public import TopologyByExample.Forcing.FilledTowers.Merge
+public import TopologyByExample.Forcing.TowerAutomorphisms.Dense
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.FilledTowers.Exists
+import TopologyByExample.Forcing.Square.Closure
 
 /-!
 # Normal conditions are dense

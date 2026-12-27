@@ -7,14 +7,12 @@ module
 
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.MixedIteration.Base
-import TopologyByExample.Forcing.MixedIteration.Souslin
-import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiPreservation.Antichain
 import TopologyByExample.Forcing.OstaszewskiPreservation.Discrete
 import TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.RandomExtension.Borel
 
 /-!
 # A dense system of neighbourhoods with a large tower number and without Souslin trees

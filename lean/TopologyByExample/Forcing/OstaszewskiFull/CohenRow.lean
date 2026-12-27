@@ -6,12 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
-public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
 public import TopologyByExample.Forcing.OstaszewskiTrees.Model
 import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
 import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
-import TopologyByExample.Forcing.OstaszewskiTrees.CompactSyntax
 import TopologyByExample.Forcing.OstaszewskiFull.Steps
 
 /-!

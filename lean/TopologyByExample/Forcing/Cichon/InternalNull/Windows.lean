@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cichon.InternalNull.Coordinates
 public import TopologyByExample.Forcing.Cichon.InternalNull.Levels
-public import TopologyByExample.Forcing.Cichon.Category.Simple
 import Mathlib.Data.Nat.Pairing
 
 /-!

@@ -6,8 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Tree
-public import TopologyByExample.Forcing.Bridge.Basic
-import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # First-order expression of the colouring principle

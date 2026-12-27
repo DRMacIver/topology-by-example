@@ -5,19 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.TowerAutomorphisms.CatchStep
+public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 import TopologyByExample.Forcing.FilledTowers.Covers
 import TopologyByExample.Forcing.FilledTowers.Dense
 import TopologyByExample.Forcing.FilledTowers.Good
 import TopologyByExample.Forcing.FilledTowers.Thin
+import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.TowerAutomorphisms.CatchStep
 
 /-!
 # Steps with a tower forcing keep catching families of sets

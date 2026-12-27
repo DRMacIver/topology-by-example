@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.StringMeasure.Guesses
+public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!

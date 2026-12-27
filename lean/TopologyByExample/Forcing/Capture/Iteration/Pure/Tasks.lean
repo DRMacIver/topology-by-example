@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.MixGuide
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Choice
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.ProjectedDecision
 
 /-!
 # Mixing instructions for the chosen continuations

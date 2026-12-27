@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Reflection
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Scenes
 
 /-!

@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Step.Present
-public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideTrees
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Interpreted
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideChain
-public import TopologyByExample.Forcing.Capture.Steps.Branch.GuideRows
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
+public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideTrees
+public import TopologyByExample.Forcing.Capture.Iteration.Step.Present
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Segments
 
 /-!
 # A slalom for the passage from a prefix to its successor

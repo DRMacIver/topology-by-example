@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.RandomExtension.Bounding
 
 /-!

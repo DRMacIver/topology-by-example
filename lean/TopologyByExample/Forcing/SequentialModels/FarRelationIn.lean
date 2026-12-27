@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
-public import TopologyByExample.Forcing.Layer009
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.LindelofCones.Sentences
-public import TopologyByExample.Forcing.SequentialModels.FarRelation
 public import TopologyByExample.Forcing.InternalForms.Codes
-import TopologyByExample.Forcing.InternalForms.Alephs
+public import TopologyByExample.Forcing.SequentialModels.FarRelation
 
 /-!
 # Free sequences of pairs of sets of natural numbers in a transitive model

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Iterands.LimitNames
+public import TopologyByExample.Forcing.Cichon.Preparation.Generic
 import Mathlib.Data.Fintype.EquivFin
 
 /-!

@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.LindelofCones.ConeFamily
-public import TopologyByExample.Forcing.LindelofCones.Sentences
-public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Uniformisation
 public import TopologyByExample.Axioms.Independence.Club
-import TopologyByExample.Forcing.PartitionForcing.Width
+public import TopologyByExample.Forcing.LindelofCones.Sentences
+public import TopologyByExample.OpenProblems.Resolved.LindelofCones.ConeFamily
+public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Uniformisation
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

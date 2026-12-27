@@ -6,14 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.AtStages
-import TopologyByExample.Forcing.Constructible.DiamondStat
+public import TopologyByExample.Forcing.FarRelationRows.CopyLines
+import TopologyByExample.Forcing.FarRelationRows.TreePosets
 import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.PartitionTight.SouslinFree
-import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
-import TopologyByExample.Forcing.FarRelationRows.TreePosets
 
 /-!
 # Free sequences with Miller reals and with Sacks reals

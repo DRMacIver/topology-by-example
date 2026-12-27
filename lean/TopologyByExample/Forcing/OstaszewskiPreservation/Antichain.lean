@@ -6,23 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
-public import TopologyByExample.Forcing.MixedIteration.Souslin
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Cut
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Keep
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Posets
-import TopologyByExample.Forcing.OstaszewskiModels.Ground
 import TopologyByExample.Forcing.OstaszewskiModels.SouslinOrder
 import TopologyByExample.Forcing.OstaszewskiPreservation.Escape
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Finite antichains of a Souslin tree

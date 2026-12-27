@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Twins.Bridge
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Order
+public import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # Isomorphic models of the marking order

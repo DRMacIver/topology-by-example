@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Countable posets keep systems with hits

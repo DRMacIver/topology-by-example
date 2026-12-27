@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.SwapTests
+public import TopologyByExample.Forcing.Capture.Frame.Base.Replace
 
 /-!
 # Extending a choice to one more variable

@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Preparation.Coding
+public import TopologyByExample.Forcing.Cichon.Bookkeeping.LinkedAverage
 public import TopologyByExample.Forcing.Cichon.Bookkeeping.Random
 public import TopologyByExample.Forcing.Cichon.Iterands.Bounds
-public import TopologyByExample.Forcing.Cichon.Iterands.Linked
 public import TopologyByExample.Forcing.Cichon.Iterands.Limits
+public import TopologyByExample.Forcing.Cichon.Iterands.Linked
+public import TopologyByExample.Forcing.Cichon.Preparation.Coding
 
 /-!
 # Four tasks for the matrix iteration

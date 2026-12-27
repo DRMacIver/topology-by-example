@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactnessFails.WideChain
-public import TopologyByExample.Forcing.Layer029
+public import TopologyByExample.Forcing.CompactnessFails.WideOrder
 import TopologyByExample.Forcing.CompactnessFails.WideLevels
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 
 /-!
 # Proper stages of an iteration of length ω₃

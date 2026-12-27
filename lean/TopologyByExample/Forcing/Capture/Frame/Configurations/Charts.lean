@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Move
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Build
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
 
 /-!
 # Charts on a finite power of the vertex set

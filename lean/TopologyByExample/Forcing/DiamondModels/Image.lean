@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.Limit
+public import TopologyByExample.Forcing.Poset.Generic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

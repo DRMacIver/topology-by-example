@@ -8,17 +8,8 @@ module
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 public import TopologyByExample.Forcing.PnRows.SetNames
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerSouslin.Book
-import TopologyByExample.Forcing.HechlerQSet.Book
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.CoveredNodes.StageBook
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The property of centred families in the next stage

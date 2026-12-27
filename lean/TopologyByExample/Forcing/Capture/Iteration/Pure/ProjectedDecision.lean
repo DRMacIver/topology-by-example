@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Pattern
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Decision
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Matches
 
 /-!
 # Projecting a product antichain after choosing a covering pattern

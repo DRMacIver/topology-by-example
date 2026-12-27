@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
+public import TopologyByExample.Forcing.Capture.Frame.Base.Reach
 public import TopologyByExample.Forcing.MixedIteration.Basic
 import Mathlib.Data.Set.Finite.Powerset
 

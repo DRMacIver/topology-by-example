@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Built
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Chain
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Size
 
 /-!
 # Constructing the iteration inside the ground model

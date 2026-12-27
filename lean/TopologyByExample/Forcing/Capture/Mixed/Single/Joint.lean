@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Tasks
+public import TopologyByExample.Forcing.Capture.Mixed.Tails.Last
 
 /-!
 # Joint master conditions at a limit

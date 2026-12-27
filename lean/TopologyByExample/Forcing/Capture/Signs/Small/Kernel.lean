@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
+public import TopologyByExample.Forcing.Capture.Frame.Base.Combine
 
 /-!
 # Choosing representatives of a measurable partition

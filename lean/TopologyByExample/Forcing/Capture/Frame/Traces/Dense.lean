@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Traces.Tests
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Rectangles
 
 /-!
 # Meeting a dense set below a rectangle

@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
+public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.SilverModels.Described
-public import TopologyByExample.Forcing.SplittingTrees.Preserving
 public import TopologyByExample.Forcing.SplittingTrees.Branch
+public import TopologyByExample.Forcing.SplittingTrees.Preserving
 import TopologyByExample.Forcing.CreatureTower.Assembly
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.SilverModels.FreeStages
 
 /-!

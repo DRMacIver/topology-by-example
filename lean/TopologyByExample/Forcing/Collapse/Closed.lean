@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Collapse.ShortSequences
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Layer027
+public import TopologyByExample.Forcing.Preservation.CountablyClosed
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

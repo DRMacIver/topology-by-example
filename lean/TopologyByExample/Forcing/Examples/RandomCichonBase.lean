@@ -8,9 +8,6 @@ module
 public import TopologyByExample.Forcing.Examples.CichonCohen
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Examples.RandomModel
 
 /-!
 # Random-Real Souslin Preservation, Random Reals, and Measure-Algebra Toolkit

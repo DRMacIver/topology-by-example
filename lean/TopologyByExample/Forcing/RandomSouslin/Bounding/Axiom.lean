@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.MixedIteration.Book
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Destroy
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Iteration
-public import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.HechlerIteration.Book
 
 /-!
 # Martin's axiom for the posets which keep an unbounded family

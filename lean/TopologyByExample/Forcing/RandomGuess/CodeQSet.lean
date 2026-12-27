@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.QSet
 public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Tree
-public import TopologyByExample.Forcing.CreatureTower.QSet
 import TopologyByExample.Forcing.RandomGuess.CodePoset
 
 /-!

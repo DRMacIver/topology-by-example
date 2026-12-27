@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NarrowColumns.CoherentProduct
-public import TopologyByExample.Forcing.Tall.Narrow
-public import TopologyByExample.Forcing.CoherentTree.Poset
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.NarrowColumns.CoherentBook
+public import TopologyByExample.Forcing.Tall.Transfer
 
 /-!
 # Martin's axiom for posets with ccc product with a tree

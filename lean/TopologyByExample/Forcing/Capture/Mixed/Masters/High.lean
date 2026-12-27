@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Prune
+public import TopologyByExample.Forcing.Capture.Mixed.Masters.Single
 
 /-!
 # Prescribing protections above a model

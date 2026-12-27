@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Models.FamilyRelations
+public import TopologyByExample.Forcing.Capture.Frame.Events.Code
 public import TopologyByExample.Forcing.Capture.Signs.Models.ExamRewrite
-public import TopologyByExample.Forcing.Capture.Signs.Models.NumericExtension
 
 /-!
 # A change of basis over a family of forcing orders

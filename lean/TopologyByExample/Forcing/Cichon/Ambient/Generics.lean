@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Ambient.Collapse
-public import TopologyByExample.Forcing.Layer015
+public import TopologyByExample.Forcing.Cichon.Collapse.Poset
 
 /-!
 # Testing ambient forcing in countable generic extensions

@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.HechlerIteration.Cond
+public import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.Examples.BucketDGCH
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

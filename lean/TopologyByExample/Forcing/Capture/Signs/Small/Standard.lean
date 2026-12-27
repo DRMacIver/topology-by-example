@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.CompareTables
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reflection
+public import TopologyByExample.Forcing.Capture.Signs.Small.Ranked
+public import TopologyByExample.Forcing.Capture.Signs.Small.Tagged
 
 /-!
 # Canonical transversals for level comparisons

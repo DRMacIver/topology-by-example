@@ -8,9 +8,6 @@ module
 public import TopologyByExample.Forcing.ProperTreeAxiom.DeepPoints
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeFusion
 import TopologyByExample.Forcing.CreatureQSet.Fusion
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!

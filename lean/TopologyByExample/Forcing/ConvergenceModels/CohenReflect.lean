@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConvergenceModels.Step
+public import TopologyByExample.Forcing.Cohen.Support
+public import TopologyByExample.Forcing.ConvergenceModels.Internal
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
-import TopologyByExample.Forcing.ConvergenceModels.Closure
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CohenSymmetry.Names
-import TopologyByExample.Forcing.CohenSymmetry.Sequence
+import TopologyByExample.Forcing.ConvergenceModels.Closure
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer018
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Reflecting a filter and a dense family to a small Cohen extension

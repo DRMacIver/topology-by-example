@@ -6,14 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
-import TopologyByExample.Forcing.TreePoset.Properness
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.ProperModels.TreeIterand
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.OstaszewskiPreservation.FiniteSets
-import TopologyByExample.Forcing.OstaszewskiTrees.TreeExtend
+import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
+import TopologyByExample.Forcing.TestSystems.TotallyProper
+import TopologyByExample.Forcing.TreePoset.Properness
 
 /-!
 # The poset which destroys all Souslin trees keeps systems with hits

@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperTreeAxiom.ChainData
 public import TopologyByExample.Forcing.ProperTreeAxiom.Settle
-public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLevels
-import TopologyByExample.Forcing.SymmetricSystems.FarLevels
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Basic
+import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 
 /-!
 # The data of a relation of being far

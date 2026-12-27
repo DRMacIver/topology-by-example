@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Pull
 public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Arrays
 
 /-!

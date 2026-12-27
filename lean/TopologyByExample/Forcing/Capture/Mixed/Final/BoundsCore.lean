@@ -6,12 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Final.CutEquiv
-public import TopologyByExample.Forcing.TreePoset.Definable
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.GchRegularBounds
-import TopologyByExample.Forcing.Examples.KappaCCPreservation
 import TopologyByExample.Forcing.Internal.InfiniteSets
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Sizes of the orders and of power sets in the three extensions

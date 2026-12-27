@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.Limits
+public import TopologyByExample.Forcing.Capture.Frame.Base.Recursion
 public import TopologyByExample.Forcing.Capture.Frame.Base.Tasks
 
 /-!

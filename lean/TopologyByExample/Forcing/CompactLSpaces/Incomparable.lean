@@ -6,13 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Set.Card
-public import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.TreePoset.Promise
+public import TopologyByExample.Forcing.Cardinals.Countable
 import TopologyByExample.Forcing.CoveredNodes.Decision
+import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
 # Incomparable finite sets in trees without uncountable branches

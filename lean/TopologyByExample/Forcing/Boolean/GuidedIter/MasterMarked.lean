@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Threads
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Distinguished
+public import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 
 /-!

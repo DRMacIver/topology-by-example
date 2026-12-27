@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.OpenProblems.Resolved.TightModel.IndexSets
 public import TopologyByExample.OpenProblems.Resolved.TightModel.PointPaste
 public import TopologyByExample.OpenProblems.Resolved.TightModel.SequenceSyntax
-public import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import all TopologyByExample.OpenProblems.Resolved.TightModel.Interpolate
 
 /-!

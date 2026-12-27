@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Step
 public import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.SouslinFree.Countable.Step
 
 /-!
 # Assembling a hitting master at a limit stage

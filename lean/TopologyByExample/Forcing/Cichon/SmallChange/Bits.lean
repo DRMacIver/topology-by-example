@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.SmallChange.Uncountable
 public import TopologyByExample.Forcing.Cichon.Families.Aleph
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Cichon.Reflection.SectionTransfer
+public import TopologyByExample.Forcing.Cichon.SmallChange.Uncountable
 
 /-!
 # Cardinal tests in the original universe profile

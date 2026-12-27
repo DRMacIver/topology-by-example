@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.OpenProblems.Resolved.TightModel.DemandSyntax
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ListOrder
 
 /-!
 # Countable arrays with prescribed children

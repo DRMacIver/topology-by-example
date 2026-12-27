@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LongMixedTower.WideNames
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Cardinals.Hessenberg
 import TopologyByExample.Forcing.PPoint.CH
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # A schedule of ω₂ blocks of size ℵ₃

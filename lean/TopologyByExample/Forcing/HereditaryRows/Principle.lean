@@ -8,11 +8,9 @@ module
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Theorems.FreeOrBounded.Separable
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.PartitionPromise.Fusion
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.SplittingCompacta.Bridge
-import TopologyByExample.Forcing.InternalForms.Alephs
 
 /-!
 # Free and bounded sets of countable ordinals in models of set theory

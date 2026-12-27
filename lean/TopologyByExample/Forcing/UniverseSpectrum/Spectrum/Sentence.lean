@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Lottery.Selection
 public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Questions
 
 /-!

@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Families
 public import TopologyByExample.Forcing.MeasuredQSet.Sequence
-public import TopologyByExample.Forcing.MeasuredQSet.Tests
+public import TopologyByExample.Forcing.PointKept.Sequence
 import TopologyByExample.Forcing.CreatureQSet.Proper
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Steps of conditions which decide sequences of tests

@@ -8,15 +8,7 @@ module
 public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.NoNewReals.Eval
-import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.Proper.CountableGeneric
-import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # Elementary submodels and their generic extensions

@@ -8,12 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureModel.Interface
 public import TopologyByExample.Forcing.CreatureTower.Described
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.CreatureQSet.Proper
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.CreatureQSet.Proper
 
 /-!
 # The posets of trees with big sets of labels at all levels

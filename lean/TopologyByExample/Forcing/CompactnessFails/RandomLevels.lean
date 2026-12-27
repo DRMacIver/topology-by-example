@@ -7,13 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.Levels
 public import TopologyByExample.Forcing.CompactnessFails.RandomGeneric
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.NoNewReals.Base
-import TopologyByExample.Forcing.Examples.RandomModel
+public import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Examples.RandomCichonBase
-import TopologyByExample.Forcing.RandomExtension.PartitionReading
-import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 
 /-!
 # Levels of a random extension

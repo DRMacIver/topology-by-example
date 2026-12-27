@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cohen.AlephOmega
 public import TopologyByExample.Forcing.Cohen.AlephTwoModel
-import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Logic.CountableModels
 public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.Forcing.Sentences.Reals
+import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # Independence of statements on the continuum and `ω₁`

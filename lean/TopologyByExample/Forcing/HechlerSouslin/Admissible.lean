@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Iteration
-public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Orders with countable traces and a ccc product with a Souslin tree

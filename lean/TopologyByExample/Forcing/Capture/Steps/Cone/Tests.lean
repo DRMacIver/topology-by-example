@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.JointTests
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Countable
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Requests
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Order
 
 /-!
 # Requests on a positive cone

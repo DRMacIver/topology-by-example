@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Slaloms
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Mixing restrictions of the labels

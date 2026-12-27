@@ -8,17 +8,10 @@ module
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.Layer027
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
-import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.PPoint.Chain
+import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # Miller's principles and small hitting families after a collapse

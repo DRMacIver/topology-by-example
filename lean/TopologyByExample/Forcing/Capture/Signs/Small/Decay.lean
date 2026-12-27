@@ -5,11 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Survival
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import TopologyByExample.Forcing.Capture.Signs.Small.Majorant
+public import TopologyByExample.Forcing.Capture.Signs.Small.Parity
+public import TopologyByExample.Forcing.Capture.Signs.Small.Restrict
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!

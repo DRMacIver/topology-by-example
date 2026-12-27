@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
+public import TopologyByExample.Forcing.Capture.Frame.Start.Zero
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Interpret
 import TopologyByExample.Forcing.Boolean.Atomic
 

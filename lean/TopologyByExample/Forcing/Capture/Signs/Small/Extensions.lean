@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Summaries
+public import TopologyByExample.Forcing.Capture.Signs.Small.PointwiseLists
 import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
 
 /-!

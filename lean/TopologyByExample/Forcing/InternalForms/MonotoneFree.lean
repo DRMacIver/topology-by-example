@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer009
-public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Theorems.UniverseProperties.MonotoneFreeInjection
 import Mathlib.Analysis.Real.Cardinality
-import TopologyByExample.Forcing.InternalForms.Alephs
 import TopologyByExample.Forcing.InternalForms.Codes
 
 /-!

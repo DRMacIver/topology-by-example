@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.HechlerIteration.Poset
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.Stem
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.ProperModels.Cohen
 
 /-!
 # Hechler forcing as an iterand

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Restrict
+public import TopologyByExample.Forcing.Capture.Signs.Small.Condition
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

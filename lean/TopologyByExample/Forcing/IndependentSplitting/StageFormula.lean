@@ -5,17 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.IndependentSplitting.CohenStep
-public import TopologyByExample.Forcing.IndependentSplitting.Limits
-public import TopologyByExample.Forcing.TowerQSet.Poset
-public import TopologyByExample.Forcing.IndependentSplitting.Centring
+public import TopologyByExample.Forcing.HechlerQSet.Separate
+public import TopologyByExample.Forcing.IndependentSplitting.CohenStage
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
+public import TopologyByExample.Forcing.IndependentSplitting.Limits
+public import TopologyByExample.Forcing.IndependentSplitting.NewData
+public import TopologyByExample.Forcing.TowerQSet.Poset
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerQSet.Poset
-import TopologyByExample.Forcing.IndependentSplitting.Internal
-import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # The iterands of the iteration

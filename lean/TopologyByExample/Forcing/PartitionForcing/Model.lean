@@ -7,21 +7,11 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.NoPartition
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.SouslinExtension.Borel
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.SouslinExtension.QSet
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # A model in which Cantor space has no partition into `ℵ₁` closed sets

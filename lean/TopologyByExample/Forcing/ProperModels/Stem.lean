@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperModels.Bounded
-public import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.RandomTreeIteration.Copy
 
 /-!

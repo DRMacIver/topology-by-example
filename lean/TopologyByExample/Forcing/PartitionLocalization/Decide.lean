@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionLocalization.Basic
+public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
+public import TopologyByExample.Forcing.PartitionLocalization.Basic
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

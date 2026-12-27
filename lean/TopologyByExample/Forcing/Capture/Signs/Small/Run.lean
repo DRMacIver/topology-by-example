@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Extra
+public import TopologyByExample.Forcing.Capture.Signs.Small.Node
+public import TopologyByExample.Forcing.Capture.Steps.Fan.Branch
 public import TopologyByExample.Forcing.CreatureTower.QSet
 import Mathlib.Order.Filter.Finite
 

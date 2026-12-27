@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Borel
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.ProperIteration.Alternate
+public import TopologyByExample.Forcing.Square.Bound
 import TopologyByExample.Forcing.CreatureTower.Souslin
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.ProperModels.TreeReals
 
 /-!
 # Iterations which add a tower at even stages

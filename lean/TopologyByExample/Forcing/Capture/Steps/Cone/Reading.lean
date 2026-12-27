@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Value
 public import TopologyByExample.Forcing.Capture.Frame.Events.Boolean
-public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Joint
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Value
 
 /-!
 # Reading a family of events over a positive cone

@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Rare
 
 /-!

@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LadderRows.Principle
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Internal.Club
 
 /-!

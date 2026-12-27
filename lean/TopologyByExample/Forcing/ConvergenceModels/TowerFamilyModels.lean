@@ -5,21 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyConstruction
 public import TopologyByExample.Forcing.JointProfiles.RandomCohen
 public import TopologyByExample.Forcing.MillerModels.Models
-public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyConstruction
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoherentTree.Models
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.RandomExtension.Partition
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.SouslinExtension.Sequences
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.RandomExtension.Model
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Models with a large tower family

@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.IndependentSplitting.Extension
 public import TopologyByExample.Forcing.QSetIteration.Hit
-public import TopologyByExample.Forcing.IndependentSplitting.Cohen
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.SouslinFree.Preserve
-import TopologyByExample.Forcing.FSRandom.BoundingStep
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Stages of an iteration as generic extensions of earlier stages

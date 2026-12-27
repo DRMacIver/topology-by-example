@@ -7,13 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.BoundName
 public import TopologyByExample.Forcing.ProperPreservation.Limit
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.Iteration.Splice
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.PartitionForcing.Approx
 
 /-!
 # Localization for a class of widths at limits of iterations

@@ -5,17 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UltrafilterTower.CodingTowers
-public import TopologyByExample.Forcing.UnseparatedSteps.Iterate
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.RandomGuess.LastModel
+public import TopologyByExample.Forcing.UltrafilterTower.PPointTower
 public import TopologyByExample.Forcing.UnseparatedSteps.CodePairs
-import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.MillerModels.CodeUltra
-import TopologyByExample.Forcing.MillerModels.MillerUltraPredictor
-import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
+public import TopologyByExample.Forcing.UnseparatedSteps.Iterate
 import TopologyByExample.Forcing.MillerModels.CodingModels
 import TopologyByExample.Forcing.MillerModels.QSetGrouping
 import TopologyByExample.Forcing.PartitionQSet.Trees
+import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 
 /-!
 # Steps of towers which no set separates, with a `Q`-set and a large dominating number

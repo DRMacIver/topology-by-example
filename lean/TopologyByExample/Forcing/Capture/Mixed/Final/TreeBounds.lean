@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Final.AtCut
 public import TopologyByExample.Forcing.Capture.Mixed.Final.BoundsCore
-import TopologyByExample.Forcing.Boolean.Uniform
-import TopologyByExample.Forcing.Capture.Mixed.Targets.Check
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Iteration.UniformForces
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Formulas for Souslin trees and bounds for the orders at the last cut

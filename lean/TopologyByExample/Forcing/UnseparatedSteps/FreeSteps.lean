@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FarRelationRows.NoTree
 public import TopologyByExample.Forcing.UnseparatedSteps.HechlerSteps
-public import TopologyByExample.Forcing.FarRelationRows.Uniformity
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Constructible.DiamondStat
 
 /-!
 # Free sequences and steps of towers in one model

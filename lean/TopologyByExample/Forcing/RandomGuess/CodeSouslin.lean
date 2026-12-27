@@ -8,12 +8,6 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.RandomGuess.CodeBranch
 public import TopologyByExample.Forcing.RandomGuess.CodeFusion
-import TopologyByExample.Forcing.CreatureQSet.Souslin
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.RandomGuess.MergeTests
-import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Souslin trees and the forcing which codes a set of ordinals

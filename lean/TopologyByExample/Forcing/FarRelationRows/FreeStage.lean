@@ -9,13 +9,11 @@ public import TopologyByExample.Forcing.FarRelationRows.FreeForm
 public import TopologyByExample.Forcing.FarRelationRows.Guess
 public import TopologyByExample.Forcing.FarRelationRows.Setting
 public import TopologyByExample.Forcing.FarRelationRows.SmallCopy
-public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
-import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.Boolean.Extension
 import TopologyByExample.Forcing.CompactPoints.FreeSequence
+import TopologyByExample.Forcing.CompactPoints.Proper
 import TopologyByExample.Forcing.CompactPoints.Small
 import TopologyByExample.Forcing.FarRelationRows.InfStage
-import TopologyByExample.Forcing.Proper.Basic
-import TopologyByExample.Forcing.Boolean.Extension
 
 /-!
 # The iterand which adds free sequences

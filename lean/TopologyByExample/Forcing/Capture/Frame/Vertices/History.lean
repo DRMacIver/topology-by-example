@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Act
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Vertex
 
 /-!
 # Collecting the earlier stages

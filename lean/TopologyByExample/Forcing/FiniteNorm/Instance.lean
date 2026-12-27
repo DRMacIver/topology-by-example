@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.AlternateTrees
-import TopologyByExample.Forcing.CreatureTower.Assembly
-import TopologyByExample.Forcing.FiniteNorm.Bounding
 import TopologyByExample.Forcing.FiniteNorm.Localize
-import TopologyByExample.Forcing.FiniteNorm.Proper
 import TopologyByExample.Forcing.FiniteNorm.Real
 import TopologyByExample.Forcing.FiniteNorm.Souslin
 

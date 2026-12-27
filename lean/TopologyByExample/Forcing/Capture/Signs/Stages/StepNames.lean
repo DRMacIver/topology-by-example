@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamBook
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnLift
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnTask
-public import TopologyByExample.Forcing.Capture.Signs.Germs.BorelSteps
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.SuccessorGerms
 public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodParameters
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.SuccessorGerms
+public import TopologyByExample.Forcing.Capture.Signs.Models.ExamBook
+public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
 
 /-!
 # Names for the steps of the signed iteration

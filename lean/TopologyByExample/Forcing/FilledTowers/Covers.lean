@@ -5,15 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerAutomorphisms.Covers
 public import TopologyByExample.Forcing.FilledTowers.Limit
+public import TopologyByExample.Forcing.FilledTowers.Order
+public import TopologyByExample.Forcing.TowerAutomorphisms.Covers
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.FilledTowers.Amalgam
 import TopologyByExample.Forcing.FilledTowers.Dense
 import TopologyByExample.Forcing.FilledTowers.Extend
 import TopologyByExample.Forcing.FilledTowers.Follow
 import TopologyByExample.Forcing.FilledTowers.Good
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Cluster points of sequences of conditions of an iteration with tower forcings

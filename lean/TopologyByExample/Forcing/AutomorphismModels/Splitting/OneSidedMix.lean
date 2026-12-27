@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 public import TopologyByExample.Forcing.OneSidedCoding.LastModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Forcing.BranchingTower.Souslin
-import TopologyByExample.Forcing.BoundedQSet.Mixed
 
 /-!
 # One-sided tasks together with other iterands

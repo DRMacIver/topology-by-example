@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.SlalomStep
 public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
+public import TopologyByExample.Forcing.PartitionForcing.SlalomStep
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

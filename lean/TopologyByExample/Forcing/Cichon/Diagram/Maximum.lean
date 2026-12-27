@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Cichon.Diagram.NewReal
 public import TopologyByExample.Forcing.Cichon.Diagram.Poset
 public import TopologyByExample.Forcing.Cichon.Preparation.Prepared
-public import TopologyByExample.Forcing.Cichon.Thinning.Patterns
+public import TopologyByExample.Forcing.Cichon.Thinning.Heights
 
 /-!
 # Cichoń’s maximum by restriction of one Boolean algebra

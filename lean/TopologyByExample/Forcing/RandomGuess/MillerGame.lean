@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Branching
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Fusion for Miller forcing along definable steps

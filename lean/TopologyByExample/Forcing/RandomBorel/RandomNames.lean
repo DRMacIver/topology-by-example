@@ -7,15 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomBorel.RandomHits
 import TopologyByExample.Forcing.Boolean.Joint.Names
-import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.RandomSouslin.QSet
-import TopologyByExample.Forcing.RandomSouslin.Random
-import TopologyByExample.Forcing.RandomBorel.RandomTable
-import TopologyByExample.Forcing.RandomBorel.RandomOpen
-import TopologyByExample.Forcing.RandomBorel.RandomTypes
-import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Tables for families of functions in the random extension

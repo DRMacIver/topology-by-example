@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Approximate
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Thin
 
 /-!
 # Countably many simultaneous Borel recurrences

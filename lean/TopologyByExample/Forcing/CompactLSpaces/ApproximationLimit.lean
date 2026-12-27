@@ -5,19 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
-public import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-public import TopologyByExample.Forcing.OstaszewskiFull.Late
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
+public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 import TopologyByExample.Forcing.NoNewReals.Eval
-import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.NoNewReals.Successor
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.PartitionTight.Quotient
-import TopologyByExample.Forcing.PPoint.LimitMaster
-import TopologyByExample.Forcing.SubOstaszewski.Preserve
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Limits of iterations which keep approximation systems tight

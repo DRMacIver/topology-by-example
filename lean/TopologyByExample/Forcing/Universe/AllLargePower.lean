@@ -7,14 +7,10 @@ module
 
 public import TopologyByExample.Forcing.Universe.Borel
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Layer028
 import Mathlib.Data.Fintype.Pi
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # A universe with a Souslin tree, large cardinal characteristics and large `2^ℵ₁`

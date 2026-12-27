@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.StampLabel
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideFormula
-public import TopologyByExample.Forcing.Internal.RelationClosure
-public import TopologyByExample.Forcing.FormulaMeta.Parameters
 public import TopologyByExample.Forcing.Capture.Frame.Events.Code
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideFormula
+public import TopologyByExample.Forcing.Capture.Signs.Small.StampLabel
+public import TopologyByExample.Forcing.Internal.RelationClosure
 
 /-!
 # Computing the labels of an ultrafilter tree

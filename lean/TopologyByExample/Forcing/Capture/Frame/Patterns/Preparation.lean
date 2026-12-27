@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.Closed
 public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
-public import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # The forcing that chooses coherent assignments

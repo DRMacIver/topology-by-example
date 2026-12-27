@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.BinaryPieces
-public import TopologyByExample.Forcing.Cichon.Reflection.RelationSyntax
+public import TopologyByExample.Forcing.Cichon.Reflection.ProblemSyntax
 
 /-!
 # First-order null sections

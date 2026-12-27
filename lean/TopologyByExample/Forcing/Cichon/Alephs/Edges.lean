@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Alephs.Gaps
+public import TopologyByExample.Forcing.Cichon.Alephs.Criterion
+public import TopologyByExample.Forcing.Cichon.SmallChange.Profile
 
 /-!
 # Running the chosen forcings directly or over a prefix

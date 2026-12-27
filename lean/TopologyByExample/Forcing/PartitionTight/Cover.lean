@@ -7,12 +7,9 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Ground
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.PartitionTight.Strings
-import TopologyByExample.Forcing.PartitionTight.Switch
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.PartitionTight.Strings
 
 /-!
 # From lines to a partition

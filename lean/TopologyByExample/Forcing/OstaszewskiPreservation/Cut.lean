@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OstaszewskiModels.TreeTame
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.OstaszewskiModels.Width
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.Souslin.Levels
 

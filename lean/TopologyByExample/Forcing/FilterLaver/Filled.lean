@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.FilterLaver.Book
 public import TopologyByExample.Forcing.FilterLaver.Reflect
 import TopologyByExample.Forcing.FilterLaver.Fill
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Sequential families are filled in the last model

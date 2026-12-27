@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LadderRows.Poset
-public import TopologyByExample.Forcing.Miller.Spec
 public import TopologyByExample.Forcing.TreePoset.Stage
 import TopologyByExample.Forcing.Boolean.Equality
-import TopologyByExample.Forcing.Boolean.Inclusion
-import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # The iterand uniformising a ladder system

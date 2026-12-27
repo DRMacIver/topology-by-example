@@ -7,14 +7,8 @@ module
 
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.TowerQSet.Book
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # The splitting number after Laver-Prikry forcing

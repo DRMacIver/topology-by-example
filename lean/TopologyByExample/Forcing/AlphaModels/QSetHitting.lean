@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.AlphaModels.CreatureBranch
+public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.CreatureModel.Iteration
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.LaverAlternation.Iteration
-import TopologyByExample.Forcing.MeasuredModel.Final
-import TopologyByExample.Forcing.MeasuredModel.Rows
 
 /-!
 # Borel's conjecture with an uncountable `Q`-set and without small hitting subfamilies

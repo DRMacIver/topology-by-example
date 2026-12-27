@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SymmetricSystems.Levels
 public import TopologyByExample.Forcing.SymmetricSystems.FarData
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.SymmetricSystems.Levels
 
 /-!
 # The forcing with symmetric systems adds a free sequence

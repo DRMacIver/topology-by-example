@@ -5,21 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.PowerCollapse.Sequences
-public import TopologyByExample.Forcing.SplittingCompacta.Internal
-public import TopologyByExample.Forcing.TreeNormality.Extension
 public import TopologyByExample.Forcing.BorelGuesses.Model
+public import TopologyByExample.Forcing.TreeNormality.Extension
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.JointProfiles.StrongPPointCollapse
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.PowerCollapse.Collapse
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.BorelGuesses.TreeStep
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Borel guesses are missed after the last step

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.PartitionTight.Labels
-public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Naturals
 

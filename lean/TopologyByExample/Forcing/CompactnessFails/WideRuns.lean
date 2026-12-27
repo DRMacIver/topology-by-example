@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.CompactnessFails.WideLabels
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.RandomTreeIteration.QSet
 
 /-!

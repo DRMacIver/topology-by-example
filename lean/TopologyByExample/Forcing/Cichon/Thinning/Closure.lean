@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Thinning.Blocks
 public import TopologyByExample.Forcing.Cichon.Thinning.Cofinal
 
 /-!

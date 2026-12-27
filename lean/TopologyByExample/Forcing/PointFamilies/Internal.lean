@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
-public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Cardinals.Countable
 public import TopologyByExample.Theorems.PointFamilies.Principle
-import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.InternalForms.Codes
 
 /-!

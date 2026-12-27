@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.HitName
 public import TopologyByExample.Forcing.PartitionForcing.Approx
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
+public import TopologyByExample.Forcing.ProperPreservation.HitName
+public import TopologyByExample.Forcing.ProperPreservation.Localize
 import TopologyByExample.Forcing.Iteration.Splice
 
 /-!

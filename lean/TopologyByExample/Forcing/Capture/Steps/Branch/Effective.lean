@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Marks
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Panel
 public import TopologyByExample.Forcing.Capture.Steps.Branch.TowerTest
 
 /-!

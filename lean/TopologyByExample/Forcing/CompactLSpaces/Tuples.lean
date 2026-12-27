@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
-public import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
 /-!
 # Finite sequences of nodes as an approximation system

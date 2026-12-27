@@ -6,14 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Formula
+public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.BoundedQSet.Decide
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.TreePoset.Iso
+import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.SouslinExtension.Sequences
+import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # A Souslin tree as an iterand

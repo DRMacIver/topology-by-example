@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Rows
-public import TopologyByExample.Forcing.RandomSouslin.Points
 public import TopologyByExample.Forcing.ConvergenceRows.MeasuredFamilies
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
+public import TopologyByExample.Forcing.PartitionForcing.Rows
 import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Recoding a partition of Cantor space

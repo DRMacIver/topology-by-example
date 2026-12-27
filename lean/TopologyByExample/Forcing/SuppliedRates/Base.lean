@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TestSystems.Supply
 public import TopologyByExample.Forcing.MeasuredModel.Ground
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Uniform
+public import TopologyByExample.Forcing.TestSystems.Supply
 import TopologyByExample.Forcing.TreePoset.Model
 
 /-!

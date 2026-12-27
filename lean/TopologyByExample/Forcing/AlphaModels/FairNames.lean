@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.FairModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.AlphaModels.Catching
 
 /-!
 # Names for finite measures which test a fair sequence

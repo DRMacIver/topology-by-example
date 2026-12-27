@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Interval.Family
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Dense
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Step
 
 /-!
 # Master conditions for the tagged two-step order

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.RelationBound
-import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Examples.KappaCCPreservation
 
 /-!

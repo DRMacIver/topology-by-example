@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Catching
-public import TopologyByExample.Forcing.RandomGuess.CodePoset
 public import TopologyByExample.Forcing.RandomGuess.CodeStep
+public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

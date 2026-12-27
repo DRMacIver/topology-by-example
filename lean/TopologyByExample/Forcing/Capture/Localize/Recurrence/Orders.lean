@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Pull
+public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 
 /-!
 # Events at countably many orders

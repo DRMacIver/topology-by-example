@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Domain
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Forms
 
 /-!

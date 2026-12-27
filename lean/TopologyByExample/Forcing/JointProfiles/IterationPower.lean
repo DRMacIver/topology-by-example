@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Model
-public import TopologyByExample.Forcing.JointProfiles.Localization
-import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.Iteration.Continuum
+public import TopologyByExample.Forcing.Miller.Spec
+public import TopologyByExample.Forcing.ShortIteration.Model
 import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.Miller.Model
-import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!
 # The size of the power sets in the Miller and Sacks models

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Numbers
 public import TopologyByExample.Forcing.MeasuredQSet.System
-import TopologyByExample.Forcing.CreatureQSet.Numbers
 
 /-!
 # The two systems of creatures

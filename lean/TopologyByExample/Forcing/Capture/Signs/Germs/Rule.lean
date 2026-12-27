@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Germs.Layer
 public import TopologyByExample.Forcing.Capture.Frame.Events.Presence
-public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Admissible
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Layer
 
 /-!
 # The simultaneous rule for all intervals

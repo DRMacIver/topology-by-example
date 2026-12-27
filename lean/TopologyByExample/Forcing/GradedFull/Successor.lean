@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.Limit
 public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
-import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
-import TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
 import TopologyByExample.Forcing.LaverHitting.Successor
-import TopologyByExample.Forcing.PPoint.LimitMaster
-import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.LaverHitting.SuccessorTransfer
 import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorQuotient
 
 /-!

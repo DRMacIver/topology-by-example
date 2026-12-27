@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.NiceName
-import TopologyByExample.Forcing.Internal.HTheta
-import TopologyByExample.Forcing.Layer025
 
 /-!
 # Cardinal bounds for nice names

@@ -5,15 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingValues
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
-import TopologyByExample.Forcing.MixedIteration.Base
-import TopologyByExample.Forcing.MixedIteration.Posets
-import TopologyByExample.Forcing.QSetIteration.Model
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingValues
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
 import TopologyByExample.Forcing.FilledTowers.Automorphism
 import TopologyByExample.Forcing.FilledTowers.Exists
 import TopologyByExample.Forcing.FilledTowers.Fills
-import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.MixedIteration.Base
 
 /-!
 # The mixed tower and filling iteration

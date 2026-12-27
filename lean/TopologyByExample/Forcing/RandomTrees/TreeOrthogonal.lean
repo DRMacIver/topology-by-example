@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomTrees.TreeIdeal
-public import TopologyByExample.Forcing.RandomSouslin.Cross
 import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!

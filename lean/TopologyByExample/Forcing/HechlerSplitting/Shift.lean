@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerIteration.Step
 public import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
-public import TopologyByExample.Forcing.HechlerSplitting.TestSets
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth

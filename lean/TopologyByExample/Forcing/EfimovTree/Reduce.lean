@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.EfimovTree.Codes
+public import TopologyByExample.Forcing.EfimovTree.Descend
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

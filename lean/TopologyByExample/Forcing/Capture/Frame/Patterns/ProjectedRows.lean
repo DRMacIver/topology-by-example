@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Projection
-public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
-public import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Reading a table of relations in restricted preparations

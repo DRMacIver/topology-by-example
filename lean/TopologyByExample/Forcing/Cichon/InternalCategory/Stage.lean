@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalCategory.Links
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Binary
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Codes
 
 /-!
 # Testing a dense open set on encoded prefixes

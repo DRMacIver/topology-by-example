@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
-public import TopologyByExample.Forcing.Boolean.Tower.Labels
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Truth
+public import TopologyByExample.Forcing.Boolean.Tower.Labels
 
 /-!
 # Comparing columns by inclusion

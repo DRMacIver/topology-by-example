@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.ClosedPartition.Interval
 public import TopologyByExample.Axioms.Independence.ClosedPartition.Model
-public import TopologyByExample.Axioms.Independence.CH
 import TopologyByExample.Forcing.Bridge.CantorTreeCoding
 import TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import all TopologyByExample.Axioms.Independence.CardinalCharacteristics
 
 /-!

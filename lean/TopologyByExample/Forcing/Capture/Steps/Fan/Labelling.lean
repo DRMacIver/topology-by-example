@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Fan.StemFilter
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Boolean
+public import TopologyByExample.Forcing.Capture.Signs.Small.Station
 public import TopologyByExample.Forcing.Capture.Steps.Fan.LabelRule
-public import TopologyByExample.Forcing.Capture.Signs.Small.StationSigns
+public import TopologyByExample.Forcing.FormulaMeta.Parameters
 
 /-!
 # Reading the two fan inferences

@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionQSet.Preserve
 public import TopologyByExample.Forcing.OneSidedCoding.LineLimit
+public import TopologyByExample.Forcing.PartitionQSet.Preserve
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # The one-sided coding preserves the lines

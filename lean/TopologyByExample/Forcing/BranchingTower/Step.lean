@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Step
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Meeting a set of numbers outside the submodel

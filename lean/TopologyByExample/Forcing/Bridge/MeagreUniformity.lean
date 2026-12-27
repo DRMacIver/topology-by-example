@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Axioms.CichonDiagram
 public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Bridge.MeagreCovering
-import TopologyByExample.Theorems.PolishSpacesOperators
 
 /-!
 # Cantor-space trees and the uniformity number of category

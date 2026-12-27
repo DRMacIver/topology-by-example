@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Joint
-public import TopologyByExample.Forcing.Capture.Mixed.TraceQuiet.Quiet
+public import TopologyByExample.Forcing.Capture.Mixed.TraceQuiet.Start
 
 /-!
 # The chain condition of the patterns at the first stage and at limits

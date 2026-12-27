@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Localize
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Internal.Selector
-import Mathlib.Tactic.Linarith
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Sequence.Binary
+public import TopologyByExample.Forcing.ProperPreservation.Localize
 import Mathlib.Data.Set.Finite.Range
+import Mathlib.Tactic.Linarith
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # The Laver property and coverings of Cantor space by nowhere dense sets

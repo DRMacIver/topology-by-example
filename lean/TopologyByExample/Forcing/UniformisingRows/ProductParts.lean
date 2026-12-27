@@ -5,17 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 public import TopologyByExample.Forcing.UniformisingRows.ProductCopies
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Copies and parts of the product of the posets of a tower

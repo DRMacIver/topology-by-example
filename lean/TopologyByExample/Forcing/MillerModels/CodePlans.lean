@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.CodeGeneric
 public import TopologyByExample.Forcing.MillerModels.CodeStates
 
 /-!

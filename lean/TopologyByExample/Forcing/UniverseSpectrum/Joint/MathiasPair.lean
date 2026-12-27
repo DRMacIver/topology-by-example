@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.Ground
+public import TopologyByExample.Forcing.Boolean.Builds
 public import TopologyByExample.Forcing.MillerModels.Models
 import TopologyByExample.Forcing.MixedIteration.Souslin
 import TopologyByExample.Forcing.SmallSplitting.PairRow

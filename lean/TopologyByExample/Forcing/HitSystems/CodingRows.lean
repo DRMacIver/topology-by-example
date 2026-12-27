@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HitSystems.Steps
-public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import TopologyByExample.Forcing.HitSystems.Coding
-import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
+public import TopologyByExample.Forcing.JointProfiles.QSets
+public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.HitSystems.Coding
+import TopologyByExample.Forcing.OstaszewskiFull.SilverRows
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.RandomGuess.Final
 import TopologyByExample.Forcing.Universe.Borel

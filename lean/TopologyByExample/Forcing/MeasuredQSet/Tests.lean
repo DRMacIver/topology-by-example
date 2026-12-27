@@ -7,13 +7,10 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
 public import TopologyByExample.Forcing.StemForcing.Values
+public import TopologyByExample.Forcing.StringMeasure.Weight
 public import TopologyByExample.Forcing.TestSystems.Merge
-public import TopologyByExample.Forcing.RandomGuess.System
-import TopologyByExample.Forcing.RandomGuess.MergeTests
-import TopologyByExample.Forcing.RandomGuess.PureArith
-import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.Arithmetic.Choice
+import TopologyByExample.Forcing.RandomGuess.MergeTests
 
 /-!
 # Tests with values and their rates

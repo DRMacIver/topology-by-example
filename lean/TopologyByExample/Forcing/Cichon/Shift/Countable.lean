@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Renumber.Countable
 public import TopologyByExample.Forcing.Cichon.Families.Continuum
 public import TopologyByExample.Forcing.Cichon.Families.Small
+public import TopologyByExample.Forcing.Cichon.Renumber.Countable
+public import TopologyByExample.Forcing.Collapse.CH
 
 /-!
 # The size of the CH collapse

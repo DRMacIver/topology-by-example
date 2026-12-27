@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Tower.Projection
+public import TopologyByExample.Forcing.Boolean.Over
 public import TopologyByExample.Forcing.Boolean.Total.Pairs
-public import TopologyByExample.Forcing.Boolean.History
+public import TopologyByExample.Forcing.Boolean.Tower.Projection
 
 /-!
 # Composition of two realised forcing steps

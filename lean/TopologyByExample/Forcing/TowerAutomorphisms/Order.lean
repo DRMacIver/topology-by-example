@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.PartitionForcing.Definability

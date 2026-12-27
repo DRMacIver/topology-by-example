@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Dense
-public import TopologyByExample.Forcing.Capture.Mixed.NoNew.Projection
+public import TopologyByExample.Forcing.Capture.Mixed.NoNew.Trace
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Common
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Reserve
 
 /-!
 # The lifted trace in the model

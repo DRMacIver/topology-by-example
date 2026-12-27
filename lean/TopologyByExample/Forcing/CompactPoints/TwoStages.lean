@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FarRelationRows.NoTree
 public import TopologyByExample.Forcing.CompactPoints.Code
 public import TopologyByExample.Forcing.CompactPoints.Iterand
-import TopologyByExample.Forcing.FarRelationRows.Uniformity
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CompactPoints.Preserve
+public import TopologyByExample.Forcing.FarRelationRows.NoTree
 import TopologyByExample.Forcing.Boolean.Extension
+import TopologyByExample.Forcing.CompactPoints.Preserve
 
 /-!
 # Free sequences from two consecutive stages

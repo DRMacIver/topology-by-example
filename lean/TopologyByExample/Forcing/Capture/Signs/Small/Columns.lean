@@ -7,16 +7,11 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Avoiding
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Universe.AllLargePower
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Proper.Laver
-import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
-import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.PartitionForcing.Hereditary
+import TopologyByExample.Forcing.Universe.AllLargePower
 
 /-!
 # Avoiding slaloms from a small meagre cover and a large bounding number

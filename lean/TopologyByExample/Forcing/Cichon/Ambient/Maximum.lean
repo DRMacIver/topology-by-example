@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Ambient.Positive
-public import TopologyByExample.Forcing.Cichon.Reflection.ExactForcing
 public import TopologyByExample.Forcing.Cichon.Diagram.Statement
+public import TopologyByExample.Forcing.Cichon.Reflection.ExactForcing
+public import TopologyByExample.Forcing.Cichon.Reflection.Sentence
 
 /-!
 # Cichoń's maximum for the ambient forcing relation

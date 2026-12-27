@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerSouslin.Preserve
-public import TopologyByExample.Forcing.HechlerQSet.Step
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Ground
+public import TopologyByExample.Forcing.HechlerIteration.Cond
+public import TopologyByExample.Forcing.HechlerIteration.Step
+public import TopologyByExample.Forcing.HechlerSouslin.Traces
 import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.PPoint.Chain
 
 /-!
 # Towers in finite support iterations

@@ -6,29 +6,21 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
-public import TopologyByExample.Forcing.CoherentTree.Martin
 public import TopologyByExample.Forcing.HechlerIteration.Poset
 public import TopologyByExample.Forcing.HechlerSouslin.Trees
-public import TopologyByExample.Forcing.RandomEscape.Extension
 public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.RandomEscape.Decide
+public import TopologyByExample.Forcing.RandomEscape.Evaluation
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
-import TopologyByExample.Forcing.CanjarIteration.Model
+import TopologyByExample.Forcing.CanjarIteration.Ground
 import TopologyByExample.Forcing.CoherentTree.Models
-import TopologyByExample.Forcing.FSRandom.Model
+import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.AllLargePower
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Model
-import TopologyByExample.Forcing.HechlerSouslin.Model
 
 /-!
 # Finite-support iterations with their profiles

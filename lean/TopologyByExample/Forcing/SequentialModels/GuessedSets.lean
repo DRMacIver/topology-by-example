@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.OCAZFC.Stages
 public import TopologyByExample.Forcing.SequentialModels.GroundBound
 

@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ReachingStages
 public import TopologyByExample.Forcing.SequentialModels.GuessedSets
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
+public import TopologyByExample.Forcing.Square.Poset
 
 /-!
 # A guessing sequence on a set of stages beside two reaching sets

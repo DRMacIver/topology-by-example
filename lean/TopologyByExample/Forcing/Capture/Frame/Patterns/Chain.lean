@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Preparation
 import TopologyByExample.Forcing.TreePoset.Iso
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # The chain condition of the preparation

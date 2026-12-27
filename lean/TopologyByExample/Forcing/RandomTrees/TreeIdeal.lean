@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomSouslin.Bounding.Types
 public import TopologyByExample.Forcing.RandomTrees.Ideals
 public import TopologyByExample.Forcing.RandomTrees.Small
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
 # The ideal of a forced Souslin relation

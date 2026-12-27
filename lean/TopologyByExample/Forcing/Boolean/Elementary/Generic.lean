@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.Bridge
-public import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Boolean.Elementary.Model
 import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 
 /-!

@@ -5,11 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Layer007
+public import TopologyByExample.Forcing.Cardinals.AlephOne
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.Proper.Basic
 
 /-!
 # A partition principle on the first uncountable ordinal

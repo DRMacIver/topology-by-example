@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
 public import TopologyByExample.Forcing.TowerQSet.Ultrafilter
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.PPoint.CH
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 

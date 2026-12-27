@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Spectral
 public import TopologyByExample.Forcing.Capture.Signs.Small.Weight
 import Mathlib.Algebra.BigOperators.Group.Finset.Preimage
 

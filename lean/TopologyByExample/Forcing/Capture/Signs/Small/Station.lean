@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Decisions
 public import TopologyByExample.Forcing.Capture.Signs.Small.Honour
-public import TopologyByExample.Forcing.Capture.Signs.Small.VariableList
 
 /-!
 # The data of one level

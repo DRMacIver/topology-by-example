@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer016
+public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 public import TopologyByExample.Forcing.SplittingCompacta.Over
-public import TopologyByExample.Forcing.Layer017
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.CohenSymmetry.Names
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer018
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Cohen reals split with supports

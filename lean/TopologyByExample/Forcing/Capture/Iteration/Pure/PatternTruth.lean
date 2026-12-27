@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Support
 public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Read
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Support
 
 /-!
 # Supported truth at a fixed assignment

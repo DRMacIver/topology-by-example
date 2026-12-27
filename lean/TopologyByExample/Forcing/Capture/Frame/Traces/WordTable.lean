@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Words
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reading
 
 /-!
 # Reading a Borel word on a rectangle

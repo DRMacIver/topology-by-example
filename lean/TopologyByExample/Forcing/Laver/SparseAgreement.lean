@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Bridge.AgreementIn
 public import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 
 /-!

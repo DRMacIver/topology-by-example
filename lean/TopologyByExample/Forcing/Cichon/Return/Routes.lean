@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Replay
 public import TopologyByExample.Forcing.Cichon.Return.Steps
 
 /-!

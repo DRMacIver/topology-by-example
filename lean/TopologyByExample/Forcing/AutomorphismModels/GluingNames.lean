@@ -7,10 +7,9 @@ module
 
 public import TopologyByExample.Forcing.AutomorphismModels.LocallyInduced
 public import TopologyByExample.Forcing.TrivialGluing.Tail
-import TopologyByExample.Forcing.DiamondModels.Flip
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
-import TopologyByExample.Forcing.Unpredictable.Relation
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Names
+import TopologyByExample.Forcing.Internal.NameSubset
+import TopologyByExample.Forcing.Unpredictable.Relation
 
 /-!
 # Candidates for the functions inducing an automorphism

@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.Examples.RandomModel
+public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 
 /-!
 # A new tree disjoint from countably many trees

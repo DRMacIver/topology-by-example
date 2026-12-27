@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.NarrowColumns.Quotient
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The countable chain condition for a quotient

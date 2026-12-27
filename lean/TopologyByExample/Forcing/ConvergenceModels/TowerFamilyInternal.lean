@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamily
-public import TopologyByExample.Forcing.Layer009
-public import TopologyByExample.Forcing.Bridge.Basic
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Large tower families in a transitive model

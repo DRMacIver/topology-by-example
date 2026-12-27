@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.NoNew
 import TopologyByExample.Forcing.Boolean.Product.Extension
-import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.CoherentTree.Iteration
 
 /-!

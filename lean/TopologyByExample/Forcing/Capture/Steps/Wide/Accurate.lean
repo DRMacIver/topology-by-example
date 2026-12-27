@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Wide.LiftThin
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
+public import TopologyByExample.Forcing.CoherentTree.Thin
 import TopologyByExample.Forcing.Boolean.Product.Extension
 
 /-!

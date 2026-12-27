@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FreePoints.LimitStages
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.SilverModels.FreeStages
-public import TopologyByExample.Forcing.FreePoints.LimitStages
-import TopologyByExample.Forcing.CreatureModel.LocalTests
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 
 /-!
 # Freeing iterands in iterations with bookkeeping

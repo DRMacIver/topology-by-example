@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Uniform.Transfer
-public import TopologyByExample.Forcing.Capture.Mixed.Basic.Ladder
-public import TopologyByExample.Forcing.Capture.Mixed.Threads.Detection
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
+public import TopologyByExample.Forcing.Capture.Mixed.Uniform.Choose
 
 /-!
 # Internal simultaneous choices at a limit stage

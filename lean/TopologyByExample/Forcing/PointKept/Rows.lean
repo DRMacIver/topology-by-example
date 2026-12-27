@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.PointKept.Avoid
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.TestSystems.Names
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # The one-step property below a sequence of conditions

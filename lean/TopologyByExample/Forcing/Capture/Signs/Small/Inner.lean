@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Compact
 public import TopologyByExample.Forcing.Capture.Signs.Small.Prepared
 public import TopologyByExample.Forcing.Capture.Signs.Small.Score
-public import TopologyByExample.Forcing.Capture.Signs.Small.Compact
-public import TopologyByExample.Forcing.Capture.Signs.Small.Prescribe
 
 /-!
 # The inner limit of a sequence of block tests

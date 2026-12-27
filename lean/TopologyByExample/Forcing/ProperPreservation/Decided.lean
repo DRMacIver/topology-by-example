@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperPreservation.Model
-public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.SouslinFree.Countable.Meagre
 import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Families decided by binary sequences

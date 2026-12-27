@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Interval
 public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Marking
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Step
 
 /-!
 # Composition of the two aligned traces

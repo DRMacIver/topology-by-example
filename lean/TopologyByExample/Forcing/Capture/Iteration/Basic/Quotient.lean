@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Chain
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Size
+public import TopologyByExample.Forcing.Boolean.Lift
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
 
 /-!
 # The quotient over an initial segment

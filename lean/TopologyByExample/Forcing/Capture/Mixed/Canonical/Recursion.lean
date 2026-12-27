@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.CheckTerm
-public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Truth
-import TopologyByExample.Forcing.Layer005
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
+public import TopologyByExample.Forcing.FormulaMeta.Combinators
 
 /-!
 # Uniform well-founded recursion

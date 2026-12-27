@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Contours
+public import TopologyByExample.Forcing.Capture.Signs.Small.Core
+public import TopologyByExample.Forcing.Capture.Signs.Small.PointwiseLists
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!

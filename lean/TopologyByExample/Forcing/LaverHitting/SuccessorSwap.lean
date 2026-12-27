@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.PPoint.LimitReflect
 
 /-!
 # Turning a two-step table into a name for a table on the iterand

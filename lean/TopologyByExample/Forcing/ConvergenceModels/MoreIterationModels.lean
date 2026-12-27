@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Iterations
 public import TopologyByExample.Forcing.ConvergenceModels.LastStep
-public import TopologyByExample.Forcing.JointProfiles.Iterations
-public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
 public import TopologyByExample.Forcing.ProperModels.Cohen
-public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
 import TopologyByExample.Forcing.JointProfiles.NoPartition
 import TopologyByExample.Forcing.JointProfiles.SmallInvariants
 import TopologyByExample.Forcing.JointProfiles.SouslinFree

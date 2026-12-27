@@ -8,16 +8,13 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.InternalForms.MartinTowerIn
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.Layer028
+import TopologyByExample.Forcing.UniformisingRows.CodedModel
+import TopologyByExample.Forcing.UniformisingRows.CodedTower
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UniformisingRows.CodedModel
-import TopologyByExample.Forcing.UniformisingRows.CodedTower
 
 /-!
 # A `Q`-set and a tower with Martin's axiom, with a small nonmeagre set

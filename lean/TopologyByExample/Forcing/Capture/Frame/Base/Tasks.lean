@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Limits
+public import TopologyByExample.Forcing.Capture.Frame.Base.Chains
 
 /-!
 # Interleaving the tasks of the ultrafilter construction

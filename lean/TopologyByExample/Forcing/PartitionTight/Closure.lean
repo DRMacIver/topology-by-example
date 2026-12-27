@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Computability.PartrecCode
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.PartitionTight.Labels
-public import Mathlib.Computability.PartrecCode
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Closure of elementary submodels under bounded definitions

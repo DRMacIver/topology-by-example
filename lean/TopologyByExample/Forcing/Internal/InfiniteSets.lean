@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Submodels.HTheta
 import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Layer025
 
 /-!
 # Injections into infinite sets

@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NoNewReals.Filter
-public import TopologyByExample.Forcing.OstaszewskiFull.Late
 public import TopologyByExample.Forcing.HitSystems.Limit
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.ProperPreservation.Iterate
 import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.NoNewReals.Main
 
 /-!
 # Iterations which keep systems with hits

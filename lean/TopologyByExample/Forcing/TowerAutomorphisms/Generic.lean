@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerAutomorphisms.Permutations
+public import TopologyByExample.Forcing.IndependentSplitting.Quotient
+public import TopologyByExample.Forcing.PartitionTight.Arithmetic
+public import TopologyByExample.Forcing.PartitionTight.Labels
+public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
+public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import TopologyByExample.Forcing.TowerAutomorphisms.Automorphism
 
 /-!

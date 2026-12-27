@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.StepFormula
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Mix
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideRows
+public import TopologyByExample.Forcing.Capture.Steps.Wide.StepFormula
 
 /-!
 # Choosing and recovering a guide table

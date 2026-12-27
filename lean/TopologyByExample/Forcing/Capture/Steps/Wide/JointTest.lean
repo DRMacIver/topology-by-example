@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.StepFormula
+public import TopologyByExample.Forcing.Capture.Steps.Wide.FanTest
 public import TopologyByExample.Forcing.Capture.Steps.Wide.TreeChoice
 
 /-!

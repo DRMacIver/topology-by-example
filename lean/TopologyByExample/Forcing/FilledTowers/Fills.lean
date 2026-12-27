@@ -5,16 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MixedIteration.Stages
 public import TopologyByExample.Forcing.FilledTowers.Order
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Precaliber.Toolkit
+public import TopologyByExample.Forcing.MixedIteration.Stages
 import TopologyByExample.Forcing.FilledTowers.Dense
 import TopologyByExample.Forcing.FilledTowers.Good
 import TopologyByExample.Forcing.FilledTowers.Pairs
+import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
+import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
 # Tower forcings keep a filling family

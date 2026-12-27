@@ -6,21 +6,18 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.PartitionLocalization.Spec
-public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
-import TopologyByExample.Forcing.JointProfiles.SplittingNoPartition
+public import TopologyByExample.Forcing.JointProfiles.QSets
+public import TopologyByExample.Forcing.PartitionLocalization.Spec
+public import TopologyByExample.Forcing.PartitionQSet.Partition
+import TopologyByExample.Forcing.CreatureModel.Model
+import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.PartitionQSet.Uniformity
 import TopologyByExample.Forcing.PartitionTight.SouslinFree
-import TopologyByExample.Forcing.PartitionTight.Wide
 
 /-!
 # Localisation below one bound with a partition into closed sets and `𝔡 = ℵ₁ < non(ℳ)`

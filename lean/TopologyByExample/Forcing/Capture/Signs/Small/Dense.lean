@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Events
 public import TopologyByExample.Forcing.Capture.Signs.Small.Cover
+public import TopologyByExample.Forcing.Capture.Signs.Small.Events
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Approximating names by countably many events

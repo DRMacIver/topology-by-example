@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Preparation.Generic
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.SetTheory.Cardinal.Arithmetic
+public import TopologyByExample.Forcing.Boolean.Label.Step
+public import TopologyByExample.Forcing.Cichon.Preparation.Names
 
 /-!
 # Three Boolean-valued orders on finite stems

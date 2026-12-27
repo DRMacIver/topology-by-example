@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Chain
 public import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
-public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Transport
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.TreePoset.Iso
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Split
 
 /-!
 # The symmetry preparation forcing

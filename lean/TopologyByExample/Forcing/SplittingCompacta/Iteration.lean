@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.SplittingCompacta.IterationSupport
 public import TopologyByExample.Forcing.SplittingCompacta.Over
-import TopologyByExample.Forcing.SplittingCompacta.Random
-import TopologyByExample.Forcing.RandomEscape.Decide
-import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Layer018
+import TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.SplittingCompacta.Random
 
 /-!
 # The finite-support iteration of random forcing splits with supports

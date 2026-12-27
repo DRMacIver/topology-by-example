@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Arithmetic.Choice
-public import TopologyByExample.Forcing.PartitionTight.Uniform
-public import TopologyByExample.Forcing.StringMeasure.Points
 public import TopologyByExample.Forcing.RandomGuess.Recursion
+public import TopologyByExample.Forcing.StringMeasure.Points
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!

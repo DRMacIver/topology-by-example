@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Models.ChangeCodes
+public import TopologyByExample.Forcing.Capture.Signs.Models.FamilyRelations
+public import TopologyByExample.Forcing.Capture.Signs.Models.NumericExtension
 
 /-!
 # Tables for changing all pairs of arrays

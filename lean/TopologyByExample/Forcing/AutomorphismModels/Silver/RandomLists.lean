@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.PointKept.System
 public import TopologyByExample.Forcing.TrivialMiller.Fubini
-import TopologyByExample.Forcing.RandomGuess.RealChoice
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Set.Finite.List
-import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Random points and names of narrow lists of strings

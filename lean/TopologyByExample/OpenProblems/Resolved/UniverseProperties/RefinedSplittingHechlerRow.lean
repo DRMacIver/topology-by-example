@@ -6,21 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.HechlerSouslin.Traces
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.EfimovSpace.Bridge
 public import TopologyByExample.Forcing.EfimovSpace.Avoiding
+public import TopologyByExample.Forcing.EfimovSpace.Bridge
+public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TreeSplittingRule
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.IndependentSplitting.Reals
-import TopologyByExample.Forcing.JointProfiles.FiniteSupport
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.IndependentSplitting.Rows
+import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 
 /-!
 # A hereditarily separable compact space without convergent sequences where `𝔰 = ℵ₁ < 𝔟`

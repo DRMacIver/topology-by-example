@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Iteration.PowerBounds
 
 /-!
 # Finite support iterations of large posets

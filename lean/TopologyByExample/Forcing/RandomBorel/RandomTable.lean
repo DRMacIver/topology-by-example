@@ -6,14 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Precaliber.Toolkit
-public import TopologyByExample.Forcing.RandomSouslin.Points
-public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.RandomBorel.CoinReading
 public import TopologyByExample.Forcing.RandomSouslin.QSet
 import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!
 # Names for sequences of numbers in the random extension

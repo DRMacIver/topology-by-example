@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Factorization.Values
+public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
 public import TopologyByExample.Forcing.Boolean.Extension
+public import TopologyByExample.Forcing.Boolean.Factorization.Embedding
 
 /-!
 # Generics of the factorization and their extensions

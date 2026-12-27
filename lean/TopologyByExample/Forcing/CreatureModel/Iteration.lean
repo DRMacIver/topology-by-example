@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureModel.Interface
+public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.CreatureModel.Covering
+public import TopologyByExample.Forcing.CreatureModel.Interface
 public import TopologyByExample.Forcing.CreatureModel.LocalTests
-import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.BoundedQSet.Tasks
+public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
 
 /-!
 # The iteration of splitting posets with another iterand

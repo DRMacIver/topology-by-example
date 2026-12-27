@@ -5,6 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.SouslinExtension.Sequences
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Effects
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ReadIdeal
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Truth
 import all TopologyByExample.OpenProblems.Resolved.TightModel.IdealSyntax
 

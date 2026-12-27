@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Lift
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
-public import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.CoherentTree.Thin
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.SouslinPair.Coherent
 

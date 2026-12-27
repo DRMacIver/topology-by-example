@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Models.CutEvents
 public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.AugmentedFamily
 
 /-!
 # Expanding an exam at all significant variables

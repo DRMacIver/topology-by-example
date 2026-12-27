@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Ordinary
+public import TopologyByExample.Forcing.Capture.Frame.Base.Finite
 public import TopologyByExample.Forcing.Capture.Frame.Base.Witness
-import TopologyByExample.Forcing.CohenSymmetry.Rows
 
 /-!
 # Measurability of block hits

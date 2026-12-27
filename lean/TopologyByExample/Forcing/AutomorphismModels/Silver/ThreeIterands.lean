@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.Assembly
-public import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 public import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
-import TopologyByExample.Forcing.MillerModels.IterationGrouping
-import TopologyByExample.Forcing.ProperIteration.Alternate
+import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 
 /-!
 # Silver forcing with three other iterands

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.DefinedNames
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.IterFormula
-import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 
 /-!
 # Names for the tables of orders

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.Succ
 public import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.Miller.Proper
+public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Iteration.SequenceIterands
 
 /-!

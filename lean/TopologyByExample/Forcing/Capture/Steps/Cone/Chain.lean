@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Positive
 public import TopologyByExample.Forcing.Capture.Frame.Fibres.Overlap
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Apart
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Induction
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Positive
 
 /-!
 # Positive cones preserve the trace chain condition

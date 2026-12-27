@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Bookkeeping.Amalgamate
+public import TopologyByExample.Forcing.Cichon.Bookkeeping.Coherent
 
 /-!
 # Extending coherent ultralimits to a larger window

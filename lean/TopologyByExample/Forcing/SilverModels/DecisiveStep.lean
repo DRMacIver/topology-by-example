@@ -6,13 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SilverModels.DecisiveMerge
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.PartitionTight.OneStep
-import TopologyByExample.Forcing.RandomGuess.MillerStep
 import TopologyByExample.Forcing.TestSystems.Names
-import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # The one-step property of finitely decisive posets

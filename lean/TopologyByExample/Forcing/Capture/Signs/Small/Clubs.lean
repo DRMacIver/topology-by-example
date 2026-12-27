@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Pool
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reflection
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Closure
 import Mathlib.Order.Filter.Finite
 
 /-!

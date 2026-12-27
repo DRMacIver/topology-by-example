@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Size
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Souslin
 import TopologyByExample.Forcing.Capture.Frame.Patterns.Chain
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Layer032
-import TopologyByExample.Forcing.Examples.SigmaCentredPart1
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.PowerFunction.PeakSecond
 
 /-!
 # Initial models and the cardinal bounds after preparation

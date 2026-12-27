@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Fixed
-public import TopologyByExample.Forcing.Capture.Frame.Events.Borel
+public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
 public import TopologyByExample.Forcing.Capture.Frame.Start.Borel
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Fixed
 
 /-!
 # Evaluation at a single level

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.SouslinFree
-public import TopologyByExample.Forcing.FreePoints.Collapse
+public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.FreePoints.Reflect
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Free sets of points at the limit stages of an iteration

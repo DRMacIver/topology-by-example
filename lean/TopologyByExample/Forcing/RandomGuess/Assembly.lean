@@ -7,19 +7,14 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.BoundedQSet.Tree
-public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
 public import TopologyByExample.Forcing.RandomGuess.MillerStep
+public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 public import TopologyByExample.Forcing.TestSystems.Supply
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.RandomGuess.CodeQSet
 import TopologyByExample.Forcing.RandomGuess.Fatou
-import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.RandomGuess.SystemCodes
 import TopologyByExample.Forcing.TestSystems.TotallyProper
-import TopologyByExample.Forcing.RandomGuess.Uniformity
-import TopologyByExample.Forcing.BoundedQSet.Tasks
 
 /-!
 # The iteration of coding posets with another iterand

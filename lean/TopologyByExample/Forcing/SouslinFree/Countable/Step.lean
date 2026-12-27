@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitGeneric
 public import TopologyByExample.Forcing.SouslinFree.Countable.Labels
+public import TopologyByExample.Forcing.SouslinFree.Countable.Mix
 
 /-!
 # Advancing a hitting master along a cofinal sequence

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Thinning.Coordinate
-public import TopologyByExample.Forcing.Cichon.Thinning.Heights
 
 /-!
 # Simultaneous thinning for nested cardinal intervals

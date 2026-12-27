@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Reading.Bookkeeping
-public import TopologyByExample.Forcing.Boolean.Extension
+public import TopologyByExample.Forcing.Boolean.Dense
+public import TopologyByExample.Forcing.FormulaMeta.Parameters
 
 /-!
 # Directed systems of forcing posets and direct-limit embeddings

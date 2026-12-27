@@ -8,12 +8,9 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.IterationModels
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.FanGuessing.Internal
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.DiamondModels.Category
-import TopologyByExample.Forcing.DiamondModels.MillerSplit
-import TopologyByExample.Forcing.Miller.Model
-import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.FanGuessing.Iteration
 import TopologyByExample.Forcing.JointProfiles.IterationPower
 

@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.RandomGuess.System
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Tactic.NormNum
-import TopologyByExample.Forcing.StringMeasure.Guesses
-import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Arithmetic.Choice
 import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.TestSystems.Tables
 
 /-!
 # Good submodels in terms of their sets of natural numbers

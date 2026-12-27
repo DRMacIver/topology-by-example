@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Minimality
+public import TopologyByExample.Forcing.Boolean.Product.Generic
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Division
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # The extension by the two factors

@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ShortMathias.Mathias
 public import TopologyByExample.Forcing.CompactnessFails.WideHechler
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+public import TopologyByExample.Forcing.ShortMathias.Mathias
 
 /-!
 # Interleaving Hechler and ultrafilter Mathias forcing

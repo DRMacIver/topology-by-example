@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Over
-public import TopologyByExample.Forcing.Boolean.History
 public import TopologyByExample.Forcing.Boolean.ChainCondition
+public import TopologyByExample.Forcing.Boolean.Over
 
 /-!
 # Diagrams of complete embeddings with a common target

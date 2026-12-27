@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelLimit
-public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 import TopologyByExample.Forcing.LaverHitting.Successor
 
 /-!

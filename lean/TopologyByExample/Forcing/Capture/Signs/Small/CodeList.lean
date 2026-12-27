@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Expressions
-public import TopologyByExample.Forcing.Capture.Signs.Small.PathChoice
 
 /-!
 # Enumerating finite codes

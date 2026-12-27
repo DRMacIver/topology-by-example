@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OneSidedCoding.Step
-import TopologyByExample.Forcing.BoundedQSet.Fusion
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!
 # Fusion for the one-sided coding

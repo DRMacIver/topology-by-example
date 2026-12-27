@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Forces.Truth
 public import TopologyByExample.OpenProblems.Resolved.TightModel.ClubAt
-public import TopologyByExample.Forcing.NoNewReals.Base
 
 /-!
 # Ground witnesses to clubs after small forcing

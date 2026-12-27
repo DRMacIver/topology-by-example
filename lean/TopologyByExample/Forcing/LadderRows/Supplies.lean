@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LadderRows.Iterand
+public import TopologyByExample.Forcing.LadderRows.OffIteration
 public import TopologyByExample.Forcing.LadderRows.Pic
 public import TopologyByExample.Forcing.ProperIteration.Alternate
+public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 
 /-!
 # Properties of the iterand uniformising a ladder system

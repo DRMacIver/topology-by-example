@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Projection
 public import Mathlib.Data.Fin.Tuple.Basic
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Families
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Projection
 
 /-!
 # Splitting the input into two tuples

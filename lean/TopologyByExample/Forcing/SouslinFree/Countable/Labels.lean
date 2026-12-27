@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Projection
-public import TopologyByExample.Forcing.PPoint.LimitSetup
 public import TopologyByExample.Forcing.LaverHitting.LimitFusion
+public import TopologyByExample.Forcing.PPoint.LimitMixture
+public import TopologyByExample.Forcing.PPoint.LimitSetup
+public import TopologyByExample.Forcing.SouslinFree.Countable.Projection
 
 /-!
 # Recording labels with their hitting witnesses

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Exhaustion
 public import TopologyByExample.Forcing.Capture.Steps.Wide.EarlierExtension
 public import TopologyByExample.Forcing.Capture.Steps.Wide.EarlierRows
-import TopologyByExample.Forcing.Boolean.ChainCondition
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Exhaustion
 
 /-!
 # The actual task in the earlier preparation

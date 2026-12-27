@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FarRelationRows.InfStage
+public import TopologyByExample.Forcing.FarRelationRows.Promise
+public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
 # Bounds of promises for a large list of ultrafilters

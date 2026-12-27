@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Membership
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.RequirementTerm
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Row
-public import TopologyByExample.Forcing.FormulaMeta.Lib
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!

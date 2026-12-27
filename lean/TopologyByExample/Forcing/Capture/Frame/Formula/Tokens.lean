@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Node
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Requests
 
 /-!

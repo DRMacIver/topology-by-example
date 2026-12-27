@@ -7,10 +7,9 @@ module
 
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PPoint.LimitReflect
 import TopologyByExample.Forcing.Boolean.Extension
+import TopologyByExample.Forcing.Boolean.Minimality
+import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!
 # Adding a largest condition

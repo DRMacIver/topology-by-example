@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Lift.Through
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Pairs
 
 /-!
 # The tagged two-step presentation in a countable model

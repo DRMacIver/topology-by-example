@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.RandomTrees.Lift
-public import TopologyByExample.Forcing.TreePoset.Properness
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.TreePoset.Fusion
 
 /-!
 # Total properness and the isomorphism condition

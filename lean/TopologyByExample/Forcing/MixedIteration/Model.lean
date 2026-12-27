@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.MixedIteration.Axiom
 public import TopologyByExample.Forcing.MixedIteration.Base
 public import TopologyByExample.Forcing.MixedIteration.Posets
 public import TopologyByExample.Forcing.MixedIteration.Souslin
 public import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # No Souslin trees and Martin's axiom for `σ`-centred posets without Martin's axiom

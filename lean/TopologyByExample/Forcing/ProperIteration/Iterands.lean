@@ -5,15 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.Miller.Proper
+public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.Sacks.Spec
+import TopologyByExample.Forcing.Boolean.Equality
 import TopologyByExample.Forcing.Mathias.Real
 import TopologyByExample.Forcing.Miller.Real
-import TopologyByExample.Forcing.Boolean.Inclusion
 import TopologyByExample.Forcing.Sacks.ThinTrees
-import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Laver, Miller, Sacks and Mathias forcing as iterands

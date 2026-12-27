@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.InternalCategory.Blocks
 public import TopologyByExample.Forcing.Cichon.Reflection.Words
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 
 /-!
 # Binary words and finite graphs

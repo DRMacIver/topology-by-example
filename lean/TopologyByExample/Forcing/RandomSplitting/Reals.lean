@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomSplitting.Covering
+public import TopologyByExample.Forcing.IndependentSplitting.LastModel
+public import TopologyByExample.Forcing.RandomSplitting.CodingBook
 public import TopologyByExample.Forcing.RandomSplitting.Separate
+public import TopologyByExample.Forcing.Sequence.Binary
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.HechlerQSet.Separate
 import TopologyByExample.Forcing.QSetIteration.Ground
-import TopologyByExample.Forcing.FilledTowers.Book
 
 /-!
 # The reals of the iteration with coding

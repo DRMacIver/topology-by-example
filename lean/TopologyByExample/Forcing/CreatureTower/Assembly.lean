@@ -9,14 +9,11 @@ public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.CreatureTower.Book
 public import TopologyByExample.Forcing.CreatureTower.Bounds
 public import TopologyByExample.Forcing.CreatureTower.QSet
+public import TopologyByExample.Forcing.CreatureTower.Spec
 import TopologyByExample.Forcing.CreatureModel.Covering
-import TopologyByExample.Forcing.CreatureTower.Laver
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.BoundedQSet.Tasks
-import TopologyByExample.Forcing.CreatureQSet.Params
 import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.CreatureTower.Laver
+import TopologyByExample.Forcing.ProperPreservation.Decided
 
 /-!
 # A tower and posets which split graphs along its sets

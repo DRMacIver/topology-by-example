@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
 public import TopologyByExample.Forcing.RandomEscape.Book
+public import TopologyByExample.Forcing.RandomEscape.Names
 
 /-!
 # Existence of matching conditions

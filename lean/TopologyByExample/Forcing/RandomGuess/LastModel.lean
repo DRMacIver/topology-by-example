@@ -6,16 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Assembly
-public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.CreatureModel.Iteration
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.RandomGuess.CodeBranch
 import TopologyByExample.Forcing.RandomGuess.CodeQSet
 import TopologyByExample.Forcing.RandomGuess.Uniformity
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.BoundedQSet.Tasks
 
 /-!
 # The last model of the iteration of coding posets

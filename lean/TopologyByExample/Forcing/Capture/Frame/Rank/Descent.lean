@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Substitute
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Positive
 
 /-!
 # From stabilisation modulo small sets to exact stabilisation

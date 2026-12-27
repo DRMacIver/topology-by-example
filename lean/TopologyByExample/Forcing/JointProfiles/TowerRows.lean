@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.JointProfiles.MathiasTowers
 public import TopologyByExample.Forcing.ProperPreservation.Splitting
 public import TopologyByExample.Forcing.ProperPreservation.Tests
-public import TopologyByExample.Forcing.SouslinFree.Countable.Family
-public import TopologyByExample.Forcing.JointProfiles.MathiasTowers
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Towers and the preservation of rows

@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.PartitionTight.Closure
-public import TopologyByExample.Forcing.RandomGuess.Stage
-import TopologyByExample.Forcing.CreatureTower.Described
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Iteration.Listing
+public import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Arithmetical relations given by one bounded formula

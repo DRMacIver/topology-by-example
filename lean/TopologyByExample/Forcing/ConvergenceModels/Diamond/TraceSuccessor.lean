@@ -6,13 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceGood
-import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.TestSystems.LastValue
+public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
 import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.PartitionTight.Tail
+import TopologyByExample.Forcing.NoNewReals.NameChain
 
 /-!
 # Good conditions at successor stages

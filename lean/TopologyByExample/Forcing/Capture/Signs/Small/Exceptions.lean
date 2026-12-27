@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Specify
+public import TopologyByExample.Forcing.Capture.Signs.Small.Inspect
 public import TopologyByExample.Forcing.Capture.Signs.Small.Localize
 public import TopologyByExample.Forcing.Capture.Signs.Small.Pick
+public import TopologyByExample.Forcing.Capture.Signs.Small.Specify
 import Mathlib.Order.Filter.Finite
 
 /-!

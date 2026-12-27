@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Start.FixedAfter
+public import TopologyByExample.Forcing.Capture.Frame.Start.Positive
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Accurate
-public import TopologyByExample.Forcing.Capture.Frame.Start.Choice
+public import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

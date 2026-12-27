@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Mixed
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Localize
-import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # Keeping countably many families predense

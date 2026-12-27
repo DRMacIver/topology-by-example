@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Keep
+public import TopologyByExample.Forcing.Ambient.Cardinals
 public import TopologyByExample.Forcing.ColumnModels.RandomReadings
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Layer011
 
 /-!
 # Random readings inside a model

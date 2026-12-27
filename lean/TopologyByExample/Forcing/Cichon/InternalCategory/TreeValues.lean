@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalCategory.TreeNon
 public import TopologyByExample.Forcing.Cichon.Collapse.Aleph
+public import TopologyByExample.Forcing.Cichon.Families.Aleph
+public import TopologyByExample.Forcing.Cichon.Families.Change
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Laws
+public import TopologyByExample.Forcing.Cichon.InternalCategory.TreeNon
 
 /-!
 # Exact Cantor tree values in the collapsed generic extension

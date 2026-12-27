@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.ProperFormula
 public import TopologyByExample.Forcing.FarRelationRows.SmallCode
-import TopologyByExample.Forcing.CoherentTree.Truth
 
 /-!
 # A formula for copies of a poset

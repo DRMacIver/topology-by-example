@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.DiamondModels.Iteration
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceBlock
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceNames
+public import TopologyByExample.Forcing.DiamondModels.Iteration
+public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
 import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceDiamond
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 
 /-!
 # The splitting diamond after an iteration which meets traces

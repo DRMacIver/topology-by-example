@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
-public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 public import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.MillerModels.SlalomApproximation
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # Simultaneous approximation in iterations with the Laver property

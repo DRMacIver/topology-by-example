@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AxiomConsistency
-public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Cardinals.Powerset
+public import TopologyByExample.Forcing.Cardinals.Regular
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import Mathlib.Tactic.Lemma
 
 /-!

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Stabilize
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Segment
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.TransferLimit
 
 /-!
 # An internal comparison at all cuts

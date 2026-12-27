@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer011
+public import TopologyByExample.Forcing.Ambient.Ordinals
 
 /-!
 # Coding subsets and graphs in the full universe

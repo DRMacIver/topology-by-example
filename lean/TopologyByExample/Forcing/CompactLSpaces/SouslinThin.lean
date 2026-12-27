@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.CompactLSpaces.Incomparable
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.TreePoset.Generic
-import TopologyByExample.Forcing.QSetIteration.Model
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.Souslin.Levels
+import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # Souslin trees as thin trees

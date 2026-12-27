@@ -7,10 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.CanjarIteration.Codes
-public import TopologyByExample.Forcing.HechlerIteration.Cond
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # Preservation of an unbounded family

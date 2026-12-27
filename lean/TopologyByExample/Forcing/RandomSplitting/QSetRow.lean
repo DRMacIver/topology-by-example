@@ -5,21 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.QSetIteration.Preserve
+public import TopologyByExample.Forcing.RandomSplitting.Covering
 public import TopologyByExample.Forcing.RandomSplitting.Reals
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.IndependentSplitting.Rows
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.Ground
-import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # The independent splitting principle with `non(ℳ) = ℵ₁` and an uncountable `Q`-set

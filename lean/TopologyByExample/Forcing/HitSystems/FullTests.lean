@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
-public import TopologyByExample.Forcing.PartitionForcing.Poset
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Two kinds of families of finite sets

@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.MartinAxiom
-public import TopologyByExample.Forcing.Iteration.Listing
 public import TopologyByExample.Forcing.LaverHitting.Read
-public import TopologyByExample.Forcing.PPoint.LimitGeneric
 
 /-!
 # Tables of names meeting every row

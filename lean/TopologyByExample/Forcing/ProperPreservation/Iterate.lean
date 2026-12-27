@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Limit
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.Iteration.Succ
+public import TopologyByExample.Forcing.ProperPreservation.Limit
 
 /-!
 # The Laver property is preserved by countable support iterations

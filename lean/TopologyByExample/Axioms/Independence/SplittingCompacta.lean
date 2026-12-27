@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Constructible.Consequences
+public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # Consistency of splitting reals with supports

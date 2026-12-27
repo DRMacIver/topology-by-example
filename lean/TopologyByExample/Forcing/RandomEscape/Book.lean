@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Names
+public import TopologyByExample.Forcing.RandomEscape.Relation
+public import TopologyByExample.Forcing.RandomEscape.Strings
 
 /-!
 # The iteration and its changes of coordinates

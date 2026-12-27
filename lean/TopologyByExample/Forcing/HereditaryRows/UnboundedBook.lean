@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Stage
-public import TopologyByExample.Forcing.RandomTreeIteration.Runs
 public import TopologyByExample.Forcing.HereditaryRows.CopyLabels
 import TopologyByExample.Forcing.CanjarQSet.Iteration
-import TopologyByExample.Forcing.RandomTreeIteration.Labels
 
 /-!
 # Iterations which keep a family unbounded with labels

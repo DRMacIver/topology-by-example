@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-public import TopologyByExample.Forcing.ProperModels.Reals
 
 /-!
 # Free stages and tree stages in a mixed iteration

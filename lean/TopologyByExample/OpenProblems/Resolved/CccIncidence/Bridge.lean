@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Syntax
+public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Anti
-import TopologyByExample.Forcing.Layer011
+public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Syntax
 import TopologyByExample.Forcing.CoherentTree.Models
 
 /-!

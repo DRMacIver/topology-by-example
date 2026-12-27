@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideEstimate
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Tags
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Match
+public import TopologyByExample.Forcing.Capture.Iteration.Step.Pull
 
 /-!
 # Passing a guide estimate through a quotient presentation

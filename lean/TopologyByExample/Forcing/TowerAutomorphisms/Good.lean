@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerAutomorphisms.Merge
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.TowerAutomorphisms.Amalgam
+import TopologyByExample.Forcing.Square.Closure
 import TopologyByExample.Forcing.TowerAutomorphisms.Dense
 import TopologyByExample.Forcing.TowerAutomorphisms.Pairs
 

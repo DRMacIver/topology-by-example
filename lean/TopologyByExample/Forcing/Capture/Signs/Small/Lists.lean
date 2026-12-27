@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Bias
 public import TopologyByExample.Forcing.Capture.Signs.Small.Dense
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Data.Set.Card.Arithmetic
+import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # A slalom of biased coins

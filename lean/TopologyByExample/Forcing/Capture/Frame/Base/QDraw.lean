@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.QColour
+public import TopologyByExample.Forcing.Capture.Frame.Base.QTest
 
 /-!
 # Drawing from the first finitely many prescriptions

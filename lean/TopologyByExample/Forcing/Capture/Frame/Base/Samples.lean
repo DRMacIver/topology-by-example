@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Finite
+public import TopologyByExample.Forcing.Capture.Frame.Base.Many
 
 /-!
 # Positive samples with few answers

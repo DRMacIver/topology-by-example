@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.IdealTukey
+public import TopologyByExample.Forcing.Boolean.Ideal
 public import TopologyByExample.Forcing.Cichon.Preparation.Weighted
 
 /-!

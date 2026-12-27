@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Values
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Fixed
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Marks
 
 /-!
 # Pure truth via one level of a tree

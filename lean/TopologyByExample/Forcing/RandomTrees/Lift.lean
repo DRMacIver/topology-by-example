@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.RandomTrees.Step
-public import TopologyByExample.Forcing.TreePoset.Iso
-import TopologyByExample.Forcing.RandomTrees.Fix
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.RandomTrees.Fix
 
 /-!
 # Good ideals and isomorphic submodels

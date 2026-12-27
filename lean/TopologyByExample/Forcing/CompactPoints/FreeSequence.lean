@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CompactPoints.Poset
 public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
-public import TopologyByExample.Forcing.CompactPoints.Proper
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.NoNewReals.Chain
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Proper.Basic
 
 /-!
 # The free sequence given by a generic filter

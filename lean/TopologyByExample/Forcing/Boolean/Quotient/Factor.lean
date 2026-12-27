@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Quotient.Codes
-public import TopologyByExample.Forcing.Boolean.Quotient.CCC
+public import TopologyByExample.Forcing.Boolean.Quotient.Associativity
+public import TopologyByExample.Forcing.Boolean.Quotient.Image
 
 /-!
 # Factorisation with the intermediate model and both filters retained

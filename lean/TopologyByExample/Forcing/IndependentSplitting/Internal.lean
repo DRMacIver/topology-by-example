@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Precaliber.Toolkit
+public import TopologyByExample.Forcing.Sequence.Finite
 public import TopologyByExample.Theorems.IndependentSplitting.Traces
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # The independent splitting principle in a transitive model

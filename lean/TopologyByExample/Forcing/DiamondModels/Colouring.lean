@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.DiamondModels.SamePart
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.DiamondModels.Flip
+public import TopologyByExample.Forcing.OstaszewskiModels.Runs
+import TopologyByExample.Forcing.Internal.NameSubset
 
 /-!
 # The colouring given by the coordinates of a generic filter

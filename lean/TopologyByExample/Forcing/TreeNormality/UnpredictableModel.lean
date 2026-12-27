@@ -6,15 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentNormality.Internal
-public import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Layer014
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.TreePoset.Nodes
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentNormality.Decide
-import TopologyByExample.Forcing.CoherentNormality.Reading
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
+import TopologyByExample.Forcing.HighSplitting.Select
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # The unpredictability principle after forcing with a Souslin tree

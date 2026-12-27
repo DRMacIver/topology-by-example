@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.CohenReflect
-import TopologyByExample.Forcing.SplittingCompacta.Cohen
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.ConvergenceModels.Step
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.CohenSymmetry.Names
-import TopologyByExample.Forcing.Layer018
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Splitting columns in Cohen extensions

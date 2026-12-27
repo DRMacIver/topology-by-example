@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.FreeForm
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # A relation, a family of sets of sets and a set of sets as one relation

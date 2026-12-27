@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.MixGuide
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
 
 /-!
 # Comparing segments after a prefix has been strengthened

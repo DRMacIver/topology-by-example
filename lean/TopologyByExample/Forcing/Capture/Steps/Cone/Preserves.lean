@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Filters
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointCheck
-public import TopologyByExample.Forcing.Capture.Frame.Base.Predicates
+public import TopologyByExample.Forcing.Capture.Signs.Small.Preserves
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Filters
 
 /-!
 # The rank bound for a finite sign request

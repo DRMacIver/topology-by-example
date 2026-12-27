@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.SplittingCompacta.RandomModels
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

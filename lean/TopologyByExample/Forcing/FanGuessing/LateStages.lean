@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.DiamondModels.Iteration
-import TopologyByExample.Forcing.ConvergenceModels.StageReflect
+public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.SequentialModels.GroundBound
 
 /-!

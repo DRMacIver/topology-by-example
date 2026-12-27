@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.PartitionForcing.NewPoint
-public import TopologyByExample.Forcing.ProperIteration.Stages
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.PartitionForcing.Spec
-import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.ProperIteration.Stages
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

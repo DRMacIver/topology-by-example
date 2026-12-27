@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.RowTransfer
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.RequirementLift
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.TreeTest
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Accurate
 
 /-!

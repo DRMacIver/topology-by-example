@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.SplittingTrees.Branch
-import TopologyByExample.Forcing.SplittingTrees.Preserving
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
+import TopologyByExample.Forcing.PartitionPromise.Uniformity
+import TopologyByExample.Forcing.SplittingTrees.Preserving
 
 /-!
 # Trivial automorphisms with `𝔡 = non(ℳ) = ℵ₁`

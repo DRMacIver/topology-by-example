@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer018
+public import TopologyByExample.Forcing.Definability.PureBridges
+public import TopologyByExample.Forcing.Definability.PurePairs
 
 /-!
 # Maximal cliques inside a transitive model

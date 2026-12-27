@@ -5,16 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Coding
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.UniverseSpectrum.Rows.Tagged
+import TopologyByExample.Forcing.BoundedQSet.Realised
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.PartitionQSet.Codes
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Realised
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.BoundedQSet.Realised
+import TopologyByExample.Forcing.UniverseSpectrum.Rows.Tagged
 
 /-!
 # Three independent choices in one coding iteration

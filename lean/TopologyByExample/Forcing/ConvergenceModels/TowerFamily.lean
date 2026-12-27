@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.TowerTreeCompactum
 import Mathlib.Data.Nat.Nth
-import TopologyByExample.Theorems.PseudoIntersection
 
 /-!
 # Large separable sequentially compact compacta from tower families

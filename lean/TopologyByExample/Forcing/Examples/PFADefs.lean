@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.CountableSupport
-public import TopologyByExample.Forcing.LargeCardinals.Supercompact
+public import TopologyByExample.Forcing.Sentences.Blocks
 
 /-!
 # Club-Witness Properness, `PFAIn`, `pfaSentence`, and Nice-Name Pools

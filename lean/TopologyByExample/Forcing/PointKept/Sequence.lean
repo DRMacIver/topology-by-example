@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Fix
-public import TopologyByExample.Forcing.PointKept.Patch
-public import TopologyByExample.Forcing.PointKept.Cover
+public import TopologyByExample.Forcing.MeasuredQSet.Params
+public import TopologyByExample.Forcing.PointKept.Steps
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Sequences of conditions in a submodel

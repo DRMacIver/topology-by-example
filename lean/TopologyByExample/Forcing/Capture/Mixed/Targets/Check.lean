@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recursion
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Destruction
+public import TopologyByExample.Forcing.Boolean.CheckTerm
+public import TopologyByExample.Forcing.Boolean.Uniform
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
 
 /-!
 # Uniform check names with varying greatest condition

@@ -7,12 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.PartitionForcing.Poset
-public import TopologyByExample.Forcing.Sacks.Poset
 import TopologyByExample.Forcing.Boolean.Equality
-import TopologyByExample.Forcing.Layer020
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Cardinals.CountableFunctions
 import TopologyByExample.Forcing.PartitionForcing.NewPoint
-import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Sacks forcing as a forcing with thin trees

@@ -5,18 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
-import TopologyByExample.Forcing.RandomExtension.Borel
+import TopologyByExample.Forcing.TowerAutomorphisms.Automorphism
 import TopologyByExample.Forcing.TowerAutomorphisms.BoundingSplitting
+import TopologyByExample.Forcing.TowerAutomorphisms.Category
 import TopologyByExample.Forcing.TowerAutomorphisms.Larger
 import TopologyByExample.Forcing.UltrafilterTower.PPointTower
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.TowerAutomorphisms.Automorphism
-import TopologyByExample.Forcing.TowerAutomorphisms.Category
 
 /-!
 # Profiles with a nontrivial automorphism

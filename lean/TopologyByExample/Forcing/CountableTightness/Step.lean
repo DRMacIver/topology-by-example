@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CountableTightness.Chain
 public import TopologyByExample.Forcing.CountableTightness.Heights
 public import TopologyByExample.Forcing.CountableTightness.Transfer
-import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # The step of the construction

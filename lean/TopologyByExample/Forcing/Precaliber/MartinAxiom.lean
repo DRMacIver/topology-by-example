@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.Precaliber.SigmaCentred
-import TopologyByExample.Forcing.Layer022
-import TopologyByExample.Forcing.Layer025
+import TopologyByExample.Forcing.SmallPrecaliber.Martin
 
 /-!
 # Martin's axiom at `ℵ₁` in a transitive model from the absence of ccc complexes

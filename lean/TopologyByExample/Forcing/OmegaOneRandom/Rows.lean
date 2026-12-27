@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OmegaOneRandom.Common
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.OmegaOneRandom.Meagre
 import TopologyByExample.Forcing.RandomSplitting.Partition
 import TopologyByExample.Forcing.RandomTrees.GroundModels
 

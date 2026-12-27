@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Alephs.Indices
+public import TopologyByExample.Forcing.Cichon.Thinning.Jump
 
 /-!
 # Preparing finite aleph targets before a collapse

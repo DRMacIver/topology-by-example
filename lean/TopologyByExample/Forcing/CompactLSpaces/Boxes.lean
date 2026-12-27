@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Splitting
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
 /-!
 # Points approximated by triples

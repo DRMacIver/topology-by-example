@@ -6,11 +6,10 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.CohenEscape.Statement
-public import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Constructible.Consequences
 import TopologyByExample.Forcing.CohenEscape.Density
 import TopologyByExample.Forcing.CohenEscape.Gaps
 import TopologyByExample.Forcing.CohenEscape.Support
-import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Proper.CountableWitnesses
 
 /-!

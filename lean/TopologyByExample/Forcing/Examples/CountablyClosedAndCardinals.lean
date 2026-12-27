@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AxiomConsistency
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
+public import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.Logic.CountableModels
+public import TopologyByExample.Forcing.Sentences.BlocksReals
 
 /-!
 # Cardinal Characteristics (`𝔰`, `𝔭`), Martin's Axiom (`MA(σ-centred)`, `MA(ℵ₁)`),

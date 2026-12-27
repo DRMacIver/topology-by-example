@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Detection
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideRows
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Detection
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Projection
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Basic
-import TopologyByExample.Forcing.Capture.Frame.Start.Positive
 
 /-!
 # Detecting positive events with the guides of fans and cones

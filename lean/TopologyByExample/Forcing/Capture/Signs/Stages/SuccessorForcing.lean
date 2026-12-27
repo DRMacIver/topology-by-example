@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SuccessorModel
 public import TopologyByExample.Forcing.Iteration.PowerExtension
-public import TopologyByExample.Forcing.Layer029
 import TopologyByExample.Forcing.Internal.InfiniteSets
 
 /-!

@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Souslin.Antichains
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Proper.CountableWitnesses
 
 /-!

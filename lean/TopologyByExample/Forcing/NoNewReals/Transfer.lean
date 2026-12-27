@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitMaster
+public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Iteration.CountableSupport
-public import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

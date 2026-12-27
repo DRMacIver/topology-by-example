@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Localization.Represented
+public import TopologyByExample.Forcing.Cichon.Localization.Evaluation
 
 /-!
 # Truth values on Boolean evaluations

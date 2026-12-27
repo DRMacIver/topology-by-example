@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.MeagreCovering
+public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Bridge.MeagreCovering
+public import TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
 public import TopologyByExample.Forcing.Bridge.MeagreUniformity
 public import TopologyByExample.Forcing.Bridge.MeagreUniformitySyntax
 import TopologyByExample.Forcing.Examples.SuslinNSVModel

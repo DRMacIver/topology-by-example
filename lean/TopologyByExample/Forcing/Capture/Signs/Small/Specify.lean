@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Present
+public import TopologyByExample.Forcing.Capture.Signs.Small.Big
 import Mathlib.Order.Filter.Finite
 
 /-!

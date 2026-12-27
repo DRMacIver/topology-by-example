@@ -5,21 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CoherentTree.Iteration
+public import TopologyByExample.Forcing.CompactnessFails.WideChain
+public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 public import TopologyByExample.Forcing.HechlerSouslin.Trees
-public import TopologyByExample.Forcing.LongMixedTower.WideStages
-import TopologyByExample.Forcing.HechlerQSet.Separate
-import TopologyByExample.Forcing.HechlerQSet.Slim
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.CompactnessFails.ShortHechler
+import TopologyByExample.Forcing.HechlerQSet.Slim
+import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
-import TopologyByExample.Forcing.LongMixedTower.WideSplitting
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.QSetIteration.Model
 
 /-!

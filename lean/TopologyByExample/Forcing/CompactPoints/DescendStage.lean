@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.CompactPoints.Descend
+public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
+import TopologyByExample.Forcing.CompactPoints.ClosedTower
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.FarRelationRows.InfStage
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CompactPoints.ClosedTower
 
 /-!
 # The model after adding a generic sequence of closed sets of points

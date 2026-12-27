@@ -5,25 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.LindelofCones.Sentences
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.LadderRows.General
-import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.JointProfiles.Localize
-import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
-import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.Laver.Splitting
-import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.LadderRows.General
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
+import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # Ladder uniformisation in the models of Miller, Laver, Mathias and Hechler

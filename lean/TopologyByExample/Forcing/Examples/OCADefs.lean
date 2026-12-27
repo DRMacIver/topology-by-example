@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Cardinals.FiniteSequences
+public import TopologyByExample.Forcing.Cardinals.Powerset
+public import TopologyByExample.Forcing.Combinatorics.Club
+public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.Sentences.BlocksReals
 
 /-!
 # The open colouring axiom inside a transitive model

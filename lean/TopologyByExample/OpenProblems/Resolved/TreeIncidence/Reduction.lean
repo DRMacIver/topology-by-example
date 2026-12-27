@@ -6,9 +6,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Read
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Certificate
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Meeting
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Read
 
 /-!
 # From the lifted chain condition to the joint model

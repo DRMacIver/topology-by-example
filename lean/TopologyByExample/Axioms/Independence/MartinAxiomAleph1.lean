@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Forcing.Ambient.Poset
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 import Mathlib.Tactic.TypeStar
 

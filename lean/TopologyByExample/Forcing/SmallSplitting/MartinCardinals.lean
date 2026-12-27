@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
-public import TopologyByExample.Forcing.CoherentTree.Martin
-public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 
 /-!
 # Martin's axiom for a ccc poset and cardinal characteristics

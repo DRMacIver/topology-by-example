@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.Selector
-public import TopologyByExample.Forcing.Layer009
 public import TopologyByExample.Forcing.Miller.Convergence
 public import TopologyByExample.Forcing.Miller.PruneCone
-public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
-public import TopologyByExample.Forcing.Proper.LaverSlalomFinite
-public import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
 # Approximating a coherent name above one Miller node

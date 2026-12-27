@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.FairStep
-import TopologyByExample.Forcing.AlphaModels.MeasureLimit
 
 /-!
 # Limits of finite measures along an infinite set of indices

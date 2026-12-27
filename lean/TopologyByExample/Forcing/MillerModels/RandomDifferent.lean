@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomEscape.Decide
-public import TopologyByExample.Forcing.SplittingCompacta.IterationSupport
-public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
 public import TopologyByExample.Forcing.MillerModels.EventuallyDifferent
+public import TopologyByExample.Forcing.RandomEscape.Decide
+public import TopologyByExample.Forcing.RandomEscape.Evaluation
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.RandomCichonBase
 import TopologyByExample.Forcing.SplittingCompacta.Random
 
 /-!

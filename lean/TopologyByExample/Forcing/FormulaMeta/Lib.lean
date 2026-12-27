@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FormulaMeta.Attr
 public import TopologyByExample.Forcing.FormulaMeta.Combinators
 public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Preparation.Names
-public import TopologyByExample.Forcing.Boolean.Mixing
 
 /-!
 # Mixing names for reals

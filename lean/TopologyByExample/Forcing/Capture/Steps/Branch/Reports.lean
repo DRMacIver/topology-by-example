@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Value
+public import TopologyByExample.Forcing.Capture.Localize.Lists.Matrix
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Names
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Frame
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Values
 
 /-!
 # Reading Borel words at a common level

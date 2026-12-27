@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitSetup
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # Choosing a countable elementary submodel and a diagonal set

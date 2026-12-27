@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Direct
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Inverse
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Limit
 
 /-!
 # Selecting direct and inverse limits

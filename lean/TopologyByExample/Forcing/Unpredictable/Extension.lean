@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Frame
 public import TopologyByExample.Forcing.Unpredictable.Coordinate
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.ProperIteration.Extension
 import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PPoint.LimitMaster
-import TopologyByExample.Forcing.Unpredictable.Trace
+import TopologyByExample.Forcing.ProperIteration.Extension
 
 /-!
 # Extending conditions which the twins follow

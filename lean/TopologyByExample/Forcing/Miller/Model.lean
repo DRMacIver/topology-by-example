@@ -9,12 +9,7 @@ public import TopologyByExample.Forcing.Miller.Cardinals
 public import TopologyByExample.Forcing.Miller.CardinalsReaping
 public import TopologyByExample.Forcing.Miller.Category
 public import TopologyByExample.Forcing.Miller.Reaping
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.MillerModels.GroupingIterands
 import TopologyByExample.Forcing.MillerModels.IterationApproximation
-import TopologyByExample.Forcing.MillerModels.IterationGrouping
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperPreservation.Model
 
 /-!
 # The three Miller principles in the Miller model

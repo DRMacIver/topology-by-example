@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastGraph
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.DenseMap
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastProjection
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Link
 
 /-!
 # The quotient at a successor is equivalent to forcing with trees

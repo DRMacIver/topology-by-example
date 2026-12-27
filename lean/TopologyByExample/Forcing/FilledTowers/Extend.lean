@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilledTowers.Merge
-import TopologyByExample.Forcing.TowerAutomorphisms.Names
-import TopologyByExample.Forcing.TowerAutomorphisms.Extend
+public import TopologyByExample.Forcing.FilledTowers.Order
 import TopologyByExample.Forcing.FilledTowers.Amalgam
 import TopologyByExample.Forcing.FilledTowers.Follow
 import TopologyByExample.Forcing.FilledTowers.Good
+import TopologyByExample.Forcing.TowerAutomorphisms.Names
 
 /-!
 # Extending normal conditions of iterations with tower forcings

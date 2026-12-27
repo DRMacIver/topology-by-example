@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Germs.Intro
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Construct
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Overlap
 
 /-!
 # Induction on a projected label with a fixed upper cut

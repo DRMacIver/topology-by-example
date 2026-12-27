@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.Diamond
+public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 
 /-!

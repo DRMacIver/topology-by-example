@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Preserving
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Basic
 import TopologyByExample.Forcing.RandomExtension.Splitting
 import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 import TopologyByExample.Forcing.RandomSouslin.Models
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.UniverseSpectrum.Rows.Special
 

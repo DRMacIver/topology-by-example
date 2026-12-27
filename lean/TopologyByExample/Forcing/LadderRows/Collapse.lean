@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PowerCollapse.Collapse
+public import TopologyByExample.Forcing.LindelofCones.Sentences
 
 /-!
 # Ladder uniformisation in extensions without new sequences of length `ω₁`

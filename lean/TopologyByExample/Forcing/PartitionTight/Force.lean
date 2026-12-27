@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Submodel
+public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-import TopologyByExample.Forcing.NoNewReals.NameChain
+public import TopologyByExample.Forcing.PartitionTight.Quotient
+public import TopologyByExample.Forcing.PartitionTight.Reading
 import TopologyByExample.Forcing.NoNewReals.Eval
+import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

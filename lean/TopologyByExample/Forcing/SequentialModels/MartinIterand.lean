@@ -8,12 +8,9 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.CoherentTree.Twist
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.CoherentTree.Iteration
+import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.QSetIteration.Model
-import TopologyByExample.Forcing.CoherentTree.Martin
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Posets with a ccc product as iterands

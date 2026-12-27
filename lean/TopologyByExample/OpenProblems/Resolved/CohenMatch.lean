@@ -5,10 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.FanModel
-public import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.Cardinals.Regular
 public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 public import TopologyByExample.Forcing.CohenSymmetry.Matrix
+public import TopologyByExample.OpenProblems.Resolved.FanModel
 
 /-!
 # Matching small families of functions in a Cohen extension

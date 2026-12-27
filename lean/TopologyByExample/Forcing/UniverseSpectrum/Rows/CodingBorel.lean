@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Tree
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Coding
-import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.CreatureTower.Final
-import TopologyByExample.Forcing.LaverAlternation.Iteration
 import TopologyByExample.Forcing.MeasuredModel.Final
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 
 /-!
 # Coding under Borel's conjecture

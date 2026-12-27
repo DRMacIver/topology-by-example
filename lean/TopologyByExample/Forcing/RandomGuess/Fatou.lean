@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Submodel
-import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.Distributions.Uniform
-import TopologyByExample.Forcing.StringMeasure.Weight
+import Mathlib.Probability.ProductMeasure
 import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!

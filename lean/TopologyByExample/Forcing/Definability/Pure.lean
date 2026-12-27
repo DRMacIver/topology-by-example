@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Model.Naturals
+public import TopologyByExample.Forcing.Definability.Omega
+public import TopologyByExample.Forcing.Model.Ordinals
 
 /-!
 # Predicates defined without parameters

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Single
-public import TopologyByExample.Forcing.Proper.CountableGeneric
 
 /-!
 # Bounded tests for product masters

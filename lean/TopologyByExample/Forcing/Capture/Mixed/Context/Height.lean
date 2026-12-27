@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Context.Table
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Valid
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!

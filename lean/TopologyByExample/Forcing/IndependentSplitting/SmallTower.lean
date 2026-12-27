@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.IndependentSplitting.Covering
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.IndependentSplitting.Internal
 import TopologyByExample.Forcing.IndependentSplitting.Ideals
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.IndependentSplitting.Uniform
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # The tower number under the independent splitting principle

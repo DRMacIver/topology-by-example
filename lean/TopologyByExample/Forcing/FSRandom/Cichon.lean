@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Real
-public import TopologyByExample.Forcing.Examples.ModelProfiles
-public import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.FSRandom.TreeSpec
 import TopologyByExample.Forcing.Iteration.CaptureFamilies
 
 /-!

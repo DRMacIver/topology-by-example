@@ -6,14 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
-public import TopologyByExample.Forcing.Capture.Signs.Small.ArithmeticMove
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointStation
-public import TopologyByExample.Forcing.Capture.Signs.Small.Ranks
-public import TopologyByExample.Forcing.Capture.Signs.Letters.JointMove
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
+public import TopologyByExample.Forcing.Capture.Signs.Letters.JointMove
+public import TopologyByExample.Forcing.Capture.Signs.Small.ArithmeticMove
+public import TopologyByExample.Forcing.Capture.Signs.Small.Commute
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointField
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointPositions
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointStation
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SectionTests
-import TopologyByExample.Forcing.Examples.CohenGaps
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Evaluating an exam of the model along a guide

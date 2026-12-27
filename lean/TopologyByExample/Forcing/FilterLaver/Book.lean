@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.Property
 public import TopologyByExample.Forcing.FilterLaver.Stationary
+public import TopologyByExample.Forcing.HechlerQSet.Book
 
 /-!
 # Iterations with filter-Laver posets

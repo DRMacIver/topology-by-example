@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Forcing.Internal.Naturals
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Forcing.FillingAxiom.Axiom
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingBook
 public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingBook
+import TopologyByExample.Forcing.Internal.Naturals
 
 /-!
 # Consistency of Martin's axiom for filling posets

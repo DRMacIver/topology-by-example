@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
 public import TopologyByExample.Forcing.InternalForms.NullCodes
-public import TopologyByExample.Forcing.Layer009
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
-public import TopologyByExample.Axioms.CichonDiagram
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # The equation `cov(𝒩) = 𝔠` in a transitive model

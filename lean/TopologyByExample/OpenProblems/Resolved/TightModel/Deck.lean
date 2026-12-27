@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Preserve
 
 /-!

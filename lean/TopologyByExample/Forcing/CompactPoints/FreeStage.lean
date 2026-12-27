@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Stages
 public import TopologyByExample.Forcing.CompactPoints.TwoStages
-import TopologyByExample.Forcing.FarRelationRows.Uniformity
 
 /-!
 # Free sequences for the guessed families

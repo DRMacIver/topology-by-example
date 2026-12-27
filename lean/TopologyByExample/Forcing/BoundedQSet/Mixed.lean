@@ -8,11 +8,8 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Slalom
 public import TopologyByExample.Forcing.BoundedQSet.Souslin
 public import TopologyByExample.Forcing.PartitionForcing.Test
-public import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!
 # Forcings with two kinds of tasks

@@ -5,8 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.OpenProblems.Resolved.TightModel.MasterFilter
 public import TopologyByExample.OpenProblems.Resolved.TightModel.PrefixMaster
-public import TopologyByExample.Forcing.ProperIteration.Stages
 
 /-!
 # Extending a prefix master through a proper iteration

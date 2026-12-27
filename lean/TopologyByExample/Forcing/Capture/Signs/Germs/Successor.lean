@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Germs.Coherent
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Induct
 
 /-!
 # Projections ending at a successor

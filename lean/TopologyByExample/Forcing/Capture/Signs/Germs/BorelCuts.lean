@@ -5,9 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Germs.BorelSteps
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.ProjectChart
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.ProjectConfigurations
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.TerminalGraph
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.AnswerSeeds
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.ChartLayers
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.AnswerCuts
+public import TopologyByExample.Forcing.Capture.Signs.Germs.BorelSteps
+public import TopologyByExample.Forcing.Capture.Steps.Wide.AugmentedFull
 
 /-!
 # Borel restrictions of projected label arrays

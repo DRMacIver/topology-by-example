@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Rules
 public import TopologyByExample.Forcing.NoNewReals.Limit
 
 /-!

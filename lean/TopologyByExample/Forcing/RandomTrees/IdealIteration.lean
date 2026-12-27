@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Forcing.ProperModels.LimitStages
 public import TopologyByExample.Forcing.RandomTrees.IdealTrace
+public import TopologyByExample.Forcing.RandomTrees.Principle
 public import TopologyByExample.Forcing.RandomTrees.Trace
-import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.OCAZFC.Stages
-import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
 # The principle for directed ideals after an iteration

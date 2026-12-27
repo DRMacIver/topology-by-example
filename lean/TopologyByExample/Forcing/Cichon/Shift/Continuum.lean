@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Shift.Countable
 public import TopologyByExample.Forcing.Cichon.Collapse.Aleph
+public import TopologyByExample.Forcing.Cichon.Families.Continuum
 
 /-!
 # The ground continuum and its successors

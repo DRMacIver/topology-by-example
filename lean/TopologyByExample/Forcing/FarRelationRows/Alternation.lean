@@ -8,11 +8,6 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.FreeStage
 public import TopologyByExample.Forcing.ProperIteration.SameStage
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PartitionForcing.Different.Nice
-import TopologyByExample.Forcing.Miller.Proper
 import TopologyByExample.Forcing.Iteration.SequenceIterands
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.Unpredictable.Twin

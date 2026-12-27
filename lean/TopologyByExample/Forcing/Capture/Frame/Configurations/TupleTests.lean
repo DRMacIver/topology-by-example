@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Localization
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Atomic
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Product
 
 /-!
 # Passing tests between powers and configurations

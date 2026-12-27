@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 public import TopologyByExample.Forcing.JointProfiles.SplittingNoPartition
+public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.Forcing.SilverModels.QSets
-import TopologyByExample.Forcing.CreatureModel.Instance
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.FiniteNorm.AlternateBounding
 import TopologyByExample.Forcing.FiniteNorm.Instance
 import TopologyByExample.Forcing.FiniteNorm.Unbounded
 import TopologyByExample.Forcing.JointProfiles.OneBoundModels
@@ -20,7 +17,6 @@ import TopologyByExample.Forcing.JointProfiles.QSetLocalization
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Splitting
 

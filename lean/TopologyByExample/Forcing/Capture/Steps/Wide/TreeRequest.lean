@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ResolutionLift
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Comparison
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Last
-import TopologyByExample.Forcing.Boolean.ChainCondition
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Requests
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Comparison
 
 /-!
 # A marked tree request at a single coordinate

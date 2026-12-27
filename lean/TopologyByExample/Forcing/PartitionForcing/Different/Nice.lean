@@ -7,12 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.ProperModels.Bounded
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.SequenceIterands
-import TopologyByExample.Forcing.Miller.Proper
-import TopologyByExample.Forcing.Miller.Spec
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Iterations with small conditions

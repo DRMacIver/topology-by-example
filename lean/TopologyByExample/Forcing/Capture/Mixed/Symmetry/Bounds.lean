@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Interface
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Tokens
-public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Preparation
 
 /-!
 # Support bounds and small codes for the symmetric preparation

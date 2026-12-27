@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.Wide
-public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
 public import TopologyByExample.Forcing.PartitionForcing.Different.Code
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreePoset.Params
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!

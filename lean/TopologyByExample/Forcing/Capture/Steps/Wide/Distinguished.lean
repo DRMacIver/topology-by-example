@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Closed
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
+public import TopologyByExample.Forcing.Boolean.Product.Filters
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Marked
 
 /-!
 # The order with a distinguished assignment

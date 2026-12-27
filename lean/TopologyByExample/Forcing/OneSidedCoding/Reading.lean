@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OneSidedCoding.Fusion
 public import TopologyByExample.Forcing.BoundedQSet.Decide
+public import TopologyByExample.Forcing.OneSidedCoding.Fusion
+public import TopologyByExample.Forcing.PartitionForcing.Slalom
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Order.Filter.Finite
 
 /-!

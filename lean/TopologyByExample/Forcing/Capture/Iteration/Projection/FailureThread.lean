@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.AtStep
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Seeded
 
 /-!
 # Propagating failures of a closed approximation

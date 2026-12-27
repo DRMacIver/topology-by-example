@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UnseparatedSteps.Linked
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
-import TopologyByExample.Forcing.HechlerIteration.Step
+public import TopologyByExample.Forcing.UnseparatedSteps.Linked
 
 /-!
 # Hechler iterands and steps of towers

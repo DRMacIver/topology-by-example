@@ -7,12 +7,8 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.NoNew
 public import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Finite support iterations keep catching sequences

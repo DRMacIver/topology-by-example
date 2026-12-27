@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Strings
-public import TopologyByExample.Forcing.AlphaModels.ThinSets
-public import TopologyByExample.Forcing.Examples.CichonInternal
-public import TopologyByExample.Forcing.HechlerIteration.Preserve
 public import TopologyByExample.Forcing.AlphaModels.Catching
 public import TopologyByExample.Forcing.AlphaModels.RealBook
 public import TopologyByExample.Forcing.AlphaModels.SummableStems
+public import TopologyByExample.Forcing.MillerModels.SparseHitting
+public import TopologyByExample.Forcing.PartitionTight.Strings
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.RandomGuess.Uniformity
 
 /-!

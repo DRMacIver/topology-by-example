@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StageModel
 public import TopologyByExample.Forcing.Capture.Signs.Small.RowHeights
-public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
+public import TopologyByExample.Forcing.Capture.Signs.Stages.StageModel
 
 /-!
 # The signs are good for every station of the model

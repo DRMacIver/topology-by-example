@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeColumn
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Values
 public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.BorelLabels
-public import TopologyByExample.Forcing.Capture.Signs.Small.Relabel
-public import TopologyByExample.Forcing.Capture.Signs.Small.StationSigns
-public import TopologyByExample.Forcing.Capture.Steps.Wide.TestTransfer
+public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeColumn
 
 /-!
 # Labels at the guides of a tree

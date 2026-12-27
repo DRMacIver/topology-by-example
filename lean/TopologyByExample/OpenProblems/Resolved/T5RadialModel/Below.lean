@@ -6,9 +6,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Early
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Schedule
 import TopologyByExample.Forcing.CreatureTower.Selective
-import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # Domination below a reflection stage

@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCross
-public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StationLimit
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
+public import TopologyByExample.Forcing.Capture.Signs.Stages.StationLimit
 public import TopologyByExample.Forcing.Capture.Signs.Stages.TreeLabels
-import TopologyByExample.Forcing.Examples.CohenGaps
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # A tree step of the iteration

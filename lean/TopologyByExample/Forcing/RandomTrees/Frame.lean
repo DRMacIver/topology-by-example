@@ -5,18 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionQSet.Partition
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
+public import TopologyByExample.Forcing.RandomTrees.Iterand
 public import TopologyByExample.Forcing.RandomTrees.Principle
-public import TopologyByExample.Forcing.RandomTrees.Supplies
+import TopologyByExample.Forcing.OmegaOneRandom.FanIterate
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.OmegaOneRandom.FanIterate
 import TopologyByExample.Forcing.RandomTrees.AlternatingIdeals
 
 /-!

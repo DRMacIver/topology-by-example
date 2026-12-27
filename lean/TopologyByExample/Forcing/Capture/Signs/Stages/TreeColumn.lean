@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnGuides
-public import TopologyByExample.Forcing.Capture.Signs.Small.StagePools
 public import TopologyByExample.Forcing.Capture.Signs.Small.StampLabel
-public import TopologyByExample.Forcing.Capture.Signs.Small.SignedStation
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Signed
-public import TopologyByExample.Forcing.FormulaMeta.Parameters
-public import TopologyByExample.Forcing.Internal.Choose
+public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnGuides
 
 /-!
 # Certified tree columns

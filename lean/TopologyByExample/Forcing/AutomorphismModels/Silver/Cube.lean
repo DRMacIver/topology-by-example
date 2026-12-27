@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AutomorphismModels.Local
+public import TopologyByExample.Forcing.AutomorphismModels.Glue
 
 /-!
 # Cubes which avoid meagre sets

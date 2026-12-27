@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Subtree
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Order
 
 /-!
 # The obstruction to meeting a product dense set

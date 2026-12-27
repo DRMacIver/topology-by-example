@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealFusion
-public import TopologyByExample.Forcing.CreatureTower.Proper
-import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+public import TopologyByExample.Forcing.FilterMiller.Param
+import TopologyByExample.Forcing.LaverHitting.Fusion
 
 /-!
 # Laver forcing relative to a family of coideals is proper

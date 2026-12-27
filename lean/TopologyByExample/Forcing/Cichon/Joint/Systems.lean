@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Joint.Diagram
 public import TopologyByExample.Forcing.Cichon.Joint.Patterns
 public import TopologyByExample.Forcing.Cichon.Maximum.Systems
 

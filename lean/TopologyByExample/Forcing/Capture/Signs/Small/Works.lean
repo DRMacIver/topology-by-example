@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Band
+public import TopologyByExample.Forcing.Capture.Signs.Small.Prescribe
 
 /-!
 # Finite witnesses robust under further column prescriptions

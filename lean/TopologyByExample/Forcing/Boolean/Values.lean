@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.RegularOpen
-public import TopologyByExample.Forcing.Layer019
 public import Mathlib.Order.BooleanSubalgebra
+public import TopologyByExample.Forcing.Ambient.PosetSets
+public import TopologyByExample.Forcing.Boolean.RegularOpen
 
 /-!
 # Boolean values over a transitive model

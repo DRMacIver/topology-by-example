@@ -7,11 +7,7 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 public import TopologyByExample.Forcing.OCAZFC.Reflect
-import TopologyByExample.Forcing.Examples.OCAModel
-import TopologyByExample.Forcing.Internal.BoundedClosure
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer030
+import TopologyByExample.Forcing.Square.Density
 
 /-!
 # Numbering the reals of an iteration by names

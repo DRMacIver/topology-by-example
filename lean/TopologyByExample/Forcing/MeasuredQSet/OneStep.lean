@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Limit
 import TopologyByExample.Forcing.TestSystems.Names
-import TopologyByExample.Forcing.TestSystems.Merge
 
 /-!
 # The one-step property of the poset of trees with measured creatures

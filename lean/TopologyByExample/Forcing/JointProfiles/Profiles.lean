@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 public import TopologyByExample.Forcing.PowerCollapse.Realised
 public import TopologyByExample.Forcing.ProperModels.Assembly
-public import TopologyByExample.Forcing.JointProfiles.Keep
+import TopologyByExample.Forcing.Examples.SigmaCentredPart1
 import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.LargePower.Models
-import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Rows
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # The last step of the constructions of universes

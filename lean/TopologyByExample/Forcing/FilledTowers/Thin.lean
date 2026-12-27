@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerAutomorphisms.Limit
 public import TopologyByExample.Forcing.FilledTowers.Pairs
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.TowerAutomorphisms.Limit
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TowerAutomorphisms.Pairs
 import TopologyByExample.Forcing.TowerAutomorphisms.Thin

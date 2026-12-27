@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OstaszewskiFull.Basic
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.GenericLSpace.FiniteTrees
 public import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.SubOstaszewski.Internal
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
 # The poset of finite trees with active nodes

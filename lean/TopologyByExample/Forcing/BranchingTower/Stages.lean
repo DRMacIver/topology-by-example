@@ -6,16 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-public import TopologyByExample.Forcing.SilverModels.Described
-public import TopologyByExample.Forcing.BranchingTower.Separated
 public import TopologyByExample.Forcing.BranchingTower.RandomReal
-import TopologyByExample.Forcing.HittingRows.AvoidIteration
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.CreatureTower.Assembly
-import TopologyByExample.Forcing.PartitionPromise.Rows
-import TopologyByExample.Forcing.PartitionForcing.Poset
+public import TopologyByExample.Forcing.BranchingTower.Separated
+public import TopologyByExample.Forcing.SilverModels.Described
 import TopologyByExample.Forcing.BranchingTower.Escape
+import TopologyByExample.Forcing.CreatureTower.Assembly
+import TopologyByExample.Forcing.HittingRows.AvoidIteration
+import TopologyByExample.Forcing.PartitionPromise.Rows
+import TopologyByExample.Forcing.SilverModels.FreeStages
 
 /-!
 # The stages of the iteration over a branching tower

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Attach
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Poset
 
 /-!
 # The inverse limit in the universe of its cut

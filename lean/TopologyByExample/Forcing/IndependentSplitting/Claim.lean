@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.IndependentSplitting.CohenStep
+public import TopologyByExample.Forcing.IndependentSplitting.DiamondStage
 public import TopologyByExample.Forcing.IndependentSplitting.Guess
 public import TopologyByExample.Forcing.IndependentSplitting.Ideals
-public import TopologyByExample.Forcing.IndependentSplitting.DiamondStage
 public import TopologyByExample.Forcing.IndependentSplitting.StageBook
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # The covering property at the stages of the iteration

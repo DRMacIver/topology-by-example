@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
-public import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # Choosing parameters for all the horizontal extensions

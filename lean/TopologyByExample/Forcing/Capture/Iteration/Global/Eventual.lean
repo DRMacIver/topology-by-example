@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Global.Zero
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Origin
+public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
 
 /-!
 # Combining exact lists with the lower word

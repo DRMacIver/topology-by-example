@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer017
-import TopologyByExample.Forcing.Layer025
+public import TopologyByExample.Forcing.Cohen.NotCH
+import TopologyByExample.Forcing.Square.Closure
 
 /-!
 # Strictness from incompatible refinements

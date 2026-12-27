@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Expressions
+public import TopologyByExample.Forcing.Boolean.Indexed
 
 /-!
 # Simplifying indexed name parameters

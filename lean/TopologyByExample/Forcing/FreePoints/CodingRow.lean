@@ -5,19 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.FreePoints.Partners
-import TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.MergeTests
-import TopologyByExample.Forcing.SilverModels.CodingQSets
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
+public import TopologyByExample.Forcing.PointFamilies.Internal
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.FreePoints.Iterand
-import TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.SilverModels.CodingQSets
 
 /-!
 # Uncountable `Q`-sets and free sets of points with `non(ℳ) = ℵ₁ < 𝔡`

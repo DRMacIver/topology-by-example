@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.SlalomStep
 public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
-import TopologyByExample.Forcing.PPoint.LimitPairs
+public import TopologyByExample.Forcing.PartitionForcing.SlalomStep
 import Mathlib.Tactic.Linarith
 
 /-!

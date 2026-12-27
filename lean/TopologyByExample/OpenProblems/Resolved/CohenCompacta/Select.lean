@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Statement
 public import TopologyByExample.Forcing.CohenSymmetry.Rename
-import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.Submodels.Elementary
+public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Statement
 
 /-!
 # Selection of countable traces in a Cohen extension

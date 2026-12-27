@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Escape
 public import TopologyByExample.Forcing.QSetIteration.Stage
-import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Souslin.Levels
 

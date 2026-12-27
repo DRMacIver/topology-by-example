@@ -8,10 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.Stem
 public import TopologyByExample.Forcing.RandomTreeIteration.Copy
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.ProperModels.Cohen
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 
 /-!

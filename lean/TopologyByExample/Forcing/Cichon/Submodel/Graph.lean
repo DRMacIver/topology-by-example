@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.Base
-public import TopologyByExample.Forcing.Boolean.Embedding.Composition
+public import TopologyByExample.Forcing.Model.Functions
 
 /-!
 # Collapsing graphs and reductions

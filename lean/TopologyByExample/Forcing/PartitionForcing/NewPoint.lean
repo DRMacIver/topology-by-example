@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Poset
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The generic point

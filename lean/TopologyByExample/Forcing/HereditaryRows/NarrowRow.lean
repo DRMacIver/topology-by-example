@@ -5,21 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.HereditaryRows.Principle
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.HereditaryRows.StageFilters
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Layer025
+import TopologyByExample.Forcing.QSetIteration.Hit
+import TopologyByExample.Forcing.RandomTreeIteration.Model
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.TightnessKept.Stems
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.RandomTreeIteration.Model
-import TopologyByExample.Forcing.SouslinFree.Model
 
 /-!
 # Small bounding number, large covering number, and free or bounded sets

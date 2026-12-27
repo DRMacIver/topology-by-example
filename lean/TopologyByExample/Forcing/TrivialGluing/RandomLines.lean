@@ -7,14 +7,8 @@ module
 
 public import TopologyByExample.Forcing.TrivialGluing.MeasureLines
 public import TopologyByExample.Forcing.TrivialGluing.RandomMeasure
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.PartitionPromise.Fusion
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Examples.RandomModel
 import TopologyByExample.Forcing.RandomSouslin.Compare
-import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 
 /-!
 # Random forcing preserves that positive trees meet a line

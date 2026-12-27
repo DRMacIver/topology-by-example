@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Mathias.Decide
-public import TopologyByExample.Forcing.Layer009
 
 /-!
 # The Mathias real

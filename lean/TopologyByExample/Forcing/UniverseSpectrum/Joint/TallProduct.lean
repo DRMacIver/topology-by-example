@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallBase
+public import TopologyByExample.Forcing.Boolean.Strict
 public import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.Layer017
+import TopologyByExample.Forcing.Square.Closure
 
 /-!
 # Splitting a condition of the NSV product

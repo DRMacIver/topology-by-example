@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.Rows
-public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
-import TopologyByExample.Forcing.Iteration.Splice
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.PPoint.Limit
 
 /-!
 # Projecting a table to an earlier stage

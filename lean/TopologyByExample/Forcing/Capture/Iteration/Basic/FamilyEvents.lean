@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Code
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Basic
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.ForcingFamily
-public import TopologyByExample.Forcing.Capture.Frame.Events.Boolean
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 
 /-!
 # Reading tests over a definable family of forcing orders

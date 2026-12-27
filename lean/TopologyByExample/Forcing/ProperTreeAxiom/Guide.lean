@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.PFAModelCore
 public import TopologyByExample.Forcing.ProperTreeAxiom.Kept
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.OCADefs
-import TopologyByExample.Forcing.Examples.PFAModelCore
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # A guide which uses only posets of a given class

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Definable
+public import TopologyByExample.Forcing.Definability.PurePairs
 
 /-!
 # The poset uniformising all colourings of a ladder system

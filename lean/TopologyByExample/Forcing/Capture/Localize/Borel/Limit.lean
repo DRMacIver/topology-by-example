@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Failure
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Support
 
 /-!
 # Borel projection at limit stages

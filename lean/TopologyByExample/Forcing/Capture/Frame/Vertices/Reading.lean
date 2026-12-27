@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Deciders
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Localization
 
 /-!
 # Reading the table from the finite covers

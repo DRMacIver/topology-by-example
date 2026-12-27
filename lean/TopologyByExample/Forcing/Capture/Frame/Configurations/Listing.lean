@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Maps
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Patches
 
 /-!
 # Listing configurations from a parameter and constants

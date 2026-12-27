@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.SigmaCentred
+public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.InternalForms.MartinTower
 import TopologyByExample.Forcing.InternalForms.Alephs
 import all TopologyByExample.Axioms.Independence.SigmaCentred

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Canonical
 public import TopologyByExample.Forcing.Boolean.Tower.Decode
-public import TopologyByExample.Forcing.Boolean.Label.Comparison
+public import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # A coded projection in the intermediate model

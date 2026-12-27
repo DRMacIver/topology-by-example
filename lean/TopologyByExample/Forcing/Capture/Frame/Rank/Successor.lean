@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Induction
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Boolean
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Borel
 public import TopologyByExample.Forcing.Capture.Steps.Fan.Centred
 
 /-!

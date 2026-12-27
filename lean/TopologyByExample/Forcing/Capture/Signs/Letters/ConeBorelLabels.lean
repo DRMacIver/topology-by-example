@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigArray
-public import TopologyByExample.Forcing.Capture.Steps.Cone.LabelLaw
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.BorelLabels
+public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigArray
+public import TopologyByExample.Forcing.Capture.Steps.Cone.LabelFormula
 
 /-!
 # Joint measurability of projection at a cone guide

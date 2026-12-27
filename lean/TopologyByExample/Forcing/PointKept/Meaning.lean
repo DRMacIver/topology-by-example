@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CreatureQSet.Step
 public import TopologyByExample.Forcing.PointKept.Formula
+public import TopologyByExample.Forcing.PointKept.Seq
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

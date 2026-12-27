@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideTag
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.PureHom
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternElements
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternTruth
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.PureHom
 
 /-!
 # Interpreting a pure projection at the final guide

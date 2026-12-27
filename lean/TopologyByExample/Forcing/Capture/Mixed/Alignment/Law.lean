@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Interval
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Earlier
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
 
 /-!
 # Alignment along the mixed iteration

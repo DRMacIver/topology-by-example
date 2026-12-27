@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinExtension.QSet
-public import TopologyByExample.Forcing.RandomExtension.Bounding
-import TopologyByExample.Forcing.LargePower.Ground
+public import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Cardinal characteristics after forcing with a Souslin tree

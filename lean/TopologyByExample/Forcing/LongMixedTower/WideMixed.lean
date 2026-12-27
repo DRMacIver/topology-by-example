@@ -6,17 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerQSet.Poset
-public import TopologyByExample.Forcing.LongMixedTower.WideNames
 public import TopologyByExample.Forcing.LongMixedTower.WidePad
+public import TopologyByExample.Forcing.LongMixedTower.WideStages
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.HechlerQSet.Step
-import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.LongMixedTower.WideAvoid
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 import TopologyByExample.Forcing.LongMixedTower.WideSplitting
 import TopologyByExample.Forcing.LongMixedTower.WideTraces
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # A mixed iteration with a large continuum

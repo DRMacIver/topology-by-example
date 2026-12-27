@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.ProperPreservation.Splitting
 public import TopologyByExample.Forcing.ProperPreservation.Tests
-public import TopologyByExample.Forcing.ProperModels.HechlerPoset
-import TopologyByExample.Forcing.LaverHitting.Master
 import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Laver and Hechler forcing preserve splitting families

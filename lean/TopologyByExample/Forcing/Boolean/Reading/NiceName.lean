@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Name
 public import TopologyByExample.Forcing.Boolean.Factorization.Relation
-import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.Boolean.Name
 
 /-!
 # Nice names and their ground relations

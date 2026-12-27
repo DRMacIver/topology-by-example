@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Label.Evaluation
-public import TopologyByExample.Forcing.Layer012
 
 /-!
 # Dense families of total labels

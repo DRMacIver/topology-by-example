@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
-public import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Proper.CountableWitnesses
-import TopologyByExample.Forcing.PPoint.LimitMaster
-import TopologyByExample.Forcing.Iteration.CountableSupport
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Sets which are not meagre in countable support iterations

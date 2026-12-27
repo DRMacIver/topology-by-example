@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FanTest
 public import TopologyByExample.Forcing.FormulaMeta.Parameters
-public import TopologyByExample.Forcing.Internal.Choose
 
 /-!
 # Choosing the filters of a fan independently

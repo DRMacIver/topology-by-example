@@ -7,11 +7,9 @@ module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
-public import TopologyByExample.Forcing.ProperPreservation.Localize
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Width
-import Mathlib.Order.Filter.Finite
 import Mathlib.Data.Set.Card.Arithmetic
+import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Families of functions which avoid small slaloms

@@ -5,18 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.RandomSouslin.Points
 public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.Universe.Rows
-public import TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.Boolean.Joint.Names
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import TopologyByExample.Forcing.RandomSouslin.Compare
-import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Adding random reals removes the uncountable `Q`-sets

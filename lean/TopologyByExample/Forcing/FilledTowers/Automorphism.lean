@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Permutations
 public import TopologyByExample.Forcing.TowerAutomorphisms.PermTower
-import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.FilledTowers.Martin
 import TopologyByExample.Forcing.TowerAutomorphisms.Permutations
 

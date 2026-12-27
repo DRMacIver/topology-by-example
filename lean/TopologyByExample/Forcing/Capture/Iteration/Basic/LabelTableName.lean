@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Boolean.SeparateName
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LabelLaw
-public import TopologyByExample.Forcing.Boolean.Expressions
 
 /-!
 # A simultaneous table of labels in the prefix extension

@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.ProperPreservation.TreeSouslin
 import TopologyByExample.Forcing.Laver.TreeFusion
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Laver forcing preserves Souslin trees

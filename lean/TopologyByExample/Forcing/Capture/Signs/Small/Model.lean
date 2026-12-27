@@ -6,17 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Builds
+public import TopologyByExample.Forcing.Capture.Signs.Small.Random
 public import TopologyByExample.Forcing.Capture.Signs.Small.Split
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Boolean.ByRecipe
+import TopologyByExample.Forcing.Boolean.Measure
 import TopologyByExample.Forcing.Capture.Signs.Small.QSet
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.RandomExtension.Bounding
-import TopologyByExample.Forcing.Examples.RandomCichonBase
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Questions
-import TopologyByExample.Forcing.Boolean.Measure
 
 /-!
 # Adding a small splitting family with one random real

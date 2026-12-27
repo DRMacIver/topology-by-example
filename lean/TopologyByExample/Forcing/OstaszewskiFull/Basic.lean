@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiTrees.TreeExtend
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import TopologyByExample.Forcing.SubOstaszewski.Preserve
 
 /-!

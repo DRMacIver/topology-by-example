@@ -8,13 +8,9 @@ module
 public import TopologyByExample.Forcing.PartitionQSet.Partition
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.SilverModels.Poset
-import TopologyByExample.Forcing.Internal.ElementarySeparation
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.PartitionForcing.Width
+import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 # Silver forcing preserves that positive trees meet a line

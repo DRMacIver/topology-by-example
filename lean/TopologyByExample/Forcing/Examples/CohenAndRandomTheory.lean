@@ -9,10 +9,6 @@ public import TopologyByExample.Forcing.Examples.RandomCichonBase
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.Examples.RandomModel
 
 /-!
 # Random-Real Cichoń Certifications and Four-Universe Separation

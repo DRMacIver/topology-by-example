@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.MeasuredModel.SetsOfNumbers
 public import TopologyByExample.Forcing.MeasuredModel.Transfer
 public import TopologyByExample.Forcing.TestSystems.Merge
-import TopologyByExample.Forcing.CreatureQSet.Numbers
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # Tests of strings of arbitrary lengths

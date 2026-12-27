@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Monitor
+public import TopologyByExample.Forcing.Capture.Signs.Small.Pledge
+public import TopologyByExample.Forcing.Capture.Signs.Small.Standard
 
 /-!
 # Stability of the earlier decisions

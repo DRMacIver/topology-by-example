@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Invariance
-public import TopologyByExample.Forcing.Capture.Models.Ready
-public import TopologyByExample.Forcing.Universe.Realised
-public import TopologyByExample.Forcing.Bridge.BorelIn
-public import TopologyByExample.Forcing.Layer007
-public import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 public import TopologyByExample.Forcing.Bridge.BorelInSyntax
+public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
+public import TopologyByExample.Forcing.FormulaMeta.Lib
+public import TopologyByExample.Forcing.PowerFunction.PowerAleph1
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

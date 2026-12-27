@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
-import TopologyByExample.Forcing.Layer020
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # Generic extensions given by tables, and finite supports

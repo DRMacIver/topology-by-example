@@ -10,16 +10,8 @@ public import TopologyByExample.Forcing.CompactnessFails.DifferentStrings
 public import TopologyByExample.Forcing.CompactnessFails.LongFamily
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 public import TopologyByExample.Forcing.CompactnessFails.WideUnbounded
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.MillerModels.Models
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Large tower families with `non(ℳ) = cov(ℳ) = 𝔟 = ℵ₁ < 𝔡`

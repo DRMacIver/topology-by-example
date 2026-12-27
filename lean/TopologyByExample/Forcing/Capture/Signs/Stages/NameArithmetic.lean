@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
+public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
+public import TopologyByExample.Forcing.Capture.Signs.Models.NumericExtension
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameLanguage
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
 
 /-!
 # Arithmetic with names in an elementary submodel

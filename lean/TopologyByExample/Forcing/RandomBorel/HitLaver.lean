@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Laver.AgreementNodeGeneric
 public import TopologyByExample.Forcing.Laver.AgreementSlalom
 public import TopologyByExample.Forcing.RandomBorel.HitNode
-import TopologyByExample.Forcing.Proper.LaverPureFusion
 
 /-!
 # The Laver real and sparse hit relations

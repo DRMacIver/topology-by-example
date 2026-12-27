@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
 # Relations between sets of natural numbers at intermediate stages

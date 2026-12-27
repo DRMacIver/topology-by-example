@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTreeIteration.Runs
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
-import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Approximation of active nodes as a catching property

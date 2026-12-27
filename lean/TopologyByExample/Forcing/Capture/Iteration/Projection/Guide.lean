@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Descent
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Possible
 
 /-!
 # Detecting positivity at one guide

@@ -6,18 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
-public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.HechlerIteration.Cond
 import TopologyByExample.Forcing.NoNewReals.Eval
 import TopologyByExample.Forcing.NoNewReals.NameChain
+import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.SubOstaszewski.Preserve
-import TopologyByExample.Forcing.TreePoset.Params
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Limits of finite support iterations which keep approximation systems tight

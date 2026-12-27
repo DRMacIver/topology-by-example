@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.FanReflect
-public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # A model of the reflection principle

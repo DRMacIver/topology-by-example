@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HittingRows.AvoidPoset
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.ProperPreservation.Splitting
 public import TopologyByExample.Forcing.ProperPreservation.Tests
-public import TopologyByExample.Forcing.HittingRows.AvoidPoset
 import TopologyByExample.Forcing.HechlerQSet.Step
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.HittingRows.Models
 
 /-!

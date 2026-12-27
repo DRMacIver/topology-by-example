@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import Mathlib.Data.Set.Finite.Basic
+public import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Finite choices in a transitive model

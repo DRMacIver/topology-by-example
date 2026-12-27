@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 
+public import TopologyByExample.Forcing.Capture.Localize.Words.Hypotheses
 public import TopologyByExample.Forcing.Capture.Localize.Words.Safe
 
 /-!

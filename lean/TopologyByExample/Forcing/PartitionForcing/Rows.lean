@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

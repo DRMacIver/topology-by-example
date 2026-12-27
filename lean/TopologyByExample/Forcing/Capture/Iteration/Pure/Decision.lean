@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Matches
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Chain
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Augment
 
 /-!
 # Deciding antichains in augmented orders

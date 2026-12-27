@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Fusion
-public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.PartitionForcing.Nodes
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Simultaneous
-public import TopologyByExample.Forcing.Capture.Frame.Base.Many
+public import TopologyByExample.Forcing.Capture.Frame.Base.Generated
+public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
 
 /-!
 # Uniform lists for arrays

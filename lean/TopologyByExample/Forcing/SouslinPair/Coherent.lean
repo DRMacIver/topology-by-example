@@ -5,14 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Combinatorics.DiamondCH
+public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Sealing
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Combinatorics.DiamondStar
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.PairSelector
 import TopologyByExample.Forcing.PPoint.LimitRelations
+import TopologyByExample.Forcing.Square.ChainStep
 
 /-!
 # A coherent Souslin tree from diamond

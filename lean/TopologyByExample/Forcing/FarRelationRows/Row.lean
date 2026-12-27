@@ -6,15 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.Witnesses
-public import TopologyByExample.Forcing.SequentialModels.FarRelation
+public import TopologyByExample.Forcing.FarRelationRows.CopyRows
+public import TopologyByExample.Forcing.FarRelationRows.Uniformity
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Theorems.QSetExtent
-public import TopologyByExample.Forcing.FarRelationRows.CopyRows
 import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.SequentialModels.QSetSentence
+import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.SequentialModels.SizeBound
-import TopologyByExample.Forcing.SequentialModels.QSetSentence
 
 /-!
 # Free sequences with Cohen reals and without Souslin trees and `Q`-sets

@@ -6,13 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Stage
-public import TopologyByExample.Forcing.QSetIteration.Model
-import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
+public import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.CanjarQSet.Coding
 import TopologyByExample.Forcing.RandomTreeIteration.Book
-import TopologyByExample.Forcing.CanjarIteration.Book
-import TopologyByExample.Forcing.RandomTreeIteration.Labels
-import TopologyByExample.Forcing.RandomTreeIteration.Model
 import TopologyByExample.Forcing.SouslinFree.Ground
 
 /-!

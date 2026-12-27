@@ -6,14 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SmallSplitting.TreeAntichain
-public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.IndependentSplitting.Extension
-import TopologyByExample.Forcing.Layer015
-import TopologyByExample.Forcing.Precaliber.Complex
+import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.SmallSplitting.Coherent
-import TopologyByExample.Forcing.Layer012
 
 /-!
 # Adding a Cohen real adds a Souslin tree

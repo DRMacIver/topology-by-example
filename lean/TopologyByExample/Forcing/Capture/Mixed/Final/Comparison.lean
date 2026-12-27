@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
-public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
 public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Earlier
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
 
 /-!
 # Facts for the comparison of two extensions

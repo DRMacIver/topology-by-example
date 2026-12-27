@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.QChoice
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.CreatureQSet.Slaloms
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.Order.Ring.Nat
 

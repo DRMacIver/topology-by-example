@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PnRows.SouslinOrder
-public import TopologyByExample.Forcing.Layer009
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoherentTree.Skeleton
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect

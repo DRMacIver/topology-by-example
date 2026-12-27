@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Last
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
+public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Action
 
 /-!
 # The Boolean event of aligned traces

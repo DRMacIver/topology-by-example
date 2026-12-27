@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
-public import TopologyByExample.Forcing.Layer006
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 
 /-!

@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Final.ReflectCut
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Capture.Mixed.Pairing.Crossing
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Capture.Mixed.Final.BoundsCore
+public import TopologyByExample.Forcing.Capture.Mixed.Final.CutHelpers
 
 /-!
 # Names and sets below proper cuts

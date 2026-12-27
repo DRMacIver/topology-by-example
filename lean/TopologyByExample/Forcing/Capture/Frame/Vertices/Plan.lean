@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Sealing
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
-public import TopologyByExample.Forcing.PPoint.Recursion
+public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Sacks.Poset
 
 /-!
 # Bookkeeping for the forest

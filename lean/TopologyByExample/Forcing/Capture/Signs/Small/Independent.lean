@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Binary
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Option
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.Option
 import Mathlib.Tactic.Linarith
 
 /-!

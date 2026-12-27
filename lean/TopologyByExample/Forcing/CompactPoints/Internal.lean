@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.CompactPoints.Principle
-import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.InternalForms.Codes
+public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 
 /-!
 # Sequentially compact families of ultrafilters in a transitive model

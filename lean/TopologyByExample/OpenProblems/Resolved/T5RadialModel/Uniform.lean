@@ -6,6 +6,7 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TreePoset.Definable
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Sets
 
 /-!

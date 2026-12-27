@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.IndependentSplitting.LastModel
+public import TopologyByExample.Forcing.HechlerQSet.Book
+public import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.FSRandom.Cichon
-import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.HechlerIteration.Reals
 
 /-!
 # The reals added by the poset of the empty relation

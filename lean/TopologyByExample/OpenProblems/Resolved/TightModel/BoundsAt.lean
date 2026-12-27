@@ -5,8 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.TightModel.LabelGraph
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!
 # Size bounds inside an intermediate model

@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Filters
-public import TopologyByExample.Forcing.Capture.Steps.Cone.GuideRows
-public import TopologyByExample.Forcing.Capture.Steps.Wide.SignedCone
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointStamp
+public import TopologyByExample.Forcing.Capture.Steps.Wide.ConeTest
 public import TopologyByExample.Forcing.FormulaMeta.Parameters
-public import TopologyByExample.Forcing.Internal.Choose
 
 /-!
 # Choosing the certificates on a cone

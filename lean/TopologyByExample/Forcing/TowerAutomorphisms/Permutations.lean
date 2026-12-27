@@ -6,19 +6,17 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
-public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 public import TopologyByExample.Forcing.TowerAutomorphisms.PermTower
-import TopologyByExample.Forcing.TowerAutomorphisms.Exists
 import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.QSetIteration.Hit
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.TowerAutomorphisms.Exists
 import TopologyByExample.Forcing.TowerAutomorphisms.Follow
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
 import TopologyByExample.Forcing.TowerAutomorphisms.Step
-import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # The tower of permutations in the last model

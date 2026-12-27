@@ -7,13 +7,10 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
-import TopologyByExample.Forcing.PartitionTight.Reorder
-import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.PartitionTight.Forced
-import TopologyByExample.Forcing.PartitionTight.Fusion
 import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.PartitionTight.Fusion
+import TopologyByExample.Forcing.PartitionTight.TotallyProper
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # Posets of sets of positive measure preserve that positive trees meet a line

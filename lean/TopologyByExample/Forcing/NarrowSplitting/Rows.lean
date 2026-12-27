@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.NarrowColumns.Codes
 public import TopologyByExample.Forcing.Tall.Narrow
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 
 /-!
 # Simultaneous splitting of the rows of a code

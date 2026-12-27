@@ -6,7 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Alephs.Comparison
-public import TopologyByExample.Forcing.Cichon.Alephs.BaseChange
+public import TopologyByExample.Forcing.Cichon.Alephs.Targets
+public import TopologyByExample.Forcing.Cichon.Easton.Sequences
+public import TopologyByExample.Forcing.Cichon.Maximum.Transfer
+public import TopologyByExample.Forcing.Cichon.Shift.Together
+public import TopologyByExample.Forcing.Cichon.SmallChange.Aleph
 
 /-!
 # Transferring all ten values through the commuting square

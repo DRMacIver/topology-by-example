@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Mix
+public import TopologyByExample.Forcing.SouslinFree.Countable.Iteration
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!

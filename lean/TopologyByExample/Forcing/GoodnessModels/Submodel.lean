@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Model
 public import TopologyByExample.Forcing.PPoint.LimitMaster
-public import TopologyByExample.Forcing.Proper.Basic
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.SplittingCompacta.Extension
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.SplittingCompacta.Extension
 
 /-!
 # A numbered union of elementary submodels, and their extensions by ccc posets

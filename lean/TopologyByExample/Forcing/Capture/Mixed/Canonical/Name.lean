@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Mix
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Selection
+public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Truth
 
 /-!
 # Canonical names from uniform four-place definitions

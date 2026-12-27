@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Projection
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Projection
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Chain
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Augment
 
 /-!
 # Matching an augmented condition at the first cut

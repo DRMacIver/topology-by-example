@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Category.Read
+public import TopologyByExample.Forcing.Cichon.Category.Represented
 
 /-!
 # Coding meagre subsets of Baire space

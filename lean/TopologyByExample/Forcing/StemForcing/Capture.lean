@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.StemForcing.Adjoin
 public import TopologyByExample.Forcing.StemForcing.Values
-import TopologyByExample.Forcing.StringMeasure.Guesses
-import TopologyByExample.Forcing.RandomGuess.Submodel
 import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.Arithmetic.Choice
 

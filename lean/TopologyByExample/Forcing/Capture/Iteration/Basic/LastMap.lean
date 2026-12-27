@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Evaluation
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.EntryNames
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Last
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Tail
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Quotient
 
 /-!
 # Reading a single successor over a fixed generic

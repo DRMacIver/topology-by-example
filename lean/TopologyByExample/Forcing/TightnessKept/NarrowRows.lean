@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.TightnessKept.Iterate
-import TopologyByExample.Forcing.TightnessKept.QSets
+public import TopologyByExample.Forcing.TightnessKept.Internal
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.RandomTreeIteration.QSet
+import TopologyByExample.Forcing.TightnessKept.QSets
 
 /-!
 # Inseparable steps with a `Q`-set, small `𝔟`, `𝔰` and large covering and uniformity numbers

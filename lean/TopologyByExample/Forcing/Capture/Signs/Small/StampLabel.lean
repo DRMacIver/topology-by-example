@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.RuleStamp
+public import TopologyByExample.Forcing.Capture.Signs.Small.Stamp
 
 /-!
 # Reading a germ label from a certificate

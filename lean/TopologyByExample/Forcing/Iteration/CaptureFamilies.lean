@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Iteration.Capture
 import TopologyByExample.Forcing.Iteration.SmallFamilies
-import TopologyByExample.Forcing.Layer025
 
 /-!
 # Capturing a family of subsets at one stage

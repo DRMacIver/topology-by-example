@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LadderRows.HeightModel
+public import TopologyByExample.Forcing.Proper.Basic
 import TopologyByExample.Forcing.LadderRows.OffIteration
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.NoNewReals.NameChain
-import TopologyByExample.Forcing.TreePoset.Properness
+import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 
 /-!
 # Proper forcing preserves stationary sets

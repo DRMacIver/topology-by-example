@@ -8,7 +8,6 @@ module
 public import Mathlib.Data.Set.Card
 public import TopologyByExample.Forcing.HechlerIteration.Poset
 public import TopologyByExample.Forcing.Sequence.Binary
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Narrow sets

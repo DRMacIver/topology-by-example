@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 public import TopologyByExample.Forcing.Capture.Localize.Read.Word
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Local
 
 /-!
 # A cone of Borel word names

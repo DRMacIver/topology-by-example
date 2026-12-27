@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.IndependentSplitting.LastModel
-public import TopologyByExample.Forcing.PPoint.Recursion
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
+public import TopologyByExample.Forcing.PPoint.Recursion
+public import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!

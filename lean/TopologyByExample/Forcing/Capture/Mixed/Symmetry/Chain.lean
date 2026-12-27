@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Split
-public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Projection
+public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Joint
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Action
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Bounds
 
 /-!
 # Constructing a guided horizontal chain from a symmetric preparation generic

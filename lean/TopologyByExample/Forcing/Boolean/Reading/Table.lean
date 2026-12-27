@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Reading.Transport
+public import TopologyByExample.Forcing.Boolean.Indexed
+public import TopologyByExample.Forcing.Boolean.Reading.Catalog
 public import TopologyByExample.Forcing.Internal.Uncurry
 
 /-!

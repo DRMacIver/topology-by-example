@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.Small
+public import TopologyByExample.Forcing.Tall.Narrow
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallBase
-public import TopologyByExample.Forcing.Tall.Tree
-public import TopologyByExample.Forcing.NarrowColumns.Columns
 import TopologyByExample.Forcing.Universe.QSet
 
 /-!

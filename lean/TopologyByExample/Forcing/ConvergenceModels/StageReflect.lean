@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Internal.BoundedClosure
-public import TopologyByExample.Forcing.ProperIteration.CH
 public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 public import TopologyByExample.Forcing.ProperIteration.Stages
 

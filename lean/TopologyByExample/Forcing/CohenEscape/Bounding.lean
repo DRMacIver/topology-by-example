@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenEscape.Records
-import TopologyByExample.Forcing.Examples.CohenGaps
-import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.CohenEscape.Statement
+public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 
 /-!
 # Finite observations give an unbounded family in the model

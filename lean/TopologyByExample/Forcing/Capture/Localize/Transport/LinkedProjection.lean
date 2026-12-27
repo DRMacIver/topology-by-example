@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.BorelReplacement
-public import TopologyByExample.Forcing.Capture.Frame.Rank.Thin
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Apart
 
 /-!

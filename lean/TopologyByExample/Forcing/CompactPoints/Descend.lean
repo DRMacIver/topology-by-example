@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.ClosedPoset
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Conditions which decide sets of points

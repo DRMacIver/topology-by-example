@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Lottery.Atomic
 public import TopologyByExample.Forcing.Boolean.Label.Conditional
 public import TopologyByExample.Forcing.Boolean.Label.Constant
-public import TopologyByExample.Forcing.Layer014
+public import TopologyByExample.Forcing.Boolean.Lottery.Atomic
 
 /-!
 # A binary lottery of arbitrary ground forcings

@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SymmetricSystems.Operations
 public import TopologyByExample.Forcing.SymmetricSystems.Decide
 public import TopologyByExample.Forcing.SymmetricSystems.FarLevels
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.SymmetricSystems.Operations
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
-import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # The data of a relation of being far

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Maps
 public import TopologyByExample.Forcing.Capture.Signs.Models.LabelEvents
+public import TopologyByExample.Forcing.Capture.Signs.Models.ListGraph
 
 /-!
 # The projected arrays of labels

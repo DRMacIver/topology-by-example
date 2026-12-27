@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
-public import TopologyByExample.Forcing.Proper.Laver
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.LaverHitting.Master
 
 /-!

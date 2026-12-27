@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidedProjection
 public import TopologyByExample.Forcing.Capture.Signs.Letters.PatternLabels
+public import TopologyByExample.Forcing.Capture.Signs.Small.PolynomialProjection
 
 /-!
 # Restricting a polynomial projection to the last forcing

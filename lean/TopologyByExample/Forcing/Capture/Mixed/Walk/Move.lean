@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Walk.Solve
+public import TopologyByExample.Forcing.Capture.Mixed.Walk.Scheme
 
 /-!
 # Advancing the prefix while the set of models decreases

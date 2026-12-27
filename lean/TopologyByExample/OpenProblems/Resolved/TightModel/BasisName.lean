@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TreePoset.Stage
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ReadRegular
 public import TopologyByExample.OpenProblems.Resolved.TightModel.ThinLabels
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 
 /-!
 # A tree name for the entire family of labelled open sets

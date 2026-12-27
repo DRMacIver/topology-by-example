@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideTag
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.GuideDetection
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.GuideProjects
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.GuideDetection
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Present
 
 /-!

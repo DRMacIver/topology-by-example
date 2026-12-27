@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.IndependentSplitting.Cohen
 public import TopologyByExample.Forcing.IndependentSplitting.LaverPrikry
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.HechlerQSet.Poset
+public import TopologyByExample.Forcing.TowerQSet.Poset
 
 /-!
 # Two kinds of ideals which keep the covering property

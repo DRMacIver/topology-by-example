@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Filter
-public import TopologyByExample.Forcing.RestrictedMartin.CoverValues
+public import TopologyByExample.Forcing.RestrictedMartin.Covers
 import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
-import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # Cardinals after a forcing with the `ℵ₂`-chain condition

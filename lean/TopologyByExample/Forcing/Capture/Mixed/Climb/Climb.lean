@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Climb.Table
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Ladder
 
 /-!
 # Simultaneously increasing cuts and models

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Services
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Meeting every prescribed family at once

@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Codes
-public import TopologyByExample.Forcing.PointKept.Enumerate
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.RandomGuess.System
+public import TopologyByExample.Forcing.PointKept.Seq
 import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # Sequences of trees and of tables in a submodel

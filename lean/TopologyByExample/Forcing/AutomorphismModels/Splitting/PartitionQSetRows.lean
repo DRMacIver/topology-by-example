@@ -5,27 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodes
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Constructible.DiamondStat
+public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
+public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
+public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.HittingRows.AvoidIteration
 import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.MillerModels.IterationGrouping
-import TopologyByExample.Forcing.PartitionForcing.Rows
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ReachingStages
+import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 import TopologyByExample.Forcing.SplittingTrees.Lines
 import TopologyByExample.Forcing.TrivialGluing.SilverLines
-import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionQSet.Trees
 
 /-!
 # Trivial automorphisms with an uncountable `Q`-set and a partition of Cantor space

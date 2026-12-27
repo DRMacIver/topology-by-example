@@ -7,11 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer015
-import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
-import TopologyByExample.Forcing.SouslinFree.Countable.Family
+import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 
 /-!
 # Forcings which add no reals and strong P-points

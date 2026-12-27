@@ -6,12 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.StemForcing.Labels
-import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.Arithmetic.Choice
+public import TopologyByExample.Forcing.StemForcing.Real
 import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.FilterMiller.Coding
+import TopologyByExample.Forcing.MeasuredQSet.Arith
 
 /-!
 # The generic sequence of states

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.LastModel
 import TopologyByExample.Forcing.TowerQSet.Splitting
-import TopologyByExample.Forcing.HechlerQSet.Separate
 
 /-!
 # The splitting number of the last model

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
+public import TopologyByExample.Forcing.Capture.Signs.Small.LettersFilter
 public import TopologyByExample.Forcing.Capture.Signs.Small.Present
+public import TopologyByExample.Forcing.Capture.Signs.Small.Uniform
 
 /-!
 # Positive sets with reserved tests

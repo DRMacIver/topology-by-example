@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Relations
+public import TopologyByExample.Forcing.PartitionTight.Switch
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

@@ -8,9 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 import TopologyByExample.Forcing.PartitionQSet.Preserve
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Universe.Rows
-import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # The iteration with codes and another iterand

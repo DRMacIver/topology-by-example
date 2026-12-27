@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Width
 public import Mathlib.Order.Filter.AtTopBot.Basic
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Coding a subset of a sparse almost disjoint family

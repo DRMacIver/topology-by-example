@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Precaliber.Uniform
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # Diagonal choice for `ℵ₁` families in a transitive model

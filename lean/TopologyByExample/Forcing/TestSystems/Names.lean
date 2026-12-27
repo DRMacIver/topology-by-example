@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TestSystems.Selection
-public import TopologyByExample.Forcing.TestSystems.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!

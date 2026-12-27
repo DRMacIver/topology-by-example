@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.SplittingCompacta.Over
-public import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.SplittingCompacta.Extension
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.SouslinExtension.Sequences
-import TopologyByExample.Forcing.RandomSouslin.Tree
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.RandomSouslin.Tree
+import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # Splitting reals with supports after forcing with a Souslin tree

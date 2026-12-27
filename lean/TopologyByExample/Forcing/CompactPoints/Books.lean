@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Stages
 public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionQSet.Codes
 
 /-!
 # Bookkeeping beside five reserved kinds of stages

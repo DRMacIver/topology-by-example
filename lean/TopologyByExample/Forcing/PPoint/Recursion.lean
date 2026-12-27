@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Definability.PureBridges
 public import TopologyByExample.Forcing.Internal.PairSelector
 
 /-!

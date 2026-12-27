@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Ground
-import TopologyByExample.Forcing.TestSystems.Merge
-import TopologyByExample.Forcing.RandomGuess.System
 
 /-!
 # The set of all systems of tests

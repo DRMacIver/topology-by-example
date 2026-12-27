@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Projection
 public import TopologyByExample.Forcing.Cichon.Preparation.Engine
 
 /-!

@@ -8,9 +8,6 @@ module
 public import TopologyByExample.Forcing.QSetColumns.Shadow
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-public import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

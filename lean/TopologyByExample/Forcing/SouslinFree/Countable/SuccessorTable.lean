@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorQuotient
 public import TopologyByExample.Forcing.LaverHitting.SuccessorOrder
+public import TopologyByExample.Forcing.SouslinFree.Countable.Iteration
+public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorQuotient
 import TopologyByExample.Forcing.LaverHitting.SuccessorTable
 
 /-!

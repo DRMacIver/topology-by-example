@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Copies of Hechler forcing with fixed codes

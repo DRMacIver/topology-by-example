@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Restriction
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Projection
 
 /-!
 # Interpreting regular open values on generic filters

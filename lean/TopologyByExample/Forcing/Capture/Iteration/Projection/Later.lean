@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Bounded
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Support
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Depends
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Later
 
 /-!
 # Eventually matching witnesses along a sequence of cuts

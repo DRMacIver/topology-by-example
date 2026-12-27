@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Master
-public import TopologyByExample.Forcing.PPoint.LimitMaster
+public import TopologyByExample.Forcing.Proper.Basic
 
 /-!
 # Tables for names of subsets of ω

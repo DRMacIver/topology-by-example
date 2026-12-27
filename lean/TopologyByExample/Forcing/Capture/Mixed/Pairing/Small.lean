@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
 public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Maps
 
 /-!

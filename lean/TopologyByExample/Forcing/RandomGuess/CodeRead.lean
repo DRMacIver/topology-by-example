@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeFusion
-import TopologyByExample.Forcing.MeasuredQSet.Codes
-import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Internal.Naturals
 import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.MeasuredQSet.Codes
 
 /-!
 # Continuous reading of names for the coding forcing

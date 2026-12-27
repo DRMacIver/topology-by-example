@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactnessFails.WideBook
+public import TopologyByExample.Forcing.CompactnessFails.WideChain
 public import TopologyByExample.Forcing.CompactnessFails.WideRecursion
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.QSetIteration.Limit
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.QSetIteration.Limit
 
 /-!
 # Stages of finite support iterations of large posets

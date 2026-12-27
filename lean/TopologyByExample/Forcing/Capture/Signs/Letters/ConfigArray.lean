@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigValues
 public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointPositions
+public import TopologyByExample.Forcing.Capture.Signs.Letters.ConfigValues
 
 /-!
 # Reading a jointly Borel family of variables by one array

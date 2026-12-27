@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Formula
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Horizontal
 
 /-!

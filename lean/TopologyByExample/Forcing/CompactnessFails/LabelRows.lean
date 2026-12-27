@@ -5,23 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Branches
-public import TopologyByExample.Forcing.CompactnessFails.LabelGround
+public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyInternal
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.CoherentTree.Models
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.HechlerSouslin.Trees
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.CompactnessFails.LabelModel
-import TopologyByExample.Forcing.LongMixedTower.HechlerRow
 import TopologyByExample.Forcing.LongMixedTower.WideMartin
-import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # A large tower family with small bounding number and large invariants of category

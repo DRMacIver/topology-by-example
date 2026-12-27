@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-public import TopologyByExample.Forcing.Layer016
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.Examples.RandomCichonBase
+public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Layer018
 
 /-!
 # Random reals from part of the coordinates

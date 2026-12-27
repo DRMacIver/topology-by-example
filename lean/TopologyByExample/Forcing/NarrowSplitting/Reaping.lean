@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Square.Poset
 public import TopologyByExample.Forcing.Tall.Narrow
-public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.SouslinExtension.Sequences
-import TopologyByExample.Forcing.LargePower.Ground
 
 /-!
 # Preserving simultaneous splitting through a Souslin tree

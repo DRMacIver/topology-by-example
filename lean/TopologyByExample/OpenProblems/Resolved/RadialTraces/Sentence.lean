@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Model
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.HechlerIteration.Ground
 
 /-!
 # A sentence for the two-family trace principle

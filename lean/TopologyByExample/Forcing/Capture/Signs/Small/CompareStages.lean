@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Images
 public import TopologyByExample.Forcing.Capture.Signs.Small.Representatives
-public import TopologyByExample.Forcing.Capture.Signs.Small.TwoStages
 
 /-!
 # Comparing representatives through an intermediate forcing

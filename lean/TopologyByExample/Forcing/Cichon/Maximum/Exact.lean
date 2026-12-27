@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.InternalNull.Laws
-public import TopologyByExample.Forcing.Cichon.InternalCategory.Laws
 public import TopologyByExample.Forcing.Cichon.Families.Continuum
-public import TopologyByExample.Forcing.Cichon.Collapse.Aleph
-public import TopologyByExample.Forcing.Cichon.Thinning.Index
+public import TopologyByExample.Forcing.Cichon.Families.Laws
+public import TopologyByExample.Forcing.Cichon.InternalCategory.Values
+public import TopologyByExample.Forcing.Cichon.InternalNull.Ideal
+public import TopologyByExample.Forcing.Cichon.Thinning.Patterns
 import Mathlib.Tactic.FinCases
 
 /-!

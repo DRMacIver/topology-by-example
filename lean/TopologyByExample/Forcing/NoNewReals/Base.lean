@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.Splice
-public import TopologyByExample.Forcing.Iteration.Mix
 
 /-!
 # Conditions of a countable support iteration, seen from the last stage

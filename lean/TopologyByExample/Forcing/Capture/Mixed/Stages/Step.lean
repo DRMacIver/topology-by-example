@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recipe
-public import TopologyByExample.Forcing.Capture.Mixed.Threads.Detection
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Decode
 
 /-!
 # Successors of the vertical chain

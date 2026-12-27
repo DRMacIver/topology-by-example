@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Ordinals
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
 public import TopologyByExample.Theorems.SplittingCompacta.Supports
-import TopologyByExample.Forcing.Layer011
-public import TopologyByExample.Forcing.Layer013
-import TopologyByExample.Forcing.Layer014
+import TopologyByExample.Forcing.Ambient.Tree
 
 /-!
 # Splitting reals with supports in the universe

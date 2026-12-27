@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
+public import TopologyByExample.Forcing.Capture.Frame.Events.Code
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Basic
 
 /-!
 # Existence of a true column

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Families.Covers
+public import TopologyByExample.Forcing.Cichon.Families.Range
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

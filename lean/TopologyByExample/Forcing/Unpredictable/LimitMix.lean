@@ -7,14 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Unpredictable.Bounded
 public import TopologyByExample.Forcing.Unpredictable.FilterMiller
-public import TopologyByExample.Forcing.Unpredictable.Promise
 public import TopologyByExample.Forcing.Unpredictable.Mathias
-import TopologyByExample.Forcing.Unpredictable.Swap
-import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
+public import TopologyByExample.Forcing.Unpredictable.Promise
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.ProperModels.TreeReals
 
 /-!
 # The unpredictability principle for iterations with three iterands

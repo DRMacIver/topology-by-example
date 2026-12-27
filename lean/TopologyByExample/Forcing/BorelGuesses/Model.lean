@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.InternalForms.Codes
 public import TopologyByExample.Theorems.BorelGuesses.Principle
 import TopologyByExample.Axioms.Independence.Club
-import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Theorems.BorelGuesses.Evaluation
 
 /-!

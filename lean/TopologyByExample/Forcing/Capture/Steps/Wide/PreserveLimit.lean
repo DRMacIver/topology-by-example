@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Preserved
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Descent
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.ProjectionLimit
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.ReplacementLimit
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.TraceLimit
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Preserved
 
 /-!
 # Trace preservation at a wide limit

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Crossing
+public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Proper
 
 /-!
 # The two assertions forced on the last horizontal order

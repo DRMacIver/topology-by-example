@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.LaverHitting.Names
-public import TopologyByExample.Forcing.PPoint.LimitGeneric
-import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.PPoint.Limit
+public import TopologyByExample.Forcing.PPoint.LimitReflect
 
 /-!
 # Reading a table in the generic submodel

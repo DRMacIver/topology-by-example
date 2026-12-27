@@ -7,14 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Coins
 public import TopologyByExample.Forcing.Capture.Signs.Small.Dense
-import TopologyByExample.Forcing.Capture.Signs.Small.Events
 public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.Universe.AllLargePower
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
-import TopologyByExample.Forcing.RandomSouslin.Compare
 import TopologyByExample.Forcing.RandomSouslin.QSet
 
 /-!

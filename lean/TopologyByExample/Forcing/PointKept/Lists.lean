@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Prune
 public import TopologyByExample.Forcing.PointKept.Cover
-import TopologyByExample.Forcing.CreatureQSet.Numbers
+public import TopologyByExample.Forcing.PointKept.Prune
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List

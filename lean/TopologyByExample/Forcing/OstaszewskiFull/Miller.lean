@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.OstaszewskiFull.Meets
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.Miller.Fusion
+import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.Miller.Graft
-import TopologyByExample.Forcing.PPoint.LimitPairs
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Miller forcing meets dense sets

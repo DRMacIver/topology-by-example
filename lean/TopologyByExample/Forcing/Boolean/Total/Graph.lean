@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Total.Embedding
+public import TopologyByExample.Forcing.Boolean.Label.Total
+public import TopologyByExample.Forcing.Boolean.Total.Table
 
 /-!
 # The map replacing partial names by total labels

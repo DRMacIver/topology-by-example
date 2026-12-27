@@ -6,21 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
-public import TopologyByExample.Forcing.LongMixedTower.HechlerRow
+public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoherentTree.Models
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.HechlerIteration.Reals
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.LongMixedTower.CohenSplitting
 import TopologyByExample.Forcing.LongMixedTower.WideMartin
-import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Large tower families with `𝔰 = ℵ₁ < 𝔟, cov(ℳ)`: `Q`-sets and Souslin's hypothesis

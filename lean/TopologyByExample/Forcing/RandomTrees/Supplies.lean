@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTrees.Generic
+public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.RandomTrees.Iterand
-import TopologyByExample.Forcing.Boolean.Inclusion
-import TopologyByExample.Forcing.TreePoset.Iterand
+public import TopologyByExample.Forcing.RandomTrees.Proper
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

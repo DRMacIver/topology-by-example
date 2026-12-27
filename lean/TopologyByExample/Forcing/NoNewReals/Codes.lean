@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.NoNewReals.Eval
 public import TopologyByExample.Forcing.NoNewReals.Info
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # The set of codes of refinements

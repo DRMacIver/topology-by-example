@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Expressions
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import TopologyByExample.Forcing.Capture.Signs.Small.Arithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Small.Expressions
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

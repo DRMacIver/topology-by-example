@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FilterLaver.CoidealMixed
 public import TopologyByExample.Forcing.FilterLaver.StepCode
+public import TopologyByExample.Forcing.FilterLaver.StepDecode
 
 /-!
 # One step which prolongs a tower and fills a family

@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OstaszewskiFull.Usable
+public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.OstaszewskiFull.Unbounded
+import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
 /-!
 # Forcing with wide trees keeps full systems

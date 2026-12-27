@@ -5,15 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.Components
+public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
 public import TopologyByExample.Forcing.Capture.Mixed.Final.Comparison
 public import TopologyByExample.Forcing.Capture.Mixed.Final.Equiv
 public import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Symmetry
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
-public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
-public import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Invariance
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Source
 
 /-!
 # Comparison of the vertical orders of two generic filters

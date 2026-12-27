@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
+public import TopologyByExample.Forcing.Boolean.Quotient.Density
 public import TopologyByExample.Forcing.Boolean.Quotient.Evaluation
-public import TopologyByExample.Forcing.Boolean.Quotient.Projection
 
 /-!
 # Mapping the old Boolean algebra to the new completion

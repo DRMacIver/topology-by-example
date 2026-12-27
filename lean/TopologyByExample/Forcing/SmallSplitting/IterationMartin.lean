@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.SmallSplitting.IterationProduct
 import TopologyByExample.Forcing.CoherentTree.Martin
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Martin's axiom for the posets whose product with a fixed poset is ccc

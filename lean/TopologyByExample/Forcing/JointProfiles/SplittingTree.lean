@@ -5,19 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
-public import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.CreatureModel.Instance
+public import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.CreatureModel.MillerSouslin
+import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts
+import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.JointProfiles.QSetLocalization
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.CreatureModel.Final
-import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 
 /-!
 # Localisation below one bound with a Souslin tree and `𝔰 = 𝔟 = cov(ℳ) = ℵ₁ < 𝔡 = non(ℳ)`

@@ -6,9 +6,8 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Limit
-import TopologyByExample.Forcing.QSetIteration.Limit
+public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Step
 import TopologyByExample.Forcing.QSetIteration.Preserve
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Preserving the new sets through the iteration

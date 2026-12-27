@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.EfimovTree.Nodes
-public import TopologyByExample.Forcing.EfimovTree.Descend
+public import TopologyByExample.Forcing.EfimovTree.Reflect
+public import TopologyByExample.Forcing.IndependentSplitting.LastModel
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Families of nodes

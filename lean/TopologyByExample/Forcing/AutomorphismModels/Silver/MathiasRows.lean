@@ -5,20 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.ProperModels.Cohen
-import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.Mathias.Souslin
-import TopologyByExample.Forcing.Universe.Borel
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasEscape
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.Mathias.Souslin
+import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.Universe.Borel
 
 /-!
 # Trivial automorphisms with Mathias forcing

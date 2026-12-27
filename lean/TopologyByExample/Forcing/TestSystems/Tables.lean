@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitCofinal
-public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PPoint.LimitOrder
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.ProperModels.TraceReflect
 public import TopologyByExample.Forcing.TestSystems.Basic
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Tables of names and their interpretations at an earlier stage

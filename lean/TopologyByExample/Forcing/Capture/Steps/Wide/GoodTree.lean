@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodOrder
-public import TopologyByExample.Forcing.Capture.Steps.Branch.GuideRows
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
 public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideTrees
+public import TopologyByExample.Forcing.Capture.Steps.Branch.GuideRows
+public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodOrder
 import TopologyByExample.Forcing.Capture.Iteration.Locate.ProjectTrees
 
 /-!

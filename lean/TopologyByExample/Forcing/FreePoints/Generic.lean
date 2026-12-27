@@ -6,12 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FreePoints.Fusion
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.NoNewReals.Chain
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!

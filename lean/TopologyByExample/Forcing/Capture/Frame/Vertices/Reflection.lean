@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Closure
-import TopologyByExample.Forcing.Layer020
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Construction
+public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 
 /-!
 # Reflection of predensity

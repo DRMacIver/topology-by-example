@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Twist
 public import TopologyByExample.Forcing.UniformisingRows.CodedClass
-import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.QSetIteration.Class
 
 /-!
 # Coded posets whose product with a fixed poset is ccc

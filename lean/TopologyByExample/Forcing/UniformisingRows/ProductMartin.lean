@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer024
+public import TopologyByExample.Forcing.CoherentTree.Iteration
+public import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 public import TopologyByExample.Forcing.UniformisingRows.ProductClass
-public import TopologyByExample.Forcing.UniformisingRows.ProductStages
 import TopologyByExample.Forcing.Boolean.ChainCondition
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerSouslin.Stages
-import TopologyByExample.Forcing.QSetIteration.Apply
 import TopologyByExample.Forcing.QSetIteration.Model
-import TopologyByExample.Forcing.UniformisingRows.CodedPosets
 
 /-!
 # A forcing axiom for coded posets with a ccc product

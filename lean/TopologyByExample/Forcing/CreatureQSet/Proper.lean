@@ -7,14 +7,12 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
-import TopologyByExample.Forcing.PartitionForcing.Slalom
-import TopologyByExample.Forcing.FilterMiller.Param
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.FilterMiller.Param
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # The poset is proper and bounding

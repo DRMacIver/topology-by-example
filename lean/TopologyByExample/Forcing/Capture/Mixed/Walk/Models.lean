@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
+public import TopologyByExample.Forcing.Capture.Mixed.Interval.Successor
 public import TopologyByExample.Forcing.Capture.Mixed.Walk.Orders
 
 /-!

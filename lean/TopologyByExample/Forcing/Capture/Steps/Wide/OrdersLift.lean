@@ -5,16 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Presented
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ConePanel
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ConeTest
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanTest
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodCone
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodFan
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodTree
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GuideRowsLift
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Orders
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ResolutionLift
+public import TopologyByExample.Forcing.Capture.Steps.Wide.TreeGround
 
 /-!
 # Fans, trees and positive cones as steps of the iteration

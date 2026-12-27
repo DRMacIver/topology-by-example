@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Stage
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.TowerAutomorphisms.Stems
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Normal conditions of an iteration of tower forcings

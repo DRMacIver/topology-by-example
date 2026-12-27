@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.Axioms
-public import TopologyByExample.Forcing.Layer011
+public import TopologyByExample.Forcing.Ambient.Cardinals
+public import TopologyByExample.Forcing.Constructible.GCH
 public import TopologyByExample.Theorems.DescriptiveSetTheory.KondoUniformization
 public import TopologyByExample.Theorems.PolishBiconnectedVL.CoanalyticInduction
 import Mathlib.Tactic.TypeStar

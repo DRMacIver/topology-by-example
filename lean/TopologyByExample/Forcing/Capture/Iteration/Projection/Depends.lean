@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
+public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Represent
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Factor
 
 /-!
 # Countable support of prefix tests via the quotient

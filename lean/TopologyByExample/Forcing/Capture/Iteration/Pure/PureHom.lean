@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Events.Region
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Rules
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Complement
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Rules
 
 /-!
 # Pure truth as a Boolean homomorphism

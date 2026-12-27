@@ -6,13 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Guess
-public import TopologyByExample.Forcing.SmallSplitting.Power
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.Resolved.EfimovSplitting.FreeTower
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.BorelGuessesRule
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
-import all TopologyByExample.OpenProblems.Conditional.EfimovSplittingAleph
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MengerAlphaRules
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.SequentialCompactnessRules
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TightnessRules
@@ -20,11 +18,12 @@ import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TranslatedProp
 import TopologyByExample.Theorems.BorelGuesses.Space
 import TopologyByExample.Theorems.CantorCubeSequences
 import TopologyByExample.Theorems.CompactHausdorffCore
-import all TopologyByExample.Theorems.CompactUltrafilterSelection
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber
 import TopologyByExample.Theorems.UniverseProperties.MaskedMatrix
+import all TopologyByExample.OpenProblems.Conditional.EfimovSplittingAleph
+import all TopologyByExample.Theorems.CompactUltrafilterSelection
 
 /-!
 # Signed implications between topological properties of universes

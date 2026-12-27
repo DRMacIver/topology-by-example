@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Ambient.Formula
 public import TopologyByExample.Forcing.Cichon.Ambient.Check
-public import TopologyByExample.Forcing.Cichon.Collapse.Poset
+public import TopologyByExample.Forcing.Cichon.Ambient.Formula
+public import TopologyByExample.Forcing.Cichon.Reflection.Frame
 
 /-!
 # Forcing commutes with elementary collapse

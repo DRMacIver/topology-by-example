@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Joint
-public import TopologyByExample.Forcing.Capture.Signs.Small.Relabel
-public import TopologyByExample.Forcing.Capture.Iteration.Guides.Initial
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Expressions
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Family
+public import TopologyByExample.Forcing.Capture.Signs.Small.Change
+public import TopologyByExample.Forcing.Capture.Signs.Small.Envelope
+public import TopologyByExample.Forcing.Capture.Signs.Small.Relations
 
 /-!
 # Equality at common levels

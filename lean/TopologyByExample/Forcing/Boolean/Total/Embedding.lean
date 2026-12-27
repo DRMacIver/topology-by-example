@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Total.Table
+public import TopologyByExample.Forcing.Boolean.Embedding.Composition
 public import TopologyByExample.Forcing.Boolean.Label.Product
-public import TopologyByExample.Forcing.Boolean.Canonical
+public import TopologyByExample.Forcing.Boolean.Total.Table
 
 /-!
 # The Boolean stage is a dense suborder of the named iteration

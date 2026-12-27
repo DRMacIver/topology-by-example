@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.SouslinExtension.Basic
+public import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Fan
 
 /-!

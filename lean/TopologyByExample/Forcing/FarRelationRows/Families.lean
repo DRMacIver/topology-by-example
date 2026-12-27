@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.IndependentSplitting.Ultrafilter
 
 /-!

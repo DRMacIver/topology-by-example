@@ -8,14 +8,12 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.InternalForms.NullCovering
-public import TopologyByExample.Forcing.InternalForms.NullCodes
-public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Probability.Kernel.Representation
-import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
-import TopologyByExample.Forcing.LindelofCones.Syntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The equation `non(𝒩) = ℵ₁` in a transitive model

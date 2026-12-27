@@ -7,10 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PointKept.Choose
 public import TopologyByExample.Forcing.PointKept.Limit
-import TopologyByExample.Forcing.CreatureQSet.Slaloms
-import TopologyByExample.Forcing.MeasuredModel.Family
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # The limit of a run

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Germs.Admissible
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Plan
 
 /-!
 # Slices of a simultaneous relation of projections

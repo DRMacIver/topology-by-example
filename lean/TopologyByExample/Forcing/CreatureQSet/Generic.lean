@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.GenericMeagre
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 public import TopologyByExample.Forcing.CreatureTower.QSet
-import TopologyByExample.Forcing.CreatureQSet.Numbers
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
+public import TopologyByExample.Forcing.ProperModels.Reals
 
 /-!
 # The generic branch

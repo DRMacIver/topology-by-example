@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
+public import TopologyByExample.Forcing.Constructible.Consequences
+public import TopologyByExample.Forcing.PowerFunction.CountableBound
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Examples.GchRegularBounds
 import TopologyByExample.Forcing.Examples.KappaCCPreservation
-public import TopologyByExample.Forcing.PowerFunction.CountableBound
 
 /-!
 # Raising the power of `ℵ₂`

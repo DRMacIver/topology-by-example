@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer021
 public import TopologyByExample.Forcing.Precaliber.Toolkit
+public import TopologyByExample.Forcing.SmallPrecaliber.Sentence
 import TopologyByExample.Forcing.Examples.BucketDGCH
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Homogeneous sets for complexes of finite sets in a transitive model

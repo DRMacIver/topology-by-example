@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Extend
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.BoundedQSet.Ground
+public import TopologyByExample.Forcing.BoundedQSet.Coding
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.BoundedQSet.Ground
+import TopologyByExample.Forcing.Internal.DependentChoice
 
 /-!
 # A tower with dense differences

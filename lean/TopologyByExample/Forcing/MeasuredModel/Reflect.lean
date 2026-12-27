@@ -7,13 +7,8 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.CodeName
 public import TopologyByExample.Forcing.TestSystems.Successor
-import TopologyByExample.Forcing.MeasuredModel.Family
-import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.MeasuredModel.Param
-import TopologyByExample.Forcing.PartitionForcing.Avoid
-import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.MeasuredModel.Param
 
 /-!
 # The iteration theorem for a point given at an early stage

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Maximum.Models
+public import TopologyByExample.Forcing.Cichon.Maximum.Exact
+public import TopologyByExample.Forcing.Cichon.Maximum.Strict
 
 /-!
 # Families of intermediate models with prescribed inclusions

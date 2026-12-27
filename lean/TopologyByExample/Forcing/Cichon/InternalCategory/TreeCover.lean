@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cichon.InternalCategory.Bodies
 public import TopologyByExample.Forcing.Cichon.InternalCategory.Trees
-public import TopologyByExample.Forcing.Cichon.InternalCategory.Laws
-public import TopologyByExample.Forcing.Cichon.Families.Change
 
 /-!
 # Covers by binary tree bodies and by Baire meagre sets

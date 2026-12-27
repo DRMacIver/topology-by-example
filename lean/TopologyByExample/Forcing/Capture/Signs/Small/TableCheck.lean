@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Arithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Small.Expressions
 public import TopologyByExample.Forcing.Capture.Signs.Small.Static
 
 /-!

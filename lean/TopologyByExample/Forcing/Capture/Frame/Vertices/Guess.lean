@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Plan
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Vertex
 
 /-!
 # Accepting a diamond guess

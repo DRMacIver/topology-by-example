@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Stages
-import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.CoherentTree.Iteration
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Products of the stages of an iteration with a fixed ccc poset

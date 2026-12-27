@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Merge
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.Square.Closure
 import TopologyByExample.Forcing.TowerAutomorphisms.Exists
 
 /-!

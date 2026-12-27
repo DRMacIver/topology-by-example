@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import Mathlib.Order.Filter.Ultrafilter.Basic
+public import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Promises to an ultrafilter

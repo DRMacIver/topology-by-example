@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Correct
+public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
+public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 
 /-!
 # Choosing bounds along a ground sequence of cuts

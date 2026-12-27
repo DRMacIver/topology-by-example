@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FSRandom.BoundingStep
 public import TopologyByExample.Forcing.RandomEscape.Book
+public import TopologyByExample.Forcing.Square.Poset
 import TopologyByExample.Forcing.RandomEscape.Thin
 
 /-!

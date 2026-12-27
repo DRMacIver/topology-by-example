@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SmallSplitting.Model
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.Examples.LargeMAModel
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
-import TopologyByExample.Forcing.Layer023
-import TopologyByExample.Forcing.SmallSplitting.CohenSplitting
-import TopologyByExample.Forcing.SmallSplitting.CohenTree
-import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
-import TopologyByExample.Forcing.Precaliber.MartinAxiom
-import TopologyByExample.Forcing.Examples.LargeMAModel
 import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 
 /-!

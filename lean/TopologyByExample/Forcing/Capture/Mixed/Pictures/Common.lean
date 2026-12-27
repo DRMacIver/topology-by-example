@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Reserve
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Scenes
 
 /-!
 # A uniform trace for one marking stage

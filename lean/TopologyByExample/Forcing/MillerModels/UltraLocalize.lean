@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.Localize
-public import TopologyByExample.Forcing.PPoint.Basic
+public import TopologyByExample.Forcing.PartitionForcing.Slalom
 import Mathlib.Data.Set.Finite.Powerset
 
 /-!

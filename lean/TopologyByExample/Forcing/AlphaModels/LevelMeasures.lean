@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AlphaModels.LevelTests
-public import TopologyByExample.Forcing.AlphaModels.LevelFamily
 public import TopologyByExample.Forcing.AlphaModels.LevelCCC
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.AlphaModels.FairModel
+public import TopologyByExample.Forcing.AlphaModels.LevelTests
 import TopologyByExample.Forcing.AlphaModels.FairNames
 
 /-!

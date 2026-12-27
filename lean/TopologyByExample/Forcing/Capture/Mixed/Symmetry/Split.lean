@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Bounds
-public import TopologyByExample.Forcing.Capture.Models.Ready
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Tokens
 public import TopologyByExample.Forcing.LargePower.Base
-import TopologyByExample.Forcing.Examples.SigmaCentredPart1
-import TopologyByExample.Forcing.Boolean.Product.Extension
-import TopologyByExample.Forcing.Capture.Frame.Patterns.Chain
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
 import TopologyByExample.Forcing.Boolean.LiftOrder
 
 /-!

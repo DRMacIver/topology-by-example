@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
+public import TopologyByExample.Forcing.Boolean.Embedding.Values
+public import TopologyByExample.Forcing.Poset.Product
 
 /-!
 # Rectangles in the Boolean completion of a product forcing

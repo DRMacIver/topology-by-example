@@ -5,7 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.OpenProblems.Resolved.TightModel.BranchChange
+public import TopologyByExample.OpenProblems.Resolved.TightModel.ConeTrace
 
 /-!
 # Changing the labels of a tree name

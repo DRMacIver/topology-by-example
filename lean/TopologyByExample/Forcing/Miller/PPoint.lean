@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Graft
 public import TopologyByExample.Forcing.Miller.PPointChoice
 public import TopologyByExample.Forcing.Miller.Proper
-public import TopologyByExample.Forcing.PPoint.Limit
 public import TopologyByExample.Forcing.PPoint.LimitGenerate
 public import TopologyByExample.Forcing.PPoint.Proper
 

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Reading.RelationFormula
 public import TopologyByExample.Forcing.Boolean.Reading.Uniform
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.RowFormula
 public import TopologyByExample.Forcing.Capture.Steps.Wide.OrderFormula
 public import TopologyByExample.Forcing.Capture.Steps.Wide.TaskReading
 

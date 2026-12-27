@@ -11,13 +11,13 @@ public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.FarRelationRows.FreeForm
 import TopologyByExample.Forcing.FarRelationRows.SmallCopy
 import TopologyByExample.Forcing.FarRelationRows.TotallyProper
-import TopologyByExample.Forcing.SequentialModels.CodedOrder
+import TopologyByExample.Forcing.Iteration.NamedPoset
+import TopologyByExample.Forcing.JointFar.FreeSequence
+import TopologyByExample.Forcing.JointFar.Fusion
 import TopologyByExample.Forcing.JointFar.TameStage
 import TopologyByExample.Forcing.ProperIteration.AddTop
-import TopologyByExample.Forcing.JointFar.FreeSequence
-import TopologyByExample.Forcing.Iteration.NamedPoset
 import TopologyByExample.Forcing.ProperIteration.TwoStep
-import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
+import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
 
 /-!
 # One poset for all relations of being far

@@ -6,13 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Iteration.NamedPoset
-import TopologyByExample.Forcing.Iteration.ValuationGraph
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.ProperTreeAxiom.NamedPoset
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.Boolean.Minimality
+import TopologyByExample.Forcing.Iteration.NamedPoset
+import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
 # Two generic extensions are one

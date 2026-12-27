@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Poset
 public import TopologyByExample.Forcing.FarRelationRows.Setting
-import TopologyByExample.Forcing.SequentialModels.FreeCriterion
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+public import TopologyByExample.Forcing.TreePoset.Poset
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 
 /-!
 # Countable families of positive sets

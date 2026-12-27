@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Tree
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
-public import TopologyByExample.Forcing.Layer011
 
 /-!
 # Dense systems in the universe

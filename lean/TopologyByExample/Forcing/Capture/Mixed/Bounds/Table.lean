@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Index
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Lifts
 
 /-!
 # The vertical table inside the horizontal lift

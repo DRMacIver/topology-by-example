@@ -8,11 +8,8 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.TowerFamily.UnboundedFamily
+import TopologyByExample.Forcing.Universe.Partition
 
 /-!
 # Large tower families with small splitting, bounding and covering numbers

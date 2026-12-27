@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.HechlerSouslin.Antichain
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.CoherentTree.Poset
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # Martin's axiom for posets with countable traces, and Souslin trees

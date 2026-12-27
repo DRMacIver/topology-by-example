@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Category.Ground
-public import TopologyByExample.Forcing.Cichon.Category.Ideal
+public import TopologyByExample.Forcing.Cichon.Category.Meagre
 public import TopologyByExample.Forcing.Cichon.Category.SequentialConverse
 public import TopologyByExample.Forcing.Cichon.Diagram.Separation
 

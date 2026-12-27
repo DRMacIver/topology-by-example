@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Project
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Operator
+public import TopologyByExample.Forcing.Capture.Localize.Words.Cylinder
 public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 
 /-!

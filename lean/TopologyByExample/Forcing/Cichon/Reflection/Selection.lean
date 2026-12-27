@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.Interpret
+public import TopologyByExample.Forcing.Ambient.Ordinals
+public import TopologyByExample.Forcing.Cichon.Reflection.Points
 
 /-!
 # Selecting witnesses from the elementary hull

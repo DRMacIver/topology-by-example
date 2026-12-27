@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerAutomorphisms.Merge
+public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 import TopologyByExample.Forcing.TowerAutomorphisms.Amalgam
-import TopologyByExample.Forcing.TowerAutomorphisms.Dense
 import TopologyByExample.Forcing.TowerAutomorphisms.Good
 import TopologyByExample.Forcing.TowerAutomorphisms.Names
 

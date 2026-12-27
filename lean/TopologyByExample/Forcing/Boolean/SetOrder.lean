@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Order.Filter.Basic
 public import TopologyByExample.Forcing.Boolean.Event
-import TopologyByExample.Forcing.Boolean.Trace
 
 /-!
 # Generic filters for forcing by nonempty sets

@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Presence
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Limit
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.CoverCuts
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Seen
 
 /-!
 # Finding a pure witness for one member of a cover

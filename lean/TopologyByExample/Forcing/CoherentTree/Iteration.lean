@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Book
-import TopologyByExample.Forcing.CoherentTree.Twist
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.Boolean.Product.Generic
-import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!

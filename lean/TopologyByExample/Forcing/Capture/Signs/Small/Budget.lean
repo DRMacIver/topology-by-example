@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Tail
+public import TopologyByExample.Forcing.Capture.Signs.Small.Draw
 import Mathlib.Tactic.Ring
 
 /-!

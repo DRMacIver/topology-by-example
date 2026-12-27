@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.Internal.HTheta
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Width
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Principles for Menger products after forcing with a Souslin tree

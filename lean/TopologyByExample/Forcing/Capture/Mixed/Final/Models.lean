@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Final.NoTreeTheorem
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
 import TopologyByExample.Forcing.Capture.Mixed.Symmetry.HorizontalProfile
-import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Split
 import TopologyByExample.Forcing.PowerCollapse.Realised
 import TopologyByExample.Forcing.Universe.QSet
 

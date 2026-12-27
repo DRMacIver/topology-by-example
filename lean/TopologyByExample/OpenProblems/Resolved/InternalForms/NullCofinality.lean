@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LindelofCones.Sentences
-public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Null
-import TopologyByExample.OpenProblems.Resolved.LindelofCones.SlalomUniv
 import Mathlib.MeasureTheory.Measure.WithDensityFinite
+import TopologyByExample.OpenProblems.Resolved.LindelofCones.SlalomUniv
 
 /-!
 # The equation `cof(𝒩) = ℵ₁` in a transitive model

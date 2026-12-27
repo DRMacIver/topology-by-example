@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Order
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Represent
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Tests
 
 /-!
 # Positive pieces of countable covers

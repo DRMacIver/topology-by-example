@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Cover
-import TopologyByExample.Forcing.PartitionTight.Strings
-import TopologyByExample.Forcing.PartitionTight.Switch
 import Mathlib.Topology.Separation.Hausdorff
 
 /-!

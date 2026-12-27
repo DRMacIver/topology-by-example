@@ -6,13 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Tall.Transfer
-import TopologyByExample.Forcing.CoherentTree.Twist
-import TopologyByExample.Forcing.Layer024
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Layer017
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.SplittingCompacta.Cohen
-import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 
 /-!

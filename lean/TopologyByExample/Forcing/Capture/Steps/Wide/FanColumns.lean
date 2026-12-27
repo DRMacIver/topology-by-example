@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanProfile
+public import TopologyByExample.Forcing.Capture.Signs.Small.Extra
 public import TopologyByExample.Forcing.Capture.Signs.Small.Run
+public import TopologyByExample.Forcing.Capture.Steps.Wide.FanProfile
 
 /-!
 # Coding with a different filter at each node

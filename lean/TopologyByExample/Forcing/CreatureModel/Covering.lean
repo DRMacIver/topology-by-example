@@ -5,20 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
+public import TopologyByExample.Forcing.CreatureQSet.Avoiding
 public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Nodes
-import TopologyByExample.Forcing.PartitionForcing.Width
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Filter.Finite
-import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.Sequence.Binary
+import Mathlib.Order.Interval.Set.Infinite
 import TopologyByExample.Forcing.ProperPreservation.Category
+import TopologyByExample.Forcing.ProperPreservation.Decided
 
 /-!
 # Families avoiding slaloms and coverings of Cantor space

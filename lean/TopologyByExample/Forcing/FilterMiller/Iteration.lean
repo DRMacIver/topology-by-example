@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Souslin
 public import TopologyByExample.Forcing.FilterMiller.Spec
-public import TopologyByExample.Forcing.PartitionForcing.Iterate
+public import TopologyByExample.Forcing.PPoint.Limit
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 
 /-!

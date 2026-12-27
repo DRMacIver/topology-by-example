@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Subalgebra
 public import Mathlib.CategoryTheory.Category.Basic
 
 /-!

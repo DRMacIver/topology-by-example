@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Stages.Inverse
+public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Order
+public import TopologyByExample.Forcing.Capture.Mixed.Threads.Tags
 
 /-!
 # Lines of complete suborders in a vertical iteration

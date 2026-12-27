@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureTower.Tower
 public import TopologyByExample.Forcing.BoundedQSet.Formula
-public import TopologyByExample.Forcing.Mathias.Pieces
+public import TopologyByExample.Forcing.CreatureTower.Tower
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!

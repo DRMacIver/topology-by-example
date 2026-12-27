@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 public import TopologyByExample.Forcing.CoveredNodes.Internal
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
+import TopologyByExample.Forcing.CoveredNodes.Cover
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.CoveredNodes.Cover
 
 /-!
 # Finite covers in extensions by posets with centred families

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.MotiveTest
 public import TopologyByExample.Forcing.Capture.Signs.Small.Preserves
+public import TopologyByExample.Forcing.Capture.Signs.Small.Tame
 
 /-!
 # Closing a stage under the numerical tests

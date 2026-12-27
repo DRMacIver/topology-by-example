@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.InternalNull.Nodes
+public import TopologyByExample.Forcing.Cichon.InternalNull.Projection
 
 /-!
 # Binary cylinders in Cantor space

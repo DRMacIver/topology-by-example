@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NoNewReals.Tower
-public import TopologyByExample.Forcing.NoNewReals.Reflect
 public import TopologyByExample.Forcing.NoNewReals.Single
+public import TopologyByExample.Forcing.NoNewReals.Tower
 
 /-!
 # Uniform extension of filters

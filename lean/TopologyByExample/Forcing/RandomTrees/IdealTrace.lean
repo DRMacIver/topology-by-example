@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 public import TopologyByExample.Forcing.RandomTrees.IdealCode
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.RandomTrees.Ideals
 import TopologyByExample.Forcing.Internal.FiniteBound
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The part of a directed ideal in a smaller model

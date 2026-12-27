@@ -5,26 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.LindelofCones.Sentences
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.JointProfiles.Localize
-import TopologyByExample.Forcing.LadderRows.TwoIterands
-import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.JointProfiles.SouslinFree
-import TopologyByExample.Forcing.FilterMiller.Real
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
-import TopologyByExample.Forcing.Mathias.Real
+import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.LadderRows.TwoIterands
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionPromise.Rows
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.BigFamilyRows
+import TopologyByExample.Forcing.PartitionPromise.Uniformity
+import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.ProperModels.Subgraphs
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!

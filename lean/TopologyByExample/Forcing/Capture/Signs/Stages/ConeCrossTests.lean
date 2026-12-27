@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Definable
 public import TopologyByExample.Forcing.Capture.Signs.Letters.BasisMove
 public import TopologyByExample.Forcing.Capture.Signs.Letters.ExamReading
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExamCodes
-public import TopologyByExample.Forcing.Boolean.Definable
-public import TopologyByExample.Forcing.Boolean.Trace
-public import TopologyByExample.Forcing.Capture.Frame.Events.Agreement
-public import TopologyByExample.Forcing.Capture.Frame.Events.Represent
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Extension
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 
 /-!
 # Reading a basis of a cone extension by a basis of the ground

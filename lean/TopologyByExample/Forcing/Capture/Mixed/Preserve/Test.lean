@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Products
+public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Truth
+public import TopologyByExample.Forcing.Capture.Mixed.Masters.Reflection
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
+public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
 
 /-!
 # The countable chain condition from product masters

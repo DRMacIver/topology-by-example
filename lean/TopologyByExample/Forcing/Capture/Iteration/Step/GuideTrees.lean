@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionStep
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Frame
 public import TopologyByExample.Forcing.Capture.Iteration.Step.GuideEstimate
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Words
-public import TopologyByExample.Forcing.Capture.Frame.Base.PredictionStep
-import TopologyByExample.Forcing.Capture.Localize.Lists.Pure
 import TopologyByExample.Forcing.Capture.Iteration.Step.Finite
+import TopologyByExample.Forcing.Capture.Localize.Lists.Pure
 
 /-!
 # Guide estimates for tree forcings

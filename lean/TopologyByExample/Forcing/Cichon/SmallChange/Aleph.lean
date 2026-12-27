@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.SmallChange.Exact
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # The first uncountable cardinal is determined by the reals

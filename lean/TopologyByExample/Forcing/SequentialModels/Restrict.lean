@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomExtension.Splitting
 
 /-!

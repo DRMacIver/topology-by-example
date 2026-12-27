@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.TestSystems.LastValue
 public import TopologyByExample.Forcing.TestSystems.Limit
 import TopologyByExample.Forcing.LaverHitting.Successor
-import TopologyByExample.Forcing.PPoint.LimitOrder
-import TopologyByExample.Forcing.PartitionTight.Tail
 
 /-!
 # The successor step for test systems

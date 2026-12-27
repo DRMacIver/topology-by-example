@@ -7,15 +7,10 @@ module
 
 public import TopologyByExample.Forcing.InternalForms.MartinTowerIn
 public import TopologyByExample.Forcing.UniformisingRows.ProductParts
-import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
-import TopologyByExample.Forcing.Examples.NSVGammaNModel
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerSouslin.Stages
-import TopologyByExample.Forcing.UniformisingRows.CodedTower
 import TopologyByExample.Forcing.Boolean.ChainCondition
+import TopologyByExample.Forcing.InternalForms.Alephs
+import TopologyByExample.Forcing.UniformisingRows.CodedTower
+import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
 
 /-!
 # A tower with Martin's axiom from a ccc product

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.StemForcing.Laver.Reading
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.LaverDecision
 import TopologyByExample.Forcing.StemForcing.Laver.Front
 import TopologyByExample.Forcing.StemForcing.Laver.Runs

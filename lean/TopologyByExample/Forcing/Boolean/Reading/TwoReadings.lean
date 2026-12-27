@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.Boolean.Reading.SmallReading
-public import TopologyByExample.Forcing.Layer029
 
 /-!
 # Small ground relations for two successive forcings

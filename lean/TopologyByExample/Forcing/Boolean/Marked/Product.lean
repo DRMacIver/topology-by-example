@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Marked.Basic
-public import TopologyByExample.Forcing.Boolean.Strict
 public import TopologyByExample.Forcing.Boolean.Expressions
+public import TopologyByExample.Forcing.Boolean.Strict
+public import TopologyByExample.Forcing.Poset.Product
 
 /-!
 # A new subset over the left factor

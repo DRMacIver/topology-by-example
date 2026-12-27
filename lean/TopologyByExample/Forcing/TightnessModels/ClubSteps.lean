@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Sequence
+public import TopologyByExample.Forcing.TightnessModels.ClubTower
 public import TopologyByExample.Forcing.TightnessModels.FamilyPoset
 public import TopologyByExample.Forcing.TightnessModels.LateSlaloms
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.MeasuredModel.Family
+import TopologyByExample.Forcing.MeasuredQSet.Keeps
 import TopologyByExample.Forcing.PointKept.Keeps
 import TopologyByExample.Forcing.PointKept.OneStep
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.MeasuredQSet.Keeps
 
 /-!
 # The posets for codes keep tests with values and points

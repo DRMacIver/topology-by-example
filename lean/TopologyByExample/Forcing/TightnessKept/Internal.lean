@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.InternalForms.Codes
-public import TopologyByExample.Forcing.Layer009
-public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.TightnessKept.InseparableSteps
-import TopologyByExample.Forcing.InternalForms.Alephs
 
 /-!
 # Inseparable steps of towers in a transitive model

@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
-public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCrossTests
-public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
-public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
+public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCrossTests
+public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
+public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
+public import TopologyByExample.Forcing.Capture.Signs.Stages.StepColumn
 public import TopologyByExample.Forcing.NoNewReals.Eval
-import TopologyByExample.Forcing.Examples.CohenGaps
 
 /-!
 # The signs pass a cone order

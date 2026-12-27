@@ -6,13 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MillerModels.UltraFound
-public import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Iteration.Succ
 import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!

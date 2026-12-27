@@ -8,19 +8,9 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.CreatureModel.Instance
-import TopologyByExample.Forcing.CreatureModel.MillerSouslin
-import TopologyByExample.Forcing.CreatureTower.Assembly
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.RandomGuess.MergeTests
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.SilverModels.DecisiveStep
-import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.RandomGuess.Final
+import TopologyByExample.Forcing.SilverModels.DecisiveStep
 
 /-!
 # Uncountable `Q`-sets from coding posets, and Silver forcing

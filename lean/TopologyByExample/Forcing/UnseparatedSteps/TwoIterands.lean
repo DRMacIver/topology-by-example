@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
 
 /-!
 # Two iterands besides the avoiding posets

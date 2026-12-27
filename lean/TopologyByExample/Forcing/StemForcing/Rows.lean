@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.StemForcing.Reading
-public import TopologyByExample.Forcing.StemForcing.Tab
-import TopologyByExample.Forcing.StringMeasure.Weight
+public import TopologyByExample.Forcing.StemForcing.Admissible
+public import TopologyByExample.Forcing.StemForcing.Names
+public import TopologyByExample.Forcing.StemForcing.State
 
 /-!
 # Densities of states

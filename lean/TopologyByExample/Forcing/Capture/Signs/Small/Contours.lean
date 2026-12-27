@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.PointwiseLists
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.Capture.Signs.Small.Pool
-import TopologyByExample.Forcing.PPoint.Recursion
+public import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.Capture.Frame.Base.Finite
+import TopologyByExample.Forcing.PPoint.Recursion
 
 /-!
 # Finite sets of positions closed under a bounded number of answers

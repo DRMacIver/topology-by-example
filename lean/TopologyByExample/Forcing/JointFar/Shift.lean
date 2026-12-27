@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FarRelationRows.Families
 public import TopologyByExample.Forcing.JointFar.Setting
 public import TopologyByExample.Forcing.TreePoset.Iso
 import TopologyByExample.Forcing.PartitionTight.Closure

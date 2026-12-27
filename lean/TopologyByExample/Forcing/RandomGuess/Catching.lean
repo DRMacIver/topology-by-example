@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # Catching the sequences of a stage

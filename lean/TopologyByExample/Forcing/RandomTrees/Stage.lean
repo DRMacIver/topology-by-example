@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTrees.Definable
+public import TopologyByExample.Forcing.RandomTrees.Poset
 public import TopologyByExample.Forcing.TreePoset.Stage
 
 /-!

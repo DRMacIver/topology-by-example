@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Request
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Tail
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Row
 
 /-!
 # The recursion step and its semantic interpretation

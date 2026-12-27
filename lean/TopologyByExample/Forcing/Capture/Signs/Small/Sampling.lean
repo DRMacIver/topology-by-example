@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Restrict
 public import TopologyByExample.Forcing.Capture.Signs.Small.Scales
-public import TopologyByExample.Forcing.Capture.Signs.Small.Masks
 public import TopologyByExample.Forcing.Capture.Signs.Small.Sparse
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-!
 # Balanced samples at all sufficiently late places

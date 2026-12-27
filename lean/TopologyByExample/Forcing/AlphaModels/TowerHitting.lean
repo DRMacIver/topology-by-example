@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.HittingSubfamilies
+public import TopologyByExample.Theorems.UniverseProperties.AlphaHittingFamilies
 import TopologyByExample.Theorems.PseudoIntersectionCompactness
 import TopologyByExample.Theorems.TowerPerfectlyNormal
 

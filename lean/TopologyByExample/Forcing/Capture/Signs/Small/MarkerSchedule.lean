@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.PredictedPool
 public import TopologyByExample.Forcing.Capture.Signs.Small.Prompts
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # A common schedule of markers for the sign laws

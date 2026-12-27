@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Events.Boolean
 public import TopologyByExample.Forcing.Capture.Frame.Events.GermTables
-public import TopologyByExample.Forcing.Boolean.Choice
 public import TopologyByExample.Forcing.Capture.Frame.Events.Global
 
 /-!

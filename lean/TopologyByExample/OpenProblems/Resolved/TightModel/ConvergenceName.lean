@@ -6,7 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.AllReadings
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.OpenProblems.Resolved.TightModel.BasisName
+public import TopologyByExample.OpenProblems.Resolved.TightModel.Mandate
 
 /-!
 # Testing subsequence convergence by the forcing relation

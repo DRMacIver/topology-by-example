@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Guides.ChainSchedule
-public import TopologyByExample.Forcing.Capture.Frame.Base.SelectLists
 
 /-!
 # Guides with a record of the decisions

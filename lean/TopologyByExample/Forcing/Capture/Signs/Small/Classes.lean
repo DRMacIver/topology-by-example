@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Transversal
-public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
+public import TopologyByExample.Forcing.Capture.Signs.Small.Kernel
 
 /-!
 # Tables for the equality of germs

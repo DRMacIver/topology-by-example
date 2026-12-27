@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Hit
-public import TopologyByExample.Forcing.QSetIteration.NoNew
 public import TopologyByExample.Forcing.HechlerSplitting.Transfer
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.QSetIteration.NoNew
+import TopologyByExample.Forcing.Boolean.Minimality
 
 /-!
 # Coordinates of generic filters for a finite-support iteration

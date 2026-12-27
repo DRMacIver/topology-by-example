@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Safe
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Label
+public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.Internal.DependentChoice
 
 /-!
 # A countable set of cuts closed over supports

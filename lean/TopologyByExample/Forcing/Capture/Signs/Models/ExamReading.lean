@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Signs.Models.ChangeBasis
 public import TopologyByExample.Forcing.Capture.Signs.Small.SelectedProjection
-import TopologyByExample.Forcing.Boolean.Language
-import TopologyByExample.Forcing.Boolean.Expressions
 
 /-!
 # Reading exams on a named basis

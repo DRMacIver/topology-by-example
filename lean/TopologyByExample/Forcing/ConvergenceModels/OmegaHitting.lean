@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
-public import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
+public import TopologyByExample.Forcing.ProperPreservation.Splitting
 import TopologyByExample.Forcing.HechlerIteration.Step
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Small `ω`-hitting subfamilies in countable support iterations

@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Record
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Support
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Operator
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Complement
+public import TopologyByExample.Forcing.Capture.Iteration.Succ.Read
 
 /-!
 # Projection of ordinary Borel events along an interval

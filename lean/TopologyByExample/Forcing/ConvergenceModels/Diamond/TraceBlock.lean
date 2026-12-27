@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.DiamondModels.Iteration
-import TopologyByExample.Forcing.ConvergenceModels.StageReflect
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.Layer025
+public import TopologyByExample.Forcing.Cardinals.AlephOne
+import TopologyByExample.Forcing.Internal.BoundedClosure
 
 /-!
 # A block of `ω₁` coordinates

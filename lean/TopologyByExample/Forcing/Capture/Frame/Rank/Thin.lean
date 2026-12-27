@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Descent
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Represent
 
 /-!
 # Bounding disjoint changes

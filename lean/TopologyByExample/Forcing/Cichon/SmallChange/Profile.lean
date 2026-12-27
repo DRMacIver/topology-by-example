@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.SmallChange.Conventional
+public import TopologyByExample.Forcing.Cichon.Thinning.Index
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Cichon.Reflection.Ordered
 import TopologyByExample.Forcing.Cichon.Alephs.Indices
+import TopologyByExample.Forcing.Cichon.Reflection.Ordered
 
 /-!
 # Reading five properties of a universe from a diagram

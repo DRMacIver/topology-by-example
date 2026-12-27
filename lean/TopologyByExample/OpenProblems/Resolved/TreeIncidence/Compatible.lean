@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Capture
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Late
-import TopologyByExample.Forcing.CoherentTree.Branches
 
 /-!
 # Compatibility of two finite colour conditions

@@ -5,37 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+public import TopologyByExample.Forcing.CreatureQSet.Params
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
+public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.LaverAlternation.Iteration
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
-import TopologyByExample.Forcing.CreatureModel.Instance
-import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.CreatureTower.Facts
-import TopologyByExample.Forcing.FiniteNorm.Instance
-import TopologyByExample.Forcing.JointProfiles.QSetLocalization
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.MillerModels.GoodFamilyGrouping
-import TopologyByExample.Forcing.BoundedQSet.NoSouslin
-import TopologyByExample.Forcing.CreatureModel.Final
-import TopologyByExample.Forcing.CreatureModel.Iteration
+public import TopologyByExample.Forcing.RandomGuess.LastModel
 import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.CreatureQSet.Params
-import TopologyByExample.Forcing.CreatureTower.Final
-import TopologyByExample.Forcing.CreatureTower.Model
+import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import TopologyByExample.Forcing.FiniteNorm.Iterand
-import TopologyByExample.Forcing.LaverAlternation.Iteration
-import TopologyByExample.Forcing.MeasuredModel.Final
-import TopologyByExample.Forcing.MeasuredModel.Rows
-import TopologyByExample.Forcing.RandomGuess.Assembly
-import TopologyByExample.Forcing.RandomGuess.Final
-import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.FiniteNorm.Localize
 import TopologyByExample.Forcing.FiniteNorm.Souslin
+import TopologyByExample.Forcing.JointProfiles.QSetLocalization
+import TopologyByExample.Forcing.MillerModels.GoodFamilyGrouping
+import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.RandomGuess.Final
 
 /-!
 # Miller grouping with uncountable `Q`-sets

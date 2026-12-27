@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NarrowSplitting.Reaping
-public import TopologyByExample.Forcing.NarrowColumns.Tree
 public import TopologyByExample.Forcing.BorelGuesses.Steps
+public import TopologyByExample.Forcing.NarrowColumns.Tree
+public import TopologyByExample.Forcing.NarrowSplitting.Reaping
 public import TopologyByExample.Forcing.SmallSplitting.PairRow
-public import TopologyByExample.Forcing.TreeNormality.Extension
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.FSRandom.Bounding
 
 /-!
 # A last extension by a Souslin tree

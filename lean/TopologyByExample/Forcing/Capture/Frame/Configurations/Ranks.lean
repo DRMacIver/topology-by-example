@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.StepSize
+public import TopologyByExample.Forcing.Capture.Frame.Events.Extension
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
 
 /-!
 # Countable ranks for the generated sets

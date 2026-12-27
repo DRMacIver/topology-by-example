@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Model
-import TopologyByExample.Forcing.Iteration.CountableSupport
-import TopologyByExample.Forcing.Examples.CohenGaps
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Through
+public import TopologyByExample.Forcing.NoNewReals.Codes
 
 /-!
 # Dense sets of the tagged presentation

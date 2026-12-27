@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Hull
+public import TopologyByExample.Forcing.Capture.Frame.Vertices.Localize
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Requests
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Separate
-import TopologyByExample.Forcing.Layer028
 
 /-!
 # Extending a forest while preserving seals

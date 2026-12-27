@@ -5,16 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
-import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.CoherentTree.ProductChain
-import TopologyByExample.Forcing.ConvergenceModels.LastStep
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.IndependentSplitting.Centring
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+public import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 
 /-!
 # Pseudo-intersections of `ℵ₁` sets

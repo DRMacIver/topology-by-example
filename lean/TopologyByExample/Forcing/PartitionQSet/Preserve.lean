@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionQSet.Limit
 public import TopologyByExample.Forcing.PartitionQSet.Start
 public import TopologyByExample.Forcing.PartitionTight.Submodel
 import Mathlib.Order.Filter.Finite
-import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # The coding forcing preserves the lines

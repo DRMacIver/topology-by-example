@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Panel
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Panel
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Signed
-public import TopologyByExample.Forcing.Capture.Steps.Cone.Stamp
 
 /-!
 # A family of signed guides on a cone

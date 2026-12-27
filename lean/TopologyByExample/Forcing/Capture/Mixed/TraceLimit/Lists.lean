@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Successor
-public import TopologyByExample.Forcing.Capture.Mixed.TracePlay.Solution
-import TopologyByExample.Forcing.NoNewReals.NameChain
+public import TopologyByExample.Forcing.Capture.Mixed.TracePlay.Codes
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Window
 
 /-!
 # Simultaneous evaluation of lifted models

@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Suffix
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Joint
+public import TopologyByExample.Forcing.Capture.Mixed.Joint.Decompose
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Guides
 
 /-!
 # Control, tables, and the guided hypothesis for the horizontal chain

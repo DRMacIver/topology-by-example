@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Unpredictable.Twin
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Cover
-import TopologyByExample.Forcing.LaverHitting.Names
-import TopologyByExample.Forcing.Unpredictable.Values
-import TopologyByExample.Forcing.Unpredictable.Extend
-import TopologyByExample.Forcing.DiamondModels.Flip
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Unpredictable.Twin
+import TopologyByExample.Forcing.Internal.NameSubset
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.QSetIteration.Truth
+import TopologyByExample.Forcing.Unpredictable.Values
 
 /-!
 # Names for the image of the Silver real, and tables of names

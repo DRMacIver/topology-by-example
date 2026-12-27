@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Cuts
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Fuse
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Support
 
 /-!
 # Propagating events through a sequence of cuts

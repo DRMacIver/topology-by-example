@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Successor
+public import TopologyByExample.Forcing.Capture.Localize.Lists.Lists
 public import TopologyByExample.Forcing.Capture.Localize.Lists.Names
 
 /-!

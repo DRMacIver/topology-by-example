@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Tame
+public import TopologyByExample.Forcing.Capture.Signs.Small.Basis
+public import TopologyByExample.Forcing.Capture.Signs.Small.Change
 public import TopologyByExample.Forcing.Capture.Signs.Small.Ranked
+public import TopologyByExample.Forcing.Capture.Signs.Small.Relations
+public import TopologyByExample.Forcing.Capture.Signs.Small.Signals
 
 /-!
 # Early codes for pullbacks

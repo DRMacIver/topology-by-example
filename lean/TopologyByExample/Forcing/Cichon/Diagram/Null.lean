@@ -5,11 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Diagram.RealMix
-public import TopologyByExample.Forcing.Cichon.Localization.NullBasis
-public import TopologyByExample.Forcing.Cichon.Category.Read
 public import TopologyByExample.Forcing.Boolean.IdealTukey
+public import TopologyByExample.Forcing.Cichon.Category.Read
+public import TopologyByExample.Forcing.Cichon.Diagram.RealMix
 public import TopologyByExample.Forcing.Cichon.Diagram.Separation
+public import TopologyByExample.Forcing.Cichon.Localization.Equivalence
+public import TopologyByExample.Forcing.Cichon.Localization.NullBasis
+public import TopologyByExample.Forcing.Cichon.Localization.Singleton
 
 /-!
 # The full Boolean-valued null ideal

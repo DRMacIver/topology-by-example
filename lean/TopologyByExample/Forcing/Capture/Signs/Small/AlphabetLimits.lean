@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Decisions
+public import TopologyByExample.Forcing.Capture.Signs.Small.Material
 
 /-!
 # Arithmetic limits over a configuration alphabet

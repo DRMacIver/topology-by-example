@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
-public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnGuides
-public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidedProjection
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.Scores
+public import TopologyByExample.Forcing.Capture.Signs.Letters.GuidedProjection
 public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
+public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnGuides
 public import TopologyByExample.Forcing.PartitionTight.Closure
 
 /-!

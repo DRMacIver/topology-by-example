@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FiniteNorm.Iterand
 public import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PPoint.LimitDense
 import TopologyByExample.Forcing.ProperPreservation.Model
 
 /-!

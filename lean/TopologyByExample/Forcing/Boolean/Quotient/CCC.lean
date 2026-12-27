@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Quotient.Generic
+public import TopologyByExample.Forcing.Boolean.Quotient.Density
 public import TopologyByExample.Forcing.Boolean.Quotient.Separated
+public import TopologyByExample.Forcing.Boolean.Quotient.Witness
 
 /-!
 # The internal countable chain condition for quotients

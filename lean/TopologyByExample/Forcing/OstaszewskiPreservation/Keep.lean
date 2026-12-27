@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
-public import TopologyByExample.Forcing.SubOstaszewski.Iteration
-import TopologyByExample.Forcing.HechlerIteration.Ground
+public import TopologyByExample.Forcing.SubOstaszewski.Preserve
+import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.OstaszewskiModels.Width
+import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.HechlerIteration.Poset
 
 /-!
 # Relations which keep a dense system of neighbourhoods

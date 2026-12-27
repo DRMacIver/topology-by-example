@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Bijection
+public import TopologyByExample.Forcing.RandomSouslin.Tree
+public import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # Numbering the levels of countably many copies of a Souslin tree

@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperPreservation.BoundedReals
 public import TopologyByExample.Forcing.ProperPreservation.Model
-public import TopologyByExample.Forcing.Bridge.BorelIn
 import TopologyByExample.Forcing.Mathias.Slalom
-import TopologyByExample.Forcing.Laver.AgreementSlalom
-import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
 # Borel's conjecture in alternating iterations

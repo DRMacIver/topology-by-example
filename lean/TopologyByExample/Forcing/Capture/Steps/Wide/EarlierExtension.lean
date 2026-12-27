@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Steps.Wide.Accurate
 public import TopologyByExample.Forcing.Capture.Steps.Wide.EarlierIteration
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Safe
 

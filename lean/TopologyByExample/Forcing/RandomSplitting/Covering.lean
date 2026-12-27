@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.IndependentSplitting.LastModel
 public import TopologyByExample.Forcing.EfimovTree.Reduce
 public import TopologyByExample.Forcing.RandomSplitting.Branch
 public import TopologyByExample.Forcing.RandomSplitting.CodingBook
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.EfimovTree.Refl
 import TopologyByExample.Forcing.RandomSplitting.Linked
 

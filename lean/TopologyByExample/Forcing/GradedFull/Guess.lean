@@ -7,14 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.Keep
 import TopologyByExample.Forcing.OstaszewskiFull.Families
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # A system which guesses graded families

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Martin's Axiom at `ℵ₁` (Model 4) and Its Combinatorial Consequences

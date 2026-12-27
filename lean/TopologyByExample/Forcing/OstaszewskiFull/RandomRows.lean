@@ -8,11 +8,10 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
 public import TopologyByExample.Forcing.MillerModels.RandomModels
-import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
-import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 import TopologyByExample.Forcing.JointProfiles.RandomCohen
+import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 
 /-!
 # Random models with their full profile and the splitting diamond

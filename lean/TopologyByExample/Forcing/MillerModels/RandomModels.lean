@@ -7,22 +7,14 @@ module
 
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.MillerModels.CollapseModels
-public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.JointProfiles.RandomCohen
-import TopologyByExample.Forcing.MillerModels.SplittingGrouping
-import TopologyByExample.Forcing.SplittingCompacta.Iteration
-import TopologyByExample.Forcing.SplittingCompacta.RandomOver
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.RandomSouslin.StrongLimit
-import TopologyByExample.Forcing.SplittingCompacta.Random
 import TopologyByExample.Forcing.MillerModels.DifferentApproximation
 import TopologyByExample.Forcing.MillerModels.RandomDifferent
-import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.RandomExtension.Model
-import TopologyByExample.Forcing.RandomSouslin.Models
+import TopologyByExample.Forcing.MillerModels.SplittingGrouping
+import TopologyByExample.Forcing.RandomSouslin.StrongLimit
+import TopologyByExample.Forcing.SplittingCompacta.Iteration
+import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 
 /-!
 # Universe profiles of random models without the principles of Miller and Laver type

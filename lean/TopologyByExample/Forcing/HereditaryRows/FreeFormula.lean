@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HereditaryRows.FreeCopy
 public import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.LindelofCones.Sentences
-import TopologyByExample.Forcing.InternalForms.Alephs
+public import TopologyByExample.Forcing.HereditaryRows.FreeCopy
 
 /-!
 # The poset of finite free sets is given by a formula

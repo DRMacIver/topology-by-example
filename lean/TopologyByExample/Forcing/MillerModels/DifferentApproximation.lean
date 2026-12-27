@@ -7,16 +7,12 @@ module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.MillerModels.EventuallyDifferent
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.FSRandom.Real
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.MeasuredQSet.Codes
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.FSRandom.Real
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.MeasuredQSet.Arith
+import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!

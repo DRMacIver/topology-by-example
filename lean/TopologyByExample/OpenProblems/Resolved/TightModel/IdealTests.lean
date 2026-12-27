@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.IdealLetters
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.OpenProblems.Resolved.TightModel.IndexedTests
 
 /-!
 # Three closure tests for ideal readings

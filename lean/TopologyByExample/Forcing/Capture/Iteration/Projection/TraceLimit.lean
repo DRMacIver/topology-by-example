@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Descent
-public import TopologyByExample.Forcing.Capture.Steps.Wide.PatternBounds
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Portions
+public import TopologyByExample.Forcing.Capture.Iteration.Locate.Projects
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Suffix
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Apart
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Limit
+public import TopologyByExample.Forcing.Capture.Steps.Wide.PatternBounds
 
 /-!
 # The trace chain condition at limits of wide guided iterations

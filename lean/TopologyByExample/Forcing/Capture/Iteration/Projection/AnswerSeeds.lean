@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.ChartAnswers
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.SeededCompletion
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.Bounded
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Seeded
 
 /-!
 # Initial events for a graph on configurations

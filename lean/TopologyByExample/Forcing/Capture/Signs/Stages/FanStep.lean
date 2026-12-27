@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Fan.Centred
 public import TopologyByExample.Forcing.Capture.Frame.Rank.FanTrace
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanLabels
-public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodFan
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ConeCross
 public import TopologyByExample.Forcing.Capture.Signs.Stages.FanTransfer
-public import TopologyByExample.Forcing.Capture.Signs.Stages.GoodStations
 public import TopologyByExample.Forcing.Capture.Signs.Stages.NameSteps
 
 /-!

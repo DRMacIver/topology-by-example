@@ -6,12 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.StemForcing.Laver.Reading
-import TopologyByExample.Forcing.Miller.Tree
-import TopologyByExample.Forcing.Proper.LaverDecision
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.Internal.PairSelector
 import TopologyByExample.Forcing.Internal.Reachability
-import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!
 # Fusion for Laver forcing along definable steps

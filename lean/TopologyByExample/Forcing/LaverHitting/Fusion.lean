@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Internal.DependentChoice
 public import TopologyByExample.Forcing.LaverHitting.Support
 public import TopologyByExample.Forcing.Proper.LaverSlalom
-public import TopologyByExample.Forcing.Proper.LaverSlalomRequirements
+public import TopologyByExample.Forcing.Proper.LaverSlalomFusion
 
 /-!
 # Preserving a hitting set through Laver fusion

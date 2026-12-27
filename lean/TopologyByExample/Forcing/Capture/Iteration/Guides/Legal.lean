@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Guides.Family
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Expressions
+public import TopologyByExample.Forcing.Capture.Iteration.Guides.Consistent
 
 /-!
 # Internality of the consistency test

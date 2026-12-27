@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Effective
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Request
-public import TopologyByExample.Forcing.TestSystems.Submodels
+public import TopologyByExample.Forcing.Capture.Steps.Branch.TowerTest
 
 /-!
 # A region is coded by the nodes on its first level

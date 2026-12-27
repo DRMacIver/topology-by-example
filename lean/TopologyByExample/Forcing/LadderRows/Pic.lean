@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LadderRows.OffIteration
 public import TopologyByExample.Forcing.LadderRows.Total
+public import TopologyByExample.Forcing.ProperIteration.Coordinate
 public import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!

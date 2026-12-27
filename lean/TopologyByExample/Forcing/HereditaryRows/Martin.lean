@@ -7,16 +7,11 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.Colouring
 public import TopologyByExample.Forcing.HereditaryRows.Principle
-import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionPromise.Fusion
-import TopologyByExample.Forcing.CoherentTree.Antichains
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentTree.Specialise
+import TopologyByExample.Forcing.CoherentTree.Truth
+import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 
 /-!
 # Free and bounded sets after forcing with a coherent Souslin tree

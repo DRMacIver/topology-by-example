@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Factorization.Generators
+public import TopologyByExample.Forcing.Boolean.Quotient.Evaluation
 
 /-!
 # Boolean event of a pair over the ground model

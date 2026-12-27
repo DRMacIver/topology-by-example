@@ -9,10 +9,7 @@ public import TopologyByExample.Forcing.OstaszewskiModels.Width
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Escape
 import Mathlib.Data.Set.Card
 import Mathlib.Order.Filter.Ultrafilter.Basic
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.OstaszewskiModels.Ground
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!

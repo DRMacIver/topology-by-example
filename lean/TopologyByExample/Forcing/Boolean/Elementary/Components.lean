@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.Evaluation
 public import TopologyByExample.Forcing.Boolean.Elementary.BridgeForces
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Boolean.Elementary.Evaluation
 
 /-!
 # Reading members of a named set inside the generic submodel

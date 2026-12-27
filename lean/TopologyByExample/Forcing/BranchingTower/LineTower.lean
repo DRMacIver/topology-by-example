@@ -7,16 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BranchingTower.Tower
 public import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.ShortIteration.Guess
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionTight.Stage
-import TopologyByExample.Forcing.PartitionTight.System
-import TopologyByExample.Forcing.PartitionTight.Ground
-import TopologyByExample.Forcing.BranchingTower.DenseTower
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

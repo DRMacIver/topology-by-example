@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.NSVGammaNModel
+public import TopologyByExample.Forcing.SouslinExtension.Basic
 public import TopologyByExample.OpenProblems.Resolved.TightModel.StationaryMarks
-public import TopologyByExample.Forcing.SouslinExtension.Sequences
 
 /-!
 # Stationarity of a name on a cone of a Souslin tree

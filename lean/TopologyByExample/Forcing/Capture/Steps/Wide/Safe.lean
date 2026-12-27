@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.Accurate
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Interval
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Suffix
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Suffix
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Commute
 
 /-!
 # Chain conditions in the extensions by the remaining patterns

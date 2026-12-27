@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.PowerBounds
+public import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

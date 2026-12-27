@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideRows
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Table
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideDecisions
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Boolean
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideRows
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideDecisions
 
 /-!
 # The fan order as a family of guides

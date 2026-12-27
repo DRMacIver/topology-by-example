@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.LongMixedTower.WideStages
 public import TopologyByExample.Forcing.NarrowColumns.Frame
-public import TopologyByExample.Forcing.NarrowColumns.Stage
-public import TopologyByExample.Forcing.NarrowColumns.Codes
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Intermediate extensions with enough tests

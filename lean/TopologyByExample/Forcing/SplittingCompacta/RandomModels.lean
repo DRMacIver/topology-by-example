@@ -5,16 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.RandomOver
-public import TopologyByExample.Forcing.RandomExtension.Borel
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
-import TopologyByExample.Forcing.RandomExtension.Model
+public import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 import TopologyByExample.Forcing.RandomSouslin.Models
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.ModelProfiles
-import TopologyByExample.Forcing.RandomExtension.Bounding
-import TopologyByExample.Forcing.RandomExtension.Splitting
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
 
 /-!

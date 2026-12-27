@@ -5,18 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomTreeIteration.Reals
-public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.OstaszewskiModels.TreeTame
+public import TopologyByExample.Forcing.QSetIteration.Stage
+public import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.HereditaryRows.ListedBook
-import TopologyByExample.Forcing.MixedIteration.Souslin
+import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.OstaszewskiModels.SouslinOrder
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.OstaszewskiModels.SouslinOrder
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Forcing.RandomTreeIteration.Model
 
 /-!
 # An iteration which adds antichains to all tree orders

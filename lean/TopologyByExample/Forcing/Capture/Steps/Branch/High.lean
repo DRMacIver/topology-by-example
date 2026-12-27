@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Marks
-public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Meet
 
 /-!
 # High levels meet countably many dense requirements

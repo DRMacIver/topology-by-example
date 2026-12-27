@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Targets.Condition
+public import TopologyByExample.Forcing.Capture.Mixed.Targets.Targets
 
 /-!
 # Uniform definition of the simultaneous marking forcing

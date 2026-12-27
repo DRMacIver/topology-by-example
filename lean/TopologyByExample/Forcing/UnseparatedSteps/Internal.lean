@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UnseparatedSteps.Basic
 public import TopologyByExample.Forcing.TightnessKept.Internal
-import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.InternalForms.Codes
+public import TopologyByExample.Forcing.UnseparatedSteps.Basic
 
 /-!
 # Two classes of steps of a tower in a transitive model

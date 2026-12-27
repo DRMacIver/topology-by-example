@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterLaver.StepDecode
 public import TopologyByExample.Forcing.CreatureTower.Selective
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer029
+public import TopologyByExample.Forcing.FilterLaver.StepDecode
 
 /-!
 # The coideals of towers with ordinary and other stages are selective

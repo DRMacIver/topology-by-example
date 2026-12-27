@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Dense
-import TopologyByExample.Forcing.Layer028
+public import TopologyByExample.Forcing.Names.Valuation
+import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 
 /-!
 # Reading subsets of old sets from a generic filter

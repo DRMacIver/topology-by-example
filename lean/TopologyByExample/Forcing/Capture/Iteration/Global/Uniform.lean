@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
+public import TopologyByExample.Forcing.Capture.Frame.Events.Global
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 
 /-!
 # A common bound for lists chosen on a ccc order

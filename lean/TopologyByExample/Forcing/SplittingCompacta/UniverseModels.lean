@@ -5,18 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 public import TopologyByExample.Axioms.Independence.SplittingCompacta
+public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Universe.RealisedRandom
-import TopologyByExample.Forcing.Universe.RealisedRandomMartin
 import TopologyByExample.Forcing.RandomSouslin.Bounding.Realised
-import TopologyByExample.Forcing.RandomExtension.Model
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
+import TopologyByExample.Forcing.Universe.RealisedRandom
+import TopologyByExample.Forcing.Universe.RealisedRandomMartin
 
 /-!
 # Universe profiles with splitting reals with supports

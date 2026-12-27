@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.JointNames
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.LabelSelection
 
 /-!

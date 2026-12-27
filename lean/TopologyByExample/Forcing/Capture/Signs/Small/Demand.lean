@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Relabel
 public import TopologyByExample.Forcing.Capture.Signs.Small.Settled
 
 /-!

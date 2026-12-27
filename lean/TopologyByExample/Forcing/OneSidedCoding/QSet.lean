@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OneSidedCoding.Extend
 public import TopologyByExample.Forcing.BoundedQSet.QSet
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.OneSidedCoding.Extend
 
 /-!
 # The code given by the one-sided coding

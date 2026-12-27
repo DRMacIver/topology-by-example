@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
-public import TopologyByExample.Forcing.FanGuessing.Internal
-public import TopologyByExample.Forcing.FanGuessing.Late
-import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.OCADefs
-import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.FanGuessing.Iteration
+import TopologyByExample.Forcing.Internal.Club
 
 /-!
 # Extensions which predict first-order relations

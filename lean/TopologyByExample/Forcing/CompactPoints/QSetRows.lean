@@ -5,21 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-public import TopologyByExample.Forcing.CompactPoints.Internal
+import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedMix
 import TopologyByExample.Forcing.BoundedQSet.Avoid
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.SouslinFree.Countable.Meagre
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UnseparatedSteps.Iterate
-import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedMix
 import TopologyByExample.Forcing.CompactPoints.Books
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
+import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.OneSidedCoding.FreeTasks
 import TopologyByExample.Forcing.OneSidedCoding.WideRows
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding

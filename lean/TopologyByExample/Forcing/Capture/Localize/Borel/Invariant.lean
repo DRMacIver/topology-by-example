@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Complement
 public import TopologyByExample.Forcing.Capture.Localize.Borel.Step
+public import TopologyByExample.Forcing.Capture.Localize.Recurrence.Solution
 
 /-!
 # The projection of the join is an invariant

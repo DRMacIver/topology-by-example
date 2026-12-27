@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Souslin.Levels
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-public import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
-import TopologyByExample.Forcing.Iteration.ValuationGraph
 
 /-!
 # Branches of a coherent Souslin tree

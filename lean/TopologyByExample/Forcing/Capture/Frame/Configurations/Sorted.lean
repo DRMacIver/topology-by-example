@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.TupleTests
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Order
 
 /-!
 # Canonical tuples for finite supports

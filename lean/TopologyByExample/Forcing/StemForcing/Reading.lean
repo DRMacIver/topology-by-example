@@ -7,10 +7,7 @@ module
 
 public import TopologyByExample.Forcing.StemForcing.Information
 public import TopologyByExample.Forcing.StemForcing.Names
-import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Pure extensions with convergent relative measures

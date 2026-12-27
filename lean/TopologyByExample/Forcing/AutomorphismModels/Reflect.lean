@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.OCAZFC.Stages
+public import TopologyByExample.Forcing.AutomorphismModels.Run
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-public import TopologyByExample.Forcing.AutomorphismModels.CohenReal
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Guessing and reflecting automorphisms

@@ -7,11 +7,9 @@ module
 
 public import TopologyByExample.Forcing.DiamondModels.Swap
 public import TopologyByExample.Forcing.Unpredictable.LastStep
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.JointProfiles.Iterations
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # The unpredictability principle in the models of Laver, Miller and Sacks forcing

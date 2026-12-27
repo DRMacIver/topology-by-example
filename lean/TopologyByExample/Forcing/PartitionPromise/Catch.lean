@@ -6,14 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.NewPoint
-public import TopologyByExample.Forcing.ProperIteration.Stages
 import TopologyByExample.Forcing.Internal.NameSubset
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.Succ
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.TreePoset.Stage
 
 /-!
 # Meeting all promises in an iteration

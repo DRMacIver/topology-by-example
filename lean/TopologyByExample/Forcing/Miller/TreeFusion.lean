@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.Miller.Graft
 public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
 

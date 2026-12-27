@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CompactPoints.Family
+public import TopologyByExample.Forcing.CompactPoints.Reflect
 public import TopologyByExample.Forcing.FarRelationRows.Alternation
 public import TopologyByExample.Forcing.FarRelationRows.GuessForm
-public import TopologyByExample.Forcing.CompactPoints.Reflect
-public import TopologyByExample.Forcing.CompactPoints.Family
-import TopologyByExample.Forcing.CoherentTree.Truth
 
 /-!
 # Sequentially compact families in the last model

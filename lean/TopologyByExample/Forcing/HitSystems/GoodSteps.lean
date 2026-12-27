@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FiniteNorm.Model
 public import TopologyByExample.Forcing.HitSystems.FullTests
-import TopologyByExample.Forcing.FiniteNorm.Decide
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Steps for good families whose new nodes put sets near a point

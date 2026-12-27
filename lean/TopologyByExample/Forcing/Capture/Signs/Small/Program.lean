@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.TokenProjections
+public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 public import TopologyByExample.Forcing.Capture.Signs.Small.Arith
-public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Capture.Signs.Small.TokenProjections
 
 /-!
 # Uniform formulas for numerical tests

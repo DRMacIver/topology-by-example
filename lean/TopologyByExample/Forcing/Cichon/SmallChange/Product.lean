@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.HTheta
-public import TopologyByExample.Forcing.Layer025
+public import TopologyByExample.Forcing.Cardinals.Cardinality
+public import TopologyByExample.Forcing.Cardinals.Hessenberg
 
 /-!
 # Bounding the ground product strictly below a cardinal

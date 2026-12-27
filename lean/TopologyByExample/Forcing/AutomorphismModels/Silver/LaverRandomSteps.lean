@@ -9,14 +9,11 @@ public import TopologyByExample.Forcing.MeasuredModel.Borel
 public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.Forcing.TrivialGluing.RandomSpec
 public import TopologyByExample.Forcing.TrivialMiller.Systems
-import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.MeasuredModel.Param
-import TopologyByExample.Forcing.ProperPreservation.Model
-import TopologyByExample.Forcing.ProperModels.TreeIterand
-import TopologyByExample.Forcing.SuppliedRates.Large
 import TopologyByExample.Forcing.AutomorphismModels.Silver.LaverPoints
 import TopologyByExample.Forcing.AutomorphismModels.Silver.RandomPoint
 import TopologyByExample.Forcing.AutomorphismModels.Silver.SplittingPoints
+import TopologyByExample.Forcing.MeasuredModel.Param
+import TopologyByExample.Forcing.SuppliedRates.Large
 
 /-!
 # Iterations with Laver forcing and random forcing

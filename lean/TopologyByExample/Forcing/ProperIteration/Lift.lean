@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperIteration.Pic
-import TopologyByExample.Forcing.Iteration.ValuationGraph
+import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!

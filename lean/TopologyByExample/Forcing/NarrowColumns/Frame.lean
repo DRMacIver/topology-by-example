@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CompactnessFails.WideCond
 public import TopologyByExample.Forcing.NarrowColumns.ChainCondition
 public import TopologyByExample.Forcing.NarrowColumns.Iterations
-public import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Layer015
 
 /-!
 # Traces in the quotients of a finite support iteration on ω₁

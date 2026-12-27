@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.HasValue
 public import TopologyByExample.Forcing.Capture.Signs.Small.Grading
 public import TopologyByExample.Forcing.Capture.Signs.Small.SampleArithmetic
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.HasValue
-import TopologyByExample.Forcing.Boolean.Language
-import TopologyByExample.Forcing.Boolean.Expressions
 
 /-!
 # Boolean tests on a named exam

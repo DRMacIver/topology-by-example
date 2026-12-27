@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.ColumnModels.RandomReadingsInternal
-public import TopologyByExample.Forcing.LindelofCones.Syntax
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 
 /-!
 # Random readings below the continuum

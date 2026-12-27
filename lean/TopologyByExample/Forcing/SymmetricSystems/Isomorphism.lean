@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SymmetricSystems.MainLemma
 
 /-!

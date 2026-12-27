@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Support
 public import TopologyByExample.Forcing.Capture.Steps.Wide.Accurate
 public import TopologyByExample.Forcing.Capture.Steps.Wide.GoodOrder
 public import TopologyByExample.Forcing.Capture.Steps.Wide.StepChoice

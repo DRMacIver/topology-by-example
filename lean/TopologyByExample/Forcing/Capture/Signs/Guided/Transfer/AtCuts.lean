@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Later
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.PatternGeneric
-public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.HasValue
 public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.BoundLimit
+public import TopologyByExample.Forcing.Capture.Signs.Guided.Transfer.HasValue
 
 /-!
 # Terminal events at a sequence of cuts

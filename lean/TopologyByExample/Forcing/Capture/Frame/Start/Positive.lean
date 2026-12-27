@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Inclusion
 public import TopologyByExample.Forcing.Capture.Frame.Start.Borel
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Tests
+public import TopologyByExample.Forcing.CoherentTree.Thin
 
 /-!
 # Forcing with positive Borel traces

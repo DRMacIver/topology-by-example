@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Label.Checks
+public import TopologyByExample.Forcing.Boolean.Label.Name
 
 /-!
 # The graph of the map inserting checks

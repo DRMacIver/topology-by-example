@@ -6,15 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.LimitStep
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerQSet.Book
+public import TopologyByExample.Forcing.Square.Poset
+import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.HechlerQSet.Separate
 import TopologyByExample.Forcing.IndependentSplitting.GenericBook
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.PowerCollapse.Sequences
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Tails of iterations of `σ`-linked posets

@@ -7,6 +7,7 @@ module
 
 
 public import TopologyByExample.Forcing.Capture.Localize.Words.Letter
+public import TopologyByExample.Forcing.Capture.Localize.Words.Project
 
 /-!
 # Collecting pure answers into words

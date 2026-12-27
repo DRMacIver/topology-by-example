@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Comparison
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Listing
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Replace
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Swap
 
 /-!
 # The configuration frame

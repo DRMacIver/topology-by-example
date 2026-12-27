@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerSouslin.Book
+public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.QSetIteration.Class
 public import TopologyByExample.Forcing.UniformisingRows.LargeTower
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.MartinAxiom
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.MixedIteration.Book
 
 /-!
 # Bookkeeping for a class of posets with witnesses

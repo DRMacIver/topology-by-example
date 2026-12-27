@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Minimality
 public import TopologyByExample.Forcing.SouslinExtension.Basic
-public import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Factoring a forcing along a restriction

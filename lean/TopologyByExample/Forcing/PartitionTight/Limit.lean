@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionTight.Extension
 public import TopologyByExample.Forcing.PartitionTight.Refinement
 import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
 import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PPoint.LimitMixture
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

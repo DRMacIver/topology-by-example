@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
-public import TopologyByExample.Forcing.FanGuessing.Late
-public import TopologyByExample.Forcing.FanGuessing.Internal
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The fan guessing principle after an iteration

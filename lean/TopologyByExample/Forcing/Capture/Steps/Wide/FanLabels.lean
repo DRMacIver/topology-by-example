@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Wide.FanStations
-public import TopologyByExample.Forcing.Capture.Signs.Small.StagePools
-public import TopologyByExample.Forcing.Capture.Steps.Fan.LabelRanks
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.BorelLabels
-public import TopologyByExample.Forcing.Capture.Frame.Base.Cylinders
+public import TopologyByExample.Forcing.Capture.Steps.Fan.LabelRanks
+public import TopologyByExample.Forcing.Capture.Steps.Wide.FanStations
 
 /-!
 # Labelling all guides in a fan column

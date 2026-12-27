@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stage
+public import TopologyByExample.Forcing.Examples.DominatingNumberBase
 public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!

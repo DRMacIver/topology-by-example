@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Mandate
-public import TopologyByExample.Forcing.TreePoset.Definable
 
 /-!
 # The common branch requirement for both kinds of guesses

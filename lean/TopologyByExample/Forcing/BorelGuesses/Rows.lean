@@ -5,26 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.IteratedStrongPPoint
-public import TopologyByExample.Forcing.MillerModels.Models
 public import TopologyByExample.Forcing.BorelGuesses.Steps
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.ModelProfiles
+public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
 import TopologyByExample.Forcing.JointProfiles.MathiasStrongPPoint
 import TopologyByExample.Forcing.JointProfiles.RandomCohen
 import TopologyByExample.Forcing.JointProfiles.StrongPPointCollapse
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.MillerModels.Grouping
-import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.TreeNormality.Iterations
 import TopologyByExample.Forcing.TreeNormality.Reals
-import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.Unpredictable.LastStep
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.RandomExtension.Model
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # Models with a Souslin tree in which Borel guesses are missed

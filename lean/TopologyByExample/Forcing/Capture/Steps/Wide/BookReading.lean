@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.ProjectedRows
-public import TopologyByExample.Forcing.Capture.Steps.Wide.EarlierRows
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Row
+public import TopologyByExample.Forcing.Capture.Steps.Wide.PrefixPool
 
 /-!
 # A ground table for the comparison book

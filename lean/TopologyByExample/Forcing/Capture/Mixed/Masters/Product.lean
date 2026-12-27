@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Marks.Realize
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Model
+public import TopologyByExample.Forcing.Poset.Product
 
 /-!
 # Meeting product dense sets

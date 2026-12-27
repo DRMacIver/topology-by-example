@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.CompactnessFails.LabelBook
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Forcing.RandomTreeIteration.Reals

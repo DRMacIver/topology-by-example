@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointPositions
+public import TopologyByExample.Forcing.Capture.Signs.Small.JointTables
 public import TopologyByExample.Forcing.Capture.Signs.Small.Reindex
+public import TopologyByExample.Forcing.Capture.Signs.Small.VariableList
 
 /-!
 # Reindexing a joint array on a fixed basis

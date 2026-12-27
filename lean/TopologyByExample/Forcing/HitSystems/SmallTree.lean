@@ -5,16 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FiniteNorm.Alternate
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
 public import TopologyByExample.Forcing.HitSystems.Steps
-public import TopologyByExample.Forcing.SilverModels.FreeStages
-public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
-import TopologyByExample.Forcing.HitSystems.Generic
-import TopologyByExample.Forcing.CreatureModel.Instance
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.RandomGuess.MergeTests
+public import TopologyByExample.Forcing.RandomGuess.LastModel
 import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.RandomGuess.Model
+import TopologyByExample.Forcing.HitSystems.Generic
 
 /-!
 # The small poset which destroys Souslin trees, as an iterand

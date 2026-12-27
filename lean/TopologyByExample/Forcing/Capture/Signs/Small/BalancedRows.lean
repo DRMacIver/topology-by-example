@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Sampling
-public import TopologyByExample.Forcing.Capture.Signs.Small.Independent
-public import TopologyByExample.Forcing.Capture.Signs.Small.Ticket
+public import TopologyByExample.Forcing.Capture.Signs.Small.Code
+public import TopologyByExample.Forcing.Capture.Signs.Small.Masks
+public import TopologyByExample.Forcing.Capture.Signs.Small.Restrict
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 

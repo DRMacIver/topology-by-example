@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Dense
+public import TopologyByExample.Forcing.Model.Functions
+public import TopologyByExample.Forcing.Poset.Basic
 
 /-!
 # Restricting forcing below a condition

@@ -5,10 +5,10 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.TowerQSet.Poset
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Iteration
-public import TopologyByExample.Forcing.HechlerQSet.Book
+public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Step
 import TopologyByExample.Forcing.SouslinFree.Ground
-import TopologyByExample.Forcing.HechlerQSet.Poset
 
 /-!
 # The first-order property of a growth stage

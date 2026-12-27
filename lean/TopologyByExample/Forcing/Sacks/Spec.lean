@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.Iteration.SequenceIterands
-public import TopologyByExample.Forcing.Miller.Proper
-public import TopologyByExample.Forcing.Miller.Spec
+public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.Sacks.Fusion
-import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # Countable-Support Iteration of Sacks Forcing

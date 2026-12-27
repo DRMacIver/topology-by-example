@@ -5,21 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.ColumnModels.RandomContinuumRows
-import TopologyByExample.Forcing.JointProfiles.RandomCohen
-import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.SouslinExtension.Models
-import TopologyByExample.Forcing.RandomExtension.Model
-import TopologyByExample.Forcing.RandomSouslin.Models
-import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
-public import TopologyByExample.Forcing.LaverHitting.Model
-public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.RandomBorel.HitIteration
-import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.RandomBorel.RandomBorel
 import TopologyByExample.Forcing.RandomExtension.Splitting
+import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!
 # Random readings with Borel's conjecture

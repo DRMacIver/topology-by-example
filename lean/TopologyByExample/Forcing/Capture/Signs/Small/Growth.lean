@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Clubs
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Capture.Signs.Small.Pool
 import Mathlib.Data.Set.Finite.Range
+import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Countable approximations to a set of parameters

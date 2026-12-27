@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Nodes
 public import TopologyByExample.Forcing.PartitionForcing.Width
 import Mathlib.Data.Set.Finite.Lattice
 

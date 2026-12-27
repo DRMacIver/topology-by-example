@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Measure
-public import TopologyByExample.Forcing.MeasuredQSet.Narrow
-public import TopologyByExample.Forcing.PartitionTight.Pieces
 public import Mathlib.Data.Set.Card
+public import TopologyByExample.Forcing.MeasuredQSet.Numbers
+public import TopologyByExample.Forcing.PartitionTight.Pieces
+public import TopologyByExample.Forcing.PointKept.Measure
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp

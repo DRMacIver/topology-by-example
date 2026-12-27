@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer009
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PPoint.Chain
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 import TopologyByExample.Forcing.Examples.CountablyClosedPart1
+import TopologyByExample.Forcing.PPoint.Chain
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Dense families of infinite sets of natural numbers

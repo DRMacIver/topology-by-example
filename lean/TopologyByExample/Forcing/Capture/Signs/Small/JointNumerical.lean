@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Device
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointMotive
-public import TopologyByExample.Forcing.Capture.Signs.Small.NumericalTests
 
 /-!
 # Numerical requests on a configuration alphabet

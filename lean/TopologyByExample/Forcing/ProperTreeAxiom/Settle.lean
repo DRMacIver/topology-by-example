@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 public import TopologyByExample.Forcing.SymmetricSystems.Far
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PPoint.Chain
+import TopologyByExample.Forcing.SequentialModels.DenseFamilies
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.SymmetricSystems.Decide
-import TopologyByExample.Forcing.SequentialModels.DenseFamilies
 
 /-!
 # Sets of points in the extension by infinite sets modulo finite sets

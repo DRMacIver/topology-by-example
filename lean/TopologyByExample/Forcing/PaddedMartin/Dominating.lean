@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LongMixedTower.WideNames
+public import TopologyByExample.Forcing.LongMixedTower.WideStages
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.CompactnessFails.Levels
 
 /-!
 # A small dominating family from cofinally many Hechler stages

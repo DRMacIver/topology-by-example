@@ -6,12 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
-public import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.HechlerQSet.Book
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # An iteration with guessed names and a default property

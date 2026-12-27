@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.Examples.LaverModel
 import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
-import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 
 /-!
 # Small ω-hitting subfamilies and dominating reals in the Laver model

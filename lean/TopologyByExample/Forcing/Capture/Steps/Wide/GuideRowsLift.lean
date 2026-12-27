@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideRows
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FanGround
-public import TopologyByExample.Forcing.Capture.Steps.Wide.TreeGround
+public import TopologyByExample.Forcing.Capture.Steps.Wide.GuideTransfer
 
 /-!
 # Preserving the interpretation of named guide rows

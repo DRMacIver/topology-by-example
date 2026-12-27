@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.QFilter
+public import TopologyByExample.Forcing.CreatureTower.QSet
 
 /-!
 # A Q-set coding step

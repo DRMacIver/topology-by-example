@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.PositiveBelow
+public import TopologyByExample.Forcing.Capture.Frame.Events.Select
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Countable
 public import TopologyByExample.Forcing.Capture.Localize.Read.Names
+public import TopologyByExample.Forcing.Capture.Localize.Words.PositiveBelow
 
 /-!
 # Simultaneous localization for wide guides

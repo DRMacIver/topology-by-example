@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Segments
 public import TopologyByExample.Forcing.Capture.Frame.Events.Interpret
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Interval
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.BookDef
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 
 /-!
 # Products of a prefix and its remaining pattern order

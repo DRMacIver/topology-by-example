@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Finite
-public import TopologyByExample.Forcing.FilterMiller.Calculus
-public import TopologyByExample.Forcing.FSRandom.TreeSpec
 public import Mathlib.Order.Lattice.Nat
-import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Layer010
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.FSRandom.TreeSpec
+public import TopologyByExample.Forcing.FilterMiller.Calculus
 
 /-!
 # Countable unions, pigeonhole and definability in a transitive model

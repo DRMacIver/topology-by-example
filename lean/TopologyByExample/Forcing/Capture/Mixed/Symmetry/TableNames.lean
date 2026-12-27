@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.BookName
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.GoodBook
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.DefinedNames
-import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.GoodBook
 
 /-!
 # Names for the generic objects of the preparation

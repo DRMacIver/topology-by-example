@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Context.Choose
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Interval
+public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
 public import TopologyByExample.Forcing.NoNewReals.Eval
 
 /-!

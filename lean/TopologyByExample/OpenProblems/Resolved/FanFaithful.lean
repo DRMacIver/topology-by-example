@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Poset
+public import TopologyByExample.Forcing.CohenSymmetry.Coding
 public import TopologyByExample.OpenProblems.Resolved.FanModel
 public import TopologyByExample.OpenProblems.Resolved.FanTightness
-public import TopologyByExample.Forcing.CohenSymmetry.Coding
 
 /-!
 # The reflection principle in the universe

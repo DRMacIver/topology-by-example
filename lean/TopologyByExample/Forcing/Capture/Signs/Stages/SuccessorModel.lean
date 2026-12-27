@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Stages.SubsetCodes
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideLink
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastProjection
-public import TopologyByExample.Forcing.TestSystems.Quotient
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Successor
+public import TopologyByExample.Forcing.Capture.Signs.Stages.SubsetCodes
+public import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!
 # The generic submodel at a successor stage

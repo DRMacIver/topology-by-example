@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.QSet
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import Mathlib.Order.Filter.Cofinite
 import Mathlib.Order.Interval.Finset.Nat
 

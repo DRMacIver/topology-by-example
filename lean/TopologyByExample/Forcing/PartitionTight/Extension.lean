@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionTight.Submodel
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-public import TopologyByExample.Forcing.PPoint.LimitMasterMap
-import TopologyByExample.Forcing.Iteration.Mix
-import TopologyByExample.Forcing.PPoint.LimitMixture
+public import TopologyByExample.Forcing.PartitionTight.Submodel
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

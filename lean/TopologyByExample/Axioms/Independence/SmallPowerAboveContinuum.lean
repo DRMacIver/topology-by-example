@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.Basic
+public import TopologyByExample.Forcing.Collapse.CH
+public import TopologyByExample.Forcing.Sentences.Blocks
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!

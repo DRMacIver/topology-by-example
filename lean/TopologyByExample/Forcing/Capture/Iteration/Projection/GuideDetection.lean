@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Detection
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Tags
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Guide
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.DenseBorel
 
 /-!
 # Passing detection through a quotient presentation

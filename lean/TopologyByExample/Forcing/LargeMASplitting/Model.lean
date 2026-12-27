@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Forcing.SmallSplitting.CohenStages
 import all TopologyByExample.Axioms.Independence.CardinalCharacteristics
-import TopologyByExample.Forcing.Examples.LargeMAModel
 
 /-!
 # A model with `𝔰 = ℵ₂ < 𝔠`

@@ -5,20 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SuppliedRates.Base
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.StringMeasure.Guesses
-import TopologyByExample.Forcing.RandomGuess.RealChoice
-import TopologyByExample.Forcing.RandomGuess.Submodel
-import TopologyByExample.Forcing.TestSystems.TotallyProper
-import TopologyByExample.Forcing.RandomGuess.Tree
-import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.SuppliedRates.Base
 import Mathlib.Data.Nat.Nth
 import Mathlib.Data.Set.Finite.List
 import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Arithmetic.Choice
+import TopologyByExample.Forcing.RandomGuess.RealChoice
+import TopologyByExample.Forcing.RandomGuess.Submodel
+import TopologyByExample.Forcing.RandomGuess.Tree
 
 /-!
 # A splitting family from good submodels

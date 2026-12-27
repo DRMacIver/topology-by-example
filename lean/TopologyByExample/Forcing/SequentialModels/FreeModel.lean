@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.FreeIteration
+public import TopologyByExample.Forcing.Axioms.HechlerBounding
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
+public import TopologyByExample.Forcing.SequentialModels.FreeIteration
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.SymmetricSystems.Size
-import TopologyByExample.Forcing.CoherentTree.Models
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 
 /-!
 # A model of Martin's axiom for a Souslin tree with free sequences

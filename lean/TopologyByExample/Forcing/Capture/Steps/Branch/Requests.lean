@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Destruction
-public import TopologyByExample.Forcing.Capture.Steps.Branch.Decode
 public import TopologyByExample.Forcing.Boolean.Preservation
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Decode
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Destruction
+public import TopologyByExample.Forcing.Capture.Steps.Branch.TreeCCC
 
 /-!
 # Coding requests that destroy a Souslin tree

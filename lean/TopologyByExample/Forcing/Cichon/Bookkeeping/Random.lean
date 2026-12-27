@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Bookkeeping.Dense
-public import TopologyByExample.Forcing.Cichon.Bookkeeping.LinkedAverage
 public import TopologyByExample.Forcing.Cichon.Preparation.Projection
 
 /-!

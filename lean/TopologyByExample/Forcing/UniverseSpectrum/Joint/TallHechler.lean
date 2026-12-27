@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallBase
 public import TopologyByExample.Forcing.PaddedMartin.Dominating
 import TopologyByExample.Forcing.FiniteNorm.Unbounded
-import TopologyByExample.Forcing.LongMixedTower.WideQSet
 
 /-!
 # Strictness witnessed by one Hechler stage

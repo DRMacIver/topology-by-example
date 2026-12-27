@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Interval.Extend
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Earlier
 
 /-!
 # Transport along the horizontal forcing

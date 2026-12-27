@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Extension.Model
+public import TopologyByExample.OpenProblems.Resolved.TightModel.OldStationary
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Subsets
 
 /-!

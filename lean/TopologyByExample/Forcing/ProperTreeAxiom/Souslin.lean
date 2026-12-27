@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Axiom
-public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Sentences.BlocksReals
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.Examples.PFAModelCore
 
 /-!
 # The forcing axiom for proper posets which keep a Souslin tree

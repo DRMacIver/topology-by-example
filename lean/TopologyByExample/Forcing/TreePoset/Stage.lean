@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.TreePoset.Definable
-import TopologyByExample.Forcing.Miller.Spec
+public import TopologyByExample.Forcing.TreePoset.Poset
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Traces.SectionProperty
 public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Action
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Resolved
 public import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!

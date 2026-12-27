@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Localization.Grouped
+public import TopologyByExample.Forcing.Boolean.Tukey
 public import TopologyByExample.Forcing.Cichon.Localization.Witness
 
 /-!

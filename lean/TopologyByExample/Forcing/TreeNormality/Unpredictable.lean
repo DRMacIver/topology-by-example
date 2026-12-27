@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentNormality.Principles
+public import TopologyByExample.Axioms.Diamond
 
 /-!
 # A set of countable ordinals which no function predicts

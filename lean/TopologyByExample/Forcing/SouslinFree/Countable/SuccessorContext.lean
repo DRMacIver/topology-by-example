@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorMix
-import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # A master coordinate above the prescribed prefix

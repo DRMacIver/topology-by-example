@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.CoverCuts
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Cuts
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Read
 
 /-!
 # Failure of pure truth as an internal sequence of events

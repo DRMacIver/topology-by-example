@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
+public import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.FormulaMeta.Tactic
-import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!
 # Existence of countable and `ℵ₁`-sized long-limit elementary submodels

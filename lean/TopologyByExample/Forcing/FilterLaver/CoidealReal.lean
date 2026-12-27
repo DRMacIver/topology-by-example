@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 public import TopologyByExample.Forcing.FilterLaver.Internal
-public import TopologyByExample.Forcing.ProperIteration.Iterands
+public import TopologyByExample.Forcing.ProperIteration.Pic
 
 /-!
 # The generic real of Laver forcing relative to a family of coideals

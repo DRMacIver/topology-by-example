@@ -5,12 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.MillerPrinciples
+public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
+public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.BoundedLocalization.Models
+import TopologyByExample.Forcing.HittingRows.Iteration
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.MillerModels.GroupingModels
+import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.HittingRows.Iteration
 
 /-!
 # Small `ω`-hitting subfamilies with full profiles

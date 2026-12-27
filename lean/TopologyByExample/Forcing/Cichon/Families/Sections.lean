@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Families.Family
-public import TopologyByExample.Forcing.Layer009
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 
 /-!
 # Reading a section as an internal function

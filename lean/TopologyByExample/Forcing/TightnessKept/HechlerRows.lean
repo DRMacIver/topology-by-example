@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.TightnessKept.Stems
-import TopologyByExample.Forcing.JointProfiles.Continuum
+public import TopologyByExample.Forcing.TightnessKept.Internal
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.HechlerQSet.Model
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.SouslinExtension.Models

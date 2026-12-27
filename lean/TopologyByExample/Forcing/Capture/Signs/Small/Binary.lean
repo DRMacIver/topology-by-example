@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Energy
-public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.ZMod.Basic
+public import TopologyByExample.Forcing.Capture.Signs.Small.Mass
 import Mathlib.Algebra.Group.Equiv.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

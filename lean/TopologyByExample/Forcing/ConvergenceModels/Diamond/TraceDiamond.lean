@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceBase
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceSplit
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.TestSystems.Tables
-import TopologyByExample.Forcing.DiamondModels.Flip
-import TopologyByExample.Forcing.TreePoset.Model
-import TopologyByExample.Forcing.Unpredictable.Limit
+import TopologyByExample.Forcing.Internal.NameSubset
 
 /-!
 # The generic function takes every value at the chosen numbers

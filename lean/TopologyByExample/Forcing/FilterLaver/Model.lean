@@ -5,17 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.DiamondStat
-public import TopologyByExample.Forcing.SouslinExtension.Profile
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
+public import TopologyByExample.Forcing.FilterLaver.Book
 public import TopologyByExample.Forcing.TightnessKept.Stems
 public import TopologyByExample.Forcing.TowerQSet.Narrow
-public import TopologyByExample.Forcing.FilterLaver.Book
-public import TopologyByExample.Forcing.FilterLaver.Internal
 import TopologyByExample.Forcing.FilterLaver.Filled
 import TopologyByExample.Forcing.FilterLaver.Step
-import TopologyByExample.Forcing.TowerQSet.Model
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.TowerQSet.Model
 import TopologyByExample.Forcing.TowerQSet.Splitting
 
 /-!

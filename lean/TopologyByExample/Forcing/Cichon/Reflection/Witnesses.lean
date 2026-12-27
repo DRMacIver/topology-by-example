@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.Selection
 public import TopologyByExample.Forcing.Cichon.Families.Forward
+public import TopologyByExample.Forcing.Cichon.Reflection.Interpret
+public import TopologyByExample.Forcing.Cichon.Reflection.Selection
 
 /-!
 # Witnesses in the extension

@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Inclusion
-public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 public import TopologyByExample.Forcing.CreatureQSet.Poset
-public import TopologyByExample.Forcing.Proper.LaverDecision
-public import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 
 /-!
 # Laver trees with successors in an ultrafilter

@@ -5,26 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.DiamondStat
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
+public import TopologyByExample.Forcing.FilterLaver.Poset
 public import TopologyByExample.Forcing.HechlerQSet.Preserve
 public import TopologyByExample.Forcing.HechlerQSet.Separate
-public import TopologyByExample.Forcing.SouslinExtension.Profile
 public import TopologyByExample.Forcing.TightnessKept.Stems
-public import TopologyByExample.Forcing.FilterLaver.Internal
-public import TopologyByExample.Forcing.FilterLaver.Poset
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.HechlerQSet.Slim
-import TopologyByExample.Forcing.HechlerSouslin.Model
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.FilterLaver.Filled
 import TopologyByExample.Forcing.FilterLaver.Step
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
-import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.HechlerIteration.Reals
+import TopologyByExample.Forcing.HechlerQSet.Slim
+import TopologyByExample.Forcing.HechlerSouslin.Model
 
 /-!
 # Filled sequential families with a small splitting number and a `Q`-set

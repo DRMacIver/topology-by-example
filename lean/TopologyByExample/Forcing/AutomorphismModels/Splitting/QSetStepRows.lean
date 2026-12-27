@@ -5,43 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.PartitionQSet.Partition
+public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodes
+public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
+public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
+public import TopologyByExample.Forcing.SplittingTrees.GuessBeside
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
-public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
-public import TopologyByExample.Forcing.GradedFull.SmallSpec
-public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedCodes
-public import TopologyByExample.Forcing.SplittingTrees.GuessBeside
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.BoundedQSet.Avoid
+import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Constructible.DiamondStat
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.HittingRows.AvoidIteration
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.MillerModels.IterationGrouping
-import TopologyByExample.Forcing.PartitionForcing.Rows
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.PartitionTight.TotallyProper
-import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.ReachingStages
-import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UnseparatedSteps.Iterate
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.OneSidedCoding.WideRows
-import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
+import TopologyByExample.Forcing.PartitionTight.Wide
+import TopologyByExample.Forcing.SilverModels.FreeStages
 import TopologyByExample.Forcing.SplittingTrees.Lines
 import TopologyByExample.Forcing.TrivialGluing.SilverLines
 import TopologyByExample.Forcing.UnseparatedSteps.FillerRows

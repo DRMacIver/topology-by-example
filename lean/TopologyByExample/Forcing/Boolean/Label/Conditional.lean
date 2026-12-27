@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Factorization.Split
 public import TopologyByExample.Forcing.Boolean.Label.Choice
-public import TopologyByExample.Forcing.Boolean.Label.Composition
 public import TopologyByExample.Forcing.Boolean.Total.Reading
 
 /-!

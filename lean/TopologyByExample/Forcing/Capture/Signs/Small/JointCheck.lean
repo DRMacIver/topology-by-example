@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointTables
-public import TopologyByExample.Forcing.Capture.Signs.Small.Preserves
+public import TopologyByExample.Forcing.Capture.Signs.Small.Screening
 
 /-!
 # Codes of finite sign requests on a configuration alphabet

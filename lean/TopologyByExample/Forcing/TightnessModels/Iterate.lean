@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TightnessModels.IterateLines
 public import TopologyByExample.Forcing.TightnessModels.SeparateTowers
+public import TopologyByExample.Forcing.TightnessModels.TowerTasks
 import TopologyByExample.Forcing.TightnessModels.UniformiseIn
 
 /-!

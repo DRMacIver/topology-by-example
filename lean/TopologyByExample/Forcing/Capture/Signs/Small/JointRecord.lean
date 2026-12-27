@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.RecordNames
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointRows
-public import TopologyByExample.Forcing.Capture.Signs.Small.JointCheck
+public import TopologyByExample.Forcing.Capture.Signs.Small.RecordNames
 
 /-!
 # Recording finite requests over a cone

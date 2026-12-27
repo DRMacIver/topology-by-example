@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Guards
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Offers
 
 /-!
 # Uniform reservations on a cone

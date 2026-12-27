@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Bookkeeping.Trim
+public import TopologyByExample.Forcing.Cichon.Preparation.Generic
 
 /-!
 # Dense families of refinements in a random step

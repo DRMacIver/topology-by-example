@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Laver.AgreementNode
 public import TopologyByExample.Forcing.RandomBorel.HitAvoid
 
 /-!

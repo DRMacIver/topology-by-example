@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.AssignedVariable
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LabelLaw
-public import TopologyByExample.Forcing.Boolean.Evaluation
-public import TopologyByExample.Forcing.Boolean.IndexedEval
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.AssignedVariable
 
 /-!
 # Selecting the label in a product extension

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Pure.Complement
+public import TopologyByExample.Forcing.Capture.Iteration.Pure.Composition
 
 /-!
 # Finite operations on projected columns

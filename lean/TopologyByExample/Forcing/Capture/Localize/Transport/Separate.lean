@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Transport.Projection
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Thin
+public import TopologyByExample.Forcing.Capture.Frame.Start.Positive
 
 /-!
 # Disjoint representatives of an antichain

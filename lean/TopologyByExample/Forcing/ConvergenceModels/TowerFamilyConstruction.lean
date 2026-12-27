@@ -6,13 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyNodes
-import TopologyByExample.Forcing.PPoint.Chain
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
-import TopologyByExample.Forcing.Layer010
-import TopologyByExample.Forcing.Layer029
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.PPoint.Chain
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Constructing a tower family from `𝔱 = 𝔠`

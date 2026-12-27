@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CohenSymmetry.Statement
+public import TopologyByExample.Forcing.Ambient.Cardinals
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # External types and their codes in the universe

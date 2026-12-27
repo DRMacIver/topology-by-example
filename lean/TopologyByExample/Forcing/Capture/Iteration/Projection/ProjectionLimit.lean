@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Projection.ProjectedUnion
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.Bounded
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.ProjectedRules
+public import TopologyByExample.Forcing.Capture.Iteration.Projection.ProjectedUnion
 
 /-!
 # Borel projection at a wide limit

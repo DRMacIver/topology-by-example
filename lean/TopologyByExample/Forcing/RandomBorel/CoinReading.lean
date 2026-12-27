@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.MeasuredSets
 public import Mathlib.Logic.Equiv.Fintype
-public import TopologyByExample.Forcing.FilterMiller.Calculus
+public import Mathlib.MeasureTheory.Measure.MeasuredSets
+public import TopologyByExample.Forcing.FilterMiller.Finite
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 import Mathlib.Probability.ProductMeasure
 

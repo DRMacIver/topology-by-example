@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.IndependentSplitting.Uniform
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
-import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.FanGuessing.Iteration
-import TopologyByExample.Forcing.Layer008
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.SouslinPair.Coherent
 

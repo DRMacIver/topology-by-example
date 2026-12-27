@@ -5,11 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Sentence
 public import TopologyByExample.OpenProblems.Resolved.TightModel.DiamondSyntax
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.CohenSymmetry.Syntax
+import TopologyByExample.Forcing.LindelofCones.Syntax
 
 /-!
 # A sentence for the stationary-domain P-ideal dichotomy

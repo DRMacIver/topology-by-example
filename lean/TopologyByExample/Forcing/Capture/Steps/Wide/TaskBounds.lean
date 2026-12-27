@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.ProjectionSize
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.ProjectedRows
-public import TopologyByExample.Forcing.Layer029
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Internal.ProjectionSize
 
 /-!
 # Common support bounds for two-step readings

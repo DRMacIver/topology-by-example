@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
-public import TopologyByExample.Forcing.Layer016
+public import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 
 /-!
 # Internal order isomorphisms

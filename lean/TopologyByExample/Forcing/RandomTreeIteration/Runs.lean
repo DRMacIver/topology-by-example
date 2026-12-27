@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
-import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer014
-import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

@@ -5,12 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TightModel.PPIModel
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Assembly
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Constructible.Condensation
+public import TopologyByExample.OpenProblems.Resolved.TightModel.P22Model
+public import TopologyByExample.OpenProblems.Resolved.TightModel.PPIModel
 
 /-!
 # Joint consistency of the principles for the partition induction

@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Localize.Lists.Names
+public import TopologyByExample.Forcing.Capture.Localize.Read.Cone
+public import TopologyByExample.Forcing.Capture.Localize.Read.Outside
 public import TopologyByExample.Forcing.Capture.Localize.Read.Total
+public import TopologyByExample.Forcing.Capture.Localize.Transport.Cone
 
 /-!
 # A word name valid in every extension

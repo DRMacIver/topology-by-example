@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.TreePoset.Promise
+public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 
 /-!
 # Forcing with wide trees keeps approximation systems tight

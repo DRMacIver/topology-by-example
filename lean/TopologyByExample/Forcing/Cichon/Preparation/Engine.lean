@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Label.Step
+public import TopologyByExample.Forcing.Boolean.RegularOpen
 public import TopologyByExample.Forcing.Cichon.Preparation.Layout
 
 /-!

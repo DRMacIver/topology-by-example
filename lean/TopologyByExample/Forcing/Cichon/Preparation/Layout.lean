@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Label.Step
-public import TopologyByExample.Forcing.Boolean.Projection
 public import Mathlib.Data.Set.Finite.Basic
 
 /-!

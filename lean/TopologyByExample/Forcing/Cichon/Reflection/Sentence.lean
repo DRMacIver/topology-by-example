@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.SectionTransfer
+public import TopologyByExample.Forcing.Cichon.Diagram.Maximum
 public import TopologyByExample.Forcing.Cichon.Reflection.Forces
+public import TopologyByExample.Forcing.Cichon.Reflection.SectionTransfer
 
 /-!
 # Forcing the diagram as a closed sentence

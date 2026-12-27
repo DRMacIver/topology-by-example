@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer018
+public import TopologyByExample.Forcing.Cardinals.CountableUnions
+public import TopologyByExample.Forcing.Cardinals.Hessenberg
+public import TopologyByExample.Forcing.Cardinals.PartialFunctions
+public import TopologyByExample.Forcing.Cardinals.Powerset
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.AxiomConsistency
-import TopologyByExample.Forcing.Layer025
 
 /-!
 # Counting families of small sets inside a transitive model

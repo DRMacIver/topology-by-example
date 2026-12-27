@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Axioms.HechlerBounding
+public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 
 /-!

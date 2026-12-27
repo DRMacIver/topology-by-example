@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Maximum.Diagrams
-public import TopologyByExample.Forcing.Cichon.System.Route
+public import TopologyByExample.Forcing.Cichon.System.Strict
 
 /-!
 # Cichoń diagrams as reusable systems of posets

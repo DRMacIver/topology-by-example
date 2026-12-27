@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Signs.Small.Demand
 public import TopologyByExample.Forcing.Capture.Signs.Small.JointAgreement
-public import TopologyByExample.Forcing.Capture.Signs.Small.Prompts
+public import TopologyByExample.Forcing.Capture.Signs.Small.Parameters
 
 /-!
 # Sign and evaluation requirements for a configuration guide

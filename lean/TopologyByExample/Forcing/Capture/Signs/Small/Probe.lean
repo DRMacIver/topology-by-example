@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Project
-public import TopologyByExample.Forcing.Capture.Signs.Small.Compact
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!

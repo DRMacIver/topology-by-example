@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.TableCheck
 public import TopologyByExample.Forcing.Capture.Signs.Small.Ordinary
+public import TopologyByExample.Forcing.Capture.Signs.Small.ProbeCode
 import Mathlib.Data.Finset.Fin
 
 /-!

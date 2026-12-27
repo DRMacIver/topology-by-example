@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.MoreVariables
+public import TopologyByExample.Forcing.Capture.Frame.Base.SwapTests
 
 /-!
 # A uniform choice on all arguments of bounded arity

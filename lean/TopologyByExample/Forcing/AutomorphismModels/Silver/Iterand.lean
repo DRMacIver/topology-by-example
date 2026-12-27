@@ -5,26 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.OstaszewskiFull.Linked
-public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
-public import TopologyByExample.Forcing.TreePoset.Iterand
-public import TopologyByExample.Forcing.ProperModels.Cohen
-public import TopologyByExample.Forcing.SplittingTrees.ModelFusion
-public import TopologyByExample.Forcing.TrivialGluing.Linked
-public import TopologyByExample.Forcing.TrivialGluing.RandomSpec
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.ThreeIterands
-import TopologyByExample.Forcing.BranchingTower.RandomReal
-import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.PartitionPromise.SouslinFree
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
-import TopologyByExample.Forcing.ProperModels.TreeReals
+public import TopologyByExample.Forcing.OstaszewskiFull.Linked
+public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
+public import TopologyByExample.Forcing.SplittingTrees.ModelFusion
+public import TopologyByExample.Forcing.TrivialGluing.RandomSpec
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Collapse
-import TopologyByExample.Forcing.TrivialInPowerRows.Ground
+import TopologyByExample.Forcing.BranchingTower.RandomReal
+import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.SplittingTrees.Branch
 import TopologyByExample.Forcing.SplittingTrees.Preserving
+import TopologyByExample.Forcing.TrivialInPowerRows.Ground
 
 /-!
 # Trivial automorphisms with two iterands besides Silver forcing

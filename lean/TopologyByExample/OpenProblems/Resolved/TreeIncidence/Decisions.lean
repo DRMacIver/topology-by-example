@@ -6,9 +6,9 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.SouslinExtension.QSet
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.SouslinExtension.QSet
 
 /-!
 # Reading functions by levels of a binary Souslin tree

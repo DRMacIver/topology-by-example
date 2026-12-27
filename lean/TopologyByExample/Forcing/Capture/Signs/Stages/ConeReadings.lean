@@ -7,12 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.ForcingModel
 public import TopologyByExample.Forcing.Boolean.Elementary.Relations
-public import TopologyByExample.Forcing.Capture.Signs.Letters.BasisMove
-public import TopologyByExample.Forcing.Capture.Signs.Letters.ExamLimit
+public import TopologyByExample.Forcing.Capture.Signs.Letters.ExamReading
+public import TopologyByExample.Forcing.Capture.Signs.Letters.FixedBasis
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
-public import TopologyByExample.Forcing.Capture.Signs.Models.ExpandedCodes
-import TopologyByExample.Forcing.Examples.CohenGaps
-import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
 # Readings of names inside an elementary submodel

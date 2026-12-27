@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Rank.Frame
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Reports
+public import TopologyByExample.Forcing.Capture.Steps.Branch.Value
 
 /-!
 # Measurability of the guide value of a Borel tree name

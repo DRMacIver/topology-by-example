@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Pool
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Sequence
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Tables
 
 /-!

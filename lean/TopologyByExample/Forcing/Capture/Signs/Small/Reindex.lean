@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.ArithmeticMove
 public import TopologyByExample.Forcing.Capture.Signs.Small.Basis
+public import TopologyByExample.Forcing.Capture.Signs.Small.Signals
 
 /-!
 # Reindexing on a common basis

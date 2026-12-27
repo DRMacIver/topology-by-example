@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Interval.Basic
 public import TopologyByExample.Forcing.Capture.Mixed.Interval.Choose
+public import TopologyByExample.Forcing.Capture.Mixed.Masters.Bounded
 
 /-!
 # Passing a tower requirement through a complete cut

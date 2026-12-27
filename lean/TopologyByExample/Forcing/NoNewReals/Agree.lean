@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NoNewReals.Codes
-import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.NoNewReals.Run
+public import TopologyByExample.Forcing.NoNewReals.Transfer
 import Mathlib.Data.Set.Finite.Range
+import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!
 # Comparing codes in two generic extensions

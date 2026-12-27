@@ -8,11 +8,8 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.CopyForm
 public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
-public import TopologyByExample.Forcing.ProperIteration.Alternate
-import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 import TopologyByExample.Forcing.Internal.Club
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Iterands with small names

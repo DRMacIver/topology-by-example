@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer007
+public import TopologyByExample.Forcing.Model.Countable
 
 /-!
 # Countable elementary hulls and their transitive collapses

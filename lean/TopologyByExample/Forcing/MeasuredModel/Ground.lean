@@ -7,20 +7,12 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 public import TopologyByExample.Forcing.MeasuredModel.Stage
-public import TopologyByExample.Forcing.MeasuredQSet.Tests
-public import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.CreatureQSet.Numbers
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.PointKept.Cover
-import TopologyByExample.Forcing.PPoint.LimitCofinal
-import TopologyByExample.Forcing.RandomGuess.RealChoice
-import TopologyByExample.Forcing.RandomGuess.Submodel
+import Mathlib.Analysis.SpecificLimits.Basic
+import TopologyByExample.Forcing.Arithmetic.Submodel
+import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.PointKept.System
 import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.TreePoset.Model
-import Mathlib.Analysis.SpecificLimits.Basic
-import TopologyByExample.Forcing.Internal.Naturals
-import TopologyByExample.Forcing.Arithmetic.Choice
-import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # The ground model for the measured poset

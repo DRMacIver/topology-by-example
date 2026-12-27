@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ShortMathias.Stage
 import TopologyByExample.Forcing.IndependentSplitting.Uniform
-import TopologyByExample.Forcing.HechlerIteration.Poset
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # A σ-centred poset adding an unsplit real

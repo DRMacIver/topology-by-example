@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Join
-public import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # Positivity of tables by bounded formulas

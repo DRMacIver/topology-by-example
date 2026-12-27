@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Scalar
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Successor
+public import TopologyByExample.Forcing.Capture.Localize.Words.Pointwise
+public import TopologyByExample.Forcing.Capture.Localize.Words.Scalar
 
 /-!
 # Localization through a sequence of wide guide steps

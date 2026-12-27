@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Law
 public import TopologyByExample.Forcing.Capture.Mixed.Alignment.TwoStep
+public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Successor
 
 /-!
 # The successor case of alignment

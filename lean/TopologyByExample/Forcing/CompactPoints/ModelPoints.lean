@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.CompactPoints.Stages
-import TopologyByExample.Forcing.CompactPoints.Model
 import TopologyByExample.Forcing.CompactPoints.FreeStage
+import TopologyByExample.Forcing.CompactPoints.Model
 
 /-!
 # Sequentially compact families in the iteration with five reserved kinds of stages

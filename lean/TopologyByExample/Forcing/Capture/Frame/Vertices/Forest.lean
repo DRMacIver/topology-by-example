@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.Sacks.Poset
 
 /-!

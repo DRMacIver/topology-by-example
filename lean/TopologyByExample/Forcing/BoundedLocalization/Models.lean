@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.ProperPreservation.Model
 public import TopologyByExample.Forcing.BoundedLocalization.Internal
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.ProperIteration.CH
-import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.ProperPreservation.OneStep
+public import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.Sacks.ThinTrees
 
 /-!

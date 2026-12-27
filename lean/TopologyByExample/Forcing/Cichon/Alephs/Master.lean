@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Alephs.BaseChange
 public import TopologyByExample.Forcing.Cichon.Alephs.Transfer
+public import TopologyByExample.Forcing.Cichon.Maximum.List
+public import TopologyByExample.Forcing.Cichon.Reflection.Steps
 public import TopologyByExample.Forcing.Cichon.SmallChange.Tables
-public import TopologyByExample.Forcing.Cichon.Reflection.Patterns
 
 /-!
 # A single ccc forcing for all finite diagrams of finite alephs

@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MillerModels.UltraStep
-public import TopologyByExample.Forcing.PPoint.LimitColour
 import TopologyByExample.Forcing.MillerModels.SparseIndices
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!
 # Covering all approximations by a single name

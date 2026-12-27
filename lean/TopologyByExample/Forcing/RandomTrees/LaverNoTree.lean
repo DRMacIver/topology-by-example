@@ -6,17 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomBorel.HitIteration
-public import TopologyByExample.Forcing.RandomTrees.IdealIteration
 public import TopologyByExample.Forcing.RandomTrees.Generic
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.JointProfiles.Iterations
+public import TopologyByExample.Forcing.RandomTrees.IdealIteration
 import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.RandomTrees.Supplies
-import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
 # Laver forcing with the principle for directed ideals

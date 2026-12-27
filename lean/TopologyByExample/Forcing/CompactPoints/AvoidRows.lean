@@ -5,27 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CompactPoints.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-public import TopologyByExample.Forcing.CompactPoints.Internal
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.HittingRows.Iteration
-import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.JointProfiles.Values
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
-import TopologyByExample.Forcing.UnseparatedSteps.Iterate
+import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasCopies
 import TopologyByExample.Forcing.BranchingTower.KeptTowers
 import TopologyByExample.Forcing.CompactPoints.Books
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
+import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
+import TopologyByExample.Forcing.ProperModels.TreeReals
+import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
-import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
-import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasCopies
-import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
-import TopologyByExample.Forcing.HittingRows.AvoidIteration
 
 /-!
 # Sequentially compact families with an uncountable `Q`-set and large `𝔟`

@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.Iteration.SequenceIterands
+public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.Mathias.Pieces
-public import TopologyByExample.Forcing.Miller.Proper
-public import TopologyByExample.Forcing.Miller.Spec
 public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
-import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
 # The countable support iteration of Mathias forcing

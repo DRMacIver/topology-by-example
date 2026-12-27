@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Models.ChangeCodes
-public import TopologyByExample.Forcing.Capture.Signs.Models.ArrayCode
-public import TopologyByExample.Forcing.Capture.Frame.Configurations.Frame
-public import TopologyByExample.Forcing.Capture.Signs.Small.Basis
 public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
+public import TopologyByExample.Forcing.Capture.Signs.Models.ArrayCode
+public import TopologyByExample.Forcing.Capture.Signs.Models.ChangeCodes
+public import TopologyByExample.Forcing.Capture.Signs.Small.Basis
 
 /-!
 # Borel codes for an exam and a basis

@@ -5,9 +5,8 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Preserve
 public import TopologyByExample.Forcing.QSetIteration.Hit
-import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.SouslinFree.Preserve
 
 /-!
 # The last iterand of a finite support iteration

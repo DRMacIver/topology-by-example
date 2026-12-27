@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.OpenProblems.Resolved.TightModel.TransferAt
 
 /-!

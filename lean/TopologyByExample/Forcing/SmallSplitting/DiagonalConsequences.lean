@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.SmallSplitting.Diagonal
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.IndependentSplitting.Extension

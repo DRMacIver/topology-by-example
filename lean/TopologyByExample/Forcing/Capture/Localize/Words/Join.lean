@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Limit
+public import TopologyByExample.Forcing.Capture.Localize.Words.Along
+public import TopologyByExample.Forcing.Capture.Localize.Words.Correct
 
 /-!
 # Joining exact bounds on two consecutive segments

@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Axiom
-public import TopologyByExample.Forcing.RandomSouslin.Models
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+public import TopologyByExample.Forcing.RandomSouslin.QSet
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
-import TopologyByExample.Forcing.RandomSouslin.StrongLimit
+import TopologyByExample.Forcing.CanjarIteration.Ground
 import TopologyByExample.Forcing.RandomExtension.Splitting
-import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
 # Random reals over a model with a small bounding number

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Basic.Context
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Interval
 
 /-!
 # Prescribed traces over elementary submodels

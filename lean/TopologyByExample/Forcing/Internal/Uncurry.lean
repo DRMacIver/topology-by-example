@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Internal.Choose
-import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

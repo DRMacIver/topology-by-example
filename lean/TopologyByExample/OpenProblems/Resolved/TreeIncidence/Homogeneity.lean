@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.CoherentTree.Truth
+public import TopologyByExample.Forcing.LindelofCones.Syntax
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Splice
 
 /-!
 # Homogeneity and the product chain condition for merging Souslin trees

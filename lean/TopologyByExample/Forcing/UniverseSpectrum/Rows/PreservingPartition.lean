@@ -5,20 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Preserving
-import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
-import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionPromise.Uniformity
-import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Partition
 import TopologyByExample.Forcing.ShortIteration.Model
+import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 
 /-!
 # The partition cases with a tree

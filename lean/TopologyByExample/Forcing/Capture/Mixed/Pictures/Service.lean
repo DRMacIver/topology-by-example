@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Cone
-import TopologyByExample.Forcing.Examples.CohenGaps
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Packets
 
 /-!
 # Coding a simultaneous reservation

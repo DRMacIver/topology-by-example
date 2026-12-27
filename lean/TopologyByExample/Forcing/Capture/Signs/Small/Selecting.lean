@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Representatives
+public import TopologyByExample.Forcing.Boolean.Principal
+public import TopologyByExample.Forcing.Capture.Signs.Small.VariableMaps
 
 /-!
 # Selecting one representative of each germ

@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Start
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.Forcing.QSetIteration.Ground
+public import TopologyByExample.Forcing.QSetIteration.Start
 public import TopologyByExample.Forcing.TightnessKept.Iterate
-import TopologyByExample.Forcing.TightnessKept.Continuum
-import TopologyByExample.Forcing.JointProfiles.Continuum
+public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.SouslinExtension.Models

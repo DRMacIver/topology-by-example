@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Projection
 
 /-!
 # The projection associated to a complete Boolean embedding

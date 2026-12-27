@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Layer018
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Preservation of dense systems of neighbourhoods

@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Table
-import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.Iteration.Splice
+import TopologyByExample.Forcing.PPoint.LimitPairs
 
 /-!
 # Approximations to a function at a stage of an iteration

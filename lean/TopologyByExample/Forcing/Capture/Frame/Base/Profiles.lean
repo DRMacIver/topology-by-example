@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.Arity
 public import TopologyByExample.Forcing.Capture.Frame.Base.Sparsify
 import Mathlib.Data.Set.Finite.Lattice
 

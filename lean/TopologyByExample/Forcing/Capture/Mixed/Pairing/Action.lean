@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Setup
+public import TopologyByExample.Forcing.Capture.Mixed.Uniform.Choose
 
 /-!
 # The lifted action on vertical orders

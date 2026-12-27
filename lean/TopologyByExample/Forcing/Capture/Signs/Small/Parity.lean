@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Small.Code
-public import TopologyByExample.Forcing.Capture.Signs.Small.Majorant
+public import TopologyByExample.Forcing.Capture.Signs.Small.Cylinder
+public import TopologyByExample.Forcing.Capture.Signs.Small.Energy
 import Mathlib.Tactic.Positivity
 
 /-!

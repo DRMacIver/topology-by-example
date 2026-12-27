@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TowerAutomorphisms.Meaning
 public import TopologyByExample.Forcing.FilledTowers.Formula
+public import TopologyByExample.Forcing.FilledTowers.Normal
+public import TopologyByExample.Forcing.TowerAutomorphisms.Meaning
 
 /-!
 # The meaning of the formula for the order of a tower forcing at some stages

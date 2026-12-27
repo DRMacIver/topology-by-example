@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.FarReflect
 public import TopologyByExample.Forcing.CompactPoints.Code
 public import TopologyByExample.Forcing.CompactPoints.Internal
-import TopologyByExample.Forcing.CoherentTree.Truth
 
 /-!
 # Sequentially compact families of points in intermediate models

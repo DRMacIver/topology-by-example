@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 public import TopologyByExample.Forcing.SymmetricSystems.Far
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.CohenSymmetry.Bounds
 
 /-!
 # A dichotomy for sets of points

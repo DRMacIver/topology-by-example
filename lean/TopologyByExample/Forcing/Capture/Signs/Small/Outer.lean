@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Small.Inner
+public import TopologyByExample.Forcing.Capture.Signs.Small.Compact
+public import TopologyByExample.Forcing.Capture.Signs.Small.Prepared
+public import TopologyByExample.Forcing.Capture.Signs.Small.Score
 
 /-!
 # The outer limit of the sign tests

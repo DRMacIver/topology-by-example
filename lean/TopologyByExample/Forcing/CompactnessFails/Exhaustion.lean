@@ -6,12 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Cover
-import TopologyByExample.Forcing.PartitionTight.System
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.PartitionTight.Ground
-import TopologyByExample.Forcing.PartitionTight.Stage
-import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

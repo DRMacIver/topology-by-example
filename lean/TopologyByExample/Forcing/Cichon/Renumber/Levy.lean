@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Collapse.Poset
 public import TopologyByExample.Forcing.Cichon.Reflection.SameReals
 public import TopologyByExample.Forcing.Cichon.Renumber.Countable
 public import TopologyByExample.Forcing.Cichon.Renumber.Successor
+public import TopologyByExample.Forcing.Collapse.CH
+public import TopologyByExample.Forcing.Collapse.Poset
+public import TopologyByExample.Forcing.Combinatorics.Club
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

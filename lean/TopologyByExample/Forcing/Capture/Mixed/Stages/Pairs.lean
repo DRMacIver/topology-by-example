@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Stages.Record
+public import TopologyByExample.Forcing.Boolean.Uniform
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
+public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Pool
 
 /-!
 # A uniform description of the actual pairs and their comparison

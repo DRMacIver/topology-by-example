@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Principal
-public import TopologyByExample.Forcing.Capture.Signs.Small.Images
-public import TopologyByExample.Forcing.Capture.Signs.Small.Canonical
+public import TopologyByExample.Forcing.Capture.Signs.Small.VariableMaps
 
 /-!
 # Representatives for a projected list of variables

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Ladder
-public import TopologyByExample.Forcing.Internal.Reachability
 
 /-!
 # Mixing a succession of choices in an inverse limit

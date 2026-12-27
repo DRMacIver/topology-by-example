@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.SequentialModels.ForcedFormula
 public import TopologyByExample.Forcing.SequentialModels.LeastOrder
-public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
-public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.SequentialModels.FarRelationIn
+public import TopologyByExample.Forcing.SequentialModels.PicFormula
 
 /-!
 # A formula for posets which add free sequences

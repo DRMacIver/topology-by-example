@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.Levels
 public import TopologyByExample.Forcing.CompactnessFails.WideCond
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Layer025
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Iterations of length `ω₁` with a large continuum

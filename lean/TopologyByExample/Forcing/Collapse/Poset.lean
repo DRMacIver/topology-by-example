@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Collapse.Closed
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Layer027
 
 /-!
 # Collapsing a ground set to a regular cardinal

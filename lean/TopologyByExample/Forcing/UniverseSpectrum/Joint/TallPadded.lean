@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallTower
-public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallHechler
-public import TopologyByExample.Forcing.SmallSplitting.Power
 public import TopologyByExample.Forcing.PaddedMartin.Preserve
+public import TopologyByExample.Forcing.PowerFunction.PowerAleph1
+public import TopologyByExample.Forcing.SmallSplitting.Power
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallHechler
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallTower
+import TopologyByExample.Forcing.PaddedMartin.Martin
 import TopologyByExample.Forcing.PaddedMartin.Names
 import TopologyByExample.Forcing.PaddedMartin.Schedule
-import TopologyByExample.Forcing.PaddedMartin.Martin
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # The padded Martin iteration after the full iteration

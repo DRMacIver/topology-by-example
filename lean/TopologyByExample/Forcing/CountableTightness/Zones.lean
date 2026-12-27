@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CountableTightness.Shrink
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # Zones

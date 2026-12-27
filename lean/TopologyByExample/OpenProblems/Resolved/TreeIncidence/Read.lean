@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-import TopologyByExample.Forcing.SouslinExtension.Basic
-public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Lift
+public import TopologyByExample.Forcing.CoherentTree.Truth
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Decisions
+public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Lift
 
 /-!
 # Reading the lifted relation in every generic through the root

@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Forcing.BranchingTower.DenseTower
 public import TopologyByExample.Forcing.BranchingTower.Separated
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.BoundedQSet.Ground
 
 /-!
 # The branching tower

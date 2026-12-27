@@ -7,11 +7,6 @@ module
 
 public import TopologyByExample.Forcing.AlphaModels.AvoidFair
 public import TopologyByExample.Forcing.AlphaModels.TraceFair
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.AlphaModels.Catching
-import TopologyByExample.Forcing.AlphaModels.FairNames
 
 /-!
 # Fair sequences in finite support iterations with several kinds of iterands

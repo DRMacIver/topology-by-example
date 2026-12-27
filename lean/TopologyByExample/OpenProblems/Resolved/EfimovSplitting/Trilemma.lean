@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Resolved.EfimovSplitting.FreeTower
-public import TopologyByExample.Forcing.LargeMASplitting.Model
 
 /-!
 # Šapirovskiĭ's trilemma and `𝔰 = ℵ₂ < 𝔠`

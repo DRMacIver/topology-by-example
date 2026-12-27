@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Cichon.Families.Cofinality
 public import TopologyByExample.Forcing.Cichon.Families.Covering
 public import TopologyByExample.Forcing.Cichon.Families.Projected
-public import TopologyByExample.Forcing.Cichon.Families.Relation
 
 /-!
 # The four cardinal invariants of a real-coded ideal in a model

@@ -6,15 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.Poset
-public import TopologyByExample.Forcing.HitSystems.FullTests
+public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.FilterMiller.Souslin
-import TopologyByExample.Forcing.FiniteNorm.Bounding
-import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.FiniteNorm.Proper
-import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.HitSystems.GoodSteps
+import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
 /-!
 # Full systems and the forcing with good families

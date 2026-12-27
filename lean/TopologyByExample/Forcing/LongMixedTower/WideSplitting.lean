@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerQSet.Step
 public import TopologyByExample.Forcing.CompactnessFails.WideHechler
-import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.HechlerIteration.Preserve
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Eventually splitting sequences in iterations of large posets

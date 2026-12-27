@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.Internal.FiniteBound
-import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

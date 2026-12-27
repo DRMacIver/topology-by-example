@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import TopologyByExample.Forcing.MillerModels.SparseHitting
-public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.AlphaModels.HittingIn
+public import TopologyByExample.Forcing.MillerModels.SparseHitting
+public import TopologyByExample.Forcing.PartitionTight.Uniform
+public import TopologyByExample.Forcing.ProperModels.Reals
 import Mathlib.Order.Interval.Finset.Nat
 
 /-!

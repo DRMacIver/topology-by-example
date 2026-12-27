@@ -6,7 +6,10 @@ Authors: David R. MacIver
 module
 
 
+public import TopologyByExample.Forcing.Capture.Localize.Words.Along
+public import TopologyByExample.Forcing.Capture.Localize.Words.Correct
 public import TopologyByExample.Forcing.Capture.Localize.Words.Scan
+public import TopologyByExample.Forcing.Capture.Localize.Words.Union
 
 /-!
 # A common bound for all successive readings

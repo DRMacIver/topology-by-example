@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Twins.Union
+public import TopologyByExample.Forcing.Capture.Mixed.Masters.Reflection
+public import TopologyByExample.Forcing.Capture.Mixed.Twins.Agreement
 
 /-!
 # The common lower bound aligns traces

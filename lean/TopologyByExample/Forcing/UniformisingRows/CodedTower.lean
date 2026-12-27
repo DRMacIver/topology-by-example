@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.Examples.SuslinNSVModel
 public import TopologyByExample.Forcing.InternalForms.MartinTowerIn
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 import TopologyByExample.Forcing.InternalForms.Alephs
-import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
 
 /-!

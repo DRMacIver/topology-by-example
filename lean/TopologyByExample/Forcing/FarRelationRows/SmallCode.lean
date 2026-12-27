@@ -6,11 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SequentialModels.CodedOrder
-public import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.Layer018
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Constructible.Condensation
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Posets of small conditions have at most `ℵ₂` hereditary elements

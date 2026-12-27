@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Properness
 public import TopologyByExample.Forcing.ProperIteration.Souslin
-import TopologyByExample.Forcing.SouslinExtension.Basic
+public import TopologyByExample.Forcing.TreePoset.Properness
 
 /-!
 # The generic extension

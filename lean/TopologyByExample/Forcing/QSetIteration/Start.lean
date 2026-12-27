@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.QSetIteration.Ground
-public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.Universe.QSet
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Layer024
+import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # The first step of the iterations with a `Q`-set

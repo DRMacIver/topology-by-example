@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Result
-public import TopologyByExample.Forcing.Capture.Mixed.Transition.Advance
+public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Successor
 public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Conclusion
+public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Last
+public import TopologyByExample.Forcing.Capture.Mixed.Transition.Advance
 
 /-!
 # The second uncountable chain condition for the mixed iteration

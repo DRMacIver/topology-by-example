@@ -6,11 +6,12 @@ Authors: David R. MacIver
 module
 
 
-public import TopologyByExample.Forcing.Capture.Localize.Words.Supply
-public import TopologyByExample.Forcing.Capture.Localize.Words.Along
 public import TopologyByExample.Forcing.Capture.Iteration.Global.Localizes
 public import TopologyByExample.Forcing.Capture.Iteration.Global.Uniform
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Match
+public import TopologyByExample.Forcing.Capture.Localize.Words.Along
+public import TopologyByExample.Forcing.Capture.Localize.Words.Safe
+public import TopologyByExample.Forcing.Capture.Localize.Words.Supply
 
 /-!
 # Exact localization on one link

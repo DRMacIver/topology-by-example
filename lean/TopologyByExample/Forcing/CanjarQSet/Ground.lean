@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarQSet.Labelled
-import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CanjarIteration.Ground
 import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

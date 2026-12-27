@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.OCAZFC.Reflect
-public import TopologyByExample.Forcing.Examples.OCADefs
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.Examples.OCAModel
 
 /-!
 # A model of the full Open Colouring Axiom with `MA(ℵ₁)` and `𝔠 = 2^{ℵ₁} = ℵ₂`

@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FanGuessing.Internal
 public import TopologyByExample.Forcing.FanGuessing.Labels
 public import TopologyByExample.Forcing.FanGuessing.LateStages
-public import TopologyByExample.Forcing.FanGuessing.Internal
-import TopologyByExample.Forcing.DiamondModels.Moving
-import TopologyByExample.Forcing.DiamondModels.Category
-import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.Unpredictable.Limit
-import TopologyByExample.Forcing.AxiomConsistency
-import TopologyByExample.Forcing.Proper.CountableWitnesses
 
 /-!
 # Ordinals which are read from late coordinates

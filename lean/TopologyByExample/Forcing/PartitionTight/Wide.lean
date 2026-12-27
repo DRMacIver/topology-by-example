@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.PartitionTight.WideOrder
-public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import TopologyByExample.Forcing.PartitionForcing.Different.Code
-import TopologyByExample.Forcing.PartitionForcing.Different.Poset
-import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
 # Wide trees preserve lines

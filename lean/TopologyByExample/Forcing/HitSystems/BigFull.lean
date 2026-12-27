@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.HitSystems.BigLinks
 import TopologyByExample.Forcing.FilterMiller.Souslin
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The forcing with big families keeps full systems of neighbourhoods

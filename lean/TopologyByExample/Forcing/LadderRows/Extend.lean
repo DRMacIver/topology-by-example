@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Order.Interval.Set.Defs
+public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 public import TopologyByExample.Forcing.LadderRows.Cells
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Order.Interval.Set.Defs
-public import Mathlib.Data.Set.Finite.Basic
-public import TopologyByExample.Forcing.Internal.Club
-public import Mathlib.Order.Filter.Finite
 
 /-!
 # Extending conditions of the poset uniformising a ladder system

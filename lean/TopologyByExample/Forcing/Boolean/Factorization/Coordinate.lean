@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Factorization.Reading
+public import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
 # The second coordinate in the intermediate model

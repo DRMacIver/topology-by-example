@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.Sequences
+public import TopologyByExample.Forcing.Cichon.Reflection.Charts
+public import TopologyByExample.Forcing.Cichon.Reflection.Problems
+public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Satisfaction.CodedFormulas
 
 /-!
 # A chart for membership tests on countably many objects

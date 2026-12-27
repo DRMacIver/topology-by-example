@@ -8,15 +8,9 @@ module
 public import TopologyByExample.Forcing.GradedFull.Row
 public import TopologyByExample.Forcing.GradedFull.WideCopy
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
-import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionQSet.Trees
-import TopologyByExample.Forcing.PartitionTight.Wide
-import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.PartitionQSet.Realised
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
+import TopologyByExample.Forcing.PartitionQSet.Partition
+import TopologyByExample.Forcing.PartitionTight.Wide
 
 /-!
 # Uncountable `Q`-sets, `𝔡 = ℵ₁ < non(ℳ)` and countably compact dense systems

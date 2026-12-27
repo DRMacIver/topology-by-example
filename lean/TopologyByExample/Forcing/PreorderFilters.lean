@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Forcing.Layer017
+public import TopologyByExample.Forcing.Ambient.Poset
 
 /-!
 # Filters for preorders and filters for posets of sets

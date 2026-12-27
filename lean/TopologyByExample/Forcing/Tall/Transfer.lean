@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Tall.Filters
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Layer029
+import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 
 /-!
 # Meeting dense requirements in small posets

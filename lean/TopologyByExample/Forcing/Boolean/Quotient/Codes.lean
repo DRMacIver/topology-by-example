@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Quotient.Universal
+public import TopologyByExample.Forcing.Boolean.Quotient.Surjection
 
 /-!
 # The quotient map inside the intermediate model

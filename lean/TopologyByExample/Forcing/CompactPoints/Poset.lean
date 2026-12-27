@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.FarRelationRows.Components
-import TopologyByExample.Forcing.Examples.OCADefs
 
 /-!
 # The poset for a sequence of closed sets of points

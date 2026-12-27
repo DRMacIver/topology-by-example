@@ -8,11 +8,8 @@ module
 public import TopologyByExample.Forcing.MillerModels.GroupingModels
 public import TopologyByExample.Forcing.MillerModels.IterationApproximation
 import TopologyByExample.Forcing.BoundedLocalization.Models
-import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
-import TopologyByExample.Forcing.Miller.PPoint
 import TopologyByExample.Forcing.MillerModels.CollapseModels
-import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # All of Miller's principles without Souslin trees

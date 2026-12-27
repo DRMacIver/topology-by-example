@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Node
 public import TopologyByExample.Forcing.Internal.IndexedSelector
-public import TopologyByExample.Forcing.Capture.Frame.Base.TestGuide
 import TopologyByExample.Forcing.FormulaMeta.Parameters
 
 /-!

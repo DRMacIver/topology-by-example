@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FarRelationRows.GuessForm
 public import TopologyByExample.Forcing.CompactPoints.OneStep
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.FarRelationRows.GuessForm
 
 /-!
 # Iterands for two consecutive steps

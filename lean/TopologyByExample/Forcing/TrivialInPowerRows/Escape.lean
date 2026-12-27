@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Unpredictable.Extend
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
-public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
+public import TopologyByExample.Forcing.Unpredictable.Extend
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 
 /-!

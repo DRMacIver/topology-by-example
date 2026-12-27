@@ -7,13 +7,9 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiPreservation.FiniteSets
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Posets
-import TopologyByExample.Forcing.OstaszewskiModels.Ground
 import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
 # Martin's axiom and dense systems of neighbourhoods

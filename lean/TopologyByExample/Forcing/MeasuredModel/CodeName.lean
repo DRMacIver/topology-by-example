@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.Coded
 public import TopologyByExample.Forcing.TestSystems.Stages
-import TopologyByExample.Forcing.CreatureQSet.Numbers
-import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
 # A name for the bad tests

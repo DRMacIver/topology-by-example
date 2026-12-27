@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Total.Presentation
 public import TopologyByExample.Forcing.Boolean.Factorization.Factor
+public import TopologyByExample.Forcing.Boolean.Total.Generics
+public import TopologyByExample.Forcing.Boolean.Total.Isomorphism
 
 /-!
 # A Boolean presentation of the quotient along a complete embedding

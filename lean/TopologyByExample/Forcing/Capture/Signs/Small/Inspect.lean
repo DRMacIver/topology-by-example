@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Formula.Classes
 public import TopologyByExample.Forcing.Capture.Signs.Small.Big
-import TopologyByExample.Forcing.CreatureQSet.Primitive
+public import TopologyByExample.Forcing.Capture.Signs.Small.Catalog
+public import TopologyByExample.Forcing.Capture.Signs.Small.Core
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

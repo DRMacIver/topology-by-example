@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cichon.Reflection.Interpret
+public import TopologyByExample.Forcing.Cichon.Reflection.Points
 
 /-!
 # Quantification at a generic point

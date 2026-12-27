@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.FanGuessing.Guessing
 public import TopologyByExample.Forcing.FanGuessing.Internal
 public import TopologyByExample.Forcing.SplittingCompacta.Bridge
-import TopologyByExample.Forcing.Layer011
-import TopologyByExample.Forcing.Layer013
-import TopologyByExample.Forcing.Layer014
+public import TopologyByExample.Theorems.FanGuessing.Guessing
 
 /-!
 # Fan guessing in the universe

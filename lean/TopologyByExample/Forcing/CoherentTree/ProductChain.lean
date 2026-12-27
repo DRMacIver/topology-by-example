@@ -9,8 +9,7 @@ public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import TopologyByExample.Forcing.Layer026
-import TopologyByExample.Forcing.SouslinExtension.Basic
+import TopologyByExample.Forcing.HighSplitting.Select
 import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!

@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterLaver.CoidealProper
-public import TopologyByExample.Forcing.ProperPreservation.OneStep
 public import TopologyByExample.Forcing.CreatureTower.Laver
-import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
-import TopologyByExample.Forcing.Internal.DependentChoice
+public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!

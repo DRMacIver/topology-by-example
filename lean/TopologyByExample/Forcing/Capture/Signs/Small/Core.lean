@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Frame.Base.Localization
+public import TopologyByExample.Forcing.Capture.Frame.Base.Combine
+public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
 
 /-!
 # The countable part of the configuration domain

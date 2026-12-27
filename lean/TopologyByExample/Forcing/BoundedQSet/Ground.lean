@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-import TopologyByExample.Forcing.Examples.DominatingNumberBase
 import TopologyByExample.Forcing.Internal.DependentChoice
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Universe.Properties
 
 /-!
 # The tower in the ground model

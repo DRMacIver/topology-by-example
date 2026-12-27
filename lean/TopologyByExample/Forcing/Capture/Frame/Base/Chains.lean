@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Base.Combine
+public import TopologyByExample.Forcing.Capture.Frame.Base.Meeting
 public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
 
 /-!

@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.InternalForms.NullCovering
-public import TopologyByExample.Forcing.InternalForms.NullCodes
 public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.InternalForms.NullCovering
 public import TopologyByExample.Forcing.PartitionTight.Labels
-import TopologyByExample.Forcing.RandomGuess.System
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 import Mathlib.Order.CompletePartialOrder
 import Mathlib.Order.Interval.Set.Nat
+import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.RandomGuess.System
 
 /-!
 # Sparse families and codes for null sets

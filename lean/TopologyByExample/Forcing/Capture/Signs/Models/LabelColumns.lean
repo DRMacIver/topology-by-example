@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Signs.Models.ListGraph
-public import TopologyByExample.Forcing.Capture.Signs.Models.CollectArrays
-public import TopologyByExample.Forcing.Capture.Signs.Germs.BorelIntervals
+public import TopologyByExample.Forcing.Capture.Signs.Germs.Admissible
+public import TopologyByExample.Forcing.Capture.Signs.Models.ArrayCode
 
 /-!
 # The individual columns of a coded array

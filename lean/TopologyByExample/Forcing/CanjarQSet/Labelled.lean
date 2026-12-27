@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarIteration.Bounding
+public import TopologyByExample.Forcing.CanjarIteration.Codes
+public import TopologyByExample.Forcing.CanjarIteration.Promise
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.RandomTreeIteration.Runs
-import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
 # Unbounded families with labels

@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.FarRelationRows.Alternation
 public import TopologyByExample.Forcing.ProperModels.Cohen
-import TopologyByExample.Forcing.Constructible.DiamondStat
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.ProperIteration.Continuum
-import TopologyByExample.Forcing.ProperModels.Assembly
 
 /-!
 # Free sequences together with Cohen reals

@@ -6,14 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.Exhaustion
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.NoNewReals.Base
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionTight.Stage
-import TopologyByExample.Forcing.PartitionTight.Cover
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Models with an increasing sequence of submodels of length `ω₁`

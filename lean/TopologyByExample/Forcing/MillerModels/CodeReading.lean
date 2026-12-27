@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Forcing.MillerModels.CodePlans
 public import TopologyByExample.Forcing.MillerModels.FusedIntervals
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Reading a name through countably many interpretations

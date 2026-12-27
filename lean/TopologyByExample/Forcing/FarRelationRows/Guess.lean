@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SequentialModels.StageLists
+public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.SequentialModels.GuessedRelations
-public import TopologyByExample.Forcing.SequentialModels.LeastOrder
-import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.SequentialModels.StageLists
 
 /-!
 # The name for the guess at the stage before
