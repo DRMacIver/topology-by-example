@@ -2372,6 +2372,18 @@
   pages: 1–10
   doi: 10.82665/qagt.34.1_1
   notes: QAGT Part Q (Questions) article
+- id: vural-cardinal-point-countable-base
+  kind: reference
+  authors:
+  - Çetin Vural
+  title: Cardinal Extension of the Point-Countable Base Problem
+  year: 2004
+  journal: G.U. Journal of Science
+  volume: '17'
+  number: '2'
+  pages: 53–61
+  url: https://dergipark.org.tr/tr/download/article-file/83214
+
 - id: qagt-v35n1-p1-tkachuk
   kind: reference
   authors:
