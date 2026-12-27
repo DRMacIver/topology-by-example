@@ -123,6 +123,8 @@ In $X'$ [countable sets are closed](values/countable-sets-closed.md) and
 [Menger and Rothberger properties](results/selections.md) are unchanged.
 If $X$ is hereditarily Lindelöf with countable tightness, every
 [semiregular subspace](results/semiregular-subspaces.md) of $X'$ is countable.
+In particular every [regular subspace](../../theorems/regular-subspaces-after-countable-deletions.md)
+of $X'$ is countable.
 Applying this to [Moore's $L$-space](../../spaces/deletion-moore/index.md)
 gives a Hausdorff Rothberger space that is
 [not countable-dimensional](values/not-countable-dimensional.md).

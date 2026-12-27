@@ -93,21 +93,4 @@ theorem not_weaklyLocallyCompact : ¬WeaklyLocallyCompactSpace MooreZfcLSpace :=
   obtain ⟨V, hs, hv, hxv⟩ := mem_nhds_iff.mp hxk
   exact ht _ ⟨hx, h⟩ _ hv hxv ((countable_of_compact hk).mono (inter_subset_right.trans hs))
 
-/-- Local compactness would imply weak local compactness. -/
-theorem not_locallyCompact : ¬LocallyCompactSpace MooreZfcLSpace :=
-  fun _ ↦ not_weaklyLocallyCompact inferInstance
-
-/-- An open neighbourhood with compact closure would give a compact neighbourhood. -/
-theorem not_locallyRelativelyCompact : ¬LocallyRelativelyCompactSpace MooreZfcLSpace := by
-  intro h
-  apply not_weaklyLocallyCompact
-  refine ⟨fun x ↦ ?_⟩
-  obtain ⟨U, hu, hx, hc⟩ := h.exists_isOpen_isCompact_closure x
-  exact ⟨closure U, hc, mem_of_superset (hu.mem_nhds hx) _root_.subset_closure⟩
-
-/-- Local compactness with a countable compact cover also fails. -/
-theorem not_sigmaLocallyCompact :
-    ¬(SigmaCompactSpace MooreZfcLSpace ∧ WeaklyLocallyCompactSpace MooreZfcLSpace) :=
-  fun h ↦ not_sigmaCompact h.1
-
 end TopologyByExample.CountableDeletion.Moore
