@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1214
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwistedRay.op1214
+notes: >-
+  A ray converges to an arc along a wave in which every peak pair has a higher first peak,
+  and in which all rational sizes of such double peaks occur infinitely often. The union of
+  the ray and the arc is chainable and hereditarily decomposable. If it had a map onto a
+  dendroid with at most two points in each fibre, the ray would be folded in closed
+  excursions between its late visits to an arc of the dendroid, and some excursion would
+  contain the mirror image of a double peak, which does not occur in the wave.
+points: 60

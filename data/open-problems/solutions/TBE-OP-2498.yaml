@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2498
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Fans.op2498
+notes: >-
+  The points reached from the vertex by a chain of n small subcontinua form a closed set,
+  and an ordinal derivative is taken along these sets. In a path connected compact
+  metrizable space some derivative of countable order is empty, by the Baire category
+  theorem, and this bounds the order for all its continuous images. For every countable
+  ordinal, gluing a countable compact set of repeatedly zigzagging arcs at a common end
+  point gives a fan with a nonempty derivative of that order. The answer follows from a
+  theorem of J. Krasinkiewicz and P. Minc (1976).
+points: 60

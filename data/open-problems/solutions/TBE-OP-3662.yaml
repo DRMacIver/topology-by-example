@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3662
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SubsetSums.op3662
+notes: >-
+  The space is the topological sum over k of the finite spaces of those subsets of a k-point
+  set that are singletons or have at least k/2 points, where the open sets are the families
+  closed under supersets. The covers by the families of sets containing a given point show
+  that Dind is not finite. For covers with at most m members one step removes at least one
+  m-th of the singletons in every summand, so Ind_m is finite for each m.
+points: 60

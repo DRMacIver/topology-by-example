@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4769
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IPolyhedronClasses.op4769
+notes: >-
+  The circle bounds the covering dimension of the compact metrizable spaces for which it is
+  an absolute extensor. It is connected, so it does not detect the large inductive dimension
+  and is not an I^(0,q)-polyhedron for any q. The classes were determined by V. V.
+  Fedorchuk, Dimensions K-Ind and L-Ind. Some answers, Topology Appl. 158 (2011).
+points: 20
