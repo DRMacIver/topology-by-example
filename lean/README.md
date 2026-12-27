@@ -87,6 +87,12 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 * [PlaneTopology](TopologyByExample/Theorems/PlaneTopology/) develops
   conformal boundary extension, Torhorst's theorem, monotone retractions
   and the relation between external accesses and components after deletion.
+  The unlinked sets of external angles prove a finite bound on disjoint
+  large subcontinua of a locally connected full continuum’s boundary.
+  [BoundarySubsets](TopologyByExample/Spaces/Mandelbrot/BoundarySubsets.lean)
+  and [QuadraticHereditary](TopologyByExample/Theorems/ComplexDynamics/QuadraticHereditary.lean)
+  deduce local connectedness of every connected subset and hereditary
+  decomposability in the parameter and dynamical planes.
   `Theorems.CurveGroups` detects semilocal simple connectivity by
   countability of rational first homology and applies to the Hawaiian
   earring as well as the parameter and dynamical planes.

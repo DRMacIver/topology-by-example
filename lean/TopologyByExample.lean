@@ -108,6 +108,7 @@ public import TopologyByExample.Cardinals.StandardCubeValues
 public import TopologyByExample.Cardinals.StandardDominatingOne
 public import TopologyByExample.Cardinals.StandardFanReduction
 public import TopologyByExample.Cardinals.StandardLimits
+public import TopologyByExample.Cardinals.StandardTailSums
 public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardLoopCube
@@ -2354,6 +2355,7 @@ public import TopologyByExample.Spaces.MandelbrotInterior
 public import TopologyByExample.Spaces.Mandelbrot.Access
 public import TopologyByExample.Spaces.Mandelbrot.BoundaryCircle
 public import TopologyByExample.Spaces.Mandelbrot.BoundaryGroups
+public import TopologyByExample.Spaces.Mandelbrot.BoundarySubsets
 public import TopologyByExample.Spaces.Mandelbrot.BoundaryTopology
 public import TopologyByExample.Spaces.Mandelbrot.Coding
 public import TopologyByExample.Spaces.Mandelbrot.Components
@@ -5911,8 +5913,12 @@ public import TopologyByExample.Spaces.QuadraticJuliaSets
 public import TopologyByExample.Theorems.ComplexDynamics.MandelbrotAccumulation
 public import TopologyByExample.Theorems.ComplexDynamics.MisiurewiczAccumulation
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticBulbs
+public import TopologyByExample.Theorems.ComplexDynamics.QuadraticHereditary
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticParameterExamples
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticJordan
+public import TopologyByExample.Theorems.ComplexDynamics.QuadraticNeutral
+public import TopologyByExample.Theorems.ComplexDynamics.QuadraticParabolic
+public import TopologyByExample.Theorems.PlaneTopology.JordanConformalExtension
 public import TopologyByExample.Theorems.CurveGroups
 public import TopologyByExample.Theorems.HawaiianEarringGroups
 public import TopologyByExample.Theorems.CdhMetrizable

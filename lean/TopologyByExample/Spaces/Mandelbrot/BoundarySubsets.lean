@@ -45,10 +45,10 @@ theorem countable_subcontinua (𝒜 : Set (Set MandelbrotBoundary))
 
 /-- Every connected subset of the Mandelbrot boundary, including those
 which are not closed, is locally connected. -/
-theorem hereditarilyLocallyConnected (A : Set MandelbrotBoundary) (hc : IsConnected A) :
+theorem hereditarilyLocallyConnected (A : Set MandelbrotBoundary) (hc : IsPreconnected A) :
     LocallyConnectedSpace A :=
   isFinitelySuslinian.hereditarilyLocallyConnected
-    (isCompact_iff_compactSpace.mpr compactSpace) A hc.isPreconnected
+    (isCompact_iff_compactSpace.mpr compactSpace) A hc
 
 /-- No nondegenerate indecomposable continuum can be embedded in the
 Mandelbrot boundary. -/
