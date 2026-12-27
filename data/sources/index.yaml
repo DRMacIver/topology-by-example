@@ -3828,3 +3828,25 @@
   publisher: arXiv
   url: https://arxiv.org/abs/1110.0614v1
   notes: 'Version 1, 4 October 2011. Section 4 treats oscillations along a scale and colourings that realise arbitrary finite matrices.'
+
+- id: juhasz-soukup-szentmiklossy-anti-urysohn
+  kind: reference
+  authors: [István Juhász, Lajos Soukup, Zoltán Szentmiklóssy]
+  title: Anti-Urysohn spaces
+  edition: arXiv version 1509.01420v1
+  year: 2015
+  url: https://arxiv.org/abs/1509.01420v1
+  notes: >-
+    The abstract states the condition on regular closed sets for infinite Hausdorff
+    spaces. We use the intersection condition without assuming size or separation.
+
+- id: banakh-stelmakh-coregular
+  kind: reference
+  authors: [Taras Banakh, Yaryna Stelmakh]
+  title: A universal coregular countable second-countable space
+  edition: arXiv version 2003.06293v3
+  year: 2020
+  url: https://arxiv.org/abs/2003.06293v3
+  notes: >-
+    The abstract states the finite closure-intersection condition for Hausdorff
+    spaces. We use the same condition on arbitrary spaces for nonempty finite families.

@@ -308,7 +308,11 @@ def tex_to_text(latex: str, where: str = "math") -> str:
         if ch == "\\":
             cmd, i = _tex_group(latex, i)
             name = cmd[1:]
-            if name in _ALPHABETS:
+            if name == "binom":
+                top, i = _tex_group(latex, i)
+                bottom, i = _tex_group(latex, i)
+                out.append(f"({tex_to_text(top, where)} choose {tex_to_text(bottom, where)})")
+            elif name in _ALPHABETS:
                 arg, i = _tex_group(latex, i)
                 out.append("".join(_ALPHABETS[name].get(c, c) for c in arg))
             elif name == "mathbin":

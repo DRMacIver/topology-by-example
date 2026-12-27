@@ -60,7 +60,7 @@ def _family_value_proof(f, v) -> str:
         proof = " ".join([proof] + explicit)
     return proof
 
-KB_VERSION = 1
+KB_VERSION = 2
 
 _PARAMETRIC_FAMILIES = {
     "discrete-spaces": "discrete",
@@ -1435,8 +1435,12 @@ def _merge_discovered_relational_transfers(
         if not prop.lean:
             continue
         s = " ".join(prop.lean.strip().split())
-        if s.endswith(" X") and not s.startswith("¬"):
-            head = s[:-2].strip()
+        # Explicit Prop arguments have parenthesised applications in the
+        # catalogue to distinguish them from typeclass parameters.
+        if s.startswith("(") and s.endswith(")"):
+            s = s[1:-1].strip()
+        if match := re.fullmatch(r"([A-Za-z0-9_.]+) X", s):
+            head = match.group(1)
             prop_by_head[head] = pid
             prop_by_head[head.split(".")[-1]] = pid
 
@@ -1496,6 +1500,8 @@ def _merge_discovered_relational_transfers(
         has_surj = False
         has_open_map = False
         has_closed_map = False
+        has_closed_range = False
+        has_dense_range = False
         has_quot = False
         explicit_args: list[str] = []
         prop_binders: list[tuple[str, str, str]] = []  # (kind, prop_id, var_name)
@@ -1517,10 +1523,21 @@ def _merge_discovered_relational_transfers(
                 if kind == "(":
                     explicit_args.append("f")
                 continue
+            # An inducing map with closed range includes every closed embedding.
+            # Require the range to be that of the same function.
+            if m := re.fullmatch(
+                r"(?:[A-Za-z0-9_]+\s*:\s*)?IsClosed\s+\((?:Set\.)?range\s+(\w+)\)", grp
+            ):
+                if map_var is None or m.group(1) != map_var or kind != "(":
+                    valid = False
+                    break
+                has_closed_range = True
+                explicit_args.append("hf.isClosed_range")
+                continue
             # Map qualifier binders
             m_map_pred = re.match(
                 r"^(?:[A-Za-z0-9_]+\s*:\s*)?(?:Topology\.|Function\.)?"
-                r"(IsEmbedding|IsClosedEmbedding|IsOpenEmbedding|IsDenseEmbedding|IsDenseInducing|IsQuotientMap|Continuous|Surjective|IsOpenMap|IsClosedMap)\s+([A-Za-z0-9_]+)$",
+                r"(IsInducing|IsEmbedding|IsClosedEmbedding|IsOpenEmbedding|IsDenseEmbedding|IsDenseInducing|IsQuotientMap|Continuous|Surjective|IsOpenMap|IsClosedMap|DenseRange|IsProperMap)\s+([A-Za-z0-9_]+)$",
                 grp,
             )
             if m_map_pred:
@@ -1528,7 +1545,30 @@ def _merge_discovered_relational_transfers(
                 if map_var is not None and mv != map_var:
                     valid = False
                     break
-                if mp in ("IsEmbedding", "IsClosedEmbedding", "IsOpenEmbedding", "IsDenseEmbedding", "IsDenseInducing"):
+                if mp == "DenseRange":
+                    if map_var is None or kind != "(":
+                        valid = False
+                        break
+                    has_dense_range = True
+                    explicit_args.append("__DENSE__")
+                elif mp == "IsProperMap":
+                    # Proper preimages include closed subspaces. Surjectivity is
+                    # a distinct hypothesis and cannot be inferred here.
+                    if map_var is None or kind != "(" or rel_kind is not None:
+                        valid = False
+                        break
+                    rel_kind = mp
+                    explicit_args.append("hf.isProperMap")
+                elif mp == "IsInducing":
+                    if rel_kind is not None or kind != "(":
+                        valid = False
+                        break
+                    rel_kind = mp
+                    explicit_args.append("__INDUCING__")
+                elif mp in ("IsEmbedding", "IsClosedEmbedding", "IsOpenEmbedding", "IsDenseEmbedding", "IsDenseInducing"):
+                    if rel_kind is not None:
+                        valid = False
+                        break
                     rel_kind = mp
                     if kind == "(":
                         if mp == "IsDenseInducing":
@@ -1575,13 +1615,28 @@ def _merge_discovered_relational_transfers(
             continue
 
         # Determine relation direction and qualifiers.
+        if has_closed_range and rel_kind != "IsInducing":
+            continue
+        if rel_kind is not None and (has_cont or has_open_map or has_closed_map or has_surj or has_quot):
+            continue
+        if rel_kind == "IsProperMap":
+            rel_kind = "IsClosedEmbedding"
+        if rel_kind == "IsInducing":
+            if map_var is None:
+                continue
+            rel_kind = "IsClosedEmbedding" if has_closed_range else "IsEmbedding"
+            inducing = "hf.isEmbedding.isInducing" if has_closed_range else "hf.isInducing"
+            explicit_args = [inducing if arg == "__INDUCING__" else arg for arg in explicit_args]
+        elif "__INDUCING__" in explicit_args:
+            continue
         if rel_kind in ("IsEmbedding", "IsClosedEmbedding", "IsOpenEmbedding", "IsDenseEmbedding", "IsDenseInducing"):
             relation = "embeds"
             eq = {
                 "closed": rel_kind == "IsClosedEmbedding",
                 "open": rel_kind == "IsOpenEmbedding",
-                "dense": rel_kind in ("IsDenseEmbedding", "IsDenseInducing"),
+                "dense": has_dense_range or rel_kind in ("IsDenseEmbedding", "IsDenseInducing"),
             }
+            explicit_args = ["hdense" if arg == "__DENSE__" else arg for arg in explicit_args]
             mq: dict[str, bool] = {}
             # Embeddings transfer properties from target (`Y`) to source (`X`).
             if src_var is not None and concl_var != src_var:
@@ -1601,8 +1656,11 @@ def _merge_discovered_relational_transfers(
                     continue
                 role = "source" if vn == concl_var else "target"
                 guards.append([role, pid, True])
-        elif has_quot or (has_cont and has_surj):
+        elif has_quot or (has_cont and (has_surj or has_dense_range or has_open_map)):
+            # Surjections have dense range. Theorems about all continuous
+            # open maps in particular apply to the surjective ones.
             relation = "surjects"
+            explicit_args = ["hsurj.denseRange" if arg == "__DENSE__" else arg for arg in explicit_args]
             eq = {"closed": False, "open": False, "dense": False}
             mq = {
                 "open": has_open_map,
@@ -2774,15 +2832,15 @@ def compile_kb(
         })
 
     cardinal_rules = []
-    for r in card_mod.RULES:
-        if any(g not in content.properties for g in r.guards):
+    for r in card_mod.QUERY_RULES:
+        if any(g.removeprefix("~") not in content.properties for g in r.required_properties):
             continue
         cardinal_rules.append({
             "left": r.left,
             "right": r.right,
             "lean": card_mod.NS + r.theorem,
             "lean_modules": _mods_for(card_mod.NS + r.theorem),
-            "guards": list(r.guards),
+            "guards": list(r.required_properties),
             "needs": [[a, b] for a, b in r.needs],
         })
 
@@ -2792,6 +2850,20 @@ def compile_kb(
         if tr["premise_prop"] in content.properties and tr["conclusion_prop"] in content.properties
     ]
     rel_transfers = _merge_discovered_relational_transfers(content, rel_transfers, decl_to_mods)
+
+    # These compare two results on the same factors. An ordinary transfer
+    # record has only one result, so keep the two-result laws separate.
+    product_sum_comparisons = []
+    for prop in ("delta-space", "gamma-space", "omega-hurewicz", "powerfully-lindelof"):
+        th = content.theorems.get(f"{prop}-product-iff-sum")
+        if (prop in prop_index and th and th.kind == "general" and th.status == "lean"
+                and th.lean and not th.axioms and th.concerns.get("properties") == (prop,)):
+            product_sum_comparisons.append({
+                "id": th.id,
+                "property": prop,
+                "lean": th.lean,
+                "lean_modules": _mods_for(th.lean),
+            })
 
     operator_relations = _discover_operator_relations(content, decl_to_mods)
     universal_relations = _universal_relations(content)
@@ -2810,6 +2882,7 @@ def compile_kb(
             "right": law.right,
             "guards": [[role, prop, pos] for role, prop, pos in law.guards],
             "exp_gt_zero": law.exp_gt_zero,
+            "same_args": law.same_args,
             "desc": law.desc,
             "lean_lines": list(law.lean_lines),
             "lean_module": law.lean_module,
@@ -2860,6 +2933,7 @@ def compile_kb(
         "cardinal_rules": cardinal_rules,
         "construction_cardinal_laws": construction_cardinal_laws,
         "relational_cardinal_laws": relational_cardinal_laws,
+        "product_sum_comparisons": product_sum_comparisons,
         "operator_relations": operator_relations,
         "universal_relations": universal_relations,
         "relational_transfers": rel_transfers,
@@ -2935,8 +3009,11 @@ def _json_text(payload: Any, *, sort_keys: bool, ensure_ascii: bool) -> str:
 def _kb_inputs_stat_key(*, lean_only: bool, include_open_problems: bool) -> str:
     """Fast stat-based fingerprint of KB source files for on-disk JSON caching."""
     prefix = f"v{KB_VERSION}:lean={int(lean_only)}:op={int(include_open_problems)}\n"
+    # Cardinal laws and bridge statements can change without touching a
+    # catalogue entry. They are part of the compiled knowledge base too.
     roots: list[Path] = [
         Path(__file__),
+        Path(card_mod.__file__),
         Path(__file__).with_name("content_lean.py"),
         Path(__file__).with_name("query_relations.py"),
         REPO_ROOT / "content",

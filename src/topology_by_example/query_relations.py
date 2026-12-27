@@ -462,6 +462,79 @@ RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
     *_subspace_transfers(),
     *_restriction_transfers(),
     *_point_transfers(),
+    # The generic image theorem quantifies over the target property.
+    *(
+        {
+            "id": f"continuous-image-{prop}",
+            "relation": "surjects",
+            "map_quals": _mq(),
+            "premise_prop": prop,
+            "conclusion_prop": prop,
+            "lean_term": "TopologyByExample.Projectively.image hp hf hsurj",
+            "lean_module": "TopologyByExample.Theorems.ProjectiveProperties",
+        }
+        for prop in (
+            "projectively-sigma-compact",
+            "projectively-menger",
+            "projectively-rothberger",
+            "projectively-hurewicz",
+            "projectively-gamma",
+        )
+    ),
+    # Specialize the two generic star-image theorems at each selection size.
+    *(
+        {
+            "id": f"continuous-image-{prop}",
+            "relation": "surjects",
+            "map_quals": _mq(),
+            "premise_prop": prop,
+            "conclusion_prop": prop,
+            "lean_term": f"TopologyByExample.StarCover.{form}.image (b := .{size}) hp hf hsurj",
+            "lean_module": "TopologyByExample.Theorems.StarCoverImages",
+        }
+        for prop, form, size in (
+            ("star-compact", "FamilyStar", "finite"),
+            ("star-lindelof", "FamilyStar", "countable"),
+            ("strongly-star-compact", "PointStar", "finite"),
+            ("strongly-star-lindelof", "PointStar", "countable"),
+        )
+    ),
+    {
+        "id": "continuous-image-alster",
+        "relation": "surjects",
+        "map_quals": _mq(),
+        "premise_prop": "alster",
+        "conclusion_prop": "alster",
+        "lean_term": "TopologyByExample.Alster.image hp hf hsurj",
+        "lean_module": "TopologyByExample.Theorems.AlsterMaps",
+    },
+    # Pull a basis back, retaining the multiplicity bound on each layer.
+    *(
+        {
+            "id": f"hereditary-{prop}",
+            "relation": "embeds",
+            "embed_quals": _eq(),
+            "premise_prop": prop,
+            "conclusion_prop": prop,
+            "lean_term": (
+                f"TopologyByExample.BasisMultiplicity.{equiv}.mpr "
+                "(TopologyByExample.BasisMultiplicity.HasBase.of_isInducing hf.isInducing "
+                f"(TopologyByExample.BasisMultiplicity.{equiv}.mp hp))"
+            ),
+            "lean_module": "TopologyByExample.Theorems.BasisMultiplicityDiscrete",
+        }
+        for prop, equiv in (
+            ("point-countable-base", "pointCountable"),
+            ("point-finite-base", "pointFinite"),
+            ("locally-countable-base", "locallyCountable"),
+            ("locally-finite-base", "locallyFinite"),
+            ("sigma-locally-countable-base", "sigmaLocallyCountable"),
+            ("sigma-locally-finite-base", "sigmaLocallyFinite"),
+            ("sigma-point-finite-base", "sigmaPointFinite"),
+            ("sigma-disjoint-base", "sigmaDisjoint"),
+            ("sigma-discrete-base", "sigmaDiscrete"),
+        )
+    ),
     # --- Hereditary (bare embedding X ↪ Y: P(Y) -> P(X)) ---
     {
         "id": "hereditary-t0",
@@ -471,6 +544,51 @@ RELATIONAL_TRANSFERS: tuple[dict[str, Any], ...] = (
         "conclusion_prop": "t0",
         "lean_term": "hf.t0Space",
         "lean_module": "Mathlib.Topology.Separation.Basic",
+    },
+    {
+        "id": "hereditary-t-half",
+        "relation": "embeds",
+        "embed_quals": _eq(),
+        "premise_prop": "t-half",
+        "conclusion_prop": "t-half",
+        "lean_term": "TopologyByExample.THalfSpace.of_injective hf.injective hf.continuous hp",
+        "lean_module": "TopologyByExample.Theorems.DenseSets",
+    },
+    {
+        "id": "open-hereditary-resolvable",
+        "relation": "embeds",
+        "embed_quals": _eq(open_=True),
+        "premise_prop": "resolvable",
+        "conclusion_prop": "resolvable",
+        "lean_term": "TopologyByExample.ResolvableSpace.of_isOpenMap hf.isOpenMap hp",
+        "lean_module": "TopologyByExample.Theorems.DenseSets",
+    },
+    {
+        "id": "open-image-dense-isolated",
+        "relation": "surjects",
+        "map_quals": _mq(open_=True),
+        "premise_prop": "dense-isolated-points",
+        "conclusion_prop": "dense-isolated-points",
+        "lean_term": "TopologyByExample.DenseIsolatedPoints.map hf hopen hsurj.denseRange hp",
+        "lean_module": "TopologyByExample.Theorems.DenseSets",
+    },
+    {
+        "id": "dense-hereditary-quasi-regular",
+        "relation": "embeds",
+        "embed_quals": _eq(dense=True),
+        "premise_prop": "quasi-regular",
+        "conclusion_prop": "quasi-regular",
+        "lean_term": "TopologyByExample.QuasiRegularSpace.of_denseEmbedding hp hf.toIsInducing hdense",
+        "lean_module": "TopologyByExample.Theorems.QuasiRegular",
+    },
+    {
+        "id": "surjection-feebly-compact",
+        "relation": "surjects",
+        "map_quals": _mq(),
+        "premise_prop": "feebly-compact",
+        "conclusion_prop": "feebly-compact",
+        "lean_term": "TopologyByExample.FeeblyCompactSpace.dense_image hp hf hsurj.denseRange",
+        "lean_module": "TopologyByExample.Theorems.FeebleCompactness",
     },
     {
         "id": "hereditary-t1",
@@ -998,6 +1116,26 @@ CONCRETE_RELATIONS: tuple[dict[str, Any], ...] = (
         ),
         "lean_module": "TopologyByExample.Spaces.StoneCechRemainder",
         "note": "The principal ultrafilters form a proper open dense copy of ℕ in βℕ.",
+    },
+    {
+        "id": "particular-point-open-point",
+        "relation": "embeds",
+        "source": "one-point-space",
+        "target": "particular-point-countable",
+        "embed_quals": {**_eq(open_=True, dense=True), "proper": True},
+        "lean_proof": "TopologyByExample.ClosedExtension.newPointEmbedding (0 : ℕ)",
+        "lean_module": "TopologyByExample.Operators.ClosedExtensionSingletons",
+        "note": "Every nonempty open set contains the particular point, which is open and dense.",
+    },
+    {
+        "id": "particular-point-closed-point",
+        "relation": "embeds",
+        "source": "one-point-space",
+        "target": "particular-point-countable",
+        "embed_quals": {**_eq(closed=True), "nowhere_dense": True, "proper": True},
+        "lean_proof": "TopologyByExample.ClosedExtension.oldPointEmbedding (0 : ℕ)",
+        "lean_module": "TopologyByExample.Operators.ClosedExtensionSingletons",
+        "note": "An ordinary point is closed and nowhere dense in the particular point topology.",
     },
     {
         "id": "sierpinski-open-point",

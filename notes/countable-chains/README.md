@@ -1,7 +1,34 @@
 # Countable hereditarily connected Alexandrov T₀ spaces
 
-Status: complete. The exclusions are proved in Lean and recorded in `content/theorems/`, and each of the 85 remaining
-profiles is realised by a recorded space whose values are proved in Lean (22 December 2026).
+The classification of 22 December 2026 gives 85 profiles. It now extends to
+393 of the 394 properties. Each of the 85 profiles has a witness with
+**all 394 signs** known. The sole extra coordinate that can still split a
+profile is whether the topology is countable.
+
+## Counting cuts
+
+With CH as in the original enumeration, the full theory allows 141
+profiles. The [56 remaining cases](cut-gaps.csv) ask for the indicated
+space’s other 393 signs together with uncountably many open sets. These
+are gaps in the classification. Satisfiability of the implications alone
+does not establish that a space exists.
+
+* [Upper sets of the rational chain](../../content/spaces/rational-upper-sets/countably-many-open-sets.md)
+  number exactly the continuum. In fact a [homogeneous chain without the Scott
+  topology](../../content/theorems/homogeneous-alexandrov-chain-countable-opens-scott.md)
+  contains a rational suborder.
+* The [ordered sums of blocks](../../content/families/ordered-sums-of-blocks/values/countably-many-open-sets.md)
+  have countably many cuts. An upper set that splits an integer block has
+  a least member. The other upper sets come from the order of the blocks.
+* There are countably many opens under [quasi-sobriety](../../content/theorems/countable-quasi-sober-hereditarily-connected-countable-opens.md),
+  the [fixed-point property](../../content/theorems/countable-alexandrov-chain-fixed-point-countable-opens.md),
+  or [finitely many orbits and countably many automorphisms](../../content/theorems/countable-alexandrov-chain-finite-orbits-countable-opens.md).
+  [Noetherian spaces with countable $k$-network](../../content/theorems/noetherian-countable-k-network-imply-countable-opens.md)
+  also have countably many opens.
+
+The test [enumerates every coordinate](../../tests/test_countable_chains.py),
+compares the full assignments with complete examples and the indicated
+gaps, and checks that the 393-property projection is still exact.
 
 ## Why this assignment
 
@@ -40,7 +67,7 @@ rows. The other four follow there from the remaining theorems, and leaving out a
 - `hereditarily-connected-alexandrov-quasi-sober-implies-artinian`
 - `hereditarily-connected-finite-cantor-bendixson-rank-implies-finite`
 
-`tests/test_countable_chains.py` checks that the allowed rows are exactly the profiles of the recorded spaces.
+The test still checks this equality on the original vocabulary as part of the larger projection.
 
 The Lean is in `CountableChainOrbits`, `CountableChainOrders` and `CountableChainSpaces` under
 `lean/TopologyByExample/Theorems/`. The central fact is that in a countable linear order with countably many
@@ -157,4 +184,5 @@ min = `compact`; max = `has-generic-point`; S = `scott`; WO = `noetherian`; RWO 
 | · | · | · | · | · | · | · | · | · | · | 1 | · | · | · | · | `ordered-sum-wz-times-integers` |
 | · | · | · | · | · | · | · | · | · | · | · | · | 1 | 1 | · | `ordered-sum-w-times-integers` |
 
-This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This note was written by Claude (Anthropic's AI model) and extended by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

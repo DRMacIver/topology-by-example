@@ -1,25 +1,25 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-22",
+  "generated": "2026-12-27",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11692,
-  "total_modules": 78,
+  "total_problems": 11693,
+  "total_modules": 79,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 969,
-      "B": 5555,
+      "B": 5556,
       "C": 5072
     },
     "by_logical_type": {
       "Type C (Consistency)": 892,
-      "Type A (ZFC)": 10685,
+      "Type A (ZFC)": 10686,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4851,
+      "literature": 4852,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -29,12 +29,12 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 632,
       "Wave 1 (OPIT I & II)": 1174,
       "Wave 3 (Monographs)": 1026,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1383
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1384
     },
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1135
+        "count": 1136
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -462,6 +462,11 @@
       "CantorManifoldKernel": {
         "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
         "lean_module": "TopologyByExample.OpenProblems.CantorManifoldKernel",
+        "count": 1
+      },
+      "StrictExtent": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.StrictExtent",
         "count": 1
       }
     }
@@ -1450,9 +1455,9 @@
     {
       "source_id": "spm-bulletin-18",
       "title": "SPM Bulletin 18",
-      "problems_cited": 3,
+      "problems_cited": 4,
       "status": "mined-cited",
-      "note": "3 open problem(s) directly formalized and cited from this source."
+      "note": "4 catalogue statements refer to this source, including the strict comparison with the extent in Section 2.10."
     },
     {
       "source_id": "spm-bulletin-19",
@@ -31419,9 +31424,9 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 85,
       "tier": "B",
-      "statement_prose": "Is every Q-set linearly orderable?",
+      "statement_prose": "Is every metrizable space in which every subset is a G_δ linearly orderable?",
       "standing_assumptions": [
-        "Q-set (uncountable separable metrizable space with all subsets G_delta)"
+        "Metrizable space with every subset G_delta"
       ],
       "origin_authors": [
         "T. Przymusiński"
@@ -87926,7 +87931,7 @@
       "source_id": "spm-bulletin-18",
       "locator": "Section 2.10",
       "axioms_or_forcing_note": "ZFC question on resolvability of regular spaces.",
-      "status_notes": "Open in SPM Bulletin Issue 18.",
+      "status_notes": "The catalogue asks for the non-strict comparison with extent. A countable crowded regular irresolvable space refutes it. The question in SPM Bulletin 18, §2.10 uses the least successor cardinal omitted by closed discrete sets. Its strict extent comparison is recorded separately as TBE-OP-11743.",
       "rank": 2993,
       "id": "TBE-OP-2993"
     },
@@ -335660,6 +335665,41 @@
       "difficulty": "D3",
       "difficulty_reason": "The prescribed map selects wherever zero fails, and the constant zero map selects on the complementary set. Continuity across their common boundary is the obstacle. The general closed convex values need not be compact, so the compact-valued selection theorem in §2.3 does not suffice.",
       "bounty": 60
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.StrictExtent.omegaResolvableAboveExtent",
+      "lean_module": "TopologyByExample.OpenProblems.StrictExtent",
+      "lean_file": "lean/TopologyByExample/OpenProblems/StrictExtent.lean",
+      "lean_line": 34,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Countable resolvability above the extent",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is every regular Hausdorff space in which every nonempty open set has cardinality strictly greater than the extent ω-resolvable?",
+      "standing_assumptions": [
+        "Regular Hausdorff spaces",
+        "Extent has the infinite floor."
+      ],
+      "origin_authors": [
+        "István Juhász",
+        "Lajos Soukup",
+        "Zoltán Szentmiklóssy"
+      ],
+      "source_id": "spm-bulletin-18",
+      "locator": "Section 2.10, the proposed weakening of the second inequality.",
+      "axioms_or_forcing_note": "An infinite cardinal must bound the size of every closed discrete subset and be strictly smaller than the size of every nonempty open subset.",
+      "status_notes": "A formalisation target with a published affirmative answer. Juhász, Soukup and Szentmiklóssy give the implication in Theorem 3.1 of Regular spaces of small extent are ω-resolvable. The strict inequality excludes the countable example for TBE-OP-2993.",
+      "rank": 11696,
+      "id": "TBE-OP-11743",
+      "follow_up_to": "TBE-OP-2993",
+      "literature_search": "We checked SPM Bulletin 18, §2.10 (https://arxiv.org/abs/math/0609401), the definition of the first omitted successor in Resolvability of spaces having small spread or extent (https://arxiv.org/abs/math/0609091), and Theorem 3.1 in https://arxiv.org/abs/1311.1719.",
+      "difficulty": "D2",
+      "difficulty_reason": "The published proof proceeds by cardinal induction and passes from finite families of disjoint dense sets to a countable family. Formalising the inductive construction remains substantial.",
+      "bounty": 30
     }
   ],
   "legacy_points": {

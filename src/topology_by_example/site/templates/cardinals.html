@@ -27,6 +27,19 @@ and filter the {{ t.ledger.rows|length }} candidates by order or hypothesis.</p>
 Two further bounds use a maximum.
 {{ cf.proof(t.namespace ~ "piWeight_eq_max_density_piCharacter", "πw = max(d, πχ)") }} and
 {{ cf.proof(t.namespace ~ "weight_le_max_card_character", "w ≤ max(ℵ₀, |X|, χ)") }}.</p>
+<p>The diagonal degree Δ and regular diagonal degree rΔ measure how many open
+neighbourhoods single out the diagonal. For rΔ we intersect their closures.
+The inequalities {{ cf.proof(t.namespace ~ "pseudocharacter_le_diagonalDegree", "ψ ≤ Δ") }}
+in T₁ spaces and {{ cf.proof(t.namespace ~ "closedPseudocharacter_le_regularDiagonalDegree", "ψc ≤ rΔ") }}
+in Urysohn spaces follow by fixing one coordinate.
+In a functionally Hausdorff space
+{{ cf.proof(t.namespace ~ "regularDiagonalDegree_le_iWeight", "rΔ ≤ iw") }} and
+{{ cf.proof(t.namespace ~ "iWeight_le_networkWeight", "iw ≤ nw") }}.
+On compact Hausdorff spaces
+{{ cf.proof(t.namespace ~ "weight_le_diagonalDegree", "w ≤ Δ") }},
+so Δ, rΔ, iw, nw and w coincide.</p>
+<p>The degree Lδ uses covers by Gδ sets. If every point is a Gδ, the singleton cover gives
+{{ cf.proof(t.namespace ~ "gdeltaLindelofDegree_of_gdeltaPoints", "Lδ = max(ℵ₀, |X|)") }}.</p>
 <h2 id="symbols">Reading the values</h2>
 <p>Some exact values are expressed using cardinal arithmetic or a specified ultrafilter.
 For example, ℵ₁ ≤ 𝔡 ≤ 𝔠, and CH gives 𝔡 = ℵ₁.
@@ -87,7 +100,7 @@ on ω₁ × ℕ. These values refer to those choices.</dd>
 <ul>
 {% for rule in t.conditional %}
 <li>{{ cf.function_link(rule.left, true) }} ≤ {{ cf.function_link(rule.right, true) }}
-for {% for g in rule.guards %}{{ site.link("property", g, root) }} {% endfor %}spaces
+for {% for g in rule.guards %}{{ site.literal_html(g.removeprefix("~"), not g.startswith("~"), root) }} {% endfor %}spaces
 ({{ cf.proof(t.namespace ~ rule.theorem, "proof") }})</li>
 {% endfor %}
 </ul>
@@ -176,16 +189,16 @@ These three values {{ cf.proof(t.namespace ~ "Unfloored.example_triple_iff", "fi
 <p>Each value counts the actual number required, even when it is zero.
 For a family the calculation refers to the finite example shown.
 A dash means that ψ is undefined outside T₁.</p>
-{{ controls("finite-grid", t.functions) }}
+{{ controls("finite-grid", t.unfloored_functions) }}
 <div class="table-scroll" role="region" aria-labelledby="finite-comparison" tabindex="0">
 <table id="finite-grid" class="detail cardinal-grid">
 <caption>Cardinal functions without the minimum of ℵ₀</caption>
-<thead><tr><th scope="col">Space</th>{% for k in t.functions %}<th scope="col">{{ cf.function_link(k, true) }}</th>{% endfor %}</tr></thead>
+<thead><tr><th scope="col">Space</th>{% for k in t.unfloored_functions %}<th scope="col">{{ cf.function_link(k, true) }}</th>{% endfor %}</tr></thead>
 <tbody>
 {% for sid in site.space_order if sid in t.unfloored %}
 {% set raw = t.unfloored[sid] %}
 <tr data-order="{{ raw.comparisons() }}"><th scope="row">{{ cf.space_name(sid) }}</th>
-{% for k in t.functions %}<td>{% if raw.values[k] is none %}<span title="Requires T₁">—</span>{% else %}<a href="{{ root }}{{ site.href('space', sid, 'cardinal-' ~ k) }}">{{ raw.values[k] }}</a>{% endif %}</td>{% endfor %}</tr>
+{% for k in t.unfloored_functions %}<td>{% if raw.values[k] is none %}<span title="Requires T₁">—</span>{% else %}<a href="{{ root }}{{ site.href('space', sid, 'cardinal-' ~ k) }}">{{ raw.values[k] }}</a>{% endif %}</td>{% endfor %}</tr>
 {% endfor %}
 </tbody></table>
 </div>
