@@ -1944,6 +1944,24 @@
   year: 2003
   series: Encyclopedia of Mathematics and its Applications, vol. 93
   publisher: Cambridge University Press, Cambridge
+- id: tall-2011-productively
+  kind: reference
+  authors: [Franklin D. Tall]
+  title: Productively Lindelöf spaces may all be D
+  year: 2011
+  publisher: arXiv
+  edition: arXiv preprint 1104.2794v1
+  url: https://arxiv.org/abs/1104.2794v1
+
+- id: tall-tsaban-2011-productively
+  kind: reference
+  authors: [Franklin D. Tall, Boaz Tsaban]
+  title: On productively Lindelöf spaces
+  year: 2011
+  publisher: arXiv
+  edition: arXiv preprint 1104.1759v1
+  url: https://arxiv.org/abs/1104.1759v1
+
 - id: tao-2011-gleason
   kind: reference
   authors: [Terence Tao]
