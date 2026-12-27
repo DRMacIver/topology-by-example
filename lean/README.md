@@ -87,6 +87,17 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 * `Theorems/CompletelyBaireCriteria` treats closed subspaces using
   well-filteredness and the nodec property. `Spaces/RealDirectSumVolterra`
   separates two dense Gδ sets by the sign of the last nonzero coordinate.
+* `Theorems/RegularGDeltaSequences`, `ClosedPseudocharacterCompact` and
+  `ClosedPseudocharacterSequences` use pointwise tests to improve compactness
+  and convergence. `FeebleRegularDiagonal`, `RegularDiagonalSemiregularization`
+  and `SmallDiagonalLindelofOrder` use diagonal tests in the square.
+  `Spaces/StoneanSmallDiagonal` gives a counterexample using coordinate flips.
+* `Theorems/CompletelyBairePieces`, `CantorCubes`, `CantorInPSpaces`,
+  `DiscreteBetaNat` and `DeltaSetSpaceFibres` provide subspace and mapping
+  results. `Operators/BairePointExtensions`, `BaireCopies`, `DeltaSetSpacePoints`
+  and `DeltaSetSpaceCopies` apply these criteria to the extensions.
+* `Spaces/OrdinalDiscreteCovers`, `ClosedIncidenceCycles`, `ThreeColourDelta`
+  and `ArithProgSuperconnected` supply individual examples.
 
 ### Quadratic dynamics and plane continua
 

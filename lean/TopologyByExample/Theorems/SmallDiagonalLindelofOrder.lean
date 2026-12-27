@@ -158,4 +158,3 @@ theorem secondCountable_of_orderable (ho : ∃ o : LinearOrder X, @OrderTopology
     exact isOpen_iUnion fun d ↦ isOpen_iUnion fun hd ↦ .basic _ <| .inr <| mem_image_of_mem _ hd.1
 
 end TopologyByExample.SmallDiagonal
-
