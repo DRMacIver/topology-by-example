@@ -50,4 +50,7 @@ theorem small_weight (h : D.width ≤ 𝔠) : WeightAtMostContinuum D.Space :=
 theorem large_weight (h : 𝔠 < D.width) : ¬ WeightAtMostContinuum D.Space :=
   fun hw ↦ h.not_ge (D.weight_eq.ge.trans (weight_le_continuum_iff.mpr hw))
 
+theorem large_density (h : 𝔠 < D.width) : ¬ density D.Space ≤ 𝔠 :=
+  fun hd ↦ h.not_ge (D.density_eq.ge.trans hd)
+
 end TopologyByExample.FiniteTests.Data
