@@ -29,8 +29,9 @@ namespace TopologyByExample
 
 variable {c z : ℂ} {R : ℝ}
 
-/-- A starting point with bounded orbit bounds the parameter itself. -/
-theorem norm_parameter_le_of_mem_filledJuliaSet (hz : z ∈ filledJuliaSet c) :
+/-- Passing the escape test at time two already bounds the parameter. -/
+theorem norm_parameter_le_of_second_iterate
+    (hh : ‖(quadraticMap c)^[2] z‖ ≤ max 2 ‖c‖) :
     ‖c‖ ≤ max 8 (2 * ‖z‖ ^ 2) := by
   by_contra! hn
   obtain ⟨h₀, h₁⟩ := max_lt_iff.mp hn
@@ -39,7 +40,6 @@ theorem norm_parameter_le_of_mem_filledJuliaSet (hz : z ∈ filledJuliaSet c) :
     rw [show w ^ 2 + c - c = w ^ 2 by ring] at h
     exact h
   have he := hle (quadraticMap c z)
-  have hh := mem_filledJuliaSet_iff.mp hz 2
   change ‖quadraticMap c (quadraticMap c z)‖ ≤ _ at hh
   rw [max_eq_right (by linarith : 2 ≤ ‖c‖)] at hh
   rw [norm_pow] at he
@@ -48,6 +48,11 @@ theorem norm_parameter_le_of_mem_filledJuliaSet (hz : z ∈ filledJuliaSet c) :
   change ‖c‖ ≤ ‖quadraticMap c z‖ + ‖z‖ ^ 2 at ht
   have hlow : ‖c‖ / 2 < ‖quadraticMap c z‖ := by linarith
   nlinarith [sq_lt_sq₀ (by positivity : 0 ≤ ‖c‖ / 2) (norm_nonneg (quadraticMap c z)) |>.mpr hlow]
+
+/-- A starting point with bounded orbit bounds the parameter itself. -/
+theorem norm_parameter_le_of_mem_filledJuliaSet (hz : z ∈ filledJuliaSet c) :
+    ‖c‖ ≤ max 8 (2 * ‖z‖ ^ 2) :=
+  norm_parameter_le_of_second_iterate (mem_filledJuliaSet_iff.mp hz 2)
 
 /-- A sufficiently large parameter forces the entire filled set
 outside an arbitrary disc. -/
