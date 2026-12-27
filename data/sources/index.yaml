@@ -1042,6 +1042,46 @@
     maximal almost-disjoint family slicing argument. The basic construction
     is in ZFC; the separate homogeneous modification in Section 9 assumes a=c.
 
+- id: banakh-guran-protasov-permutation-topologies
+  kind: reference
+  authors:
+  - Taras Banakh
+  - Igor Guran
+  - Igor Protasov
+  title: Algebraically determined topologies on permutation groups
+  year: 2012
+  journal: Topology and its Applications
+  volume: '159'
+  number: '9'
+  pages: 2258–2268
+  doi: 10.1016/j.topol.2012.04.010
+  url: https://arxiv.org/abs/1201.0087v4
+
+- id: gruenhage-michael-tanaka-determining-covers
+  kind: reference
+  authors:
+  - Gary Gruenhage
+  - Ernest Michael
+  - Yoshio Tanaka
+  title: Spaces determined by point-countable covers
+  year: 1984
+  journal: Pacific Journal of Mathematics
+  volume: '113'
+  number: '2'
+  pages: 303–332
+  doi: 10.2140/pjm.1984.113.303
+  url: https://msp.org/pjm/1984/113-2/pjm-v113-n2-p04-p.pdf
+- id: tanaka-determining-covers-and-covering-properties
+  kind: reference
+  authors:
+  - Yoshio Tanaka
+  title: Determining covers, and covering properties
+  year: 2007
+  journal: RIMS Kôkyûroku
+  volume: '1531'
+  pages: 94–107
+  url: https://hdl.handle.net/2433/58934
+
 - id: balogh-1996-dowker
   kind: reference
   authors: [Zoltán T. Balogh]
