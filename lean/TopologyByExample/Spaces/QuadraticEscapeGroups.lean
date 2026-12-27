@@ -10,15 +10,17 @@ public import TopologyByExample.Theorems.ComplexDynamics.EscapeHomology
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.OpenHomotopyCountability
 import TopologyByExample.Theorems.ComplexDynamics.QuadraticGraph
-import TopologyByExample.Theorems.CurveGroups
+import TopologyByExample.Theorems.CountableHomology
+public import TopologyByExample.Theorems.ComplexDynamics.EscapeTori
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
-# Countable groups and the first Betti number of the escaping pairs
+# Countable groups and two Betti numbers of the escaping pairs
 
 The winding numbers and the countability argument for open sets match exactly.
-Both integral and rational first homology have countably infinite rank.
+Both first and second homology have countably infinite rank for every countable
+nonzero commutative coefficient ring.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -53,34 +55,47 @@ theorem not_finitelyGeneratedFundamentalGroupSpace :
   obtain ⟨x⟩ := nonempty
   exact fun h ↦ not_fg_fundamental_group_escape x (h.out x)
 
-/-- The upper and lower bounds on rank agree for every coefficient ring
-for which the first homology is countable. -/
-theorem rank_first_homology (R : Type) [CommRing R] [Nontrivial R]
-    [Countable (SingularHomology R QuadraticEscapePairs 1)] :
-    Module.rank R (SingularHomology R QuadraticEscapePairs 1) = ℵ₀ := by
-  obtain ⟨u, _, h⟩ := split_first_homology_escape R
+/-- All degrees are countable with countable coefficients. -/
+theorem countable_homology (R : Type) [CommRing R] [Countable R] (n : ℕ) :
+    Countable (SingularHomology R QuadraticEscapePairs n) :=
+  countable_singularHomology_of_isOpen R isClosed_graph_filledJuliaSet.isOpen_compl n
+
+/-- Countability in degree one. -/
+theorem countable_first_homology : Countable (SingularHomology ℤ QuadraticEscapePairs 1) :=
+  countable_homology ℤ 1
+
+/-- Sharp rank bounds from the independent circles and tori. -/
+theorem rank_homology (R : Type) [CommRing R] [Nontrivial R] [Countable R] {n : ℕ}
+    (hn : n = 1 ∨ n = 2) : Module.rank R (SingularHomology R QuadraticEscapePairs n) = ℵ₀ := by
+  have hs : ∃ u : (ℕ →₀ R) →ₗ[R] SingularHomology R QuadraticEscapePairs n,
+      ∃ v : SingularHomology R QuadraticEscapePairs n →ₗ[R] (ℕ →₀ R), LeftInverse v u := by
+    rcases hn with rfl | rfl
+    · exact split_first_homology_escape R
+    exact split_second_homology_escape R
+  obtain ⟨u, _, h⟩ := hs
+  have := countable_homology R n
   refine le_antisymm ((rank_le_card _ _).trans mk_le_aleph0) ?_
   simpa only [rank_finsupp_self', mk_nat] using u.rank_le_of_injective h.injective
 
-/-- First homology is countable by abelianisation. -/
-theorem countable_first_homology : Countable (SingularHomology ℤ QuadraticEscapePairs 1) := by
-  obtain ⟨x⟩ := nonempty
-  have := pathConnectedSpace
-  have := mk_le_aleph0_iff.mp (cardinal_fundamentalGroup x).le
-  exact countable_firstHomology_of_countable_fundamentalGroup x
+/-- Winding detects the exact rank of first homology. -/
+theorem rank_first_homology (R : Type) [CommRing R] [Nontrivial R] [Countable R] :
+    Module.rank R (SingularHomology R QuadraticEscapePairs 1) = ℵ₀ :=
+  rank_homology R (Or.inl rfl)
 
 /-- The integral group has rank exactly aleph zero. -/
 theorem rank_first_homology_int :
-    Module.rank ℤ (SingularHomology ℤ QuadraticEscapePairs 1) = ℵ₀ := by
-  have := countable_first_homology
-  exact rank_first_homology ℤ
+    Module.rank ℤ (SingularHomology ℤ QuadraticEscapePairs 1) = ℵ₀ :=
+  rank_first_homology ℤ
 
 /-- The first Betti number is countably infinite. -/
 theorem rank_first_homology_rat :
-    Module.rank ℚ (SingularHomology ℚ QuadraticEscapePairs 1) = ℵ₀ := by
-  have := countable_first_homology
-  have := countable_rat_homology_of_integral (X := QuadraticEscapePairs) 0
-  exact rank_first_homology ℚ
+    Module.rank ℚ (SingularHomology ℚ QuadraticEscapePairs 1) = ℵ₀ :=
+  rank_first_homology ℚ
+
+/-- The second Betti number is countably infinite too. -/
+theorem rank_second_homology_rat :
+    Module.rank ℚ (SingularHomology ℚ QuadraticEscapePairs 2) = ℵ₀ :=
+  rank_homology ℚ (Or.inr rfl)
 
 /-- Integral homology fails finite generation already in degree one. -/
 theorem not_finitelyGeneratedHomologySpace :
