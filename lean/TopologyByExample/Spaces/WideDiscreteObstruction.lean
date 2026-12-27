@@ -5,15 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.UncountablePowerNotD
 public import TopologyByExample.Spaces.WideDiscretePadding
 public import TopologyByExample.Spaces.RankedSupportSize
 public import TopologyByExample.Theorems.DowkerTransfers
 public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
-# Non-D products indexed by sets at least as large as the continuum
+# Uncountable powers without the D-property
 
-The failure of the D-property is inherited upwards along closed embeddings.
+The failure of the D-property is inherited upwards along closed embeddings. The space of
+ranked supports also embeds as a closed subspace once there are continuum many factors.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -46,18 +48,14 @@ theorem ranked (hi : 𝔠 ≤ #I) :
     RankedSupports.labels_le_continuum hi
 
 /-- A closed copy of the discrete naturals in each factor suffices. -/
-theorem not_d {g : ℕ → Y} (hg : IsClosedEmbedding g) (hi : 𝔠 ≤ #I) :
+theorem not_d [Uncountable I] {g : ℕ → Y} (hg : IsClosedEmbedding g) :
     ¬ VanDouwenDSpace (I → Y) := by
-  obtain ⟨f, hf⟩ := ranked hi
   have he : IsClosedEmbedding (fun x : I → ℕ ↦ fun i ↦ g (x i)) :=
     IsClosedEmbedding.piMap fun _ ↦ hg
-  exact fun h ↦ RankedSupports.not_vanDouwenDSpace (h.of_closedEmbedding (he.comp hf))
+  exact fun h ↦ naturals (h.of_closedEmbedding he)
 
-theorem naturals (hi : 𝔠 ≤ #I) : ¬ VanDouwenDSpace (I → ℕ) :=
-  not_d IsClosedEmbedding.id hi
-
-theorem reals (hi : 𝔠 ≤ #I) : ¬ VanDouwenDSpace (I → ℝ) := by
+theorem reals [Uncountable I] : ¬ VanDouwenDSpace (I → ℝ) := by
   have he : Isometry ((↑) : ℕ → ℝ) := Isometry.of_dist_eq fun a b ↦ by simp [Nat.dist_eq]
-  exact not_d he.isClosedEmbedding hi
+  exact not_d he.isClosedEmbedding
 
 end TopologyByExample.WideDiscrete

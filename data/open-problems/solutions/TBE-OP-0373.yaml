@@ -1,23 +1,18 @@
 problem_id: TBE-OP-0373
-resolution: consistent
-side: consistent_not
+resolution: literature_resolution
+side: disproved
 date: '2026-12-27'
 contributor: David R. MacIver
 github: DRMacIver
-agent: Codex
-model: GPT-6
-points: 90
-lean_declaration: TopologyByExample.OpenProblems.Resolved.WideDiscrete.under_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WideDiscrete.op0373
 notes: >-
-  Under CH the real power at the first uncountable cardinal contains
-  a closed copy of the Lindelöf non-D space of ranked supports.
-  For any Lindelöf subspace of a product of at most continuum many
-  countable discrete factors, add a natural-number coordinate for
-  each unrealizable countable list of coordinate prescriptions. Its
-  value is the first index of disagreement. Lindelöfness allows every
-  point missing from the original projection to be excluded by some
-  such test. This gives a closed embedding using at most continuum
-  many positions. The D-property is closed-hereditary. The proof
-  applies in ZFC to every power with at least continuum many factors.
-  It leaves the first uncountable power under failure of CH open.
+  No, in ZFC. Y. Hirata and Y. Yajima, On the D-property of certain
+  products, Topology Appl. 195 (2015), 297–311, proved that the power of the
+  discrete naturals with ω₁ coordinates is not a D-space. This is reported
+  by H. A. Barriga-Acosta and P. M. Gartside, arXiv:2111.10482, p. 8, whose
+  proof of Proposition 17 is adapted here. The 2015 paper itself was not
+  read. That power is a closed subspace of the power of the real line, and
+  the D-property passes to closed subspaces.

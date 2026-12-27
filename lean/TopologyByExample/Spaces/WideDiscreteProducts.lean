@@ -43,10 +43,10 @@ theorem subproduct (x : ∀ i, X i) (p : I → Prop) (hd : VanDouwenDSpace (∀ 
     exact isClosed_singleton.preimage continuous_snd
   exact hd.of_closedEmbedding (e.symm.isClosedEmbedding.comp hg)
 
-/-- In a nonempty product with the D-property, fewer than continuum
-many factors can be noncompact. -/
+/-- In a nonempty product with the D-property, at most countably many
+factors are noncompact. -/
 theorem few (x : ∀ i, X i) (hd : VanDouwenDSpace (∀ i, X i)) :
-    #{i // ¬CompactSpace (X i)} < 𝔠 := by
+    Countable {i // ¬CompactSpace (X i)} := by
   classical
   let J := {i // ¬CompactSpace (X i)}
   have h (i : J) : ∃ f : ℕ → X i, IsClosedEmbedding f :=
@@ -55,7 +55,9 @@ theorem few (x : ∀ i, X i) (hd : VanDouwenDSpace (∀ i, X i)) :
   have hJ := subproduct x (fun i ↦ ¬CompactSpace (X i)) hd
   have g : IsClosedEmbedding (fun t : J → ℕ ↦ fun i ↦ f i (t i)) :=
     IsClosedEmbedding.piMap hf
-  exact lt_of_not_ge fun hi ↦ naturals (I := J) hi (hJ.of_closedEmbedding g)
+  by_contra hn
+  have : Uncountable J := not_countable_iff.mp hn
+  exact naturals (hJ.of_closedEmbedding g)
 
 /-- A countable product of metrizable spaces times a compact product
 is D. -/
@@ -73,11 +75,9 @@ theorem many_compact [∀ i, MetrizableSpace (X i)]
     exact VanDouwenDSpace.of_symmetrizable
   exact (hg.prod_compact (Y := ∀ i : K, X i)).of_closedEmbedding e.isClosedEmbedding
 
-/-- Under CH this characterizes all nonempty products of metrizable factors. -/
-theorem under_ch [∀ i, MetrizableSpace (X i)] (x : ∀ i, X i) (ch : continuum.{0} = ℵ₁) :
-    VanDouwenDSpace (∀ i, X i) ↔ Countable {i // ¬CompactSpace (X i)} := by
-  refine ⟨fun hd ↦ ?_, many_compact⟩
-  have h := few x hd
-  rwa [ch, lt_aleph_one_iff, mk_le_aleph0_iff] at h
+/-- This characterizes all nonempty products of metrizable factors. -/
+theorem metrizable_iff [∀ i, MetrizableSpace (X i)] (x : ∀ i, X i) :
+    VanDouwenDSpace (∀ i, X i) ↔ Countable {i // ¬CompactSpace (X i)} :=
+  ⟨few x, many_compact⟩
 
 end TopologyByExample.WideDiscrete

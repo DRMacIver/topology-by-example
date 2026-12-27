@@ -74,14 +74,12 @@ hold precisely when $|I|<\mathfrak b$.
 
 The product is [realcompact](values/realcompact.md) and
 [nowhere locally compact](values/nowhere-locally-compact.md).
-It fails [pseudonormality](values/not-pseudonormal.md) and
+It fails the [D-property](values/not-van-douwen-d-space.md),
+[pseudonormality](values/not-pseudonormal.md) and
 [countable metacompactness](values/not-countably-metacompact.md).
 For $|I|\ge\mathfrak c$ it contains
 [a copy of $\beta\mathbb N$](values/contains-beta-nat.md) and
 [a closed discrete set of size $\mathfrak c$](values/closed-discrete-continuum.md).
-It also [fails the D-property](values/not-van-douwen-d-space.md).
-In particular, under the [continuum hypothesis](../../axioms/ch.md),
-[$\mathbb R^{\omega_1}$ is not a D-space](results/under-ch.md).
 
 For every locally compact factor the power is
 [strongly Choquet](values/strongly-choquet.md).

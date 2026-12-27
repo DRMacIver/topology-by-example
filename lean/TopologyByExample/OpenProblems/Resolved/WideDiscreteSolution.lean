@@ -11,11 +11,11 @@ public import TopologyByExample.Spaces.WideDiscreteObstruction
 /-!
 # The D-property of the first uncountable power of the real line
 
-Under the continuum hypothesis the closed ranked-support example
-fits inside the power at the first uncountable cardinal.
+The power of the discrete naturals with `ω₁` coordinates is not a D-space, by a theorem
+of Hirata and Yajima. It is a closed subspace of the power of the real line.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -24,11 +24,13 @@ namespace TopologyByExample.OpenProblems.Resolved.WideDiscrete
 
 open Cardinal
 
-/-- TBE-OP-0373, negative consistency direction. -/
-theorem under_ch (ch : continuum.{0} = aleph 1) :
-    ¬QagtPartQ2.TkachukRealPowerOmegaOneIsDSpace := by
-  apply TopologyByExample.WideDiscrete.reals (I := OrdinalCombinatorics.OmegaOne)
-  change continuum ≤ #(Ordinal.omega (0 + 1)).ToType
-  rw [mk_toType, Ordinal.card_omega, zero_add, ch]
+/-- TBE-OP-0373: the power of the real line with `ω₁` coordinates is not a D-space. -/
+theorem op0373 : ¬QagtPartQ2.TkachukRealPowerOmegaOneIsDSpace := by
+  have : Uncountable OrdinalCombinatorics.OmegaOne := by
+    apply aleph0_lt_mk_iff.mp
+    change ℵ₀ < #(Ordinal.omega (0 + 1)).ToType
+    rw [mk_toType, Ordinal.card_omega, zero_add]
+    exact aleph0_lt_aleph_one
+  exact TopologyByExample.WideDiscrete.reals (I := OrdinalCombinatorics.OmegaOne)
 
 end TopologyByExample.OpenProblems.Resolved.WideDiscrete

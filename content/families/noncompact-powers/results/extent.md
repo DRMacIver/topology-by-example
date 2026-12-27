@@ -1,6 +1,6 @@
 ---
 name: 'A closed discrete subset of size $\aleph_1$'
-order: 5
+order: 4
 status: lean
 lean: TopologyByExample.WideDiscrete.discrete_aleph_one
 ---

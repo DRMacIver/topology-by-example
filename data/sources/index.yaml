@@ -3861,3 +3861,21 @@
   number: 3
   pages: 201–207
   url: https://www.mathnet.ru/eng/rm3526
+
+- id: hirata-yajima-2015-d-products
+  kind: reference
+  authors: [Yasushi Hirata, Yukinobu Yajima]
+  title: On the D-property of certain products
+  year: 2015
+  journal: Topology and its Applications
+  volume: 195
+  pages: 297–311
+  doi: 10.1016/j.topol.2015.09.036
+
+- id: barriga-acosta-gartside-2021-d-products
+  kind: reference
+  authors: [Hector A. Barriga-Acosta, Paul M. Gartside]
+  title: Box and nabla products that are D-spaces
+  edition: arXiv preprint 2111.10482
+  year: 2021
+  url: https://arxiv.org/abs/2111.10482

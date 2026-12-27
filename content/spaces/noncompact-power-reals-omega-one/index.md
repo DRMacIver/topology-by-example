@@ -33,5 +33,4 @@ precisely under the continuum hypothesis. Its
 [$\alpha$-properties](alpha-4.md) depend on the bounding number.
 It is a [topological vector space](../../families/noncompact-powers/values/real-tvs-topology.md)
 and [strongly Choquet](../../families/noncompact-powers/values/strongly-choquet.md).
-Under the continuum hypothesis it
-[is not a D-space](../../families/noncompact-powers/results/under-ch.md).
+It [fails the D-property](../../families/noncompact-powers/values/not-van-douwen-d-space.md).

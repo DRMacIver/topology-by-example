@@ -51,13 +51,9 @@ theorem super_wide (hi : #I = 2 ^ 𝔠) : 𝔠 < #I :=
 theorem noncompact [NoncompactSpace X] : ¬CompactSpace X :=
   not_compactSpace_iff.mpr inferInstance
 
-theorem no_kernel [T1Space X] [NoncompactSpace X] (hi : 𝔠 ≤ #I) :
+theorem no_kernel [T1Space X] [NoncompactSpace X] [Uncountable I] :
     ¬VanDouwenDSpace (I → X) :=
-  fun h ↦ noncompact ((d_iff_compact hi).mp h)
-
-theorem ch_no_kernel [T1Space X] [NoncompactSpace X] [Uncountable I]
-    (ch : Cardinal.continuum.{0} = ℵ₁) : ¬VanDouwenDSpace (I → X) :=
-  no_kernel (ch.trans_le (aleph_one_le_iff.mpr aleph0_lt_mk))
+  fun h ↦ noncompact (d_iff_compact.mp h)
 
 theorem rational_zero : ZeroDimensionalSpace ℚ := inferInstance
 

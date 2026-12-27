@@ -13877,8 +13877,8 @@
       ],
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 44, p. 24",
-      "axioms_or_forcing_note": "ZFC. C_p(R^{omega_1}) is a D-space (being monotonically monolithic), whereas R^{omega_1} itself is open.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC. C_p(R^{omega_1}) is a D-space (being monotonically monolithic), whereas R^{omega_1} is not.",
+      "status_notes": "No, in ZFC. Hirata and Yajima (Topology Appl. 195 (2015), 297–311) proved that the power of the discrete naturals with omega_1 coordinates is not a D-space, and it is a closed subspace of R^{omega_1}.",
       "rank": 373,
       "id": "TBE-OP-0373"
     },

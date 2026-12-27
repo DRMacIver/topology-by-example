@@ -2,7 +2,7 @@
 value: false
 status: lean
 lean: TopologyByExample.WideDiscrete.no_kernel
-lean_proof: 'TopologyByExample.WideDiscrete.no_kernel (by rw [Cardinal.mk_set, Cardinal.mk_unitInterval]; exact (Cardinal.cantor _).le)'
+lean_proof: 'by have := TopologyByExample.WideDiscrete.uncountable_interval_sets; exact TopologyByExample.WideDiscrete.no_kernel'
 ---
 As in the [general power argument](../../families/noncompact-powers/values/not-van-douwen-d-space.md),
 a noncompact factor rules out the D-property. $\blacksquare$
