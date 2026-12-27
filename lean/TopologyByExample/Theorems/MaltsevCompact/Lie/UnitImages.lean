@@ -10,9 +10,9 @@ public import TopologyByExample.Theorems.MaltsevCompact.Lie.UnitSpan
 /-!
 # Images of matrix units on a chain
 
-Intervals and their adjoints give the off-diagonal images. Choose the
-diagonal images as negative partial sums of coroots minus the mean of
-all partial sums. Their sum vanishes and their consecutive differences
+Intervals and their adjoints give the off-diagonal images. Choose
+each diagonal image as the mean of all the partial sums of coroots
+minus the corresponding partial sum. Their sum vanishes and their consecutive differences
 recover the given coroots.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
