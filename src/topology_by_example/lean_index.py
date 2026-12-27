@@ -490,11 +490,13 @@ def parse_lean_file(
                 ns_line = f"namespace {rest}"
         m_ns = _NAMESPACE_RE.match(ns_line)
         if m_ns:
-            scope_stack.append(("namespace", m_ns.group(1), len(variables)))
+            # As in Lean, `namespace A.B` opens two scopes, so that a later `end B` leaves `A` open.
+            scope_stack.extend(("namespace", part, len(variables)) for part in m_ns.group(1).split("."))
             continue
         m_sec = _SECTION_RE.match(first_line)
         if m_sec:
-            scope_stack.append(("section", m_sec.group(1), len(variables)))
+            names = m_sec.group(1).split(".") if m_sec.group(1) else [None]
+            scope_stack.extend(("section", part, len(variables)) for part in names)
             continue
         m_end = _END_RE.match(first_line)
         if m_end:
@@ -504,9 +506,10 @@ def parse_lean_file(
                     _, _, prev_len = scope_stack.pop()
                     del variables[prev_len:]
                 else:
-                    # Pop down to matching name
-                    for k in range(len(scope_stack) - 1, -1, -1):
-                        if scope_stack[k][1] == target:
+                    # Pop down to the scopes with the matching names
+                    parts = target.split(".")
+                    for k in range(len(scope_stack) - len(parts), -1, -1):
+                        if [name for _, name, _ in scope_stack[k : k + len(parts)]] == parts:
                             prev_len = scope_stack[k][2]
                             del scope_stack[k:]
                             del variables[prev_len:]
