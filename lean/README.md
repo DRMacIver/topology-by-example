@@ -2717,6 +2717,14 @@ space), `CorkscrewSequences`, `ThomasCorkscrewSequences`, `SeparableCorkscrewSeq
 functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `SigmaLevels`,
 `HyperconnectedEuclideanUnion` and `UltrafilterFiniteSubsets`.
 
+## Countable-deletion refinements
+
+`Spaces.DeletionRefinements` collects the results on regular open sets,
+semiregular subspaces, selection principles and covering properties of
+`CountableDeletion X`. `Spaces.DeletionMooreProfile` treats Moore’s
+$L$-space and `Spaces.DeletionLuzin` applies the same operation to a
+condensed Luzin set.
+
 ## Refining the topology on βℕ by levels
 
 `Spaces.LevelRefinement` defines a refinement by an ideal of small sets.
