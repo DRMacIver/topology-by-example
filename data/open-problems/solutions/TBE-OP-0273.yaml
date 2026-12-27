@@ -1,21 +1,24 @@
 problem_id: TBE-OP-0273
-resolution: consistent
-date: "2026-12-27"
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.WatsonMetacompact.op0273
+resolution: literature_resolution
 side: consistent
-forcing_declaration: TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC
+date: "2026-12-27"
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WatsonMetacompact.op0273_of_martinsAxiom
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/347
 points: 90
 notes: >-
-  Diamond for stationary systems implies that every normal locally compact
-  Hausdorff meta-Lindelöf space is paracompact, which is stronger than the
-  statement asked. Compact neighbourhoods remove the countable-tightness
-  hypothesis from the regular-cardinal separation step. The same direction
-  also follows from Lucas Wiman's earlier proof of TBE-OP-3691 (pull request
-  #347, 10 December 2026), which derives the meta-Lindelöf statement from
-  MA(ℵ₁), together with the certificate for MA(ℵ₁). This establishes the
-  positive consistency direction only. The countermodel of Gruenhage and
-  Koszmider remains to be formalized.
+  MA(ℵ₁) implies that every normal locally compact Hausdorff meta-Lindelöf
+  space is paracompact, by G. Gruenhage and P. Koszmider, "The Arkhangel'skiĭ–Tall
+  problem under Martin's Axiom", Fund. Math. 149 (1996), 275–285. Lucas Wiman
+  proved this in Lean for TBE-OP-3691 (pull request #347, 10 December 2026),
+  and the metacompact case asked here is an immediate corollary, stated for
+  this award in a session directed by David R. MacIver. Credit goes to the
+  first proof. A later proof from diamond for stationary systems, by David R.
+  MacIver with Codex, is
+  TopologyByExample.OpenProblems.Solutions.WatsonMetacompact.op0273.
+  This establishes the positive consistency direction only. The countermodel
+  of Gruenhage and Koszmider remains to be formalized.
