@@ -117,6 +117,13 @@ theorem Covers.shrink {Z' : ZFSet.{u}} (h : Covers Q X r Z T n)
     (hZ : ∀ a, ZFSet.pair n a ∈ Z' → ZFSet.pair n a ∈ Z) : Covers Q X r Z' T n :=
   fun s hs hsr x hx v hv hvZ hsv ↦ h s hs hsr x hx v hv (hZ _ hvZ) hsv
 
+/-- Covering is transitive. -/
+theorem Covers.trans {T' : ZFSet.{u}} (h : Covers Q X r Z T n) (h' : Covers Q X r T T' n) :
+    Covers Q X r Z T' n := fun s hs hsr x hx v hv hvZ hsv ↦ by
+  obtain ⟨t, ht, hts, w, hw, hwT, htw⟩ := h s hs hsr x hx v hv hvZ hsv
+  obtain ⟨t', ht', htt, h⟩ := h' t ht (hts.trans hsr) x hx w hw hwT htw
+  exact ⟨t', ht', htt.trans hts, h⟩
+
 /-- Hitting a name passes to every name covering it. -/
 theorem HitName.covers (h : HitName Q X D r Z n) (hD : Table Q p X D)
     (hc : Covers Q X r Z T n) : HitName Q X D r T n := fun s hs hsr ↦ by

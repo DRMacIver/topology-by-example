@@ -45,38 +45,12 @@ theorem hasLaverProperty_of_finitelyDecisive {V : Set ZFSet.{u}} [TransitiveMode
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
 
-/-- The extension at a successor stage is a generic extension by the iterand, with the previous
-extension given by the restricted filter. -/
-theorem exists_split_restrict {γ : ZFSet.{u}} (hγ : γ ∈ κ) (hs : insert γ γ ∈ insert κ κ)
-    {J : Set ZFSet.{u}} (hJ : IsGeneric (P S hs) J) :
-    ∃ hK : IsGeneric (P S (ZFSet.mem_insert_of_mem κ hγ))
-        {p | p ∈ (P S (ZFSet.mem_insert_of_mem κ hγ)).P ∧ p ∈ J},
-      ∃ H, ∃ hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H,
-        (M.extend _ hJ).carrier = ((M.extend _ hK).extend _ hH).carrier := by
-  let s : CSIterSucc.Stage := ⟨M, _, S, γ, hγ, hs, _, hJ⟩
-  have hK : IsGeneric s.pre s.K :=
-    csIter_generic_restrict S (ZFSet.mem_insert_of_mem κ hγ) hs s.lo_subset hJ
-  obtain ⟨H, hH, h, -⟩ := split_full s hK rfl rfl
-  exact ⟨hK, H, hH, h⟩
-
-theorem extend_congr {R : ForcingPoset M.carrier} {G G' : Set ZFSet.{u}}
-    (hG : IsGeneric R G) (hG' : IsGeneric R G') (h : G = G') :
-    (M.extend _ hG).carrier = (M.extend _ hG').carrier := by
-  subst h; rfl
-
 private theorem laver_refl {β : ZFSet.{u}} (hβ hβ' : β ∈ insert κ κ) (h : β ⊆ β) :
     LaverBetween S hβ' hβ h := fun G hG ↦ by
   have he := extend_congr (csIter_generic_restrict S hβ' hβ h hG) hG
     (Set.ext fun p ↦ ⟨fun hp ↦ hp.2, fun hp ↦ ⟨hG.subset hp, hp⟩⟩)
   rw [he]
   exact .refl
-
-theorem restrict_restrict_filter {d k : ZFSet.{u}} {hd : d ∈ insert κ κ}
-    {hk : k ∈ insert κ κ} (hdk : d ⊆ k) (G : Set ZFSet.{u}) :
-    {p | p ∈ (P S hd).P ∧ p ∈ G} =
-      {p | p ∈ (P S hd).P ∧ p ∈ {p | p ∈ (P S hk).P ∧ p ∈ G}} :=
-  Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1, (lift_le hk hdk (.refl h.1)).mem_left, h.2⟩,
-    fun h ↦ ⟨h.1, h.2.2⟩⟩
 
 /-- **The Laver property in iterations.** In a proper countable support iteration whose iterands
 have the Laver property, the extension at any stage has the Laver property over the extension at

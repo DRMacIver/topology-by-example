@@ -32,11 +32,6 @@ namespace TopologyByExample.Forcing.ProperPreservation
 
 open TransitiveModel PPointLimit PartitionForcing
 
-/-- The names for relations between natural numbers and members of `X`. -/
-@[expose] noncomputable def names {V : Set ZFSet.{u}} [TransitiveModel V] (R : ForcingPoset V)
-    (X : ZFSet.{u}) : ZFSet.{u} :=
-  TransitiveModel.powersetIn V (ZFSet.prod ZFSet.omega (ZFSet.prod R.P X))
-
 section Relations
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
@@ -84,13 +79,6 @@ structure NClosed (N : ZFSet.{u}) (R Q : ForcingPoset V) (β D ρ σ X B : ZFSet
       NCand R Q D ρ X B (ν 2) (ν 3) (ν 4) (ν 6) q Z' ∧ NBig Q ρ X (ν 5) (ν 6) Z' (ν 7)
 
 variable {R Q : ForcingPoset V} {X B Z Z' T ρ σ D β : ZFSet.{u}}
-
-theorem names_mem (hX : X ∈ V) : names R X ∈ V :=
-  powersetIn_mem (prod_mem omega_mem (prod_mem R.P_mem hX))
-
-theorem Small.mem_names {A : ZFSet.{u} → ZFSet.{u} → Prop} (hX : X ∈ V) (h : Small R X A Z) :
-    Z ∈ names R X :=
-  (mem_powersetIn (prod_mem omega_mem (prod_mem R.P_mem hX))).mpr ⟨h.mem, h.sub⟩
 
 /-- A single parameter makes all operations available. -/
 theorem exists_nclosed (hβ : β ∈ V) (hX : X ∈ V) (hD : D ∈ V) (hB : B ∈ V) (hρ : ρ ∈ V)

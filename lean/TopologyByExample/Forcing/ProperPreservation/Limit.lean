@@ -39,42 +39,6 @@ section Names
 
 variable {M : CTM.{u}} {R : ForcingPoset M.carrier} {X Z Z' ρ σ θ N g : ZFSet.{u}} {c : ℕ → ℕ}
 
-/-- A set of triples is a name for a slalom if it describes one in every generic extension. -/
-theorem Small.of_bound (hc : Width M.carrier c ρ) (hX : X ∈ M.carrier) (hZ : Z ∈ M.carrier)
-    (hs : Z ⊆ ZFSet.prod ZFSet.omega (ZFSet.prod R.P X))
-    (h : ∀ G, IsGeneric R G → ∀ n, (slice (read G X Z) n).encard ≤ c n) :
-    Small R X (Narrow M.carrier ρ) Z := by
-  refine ⟨hZ, hs, fun n hn v hv ↦ ?_⟩
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  obtain ⟨G, hG, hvG⟩ := exists_generic M R hv
-  obtain ⟨y, hy, hyr⟩ := slice_mem (V := M.carrier) (T := read G X Z) hX read_sub
-    (Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top (ENat.natCast_ne_top _) (h G hG n)))
-  have hP := R.P_mem
-  have hle := definable_le R
-  have hyV := ((mem_powersetIn hX).mp hy).1
-  have hnV : zfNat.{u} n ∈ M.carrier := trans omega_mem hn
-  obtain ⟨w, hw, h' | ⟨x, -, hxy, u, hu, hZu, hwu⟩, hwv⟩ := hG.meets_definable_denseBelow hvG
-    (Q := fun w ↦ (∀ r ∈ R.P, R.Le r w → ∀ u ∈ R.P, ∀ x ∈ X,
-      ZFSet.pair (zfNat n) (ZFSet.pair u x) ∈ Z → R.Le r u → x ∈ y) ∨
-        ∃ x ∈ X, x ∉ y ∧ ∃ u ∈ R.P, ZFSet.pair (zfNat n) (ZFSet.pair u x) ∈ Z ∧ R.Le w u)
-    (by zfdef [hle]) (fun v hv _ ↦ by
-      by_cases h : ∀ r ∈ R.P, R.Le r v → ∀ u ∈ R.P, ∀ x ∈ X,
-          ZFSet.pair (zfNat n) (ZFSet.pair u x) ∈ Z → R.Le r u → x ∈ y
-      · exact ⟨v, hv, .refl hv, .inl h⟩
-      · push Not at h
-        obtain ⟨r, hr, hrv, u, hu, x, hx, hZ, hru, hxy⟩ := h
-        exact ⟨r, hr, hrv, .inr ⟨x, hx, hxy, u, hu, hZ, hru⟩⟩)
-  · refine ⟨w, hG.subset hw, hwv, y, hy, (narrow_iff hc hyV n).mpr ?_, h'⟩
-    exact (Set.encard_le_encard fun x hx ↦ (hyr x).mp hx).trans (h G hG n)
-  · exact (hxy ((hyr x).mpr ((mem_read hs).mpr ⟨u, hG.upward hw hu hwu, hZu⟩))).elim
-
-/-- Names for slaloms may be regarded as names of larger width. -/
-theorem Small.mono {d : ℕ → ℕ} (hc : Width M.carrier c ρ) (hd : Width M.carrier d σ)
-    (hcd : ∀ n, c n ≤ d n) (hX : X ∈ M.carrier) (h : Small R X (Narrow M.carrier ρ) Z) :
-    Small R X (Narrow M.carrier σ) Z :=
-  .of_bound hd hX h.mem h.sub fun _ hG n ↦
-    ((h.slim hc hX hG).bound n).trans (by exact_mod_cast hcd n)
-
 /-- The name `g` almost contains every name in `N` for a slalom of width `σ`. -/
 @[expose] def NCaptures (R : ForcingPoset M.carrier) (N X σ g : ZFSet.{u}) : Prop :=
   ∀ T ∈ N, Small R X (Narrow M.carrier σ) T → ∃ m : ℕ, ∀ n, m ≤ n → ∀ a,
@@ -269,17 +233,6 @@ theorem next_named (hdk : d ⊆ k) (hkl : k ⊆ l) (hD : Table (P S hβ) p X D)
       ((hZg _ (zfNat_mem_omega n)).below hrs)
     exact absurd ((le_max_right _ _).trans (hj n h)) (not_le.mpr hni)
 
-/-- Over a limit stage, a submodel containing the poset and an earlier stage `d` has a route
-starting at `d`. -/
-theorem exists_route_from (hp : CSIterAllProper M S) (hdβ : d ∈ β)
-    (hl : ∀ k ∈ β, insert k k ∈ β) (hm : Model M.carrier θ N) (hdN : d ∈ N)
-    (hpow : powersetIn M.carrier (P S hβ).P ∈ heredCardLtIn M.carrier θ)
-    (hP : (P S hβ).P ∈ N) (hL : (P S hβ).le ∈ N) :
-    ∃ w, LabelFusion.Route S hβ θ N w ∧ stage w 0 = d := by
-  obtain ⟨w, hw, hwf, h0, hi, hc⟩ := csIter_limit_cofinal_seq hm.mem hm.regular hm.omega hm.elem
-    (csIter_mem_M S hβ) (csIter_isOrdinal S hβ) hl hdβ hdN
-  exact ⟨w, ⟨hp, hm, hpow, hP, hL, hw, hwf, hi, hc⟩, h0⟩
-
 /-- Below every condition some name for a slalom is hit by a bounded table. -/
 theorem exists_hitName (hprop : CSIterAllProper M S) (hdβ : d ∈ β)
     (hlim : ∀ k ∈ β, insert k k ∈ β)
@@ -311,7 +264,7 @@ theorem exists_hitName (hprop : CSIterAllProper M S) (hdβ : d ∈ β)
     TransitiveModel.powersetIn M.carrier (P S hβ).P, T, T', d]) (by
       simp [hP, hT, hT', hdV, (P S hβ).le_mem, powersetIn_mem hP])
   have hPN := hN (P S hβ).P (by simp)
-  obtain ⟨w, H, hw0⟩ := exists_route_from hprop hdβ hlim hm (hN d (by simp))
+  obtain ⟨w, H, hw0⟩ := LabelFusion.Route.exists_route_from hprop hdβ hlim hm (hN d (by simp))
     (hm.elem.2.2.1 (hN _ (by simp))) hPN (hN (P S hβ).le (by simp))
   have hdw (i : ℕ) : d ⊆ stage w i := by
     rw [← hw0]

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Formula
 public import TopologyByExample.Forcing.CreatureTower.Step
-public import TopologyByExample.Forcing.ProperPreservation.Found
+public import TopologyByExample.Forcing.ProperPreservation.Stages
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 
 /-!

@@ -2692,6 +2692,13 @@ public import TopologyByExample.Forcing.ProperPreservation.Approx
 public import TopologyByExample.Forcing.ProperPreservation.BoundedReals
 public import TopologyByExample.Forcing.ProperPreservation.Category
 public import TopologyByExample.Forcing.ProperPreservation.ClosedFamily
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Iterate
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Limit
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Names
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Reflection
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Sizes
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Step
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Systems
 public import TopologyByExample.Forcing.ProperPreservation.Decided
 public import TopologyByExample.Forcing.ProperPreservation.FixedLimit
 public import TopologyByExample.Forcing.ProperPreservation.FixedName
@@ -2709,6 +2716,7 @@ public import TopologyByExample.Forcing.ProperPreservation.SlalomName
 public import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 public import TopologyByExample.Forcing.ProperPreservation.Splitting
 public import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
+public import TopologyByExample.Forcing.ProperPreservation.Stages
 public import TopologyByExample.Forcing.ProperPreservation.Step
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 public import TopologyByExample.Forcing.ProperPreservation.TotallyProper

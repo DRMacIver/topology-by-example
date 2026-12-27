@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperPreservation.Stages
 public import TopologyByExample.Forcing.ProperPreservation.Step
 
 /-!
@@ -29,13 +30,6 @@ open TransitiveModel PPointLimit PartitionForcing
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {β d k l s p X D B Z ρ σ : ZFSet.{u}} {hβ : β ∈ insert κ κ}
   {hk : k ∈ insert κ κ} {hd : d ∈ insert κ κ} {G : Set ZFSet.{u}} {c : ℕ → ℕ}
-
-/-- The extension at an earlier stage is contained in that at a later stage. -/
-theorem restrict_extension_subset (hdk : d ⊆ k) (hG : IsGeneric (P S hk) G) :
-    (M.extend _ (csIter_generic_restrict S hd hk hdk hG)).carrier ⊆ (M.extend _ hG).carrier := by
-  have h := (csIterInclEmbedding M S hd hk hdk).genericExtension_subset G
-  rw [csIterInclEmbedding_preimage] at h
-  exact h
 
 /-- In the extension at stage `k` the slaloms of a sequence of names are covered by a single
 slalom from stage `d`, where the width is above the index. -/

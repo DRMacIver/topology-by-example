@@ -466,7 +466,7 @@ theorem exists_hitName (hprop : CSIterAllProper M S) (hdβ : d ∈ β)
     TransitiveModel.powersetIn M.carrier (P S hβ).P, T, T', d]) (by
       simp [hP, hT, hT', hdV, (P S hβ).le_mem, powersetIn_mem hP])
   have hPN := hN (P S hβ).P (by simp)
-  obtain ⟨w, H, hw0⟩ := exists_route_from hprop hdβ hlim hm (hN d (by simp))
+  obtain ⟨w, H, hw0⟩ := LabelFusion.Route.exists_route_from hprop hdβ hlim hm (hN d (by simp))
     (hm.elem.2.2.1 (hN _ (by simp))) hPN (hN (P S hβ).le (by simp))
   have hdw (i : ℕ) : d ⊆ stage w i := by
     rw [← hw0]

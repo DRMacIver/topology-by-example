@@ -48,6 +48,11 @@ structure Small {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (X 
     ∃ y ∈ TransitiveModel.powersetIn V X, A n y ∧ ∀ r ∈ Q.P, Q.Le r w → ∀ u ∈ Q.P, ∀ x ∈ X,
       ZFSet.pair n (ZFSet.pair u x) ∈ Z → Q.Le r u → x ∈ y
 
+/-- The names for relations between natural numbers and members of `X`. -/
+@[expose] noncomputable def names {V : Set ZFSet.{u}} [TransitiveModel V] (R : ForcingPoset V)
+    (X : ZFSet.{u}) : ZFSet.{u} :=
+  TransitiveModel.powersetIn V (ZFSet.prod ZFSet.omega (ZFSet.prod R.P X))
+
 section
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {X Z n x : ZFSet.{u}}
@@ -64,6 +69,32 @@ theorem definable_small (hX : X ∈ V) (hA : Definable2 V A) : Definable1 V (Sma
         ZFSet.pair n (ZFSet.pair u x) ∈ Z → Q.Le r u → x ∈ y := by
     zfdef [hA, hle]
   exact hd.of_iff fun ρ hρ ↦ ⟨fun h ↦ ⟨hρ 0, h.1, h.2⟩, fun h ↦ ⟨h.sub, h.dec⟩⟩
+
+/-- The set of names belongs to the model. -/
+theorem names_mem (hX : X ∈ V) : names Q X ∈ V :=
+  powersetIn_mem (prod_mem omega_mem (prod_mem Q.P_mem hX))
+
+/-- A name for a relation with small sections is a name. -/
+theorem Small.mem_names (hX : X ∈ V) (h : Small Q X A Z) : Z ∈ names Q X :=
+  (mem_powersetIn (prod_mem omega_mem (prod_mem Q.P_mem hX))).mpr ⟨h.mem, h.sub⟩
+
+/-- Use one name where the width is above `j` and the other elsewhere. -/
+theorem Small.mixture {ε j Z₁ Z₂ : ZFSet.{u}}
+    (hX : X ∈ V) (hε : ε ∈ V) (hj : j ∈ V) (h₁ : Small Q X A Z₁)
+    (h₂ : Small Q X A Z₂) :
+    ∃ Z, Small Q X A Z ∧ ∀ n ∈ ZFSet.omega.{u}, ∀ a,
+      (Thr ε j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₁)) ∧
+      (¬ Thr ε j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₂)) := by
+  obtain ⟨Z, hZ, hs, key⟩ := exists_mixture_of_subset
+    (prod_mem Q.P_mem hX) hε hj h₁.mem h₂.mem h₁.sub h₂.sub
+  refine ⟨Z, ⟨hZ, hs, fun n hn v hv ↦ ?_⟩, key⟩
+  by_cases h : Thr ε j n
+  · obtain ⟨w, hw, hwv, y, hy, hA, hr⟩ := h₁.dec n hn v hv
+    exact ⟨w, hw, hwv, y, hy, hA, fun r hr' hrw u hu x hx hZ ↦
+      hr r hr' hrw u hu x hx (((key n hn _).1 h).mp hZ)⟩
+  · obtain ⟨w, hw, hwv, y, hy, hA, hr⟩ := h₂.dec n hn v hv
+    exact ⟨w, hw, hwv, y, hy, hA, fun r hr' hrw u hu x hx hZ ↦
+      hr r hr' hrw u hu x hx (((key n hn _).2 h).mp hZ)⟩
 
 theorem mem_read (hs : Z ⊆ ZFSet.prod ZFSet.omega (ZFSet.prod Q.P X)) :
     ZFSet.pair n x ∈ read G X Z ↔ Reads G Z n x := by
@@ -268,6 +299,55 @@ theorem Small.finite (hX : X ∈ M.carrier) (h : Small R X (FinIn M.carrier) Z)
   obtain ⟨y, hy, hA, hr⟩ := h.cover hX definable_fin hG (zfNat_mem_omega n)
   rw [slice_read h.sub]
   exact ((fin_iff ((mem_powersetIn hX).mp hy).1).mp hA).subset hr
+
+/-- A set of triples is a name for a relation with small sections if it describes one in every
+generic extension. -/
+theorem Small.of_forall (hX : X ∈ M.carrier) (hZ : Z ∈ M.carrier)
+    (hs : Z ⊆ ZFSet.prod ZFSet.omega (ZFSet.prod R.P X))
+    (h : ∀ G, IsGeneric R G → ∀ n ∈ ZFSet.omega, ∃ y ∈ TransitiveModel.powersetIn M.carrier X,
+      A n y ∧ ∀ x, Reads G Z n x → x ∈ y) : Small R X A Z := by
+  refine ⟨hZ, hs, fun n hn v hv ↦ ?_⟩
+  obtain ⟨G, hG, hvG⟩ := exists_generic M R hv
+  obtain ⟨y, hy, hA, hyr⟩ := h G hG n hn
+  have hP := R.P_mem
+  have hle := definable_le R
+  have hyV := ((mem_powersetIn hX).mp hy).1
+  have hnV : n ∈ M.carrier := trans omega_mem hn
+  obtain ⟨w, hw, h' | ⟨x, -, hxy, u, hu, hZu, hwu⟩, hwv⟩ := hG.meets_definable_denseBelow hvG
+    (Q := fun w ↦ (∀ r ∈ R.P, R.Le r w → ∀ u ∈ R.P, ∀ x ∈ X,
+      ZFSet.pair n (ZFSet.pair u x) ∈ Z → R.Le r u → x ∈ y) ∨
+        ∃ x ∈ X, x ∉ y ∧ ∃ u ∈ R.P, ZFSet.pair n (ZFSet.pair u x) ∈ Z ∧ R.Le w u)
+    (by zfdef [hle]) (fun v hv _ ↦ by
+      by_cases h : ∀ r ∈ R.P, R.Le r v → ∀ u ∈ R.P, ∀ x ∈ X,
+          ZFSet.pair n (ZFSet.pair u x) ∈ Z → R.Le r u → x ∈ y
+      · exact ⟨v, hv, .refl hv, .inl h⟩
+      · push Not at h
+        obtain ⟨r, hr, hrv, u, hu, x, hx, hZ, hru, hxy⟩ := h
+        exact ⟨r, hr, hrv, .inr ⟨x, hx, hxy, u, hu, hZ, hru⟩⟩)
+  · exact ⟨w, hG.subset hw, hwv, y, hy, hA, h'⟩
+  · exact (hxy (hyr x ⟨u, hG.upward hw hu hwu, hZu⟩)).elim
+
+/-- A set of triples is a name for a slalom if it describes one in every generic extension. -/
+theorem Small.of_bound {c : ℕ → ℕ} {ρ : ZFSet.{u}} (hc : Width M.carrier c ρ)
+    (hX : X ∈ M.carrier) (hZ : Z ∈ M.carrier)
+    (hs : Z ⊆ ZFSet.prod ZFSet.omega (ZFSet.prod R.P X))
+    (h : ∀ G, IsGeneric R G → ∀ n, (slice (read G X Z) n).encard ≤ c n) :
+    Small R X (Narrow M.carrier ρ) Z :=
+  .of_forall hX hZ hs fun G hG n hn ↦ by
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
+    obtain ⟨y, hy, hyr⟩ := slice_mem (V := M.carrier) (T := read G X Z) hX read_sub
+      (Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top (ENat.natCast_ne_top _) (h G hG n)))
+    exact ⟨y, hy, (narrow_iff hc ((mem_powersetIn hX).mp hy).1 n).mpr
+      ((Set.encard_le_encard fun x hx ↦ (hyr x).mp hx).trans (h G hG n)),
+      fun x hx ↦ (hyr x).mpr ((mem_read hs).mpr hx)⟩
+
+/-- Names for slaloms may be regarded as names of larger width. -/
+theorem Small.mono {c d : ℕ → ℕ} {ρ σ : ZFSet.{u}} (hc : Width M.carrier c ρ)
+    (hd : Width M.carrier d σ) (hcd : ∀ n, c n ≤ d n) (hX : X ∈ M.carrier)
+    (h : Small R X (Narrow M.carrier ρ) Z) :
+    Small R X (Narrow M.carrier σ) Z :=
+  .of_bound hd hX h.mem h.sub fun _ hG n ↦
+    ((h.slim hc hX hG).bound n).trans (by exact_mod_cast hcd n)
 
 /-- Every slalom of the generic extension has a name with narrow sections. -/
 theorem exists_slim {c : ℕ → ℕ} {ρ T : ZFSet.{u}} (hc : Width M.carrier c ρ) (hX : X ∈ M.carrier)

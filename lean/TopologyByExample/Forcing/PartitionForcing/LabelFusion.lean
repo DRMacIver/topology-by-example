@@ -73,21 +73,30 @@ theorem entry (H : Route S hβ θ N w) (i : ℕ) : ZFSet.pair (zfNat i) (stage w
 theorem sequence (H : Route S hβ θ N w) : PrefixSequence S hβ θ N w :=
   ⟨H.model, H.index, H.sub, H.grow, H.cof⟩
 
+/-- Over a limit stage, a submodel containing the poset and an earlier stage `d` has a route
+starting at `d`. -/
+theorem exists_route_from (hp : CSIterAllProper M S) {d : ZFSet.{u}} (hdβ : d ∈ β)
+    (hl : ∀ k ∈ β, insert k k ∈ β) (hm : Model M.carrier θ N) (hdN : d ∈ N)
+    (hpow : powersetIn M.carrier (P S hβ).P ∈ heredCardLtIn M.carrier θ)
+    (hP : (P S hβ).P ∈ N) (hL : (P S hβ).le ∈ N) :
+    ∃ w, Route S hβ θ N w ∧ stage w 0 = d := by
+  obtain ⟨w, hw, hwf, h0, hi, hc⟩ := csIter_limit_cofinal_seq hm.mem hm.regular hm.omega hm.elem
+    (csIter_mem_M S hβ) (csIter_isOrdinal S hβ) hl hdβ hdN
+  exact ⟨w, ⟨hp, hm, hpow, hP, hL, hw, hwf, hi, hc⟩, h0⟩
+
 /-- Over a nonempty limit ordinal, a submodel containing the poset has a route. -/
 theorem exists_route (hp : CSIterAllProper M S) (hne : β ≠ ∅) (hl : ∀ k ∈ β, insert k k ∈ β)
     (hm : Model M.carrier θ N)
     (hpow : powersetIn M.carrier (P S hβ).P ∈ heredCardLtIn M.carrier θ)
     (hP : (P S hβ).P ∈ N) (hL : (P S hβ).le ∈ N) : ∃ w, Route S hβ θ N w := by
-  have ho := csIter_isOrdinal S hβ
   have h0 : (∅ : ZFSet.{u}) ∈ β := by
-    rcases ho.mem_trichotomous ZFSet.isOrdinal_empty with h | h | h
+    rcases (csIter_isOrdinal S hβ).mem_trichotomous ZFSet.isOrdinal_empty with h | h | h
     · exact (ZFSet.notMem_empty _ h).elim
     · exact (hne h).elim
     · exact h
-  have h0N := elemSubmodel_empty_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hP⟩
-  obtain ⟨w, hw, hwf, -, hi, hc⟩ := csIter_limit_cofinal_seq hm.mem hm.regular hm.omega hm.elem
-    (csIter_mem_M S hβ) ho hl h0 h0N
-  exact ⟨w, hp, hm, hpow, hP, hL, hw, hwf, hi, hc⟩
+  obtain ⟨w, hw, -⟩ := exists_route_from hp h0 hl hm
+    (elemSubmodel_empty_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hP⟩) hpow hP hL
+  exact ⟨w, hw⟩
 
 end Route
 

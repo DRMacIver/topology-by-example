@@ -29,6 +29,41 @@ namespace TopologyByExample.Forcing.PartitionForcing
 
 open TransitiveModel PPointLimit
 
+/-- A sequence of nonempty sets has a choice function in the model. -/
+theorem exists_selection {W : Set ZFSet.{u}} [TransitiveModel W] {A F : ZFSet.{u}} (hA : A ∈ W)
+    (hF : F ∈ W) (h : ∀ n : ℕ, ∃ y ∈ A, ZFSet.pair (zfNat n) y ∈ F) :
+    ∃ h ∈ W, ∃ a : ℕ → ZFSet.{u}, (∀ n, a n ∈ A ∧ ZFSet.pair (zfNat n) (a n) ∈ F) ∧
+      ∀ (n : ℕ) y, ZFSet.pair (zfNat n) y ∈ h ↔ y = a n := by
+  obtain ⟨x₀, hx₀, -⟩ := h 0
+  obtain ⟨e, he, hef, a, b, -, -, hab, hstep⟩ := partial_sequence (V := W) (A := A) (B := {∅}) hA
+    (singleton_mem (empty_mem _)) hx₀ (ZFSet.mem_singleton.mpr rfl)
+    (R := fun n _ _ c _ ↦ ZFSet.pair n c ∈ F) (by zfdef)
+  have hmem (n : ℕ) : a n ∈ A ∧ b n = ∅ := by
+    have := apply_mem_codomain hef (zfNat_mem_omega n)
+    rw [hab] at this
+    exact ⟨(ZFSet.pair_mem_prod.mp this).1, ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp this).2⟩
+  have hent (n : ℕ) (c) : ZFSet.pair (zfNat n) (ZFSet.pair c ∅) ∈ e ↔ c = a n := by
+    have hh' := isFunction_of_isFunc hef
+    constructor
+    · intro hc
+      have := apply_eq_of_mem hh' hc
+      rw [hab] at this
+      exact (ZFSet.pair_inj.mp this).1.symm
+    · rintro rfl
+      have := pair_apply_mem hh' ((dom_eq_of_isFunc hef).symm ▸ zfNat_mem_omega n)
+      rwa [hab, (hmem n).2] at this
+  have hd : Definable2 W fun n y ↦ ZFSet.pair (insert n n) (ZFSet.pair y ∅) ∈ e := by zfdef
+  refine ⟨_, pairSep_mem hd omega_mem hA, fun n ↦ a (n+1), fun n ↦ ⟨(hmem _).1, ?_⟩, fun n y ↦ ?_⟩
+  · obtain ⟨y, hy, hF⟩ := h n
+    exact hstep n ⟨y, hy, ∅, ZFSet.mem_singleton.mpr rfl, hF⟩
+  · constructor
+    · intro h
+      obtain ⟨_, -, _, -, heq, h⟩ := ZFSet.mem_pairSep.mp h
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
+      exact (hent (n+1) y).mp h
+    · rintro rfl
+      exact ZFSet.mem_pairSep.mpr ⟨_, zfNat_mem_omega n, _, (hmem _).1, rfl, (hent (n+1) _).mpr rfl⟩
+
 /-- Any finite number of values can be put into the slalom below `s`, with the projection to `k`
 of the witnessing condition arbitrarily refined. -/
 def App {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (D k s S : ZFSet.{u}) : Prop :=
