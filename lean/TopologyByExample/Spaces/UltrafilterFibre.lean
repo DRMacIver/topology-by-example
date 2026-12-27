@@ -113,7 +113,7 @@ theorem no_retraction [T2Space X] [Nontrivial X] :
 
 /-- For a large trace the closure contains the entire fibre. For a small trace an
 open set contains no fibre points and its complement is open. -/
-instance : ExtremallyDisconnected (UltrafilterFibre p X) where
+instance instExtremallyDisconnected : ExtremallyDisconnected (UltrafilterFibre p X) where
   open_closure U hU := by
     by_cases h : isolated ⁻¹' U ∈ p
     · have he : fibre ⁻¹' closure U = univ :=
