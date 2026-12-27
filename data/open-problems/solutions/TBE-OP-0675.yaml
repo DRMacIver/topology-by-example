@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0675
+resolution: proved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UnitaryFreeGroups.op0675
+notes: >-
+  Apply the compact Hausdorff theorem TBE-OP-1445 to a compact metrizable
+  space and use the equivalence between real Hilbert and complex unitary
+  representability.

@@ -42,6 +42,13 @@ def test_two_copies_and_relations():
         assert possible('X.r1', 'X.countable-tightness', '~Y.countable-pi-character')
         assert not possible('X.corson-compact', 'Y.separable', '~Y.metrizable')
         assert possible('X.corson-compact', '~Y.metrizable')
+        assert not possible('X.proximal', 'Y.t1', 'Y.countable-extent', '~Y.countably-paracompact')
+        assert possible('X.proximal', 'Y.t1', 'X.countable-extent', '~Y.countably-paracompact')
+        assert not possible('X.corson-compact', 'X.scattered', 'Y.normal', '~Y.countably-paracompact')
+        assert not possible('X.corson-compact', 'Y.scattered', 'Y.locally-compact', 'Y.normal',
+                            '~Y.countably-paracompact')
+        assert possible('X.corson-compact', 'Y.scattered', 'X.locally-compact', 'Y.normal',
+                        '~Y.countably-paracompact')
         assert not possible('X.has-dispersion-point', 'Y.connected', '~Y.empty-space-property',
                             '~Y.has-dispersion-point')
         assert possible('X.has-dispersion-point', 'Y.connected', 'Y.empty-space-property',

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3682
+resolution: literature_resolution
+side: consistent_not
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op3682
+forcing_declaration: TopologyByExample.Forcing.squareOmegaOneConsistentWithZFC
+notes: >-
+  Under the closure-free square principle at ω₂, the graph of the coherence
+  bounds on ordinal walks separates every closed discrete set of size ℵ₁. Its
+  closed discrete vertex set has cardinality ℵ₂, and every subfamily admitting
+  disjoint open expansions has cardinality at most ℵ₁. This gives negative
+  consistency for the catalogue assertion. The consistency of positive weak
+  reflection remains unanswered. The negative consistency was known: Daniels
+  (1988) under MA with 𝔠 = ℵ₂, and LaBerge and Landver, Theorem 3, from square.

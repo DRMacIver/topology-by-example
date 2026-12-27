@@ -7,9 +7,11 @@ $Y=\varnothing$, $Y=X$ and $X=\varnothing$. At the checkpoint in this branch
 inclusion** in the present theory. All three ask for a Dowker subspace.
 Every signed pair involving an image property has an example or an exclusion.
 
-These are research counts. The reusable theorems and many maps are checked
-in Lean. The inventory includes informal constructions, and the classification
-and bounds also rely on external computations. SAT compatibility by itself
+These are research counts from the [original experiment](https://github.com/DRMacIver/topology-by-example/pull/1866),
+before the [follow-up on Dowker subspaces](dowker.md). The reusable theorems
+and many maps are checked in Lean. The inventory includes informal
+constructions, and the classification and bounds also rely on external
+computations. SAT compatibility by itself
 never supplies an example. This experiment changes no canonical content,
 awards, site data or ordinary bounds.
 
@@ -251,8 +253,8 @@ question does not settle the mixed one.
 A Dowker space here is normal Hausdorff and fails countable paracompactness.
 Can such a space occur inside an **Eberlein compactum**, a **Corson compactum**
 or a **proximal space**? These are the three gaps forcing a proper inclusion.
-They are unanswered in this experiment. This is no claim about their status
-in the literature.
+The [follow-up on Dowker subspaces](dowker.md) gives obstructions and a
+literature search. All three unrestricted questions remain unanswered here.
 
 * The classes are nested in that order by the
   [Eberlein to Corson](../../content/theorems/eberlein-compact-implies-corson-compact.md)
@@ -263,13 +265,16 @@ in the literature.
   One may replace the ambient space by the closure of the image in all three
   cases. Compact subspaces inherit the defining representation in the first
   two cases, and proximality passes to closed subspaces. Thus dense examples
-  suffice. Every candidate subspace is a $W$-space.
+  suffice. Every candidate subspace is a $W$-space and contains an uncountable
+  closed discrete set. In fact, every $T_1$ subspace of
+  [countable extent](../../lean/TopologyByExample/Theorems/Subspaces/Proximal.lean)
+  in a proximal space is countably paracompact, even without normality.
 * In a Corson compactum the subspace is meta-Lindelöf and a
-  [D-space in van Douwen's sense](corson.md). It must have an uncountable
-  closed discrete subset. Otherwise every open cover would have a countable
-  subcover, giving countable paracompactness by regularity. It cannot be
-  separable, since that would confine the supports to a countable set of
-  coordinates and give metrizability. In the Eberlein case even the countable
+  [D-space in van Douwen's sense](corson.md). The compactum cannot be
+  scattered, and the subspace cannot be both locally compact and
+  [scattered](../../lean/TopologyByExample/Theorems/Subspaces/Scattered.lean).
+  It cannot be separable, since that would confine the supports to a countable
+  set of coordinates and give metrizability. In the Eberlein case even the countable
   chain condition would imply metrizability. See
   [Compacta](../../lean/TopologyByExample/Theorems/Subspaces/Compacta.lean).
 * A positive answer for either compact class would also answer the recorded
@@ -284,6 +289,18 @@ in the literature.
   Conversely [the Stonean construction](examples.md#stonean-ambient-spaces)
   accommodates a genuine Dowker subspace, even a dense one. It gives no
   Eberlein, Corson or proximal representation.
+
+The follow-up adds three embedding transfers, bringing the count to 299.
+The following restrictions of the three questions have negative answers.
+
+```sh
+uv run python -m topology_by_example.query --no-sweep --timeout-ms 0 --verify \
+  'exists(x,y, embeds(y,x) & proximal(x) & dowker(y) & countable-extent(y))'
+uv run python -m topology_by_example.query --no-sweep --timeout-ms 0 --verify \
+  'exists(x,y, embeds(y,x) & corson-compact(x) & dowker(y) & scattered(x))'
+uv run python -m topology_by_example.query --no-sweep --timeout-ms 0 --verify \
+  'exists(x,y, embeds(y,x) & eberlein-compact(x) & dowker(y) & scattered(y) & locally-compact(y))'
+```
 
 ### Counting the other properties as well
 
