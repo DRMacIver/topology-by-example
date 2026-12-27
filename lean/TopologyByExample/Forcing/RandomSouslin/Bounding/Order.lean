@@ -43,7 +43,7 @@ noncomputable def thresholdPoset (h₀ : IsForcedRelation M P p₀ E) (s₀ : ZF
   have hF : finSeqs (pointPairs M.carrier) ∈ M.carrier := finSeqs_mem_of_mem pointPairs_mem
   have hle : Definable2 M.carrier (fun s t ↦ ran t ⊆ ran s) :=
     ((PureDelta0.ball_ran 1 (PureDelta0.bex_ran 1 (PureDelta0.eq 0 1))).of_iff
-      (P := fun ρ : ℕ → ZFSet.{u} ↦ ran (ρ 1) ⊆ ran (ρ 0)) fun ρ ↦
+      (Q := fun ρ : ℕ → ZFSet.{u} ↦ ran (ρ 1) ⊆ ran (ρ 0)) fun ρ ↦
         ⟨fun h x hx ↦ let ⟨_, hy, he⟩ := h x hx; (show _ = x from he) ▸ hy,
           fun h x hx ↦ ⟨x, h hx, rfl⟩⟩).toDefinablePred
   have hQ : ZFSet.sep (fun s ↦ Adm m p₀ E s ∧ ran s₀ ⊆ ran s) (finSeqs (pointPairs M.carrier)) ∈
