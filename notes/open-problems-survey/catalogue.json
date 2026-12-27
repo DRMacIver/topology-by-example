@@ -65355,7 +65355,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 67 (Kulesza-Levy-Matveev), Question 9, p. 730",
       "axioms_or_forcing_note": "ZFC (proved affirmatively for all locally convex spaces by Matveev and Shkarin 2000; open for non-locally-convex TVSs).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Proved in ZFC by Deklan Webster for Hausdorff real topological vector spaces. The two basis conventions in TBE-OP-2193 and TBE-OP-2843 are equivalent.",
       "rank": 2193,
       "id": "TBE-OP-2193"
     },
@@ -77400,7 +77400,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Repovš–Semenov, Continuous Selections of Multivalued Mappings, Problem 2.6 (compact case), p. 713",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Compact Hausdorff restriction of Problem 2.6.",
+      "status_notes": "Proved in ZFC. The test by selections into a convex Gδ in c₀ from TBE-OP-0945 gives the necessary direction. The characterization holds for paracompact Hausdorff spaces and hence for compact Hausdorff spaces.",
       "rank": 2620,
       "id": "TBE-OP-2620"
     },
@@ -83661,7 +83661,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Matveev), Problem 2, p. 158",
       "axioms_or_forcing_note": "ZFC (Shkarin proved yes for locally convex TVS; general non-locally-convex TVS open)",
-      "status_notes": "Open in ZFC as of 2026. Matveev's Problem 2 on basic homogeneity of arbitrary topological vector spaces.",
+      "status_notes": "Proved in ZFC by applying Deklan Webster’s theorem for TBE-OP-2193. Removing the empty set from a basis identifies the two conventions for basic homogeneity.",
       "rank": 2843,
       "id": "TBE-OP-2843"
     },
