@@ -28,11 +28,9 @@ open Set Filter Function Topology
 
 namespace TopologyByExample.MandelbrotBoundary
 
-/-- A dense Gδ set of boundary parameters has no bounded Fatou component. -/
-theorem residual_empty_interior :
-    ∀ᶠ c : MandelbrotBoundary in residual _, interior (filledJuliaSet c) = ∅ := by
-  apply residual_of_dense_Gδ (isGδ_empty_interior_filledJuliaSet.preimage
-    (continuous_subtypeVal : Continuous (Subtype.val : MandelbrotBoundary → ℂ)))
+/-- The subspace form of density of Misiurewicz parameters. -/
+theorem dense_misiurewicz :
+    Dense {c : MandelbrotBoundary | c.val ∈ quadraticMisiurewiczSet} := by
   intro c
   rw [closure_subtype]
   have hc : c.val ∈ closure quadraticMisiurewiczSet := by
@@ -41,7 +39,14 @@ theorem residual_empty_interior :
   apply closure_mono _ hc
   intro b hb
   exact ⟨⟨b, quadraticMisiurewiczSet_subset_frontier hb⟩,
-    interior_filledJuliaSet_eq_empty_of_misiurewicz hb, rfl⟩
+    hb, rfl⟩
+
+/-- A dense Gδ set of boundary parameters has no bounded Fatou component. -/
+theorem residual_empty_interior :
+    ∀ᶠ c : MandelbrotBoundary in residual _, interior (filledJuliaSet c) = ∅ := by
+  apply residual_of_dense_Gδ (isGδ_empty_interior_filledJuliaSet.preimage
+    (continuous_subtypeVal : Continuous (Subtype.val : MandelbrotBoundary → ℂ)))
+  exact dense_misiurewicz.mono fun _ h ↦ interior_filledJuliaSet_eq_empty_of_misiurewicz h
 
 /-- Generically the Julia set is equal to its filled Julia set. -/
 theorem residual_juliaSet_eq_filledJuliaSet :
