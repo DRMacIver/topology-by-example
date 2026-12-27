@@ -54,10 +54,13 @@ wing. Both regions are upper sets covering the order, so every
 triangle is accounted for. Reading back the four generators
 and recovering every edge prove that the two homomorphisms are
 inverse. Change of base point gives the result everywhere.
+In particular each of these fundamental groups is infinite,
+nonabelian and torsion-free.
 
 The finite checks compare every triangle against the tables of
 short words. A rank and a third vertex justify each elimination.
-This verifies the group calculation without needing the original
-per-order Tietze certificates.
+This verifies the group calculation for these forty orders without
+a separate Tietze certificate for each. The five unnamed historical
+codes are not identified with members of the family.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
