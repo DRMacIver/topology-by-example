@@ -51,6 +51,10 @@ lemma mem_zfSucc {x z : ZFSet.{u}} : z ∈ zfSucc x ↔ z = x ∨ z ∈ x := ZFS
 
 lemma mem_zfSucc_self (x : ZFSet.{u}) : x ∈ zfSucc x := ZFSet.mem_insert_iff.mpr (Or.inl rfl)
 
+/-- The successor of a natural number is a natural number. -/
+theorem zfSucc_mem_omega {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) : zfSucc n ∈ ZFSet.omega.{u} :=
+  ZFSet.omega_succ hn
+
 lemma isOrdinal_zfSucc {x : ZFSet.{u}} (hx : ZFSet.IsOrdinal x) : ZFSet.IsOrdinal (zfSucc x) :=
   ZFSet.isOrdinal_succ hx
 

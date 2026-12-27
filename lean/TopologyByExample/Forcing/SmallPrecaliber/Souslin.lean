@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 public import TopologyByExample.Forcing.SmallPrecaliber.Sentence
-import TopologyByExample.Forcing.Boolean.Inclusion
+import TopologyByExample.Forcing.Poset.Inclusion
 
 /-!
 # Souslin trees refute the small precaliber principle

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Lift
-public import TopologyByExample.Forcing.Boolean.Inclusion
+public import TopologyByExample.Forcing.Poset.Inclusion
 
 /-!
 # Lifting inclusion and extension orders

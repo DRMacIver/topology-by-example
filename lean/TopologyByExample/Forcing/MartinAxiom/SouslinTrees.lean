@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
-public import TopologyByExample.Forcing.Boolean.Inclusion
+public import TopologyByExample.Forcing.Poset.Inclusion
 
 /-!
 # Martin's axiom and Souslin trees

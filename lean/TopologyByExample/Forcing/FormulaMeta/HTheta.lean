@@ -20,8 +20,7 @@ Extends the lightweight `FormulaMeta` library with `@[zf_formula]` and
 4. Relational forms of `ForcingPoset.IsDense`, `ForcingPoset.IsAntichain`,
    `ForcingPoset.IsMaxAntichain`, and `HasCCC` (plus exact equivalence
    bridges and `DefinablePred` wrappers), together with `IsNameSet` and
-   `IsName`. (For a fixed `Q : ForcingPoset V`, `definable1_isName` and
-   `definable_forces` are already provided in `Layer009` and `Layer011`.)
+   `IsName`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.

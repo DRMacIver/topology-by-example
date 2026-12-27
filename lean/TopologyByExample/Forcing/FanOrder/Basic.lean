@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Inclusion
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 

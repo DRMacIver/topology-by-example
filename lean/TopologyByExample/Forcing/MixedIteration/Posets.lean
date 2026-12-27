@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Boolean.Inclusion
+import TopologyByExample.Forcing.Poset.Inclusion
 import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Inclusion
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.InternalForms.Alephs

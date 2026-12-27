@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Closed
-public import TopologyByExample.Forcing.Boolean.Inclusion
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Base
 public import TopologyByExample.Forcing.TreePoset.Poset
 

@@ -31,10 +31,6 @@ open TransitiveModel
 
 /-! ### Values and initial segments -/
 
-/-- The successor of a natural number is a natural number. -/
-theorem zfSucc_mem_omega {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) : zfSucc n ∈ ZFSet.omega.{u} :=
-  ZFSet.omega_succ hn
-
 /-- Every element of `zfNat 2` is either `∅` or `zfNat 1`. -/
 theorem mem_zfNat_two_iff {b : ZFSet.{u}} : b ∈ zfNat.{u} 2 ↔ b = ∅ ∨ b = zfNat.{u} 1 := by
   change b ∈ insert (zfNat.{u} 1) (insert (∅ : ZFSet.{u}) ∅) ↔ _

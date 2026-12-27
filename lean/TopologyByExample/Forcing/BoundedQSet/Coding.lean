@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import TopologyByExample.Forcing.Boolean.Inclusion
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Sequence.Binary
 

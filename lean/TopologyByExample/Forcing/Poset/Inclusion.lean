@@ -11,10 +11,11 @@ public import TopologyByExample.Forcing.Poset.Basic
 /-!
 # Constructing a forcing order from a definable relation
 
-Use `ForcingPoset.ofRelation` for an arbitrary preordering on an internal
-carrier with a specified weakest condition. For sets ordered by inclusion
-and partial functions ordered by extension only the bound is needed. We also restrict an order to a
-set of its conditions. `ForcingPoset.ext_fields` proves that two posets are equal.
+A definable preorder on a set of the model, with a largest element, is a forcing poset
+(`ForcingPoset.ofRelation`). For sets ordered by inclusion (`ForcingPoset.ofInclusion`) and for
+partial functions ordered by extension (`ForcingPoset.ofExtension`) only the largest element has to
+be given. We also restrict an order to a set of its conditions. Two posets with the same conditions,
+the same order and the same largest element are equal (`ForcingPoset.ext_fields`).
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
