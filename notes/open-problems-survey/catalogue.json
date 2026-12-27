@@ -44280,7 +44280,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.9(2) (Tychonoff case), p. 458",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in ZFC; Uspenskij resolved the abelian analogue A(X) affirmatively.",
+      "status_notes": "Equivalent to TBE-OP-0876 by changing between real and complex Hilbert spaces. The argument for TBE-OP-1445 applies when every continuous metric image of X is separable. The general case remains open here. Uspenskij resolved the abelian analogue A(X) affirmatively.",
       "rank": 1446,
       "id": "TBE-OP-1446",
       "difficulty": "D4",

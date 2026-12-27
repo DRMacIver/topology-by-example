@@ -11,4 +11,7 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeGroupRepresentatio
 notes: >-
   Restricting scalars and complexifying a real action on a Hilbert space
   preserve the strong operator embedding property. The free topological
-  group formulations therefore ask the same question, which remains open.
+  group formulations therefore ask the same question. The compact case
+  follows from TBE-OP-1445, and the argument works whenever all continuous
+  metric images of the generating space are separable. The unrestricted
+  question remains open here.
