@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.TaggedRowsStatement
 public import TopologyByExample.Forcing.Examples.ThinBranchFrame
-import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.Cardinals.Injection
 
 /-!
 # The matrix forcing frame

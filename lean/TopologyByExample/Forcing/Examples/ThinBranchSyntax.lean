@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.ThinBranchBounded
 public import TopologyByExample.Forcing.Model.Countable
-import TopologyByExample.Forcing.OpenColouring.CliqueMap
+public import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Passing to a countable ground model

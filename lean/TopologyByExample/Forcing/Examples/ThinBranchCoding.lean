@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.ThinBranchStatement
 public import TopologyByExample.Spaces.ThinBranchBasic
 public import TopologyByExample.Forcing.CohenSymmetry.Maps
-import TopologyByExample.Forcing.Ambient.Ordinals
+public import TopologyByExample.Forcing.Ambient.Ordinals
 
 /-!
 # Presentations of alphabets and sparse families

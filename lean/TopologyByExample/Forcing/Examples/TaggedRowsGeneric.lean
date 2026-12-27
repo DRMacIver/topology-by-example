@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.TaggedRowsFrame
 public import TopologyByExample.Forcing.Examples.ThinBranchExtension
-import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.Cardinals.Injection
 
 /-!
 # The collapse map and the generic rows

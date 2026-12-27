@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.ThinBranchStatement
-import TopologyByExample.Forcing.Cardinals.Injection
+public import TopologyByExample.Forcing.Cardinals.Injection
 
 /-!
 # A model statement for the family of rows

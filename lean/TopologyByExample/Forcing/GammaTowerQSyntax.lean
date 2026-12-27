@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.OpenColouring.CliqueMap
+public import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # A sentence for uncountable Q-sets

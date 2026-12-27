@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.TaggedRowsStatement
-import TopologyByExample.Forcing.OpenColouring.CliqueMap
+public import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
 # Expressing the row principle in set theory
