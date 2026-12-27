@@ -22437,7 +22437,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 35, p. 447; Ch. 43 (Megrelishvili), Question 6.10(2), p. 431",
       "axioms_or_forcing_note": "ZFC open; compact metrizable test case of unitary representability for free topological groups.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Proved by the compact Hausdorff case TBE-OP-1445.",
       "rank": 675,
       "id": "TBE-OP-0675"
     },
@@ -28132,7 +28132,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.10(2), p. 431; Ch. 44 (Pestov), Question 36, p. 447",
       "axioms_or_forcing_note": "ZFC open; Uspenskij proved unitary representability for the free abelian topological group A(X) of every Tychonoff space.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Proved when all continuous images of X in metric spaces are separable. In particular, TBE-OP-1445 settles the compact case. The unrestricted case remains open here.",
       "rank": 876,
       "id": "TBE-OP-0876"
     },
@@ -44250,7 +44250,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.9(2) (compact case), p. 458",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open even for compact metrizable spaces such as [0, 1]; Hilbert representability is strictly stronger than reflexive representability.",
+      "status_notes": "Proved for all compact Hausdorff spaces. A cyclic Banach representation tests each identity neighborhood, and a continuous section of a unitary subgroup quotient lifts the test on the generators.",
       "rank": 1445,
       "id": "TBE-OP-1445"
     },
@@ -47158,7 +47158,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.10(1), p. 431",
       "axioms_or_forcing_note": "ZFC open; the free abelian topological group A(X) is unitarily (hence reflexively) representable for every Tychonoff X (Galindo, Uspenskij).",
-      "status_notes": "Open in ZFC. Also listed in hart-van-mill-simon-2014-recent-progress-iii (Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.9(1) (Tychonoff case), p. 458).",
+      "status_notes": "Proved when all continuous images of X in metric spaces are separable, including the compact case TBE-OP-2298. The unrestricted case remains open here. Also listed in hart-van-mill-simon-2014-recent-progress-iii (Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.9(1) (Tychonoff case), p. 458).",
       "rank": 1548,
       "id": "TBE-OP-1548"
     },
@@ -68293,7 +68293,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.9(1) (compact case), p. 458",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Galindo and Uspenskij proved the free abelian topological group A(X) is Hilbert representable for every Tychonoff X, while the nonabelian free group F(X) remains open even for compact X.",
+      "status_notes": "Proved using Hilbert representability in TBE-OP-1445. Galindo and Uspenskij proved the corresponding Hilbert representation result for free abelian topological groups over arbitrary Tychonoff spaces.",
       "rank": 2298,
       "id": "TBE-OP-2298",
       "difficulty": "D4",
