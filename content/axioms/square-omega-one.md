@@ -1,7 +1,7 @@
 ---
 name: 'Square on $\omega_2$ without the closure requirement'
-abbreviation: '$\square_{\omega_1}$ (closure-free)'
-negation: 'Closure-free $\square_{\omega_1}$ fails'
+abbreviation: 'Closure-free square on $\omega_2$'
+negation: 'Closure-free square on $\omega_2$ fails'
 consistency: 'Consistent relative to ZFC, since the stronger form with closed sets holds in the constructible universe.'
 lean: TopologyByExample.SquareSequence.SquareOmegaOne
 references:
