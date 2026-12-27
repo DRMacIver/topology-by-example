@@ -127,6 +127,15 @@ in the compact-open topology on the homeomorphism group.
 
 ### Double transitivity and interchanges
 
+Consider the [Cantor cube](../spaces/cantor-cube-continuum/index.md) and the
+[power of a split Cantor compactum](../spaces/split-cantor-continuum-power/index.md),
+both with $\mathfrak c$ factors. Both spaces are compact, disconnected and
+[strongly $2$-homogeneous](../theorems/homogeneous-totally-separated-implies-strongly-2-homogeneous.md).
+Each admits a [shift of infinite order](../families/split-cantor-powers/values/not-torsion.md).
+Neither is [countable dense homogeneous](../theorems/continuum-power-not-cdh.md).
+The cube [admits a compatible group law](../spaces/cantor-cube-continuum/admits-topological-group-structure.md),
+while the split power [admits none](../families/split-cantor-powers/values/not-group.md).
+
 Can any of the following occur?
 
 * $X$ is Hausdorff and strongly $2$-homogeneous with a countably infinite
@@ -156,15 +165,6 @@ Can any of the following occur?
 * $X$ is compact and connected with at most countably many homeomorphisms,
   is homogeneous with a nontrivial stabiliser, fails bihomogeneity, and admits
   a fixed-point-free homeomorphism.
-
-Consider the [Cantor cube](../spaces/cantor-cube-continuum/index.md) and the
-[power of a split Cantor compactum](../spaces/split-cantor-continuum-power/index.md),
-both with $\mathfrak c$ factors. Both spaces are compact, disconnected and
-[strongly $2$-homogeneous](../theorems/homogeneous-totally-separated-implies-strongly-2-homogeneous.md).
-Each admits a [shift of infinite order](../families/split-cantor-powers/values/not-torsion.md).
-Neither is [countable dense homogeneous](../theorems/continuum-power-not-cdh.md).
-The cube [admits a compatible group law](../spaces/cantor-cube-continuum/admits-topological-group-structure.md),
-while the split power [admits none](../families/split-cantor-powers/values/not-group.md).
 
 ### Fixed points, commuting actions, and compact-open discontinuity
 
