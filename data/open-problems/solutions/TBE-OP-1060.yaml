@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1060
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+points: 30
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactTraceSolution.op1060
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+notes: >-
+  Under Jensen’s diamond principle a compact ordinal patch system admits
+  a table of independent neighbourhoods and catches all uncountable subsets.
+  Its hitting integer trace extension is a noncompact pseudocompact Tychonoff
+  space of countable extent with a Gδ-diagonal. Gruenhage, Generalized
+  metrizable spaces, Theorem 2.3(2), records Buzyakova’s result under CH.
+  The independent argument here uses the stronger diamond hypothesis.
+  This establishes the positive consistency half. The ZFC existence problem
+  in Question 2.4(1) remains unanswered by this argument.
