@@ -26,3 +26,5 @@ The boundary is [locally connected](locally-connected.md) and has
 Both its [fundamental group](results/fundamental-group.md) and its
 [rational first homology](results/rational-homology.md) are uncountable.
 On the real axis it contains a [Cantor set of transcendental cut points](results/transcendental.md).
+Every connected subset of $B$ is [locally connected](results/hereditary.md),
+even when it is not closed.

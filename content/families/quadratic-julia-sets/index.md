@@ -81,3 +81,5 @@ In the locally connected case $J_c$ is a [dendrite](results/dendrite.md) when
 the interior of $K_c$ is empty and a [circle](results/circle.md) when that interior
 is nonempty and connected. For a locally connected $J_c$, a disconnected interior gives
 [uncountable first homology](results/groups.md), even with rational coefficients.
+Whenever $J_c$ is locally connected, the same holds for
+[every connected subset](results/hereditary.md) of $J_c$.
