@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.RandomSplitting.Reals
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.IndependentSplitting.Rows
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.QSetIteration.Ground
+import TopologyByExample.Forcing.QSetIteration.Start
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
@@ -179,33 +179,10 @@ theorem exists_ctm_codingIteration (M₀ : CTM.{u}) (hGCH₀ : GCHIn M₀.carrie
       MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧
       ∀ T ∈ M₀.carrier, IsBinarySouslinTreeIn M₀.carrier T →
         IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
-  obtain ⟨G₀, hG₀, -⟩ := exists_generic M₀ (addOne M₀) (addOne M₀).one_mem_P
-  have hsub₀ : M₀.carrier ⊆ (M₀.extend _ hG₀).carrier := subset_genericExtension _ hG₀.one_mem
-  have hccc₀ : HasCCC M₀.carrier (addOne M₀) := cohenPoset_hasCCC aleph1In_mem
-  have h1₀ : aleph1In (M₀.extend _ hG₀).carrier = aleph1In M₀.carrier :=
-    ccc_aleph1In_eq M₀ _ hccc₀ hG₀
-  have hGCH := ccc_small_preserves_gchIn M₀ (addOne M₀) hccc₀
-    (hasInjectionIn_cohenPoset_card aleph1In_mem isCardinalIn_aleph1In
-      (omega_subset_alephNatIn 1)) hGCH₀ hG₀
-  have hd := cohenData_in hG₀
-  have hesc := cohenData_escapes hG₀
-  obtain ⟨j, hj, hJ⟩ := cohenData_exists_join hG₀
-  have hdW := cohenData_W hG₀
-  have hdL := cohenData_L hG₀
-  have hdZ := cohenData_Z hG₀
-  have hdF := cohenData_F hG₀
-  have hTree₀ : ∀ T ∈ M₀.carrier, IsBinarySouslinTreeIn M₀.carrier T →
-      IsBinarySouslinTreeIn (M₀.extend _ hG₀).carrier T := fun T hT hST ↦
-    cohenPoset_preserves_binarySouslinTree M₀ aleph1In_mem hG₀ hT hST
-  generalize cohenData hG₀ = E at *
-  generalize M₀.extend _ hG₀ = M at *
+  obtain ⟨M, E, h₀, hTree₀⟩ := exists_cohenStart M₀ hGCH₀
+  have hFc := h₀.isCountableIn_prod_finite rndBinSeqs_mem isCountableIn_rndBinSeqs
+  obtain ⟨⟨hsub₀, h1₀, hd, hesc, ⟨j, hj, hJ⟩, hW, hdL, hdZ, hdF⟩, hCH₀, hGCH⟩ := h₀
   have hω₀ : ZFSet.omega.{u} ∈ M₀.carrier := omega_mem
-  have hF₀ := b3FinSubsetsIn_mem hω₀
-  have hFc : IsCountableIn M.carrier (ZFSet.prod rndBinSeqs E.F) := by
-    rw [hdF]
-    exact (isCountableIn_prod rndBinSeqs_mem hF₀ isCountableIn_rndBinSeqs
-      (b3_hasInjectionIn_finSubsetsIn hω₀ hω₀ (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-        isCountableIn_omega)).in_larger_model hsub₀
   obtain ⟨raw, hr, hrf, hhit⟩ := exists_fsBookkeeping_of_gch hGCH
   obtain ⟨x, i, fam, hY⟩ := Avoid.exists_codes (N := M₀.carrier)
   obtain ⟨s, hs⟩ := exists_isCodingList (V := M₀.carrier)
@@ -223,15 +200,15 @@ theorem exists_ctm_codingIteration (M₀ : CTM.{u}) (hGCH₀ : GCHIn M₀.carrie
       (powersetIn (M.extend _ hG).carrier ZFSet.omega) :=
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hP aleph1In_mem fun h ↦
       hcov (chIn_implies_meagreCoveringEqAleph1In h)
-  refine ⟨M, e, d, c, raw, C, _, _, B, G, hG, S, hB, gchIn_implies_chIn hGCH₀, hGCH, ⟨h2, h0⟩,
+  refine ⟨M, e, d, c, raw, C, _, _, B, G, hG, S, hB, hCH₀, hGCH, ⟨h2, h0⟩,
     hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem hP h1 h2,
       S.existsQSetIn hs hY hB (fun F₀ hF₀ α₀ hα₀ ↦ ?_) hG, hcov, ?_, fun T hT hST ↦ ?_⟩
   · obtain ⟨a, ha, h3, rfl⟩ := hhit F₀ hF₀ α₀ hα₀
     exact ⟨a, ha, h3, pair_apply_mem (isFunction_of_isFunc hrf)
       ((dom_eq_of_isFunc hrf).symm ▸ ha)⟩
-  · have h := Book.escapes_extend hd (hdW.trans h1₀.symm) (hsub₀ hj) hJ hFc
-      (S.tame hB hdW hdZ hdF _) hesc _ B.index_top G hG
-    refine h.meagreUniformityEqAleph1In (hd.mono hMN) (hdW.trans (h1N.trans h1₀).symm) ?_ ?_ ?_
+  · have h := Book.escapes_extend hd hW hj hJ hFc
+      (S.tame hB (hW.trans h1₀) hdZ hdF _) hesc _ B.index_top G hG
+    refine h.meagreUniformityEqAleph1In (hd.mono hMN) (hW.trans h1N.symm) ?_ ?_ ?_
     · rw [hdL]
       exact fun x hx ↦ have h := mem_cantorRealsIn.mp hx; mem_cantorRealsIn.mpr ⟨hMN h.1, h.2⟩
     · rw [hdZ]

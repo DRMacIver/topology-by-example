@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.GenericLSpace.MixedBook
+import TopologyByExample.Forcing.QSetIteration.Start
 import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.SouslinFree.Ground
@@ -180,33 +181,21 @@ theorem exists_product_iteration (s : Prop) (V : CTM.{u}) (hGCH₀ : GCHIn V.car
   obtain ⟨G₀, hG₀, -⟩ := exists_generic V (addOne V) (addOne V).one_mem_P
   have hVM : V.carrier ⊆ (V.extend _ hG₀).carrier := subset_genericExtension _ hG₀.one_mem
   have hccc₀ : HasCCC V.carrier (addOne V) := cohenPoset_hasCCC aleph1In_mem
-  have h1M : aleph1In (V.extend _ hG₀).carrier = aleph1In V.carrier :=
-    ccc_aleph1In_eq V _ hccc₀ hG₀
   have hGCH := ccc_small_preserves_gchIn V (addOne V) hccc₀
     (hasInjectionIn_cohenPoset_card aleph1In_mem isCardinalIn_aleph1In
       (omega_subset_alephNatIn 1)) hGCH₀ hG₀
   have hclub₀ := fun C ↦ ccc_club_contains_ground_club V _ hccc₀ hG₀ (C := C)
   have hcover₀ := fun F Z ↦ ccc_exists_ground_cover V _ hccc₀ hG₀ (F := F) (Z := Z)
-  have hd := cohenData_in hG₀
-  have hesc := cohenData_escapes hG₀
-  obtain ⟨j, hj, hJ⟩ := cohenData_exists_join hG₀
-  have hdW := cohenData_W hG₀
-  have hdL := cohenData_L hG₀
-  have hdZ := cohenData_Z hG₀
-  have hdF := cohenData_F hG₀
+  have h₀ := cohenExtension hG₀
   have hTM : HasCCC (V.extend _ hG₀).carrier (T.lift hVM) :=
     cohenPoset_preserves_hasCCC V aleph1In_mem hG₀ T hT
   generalize cohenData hG₀ = d at *
   generalize V.extend _ hG₀ = M at *
+  have hFc := h₀.isCountableIn_prod_finite (prod_mem omega_mem omega_mem)
+    (hasInjectionIn_card_prod_self omega_mem (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
+  obtain ⟨-, h1M, hd, hesc, ⟨j, hj, hJ⟩, hW, hdL, hdZ, hdF⟩ := h₀
   have hω : ZFSet.omega.{u} ∈ V.carrier := omega_mem
   have hωω := prod_mem hω hω
-  have hFc : IsCountableIn M.carrier (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F) := by
-    rw [hdF]
-    exact (isCountableIn_prod hωω (b3FinSubsetsIn_mem hω)
-      (hasInjectionIn_card_prod_self hω (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
-      (b3_hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-        isCountableIn_omega)).in_larger_model hVM
-  have hW : d.W = aleph1In M.carrier := hdW.trans h1M.symm
   have hI := prod_mem (hVM hωω) hd.F
   have h1 := aleph1In_mem (M := V.carrier)
   have h11 := prod_mem h1 h1
@@ -234,7 +223,7 @@ theorem exists_product_iteration (s : Prop) (V : CTM.{u}) (hGCH₀ : GCHIn V.car
     fun k hk b hb ↦ by
       have hbM : b ∈ M.carrier :=
         TransitiveModel.trans (TransitiveModel.trans omega_mem (zfNat_mem_omega 2)) hb
-      have h := Book.catchesLabelled_extend_coded (B := B) hVM h1M hd hW hdZ hdF (hVM hj) hJ
+      have h := Book.catchesLabelled_extend_coded (B := B) hVM h1M hd hW hdZ hdF hj hJ
         (fun O hO ↦ ?_) (fun y hy k hk ↦ ?_) (powersetIn_mem h11) (hVM hωω) hFc
         (fun β hβ _ K hK ↦ (hB β hβ K hK).imp_right fun ⟨e, he, _, _, h⟩ ↦ ?_)
         (runs_mem hd.W hd.l hbM) (starts_mem hk)
