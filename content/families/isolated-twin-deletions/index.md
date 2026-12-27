@@ -46,7 +46,7 @@ forms:
   subject: a space of Cantor patches with isolated twins
 references:
   - source: hart-van-mill-simon-2014-recent-progress-iii
-    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.2 and the following paragraph, author copy pp. 4–5'
+    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.2 and the following paragraph, p. 472'
     note: 'The theorem assumes countable extent of the square. The following paragraph asks about countable extent of the space itself. The construction here addresses that question.'
 ---
 ## Definition

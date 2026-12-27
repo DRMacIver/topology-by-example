@@ -43172,11 +43172,11 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 472",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Buzyakova proved submetrizability when X^2 has countable extent; weakening e(X^2) <= aleph_0 to e(X) <= aleph_0 remains open.",
+      "status_notes": "Refuted in ZFC. Cantor patches keeping both points of each reserved isolated pair, and one point over every other code, form a first countable, locally compact, ultranormal, countably paracompact Tychonoff space of countable extent. It has a zero-set diagonal and is not submetrizable. Its square has a closed discrete set of size continuum. Buzyakova proved submetrizability when X^2 has countable extent.",
       "rank": 1407,
       "id": "TBE-OP-1407",
       "difficulty": "D3",
-      "difficulty_reason": "Buzyakova proved the e(X^2) <= aleph_0 case; weakening to e(X) <= aleph_0 remains open."
+      "difficulty_reason": "Buzyakova proved the e(X^2) <= aleph_0 case; the counterexample has to combine countable extent with large extent of the square."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RecentProgress3Part2.GerlitsNagyMetricSigmaPropertyImpliesGammaSpace",
@@ -67297,7 +67297,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 472",
       "axioms_or_forcing_note": "ZFC (refuted).",
-      "status_notes": "Refuted in ZFC by the counterexample to TBE-OP-1842, since countable extent of X^2 implies countable extent of X. Gruenhage's text varies one hypothesis of Theorem 2.2 at a time. This entry changes both. The version with a zero-set diagonal and countable extent of X is TBE-OP-1407, which this does not settle.",
+      "status_notes": "Refuted in ZFC by the counterexample to TBE-OP-1842, since countable extent of X^2 implies countable extent of X. Gruenhage's text varies one hypothesis of Theorem 2.2 at a time. This entry changes both. The version with a zero-set diagonal and countable extent of X is TBE-OP-1407, which is refuted by a different space.",
       "rank": 2262,
       "id": "TBE-OP-2262"
     },

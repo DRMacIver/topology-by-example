@@ -5,7 +5,7 @@ status: lean
 lean: TopologyByExample.IsolatedTwins.counterexample
 references:
   - source: hart-van-mill-simon-2014-recent-progress-iii
-    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.2 and the following paragraph, author copy pp. 4–5'
+    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.2 and the following paragraph, p. 472'
     note: 'Buzyakova’s positive result assumes countable extent of the square. The example addresses the stated weakening.'
 ---
 ## Statement
@@ -27,5 +27,6 @@ Selectivity gives [ultranormality](../values/ultranormal.md),
 [countable paracompactness](../values/countably-paracompact.md)
 and [countable extent](../values/countable-extent.md).
 Since $|A|=\mathfrak c$, the [compression criterion](compression.md)
-rules out any coarser metrizable topology. The
-[square fails countable extent](square-extent.md). $\blacksquare$
+rules out any coarser metrizable topology. $\blacksquare$
+
+The [square fails countable extent](square-extent.md).

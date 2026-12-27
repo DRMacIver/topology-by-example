@@ -7,11 +7,12 @@ example is first countable, locally compact, ultranormal, countably
 paracompact and of countable extent. Its zero-set diagonal does not
 give a coarser metrizable topology. The square has a closed discrete
 subspace of cardinality continuum. The space is nonseparable.
-Consequently the positive results recalled in Gruenhage, *Generalized
-metrizable spaces*, Theorem 2.2 and the following discussion, have
-stronger hypotheses.
+Theorem 2.2 in Gruenhage, *Generalized metrizable spaces*, assumes
+countable extent of the square. The paragraph after it asks whether
+countable extent of the space suffices. The example shows that it does
+not.
 
-The six examples keep track of three sizes of the retained set before
+The six examples keep track of three sizes of the set of retained pairs before
 and after the deletion. The ZFC counterexample earns the full award
 for the catalogue implication.
 

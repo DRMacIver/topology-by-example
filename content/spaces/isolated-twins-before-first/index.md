@@ -40,4 +40,5 @@ The [zero-set diagonal](../../families/isolated-twin-deletions/results/zero-set.
 coexists with [failure of submetrizability](../../families/isolated-twin-deletions/values/not-submetrizable.md).
 The least infinite size of a family of continuous
 [binary tests separating its points](../../families/isolated-twin-deletions/results/binary.md)
-is $\aleph_1$.
+is $\aleph_1$. Under the [continuum hypothesis](../../axioms/ch.md)
+the condition on $|A|$ is the same as $|A|=\mathfrak c$.
