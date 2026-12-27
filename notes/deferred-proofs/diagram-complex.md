@@ -84,7 +84,7 @@ the nonpower criterion. A trivial relation attaches a sphere and is
 excluded on both sides.
 
 See the proofs of [the finite model](../../lean/TopologyByExample/Theorems/PresentationModel/Fundamental.lean) and
-[the comparison with the edge presentation](../../lean/TopologyByExample/Theorems/OrderTriangles/Code.lean).
+[the comparison with the edge presentation](../../lean/TopologyByExample/Theorems/OrderTriangles/Realization.lean).
 An abstract isomorphism of presented groups by itself does not
 implement any of the changes of basis used here.
 

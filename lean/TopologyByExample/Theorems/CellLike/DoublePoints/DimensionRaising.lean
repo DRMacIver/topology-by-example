@@ -57,8 +57,10 @@ variable {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSp
     [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y]
     [CompactSpace Z] [MetrizableSpace Z]
 
-/-- An ambient map with paired double points transfers a dimension-raising
-cell-like example to any compact metrizable ambient space. -/
+/-- Suppose a continuous map p from the domain of a dimension-raising
+cell-like map f to a compact metrizable space Z satisfies `Paired f p`.
+Then Z also has a cell-like map onto an infinite-dimensional compact
+metrizable space. -/
 theorem dimension_raising_of_paired {f : X → Y} (hf : CellMap f) (hy : ∀ n, ¬CoveringDimLe Y n)
     {p : X → Z} (hp : Continuous p) (h : Paired f p) :
     ∃ (W : Type) (_ : TopologicalSpace W) (q : Z → W), CompactSpace W ∧ MetrizableSpace W ∧
