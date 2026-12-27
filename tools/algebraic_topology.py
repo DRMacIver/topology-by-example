@@ -83,7 +83,7 @@ PATTERNS = {
         r"(?-i:\bLC(?:One|\^|¹|[ _-]one\b|\$))|CWPower|CWHopf|"
         r"pseudo[-_ ]?(?:deform|unstab)|deformation_retract|"
         r"loop[-_ ]?(?:class|space|group)|weak[- ]?equivalence|"
-        r"(?-i:π[₂₃₄₅₆₇₈₉ₙ]|\\pi_\{?(?:[2-9]|n)\}?\s*\()"
+        r"(?-i:(?:π[₂₃₄₅₆₇₈₉ₙ]|(?:\\pi|π)_\{?[2-9n]\}?)\s*\((?!\w+\s*:=)[A-Z])"
     ),
     "fundamental": (
         r"fundamental[-_ ]?group|simply[-_ ]?connected|simpleconnected|unique[-_ ]?path[-_ ]?class|"

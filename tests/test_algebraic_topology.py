@@ -25,6 +25,8 @@ spec.loader.exec_module(survey)
     ("π₁-injectivity", "fundamental"),
     (r"\pi_{1}(X,x)", "fundamental"),
     ("πₙ(X)", "homotopy"),
+    ("π₂(X, x)", "homotopy"),
+    (r"\pi_{3}(Y)", "homotopy"),
     ("Seifert–van Kampen", "fundamental"),
     ("IsCoveringMap", "covering"),
     ("evenly covered", "covering"),
@@ -51,6 +53,9 @@ def test_concepts_and_stem_shortcuts(text, topic):
     "CWNormal", "the Hurewicz property", "Hurewicz game", "Hurewicz theorem",
     "connected and locally compact", "countable open coverings", "cw.properties",
     "π₁ ((⇑π₁)^[j] x)",
+    "π₁, π₂ ∈ S_ℕ",
+    "(π₁ : L → Y₁) (π₂ : L → Y₂)",
+    "IsClosedMap π₂ (S := V)",
 ])
 def test_ambiguous_vocabulary(text):
     assert not survey.topics(text)
