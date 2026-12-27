@@ -115,3 +115,7 @@ pass through a dense set of points of every fibre.
 Along the real ray $b\le -2$ the [sign coding](results/sign-coding.md)
 varies continuously up to the interval fibre. At $b=-2$ a point has
 [exactly two codes](results/two-codes.md) precisely when its orbit hits zero.
+The [real Julia strip](../../spaces/real-julia-strip/index.md)
+assembles this coding into a planar continuum. In every $J_c$
+the backward orbit of each $y\in J_c$ is a
+[dense copy of the rationals](results/rational-backward-orbits.md).
