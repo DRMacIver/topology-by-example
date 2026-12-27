@@ -24,7 +24,7 @@ Take [compact ordinal patches](../../families/ordinal-patches/index.md)
 with a table of labels giving independent neighbourhoods,
 and require that every uncountable subset meets some patch
 infinitely often. Under [diamond](../../axioms/diamond.md),
-[matching earlier labels](../../theorems/ordinal-patch-diamond.md)
+[matching earlier labels](../../theorems/ordinal-patch-diamond-construction.md)
 along ladders gives such a system.
 
 ## Description

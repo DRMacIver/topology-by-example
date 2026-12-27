@@ -86,5 +86,5 @@ an uncountable subset meets the patches. The
 independent neighbourhoods. A system with
 [one closed carrier](results/carrier.md) cannot pass both tests.
 Under [diamond](../../axioms/diamond.md) a
-[system passing both](../../theorems/ordinal-patch-diamond.md)
+[system passing both](../../theorems/ordinal-patch-diamond-construction.md)
 can be built by joining compact blocks along increasing sequences.
