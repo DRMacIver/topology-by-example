@@ -1958,6 +1958,14 @@
     lattice with sober Scott space that is not C_σ-determined. Used in
     TBE-OP-2255.
 
+- id: buzyakova-2002-strong-sigma
+  kind: reference
+  authors: [Raushan Z. Buzyakova]
+  title: On D-property of strong Σ spaces
+  year: 2002
+  publisher: 'Commentationes Mathematicae Universitatis Carolinae 43 (3), 493–495'
+  url: https://cmuc.karlin.mff.cuni.cz/pdf/cmuc0203/Buzyakov.pdf
+
 - id: gruenhage-2011-d-spaces
   kind: reference
   authors: [Gary Gruenhage]
