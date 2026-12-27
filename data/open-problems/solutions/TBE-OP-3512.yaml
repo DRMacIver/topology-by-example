@@ -1,0 +1,58 @@
+problem_id: TBE-OP-3512
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SpreadDSeparable.op3512
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.GchNoUniverse.gchNoUniverseConsistentWithZFC
+    notes: >-
+      If the generalized continuum hypothesis holds and there are no inaccessible cardinals,
+      then iw(X) ≤ s(X) implies that C_p(X) is d-separable, for every Tychonoff space X. More
+      generally ZFC proves this for X unless iw(X) = s(X) is an uncountable regular limit
+      cardinal which is not the size of a discrete subspace of X. Let κ = iw(X) be uncountable.
+      Then C_p(X) has a dense set of κ bounded functions. Each of them is changed near a point
+      p, where it gets a large negative value, and near a point q, where it gets a large
+      positive value, in infinitely many ways with disjoint neighbourhoods; the changed
+      functions are still dense. The points are taken from discrete subspaces of X in such a way
+      that p determines a discrete subspace which contains q and does not meet a neighbourhood
+      of p. Then the changed functions with a common bound form a discrete set. If X has no
+      discrete subspace of size κ, then κ is a singular limit cardinal, and there are enough
+      such subspaces, of sizes cofinal in κ. V. V. Tkachuk had proved the case in which X has a
+      discrete subspace of size κ. Relative to a supercompact cardinal it is also consistent
+      that the implication fails.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LevelSpace.op3512
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.LevelSpace.regularLimitMatchingConsistent
+    notes: >-
+      Relative to a supercompact cardinal it is consistent that there is a Tychonoff space X
+      such that iw(X) ≤ s(X) and C_p(X) is not d-separable; so, in view of the consistent
+      positive answer under the generalized continuum hypothesis without inaccessible cardinals,
+      the implication is not decided by the usual axioms if supercompact cardinals are
+      consistent. After adding κ Cohen reals for a cardinal κ which is regular, uncountable and
+      a limit of smaller cardinals, the continuum is κ, and the following holds: for every set A
+      of size less than κ and every family, indexed by A, of sequences of pairwise disjoint
+      finite partial functions from A to {0,1}, one function from A to {0,1} extends a member of
+      each of these sequences. A supercompact cardinal is only used as a convenient example of
+      such a cardinal κ. Well-order a set I in type κ. The points of X are the elements of I and
+      one additional point. The space is embedded in {0,1}^I by means of a generic colouring of
+      the pairs of elements of I, constructed by recursion from the matching property; the
+      coordinates which belong to elements of smaller cardinality give the colours, and all
+      other elements of I look like the additional point, except at their own coordinate. The
+      elements whose initial segments have one fixed size form a discrete subspace, so s(X) = κ,
+      while iw(X) ≤ κ. A dense subset of C_p(X) has size at least κ, because the additional
+      point is close to all points with large initial segments. If C_p(X) were d-separable, then
+      it would have a discrete subspace of size κ, and then a finite power of X would have a
+      discrete subspace of size κ whose points have chosen neighbourhoods; the colouring
+      excludes this.
+    points: 30

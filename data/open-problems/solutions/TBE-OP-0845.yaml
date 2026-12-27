@@ -1,17 +1,43 @@
 problem_id: TBE-OP-0845
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSCpNetwork.op0845
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: Under CH compactify Todorčević’s strong S-space by one point. The finite powers
-  remain hereditarily separable by projecting from the products used for TBE-OP-7763.
-  The pointwise function space is then hereditarily Lindelöf by thinning evaluation
-  tuples. A countable network would give a countable separating family on the compactum,
-  making it second countable and forcing the original space to be Lindelöf. The ZFC
-  existence question remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSCpNetwork.op0845
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: Under CH compactify Todorčević’s strong S-space by one point. The finite powers
+      remain hereditarily separable by projecting from the products used for TBE-OP-7763.
+      The pointwise function space is then hereditarily Lindelöf by thinning evaluation
+      tuples. A countable network would give a countable separating family on the compactum,
+      making it second countable and forcing the original space to be Lindelöf. The ZFC
+      existence question remains open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofNetwork.op0845
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Under the proper forcing axiom, every Lindelöf subspace of C_p(X), for X a separable
+      compact Hausdorff space, has a countable network. This is a theorem of Okunev and
+      Reznichenko (A note on surlindelöf spaces, Topology Proc. 31 (2007)). One may assume that
+      the Lindelöf space L separates the points of the compact space K. First, K is countably
+      tight by a theorem of Arhangel'skii, proved here with the forcing argument of Dow and
+      Juhász. If no countable subset of L separated the points of K, one could choose functions
+      y_α in L and pairs of points for α < ω₁ such that y_α separates the pair with index α
+      while no y_β with β < α does. By Szentmiklóssy's argument in the countably tight compact
+      space K × K, Martin's axiom for ℵ₁ gives an uncountable set of indices for which y_α
+      nearly agrees on all the other pairs. A second application of Martin's axiom, which uses
+      that K is separable, shows that this is impossible in a Lindelöf space of functions.
+      Together with the known example under the continuum hypothesis this shows that the
+      existence of such a space is independent of ZFC. The certificate for the proper forcing
+      axiom assumes the consistency of a supercompact cardinal.
+    points: 90

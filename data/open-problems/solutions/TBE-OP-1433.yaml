@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1433
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Lemniscate.op1433
+notes: >-
+  The map t -> (t/(1+t^4), t^3/(1+t^4)) is a continuous bijection of the real line onto a
+  compact figure eight in the plane. Its power is a continuous bijection of the space of all
+  real functions on the discrete space omega_1 onto a compact Hausdorff space, in ZFC. The
+  statement asks only for some compact Hausdorff image; it does not say that the image can
+  be taken to be a Cantor cube.
+points: 60

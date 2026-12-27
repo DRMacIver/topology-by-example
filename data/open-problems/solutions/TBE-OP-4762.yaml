@@ -1,0 +1,24 @@
+problem_id: TBE-OP-4762
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RetractionSystem.op4762
+notes: >-
+  Let X be the one-point compactification of a discrete space of size ω₁. This is a compact
+  Hausdorff space, every subspace of each iterated function space C_{p,n}(X) with n ≥ 1 is
+  σ-metacompact, and C_p(X) is not hereditarily Lindelöf, since the characteristic functions
+  of the isolated points form an uncountable discrete subspace. The proof uses the
+  retractions of X which keep the first ξ isolated points and send the others to infinity,
+  for ξ < ω₁, and the maps which they induce on the iterated function spaces. If a space T
+  and C_p(T) are Lindelöf Σ-spaces in a way that is compatible with these maps, then so is
+  C_p(C_p(T)); the statement without the maps is a theorem of O. G. Okunev (1993). It
+  follows that every continuous function on an iterated function space factors through one
+  of the maps. On an invariant compact set a function changes by more than a given ε > 0 at
+  only finitely many steps ξ. Each iterated function space contains countably many invariant
+  compact sets with a dense union, so this gives countably many point-finite families of
+  open sets, and together with countable networks of the images of the maps they lead to
+  σ-point-finite refinements of open covers of arbitrary subspaces.
+points: 20

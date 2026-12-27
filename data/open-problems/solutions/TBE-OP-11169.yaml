@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11169
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MartinSpread.op11169
+notes: >-
+  Under Martin's axiom and the failure of the continuum hypothesis, every subspace of a
+  Tychonoff space whose function space has countable spread is separable: a left-separated
+  omega_1-sequence of points would give, by the usual centred-subset and delta-system
+  argument, an uncountable discrete set of functions. So such a space is countably tight.
+  Results of this kind are due to Todorcevic (Some partitions of three-dimensional
+  combinatorial cubes, 1994).
+points: 60
