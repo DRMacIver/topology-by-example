@@ -15,6 +15,6 @@ have [open orbits](../properties/open-orbits.md).
 
 ## Proof
 
-Such a space is a [dendroid](contractible-curve-dendroid.md).
-The orbit of any endpoint has [empty interior](dendroid-orbits.md).
+Such a space is a [dendroid](contractible-curve-dendroid.md), and
+every dendroid has [an orbit that is not open](dendroid-orbits.md).
 $\blacksquare$

@@ -34,15 +34,11 @@ Projection onto the neighbour coordinates restricts to a homotopy
 equivalence on each component and extends over both open sets.
 Consequently each inclusion is injective on fundamental groups.
 
-The aspherical union theorem now gives asphericity of $Z_\Gamma$.
-In the covering-space proof, copies of the universal covers of the
-two open sets are joined along copies of the universal covers of
-the intersection components. Injectivity gives these universal
-covers on restriction, and the incidence graph upstairs is a tree.
-Every finite subtree thus gives a contractible union. The required
-local contractibility follows by taking small boxes about a point
-meeting only closed cubes containing that point, hence star-shaped
-about it.
+Small boxes about a point, meeting only closed cubes containing that
+point, are star-shaped about it. Thus $Z_\Gamma$ is locally path connected
+and satisfies the local path condition of the
+[aspherical union theorem](aspherical-union.md), which gives asphericity
+of $Z_\Gamma$.
 
 Finally $G$ acts freely and is finite. The covering
 $Z_\Gamma\to Z_\Gamma/G$ induces isomorphisms on all homotopy groups

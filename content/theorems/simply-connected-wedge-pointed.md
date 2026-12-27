@@ -22,4 +22,4 @@ Extending the contractions by the identity gives deformation
 retractions onto $X$ and $Y$, respectively. The homotopies are
 continuous by pasting on the closed summands, which meet only at
 the fixed point. The same pasting contracts the intersection
-$A\vee B$. Van Kampen gives the result. $\blacksquare$
+$A\vee B$. The [Seifert–van Kampen theorem](seifert-van-kampen.md) gives the result. $\blacksquare$

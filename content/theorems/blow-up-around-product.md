@@ -15,9 +15,11 @@ $B\times Y$ has the fixed-point property.
 
 ## Proof
 
-The [rational homology calculation](blow-up-around-homology.md)
-and the [projective trace formula](blow-up-projective-trace.md)
-give strictly positive Lefschetz numbers on $B$. Choose $y\in Y$.
+The [rational homology calculation](blow-up-around-homology.md) and the
+[projective trace formula](blow-up-projective-trace.md) show that every
+continuous self-map of $B$ has Lefschetz number $1+t+\cdots+t^n$ with $t$
+rational and $n$ half the dimension. Since $n$ is even, this sum is
+[strictly positive](blow-up-rational-sphere-fixed.md). Choose $y\in Y$.
 Projection $B\times Y\to B$ induces an isomorphism on rational
 homology by Künneth, with inverse induced by $x\mapsto (x,y)$.
 Thus the Lefschetz number of any continuous self-map of the
