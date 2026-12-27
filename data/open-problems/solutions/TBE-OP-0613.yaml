@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0613
+resolution: literature_resolution
+side: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp0613
+points: 180
+notes: >-
+  The compact-covering projection over a Bernstein base has compact fibers
+  but no closed restriction onto the base. This answers Michael's Question
+  1.1(b) as printed, in ZFC. Gruenhage, Metrizable spaces and
+  generalizations, Recent Progress in General Topology II (2002), pp.
+  203–204, reports a counterexample by Debs and Saint Raymond, Topology
+  Appl. 68 (1996), 153–185, contradicting Theorem 2.4 of Just and Wicke,
+  Topology Appl. 55 (1994), 289–305. Those two papers were not read. The
+  construction here is separate, and no definability of the domain or base
+  is asserted.

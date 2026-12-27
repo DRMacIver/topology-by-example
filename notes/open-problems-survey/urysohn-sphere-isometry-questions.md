@@ -4,11 +4,10 @@ Two catalogue problems (`catalogue.json`) ask about the isometry group `Iso(U₁
 sphere `U₁`, the Urysohn universal metric space of diameter `1`. Both come from V. Pestov's
 chapter of *Open Problems in Topology II* (Ch. 44), read in its arXiv version,
 *Forty-plus annotated questions about large topological groups*, arXiv:math/0512564 (v3, 2006).
-Their neighbour `TBE-OP-3576` (Question 11) has a Lean disproof in an open pull request. For
-`1977` (Question 14) the literature appears to give a positive answer, by combining two published
-theorems; formalising either is far out of reach (Section 3). For `3947` (Question 10) no answer
-was found, and the question looks open (Section 4). Nothing in this note is formalised, and no
-problem status is changed.
+The library disproves `TBE-OP-3576` (Question 11) and now proves `1977`
+(Question 14) by a [finite extension and concentration argument](../deferred-proofs/sphere.md).
+The [orbit construction](../deferred-proofs/sphere-shift.md) disproves
+`3947` (Question 10) and also answers Question 9 affirmatively.
 
 ## 1. The problems
 
@@ -34,8 +33,8 @@ isometry, which the library does not state).
 
 ## 2. What is available: the construction for Question 11
 
-Pull request #318 (branch `sweep18-e`, open and not merged on 2026-12-10) disproves `3576`. Once
-it merges, `Solutions/TbeOp3576/Construction.lean` and `Solutions/TbeOp3576.lean` provide:
+The solution of `3576` in `OpenProblems/Resolved/Opit2Ch38To55Part02.lean`
+provides
 
 - `UU`, the completion of a countable space with rational distances built by explicit Katětov
   extensions, and `hasExt_UU`: every Katětov function on a finite subset (with values at most
@@ -52,12 +51,13 @@ The small involutions also settle two of Pestov's questions that are not in the 
 contains some `σ ≠ 1`; Pestov's footnote reports, as a private communication from J. Melleray,
 that the answer is yes. **Question 12** (is `Iso(U₁)` with the uniform topology a Banach–Lie
 group?): no, since a Banach–Lie group has a neighbourhood of `1` with no non-trivial subgroup,
-which `3576` excludes. Neither deduction is in Lean; both are immediate from
-`exists_small_involution`.
+which `3576` excludes. The answer to Question 9 is now in Lean
+(`Urysohn.Sphere.not_discrete_uniform`); the deduction for Question 12 is not. Both are
+immediate from `exists_small_involution`.
 
 ## 3. TBE-OP-1977 (Question 14): positive, by combining two theorems
 
-**The argument (AI-derived from the two sources; not in Lean).** Let the discrete group
+**The original argument from the two sources.** Let the discrete group
 `Iso(U₁)` act by homeomorphisms on a nonempty compact metrizable space `X`. This is a
 homomorphism `π : Iso(U₁) → Homeo(X)`, and `Homeo(X)` with the compact-open topology is a Polish,
 in particular separable, topological group.
@@ -96,15 +96,14 @@ not read. Independently, C. Carroy and J. Melleray (arXiv:2610.31548, read in pa
 J. Melleray and T. Tsankov (Israel J. Math. 198 (2013), not read) for extreme amenability of a
 generic monothetic subgroup of `Iso(U₁)`; that is a different statement and is not needed.
 
-So both inputs are published, and the answer to `1977` appears to be **yes**. The catalogue's
-status note ("Open in ZFC") may be out of date; this note does not change it.
+The checked proof below implements the two steps for the bounded space directly.
 
 The same pattern looks likely to apply to Question 13 (`TBE-OP-0879`, the discrete unitary group
 `U(ℓ²)`), with Tsankov's automatic continuity for `U(ℓ²)` (which Sabok reproves as his
 Corollary 1.6) and the Gromov–Milman extreme amenability of `U(ℓ²)` with the strong topology. That
 was not examined further.
 
-**What a formalisation would need.** Neither ingredient is in Mathlib at the pin
+**Original assessment, December 10.** Neither ingredient was in Mathlib at the pin
 (`d747d5237e0ed5c590edf2e8a9bf17702373c0a4`) or in the library. The library has the definition
 `IsExtremelyAmenable` but no positive instance; pull request #314 (open) shows that a different
 automorphism group is *not* extremely amenable, which is no help here. Stages:
@@ -127,7 +126,15 @@ automorphism group is *not* extremely amenable, which is no help here. Stages:
    satisfying `IsUrysohnSphere` (the construction of Section 2 assumes `HasExt`, which follows from
    `IsUrysohnSphere` by a short argument not yet in Lean). Short.
 
-## 4. TBE-OP-3947 (Question 10): open as far as we can tell
+## 4. TBE-OP-3947 (Question 10)
+
+**December 26 update.** One can prescribe the fixed set of the square of
+a small isometry. Arrange that this set consists of two points and that
+the isometry interchanges them. The obstruction to a square root survives
+completion by an estimate on even iterates at a dense set. See the
+[construction and proof](../deferred-proofs/sphere-shift.md).
+
+### Original investigation
 
 **Reading of the statement.** The Lean statement asks for an open `V ∋ 1` (uniform topology) such
 that every `g ∈ V` is `γ(1)` for some `γ : ℝ → G` that is additive-to-multiplicative and
@@ -190,18 +197,24 @@ problem, not a formalisation task. The Lean framework for a disproof would be th
 
 ## 5. Status
 
-What is **Lean-checked**: nothing in this note. The Urysohn-sphere construction and the small
-involutions of Section 2 are Lean-checked in the open pull request #318, not yet on `main`.
+The solution of `3576` includes the small involutions of Section 2.
+For `3947`, `Theorems/UrysohnSphere/Shift` proves the existence of
+arbitrarily small non-squares and nondiscreteness for any sphere.
+`OpenProblems/Resolved/SphereShiftPestov.lean` applies this to the
+model from `3576`.
+The [fixed point proof](../deferred-proofs/sphere.md) of `1977` uses
+`Theorems/MetricExtension` and `Theorems/UrysohnSphere`.
+It derives a Steinhaus estimate with exponent 32 and uses the separability
+of the space of continuous self-maps of the compactum. It proves the needed
+fixed point theorem directly by concentration on finite powers.
+The solution is in `OpenProblems/Resolved/UrysohnSphereFixedPoint.lean`.
 
 What is **read in the sources**: Pestov's questions and footnotes; Sabok's Theorem 1.1 and the
 parts listed in Section 3; Pestov's Theorem 4.11 and Remark 4.12 in arXiv:math/0004010; the
 parts of Carroy–Melleray and Melleray (2005) cited above.
 
-What is **AI-derived and unverified**: the combination giving `1977`; the deductions for
-Questions 9 and 12; the observations of Section 4; all size estimates.
-
-No solution records were added and the catalogue is unchanged. `1977` appears settled in the
-literature but is not proved in Lean; `3947` appears open.
+The estimates of proof size in the original investigation were conjectural.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of Lucas
-Wiman (lucaswiman).
+Wiman (lucaswiman). The status update was written by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

@@ -4,12 +4,10 @@ Problem `TBE-OP-1314` of the catalogue (`catalogue.json`) asks whether each clas
 Bernoulli parameters that are mutual continuous images of one another is finite. A Lean
 development reduces the question to one arithmetic statement: finiteness of the solutions of the
 unit equation `a + (1 - a) = 1` in the ring `ℤ[r, 1/r, 1/(1 - r)]`, for algebraic `r ∈ (0, 1)`.
-That statement follows from the `S`-unit theorem for number fields, which is classical but absent
-from the pinned Mathlib. So, if the short prose step in Section 3 is right, the question has a
-positive answer for every `r`, and so does the companion question `TBE-OP-0569` for the
-homeomorphism classes `E(r)`. Neither problem is proved in Lean. The reduction is proved in Lean
-(`Wip/TbeOp1314Reduction.lean`, Section 2); the arithmetic input is not (Section 4). No problem
-status is changed.
+The [arithmetic proof](../deferred-proofs/unit-equation.md) and the reduction are now both
+verified in Lean. Every class is finite, both for mutual continuous images and for the
+homeomorphism question `TBE-OP-0569`. Section 4 records the original assessment of the missing
+input and the routes considered at the time.
 
 ## 1. The problem
 
@@ -65,8 +63,8 @@ Dougherty and Mauldin give an argument close to point 2, showing that non-trivia
 only at algebraic `r` (Section 5); they do not discuss point 3. The cubic proof of `2156` uses the
 observation of point 3 in the ring `ℤ[r]`.
 
-**What is in Lean.** `lean/TopologyByExample/Wip/TbeOp1314Reduction.lean` (namespace
-`TopologyByExample.Wip.TbeOp1314Reduction`, about 190 lines) proves:
+**What is in Lean.** `lean/TopologyByExample/OpenProblems/Resolved/BernoulliClasses.lean` (namespace
+`TopologyByExample.OpenProblems.Solutions.BernoulliClasses`) proves:
 
 - `transcendental_bound`: point 2;
 - `factorRing r`, defined as `Subring.closure {r, r⁻¹, (1 - r)⁻¹}` in `ℝ`, and `mutual_units`:
@@ -78,13 +76,11 @@ observation of point 3 in the ring `ℤ[r]`.
 - `homeo_finite_of_unit_equation`: the same hypothesis gives
   `MauldinCantorMeasureHomeoClassFinite`, using `E(r) ⊆ F(r)` (`TbeOp1750.preserves_symm`).
 
-It imports `Solutions/TbeOp1750/Upper.lean` (and through it the finite-test machinery
-`TbeOp1750.pushforward_iff` of `Pullback.lean`). It builds with `lake build --wfail
-TopologyByExample.Wip.TbeOp1314Reduction`, passes `lake lint -- --no-build` for that module, and
-its theorems use only `propext`, `Classical.choice` and `Quot.sound`. As a `Wip/` module it is
-not imported by the library root, so the default build and CI do not build it.
+The finite-test machinery comes from `OpenProblems/Resolved/Opit1MobiOrderedCpMauldin.lean`.
+The last two theorems, `proved` and `homeo_proved`, apply `UnitEquation.finite_factorRing`.
+The solution is included in the ordinary build.
 
-## 3. From the unit equation in `R` to the `S`-unit theorem (prose, unverified in Lean)
+## 3. From the unit equation in `R` to the `S`-unit theorem
 
 Let `K = ℚ(r)`, a number field since `r` is algebraic, embedded in `ℝ`. Let `S` consist of the
 archimedean places of `K` and the finitely many prime ideals `𝔭` of `𝓞_K` with `v_𝔭(r) ≠ 0` or
@@ -106,7 +102,7 @@ monograph J.-H. Evertse and K. Győry, *Unit Equations in Diophantine Number The
 Studies in Advanced Mathematics 146 (2015), is the standard reference. **None of these sources was
 read for this note**; the attributions are from memory and from the survey literature named in
 Section 4. With the theorem, `{a ∈ R | a, 1 - a ∈ R^×}` is finite, which is the hypothesis of
-`finite_of_unit_equation`, and both `1314` and `0569` would follow for every `r`.
+`finite_of_unit_equation`, and both `1314` and `0569` follow for every `r`.
 
 Only the weakest case is needed: two terms, coefficients `1`, solutions in the fixed group
 `R^×`. A proof for finitely generated subgroups of `ℝ^×` (Lang's form) would serve directly and
@@ -117,7 +113,7 @@ of `s` was found that bypasses the theorem in general (`s` and `r` have the same
 The prose of this section was written by AI agents and checked by a second AI agent; no human has
 checked it.
 
-## 4. What a formalisation of the arithmetic input would need
+## 4. Original survey of the arithmetic prerequisites
 
 **What Mathlib has at the pin** (`d747d5237e0ed5c590edf2e8a9bf17702373c0a4`), checked by search of
 the pinned sources: number fields, their places and completions; the product formula
@@ -187,21 +183,19 @@ or more for the `S`-unit theorem itself by any of the routes above.
 
 ## 6. Status
 
-What is **Lean-checked**: the reduction of `1314` and of `0569` to finiteness of the unit equation
-in `ℤ[r, 1/r, 1/(1 - r)]` for algebraic `r ∈ (0, 1)`, and the endpoint and transcendental cases
-outright (`Wip/TbeOp1314Reduction.lean`). It was written by OpenAI's Codex (GPT-6.2 Astra),
-rebuilt by a Claude agent, and moved into `Wip/` against current `main`, with the corollary for
-`0569` added, by Claude in the session that wrote this note.
+The original reduction was written by OpenAI's Codex (GPT-6.2 Astra),
+rebuilt by a Claude agent, and moved into `Wip/` against the then current
+library, with the corollary for `0569` added, by Claude in the session
+that wrote this note.
 
-What is **prose checked only by AI agents**: Section 3, that the units of that ring are `S`-units
-for the stated `S`.
-
-What is **taken from the literature without reading it here**: the `S`-unit theorem and the
-attributions and routes of Section 4.
-
-No solution record was added and the catalogue is unchanged. The two problems remain open in the
-repository. If the prose step is right, both have positive answers given the `S`-unit theorem,
-and the gap is that theorem's absence from Mathlib; this note records the gap and leaves it.
+The completed argument is in `Theorems/SUnit/`. It works directly with
+places and heights, so there is no need to formalise finite generation
+of the S-unit group. `Finiteness` proves the finite-place form, `SInteger`
+the statement for the group of S-units and the ring of S-integers, and
+`Transport` the assertion for a ring generated by a finite set of algebraic
+elements. Both catalogue claims have solutions in
+`OpenProblems/Resolved/BernoulliClasses.lean`.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of Lucas
-Wiman (lucaswiman).
+Wiman (lucaswiman). The formalisation update was written by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

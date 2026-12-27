@@ -61,7 +61,10 @@ def make_clone(root: Path) -> Path:
         GIT_AUTHOR_DATE="2020-01-01T00:00:00+00:00",
         GIT_COMMITTER_DATE="2020-01-01T00:00:00+00:00",
     )
-    for cmd in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "toy"]):
+    # The fixture copies .git immediately. A background maintenance process
+    # can remove its lock file in the middle of shutil.copytree.
+    commit = ["-c", "maintenance.auto=false", "commit", "-q", "-m", "toy"]
+    for cmd in (["init", "-q"], ["add", "-A"], commit):
         subprocess.run(["git", "-c", "commit.gpgsign=false", "-C", str(clone), *cmd], check=True, env=env)
     return clone
 
