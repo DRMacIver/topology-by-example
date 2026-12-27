@@ -11,13 +11,13 @@ public import TopologyByExample.Forcing.PartitionForcing.Iterate
 # Slaloms in iterations of proper forcings
 
 A countable support iteration of proper forcings which have the slalom property has the slalom
-property. The proof is that for iterations of finitely decisive forcings.
+property.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
 -/
 
-@[expose] public section
+public section
 
 universe u
 
@@ -35,13 +35,7 @@ theorem slalom_iteration_of_proper (hprop : CSIterAllProper M S)
       Slalom (M.extend _ hK).carrier
         (genericExtension (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK).P H)) :
     ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (csIterPoset M S hβ) G),
-      Slalom M.carrier (M.extend _ hG).carrier := by
-  refine stage_induction (fun _ _ hG ↦ slalom_zero hG) (fun γ hγ h ih J hJ ↦ ?_)
-    (fun β hβ hne hl ih G hG ↦ slalom_limit hprop hne hl (fun k hk hk' ↦ ih k hk hk') hG) S
-  obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-  rw [he]
-  have := (M.extend _ hK).model
-  exact Slalom.trans (W := (M.extend _ hK).carrier) (subset_genericExtension _ hK.one_mem) (ih K hK)
-    (hS γ hγ K hK H hH)
+      Slalom M.carrier (M.extend _ hG).carrier :=
+  .iteration hprop hS
 
 end TopologyByExample.Forcing.BoundedQSet

@@ -19,6 +19,7 @@ import TopologyByExample.Forcing.LadderRows.General
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 import TopologyByExample.Forcing.PartitionQSet.Partition
+import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.PartitionTight.Wide

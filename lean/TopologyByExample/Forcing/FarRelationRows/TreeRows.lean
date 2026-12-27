@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.FarRelationRows.AtStages
 public import TopologyByExample.Forcing.FarRelationRows.CopyLines
 import TopologyByExample.Forcing.FarRelationRows.TreePosets
 import TopologyByExample.Forcing.JointProfiles.Iterations
+import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep

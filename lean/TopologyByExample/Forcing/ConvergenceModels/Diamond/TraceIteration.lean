@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Diamond.TraceLimit
 import TopologyByExample.Forcing.PartitionForcing.Iterate
+import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!

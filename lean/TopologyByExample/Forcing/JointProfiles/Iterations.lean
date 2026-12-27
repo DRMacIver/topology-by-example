@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Mathias.Model
 public import TopologyByExample.Forcing.Miller.Uniformity
 public import TopologyByExample.Forcing.ShortIteration.Model
 import TopologyByExample.Forcing.Laver.Splitting
+import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Forcing.PartitionTight.SouslinFree
 import TopologyByExample.Forcing.ProperModels.TreeReals

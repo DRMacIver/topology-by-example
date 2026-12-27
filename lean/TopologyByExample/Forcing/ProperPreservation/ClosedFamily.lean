@@ -89,7 +89,7 @@ theorem catchesRows_iterate_on (hproper : CSIterAllProper M S) (hlim : ∀ γ �
   have hτ : check (∅ : ZFSet.{u}) B ∈ M.carrier := check_mem (empty_mem _) hBM
   have hrows := rows_constTable S h0 hne
     (elemSubmodel_omega_mem h.mem h.regular hw h.elem.2.2 ⟨_, hEN⟩) hEN
-  have hext : At.ExtendsAt M S (constTable e) r (check ∅ B) hα :=
+  have hext : IndexedRows.ExtendsAt ZFSet.omega M S (constTable e) r (check ∅ B) hα :=
     At.conditionalExtension_of_rows S hproper hlim (fun γ hγ K hK e' hev ↦ by
       rw [evaluates_constTable hne hK.one_mem hev, val_check (show ∅ ∈ K from hK.one_mem)]
       exact hrow γ hγ K hK B (subset_genericExtension _ hK.one_mem hBM) (hFc B hB)) hα

@@ -14,6 +14,7 @@ public import TopologyByExample.Forcing.RandomTrees.Frame
 public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.JointProfiles.Iterations
+import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.ProperPreservation.Model

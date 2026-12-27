@@ -5,20 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MillerModels.UltraFound
-import Mathlib.Tactic.Linarith
+public import TopologyByExample.Forcing.MillerModels.UltraName
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Limit
+public import TopologyByExample.Forcing.ProperPreservation.Stages
+import TopologyByExample.Forcing.MillerModels.SparseIndices
 import Mathlib.Tactic.Ring
-import TopologyByExample.Forcing.ProperPreservation.Iterate
 
 /-!
-# The Laver property modulo a P-point at limit stages
+# The Laver property modulo a P-point in iterations
 
 Let `U` be a P-point of the ground model which generates an ultrafilter at all stages of a proper
 countable support iteration. We show that the Laver property modulo `U` passes from the stages
 below a limit to the limit, and hence that it holds in the whole iteration if it holds for the
-iterands. The proofs adapt those for the Laver property in
-`TopologyByExample.Forcing.ProperPreservation.Limit` and
-`TopologyByExample.Forcing.ProperPreservation.Iterate`.
+iterands.
+
+A sequence of names for relations which are narrow modulo `U` is covered by one such name for
+unboundedly many indices. For this the ultrafilter must generate a P-point in the extension
+containing the sequence.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -30,266 +33,276 @@ universe u
 
 namespace TopologyByExample.Forcing.UltraLaver
 
-open TransitiveModel PPointLimit.Setup PartitionForcing ProperPreservation
-open PPointLimit hiding Covers
+open TransitiveModel PPointLimit PartitionForcing ProperPreservation Covering
+
+/-- The Laver property modulo `U` of the extension at stage `k` over the extension at the earlier
+stage `d`. -/
+@[expose] def BetweenMod {M : CTM.{u}} {κ : ZFSet.{u}} (U : ZFSet.{u}) (S : CSIterSpec M κ)
+    {d k : ZFSet.{u}} (hd : d ∈ insert κ κ) (hk : k ∈ insert κ κ) (hdk : d ⊆ k) : Prop :=
+  ∀ K (hK : IsGeneric (P S hk) K), LocalizesMod U M.carrier
+    (M.extend _ (csIter_generic_restrict S hd hk hdk hK)).carrier (M.extend _ hK).carrier
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
-  {U β d k l s p q X D B Z ρ σ θ N g w : ZFSet.{u}} {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ}
-  {hl : l ∈ insert κ κ} {hd : d ∈ insert κ κ} {G : Set ZFSet.{u}} {c : ℕ → ℕ}
+  {U β d k l s p X D B Z ρ σ ζ : ZFSet.{u}} {hβ : β ∈ insert κ κ}
+  {hk : k ∈ insert κ κ} {hd : d ∈ insert κ κ} {G : Set ZFSet.{u}} {c : ℕ → ℕ}
 
-/-- An approximation in `N` at stage `k` by a name covered by `g` extends to one at stage `l`
-which puts the values below `i` into `g`. -/
-theorem next_namedMod (hu : IsPPointIn M.carrier U) (hprop : IsProperIn M.carrier (P S hk))
+/-- In the extension at stage `k` the relations of a sequence of names are covered by a single
+relation from stage `d`, where the width is above the index, for unboundedly many indices. -/
+private theorem exists_cover (hu : IsPPointIn M.carrier U) (hdk : d ⊆ k) (hX : X ∈ M.carrier)
+    (hB : Small (P S hd) X (FinIn M.carrier) B) (hc : Width M.carrier c ρ)
+    (hσ : Width M.carrier (fun n ↦ c n * c n * c n) σ) (hcg : Grows c) (h1 : ∀ n, 1 ≤ c n)
+    (hL : BetweenMod U S hd hk hdk) (hprop : IsProperIn M.carrier (P S hk))
     (hgen : ∀ K (hK : IsGeneric (P S hk) K), Generates (M.extend _ hK).carrier U)
-    (hdk : d ⊆ k) (hkl : k ⊆ l) (hD : Table (P S hβ) p X D)
-    (hB : Small (P S hd) X (FinIn M.carrier) B) (hDB : Bounded (P S hβ) D B)
-    (hc : Width M.carrier c ρ) (hσ : Width M.carrier (fun n ↦ c n * c n * c n) σ)
-    (hcg : Grows c) (h1 : ∀ n, 1 ≤ c n) (hLk : BetweenMod U S hd hk hdk)
-    (hLl : BetweenMod U S hd hl fun _ hx ↦ hkl (hdk hx))
-    (hm : Model M.carrier θ N) (hcl : UNClosed U N (P S hd) (P S hβ) β D ρ σ X B)
-    (hgc : CapturesMod U (P S hd) N X σ g)
-    (hkN : k ∈ N) (hkβ : k ∈ β) (hlN : l ∈ N) (hlβ : l ∈ β) (hsN : s ∈ N) (hs : (P S hβ).Le s p)
-    (hZN : Z ∈ N) (hZ : NamedMod U (P S hd) X ρ B Z)
-    (hZg : ∀ n ∈ ZFSet.omega, Covers (P S hβ) X s Z g n) (ha : AppName (P S hβ) X D k s Z)
-    (hG : IsGeneric (P S hk) G) (hg : restrict s k ∈ G) (hqG : q ∈ G)
-    (hq : IsNGenericIn M.carrier (P S hk) N q) (i : ℕ) :
-    ∃ r ∈ N, (P S hβ).Le r s ∧ restrict r k ∈ G ∧ (∃ Z' ∈ N, NamedMod U (P S hd) X ρ B Z' ∧
-      (∀ n ∈ ZFSet.omega, Covers (P S hβ) X r Z' g n) ∧ AppName (P S hβ) X D l r Z') ∧
-        ∀ n ∈ zfNat i, HitName (P S hβ) X D r g n := by
-  have ho := csIter_isOrdinal S hβ
-  have hkb : k ⊆ β := ho.isTransitive _ hkβ
-  have hlb : l ⊆ β := ho.isTransitive _ hlβ
-  have hX := hD.set
-  have hpre {t} := prefix_iff (S := S) (hβ := hβ) (t := t) hk hkb
-  have hZY := hZ.1.mem_names hX
-  -- a good condition in the submodel
-  have hF := hcl.first [k, l, s, Z] (.cons ⟨hkN, hkβ⟩ (.cons ⟨hlN, hlβ⟩
-    (.cons ⟨hsN, hs.mem_left⟩ (.cons ⟨hZN, hZY⟩ .nil))))
-  obtain ⟨u, huG, hu⟩ := exists_unfound hu hdk hkl hlb hD hB hc hσ hcg h1 hLk hprop hgen hs.mem_left
-    (csIter_mem_M S hl) hZ.1.mem hG
-    (exists_uncand hdk hkl hlb hD hB hDB hc hcg h1 hu.mem
-      (fun _ h _ h' ↦ hu.inter h h') hLl hs hZ ha hG hg)
-  have hdown {t v} (h : UNFound U (P S hd) (P S hβ) D ρ σ X B k l s Z t)
-      (hv : (P S hβ).Le v t) : UNFound U (P S hd) (P S hβ) D ρ σ X B k l s Z v := by
-    obtain ⟨T, hT, hTs, h⟩ := h
-    exact ⟨T, hT, hTs, fun j hj x hx hxk hxv ↦ h j hj x hx hxk (hxv.trans hv)⟩
-  obtain ⟨t, htG, ht⟩ := generic_meets_dense_inter_submodel _ hm.elem.1 (hm.trans hF) hF
-    (fun t ht ↦ hpre.mpr ⟨(ZFSet.mem_sep.mp ht).1, (ZFSet.mem_sep.mp ht).2.1⟩) (fun v hv ↦ by
-      by_cases h : ∃ t, (P S hk).Le t v ∧ UNFound U (P S hd) (P S hβ) D ρ σ X B k l s Z t
-      · obtain ⟨t, ht, h⟩ := h
-        have h' := hpre.mp ht.mem_left
-        exact ⟨t, ZFSet.mem_sep.mpr ⟨h'.1, h'.2, .inl h⟩, ht⟩
-      · have h' := hpre.mp hv
-        refine ⟨v, ZFSet.mem_sep.mpr ⟨h'.1, h'.2, .inr fun t ht htk htv hf ↦ h ⟨t, ?_, hf⟩⟩,
-          .refl hv⟩
-        exact (csIter_le_iff_of_mem S hk hβ hkb (hpre.mpr ⟨ht, htk⟩) hv).mp htv) hq hG hqG
-  obtain ⟨ht, htN⟩ := ZFSet.mem_inter.mp ht
-  obtain ⟨htP, htk, ht⟩ := ZFSet.mem_sep.mp ht
-  have htf : UNFound U (P S hd) (P S hβ) D ρ σ X B k l s Z t := by
-    refine ht.resolve_right fun h ↦ ?_
-    obtain ⟨v, hv, hvt, hvu⟩ := hG.directed htG huG
-    have h' := hpre.mp (hG.subset hv)
-    exact h v h'.1 h'.2 (lift_le hβ hkb hvt)
-      (hdown hu (lift_le hβ hkb hvu))
-  -- the slalom
-  obtain ⟨T, hTN, hT⟩ := hm.pick (hcl.slalom [k, l, s, Z, t] (.cons ⟨hkN, hkβ⟩ (.cons ⟨hlN, hlβ⟩
-    (.cons ⟨hsN, hs.mem_left⟩ (.cons ⟨hZN, hZY⟩ (.cons ⟨htN, htP⟩ .nil)))))) (by
-      obtain ⟨T, hT, h⟩ := htf
-      exact ⟨T, ZFSet.mem_sep.mpr ⟨hT, h⟩⟩)
-  obtain ⟨hTY, hTs, hTg⟩ := ZFSet.mem_sep.mp hT
-  replace hTg : UNGood U (P S hd) (P S hβ) D ρ X B k l s Z T t := hTg
-  -- the index
-  obtain ⟨n₀, hn₀⟩ := hgc T hTN hTs
-  let j := (Finset.range (max n₀ i)).sup c
-  have hj (n : ℕ) (h : Thr ρ (zfNat j) (zfNat n)) : max n₀ i ≤ n := by
-    by_contra hlt
-    exact absurd ((hc.thr_iff j n).mp h n le_rfl)
-      (not_lt.mpr (Finset.le_sup (f := c) (Finset.mem_range.mpr (not_le.mp hlt))))
-  have hjN : zfNat.{u} j ∈ N :=
-    elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hkN⟩ (zfNat_mem_omega j)
-  -- a condition below a candidate of that index
-  have hF₂ := hcl.second [k, l, s, Z, T, zfNat j, t] (.cons ⟨hkN, hkβ⟩ (.cons ⟨hlN, hlβ⟩
-    (.cons ⟨hsN, hs.mem_left⟩ (.cons ⟨hZN, hZY⟩ (.cons ⟨hTN, hTY⟩
-      (.cons ⟨hjN, zfNat_mem_omega j⟩ (.cons ⟨htN, htP⟩ .nil)))))))
-  obtain ⟨v, hvG, hv⟩ := generic_meets_dense_inter_submodel _ hm.elem.1 (hm.trans hF₂) hF₂
-    (fun t ht ↦ hpre.mpr ⟨(ZFSet.mem_sep.mp ht).1, (ZFSet.mem_sep.mp ht).2.1⟩) (fun v hv ↦ by
-      by_cases h : ∃ x ∈ (P S hβ).P, (P S hβ).Le x v ∧ (P S hβ).Le x t
-      · obtain ⟨x, -, hxv, hxt⟩ := h
-        have h₁ := csIter_le_restrict S hk hβ hxv
-        have h₂ := csIter_le_restrict S hk hβ hxt
-        rw [res_self hv] at h₁
-        rw [res_self (hG.subset htG)] at h₂
-        have hx := hpre.mp h₁.mem_left
-        obtain ⟨y, hy, hyk, hyx, h⟩ := hTg _ (zfNat_mem_omega j) _ hx.1 hx.2 (lift_le hβ hkb h₂)
-        exact ⟨y, ZFSet.mem_sep.mpr ⟨hy, hyk, .inr h⟩,
-          ((csIter_le_iff_of_mem S hk hβ hkb (hpre.mpr ⟨hy, hyk⟩) h₁.mem_left).mp hyx).trans h₁⟩
-      · exact ⟨v, ZFSet.mem_sep.mpr ⟨(hpre.mp hv).1, (hpre.mp hv).2, .inl h⟩, .refl hv⟩) hq hG hqG
-  obtain ⟨hv, hvN⟩ := ZFSet.mem_inter.mp hv
-  obtain ⟨hvP, hvk, hv⟩ := ZFSet.mem_sep.mp hv
-  have hvm : ∃ i ∈ ZFSet.omega.{u}, zfNat j ⊆ i ∧
-      UNMeet U (P S hd) (P S hβ) D ρ X B k l s Z T i v := by
-    refine hv.resolve_left fun h ↦ h ?_
-    obtain ⟨x, hx, hxv, hxt⟩ := hG.directed hvG htG
-    exact ⟨x, (hpre.mp (hG.subset hx)).1, lift_le hβ hkb hxv, lift_le hβ hkb hxt⟩
-  -- the candidate
-  obtain ⟨z, hzN, hz⟩ := hm.pick (hcl.pair [k, l, s, Z, T, zfNat j, v] (.cons ⟨hkN, hkβ⟩
-    (.cons ⟨hlN, hlβ⟩ (.cons ⟨hsN, hs.mem_left⟩ (.cons ⟨hZN, hZY⟩ (.cons ⟨hTN, hTY⟩
-      (.cons ⟨hjN, zfNat_mem_omega j⟩ (.cons ⟨hvN, hvP⟩ .nil)))))))) (by
-      obtain ⟨i', hi', hji, r, hr, Z', hZ', h, h'⟩ := hvm
-      exact ⟨_, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hr, hZ'⟩, r, hr, Z', hZ', rfl, h, i',
-        hi', hji, h'⟩⟩)
-  obtain ⟨-, r, hr, Z', hZ', rfl, ⟨hvr, hrv⟩, i', hi', hji, ⟨hrs, hZs, hra, hold⟩, hbig⟩ :=
-    ZFSet.mem_sep.mp hz
-  obtain ⟨j', rfl⟩ := mem_omega_iff.mp hi'
-  replace hj (n : ℕ) (h : Thr ρ (zfNat j') (zfNat n)) : max n₀ i ≤ n :=
-    hj n ((hc.thr_iff j n).mpr fun m hm ↦
-      (zfNat_subset_iff.mp hji).trans_lt ((hc.thr_iff j' n).mp h m hm))
-  replace hvr : (P S hβ).Le v (restrict r k) := hvr
-  replace hrv : (P S hβ).Le r v := hrv
-  replace hrs : (P S hβ).Le r s := hrs
-  replace hra : AppName (P S hβ) X D l r Z' := hra
-  obtain ⟨hrN, hZN'⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hzN
-  refine ⟨r, hrN, hrs, hG.upward hvG (res_mem hk hr) ((csIter_le_iff_of_mem S hk hβ hkb
-    (hG.subset hvG) (res_mem hk hr)).mp hvr), ⟨Z', hZN', hZs, fun n hn ↦ ?_, hra⟩, fun n hn ↦ ?_⟩
-  · by_cases h : Thr ρ (zfNat j') n
-    · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-      have hcov : Covers (P S hβ) X v Z' T (zfNat n) := hbig _ hn h
-      exact (hcov.below hrv).enlarge (hn₀ n ((le_max_left _ _).trans (hj n h)))
-    · intro s' hs' hsr x hx v' hv' hvZ hsv
-      have hvR := (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hZs.1.sub hvZ)).2).1
-      exact hZg n hn s' hs' (hsr.trans hrs) x hx v' hv' ((hold n hn h).2 v' hvR x hx hvZ) hsv
-  · obtain ⟨n, hni, rfl⟩ := mem_zfNat_nat_iff.mp hn
-    refine (hold _ (zfNat_mem_omega n) fun h ↦ ?_).1.covers hD
-      ((hZg _ (zfNat_mem_omega n)).below hrs)
-    exact absurd ((le_max_right _ _).trans (hj n h)) (not_le.mpr hni)
-
-/-- Below every condition some name for a slalom is hit by a bounded table. -/
-theorem exists_hitNameMod (hu : IsPPointIn M.carrier U) (hprop : CSIterAllProper M S)
-    (hdβ : d ∈ β) (hlim : ∀ k ∈ β, insert k k ∈ β)
-    (hgen : ∀ k ∈ β, ∀ (hk : k ∈ insert κ κ) K (hK : IsGeneric (P S hk) K),
-      Generates (M.extend _ hK).carrier U)
-    (h : ∀ k ∈ β, ∀ (hk : k ∈ insert κ κ) (hdk : d ⊆ k), BetweenMod U S hd hk hdk)
-    (hD : Table (P S hβ) p X D) (hB : Small (P S hd) X (FinIn M.carrier) B)
-    (hDB : Bounded (P S hβ) D B) (hp : p ∈ (P S hβ).P) {ζ : ZFSet.{u}}
-    (hc : Width M.carrier c ρ) (hσ : Width M.carrier (fun n ↦ c n * c n * c n) σ)
-    (hζ : Width M.carrier (fun n ↦ c n * c n * c n * c n) ζ)
-    (hcg : Grows c) (h1 : ∀ n, 1 ≤ c n) :
-    ∃ q, (P S hβ).Le q p ∧ ∃ g, SmallMod U (P S hd) X ζ g ∧
-      ∀ n ∈ ZFSet.omega, HitName (P S hβ) X D q g n := by
+    (hG : IsGeneric (P S hk) G) {e : ZFSet.{u}}
+    (he : e ∈ (M.extend _ hG).carrier) {a : ℕ → ZFSet.{u}}
+    (ha : ∀ j, NamedMod U (P S hd) X ρ B (a j))
+    (hea : ∀ (j : ℕ) y, ZFSet.pair (zfNat j) y ∈ e ↔ y = a j) :
+    ∃ T, SmallMod U (P S hd) X σ T ∧ ∀ i, ∃ j ≥ i, ∀ (n : ℕ) x, Thr ρ (zfNat j) (zfNat n) →
+      Reads G (a j) (zfNat n) x → Reads G T (zfNat n) x := by
+  let W := (M.extend _ hG).carrier
+  let H := {p | p ∈ (P S hd).P ∧ p ∈ G}
   have hU := hu.mem
-  have hX := hD.set
-  have hDm := hD.mem
-  have hP := (P S hβ).P_mem
-  have hβV := csIter_mem_M S hβ
-  have hdV := csIter_mem_M S hd
-  have hpV : p ∈ M.carrier := trans hP hp
+  have hH : IsGeneric (P S hd) H := csIter_generic_restrict S hd hk hdk hG
+  have hVW : M.carrier ⊆ W := subset_genericExtension _ hG.one_mem
+  have hXW := hVW hX
+  have hUW := hVW hU
   have hY : names (P S hd) X ∈ M.carrier := names_mem hX
-  have hle := definable_le (P S hβ)
-  have hh := definable_hitName (Q := P S hβ) hX hDm
-  have ha := definable_appName (Q := P S hβ) hX hDm
-  have hs := definable_namedMod (R := P S hd) hU hX hc.mem hB.mem
-  obtain ⟨T, hT, hcl⟩ := exists_unclosed (R := P S hd) (Q := P S hβ) hU hβV hX hDm
-    hB.mem hc.mem hσ.mem
-  obtain ⟨T', hT', hcl'⟩ := code_sections (V := M.carrier) (domains := [β]) (prod_mem hP hY)
-    (by simp [hβV]) (R := fun ν ↦ ∃ s ∈ (P S hβ).P, ∃ Z ∈ names (P S hd) X,
-      ν 0 = ZFSet.pair s Z ∧ (P S hβ).Le s p ∧ NamedMod U (P S hd) X ρ B Z ∧
-        AppName (P S hβ) X D (ν 1) s Z) (by zfdef [hle, ha, hs])
-  obtain ⟨θ, N, hm, hN⟩ := exists_model (V := M.carrier) (xs := [(P S hβ).P, (P S hβ).le,
-    TransitiveModel.powersetIn M.carrier (P S hβ).P, T, T', d]) (by
-      simp [hP, hT, hT', hdV, (P S hβ).le_mem, powersetIn_mem hP])
-  have hPN := hN (P S hβ).P (by simp)
-  obtain ⟨w, H, hw0⟩ := exists_route_from hprop hdβ hlim hm (hN d (by simp))
-    (hm.elem.2.2.1 (hN _ (by simp))) hPN (hN (P S hβ).le (by simp))
-  have hdw (i : ℕ) : d ⊆ stage w i := by
-    rw [← hw0]
-    exact H.sequence.mono (Nat.zero_le i)
-  replace hcl := hcl θ N hm (hN T (by simp))
-  replace hcl' := hcl' θ N hm (hN T' (by simp))
-  -- the first approximation
-  obtain ⟨z, hzN, hz⟩ := hm.pick (hcl' [stage w 0] (.cons (H.info 0) .nil)) (by
-    obtain ⟨K, hK, hpK⟩ := exists_generic M (P S (H.index 0)) (res_mem (H.index 0) hp)
-    obtain ⟨s, hsp, -, Z, hZ, ha⟩ := (h _ (H.info 0).2 (H.index 0) (hdw 0)).exists_app hU _
-      (H.sub 0) hD hB hDB (.refl hp) hK hpK hc hcg h1
-    exact ⟨_, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hsp.mem_left, hZ.1.mem_names hX⟩,
-      s, hsp.mem_left, Z, hZ.1.mem_names hX, rfl, hsp, hZ, ha⟩⟩)
-  obtain ⟨-, s, -, Z, -, rfl, hsp, hZ, hsZ⟩ := ZFSet.mem_sep.mp hz
-  replace hsZ : AppName (P S hβ) X D (stage w 0) s Z := hsZ
-  obtain ⟨hsN, hZN⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hzN
-  obtain ⟨g, hg, hZg, hgc⟩ := exists_capturesMod hu hX hc hσ hζ hcg h1 hm hZN hZ.1
-  -- the requirements
-  let J i s := (P S hβ).Le s p ∧ (∃ k ∈ β, ZFSet.pair i k ∈ w ∧
-    ∃ Z ∈ N, NamedMod U (P S hd) X ρ B Z ∧
-    (∀ n ∈ ZFSet.omega.{u}, Covers (P S hβ) X s Z g n) ∧ AppName (P S hβ) X D k s Z) ∧
-      ∀ n ∈ i, HitName (P S hβ) X D s g n
-  have hNm := hm.elem.1
-  have hgm := hg.mem
-  have hw := H.mem
-  have hcv := definable_covers (Q := P S hβ) hX hgm
-  have hJ : Definable2 M.carrier J := by unfold J; zfdef [hle, hh, ha, hs, hcv]
-  have hwk {i : ℕ} {k} (hk : ZFSet.pair (zfNat i) k ∈ w) : k = stage w i :=
-    (apply_eq_of_mem (isFunction_of_isFunc H.func) hk).symm
-  obtain ⟨q, hqs, hq⟩ := LabelFusion.exists_fusion H hJ (fun i K hK q hqK hq s hsN hsP hsK hJs ↦ by
-    obtain ⟨hsp, ⟨k, -, hk, Z, hZN, hZ, hZg, ha⟩, -⟩ := hJs
-    obtain rfl := hwk hk
-    obtain ⟨r, hrN, hrs, hrK, ⟨Z', hZN', hZ', hZg', ha'⟩, hh⟩ := next_namedMod (hl := H.index (i+1))
-      hu (csIter_isProper_of_shelahIH S _ (csIter_shelah_extension S hprop _))
-      (hgen _ (H.info i).2 _)
-      (hdw i) (H.grow i) hD hB hDB hc hσ hcg h1 (h _ (H.info i).2 _ _)
-      (h _ (H.info (i+1)).2 _ _) hm hcl hgc (H.info i).1 (H.info i).2
-      (H.info (i+1)).1 (H.info (i+1)).2 hsN hsp hZN hZ hZg ha hK hsK hqK hq (i+1)
-    exact ⟨r, hrN, hrs, hrK, hrs.trans hsp, ⟨_, (H.info (i+1)).2, H.entry (i+1), Z', hZN', hZ',
-      hZg', ha'⟩, hh⟩) hsp.mem_left hsN ⟨hsp, ⟨_, (H.info 0).2, H.entry 0, Z, hZN, hZ,
-        fun n _ ↦ .of_subset fun _ h ↦ hZg h, hsZ⟩,
-        fun n hn ↦ (ZFSet.notMem_empty n hn).elim⟩
-  refine ⟨q, hqs.trans hsp, g, hg, fun n hn ↦ ?_⟩
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  refine .of_dense fun v _ hv ↦ ?_
-  obtain ⟨u, huv, r, -, hur, hJr⟩ := hq (n+1) v hv
-  exact ⟨u, huv, (hJr.2.2 _ (mem_zfNat_nat_iff.mpr ⟨n, by omega, rfl⟩)).below hur⟩
+  have hYW := hVW hY
+  have hGW : genericSet (P S hk) G ∈ W := genericSet_mem_genericExtension _ hG.toIsFilter
+  have hgs {t} : t ∈ genericSet (P S hk) G ↔ t ∈ G := mem_genericSet hG.subset
+  have htW := definable_thr (hVW hc.mem)
+  -- choose sets on which the names are narrow
+  let N := ZFSet.pairSep (fun Z A ↦ Small (P S hd) X (NarrowOn M.carrier A ρ) Z)
+    (names (P S hd) X) U
+  have hN : N ∈ W := hVW (pairSep_mem (by
+    have h := definable2_smallOn (R := P S hd) hX hc.mem
+    zfdef [h]) hY hU)
+  have hNi {Z A} (h : ZFSet.pair Z A ∈ N) : Small (P S hd) X (NarrowOn M.carrier A ρ) Z := by
+    obtain ⟨_, -, _, -, heq, h⟩ := ZFSet.mem_pairSep.mp h
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
+    exact h
+  obtain ⟨q, hq, hqf, hqN⟩ := exists_selector_of_definable (M := W) omega_mem hUW
+    (P := fun j A ↦ ∃ Z ∈ names (P S hd) X, ZFSet.pair j Z ∈ e ∧ ZFSet.pair Z A ∈ N) (by zfdef)
+    fun j hj ↦ by
+      obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
+      obtain ⟨A, hA, h⟩ := (ha j).1
+      exact ⟨A, hA, _, h.mem_names hX, (hea j _).mpr rfl,
+        ZFSet.mem_pairSep.mpr ⟨_, h.mem_names hX, _, hA, rfl, h⟩⟩
+  have hqa (j : ℕ) :
+      Small (P S hd) X (NarrowOn M.carrier (apply q (zfNat j)) ρ) (a j) := by
+    obtain ⟨Z, -, hZ, h⟩ := hqN _ (zfNat_mem_omega j)
+    exact (hea j Z).mp hZ ▸ hNi h
+  have hqU (j : ℕ) : apply q (zfNat j) ∈ U := apply_mem_codomain hqf (zfNat_mem_omega j)
+  have huW : IsPPointIn W (generatedPPoint W U) := hu.extend hprop hG (hgen G hG)
+  have hst (j : ℕ) : FilterMiller.st (FilterMiller.rd ℕ (apply q (zfNat j))) =
+      apply q (zfNat j) := by
+    ext x
+    rw [FilterMiller.mem_st]
+    constructor
+    · rintro ⟨i, hi, rfl⟩
+      exact hi
+    · intro hx
+      have hxω := hu.subset (hqU j) hx
+      refine ⟨FilterMiller.de ℕ x, ?_, (FilterMiller.en_de hxω).symm⟩
+      change FilterMiller.en (FilterMiller.de ℕ x) ∈ apply q (zfNat j)
+      rwa [FilterMiller.en_de hxω]
+  have hde {x : ZFSet.{u}} (hx : x ∈ ZFSet.omega.{u}) : zfNat (FilterMiller.de ℕ x) = x :=
+    FilterMiller.en_de (α := ℕ) hx
+  have hdd (i j : ℕ) : DefinablePred W
+      (fun ρ ↦ FilterMiller.de ℕ (ρ i) = FilterMiller.de ℕ (ρ j)) :=
+    (FilterMiller.Term.ofDef (.var i)).eq (.ofDef (.var j))
+  obtain ⟨Y, J, hY₁, hJ, hJi, hYJ⟩ := FilterMiller.exists_sparse_indices huW
+    (F := fun j ↦ FilterMiller.rd ℕ (apply q (zfNat j)))
+    (T := fun j n ↦ Thr ρ (zfNat j) (zfNat n)) (by
+      have h1 := hdd 1 3
+      have h2 := hdd 0 3
+      have h : DefinablePred W (fun ρ ↦ ∃ x ∈ ZFSet.omega.{u}, ∃ y ∈ ZFSet.omega.{u},
+          FilterMiller.de ℕ x = FilterMiller.de ℕ (ρ 0) ∧
+          FilterMiller.de ℕ y = FilterMiller.de ℕ (ρ 1) ∧
+          ∃ B ∈ U, ZFSet.pair y B ∈ q ∧ x ∈ B) := by
+        have h1 : DefinablePred W (fun ρ ↦
+            FilterMiller.de ℕ (ρ 1) = FilterMiller.de ℕ (ρ 2)) := hdd 1 2
+        have h2 : DefinablePred W (fun ρ ↦
+            FilterMiller.de ℕ (ρ 0) = FilterMiller.de ℕ (ρ 3)) := hdd 0 3
+        zfdef [h1, h2]
+      refine h.of_iff fun ν _ ↦ ⟨?_, fun h ↦ ?_⟩
+      · rintro ⟨x, hx, y, hy, h1, h2, B, -, hB, hxB⟩
+        change zfNat (FilterMiller.de ℕ (ν 0)) ∈ apply q (zfNat (FilterMiller.de ℕ (ν 1)))
+        rw [← h1, ← h2, hde hx, hde hy, apply_eq_of_mem (isFunction_of_isFunc hqf) hB]
+        exact hxB
+      · exact ⟨_, zfNat_mem_omega _, _, zfNat_mem_omega _, FilterMiller.de_en (α := ℕ) _,
+          FilterMiller.de_en (α := ℕ) _, _, hqU _,
+          pair_apply_mem (isFunction_of_isFunc hqf)
+            ((dom_eq_of_isFunc hqf).symm ▸ zfNat_mem_omega _), h⟩)
+    (fun j ↦ by
+      rw [hst]
+      exact mem_generatedPPoint.mpr ⟨hVW (hu.mem_model (hqU j)), hu.subset (hqU j), _, hqU j,
+        fun _ h ↦ h⟩) (by
+      have h : DefinablePred W (fun ν ↦ ∃ x ∈ ZFSet.omega.{u}, ∃ y ∈ ZFSet.omega.{u},
+          FilterMiller.de ℕ x = FilterMiller.de ℕ (ν 0) ∧
+          FilterMiller.de ℕ y = FilterMiller.de ℕ (ν 1) ∧ Thr ρ x y) := by
+        have h1 : DefinablePred W (fun ρ ↦
+            FilterMiller.de ℕ (ρ 1) = FilterMiller.de ℕ (ρ 2)) := hdd 1 2
+        have h2 : DefinablePred W (fun ρ ↦
+            FilterMiller.de ℕ (ρ 0) = FilterMiller.de ℕ (ρ 3)) := hdd 0 3
+        zfdef [h1, h2, htW]
+      refine h.of_iff fun ν _ ↦ ⟨?_, fun h ↦ ⟨_, zfNat_mem_omega _, _, zfNat_mem_omega _,
+        FilterMiller.de_en (α := ℕ) _, FilterMiller.de_en (α := ℕ) _, h⟩⟩
+      rintro ⟨x, hx, y, hy, h1, h2, h⟩
+      rwa [← h1, ← h2, hde hx, hde hy])
+    fun m ↦ ⟨(Finset.range m).sup c, fun j hj n hn h ↦ by
+      have h1 := (hc.thr_iff j n).mp h n le_rfl
+      have h2 := Finset.le_sup (f := c) (Finset.mem_range.mpr hn)
+      omega⟩
+  obtain ⟨-, -, A₁, hA₁, hAY⟩ := mem_generatedPPoint.mp hY₁
+  have hJ' : FilterMiller.st J ∈ W := hJ
+  have hA₁W := hVW (hu.mem_model hA₁)
+  -- the union of the relations for the chosen indices
+  let T₁ := ZFSet.pairSep (fun n x ↦ n ∈ A₁ ∧ ∃ j ∈ FilterMiller.st J, Thr ρ j n ∧ ∃ Z' ∈
+    names (P S hd) X, ZFSet.pair j Z' ∈ e ∧ ∃ v ∈ genericSet (P S hk) G,
+      ZFSet.pair n (ZFSet.pair v x) ∈ Z') ZFSet.omega X
+  have hT₁ : T₁ ∈ W := pairSep_mem (by zfdef [htW]) omega_mem hXW
+  have hTi {n : ℕ} {x} : ZFSet.pair (zfNat n) x ∈ T₁ ↔ zfNat n ∈ A₁ ∧
+      ∃ j ∈ J, Thr ρ (zfNat j) (zfNat n) ∧ Reads G (a j) (zfNat n) x := by
+    constructor
+    · intro h
+      obtain ⟨_, -, _, -, heq, hn, j, hj, hthr, Z', -, hjZ, v, hv, h⟩ := ZFSet.mem_pairSep.mp h
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
+      obtain ⟨j, hjJ, rfl⟩ := FilterMiller.mem_st.mp hj
+      obtain rfl := (hea j Z').mp hjZ
+      exact ⟨hn, j, hjJ, hthr, v, hgs.mp hv, h⟩
+    · rintro ⟨hn, j, hj, hthr, v, hv, h⟩
+      have hs := (ha j).1.sub h
+      exact ZFSet.mem_pairSep.mpr ⟨_, zfNat_mem_omega n, _,
+        (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp hs).2).2, rfl, hn,
+        _, FilterMiller.mem_st.mpr ⟨j, hj, rfl⟩, hthr, _, (ha j).1.mem_names hX, (hea j _).mpr rfl,
+        v, hgs.mpr hv, h⟩
+  have hTs : SlimMod U W X (fun n ↦ c n * c n) T₁ := by
+    refine ⟨hT₁, fun z hz ↦ ?_, A₁, hA₁, fun n hn ↦ ?_⟩
+    · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+      exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
+    · classical
+      have hnY : n ∈ Y := by
+        obtain ⟨m, hm, he⟩ := FilterMiller.mem_st.mp (hAY hn)
+        exact zfNat_injective he ▸ hm
+      have hsub : slice T₁ n ⊆ ⋃ j ∈ (Finset.range (c n)).filter
+          (fun j ↦ zfNat n ∈ apply q (zfNat j)), slice (read H X (a j)) n := fun x hx ↦ by
+        obtain ⟨-, j, hjJ, hj, h⟩ := hTi.mp hx
+        exact Set.mem_biUnion (x := j)
+          (Finset.mem_coe.mpr (Finset.mem_filter.mpr
+            ⟨Finset.mem_range.mpr ((hc.thr_iff j n).mp hj n le_rfl), hYJ n hnY j hjJ hj⟩))
+          ((mem_read (ha j).1.sub).mpr ((reads_restrict (ha j).1.sub).mpr h))
+      refine (Set.encard_le_encard hsub).trans ((encard_biUnion_le _ _ (d := c n)
+        fun j hj ↦ ?_).trans ?_)
+      · have h := hqa j
+        obtain ⟨y, hy, hAy, hr⟩ := h.cover hX
+          (definable_narrowOn (hu.mem_model (hqU j)) hc.mem) hH (zfNat_mem_omega n)
+        rw [slice_read h.sub]
+        exact (Set.encard_le_encard (t := {x | x ∈ y}) fun x hx ↦ hr x hx).trans
+          ((narrow_iff hc ((mem_powersetIn hX).mp hy).1 n).mp
+            (hAy (Finset.mem_filter.mp hj).2))
+      · rw [Nat.cast_mul]
+        exact mul_le_mul_left (Nat.cast_le.mpr ((Finset.card_filter_le _ _).trans_eq
+          (Finset.card_range _))) _
+  have hTB : T₁ ⊆ read H X B := fun z hz ↦ by
+    obtain ⟨n, hn, x, -, rfl⟩ := ZFSet.mem_prod.mp (hTs.sub hz)
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
+    obtain ⟨-, j, -, -, h⟩ := hTi.mp hz
+    exact (mem_read hB.sub).mpr
+      ((ha j).2.reads (ha j).1.sub hH ((reads_restrict (ha j).1.sub).mpr h))
+  have := (M.extend _ hG).model
+  have := (M.extend _ hH).model
+  obtain ⟨δ, hδ⟩ := hc.mul hc
+  have hMH : M.carrier ⊆ (M.extend _ hH).carrier := subset_genericExtension _ hH.one_mem
+  obtain ⟨T₂, hT₂, hTT⟩ := LocalizesMod.cover (V := (M.extend _ hH).carrier)
+    (W := (M.extend _ hG).carrier) (fun _ h _ h' ↦ hu.inter h h') hU hMH
+    (restrict_extension_subset hdk hG) (hL G hG) hδ hc hcg h1 hX (read_mem hH hX hB.mem)
+    (hB.finite hX hH) hTs hTB
+  -- outside the chosen set everything is allowed
+  let T₃ := ZFSet.pairSep (fun n x ↦ n ∉ A₁ ∨ ZFSet.pair n x ∈ T₂) ZFSet.omega X
+  have hTi₃ {n : ℕ} {x} (hx : x ∈ X) (h : zfNat n ∉ A₁ ∨ ZFSet.pair (zfNat n) x ∈ T₂) :
+      ZFSet.pair (zfNat n) x ∈ T₃ :=
+    ZFSet.mem_pairSep.mpr ⟨_, zfNat_mem_omega n, _, hx, rfl, h⟩
+  have hT₃ : SlimMod U (M.extend _ hH).carrier X (fun n ↦ c n * c n * c n) T₃ := by
+    obtain ⟨A₂, hA₂, h⟩ := hT₂.bound
+    have h1 := hT₂.mem
+    have h2 := hMH (hu.mem_model hA₁)
+    refine ⟨pairSep_mem (by zfdef) omega_mem (hMH hX), fun z hz ↦ ?_, _, hu.inter hA₁ hA₂,
+      fun n hn ↦ ?_⟩
+    · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+      exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
+    · obtain ⟨hn₁, hn₂⟩ := ZFSet.mem_inter.mp hn
+      refine (Set.encard_le_encard fun x hx ↦ ?_).trans (h n hn₂)
+      obtain ⟨_, -, _, -, heq, hx⟩ := ZFSet.mem_pairSep.mp hx
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
+      exact hx.resolve_left fun h ↦ h hn₁
+  obtain ⟨T, hT, hTT₃⟩ := exists_slimMod hU hσ hX hH hT₃
+  refine ⟨T, hT, fun i ↦ ?_⟩
+  obtain ⟨j, hj, hij⟩ := hJi i
+  refine ⟨j, hij, fun n x ht h ↦ (reads_restrict hT.sub).mp ((hTT₃ _ x).mpr ?_)⟩
+  obtain ⟨v, -, hv⟩ := id h
+  refine hTi₃ (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp ((ha j).1.sub hv)).2).2
+    (or_iff_not_imp_left.mpr fun hn ↦ hTT (hTi.mpr ⟨not_not.mp hn, j, hj, ht, h⟩))
 
-/-- **The Laver property modulo a P-point at limits.** If all
-stages between `d` and a limit stage of a proper countable support iteration have the Laver
-property modulo a P-point over stage `d`, so has the limit stage. -/
+/-- Names for relations which are narrow modulo `U` form a scheme. -/
+theorem scheme (hu : IsPPointIn M.carrier U) (hX : X ∈ M.carrier) (hB : B ∈ M.carrier)
+    (hc : Width M.carrier c ρ) (hcg : Grows c) (h1 : ∀ n, 1 ≤ c n)
+    (hσ : Width M.carrier (fun n ↦ c n * c n * c n) σ)
+    (hζ : Width M.carrier (fun n ↦ c n * c n * c n * c n) ζ) :
+    Scheme (P S hd) X c ρ (NamedMod U (P S hd) X ρ B) (SmallMod U (P S hd) X σ)
+      (SmallMod U (P S hd) X ζ) where
+  width := hc
+  grows := hcg
+  defA := definable_namedMod hu.mem hX hc.mem hB
+  defC := definable_smallMod hu.mem hX hσ.mem
+  defE := definable_smallMod hu.mem hX hζ.mem
+  memA h := h.1.mem_names hX
+  memC h := h.mem_names hX
+  memE h := h.mem_names hX
+  mixture j _ _ h₁ h₂ := h₁.mixture (fun _ h _ h' ↦ hu.inter h h') hX hc.mem
+    (trans omega_mem (zfNat_mem_omega j)) h₂
+  capture hm hZN hZ := exists_capturesMod hu hX hc hσ hζ hcg h1 hm hZN hZ.1
+
+/-- Under the Laver property modulo `U`, functions are captured by names. -/
+theorem BetweenMod.captures {hdk : d ⊆ k} (h : BetweenMod U S hd hk hdk) (hU : U ∈ M.carrier)
+    (hX : X ∈ M.carrier) (hB : Small (P S hd) X (FinIn M.carrier) B) (hc : Width M.carrier c ρ)
+    (hcg : Grows c) (h1 : ∀ n, 1 ≤ c n) :
+    Captures S hk X B (NamedMod U (P S hd) X ρ B) := fun G hG f hf hfun hfB ↦ by
+  have hH := csIter_generic_restrict S hd hk hdk hG
+  obtain ⟨T, hT, hfT⟩ := h G hG c ρ hc hcg h1 X hX _ (read_mem hH hX hB.mem) read_sub
+    (hB.finite hX hH) f hf hfun fun z hz ↦ by
+      obtain ⟨n, -, x, -, rfl⟩ := ZFSet.mem_prod.mp (hfun.1 hz)
+      exact (mem_read hB.sub).mpr ((reads_restrict hB.sub).mpr (hfB n x hz))
+  obtain ⟨Z, hZ, hZT⟩ := exists_slimMod hU hc hX hH hT
+  obtain ⟨Z', hZ', h'⟩ := exists_namedMod hZ hX hB.mem hH
+  exact ⟨Z', hZ', fun n x hx ↦ (reads_restrict hZ'.1.sub).mp (h' n x ((hZT n x).mpr (hfT hx))
+    ((reads_restrict hB.sub).mpr (hfB n x hx)))⟩
+
+/-- **The Laver property modulo a P-point at limits.** If all stages between `d` and a limit stage
+of a proper countable support iteration have the Laver property modulo a P-point `U` over stage
+`d`, and `U` generates an ultrafilter at these stages, then so has the limit stage. -/
 theorem ultraLaver_limit (hu : IsPPointIn M.carrier U) (hprop : CSIterAllProper M S)
-    (hdβ : d ∈ β) (hdb : d ⊆ β)
-    (hlim : ∀ k ∈ β, insert k k ∈ β)
+    (hdβ : d ∈ β) (hdb : d ⊆ β) (hlim : ∀ k ∈ β, insert k k ∈ β)
     (hgen : ∀ k ∈ β, ∀ (hk : k ∈ insert κ κ) K (hK : IsGeneric (P S hk) K),
       Generates (M.extend _ hK).carrier U)
     (h : ∀ k ∈ β, ∀ (hk : k ∈ insert κ κ) (hdk : d ⊆ k), BetweenMod U S hd hk hdk) :
     BetweenMod U S hd hβ hdb := by
   intro G hG e γ he heg he1 X hX F hF hFX hFin f hf hfun hfF
-  let H := {p | p ∈ (P S hd).P ∧ p ∈ G}
-  have hH : IsGeneric (P S hd) H := csIter_generic_restrict S hd hβ hdb hG
+  have hH := csIter_generic_restrict S hd hβ hdb hG
   obtain ⟨c, ρ, hc, hcg, h1, hce⟩ := he.exists_root heg he1
   obtain ⟨δ, hδ⟩ := hc.mul hc
   obtain ⟨σ, hσ⟩ := hδ.mul hc
   obtain ⟨ζ, hζ⟩ := hσ.mul hc
   obtain ⟨B, hB, hBF⟩ := exists_fin hX hH hF hFX hFin
-  obtain ⟨p, hp, D, hD, hDB, hs⟩ := exists_boundedTable hG hX hB.mem hf hfun
-    fun n x hx ↦ (reads_restrict hB.sub).mp ((hBF n x).mpr (hfF hx))
-  have hY : names (P S hd) X ∈ M.carrier := names_mem hX
-  have hh := definable_hitName (Q := P S hβ) hX hD.mem
-  have hsl := definable_smallMod (R := P S hd) hu.mem hX hζ.mem
-  obtain ⟨q, hq, ⟨g, -, hg, hhit⟩, -⟩ := hG.meets_definable_denseBelow hp
-    (Q := fun q ↦ ∃ g ∈ names (P S hd) X, SmallMod U (P S hd) X ζ g ∧
-      ∀ n ∈ ZFSet.omega, HitName (P S hβ) X D q g n)
-    (by zfdef [hh, hsl]) (fun v hv hvp ↦ by
-      obtain ⟨q, hq, g, hg, h⟩ := exists_hitNameMod hu hprop hdβ hlim hgen h (hD.below hvp) hB hDB
-        hv hc hσ hζ hcg h1
-      exact ⟨q, hq.mem_left, hq, g, hg.mem_names hX, hg, h⟩)
-  refine ⟨read H X g, (hg.slim hu.mem hζ hX hH).mono fun n ↦ (le_of_eq ?_).trans (hce n),
+  obtain ⟨Z, hZ, hfZ⟩ := captures_limit (scheme hu hX hB.mem hc hcg h1 hσ hζ) hprop hdβ hlim hX
+    hB.mem hB.sub (fun k hkβ hk hdk ↦ ⟨(h k hkβ hk hdk).captures hu.mem hX hB hc hcg h1,
+      fun G hG e he a ha hea ↦ exists_cover hu hdk hX hB hc hσ hcg h1 (h k hkβ hk hdk)
+        (csIter_isProper_of_shelahIH S _ (csIter_shelah_extension S hprop _)) (hgen k hkβ hk) hG he
+        ha hea⟩) G hG f hf hfun fun n x hx ↦ (reads_restrict hB.sub).mp ((hBF n x).mpr (hfF hx))
+  refine ⟨_, (hZ.slim hu.mem hζ hX hH).mono fun n ↦ (le_of_eq (by ring)).trans (hce n),
     fun z hz ↦ ?_⟩
-  · ring
-  · obtain ⟨n, hn, x, -, rfl⟩ := ZFSet.mem_prod.mp (hfun.1 hz)
-    exact (mem_read hg.sub).mpr ((reads_restrict hg.sub).mpr
-      ((hhit n hn).captured hD hg.mem hG hfun hs hq hz))
-
-private theorem ultraLaver_refl {β : ZFSet.{u}} (hU : ∃ A, A ∈ U) (hβ hβ' : β ∈ insert κ κ)
-    (h : β ⊆ β) : BetweenMod U S hβ' hβ h := fun G hG ↦ by
-  have he := extend_congr (csIter_generic_restrict S hβ' hβ h hG) hG
-    (Set.ext fun p ↦ ⟨fun hp ↦ hp.2, fun hp ↦ ⟨hG.subset hp, hp⟩⟩)
-  rw [he]
-  exact .refl hU
+  obtain ⟨n, -, x, -, rfl⟩ := ZFSet.mem_prod.mp (hfun.1 hz)
+  exact (mem_read hZ.sub).mpr ((reads_restrict hZ.sub).mpr (hfZ n x hz))
 
 /-- **The Laver property modulo a P-point in iterations.** Let `U` be a P-point which generates an
 ultrafilter at all stages of a proper countable support iteration. If all iterands have the Laver
@@ -302,37 +315,11 @@ theorem ultraLaver_iteration (hu : IsPPointIn M.carrier U) (hprop : CSIterAllPro
       ∀ H (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
         LocalizesMod U M.carrier (M.extend _ hK).carrier ((M.extend _ hK).extend _ hH).carrier) :
     ∀ β (hβ : β ∈ insert κ κ) d (hd : d ∈ insert κ κ) (hdb : d ⊆ β),
-      BetweenMod U S hd hβ hdb := by
-  have hU : ∃ A, A ∈ U := ⟨_, hu.omega_mem⟩
-  refine stage_induction (fun h d hd hdb ↦ ?_) (fun γ hγ h ih d hd hdb ↦ ?_)
-    (fun β hβ hne hl ih d hd hdb ↦ ?_) S
-  · obtain rfl : d = ∅ := ZFSet.ext fun z ↦ ⟨fun hz ↦ hdb hz, fun hz ↦
-      (ZFSet.notMem_empty z hz).elim⟩
-    exact ultraLaver_refl hU _ _ _
-  · have hγ' := ZFSet.mem_insert_of_mem κ hγ
-    rcases (csIter_isOrdinal S hd).mem_trichotomous (csIter_isOrdinal S h) with h' | rfl | h'
-    · have hdγ : d ⊆ γ := by
-        rcases ZFSet.mem_insert_iff.mp h' with rfl | h'
-        · exact fun _ h ↦ h
-        · exact (csIter_isOrdinal S hγ').isTransitive _ h'
-      intro J hJ
-      obtain ⟨hK, H, hH, he⟩ := exists_split_restrict hγ h hJ
-      rw [he, extend_congr _ (csIter_generic_restrict S hd hγ' hdγ hK)
-        (restrict_restrict_filter hdγ J)]
-      have hV := (M.extend _ (csIter_generic_restrict S hd hγ' hdγ hK)).model
-      have hW := (M.extend _ hK).model
-      exact LocalizesMod.trans (V := (M.extend _ (csIter_generic_restrict S hd hγ' hdγ hK)).carrier)
-        (W := (M.extend _ hK).carrier)
-        (fun _ h _ h' ↦ hu.inter h h') hu.mem
-        (subset_genericExtension _ (csIter_generic_restrict S hd hγ' hdγ hK).one_mem)
-        (restrict_extension_subset hdγ hK) (ih d hd hdγ _ hK)
-        (hS γ hγ _ hK H hH)
-    · exact ultraLaver_refl hU _ _ _
-    · exact (ZFSet.mem_irrefl _ (hdb h')).elim
-  · rcases (csIter_isOrdinal S hd).mem_trichotomous (csIter_isOrdinal S hβ) with h' | rfl | h'
-    · exact ultraLaver_limit hu hprop h' hdb hl (fun k _ ↦ hgen k) fun k hk hk' hdk ↦
-        ih k hk hk' d hd hdk
-    · exact ultraLaver_refl hU _ _ _
-    · exact (ZFSet.mem_irrefl _ (hdb h')).elim
+      BetweenMod U S hd hβ hdb := fun β hβ _ hd ↦
+  holdsBetween_of_steps (R := fun _ ↦ LocalizesMod U M.carrier) hd
+    (fun _ _ ↦ .refl ⟨_, hu.omega_mem⟩)
+    (fun hMV hVW h₁ h₂ ↦ h₁.trans (fun _ h _ h' ↦ hu.inter h h') hu.mem hMV hVW h₂)
+    (fun γ hγ _ ↦ hS γ hγ) (fun _ _ hdβ hl hdb h ↦
+      ultraLaver_limit hu hprop hdβ hdb hl (fun k _ ↦ hgen k) h) β hβ
 
 end TopologyByExample.Forcing.UltraLaver

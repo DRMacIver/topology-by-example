@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureTower.Formula
 public import TopologyByExample.Forcing.CreatureTower.Step
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.ProperPreservation.Found
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
+public import TopologyByExample.Forcing.ProperPreservation.Stages
 import TopologyByExample.Forcing.Mathias.CoidealLaver
 import TopologyByExample.Forcing.Mathias.CoidealSouslin
 import TopologyByExample.Forcing.PartitionForcing.Iterate

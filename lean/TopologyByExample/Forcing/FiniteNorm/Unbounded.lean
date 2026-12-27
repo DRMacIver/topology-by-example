@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.FiniteNorm.Iterand
 public import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
-import TopologyByExample.Forcing.ProperPreservation.Model
+import TopologyByExample.Forcing.PartitionForcing.LabelFusion
+import TopologyByExample.Forcing.ProperPreservation.Stages
 
 /-!
 # The ground reals stay unbounded in countable support iterations
@@ -431,12 +432,6 @@ theorem isUnboundedIn_omegaFunsIn {V : Set ZFSet.{u}} [TransitiveModel V] :
   rw [apply_eq_of_mem (isFunction_of_isFunc hgf) hx] at this
   exact ZFSet.mem_irrefl x this
 
-private theorem isUnboundedIn_congr {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    {F : ZFSet.{u}} (h : W = V) (hF : IsUnboundedIn V F) : IsUnboundedIn W F := by
-  subst h
-  exact ⟨fun f hf ↦ mem_omegaFunsIn.mpr (mem_omegaFunsIn.mp (hF.1 hf)),
-    fun g hg ↦ hF.2 g (mem_omegaFunsIn.mpr (mem_omegaFunsIn.mp hg))⟩
-
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
 
 /-- **The ground reals stay unbounded.** The functions of the first model are unbounded at all
@@ -445,14 +440,12 @@ theorem unbounded_iteration (hprop : CSIterAllProper M S)
     (hS : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem κ hγ)) K),
       AlmostBounding (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK)) :
     ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G),
-      IsUnboundedIn (M.extend _ hG).carrier (omegaFunsIn M.carrier) := by
-  refine stage_induction (fun h G hG ↦ ?_) (fun γ hγ h ih J hJ ↦ ?_)
-    (fun β hβ hne hl ih G hG ↦ unbounded_limit hprop hne hl
-      (fun k hk hk' ↦ ih k hk hk') hG) S
-  · exact isUnboundedIn_congr (ProperPreservation.extend_zero h hG) isUnboundedIn_omegaFunsIn
-  · obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-    exact isUnboundedIn_congr he ((hS γ hγ K hK).isUnboundedIn
-      (subset_genericExtension _ hK.one_mem omegaFunsIn_mem) (ih K hK) hH)
+      IsUnboundedIn (M.extend _ hG).carrier (omegaFunsIn M.carrier) :=
+  ProperPreservation.extension_induction
+    (C := fun N ↦ IsUnboundedIn N.carrier (omegaFunsIn M.carrier)) isUnboundedIn_omegaFunsIn
+    (fun γ hγ K hK h _ hH ↦ (hS γ hγ K hK).isUnboundedIn
+      (subset_genericExtension _ hK.one_mem omegaFunsIn_mem) h hH)
+    fun _ _ hne hl ih _ hG ↦ unbounded_limit hprop hne hl ih hG
 
 /-- Under CH there are at most `ℵ₁` functions on the natural numbers. -/
 private theorem hasInjectionIn_omegaFunsIn {V : Set ZFSet.{u}} [TransitiveModel V]

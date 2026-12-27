@@ -42,10 +42,10 @@ needs:
 Only the step "reflection of families at late points" (`reflect_family`) is to be replaced by 9, 2.2.
 Checked and not suitable: `FanGuessing/LateStages` and `ConvergenceModels/SplittingDiamond` (guesses, not named uncountable sets);
 `PartitionForcing/SouslinLimit` (one node decides a dense set; its proof is the same fusion, 310 lines).
-Bounding at limits: `PartitionForcing.Different.bounding_limit`, general.
-Successors: `SubOstaszewski.MeetsDense` (`OstaszewskiFull/Meets.lean`): countably many sets, dense in Q∩N but not in N, are
+Bounding at limits: the general theorem in `ProperPreservation/Covering`.
+Successors: `PartitionForcing.Meeting` (`PartitionForcing/Meeting.lean`): countably many sets, dense in Q∩N but not in N, are
 predense below one condition. **CLAIM:** each such poset preserves (O^m): for a task (E,t) the conditions of Q∩N which put
-some o*→t into E, or below which no o of type t can be put into E, are dense in Q∩N by 9, 2.2. `MeetsDense` is in Lean for
+some o*→t into E, or below which no o of type t can be put into E, are dense in Q∩N by 9, 2.2. `Meeting` is in Lean for
 Miller's poset (`meetsDense_miller`) and for all finitely decisive posets (`meetsDense_of_finitelyDecisive`), so for the
 poset with promises (`promisePoset_finitelyDecisive`), which destroys the partitions in cell 11. sigma-closed posets have it too (not in Lean).
 
@@ -55,7 +55,7 @@ poset with promises (`promisePoset_finitelyDecisive`), which destroys the partit
 | A | DONE: `Tuples` (261), `Transfer` (220), `Iteration` (94): sequences of nodes as an approximation system, `linked`, `reading` in bounding extensions | | 575 |
 | B | ground: 9, 3.1 from diamond. Target for this plan: `CompactLSpaces.IsGroundNodes M S` (`Transfer.lean`): `nodes`, `twin`, `tight` for all b | `OstaszewskiFull/{Ground,Row,Split}` 816 | 1300 |
 | C | DONE: `Approximation` (189), `ApproximationLimit` (209), `ApproximationSteps` (128): criterion, limits, iteration, last step | | 526 |
-| D | DONE: `ApproximationMeets` (135), `ApproximationWide` (208): `MeetsDense`, finitely decisive, promises, Miller, wide trees. No random forcing | | 343 |
+| D | DONE: `ApproximationMeets` (135), `ApproximationWide` (208): `Meeting`, finitely decisive, promises, Miller, wide trees. No random forcing | | 343 |
 | E1 | 9, section 4: copies (4.3), by the proof of section 6 below. DONE | `IsCopyData.exists_copies` | 2149 |
 | E2 | norms, filling, fusion for the simpler poset of section 7: DONE | `Wip/CompactLSpaces/{Systems,...,Fusion}` | - |
 | E3 | proper and bounding: DONE (`Reflecting.lean`); keeps the system of S tight: OPEN | `exists_master`, `IsCopyData.exists_copies`, `isTight_extend` | 250 |

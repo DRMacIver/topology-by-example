@@ -305,4 +305,56 @@ theorem Width.exists_log {c : ℕ → ℕ} {γ : ZFSet.{u}} (hc : Width V c γ) 
   obtain ⟨m, hm⟩ := hg (2 ^ k)
   exact ⟨m, fun n hn ↦ h₂ n k (hm n hn)⟩
 
+/-! ### Where a width is above a number -/
+
+/-- From the index `n` on, the values of the width `ρ` are larger than `j`. -/
+def Thr (ρ j n : ZFSet.{u}) : Prop :=
+  ∀ m ∈ ZFSet.omega.{u}, n ⊆ m → ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair m a ∈ ρ → j ∈ a
+
+section Threshold
+
+variable {ρ : ZFSet.{u}} {c : ℕ → ℕ}
+
+/-- The threshold relation of a width is definable. -/
+theorem definable_thr (hρ : ρ ∈ V) : Definable2 V (Thr ρ) := by
+  unfold Thr
+  zfdef
+
+omit [TransitiveModel V] in
+/-- The threshold relation in terms of the function represented by the width. -/
+theorem Width.thr_iff (hc : Width V c ρ) (j n : ℕ) :
+    Thr ρ (zfNat j) (zfNat n) ↔ ∀ m, n ≤ m → j < c m := by
+  constructor
+  · intro h m hm
+    obtain ⟨i, hi, he⟩ := mem_zfNat_nat_iff.mp
+      (h _ (zfNat_mem_omega m) (zfNat_subset_iff.mpr hm) _ (zfNat_mem_omega _) (hc.val m))
+    exact zfNat_injective he ▸ hi
+  · intro h m hm hnm a _ hma
+    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+    obtain rfl := hc.eq hma
+    exact mem_zfNat_nat_iff.mpr ⟨j, h m (zfNat_subset_iff.mp hnm), rfl⟩
+
+end Threshold
+
+/-- Two families of sets `Z₁` and `Z₂` indexed by `ω` have a mixture in the model which agrees with
+`Z₁` where the width is above `j` and with `Z₂` elsewhere. -/
+theorem exists_mixture_of_subset {V : Set ZFSet.{u}} [TransitiveModel V] {Y ρ j Z₁ Z₂ : ZFSet.{u}}
+    (hY : Y ∈ V) (hρ : ρ ∈ V) (hj : j ∈ V) (hm₁ : Z₁ ∈ V) (hm₂ : Z₂ ∈ V)
+    (h₁ : Z₁ ⊆ ZFSet.prod ZFSet.omega Y) (h₂ : Z₂ ⊆ ZFSet.prod ZFSet.omega Y) :
+    ∃ Z ∈ V, Z ⊆ ZFSet.prod ZFSet.omega Y ∧ ∀ n ∈ ZFSet.omega.{u}, ∀ x,
+      (Thr ρ j n → (ZFSet.pair n x ∈ Z ↔ ZFSet.pair n x ∈ Z₁)) ∧
+      (¬ Thr ρ j n → (ZFSet.pair n x ∈ Z ↔ ZFSet.pair n x ∈ Z₂)) := by
+  have ht := definable_thr hρ
+  let R n x := (Thr ρ j n ∧ ZFSet.pair n x ∈ Z₁) ∨ (¬ Thr ρ j n ∧ ZFSet.pair n x ∈ Z₂)
+  have hi {n x} : ZFSet.pair n x ∈ ZFSet.pairSep R ZFSet.omega Y ↔ R n x := by
+    rw [pair_mem_pairSep]
+    refine ⟨And.right ∘ And.right, fun h ↦ ?_⟩
+    have := ZFSet.pair_mem_prod.mp (h.elim (fun h ↦ h₁ h.2) fun h ↦ h₂ h.2)
+    exact ⟨this.1, this.2, h⟩
+  refine ⟨_, pairSep_mem (by unfold R; zfdef [ht]) omega_mem hY, fun z hz ↦ ?_, fun n _ x ↦
+    ⟨fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (·.2) fun h' ↦ (h'.1 h).elim, fun h' ↦ .inl ⟨h, h'⟩⟩,
+      fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (fun h' ↦ (h h'.1).elim) (·.2), fun h' ↦ .inr ⟨h, h'⟩⟩⟩⟩
+  obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+  exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
+
 end TopologyByExample.Forcing.PartitionForcing

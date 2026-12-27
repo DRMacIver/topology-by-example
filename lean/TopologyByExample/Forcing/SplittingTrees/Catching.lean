@@ -25,7 +25,6 @@ submodel, but need not belong to it, are predense below some condition.
 
 * `Catches`, `Catching`: the weaker property. `Separable.catching`: separable posets have it.
 * `supplies_cohen_catching`: Cohen forcing has it.
-* `Meeting`: the property of the poset concerning dense sets of a countable elementary submodel.
 * `Untied`: the property of the name `x`.
 * `Untied.catching`: the two properties imply `Catching`.
 

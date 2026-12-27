@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperPreservation.FixedLimit
+public import TopologyByExample.Forcing.SouslinFree.Countable.Limit
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 public import TopologyByExample.Forcing.SouslinFree.Countable.SuccessorLift
 import TopologyByExample.Forcing.LaverHitting.Successor
@@ -138,8 +138,8 @@ theorem extension_succ {M : CTM.{u}} {κ γ : ZFSet.{u}} (spec : CSIterSpec M κ
     {E c τ : ZFSet.{u}}
     (hrow : ∀ K (hK : IsGeneric (stage spec hγ) K) e, Evaluates K E e →
       RowPreservingAt (M.extend _ hK).carrier ((csIterStageQ M spec hγ).eval hK) e c (val K τ))
-    (ih : ExtendsAt M spec E c τ (ZFSet.mem_insert_of_mem _ hγ)) :
-    ExtendsAt M spec E c τ (ZFSet.mem_insert_of_mem _ hγ1) := by
+    (ih : ExtendsAt ZFSet.omega M spec E c τ (ZFSet.mem_insert_of_mem _ hγ)) :
+    ExtendsAt ZFSet.omega M spec E c τ (ZFSet.mem_insert_of_mem _ hγ1) := by
   intro θ N β q p hθ hr hw hpow hel hA hL hcN hβ hsub hbn hE hq hqg hh hn hhit hpn hp
   have hi := ZFSet.mem_insert_of_mem κ hγ
   have hs := ZFSet.mem_insert_of_mem κ hγ1
@@ -184,8 +184,8 @@ theorem conditionalExtension_of_rows {M : CTM.{u}} {κ : ZFSet.{u}} (S : CSIterS
     (hrow : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (stage S hγ) K) e, Evaluates K E e →
       RowPreservingAt (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) e c
         (val K τ))
-    {α : ZFSet.{u}} (hα : α ∈ insert κ κ) : ExtendsAt M S E c τ hα :=
-  extension_of_succ S hlim (fun γ hγ ↦ extension_succ S hproper hγ (hlim γ hγ) (hrow γ hγ)) hα
+    {α : ZFSet.{u}} (hα : α ∈ insert κ κ) : ExtendsAt ZFSet.omega M S E c τ hα :=
+  extendsAt_of_succ S hlim (fun γ hγ ↦ extension_succ S hproper hγ (hlim γ hγ) (hrow γ hγ)) hα
 
 end Successor
 

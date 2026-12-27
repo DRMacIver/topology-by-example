@@ -233,7 +233,7 @@ So q is N-generic, since the condition for t is in N∩D_0∩…∩D_j. For each
 * The section's list "Not finished" claims nothing, and I did not examine it.
 
 ### Lean
-(1) S(a) with the changed limit step and h_δ from `DiamondIn`; (2) "δ escapes N" and 12.1; (3) Lemma F from `FinitelyDecisive`; (4) 12.2, in the pattern of `Forcing/ProperPreservation` (`FixedSuccessor`, `FixedLimit`); (5) wide trees; (6) Lemma A and the limit above, from `Forcing/FilterMiller/Finite.lean` and `Skeleton.lean`.
+(1) S(a) with the changed limit step and h_δ from `DiamondIn`; (2) "δ escapes N" and 12.1; (3) Lemma F from `FinitelyDecisive`; (4) 12.2, in the pattern of `Forcing/ProperPreservation` (`FixedSuccessor`) and `SouslinFree/Countable/Limit`; (5) wide trees; (6) Lemma A and the limit above, from `Forcing/FilterMiller/Finite.lean` and `Skeleton.lean`.
 In (6) the skeleton theorem behind `fmPoset_isProper` cannot be used as it stands: it needs the dense sets to be met below conditions which are not in N, and for the sets depending on h_δ this is false or at least not given by the escape of δ.
 Cell 12 needs (1) to (4) only, so it should come first.
 

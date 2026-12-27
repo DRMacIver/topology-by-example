@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 
 /-!
 # Souslin trees at limits of countable support iterations
@@ -269,20 +270,11 @@ theorem souslin_limit (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
   obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hL.func) hx
   exact ⟨u, hus, hE.down _ _ _ hrx hur⟩
 
-theorem souslin_zero (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
-    (hTS : IsBinarySouslinTreeIn M.carrier T) {h : ∅ ∈ insert κ κ}
+/-- Souslin trees are preserved at stage zero, which adds nothing. -/
+theorem souslin_zero (hTS : IsBinarySouslinTreeIn M.carrier T) {h : ∅ ∈ insert κ κ}
     (hG : IsGeneric (P S h) G) : IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
-  refine souslin_of_bounded M hG hT hTS (proper_preserves_aleph1 M _ (csIter_isProper_of_shelahIH S
-    h (csIter_shelah_extension S hprop h)) hG) fun p E hE hp ↦ ?_
-  have hEm := hE.mem
-  have hpV : p ∈ M.carrier := trans (P S h).P_mem hp
-  obtain ⟨γ, hγ, hb⟩ := hTS.exists_level hT (P := fun x ↦ ZFSet.pair p x ∈ E) (by zfdef)
-    (fun y _ z hz hyz h ↦ hE.up _ _ _ hz h hyz) (fun x hx ↦ by
-      obtain ⟨t, ht, y, hy, hxy, h⟩ := hE.dense p (.refl hp) x hx
-      have : t = p := (stage_zero ht.mem_left).trans (stage_zero hp).symm
-      exact ⟨y, hy, hxy, this ▸ h⟩)
-  refine ⟨p, .refl hp, γ, hγ, fun x hx hγx s hs ↦ ?_⟩
-  exact ⟨s, .refl hs.mem_left, hE.down _ _ _ (hb x hx hγx) hs⟩
+  have he : (M.extend _ hG).carrier = M.carrier := ProperPreservation.extend_zero h hG
+  simpa only [he] using hTS
 
 /-- **Souslin trees in iterations.** Countable support iterations of finitely decisive posets
 preserve Souslin trees. -/
@@ -291,20 +283,11 @@ theorem souslin_iteration
       FinitelyDecisive (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
     (hT : T ∈ M.carrier) (hTS : IsBinarySouslinTreeIn M.carrier T) :
     ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G),
-      IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
-  have hprop : CSIterAllProper M S := fun γ hγ K hK ↦ (hS γ hγ K hK).isProper
-  refine stage_induction (fun _ _ hG ↦ souslin_zero hprop hT hTS hG) (fun γ hγ h ih J hJ ↦ ?_)
-    (fun β hβ hne hl ih G hG ↦ souslin_limit hprop hT hTS hne hl
-      (fun k hk hk' ↦ ih k hk hk') hG) S
-  obtain ⟨K, hK, H, hH, he⟩ := exists_split hγ h hJ
-  have hs := (hS γ hγ K hK).souslin (M.extend _ hK)
-    (subset_genericExtension _ hK.one_mem hT) (ih K hK) hH
-  revert hs
-  generalize M.extend _ hJ = A at he ⊢
-  generalize (M.extend _ hK).extend _ hH = B at he ⊢
-  obtain ⟨A, hA, hA'⟩ := A
-  obtain ⟨B, hB, hB'⟩ := B
-  obtain rfl : A = B := he
-  exact id
+      IsBinarySouslinTreeIn (M.extend _ hG).carrier T :=
+  ProperPreservation.extension_induction (C := fun N ↦ IsBinarySouslinTreeIn N.carrier T) hTS
+    (fun γ hγ K hK h _ hH ↦ (hS γ hγ K hK).souslin (M.extend _ hK)
+      (subset_genericExtension _ hK.one_mem hT) h hH)
+    fun _ _ hne hl ih _ hG ↦ souslin_limit (fun γ hγ K hK ↦ (hS γ hγ K hK).isProper) hT hTS hne hl
+      ih hG
 
 end TopologyByExample.Forcing.PartitionForcing

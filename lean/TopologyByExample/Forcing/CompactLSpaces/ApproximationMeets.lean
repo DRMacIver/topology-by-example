@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Approximation
 
-open TransitiveModel PPointLimit TreePoset Runs SubOstaszewski
+open TransitiveModel PPointLimit PartitionForcing TreePoset Runs SubOstaszewski
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {J O C L R D K θ r t : ZFSet.{u}}
 
@@ -56,7 +56,7 @@ theorem IsApprox.exists_decides (h : IsApprox V J O C L R) (hf : IsTight V J O L
 
 /-- **Posets which meet dense sets keep systems tight.** -/
 theorem isTight_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-    (hP : MeetsDense M.carrier P) (h : IsApprox M.carrier J O C L R)
+    (hP : Meeting M.carrier P) (h : IsApprox M.carrier J O C L R)
     (hf : IsTight M.carrier J O L R) (hG : IsGeneric P G)
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
     IsTight (M.extend P hG).carrier J O L R := by
@@ -120,15 +120,15 @@ theorem isTight_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Se
   ∀ J O C L R, IsApprox N.carrier J O C L R → IsTight N.carrier J O L R →
     ∀ H (hH : IsGeneric Q H), IsTight (N.extend Q hH).carrier J O L R
 
-/-- Proper posets which meet dense sets keep tight systems tight. -/
+/-- Posets which meet dense sets keep tight systems tight. -/
 theorem keepsTight_of_meetsDense {N : CTM.{u}} {Q : ForcingPoset N.carrier}
-    (hp : IsProperIn N.carrier Q) (hQ : MeetsDense N.carrier Q) : KeepsTight N Q :=
+    (hQ : Meeting N.carrier Q) : KeepsTight N Q :=
   fun _ _ _ _ _ h hf _ hH ↦
-    isTight_of_meetsDense hQ h hf hH (proper_preserves_aleph1 N Q hp hH)
+    isTight_of_meetsDense hQ h hf hH (proper_preserves_aleph1 N Q hQ.isProper hH)
 
 /-- Finitely decisive posets keep tight systems tight. -/
 theorem keepsTight_of_finitelyDecisive {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : PartitionForcing.FinitelyDecisive N.carrier Q) : KeepsTight N Q :=
-  keepsTight_of_meetsDense hQ.isProper (meetsDense_of_finitelyDecisive hQ)
+  keepsTight_of_meetsDense hQ.meeting
 
 end TopologyByExample.Forcing.Approximation

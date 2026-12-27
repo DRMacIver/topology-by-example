@@ -7,10 +7,11 @@ module
 
 public import TopologyByExample.Forcing.Iteration.Splice
 public import TopologyByExample.Forcing.JointProfiles.TowerRows
-public import TopologyByExample.Forcing.ProperPreservation.FixedLimit
+public import TopologyByExample.Forcing.SouslinFree.Countable.Limit
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Internal.ElementarySeparation
 import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.ProperPreservation.Stages
 
 /-!
 # Iterations keep towers
@@ -150,8 +151,8 @@ private theorem extension_succ_name {M : CTM.{u}} {κ γ : ZFSet.{u}} (spec : CS
     (hrow : ∀ K (hK : IsGeneric (stage spec hγ) K) e, Evaluates K E e →
       RowPreservingAt (M.extend _ hK).carrier ((csIterStageQ M spec hγ).eval hK) e (val K c)
         (val K τ))
-    (ih : ExtendsAt M spec E c τ (ZFSet.mem_insert_of_mem _ hγ)) :
-    ExtendsAt M spec E c τ (ZFSet.mem_insert_of_mem _ hγ1) := by
+    (ih : ExtendsAt ZFSet.omega M spec E c τ (ZFSet.mem_insert_of_mem _ hγ)) :
+    ExtendsAt ZFSet.omega M spec E c τ (ZFSet.mem_insert_of_mem _ hγ1) := by
   intro θ N β q p hθ hr hw hpow hel hA hL hcN hβ hsub hbn hE hq hqg hh hn hhit hpn hp
   have hi := ZFSet.mem_insert_of_mem κ hγ
   have hs := ZFSet.mem_insert_of_mem κ hγ1
@@ -192,35 +193,15 @@ private theorem extension_succ_name {M : CTM.{u}} {κ γ : ZFSet.{u}} (spec : CS
 private theorem extension_below {M : CTM.{u}} {κ E c τ δ : ZFSet.{u}} (S : CSIterSpec M κ)
     (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
     (hsucc : ∀ γ (hγ : γ ∈ κ), γ ∈ δ →
-      ExtendsAt M S E c τ (ZFSet.mem_insert_of_mem _ hγ) →
-      ExtendsAt M S E c τ (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
-    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), α ⊆ δ → ExtendsAt M S E c τ hα := by
-  intro α
-  induction hrk : α.rank using WellFoundedLT.induction generalizing α with
-  | ind rk ih =>
-    intro hα hαδ
-    have ha := csIter_isOrdinal S hα
-    change ExtendsAt M S E c τ hα
-    rcases Classical.em (∀ γ ∈ α, insert γ γ ∈ α) with h | h
-    · refine extension_limit (S := S) (hβ := hα) h (fun ζ hδ hd ↦ ?_)
-      exact ih ζ.rank (hrk ▸ ZFSet.rank_lt_of_mem hd) rfl hδ
-        fun _ h ↦ hαδ (ha.isTransitive.mem_trans h hd)
-    push Not at h
-    obtain ⟨γ, hg, hnot⟩ := h
-    have heq : α = insert γ γ := by
-      rcases (ZFSet.isOrdinal_succ (ha.mem hg)).mem_trichotomous ha with h | h | h
-      · exact (hnot h).elim
-      · exact h.symm
-      rcases ZFSet.mem_insert_iff.mp h with hEq | hlt
-      · exact (ZFSet.mem_irrefl α (hEq ▸ hg)).elim
-      exact (ZFSet.mem_irrefl α (ha.isTransitive.mem_trans hlt hg)).elim
-    subst α
-    have hγ := csIter_subset_kappa S hα hg
-    change ExtendsAt M S E c τ (ZFSet.mem_insert_of_mem _ (hlim γ hγ))
-    exact hsucc γ hγ (hαδ hg)
-      (ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hg) rfl
-      (ZFSet.mem_insert_of_mem _ hγ) 
-      fun _ h ↦ hαδ (ZFSet.mem_insert_of_mem _ h))
+      ExtendsAt ZFSet.omega M S E c τ (ZFSet.mem_insert_of_mem _ hγ) →
+      ExtendsAt ZFSet.omega M S E c τ (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
+    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), α ⊆ δ → ExtendsAt ZFSet.omega M S E c τ hα := fun hα ↦
+  PartitionForcing.stage_induction_of_limit
+    (C := fun α h ↦ α ⊆ δ → ExtendsAt ZFSet.omega M S E c τ h)
+    (fun γ hγ _ ih h ↦ hsucc γ hγ (h (ZFSet.mem_insert _ _))
+      (ih fun _ hx ↦ h (ZFSet.mem_insert_of_mem _ hx)))
+    (fun _ hα hl ih h ↦ extension_limit hl fun k hk hkα ↦ ih k hkα hk
+      fun _ hx ↦ h ((csIter_isOrdinal S hα).isTransitive.mem_trans hx hkα)) S _ hα
 
 end Successor
 
@@ -503,7 +484,7 @@ theorem freeIn_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, in
     obtain ⟨s, r, hsr, -⟩ := mem_val.mp hi
     exact ⟨s, r, hsr⟩
   have hrows := rows_constTable S hb nonemptyRows_tailRows hωN hEN
-  have hext : At.ExtendsAt M S (constTable e) σ τ hα := by
+  have hext : IndexedRows.ExtendsAt ZFSet.omega M S (constTable e) σ τ hα := by
     refine At.extension_below S hlim (δ := α) (fun γ hγ hγα ↦
       At.extension_succ_name S hproper hγ (hlim γ hγ) (fun hn ↦ ?_)
         fun K hK e' hev ↦ ?_) hα fun _ h ↦ h

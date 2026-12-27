@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.OstaszewskiTrees.Limit
 public import TopologyByExample.Forcing.OstaszewskiTrees.TreeExtend
 import TopologyByExample.Forcing.NoNewReals.Induct
 import TopologyByExample.Forcing.OstaszewskiTrees.TreeKeeps
-import TopologyByExample.Forcing.ProperPreservation.Model
+import TopologyByExample.Forcing.ProperPreservation.Stages
 import TopologyByExample.Forcing.SubOstaszewski.Preserve
 
 /-!
@@ -42,21 +42,9 @@ theorem isDenseIn_csIteration (hprop : CSIterAllProper M S) (hT : T ∈ M.carrie
       IsDenseIn (M.extend _ hK).carrier T → ∀ H (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
         IsDenseIn ((M.extend _ hK).extend _ hH).carrier T) :
     ∀ β (hβ : β ∈ insert κ κ) G (hG : IsGeneric (P S hβ) G),
-      IsDenseIn (M.extend _ hG).carrier T := by
-  refine stage_induction (fun h0 G hG ↦ ?_) (fun γ hγ hs ih G hG ↦ ?_)
-    (fun β hβ hne hl ih G hG ↦ ?_) S
-  · have he := ProperPreservation.extend_zero h0 hG
-    unfold IsDenseIn
-    have h1 := aleph1_stage hprop h0 hG
-    have hD := h.2.2.2
-    unfold IsDenseIn at hD
-    simp only [h1]
-    simpa only [he] using hD
-  · obtain ⟨hK, H, hH, he⟩ := ProperPreservation.exists_split_restrict hγ hs hG
-    have := hS γ hγ _ hK (ih _ hK) H hH
-    unfold IsDenseIn at this ⊢
-    simpa only [he] using this
-  · exact isDenseIn_limit hprop hT h hne hl ih hG
+      IsDenseIn (M.extend _ hG).carrier T :=
+  ProperPreservation.extension_induction (C := fun N ↦ IsDenseIn N.carrier T) h.2.2.2 hS
+    fun _ _ hne hl ih _ hG ↦ isDenseIn_limit hprop hT h hne hl ih hG
 
 /-- A forcing which adds no countable sets of elements of the model and preserves `ω₁` keeps
 countable compactness. -/

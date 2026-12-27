@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.PartitionPromise.Rows
+public import TopologyByExample.Forcing.PartitionForcing.Meeting
 public import TopologyByExample.Forcing.SplittingTrees.Poset
 import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Proper.LaverDecision
 
 /-!
 # Fusion of splitting trees in a model
@@ -18,9 +19,7 @@ splitting tree, each of them by finitely many conditions of the submodel. The nu
 conditions are not bounded in advance. Hence forcing with splitting trees is proper, satisfies the
 isomorphism condition and gives bounding extensions.
 
-* `FinitelyMeeting`: the property of the poset.
-* `FinitelyMeeting.meeting`, `FinitelyMeeting.reflecting`: consequences.
-* `split_finitelyMeeting`: forcing with splitting trees has the property.
+* `split_finitelyMeeting`: forcing with splitting trees has the property `FinitelyMeeting`.
 * `isProperIn_split`, `isPicIn_split`, `givesBounding_split`: consequences.
 * `splitSpec`: the iteration.
 
@@ -38,50 +37,6 @@ namespace TopologyByExample.SplittingTrees
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller Forcing.ProperIteration
 open Forcing.PPointLimit Forcing.PartitionForcing Forcing.PartitionForcing.Different
-open TrivialGluing (Meeting)
-
-/-- Countably many requirements, each dense in a countable elementary submodel `N`, are met below
-some condition by finite subsets of `N`. -/
-@[expose] def FinitelyMeeting (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
-  ∀ θ N, Model V θ N → Q.P ∈ N → Q.le ∈ N → ∀ D ∈ V,
-    (∀ n a, ZFSet.pair n a ∈ D → a ∈ N ∧ a ∈ Q.P) →
-    (∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ N, r ∈ Q.P → ∃ a, ZFSet.pair n a ∈ D ∧ Q.Le a r) →
-    ∀ p ∈ N, p ∈ Q.P → ∃ q, Q.Le q p ∧ ∃ A ∈ V, A ⊆ D ∧ ∀ n : ℕ,
-      {a | ZFSet.pair (zfNat n) a ∈ A}.Finite ∧
-      ∀ r, Q.Le r q → ∃ a, ZFSet.pair (zfNat n) a ∈ A ∧ Q.Compat r a
-
-section Consequences
-
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-
-/-- Countably many dense sets of a countable elementary submodel are predense below some
-condition. -/
-theorem FinitelyMeeting.meeting (hQ : FinitelyMeeting V Q) : Meeting V Q :=
-    fun θ N hm hP hl D hD hDN hd p hpN hp ↦ by
-  obtain ⟨q, hq, A, -, hA, h⟩ := hQ θ N hm hP hl D hD hDN hd p hpN hp
-  refine ⟨q, hq, fun n r hr ↦ ?_⟩
-  obtain ⟨a, ha, h1⟩ := (h n).2 r hr
-  exact ⟨a, hA ha, h1⟩
-
-/-- The posets are reflecting. -/
-theorem FinitelyMeeting.reflecting (hQ : FinitelyMeeting V Q) : Reflecting V Q := by
-  intro θ N hm hP hL D hD hDN hDP _ hdense p hpN hp
-  have hNV := hm.elem.1
-  let D' := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ a ∈ N, z = ZFSet.pair n a) D
-  have hDi {n a} (h : ZFSet.pair n a ∈ D') : a ∈ N := by
-    obtain ⟨-, m, -, b, hb, he⟩ := ZFSet.mem_sep.mp h
-    exact (ZFSet.pair_inj.mp he).2 ▸ hb
-  obtain ⟨q, hqp, A, hA, hAD, h⟩ := hQ θ N hm hP hL D' (sep_mem_of_definable (by zfdef) hD)
-    (fun n a h ↦ ⟨hDi h, hDP n a (ZFSet.mem_sep.mp h).1⟩) (fun n hn r hrN hr ↦ by
-      obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-      obtain ⟨a, ha, haN, har⟩ := elemSubmodel_dense_witness hm.mem hm.regular hm.elem.2.2 Q hP hL
-        (hDN n) (fun r hr ↦ by
-          obtain ⟨a, ha, h⟩ := hdense n r hr
-          exact ⟨a, mem_sec.mpr ha, h⟩) hr hrN
-      exact ⟨a, ZFSet.mem_sep.mpr ⟨mem_sec.mp ha, _, hn, a, haN, rfl⟩, har⟩) p hpN hp
-  exact ⟨q, hqp, A, hA, fun _ h ↦ (ZFSet.mem_sep.mp (hAD h)).1, fun n a h ↦ hDi (hAD h), h⟩
-
-end Consequences
 
 variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V] (hV : M.carrier ⊆ V)
   {θ N : ZFSet.{u}}

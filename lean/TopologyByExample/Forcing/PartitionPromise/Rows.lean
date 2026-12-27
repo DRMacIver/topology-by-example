@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Poset
+public import TopologyByExample.Forcing.PartitionForcing.Meeting
 public import TopologyByExample.Forcing.SouslinFree.Countable.Requirements
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Posets meeting countably many dense sets are row preserving
@@ -15,9 +16,9 @@ Suppose that countably many sets which are dense in a countable elementary submo
 sequence need not belong to it, are predense below some condition. These sets may come from tables
 of the submodel, so the poset is row preserving. All finitely decisive posets have the property.
 
-* `TrivialGluing.Meeting`, `TrivialGluing.Meeting.meetsTraces`: the property and its first
-  consequence.
-* `PartitionPromise.rowPreserving_of_finitelyDecisive`: finitely decisive posets are row preserving.
+* `Meeting.meetsTraces`, `MeetsTraces.meeting`: the property for sequences of sets and that for
+  countable sets of sets are equivalent.
+* `rowPreserving_of_finitelyDecisive`: finitely decisive posets are row preserving.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -27,32 +28,15 @@ public section
 
 universe u
 
-namespace TopologyByExample.TrivialGluing
+namespace TopologyByExample.Forcing.PartitionPromise
 
-open Forcing Forcing.TransitiveModel Forcing.PartitionForcing Forcing.RowHitting
-open Forcing.PPointLimit
+open TransitiveModel PartitionForcing PPointLimit RowHitting
 
-/-- Countably many sets which are dense in a countable elementary submodel are predense below some
-condition. The sequence of these sets need not belong to the submodel. -/
-@[expose] def Meeting (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
-  ∀ θ N, Model V θ N → Q.P ∈ N → Q.le ∈ N → ∀ D ∈ V,
-    (∀ n a, ZFSet.pair n a ∈ D → a ∈ N ∧ a ∈ Q.P) →
-    (∀ n ∈ ZFSet.omega, ∀ r ∈ N, r ∈ Q.P → ∃ a, ZFSet.pair n a ∈ D ∧ Q.Le a r) →
-    ∀ p ∈ N, p ∈ Q.P → ∃ q, Q.Le q p ∧
-      ∀ n : ℕ, ∀ r, Q.Le r q → ∃ a, ZFSet.pair (zfNat n) a ∈ D ∧ Q.Compat r a
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
 
-/-- Finitely decisive posets have the property. -/
-theorem _root_.TopologyByExample.Forcing.PartitionForcing.FinitelyDecisive.meeting
-    {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} (hQ : FinitelyDecisive V Q) :
-    Meeting V Q := fun θ N hm hP hl D hD hDN hd p hpN hp ↦ by
-  obtain ⟨q, hq, A, -, hA, h⟩ := hQ θ N hm hP hl D hD hDN hd p hpN hp
-  refine ⟨q, hq, fun n r hr ↦ ?_⟩
-  obtain ⟨a, ha, h1⟩ := (h n).2 r hr
-  exact ⟨a, hA ha, h1⟩
-
-/-- Such posets meet countably many traces. -/
-theorem Meeting.meetsTraces {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    (hQ : Meeting V Q) : MeetsTraces V Q := by
+/-- The property for sequences of dense sets gives that for countable sets. -/
+theorem _root_.TopologyByExample.Forcing.PartitionForcing.Meeting.meetsTraces (hQ : Meeting V Q) :
+    MeetsTraces V Q := by
   intro θ N A p hθ hr hw hn hP hl hA hc hd hp hpP
   by_cases h1 : aleph1In V ∈ θ
   swap
@@ -99,13 +83,45 @@ theorem Meeting.meetsTraces {V : Set ZFSet.{u}} [TransitiveModel V] {Q : Forcing
   obtain rfl := hgF.2 _ _ _ hn hE'
   exact ⟨a, haE, hra⟩
 
-end TopologyByExample.TrivialGluing
-
-namespace TopologyByExample.Forcing.PartitionPromise
-
-open TransitiveModel PartitionForcing RowHitting
-
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+/-- The property for countable sets gives that for sequences. -/
+theorem _root_.TopologyByExample.Forcing.RowHitting.MeetsTraces.meeting (hQ : MeetsTraces V Q) :
+    Meeting V Q := by
+  intro θ N hN hP hL D hD hDN hd p hpN hp
+  have hω := omega_mem (M := V)
+  have hPV := Q.P_mem
+  let c (n : ZFSet.{u}) := ZFSet.sep (fun a ↦ ZFSet.pair n a ∈ D) Q.P
+  let F := ZFSet.pairSep (fun n X ↦ ∀ a ∈ Q.P, a ∈ X ↔ ZFSet.pair n a ∈ D) ZFSet.omega
+    (powersetIn V Q.P)
+  have hF : F ∈ V := pairSep_mem (by zfdef) hω (powersetIn_mem hPV)
+  have hFi {n X : ZFSet.{u}} : ZFSet.pair n X ∈ F ↔ n ∈ ZFSet.omega ∧ X = c n := by
+    refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨fun ⟨hX, h⟩ ↦ ?_, ?_⟩)
+    · refine ZFSet.ext fun a ↦ ⟨fun ha ↦ ?_, fun ha ↦ ?_⟩
+      · have := ((mem_powersetIn hPV).mp hX).2 ha
+        exact ZFSet.mem_sep.mpr ⟨this, (h a this).1 ha⟩
+      · exact (h a (ZFSet.mem_sep.mp ha).1).2 (ZFSet.mem_sep.mp ha).2
+    · rintro rfl
+      have hcV : c n ∈ V := sep_mem_of_definable (by
+        have := TransitiveModel.trans hω ‹n ∈ ZFSet.omega›
+        zfdef) hPV
+      exact ⟨(mem_powersetIn hPV).mpr ⟨hcV, ZFSet.sep_subset⟩, fun a ha ↦
+        ZFSet.mem_sep.trans (and_iff_right ha)⟩
+  have hfun : ZFSet.IsFunc ZFSet.omega (ran F) F := by
+    refine ⟨fun z hz ↦ ?_, fun n hn ↦ ⟨c n, hFi.mpr ⟨hn, rfl⟩, fun X hX ↦ (hFi.mp hX).2⟩⟩
+    obtain ⟨n, hn, X, -, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨hn, mem_ran.mpr ⟨n, hz⟩⟩
+  have hA : ran F ∈ V := ran_mem hF
+  have hAc : IsCountableIn V (ran F) := (isCountableIn_iff_empty_or_surj hA).mpr
+    (.inr ⟨F, hF, hfun, fun X hX ↦ by
+      obtain ⟨n, hn⟩ := mem_ran.mp hX
+      exact ⟨n, (hFi.mp hn).1, hn⟩⟩)
+  obtain ⟨S, hS, h⟩ := hQ hN.mem hN.regular hN.omega hN.elem hP hL hA hAc (fun E hE W hW hWP ↦ by
+    obtain ⟨n, hn⟩ := mem_ran.mp hE
+    obtain ⟨hnω, rfl⟩ := hFi.mp hn
+    obtain ⟨a, ha, haW⟩ := hd n hnω W hW hWP
+    exact ⟨a, (hDN n a ha).1, ZFSet.mem_sep.mpr ⟨haW.mem_left, ha⟩, haW⟩) hpN hp
+  refine ⟨S, hS, fun n r hr ↦ ?_⟩
+  obtain ⟨a, ha, har⟩ := h _ (mem_ran.mpr ⟨_, hFi.mpr ⟨zfNat_mem_omega n, rfl⟩⟩) r hr
+  exact ⟨a, (ZFSet.mem_sep.mp ha).2, har⟩
 
 /-- **Finitely decisive posets meet countably many traces.** -/
 theorem meetsTraces_of_finitelyDecisive (hQ : FinitelyDecisive V Q) : MeetsTraces V Q :=

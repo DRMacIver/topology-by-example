@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.TestSystems.Successor
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.TestSystems.TotallyProper
+import TopologyByExample.Forcing.ProperPreservation.Stages
 
 /-!
 # Good submodels for a set of rates at all stages of an iteration
@@ -252,36 +253,17 @@ theorem suppliedR_of_steps {T₀ : TestSystem.{u}} (hF : Family M 𝒯 T₀ R F 
     SuppliedR (M.extend _ hG).carrier 𝒯 R := by
   suffices h : ∀ α (hα : α ∈ insert κ κ), ∀ T ∈ 𝒯, ExtendsAt S T R O J z hα from
     supplied_of_extendsAt hF hprop hz hβ (h β hβ) hG
-  intro α
-  induction hrk : α.rank using WellFoundedLT.induction generalizing α with
-  | ind rk ih =>
-    intro hα T hT
-    have ha := csIter_isOrdinal S hα
-    have hI := hF.isIn T hT
-    have hJ := hF.merges T hT
-    rcases Classical.em (∀ γ ∈ α, insert γ γ ∈ α) with h | h
-    · change ExtendsAt S T R O J z hα
-      refine extendsAt_limit hI hJ h fun δ hδ hd ↦ ?_
-      exact ih δ.rank (hrk ▸ ZFSet.rank_lt_of_mem hd) δ rfl hδ T hT
-    push Not at h
-    obtain ⟨γ, hg, hnot⟩ := h
-    have heq : α = insert γ γ := by
-      rcases (ZFSet.isOrdinal_succ (ha.mem hg)).mem_trichotomous ha with h | h | h
-      · exact (hnot h).elim
-      · exact h.symm
-      rcases ZFSet.mem_insert_iff.mp h with hEq | hlt
-      · exact (ZFSet.mem_irrefl α (hEq ▸ hg)).elim
-      exact (ZFSet.mem_irrefl α (ha.isTransitive.mem_trans hlt hg)).elim
-    subst α
-    have hγ := csIter_subset_kappa S hα hg
-    have hγ' := ZFSet.mem_insert_of_mem κ hγ
-    have hEγ := ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hg) γ rfl hγ'
-    change ExtendsAt S T R O J z hα
-    refine extendsAt_succ hI hJ hprop hγ hα (fun {θ N} K hK A hγN hm' ↦ ?_) (hEγ T hT)
-    have hS := supplied_of_extendsAt hF hprop hz hγ' hEγ hK
-    have A' := A.stage hγ' (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hγN
-    obtain ⟨y, h1, h2⟩ := hstep γ hγ K hK hS T hT
-    exact ⟨y, h2 _ _ A.model A.param A'.has hm', h1⟩
+  refine PartitionForcing.stage_induction_of_limit (fun γ hγ hα hEγ T hT ↦ ?_)
+    (fun α hα h ih T hT ↦ extendsAt_limit (hF.isIn T hT) (hF.merges T hT) h fun k hk h ↦
+      ih k h hk T hT) S
+  have hγ' := ZFSet.mem_insert_of_mem κ hγ
+  change ExtendsAt S T R O J z hα
+  refine extendsAt_succ (hF.isIn T hT) (hF.merges T hT) hprop hγ hα
+    (fun {θ N} K hK A hγN hm' ↦ ?_) (hEγ T hT)
+  have hS := supplied_of_extendsAt hF hprop hz hγ' hEγ hK
+  have A' := A.stage hγ' (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hγN
+  obtain ⟨y, h1, h2⟩ := hstep γ hγ K hK hS T hT
+  exact ⟨y, h2 _ _ A.model A.param A'.has hm', h1⟩
 
 /-- **Good submodels at all stages**, where the parameter consists of a set `z₀` of the ground model
 and of the set `H(l)` in the sense of the stage, for a cardinal `l`. -/

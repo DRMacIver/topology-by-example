@@ -32,7 +32,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CreatureQSet
 
-open TransitiveModel PartitionForcing PartitionForcing.Different PPointLimit PPointLimit.Setup
+open TransitiveModel PartitionForcing PartitionForcing.Different PPointLimit
 open ProperIteration SubOstaszewski
 
 namespace Params

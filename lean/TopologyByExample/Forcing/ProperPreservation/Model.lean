@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.ProperIteration.Iterands
 public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
-import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Laver.TreeFusion
 import TopologyByExample.Forcing.Mathias.CoidealLaver
 import TopologyByExample.Forcing.Miller.TreeFusion
@@ -109,17 +108,6 @@ theorem allLaver_alternate {A B : CSIterSpec M (aleph2In M.carrier)}
   intro γ hγ K hK
   by_cases hs : γ ∈ evens (aleph2In M.carrier)
   exacts [mix_of_mem _ hA hγ hs hK, mix_of_notMem _ hB hγ hs hK]
-
-/-- Stage zero of an iteration adds nothing. -/
-theorem extend_zero {κ : ZFSet.{u}} {S : CSIterSpec M κ} (h : ∅ ∈ insert κ κ) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (P S h) G) : (M.extend _ hG).carrier = M.carrier := by
-  refine (genericExtension_subset_of_mem _ hG.subset (fun _ h ↦ h) ?_).antisymm
-    (subset_genericExtension _ hG.one_mem)
-  have he : genericSet (P S h) G = (P S h).P := ZFSet.ext fun p ↦ by
-    rw [mem_genericSet hG.subset]
-    exact ⟨fun hp ↦ hG.subset hp, fun hp ↦
-      ((stage_zero hp).trans (stage_zero (P S h).one_mem_P).symm) ▸ hG.one_mem⟩
-  exact he ▸ (P S h).P_mem
 
 /-- The extension by a countable support iteration of proper posets with the Laver property has
 the Laver property. -/

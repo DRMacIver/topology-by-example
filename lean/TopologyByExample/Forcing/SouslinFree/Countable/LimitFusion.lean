@@ -30,11 +30,11 @@ namespace TopologyByExample.Forcing.IndexedRows
 
 open PPointLimit PPointLimit.Setup TransitiveModel
 
-variable {M : CTM.{u}} {J κ k β θ N E X p τ w e r v q₀ : ZFSet.{u}}
+variable {M : CTM.{u}} {J κ k β θ N E X p τ c w e r v q₀ : ZFSet.{u}}
   {S : CSIterSpec M κ} {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ}
 
 /-- The sequence of prefixes together with its union and labelled continuations. -/
-structure Run (H : Plan J S hβ θ N w e τ E X) (p q₀ r : ZFSet.{u}) (q F : ℕ → ZFSet.{u}) :
+structure Run (H : Plan J S hβ θ N w e c τ E X) (p q₀ r : ZFSet.{u}) (q F : ℕ → ZFSet.{u}) :
     Prop where
   mem : r ∈ (P S hβ).P
   res : ∀ i, restrict r (stage w i) = q i
@@ -47,7 +47,7 @@ structure Run (H : Plan J S hβ θ N w e τ E X) (p q₀ r : ZFSet.{u}) (q F : �
 
 namespace Plan
 
-variable (H : Plan J S hβ θ N w e τ E X)
+variable (H : Plan J S hβ θ N w e c τ E X)
 
 include H
 

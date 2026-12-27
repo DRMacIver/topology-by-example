@@ -1302,7 +1302,6 @@ public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 public import TopologyByExample.Forcing.CreatureQSet.BoundName
 public import TopologyByExample.Forcing.CreatureQSet.Class
 public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
-public import TopologyByExample.Forcing.CreatureQSet.ClassLimit
 public import TopologyByExample.Forcing.CreatureQSet.Creature
 public import TopologyByExample.Forcing.CreatureQSet.Decide
 public import TopologyByExample.Forcing.CreatureQSet.Family
@@ -2187,12 +2186,10 @@ public import TopologyByExample.Forcing.MillerModels.StableReading
 public import TopologyByExample.Forcing.MillerModels.StageGrouping
 public import TopologyByExample.Forcing.MillerModels.UltraApproximation
 public import TopologyByExample.Forcing.MillerModels.UltraBigFamily
-public import TopologyByExample.Forcing.MillerModels.UltraFound
 public import TopologyByExample.Forcing.MillerModels.UltraLimit
 public import TopologyByExample.Forcing.MillerModels.UltraLocalize
 public import TopologyByExample.Forcing.MillerModels.UltraName
 public import TopologyByExample.Forcing.MillerModels.UltraPredictor
-public import TopologyByExample.Forcing.MillerModels.UltraStep
 public import TopologyByExample.Forcing.MixedIteration.Axiom
 public import TopologyByExample.Forcing.MixedIteration.Base
 public import TopologyByExample.Forcing.MixedIteration.Basic
@@ -2316,7 +2313,6 @@ public import TopologyByExample.Forcing.OstaszewskiFull.Ground
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
 public import TopologyByExample.Forcing.OstaszewskiFull.Linked
 public import TopologyByExample.Forcing.OstaszewskiFull.Meets
-public import TopologyByExample.Forcing.OstaszewskiFull.Miller
 public import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 public import TopologyByExample.Forcing.OstaszewskiFull.Narrow
 public import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
@@ -2418,8 +2414,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
-public import TopologyByExample.Forcing.PartitionForcing.Different.BoundingLimit
-public import TopologyByExample.Forcing.PartitionForcing.Different.BoundingStep
 public import TopologyByExample.Forcing.PartitionForcing.Different.Code
 public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
@@ -2438,6 +2432,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.PartitionForcing.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
+public import TopologyByExample.Forcing.PartitionForcing.Meeting
 public import TopologyByExample.Forcing.PartitionForcing.Model
 public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.PartitionForcing.NewPoint
@@ -2450,8 +2445,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Ray
 public import TopologyByExample.Forcing.PartitionForcing.Rows
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
-public import TopologyByExample.Forcing.PartitionForcing.SlalomLimit
-public import TopologyByExample.Forcing.PartitionForcing.SlalomStep
 public import TopologyByExample.Forcing.PartitionForcing.Souslin
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
 public import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
@@ -2683,15 +2676,17 @@ public import TopologyByExample.Forcing.ProperPreservation.Approx
 public import TopologyByExample.Forcing.ProperPreservation.BoundedReals
 public import TopologyByExample.Forcing.ProperPreservation.Category
 public import TopologyByExample.Forcing.ProperPreservation.ClosedFamily
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Iterate
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Limit
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Names
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Reflection
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Sizes
+public import TopologyByExample.Forcing.ProperPreservation.Covering.Step
 public import TopologyByExample.Forcing.ProperPreservation.Decided
-public import TopologyByExample.Forcing.ProperPreservation.FixedLimit
-public import TopologyByExample.Forcing.ProperPreservation.FixedName
 public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
-public import TopologyByExample.Forcing.ProperPreservation.Found
 public import TopologyByExample.Forcing.ProperPreservation.HitName
 public import TopologyByExample.Forcing.ProperPreservation.Intervals
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-public import TopologyByExample.Forcing.ProperPreservation.Limit
 public import TopologyByExample.Forcing.ProperPreservation.Localize
 public import TopologyByExample.Forcing.ProperPreservation.Model
 public import TopologyByExample.Forcing.ProperPreservation.NarrowTests
@@ -2700,7 +2695,7 @@ public import TopologyByExample.Forcing.ProperPreservation.SlalomName
 public import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 public import TopologyByExample.Forcing.ProperPreservation.Splitting
 public import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
-public import TopologyByExample.Forcing.ProperPreservation.Step
+public import TopologyByExample.Forcing.ProperPreservation.Stages
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
