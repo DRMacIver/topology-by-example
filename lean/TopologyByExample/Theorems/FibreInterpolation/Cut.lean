@@ -52,7 +52,7 @@ variable {B : Type*} [MetricSpace B] (d : Projection X B)
 
 /-- Place a cut inside a prescribed open set above the overlap of two closed subsets
 of the quotient. Its left closure can also be kept off a later piece. -/
-theorem Projection.cut (hn : HasNestedSubcontinua X) {A D E W : Set B} {O : Set X}
+theorem Projection.cut {A D E W : Set B} {O : Set X}
     (ha : IsClosed A) (hd : IsClosed D) (he : IsClosed E) (hw : IsOpen W) (ho : IsOpen O)
     (hae : Disjoint A E) (hwe : Disjoint W E) (had : A ∩ D ⊆ W)
     (hit : ∀ b ∈ W, ((d.part b : Set X) ∩ O).Nonempty) :
@@ -78,7 +78,7 @@ theorem Projection.cut (hn : HasNestedSubcontinua X) {A D E W : Set B} {O : Set 
       (d.q ⁻¹' A) (d.q ⁻¹' D) (ha.preimage d.cont) (hd.preimage d.cont)
       (fun _ h ↦ (hs h).1) ⟨x, hx, hxa⟩ ⟨y, hy, hyr.1⟩
     have hwz : d.q z ∈ W := had ⟨hza, hzd⟩
-    rcases hn K _ hk.isCompact hc (d.part (d.q z)).isCompact (d.good (d.q z)).connected.2
+    rcases d.terminal (d.q z) K hk.isCompact hc
         ⟨z, hz, d.own z⟩ with h | h
     · exact hxw ((d.mem x _).mp (h hx) ▸ hwz)
     · obtain ⟨u, hu, huo⟩ := hit (d.q z) hwz

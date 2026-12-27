@@ -40,22 +40,24 @@ theorem approximate_by_level (hn : HasNestedSubcontinua X) (hf : FineChains X)
   have ft : Fibre ((⊤ : NonemptyCompacts X) : Set X) :=
     ⟨isCompact_univ, isConnected_univ, nontrivial_univ.coe_sort,
       hn.of_injective continuous_subtypeVal Subtype.val_injective, hf.restrict isConnected_univ⟩
-  have ht : Admits ((⊤ : NonemptyCompacts X) : Set X) R := by
+  have ht : Admits ((⊤ : NonemptyCompacts X) : Set X)
+      ((⊤ : NonemptyCompacts X) : Set X) R := by
     let e := Homeomorph.Set.univ X
     exact ⟨(e.trans u).trans e.symm, fun x ↦ hu x⟩
-  obtain ⟨t, ht₀, ht₁, hlevel⟩ := high_level hw hm hp (ht.near ft ho)
+  obtain ⟨t, ht₀, ht₁, hlevel⟩ := high_level hw hm hp
+    (ht.near ft ft ho tendsto_id tendsto_id)
   obtain ⟨q, hq, hl⟩ := exists_continuous_level hn w hw hm hz ht₀ ht₁
   obtain ⟨d, hd⟩ := projection_of_level hn hf hm hz ht₀ q hq hl
   have : CompactSpace (range q) := isCompact_iff_compactSpace.mp (isCompact_range hq)
   have he (x : X) : (d.q x).val = q x := by
     exact congrArg Subtype.val ((d.mem x (⟨q x, mem_range_self x⟩ : range q)).mp
       (by rw [hd]; exact (hl x).1))
-  have all (b) : Admits (d.part b) R := by
-    apply hlevel _ _ (d.good b)
+  have all (b) : Admits (d.part b) (d.part b) R := by
+    apply hlevel _ _ (d.good b) (d.good b)
     obtain ⟨_, x, rfl⟩ := b
     rw [hd]
     exact (hl x).2.2
-  obtain ⟨v, hv, hr⟩ := d.interpolate hn hf ho all
+  obtain ⟨v, hv, hr, -⟩ := d.interpolate d (Or.inl rfl) (empty_subset _) hf ho all
   refine ⟨v, q, hq, fun x ↦ ⟨(hl x).1, (hl x).2.1, ?_⟩, ?_, hr⟩
   · intro e
     have et : q x = ⊤ := SetLike.coe_injective e

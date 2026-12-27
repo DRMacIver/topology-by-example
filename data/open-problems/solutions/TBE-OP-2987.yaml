@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2987
+resolution: proved
+points: 60
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TransversalFanSolution.op2987
+notes: >-
+  Take the same ZFC transversal fan as for TBE-OP-1720. Any point-countable
+  refinement of the initial cover would supply a cutoff for each branch and
+  leave only countably many branches per node. At some level every successor
+  of a prefix has an extension with cutoff at most that level, giving an
+  uncountable transversal captured by a selected node. This contradicts point-
+  countability. The space is Tychonoff and strongly monotonically monolithic.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3373
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.not_rudinG7BorsukLocallyConnectedSeparatingR3NoFpp
+side: disproved
+points: 60
+notes: >-
+  A locally connected compact subset of three-space with disconnected
+  complement can have the fixed-point property. This is Minc's theorem,
+  Fund. Math. 107 (1980), Theorem 5.2. The proof uses a cube with two
+  interlacing channels tending to a segment. A fixed-point-free self-map
+  would force arbitrarily many independent mod-two crossings on a fixed
+  finite grid. See notes/deferred-proofs/minc.md for details.

@@ -21,26 +21,27 @@ namespace TopologyByExample.FibreInterpolation
 open Set Filter Topology TopologicalSpace
 
 variable {X B : Type*} [MetricSpace X] [MetricSpace B] {ι : Type*}
-  {d : Projection X B} {R : Set (X × X)} {ε : ℝ}
+  {d e : Projection X B} {H R : Set (X × X)} {ε : ℝ}
 
 /-- A family of narrow relations, with closed sets certifying where they are usable. -/
-structure Choices (d : Projection X B) (R : Set (X × X)) (ε : ℝ)
+structure Choices (d e : Projection X B) (H R : Set (X × X)) (ε : ℝ)
     (V : ι → Set B) (T : ι → Set (X × X)) : Prop where
   /-- Each relation is a narrow refinement. -/
-  thin : ∀ i, Thin R ε (T i)
+  thin : ∀ i, Thin H R ε (T i)
   /-- The validity sets are closed. -/
   closed : ∀ i, IsClosed (V i)
   /-- Validity means a graph exists above each point. -/
-  valid : ∀ i, ∀ b ∈ V i, Admits (d.part b) (T i)
+  valid : ∀ i, ∀ b ∈ V i, Admits (d.part b) (e.part b) (T i)
   /-- The interiors cover the quotient. -/
   covers : ∀ b, ∃ i, b ∈ interior (V i)
 
-theorem finite_choices [CompactSpace B] (hr : IsOpen R) (ha : ∀ b, Admits (d.part b) R)
+theorem finite_choices [CompactSpace B] (hH : Prescribed d e H) (hp : H ⊆ R)
+    (hr : IsOpen R) (ha : ∀ b, Admits (d.part b) (e.part b) R)
     (hε : 0 < ε) : ∃ (s : Finset B) (V : s → Set B) (T : s → Set (X × X)),
-      Choices d R ε V T := by
-  choose T ht hu using fun b ↦ (ha b).thin (d.part b).isCompact hr hε
+      Choices d e H R ε V T := by
+  choose T ht hu using fun b ↦ hH.thin hp (ha b) hr hε
   choose V hv hc hh using fun b ↦ exists_mem_nhds_isClosed_subset
-    ((d.admits_open (ht b).opened).mem_nhds (show b ∈ _ from hu b))
+    ((d.admits_open e (ht b).opened).mem_nhds (show b ∈ _ from hu b))
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun b ↦ interior (V b))
     (fun _ ↦ isOpen_interior)
     (fun b _ ↦ mem_iUnion.mpr ⟨b, mem_interior_iff_mem_nhds.mpr (hv b)⟩)
@@ -53,19 +54,19 @@ variable {V : ι → Set B} {T : ι → Set (X × X)} [CompactSpace X] [Connecte
 
 /-- Around a point of the quotient, prepare one working relation and a transition for
 each pair of relations whose closed validity sets can meet there. -/
-theorem Choices.prepare [Finite ι] (h : Choices d R ε V T) (hn : HasNestedSubcontinua X)
+theorem Choices.prepare [Finite ι] (h : Choices d e H R ε V T)
     (b : B) : ∃ (j : ι) (U : Set B), IsOpen U ∧ b ∈ U ∧ U ⊆ V j ∧
       ∀ i k, (U ∩ (V i ∩ V k)).Nonempty →
-        ∃ O, IsOpen O ∧ ∀ c ∈ U, Switchable (d.part c) O (T i) (T k) := by
+        ∃ O, IsOpen O ∧ ∀ c ∈ U, Switchable (d.part c) (e.part c) O (T i) (T k) := by
   have pair (i k) : ∃ W : Set B, IsOpen W ∧ b ∈ W ∧
       ((W ∩ (V i ∩ V k)).Nonempty →
-        ∃ O, IsOpen O ∧ ∀ c ∈ W, Switchable (d.part c) O (T i) (T k)) := by
-    by_cases e : b ∈ V i ∩ V k
-    · obtain ⟨O, ho, hh⟩ := d.switch_near hn (h.thin i).opened (h.thin k).opened
-        (h.valid i b e.1) (h.valid k b e.2)
+        ∃ O, IsOpen O ∧ ∀ c ∈ W, Switchable (d.part c) (e.part c) O (T i) (T k)) := by
+    by_cases hmem : b ∈ V i ∩ V k
+    · obtain ⟨O, ho, hh⟩ := d.switch_near e (h.thin i).opened (h.thin k).opened
+        (h.valid i b hmem.1) (h.valid k b hmem.2)
       obtain ⟨W, hw, hw', hb⟩ := mem_nhds_iff.mp hh
       exact ⟨W, hw', hb, fun _ ↦ ⟨O, ho, fun _ hc ↦ hw hc⟩⟩
-    · exact ⟨_, ((h.closed i).inter (h.closed k)).isOpen_compl, e,
+    · exact ⟨_, ((h.closed i).inter (h.closed k)).isOpen_compl, hmem,
         fun ⟨_, hl, hr⟩ ↦ (hl hr).elim⟩
   choose W hw hb hs using pair
   obtain ⟨j, hj⟩ := h.covers b

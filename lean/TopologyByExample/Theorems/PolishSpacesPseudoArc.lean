@@ -21,7 +21,7 @@ David R. MacIver, who reviews it and is responsible for it. Codex (OpenAI's AI m
 generalized the endpoint and chain matching lemmas under the direction of Lucas Wiman.
 It was split across three modules by Antigravity (Google's AI model) working under
 the direction of David R. MacIver. Codex generalised the back-and-forth to prescribed
-starting chains under the direction of David R. MacIver.
+starting chains and to pairs of continua under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -1285,8 +1285,9 @@ private theorem dist_le_of_mem_closure_hasMesh {X : Type*} [MetricSpace X] {U : 
   linarith [dist_triangle y w z]
 
 /-- Continuous limit map induced by a matching system of refining taut covering chains. -/
-private theorem exists_chainSystem_map {X : Type*} [MetricSpace X] [CompactSpace X]
-    (C D : ℕ → TautCoverChain X)
+private theorem exists_chainSystem_map {X : Type*} [MetricSpace X]
+    {Y : Type*} [MetricSpace Y] [CompactSpace Y]
+    (C : ℕ → TautCoverChain X) (D : ℕ → TautCoverChain Y)
     (hlen : ∀ m, (C m).length = (D m).length)
     (hDmesh : ∀ m, (D m).HasMesh (1 / (m + 1 : ℝ)))
     (r : ∀ m, Fin (C (m + 1)).length → Fin (C m).length)
@@ -1295,12 +1296,12 @@ private theorem exists_chainSystem_map {X : Type*} [MetricSpace X] [CompactSpace
     (hDref : ∀ m (j : Fin (C (m + 1)).length),
       closure ((D (m + 1)).link (finCongr (hlen (m + 1)) j)) ⊆
         (D m).link (finCongr (hlen m) (r m j))) :
-    ∃ f : X → X, Continuous f ∧
+    ∃ f : X → Y, Continuous f ∧
       (∀ m x, f x ∈ ⋃ (i : Fin (C m).length), ⋃ (_ : x ∈ (C m).link i),
         closure ((D m).link (finCongr (hlen m) i))) ∧
       (∀ x y, (∀ m, y ∈ ⋃ (i : Fin (C m).length), ⋃ (_ : x ∈ (C m).link i),
         closure ((D m).link (finCongr (hlen m) i))) → y = f x) := by
-  let K : ℕ → X → Set X := fun m x ↦
+  let K : ℕ → X → Set Y := fun m x ↦
     ⋃ (i : Fin (C m).length), ⋃ (_ : x ∈ (C m).link i),
       closure ((D m).link (finCongr (hlen m) i))
   have hK_closed : ∀ m x, IsClosed (K m x) := fun m x ↦
@@ -1325,7 +1326,7 @@ private theorem exists_chainSystem_map {X : Type*} [MetricSpace X] [CompactSpace
     rw [dist_comm] at h2
     have h2m : (1 : ℝ) / (m + 1 : ℝ) + 1 / (m + 1 : ℝ) = 2 / (m + 1 : ℝ) := by ring
     linarith [dist_triangle y₁ z y₂]
-  have hex : ∀ x : X, ∃ y : X, ∀ m : ℕ, y ∈ K m x := fun x ↦ by
+  have hex : ∀ x : X, ∃ y : Y, ∀ m : ℕ, y ∈ K m x := fun x ↦ by
     obtain ⟨y, hy⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
       (fun m ↦ K m x) (fun m ↦ hK_anti x (Nat.le_succ m)) (fun m ↦ hK_nonempty m x)
       (hK_closed 0 x).isCompact (fun m ↦ hK_closed m x)
@@ -1365,10 +1366,11 @@ private theorem exists_chainSystem_map {X : Type*} [MetricSpace X] [CompactSpace
     linarith
   exact ⟨f, hcont, fun m x ↦ hf x m, huniq⟩
 
-/-- A symmetric refining system of matching taut covering chains induces an autohomeomorphism
+/-- A symmetric refining system of matching taut covering chains induces a homeomorphism
 matching every pair that belongs to corresponding links at all stages. -/
 private theorem matching_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
-    (C D : ℕ → TautCoverChain X)
+    {Y : Type*} [MetricSpace Y] [CompactSpace Y]
+    (C : ℕ → TautCoverChain X) (D : ℕ → TautCoverChain Y)
     (hlen : ∀ m, (C m).length = (D m).length)
     (hCmesh : ∀ m, (C m).HasMesh (1 / (m + 1 : ℝ)))
     (hDmesh : ∀ m, (D m).HasMesh (1 / (m + 1 : ℝ)))
@@ -1378,7 +1380,7 @@ private theorem matching_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
     (hDref : ∀ m (j : Fin (C (m + 1)).length),
       closure ((D (m + 1)).link (finCongr (hlen (m + 1)) j)) ⊆
         (D m).link (finCongr (hlen m) (r m j))) :
-    ∃ h : X ≃ₜ X, (∀ x y, (∀ m, ∃ i, x ∈ (C m).link i ∧
+    ∃ h : X ≃ₜ Y, (∀ x y, (∀ m, ∃ i, x ∈ (C m).link i ∧
         y ∈ (D m).link (finCongr (hlen m) i)) → h x = y) ∧
       ∀ x m, ∃ i, x ∈ (C m).link i ∧ h x ∈ (D m).link (finCongr (hlen m) i) := by
   obtain ⟨f, hf_cont, hf_mem, hf_uniq⟩ :=
@@ -1412,7 +1414,7 @@ private theorem matching_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
     refine mem_iUnion₂.mpr ⟨finCongr (hlen m).symm (r' m j), hCref' m j hgj, ?_⟩
     simpa only [finCongr_apply, Fin.cast_cast,
         Fin.cast_eq_self] using subset_closure (hDref' m j (subset_closure hyj))
-  let h : X ≃ₜ X :=
+  let h : X ≃ₜ Y :=
     { toFun := f
       invFun := g
       left_inv := hgf
@@ -1426,10 +1428,11 @@ private theorem matching_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
     obtain ⟨j, hxj, hfj⟩ := mem_iUnion₂.mp (hf_mem (m + 1) x)
     exact ⟨r m j, hCref m j (subset_closure hxj), hDref m j hfj⟩
 
-/-- A symmetric refining system of matching taut covering chains induces an autohomeomorphism
+/-- A symmetric refining system of matching taut covering chains induces a homeomorphism
 carrying the exclusive endpoints of `C` to those of `D`. -/
 private theorem homeomorph_of_chain_system {X : Type*} [MetricSpace X] [CompactSpace X]
-    (C D : ℕ → TautCoverChain X)
+    {Y : Type*} [MetricSpace Y] [CompactSpace Y]
+    (C : ℕ → TautCoverChain X) (D : ℕ → TautCoverChain Y)
     (hlen : ∀ m, (C m).length = (D m).length)
     (hCmesh : ∀ m, (C m).HasMesh (1 / (m + 1 : ℝ)))
     (hDmesh : ∀ m, (D m).HasMesh (1 / (m + 1 : ℝ)))
@@ -1439,12 +1442,12 @@ private theorem homeomorph_of_chain_system {X : Type*} [MetricSpace X] [CompactS
     (hDref : ∀ m (j : Fin (C (m + 1)).length),
       closure ((D (m + 1)).link (finCongr (hlen (m + 1)) j)) ⊆
         (D m).link (finCongr (hlen m) (r m j)))
-    {p q p' q' : X}
+    {p q : X} {p' q' : Y}
     (hp : ∀ m (s : Fin (C m).length), p ∈ (C m).link s → s.val = 0)
     (hq : ∀ m (s : Fin (C m).length), q ∈ (C m).link s → s.val = (C m).length - 1)
     (hp' : ∀ m (s : Fin (D m).length), p' ∈ (D m).link s → s.val = 0)
     (hq' : ∀ m (s : Fin (D m).length), q' ∈ (D m).link s → s.val = (D m).length - 1) :
-    ∃ h : X ≃ₜ X, h p = p' ∧ h q = q' ∧
+    ∃ h : X ≃ₜ Y, h p = p' ∧ h q = q' ∧
       ∀ x m, ∃ i, x ∈ (C m).link i ∧ h x ∈ (D m).link (finCongr (hlen m) i) := by
   obtain ⟨h, hmatch, hgraph⟩ := matching_homeomorph C D hlen hCmesh hDmesh r hCref hDref
   refine ⟨h, hmatch p p' ?_, hmatch q q' ?_, hgraph⟩
@@ -1462,9 +1465,10 @@ private theorem homeomorph_of_chain_system {X : Type*} [MetricSpace X] [CompactS
     exact ⟨s, hs, hst ▸ ht⟩
 
 /-- One stage of the back-and-forth between `(p, q)` and `(p', q')`. -/
-private structure BackAndForthStage {X : Type*} [MetricSpace X] (p q p' q' : X) (δ : ℝ) where
+private structure BackAndForthStage {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+    (p q : X) (p' q' : Y) (δ : ℝ) where
   C : TautCoverChain X
-  D : TautCoverChain X
+  D : TautCoverChain Y
   len_ge : 2 ≤ C.length
   len_eq : C.length = D.length
   C_mesh : C.HasMesh δ
@@ -1476,13 +1480,19 @@ private structure BackAndForthStage {X : Type*} [MetricSpace X] (p q p' q' : X) 
 
 /-- Base stage (`m = 0`) of the back-and-forth construction: equalize lengths of two mesh-`< 1`
 endpoint chains by monotone subdivision. -/
-private theorem exists_backAndForth_base {p q p' q' : PseudoArcConstruction.Space}
+private theorem exists_backAndForth_base {X : Type*} [MetricSpace X] [CompactSpace X]
+    [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
+    (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε)
+    {Y : Type*} [MetricSpace Y] [CompactSpace Y]
+    [ConnectedSpace Y] [Nontrivial Y] (hNest' : HasNestedSubcontinua Y)
+    (hfine' : ∀ ε > 0, ∃ D : TautCoverChain Y, D.HasMesh ε)
+    {p q : X} {p' q' : Y}
     (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p') :
     Nonempty (BackAndForthStage p q p' q' 1) := by
   obtain ⟨C0, hC02, hC0m, hC0p, hC0q⟩ :=
-    exists_tautCoverChain_endpoints hpq (by norm_num : (0 : ℝ) < 1)
+    endpoints_of_nested hNest hfine hpq (by norm_num : (0 : ℝ) < 1)
   obtain ⟨D0, hD02, hD0m, hD0p, hD0q⟩ :=
-    exists_tautCoverChain_endpoints hp'q' (by norm_num : (0 : ℝ) < 1)
+    endpoints_of_nested hNest' hfine' hp'q' (by norm_num : (0 : ℝ) < 1)
   let M := max C0.length D0.length
   have hM2 : 2 ≤ M := le_trans hC02 (le_max_left _ _)
   let sC : Fin M → Fin C0.length := fun i ↦ ⟨min i.val (C0.length - 1), by omega⟩
@@ -1512,7 +1522,10 @@ then refine `D'`, realize in `C'`. -/
 private theorem exists_backAndForth_step {X : Type*} [MetricSpace X] [CompactSpace X]
     [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
     (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε)
-    {p q p' q' : X} (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p') {δ μ : ℝ}
+    {Y : Type*} [MetricSpace Y] [CompactSpace Y]
+    [ConnectedSpace Y] [Nontrivial Y] (hNest' : HasNestedSubcontinua Y)
+    (hfine' : ∀ ε > 0, ∃ D : TautCoverChain Y, D.HasMesh ε)
+    {p q : X} {p' q' : Y} (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p') {δ μ : ℝ}
     (S : BackAndForthStage p q p' q' δ) (hμ : 0 < μ) :
     ∃ (S' : BackAndForthStage p q p' q' μ)
       (r : Fin S'.C.length → Fin S.C.length),
@@ -1525,10 +1538,10 @@ private theorem exists_backAndForth_step {X : Type*} [MetricSpace X] [CompactSpa
       (∀ s : Fin E.length, q ∈ E.link s → s.val = E.length - 1) := fun ε hε ↦ by
     obtain ⟨E, _, h1, h2, h3⟩ := endpoints_of_nested hNest hfine hpq hε
     exact ⟨E, h1, h2, h3⟩
-  have hchain_p'q' : ∀ ε > 0, ∃ E : TautCoverChain X, E.HasMesh ε ∧
+  have hchain_p'q' : ∀ ε > 0, ∃ E : TautCoverChain Y, E.HasMesh ε ∧
       (∀ s : Fin E.length, p' ∈ E.link s → s.val = 0) ∧
       (∀ s : Fin E.length, q' ∈ E.link s → s.val = E.length - 1) := fun ε hε ↦ by
-    obtain ⟨E, _, h1, h2, h3⟩ := endpoints_of_nested hNest hfine hp'q' hε
+    obtain ⟨E, _, h1, h2, h3⟩ := endpoints_of_nested hNest' hfine' hp'q' hε
     exact ⟨E, h1, h2, h3⟩
   -- Half-step 1: refine S.C to C' of mesh < min μ δ_C, realize pattern in S.D to get D'.
   obtain ⟨δC, hδC, hrefC⟩ := S.C.exists_fine_refinement_walk
@@ -1551,7 +1564,7 @@ private theorem exists_backAndForth_step {X : Type*} [MetricSpace X] [CompactSpa
     rw [← hsl, hl]
   let r₁D : Fin C'.length → Fin S.D.length := fun j ↦ finCongr S.len_eq (r₁ j)
   obtain ⟨D', hD'len, hD'p', hD'q', hD'sub⟩ :=
-    TautCoverChain.exists_pattern_realization hNest hchain_p'q'
+    TautCoverChain.exists_pattern_realization hNest' hchain_p'q'
       (C'.length - S.D.length) S.D (by have := S.len_ge; have := S.len_eq; omega)
       S.p'_excl S.q'_excl hC'2 r₁D rfl hr₁_walk hr₁_0 (by
         change (r₁ ⟨C'.length - 1, by omega⟩).val = S.D.length - 1
@@ -1559,7 +1572,7 @@ private theorem exists_backAndForth_step {X : Type*} [MetricSpace X] [CompactSpa
   -- Half-step 2: refine D' to D'' of mesh < min μ δ_D', realize pattern in C' to get C''.
   obtain ⟨δD', hδD', hrefD'⟩ := D'.exists_fine_refinement_walk
   obtain ⟨D'', hD''2, hD''m, hD''p', hD''q'⟩ :=
-    endpoints_of_nested hNest hfine hp'q' (lt_min hμ hδD')
+    endpoints_of_nested hNest' hfine' hp'q' (lt_min hμ hδD')
   have hD''m_μ : D''.HasMesh μ := fun i x hx y hy ↦ (hD''m i x hx y hy).trans_le (min_le_left _ _)
   have hD''m_δ : D''.HasMesh δD' := fun i x hx y hy ↦
     (hD''m i x hx y hy).trans_le (min_le_right _ _)
@@ -1605,29 +1618,36 @@ private theorem exists_backAndForth_step {X : Type*} [MetricSpace X] [CompactSpa
 
 /-- Prescribe the starting chains in Bing's back-and-forth. Matching holds in the open
 links themselves, since the closures at the first refinement are subordinate to them. -/
-theorem homeomorph_matching_chains {X : Type*} [MetricSpace X] [CompactSpace X]
+theorem matching_chains_between {X : Type*} [MetricSpace X] [CompactSpace X]
     [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
     (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε)
-    {p q p' q' : X} (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p')
-    (C D : TautCoverChain X) (hlen : 2 ≤ C.length) (heq : C.length = D.length)
+    {Y : Type*} [MetricSpace Y] [CompactSpace Y]
+    [ConnectedSpace Y] [Nontrivial Y] (hNest' : HasNestedSubcontinua Y)
+    (hfine' : ∀ ε > 0, ∃ D : TautCoverChain Y, D.HasMesh ε)
+    {p q : X} {p' q' : Y} (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p')
+    (C : TautCoverChain X) (D : TautCoverChain Y)
+    (hlen : 2 ≤ C.length) (heq : C.length = D.length)
     (hp : ∀ s, p ∈ C.link s → s.val = 0)
     (hq : ∀ s, q ∈ C.link s → s.val = C.length - 1)
     (hp' : ∀ s, p' ∈ D.link s → s.val = 0)
     (hq' : ∀ s, q' ∈ D.link s → s.val = D.length - 1) :
-    ∃ h : X ≃ₜ X, h p = p' ∧ h q = q' ∧
+    ∃ h : X ≃ₜ Y, h p = p' ∧ h q = q' ∧
       ∀ x, ∃ i, x ∈ C.link i ∧ h x ∈ D.link (finCongr heq i) := by
-  let δ := Metric.diam (univ : Set X) + 1
-  have hδ (E : TautCoverChain X) : E.HasMesh δ := by
-    intro i x hx y hy
-    exact lt_of_le_of_lt (Metric.dist_le_diam_of_mem isCompact_univ.isBounded
-      (mem_univ x) (mem_univ y)) (lt_add_one _)
+  let δ := max (Metric.diam (univ : Set X)) (Metric.diam (univ : Set Y)) + 1
+  have hC : C.HasMesh δ := fun _ x _ y _ ↦
+    (Metric.dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ x) (mem_univ y)).trans_lt
+      ((le_max_left _ _).trans_lt (lt_add_one _))
+  have hD : D.HasMesh δ := fun _ x _ y _ ↦
+    (Metric.dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ x) (mem_univ y)).trans_lt
+      ((le_max_right _ _).trans_lt (lt_add_one _))
   let T : BackAndForthStage p q p' q' δ :=
-    ⟨C, D, hlen, heq, hδ C, hδ D, hp, hq, hp', hq'⟩
+    ⟨C, D, hlen, heq, hC, hD, hp, hq, hp', hq'⟩
   let b (m : ℕ) := 1 / (m + 1 : ℝ)
   have hb (m) : 0 < b m := by unfold b; positivity
-  obtain ⟨S₁, r₁, hc, hd⟩ := exists_backAndForth_step hNest hfine hpq hp'q' T (hb 0)
+  obtain ⟨S₁, r₁, hc, hd⟩ :=
+    exists_backAndForth_step hNest hfine hNest' hfine' hpq hp'q' T (hb 0)
   have next := fun m (S : BackAndForthStage p q p' q' (b m)) ↦
-    exists_backAndForth_step hNest hfine hpq hp'q' S (hb (m + 1))
+    exists_backAndForth_step hNest hfine hNest' hfine' hpq hp'q' S (hb (m + 1))
   let step : ∀ m, BackAndForthStage p q p' q' (b m) → BackAndForthStage p q p' q' (b (m + 1)) :=
     fun m S ↦ Classical.choose (next m S)
   let S : ∀ m, BackAndForthStage p q p' q' (b m) := Nat.rec S₁ step
@@ -1644,6 +1664,36 @@ theorem homeomorph_matching_chains {X : Type*} [MetricSpace X] [CompactSpace X]
   obtain ⟨i, hi, hi'⟩ := hg x 0
   exact ⟨r₁ i, hc i (subset_closure hi), hd i (subset_closure hi')⟩
 
+/-- Prescribe the starting chains in Bing's back-and-forth. Matching holds in the open
+links themselves, since the closures at the first refinement are subordinate to them. -/
+theorem homeomorph_matching_chains {X : Type*} [MetricSpace X] [CompactSpace X]
+    [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
+    (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε)
+    {p q p' q' : X} (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p')
+    (C D : TautCoverChain X) (hlen : 2 ≤ C.length) (heq : C.length = D.length)
+    (hp : ∀ s, p ∈ C.link s → s.val = 0)
+    (hq : ∀ s, q ∈ C.link s → s.val = C.length - 1)
+    (hp' : ∀ s, p' ∈ D.link s → s.val = 0)
+    (hq' : ∀ s, q' ∈ D.link s → s.val = D.length - 1) :
+    ∃ h : X ≃ₜ X, h p = p' ∧ h q = q' ∧
+      ∀ x, ∃ i, x ∈ C.link i ∧ h x ∈ D.link (finCongr heq i) :=
+  matching_chains_between hNest hfine hNest hfine hpq hp'q' C D hlen heq hp hq hp' hq'
+
+/-- Match two prescribed pairs on possibly different chainable hereditarily
+indecomposable metric continua. Each pair must lie in distinct composants. -/
+theorem homeomorph_of_nested {X : Type*} [MetricSpace X] [CompactSpace X]
+    [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
+    (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε)
+    {Y : Type*} [MetricSpace Y] [CompactSpace Y]
+    [ConnectedSpace Y] [Nontrivial Y] (hNest' : HasNestedSubcontinua Y)
+    (hfine' : ∀ ε > 0, ∃ D : TautCoverChain Y, D.HasMesh ε)
+    {p q : X} {p' q' : Y} (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p') :
+    ∃ h : X ≃ₜ Y, h p = p' ∧ h q = q' := by
+  obtain ⟨S⟩ := exists_backAndForth_base hNest hfine hNest' hfine' hpq hp'q'
+  obtain ⟨h, hp, hq, -⟩ := matching_chains_between hNest hfine hNest' hfine' hpq hp'q'
+    S.C S.D S.len_ge S.len_eq S.p_excl S.q_excl S.p'_excl S.q'_excl
+  exact ⟨h, hp, hq⟩
+
 /-- Any pair of points in distinct composants of the pseudo-arc can be sent to any other pair of
 points in distinct composants by an autohomeomorphism. -/
 theorem pseudoArc_homeomorph_of_not_mem_composant
@@ -1651,11 +1701,9 @@ theorem pseudoArc_homeomorph_of_not_mem_composant
     (hpq : q ∉ composant p) (hp'q' : q' ∉ composant p') :
     ∃ h : PseudoArcConstruction.Space ≃ₜ PseudoArcConstruction.Space,
       h p = p' ∧ h q = q' := by
-  obtain ⟨S⟩ := exists_backAndForth_base hpq hp'q'
-  obtain ⟨h, hp, hq, _⟩ := homeomorph_matching_chains PseudoArcConstruction.hasNestedSubcontinua
-    (fun _ h ↦ exists_stageChain_hasMesh h) hpq hp'q' S.C S.D S.len_ge S.len_eq
-    S.p_excl S.q_excl S.p'_excl S.q'_excl
-  exact ⟨h, hp, hq⟩
+  exact homeomorph_of_nested PseudoArcConstruction.hasNestedSubcontinua
+    (fun _ h ↦ exists_stageChain_hasMesh h) PseudoArcConstruction.hasNestedSubcontinua
+    (fun _ h ↦ exists_stageChain_hasMesh h) hpq hp'q'
 
 /-- Bing's theorem (1948): the pseudo-arc is homogeneous. -/
 theorem pseudoArc_homogeneous : HomogeneousSpace PseudoArcConstruction.Space := by
