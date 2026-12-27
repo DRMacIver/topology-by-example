@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Approachability.Instructions
-public import TopologyByExample.Forcing.Layer007
+public import TopologyByExample.Forcing.Constructible.Hierarchy
 
 /-!
 # The parameter lists for constructible sets
