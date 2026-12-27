@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Tactic.TypeStar
-import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Cohen.Gaps
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Logic.CountableModels

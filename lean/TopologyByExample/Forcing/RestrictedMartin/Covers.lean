@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Examples.KappaCCPreservation
+import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 

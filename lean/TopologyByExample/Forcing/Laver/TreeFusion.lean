@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
-public import TopologyByExample.Forcing.Proper.LaverSlalom
+public import TopologyByExample.Forcing.Laver.Slalom
 
 /-!
 # Laver forcing as a tree forcing with fusion orders

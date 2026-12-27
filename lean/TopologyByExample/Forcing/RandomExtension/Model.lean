@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 public import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting

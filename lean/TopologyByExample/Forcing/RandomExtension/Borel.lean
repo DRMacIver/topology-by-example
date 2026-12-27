@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.Internal.Naturals

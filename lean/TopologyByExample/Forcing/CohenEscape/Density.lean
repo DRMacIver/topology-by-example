@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Forcing.CohenEscape.Witnesses
-public import TopologyByExample.Forcing.Examples.CohenGaps
+public import TopologyByExample.Forcing.Cohen.Gaps
 
 /-!
 # Escaping at a single stage

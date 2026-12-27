@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Cell
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.Miller.Uniformity

@@ -10,7 +10,7 @@ import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Nodes
-import TopologyByExample.Forcing.Proper.LaverDecision
+import TopologyByExample.Forcing.Laver.Decision
 import TopologyByExample.Forcing.Universe.AllLargePower
 import TopologyByExample.Forcing.Universe.QSet
 

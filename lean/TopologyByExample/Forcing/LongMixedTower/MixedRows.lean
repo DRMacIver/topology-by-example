@@ -12,7 +12,7 @@ import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.LongMixedTower.CohenSplitting

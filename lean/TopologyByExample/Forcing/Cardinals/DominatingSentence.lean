@@ -8,7 +8,7 @@ module
 import Mathlib.Tactic.TypeStar
 public import TopologyByExample.Forcing.Cardinals.Dominating
 public import TopologyByExample.Forcing.Cohen.Dominating
-import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Cohen.Gaps
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Logic.CountableModels

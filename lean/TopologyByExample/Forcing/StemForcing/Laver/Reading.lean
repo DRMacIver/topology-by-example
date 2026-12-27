@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.StemForcing.Basic
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.Proper.LaverDecision
+import TopologyByExample.Forcing.Laver.Decision
 
 /-!
 # Reading a sequence of names along the successors of the stem of a Laver tree

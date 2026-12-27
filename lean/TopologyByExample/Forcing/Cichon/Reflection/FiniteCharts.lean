@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.Charts
 public import TopologyByExample.Forcing.PartitionForcing.Width
-public import TopologyByExample.Forcing.Proper.LaverSlalomFinite
+public import TopologyByExample.Forcing.Laver.FiniteUnions
 
 /-!
 # Finite sets in the charts for slaloms and clopens

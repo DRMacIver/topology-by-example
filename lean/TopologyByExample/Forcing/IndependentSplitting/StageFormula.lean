@@ -14,7 +14,7 @@ public import TopologyByExample.Forcing.IndependentSplitting.Limits
 public import TopologyByExample.Forcing.IndependentSplitting.NewData
 public import TopologyByExample.Forcing.TowerQSet.Poset
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Cohen.Gaps
 import TopologyByExample.Forcing.HechlerIteration.Book
 import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.HechlerQSet.Poset

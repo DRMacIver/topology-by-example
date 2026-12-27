@@ -759,7 +759,7 @@ the cube $2^{\omega_1}$ has size continuum. In 5b it is larger, and
 [$2^{\aleph_1}>\mathfrak c$ gives T](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-card-at-most-c-implies-sequentially-compact.md).
 
 In [6b](../../lean/TopologyByExample/Forcing/Examples/SuslinNSVModel.lean#L4720)
-and [7a](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredModel7a.lean)
+and [7a](../../lean/TopologyByExample/Forcing/MartinAxiom/CentredModel.lean)
 the $\sigma$-centred axiom with $\mathfrak c=\aleph_2$ gives W, C, R, M
 and [T](../../content/theorems/ma-sigma-centred-compact-t2-card-at-most-c-implies-sequentially-compact.md)
 as in the ground of the Souslin-tree extension. The tree refutes K and O.

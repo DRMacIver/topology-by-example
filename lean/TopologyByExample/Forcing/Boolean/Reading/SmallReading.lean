@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.RelationBound
-import TopologyByExample.Forcing.Examples.KappaCCPreservation
+import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 
 /-!
 # Reading small sets at a successor chain condition

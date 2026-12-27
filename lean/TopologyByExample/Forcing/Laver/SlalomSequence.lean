@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.LaverSlalom
-public import TopologyByExample.Forcing.Proper.LaverSlalomRequirements
+public import TopologyByExample.Forcing.Laver.Slalom
+public import TopologyByExample.Forcing.Laver.Requirements
 
 /-!
 # Slalom localization in one Laver forcing

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Internal.DependentChoice
-public import TopologyByExample.Forcing.Proper.LaverSlalomFusion
+public import TopologyByExample.Forcing.Laver.LevelFusion
 
 /-!
 # Internal fusion for definable requirements

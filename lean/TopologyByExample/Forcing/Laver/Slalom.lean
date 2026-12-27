@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.LaverDecision
-public import TopologyByExample.Forcing.Proper.LaverSlalomFinite
-public import TopologyByExample.Forcing.Proper.LaverSlalomNodes
+public import TopologyByExample.Forcing.Laver.Decision
+public import TopologyByExample.Forcing.Laver.FiniteUnions
+public import TopologyByExample.Forcing.Laver.ProtectedNodes
 
 /-!
 # Localizing a name while preserving a level of Laver fusion

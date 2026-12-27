@@ -8,9 +8,11 @@ module
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
-# Cardinal Preservation under `κ`-Chain-Condition Forcing
+# Posets with the `κ`-chain condition preserve large cardinals
 
-Extracted from `PFAModelCore` so `Forcing.Layer031` does not wait on `PFAModel`.
+If a poset has the `κ`-chain condition for a regular cardinal `κ`, then every function of the
+extension is covered by a function of the ground model with small values. So the cardinals from `κ`
+on are preserved.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.

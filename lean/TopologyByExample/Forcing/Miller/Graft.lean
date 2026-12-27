@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import TopologyByExample.Forcing.Miller.Fusion
-public import TopologyByExample.Forcing.Proper.LaverSlalomFinite
+public import TopologyByExample.Forcing.Laver.FiniteUnions
 import Mathlib.Data.Set.Finite.Range
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 

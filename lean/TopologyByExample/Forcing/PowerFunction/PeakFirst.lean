@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.PowerFunction.CountableBound
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Examples.GchRegularBounds
-import TopologyByExample.Forcing.Examples.KappaCCPreservation
+import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 
 /-!
 # Raising the power of `ℵ₂`

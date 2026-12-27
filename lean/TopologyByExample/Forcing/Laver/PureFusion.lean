@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.LaverDecision
+public import TopologyByExample.Forcing.Laver.Decision
 import TopologyByExample.Forcing.Internal.PairSelector
 import TopologyByExample.Forcing.Internal.Reachability
-import TopologyByExample.Forcing.Proper.LaverStates
+import TopologyByExample.Forcing.Laver.NestedTrees
 
 /-!
 # Simultaneous pure extensions along a Laver tree

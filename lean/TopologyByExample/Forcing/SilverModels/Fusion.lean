@@ -12,7 +12,7 @@ import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Set.Finite.Powerset
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Proper.LaverDecision
+import TopologyByExample.Forcing.Laver.Decision
 
 /-!
 # Fusion for Silver conditions

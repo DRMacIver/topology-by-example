@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 public import TopologyByExample.Forcing.Internal.AgreementThin
-public import TopologyByExample.Forcing.Proper.LaverDecision
+public import TopologyByExample.Forcing.Laver.Decision
 
 /-!
 # Avoiding decisions throughout a Laver tree

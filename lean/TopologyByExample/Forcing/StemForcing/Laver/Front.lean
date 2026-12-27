@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.StemForcing.Laver.Reading
-import TopologyByExample.Forcing.Proper.LaverPureFusion
+import TopologyByExample.Forcing.Laver.PureFusion
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

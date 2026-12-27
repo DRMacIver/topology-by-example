@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Closure
 public import TopologyByExample.Forcing.Capture.Mixed.Targets.Targets
-import TopologyByExample.Forcing.Examples.KappaCCPreservation
+import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 
 /-!
 # Antichains of pairs of a tree node and a condition

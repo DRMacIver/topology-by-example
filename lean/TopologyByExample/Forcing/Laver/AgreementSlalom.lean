@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Laver.AgreementNodeGeneric
-public import TopologyByExample.Forcing.Proper.LaverPureFusion
+public import TopologyByExample.Forcing.Laver.PureFusion
 
 /-!
 # Avoidance of slaloms after one Laver step

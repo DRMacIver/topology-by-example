@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CanjarQSet.Model
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.HechlerQSet.Model
 import TopologyByExample.Forcing.JointProfiles.CreatureQSets

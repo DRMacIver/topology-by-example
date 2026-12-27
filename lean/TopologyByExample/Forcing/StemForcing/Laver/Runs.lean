@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.StemForcing.Laver.Reading
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.Internal.PairSelector
 import TopologyByExample.Forcing.Internal.Reachability
-import TopologyByExample.Forcing.Proper.LaverDecision
+import TopologyByExample.Forcing.Laver.Decision
 
 /-!
 # Fusion for Laver forcing along definable steps

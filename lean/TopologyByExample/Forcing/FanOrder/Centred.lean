@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.FanOrder.Basic
 public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.Proper.LaverDecision
+public import TopologyByExample.Forcing.Laver.Decision
 public import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!

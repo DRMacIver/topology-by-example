@@ -13,7 +13,7 @@ import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PowerCollapse.Sequences
-import TopologyByExample.Forcing.Proper.LaverDecision
+import TopologyByExample.Forcing.Laver.Decision
 
 /-!
 # Uncountable `Q`-sets when the tower number is large
