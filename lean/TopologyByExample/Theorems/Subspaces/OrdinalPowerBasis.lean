@@ -38,6 +38,7 @@ variable {Y : Type*} [TopologicalSpace Y] {e : Y → ℕ → Ω} {F : ℕ → Se
 
 namespace OrdinalPower
 
+/-- The order topology on the countable ordinals used to index the club cuts. -/
 noncomputable local instance ordinalTopology : TopologicalSpace Ω :=
   Preorder.topology Ω
 

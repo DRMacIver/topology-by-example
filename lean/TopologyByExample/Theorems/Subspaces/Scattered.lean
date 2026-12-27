@@ -158,7 +158,7 @@ private theorem all_points [CorsonCompactSpace X] [h : ScatteredSpace X] :
     exact fun _ hx _ hy ↦ subsingleton_singleton (sub hx) (sub hy)
 
 omit [ZeroDimensionalSpace X] in
-private theorem embedding [T2Space X] (h : Separates (univ : Set X)) :
+private theorem embedding (h : Separates (univ : Set X)) :
     ∃ (Γ : Type u) (e : X → Γ → ℝ), IsEmbedding e ∧
       (∀ x, {i | e x i ≠ 0}.Finite) ∧ ∀ x i, e x i = 0 ∨ e x i = 1 := by
   classical
