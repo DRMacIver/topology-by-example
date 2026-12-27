@@ -117176,7 +117176,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 71, p. 173",
       "axioms_or_forcing_note": "ZFC (topological structure of H(P))",
-      "status_notes": "Open in ZFC as of 2026. Asks whether the composant-preserving homeomorphisms of the pseudo-arc are dense in H(P). Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Codenotti and M. Lupini, 'Two generators for the homeomorphism group of the pseudo-arc', Zenodo preprint v2, 21 Nov 2026, DOI 10.5281/zenodo.24425262 (no arXiv id): Theorem B (thm:stable, the stable subgroup S is dense in H(P)); caveat: unrefereed preprint; not yet formalised here.",
+      "status_notes": "Yes in ZFC. The verified proof interpolates homeomorphisms on the parts of a high Whitney level and controls both maps and inverses. It proves setwise preservation of all composants. A. Codenotti and M. Lupini, Two generators for the homeomorphism group of the pseudo-arc, Zenodo preprint v2, DOI 10.5281/zenodo.24425262, report the positive answer. The formal proof uses a direct chain argument informed by the public abstracts and does not require the stronger stable subgroup theorem.",
       "rank": 4038,
       "id": "TBE-OP-4044"
     },
