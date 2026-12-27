@@ -302,7 +302,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Open Coloring Axiom",
         group="C: Forcing axioms",
         forcing_sentence="ocaSentence",
-        forcing_module="TopologyByExample.Forcing.Examples.OCAFull",
+        forcing_module="TopologyByExample.Forcing.Examples.OCADefs",
         lean_prop="TopologyByExample.SetTheory.OCA",
         patterns=(r"\bOCA\b", r"Open Coloring Axiom", r"Open Colouring Axiom"),
     ),
