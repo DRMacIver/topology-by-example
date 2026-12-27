@@ -1067,6 +1067,18 @@
   url: https://arxiv.org/abs/math/9803167v1
   notes: Section, example and page references use the first arXiv version.
 
+- id: van-douwen-przymusinski-1980-separable
+  kind: reference
+  authors: [E. K. van Douwen, T. C. Przymusiński]
+  title: Separable extensions of first countable spaces
+  year: 1980
+  journal: Fundamenta Mathematicae
+  volume: '105'
+  number: '2'
+  pages: '147–158'
+  doi: 10.4064/fm-105-2-147-158
+  url: https://doi.org/10.4064/fm-105-2-147-158
+
 - id: balogh-1996-dowker
   kind: reference
   authors: [Zoltán T. Balogh]
