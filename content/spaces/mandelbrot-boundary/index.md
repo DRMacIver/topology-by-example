@@ -28,3 +28,5 @@ Both its [fundamental group](results/fundamental-group.md) and its
 On the real axis it contains a [Cantor set of transcendental cut points](results/transcendental.md).
 Every connected subset of $B$ is [locally connected](results/hereditary.md),
 even when it is not closed.
+The parameters giving a connected Julia set which fails to be locally
+connected have [closure exactly $B$](results/julia-connectivity.md).

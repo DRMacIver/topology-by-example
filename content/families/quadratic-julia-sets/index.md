@@ -5,6 +5,11 @@ conditions:
   - id: bounded
     statement: '$c\in M$'
     lean: 'c ∈ TopologyByExample.mandelbrotSet'
+  - id: cremer
+    statement: '$f_c$ has a Cremer cycle'
+    lean: 'c ∈ TopologyByExample.quadraticCremerSet'
+    implies: [bounded, noninterval]
+    implies_proof: 'by first | exact TopologyByExample.quadraticCremerSet_subset_mandelbrotSet h_cremer | intro h; subst c; exact TopologyByExample.not_locallyConnectedSpace_juliaSet_of_cremer h_cremer TopologyByExample.locallyConnectedSpace_juliaSet_neg_two'
   - id: escaping
     statement: '$c\notin M$'
     lean: 'c ∉ TopologyByExample.mandelbrotSet'
@@ -70,6 +75,10 @@ The **quadratic Julia set** $J_c=\partial K_c$ has the plane subspace topology.
 Write $M$ for the [Mandelbrot set](../../spaces/mandelbrot-set/index.md),
 the parameters for which $0\in K_c$.
 
+A *Cremer cycle* is the orbit of a point $z\in J_c$ for which $f_c^p(z)=z$
+for some $p\ge1$ and the multiplier $(f_c^p)'(z)$ has modulus one and is
+of infinite multiplicative order.
+
 ## Description
 
 These [compact sets](values/compact.md) are
@@ -83,3 +92,6 @@ is nonempty and connected. For a locally connected $J_c$, a disconnected interio
 [uncountable first homology](results/groups.md), even with rational coefficients.
 Whenever $J_c$ is locally connected, the same holds for
 [every connected subset](results/hereditary.md) of $J_c$.
+For a [Cremer cycle](../../spaces/quadratic-julia-cremer/index.md) the Julia set
+is connected and fails to be locally connected. In this case a countable
+union of paths [misses a dense set](results/paths.md).

@@ -29,3 +29,5 @@ Each component has [one centre](results/unique-centre.md). The components of $0$
 $-1$ are the [main cardioid](results/cardioid.md) and a
 [round disc](results/period-two.md), respectively.
 Topologically $U$ is a [countably infinite disjoint union of planes](results/planes.md).
+On each component boundary [return multipliers](results/multipliers.md)
+give a circle coordinate, and the [Cremer parameters](results/cremer.md) are residual.

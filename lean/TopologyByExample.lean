@@ -2360,6 +2360,7 @@ public import TopologyByExample.Spaces.Mandelbrot.BoundaryTopology
 public import TopologyByExample.Spaces.Mandelbrot.Coding
 public import TopologyByExample.Spaces.Mandelbrot.Components
 public import TopologyByExample.Spaces.Mandelbrot.Connected
+public import TopologyByExample.Spaces.Mandelbrot.CremerAccumulation
 public import TopologyByExample.Spaces.Mandelbrot.Cuts
 public import TopologyByExample.Spaces.Mandelbrot.Hyperbolicity
 public import TopologyByExample.Spaces.Mandelbrot.JordanRegions
@@ -5918,6 +5919,10 @@ public import TopologyByExample.Theorems.ComplexDynamics.QuadraticParameterExamp
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticJordan
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticNeutral
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticParabolic
+public import TopologyByExample.Theorems.ComplexDynamics.QuadraticPathImages
+public import TopologyByExample.Theorems.BackwardLocalConnectivity
+public import TopologyByExample.Theorems.ExpandingInjections
+public import TopologyByExample.Theorems.FrontierParameters
 public import TopologyByExample.Theorems.PlaneTopology.JordanConformalExtension
 public import TopologyByExample.Theorems.CurveGroups
 public import TopologyByExample.Theorems.HawaiianEarringGroups

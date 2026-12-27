@@ -36,3 +36,5 @@ A single [exterior](../mandelbrot-exterior/index.md) coordinate gives access to 
 of the [boundary](../mandelbrot-boundary/index.md). The number of directions of approach
 along [external rays](../mandelbrot-boundary/results/rays.md) detects precisely
 [which boundary points disconnect $M$](../mandelbrot-boundary/results/accesses.md).
+The parameters giving a locally connected Julia set have
+[closure exactly $M$](results/julia-connectivity.md).

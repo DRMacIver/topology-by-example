@@ -84,6 +84,14 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   shift conjugacy for escaping parameters, local connectivity for finite
   critical orbits, the quarter-disc theorem and the partition by the number
   of bounded complementary domains.
+* [CremerBoundaries](TopologyByExample/Spaces/Mandelbrot/CremerBoundaries.lean)
+  extends the multiplier coordinate to each component boundary and locates
+  a residual set of Cremer parameters there.
+  [CremerAccumulation](TopologyByExample/Spaces/Mandelbrot/CremerAccumulation.lean)
+  identifies the closure of this locus with the Mandelbrot boundary.
+  [QuadraticPathImages](TopologyByExample/Theorems/ComplexDynamics/QuadraticPathImages.lean)
+  shows that a countable family of paths in a Julia set which fails to
+  be locally connected misses a dense subset.
 * [PlaneTopology](TopologyByExample/Theorems/PlaneTopology/) develops
   conformal boundary extension, Torhorst's theorem, monotone retractions
   and the relation between external accesses and components after deletion.

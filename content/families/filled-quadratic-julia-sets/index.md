@@ -5,6 +5,11 @@ conditions:
   - id: bounded
     statement: '$c\in M$'
     lean: 'c ∈ TopologyByExample.mandelbrotSet'
+  - id: cremer
+    statement: '$f_c$ has a Cremer cycle'
+    lean: 'c ∈ TopologyByExample.quadraticCremerSet'
+    implies: [bounded, noninterval]
+    implies_proof: 'by first | exact TopologyByExample.quadraticCremerSet_subset_mandelbrotSet h_cremer | intro h; subst c; exact TopologyByExample.not_locallyConnectedSpace_juliaSet_of_cremer h_cremer TopologyByExample.locallyConnectedSpace_juliaSet_neg_two'
   - id: escaping
     statement: '$c\notin M$'
     lean: 'c ∉ TopologyByExample.mandelbrotSet'
@@ -63,6 +68,10 @@ with the plane subspace topology. Its boundary is the
 Write $M$ for the [Mandelbrot set](../../spaces/mandelbrot-set/index.md)
 of parameters for which $0\in K_c$.
 
+A *Cremer cycle* is the orbit of a point $z\in J_c$ for which $f_c^p(z)=z$
+for some $p\ge1$ and the multiplier $(f_c^p)'(z)$ has modulus one and is
+of infinite multiplicative order.
+
 ## Description
 
 The filled sets are [compact](values/compact.md). The orbit of $0$ determines
@@ -71,3 +80,5 @@ the [full shift on two symbols](results/shift.md). When $J_c$ is locally connect
 $K_c$ is a [retract of the plane](results/retract.md).
 It is a [closed disc precisely when $J_c$ is a circle](results/closed-disc.md).
 The [number of components of its interior](results/components.md) is zero, one or infinite.
+The [Cremer examples](../../spaces/filled-quadratic-julia-cremer/index.md)
+are connected and fail to be locally connected.
