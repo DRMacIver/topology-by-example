@@ -24,8 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureMarks
 
-open TransitiveModel TreePoset CaptureFormula CaptureIteration
-open CaptureCanonical (definable)
+open TransitiveModel TreePoset CaptureFormula
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
   {A B C D E F H I J K L R S T U X Y Z : ZFSet.{u}}

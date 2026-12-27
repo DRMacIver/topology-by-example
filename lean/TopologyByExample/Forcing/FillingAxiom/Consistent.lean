@@ -39,7 +39,7 @@ namespace Filling
 
 section Syntax
 
-open PureDelta0 SparseAgreementIn
+open PureDelta0
 
 private theorem fills_def (o w f : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ FillsAt T (ρ o) (ρ w) (ρ f)) :=

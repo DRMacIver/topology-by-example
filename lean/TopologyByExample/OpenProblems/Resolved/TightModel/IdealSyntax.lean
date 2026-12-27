@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.StationaryIdeal
 
-open PureDelta0 SparseAgreementIn
+open PureDelta0
 
 /-- Finiteness with ω supplied as a parameter. -/
 def FiniteAt (T : Set ZFSet.{u}) (w a : ZFSet.{u}) : Prop :=

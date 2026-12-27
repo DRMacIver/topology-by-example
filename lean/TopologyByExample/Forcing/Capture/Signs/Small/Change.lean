@@ -34,7 +34,7 @@ open CaptureVertices Partition
 
 variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
 
-open CaptureGuides Program
+open CaptureGuides
 
 variable {W π Ω α β : ZFSet.{u}} {p q : ZFSet.{u} → ZFSet.{u}}
 

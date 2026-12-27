@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Unpredictable
 
-open TransitiveModel ProperIteration DiamondModels TreePoset Runs CanjarIteration
+open TransitiveModel ProperIteration DiamondModels TreePoset Runs
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {ψ x y s n i j c d z : ZFSet.{u}}
 

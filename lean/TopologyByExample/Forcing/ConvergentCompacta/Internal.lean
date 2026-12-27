@@ -65,7 +65,7 @@ end Principle
 
 section Sentence
 
-open PureDelta0 MillerSyntax SparseAgreementIn
+open PureDelta0 MillerSyntax
 
 private def TraceAt (w O e h W j : ZFSet.{u}) : Prop :=
   ∀ γ ∈ O, ∀ η ∈ γ, ZFSet.pair j η ∈ W → ∀ n ∈ w, ZFSet.pair (ZFSet.pair γ η) n ∈ e →

@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.NamedOrder
 
-open TransitiveModel ProperIteration StageReflect CanjarIteration
+open TransitiveModel ProperIteration CanjarIteration
 
 /-! ### Tuples -/
 

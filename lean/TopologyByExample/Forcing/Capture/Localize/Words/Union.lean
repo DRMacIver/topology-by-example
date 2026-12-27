@@ -31,8 +31,7 @@ namespace TopologyByExample.Forcing.CaptureWords
 
 open TransitiveModel CaptureTraces
 
-open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureStart
-open CaptureLists (Names)
+open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing

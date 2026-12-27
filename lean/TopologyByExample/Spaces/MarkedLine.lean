@@ -207,7 +207,6 @@ inductive Carrier (D : Pattern)
   /-- A point in the attached space. -/
   | tip (y : D.Y)
 
-open Carrier
 
 variable (D : Pattern)
 

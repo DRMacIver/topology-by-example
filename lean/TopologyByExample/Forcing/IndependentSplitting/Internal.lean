@@ -205,7 +205,7 @@ end Principle
 
 section Sentence
 
-open PureDelta0 MillerSyntax SparseAgreementIn
+open PureDelta0 MillerSyntax
 
 /-- The function `e` maps each `γ ∈ O` injectively to the numbers. -/
 def IndexAt (w O e : ZFSet.{u}) : Prop :=

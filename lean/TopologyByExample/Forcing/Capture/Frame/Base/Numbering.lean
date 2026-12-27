@@ -32,7 +32,7 @@ namespace Trace
 
 variable {S B A x y : ZFSet.{u}}
 
-open PartitionForcing CreatureQSet
+open PartitionForcing
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]

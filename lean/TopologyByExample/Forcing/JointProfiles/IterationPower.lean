@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel ProperIteration ProperPreservation
+open TransitiveModel ProperIteration
 
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
 

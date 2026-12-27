@@ -32,7 +32,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 namespace Pruning
 
-open CaptureFrame CaptureVertices CaptureRank CaptureTraces
+open CaptureVertices CaptureRank CaptureTraces
 
 variable {H E f m A C t d x y : ZFSet.{u}}
 

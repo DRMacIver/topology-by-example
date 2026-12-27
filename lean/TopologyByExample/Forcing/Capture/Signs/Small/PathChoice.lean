@@ -31,7 +31,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 namespace Pruning
 
-open CaptureFrame CaptureTraces
+open CaptureTraces
 
 variable {H E t : ZFSet.{u}} {L : ZFSet.{u} → ZFSet.{u} → Prop}
   {G J : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} {e : ℕ → ZFSet.{u}}

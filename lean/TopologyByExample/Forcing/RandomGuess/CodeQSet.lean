@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomGuess.IsGround
 
-open TransitiveModel PartitionForcing PartitionTight CreatureQSet CreatureModel CreatureTower
+open TransitiveModel PartitionForcing PartitionTight CreatureQSet
 open Encodable
 open BoundedQSet (IsAlmostDisjoint)
 

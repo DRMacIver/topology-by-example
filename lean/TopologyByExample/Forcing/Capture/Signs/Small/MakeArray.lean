@@ -29,7 +29,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 namespace Germ
 
-open CaptureVertices Partition
+open Partition
 
 variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
 

@@ -97,7 +97,7 @@ sparse family is a code for a null set which contains the family. -/
 
 section Syntax
 
-open PureDelta0 MillerSyntax SparseAgreementIn
+open PureDelta0 MillerSyntax
 
 private def UniformityStatement : Body.{0} := fun M w κ P _ _ _ ↦
   ∃ X ∈ M, (X ⊆ P ∧ HasInjectionIn M X κ) ∧ ∀ F ∈ M, SparseAt M w P F →

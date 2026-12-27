@@ -3,12 +3,14 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-module
+module -- shake: keep-all
 
 public import TopologyByExample.Forcing.BoundedQSet.Formula
 public import TopologyByExample.Forcing.CreatureTower.Tower
+public import TopologyByExample.Forcing.Mathias.Pieces
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The forcing of a stage which prolongs a tower

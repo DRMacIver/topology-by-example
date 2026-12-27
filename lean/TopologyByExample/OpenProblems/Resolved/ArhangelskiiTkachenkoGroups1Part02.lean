@@ -265,7 +265,6 @@ Lucas Wiman (lucaswiman).
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp1916
 
 open Set Filter Topology TopologicalSpace
-open scoped Pointwise
 open TopologyByExample.OpenProblems TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 
 /-- A first-countable left `ω`-narrow group with jointly continuous multiplication is separable:
@@ -742,7 +741,7 @@ Lucas Wiman (lucaswiman).
 
 @[expose] public section
 
-open Set Filter Topology Cardinal Pointwise
+open Set Filter Topology Cardinal
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp3222
 
@@ -1460,7 +1459,7 @@ Lucas Wiman (lucaswiman).
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp4402
 
-open TopologyByExample.OpenProblems Topology Set Pointwise
+open TopologyByExample.OpenProblems Topology Set
 
 /-- Homogeneity transfers along a homeomorphism. -/
 theorem isHomogeneousSpace_of_homeomorph {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -2365,7 +2364,6 @@ Lucas Wiman (lucaswiman).
 noncomputable section
 
 open Set Filter Topology Cardinal
-open scoped Pointwise
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp2343
 

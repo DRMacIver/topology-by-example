@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.AvoidCoding
 
-open TransitiveModel Hechler Avoid BoundedQSet Filling
+open TransitiveModel Hechler Avoid BoundedQSet
 
 variable {x y s t c g W B : ZFSet.{u}}
 

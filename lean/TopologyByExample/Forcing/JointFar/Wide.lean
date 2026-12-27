@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FarRelationRows.Joint
 
-open TransitiveModel TreePoset SymmetricSystems
+open TransitiveModel TreePoset
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {A B C D H J R a b f k y ξ : ZFSet.{u}}

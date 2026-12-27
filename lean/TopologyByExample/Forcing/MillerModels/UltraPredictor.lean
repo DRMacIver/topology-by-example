@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel ProperPreservation PartitionForcing UltraLaver PPointLimit
+open TransitiveModel PartitionForcing UltraLaver PPointLimit
 
 namespace ProperIteration
 

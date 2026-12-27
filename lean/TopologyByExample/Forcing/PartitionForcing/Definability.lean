@@ -3,11 +3,13 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-module
+module -- shake: keep-all
 
 public import TopologyByExample.Forcing.Model.Functions
 public import TopologyByExample.Forcing.Model.Naturals
+public import TopologyByExample.Forcing.PPoint.Recursion
 public import TopologyByExample.Forcing.Poset.Basic
+public import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Definability of composite terms

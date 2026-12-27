@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.EfimovTree
 
-open TransitiveModel Book CccPrecaliber IndependentSplitting
+open TransitiveModel CccPrecaliber IndependentSplitting
 
 variable {N N' T : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N'] [TransitiveModel T]
   {H : Set ZFSet.{u}} {P R σ A E F Y c f p s t w x : ZFSet.{u}}

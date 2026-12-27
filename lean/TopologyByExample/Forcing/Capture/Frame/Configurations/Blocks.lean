@@ -25,7 +25,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureFrame
 
 open TransitiveModel CaptureVertices CaptureTraces
-open Capture.Trace (Domain Small)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {X m A P i j k : ZFSet.{u}}

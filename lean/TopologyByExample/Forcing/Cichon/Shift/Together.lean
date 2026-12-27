@@ -25,7 +25,7 @@ namespace TopologyByExample.Forcing.Reflection
 
 universe u
 
-open ZFSet TransitiveModel Cichon
+open ZFSet TransitiveModel
 
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] {θ : ZFSet.{u}}
 

@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.CapturePatterns
 
 open TransitiveModel
 
-open TreePoset (ctbl ctbl_mem mem_ctbl)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {D E F s t v w p q i j k : ZFSet.{u}}

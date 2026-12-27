@@ -24,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SubOstaszewski
 
-open TransitiveModel PPointLimit PartitionForcing NoNewReals
+open TransitiveModel PPointLimit PartitionForcing
 
 variable {w : ℕ∞} {M : CTM.{u}} {κ T : ZFSet.{u}} {S : CSIterSpec M κ}
 

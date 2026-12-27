@@ -34,7 +34,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 namespace Levels
 
-open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
+open Germ CaptureGuides CaptureVertices CaptureFrame Filter
 
 variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
   {R : ZFSet.{u} → Prop}

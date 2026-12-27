@@ -26,8 +26,8 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureWords
 
-open TransitiveModel CaptureTraces CaptureStart CaptureBorel CaptureLists
-open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
+open TransitiveModel CaptureTraces
+open CaptureEvents CapturePatterns
 open PartitionForcing
 open Filter (atTop)
 open Capture.Trace (Alphabet Budget)

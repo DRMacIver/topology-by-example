@@ -33,7 +33,6 @@ open NoNewReals (IsChain)
 
 open CaptureNoNew
 
-open CaptureFlow
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
   {M : CTM.{u}}

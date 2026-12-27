@@ -25,9 +25,8 @@ open FormulaMeta (term_singleton)
 
 open CaptureGuides
 
-open CaptureIteration CapturePatterns CaptureVertices
+open CaptureVertices
 open TreePoset (ctbl ctbl_mem mem_ctbl)
-open RandomGuess (checks checks_mem mem_checks)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}

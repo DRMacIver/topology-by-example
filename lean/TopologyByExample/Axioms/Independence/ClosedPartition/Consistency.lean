@@ -30,7 +30,7 @@ open Set Cardinal
 
 namespace TopologyByExample.Forcing.ClosedPartition
 
-open CantorTree CichonSyntax PureDelta0 SparseAgreementIn TransitiveModel
+open CantorTree CichonSyntax PureDelta0 TransitiveModel
 
 /-- The set-theoretic content of `PartitionIn` over a model with named parameters. -/
 private def Body : Set ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → ZFSet.{0} → Prop :=

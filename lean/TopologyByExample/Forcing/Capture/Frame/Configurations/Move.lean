@@ -23,7 +23,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureFrame
 
-open TransitiveModel CaptureVertices CaptureTraces
+open TransitiveModel CaptureVertices
 open Capture.Trace (Domain Small)
 
 universe v

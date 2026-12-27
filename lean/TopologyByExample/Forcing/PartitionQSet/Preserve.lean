@@ -26,7 +26,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionQSet
 
 open TransitiveModel PartitionTight BoundedQSet Encodable PPointLimit PartitionForcing
-  ProperIteration
 open LaverHitting (positive truth_positive positive_submodel)
 
 variable {M : CTM.{u}} {θ N C Ω B A e Y X : ZFSet.{u}} {G : Set ZFSet.{u}} {ℓ : Line.{u}}

@@ -32,7 +32,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SplittingColumns
 
-open TransitiveModel ProperIteration IndexedRows PartitionForcing TreePoset
+open TransitiveModel ProperIteration IndexedRows TreePoset
 
 section Rows
 

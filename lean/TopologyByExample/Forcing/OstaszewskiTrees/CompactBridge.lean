@@ -56,7 +56,7 @@ theorem ExistsCompactDenseSystem.existsCountablyCompactSubOstaszewskiSpace
 
 namespace Forcing.SubOstaszewski
 
-open NeighbourhoodSystem TransitiveModel
+open NeighbourhoodSystem
 
 /-- The model `M` contains a dense system of neighbourhoods on its `ω₁` in which every sequence of
 `M` has a cluster point. -/

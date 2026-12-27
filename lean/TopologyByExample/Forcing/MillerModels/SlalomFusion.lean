@@ -5,11 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Data.Set.Card
 public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 public import TopologyByExample.Forcing.Miller.Cone
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Approximating the values of a slalom above every node of a Miller tree

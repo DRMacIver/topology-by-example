@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.HighDiamond
 
-open PureDelta0 TransitiveModel SparseAgreementIn
+open PureDelta0 TransitiveModel
 
 /-- A sequence cofinal strictly below its cut. -/
 def Approachable (V : Set ZFSet.{u}) (w a : ZFSet.{u}) : Prop :=

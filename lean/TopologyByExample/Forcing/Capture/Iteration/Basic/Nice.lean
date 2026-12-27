@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel
 
-open CapturePatterns TreePoset
+open TreePoset
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {P : ForcingPoset V} {a b c X : ZFSet.{u}}

@@ -41,7 +41,7 @@ open CaptureTraces
 
 variable {H j C F W t η a : ZFSet.{u}}
 
-open CreatureQSet CaptureGuides CaptureStart CaptureFrame
+open CreatureQSet CaptureGuides CaptureFrame
 
 variable {M O : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel O]
 

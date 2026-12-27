@@ -25,10 +25,9 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel CaptureTraces PartitionForcing
+open TransitiveModel PartitionForcing
 open Filter (atTop)
 open Capture.Trace (Alphabet Budget)
-open CaptureVertices (graph)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {Y H F L S : ZFSet.{u}} {r c : ℕ → ℕ}

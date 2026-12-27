@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Runs
 
-open TransitiveModel CanjarIteration Hechler Narrow
+open TransitiveModel CanjarIteration Hechler
 
 /-- The pair `(a, U)` is a condition. -/
 @[expose] def TreeCond (w W E Φ S a U : ZFSet.{u}) : Prop :=

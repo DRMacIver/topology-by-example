@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CapturePatterns
 
-open TransitiveModel CaptureIteration CaptureTraces
+open TransitiveModel CaptureIteration
 
 variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool}
   {G : Set ZFSet.{u}} {D E i j p A T B : ZFSet.{u}}

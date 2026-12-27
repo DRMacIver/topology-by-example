@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel
 
-open CapturePatterns
 
 variable {M : CTM.{u}} {G H H' : Set ZFSet.{u}}
 variable {X B p q x y z : ZFSet.{u}}

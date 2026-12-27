@@ -33,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureFinal
 
-open TransitiveModel Elementary TreePoset FormulaMeta
+open TransitiveModel TreePoset FormulaMeta
 open CaptureFormula (uniform_check)
 
 /-- A set of pairs `A ⊆ T × Q.P` whose distinct comparable tree nodes carry incompatible

@@ -28,7 +28,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureEvents
 
 open TransitiveModel ForcingPoset CaptureVertices CaptureTraces CaptureFrame
-open CaptureIteration CaptureIteration.Plan CaptureLocate
+open CaptureIteration CaptureIteration.Plan
 
 variable {M : CTM.{u}} {C : Plan M.carrier true} {S X T U b m E i j f : ZFSet.{u}}
   {I : C.Iter f i} {J : C.Iter f j} {ha : Answers I J} {hi : i ⊆ j}

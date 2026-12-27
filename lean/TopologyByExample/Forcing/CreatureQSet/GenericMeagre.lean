@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CreatureQSet
 
-open TransitiveModel PartitionForcing PartitionForcing.Different
+open TransitiveModel PartitionForcing
 
 variable {K : Set ZFSet.{u}} [TransitiveModel K] {J T ν g i i' n s t z : ZFSet.{u}} {b : ℕ → ℕ}
 

@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SmallCompact
 
-open PureDelta0 SparseAgreementIn StationaryIdeal
+open PureDelta0 StationaryIdeal
 
 /-- A cover of X. -/
 def CoversAt (X B : ZFSet.{u}) : Prop := ∀ x ∈ X, ∃ U ∈ B, x ∈ U

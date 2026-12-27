@@ -34,8 +34,7 @@ open Set
 namespace TopologyByExample.TrivialGluing
 
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.FilterMiller
-open Forcing.Unpredictable Forcing.TrivialInPowerRows Forcing.PPointLimit Forcing.MillerReflect
-open Forcing.LaverHitting.Successor (stage)
+open Forcing.MillerReflect
 open TrivialAutomorphisms (ReflectsTo below pair_mem_below)
 open TopologyByExample.TrivialAutomorphisms (finite_iff st_rd)
 

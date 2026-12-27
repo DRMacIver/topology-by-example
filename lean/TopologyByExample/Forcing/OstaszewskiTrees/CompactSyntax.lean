@@ -21,7 +21,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SubOstaszewski
 
-open PureDelta0 SparseAgreementIn TransitiveModel NeighbourhoodSystem
+open PureDelta0 TransitiveModel NeighbourhoodSystem
 
 private def CompactAt (T : Set ZFSet.{u}) (w κ S : ZFSet.{u}) : Prop :=
   ∀ f ∈ T, ZFSet.IsFunc w κ f →

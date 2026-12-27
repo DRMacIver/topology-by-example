@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FarQSetRows
 
-open TransitiveModel RowHitting Hechler
+open TransitiveModel RowHitting
 
 /-- The row of `m` consists of the codes of `(m, 0)` and `(m, 1)`. -/
 @[expose] def pairRows (p : ZFSet.{u}) : ZFSet.{u} :=

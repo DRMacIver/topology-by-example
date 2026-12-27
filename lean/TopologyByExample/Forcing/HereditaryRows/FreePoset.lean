@@ -40,7 +40,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel IndependentSplitting
+open TransitiveModel
 
 /-- If the rows of `r` catch a family of subsets of a countable set, then the rows with index in an
 unbounded set cover some member of the family again and again. -/

@@ -28,7 +28,7 @@ namespace Plan
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
 variable {i j k f p q r A B T E X Y F Z d e w y z t a b : ZFSet.{u}}
 
-open CapturePatterns CaptureEvents
+open CapturePatterns
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
 /-- Every vertical slice of an injection into the second uncountable ordinal is

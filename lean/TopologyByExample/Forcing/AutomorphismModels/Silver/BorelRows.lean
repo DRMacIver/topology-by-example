@@ -43,7 +43,6 @@ namespace TopologyByExample.TrivialGluing
 open Forcing Forcing.TransitiveModel Forcing.ProperIteration Forcing.PartitionPromise
 open Forcing.PartitionForcing.Different Forcing.TrivialInPowerRows Forcing.Silver
 open Forcing.CreatureModel Forcing.RowHitting Forcing.TrivialMiller
-open TopologyByExample.Forcing.BranchingTower
 open Forcing.RandomPoint Forcing.LaverHitting
 
 /-- The values in the last model, if the iterand `C` has the one-step properties for the points of

@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Choice
+public import TopologyByExample.Forcing.Boolean.Definable
 public import TopologyByExample.Forcing.Boolean.Language
+public import TopologyByExample.Forcing.FormulaMeta.Apply
+public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 public import TopologyByExample.Forcing.FormulaMeta.Forcing
 
 /-!

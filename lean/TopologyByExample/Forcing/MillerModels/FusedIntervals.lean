@@ -25,7 +25,7 @@ David R. MacIver.
 
 namespace TopologyByExample.Forcing.RandomGuess
 
-open PartitionTight CreatureQSet Encodable
+open PartitionTight Encodable
 open scoped ENNReal
 
 /-! ### Iteration of an arithmetical function -/

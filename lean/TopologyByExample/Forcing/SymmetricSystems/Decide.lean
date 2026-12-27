@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.SymmetricSystems
 
-open Forcing TransitiveModel CohenSymmetry
+open Forcing TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {a b c f g x y α : ZFSet.{u}}
 

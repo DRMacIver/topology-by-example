@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CaptureStages
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
 
-open CaptureCanonical CaptureCuts CaptureThreads
+open CaptureCanonical CaptureCuts
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
   {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G : Set ZFSet.{u}}

@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.UniverseProfile
 
-open TransitiveModel CoherentTree CoherentTree.IterationData
+open TransitiveModel CoherentTree
 
 /-- **The profile with large cardinal characteristics, no Souslin tree and no uncountable `Q`-set is
 consistent with a small splitting number and free or bounded sets.** -/

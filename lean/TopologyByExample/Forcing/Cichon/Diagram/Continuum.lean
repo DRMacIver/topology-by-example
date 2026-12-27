@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing
 
 universe u
 
-open Cardinal Preparation Thinning
+open Cardinal Preparation
 
 namespace Cichon
 

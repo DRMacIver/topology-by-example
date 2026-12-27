@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FilterMiller
 
-open TransitiveModel PartitionForcing ProperPreservation UltraLaver PPointLimit
+open TransitiveModel PartitionForcing UltraLaver PPointLimit
 
 section Numbers
 

@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.ProperIteration
 
-open TransitiveModel PPointLimit PartitionForcing RowHitting
+open TransitiveModel PPointLimit RowHitting
 
 /-- Totally proper posets preserve P-points. -/
 theorem _root_.TopologyByExample.Forcing.RowHitting.TotallyProper.preservesPPoints {N : CTM.{u}}

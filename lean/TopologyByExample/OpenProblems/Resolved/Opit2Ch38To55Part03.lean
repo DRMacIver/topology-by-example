@@ -1556,7 +1556,6 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology Filter TopologyByExample.OpenProblems.Opit2Ch38To55
-open scoped Pointwise
 
 namespace TopologyByExample.Glasner
 

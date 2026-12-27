@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureCanonical
 
-open TransitiveModel TreePoset CaptureFormula CaptureIteration
+open TransitiveModel TreePoset CaptureFormula
 open FormulaMeta (term_ran term_restrict u_isFunction)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}

@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.ShortMathias
 
-open TransitiveModel UniverseProfile TowerFamily CompactnessFails
+open TransitiveModel UniverseProfile CompactnessFails
 
 /-- The short iteration which alternates Hechler reals at limit stages with Mathias reals at the
 other stages. It is ccc, has size at most `ℵ₂` and preserves Souslin trees, and in each extension

@@ -31,7 +31,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureSymmetry
 
 open TransitiveModel TreePoset CapturePatterns CaptureHorizontal CaptureStart
-open CaptureIteration CaptureIteration.Plan
+open CaptureIteration
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {G : Set ZFSet.{u}}
 

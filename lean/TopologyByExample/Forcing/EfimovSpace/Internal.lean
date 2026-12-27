@@ -116,7 +116,7 @@ def RefinedSplittingIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
 
 /-! ### A sentence -/
 
-open PureDelta0 MillerSyntax SparseAgreementIn
+open PureDelta0 MillerSyntax
 
 private theorem dropAt_def (δ Z g u v q : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     DropAt (ρ δ) (ρ Z) (ρ g) (ρ u) (ρ v) (ρ q)) :=

@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Formula
+public import TopologyByExample.Forcing.CreatureModel.Interface
 public import TopologyByExample.Forcing.CreatureQSet.Class
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
+public import TopologyByExample.Forcing.PartitionForcing.Table
 
 /-!
 # Iterands which add an unsplit real and keep the ground reals unbounded

@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureTraces
 
-open TransitiveModel CaptureTraces CaptureStart CaptureVertices Filter
+open TransitiveModel CaptureTraces CaptureVertices Filter
 
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X n A I : ZFSet.{u}}

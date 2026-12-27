@@ -27,7 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.PointKept
 
 open TransitiveModel PartitionForcing PartitionForcing.Different CreatureQSet CreatureQSet.Params
-open MeasuredQSet RandomGuess PartitionTight Encodable ProperIteration Filter
+open MeasuredQSet RandomGuess PartitionTight Encodable Filter
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [TransitiveModel V]
   {D : Params M} {T Y H θ N P : ZFSet.{u}}

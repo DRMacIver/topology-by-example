@@ -239,7 +239,7 @@ This formalization was developed with OpenAI Codex (GPT-6) under the direction o
 @[expose] public section
 
 open Set Filter Function Topology MeasureTheory
-open scoped Pointwise ENNReal
+open scoped ENNReal
 open TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 
 namespace TopologyByExample.OpenProblems.Solutions.AbelianCompactGeneration

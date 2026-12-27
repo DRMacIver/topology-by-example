@@ -28,8 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FilterLaver.Iteration
 
-open TransitiveModel Mathias ProperIteration CoidealTree ProperPreservation
-open PartitionForcing.Different (Copy)
+open TransitiveModel Mathias ProperIteration CoidealTree
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {J a s t w w' x y z F G n k l : ZFSet.{u}}
 

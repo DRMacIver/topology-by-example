@@ -25,7 +25,7 @@ namespace TopologyByExample.Forcing.CaptureMixed
 
 open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
 
-open CaptureCanonical CaptureCuts CaptureThreads CaptureStages CaptureLift
+open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
   {M : CTM.{u}}
@@ -34,7 +34,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [Transitive
     α β γ δ κ θ σ τ : ZFSet.{u}}
   {t₀ : Presented R i}
 
-open CaptureMarks
 
 /-- Commuting a product test past the quotient. -/
 theorem keeps_after {N : CTM.{u}} {P Z B : ForcingPoset N.carrier}

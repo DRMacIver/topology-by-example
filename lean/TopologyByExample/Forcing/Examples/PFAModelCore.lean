@@ -738,11 +738,11 @@ theorem realize_isPfaStageTripleF {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Forced poset carrier name at stage `β` of the Laver-guided CS iteration `pfaIterSpec M κ f`. -/
 def pfaStageQP (M : Set ZFSet.{u}) [TransitiveModel M] (f β P le : ZFSet.{u}) : ZFSet.{u} :=
-  open Classical in if h : PFAStageGood M f β P le then h.2.choose else trivQP
+  open Classical in if h : PFAStageGood M f β le then h.2.choose else trivQP
 
 /-- Forced poset order name at stage `β` of the Laver-guided CS iteration `pfaIterSpec M κ f`. -/
 def pfaStageQle (M : Set ZFSet.{u}) [TransitiveModel M] (f β P le : ZFSet.{u}) : ZFSet.{u} :=
-  open Classical in if h : PFAStageGood M f β P le then h.2.choose_spec.choose else trivQle
+  open Classical in if h : PFAStageGood M f β le then h.2.choose_spec.choose else trivQle
 
 /-- Forced poset top-element name at stage `β` of `pfaIterSpec M κ f`. -/
 def pfaStageQone (M : Set ZFSet.{u}) [TransitiveModel M] (f β P le : ZFSet.{u}) : ZFSet.{u} :=

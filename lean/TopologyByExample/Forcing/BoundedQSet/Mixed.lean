@@ -3,13 +3,16 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-module
+module -- shake: keep-all
 
 public import TopologyByExample.Forcing.BoundedQSet.Slalom
 public import TopologyByExample.Forcing.BoundedQSet.Souslin
+public import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 public import TopologyByExample.Forcing.PartitionForcing.Test
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Forcings with two kinds of tasks

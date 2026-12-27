@@ -26,7 +26,7 @@ universe u v
 
 namespace TopologyByExample.Forcing.MeasureRep
 
-open TransitiveModel MeasureTheory FilterMiller CccPrecaliber
+open TransitiveModel MeasureTheory FilterMiller
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (m : MeasureRep.{u, v} M.carrier P)
 

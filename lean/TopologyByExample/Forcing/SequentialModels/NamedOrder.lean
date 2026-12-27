@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.NamedOrder
 
-open TransitiveModel PartitionForcing PartitionForcing.Different ProperIteration TreePoset
+open TransitiveModel PartitionForcing TreePoset
 
 /-! ### Orders on subsets of a set -/
 

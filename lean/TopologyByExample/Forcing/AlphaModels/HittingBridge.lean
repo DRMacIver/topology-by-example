@@ -71,7 +71,7 @@ public theorem SmallHittingSubfamiliesIn.univ_iff :
 
 namespace HittingSyntax
 
-open PureDelta0 SparseAgreementIn MillerSyntax LaverHitting
+open PureDelta0 MillerSyntax LaverHitting
 
 private def Hits (M : Set ZFSet.{0}) (w G : ZFSet.{0}) : Prop :=
   ∀ A ∈ M, InfiniteAt w A → ∃ B ∈ G, ∀ m ∈ w, ∃ i ∈ w, m ∈ i ∧ i ∈ A ∧ i ∈ B

@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel NullCodes Forcing.SplittingCompacta
+open TransitiveModel NullCodes
 
 /-- The set contains all pairs of a number and a set of smaller numbers. -/
 @[expose] def HasInitialPairs (K : ZFSet.{u}) : Prop :=

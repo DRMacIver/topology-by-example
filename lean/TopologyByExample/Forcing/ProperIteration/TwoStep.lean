@@ -38,7 +38,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FarRelationRows.Joint
 
-open TransitiveModel TreePoset ProperIteration RowHitting NoNewReals
+open TransitiveModel TreePoset ProperIteration RowHitting
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {Q : ForcedPosetData M P}
 

@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.PointKept
 
-open TransitiveModel PartitionForcing PartitionTight CreatureQSet PPointLimit Encodable
+open TransitiveModel PartitionForcing PartitionTight CreatureQSet Encodable
 open RandomGuess MeasuredQSet Filter
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {l : ℕ → ℕ} {x : ℕ → Bool} {e m a : ℕ}

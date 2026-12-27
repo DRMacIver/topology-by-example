@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureRecurrence
 
-open TransitiveModel CaptureVertices CaptureTraces CaptureEvents CaptureRank
+open TransitiveModel CaptureVertices CaptureTraces CaptureEvents
 
 variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V]
   {I X T A B C D E F H K x y z p q r t m n l s f α β γ : ZFSet.{u}}

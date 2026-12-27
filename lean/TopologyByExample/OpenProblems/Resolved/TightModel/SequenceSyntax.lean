@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SmallCompact
 
-open PureDelta0 SparseAgreementIn
+open PureDelta0
 
 /-- Strict increase of a map on the natural numbers. -/
 def IncreasingAt (w r : ZFSet.{u}) : Prop :=

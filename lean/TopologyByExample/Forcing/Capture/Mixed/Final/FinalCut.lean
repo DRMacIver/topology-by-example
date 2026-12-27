@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureFinal
 
-open TransitiveModel Elementary CaptureSymmetry CaptureMixed CaptureStages CaptureCuts TreePoset
+open TransitiveModel Elementary CaptureStages TreePoset
 
 variable {M : CTM.{u}}
 

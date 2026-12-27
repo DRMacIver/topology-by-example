@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.EfimovSpace
 
-open TransitiveModel IndependentSplitting Runs EfimovTree
+open TransitiveModel Runs EfimovTree
 
 /-- The models `V` and `W` have the same subsets of the ordinal `o`. -/
 private structure Same (V W : Set ZFSet.{u}) (o : ZFSet.{u}) : Prop where

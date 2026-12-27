@@ -40,7 +40,6 @@ under any self-map of `ℕ`. -/
 
 namespace Forcing
 
-open TransitiveModel
 
 /-- The function `F` from `p`, the power set of `w = ω`, to itself lifts an automorphism of the
 order modulo finite sets. -/
@@ -67,7 +66,6 @@ namespace NontrivialAutomorphismIn
 
 section Syntax
 
-open PureDelta0
 
 private theorem lifts_def (w p F : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ LiftsOrderAut (ρ w) (ρ p) (ρ F)) :=
@@ -104,7 +102,7 @@ end Syntax
 
 section Universe
 
-open Set UniverseCode
+open Set
 
 private noncomputable abbrev R := nat.pow
 

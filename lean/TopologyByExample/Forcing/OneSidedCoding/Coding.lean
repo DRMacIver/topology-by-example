@@ -33,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.OneSidedCoding
 
-open TransitiveModel PartitionForcing
+open TransitiveModel
 open BoundedQSet (Ev ev_iff Has Free IsCode IsTower tree has_tree tree_mem Has.mono Free.mono
   subset_of_has definable_has definable_free one_ne_empty)
 

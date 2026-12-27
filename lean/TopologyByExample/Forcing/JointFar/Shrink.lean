@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FarRelationRows.Joint
 
-open TransitiveModel TreePoset PPointLimit PartitionTight
+open TransitiveModel TreePoset PPointLimit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {E Z k B : ZFSet.{u}}
 variable {K O Q f z β θ : ZFSet.{u}} {σ : ZFSet.{u} → ZFSet.{u}}

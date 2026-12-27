@@ -25,7 +25,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureTransport
 
 open TransitiveModel CaptureVertices CaptureTraces
-open CaptureStart CaptureEvents
+open CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}

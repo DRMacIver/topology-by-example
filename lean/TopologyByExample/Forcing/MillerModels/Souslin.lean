@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel PartitionForcing
+open TransitiveModel
 
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}

@@ -1688,7 +1688,6 @@ Lucas Wiman (lucaswiman).
 noncomputable section
 
 open Set Filter Topology Cardinal Function Finsupp
-open scoped Pointwise
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp4160
 

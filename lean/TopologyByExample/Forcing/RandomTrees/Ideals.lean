@@ -41,7 +41,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomTrees
 
-open TransitiveModel PPointLimit TreePoset
+open TransitiveModel PPointLimit
 
 /-- All but finitely many elements of `x` belong to `y`. -/
 @[expose] def Almost (x y : ZFSet.{u}) : Prop := Set.Finite {a | a ∈ x ∧ a ∉ y}

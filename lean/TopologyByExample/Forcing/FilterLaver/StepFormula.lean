@@ -3,10 +3,12 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-module
+module -- shake: keep-all
 
+public import TopologyByExample.Forcing.CreatureTower.Formula
 public import TopologyByExample.Forcing.FilterLaver.StepPoset
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.FilterLaver.Internal
 
 /-!
 # One formula for the steps which fill families and prolong a tower

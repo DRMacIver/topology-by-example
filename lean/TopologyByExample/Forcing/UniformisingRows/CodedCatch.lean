@@ -38,7 +38,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel CanjarIteration
+open TransitiveModel
 
 variable {d : EscapeData.{u}} {I r E : ZFSet.{u}}
 

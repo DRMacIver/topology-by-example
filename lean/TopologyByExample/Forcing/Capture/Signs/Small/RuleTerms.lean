@@ -34,7 +34,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 namespace Rule
 
-open Germ Program TreePoset Levels CaptureFormula
+open Germ TreePoset CaptureFormula
 
 variable {Ω π A r s q w E Q c k Z Y δ J D : ZFSet.{u}}
 

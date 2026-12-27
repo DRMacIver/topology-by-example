@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CreatureQSet
 
-open TransitiveModel PartitionForcing ProperPreservation
+open TransitiveModel PartitionForcing
 
 /-- The function with index `l` in the family `x` avoids the relation `S` at the place `j`. -/
 def Misses (x l S j : ZFSet.{u}) : Prop :=

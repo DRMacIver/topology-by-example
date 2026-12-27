@@ -33,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.BoundedQSet
 
-open TransitiveModel PartitionForcing
+open TransitiveModel
 
 /-- The predicate holds for all but finitely many natural numbers. -/
 def Ev (P : ZFSet.{u} → Prop) : Prop :=

@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureLists
 
-open TransitiveModel CaptureVertices CaptureTraces CaptureFrame
+open TransitiveModel CaptureVertices CaptureTraces
 open PartitionForcing CaptureEvents
 open Capture.Trace (Alphabet Budget Numbering Large)
 open Filter (atTop)

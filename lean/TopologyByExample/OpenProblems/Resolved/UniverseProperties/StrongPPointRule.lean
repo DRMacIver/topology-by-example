@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.JointProfiles.StrongPPoint
+public import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Principles
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TranslatedPropertyRules

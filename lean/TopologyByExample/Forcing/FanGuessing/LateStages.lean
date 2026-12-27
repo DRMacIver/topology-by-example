@@ -38,7 +38,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Capturing
 
-open TransitiveModel StageReflect ProperIteration MillerReflect DiamondModels PureDelta0
+open TransitiveModel StageReflect ProperIteration MillerReflect PureDelta0
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 

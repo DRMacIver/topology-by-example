@@ -36,7 +36,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel Forcing.SplittingCompacta CanjarIteration
+open TransitiveModel CanjarIteration
 
 /-- What is needed of a model of `𝔠 = ℵ₂` to obtain random readings after adding `ℵ₃` random
 reals. -/

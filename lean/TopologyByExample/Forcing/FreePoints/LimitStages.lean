@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel ProperIteration StageReflect MillerReflect RowHitting UniverseProfile
+open TransitiveModel ProperIteration StageReflect MillerReflect
 
 /-- If the continuum hypothesis holds, then the poset adds an uncountable free set of points to
 every point family. -/

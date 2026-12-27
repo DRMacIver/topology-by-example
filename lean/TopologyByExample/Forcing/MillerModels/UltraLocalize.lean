@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.UltraLaver
 
-open TransitiveModel PPointLimit PartitionForcing ProperPreservation
+open TransitiveModel PPointLimit PartitionForcing
 
 variable {M V W : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V] {U X F T A : ZFSet.{u}}
 

@@ -21,9 +21,9 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureMixed
 
-open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
+open TransitiveModel PPointLimit TreePoset CaptureIteration
 
-open CaptureCanonical CaptureCuts CaptureThreads CaptureStages CaptureLift
+open CaptureCuts CaptureThreads CaptureStages CaptureLift
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
   {M : CTM.{u}}

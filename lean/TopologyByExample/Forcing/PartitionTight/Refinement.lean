@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.PartitionTight
 
-open TransitiveModel PPointLimit PPointLimit.Setup CreatureQSet Encodable PartitionForcing
+open TransitiveModel PPointLimit CreatureQSet Encodable PartitionForcing
 
 variable {M : CTM.{u}} {κ β k r s a x x' O D U T C Ω B N t θ q : ZFSet.{u}} {S : CSIterSpec M κ}
   {hβ : β ∈ insert κ κ} {ℓ : Line.{u}} {w w₀ : Node}

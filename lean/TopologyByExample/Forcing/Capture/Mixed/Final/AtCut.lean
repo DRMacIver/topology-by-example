@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureFinal
 
-open TransitiveModel Elementary CaptureStages CaptureCanonical CaptureFormula
+open TransitiveModel CaptureStages CaptureCanonical CaptureFormula
   TreePoset ZFFormula FormulaMeta
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ K : ZFSet.{u}}

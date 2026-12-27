@@ -46,7 +46,7 @@ theorem RandomReadingsIn.continuumReadingsIn {T : Set ZFSet.{u}} [TransitiveMode
 
 section Syntax
 
-open PureDelta0 SparseAgreementIn
+open PureDelta0
 
 private def PowerAt (T : Set ZFSet.{u}) (w P : ZFSet.{u}) : Prop := ∀ x ∈ T, x ∈ P ↔ x ⊆ w
 

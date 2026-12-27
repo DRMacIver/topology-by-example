@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureRank
 
-open TransitiveModel CaptureVertices CaptureTraces
+open TransitiveModel CaptureVertices
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {I X m n l f g t A B C D σ α β γ : ZFSet.{u}}

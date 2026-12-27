@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing.CaptureBorel
 
 open TransitiveModel CaptureTraces
 
-open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureRecurrence
+open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 
 section
 

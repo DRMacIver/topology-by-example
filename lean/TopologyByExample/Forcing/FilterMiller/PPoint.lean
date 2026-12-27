@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FilterMiller
 
-open TransitiveModel PPointLimit
+open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {A B : ℕ → Pre → Prop} {p q r : Pre}
   {o s t : Finset ℕ} {i : ℕ} {U : ZFSet.{u}}

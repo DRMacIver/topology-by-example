@@ -30,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FarRelationRows
 
-open TransitiveModel ProperIteration CanjarIteration NamedOrder
+open TransitiveModel CanjarIteration
 
 /-- The function `f` from `o` to `p` is a chain for the relation `R`. -/
 def IsLongChain (o p R f : ZFSet.{u}) : Prop :=

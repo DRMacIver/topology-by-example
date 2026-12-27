@@ -33,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomGuess
 
-open TransitiveModel PartitionForcing PartitionTight CreatureQSet PPointLimit Encodable
+open TransitiveModel PartitionForcing PartitionTight CreatureQSet Encodable
 open scoped ENNReal
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {y : ℕ → Bool} {S : Set Str} {d : ZFSet.{u}}

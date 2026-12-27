@@ -33,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SubOstaszewski
 
-open TransitiveModel Runs CanjarIteration
+open TransitiveModel Runs
 
 variable {M : CTM.{u}} {B : Book M} {T : ZFSet.{u}}
 

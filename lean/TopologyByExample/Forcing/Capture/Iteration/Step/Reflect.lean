@@ -26,7 +26,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureStep
 
-open TransitiveModel CaptureTraces CaptureFrame CaptureBorel CaptureLists
+open TransitiveModel CaptureTraces CaptureLists
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureSucc
 open PartitionForcing
 open Capture.Trace (Alphabet Budget)

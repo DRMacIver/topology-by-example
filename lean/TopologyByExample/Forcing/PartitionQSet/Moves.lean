@@ -26,7 +26,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionQSet
 
 open TransitiveModel PartitionTight BoundedQSet Encodable PPointLimit PartitionForcing
-  ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {θ N C Ω B A e Y P D T l p p' U U' g g' H H' O : ZFSet.{u}}

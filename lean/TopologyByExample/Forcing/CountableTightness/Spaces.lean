@@ -34,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SpacePromise
 
-open TransitiveModel TreePoset FarRelationRows
+open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X U A : ZFSet.{u}}
 variable {a b c d f g i s t v x y z β γ : ZFSet.{u}}

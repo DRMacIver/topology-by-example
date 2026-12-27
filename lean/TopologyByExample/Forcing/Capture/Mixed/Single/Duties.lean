@@ -40,7 +40,6 @@ open NoNewReals (IsChain)
 
 open CaptureNoNew
 
-open CaptureFlow
 
 open CaptureMarks (Quiet Master product_relation_mem)
 open CapturePatterns (prod_compat)

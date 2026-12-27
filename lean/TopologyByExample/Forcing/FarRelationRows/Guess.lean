@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FarRelationRows
 
-open TransitiveModel ProperIteration StageReflect MillerReflect NamedOrder TreePoset
+open TransitiveModel ProperIteration StageReflect MillerReflect
 
 /-- The parameters of the bookkeeping: a function `W` which lists the elements of sets of small
 sets, a pairing function `e`, a function `i` for triples and a guessing sequence `g`. -/

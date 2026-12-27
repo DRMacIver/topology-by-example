@@ -1228,7 +1228,6 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Filter Topology TopologyByExample TopologyByExample.OpenProblems
 
 open TopologyByExample.OpenProblems.PearlTopologyProceedings2
-open scoped Pointwise
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp4036
 

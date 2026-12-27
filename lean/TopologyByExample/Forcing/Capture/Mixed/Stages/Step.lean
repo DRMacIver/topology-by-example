@@ -24,9 +24,9 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureStages
 
-open TransitiveModel TreePoset CaptureFormula CaptureIteration
+open TransitiveModel TreePoset CaptureIteration
 
-open CaptureCanonical CaptureCuts CaptureThreads
+open CaptureCuts CaptureThreads
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
   {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G : Set ZFSet.{u}}

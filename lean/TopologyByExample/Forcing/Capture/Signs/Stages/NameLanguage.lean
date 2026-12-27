@@ -175,7 +175,7 @@ end Core
 
 section Names
 
-open CaptureFrame CaptureTraces CaptureEvents ForcingPoset Program Language Walsh
+open CaptureFrame CaptureTraces ForcingPoset Program Language Walsh
 
 variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {θ N X S : ZFSet.{u}}
 

@@ -28,7 +28,6 @@ open NoNewReals (IsChain)
 
 open CaptureNoNew
 
-open CaptureFlow
 
 open NoNewReals (names mem_names)
 

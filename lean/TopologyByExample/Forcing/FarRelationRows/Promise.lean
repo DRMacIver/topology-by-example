@@ -23,7 +23,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FarRelationRows
 
-open TransitiveModel TreePoset
+open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k B : ZFSet.{u}}
 variable {A C F O W W' X δ ξ α β f g p : ZFSet.{u}}

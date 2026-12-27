@@ -35,7 +35,7 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {a b c d e f h i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
   {G G' J : Set ZFSet.{u}}
 
-open CaptureStages CaptureIteration ProperIteration CapturePairing CaptureAlignment CaptureFlow
+open CaptureStages CaptureIteration ProperIteration CapturePairing CaptureAlignment
 
 variable {Λ : Layout M} {κ : ZFSet.{u}}
 

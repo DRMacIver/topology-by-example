@@ -161,7 +161,7 @@ theorem Elementary.ForcingModel.eval_mem {G : Set ZFSet.{u}} (h : ForcingModel P
 
 namespace CaptureIteration.Plan
 
-open CaptureWide CapturePatterns CaptureProjection CaptureFrame CaptureSmall
+open CaptureWide CapturePatterns CaptureFrame CaptureSmall
 open CaptureSmall.Germ CaptureSmall.Program
 
 variable {C : Plan M.carrier true} {i j f s X T A x k : ZFSet.{u}} {I : C.Iter f i}

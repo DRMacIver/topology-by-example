@@ -159,7 +159,6 @@ end MonotoneFree
 
 namespace Forcing
 
-open TransitiveModel
 
 /-- The set `x` of natural numbers precedes `y` lexicographically: the least number in which they
 differ belongs to `y`. -/
@@ -186,7 +185,6 @@ order, or reverses it, is countable. -/
 
 section Syntax
 
-open PureDelta0
 
 private theorem lex_def (x y : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ LexPrecedes (ρ x) (ρ y)) :=
@@ -226,7 +224,7 @@ end Syntax
 
 section Universe
 
-open UniverseCode MonotoneFree
+open MonotoneFree
 
 private noncomputable abbrev R := nat.pow
 private noncomputable abbrev C := R.pairs R

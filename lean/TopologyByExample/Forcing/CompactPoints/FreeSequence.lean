@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CompactPoints
 
-open FarRelationRows TransitiveModel TreePoset ProperIteration
+open FarRelationRows TransitiveModel TreePoset
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k I : ZFSet.{u}}
 variable {W b p α β ξ : ZFSet.{u}}
