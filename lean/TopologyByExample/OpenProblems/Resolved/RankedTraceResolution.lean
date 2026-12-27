@@ -39,7 +39,9 @@ theorem op8530 : FrontierMined.Curated100Frontier8530 :=
 theorem op8439 : FrontierMined.Curated100Frontier8439 := by
   obtain ⟨cdh, hs, hn⟩ := ascending onto
   refine ⟨Space (Graded.forget grading), inferInstance, cdh, hs, fun _ ↦ hn ?_⟩
-  have := cdh.toSeparableSpace
+  have := hs.out univ
+  have h := Homeomorph.Set.univ (Space (Graded.forget grading))
+  have := h.surjective.denseRange.separableSpace h.continuous
   exact lindelofSpace_of_separableSpace_of_metacompactSpace
 
 end TopologyByExample.OpenProblems.Resolved.RankedTraces

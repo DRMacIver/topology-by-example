@@ -58,6 +58,6 @@ theorem order (A : Set X) :
         IsOpen (NowhereDenseRefinement.forget ⁻¹' A)) ∧
       (#X ≤ κ → (IsOpen (toBase (J := ideal X κ) ⁻¹' A) ↔
         IsOpen (NowhereDenseRefinement.forget ⁻¹' A))) :=
-  ⟨fun h ↦ h.preimage continuous_toBase, monotone, into_alpha, fun h ↦ at_full h⟩
+  ⟨fun h ↦ h.preimage continuous_toBase, fun h ↦ monotone h, into_alpha, fun h ↦ at_full h⟩
 
 end TopologyByExample.ThinDeletion
