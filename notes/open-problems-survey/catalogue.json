@@ -67384,11 +67384,11 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Szeptycki–Yajima, Covering Properties, Problem 3.3, p. 803",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution, Theorem 4.1) constructed under CH a regular non-D space whose countable power is hereditarily Lindelof; the open question is its consistency with ZFC. Strengthens the hypothesis of the regular Lindelöf D-space problem to hereditary Lindelöfness of the countable power X^N.",
+      "status_notes": "Half solved. Under diamond, and already under CH, there is a zero-dimensional non-D space whose countable power is hereditarily Lindelöf, with a Lean proof here. Tsaban announced these results without proof (arXiv:2609.08039, version 2, Theorem 4.1, and version 3, Theorem 4.1). Whether it is consistent that every regular T₁ space with hereditarily Lindelöf countable power is a D-space remains open. That is the question in the source. The hypothesis strengthens that of the regular Lindelöf D-space problem.",
       "rank": 2265,
       "id": "TBE-OP-2265",
       "difficulty": "D4",
-      "difficulty_reason": "Consistency boundary on D-spaces: CH gives a counterexample (Tsaban 2026), leaving ZFC consistency open.",
+      "difficulty_reason": "Consistency boundary on D-spaces: CH gives a counterexample (announced by Tsaban 2026, proved here), leaving the consistency of the positive statement open.",
       "bounty": 60
     },
     {

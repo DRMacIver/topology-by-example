@@ -16,7 +16,7 @@ lean:
 references:
   - source: tsaban-2026-d-space-v2
     locator: 'Sections 2–4, especially Theorem 4.1'
-    note: 'Theorem 4.1 announces the strongly HFCw example under diamond. The construction with countable blocks of limits gives a proof.'
+    note: 'Section 3 constructs a hereditarily Lindelöf non-D space under diamond by a recursion with blocks of limits. Theorem 4.1 announces the strongly HFCw example without proof. The construction here extends that recursion to simultaneous patterns.'
 ---
 ## Definition
 

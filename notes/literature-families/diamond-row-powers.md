@@ -2,6 +2,8 @@
 
 In version 2 of Boaz Tsaban's *A solution of the D-space problem*,
 Theorem 4.1 announces a strongly HFCw non-D example under diamond.
+The proof of Theorem 1.1 there already uses blocks of limits and the
+same neighbourhood assignment.
 Version 3 announces the corresponding hereditary Lindelöf result
 under CH. The construction here uses the stronger guessing principle
 and gives the simultaneous pattern conclusion. It should be distinguished

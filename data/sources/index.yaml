@@ -2024,18 +2024,6 @@
     Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
     Locators refer to the linked manuscript.
 
-- id: tsaban-2026-d-space-v3
-  kind: reference
-  authors: [Boaz Tsaban]
-  title: A solution of the D-space problem
-  year: 2026
-  publisher: arXiv
-  url: https://arxiv.org/abs/2609.08039v3
-  notes: >-
-    Version 3 of 27 September 2026. Theorem 4.1 announces the hereditary
-    Lindelöf countable power example under CH. Theorem 4.4 states the
-    stronger pattern conclusion under diamond.
-
 - id: gruenhage-szeptycki-2011-game
   kind: reference
   authors: [Gary Gruenhage, Paul J. Szeptycki]
@@ -2100,7 +2088,10 @@
     results and renumbers them. Theorem 1.1 constructs under CH
     a zero-dimensional, regular, hereditarily Lindelöf subspace of 2^{ω₁} of
     cardinality ℵ₁ that is not a D-space, giving consistent negative answers to
-    TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297.
+    TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297. Theorem 4.1
+    announces, without proof, an example under CH whose countable power is
+    hereditarily Lindelöf. Theorem 4.4 announces the stronger pattern
+    conclusion under diamond.
 
 - id: yokoyama-2026-degroot-dual
   kind: reference

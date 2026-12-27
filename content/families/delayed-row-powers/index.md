@@ -13,7 +13,7 @@ lean:
   space: 'J → TopologyByExample.DelayedRows.Construction.Space C'
   module: TopologyByExample.Spaces.DelayedRowsSpace
 references:
-  - source: tsaban-2026-d-space-v3
+  - source: tsaban-2026-d-space
     locator: '§§2–5, especially Theorem 4.1'
     note: 'Theorem 4.1 announces the CH example. Delayed registration of tests gives a construction.'
   - source: gruenhage-szeptycki-2011-game
