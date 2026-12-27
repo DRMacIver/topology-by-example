@@ -63376,7 +63376,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 68, p. 60",
       "axioms_or_forcing_note": "Van Mill (2013) proves the unordered-pair theorem and reports a counterexample to strong 2-homogeneity.",
-      "status_notes": "Reported resolved negatively by van Mill (2013), On countably dense homogeneous spaces. The Lean theorem in TbeOp2122 proves the unordered-pair result.",
+      "status_notes": "Van Mill, On Countable Dense and n-homogeneity (2013), §6, pp. 867–868, gives a counterexample. Watson’s definition on pp. 59–60 requires the two assigned images, as in this statement. The theorem in TbeOp2122 treats unordered pairs.",
       "rank": 2122,
       "id": "TBE-OP-2122"
     },
