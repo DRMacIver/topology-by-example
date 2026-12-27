@@ -43,7 +43,6 @@ combinations:
   - [homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, compact, ~metrizable]
   - [homogeneous, ~bihomogeneous, ~uniquely-homogeneous, connected, metrizable]
   - [compact-open-homeo-group, ~strongly-2-homogeneous, finitely-many-orbits, countable-dense-homogeneous, connected, metrizable]
-  - [~torsion-homeomorphism-group, compact-open-homeo-group, ~strongly-locally-homogeneous, admits-topological-group-structure, ~compact, connected, ~metrizable]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
@@ -105,9 +104,18 @@ Can any of the following occur?
   fails strong $2$-homogeneity.
 * $X$ is strongly $2$-homogeneous and has continuous compact-open group
   operations, yet fails strong local homogeneity.
-* $X$ is noncompact, connected and nonmetrizable, has a homeomorphism of
-  infinite order and continuous compact-open group operations, and fails
-  strong local homogeneity.
+
+Products of uncountably many [incomparable Bernstein groups](../families/incomparable-bernstein-products/index.md)
+give noncompact connected groups with
+[continuous compact-open group operations](../families/incomparable-bernstein-products/values/compact-open-homeo-group.md)
+and [translations of infinite order](../families/incomparable-bernstein-products/values/not-torsion-homeomorphism-group.md).
+They have
+[no $G_\delta$ points](../families/incomparable-bernstein-products/results/singletons.md)
+and so are nonmetrizable. They
+[fail strong local homogeneity](../families/incomparable-bernstein-products/values/not-strongly-locally-homogeneous.md).
+The product of [continuum many factors](../spaces/bernstein-product-continuum/index.md)
+fails countable dense homogeneity, while the
+[larger product](../spaces/bernstein-product-full/index.md) satisfies it vacuously.
 
 The [splitting Bernstein subgroup of the plane](../spaces/splitting-bernstein-plane/index.md)
 answers a related question. It is a noncompact connected metrizable group with
