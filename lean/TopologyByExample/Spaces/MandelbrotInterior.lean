@@ -30,8 +30,8 @@ namespace TopologyByExample
 
 namespace MandelbrotInterior
 
-/-- Each interior component is a plane. This description holds even for
-a component without a periodic critical point. -/
+/-- Each interior component is a plane. The proof uses fullness of the
+parameter locus alone. -/
 theorem homeomorph_component (x : MandelbrotInterior) :
     Nonempty (connectedComponent x ≃ₜ ℂ) :=
   component_homeomorph_complex_of_open_full isOpen_interior
