@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Codes
 public import TopologyByExample.Forcing.Miller.Cone
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Internal.Selector
 
 /-!
 # Approximating the values of a slalom above every node of a Miller tree
@@ -226,6 +226,30 @@ theorem Table.exists_good (h : Table N W Y Δ) (hT : IsMillerTree N T) (hd : Dec
   subst heq
   exact hh.anti (hs _ (ZFSet.omega_succ hj)).subset
 
+/-- Choose the two outputs in succession, constraining the second selection
+to use the already chosen first value. -/
+private theorem select_two {X Y Z : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
+    (hx : X ∈ N) (hy : Y ∈ N) (hz : Z ∈ N) (hp : Definable3 N P)
+    (he : ∀ x ∈ X, ∃ y ∈ Y, ∃ z ∈ Z, P x y z) :
+    ∃ f ∈ N, ZFSet.IsFunc X Y f ∧ ∃ g ∈ N, ZFSet.IsFunc X Z g ∧
+      ∀ x ∈ X, P x (apply f x) (apply g x) := by
+  have h : Definable2 N (fun x y ↦ ∃ z ∈ Z, P x y z) :=
+    DefinablePred.bex_const trans hz (hp.reindex (fun | 0 => 1 | 1 => 2 | _ => 0))
+  obtain ⟨f, hf, hF, hall⟩ := exists_selector_of_definable hx hy h he
+  let Q (x z) := ∃ y ∈ Y, ZFSet.pair x y ∈ f ∧ P x y z
+  have hQ : Definable2 N Q := DefinablePred.bex_const trans hy
+    ((Delta0Pred.pair_mem_const trans nonempty hf 1 0).toDefinable.and
+      (hp.reindex (fun | 0 => 1 | 1 => 0 | _ => 2)))
+  have hex : ∀ x ∈ X, ∃ z ∈ Z, Q x z := by
+    intro x h
+    obtain ⟨z, hz, he⟩ := hall x h
+    exact ⟨z, hz, _, apply_mem_codomain hF h, pair_apply_mem (isFunction_of_isFunc hF)
+      ((dom_eq_of_isFunc hF).symm ▸ h), he⟩
+  obtain ⟨g, hg, hG, hh⟩ := exists_selector_of_definable hx hz hQ hex
+  refine ⟨f, hf, hF, g, hg, hG, fun x h ↦ ?_⟩
+  obtain ⟨y, -, hxy, he⟩ := hh x h
+  rwa [apply_eq_of_mem (isFunction_of_isFunc hF) hxy]
+
 /-- The finite sets and the functions controlling all nodes can be chosen in the model. -/
 theorem Table.select (h : Table N W Y Δ) (hS : S ∈ N)
     (hg : ∀ s ∈ finSeqs ZFSet.omega, Good N Y Δ s S) :
@@ -245,7 +269,7 @@ theorem Table.select (h : Table N W Y Δ) (hS : S ∈ N)
         ∀ w ∈ A, ∃ y ∈ B, ∀ j ∈ k, (j ∈ w ↔ j ∈ y) := by
       zfdef [definable1_isFiniteIn (M := N), definable_snoc (N := N)]
     exact this
-  exact MillerApprox.select_two (finSeqs_mem_of_mem omega_mem)
+  exact select_two (finSeqs_mem_of_mem omega_mem)
     (powersetIn_mem (powersetIn_mem omega_mem)) omegaFunsIn_mem hP fun s hs ↦
       let ⟨B, hB, hB', m, hm, hh⟩ := hg s hs
       ⟨B, hB, m, hm, hB', hh⟩

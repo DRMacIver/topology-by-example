@@ -77,7 +77,6 @@ theorem exists_laverTreeTest :
     poset := laverPoset
     leAt := fun N [_] ↦ LaverLeAt N
     le h := laverPoset_le_iff.mpr ⟨h.1, h.2.1, h.2.2.1⟩
-    refl h := LaverLeAt.refl (mem_laverP.mp h)
     test := exists_laverTreeTest.choose
     pure := exists_laverTreeTest.choose_spec.1
     test_iff := exists_laverTreeTest.choose_spec.2

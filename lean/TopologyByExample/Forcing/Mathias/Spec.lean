@@ -365,7 +365,6 @@ theorem mathiasIter_stage_hasAleph2CC (hCH : CHIn M.carrier)
   poset := mathiasPoset
   leAt N _ := LeAt N
   le h := h.le
-  refl h := LeAt.refl h
   test ρ := LeAtOn (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)
   pure := delta0_leAtOn 0 1 2 3 4
   test_iff {N} _ {_ _ _} hr ht := leAtOn_iff (trans (mathiasPoset N).P_mem hr)

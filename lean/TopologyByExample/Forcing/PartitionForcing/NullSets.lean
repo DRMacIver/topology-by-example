@@ -61,13 +61,6 @@ theorem seg_mem (x : ℕ → Bool) (n : ℕ) : seg.{u} x n ∈ rndBinSeqs :=
 theorem dom_seg (x : ℕ → Bool) (n : ℕ) : dom (seg.{u} x n) = zfNat n :=
   dom_eq_of_isFunc (rndOfFinBool_isFunc _)
 
-/-- Longer initial segments extend shorter ones. -/
-theorem seg_subset (x : ℕ → Bool) {m n : ℕ} (h : m ≤ n) : seg.{u} x m ⊆ seg x n := by
-  intro z hz
-  obtain ⟨a, -, b, -, rfl⟩ := ZFSet.mem_prod.mp ((rndOfFinBool_isFunc _).1 hz)
-  obtain ⟨i, rfl, rfl⟩ := (pair_mem_rndOfFinBool_iff _ _ _).mp hz
-  exact (pair_mem_rndOfFinBool_iff _ _ _).mpr ⟨⟨i, i.isLt.trans_le h⟩, rfl, rfl⟩
-
 /-- Each finite binary sequence is an initial segment of a point. -/
 theorem exists_seg {t : ZFSet.{u}} (ht : t ∈ rndBinSeqs.{u}) {n : ℕ} (hd : dom t = zfNat n) :
     ∃ x, seg x n = t := by
