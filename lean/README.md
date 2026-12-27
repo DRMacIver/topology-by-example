@@ -1604,7 +1604,17 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   paths.
 - `TopologyByExample/Theorems/CountableChainCondition.lean`: the countable chain condition;
   separable spaces satisfy it; continuous images and open subspaces inherit it.
-- `TopologyByExample/Theorems/BanachCK/`: Miljutin's theorem that `C(K, ℝ) ≃L C(ℕ → Bool, ℝ)` for every
+- [Banach and Fréchet spaces](../notes/banach-spaces/library.md). In
+  `TopologyByExample/Theorems/Banach/`, start with `Classification` for Banach spaces and
+  `General/Classification` for Fréchet spaces of arbitrary density. `General/Powers` classifies
+  Cartesian powers and `General/PowerMaps` compares embeddings, retracts and product absorption.
+  `CompactConvex`, `AndersonKadec` and `FrechetSpace` are the separable route through the Hilbert cube.
+  The [guide](../notes/banach-spaces/library.md) also covers closed embeddings, extension,
+  sequence spaces, weak compactness, duality, selections and group representations.
+- In `TopologyByExample/Theorems/BanachCK/`, `GeneralClassification` and `VectorClassification`
+  compare the homeomorphism types of supremum-norm function spaces. `BanachStone` treats linear
+  isometries and `PsiPowerTypes` compares linear, bi-Lipschitz and dual types of finite powers.
+  Miljutin's theorem gives `C(K, ℝ) ≃L C(ℕ → Bool, ℝ)` for every
   uncountable compact metrizable `K` (`Miljutin.lean`), an elementary write-up of the classical
   argument: complemented embeddings and the Pełczyński decomposition method (`Complemented.lean`,
   `Decomposition.lean`), the `c₀` calculus (`C0Sum.lean`, `OnePointProduct.lean`), functoriality

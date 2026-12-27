@@ -1,7 +1,9 @@
 # A compact model for Anderson–Kadec
 
-Here is the proposed proof. Each of the following steps needs its own
-verification.
+The proof is formalised in `Banach.CompactConvex`, `Banach.CompactModel`,
+`Banach.BoundaryMatch` and `Banach.AndersonKadec`. The
+[space results](../../../content/spaces/real-power/results/convex-bodies.md)
+include the extension to unbounded convex bodies.
 
 1. An infinite-dimensional compact convex set in a countable product of
    lines is a Hilbert cube. Choose independent measurements. For consecutive
@@ -24,9 +26,11 @@ verification.
    countable union of compacta by complete metrizability. Each such
    compactum is a Z-set. Indeed one can approximate the identity on
    finitely many measurements by a continuous map into the strict
-   epigraph, using convex selection. Move along a nonzero vector killed
-   by these measurements to reach the graph, with no further error on
-   the measurements or the height.
+   epigraph, using convex selection. The implementation weights the
+   measurements to form a compact operator into ℓ². Move along a unit
+   vector with sufficiently small image until the height agrees with
+   the convex function. The length of this move is bounded by twice
+   the height bound, so the additional error is arbitrarily small.
 4. To embed the compact model into that complement, fixing a prescribed
    compact subset there, use a variable error smaller than the distance
    to the fixed set. On the remaining open set choose a continuous lift
