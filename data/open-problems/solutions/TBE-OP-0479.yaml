@@ -1,0 +1,34 @@
+problem_id: TBE-OP-0479
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.MinimalPowers.op0479_of_noUniverse
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
+    points: 90
+    notes: >-
+      Every power is minimal when every countably complete ultrafilter is principal,
+      in particular in the absence of Grothendieck universes. The proof specializes
+      Dikranjan and Uspenskij, arXiv:2112.08488, Corollary 1.6(a), to countably
+      compact minimal abelian groups. It uses primary exponents, rationalization of
+      the discrete character group, and countable compactness on countable projections.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.MinimalPowers.op0479_not_of_supercompact
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+    points: 90
+    notes: >-
+      A nonprincipal countably complete ultrafilter yields an omega-bounded
+      minimal abelian subgroup of a power of the universal solenoid whose
+      countable power fails minimality. This proves the reverse implication of
+      the ZFC equivalence and realizes Corollary 1.6(b) of the same paper.
+      The negative consistency certificate is relative to a supercompact cardinal.

@@ -16890,7 +16890,7 @@
       "source_id": "qagt-v42n2-p75-dikranjan",
       "locator": "QAGT Vol. 42, No. 2 (2024), pp. 75-112",
       "axioms_or_forcing_note": "Dikranjan-Uspenskij (2023) linked infinite powers of countably compact minimal abelian groups to measurable cardinals.",
-      "status_notes": "Sensitive to large-cardinal assumptions (measurable cardinals); surveyed in Dikranjan-He-Peng (2024). Literature check 2026-12-09: reported independent of ZFC by D. Dikranjan and V. Uspenskij, Countably compact groups having minimal infinite powers, arXiv:2112.08488 (2021; preprint formatted for Proc. Amer. Math. Soc.), Abstract, Theorems A-C, Corollary 1.2, Corollary 1.5, Corollary 1.6(a),(b), pp. 1-5; full text audited; not yet formalised here.",
+      "status_notes": "Dikranjan and Uspenskij, Countably compact groups having minimal infinite powers, arXiv:2112.08488, Corollary 1.6(a),(b), pp. 4–5. The countably compact case is verified. The assertion is equivalent in ZFC to every countably complete ultrafilter being principal. In this case every power is minimal. A free countably complete ultrafilter yields an omega-bounded counterexample for the countable power. The two consistency arguments use the absence of Grothendieck universes and, on the negative side, a supercompact cardinal.",
       "rank": 479,
       "id": "TBE-OP-0479"
     },
