@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1407
+resolution: disproved
+points: 60
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IsolatedTwinSolution.op1407
+notes: >-
+  A ZFC counterexample to the implication with countable extent
+  of the space. Retain both points of each isolated reserved
+  pair and one over every other code. The resulting open subspace
+  of the modified paired Cantor patches is Tychonoff, locally
+  compact, first countable, countably paracompact and ultranormal.
+  The clopen relation of distinct points with equal codes gives
+  a zero-set diagonal. Selections from sets with uncountable
+  common projected closure give countable extent and force
+  continuous maps to separable metric spaces to identify all
+  but countably many pairs. The square contains a closed discrete
+  set of size continuum, outside the stronger extent hypothesis
+  of the positive theorem reported by Gruenhage.
