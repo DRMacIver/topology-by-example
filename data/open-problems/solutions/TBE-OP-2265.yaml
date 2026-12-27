@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2265
+resolution: consistent
+side: consistent_not
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+points: 30
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiamondRows.counterexample
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+notes: >-
+  Under Jensen’s diamond principle a subspace of the binary cube on ω₁
+  fails the D-property although every countable power is hereditarily
+  Lindelöf. This implication was announced by Tsaban (arXiv:2609.08039v2,
+  Theorem 4.1) without the proof of the simultaneous pattern step. Here
+  a block of limits realizes each compatible guess, and the tests on
+  later rows require infinitely many simultaneous matches. This gives
+  the negative consistency half of the Lean statement. It leaves open
+  the consistency of the universal assertion asked for in the source.
