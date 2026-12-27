@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3837
+resolution: proved
+points: 60
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RayPowerSolution.op3837
+notes: >-
+  Every space with a G-delta diagonal continuously injects into a
+  countable power of a closed-ray space. Well order the centres of
+  each cover and record the first member containing the given point.
+  The lexicographic order of the sequences has open strict final
+  rays, so its pullback is an alpha-left order. A Moore space has
+  the required diagonal. This proves the full ZFC assertion in
+  Arhangel'skii and Pearl, From Section 1.3, p. 123.
