@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticRepulsion
-import TopologyByExample.Theorems.ExpandingFamilies
+import TopologyByExample.Theorems.ComplexDynamics.MarkedRepulsion
 import TopologyByExample.Theorems.FiniteOrbits
 import TauCetiPlane.Analysis.Complex.Conformal.NormalFamilies
 
@@ -48,29 +48,9 @@ equicontinuity of its orbit in the parameter. -/
 theorem not_equicontinuousAt_quadraticOrbit_of_repelling {m p : ℕ} (hp : 0 < p)
     (hz : IsPeriodicPt (quadraticMap c) p ((quadraticMap c)^[m] 0))
     (hd : 1 < ‖deriv ((quadraticMap c)^[p]) ((quadraticMap c)^[m] 0)‖) :
-    ¬EquicontinuousAt (fun n : ℕ ↦ fun b ↦ (quadraticMap b)^[n] 0) c := by
-  intro he
-  let x (b : ℂ) := (quadraticMap b)^[m] 0
-  let F (b : ℂ) := (quadraticMap b)^[p]
-  rw [(hasDerivAt_quadraticSlope c _ p).deriv] at hd
-  obtain ⟨q, hq, hq'⟩ := exists_between hd
-  have hE : ∀ᶠ t : ℂ × ℂ × ℂ in 𝓝 (c, x c, x c),
-      q * dist t.2.1 t.2.2 ≤ dist (F t.1 t.2.1) (F t.1 t.2.2) := by
-    have h := (continuous_quadraticSlope p).norm.continuousAt (x := (c, x c, x c))
-    filter_upwards [h.eventually (lt_mem_nhds hq')] with t ht
-    simp only [F, dist_eq_norm, sub_iterate_quadraticMap, norm_mul]
-    exact mul_le_mul_of_nonneg_right (le_of_lt ht) (norm_nonneg _)
-  have hC : EquicontinuousAt (fun n : ℕ ↦ fun b ↦ (F b)^[n] (x b)) c := by
-    refine Metric.equicontinuousAt_iff_right.mpr fun ε hε ↦ ?_
-    filter_upwards [Metric.equicontinuousAt_iff_right.mp he ε hε] with b hb n
-    simpa only [F, x, iterate_add_apply, iterate_mul] using hb (p * n + m)
-  have hf := eventually_fixed_of_equicontinuousAt (F := F) (x := x) (a := c)
-    hq hz hE hC
-  obtain ⟨b, hb, hbx⟩ := dense_injective_quadraticOrbit.inter_nhds_nonempty hf
-  have : p + m = m := hb (show (quadraticMap b)^[p + m] 0 = (quadraticMap b)^[m] 0 by
-    rw [iterate_add_apply]
-    exact hbx)
-  omega
+    ¬EquicontinuousAt (fun n : ℕ ↦ fun b ↦ (quadraticMap b)^[n] 0) c :=
+  not_equicontinuousAt_markedOrbit_of_repelling (g := fun _ ↦ 0)
+    dense_injective_quadraticOrbit hp hz hd
 
 /-- Every Misiurewicz parameter belongs to the boundary of the Mandelbrot set. -/
 theorem quadraticMisiurewiczSet_subset_frontier :
