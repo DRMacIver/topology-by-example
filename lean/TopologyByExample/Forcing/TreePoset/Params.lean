@@ -64,23 +64,30 @@ theorem pureDelta0_nodes (i j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} �
     p = ZFSet.pair a F ∧ ∃ Z ∈ F, ∃ z ∈ Z, ∃ β s, z = ZFSet.pair β s ∧ ρ i ∈ s) :=
   .bex j (.bex_pair 0 (.bex 0 (.bex 0 (.bex_pair 0 (PureDelta0.mem (i + 7) 0)))))
 
-/-- A submodel containing the poset contains the set of nodes. -/
-theorem model_nodes_mem (h : Model V θ K) (hP : conds V ∈ K) : nodes V ∈ K := by
+/-- A submodel which contains a set of conditions containing every node contains the set of
+nodes. -/
+theorem model_nodes_mem_of_iff {C : ZFSet.{u}} (h : Model V θ K) (hP : C ∈ K)
+    (hC : ∀ c, c ∈ nodes V ↔ ∃ p ∈ C, ∃ a F, p = ZFSet.pair a F ∧
+      ∃ Z ∈ F, ∃ z ∈ Z, ∃ β s, z = ZFSet.pair β s ∧ c ∈ s) : nodes V ∈ K := by
   let U (x : ZFSet.{u}) := ZFSet.sUnion x
   have hU {x} (hx : x ∈ K) : U x ∈ K := h.sUnion_mem hx
   have hm := h.sep (hU (hU (hU (hU (hU (hU (hU hP))))))) (P := (· ∈ nodes V)) (pureDelta0_nodes 0 1)
-    [conds V] (by simpa using hP) fun _ _ ↦ mem_nodes_iff.symm
+    [C] (by simpa using hP) fun c _ ↦ (hC c).symm
   convert hm using 1
   ext c
   rw [ZFSet.mem_sep]
   refine ⟨fun h ↦ ⟨?_, h⟩, fun h ↦ h.2⟩
-  obtain ⟨p, hp, a, F, rfl, Z, hF, z, hz, β, s, rfl, hc⟩ := mem_nodes_iff.mp h
+  obtain ⟨p, hp, a, F, rfl, Z, hF, z, hz, β, s, rfl, hc⟩ := (hC c).mp h
   have hr (a b : ZFSet.{u}) : ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b := by
     rw [ZFSet.pair]; exact ZFSet.mem_pair.mpr (.inr rfl)
   have h2 (a b : ZFSet.{u}) : b ∈ ({a, b} : ZFSet.{u}) := ZFSet.mem_pair.mpr (.inr rfl)
   exact ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_,
     ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sUnion.mpr ⟨_,
       ZFSet.mem_sUnion.mpr ⟨_, hp, hr _ _⟩, h2 _ _⟩, hF⟩, hz⟩, hr _ _⟩, h2 _ _⟩, hc⟩
+
+/-- A submodel containing the poset contains the set of nodes. -/
+theorem model_nodes_mem (h : Model V θ K) (hP : conds V ∈ K) : nodes V ∈ K :=
+  model_nodes_mem_of_iff h hP fun _ ↦ mem_nodes_iff
 
 /-- A submodel containing a set contains the set of its finite subsets. -/
 theorem model_finSubsets_mem (h : Model V θ K) (hA : A ∈ K) : b3FinSubsetsIn V A ∈ K := by

@@ -426,8 +426,9 @@ private theorem exists_settledFam (hT : T ∈ V) (h : IsDenseSystemIn V T) (hf :
   let E := ZFSet.pairSep R K (conds V)
   have hKV := hK.elem.1
   have hE : E ∈ V := pairSep_mem (by unfold R; zfdef [hcle, hnb]) hKV conds_mem
-  have hEh : Handles V K E := fun z hz a F B hs ↦ by
-    by_cases hno : ∃ b G, ZFSet.pair (ZFSet.pair b G) B ∈ stages V K (Model.height V K) ∧
+  have hEh : Handles (treePoset V) K E := fun z hz a F B hs ↦ by
+    by_cases hno : ∃ b G, ZFSet.pair (ZFSet.pair b G) B ∈ stages (treePoset V) K
+        (Model.height V K) ∧
         CondLe (ZFSet.pair b G) (ZFSet.pair a F) ∧ CondLe (ZFSet.pair b G) p ∧ z ∈ ZFSet.omega
     · obtain ⟨b, G, hs', hle, hbp, hzω⟩ := hno
       obtain ⟨j, rfl⟩ := mem_omega_iff.mp hzω

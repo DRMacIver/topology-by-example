@@ -1708,9 +1708,6 @@ public import TopologyByExample.Forcing.GradedFull.Projection
 public import TopologyByExample.Forcing.GradedFull.Row
 public import TopologyByExample.Forcing.GradedFull.Rows
 public import TopologyByExample.Forcing.GradedFull.SmallCode
-public import TopologyByExample.Forcing.GradedFull.SmallFree
-public import TopologyByExample.Forcing.GradedFull.SmallFuse
-public import TopologyByExample.Forcing.GradedFull.SmallMaster
 public import TopologyByExample.Forcing.GradedFull.SmallMove
 public import TopologyByExample.Forcing.GradedFull.SmallPoset
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
