@@ -24,7 +24,8 @@ references:
 ---
 ## Definition
 
-Take a [Jones graph](../../families/jones-graphs/index.md) which is
+A *Jones group* is the connected graph of a discontinuous additive function
+$\mathbb R\to\mathbb R$, with addition from the plane. Take a [Jones graph](../../families/jones-graphs/index.md) which is
 a rational vector subspace of the plane and on which every pair
 of countable dense sets can be matched by a self-homeomorphism.
 The [construction by graph equations](../../families/jones-graphs/results/additive-cdh.md)
