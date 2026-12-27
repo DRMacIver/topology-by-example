@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0976
+resolution: consistent
+side: consistent_not
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LadderSystemSolution.op0976
+forcing_declaration: TopologyByExample.Forcing.squareOmegaOneConsistentWithZFC
+notes: >-
+  Under the closure-free square principle at ω₂, choose a stationary
+  set of ordinals of countable cofinality on which the square terms
+  have constant order type. For each term there is at most one
+  accumulation point in that set below its index. This permits
+  disjoint tails on every bounded family of ladders, so all subspaces
+  of size at most ℵ₁ of the ranked ladder space are metrizable and have
+  point-countable bases. Pressing down excludes a point-countable
+  basis for the whole space. This proves the negative consistency
+  direction for the catalogue assertion. The source asks for the
+  positive consistency direction, which remains open.

@@ -1006,6 +1006,19 @@
   notes: >-
     Contemporary Mathematics, volume 84. Bibliographic details checked on the
     title and copyright pages. The author is also commonly written Todorčević.
+- id: fuchino-et-al-2010-reflection
+  kind: reference
+  authors: [Sakaé Fuchino, István Juhász, Lajos Soukup, Zoltán Szentmiklóssy, Toshimichi Usuba]
+  title: Fodor-type Reflection Principle and reflection of metrizability and meta-Lindelöfness
+  year: 2010
+  journal: Topology and its Applications
+  volume: '157'
+  number: '8'
+  pages: '1415–1429'
+  doi: 10.1016/j.topol.2009.04.068
+  url: https://fuchino.ddo.jp/papers/ssmL-erice-x.pdf
+  notes: Page and proposition locators refer to the extended version dated 8 December 2024.
+
 - id: juhasz-kunen-rudin-1976
   kind: reference
   authors: [I. Juhász, K. Kunen, M. E. Rudin]
