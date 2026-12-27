@@ -63142,7 +63142,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 34, p. 109",
       "axioms_or_forcing_note": "ZFC question, reported answered negatively by Zelenyuk (2022); companion to Question 33 (maximal orbit closures).",
-      "status_notes": "Equivalent to TBE-OP-3735: the two Lean statements differ only in how the free ultrafilters on ℤ are written (reported in issue #46, where they are shown equivalent by Iff.rfl). The comment under Problem 32 of Hart–van Mill (2025) records a negative answer in ZFC by Y. Zelenyuk, Increasing sequences of principal left ideals of βZ are finite, Fund. Math. 258 (2022), 225–235 (reported in issue #46 from the printed comment; not re-read here); not yet formalised here.",
+      "status_notes": "Equivalent to TBE-OP-3735 as observed in issue #46. The negative answer in ZFC follows from Y. Zelenyuk, Increasing sequences of principal left ideals of βZ are finite, Fund. Math. 258 (2022), 225–235, DOI 10.4064/fm17-8-2021 (publisher abstract and Hart–van Mill, arXiv:2205.11204v5, p. 8 checked). Formalised by a direct argument for countable groups in ShiftIdeals.no_chain.",
       "rank": 2114,
       "id": "TBE-OP-2114"
     },
@@ -76653,7 +76653,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 5, Problem 31, p. 10",
       "axioms_or_forcing_note": "Zelenyuk proved that every strictly increasing sequence of shift orbit closures is finite (settling Problem 32). The comment under Problem 32 of Hart–van Mill (2025) notes that this settles Problem 31 negatively as well: starting from any point and passing to strictly larger orbit closures must stop, at a maximal orbit closure containing the point.",
-      "status_notes": "Posed as Hart-van Mill (2025) Problem 31. Literature check 2026-12-09: reported resolved (no, in ZFC) by K. P. Hart and J. van Mill, Problems on betaN, arXiv:2205.11204 (v5), Topology Appl. 364 (2025) 109092, DOI 10.1016/j.topol.2024.109092, Problems 31-32 and comment after 32 (p. 8 of arXiv v5); full text audited; not yet formalised here.",
+      "status_notes": "Hart and van Mill, Problems on betaN, arXiv:2205.11204v5, p. 8, Problems 31–32, Topology Appl. 364 (2025) 109092. Negative answer in ZFC. Every point lies in a maximal orbit closure, by the ascending chain theorem of Zelenyuk (TBE-OP-2114). Formalised in ShiftIdeals.no_outside.",
       "rank": 2594,
       "id": "TBE-OP-2594"
     },
@@ -108672,7 +108672,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems S3, p. 53",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems S3, p. 53; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported resolved (no, in ZFC) by Y. Zelenyuk, Increasing sequences of principal left ideals of βZ are finite, Fund. Math. 258 (2022), no. 3, 225-235, DOI 10.4064/fm17-8-2021, MR4456336 (main theorem, stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here. Equivalent to TBE-OP-2114, the same question as Question 34 of Hart–van Mill's chapter in Open Problems in Topology (1990), reported in issue #46. The comment under Problem 32 of Hart–van Mill (2025) also records Zelenyuk's negative answer (reported in issue #46).",
+      "status_notes": "Pearl (2003), Contributed Problems S3, p. 53. Equivalent to TBE-OP-2114 as observed in issue #46, with credit retained for the equivalence. The negative answer in ZFC is now also proved directly in ShiftIdeals.no_chain_pearl. See Y. Zelenyuk, Fund. Math. 258 (2022), 225–235, DOI 10.4064/fm17-8-2021 (publisher abstract checked) and Hart–van Mill, arXiv:2205.11204v5, p. 8.",
       "rank": 3735,
       "id": "TBE-OP-3735"
     },
