@@ -1009,6 +1009,15 @@ def _cardinal_proof(site: Site, root: str, name: str, label: Any) -> str:
     return out
 
 
+def _cardinal_domain_link(ct: Any, sid: str, k: str, value: Any) -> str:
+    """The failed separation condition linked from this row, if it has a proof here."""
+    if value.domain and k in ct.functions:
+        domain = ct.functions[k].domain
+        if domain and (sid, domain) in ct.used:
+            return domain
+    return ""
+
+
 def _cardinal_row(site: Site, sid: str, a: str, k: str, v: Any, raw: Any, root: str) -> str:
     """One row of the table of a space's cardinal functions (the macro ``value_row``)."""
     ct = site.cardinals
@@ -1048,8 +1057,7 @@ def _cardinal_row(site: Site, sid: str, a: str, k: str, v: Any, raw: Any, root: 
             s_rv = str(rv)
             out.append(f"<td>{e(s_rv) if ('&' in s_rv or '<' in s_rv) else s_rv}</td>")
     out.append("      <td>\n")
-    if v.domain and k in ct.functions and (sid, ct.functions[k].domain) in ct.used:
-        domain = ct.functions[k].domain
+    if domain := _cardinal_domain_link(ct, sid, k, v):
         out.append(f'<a href="#{ea}p-{domain}">Fails {ct.domain_labels[domain]}</a>')
     trail = v.proof
     axioms, facts, results = trail.axioms, trail.facts, trail.results
@@ -1150,8 +1158,7 @@ def _cardinals_view(site: Site, sid: str, root: str, member: bool, a: str) -> di
     ids = []
     for k, value in ct.profiles[sid].values.items():
         key = ("cardinal", a, root, k, value, raw is not None, raw.values.get(k, "—") if raw else None, (sid, k) in ct.ch,
-               (sid, k) in ct.witness, bool(value.domain) and k in ct.functions
-               and (sid, ct.functions[k].domain) in ct.used)
+               (sid, k) in ct.witness, _cardinal_domain_link(ct, sid, k, value))
         n = get(key)
         if n is None:
             if CARDINAL_ROWS:

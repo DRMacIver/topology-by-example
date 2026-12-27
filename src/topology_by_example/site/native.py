@@ -779,6 +779,7 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
     if ct is not None:
         ct_unfloored = ct.unfloored
         ct_used = ct.used
+        ct_domains = {f.domain for f in ct.functions.values() if f.domain}
         ct_profiles = ct.profiles
         ct_ch = ct.ch
         ct_ch_spaces = {s for s, _ in ct_ch}
@@ -814,17 +815,19 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
         card_tuple: tuple[bool, list[int], str | None] | None = None
         if ct is not None:
             raw = ct_unfloored.get(sid)
-            t1 = (sid, "t1") in ct_used
+            # Identical cardinal values can have different links to proofs of
+            # failed separation conditions on their respective space pages.
+            domains = frozenset(d for d in ct_domains if (sid, d) in ct_used)
             has_ch = sid in ct_ch_spaces
             has_wit = sid in ct_witness_spaces
             prof = ct_profiles[sid]
             rids: list[int] | None = None
             vkey: Any = None
             if not has_ch and not has_wit:
-                pkey = (id(prof), id(raw) if raw is not None else 0, t1)
+                pkey = (id(prof), id(raw) if raw is not None else 0, domains)
                 rids = card_profile_rids.get(pkey)
                 if rids is None and raw is None:
-                    vkey = (tuple(prof.values.items()), t1)
+                    vkey = (tuple(prof.values.items()), domains)
                     rids = card_vals_rids.get(vkey)
                     if rids is not None:
                         card_profile_rids[pkey] = rids
@@ -842,7 +845,7 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
                         raw_vals.get(k, "—") if has_raw else None,
                         has_ch and (sid, k) in ct_ch,
                         has_wit and (sid, k) in ct_witness,
-                        bool(value.domain) and t1,
+                        views._cardinal_domain_link(ct, sid, k, value),
                     )
                     idx = cardinal_row_map.get(key)
                     if idx is None:
@@ -1361,7 +1364,6 @@ def family_pages(site: Site, *, content_url_map: Any = None) -> Any:
             card_tuple: tuple[bool, list[int], str | None] | None = None
             if ct is not None:
                 raw = ct.unfloored.get(sid)
-                t1 = (sid, "t1") in ct.used
                 has_raw = raw is not None
                 raw_vals = raw.values if has_raw else None
                 rids: list[int] = []
@@ -1374,7 +1376,7 @@ def family_pages(site: Site, *, content_url_map: Any = None) -> Any:
                         raw_vals.get(k, "—") if has_raw else None,
                         (sid, k) in ct.ch,
                         (sid, k) in ct.witness,
-                        bool(value.domain) and t1,
+                        views._cardinal_domain_link(ct, sid, k, value),
                     )
                     idx = cardinal_row_map.get(ckey)
                     if idx is None:
