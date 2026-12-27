@@ -29,7 +29,7 @@ open TransitiveModel TreePoset CaptureFormula CaptureIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
   {P : ForcingPoset V} {R : Requirement.{u}} {G : Set ZFSet.{u}}
-  {A B C D E F H I K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
+  {B F a b c d l u x y : ZFSet.{u}}
 
 /-- Three formulas for the components of a poset. -/
 structure Recipe where

@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.CaptureFan.System
 
 open TransitiveModel CapturePatterns
 
-
 open CaptureIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {m d S D : ZFSet.{u}}

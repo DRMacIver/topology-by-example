@@ -27,8 +27,7 @@ namespace TopologyByExample.Forcing.CaptureRecurrence
 
 open TransitiveModel CaptureVertices CaptureTraces CaptureEvents CaptureRank
 
-variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V]
-  {I X T A B C D E F H K x y z p q r t m n l s f α β γ : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {I T A H z p t n s α β : ZFSet.{u}}
   {G : Set ZFSet.{u}}
 
 /-- A first-order family of operators on event arrays. -/

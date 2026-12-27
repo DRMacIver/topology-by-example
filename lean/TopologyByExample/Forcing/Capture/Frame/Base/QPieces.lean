@@ -29,15 +29,14 @@ namespace TopologyByExample.Forcing.Capture
 
 open TransitiveModel
 
-
 open Trace CreatureQSet CreatureQSet.Params PartitionForcing
 open Filter (atTop)
 
 namespace Coding
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S X B Y a δ z q i j l d e O : ZFSet.{u}} {D : Params M}
-  {R T U : ZFSet.{u} → Prop}
+  {S Y a q j l d O : ZFSet.{u}} {D : Params M}
+  {R : ZFSet.{u} → Prop}
 
 /-- Internal finite subsets are exactly the finite subsets. -/
 theorem fin_iff (ha : a ∈ V) : O ∈ b3FinSubsetsIn V a ↔ Small a O :=

@@ -118,7 +118,6 @@ private theorem reads_pair (hp : p ∈ (prep hD).P)
       (hm b a hl'.1 _ hf) hg hn fun i j k hj hk ↦
         ((mem_assignments hD).mp hb.assignment).2.2.1.2 i j k (huv (hsu hj)) (htv hk)
 
-
 /-- Below a refinement, one countable ground set contains all pairs whose
 membership can be forced with their assignment in the preparation condition. -/
 theorem seal_readings (hp : p ∈ (prep hD).P) (hZ : Z ∈ V)

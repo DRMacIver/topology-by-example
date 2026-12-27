@@ -28,13 +28,11 @@ namespace TopologyByExample.Forcing.CaptureMarks
 open TransitiveModel PPointLimit TreePoset CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
-  {A B C D E F I J K L R S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g h i j k l m n p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
-  {G : Set ZFSet.{u}}
+  {A F K S T Z : ZFSet.{u}} {a b c d h i p q s u x y δ θ : ZFSet.{u}}
 
 open ProperIteration
 
-variable {K₁ K₂ N N' Q Q₁ Q₂ : ZFSet.{u}}
+variable {K₁ K₂ Q₁ Q₂ : ZFSet.{u}}
 
 /-- The second set of marks adds nothing on the trees of the first model. -/
 def Shared (K a b : ZFSet.{u}) := ∀ T x, ZFSet.pair T x ∈ b → T ∈ K → ZFSet.pair T x ∈ a

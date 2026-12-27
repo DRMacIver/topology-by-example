@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureEvents
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {I X T A B C D E F H K x y z p q r t m α β : ZFSet.{u}}
+  {M : CTM.{u}} {T B D E F H K p q r t : ZFSet.{u}}
 variable {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
 
 /-- Thin a dense family of local witnesses to countably many. -/

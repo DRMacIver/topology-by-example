@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel Capture.Trace Language Walsh
 
-variable {m : Language.{u}} {S B v b u : ZFSet.{u}}
+variable {m : Language.{u}} {S B v u : ZFSet.{u}}
 
 /-- Read an arithmetic function on the first component of a parameter. -/
 theorem Language.Fn.first {α β : Type*} [Codec m α] [Codec m β]

@@ -131,7 +131,6 @@ private theorem bounds_mono (hx : x ∈ marked hD) (hy : y ∈ marked hD)
   refine (bounds_iff hb).mpr fun c u hc hbc htu ↦ (bounds_iff ha).mp h c u hc
     (fun _ h ↦ hbc (hab h)) (fun _ h ↦ htu (overlay_mono hst _ h))
 
-
 private theorem bounds_collect (h : Marked hD a s) (hY : Y ∈ V) (hR : Definable2 V R)
     (hall : ∀ e ∈ edits V D, Supported hD (ZFSet.pair a s) e →
       ∃ B ∈ ctbl V Y, Bounds hD R Y (ZFSet.pair a s) e B) :

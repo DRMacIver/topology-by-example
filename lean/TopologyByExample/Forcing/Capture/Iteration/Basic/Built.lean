@@ -29,7 +29,7 @@ open TransitiveModel
 namespace Plan
 
 variable {M : CTM.{u}} {R : Requirement.{u}}
-variable {i j k f g p q r e e' n ξ η Z d m y U X : ZFSet.{u}}
+variable {i j k f e n ξ η Z d m U X : ZFSet.{u}}
 
 section
 

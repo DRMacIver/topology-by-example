@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureFan.Labelling
 
 open TransitiveModel
 
-
 open CaptureIteration CaptureEvents Capture.Trace CaptureSmall CaptureSmall.Germ Filter
 
 open CaptureRank LabelRule

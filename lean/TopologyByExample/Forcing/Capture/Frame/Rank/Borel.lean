@@ -27,13 +27,13 @@ namespace TopologyByExample.Forcing.CaptureRank
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {I X m n l f g t A B C D σ α β γ : ZFSet.{u}}
+  {I X m t A α : ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
 open CaptureFan
 open Capture.Trace (Large)
 open CreatureQSet (definable_snoc snoc_mem_model)
 
-variable {G : System V} {T H s q p k : ZFSet.{u}}
+variable {G : System V} {H s q p k : ZFSet.{u}}
   {E : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- Limits along this fan preserve Borel predicates on the parameter space. -/

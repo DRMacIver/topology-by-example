@@ -29,25 +29,24 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X : ZFSet.{u}}
 
 namespace Levels
 
 open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
+variable {Ω π I α k f x w L : ZFSet.{u}}
   {R : ZFSet.{u} → Prop}
 
 open Diagram
 
-variable {C D' E' Q' c' q e d n m : ZFSet.{u}} {N : Device.{u}}
+variable {C q e : ZFSet.{u}} {N : Device.{u}}
 
-variable {W Y Z U A v l : ZFSet.{u}}
+variable {Y : ZFSet.{u}}
 
 open Rule CaptureTraces
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
-  {b J T R : ZFSet.{u}} {J₀ : Size.{u}} {Mask : Columns.{u}}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {J R : ZFSet.{u}}
 
 variable (h : Base V X S) (F : Frame V S X (tests V X S))
   (hs : Stored V S (tests V X S)) (hcc : TraceCCC V X)

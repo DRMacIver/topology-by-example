@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing.ForcingPoset
 
 open ZFSet
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R S : ForcingPoset M}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q : ForcingPoset M}
 
 /-- Failure of comparison is witnessed by an incompatible refinement. -/
 def Separative (P : ForcingPoset M) : Prop :=

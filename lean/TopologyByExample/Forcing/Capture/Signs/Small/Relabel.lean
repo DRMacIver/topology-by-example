@@ -33,7 +33,7 @@ namespace Germ
 
 open CaptureVertices Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {A E P r w c f g h x y z k a : ZFSet.{u}}
 
 /-- Testing whether the array supplies a new label. -/
 def Candidate (S A E r w c k f g x z : ZFSet.{u}) : Prop :=

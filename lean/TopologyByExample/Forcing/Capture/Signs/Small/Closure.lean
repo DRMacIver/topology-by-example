@@ -26,12 +26,12 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 namespace Language
 
 variable {m : Language.{u}} {R Q : Predicate.{u}}
-  {T U : Op.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
+  {T U : Op.{u}} {x y t : ZFSet.{u}} {f g : Oracle.{u}}
 
 theorem Projected.of_iff (h : m.Projected R) (he : ∀ t ∈ m.space, ∀ f, m.Total f →
     ∀ x ∈ m.objects, R t f x ↔ Q t f x) : m.Projected Q := by

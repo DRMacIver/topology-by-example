@@ -31,8 +31,8 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
-variable {V : Set ZFSet.{u}} {X D C a b t z w p q d v : ZFSet.{u}}
+variable {S B x y : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} {X D a t z p q d v : ZFSet.{u}}
 variable {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
 namespace Frame

@@ -75,7 +75,6 @@ namespace GoodModel
 
 variable (a : GoodModel M hD hg θ)
 
-
 theorem height_mem : a.height ∈ aleph1In M.carrier := a.hK₀.inter_aleph1_isOrdinal.2
 
 /-- A parameter in the original elementary model occurs in the lift. -/

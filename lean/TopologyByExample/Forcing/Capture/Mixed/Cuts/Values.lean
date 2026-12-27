@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Suborder
 
 /-!
@@ -27,10 +26,8 @@ namespace TopologyByExample.Forcing.CaptureCuts
 
 open TransitiveModel
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H K L S T X Y Z a b c d e f i j k l m n p q r s t u v w x y z α β γ δ : ZFSet.{u}}
-  {G J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P Q : ForcingPoset V}
+  {A B a b p q r u x : ZFSet.{u}}
 
 /-- Some member of the family is compatible with the condition. -/
 def Over (Q : ForcingPoset V) (p A : ZFSet.{u}) : Prop := ∃ a ∈ A, Q.Compat p a

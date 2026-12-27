@@ -34,8 +34,8 @@ open CaptureIteration CaptureVertices
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-variable {Ω π α β γ η ξ k l a b n B C D E F X Y U R S T p q r x y z f m t L J c i j A : ZFSet.{u}}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
+variable {Ω α η k B U R S p q c A : ZFSet.{u}}
 
 /-- The system and a guide at every index, in one model. -/
 structure Data (V : Set ZFSet.{u}) [TransitiveModel V] (Ω U : ZFSet.{u}) : Prop where
@@ -104,6 +104,5 @@ def meansTest : Requirement.{u} where
 def sliceTest : Requirement.{u} where
   test := fun V _ c U R _ ↦ Horizontal (aleph1In V) (apply U (aleph1In V)) R c
   uniform := by uform [Term.value, Formula.horizontal]
-
 
 end TopologyByExample.Forcing.CaptureBranch

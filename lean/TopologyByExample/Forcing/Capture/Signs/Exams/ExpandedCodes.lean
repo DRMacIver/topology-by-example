@@ -28,8 +28,7 @@ namespace TopologyByExample.Forcing.CaptureSmall
 open TransitiveModel Capture.Trace CaptureEvents CaptureFrame CaptureTraces
 open ForcingPoset Germ Program Language Walsh CaptureIteration CaptureIteration.Plan
 
-variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {j f : ZFSet.{u}}
-  {J : C.Iter f j} {P : ForcingPoset M.carrier} {X S T A F U V t : ZFSet.{u}} {r : ℕ}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X S T A F U V t : ZFSet.{u}} {r : ℕ}
 
 /-- The polynomial sequence in the designated row, as a function of the generic point. -/
 def examRow (P : ForcingPoset M.carrier) (S F t : ZFSet.{u}) (r : ℕ) (y : P.Generics) :=

@@ -32,16 +32,15 @@ namespace Levels
 
 open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
-  {R : ZFSet.{u} → Prop}
+variable {Ω π D I δ i k h z E Q r w c s t : ZFSet.{u}} {P : Size.{u}}
 
 open Diagram
 
-variable {C D' E' Q' c' q e d n m : ZFSet.{u}} {N : Device.{u}}
+variable {C D' E' Q' c' q e d : ZFSet.{u}} {N : Device.{u}}
 
-variable {W Y Z U A v l : ZFSet.{u}}
+variable {W Y Z A l : ZFSet.{u}}
 
-variable {p b M : ZFSet.{u}}
+variable {p M : ZFSet.{u}}
 
 theorem Agreement.literal (h : Agreement S A s δ E Q c E' Q' c')
     (hs : Ranked V A s) (hδ : δ ∈ aleph1In V) (hi : i ∈ early A s δ)

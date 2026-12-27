@@ -31,9 +31,9 @@ open CaptureCuts CaptureThreads CaptureMixed
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H K L N T X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+  {D K T X : ZFSet.{u}}
+  {a g i j k n p t u σ : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 open NoNewReals (Tower)
 open NoNewReals.Tower (seg mem_seg)
@@ -41,8 +41,6 @@ open NoNewReals.Tower (seg mem_seg)
 variable {Λ : Layout M}
 
 open CaptureStages CaptureIteration
-
-variable {O : ZFSet.{u}}
 
 namespace Site
 

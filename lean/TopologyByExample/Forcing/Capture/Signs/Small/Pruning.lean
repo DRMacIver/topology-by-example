@@ -28,13 +28,13 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {X B : ZFSet.{u}}
 
 namespace Pruning
 
 open CaptureVertices CaptureRank CaptureTraces
 
-variable {H E f m A C t d x y : ZFSet.{u}}
+variable {H E f m A t d x y : ZFSet.{u}}
 
 /-- The index set is closed under adjoining a pair. -/
 def Stable (H : ZFSet.{u}) :=

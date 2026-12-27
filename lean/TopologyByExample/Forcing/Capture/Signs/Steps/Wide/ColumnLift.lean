@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel
 
-
 open CapturePatterns CaptureIteration CaptureStart CaptureTraces CaptureFrame
 
 variable {M V L : CTM.{u}} {W i : ZFSet.{u}} {c : ColumnSetup M}
@@ -59,7 +58,6 @@ theorem ColumnGuides.lift (g : ColumnGuides c V (aleph1In V.carrier) i W)
     have hj := apply_mem (h.sub c.spec.rows) (pair_mem (h.sub hi)
       (apply_mem (h.sub c.spec.vertices) (trans aleph1In_mem hη)))
     exact (signs η hη).mono k.sub hj
-
 
 /-- The actual row of the signed iteration is presented by a single
 name whose values come with the required signed guides. -/

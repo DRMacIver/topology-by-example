@@ -30,10 +30,10 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y Y : ZFSet.{u}}
+variable {S B x Y : ZFSet.{u}}
 
-variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
-variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
+variable {t z : ZFSet.{u}}
+variable {P : (ZFSet.{u} → Prop) → Prop} {Γ E : ZFSet.{u} → ZFSet.{u} → Prop}
 variable {C g b : ZFSet.{u}}
 
 /-- A single instance of a request implies the predicate on letters. -/

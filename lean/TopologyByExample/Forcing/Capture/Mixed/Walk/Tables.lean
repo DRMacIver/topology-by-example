@@ -33,12 +33,8 @@ open CaptureNoNew
 open CaptureFlow
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P Q R : ForcingPoset V} {Φ : Recipe.{u}} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
-  {η ν ξ : ℕ → ZFSet.{u}} {m n : ℕ}
-  {Λ : Layout M}
+  {M : CTM.{u}} {P : ForcingPoset V} {B F I K N T X f j k n u w x y δ θ : ZFSet.{u}}
+  {η ν : ℕ → ZFSet.{u}} {n : ℕ} {Λ : Layout M}
 
 /-- The tail of a tower is definable given its first member. -/
 theorem def_rest (ht : T ∈ V) (hf : F ∈ V) :

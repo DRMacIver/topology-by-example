@@ -25,13 +25,9 @@ open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
 open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 open NoNewReals (IsChain)
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P Q R : ForcingPoset V} {Φ : Recipe.{u}} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
-  {η ν ξ : ℕ → ZFSet.{u}} {m n : ℕ}
+  {R : ForcingPoset V} {A B C F I K N T a i j k l n r u v w x y θ : ZFSet.{u}} {η ν : ℕ → ZFSet.{u}}
+  {n : ℕ}
 
 /-- Choose cuts tending to the bound while the sequence of models
 strictly increases and passes every member. -/

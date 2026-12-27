@@ -27,12 +27,12 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {B : ZFSet.{u}}
 
 open Walsh Filter Topology
 
 variable {β γ κ : Type*} [Fintype β] [Fintype γ] [DecidableEq κ]
-  {L P Y b : ZFSet.{u}} {R : ZFSet.{u} → Prop} {q D d t : ℕ}
+  {L : ZFSet.{u}} {R : ZFSet.{u} → Prop} {q D d t : ℕ}
   {x : ZFSet.{u} → β → κ} {g : β → κ} {e : β → Bool} {A : Finset β}
   {F : ZFSet.{u} → γ → Series κ} {C ε δ : ℝ}
   {j : ℕ → ℕ} {u : ∀ k, Ticket q (j k)} {H E B : ℕ → Series κ}

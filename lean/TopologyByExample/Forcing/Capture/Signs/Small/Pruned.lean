@@ -27,13 +27,13 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X : ZFSet.{u}}
 
 namespace Pruning
 
 open CaptureFrame CaptureVertices CaptureRank CaptureTraces
 
-variable {H E f m A C t d x y : ZFSet.{u}}
+variable {H E f m A t d x y : ZFSet.{u}}
   {P : ZFSet.{u} → Prop}
 
 theorem measurable (h : Base V X S) (ha : Algebra S (tests V X S))

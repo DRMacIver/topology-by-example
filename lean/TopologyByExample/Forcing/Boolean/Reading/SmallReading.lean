@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing.IsGeneric
 open TransitiveModel
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-  {μ X A B : ZFSet.{u}}
+  {μ X A : ZFSet.{u}}
 
 /-- A small subset of a ground set has a small cover in the ground model. -/
 theorem ground_cover (hg : IsGeneric P G)

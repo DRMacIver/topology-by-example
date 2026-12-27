@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.CaptureVertices
 
 open TransitiveModel PartitionForcing PPointLimit
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {B T U R S t u : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {B T U R t u : ZFSet.{u}}
 
 /-- Restricting a subtree to a cylinder gives a subtree of the corresponding restriction. -/
 theorem cone_mono (h : T ⊆ U) (t : ZFSet.{u}) : sacksSubtree T t ⊆ sacksSubtree U t :=

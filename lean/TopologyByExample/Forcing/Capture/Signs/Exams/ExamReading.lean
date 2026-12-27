@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel Capture.Trace Language Walsh Program Germ TreePoset ForcingPoset
 
-variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {k t W S B X : ZFSet.{u}}
+variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {k t W : ZFSet.{u}}
   {a : Selection.{u}}
 
 namespace Program.Selection

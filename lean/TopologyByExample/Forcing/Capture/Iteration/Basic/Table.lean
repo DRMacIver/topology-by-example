@@ -27,8 +27,8 @@ namespace TopologyByExample.Forcing.CaptureIteration
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-variable {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-variable {m X U n s a b e ξ η T : ZFSet.{u}}
+variable {P : ForcingPoset M.carrier}
+variable {m X U n s a b e ξ : ZFSet.{u}}
 
 /-- An internal enumeration of all stems by the natural numbers. -/
 structure Numbering (V : Set ZFSet.{u}) (m : ZFSet.{u}) : Prop where

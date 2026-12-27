@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.Elementary
 
 open TransitiveModel
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ R X δ S : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ R X δ : ZFSet.{u}}
 
 namespace HThetaSize
 

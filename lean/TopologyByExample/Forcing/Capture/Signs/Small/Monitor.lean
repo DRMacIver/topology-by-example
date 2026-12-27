@@ -35,12 +35,12 @@ namespace Levels
 
 open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
+variable {Ω π I α β δ i f g h x r s t a L : ZFSet.{u}} {P : Size.{u}}
   {R : ZFSet.{u} → Prop}
 
 open Diagram
 
-variable {C D' E' Q' c' q e d n m : ZFSet.{u}} {N : Device.{u}}
+variable {q e d n m : ZFSet.{u}} {N : Device.{u}}
 
 /-- An array index is earlier precisely when both components are earlier. -/
 def Aligned (S B Ω r s δ : ZFSet.{u}) :=

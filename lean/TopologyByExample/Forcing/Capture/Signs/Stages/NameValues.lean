@@ -164,8 +164,7 @@ namespace CaptureIteration.Plan
 open CaptureWide CapturePatterns CaptureFrame CaptureSmall
 open CaptureSmall.Germ CaptureSmall.Program
 
-variable {C : Plan M.carrier true} {i j f s X T A x k : ZFSet.{u}} {I : C.Iter f i}
-  {J : C.Iter f j}
+variable {C : Plan M.carrier true} {i f s X T A x k : ZFSet.{u}} {I : C.Iter f i}
 
 /-- A partial assignment which is generic over the elementary submodel `K` at every cut
 belonging to `K`. -/

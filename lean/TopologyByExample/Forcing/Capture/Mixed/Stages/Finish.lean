@@ -30,9 +30,8 @@ open FormulaMeta (term_ran)
 
 open CaptureCanonical CaptureCuts CaptureThreads
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G : Set ZFSet.{u}}
-  {A B C D E F H I K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {P : ForcingPoset V}
+  {Q : ForcingPoset V} {A D X Z f i j k p t u x δ : ZFSet.{u}}
 
 /-- A countable cofinal subset in the current universe of a limit ordinal. -/
 @[nolint unusedArguments]

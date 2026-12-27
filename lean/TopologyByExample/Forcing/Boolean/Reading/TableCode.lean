@@ -27,7 +27,6 @@ namespace TopologyByExample.Forcing.ForcingPoset
 
 open TransitiveModel
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {P : ForcingPoset M.carrier}
   {o D I X : ZFSet.{u}}
 

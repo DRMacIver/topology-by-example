@@ -29,11 +29,11 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {B : ZFSet.{u}}
 
 open CaptureFan CreatureQSet CreatureTower Filter
 
-variable {L x Y U g w i A l α : ZFSet.{u}} {F : CaptureFan.System V} {G : Set ZFSet.{u}}
+variable {L x Y g w i A l α : ZFSet.{u}} {F : CaptureFan.System V} {G : Set ZFSet.{u}}
 
 /-- The requests along a branch, with the original ordinal kept explicit. -/
 structure Run (L x Y w g : ZFSet.{u}) : Prop where

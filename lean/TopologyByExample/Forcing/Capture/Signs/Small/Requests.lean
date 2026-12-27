@@ -30,7 +30,6 @@ open TransitiveModel PartitionForcing Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
-
 open CreatureQSet Filter
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {L x Y : ZFSet.{u}}

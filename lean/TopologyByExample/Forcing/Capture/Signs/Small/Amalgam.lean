@@ -29,17 +29,17 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {L A D T P K q p F e i j t : ZFSet.{u}}
 
 variable {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
-variable {H : ZFSet.{u} → ZFSet.{u} → Prop} {y x U W M : ZFSet.{u}}
+variable {y U W M : ZFSet.{u}}
 
 /-- A requirement has already been met by a partial approximation. -/
 def Hit (P A t q : ZFSet.{u}) := ∃ r ∈ P, r ⊆ q ∧ row A t r

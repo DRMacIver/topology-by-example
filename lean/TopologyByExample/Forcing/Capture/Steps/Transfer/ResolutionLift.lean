@@ -31,8 +31,7 @@ namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel CaptureTraces CaptureStart CaptureWide
 
-variable {V W : CTM.{u}} {P : ForcingPoset V.carrier} {Q : ForcingPoset W.carrier}
-  {Ω π T X : ZFSet.{u}}
+variable {V W : CTM.{u}} {Ω π X : ZFSet.{u}}
 
 /-- If the tree preserves the trace chain condition, it still does so
 when used over the larger prefix extension. -/

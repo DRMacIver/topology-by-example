@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan
 open TransitiveModel CaptureEvents CapturePatterns
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j f δ p s t T u U E F A X x : ZFSet.{u}} {I : C.Iter f i} {G : Set ZFSet.{u}}
+  {i f δ p s t T u E F A X x : ZFSet.{u}} {I : C.Iter f i} {G : Set ZFSet.{u}}
 
 /-- Two supported truths at the same prefix and pattern hold together at
 some generic point of the augmented order. -/

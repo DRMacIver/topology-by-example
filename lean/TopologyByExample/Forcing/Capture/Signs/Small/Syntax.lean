@@ -29,7 +29,6 @@ open TransitiveModel PartitionForcing Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
-
 /-- A domain of finite objects inside a space with trace tests. -/
 structure Language where
   /-- Parameter space. -/
@@ -61,7 +60,7 @@ abbrev Oracle := ZFSet.{u} → ZFSet.{u}
 /-- The relation described by a formula. -/
 abbrev Predicate := ZFSet.{u} → Oracle.{u} → ZFSet.{u} → Prop
 
-variable {m : Language.{u}} {R T : Predicate.{u}} {f : ZFSet.{u} → Oracle.{u}}
+variable {m : Language.{u}} {R : Predicate.{u}} {f : ZFSet.{u} → Oracle.{u}}
   {x y : ZFSet.{u}}
 
 /-- Every object can also occur as a parameter. -/

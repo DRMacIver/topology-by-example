@@ -27,9 +27,7 @@ namespace TopologyByExample.Forcing.CaptureMarks
 open TransitiveModel PPointLimit TreePoset CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
-  {A B C D E F H I J K L R S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
-  {G : Set ZFSet.{u}}
+  {C D E F K L R : ZFSet.{u}} {a d i j k l m n p t u v w y : ZFSet.{u}}
 
 variable {R₀ : ForcingPoset V}
 

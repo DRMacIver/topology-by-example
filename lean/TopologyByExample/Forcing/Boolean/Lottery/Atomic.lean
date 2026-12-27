@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Lottery
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {X x y z : ZFSet.{u}} (hX : X ∈ M)
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {X x : ZFSet.{u}} (hX : X ∈ M)
 
 theorem genericSet_mem {G} (hg : IsGeneric (selector hX) G) :
     genericSet (selector hX) G ∈ M := by

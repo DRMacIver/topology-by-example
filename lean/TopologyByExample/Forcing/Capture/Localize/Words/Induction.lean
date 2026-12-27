@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Localize.Words.Segments
 public import TopologyByExample.Forcing.Capture.Localize.Words.Global
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Successor
@@ -36,10 +35,8 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
-  {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
+variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}} {i j k f a u Z d X S : ZFSet.{u}}
+  {G K : Set ZFSet.{u}} {I : C.Iter f i} {N : Set ZFSet.{u}} [TransitiveModel N] {h : ℕ → ℕ}
 
 /-- Scheduled fan iterations meet the interval hypotheses starting at zero. -/
 theorem LocalizationHypotheses.of_built (a : CaptureBorel.Criterion M X S R Z)

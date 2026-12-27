@@ -27,7 +27,6 @@ namespace TopologyByExample.Forcing.Product
 
 open TransitiveModel
 
-
 variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}
 
 /-- The product extension lies in any common extension. -/

@@ -33,8 +33,8 @@ open CaptureIteration CaptureIteration.Plan CaptureFrame CaptureFormula CaptureB
 open CreatureQSet
 
 variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {i j k f p q r a b s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
+  {j f a s T Z d D X W L U S : ZFSet.{u}}
+  {G : Set ZFSet.{u}} {J : C.Iter f j}
   {V : Set ZFSet.{u}} [TransitiveModel V] {aux : Auxiliary.{u}}
 
 /-- Every proper prefix of the iteration preserves CH. -/

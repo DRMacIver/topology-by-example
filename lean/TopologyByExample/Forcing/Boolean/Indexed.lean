@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.ForcingPoset
 
 open TransitiveModel
 
-
 open TreePoset
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V} {I i T : ZFSet.{u}}

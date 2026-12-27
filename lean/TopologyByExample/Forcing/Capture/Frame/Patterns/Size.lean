@@ -30,7 +30,7 @@ open TransitiveModel
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E X Y B : ZFSet.{u}}
+variable {D : ZFSet.{u}}
 
 /-- The cardinal bound for assignments. -/
 theorem size_assignments (n : ℕ) (hCH : CHIn V) (hD : D ∈ V)

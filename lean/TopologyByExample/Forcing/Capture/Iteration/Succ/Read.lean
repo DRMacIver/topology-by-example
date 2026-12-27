@@ -33,8 +33,8 @@ namespace TopologyByExample.Forcing.CaptureSucc
 open TransitiveModel CaptureTraces CaptureIteration CapturePatterns
 open CaptureStart CaptureEvents
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {G H K : Set ZFSet.{u}}
-  {X i j b w x y z v m n A B D S T E F Y L f g α β a p q r s t u U R : ZFSet.{u}}
+variable {M : CTM.{u}} {C : Plan M.carrier} {G H : Set ZFSet.{u}}
+  {X i y m S E F f p s t u : ZFSet.{u}}
 
 variable {I : C.Iter f i}
 

@@ -28,11 +28,11 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y Y : ZFSet.{u}}
+variable {S B Y : ZFSet.{u}}
 
-variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
-variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
-variable {C g b U e d J I : ZFSet.{u}} [TransitiveModel V]
+variable {V : Set ZFSet.{u}} {X z : ZFSet.{u}}
+variable {P : (ZFSet.{u} → Prop) → Prop} {Γ E : ZFSet.{u} → ZFSet.{u} → Prop}
+variable {C g b e I : ZFSet.{u}} [TransitiveModel V]
 
 /-- Collect decisions for a single test on all arities into one scheme. -/
 theorem decisions_together (F : Frame V S X B) (hs : Stored V S B) (hP : Positive S B P Y)

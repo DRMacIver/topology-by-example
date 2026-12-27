@@ -36,8 +36,8 @@ open TransitiveModel CapturePatterns CaptureHorizontal ProperIteration
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {M : CTM.{u}}
-variable {A B C D E F a b c p q r s t u v w x y z α κ π : ZFSet.{u}}
-variable {G G' : Set ZFSet.{u}}
+variable {A B a b p q r s t u v x y z α κ : ZFSet.{u}}
+variable {G : Set ZFSet.{u}}
 
 /-- The token forcing `Add(ω₁, κ)` over `V`. -/
 abbrev tokPoset (V : Set ZFSet.{u}) [TransitiveModel V] (κ : ZFSet.{u}) (hκ : κ ∈ V) :

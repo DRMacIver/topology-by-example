@@ -30,8 +30,7 @@ namespace TopologyByExample.Forcing.PositiveCone
 
 open TransitiveModel CaptureTraces CaptureStart CaptureVertices Filter
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {X n : ZFSet.{u}}
-  {G : Set ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u} → Prop}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 theorem eventually_nat_iff {P : ZFSet.{u} → Prop} :
     (∀ᶠ i in atTop, P (zfNat i)) ↔ ∃ k ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, k ⊆ i → P i := by

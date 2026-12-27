@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CaptureFrame
 open TransitiveModel CaptureVertices CaptureTraces
 open Capture.Trace (Domain Small)
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {X S m i t x : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {X m i t x : ZFSet.{u}}
 
 /-- An internal vertex-valued map with Borel coordinate functions. -/
 structure Variable (V : Set ZFSet.{u}) [TransitiveModel V] (X m : ZFSet.{u}) where

@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CapturePatterns.PreparedSequence
 
 open TransitiveModel CaptureTraces CaptureIteration CaptureWide
 
-variable {M : CTM.{u}} {G : Set ZFSet.{u}} {D T Z f X : ZFSet.{u}}
+variable {M : CTM.{u}} {G : Set ZFSet.{u}} {D T Z f : ZFSet.{u}}
   {α : Requirement.{u}} {hd : D ∈ M.carrier} {ho : D.IsOrdinal}
   {hg : IsGeneric (prep hd true) G}
 

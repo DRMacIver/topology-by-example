@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing.CaptureFrame
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {X S m t u i j x : ZFSet.{u}}
+  {X m t u i j x : ZFSet.{u}}
 
 /-- A strictly increasing tuple. -/
 def Sorted (m t : ZFSet.{u}) : Prop :=

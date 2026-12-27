@@ -30,13 +30,13 @@ open TransitiveModel
 open CaptureEvents CaptureStart CapturePatterns CaptureTraces
 open CaptureVertices (def_app app_mem graph countable_range)
 
-variable {M N : CTM.{u}} {G H J : Set ZFSet.{u}}
-  {X T A B D E F L Y Z S p q r x y z t u w a b c i j k n m s f g ξ η l v α β δ d e U : ZFSet.{u}}
+variable {M : CTM.{u}}
+  {T D E F Y x u i j f δ : ZFSet.{u}}
 
 open CaptureLocate CaptureRecurrence
 open CaptureIteration CaptureIteration.Plan
 
-variable {wide : Bool} {C : Plan M.carrier wide} {I : C.Iter f i} {K : C.Iter f δ}
+variable {wide : Bool} {C : Plan M.carrier wide} {K : C.Iter f δ}
 
 export CaptureBorel (orders back back_mem def_back)
 

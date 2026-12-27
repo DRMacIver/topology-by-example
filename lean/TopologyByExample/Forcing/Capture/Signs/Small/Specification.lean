@@ -33,13 +33,13 @@ namespace Rule
 
 open Germ Program TreePoset Levels CaptureFormula
 
-variable {Ω π A r s q w E Q c k Z Y δ J D : ZFSet.{u}}
+variable {A s q w J : ZFSet.{u}}
 
-variable {N : Device.{u}} {U b T R : ZFSet.{u}}
+variable {R : ZFSet.{u}}
 
 open CaptureTraces
 
-variable {H j C F W t η a : ZFSet.{u}}
+variable {H j W t : ZFSet.{u}}
 
 open CreatureQSet CaptureGuides CaptureFrame
 

@@ -31,7 +31,7 @@ open TransitiveModel
 namespace Plan
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
-variable {i j k f p q r w z y a b t s E A X Y : ZFSet.{u}}
+variable {i k f p q w z t s E A X : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns CaptureStart
 
@@ -65,7 +65,6 @@ theorem count_in {W : Set ZFSet.{u}} [TransitiveModel W] (h : V ⊆ W)
   rintro _ hz _ hz' _ hp ⟨_, -, rfl⟩ ⟨_, -, rfl⟩
   exact D.unique hs (hba hz) (hba hz') (hw _ _ hz) (hw _ _ hz')
     ⟨_, hdom hp, .refl (hdom hp), .refl (hdom hp)⟩
-
 
 /-- There is one old countable bound for all members which match. -/
 theorem active (hs : C.Pattern i s) (hc : C.Sound f i) :

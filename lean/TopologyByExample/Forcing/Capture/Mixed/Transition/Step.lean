@@ -25,11 +25,8 @@ open TransitiveModel PPointLimit TreePoset CaptureIteration
 open CaptureCuts CaptureThreads CaptureStages CaptureLift
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P Q : ForcingPoset M.carrier} {R : ForcedPosetData M P} {G J H : Set ZFSet.{u}}
-  {A B C D E F I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
-  {t₀ : Presented R i}
+  {M : CTM.{u}} {P : ForcingPoset M.carrier} {R : ForcedPosetData M P} {J : Set ZFSet.{u}}
+  {a i p t u y σ τ : ZFSet.{u}}
 
 /-- Recover the last coordinate of a tagged generic through the
 associated filter of actual pairs. -/

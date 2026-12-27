@@ -34,9 +34,9 @@ open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
+  {i j δ f p q r a u s t E F n m A X Y W H z : ZFSet.{u}}
   {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
-  {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
+  {N : Set ZFSet.{u}} [TransitiveModel N] {h : ℕ → ℕ}
 
 /-- Pure answers to the letters at one position form a partition. -/
 theorem answer_unique (hans : Answers I J) (hi : i ⊆ j)

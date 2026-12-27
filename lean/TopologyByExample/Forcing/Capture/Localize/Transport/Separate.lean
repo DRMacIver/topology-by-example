@@ -28,9 +28,8 @@ namespace TopologyByExample.Forcing.CaptureTransport
 open TransitiveModel CaptureVertices CaptureTraces
 open CaptureStart CaptureEvents
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}
-  {X m n A B C T E F Y I J K L f g α β a p q r s t u : ZFSet.{u}} {D : ZFSet.{u} → ZFSet.{u} → Prop}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {X m B C Y f g α β t u : ZFSet.{u}}
 
 /-- The points which first occur in the set indexed by `α`. -/
 def First (f α t : ZFSet.{u}) : Prop :=

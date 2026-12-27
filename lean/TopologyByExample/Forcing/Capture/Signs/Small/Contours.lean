@@ -33,13 +33,13 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {Y L A D T i j k : ZFSet.{u}}
 
 omit [TransitiveModel V] in
 theorem finite_slice (h : Slim V Y Nat.succ L) (n : ℕ) : (slice L n).Finite :=

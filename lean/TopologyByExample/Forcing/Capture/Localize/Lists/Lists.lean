@@ -30,8 +30,8 @@ open Capture.Trace (Alphabet Budget Numbering Large)
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {X Y H S A B U J K L E F T m n p q r z t x y a b i j k l s u v : ZFSet.{u}}
-  {R G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} {c w d : ℕ → ℕ}
+  {X Y H S A U L T m p t x y a b j k l u : ZFSet.{u}}
+  {R G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} {c : ℕ → ℕ}
 
 variable {D : ZFSet.{u}}
 

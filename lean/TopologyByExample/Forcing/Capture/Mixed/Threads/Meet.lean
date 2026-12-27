@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Thread
 
 /-!
@@ -23,10 +22,8 @@ namespace TopologyByExample.Forcing.CaptureThreads
 
 open TransitiveModel CaptureCuts
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
-  {G J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P Q R : ForcingPoset V}
+  {A D X Z a b c d k p q r u : ZFSet.{u}}
 
 /-- Restrict to conditions which can still occur jointly with the given point. -/
 def slice (P : ForcingPoset V) (X p : ZFSet.{u}) :=

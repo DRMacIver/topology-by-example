@@ -29,10 +29,9 @@ namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
 
-
 open CaptureStart CaptureTraces
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X T : ZFSet.{u}}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X : ZFSet.{u}}
 
 /-- The alternative for an arbitrary ccc order adding no countable subsets
 of ground sets. The second conclusion uses the actual restricted forcing. -/

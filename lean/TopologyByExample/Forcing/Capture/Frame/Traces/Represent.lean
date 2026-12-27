@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CaptureTraces
 open TransitiveModel CaptureVertices
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {m A B I Y : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u} → Prop}
+  {m A I Y : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- A countable family of requests for countable subsets can be met by subsets
 of a single countable set. -/

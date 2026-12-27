@@ -34,7 +34,7 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B x : ZFSet.{u}}
 
 open CreatureQSet ProperIteration
 open PartitionForcing.Different

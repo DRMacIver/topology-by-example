@@ -44,7 +44,7 @@ namespace Motive
 
 open Language Germ Walsh Program
 
-variable {W v t Z : ZFSet.{u}} {n p : ℕ} {P J : Size.{u}} {K : Columns.{u}}
+variable {W t : ZFSet.{u}} {n p : ℕ}
 
 variable (A : Motive S B W n p)
 

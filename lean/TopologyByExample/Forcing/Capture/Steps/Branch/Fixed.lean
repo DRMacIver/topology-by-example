@@ -28,7 +28,7 @@ open TransitiveModel
 open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ k l a b n B C D E X Y U R S T p q r : ZFSet.{u}}
+variable {Ω π α β γ k l n B E X R p q r : ZFSet.{u}}
 
 open CaptureVertices CaptureEvents
 
@@ -135,6 +135,5 @@ theorem fixed {M : CTM.{u}} (H : Tall M.carrier Ω π) (hg : IsGeneric H.poset G
   exact H.old_eval hg hb hbc he
 
 end Tall
-
 
 end TopologyByExample.Forcing.CaptureBranch

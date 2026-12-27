@@ -27,8 +27,7 @@ namespace TopologyByExample.Forcing.CaptureRank
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {I X m n l f g t A B C D σ α β γ : ZFSet.{u}}
-  {R : ZFSet.{u} → ZFSet.{u} → Prop}
+  {X m n l f g t D σ : ZFSet.{u}}
 
 /-- Each output coordinate is a fixed vertex or an input coordinate. -/
 structure Map (V : Set ZFSet.{u}) [TransitiveModel V] (X m n f : ZFSet.{u}) : Prop where

@@ -28,10 +28,10 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y Y : ZFSet.{u}}
+variable {S B A Y : ZFSet.{u}}
 
-variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
-variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
+variable {V : Set ZFSet.{u}} {X t : ZFSet.{u}}
+variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ : ZFSet.{u} → ZFSet.{u} → Prop}
 variable {C g b I J : ZFSet.{u}} [TransitiveModel V]
 
 /-- A set coding positivity for all predicates with internal extension on the alphabet. -/

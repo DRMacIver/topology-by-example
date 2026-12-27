@@ -28,9 +28,7 @@ namespace TopologyByExample.Forcing.CaptureMarks
 open TransitiveModel TreePoset CaptureFormula
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
-  {A B C D E F H I J K L R S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n o p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
-  {G : Set ZFSet.{u}}
+  {B L Z : ZFSet.{u}} {p q s t u z α : ZFSet.{u}}
 
 /-- The set of all nodes is a uniform term. -/
 theorem nodeTerm : Term.{u} fun V _ _ ↦ nodes V := .const (fun _ _ ↦ nodes_mem) uniform_nodes

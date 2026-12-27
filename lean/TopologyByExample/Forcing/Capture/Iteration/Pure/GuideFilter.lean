@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel
 
-
 open CaptureEvents Filter
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {R : ZFSet.{u} → Prop}

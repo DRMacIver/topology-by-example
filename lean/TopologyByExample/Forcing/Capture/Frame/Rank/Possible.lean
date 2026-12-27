@@ -29,12 +29,12 @@ namespace TopologyByExample.Forcing.CaptureRank
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {I X m n l f g t A B C D σ α β γ : ZFSet.{u}}
+  {I X m f t B D α β : ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
 open CaptureEvents
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-  {E F p q : ZFSet.{u}}
+  {E p q : ZFSet.{u}}
 
 /-- The possible instances below a condition. -/
 def Possible (P : ForcingPoset V) (E p t : ZFSet.{u}) : Prop :=

@@ -29,8 +29,8 @@ open CaptureVertices
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-variable {Ω π α β γ η ξ k l a b n B C D E F X Y U R S T p q r x y z f m t L J c i j A : ZFSet.{u}}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
+variable {Ω π α β k l X R p q x y z f t L c : ZFSet.{u}}
 
 /-- The nonempty horizontal slice generating a given region. -/
 def Horizontal (Ω π R c : ZFSet.{u}) :=

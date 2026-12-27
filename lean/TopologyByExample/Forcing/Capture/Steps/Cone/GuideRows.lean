@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.PositiveCone
 
 open TransitiveModel
 
-
 open CaptureTraces CaptureStart CaptureIteration
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]

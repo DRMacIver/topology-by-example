@@ -28,16 +28,14 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y L₀ : ZFSet.{u}}
+variable {S B A x L₀ : ZFSet.{u}}
 
 open PartitionForcing CreatureQSet
 open Filter (atTop)
 
-variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {X H U L I W Y J Z : ZFSet.{u}} {b c r : ℕ → ℕ}
-  {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-variable {g e d z i l u₀ j t s : ZFSet.{u}} {P : (ZFSet.{u} → Prop) → Prop}
-  {Γ Δ : ZFSet.{u} → ZFSet.{u} → Prop} {v : ZFSet.{u} → Prop}
+variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V] {X : ZFSet.{u}} {b : ℕ → ℕ}
+variable {e z i l j t s : ZFSet.{u}} {P : (ZFSet.{u} → Prop) → Prop}
+  {Γ : ZFSet.{u} → ZFSet.{u} → Prop} {v : ZFSet.{u} → Prop}
 variable {R T : ZFSet.{u} → Prop}
 
 /-- A finite list of instances of a scheme entails a property. -/

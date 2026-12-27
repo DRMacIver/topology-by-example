@@ -31,9 +31,9 @@ open NoNewReals (Base Suits MeetsDense Agree names mem_names Ev EvR evR_iff pure
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P : ForcingPoset M.carrier}
-  {A B C D E F H I K L N Q R T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+  {B C D K N R T : ZFSet.{u}}
+  {c d e f g s t u v x y z θ θ' τ σ : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 /-- The packets using names of the inner model. -/
 def codes (P : ForcingPoset M.carrier) (K : ZFSet.{u}) := packets M.carrier (names P K)

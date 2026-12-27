@@ -28,7 +28,7 @@ open TransitiveModel
 open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ k l a b n B C D E X Y U R S T p q r : ZFSet.{u}}
+variable {Ω α β γ k p q : ZFSet.{u}}
 
 /-- The system in which every projection is the identity. -/
 def flat (Ω : ZFSet.{u}) :=
@@ -92,6 +92,5 @@ theorem flat_tall (ho : Ω = aleph1In V) : Tall V Ω (flat Ω) := by
   exact hA.2 p hp q hq hn ((compatible L (hA.1 hp) (hA.1 hq)).mpr
     ⟨_, hg, _, hk, cone_sub L (hA.1 hp) h (mem_cone.mpr ⟨hg, hk, hag, down_flat hg ha hk⟩),
       cone_sub L (hA.1 hq) h' (mem_cone.mpr ⟨hg, hk, hbg, down_flat hg hb hk⟩)⟩)
-
 
 end TopologyByExample.Forcing.CaptureBranch

@@ -29,7 +29,7 @@ open BooleanForcing Assignment
 
 namespace Engine
 
-variable {I L : Type u} [Zero L] {d : Layout I} {s t v : Window d} (E : Engine d L)
+variable {I L : Type u} [Zero L] {d : Layout I} {s : Window d} (E : Engine d L)
 
 variable {E} {i : I} (c : E.Cohen i)
 

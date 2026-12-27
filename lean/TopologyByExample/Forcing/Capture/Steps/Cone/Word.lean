@@ -33,7 +33,7 @@ open TransitiveModel CaptureTraces CaptureStart CaptureVertices Filter
 
 open CaptureFrame CaptureEvents
 
-variable {M : CTM.{u}} {X m n E A : ZFSet.{u}} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {X m n E : ZFSet.{u}} {G : Set ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → Prop} {C : PositiveCone M.carrier X n}
 
 open CaptureLists PartitionForcing

@@ -28,9 +28,8 @@ open TransitiveModel
 namespace BooleanStage
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {L : GroundLabels M.carrier}
-  (F : BooleanStage P L) {p q r x y z : ZFSet.{u}}
+  (F : BooleanStage P L)
   {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-
 
 theorem forall_generic_iff (φ : Set ZFSet.{u} → CTM.{u} → CTM.{u} → Prop) :
     (∀ H (hH : IsGeneric F.total H), φ (F.first.preimage H)

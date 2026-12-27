@@ -29,9 +29,7 @@ open TransitiveModel TreePoset CaptureFormula CaptureIteration
 open CaptureCanonical (definable)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
-  {A B C D E F H I J K L R S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n o p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
-  {G : Set ZFSet.{u}}
+  {A B C F L X : ZFSet.{u}} {a o p q u z : ZFSet.{u}}
 
 /-- The test for a single point of the marking order. -/
 def Point (V : Set ZFSet.{u}) [TransitiveModel V] (B L A p : ZFSet.{u}) :=

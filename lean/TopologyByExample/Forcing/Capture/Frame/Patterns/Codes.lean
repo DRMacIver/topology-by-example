@@ -30,7 +30,7 @@ open LaverHitting (definable2_positive)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V}
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
-variable {A B C D X p q r a b s t v y z w τ : ZFSet.{u}}
+variable {A B C X p q r t y z τ : ZFSet.{u}}
 
 private theorem countable_predense (hc : HasCCC V P)
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 V R) :

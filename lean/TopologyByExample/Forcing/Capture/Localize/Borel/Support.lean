@@ -31,9 +31,8 @@ open TransitiveModel CaptureTraces
 
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}
-  {G H : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i}
+variable {M : CTM.{u}} {C : Plan M.carrier}
+  {j δ f p q r a b u w t T E F A D X L y z v U : ZFSet.{u}} {G : Set ZFSet.{u}} {K : C.Iter f δ}
 
 /-- If the first coordinates of a deciding antichain are supported
 before the cut, a direct positive witness still forces the event

@@ -31,7 +31,7 @@ open TransitiveModel
 namespace Plan
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
-variable {i j k f p q r w z y a b t s E A X Y : ZFSet.{u}}
+variable {i j f : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns CaptureStart
 

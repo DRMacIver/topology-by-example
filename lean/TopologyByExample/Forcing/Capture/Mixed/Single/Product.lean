@@ -36,12 +36,7 @@ open CaptureCuts
 open CapturePatterns (prod_compat)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P Q R : ForcingPoset V} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
-  {η ν ξ : ℕ → ZFSet.{u}} {m n : ℕ}
-  {U : ForcingPoset V}
+  {P Q : ForcingPoset V} {D c p q r t u v x y z : ZFSet.{u}} {U : ForcingPoset V}
 
 /-- Product with a fixed factor preserves a complete cut. -/
 theorem product_cut (c : Cut P Q) (U : ForcingPoset V) :

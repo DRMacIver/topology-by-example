@@ -27,10 +27,7 @@ open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
 open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
+  {P : ForcingPoset V} {D E I K T Z p q r u x z θ : ZFSet.{u}}
 
 /-- Density tested on a specified set of conditions and a specified relation. -/
 def DenseOn (I E D : ZFSet.{u}) :=

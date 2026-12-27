@@ -32,8 +32,8 @@ namespace TopologyByExample.Forcing.CaptureSymmetry
 open TransitiveModel TreePoset CapturePatterns CaptureHorizontal
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {B C D E F K X Y Z a b c d e f g h i j k p q r s t u v w x y z α β γ κ π ξ : ZFSet.{u}}
-  {G G' G₀ G₁ H : Set ZFSet.{u}}
+  {B C D a c f h p q r s t u v w x y z α β γ κ π ξ : ZFSet.{u}}
+  {G H : Set ZFSet.{u}}
 
 /-! ### Splitting a `symPrep` generic -/
 

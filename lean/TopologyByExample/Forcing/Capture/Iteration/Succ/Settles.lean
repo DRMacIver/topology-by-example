@@ -34,7 +34,7 @@ open TransitiveModel CaptureTraces CaptureIteration CapturePatterns
 open CaptureStart CaptureEvents
 
 variable {M : CTM.{u}} {C : Plan M.carrier} {G H K : Set ZFSet.{u}}
-  {X i j b w x y z v m n A B D S T E F Y L f g α β a p q r s t u U R : ZFSet.{u}}
+  {i w y z v S T E f p q r t u : ZFSet.{u}}
 
 variable {I : C.Iter f i}
 

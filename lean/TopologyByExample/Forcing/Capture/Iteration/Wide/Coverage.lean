@@ -30,12 +30,12 @@ open TransitiveModel
 
 open CapturePatterns
 
-variable {M : CTM.{u}} {G H H' : Set ZFSet.{u}}
-variable {i j k f g p q r s t A X Y B E D Z : ZFSet.{u}}
+variable {M : CTM.{u}} {G H : Set ZFSet.{u}}
+variable {i j k f p t X B D : ZFSet.{u}}
 
 open CaptureIteration CaptureStart
 
-variable {C : Plan M.carrier true} {I : C.Iter f i} {J : C.Iter f j}
+variable {C : Plan M.carrier true} {I : C.Iter f i}
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {D' B' : ZFSet.{u}}
   {wide : Bool} {L : System V D' B' wide}

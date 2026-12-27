@@ -55,9 +55,7 @@ end CompleteEmbedding
 namespace BooleanStage
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {L : GroundLabels M.carrier}
-  (F : BooleanStage P L) {p q r x y z : ZFSet.{u}}
-  {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-
+  (F : BooleanStage P L) {p q r x y : ZFSet.{u}}
 
 theorem checkGraph_dense (t : ZFSet.{u}) (ht : t ∈ (twoStepPoset M P F.name).P) :
     ∃ s ∈ F.total.P, (twoStepPoset M P F.name).Le (apply F.checkGraph s) t := by

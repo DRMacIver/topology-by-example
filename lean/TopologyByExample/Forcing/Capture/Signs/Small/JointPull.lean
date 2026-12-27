@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureSmall.Germ
 open TransitiveModel Capture.Trace CaptureFrame CaptureVertices Program Filter
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {S X B E r f g x y : ZFSet.{u}} {q : ZFSet.{u} → ZFSet.{u}}
+  {S X B E r f g y : ZFSet.{u}} {q : ZFSet.{u} → ZFSet.{u}}
 
 /-- Closure under replacing the first argument of a binary test. -/
 def RowPull (S E : ZFSet.{u}) (q : ZFSet.{u} → ZFSet.{u}) :=

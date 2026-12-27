@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel CapturePatterns
 
-
 /-- A map lifting common lower bounds reflects compatibility. -/
 theorem DenseMap.ccc {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset V}
     {π : ZFSet.{u} → ZFSet.{u}} (D : DenseMap P Q π) (hc : HasCCC V Q) : HasCCC V P := by
@@ -41,7 +40,7 @@ theorem DenseMap.ccc {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset
 namespace Plan
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {G : Set ZFSet.{u}}
-  {j f X p q t n e a b : ZFSet.{u}} {I : C.Iter f (insert j j)}
+  {j f X p q t : ZFSet.{u}} {I : C.Iter f (insert j j)}
   {hg : IsGeneric I.prev.poset G} {Q : ForcingPoset (M.extend _ hg).carrier}
 
 /-- Chain condition at a cut, using the usual quotient by a complete embedding. -/

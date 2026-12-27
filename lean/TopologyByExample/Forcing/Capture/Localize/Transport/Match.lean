@@ -29,10 +29,8 @@ namespace TopologyByExample.Forcing.CaptureTransport
 open TransitiveModel CaptureTraces CaptureIteration CapturePatterns
 open CaptureEvents
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}
-  {X j b w x y z v m n A B C T E F Y I J K L f g α β a p q r s t u : ZFSet.{u}}
-  {D : ZFSet.{u} → ZFSet.{u} → Prop}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {P : ForcingPoset M.carrier} {j b w y C J f a p q r u : ZFSet.{u}}
 
 variable {C : Plan V} (I₀ : C.Iter f ∅) (J : C.Iter f j)
 

@@ -31,7 +31,7 @@ open TransitiveModel
 
 open TreePoset CaptureFormula
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {U t A : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {U t : ZFSet.{u}}
 
 /-- Decode the ultrafilter at one node. -/
 def fanAt (U t : ZFSet.{u}) : ZFSet.{u} := by

@@ -27,17 +27,15 @@ namespace TopologyByExample.Forcing.Capture
 
 open TransitiveModel
 
-
 open Trace CreatureQSet CreatureQSet.Params PartitionForcing
 open Filter (atTop)
 
 namespace Coding
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S X B Y a δ z q i j l d e O : ZFSet.{u}} {D : Params M}
-  {R T U : ZFSet.{u} → Prop}
+  {S X B Y a δ z q j l d e O : ZFSet.{u}} {D : Params M}
 
-variable {w H p α ξ : ZFSet.{u}}
+variable {w H p : ZFSet.{u}}
 variable {G : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- Encode a ternary test as a single member of the algebra. -/

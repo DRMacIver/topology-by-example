@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing
 open ZFSet
 
 variable {M N L : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] [TransitiveModel L]
-  {P Q R : ForcingPoset M} {p q s t : ZFSet.{u}}
+  {P Q : ForcingPoset M} {p q s t : ZFSet.{u}}
 
 namespace CompleteEmbedding
 

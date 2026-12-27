@@ -27,7 +27,6 @@ namespace Walsh
 open Filter Topology
 
 variable {α : Type*} {D : Filter α} {F : α → ℕ → Series ℕ} {d : ℕ} {C : ℝ}
-  {u v : α → ℕ → ℕ}
 
 open Language
 

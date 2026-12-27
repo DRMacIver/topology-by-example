@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.Capture.Trace.Stored
 
 open TransitiveModel
 
-
 open Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B D : ZFSet.{u}}

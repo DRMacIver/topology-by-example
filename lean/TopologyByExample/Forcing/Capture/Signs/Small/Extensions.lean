@@ -28,17 +28,17 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {A P q p e i j k t : ZFSet.{u}}
 
 variable {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
-variable {H : ZFSet.{u} → ZFSet.{u} → Prop} {y x U W M : ZFSet.{u}}
+variable {x : ZFSet.{u}}
 
 /-- A dense requirement at each parameter. -/
 def Dense (S P A : ZFSet.{u}) :=

@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.CaptureTraces
 open TransitiveModel CaptureVertices
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {X n m A D H t u p x : ZFSet.{u}}
+  {X n A D H t u p x : ZFSet.{u}}
 
 /-- Agreement at the first `n` entries. -/
 def Same (n t u : ZFSet.{u}) : Prop := ∀ i ∈ n, apply t i = apply u i

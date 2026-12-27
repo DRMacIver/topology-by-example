@@ -27,10 +27,8 @@ open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
 open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
+  {M : CTM.{u}} {P : ForcingPoset V} {Q : ForcingPoset V} {G J : Set ZFSet.{u}}
+  {D K Z c u x z θ : ZFSet.{u}}
 
 variable {P Q : ForcingPoset M.carrier}
 
@@ -81,7 +79,7 @@ theorem commute_quotient (c : Cut P Q) (hg : IsGeneric Q G)
   let U := M.extend P (c.generic hg)
   let Z := quotient c (c.generic hg)
   have hz := quotient_generic c hg
-  have hw : (U.extend Z hz).carrier ⊆ (M.extend Q hg).carrier := 
+  have hw : (U.extend Z hz).carrier ⊆ (M.extend Q hg).carrier :=
     (congrArg CTM.carrier (extend_quotient c _ hz hg)).subset
   let R' : ForcingPoset (U.extend Z hz).carrier := later R (subset_genericExtension _ hz.one_mem)
   have h : IsGeneric R' J :=

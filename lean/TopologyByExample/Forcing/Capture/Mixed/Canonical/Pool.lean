@@ -28,9 +28,8 @@ namespace TopologyByExample.Forcing.CaptureCanonical
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {P : ForcingPoset V} {R : Requirement.{u}} {G : Set ZFSet.{u}}
-  {A B C D E F H I K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {P : ForcingPoset V}
+  {G : Set ZFSet.{u}} {A a b p q t u x y z : ZFSet.{u}}
 
 /-- Names appearing two levels down. -/
 def base (a : ZFSet.{u}) := dom (ZFSet.sUnion (dom a))

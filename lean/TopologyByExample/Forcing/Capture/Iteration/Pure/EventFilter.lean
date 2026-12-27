@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan
 
 open TransitiveModel
 
-
 open ForcingPoset CaptureEvents Filter
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}

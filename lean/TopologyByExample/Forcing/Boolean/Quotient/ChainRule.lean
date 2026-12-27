@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.CompleteEmbedding
 
 open TransitiveModel
 
-
 variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} (i : CompleteEmbedding P Q)
 
 /-- Build the chain condition from the prefix and quotient. -/

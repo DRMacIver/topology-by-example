@@ -34,7 +34,7 @@ namespace Check
 
 open Germ Program CaptureFrame CaptureVertices Filter
 
-variable {E W g v e A H c t f l a b n m r d k Z α δ ξ q I u : ZFSet.{u}}
+variable {W g v e A H c t f l a b n m r d k Z δ ξ q u : ZFSet.{u}}
   {P J : Size.{u}} {K : Columns.{u}} {D : Device.{u}}
 
 theorem earlier_test (F : Frame V S X B) (hs : Stored V S B) (h : Reserve V P J K)

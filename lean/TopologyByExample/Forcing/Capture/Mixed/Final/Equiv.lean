@@ -37,8 +37,6 @@ namespace TopologyByExample.Forcing.CaptureFinal
 open TransitiveModel Elementary CaptureSymmetry CaptureMixed CaptureStages
 open CaptureThreads CaptureCuts CaptureMarks CaptureEvents TreePoset FormulaMeta
 
-variable {M : CTM.{u}}
-
 /-- A `PaneBridge` fixes every `CaptureSymmetry.Simple` element in `K`. -/
 theorem bridge_simple {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
     {θ K : ZFSet.{u}} (b : PaneBridge V W θ K) {x : ZFSet.{u}}

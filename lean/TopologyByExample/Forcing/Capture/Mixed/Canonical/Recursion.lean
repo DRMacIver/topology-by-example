@@ -30,9 +30,8 @@ namespace TopologyByExample.Forcing.CaptureCanonical
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
 open FormulaMeta (term_ran term_restrict u_isFunction)
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {P : ForcingPoset V} {R : Requirement.{u}} {G : Set ZFSet.{u}}
-  {A B C D E F H I K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {R : Requirement.{u}}
+  {F a b f r u x y z : ZFSet.{u}}
 
 /-- A single formula valid throughout the construction can be used as
 a definition in any particular universe. -/

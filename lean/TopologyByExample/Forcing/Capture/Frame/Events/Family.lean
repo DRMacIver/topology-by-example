@@ -29,8 +29,8 @@ namespace TopologyByExample.Forcing.CaptureEvents
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {I X T A B C D E F H K x y z p q r t m α β : ZFSet.{u}}
-variable {P : ForcingPoset V} {G : Set ZFSet.{u}}
+  {T A B C D E F K z p q t : ZFSet.{u}}
+variable {P : ForcingPoset V}
 
 /-- Recognise the open codes in the ground model. -/
 theorem def_code (P : ForcingPoset V) (ht : T ∈ V) : Definable1 V (Code P T) := by
@@ -118,7 +118,6 @@ theorem code (hb : Basis V T K) (he : E ∈ B) : Code P T E :=
   h.induction he (fun _ ha ↦ const_code P (trans hb.mem ha) (hb.sub _ ha))
     (fun _ hd _ _ ↦ mask_code hb.domain hd)
     (fun _ _ hf ↦ opposite_code P hb.domain hf.mem) (fun _ hc _ _ ↦ Code.union hc)
-
 
 variable (hb : Basis V T K)
 include hb

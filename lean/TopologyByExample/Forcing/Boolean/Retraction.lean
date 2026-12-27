@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Hom.CompleteLattice
 public import TopologyByExample.Forcing.Boolean.Projection
 
-
-
-
 /-!
 # The projection associated to a complete Boolean embedding
 

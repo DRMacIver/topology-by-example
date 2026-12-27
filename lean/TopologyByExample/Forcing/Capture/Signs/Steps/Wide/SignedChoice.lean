@@ -83,5 +83,4 @@ theorem signedChoice_exists (hv : M ⊆ V.carrier) (hb : Base V.carrier X S)
   obtain ⟨W, hW, hp⟩ := signedConeTest_exists hv hb hf hc hl hs L.sets hw hi hn hq hj D h
   exact ⟨W, hW, J, hj, hJ, _, L.levels.mem, rfl, .inr hp⟩
 
-
 end TopologyByExample.Forcing.CaptureWide

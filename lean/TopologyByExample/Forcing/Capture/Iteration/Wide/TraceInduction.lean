@@ -27,8 +27,8 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel CaptureTraces CapturePatterns CaptureIteration CaptureIteration.Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier true} {G : Set ZFSet.{u}}
-  {D f X δ : ZFSet.{u}}
+variable {M : CTM.{u}} {C : Plan M.carrier true}
+  {f X δ : ZFSet.{u}}
 
 /-- Induct along any interval starting at the empty cut. -/
 theorem Preserved.of_steps (hx : Full M.carrier X)

@@ -31,7 +31,7 @@ open TransitiveModel
 open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ η k l a b n B C D E X Y U R S T p q r e H L m t : ZFSet.{u}}
+variable {Ω π α η k B X Y U R S r H L m : ZFSet.{u}}
 
 open CaptureVertices CaptureTraces CaptureFrame PartitionForcing CaptureLists
 open Capture.Trace (Alphabet Budget Large)
@@ -84,6 +84,5 @@ theorem Panel.lists (A : Panel V Ω π S (tests V X S) U)
       (finite_missing hH (hh' _ (mem_ran.mpr ⟨_, graph hff h⟩)))
   obtain ⟨k, _, hh⟩ := A.earlier L hη ha h
   exact catches_principal hh
-
 
 end TopologyByExample.Forcing.CaptureBranch

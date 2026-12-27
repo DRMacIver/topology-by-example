@@ -30,13 +30,13 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 namespace Rule
 
 open Germ TreePoset CaptureFormula
 
-variable {Ω π A r s q w E Q c k Z Y δ J D : ZFSet.{u}}
+variable {s : ZFSet.{u}}
 
 variable {s t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
 

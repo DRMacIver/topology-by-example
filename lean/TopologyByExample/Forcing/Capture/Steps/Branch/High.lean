@@ -29,7 +29,7 @@ open TransitiveModel
 open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ k l a b n B C D E X Y U R S T p q r : ZFSet.{u}}
+variable {Ω π α β γ l X p q r : ZFSet.{u}}
 
 open CaptureVertices
 
@@ -110,6 +110,5 @@ theorem common (hx : X ∈ V) (hc : IsCountableIn V X) {P : ZFSet.{u} → ZFSet.
   exact hm x hx' _ _ (cone_le H.levels hq hn) ht
 
 end Tall
-
 
 end TopologyByExample.Forcing.CaptureBranch

@@ -30,8 +30,7 @@ open TransitiveModel
 open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ k l a b n B C D E X Y U R S T p q r : ZFSet.{u}}
-
+variable {Ω α β a b X : ZFSet.{u}}
 
 /-- Pairs of node numbers. -/
 def square : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega

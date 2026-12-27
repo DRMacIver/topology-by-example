@@ -31,7 +31,7 @@ open PartitionForcing CreatureQSet Capture.Trace
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S B U A C K H E Y e f α β γ X : ZFSet.{u}} {b c : ℕ → ℕ}
+  {C γ : ZFSet.{u}} {b c : ℕ → ℕ}
 
 /-- A code for a class of functions on the natural numbers. -/
 structure ClassCode (M : Set ZFSet.{u}) (P : (ℕ → ℕ) → Prop) (C : ZFSet.{u}) : Prop where

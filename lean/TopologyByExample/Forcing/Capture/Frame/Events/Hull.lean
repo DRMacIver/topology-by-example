@@ -29,8 +29,7 @@ namespace TopologyByExample.Forcing.CaptureEvents
 
 open TransitiveModel CaptureVertices CaptureTraces
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {I X T A B C D E F H K x y z p q r t m α β : ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {I B C x y : ZFSet.{u}}
 
 variable {R : ZFSet.{u} → ZFSet.{u} → Prop}
 

@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.ForcingPoset.Name
 
 open TransitiveModel
 
-
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {D I X : ZFSet.{u}}
 
 /-- The members of a row in the interpretation of a name. -/

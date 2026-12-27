@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureTraces
 open TransitiveModel CaptureVertices
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {c : Construction V}
-  {S T x s m i p q r t α β : ZFSet.{u}}
+  {T x s m i p q r t α β : ZFSet.{u}}
 
 /-- A branch in a cone extends the node defining that cone. -/
 theorem extends_node (ht : IsSacksTree V T) (hs : s ∈ T)

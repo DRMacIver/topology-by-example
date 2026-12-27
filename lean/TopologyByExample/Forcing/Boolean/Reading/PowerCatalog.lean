@@ -31,7 +31,6 @@ namespace TopologyByExample.Forcing.ForcingPoset.Name
 
 open TransitiveModel
 
-
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X I A : ZFSet.{u}}
 
 /-- Any ground family containing the nice relations suffices. -/

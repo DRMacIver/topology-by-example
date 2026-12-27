@@ -27,10 +27,8 @@ namespace TopologyByExample.Forcing.CaptureMarks
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
-  {A B C D E F H I J K L R S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n o p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
-  {G : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {B L T : ZFSet.{u}}
+  {e o u x : ZFSet.{u}}
 
 /-- The predicate of being a binary Souslin tree in the model of evaluation. -/
 def souslinTest : Requirement.{u} where

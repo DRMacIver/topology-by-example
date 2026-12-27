@@ -28,15 +28,10 @@ namespace TopologyByExample.Forcing.CaptureAlignment
 open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureMixed
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H I K L N S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g h i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
+  {D K N : ZFSet.{u}} {a d h p q r u v w x y θ : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 open CaptureStages CaptureIteration ProperIteration CapturePairing
-
-variable {Λ : Layout M} {κ : ZFSet.{u}}
 
 /-- The aligned master conditions. -/
 def aligned (P : ForcingPoset V) (K h : ZFSet.{u}) :=

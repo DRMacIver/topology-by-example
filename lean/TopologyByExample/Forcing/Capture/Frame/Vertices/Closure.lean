@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.CaptureVertices
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R : ZFSet.{u} → ZFSet.{u} → Prop}
-  {I A B m : ZFSet.{u}}
+  {I A m : ZFSet.{u}}
 
 /-- A finite power of a countable set is countable. -/
 theorem countable_power (hm : m ∈ ZFSet.omega) (ha : A ∈ V) (hc : IsCountableIn V A) :

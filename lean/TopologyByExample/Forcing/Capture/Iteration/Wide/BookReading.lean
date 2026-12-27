@@ -28,9 +28,8 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel CapturePatterns CaptureIteration CaptureIteration.Plan
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {G : Set ZFSet.{u}} {D T B j : ZFSet.{u}}
-  {hd : D ∈ M.carrier} {wide : Bool}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {D j : ZFSet.{u}} {hd : D ∈ M.carrier} {wide : Bool}
 
 /-- A common bound on comparison triples over all cuts of the preparation. -/
 def comparisonSpace (V : Set ZFSet.{u}) [TransitiveModel V] (D : ZFSet.{u}) (wide : Bool) :=

@@ -33,7 +33,7 @@ namespace Germ
 
 open CaptureVertices Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {A E P r w c f g x y d : ZFSet.{u}}
 
 /-- Data used for canonical choices of variables at one guide. -/
 structure Catalogue (V : Set ZFSet.{u}) [TransitiveModel V] (S X B A E P r w c : ZFSet.{u}) :

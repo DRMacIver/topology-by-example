@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel CapturePatterns
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {D S : ZFSet.{u}}
 
 /-- A cover by families closed under intersection. -/
@@ -40,7 +39,7 @@ structure GuideCover (Q : ForcingPoset V) (D S : ZFSet.{u}) : Prop where
   cover : ∀ ⦃p⦄, p ∈ Q.P → ∃ d ∈ D, p ∈ apply S d
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-  {wide : Bool} {X n ξ η p a b e : ZFSet.{u}}
+  {wide : Bool} {X n ξ η p a b : ZFSet.{u}}
 
 /-- A name for a family of guides and a complete list of entries. -/
 structure GuideTable (P : ForcingPoset M.carrier) (W : P.Name)

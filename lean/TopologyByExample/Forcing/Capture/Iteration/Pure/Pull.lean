@@ -25,12 +25,12 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
-variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c U ξ e : ZFSet.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
+variable {j f u t T E m X L U : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
 
-variable {G H K : Set ZFSet.{u}} {I : C.Iter f (insert j j)}
+variable {G K : Set ZFSet.{u}} {I : C.Iter f (insert j j)}
 
 namespace Link
 

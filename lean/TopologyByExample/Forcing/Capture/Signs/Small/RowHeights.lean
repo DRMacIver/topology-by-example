@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel Elementary Capture.Trace Check Filter
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {K θ S B A Z r s Y : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {K θ S B Z r Y : ZFSet.{u}}
 
 /-- Reading the members of an elementary model by an injection in
 that model, with no requirement on the range of the injection. -/

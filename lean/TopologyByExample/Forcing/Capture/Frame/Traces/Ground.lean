@@ -32,7 +32,7 @@ open PartitionForcing
 open Filter (atTop)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {P F Y K ρ S L : ZFSet.{u}} {r w : ℕ → ℕ}
+  {F Y K ρ S L : ZFSet.{u}} {r w : ℕ → ℕ}
 
 /-- Merge countably many slaloms by admitting at most the first `r n`
 slaloms in the `n`th position. -/

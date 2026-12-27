@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.CapturePatterns
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E X s t v a b e i j k : ZFSet.{u}}
+variable {D X s t a e i j k : ZFSet.{u}}
 
 variable {wide : Bool} {Y : ZFSet.{u}}
 

@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.CaptureFan.LabelRule
 
 open TransitiveModel
 
-
 open CaptureIteration CaptureEvents Capture.Trace CaptureSmall CaptureSmall.Germ Filter
 
 open TreePoset CaptureFormula

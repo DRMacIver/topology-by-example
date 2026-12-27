@@ -28,8 +28,8 @@ namespace TopologyByExample.Forcing.Joint
 
 open ZFSet
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {p : ZFSet.{u}}
-  {G : Set ZFSet.{u}} (rs ts : List (Request P))
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
+  {G : Set ZFSet.{u}} (rs : List (Request P))
 
 /-- Endpoint together with the existence of a realizing original
 generic. The ground and the original poset remain fixed. -/

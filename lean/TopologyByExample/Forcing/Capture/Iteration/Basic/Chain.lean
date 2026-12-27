@@ -32,7 +32,7 @@ open TransitiveModel
 open CapturePatterns
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {D B E F X i j f : ZFSet.{u}}
+variable {D B E F X i f : ZFSet.{u}}
 
 /-- Union of two sets as a definable term. -/
 theorem union_def : Definable3 V (fun y a b ↦ y = a ∪ b) := by

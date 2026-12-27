@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Limit
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Outline
 
@@ -28,10 +27,8 @@ namespace TopologyByExample.Forcing.CaptureThreads
 
 open TransitiveModel CaptureCuts
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
-  {G J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P Q R : ForcingPoset V}
+  {D K a b m n p q r u v : ZFSet.{u}}
 
 /-- A coherent list of positive choices at cofinally many cuts. -/
 structure Schedule (P : ForcingPoset V) (D : ZFSet.{u}) (U : ℕ → ForcingPoset V)

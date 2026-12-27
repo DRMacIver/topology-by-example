@@ -30,7 +30,7 @@ namespace Walsh
 open Filter Topology
 
 variable {α : Type*} {D : Filter α} {F : α → ℕ → Series ℕ} {d : ℕ} {C : ℝ}
-  {u v : α → ℕ → ℕ}
+  {u : α → ℕ → ℕ}
 
 /-- Variables in terms above a threshold. -/
 def Heavy (f : Series ℕ) (k i : ℕ) :=

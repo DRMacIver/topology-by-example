@@ -32,7 +32,7 @@ open Filter ForcingPoset
 variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {S T : ZFSet.{u}}
   {f : BoundedLatticeHom Q.completion P.completion}
   {v : Q.Generics → ℕ ↪ ZFSet.{u}} {F : Q.Generics → ℕ → Series ℕ}
-  {d : ℕ} {C L : ℝ}
+  {d : ℕ} {C : ℝ}
 
 /-- The required readings of a polynomial sequence. These involve just names
 for individual selected variables and Boolean values of rational comparisons. -/

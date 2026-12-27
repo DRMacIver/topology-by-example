@@ -101,5 +101,4 @@ theorem tall : Uniform.{u} fun V _ ρ ↦ Tall V (ρ 0) (ρ 1) := by
 
 end Formula
 
-
 end TopologyByExample.Forcing.CaptureBranch

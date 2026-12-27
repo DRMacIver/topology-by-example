@@ -31,7 +31,7 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureRecurrence
 
 variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}
+  {i j k δ f u t E F Z d m A D X x U : ZFSet.{u}}
   {G : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i}
 
 /-- Forcing equivalence on individual tuples transfers the Borel property. -/

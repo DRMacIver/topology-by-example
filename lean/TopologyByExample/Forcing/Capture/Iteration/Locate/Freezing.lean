@@ -27,8 +27,8 @@ open TransitiveModel
 open CaptureEvents CaptureStart CapturePatterns CaptureTraces
 open CaptureVertices (def_app app_mem graph countable_range)
 
-variable {M N : CTM.{u}} {G H J : Set ZFSet.{u}}
-  {X T A B D E F K L Y p q r x y z t u w a b c i j k n m s f g ξ η α β δ d e U : ZFSet.{u}}
+variable {M : CTM.{u}} {H : Set ZFSet.{u}}
+  {T E F K p q r y z t u w s : ZFSet.{u}}
 
 variable {P Q : ForcingPoset M.carrier}
 

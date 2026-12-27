@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Run
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Present
@@ -32,10 +31,8 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureFrame CaptureFormula CaptureBorel
 open CreatureQSet
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {i j k f p q r a b s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
-  {V : Set ZFSet.{u}} [TransitiveModel V] {aux : Auxiliary.{u}}
+variable {j f a s T Z d D X W U S : ZFSet.{u}} {G : Set ZFSet.{u}} {V : Set ZFSet.{u}}
+  [TransitiveModel V] {aux : Auxiliary.{u}}
 
 /-- A criterion together with existence at prefixes suffices to
 run either of the schedules. -/

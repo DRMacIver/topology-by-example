@@ -35,7 +35,7 @@ open TransitiveModel TreePoset CapturePatterns CaptureHorizontal
 open CaptureIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {D E F K X Y Z a b c d e f g h i j k p q r s t u v w x y z α β γ κ π : ZFSet.{u}}
+  {D E a b f h p q r s t u v w x y z α γ κ π : ZFSet.{u}}
   {G G' : Set ZFSet.{u}}
 
 /-! ### Helper for double inverse of a bijection -/

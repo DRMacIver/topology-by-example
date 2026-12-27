@@ -28,9 +28,7 @@ namespace TopologyByExample.Forcing.CaptureMarks
 open TransitiveModel PPointLimit TreePoset CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
-  {A B C D E F H I J K L R S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g h i j k l m n p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
-  {G : Set ZFSet.{u}}
+  {A F H T U Z : ZFSet.{u}} {a c d e h p q s u x α β : ZFSet.{u}}
 
 /-- Avoiding one node at the common height leaves a free tuple. -/
 theorem Loose.insert (h : Loose P Z a α) (hz : Promise P A Z)

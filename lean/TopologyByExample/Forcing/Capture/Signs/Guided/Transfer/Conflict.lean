@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan.CutEvents
 open TransitiveModel CaptureEvents CapturePatterns
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j δ f s E T t x : ZFSet.{u}} {G : Set ZFSet.{u}}
+  {i j δ f s E T t : ZFSet.{u}} {G : Set ZFSet.{u}}
   {I : C.Iter f i} {J : C.Iter f j} {K : C.Iter f δ}
   (R : CutEvents K T)
 

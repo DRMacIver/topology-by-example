@@ -27,8 +27,7 @@ open TransitiveModel
 namespace BooleanStage
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {L : GroundLabels M.carrier}
-  (F : BooleanStage P L) {p q r x y z : ZFSet.{u}}
-  {G : Set ZFSet.{u}} (hG : IsGeneric P G)
+  (F : BooleanStage P L) {p x : ZFSet.{u}}
 
 /-- Graph sending each pair to its canonical condition in the named iteration. -/
 def checkGraph : ZFSet.{u} :=

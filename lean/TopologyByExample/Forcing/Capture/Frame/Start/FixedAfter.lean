@@ -30,8 +30,7 @@ namespace TopologyByExample.Forcing.CaptureStart.FixedCounts
 open TransitiveModel CapturePatterns Boolean.Reading
 open TreePoset (mem_ctbl)
 
-variable {M N : CTM.{u}} {P Q : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-  {p : ZFSet.{u}}
+variable {M N : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
 
 /-- Agreement on countable subsets persists after a common forcing which
 has the countable chain condition in the larger model. -/

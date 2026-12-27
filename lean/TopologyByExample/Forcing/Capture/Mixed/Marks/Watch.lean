@@ -27,9 +27,7 @@ namespace TopologyByExample.Forcing.CaptureMarks
 open TransitiveModel PPointLimit TreePoset CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
-  {A B C D E F H I J K L R S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g h i j k l m n p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
-  {G : Set ZFSet.{u}}
+  {A F H S T Z : ZFSet.{u}} {a c d h i j p q s t u v x y z α β γ : ZFSet.{u}}
 
 /-- A promise with room at a level above the marks can be recorded. -/
 theorem Condition.record (h : Condition P A a F) (hz : Promise P A Z)

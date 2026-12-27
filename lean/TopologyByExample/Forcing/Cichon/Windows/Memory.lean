@@ -29,7 +29,7 @@ open BooleanForcing Assignment
 
 namespace Engine
 
-variable {I L : Type u} [Zero L] {d : Layout I} {s t v : Window d} (E : Engine d L)
+variable {I L : Type u} [Zero L] {d : Layout I} {s t : Window d} (E : Engine d L)
 
 /-- The coordinates needed for a single Boolean value, including their memory. -/
 def needed (a : E.Val ⊤) : Window d := sInf {s | a ∈ E.image s}

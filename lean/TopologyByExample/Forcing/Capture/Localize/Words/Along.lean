@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Localize.Words.Phrase
 public import TopologyByExample.Forcing.Capture.Localize.Words.Table
 
@@ -35,8 +34,8 @@ open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
+  {i j k f p a b u s t T n A D Y W L H x : ZFSet.{u}}
+  {K : Set ZFSet.{u}} {J : C.Iter f j}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
 
 /-- Eventual capture on an alphabet leaves only finitely many

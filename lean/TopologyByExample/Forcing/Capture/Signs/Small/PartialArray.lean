@@ -27,7 +27,6 @@ namespace TopologyByExample.Forcing.CaptureSmall.Germ
 
 open TransitiveModel
 
-
 open PartitionForcing Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}

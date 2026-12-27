@@ -31,7 +31,7 @@ open TransitiveModel PartitionForcing CaptureVertices CaptureTraces CaptureStart
 open Capture.Trace (Large TestGuide Scheme row code row_code Alphabet Budget CountableCover Read)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {X S m n U p : ZFSet.{u}} {R Γ : ZFSet.{u} → ZFSet.{u} → Prop}
+  {X S m n U : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u} → Prop}
 variable (C : PositiveCone V X n)
 
 /-- In each joint array the guide has one list for all tuples. At every

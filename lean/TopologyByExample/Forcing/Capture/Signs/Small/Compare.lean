@@ -36,7 +36,7 @@ namespace Levels
 
 open Germ CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
+variable {Ω π D I α β γ δ i j f g h x y z a : ZFSet.{u}} {P : Size.{u}}
   {R : ZFSet.{u} → Prop}
 
 /-- The indices of all the arrays on all levels. -/

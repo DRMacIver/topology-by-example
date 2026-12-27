@@ -31,8 +31,8 @@ open TransitiveModel CaptureVertices CaptureTraces
 open CaptureStart CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}
-  {X m n A B C T E F Y I J K L f g α β a p q r s t u : ZFSet.{u}} {D : ZFSet.{u} → ZFSet.{u} → Prop}
+  {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
+  {X m T E F Y g α β p q r t u : ZFSet.{u}} {D : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- The open event consisting of matching patterns. -/
 def image (P Q : ForcingPoset V) (D : ZFSet.{u} → ZFSet.{u} → Prop) (T E : ZFSet.{u}) :=

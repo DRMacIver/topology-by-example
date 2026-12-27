@@ -35,7 +35,6 @@ namespace TopologyByExample.Forcing.ForcingPoset
 
 open TransitiveModel
 
-
 /-- A table of names covering σ up to forced equality, expressed on codes. -/
 def CatalogCode (V : Set ZFSet.{u}) (A L o σ I T : ZFSet.{u}) : Prop :=
   (∀ i ∈ I, IsName A (apply T i) ∧ UniformForcesMem V A L o (apply T i) σ) ∧

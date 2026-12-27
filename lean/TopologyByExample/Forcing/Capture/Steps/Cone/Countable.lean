@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.CaptureTraces
 
 open TransitiveModel CaptureTraces CaptureStart CaptureVertices Filter
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X n A I : ZFSet.{u}}
 
 /-- Removing a small set from a positive set leaves a positive set. -/

@@ -31,16 +31,15 @@ namespace Levels
 
 open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
-  {R : ZFSet.{u} → Prop}
+variable {Ω π D I δ i k g h z E Q r w c s a : ZFSet.{u}} {P : Size.{u}}
 
 open Diagram
 
-variable {C D' E' Q' c' q e d n m : ZFSet.{u}} {N : Device.{u}}
+variable {q e d n : ZFSet.{u}} {N : Device.{u}}
 
-variable {W Y Z U A v l : ZFSet.{u}}
+variable {W Y Z A : ZFSet.{u}}
 
-variable {p b J H : ZFSet.{u}}
+variable {p b H : ZFSet.{u}}
 
 /-- Only steps answering requests are included. -/
 def Replies (N : Device.{u}) (S B A r s w q δ k Y Z D E Q c H : ZFSet.{u}) :=

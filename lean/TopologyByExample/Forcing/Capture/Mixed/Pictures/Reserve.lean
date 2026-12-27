@@ -32,8 +32,8 @@ open NoNewReals (Base Suits MeetsDense Agree names mem_names Ev EvR evR_iff pure
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P : ForcingPoset M.carrier}
-  {A B C D E F H I K L N Q R T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
+  {C F H K N Q R X Z : ZFSet.{u}}
+  {a b c g p r s t u v θ θ' τ σ ζ π : ZFSet.{u}}
   {G G' J : Set ZFSet.{u}}
 
 namespace Scope.Reference

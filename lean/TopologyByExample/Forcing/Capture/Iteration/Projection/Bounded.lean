@@ -27,13 +27,13 @@ open TransitiveModel
 open CaptureEvents CaptureStart CapturePatterns CaptureTraces
 open CaptureVertices (def_app app_mem graph countable_range)
 
-variable {M N : CTM.{u}} {G H J : Set ZFSet.{u}}
-  {X T A B D E F L Y Z S p q r x y z t u w a b c i j k n m s f g ξ η l v α β δ d e U : ZFSet.{u}}
+variable {M : CTM.{u}} {G H : Set ZFSet.{u}}
+  {X T A D E F Y p q r t u a b j k f δ U : ZFSet.{u}}
 
 open CaptureLocate
 open CaptureIteration CaptureIteration.Plan
 
-variable {wide : Bool} {C : Plan M.carrier wide} {I : C.Iter f i} {K : C.Iter f δ}
+variable {wide : Bool} {C : Plan M.carrier wide} {K : C.Iter f δ}
 
 /-- The conditions in a countable maximal antichain inside an open region
 suffice to transfer membership in that region to a second generic. -/

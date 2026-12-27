@@ -30,9 +30,8 @@ open CaptureTransport CaptureEvents PartitionForcing
 open Capture.Trace (Alphabet Budget)
 open Filter (atTop)
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {c : ℕ → ℕ}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X Y H E F m p t y a i u : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 /-- The open code reads precisely the true letter and tuple pairs. -/
 structure Reads (hG : IsGeneric P G) (X m H F E : ZFSet.{u}) : Prop where

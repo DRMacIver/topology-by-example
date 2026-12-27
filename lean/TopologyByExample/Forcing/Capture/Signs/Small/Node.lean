@@ -26,10 +26,9 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {L x Y U J : ZFSet.{u}}
-  {Δ : ZFSet.{u} → ZFSet.{u} → Prop}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {L x Y U : ZFSet.{u}}
 
 /-- The two properties of a node ultrafilter used for coding. -/
 structure Codes (V : Set ZFSet.{u}) [TransitiveModel V] (L x Y U : ZFSet.{u}) : Prop where

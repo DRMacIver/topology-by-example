@@ -34,8 +34,8 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph)
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K W : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f j} {c : ℕ → ℕ}
+  {X Y H S L E D F T m n z t x y i j k u v f : ZFSet.{u}} {G : Set ZFSet.{u}} {J : C.Iter f j}
+  {c : ℕ → ℕ}
 
 /-- Obtain a ground slalom for the Borel words of any fixed extension. -/
 theorem Global.ground (h : Global J X) (hc : HasCCC M.carrier J.poset)

@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.ForcingFamily
 open TransitiveModel ForcingPoset CaptureEvents CaptureIteration CaptureVertices
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {D S A B x y i p : ZFSet.{u}} {α : Requirement.{u}}
+  {D S A B x i p : ZFSet.{u}} {α : Requirement.{u}}
 
 /-- Internal open codes uniformly over bounded parameter sets. -/
 theorem relation_table (Q : ForcingFamily M.carrier D) (α : Requirement.{u}) (hd : D ∈ M.carrier)

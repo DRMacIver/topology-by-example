@@ -29,9 +29,8 @@ open CaptureEvents PartitionForcing
 open Capture.Trace (Alphabet Budget)
 open Filter (atTop)
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {c : ℕ → ℕ}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X H B U Z E D m p t y a u : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 /-- Add a common Borel event to the rows selected by a given set. -/
 theorem add (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega) (hh : H ∈ M.carrier)

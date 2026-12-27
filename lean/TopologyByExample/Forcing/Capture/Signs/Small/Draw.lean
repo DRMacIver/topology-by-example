@@ -28,7 +28,6 @@ open TransitiveModel PartitionForcing Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
-
 open Thinning
 
 variable {L e H r s z n l u : ZFSet.{u}} {Q k : ℕ} {b : ℕ → ℕ}

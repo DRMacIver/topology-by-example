@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureVertices
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {b : Plan V}
-  {B r α β ξ m D : ZFSet.{u}}
+  {B r α ξ m D : ZFSet.{u}}
 
 namespace Segment
 

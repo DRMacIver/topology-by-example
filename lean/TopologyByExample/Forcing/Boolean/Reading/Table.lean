@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.ForcingPoset
 
 open TransitiveModel
 
-
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {D I X d i : ZFSet.{u}}
 
 /-- A table of catalogs, one for each ground index in D. The predicate

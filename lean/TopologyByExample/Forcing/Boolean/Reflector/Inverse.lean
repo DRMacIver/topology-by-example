@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CompleteEmbedding
 
 open ZFSet ForcingPoset
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R S : ForcingPoset M}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R : ForcingPoset M}
 
 /-- Invertibility in the category with complete embeddings as arrows. -/
 def IsIso (i : CompleteEmbedding P Q) : Prop :=

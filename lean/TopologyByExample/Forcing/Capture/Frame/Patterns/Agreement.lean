@@ -25,7 +25,7 @@ namespace TopologyByExample.Forcing.CapturePatterns
 
 open TransitiveModel
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {s t w X Y : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {s t X : ZFSet.{u}}
 
 /-- Agreement is first-order in any transitive model. -/
 theorem agree_def : Definable2 V Agree := by

@@ -24,7 +24,6 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel MeasureTheory Filter
 
-
 /-- A definable sequence of pairwise independent fair coins. -/
 structure Coins {M : CTM.{u}} {P : ForcingPoset M.carrier}
     (m : MeasureRep.{u, v} M.carrier P) where

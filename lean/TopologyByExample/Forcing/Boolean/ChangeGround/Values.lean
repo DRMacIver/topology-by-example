@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.ForcingPoset
 open ZFSet
 
 variable {M N L : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] [TransitiveModel L]
-  {P Q R : ForcingPoset M} {p q s t : ZFSet.{u}}
+  {P : ForcingPoset M} {p s t : ZFSet.{u}}
 
 theorem over_openCode (P : ForcingPoset M) (h : M ⊆ N) (a : P.Values) :
     (P.over h).openCode a = P.openCode a := rfl

@@ -25,11 +25,8 @@ open TransitiveModel CaptureMixed
 open CaptureCuts CaptureThreads CaptureStages
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P : ForcingPoset V} {Q : ForcingPoset V} {G J : Set ZFSet.{u}}
-  {A C D F H I K L S T X Y Z a b c d e f i j k l p q r s t u v w x y z α β γ δ κ : ZFSet.{u}}
-  {U : ℕ → ForcingPoset V} {B : ℕ → ZFSet.{u} → ZFSet.{u}}
-  {E : ℕ → ZFSet.{u} → ZFSet.{u} → Prop} {m n : ℕ}
+  {P : ForcingPoset V} {D S X a b f p q r s t u v x y z : ZFSet.{u}} {U : ℕ → ForcingPoset V}
+  {B : ℕ → ZFSet.{u} → ZFSet.{u}} {E : ℕ → ZFSet.{u} → ZFSet.{u} → Prop} {m n : ℕ}
 
 /-- The conditions offered at a given level. -/
 def row (P : ForcingPoset V) (X S : ZFSet.{u}) (n : ℕ) :=

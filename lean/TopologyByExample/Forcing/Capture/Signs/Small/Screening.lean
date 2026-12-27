@@ -27,13 +27,13 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Check
 
 open Germ Program CaptureFrame CaptureVertices Filter
 
-variable {E W g v e A H c t f l a b n m r d k Z α δ ξ q I u : ZFSet.{u}}
+variable {g t f l b m Z q u : ZFSet.{u}}
   {P J : Size.{u}} {K : Columns.{u}} {D : Device.{u}}
 
 /-- Pool for the variable names. -/

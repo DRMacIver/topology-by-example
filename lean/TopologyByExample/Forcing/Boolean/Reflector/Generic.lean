@@ -25,7 +25,7 @@ namespace TopologyByExample.Forcing.CompleteEmbedding
 
 open ZFSet ForcingPoset
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R S : ForcingPoset M}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R : ForcingPoset M}
 
 /-- Pullback on the actual generic filters. -/
 def pullGeneric (i : CompleteEmbedding P Q) :

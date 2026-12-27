@@ -36,10 +36,9 @@ open PartitionForcing CreatureQSet
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {X H U L I W Y J Z : ZFSet.{u}} {b c r : ℕ → ℕ}
+  {H U L Y J : ZFSet.{u}} {b c : ℕ → ℕ}
   {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-variable {g e d z i l u₀ j t s : ZFSet.{u}} {P : (ZFSet.{u} → Prop) → Prop}
-  {Γ Δ : ZFSet.{u} → ZFSet.{u} → Prop} {v : ZFSet.{u} → Prop}
+variable {e z l j t : ZFSet.{u}} {P : (ZFSet.{u} → Prop) → Prop} {Γ : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- An internal relation on three integers can be read as an array, independent
 of the configuration. -/

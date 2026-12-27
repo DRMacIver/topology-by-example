@@ -31,7 +31,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 open Filter CreatureQSet
 
-variable {L x Y e H N y i t r s z n D : ZFSet.{u}} {q d j Q : ℕ}
+variable {L e H y i t r s z n D : ZFSet.{u}} {q d j Q : ℕ}
   {K : ZFSet.{u} → ZFSet.{u} → Prop}
   {G A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 

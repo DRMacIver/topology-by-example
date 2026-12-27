@@ -34,14 +34,14 @@ namespace Levels
 
 open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
+variable {i k f g h y z E Q w c s t a : ZFSet.{u}}
   {R : ZFSet.{u} → Prop}
 
 open Diagram
 
-variable {C D' E' Q' c' q e d n m : ZFSet.{u}} {N : Device.{u}}
+variable {q e d n m : ZFSet.{u}} {N : Device.{u}}
 
-variable {W Y Z U A v l : ZFSet.{u}}
+variable {W Z U A v l : ZFSet.{u}}
 
 /-- Every letter supplies a variable in the proposed pool. -/
 def Inside (W i t : ZFSet.{u}) :=

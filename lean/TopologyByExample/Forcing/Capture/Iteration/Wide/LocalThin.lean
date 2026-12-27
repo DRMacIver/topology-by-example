@@ -30,8 +30,8 @@ open TransitiveModel
 
 open CapturePatterns
 
-variable {M : CTM.{u}} {G H H' : Set ZFSet.{u}}
-variable {Y A E σ p q x y : ZFSet.{u}}
+variable {M : CTM.{u}} {G H : Set ZFSet.{u}}
+variable {Y A E σ p x y : ZFSet.{u}}
 
 open CaptureEvents CaptureFormula TreePoset
 

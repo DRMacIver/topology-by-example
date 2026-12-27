@@ -25,11 +25,7 @@ open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
 open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G J : Set ZFSet.{u}}
-  {A B C D E F H I K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
-
+  {M : CTM.{u}} {P : ForcingPoset V} {G : Set ZFSet.{u}} {E F K L T X i j u α δ θ : ZFSet.{u}}
 
 namespace Layout
 

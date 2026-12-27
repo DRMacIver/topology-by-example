@@ -23,10 +23,8 @@ namespace TopologyByExample.Forcing.CaptureThreads
 
 open TransitiveModel CaptureCuts
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
-  {G J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P Q : ForcingPoset V}
+  {A D X Y Z i p q r u : ZFSet.{u}}
 
 /-- The order of nonempty threads, before adjoining the old representatives. -/
 def threads (P : ForcingPoset V) (D : ZFSet.{u}) :=

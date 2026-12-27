@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureFrame
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {X S x y z j k : ZFSet.{u}}
+  {X x y z j k : ZFSet.{u}}
 
 /-- Lexicographic comparison by the first differing coordinate. -/
 def Before (x y : ZFSet.{u}) : Prop :=

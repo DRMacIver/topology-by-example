@@ -28,11 +28,8 @@ namespace TopologyByExample.Forcing.CaptureNoNew
 open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureMixed
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H I K L N T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P Q : ForcingPoset V}
+  {A B C D E F I K L N T U : ZFSet.{u}} {a b d f g i j p q u w x y z : ZFSet.{u}}
 
 open CaptureStages CaptureIteration
 
@@ -94,7 +91,6 @@ def Move (P : ForcingPoset V) (O w x y : ZFSet.{u}) :=
       a ∈ b ∧ j ∈ b ∧ q ∈ z ∧ P.Le q p ∧
       Read V (apply O a) fun B L _ ↦ Read V (apply O b) fun C E _ ↦ Projection B L C E A D
 
-
 /-- The state test is definable. -/
 theorem admit_def (P : ForcingPoset V) (hi : I ∈ V) (hu : U ∈ V) (ho : O ∈ V)
     (hk : K ∈ V) (hn : N ∈ V) (ht : T ∈ V) :
@@ -109,6 +105,5 @@ theorem admit_def (P : ForcingPoset V) (hi : I ∈ V) (hu : U ∈ V) (ho : O ∈
 theorem move_def (P : ForcingPoset V) (ho : O ∈ V) : Definable3 V (Move P O) := by
   unfold Move slot Read triple Projection Compatible
   zfdef [apply_def (V := V), apply_internal, definable_le P]
-
 
 end TopologyByExample.Forcing.CaptureNoNew

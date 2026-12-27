@@ -33,11 +33,11 @@ open TransitiveModel
 
 open CapturePatterns
 
-variable {M : CTM.{u}} {G H H' : Set ZFSet.{u}}
-variable {D E F X Y B a b c s t r p q j i f : ZFSet.{u}}
+variable {M : CTM.{u}} {G : Set ZFSet.{u}}
+variable {D E F a : ZFSet.{u}}
 
 open CaptureStart
-variable {N W : CTM.{u}}
+variable {N : CTM.{u}}
 
 /-- Extensions and genericity are independent of how the base model and
 the order were presented. -/

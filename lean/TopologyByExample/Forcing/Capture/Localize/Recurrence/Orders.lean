@@ -28,9 +28,7 @@ namespace TopologyByExample.Forcing.CaptureRecurrence
 
 open TransitiveModel CaptureVertices CaptureTraces CaptureEvents
 
-variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V]
-  {I X T A B C D E F H K x y z p q r t m n l s f α β γ : ZFSet.{u}}
-  {G : Set ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {I T A E F z p q t n α : ZFSet.{u}}
 
 /-- A countable sequence of forcing orders with definable underlying
 sets and order relations. -/

@@ -26,7 +26,7 @@ open TransitiveModel
 open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ k l a b n B C D E X Y U R S T p q r : ZFSet.{u}}
+variable {Ω π α β γ k l B X R p q : ZFSet.{u}}
 
 /-- Order by inclusion. -/
 def inclusion (A : ZFSet.{u}) := ZFSet.pairSep (fun x y ↦ x ⊆ y) A A

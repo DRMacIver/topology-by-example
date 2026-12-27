@@ -36,11 +36,11 @@ namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {c : Construction V} {A q p i j : ZFSet.{u}}
 
-variable {x y z W v : ZFSet.{u}} {l : ℕ → ZFSet.{u}}
+variable {y z W : ZFSet.{u}}
 
-variable {R C : ZFSet.{u}} {s : Finset ℕ} {u : ℕ → ZFSet.{u}}
+variable {s : Finset ℕ} {u : ℕ → ZFSet.{u}}
 
 /-- Functionality for assignments to slots. -/
 def Unique (W p : ZFSet.{u}) := ∀ i ∈ ZFSet.omega, ∀ y ∈ W, ∀ z ∈ W,

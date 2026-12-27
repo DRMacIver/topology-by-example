@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing.CapturePatterns
 open TransitiveModel CaptureIteration
 
 variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool}
-  {G : Set ZFSet.{u}} {D E i j p A T B : ZFSet.{u}}
+  {G : Set ZFSet.{u}} {D E i p A T B : ZFSet.{u}}
 
 /-- A preparation condition lives on a smaller domain precisely when all
 its assignments do. -/

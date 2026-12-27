@@ -29,7 +29,7 @@ open TransitiveModel CaptureVertices CaptureTraces CaptureEvents CapturePatterns
 open CaptureIteration CaptureIteration.Plan CaptureLocate CaptureRecurrence CaptureRank CaptureStart
 
 variable {M : CTM.{u}} {C : Plan M.carrier true} {G : Set ZFSet.{u}}
-  {i δ f X m n H x s α β t D : ZFSet.{u}} {K : C.Iter f δ} {c : Cuts M.carrier i δ x}
+  {i δ f X m n H x s α t D : ZFSet.{u}} {K : C.Iter f δ} {c : Cuts M.carrier i δ x}
   {hT : tuples M.carrier X m ∈ M.carrier} {hD : D ∈ M.carrier}
   (h : Regular (orders K c) X m (step K c hT hD) H)
 include h

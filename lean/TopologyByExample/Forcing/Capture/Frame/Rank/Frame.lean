@@ -30,13 +30,13 @@ namespace TopologyByExample.Forcing.CaptureRank
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {I X m n l f g t A B C D σ α β γ : ZFSet.{u}}
+  {X m l t A B : ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
 
 open CaptureFan CaptureFrame
 open Capture.Trace (Large Measurable)
 
-variable {S U : ZFSet.{u}} {G : System V}
+variable {S : ZFSet.{u}} {G : System V}
 
 namespace Table
 

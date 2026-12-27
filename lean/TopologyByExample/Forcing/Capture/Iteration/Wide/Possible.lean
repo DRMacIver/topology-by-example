@@ -26,9 +26,8 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel
 
-
-variable {M : CTM.{u}} {G H H' : Set ZFSet.{u}}
-variable {X B p q x y z : ZFSet.{u}}
+variable {M : CTM.{u}} {G : Set ZFSet.{u}}
+variable {X B p q x : ZFSet.{u}}
 
 variable {P : ForcingPoset M.carrier} {R : ZFSet.{u} → ZFSet.{u} → Prop}
 

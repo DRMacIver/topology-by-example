@@ -26,11 +26,11 @@ namespace TopologyByExample.Forcing.ForcingPoset
 
 open ZFSet
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R S : ForcingPoset M}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q : ForcingPoset M}
 
 open TransitiveModel CompleteEmbedding
 
-variable {A p q : ZFSet.{u}}
+variable {p q : ZFSet.{u}}
 
 /-- The one-point poset is an initial object for complete embeddings. -/
 def initial (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M :=

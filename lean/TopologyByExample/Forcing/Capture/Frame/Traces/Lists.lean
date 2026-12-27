@@ -30,7 +30,7 @@ open TransitiveModel CaptureVertices
 open PartitionForcing
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {c : Construction V}
-  {m n Y H F D γ S : ZFSet.{u}} {w : ℕ → ℕ}
+  {m n Y H F γ S : ZFSet.{u}} {w : ℕ → ℕ}
 
 /-- All internal slaloms with the given alphabet and bound. -/
 def slaloms (V : Set ZFSet.{u}) [TransitiveModel V] (Y : ZFSet.{u}) (w : ℕ → ℕ) :

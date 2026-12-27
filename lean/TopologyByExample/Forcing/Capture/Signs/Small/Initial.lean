@@ -33,7 +33,7 @@ namespace Germ
 
 open CaptureVertices Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {A E P r w c f g h x y z a η : ZFSet.{u}}
 
 variable {R : ZFSet.{u} → ZFSet.{u} → Prop} {T : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 

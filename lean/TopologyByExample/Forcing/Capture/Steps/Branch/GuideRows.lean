@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
 
-
 open CaptureIteration CaptureGuides FormulaMeta
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 

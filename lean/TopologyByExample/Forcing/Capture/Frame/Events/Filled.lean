@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.ForcingPoset.GermDiagram
 open Filter CaptureEvents
 
 variable {M : CTM.{u}} {Q : ForcingPoset M.carrier} {S : ZFSet.{u}} {ι : Type v}
-  {D : GermDiagram Q S ι} {i j : ι} {E : ZFSet.{u}}
+  {D : GermDiagram Q S ι} {i j : ι}
 
 /-- The conclusion of a coverage argument for all final names. -/
 structure Filled (D : GermDiagram Q S ι) where

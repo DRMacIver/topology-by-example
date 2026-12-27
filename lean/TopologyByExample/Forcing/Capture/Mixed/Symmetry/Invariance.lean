@@ -35,7 +35,7 @@ namespace TopologyByExample.Forcing.CaptureSymmetry
 open TransitiveModel TreePoset CapturePatterns CaptureHorizontal
 open CaptureStages CaptureMixed
 
-variable {M : CTM.{u}} {G G' : Set ZFSet.{u}}
+variable {M : CTM.{u}} {G : Set ZFSet.{u}}
 
 /-! ### Token-image and pattern-order invariance -/
 

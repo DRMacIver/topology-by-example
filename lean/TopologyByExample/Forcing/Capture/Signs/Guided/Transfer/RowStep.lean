@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CaptureSmall.Program.RowData.Projected
 open TransitiveModel Walsh ForcingPoset CaptureIteration CaptureIteration.Plan Filter
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j f δ o Y E s Z : ZFSet.{u}} {T : RowData M} {K : C.Iter f δ}
+  {i f δ o Y E s Z : ZFSet.{u}} {T : RowData M} {K : C.Iter f δ}
   {L : LabelPlan K o Y E} {D : ZFSet.{u} → Prop} {d : ℕ} {c : ℝ}
   (B : T.Projected L D d c) (P : TransferScope K s D)
 

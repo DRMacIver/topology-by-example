@@ -30,7 +30,7 @@ open TransitiveModel
 namespace BooleanStage
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {L : GroundLabels M.carrier}
-  (F : BooleanStage P L) {p q r x y z : ZFSet.{u}}
+  (F : BooleanStage P L) {p r x : ZFSet.{u}}
   {G : Set ZFSet.{u}} (hG : IsGeneric P G)
 
 /-- A uniform name for the whole second poset with a full pool. -/

@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan
 open TransitiveModel CapturePatterns
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {G : Set ZFSet.{u}}
-  {j f X p q t n e a b : ZFSet.{u}} {I : C.Iter f (insert j j)}
+  {j f X p q t e a b : ZFSet.{u}} {I : C.Iter f (insert j j)}
   {hg : IsGeneric I.prev.poset G} {Q : ForcingPoset (M.extend _ hg).carrier}
 
 /-- Realize the final coordinate as an inclusion order in this extension. -/

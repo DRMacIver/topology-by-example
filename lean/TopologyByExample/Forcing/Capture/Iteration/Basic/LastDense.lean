@@ -30,10 +30,10 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
-variable {i j k f g p q r e e' n ξ η Z d m y U X : ZFSet.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
+variable {j f p q e m U X : ZFSet.{u}}
 
-variable {G H : Set ZFSet.{u}} {I : C.Iter f (insert j j)} {T : ZFSet.{u}}
+variable {G : Set ZFSet.{u}} {I : C.Iter f (insert j j)}
 
 namespace Link
 

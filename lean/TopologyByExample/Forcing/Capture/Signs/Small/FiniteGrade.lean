@@ -30,25 +30,25 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {A T q p e i j k t : ZFSet.{u}}
 
-variable {x y z W v : ZFSet.{u}} {l : ℕ → ZFSet.{u}}
+variable {y z W v : ZFSet.{u}}
 
-variable {R C : ZFSet.{u}} {s : Finset ℕ} {u : ℕ → ZFSet.{u}}
+variable {R : ZFSet.{u}} {s : Finset ℕ} {u : ℕ → ZFSet.{u}}
 
 open Germ Partition
 
-variable {E g b : ZFSet.{u}}
+variable {b : ZFSet.{u}}
 
 open Language Walsh Program
 
-variable {Z : ZFSet.{u}} {a : ℕ × ℕ × ℕ} {m : Language.{u}} {f : Frame V S X B}
+variable {Z : ZFSet.{u}} {a : ℕ × ℕ × ℕ} {m : Language.{u}}
 
 /-- The requested comparison holds on every finite sign pattern compatible
 with the signs already assigned. -/

@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CapturePatterns
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E F B s t v e x y : ZFSet.{u}}
+variable {D E s t v e x y : ZFSet.{u}}
 
 /-- Overwrite the values of `s` on the domain of `e`. -/
 def overlay (s e : ZFSet.{u}) := e ∪ (s \ restrict s (dom e))
@@ -177,7 +177,6 @@ theorem edits_countable (hD : D ∈ V) (hE : E ∈ V) (hc : IsCountableIn V E) :
   refine (mem_finSubsetsIn_iff h).mpr ⟨fun z hz ↦ ?_, hf⟩
   obtain ⟨x, -, y, hy, rfl⟩ := ZFSet.mem_prod.mp (((mem_assignments hD).mp ha).2.1 hz)
   exact ZFSet.pair_mem_prod.mpr ⟨hd (mem_dom.mpr ⟨_, hz⟩), hy⟩
-
 
 /-- Change the finitely many coordinates needed for agreement on the overlap. -/
 theorem exists_edit (hD : D ∈ V) (hs : s ∈ assignments V D) (ht : t ∈ assignments V D)

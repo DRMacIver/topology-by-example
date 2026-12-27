@@ -32,7 +32,7 @@ open TransitiveModel
 open CapturePatterns
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E F X Y B a b c s t r p q j i f : ZFSet.{u}}
+variable {D a b s t q : ZFSet.{u}}
 
 variable {hD : D ∈ V} {x y : ZFSet.{u}}
 

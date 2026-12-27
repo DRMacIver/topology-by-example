@@ -27,7 +27,7 @@ open CaptureGuides
 open CaptureVertices (def_app app_mem graph)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ η ξ k l a b n B D E X Y R S T p q x y z f m t L A g d u v e : ZFSet.{u}}
+variable {π α β k l n B S p q x y f L A g d u : ZFSet.{u}}
 
 namespace Numbered
 
@@ -90,6 +90,5 @@ theorem tall : Tall V (aleph1In V) π := by
   exact fun p hp q hq h ↦ eq p hp q hq h.subset
 
 end Numbered
-
 
 end TopologyByExample.Forcing.CaptureBranch

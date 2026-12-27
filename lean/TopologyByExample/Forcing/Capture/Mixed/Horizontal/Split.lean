@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureHorizontal
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {A B i j k κ x y z α β : ZFSet.{u}}
+variable {A B k κ x y z α β : ZFSet.{u}}
 
 /-- The first coordinate of an ordered pair `ZFSet.pair a b`, or `∅` otherwise. -/
 def fst (p : ZFSet.{u}) : ZFSet.{u} :=

@@ -30,7 +30,7 @@ open PartitionForcing CreatureQSet Capture.Trace
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S B U A C K H E Y e f α β γ X : ZFSet.{u}} {b c : ℕ → ℕ}
+  {S B U A C K E e X : ZFSet.{u}} {b c : ℕ → ℕ}
 
 open Capture CaptureTraces
 

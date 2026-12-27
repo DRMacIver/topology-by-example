@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.CaptureStart
 
 open TransitiveModel
 
-
 open CaptureTraces CaptureFrame CaptureFormula
 
 /-- Choose all data for the joint fan task over any initial setup. -/

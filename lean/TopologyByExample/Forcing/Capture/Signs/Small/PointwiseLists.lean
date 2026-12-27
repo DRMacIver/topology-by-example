@@ -34,7 +34,7 @@ namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {c : Construction V} {Y L D K F i k t : ZFSet.{u}}
 
 open CaptureTraces CreatureQSet
 

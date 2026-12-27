@@ -36,7 +36,7 @@ namespace Germ
 
 open CaptureVertices CaptureFrame CaptureGuides Program Filter
 
-variable {f g z x y t l W E k v U r : ZFSet.{u}} {p q : ZFSet.{u} → ZFSet.{u}}
+variable {f g z x y t l W E v r : ZFSet.{u}} {p q : ZFSet.{u} → ZFSet.{u}}
 
 /-- The earlier codes of the collection are closed under substitution. -/
 structure Pulls (S B E : ZFSet.{u}) (q p : ZFSet.{u} → ZFSet.{u}) : Prop where

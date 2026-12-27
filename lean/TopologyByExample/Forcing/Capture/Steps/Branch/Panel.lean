@@ -31,7 +31,7 @@ open TransitiveModel
 open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ η k l a b n B C D E X Y U R S T p q r e : ZFSet.{u}}
+variable {Ω π α β γ η k l n B D U S e : ZFSet.{u}}
 
 open Capture.Trace (inhabited Large)
 
@@ -115,6 +115,5 @@ theorem Panel.earlier (A : Panel V Ω π S B U) (L : Levels V Ω π)
   have he : α ⊆ η := ((L.ord hη).mem_or_subset (L.ord ha)).resolve_left hh
   obtain ⟨l, hl, hs⟩ := A.principal _ hη
   exact ⟨_, L.letter hη ha he hl, predecessor L (A.family _ hη) hη ha he hl hs⟩
-
 
 end TopologyByExample.Forcing.CaptureBranch

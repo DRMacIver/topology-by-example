@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel
 
-
 open CapturePatterns CaptureIteration CaptureStart CaptureTraces CaptureFrame
 
 open CaptureSmall TreePoset

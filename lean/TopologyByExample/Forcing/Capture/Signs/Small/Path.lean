@@ -33,7 +33,7 @@ open Filter
 
 namespace Thinning
 
-variable {L e y i j t u k p : ZFSet.{u}} {b f : ℕ → ℕ}
+variable {L e y i j u k : ZFSet.{u}} {b f : ℕ → ℕ}
   {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- The root has an empty segment on which to check agreement. -/

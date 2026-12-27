@@ -30,7 +30,7 @@ open TransitiveModel
 open CapturePatterns
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {i j k x e n ξ p q s t E : ZFSet.{u}}
+variable {i j k x e n ξ p E : ZFSet.{u}}
 
 /-- The length of the iteration and its coherent family of guides. -/
 structure Plan (V : Set ZFSet.{u}) [TransitiveModel V] (wide : Bool := false) where

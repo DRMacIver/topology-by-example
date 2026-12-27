@@ -115,5 +115,4 @@ theorem bijection_of_injections (ha : A ∈ V) (hb : B ∈ V) (h : HasInjectionI
   rw [heq] at hmem
   exact ⟨_, hv, hmem⟩
 
-
 end TopologyByExample.Forcing.CaptureBranch

@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing
 
 open ZFSet
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R S : ForcingPoset M}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q : ForcingPoset M}
 
 open ForcingPoset
 

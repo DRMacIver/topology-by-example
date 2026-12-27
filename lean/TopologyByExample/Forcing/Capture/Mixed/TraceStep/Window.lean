@@ -29,15 +29,13 @@ open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureMixed
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H I K L N T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+  {M : CTM.{u}} {P : ForcingPoset V}
+  {K L N T Y : ZFSet.{u}}
+  {a b i j k n u x y η θ τ : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 open NoNewReals (Tower)
 open NoNewReals.Tower (seg mem_seg)
-
-variable {D₀ : Layout M}
 
 /-- The lift of a collection of models. -/
 def family (P : ForcingPoset V) (G : Set ZFSet.{u}) (T : ZFSet.{u}) :=

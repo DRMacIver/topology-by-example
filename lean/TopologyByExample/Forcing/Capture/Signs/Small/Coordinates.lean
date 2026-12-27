@@ -33,15 +33,15 @@ namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {D i t : ZFSet.{u}}
 
-variable {x y z W v : ZFSet.{u}} {l : ℕ → ZFSet.{u}}
+variable {x y z v : ZFSet.{u}} {l : ℕ → ZFSet.{u}}
 
-variable {R C : ZFSet.{u}} {s : Finset ℕ} {u : ℕ → ZFSet.{u}}
+variable {R C : ZFSet.{u}} {u : ℕ → ZFSet.{u}}
 
 open Germ Partition
 
-variable {E g b : ZFSet.{u}}
+variable {E : ZFSet.{u}}
 
 theorem common_constants (f : Frame V S X B) (hs : Stored V S B)
     (he : E ∈ V) (hc : IsCountableIn V E) :

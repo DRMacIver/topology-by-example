@@ -30,7 +30,7 @@ open TransitiveModel
 open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ k l a b n B C D E X Y U R S T p q r : ZFSet.{u}}
+variable {Ω π α β γ k l a b B D R S p q : ZFSet.{u}}
 
 open Capture.Trace
 
@@ -87,6 +87,5 @@ theorem marks_cone (ha : α ∈ Ω) (hk : k ∈ ZFSet.omega) (h : ({k} : ZFSet.{
   intro l hl
   rw [ZFSet.mem_singleton.mp hl]
   exact root L ha hk
-
 
 end TopologyByExample.Forcing.CaptureBranch

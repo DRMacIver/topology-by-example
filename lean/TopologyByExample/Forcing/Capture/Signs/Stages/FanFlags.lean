@@ -152,5 +152,4 @@ theorem flags_array (b : Base M.carrier X S) (hs : Sections M.carrier X)
   · exact ((hv y w hw j).resolve_right fun h' ↦ hne (h.symm.trans h'.1)).2
   exact ((hv y w hw j).resolve_right fun h' ↦ h'.2 h).1
 
-
 end TopologyByExample.Forcing.CaptureEvents

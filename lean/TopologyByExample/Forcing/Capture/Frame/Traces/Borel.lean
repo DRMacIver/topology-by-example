@@ -25,7 +25,7 @@ namespace TopologyByExample.Forcing.CaptureTraces
 
 open TransitiveModel CaptureVertices
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {X A B C m i j k t : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {X A B m i j k t : ZFSet.{u}}
 
 /-- The power of `X` of arity `m` as computed in the model. -/
 def tuples (V : Set ZFSet.{u}) [TransitiveModel V] (X m : ZFSet.{u}) : ZFSet.{u} :=

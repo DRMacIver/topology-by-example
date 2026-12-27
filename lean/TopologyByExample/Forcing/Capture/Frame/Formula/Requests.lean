@@ -29,8 +29,7 @@ open TransitiveModel TreePoset
 open PartitionForcing CreatureQSet Capture.Trace
 open Filter (atTop)
 
-variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S B U A C K H E Y e f α β γ X : ZFSet.{u}} {b c : ℕ → ℕ}
+variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V] {U A E Y e f α X : ZFSet.{u}}
 open Capture
 
 variable {J s x i j l k : ZFSet.{u}}

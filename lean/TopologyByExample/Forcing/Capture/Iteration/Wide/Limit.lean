@@ -29,8 +29,8 @@ open TransitiveModel
 
 open CapturePatterns
 
-variable {M : CTM.{u}} {G H H' : Set ZFSet.{u}}
-variable {i j k f g p q r s t A X Y B E D Z : ZFSet.{u}}
+variable {M : CTM.{u}} {H : Set ZFSet.{u}}
+variable {i j k f g p t A X B D : ZFSet.{u}}
 
 open CaptureIteration CaptureStart
 

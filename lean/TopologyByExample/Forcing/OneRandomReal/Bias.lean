@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel MeasureTheory Filter
 
-
 open scoped RealInnerProductSpace
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {m : MeasureRep.{u, v} M.carrier P}

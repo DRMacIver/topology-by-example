@@ -27,17 +27,17 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Germ
 
 open CaptureVertices Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {w f g h x t v a : ZFSet.{u}}
 
 open Language Program
 
-variable {m : Language.{u}} {W W' : ZFSet.{u}} {q : ZFSet.{u} → ZFSet.{u}}
+variable {m : Language.{u}} {W : ZFSet.{u}} {q : ZFSet.{u} → ZFSet.{u}}
 
 open Classical in
 /-- The position of a variable, with default zero. -/

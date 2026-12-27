@@ -27,8 +27,8 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan
 
 open TransitiveModel CaptureEvents ForcingPoset Filter
 
-variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k f s T t E F : ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f j} {K : C.Iter f k}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {i j f s T t E F : ZFSet.{u}}
+  {I : C.Iter f i} {J : C.Iter f j}
 
 /-- A segment with pure answers at a specified pattern. -/
 structure Segment (I : C.Iter f i) (J : C.Iter f j) (s : ZFSet.{u}) : Prop where

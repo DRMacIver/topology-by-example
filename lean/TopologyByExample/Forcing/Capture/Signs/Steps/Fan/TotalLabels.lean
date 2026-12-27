@@ -28,13 +28,12 @@ namespace TopologyByExample.Forcing.CaptureFan.Labelling
 
 open TransitiveModel
 
-
 open CaptureIteration CaptureEvents Capture.Trace CaptureSmall CaptureSmall.Germ Filter
 
 open CaptureRank LabelRule
 
 variable {M : CTM.{u}} {F : System M.carrier} {S X B T : ZFSet.{u}}
-  {E A s t y z f x C : ZFSet.{u}} (p : Labelling F S X B T)
+  {E A s t y z f x : ZFSet.{u}} (p : Labelling F S X B T)
 
 open CreatureQSet (definable_snoc snoc_mem_model)
 

@@ -33,7 +33,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
 open Filter CreatureQSet
 
-variable {L x Y a i t : ZFSet.{u}} {R : ZFSet.{u} → Prop} {q d j : ℕ}
+variable {L a i t : ZFSet.{u}} {R : ZFSet.{u} → Prop} {q d j : ℕ}
 
 theorem Letters.test (hL : Letters V L) (F : Frame V S X B) (hs : Stored V S B) : L ∈ B := by
   refine Core.subset_test F hs hL.mem fun y hy ↦ ?_

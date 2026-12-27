@@ -26,13 +26,13 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Germ
 
 open CaptureVertices Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {f h x y z t k a : ZFSet.{u}}
 
 variable {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} {l : ZFSet.{u}}
 

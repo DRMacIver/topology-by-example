@@ -27,7 +27,7 @@ open TransitiveModel
 open CaptureVertices (def_app app_mem graph)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ η ξ k l a b n B D E X Y R S T p q x y z f m t L A g d u v e : ZFSet.{u}}
+variable {α k l n S p x y z f L A u : ZFSet.{u}}
 
 /-- Each letter codes exactly one node and its copy index, and conversely. -/
 def Numbers (S α f : ZFSet.{u}) : Prop :=
@@ -101,6 +101,5 @@ theorem exists_level_labels (hs : S ∈ V) (h : IsBinarySouslinTreeIn V S) : ∃
     (powersetIn_mem (prod_mem omega_mem (prod_mem hs omega_mem))) (numbers_def hs)
     fun _ ha ↦ numbers hs h ha
   exact ⟨_, hs, h, hl, hh⟩
-
 
 end TopologyByExample.Forcing.CaptureBranch

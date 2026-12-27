@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Projection
 
 /-!
@@ -23,10 +22,8 @@ namespace TopologyByExample.Forcing.CaptureCuts
 
 open TransitiveModel
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H K L S T X Y Z a b c d e f i j k l m n p q r s t u v w x y z α β γ δ : ZFSet.{u}}
-  {G J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P Q R : ForcingPoset V}
+  {A B a p q r u x : ZFSet.{u}}
 
 namespace Cut
 

@@ -33,11 +33,7 @@ open CaptureFlow
 open NoNewReals (names mem_names)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P Q R : ForcingPoset V} {Φ : Recipe.{u}} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
-  {η ν ξ : ℕ → ZFSet.{u}} {m n : ℕ}
+  {M : CTM.{u}} {P Q R : ForcingPoset V} {G : Set ZFSet.{u}} {B E F K T X a b u w x : ZFSet.{u}}
   {Λ : Layout M}
 
 namespace Walk

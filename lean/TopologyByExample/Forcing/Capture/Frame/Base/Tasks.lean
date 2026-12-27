@@ -28,11 +28,11 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y Y : ZFSet.{u}}
+variable {S B Y : ZFSet.{u}}
 
-variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
-variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
-variable {C g b U e d J K I i₀ j₀ : ZFSet.{u}} [TransitiveModel V]
+variable {V : Set ZFSet.{u}} {z : ZFSet.{u}}
+variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ : ZFSet.{u} → ZFSet.{u} → Prop}
+variable {C g b J K j₀ : ZFSet.{u}} [TransitiveModel V]
 
 /-- The task can be fulfilled below any scheme. -/
 def Dense (S B : ZFSet.{u}) (P : (ZFSet.{u} → Prop) → Prop) (R : ZFSet.{u} → Prop)

@@ -30,7 +30,7 @@ open TransitiveModel CaptureVertices
 open PartitionForcing
 
 variable {V W N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] [TransitiveModel N]
-  {I A B C f : ZFSet.{u}}
+  {I A C f : ZFSet.{u}}
 
 /-- An extension in which countable subsets of old sets are old. -/
 structure FixedCounts (V W : Set ZFSet.{u}) : Prop where

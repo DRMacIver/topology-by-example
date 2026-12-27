@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan
 open TransitiveModel ForcingPoset CaptureVertices CaptureEvents Capture.Trace CaptureSmall.Germ
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {o i j f δ Y E X S A u t n : ZFSet.{u}} {K : C.Iter f δ} {J : C.Iter f j}
+  {o j f δ Y E X S A u t n : ZFSet.{u}} {K : C.Iter f δ} {J : C.Iter f j}
 
 /-- An internal bound for open codes over any augmented stage. -/
 def eventSpace (C : Plan M.carrier wide) (S : ZFSet.{u}) :=

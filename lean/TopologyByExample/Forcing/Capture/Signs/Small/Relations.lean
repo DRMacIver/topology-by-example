@@ -25,7 +25,7 @@ namespace TopologyByExample.Forcing.CaptureSmall.Germ
 
 open TransitiveModel Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B U E P f g : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B U f g : ZFSet.{u}}
 
 /-- The arrays of variables on the natural alphabet. -/
 def arrays (S B : ZFSet.{u}) := arraysOn S B ZFSet.omega

@@ -25,7 +25,7 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S : ZFSet.{u}}
 
 variable {α : Type*} {f : α → ZFSet.{u}} {s t : Finset α} {a : α} {x : ZFSet.{u}} {n : ℕ}
 

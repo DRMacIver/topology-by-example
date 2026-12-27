@@ -27,10 +27,8 @@ namespace TopologyByExample.Forcing.CaptureThreads
 
 open TransitiveModel CaptureCuts
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H K L S T X Y Z a b c d e f i j k l m n p q r s t u v w x y z α β γ δ : ZFSet.{u}}
-  {G J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
+  {D p q r s t u x y z : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- The separative preorder. -/
 def Below (P : ForcingPoset V) (p q : ZFSet.{u}) : Prop :=

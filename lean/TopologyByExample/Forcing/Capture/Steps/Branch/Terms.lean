@@ -30,7 +30,7 @@ namespace Formula
 open CaptureFormula
 open TreePoset (Uniform)
 
-variable {s t r : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+variable {s t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
 
 /-- Cartesian product of two terms. -/
 theorem product (ht : Term t) (hs : Term s) :

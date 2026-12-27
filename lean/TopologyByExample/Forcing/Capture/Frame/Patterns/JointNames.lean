@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Data.Rat.Floor
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 
-
-
-
 /-!
 # Names at a product generic
 

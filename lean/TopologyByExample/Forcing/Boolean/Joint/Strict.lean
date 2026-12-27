@@ -30,8 +30,7 @@ open ZFSet
 
 open TransitiveModel
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M}
-  {p : ZFSet.{u}} {G : Set ZFSet.{u}}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M} {G : Set ZFSet.{u}}
 
 /-- Ask whether the generic is absent from the ground powerset of
 the forcing conditions. -/

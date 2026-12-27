@@ -35,9 +35,8 @@ open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
-  {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
+  {i j f p q a u s t T n A W L H z v x : ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
+  {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- The safety test in a uniform form at variable cuts. -/
 def Check (C : Plan M.carrier wide) (f H x W n L t p : ZFSet.{u}) :=

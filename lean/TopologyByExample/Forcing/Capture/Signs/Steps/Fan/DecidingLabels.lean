@@ -30,13 +30,12 @@ namespace TopologyByExample.Forcing.CaptureFan.Parameters
 
 open TransitiveModel
 
-
 open CaptureIteration CaptureEvents Capture.Trace CaptureSmall CaptureSmall.Germ Filter
 
 open CaptureRank CaptureFrame CaptureTraces CaptureVertices
 
 variable {M : CTM.{u}} {F : System M.carrier} {S X T : ZFSet.{u}}
-  {A C E H s t y z f x α m b : ZFSet.{u}}
+  {A E s t y z f x m b : ZFSet.{u}}
   {p : Labelling F S X (tests M.carrier X S) T}
   {v : ZFSet.{u} → F.poset.ElementName T} {l : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
 

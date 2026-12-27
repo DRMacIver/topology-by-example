@@ -32,7 +32,6 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel MeasureTheory Filter
 
-
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {X F C : ZFSet.{u}}
 

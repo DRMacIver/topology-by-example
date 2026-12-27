@@ -33,9 +33,7 @@ open Germ Program CaptureGuides Levels Filter Walsh
 
 namespace Station
 
-variable {α β U W f g x y z t a b u v j i l δ Z Y e : ZFSet.{u}}
-  {F : ZFSet.{u} → ℕ → ℕ → Series ℕ} {d : ℕ} {C : ℝ}
-  (p : Station V S X B)
+variable {W f g x y z t a b u v i l δ Z Y e : ZFSet.{u}} {d : ℕ} {C : ℝ} (p : Station V S X B)
 
 /-- The pool has no labels bearing the new tag. -/
 def Clear (W : ZFSet.{u}) := ∀ z ∈ W, ¬ HasTag p.k z

@@ -28,7 +28,7 @@ namespace Walsh
 
 open Filter Topology
 
-variable {α β ι κ : Type*} {D : Filter α} {σ : α → Finset κ → Finset ι}
+variable {α ι κ : Type*} {D : Filter α} {σ : α → Finset κ → Finset ι}
   {F : α → Series ι} {G : Series κ} {d : ℕ} {C ε : ℝ}
 
 /-- Preservation of finite monomial patterns modulo a filter. -/

@@ -27,7 +27,7 @@ open TransitiveModel Capture.Trace Language Walsh Germ TreePoset CaptureIteratio
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {m : Language.{u}} [Numerical m] {a : Selection.{u}} {w : Reindex.{u}}
-  {k t v v' e e' : ZFSet.{u}} {r : ℕ}
+  {k t v v' e : ZFSet.{u}} {r : ℕ}
 
 /-- The graph query at a valid token. -/
 theorem labels_iff (a : Selection.{u}) (S k v e u : ZFSet.{u}) (r : ℕ) :

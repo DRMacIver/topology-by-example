@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel
 
-
 open CapturePatterns CaptureIteration CaptureStart CaptureTraces CaptureFrame
 
 open CaptureBranch
@@ -104,6 +103,5 @@ theorem of_test
     (trans (finSeqs_mem_of_mem omega_mem) ht)).mp hk).1⟩
 
 end ColumnGuides
-
 
 end TopologyByExample.Forcing.CaptureWide

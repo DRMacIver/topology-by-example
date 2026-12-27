@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CapturePatterns
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E F B X s t p q r u v i j k : ZFSet.{u}} {G : Set ZFSet.{u}}
+variable {D E F B X s t p q u i j k : ZFSet.{u}}
 
 /-- Extending a graph also extends each of its restrictions. -/
 theorem restrict_sub (hp : p ⊆ q) (E : ZFSet.{u}) : restrict p E ⊆ restrict q E :=

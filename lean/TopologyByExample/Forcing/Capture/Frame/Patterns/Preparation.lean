@@ -32,7 +32,7 @@ open TransitiveModel
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E F s t v w p q a b X : ZFSet.{u}}
+variable {D s t p a b X : ZFSet.{u}}
 
 /-- The forcing order on a family of sets ordered by reverse inclusion. -/
 def extensions (hX : X ∈ V) (he : ∅ ∈ X) : ForcingPoset V :=

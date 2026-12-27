@@ -52,7 +52,7 @@ open BooleanForcing Assignment
 
 namespace Engine
 
-variable {I L : Type u} [Zero L] {d : Layout I} {s t v : Window d} (E : Engine d L)
+variable {I L : Type u} [Zero L] {d : Layout I} {s t : Window d} (E : Engine d L)
 
 /-- Truth values available in the named window. -/
 def image (s : Window d) : CompleteSubalgebra (E.Val ⊤) :=

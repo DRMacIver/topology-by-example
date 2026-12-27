@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan.LabelPlan
 open TransitiveModel ForcingPoset CaptureEvents
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {o o' i j f δ Y E A B : ZFSet.{u}} {K : C.Iter f δ} (L : LabelPlan K o Y E)
+  {o i j f δ Y E A B : ZFSet.{u}} {K : C.Iter f δ} (L : LabelPlan K o Y E)
 
 /-- Every representable graph belongs to one fixed internal powerset. -/
 theorem graph_mem {I : C.Iter f i} (ha : Code I.augmented (apply Y i) A) :

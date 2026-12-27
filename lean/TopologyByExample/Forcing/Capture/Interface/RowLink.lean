@@ -27,7 +27,6 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel
 
-
 open CapturePatterns CaptureIteration CaptureStart CaptureTraces CaptureFrame
 
 open CaptureIteration.Plan
@@ -69,6 +68,5 @@ theorem Service.linkAt (s : Service M X S Z A R) (x : Setup M.carrier X)
   rw [k.eval_name]
   exact ⟨_, k.accurate hh, s.atPrefix h₀ x.ch hi' p.localizing hl,
     W.mem_extend hl, _, hr.value hl, hw L hl⟩
-
 
 end TopologyByExample.Forcing.CaptureWide

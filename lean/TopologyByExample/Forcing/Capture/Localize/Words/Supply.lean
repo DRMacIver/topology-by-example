@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
 
 /-!
@@ -35,9 +34,9 @@ open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
-  {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
+  {i j k f p q r a u w s t T E F n A D Y L H z v : ZFSet.{u}}
+  {G : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
+  {N : Set ZFSet.{u}} [TransitiveModel N] {h : ℕ → ℕ}
 
 /-- On a single link only one pair from the pattern matters. -/
 theorem last_pattern (J : C.Iter f (insert j j)) (hs : C.Pattern j s) :

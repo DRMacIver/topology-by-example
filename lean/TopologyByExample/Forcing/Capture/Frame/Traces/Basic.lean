@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing.CaptureTraces
 
 open TransitiveModel CaptureVertices
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {P B G A C D t : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {P B G A C t : ZFSet.{u}}
 
 /-- Relative complement inside the domain. -/
 def neg (P A : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun t ↦ t ∉ A) P

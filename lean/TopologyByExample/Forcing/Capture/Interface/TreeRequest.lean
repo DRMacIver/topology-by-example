@@ -31,8 +31,8 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CaptureWide CaptureIteration CaptureBranch
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M N : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}} {A τ : ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M N : CTM.{u}}
+  {P : ForcingPoset M.carrier} {A τ : ZFSet.{u}}
 
 namespace CaptureBranch
 

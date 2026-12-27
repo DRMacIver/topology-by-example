@@ -79,9 +79,7 @@ open Germ Program CaptureGuides Levels Filter Walsh
 
 namespace Station
 
-variable {α β U W f g x y z t a b u v j i l δ Z Y e : ZFSet.{u}}
-  {F : ZFSet.{u} → ℕ → ℕ → Series ℕ} {d : ℕ} {C : ℝ}
-  (p : Station V S X B)
+variable {W f g x y z a u i δ Z Y e : ZFSet.{u}} (p : Station V S X B)
 
 /-- The index of a particular array. -/
 def key (f : ZFSet.{u}) := ZFSet.pair p.level f

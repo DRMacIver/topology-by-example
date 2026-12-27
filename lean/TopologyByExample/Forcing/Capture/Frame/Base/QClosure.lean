@@ -35,8 +35,8 @@ open Filter (atTop)
 namespace Coding
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S X B Y a δ z q i j l d e O : ZFSet.{u}} {D : Params M}
-  {R T U : ZFSet.{u} → Prop}
+  {S X B Y a δ z q j l d e O : ZFSet.{u}} {D : Params M}
+  {R : ZFSet.{u} → Prop}
 
 variable {w H p α ξ : ZFSet.{u}}
 

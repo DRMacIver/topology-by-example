@@ -27,12 +27,9 @@ namespace TopologyByExample.Forcing.CaptureLift
 open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureStages
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P : ForcingPoset M.carrier} {R : ForcedPosetData M P}
-  {A B C D E F H I K L N Q T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
-  {Tg : Tags P (target R) i (first R)}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {P : ForcingPoset M.carrier} {R : ForcedPosetData M P} {A K : ZFSet.{u}}
+  {a b d i p t u x θ σ : ZFSet.{u}}
 
 /-- A tagged pair represents a condition exactly when the pair is valid. -/
 theorem tagged_iff (t : Presented R i) :

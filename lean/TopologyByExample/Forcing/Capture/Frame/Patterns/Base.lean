@@ -30,9 +30,8 @@ namespace TopologyByExample.Forcing.CapturePatterns
 
 open TransitiveModel
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E F s t v w p q i j k : ZFSet.{u}}
+variable {D E s t v w i j k : ZFSet.{u}}
 
 /-- The available indices. The larger alphabet accommodates one guide per tree node. -/
 abbrev letters (V : Set ZFSet.{u}) [TransitiveModel V] (wide : Bool) :=

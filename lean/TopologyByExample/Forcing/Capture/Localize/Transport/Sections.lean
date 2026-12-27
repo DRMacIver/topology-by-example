@@ -32,7 +32,7 @@ open CaptureStart CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}
-  {X m n A B C T E F Y a p q r s t u : ZFSet.{u}} {D : ZFSet.{u} → ZFSet.{u} → Prop}
+  {X n A C E F Y a p q r s t u : ZFSet.{u}} {D : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- A common choice of section witnesses for a countable family of tests. -/
 theorem common_hits (hx : X ∈ V) (hn : n ∈ ZFSet.omega) (hs : CaptureTraces.Sections V X)

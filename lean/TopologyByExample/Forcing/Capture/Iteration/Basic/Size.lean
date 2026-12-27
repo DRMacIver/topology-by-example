@@ -29,7 +29,7 @@ open TransitiveModel
 namespace Plan
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
-variable {i j k f g p q r e e' e'' n ξ η : ZFSet.{u}}
+variable {i j p n : ZFSet.{u}}
 
 open CapturePatterns
 open TreePoset (ctbl ctbl_mem mem_ctbl)

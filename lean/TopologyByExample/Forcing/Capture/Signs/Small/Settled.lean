@@ -34,12 +34,12 @@ namespace Levels
 
 open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
+variable {Ω π D I α γ δ i j f g h x y E Q r c s t a L : ZFSet.{u}} {P : Size.{u}}
   {R : ZFSet.{u} → Prop}
 
 open Diagram
 
-variable {C D' E' Q' c' q e d n m : ZFSet.{u}} {N : Device.{u}}
+variable {C D' E' Q' c' q e d m : ZFSet.{u}} {N : Device.{u}}
 
 /-- A provisional completion claims the comparisons and canonical choices. -/
 def Witness (S B Ω π r A C D E Q c : ZFSet.{u}) :=

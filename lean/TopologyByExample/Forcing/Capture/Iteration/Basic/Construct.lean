@@ -32,7 +32,7 @@ open TransitiveModel
 namespace Plan
 
 variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-variable {i j k f g p q r e e' n ξ η Z d m y U X : ZFSet.{u}}
+variable {j f g Z d m y U X : ZFSet.{u}}
 
 /-- Readiness for the next step asks only for actual ultrafilters in the
 extensions by prefixes already satisfying the requirements. -/

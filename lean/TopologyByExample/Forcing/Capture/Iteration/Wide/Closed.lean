@@ -31,8 +31,8 @@ open LaverHitting (definable2_positive)
 
 open CapturePatterns
 
-variable {M : CTM.{u}} {G H H' : Set ZFSet.{u}}
-variable {D E F X Y B a b c s t r p q j i f : ZFSet.{u}}
+variable {M : CTM.{u}} {G H : Set ZFSet.{u}}
+variable {D F Y B a b p q j i f : ZFSet.{u}}
 
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 open CaptureStart

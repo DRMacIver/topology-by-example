@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.CaptureRank
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {I X m n l f g t A B C D σ α β γ : ZFSet.{u}}
+  {t A D : ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
 open CaptureFan CaptureEvents
 
@@ -108,7 +108,6 @@ theorem value_opposite (hT : T ∈ V) (he : Code G.poset T E)
     · exact (hn ⟨_, hp, hps, hf⟩).elim
     exact ⟨_, hp, hps, (opposite_code G.poset hT he.mem).forces
       (at_opposite.mpr ⟨hp, ht, hr⟩)⟩
-
 
 /-- A ground event has the same truth value at every stem. -/
 theorem value_const (G : System V) (hs : s ∈ finSeqs ZFSet.omega) :

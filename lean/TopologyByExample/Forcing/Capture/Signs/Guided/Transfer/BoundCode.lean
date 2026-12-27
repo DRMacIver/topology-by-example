@@ -30,7 +30,7 @@ open TransitiveModel CaptureEvents ForcingPoset Filter
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
   {i j k δ f s : ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f j} {N : C.Iter f k}
-  {K : C.Iter f δ} {b c : ℝ}
+  {K : C.Iter f δ} {b : ℝ}
 
 /-- A scalar at each augmented point. -/
 abbrev Values (C : Plan M.carrier wide) (f : ZFSet.{u}) :=

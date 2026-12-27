@@ -26,19 +26,19 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Rule
 
 open Germ Program TreePoset Levels CaptureFormula
 
-variable {Ω π A r s q w E Q c k Z Y δ J D : ZFSet.{u}}
+variable {Ω π A q w Z J : ZFSet.{u}}
 
 variable {N : Device.{u}} {U b T R : ZFSet.{u}}
 
 open CaptureTraces
 
-variable {H j C F W t η a : ZFSet.{u}}
+variable {H j C F W t a : ZFSet.{u}}
 
 /-- The parameter supplies the common data, the fan data and the two level domains. -/
 def parameters (S A w q H π C T U Ω : ZFSet.{u}) :=

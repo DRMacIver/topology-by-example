@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Localize.Words.GlobalLists
 public import TopologyByExample.Forcing.Capture.Localize.Words.Uniform
 public import TopologyByExample.Forcing.Capture.Iteration.Step.Match
@@ -39,8 +38,8 @@ open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
+  {j k f p q r b u w s t E F n m A D X Y L H U : ZFSet.{u}}
+  {G : Set ZFSet.{u}} {J : C.Iter f j}
   {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
 
 /-- A slalom in a prefix extension admits a ground cover on the

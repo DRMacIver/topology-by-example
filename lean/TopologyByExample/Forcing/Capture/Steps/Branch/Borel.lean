@@ -31,7 +31,7 @@ open CaptureVertices CaptureEvents
 namespace Tall
 
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
-variable {Ω π α β γ k l a b n B C D E F X Y U R S T p q r x y z f m t : ZFSet.{u}}
+variable {Ω π α k B D E X Y S T f m t : ZFSet.{u}}
 
 variable (H : Tall M.carrier Ω π)
 include H
@@ -86,6 +86,5 @@ theorem borel_value (hb : Base M.carrier X S) (hs : Sections M.carrier X)
   exact (hh _ ht' _ hn).trans (by simp only [W, ZFSet.mem_sep, hn, true_and])
 
 end Tall
-
 
 end TopologyByExample.Forcing.CaptureBranch

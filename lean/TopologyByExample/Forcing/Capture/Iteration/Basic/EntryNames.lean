@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureIteration
 open TransitiveModel CapturePatterns
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-  {wide : Bool} {X n ξ η p a b e : ZFSet.{u}}
+  {wide : Bool} {X n p a b e : ZFSet.{u}}
 
 /-- A ground table assigning a name to every pair of a guide and a tag. -/
 structure EntryNames (P : ForcingPoset M.carrier) (X : ZFSet.{u}) (wide : Bool) : Prop where

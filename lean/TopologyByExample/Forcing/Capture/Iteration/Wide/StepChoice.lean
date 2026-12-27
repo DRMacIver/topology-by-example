@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.CaptureWide
 
 open TransitiveModel CapturePatterns
 
-
 open CaptureIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {D W : ZFSet.{u}}

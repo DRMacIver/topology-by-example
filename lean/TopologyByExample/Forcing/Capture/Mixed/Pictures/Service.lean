@@ -29,11 +29,8 @@ namespace TopologyByExample.Forcing.CaptureMarks
 open TransitiveModel PPointLimit TreePoset
 open NoNewReals (Base Suits MeetsDense Agree names mem_names Ev EvR evR_iff pureDelta0_evR)
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P : ForcingPoset M.carrier}
-  {A B C D E F H I K L N Q R T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {P : ForcingPoset M.carrier} {A B C D K L Z : ZFSet.{u}} {b e i p q s u δ σ ζ : ZFSet.{u}}
 
 /-- A table indexed by pairs of names works below a given pattern condition.
 Here `C` denotes the stage conditions, `A` the finite sets of nodes,

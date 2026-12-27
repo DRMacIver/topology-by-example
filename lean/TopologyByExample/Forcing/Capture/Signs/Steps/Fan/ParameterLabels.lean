@@ -33,7 +33,7 @@ open CaptureIteration CaptureEvents Capture.Trace CaptureSmall CaptureSmall.Germ
 open CaptureRank CaptureFrame CaptureTraces CaptureVertices
 
 variable {M : CTM.{u}} {F : System M.carrier} {S X T : ZFSet.{u}}
-  {A C E H s t y z f x α m b : ZFSet.{u}}
+  {A s t y z : ZFSet.{u}}
   {p : Labelling F S X (tests M.carrier X S) T}
   {v : ZFSet.{u} → F.poset.ElementName T} {l : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
 

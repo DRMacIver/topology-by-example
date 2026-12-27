@@ -31,9 +31,8 @@ open CaptureTransport CaptureEvents PartitionForcing
 open Capture.Trace (Alphabet Budget)
 open Filter (atTop)
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {c : ℕ → ℕ}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X Y H E F m p q r t x y a j u : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 /-- Local Borel agreement and the partition rules for a condition. -/
 def ValidAt (P : ForcingPoset M.carrier) (X m Y H E p : ZFSet.{u}) :=

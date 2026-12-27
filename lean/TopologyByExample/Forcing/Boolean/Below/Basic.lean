@@ -28,8 +28,7 @@ open ZFSet
 
 open TransitiveModel
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M}
-  {p q r : ZFSet.{u}} {G H : Set ZFSet.{u}}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M} {p q r : ZFSet.{u}}
 
 /-- The ground set of strengthenings of a condition. -/
 def coneSet (P : ForcingPoset M) (p : ZFSet.{u}) : ZFSet.{u} :=

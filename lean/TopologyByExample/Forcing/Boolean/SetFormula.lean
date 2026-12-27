@@ -31,7 +31,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-
 open CaptureFormula TreePoset
 
 namespace ForcingPoset

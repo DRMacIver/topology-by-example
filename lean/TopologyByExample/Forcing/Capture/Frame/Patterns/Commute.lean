@@ -30,7 +30,7 @@ open TransitiveModel
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}
-variable {A X D E : ZFSet.{u}}
+variable {A X : ZFSet.{u}}
 
 /-- It suffices to check countable subsets of ordinals to prove that no
 countable subsets of sets of the smaller model were added. -/

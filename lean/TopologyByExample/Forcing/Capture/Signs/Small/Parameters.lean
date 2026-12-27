@@ -36,8 +36,7 @@ namespace Check
 
 open Germ Program CaptureFrame CaptureVertices Filter
 
-variable {E W g v e A H c t f l a b n m r d k Z α δ ξ q I u : ZFSet.{u}}
-  {P J : Size.{u}} {K : Columns.{u}} {D : Device.{u}}
+variable {E W g v e A H c t a n r d k Z δ u : ZFSet.{u}} {D : Device.{u}}
 
 /-- The code contains a pool, an old test, two collections of names,
 a collection of fields, three bounds and the low columns. -/

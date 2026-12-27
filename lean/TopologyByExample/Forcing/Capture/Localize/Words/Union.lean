@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Cuts
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Matches
@@ -37,9 +36,8 @@ open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
-  {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
+  {i j k f p q a b u s n m A z x U : ZFSet.{u}} {J : C.Iter f j} {N : Set ZFSet.{u}}
+  [TransitiveModel N] {h : ℕ → ℕ}
 
 /-- Empty prefix bounds the support from below. -/
 theorem within (hp : C.Valid j p) (he : restrict p i = ∅) : dom p ⊆ j \ i := by

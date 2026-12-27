@@ -25,7 +25,7 @@ open TransitiveModel
 open CaptureVertices (def_app app_mem graph)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ η ξ k l a b n B D E X Y R S T p q x y z f m t L A g d u v e : ZFSet.{u}}
+variable {Ω π α β k l n S p x y f m L u : ZFSet.{u}}
 
 /-- The label on a numbered node includes the copy index. -/
 def nameOf (L α k : ZFSet.{u}) := apply (apply L α) k
@@ -104,6 +104,5 @@ theorem numbered : ∃ π, Numbered V S L π := by
   exact ⟨_, H, hp, fun _ hb _ ha ↦ h _ (ZFSet.pair_mem_prod.mpr ⟨hb, ha⟩) _ hb _ ha rfl⟩
 
 end Labels
-
 
 end TopologyByExample.Forcing.CaptureBranch

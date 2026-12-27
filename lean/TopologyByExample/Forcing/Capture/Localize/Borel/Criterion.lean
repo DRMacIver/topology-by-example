@@ -32,8 +32,7 @@ open TransitiveModel CaptureTraces
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureRecurrence
 
 variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {i j k δ f p q r b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}
-  {G H : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i}
+  {j f u s Z d n m X Y W L y U : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 open CaptureFrame
 open Capture.Trace (NodeFilter)

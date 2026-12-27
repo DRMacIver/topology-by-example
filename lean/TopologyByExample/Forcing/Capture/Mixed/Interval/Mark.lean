@@ -31,10 +31,8 @@ open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 open NoNewReals (IsChain)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P Q R : ForcingPoset V} {Φ : Recipe.{u}} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
+  {M : CTM.{u}} {P Q R : ForcingPoset V} {G J : Set ZFSet.{u}}
+  {A C K N S T c d i p q r u v w x z θ σ τ : ZFSet.{u}}
 
 open CaptureLift CaptureNoNew
 

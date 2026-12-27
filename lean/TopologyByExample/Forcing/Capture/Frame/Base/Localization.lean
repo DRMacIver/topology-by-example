@@ -30,13 +30,13 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B x : ZFSet.{u}}
 
 open PartitionForcing CreatureQSet
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {X H U L I W Y J Z : ZFSet.{u}} {b c r : ℕ → ℕ}
+  {H L Y : ZFSet.{u}} {b c r : ℕ → ℕ}
   {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- A width in the ground model which grows at least as fast as some positive

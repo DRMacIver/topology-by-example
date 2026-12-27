@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.ForcingPoset.Name
 
 open TransitiveModel
 
-
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {σ τ : P.Name} {I T : ZFSet.{u}}
 
 /-- Function application computed in the extension. -/

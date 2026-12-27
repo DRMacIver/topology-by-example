@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing.CaptureProjection
 open TransitiveModel CaptureEvents CaptureTraces CaptureStart
 
 variable {V : CTM.{u}} {Q : ForcingPoset V.carrier} {X D : ZFSet.{u}}
-  {R S : ZFSet.{u} → ZFSet.{u} → Prop}
+  {R : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- Some single index recognizes witnesses on a positive set of
 tuples whenever the original event has a positive interpretation. -/

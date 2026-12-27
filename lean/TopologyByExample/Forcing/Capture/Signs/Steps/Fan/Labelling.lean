@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing.CaptureFan
 
 open TransitiveModel
 
-
 open CaptureIteration CaptureEvents Capture.Trace CaptureSmall CaptureSmall.Germ Filter
 
 open CaptureRank LabelRule
@@ -73,7 +72,7 @@ structure Labelling {M : CTM.{u}} (F : System M.carrier) (S X B T : ZFSet.{u}) w
 namespace Labelling
 
 variable {M : CTM.{u}} {F : System M.carrier} {S X B T : ZFSet.{u}}
-  {E A s t y z f x C : ZFSet.{u}} (p : Labelling F S X B T)
+  {E A s y f x C : ZFSet.{u}} (p : Labelling F S X B T)
 
 /-- The calculation for one open graph code. -/
 abbrev Graph (E A : ZFSet.{u}) := RelationClosure M.carrier (finSeqs ZFSet.omega) S

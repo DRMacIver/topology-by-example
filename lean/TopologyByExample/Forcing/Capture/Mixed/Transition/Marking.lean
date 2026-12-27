@@ -29,11 +29,8 @@ open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
 open CaptureCanonical CaptureCuts CaptureThreads CaptureStages CaptureLift
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P Q : ForcingPoset M.carrier} {R : ForcedPosetData M P} {G J H : Set ZFSet.{u}}
-  {A B C D E F I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
-  {t₀ : Presented R i}
+  {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {R : ForcedPosetData M P} {G : Set ZFSet.{u}}
+  {A B i t u : ZFSet.{u}}
 
 open CaptureMarks
 

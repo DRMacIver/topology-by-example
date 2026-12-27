@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan
 open TransitiveModel ForcingPoset CaptureEvents Filter
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {o i j k f δ Y E T A t : ZFSet.{u}}
+  {o i j k f δ Y E : ZFSet.{u}}
   {I : C.Iter f i} {J : C.Iter f j} {K : C.Iter f δ}
 
 /-- The hypotheses on one-step maps over a fixed interval. -/

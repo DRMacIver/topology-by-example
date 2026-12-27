@@ -25,10 +25,7 @@ namespace TopologyByExample.Forcing.CaptureFormula
 
 open TransitiveModel TreePoset
 
-
-
 variable {s t r : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-  {P Q : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop}
   {A : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
 
 /-- The first uncountable ordinal. -/

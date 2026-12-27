@@ -35,7 +35,7 @@ open CaptureMixed CaptureMarks CaptureStages
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {M : CTM.{u}}
-variable {B E F T f i j k p q r s t u v x y z κ : ZFSet.{u}}
+variable {B E f i j p q r s t u v x y z κ : ZFSet.{u}}
 variable {G : Set ZFSet.{u}}
 
 /-- `evenSet` is definable in any transitive model. -/

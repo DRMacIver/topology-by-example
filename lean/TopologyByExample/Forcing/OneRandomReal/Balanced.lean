@@ -31,7 +31,6 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel MeasureTheory Filter
 
-
 open CreatureQSet
 open scoped symmDiff
 

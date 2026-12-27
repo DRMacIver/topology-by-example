@@ -25,8 +25,8 @@ open TransitiveModel TreePoset CaptureFormula CaptureIteration
 open CaptureCanonical CaptureCuts CaptureThreads
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G : Set ZFSet.{u}}
-  {A B C D E F H I K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
+  {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}}
+  {A B F L T X Y Z a b f i p q t u z : ZFSet.{u}}
 
 /-- An interpretation of the earlier conditions, specified by one
 parameter and a formula. -/

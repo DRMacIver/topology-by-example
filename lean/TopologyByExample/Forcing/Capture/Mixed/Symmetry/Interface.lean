@@ -30,13 +30,11 @@ open CaptureCuts CaptureThreads CaptureMixed
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H I K L N S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g h i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J J' I₀ I₁ : Set ZFSet.{u}}
+  {C D E F I T : ZFSet.{u}}
+  {a f h i j p s t u x y δ : ZFSet.{u}}
+  {G G' : Set ZFSet.{u}}
 
 open CaptureStages CaptureIteration ProperIteration
-
-variable {Λ : Layout M} {κ : ZFSet.{u}}
 
 /-- A code built from small ordinals by forming sets of size at most
 the first uncountable cardinal. -/

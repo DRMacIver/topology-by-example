@@ -31,10 +31,9 @@ open Capture.Trace (Alphabet Budget Numbering Large)
 open Filter (atTop)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : CTM.{u}}
-  {X Y H S A B U J K L E T m n p q r z t x y a b i j k l s u v : ZFSet.{u}}
-  {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} {c w d : ℕ → ℕ}
+  {X Y H S B L E T m n r t s u : ZFSet.{u}} {c : ℕ → ℕ}
 
-variable {P : ForcingPoset V.carrier} {F : CaptureFan.System V.carrier} {G : Set ZFSet.{u}}
+variable {F : CaptureFan.System V.carrier}
 
 open CreatureQSet (definable_snoc snoc_mem_model)
 

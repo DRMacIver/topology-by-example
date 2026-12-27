@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Localize.Words.Letter
 public import TopologyByExample.Forcing.Capture.Localize.Words.Project
 
@@ -35,9 +34,9 @@ open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
-  {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
+  {i j f a b u s t T E F n m A D X Y W H x : ZFSet.{u}}
+  {G : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
+  {N : Set ZFSet.{u}} [TransitiveModel N] {h : ℕ → ℕ}
 
 /-- A choice indexed by an old countable set can be made in the larger
 model and its graph pulled back to the ground model. -/

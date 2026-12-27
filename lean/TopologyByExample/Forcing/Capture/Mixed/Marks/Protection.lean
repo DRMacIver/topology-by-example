@@ -28,8 +28,8 @@ namespace TopologyByExample.Forcing.CaptureMarks
 open TransitiveModel PPointLimit TreePoset CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
-  {A B C D E F H I J K L R S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g h i j k l m n p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
+  {A B D F H K : ZFSet.{u}}
+  {a b e h p q r s t u v α β θ : ZFSet.{u}}
   {G : Set ZFSet.{u}}
 
 /-- An avoidance bound can be found in the submodel. -/

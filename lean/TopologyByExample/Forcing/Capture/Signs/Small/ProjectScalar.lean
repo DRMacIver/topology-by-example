@@ -27,9 +27,8 @@ namespace TopologyByExample.Forcing.CaptureSmall.Walsh
 
 open Filter Topology Language ForcingPoset
 
-variable {M : CTM.{u}} {P Q R : ForcingPoset M.carrier}
-  {f : BoundedLatticeHom Q.completion P.completion}
-  {g : BoundedLatticeHom R.completion Q.completion} {C : ℝ}
+variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier}
+  {f : BoundedLatticeHom Q.completion P.completion} {C : ℝ}
 
 /-- Each rational cut of the function has a Boolean value. -/
 def HasCuts (F : Q.Generics → ℝ) : Prop :=

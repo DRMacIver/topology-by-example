@@ -130,7 +130,6 @@ theorem internalRetract_inf (b : Q.completion) (a : P.completion) :
     i.internalRetract (b ⊓ i.internalHom a) = i.internalRetract b ⊓ a :=
   Subtype.ext (retract_inf i.values b.val a.val)
 
-
 @[simp]
 theorem internalRetract_image (b : P.completion) :
     i.internalRetract (i.internalHom b) = b :=

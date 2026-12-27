@@ -33,13 +33,8 @@ open NoNewReals (IsChain)
 
 open CaptureNoNew
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {Φ : Recipe.{u}} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
-  {η ν ξ : ℕ → ZFSet.{u}} {m n : ℕ}
+  {M : CTM.{u}} {G : Set ZFSet.{u}} {K T X a i j n u w δ θ : ZFSet.{u}} {η : ℕ → ZFSet.{u}} {n : ℕ}
   {Λ : Layout M}
 
 /-- The earlier results used in the limit argument. -/

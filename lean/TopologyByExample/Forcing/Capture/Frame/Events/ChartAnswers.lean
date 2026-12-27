@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CaptureEvents
 open TransitiveModel ForcingPoset CaptureVertices CaptureTraces CaptureFrame
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {P : ForcingPoset M.carrier}
-  {X S T E U b m t : ZFSet.{u}} {G : Set ZFSet.{u}}
+  {X S E U b m t : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- Read whether some label occurs at the given argument. -/
 def answersAt (S U b Q E : ZFSet.{u}) :=

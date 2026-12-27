@@ -32,8 +32,8 @@ open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph)
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K W : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f (insert j j)} {c : ℕ → ℕ}
+  {X Y H B L E D F m p q t a j k s u d f : ZFSet.{u}} {G K : Set ZFSet.{u}}
+  {J : C.Iter f (insert j j)} {c : ℕ → ℕ}
 
 open CaptureWords
 

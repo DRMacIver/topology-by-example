@@ -35,9 +35,8 @@ open Filter (atTop)
 open Capture.Trace (Alphabet Budget)
 open CaptureVertices (def_app app_mem graph)
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K W : Set ZFSet.{u}} {I : C.Iter f i} {I₀ : C.Iter f ∅} {J : C.Iter f j} {c : ℕ → ℕ}
+variable {M : CTM.{u}} {R : Requirement.{u}} {Y A L D F n p q u w : ZFSet.{u}} {G W : Set ZFSet.{u}}
+  {c : ℕ → ℕ}
 
 /-- Merge lists supplied on open sets meeting every generic. -/
 theorem uniform_witness {Q : ForcingPoset M.carrier} {R : ZFSet.{u} → ZFSet.{u} → Prop}

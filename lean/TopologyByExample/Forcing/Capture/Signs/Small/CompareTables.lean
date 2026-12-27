@@ -32,7 +32,7 @@ namespace Levels
 
 open Germ CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
+variable {Ω π D I γ δ i j k f h x y z E Q a : ZFSet.{u}} {P : Size.{u}}
   {R : ZFSet.{u} → Prop}
 
 /-- Assertions made by the two tables. -/

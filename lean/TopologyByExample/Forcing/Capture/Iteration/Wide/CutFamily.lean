@@ -32,7 +32,7 @@ open TransitiveModel
 open CapturePatterns
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {δ T X A Y F G U C s p f i j k t : ZFSet.{u}}
+variable {δ T X A F s p i j k t : ZFSet.{u}}
 
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 open CaptureStart

@@ -30,7 +30,7 @@ open TransitiveModel ForcingPoset CaptureVertices CaptureTraces CaptureEvents Ca
 open CaptureIteration CaptureIteration.Plan CaptureLocate CaptureRecurrence CaptureFrame CaptureWide
 
 variable {M : CTM.{u}} {C : Plan M.carrier true} {G : Set ZFSet.{u}}
-  {i j δ f X m n x s y S T E F U b : ZFSet.{u}} {K : C.Iter f δ}
+  {i j δ f X n x y S T E F U b : ZFSet.{u}} {K : C.Iter f δ}
   {v : ZFSet.{u} → K.augmented.ElementName T}
 
 /-- The answer to the existence question for every argument of the chart. -/

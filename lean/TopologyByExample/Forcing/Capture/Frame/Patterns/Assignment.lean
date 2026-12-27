@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CapturePatterns
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E B X s t p q r i j k : ZFSet.{u}} {G : Set ZFSet.{u}}
+variable {D E B X s p q i j k : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 namespace System
 

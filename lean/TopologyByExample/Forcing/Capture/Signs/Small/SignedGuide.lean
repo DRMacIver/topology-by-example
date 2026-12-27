@@ -38,17 +38,17 @@ namespace Levels
 
 open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
+variable {Ω π D I δ k h E Q r w c s a L : ZFSet.{u}} {P : Size.{u}}
   {R : ZFSet.{u} → Prop}
 
 open Diagram
 
-variable {C D' E' Q' c' q e d n m : ZFSet.{u}} {N : Device.{u}}
+variable {C D' E' Q' c' q : ZFSet.{u}} {N : Device.{u}}
 
-variable {W Y Z U A v l : ZFSet.{u}}
+variable {Y Z A : ZFSet.{u}}
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-  {b J T R : ZFSet.{u}} {J₀ : Size.{u}} {Mask : Columns.{u}}
+  {b J R : ZFSet.{u}} {J₀ : Size.{u}} {Mask : Columns.{u}}
 
 /-- At a single stage, if the prescribed row passes all earlier
 tests on the permitted pool then the two sign laws hold. -/

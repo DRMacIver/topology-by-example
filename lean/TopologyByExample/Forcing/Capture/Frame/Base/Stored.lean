@@ -31,8 +31,8 @@ namespace Trace
 
 variable {S B A x y : ZFSet.{u}}
 
-variable {V : Set ZFSet.{u}} {X p q t a z : ZFSet.{u}}
-variable {P : (ZFSet.{u} → Prop) → Prop} {Γ Δ E : ZFSet.{u} → ZFSet.{u} → Prop}
+variable {V : Set ZFSet.{u}} {a z : ZFSet.{u}}
+variable {Γ : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- A test is readable after any substitution of expressions. -/
 theorem Test.unary {R : ZFSet.{u} → Prop} (hr : Test S B R) (h : Algebra S B) : Unary S B R :=

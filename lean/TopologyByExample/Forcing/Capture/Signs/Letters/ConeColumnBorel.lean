@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CaptureWide.ConeColumn
 
 open TransitiveModel CaptureTraces CaptureFrame CaptureIteration CaptureSmall TreePoset
 
-variable {M V : CTM.{u}} {n A i W R I e η Z : ZFSet.{u}}
+variable {M V : CTM.{u}} {n i W R I e η Z : ZFSet.{u}}
   {c : ColumnSetup M} {D : PositiveCone V.carrier c.X n}
 
 /-- A cone column preserves joint measurability at a given guide. -/

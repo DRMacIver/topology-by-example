@@ -27,7 +27,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-
 open TreePoset CaptureFormula
 
 variable {f : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ℕ → ZFSet.{u}}

@@ -8,9 +8,6 @@ module
 public import Mathlib.SetTheory.Cardinal.Order
 public import TopologyByExample.Forcing.Boolean.Tukey
 
-
-
-
 /-!
 # Disjoint refinements and mixing
 

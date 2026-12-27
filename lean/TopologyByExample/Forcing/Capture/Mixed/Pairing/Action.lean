@@ -29,14 +29,14 @@ open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureMixed
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H I K L N S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g h i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+  {M : CTM.{u}} {P Q : ForcingPoset V}
+  {K N X : ZFSet.{u}}
+  {a b c h p q u x δ θ : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 open CaptureStages CaptureIteration ProperIteration
 
-variable {Λ : Layout M} {κ : ZFSet.{u}}
+variable {Λ : Layout M}
 
 /-- An isomorphism whose action preserves the forcing parameters. -/
 structure Action (P : ForcingPoset V) (θ K N h : ZFSet.{u}) : Prop extends Knows P θ K where

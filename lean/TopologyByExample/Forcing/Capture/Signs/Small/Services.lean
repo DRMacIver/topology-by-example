@@ -32,11 +32,11 @@ namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {c : Construction V} {Y L A D T P K q p F e t : ZFSet.{u}}
 
 variable {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
-variable {H : ZFSet.{u} → ZFSet.{u} → Prop} {y x U W M : ZFSet.{u}}
+variable {U W M : ZFSet.{u}}
 
 open CaptureTraces
 open CohenSymmetry (range_iff)

@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CaptureIteration
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {i j p q r f g e e' n ξ η : ZFSet.{u}}
+variable {i j p q f g e e' : ZFSet.{u}}
 
 /-- Restricting twice to nested domains gives the smaller restriction. -/
 theorem restrict_twice (h : j ⊆ i) : restrict (restrict p i) j = restrict p j := by

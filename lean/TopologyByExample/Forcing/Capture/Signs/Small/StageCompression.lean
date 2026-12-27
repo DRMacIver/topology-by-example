@@ -32,7 +32,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel Elementary CaptureVertices
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {d p b δ i j e A B D θ K α β : ZFSet.{u}}
+  {d p b δ i j e A B θ K α β : ZFSet.{u}}
 
 /-- Inclusion for two sets in an elementary model can be checked on their traces. -/
 theorem Elementary.ElemModel.subset_of_trace (h : ElemModel V θ K) (ha : A ∈ K) (hb : B ∈ K)

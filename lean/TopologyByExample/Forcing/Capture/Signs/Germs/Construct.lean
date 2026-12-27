@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan.LabelPlan
 open TransitiveModel ForcingPoset CaptureEvents
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {o i j f δ Y E A B p t : ZFSet.{u}} {K : C.Iter f δ}
+  {o i j f δ Y E A p t : ZFSet.{u}} {K : C.Iter f δ}
   (L : LabelPlan K o Y E)
 
 /-- A set containing all graph entries at all cuts. -/

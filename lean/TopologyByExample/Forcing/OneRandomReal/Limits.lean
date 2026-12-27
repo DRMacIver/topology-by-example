@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open TransitiveModel ProperPreservation
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X Y : ZFSet.{u}}
 
 /-- Bound the witnesses to any definable sequence of existential assertions on a small set. -/

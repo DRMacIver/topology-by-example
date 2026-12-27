@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureSmall.Rule
 
 open TransitiveModel
 
-
 open PartitionForcing Capture.Trace
 
 open Germ TreePoset

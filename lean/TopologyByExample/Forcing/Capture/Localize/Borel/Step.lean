@@ -31,8 +31,8 @@ open CohenSymmetry (Internal)
 
 open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns CaptureRecurrence
 
-variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
+  {i j k δ f u t T E F n m A D X Y z x : ZFSet.{u}}
   {G H : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i} {e : ZFSet.{u} → ZFSet.{u}}
 
 /-- Read the next layer and project it back one cut. -/

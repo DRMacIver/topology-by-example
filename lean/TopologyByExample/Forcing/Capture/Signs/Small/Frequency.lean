@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing.CaptureSmall
 
 open Walsh
 
-variable {α ι : Type*} [Fintype α] [Fintype ι] {u : Code α ι} {q d j k : ℕ}
+variable {α ι : Type*} [Fintype α] [Fintype ι] {u : Code α ι} {q j k : ℕ}
   {C : Finset α} {D S A : Finset ι} {R : α → Prop}
 
 theorem many_iff (hc : C.Nonempty) (hk : 0 < k) :

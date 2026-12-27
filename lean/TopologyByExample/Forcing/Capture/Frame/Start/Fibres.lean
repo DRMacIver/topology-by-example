@@ -32,7 +32,7 @@ open PartitionForcing
 open Capture.Trace (Budget Alphabet)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {X m T Y H F : ZFSet.{u}}
+  {X m Y H F : ZFSet.{u}}
 /-- Numbering the letters at each coordinate embeds their relation in the
 square of the natural numbers. -/
 theorem alphabet_countable (ha : Alphabet V Y H) : IsCountableIn V H := by
@@ -53,7 +53,6 @@ theorem alphabet_countable (ha : Alphabet V Y H) : IsCountableIn V H := by
   obtain ⟨j', -, y', -, k', -, rfl, eq', h₂⟩ := he _ hq
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (ep.symm.trans (eq.trans eq'))
   rw [hr.inj _ hj _ _ _ h₁ h₂]
-
 
 namespace FixedCounts
 

@@ -25,7 +25,7 @@ namespace TopologyByExample.Forcing.Reflection.Internal
 
 open ZFSet
 
-variable {N : Set ZFSet.{u}} [TransitiveModel N] {X p K : ZFSet.{u}}
+variable {N : Set ZFSet.{u}} [TransitiveModel N] {X p : ZFSet.{u}}
 variable {r : (ℕ → ℕ) → (ℕ → ℕ) → Prop} (h : Internal N r)
 
 /-- One internal graph realizing the relation on Baire functions. -/

@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.ForcingPoset
 
 open TransitiveModel
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] (P : ForcingPoset V)
   {A T i σ x : ZFSet.{u}} {G : Set ZFSet.{u}}
 

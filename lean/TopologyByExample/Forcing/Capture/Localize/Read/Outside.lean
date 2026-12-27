@@ -30,9 +30,8 @@ open CaptureEvents PartitionForcing
 open Capture.Trace (Alphabet Budget)
 open Filter (atTop)
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
-  {X Y H S A B U Z L E D F T m n p q r z t x y a b i j k l s u v w d f : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {c : ℕ → ℕ}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X Y H Z E T m p t y j u f : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 /-- A fixed choice of letter at each occupied position. -/
 theorem defaults (ha : Alphabet M.carrier Y H) :

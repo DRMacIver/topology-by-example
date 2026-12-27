@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CompleteEmbedding
 
 open ZFSet ForcingPoset
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R S : ForcingPoset M}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R : ForcingPoset M}
 
 /-- Extend an arrow to the completion of its source, when the target
 is already complete in the sense that its unit is invertible. -/

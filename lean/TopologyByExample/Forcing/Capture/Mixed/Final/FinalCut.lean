@@ -29,8 +29,6 @@ namespace TopologyByExample.Forcing.CaptureFinal
 
 open TransitiveModel Elementary CaptureStages TreePoset
 
-variable {M : CTM.{u}}
-
 /-- `nodes V, fins V ∈ HThetaSpace V θ` from the two powersets of `binPairs V`. -/
 theorem fins_mem_space_of_powersets {V : Set ZFSet.{u}} [TransitiveModel V]
     {θ : ZFSet.{u}} (hθ : HThetaSize V θ)

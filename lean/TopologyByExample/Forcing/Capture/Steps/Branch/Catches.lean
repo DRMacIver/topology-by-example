@@ -30,7 +30,7 @@ open TransitiveModel
 open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ η k l a b n B C D E X Y U R S T p q r e H L m t : ZFSet.{u}}
+variable {k l a n B D X Y U S T H L m t : ZFSet.{u}}
 
 open CaptureVertices CaptureTraces CaptureFrame PartitionForcing CaptureLists
 open Capture.Trace (Alphabet Budget Large)
@@ -109,6 +109,5 @@ theorem finite_missing (ha : Alphabet M Y H)
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn'
   have hk : k < l := lt_of_not_ge fun h ↦ hn (hl k h hd)
   exact Set.mem_biUnion (Finset.mem_range.mpr hk) ⟨y, hh, rfl⟩
-
 
 end TopologyByExample.Forcing.CaptureBranch

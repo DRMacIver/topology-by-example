@@ -36,9 +36,8 @@ open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
-  {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
+  {i j f p q a b u w s t T E A H z : ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
+  {N : Set ZFSet.{u}} [TransitiveModel N] {h : ℕ → ℕ}
 
 /-- A single entry of the ground table for the projections. -/
 def Record (J : C.Iter f j) (T E i a z : ZFSet.{u}) :=

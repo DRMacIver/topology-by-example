@@ -29,9 +29,8 @@ open TransitiveModel
 namespace BooleanStage
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {L : GroundLabels M.carrier}
-  {F K : BooleanStage P L} {p q r x y z : ZFSet.{u}}
+  {F K : BooleanStage P L} {x y : ZFSet.{u}}
   {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-
 
 theorem eval_ext (h : ∀ x y : L.Label,
     hG.point (F.rel x y) ↔ hG.point (K.rel x y)) : F.eval hG = K.eval hG := by

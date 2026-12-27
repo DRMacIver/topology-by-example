@@ -55,8 +55,7 @@ open TransitiveModel
 namespace BooleanStage
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {L : GroundLabels M.carrier}
-  (F : BooleanStage P L) {p q r x y z : ZFSet.{u}}
-  {G : Set ZFSet.{u}} (hG : IsGeneric P G)
+  (F : BooleanStage P L) {p q r x y : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 theorem check_le_iff (hp : p ∈ P.P) (hq : q ∈ P.P) (hx : x ∈ L.X) (hy : y ∈ L.X) :
     (twoStepPoset M P F.name).Le (ZFSet.pair p (check P.one x))

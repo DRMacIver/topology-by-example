@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing.CompleteEmbedding
 
 open ZFSet ForcingPoset
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R S : ForcingPoset M}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q R : ForcingPoset M}
 
 /-- Every arrow to R factors uniquely along i. -/
 def Orthogonal (i : CompleteEmbedding P Q) (R : ForcingPoset M) : Prop :=

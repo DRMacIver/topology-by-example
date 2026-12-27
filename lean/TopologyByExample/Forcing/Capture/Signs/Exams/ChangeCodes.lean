@@ -28,8 +28,8 @@ namespace TopologyByExample.Forcing.CaptureSmall.Program
 
 open TransitiveModel Capture.Trace Language CaptureEvents CaptureVertices
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {D S B A F A' F' k : ZFSet.{u}}
-  {w : Reindex.{u}} {r : ℕ} {m : Language.{u}} [Numerical m] {a : Selection.{u}}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {S B A F A' F' : ZFSet.{u}} {w : Reindex.{u}}
+  {r : ℕ} {m : Language.{u}} [Numerical m]
 
 /-- Open codes implementing a change of basis in all generic extensions. -/
 structure Changed (P : ForcingPoset M.carrier) (S B : ZFSet.{u}) (w : Reindex.{u}) (r : ℕ)

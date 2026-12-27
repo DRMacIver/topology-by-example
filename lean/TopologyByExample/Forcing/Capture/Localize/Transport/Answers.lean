@@ -28,8 +28,8 @@ open TransitiveModel CaptureVertices CaptureTraces
 open CaptureStart CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}
-  {X m n A B C T E F Y a p q r s t u : ZFSet.{u}} {D : ZFSet.{u} → ZFSet.{u} → Prop}
+  {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
+  {X m A B C T F q u : ZFSet.{u}} {D : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- An answer is decided exactly when it agrees locally with the constant event. -/
 def Decides (Q : ForcingPoset V) (T F q A : ZFSet.{u}) : Prop :=

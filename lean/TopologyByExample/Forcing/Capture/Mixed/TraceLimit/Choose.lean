@@ -28,11 +28,8 @@ namespace TopologyByExample.Forcing.CaptureNoNew
 open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureMixed
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H I K L N T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {P Q : ForcingPoset V} {A D I K U X Z : ZFSet.{u}} {a b d g p q r s u w z θ : ZFSet.{u}}
 
 open NoNewReals (Tower)
 open NoNewReals.Tower (seg mem_seg)
@@ -40,8 +37,6 @@ open NoNewReals.Tower (seg mem_seg)
 variable {Λ : Layout M}
 
 open CaptureStages CaptureIteration
-
-variable {O : ZFSet.{u}}
 
 /-- Within a model dense set, select a strengthening which is still
 compatible with the prescribed trace. -/

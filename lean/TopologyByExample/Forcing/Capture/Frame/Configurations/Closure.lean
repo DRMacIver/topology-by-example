@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.CaptureFrame
 open TransitiveModel CaptureVertices
 open Capture.Trace (Domain Small)
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {K U A B x f E : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {K U A B f E : ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- A finite set of elements of an internal set belongs to the model. -/

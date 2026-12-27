@@ -37,7 +37,7 @@ variable {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {S T : ZFSet.{u}}
   {f : BoundedLatticeHom Q.completion P.completion}
   {A : GermMap f S T} {x : P.Generics} {v : Q.Generics → ℕ ↪ ZFSet.{u}}
   {σ : Q.Generics → ℕ → ℕ} {u : ℕ ↪ ZFSet.{u}} {g : Series ZFSet.{u}}
-  {F : Q.Generics → ℕ → Series ℕ} {G : ℕ → Series ℕ} {d e n : ℕ} {C D ε : ℝ}
+  {F : Q.Generics → ℕ → Series ℕ} {G : ℕ → Series ℕ} {d e n : ℕ} {C ε : ℝ}
 
 theorem OnAlphabet.carry_of_mem {w : ℕ ↪ ZFSet.{u}} (hw : ∀ i, w i ∈ S) (F : Series ℕ) :
     OnAlphabet S (carry w F) := by

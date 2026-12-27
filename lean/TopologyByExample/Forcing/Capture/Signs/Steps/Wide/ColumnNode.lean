@@ -104,5 +104,4 @@ theorem column_response (h : Prefix M V X S) (hm : Numbering V.carrier m) (hi : 
     (fun t hs ↦ ((signedNode_iff s h (hv t hs)).mp (ht t hs)).1)) hn ⟨F, rfl,
       fun t hs ↦ column_stage s h hi hs (hv t hs) (ht t hs)⟩⟩
 
-
 end TopologyByExample.Forcing.CaptureWide

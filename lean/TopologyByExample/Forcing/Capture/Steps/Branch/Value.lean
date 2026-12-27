@@ -34,7 +34,7 @@ open CaptureVertices CaptureEvents
 namespace Tall
 
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
-variable {Ω π α β γ k l a b n B C D E F X Y U R S T p q r x y z f m t : ZFSet.{u}}
+variable {Ω π α β γ k l n B D E Y S T p q t : ZFSet.{u}}
 
 variable (H : Tall M.carrier Ω π)
 include H
@@ -133,6 +133,5 @@ theorem decides (ht : T ∈ M.carrier) (he : Code H.poset T E) (ht' : t ∈ T) :
     (at_opposite.mpr ⟨hq, ‹t ∈ T›, hr⟩)).mono (cone_le H.levels hq heq)
 
 end Tall
-
 
 end TopologyByExample.Forcing.CaptureBranch

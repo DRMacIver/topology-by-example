@@ -33,8 +33,8 @@ open NoNewReals (Suits names mem_names)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P : ForcingPoset M.carrier} {R : ForcedPosetData M P}
-  {A B C D E F H I K L N Q T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
+  {C D E K N Q X : ZFSet.{u}}
+  {a b d g i p q r t u x θ θ' σ : ZFSet.{u}}
   {G G' J : Set ZFSet.{u}}
   {t₀ : Presented R i} {S : CaptureMarks.Scope P C θ θ' K N g}
 

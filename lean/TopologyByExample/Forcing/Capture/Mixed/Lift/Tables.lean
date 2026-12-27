@@ -32,12 +32,9 @@ open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureStages CaptureNoNew
 open NoNewReals (Suits names mem_names)
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P : ForcingPoset M.carrier} {R : ForcedPosetData M P}
-  {A B C D E F H I K L N Q T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
-  {t₀ : Presented R i} {S : CaptureMarks.Scope P C θ θ' K N g}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
+  {P : ForcingPoset M.carrier} {R : ForcedPosetData M P} {A C K N T : ZFSet.{u}}
+  {f g i n p u x y z θ θ' : ZFSet.{u}} {t₀ : Presented R i} {S : CaptureMarks.Scope P C θ θ' K N g}
 
 /-- Natural numbers inject into the possible binary relations. -/
 theorem omega_pairs : HasInjectionIn V ZFSet.omega (binPairs V) := by

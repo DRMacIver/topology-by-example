@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.CaptureIteration
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E F p q e x y i j n k ξ η : ZFSet.{u}}
+variable {E p q x y i n ξ : ZFSet.{u}}
 
 /-- Extensionality in the transitive model. -/
 theorem internal_ext (hx : x ∈ V) (hy : y ∈ V) :

@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing.CaptureRecurrence
 open TransitiveModel CaptureVertices CaptureTraces CaptureEvents CaptureRank
 
 variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V]
-  {I X T A B C D E F H K x y z p q r t m n l s f α β γ : ZFSet.{u}}
+  {X T H p t m n l f α β : ZFSet.{u}}
   {G : Set ZFSet.{u}}
 
 /-- The new part of an output, coded on the individual order. -/

@@ -30,8 +30,8 @@ open TransitiveModel
 
 open CapturePatterns
 
-variable {M : CTM.{u}} {G H H' : Set ZFSet.{u}}
-variable {Y A E p q r u v x y z : ZFSet.{u}}
+variable {M : CTM.{u}} {G : Set ZFSet.{u}}
+variable {Y A E p q r u v x y : ZFSet.{u}}
 
 open CaptureEvents
 

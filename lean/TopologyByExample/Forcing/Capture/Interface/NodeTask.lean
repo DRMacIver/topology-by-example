@@ -82,5 +82,4 @@ theorem choose (hm : Numbering V m) (hz : Z ∈ V) (hi : i ∈ V) (hy : Y ∈ V)
 
 end NodeTask
 
-
 end TopologyByExample.Forcing.CaptureWide

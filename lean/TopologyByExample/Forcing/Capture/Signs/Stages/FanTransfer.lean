@@ -33,7 +33,7 @@ open Capture.Trace CaptureSmall CaptureSmall.Germ CaptureSmall.Walsh Filter Forc
 open Program Language
 
 variable {M : CTM.{u}} {F : System M.carrier}
-  {S X T A B E D f s t x y z θ N δ T' L Z : ZFSet.{u}}
+  {S X T A B E D s t x y z θ N δ T' L Z : ZFSet.{u}}
   {p : Labelling F S X (tests M.carrier X S) T} (h : p.Inside θ N T' L)
   (hst : Stored M.carrier S (tests M.carrier X S)) (hT : PartitionTight.primSet ∈ N)
 

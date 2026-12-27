@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureVertices
 
 open TransitiveModel
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {α β δ m p q D : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {α β δ m p D : ZFSet.{u}}
 
 /-- Two countable ordinals are both below a single countable ordinal. -/
 theorem higher (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V) :

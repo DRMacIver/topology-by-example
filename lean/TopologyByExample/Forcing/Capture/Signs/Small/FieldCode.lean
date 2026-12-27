@@ -28,7 +28,7 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 namespace Language
 
@@ -37,7 +37,7 @@ variable {m : Language.{u}} {α β γ δ : Type*} [Codec m α] [Codec m β] [Cod
 open Germ Walsh Filter CaptureGuides
 
 variable [Numerical m] {U t : ZFSet.{u}} {F : ZFSet.{u} → ℕ → ℕ → Series ℕ}
-  {v : ZFSet.{u} → ℕ → ℕ → ℕ} {d : ℕ} {C : ℝ}
+  {v : ZFSet.{u} → ℕ → ℕ → ℕ}
 
 /-- The family of projections. -/
 def projected (hu : Ultra V U) (F : ZFSet.{u} → ℕ → ℕ → Series ℕ)

@@ -31,7 +31,7 @@ namespace Germ
 
 open CaptureVertices Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {A E P r w c f g h x y z t v a η : ZFSet.{u}}
 
 /-- A germ has a presentation before a given ordinal. -/
 def Earlier (S A E r η f x : ZFSet.{u}) : Prop :=

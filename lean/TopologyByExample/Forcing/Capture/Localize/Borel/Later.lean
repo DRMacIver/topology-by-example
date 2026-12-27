@@ -34,9 +34,8 @@ open CaptureIteration CaptureIteration.Plan CaptureEvents CapturePatterns
 
 section
 
-variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}
-  {G H : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
+  {i j k δ f p a b u s t T E n m y z x U : ZFSet.{u}} {G : Set ZFSet.{u}} {K : C.Iter f δ}
 
 /-- The supremum of the cuts, described by the first uncovered coordinate. -/
 theorem coverage (h : Cuts M.carrier i δ x) (ho : δ.IsOrdinal) :
@@ -84,9 +83,8 @@ theorem later_match (h : Cuts M.carrier i δ x) (hs : C.Pattern i s)
 
 end
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L y z v c x U : ZFSet.{u}}
-  {G H : Set ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i}
+variable {M : CTM.{u}} {C : Plan M.carrier} {i j k δ f p a b u s t T E n m y z x U : ZFSet.{u}}
+  {G : Set ZFSet.{u}} {K : C.Iter f δ}
 
 /-- A seen event has a witness with domain covered by the chosen cuts. -/
 theorem covered_witness (h : Cuts M.carrier i δ x)

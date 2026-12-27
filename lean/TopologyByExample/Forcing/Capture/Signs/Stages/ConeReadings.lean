@@ -86,7 +86,7 @@ theorem matches_iff (hI : I ⊆ S) (hE : Code C.poset S E) (he : e ∈ tests M.c
       exact ⟨u, hu, hh⟩
     by_cases hv : Happens E x.val (ZFSet.pair w y)
     · exact (ha.mp hv).mono fun _ h ↦ iff_of_true h hv
-    exact ((C.eventually_not x.property 
+    exact ((C.eventually_not x.property
       (column_test C h hs he (hI hw) hy)).mpr (mt ha.mpr hv)).mono
       fun _ h ↦ iff_of_false h hv
   intro hh w hw y hy
@@ -177,7 +177,7 @@ theorem exists_basis (hT : T ∈ N) (hsub : T ⊆ S) (hω : ZFSet.omega ⊆ T) (
     filter_upwards [C.eventually_tuple x.property, hh t ht i x] with z hz he
     exact (row_atLetter hm (arg_mem (h.algebra hs) ht i) (h.tuples_sub C.arity hz)).trans
       (by rw [he]; exact (hval x ht i hy).symm)
-  obtain ⟨f, hfN, hfL, hread'⟩ := C.exists_matches hk hD hS hA 
+  obtain ⟨f, hfN, hfL, hread'⟩ := C.exists_matches hk hD hS hA
     (arraysOn_model hk.toElemModel hS hB)
     ⟨B.f, B.array, (hread B.array).mpr B.reads⟩
   have hlist (v : ZFSet.{u}) (hv : Full S (tests M.carrier X S) v) :

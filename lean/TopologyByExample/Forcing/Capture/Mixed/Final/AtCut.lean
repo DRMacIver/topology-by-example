@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureFinal
 open TransitiveModel CaptureStages CaptureCanonical CaptureFormula
   TreePoset ZFFormula FormulaMeta
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ K : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- A single uniform relation characterizing `c = atCut Φ he ht i`. -/
 def IsAtCut (Φ : Recipe.{u}) (V : Set ZFSet.{u}) [TransitiveModel V]

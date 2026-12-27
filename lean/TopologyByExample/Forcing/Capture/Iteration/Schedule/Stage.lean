@@ -25,7 +25,7 @@ open TransitiveModel
 namespace Plan
 
 variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
-variable {i j k f p q r A B T E X Y F Z d e w y z t a b : ZFSet.{u}}
+variable {i j f B X Z d : ZFSet.{u}}
 
 open CapturePatterns
 open TreePoset (ctbl ctbl_mem mem_ctbl)

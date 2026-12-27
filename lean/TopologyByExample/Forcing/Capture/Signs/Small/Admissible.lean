@@ -34,9 +34,9 @@ namespace Diagram
 
 open Germ Walsh Program CaptureGuides CaptureVertices Filter
 
-variable {E W Y U Z f v g u x y t l : ZFSet.{u}} {R T : ZFSet.{u} → Prop}
+variable {E W Y U Z f v g u x t l : ZFSet.{u}} {R T : ZFSet.{u} → Prop}
 
-variable {F F' : Name.{u}} {G : Field.{u}} {σ : Name.{u} → Prop}
+variable {F : Name.{u}} {G : Field.{u}} {σ : Name.{u} → Prop}
   {A : Set (Name.{u})} {H : Set (Field.{u})} {d n : ℕ}
 
 /-- A moving variable taking values in the given pool. -/

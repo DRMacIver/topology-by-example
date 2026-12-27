@@ -27,15 +27,15 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {A e i j k : ZFSet.{u}}
 
-variable {x y z W v : ZFSet.{u}} {l : ℕ → ZFSet.{u}}
+variable {x y z W : ZFSet.{u}} {l : ℕ → ZFSet.{u}}
 
 /-- Agreement with the positive bits of a given pattern. -/
 def Matches (A b x : ZFSet.{u}) :=

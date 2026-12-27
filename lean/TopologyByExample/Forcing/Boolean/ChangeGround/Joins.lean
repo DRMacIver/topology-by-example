@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.ForcingPoset
 open ZFSet
 
 variable {M N L : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] [TransitiveModel L]
-  {P Q R : ForcingPoset M} {p q s t : ZFSet.{u}}
+  {P : ForcingPoset M} {p s : ZFSet.{u}}
 
 /-- The old algebra has a nonzero element below every nonzero external value. -/
 theorem exists_internal_below {a : P.Values} (ha : a ≠ ⊥) :

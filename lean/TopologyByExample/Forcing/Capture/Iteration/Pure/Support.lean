@@ -25,8 +25,8 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
-variable {i j k ℓ f p q r a b u w s t T E F Z d A X y v z : ZFSet.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
+variable {i j f p q r a b u w s t T E F A y v z : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
 

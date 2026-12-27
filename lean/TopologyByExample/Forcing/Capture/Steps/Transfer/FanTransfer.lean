@@ -30,8 +30,8 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CaptureStart CaptureWide
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M N : CTM.{u}} {P : ForcingPoset M.carrier} {m U X a s : ZFSet.{u}} {wide : Bool}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M N : CTM.{u}}
+  {P : ForcingPoset M.carrier} {U : ZFSet.{u}}
 
 /-- An old free ultrafilter is still an ultrafilter if no new reals are added. -/
 theorem Narrow.IsUltra.lift (hu : Narrow.IsUltra V U) (h : FixedCounts V W) :

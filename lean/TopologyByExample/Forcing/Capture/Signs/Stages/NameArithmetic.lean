@@ -48,7 +48,7 @@ theorem inter_mem_model {A B : ZFSet.{u}} (hk : ElemModel M.carrier θ N) (hA : 
 
 section Relay
 
-variable {D E F G' p w t y : ZFSet.{u}} {G : Set ZFSet.{u}}
+variable {D E F p w t y : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- The relation coded by a relay. -/
 theorem at_relay : At (relay Q.P S D E F) p w ↔ p ∈ Q.P ∧ w ∈ S ∧ ∃ v ∈ S, ∃ v' ∈ S,

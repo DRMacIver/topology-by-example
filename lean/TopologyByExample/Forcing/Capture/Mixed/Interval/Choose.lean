@@ -27,10 +27,8 @@ open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 open NoNewReals (IsChain)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P Q R : ForcingPoset V} {Φ : Recipe.{u}} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
+  {M : CTM.{u}} {P Q : ForcingPoset V} {G : Set ZFSet.{u}}
+  {A B K a b c d e f p q r u x y θ : ZFSet.{u}}
 
 /-- Being a reduction is a bounded assertion about the two orders. -/
 theorem pure_reduces (a b c d e f : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦

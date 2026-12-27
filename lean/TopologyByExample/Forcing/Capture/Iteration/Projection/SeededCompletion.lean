@@ -31,7 +31,7 @@ open TransitiveModel CaptureVertices CaptureTraces CaptureEvents CapturePatterns
 open CaptureIteration CaptureIteration.Plan CaptureLocate CaptureRecurrence CaptureWide
 
 variable {M : CTM.{u}} {C : Plan M.carrier true} {G L : Set ZFSet.{u}}
-  {i δ f X m H x s α t T : ZFSet.{u}} {K : C.Iter f δ} {c : Cuts M.carrier i δ x}
+  {i δ f X m H x s α t : ZFSet.{u}} {K : C.Iter f δ} {c : Cuts M.carrier i δ x}
   {R : Step M.carrier} {a : ZFSet.{u} → ZFSet.{u}}
 
 /-- A tuple meets an initial event at some prefix of each final generic. -/

@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.CaptureSmall.Walsh.Readings
 
 open TransitiveModel Capture.Trace Language ForcingPoset
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {S t : ZFSet.{u}}
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {S : ZFSet.{u}}
   {m : Language.{u}} [Numerical m] {v : P.Generics → ℕ ↪ ZFSet.{u}}
   {F : P.Generics → ℕ → Series ℕ} {d : ℕ} {C ε : ℝ}
   (h : Readings S v F)

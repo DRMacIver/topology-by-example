@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Mixed.Canonical.Recursion
 
@@ -29,9 +28,8 @@ namespace TopologyByExample.Forcing.CaptureCanonical
 
 open TransitiveModel TreePoset CaptureFormula CaptureIteration
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {P : ForcingPoset V} {R : Requirement.{u}} {G : Set ZFSet.{u}}
-  {A B C D E F H I K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {G : Set ZFSet.{u}}
+  {A B S Y Z a b i n p u x y z α : ZFSet.{u}}
 
 variable {Φ : ZFSet.{u} → Prop}
 

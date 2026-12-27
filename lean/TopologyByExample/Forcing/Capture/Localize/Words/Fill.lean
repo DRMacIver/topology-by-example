@@ -29,8 +29,7 @@ open TransitiveModel PartitionForcing
 open Filter (atTop)
 open Capture.Trace (Alphabet Budget)
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {Y H F L S : ZFSet.{u}} {r c : ℕ → ℕ}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {r : ℕ → ℕ}
 
 /-- A budget for the ground model is a budget in every larger model. -/
 theorem Capture.Trace.Budget.lift (hr : Budget V r) (hv : V ⊆ W) : Budget W r := by

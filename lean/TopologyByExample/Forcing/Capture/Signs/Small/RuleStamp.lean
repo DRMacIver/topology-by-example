@@ -29,13 +29,13 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Rule
 
 open Germ Program TreePoset Levels CaptureFormula
 
-variable {Ω π A r s q w E Q c k Z Y δ J D : ZFSet.{u}}
+variable {Ω π A r s q w E Q c J D : ZFSet.{u}}
 
 variable {N : Device.{u}} {U b T R : ZFSet.{u}}
 

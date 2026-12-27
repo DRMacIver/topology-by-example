@@ -33,7 +33,7 @@ open Capture.Trace (Domain Small)
 open Capture.Trace (Unary Binary Constants unpack unpack_pair)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {X S A n t u y d a : ZFSet.{u}}
+  {X S n t u y d a : ZFSet.{u}}
 
 /-- Changing just the fresh last variable acts by a transposition. -/
 theorem moves_last (ht : Fresh n t) (hu : Fresh n u) (he : Same n t u)

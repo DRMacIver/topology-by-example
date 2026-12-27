@@ -33,7 +33,7 @@ namespace Diagram
 
 open Germ Walsh Program CaptureGuides CaptureVertices Filter
 
-variable {E W Y U Z f v g u x y t l : ZFSet.{u}} {R T : ZFSet.{u} → Prop}
+variable {E W f v g u x y t l : ZFSet.{u}} {R T : ZFSet.{u} → Prop}
 
 /-- A predicate on configurations with at least one witness, preserved
 by pairing the witness with any other configuration on either side. -/

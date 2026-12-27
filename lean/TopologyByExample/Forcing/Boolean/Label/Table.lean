@@ -27,7 +27,7 @@ open TransitiveModel
 namespace BooleanStage
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M} {L : GroundLabels M}
-  (F : BooleanStage P L) {p q r x y z : ZFSet.{u}}
+  (F : BooleanStage P L) {p q x y : ZFSet.{u}}
 
 /-- Decode a comparison using the stronger first coordinate. -/
 def order : ZFSet.{u} :=

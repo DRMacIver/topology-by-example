@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.CaptureRank
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {I X m n l f g t A B C D σ α β γ : ZFSet.{u}}
+  {X m n f g t D σ α β : ZFSet.{u}}
   {R : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- Small sets of tuples need only be avoided by distinct tuples. -/

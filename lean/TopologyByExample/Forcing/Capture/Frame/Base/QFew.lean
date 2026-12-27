@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.Capture
 
 open TransitiveModel
 
-
 open Trace CreatureQSet CreatureQSet.Params PartitionForcing
 open Filter (atTop)
 
@@ -38,9 +37,9 @@ namespace Coding
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
   {S X B Y a δ z q i j l d e O : ZFSet.{u}} {D : Params M}
-  {R T U : ZFSet.{u} → Prop}
+  {R : ZFSet.{u} → Prop}
 
-variable {w H p α ξ : ZFSet.{u}}
+variable {H : ZFSet.{u}}
 variable {b : ℕ → ℕ} {s t u₀ E : ZFSet.{u}}
   {Γ : ZFSet.{u} → ZFSet.{u} → Prop} {v : ZFSet.{u} → Prop}
 variable {r : ZFSet.{u}}

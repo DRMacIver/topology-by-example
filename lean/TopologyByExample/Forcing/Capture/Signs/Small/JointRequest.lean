@@ -33,19 +33,19 @@ namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {A p F e k t : ZFSet.{u}}
 
-variable {x y z W v : ZFSet.{u}} {l : ℕ → ZFSet.{u}}
+variable {z W v : ZFSet.{u}}
 
-variable {R C : ZFSet.{u}} {s : Finset ℕ} {u : ℕ → ZFSet.{u}}
+variable {R C : ZFSet.{u}} {u : ℕ → ZFSet.{u}}
 
 open Germ Partition
 
-variable {E g b : ZFSet.{u}}
+variable {E : ZFSet.{u}}
 
 open Language Walsh Program
 
-variable {Z : ZFSet.{u}} {a : ℕ × ℕ × ℕ} {m : Language.{u}} {f : Frame V S X B}
+variable {m : Language.{u}} {f : Frame V S X B}
 
 variable {H : ZFSet.{u}}
 

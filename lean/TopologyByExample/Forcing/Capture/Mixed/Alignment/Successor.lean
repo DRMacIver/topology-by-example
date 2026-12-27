@@ -31,13 +31,13 @@ open CaptureCuts CaptureThreads CaptureMixed
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H I K L N S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g h i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+  {K N X : ZFSet.{u}}
+  {a b c d e h p q r u x θ : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 open CaptureStages CaptureIteration ProperIteration CapturePairing
 
-variable {Λ : Layout M} {κ : ZFSet.{u}}
+variable {Λ : Layout M}
 
 /-- Composition of the assertions on consecutive intervals. -/
 theorem Align.trans (hI : Align P Q K h) (hJ : Align Q R K h)

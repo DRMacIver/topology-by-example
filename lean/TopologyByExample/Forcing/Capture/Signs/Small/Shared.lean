@@ -31,7 +31,7 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 open Filter CreatureQSet
 
@@ -121,7 +121,6 @@ theorem shared_one (hL : Letters V L) (he : Matrix S B b e) (hz : z ∈ S)
     (Nat.mul_le_mul_left _ (hc.trans (colours_le hj))))
   exact ⟨_, hd, fun r h ↦ hr r (hC h), fun _ hr _ hr' ↦
     share_of_colour he hz (hL.nat _) (hL.nat _) (hv _ hr _ hr')⟩
-
 
 theorem Share.trans {l'' : ZFSet.{u}} (h : Share e z i l l') (h' : Share e z i l' l'') :
     Share e z i l l'' := fun _ hk _ hp ↦ (h _ hk _ hp).trans (h' _ hk _ hp)

@@ -32,7 +32,7 @@ namespace TopologyByExample.Forcing.PositiveCone
 open TransitiveModel CaptureTraces CaptureFrame CaptureSmall.Germ Filter
 open Capture.Trace (Binary Unary row binary_row unpack unpack_pair)
 
-variable {M : CTM.{u}} {X n S f T : ZFSet.{u}} (C : PositiveCone M.carrier X n)
+variable {M : CTM.{u}} {X n S f : ZFSet.{u}} (C : PositiveCone M.carrier X n)
 
 /-- The natural numbers together with all values that the array can take
 in any generic form a Borel pool. -/

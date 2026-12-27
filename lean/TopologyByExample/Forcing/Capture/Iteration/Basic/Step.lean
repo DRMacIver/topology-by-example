@@ -32,7 +32,7 @@ open TransitiveModel
 namespace Plan
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
-variable {i j k f g p q r e e' n ξ η Z d m y U X : ZFSet.{u}}
+variable {j k f g p Z d m y U X : ZFSet.{u}}
 
 variable {R : Requirement.{u}}
 

@@ -30,14 +30,14 @@ open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureMixed
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H I K L N S X Y Z : ZFSet.{u}}
-  {a b c d e f h i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+  {M : CTM.{u}} {P : ForcingPoset V}
+  {D E K N X Z : ZFSet.{u}}
+  {a f h i j k n s u v z δ η σ : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 open CaptureStages CaptureIteration ProperIteration CapturePairing CaptureAlignment
 
-variable {Λ : Layout M} {κ : ZFSet.{u}}
+variable {Λ : Layout M}
 
 variable {s₀ : Setup Λ X}
 

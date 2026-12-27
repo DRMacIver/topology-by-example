@@ -28,13 +28,11 @@ namespace TopologyByExample.Forcing.CaptureFormula
 
 open TransitiveModel TreePoset
 
-
-
 open PartitionForcing CreatureQSet Capture.Trace
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S B U A C K H E Y e f α β γ X D : ZFSet.{u}} {b c : ℕ → ℕ}
+  {S B U A C E β D : ZFSet.{u}} {b : ℕ → ℕ}
 
 /-- The ultrafilter axioms are uniform. -/
 theorem ultra : Uniform.{u} fun V _ ρ ↦ Narrow.IsUltra V (ρ 0) := by

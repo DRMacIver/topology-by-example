@@ -28,7 +28,6 @@ namespace TopologyByExample.Forcing.ForcingPoset
 
 open TransitiveModel
 
-
 open Filter
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {D : Set ZFSet.{u}}

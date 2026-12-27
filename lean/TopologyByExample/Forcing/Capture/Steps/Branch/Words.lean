@@ -32,7 +32,7 @@ open CaptureVertices CaptureEvents
 namespace Tall
 
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
-variable {Ω π α β γ η k l a b n B C D E F X Y U R S T p q r x y z f m t L J : ZFSet.{u}}
+variable {Ω π α β η k l a n B D E X Y U S p q m t L J : ZFSet.{u}}
 
 variable (H : Tall M.carrier Ω π)
 include H
@@ -96,6 +96,5 @@ theorem words (A : Panel M.carrier Ω π S (tests M.carrier X S) U)
     ((hh _ ha' hr).resolve_left hn')
 
 end Tall
-
 
 end TopologyByExample.Forcing.CaptureBranch

@@ -29,7 +29,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {A L p : (ℕ → ZFSet.{u}) → ZFSet.{u}} {e : (ℕ → ZFSet.{u}) → ℕ → ZFSet.{u}}
 

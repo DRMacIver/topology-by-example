@@ -31,8 +31,8 @@ open TransitiveModel TreePoset CaptureFormula CaptureIteration
 open CaptureCanonical (definable)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : ForcingPoset V}
-  {A B C D E F H I J K L R S T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n o p q r s t u v w x y z α β γ δ η θ ξ : ZFSet.{u}}
+  {A B L T : ZFSet.{u}}
+  {o u : ZFSet.{u}}
   {G : Set ZFSet.{u}}
 
 /-- The canonical target set of a pattern order. -/

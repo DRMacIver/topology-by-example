@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing.Joint
 open ZFSet
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {p : ZFSet.{u}}
-  {G : Set ZFSet.{u}} (rs ts : List (Request P))
+  {G : Set ZFSet.{u}} (rs : List (Request P))
 
 open ForcingPoset CompleteEmbedding
 

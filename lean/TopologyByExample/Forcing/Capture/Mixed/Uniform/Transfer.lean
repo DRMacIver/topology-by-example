@@ -27,11 +27,8 @@ namespace TopologyByExample.Forcing.CaptureNoNew
 open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureMixed
 
-variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {P Q R : ForcingPoset V}
-  {A B C D E F H I K L N T U X Y Z : ZFSet.{u}}
-  {a b c d e f g i j k l m n p q r s t u v w x y z α β γ δ η θ θ' ξ τ σ ζ π : ZFSet.{u}}
-  {G G' J : Set ZFSet.{u}}
+variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P Q : ForcingPoset V}
+  {D K L T : ZFSet.{u}} {d f g p q u w θ : ZFSet.{u}}
 
 /-- A trace with a lower bound persists when masters remain masters
 and the intersection with the order is unchanged. -/

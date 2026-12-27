@@ -30,13 +30,12 @@ open TransitiveModel PartitionForcing Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
 
-
 open Filter CreatureQSet
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-  {L x Y e H N z : ZFSet.{u}} {Q : ℕ} {b c r : ℕ → ℕ}
-  {A G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} {K Γ : ZFSet.{u} → ZFSet.{u} → Prop}
-  {v R : ZFSet.{u} → Prop}
+  {L x e H z : ZFSet.{u}} {Q : ℕ} {b r : ℕ → ℕ}
+  {A G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} {K : ZFSet.{u} → ZFSet.{u} → Prop}
+  {R : ZFSet.{u} → Prop}
 
 private theorem product_bound {k d W : ℕ} (hk : k + 2 ≤ W) (hd : d ≤ W) :
     (k + 1) * d * ((k + 1) * W + 2) ≤ W ^ 8 := by

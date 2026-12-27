@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.PositiveCone
 open TransitiveModel CaptureTraces CaptureFrame CaptureSmall CaptureSmall.Germ Filter
 open CaptureVertices
 
-variable {M : CTM.{u}} {X n S U k T x y z f a b : ZFSet.{u}} {C : PositiveCone M.carrier X n}
+variable {M : CTM.{u}} {X n S U k x y z f a b : ZFSet.{u}} {C : PositiveCone M.carrier X n}
   {p : JointStation M.carrier S X (tests M.carrier X S) U k}
   {v w : C.poset.Generics → ZFSet.{u}}
 

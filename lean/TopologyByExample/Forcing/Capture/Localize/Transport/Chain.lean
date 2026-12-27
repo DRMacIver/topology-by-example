@@ -31,7 +31,7 @@ open CaptureStart CaptureEvents
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}
-  {X m n A B C T E F Y I J K L f g α β a p q r s t u : ZFSet.{u}} {D : ZFSet.{u} → ZFSet.{u} → Prop}
+  {X m T E Y f g α p q t u : ZFSet.{u}} {D : ZFSet.{u} → ZFSet.{u} → Prop}
 
 namespace Projection
 

@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Trace
 
-variable {S B A x y : ZFSet.{u}}
+variable {S B x y : ZFSet.{u}}
 
 variable {z n a b : ZFSet.{u}}
 

@@ -27,14 +27,12 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 open Walsh Filter Topology
 
-variable {β γ κ : Type*} [Fintype β] [DecidableEq κ]
-  {L P Y b : ZFSet.{u}} {R : ZFSet.{u} → Prop}
-  {x : ZFSet.{u} → β → κ} {e : β → Bool} {F : ZFSet.{u} → γ → Series κ}
-  {n t q D : ℕ}
+variable {β γ κ : Type*} [Fintype β] [DecidableEq κ] {L P b : ZFSet.{u}} {R : ZFSet.{u} → Prop}
+  {x : ZFSet.{u} → β → κ} {F : ZFSet.{u} → γ → Series κ} {n t q D : ℕ}
 
 /-- Earlier constraints and two quantitative restrictions on the labels and fields. -/
 def Screen (R : ZFSet.{u} → Prop) (x : ZFSet.{u} → β → κ)

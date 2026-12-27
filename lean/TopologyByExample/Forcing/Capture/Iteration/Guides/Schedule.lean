@@ -30,7 +30,7 @@ open TransitiveModel
 open Capture.Trace
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {A J C D H f j α β γ : ZFSet.{u}} {P : (ZFSet.{u} → Prop) → Prop}
+variable {A J C D H f j α β γ : ZFSet.{u}}
 
 variable {Add : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 variable {T : ZFSet.{u} → ZFSet.{u} → Prop}

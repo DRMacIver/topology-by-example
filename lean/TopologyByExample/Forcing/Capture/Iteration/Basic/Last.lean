@@ -28,7 +28,7 @@ open TransitiveModel
 namespace Plan
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
-variable {i j k f g p q r e e' e'' n ξ η : ZFSet.{u}}
+variable {j k f p q e e' : ZFSet.{u}}
 
 /-- Every cut is a subset of its successor. -/
 theorem sub_succ (j : ZFSet.{u}) : j ⊆ insert j j := fun _ h ↦ ZFSet.mem_insert_of_mem _ h

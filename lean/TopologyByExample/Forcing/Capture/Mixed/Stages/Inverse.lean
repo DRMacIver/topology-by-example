@@ -25,9 +25,8 @@ open TransitiveModel TreePoset CaptureFormula CaptureIteration
 
 open CaptureCanonical CaptureCuts CaptureThreads
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {P : ForcingPoset V} {Q : ForcingPoset V} {Φ : Recipe.{u}} {G : Set ZFSet.{u}}
-  {A B C D E F H I K L S T X Y Z a b c d e f i j k l m n p q r t u v w x y z α β γ δ : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V}
+  {A B C D F L X Y Z a b i p q r u z : ZFSet.{u}}
 
 /-- The inverse limit formula, with no duplicate representatives. -/
 def Threads (V : Set ZFSet.{u}) (U D Z : ZFSet.{u}) :=

@@ -32,11 +32,11 @@ namespace Germ
 
 open CaptureVertices Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {f g h y z t k a : ZFSet.{u}}
 
 open CaptureGuides
 
-variable {W π Ω α β : ZFSet.{u}} {p q : ZFSet.{u} → ZFSet.{u}}
+variable {π Ω α β : ZFSet.{u}} {p q : ZFSet.{u} → ZFSet.{u}}
 
 /-- A measurable change of alphabet. -/
 structure LetterMap (S B : ZFSet.{u}) (p : ZFSet.{u} → ZFSet.{u}) : Prop where

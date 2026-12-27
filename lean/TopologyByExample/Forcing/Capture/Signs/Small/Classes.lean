@@ -27,13 +27,13 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S B : ZFSet.{u}}
 
 namespace Germ
 
 open Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {A E P f g h x y z a : ZFSet.{u}}
 
 /-- A joint parameter test read from a pair of array codes. -/
 def same (E f g : ZFSet.{u}) := row (apply E (ZFSet.pair f g))

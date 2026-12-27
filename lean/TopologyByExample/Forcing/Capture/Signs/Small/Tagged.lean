@@ -32,7 +32,7 @@ namespace Germ
 
 open CaptureVertices Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {A E P r w c f g h x y z v k a d : ZFSet.{u}}
 
 /-- The fresh variable attached to a presentation at a given tag. -/
 def variableAt (k r w g y : ZFSet.{u}) :=

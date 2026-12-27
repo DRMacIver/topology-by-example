@@ -34,20 +34,19 @@ namespace Levels
 
 open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
-  {R : ZFSet.{u} → Prop}
+variable {Ω π D I α β γ δ i k g h z E Q r w c s t a : ZFSet.{u}} {P : Size.{u}}
 
 open Diagram
 
-variable {C D' E' Q' c' q e d n m : ZFSet.{u}} {N : Device.{u}}
+variable {C q e d n : ZFSet.{u}} {N : Device.{u}}
 
-variable {W Y Z U A v l : ZFSet.{u}}
+variable {W Y Z l : ZFSet.{u}}
 
 variable (K : Context V S X B Ω π P I) (H : Family V S B Ω π P D)
   (hc : Codes V S B Ω π D E Q)
   (J : Catalogue V S X B (indices S B Ω) E Q s w c)
 
-variable {p b M : ZFSet.{u}} {J₀ : Size.{u}} {Mask : Columns.{u}}
+variable {p M : ZFSet.{u}} {J₀ : Size.{u}} {Mask : Columns.{u}}
 
 /-- A demand at a level earlier than the current stage is feasible
 at every earlier upper level. -/

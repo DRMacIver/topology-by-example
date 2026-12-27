@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel
 
-
 open CaptureEvents
 
 /-- Every event can be decided by a condition recognized at this guide. -/

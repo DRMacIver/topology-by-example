@@ -30,7 +30,7 @@ open PartitionForcing CreatureQSet Capture.Trace
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
-  {S B U A C K H E Y e f α β γ X : ZFSet.{u}} {b c : ℕ → ℕ}
+  {S B U A C K E e X : ZFSet.{u}} {b c : ℕ → ℕ}
 
 open Capture CaptureTraces
 
@@ -135,7 +135,6 @@ theorem stage_iff (hmv : M ⊆ V) (ht : T ∈ M) (he : B = generated V S A)
     exact ⟨_, hmv (pack_mem D.domain D.generators D.scales.widths.mem D.scales.sizes.mem),
       _, hmv (pack_mem D.mem (finSeqs_mem_of_mem omega_mem) D.num D.recode.candidate.mem),
       _, hmv ht, rfl, hc.mpr hf, fun h ↦ hp.mpr (hs h), ha⟩
-
 
 /-- Once the trace hypotheses hold in a prefix, any slot may be served. -/
 theorem serve (hmv : M ⊆ V) (h1 : aleph1In V = aleph1In M)

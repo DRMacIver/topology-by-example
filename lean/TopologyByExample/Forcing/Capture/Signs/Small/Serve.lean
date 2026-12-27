@@ -27,19 +27,19 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X : ZFSet.{u}}
 
 namespace Rule
 
 open Germ Program TreePoset Levels CaptureFormula
 
-variable {Ω π A r s q w E Q c k Z Y δ J D : ZFSet.{u}}
+variable {A s w : ZFSet.{u}}
 
-variable {N : Device.{u}} {U b T R : ZFSet.{u}}
+variable {R : ZFSet.{u}}
 
 open CaptureTraces
 
-variable {H j C W t η a : ZFSet.{u}}
+variable {j W t : ZFSet.{u}}
 
 open CreatureQSet CaptureGuides CaptureFrame
 
@@ -49,9 +49,8 @@ namespace Spec
 
 variable (s : Spec M S X A)
 
-variable {k α : ZFSet.{u}} (h : Base V X S) (F : Frame V S X (tests V X S))
-  (hs : Stored V S (tests V X S)) (hcc : TraceCCC V X)
-  (hmv : M ⊆ V) (h₁ : aleph1In V = aleph1In M)
+variable (h : Base V X S) (F : Frame V S X (tests V X S)) (hs : Stored V S (tests V X S))
+  (hcc : TraceCCC V X) (hmv : M ⊆ V) (h₁ : aleph1In V = aleph1In M)
   (he : tests V X S = generated V S A) (hl : Localizes M V S (tests V X S)) (hj : j ∈ V)
 
 include h F hs hcc hmv h₁ he hl hj

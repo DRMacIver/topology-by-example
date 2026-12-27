@@ -32,7 +32,7 @@ def modelTests (N H : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (· ∈ N) H.powerset
 
 section Core
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N H S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N H S X : ZFSet.{u}}
   {P Q : ZFSet.{u} → Prop} {f g : ZFSet.{u} → ZFSet.{u}}
 
 /-- A predicate is a test if its trace belongs to the submodel. -/

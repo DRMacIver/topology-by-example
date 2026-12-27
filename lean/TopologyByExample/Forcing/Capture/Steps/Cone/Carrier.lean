@@ -71,8 +71,6 @@ end CaptureFormula
 
 namespace PositiveCone
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {X : ZFSet.{u}}
-
 end PositiveCone
 
 end TopologyByExample.Forcing

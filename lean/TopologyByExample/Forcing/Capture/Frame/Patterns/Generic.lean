@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.CapturePatterns
 open TransitiveModel
 
 variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E X s t v a b e i j k : ZFSet.{u}} {G : Set ZFSet.{u}}
+variable {D X s t a b e i j : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- The preparation adds no countable subsets of a ground set. We record that
 their countability is already witnessed in the ground. -/

@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel CapturePatterns
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
   {D S d : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u} → Prop}
 

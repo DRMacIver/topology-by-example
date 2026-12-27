@@ -33,7 +33,7 @@ open TransitiveModel
 open CapturePatterns
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {D B E F i j f : ZFSet.{u}} {M : CTM.{u}} {G : Set ZFSet.{u}}
+variable {D B E F i f : ZFSet.{u}} {M : CTM.{u}} {G : Set ZFSet.{u}}
 
 /-- Inclusion into an order with more coordinates reflects compatibility. -/
 theorem reflect_subset (H : System V D B) (he : E ∈ V) (hf : F ∈ V) (h : E ⊆ F) :
@@ -57,7 +57,7 @@ theorem prod_suffix_ccc (hc : HasCCC V (C.sys.poset C.sys.coords))
 
 end
 
-variable {C : Plan M.carrier} (I : C.Iter f i) (J : C.Iter f j)
+variable {C : Plan M.carrier} (I : C.Iter f i)
 include I
 
 /-- The remaining pattern order is ccc in the intermediate extension. -/

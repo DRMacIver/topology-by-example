@@ -29,8 +29,8 @@ open TransitiveModel
 
 open CapturePatterns
 
-variable {M : CTM.{u}} {G H H' : Set ZFSet.{u}}
-variable {D E F X Y B a b c s t r p q j i f : ZFSet.{u}}
+variable {M : CTM.{u}} {G H : Set ZFSet.{u}}
+variable {D X a b c s t j i : ZFSet.{u}}
 
 variable {hD : D ∈ M.carrier}
 variable (hG : IsGeneric (prep hD true) G)

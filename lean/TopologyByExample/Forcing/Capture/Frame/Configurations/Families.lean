@@ -30,7 +30,7 @@ open Capture.Trace (Domain Small)
 
 universe v
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {X S m t a A : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {X S m t a : ZFSet.{u}}
 
 /-- A finite expression in Borel vertex-valued variables. -/
 abbrev Family (V : Set ZFSet.{u}) [TransitiveModel V] (X m : ZFSet.{u}) :=

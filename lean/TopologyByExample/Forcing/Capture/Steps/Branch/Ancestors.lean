@@ -27,7 +27,7 @@ open CaptureGuides
 open CaptureVertices (def_app app_mem graph)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-variable {Ω π α β γ η ξ k l a b n B D E X Y R S T p q x y z f m t L A g d u v e : ZFSet.{u}}
+variable {π α β γ k l n S p q x y z m L u v : ZFSet.{u}}
 
 namespace Numbered
 

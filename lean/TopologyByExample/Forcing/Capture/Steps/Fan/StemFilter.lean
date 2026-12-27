@@ -27,7 +27,6 @@ namespace TopologyByExample.Forcing.CaptureFan.System
 
 open TransitiveModel
 
-
 open CaptureEvents CaptureRank Filter
 open Capture.Trace (Large)
 

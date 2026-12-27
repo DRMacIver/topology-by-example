@@ -33,7 +33,7 @@ namespace Germ
 
 open CaptureVertices Partition
 
-variable {A E P U r w c f g h x y z t v k a d η : ZFSet.{u}}
+variable {f g h x t a : ZFSet.{u}}
 
 open Language
 

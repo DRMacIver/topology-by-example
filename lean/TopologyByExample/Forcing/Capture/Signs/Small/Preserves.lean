@@ -32,7 +32,7 @@ namespace Check
 
 open Germ Program CaptureFrame CaptureVertices Filter
 
-variable {E W g v e A H c t f l a b n m r d k Z α δ ξ q I u : ZFSet.{u}}
+variable {e t b m r k Z α ξ q u : ZFSet.{u}}
   {P J : Size.{u}} {K : Columns.{u}} {D : Device.{u}}
 
 /-- The bound works for the indicated parameters. -/

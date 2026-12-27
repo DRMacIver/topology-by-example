@@ -31,7 +31,7 @@ open TransitiveModel
 open CapturePatterns
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E F X Y B a b c s t r p q j i f : ZFSet.{u}}
+variable {D E F a b c s t i : ZFSet.{u}}
 
 /-- A partition of an internal set into two internal pieces. -/
 structure Division (V : Set ZFSet.{u}) (D E F : ZFSet.{u}) : Prop where

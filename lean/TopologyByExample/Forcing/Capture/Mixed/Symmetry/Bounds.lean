@@ -35,8 +35,8 @@ namespace TopologyByExample.Forcing.CaptureSymmetry
 open TransitiveModel TreePoset CapturePatterns CaptureHorizontal
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}}
-  {B C D E F K S T U X Y Z a b c d e f g h i j k p q r s t u v w x y z α β γ κ π : ZFSet.{u}}
-  {G G' : Set ZFSet.{u}}
+  {B D F S T U X e f h j p q r s t u w z α β κ : ZFSet.{u}}
+  {G : Set ZFSet.{u}}
 
 /-! ### Support bounds via `ℵ₂`-cc -/
 

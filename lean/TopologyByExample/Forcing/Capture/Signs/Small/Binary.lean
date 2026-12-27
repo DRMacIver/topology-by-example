@@ -44,7 +44,7 @@ structure Table (G : Type*) [AddCommGroup G] where
 
 namespace Table
 
-variable {G α : Type*} [AddCommGroup G] (T : Table G)
+variable {G : Type*} [AddCommGroup G] (T : Table G)
 
 @[simp] theorem val_mul_self (a b : G) : T.val a b * T.val a b = 1 := by
   rcases T.sign a b with h | h <;> simp [h]

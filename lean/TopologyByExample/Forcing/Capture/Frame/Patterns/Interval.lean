@@ -27,7 +27,7 @@ open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
-variable {D B i j k l x y : ZFSet.{u}}
+variable {D B i j k l x : ZFSet.{u}}
 
 /-- The two successive intervals are disjoint. -/
 theorem interval_disjoint (x : ZFSet.{u}) (hx : x ∈ j \ i) : x ∉ k \ j :=
@@ -50,7 +50,7 @@ abbrev interval (hi : i ∈ V) (hj : j ∈ V) : ForcingPoset V := H.poset (sdiff
 /-- The order of patterns on the suffix starting at a cut. -/
 abbrev tail (hi : i ∈ V) : ForcingPoset V := H.interval hi H.coords
 
-variable {H} {hi : i ∈ V} {hk : k ∈ V}
+variable {H} {hi : i ∈ V}
 
 end System
 

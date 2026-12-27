@@ -27,9 +27,8 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan.LabelPlan
 
 open TransitiveModel ForcingPoset CaptureEvents Capture.Trace CaptureSmall.Germ
 
-variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {o i j f δ Y E X S A p u : ZFSet.{u}} {K : C.Iter f δ} {I : C.Iter f i}
-  {J : C.Iter f j} (L : LabelPlan K o Y E)
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {o i j f δ Y E S A p u : ZFSet.{u}}
+  {K : C.Iter f δ} (L : LabelPlan K o Y E)
 
 /-- A condition puts the specified triple in the output graph. -/
 def ReadsLabel (S i j A p u : ZFSet.{u}) :=

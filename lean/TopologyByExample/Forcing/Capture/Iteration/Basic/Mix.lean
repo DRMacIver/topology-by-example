@@ -26,7 +26,6 @@ namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel
 
-
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
 variable {p a b c d : ZFSet.{u}}
 

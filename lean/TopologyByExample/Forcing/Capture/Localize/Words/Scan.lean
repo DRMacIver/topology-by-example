@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Bounded
 public import TopologyByExample.Forcing.Capture.Iteration.Projection.Later
 public import TopologyByExample.Forcing.Capture.Localize.Words.Phrase
@@ -36,9 +35,9 @@ open CaptureVertices (def_app app_mem graph countable_range)
 open PartitionForcing
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {i j k δ f p q r a b u w s t T E F Z d n m A D X Y W L H z v x U S : ZFSet.{u}}
-  {G K : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
-  {N : Set ZFSet.{u}} [TransitiveModel N] {c h : ℕ → ℕ}
+  {i j k f a b u s t E n m X Y W H x U : ZFSet.{u}}
+  {G : Set ZFSet.{u}} {J : C.Iter f j} {I : C.Iter f i}
+  {N : Set ZFSet.{u}} [TransitiveModel N] {h : ℕ → ℕ}
 
 /-- The countable family of letters has a common support. -/
 theorem word_support (J : C.Iter f j) (hc : HasCCC M.carrier J.poset)

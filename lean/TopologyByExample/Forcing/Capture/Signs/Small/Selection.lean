@@ -27,12 +27,12 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 namespace Language
 
-variable {m : Language.{u}} {R Q : Predicate.{u}}
-  {T U : Op.{u}} {x y k t : ZFSet.{u}} {f g : Oracle.{u}}
+variable {m : Language.{u}} {R : Predicate.{u}}
+  {T : Op.{u}} {x y t : ZFSet.{u}} {f g : Oracle.{u}}
 
 /-- Every forbidden pair of patterns is absent from this finite state. -/
 def Permits (m : Language.{u}) (T : Op.{u}) (x t d : ZFSet.{u}) :=

@@ -27,7 +27,7 @@ universe u
 
 namespace CTM
 
-variable {M N K U V : CTM.{u}}
+variable {M N K : CTM.{u}}
 
 namespace Step
 

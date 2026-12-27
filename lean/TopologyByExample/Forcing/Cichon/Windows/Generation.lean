@@ -27,7 +27,7 @@ open BooleanForcing Assignment
 
 namespace Engine
 
-variable {I L : Type u} [Zero L] {d : Layout I} {s t v : Window d} (E : Engine d L)
+variable {I L : Type u} [Zero L] {d : Layout I} {t : Window d} (E : Engine d L)
 
 theorem memory_generated (hc : BooleanCCC (E.Val ⊤)) (x : RealName (E.Val ⊤)) :
     ∃ f : Set I, f.Countable ∧ E.memory x = ⨆ i : f, d.through i := by

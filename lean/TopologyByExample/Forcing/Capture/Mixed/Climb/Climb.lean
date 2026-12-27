@@ -25,13 +25,8 @@ open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
 open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 open NoNewReals (IsChain)
 
-
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
-  {M : CTM.{u}}
-  {P Q R : ForcingPoset V} {Φ : Recipe.{u}} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
-  {η ν ξ : ℕ → ZFSet.{u}} {m n : ℕ}
+  {K N T a i n u x y θ : ZFSet.{u}} {η ν : ℕ → ZFSet.{u}} {n : ℕ}
 
 /-- The part of a tower starting with a specified member. -/
 def rest (T K : ZFSet.{u}) := ZFSet.sep (fun N ↦ N = K ∨ K ∈ N) T

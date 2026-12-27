@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.CaptureEvents
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {M : CTM.{u}} {I X T A B C D E F H K x y z p q r t m α β : ZFSet.{u}}
+  {M : CTM.{u}} {X T A B C K x y t m : ZFSet.{u}}
 
 /-- A generating family inside the model consists of subsets of the domain. -/
 structure Basis (V : Set ZFSet.{u}) (T K : ZFSet.{u}) : Prop where

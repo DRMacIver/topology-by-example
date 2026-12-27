@@ -37,8 +37,7 @@ namespace Levels
 
 open Germ Program CaptureGuides CaptureVertices CaptureFrame Filter
 
-variable {Ω π D I α β γ δ ε i j k f g h x y z E Q r w c s t a L : ZFSet.{u}} {P : Size.{u}}
-  {R : ZFSet.{u} → Prop}
+variable {δ i j k h x y z E Q r w c s a : ZFSet.{u}}
 
 variable {A d d' E' Q' c' : ZFSet.{u}}
 

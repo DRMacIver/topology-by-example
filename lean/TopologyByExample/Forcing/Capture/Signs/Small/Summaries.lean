@@ -32,7 +32,7 @@ namespace Origin
 
 open CaptureVertices CaptureFrame
 
-variable {c : Construction V} {Y L A D T P K q p F e i j k t : ZFSet.{u}}
+variable {c : Construction V} {L D T K F i j t : ZFSet.{u}}
 
 variable {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 

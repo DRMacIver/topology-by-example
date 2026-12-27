@@ -27,9 +27,8 @@ namespace TopologyByExample.Forcing.CaptureIteration.Plan.LabelPlan
 
 open TransitiveModel ForcingPoset CaptureEvents Filter
 
-variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
-  {o i j k l f δ Y E A : ZFSet.{u}} {K : C.Iter f δ}
-  (L : LabelPlan K o Y E) {J : C.Iter f j} {a : Variable Y J}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {o i j l f δ Y E A : ZFSet.{u}}
+  {K : C.Iter f δ} (L : LabelPlan K o Y E) {J : C.Iter f j}
 
 /-- For a fixed input order, projection of graph codes is a definable operation. -/
 theorem def_result (J : C.Iter f j) :

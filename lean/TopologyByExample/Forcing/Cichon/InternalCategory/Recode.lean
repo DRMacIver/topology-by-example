@@ -45,7 +45,7 @@ theorem binary : Alphabet.{u} encode (zfNat 2) :=
 def Unbounded (X : Word → Word) (f : ZFSet.{u}) : Prop :=
   ∀ n, ∃ s : Word, n < s.length ∧ graph (X s) ⊆ f
 
-variable {X Y : Word → Word} {A B f g : ZFSet.{u}}
+variable {X Y : Word → Word} {A B f : ZFSet.{u}}
 
 theorem Unbounded.representation (h : Unbounded X f) (hX : Alphabet X A)
     (hY : Alphabet Y B) (hf : IsFunc omega A f) :

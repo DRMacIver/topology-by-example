@@ -30,9 +30,8 @@ open TransitiveModel CapturePatterns CaptureCuts CaptureIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
   {M : CTM.{u}}
-  {P Q R S : ForcingPoset V} {G J H' : Set ZFSet.{u}}
-  {A B C D E F H I K L N T X Y Z a b c d e f i j k l m n p q r t u v w x y z
-    α β γ δ κ θ σ τ : ZFSet.{u}}
+  {P Q R S : ForcingPoset V} {G J : Set ZFSet.{u}}
+  {B C D E F H I a b c d e f i j k p q r t u x y : ZFSet.{u}}
 
 open CaptureMixed
 

@@ -28,11 +28,11 @@ universe u
 
 open TransitiveModel PartitionForcing Capture.Trace
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {S X B : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 open CreatureQSet
 
-variable {L x Y α a l : ZFSet.{u}} {q j : ℕ}
+variable {L x Y α a l : ZFSet.{u}} {j : ℕ}
 
 /-- A fixed numbering of the letters by natural numbers. -/
 structure Letters (V : Set ZFSet.{u}) (L : ZFSet.{u}) : Prop where

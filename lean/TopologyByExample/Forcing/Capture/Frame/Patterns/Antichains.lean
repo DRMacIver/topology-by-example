@@ -33,7 +33,7 @@ open TreePoset (ctbl ctbl_mem mem_ctbl)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V}
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
-variable {A D Z p a b s t v y z w τ : ZFSet.{u}}
+variable {A D Z p a b s t y z w τ : ZFSet.{u}}
 variable {F I : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- A definable property true throughout a generic filter holds below one member. -/

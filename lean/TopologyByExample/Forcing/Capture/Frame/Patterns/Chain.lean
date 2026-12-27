@@ -31,7 +31,7 @@ open TransitiveModel
 open ProperIteration
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {D E X a b s t e i j θ K L h : ZFSet.{u}}
+variable {D a s t e i j θ K L h : ZFSet.{u}}
 
 variable {wide : Bool}
 

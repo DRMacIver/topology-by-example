@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing.CaptureSmall
 open TransitiveModel Capture.Trace Germ
 
 variable {V : Set ZFSet.{u}}
-  {A B Ω S X D w e i j k g f z v : ZFSet.{u}}
+  {A B Ω S X D w e i j g f z v : ZFSet.{u}}
 
 /-- Tag of a stage and a guide at that stage. -/
 def tag (w e i g : ZFSet.{u}) := ZFSet.pair (apply w (apply e i)) g

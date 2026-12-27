@@ -29,8 +29,7 @@ namespace TopologyByExample.Forcing.CaptureRank
 open TransitiveModel CaptureVertices CaptureTraces
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {I X m n l f g t A B C D σ α β γ : ZFSet.{u}}
-  {R : ZFSet.{u} → ZFSet.{u} → Prop}
+  {I X m n f t A B α β γ : ZFSet.{u}}
 variable {T H s : ZFSet.{u}} {F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- Monotonicity tested at one parameter at a time. -/

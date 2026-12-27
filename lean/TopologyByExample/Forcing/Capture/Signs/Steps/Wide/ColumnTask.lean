@@ -30,7 +30,7 @@ open TransitiveModel
 
 open CaptureIteration CaptureFormula CaptureTraces CaptureFrame
 
-variable {M V : CTM.{u}} {X S W U t i m Y : ZFSet.{u}}
+variable {M V : CTM.{u}} {X S W i m Y : ZFSet.{u}}
   (s : CaptureSmall.Rule.Spec M.carrier S X (seeds M.carrier X S))
 
 /-- Read all the data for the signed tree choice from a single parameter. -/
@@ -115,6 +115,5 @@ theorem column_service (hb : Base M.carrier X S) (hm : Numbering M.carrier m) :
         s.base.scales hw
       exact ⟨Q, .marked hg he hr⟩
     exact column_response s h (hm.mono h.sub) hi hw he (hf he)
-
 
 end TopologyByExample.Forcing.CaptureWide
