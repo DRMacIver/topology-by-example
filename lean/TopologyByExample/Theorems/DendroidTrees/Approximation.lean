@@ -27,7 +27,17 @@ namespace TopologyByExample.Dendroids
 
 open scoped unitInterval
 
-
+/-- A fine cover with a compact connected core in each member.
+The cores witness every contact between members of the cover. -/
+theorem core_cover {X : Type} [MetricSpace X] (hX : Dendroid X) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ (ι : Type) (_ : Finite ι) (P D : ι → Set X), DendroidTrees.CoreCover P D δ := by
+  have : CompactSpace X := hX.1.1.2.1
+  obtain ⟨ι, hι, F, hf, hc, hm, ht⟩ := DendroidTrees.fine_orderTwo hX hδ
+  have hcov (x : X) : ∃ i, x ∈ F i := by
+    obtain ⟨i, hi⟩ := hc x
+    exact ⟨i, interior_subset hi⟩
+  exact DendroidTrees.cores_of_components F hf hcov hm
+    (DendroidTrees.tree_of_orderTwo hX hf hc ht)
 
 /-- Arbitrarily small nullhomotopic retractions avoiding every endpoint simultaneously. -/
 theorem avoid_endpoints {X : Type} [MetricSpace X] (hX : Dendroid X) {ε : ℝ} (he : 0 < ε) :
@@ -39,6 +49,13 @@ theorem avoid_endpoints {X : Type} [MetricSpace X] (hX : Dendroid X) {ε : ℝ} 
   exact ⟨f, hf, hd, hn, fun x he ↦ (end_iff_no_branches hX _).mp he (hb x)⟩
 
 variable {X : Type} [TopologicalSpace X] {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+
+/-- A dendroid has covering dimension at most one, independently of
+the choice of compatible metric. -/
+theorem covering_dimension (hX : Dendroid X) : DimAtMostOneSpace X := by
+  have : MetrizableSpace X := hX.1.2
+  let := metrizableSpaceMetric X
+  exact DendroidTrees.dimension hX
 
 /-- The identity of a dendroid is a limit of nullhomotopic retractions. -/
 theorem id_mem_closure (hX : Dendroid X) :
