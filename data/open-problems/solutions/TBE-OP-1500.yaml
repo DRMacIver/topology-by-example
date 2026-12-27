@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1500
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-27'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CrossComplement.op1500
+notes: >-
+  Yes in ZFC. This answers Open Problem 4.6.1 of Arhangel'skii and
+  Tkachenko, and the question following Corollary 12 in Arhangel'skii,
+  Perfect mappings in topological groups, cross-complementary subsets
+  and quotients, Comment. Math. Univ. Carolin. 44 (2003), p. 704.
+  The multiplication map is perfect. Restrict it to a minimal closed
+  subspace mapping onto the group. Projection to the first-countable
+  factor is closed with compact countably tight fibres. By Šapirovskiĭ
+  the fibres have countable π-character. This lifts to the restricted
+  domain and descends through the irreducible map to the group, which
+  is therefore first countable and metrizable.
