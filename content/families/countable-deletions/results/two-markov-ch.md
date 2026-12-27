@@ -2,6 +2,7 @@
 name: 'The 2-Markov strategy under CH'
 order: 13
 when: [compact, second-countable, hausdorff]
+axioms: [ch]
 status: lean
 lean: TopologyByExample.CountableDeletion.two_markov_ch
 ---

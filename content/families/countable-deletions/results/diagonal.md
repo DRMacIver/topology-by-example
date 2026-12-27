@@ -28,6 +28,6 @@ W_n=\left(\bigcup_{x\in F}V_x^2\right)
 $$
 This is a $G_\delta$ in $X^2$ since the singletons are closed and
 $G_\delta$, and finite unions of $G_\delta$ sets are $G_\delta$.
-Clearly $W_n$ contains the diagonal. Any pair of distinct points in
+Each of the sets intersected contains the diagonal, and so does $W_n$. Any pair of distinct points in
 $W_n$ avoids $C$ in both coordinates and hence belongs to $U_n$.
 Therefore the intersection of the $W_n$ is the diagonal. $\blacksquare$

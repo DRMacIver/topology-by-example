@@ -17,6 +17,18 @@ under projection to any countable set of circle coordinates is countable.
 
 ## Proof
 
+Write $e_\alpha$ for the coherent sequence and $L(\alpha,\beta)$ for the
+lower trace, [defined here](../spaces/paired-moore/index.md). For
+$0<\alpha\le\beta$ it is a finite set of ordinals below $\alpha$, with
+$L(\alpha,\alpha)=\varnothing$. Two properties are used.
+
+* *Concatenation.* If $\alpha\le\beta\le\gamma$ and each element of
+  $L(\beta,\gamma)$ is less than each element of $L(\alpha,\beta)$, then
+  $L(\alpha,\gamma)=L(\alpha,\beta)\cup L(\beta,\gamma)$.
+* *Limits.* If $\theta$ is a limit and $\gamma<\theta$, there is
+  $\delta<\theta$ such that every element of $L(\alpha,\theta)$ exceeds
+  $\gamma$ when $\delta<\alpha<\theta$.
+
 *Lower traces.* We first show by induction on $\theta<\omega_1$ that
 there are only countably many lists
 $$
