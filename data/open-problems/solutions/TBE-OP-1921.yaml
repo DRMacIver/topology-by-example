@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1921
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MonolithicGroups.op1921
+notes: >-
+  If the group is not metrizable, the identity is not a G-delta point. By recursion of
+  length omega_1 one chooses points outside the closure of the earlier ones and outside
+  fixed neighbourhoods of the earlier ones whose closures miss the identity. The points form
+  an uncountable discrete subspace. Networks for the closures of countable sets show that
+  the recursion does not stop.
+points: 60

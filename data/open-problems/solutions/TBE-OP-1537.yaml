@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1537
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UnitaryT.op1537
+notes: >-
+  The unitary group of every infinite-dimensional complex Hilbert space H with the strong
+  operator topology has property (T), and four involutions form a Kazhdan set. For separable
+  H this is a theorem of B. Bekka (2003); the proof here is self-contained and does not use
+  the classification of the representations. The vector of least norm in the closed convex
+  hull of an orbit is fixed. So in a strongly continuous representation the vectors fixed by
+  the pointwise stabilizer of a finite set J of basis vectors are dense, and if there are no
+  nonzero fixed vectors, then such a vector is orthogonal to its image under every unitary
+  operator which moves J to vectors orthogonal to J. The space H has a basis indexed by X x
+  I, where X is the set of the reduced words in four letters, and the letters act on X by
+  four involutions. Only about (7/2)^n of the 4^n compositions of n involutions move a given
+  point to another given point. Hence the sum of the four operators has norm at most 7/2 in
+  the representation, and no unit vector is moved by less than 1/8 by all four of them.
+points: 60

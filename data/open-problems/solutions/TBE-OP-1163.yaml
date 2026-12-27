@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1163
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeWall.op1163
+notes: >-
+  Take two disjoint copies of the countable power of the real line on the two sides of a
+  wall in the Hilbert cube, one of which contains the wall. This copy is obtained from
+  Anderson's unknotting theorem for Z-sets. The union is homeomorphic to a topological
+  group. A larger copy of the power would be separated by the compact wall, but the
+  complement of a compact set in the countable power of the line is pathwise connected.
+points: 60
