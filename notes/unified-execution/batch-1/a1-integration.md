@@ -41,9 +41,13 @@ on p. 600.
 | Zero accumulates in the limsup | The positive sequence tends to zero; constant sets have limsup `A` | The same argument |
 | Nonempty square-summable carrier | Contains the zero sequence | Contains the zero sequence |
 
-Thus both presentations are homeomorphic to complete Erdős space. The
-identification is checked literature, not a formalized homeomorphism. The
-existing independently proved properties and carriers remain unchanged.
+Thus both presentations are homeomorphic to complete Erdős space. A
+[direct homeomorphism](../../../lean/TopologyByExample/Spaces/CompleteErdosBridge/Dyadic.lean)
+now identifies these presentations. It fixes zero and increases the norm
+by at most a factor of two. Encoding each level by a finite set of positions
+and grouping levels with the same dyadic rounding gives both the map and
+its inverse. Hence the dyadic clopen unboundedness theorem also holds
+for the reciprocal norm. Both carriers remain in use.
 
 Add bibliography id `dijkstra-2005` with the metadata above and a locator
 `Corollary 2 and Theorem 3, pp. 598–600` on the consolidated space page.
@@ -99,9 +103,8 @@ and no slice witness or construction argument references it. Thus the list
 of saved recipe ids requiring migration is empty. Recompute the study's
 canonical witness inventory once during serial integration; do not rerun
 the research searches. The historical mention in the study research note
-records the earlier integration and should remain as history. Regenerate
-`Generated/ContentCheck.lean` and `Generated/SliceCheck.lean` normally; never
-edit their old references by hand.
+records the earlier integration and should remain as history. Use the compiled catalogue verifier for the two presentations.
 
 This integration note was written by Codex (OpenAI's AI model) working under
 the direction of David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
