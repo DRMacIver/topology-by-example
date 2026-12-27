@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.StemForcing.Cover
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.MeasuredQSet.Arith
-import TopologyByExample.Forcing.RandomGuess.Weight
+import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Arithmetical information about densities

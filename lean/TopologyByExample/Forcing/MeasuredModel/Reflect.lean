@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.PartitionForcing.Avoid
 import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.LaverHitting.Successor
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # The iteration theorem for a point given at an early stage

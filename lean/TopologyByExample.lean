@@ -183,6 +183,8 @@ public import TopologyByExample.Forcing.AlphaModels.SummableStems
 public import TopologyByExample.Forcing.AlphaModels.ThinSets
 public import TopologyByExample.Forcing.AlphaModels.TowerHitting
 public import TopologyByExample.Forcing.AlphaModels.TraceFair
+public import TopologyByExample.Forcing.Arithmetic.Choice
+public import TopologyByExample.Forcing.Arithmetic.Submodel
 public import TopologyByExample.Forcing.AxiomConsistency
 public import TopologyByExample.Forcing.AutomorphismModels.CohenReal
 public import TopologyByExample.Forcing.AutomorphismModels.Glue
@@ -2304,7 +2306,6 @@ public import TopologyByExample.Forcing.OmegaOneRandom.Fans
 public import TopologyByExample.Forcing.OmegaOneRandom.Meagre
 public import TopologyByExample.Forcing.OmegaOneRandom.Rows
 public import TopologyByExample.Forcing.OmegaOneRandom.SmallNonmeagre
-public import TopologyByExample.Forcing.RandomGuess.Bits
 public import TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
 public import TopologyByExample.Forcing.OneSidedCoding.Coding
 public import TopologyByExample.Forcing.OneSidedCoding.Copies
@@ -2818,15 +2819,12 @@ public import TopologyByExample.Forcing.RandomGuess.CodeStep
 public import TopologyByExample.Forcing.RandomGuess.Fatou
 public import TopologyByExample.Forcing.RandomGuess.Final
 public import TopologyByExample.Forcing.RandomGuess.Ground
-public import TopologyByExample.Forcing.RandomGuess.Heavy
 public import TopologyByExample.Forcing.RandomGuess.LastModel
 public import TopologyByExample.Forcing.RandomGuess.MergeTests
 public import TopologyByExample.Forcing.RandomGuess.MillerFan
 public import TopologyByExample.Forcing.RandomGuess.MillerGame
 public import TopologyByExample.Forcing.RandomGuess.MillerStep
 public import TopologyByExample.Forcing.RandomGuess.Model
-public import TopologyByExample.Forcing.RandomGuess.Nonmeagre
-public import TopologyByExample.Forcing.RandomGuess.Points
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 public import TopologyByExample.Forcing.RandomGuess.RealChoice
 public import TopologyByExample.Forcing.RandomGuess.Recursion
@@ -2840,7 +2838,6 @@ public import TopologyByExample.Forcing.RandomGuess.SystemCodes
 public import TopologyByExample.Forcing.RandomGuess.Tree
 public import TopologyByExample.Forcing.RandomGuess.Uniformity
 public import TopologyByExample.Forcing.RandomGuess.Walk
-public import TopologyByExample.Forcing.RandomGuess.Weight
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Axiom
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Bins
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Destroy
@@ -3164,6 +3161,9 @@ public import TopologyByExample.Forcing.StemForcing.Rows
 public import TopologyByExample.Forcing.StemForcing.State
 public import TopologyByExample.Forcing.StemForcing.Tab
 public import TopologyByExample.Forcing.StemForcing.Values
+public import TopologyByExample.Forcing.StringMeasure.Guesses
+public import TopologyByExample.Forcing.StringMeasure.Points
+public import TopologyByExample.Forcing.StringMeasure.Weight
 public import TopologyByExample.Forcing.SubOstaszewski.Bridge
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 public import TopologyByExample.Forcing.SubOstaszewski.Iteration

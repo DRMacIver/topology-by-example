@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.RandomGuess.MergeTests
 import TopologyByExample.Forcing.RandomGuess.PureArith
 import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.MeasuredQSet.Arith
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Tests with values and their rates

@@ -5,16 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Weight
+public import Mathlib.Probability.Distributions.Uniform
+public import Mathlib.Probability.ProductMeasure
+public import TopologyByExample.Forcing.StringMeasure.Weight
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.NormNum
 
 /-!
-# Points which pass countably many sets of finite weight
+# Points and sets of strings
 
-For countably many sets of strings given by an arithmetical relation there is a point, arithmetical
-in the relation, which has only finitely many initial segments in each of these sets which has
-finite weight.
+The probability measure of a sequence of independent fair bits gives the measure `2⁻ⁿ` to the points
+which extend a given string of length `n`. Hence a set of strings of weight less than one is avoided
+by a point. A point passes a set of strings if only finitely many of its initial segments belong to
+the set. For sets of finite weight such a point can be chosen arithmetically.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -22,12 +25,148 @@ David R. MacIver.
 
 @[expose] public noncomputable section
 
+namespace TopologyByExample.Forcing.FairBits
+
+open MeasureTheory PartitionTight RandomGuess
+
+/-- A shorter initial segment is an initial segment of a longer one. -/
+theorem take_seg {y : ℕ → Bool} {i l : ℕ} (h : i ≤ l) : (seg y l).take i = seg y i := by
+  have := eq_seg (x := y) (k := l) (List.take_prefix i (seg y l))
+  rwa [List.length_take, length_seg, min_eq_left h] at this
+
+/-- The fair measure on two points. -/
+def coin : Measure Bool := Measure.uniformOfFinset Finset.univ
+
+instance : IsProbabilityMeasure coin := ⟨by
+  rw [coin, Measure.uniformOfFinset_apply]
+  simp [ENNReal.div_self]⟩
+
+theorem coin_singleton (b : Bool) : coin {b} = 2⁻¹ := by
+  rw [coin, Measure.uniformOfFinset_apply_singleton]
+  simp
+
+/-- Independent fair bits, one for each natural number. -/
+def bits : Measure (ℕ → Bool) := Measure.infinitePi fun _ ↦ coin
+
+instance : IsProbabilityMeasure bits := by
+  unfold bits
+  infer_instance
+
+/-- The points which extend the string. -/
+def cyl (s : Str) : Set (ℕ → Bool) := {y | seg y s.length = s}
+
+theorem mem_cyl {s : Str} {y : ℕ → Bool} : y ∈ cyl s ↔ seg y s.length = s := Iff.rfl
+
+/-- The probability of prescribed values at finitely many places. -/
+theorem bits_values (F : Finset ℕ) (v : ℕ → Bool) :
+    bits {y | ∀ i ∈ F, y i = v i} = 2⁻¹ ^ F.card := by
+  have h : {y : ℕ → Bool | ∀ i ∈ F, y i = v i} = Set.pi (F : Set ℕ) fun i ↦ {v i} := by
+    ext y
+    simp [Set.mem_pi]
+  rw [h, bits, Measure.infinitePi_pi _ fun _ _ ↦ (Set.toFinite _).measurableSet]
+  simp [coin_singleton]
+
+theorem measurableSet_values (F : Finset ℕ) (v : ℕ → Bool) :
+    MeasurableSet {y : ℕ → Bool | ∀ i ∈ F, y i = v i} := by
+  have h : {y : ℕ → Bool | ∀ i ∈ F, y i = v i} = Set.pi (F : Set ℕ) fun i ↦ {v i} := by
+    ext y
+    simp [Set.mem_pi]
+  exact h ▸ .pi F.countable_toSet fun _ _ ↦ (Set.toFinite _).measurableSet
+
+private theorem cyl_eq (s : Str) :
+    cyl s = {y | ∀ i ∈ Finset.range s.length, y i = s.getD i false} := by
+  ext y
+  simp only [cyl, Set.mem_ofPred_eq, Finset.mem_range]
+  constructor
+  · intro h i hi
+    have := congrArg (fun t : Str ↦ t.getD i false) h
+    simpa [seg, hi] using this
+  · intro h
+    refine List.ext_getElem (by simp) fun i h1 h2 ↦ ?_
+    simpa [seg, h2] using h i h2
+
+theorem measurableSet_cyl (s : Str) : MeasurableSet (cyl s) := cyl_eq s ▸ measurableSet_values _ _
+
+/-- The probability of an initial segment. -/
+theorem measure_cyl (s : Str) : bits (cyl s) = 2⁻¹ ^ s.length := by
+  rw [cyl_eq, bits_values, Finset.card_range]
+
+theorem bits_cyl (s : Str) : bits.real (cyl s) = 2⁻¹ ^ s.length := by
+  simp [measureReal_def, measure_cyl]
+
+/-- The initial segments of a given length are measurable. -/
+theorem measurableSet_seg (L : ℕ) (D : Str → Prop) : MeasurableSet {y | D (seg y L)} := by
+  have h : {y : ℕ → Bool | D (seg y L)} = ⋃ s ∈ {s : Str | s.length = L ∧ D s}, cyl s := by
+    ext y
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, cyl]
+    exact ⟨fun h ↦ ⟨seg y L, ⟨by simp, h⟩, by simp⟩, fun ⟨s, ⟨hl, h⟩, hs⟩ ↦ by rwa [← hl, hs]⟩
+  rw [h]
+  exact .biUnion (Set.to_countable _) fun s _ ↦ measurableSet_cyl s
+
+/-- The probability of an event given by a list of initial segments. -/
+theorem bits_list {l : List Str} (hl : l.Nodup) {L : ℕ} (h : ∀ s ∈ l, s.length = L) :
+    bits.real {y | seg y L ∈ l} = l.length / 2 ^ L := by
+  classical
+  have he : {y : ℕ → Bool | seg y L ∈ l} = ⋃ s ∈ l.toFinset, cyl s := by
+    ext y
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, List.mem_toFinset, cyl, exists_prop]
+    exact ⟨fun hy ↦ ⟨_, hy, by simp⟩, fun ⟨s, hs, hy⟩ ↦ by rw [h s hs] at hy; rwa [hy]⟩
+  rw [he, measureReal_biUnion_finset (fun s hs t ht hst ↦ ?_) fun s _ ↦ measurableSet_cyl s]
+  · rw [Finset.sum_congr rfl fun s hs ↦ (bits_cyl s).trans
+      (by rw [h s (List.mem_toFinset.mp hs)]), Finset.sum_const,
+      List.toFinset_card_of_nodup hl, nsmul_eq_mul, inv_pow, div_eq_mul_inv]
+  · refine Set.disjoint_left.mpr fun y hy hy' ↦ hst ?_
+    have h1 := h s (by simpa using hs)
+    have h2 := h t (by simpa using ht)
+    simp only [cyl, Set.mem_ofPred_eq, h1, h2] at hy hy'
+    exact hy.symm.trans hy'
+
+/-! ### Points with an initial segment in a set -/
+
+/-- The points with an initial segment in the set. -/
+def hits (T : Set Str) : Set (ℕ → Bool) := {x | ∃ k, seg x k ∈ T}
+
+theorem hits_eq (T : Set Str) : hits T = ⋃ s ∈ T, cyl s := by
+  ext x
+  simp only [hits, Set.mem_ofPred_eq, Set.mem_iUnion, cyl, exists_prop]
+  exact ⟨fun ⟨k, hk⟩ ↦ ⟨_, hk, by simp⟩, fun ⟨s, hs, h⟩ ↦ ⟨s.length, h.symm ▸ hs⟩⟩
+
+theorem measurableSet_hits (T : Set Str) : MeasurableSet (hits T) :=
+  hits_eq T ▸ .biUnion (Set.to_countable _) fun s _ ↦ measurableSet_cyl s
+
+/-- The weight bounds the probability of an initial segment in the set. -/
+theorem bits_hits_le (T : Set Str) : bits (hits T) ≤ weight T := by
+  rw [hits_eq]
+  refine (measure_iUnion_le _).trans (tsum_le_tsum fun s ↦ ?_)
+  by_cases hs : s ∈ T <;> simp [hs, measure_cyl]
+
+/-- For pairwise incomparable strings the weight is this probability. -/
+theorem weight_eq_bits {T : Set Str} (h : ∀ s ∈ T, ∀ t ∈ T, s <+: t → s = t) :
+    weight T = bits (hits T) := by
+  rw [hits_eq, measure_biUnion (Set.to_countable _) (fun s hs t ht hst ↦ ?_)
+    fun s _ ↦ measurableSet_cyl s, weight, ← tsum_subtype]
+  · exact tsum_congr fun s ↦ (measure_cyl _).symm
+  · refine Set.disjoint_left.mpr fun x hx hx' ↦ hst ?_
+    simp only [cyl, Set.mem_ofPred_eq] at hx hx'
+    rcases le_total s.length t.length with hl | hl
+    · exact h s hs t ht (hx ▸ hx' ▸ seg_prefix x (by simpa [hx, hx'] using hl))
+    · exact (h t ht s hs (hx ▸ hx' ▸ seg_prefix x (by simpa [hx, hx'] using hl))).symm
+
+end TopologyByExample.Forcing.FairBits
+
 namespace TopologyByExample.Forcing.RandomGuess
 
-open PartitionTight Encodable
+open MeasureTheory PartitionTight Encodable
 open scoped ENNReal
 
 variable {𝒩 : Set (Set ℕ)} {T : Set Str}
+
+/-- **A set of weight less than one is avoided by a point.** -/
+theorem exists_avoid (h : weight T < 1) : ∃ x, ∀ k, seg x k ∉ T := by
+  by_contra! hc
+  have h1 := FairBits.bits_hits_le T
+  rw [show FairBits.hits T = Set.univ from Set.eq_univ_of_forall hc, measure_univ] at h1
+  exact absurd h (not_lt.mpr h1)
 
 /-- Only finitely many initial segments of the point belong to the set. -/
 def Passes (x : ℕ → Bool) (T : Set Str) : Prop := ∃ n, ∀ k, n ≤ k → seg x k ∉ T
@@ -106,12 +245,6 @@ theorem exists_branch (h𝒩 : ArithClosed 𝒩) (hT : Ar 𝒩 fun s ↦ s ∈ T
   · rw [hseg]
     obtain ⟨t, ht, -, h⟩ := he k 0
     exact hp _ _ h ht
-
-/-- The sum of a geometric series. -/
-theorem tsum_pow_add (k : ℕ) : ∑' n : ℕ, (2⁻¹ : ℝ≥0∞) ^ (n + (k + 1)) = 2⁻¹ ^ k := by
-  simp_rw [pow_add, ENNReal.tsum_mul_right, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two,
-    inv_inv, pow_one]
-  rw [mul_comm, mul_assoc, ENNReal.inv_mul_cancel (by simp) (by simp), mul_one]
 
 /-- **A point which passes countably many sets.** -/
 theorem exists_passes (h𝒩 : ArithClosed 𝒩) {F : ℕ → Set Str}

@@ -8,9 +8,11 @@ module
 public import TopologyByExample.Forcing.RandomGuess.System
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Tactic.NormNum
-import TopologyByExample.Forcing.RandomGuess.Nonmeagre
+import TopologyByExample.Forcing.StringMeasure.Guesses
 import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.Internal.Naturals
+import TopologyByExample.Forcing.Arithmetic.Choice
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Good submodels in terms of their sets of natural numbers
@@ -19,9 +21,6 @@ A countable elementary submodel `N` is good for the system of tests given by a p
 `S` of strings if and only if the following holds. The point `y` passes every set of strings of
 finite weight which is arithmetical in sets of natural numbers in `N`, and each sequence of small
 relations in the ground model which is arithmetical in this sense is caught by `S` infinitely often.
-
-For this we show that relations between natural numbers which are given by bounded formulas with
-parameters in `N` are arithmetical in sets of natural numbers in `N`, and conversely.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -39,111 +38,6 @@ open scoped ENNReal
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {θ N d g t : ZFSet.{u}}
   {y : ℕ → Bool} {S : Set Str}
 
-/-- Substitution of variables in bounded definitions. -/
-theorem bdef_reindex {P : (ℕ → ZFSet.{u}) → Prop} (h : BDef N P) (f : ℕ → ℕ) :
-    BDef N fun ρ ↦ P fun i ↦ ρ (f i) := by
-  obtain ⟨R, ν, hR, hν, e⟩ := h
-  refine ⟨_, ν, hR.reindex fun n ↦ if n % 2 = 0 then 2 * f (n / 2) else n, hν, fun ρ ↦ ?_⟩
-  change P (fun i ↦ ρ (f i)) ↔ _
-  rw [e]
-  apply iff_of_eq
-  congr 1
-  funext n
-  obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' n
-  · simp [interleave_even]
-  · have h1 : ¬ (2 * k + 1) % 2 = 0 := by omega
-    simp only [Function.comp_apply, h1, ↓reduceIte, interleave_odd]
-
-/-- Codes of quintuples of natural numbers. -/
-private def code (p : ℕ × ℕ × ℕ × ℕ × ℕ) : ℕ :=
-  Nat.pair p.1 (Nat.pair p.2.1 (Nat.pair p.2.2.1 (Nat.pair p.2.2.2.1 p.2.2.2.2)))
-
-private theorem exists_split (hm : ArithModel W θ N) : ∃ E : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} →
-    Prop, BDef N (fun ρ ↦ E (ρ 0) (ρ 1) (ρ 2)) ∧ ∀ q a b : ℕ, E (zfNat q) (zfNat a) (zfNat b) ↔
-      q = Nat.pair a b := by
-  obtain ⟨π, hπ⟩ := exists_program.{u} (Primrec.nat_iff.mp (Primrec.fst.comp .unpair))
-  obtain ⟨π', hπ'⟩ := exists_program.{u} (Primrec.nat_iff.mp (Primrec.snd.comp .unpair))
-  have h1 := hm.nat π
-  have h2 := hm.nat π'
-  have hp := hm.prim
-  have hne := hm.nonempty
-  refine ⟨fun q a b ↦ ZFSet.pair (zfNat π) (ZFSet.pair q a) ∈ primSet ∧
-    ZFSet.pair (zfNat π') (ZFSet.pair q b) ∈ primSet, by bdef hne, fun q a b ↦ ?_⟩
-  simp only [hπ, hπ']
-  constructor
-  · rintro ⟨rfl, rfl⟩
-    simp
-  · rintro rfl
-    simp
-
-/-- **Relations given by bounded formulas are arithmetical.** -/
-theorem ar_of_bdef (hm : ArithModel W θ N)
-    {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-    (hR : BDef N fun ρ ↦ R (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)) :
-    Ar (reals N) fun p : ℕ × ℕ × ℕ × ℕ × ℕ ↦
-      R (zfNat p.1) (zfNat p.2.1) (zfNat p.2.2.1) (zfNat p.2.2.2.1) (zfNat p.2.2.2.2) := by
-  have hne := hm.nonempty
-  have hω := hm.omega
-  obtain ⟨E, hE, hEp⟩ := exists_split hm
-  have h1 := hm.real (R := fun q ↦ ∃ a ∈ ZFSet.omega.{u}, ∃ q₁ ∈ ZFSet.omega.{u},
-    ∃ b ∈ ZFSet.omega.{u}, ∃ q₂ ∈ ZFSet.omega.{u}, ∃ c ∈ ZFSet.omega.{u}, ∃ q₃ ∈ ZFSet.omega.{u},
-    ∃ d ∈ ZFSet.omega.{u}, ∃ e ∈ ZFSet.omega.{u}, E q a q₁ ∧ E q₁ b q₂ ∧ E q₂ c q₃ ∧ E q₃ d e ∧
-      R a b c d e) (by
-    have e1 : BDef N fun ρ ↦ E (ρ 8) (ρ 7) (ρ 6) :=
-      bdef_reindex hE fun | 0 => 8 | 1 => 7 | _ => 6
-    have e2 : BDef N fun ρ ↦ E (ρ 6) (ρ 5) (ρ 4) :=
-      bdef_reindex hE fun | 0 => 6 | 1 => 5 | _ => 4
-    have e3 : BDef N fun ρ ↦ E (ρ 4) (ρ 3) (ρ 2) :=
-      bdef_reindex hE fun | 0 => 4 | 1 => 3 | _ => 2
-    have e4 : BDef N fun ρ ↦ E (ρ 2) (ρ 1) (ρ 0) :=
-      bdef_reindex hE fun | 0 => 2 | 1 => 1 | _ => 0
-    have e5 : BDef N fun ρ ↦ R (ρ 7) (ρ 5) (ρ 3) (ρ 1) (ρ 0) :=
-      bdef_reindex hR fun | 0 => 7 | 1 => 5 | 2 => 3 | 3 => 1 | _ => 0
-    bdef hne [e1, e2, e3, e4, e5])
-  simp only [exists_mem_omega, hEp] at h1
-  have hA := hm.arithClosed
-  have h2 := (ar_mem h1).comp hA (f := code) (by unfold code; arith hA [Primrec₂.natPair])
-  refine h2.of_iff fun p ↦ ⟨?_, fun h ↦ ⟨_, _, _, _, _, _, _, _, rfl, rfl, rfl, rfl, h⟩⟩
-  rintro ⟨a, q₁, b, q₂, c, q₃, d, e, h1, rfl, rfl, rfl, h⟩
-  simp only [code, Nat.pair_eq_pair] at h1
-  obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := h1
-  exact h
-
-/-- **Arithmetical relations are given by bounded formulas.** -/
-theorem exists_bdef (hm : ArithModel W θ N) {Q : ℕ × ℕ × ℕ × ℕ × ℕ → Prop}
-    (hQ : Ar (reals N) Q) : ∃ R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,
-      BDef N (fun ρ ↦ R (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)) ∧ ∀ a b c d e : ℕ,
-        R (zfNat a) (zfNat b) (zfNat c) (zfNat d) (zfNat e) ↔ Q (a, b, c, d, e) := by
-  have hne := hm.nonempty
-  have hω := hm.omega
-  have hA := hm.arithClosed
-  obtain ⟨E, hE, hEp⟩ := exists_split hm
-  have hS : {n | ∃ s, encode s = n ∧ Q s} ∈ reals N := by
-    have : Ar (reals N) fun n : ℕ ↦ ∃ s : ℕ × ℕ × ℕ × ℕ × ℕ, encode s = n ∧ Q s := by
-      arith hA [hQ]
-    unfold Ar at this
-    simpa using this
-  generalize hG : {n | ∃ s, encode s = n ∧ Q s} = G at hS
-  have hGN : natSet.{u} G ∈ N := hS
-  refine ⟨fun a b c d e ↦ ∃ q ∈ ZFSet.omega.{u}, ∃ q₁ ∈ ZFSet.omega.{u}, ∃ q₂ ∈ ZFSet.omega.{u},
-    ∃ q₃ ∈ ZFSet.omega.{u}, E q a q₁ ∧ E q₁ b q₂ ∧ E q₂ c q₃ ∧ E q₃ d e ∧ q ∈ natSet G, ?_,
-    fun a b c d e ↦ ?_⟩
-  · have e1 : BDef N fun ρ ↦ E (ρ 3) (ρ 4) (ρ 2) :=
-      bdef_reindex hE fun | 0 => 3 | 1 => 4 | _ => 2
-    have e2 : BDef N fun ρ ↦ E (ρ 2) (ρ 5) (ρ 1) :=
-      bdef_reindex hE fun | 0 => 2 | 1 => 5 | _ => 1
-    have e3 : BDef N fun ρ ↦ E (ρ 1) (ρ 6) (ρ 0) :=
-      bdef_reindex hE fun | 0 => 1 | 1 => 6 | _ => 0
-    have e4 : BDef N fun ρ ↦ E (ρ 0) (ρ 7) (ρ 8) :=
-      bdef_reindex hE fun | 0 => 0 | 1 => 7 | _ => 8
-    bdef hne [e1, e2, e3, e4]
-  · simp only [exists_mem_omega, hEp, zfNat_mem_natSet, ← hG]
-    constructor
-    · rintro ⟨_, _, _, _, rfl, rfl, rfl, rfl, s, hs, h⟩
-      obtain rfl : s = (a, b, c, d, e) := encode_injective hs
-      exact h
-    · exact fun h ↦ ⟨_, _, _, _, rfl, rfl, rfl, rfl, _, rfl, h⟩
-
 /-! ### Sequences -/
 
 private theorem mem_graph {p b : ZFSet.{u}} : (∃ v ∈ g, ∃ c ∈ v, ∃ p' ∈ c, v = ZFSet.pair p' b ∧
@@ -158,28 +52,8 @@ theorem exists_ar_double (hm : ArithModel W θ N) (hg : g ∈ N) (hD : (tests V 
     ∃ a : ℕ → ℕ → ℕ, (∀ i m : ℕ, apply g (ZFSet.pair (zfNat i) (zfNat m)) = zfNat (a i m) ∧
       (∃ l : List Str, encode l = a i m) ∧ weight (listSet (a i m)) ≤ 2⁻¹ ^ m) ∧
         Ar (reals N) fun p : (ℕ × ℕ) × ℕ ↦ a p.1.1 p.1.2 = p.2 := by
-  have hval (i m : ℕ) : ∃ a : ℕ, apply g (ZFSet.pair (zfNat i) (zfNat m)) = zfNat a ∧
-      (∃ l : List Str, encode l = a) ∧ weight (listSet a) ≤ 2⁻¹ ^ m := by
-    have ha := apply_mem_codomain hD.func (ZFSet.pair_mem_prod.mpr
-      ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩)
-    obtain ⟨a, ha⟩ := mem_omega_iff.mp (natSet_subset _ ha)
-    exact ⟨a, ha, mem_testsW.mp (ha ▸ hD.small i m)⟩
-  choose a ha using hval
-  refine ⟨a, ha, ?_⟩
-  have hgn := isFunction_of_isFunc hD.func
-  have hgm (i m b : ℕ) : ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) (zfNat b) ∈ g ↔
-      a i m = b := by
-    have hp := pair_apply_mem hgn (a := ZFSet.pair (zfNat i) (zfNat m)) (by
-      rw [dom_eq_of_isFunc hD.func]
-      exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩)
-    rw [(ha i m).1] at hp
-    exact ⟨fun h ↦ zfNat_injective (hgn.2 _ _ _ hp h), fun h ↦ h ▸ hp⟩
-  have hne := hm.nonempty
-  have hA := hm.arithClosed
-  have h1 := ar_of_bdef hm (R := fun i m b _ _ ↦ ∃ v ∈ g, ∃ c ∈ v, ∃ p ∈ c,
-    v = ZFSet.pair p b ∧ p = ZFSet.pair i m) (by bdef hne)
-  simp only [mem_graph, hgm] at h1
-  exact h1.comp hA (f := fun p : (ℕ × ℕ) × ℕ ↦ (p.1.1, p.1.2, p.2, 0, 0)) (by arith hA)
+  obtain ⟨a, ha, har⟩ := exists_double_values hm hg hD.func
+  exact ⟨a, fun i m ↦ ⟨(ha i m).1, mem_testsW.mp ((ha i m).1 ▸ hD.small i m)⟩, har⟩
 
 /-- **Arithmetical double sequences belong to the submodel.** -/
 theorem exists_double_mem (hm : ArithModel W θ N) {A : ZFSet.{u}} (hA : A ∈ N)
@@ -421,41 +295,6 @@ theorem catch_of_good (hm : ArithModel W θ N) (hT : (tests V y S d).Mem N)
     exact mem_testsU.mpr ⟨hτV n, hw n⟩⟩ k
   rw [hta] at h
   exact ⟨n, hn, (mem_testsHit.mp h).2⟩
-
-/-- The strings which occur in the lists of a double sequence after the diagonal have finite
-weight. -/
-theorem weight_diagonal_ne_top {F : ℕ → ℕ → Set Str} (h : ∀ i m, weight (F i m) ≤ 2⁻¹ ^ m) :
-    weight {s | ∃ i m : ℕ, i ≤ m ∧ s ∈ F i m} ≠ ∞ := by
-  have h1 : {s | ∃ i m : ℕ, i ≤ m ∧ s ∈ F i m} ⊆ ⋃ i, ⋃ k, F i (k + i) := by
-    rintro s ⟨i, m, him, hs⟩
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' him
-    exact Set.mem_iUnion.mpr ⟨i, Set.mem_iUnion.mpr ⟨k, hs⟩⟩
-  have h2 (i : ℕ) : weight (⋃ k, F i (k + i)) ≤ 2⁻¹ ^ i * 2 := by
-    refine (weight_iUnion_le _).trans ((tsum_le_tsum fun k ↦ h i (k + i)).trans ?_)
-    rw [← ENNReal.mul_le_mul_iff_left (c := 2⁻¹) (by simp) (by simp), mul_assoc,
-      ENNReal.mul_inv_cancel (by simp) (by simp), mul_one, ← ENNReal.tsum_mul_right]
-    simp only [← pow_succ, add_assoc]
-    exact (tsum_pow_add i).le
-  have h3 : ∑' i : ℕ, (2⁻¹ : ℝ≥0∞) ^ i * 2 = 4 := by
-    have : ∑' i : ℕ, (2⁻¹ : ℝ≥0∞) ^ i * 2 = (∑' i : ℕ, 2⁻¹ ^ (i + (0 + 1))) * 4 := by
-      rw [← ENNReal.tsum_mul_right]
-      refine tsum_congr fun i ↦ ?_
-      rw [zero_add, pow_succ, mul_assoc, show (4 : ℝ≥0∞) = 2 * 2 by norm_num, ← mul_assoc 2⁻¹,
-        ENNReal.inv_mul_cancel (by simp) (by simp), one_mul]
-    rw [this, tsum_pow_add]
-    simp
-  refine ne_top_of_le_ne_top (b := 4) (by simp) ((weight_mono h1).trans
-    ((weight_iUnion_le _).trans ((tsum_le_tsum h2).trans h3.le)))
-
-/-- The members of a light set are long. -/
-theorem le_length {T : Set Str} {s : Str} {m : ℕ} (hs : s ∈ T) (h : weight T ≤ 2⁻¹ ^ m) :
-    m ≤ s.length := by
-  have h1 := (le_weight hs).trans h
-  by_contra! hlt
-  have h2 : (2⁻¹ : ℝ≥0∞) ^ m < 2⁻¹ ^ s.length := by
-    simp only [← ENNReal.inv_pow]
-    exact ENNReal.inv_lt_inv.mpr (by exact_mod_cast Nat.pow_lt_pow_right (by omega) hlt)
-  exact absurd h1 (not_le.mpr h2)
 
 /-- **A criterion for good submodels in terms of their sets of natural numbers.** -/
 theorem good_of (hm : ArithModel W θ N)

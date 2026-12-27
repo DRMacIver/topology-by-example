@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.RandomGuess.System
-public import TopologyByExample.Forcing.RandomGuess.Bits
-import TopologyByExample.Forcing.RandomGuess.Weight
+public import TopologyByExample.Forcing.StringMeasure.Points
 public import Mathlib.Data.Set.Finite.List
+import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Approximations of a function on the Cantor space

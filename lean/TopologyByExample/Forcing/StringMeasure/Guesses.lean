@@ -5,21 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Points
+public import TopologyByExample.Forcing.StringMeasure.Points
 import Mathlib.Algebra.Order.Group.Indicator
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Set.Finite.List
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Families of sets which guess sequences of light sets are not meagre
 
-Let `𝒱 ⊆ 𝒲` be two arithmetically closed families of sets of natural numbers. Assume that for each
-sequence of sets of strings which is chosen in `𝒲` from a double sequence in `𝒱`, and whose `n`-th
-term has weight at most `2⁻ⁿ`, some set of finite weight in `𝒱` contains infinitely many terms. Then
-every sequence of nowhere dense trees in `𝒲` is avoided by a point in `𝒱`.
+Let `𝒱 ⊆ 𝒲` be two arithmetically closed families of sets of natural numbers. If each set of strings
+of finite weight in `𝒲` is passed by a point in `𝒱`, then every point in `𝒲` belongs to a nowhere
+dense tree in `𝒱`.
 
-If each set of strings of finite weight in `𝒲` is passed by a point in `𝒱`, then every point in `𝒲`
-belongs to a nowhere dense tree in `𝒱`.
+Assume also that for each sequence of sets of strings which is chosen in `𝒲` from a double sequence
+in `𝒱`, and whose `n`-th term has weight at most `2⁻ⁿ`, some set of finite weight in `𝒱` contains
+infinitely many terms. Then every sequence of nowhere dense trees in `𝒲` is avoided by a point in
+`𝒱`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -34,148 +36,80 @@ open scoped ENNReal
 
 variable {𝒩 𝒱 𝒲 : Set (Set ℕ)} {α β : Type*} [Primcodable α] [Primcodable β]
 
-/-! ### Choice -/
-
-/-- **Dependent choice** with a given first value. -/
-theorem exists_rec (h𝒩 : ArithClosed 𝒩) {R : ℕ → β → β → Prop}
-    (hR : Ar 𝒩 fun p : ℕ × β × β ↦ R p.1 p.2.1 p.2.2) (h : ∀ j b, ∃ b', R j b b') (b₀ : β) :
-    ∃ f : ℕ → β, f 0 = b₀ ∧ (∀ j, R j (f j) (f (j + 1))) ∧ Ar 𝒩 fun p : ℕ × β ↦ f p.1 = p.2 := by
-  let R' (j v v' : ℕ) : Prop := ∃ b' : β, v' = encode b' + 1 ∧ (v = 0 → b' = b₀) ∧
-    ∀ b : β, v = encode b + 1 → R (j - 1) b b'
-  have hR' : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ R' p.1 p.2.1 p.2.2 := by
-    obtain ⟨Q, hQ, h'⟩ : ∃ Q : ℕ × β × β → Prop, Ar 𝒩 Q ∧ ∀ j b b', R j b b' ↔ Q (j, b, b') :=
-      ⟨_, hR, fun _ _ _ ↦ Iff.rfl⟩
-    have h0 : Primrec fun _ : (ℕ × ℕ × ℕ) × β ↦ b₀ := .const _
-    simp only [R', h']
-    arith h𝒩 [hQ, Primrec.nat_sub, h0]
-  obtain ⟨F, h0, hF, hFA⟩ := Ar.exists_seq h𝒩 hR' fun j v ↦ by
-    by_cases hv : ∃ b : β, v = encode b + 1
-    · obtain ⟨b, rfl⟩ := hv
-      obtain ⟨b', hb'⟩ := h (j - 1) b
-      exact ⟨_, b', rfl, fun h ↦ by omega, fun c hc ↦ encode_injective (by omega : encode b =
-        encode c) ▸ hb'⟩
-    · exact ⟨_, b₀, rfl, fun _ ↦ rfl, fun b hb ↦ (hv ⟨b, hb⟩).elim⟩
-  choose f hf hf0 hfs using hF
-  refine ⟨f, hf0 0 h0, fun j ↦ by simpa using hfs (j + 1) (f j) (hf j), ?_⟩
-  have := hFA.comp h𝒩 (f := fun p : ℕ × β ↦ (p.1 + 1, encode p.2 + 1)) (by arith h𝒩)
-  refine this.of_iff fun ⟨j, b⟩ ↦ ?_
-  simp [hf]
-
-/-- **Choice** for an arithmetical relation. -/
-theorem exists_choice (h𝒩 : ArithClosed 𝒩) {R : ℕ → β → Prop}
-    (hR : Ar 𝒩 fun p : ℕ × β ↦ R p.1 p.2) (h : ∀ j, ∃ b, R j b) :
-    ∃ f : ℕ → β, (∀ j, R j (f j)) ∧ Ar 𝒩 fun p : ℕ × β ↦ f p.1 = p.2 := by
-  obtain ⟨b₀, hb₀⟩ := h 0
-  obtain ⟨f, h0, hf, hfA⟩ := exists_rec h𝒩 (R := fun j _ b ↦ R (j + 1) b)
-    (hR.comp h𝒩 (f := fun p : ℕ × β × β ↦ (p.1 + 1, p.2.2)) (by arith h𝒩))
-    (fun j _ ↦ h (j + 1)) b₀
-  refine ⟨f, fun j ↦ ?_, hfA⟩
-  cases j with
-  | zero => exact h0 ▸ hb₀
-  | succ j => exact hf j
-
-/-! ### Weights -/
-
-/-- The weight of the image under a map which lengthens all strings by the same amount. -/
-theorem weight_image {f : Str → Str} (hf : Function.Injective f) {k : ℕ}
-    (hk : ∀ s, (f s).length = s.length + k) (T : Set Str) :
-    weight (f '' T) = weight T * 2⁻¹ ^ k := by
-  unfold weight
-  rw [← tsum_subtype, ← tsum_subtype,
-    tsum_image (fun s : Str ↦ (2⁻¹ : ℝ≥0∞) ^ s.length) hf.injOn, ← ENNReal.tsum_mul_right]
-  exact tsum_congr fun s ↦ by rw [hk, pow_add]
-
-/-- The sum of the weights of pairwise disjoint subsets. -/
-theorem tsum_weight_le {ι : Type*} {D : ι → Set Str} {S : Set Str}
-    (hd : ∀ i j s, s ∈ D i → s ∈ D j → i = j) (hS : ∀ i, D i ⊆ S) :
-    ∑' i, weight (D i) ≤ weight S := by
-  unfold weight
-  rw [tsum_comm]
-  refine tsum_le_tsum fun s ↦ ?_
-  by_cases h : ∃ i, s ∈ D i
-  · obtain ⟨i, hi⟩ := h
-    rw [tsum_eq_single i fun j hj ↦ Set.indicator_of_notMem (fun h ↦ hj (hd _ _ _ h hi)) _]
-    exact Set.indicator_le_indicator_of_subset (hS i) (fun _ ↦ zero_le) s
-  · push Not at h
-    simp [h]
-
-/-- The weight of a level. -/
-theorem weight_level (L : ℕ) : weight {s | s.length = L} = 1 := by
-  induction L with
-  | zero =>
-    unfold weight
-    rw [tsum_eq_single [] fun s hs ↦ Set.indicator_of_notMem (by simpa using hs) _]
-    simp
-  | succ L ih =>
-    have hi (b : Bool) : Function.Injective fun s : Str ↦ b :: s := fun _ _ h ↦ by simpa using h
-    have hw (b : Bool) := weight_image (hi b) (k := 1) (fun s ↦ by simp) {s | s.length = L}
-    simp only [ih, one_mul, pow_one] at hw
-    have hu : {s : Str | s.length = L + 1} = ⋃ b : Bool, (fun s : Str ↦ b :: s) ''
-        {s | s.length = L} := by
-      ext s
-      cases s with
-      | nil => simp
-      | cons b s => cases b <;> simp
-    refine le_antisymm ?_ ?_
-    · rw [hu]
-      refine (weight_iUnion_le _).trans ?_
-      simp only [hw, tsum_bool]
-      rw [ENNReal.inv_two_add_inv_two]
-    · have := tsum_weight_le (S := {s : Str | s.length = L + 1})
-        (D := fun b : Bool ↦ (fun s : Str ↦ b :: s) '' {s | s.length = L}) (by
-          rintro i j s ⟨t, -, rfl⟩ ⟨t', -, h⟩
-          exact (List.cons.inj h).1.symm) (by
-          rintro i s ⟨t, ht, rfl⟩
-          simpa using ht)
-      simp only [hw, tsum_bool, ENNReal.inv_two_add_inv_two] at this
-      exact this
-
-/-- Pairwise disjoint sets of strings of the same weight `2⁻ⁿ`. -/
-def block (n c : ℕ) : Set Str := {s | s.length = n + Nat.pair n c ∧
-  ∀ i : ℕ, i < n → s[i]? = some false}
-
-/-- The weight of the block. -/
-theorem weight_block (n c : ℕ) : weight (block n c) = 2⁻¹ ^ n := by
-  have h : block n c = (fun t : Str ↦ List.replicate n false ++ t) ''
-      {s | s.length = Nat.pair n c} := by
-    ext s
-    constructor
-    · rintro ⟨hl, hs⟩
-      refine ⟨s.drop n, by simp [hl], ?_⟩
-      have : s.take n = List.replicate n false := by
-        refine List.ext_getElem? fun i ↦ ?_
-        by_cases hi : i < n
-        · rw [List.getElem?_take_of_lt hi, hs i hi]
-          simp [hi]
-        · rw [List.getElem?_eq_none (by simp; omega), List.getElem?_eq_none (by simp; omega)]
-      simp only [← this, List.take_append_drop]
-    · rintro ⟨t, ht, rfl⟩
-      have ht : t.length = Nat.pair n c := ht
-      refine ⟨by simp [ht], fun i hi ↦ ?_⟩
-      rw [List.getElem?_append_left (by simpa using hi)]
-      simp [hi]
-  rw [h, weight_image (fun _ _ h ↦ by simpa using h) (k := n) (fun s ↦ by simp [add_comm]),
-    weight_level, one_mul]
-
-/-- Only few of the blocks are contained in a set of finite weight. -/
-theorem card_block_le {S : Set Str} {C n : ℕ} (hS : weight S ≤ C) (hn : C ≤ 2 ^ n) (F : Finset ℕ)
-    (hF : ∀ c ∈ F, block n c ⊆ S) : F.card ≤ 4 ^ n := by
-  have h1 := tsum_weight_le (D := fun c : F ↦ block n c) (S := S) (fun c c' s h h' ↦ by
-    have h := h.1.symm.trans h'.1
-    exact Subtype.ext (Nat.pair_eq_pair.mp (by omega : Nat.pair n c = Nat.pair n c')).2)
-    fun c ↦ hF c c.property
-  simp only [weight_block, tsum_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_coe,
-    nsmul_eq_mul] at h1
-  have h2 : (F.card : ℝ≥0∞) ≤ C * 2 ^ n := by
-    calc (F.card : ℝ≥0∞) = F.card * 2⁻¹ ^ n * 2 ^ n := by
-          rw [mul_assoc, ← mul_pow, ENNReal.inv_mul_cancel (by simp) (by simp), one_pow, mul_one]
-      _ ≤ C * 2 ^ n := by gcongr; exact h1.trans hS
-  have h3 : F.card ≤ C * 2 ^ n := by exact_mod_cast h2
-  refine h3.trans ((Nat.mul_le_mul_right _ hn).trans (le_of_eq ?_))
-  rw [← mul_pow]
-  rfl
-
-/-! ### Guessing -/
+/-- **Every point in `𝒲` belongs to a nowhere dense tree in `𝒱`**, if each set of strings of finite
+weight in `𝒲` is passed by a point in `𝒱`. -/
+theorem exists_tree_of_pass (h𝒱 : ArithClosed 𝒱) (h𝒲 : ArithClosed 𝒲)
+    (h : ∀ T : Set Str, (Ar 𝒲 fun s ↦ s ∈ T) → weight T ≠ ∞ →
+      ∃ y : ℕ → Bool, (Ar 𝒱 fun i ↦ y i = true) ∧ Passes y T)
+    {z : ℕ → Bool} (hz : Ar 𝒲 fun i ↦ z i = true) :
+    ∃ T : Set Str, (Ar 𝒱 fun s ↦ s ∈ T) ∧ (∀ s, ∃ t, s <+: t ∧ t ∉ T) ∧ ∀ k, seg z k ∈ T := by
+  classical
+  let C (n : ℕ) : Set Str := {s | s.length = 2 ^ (n + 1) ∧
+    ∀ i : ℕ, 2 ^ n ≤ i → i < 2 ^ (n + 1) → s[i]? = some (z i)}
+  have hC (n : ℕ) : weight (C n) ≤ 2⁻¹ ^ n := by
+    have hp : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by ring
+    have h1 : C n ⊆ (fun t : Str ↦ t ++ (seg z (2 ^ (n + 1))).drop (2 ^ n)) ''
+        {s | s.length = 2 ^ n} := by
+      rintro s ⟨hl, hs⟩
+      refine ⟨s.take (2 ^ n), by simp [hl, hp], List.ext_getElem? fun i ↦ ?_⟩
+      dsimp
+      by_cases h1 : i < 2 ^ n
+      · rw [List.getElem?_append_left (by simp [hl, hp, h1]), List.getElem?_take_of_lt h1]
+      · obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le (not_lt.mp h1)
+        rw [List.getElem?_append_right (by simp [hl, hp]), List.getElem?_drop]
+        simp only [List.length_take, hl, hp]
+        rw [show 2 ^ n + (2 ^ n + i - min (2 ^ n) (2 ^ n + 2 ^ n)) = 2 ^ n + i by omega]
+        by_cases h2 : 2 ^ n + i < 2 ^ n + 2 ^ n
+        · rw [hs _ (by omega) (by omega)]
+          simp [seg, List.getElem?_range h2]
+        · rw [List.getElem?_eq_none (by simp; omega), List.getElem?_eq_none (by omega)]
+    refine (weight_mono h1).trans ?_
+    rw [weight_image (fun _ _ h ↦ by simpa using h) (k := 2 ^ n) (fun s ↦ by simp [hp]),
+      weight_level, one_mul]
+    exact pow_le_pow_of_le_one zero_le (by simp) Nat.lt_two_pow_self.le
+  have h2 : Primrec fun n : ℕ ↦ 2 ^ n := primrec_two_pow
+  obtain ⟨y, hy, k₀, hk₀⟩ := h (⋃ n, C n) (by
+    have : Ar 𝒲 fun s : Str ↦ ∃ n : ℕ, s.length = 2 ^ (n + 1) ∧ ∀ i : ℕ, 2 ^ n ≤ i →
+        i < 2 ^ (n + 1) → (s[i]? = some true ∧ z i = true) ∨
+          (s[i]? = some false ∧ ¬ z i = true) := by
+      arith h𝒲 [hz, h2]
+    refine this.of_iff fun s ↦ ?_
+    simp only [C, Set.mem_iUnion, Set.mem_ofPred_eq]
+    refine exists_congr fun n ↦ and_congr_right fun _ ↦ forall_congr' fun i ↦
+      forall₂_congr fun _ _ ↦ ?_
+    cases z i <;> simp) (ne_top_of_le_ne_top (b := 1 + 1) (by simp)
+      ((weight_iUnion_le _).trans ((tsum_le_tsum hC).trans (by
+        rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
+        norm_num))))
+  let T : Set Str := {s | ∀ n : ℕ, k₀ ≤ 2 ^ (n + 1) → 2 ^ (n + 1) ≤ s.length →
+    ∃ i : ℕ, 2 ^ n ≤ i ∧ i < 2 ^ (n + 1) ∧ ¬ s[i]? = some (y i)}
+  refine ⟨T, ?_, fun s ↦ ?_, fun k n hn hk ↦ ?_⟩
+  · have : Ar 𝒱 fun s : Str ↦ ∀ n : ℕ, k₀ ≤ 2 ^ (n + 1) → 2 ^ (n + 1) ≤ s.length →
+        ∃ i : ℕ, 2 ^ n ≤ i ∧ i < 2 ^ (n + 1) ∧
+          ¬ ((s[i]? = some true ∧ y i = true) ∨ (s[i]? = some false ∧ ¬ y i = true)) := by
+      have h0 : Primrec fun _ : Str × ℕ ↦ k₀ := .const _
+      arith h𝒱 [hy, h2, h0]
+    refine this.of_iff fun s ↦ ?_
+    simp only [T, Set.mem_ofPred_eq]
+    refine forall_congr' fun n ↦ forall₂_congr fun _ _ ↦ exists_congr fun i ↦
+      and_congr_right fun _ ↦ and_congr_right fun _ ↦ not_congr ?_
+    cases y i <;> simp
+  · let n := s.length + k₀
+    have hn : n < 2 ^ n := Nat.lt_two_pow_self
+    have hp : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by ring
+    refine ⟨s ++ (seg y (2 ^ (n + 1))).drop s.length, by simp, fun h ↦ ?_⟩
+    obtain ⟨i, h1, h2, h3⟩ := h n (by omega) (by simp; omega)
+    refine h3 ?_
+    rw [List.getElem?_append_right (by omega), List.getElem?_drop,
+      show s.length + (i - s.length) = i by omega]
+    simp [seg, h2]
+  · by_contra! hc
+    simp only [length_seg] at hk
+    refine hk₀ (2 ^ (n + 1)) hn (Set.mem_iUnion.mpr ⟨n, by simp, fun i h1 h2 ↦ ?_⟩)
+    have h3 := hc i h1 h2
+    simp only [seg, List.getElem?_map] at h3 ⊢
+    rw [List.getElem?_range (by omega)] at h3 ⊢
+    exact h3.symm
 
 /-- The family `𝒱` guesses the sequences of light sets given by `𝒲`. -/
 structure Guesses (𝒱 𝒲 : Set (Set ℕ)) : Prop where
@@ -556,76 +490,8 @@ theorem exists_avoids (h : Guesses 𝒱 𝒲) {T : ℕ → Set Str}
 
 /-- **Every point in `𝒲` belongs to a nowhere dense tree in `𝒱`.** -/
 theorem exists_tree (h : Guesses 𝒱 𝒲) {z : ℕ → Bool} (hz : Ar 𝒲 fun i ↦ z i = true) :
-    ∃ T : Set Str, (Ar 𝒱 fun s ↦ s ∈ T) ∧ (∀ s, ∃ t, s <+: t ∧ t ∉ T) ∧ ∀ k, seg z k ∈ T := by
-  classical
-  have h𝒱 := h.left
-  have h𝒲 := h.right
-  let C (n : ℕ) : Set Str := {s | s.length = 2 ^ (n + 1) ∧
-    ∀ i : ℕ, 2 ^ n ≤ i → i < 2 ^ (n + 1) → s[i]? = some (z i)}
-  have hC (n : ℕ) : weight (C n) ≤ 2⁻¹ ^ n := by
-    have hp : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by ring
-    have h1 : C n ⊆ (fun t : Str ↦ t ++ (seg z (2 ^ (n + 1))).drop (2 ^ n)) ''
-        {s | s.length = 2 ^ n} := by
-      rintro s ⟨hl, hs⟩
-      refine ⟨s.take (2 ^ n), by simp [hl, hp], List.ext_getElem? fun i ↦ ?_⟩
-      dsimp
-      by_cases h1 : i < 2 ^ n
-      · rw [List.getElem?_append_left (by simp [hl, hp, h1]), List.getElem?_take_of_lt h1]
-      · obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le (not_lt.mp h1)
-        rw [List.getElem?_append_right (by simp [hl, hp]), List.getElem?_drop]
-        simp only [List.length_take, hl, hp]
-        rw [show 2 ^ n + (2 ^ n + i - min (2 ^ n) (2 ^ n + 2 ^ n)) = 2 ^ n + i by omega]
-        by_cases h2 : 2 ^ n + i < 2 ^ n + 2 ^ n
-        · rw [hs _ (by omega) (by omega)]
-          simp [seg, List.getElem?_range h2]
-        · rw [List.getElem?_eq_none (by simp; omega), List.getElem?_eq_none (by omega)]
-    refine (weight_mono h1).trans ?_
-    rw [weight_image (fun _ _ h ↦ by simpa using h) (k := 2 ^ n) (fun s ↦ by simp [hp]),
-      weight_level, one_mul]
-    exact pow_le_pow_of_le_one zero_le (by simp) Nat.lt_two_pow_self.le
-  have h2 : Primrec fun n : ℕ ↦ 2 ^ n := primrec_two_pow
-  obtain ⟨y, hy, k₀, hk₀⟩ := h.pass (⋃ n, C n) (by
-    have : Ar 𝒲 fun s : Str ↦ ∃ n : ℕ, s.length = 2 ^ (n + 1) ∧ ∀ i : ℕ, 2 ^ n ≤ i →
-        i < 2 ^ (n + 1) → (s[i]? = some true ∧ z i = true) ∨
-          (s[i]? = some false ∧ ¬ z i = true) := by
-      arith h𝒲 [hz, h2]
-    refine this.of_iff fun s ↦ ?_
-    simp only [C, Set.mem_iUnion, Set.mem_ofPred_eq]
-    refine exists_congr fun n ↦ and_congr_right fun _ ↦ forall_congr' fun i ↦
-      forall₂_congr fun _ _ ↦ ?_
-    cases z i <;> simp) (ne_top_of_le_ne_top (b := 1 + 1) (by simp)
-      ((weight_iUnion_le _).trans ((tsum_le_tsum hC).trans (by
-        rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
-        norm_num))))
-  let T : Set Str := {s | ∀ n : ℕ, k₀ ≤ 2 ^ (n + 1) → 2 ^ (n + 1) ≤ s.length →
-    ∃ i : ℕ, 2 ^ n ≤ i ∧ i < 2 ^ (n + 1) ∧ ¬ s[i]? = some (y i)}
-  refine ⟨T, ?_, fun s ↦ ?_, fun k n hn hk ↦ ?_⟩
-  · have : Ar 𝒱 fun s : Str ↦ ∀ n : ℕ, k₀ ≤ 2 ^ (n + 1) → 2 ^ (n + 1) ≤ s.length →
-        ∃ i : ℕ, 2 ^ n ≤ i ∧ i < 2 ^ (n + 1) ∧
-          ¬ ((s[i]? = some true ∧ y i = true) ∨ (s[i]? = some false ∧ ¬ y i = true)) := by
-      have h0 : Primrec fun _ : Str × ℕ ↦ k₀ := .const _
-      arith h𝒱 [hy, h2, h0]
-    refine this.of_iff fun s ↦ ?_
-    simp only [T, Set.mem_ofPred_eq]
-    refine forall_congr' fun n ↦ forall₂_congr fun _ _ ↦ exists_congr fun i ↦
-      and_congr_right fun _ ↦ and_congr_right fun _ ↦ not_congr ?_
-    cases y i <;> simp
-  · let n := s.length + k₀
-    have hn : n < 2 ^ n := Nat.lt_two_pow_self
-    have hp : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by ring
-    refine ⟨s ++ (seg y (2 ^ (n + 1))).drop s.length, by simp, fun h ↦ ?_⟩
-    obtain ⟨i, h1, h2, h3⟩ := h n (by omega) (by simp; omega)
-    refine h3 ?_
-    rw [List.getElem?_append_right (by omega), List.getElem?_drop,
-      show s.length + (i - s.length) = i by omega]
-    simp [seg, h2]
-  · by_contra! hc
-    simp only [length_seg] at hk
-    refine hk₀ (2 ^ (n + 1)) hn (Set.mem_iUnion.mpr ⟨n, by simp, fun i h1 h2 ↦ ?_⟩)
-    have h3 := hc i h1 h2
-    simp only [seg, List.getElem?_map] at h3 ⊢
-    rw [List.getElem?_range (by omega)] at h3 ⊢
-    exact h3.symm
+    ∃ T : Set Str, (Ar 𝒱 fun s ↦ s ∈ T) ∧ (∀ s, ∃ t, s <+: t ∧ t ∉ T) ∧ ∀ k, seg z k ∈ T :=
+  exists_tree_of_pass h.left h.right h.pass hz
 
 end Guesses
 

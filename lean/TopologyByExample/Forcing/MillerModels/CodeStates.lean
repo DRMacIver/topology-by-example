@@ -364,8 +364,8 @@ theorem exists_states (hm : ArithModel W θ N) (hP : IsCodes V W x Z P) (hD : De
       ext m
       simp [X, row, Nat.pair_eq_pair, eq_comm]
     have hXW : X ∈ reals W := by
-      have h2 := ar_mem (trans hPW h.mem : F ∈ reals W)
-      have h3 := ar_mem (hP.sub h.light : E ∈ reals W)
+      have h2 := ar_mem (𝒩 := reals W) (trans hPW h.mem)
+      have h3 := ar_mem (𝒩 := reals W) (hP.sub h.light)
       refine mem_of_ar ?_
       simp only [X, Set.mem_ofPred_eq]
       arith hAW [h2, h3, Primrec₂.natPair]

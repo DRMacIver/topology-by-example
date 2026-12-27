@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredModel.Point
 import TopologyByExample.Forcing.TestSystems.Submodels
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Parameters of the one-step property

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Points
+public import TopologyByExample.Forcing.StringMeasure.Points
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!

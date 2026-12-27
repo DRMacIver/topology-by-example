@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Points of a family after a Laver real

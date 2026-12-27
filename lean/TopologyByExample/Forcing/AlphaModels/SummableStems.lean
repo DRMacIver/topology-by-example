@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Nonmeagre
+public import TopologyByExample.Forcing.StringMeasure.Guesses
 public import TopologyByExample.Forcing.AlphaModels.SummablePoset
 import Mathlib.Analysis.SpecificLimits.Basic
 import TopologyByExample.Forcing.RandomGuess.Tree

@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.RandomGuess.Submodel
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 public import TopologyByExample.Forcing.TestSystems.Tables
+import TopologyByExample.Forcing.Arithmetic.Choice
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Choice of sets of natural numbers in a submodel
@@ -52,11 +54,6 @@ theorem PAr.bdef (hm : ArithModel W θ N) {R : Set ℕ → Set ℕ → ℕ → P
       rfl]
   · refine (h _ rfl rfl G U n rfl rfl rfl).trans ?_
     simp
-
-/-- A set of natural numbers which is arithmetical belongs to the family. -/
-theorem mem_of_ar {S : Set ℕ} (h : Ar 𝒩 fun n ↦ n ∈ S) : S ∈ 𝒩 := by
-  unfold Ar at h
-  simpa using h
 
 /-- Rows of members of an arithmetically closed family. -/
 theorem ar_row (h𝒩 : ArithClosed 𝒩) {G : Set ℕ} (hG : G ∈ 𝒩) :
@@ -115,43 +112,5 @@ theorem exists_real_choice (hm : ArithModel W θ N) (hX : X ∈ N) (hXω : ∀ x
   · rintro ⟨x', hx', h1, h2⟩
     exact zfNat_mem_natSet.mp (hfu _ hn _ hx' _ hy h1 hyf ▸ h2)
   · exact fun h ↦ ⟨_, hy, hyf, zfNat_mem_natSet.mpr h⟩
-
-/-- Choice of numbers. -/
-theorem exists_fun (h𝒩 : ArithClosed 𝒩) {α β : Type*} [Primcodable α] [Primcodable β]
-    {R : α → β → Prop} (hR : Ar 𝒩 fun p : α × β ↦ R p.1 p.2) (h : ∀ a, ∃ b, R a b) :
-    ∃ f : α → β, (Ar 𝒩 fun p : α × β ↦ f p.1 = p.2) ∧ ∀ a, R a (f a) := by
-  classical
-  have h1 (a : α) : ∃ m, ∃ b, encode b = m ∧ R a b := let ⟨b, hb⟩ := h a; ⟨_, b, rfl, hb⟩
-  choose f hf using fun a ↦ Nat.find_spec (h1 a)
-  refine ⟨f, ?_, fun a ↦ (hf a).2⟩
-  obtain ⟨Q, hQ, hQ'⟩ : ∃ Q : α × β → Prop, Ar 𝒩 Q ∧ ∀ a b, R a b ↔ Q (a, b) :=
-    ⟨_, hR, fun _ _ ↦ Iff.rfl⟩
-  have : Ar 𝒩 fun p : α × β ↦ Q p ∧ ∀ c : β, encode c < encode p.2 → ¬ Q (p.1, c) := by
-    arith h𝒩 [hQ]
-  refine this.of_iff fun ⟨a, b⟩ ↦ ?_
-  simp only [← hQ']
-  have hm (c : β) (hc : encode c < encode (f a)) : ¬ R a c := fun h ↦
-    Nat.find_min (h1 a) ((hf a).1 ▸ hc) ⟨c, rfl, h⟩
-  constructor
-  · rintro ⟨h2, h3⟩
-    rcases lt_trichotomy (encode b) (encode (f a)) with h | h | h
-    · exact absurd h2 (hm b h)
-    · exact (encode_injective h).symm
-    · exact absurd (hf a).2 (h3 _ h)
-  · rintro rfl
-    exact ⟨(hf a).2, hm⟩
-
-/-- Statements about all members of a finite set of indices. -/
-theorem ar_forall_finite (h𝒩 : ArithClosed 𝒩) {α κ : Type*} [Primcodable α] {L : Set κ}
-    (hL : L.Finite) {P : κ → α → Prop} (hP : ∀ l ∈ L, Ar 𝒩 (P l)) :
-    Ar 𝒩 fun a ↦ ∀ l ∈ L, P l a := by
-  induction L, hL using Set.Finite.induction_on with
-  | empty =>
-    have : Ar 𝒩 fun _ : α ↦ (0 : ℕ) = 0 := by arith h𝒩
-    exact this.of_iff fun a ↦ by simp
-  | insert _ _ ih =>
-    have h1 := hP _ (Set.mem_insert ..)
-    have h2 := ih fun l hl ↦ hP l (Set.mem_insert_of_mem _ hl)
-    exact (h1.and h𝒩 h2).of_iff fun a ↦ by simp
 
 end TopologyByExample.Forcing.RandomGuess

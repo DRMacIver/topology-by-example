@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeStep
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Nodes which put a member of a given set into a named set

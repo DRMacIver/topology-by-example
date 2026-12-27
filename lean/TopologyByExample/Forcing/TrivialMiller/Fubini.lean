@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Points
+public import TopologyByExample.Forcing.StringMeasure.Points
 public import TopologyByExample.Forcing.TrivialMiller.Counting
 import TopologyByExample.Forcing.RandomGuess.RealChoice
-import TopologyByExample.Forcing.RandomGuess.Weight
-import TopologyByExample.Forcing.RandomGuess.Bits
+import TopologyByExample.Forcing.StringMeasure.Weight
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Set.Finite.List
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Random points and names of light clopen sets

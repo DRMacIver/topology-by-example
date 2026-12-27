@@ -15,7 +15,7 @@ import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.RandomGuess.Weight
+import TopologyByExample.Forcing.StringMeasure.Weight
 
 /-!
 # Functions which are eventually different from `ℵ₁` given ones

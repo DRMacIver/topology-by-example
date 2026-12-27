@@ -117,48 +117,6 @@ theorem exists_advance (c : ℕ → Set Str) (t : ℕ → Set Node) {y : Set ℕ
   · obtain ⟨w, hw, hl, h⟩ := hB₂ i hi hw
     exact ⟨w, hw, hl, fun x hx ↦ (h x hx).trans (by omega)⟩
 
-/-- **Dependent choice.** For an arithmetical total relation there is an arithmetical sequence. -/
-theorem Ar.exists_seq {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) {R : ℕ → ℕ → ℕ → Prop}
-    (hR : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ R p.1 p.2.1 p.2.2) (h : ∀ j v, ∃ v', R j v v') :
-    ∃ f : ℕ → ℕ, f 0 = 0 ∧ (∀ j, R j (f j) (f (j + 1))) ∧
-      Ar 𝒩 fun p : ℕ × ℕ ↦ f p.1 = p.2 := by
-  classical
-  let f (j : ℕ) : ℕ := j.rec 0 fun j v ↦ Nat.find (h j v)
-  have hf (j : ℕ) : f (j + 1) = Nat.find (h j (f j)) := rfl
-  refine ⟨f, rfl, fun j ↦ hf j ▸ Nat.find_spec (h j (f j)), ?_⟩
-  have h₁ : Ar 𝒩 fun p : ℕ × ℕ ↦ ∃ l : List ℕ, l[0]? = some 0 ∧ l[p.1]? = some p.2 ∧
-      ∀ i v v' : ℕ, i < p.1 → l[i]? = some v → l[i + 1]? = some v' →
-        R i v v' ∧ ∀ u, u < v' → ¬ R i v u := by
-    obtain ⟨Q, hQ, hQR⟩ : ∃ Q : ℕ × ℕ × ℕ → Prop, Ar 𝒩 Q ∧ ∀ i v v', R i v v' ↔ Q (i, v, v') :=
-      ⟨_, hR, fun _ _ _ ↦ Iff.rfl⟩
-    simp only [hQR]
-    arith h𝒩 [hQ]
-  refine h₁.of_iff fun ⟨j, v⟩ ↦ ⟨?_, ?_⟩
-  · rintro ⟨l, h0, hl, hs⟩
-    have key (i : ℕ) : i ≤ j → l[i]? = some (f i) := by
-      induction i with
-      | zero => exact fun _ ↦ h0
-      | succ i ih =>
-        intro hi
-        have hlen := (List.getElem?_eq_some_iff.mp hl).1
-        obtain ⟨v', hv'⟩ : ∃ v', l[i + 1]? = some v' :=
-          ⟨_, List.getElem?_eq_getElem (show i + 1 < l.length by dsimp at hlen; omega)⟩
-        obtain ⟨h₁, h₂⟩ := hs i _ _ (by dsimp; omega) (ih (by omega)) hv'
-        rw [hv', hf]
-        exact congrArg some ((Nat.find_eq_iff _).mpr ⟨h₁, fun u hu ↦ h₂ u hu⟩).symm
-    exact Option.some.inj ((key j le_rfl).symm.trans hl)
-  · intro hv
-    obtain rfl : f j = v := hv
-    have hg {i : ℕ} (hi : i < j + 1) : ((List.range (j + 1)).map f)[i]? = some (f i) := by
-      simp [hi]
-    refine ⟨(List.range (j + 1)).map f, hg (by omega), hg (by omega), fun i v v' hi hv hv' ↦ ?_⟩
-    dsimp at hi
-    rw [hg (by omega)] at hv hv'
-    obtain rfl := Option.some.inj hv
-    obtain rfl := Option.some.inj hv'
-    rw [hf]
-    exact ⟨Nat.find_spec (h i (f i)), fun u hu ↦ Nat.find_min (h i (f i)) hu⟩
-
 variable {C Ω : ZFSet.{u}} {ℓ : Line.{u}} {c : ℕ → Set Str} {t : ℕ → Set Node}
 
 /-- The line is obtained by such steps. -/

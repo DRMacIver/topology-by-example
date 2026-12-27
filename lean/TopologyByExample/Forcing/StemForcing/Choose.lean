@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.InfiniteSets
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Arithmetic.Submodel
 
 /-!
 # Sequences of conditions in an elementary submodel

@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
 import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.RandomGuess.MergeTests
+import TopologyByExample.Forcing.Arithmetic.Choice
 
 /-!
 # Souslin trees and the forcing which codes a set of ordinals
