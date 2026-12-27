@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.Conj5CompactCountableTransversal
-public import TopologyByExample.Wip.Conj5CounterexampleObstruction
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5CounterexampleObstruction
 public import Mathlib.Topology.LocalAtTarget
 
 /-!

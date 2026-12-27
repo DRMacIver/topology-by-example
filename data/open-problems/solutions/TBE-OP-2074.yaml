@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2074
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.lewis27BellamyTreeLikeDeformationFpp
+side: proved
+points: 60
+notes: >-
+  Every path-component-preserving continuous self-map of a tree-like metric continuum has a fixed point. A deformation preserves path components by its defining homotopy. This proves the conclusions of C. L. Hagopian, Fund. Math. 155 (1998), Theorem 1.2 and Corollary 1.3. The formal argument uses minimal families of short trajectories, clopen separations and integer potentials.

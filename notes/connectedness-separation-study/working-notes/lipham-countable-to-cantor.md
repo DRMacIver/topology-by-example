@@ -33,7 +33,7 @@ subset such that any countable deletion missing it leaves that
 subcandidate a candidate. Suppose for a contradiction that no candidate
 admits the stated family. Then every subcandidate contains a further
 one with a support. Any two supports in the same ambient candidate intersect,
-by the [Polish intersection argument](../../../lean/TopologyByExample/Wip/Conj5IntersectionDispersion.lean)
+by the [Polish intersection argument](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5IntersectionDispersion.lean)
 after deleting the opposite supports.
 
 Fix a supported subcandidate $Y$ with support $T$. If one can keep

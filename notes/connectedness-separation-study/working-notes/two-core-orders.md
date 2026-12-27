@@ -96,7 +96,7 @@ in $F$ meets $A$, since otherwise it descends to a nontrivial clopen.
 The ordering argument contradicts thinness.
 
 Now $Q\setminus\{a\}$ is connected. This is the component-complement
-step in the [dispersion point uniqueness proof](../../../lean/TopologyByExample/Wip/Conj5CounterexampleObstruction.lean#L61).
+step in the [dispersion point uniqueness proof](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5CounterexampleObstruction.lean#L61).
 Directly, if a separation existed, the side missing $b$ together
 with $a$ would be connected, as collapsing the other side together
 with $a$ to $a$ gives a continuous retraction by closed pasting.

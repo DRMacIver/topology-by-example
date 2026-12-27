@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Wip.Conj5SeparatorPacking
-public import TopologyByExample.Wip.Conj5ClosedCoreObstruction
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5ClosedCoreObstruction
 
 /-!
 # Compact sets meeting every countable dispersion set

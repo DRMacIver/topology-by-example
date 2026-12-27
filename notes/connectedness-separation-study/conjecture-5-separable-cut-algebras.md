@@ -4,9 +4,10 @@
 space without a dispersion point remains unresolved. This note records
 direct mathematical arguments about one construction route. The subgroup H
 below is constructed in
-[`Conj5PolishCutSubgroup.lean`](../../lean/TopologyByExample/Wip/Conj5PolishCutSubgroup.lean).
-The additional descriptive, Fourier and topological arguments in this note
-have received independent mathematical review, but are not Lean-formalized.
+[`Conj5PolishCutSubgroup.lean`](../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5PolishCutSubgroup.lean).
+The [formal proof index](working-notes/formal-proof-index.md#connected-quotients-cut-algebras-and-closed-cores)
+links the additional conclusions from §§1–10. The coset argument uses a
+finite arithmetic estimate in place of Fourier analysis.
 They do not construct the required space or prove its nonexistence.
 
 ## 1. The subgroup and its coset ring
@@ -361,8 +362,8 @@ edges that every such limit treats alike, and the corresponding finite cut
 extends continuously to the source. Corrections for all remaining edges
 ensure that none acquires an unintended cut.
 
-This is an independently reviewed paper argument, with no new Lean
-formalization. It leaves countably many components with no finite dense
+The [finite selection theorem](../../lean/TopologyByExample/Theorems/ConnectedCuts/EndpointForest.lean)
+also applies without a forest hypothesis. It leaves countably many components with no finite dense
 subfamily, as well as non-dense clopen transversals, outside its scope.
 
 ## 9. The norm hull admits no compatible Polish group topology
@@ -450,9 +451,8 @@ limiting endpoint pair.
 Consequently a locally compact matching realization containing H has
 every binary cut, including singleton cuts. It cannot have a Fin-free cut
 image, independently of K or any assumption about zero-cut functions.
-This still leaves the non-locally-compact Polish endpoint case. Both this
-argument and §9 received independent mathematical review and remain
-informal proofs.
+This still leaves the non-locally-compact Polish endpoint case. See the [two-space theorem](../../lean/TopologyByExample/Theorems/ConnectedCuts/TwoSpaces.lean)
+and the [norm obstruction](../../lean/TopologyByExample/Theorems/ConnectedCuts/NormObstruction.lean).
 
 ## 11. A Polish dispersion-point puncture without a countable clopen π-base
 
@@ -570,3 +570,4 @@ groups of both the uncollapsed and punctured trees are all formalized.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

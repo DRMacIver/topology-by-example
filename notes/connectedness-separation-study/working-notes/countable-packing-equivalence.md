@@ -22,7 +22,7 @@ a fixed subspace.
 ## Two preliminary observations
 
 Call a set *small* if deleting a finite set makes it totally disconnected.
-We use the [finite deletion and component facts](../../../lean/TopologyByExample/Wip/Conj5RestorationBasic.lean).
+We use the [finite deletion and component facts](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5RestorationBasic.lean).
 In a candidate, a small set becomes totally disconnected after deleting
 at most one point. A nonsmall Polish subspace contains a subcandidate,
 namely its unique nondegenerate component. Finite punctures preserve
@@ -71,7 +71,7 @@ Thus $T\cap C_A$ supports $C_A$.
 Any two supports in $X$ meet. If they were disjoint, delete the opposite
 support from each of their witnesses. The two resulting candidates meet
 outside both supports. By the
-[Polish intersection theorem](../../../lean/TopologyByExample/Wip/Conj5IntersectionDispersion.lean)
+[Polish intersection theorem](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5IntersectionDispersion.lean)
 their intersection contains a countable set dispersing one of them,
 contradicting protection by its support. These are the
 [countable support arguments](two-core-transversals.md), formalized in

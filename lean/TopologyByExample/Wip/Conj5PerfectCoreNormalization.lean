@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Conj5RestorationNormalization
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5RestorationNormalization
 
 /-!
 # Infinite traces on a dispersion set after one puncture

@@ -1,7 +1,11 @@
 # A space with exactly 2^𝔠 points and a torsion homeomorphism group
 
-Status: paper proof in ZFC, 2026-12-22, checked by a separate agent. Not in Lean, except fact 1 below, which
-[is there](../../lean/TopologyByExample/Spaces/FiniteSubsetOrder) for every well-ordered I (`Point.eq_translate`).
+The [paired-leaf example](../../content/spaces/paired-leaf-order/index.md)
+and [the compact extension](../../content/spaces/open-extension-paired-leaf-order/index.md)
+are formalised, including the [orbit counts](../../lean/TopologyByExample/Spaces/FiniteSubsetOrder/LeafPairs/Repair.lean).
+The [bound for coherent Alexandrov spaces](../../content/theorems/coherent-alexandrov-torsion-orbit-bound.md)
+shows that the listed properties together with coherence would require leaving
+the Alexandrov class. This does not settle the general existence question.
 
 **Claim.** There is a T₀ space X with exactly 2^𝔠 points, a torsion homeomorphism group, nine homeomorphism orbits,
 semiregular, of countable π-character and density at most 𝔠.
@@ -47,4 +51,4 @@ It does not repair `coherent`, which all six sets contain: if f, f' agree on inf
 Whether a space with all the properties, `coherent` included, exists is open. As a heuristic only: the usual repair (a point that is a limit of all infinite sets of leaves) seems to turn S into a subspace of a Cantor cube, and then countable tightness is in doubt. The remaining properties of the sets were not checked.
 The other missing suppliers (24 of 32 by the earlier count) are untouched.
 
-This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

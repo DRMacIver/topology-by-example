@@ -1,7 +1,8 @@
 # The space that is not pseudoradial, under CH: a criterion and a partial exclusion
 
-Status: paper proofs, 2026-12-22, not in Lean. **[Space (a)](README.md) is still undecided when 𝔟 ≤ 𝔰.** Section 1 was checked by a separate agent and its repairs are included.
-The theorem of section 2 was found by that agent and its proof was read through once more here; no third party has checked it. It uses a theorem of Shapirovskii, quoted and not proved. It may well be known.
+The [Lean results](../../deferred-proofs/beta-cubes.md) verify the criterion of section 1 and the partial
+exclusion of section 2, including the required application of Šapirovskiĭ’s
+theorem. **[Space (a)](README.md) remains undecided when 𝔟 ≤ 𝔰.**
 
 Space (a) must not be pseudoradial, must have no copy of βℕ, and must have the [neutral value](README.md) elsewhere. [Another note](not-pseudoradial.md) gives it when 𝔰 < 𝔟.
 
@@ -66,3 +67,4 @@ There is neither an exclusion nor a construction when there are two or more orbi
 Even a full exclusion of such K would not exclude space (a), which need not have the form P above.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

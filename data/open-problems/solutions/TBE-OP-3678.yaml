@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3678
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.MooreBaire.refuted
+side: disproved
+points: 60
+notes: >-
+  A Moore space with a σ-discrete π-base need not embed densely in a Baire Moore space. See D. L. Fearnley, Proc. Amer. Math. Soc. 127 (1999), 3095–3100, DOI 10.1090/S0002-9939-99-04876-5. The proof uses a direct construction with eventually zero binary sequences, guided by the abstract and the account of D. L. and L. Fearnley (2011).

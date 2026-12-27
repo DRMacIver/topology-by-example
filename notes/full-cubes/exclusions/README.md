@@ -46,7 +46,7 @@ them, all thirteen 42-sets saved in
 [projection42.json](../bounds/projection42.json) allowed every sign pattern
 in every recorded context, and also in the two further models of PFA and
 of V = L with the implications above added. The sets all contain the same 21
-properties. By a [paper construction](../core-cube.md) those 21 form a full
+properties. By the [common cube construction](../core-cube.md) those 21 form a full
 cube in ZFC. So an exclusion that lowers the bound must use other
 properties.
 

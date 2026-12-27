@@ -1,11 +1,14 @@
 # Under CH, a space for the βℕ route with five orbits, not coherent
 
-Status: paper proof under CH, 2026-12-22, not in Lean. A separate agent checked every claimed property in section 2 by hand.
+Under CH, see the [Lean results](../../deferred-proofs/beta-cubes.md) for the construction and its marked product. A separate agent checked every claimed property in section 2 by hand.
 This neither builds nor excludes [space (b)](README.md). Section 3 is only a heuristic.
 
 ## 1. Four triples that had no example
 
-Witnesses in ZFC, on paper except the last, for "contains βℕ, pseudoradial" together with:
+[A single ZFC example](../../../lean/TopologyByExample/OpenProblems/Resolved/CubeBetaTriples.lean)
+now gives the first three triples simultaneously. The homogeneous hull uses
+finitely supported integer vectors in place of the word tree. Here are the
+original constructions for "contains βℕ, pseudoradial" together with:
 - *finitely many orbits*: the word tree of a pseudoradial space K containing βℕ. Homogeneous, contains K, and pseudoradial as a quotient of a sum of copies of K. Checked by a separate agent.
 - *not an H-space*: product of a pseudoradial space containing βℕ with a finite model of S¹∨S¹ (an H-structure on K×F passes to F). Checked by a separate agent.
 - *semiregular*: private extension of such a space. Checked by a separate agent.
@@ -41,3 +44,4 @@ For spaces built this way over T = G, with a point (D,s) for every D ∈ 𝒟 an
 If ZFC is consistent, then no ZFC theorem excludes the properties listed in section 2 together, since they hold together under CH. An exclusion of (b) that holds in every model, or that uses only CH, must therefore use `coherent` or a property of the profile not checked for X* (the covering properties, the compact-open homeomorphism group, the remaining coordinates). Exclusions in models where CH fails, such as PFA, are not affected. Coherent is the one property of the profile known to fail for X*. [Another space](coherent-ch.md) is coherent but has infinitely many orbits.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

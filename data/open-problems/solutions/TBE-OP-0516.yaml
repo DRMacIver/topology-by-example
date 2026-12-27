@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0516
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.hoehnOversteegenTymchatynPlanarHereditarilyIndecomposableSpanZeroChainable
+side: proved
+points: 180
+notes: >-
+  This is the planar special case of TBE-OP-0350. The proof works without
+  the plane embedding. The finite closed-set argument adapts L. C. Hoehn and
+  L. G. Oversteegen, A complete classification of homogeneous plane
+  continua, Acta Math. 216 (2016), 177–216, arXiv:1409.6324v2, Theorem 1,
+  Sections 5–7, and Theorem 1′ in Section 8.

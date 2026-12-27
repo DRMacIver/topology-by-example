@@ -1,6 +1,6 @@
 # When 𝔰 < 𝔟, a space that is not pseudoradial for the βℕ route
 
-Status: paper proof, 2026-12-22, not in Lean. A separate agent checked items 1 to 8 and all 33 sum coordinates of the product, by hand. The section on 𝔟 ≤ 𝔰 at the end has not been checked.
+The [Lean results](../../deferred-proofs/beta-cubes.md) verify the construction when 𝔰 < 𝔟. A separate agent checked items 1 to 8 and all 33 sum coordinates of the product, by hand. The section on 𝔟 ≤ 𝔰 at the end has not been checked.
 
 This gives [space (a)](README.md) only when 𝔰 < 𝔟. The case 𝔟 ≤ 𝔰, which includes CH, is open. Y is never countably tight.
 
@@ -67,3 +67,4 @@ So a recursion of length ω₁ must use uncountably many labels without long cha
 No such design is known here. An example under CH would also leave the rest of the case 𝔟 ≤ 𝔰 open.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

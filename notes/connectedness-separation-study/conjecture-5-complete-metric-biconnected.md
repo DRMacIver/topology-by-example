@@ -89,7 +89,7 @@ All three modules below compile with `lake build --wfail` (zero warnings, zero `
   - `exists_countablyInfinite_closedSeparator_of_polishSpace_biconnected_not_dispersion` (line 921): every nontrivial Polish dispersion-free biconnected space has a countably infinite closed separator.
   - `not_countable_setOf_countable_closedSeparator_of_polishSpace_biconnected_not_dispersion` (line 830): every nontrivial Polish dispersion-free biconnected space admits **uncountably many** countably infinite closed separators.
 
-### B. Retained Wip module: `lean/TopologyByExample/Wip/Conj5CounterexampleObstruction.lean`
+### B. Retained module: `lean/TopologyByExample/Theorems/ConnectedCuts/Conj5CounterexampleObstruction.lean`
 *(Compiles warning-free; not yet imported by `TopologyByExample.lean`.)*
 
 - `dispersion_point_unique_of_t1_nontrivial_preconnected` (line 61): a nontrivial $T_1$ preconnected space has at most one dispersion point.
@@ -266,7 +266,7 @@ Do **not** waste time re-testing these dead ends:
 
 To stay completely collision-free with parallel study work on the other 35 rows:
 - **Write ONLY under:**
-  - `lean/TopologyByExample/Wip/Conj5*.lean` (you may import `TopologyByExample.Theorems.CompactBiconnectedObstructions`, `TopologyByExample.Wip.Conj5Proof`, and `TopologyByExample.Wip.Conj5CounterexampleObstruction`)
+  - `lean/TopologyByExample/Wip/Conj5*.lean` (you may import `TopologyByExample.Theorems.CompactBiconnectedObstructions`, `TopologyByExample.Wip.Conj5Proof`, and `TopologyByExample.Theorems.ConnectedCuts.Conj5CounterexampleObstruction`)
   - `staging/spaces/<your-space-id>/` (if you construct a counterexample)
   - `work/conj5-next/` (scratch notes)
 - **Do NOT touch** `content/`, `lean/TopologyByExample.lean`, `lean/TopologyByExample/Theorems/`, `lean/TopologyByExample/Spaces/`, `data/`, or run state-changing `git` commands (`git add`, `git commit`, `git push`).

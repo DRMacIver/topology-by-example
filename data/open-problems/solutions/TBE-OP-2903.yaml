@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2903
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PermutationMaps.kelley
+side: proved
+points: 60
+notes: >-
+  The inverse limit has the property of Kelley. See R. A. Beane, Inverse limits of permutation maps, Missouri S&T dissertation (2008), Theorem 4.20, pp. 55–57, https://scholarsmine.mst.edu/doctoral_dissertations/1885/. The argument allows different bonding maps with a common finite marked set and includes the two-point partition.
