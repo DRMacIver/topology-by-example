@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Tables
 
 /-!
@@ -80,17 +81,18 @@ theorem table_tabSet {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- The section of a table at the first index `i`. -/
 noncomputable def sec (P C H i : ZFSet.{u}) : ZFSet.{u} :=
-  tabSet P grid C fun v x a ↦ ZFSet.pair v (ZFSet.pair (ZFSet.pair i x) a) ∈ H
+  tabSet P natPairs C fun v x a ↦ ZFSet.pair v (ZFSet.pair (ZFSet.pair i x) a) ∈ H
 
 /-- The pairs of a pair `(i, x)` and `a` for which `(x, a)` belongs to `W`. -/
 noncomputable def lift₂ (C W : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ x ∈ grid, ∃ a ∈ C, ∃ y ∈ ZFSet.prod ZFSet.omega grid,
+  ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ x ∈ natPairs, ∃ a ∈ C,
+    ∃ y ∈ ZFSet.prod ZFSet.omega natPairs,
     y = ZFSet.pair i x ∧ z = ZFSet.pair y a ∧ ZFSet.pair x a ∈ W)
-    (ZFSet.prod (ZFSet.prod ZFSet.omega grid) C)
+    (ZFSet.prod (ZFSet.prod ZFSet.omega natPairs) C)
 
 /-- Elements of this set. -/
 theorem mem_lift₂ : ZFSet.pair (ZFSet.pair i x) a ∈ lift₂ C W ↔
-    i ∈ ZFSet.omega ∧ x ∈ grid ∧ a ∈ C ∧ ZFSet.pair x a ∈ W := by
+    i ∈ ZFSet.omega ∧ x ∈ natPairs ∧ a ∈ C ∧ ZFSet.pair x a ∈ W := by
   constructor
   · intro h
     obtain ⟨-, i', hi, x', hx, a', ha, y, -, rfl, he, h⟩ := ZFSet.mem_sep.mp h
@@ -103,15 +105,15 @@ theorem mem_lift₂ : ZFSet.pair (ZFSet.pair i x) a ∈ lift₂ C W ↔
       h⟩
 
 /-- Sections of tables are tables. -/
-theorem table_sec (h : Table P (ZFSet.prod ZFSet.omega grid) C (lift₂ C W) H)
-    (hi : i ∈ ZFSet.omega) : Table P grid C W (sec P.P C H i) :=
+theorem table_sec (h : Table P (ZFSet.prod ZFSet.omega natPairs) C (lift₂ C W) H)
+    (hi : i ∈ ZFSet.omega) : Table P natPairs C W (sec P.P C H i) :=
   table_tabSet (fun _ _ _ _ hle h' ↦ h.down hle h') (fun _ _ _ _ h1 h2 ↦ h.unique h1 h2)
     (fun _ _ _ h' ↦ (mem_lift₂.mp (h.small h')).2.2.2) fun v hv x hx ↦ by
       obtain ⟨w, a, h1, h2⟩ := h.dense v hv _ (ZFSet.pair_mem_prod.mpr ⟨hi, hx⟩)
       exact ⟨w, h1, a, (h.mem h2).2.2, h2⟩
 
 /-- Membership in a section. -/
-theorem mem_sec (h : Table P (ZFSet.prod ZFSet.omega grid) C (lift₂ C W) H) :
+theorem mem_sec (h : Table P (ZFSet.prod ZFSet.omega natPairs) C (lift₂ C W) H) :
     ZFSet.pair v (ZFSet.pair x a) ∈ sec P.P C H i ↔
       ZFSet.pair v (ZFSet.pair (ZFSet.pair i x) a) ∈ H := by
   refine ⟨fun h' ↦ (mem_tabSet.mp h').2.2.2, fun h' ↦ ?_⟩
@@ -127,8 +129,8 @@ def Choice (C : ZFSet.{u}) (P Q : ForcingPoset V) (k E D D' p s v i r : ZFSet.{u
     ((P.Le v s ∧ Q.Le r p ∧ Agree C E D v r i) ∨ ∀ w ∈ P.P, P.Le w v → ¬ P.Le w s)
 
 /-- Choices exist densely often. -/
-theorem exists_choices (hk : k ∈ V) (h : Proj P Q k) (hC : C ∈ V) (hD : Table Q grid C W₁ D)
-    (hDV : D ∈ V) (hD' : Table Q grid C W D') (hDV' : D' ∈ V) (hE : Table P grid C W₁ E)
+theorem exists_choices (hk : k ∈ V) (h : Proj P Q k) (hC : C ∈ V) (hD : Table Q natPairs C W₁ D)
+    (hDV : D ∈ V) (hD' : Table Q natPairs C W D') (hDV' : D' ∈ V) (hE : Table P natPairs C W₁ E)
     (hEV : E ∈ V) (hs : s ∈ P.P) (hp : p ∈ Q.P) (hr : Reads C P Q k E D s p) (hX : X ∈ V)
     (hXd : ∀ i r r', ZFSet.pair i r ∈ X → Q.Le r' r → ZFSet.pair i r' ∈ X)
     (hXs : ∀ i ∈ ZFSet.omega, ∀ r ∈ Q.P, ∃ r', Q.Le r' r ∧ ZFSet.pair i r' ∈ X) :
@@ -171,23 +173,23 @@ theorem exists_choices (hk : k ∈ V) (h : Proj P Q k) (hC : C ∈ V) (hD : Tabl
 
 /-- Interpretations below all choices exist simultaneously. -/
 theorem exists_sections (hk : k ∈ V) (h : Proj P Q k) (hC : C ∈ V) (hW : W ∈ V)
-    (hD : Table Q grid C W D) (hDV : D ∈ V) (hF : Table P ZFSet.omega Q.P X F) (hFV : F ∈ V)
+    (hD : Table Q natPairs C W D) (hDV : D ∈ V) (hF : Table P ZFSet.omega Q.P X F) (hFV : F ∈ V)
     (hle : ∀ v i r, ZFSet.pair v (ZFSet.pair i r) ∈ F → P.Le v (restrict r k)) :
-    ∃ H ∈ V, Table P (ZFSet.prod ZFSet.omega grid) C (lift₂ C W) H ∧
+    ∃ H ∈ V, Table P (ZFSet.prod ZFSet.omega natPairs) C (lift₂ C W) H ∧
       ∀ v i r, ZFSet.pair v (ZFSet.pair i r) ∈ F → Reads C P Q k (sec P.P C H i) D v r := by
   have hP := P.P_mem
   have hQ := Q.P_mem
   have hL := P.le_mem
   have hLQ := Q.le_mem
   have hω : ZFSet.omega ∈ V := omega_mem
-  have hg : grid ∈ V := prod_mem hω hω
+  have hg : natPairs ∈ V := prod_mem hω hω
   have hres : resSet P Q k ∈ V := pairSep_mem (by zfdef) hQ hP
-  let J := ZFSet.prod P.P (ZFSet.prod grid C)
+  let J := ZFSet.prod P.P (ZFSet.prod natPairs C)
   have hJ : J ∈ V := prod_mem hP (prod_mem hg hC)
   have hB : powersetIn V J ∈ V := powersetIn_mem hJ
-  let Φ (i X : ZFSet.{u}) : Prop := TableB P.P P.le J grid C W X ∧ ∀ v ∈ P.P, ∀ r ∈ Q.P,
+  let Φ (i X : ZFSet.{u}) : Prop := TableB P.P P.le J natPairs C W X ∧ ∀ v ∈ P.P, ∀ r ∈ Q.P,
     ZFSet.pair v (ZFSet.pair i r) ∈ F →
-      ReadsB ZFSet.omega grid C P.P P.le Q.P Q.le (resSet P Q k) X D v r
+      ReadsB ZFSet.omega natPairs C P.P P.le Q.P Q.le (resSet P Q k) X D v r
   have hΦ : Definable2 V Φ := by
     unfold Φ TableB ReadsB
     zfdef
@@ -213,10 +215,11 @@ theorem exists_sections (hk : k ∈ V) (h : Proj P Q k) (hC : C ∈ V) (hW : W �
     exact ⟨X, (mem_powersetIn hJ).mpr ⟨hX, h1.sub⟩, tableB_iff.mpr h1, fun v _ r _ h3 ↦
       (readsB_iff h).mpr (h2 v r (hm.mpr h3))⟩
   have hfn := isFunction_of_isFunc hff
-  have hT (i) (hi : i ∈ ZFSet.omega) : Table P grid C W (apply f i) := tableB_iff.mp (hfΦ i hi).1
-  let R (v y a : ZFSet.{u}) : Prop := ∃ i ∈ ZFSet.omega, ∃ x ∈ grid, y = ZFSet.pair i x ∧
+  have hT (i) (hi : i ∈ ZFSet.omega) : Table P natPairs C W (apply f i) :=
+    tableB_iff.mp (hfΦ i hi).1
+  let R (v y a : ZFSet.{u}) : Prop := ∃ i ∈ ZFSet.omega, ∃ x ∈ natPairs, y = ZFSet.pair i x ∧
     ∃ X ∈ powersetIn V J, ZFSet.pair i X ∈ f ∧ ZFSet.pair v (ZFSet.pair x a) ∈ X
-  have hR {v i x a} : R v (ZFSet.pair i x) a ↔ i ∈ ZFSet.omega ∧ x ∈ grid ∧
+  have hR {v i x a} : R v (ZFSet.pair i x) a ↔ i ∈ ZFSet.omega ∧ x ∈ natPairs ∧
       ZFSet.pair v (ZFSet.pair x a) ∈ apply f i := by
     constructor
     · rintro ⟨i', hi, x', hx, he, X, -, h1, h2⟩
@@ -225,11 +228,11 @@ theorem exists_sections (hk : k ∈ V) (h : Proj P Q k) (hC : C ∈ V) (hW : W �
     · rintro ⟨hi, hx, h1⟩
       exact ⟨i, hi, x, hx, rfl, _, apply_mem_codomain hff hi,
         pair_apply_mem hfn ((dom_eq_of_isFunc hff).symm ▸ hi), h1⟩
-  let H := tabSet P.P (ZFSet.prod ZFSet.omega grid) C R
-  have hI : ZFSet.prod ZFSet.omega grid ∈ V := prod_mem hω hg
+  let H := tabSet P.P (ZFSet.prod ZFSet.omega natPairs) C R
+  have hI : ZFSet.prod ZFSet.omega natPairs ∈ V := prod_mem hω hg
   have hIC := prod_mem hI hC
   have hH : H ∈ V := sep_mem_of_definable (by unfold R; zfdef) (prod_mem hP hIC)
-  have hHT : Table P (ZFSet.prod ZFSet.omega grid) C (lift₂ C W) H := by
+  have hHT : Table P (ZFSet.prod ZFSet.omega natPairs) C (lift₂ C W) H := by
     refine table_tabSet ?_ ?_ ?_ ?_
     · rintro v w _ a hle ⟨i, hi, x, hx, rfl, h1⟩
       have h1 := (hR.mp ⟨i, hi, x, hx, rfl, h1⟩).2.2
@@ -263,13 +266,13 @@ theorem exists_sections (hk : k ∈ V) (h : Proj P Q k) (hC : C ∈ V) (hW : W �
 
 /-- **Simultaneous interpretations in a submodel.** -/
 theorem exists_plans (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
-    (h : Proj P Q k) (hC : C ∈ N) (hW : W ∈ N) (hD : Table Q grid C W₁ D) (hDN : D ∈ N)
-    (hD' : Table Q grid C W D') (hDN' : D' ∈ N) (hE : Table P grid C W₁ E) (hEN : E ∈ N)
+    (h : Proj P Q k) (hC : C ∈ N) (hW : W ∈ N) (hD : Table Q natPairs C W₁ D) (hDN : D ∈ N)
+    (hD' : Table Q natPairs C W D') (hDN' : D' ∈ N) (hE : Table P natPairs C W₁ E) (hEN : E ∈ N)
     (hs : s ∈ P.P) (hsN : s ∈ N) (hp : p ∈ Q.P) (hpN : p ∈ N) (hr : Reads C P Q k E D s p)
     (hX : X ∈ N) (hXd : ∀ i r r', ZFSet.pair i r ∈ X → Q.Le r' r → ZFSet.pair i r' ∈ X)
     (hXs : ∀ i ∈ ZFSet.omega, ∀ r ∈ Q.P, ∃ r', Q.Le r' r ∧ ZFSet.pair i r' ∈ X) :
     ∃ F ∈ N, ∃ H ∈ N, Table P ZFSet.omega Q.P X F ∧
-      Table P (ZFSet.prod ZFSet.omega grid) C (lift₂ C W) H ∧
+      Table P (ZFSet.prod ZFSet.omega natPairs) C (lift₂ C W) H ∧
       ∀ v i r, ZFSet.pair v (ZFSet.pair i r) ∈ F → Choice C P Q k E D D' p s v i r ∧
         Reads C P Q k (sec P.P C H i) D' v r := by
   have hne : ∃ a, a ∈ N := ⟨_, hk⟩
@@ -278,20 +281,20 @@ theorem exists_plans (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k
   have hres := resSet_in hm hPN hQN hk
   obtain ⟨hPc, hPo⟩ := hPN
   obtain ⟨hQc, hQo⟩ := hQN
-  have hJ := prod_in hm hPc (prod_in hm hω hQc)
+  have hJ := Model.prod_mem hm hPc (Model.prod_mem hm hω hQc)
   obtain ⟨F₀, hF₀, h1, h2⟩ := exists_choices (hm.trans hk) h (hm.trans hC) hD (hm.trans hDN) hD'
     (hm.trans hDN') hE (hm.trans hEN) hs hp hr (hm.trans hX) hXd hXs
   -- The relation between conditions, by a bounded formula.
   let K (v i r : ZFSet.{u}) : Prop :=
     (∃ t ∈ P.P, ZFSet.pair r t ∈ resSet P Q k ∧ ZFSet.pair v t ∈ P.le) ∧
-    (∀ e ∈ i, ∀ m ∈ i, ∃ a ∈ C, ∃ x ∈ grid, x = ZFSet.pair e m ∧
+    (∀ e ∈ i, ∀ m ∈ i, ∃ a ∈ C, ∃ x ∈ natPairs, x = ZFSet.pair e m ∧
       ZFSet.pair r (ZFSet.pair x a) ∈ D') ∧
-    ((ZFSet.pair v s ∈ P.le ∧ ZFSet.pair r p ∈ Q.le ∧ ∀ e ∈ i, ∀ m ∈ i, ∃ a ∈ C, ∃ x ∈ grid,
+    ((ZFSet.pair v s ∈ P.le ∧ ZFSet.pair r p ∈ Q.le ∧ ∀ e ∈ i, ∀ m ∈ i, ∃ a ∈ C, ∃ x ∈ natPairs,
       x = ZFSet.pair e m ∧ ZFSet.pair v (ZFSet.pair x a) ∈ E ∧ ZFSet.pair r (ZFSet.pair x a) ∈ D) ∨
       ∀ w ∈ P.P, ZFSet.pair w v ∈ P.le → ¬ ZFSet.pair w s ∈ P.le)
   have hK {v i r} (hi : i ∈ ZFSet.omega) (hrQ : r ∈ Q.P) :
       K v i r ↔ Choice C P Q k E D D' p s v i r := by
-    have hx {e m} (he : e ∈ i) (hm : m ∈ i) : ZFSet.pair e m ∈ grid :=
+    have hx {e m} (he : e ∈ i) (hm : m ∈ i) : ZFSet.pair e m ∈ natPairs :=
       ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive _ hi he,
         isOrdinal_omega.isTransitive _ hi hm⟩
     refine and_congr ⟨?_, ?_⟩ (and_congr ?_ (or_congr (and_congr_right fun _ ↦
@@ -318,16 +321,16 @@ theorem exists_plans (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k
     exact (hK hi hr).mp (h4 v hv i hi r hr h')
   obtain ⟨H₀, hH₀, h6, h7⟩ := exists_sections (hm.trans hk) h (hm.trans hC) (hm.trans hW) hD'
     (hm.trans hDN') h3 (hm.trans hF) fun v i r h' ↦ (h5 v i r h').1
-  have hI := prod_in hm hω hg
-  have hIC := prod_in hm hI hC
-  have hJ' := prod_in hm hPc hIC
+  have hI := Model.prod_mem hm hω hg
+  have hIC := Model.prod_mem hm hI hC
+  have hJ' := Model.prod_mem hm hPc hIC
   have hl : lift₂ C W ∈ N := sep_mem_model hm hIC (by bdef hne)
   let L (H v i r : ZFSet.{u}) : Prop := ∀ j ∈ ZFSet.omega, ∀ s' ∈ P.P, ZFSet.pair s' v ∈ P.le →
     ∃ r' ∈ Q.P, ZFSet.pair r' r ∈ Q.le ∧ ∃ t ∈ P.P, ZFSet.pair r' t ∈ resSet P Q k ∧
-      ZFSet.pair t s' ∈ P.le ∧ ∀ e ∈ j, ∀ m ∈ j, ∃ a ∈ C, ∃ x ∈ grid, x = ZFSet.pair e m ∧
-        (∃ y ∈ ZFSet.prod ZFSet.omega grid, y = ZFSet.pair i x ∧
+      ZFSet.pair t s' ∈ P.le ∧ ∀ e ∈ j, ∀ m ∈ j, ∃ a ∈ C, ∃ x ∈ natPairs, x = ZFSet.pair e m ∧
+        (∃ y ∈ ZFSet.prod ZFSet.omega natPairs, y = ZFSet.pair i x ∧
           ZFSet.pair t (ZFSet.pair y a) ∈ H) ∧ ZFSet.pair r' (ZFSet.pair x a) ∈ D'
-  have hLr {H v i r} (hH : Table P (ZFSet.prod ZFSet.omega grid) C (lift₂ C W) H) :
+  have hLr {H v i r} (hH : Table P (ZFSet.prod ZFSet.omega natPairs) C (lift₂ C W) H) :
       L H v i r ↔ Reads C P Q k (sec P.P C H i) D' v r := by
     rw [← readsB_iff h]
     refine forall₂_congr fun j _ ↦ forall₂_congr fun s' _ ↦ imp_congr_right fun _ ↦
@@ -342,8 +345,8 @@ theorem exists_plans (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k
       exact h'
     · exact fun h' ↦ ⟨_, (hH.mem h').2.1, rfl, h'⟩
   obtain ⟨H, hH, h8, h9⟩ := exists_mem_model hm hJ' (R := fun H ↦
-    TableB P.P P.le (ZFSet.prod P.P (ZFSet.prod (ZFSet.prod ZFSet.omega grid) C))
-      (ZFSet.prod ZFSet.omega grid) C (lift₂ C W) H ∧
+    TableB P.P P.le (ZFSet.prod P.P (ZFSet.prod (ZFSet.prod ZFSet.omega natPairs) C))
+      (ZFSet.prod ZFSet.omega natPairs) C (lift₂ C W) H ∧
     ∀ v ∈ P.P, ∀ i ∈ ZFSet.omega, ∀ r ∈ Q.P, ZFSet.pair v (ZFSet.pair i r) ∈ F → L H v i r)
     (by unfold L TableB; bdef hne) hH₀ h6.sub ⟨tableB_iff.mpr h6, fun v _ i _ r _ h' ↦
       (hLr h6).mpr (h7 v i r h')⟩
@@ -363,7 +366,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset V} {T : Tes
 
 /-- The set `Z` consists of the places in the first `c` rows from given thresholds on. -/
 structure Demand (c Z : ZFSet.{u}) : Prop where
-  sub : Z ⊆ grid
+  sub : Z ⊆ natPairs
   row : ∀ e m, ZFSet.pair e m ∈ Z → e ∈ c
   bound : ∀ e ∈ c, ∃ k ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega, ZFSet.pair e m ∈ Z ↔ m ∉ k
 
@@ -416,7 +419,7 @@ theorem Requires.inter {Y : ZFSet.{u}} (hm : Model V θ N) (h : Requires Q N X)
 /-- The trivial requirement. -/
 theorem requires_all (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hQN : Has N Q) :
     Requires Q N (ZFSet.prod ZFSet.omega Q.P) where
-  mem := prod_in hm hω hQN.carrier
+  mem := Model.prod_mem hm hω hQN.carrier
   sub _ hz := hz
   down _ _ _ hr hle := ZFSet.pair_mem_prod.mpr ⟨(ZFSet.pair_mem_prod.mp hr).1, hle.mem_left⟩
   dense _ hi r hr := ⟨r, .refl hr, ZFSet.pair_mem_prod.mpr ⟨hi, hr⟩⟩
@@ -439,7 +442,7 @@ theorem exists_requires_dense (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hQN
       · rintro ⟨hi, d, hd, h⟩
         have hr := ForcingPoset.Le.mem_left h
         exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hr⟩, i, hi, r, hr, rfl, d, hd, h⟩
-    refine ⟨_, ⟨sep_mem_model hm (prod_in hm hω hQc) (by bdef hne), ZFSet.sep_subset,
+    refine ⟨_, ⟨sep_mem_model hm (Model.prod_mem hm hω hQc) (by bdef hne), ZFSet.sep_subset,
       fun i r r' h hle ↦ ?_, fun i hi r hr ↦ ?_⟩, fun i r h _ ↦ (hm'.mp h).2⟩
     · obtain ⟨hi, d, hd, h⟩ := hm'.mp h
       exact hm'.mpr ⟨hi, d, hd, hle.trans h⟩
@@ -466,7 +469,7 @@ theorem exists_requires_value (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hQN
       · rintro ⟨b, hb, h⟩
         obtain ⟨hr, hi, -⟩ := hd.mem h
         exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hr⟩, i, hi, r, hr, rfl, b, hb, h⟩
-    refine ⟨_, ⟨sep_mem_model hm (prod_in hm hω hQc) (by bdef hne), ZFSet.sep_subset,
+    refine ⟨_, ⟨sep_mem_model hm (Model.prod_mem hm hω hQc) (by bdef hne), ZFSet.sep_subset,
       fun i r r' h hle ↦ ?_, fun i hi r hr ↦ ?_⟩, fun i r h _ ↦ hm'.mp h⟩
     · obtain ⟨b, hb, h⟩ := hm'.mp h
       exact hm'.mpr ⟨b, hb, hd.down hle h⟩
@@ -476,9 +479,9 @@ theorem exists_requires_value (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hQN
 
 /-- A table with a prescribed row. -/
 theorem exists_row (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hQN : Has N Q) (hT : T.Mem N)
-    (hRN : R ∈ N) (hW : Rated R W) (hWN : W ∈ N) (hD : Table Q grid T.A W D) (hDN : D ∈ N)
+    (hRN : R ∈ N) (hW : Rated R W) (hWN : W ∈ N) (hD : Table Q natPairs T.A W D) (hDN : D ∈ N)
     (hx : x ∈ N) (c : ℕ) :
-    ∃ W' ∈ N, Rated R W' ∧ ∃ D' ∈ N, Table Q grid T.A W' D' ∧ SameRows (zfNat c) D D' ∧
+    ∃ W' ∈ N, Rated R W' ∧ ∃ D' ∈ N, Table Q natPairs T.A W' D' ∧ SameRows (zfNat c) D D' ∧
       ((∃ ρ ∈ R, Table Q ZFSet.omega T.A ρ x) → ∀ r m a,
         ZFSet.pair r (ZFSet.pair (ZFSet.pair (zfNat c) m) a) ∈ D' ↔
           ZFSet.pair r (ZFSet.pair m a) ∈ x) := by
@@ -486,9 +489,9 @@ theorem exists_row (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hQN : Has N Q)
   · have hne : ∃ a, a ∈ N := ⟨_, hx⟩
     obtain ⟨hQc, hQo⟩ := hQN
     have hA := hT.A
-    have hg := prod_in hm hω hω
-    have hgA := prod_in hm hg hA
-    have hJ := prod_in hm hQc (prod_in hm hω hA)
+    have hg := Model.prod_mem hm hω hω
+    have hgA := Model.prod_mem hm hg hA
+    have hJ := Model.prod_mem hm hQc (Model.prod_mem hm hω hA)
     obtain ⟨ρ, hρN, hρ⟩ := hm.pick (sep_mem_model hm hRN (R := fun ρ ↦
       TableB Q.P Q.le (ZFSet.prod Q.P (ZFSet.prod ZFSet.omega T.A)) ZFSet.omega T.A ρ x)
         (by unfold TableB; bdef hne)) (by
@@ -511,9 +514,9 @@ theorem exists_row (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hQN : Has N Q)
         exact ⟨he, hm, h2⟩
       · rintro ⟨he, hm, h⟩
         exact ⟨e, he, m, hm, rfl, h⟩
-    let W' := ZFSet.sep (fun z ↦ ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ a ∈ T.A, ∃ y ∈ grid,
+    let W' := ZFSet.sep (fun z ↦ ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ a ∈ T.A, ∃ y ∈ natPairs,
       y = ZFSet.pair e m ∧ z = ZFSet.pair y a ∧
-        ((e ≠ zfNat c ∧ z ∈ W) ∨ (e = zfNat c ∧ ZFSet.pair m a ∈ ρ))) (ZFSet.prod grid T.A)
+        ((e ≠ zfNat c ∧ z ∈ W) ∨ (e = zfNat c ∧ ZFSet.pair m a ∈ ρ))) (ZFSet.prod natPairs T.A)
     have hWm {e m a} : ZFSet.pair (ZFSet.pair e m) a ∈ W' ↔ e ∈ ZFSet.omega ∧ m ∈ ZFSet.omega ∧
         a ∈ T.A ∧ ((e ≠ zfNat c ∧ ZFSet.pair (ZFSet.pair e m) a ∈ W) ∨
           (e = zfNat c ∧ ZFSet.pair m a ∈ ρ)) := by
@@ -538,8 +541,8 @@ theorem exists_row (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hQN : Has N Q)
         obtain ⟨-, -, -, ⟨-, h⟩ | ⟨h, -⟩⟩ := hWm.mp h
         · exact h1 m a h
         · exact (hec h).elim
-    refine ⟨W', sep_mem_model hm hgA (by bdef hne), hW', tabSet Q.P grid T.A K,
-      sep_mem_model hm (prod_in hm hQc (prod_in hm hg hA))
+    refine ⟨W', sep_mem_model hm hgA (by bdef hne), hW', tabSet Q.P natPairs T.A K,
+      sep_mem_model hm (Model.prod_mem hm hQc (Model.prod_mem hm hg hA))
       (by unfold K; bdef hne), table_tabSet ?_ ?_ ?_ ?_, fun r e he m a ↦ ?_, fun _ r m a ↦ ?_⟩
     · rintro v w y a hle ⟨e, he, m, hm, rfl, h⟩
       exact ⟨e, he, m, hm, rfl, h.imp (fun h ↦ ⟨h.1, hD.down hle h.2⟩)

@@ -121,15 +121,6 @@ theorem IsGround.treeBase {M : Set ZFSet.{u}} [TransitiveModel M] {power : Bool}
   codes := fun _ ↦ diamondIn_exists_souslinPair_code h.diamond
   tree := diamondIn_implies_existsBinarySouslinTreeIn h.diamond
 
-/-- For `𝔠 = ℵ₂`, the inequality `2^ℵ₁ ≤ ℵ₂` says that `2^ℵ₁ = 𝔠`. -/
-theorem ContinuumEqAleph2In.power_iff {V : Set ZFSet.{u}} [TransitiveModel V]
-    (hc : ContinuumEqAleph2In V) : HasInjectionIn V (powersetIn V (aleph1In V)) (aleph2In V) ↔
-      PowerAleph1EqContinuumIn V :=
-  ⟨fun h ↦ hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
-    (powersetIn_mem omega_mem) h hc.1,
-   fun h ↦ hasInjectionIn_trans (powersetIn_mem aleph1In_mem) (powersetIn_mem omega_mem)
-    aleph2In_mem h hc.2⟩
-
 /-- An extension by a ccc poset which keeps the Souslin trees and decides `2^ℵ₁` as the ground model
 does has suitable Souslin trees. -/
 theorem TreeBase.hasTrees {power : Bool} {V : CTM.{u}} (h : TreeBase V.carrier power)
@@ -157,7 +148,7 @@ theorem IsGround.power_iff_of_ccc {power : Bool} {M : CTM.{u}} (hM : IsGround M.
     PowerAleph1EqContinuumIn (M.extend P hG).carrier ↔ HasInjectionIn M.carrier
       (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier) := by
   cases power
-  · exact iff_of_true (hc.power_iff.mp
+  · exact iff_of_true ((power_iff_of_continuum hc).mp
       (ccc_aleph2_poset_cardinal_bounds M P hccc hP (hM.gch rfl) hG).2.1)
       (hM.gch rfl _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
   · exact iff_of_false (not_powerAleph1EqContinuumIn_of_extension M P hG
@@ -172,7 +163,7 @@ theorem IsGround.treeBase_of_ccc {power : Bool} {M : CTM.{u}} (hM : IsGround M.c
       IsBinarySouslinTreeIn (M.extend P hG).carrier T) :
     TreeBase (M.extend P hG).carrier power where
   power_iff := hM.treeBase.power_iff.trans
-    (not_congr ((hM.power_iff_of_ccc hccc hP hG hc).symm.trans hc.power_iff.symm))
+    (not_congr ((hM.power_iff_of_ccc hccc hP hG hc).symm.trans (power_iff_of_continuum hc).symm))
   codes hpow := by
     obtain ⟨W, hW, hWT, hN⟩ := hM.treeBase.codes hpow
     have hs := subset_genericExtension _ hG.one_mem

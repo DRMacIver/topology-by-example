@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.FarRelationRows.FreeForm
 public import TopologyByExample.Forcing.FarRelationRows.Guess
 public import TopologyByExample.Forcing.FarRelationRows.SmallCopy
@@ -203,7 +204,7 @@ variable {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
 
 /-- **The iterand makes `Ψ` true** if some poset of small conditions does so. -/
 theorem guess_of_poset (hcc : HasAleph2CC M.carrier P)
-    (hs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerLe (M.extend P hG).carrier)
+    (hs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerOneLeTwoIn (M.extend P hG).carrier)
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier)
     (h2 : aleph2In (M.extend P hG).carrier = aleph2In M.carrier)
     (Q : ForcingPoset (M.extend P hG).carrier)

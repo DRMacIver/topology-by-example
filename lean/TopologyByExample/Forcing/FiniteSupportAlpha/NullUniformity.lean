@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.Principles.NullCovering
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import Mathlib.Probability.Kernel.Representation
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes

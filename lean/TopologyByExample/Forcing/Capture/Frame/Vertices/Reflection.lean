@@ -96,7 +96,7 @@ theorem def_reflects (hm : m ∈ ZFSet.omega) (hd : D ∈ V) : Definable2 V (c.R
 theorem reflects (hm : m ∈ ZFSet.omega) (hd : D ∈ V) (hD : Predense c.J m D)
     (ξ) (hξ : ξ ∈ aleph1In V) : ∃ η ∈ aleph1In V, c.Reflects m D ξ η := by
   have s := c.all.step _ hξ
-  obtain ⟨η, hη, h⟩ := bound_requests (funs_mem hm s.forest.mem)
+  obtain ⟨η, hη, h⟩ := exists_countable_bound (funs_mem hm s.forest.mem)
     (countable_power hm s.forest.mem s.count) (c.def_visible hm hd)
     fun _ hp ↦ c.visible hm hD (isFunc_mono_right (ZFSet.mem_funs.mp hp) (trees_prior hξ))
   exact ⟨_, hη, fun p _ hp ↦ h p (ZFSet.mem_funs.mpr hp)⟩

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Bookkeeping.RandomStep
 public import TopologyByExample.Forcing.Cichon.Localization.Shrink
 
 /-!
@@ -29,7 +30,7 @@ namespace TopologyByExample.Forcing.Cichon.Localization
 
 open Preparation Preparation.Random Point
 
-attribute [local instance] cells_countable
+attribute [local instance] countable_bases
 
 /-- Successive clopen refinements for the challenge and candidate null bound. -/
 def branch (x z : ℕ → ℕ) : ℕ → Clopens Bits

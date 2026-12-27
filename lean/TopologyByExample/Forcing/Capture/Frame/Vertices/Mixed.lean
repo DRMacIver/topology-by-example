@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Cover
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Preserving predensity on mixed tuples
@@ -106,11 +107,11 @@ private theorem paths {f : Fin s → ZFSet.{u}} {B : Leaf s k → ZFSet.{u}}
     ∃ w : Fin b → Fin k → Bool, ∀ i : Fin b, ∀ j : Fin s,
       apply a (zfNat i.val) = zfNat j.val →
       sacksBranch (f j) k (w i) ∈ apply r (zfNat i.val) ∧
-      sacksSubtree (apply r (zfNat i.val)) (sacksBranch (f j) k (w i)) ⊆ B (j, w i) := by
+      subtreeAt (apply r (zfNat i.val)) (sacksBranch (f j) k (w i)) ⊆ B (j, w i) := by
   have aux (i : Fin b) : ∃ w : Fin k → Bool, ∀ j : Fin s,
       apply a (zfNat i.val) = zfNat j.val →
       sacksBranch (f j) k w ∈ apply r (zfNat i.val) ∧
-      sacksSubtree (apply r (zfNat i.val)) (sacksBranch (f j) k w) ⊆ B (j, w) := by
+      subtreeAt (apply r (zfNat i.val)) (sacksBranch (f j) k w) ⊆ B (j, w) := by
     by_cases hi : apply a (zfNat i.val) ∈ zfNat s
     · obtain ⟨j, he⟩ := index_cases hi
       have hsub := (hfit _ (index_mem i) hi).1

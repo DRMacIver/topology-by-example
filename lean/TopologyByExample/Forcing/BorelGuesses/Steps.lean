@@ -75,13 +75,6 @@ theorem borelGuessesMissedIn_of_not_powerAleph1EqContinuumIn {M : Set ZFSet.{u}}
       (ZFSet.mem_insert _ _)
   exact ZFSet.ext fun γ ↦ ⟨fun h ↦ (key γ (hAκ h)).mp h, fun h ↦ (key γ (hBκ h)).mpr h⟩
 
-/-- A product of two sets of size at most `ℵ₁` has size at most `ℵ₁`. -/
-private theorem inj_prod {M : Set ZFSet.{u}} [TransitiveModel M] {a b : ZFSet.{u}}
-    (ha : a ∈ M) (hb : b ∈ M)
-    (hi : HasInjectionIn M a (aleph1In M)) (hj : HasInjectionIn M b (aleph1In M)) :
-    HasInjectionIn M (ZFSet.prod a b) (aleph1In M) :=
-  hasInjectionIn_prod_of_bounds aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In ha hb hi hj
-
 namespace NoNewAleph1Sequences
 
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
@@ -103,7 +96,7 @@ theorem borelGuessesMissedIn (hM : BorelGuessesMissedIn M) : BorelGuessesMissedI
   have hWW := prod_mem hW hW
   rw [h.aleph1In_eq] at hff ⊢
   have hC' : C ∩ ZFSet.prod (aleph1In M) (aleph1In M) ∈ M :=
-    h.subset_mem hWW (inj_prod hW hW hW1 hW1) (inter_mem hC (h.subset hWW))
+    h.subset_mem hWW (smallIn_prod hW hW hW1 hW1) (inter_mem hC (h.subset hWW))
       fun _ h ↦ (ZFSet.mem_inter.mp h).2
   obtain ⟨A, hA, hAs, hAu⟩ := hM _ hC' f (h.mem _ hW f hf hff) hff
   refine ⟨A, h.subset hA, hAs, fun v hv hvs hs ↦ hAu v (h.subset_mem hW hW1 hv hvs) hvs
@@ -121,12 +114,12 @@ theorem separationPrincipleIn (hM : SeparationPrincipleIn M) : SeparationPrincip
   have hw1 : HasInjectionIn M ZFSet.omega (aleph1In M) :=
     hasInjectionIn_of_subset hw omega_subset_aleph1In
   have hWw := prod_mem hW hw
-  have hWw1 := inj_prod hW hw hW1 hw1
+  have hWw1 := smallIn_prod hW hw hW1 hw1
   have hZ := prod_mem hWw hWw
   rw [h.aleph1In_eq] at hEm ⊢
   let E' := E ∩ ZFSet.prod (ZFSet.prod (aleph1In M) ZFSet.omega)
     (ZFSet.prod (aleph1In M) ZFSet.omega)
-  have hE' : E' ∈ M := h.subset_mem hZ (inj_prod hWw hWw hWw1 hWw1)
+  have hE' : E' ∈ M := h.subset_mem hZ (smallIn_prod hWw hWw hWw1 hWw1)
     (inter_mem hE (h.subset hZ)) fun _ h ↦ (ZFSet.mem_inter.mp h).2
   have hR {a i b j} (ha : a ∈ aleph1In M) (hi : i ∈ ZFSet.omega) (hb : b ∈ aleph1In M)
       (hj : j ∈ ZFSet.omega) : Rel₄ E' a i b j ↔ Rel₄ E a i b j :=
@@ -170,7 +163,7 @@ theorem supportedSplittingIn (hM : SupportedSplittingIn M) : SupportedSplittingI
   · rw [h.aleph1In_eq]
     intro Z hZ hZr
     obtain ⟨a, ha, haf, hst⟩ := hq Z
-      (h.subset_mem hWW (inj_prod hW hW hW1 hW1) hZ (hsub hZr)) hZr
+      (h.subset_mem hWW (smallIn_prod hW hW hW1 hW1) hZ (hsub hZr)) hZr
     refine ⟨a, h.subset ha, haf, fun f hf hff ↦ ?_⟩
     obtain ⟨δ, hδ, h1, h2, A, hA, E, hE, h3⟩ := hst f (h.mem _ hW f hf hff) hff
     exact ⟨δ, hδ, h1, h2, A, h.subset hA, E, h.subset hE, h3⟩

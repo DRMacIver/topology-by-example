@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Random.FairCoin
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 
 /-!

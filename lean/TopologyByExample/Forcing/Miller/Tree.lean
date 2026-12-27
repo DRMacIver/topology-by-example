@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Laver.Fusion
 public import TopologyByExample.Forcing.Laver.InitialSuccessors
 public import TopologyByExample.Forcing.Laver.Trees
 public import TopologyByExample.Forcing.Sequence.Append
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Sequence.Finite
 
 /-!
@@ -63,9 +64,6 @@ def MillerShape (T : ZFSet.{u}) : Prop :=
 def IsMillerTree (M : Set ZFSet.{u}) (T : ZFSet.{u}) : Prop :=
   T ∈ M ∧ T ⊆ finSeqs ZFSet.omega ∧ MillerShape T
 
-/-- A cone of a Miller tree, retaining all prefixes of its root. -/
-abbrev millerSubtree (T t : ZFSet.{u}) : ZFSet.{u} := laverSubtree T t
-
 section Structural
 
 omit [TransitiveModel M]
@@ -116,14 +114,14 @@ theorem IsMillerStem.unique (hs : IsMillerStem T s) (hT : T ⊆ finSeqs ZFSet.om
 
 /-- The cone keeps every split above its root. -/
 theorem MillerSplit.subtree (h : MillerSplit T t) (hst : s ⊆ t) :
-    MillerSplit (millerSubtree T s) t := by
+    MillerSplit (subtreeAt T s) t := by
   intro N hN
   obtain ⟨k, hk, hnk, hm⟩ := h N hN
   exact ⟨k, hk, hnk, ZFSet.mem_sep.mpr ⟨hm, .inr fun _ hx ↦ subset_snoc t k (hst hx)⟩⟩
 
 /-- Restricting at a splitting node makes it the stem. -/
 theorem MillerSplit.stem_subtree (h : MillerSplit T t) (ht : t ∈ T) :
-    IsMillerStem (millerSubtree T t) t :=
+    IsMillerStem (subtreeAt T t) t :=
   ⟨ZFSet.mem_sep.mpr ⟨ht, .inl fun _ hx ↦ hx⟩, fun _ hm ↦ (ZFSet.mem_sep.mp hm).2,
     h.subtree (fun _ hx ↦ hx)⟩
 
@@ -131,8 +129,8 @@ end Structural
 
 /-- Restriction at any node of a Miller tree is a Miller tree. -/
 theorem IsMillerTree.subtree (h : IsMillerTree M T) (ht : t ∈ T) :
-    IsMillerTree M (millerSubtree T t) := by
-  refine ⟨laverSubtree_mem h.1 (trans h.1 ht), fun _ hx ↦ h.2.1 (ZFSet.mem_sep.mp hx).1,
+    IsMillerTree M (subtreeAt T t) := by
+  refine ⟨subtreeAt_mem h.1 (trans h.1 ht), fun _ hx ↦ h.2.1 (ZFSet.mem_sep.mp hx).1,
     ZFSet.mem_sep.mpr ⟨h.2.2.1, .inl (ZFSet.empty_subset _)⟩, ?_, ?_, ?_⟩
   · intro v hv w hw hwv
     obtain ⟨hv, hc⟩ := ZFSet.mem_sep.mp hv
@@ -359,7 +357,7 @@ theorem millerPoset_le_iff {S T : ZFSet.{u}} :
   mem_millerLe
 
 theorem millerSubtree_le {t T : ZFSet.{u}} (hT : IsMillerTree M T) (ht : t ∈ T) :
-    (millerPoset M).Le (millerSubtree T t) T :=
+    (millerPoset M).Le (subtreeAt T t) T :=
   mem_millerLe.mpr ⟨hT.subtree ht, hT, ZFSet.sep_subset⟩
 
 end TopologyByExample.Forcing

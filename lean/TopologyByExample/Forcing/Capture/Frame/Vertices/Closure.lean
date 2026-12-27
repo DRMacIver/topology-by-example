@@ -39,19 +39,6 @@ theorem countable_power (hm : m ∈ ZFSet.omega) (ha : A ∈ V) (hc : IsCountabl
   isCountableIn_of_subset (funs_mem hm ha) (finSeqs_mem_of_mem ha)
     (fun _ h ↦ mem_finSeqs.mpr ⟨_, hm, ZFSet.mem_funs.mp h⟩) (countable_seqs ha hc)
 
-/-- A common ordinal bound for countably many first-order requests. -/
-theorem bound_requests (hi : I ∈ V) (hc : IsCountableIn V I) (hr : Definable2 V R)
-    (h : ∀ i ∈ I, ∃ ξ ∈ aleph1In V, R i ξ) :
-    ∃ β ∈ aleph1In V, ∀ i ∈ I, ∃ ξ ∈ β, R i ξ := by
-  obtain ⟨f, hf, hff, h⟩ := exists_selector_of_definable hi aleph1In_mem hr h
-  have hs : ran f ⊆ aleph1In V := by
-    intro ξ hξ
-    obtain ⟨i, hi⟩ := mem_ran.mp hξ
-    exact (ZFSet.pair_mem_prod.mp (hff.1 hi)).2
-  obtain ⟨β, hβ, hb⟩ := exists_bound_of_isCountableIn_aleph1 (ran_mem hf) hs
-    (isCountableIn_ran hi hc hf hff)
-  exact ⟨_, hβ, fun _ he ↦ ⟨_, hb _ (mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff he⟩), h _ he⟩⟩
-
 /-- Any total first-order relation on countable ordinals has a club of nonzero
 ordinals closed under taking some witness. -/
 theorem closed_requests (hr : Definable2 V R)

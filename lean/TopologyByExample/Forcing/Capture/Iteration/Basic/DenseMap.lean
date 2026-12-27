@@ -82,7 +82,7 @@ theorem inverse_image (hG : IsGeneric P G) : D.inverse (D.image G) = G := by
   ext p
   refine ⟨?_, fun hp ↦ ⟨hG.subset hp, D.mem_image hG hp⟩⟩
   rintro ⟨hp, h⟩
-  refine mem_of_compat hG hp fun q hq ↦ ?_
+  refine mem_of_compatible hG hp fun q hq ↦ ?_
   obtain ⟨t, -, htp, htq⟩ := (D.image_generic hG).directed h (D.mem_image hG hq)
   obtain ⟨r, hrp, hrq, -⟩ := D.common hp (hG.subset hq) htp htq
   exact ⟨r, hrp.mem_left, hrp, hrq⟩

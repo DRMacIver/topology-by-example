@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Basic.Mix
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Nice
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.TreeTest
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Names for conditions at a fixed stem
@@ -56,8 +57,8 @@ include H
 theorem cone (ho : P.one = ∅) (hs : s ∈ finSeqs ZFSet.omega) :
     ∃ a ∈ laverNiceB M.carrier P.P P.le, Good M.carrier P.P P.le U s a := by
   have hS := finSeqs_mem_of_mem (omega_mem (M := M.carrier))
-  have hm := laverSubtree_mem hS (trans hS hs)
-  refine ⟨_, nice_check ho hm (laverSubtree_subset _ _),
+  have hm := subtreeAt_mem hS (trans hS hs)
+  refine ⟨_, nice_check ho hm (subtreeAt_subset),
     (good_iff ho H hs (check_name ho hm)).mpr fun G hG ↦ ?_⟩
   rw [val_check (show (∅ : ZFSet.{u}) ∈ G from ho ▸ hG.one_mem)]
   let F := H.system hG

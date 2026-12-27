@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 
 /-!
@@ -114,10 +115,6 @@ theorem exists_op {H : ZFSet.{u}} (hH : H ∈ V) (h0 : ∃ x, x ∈ H)
 
 /-! ### The sets of size at most `ℵ₁` -/
 
-/-- The sets which are hereditarily of size at most `ℵ₁`. -/
-noncomputable def hered (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  heredCardLtIn V (aleph2In V)
-
 /-- The finite sets of countable ordinals. -/
 noncomputable def fins (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
   finSubsetsIn V (aleph1In V)
@@ -127,56 +124,62 @@ theorem fins_mem : fins V ∈ V := finSubsetsIn_mem aleph1In_mem
 theorem mem_fins : x ∈ fins V ↔ x ⊆ aleph1In V ∧ {y | y ∈ x}.Finite :=
   mem_finSubsetsIn_iff aleph1In_mem
 
-theorem regular_aleph2 : IsRegularCardinalIn V (aleph2In V) :=
-  (isRegularCardinalIn_cardSuccIn aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In).1
+theorem hered_mem : PartitionForcing.Small V ∈ V := heredCardLtIn_mem aleph2In_mem
 
-theorem omega_mem_aleph2 : ZFSet.omega.{u} ∈ aleph2In V :=
-  isOrdinal_aleph2In.isTransitive.mem_trans omega_mem_aleph1In aleph1In_mem_aleph2In
+theorem hered_sub (h : x ∈ PartitionForcing.Small V) : x ∈ V := trans hered_mem h
 
-theorem hered_mem : hered V ∈ V := heredCardLtIn_mem aleph2In_mem
+theorem hered_trans (h : x ∈ PartitionForcing.Small V) (hy : y ∈ x) :
+    y ∈ PartitionForcing.Small V :=
+  heredCardLtIn_isTransitive aleph2In_mem PartitionForcing.aleph2_regular.1 _ h hy
 
-theorem hered_sub (h : x ∈ hered V) : x ∈ V := trans hered_mem h
+theorem hered_subset (h : x ∈ PartitionForcing.Small V) (hy : y ∈ V) (hs : y ⊆ x) : y ∈
+    PartitionForcing.Small V :=
+  subset_mem_heredCardLtIn_of_mem aleph2In_mem PartitionForcing.aleph2_regular.1 hy h hs
 
-theorem hered_trans (h : x ∈ hered V) (hy : y ∈ x) : y ∈ hered V :=
-  heredCardLtIn_isTransitive aleph2In_mem regular_aleph2.1 _ h hy
+theorem hered_pair (hx : x ∈ PartitionForcing.Small V) (hy : y ∈ PartitionForcing.Small V) :
+    ZFSet.pair x y ∈ PartitionForcing.Small V :=
+  pair_mem_heredCardLtIn aleph2In_mem PartitionForcing.aleph2_regular
+    PartitionForcing.omega_mem_aleph2 hx hy
 
-theorem hered_subset (h : x ∈ hered V) (hy : y ∈ V) (hs : y ⊆ x) : y ∈ hered V :=
-  subset_mem_heredCardLtIn_of_mem aleph2In_mem regular_aleph2.1 hy h hs
+theorem hered_insert (hx : x ∈ PartitionForcing.Small V) (hy : y ∈ PartitionForcing.Small V) :
+    insert x y ∈ PartitionForcing.Small V :=
+  insert_mem_heredCardLtIn aleph2In_mem PartitionForcing.aleph2_regular
+    PartitionForcing.omega_mem_aleph2 hx hy
 
-theorem hered_pair (hx : x ∈ hered V) (hy : y ∈ hered V) : ZFSet.pair x y ∈ hered V :=
-  pair_mem_heredCardLtIn aleph2In_mem regular_aleph2 omega_mem_aleph2 hx hy
+theorem hered_prod (hx : x ∈ PartitionForcing.Small V) (hy : y ∈ PartitionForcing.Small V) :
+    ZFSet.prod x y ∈ PartitionForcing.Small V :=
+  prod_mem_heredCardLtIn aleph2In_mem PartitionForcing.aleph2_regular
+    PartitionForcing.omega_mem_aleph2 hx hy
 
-theorem hered_insert (hx : x ∈ hered V) (hy : y ∈ hered V) : insert x y ∈ hered V :=
-  insert_mem_heredCardLtIn aleph2In_mem regular_aleph2 omega_mem_aleph2 hx hy
+theorem aleph1_mem_hered : aleph1In V ∈ PartitionForcing.Small V :=
+  aleph1In_mem_heredCardLtIn aleph2In_mem PartitionForcing.aleph2_regular.1 aleph1In_mem_aleph2In
 
-theorem hered_prod (hx : x ∈ hered V) (hy : y ∈ hered V) : ZFSet.prod x y ∈ hered V :=
-  prod_mem_heredCardLtIn aleph2In_mem regular_aleph2 omega_mem_aleph2 hx hy
-
-theorem aleph1_mem_hered : aleph1In V ∈ hered V :=
-  aleph1In_mem_heredCardLtIn aleph2In_mem regular_aleph2.1 aleph1In_mem_aleph2In
-
-theorem omega_sub_hered (n : ℕ) : zfNat n ∈ hered V :=
+theorem omega_sub_hered (n : ℕ) : zfNat n ∈ PartitionForcing.Small V :=
   hered_trans aleph1_mem_hered (omega_subset_aleph1In (zfNat_mem_omega n))
 
 /-- A set of size at most `ℵ₁` of members of `H(ℵ₂)` belongs to `H(ℵ₂)`. -/
-theorem hered_of_subset (hx : x ∈ V) (hs : x ⊆ hered V) (hi : HasInjectionIn V x (aleph1In V)) :
-    x ∈ hered V :=
-  mem_heredCardLtIn_of_subset aleph2In_mem regular_aleph2 omega_mem_aleph2 hx hs
+theorem hered_of_subset (hx : x ∈ V) (hs : x ⊆ PartitionForcing.Small V)
+    (hi : HasInjectionIn V x (aleph1In V)) :
+    x ∈ PartitionForcing.Small V :=
+  mem_heredCardLtIn_of_subset aleph2In_mem PartitionForcing.aleph2_regular
+    PartitionForcing.omega_mem_aleph2 hx hs
     ⟨_, aleph1In_mem_aleph2In, hi⟩
 
-theorem hered_of_countable (hx : x ∈ V) (hs : x ⊆ hered V) (hc : IsCountableIn V x) :
-    x ∈ hered V :=
+theorem hered_of_countable (hx : x ∈ V) (hs : x ⊆ PartitionForcing.Small V)
+    (hc : IsCountableIn V x) :
+    x ∈ PartitionForcing.Small V :=
   hered_of_subset hx hs (hasInjectionIn_trans hx omega_mem aleph1In_mem hc
     (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In))
 
-theorem fins_mem_hered : fins V ∈ hered V := by
+theorem fins_mem_hered : fins V ∈ PartitionForcing.Small V := by
   refine hered_of_subset fins_mem (fun x hx ↦ ?_)
     (hasInjectionIn_finSubsetsIn aleph1In_mem aleph1In_mem isCardinalIn_aleph1In
       omega_subset_aleph1In (hasInjectionIn_of_subset aleph1In_mem fun _ h ↦ h))
   exact hered_subset aleph1_mem_hered (trans fins_mem hx) (mem_fins.mp hx).1
 
-theorem card_hered (hx : x ∈ hered V) : HasInjectionIn V x (aleph1In V) := by
-  obtain ⟨hxV, κ, hκ, hi⟩ := (mem_heredCardLtIn aleph2In_mem regular_aleph2.1).mp hx
+theorem card_hered (hx : x ∈ PartitionForcing.Small V) : HasInjectionIn V x (aleph1In V) := by
+  obtain ⟨hxV, κ, hκ, hi⟩ :=
+    (mem_heredCardLtIn aleph2In_mem PartitionForcing.aleph2_regular.1).mp hx
   have hκV : κ ∈ V := trans aleph2In_mem hκ
   exact hasInjectionIn_trans hxV hκV aleph1In_mem (hasInjectionIn_trans hxV (tc_mem hxV) hκV
     (hasInjectionIn_of_subset hxV (subset_tc x)) hi)
@@ -198,7 +201,7 @@ structure Data (V : Set ZFSet.{u}) [TransitiveModel V] where
   /-- The poset. -/
   S : ForcingPoset V
   /-- The poset has size at most `ℵ₁`. -/
-  small : S.P ∈ hered V
+  small : S.P ∈ PartitionForcing.Small V
   /-- The poset is ccc. -/
   ccc : HasCCC V S
   /-- The pairs `(x, y)` such that `x` is in the interior of the neighbourhood of `y`. -/
@@ -273,7 +276,7 @@ theorem down_mem (hC : C ∈ V) : D.down C ∈ V := by
   have h := D.definable_pos
   exact sep_mem_of_definable (by zfdef [h]) (prod_mem fins_mem D.S.P_mem)
 
-theorem down_mem_hered (hC : C ∈ V) : D.down C ∈ hered V :=
+theorem down_mem_hered (hC : C ∈ V) : D.down C ∈ PartitionForcing.Small V :=
   hered_subset (hered_prod fins_mem_hered D.small) (D.down_mem hC) ZFSet.sep_subset
 
 /-- A countable set of conditions, which `C` pairs with `a`, is predense in the set of these
@@ -283,7 +286,7 @@ def Anti (C a v : ZFSet.{u}) : Prop :=
     ∀ t ∈ D.S.P, ZFSet.pair a t ∈ C → ∃ s ∈ v, D.S.Compat s t
 
 theorem exists_anti (hC : C ∈ V) (ha : a ∈ V) :
-    ∃ v ∈ hered V, D.Anti C a v := by
+    ∃ v ∈ PartitionForcing.Small V, D.Anti C a v := by
   have hW : ZFSet.sep (fun t ↦ ZFSet.pair a t ∈ C) D.S.P ∈ V :=
     sep_mem_of_definable (by zfdef) D.S.P_mem
   obtain ⟨A, hA, hAD, hAm⟩ := exists_max_antichain_in_subset D.S hW ZFSet.sep_subset

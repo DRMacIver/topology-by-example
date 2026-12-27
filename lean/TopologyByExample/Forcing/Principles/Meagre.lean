@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Axioms.CichonDiagram
 public import TopologyByExample.Forcing.Certificates.Sentence
+public import TopologyByExample.Forcing.Definability.Uniform
 public import TopologyByExample.Forcing.Principles.CantorTrees
 import all TopologyByExample.Axioms.Independence.CardinalCharacteristics
 import TopologyByExample.Forcing.Principles.Sentences
@@ -50,19 +51,27 @@ private theorem term_cantorRealsIn : CaptureFormula.Term.{u} fun V _ _ ↦ canto
   unfold cantorRealsIn
   uform_auto
 
+/-- That at most `ℵ₁` nowhere dense trees cover the Cantor space is uniformly definable. -/
+theorem uniform_meagreCovering :
+    TreePoset.Uniform.{u} fun M _ _ ↦ MeagreCoveringEqAleph1In M := by
+  unfold MeagreCoveringEqAleph1In IsNowhereDenseTree InTreeBody
+  uform_auto [term_cantorRealsIn]
+
+/-- That some set of at most `ℵ₁` points is not meagre is uniformly definable. -/
+theorem uniform_meagreUniformity :
+    TreePoset.Uniform.{u} fun M _ _ ↦ MeagreUniformityEqAleph1In M := by
+  unfold MeagreUniformityEqAleph1In IsNowhereDenseTree InTreeBody
+  uform_auto [term_cantorRealsIn]
+
 /-- A closed sentence for a cover by at most `ℵ₁` nowhere dense trees. -/
 theorem exists_meagreCovering_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ MeagreCoveringEqAleph1In M) :=
-  HasSentence.of_uniform (by
-    unfold MeagreCoveringEqAleph1In IsNowhereDenseTree InTreeBody
-    uform_auto [term_cantorRealsIn])
+  HasSentence.of_uniform uniform_meagreCovering
 
 /-- A closed sentence for a nonmeagre set of at most `ℵ₁` points. -/
 theorem exists_meagreUniformity_sentence : ∃ σ : ZFFormula, σ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M σ ↔ MeagreUniformityEqAleph1In M) :=
-  HasSentence.of_uniform (by
-    unfold MeagreUniformityEqAleph1In IsNowhereDenseTree InTreeBody
-    uform_auto [term_cantorRealsIn])
+  HasSentence.of_uniform uniform_meagreUniformity
 
 /-- That the part of a set in the body of a tree is countable is uniformly definable. -/
 private theorem u_countable_trace : TreePoset.Uniform.{u} fun K _ ρ ↦

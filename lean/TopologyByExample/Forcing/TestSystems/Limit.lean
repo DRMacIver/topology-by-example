@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Merge
 public import TopologyByExample.Forcing.TestSystems.Stages
 import Mathlib.Order.Filter.Cofinite
@@ -73,7 +74,7 @@ structure InM (M : CTM.{u}) (s c W D Z F E : ZFSet.{u}) : Prop where
 
 theorem sup_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert κ κ)
     (h : InM M s c W D Z F E) : Sup S hβ T bad w (zfNat i) (labelSet s c W D Z F E) t ↔
-      Table (P S hi) grid T.A W E ∧
+      Table (P S hi) natPairs T.A W E ∧
         Reads T.A (P S hi) (P S hβ) (stage w i) E D (restrict s (stage w i)) s ∧
         FreeOn (P S hβ) bad E Z t := by
   constructor
@@ -89,7 +90,7 @@ theorem sup_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert �
 theorem preAt_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert κ κ)
     (hi' : stage w (i + 1) ∈ insert κ κ) (h : InM M s c W D Z F E) :
     PreAt S hβ T bad w (zfNat i) (labelSet s c W D Z F E) t ↔
-      Table (P S hi) grid T.A W F ∧ Table (P S hi') grid T.A W E ∧
+      Table (P S hi) natPairs T.A W F ∧ Table (P S hi') natPairs T.A W E ∧
         Reads T.A (P S hi') (P S hβ) (stage w (i + 1)) E D (restrict s (stage w (i + 1))) s ∧
         Reads T.A (P S hi) (P S hi') (stage w i) F E (restrict s (stage w i))
           (restrict s (stage w (i + 1))) ∧ FreeOn (P S hβ) bad F Z t := by
@@ -152,7 +153,7 @@ theorem ref_iff (hN : N ∈ M.carrier) (h : InM M s c W D Z F E)
 theorem exists_of_mem_labels (hN : N ∈ M.carrier) (h : x ∈ labels S hβ T R N) :
     ∃ s ∈ N, ∃ c : ℕ, ∃ W ∈ N, ∃ D ∈ N, ∃ Z ∈ N, ∃ F ∈ N, ∃ E ∈ N,
       x = labelSet s (zfNat c) W D Z F E ∧ s ∈ (P S hβ).P ∧ Rated R W ∧
-      Table (P S hβ) grid T.A W D ∧ Demand (zfNat c) Z := by
+      Table (P S hβ) natPairs T.A W D ∧ Demand (zfNat c) Z := by
   obtain ⟨-, s, hs, c, hc, W, hW, D, hD, Z, hZ, F, hF, E, hE, rfl, h1, h2, h3, h4⟩ :=
     ZFSet.mem_sep.mp h
   obtain ⟨c, rfl⟩ := mem_omega_iff.mp hc
@@ -165,7 +166,7 @@ theorem exists_of_mem_labels (hN : N ∈ M.carrier) (h : x ∈ labels S hβ T R 
 
 /-- Labels from a condition, a table and demands in the submodel. -/
 theorem mem_labels (hm : Model M.carrier θ N) (hs : s ∈ N) (hsP : s ∈ (P S hβ).P) (hW : W ∈ N)
-    (hR : Rated R W) (hD : D ∈ N) (ht : Table (P S hβ) grid T.A W D) (hZ : Z ∈ N)
+    (hR : Rated R W) (hD : D ∈ N) (ht : Table (P S hβ) natPairs T.A W D) (hZ : Z ∈ N)
     (hd : Demand (zfNat i) Z) (hF : F ∈ N) (hE : E ∈ N) :
     labelSet s (zfNat i) W D Z F E ∈ labels S hβ T R N := by
   have pr {a b : ZFSet.{u}} (ha : a ∈ N) (hb : b ∈ N) : ZFSet.pair a b ∈ N :=
@@ -193,9 +194,9 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset V}
 
 /-- Every table has an interpretation below the weakest condition. -/
 theorem exists_reads_one (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
-    (h : Proj P Q k) (hC : C ∈ N) (hW : W ∈ N) (hD : Table Q grid C W D) (hDN : D ∈ N)
+    (h : Proj P Q k) (hC : C ∈ N) (hW : W ∈ N) (hD : Table Q natPairs C W D) (hDN : D ∈ N)
     (h1 : Q.one ∈ N) (h2 : restrict Q.one k ∈ N) :
-    ∃ E ∈ N, Table P grid C W E ∧ Reads C P Q k E D (restrict Q.one k) Q.one := by
+    ∃ E ∈ N, Table P natPairs C W E ∧ Reads C P Q k E D (restrict Q.one k) Q.one := by
   have hne : ∃ a, a ∈ N := ⟨_, hk⟩
   have hω := omega_in hm hPN
   have hg := grid_in hm hPN
@@ -217,10 +218,10 @@ theorem exists_reads_one (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk
   have h5 := h4 _ _ (ZFSet.pair_mem_prod.mpr ⟨h.res Q.one_mem_P, ZFSet.mem_singleton.mpr rfl⟩)
   obtain ⟨hPc, hPo⟩ := hPN
   obtain ⟨hQc, hQo⟩ := hQN
-  have hJ := prod_in hm hPc (prod_in hm hg hC)
+  have hJ := Model.prod_mem hm hPc (Model.prod_mem hm hg hC)
   obtain ⟨X, hX, h6, h7⟩ := exists_mem_model hm hJ (R := fun X ↦
-    TableB P.P P.le (ZFSet.prod P.P (ZFSet.prod grid C)) grid C W X ∧
-    ReadsB ZFSet.omega grid C P.P P.le Q.P Q.le (resSet P Q k) X D (restrict Q.one k) Q.one)
+    TableB P.P P.le (ZFSet.prod P.P (ZFSet.prod natPairs C)) natPairs C W X ∧
+    ReadsB ZFSet.omega natPairs C P.P P.le Q.P Q.le (resSet P Q k) X D (restrict Q.one k) Q.one)
     (by unfold TableB ReadsB; bdef hne) hE h3.sub ⟨tableB_iff.mpr h3, (readsB_iff h).mpr h5⟩
   exact ⟨X, hX, tableB_iff.mp h6, (readsB_iff h).mp h7⟩
 
@@ -228,7 +229,7 @@ theorem exists_reads_one (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk
 theorem Reads.free {bad : ZFSet.{u} → ZFSet.{u} → Prop}
     (hdown : ∀ w w' a, Q.Le w' w → bad w a → bad w' a) (hr : Reads C Q Q k E D p p)
     (hres : ∀ r ∈ Q.P, restrict r k = r)
-    (hD : Table Q grid C W D) (hZ : Demand c Z) (hvp : Q.Le v p)
+    (hD : Table Q natPairs C W D) (hZ : Demand c Z) (hvp : Q.Le v p)
     (hf : Relative.FreeOn Q bad E Z v) : Relative.FreeOn Q bad D Z v := by
   intro w hw z hz a ha
   obtain ⟨e, he, m, hm, rfl⟩ := ZFSet.mem_prod.mp (hZ.sub hz)

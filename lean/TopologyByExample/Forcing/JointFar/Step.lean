@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointFar.Params
 public import TopologyByExample.Forcing.JointFar.Shrink
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.JointFar.Dense
 
@@ -40,10 +41,10 @@ variable {D K O Q R f p q t β γ θ : ZFSet.{u}} {σ : ZFSet.{u} → ZFSet.{u}}
 
 /-- The bounded formula of the theorem on dense sets. -/
 private def CatchB (V : Set ZFSet.{u}) [TransitiveModel V] (k B D p L N R γ β : ZFSet.{u}) : Prop :=
-  ∀ ξ ∈ aleph1In V, (∃ b ∈ reals V, ZFSet.pair β b ∈ B ∧ ZFSet.pair ξ b ∈ k) → ∀ W ∈ reals V,
-    InsideB (reals V) ZFSet.omega R k ξ W → ∃ q ∈ D, ZFSet.pair q p ∈ L ∧ ∀ η ∈ aleph1In V,
+  ∀ ξ ∈ aleph1In V, (∃ b ∈ realsIn V, ZFSet.pair β b ∈ B ∧ ZFSet.pair ξ b ∈ k) → ∀ W ∈ realsIn V,
+    InsideB (realsIn V) ZFSet.omega R k ξ W → ∃ q ∈ D, ZFSet.pair q p ∈ L ∧ ∀ η ∈ aleph1In V,
       ZFSet.pair q η ∈ N → ZFSet.pair p η ∉ N →
-        ZFSet.pair η W ∈ k ∧ ∃ b ∈ reals V, ZFSet.pair γ b ∈ B ∧ ZFSet.pair η b ∈ k
+        ZFSet.pair η W ∈ k ∧ ∃ b ∈ realsIn V, ZFSet.pair γ b ∈ B ∧ ZFSet.pair η b ∈ k
 
 /-- The set of pairs of a condition and one of its ultrafilters belongs to the submodel. -/
 private theorem exists_points (hK : Model V θ K) (hP : jconds V E Z k B ∈ K) :
@@ -52,7 +53,7 @@ private theorem exists_points (hK : Model V θ K) (hP : jconds V E Z k B ∈ K) 
   have h2 := un_mem hK hP
   have h4 := un_mem hK h2
   have h1 := hK.aleph1 hP
-  refine ⟨_, sep_mem_model hK (model_prod_mem hK hP h1) (R := fun x ↦ ∃ q ∈ jconds V E Z k B,
+  refine ⟨_, sep_mem_model hK (Model.prod_mem hK hP h1) (R := fun x ↦ ∃ q ∈ jconds V E Z k B,
     ∃ η ∈ aleph1In V, x = ZFSet.pair q η ∧ ∃ a ∈ un (jconds V E Z k B),
       ∃ c ∈ un (jconds V E Z k B), q = ZFSet.pair a c ∧ ∃ s ∈ un (un (jconds V E Z k B)),
         ∃ b ∈ un (un (jconds V E Z k B)), a = ZFSet.pair s b ∧ η ∈ s) (by bdef hne),
@@ -94,13 +95,13 @@ theorem exists_dense_step (hK : Model V θ K) (hP : jconds V E Z k B ∈ K) (hL 
   have hne : ∃ x, x ∈ K := ⟨_, hP⟩
   have hKω {x} (h : x ∈ aleph1In V) := isOrdinal_aleph1In.isTransitive x h
   obtain ⟨N, hN, hNm⟩ := exists_points hK hP
-  have h11 := model_prod_mem hK h1 h1
+  have h11 := Model.prod_mem hK h1 h1
   let L := S.poset.le
   have hLK : L ∈ K := hL
   let C (x : ZFSet.{u}) : Prop := ∃ R ∈ E, ∃ γ ∈ aleph1In V, ∃ β ∈ aleph1In V,
     ∃ c ∈ ZFSet.prod (aleph1In V) (aleph1In V), c = ZFSet.pair γ β ∧ x = ZFSet.pair R c ∧
       CatchB V k B D p L N R γ β
-  have hdK := sep_mem_model hK (model_prod_mem hK hE h11) (R := C)
+  have hdK := sep_mem_model hK (Model.prod_mem hK hE h11) (R := C)
     (by unfold C CatchB InsideB; bdef hne)
   set d := ZFSet.sep C (ZFSet.prod E (ZFSet.prod (aleph1In V) (aleph1In V)))
   have hdm {R γ β} : ZFSet.pair R (ZFSet.pair γ β) ∈ d ↔ R ∈ E ∧ γ ∈ aleph1In V ∧
@@ -131,9 +132,9 @@ theorem exists_dense_step (hK : Model V θ K) (hP : jconds V E Z k B ∈ K) (hL 
   obtain ⟨-, -, -, hcat⟩ := hdm.mp hcat
   -- a smaller set in the submodel
   obtain ⟨W₂, hW₂, h2, h3⟩ := T.between (co_mem hW) hF hWF
-  obtain ⟨W₂, hW₂K, h⟩ := hK.pick (sep_mem_model hK hr (R := fun W₂ ↦ (∃ C ∈ reals V,
+  obtain ⟨W₂, hW₂K, h⟩ := hK.pick (sep_mem_model hK hr (R := fun W₂ ↦ (∃ C ∈ realsIn V,
     (∀ n ∈ ZFSet.omega.{u}, (n ∈ C → n ∉ W) ∧ (n ∉ W → n ∈ C)) ∧ ZFSet.pair C W₂ ∈ R) ∧
-      InsideB (reals V) ZFSet.omega R k y W₂) (by unfold InsideB; bdef hne))
+      InsideB (realsIn V) ZFSet.omega R k y W₂) (by unfold InsideB; bdef hne))
     ⟨W₂, ZFSet.mem_sep.mpr ⟨hW₂, ⟨_, co_mem hW, fun n hn ↦ ⟨fun h ↦ (mem_co.mp h).2,
       fun h ↦ mem_co.mpr ⟨hn, h⟩⟩, h2⟩, (Setting.inside_iff hW₂).mp ⟨F, hF, hyF, h3⟩⟩⟩
   obtain ⟨hW₂, ⟨C', hC', hCW, h2⟩, h3⟩ := ZFSet.mem_sep.mp h
@@ -142,7 +143,7 @@ theorem exists_dense_step (hK : Model V θ K) (hP : jconds V E Z k B ∈ K) (hL 
   -- the member of the dense set
   obtain ⟨q, hqK, h⟩ := hK.pick (sep_mem_model hK hDK (R := fun q ↦ ZFSet.pair q p ∈ L ∧
     ∀ η ∈ aleph1In V, ZFSet.pair q η ∈ N → ZFSet.pair p η ∉ N → ZFSet.pair η W₂ ∈ k ∧
-      ∃ b ∈ reals V, ZFSet.pair γ b ∈ B ∧ ZFSet.pair η b ∈ k) (by bdef hne))
+      ∃ b ∈ realsIn V, ZFSet.pair γ b ∈ B ∧ ZFSet.pair η b ∈ k) (by bdef hne))
     (let ⟨q, hq, h⟩ := hcat y hy1 ((T.in_apply_iff hβ1).mp hyβ) W₂ hW₂ h3;
       ⟨q, ZFSet.mem_sep.mpr ⟨hq, h⟩⟩)
   obtain ⟨hqD, hqp, h⟩ := ZFSet.mem_sep.mp h
@@ -177,12 +178,12 @@ theorem exists_bound_model (hZK : Z ∈ K) (hR : R ∈ E) (hRK : R ∈ K) (hfK :
   have T := S.setting R hR
   have hF := isFunction_of_isFunc T.seq_func
   obtain ⟨β, hβ, h⟩ := S.exists_bound R hR f (hM.trans hfK) hf
-  let A (z W : ZFSet.{u}) : Prop := ∃ F ∈ reals V, F ∈ z ∧ ∃ C ∈ reals V,
+  let A (z W : ZFSet.{u}) : Prop := ∃ F ∈ realsIn V, F ∈ z ∧ ∃ C ∈ realsIn V,
     (∀ n ∈ ZFSet.omega.{u}, (n ∈ C → n ∉ W) ∧ (n ∉ W → n ∈ C)) ∧ ZFSet.pair C F ∈ R
-  let Q (β : ZFSet.{u}) : Prop := ∀ z ∈ Z, (∃ b ∈ reals V, ZFSet.pair β b ∈ B ∧ b ∈ z) →
-    ∀ γ ∈ aleph1In V, ∃ α ∈ aleph1In V, ∃ W ∈ reals V, ZFSet.pair α W ∈ f ∧ A z W ∧ γ ∈ α
+  let Q (β : ZFSet.{u}) : Prop := ∀ z ∈ Z, (∃ b ∈ realsIn V, ZFSet.pair β b ∈ B ∧ b ∈ z) →
+    ∀ γ ∈ aleph1In V, ∃ α ∈ aleph1In V, ∃ W ∈ realsIn V, ZFSet.pair α W ∈ f ∧ A z W ∧ γ ∈ α
   have hm := sep_mem_model hM h1 (R := Q) (by unfold Q A; bdef hne)
-  have hA {z W : ZFSet.{u}} (hW : W ∈ reals V) : Around V R z W ↔ A z W := by
+  have hA {z W : ZFSet.{u}} (hW : W ∈ realsIn V) : Around V R z W ↔ A z W := by
     refine exists_congr fun F ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
     constructor
     · exact fun h ↦ ⟨_, co_mem hW, fun n hn ↦ ⟨fun h ↦ (mem_co.mp h).2,
@@ -193,7 +194,7 @@ theorem exists_bound_model (hZK : Z ∈ K) (hR : R ∈ E) (hRK : R ∈ K) (hfK :
           (h n (mem_co.mp hn).1).2 (mem_co.mp hn).2⟩
       exact h'
   have hs {β z : ZFSet.{u}} (hβ : β ∈ aleph1In V) :
-      apply B β ∈ z ↔ ∃ b ∈ reals V, ZFSet.pair β b ∈ B ∧ b ∈ z := by
+      apply B β ∈ z ↔ ∃ b ∈ realsIn V, ZFSet.pair β b ∈ B ∧ b ∈ z := by
     constructor
     · exact fun h ↦ ⟨_, T.seq_reals hβ,
         pair_apply_mem hF ((dom_eq_of_isFunc T.seq_func).symm ▸ hβ), h⟩
@@ -209,10 +210,10 @@ theorem exists_bound_model (hZK : Z ∈ K) (hR : R ∈ E) (hRK : R ∈ K) (hfK :
   exact ⟨β', ZFSet.mem_inter.mpr ⟨hβ'K, hβ'⟩, (hiff hβ').mpr h'⟩
 
 /-- A promise is kept after passing to a smaller usable set and a larger index. -/
-theorem refine_promise (hσ : Side V E k B K σ) (hOr : O ∈ reals V) (hO : Usable V E k B K O)
+theorem refine_promise (hσ : Side V E k B K σ) (hOr : O ∈ realsIn V) (hO : Usable V E k B K O)
     (ht : t ∈ indices V E K) (hQ : Q ∈ E) (hQK : Q ∈ K) (hfV : f ∈ V)
     (hb : ∃ β ∈ Model.height V K, ∀ z ∈ Z, apply B β ∈ z → Often V (Around V (σ Q) z) f) :
-    ∃ O' ∈ reals V, Usable V E k B K O' ∧ ∃ t' ∈ indices V E K,
+    ∃ O' ∈ realsIn V, Usable V E k B K O' ∧ ∃ t' ∈ indices V E K,
       (∀ y, IsPoint V E k B K O' t' y → IsPoint V E k B K O t y) ∧
         Often V (fun W ↦ ∀ y, IsPoint V E k B K O' t' y → In k y W) f := by
   obtain ⟨β, hβ, hb⟩ := hb
@@ -223,11 +224,11 @@ theorem refine_promise (hσ : Side V E k B K σ) (hOr : O ∈ reals V) (hO : Usa
     h.mono fun _ _ _ hW h ↦ ⟨hW, fun y hy ↦ h y (hy.mono (fun _ h ↦ h) h2)⟩⟩
 
 /-- A mark is respected after passing to a smaller usable set. -/
-theorem refine_mark (hσ : Side V E k B K σ) (hOr : O ∈ reals V) (hO : Usable V E k B K O)
+theorem refine_mark (hσ : Side V E k B K σ) (hOr : O ∈ realsIn V) (hO : Usable V E k B K O)
     (hQ : Q ∈ E) (hQK : Q ∈ K) :
-    ∃ O' ∈ reals V, Usable V E k B K O' ∧
+    ∃ O' ∈ realsIn V, Usable V E k B K O' ∧
       (∀ y, IsPoint V E k B K O' t y → IsPoint V E k B K O t y) ∧
-        ∃ G ∈ reals V, ∃ b ∈ reals V, Far (σ Q) G b ∧
+        ∃ G ∈ realsIn V, ∃ b ∈ realsIn V, Far (σ Q) G b ∧
           (∃ γ ∈ aleph1In V, AlmostSubset (apply B γ) b) ∧
             ∀ y, IsPoint V E k B K O' t y → In k y G := by
   obtain ⟨G, hG, hu, b, hb, h1, h2⟩ := S.exists_usable_apart hK hσ hOr hO hQ hQK

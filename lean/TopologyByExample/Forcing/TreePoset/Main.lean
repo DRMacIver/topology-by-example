@@ -190,7 +190,7 @@ theorem Fusable.exists_free_extension (hfu : Fusable P) (hK : Model V θ K) (hP 
   have hsK : s ∈ K := model_cut_mem hK hFs hBf hBT hαK
   let Z := ZFSet.sep (fun z ↦ ∃ β t, z = ZFSet.pair β t ∧ Bad D (ZFSet.pair a F) α s β t)
     (ZFSet.prod (aleph1In V) (fins V))
-  have hZK : Z ∈ K := hK.sep (model_prod_mem hK h1K hFK) pureDelta0_bad
+  have hZK : Z ∈ K := hK.sep (Model.prod_mem hK h1K hFK) pureDelta0_bad
     [D, ZFSet.pair a F, α, s] (by simp [hDK, hpK, hαK, hsK]) fun _ _ ↦ Iff.rfl
   have hZ {β t} : ZFSet.pair β t ∈ Z ↔ (β ∈ aleph1In V ∧ t ∈ fins V) ∧
       Bad D (ZFSet.pair a F) α s β t := by

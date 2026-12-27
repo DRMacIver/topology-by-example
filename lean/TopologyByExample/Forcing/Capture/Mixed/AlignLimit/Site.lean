@@ -73,27 +73,6 @@ theorem duties (hu : s₀.Common i) (hg : IsGeneric (Λ.hor hu.mem) G) (hl : Lim
   rw [CaptureNoNew.old_here hg hs]
   exact fun _ h ↦ (ZFSet.mem_inter.mp h).1
 
-/-- A list of dense traces with an internal graph. -/
-theorem enumerate (hz : Z ∈ V) (hc : IsCountableIn V Z) (ha : a ∈ Z) :
-    ∃ D : ℕ → ZFSet.{u}, Series V D ∧ (∀ n, D n ∈ Z) ∧ ∀ z ∈ Z, ∃ n, D n = z := by
-  obtain ⟨f, hf, hv⟩ := hasSurjectionIn_of_hasInjectionIn hz omega_mem ha hc
-  have hn := isFunction_of_isFunc hv.1
-  let D n := apply f (zfNat n)
-  refine ⟨D, ?_, fun n ↦ apply_mem_codomain hv.1 (zfNat_mem_omega n), ?_⟩
-  · refine ⟨_, hf, fun z ↦ ⟨?_, ?_⟩⟩
-    · intro h
-      obtain ⟨k, v, rfl⟩ := hn.1 _ h
-      have hk := mem_dom.mpr ⟨_, h⟩
-      rw [dom_eq_of_isFunc hv.1] at hk
-      obtain ⟨n, rfl⟩ := mem_omega_iff.mp hk
-      exact ⟨n, congrArg _ (apply_eq_of_mem hn h).symm⟩
-    rintro ⟨n, rfl⟩
-    exact pair_apply_mem hn ((dom_eq_of_isFunc hv.1).symm ▸ zfNat_mem_omega n)
-  intro z h
-  obtain ⟨k, hk, h'⟩ := hv.2 _ h
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hk
-  exact ⟨n, apply_eq_of_mem hn h'⟩
-
 /-- Data for the alignment induction at a common limit. -/
 structure Site (s₀ : Setup Λ X) where
   /-- The common endpoint. -/
@@ -157,7 +136,7 @@ abbrev g₀ := s₀.image s.here
 
 /-- The complete cut corresponding to the supremum. -/
 theorem system_cut :
-    Cut (later (V := s.world.carrier) (W := (Λ.world s.hg).carrier) s.ambient
+    Cut (ForcingPoset.over (V := s.world.carrier) (W := (Λ.world s.hg).carrier) s.ambient
       ((Λ.cut s.hσ s.endpoint.mem s.le).extension s.G)) (Λ.order s.hg) := by
   have h := CaptureNoNew.between (Λ.old_live s.hg s.hσ s.le) (Λ.live s.hg)
     s.hσ s.endpoint.mem s.le
@@ -192,7 +171,7 @@ abbrev far (n : ℕ) := Λ.old s.hg (s.common n).mem (s.below n)
 
 /-- The two readings are identical. -/
 theorem unchanged (n : ℕ) :
-    s.far n = later (V := s.world.carrier) (W := (Λ.world s.hg).carrier) (s.old n)
+    s.far n = ForcingPoset.over (V := s.world.carrier) (W := (Λ.world s.hg).carrier) (s.old n)
       ((Λ.cut s.hσ s.endpoint.mem s.le).extension s.G) :=
   CaptureNoNew.old_before s.hg (s.common n).mem s.hσ (s.inside n) s.le (s.below n)
 

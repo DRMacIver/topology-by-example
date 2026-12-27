@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Density
 public import TopologyByExample.Forcing.Model.FunctionValues
 
@@ -53,19 +54,19 @@ private theorem coordinate_map (hd : D ∈ M)
     hg _ _ (pair_apply_mem_of_isFunc hgf hi) _ (mem_ran.mpr ⟨i, pair_apply_mem_of_isFunc hff hi⟩)
       (pair_apply_mem_of_isFunc hff hi)⟩
 
-private theorem support_small (hd : D ∈ M) (hs : Small M D)
+private theorem support_small (hd : D ∈ M) (hs : SmallIn M D)
     (hf : F ∈ funsIn M D (antichainsIn M (Add M))) :
-    support F ∈ M ∧ Small M (support F) := by
+    support F ∈ M ∧ SmallIn M (support F) := by
   have hk : aleph2In M ∈ M := aleph2In_mem
   obtain ⟨hfm, hff⟩ := (mem_funsIn hd (antichainsIn_mem (Add M))).mp hf
   obtain ⟨g, hgm, hgf, hg⟩ := coordinate_map hd hf
   have hm : support F ∈ M := coordinates_mem (sUnion_mem (ran_mem hfm))
-  have hr : Small M (ZFSet.sUnion (ran g)) := by
-    refine hasInjectionIn_sUnion_of_aleph1 (ran_mem hgm) (hs.range hd hgm hgf) ?_
+  have hr : SmallIn M (ZFSet.sUnion (ran g)) := by
+    refine hasInjectionIn_sUnion_of_aleph1 (ran_mem hgm) (smallIn_ran hs hd hgm hgf) ?_
     intro Y hy
     obtain ⟨i, hi, rfl⟩ := (range_iff hgf).mp hy
     obtain ⟨hY, _, hc⟩ := (mem_cntSubsetsIn hk).mp (apply_mem_codomain hgf hi)
-    exact small_of_countable hY hc
+    exact smallIn_of_isCountableIn hY hc
   refine ⟨hm, hasInjectionIn_trans hm (sUnion_mem (ran_mem hgm)) aleph1In_mem
     (hasInjectionIn_of_subset hm ?_) hr⟩
   intro x hx
@@ -76,7 +77,7 @@ private theorem support_small (hd : D ∈ M) (hs : Small M D)
   exact mem_coordinates.mpr ⟨p, hpi, m, b, h⟩
 
 /-- Reserve distinct Cohen coordinates disjoint from all witnesses of a small nice name. -/
-theorem exists_fresh_coordinates (hd : D ∈ M) (hs : Small M D)
+theorem exists_fresh_coordinates (hd : D ∈ M) (hs : SmallIn M D)
     (hf : F ∈ funsIn M D (antichainsIn M (Add M))) :
     ∃ j ∈ M, IsInjection (aleph1In M) (aleph2In M) j ∧
       ∀ a ∈ aleph1In M, apply j a ∉ support F := by
@@ -89,7 +90,7 @@ theorem exists_fresh_coordinates (hd : D ∈ M) (hs : Small M D)
     intro hc
     refine not_hasInjectionIn_aleph2In_aleph1In
       (hasInjectionIn_trans hk (union_mem hb hm) h₁ (hasInjectionIn_of_subset hk ?_)
-        (hasInjectionIn_union_aleph1 hb hm (small_of_countable hb hc) hsmall))
+        (hasInjectionIn_union_aleph1 hb hm (smallIn_of_isCountableIn hb hc) hsmall))
     intro x hx
     exact ZFSet.mem_union.mpr (or_iff_not_imp_right.mpr fun hn ↦ ZFSet.mem_sdiff.mpr ⟨hx, hn⟩)
   obtain ⟨j, hj, hi⟩ := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hb omega_mem hbig

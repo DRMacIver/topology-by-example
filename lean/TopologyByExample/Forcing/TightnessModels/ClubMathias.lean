@@ -49,13 +49,6 @@ namespace LevelCoding
 
 variable {M : CTM.{u}} {F : SplittingPoset M} {A B : CSIterSpec M (aleph2In M.carrier)}
 
-/-- Two iterations can be mixed at the stages without a task. -/
-theorem isLocalizing_mix {E : ZFSet.{u}} (hE : E ∈ M.carrier) (hA : F.IsLocalizing A)
-    (hB : F.IsLocalizing B) : F.IsLocalizing (mix A B hE) where
-  pic := supplies_mix _ hA.pic hB.pic
-  localizes := supplies_mix _ hA.localizes hB.localizes
-  small := .mix _ hA.small hB.small
-
 /-- Mathias forcing can be used at the stages without a task. -/
 theorem isLocalizing_mathias : F.IsLocalizing (mathiasIterSpec M) where
   pic := supplies_mathias.mono fun _ _ h ↦ h ▸ isPicIn_mathias
@@ -94,7 +87,7 @@ theorem exists_qSet_mathias_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
   have hE := markedStages_mem (M := M) hb'
   let W := mix (mathiasIterSpec M) (laverIterSpec M) hE
   have hR := isLocalizing_withClubs K hσ hs hb' h𝒲 h𝓑
-    (isLocalizing_mix hE isLocalizing_mathias (isLocalizing_laver F))
+    (SplittingPoset.IsLocalizing.mix hE isLocalizing_mathias (isLocalizing_laver F))
   let Ψ (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
     ∀ hN : M.carrier ⊆ N.carrier, IsClubIterand F K N hN Q ∨ Q = mathiasPoset N.carrier
   have hRI : Supplies (withClubs K hσ hs hb' W) Ψ := supplies_withClubs K hσ hs hb'

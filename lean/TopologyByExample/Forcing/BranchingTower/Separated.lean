@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.Definability.Choice
@@ -44,9 +45,6 @@ def Separated (I A P : ZFSet.{u}) : Prop :=
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y P θ N ν : ZFSet.{u}}
 
-/-- The section of `P` at `n`. -/
-def sec (P n : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun k ↦ ZFSet.pair n k ∈ P) ZFSet.omega
-
 /-- An elementary submodel is closed under the Boolean operations used here. -/
 private theorem step_mem (hm : Model V θ N) {a b : ZFSet.{u}} (ha : a ∈ N) (hb : b ∈ N) :
     ZFSet.sep (fun k ↦ k ∈ a ∨ k ∈ b) ZFSet.omega ∈ N ∧
@@ -57,10 +55,6 @@ private theorem step_mem (hm : Model V θ N) {a b : ZFSet.{u}} (ha : a ∈ N) (h
       ((PureDelta0.mem 0 1).or (PureDelta0.mem 0 2)) _ hl fun _ _ ↦ Iff.rfl,
     elemSubmodel_sep_mem_of_pureDelta0 hm.mem hm.regular hm.omega hm.elem hωN
       ((PureDelta0.mem 0 1).and (PureDelta0.mem 0 2).not) _ hl fun _ _ ↦ Iff.rfl⟩
-
-/-- The members of a section. -/
-theorem mem_sec {n k : ZFSet.{u}} : k ∈ sec P n ↔ k ∈ ZFSet.omega ∧ ZFSet.pair n k ∈ P :=
-  ZFSet.mem_sep
 
 /-- The guess for the indices with number less than `a`: the number `k` belongs to it if, for the
 last index `l` in the enumeration `h` such that the set chosen for `l` by `s` contains `k`, we have
@@ -101,7 +95,7 @@ private theorem guess_mem (hm : Model V θ N) (hPN : P ∈ N) {j h s : ZFSet.{u}
       obtain ⟨n, hn, hln⟩ : ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair l n ∈ s :=
         ⟨_, apply_mem_codomain hs hl, pair_apply_mem (isFunction_of_isFunc hs)
           ((dom_eq_of_isFunc hs).symm ▸ hl)⟩
-      have hsec : sec P n ∈ N := hm.section_mem hωN hPN (hnN hn)
+      have hsec : natSection P n ∈ N := hm.section_mem hωN hPN (hnN hn)
       have hd := (step_mem hm ih hsec).2
       have hold {k} (hk : k ∈ ZFSet.omega) (hkn : ZFSet.pair n k ∉ P) :
           k ∈ guess P Y j h s (zfNat (a + 1)) ↔ k ∈ guess P Y j h s (zfNat a) := by
@@ -141,24 +135,24 @@ private theorem guess_mem (hm : Model V θ N) (hPN : P ∈ N) {j h s : ZFSet.{u}
         · intro h'
           have hk := (ZFSet.mem_sep.mp h').1
           by_cases hkn : ZFSet.pair n k ∈ P
-          · exact ZFSet.mem_sep.mpr ⟨hk, .inr (mem_sec.mpr ⟨hk, hkn⟩)⟩
+          · exact ZFSet.mem_sep.mpr ⟨hk, .inr (mem_natSection.mpr ⟨hk, hkn⟩)⟩
           · exact ZFSet.mem_sep.mpr ⟨hk, .inl (ZFSet.mem_sep.mpr ⟨hk, (hold hk hkn).mp h',
-              fun h ↦ hkn (mem_sec.mp h).2⟩)⟩
+              fun h ↦ hkn (mem_natSection.mp h).2⟩)⟩
         · intro h'
           obtain ⟨hk, h' | h'⟩ := ZFSet.mem_sep.mp h'
           · obtain ⟨-, h₁, h₂⟩ := ZFSet.mem_sep.mp h'
-            exact (hold hk fun h ↦ h₂ (mem_sec.mpr ⟨hk, h⟩)).mpr h₁
-          · exact (hnew hk (mem_sec.mp h').2).mpr hY
+            exact (hold hk fun h ↦ h₂ (mem_natSection.mpr ⟨hk, h⟩)).mpr h₁
+          · exact (hnew hk (mem_natSection.mp h').2).mpr hY
       · convert hd using 1
         ext k
         constructor
         · intro h'
           have hk := (ZFSet.mem_sep.mp h').1
           have hkn : ZFSet.pair n k ∉ P := fun h ↦ hY ((hnew hk h).mp h')
-          exact ZFSet.mem_sep.mpr ⟨hk, (hold hk hkn).mp h', fun h ↦ hkn (mem_sec.mp h).2⟩
+          exact ZFSet.mem_sep.mpr ⟨hk, (hold hk hkn).mp h', fun h ↦ hkn (mem_natSection.mp h).2⟩
         · intro h'
           obtain ⟨hk, h₁, h₂⟩ := ZFSet.mem_sep.mp h'
-          exact (hold hk fun h ↦ h₂ (mem_sec.mpr ⟨hk, h⟩)).mpr h₁
+          exact (hold hk fun h ↦ h₂ (mem_natSection.mpr ⟨hk, h⟩)).mpr h₁
     · convert ih using 1
       ext k
       constructor

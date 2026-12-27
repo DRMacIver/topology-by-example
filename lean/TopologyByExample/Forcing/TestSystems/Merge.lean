@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Selection
 
 /-!
@@ -76,9 +77,9 @@ variable {B : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- **Names of double sequences are bounded by names of sequences.** -/
 theorem exists_merged (hm : Model V θ N) (hPN : Has N P) (hT : T.Mem N) (hRN : R ∈ N) (hON : O ∈ N)
-    (hJN : J ∈ N) (hJ : MergesR T R O J) (hρ : ρ ∈ R) (hH : Table P grid T.A (wide T.A ρ) H)
+    (hJN : J ∈ N) (hJ : MergesR T R O J) (hρ : ρ ∈ R) (hH : Table P natPairs T.A (wide T.A ρ) H)
     (hHN : H ∈ N) : ∃ ρ' ∈ R, ∃ K ∈ N, ∃ k : ℕ, Table P ZFSet.omega T.A ρ' K ∧
-      ∀ u, ∀ m ≥ k, ∀ b, ZFSet.pair u (ZFSet.pair (zfNat m) b) ∈ K → ∀ y ∈ grid,
+      ∀ u, ∀ m ≥ k, ∀ b, ZFSet.pair u (ZFSet.pair (zfNat m) b) ∈ K → ∀ y ∈ natPairs,
         ZFSet.pair (zfNat m) y ∈ J →
           ∃ a ∈ T.A, ZFSet.pair u (ZFSet.pair y a) ∈ H ∧ ZFSet.pair a b ∈ O := by
   classical
@@ -86,7 +87,7 @@ theorem exists_merged (hm : Model V θ N) (hPN : Has N P) (hT : T.Mem N) (hRN : 
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hg := grid_in hm hPN
   have hA := hT.A
-  have hωA := prod_in hm hω hA
+  have hωA := Model.prod_mem hm hω hA
   obtain ⟨hPc, hPo⟩ := hPN
   obtain ⟨ρ', hρ', k, hdef, hmerge⟩ := hJ.merge ρ hρ
   have hkN : zfNat k ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 hne
@@ -99,7 +100,7 @@ theorem exists_merged (hm : Model V θ N) (hPN : Has N P) (hT : T.Mem N) (hRN : 
   have hJV := hm.trans hJN
   have hgV := hm.trans hg
   obtain ⟨K, hK, h1, h2⟩ := exists_table (P := P) (W := ρ') (omega_mem (M := V)) hAV
-    (R := fun u m b ↦ ZFSet.pair m b ∈ ρ' ∧ (m ∉ zfNat k → ∀ y ∈ grid, ZFSet.pair m y ∈ J →
+    (R := fun u m b ↦ ZFSet.pair m b ∈ ρ' ∧ (m ∉ zfNat k → ∀ y ∈ natPairs, ZFSet.pair m y ∈ J →
       ∃ a ∈ T.A, ZFSet.pair u (ZFSet.pair y a) ∈ H ∧ ZFSet.pair a b ∈ O))
     (by zfdef) (fun _ _ _ h ↦ h.1) fun s hs m hm' ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
@@ -123,13 +124,14 @@ theorem exists_merged (hm : Model V θ N) (hPN : Has N P) (hT : T.Mem N) (hRN : 
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact ⟨_, (hg' (hl i n h)).1, (hg' (hl i n h)).2, h2 i n h⟩
   -- Choose the rate and the table in the submodel.
-  obtain ⟨K, hK, σ, hσ, h3, h4⟩ := exists_mem_model hm (prod_in hm hPc hωA) (R := fun K ↦ ∃ σ ∈ R,
+  obtain ⟨K, hK, σ, hσ, h3, h4⟩ := exists_mem_model hm (Model.prod_mem hm hPc hωA) (R :=
+    fun K ↦ ∃ σ ∈ R,
     TableB P.P P.le (ZFSet.prod P.P (ZFSet.prod ZFSet.omega T.A)) ZFSet.omega T.A σ K ∧
     ∀ u ∈ P.P, ∀ m ∈ ZFSet.omega, ∀ b ∈ T.A, ZFSet.pair u (ZFSet.pair m b) ∈ K →
-      m ∉ zfNat k → ∀ y ∈ grid, ZFSet.pair m y ∈ J →
+      m ∉ zfNat k → ∀ y ∈ natPairs, ZFSet.pair m y ∈ J →
         ∃ a ∈ T.A, ZFSet.pair u (ZFSet.pair y a) ∈ H ∧ ZFSet.pair a b ∈ O)
     (by
-      have := prod_in hm hPc hωA
+      have := Model.prod_mem hm hPc hωA
       unfold TableB
       bdef hne) hK h1.sub ⟨ρ', hρ', tableB_iff.mpr h1, fun u _ m _ b _ h hk y hy hy' ↦ by
         obtain ⟨v, h5, -, h6⟩ := h2 u m b h

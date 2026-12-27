@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.NarrowColumns.Tree
 public import TopologyByExample.Forcing.NarrowSplitting.Reaping
 public import TopologyByExample.Forcing.SmallSplitting.PairRow
 import TopologyByExample.Forcing.CreatureTower.Covering
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # A last extension by a Souslin tree
@@ -52,7 +53,7 @@ theorem tree_values (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   have h3 := aleph3In_mem (M := M.carrier)
   have hw := omega_mem (M := M.carrier)
   have hi : HasInjectionIn M.carrier S (aleph3In M.carrier) :=
-    hasInjectionIn_trans hS h1 h3 (souslinTree_small hS hT) (hasInjectionIn_of_subset h1
+    hasInjectionIn_trans hS h1 h3 (hT.hasInjectionIn_aleph1 hS) (hasInjectionIn_of_subset h1
       (isOrdinal_aleph3In.isTransitive _ (alephNatIn_mem_of_lt (m := 1) (n := 3) (by decide))))
   have hp' := preserve_power (hasInjectionIn_trans (powersetIn_mem aleph2In_mem)
     (powersetIn_mem hw) h3 hp hc.2) hcc hi hG

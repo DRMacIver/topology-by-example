@@ -42,6 +42,7 @@ public import TopologyByExample.Forcing.Proper.HThetaTruth
 public import TopologyByExample.Forcing.Proper.IsomorphicSubmodels
 public import TopologyByExample.Forcing.Proper.SkolemHullFamily
 public import TopologyByExample.Forcing.Sequence.Append
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Iteration.SequenceIterands
@@ -348,8 +349,8 @@ theorem laverReal_mem_omegaFunsIn (M : CTM.{u}) {G : Set ZFSet.{u}}
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨t, htT, hst, hmt⟩ := laver_exists_ext_length hT hs m
       obtain ⟨hSubT, hSubSt⟩ := isLaverTree_laverSubtree hT hs htT hst
-      exact ⟨laverSubtree T t, ZFSet.mem_sep.mpr ⟨mem_laverP.mpr hSubT, t, hSubSt.1, hSubSt, hmt⟩,
-        laverPoset_le_iff.mpr ⟨hSubT, hT, laverSubtree_subset T t⟩⟩
+      exact ⟨subtreeAt T t, ZFSet.mem_sep.mpr ⟨mem_laverP.mpr hSubT, t, hSubSt.1, hSubSt, hmt⟩,
+        laverPoset_le_iff.mpr ⟨hSubT, hT, subtreeAt_subset⟩⟩
     obtain ⟨T, hTG, hTDn⟩ := hG.meets_dense Dn hDnM hDnDense
     obtain ⟨hTP, s, hsT, hSt, hns⟩ := ZFSet.mem_sep.mp hTDn
     have hsFin := (mem_laverP.mp hTP).2.1 hsT

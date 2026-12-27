@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 public import TopologyByExample.Forcing.MeasuredModel.Borel
 public import TopologyByExample.Forcing.MeasuredModel.Ground
 public import TopologyByExample.Forcing.MeasuredQSet.Splitting
@@ -167,7 +168,7 @@ theorem exists_points_step (hK : KeepsPoints M D) {s : ZFSet.{u}}
   · rw [poset_eq hF hMN hd hg] at hpw ⊢
     exact oneStepR_mono (hp N hMN h1 l hl hreg h1' hd hg hpw k y hk hy) fst_mem
   · exact oneStepR_point_pair (hasLaverProperty_of_totallyProper
-      (PartitionQSet.totallyProper_souslinTree hT hTS)) hpr hy (hMN hl) hreg h1'
+      (FarRelationRows.totallyProper_souslinTree hT hTS)) hpr hy (hMN hl) hreg h1'
   · exact oneStepR_point_pair (hasLaverProperty_of_totallyProper (totallyProper_onePoint _)) hpr hy
       (hMN hl) hreg h1'
 

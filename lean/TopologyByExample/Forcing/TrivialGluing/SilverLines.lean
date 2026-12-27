@@ -34,7 +34,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit PartitionForcing Silver
-open ProperIteration (prod_mem_submodel)
 
 variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V] (hV : M.carrier ⊆ V)
   {f g p q r s t d i n x F D C Ω B X : ZFSet.{u}}
@@ -338,20 +337,6 @@ private theorem fusing_silver :
           (mem_silver hV).mp (h s hs).1, fun z hz ↦ ?_⟩⟩
       exact ZFSet.mem_union.mpr ((ZFSet.mem_union.mp hz).imp_left (hqr ·))
 
-/-- The finite subsets of a set of a model are the same in all larger models. -/
-private theorem finSubsets_eq {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    (h : V ⊆ W) {A : ZFSet.{u}} (hA : A ∈ V) : finSubsetsIn W A = finSubsetsIn V A := by
-  ext F
-  rw [mem_finSubsetsIn hA, mem_finSubsetsIn (h hA)]
-  constructor
-  · rintro ⟨-, hFA, hF⟩
-    have hfin : {x | x ∈ F}.Finite := hF.finite
-    obtain ⟨F', hF', he⟩ := finite_mem hfin fun x hx ↦ TransitiveModel.trans hA (hFA hx)
-    obtain rfl : F' = F := ZFSet.ext he
-    exact ⟨hF', hFA, isFiniteIn_of_finite hF' hfin⟩
-  · rintro ⟨hFV, hFA, hF⟩
-    exact ⟨h hFV, hFA, isFiniteIn_of_finite (h hFV) hF.finite⟩
-
 /-- **Silver forcing** has the one-step preservation property for lines, for each parameter `X`
 such that suitable submodels containing `X` contain the set of finite sets of cells. -/
 theorem preservesLines_silver {W : CTM.{u}} (hW : M.carrier ⊆ W.carrier)
@@ -363,9 +348,9 @@ theorem preservesLines_silver {W : CTM.{u}} (hW : M.carrier ⊆ W.carrier)
   have hω := A.omega
   have hI := hX θ N A hXN
   have h2 : zfNat.{u} 2 ∈ N := A.nat 2
-  have hPP := prod_mem_submodel hm hP hP
-  refine ⟨sep_mem_model hm (prod_mem_submodel hm hω hl) (by bdef hne),
-    sep_mem_model hm (prod_mem_submodel hm hI hPP) (by bdef hne), hI, fun t ht ↦ ?_⟩
+  have hPP := Model.prod_mem hm hP hP
+  refine ⟨sep_mem_model hm (Model.prod_mem hm hω hl) (by bdef hne),
+    sep_mem_model hm (Model.prod_mem hm hI hPP) (by bdef hne), hI, fun t ht ↦ ?_⟩
   obtain ⟨-, htc, hfin⟩ := (mem_finSubsetsIn cells_mem).mp ht
   refine mem_of_finite hm hne hfin.finite fun z hz ↦ ?_
   obtain ⟨i, hi, b, hb, rfl⟩ := ZFSet.mem_prod.mp (htc hz)
@@ -389,7 +374,7 @@ theorem exists_lines_silver (hCH : CHIn M.carrier) {Y : ZFSet.{u}} (hY : Y ∈ M
         (hX W θ N hm hN)
   refine ⟨C, B, A, e, X, L, fun {W} hW ↦ preservesLines_silver hW fun θ N hm hN ↦ ?_,
     fun W _ θ N hm hN ↦ (hp W θ N hm hN).2⟩
-  rw [finSubsets_eq hW cells_mem]
+  rw [finSubsetsIn_eq_of_subset hW cells_mem]
   exact (hp W.carrier θ N hm hN).1
 
 end TopologyByExample.Forcing.PartitionTight

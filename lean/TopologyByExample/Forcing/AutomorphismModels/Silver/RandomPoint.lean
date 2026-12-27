@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.Coded
 public import TopologyByExample.Forcing.PointKept.OneStep
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 import TopologyByExample.Forcing.AutomorphismModels.Silver.RandomLists
 import TopologyByExample.Forcing.TestSystems.Names
@@ -145,7 +146,7 @@ private theorem goodAt (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
 
 /-- The rows of a table of names of double sequences. -/
 private theorem table_row {T : TestSystem.{u}} {Q : ForcingPoset W.carrier} {Y : ZFSet.{u}}
-    (hD : Table Q grid T.A Y D) {e : ℕ}
+    (hD : Table Q natPairs T.A Y D) {e : ℕ}
     (hY : ∀ m a, ZFSet.pair (ZFSet.pair (zfNat e) m) a ∈ Y → ZFSet.pair m a ∈ ρ) :
     Table Q ZFSet.omega T.A ρ (row Q.P T.A D (zfNat e)) := by
   have hm {p m a : ZFSet.{u}} := mem_row (p := p) (m := m) (a := a) (e := zfNat e) hD.sub
@@ -178,10 +179,10 @@ theorem oneStepR_randomTrees (hy : {i | y i = true} ∈ reals W.carrier)
   have hAN := hTN.A
   have hω := hm.omega
   have hgr := grid_in hm₀ hPN
-  have hoA := prod_in hm₀ hω hAN
+  have hoA := Model.prod_mem hm₀ hω hAN
   have hrow (e : ℕ) : row (randomTrees W.carrier).P (pointSystem.{u} y).A D (zfNat e) ∈ N := by
     have he := hm.nat e
-    exact sep_mem_model hm₀ (prod_in hm₀ hP hoA) (by bdef hne)
+    exact sep_mem_model hm₀ (Model.prod_mem hm₀ hP hoA) (by bdef hne)
   have hr (i : ℕ) : apply r (zfNat i) ∈ (randomTrees W.carrier).P := (hint.below i).mem_left
   choose σ hσ hσY using fun e : ℕ ↦ hYR _ (zfNat_mem_omega e)
   choose E v hR hE using fun e ↦

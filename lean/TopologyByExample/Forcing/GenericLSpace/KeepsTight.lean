@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
+public import TopologyByExample.Forcing.Poset.Meets
 import TopologyByExample.Forcing.SouslinFree.Preserve
 
 /-!

@@ -132,7 +132,7 @@ theorem _root_.TopologyByExample.Forcing.NamedOrder.IsCopy.inSubmodels
     obtain ⟨s, hs, t, ht, rfl, -⟩ := h
     exact ZFSet.pair_mem_prod.mpr ⟨hs, ht⟩
   rw [he]
-  exact sep_mem_model hm (prod_mem_submodel hm hQN hQN) (by bdef hne)
+  exact sep_mem_model hm (Model.prod_mem hm hQN hQN) (by bdef hne)
 
 section Parameters
 

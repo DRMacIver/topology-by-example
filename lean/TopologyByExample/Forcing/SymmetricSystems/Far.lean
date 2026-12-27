@@ -96,26 +96,6 @@ structure FarFamily (V : Set ZFSet.{u}) [TransitiveModel V] where
 
 /-! ### Ultrafilters -/
 
-theorem _root_.TopologyByExample.IndependentSplitting.IsUltrafilterIn.omega_mem' {U : ZFSet.{u}}
-    (hU : IsUltrafilterIn V U) : ZFSet.omega ∈ U := by
-  rcases hU.ultra _ omega_mem fun _ h ↦ h with h | h
-  · exact h
-  · obtain ⟨j, -, -, hj⟩ := hU.often _ h ∅ ZFSet.omega_zero
-    exact ((ZFSet.mem_sdiff.mp hj).2 (ZFSet.mem_sdiff.mp hj).1).elim
-
-/-- A finite family of members of an ultrafilter has a member of the ultrafilter below it. -/
-theorem _root_.TopologyByExample.IndependentSplitting.IsUltrafilterIn.exists_finite
-    {U : ZFSet.{u}} (hU : IsUltrafilterIn V U) {L : Set ZFSet.{u}} (hL : L.Finite)
-    {F : ZFSet.{u} → ZFSet.{u}} (hF : ∀ ξ ∈ L, F ξ ∈ U) : ∃ E ∈ U, ∀ ξ ∈ L, E ⊆ F ξ := by
-  induction L, hL using Set.Finite.induction_on with
-  | empty => exact ⟨_, hU.omega_mem', fun _ h ↦ h.elim⟩
-  | @insert x s _ _ ih =>
-    obtain ⟨E, hE, h⟩ := ih fun ξ hξ ↦ hF ξ (.inr hξ)
-    refine ⟨E ∩ F x, hU.inter _ hE _ (hF x (.inl rfl)), fun ξ hξ z hz ↦ ?_⟩
-    obtain ⟨hz, hz'⟩ := ZFSet.mem_inter.mp hz
-    rcases hξ with rfl | hξ
-    exacts [hz', h ξ hξ hz]
-
 private def Ult (p w y : ZFSet.{u}) : Prop :=
   (∀ A ∈ y, ∀ m ∈ w, ∃ j ∈ w, m ∈ j ∧ j ∈ A) ∧
     (∀ A ∈ y, ∀ B ∈ y, ∃ C ∈ y, ∀ n ∈ C, n ∈ A ∧ n ∈ B) ∧
@@ -412,7 +392,7 @@ theorem isFreeSequenceOn {L : Set ZFSet.{u}} {A B : ZFSet.{u}}
   isFreeSequenceOn_of_filters hA hB hR fun η hη ↦
     let ⟨x, hx, h⟩ := h η hη
     have hu := Q.ultra x hx
-    ⟨(· ∈ Q.val x), (hu.exists_finite Set.finite_empty (F := id) fun _ h ↦ h.elim).elim
+    ⟨(· ∈ Q.val x), (hu.exists_subset Set.finite_empty (Y := id) fun _ h ↦ h.elim).elim
       fun _ hE ↦ hu.upward _ hE.1 _ omega_mem (fun _ h ↦ h)
         ((mem_powersetIn omega_mem).mp (Q.pow_of_mem hx hE.1)).2, fun h h' ↦ hu.inter _ h _ h',
       fun h ↦ let ⟨n, hn, _, h⟩ := hu.often _ h ∅ ZFSet.omega_zero; ⟨n, hn, h⟩, h⟩

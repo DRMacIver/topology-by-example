@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.LargeMASplitting.Cohen
 public import TopologyByExample.Forcing.SmallSplitting.ManySplit
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -175,7 +176,7 @@ theorem manySplitIn (hH : ∀ α₀ ∈ lmaLambda M.carrier,
     ccc_aleph1In_eq M P (lmaIter_hasCCC M hB hF _ hLs) hG
   have up {a b : ZFSet.{u}} (h : HasInjectionIn M.carrier a b) : HasInjectionIn N a b :=
     let ⟨f, hf, h⟩ := h; ⟨f, hsub hf, h⟩
-  have hs' {T : ZFSet.{u}} (h : IsSmall M.carrier T) : IsSmall N T := by
+  have hs' {T : ZFSet.{u}} (h : SmallIn M.carrier T) : SmallIn N T := by
     change HasInjectionIn N T (aleph1In N)
     rw [h1']
     exact up h
@@ -267,8 +268,8 @@ theorem manySplitIn (hH : ∀ α₀ ∈ lmaLambda M.carrier,
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact h
     have hTS : T ⊆ S' := ZFSet.sep_subset
-    have hTs : IsSmall M.carrier T := by
-      refine isSmall_tails M (nar hW₀ (.inl rfl)) hW₀ (nar hW₁ (.inr rfl)) hW₁ hX hT
+    have hTs : SmallIn M.carrier T := by
+      refine smallIn_tails M (nar hW₀ (.inl rfl)) hW₀ (nar hW₁ (.inr rfl)) hW₁ hX hT
         (fun _ h ↦ hS'S (hTS h)) (fun _ h ↦ (hSp _ (hS'S (hTS h))).1) (fun ξ hξ ↦ ?_) hleV
       obtain ⟨-, k, hk, Z, hZ, he, p, hp, hg⟩ := ZFSet.mem_sep.mp hξ
       have hZs := ((mem_powersetIn hprod).mp hZ).2

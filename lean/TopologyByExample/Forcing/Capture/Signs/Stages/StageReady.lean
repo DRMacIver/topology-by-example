@@ -74,11 +74,6 @@ variable {hj : j ∈ aleph2In M.carrier} {hg : IsGeneric (prep (trans aleph2In_m
   {L : LabelBook c e s.iter T} {a : GoodModel M (trans aleph2In_mem hj) hg θ}
   (b : BookModel hj s L a)
 
-/-- The ground part of a good model is contained in it. -/
-theorem _root_.TopologyByExample.Forcing.GuidedIter.GoodModel.ground_sub {D x : ZFSet.{u}}
-    {hD : D ∈ M.carrier} {hg : IsGeneric (prep hD true) G} (a : GoodModel M hD hg θ)
-    (hx : x ∈ a.K₀) : x ∈ a.K := ((a.inter_ground x).mpr hx).1
-
 /-- The entries of conditions form a set in the model. -/
 theorem _root_.TopologyByExample.Forcing.GuidedIter.GoodModel.entries_mem {D : ZFSet.{u}}
     {hD : D ∈ M.carrier} {hg : IsGeneric (prep hD true) G} (a : GoodModel M hD hg θ) :
@@ -91,7 +86,7 @@ include b
 theorem stage (hi : i ∈ a.K₀) (hij : i ⊆ j)
     (I : (widePlan hg (isOrdinal_aleph2In.mem hj)).Iter f i) : ForcingModel I.poset θ a.K := by
   have h := b.forcing
-  have hiK := a.ground_sub hi
+  have hiK := a.ground hi
   have hE := a.entries_mem
   have hsub : I.poset.P ⊆ s.iter.poset.P := fun p hp ↦
     s.iter.mem_iff.mpr ((I.mem_iff.mp hp).mono hij)
@@ -181,7 +176,7 @@ theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
   have ev (σ : J.prev.poset.Name) (hσ : σ.code ∈ a.K) :
       σ.eval hy ∈ genericSubmodel J.prev.poset a.K y :=
     (mem_genericSubmodel_iff _ hy.one_mem).mpr ⟨_, hσ, σ.isName, rfl⟩
-  have htk := ht ▸ a.hK.toElemModel.lookup b.table (a.ground_sub hi')
+  have htk := ht ▸ a.hK.toElemModel.lookup b.table (a.ground hi')
   obtain ⟨hW, h1⟩ := a.hK.unpair htk
   obtain ⟨hR, h2⟩ := a.hK.unpair h1
   obtain ⟨hZ, hX⟩ := a.hK.unpair h2
@@ -190,7 +185,7 @@ theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
     ext x
     simp only [ZFSet.mem_inter]
     exact ⟨fun ⟨hx, hxi⟩ ↦ ⟨⟨(a.inter_ground x).mp ⟨hx, trans (trans hjM hi) hxi⟩, hsub hxi⟩, hxi⟩,
-      fun ⟨⟨hx, _⟩, hxi⟩ ↦ ⟨a.ground_sub hx, hxi⟩⟩
+      fun ⟨⟨hx, _⟩, hxi⟩ ↦ ⟨a.ground hx, hxi⟩⟩
   have hQ' : GuideCover Q (widePlan hg hjo).indices (W.eval hy) := by
     change GuideCover Q (aleph1In (M.extend _ hg).carrier) _
     rwa [hv.aleph1]
@@ -204,9 +199,9 @@ theorem ready (hi : i ∈ j) (hi' : i ∈ a.K₀)
     stems := up b.stems
     primitives := up b.primitives
     algebra := b.tests_mem hi' hsub J.prev hy
-    stages := up (a.ground_sub b.stages)
+    stages := up (a.ground b.stages)
     inj := b.inj
-    current := up (a.ground_sub hi')
+    current := up (a.ground hi')
     below := hsub
     proper := hi
     forcing := B.forcingModel hy hQ' hJ hp a.hK.countable hcc hX a.entries_mem

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.DefinableInjection
+public import TopologyByExample.Forcing.Logic.Assignments
 public import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 
@@ -31,13 +32,6 @@ open TransitiveModel PPointLimit TreePoset
 section Image
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N A x : ZFSet.{u}}
-
-private theorem envOfList_property {R : ZFSet.{u} → Prop} {l : List ZFSet.{u}}
-    (hl : ∀ x ∈ l, R x) (h0 : R ∅) (i : ℕ) : R (envOfList l i) := by
-  unfold envOfList
-  by_cases hi : i < l.length
-  · simp only [List.getD, hi, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hi)]
-  · simpa only [List.getD, List.getElem?_eq_none (Nat.le_of_not_lt hi), Option.getD_none] using h0
 
 /-- **Images.** A submodel is closed under images by a function which is described by the same
 formula in the model and in `H(θ)`. -/

@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
 public import TopologyByExample.Forcing.PartitionTight.Closure
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import Mathlib.Computability.Primrec.List
 import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 import TopologyByExample.Forcing.Proper.ClubWitness
@@ -48,7 +50,7 @@ def node (l : List ℕ) : ZFSet.{u} := l.foldl (fun t d ↦ snoc t (zfNat d)) �
     node.{u} (l ++ [d]) = snoc (node l) (zfNat d) := by simp [node, List.foldl_append]
 
 /-- Lists give finite sequences. -/
-theorem node_mem (l : List ℕ) : node.{u} l ∈ Seqs := by
+theorem node_mem (l : List ℕ) : node.{u} l ∈ natSeqs := by
   induction l using List.reverseRecOn with
   | nil => exact empty_mem_finSeqs_omega
   | append_singleton l d ih => exact node_concat l d ▸ snoc_mem_finSeqs ih (zfNat_mem_omega d)
@@ -80,7 +82,7 @@ theorem pair_mem_node {i v : ℕ} :
         omega
 
 /-- A finite sequence is contained in another set if its values are. -/
-theorem seq_subset_iff (hs : s ∈ Seqs.{u}) : s ⊆ t ↔
+theorem seq_subset_iff (hs : s ∈ natSeqs.{u}) : s ⊆ t ↔
     ∀ i v : ℕ, ZFSet.pair (zfNat i) (zfNat v) ∈ s → ZFSet.pair (zfNat i) (zfNat v) ∈ t := by
   refine ⟨fun h _ _ h' ↦ h h', fun h z hz ↦ ?_⟩
   obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp hs
@@ -90,7 +92,7 @@ theorem seq_subset_iff (hs : s ∈ Seqs.{u}) : s ⊆ t ↔
   exact h i v hz
 
 /-- Every finite sequence is given by a list. -/
-theorem exists_node (hs : s ∈ Seqs.{u}) : ∃ l, node l = s := by
+theorem exists_node (hs : s ∈ natSeqs.{u}) : ∃ l, node l = s := by
   have h1 (i : ℕ) (hi : i < lh s) : ∃ v : ℕ, ZFSet.pair (zfNat i) (zfNat v) ∈ s := by
     obtain ⟨v, hv⟩ := mem_dom.mp (dom_eq hs ▸ zfNat_mem_iff.mpr hi : zfNat i ∈ dom s)
     obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp hs
@@ -123,11 +125,6 @@ theorem node_injective : Function.Injective node.{u} := fun l l' h ↦ by
   refine List.ext_getElem? fun i ↦ Option.ext fun v ↦ ?_
   rw [← pair_mem_node.{u}, h, pair_mem_node]
 
-/-- Membership in a set of the family is arithmetical. -/
-theorem ar_mem {𝒩 : Set (Set ℕ)} {A : Set ℕ} (h : A ∈ 𝒩) : Ar 𝒩 fun n : ℕ ↦ n ∈ A := by
-  simp only [Ar, decode_nat, Option.some.injEq, exists_eq_left']
-  exact h
-
 section Model
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N : ZFSet.{u}}
@@ -139,7 +136,7 @@ theorem exists_rel_model (h : ArithModel V θ N) {R : ℕ → ℕ → ℕ → Pr
       R j d a := by
   have hne := h.nonempty
   have hω := h.omega
-  have hω' := prod_mem_submodel h.model hω hω
+  have hω' := PPointLimit.Model.prod_mem h.model hω hω
   have hp := h.prim
   obtain ⟨c₁, h1⟩ := exists_program.{u} (f := fun n ↦ n.unpair.1) (by
     exact Primrec.nat_iff.mp (Primrec.fst.comp Primrec.unpair))
@@ -154,7 +151,7 @@ theorem exists_rel_model (h : ArithModel V θ N) {R : ℕ → ℕ → ℕ → Pr
   have hc₃ := h.nat c₃
   let S : Set ℕ := {n | ∃ a : ℕ × ℕ × ℕ, decode n = some a ∧ R a.1 a.2.1 a.2.2}
   have hS : natSet.{u} S ∈ N := hR
-  refine ⟨_, sep_mem_model h.model (prod_mem_submodel h.model hω hω') (R := fun z ↦
+  refine ⟨_, sep_mem_model h.model (PPointLimit.Model.prod_mem h.model hω hω') (R := fun z ↦
     ∃ j ∈ ZFSet.omega.{u}, ∃ q ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega, z = ZFSet.pair j q ∧
       ∃ d ∈ ZFSet.omega.{u}, ∃ a ∈ ZFSet.omega.{u}, q = ZFSet.pair d a ∧ ∃ n ∈ ZFSet.omega.{u},
         ZFSet.pair (zfNat c₁) (ZFSet.pair n j) ∈ primSet ∧
@@ -197,7 +194,7 @@ theorem ar_node₂ (h : ArithModel V θ N) (hS : S ∈ N) :
       ∀ i ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u},
         (ZFSet.pair i v ∈ s → ZFSet.pair x (ZFSet.pair i v) ∈ ψ) ∧
         (ZFSet.pair x (ZFSet.pair i v) ∈ ψ → ZFSet.pair i v ∈ s)) (by bdef hne)
-  have h2 := ar_mem h1
+  have h2 := RandomGuess.ar_mem h1
   refine (h2.comp h𝒩 Primrec.encode).of_iff fun ⟨a, l⟩ ↦ ?_
   have hψ' (i v : ℕ) : ZFSet.pair (zfNat (encode (a, l))) (ZFSet.pair (zfNat i) (zfNat v)) ∈ ψ ↔
       ZFSet.pair (zfNat i) (zfNat v) ∈ node.{u} l := by

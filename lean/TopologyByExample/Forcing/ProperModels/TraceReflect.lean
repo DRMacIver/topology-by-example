@@ -249,28 +249,6 @@ theorem powerset_mem {P B : ZFSet.{u}} (hm : Model V θ N) (hP : P ∈ V)
   exact elemSubmodel_powersetIn_mem hm.mem hm.regular hm.elem.2.2 hBV hB
     (powersetIn_mem_heredCardLtIn_of_injection hm.mem hm.regular hm.omega hBH hP hi hpow)
 
-/-- Submodels are closed under products. -/
-theorem prod_mem_submodel {a b : ZFSet.{u}} (hm : Model V θ N) (ha : a ∈ N) (hb : b ∈ N) :
-    ZFSet.prod a b ∈ N := by
-  have htr := heredCardLtIn_isTransitive hm.mem hm.regular.1
-  have hel := hm.elem.2.2
-  obtain ⟨φ, hφ⟩ := ((PureDelta0.ball 0 (PureDelta0.bex 2 (PureDelta0.bex 4
-    (PureDelta0.isPair 1 0 2)))).and (PureDelta0.ball 1 (PureDelta0.ball 3
-      (PureDelta0.pair_mem 1 0 2)))).toPureFormula
-  refine elemSubmodel_mem_of_unique_def hel (φ := φ) (ρ := fun | 0 => a | _ => b)
-    (fun i ↦ by cases i <;> assumption)
-    (prod_mem_heredCardLtIn hm.mem hm.regular hm.omega (hel.1 ha) (hel.1 hb)) fun z hz ↦ ?_
-  rw [hφ {z | z ∈ heredCardLtIn V θ} (fun _ _ hu hv ↦ htr _ hu hv) _ (fun i ↦ by
-    rcases i with _ | _ | _ <;> [exact hz; exact hel.1 ha; exact hel.1 hb])]
-  change ((∀ p ∈ z, ∃ x ∈ a, ∃ y ∈ b, p = ZFSet.pair x y) ∧ ∀ x ∈ a, ∀ y ∈ b,
-    ZFSet.pair x y ∈ z) ↔ z = ZFSet.prod a b
-  constructor
-  · refine fun ⟨h1, h2⟩ ↦ ZFSet.ext fun p ↦ ZFSet.mem_prod.trans ⟨?_, h1 p⟩ |>.symm
-    rintro ⟨x, hx, y, hy, rfl⟩
-    exact h2 x hx y hy
-  · rintro rfl
-    exact ⟨fun p hp ↦ ZFSet.mem_prod.mp hp, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩
-
 /-- **Preservation with a parameter.** For an infinite poset, the preservation property for the
 closed sets follows from its case for the submodels which contain a given parameter. -/
 theorem rowPreservingOn_of_param {Q : ForcingPoset V} {e r : ZFSet.{u}}
@@ -289,7 +267,7 @@ theorem rowPreservingOn_of_param {Q : ForcingPoset V} {e r : ZFSet.{u}}
   have hpr := prod_mem hPV hω'
   have hprod := hasInjectionIn_prod_of_infinite hPV hω hPV hω'
     (hasInjectionIn_refl hPV) hω
-  have hprN : ZFSet.prod Q.P ZFSet.omega ∈ N := prod_mem_submodel hm hP hωN
+  have hprN : ZFSet.prod Q.P ZFSet.omega ∈ N := Model.prod_mem hm hP hωN
   let A := Q.P ∪ (powersetIn V Q.P ∪ (powersetIn V ZFSet.omega ∪
     powersetIn V (ZFSet.prod Q.P ZFSet.omega)))
   have hu {x y : ZFSet.{u}} (hx : x ∈ N) (hy : y ∈ N) : x ∪ y ∈ N :=

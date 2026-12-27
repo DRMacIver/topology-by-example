@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Twins
 
 /-!
@@ -38,7 +39,8 @@ private theorem finite_bound {s : Set ZFSet.{u}} (hf : s.Finite)
   obtain ⟨b, hb, hfin, he⟩ := exists_isFiniteIn_of_finite hf (M := M)
     (fun x hx ↦ trans hk (hs _ hx))
   obtain ⟨β, hβ, h⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hb
-    (fun x hx ↦ hs x ((he x).mp hx)) (small_of_countable hb (isCountableIn_of_isFiniteIn hb hfin))
+    (fun x hx ↦ hs x ((he x).mp hx))
+    (smallIn_of_isCountableIn hb (isCountableIn_of_isFiniteIn hb hfin))
   exact ⟨β, hβ, fun x hx ↦ h ((he x).mpr hx)⟩
 
 namespace Twins

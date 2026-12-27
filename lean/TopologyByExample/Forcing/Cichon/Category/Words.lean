@@ -104,7 +104,7 @@ def Named (c : Point B → Code) : Prop :=
 
 theorem represented_agree (y : Preparation.RealName B) :
     Named (fun w => agree (real w y)) :=
-  fun _ _ => Represented.ex fun i => (Represented.const _).conj
+  fun _ _ => Represented.some fun i => (Represented.const _).conj
     (Represented.ex fun _ => ⟨_, read_rep (y i) _⟩)
 
 end Code

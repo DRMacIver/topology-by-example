@@ -264,8 +264,8 @@ theorem bridge_fixes_fins (b : PaneBridge V V θ K)
       have hfH : f ∈ HThetaSpace V θ := by
         have heq : (List.ofFn fun i : Fin l.length ↦ ZFSet.pair (zfNat i.val) l[i]).foldr
             insert (∅ : ZFSet.{u}) = f := ZFSet.ext fun p ↦ by
-          rw [mem_list_foldr_insert, List.mem_ofFn, ZFSet.mem_range]
-        exact heq ▸ list_foldr_insert_mem_space b.source.toHThetaSize _ fun _ hp ↦ by
+          rw [mem_foldr_insert, List.mem_ofFn, ZFSet.mem_range]
+        exact heq ▸ b.source.toHThetaSize.foldr_insert_mem _ fun _ hp ↦ by
           obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hp
           exact b.source.toHThetaSize.pair
             (b.source.down (b.source.member hωK) (zfNat_mem_omega i.val))

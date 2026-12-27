@@ -70,7 +70,7 @@ theorem stabilize (B : Mixing K) (hc : C.Sound f δ) (hl : ∀ j ∈ δ, insert 
       Happens (R.atCut j) H t ∧ ∃ u ∈ U, Happens (C.rho f j δ U E) H u := by
   let I := K.stage i hi
   have h := K.ord.isTransitive i hi
-  obtain ⟨G, L, hG, hL, rfl⟩ := split_generic hg
+  obtain ⟨G, L, hG, hL, rfl⟩ := Product.exists_eq_joint hg
   have hs := pattern_of_generic (C := C) hL
   obtain ⟨q, hq, h₀⟩ := (I.seen_generic hL hg (trans hT ht) (R.code _ hi)).mpr he
   obtain ⟨A, D⟩ := K.decision hE.presence.mem (empty_mem _)

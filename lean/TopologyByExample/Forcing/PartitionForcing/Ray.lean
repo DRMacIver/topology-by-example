@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PPoint.LimitPairs
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionForcing.Nodes
 public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Trees thin for a family of closed sets
@@ -52,7 +53,7 @@ structure Pool (V : Set ZFSet.{u}) [TransitiveModel V] (I R E D : ZFSet.{u}) : P
   mem : E ∈ V
   req_mem : D ∈ V
   thin : ∀ r ∈ E, IsThin V I R r
-  cone : ∀ r ∈ E, ∀ t ∈ r, sacksSubtree r t ∈ E
+  cone : ∀ r ∈ E, ∀ t ∈ r, subtreeAt r t ∈ E
   dense : ∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ E, ∃ a, ZFSet.pair n a ∈ D ∧ a ⊆ r
   req : ∀ n a, ZFSet.pair n a ∈ D → a ∈ E
 

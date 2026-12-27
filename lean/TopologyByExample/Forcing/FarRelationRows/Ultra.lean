@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.Setting
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SymmetricSystems.Far
 
 /-!
@@ -52,7 +53,7 @@ theorem ultraList (Q : Points V) : UltraList V (aleph1In V) Q.tab where
 theorem farRel (Q : Points V) : FarRel V Q.R := ⟨Q.R_mem, Q.far⟩
 
 /-- A list of ultrafilters remains one in a larger model with the same sets of natural numbers. -/
-theorem UltraList.mono (h : UltraList K J k) (hKL : K ⊆ L) (hr : reals L = reals K) :
+theorem UltraList.mono (h : UltraList K J k) (hKL : K ⊆ L) (hr : realsIn L = realsIn K) :
     UltraList L J k where
   filt_mem := hKL h.filt_mem
   filt_sub := hr ▸ h.filt_sub
@@ -63,15 +64,16 @@ theorem UltraList.mono (h : UltraList K J k) (hKL : K ⊆ L) (hr : reals L = rea
   exists_in h1 h2 := h.exists_in (hr ▸ h1) h2
 
 /-- A relation of being far remains one in a larger model with the same sets of natural numbers. -/
-theorem FarRel.mono_model (h : FarRel K R) (hKL : K ⊆ L) (hr : reals L = reals K) : FarRel L R :=
+theorem FarRel.mono_model (h : FarRel K R) (hKL : K ⊆ L) (hr : realsIn L = realsIn K) : FarRel L
+    R :=
   ⟨hKL h.rel_mem, hr ▸ h.far⟩
 
 /-- The empty set is far from all sets for a splitting relation. -/
-theorem FarRel.far_empty (S : FarRel V R) (hs : IsSplittingFarOn ZFSet.omega (reals V) R) :
+theorem FarRel.far_empty (S : FarRel V R) (hs : IsSplittingFarOn ZFSet.omega (realsIn V) R) :
     Far R ∅ ZFSet.omega := by
   obtain ⟨A, hA, B, hB, h, -⟩ := hs _ omega_reals fun N hN ↦
     ⟨insert N N, ZFSet.omega_succ hN, ZFSet.mem_insert _ _⟩
-  have h0 : ∅ ∈ reals V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
+  have h0 : ∅ ∈ realsIn V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
   obtain ⟨C, hC, h1, h2⟩ := S.between hA hB h
   have h3 := S.symm h0 hC (S.mono h0 hA hC (ZFSet.empty_subset _) h1)
   have h4 := S.mono_right (co_mem hC) h0 hB (ZFSet.empty_subset _) h2

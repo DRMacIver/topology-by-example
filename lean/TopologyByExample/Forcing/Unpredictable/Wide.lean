@@ -216,29 +216,29 @@ variable (M : CTM.{u})
 
 private theorem isLocalSwap_wide (hs : s ∈ full.{u}) (hl : lh s = 2) (hne : σ s ≠ s) :
     IsLocalSwap (wideBounded M (nodeCode_mem M)) (onBase (onCodes full (nodeCode M) graphσ))
-      ZFSet.omega (codeOf (nodeCode M) (cone full s)) := by
+      ZFSet.omega (codeOf (nodeCode M) (subtreeAt full s)) := by
   have := M.model
   have hJ := isInjection_nodeCode M
   have hJM := nodeCode_mem M
   have hsM : s ∈ M.carrier := trans full_mem hs
   have hinv := onCodes_isInvolution hJ graphσ_isInvolution
-  have hcone : treeOf (nodeCode M) (codeOf (nodeCode M) (cone full s)) = cone full s :=
-    treeOf_codeOf hJ cone_sub
-  have hcm : codeOf (nodeCode M) (cone full s) ∈ M.carrier :=
-    codeOf_mem hJM (cone_mem full_mem hsM)
+  have hcone : treeOf (nodeCode M) (codeOf (nodeCode M) (subtreeAt full s)) = subtreeAt full s :=
+    treeOf_codeOf hJ subtreeAt_subset
+  have hcm : codeOf (nodeCode M) (subtreeAt full s) ∈ M.carrier :=
+    codeOf_mem hJM (subtreeAt_mem full_mem hsM)
   have hiff {V : Set ZFSet.{u}} [TransitiveModel V] (hV : M.carrier ⊆ V) {x : ZFSet.{u}}
       (hx : x ∈ V) : (wideBounded M hJM).Cond x ↔
         (∀ i ∈ x, ∃ s ∈ full.{u}, ZFSet.pair s i ∈ nodeCode M) ∧ IsWide V (treeOf (nodeCode M) x) :=
     ((and_iff_right hx).symm.trans (BoundedPoset.mem_poset hV).symm).trans
       ((mem_code_iff hJ hJM hV).trans (and_iff_right hx))
-  have he : (wideBounded M hJM).Cond (codeOf (nodeCode M) (cone full s)) := by
+  have he : (wideBounded M hJM).Cond (codeOf (nodeCode M) (subtreeAt full s)) := by
     refine (hiff (fun _ h ↦ h) hcm).mpr ⟨fun i hi ↦ ?_,
       by rw [hcone]; exact isWide_full.cone hs⟩
     obtain ⟨-, t, ht, -, h⟩ := ZFSet.mem_sep.mp hi
     exact ⟨t, ht, h⟩
-  have hnotMem : σ s ∉ cone full s := fun h ↦ by
+  have hnotMem : σ s ∉ subtreeAt full s := fun h ↦ by
     have h1 := σ_full hs
-    rcases (mem_cone.mp h).2 with h | h
+    rcases (mem_subtreeAt.mp h).2 with h | h
     · exact hne (eq_of_lh (full_sub h1) (full_sub hs) h (lh_σ hs).ge)
     · exact hne (eq_of_lh (full_sub hs) (full_sub h1) h (lh_σ hs).le).symm
   refine ⟨onBase_isInvolution hinv, onBase_mem (onCodes_mem full_mem hJM graphσ_mem), omega_mem,
@@ -269,8 +269,8 @@ private theorem isLocalSwap_wide (hs : s ∈ full.{u}) (hl : lh s = 2) (hne : σ
     obtain ⟨t, ht⟩ := hw.ne
     have h0 := hw.down t ht ∅ empty_mem_finSeqs_omega (ZFSet.empty_subset _)
     obtain ⟨t, ht, -, htl⟩ := hw.exists_above h0 (n := 2) (by rw [lh_empty]; omega)
-    have key {r : ZFSet.{u}} (hr : r ∈ cone full s) (hrl : lh r = 2) : r = s := by
-      obtain ⟨hr, h | h⟩ := mem_cone.mp hr
+    have key {r : ZFSet.{u}} (hr : r ∈ subtreeAt full s) (hrl : lh r = 2) : r = s := by
+      obtain ⟨hr, h | h⟩ := mem_subtreeAt.mp hr
       · exact eq_of_lh (full_sub hr) (full_sub hs) h (by omega)
       · exact (eq_of_lh (full_sub hs) (full_sub hr) h (by omega)).symm
     have h3 := key (hcone ▸ treeOf_mono h1 ht) htl

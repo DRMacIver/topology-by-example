@@ -96,7 +96,7 @@ theorem randomAleph1_not_powerAleph1EqContinuumIn (W : CTM.{u})
     ¬ PowerAleph1EqContinuumIn (W.extend _ hG).carrier :=
   not_powerAleph1EqContinuumIn_of_extension W _ hG
     (ccc_alephNatIn_eq W _ (randomPoset_hasCCC _ _) hG) (randomAleph1_continuum W hc hG).2
-    fun h ↦ hp (hc.power_iff.mp h)
+    fun h ↦ hp ((power_iff_of_continuum hc).mp h)
 
 variable {s b d c n B P : Bool} (W : CTM.{u})
 
@@ -136,7 +136,7 @@ theorem exists_randomAleph2_noTree (hI : IdealPrincipleIn W.carrier)
   obtain ⟨G, hG, -⟩ := exists_generic W (randomAleph2 W) (randomAleph2 W).one_mem_P
   have hcG := randomAleph2_continuum W hG hc.2
   have hpG : ¬ PowerAleph1EqContinuumIn (W.extend _ hG).carrier := fun h ↦
-    hp (hc.power_iff.mp ((randomAleph2_power_iff W hG hc.2).mp h))
+    hp ((power_iff_of_continuum hc).mp ((randomAleph2_power_iff W hG hc.2).mp h))
   have h : (withoutTree true s b d c n B P).Holds (W.extend _ hG).carrier :=
     (hv G hG).holds_withoutTree (continuumEqAleph2In_implies_not_chIn hcG) (iff_of_true rfl hpG)
       (randomPoset_not_existsBinarySouslinTreeIn_of_idealPrincipleIn W _ _ hI hG)

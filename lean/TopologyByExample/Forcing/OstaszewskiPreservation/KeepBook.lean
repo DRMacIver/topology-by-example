@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Stages
+public import TopologyByExample.Forcing.Poset.Meets
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.MixedIteration.Book
@@ -37,7 +38,7 @@ open TransitiveModel Runs CanjarIteration
 @[expose] def BadSeq (w T X W ρ υ : ZFSet.{u}) : Prop :=
   ZFSet.IsFunc W W υ ∧ ∀ c ∈ W, ∃ y ∈ W, ZFSet.pair c y ∈ υ ∧ c ∈ y ∧ ∃ x ∈ W, c ∈ x ∧ ∃ n ∈ w,
     ∀ c' ∈ W, ∀ y' ∈ W, ZFSet.pair c' y' ∈ υ → (∃ p ∈ W, ∃ p' ∈ W, ZFSet.pair c p ∈ ρ ∧
-      ZFSet.pair c' p' ∈ ρ ∧ Meet W X p p') → ¬ Nb T x n y'
+      ZFSet.pair c' p' ∈ ρ ∧ Meets W X p p') → ¬ Nb T x n y'
 
 theorem delta0_badSeq (w T X W ρ υ : ℕ) : PureDelta0 (fun σ : ℕ → ZFSet.{u} ↦
     BadSeq (σ w) (σ T) (σ X) (σ W) (σ ρ) (σ υ)) :=
@@ -46,12 +47,12 @@ theorem delta0_badSeq (w T X W ρ υ : ℕ) : PureDelta0 (fun σ : ℕ → ZFSet
       ((PureDelta0.mem 2 0).and (PureDelta0.bex (w + 3) (PureDelta0.ball (W + 4)
         (PureDelta0.ball (W + 5) ((PureDelta0.pair_mem 1 0 (υ + 6)).imp
           ((PureDelta0.bex (W + 6) (PureDelta0.bex (W + 7) ((PureDelta0.pair_mem 7 1 (ρ + 8)).and
-            ((PureDelta0.pair_mem 3 0 (ρ + 8)).and (delta0_meet (W + 8) (X + 8) 1 0))))).imp
+            ((PureDelta0.pair_mem 3 0 (ρ + 8)).and (pureDelta0_meets (W + 8) (X + 8) 1 0))))).imp
               (delta0_nb (T + 6) 3 2 0).not)))))))))))
 
 theorem badSeq_iff {T X W ρ υ : ZFSet.{u}} (hρ : ZFSet.IsFunc W W ρ) :
     BadSeq ZFSet.omega T X W ρ υ ↔
-      IsBad W T υ fun c c' ↦ Meet W X (apply ρ c) (apply ρ c') := by
+      IsBad W T υ fun c c' ↦ Meets W X (apply ρ c) (apply ρ c') := by
   have hρi := isFunction_of_isFunc hρ
   have hρp {c : ZFSet.{u}} (hc : c ∈ W) : ZFSet.pair c (apply ρ c) ∈ ρ :=
     pair_apply_mem hρi ((dom_eq_of_isFunc hρ).symm ▸ hc)
@@ -77,7 +78,7 @@ private def Allowed (N : Set ZFSet.{u}) (T X W : ZFSet.{u}) : Prop :=
   X ⊆ ZFSet.prod W W ∧ ((∀ ξ ∈ W, ZFSet.pair ξ ξ ∈ X) ∧ (∀ ξ ∈ W, ZFSet.pair ξ ∅ ∈ X) ∧
     ∀ ξ ∈ W, ∀ η ∈ W, ∀ ζ ∈ W, ZFSet.pair ξ η ∈ X → ZFSet.pair η ζ ∈ X → ZFSet.pair ξ ζ ∈ X) ∧
   ∀ ρ ∈ N, ∀ υ ∈ N, ZFSet.IsFunc W W ρ →
-    ¬ IsBad W T υ fun c c' ↦ Meet W X (apply ρ c) (apply ρ c')
+    ¬ IsBad W T υ fun c c' ↦ Meets W X (apply ρ c) (apply ρ c')
 
 /-- The condition on the iterand `R` for the listed relation `S`. -/
 private def Task (N : Set ZFSet.{u}) (T R S W : ZFSet.{u}) : Prop :=

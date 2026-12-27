@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Localize.Transport.Projection
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 
 /-!
 # Counting the possible answers to one event
@@ -68,7 +69,7 @@ theorem answers (hq : HasCCC M.carrier Q) (ht : T ∈ M.carrier)
       ∀ G, IsGeneric Q G → eval T F G ∈ C := by
   have hd := def_decides (Q := Q) ht hf.mem
   have hr : Definable1 M.carrier fun q ↦ ∃ A ∈ B, Decides Q T F q A := by zfdef [hd]
-  obtain ⟨I, hi, hiq, hic, hh', hdense⟩ := pieces hq hr
+  obtain ⟨I, hi, hiq, hic, hh', hdense⟩ := HasCCC.exists_countable_deciding hq hr
       (fun _ _ he ⟨_, ha, h⟩ ↦ ⟨_, ha, CaptureEvents.Same.mono h he⟩) fun G hG ↦ by
     have ha := hh _ hG
     obtain ⟨q, hq, he⟩ := decides_of_eval ht hf hG (trans hb ha)

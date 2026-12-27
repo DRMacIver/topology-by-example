@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Dense
 public import TopologyByExample.Forcing.Unpredictable.LimitMembership
 import TopologyByExample.Forcing.Iteration.SuccRecover
 import TopologyByExample.Forcing.PartitionForcing.Iterate
@@ -191,7 +192,7 @@ theorem generic_unique (hx : x ∈ insert κ κ) : ∀ c (hc : c ∈ insert κ �
       have hi := ZFSet.mem_insert γ γ
       have h1 := hred (hc := hs) hγi subset_succ hxγ hK hK' h0 h (ih hxγ)
       have h2 : upTo S hγi K = upTo S hγi K' :=
-        eq_of_subset (upTo_generic hγi subset_succ hK)
+        IsGeneric.eq_of_subset_filter (upTo_generic hγi subset_succ hK)
           (upTo_generic hγi subset_succ hK').toIsFilter h1
       intro p hp
       have hpP := hK.subset hp

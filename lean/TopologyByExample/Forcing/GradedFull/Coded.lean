@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.SmallCode
 public import TopologyByExample.Forcing.GradedFull.SmallMove
+public import TopologyByExample.Forcing.Logic.Assignments
 public import TopologyByExample.Forcing.ProperIteration.Masters
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.SymmetricSystems.Operations
@@ -112,20 +113,12 @@ private theorem hat_hered (hK : Model V θ K) (hDK : D ∈ K) (hD : D ⊆ codeCo
 private theorem trans_hered (hK : Model V θ K) : IsTransitiveClass {z | z ∈ heredCardLtIn V θ} :=
   fun _ _ hu hv ↦ heredCardLtIn_isTransitive hK.mem hK.regular.1 _ hu hv
 
-private theorem env_mem (hK : Model V θ K) {l : List ZFSet.{u}} (hl : ∀ x ∈ l, x ∈ K) (hx : x ∈ K)
-    (i : ℕ) : envOfList l i ∈ K := by
-  unfold envOfList
-  by_cases hj : i < l.length
-  · simp only [List.getD, hj, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hj)]
-  simpa only [List.getD, List.getElem?_eq_none (Nat.le_of_not_gt hj), Option.getD_none]
-    using elemSubmodel_empty_mem hK.mem hK.regular hK.omega hK.elem.2.2 ⟨x, hx⟩
-
 /-- The submodel is closed under decoding. -/
 theorem hat_mem (hK : Model V θ K) (hDK : D ∈ K) (hD : D ⊆ codeConds V) : hat V D ∈ K := by
   obtain ⟨φ, hφ⟩ := PureFormula.all ((PureDelta0.mem 0 1).toPureFormula.iff
     (pureFormula_hatIn.{u} 0 2 3))
   have hT := trans_hered hK
-  have hl := env_mem hK (l := [D, aleph1In V]) (by simp [hDK, hK.aleph1 hDK]) hDK
+  have hl := hK.envOfList_mem (l := [D, aleph1In V]) (by simp [hDK, hK.aleph1 hDK]) ⟨_, hDK⟩
   have hhat := hat_hered hK hDK hD
   refine elemSubmodel_mem_of_unique_def hK.elem.2.2 (φ := φ) hl hhat fun x hx ↦ ?_
   rw [hφ _ hT _ fun i ↦ by
@@ -147,7 +140,8 @@ theorem exists_code_model (hK : Model V θ K) (hDK : D ∈ K) (hD : D ⊆ codeCo
   obtain ⟨φ, hφ⟩ := (PureDelta0.mem 0 2).toPureFormula.and (PureFormula.ex (PureFormula.ex
     (pureDelta0_body.{u} 5 2 3 1 0).toPureFormula))
   have hT := trans_hered hK
-  have hl := env_mem hK (l := [x, D, aleph1In V]) (by simp [hxK, hDK, hK.aleph1 hDK]) hDK
+  have hl := hK.envOfList_mem (l := [x, D, aleph1In V]) (by simp [hxK, hDK, hK.aleph1 hDK])
+    ⟨_, hDK⟩
   have he {E} (hE : E ∈ heredCardLtIn V θ) := hφ _ hT (envCons E (envOfList [x, D, aleph1In V]))
     fun i ↦ by
       cases i with
@@ -172,7 +166,8 @@ include H
 theorem map_hat (hDK : D ∈ K₁) (hD : D ⊆ codeConds V) (hD' : apply h D ⊆ codeConds V) :
     apply h (hat V D) = hat V (apply h D) := by
   have hhK := hat_mem H.model₁ hDK hD
-  refine eq_of_model H.model₂ (H.image hhK) (hat_mem H.model₂ (H.image hDK) hD') fun y hy ↦ ?_
+  refine Model.eq_of_forall_mem_iff H.model₂ (H.image hhK) (hat_mem H.model₂ (H.image hDK) hD')
+    fun y hy ↦ ?_
   obtain ⟨x, hx, rfl⟩ := H.preimage hy
   rw [← H.mem_iff hx hhK, hatIn_iff H.model₁ hD, hatIn_iff H.model₂ hD']
   obtain ⟨φ, hφ⟩ := pureFormula_hatIn.{u} 0 1 2

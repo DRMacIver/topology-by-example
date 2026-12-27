@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.Families
 public import TopologyByExample.Forcing.JointFar.Setting
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TreePoset.Iso
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -52,7 +53,7 @@ structure ParModel (V : Set ZFSet.{u}) [TransitiveModel V] (θ K E k B : ZFSet.{
   /-- The decreasing sequence belongs to the submodel. -/
   seq : B ∈ K
   /-- The set of sets of natural numbers belongs to the submodel. -/
-  real : reals V ∈ K
+  real : realsIn V ∈ K
 
 /-- The map `σ` sends relations of the submodel to relations, preserves inclusions, and countable
 families of the submodel which describe the sets around an ultrafilter for `R` do so for `σ R`. -/
@@ -64,7 +65,7 @@ structure Side (V : Set ZFSet.{u}) [TransitiveModel V] (E k B K : ZFSet.{u})
   mono : ∀ R ∈ E, R ∈ K → ∀ Q ∈ E, Q ∈ K → Q ⊆ R → σ Q ⊆ σ R
   /-- Families which describe the sets around an ultrafilter do so for the image. -/
   covers : ∀ R ∈ E, R ∈ K → ∀ γ ∈ Model.height V K, ∀ y ∈ Model.height V K, ∀ C ∈ K,
-    C ⊆ reals V → IsCountableIn V C → Covers V R k B γ y C → Covers V (σ R) k B γ y C
+    C ⊆ realsIn V → IsCountableIn V C → Covers V R k B γ y C → Covers V (σ R) k B γ y C
 
 theorem Side.id : Side V E k B K id :=
   ⟨fun _ h _ ↦ h, fun _ _ _ _ _ _ h ↦ h, fun _ _ _ _ _ _ _ _ _ _ _ h ↦ h⟩
@@ -81,7 +82,7 @@ private def AlmostB (P w B γ O X : ZFSet.{u}) : Prop :=
   ∃ α ∈ γ, ∃ b ∈ P, ZFSet.pair α b ∈ B ∧ ∃ N ∈ w, ∀ n ∈ O, n ∈ b → N ∈ n → n ∈ X
 
 private theorem JointSetting.almostB_iff (S : JointSetting V E Z k B) {O X : ZFSet.{u}}
-    (hγ : γ ∈ aleph1In V) : AlmostB (reals V) ZFSet.omega B γ O X ↔
+    (hγ : γ ∈ aleph1In V) : AlmostB (realsIn V) ZFSet.omega B γ O X ↔
       ∃ α ∈ γ, AlmostSubset (O ∩ apply B α) X := by
   obtain ⟨R, hR⟩ := S.rels_nonempty
   have T := S.setting R hR
@@ -102,7 +103,7 @@ private def CoversB (P w R k B γ y C : ZFSet.{u}) : Prop :=
   ∀ X ∈ P, InsideB P w R k y X → ∃ O ∈ C, AlmostB P w B γ O X
 
 private theorem JointSetting.coversB_iff (S : JointSetting V E Z k B) (hγ : γ ∈ aleph1In V) :
-    CoversB (reals V) ZFSet.omega R k B γ y C ↔ Covers V R k B γ y C :=
+    CoversB (realsIn V) ZFSet.omega R k B γ y C ↔ Covers V R k B γ y C :=
   forall₂_congr fun _ hX ↦ imp_congr (Setting.inside_iff hX).symm
     (exists_congr fun _ ↦ and_congr_right fun _ ↦ S.almostB_iff hγ)
 
@@ -120,7 +121,7 @@ private theorem pureDelta0_coversB : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
 satisfies the conditions on `σ`. -/
 theorem JointSetting.side_iso (S : JointSetting V E Z k B) (H : IsoPair V θ K₁ K₂ h)
     (hK : ParModel V θ K₁ E k B) (hE : apply h E = E) (hk : apply h k = k) (hB : apply h B = B)
-    (hP : apply h (reals V) = reals V) : Side V E k B K₁ (apply h) := by
+    (hP : apply h (realsIn V) = realsIn V) : Side V E k B K₁ (apply h) := by
   have hfix {x} (hx : x ∈ aleph1In V) (hxK : x ∈ K₁) : apply h x = x :=
     H.fix hxK (ordinal_mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In hx)
   have hω := hK.omega_mem hK.rels
@@ -140,7 +141,7 @@ theorem JointSetting.side_iso (S : JointSetting V E Z k B) (H : IsoPair V θ K�
       rw [H.mem_image hC hCc]
       exact ⟨fun ⟨z, hz, he⟩ ↦ he ▸ (hf hz).symm ▸ hz, fun hx ↦ ⟨x, hx, hf hx⟩⟩
     have := (H.transfer_list pureDelta0_coversB
-      [reals V, ZFSet.omega, R, k, B, γ, y, C] (by
+      [realsIn V, ZFSet.omega, R, k, B, γ, y, C] (by
         simp [hK.real, hω, hRK, hK.list, hK.seq, hγK, hyK, hC]) hC).mp ((S.coversB_iff hγ).mpr hcov)
     simp only [List.map_cons, List.map_nil, hP, hfω, hk, hB, hfix hγ hγK, hfix hy hyK, hCi] at this
     exact (S.coversB_iff hγ).mp this
@@ -151,9 +152,9 @@ theorem JointSetting.side_iso (S : JointSetting V E Z k B) (H : IsoPair V θ K�
 private theorem JointSetting.exists_family_model (S : JointSetting V E Z k B)
     (hK : ParModel V θ K E k B) (hR : R ∈ E) (hF : NoFree V R) (hRK : R ∈ K)
     (hγ : γ ∈ Model.height V K) (h0 : ∅ ∈ γ) (hy : y ∈ Model.height V K)
-    (hyB : ∀ ζ ∈ γ, In k y (apply B ζ)) (hW : W ∈ reals V) (hWK : W ∈ K)
+    (hyB : ∀ ζ ∈ γ, In k y (apply B ζ)) (hW : W ∈ realsIn V) (hWK : W ∈ K)
     (hyW : Inside V R k y W) :
-    ∃ C ∈ K, C ⊆ reals V ∧ IsCountableIn V C ∧ Covers V R k B γ y C ∧ ∀ O ∈ C, O ⊆ W ∧
+    ∃ C ∈ K, C ⊆ realsIn V ∧ IsCountableIn V C ∧ Covers V R k B γ y C ∧ ∀ O ∈ C, O ⊆ W ∧
       ∃ y' ∈ Model.height V K, Inside V R k y' O ∧ ∀ ζ ∈ γ, In k y' (apply B ζ) := by
   have T := S.setting R hR
   have hM := hK.toModel
@@ -166,20 +167,21 @@ private theorem JointSetting.exists_family_model (S : JointSetting V E Z k B)
   obtain ⟨hγK, hγ⟩ := ZFSet.mem_inter.mp hγ
   obtain ⟨hyK, hy⟩ := ZFSet.mem_inter.mp hy
   have hζ {ζ} (h : ζ ∈ γ) : ζ ∈ aleph1In V := isOrdinal_aleph1In.isTransitive _ hγ h
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have hωV : ZFSet.omega.{u} ∈ V := omega_mem
   obtain ⟨C, hC, hCs, ⟨j, hj, hjf, hji⟩, hCg, hcov⟩ := T.exists_family hF hγ h0 hy hyB hW hyW
-  let R₁ (O y' : ZFSet.{u}) : Prop := InsideB (reals V) ZFSet.omega R k y' O ∧
-    ∀ ζ ∈ γ, ∃ b ∈ reals V, ZFSet.pair ζ b ∈ B ∧ ZFSet.pair y' b ∈ k
-  let R₂ (g : ZFSet.{u}) : Prop := (∀ z ∈ g, z ∈ ZFSet.prod ZFSet.omega (reals V)) ∧
-    (∀ n ∈ ZFSet.omega.{u}, ∀ O ∈ reals V, ∀ O' ∈ reals V,
+  let R₁ (O y' : ZFSet.{u}) : Prop := InsideB (realsIn V) ZFSet.omega R k y' O ∧
+    ∀ ζ ∈ γ, ∃ b ∈ realsIn V, ZFSet.pair ζ b ∈ B ∧ ZFSet.pair y' b ∈ k
+  let R₂ (g : ZFSet.{u}) : Prop := (∀ z ∈ g, z ∈ ZFSet.prod ZFSet.omega (realsIn V)) ∧
+    (∀ n ∈ ZFSet.omega.{u}, ∀ O ∈ realsIn V, ∀ O' ∈ realsIn V,
       ZFSet.pair n O ∈ g → ZFSet.pair n O' ∈ g → O = O') ∧
-    (∀ n ∈ ZFSet.omega.{u}, ∀ O ∈ reals V, ZFSet.pair n O ∈ g →
+    (∀ n ∈ ZFSet.omega.{u}, ∀ O ∈ realsIn V, ZFSet.pair n O ∈ g →
       (∀ m ∈ O, m ∈ W) ∧ ∃ y' ∈ aleph1In V, R₁ O y') ∧
-    ∀ X ∈ reals V, InsideB (reals V) ZFSet.omega R k y X → ∃ n ∈ ZFSet.omega.{u}, ∃ O ∈ reals V,
-      ZFSet.pair n O ∈ g ∧ AlmostB (reals V) ZFSet.omega B γ O X
+    ∀ X ∈ realsIn V, InsideB (realsIn V) ZFSet.omega R k y X → ∃ n ∈ ZFSet.omega.{u},
+    ∃ O ∈ realsIn V,
+      ZFSet.pair n O ∈ g ∧ AlmostB (realsIn V) ZFSet.omega B γ O X
   let g₀ := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ O ∈ C, z = ZFSet.pair n O ∧
-    ZFSet.pair O n ∈ j) (ZFSet.prod ZFSet.omega (reals V))
+    ZFSet.pair O n ∈ j) (ZFSet.prod ZFSet.omega (realsIn V))
   have hg₀ : g₀ ∈ V := sep_mem_of_definable (by zfdef) (prod_mem hωV hP)
   have hgm {n O} : ZFSet.pair n O ∈ g₀ ↔ O ∈ C ∧ ZFSet.pair O n ∈ j := by
     rw [ZFSet.mem_sep, ZFSet.pair_mem_prod]
@@ -190,7 +192,7 @@ private theorem JointSetting.exists_family_model (S : JointSetting V E Z k B)
     · rintro ⟨hq, h⟩
       have hn := (ZFSet.pair_mem_prod.mp (hjf.1 h)).2
       exact ⟨⟨hn, hCs hq⟩, n, hn, O, hq, rfl, h⟩
-  have hprod := model_prod_mem hM hω hPK
+  have hprod := Model.prod_mem hM hω hPK
   obtain ⟨g, hgK, hgs, hgu, hgO, hgc⟩ := exists_mem_model hM hprod (R := R₂)
     (by unfold R₂ R₁ InsideB AlmostB; bdef hne) hg₀ ZFSet.sep_subset
     ⟨fun z hz ↦ ZFSet.sep_subset hz, fun n hn O _ O' _ h h' ↦ by
@@ -208,16 +210,16 @@ private theorem JointSetting.exists_family_model (S : JointSetting V E Z k B)
   have hgV := hM.trans hgK
   have hC'K := sep_mem_model hM hPK (R := fun O ↦ ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair n O ∈ g)
     (by bdef hne)
-  set C' := ZFSet.sep (fun O ↦ ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair n O ∈ g) (reals V)
+  set C' := ZFSet.sep (fun O ↦ ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair n O ∈ g) (realsIn V)
   have hC'c : IsCountableIn V C' := by
     refine CccPrecaliber.isCountableIn_biUnion hωV hP isCountableIn_omega
       (R := fun n O ↦ ZFSet.pair n O ∈ g) (by zfdef) fun n hn ↦ ?_
-    rcases ZFSet.eq_empty_or_nonempty (ZFSet.sep (fun O ↦ ZFSet.pair n O ∈ g) (reals V)) with
+    rcases ZFSet.eq_empty_or_nonempty (ZFSet.sep (fun O ↦ ZFSet.pair n O ∈ g) (realsIn V)) with
       h | ⟨O, hO⟩
     · exact h ▸ isCountableIn_empty
     · obtain ⟨hO, h⟩ := ZFSet.mem_sep.mp hO
       have hs := isCountableIn_singleton (trans hP hO)
-      have he : ZFSet.sep (fun O ↦ ZFSet.pair n O ∈ g) (reals V) = {O} := by
+      have he : ZFSet.sep (fun O ↦ ZFSet.pair n O ∈ g) (realsIn V) = {O} := by
         ext O'
         rw [ZFSet.mem_sep, ZFSet.mem_singleton]
         exact ⟨fun h' ↦ hgu n hn O' h'.1 O hO h'.2 h, fun h' ↦ h' ▸ ⟨hO, h⟩⟩
@@ -242,9 +244,9 @@ set of the sequence. -/
 theorem JointSetting.exists_shift (S : JointSetting V E Z k B) (hσ : Side V E k B K σ)
     (hK : ParModel V θ K E k B) (hR : R ∈ E) (hF : NoFree V R) (hRK : R ∈ K)
     (hγ : γ ∈ Model.height V K) (hα : α ∈ γ) (hy : y ∈ Model.height V K)
-    (hyB : ∀ ζ ∈ γ, In k y (apply B ζ)) (hW : W ∈ reals V) (hWK : W ∈ K)
-    (hyW : Inside V R k y W) (hG : G ∈ reals V) (hyG : Inside V (σ R) k y G) :
-    ∃ y' ∈ Model.height V K, ∃ α' ∈ γ, ∃ W' ∈ reals V, W' ∈ K ∧ W' ⊆ W ∧ α ⊆ α' ∧
+    (hyB : ∀ ζ ∈ γ, In k y (apply B ζ)) (hW : W ∈ realsIn V) (hWK : W ∈ K)
+    (hyW : Inside V R k y W) (hG : G ∈ realsIn V) (hyG : Inside V (σ R) k y G) :
+    ∃ y' ∈ Model.height V K, ∃ α' ∈ γ, ∃ W' ∈ realsIn V, W' ∈ K ∧ W' ⊆ W ∧ α ⊆ α' ∧
       (∀ ζ ∈ γ, In k y' (apply B ζ)) ∧ Inside V R k y' W' ∧
         AlmostSubset (W' ∩ apply B α') G := by
   obtain ⟨hγK, hγ1⟩ := ZFSet.mem_inter.mp hγ

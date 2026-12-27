@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
 public import TopologyByExample.Forcing.JointProfiles.TowerMathias
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.HechlerIteration.Ground
 import TopologyByExample.Forcing.JointProfiles.StrongPPointKept
 import TopologyByExample.Forcing.MillerModels.StageGrouping
@@ -126,15 +127,6 @@ end Ground
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-/-- The row of the relation `f` at `n`. -/
-private def row (f n : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun i ↦ ZFSet.pair n i ∈ f) ZFSet.omega
-
-private theorem row_mem {V : Set ZFSet.{u}} [TransitiveModel V] {f n : ZFSet.{u}} (hf : f ∈ V)
-    (hn : n ∈ ZFSet.omega) : row f n ∈ V := by
-  have hnV : n ∈ V := trans omega_mem hn
-  exact sep_mem_of_definable (by zfdef) omega_mem
-
 /-- **Iterations without strong P-points.** Suppose that free towers in the intermediate models of
 an iteration of length `ω₂` over a model of CH stay free. Then the last model has no strong
 P-point. -/
@@ -186,7 +178,7 @@ theorem noStrongPPointIn_of_freeIn (hG : IsGeneric (full S) G) (hAll : AllPic S)
       swap
       · exact ⟨_, aleph1In_mem_aleph2In, fun h' ↦ (h h').elim⟩
       have hfW := ((mem_powersetIn (prod_mem hωW hωW)).mp hf).1
-      have hrow (n) (hn : n ∈ ZFSet.omega) : row f n ∈ U := by
+      have hrow (n) (hn : n ∈ ZFSet.omega) : natSection f n ∈ U := by
         obtain ⟨A, hA, hAf⟩ := h n hn
         convert hA using 1
         ext i
@@ -195,14 +187,14 @@ theorem noStrongPPointIn_of_freeIn (hG : IsGeneric (full S) G) (hAll : AllPic S)
       let D := ZFSet.sep (fun A ↦ ∃ n ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega,
         (i ∈ A ↔ ZFSet.pair n i ∈ f)) U
       have hD : D ∈ W := sep_mem_of_definable (by zfdef) hUW
-      have hDrow {A : ZFSet.{u}} (hA : A ∈ D) : ∃ n ∈ ZFSet.omega, A = row f n := by
+      have hDrow {A : ZFSet.{u}} (hA : A ∈ D) : ∃ n ∈ ZFSet.omega, A = natSection f n := by
         obtain ⟨hAU, n, hn, hAf⟩ := ZFSet.mem_sep.mp hA
         refine ⟨n, hn, ZFSet.ext fun i ↦ ⟨fun hi ↦ ?_, fun hi ↦ ?_⟩⟩
         · have hiω := (hP.infinite hAU).1 hi
           exact ZFSet.mem_sep.mpr ⟨hiω, (hAf i hiω).mp hi⟩
         · obtain ⟨hiω, hi⟩ := ZFSet.mem_sep.mp hi
           exact (hAf i hiω).mpr hi
-      have hrowD (n) (hn : n ∈ ZFSet.omega) : row f n ∈ D := ZFSet.mem_sep.mpr
+      have hrowD (n) (hn : n ∈ ZFSet.omega) : natSection f n ∈ D := ZFSet.mem_sep.mpr
         ⟨hrow n hn, n, hn, fun i hi ↦ ZFSet.mem_sep.trans (and_iff_right hi)⟩
       have hDc : IsCountableIn W D := by
         obtain ⟨g, hg, hgf, hgs⟩ := Singular.select_rel hD hωW
@@ -249,8 +241,8 @@ theorem noStrongPPointIn_of_freeIn (hG : IsGeneric (full S) G) (hAll : AllPic S)
     exact hP.mono_almost (hsound hβ (hNP hY) hYt).1 ha'.1 ha'.2 hYa
   -- Sequences of the intermediate model have pseudointersections in the trace.
   have hseq (f) (hf : f ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega))
-      (h : ∀ n ∈ ZFSet.omega, row f n ∈ U) :
-      ∃ Y ∈ u, ∀ n ∈ ZFSet.omega, AlmostSubset Y (row f n) := by
+      (h : ∀ n ∈ ZFSet.omega, natSection f n ∈ U) :
+      ∃ Y ∈ u, ∀ n ∈ ZFSet.omega, AlmostSubset Y (natSection f n) := by
     obtain ⟨Y, hY, hYt, hYf⟩ := href f hf fun n hn ↦
       ⟨_, h n hn, fun i hi ↦ ZFSet.mem_sep.trans (and_iff_right hi)⟩
     have hYω := ((mem_powersetIn hωW).mp hY).2
@@ -260,7 +252,7 @@ theorem noStrongPPointIn_of_freeIn (hG : IsGeneric (full S) G) (hAll : AllPic S)
     exact ⟨m, hm, fun i hi hmi ↦ ZFSet.mem_sep.mpr ⟨hYω hi, h i hi hmi⟩⟩
   have hUu {a : ZFSet.{u}} (ha : a ∈ U) (haN : a ∈ powersetIn N ZFSet.omega) : a ∈ u := by
     have haω := ((mem_powersetIn hωN).mp haN)
-    have hr (n) (hn : n ∈ ZFSet.omega) : row (ZFSet.prod ZFSet.omega a) n = a := by
+    have hr (n) (hn : n ∈ ZFSet.omega) : natSection (ZFSet.prod ZFSet.omega a) n = a := by
       ext i
       refine ZFSet.mem_sep.trans ⟨fun h ↦ (ZFSet.pair_mem_prod.mp h.2).2, fun hi ↦
         ⟨haω.2 hi, ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩⟩⟩
@@ -291,7 +283,7 @@ theorem noStrongPPointIn_of_freeIn (hG : IsGeneric (full S) G) (hAll : AllPic S)
       have hgi := isFunction_of_isFunc hgf
       let f := ZFSet.pairSep (fun n i ↦ ∃ a ∈ D, ZFSet.pair n a ∈ g ∧ i ∈ a) ZFSet.omega
         ZFSet.omega
-      have hrow (n) (hn : n ∈ ZFSet.omega) : row f n = apply g n := by
+      have hrow (n) (hn : n ∈ ZFSet.omega) : natSection f n = apply g n := by
         have hp := pair_apply_mem hgi ((dom_eq_of_isFunc hgf).symm ▸ hn)
         have hgD := apply_mem_codomain hgf hn
         ext i

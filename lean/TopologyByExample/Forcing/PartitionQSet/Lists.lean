@@ -374,7 +374,7 @@ theorem exists_closed (hU : U ∈ N) (hT : T ∈ N) (hl : l ∈ N) (hg₀ : g₀
     obtain ⟨a', rfl⟩ := hex hr' h2
     exact ⟨a', (hR _ _ _ _ _).mp h3⟩
   obtain ⟨R, hR, hRd⟩ := exists_closedF h hP hU hT hl hg₀ h0
-  obtain ⟨g', hg', h1⟩ := exists_mem_model hm (prod_mem_submodel hm h.omega hP.seqs) hRd hg
+  obtain ⟨g', hg', h1⟩ := exists_mem_model hm (hm.prod_mem h.omega hP.seqs) hRd hg
     (fun z hz ↦ by
       obtain ⟨a, ha, s, hs, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hs⟩) ((hR g).mpr hclosed)

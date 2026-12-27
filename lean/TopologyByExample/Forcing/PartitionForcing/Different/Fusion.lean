@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reduce
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reflect
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -55,7 +57,7 @@ private def Next (V : Set ZFSet.{u}) (D n T b U b' : ZFSet.{u}) : Prop :=
     (∃ h₀ ∈ ZFSet.omega.{u}, b = ZFSet.pair m h₀) ∧ b' = ZFSet.pair m' h ∧ U ⊆ T ∧
     (∀ t ∈ T, dom t ⊆ m → t ∈ U) ∧
     (∀ t ∈ U, m ⊆ dom t → HasInjectionIn V (insert n n) (succs U t)) ∧
-    (∀ t ∈ U, h ⊆ dom t → ZFSet.pair n (cone U t) ∈ D) ∧ m ∈ m' ∧
+    (∀ t ∈ U, h ⊆ dom t → ZFSet.pair n (subtreeAt U t) ∈ D) ∧ m ∈ m' ∧
     ∀ t ∈ U, m' ⊆ dom t →
       HasInjectionIn V (ZFSet.prod (zfNat 2) (insert (insert n n) (insert n n))) (succs U t)
 
@@ -64,7 +66,7 @@ private theorem definable_next (hD : D ∈ V) : DefinablePred V fun ρ ↦
   have hi := definable_hasInjectionIn (V := V)
   have h2 : zfNat.{u} 2 ∈ V := trans omega_mem (zfNat_mem_omega 2)
   unfold Next
-  zfdef [hi, DefTerm.succs (.var _) (.var _), DefTerm.cone (.var _) (.var _),
+  zfdef [hi, DefTerm.succs (.var _) (.var _), DefTerm.subtreeAt (.var _) (.var _),
     DefTerm.prod (.const h2) (.succ (.succ (.var _)))]
 
 /-- A sequence of trees produced by the fusion. -/
@@ -75,12 +77,12 @@ private structure Chain (V : Set ZFSet.{u}) (K D : ZFSet.{u}) (a : ℕ → ZFSet
   sub : ∀ i, a (i + 1) ⊆ a i
   low : ∀ i, ∀ t ∈ a i, lh t ≤ μ i → t ∈ a (i + 1)
   thick : ∀ i, ∀ t ∈ a (i + 1), μ i ≤ lh t → Splits (i + 1) (a (i + 1)) t
-  hit : ∀ i, ∀ t ∈ a (i + 1), η (i + 1) ≤ lh t → ZFSet.pair (zfNat i) (cone (a (i + 1)) t) ∈ D
+  hit : ∀ i, ∀ t ∈ a (i + 1), η (i + 1) ≤ lh t → ZFSet.pair (zfNat i) (subtreeAt (a (i + 1)) t) ∈ D
   inc : ∀ i, μ i < μ (i + 1)
 
 private theorem exists_chain (hK : K ∈ V) (hKw : ∀ T ∈ K, IsWide V T) (hD : D ∈ V)
     (hstep : ∀ (n : ℕ), ∀ T ∈ K, ∀ m k, 1 ≤ k → (∀ t ∈ T, m ≤ lh t → Splits (2 * k) T t) →
-      ∃ U ∈ K, ∃ h, Reduced V (sec D (zfNat n)) T m k U h) (hp : p ∈ K) :
+      ∃ U ∈ K, ∃ h, Reduced V (sectionOf D (zfNat n)) T m k U h) (hp : p ∈ K) :
     ∃ e ∈ V, ∃ a μ η, a 0 = p ∧ Chain V K D a μ η ∧ ZFSet.IsFunc ZFSet.omega
       (ZFSet.prod K (ZFSet.prod ZFSet.omega ZFSet.omega)) e ∧
       ∀ i, apply e (zfNat i) = ZFSet.pair (a i) (ZFSet.pair (zfNat (μ i)) (zfNat (η i))) := by
@@ -106,7 +108,7 @@ private theorem exists_chain (hK : K ∈ V) (hKw : ∀ T ∈ K, IsWide V T) (hD 
   have hread (i : ℕ) (h : Next V D (zfNat i) (a i) (b i) (a (i + 1)) (b (i + 1))) :
       a (i + 1) ⊆ a i ∧ (∀ t ∈ a i, lh t ≤ μ i → t ∈ a (i + 1)) ∧
       (∀ t ∈ a (i + 1), μ i ≤ lh t → Splits (i + 1) (a (i + 1)) t) ∧
-      (∀ t ∈ a (i + 1), η (i + 1) ≤ lh t → ZFSet.pair (zfNat i) (cone (a (i + 1)) t) ∈ D) ∧
+      (∀ t ∈ a (i + 1), η (i + 1) ≤ lh t → ZFSet.pair (zfNat i) (subtreeAt (a (i + 1)) t) ∈ D) ∧
       μ i < μ (i + 1) ∧
       ∀ t ∈ a (i + 1), μ (i + 1) ≤ lh t → Splits (2 * (i + 2)) (a (i + 1)) t := by
     obtain ⟨m, -, m', -, h, -, ⟨h₀, -, h₁⟩, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩ := h
@@ -130,7 +132,7 @@ private theorem exists_chain (hK : K ∈ V) (hKw : ∀ T ∈ K, IsWide V T) (hD 
     refine ⟨U, hU, ZFSet.pair (zfNat (max m (μ i + 1))) (zfNat h), ZFSet.pair_mem_prod.mpr
       ⟨zfNat_mem_omega _, zfNat_mem_omega _⟩, _, zfNat_mem_omega (μ i), _, zfNat_mem_omega _, _,
       zfNat_mem_omega h, ⟨_, zfNat_mem_omega (η i), hμ i⟩, rfl, hr.sub, fun t ht hd ↦ ?_,
-      fun t ht hd ↦ ?_, fun t ht hd ↦ mem_sec.mp (hr.hit t ht ((hl ht _).mp hd)),
+      fun t ht hd ↦ ?_, fun t ht hd ↦ mem_sectionOf.mp (hr.hit t ht ((hl ht _).mp hd)),
       zfNat_mem_iff.mpr (by omega), fun t ht hd ↦ ?_⟩
     · rw [dom_eq ((hw i).seq ht)] at hd
       exact hr.low t ht (zfNat_subset_iff.mp hd)
@@ -190,9 +192,9 @@ private theorem Chain.fusion {a : ℕ → ZFSet.{u}} {μ η : ℕ → ℕ} (h : 
 by one wide tree. -/
 theorem exists_fusion (hK : K ∈ V) (hKw : ∀ T ∈ K, IsWide V T) (hD : D ∈ V)
     (hstep : ∀ (n : ℕ), ∀ T ∈ K, ∀ m k, 1 ≤ k → (∀ t ∈ T, m ≤ lh t → Splits (2 * k) T t) →
-      ∃ U ∈ K, ∃ h, Reduced V (sec D (zfNat n)) T m k U h) (hp : p ∈ K) :
+      ∃ U ∈ K, ∃ h, Reduced V (sectionOf D (zfNat n)) T m k U h) (hp : p ∈ K) :
     ∃ q, IsWide V q ∧ q ⊆ p ∧ ∃ A ∈ V, A ⊆ D ∧
-      (∀ n a, ZFSet.pair n a ∈ A → ∃ U ∈ K, ∃ t ∈ U, a = cone U t) ∧
+      (∀ n a, ZFSet.pair n a ∈ A → ∃ U ∈ K, ∃ t ∈ U, a = subtreeAt U t) ∧
       ∀ n : ℕ, {a | ZFSet.pair (zfNat n) a ∈ A}.Finite ∧ ∀ r, IsWide V r → r ⊆ q →
         ∃ a, ZFSet.pair (zfNat n) a ∈ A ∧ ∃ r', IsWide V r' ∧ r' ⊆ r ∧ r' ⊆ a := by
   obtain ⟨e, he, a, μ, η, ha0, hc, hef, hea⟩ := exists_chain hK hKw hD hstep hp
@@ -217,11 +219,11 @@ theorem exists_fusion (hK : K ∈ V) (hKw : ∀ T ∈ K, IsWide V T) (hD : D ∈
   have hw := hc.fusion hq hqi
   let A := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ U ∈ K, ∃ m ∈ ZFSet.omega.{u},
     ∃ h ∈ ZFSet.omega.{u}, ZFSet.pair (insert n n) (ZFSet.pair U (ZFSet.pair m h)) ∈ e ∧
-      ∃ t ∈ U, dom t = h ∧ z = ZFSet.pair n (cone U t)) D
+      ∃ t ∈ U, dom t = h ∧ z = ZFSet.pair n (subtreeAt U t)) D
   have hA : A ∈ V :=
-    sep_mem_of_definable (by zfdef [DefTerm.cone (.var _) (.var _)]) hD
+    sep_mem_of_definable (by zfdef [DefTerm.subtreeAt (.var _) (.var _)]) hD
   have hAi {n : ℕ} {x} (h : ZFSet.pair (zfNat n) x ∈ A) :
-      ∃ t ∈ a (n + 1), lh t = η (n + 1) ∧ x = cone (a (n + 1)) t := by
+      ∃ t ∈ a (n + 1), lh t = η (n + 1) ∧ x = subtreeAt (a (n + 1)) t := by
     obtain ⟨-, i, -, U, hU, m, -, h, -, hx, t, ht, hd, heq⟩ := ZFSet.mem_sep.mp h
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
     obtain ⟨rfl, h'⟩ := ZFSet.pair_inj.mp (hent (i := n + 1).mp hx)
@@ -231,15 +233,16 @@ theorem exists_fusion (hK : K ∈ V) (hKw : ∀ T ∈ K, IsWide V T) (hD : D ∈
     fun n ↦ ⟨?_, fun r hr hrq ↦ ?_⟩⟩
   · obtain ⟨-, i, -, U, hU, m, -, h, -, -, t, ht, -, heq⟩ := ZFSet.mem_sep.mp hx
     exact ⟨U, hU, t, ht, (ZFSet.pair_inj.mp heq).2⟩
-  · refine ((finite_level (η (n + 1))).image (cone (a (n + 1)))).subset fun x hx ↦ ?_
+  · refine ((finite_level (η (n + 1))).image (subtreeAt (a (n + 1)))).subset fun x hx ↦ ?_
     obtain ⟨t, ht, hl, rfl⟩ := hAi hx
     exact ⟨t, ⟨(hc.wide _).sub ht, hl⟩, rfl⟩
   · obtain ⟨t, ht, -, hl⟩ := hr.exists_above hr.empty_mem (n := η (n + 1))
       (lh_empty ▸ Nat.zero_le _)
     have hra : r ⊆ a (n + 1) := fun x hx ↦ (hqi x).mp (hrq hx) _
-    refine ⟨cone (a (n + 1)) t, ZFSet.mem_sep.mpr ⟨hc.hit n t (hra ht) hl.ge, _,
+    refine ⟨subtreeAt (a (n + 1)) t, ZFSet.mem_sep.mpr ⟨hc.hit n t (hra ht) hl.ge, _,
       zfNat_mem_omega n, _, hc.mem _, _, zfNat_mem_omega _, _, zfNat_mem_omega _,
-      hent (i := n + 1).mpr rfl, t, hra ht, ?_, rfl⟩, cone r t, hr.cone ht, cone_sub, cone_mono hra⟩
+      hent (i := n + 1).mpr rfl, t, hra ht, ?_, rfl⟩, subtreeAt r t, hr.cone ht, subtreeAt_subset,
+      subtreeAt_mono hra⟩
     rw [dom_eq (hr.seq ht), hl]
 
 end TopologyByExample.Forcing.PartitionForcing.Different

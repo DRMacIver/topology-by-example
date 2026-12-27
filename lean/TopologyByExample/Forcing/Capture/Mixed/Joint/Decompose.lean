@@ -51,16 +51,6 @@ theorem matching (P Q : ForcingPoset V) :
   rintro _ _ _ _ _ _ _ _ ⟨_, -, _, -, rfl, rfl⟩ ⟨_, -, _, -, rfl, rfl⟩
   rw [prodPoset_le_iff, product_le]
 
-/-- A generic filter on the ordinary product is the product of its projections. -/
-theorem ordinary (hg : IsGeneric (prodPoset P Q) G) :
-    ∃ I J, IsGeneric P I ∧ IsGeneric Q J ∧ G = joint I J := by
-  obtain ⟨hi, hj, he⟩ := prod_generic_split hg
-  refine ⟨_, _, hi, hj, Set.ext fun x ↦ ⟨fun hx ↦ ?_, ?_⟩⟩
-  · obtain ⟨p, _, q, _, rfl⟩ := ZFSet.mem_prod.mp (hg.subset hx)
-    exact mem_joint.mpr ((he p q).mp hx)
-  rintro ⟨p, hp, q, hq, rfl⟩
-  exact (he p q).mpr ⟨hp, hq⟩
-
 /-- Each generic splits, and the projections generate the same universe. -/
 theorem split_generic (hg : IsGeneric (product P Q) G) :
     ∃ I J, IsGeneric P I ∧ IsGeneric Q J ∧ IsGeneric (prodPoset P Q) (joint I J) ∧
@@ -68,7 +58,7 @@ theorem split_generic (hg : IsGeneric (product P Q) G) :
       ∀ p ∈ P.P, ∀ q ∈ Q.P, pack p q ∈ G ↔ p ∈ I ∧ q ∈ J := by
   let e := matching P Q
   have h := e.embedding.preimage_isGeneric hg
-  obtain ⟨I, J, hi, hj, he⟩ := ordinary h
+  obtain ⟨I, J, hi, hj, he⟩ := Product.exists_eq_joint h
   rw [he] at h
   refine ⟨I, J, hi, hj, h, e.extension_eq h hg ?_, ?_⟩
   · intro x hx y hy hxy

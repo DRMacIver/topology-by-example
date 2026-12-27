@@ -46,7 +46,7 @@ theorem same_init (hx : X ∈ V) (hv : v ∈ tuples V X (zfNat (k + (l + 1))))
     apply s.fst v = apply s.fst w ∧ Same (zfNat l) (apply s.snd v) (apply s.snd w) := by
   have ht := fun {v} (h : v ∈ tuples V X (zfNat k)) ↦ (mem_tuples hx (zfNat_mem_omega k)).mp h
   constructor
-  · refine func_ext (ht (apply_mem_codomain s.left.func hv))
+  · refine eq_of_apply_eq (ht (apply_mem_codomain s.left.func hv))
       (ht (apply_mem_codomain s.left.func hw)) fun i hi ↦ ?_
     rw [s.initial _ hv _ hi, s.initial _ hw _ hi]
     exact he _ (zfNat_subset_iff.mpr (Nat.le_add_right k l) hi)

@@ -59,24 +59,15 @@ theorem Meets.symm (h : Meets V S b v o c) : Meets V S b v c o := by
 
 /-! ### Finite sets of ordinals -/
 
-theorem union_finSets (ha : a ∈ finSets V) (hc : c ∈ finSets V) : a ∪ c ∈ finSets V := by
-  obtain ⟨ha, haf⟩ := mem_finSets.mp ha
-  obtain ⟨hc, hcf⟩ := mem_finSets.mp hc
-  refine mem_finSets.mpr ⟨fun x hx ↦ (ZFSet.mem_union.mp hx).elim (ha ·) (hc ·),
-    (haf.union hcf).subset fun x hx ↦ ZFSet.mem_union.mp hx⟩
-
-theorem empty_finSets : ∅ ∈ finSets V :=
-  mem_finSets.mpr ⟨fun x hx ↦ (ZFSet.notMem_empty x hx).elim, by simp⟩
-
 /-- The union of finitely many finite sets. -/
 theorem exists_union (A : Fin N → ZFSet.{u}) (hA : ∀ j, A j ∈ finSets V) :
     ∃ a ∈ finSets V, ∀ x, x ∈ a ↔ ∃ j, x ∈ A j := by
   induction N with
-  | zero => exact ⟨∅, empty_finSets, fun x ↦ ⟨fun h ↦ (ZFSet.notMem_empty x h).elim,
+  | zero => exact ⟨∅, empty_mem_finSets, fun x ↦ ⟨fun h ↦ (ZFSet.notMem_empty x h).elim,
       fun ⟨j, _⟩ ↦ j.elim0⟩⟩
   | succ N ih =>
     obtain ⟨a, ha, h⟩ := ih (fun j ↦ A j.succ) fun j ↦ hA _
-    exact ⟨A 0 ∪ a, union_finSets (hA 0) ha, fun x ↦ by
+    exact ⟨A 0 ∪ a, union_mem_finSets (hA 0) ha, fun x ↦ by
       rw [ZFSet.mem_union, h, Fin.exists_fin_succ]⟩
 
 /-- Finitely many countable ordinals have a common bound. -/
@@ -132,7 +123,7 @@ theorem stem_tup : Stem V S b (tup m w) h (tup m z) ↔ b ∈ aleph1In V ∧ h �
     obtain ⟨hb, hbh, hag⟩ := (tr_rights_tup ho).mp h'
     exact ⟨hb, hh, hbh, ha, hag⟩
   · rintro ⟨hb, hh, hbh, ha, hag⟩
-    exact (tr_rights_tup (mem_objects.mpr ⟨hh, tup_mem _ _, empty_finSets, hbh,
+    exact (tr_rights_tup (mem_objects.mpr ⟨hh, tup_mem _ _, empty_mem_finSets, hbh,
       fun x hx ↦ (ZFSet.notMem_empty x hx).elim, ha⟩)).mpr ⟨hb, hbh, hag⟩
 
 /-- Points over a stem have the length of the stem. -/
@@ -246,7 +237,7 @@ theorem objects_of_rights (h : Tr (rights V S b) o γ t) (hb : b ∈ aleph1In V)
   exact ⟨hO', (tr_rights hO').mpr h'⟩
 
 /-- Approximation does not depend on the ordinal below which the nodes differ. -/
-theorem lefts_congr (h : o ∈ objects V S b) (h' : o ∈ objects V S c) :
+theorem tr_lefts_congr (h : o ∈ objects V S b) (h' : o ∈ objects V S c) :
     Tr (lefts V S b) o γ t ↔ Tr (lefts V S c) o γ t := by
   obtain ⟨d, f, a, rfl⟩ := exists_of_mem_objects h
   exact (tr_lefts h).trans (tr_lefts h').symm

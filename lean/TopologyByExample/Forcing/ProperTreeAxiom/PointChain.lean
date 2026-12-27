@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainData
 public import TopologyByExample.Forcing.ProperTreeAxiom.GenericPoints
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
@@ -43,11 +44,11 @@ sets. -/
 theorem exists_off_finite {V : Set ZFSet.{u}} [TransitiveModel V] (S : TreeGround V I R k z W)
     {c x : ZFSet.{u}} (hc : c ⊆ I) (hx : x ∈ I) (hcx : Adh V R k c (In k x)) {J : Set ZFSet.{u}}
     (hJ : J.Finite) {F : ZFSet.{u} → ZFSet.{u}}
-    (h : ∀ j ∈ J, F j ∈ reals V ∧ OffPt V R k (F j) x) :
+    (h : ∀ j ∈ J, F j ∈ realsIn V ∧ OffPt V R k (F j) x) :
     ∃ y ∈ c, ∀ j ∈ J, OffPt V R k (F j) y := by
   have hxU := S.fam.isUltra hx
-  obtain ⟨D, hD, E, hE, hxE, hfar, hDJ⟩ : ∃ D ∈ reals V, ∃ E ∈ reals V, In k x E ∧
-      Far R (co D) E ∧ ∀ j ∈ J, ∃ D' ∈ reals V, D ⊆ D' ∧ Far R (F j) D' := by
+  obtain ⟨D, hD, E, hE, hxE, hfar, hDJ⟩ : ∃ D ∈ realsIn V, ∃ E ∈ realsIn V, In k x E ∧
+      Far R (co D) E ∧ ∀ j ∈ J, ∃ D' ∈ realsIn V, D ⊆ D' ∧ Far R (F j) D' := by
     induction J, hJ using Set.Finite.induction_on with
     | empty =>
       have hco : co ZFSet.omega = (∅ : ZFSet.{u}) := (ZFSet.eq_empty _).mpr fun n h ↦
@@ -81,12 +82,12 @@ include S
 /-- **The data of a countably compact family of points.** The point `i` is in the interior of the
 neighbourhood of `j` only if it is off the set `X j`, whose complement is far from `C j`. A point
 which meets the requirement of `j` contains `C j`. -/
-theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ reals M.carrier,
+theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ realsIn M.carrier, ∃ a ∈ realsIn M.carrier,
       Far R A a ∧ In k j A ∧ a ∈ z) (hWN : W ∈ (M.extend _ hG).carrier)
     (hW' : IsBinarySouslinTreeIn (M.extend _ hG).carrier W) :
     ∃ D : ChainData (M.extend _ hG).carrier, D.S = souslinTreePoset W hWN hW' ∧ D.Pt = I ∧
       ∃ X ∈ (M.extend _ hG).carrier, ∃ C ∈ (M.extend _ hG).carrier,
-        ZFSet.IsFunc I (reals M.carrier) X ∧ ZFSet.IsFunc I (reals M.carrier) C ∧
+        ZFSet.IsFunc I (realsIn M.carrier) X ∧ ZFSet.IsFunc I (realsIn M.carrier) C ∧
           (∀ j ∈ I, Far R (co (apply X j)) (apply C j)) ∧
             (∀ i j, ZFSet.pair i j ∈ D.inn → OffPt M.carrier R k (apply X j) i) ∧
               ∀ j ∈ I, ∀ i, ZFSet.pair (apply D.nb j) i ∈ D.ok → In k i (apply C j) := by
@@ -94,7 +95,7 @@ theorem exists_chainData (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
   have hI := S.fam.idx_mem
   have hIN : I ∈ N := hsub hI
-  have hrN : reals M.carrier ∈ N := hsub reals_mem
+  have hrN : realsIn M.carrier ∈ N := hsub realsIn_mem
   have hRN : R ∈ N := hsub S.fam.rel_mem
   have hkN : k ∈ N := hsub S.fam.filt_mem
   have hle := @souslinTreePoset_le_iff _ _ W hWN hW'

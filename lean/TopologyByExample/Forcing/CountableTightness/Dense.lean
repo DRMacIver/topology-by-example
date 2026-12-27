@@ -173,7 +173,7 @@ private theorem mem_points {c : ZFSet.{u}} (hD : D ⊆ conds V X U A) (hX : X �
 omit S in
 private theorem points_mem_model (hK : Model V θ K) (hD : D ∈ K) (hX : X ∈ K) :
     points V X D ∈ K :=
-  hK.sep (model_prod_mem hK hD (model_prod_mem hK hX (hK.aleph1 hD)))
+  hK.sep (Model.prod_mem hK hD (Model.prod_mem hK hX (hK.aleph1 hD)))
     (R := fun ρ ↦ ∃ q c, ρ 0 = ZFSet.pair q c ∧ ∃ a b, q = ZFSet.pair a b ∧
       ∃ s t, a = ZFSet.pair s t ∧ c ∈ s)
     (.bex_pair 0 (.bex_pair 1 (.bex_pair 1 (PureDelta0.mem 4 1)))) [] (by simp) fun _ _ ↦ Iff.rfl
@@ -210,7 +210,7 @@ theorem exists_bound_model (hK : Model V θ K) (hL : S.poset.le ∈ K) (hp : p �
   have h1 := hK.aleph1 hpK
   have hne : ∃ x, x ∈ K := ⟨p, hpK⟩
   have hXV := S.index_mem
-  have hB : boxes V X ∈ K := model_finSubsets_mem hK (model_prod_mem hK hX h1)
+  have hB : boxes V X ∈ K := model_finSubsets_mem hK (Model.prod_mem hK hX h1)
   have hE := points_mem_model hK hDK hX
   set E := points V X D with hEd
   let R₁ (y q b : ZFSet.{u}) : Prop := ZFSet.pair q p ∈ S.poset.le ∧
@@ -233,7 +233,7 @@ theorem exists_bound_model (hK : Model V θ K) (hL : S.poset.le ∈ K) (hp : p �
     and_congr (isFunc_iff ((mem_boxes hXV).mp hb).1).symm Iff.rfl
   let R (e : ZFSet.{u}) : Prop := ∃ y ∈ aleph1In V, ∃ a ∈ aleph1In V, e = ZFSet.pair y a ∧
     ∀ z ∈ aleph1In V, a ∈ z → ∀ b ∈ boxes V X, R₂ z b → ∃ q ∈ D, R₁ y q b
-  refine ⟨_, sep_mem_model hK (model_prod_mem hK h1 h1) (R := R) (by unfold R R₁ R₂; bdef hne),
+  refine ⟨_, sep_mem_model hK (Model.prod_mem hK h1 h1) (R := R) (by unfold R R₁ R₂; bdef hne),
     fun y hy ↦ ?_, fun y hy hyK a hya z hz haz b hb hbK h2 h3 ↦ ?_⟩
   · obtain ⟨a, ha, h⟩ := S.exists_bound hp (hK.trans hDK)
       (fun q hq ↦ let ⟨r, hr, h⟩ := hd q hq; ⟨r, hr, hDs hr, h⟩) hv hy

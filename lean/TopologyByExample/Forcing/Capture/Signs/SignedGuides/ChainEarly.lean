@@ -80,7 +80,7 @@ theorem confined : ∀ᶠ δ in clubs V, apply f δ ⊆ early B r δ := by
       ∃ η ∈ aleph1In V, ∀ g ∈ apply f ξ, apply r g ∈ η := by
     obtain ⟨ha, hc, hv⟩ := (state_iff hs).mp (h.state hξ)
     have ht : Definable2 V fun g i ↦ apply r g = i := by zfdef
-    obtain ⟨η, hη, hh⟩ := bound_requests ha hc ht fun _ hg ↦ ⟨_, hr.rank (hv.sub hg), rfl⟩
+    obtain ⟨η, hη, hh⟩ := exists_countable_bound ha hc ht fun _ hg ↦ ⟨_, hr.rank (hv.sub hg), rfl⟩
     refine ⟨η, hη, fun g hg ↦ ?_⟩
     obtain ⟨_, hi, rfl⟩ := hh _ hg
     exact hi

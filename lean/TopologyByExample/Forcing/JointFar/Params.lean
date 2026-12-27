@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointFar.Poset
 public import TopologyByExample.Forcing.JointFar.Shift
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PartitionTight.Closure
 
 /-!
@@ -36,7 +37,7 @@ variable {A C K K₁ K₂ R h m p q x z θ : ZFSet.{u}}
 
 /-- The components of a condition belong to each submodel containing the condition. -/
 theorem parts_mem (hK : Model V θ K) (hp : p ∈ jconds V E Z k B) (hpK : p ∈ K) :
-    (k ∈ K ∧ B ∈ K ∧ reals V ∈ K) ∧ jpars V k B ∈ K ∧ sup p ∈ K ∧ ht p ∈ K ∧ mar p ∈ K ∧
+    (k ∈ K ∧ B ∈ K ∧ realsIn V ∈ K) ∧ jpars V k B ∈ K ∧ sup p ∈ K ∧ ht p ∈ K ∧ mar p ∈ K ∧
       prm p ∈ K := by
   rw [eq_jcond hp] at hpK
   obtain ⟨h1, h2⟩ := hK.unpair hpK
@@ -46,18 +47,6 @@ theorem parts_mem (hK : Model V θ K) (hp : p ∈ jconds V E Z k B) (hpK : p ∈
   obtain ⟨h9, h10⟩ := hK.unpair h8
   obtain ⟨h11, h12⟩ := hK.unpair h10
   exact ⟨⟨h3, h5, h6⟩, h2, h7, h9, h11, h12⟩
-
-/-- Sets of the submodel with the same members in the submodel are equal. -/
-theorem ext_model (hK : Model V θ K) (hA : A ∈ K) (hC : C ∈ K)
-    (h : ∀ x ∈ K, x ∈ A ↔ x ∈ C) : A = C := by
-  have hsub {A C : ZFSet.{u}} (hA : A ∈ K) (hC : C ∈ K) (h : ∀ x ∈ K, x ∈ A → x ∈ C) :
-      A ⊆ C := fun x hx ↦ by
-    by_contra hn
-    obtain ⟨y, hy, hyA, hyC⟩ := hK.witness hA (P := fun x ↦ x ∉ C)
-      (PureDelta0.mem 0 1).not [C] (by simpa using hC) (fun _ _ ↦ Iff.rfl) ⟨x, hx, hn⟩
-    exact hyC (h y hy hyA)
-  exact ZFSet.ext fun x ↦ ⟨fun hx ↦ hsub hA hC (fun x hx ↦ (h x hx).mp) hx,
-    fun hx ↦ hsub hC hA (fun x hx ↦ (h x hx).mpr) hx⟩
 
 /-- The union of the union. -/
 @[expose] def un (x : ZFSet.{u}) : ZFSet.{u} := ZFSet.sUnion (ZFSet.sUnion x)
@@ -232,7 +221,8 @@ theorem side_map (H : IsoPair V θ K₁ K₂ h) (hP : jconds V E Z k B ∈ K₁)
   obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp hpa
   obtain ⟨h2, h3⟩ := ZFSet.pair_inj.mp h2
   obtain ⟨i, hi, hih⟩ := H.symm
-  refine S.side_iso H hKp (ext_model H.model₂ (H.image hKp.rels) hKp₂.rels fun x hx ↦ ?_) h1 h2 h3
+  refine S.side_iso H hKp (Model.eq_of_forall_mem_iff H.model₂ (H.image hKp.rels) hKp₂.rels
+    fun x hx ↦ ?_) h1 h2 h3
   obtain ⟨y, hy, rfl⟩ := H.preimage hx
   rw [← H.mem_iff hy hKp.rels]
   refine ⟨fun h ↦ S.map_rel H hP hh h hy, fun h ↦ ?_⟩

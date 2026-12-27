@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.LaverAlternation.Iteration
 public import TopologyByExample.Forcing.MeasuredModel.Reflect
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.MeasuredModel.EarlyNames
 import TopologyByExample.Forcing.MeasuredModel.Later
 import TopologyByExample.Forcing.MeasuredModel.LaverPoint
@@ -266,7 +267,7 @@ theorem borelIn_of_laverStages (hS : AllPic S) (hlav : LaverStages S) (hCH : CHI
   obtain ⟨D₀, hD₀M, hD₀, hDf⟩ := exists_table (hPr h₀) hJ (codeFun_mem hrm.1 hzJ hL)
   let D := mixTable E D₀
   have hDM : D ∈ M.carrier := mixTable_mem hEM hD₀M hE hD₀
-  have hD : Table (P S h₀) ZFSet.omega ZFSet.omega grid D := table_mixTable hE hD₀
+  have hD : Table (P S h₀) ZFSet.omega ZFSet.omega natPairs D := table_mixTable hE hD₀
   have hDv (j v : ℕ) : (∃ t ∈ {t | t ∈ (P S h₀).P ∧ t ∈ G},
       ZFSet.pair t (ZFSet.pair (zfNat j) (zfNat v)) ∈ D) ↔
         codeFun (len L) (pointOf z) j = v := by
@@ -289,7 +290,7 @@ theorem borelIn_of_laverStages (hS : AllPic S) (hlav : LaverStages S) (hCH : CHI
       exact ⟨hchk h₀ hω, ⟨hrn, hrname⟩, ⟨hzn, hzname⟩, ⟨gDot_mem _, isName_gDot (P S h₀).one_mem_P⟩,
         hchk h₀ hDM, hchk h₀ he1, hchk h₀ he2, hchk h₀ he3, hchk h₀ he4, hchk h₀ he5, hXn,
         hXname⟩) (by
-      simp only [asg, List.getD_cons_zero, List.getD_cons_succ, val_check hJ.one_mem,
+      simp only [envOfList, List.getD_cons_zero, List.getD_cons_succ, val_check hJ.one_mem,
         val_gDot hJ.toIsFilter, hXv, hrv, hzv]
       refine ⟨⟨hz, hrm.2, nestedF_of_isNested hN⟩, (codeF_iff hL fun j v ↦ ?_).mpr
         ⟨lenF_codeFun _ _, ptF_codeFun _ _⟩⟩
@@ -306,7 +307,7 @@ theorem borelIn_of_laverStages (hS : AllPic S) (hlav : LaverStages S) (hCH : CHI
       exact hcz
   have hJ' := csIter_generic_restrict S h₀ hκ h₀κ hG'
   have hs' := hsf _ hJ' ⟨hsJ.1, hsG'⟩
-  simp only [asg, List.getD_cons_zero, List.getD_cons_succ, val_check hJ'.one_mem,
+  simp only [envOfList, List.getD_cons_zero, List.getD_cons_succ, val_check hJ'.one_mem,
     val_gDot hJ'.toIsFilter, ← hval hXname, ← hval hrname, ← hval hzname] at hs'
   obtain ⟨⟨hzX, hrf, hXf⟩, hcode⟩ := hs'
   have hp' : HitF (val G' (check _ _)) (val G' Xn) (val G' rn) (val G' gn) (val G' kn) :=

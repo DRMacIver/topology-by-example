@@ -68,8 +68,8 @@ theorem fins_mem_space_of_powersets {V : Set ZFSet.{u}} [TransitiveModel V]
     have hfV : f ∈ V := by
       have heq : (List.ofFn fun i : Fin l.length ↦ ZFSet.pair (zfNat i.val) l[i]).foldr
           insert ∅ = f := ZFSet.ext fun p ↦ by
-        rw [mem_list_foldr_insert, List.mem_ofFn, ZFSet.mem_range]
-      exact heq ▸ list_foldr_insert_mem _ fun _ hp ↦ by
+        rw [mem_foldr_insert, List.mem_ofFn, ZFSet.mem_range]
+      exact heq ▸ TransitiveModel.foldr_insert_mem _ fun _ hp ↦ by
         obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hp
         exact pair_mem (trans omega_mem (zfNat_mem_omega i.val))
           (trans nodes_mem (hsn ((Set.Finite.mem_toFinset hsf).mp

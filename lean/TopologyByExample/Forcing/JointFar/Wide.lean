@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.FarRelationRows.Promise
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
@@ -43,8 +44,8 @@ variable {A B C D H J R a b f k y ξ : ZFSet.{u}}
 subfamily which is not separated from the infinite subsets of some set of the sequence. -/
 @[expose] def CloseOn (V : Set ZFSet.{u}) [TransitiveModel V] (R J k B : ZFSet.{u}) : Prop :=
   ∀ H ∈ V, H ⊆ J → (∀ β ∈ aleph1In V, ∃ ξ ∈ H, In k ξ (apply B β)) →
-    ∃ c ∈ V, c ⊆ H ∧ IsCountableIn V c ∧ ∃ β ∈ aleph1In V, ∀ a ∈ reals V, IsInfiniteSubOmega a →
-      a ⊆ apply B β → ∀ A ∈ reals V, (∀ ξ ∈ c, In k ξ A) → ¬ Far R A a
+    ∃ c ∈ V, c ⊆ H ∧ IsCountableIn V c ∧ ∃ β ∈ aleph1In V, ∀ a ∈ realsIn V, IsInfiniteSubOmega a →
+      a ⊆ apply B β → ∀ A ∈ realsIn V, (∀ ξ ∈ c, In k ξ A) → ¬ Far R A a
 
 /-! ### Bounds of promises -/
 
@@ -54,7 +55,7 @@ theorem CloseOn.exists_bound {l : ZFSet.{u}} (S : Setting V R l B) (L : UltraLis
     (hJ : J ∈ V) (hC : CloseOn V R J k B) (hfV : f ∈ V) (hf : IsPromise V R l B f) :
     ∃ β ∈ aleph1In V, ∀ ξ ∈ J, In k ξ (apply B β) → Often V (Inside V R k ξ) f := by
   by_contra! hno
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have ho := isOrdinal_aleph1In (M := V)
   have hin : Definable2 V fun ξ W ↦ Inside V R k ξ W := by
     unfold Inside In Far
@@ -67,7 +68,7 @@ theorem CloseOn.exists_bound {l : ZFSet.{u}} (S : Setting V R l B) (L : UltraLis
     obtain ⟨ξ, hξ, h, h'⟩ := hno β hβ
     exact ⟨ξ, ZFSet.mem_sep.mpr ⟨hξ, h'⟩, h⟩
   obtain ⟨γ, hγ, hb⟩ := exists_countable_bound hc hcc
-    (R := fun ξ γ ↦ ∀ α ∈ aleph1In V, ∀ W ∈ reals V, ZFSet.pair α W ∈ f → Inside V R k ξ W →
+    (R := fun ξ γ ↦ ∀ α ∈ aleph1In V, ∀ W ∈ realsIn V, ZFSet.pair α W ∈ f → Inside V R k ξ W →
       γ ∉ α) (by
         have h1 := aleph1In_mem (M := V)
         zfdef [hin]) fun ξ hξ ↦ by

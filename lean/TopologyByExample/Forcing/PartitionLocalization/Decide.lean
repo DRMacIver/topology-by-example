@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PartitionLocalization.Basic
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -44,7 +45,7 @@ structure Reduced (D : Params M) (V : Set ZFSet.{u}) (𝒟 T : ZFSet.{u}) (m k :
   sub : U ⊆ T
   low : ∀ t ∈ T, lh t ≤ m → t ∈ U
   thick : ∀ t ∈ U, m ≤ lh t → Spl D k U t
-  hit : ∀ t ∈ U, h ≤ lh t → cone U t ∈ 𝒟
+  hit : ∀ t ∈ U, h ≤ lh t → subtreeAt U t ∈ 𝒟
 
 /-- Above `s`, the fat tree `U` splits with exponent `k` and reaches `𝒟` at a finite level. -/
 structure Reaches (D : Params M) (V : Set ZFSet.{u}) (𝒟 T : ZFSet.{u}) (k : ℕ) (s U : ZFSet.{u})
@@ -54,7 +55,7 @@ structure Reaches (D : Params M) (V : Set ZFSet.{u}) (𝒟 T : ZFSet.{u}) (k : �
   mem : s ∈ U
   comp : ∀ t ∈ U, t ⊆ s ∨ s ⊆ t
   thick : ∀ t ∈ U, s ⊆ t → Spl D k U t
-  hit : ∀ t ∈ U, h ≤ lh t → cone U t ∈ 𝒟
+  hit : ∀ t ∈ U, h ≤ lh t → subtreeAt U t ∈ 𝒟
 
 /-- Some fat tree above `s` reaches `𝒟` at a finite level. -/
 def Good (D : Params M) (V : Set ZFSet.{u}) (𝒟 T : ZFSet.{u}) (k : ℕ) (s : ZFSet.{u}) : Prop :=
@@ -64,7 +65,7 @@ def Good (D : Params M) (V : Set ZFSet.{u}) (𝒟 T : ZFSet.{u}) (k : ℕ) (s : 
 theorem exists_glue (hT : IsFat D V T) {L : Set ZFSet.{u}} (hL : L.Finite) (hne : L.Nonempty)
     (hl : ∀ s ∈ L, lh s = n) (h : ∀ s ∈ L, Good D V 𝒟 T k s) :
     ∃ U h, IsFat D V U ∧ U ⊆ T ∧ L ⊆ {s | s ∈ U} ∧ (∀ t ∈ U, ∃ s ∈ L, t ⊆ s ∨ s ⊆ t) ∧
-      (∀ t ∈ U, n ≤ lh t → Spl D k U t) ∧ ∀ t ∈ U, h ≤ lh t → cone U t ∈ 𝒟 := by
+      (∀ t ∈ U, n ≤ lh t → Spl D k U t) ∧ ∀ t ∈ U, h ≤ lh t → subtreeAt U t ∈ 𝒟 := by
   choose! F e hF using h
   obtain ⟨A, hA, hAi⟩ := PartitionForcing.finite_mem (V := V) (hL.image F) (by
     rintro _ ⟨s, hs, rfl⟩
@@ -119,8 +120,8 @@ theorem exists_glue (hT : IsFat D V T) {L : Set ZFSet.{u}} (hL : L.Finite) (hne 
     exact hsplit hs ((hF s hs).thick t ht (habove hs ht hn))
   · obtain ⟨s, hs, ht'⟩ := hU.mp ht
     have hn' : n ≤ lh t := (le_max_right _ _).trans hn
-    have he : cone U t = cone (F s) t := ZFSet.ext fun x ↦ by
-      rw [mem_cone, mem_cone]
+    have he : subtreeAt U t = subtreeAt (F s) t := ZFSet.ext fun x ↦ by
+      rw [mem_subtreeAt, mem_subtreeAt]
       refine ⟨fun ⟨hx, hc⟩ ↦ ⟨?_, hc⟩, fun ⟨hx, hc⟩ ↦ ⟨hFU hs hx, hc⟩⟩
       rcases hc with hc | hc
       · exact (hF s hs).fat.tree.down t ht' x (hT.seq (hsub hx)) hc
@@ -164,8 +165,8 @@ theorem definable_good (hMV : M ⊆ V) (h𝒟 : 𝒟 ∈ V) (hT : IsFat D V T) (
   have h : Definable1 V fun s ↦ s ∈ T ∧ ∃ U ∈ V, IsFat D V U ∧ U ⊆ T ∧ s ∈ U ∧
       (∀ t ∈ U, t ⊆ s ∨ s ⊆ t) ∧ (∀ t ∈ U, s ⊆ t → ∃ O ∈ V,
         ZFSet.pair (dom t) (ZFSet.pair (zfNat k) O) ∈ D.β ∧ ∀ d ∈ O, snoc t d ∈ U) ∧
-      ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → cone U t ∈ 𝒟 := by
-    zfdef [hw, definable_snoc, DefTerm.cone (.var _) (.var _)]
+      ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → subtreeAt U t ∈ 𝒟 := by
+    zfdef [hw, definable_snoc, DefTerm.subtreeAt (.var _) (.var _)]
     exact fun a ha b hb ↦ snoc_mem_model a ha b hb
   refine h.of_iff fun ρ _ ↦ and_congr_right fun _ ↦ ⟨?_, ?_⟩
   · rintro ⟨U, hUm, hU, h₁, h₂, h₃, h₄, h, hh, h₅⟩
@@ -230,8 +231,8 @@ theorem exists_bad (hMV : M ⊆ V) (h𝒟 : 𝒟 ∈ V) (hT : IsFat D V T) (hs :
   · by_cases hst : s ⊆ t
     · obtain ⟨d, hd⟩ := hasBig_nonempty (hsucc ht hst le_rfl (hth t (hST ht) hst))
       exact ⟨d, mem_nums_lab.mp hd⟩
-    · obtain ⟨d, hd⟩ := (hT.tree.isTree_cone hs).next t (mem_cone.mpr ⟨hST ht, hcomp t ht⟩)
-      obtain ⟨hdT, hc⟩ := mem_cone.mp hd
+    · obtain ⟨d, hd⟩ := (hT.tree.isTree_cone hs).next t (mem_subtreeAt.mpr ⟨hST ht, hcomp t ht⟩)
+      obtain ⟨hdT, hc⟩ := mem_subtreeAt.mp hd
       refine ⟨d, hSi.mpr ⟨hdT, hc.imp id fun h ↦ ⟨h, fun w hw hsw hwt ↦ ?_⟩⟩⟩
       have hse := ((sub_snoc_iff hs' (hT.seq (hST ht))).mp h).resolve_left hst
       obtain rfl := eq_of_lh hs' (hT.seq hw) hsw (hse ▸ lh_mono (hT.seq hw) (hT.seq hdT) hwt)
@@ -269,11 +270,11 @@ theorem good_of_mem {a : ZFSet.{u}} (ha : IsFat D V a) (haT : a ⊆ T)
   obtain ⟨m, hm⟩ := ha.big k
   obtain ⟨t, ht, -, hl⟩ := ha.tree.exists_above ha.tree.ne (n := max m n) (by rw [lh_empty]; omega)
   have hw := ha.cone ht
-  refine ⟨t, ht, by omega, cone a t, 0, hw, fun _ h ↦ haT (cone_sub h),
-    mem_cone.mpr ⟨ht, .inl fun _ h ↦ h⟩, fun v hv ↦ (mem_cone.mp hv).2, fun v hv htv ↦ ?_,
-    fun v hv _ ↦ hopen _ (hw.cone hv) fun _ h ↦ cone_sub (cone_sub h)⟩
+  refine ⟨t, ht, by omega, subtreeAt a t, 0, hw, fun _ h ↦ haT (subtreeAt_subset h),
+    mem_subtreeAt.mpr ⟨ht, .inl fun _ h ↦ h⟩, fun v hv ↦ (mem_subtreeAt.mp hv).2, fun v hv htv ↦ ?_,
+    fun v hv _ ↦ hopen _ (hw.cone hv) fun _ h ↦ subtreeAt_subset (subtreeAt_subset h)⟩
   have := lh_mono (ha.seq ht) (hw.seq hv) htv
-  exact (spl_cone htv).mpr (hm v (cone_sub hv) (by omega))
+  exact (spl_cone htv).mpr (hm v (subtreeAt_subset hv) (by omega))
 
 /-- **Decision.** A dense set of fat trees which is closed under smaller trees is met at a finite
 level by a tree which agrees with the given one up to length `m`. -/

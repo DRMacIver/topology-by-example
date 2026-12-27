@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
 public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Maps
+public import TopologyByExample.Forcing.Proper.ChainCondition
 
 /-!
 # Small dense subsets on the horizontal axis
@@ -99,7 +100,7 @@ theorem agrees {P : ForcingPoset M.carrier} (hg : IsGeneric P G) (hc : HasCCC M.
       hu ⟨_, hx, hxd.trans hdq, hxp⟩⟩, hdq⟩
   obtain ⟨d, hdG, hdK⟩ := generic_meets_dense_inter_submodel P H₀.left.1
     (H₀.model₁.trans he) he (fun _ h ↦ hs (ZFSet.mem_sep.mp h).1) hv
-    (ccc_master hc H₀.model₁ hb hl P.one_mem_P) hg hg.one_mem
+    (HasCCC.isNGenericIn hc H₀.model₁ hb hl P.one_mem_P) hg hg.one_mem
   obtain ⟨hde, hdk⟩ := ZFSet.mem_inter.mp hdK
   have hfix := hf d (ZFSet.mem_sep.mp hde).1 hdk
   rcases (ZFSet.mem_sep.mp hde).2 with hlp | hn

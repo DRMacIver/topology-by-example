@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Sequence
 public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.Model.FunctionValues
@@ -84,11 +85,12 @@ theorem closed_cut (hCH : CHIn M) {b : ZFSet.{u}} (hbM : b ∈ M)
   obtain ⟨f, hfm, hff, hf⟩ := Singular.select_rel hk hk hd (by
     intro a ha
     have ham := ht hk ha
-    have hs : Small M a := hasInjectionIn_of_mem_cardSuccIn h1 ha
+    have hs : SmallIn M a := hasInjectionIn_of_mem_cardSuccIn h1 ha
     have hsub : cntSubsetsIn M a ⊆ cntSubsetsIn M κ := fun x hx ↦ by
       obtain ⟨hm, hxa, hcnt⟩ := (mem_cntSubsetsIn ham).mp hx
       exact (mem_cntSubsetsIn hk).mpr ⟨hm, fun _ h ↦ ho.isTransitive _ ha (hxa h), hcnt⟩
-    obtain ⟨v, hv, h⟩ := (hs.countable_subsets ham hCH).bound (cntSubsetsIn_mem ham) hbM hb hsub
+    obtain ⟨v, hv, h⟩ := exists_bound_of_smallIn (smallIn_countable_subsets hs ham hCH)
+      (cntSubsetsIn_mem ham) hbM hb hsub
     refine ⟨v, hv, fun s hs' hsa y _ hy ↦ ?_⟩
     obtain ⟨hsm, _, hsc⟩ := (mem_cntSubsetsIn hk).mp hs'
     exact h s ((mem_cntSubsetsIn ham).mpr ⟨hsm, hsa, hsc⟩) y hy)
@@ -106,7 +108,7 @@ theorem closed_cut (hCH : CHIn M) {b : ZFSet.{u}} (hbM : b ∈ M)
     obtain ⟨_, hp⟩ := mem_ran.mp hx
     exact (ZFSet.pair_mem_prod.mp (hgf.1 hp)).2
   have hδo : ZFSet.IsOrdinal δ := isOrdinal_sUnion (fun x hx ↦ ho.mem (hran x hx))
-  have hsmall : Small M δ := hasInjectionIn_sUnion_of_aleph1 (ran_mem hgm)
+  have hsmall : SmallIn M δ := hasInjectionIn_sUnion_of_aleph1 (ran_mem hgm)
     (hasInjectionIn_ran_of_func h1 hgm hgf)
     (fun x hx ↦ hasInjectionIn_of_mem_cardSuccIn h1 (hran x hx))
   have hδ : δ ∈ κ := by

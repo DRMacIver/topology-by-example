@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.AddOmegaTwo.Closed
 public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.Cardinals.PowersUnderCH
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Combinatorics.ClosingChain
 public import TopologyByExample.Forcing.Definability.PureToDefinable
 public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
@@ -117,48 +118,12 @@ theorem hasInjectionIn_smallSubsetsIn {κ X : ZFSet.{u}}
     hκM (hasInjectionIn_of_subset (smallSubsetsIn_mem hX) hSub)
     (hasInjectionIn_union_of_card hκM hκ hWκ hSing (ran_mem hRM) hSingκ hRκ)
 
-/-- A definable collection of codes, one or more per element of A, yields
-an injection into the set B of possible codes if no code is shared. -/
+/-- A definable relation which gives every element of `A` a code in `B`, and no code to two
+elements, yields an injection of `A` into `B`. -/
 theorem hasInjectionIn_of_uniqueCode {A B : ZFSet.{u}} (hA : A ∈ M) (hB : B ∈ M)
-    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R)
-    (hex : ∀ x ∈ A, ∃ y ∈ B, R x y)
-    (huniq : ∀ x ∈ A, ∀ x' ∈ A, ∀ y ∈ B, R x y → R x' y → x = x') :
-    HasInjectionIn M A B := by
-  have hT := TransitiveModel.trans (M := M)
-  have hN := TransitiveModel.nonempty (M := M)
-  let f := ZFSet.sep (fun z => ∃ y ∈ B, ∃ x ∈ A, z = ZFSet.pair y x ∧ R x y)
-    (ZFSet.prod B A)
-  have hfM : f ∈ M := by
-    refine TransitiveModel.sep_mem_of_definable ?_ (TransitiveModel.prod_mem hB hA)
-    exact
-      (DefinablePred.bex_const hT hB (DefinablePred.bex_const hT hA
-      ((Delta0Pred.isPair hT hN 1 0 2).toDefinable.and hR)))
-  have hf : IsFunction f := by
-    refine ⟨fun z hz => ?_, fun y x x' h h' => ?_⟩
-    · obtain ⟨_, a, _, b, _, he, _⟩ := ZFSet.mem_sep.mp hz
-      exact ⟨a, b, he⟩
-    · obtain ⟨_, _, hy, _, hx, he, hr⟩ := ZFSet.mem_sep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      obtain ⟨_, _, _, _, hx', he', hr'⟩ := ZFSet.mem_sep.mp h'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
-      exact huniq x hx x' hx' y hy hr hr'
-  have hr : ran f = A := by
-    ext x
-    constructor
-    · intro hx
-      obtain ⟨y, hy⟩ := mem_ran.mp hx
-      exact (ZFSet.pair_mem_prod.mp (ZFSet.mem_sep.mp hy).1).2
-    · intro hx
-      obtain ⟨y, hy, hr⟩ := hex x hx
-      exact mem_ran.mpr ⟨y, ZFSet.mem_sep.mpr
-        ⟨ZFSet.pair_mem_prod.mpr ⟨hy, hx⟩, y, hy, x, hx, rfl, hr⟩⟩
-  rw [← hr]
-  refine hasInjectionIn_trans (ran_mem hfM) (dom_mem hfM) hB
-    (hasInjectionIn_ran_of_func (dom_mem hfM) hfM hf.isFunc_dom_ran)
-    (hasInjectionIn_of_subset (dom_mem hfM) ?_)
-  intro y hy
-  obtain ⟨x, hx⟩ := mem_dom.mp hy
-  exact (ZFSet.pair_mem_prod.mp (ZFSet.mem_sep.mp hx).1).1
+    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R) (hex : ∀ x ∈ A, ∃ y ∈ B, R x y)
+    (huniq : ∀ x ∈ A, ∀ x' ∈ A, ∀ y ∈ B, R x y → R x' y → x = x') : HasInjectionIn M A B :=
+  hasInjectionIn_of_selector hA hB hR hex huniq
 
 private def firstDifference (β X Y : ZFSet.{u}) : Prop :=
   ¬ (β ∈ X ↔ β ∈ Y) ∧ ∀ α ∈ β, α ∈ X ↔ α ∈ Y

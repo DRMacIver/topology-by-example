@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.NarrowColumns.Projection
 import TopologyByExample.Forcing.Cardinals.SmallSubsets
@@ -69,7 +70,7 @@ theorem FiniteConditions.dom_subset (hc : FiniteConditions Q α) {p : ZFSet.{u}}
 
 private theorem small_common (he : Earlier Q P β) (hβ : β ∈ N) (hA : A ∈ N)
     (hc : IsCountableIn N A) (hT : T ∈ N) (hTQ : T ⊆ Q.P) (ht : DistinctOn Q A T)
-    (h : ∀ p ∈ T, ∀ q ∈ T, tail p β = tail q β) : IsSmall N T := by
+    (h : ∀ p ∈ T, ∀ q ∈ T, tail p β = tail q β) : SmallIn N T := by
   refine ht.small_of_projection hA hc hT hTQ he.ccc he.few hβ he.res
     (fun r hr p hp ↦ he.mono r hr p (hTQ hp)) ?_
   intro a _ p hp q hq r hr hra hrp hh
@@ -78,7 +79,7 @@ private theorem small_common (he : Earlier Q P β) (hβ : β ∈ N) (hA : A ∈ 
 
 private theorem small_bounded (he : Earlier Q P β) (hβ : β ∈ N) (hA : A ∈ N)
     (hAQ : A ⊆ Q.P) (hc : IsCountableIn N A) (hT : T ∈ N) (hTQ : T ⊆ Q.P)
-    (ht : DistinctOn Q A T) (h : ∀ a ∈ A, dom a ⊆ β) : IsSmall N T := by
+    (ht : DistinctOn Q A T) (h : ∀ a ∈ A, dom a ⊆ β) : SmallIn N T := by
   refine ht.small_of_projection hA hc hT hTQ he.ccc he.few hβ he.res
     (fun r hr p hp ↦ he.mono r hr p (hTQ hp)) ?_
   rintro a ha p _ q hq r hr hra _ ⟨s, hs, hsr, hsq⟩
@@ -91,7 +92,7 @@ theorem Earlier.fewTraces_succ (he : Earlier Q P β) (hβ : β ∈ N)
   refine fewTraces_of_distinct fun A hA _ hc T hT hTQ ht ↦ ?_
   have h1 : aleph1In N ∈ N := aleph1In_mem
   let R (ξ p : ZFSet.{u}) := (ξ = aleph1In N ∧ β ∉ dom p) ∨ ZFSet.pair β ξ ∈ p
-  refine isSmall_of_cover (R := R) hT (insert_mem h1 h1)
+  refine smallIn_of_cover (R := R) hT (insert_mem h1 h1)
     (card_insert_self_inj h1 omega_subset_aleph1In) (by unfold R; zfdef) ?_ ?_
   · intro p hp
     by_cases h : β ∈ dom p
@@ -138,11 +139,11 @@ theorem fewTraces_limit (hα : α ∈ N) (ho : ZFSet.IsOrdinal α)
   have hζN := trans hα hζ
   let R (a p : ZFSet.{u}) := ∃ γ ∈ dom a, ζ ⊆ γ ∧ dom p ⊆ γ
   by_cases hall : ∀ p ∈ T, ∃ a ∈ A, R a p
-  · refine isSmall_of_cover hT hA (isSmall_of_countable hA hc)
+  · refine smallIn_of_cover hT hA (smallIn_of_isCountableIn hA hc)
       (by unfold R; zfdef) hall fun a ha U hU hUT hR ↦ ?_
     have hd := dom_mem (trans hA ha)
-    refine isSmall_of_cover (R := fun γ p ↦ ζ ⊆ γ ∧ dom p ⊆ γ)
-      hU hd (isSmall_of_countable hd (isCountableIn_of_isFiniteIn hd
+    refine smallIn_of_cover (R := fun γ p ↦ ζ ⊆ γ ∧ dom p ⊆ γ)
+      hU hd (smallIn_of_isCountableIn hd (isCountableIn_of_isFiniteIn hd
         (hcond _ (hAQ ha)).2.2)) (by zfdef) hR fun γ hγ V hV hVU hVγ ↦ ?_
     rcases ZFSet.eq_empty_or_nonempty V with rfl | ⟨p, hp⟩
     · exact hasInjectionIn_of_subset hV (ZFSet.empty_subset _)
@@ -183,7 +184,7 @@ theorem fewTraces_iteration (R : ZFSet.{u} → ForcingPoset N → Prop)
   rcases hζ with rfl | hζ
   · have h := singleton_mem Q.one_mem
     refine fun A _ hA _ ↦ ⟨_, h, fun _ hp ↦ ZFSet.mem_singleton.mp hp ▸ Q.one_mem_P,
-      isSmall_of_countable h (isCountableIn_singleton Q.one_mem),
+      smallIn_of_isCountableIn h (isCountableIn_singleton Q.one_mem),
       fun p hp ↦ ⟨Q.one, ZFSet.mem_singleton.mpr rfl, fun a ha ↦ ?_⟩⟩
     exact iff_of_true (hbase _ hs _ (hA ha) _ hp) (hbase _ hs _ (hA ha) _ Q.one_mem_P)
   have he (β) (hβ : β ∈ α) (hζβ : ζ ⊆ β) : ∃ P, Earlier Q P β := by

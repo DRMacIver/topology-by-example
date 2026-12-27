@@ -310,7 +310,7 @@ theorem fast (hk : k ∈ insert κ κ) (hkb : k ⊆ β) (hkN : k ∈ N) (hO : li
     have h2 := H.res_rel hkN Hk.carrier
     have h3 := H.carrier
     have h4 := Hk.carrier
-    exact sep_mem_model hm (prod_mem_submodel hm h3 hω) (by bdef hne)
+    exact sep_mem_model hm (Model.prod_mem hm h3 hω) (by bdef hne)
   have hTt : T ∈ tabs S hβ C Ω N :=
     ZFSet.mem_sep.mpr ⟨hTN, fullTable_pull hkb (fullTable_filled hd)⟩
   have htree : treeAt (quot S hβ k K) (P S hβ).le T ∅ = A := by

@@ -54,7 +54,7 @@ theorem marking (hm : Marking R)
     (hp : (R.eval hg).P ∈ K) (he : apply g (R.eval hg).P = (R.eval hg).P)
     (hx : x ∈ (R.eval hg).P) (hk : x ∈ K) :
     ∃ r, (R.eval hg).Le r x ∧
-      ∀ H, IsGeneric (R.eval hg) H → r ∈ H → Meets (R.eval hg) K H ∧
+      ∀ H, IsGeneric (R.eval hg) H → r ∈ H → CaptureMixed.Meets (R.eval hg) K H ∧
         ∀ y ∈ K, y ∈ H → apply g y ∈ H := by
   obtain ⟨Q, A, hs, hq, hr⟩ := hm G hg
   rw [hr] at hp he hx ⊢
@@ -73,7 +73,7 @@ theorem last (hg : IsGeneric P G) (hp : p ∈ G) (ha : p ∈ aligned P K h)
     (hσ : σ ∈ names P K) (hv : val G σ ∈ (R.eval hg).P) :
     ∃ r, (R.eval hg).Le r (val G σ) ∧
       ∀ H, IsGeneric (R.eval hg) H → r ∈ H →
-        Meets (R.eval hg) (genericSubmodel P K G) H ∧ Matches P K h G H := by
+        CaptureMixed.Meets (R.eval hg) (genericSubmodel P K G) H ∧ Matches P K h G H := by
   have hb := s₀.base
   obtain ⟨hm, hu⟩ := mem_aligned.mp ha
   have hθ : aleph1In (M.extend P hg).carrier ∈ θ :=

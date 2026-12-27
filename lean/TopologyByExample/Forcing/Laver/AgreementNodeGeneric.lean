@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Laver.AgreementNode
 public import TopologyByExample.Forcing.Laver.DominatingReal
 public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Avoidance along the generic Laver real
@@ -47,7 +48,7 @@ theorem generic_successor (hG : IsGeneric (laverPoset M.carrier) G)
     (hn : n ∈ ZFSet.omega) (hun : dom u ⊆ n) :
     ∃ t ∈ V, u ⊆ t ∧ dom t = n ∧
       ∃ k ∈ ZFSet.omega, apply (val G (laverRealName M.carrier)) n = k ∧ snoc t k ∈ V ∧
-        ∃ W ∈ G, W ⊆ laverSubtree V (snoc t k) := by
+        ∃ W ∈ G, W ⊆ subtreeAt V (snoc t k) := by
   have hVt := mem_laverP.mp (hG.subset hV)
   let MG := (M.extend (laverPoset M.carrier) hG).carrier
   have : TransitiveModel MG := (M.extend (laverPoset M.carrier) hG).model
@@ -208,7 +209,7 @@ def PureFusion (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
         ∃ V, (laverPoset M).Le V W ∧ IsLaverStem V t ∧ P V) →
       ∃ S, (laverPoset M).Le S U ∧ IsLaverStem S u ∧
         ∀ t ∈ S, u ⊆ t → ∃ V, (laverPoset M).Le V U ∧ IsLaverStem V t ∧ P V ∧
-          laverSubtree S t ⊆ V
+          subtreeAt S t ⊆ V
 
 /-- At a fixed level, pure decisions on the children have a common
 finite width, uniformly over all stronger conditions with stems at
@@ -234,7 +235,7 @@ theorem generic_conditions {G : Set ZFSet.{u}} (hG : IsGeneric (laverPoset M) G)
       ∃ C ∈ M, C ⊆ X ∧ HasInjectionIn M C ZFSet.omega ∧
         ∀ x ∈ X, x ∉ C → ∀ t ∈ S, s ⊆ t → ∃ N ∈ ZFSet.omega,
           ∀ k ∈ ZFSet.omega, N ⊆ k → snoc t k ∈ S →
-            ∃ V ∈ laverP M, laverSubtree S (snoc t k) ⊆ V ∧ ∃ a ∈ B,
+            ∃ V ∈ laverP M, subtreeAt S (snoc t k) ⊆ V ∧ ∃ a ∈ B,
               ZFSet.pair (dom t) (ZFSet.pair V (ZFSet.pair k a)) ∈ Z ∧ apply x k ∉ a := by
   have hT := mem_laverP.mp (hG.subset hTG)
   obtain ⟨S, hS, ⟨s, _, ⟨_, hs⟩, C, hc, hcnt, he⟩, hst⟩ :=
@@ -284,7 +285,7 @@ theorem generic_avoidance (hG : IsGeneric (laverPoset M.carrier) G)
     (hsub : X ⊆ omegaFunsIn M.carrier)
     (havoid : ∀ x ∈ X, x ∉ C → ∀ t ∈ S, s ⊆ t → ∃ N ∈ ZFSet.omega,
       ∀ k ∈ ZFSet.omega, N ⊆ k → snoc t k ∈ S →
-        ∃ V ∈ laverP M.carrier, laverSubtree S (snoc t k) ⊆ V ∧ ∃ a ∈ B,
+        ∃ V ∈ laverP M.carrier, subtreeAt S (snoc t k) ⊆ V ∧ ∃ a ∈ B,
           ZFSet.pair (dom t) (ZFSet.pair V (ZFSet.pair k a)) ∈ Z ∧ apply x k ∉ a)
     (hcompat : Reads M G B Z A) :
     ∀ x ∈ X, x ∉ C → ∃ N ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, N ⊆ n →

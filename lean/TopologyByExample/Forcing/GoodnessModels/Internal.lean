@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.ConvergentCompacta.Internal
 public import TopologyByExample.Forcing.GoodnessModels.Links
 public import TopologyByExample.Forcing.Model.Elements
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.GoodnessModels.Bounded
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 

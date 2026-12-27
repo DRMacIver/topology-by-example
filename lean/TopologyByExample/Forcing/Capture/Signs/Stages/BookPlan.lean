@@ -192,7 +192,7 @@ theorem readsGerm_iff : ReadsGerm (M.extend _ hx).carrier
       (entries M.carrier wide) I.poset.P I.poset.le (C.tails (insert j j)) T T' ↔
     ∃ z ∈ T', Happens B (joint G H) z ∧ L.Choice Z hg hh hx T T' A z := by
   have hX := L.table.names.mem
-  have hsub := left_sub (P := I.prev.poset) hg hh hx
+  have hsub := CaptureLocate.inclusion (P := I.prev.poset) hg hh hx
   have hent (p) (hp : p ∈ I.poset.P) (hj : j ∈ dom p) :
       apply p j ∈ entries M.carrier wide := (I.mem_iff.mp hp).entry hj
   have hread (a) (ha : a ∈ entries M.carrier wide) :
@@ -483,7 +483,7 @@ theorem GuideLink.germPair_iff (K : C.Iter f δ) (hy : Y ∈ M.carrier) (hi : i 
   · intro h G hg H hh hx
     exact (L.readsGerm_iff Z hg hh hx).mp (h _ hx)
   intro h N hx
-  obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hx
+  obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hx
   exact (L.readsGerm_iff Z hg hh hx).mpr (h G hg H hh hx)
 
 /-- The pairs of graphs related by the chosen names, for all steps at once. -/
@@ -569,7 +569,7 @@ theorem GuideLink.Selects.represents {T T' E : ZFSet.{u}} {J : C.Iter f (insert 
   intro A B hz
   obtain ⟨⟨a, hA⟩, ⟨b, hB⟩, hv⟩ := (h A B).mp hz
   refine ⟨a, hA, hB.code, fun ⟨N', hx⟩ t ↦ (hB.iff ⟨N', hx⟩ t).trans ?_⟩
-  obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hx
+  obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hx
   obtain ⟨z, -, hz, hcz⟩ := hv G hg H hh hx
   obtain ⟨k, hk, hsk⟩ :=
     (pattern_of_generic (C := C) hh).value J.last_mem (ZFSet.mem_irrefl _)

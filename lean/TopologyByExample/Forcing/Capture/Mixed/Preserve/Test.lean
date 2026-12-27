@@ -24,7 +24,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureMixed
 
 open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
-open LaverHitting (definable2_positive)
 
 open CaptureCanonical CaptureCuts CaptureThreads CaptureStages CaptureMarks
 
@@ -63,7 +62,7 @@ theorem covers_of_master (hk : Model M.carrier θ K) (hp : P.P ∈ K) (hl : P.le
     (ZFSet.pair_mem_prod.mpr ⟨hup.mem_left, ht⟩)
   have hv := hj.upward hj' (ZFSet.pair_mem_prod.mpr ⟨ha, ht⟩)
     (prodPoset_le_iff.mpr ⟨hua, Q.le_refl _ ht⟩)
-  obtain ⟨z, hz, hz'⟩ := master_hit hk (model_prod_mem hk hp hq)
+  obtain ⟨z, hz, hz'⟩ := master_hit hk (Model.prod_mem hk hp hq)
     (product_relation_mem hk hp hl hq hr) hj ((hm.mono hup).product _ ht) hj' he ⟨_, hv, hat⟩
   obtain ⟨b, hb, y, _, rfl⟩ := ZFSet.mem_prod.mp (hj.subset hz)
   obtain ⟨hbe, hbk⟩ := ZFSet.mem_inter.mp hz'
@@ -107,7 +106,7 @@ theorem JointMasters.keeps (h : JointMasters P Q) : Keeps P Q := by
   obtain ⟨τ, hτ, hn, rfl⟩ := hA
   let E := ZFSet.pairSep (fun p t ↦ ForcesMem P p (check P.one t) τ) P.P Q.P
   have he : E ∈ M.carrier :=
-    pairSep_mem (definable2_positive P hτ) P.P_mem Q.P_mem
+    pairSep_mem (definable2_forcesCheckMem P hτ) P.P_mem Q.P_mem
   have hv (t) (ht : t ∈ Q.P) : t ∈ val G τ ↔ ∃ a ∈ G, ZFSet.pair a t ∈ E := by
     have hh := truth_mem hg (check_mem P.one_mem (trans Q.P_mem ht)) hτ
       (isName_check P.one_mem_P t) hn

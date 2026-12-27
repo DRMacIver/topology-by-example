@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Relations
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Hits
+public import TopologyByExample.Forcing.Proper.ChainCondition
 
 /-!
 # Reflecting a choice in the commuted extension
@@ -45,7 +46,7 @@ theorem Represents.reflect (h : Represents I D A E F H)
       (PureDelta0.pair_mem 0 2 6)))) [T, A, F, E] (by simp [ht, ha, hf, he]) (fun _ _ ↦ Iff.rfl)
   obtain ⟨x, hx, hd⟩ := hv
   obtain ⟨a, ha', hax, q, hq, haq⟩ := (h x (hs hx)).mp hd
-  obtain ⟨r, hrg, hr⟩ := master_hit hk hp hl hg (ccc_master hc hk hp hl P.one_mem_P)
+  obtain ⟨r, hrg, hr⟩ := master_hit hk hp hl hg (HasCCC.isNGenericIn hc hk hp hl P.one_mem_P)
     hg.one_mem hb ⟨_, (hh q).mp hq, ZFSet.mem_sep.mpr
       ⟨hg.subset ((hh q).mp hq), _, hx, _, ha', hax, haq⟩⟩
   obtain ⟨hrb, hrk⟩ := ZFSet.mem_inter.mp hr
@@ -63,7 +64,7 @@ The witness is old and hence belongs to the original elementary model. -/
 theorem Knows.meet (hk : Knows P θ K) (h₁ : PreservesOne P) (hc : Keeps P Q)
     (hq : Q.P ∈ K) (hl : Q.le ∈ K) (hj : IsGeneric P J)
     (hm : IsNGenericIn M.carrier P K p) (hp : p ∈ J)
-    (hg : IsGeneric (later Q (W := (M.extend P hj).carrier)
+    (hg : IsGeneric (Q.over (W := (M.extend P hj).carrier)
       (subset_genericExtension _ hj.one_mem)) G)
     (hh : ∀ x, x ∈ H ↔ x ∈ G)
     (ha : A ∈ K) (he : E ∈ K) (hf : F ∈ K) (h : Represents P.P D A E F H)

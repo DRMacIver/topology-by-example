@@ -91,7 +91,7 @@ theorem Condition.loose (h : Condition P A a F) (hs : Sound P A)
   have hd : Definable2 M.carrier fun Z γ ↦
       ∀ α ∈ aleph1In M.carrier, γ ⊆ α → Loose P Z a α := by
     zfdef [def_loose P]
-  obtain ⟨γ, hγ, hr⟩ := CaptureVertices.bound_requests h.family h.countable hd fun _ hz ↦
+  obtain ⟨γ, hγ, hr⟩ := exists_countable_bound h.family h.countable hd fun _ hz ↦
     (hh _ hz).loose hs (h.promise hz) ha hδ hb
   obtain ⟨η, hη, hγη, hδη⟩ := exists_aleph1In_upper hγ hδ
   obtain ⟨α, hα, hηα, hβα⟩ := exists_aleph1In_upper hη hβ

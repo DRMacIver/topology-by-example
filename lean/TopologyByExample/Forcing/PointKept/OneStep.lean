@@ -41,7 +41,7 @@ theorem lengths_mem : lengths.{u} ∈ V := by
 /-- The relation between finite sequences and their extensions belongs to every model. -/
 theorem extensions_mem : extensions.{u} ∈ V := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hF : Seqs.{u} ∈ V := finSeqs_mem_of_mem hω
+  have hF : natSeqs.{u} ∈ V := finSeqs_mem_of_mem hω
   exact pairSep_mem (by zfdef; exact .snoc (.var _) (.var _)) hF (prod_mem hω hF)
 
 /-- The members of a list, packed into one set. -/
@@ -73,7 +73,7 @@ theorem ar_of_rates (hN : ArithModel V θ N) (hR : rates.{u} l ∈ N) :
   obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun n m a ↦ ∃ (L : ℕ) (t : List Str) (s : Str),
     encode (m, L) = n ∧ encode t = a ∧ t.length = 1 ∧ t[0]? = some s ∧ s.length = L)
     (by arith h𝒩)
-  have h1 := MeasuredQSet.ar_mem (hN.real (R := fun n ↦ ∃ m ∈ ZFSet.omega.{u},
+  have h1 := ar_mem (hN.real (R := fun n ↦ ∃ m ∈ ZFSet.omega.{u},
     ∃ a ∈ ZFSet.omega.{u}, ZFSet.pair n (ZFSet.pair m a) ∈ φ ∧ ∃ ρ ∈ rates.{u} l,
       ZFSet.pair m a ∈ ρ) (by bdef hne))
   refine (h1.comp h𝒩 Primrec.encode).of_iff fun ⟨m, L⟩ ↦ ?_
@@ -111,7 +111,7 @@ theorem exists_target_mem (hN : ArithModel V θ N) (hMV : M ⊆ V) (hv : D.Valid
   have hne := hN.nonempty
   have hω := hN.omega
   have h0 : (∅ : ZFSet.{u}) ∈ N := hN.nat 0
-  have hΩω := prod_mem_submodel hN.model hΩ hω
+  have hΩω := PPointLimit.Model.prod_mem hN.model hΩ hω
   have hnats : ∀ O ∈ V, O ⊆ ZFSet.omega → O ∈ H := fun _ hO hs ↦ hL.sub hO hL.omega hs
   have hsubH {p : ZFSet.{u}} (hp : p ∈ D.conds V ZFSet.omega Y) : p ∈ H :=
     hL.trans.mem_trans hp hL.poset
@@ -216,8 +216,9 @@ theorem exists_setting (hl : D.N = MeasuredQSet.labels) (hthin : D.sys.Thins)
   have hωN := hA.omega
   have hS : Setting D W.carrier ZFSet.omega Y' (heredCardLtIn W.carrier κ) θ N l := by
     refine ⟨hMW, omega_mem, hY'W, hA, hv, he.symm ▸ hL, ⟨?_, hHN, hfull, hβ, hE, hΩ, hωN, hY', hωN,
-      hA.nat 0, hlen, hext, hcode, prod_mem_submodel hm hωN hωN, prod_mem_submodel hm hΩ hωN,
-      prod_mem_submodel hm ?_ hHN⟩, hxN, hlN, hl, hthin, hnar⟩
+      hA.nat 0, hlen, hext, hcode, PPointLimit.Model.prod_mem hm hωN hωN,
+      PPointLimit.Model.prod_mem hm hΩ hωN,
+      PPointLimit.Model.prod_mem hm ?_ hHN⟩, hxN, hlN, hl, hthin, hnar⟩
     · exact (congrArg (· ∈ N) he).mpr hPc
     · exact (congrArg (· ∈ N) he).mpr hPc
   exact ⟨Y', hS, poset_congr hMW (omega_mem (M := W.carrier)) hY hY'W he⟩

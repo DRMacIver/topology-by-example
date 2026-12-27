@@ -130,7 +130,7 @@ theorem adds_lists (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
   obtain ⟨δ, hδ⟩ := exists_closed hmv F hs hl hv hy he hi hH
   have hδ' : δ ∈ aleph1In V := hv.aleph1.symm ▸ hδ.count
   have hmδ := trans aleph1In_mem hδ'
-  obtain ⟨r, hr, hf⟩ := fin_countable hmδ (isCountableIn_of_mem_aleph1In hδ')
+  obtain ⟨r, hr, hf⟩ := isCountableIn_finSubsetsIn hmδ (isCountableIn_of_mem_aleph1In hδ')
   have hp := positive hmv F hs hl hv hy
   have ht : Samples M S B (Large D Y) Γ E v (sample V D Y e H δ r) := by
     refine ⟨sample_test hmv F hs D hy he hi hH hδ' hr hf,

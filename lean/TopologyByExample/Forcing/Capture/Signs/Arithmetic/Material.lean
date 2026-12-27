@@ -35,14 +35,6 @@ variable {m : Language.{u}} {α β γ δ : Type*} [Codec m α] [Codec m β] [Cod
 
 open Walsh
 
-/-- The constant zero oracle is visible. -/
-theorem blank (m : Language.{u}) : m.Visible (fun _ _ ↦ ∅) := by
-  refine ⟨fun _ _ ↦ m.zero, ?_⟩
-  have ha := m.alg
-  have hk := m.known
-  have he := ha.empty
-  trace_def ha
-
 /-- The values obtained from arbitrary traces of rationals are arithmetic. -/
 theorem Scalar.amount [Numerical m] {P : ZFSet.{u} → Oracle.{u} → α → Fraction → Prop}
     (hp : m.Arith fun t f (a : α × Fraction) ↦ P t f a.1 a.2) :
@@ -102,7 +94,7 @@ theorem read_series [Numerical m] (he : e ∈ m.tests) :
 theorem store_series {F : ZFSet.{u} → α → Series ℕ}
     (hf : m.Expansion (fun t _ ↦ F t)) :
     ∃ e ∈ m.tests, ∀ t ∈ m.space, ∀ i, series e (ZFSet.pair t (m.write i)) = F t i := by
-  obtain ⟨P, hp, he⟩ := Arith.eval hf m.blank
+  obtain ⟨P, hp, he⟩ := Arith.eval hf m.visible_zero
   let R (p : ZFSet.{u}) := P (unpack (unpack p).1).1
     (ZFSet.pair (ZFSet.pair (unpack (unpack p).1).2 (unpack (unpack p).2).1)
       (unpack (unpack p).2).2)

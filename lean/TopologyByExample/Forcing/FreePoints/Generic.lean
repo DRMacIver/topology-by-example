@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.FreePoints.Fusion
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 
@@ -65,7 +66,7 @@ theorem not_near_of_disjoint (hT : IsPointFamilyIn V T F) (hs : s ∈ T) {P : ZF
 
 /-- One more point does not change that the points are small. -/
 theorem Small.insert (S₀ : Fams V X τ φ) (h : Small V X τ φ a) (hξ : ξ ∈ X)
-    (ht : t ∈ sec V sq τ ξ) : Small V X τ φ (insert (ZFSet.pair ξ t) a) := by
+    (ht : t ∈ sec V natPairs τ ξ) : Small V X τ φ (insert (ZFSet.pair ξ t) a) := by
   intro η hη
   obtain ⟨c, hc, hcc, hcφ, hcs⟩ := h η hη
   by_cases he : η = ξ
@@ -77,9 +78,9 @@ theorem Small.insert (S₀ : Fams V X τ φ) (h : Small V X τ φ a) (hξ : ξ �
   have T := S₀.family η hη
   obtain ⟨n, hn, A, hA, hsep⟩ := T.separated t ht
   obtain ⟨hAr, hAφ⟩ := ZFSet.mem_sep.mp hA
-  have hAV := TransitiveModel.trans rls_mem hAr
-  obtain ⟨hcV, hcr⟩ := (mem_powersetIn rls_mem).mp hc
-  refine ⟨_, (mem_powersetIn rls_mem).mpr ⟨insert_mem hAV hcV, fun B hB ↦ ?_⟩,
+  have hAV := TransitiveModel.trans realsIn_mem hAr
+  obtain ⟨hcV, hcr⟩ := (mem_powersetIn realsIn_mem).mp hc
+  refine ⟨_, (mem_powersetIn realsIn_mem).mpr ⟨insert_mem hAV hcV, fun B hB ↦ ?_⟩,
     isCountableIn_insert hAV hcV hcc, fun B hB ↦ ?_, fun s hs ↦ ?_⟩
   · rcases ZFSet.mem_insert_iff.mp hB with rfl | hB
     exacts [hAr, hcr hB]
@@ -110,7 +111,7 @@ include S
 member of a given countable part of the cover. -/
 theorem exists_point (hp : p ∈ conds V X τ φ J) (hξ : ξ ∈ X) (hcV : c ∈ V)
     (hcs : c ⊆ sec V ZFSet.omega φ ξ) (hcc : IsCountableIn V c) :
-    ∃ q ∈ conds V X τ φ J, CondLe V X q p ∧ ∃ t ∈ sec V sq τ ξ, ZFSet.pair ξ t ∈ sup q ∧
+    ∃ q ∈ conds V X τ φ J, CondLe V X q p ∧ ∃ t ∈ sec V natPairs τ ξ, ZFSet.pair ξ t ∈ sup q ∧
       ∀ A ∈ c, ¬ NearIn t (· ∈ A) := by
   have S₀ := S.fams
   have I := S.ideal
@@ -237,13 +238,13 @@ private theorem countable_mem {Y Z : ZFSet.{u}} (hY : Y ∈ (N.extend _ hH).carr
 
 /-- Countably many points at an index belong to one condition of the generic filter. -/
 private theorem exists_common (hξ : ξ ∈ X) (hC : C ∈ (N.extend _ hH).carrier)
-    (hCs : C ⊆ sec N.carrier sq τ ξ) (hc : IsCountableIn (N.extend _ hH).carrier C)
+    (hCs : C ⊆ sec N.carrier natPairs τ ξ) (hc : IsCountableIn (N.extend _ hH).carrier C)
     (h : ∀ t ∈ C, ∃ p ∈ H, ZFSet.pair ξ t ∈ sup p) :
     ∃ q ∈ H, ∀ t ∈ C, ZFSet.pair ξ t ∈ sup q := by
   have hX := S.fams.index_mem
   have hτ := S.fams.points_mem
   have hP := S.conds_mem
-  have hsV : sec N.carrier sq τ ξ ∈ N.carrier := by
+  have hsV : sec N.carrier natPairs τ ξ ∈ N.carrier := by
     have := TransitiveModel.trans hX hξ
     exact sep_mem_of_definable (by zfdef) rlsq_mem
   rcases S.countable_down hH hC hsV hCs hc with rfl | ⟨e, he, hef, hes⟩
@@ -280,7 +281,7 @@ private theorem exists_common (hξ : ξ ∈ X) (hC : C ∈ (N.extend _ hH).carri
 
 /-- **Uncountable free sets.** In the extension by the poset, the family with index `ξ` has an
 uncountable free set of points. -/
-theorem exists_free (hξ : ξ ∈ X) : ∃ D ∈ (N.extend _ hH).carrier, D ⊆ sec N.carrier sq τ ξ ∧
+theorem exists_free (hξ : ξ ∈ X) : ∃ D ∈ (N.extend _ hH).carrier, D ⊆ sec N.carrier natPairs τ ξ ∧
     ¬ IsCountableIn (N.extend _ hH).carrier D ∧ IsFreeIn D := by
   have hs : N.carrier ⊆ (N.extend _ hH).carrier := subset_genericExtension _ hH.one_mem
   have hX := S.fams.index_mem
@@ -288,10 +289,10 @@ theorem exists_free (hξ : ξ ∈ X) : ∃ D ∈ (N.extend _ hH).carrier, D ⊆ 
   have hφ := S.fams.cover_mem
   have hξN := TransitiveModel.trans hX hξ
   have hF := S.fams.family ξ hξ
-  let T := sec N.carrier sq τ ξ
+  let T := sec N.carrier natPairs τ ξ
   let F := sec N.carrier ZFSet.omega φ ξ
   have hTN : T ∈ N.carrier := sep_mem_of_definable (by zfdef) rlsq_mem
-  have hFN : F ∈ N.carrier := sep_mem_of_definable (by zfdef) rls_mem
+  have hFN : F ∈ N.carrier := sep_mem_of_definable (by zfdef) realsIn_mem
   have hF : IsPointFamilyIn N.carrier T F := hF
   have hTm {t} (ht : t ∈ T) : t ∈ rlsq N.carrier ∧ ZFSet.pair ξ t ∈ τ := ZFSet.mem_sep.mp ht
   have hT := hs hTN
@@ -367,7 +368,7 @@ theorem exists_free (hξ : ξ ∈ X) : ∃ D ∈ (N.extend _ hH).carrier, D ⊆ 
       obtain ⟨p, hp, h⟩ := (hprev v hv).1.2.1
       exact ⟨p, hgm.mp hp, h⟩
     obtain ⟨c₁, hc₁, hc₁c, hc₁φ, hc₁s⟩ := (mem_conds (hH.subset hq)).2.2 ξ hξ
-    obtain ⟨hc₁N, hc₁r⟩ := (mem_powersetIn rls_mem).mp hc₁
+    obtain ⟨hc₁N, hc₁r⟩ := (mem_powersetIn realsIn_mem).mp hc₁
     have hcN := union_mem hc₀ hc₁N
     have hcF : ZFSet.sUnion E ∪ c₁ ⊆ F := fun A hA ↦ by
       rcases ZFSet.mem_union.mp hA with hA | hA

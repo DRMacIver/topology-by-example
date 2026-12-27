@@ -95,12 +95,6 @@ private theorem rowSets_mem_conds (hR : R ∈ V) (hc : PointCountable V (aleph1I
 
 end Rows
 
-/-- If point-countable families omit points, then Cantor space has no partition into `ℵ₁` closed
-sets. -/
-theorem not_closedPartitionIn_of_avoiding {W : Set ZFSet.{u}} [TransitiveModel W]
-    (h : Avoiding W) : ¬ClosedPartitionIn W :=
-  BoundedQSet.not_closedPartitionIn_of_avoiding h
-
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {E : ZFSet.{u}}
 
 /-- **No partition.** After a countable support iteration which uses the forcing with promises

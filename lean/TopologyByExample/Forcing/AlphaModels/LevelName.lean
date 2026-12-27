@@ -58,20 +58,11 @@ section Model
 
 variable {M : CTM.{u}} {θ N L b x y : ZFSet.{u}}
 
-theorem prod_mem_submodel (h : Model M.carrier θ N) (hx : x ∈ N) (hy : y ∈ N) :
-    ZFSet.prod x y ∈ N := by
-  have h' := LaverHitting.reflect_relation h.mem h.regular h.omega h.elem.2.2 hx hy
-    (P := fun a _ ↦ a = a) (Delta0Pred.eq nonempty 0 0).toDefinable
-    (PureDelta0.eq 1 1).toPureFormula (ρ := fun _ ↦ x) (fun _ ↦ hx) fun _ _ _ _ ↦ Iff.rfl
-  convert h' using 1
-  ext z
-  simp [ZFSet.mem_pairSep, ZFSet.mem_prod]
-
 theorem level_mem_submodel (h : Model M.carrier θ N) (hL : L ∈ N) (hb : b ∈ ZFSet.omega.{u}) :
     level L b ∈ N := by
   have hw := elemSubmodel_omega_mem h.mem h.regular h.omega h.elem.2.2 ⟨_, hL⟩
   refine elemSubmodel_sep_mem_of_pureDelta0 h.mem h.regular h.omega h.elem
-    (prod_mem_submodel h hw hw) (PureDelta0.pair_mem 1 0 2) [b, L] ?_ fun _ _ ↦ Iff.rfl
+    (h.prod_mem hw hw) (PureDelta0.pair_mem 1 0 2) [b, L] ?_ fun _ _ ↦ Iff.rfl
   simp only [List.mem_cons, List.not_mem_nil, or_false]
   rintro _ (rfl | rfl)
   exacts [elemSubmodel_omega_subset h.mem h.regular h.omega h.elem.2.2 ⟨_, hL⟩ hb, hL]
@@ -79,7 +70,7 @@ theorem level_mem_submodel (h : Model M.carrier θ N) (hL : L ∈ N) (hb : b ∈
 theorem tab_mem_submodel (h : Model M.carrier θ N) (hL : L ∈ N) (hb : b ∈ ZFSet.omega.{u}) :
     tab L b ∈ N := by
   unfold tab constTable
-  refine prod_mem_submodel h ?_ (level_mem_submodel h hL hb)
+  refine h.prod_mem ?_ (level_mem_submodel h hL hb)
   have h1 := elemSubmodel_omega_subset h.mem h.regular h.omega h.elem.2.2 ⟨_, hL⟩
     (zfNat_mem_omega 1)
   convert h1 using 1

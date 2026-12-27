@@ -17,6 +17,7 @@ public import TopologyByExample.Forcing.Proper.Closed
 public import TopologyByExample.Forcing.Proper.Decisions
 public import TopologyByExample.Forcing.Proper.Definition
 public import TopologyByExample.Forcing.Sequence.Append
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Laver forcing satisfies Axiom A
@@ -56,15 +57,15 @@ theorem mem_of_union_mem_omega {a b c : ZFSet.{u}}
       exact ⟨fun h' => h'.elim id (fun hx => (isOrdinal_omega.mem ha).isTransitive _ h3 hx), Or.inl⟩
     rw [hEq] at h; exact ⟨h, hO.isTransitive _ h h3⟩
 
-/-- A node `t ∈ T` is *good* (for antichain `A`) if there is a Laver subtree `S ⊆ laverSubtree T t`
+/-- A node `t ∈ T` is *good* (for antichain `A`) if there is a Laver subtree `S ⊆ subtreeAt T t`
 with stem `t` compatible with only countably many elements of `A`. -/
 private def LaverGood (M : Set ZFSet.{u}) [TransitiveModel M] (T A t : ZFSet.{u}) : Prop :=
-  ∃ S ∈ laverP M, S ⊆ laverSubtree T t ∧ IsLaverStem S t ∧
+  ∃ S ∈ laverP M, S ⊆ subtreeAt T t ∧ IsLaverStem S t ∧
     IsCountableIn M (ZFSet.sep (fun a => (laverPoset M).Compat S a) A)
 
 /-- `LaverGoodWit M T A t S` says `S ∈ laverP M` witnesses `LaverGood M T A t`. -/
 private def LaverGoodWit (M : Set ZFSet.{u}) [TransitiveModel M] (T A t S : ZFSet.{u}) : Prop :=
-  S ∈ laverP M ∧ S ⊆ laverSubtree T t ∧ IsLaverStem S t ∧
+  S ∈ laverP M ∧ S ⊆ subtreeAt T t ∧ IsLaverStem S t ∧
     IsCountableIn M (ZFSet.sep (fun a => (laverPoset M).Compat S a) A)
 
 private theorem definable2_laverGoodWit {T A : ZFSet.{u}} (hT : IsLaverTree M T) (hAM : A ∈ M) :
@@ -112,7 +113,7 @@ private theorem definable2_laverGoodWit {T A : ZFSet.{u}} (hT : IsLaverTree M T)
   unfold LaverGoodWit
   refine and_congr_right fun hSP => ?_
   have hSSub := (mem_laverP.mp hSP).2.1
-  have hSubIff : (ρ 1 ⊆ T ∧ ∀ u ∈ ρ 1, u ⊆ ρ 0 ∨ ρ 0 ⊆ u) ↔ ρ 1 ⊆ laverSubtree T (ρ 0) :=
+  have hSubIff : (ρ 1 ⊆ T ∧ ∀ u ∈ ρ 1, u ⊆ ρ 0 ∨ ρ 0 ⊆ u) ↔ ρ 1 ⊆ subtreeAt T (ρ 0) :=
     ⟨fun ⟨h1, h2⟩ u hu => ZFSet.mem_sep.mpr ⟨h1 hu, h2 u hu⟩,
      fun h => ⟨fun u hu => (ZFSet.mem_sep.mp (h hu)).1, fun u hu => (ZFSet.mem_sep.mp (h hu)).2⟩⟩
   have hCntIff : (∃ B ∈ M, B ⊆ A ∧ (∀ a ∈ A, a ∈ B ↔ (laverPoset M).Compat (ρ 1) a) ∧
@@ -377,7 +378,7 @@ private theorem laver_good_of_inf_good_succs {T A t : ZFSet.{u}}
     · rintro ⟨u, huI, hvF⟩
       exact ⟨apply F u, mem_ran.mpr ⟨u, pair_apply_mem (isFunction_of_isFunc hFFunc)
         ((dom_eq_of_isFunc hFFunc).symm ▸ huI)⟩, hvF⟩
-  have hSSub : S ⊆ laverSubtree T t := by
+  have hSSub : S ⊆ subtreeAt T t := by
     intro v hv
     rcases (hMemS v).mp hv with ⟨hvT, hvt⟩ | ⟨u, huI, hvF⟩
     · exact ZFSet.mem_sep.mpr ⟨hvT, Or.inl hvt⟩
@@ -403,7 +404,7 @@ private theorem laver_good_of_inf_good_succs {T A t : ZFSet.{u}}
         have hcomp := (hFWit _ huI).2.2.1.2.1 v hvF
         have huv : snoc t k ⊆ v := by
           rcases hcomp with hle | hge
-          · rcases (subset_snoc_iff (hT.2.1 (laverSubtree_subset T t (hSSub hv))) htFin hkW).mp hle
+          · rcases (subset_snoc_iff (hT.2.1 (subtreeAt_subset (hSSub hv))) htFin hkW).mp hle
               with rfl | hvt
             · exact fun _ h => h
             · exact (hEq (ZFSet.ext fun x => ⟨fun hx => hvt hx, fun hx => htv hx⟩)).elim
@@ -411,7 +412,7 @@ private theorem laver_good_of_inf_good_succs {T A t : ZFSet.{u}}
         obtain ⟨k', hk'W, hNk', hsnF⟩ := (hFWit _ huI).2.2.1.2.2 v hvF huv N hNW
         exact ⟨k', hk'W, hNk', (hMemS _).mpr (Or.inr ⟨snoc t k, huI, hsnF⟩)⟩
   have hSTree : IsLaverTree M S := by
-    refine ⟨hSM, fun v hv => hT.2.1 (laverSubtree_subset T t (hSSub hv)), fun v hv m hm => ?_,
+    refine ⟨hSM, fun v hv => hT.2.1 (subtreeAt_subset (hSSub hv)), fun v hv m hm => ?_,
       t, hStemS⟩
     rcases (hMemS v).mp hv with ⟨hvT, hvt⟩ | ⟨u, huI, hvF⟩
     · exact (hMemS _).mpr (Or.inl ⟨hT.2.2.1 v hvT m hm, fun x hx => hvt (ZFSet.sep_subset hx)⟩)
@@ -456,10 +457,10 @@ private theorem laver_good_of_inf_good_succs {T A t : ZFSet.{u}}
       · exact (apply_eq_of_mem (finSeqs_isFunction (hWT.2.1 hvW))
           (hge (mem_snoc.mpr (Or.inl rfl)))).symm
     subst hk₁Eq
-    -- Now `laverSubtree W v ⊆ apply F (snoc t k₀) ∩ a`!
-    have hSubW : IsLaverTree M (laverSubtree W v) :=
+    -- Now `subtreeAt W v ⊆ apply F (snoc t k₀) ∩ a`!
+    have hSubW : IsLaverTree M (subtreeAt W v) :=
       (isLaverTree_laverSubtree hWT hwSt hvW hwv).1
-    have hSubF : laverSubtree W v ⊆ apply F (snoc t k₀) := by
+    have hSubF : subtreeAt W v ⊆ apply F (snoc t k₀) := by
       intro x hx
       obtain ⟨hxW, hcomp⟩ := ZFSet.mem_sep.mp hx
       rcases hcomp with hxv | hvx
@@ -481,10 +482,10 @@ private theorem laver_good_of_inf_good_succs {T A t : ZFSet.{u}}
               (hvx (hsnSubV (mem_snoc.mpr (Or.inl rfl))))
             exact h1.symm.trans h2
         exact hk'Eq ▸ hxFu'
-    exact ZFSet.mem_sep.mpr ⟨haA, snoc t k₀, huI, laverSubtree W v, mem_laverP.mpr hSubW,
+    exact ZFSet.mem_sep.mpr ⟨haA, snoc t k₀, huI, subtreeAt W v, mem_laverP.mpr hSubW,
       laverPoset_le_iff.mpr ⟨hSubW, mem_laverP.mp (hFWit _ huI).1, hSubF⟩,
       laverPoset_le_iff.mpr ⟨hSubW, (laverPoset_le_iff.mp hWa).2.1,
-        fun z hz => hWaSub (laverSubtree_subset W v hz)⟩⟩
+        fun z hz => hWaSub (subtreeAt_subset hz)⟩⟩
   have hUnionCnt := isCountableIn_compat_union hAM hIM hICnt hFM hFFunc
     (fun u hu => (hFWit u hu).2.2.2)
   have hSCntM : ZFSet.sep (fun a => (laverPoset M).Compat S a) A ∈ M := by
@@ -627,7 +628,7 @@ private theorem laver_axiomA_zero {T s A : ZFSet.{u}} (hT : IsLaverTree M T)
         exact heq ▸ hNotGood
       · exact (ZFSet.mem_sep.mp htBad).2
     -- Yet `W` witnesses `LaverGood M T A t`!
-    have hWSubTree : W ⊆ laverSubtree T t := fun u hu =>
+    have hWSubTree : W ⊆ subtreeAt T t := fun u hu =>
       ZFSet.mem_sep.mpr ⟨(ZFSet.mem_sep.mp (hWSubBad hu)).1, htSt.2.1 u hu⟩
     have hOnlyA : ZFSet.sep (fun a' => (laverPoset M).Compat W a') A ⊆ ({a} : ZFSet.{u}) := by
       intro a' ha'
@@ -648,7 +649,7 @@ private theorem laver_axiomA_zero {T s A : ZFSet.{u}} (hT : IsLaverTree M T)
     have hEmpty : ZFSet.sep (fun a => (laverPoset M).Compat Tbad a) A = ∅ := by
       ext a; simp only [ZFSet.mem_sep, ZFSet.notMem_empty, iff_false, not_and]
       intro haA hComp; exact hEx ⟨a, haA, hComp⟩
-    have hTbadSub : Tbad ⊆ laverSubtree T s := fun u hu =>
+    have hTbadSub : Tbad ⊆ subtreeAt T s := fun u hu =>
       ZFSet.mem_sep.mpr ⟨(ZFSet.mem_sep.mp hu).1, hs.2.1 u (ZFSet.mem_sep.mp hu).1⟩
     exact hNotGood ⟨Tbad, mem_laverP.mpr hTbadTree, hTbadSub, hStemBad,
       hEmpty ▸ isCountableIn_empty⟩
@@ -851,7 +852,7 @@ private theorem laver_compat_subset_frontier {T s n A Fr F T' : ZFSet.{u}}
       · exact hu'v
     exact (huUniq u' hu'Fr hu'v) ▸ hvFu'
   have hSubW := (isLaverTree_laverSubtree hWT hwSt hvW hwv).1
-  have hSubFu : laverSubtree W v ⊆ apply F u := by
+  have hSubFu : subtreeAt W v ⊆ apply F u := by
     intro x hx
     obtain ⟨hxW, hcomp⟩ := ZFSet.mem_sep.mp hx
     rcases hcomp with hxv | hvx
@@ -881,10 +882,10 @@ private theorem laver_compat_subset_frontier {T s n A Fr F T' : ZFSet.{u}}
               (laver_proper_prefix_of_frontier_in_K hT (zfNat_mem_omega N) (hFrEq ▸ hu'Fr)
                 (hT.2.1 (ZFSet.mem_sep.mp (hFrEq ▸ huFr)).1) hsu hge hEq)).elim
       exact hu'Eq ▸ hxFu'
-  exact ZFSet.mem_sep.mpr ⟨haA, u, huFr, laverSubtree W v, mem_laverP.mpr hSubW,
+  exact ZFSet.mem_sep.mpr ⟨haA, u, huFr, subtreeAt W v, mem_laverP.mpr hSubW,
     laverPoset_le_iff.mpr ⟨hSubW, mem_laverP.mp (hFWit u huFr).1, hSubFu⟩,
     laverPoset_le_iff.mpr ⟨hSubW, (laverPoset_le_iff.mp hWa).2.1,
-      fun z hz => hWaSub (laverSubtree_subset W v hz)⟩⟩
+      fun z hz => hWaSub (subtreeAt_subset hz)⟩⟩
 
 /-- For any `T ∈ laverP M`, `n ∈ ω`, and antichain `A ∈ M`, there is `T' ≤_n T` compatible with
 only countably many `a ∈ A`. -/
@@ -914,7 +915,7 @@ theorem laver_axiomA_compat {T n A : ZFSet.{u}} (hT : IsLaverTree M T)
       have hsu : s ⊆ u := fun z hz => ZFSet.sep_subset ((ZFSet.mem_sep.mp hresK).2.1 hz)
       have ⟨hSubT, hSubSt⟩ := isLaverTree_laverSubtree hT hs huT hsu
       obtain ⟨S, hSP, hSSub, hSSt, hSCnt⟩ := laver_axiomA_zero hSubT hSubSt hAM hAnti
-      have hSubSub : laverSubtree (laverSubtree T u) u ⊆ laverSubtree T u := fun z hz =>
+      have hSubSub : subtreeAt (subtreeAt T u) u ⊆ subtreeAt T u := fun z hz =>
         ZFSet.mem_sep.mpr ⟨(ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hz).1).1, (ZFSet.mem_sep.mp hz).2⟩
       exact ⟨S, hSP, fun z hz => hSubSub (hSSub hz), hSSt, hSCnt⟩
     obtain ⟨F, hFM, hFFunc, hFWit⟩ := exists_laverGood_selector hT hAM hFrM hFrGood
@@ -946,7 +947,7 @@ theorem laver_axiomA_compat {T n A : ZFSet.{u}} (hT : IsLaverTree M T)
       rcases (hMemT' v).mp hv with ⟨hvT, _⟩ | hvK | ⟨u, huFr, hvF⟩
       · exact hvT
       · exact KeepNodes.subset T s n hvK
-      · exact laverSubtree_subset T u ((hFWit u huFr).2.1 hvF)
+      · exact subtreeAt_subset ((hFWit u huFr).2.1 hvF)
     have hStemT' : IsLaverStem T' s := by
       refine ⟨(hMemT' s).mpr (Or.inr (Or.inl hsK)),
         fun v hv => hs.2.1 v (hT'Sub hv), fun v hv hsv N hNW => ?_⟩
@@ -1035,7 +1036,7 @@ theorem laver_axiomA_compat {T n A : ZFSet.{u}} (hT : IsLaverTree M T)
       · exact (hdomLt ((isOrdinal_omega.mem (ZFSet.omega_succ hnW)).isTransitive _ hdomt hlt)).elim
       · exact (hdomLt (heq ▸ hdomt)).elim
       · exact (ZFSet.mem_irrefl _ (hds hgt)).elim
-    exact ⟨S, hSP, ⟨mem_laverP.mp hSP, hT, fun z hz => laverSubtree_subset T s (hSSub hz),
+    exact ⟨S, hSP, ⟨mem_laverP.mp hSP, hT, fun z hz => subtreeAt_subset (hSSub hz),
       s, hs, hSSt, hK0⟩, hSCnt⟩
 
 end

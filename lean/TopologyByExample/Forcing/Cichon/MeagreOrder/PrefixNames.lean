@@ -36,7 +36,7 @@ theorem readable_initial (x : RealName B) (n : ℕ) :
 
 theorem good_rep (c : MeagreCode B) (i : ℕ) (t : Word) :
     Represented (fun w => Good (c.atPoint w) i t) :=
-  Represented.ex fun v => (c.represented i v).conj (Represented.const _)
+  Represented.some fun v => (c.represented i v).conj (Represented.const _)
 
 theorem front_named (c : MeagreCode B) :
     Code.Named (fun w => front (c.atPoint w)) :=
@@ -66,7 +66,7 @@ theorem wait_eval (c : MeagreCode B) (x : RealName B) :
 theorem back_named (x f : RealName B) :
     Code.Named (fun w => back (real w x) (real w f)) := by
   intro n t
-  refine Represented.ex fun i => (Represented.const _).conj ?_
+  refine Represented.some fun i => (Represented.const _).conj ?_
   exact ((readable_read (f i)).bind (fun l w => initial (real w x) l)
     (readable_initial x)).test fun u => t = repeated i ++ u
 

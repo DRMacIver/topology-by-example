@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Run
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Present
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Serving every request of the two schedules
@@ -50,7 +51,7 @@ theorem runs (s : Source.{u}) (K : s.base.Calendar T d) (hz : Z ∈ s.middle.car
 
 /-- Readiness and preservation for the pure prediction schedule. -/
 theorem idle_runs (s : Source.{u}) (S : ZFSet.{u}) (hb : Base s.middle.carrier s.X S)
-    (D : s.Parameters S) (d : ZFSet.{u}) (K : s.base.Calendar speeds d) :
+    (D : s.Parameters S) (d : ZFSet.{u}) (K : s.base.Calendar natPairs d) :
     s.Runs idle (D.token ∅) d := by
   refine runs s K (D.token_mem (empty_mem _)) (criterion hb D (empty_mem _)) ?_
   intro V _ h j W hw

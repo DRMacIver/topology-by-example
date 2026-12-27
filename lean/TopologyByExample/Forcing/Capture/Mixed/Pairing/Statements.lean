@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Proper
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # The two assertions forced on the last horizontal order
@@ -43,7 +44,7 @@ open CaptureFormula
 def separation : Requirement.{u} where
   test V _ f U κ _ := Read V U fun B L _ ↦ Separated B L κ f
   uniform := by
-    unfold Read triple Separated CaptureNoNew.Compatible
+    unfold Read triple Separated Meets
     uform [Term.value]
 
 /-- The statement that the term at the indicated index has a reduction
@@ -55,7 +56,7 @@ def location : Requirement.{u} where
         Read V (apply E β) fun C _ _ ↦
           v ∈ D ∧ apply f ξ ∈ C ∧ CaptureNoNew.Reduction A J B L v (apply f ξ)
   uniform := by
-    unfold Read triple CaptureNoNew.Reduction CaptureNoNew.Compatible
+    unfold Read triple CaptureNoNew.Reduction Meets
     uform [Term.value]
 
 /-- The current order together with all its predecessors. -/

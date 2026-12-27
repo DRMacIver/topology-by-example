@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.CoidealLaver
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.Sections
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
@@ -72,28 +73,29 @@ private theorem exists_settles (hFin : ∀ n, (slice F n).Finite) (hD : Table (p
 terms have different numbers. Above a term with number `l` the values at arguments of width at most
 `l` are decided, in the same way for all terms. -/
 private def Good (P : ForcingPoset V) (D R₀ Z t n X μ : ZFSet.{u}) : Prop :=
-  (∀ k ∈ sec X t, ∃ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ) ∧
-  (∀ k ∈ sec X t, ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ → n ∈ l) ∧
-  (∀ k ∈ sec X t, ∀ k' ∈ sec X t, ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ → ZFSet.pair k' l ∈ μ →
+  (∀ k ∈ sectionOf X t, ∃ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ) ∧
+  (∀ k ∈ sectionOf X t, ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ → n ∈ l) ∧
+  (∀ k ∈ sectionOf X t, ∀ k' ∈ sectionOf X t, ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ →
+  ZFSet.pair k' l ∈ μ →
     k = k') ∧
   ∀ i ∈ ZFSet.omega, ∀ a ∈ ZFSet.omega, ZFSet.pair i a ∈ R₀ →
-    ∃ x ∈ Z, ∀ k ∈ sec X t, ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ → a ⊆ l →
+    ∃ x ∈ Z, ∀ k ∈ sectionOf X t, ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ → a ⊆ l →
       Settles P D i x (ZFSet.pair (snoc t k) X)
 
 private theorem definable_good (P : ForcingPoset V) (hD : D ∈ V) (hR : R₀ ∈ V) (hZ : Z ∈ V) :
     DefinablePred V fun ρ ↦ Good P D R₀ Z (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
   have hs := definable_settles P hD
   have h0 {a b : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ha : DefTerm V a) (hb : DefTerm V b) :=
-    dt_sec (N := V) ha hb
-  have h1 : DefinablePred V fun ρ ↦ ∀ k ∈ sec (ρ 2) (ρ 0), ∃ l ∈ ZFSet.omega,
+    DefTerm.sectionOf (N := V) ha hb
+  have h1 : DefinablePred V fun ρ ↦ ∀ k ∈ sectionOf (ρ 2) (ρ 0), ∃ l ∈ ZFSet.omega,
       ZFSet.pair k l ∈ ρ 3 := .ball' (h0 (.var 2) (.var 0)) (by zfdef)
-  have h2 : DefinablePred V fun ρ ↦ ∀ k ∈ sec (ρ 2) (ρ 0), ∀ l ∈ ZFSet.omega,
+  have h2 : DefinablePred V fun ρ ↦ ∀ k ∈ sectionOf (ρ 2) (ρ 0), ∀ l ∈ ZFSet.omega,
       ZFSet.pair k l ∈ ρ 3 → ρ 1 ∈ l := .ball' (h0 (.var 2) (.var 0)) (by zfdef)
-  have h3 : DefinablePred V fun ρ ↦ ∀ k ∈ sec (ρ 2) (ρ 0), ∀ k' ∈ sec (ρ 2) (ρ 0),
+  have h3 : DefinablePred V fun ρ ↦ ∀ k ∈ sectionOf (ρ 2) (ρ 0), ∀ k' ∈ sectionOf (ρ 2) (ρ 0),
       ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ ρ 3 → ZFSet.pair k' l ∈ ρ 3 → k = k' :=
     .ball' (h0 (.var 2) (.var 0)) (.ball' (h0 (.var 3) (.var 1)) (by zfdef))
   have h4 : DefinablePred V fun ρ ↦ ∀ i ∈ ZFSet.omega, ∀ a ∈ ZFSet.omega, ZFSet.pair i a ∈ R₀ →
-      ∃ x ∈ Z, ∀ k ∈ sec (ρ 2) (ρ 0), ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ ρ 3 → a ⊆ l →
+      ∃ x ∈ Z, ∀ k ∈ sectionOf (ρ 2) (ρ 0), ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ ρ 3 → a ⊆ l →
         Settles P D i x (ZFSet.pair (snoc (ρ 0) k) (ρ 2)) :=
     .ball' (.const omega_mem) (.ball' (.const omega_mem) (.imp (by zfdef) (.bex' (.const hZ)
       (.ball' (h0 (.var 5) (.var 3)) (.ball' (.const omega_mem) (.imp (by zfdef)
@@ -176,19 +178,19 @@ private theorem exists_chain (hFin : ∀ n, (slice F n).Finite) (hD : Table (pos
 private theorem exists_diag (ht : t ∈ finSeqs ZFSet.omega) (hf : f ∈ V)
     (hff : ZFSet.IsFunc ZFSet.omega (bodies V C) f)
     (hfs : ∀ j : ℕ, Thin t (apply f (zfNat (j + 1))) (apply f (zfNat j))) (hC : Family V C) :
-    ∃ B ∈ sec C t, B ⊆ sec (apply f ∅) t ∧ ∀ n : ℕ, zfNat n ∈ B → ∀ k ∈ B, zfNat n ∈ k →
-      k ∈ sec (apply f (zfNat (n + 1))) t := by
+    ∃ B ∈ sectionOf C t, B ⊆ sectionOf (apply f ∅) t ∧ ∀ n : ℕ, zfNat n ∈ B → ∀ k ∈ B, zfNat n ∈ k →
+      k ∈ sectionOf (apply f (zfNat (n + 1))) t := by
   have hB : bodies V C ∈ V := bodies_mem hC.mem
   have htV := seq_mem (N := V) ht
   have hH := hC.coideal t ht
   have hHV := hH.mem
-  let g := ZFSet.pairSep (fun j A ↦ ∃ Y ∈ bodies V C, ZFSet.pair j Y ∈ f ∧ A = sec Y t)
-    ZFSet.omega (sec C t)
-  have hg : g ∈ V := pairSep_mem (by zfdef [dt_sec (N := V) (.var 0) (.const htV)])
+  let g := ZFSet.pairSep (fun j A ↦ ∃ Y ∈ bodies V C, ZFSet.pair j Y ∈ f ∧ A = sectionOf Y t)
+    ZFSet.omega (sectionOf C t)
+  have hg : g ∈ V := pairSep_mem (by zfdef [DefTerm.sectionOf (N := V) (.var 0) (.const htV)])
     omega_mem hHV
   have hfi := isFunction_of_isFunc hff
   have hfb (j : ℕ) : apply f (zfNat j) ∈ bodies V C := apply_mem_codomain hff (zfNat_mem_omega j)
-  have hgi (j : ℕ) (A) : ZFSet.pair (zfNat j) A ∈ g ↔ A = sec (apply f (zfNat j)) t := by
+  have hgi (j : ℕ) (A) : ZFSet.pair (zfNat j) A ∈ g ↔ A = sectionOf (apply f (zfNat j)) t := by
     constructor
     · intro hz
       obtain ⟨_, -, _, -, he, Y, -, hY, hA⟩ := ZFSet.mem_pairSep.mp hz
@@ -197,13 +199,13 @@ private theorem exists_diag (ht : t ∈ finSeqs ZFSet.omega) (hf : f ∈ V)
     · rintro rfl
       exact ZFSet.mem_pairSep.mpr ⟨_, zfNat_mem_omega j, _, (mem_bodies.mp (hfb j)).part t ht, rfl,
         _, hfb j, pair_apply_mem hfi ((dom_eq_of_isFunc hff).symm ▸ zfNat_mem_omega j), rfl⟩
-  have hgf : ZFSet.IsFunc ZFSet.omega (sec C t) g := by
+  have hgf : ZFSet.IsFunc ZFSet.omega (sectionOf C t) g := by
     refine ⟨fun z hz ↦ ?_, fun n hn ↦ ?_⟩
     · obtain ⟨n, hn, Y, hY, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hn, hY⟩
     · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact ⟨_, (hgi n _).mpr rfl, fun Y hY ↦ (hgi n Y).mp hY⟩
-  have hga (n : ℕ) : apply g (zfNat n) = sec (apply f (zfNat n)) t :=
+  have hga (n : ℕ) : apply g (zfNat n) = sectionOf (apply f (zfNat n)) t :=
     apply_eq_of_mem (isFunction_of_isFunc hgf) ((hgi n _).mpr rfl)
   obtain ⟨B, hB, hB0, hBd⟩ := hH.diag g hg hgf fun n ↦ by
     rw [hga, hga]
@@ -234,7 +236,7 @@ private theorem exists_good (hFin : ∀ n, (slice F n).Finite) (hD : Table (pose
   obtain ⟨b, rfl⟩ := mem_omega_iff.mp (hBo hb)
   have hnb := zfNat_mem_iff.mp hnb
   let A := beyond (zfNat b) B
-  have hA : A ∈ sec C t := hH.beyond_mem hB (zfNat_mem_omega b)
+  have hA : A ∈ sectionOf C t := hH.beyond_mem hB (zfNat_mem_omega b)
   have hAV := hH.trans_mem hA
   let μ := ZFSet.pairSep (fun k l ↦ k ∈ A ∧ l ∈ B ∧ l ∈ k ∧ ∀ j ∈ B, j ∈ k → j ⊆ l)
     ZFSet.omega ZFSet.omega
@@ -323,10 +325,10 @@ private structure Tree (hC : Family V C) (D R₀ Z s F Φ G : ZFSet.{u}) (m : ZF
   sub : ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t → Thin t (K t) F
   good : ∀ t ∈ finSeqs ZFSet.omega, Reach s F t →
     Good (poset hC) D R₀ Z t (zfNat (m t)) (K t) (μ t)
-  next : ∀ t ∈ finSeqs ZFSet.omega, Reach s F t → ∀ k ∈ sec (K t) t,
+  next : ∀ t ∈ finSeqs ZFSet.omega, Reach s F t → ∀ k ∈ sectionOf (K t) t,
     ZFSet.pair k (zfNat (m (snoc t k))) ∈ μ t
   diag : Body V C G
-  diag_sec : ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t → sec G t = sec (K t) t
+  diag_sec : ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t → sectionOf G t = sectionOf (K t) t
   diag_thin : ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t → Thin t G (K t)
 
 /-- Below a condition there is a tree of good conditions. -/
@@ -352,7 +354,7 @@ private theorem exists_tree (hFin : ∀ n, (slice F n).Finite) (hD : Table (pose
     x = ZFSet.pair m (ZFSet.pair Y ν) ∧ ∃ m' ∈ ZFSet.omega, ∃ Y' ∈ bodies V C, ∃ ν' ∈ W,
       y = ZFSet.pair m' (ZFSet.pair Y' ν') ∧ Thin (snoc t k) Y' Y ∧
         (Thin t Y X → Reach s X (snoc t k) → Good P D R₀ Z t m Y ν →
-          (k ∈ sec Y t → ZFSet.pair k m' ∈ ν) ∧ Good P D R₀ Z (snoc t k) m' Y' ν')
+          (k ∈ sectionOf Y t → ZFSet.pair k m' ∈ ν) ∧ Good P D R₀ Z (snoc t k) m' Y' ν')
   have hE : DefinablePred V fun ρ ↦ E (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
     have hg1 : DefinablePred V fun ρ ↦ Good P D R₀ Z (ρ 6) (ρ 5) (ρ 4) (ρ 3) :=
       app4 hgd (.var 6) (.var 5) (.var 4) (.var 3)
@@ -362,8 +364,8 @@ private theorem exists_tree (hFin : ∀ n, (slice F n).Finite) (hD : Table (pose
       hth.app (DefTerm.snoc (.var 6) (.var 8)) (.var 1) (.var 4)
     have h2 : DefinablePred V fun ρ ↦ Reach s X (snoc (ρ 6) (ρ 8)) :=
       hre.app (.const hsV) (.const hXV) (DefTerm.snoc (.var 6) (.var 8))
-    have h3 : DefinablePred V fun ρ ↦ ρ 8 ∈ sec (ρ 4) (ρ 6) :=
-      .mem' (.var 8) (dt_sec (.var 4) (.var 6))
+    have h3 : DefinablePred V fun ρ ↦ ρ 8 ∈ sectionOf (ρ 4) (ρ 6) :=
+      .mem' (.var 8) (DefTerm.sectionOf (.var 4) (.var 6))
     refine DefinablePred.bex' (.const omega_mem) ?_
     refine DefinablePred.bex' (.const hBV) ?_
     refine DefinablePred.bex' (.const hW) ?_
@@ -382,8 +384,8 @@ private theorem exists_tree (hFin : ∀ n, (slice F n).Finite) (hD : Table (pose
       have hsk := snoc_mem_finSeqs ht hk
       by_cases h : Thin t Y X ∧ Reach s X (snoc t k) ∧ Good P D R₀ Z t m Y ν
       · obtain ⟨h1, h2, h3⟩ := h
-        obtain ⟨l, hl⟩ : ∃ l : ℕ, k ∈ sec Y t → ZFSet.pair k (zfNat l) ∈ ν := by
-          by_cases hkY : k ∈ sec Y t
+        obtain ⟨l, hl⟩ : ∃ l : ℕ, k ∈ sectionOf Y t → ZFSet.pair k (zfNat l) ∈ ν := by
+          by_cases hkY : k ∈ sectionOf Y t
           · obtain ⟨l, hl, h⟩ := h3.1 k hkY
             obtain ⟨l, rfl⟩ := mem_omega_iff.mp hl
             exact ⟨l, fun _ ↦ h⟩
@@ -418,7 +420,7 @@ private theorem exists_tree (hFin : ∀ n, (slice F n).Finite) (hD : Table (pose
   have hstep : ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t → ∀ k ∈ ZFSet.omega,
       Thin (snoc t k) (K (snoc t k)) (K t) ∧ (Thin t (K t) X → Reach s X (snoc t k) →
         Good P D R₀ Z t (zfNat (m t)) (K t) (μ t) →
-          (k ∈ sec (K t) t → ZFSet.pair k (zfNat (m (snoc t k))) ∈ μ t) ∧
+          (k ∈ sectionOf (K t) t → ZFSet.pair k (zfNat (m (snoc t k))) ∈ μ t) ∧
             Good P D R₀ Z (snoc t k) (zfNat (m (snoc t k))) (K (snoc t k)) (μ (snoc t k))) := by
     intro t ht hst k hk
     obtain ⟨a, -, Y, -, ν, -, he, a', -, Y', -, ν', -, he', h⟩ := hΦE t ht hst k hk
@@ -492,7 +494,7 @@ private theorem low_le (h : Tree hC D R₀ Z s F Φ G m K N) (hs : s ∈ finSeqs
     exact ht.2.2.resolve_right (Nat.not_lt_zero _)
   | succ a ih =>
     let g (t : ZFSet.{u}) : ZFSet.{u} := snoc t (Classical.epsilon fun k ↦
-      k ∈ sec (K t) t ∧ ZFSet.pair k (zfNat a) ∈ N t)
+      k ∈ sectionOf (K t) t ∧ ZFSet.pair k (zfNat a) ∈ N t)
     have hsub : low s G m (a + 1) ⊆ low s G m a ∪ g '' low s G m a := by
       rintro t ⟨ht, hst, hta⟩
       by_cases hts : t = s
@@ -511,7 +513,7 @@ private theorem low_le (h : Tree hC D R₀ Z s F Φ G m K N) (hs : s ∈ finSeqs
       have hlt := zfNat_mem_iff.mp (hgd.2.1 k hkG _ (zfNat_mem_omega a) hn)
       refine ⟨t, ⟨ht, hst, .inr hlt⟩, ?_⟩
       have he := Classical.epsilon_spec (p := fun k ↦
-        k ∈ sec (K t) t ∧ ZFSet.pair k (zfNat a) ∈ N t) ⟨k, hkG, hn⟩
+        k ∈ sectionOf (K t) t ∧ ZFSet.pair k (zfNat a) ∈ N t) ⟨k, hkG, hn⟩
       exact congrArg (snoc t) (hgd.2.2.1 _ he.1 _ hkG _ (zfNat_mem_omega a) he.2 hn)
     refine (Set.encard_le_encard hsub).trans ((Set.encard_union_le _ _).trans ?_)
     rw [pow_succ, mul_two]
@@ -522,9 +524,9 @@ private theorem exists_cross (h : Tree hC D R₀ Z s F Φ G m K N) (hs : s ∈ f
     {X : ZFSet.{u}} (hX : Body V C X) (ht : t ∈ finSeqs ZFSet.omega)
     (hst : Reach s G t) (hXG : Thin t X G) {a : ℕ} (ha : 1 ≤ a) :
     ∃ v ∈ finSeqs ZFSet.omega, Reach t X v ∧ ∃ u ∈ finSeqs ZFSet.omega, Reach s G u ∧ m u < a ∧
-      ∃ k ∈ sec (K u) u, a ≤ m (snoc u k) ∧ snoc u k ⊆ v ∧ Reach s G v := by
+      ∃ k ∈ sectionOf (K u) u, a ≤ m (snoc u k) ∧ snoc u k ⊆ v ∧ Reach s G v := by
   have hGF : Thin s G F := (h.diag_thin s hs fun _ h ↦ h).trans (h.sub s hs fun _ h ↦ h)
-  have hinc {u k} (hu : u ∈ finSeqs ZFSet.omega) (hsu : Reach s G u) (hk : k ∈ sec G u) :
+  have hinc {u k} (hu : u ∈ finSeqs ZFSet.omega) (hsu : Reach s G u) (hk : k ∈ sectionOf G u) :
       m u < m (snoc u k) := by
     rw [h.diag_sec u hu hsu.1] at hk
     exact zfNat_mem_iff.mp ((h.good u hu (hsu.mono hGF)).2.1 k hk _ (zfNat_mem_omega _)
@@ -542,7 +544,8 @@ private theorem exists_cross (h : Tree hC D R₀ Z s F Φ G m K N) (hs : s ∈ f
   have hsv := hst.trans (htv.mono hXG) ht hv
   refine ⟨v, hv, htv, ?_⟩
   have := hsv.rec_on hs hv (P := fun v ↦ m v < a ∨ ∃ u ∈ finSeqs ZFSet.omega, Reach s G u ∧
-    m u < a ∧ ∃ k ∈ sec (K u) u, a ≤ m (snoc u k) ∧ snoc u k ⊆ v) (.inl (by rw [h.start]; omega))
+    m u < a ∧ ∃ k ∈ sectionOf (K u) u, a ≤ m (snoc u k) ∧ snoc u k ⊆ v)
+    (.inl (by rw [h.start]; omega))
     fun v hv hsv k _ hkG ih ↦ by
       rcases ih with ih | ⟨u, hu, hsu, hua, l, hl, hal, hlv⟩
       · by_cases hlt : m (snoc v k) < a
@@ -578,14 +581,14 @@ theorem hasLaverProperty_poset : HasLaverProperty (poset hC) := by
   have hW : W ∈ V := powersetIn_mem (prod_mem omega_mem omega_mem)
   let T (i x : ZFSet.{u}) := ∃ t ∈ finSeqs ZFSet.omega, Reach s G t ∧ ∃ n ∈ ZFSet.omega,
     ∃ Y ∈ V, ∃ ν ∈ V, ZFSet.pair t (ZFSet.pair n (ZFSet.pair Y ν)) ∈ Φ ∧
-      ∃ a ∈ ZFSet.omega, ZFSet.pair i a ∈ R₀ ∧ n ∈ a ∧ ∃ k ∈ sec Y t, ∃ l ∈ ZFSet.omega,
+      ∃ a ∈ ZFSet.omega, ZFSet.pair i a ∈ R₀ ∧ n ∈ a ∧ ∃ k ∈ sectionOf Y t, ∃ l ∈ ZFSet.omega,
         ZFSet.pair k l ∈ ν ∧ a ⊆ l ∧ Settles P D i x (ZFSet.pair (snoc t k) Y)
   have hTd : Definable2 V T := by
     have hs1 : DefinablePred V (fun ρ : ℕ → ZFSet.{u} ↦
         Settles P D (ρ 7) (ρ 8) (ZFSet.pair (snoc (ρ 6) (ρ 1)) (ρ 4))) :=
       hset.app (.var 7) (.var 8) (.pair (DefTerm.snoc (.var 6) (.var 1)) (.var 4))
     unfold T
-    zfdef [hre, hs1, dt_sec (N := V) (.var 2) (.var 4)]
+    zfdef [hre, hs1, DefTerm.sectionOf (N := V) (.var 2) (.var 4)]
   let S := ZFSet.pairSep (fun i x ↦ (i ∈ zfNat M ∧ ZFSet.pair (ZFSet.pair s A)
     (ZFSet.pair i x) ∈ D) ∨ (i ∉ zfNat M ∧ T i x)) ZFSet.omega Z
   have hpV : ZFSet.pair s A ∈ V := trans P.P_mem hp.mem_left
@@ -610,7 +613,7 @@ theorem hasLaverProperty_poset : HasLaverProperty (poset hC) := by
         exact hD.uniq _ _ _ _ (key hx) (key hy)
       exact (Set.encard_le_one_iff_subsingleton.mpr this).trans (by exact_mod_cast h1 i)
     let val (t : ZFSet.{u}) : ZFSet.{u} := Classical.epsilon fun x ↦
-      ∀ k ∈ sec (K t) t, ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ t → zfNat (ρ i) ⊆ l →
+      ∀ k ∈ sectionOf (K t) t, ∀ l ∈ ZFSet.omega, ZFSet.pair k l ∈ μ t → zfNat (ρ i) ⊆ l →
         Settles P D (zfNat i) x (ZFSet.pair (snoc t k) (K t))
     have hsub : slice S i ⊆ val '' Tree.low s G m (ρ i) := fun x hx ↦ by
       obtain ⟨-, t, ht, hst, n, -, Y, -, ν, -, hY, a, -, hia, hna, k, hk, l, hl, hkl, hal, hx⟩ :=
@@ -620,7 +623,7 @@ theorem hasLaverProperty_poset : HasLaverProperty (poset hC) := by
       refine ⟨t, ⟨ht, hst, .inr (zfNat_mem_iff.mp hna)⟩, ?_⟩
       obtain ⟨x', -, hx'⟩ := (hT.good t ht (hst.mono hGA)).2.2.2 _ (zfNat_mem_omega i) _
         (zfNat_mem_omega _) hia
-      have he := Classical.epsilon_spec (p := fun x ↦ ∀ k ∈ sec (K t) t, ∀ l ∈ ZFSet.omega,
+      have he := Classical.epsilon_spec (p := fun x ↦ ∀ k ∈ sectionOf (K t) t, ∀ l ∈ ZFSet.omega,
         ZFSet.pair k l ∈ μ t → zfNat (ρ i) ⊆ l →
           Settles P D (zfNat i) x (ZFSet.pair (snoc t k) (K t))) ⟨x', hx'⟩
       exact Mathias.Settles.unique hD (he k hk l hl hkl hal) hx ((hT.body t ht).mem_P hC

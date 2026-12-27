@@ -36,15 +36,11 @@ namespace TopologyByExample.Forcing.OCAZFC
 
 open TransitiveModel CaptureVertices
 
-/-- The value of a nice name `τ` for a subset of `D`, for the generic set `g`. -/
-@[expose] noncomputable def ocaVal (D τ g : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun k => ∃ t ∈ apply τ k, t ∈ g) D
-
-theorem mem_ocaVal {D τ g k : ZFSet.{u}} : k ∈ ocaVal D τ g ↔ k ∈ D ∧ ∃ t ∈ apply τ k, t ∈ g :=
+theorem mem_ocaVal {D τ g k : ZFSet.{u}} : k ∈ nameValue D τ g ↔ k ∈ D ∧ ∃ t ∈ apply τ k, t ∈ g :=
   ZFSet.mem_sep
 
 theorem ocaVal_mem {N : Set ZFSet.{u}} [TransitiveModel N] {D τ g : ZFSet.{u}} (hD : D ∈ N)
-    (hτ : τ ∈ N) (hg : g ∈ N) : ocaVal D τ g ∈ N :=
+    (hτ : τ ∈ N) (hg : g ∈ N) : nameValue D τ g ∈ N :=
   sep_mem_of_definable (by zfdef) hD
 
 /-- The sections of `EX` at `ξ` and `η` are distinct and form a pair of the first colour. -/
@@ -100,8 +96,8 @@ private theorem valued_def (E τ g : ℕ) : PureFormula fun T (ρ : ℕ → ZFSe
 
 private theorem valued_iff {N : Set ZFSet.{u}} [TransitiveModel N] {E D C τ g : ZFSet.{u}}
     (hE : E ∈ N) (hD : D ∈ N) (hτ : τ ∈ N) (hτf : ZFSet.IsFunc D C τ) (hg : g ∈ N) :
-    Valued N E τ g ↔ E = ocaVal D τ g := by
-  have hv {k : ZFSet.{u}} : k ∈ ocaVal D τ g ↔ ∃ S ∈ N, ZFSet.pair k S ∈ τ ∧ ∃ t ∈ S, t ∈ g := by
+    Valued N E τ g ↔ E = nameValue D τ g := by
+  have hv {k : ZFSet.{u}} : k ∈ nameValue D τ g ↔ ∃ S ∈ N, ZFSet.pair k S ∈ τ ∧ ∃ t ∈ S, t ∈ g := by
     rw [mem_ocaVal]
     refine ⟨fun ⟨hk, h⟩ ↦ ⟨_, apply_mem hτ (trans hD hk), (pair_mem_iff_eq_apply hτf hk).mpr rfl,
       h⟩,
@@ -150,9 +146,10 @@ private theorem form_iff {M : CTM.{u}} {N : Set ZFSet.{u}} [TransitiveModel N]
     (hg : g ∈ N) (hX : τX ∈ ocaNamesX M.carrier) (hB : τB ∈ ocaNamesB M.carrier) :
     Form N (Avoid.env R g (aleph1In M.carrier)
       (ZFSet.pair (ZFSet.pair p₁ (ZFSet.pair τX τB)) ZFSet.omega)) ↔
-        IsAnswer N (aleph1In M.carrier) (ocaVal (ZFSet.prod (aleph1In M.carrier)
+        IsAnswer N (aleph1In M.carrier) (nameValue (ZFSet.prod (aleph1In M.carrier)
           (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX g)
-            (ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB g) R := by
+            (nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB g)
+            R := by
   have hO := aleph1In_mem (M := M.carrier)
   have hDX := prod_mem hO (prod_mem (omega_mem (M := M.carrier)) omega_mem)
   have hFS := finSeqs_mem_of_mem (omega_mem (M := M.carrier))
@@ -199,9 +196,9 @@ private theorem exists_answerFormula : ∃ φ : ZFFormula, ∀ (M : CTM.{u}) {N 
       ∀ τX ∈ ocaNamesX M.carrier, ∀ τB ∈ ocaNamesB M.carrier,
         (Realize N φ (FSBook.env' F g (aleph1In M.carrier)
           (ZFSet.pair (ZFSet.pair p₁ (ZFSet.pair τX τB)) ZFSet.omega)) ↔
-            IsAnswer N (aleph1In M.carrier) (ocaVal (ZFSet.prod (aleph1In M.carrier)
+            IsAnswer N (aleph1In M.carrier) (nameValue (ZFSet.prod (aleph1In M.carrier)
               (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX g)
-                (ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB g)
+                (nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB g)
                   (fsEvalRel M.carrier F g)) := by
   obtain ⟨φ, hφ⟩ := ((valued_def.{u} 0 1 2).and
     (form_def.reindex (fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 4))).ex
@@ -234,9 +231,10 @@ private theorem exists_answerFormula : ∃ φ : ZFFormula, ∀ (M : CTM.{u}) {N 
 @[expose] def Answers {M : CTM.{u}} (B : Book M) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
     (τX τB : ZFSet.{u}) : Prop :=
   ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
-    IsAnswer (M.extend _ hK).carrier (aleph1In M.carrier) (ocaVal (ZFSet.prod (aleph1In M.carrier)
+    IsAnswer (M.extend _ hK).carrier (aleph1In M.carrier)
+    (nameValue (ZFSet.prod (aleph1In M.carrier)
       (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX (genericSet (B.poset (B.index_lt hα)) K))
-        (ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
+        (nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
           (genericSet (B.poset (B.index_lt hα)) K)) (B.rel hα K)
 
 /-- **Iterations which follow given lists.** For given lists of names there is an iteration which
@@ -284,15 +282,17 @@ theorem exists_answering_book (M : CTM.{u}) {tag maBook ocaBook : ZFSet.{u}}
     have hc := pair_mem (trans ocaInstances_mem hIm) hω
     obtain ⟨F, hF, hFL⟩ := FSBook.exists_loc_of_realize M φ hc hf hff hα
       (Q := fun K hK R ↦ IsAnswer (M.extend _ hK).carrier (aleph1In M.carrier)
-        (ocaVal (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX
-          (genericSet (FSBook.before M hf hff hα) K)) (ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u})
+        (nameValue (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX
+          (genericSet (FSBook.before M hf hff hα) K))
+          (nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u})
             (finSeqs ZFSet.omega.{u})) τB (genericSet (FSBook.before M hf hff hα) K)) R)
       (fun K hK F hF ↦ hφ M (N := (M.extend _ hK).carrier)
         (subset_genericExtension _ hK.one_mem) F hF _
         (genericSet_mem_genericExtension _ hK.toIsFilter) p₁ hp₁ τX hX τB hB) fun K hK ↦ by
           obtain ⟨R, hR, h⟩ := exists_isAnswer (N := (M.extend _ hK).carrier)
-            (ocaVal (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}))
-              τX (genericSet (FSBook.before M hf hff hα) K)) (ocaVal (ZFSet.prod
+            (nameValue (ZFSet.prod (aleph1In M.carrier)
+            (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}))
+              τX (genericSet (FSBook.before M hf hff hα) K)) (nameValue (ZFSet.prod
                 (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
                   (genericSet (FSBook.before M hf hff hα) K))
           rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M hf hff α (ZFSet.mem_insert_of_mem _ hα)) hK] at h

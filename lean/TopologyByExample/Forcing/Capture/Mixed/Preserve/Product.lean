@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Preserve.Test
+public import TopologyByExample.Forcing.Proper.ChainCondition
 
 /-!
 # Ordinary and product masters when the right factor stays ccc
@@ -55,7 +56,7 @@ theorem Knows.joint (hk : Knows P θ K) (h₁ : PreservesOne P) (hc : Keeps P Q)
   obtain ⟨G, hg, hrg⟩ := exists_generic M P hr
   have hpg := hg.upward hrg hm.1 (prodPoset_le_iff.mp hz).1
   have hu := NoNewReals.model_extend hg (h₁ _ hg) hk.toModel hk.points hk.order hk.pow hm hpg
-  let Z := later Q (W := (M.extend P hg).carrier) (subset_genericExtension P hg.one_mem)
+  let Z := Q.over (W := (M.extend P hg).carrier) (subset_genericExtension P hg.one_mem)
   let E := ZFSet.sep (fun v ↦ ∃ x ∈ genericSet P G, ZFSet.pair x v ∈ D) Q.P
   have he : E ∈ genericSubmodel P K G :=
     hu.sep (hk.sub hg hq) (PureDelta0.bex 1 (PureDelta0.pair_mem 0 1 3))
@@ -64,7 +65,7 @@ theorem Knows.joint (hk : Knows P θ K) (h₁ : PreservesOne P) (hc : Keeps P Q)
     intro a ha
     obtain ⟨b, hb, hba, x, hx, hxb⟩ := pattern_dense hg (hk.toModel.trans hd) hv ha
     exact ⟨_, ZFSet.mem_sep.mpr ⟨hb, _, (mem_genericSet hg.subset).mpr hx, hxb⟩, hba⟩
-  obtain ⟨v, hv', htv⟩ := (ccc_master (hc G hg) hu (hk.sub hg hq) (hk.sub hg hl) ht).2
+  obtain ⟨v, hv', htv⟩ := (HasCCC.isNGenericIn (hc G hg) hu (hk.sub hg hq) (hk.sub hg hl) ht).2
     E he ZFSet.sep_subset hde t (.refl ht)
   obtain ⟨hve, hvk⟩ := ZFSet.mem_inter.mp hv'
   obtain ⟨hvt, he'⟩ := ZFSet.mem_sep.mp hve

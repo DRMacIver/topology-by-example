@@ -8,6 +8,7 @@ module
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.Hessenberg
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Extension.Model
 
 /-!
@@ -28,39 +29,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- Size at most ℵ₁ inside M. -/
-def SmallIn (M : Set ZFSet.{u}) [TransitiveModel M] (a : ZFSet.{u}) : Prop :=
-  HasInjectionIn M a (aleph1In M)
-
-theorem smallIn_empty : SmallIn M ∅ :=
-  hasInjectionIn_of_subset (TransitiveModel.empty_mem M) (fun _ h => (ZFSet.notMem_empty _ h).elim)
-
-theorem smallIn_of_subset {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
-    (hab : a ⊆ b) (hcb : SmallIn M b) : SmallIn M a :=
-  hasInjectionIn_trans ha hb aleph1In_mem (hasInjectionIn_of_subset ha hab) hcb
-
-theorem smallIn_of_hasSurjectionIn {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
-    (hsurj : HasSurjectionIn M b a) (hcb : SmallIn M b) : SmallIn M a :=
-  hasInjectionIn_trans ha hb aleph1In_mem (hasInjectionIn_of_hasSurjectionIn ha hb hsurj) hcb
-
-theorem smallIn_insert {x a : ZFSet.{u}} (hx : x ∈ M) (ha : a ∈ M)
-    (hca : SmallIn M a) : SmallIn M (insert x a) := by
-  rw [ZFSet.insert_eq]
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have h1 : ZFSet.omega.{u} ⊆ aleph1In M := omega_subset_alephNatIn 1
-  have hX := TransitiveModel.singleton_mem hx
-  exact hasInjectionIn_union_of_card aleph1In_mem isCardinalIn_aleph1In h1 hX ha
-    (hasInjectionIn_trans hX hW aleph1In_mem (isCountableIn_singleton hx)
-      (hasInjectionIn_of_subset hW h1)) hca
-
-theorem definable1_smallIn : Definable1 M (SmallIn M) := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have hW : aleph1In M ∈ M := aleph1In_mem
-  have hD : DefinablePred M (fun ρ => ∃ f ∈ M, IsInjection (ρ 0) (aleph1In M) f) :=
-    DefinablePred.ex ((Delta0Pred.isInjection hTrans hNe 2 0 1).spec hW).toDefinable
-  exact hD.of_iff fun _ _ => Iff.rfl
 
 /-- The set of partial functions of size at most ℵ₁ from `a` to `b` inside `M`. -/
 def smallPartialFunsIn (M : Set ZFSet.{u}) [TransitiveModel M] (a b : ZFSet.{u}) : ZFSet.{u} :=

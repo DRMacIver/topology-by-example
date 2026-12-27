@@ -144,17 +144,14 @@ private theorem boundingF (w a₁ W : ℕ) :
       (bex 1 (evLeD0 (w + 3) 0 1).not))).toPureFormula))).of_iff fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ, BoundAt]
 
-private def InfAt (w a : ZFSet.{u}) : Prop :=
-  a ⊆ w ∧ ∀ k ∈ w, ∃ n ∈ a, k ∈ n
-
 private theorem infD0 (w a : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ InfAt (ρ w) (ρ a)) := by
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ InfiniteAt (ρ w) (ρ a)) := by
   refine ((subset a w).and (ball w (bex (a + 1) (mem 1 0)))).of_iff fun _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, InfAt]
+  simp only [envCons_zero, envCons_succ, InfiniteAt]
 
 private def SplitAt (T : Set ZFSet.{u}) (w a₁ P₀ : ZFSet.{u}) : Prop :=
-  ∃ F ∈ T, (∀ s ∈ F, InfAt w s) ∧ HasInjectionIn T F a₁ ∧
-    ∀ a ∈ P₀, InfAt w a →
+  ∃ F ∈ T, (∀ s ∈ F, InfiniteAt w s) ∧ HasInjectionIn T F a₁ ∧
+    ∀ a ∈ P₀, InfiniteAt w a →
       ∃ s ∈ F, (∀ k ∈ w, ∃ n ∈ a, k ∈ n ∧ n ∈ s) ∧
         ∀ k ∈ w, ∃ n ∈ a, k ∈ n ∧ n ∉ s
 
@@ -227,16 +224,6 @@ private theorem borelF (w a₁ W : ℕ) :
             (PureFormula.hasInjectionIn 0 (w + 1)))))))).of_iff fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ, BorelAt]
 
-/-- Helper: output equality equivalence for internal functions. -/
-private theorem out_iff {f x : ZFSet.{u}} (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
-    (hx : x ∈ ZFSet.omega) (P : ZFSet.{u} → Prop) :
-    (∀ y ∈ ZFSet.omega, ZFSet.pair x y ∈ f → P y) ↔ P (apply f x) := by
-  obtain ⟨y, hy, huniq⟩ := hf.2 x hx
-  have hap : apply f x = y := apply_eq_of_mem (isFunction_of_isFunc hf) hy
-  rw [hap]
-  exact ⟨fun h ↦ h y (ZFSet.pair_mem_prod.mp (hf.1 hy)).2 hy,
-    fun h y' _ hy' ↦ (huniq y' hy').symm ▸ h⟩
-
 /-- The body of the horizontal profile sentence parameterized by the 10 canonical sets. -/
 private def HorBody (T : Set ZFSet.{u}) (w a₁ a₂ a₃ P₀ P₁ W C S : ZFSet.{u}) : Prop :=
   ¬ BorelAt T w a₁ W ∧ CovAt T a₁ C S ∧ ¬ BoundAt T w a₁ W ∧ ¬ SplitAt T w a₁ P₀ ∧
@@ -293,12 +280,12 @@ private theorem horBody_iff {T : Set ZFSet.{u}} [TransitiveModel T] :
     refine forall_congr' fun X ↦ imp_congr_right fun _ ↦ imp_congr_right fun hX ↦
       imp_congr_right fun _ ↦ imp_congr ?_ (imp_congr ?_ (imp_congr ?_ Iff.rfl))
     · refine forall₂_congr fun x hx ↦ forall₂_congr fun i hi ↦ ?_
-      exact out_iff (mem_omegaFunsIn.mp (hX hx)).2 hi (fun v ↦ v ⊆ i)
+      exact value_iff (mem_omegaFunsIn.mp (hX hx)).2 hi (fun v ↦ v ⊆ i)
     · refine forall₂_congr fun x hx ↦ forall₂_congr fun y hy ↦ forall₂_congr fun i hi ↦
         forall₂_congr fun j hj ↦ imp_congr_right fun _ ↦ ?_
       have hm {k} (hk : k ∈ ZFSet.omega) : MatchAt ZFSet.omega x y k ↔
           apply x k = apply y k := by
-        rw [MatchAt, out_iff (mem_omegaFunsIn.mp (hX hx)).2 hk]
+        rw [MatchAt, value_iff (mem_omegaFunsIn.mp (hX hx)).2 hk]
         exact ⟨fun h ↦ (apply_eq_of_mem
             (isFunction_of_isFunc (mem_omegaFunsIn.mp (hX hy)).2) h).symm,
           fun he ↦ he ▸ pair_apply_mem (isFunction_of_isFunc (mem_omegaFunsIn.mp (hX hy)).2)
@@ -308,9 +295,9 @@ private theorem horBody_iff {T : Set ZFSet.{u}} [TransitiveModel T] :
         exists_congr fun h ↦ and_congr_right fun hh ↦ forall₂_congr fun x hx ↦
         forall₂_congr fun N _ ↦ exists_congr fun n ↦ and_congr_right fun hn ↦
         and_congr_right fun _ ↦ ?_
-      rw [HitAt, out_iff (mem_omegaFunsIn.mp hf).2 hn]
+      rw [HitAt, value_iff (mem_omegaFunsIn.mp hf).2 hn]
       have hfi := apply_mem_codomain (mem_omegaFunsIn.mp hf).2 hn
-      rw [out_iff (mem_omegaFunsIn.mp (hX hx)).2 hfi]
+      rw [value_iff (mem_omegaFunsIn.mp (hX hx)).2 hfi]
       have hgv {v} : ZFSet.pair n v ∈ g ↔ v = apply g n :=
         ⟨fun hv ↦ (apply_eq_of_mem (isFunction_of_isFunc (mem_omegaFunsIn.mp hg).2) hv).symm,
           fun he ↦ he ▸ pair_apply_mem (isFunction_of_isFunc (mem_omegaFunsIn.mp hg).2)
@@ -326,7 +313,7 @@ private theorem horBody_iff {T : Set ZFSet.{u}} [TransitiveModel T] :
       and_congr_right fun hF ↦ forall₂_congr fun g hg ↦ exists_congr fun f ↦
       and_congr_right fun hf ↦ not_congr <| exists_congr fun N ↦ and_congr_right fun _ ↦
       forall₂_congr fun n hn ↦ imp_congr_right fun _ ↦ ?_
-    rw [out_iff (mem_omegaFunsIn.mp (hF hf)).2 hn, out_iff (mem_omegaFunsIn.mp hg).2 hn]
+    rw [value_iff (mem_omegaFunsIn.mp (hF hf)).2 hn, value_iff (mem_omegaFunsIn.mp hg).2 hn]
   have hsp : SplitAt T ZFSet.omega (aleph1In T) (powersetIn T ZFSet.omega) ↔
       SplittingNumberEqAleph1In T := by
     refine exists_congr fun F ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦

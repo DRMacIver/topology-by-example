@@ -50,7 +50,7 @@ theorem pairs_at {hi : i ∈ L.δ} (h : Height L α) (hc : HasCCC M.carrier (L.h
   have hr : (ZFSet.prod (aleph1In (L.world hg).carrier) (zfNat 2)).rank < α.rank := by
     rw [ccc_aleph1In_eq M _ hc hg]
     exact h.pairs
-  have hv := model_prod_mem hm (hm.aleph1 hb)
+  have hv := Model.prod_mem hm (hm.aleph1 hb)
     (hm.countable_subset (hm.omega_mem hb) isCountableIn_omega (zfNat_mem_omega 2))
   have ha := subset_genericExtension _ hg.one_mem h.mem
   have ht := model_power hm hv hb (power_sub (hm.trans hv) ha h.ord hr)

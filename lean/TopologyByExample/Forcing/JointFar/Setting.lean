@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 public import TopologyByExample.Forcing.FarRelationRows.Promise
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Families of relations of being far
@@ -60,11 +61,11 @@ structure JointSetting (V : Set ZFSet.{u}) [TransitiveModel V] (E Z k B : ZFSet.
   /-- There is an ultrafilter in the set. -/
   ults_nonempty : ∃ z, z ∈ Z
   /-- The ultrafilters consist of sets of natural numbers. -/
-  ults_sub : ∀ z ∈ Z, z ⊆ reals V
+  ults_sub : ∀ z ∈ Z, z ⊆ realsIn V
   /-- The ultrafilters are closed under intersections. -/
   ults_inter : ∀ z ∈ Z, ∀ F ∈ z, ∀ F' ∈ z, F ∩ F' ∈ z
   /-- One of each set and its complement belongs to the ultrafilter. -/
-  ults_ultra : ∀ z ∈ Z, ∀ F ∈ reals V, F ∈ z ∨ co F ∈ z
+  ults_ultra : ∀ z ∈ Z, ∀ F ∈ realsIn V, F ∈ z ∨ co F ∈ z
 
 /-- The hypotheses on the relations and the ultrafilters which make the poset totally proper. -/
 structure Tame (V : Set ZFSet.{u}) [TransitiveModel V] (E Z k B : ZFSet.{u}) : Prop
@@ -79,7 +80,7 @@ structure Tame (V : Set ZFSet.{u}) [TransitiveModel V] (E Z k B : ZFSet.{u}) : P
   exists_bound : ∀ R ∈ E, ∀ f ∈ V, IsPromise V R k B f → ∃ β ∈ aleph1In V, ∀ z ∈ Z,
     apply B β ∈ z → Often V (Around V R z) f
   /-- The ultrafilters are apart from the sequence. -/
-  exists_apart : ∀ R ∈ E, ∀ z ∈ Z, ∃ W ∈ z, ∃ b ∈ reals V, Far R W b ∧
+  exists_apart : ∀ R ∈ E, ∀ z ∈ Z, ∃ W ∈ z, ∃ b ∈ realsIn V, Far R W b ∧
     ∃ γ ∈ aleph1In V, AlmostSubset (apply B γ) b
 
 variable {α β γ ξ : ZFSet.{u}}
@@ -108,7 +109,7 @@ theorem seq_mem : B ∈ V :=
   let ⟨R, hR⟩ := S.rels_nonempty
   (S.setting R hR).seq_mem
 
-theorem seq_reals (hα : α ∈ aleph1In V) : apply B α ∈ reals V :=
+theorem seq_reals (hα : α ∈ aleph1In V) : apply B α ∈ realsIn V :=
   let ⟨R, hR⟩ := S.rels_nonempty
   (S.setting R hR).seq_reals hα
 
@@ -117,7 +118,7 @@ theorem seq_le (hβ : β ∈ aleph1In V) (h : α ⊆ β) (hα : α ∈ aleph1In 
   let ⟨R, hR⟩ := S.rels_nonempty
   (S.setting R hR).seq_le hβ h hα
 
-theorem up {W W' : ZFSet.{u}} (h : In k ξ W) (hW : W' ∈ reals V) (hs : AlmostSubset W W') :
+theorem up {W W' : ZFSet.{u}} (h : In k ξ W) (hW : W' ∈ realsIn V) (hs : AlmostSubset W W') :
     In k ξ W' :=
   let ⟨R, hR⟩ := S.rels_nonempty
   (S.setting R hR).up h hW hs
@@ -136,14 +137,14 @@ variable {t₁ t₂ t₃ : (ℕ → ZFSet.{u}) → ZFSet.{u}}
 theorem definable_inside (hk : k ∈ V) (h₁ : DefTerm V t₁) (h₂ : DefTerm V t₂)
     (h₃ : DefTerm V t₃) : DefinablePred V fun ρ ↦ Inside V (t₁ ρ) k (t₂ ρ) (t₃ ρ) := by
   unfold Inside In Far
-  exact .bex' (.const reals_mem) (.and (.mem' (.pair h₂.shift (.var 0)) (.const hk))
+  exact .bex' (.const realsIn_mem) (.and (.mem' (.pair h₂.shift (.var 0)) (.const hk))
     (.mem' (.pair (defTerm_co h₃.shift) (.var 0)) h₁.shift))
 
 /-- It is definable to be a promise, also in the relation. -/
 theorem definable_isPromise (hk : k ∈ V) (hB : B ∈ V) :
     Definable2 V fun R f ↦ IsPromise V R k B f := by
   have h1 := aleph1In_mem (M := V)
-  have h2 := reals_mem (V := V)
+  have h2 := realsIn_mem (V := V)
   unfold IsPromise Often In
   refine .and (.ball' (.const h1) (.ball' (.const h2) (.imp ?_ (.bex' (.const h1) (.and ?_
     (definable_inside hk (.var 3) (.var 0) (.var 1))))))) ?_

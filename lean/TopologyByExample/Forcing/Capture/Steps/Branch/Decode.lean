@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Flat
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Coding a tree with a subset of a fixed set
@@ -32,34 +33,28 @@ open CaptureGuides
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {Ω α β a b X : ZFSet.{u}}
 
-/-- Pairs of node numbers. -/
-def square : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
-
-/-- Pairs of node numbers belong to the model. -/
-theorem square_mem : square.{u} ∈ V := prod_mem omega_mem omega_mem
-
 /-- The domain of a tree slot. -/
-def slots (Ω : ZFSet.{u}) := ZFSet.prod (ZFSet.prod Ω Ω) square
+def slots (Ω : ZFSet.{u}) := ZFSet.prod (ZFSet.prod Ω Ω) natPairs
 
 /-- The slot domain belongs to the model. -/
-theorem slots_mem (ho : Ω ∈ V) : slots Ω ∈ V := prod_mem (prod_mem ho ho) square_mem
+theorem slots_mem (ho : Ω ∈ V) : slots Ω ∈ V := prod_mem (prod_mem ho ho) natPairs_mem
 
 /-- One projection graph, read from the slot. -/
-def projection (X i : ZFSet.{u}) := ZFSet.sep (fun z ↦ ZFSet.pair i z ∈ X) square
+def projection (X i : ZFSet.{u}) := ZFSet.sep (fun z ↦ ZFSet.pair i z ∈ X) natPairs
 
 /-- A projection forms a subset of the square. -/
-theorem projection_mem (hx : X ∈ V) (hi : a ∈ V) : projection X a ∈ powersetIn V square :=
-  (mem_powersetIn square_mem).mpr
-    ⟨sep_mem_of_definable (by zfdef) square_mem, ZFSet.sep_subset⟩
+theorem projection_mem (hx : X ∈ V) (hi : a ∈ V) : projection X a ∈ powersetIn V natPairs :=
+  (mem_powersetIn natPairs_mem).mpr
+    ⟨sep_mem_of_definable (by zfdef) natPairs_mem, ZFSet.sep_subset⟩
 
 /-- Read the table of all projection graphs. -/
 def decode (V : Set ZFSet.{u}) [TransitiveModel V] (Ω X : ZFSet.{u}) :=
-  ZFSet.pairSep (fun i g ↦ ∀ z ∈ square, z ∈ g ↔ ZFSet.pair i z ∈ X)
-    (ZFSet.prod Ω Ω) (powersetIn V square)
+  ZFSet.pairSep (fun i g ↦ ∀ z ∈ natPairs, z ∈ g ↔ ZFSet.pair i z ∈ X)
+    (ZFSet.prod Ω Ω) (powersetIn V natPairs)
 
 /-- The decoded table belongs to the model. -/
 theorem decode_mem (ho : Ω ∈ V) (hx : X ∈ V) : decode V Ω X ∈ V := by
-  have h := square_mem (V := V)
+  have h := natPairs_mem (V := V)
   exact pairSep_mem (by zfdef) (prod_mem ho ho) (powersetIn_mem h)
 
 /-- Membership in the decoded table. -/
@@ -72,7 +67,7 @@ theorem mem_decode (ho : Ω ∈ V) (hx : X ∈ V) :
     apply ZFSet.ext
     intro z
     rw [projection, ZFSet.mem_sep]
-    exact ⟨fun h ↦ let hz := ((mem_powersetIn square_mem).mp hb).2 h
+    exact ⟨fun h ↦ let hz := ((mem_powersetIn natPairs_mem).mp hb).2 h
       ⟨hz, (hh _ hz).mp h⟩, fun h ↦ (hh _ h.1).mpr h.2⟩
   rintro rfl
   exact ⟨projection_mem hx (trans (prod_mem ho ho) hi),

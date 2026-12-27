@@ -168,7 +168,7 @@ theorem block_sections (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V)
     refine ⟨(Test.of_borel hx hv ha).of_iff fun t ht ↦ ⟨h _, fun hl ↦ ?_⟩,
       _, he, fun _ ht _ ↦ h _ ht⟩
     obtain ⟨u, hu, htu, -⟩ := hl _ he
-    have e := func_ext ((mem_tuples hx hm).mp ht)
+    have e := eq_of_apply_eq ((mem_tuples hx hm).mp ht)
       ((mem_tuples hx hm).mp (borel_sub hx hv ha hu)) htu
     exact e.symm ▸ hu
   | @step l hkl ih =>

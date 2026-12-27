@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Twins
 public import TopologyByExample.Forcing.Model.FunctionValues
 
@@ -70,7 +71,7 @@ theorem Twins.omitted (h : Twins M D F J R S) (hb : B ∈ M) (hs : B ⊆ J)
     ∃ j ∈ J, j ∉ B ∧ ∀ y ∈ W, y ∈ support (row F D j) → y ∈ R := by
   have he := empty_mem M
   have hi := insert_mem he hw
-  have hsmall := small_of_countable hi (isCountableIn_insert he hw hcw)
+  have hsmall := smallIn_of_isCountableIn hi (isCountableIn_insert he hw hcw)
   let T (i y : ZFSet.{u}) := i ∈ B ∨ (y ∉ R ∧ y ∈ support (row F D i))
   have hd : Definable2 M T := (DefinablePred.mem_const hb 0).or
     ((DefinablePred.mem_const h.root 1).not.and (support_member h.ground h.columns))
@@ -85,7 +86,7 @@ theorem Twins.omitted (h : Twins M D F J R S) (hb : B ∈ M) (hs : B ⊆ J)
     obtain ⟨y, hy, hys, hyn⟩ := hbad
     exact ⟨y, by simp [hy], .inr ⟨hyn, hys⟩⟩)
   obtain ⟨β, hβ, hbound⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hb
-    (fun _ hi ↦ h.large.sub (hs hi)) (small_of_countable hb hc)
+    (fun _ hi ↦ h.large.sub (hs hi)) (smallIn_of_isCountableIn hb hc)
   have hoff : ∀ i ∈ K, β ∈ i → i ∉ B := fun i hki hbi hib ↦ ZFSet.mem_irrefl i
     ((isOrdinal_aleph2In.mem (hk.sub hki)).isTransitive _ hbi (hbound hib))
   obtain ⟨i, hi, hbi⟩ := hk.above hβ

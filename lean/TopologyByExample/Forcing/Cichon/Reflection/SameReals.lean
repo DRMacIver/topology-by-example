@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Dominating
 public import TopologyByExample.Forcing.Cichon.Families.Covers
 public import TopologyByExample.Forcing.Cichon.Families.IdealDefs
 public import TopologyByExample.Forcing.Cichon.Families.Internal
@@ -127,7 +128,7 @@ theorem minimum_under_CH {N : Set ZFSet.{u}} [TransitiveModel N]
   refine ⟨aleph1In_mem, isCardinalIn_aleph1In, (covers_iff aleph1In_mem).mpr ?_, ?_⟩
   · have hi : HasInjectionIn N (omegaFunsIn N) (aleph1In N) :=
       hasInjectionIn_trans omegaFunsIn_mem (TransitiveModel.powersetIn_mem hw)
-        aleph1In_mem baire_to_power hc
+        aleph1In_mem rnd_hasInjectionIn_omegaFunsIn_powerset hc
     refine ⟨_, omegaFunsIn_mem, hi, fun _ h => h, fun x hx => ?_⟩
     obtain ⟨y, hy, hxy⟩ := ht x hx
     obtain ⟨g, hg, he⟩ := inside_iff.mp hy
@@ -160,6 +161,14 @@ theorem minimum_same (h : SameReals M N) (hc : CHIn N) (hk : omega ∈ K) (hm : 
 theorem inclusion (h : SameReals M N) (r : (ℕ → ℕ) → (ℕ → ℕ) → Prop) (x y : ℕ → ℕ) :
     InclusionIn M r x y ↔ InclusionIn N r x y :=
   forall_congr' fun _ => imp_congr h.inside Iff.rfl
+
+/-- A covering family of the smaller model for `r` covers for `s` in the larger model. -/
+theorem covers (h : SameReals M N) (he : ∀ x y, r x y ↔ s x y) (hc : CoversIn M r K) :
+    CoversIn N s K := by
+  obtain ⟨T, ht, hv⟩ := hc
+  refine ⟨T, ⟨h.subset ht.1, ht.2⟩, fun x hx => ?_⟩
+  obtain ⟨i, hi, y, hy, hr⟩ := hv x (h.inside.mpr hx)
+  exact ⟨i, hi, y, hy, (he x y).mp hr⟩
 
 end SameReals
 

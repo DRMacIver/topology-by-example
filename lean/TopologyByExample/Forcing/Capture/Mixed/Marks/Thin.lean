@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Model
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 
 /-!
 # Countable families of possible traces
@@ -53,7 +54,8 @@ theorem thin {R : ZFSet.{u} → ZFSet.{u} → Prop} (hc : HasCCC M.carrier P)
   let W p x := ∀ q ∈ P.P, P.Le q p → R x q
   have hW : Definable2 M.carrier W := by unfold W; zfdef [definable_le P, hd]
   have he : Definable1 M.carrier fun p ↦ ∃ x ∈ X, W p x := by zfdef [hW]
-  obtain ⟨A, ha, -, ha', hh, hA⟩ := pieces hc he (fun p q hqp ⟨x, hx, hp⟩ ↦
+  obtain ⟨A, ha, -, ha', hh, hA⟩ :=
+    HasCCC.exists_countable_deciding hc he (fun p q hqp ⟨x, hx, hp⟩ ↦
     ⟨x, hx, fun r hr hrq ↦ hp r hr (hrq.trans hqp)⟩) fun G hG ↦ by
       obtain ⟨x, hx', h⟩ := h _ hG
       have hv := trans hx hx'

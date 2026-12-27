@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
+public import TopologyByExample.Forcing.Cardinals.CofinalRepetitions
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.TreePoset.Poset
 
@@ -82,59 +83,6 @@ theorem wideCatalog_support_small {V : Set ZFSet.{u}} [TransitiveModel V]
     fun C hC ↦ hasInjectionIn_trans (trans (ctbl_mem hpool) (he C hC)) omega_mem aleph1In_mem
       ((mem_ctbl hpool).mp (he C hC)).2.2 (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
 
-/-- Every vertical slice of an injection `A × ω₂ ↪ ω₂` is unbounded in `ω₂`. -/
-theorem late_index {V : Set ZFSet.{u}} [TransitiveModel V] {A e a i : ZFSet.{u}}
-    (hA : A ∈ V) (he : e ∈ V)
-    (hin : IsInjection (ZFSet.prod A (aleph2In V)) (aleph2In V) e)
-    (ha : a ∈ A) (hi : i ∈ aleph2In V) :
-    ∃ k ∈ aleph2In V, i ⊆ apply e (ZFSet.pair a k) := by
-  by_contra! h
-  have hi' := trans aleph2In_mem hi
-  have hu : TreePoset.Uniform.{u} fun _ _ ρ ↦ ρ 1 = apply (ρ 2) (ZFSet.pair (ρ 3) (ρ 0)) := by
-    uform_auto
-  obtain ⟨d, hd, hf, hu'⟩ := exists_selector_of_definable aleph2In_mem hi'
-    ((((uniform_toDefinablePred hu V).reindex fun | 0 => 2 | 1 => 3 | 2 => 0 | _ => 1).spec
-      he).spec (trans hA ha) |>.of_iff fun _ _ ↦ by
-        simp only [Function.comp_def, envCons_zero, envCons_succ, eq_comm])
-    fun k hk ↦ ⟨_, ((isOrdinal_aleph2In.mem (apply_mem_codomain hin.1
-      (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩))).mem_or_subset
-      (isOrdinal_aleph2In.mem hi)).resolve_right (h k hk), rfl⟩
-  exact not_hasInjectionIn_aleph2In_aleph1In (M := V)
-    (hasInjectionIn_trans aleph2In_mem hi' aleph1In_mem
-      ⟨d, hd, isInjection_of_apply_inj hf fun k hk l hl heq ↦
-        (ZFSet.pair_inj.mp (hin.apply_inj (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
-          (ZFSet.pair_mem_prod.mpr ⟨ha, hl⟩) (by rw [hu' k hk, hu' l hl, heq]))).2⟩
-      (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hi))
-
-/-- A cofinal `ω₂`-timetable hitting every element of an `ℵ₂`-sized set `A`. -/
-theorem repetitions {V : Set ZFSet.{u}} [TransitiveModel V] {A : ZFSet.{u}}
-    (hA : A ∈ V) (hsize : HasInjectionIn V A (aleph2In V)) :
-    ∃ b ∈ V, ∀ a ∈ A, ∀ i ∈ aleph2In V, ∃ j ∈ aleph2In V, i ⊆ j ∧ apply b j = a := by
-  have h₂ := aleph2In_mem (M := V)
-  obtain ⟨e, he, hin⟩ := hasInjectionIn_trans (prod_mem hA h₂) (prod_mem h₂ h₂) h₂
-    (hasInjectionIn_prod_map hA h₂ h₂ h₂ hsize (hasInjectionIn_of_subset h₂ fun _ h ↦ h))
-    (hasInjectionIn_card_prod_self h₂ (isCardinalIn_alephNatIn 2) (omega_subset_alephNatIn 2))
-  have hu : TreePoset.Uniform.{u} fun V _ ρ ↦
-      ∃ k ∈ aleph2In V, apply (ρ 2) (ZFSet.pair (ρ 1) k) = ρ 0 := by uform_auto
-  let R (j a : ZFSet.{u}) := ∃ k ∈ aleph2In V, apply e (ZFSet.pair a k) = j
-  let b := ZFSet.pairSep R (aleph2In V) A
-  have hb : IsFunction b :=
-    ⟨fun _ hz ↦ by obtain ⟨j, _, a, _, rfl, -⟩ := ZFSet.mem_pairSep.mp hz; exact ⟨j, a, rfl⟩,
-     fun _ _ _ ha hc ↦ by
-      obtain ⟨_, -, _, ha, he1, k, hk, h₁⟩ := ZFSet.mem_pairSep.mp ha
-      obtain ⟨_, -, _, hc, he2, l, hl, h₂⟩ := ZFSet.mem_pairSep.mp hc
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he1
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he2
-      exact (ZFSet.pair_inj.mp (hin.apply_inj (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
-        (ZFSet.pair_mem_prod.mpr ⟨hc, hl⟩) (h₁.trans h₂.symm))).1⟩
-  refine ⟨b, pairSep_mem
-    (((uniform_toDefinablePred hu V).reindex fun | 0 => 1 | 1 => 2 | _ => 0).spec he |>.of_iff
-      fun _ _ ↦ by simp only [Function.comp_def, envCons_zero, envCons_succ, R]) h₂ hA,
-    fun a ha i hi ↦ ?_⟩
-  obtain ⟨k, hk, hij⟩ := late_index hA he hin ha hi
-  have hj := apply_mem_codomain hin.1 (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
-  exact ⟨_, hj, hij, apply_eq_of_mem hb (ZFSet.mem_pairSep.mpr ⟨_, hj, a, ha, rfl, k, hk, rfl⟩)⟩
-
 /-- A cofinal timetable of length `ω₂` hitting every code in `wideCatalog V pool T`. -/
 structure WideCalendar (V : Set ZFSet.{u}) [TransitiveModel V] (pool T b : ZFSet.{u}) : Prop where
   /-- The domain belongs to `V`. -/
@@ -154,7 +102,7 @@ theorem wide_calendar {V : Set ZFSet.{u}} [TransitiveModel V] {pool T : ZFSet.{u
     (hpool : pool ∈ V) (hpsize : HasInjectionIn V pool (aleph2In V))
     (hT : T ∈ V) (hTsize : HasInjectionIn V T (aleph1In V)) :
     ∃ b, WideCalendar V pool T b :=
-  let ⟨b, hb, hh⟩ := repetitions (wideCatalog_mem hpool hT)
+  let ⟨b, hb, hh⟩ := exists_cofinal_repetitions (wideCatalog_mem hpool hT)
     (wideCatalog_size hCH hp hpool hpsize hT hTsize)
   ⟨b, hT, hTsize, hb, hh⟩
 

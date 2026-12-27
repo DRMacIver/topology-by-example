@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
 public import TopologyByExample.Forcing.RandomGuess.System
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import Mathlib.Data.List.Permutation
 import Mathlib.Data.Set.Finite.List
 
@@ -113,7 +114,7 @@ theorem not_single {t : ZFSet.{u}} : ¬ (pointSystem.{u} x).Single t := fun h �
 
 /-- A submodel is good if it avoids the bad tests. -/
 theorem goodR_iff {R N : ZFSet.{u}} : GoodR (pointSystem.{u} x) R N ↔
-    ∀ ρ ∈ R, ∀ g ∈ N, ZFSet.IsFunc grid (pointSystem.{u} x).A g →
+    ∀ ρ ∈ R, ∀ g ∈ N, ZFSet.IsFunc natPairs (pointSystem.{u} x).A g →
       (∀ i m : ℕ, ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat i) (zfNat m))) ∈ ρ) →
         ∃ k : ℕ, ∀ i ≥ k, (pointSystem.{u} x).Free g i i :=
   ⟨fun h ↦ h.avoid, fun h ↦ ⟨h, fun _ _ h ↦ (not_single h).elim,

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Sequence.Binary
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Sacks forcing
@@ -40,9 +41,6 @@ def SacksShape (T : ZFSet.{u}) : Prop :=
 def IsSacksTree (M : Set ZFSet.{u}) (T : ZFSet.{u}) : Prop :=
   T ∈ M ∧ T ⊆ rndBinSeqs.{u} ∧ SacksShape T
 
-/-- The subtree of `T` consisting of all nodes comparable with `t`. -/
-abbrev sacksSubtree (T t : ZFSet.{u}) : ZFSet.{u} := laverSubtree T t
-
 section Structural
 
 omit [TransitiveModel M]
@@ -64,7 +62,7 @@ theorem IsSacksTree.exists_split {T t : ZFSet.{u}} (h : IsSacksTree M T) (ht : t
   h.2.2.2.2 t ht
 
 theorem SacksSplit.subtree {T s t : ZFSet.{u}} (h : SacksSplit T t) (hst : s ⊆ t) :
-    SacksSplit (sacksSubtree T s) t :=
+    SacksSplit (subtreeAt T s) t :=
   ⟨ZFSet.mem_sep.mpr ⟨h.1, Or.inr (fun _ hx => subset_snoc t ∅ (hst hx))⟩,
    ZFSet.mem_sep.mpr ⟨h.2, Or.inr (fun _ hx => subset_snoc t (zfNat 1) (hst hx))⟩⟩
 
@@ -72,8 +70,8 @@ end Structural
 
 /-- Restricting a Sacks tree to the cone of any of its nodes yields a Sacks tree. -/
 theorem IsSacksTree.subtree {T t : ZFSet.{u}} (h : IsSacksTree M T) (ht : t ∈ T) :
-    IsSacksTree M (sacksSubtree T t) := by
-  refine ⟨laverSubtree_mem h.1 (trans h.1 ht), fun _ hx => h.2.1 (ZFSet.mem_sep.mp hx).1,
+    IsSacksTree M (subtreeAt T t) := by
+  refine ⟨subtreeAt_mem h.1 (trans h.1 ht), fun _ hx => h.2.1 (ZFSet.mem_sep.mp hx).1,
     ZFSet.mem_sep.mpr ⟨h.2.2.1, Or.inl (ZFSet.empty_subset _)⟩, ?_, ?_⟩
   · intro v hv w hw hwv
     obtain ⟨hvT, hc⟩ := ZFSet.mem_sep.mp hv
@@ -168,7 +166,7 @@ theorem sacksPoset_le_iff {S T : ZFSet.{u}} :
   mem_sacksLe
 
 theorem sacksSubtree_le {T t : ZFSet.{u}} (hT : IsSacksTree M T) (ht : t ∈ T) :
-    (sacksPoset M).Le (sacksSubtree T t) T :=
+    (sacksPoset M).Le (subtreeAt T t) T :=
   mem_sacksLe.mpr ⟨hT.subtree ht, hT, ZFSet.sep_subset⟩
 
 end TopologyByExample.Forcing

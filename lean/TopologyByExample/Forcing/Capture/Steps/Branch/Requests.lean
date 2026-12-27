@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Boolean.Preservation
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Decode
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Destruction
 public import TopologyByExample.Forcing.Capture.Steps.Branch.TreeCCC
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Coding requests that destroy a Souslin tree
@@ -32,11 +33,11 @@ variable {Ω π α β X S p q z t L A u : ZFSet.{u}}
 
 /-- Encode a projection system by a subset of a fixed space of slots. -/
 def encode (Ω π : ZFSet.{u}) :=
-  ZFSet.pairSep (fun i z ↦ z ∈ apply π i) (ZFSet.prod Ω Ω) square
+  ZFSet.pairSep (fun i z ↦ z ∈ apply π i) (ZFSet.prod Ω Ω) natPairs
 
 /-- The request is internal. -/
 theorem encode_mem (ho : Ω ∈ V) (hp : π ∈ V) : encode Ω π ∈ V :=
-  pairSep_mem (by zfdef) (prod_mem ho ho) square_mem
+  pairSep_mem (by zfdef) (prod_mem ho ho) natPairs_mem
 
 /-- Every request uses only the specified slots. -/
 theorem encode_sub : encode Ω π ⊆ slots Ω := by

@@ -67,18 +67,6 @@ structure Prepared (S : CSIterSpec M (aleph2In M.carrier)) {G : Set ZFSet.{u}}
     ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U' → CountablyBounded (M.extend _ hG).carrier ξ →
       Separable (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG))
 
-/-- A reaching set contains arbitrarily large limit stages. -/
-theorem exists_limit {U α : ZFSet.{u}} (hU : Reaching M.carrier U)
-    (hα : α ∈ aleph2In M.carrier) :
-    ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ U ∧ IsLimitOrdinal β := by
-  have hP : TrivialAutomorphisms.ClosureTest M.carrier (fun i y ↦ i ∈ y) :=
-    ⟨by zfdef, fun x hx ↦ ⟨_, isLimitOrdinal_aleph2In.2.2 _ hx, ZFSet.mem_insert _ _,
-      ZFSet.mem_insert _ _⟩, fun x _ y _ z hz hyz h ↦
-        (isOrdinal_aleph2In.mem hz).isTransitive _ hyz h⟩
-  obtain ⟨β, hβ, hβU, hαβ, hb, -⟩ := hU.exists_above hP hα
-  exact ⟨β, hβ, (isOrdinal_aleph2In.mem hβ).isTransitive _ hαβ, hβU,
-    isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hβ) (trans aleph2In_mem hβ) hb⟩
-
 section Iteration
 
 variable {b T P : ZFSet.{u}} (D : Ground M.carrier) (hb : b ∈ M.carrier)
@@ -116,7 +104,7 @@ private theorem prepared (hCH : CHIn M.carrier) (hB : IsBookkeeping M b)
       (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_silver hξ _
   · exact ((sameStage_limit D hb hT hB hBe hRs hξ (hl hξ h)).trans
       (.mix_left _ hξT)).stage (supplies_random_separable M) hξ _
-  · obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := exists_limit h1 hα
+  · obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := Reaching.exists_limit h1 hα
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((sameStage_limit D hb hT hB hBe hRs hβ hβl).trans
       (.mix_left _ hβT)).stage (supplies_random_makesMeagre M) hβ hK⟩
 

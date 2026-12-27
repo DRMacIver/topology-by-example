@@ -212,7 +212,7 @@ private theorem rnd_build_pullMap {κ P_all e : ZFSet.{u}}
             ZFSet.pair j x ∈ σ 4 → ZFSet.pair i x ∈ σ 2 →
             ∀ b ∈ σ 5, ZFSet.pair j b ∈ σ 0 → ZFSet.pair i b ∈ r) :=
       PureDelta0.ball 3 (PureDelta0.bex 2
-        ((rnd_pureDelta0_domEq 0 1).and
+        ((pureDelta0_dom_eq 0 1).and
           (PureDelta0.ball_dom 2 (PureDelta0.ball 2 (PureDelta0.ball_ran 6
             ((PureDelta0.pair_mem 2 0 9).imp ((PureDelta0.pair_mem 1 0 7).imp
               (PureDelta0.ball 10

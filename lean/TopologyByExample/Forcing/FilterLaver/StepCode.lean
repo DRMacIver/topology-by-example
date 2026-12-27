@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealTree
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
@@ -226,7 +227,7 @@ theorem body_nonempty (hC : Family N C) (hF : Body N C F) : ∃ z ∈ F, ∃ z' 
   have hi := (hC.coideal ∅ empty_mem_finSeqs_omega).inf _ h
   obtain ⟨k, hk, -⟩ := hi.2 ∅ ZFSet.omega_zero
   obtain ⟨l, hl, hkl⟩ := hi.2 k (hi.1 hk)
-  refine ⟨_, mem_sec.mp hk, _, mem_sec.mp hl, fun he ↦ ?_⟩
+  refine ⟨_, mem_sectionOf.mp hk, _, mem_sectionOf.mp hl, fun he ↦ ?_⟩
   obtain rfl := (ZFSet.pair_inj.mp he).2
   exact ZFSet.mem_irrefl _ hkl
 

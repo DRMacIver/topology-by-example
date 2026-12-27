@@ -82,7 +82,7 @@ theorem visible (hk : K ∈ w.T) :
       have hw := Λ.old_eq w.hg w.hi hs
       rw [old_here] at hw
       change (Λ.order w.hg).P ∩ genericSubmodel _ _ _ =
-        (later (Λ.order _) ((Λ.cut w.hi w.hi hs).extension w.G)
+        (ForcingPoset.over (Λ.order _) ((Λ.cut w.hi w.hi hs).extension w.G)
           (W := w.full.carrier)).P ∩ genericSubmodel _ _ (part _ w.G)
       rw [← hw, part_self w.hg.toIsFilter]
     exact eq _ w.index w.s.le he

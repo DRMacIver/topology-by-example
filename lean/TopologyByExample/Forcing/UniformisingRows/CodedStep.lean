@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.QSetIteration.Preserve
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.UniformisingRows.CodedClass
@@ -77,12 +78,12 @@ theorem exists_small_predense {N : Set ZFSet.{u}} [TransitiveModel N] (Q : Forci
 theorem exists_label {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
     (hVN : V ⊆ N) {R e r α : ZFSet.{u}} (h1 : aleph1In N = aleph1In V) (he : e ∈ N)
     (hef : ZFSet.IsFunc (aleph1In V) (aleph1In V) e) (hr : r ∈ V)
-    (hc : ∀ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, Joined (aleph1In V) R ξ η ↔
+    (hc : ∀ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, Meets (aleph1In V) R ξ η ↔
       ∃ a ∈ aleph1In V, ∃ b ∈ aleph1In V, ZFSet.pair ξ a ∈ e ∧ ZFSet.pair η b ∈ e ∧
         ZFSet.pair a b ∈ r) (hα : α ∈ aleph1In V) :
     ∃ l ∈ N, ZFSet.IsFunc (aleph1In V) (powersetIn V ZFSet.omega) l ∧
       ∀ σ ∈ α, ∃ m ∈ ZFSet.omega, ∀ ξ ∈ aleph1In V, ∀ z, ZFSet.pair ξ z ∈ l →
-        (m ∉ z ↔ Joined (aleph1In V) R ξ σ) := by
+        (m ∉ z ↔ Meets (aleph1In V) R ξ σ) := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hW := aleph1In_mem (M := V)
   have hei := isFunction_of_isFunc hef
@@ -324,7 +325,7 @@ theorem escapes_succ_coded {V : Set ZFSet.{u}} [TransitiveModel V] (hV : V ⊆ M
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpe
     obtain ⟨q₁, hq₁, hq₁d, rfl, hq₁F, hq₁K⟩ := hputs.mp hσP
     obtain ⟨m, hm, hmσ⟩ := hlσ _ hσ
-    have hpσ : Joined (aleph1In M.carrier) (B.rel hβ (B.res G β)) (apply p β) (apply q₁ β) :=
+    have hpσ : Meets (aleph1In M.carrier) (B.rel hβ (B.res G β)) (apply p β) (apply q₁ β) :=
       ⟨ρ₀, hρ₀, Q.le_trans h1 hrel, h2⟩
     have hU : ({m} : ZFSet.{u}) ∈ d.F := by
       rw [hF, mem_finSubsetsIn_iff omega_mem]

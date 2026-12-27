@@ -89,11 +89,6 @@ theorem exists_merges_points (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.
     (O J : ZFSet.{u}) (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
   V ⊆ N.carrier → ∀ T ∈ pointSystems V U, ∀ z, Suits V U O J ∅ N.carrier z → OneStep N T Q z
 
-omit [TransitiveModel V] in
-private theorem isIn_of_subset {T : TestSystem.{u}} {W : Set ZFSet.{u}} (hT : T.IsIn V)
-    (hVW : V ⊆ W) : T.IsIn W :=
-  ⟨hVW hT.A, hVW hT.W, hVW hT.bad, hVW hT.B, hVW hT.U, hVW hT.hit, hVW hT.X, hVW hT.K⟩
-
 section Steps
 
 variable (h : IsGround V ι r U)
@@ -104,7 +99,7 @@ include h
 theorem pointSteps_random (hm : ∀ T ∈ pointSystems V U, T.Merges O J) (N : CTM.{u}) :
     PointSteps V U O J N (randomTrees N.carrier) := by
   intro hVN T hT z hz
-  have hI := isIn_of_subset (isIn_points h hT) hVN
+  have hI := TestSystem.IsIn.mono (isIn_points h hT) hVN
   have hJ := hm T hT
   obtain ⟨δ, hδ, rfl⟩ := hT
   intro θ K D r g c n
@@ -116,7 +111,7 @@ theorem pointSteps_random (hm : ∀ T ∈ pointSystems V U, T.Merges O J) (N : C
 theorem pointSteps_miller (hm : ∀ T ∈ pointSystems V U, T.Merges O J) (N : CTM.{u}) :
     PointSteps V U O J N (millerPoset N.carrier) := by
   intro hVN T hT z hz
-  refine oneStep_miller (isIn_of_subset (isIn_points h hT) hVN) (hm T hT)
+  refine oneStep_miller (TestSystem.IsIn.mono (isIn_points h hT) hVN) (hm T hT)
     fun {θ K} hK hzK hTK hG ↦ ?_
   obtain ⟨⟨h1, h2, h3, -⟩, h4, -⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
@@ -127,7 +122,7 @@ theorem pointSteps_finitelyDecisive (hm : ∀ T ∈ pointSystems V U, T.Merges O
     {Q : ForcingPoset N.carrier} (hQ : FinitelyDecisive N.carrier Q) :
     PointSteps V U O J N Q := by
   intro hVN T hT z hz
-  refine oneStep_of_finitelyDecisive hQ (isIn_of_subset (isIn_points h hT) hVN) (hm T hT)
+  refine oneStep_of_finitelyDecisive hQ (TestSystem.IsIn.mono (isIn_points h hT) hVN) (hm T hT)
     fun {θ K} hK hzK ↦ ?_
   obtain ⟨⟨h1, h2, h3, -⟩, h4, -⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
@@ -137,7 +132,8 @@ theorem pointSteps_finitelyDecisive (hm : ∀ T ∈ pointSystems V U, T.Merges O
 theorem pointSteps_totallyProper {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : TotallyProper N.carrier Q) : PointSteps V U O J N Q := by
   intro hVN T hT z hz
-  refine oneStepR_of_powersets hQ (isIn_of_subset (isIn_points h hT) hVN) fun θ K hK hzK _ ↦ ?_
+  refine oneStepR_of_powersets hQ (TestSystem.IsIn.mono (isIn_points h hT) hVN) fun θ K hK hzK _ ↦
+    ?_
   obtain ⟨-, h1, h2⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2⟩

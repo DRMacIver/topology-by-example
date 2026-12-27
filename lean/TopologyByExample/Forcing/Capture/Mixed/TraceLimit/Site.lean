@@ -152,7 +152,7 @@ theorem local_gen (ha : a ∈ s.I) :
 
 /-- The old orders at the two readings are literally the same. -/
 theorem unchanged (ha : a ∈ s.I) :
-    s.far ha = later (V := s.world.carrier) (W := (Λ.world s.hg).carrier) (s.old ha)
+    s.far ha = ForcingPoset.over (V := s.world.carrier) (W := (Λ.world s.hg).carrier) (s.old ha)
       ((Λ.cut s.hσ s.hi s.le).extension s.G) :=
   old_before s.hg (s.indices ha) s.hσ (s.inside ha) s.le (s.below ha)
 

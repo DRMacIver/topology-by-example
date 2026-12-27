@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.FarRelationRows.InfStage
 public import TopologyByExample.Forcing.JointFar.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.NoNewReals.Chain
 
@@ -51,7 +52,7 @@ include T
 
 /-- The ultrafilters of the list belong to the set of ultrafilters. -/
 theorem exists_eq (hξ : ξ ∈ aleph1In V) :
-    ∃ z ∈ Z, ∀ F ∈ reals V, F ∈ z ↔ In k ξ F := by
+    ∃ z ∈ Z, ∀ F ∈ realsIn V, F ∈ z ↔ In k ξ F := by
   have h1 := aleph1In_mem (M := V)
   have hξV := trans h1 hξ
   have hs := singleton_mem hξV
@@ -75,8 +76,8 @@ theorem exists_eq (hξ : ξ ∈ aleph1In V) :
 
 /-- Each ultrafilter of the list contains a set far from a set which almost contains a member of
 the sequence. -/
-theorem exists_apart_in (hR : R ∈ E) (hξ : ξ ∈ aleph1In V) : ∃ W ∈ reals V, In k ξ W ∧
-    ∃ b ∈ reals V, Far R W b ∧ ∃ γ ∈ aleph1In V, AlmostSubset (apply B γ) b := by
+theorem exists_apart_in (hR : R ∈ E) (hξ : ξ ∈ aleph1In V) : ∃ W ∈ realsIn V, In k ξ W ∧
+    ∃ b ∈ realsIn V, Far R W b ∧ ∃ γ ∈ aleph1In V, AlmostSubset (apply B γ) b := by
   obtain ⟨z, hz, h⟩ := T.exists_eq hξ
   obtain ⟨W, hW, b, hb, hWb, h'⟩ := T.exists_apart R hR z hz
   have hWr := T.ults_sub z hz hW
@@ -110,7 +111,7 @@ theorem exists_extend (hp : p ∈ jconds V E Z k B) (hβ : β ∈ aleph1In V) :
     ∃ q ∈ jconds V E Z k B, JLe k B q p ∧ β ⊆ ht q ∧ ∃ y ∈ sup q, In k y (apply B β) := by
   have h1 := aleph1In_mem (M := V)
   have hO := isOrdinal_aleph1In (M := V)
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have hkV := T.list_mem
   have hB := T.seq_mem
   obtain ⟨-, h3, -, -, hMa⟩ := mem_jconds hp
@@ -121,7 +122,7 @@ theorem exists_extend (hp : p ∈ jconds V E Z k B) (hβ : β ∈ aleph1In V) :
   have S₀ := T.setting R₀ hR₀
   -- a common bound for the promises
   have hd : Definable2 V fun g γ ↦ ∀ ξ ∈ aleph1In V, ZFSet.pair ξ (apply B γ) ∈ k →
-      ∀ γ' ∈ aleph1In V, ∃ α ∈ aleph1In V, ∃ W ∈ reals V, ZFSet.pair α W ∈ snd g ∧
+      ∀ γ' ∈ aleph1In V, ∃ α ∈ aleph1In V, ∃ W ∈ realsIn V, ZFSet.pair α W ∈ snd g ∧
         ZFSet.pair ξ W ∈ k ∧ γ' ∈ α :=
     .ball' (.const h1) (.imp (.mem' (.pair (.var 0) (.apply (.const hB) (.var 2))) (.const hkV))
       (.ball' (.const h1) (.bex' (.const h1) (.bex' (.const hP) (.and
@@ -148,8 +149,8 @@ theorem exists_extend (hp : p ∈ jconds V E Z k B) (hβ : β ∈ aleph1In V) :
   have hyV := trans h1 hy
   have hsV := insert_mem hyV h5
   -- a common bound for the marks
-  obtain ⟨δ, hδ, hδm⟩ := exists_countable_bound (N := V) (R := fun m γ ↦ ∃ W ∈ reals V,
-      ∃ b ∈ reals V, ZFSet.pair W b ∈ fst m ∧ ZFSet.pair y W ∈ k ∧ AlmostSubset (apply B γ) b)
+  obtain ⟨δ, hδ, hδm⟩ := exists_countable_bound (N := V) (R := fun m γ ↦ ∃ W ∈ realsIn V,
+      ∃ b ∈ realsIn V, ZFSet.pair W b ∈ fst m ∧ ZFSet.pair y W ∈ k ∧ AlmostSubset (apply B γ) b)
     hM1 hM3 (.bex' (.const hP) (.bex' (.const hP) (.and
       (.mem' (.pair (.var 1) (.var 0)) (defTerm_fst (.var 2))) (.and
         (.mem' (.pair (.const hyV) (.var 1)) (.const hkV))
@@ -265,7 +266,7 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
   have hsub : N.carrier ⊆ (N.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 := hsub (aleph1In_mem (M := N.carrier))
   have hO := isOrdinal_aleph1In (M := N.carrier)
-  have hr := hsub (reals_mem (V := N.carrier))
+  have hr := hsub (realsIn_mem (V := N.carrier))
   have hB := hsub S.seq_mem
   have hR := hsub S.rel_mem
   have hk := hsub S.filt_mem
@@ -399,7 +400,7 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
       exact ⟨ZFSet.pair W b, ZFSet.pair_mem_prod.mpr ⟨hW, hb⟩, by rwa [fst_pair, snd_pair],
         by rwa [fst_pair], by rwa [snd_pair]⟩
   have hTm {ξ} (hξ : ξ ∈ aleph1In N.carrier) :
-      fst (apply F ξ) ∈ reals N.carrier ∧ snd (apply F ξ) ∈ reals N.carrier := by
+      fst (apply F ξ) ∈ realsIn N.carrier ∧ snd (apply F ξ) ∈ realsIn N.carrier := by
     obtain ⟨W, hW, b, hb, h⟩ := ZFSet.mem_prod.mp (apply_mem_codomain hFf hξ)
     rw [h, fst_pair, snd_pair]
     exact ⟨hW, hb⟩

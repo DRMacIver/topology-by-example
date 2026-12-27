@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.OpenColouring.Statement
@@ -45,7 +47,7 @@ structure IsFat (D : Params M) (V : Set ZFSet.{u}) (T : ZFSet.{u}) : Prop where
 
 omit [TransitiveModel V] in
 /-- The nodes of a fat tree are finite sequences. -/
-theorem IsFat.seq (h : IsFat D V T) (ht : t ∈ T) : t ∈ Seqs.{u} := h.tree.seq ht
+theorem IsFat.seq (h : IsFat D V T) (ht : t ∈ T) : t ∈ natSeqs.{u} := h.tree.seq ht
 
 /-- The exponent may be decreased, and the set may be enlarged. -/
 theorem hasBig_mono {O O' : Set ℕ} (h : D.HasBig j n O) (hk : k ≤ n) (hO : O ⊆ O') :
@@ -103,7 +105,7 @@ theorem spl_iff (hMV : M ⊆ V) (hT : D.IsTree T) (ht : t ∈ T) : Spl D n T t �
 
 /-- A form of the definition of fat trees for the model. -/
 theorem isFat_iff (hMV : M ⊆ V) (hT : T ∈ V) : IsFat D V T ↔ T ⊆ D.full ∧ ∅ ∈ T ∧
-    (∀ t ∈ T, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ T) ∧ (∀ t ∈ T, ∃ d ∈ ZFSet.omega.{u}, snoc t d ∈ T) ∧
+    (∀ t ∈ T, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ T) ∧ (∀ t ∈ T, ∃ d ∈ ZFSet.omega.{u}, snoc t d ∈ T) ∧
       ∀ n ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, ∀ t ∈ T, k ⊆ dom t →
         ∃ O ∈ V, ZFSet.pair (dom t) (ZFSet.pair n O) ∈ D.β ∧ ∀ d ∈ O, snoc t d ∈ T := by
   constructor
@@ -126,9 +128,9 @@ theorem definable_isFat (hMV : M ⊆ V) : Definable1 V (IsFat D V) := by
   have hF := hMV D.full_mem
   have hβ := hMV D.β_mem
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hS : Seqs.{u} ∈ V := finSeqs_mem_of_mem hω
+  have hS : natSeqs.{u} ∈ V := finSeqs_mem_of_mem hω
   have h : Definable1 V fun T ↦ T ⊆ D.full ∧ ∅ ∈ T ∧
-      (∀ t ∈ T, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ T) ∧
+      (∀ t ∈ T, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ T) ∧
       (∀ t ∈ T, ∃ d ∈ ZFSet.omega.{u}, snoc t d ∈ T) ∧
       ∀ n ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, ∀ t ∈ T, k ⊆ dom t →
         ∃ O ∈ V, ZFSet.pair (dom t) (ZFSet.pair n O) ∈ D.β ∧ ∀ d ∈ O, snoc t d ∈ T := by
@@ -144,14 +146,14 @@ theorem isFat_full (hMV : M ⊆ V) : IsFat D V D.full where
   big := fun n ↦ ⟨n, fun _ ht hn ↦ ⟨_, subset_rfl, nums_lab_full ht ▸ bigAt_all hn⟩⟩
 
 /-- Splitting in a cone. -/
-theorem spl_cone (h : s ⊆ t) : Spl D n (cone T s) t ↔ Spl D n T t := by
+theorem spl_cone (h : s ⊆ t) : Spl D n (subtreeAt T s) t ↔ Spl D n T t := by
   rw [Spl, Spl, lab_cone h]
 
 /-- The nodes comparable with a node of a fat tree form a fat tree. -/
-theorem IsFat.cone (h : IsFat D V T) (ht : t ∈ T) : IsFat D V (cone T t) := by
-  refine ⟨cone_mem h.mem (trans h.mem ht), h.tree.isTree_cone ht, fun n ↦ ?_⟩
+theorem IsFat.cone (h : IsFat D V T) (ht : t ∈ T) : IsFat D V (subtreeAt T t) := by
+  refine ⟨subtreeAt_mem h.mem (trans h.mem ht), h.tree.isTree_cone ht, fun n ↦ ?_⟩
   obtain ⟨k, hk⟩ := h.big n
   exact ⟨max k (lh t), fun s hs hl ↦ (spl_cone (h.tree.sub_of_cone ht hs (by omega))).mpr
-    (hk s (cone_sub hs) (by omega))⟩
+    (hk s (subtreeAt_subset hs) (by omega))⟩
 
 end TopologyByExample.Forcing.PartitionLocalization

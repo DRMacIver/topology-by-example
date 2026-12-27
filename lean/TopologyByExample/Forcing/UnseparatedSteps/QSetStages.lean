@@ -128,7 +128,7 @@ theorem existsQSetIn_withFreeAvoid {x i : ZFSet.{u}} (hx : Codes M.carrier x i B
     refine ZFSet.mem_sep.trans ⟨fun ⟨_, y, hy, hp⟩ ↦ ?_, fun h ↦
       ⟨hξ, _, h, pair_apply_mem_of_isFunc hx.func hξ⟩⟩
     rwa [apply_eq_of_mem hxF hp]
-  obtain ⟨E, hE, ⟨hE0, hE1⟩, α, hα, hEX⟩ := exists_taskName (hAll.aleph2CC hCH)
+  obtain ⟨E, hE, ⟨hE0, hE1⟩, α, hα, hEX⟩ := exists_smallName_of_small (hAll.aleph2CC hCH)
     (small_withFree D (supplies_withTree_isPicIn (supplies_withAvoid_isPicIn hB hb hT)) hGCH) hG h1M
     (fun ξ hξ ↦ ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In
       (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hξ))

@@ -47,7 +47,7 @@ theorem alternating_promises : (smallD false false).Alternating.{u} := by
   have hd := alternate_dominatingNumberEqAleph1In hCH hAll (supplies_promise_givesBounding M hκ ho)
     (supplies_treePoset_givesBounding _ _) hG
   have hn := souslinFree_meagreUniformityEqAleph1In hCH (supplies_promise_rowPreserving M hκ ho) hG
-  have hP := not_closedPartitionIn_of_avoiding
+  have hP := BoundedQSet.not_closedPartitionIn_of_avoiding
     ((promiseStages_alternate hκ ho _).avoiding hCH hAll hG)
   exact fits_smallD hd (iff_of_false Bool.false_ne_true (not_not_intro hn))
     (iff_of_false Bool.false_ne_true hP)
@@ -67,7 +67,7 @@ theorem alternating_promises_wide : (smallD true false).Alternating.{u} := by
     (supplies_limitMix (supplies_promise_givesBounding M hκ ho)
       (supplies_wide_givesBounding M hκ ho)) (supplies_treePoset_givesBounding _ _) hG
   have hn := hAll.not_meagreUniformity hCH hG hw.cofinally_nonlimit
-  have hP := not_closedPartitionIn_of_avoiding
+  have hP := BoundedQSet.not_closedPartitionIn_of_avoiding
     ((promiseStages_limitMix hκ ho _ _).avoiding hCH hAll hG)
   exact fits_smallD hd (iff_of_true rfl hn) (iff_of_false Bool.false_ne_true hP)
 

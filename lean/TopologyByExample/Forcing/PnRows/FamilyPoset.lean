@@ -227,7 +227,7 @@ theorem exists_amalgam (h : IsBlocks V I g m)
     exact (mem_powersetIn hT).mpr ⟨haV, haT⟩
   let F := ZFSet.sep (fun z ↦ ∃ s ∈ P, s₀ ⊆ s ∧ ∃ o ∈ objects V S b, ∃ ρ ∈ Fin,
     z = ZFSet.pair o ρ ∧ ZFSet.pair s o ∈ D ∧ New s ρ) (ZFSet.prod (objects V S b) Fin)
-  have hF : F ∈ K := hK.sep (TreePoset.model_prod_mem hK hOK hFin) (.bex 1
+  have hF : F ∈ K := hK.sep (Model.prod_mem hK hOK hFin) (.bex 1
     ((PureDelta0.subset 3 0).and (.bex 4 (.bex 6 ((PureDelta0.isPair 1 0 3).and
       ((PureDelta0.pair_mem 2 1 8).and (.ball 2 ((PureDelta0.mem 0 6).or (.ball 10 (.ball 12
         ((delta0_tr 14 2 1 0).imp (PureDelta0.mem 1 3))))))))))))
@@ -359,7 +359,7 @@ theorem hasCCC_familyPoset (h : IsBlocks V I g m)
     · obtain ⟨j, hj, -⟩ := pair_mem_tup.mp hi
       exact (Nat.not_lt_zero j hj).elim
   obtain ⟨s', hs', hs'K, o', ho', hD', -, hc⟩ := ham θ K hK hLK (ZFSet.prod A (objects V S ∅))
-    (TreePoset.model_prod_mem hK hAK hOK) s (hAa.1 hs) _ ho (ZFSet.pair_mem_prod.mpr ⟨hs, ho⟩)
+    (Model.prod_mem hK hAK hOK) s (hAa.1 hs) _ ho (ZFSet.pair_mem_prod.mpr ⟨hs, ho⟩)
       (tup 0 id) ((tr_rights_tup ho).mpr ⟨hδ, .inr rfl, fun i hi ↦ (Nat.not_lt_zero i hi).elim⟩)
   exact hAa.2 s hs s' (ZFSet.pair_mem_prod.mp hD').1 (fun he ↦ hsK (he ▸ hs'K)) hc
 

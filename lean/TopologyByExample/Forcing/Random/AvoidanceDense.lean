@@ -457,7 +457,7 @@ private theorem rnd_avoid_nullCode_Q0_mem_and_char {κ π α e_I e Φ FFun S₀ 
     have hRaw := PureDelta0.ball 1 (PureDelta0.ball 3 ((PureDelta0.pair_mem 1 0 5).imp
       (PureDelta0.bex 0 (PureDelta0.bex 7 ((PureDelta0.isPair 9 0 1).and
         ((rnd_pureDelta0_memPullback.reindex shPull).and
-         (covCond.imp (PureDelta0.bex 16 ((rnd_pureDelta0_domEq 0 4).and
+         (covCond.imp (PureDelta0.bex 16 ((pureDelta0_dom_eq 0 4).and
            (hasLeT.and matchT))))))))))
     have hD1 := hRaw.toDefinable1 (M := M)
       [ZFSet.omega.{u}, PowP, FFun, TSet, e_I, e, zfNat.{u} 2, ZFSet.prod κ ZFSet.omega.{u},

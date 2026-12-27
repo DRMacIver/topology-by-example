@@ -102,16 +102,8 @@ theorem pair_positive :
     exact ⟨hp, hi, h⟩
   exact fun ⟨hp, hi, h⟩ ↦ ZFSet.mem_pairSep.mpr ⟨_, hp, _, hi, rfl, h⟩
 
-theorem definable2_positive (Q : ForcingPoset M) (hσ : σ ∈ M) :
-    Definable2 M (fun p i ↦ ForcesMem Q p (check Q.one i) σ) := by
-  have hf := ((definable3_forcesMem Q).reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).spec hσ
-  refine (DefinablePred.ex (((definable2_check Q.one_mem).reindex
-    (fun | 0 => 2 | _ => 0)).and (hf.reindex (fun | 0 => 1 | _ => 0)))).of_iff fun ρ hρ ↦ ?_
-  change (∃ c ∈ M, c = check Q.one (ρ 1) ∧ ForcesMem Q (ρ 0) c σ) ↔ _
-  exact ⟨fun ⟨_, _, rfl, hf⟩ ↦ hf, fun h ↦ ⟨_, check_mem Q.one_mem (hρ 1), rfl, h⟩⟩
-
 theorem positive_mem (Q : ForcingPoset M) (hσ : σ ∈ M) : positive Q σ ∈ M :=
-  pairSep_mem (definable2_positive Q hσ) Q.P_mem omega_mem
+  pairSep_mem (definable2_forcesCheckMem Q hσ) Q.P_mem omega_mem
 
 theorem positive_submodel (hθ : θ ∈ M) (hr : IsRegularCardinalIn M θ)
     (hw : ZFSet.omega ∈ θ) (hel : IsElemSubmodel (heredCardLtIn M θ) N)
@@ -127,7 +119,7 @@ theorem positive_submodel (hθ : θ ∈ M) (hr : IsRegularCardinalIn M θ)
   have hρ (j) : ρ j ∈ N := by rcases j with _ | _ | _ | _ <;> assumption
   let ck : ℕ → ℕ := fun | 0 => 5 | 1 => 1 | _ => 0
   let fm : ℕ → ℕ := fun | 0 => 3 | 1 => 4 | 2 => 2 | 3 => 0 | _ => 6
-  refine reflect_relation hθ hr hw hel hP hω (definable2_positive Q hσ')
+  refine reflect_relation hθ hr hw hel hP hω (definable2_forcesCheckMem Q hσ')
     (PureFormula.ex ((pureFormula_isCheck.reindex ck).and (hf.reindex fm))) hρ ?_
   intro p hp i hi
   have hp' := hh _ (hel.1 hP) hp

@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Laver.Fusion
 public import TopologyByExample.Forcing.Laver.InitialSuccessors
 public import TopologyByExample.Forcing.Laver.Trees
 public import TopologyByExample.Forcing.Sequence.Append
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import Mathlib.Data.Set.Finite.Range
 
 /-!
@@ -129,8 +130,8 @@ theorem laver_join_succ {T t I F : ZFSet.{u}} (hT : IsLaverTree M T) (ht : t ∈
   obtain ⟨u, hu, hvu⟩ := (hmem v).mp (hRS hv)
   have huv := (hbranch u hu v hvu).resolve_left hvt
   have hV := (isLaverTree_laverSubtree hR hr' hv (subset_snoc r k)).1
-  refine ⟨u, hu, laverSubtree R v, mem_laverP.mpr hV,
-    laverPoset_le_iff.mpr ⟨hV, hR, laverSubtree_subset _ _⟩,
+  refine ⟨u, hu, subtreeAt R v, mem_laverP.mpr hV,
+    laverPoset_le_iff.mpr ⟨hV, hR, subtreeAt_subset⟩,
     laverPoset_le_iff.mpr ⟨hV, htree _ hu, ?_⟩⟩
   intro w h
   obtain ⟨hwR, hwv | hvw⟩ := ZFSet.mem_sep.mp h
@@ -148,15 +149,6 @@ end Tree
 section Color
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- Predensity of a fixed set below a variable condition is definable. -/
-theorem definable1_isPredenseBelow (P : ForcingPoset M) {D : ZFSet.{u}} (hD : D ∈ M) :
-    Definable1 M (IsPredenseBelow P D) := by
-  have ht := TransitiveModel.trans (M := M)
-  refine (Delta0Pred.ball_const ht P.P_mem
-    ((P.delta0_le 0 1).imp
-      (Delta0Pred.bex_const ht hD (P.delta0_compat 1 0)))).toDefinable.of_iff fun ρ _ ↦ ?_
-  exact ⟨fun h r hr ↦ h r hr.mem_left hr, fun h r _ hr ↦ h r hr⟩
 
 /-- Definability of the relation saying that a condition below a fixed
 Laver tree has the indicated stem. -/

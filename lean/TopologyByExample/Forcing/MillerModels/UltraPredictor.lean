@@ -168,18 +168,6 @@ theorem exists_term {R : ℕ → ℕ → Prop}
     ((hR.reindex (fun | 0 => 0 | _ => 2)).of_iff fun _ _ ↦ Iff.rfl) 0 fun n _ ↦ h n
   exact ⟨fun n ↦ f (n + 1), hf, Term.at hfd (.succ (.ofDef (.var 0)))⟩
 
-/-- The functions of the model on the natural numbers. -/
-theorem exists_width_of_mem {b : ZFSet.{u}} (hb : b ∈ omegaFunsIn V) : ∃ c, Width V c b := by
-  obtain ⟨hbV, hbf⟩ := mem_omegaFunsIn.mp hb
-  choose c hc using fun n : ℕ ↦ mem_omega_iff.mp (apply_mem_codomain hbf (zfNat_mem_omega n))
-  exact ⟨c, hbV, hbf, fun n ↦ hc n ▸ pair_apply_mem (isFunction_of_isFunc hbf)
-    ((dom_eq_of_isFunc hbf).symm ▸ zfNat_mem_omega n)⟩
-
-omit [TransitiveModel V] in
-/-- The value of the function represented by a set. -/
-theorem apply_width {c : ℕ → ℕ} {b : ZFSet.{u}} (h : Width V c b) (n : ℕ) :
-    apply b (zfNat n) = zfNat (c n) := apply_eq_of_mem (isFunction_of_isFunc h.func) (h.val n)
-
 /-- The first component of the pair with a given number is definable. -/
 theorem term_unpair_fst {t : (ℕ → ZFSet.{u}) → ℕ} (ht : Term V t) :
     Term V (fun ρ ↦ (t ρ).unpair.1) := Term.fst (Term.dec (α := ℕ × ℕ) ht)
@@ -345,15 +333,15 @@ theorem addsUltraPredictor_fmPoset (N : CTM.{u}) :
   have hνc := hgap _ (hν c).1 (hν c).2
   let n := Nat.pair c (Nat.pair (code s) i)
   refine ⟨zfNat n, zfNat_mem_omega n, ?_, fun j hj ↦ ?_⟩
-  · rw [apply_width hβ, apply_width hd]
+  · rw [Width.apply_eq hβ, Width.apply_eq hd]
     refine zfNat_mem_iff.mpr ?_
     simp only [n, Nat.unpair_pair]
     omega
-  · rw [apply_width hβ] at hj
+  · rw [Width.apply_eq hβ] at hj
     obtain ⟨j, hjn, rfl⟩ := mem_zfNat_nat_iff.mp hj
     have hjb : j < b' c := hjn.trans_le hbd
     refine (hwx _ ?_).trans ((hiw j).trans ?_)
-    · rw [apply_width hg]
+    · rw [Width.apply_eq hg]
       exact zfNat_mem_iff.mpr (by omega)
     · rw [haB, ← hTi]
       have h := hread _ (hl c i hi j hjb)

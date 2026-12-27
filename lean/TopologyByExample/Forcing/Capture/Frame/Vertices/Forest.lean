@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.MixedIteration.Basic
 public import TopologyByExample.Forcing.Sacks.Poset
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Orders of perfect trees
@@ -31,22 +32,18 @@ open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {J K S T U s n p q D : ZFSet.{u}} {m : ℕ}
 
-/-- The cone at a node is an internal operation. -/
-theorem cone_mem : ∀ T ∈ V, ∀ s ∈ V, sacksSubtree T s ∈ V :=
-  fun _ ht _ hs ↦ laverSubtree_mem ht hs
-
 /-- Taking a cone is definable. -/
-theorem def_cone : Definable3 V fun U T s ↦ U = sacksSubtree T s := by
-  refine definable3_operation sacksSubtree cone_mem ?_
+theorem def_cone : Definable3 V fun U T s ↦ U = subtreeAt T s := by
+  refine definable3_operation subtreeAt (fun _ hT _ hs ↦ subtreeAt_mem hT hs) ?_
   have h : Definable3 V fun z T s ↦ z ∈ T ∧ (z ⊆ s ∨ s ⊆ z) := by zfdef
-  exact h.of_iff fun _ _ ↦ by simp only [sacksSubtree, laverSubtree, ZFSet.mem_sep]
+  exact h.of_iff fun _ _ ↦ by simp only [mem_subtreeAt]
 
 /-- An order of perfect binary trees, with finite unions and all their restrictions. -/
 structure Forest (V : Set ZFSet.{u}) [TransitiveModel V] (J : ZFSet.{u}) : Prop where
   mem : J ∈ V
   sub : J ⊆ sacksP V
   full : rndBinSeqs.{u} ∈ J
-  cone : ∀ T ∈ J, ∀ s ∈ T, sacksSubtree T s ∈ J
+  cone : ∀ T ∈ J, ∀ s ∈ T, subtreeAt T s ∈ J
   union : ∀ S ∈ J, ∀ T ∈ J, S ∪ T ∈ J
 
 /-- Being an order of perfect trees is definable. -/
@@ -54,8 +51,8 @@ theorem definable_forest : Definable1 V (Forest V) := by
   have hs := sacksP_mem (M := V)
   have hf := rndBinSeqs_mem (M := V)
   have h : Definable1 V fun J ↦ J ⊆ sacksP V ∧ rndBinSeqs.{u} ∈ J ∧
-      (∀ T ∈ J, ∀ s ∈ T, sacksSubtree T s ∈ J) ∧ ∀ S ∈ J, ∀ T ∈ J, S ∪ T ∈ J := by
-    zfdef [def_cone, cone_mem]
+      (∀ T ∈ J, ∀ s ∈ T, subtreeAt T s ∈ J) ∧ ∀ S ∈ J, ∀ T ∈ J, S ∪ T ∈ J := by
+    zfdef [def_cone, fun T hT s hs ↦ subtreeAt_mem (V := V) (T := T) (t := s) hT hs]
   exact h.of_iff fun _ hρ ↦ ⟨fun h ↦ ⟨hρ 0, h.1, h.2.1, h.2.2.1, h.2.2.2⟩,
     fun h ↦ ⟨h.sub, h.full, h.cone, h.union⟩⟩
 

@@ -38,7 +38,7 @@ theorem Selection.Computes.coefficients (h : a.Computes k w) (hw : Known w)
     e' ∈ m.tests ∧ ∀ t ∈ m.space, ∀ i n s q, row e' t (entry (i, n, s) q) ↔
       fraction q < matrix (exam e t) i n (s.image (w v e t i)) := by
   have hsub := (read_exam he).reindex (w := fun t _ ↦ w v e t) (hw m _ _ hv he)
-  obtain ⟨P, hp, hh⟩ := Arith.eval hsub m.blank
+  obtain ⟨P, hp, hh⟩ := Arith.eval hsub m.visible_zero
   have hb (t) (ht : t ∈ m.space) p (hx : p ∈ entries m.space) :
       a.cut (unpack k).2 (input e t v t ∅) p ↔ P t p := by
     obtain ⟨⟨⟨i, n, s⟩, q⟩, rfl⟩ := (ZFSet.mem_sep.mp hx).2

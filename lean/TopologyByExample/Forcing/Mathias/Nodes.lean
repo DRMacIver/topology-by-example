@@ -162,15 +162,6 @@ theorem definable_eq_tail (p s B : ℕ) : DefinablePred N (fun ρ ↦ ρ p = tai
     h.2 t (mem_tail.mp ht).1 (mem_tail.mp ht).2⟩, fun h ↦ h ▸
       ⟨fun t ht ↦ mem_tail.mp ht, fun t h1 h2 ↦ mem_tail.mpr ⟨h1, h2⟩⟩⟩
 
-/-- Predensity below a condition is definable. -/
-theorem definable_predenseBelow (P : ForcingPoset N) (hD : D ∈ N) :
-    Definable1 N (IsPredenseBelow P D) := by
-  have hT : IsTransitiveClass N := trans
-  refine (DefinablePred.ball_const hT P.P_mem ((P.delta0_le 0 1).toDefinable.imp
-    (DefinablePred.bex_const hT hD (P.delta0_compat 1 0).toDefinable))).of_iff fun ρ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ]
-  exact ⟨fun h r hr ↦ h r (hr.mem_left) hr, fun h r _ hr ↦ h r hr⟩
-
 /-! ### Conditions below a condition -/
 
 /-- Each extension of a condition has a node as its stem and a smaller infinite set. -/

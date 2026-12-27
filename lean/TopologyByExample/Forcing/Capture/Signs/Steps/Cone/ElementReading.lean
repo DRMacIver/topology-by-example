@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Configurations.Stored
 public import TopologyByExample.Forcing.Capture.Frame.Events.Global
 public import TopologyByExample.Forcing.Capture.Signs.Projections.ReadingArray
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Filter
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 
 /-!
 # Reading one element on a positive cone
@@ -47,7 +48,7 @@ theorem CaptureEvents.Code.deciding {P : ForcingPoset M.carrier}
   have hr (G) (hg : IsGeneric P G) : ∃ p ∈ G, ∃ y ∈ T, At E p y := by
     obtain ⟨p, hp, hh⟩ := (hv ⟨G, hg⟩ _).mpr rfl
     exact ⟨p, hp, _, (he.parts hh).2, hh⟩
-  obtain ⟨D, hD, hs, hc, ha, hb⟩ := pieces hc hd
+  obtain ⟨D, hD, hs, hc, ha, hb⟩ := HasCCC.exists_countable_deciding hc hd
     (fun _ _ h ⟨y, hy, hh⟩ ↦ ⟨y, hy, he.down h hh⟩) hr
   refine ⟨D, hD, hs, hc, ?_, hb⟩
   intro p hp

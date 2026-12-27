@@ -47,7 +47,7 @@ theorem Trace.transfer (ht : Trace P K g) (hk : Model V θ K) (hp : P.P ∈ K)
     ⟨_, hw, hwp.trans ((mem_bounds.mp hb).2 _ ht), hwd⟩⟩
 
 /-- Traces are absolute once the order and model are fixed. -/
-theorem Trace.later (ht : Trace P K g) (hw : V ⊆ W) : Trace (later P hw) K g :=
+theorem Trace.later (ht : Trace P K g) (hw : V ⊆ W) : Trace (P.over hw) K g :=
   ⟨ht.sub, ht.up, ht.meets⟩
 
 /-- On a single order a reduction into a principal value suffices
@@ -71,7 +71,7 @@ theorem Extends.transfer (h : Extends P Q K T g p f) (hw : V ⊆ W)
     (hback : ∀ q ∈ Q.P, q ∈ L → q ∈ K)
     (hma : ∀ q, IsNGenericIn V Q K q → IsNGenericIn V Q L q)
     (hpos : Positive P T g) :
-    Extends (later P hw) (later Q hw) L T g p f :=
+    Extends (P.over hw) (Q.over hw) L T g p f :=
   ⟨hw h.mem,
     (h.trace.transfer hk hp hl hsub hback hma (h.projects.positive hpos)).later hw,
     h.start, h.projects⟩

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Factorization.Refinement
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Step
 
 /-!
@@ -48,20 +49,6 @@ theorem eval_mem (hg : IsGeneric P G) (hp : p ∈ G) (h : ZFSet.pair p σ ∈ tw
   exact (truth_mem hg (trans R.B_mem hs) R.Q_P_mem (R.B_names _ hs) R.Q_P_name).mpr
     ⟨_, hp, he⟩
 
-/-- Strengthen only the first coordinate. -/
-theorem change_first (h : ZFSet.pair p σ ∈ twoStepP M P R) (hl : P.Le q p) :
-    (twoStepPoset M P R).Le (ZFSet.pair q σ) (ZFSet.pair p σ) := by
-  obtain ⟨-, hs, he⟩ := mem_twoStepP.mp h
-  have h' := mem_twoStepP.mpr ⟨hl.mem_left, hs, he.mono hl⟩
-  have hv := trans R.B_mem hs
-  have hn := R.B_names _ hs
-  refine twoStepPoset_le_iff.mpr ⟨h', h, hl, ?_⟩
-  rw [forcesMem_iff_forall_generic M P hl.mem_left (opairName_mem P.one_mem hv hv) R.Q_le_mem
-    (isName_opairName P.one_mem_P hn hn) R.Q_le_name]
-  intro G hg hq
-  rw [val_opairName hg.one_mem, ← R.eval_le hg]
-  exact (R.eval hg).le_refl _ (eval_mem hg hq h')
-
 /-- The pair extends the embedding of its first coordinate. -/
 theorem below_first (h : ZFSet.pair p σ ∈ twoStepP M P R) :
     (twoStepPoset M P R).Le (ZFSet.pair p σ) (first R p) := by
@@ -84,7 +71,7 @@ theorem tag_below (t : Presented R i) (h : ZFSet.pair p σ ∈ twoStepP M P R) :
 theorem reduction (t : Presented R i) (h : ZFSet.pair p σ ∈ twoStepP M P R) :
     p ∈ shadow P t.poset (ZFSet.pair i (ZFSet.pair p σ)) := by
   refine mem_shadow.mpr ⟨(mem_twoStepP.mp h).1, fun q hq hl ↦ ?_⟩
-  have he := change_first h hl
+  have he := TwoStep.strengthen h hl
   exact ⟨_, t.tag he.mem_left, tag_below t he.mem_left,
     t.tag_le (t.tag h) (by rw [t.read_new h]; exact sat_le.mpr (below he))⟩
 

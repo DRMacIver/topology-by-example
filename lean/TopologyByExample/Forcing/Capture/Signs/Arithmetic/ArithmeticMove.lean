@@ -41,7 +41,7 @@ variable {ι κ : Type*} [Codec m ι] [Codec m κ]
 theorem Arith.param {P : ZFSet.{u} → α → Prop} (hp : m.Arith (fun t _ ↦ P t))
     {g : ZFSet.{u} → ZFSet.{u}} (hg : Term m.space fun ρ ↦ g (ρ 0)) :
     m.Arith fun t _ ↦ P (g t) := by
-  obtain ⟨R, hr, he⟩ := hp.eval m.blank
+  obtain ⟨R, hr, he⟩ := hp.eval m.visible_zero
   exact Arith.start (R := fun t x ↦ R (g t) x) (Binary.app hr hg (.var 1)) fun t ht a ↦
     he _ (hg.mem m.alg.toDomain (fun _ ↦ t) (fun _ ↦ ht)) a
 

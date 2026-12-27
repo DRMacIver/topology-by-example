@@ -47,7 +47,7 @@ theorem full_between (h : ClosedOver N M) (ht : ClosedOver N L) (hs : M.carrier 
 /-- Joint interpretation with the disjoint suffix keeps all trace properties. -/
 theorem Preserved.augmented (h : Preserved I X) (hg : IsGeneric I.augmented G) :
     Full (M.extend _ hg).carrier X := by
-  obtain ⟨H, L, hh, hl, rfl⟩ := split_generic hg
+  obtain ⟨H, L, hh, hl, rfl⟩ := Product.exists_eq_joint hg
   have h₂ := second_generic hh hl hg
   obtain ⟨hl', hh', he⟩ := Product.commute hh h₂
   refine Full.of_eq ((joint_extension hh h₂).trans he) ?_

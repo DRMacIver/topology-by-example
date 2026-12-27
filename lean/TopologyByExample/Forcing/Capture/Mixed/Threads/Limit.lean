@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Over
 public import TopologyByExample.Forcing.Capture.Mixed.Threads.Poset
 
 /-!
@@ -50,7 +51,7 @@ structure Inverse (P R : ForcingPoset V) (D : ZFSet.{u}) : Prop extends Detected
 
 /-- Detection continues to hold for the old orders in further extensions. -/
 theorem Detected.later (h : Detected P R) (hw : V ⊆ W) :
-    Detected (later P hw) (later R hw) := ⟨h.sub, h.le, h.test⟩
+    Detected (P.over hw) (R.over hw) := ⟨h.sub, h.le, h.test⟩
 
 /-- Any order detected by old conditions is separative. -/
 theorem Detected.normal (h : Detected P R) : Normal R := by

@@ -58,9 +58,9 @@ structure Guided (L : Layout M) (X : ZFSet.{u}) : Prop extends L.Access X where
   controls : ∀ {j i} (hj : j ∈ L.δ) (hi : i ∈ L.δ), ∀ hs : j ⊆ i,
     ∀ {G}, ∀ hg : IsGeneric (L.hor hj) G,
     ∀ (W : Set ZFSet.{u}) [TransitiveModel W], ∀ hw : (L.world hg).carrier ⊆ W,
-      HasCCC W (later (L.patternsAt hg) hw) →
-      HasCCC W (prodPoset (later (quotient (L.cut hj hi hs) hg) hw)
-        (later (L.pat hi) (Set.Subset.trans (subset_genericExtension _ hg.one_mem) hw)))
+      HasCCC W (ForcingPoset.over (L.patternsAt hg) hw) →
+      HasCCC W (prodPoset (ForcingPoset.over (quotient (L.cut hj hi hs) hg) hw)
+        (ForcingPoset.over (L.pat hi) (Set.Subset.trans (subset_genericExtension _ hg.one_mem) hw)))
 
 /-- What is needed about each completed vertical forcing. -/
 structure Preserved (L : Layout M) {i : ZFSet.{u}} (hi : i ∈ L.δ) : Prop where
@@ -79,7 +79,7 @@ later patterns jointly ccc. -/
 theorem product {hj : j ∈ L.δ} (hi : i ∈ L.δ) (hs : j ⊆ i)
     (hg : IsGeneric (L.hor hj) G) {P : ForcingPoset (L.world hg).carrier}
     (hc : Keeps P (L.patternsAt hg)) :
-    Keeps P (prodPoset (quotient (L.cut hj hi hs) hg) (later (L.pat hi)
+    Keeps P (prodPoset (quotient (L.cut hj hi hs) hg) (ForcingPoset.over (L.pat hi)
       (subset_genericExtension _ hg.one_mem))) := by
   intro J hv A ha hd
   exact h.controls hj hi hs hg ((L.world hg).extend P hv).carrier

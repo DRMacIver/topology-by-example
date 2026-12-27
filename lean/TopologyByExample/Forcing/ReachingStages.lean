@@ -120,6 +120,17 @@ theorem exists_reaching_split (hD : DiamondStatIn N) :
     have h3 := h.mp ((hTm hα).mp hαT)
     exact ZFSet.notMem_empty ∅ (h3.symm.subset (ZFSet.mem_singleton.mpr rfl))
 
+/-- A reaching set contains limit stages above each given stage. -/
+theorem Reaching.exists_limit {U α : ZFSet.{u}} (hU : Reaching N U) (hα : α ∈ aleph2In N) :
+    ∃ β ∈ aleph2In N, α ⊆ β ∧ β ∈ U ∧ IsLimitOrdinal β := by
+  have hP : ClosureTest N (fun i y ↦ i ∈ y) :=
+    ⟨by zfdef, fun x hx ↦ ⟨_, isLimitOrdinal_aleph2In.2.2 _ hx, ZFSet.mem_insert _ _,
+      ZFSet.mem_insert _ _⟩, fun x _ y _ z hz hyz h ↦
+        (isOrdinal_aleph2In.mem hz).isTransitive _ hyz h⟩
+  obtain ⟨β, hβ, hβU, hαβ, hb, -⟩ := hU.exists_above hP hα
+  exact ⟨β, hβ, (isOrdinal_aleph2In.mem hβ).isTransitive _ hαβ, hβU,
+    isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hβ) (trans aleph2In_mem hβ) hb⟩
+
 end Model
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}} {T : ZFSet.{u}}

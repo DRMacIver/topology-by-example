@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.Combinatorics.PressingDown
 
 /-!
@@ -81,7 +82,7 @@ theorem codeSet_small : HasInjectionIn V (codeSet V) (aleph1In V) := by
 
 theorem exists_answers {o A B Q Y : ZFSet.{u}} (ho : o ∈ N) (hA : A ∈ N) (hB : B ∈ N)
     (hQ : Q ∈ N) (hY : Y ∈ N) : ∃ F ∈ N, ∀ t ∈ N, t ⊆ ZFSet.prod o o → ∀ y,
-      y ∈ section_ F Y t ↔ y ∈ Y ∧ Answer N o A B Q t y := by
+      y ∈ sectionIn F Y t ↔ y ∈ Y ∧ Answer N o A B Q t y := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hwo := prod_mem hw ho
   have hoo := prod_mem ho ho
@@ -90,7 +91,7 @@ theorem exists_answers {o A B Q Y : ZFSet.{u}} (ho : o ∈ N) (hA : A ∈ N) (hB
   have hd : Definable2 N (Answer N o A B Q) := by unfold Answer; zfdef [h1, h2]
   refine ⟨ZFSet.pairSep (Answer N o A B Q) (powersetIn N (ZFSet.prod o o)) Y,
     pairSep_mem hd (powersetIn_mem hoo) hY, fun t ht hts y ↦ ?_⟩
-  rw [section_, ZFSet.mem_sep, ZFSet.mem_pairSep]
+  rw [sectionIn, ZFSet.mem_sep, ZFSet.mem_pairSep]
   refine and_congr_right fun hy ↦ ⟨?_, fun h ↦ ⟨t, (mem_powersetIn hoo).mpr ⟨ht, hts⟩, y, hy, rfl,
     h⟩⟩
   rintro ⟨t', -, y', -, he, h⟩
@@ -257,7 +258,7 @@ theorem fanGuessingIn_iteration (hG : IsGeneric (full S) G) (hAll : AllPic S)
       rcases hp with rfl | rfl | rfl | rfl
       exacts [hw, hoM, hAC.left_mem, hAC.right_mem])
     fun δ hδ _ t ht htf a ha _ b hb _ ↦ by
-      have hq : section_ F (codeSet M.carrier) t ∈ W.carrier :=
+      have hq : sectionIn F (codeSet M.carrier) t ∈ W.carrier :=
         sep_mem_of_definable (by zfdef) (hMW codeSet_mem)
       exact exists_correct hMW h1 hloc hground hAC hδ ht htf hq ha hb
   refine ⟨comp A T, comp_mem hAW hTW, comp C T, comp_mem hCW hTW, isGuess_comp hMW hAC hTf,

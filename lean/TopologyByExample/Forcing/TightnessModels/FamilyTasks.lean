@@ -201,7 +201,7 @@ private theorem exists_splits (hprop : CSIterAllProper M S)
   have hZ3 : HasInjectionIn M.carrier (ZFSet.prod (I ∪ Z) (zfNat 2)) I :=
     hasInjectionIn_trans hZ2 (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hL h3 h1 h1
       (hasInjectionIn_union_aleph1 h1 hZM hI1 hZ1) (hasInjectionIn_of_subset h3 h31)) hII
-  obtain ⟨E, hE, ⟨-, -⟩, α, hα, hEX⟩ := exists_taskName hcc hPs hG hZ2 (fun z hz ↦ by
+  obtain ⟨E, hE, ⟨-, -⟩, α, hα, hEX⟩ := exists_smallName_of_small hcc hPs hG hZ2 (fun z hz ↦ by
     obtain ⟨x, hx, n, hn, rfl⟩ := ZFSet.mem_prod.mp hz
     refine small_pair ?_ (hsm (h31 hn))
     rcases ZFSet.mem_union.mp hx with hx | hx

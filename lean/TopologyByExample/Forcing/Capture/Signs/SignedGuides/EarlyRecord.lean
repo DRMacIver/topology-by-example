@@ -79,7 +79,7 @@ theorem confined : ∀ᶠ δ in clubs V, apply f δ ⊆ ZFSet.prod δ (early B r
   have ht : Definable2 V T := by unfold T; zfdef [hd]
   have he ξ (hξ : ξ ∈ aleph1In V) : ∃ η ∈ aleph1In V, T ξ η := by
     obtain ⟨hm, hc, hs⟩ := K.state_iff.mp (H.state hξ)
-    refine bound_requests hm hc hd fun z hz ↦ ?_
+    refine exists_countable_bound hm hc hd fun z hz ↦ ?_
     obtain ⟨α, hα, g, hg, rfl⟩ := ZFSet.mem_prod.mp (hs.sub hz)
     simpa only [R, height, array, unpack_pair] using exists_mem_aleph1In_above (K.levels.small hα)
       (hr.rank hg)

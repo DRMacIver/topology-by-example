@@ -117,7 +117,7 @@ theorem inter (ha : Value P A) (hb : Value P B) : Value P (A ∩ B) :=
       hb.closed (cover_mono P P (fun _ h ↦ (ZFSet.mem_inter.mp h).2) h)⟩⟩
 
 /-- An old value is still regular open. -/
-theorem later (ha : Value P A) (hw : V ⊆ W) : Value (later P hw) A :=
+theorem later (ha : Value P A) (hw : V ⊆ W) : Value (P.over hw) A :=
   ⟨ha.sub, ha.down, ha.closed⟩
 
 /-- The hull of a regular open set is itself. -/

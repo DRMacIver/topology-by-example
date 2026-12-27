@@ -218,7 +218,8 @@ theorem realised_random_martin_power_not_principles :
       ContinuumGtAleph2In N.carrier ∧ ¬ MillerGroupingIn N.carrier ∧
       ¬ SmallHittingIn N.carrier := by
   obtain ⟨V, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_ma_aleph1_profile.{u}
-  obtain ⟨κ, hκ, hω, hcard, h2, -, -, H⟩ := exists_random_large V (hc.power_iff.mpr hp)
+  obtain ⟨κ, hκ, hω, hcard, h2, -, -, H⟩ :=
+    exists_random_large V ((power_iff_of_continuum hc).mpr hp)
   obtain ⟨G, hG, -⟩ := exists_generic V (randomPoset V.carrier κ hκ hω)
     (ForcingPoset.one_mem_P _)
   obtain ⟨hgt, hpG, hMG, hSH⟩ := H G hG

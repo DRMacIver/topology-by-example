@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Slaloms
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
 /-!
@@ -80,12 +81,12 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {D : Params M} {T Y p H e : ZFS
 
 /-- The assignments have few fixed values. -/
 theorem Mixable.tame (h : D.Mixable T Y p l n₀ H e) (hp : D.IsTree p) (n : ℕ) :
-    D.Tame T (single (sec H (zfNat n))) := by
-  have key {i : ℕ} {t : ZFSet.{u}} (hne : (labels (single (sec H (zfNat n))) i t).Nonempty) :
-      labels (single (sec H (zfNat n))) i t = labels H n t := by
+    D.Tame T (single (sectionOf H (zfNat n))) := by
+  have key {i : ℕ} {t : ZFSet.{u}} (hne : (labels (single (sectionOf H (zfNat n))) i t).Nonempty) :
+      labels (single (sectionOf H (zfNat n))) i t = labels H n t := by
     rw [labels_single] at hne ⊢
     obtain ⟨_, h0, _⟩ := hne
-    exact Set.ext fun d ↦ (and_iff_right h0).trans mem_sec
+    exact Set.ext fun d ↦ (and_iff_right h0).trans mem_sectionOf
   refine ⟨fun i t _ d hd ↦ ?_, fun i t _ hT hne ↦ ?_⟩
   · rw [key ⟨d, hd⟩] at hd
     obtain ⟨ht, hl⟩ := h.node n t ⟨d, hd⟩
@@ -196,7 +197,7 @@ theorem Mixable.exists_mix (h : D.Mixable T Y p l n₀ H e) (hv : D.Valid V) (hM
     (hef : ZFSet.IsFunc ZFSet.omega (aleph1In M) e) {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In M)
     (heδ : ∀ α ∈ δ, ∃ i : ℕ, apply e (zfNat i) = α)
     (hm : ∀ n : ℕ, ∀ α ∈ aleph1In M, δ ⊆ α → ∀ᶠ j : ℕ in Filter.atTop,
-      Misses D.x α (D.fixedValues T (single (sec H (zfNat n)))) (zfNat j)) {B : ZFSet.{u}}
+      Misses D.x α (D.fixedValues T (single (sectionOf H (zfNat n)))) (zfNat j)) {B : ZFSet.{u}}
     (hB : B ∈ V) (hBi : ∀ n, ∃ k, n ≤ k ∧ zfNat k ∈ B) :
     ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ p ∧ (∀ t ∈ p, lh t ≤ l → t ∈ q) ∧
       (∀ t ∈ q, l ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) n₀ (nums (lab q t))) ∧
@@ -210,14 +211,14 @@ theorem Mixable.exists_mix (h : D.Mixable T Y p l n₀ H e) (hv : D.Valid V) (hM
   have hs0 : ({∅} : ZFSet.{u}) ∈ V := singleton_empty_mem
   have hrH := ran_mem hH
   have hK : K ∈ V := pairSep_mem (by zfdef) hω (prod_mem hs0 hrH)
-  have hKs (n : ℕ) : sec K (zfNat n) = single (sec H (zfNat n)) := by
-    refine ZFSet.ext fun z ↦ mem_sec.trans ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
+  have hKs (n : ℕ) : sectionOf K (zfNat n) = single (sectionOf H (zfNat n)) := by
+    refine ZFSet.ext fun z ↦ mem_sectionOf.trans ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
     · obtain ⟨_, -, _, -, he, y, hy, rfl, h⟩ := ZFSet.mem_pairSep.mp hz
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, mem_sec.mpr h⟩
+      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, mem_sectionOf.mpr h⟩
     · obtain ⟨o, ho, y, hy, rfl⟩ := ZFSet.mem_prod.mp hz
       obtain rfl := ZFSet.mem_singleton.mp ho
-      have hy := mem_sec.mp hy
+      have hy := mem_sectionOf.mp hy
       have hyr := mem_ran.mpr ⟨_, hy⟩
       exact ZFSet.mem_pairSep.mpr ⟨_, zfNat_mem_omega n, _,
         ZFSet.pair_mem_prod.mpr ⟨ho, hyr⟩, rfl, y, hyr, rfl, hy⟩
@@ -309,9 +310,9 @@ theorem Mixable.exists_mix (h : D.Mixable T Y p l n₀ H e) (hv : D.Valid V) (hM
       rw [hb] at hbg
       have hf := hm' (n + 1) (by omega) b hbg (lh t) (((hℓs n).1 b hbg).trans hn) hT 0
         (Nat.zero_le _) t (hp.sub htp) rfl
-      have hlh : labels (sec K (zfNat (n + 1))) 0 t = labels H (n + 1) t := by
+      have hlh : labels (sectionOf K (zfNat (n + 1))) 0 t = labels H (n + 1) t := by
         rw [hKs, labels_single]
-        exact Set.ext fun d ↦ (and_iff_right rfl).trans mem_sec
+        exact Set.ext fun d ↦ (and_iff_right rfl).trans mem_sectionOf
       rw [hlh] at hf
       obtain ⟨d, hd, hr⟩ := exists_right_of_not_fixes (hf (h.nonempty (n + 1) t htp (hln hn)))
       exact ⟨d, mem_nums_lab.mp (hlab ht hn hn' ▸ hd), hr⟩

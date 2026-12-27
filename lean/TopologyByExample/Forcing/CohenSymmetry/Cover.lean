@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Statement
 public import TopologyByExample.Forcing.Model.FunctionValues
 
@@ -77,7 +78,7 @@ theorem initial_segments (hc : ContinuumEqAleph2In N) (hp : PowerAleph1EqContinu
   refine ⟨D, hd, hc.1, fun i hi ↦ ?_, fun E hE ↦ ?_⟩
   · have hiN := trans hk hi
     have hri := hr.mem i hiN
-    have hsm := Small.range (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hi)
+    have hsm := smallIn_ran (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hi)
       hiN (restrict_mem hf hiN)
       (isFunc_restrict_of_subset hff (isOrdinal_aleph2In.subset_of_mem hi))
     refine ⟨_, hri, ?_, hsub i, hasInjectionIn_trans (powersetIn_mem hri)

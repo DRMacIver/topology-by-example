@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Logic
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Basic
+import TopologyByExample.Forcing.FormulaMeta.Combinators
 
 /-!
 # Uniform definitions of graphs and test families
@@ -55,30 +56,13 @@ theorem by_members₂ {f : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
     fun hx ↦ (h x (trans (hm V _ (hρ 1) _ (hρ 2)) hx)).mpr hx⟩
 
 /-- Domain of a relation. -/
-theorem Term.domain (ht : Term t) : Term fun V _ ρ ↦ dom (t V ρ) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = dom (ρ 1) := by
-    refine by_members (f := fun _ _ ↦ dom) (fun _ _ _ h ↦ dom_mem h) ?_
-    have hd : Uniform.{u} fun V _ ρ ↦ ∃ y ∈ V, ZFSet.pair (ρ 0) y ∈ ρ 1 := by uform
-    exact hd.of_iff fun _ _ _ hρ ↦ ⟨fun ⟨_, _, h⟩ ↦ mem_dom.mpr ⟨_, h⟩,
-      fun h ↦ let ⟨y, hy⟩ := mem_dom.mp h
-        ⟨_, trans (ran_mem (hρ 1)) (mem_ran.mpr ⟨_, hy⟩), hy⟩⟩
-  exact ⟨fun V _ ρ h ↦ dom_mem (ht.mem V ρ h),
-    app₂ (R := fun _ _ y x ↦ y = dom x) h (.var 0) ht.shift⟩
+theorem Term.domain (ht : Term t) : Term fun V _ ρ ↦ dom (t V ρ) :=
+  FormulaMeta.term_dom ht
 
 /-- Evaluating a function at a term. -/
 theorem Term.value (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ apply (t V ρ) (s V ρ) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = apply (ρ 1) (ρ 2) := by
-    refine by_members₂ (f := fun _ _ ↦ apply) (fun _ _ _ hf _ ha ↦ apply_mem hf ha) ?_
-    have hd : Uniform.{u} fun V _ ρ ↦ ∃ y ∈ V, ZFSet.pair (ρ 2) y ∈ ρ 1 ∧ ρ 0 ∈ y := by
-      uform
-    refine hd.of_iff fun _ _ ρ hρ ↦ ?_
-    rw [apply, ZFSet.mem_sUnion]
-    exact ⟨fun ⟨y, _, hy, hh⟩ ↦ ⟨y, ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨_, hy⟩, hy⟩, hh⟩,
-      fun ⟨y, hy, hh⟩ ↦ ⟨y, trans (ran_mem (hρ 1)) (ZFSet.mem_sep.mp hy).1,
-        (ZFSet.mem_sep.mp hy).2, hh⟩⟩
-  exact ⟨fun V _ ρ h ↦ apply_mem (ht.mem V ρ h) (hs.mem V ρ h),
-    app₃ (R := fun _ _ y x z ↦ y = apply x z) h (.var 0) ht.shift hs.shift⟩
+    Term fun V _ ρ ↦ apply (t V ρ) (s V ρ) :=
+  FormulaMeta.term_apply ht hs
 
 /-- Relative complement is a term. -/
 theorem Term.neg (ht : Term t) (hs : Term s) :

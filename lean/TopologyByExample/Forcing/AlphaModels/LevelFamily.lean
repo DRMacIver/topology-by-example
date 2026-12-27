@@ -37,14 +37,6 @@ open LaverHitting.Successor (stage)
 
 variable {M : CTM.{u}} {κ α L c F : ZFSet.{u}} {S : CSIterSpec M κ}
 
-/-- All generic sets for stage zero are the same. -/
-private theorem generic_zero (h : ∅ ∈ insert κ κ) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (P S h) K) : K = {∅} := by
-  ext p
-  refine ⟨fun hp ↦ stage_zero (hK.subset hp), ?_⟩
-  rintro rfl
-  exact hK.one_mem
-
 /-- For each sequence `D` in `V` of sets each of which meets all rows of some relation of `L`, some
 member of `F` meets every set of the sequence. -/
 @[expose] def CatchesLevels (V : Set ZFSet.{u}) (L F : ZFSet.{u}) : Prop :=
@@ -112,7 +104,7 @@ theorem catchesLevels_iterate (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈
   obtain ⟨s, ⟨hsq, hng, hs⟩, hkeep⟩ := hext h.mem h.regular h.large h.power h.elem
     h.fullSet h.fullOrder hrN hEN h0 h0α h.index hq hgen hτ (isName_check P.one_mem_P _)
     (fun b hb K hK hk W hW hWm ↦ by
-      obtain rfl : K = J := (generic_zero h0 hK).trans (generic_zero h0 hL).symm
+      obtain rfl : K = J := (generic_stage_zero hK).trans (generic_stage_zero hL).symm
       rw [val_check (show ∅ ∈ K from hK.one_mem)]
       exact hit b hb W hW ((meetsRows_constTable hK.one_mem).mp hWm)) h.cond (hG.subset hpG)
   have hss := csIter_le_restrict_self S h0 hα h0α hng.1

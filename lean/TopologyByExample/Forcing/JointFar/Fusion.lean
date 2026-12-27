@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.JointFar.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.ProperIteration.Masters
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.JointFar.Step
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.TreePoset.Fusion
@@ -55,7 +56,7 @@ private def Kept (V : Set ZFSet.{u}) [TransitiveModel V] (E k B K u q O t f : ZF
 /-- Some set which is far for `R` from a set almost containing a member of the sequence belongs to
 all ultrafilters of the index `t` for `O`. -/
 private def Marked (V : Set ZFSet.{u}) [TransitiveModel V] (E k B K O t R : ZFSet.{u}) : Prop :=
-  ∃ G ∈ reals V, ∃ b ∈ reals V, Far R G b ∧ (∃ γ ∈ aleph1In V, AlmostSubset (apply B γ) b) ∧
+  ∃ G ∈ realsIn V, ∃ b ∈ realsIn V, Far R G b ∧ (∃ γ ∈ aleph1In V, AlmostSubset (apply B γ) b) ∧
     ∀ η ∈ Model.height V K, IsPoint V E k B K O t η → In k η G
 
 /-- All ultrafilters of `t'` for `O'` are ultrafilters of `t` for `O`. -/
@@ -74,10 +75,10 @@ private theorem Marked.mono (hR : Marked V E k B K O t R) (hs : Sub V E k B K O'
 /-- The stages of the construction: a condition of the submodel, a usable set and an index. -/
 private def stages (V : Set ZFSet.{u}) [TransitiveModel V] (E Z k B K : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun x ↦ fst x ∈ K ∧ Usable V E k B K (fst (snd x)))
-    (ZFSet.prod (jconds V E Z k B) (ZFSet.prod (reals V) (indices V E K)))
+    (ZFSet.prod (jconds V E Z k B) (ZFSet.prod (realsIn V) (indices V E K)))
 
 private theorem mem_stages : ZFSet.pair p (ZFSet.pair O t) ∈ stages V E Z k B K ↔
-    (p ∈ jconds V E Z k B ∧ O ∈ reals V ∧ t ∈ indices V E K) ∧ p ∈ K ∧ Usable V E k B K O := by
+    (p ∈ jconds V E Z k B ∧ O ∈ realsIn V ∧ t ∈ indices V E K) ∧ p ∈ K ∧ Usable V E k B K O := by
   rw [stages, ZFSet.mem_sep, ZFSet.pair_mem_prod, ZFSet.pair_mem_prod, snd_pair, fst_pair,
     fst_pair]
 
@@ -109,7 +110,7 @@ private theorem definable_kept (hK : K ∈ V) (h₁ : DefTerm V t₁) (h₂ : De
   have h1 := aleph1In_mem (M := V)
   have hk := S.list_mem
   unfold Kept Often
-  exact .ball' (.const h1) (.bex' (.const h1) (.bex' (.const reals_mem) (.and
+  exact .ball' (.const h1) (.bex' (.const h1) (.bex' (.const realsIn_mem) (.and
     (.mem' (.pair (.var 1) (.var 0)) h₅.shift.shift.shift) (.and (.and
       (.ball' (defTerm_sup h₂.shift.shift.shift) (.imp
         (.not (.mem' (.var 0) (defTerm_sup h₁.shift.shift.shift.shift)))
@@ -124,7 +125,7 @@ private theorem definable_marked (hK : K ∈ V) (h₁ : DefTerm V t₁) (h₂ : 
   have h1 := aleph1In_mem (M := V)
   have hk := S.list_mem
   unfold Marked Far
-  exact .bex' (.const reals_mem) (.bex' (.const reals_mem) (.and
+  exact .bex' (.const realsIn_mem) (.bex' (.const realsIn_mem) (.and
     (.mem' (.pair (.var 1) (.var 0)) h₃.shift.shift) (.and
       (.bex' (.const h1) (definable2_almostSubset.app (.apply (.const S.seq_mem) (.var 0))
       (.var 1)))
@@ -168,7 +169,7 @@ private theorem stages_mem (hK : K ∈ V) : stages V E Z k B K ∈ V := by
     .and (.mem' (defTerm_fst (.var 0)) (.const hK))
       ((definable_usable S.rels_mem S.list_mem S.seq_mem hK).app (defTerm_fst (defTerm_snd
         (.var 0))))
-  exact sep_mem_of_definable h (prod_mem S.jconds_mem (prod_mem reals_mem
+  exact sep_mem_of_definable h (prod_mem S.jconds_mem (prod_mem realsIn_mem
     (indices_mem S.rels_mem hK)))
 
 end Definability
@@ -188,10 +189,10 @@ passing to a smaller usable set and a larger index. -/
 private theorem exists_kept_step {σ : ZFSet.{u} → ZFSet.{u}} (hK : Model V θ K)
     (hP : jconds V E Z k B ∈ K) (hσ : Side V E k B K σ) (hK' : Model V θ K')
     (hP' : jconds V E Z k B ∈ K') (hδ : Model.height V K = Model.height V K')
-    (hOr : O ∈ reals V) (hO : Usable V E k B K O) (ht : t ∈ indices V E K)
+    (hOr : O ∈ realsIn V) (hO : Usable V E k B K O) (ht : t ∈ indices V E K)
     (hR : R ∈ E) (hRK : R ∈ K) (hq : q ∈ jconds V E Z k B) (hqK : q ∈ K')
     (hqu : JLe k B q u) (hf : ZFSet.pair (σ R) f ∈ prm u) :
-    ∃ O' ∈ reals V, Usable V E k B K O' ∧ ∃ t' ∈ indices V E K, Sub V E k B K O' t' O t ∧
+    ∃ O' ∈ realsIn V, Usable V E k B K O' ∧ ∃ t' ∈ indices V E K, Sub V E k B K O' t' O t ∧
       Kept V E k B K u q O' t' f := by
   obtain ⟨hKp, -⟩ := S.params_mem hK hP
   obtain ⟨hKp', hZ⟩ := S.params_mem hK' hP'
@@ -207,8 +208,8 @@ private theorem exists_kept_step {σ : ZFSet.{u} → ZFSet.{u}} (hK : Model V θ
   exact ⟨(pair_mem_restr.mp hW).1, (pair_mem_restr.mp hW).2, fun η _ h' ↦ h η h'⟩
 
 private theorem exists_marked_step {σ : ZFSet.{u} → ZFSet.{u}} (hK : ParModel V θ K E k B)
-    (hσ : Side V E k B K σ) (hOr : O ∈ reals V) (hO : Usable V E k B K O) (hR : R ∈ E)
-    (hRK : R ∈ K) : ∃ O' ∈ reals V, Usable V E k B K O' ∧ Sub V E k B K O' t O t ∧
+    (hσ : Side V E k B K σ) (hOr : O ∈ realsIn V) (hO : Usable V E k B K O) (hR : R ∈ E)
+    (hRK : R ∈ K) : ∃ O' ∈ realsIn V, Usable V E k B K O' ∧ Sub V E k B K O' t O t ∧
       Marked V E k B K O' t (σ R) := by
   obtain ⟨O', hO', hu, h1, G, hG, b, hb, h2, h3, h4⟩ := S.refine_mark hK hσ hOr hO hR hRK (t := t)
   exact ⟨O', hO', hu, fun η _ h ↦ h1 η h, G, hG, b, hb, h2, h3, fun η _ h ↦ h4 η h⟩
@@ -234,7 +235,7 @@ private theorem exists_step (H : IsoPair V θ K₁ K₂ h) (hP : jconds V E Z k 
       exact ⟨q, hD.1 hq, hqK, hqp, hqO, fun _ ↦ hq⟩
     · exact ⟨p, hp, hpK, S.jle_refl hp, fun _ h h' ↦ (h' h).elim, fun h ↦ (hD h).elim⟩
   -- the promise and its image
-  obtain ⟨O₁, hO₁, hO₁u, t₁, ht₁, hs₁, hk₁⟩ : ∃ O' ∈ reals V, Usable V E k B K₁ O' ∧
+  obtain ⟨O₁, hO₁, hO₁u, t₁, ht₁, hs₁, hk₁⟩ : ∃ O' ∈ realsIn V, Usable V E k B K₁ O' ∧
       ∃ t' ∈ indices V E K₁, Sub V E k B K₁ O' t' O t ∧ ∀ u ∈ jconds V E Z k B, ∀ g ∈ prm u,
         z = ZFSet.pair u g → JLe k B p u → Kept V E k B K₁ u q O' t' (snd g) ∧
           Kept V E k B K₁ u q O' t' (snd (apply h g)) := by
@@ -263,7 +264,7 @@ private theorem exists_step (H : IsoPair V θ K₁ K₂ h) (hP : jconds V E Z k 
     unfold Kept at hk₂ ⊢
     rwa [hqs, hus] at hk₂
   -- the mark and its image
-  obtain ⟨O₂, hO₂, hO₂u, hs₂, hk₂⟩ : ∃ O' ∈ reals V, Usable V E k B K₁ O' ∧
+  obtain ⟨O₂, hO₂, hO₂u, hs₂, hk₂⟩ : ∃ O' ∈ realsIn V, Usable V E k B K₁ O' ∧
       Sub V E k B K₁ O' t₁ O₁ t₁ ∧ (z ∈ marks V E Z → Marked V E k B K₁ O' t₁ (fst z) ∧
         Marked V E k B K₁ O' t₁ (fst (apply h z))) := by
     by_cases hm : z ∈ marks V E Z
@@ -285,7 +286,7 @@ private theorem exists_step (H : IsoPair V θ K₁ K₂ h) (hP : jconds V E Z k 
 
 /-- The mark `m` is respected by the ultrafilters in `s`, with an ordinal `γ`. -/
 private def Respected (V : Set ZFSet.{u}) [TransitiveModel V] (k B s m γ : ZFSet.{u}) : Prop :=
-  ∃ W ∈ reals V, ∃ b ∈ reals V, Far (fst m) W b ∧ (∀ ξ ∈ s, ξ ∉ fst (snd m) → In k ξ W) ∧
+  ∃ W ∈ realsIn V, ∃ b ∈ realsIn V, Far (fst m) W b ∧ (∀ ξ ∈ s, ξ ∉ fst (snd m) → In k ξ W) ∧
     AlmostSubset (apply B γ) b
 
 /-- If all members of `s` are ultrafilters of a condition with the mark `m` or ultrafilters of an
@@ -322,7 +323,8 @@ private theorem exists_marksApart {s M δ : ZFSet.{u}} (hs : s ∈ V) (hM : M �
     ∃ β ∈ aleph1In V, δ ⊆ β ∧ MarksApart V k B s β M := by
   obtain ⟨γ₀, hγ₀, hγb⟩ := exists_countable_bound hM hMc (R := Respected V k B s) (by
     unfold Respected Far In
-    exact .bex' (.const reals_mem) (.bex' (.const reals_mem) (.and (.mem' (.pair (.var 1) (.var 0))
+    exact .bex' (.const realsIn_mem)
+      (.bex' (.const realsIn_mem) (.and (.mem' (.pair (.var 1) (.var 0))
       (defTerm_fst (.var 2))) (.and (.ball' (.const hs) (.imp (.not (.mem' (.var 0)
         (defTerm_fst (defTerm_snd (.var 3))))) (.mem' (.pair (.var 0) (.var 2))
           (.const S.list_mem)))) (definable2_almostSubset.app (.apply (.const S.seq_mem) (.var 3))

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Category.Simple
 public import TopologyByExample.Forcing.Cichon.Families.Cells
 public import TopologyByExample.Forcing.Cichon.Families.Family
 public import TopologyByExample.Forcing.Cichon.Localization.Choose
@@ -32,7 +33,7 @@ variable {B : Type u} [CompleteBooleanAlgebra B]
 
 /-- External interpretation of an arbitrary code, with defaults. -/
 def readout (w : Point B) (A i : ZFSet.{u}) (n : ℕ) : ℕ :=
-  chooseIndex fun k => w (cell B A (entry i n k))
+  first fun k => w (cell B A (entry i n k))
 
 theorem readable_readout (A i : ZFSet.{u}) (n : ℕ) :
     Readable (fun w : Point B => readout w A i n) :=

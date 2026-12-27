@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Trees
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Tactic.Linarith
 
@@ -40,7 +41,7 @@ structure Reduced (V : Set ZFSet.{u}) (D T : ZFSet.{u}) (m k : ℕ) (U : ZFSet.{
   sub : U ⊆ T
   low : ∀ t ∈ T, lh t ≤ m → t ∈ U
   thick : ∀ t ∈ U, m ≤ lh t → Splits k U t
-  hit : ∀ t ∈ U, h ≤ lh t → cone U t ∈ D
+  hit : ∀ t ∈ U, h ≤ lh t → subtreeAt U t ∈ D
 
 /-- Above `s`, the wide tree `U` splits by `k` and reaches `D` at a finite level. -/
 structure Reaches (V : Set ZFSet.{u}) (D T : ZFSet.{u}) (k : ℕ) (s U : ZFSet.{u}) (h : ℕ) :
@@ -50,7 +51,7 @@ structure Reaches (V : Set ZFSet.{u}) (D T : ZFSet.{u}) (k : ℕ) (s U : ZFSet.{
   mem : s ∈ U
   comp : ∀ t ∈ U, t ⊆ s ∨ s ⊆ t
   thick : ∀ t ∈ U, s ⊆ t → Splits k U t
-  hit : ∀ t ∈ U, h ≤ lh t → cone U t ∈ D
+  hit : ∀ t ∈ U, h ≤ lh t → subtreeAt U t ∈ D
 
 /-- Some wide tree above `s` reaches `D` at a finite level. -/
 def Good (V : Set ZFSet.{u}) (D T : ZFSet.{u}) (k : ℕ) (s : ZFSet.{u}) : Prop :=
@@ -60,7 +61,7 @@ def Good (V : Set ZFSet.{u}) (D T : ZFSet.{u}) (k : ℕ) (s : ZFSet.{u}) : Prop 
 theorem exists_glue (hT : IsWide V T) {L : Set ZFSet.{u}} (hL : L.Finite) (hne : L.Nonempty)
     (hl : ∀ s ∈ L, lh s = n) (h : ∀ s ∈ L, Good V D T k s) :
     ∃ U h, IsWide V U ∧ U ⊆ T ∧ L ⊆ {s | s ∈ U} ∧ (∀ t ∈ U, ∃ s ∈ L, t ⊆ s ∨ s ⊆ t) ∧
-      (∀ t ∈ U, n ≤ lh t → Splits k U t) ∧ ∀ t ∈ U, h ≤ lh t → cone U t ∈ D := by
+      (∀ t ∈ U, n ≤ lh t → Splits k U t) ∧ ∀ t ∈ U, h ≤ lh t → subtreeAt U t ∈ D := by
   choose! F e hF using h
   obtain ⟨A, hA, hAi⟩ := finite_mem (V := V) (hL.image F) (by
     rintro _ ⟨s, hs, rfl⟩
@@ -117,8 +118,8 @@ theorem exists_glue (hT : IsWide V T) {L : Set ZFSet.{u}} (hL : L.Finite) (hne :
     exact hsplit hs ((hF s hs).thick t ht (habove hs ht hn))
   · obtain ⟨s, hs, ht'⟩ := hU.mp ht
     have hn' : n ≤ lh t := (le_max_right _ _).trans hn
-    have he : cone U t = cone (F s) t := ZFSet.ext fun x ↦ by
-      rw [mem_cone, mem_cone]
+    have he : subtreeAt U t = subtreeAt (F s) t := ZFSet.ext fun x ↦ by
+      rw [mem_subtreeAt, mem_subtreeAt]
       refine ⟨fun ⟨hx, hc⟩ ↦ ⟨?_, hc⟩, fun ⟨hx, hc⟩ ↦ ⟨hFU hs hx, hc⟩⟩
       rcases hc with hc | hc
       · exact (hF s hs).wide.down t ht' x (full_sub (hT.sub (hsub hx))) hc
@@ -162,8 +163,8 @@ theorem definable_good (hD : D ∈ V) (hT : IsWide V T) (k : ℕ) :
   have hkV : zfNat.{u} k ∈ V := trans omega_mem (zfNat_mem_omega k)
   have h : Definable1 V fun s ↦ s ∈ T ∧ ∃ U ∈ V, IsWide V U ∧ U ⊆ T ∧ s ∈ U ∧
       (∀ t ∈ U, t ⊆ s ∨ s ⊆ t) ∧ (∀ t ∈ U, s ⊆ t → HasInjectionIn V (zfNat k) (succs U t)) ∧
-      ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → cone U t ∈ D := by
-    zfdef [hw, hi, DefTerm.succs (.var _) (.var _), DefTerm.cone (.var _) (.var _)]
+      ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → subtreeAt U t ∈ D := by
+    zfdef [hw, hi, DefTerm.succs (.var _) (.var _), DefTerm.subtreeAt (.var _) (.var _)]
   refine h.of_iff fun ρ _ ↦ and_congr_right fun _ ↦ ⟨?_, ?_⟩
   · rintro ⟨U, hUm, hU, h₁, h₂, h₃, h₄, h, hh, h₅⟩
     obtain ⟨h, rfl⟩ := mem_omega_iff.mp hh
@@ -289,13 +290,13 @@ theorem good_of_mem {a : ZFSet.{u}} (ha : IsWide V a) (haT : a ⊆ T)
   obtain ⟨m, hm⟩ := ha.wide k
   obtain ⟨s, hs⟩ := ha.ne
   obtain ⟨t, ht, -, hl⟩ := ha.exists_above hs (n := max (lh s) (max m n)) (le_max_left _ _)
-  have hct : t ∈ cone a t := mem_cone.mpr ⟨ht, .inl fun _ h ↦ h⟩
+  have hct : t ∈ subtreeAt a t := mem_subtreeAt.mpr ⟨ht, .inl fun _ h ↦ h⟩
   have hw := ha.cone ht
-  refine ⟨t, ht, by omega, cone a t, 0, hw, fun _ h ↦ haT (cone_sub h), hct,
-    fun v hv ↦ (mem_cone.mp hv).2, fun v hv htv ↦ ?_, fun v hv _ ↦
-      hopen _ (hw.cone hv) fun _ h ↦ cone_sub (cone_sub h)⟩
+  refine ⟨t, ht, by omega, subtreeAt a t, 0, hw, fun _ h ↦ haT (subtreeAt_subset h), hct,
+    fun v hv ↦ (mem_subtreeAt.mp hv).2, fun v hv htv ↦ ?_, fun v hv _ ↦
+      hopen _ (hw.cone hv) fun _ h ↦ subtreeAt_subset (subtreeAt_subset h)⟩
   have := lh_mono (ha.seq ht) (hw.seq hv) htv
   rw [Splits, succs_cone htv]
-  exact hm v (cone_sub hv) (by omega)
+  exact hm v (subtreeAt_subset hv) (by omega)
 
 end TopologyByExample.Forcing.PartitionForcing.Different

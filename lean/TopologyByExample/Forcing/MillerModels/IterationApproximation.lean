@@ -308,4 +308,12 @@ theorem AllPic.millerApproximationIn (hAll : AllPic S) (hL : AllLaver S) (hCH : 
 
 end ProperIteration
 
+/-- Laver forcing adds groupings at all stages. -/
+theorem supplies_laver_addsGrouping {M : CTM.{u}} : Supplies (laverIterSpec M) AddsGrouping :=
+  supplies_laver.mono fun N _ h ↦ h ▸ addsGrouping_laver N
+
+/-- Miller forcing adds groupings at all stages. -/
+theorem supplies_miller_addsGrouping {M : CTM.{u}} : Supplies (millerIterSpec M) AddsGrouping :=
+  supplies_miller.mono fun N _ h ↦ h ▸ addsGrouping_miller N
+
 end TopologyByExample.Forcing

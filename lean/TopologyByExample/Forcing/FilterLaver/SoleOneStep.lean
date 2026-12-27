@@ -68,7 +68,7 @@ theorem mem_stemRel (hC : Family N C) (hJ : J ∈ N) (hJc : IsCoding J) :
       obtain ⟨k, hk, hkF, -⟩ := hF.exists_large hC empty_mem_finSeqs_omega ZFSet.omega_zero
       obtain ⟨w, hw⟩ := hJc.total s hs (ZFSet.pair ∅ k)
         (ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega, hk⟩)
-      obtain ⟨_, -, ⟨z, -, rfl⟩, hz⟩ := h w ((mem_enc hJc hs).mpr ⟨_, mem_sec.mp hkF, hw⟩)
+      obtain ⟨_, -, ⟨z, -, rfl⟩, hz⟩ := h w ((mem_enc hJc hs).mpr ⟨_, mem_sectionOf.mp hkF, hw⟩)
       obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp (hJc.inj _ _ _ hw hz)
       exact ⟨F, (mem_codeMap hC hJ).mpr ⟨s, hs, F, hF, rfl, hx'⟩⟩
   · have h := (mem_codeMap hC hJ).mp h
@@ -94,11 +94,11 @@ theorem stemRel_mem_submodel {θ K P : ZFSet.{u}} (hm : Model N θ K) (hJ : J �
     (hF : finSeqs ZFSet.omega ∈ K) (ho : code ∅ ZFSet.omega ∈ K) (hω : ZFSet.omega ∈ K) :
     stemRel J P ∈ K := by
   have hne : ∃ a, a ∈ K := ⟨_, hω⟩
-  have hf : full ∈ K := prod_in hm hF hω
-  have hw := prod_in hm hF hf
+  have hf : full ∈ K := Model.prod_mem hm hF hω
+  have hw := Model.prod_mem hm hF hf
   have h0 : ∅ ∈ K := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hω⟩
     ZFSet.omega_zero
-  refine sep_mem_model hm (prod_in hm hP hF) ?_
+  refine sep_mem_model hm (Model.prod_mem hm hP hF) ?_
   generalize code ∅ ZFSet.omega = c at ho ⊢
   generalize (∅ : ZFSet.{u}) = d at h0 ⊢
   bdef hne

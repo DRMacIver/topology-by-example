@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.MillerModels.EventuallyDifferent
 public import TopologyByExample.Forcing.Principles.Miller
 import Mathlib.Data.Set.Finite.Lattice
@@ -33,7 +34,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel PartitionTight Filter
-open RandomGuess (primrec_two_pow)
+open RandomGuess (ar_mem primrec_two_pow)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -238,7 +239,7 @@ theorem EventuallyDifferentIn.not_millerApproximationIn (h : EventuallyDifferent
       exact (ZFSet.pair_mem_prod.mp (hrf.1 ha)).2)
     (hasInjectionIn_trans (ran_mem hr) hY h1M (hasInjectionIn_ran_of_func hY hr hrf)
       (hasInjectionIn_below hAM he hei hδ))
-  have hX : Ar (reals M) fun q : ℕ ↦ z q.unpair.1 = q.unpair.2 := MeasuredQSet.ar_mem hz
+  have hX : Ar (reals M) fun q : ℕ ↦ z q.unpair.1 = q.unpair.2 := ar_mem hz
   obtain ⟨a, ha, haF⟩ := hcF (natSet {q | z q.unpair.1 = q.unpair.2})
     ((mem_powersetIn hω).mpr ⟨hz, natSet_subset _⟩)
   have hα := apply_mem_codomain hei.1 ha

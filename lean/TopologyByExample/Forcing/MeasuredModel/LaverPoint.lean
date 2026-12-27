@@ -30,7 +30,6 @@ namespace TopologyByExample.Forcing.MeasuredModel
 
 open TransitiveModel PartitionForcing PartitionTight PPointLimit RandomGuess PointKept Encodable
 open Filter CreatureQSet MeasuredQSet
-open ProperIteration (prod_mem_submodel)
 
 /-- The number `v` is the value at `k` of the function described by the string `s`. -/
 private def Dec (k : ℕ) (s : Str) (v : ℕ) : Prop :=
@@ -79,7 +78,7 @@ theorem covers_of_laver (hG : IsGeneric (laverPoset M.carrier) G) (hXM : X ∈ M
   have h𝒩 := hm.arithClosed
   have hne := hm.nonempty
   have hω := hm.omega
-  have hωX := prod_mem_submodel hm.model hω hXN
+  have hωX := Model.prod_mem hm.model hω hXN
   have hMW : M.carrier ⊆ (M.extend (laverPoset M.carrier) hG).carrier :=
     subset_genericExtension _ hG.one_mem
   have hrω := laverReal_mem_omegaFunsIn M hG
@@ -102,7 +101,7 @@ theorem covers_of_laver (hG : IsGeneric (laverPoset M.carrier) G) (hXM : X ∈ M
   obtain ⟨F, hF, hFV⟩ := exists_bdef hm (hV.comp h𝒩
     (f := fun p : ℕ × ℕ × ℕ × ℕ × ℕ ↦ (p.1, p.2.1)) (by arith h𝒩))
   obtain ⟨E, hEN, hE⟩ : ∃ E ∈ N, ∀ m v : ℕ, ZFSet.pair (zfNat m) (zfNat v) ∈ E ↔ Val L a m v := by
-    refine ⟨_, sep_mem_model hm.model (prod_mem_submodel hm.model hω hω)
+    refine ⟨_, sep_mem_model hm.model (Model.prod_mem hm.model hω hω)
       (R := fun q ↦ ∃ m ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, q = ZFSet.pair m v ∧
         ∃ b ∈ ZFSet.omega.{u}, ∃ c ∈ ZFSet.omega.{u}, ∃ d ∈ ZFSet.omega.{u}, F m v b c d) (by
           have hF' : BDef N fun ρ ↦ F (ρ 4) (ρ 3) (ρ 2) (ρ 1) (ρ 0) := bdef_reindex hF

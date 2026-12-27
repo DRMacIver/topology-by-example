@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.PartitionQSet.Trees
@@ -50,7 +51,7 @@ theorem LaverAlternation.IsAlternation.oneBoundLocalizationIn {M : CTM.{u}}
           CreatureQSet.LocalizesIn F.𝒲 F.𝓑 (M.extend _ hK).carrier
             ((M.extend _ hK).extend _ hH).carrier) H hH
       · exact hlav (h ▸ hasLaverProperty_of_totallyProper
-          (PartitionQSet.totallyProper_souslinTree hT hTS))
+          (FarRelationRows.totallyProper_souslinTree hT hTS))
       · exact hlav (h ▸ hasLaverProperty_of_totallyProper (RowHitting.totallyProper_onePoint _)))
     (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) (ZFSet.mem_insert _ _)
     hG

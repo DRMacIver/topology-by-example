@@ -42,6 +42,9 @@ section Finite
 
 variable {O A B x : ZFSet.{u}}
 
+/-- A finite subset of `O` is a member of the set of all finite subsets. -/
+alias fin_of_subset := mem_finSubsetsIn_of_finite
+
 theorem fin_sep (hO : O ∈ M) (hA : A ∈ finSubsetsIn M O) (p : ZFSet.{u} → Prop) :
     ZFSet.sep p A ∈ finSubsetsIn M O :=
   mem_finSubsetsIn_of_finite hO ((finite_of_mem_finSubsetsIn hO hA).subset fun _ hx ↦

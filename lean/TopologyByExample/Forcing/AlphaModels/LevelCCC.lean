@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelStep
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
@@ -93,7 +94,7 @@ theorem HasLevelTests.rowsPreservingAt (hccc : HasCCC V Q) (h : HasLevelTests V 
     obtain ⟨d, hd, i, hi, hdi, hc⟩ := hCt H hH h' ξ hξ.mem_left
     exact ⟨d, ZFSet.mem_sep.mpr ⟨hd, i, hi, hdi⟩, hc⟩
   rintro n hn ⟨b, hb, hm⟩
-  have hsN : sec C n ∈ N := by
+  have hsN : natSection C n ∈ N := by
     refine elemSubmodel_sep_mem_of_pureDelta0 hθ hreg hω hN hwN (PureDelta0.pair_mem 1 0 2)
       [n, C] ?_ fun _ _ ↦ Iff.rfl
     simp only [List.mem_cons, List.not_mem_nil, or_false]

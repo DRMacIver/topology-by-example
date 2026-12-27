@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.Souslin.Levels
 import TopologyByExample.Forcing.SouslinFree.Preserve
@@ -36,20 +37,10 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- Two conditions have a common lower bound for the relation `R` on `W`. -/
-@[expose] def Meets (W R κ ζ : ZFSet.{u}) : Prop :=
-  ∃ ρ ∈ W, ZFSet.pair ρ κ ∈ R ∧ ZFSet.pair ρ ζ ∈ R
-
 /-- The relation `R` on the ordinal `W` has countable traces: for each `δ` in `W`, the conditions
 below some `δ'` in `W` represent all traces on `δ`. -/
 @[expose] def CountableTraces (W R : ZFSet.{u}) : Prop :=
   ∀ δ ∈ W, ∃ δ' ∈ W, ∀ ζ ∈ W, ∃ ζ' ∈ δ', ∀ κ ∈ δ, Meets W R κ ζ ↔ Meets W R κ ζ'
-
-/-- The existence of a common lower bound is a bounded formula. -/
-theorem pureDelta0_meets (W R κ ζ : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Meets (ρ W) (ρ R) (ρ κ) (ρ ζ)) :=
-  PureDelta0.bex W ((PureDelta0.pair_mem 0 (κ + 1) (R + 1)).and
-    (PureDelta0.pair_mem 0 (ζ + 1) (R + 1)))
 
 /-- Countable traces are expressed by a bounded formula. -/
 theorem pureDelta0_countableTraces (W R : ℕ) :

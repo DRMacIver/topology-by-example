@@ -203,13 +203,6 @@ private theorem Hit.cont (hd : d.In N) {j σ w i t n v : ZFSet.{u}} (hw : w ∈ 
   obtain ⟨y', hy', hwy', hUy'⟩ := h w' hw' hVw'
   exact ⟨hmn, c, hc, hic, γ, hγ, o, ho, hj, y', hy', hwy', ⟨U, hU, hUy', hUC⟩, hcap⟩
 
-omit [TransitiveModel N] in
-private theorem finite_subsets {L : ZFSet.{u}} (hL : Set.Finite {x | x ∈ L}) :
-    Set.Finite {t : ZFSet.{u} | t ⊆ L} := by
-  refine (hL.finite_subsets.preimage (f := fun t : ZFSet.{u} ↦ {x | x ∈ t})
-    fun a _ b _ h ↦ ?_).subset fun t ht x hx ↦ ht hx
-  exact ZFSet.ext fun x ↦ Set.ext_iff.mp h x
-
 /-- Finitely many open conditions on a label hold on a common neighbourhood. -/
 private theorem exists_common (hd : d.In N) {ι : Type*} {J : Set ι} (hJ : J.Finite)
     {P : ι → ZFSet.{u} → Prop} {w : ZFSet.{u}} (h : ∀ x ∈ J, P x w → ∃ V ∈ d.F, (∀ k ∈ V, k ∉ w) ∧
@@ -244,7 +237,7 @@ private theorem Bound.cont (hd : d.In N) {j σ L w : ZFSet.{u}} (hw : w ∈ d.Z)
     exact finite_zfNat k
   obtain ⟨V, hV, hVw, hs⟩ := exists_common hd
     (P := fun x w ↦ Hit d j σ m w x.1 x.2.1 x.2.2.1 x.2.2.2)
-    (hkf.prod ((finite_subsets hLf).prod (hLf.prod hLf))) (w := w) fun x hx hP ↦
+    (hkf.prod ((BinarySequence.finite_subsets hLf).prod (hLf.prod hLf))) (w := w) fun x hx hP ↦
       hP.cont hd hw (isOrdinal_omega.isTransitive _ hk hx.1)
   refine ⟨V, hV, hVw, fun w' hw' hVw' k' hk' hkσ' g hg hgf ↦ ?_⟩
   obtain rfl : k' = k := (dom_eq_of_isFunc hkσ').symm.trans (dom_eq_of_isFunc hkσ)
@@ -311,7 +304,7 @@ private theorem exists_bound (hd : d.In N) {V : ZFSet.{u}} (hV : IsPPointIn N V)
 private theorem exists_uniform (hd : d.In N) {j : ZFSet.{u}} (hj : j ∈ N) :
     ∃ ρ ∈ d.O, ∀ σ ∈ finSeqs ZFSet.omega.{u}, ∀ w ∈ d.Z,
       (∀ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, Bound d N j σ m L w) →
-        Hits d.B ρ fun m L ↦ Bound d N j σ m L w := by
+        Codes.Hits d.B ρ fun m L ↦ Bound d N j σ m L w := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hO : d.O ∈ N := hd.index ▸ aleph1In_mem
   obtain ⟨hB, hZ, hF, hS, hC, hp⟩ := And.intro hd.B (And.intro hd.Z (And.intro hd.F
@@ -320,8 +313,8 @@ private theorem exists_uniform (hd : d.In N) {j : ZFSet.{u}} (hj : j ∈ N) :
   obtain ⟨ρ, hρ, h⟩ := exists_countable_bound hSω isCountableIn_finSeqs_omega
     (R := fun σ ρ ↦ ∀ w ∈ d.Z,
       (∀ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, Bound d N j σ m L w) →
-        Hits d.B ρ fun m L ↦ Bound d N j σ m L w) (by
-      unfold Definable2 Hits Bound Hit Rel Cap
+        Codes.Hits d.B ρ fun m L ↦ Bound d N j σ m L w) (by
+      unfold Definable2 Codes.Hits Bound Hit Rel Cap
       zfdef) fun σ hσ ↦ by
       have hσN := trans hSω hσ
       let D := ZFSet.sep (fun x ↦ ∃ m ∈ ZFSet.omega.{u}, ∃ L ∈ ZFSet.omega.{u}, ∃ V ∈ d.F,

@@ -69,7 +69,7 @@ variable {U t : ZFSet.{u}} {P : ZFSet.{u} → ℕ → α → Prop}
 theorem Arith.bundle (h : m.Arith fun t _ (p : ℕ × α) ↦ P t p.1 p.2) :
     ∃ Q, Binary m.space m.tests Q ∧ ∀ t ∈ m.space, ∀ a n,
       Q (ZFSet.pair t (m.write a)) (zfNat n) ↔ P t n a := by
-  obtain ⟨R, hr, he⟩ := h.eval m.blank
+  obtain ⟨R, hr, he⟩ := h.eval m.visible_zero
   let Q x l := R (unpack x).1 (ZFSet.pair l (unpack x).2)
   have hq : Binary m.space m.tests Q := by unfold Q; trace_def m.alg [hr]
   refine ⟨Q, hq, fun t ht a n ↦ ?_⟩

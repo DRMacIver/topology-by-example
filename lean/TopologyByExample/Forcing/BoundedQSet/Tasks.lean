@@ -89,19 +89,6 @@ theorem tasksOccur_of_eval_eq {T : ZFSet.{u} → Prop}
   rw [h β hβ x hbβ h0 h1 K hK]
   exact fun H hH ↦ ⟨H, hH, fun _ h ↦ h⟩
 
-/-- A small set of the last model has a small name consisting of pairs. -/
-theorem exists_taskName
-    (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
-    (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
-    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {X Z : ZFSet.{u}}
-    (hZ : Z ∈ M.carrier) (hZs : Z ⊆ PartitionForcing.Small M.carrier)
-    (hZ1 : HasInjectionIn M.carrier Z (aleph1In M.carrier))
-    (hX : X ∈ (M.extend _ hG).carrier) :
-    ∃ E ∈ PartitionForcing.Small M.carrier, (∅ ∉ E ∧ {∅} ∉ E) ∧
-      ∃ α ∈ aleph2In M.carrier, ∀ β ∈ aleph2In M.carrier, α ⊆ β →
-        ∀ z ∈ Z, z ∈ X ↔ ∃ p ∈ upTo (S := S) β G, ZFSet.pair p z ∈ E :=
-  exists_smallName_of_small hcc hPs hG hZ hZs hZ1 hX
-
 /-- **A task for each set of indices.** For each set of countable ordinals in the last model there
 is a small set which describes a task and from which this set is decoded at all late stages. -/
 theorem exists_targetCode

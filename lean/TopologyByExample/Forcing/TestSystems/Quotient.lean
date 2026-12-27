@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionTight.Tail
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Stages
 public import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.LaverHitting.SuccessorSwap
@@ -296,10 +297,10 @@ theorem GoodR.single {V : Set ZFSet.{u}} [TransitiveModel V] {f ρ : ZFSet.{u}} 
     (hr : ∀ m : ℕ, ZFSet.pair (zfNat m) (apply f (zfNat m)) ∈ ρ) :
     ∃ k : ℕ, ∀ m ≥ k, apply f (zfNat m) ∉ T.bad := by
   have hne : ∃ a, a ∈ N := ⟨_, hf⟩
-  have hg := prod_in hm hω hω
-  let g := ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ a ∈ T.A, ∃ x ∈ grid,
-    x = ZFSet.pair i m ∧ z = ZFSet.pair x a ∧ ZFSet.pair m a ∈ f) (ZFSet.prod grid T.A)
-  have hgN : g ∈ N := sep_mem_model hm (prod_in hm hg hA) (by bdef hne)
+  have hg := Model.prod_mem hm hω hω
+  let g := ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ a ∈ T.A, ∃ x ∈ natPairs,
+    x = ZFSet.pair i m ∧ z = ZFSet.pair x a ∧ ZFSet.pair m a ∈ f) (ZFSet.prod natPairs T.A)
+  have hgN : g ∈ N := sep_mem_model hm (Model.prod_mem hm hg hA) (by bdef hne)
   have hgm {i m a : ZFSet.{u}} : ZFSet.pair (ZFSet.pair i m) a ∈ g ↔
       i ∈ ZFSet.omega ∧ ZFSet.pair m a ∈ f := by
     constructor
@@ -313,7 +314,7 @@ theorem GoodR.single {V : Set ZFSet.{u}} [TransitiveModel V] {f ρ : ZFSet.{u}} 
       have hy := ZFSet.pair_mem_prod.mpr ⟨hi, hm⟩
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hy, ha⟩, i, hi, m, hm, a, ha, _, hy, rfl,
         rfl, h⟩
-  have hgf : ZFSet.IsFunc grid T.A g := by
+  have hgf : ZFSet.IsFunc natPairs T.A g := by
     refine ⟨ZFSet.sep_subset, fun x hx ↦ ?_⟩
     obtain ⟨i, hi, m, hm, rfl⟩ := ZFSet.mem_prod.mp hx
     obtain ⟨a, ha, hu⟩ := hff.2 m hm
@@ -363,7 +364,7 @@ theorem exists_value (m₁ : Model (M.extend _ hK).carrier θ (genericSubmodel (
   have hD' := up hD
   let f := ZFSet.sep (fun z ↦ ∃ y ∈ genericSet Q H, ∃ r ∈ (P S hs).P,
     ZFSet.pair y r ∈ val K Y ∧ ZFSet.pair r z ∈ D) (ZFSet.prod I C)
-  have hf : f ∈ genericSubmodel Q N₁ H := sep_mem_model m₂ (prod_in m₂ hI' hC') (by bdef hne)
+  have hf : f ∈ genericSubmodel Q N₁ H := sep_mem_model m₂ (Model.prod_mem m₂ hI' hC') (by bdef hne)
   have hfm {x a : ZFSet.{u}} : ZFSet.pair x a ∈ f ↔
       ∃ w ∈ join S hs K H, ZFSet.pair w (ZFSet.pair x a) ∈ D := by
     constructor

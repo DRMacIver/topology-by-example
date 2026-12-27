@@ -11,6 +11,8 @@ public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Chain
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.ProfileFormula
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Split
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Ready
+public import TopologyByExample.Forcing.Cardinals.SmallSets
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Continuum
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Outcome
@@ -87,10 +89,10 @@ theorem not_bounding_of_built_lift {M N : CTM.{u}} (hMN : FixedCounts M.carrier 
     ¬ BoundingNumberEqAleph1In (N.extend _ hH).carrier := by
   have hHM := B.iter.generic_of_lift hH
   rintro ⟨A, hA, ha, hsub, hu⟩
-  have hs : ∀ x ∈ A, x ⊆ CaptureIteration.Plan.speeds :=
+  have hs : ∀ x ∈ A, x ⊆ natPairs :=
     fun _ h ↦ (mem_omegaFunsIn.mp (hsub h)).2.1
-  obtain ⟨j, hj, hh⟩ := (B.iter.lift hMN).appears_family hκ hc hH speeds_mem
-    (small_of_countable speeds_mem speeds_countable) hA hs ha
+  obtain ⟨j, hj, hh⟩ := (B.iter.lift hMN).appears_family hκ hc hH natPairs_mem
+    (smallIn_of_isCountableIn natPairs_mem isCountableIn_natPairs) hA hs ha
   obtain ⟨g, hg, hd⟩ := B.dominates hHM hj
   obtain ⟨x, hx, hn⟩ := hu g ((B.iter.lift_fixed hc hH hHM).omegaFuns ▸ hg)
   refine hn (hd x ?_)

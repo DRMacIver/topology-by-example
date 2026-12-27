@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Laver.AgreementNode
 public import TopologyByExample.Forcing.RandomBorel.HitThin
 public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Avoiding a hit relation at the nodes of a Laver tree
@@ -37,7 +38,7 @@ variable {H X T S U s t x B Z C : ZFSet.{u}}
 /-- The subtree at an immediate successor is contained in a deciding
 condition whose list contains no value which hits `x` at `k`. -/
 def Decides (M : Set ZFSet.{u}) [TransitiveModel M] (H B Z V n u x k : ZFSet.{u}) : Prop :=
-  ∃ W ∈ laverP M, laverSubtree V u ⊆ W ∧ ∃ a ∈ B,
+  ∃ W ∈ laverP M, subtreeAt V u ⊆ W ∧ ∃ a ∈ B,
     ZFSet.pair n (ZFSet.pair W (ZFSet.pair k a)) ∈ Z ∧
       ∀ i ∈ ZFSet.omega, Hits H n x k i → i ∉ a
 

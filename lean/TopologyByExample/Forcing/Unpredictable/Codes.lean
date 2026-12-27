@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Unpredictable.FirstValue
 
 /-!
@@ -47,10 +48,6 @@ theorem exists_code (ha : a ∈ B) : ∃ c ∈ ZFSet.omega, ZFSet.pair a c ∈ J
   obtain ⟨c, hc, -⟩ := hJ.1.2 a ha
   exact ⟨c, (ZFSet.pair_mem_prod.mp (hJ.1.1 hc)).2, hc⟩
 
-private theorem code_inj (ha : ZFSet.pair a c ∈ J) (hb : ZFSet.pair b c ∈ J) : a = b :=
-  have h := ZFSet.pair_mem_prod.mp (hJ.1.1 ha)
-  hJ.2 a h.1 b (ZFSet.pair_mem_prod.mp (hJ.1.1 hb)).1 c h.2 ha hb
-
 private theorem code_unique (hc : ZFSet.pair a c ∈ J) (hd : ZFSet.pair a d ∈ J) : c = d :=
   (isFunction_of_isFunc hJ.1).2 _ _ _ hc hd
 
@@ -64,7 +61,7 @@ theorem pair_mem_onCodes (hac : ZFSet.pair a c ∈ J) : ZFSet.pair c d ∈ onCod
   rw [onCodes, pair_mem_pairSep]
   constructor
   · rintro ⟨-, -, ⟨a', -, b, -, h1, h2, h3⟩ | ⟨-, h⟩⟩
-    · exact ⟨b, code_inj hJ h1 hac ▸ h3, h2⟩
+    · exact ⟨b, IsInjection.eq_of_pair_mem hJ h1 hac ▸ h3, h2⟩
     · exact absurd hac (h a ha.1)
   · rintro ⟨b, hab, hbd⟩
     have hb := ZFSet.pair_mem_prod.mp (hJ.1.1 hbd)

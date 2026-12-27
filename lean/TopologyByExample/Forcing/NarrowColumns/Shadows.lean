@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.NarrowColumns.Pseudo
 public import TopologyByExample.Forcing.OpenColouringRow.NamedSlices
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
@@ -120,8 +121,8 @@ theorem FewTraces.exists_tests (ht : FewTraces N.carrier Q) (hcc : HasCCC N.carr
   have hl := Q.le_mem
   refine ⟨D, hD, hDF, hDc, fun T hT hTi hTD m hm ↦ ?_⟩
   have hmN := trans hw hm
-  obtain ⟨s, hs, n, hn, hmn, a, haP, han, hsa⟩ := CohenSymmetry.meets_of_cofinal hH
-    (Q := fun s ↦ ∃ n ∈ T, m ∈ n ∧ ∃ a ∈ Q.P, ZFSet.pair a n ∈ R ∧ ZFSet.pair s a ∈ Q.le)
+  obtain ⟨s, hs, n, hn, hmn, a, haP, han, hsa⟩ := IsGeneric.meets_of_refinements hH
+    (F := fun s ↦ ∃ n ∈ T, m ∈ n ∧ ∃ a ∈ Q.P, ZFSet.pair a n ∈ R ∧ ZFSet.pair s a ∈ Q.le)
     (by zfdef) fun p hp ↦ by
       have hsh := shadow_mem hw hR hRc (hH.subset hp)
       have hsp : A ⊆ shadow Q ZFSet.omega R p := by

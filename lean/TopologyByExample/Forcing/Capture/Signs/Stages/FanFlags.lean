@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Equality
 public import TopologyByExample.Forcing.Capture.Frame.Events.ConfigurationEvents
 public import TopologyByExample.Forcing.Capture.Signs.Exams.ArrayCode
 

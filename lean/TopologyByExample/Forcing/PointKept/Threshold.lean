@@ -75,7 +75,7 @@ theorem ar_of_mem (hN : ArithModel V θ N) {g : ZFSet.{u}} (hg : g ∈ N) :
   have hω := hN.omega
   obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun n i v ↦ encode (i, v) = n)
     (by arith h𝒩)
-  have h1 := MeasuredQSet.ar_mem (hN.real (R := fun n ↦ ∃ i ∈ ZFSet.omega.{u},
+  have h1 := ar_mem (hN.real (R := fun n ↦ ∃ i ∈ ZFSet.omega.{u},
     ∃ v ∈ ZFSet.omega.{u}, ZFSet.pair n (ZFSet.pair i v) ∈ φ ∧ ZFSet.pair i v ∈ g) (by bdef hne))
   refine (h1.comp h𝒩 Primrec.encode).of_iff fun ⟨i, v⟩ ↦ ?_
   constructor

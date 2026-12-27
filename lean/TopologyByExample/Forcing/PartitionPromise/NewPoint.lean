@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.PartitionForcing.NewPoint
 import TopologyByExample.Forcing.ProperIteration.Iterands
 
@@ -42,7 +43,7 @@ theorem exists_new_point (M : CTM.{u}) {G : Set ZFSet.{u}}
   have hthin {T F} (h : ZFSet.pair T F ∈ G) : Thin M.carrier F T := (mem_iff.mp (hG.subset h)).2
   have meet {A : ZFSet.{u} → Prop} (hA : Definable1 M.carrier A)
       {p : ZFSet.{u}} (hp : p ∈ G)
-      (h : ∀ T F, Q.Le (ZFSet.pair T F) p → ∃ t ∈ T, A (sacksSubtree T t)) :
+      (h : ∀ T F, Q.Le (ZFSet.pair T F) p → ∃ t ∈ T, A (subtreeAt T t)) :
       ∃ T F, ZFSet.pair T F ∈ G ∧ A T := by
     obtain ⟨c, hc, ⟨T, -, F, -, rfl, h⟩, -⟩ := hG.meets_definable_denseBelow hp
       (Q := fun c ↦ ∃ T ∈ nodeSets M.carrier, ∃ F ∈ families M.carrier, c = ZFSet.pair T F ∧ A T)

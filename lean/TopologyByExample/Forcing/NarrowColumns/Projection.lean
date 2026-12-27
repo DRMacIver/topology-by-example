@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.LargeMASplitting.Preserve
 public import TopologyByExample.Forcing.NarrowColumns.Shadows
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -39,7 +40,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {Q P : ForcingPoset N} {A T : Z
 /-- To bound the number of traces it suffices to bound sets with distinct traces. -/
 theorem fewTraces_of_distinct
     (h : ∀ A ∈ N, A ⊆ Q.P → IsCountableIn N A →
-      ∀ T ∈ N, T ⊆ Q.P → DistinctOn Q A T → IsSmall N T) :
+      ∀ T ∈ N, T ⊆ Q.P → DistinctOn Q A T → SmallIn N T) :
     FewTraces N Q := by
   intro A hA hAQ hc
   have hP := Q.P_mem
@@ -89,7 +90,7 @@ theorem DistinctOn.small_of_projection (ht : DistinctOn Q A T)
     (hmono : ∀ r ∈ Q.P, ∀ p ∈ T, Q.Le r p → P.Le (restrict r β) (restrict p β))
     (hback : ∀ a ∈ A, ∀ p ∈ T, ∀ q ∈ T, ∀ r ∈ Q.P, Q.Le r a → Q.Le r p →
       P.Compat (restrict r β) (restrict q β) → Q.Compat a q) :
-    IsSmall N T := by
+    SmallIn N T := by
   have hP := P.P_mem
   have hQ := Q.P_mem
   have hQl := Q.le_mem

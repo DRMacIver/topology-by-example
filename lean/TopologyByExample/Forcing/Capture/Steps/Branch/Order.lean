@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Regions
 
@@ -27,17 +28,6 @@ open CaptureGuides
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 variable {Ω π α β γ k l B X R p q : ZFSet.{u}}
-
-/-- Order by inclusion. -/
-def inclusion (A : ZFSet.{u}) := ZFSet.pairSep (fun x y ↦ x ⊆ y) A A
-
-/-- Membership in the inclusion relation. -/
-theorem mem_inclusion : ZFSet.pair p q ∈ inclusion X ↔ p ∈ X ∧ q ∈ X ∧ p ⊆ q :=
-  pair_mem_pairSep
-
-/-- Inclusion is an internal relation. -/
-theorem inclusion_mem (hx : X ∈ V) : inclusion X ∈ V :=
-  pairSep_mem (by zfdef) hx hx
 
 variable (L : Levels V Ω π)
 include L
@@ -65,17 +55,17 @@ theorem le_order : (order L).Le p q ↔ p ∈ (order L).P ∧ q ∈ (order L).P 
 
 /-- A section describes its entire region. -/
 theorem expand (hr : R ∈ (order L).P) (ha : α ∈ Ω) (hf : From Ω π R α) :
-    above Ω π α (sectionAt R α) = R := by
+    above Ω π α (natSection R α) = R := by
   apply ZFSet.ext
   intro z
   constructor
   · intro hz
     obtain ⟨β, hβ, l, hl, rfl, hab, hh⟩ := ZFSet.mem_pairSep.mp hz
-    exact (hf _ hβ _ hl).mpr ⟨hab, (mem_section.mp hh).2⟩
+    exact (hf _ hβ _ hl).mpr ⟨hab, (mem_natSection.mp hh).2⟩
   intro hz
   obtain ⟨β, hβ, l, hl, rfl⟩ := ZFSet.mem_prod.mp (((mem_order L).mp hr).2.1 hz)
   obtain ⟨hab, hh⟩ := (hf _ hβ _ hl).mp hz
-  exact mem_above.mpr ⟨hβ, hl, hab, mem_section.mpr ⟨L.letter hβ ha hab hl, hh⟩⟩
+  exact mem_above.mpr ⟨hβ, hl, hab, mem_natSection.mpr ⟨L.letter hβ ha hab hl, hh⟩⟩
 
 /-- A set of numbers generates a region if it contains a number. -/
 theorem generated (ha : α ∈ Ω) (hb : B ∈ V) (hk : k ∈ ZFSet.omega) (h : k ∈ B) :

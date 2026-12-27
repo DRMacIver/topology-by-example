@@ -130,7 +130,7 @@ theorem Words.decide (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega) (hy : Y 
       (neg (tuples V c.X m) (fibre (tuples V c.X m) F j y)) ξ := by
     zfdef [def_neg, neg_mem, def_inside c hv, def_fibre ht h.mem, fibre_mem ht h.mem]
   obtain ⟨A, hA, hc, hAY, hAH⟩ := hH j hj
-  obtain ⟨β, hβ, hb⟩ := bound_requests hA hc hd fun y hye ↦ by
+  obtain ⟨β, hβ, hb⟩ := exists_countable_bound hA hc hd fun y hye ↦ by
     have ha : fibre (tuples V c.X m) F j y ∈ borel V c.X m := h.fibres _ hj y (hAY hye)
     exact (resolved c hm ha).omit hm hp (trans (borel_mem _ c.mem_X _ hv) ha)
       fun _ hq hle ↦ hno _ hq hle y (hAY hye)

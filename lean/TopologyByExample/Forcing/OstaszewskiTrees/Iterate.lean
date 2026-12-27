@@ -71,7 +71,8 @@ theorem denseSystem_iterSpec (hT : T ∈ M.carrier) (h : IsDenseSystemIn M.carri
     (hG : IsGeneric (csIterPoset M (TreePoset.iterSpec M hκ ho) (ZFSet.mem_insert _ _)) G) :
     IsDenseSystemIn (M.extend _ hG).carrier T ∧ IsCompactIn (M.extend _ hG).carrier T := by
   have hS := treeIter_iterSpec (M := M) hκ ho
-  refine ⟨h.mono (subset_genericExtension _ hG.one_mem) (aleph1_stage hS.proper _ hG) ?_,
+  refine ⟨h.mono (subset_genericExtension _ hG.one_mem) (aleph1_stage hS.proper _ hG)
+    ?_,
     hc.extend (hS.noNew _) hG (aleph1_stage hS.proper _ hG)⟩
   refine isDenseIn_csIteration hS.proper hT h (fun γ hγ K hK hd ↦ ?_) _ _ G hG
   have h1 := aleph1_stage hS.proper _ hK

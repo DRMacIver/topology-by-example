@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CompactPoints.Setting
 public import TopologyByExample.Forcing.FarRelationRows.Promise
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.SouslinFree.Catch
 
 /-!
@@ -40,7 +41,7 @@ variable {A C F O W W' X δ ξ α β f g p : ZFSet.{u}}
 /-- A promise: an uncountable family of pairs `(α, W)` such that some point inside `W` belongs to
 the set with number `α` of the sequence. -/
 @[expose] def IsPromise (V : Set ZFSet.{u}) [TransitiveModel V] (R k I f : ZFSet.{u}) : Prop :=
-  (∀ α ∈ aleph1In V, ∀ W ∈ reals V, ZFSet.pair α W ∈ f →
+  (∀ α ∈ aleph1In V, ∀ W ∈ realsIn V, ZFSet.pair α W ∈ f →
     ∃ ξ ∈ aleph1In V, At I ξ α ∧ Inside V R k ξ W) ∧ Often V (fun _ ↦ True) f
 
 /-- Every set of points which meets each set of the sequence has a countable subset whose closure
@@ -48,18 +49,18 @@ contains some set of the sequence. -/
 @[expose] def Close (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u}) : Prop :=
   ∀ H ∈ V, H ⊆ aleph1In V → (∀ β ∈ aleph1In V, ∃ ξ ∈ H, At I ξ β) →
     ∃ c ∈ V, c ⊆ H ∧ IsCountableIn V c ∧ ∃ β ∈ aleph1In V, ∀ ξ ∈ aleph1In V, At I ξ β →
-      ∀ A ∈ reals V, (∀ η ∈ c, In k η A) → ∀ a ∈ reals V, In k ξ a → ¬ Far R A a
+      ∀ A ∈ realsIn V, (∀ η ∈ c, In k η A) → ∀ a ∈ realsIn V, In k ξ a → ¬ Far R A a
 
 /-- For each countable `δ` some set is far from a set belonging to all points of some set of the
 sequence, while its complement is far from a set which meets the first `δ` sets. -/
 @[expose] def Supplied (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u}) : Prop :=
-  ∀ δ ∈ aleph1In V, ∃ W ∈ reals V, Good V R k I δ W ∧ ∃ b ∈ reals V, Far R W b ∧
+  ∀ δ ∈ aleph1In V, ∃ W ∈ realsIn V, Good V R k I δ W ∧ ∃ b ∈ realsIn V, Far R W b ∧
     ∃ γ ∈ aleph1In V, Within V k I γ b
 
 /-- Each point is inside a set far from a set which belongs to all points of some set of the
 sequence. -/
 @[expose] def Pointed (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u}) : Prop :=
-  ∀ ξ ∈ aleph1In V, ∃ W ∈ reals V, Inside V R k ξ W ∧ ∃ b ∈ reals V, Far R W b ∧
+  ∀ ξ ∈ aleph1In V, ∃ W ∈ realsIn V, Inside V R k ξ W ∧ ∃ b ∈ realsIn V, Far R W b ∧
     ∃ γ ∈ aleph1In V, Within V k I γ b
 
 theorem IsPromise.mono (hf : IsPromise V R k I f) (hs : g ⊆ f) (hg : Often V (fun _ ↦ True) g) :
@@ -80,7 +81,7 @@ theorem supplied (hP : Pointed V R k I) : Supplied V R k I := fun δ hδ ↦ by
 
 theorem definable_isPromise : Definable1 V (IsPromise V R k I) := by
   have h1 := aleph1In_mem (M := V)
-  have h2 := reals_mem (V := V)
+  have h2 := realsIn_mem (V := V)
   have h3 := S.definable_inside
   have h5 := S.seq_mem
   unfold IsPromise Often At
@@ -92,7 +93,7 @@ theorem exists_bound (hC : Close V R k I) (hfV : f ∈ V) (hf : IsPromise V R k 
     ∃ β ∈ aleph1In V, ∀ ξ ∈ aleph1In V, At I ξ β → Often V (Inside V R k ξ) f := by
   by_contra! hno
   have h1 := aleph1In_mem (M := V)
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have ho := isOrdinal_aleph1In (M := V)
   have hin := S.definable_inside
   have hd := definable_often hin
@@ -102,7 +103,7 @@ theorem exists_bound (hC : Close V R k I) (hfV : f ∈ V) (hf : IsPromise V R k 
     obtain ⟨ξ, hξ, h, h'⟩ := hno β hβ
     exact ⟨ξ, ZFSet.mem_sep.mpr ⟨hξ, h'⟩, h⟩
   obtain ⟨γ, hγ, hb⟩ := exists_countable_bound hc hcc
-    (R := fun ξ γ ↦ ∀ α ∈ aleph1In V, ∀ W ∈ reals V, ZFSet.pair α W ∈ f → Inside V R k ξ W →
+    (R := fun ξ γ ↦ ∀ α ∈ aleph1In V, ∀ W ∈ realsIn V, ZFSet.pair α W ∈ f → Inside V R k ξ W →
       γ ∉ α) (by zfdef [hin]) fun ξ hξ ↦ by
         have := (ZFSet.mem_sep.mp (hcH hξ)).2
         unfold Often at this
@@ -124,21 +125,21 @@ theorem exists_bound (hC : Close V R k I) (hfV : f ∈ V) (hf : IsPromise V R k 
 which contain `O'` contain the set of the promise. -/
 theorem exists_shrink (hF : NoFree V R) (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ) (hfV : f ∈ V)
     (hβ : β ∈ δ) (hf : ∀ ξ ∈ aleph1In V, At I ξ β → Often V (Inside V R k ξ) f)
-    (hO : O ∈ reals V) (hOg : Good V R k I δ O) :
-    ∃ O' ∈ reals V, O' ⊆ O ∧ Good V R k I δ O' ∧ ∃ α ∈ δ, Often V (Below V k I O' α) f := by
+    (hO : O ∈ realsIn V) (hOg : Good V R k I δ O) :
+    ∃ O' ∈ realsIn V, O' ⊆ O ∧ Good V R k I δ O' ∧ ∃ α ∈ δ, Often V (Below V k I O' α) f := by
   obtain ⟨p, hp, hpO, hpB⟩ := S.exists_point hδ h0 hO hOg
   obtain ⟨C, hC, hCs, hCc, hCg, hcov⟩ := S.exists_family hF hδ h0 hp hpB hO hpO
   have h1 := aleph1In_mem (M := V)
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have hδV := trans h1 hδ
   have hin := S.definable_inside
   have hpV := trans h1 hp
   have hI := S.seq_mem
   have hk := S.filt_mem
-  let H := ZFSet.sep (fun α ↦ ∃ W ∈ reals V, ZFSet.pair α W ∈ f ∧ Inside V R k p W) (aleph1In V)
+  let H := ZFSet.sep (fun α ↦ ∃ W ∈ realsIn V, ZFSet.pair α W ∈ f ∧ Inside V R k p W) (aleph1In V)
   have hH : H ∈ V := sep_mem_of_definable (by zfdef [hin]) h1
   obtain ⟨i, hi, h⟩ := exists_unbounded_piece (I := ZFSet.prod C δ) (A := H)
-    (R := fun i ξ ↦ ∃ O' ∈ C, ∃ α ∈ δ, i = ZFSet.pair O' α ∧ ∃ W ∈ reals V, ZFSet.pair ξ W ∈ f ∧
+    (R := fun i ξ ↦ ∃ O' ∈ C, ∃ α ∈ δ, i = ZFSet.pair O' α ∧ ∃ W ∈ realsIn V, ZFSet.pair ξ W ∈ f ∧
       Below V k I O' α W) (prod_mem hC hδV)
     (isCountableIn_prod hC hδV hCc (isCountableIn_of_mem_aleph1In hδ)) hH
     (by unfold Below At In; zfdef) (fun γ hγ ↦ by

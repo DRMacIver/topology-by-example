@@ -35,26 +35,23 @@ open Set
 namespace TopologyByExample.TrivialGluing
 
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.FilterMiller
-open TopologyByExample.TrivialAutomorphisms (finite_iff st_mem_pow st_rd)
+open TopologyByExample.TrivialAutomorphisms (finite_iff ofFun st_mem_pow st_rd)
 open TopologyByExample.Forcing (zfNat_mem_iff)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet.{u}}
-
-/-- The map on sets of natural numbers given by a function between sets of subsets of `ω`. -/
-@[expose] noncomputable def mapOf (F : ZFSet.{u}) (c : Set ℕ) : Set ℕ := rd ℕ (apply F (st c))
 
 /-- The one-to-one partial function `X` induces the function `F` on those subsets of its domain
 which are in `N`. -/
 @[expose] def InducesOn (N : Set ZFSet.{u}) (F : ZFSet.{u}) (X : Set (ℕ × ℕ)) : Prop :=
   PartialInj X ∧
-    ∀ c, Real N c → (∀ l ∈ c, ∃ j, (l, j) ∈ X) → image X c =* mapOf F c
+    ∀ c, Real N c → (∀ l ∈ c, ∃ j, (l, j) ∈ X) → image X c =* ofFun F c
 
 /-- The restriction of `Φ` to the model `W` is induced by relations in `W` with finite rows on the
 subsets of densely many infinite sets. -/
 @[expose] def LocallyInduced (W : Set ZFSet.{u}) [TransitiveModel W] (Φ : ZFSet.{u}) : Prop :=
   ∀ c : Set ℕ, Real W c → c.Infinite → ∃ b g, Real W b ∧ b ⊆ c ∧ b.Infinite ∧ Real W g ∧
     (∀ l, {j | (l, j) ∈ g}.Finite) ∧ ∀ d, Real W d → d ⊆ b →
-      image g d =* mapOf (TrivialAutomorphisms.below W Φ) d
+      image g d =* ofFun (TrivialAutomorphisms.below W Φ) d
 
 private theorem eventually_iff {P : ZFSet.{u} → Prop} :
     (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → P n) ↔ {n : ℕ | ¬ P (zfNat n)}.Finite := by
@@ -80,15 +77,15 @@ include hF
 theorem pair_mem {c : Set ℕ} (hc : Real N c) : ZFSet.pair (st c) (apply F (st c)) ∈ F :=
   pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ st_mem_pow hc)
 
-theorem rd_eq_mapOf {x y : ZFSet.{u}} (hx : x ⊆ ZFSet.omega) (h : ZFSet.pair x y ∈ F) :
-    rd ℕ y = mapOf F (rd ℕ x) := by
-  rw [mapOf, st_rd hx, apply_eq_of_mem (isFunction_of_isFunc hF) h]
+theorem rd_eq_ofFun {x y : ZFSet.{u}} (hx : x ⊆ ZFSet.omega) (h : ZFSet.pair x y ∈ F) :
+    rd ℕ y = ofFun F (rd ℕ x) := by
+  rw [ofFun, st_rd hx, apply_eq_of_mem (isFunction_of_isFunc hF) h]
 
 theorem apply_mem {c : Set ℕ} (hc : Real N c) :
     apply F (st c) ∈ powersetIn N ZFSet.omega :=
   apply_mem_codomain hF (st_mem_pow hc)
 
-private theorem real_mapOf {c : Set ℕ} (hc : Real N c) : Real N (mapOf F c) :=
+private theorem real_ofFun {c : Set ℕ} (hc : Real N c) : Real N (ofFun F c) :=
   real_rd ((mem_powersetIn omega_mem).mp (apply_mem hF hc)).1
 
 /-- A set in `N` contains the codes of the partial functions which induce `F` on their domains. -/
@@ -135,7 +132,7 @@ private theorem exists_family (hFN : F ∈ N) : ∃ W ∈ N, ∀ X : Set (ℕ ×
     refine ⟨h4, fun y hy z hz hyz hyX ↦
       (hfin (A := image X (rd ℕ y)) (B := rd ℕ z)).mpr ?_⟩
     have hy' := (mem_powersetIn omega_mem).mp hy
-    rw [rd_eq_mapOf hF hy'.2 hyz]
+    rw [rd_eq_ofFun hF hy'.2 hyz]
     exact h5 _ (real_rd hy'.1) hyX
 
 end Function
@@ -144,17 +141,17 @@ end Function
 numbers in `N`, their intersections and finiteness, and is onto, modulo finite sets. -/
 theorem mapOf_spec (hF : ZFSet.IsFunc (powersetIn N ZFSet.omega) (powersetIn N ZFSet.omega) F)
     (hL : LiftsAut (powersetIn N ZFSet.omega) ZFSet.omega F) :
-    (∀ A, Real N A → Real N (mapOf F A)) ∧
-    (∀ A, Real N A → ∀ B, Real N B → mapOf F (A ∩ B) =* mapOf F A ∩ mapOf F B) ∧
-    (∀ A, Real N A → ((mapOf F A).Finite ↔ A.Finite)) ∧
-    ∀ E, Real N E → ∃ C, Real N C ∧ mapOf F C =* E := by
+    (∀ A, Real N A → Real N (ofFun F A)) ∧
+    (∀ A, Real N A → ∀ B, Real N B → ofFun F (A ∩ B) =* ofFun F A ∩ ofFun F B) ∧
+    (∀ A, Real N A → ((ofFun F A).Finite ↔ A.Finite)) ∧
+    ∀ E, Real N E → ∃ C, Real N C ∧ ofFun F C =* E := by
   obtain ⟨hL1, -, hL3, hL4⟩ := hL
   have hr (c : Set ℕ) (n : ℕ) : zfNat.{u} n ∈ st c ↔ n ∈ c := en_mem_st
   have hfin (x : ZFSet.{u}) : (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → n ∉ x) ↔
       (rd ℕ x).Finite := by
     refine eventually_iff.trans (Iff.of_eq (congrArg Set.Finite (Set.ext fun n ↦ ?_)))
     exact not_not
-  refine ⟨fun A hA ↦ real_mapOf hF hA, fun A hA B hB ↦ ?_, fun A hA ↦ ?_, fun E hE ↦ ?_⟩
+  refine ⟨fun A hA ↦ real_ofFun hF hA, fun A hA B hB ↦ ?_, fun A hA ↦ ?_, fun E hE ↦ ?_⟩
   · have hAB : Real N (A ∩ B) := STerm.real (.inter (.const hA) (.const hB))
     refine (finite_iff fun n ↦ Iff.rfl).mp ((hL1 _ (st_mem_pow hA) _ (st_mem_pow hB) _
       (st_mem_pow hAB) _ (apply_mem hF hA) _ (apply_mem hF hB) _ (apply_mem hF hAB) (pair_mem hF hA)
@@ -167,7 +164,7 @@ theorem mapOf_spec (hF : ZFSet.IsFunc (powersetIn N ZFSet.omega) (powersetIn N Z
   · obtain ⟨x, hx, x', -, hxx, h1⟩ := hL4 _ (st_mem_pow hE)
     have hx' := (mem_powersetIn omega_mem).mp hx
     refine ⟨rd ℕ x, real_rd hx'.1, ?_⟩
-    rw [← rd_eq_mapOf hF hx'.2 hxx]
+    rw [← rd_eq_ofFun hF hx'.2 hxx]
     exact (finite_iff fun n ↦ by rw [hr]; rfl).mp h1
 
 /-- **Locally induced automorphisms are induced.** Let the function `F` in `N` lift an automorphism
@@ -217,7 +214,7 @@ theorem exists_inducesMap (hFN : F ∈ N)
       exact ⟨m, hm, (hGm m n).mp h1⟩
     · rintro ⟨m, hm, h1⟩
       exact ⟨_, hm, (hGm m n).mpr h1⟩
-    · rw [rd_eq_mapOf hF hx'.2 hxx]
+    · rw [rd_eq_ofFun hF hx'.2 hxx]
       exact hH _ (real_rd hx'.1)
 
 /-- If each automorphism in `N` of the sets of natural numbers modulo finite sets is induced by

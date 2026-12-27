@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 public import TopologyByExample.Forcing.Cardinals.CountableSubsets
 public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 public import TopologyByExample.Forcing.Cardinals.Powerset
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Cohen.Inclusion
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.MartinAxiom.Statement
@@ -35,19 +36,8 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {A B f x y : ZFSet.{u}}
 
-/-- The bound used for sets of possible restrictions below a stage of ω₂. -/
-abbrev Small (M : Set ZFSet.{u}) [TransitiveModel M] (A : ZFSet.{u}) :=
-  HasInjectionIn M A (aleph1In M)
-
-/-- Images of small sets under internal functions are small. -/
-theorem Small.range (ha : Small M A) (haM : A ∈ M) (hf : f ∈ M)
-    (h : ZFSet.IsFunc A B f) : Small M (ran f) :=
-  hasInjectionIn_trans (ran_mem hf) haM aleph1In_mem (hasInjectionIn_ran_of_func haM hf h) ha
-
-/-- Inclusion of a countable set in the small sets. -/
-theorem small_of_countable (ha : A ∈ M) (hc : IsCountableIn M A) : Small M A :=
-  hasInjectionIn_trans ha omega_mem aleph1In_mem hc
-    (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
+/-- The set `A` has size at most `ℵ₁` in the model `M`. -/
+abbrev Small (M : Set ZFSet.{u}) [TransitiveModel M] (A : ZFSet.{u}) : Prop := SmallIn M A
 
 /-- A value of a total internal function occurs in its graph. -/
 theorem graph (hf : ZFSet.IsFunc A B f) (hx : x ∈ A) : ZFSet.pair x (apply f x) ∈ f :=
@@ -62,8 +52,8 @@ theorem range_iff (hf : ZFSet.IsFunc A B f) :
     ⟨x, he ▸ pair_apply_mem_of_isFunc hf hx⟩⟩
 
 /-- Cardinality bound for the set of internal sequences from a small set. -/
-theorem Small.sequences (h : Small M A) (ha : A ∈ M) (hCH : CHIn M) :
-    Small M (funsIn M ZFSet.omega A) := by
+theorem smallIn_sequences (h : SmallIn M A) (ha : A ∈ M) (hCH : CHIn M) :
+    SmallIn M (funsIn M ZFSet.omega A) := by
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
   have hP := powersetIn_mem hω
   have hA := hasInjectionIn_trans ha aleph1In_mem hP h (hasInjectionIn_cardSuccIn_powersetIn hω)
@@ -101,8 +91,8 @@ theorem definable_range : Definable2 M (fun S g ↦ ran g = S) := by
     fun ⟨a, ha⟩ ↦ ⟨a, ht (dom_mem (hρ 1)) (mem_dom.mpr ⟨z, ha⟩), ha⟩⟩
 
 /-- In a model of CH a set of size at most ℵ₁ has at most ℵ₁ countable subsets. -/
-theorem Small.countable_subsets (h : Small M A) (ha : A ∈ M) (hCH : CHIn M) :
-    Small M (cntSubsetsIn M A) := by
+theorem smallIn_countable_subsets (h : SmallIn M A) (ha : A ∈ M) (hCH : CHIn M) :
+    SmallIn M (cntSubsetsIn M A) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hf := funsIn_mem hw ha
   have he : (∅ : ZFSet.{u}) ∈ M := empty_mem M
@@ -117,8 +107,12 @@ theorem Small.countable_subsets (h : Small M A) (ha : A ∈ M) (hCH : CHIn M) :
     obtain ⟨g, hg, he⟩ := exists_funsIn_ran_eq_of_isCountableIn hSM ha hSub hCnt hs'
     exact ⟨g, ZFSet.mem_union.mpr (.inl hg), he⟩)
   refine hasInjectionIn_trans hs hu aleph1In_mem ⟨g, hg, hgf, ?_⟩
-    (hasInjectionIn_union_aleph1 hf (singleton_mem he) (h.sequences ha hCH)
-      (small_of_countable (singleton_mem he) (isCountableIn_singleton he)))
+    (hasInjectionIn_union_aleph1 hf (singleton_mem he) (smallIn_sequences h ha hCH)
+      (smallIn_of_isCountableIn (singleton_mem he) (isCountableIn_singleton he)))
   exact fun _ _ _ _ _ _ hx hy ↦ (hgr _ _ hx).symm.trans (hgr _ _ hy)
+
+/-- The size of the set of countable subsets, for a set of size at most `ℵ₁`. -/
+theorem Small.countable_subsets (h : Small M A) (ha : A ∈ M) (hCH : CHIn M) :
+    Small M (cntSubsetsIn M A) := smallIn_countable_subsets h ha hCH
 
 end TopologyByExample.Forcing.CohenSymmetry

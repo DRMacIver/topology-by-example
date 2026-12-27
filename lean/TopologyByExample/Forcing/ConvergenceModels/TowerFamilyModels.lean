@@ -185,7 +185,7 @@ theorem realised_random_martin_towerFamily :
   have hcG := randomAleph2_continuum V hG hc.2
   exact ⟨_, (InvariantValues.of_randomMartin h).holds_withoutTree
     (continuumEqAleph2In_implies_not_chIn hcG) (iff_of_false Bool.false_ne_true
-      (not_not_intro ((randomAleph2_power_iff V hG hc.2).mpr (hc.power_iff.mpr hp))))
+      (not_not_intro ((randomAleph2_power_iff V hG hc.2).mpr ((power_iff_of_continuum hc).mpr hp))))
     h.souslin h.qSet, hcG,
     (keepsCardinals_of_ccc V _ (randomPoset_hasCCC _ _) hG).largeTowerFamilyIn htc hCH hcG.2⟩
 
@@ -217,7 +217,7 @@ theorem cohenAleph2_cardinals (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
   obtain ⟨e, he, hei⟩ := hasInjectionIn_trans hF (funsIn_mem h1 h2) h2
     (hasInjectionIn_funsIn_of_codomain h1 hA h2
       (antichains_card_le _ hccc (cohenAleph2_card_le M) hc.2))
-    (hasInjectionIn_funsIn_aleph1_aleph2_of_pow1To2 (hc.power_iff.mpr hp))
+    (hasInjectionIn_funsIn_aleph1_aleph2_of_pow1To2 ((power_iff_of_continuum hc).mpr hp))
   have hle' : HasInjectionIn N (powersetIn N (aleph1In N)) (aleph2In N) := by
     rw [h1e, h2e]
     exact hasInjectionIn_trans (powersetIn_mem (hs h1)) (hs hF) (hs h2)

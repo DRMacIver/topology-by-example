@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.CompactPoints.OneStep
 public import TopologyByExample.Forcing.FarRelationRows.GuessForm
 
@@ -123,7 +124,8 @@ theorem pure_afterF : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ AfterF hΨ 
   rcases i with _ | _ | i <;> rfl
 
 /-- **The meaning of the formula.** -/
-theorem afterF_iff (N : CTM.{u}) (hpw : PowerLe N.carrier) {p C : ZFSet.{u}} (hp : p ∈ N.carrier)
+theorem afterF_iff (N : CTM.{u}) (hpw : PowerOneLeTwoIn N.carrier) {p C : ZFSet.{u}}
+    (hp : p ∈ N.carrier)
     (hC : C ∈ N.carrier) :
     AfterF hΨ N.carrier (ZFSet.pair (ZFSet.pair (aleph1In N.carrier) p) C) ↔
       ∃ Q : ForcingPoset N.carrier, GoodPoset N Q ∧ ∀ H (hH : IsGeneric Q H),
@@ -199,7 +201,7 @@ variable {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
 
 /-- **The iterand makes `Ψ` true** if some poset of small conditions does so. -/
 theorem choiceAt_of_poset (hcc : HasAleph2CC M.carrier P)
-    (hPs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerLe (M.extend P hG).carrier)
+    (hPs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerOneLeTwoIn (M.extend P hG).carrier)
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier)
     (h2 : aleph2In (M.extend P hG).carrier = aleph2In M.carrier)
     (Q : ForcingPoset (M.extend P hG).carrier)

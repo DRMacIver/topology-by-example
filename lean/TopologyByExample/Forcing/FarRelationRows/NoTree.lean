@@ -84,9 +84,9 @@ theorem succ_succ_mem_thirds {α : ZFSet.{u}}
 theorem exists_free_stage {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∉ limits M ∧ β ∉ nexts M ∧ β ∉ thirds M := by
   have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have h1 := succ_mem hα
-  have h2 := succ_mem h1
-  have h3 := succ_mem h2
+  have h1 := insert_self_mem_aleph2In hα
+  have h2 := insert_self_mem_aleph2In h1
+  have h3 := insert_self_mem_aleph2In h2
   exact ⟨_, h3, (hsub _).trans ((hsub _).trans (hsub _)), succ_notMem_limits, fun h ↦
     noLast_succ _ ((succ_mem_nexts h3).mp h), fun h ↦
       noLast_succ _ ((succ_succ_mem_thirds h3).mp h)⟩
@@ -234,9 +234,9 @@ theorem noSouslinTree_withTree {G : Set ZFSet.{u}}
       (hasInjectionIn_of_subset (empty_mem _) (ZFSet.empty_subset _))
     obtain ⟨-, -, -, h⟩ := hQ β hβ
     exact h
-  have hs1 := succ_mem hα
-  have hs2 := succ_mem hs1
-  have hs3 := succ_mem hs2
+  have hs1 := insert_self_mem_aleph2In hα
+  have hs2 := insert_self_mem_aleph2In hs1
+  have hs3 := insert_self_mem_aleph2In hs2
   have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
   have hle2 := (hsub α).trans (hsub (insert α α))
   obtain ⟨hcc, hs, hpw, -, h1, h2⟩ := stage_facts hAll hGCH hS hs2 (generic_upTo hG hs2)

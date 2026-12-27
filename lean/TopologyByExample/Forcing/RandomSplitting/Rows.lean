@@ -88,7 +88,7 @@ theorem exists_random_noPartition_supportedSplitting (power : Bool) :
   have hR := randomAleph2_profile W hG hc.2 hS
   have hd' := (randomPoset_dominatingNumberEqAleph1In_iff W _ _ hG).mpr hd
   have hpow : ¬ PowerAleph1EqContinuumIn (W.extend _ hG).carrier := fun h ↦
-    hp (hc.power_iff.mp ((randomAleph2_power_iff W hG hc.2).mp h))
+    hp ((power_iff_of_continuum hc).mp ((randomAleph2_power_iff W hG hc.2).mp h))
   have hP : ¬ ClosedPartitionIn (W.extend _ hG).carrier :=
     randomPoset_not_closedPartitionIn_of_avoiding W _ _ hA hG
   have hW : (withTree true true false false false true false false).Holds

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Equality
 public import TopologyByExample.Forcing.Poset.Generic
 
 /-!
@@ -33,13 +34,8 @@ variable {V W U : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 /-- The data of a forcing order determine it. -/
 @[ext]
 theorem ext {R S : ForcingPoset V} (hP : R.P = S.P) (hl : R.le = S.le)
-    (ho : R.one = S.one) : R = S := by
-  cases R
-  cases S
-  cases hP
-  cases hl
-  cases ho
-  rfl
+    (ho : R.one = S.one) : R = S :=
+  ext_fields hP hl ho
 
 /-- Regard the ground order as an order in a larger model. -/
 def lift {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]

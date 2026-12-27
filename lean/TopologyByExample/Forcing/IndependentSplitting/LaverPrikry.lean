@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.HechlerQSet.Poset
 public import TopologyByExample.Forcing.IndependentSplitting.Extension
 public import TopologyByExample.Forcing.IndependentSplitting.Limits
 public import TopologyByExample.Forcing.IndependentSplitting.ModelTrace
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
@@ -41,16 +42,12 @@ open Forcing Forcing.TransitiveModel Forcing.Hechler Forcing.Avoid CccPrecaliber
 variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
   {J F O Y e h φ ψ s t w : ZFSet.{u}} {H : Set ZFSet.{u}}
 
-/-- The section of an assignment at a finite sequence. -/
-noncomputable def sec (φ w : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun k ↦ ZFSet.pair w k ∈ φ) ZFSet.omega
-
 /-- The set `F` consists of the assignments of members of the ideal `J` to the finite
 sequences. -/
 structure IsAssignments (N : Set ZFSet.{u}) [TransitiveModel N] (J F : ZFSet.{u}) : Prop where
   mem : F ∈ N
   ideal_mem : J ∈ N
-  mem_iff : ∀ φ, φ ∈ F ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod FS ZFSet.omega ∧ ∀ w ∈ FS.{u}, sec φ w ∈ J
+  mem_iff : ∀ φ, φ ∈ F ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod FS ZFSet.omega ∧ ∀ w ∈ FS.{u}, natSection φ w ∈ J
   down : ∀ X ∈ J, ∀ Z ∈ N, Z ⊆ X → Z ∈ J
   union : ∀ X ∈ J, ∀ Z ∈ J, X ∪ Z ∈ J
   empty : ∅ ∈ J
@@ -109,8 +106,8 @@ namespace IsAssignments
 /-- The assignments include the empty one. -/
 theorem empty_mem (hF : IsAssignments N J F) : ∅ ∈ F := by
   refine (hF.mem_iff _).mpr ⟨TransitiveModel.empty_mem N, ZFSet.empty_subset _, fun w _ ↦ ?_⟩
-  have : sec ∅ w = ∅ := (ZFSet.eq_empty _).mpr fun k hk ↦
-    ZFSet.notMem_empty _ (ZFSet.mem_sep.mp hk).2
+  have : natSection ∅ w = ∅ := (ZFSet.eq_empty _).mpr fun k hk ↦
+    ZFSet.notMem_empty _ (mem_natSection.mp hk).2
   exact this.symm ▸ hF.empty
 
 theorem union_mem (hF : IsAssignments N J F) (hφ : φ ∈ F) (hψ : ψ ∈ F) : φ ∪ ψ ∈ F := by
@@ -118,9 +115,9 @@ theorem union_mem (hF : IsAssignments N J F) (hφ : φ ∈ F) (hψ : ψ ∈ F) :
   obtain ⟨h4, h5, h6⟩ := (hF.mem_iff ψ).mp hψ
   refine (hF.mem_iff _).mpr ⟨TransitiveModel.union_mem h1 h4,
     fun z hz ↦ (ZFSet.mem_union.mp hz).elim (h2 ·) (h5 ·), fun w hw ↦ ?_⟩
-  have : sec (φ ∪ ψ) w = sec φ w ∪ sec ψ w := by
+  have : natSection (φ ∪ ψ) w = natSection φ w ∪ natSection ψ w := by
     ext k
-    simp only [sec, ZFSet.mem_sep, ZFSet.mem_union]
+    simp only [mem_natSection, ZFSet.mem_union]
     tauto
   exact this ▸ hF.union _ (h3 w hw) _ (h6 w hw)
 

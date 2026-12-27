@@ -45,7 +45,7 @@ theorem rnd_pureDelta0_memPullback :
         ∀ j ∈ dom (ρ 0), ∀ i ∈ n, ∀ x ∈ ran (ρ 3),
           ZFSet.pair j x ∈ ρ 4 → ZFSet.pair i x ∈ ρ 3 →
           ∀ b ∈ ρ 5, ZFSet.pair j b ∈ ρ 0 → ZFSet.pair i b ∈ t) :=
-  PureDelta0.ball 1 (PureDelta0.bex 3 ((rnd_pureDelta0_domEq 0 1).and
+  PureDelta0.ball 1 (PureDelta0.bex 3 ((pureDelta0_dom_eq 0 1).and
     (PureDelta0.ball_dom 2 (PureDelta0.ball 2 (PureDelta0.ball_ran 7
       ((PureDelta0.pair_mem 2 0 9).imp ((PureDelta0.pair_mem 1 0 8).imp
         (PureDelta0.ball 10 ((PureDelta0.pair_mem 3 0 6).imp
@@ -211,7 +211,7 @@ theorem rndNullAvoid_dense_mem {κ π α Φ : ZFSet.{u}}
     let shCompl : ℕ → ℕ := fun i => match i with
       | 0 => 12 | 1 => 8 | 2 => 6 | 3 => 0 | 4 => 2 | _ => 1
     let partB := PureDelta0.bex 2 (PureDelta0.bex 9 ((PureDelta0.ball 5
-      ((rnd_pureDelta0_domEq 0 2).imp
+      ((pureDelta0_dom_eq 0 2).imp
         (((PureDelta0.mem 0 1).and (hasLe 4 3 0 7 8 9)).or
          ((PureDelta0.mem 0 1).not.and (allInc 4 3 0 7 8 10 9))))).and
       (PureDelta0.bex 4 ((PureDelta0.isSucc 3 0).and (rnd_pureDelta0_complInj.reindex

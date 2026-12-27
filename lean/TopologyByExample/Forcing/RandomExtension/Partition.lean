@@ -183,11 +183,11 @@ private def Escape (ρ : ℕ → ZFSet.{u}) : Prop :=
 
 private theorem pureDelta0_escape : PureDelta0 (Escape.{u}) := by
   refine PureDelta0.and ((PureDelta0.isFunc 4 5 0).and (PureDelta0.ball 3 (PureDelta0.ball_pair 0
-    (PureDelta0.ball 9 (PureDelta0.bex 1 ((rnd_pureDelta0_domEq 0 1).and
+    (PureDelta0.ball 9 (PureDelta0.bex 1 ((pureDelta0_dom_eq 0 1).and
       (pureDelta0_follows 5 3 0))))))) (((PureDelta0.isFunc 6 5 1).and
     (pureDelta0_follows 0 8 1)).and ((PureDelta0.isFunc 6 5 2).and (PureDelta0.and ?_ ?_)))
   · exact (PureDelta0.ball 6 (PureDelta0.bex 8 ((PureDelta0.subset 0 3).and (PureDelta0.bex 9
-      ((rnd_pureDelta0_domEq 0 2).and (PureDelta0.pair_mem 1 0 12)))))).and
+      ((pureDelta0_dom_eq 0 2).and (PureDelta0.pair_mem 1 0 12)))))).and
       (PureDelta0.ball 7 ((PureDelta0.subset 0 2).imp (PureDelta0.ball 8
         ((PureDelta0.pair_mem 1 0 11).imp (PureDelta0.subset 0 4)))))
   · exact PureDelta0.ball_ran 10 (PureDelta0.ball 8 ((PureDelta0.subset 0 4).imp

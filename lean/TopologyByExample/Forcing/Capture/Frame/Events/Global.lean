@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Agreement
 public import TopologyByExample.Forcing.Capture.Frame.Events.Represent
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 
 /-!
 # A single representative in every generic extension
@@ -30,28 +31,6 @@ open TransitiveModel CaptureVertices CaptureTraces
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {M : CTM.{u}} {T B D E F H K p q r t : ZFSet.{u}}
 variable {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-
-/-- Thin a dense family of local witnesses to countably many. -/
-theorem pieces {R : ZFSet.{u} → Prop} (hc : HasCCC M.carrier P)
-    (hd : Definable1 M.carrier R)
-    (hdown : ∀ p q, P.Le q p → R p → R q)
-    (h : ∀ G, IsGeneric P G → ∃ p ∈ G, R p) :
-    ∃ D ∈ M.carrier, D ⊆ P.P ∧ IsCountableIn M.carrier D ∧
-      (∀ p ∈ D, R p) ∧ ∀ G, IsGeneric P G → ∃ p ∈ D, p ∈ G := by
-  have hv := sep_mem_of_definable hd P.P_mem
-  obtain ⟨D, hd, hs, hh⟩ := exists_max_antichain_in_subset P hv ZFSet.sep_subset
-  obtain ⟨hdv, ha⟩ := (mem_antichainsIn P).mp hd
-  refine ⟨_, hdv, ha.1, hc _ hdv ha, fun _ h ↦ (ZFSet.mem_sep.mp (hs h)).2, fun G hg ↦ ?_⟩
-  have he : Definable1 M.carrier fun q ↦ ∃ p ∈ D, P.Le q p := by zfdef [definable_le P]
-  obtain ⟨q, hq, ⟨p, hp, hqp⟩, -⟩ := hg.meets_definable_denseBelow hg.one_mem he
-    fun u hu _ ↦ by
-      obtain ⟨H, hH, hu'⟩ := exists_generic M P hu
-      obtain ⟨v, hv, hr⟩ := h H hH
-      obtain ⟨w, hw, hwu, hwv⟩ := hH.directed hu' hv
-      obtain ⟨d, hd, r, hr, hrw, hrd⟩ := hh w
-        (ZFSet.mem_sep.mpr ⟨hH.subset hw, hdown _ _ hwv hr⟩)
-      exact ⟨_, hr, hrw.trans hwu, _, hd, hrd⟩
-  exact ⟨_, hp, hg.upward hq (ha.1 hp) hqp⟩
 
 /-- Forcing equality below the top is equivalent to equality in all extensions. -/
 theorem same_iff (ht : T ∈ M.carrier) (he : Code P T E) (hf : Code P T F) :
@@ -86,7 +65,7 @@ theorem Named.represent (he : Named P T K E) (hc : HasCCC M.carrier P)
   have hE := he.mem
   have hd : Definable1 M.carrier fun p ↦ ∃ F ∈ B, Same P T E F p := by
     zfdef [def_same P hb.domain]
-  obtain ⟨D, hd, hs, hcnt, ha, hm⟩ := pieces hc hd
+  obtain ⟨D, hd, hs, hcnt, ha, hm⟩ := HasCCC.exists_countable_deciding hc hd
     (fun _ _ h ⟨F, hf, hh⟩ ↦ ⟨_, hf, Same.mono hh h⟩) fun G hg ↦ by
       obtain ⟨F, hf, heq⟩ := h.represent hb hc hg (he.test _ hg)
       obtain ⟨p, hp, hh⟩ := same_of_eq hb.domain he.toCode (h.code hb hf) hg heq.symm

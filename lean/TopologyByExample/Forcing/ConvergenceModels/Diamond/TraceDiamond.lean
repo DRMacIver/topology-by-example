@@ -380,7 +380,7 @@ theorem false (hTr : ∀ γ (hγ : γ ∈ κ), x ⊆ γ → ∀ K (hK : IsGeneri
       exact ZFSet.mem_pairSep.mpr ⟨_, ZFSet.pair_mem_prod.mpr ⟨hl, hm⟩, _,
         ZFSet.pair_mem_prod.mpr ⟨ht, hv⟩, rfl, l, hl, m, hm, rfl, t, ht, v, hv, rfl, h⟩
   have hwN : ZFSet.omega ∈ N := omega_in hm hB.has
-  have hZN : Z ⊆ N := hm.countable_subset (prod_in hm hwN hwN)
+  have hZN : Z ⊆ N := hm.countable_subset (Model.prod_mem hm hwN hwN)
     (isCountableIn_prod hw hw (isCountableIn_omega) (isCountableIn_omega))
   -- The generic condition of the stage `x`.
   obtain ⟨hPx, hLx, hpow⟩ := csIter_reflect_stage S hm.mem hm.regular hκ hB.power

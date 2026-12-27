@@ -98,17 +98,6 @@ private theorem compat (hT : T ∈ N) {F F' : ZFSet.{u}} (hF : F ∈ discs N T) 
   exact ⟨F ∪ F', hc, (le_iff hT).mpr ⟨hc, hF, fun x hx ↦ ZFSet.mem_union.mpr (.inl hx)⟩,
     (le_iff hT).mpr ⟨hc, hF', fun x hx ↦ ZFSet.mem_union.mpr (.inr hx)⟩⟩
 
-/-- The points of a finite set of pairs form a finite set. -/
-private theorem finite_points {F : ZFSet.{u}} (hF : {p | p ∈ F}.Finite) :
-    {x | ∃ n, ZFSet.pair x n ∈ F}.Finite := by
-  classical
-  refine (hF.image fun p ↦ Classical.epsilon fun a ↦ ∃ n, p = ZFSet.pair a n).subset ?_
-  rintro a ⟨n, ha⟩
-  refine ⟨_, ha, ?_⟩
-  obtain ⟨m, hm⟩ := Classical.epsilon_spec
-    (p := fun a' ↦ ∃ m, ZFSet.pair a n = ZFSet.pair a' m) ⟨a, n, rfl⟩
-  exact (ZFSet.pair_inj.mp hm).1.symm
-
 /-- The poset is ccc. -/
 private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (discPoset hT) := by
   intro 𝒜 h𝒜 hAa
@@ -140,7 +129,8 @@ private theorem hasCCC (hT : T ∈ N) (h : IsDenseSystemIn N T) : HasCCC N (disc
       exact ⟨hc, h₁, _, hic hc, hip hc, n, h₂, hn⟩
   have hDf {c : ZFSet.{u}} (hc : c ∈ aleph1In N) : ∃ G ∈ finSubsetsIn N (aleph1In N),
       ∀ x, x ∈ G ↔ ZFSet.pair c x ∈ D := by
-    obtain ⟨G, hG, hGm⟩ := hΦ.exists_eq (finite_points (mem_discs.mp (hic hc)).2.1) fun x ⟨n, hn⟩ ↦
+    obtain ⟨G, hG, hGm⟩ :=
+      hΦ.exists_eq (finite_setOf_pair_mem (mem_discs.mp (hic hc)).2.1) fun x ⟨n, hn⟩ ↦
       (ZFSet.pair_mem_prod.mp ((mem_discs.mp (hic hc)).1 hn)).1
     exact ⟨G, hG, fun x ↦ (hGm x).trans (hDm hc).symm⟩
   have hu : ∀ β ∈ aleph1In N, ∃ c ∈ aleph1In N, β ∈ c := fun β hβ ↦
@@ -322,7 +312,7 @@ theorem not_existsDenseSystemIn_of_martinAxiomAleph1In (hMA : MartinAxiomAleph1I
     (R := fun γ F ↦ ∃ x ∈ aleph1In N, γ ∈ x ∧ ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair x n ∈ F)
     (by unfold Definable2; zfdef) fun γ hγ F hF ↦ by
       obtain ⟨hFs, hFf, hFd⟩ := mem_discs.mp hF
-      have hK := finite_points hFf
+      have hK := finite_setOf_pair_mem hFf
       have hKW : ∀ x ∈ {x | ∃ n, ZFSet.pair x n ∈ F}, x ∈ aleph1In N := fun x ⟨n, hn⟩ ↦
         (ZFSet.pair_mem_prod.mp (hFs hn)).1
       obtain ⟨b, hb, hbK⟩ := exists_aleph1In_above_finite (M := N) (hK.insert γ) (by

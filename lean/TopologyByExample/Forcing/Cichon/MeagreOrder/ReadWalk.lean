@@ -30,7 +30,7 @@ variable {B : Type u} [CompleteBooleanAlgebra B]
 
 theorem blocks_named (f : RealName B) : Code.Named (fun w => blocks (real w f)) := by
   intro n s
-  refine Represented.ex fun i => (Represented.const _).conj ?_
+  refine Represented.some fun i => (Represented.const _).conj ?_
   exact (readable_capacity (f := fun w => real w f) (fun j => readable_read (f j)) i).test
     fun m => ∀ j, i ≤ j → j < m → ∃ h : j < s.length, s[j] = 0
 

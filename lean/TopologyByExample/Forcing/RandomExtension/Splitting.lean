@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Cohen.Covering
 public import TopologyByExample.Forcing.Cohen.Luzin
 public import TopologyByExample.Forcing.Cohen.Reals
 public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PPoint.Chain
 
@@ -156,21 +157,6 @@ theorem exists_nullCode_of_eventually_const {A b : ZFSet.{u}} (hA : A ∈ M)
       | exact h01 (e2.trans e1.symm)
       | exact h01 (e1.trans e2.symm)
 
-/-- The places where a binary sequence takes the value one. -/
-@[expose] def ones (x : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun n ↦ ZFSet.pair n (zfNat 1) ∈ x) ZFSet.omega
-
-theorem mem_ones {x n : ZFSet.{u}} :
-    n ∈ ones x ↔ n ∈ ZFSet.omega ∧ ZFSet.pair n (zfNat 1) ∈ x :=
-  ZFSet.mem_sep
-
-theorem ones_mem {x : ZFSet.{u}} (hx : x ∈ M) : ones x ∈ M := by
-  have hD := (PureDelta0.pair_mem 0 1 2).toDefinable1 (M := M) [zfNat.{u} 1, x]
-    (by simp [hx, trans omega_mem (zfNat_mem_omega 1)])
-  exact sep_mem_of_definable (hD.of_iff fun _ _ ↦ by
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-    omega_mem
-
 theorem definable2_eq_ones :
     Definable2 M (fun B x ↦ ∀ n ∈ ZFSet.omega, n ∈ B ↔ ZFSet.pair n (zfNat.{u} 1) ∈ x) := by
   have hraw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
@@ -239,23 +225,23 @@ theorem existsSierpinskiSetIn_implies_splittingNumberEqAleph1In
     hxn (ZFSet.mem_union.mpr (.inl (ZFSet.mem_sep.mpr ⟨hxS, h⟩)))
   have hxd : ¬ InNullCode x d := fun h ↦
     hxn (ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr ⟨hxS, h⟩)))
-  have hin : IsInfiniteSubOmega (A ∩ ones x) := by
+  have hin : IsInfiniteSubOmega (A ∩ onesOf x) := by
     refine ⟨fun _ h ↦ hi.1 (ZFSet.mem_inter.mp h).1, fun N hN ↦ ?_⟩
     by_contra! h
     refine hxc (hc0 x hxF ⟨N, hN, fun n hn hNn ↦ ?_⟩)
     obtain ⟨b, hb, -⟩ := hxF.2 n (hi.1 hn)
     rcases eq_zero_or_one_of_mem_two (ZFSet.pair_mem_prod.mp (hxF.1 hb)).2 with rfl | rfl
     · exact hb
-    · exact (h n (ZFSet.mem_inter.mpr ⟨hn, mem_ones.mpr ⟨hi.1 hn, hb⟩⟩) hNn).elim
-  have hout : IsInfiniteSubOmega (A \ ones x) := by
+    · exact (h n (ZFSet.mem_inter.mpr ⟨hn, mem_onesOf.mpr ⟨hi.1 hn, hb⟩⟩) hNn).elim
+  have hout : IsInfiniteSubOmega (A \ onesOf x) := by
     refine ⟨fun _ h ↦ hi.1 (ZFSet.mem_sdiff.mp h).1, fun N hN ↦ ?_⟩
     by_contra! h
     refine hxd (hd1 x hxF ⟨N, hN, fun n hn hNn ↦ ?_⟩)
     by_contra hb
-    exact h n (ZFSet.mem_sdiff.mpr ⟨hn, fun ho ↦ hb (mem_ones.mp ho).2⟩) hNn
-  refine ⟨ones x, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hW).mpr
-    ⟨ones_mem (trans hSM hxS), ZFSet.sep_subset⟩, ⟨ZFSet.sep_subset, fun N hN ↦ ?_⟩, x, hxX,
-      fun n hn ↦ by simp only [mem_ones, hn, true_and]⟩, hin, hout⟩
+    exact h n (ZFSet.mem_sdiff.mpr ⟨hn, fun ho ↦ hb (mem_onesOf.mp ho).2⟩) hNn
+  refine ⟨onesOf x, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hW).mpr
+    ⟨onesOf_mem (trans hSM hxS), ZFSet.sep_subset⟩, ⟨ZFSet.sep_subset, fun N hN ↦ ?_⟩, x, hxX,
+      fun n hn ↦ by simp only [mem_onesOf, hn, true_and]⟩, hin, hout⟩
   obtain ⟨n, hn, hNn⟩ := hin.2 N hN
   exact ⟨n, (ZFSet.mem_inter.mp hn).2, hNn⟩
 

@@ -54,7 +54,7 @@ theorem preserving_promises : (smallD false false).Preserving.{u} := by
   have hc := hAll.continuumEqAleph2In hCH hG fun α hα ↦ ⟨α, hα, fun _ h ↦ h, fun hβ K hK ↦
     stage (supplies_promise_addsReal M hκ ho) α hβ K hK⟩
   have hn := hsl.meagreUniformityEqAleph1In hs hCH h1
-  have hP := not_closedPartitionIn_of_avoiding
+  have hP := BoundedQSet.not_closedPartitionIn_of_avoiding
     ((promiseStages_promiseSpec hκ ho).avoiding hCH hAll hG)
   exact ⟨hAll.alephNatIn_eq hCH hG, hc,
     fun _ hT hTS ↦ souslin_iteration hFD hT hTS _ (ZFSet.mem_insert _ _) G hG,
@@ -75,7 +75,7 @@ theorem preserving_promises_wide : (smallD true false).Preserving.{u} := by
   have hd := alternate_dominatingNumberEqAleph1In hCH hAll
     (supplies_promise_givesBounding M hκ ho) (supplies_wide_givesBounding M hκ ho) hG
   have hn := hAll.not_meagreUniformity hCH hG (supplies_wide_makesMeagre M hκ ho).cofinally_right
-  have hP := not_closedPartitionIn_of_avoiding
+  have hP := BoundedQSet.not_closedPartitionIn_of_avoiding
     ((promiseStages_alternate hκ ho B).avoiding hCH hAll hG)
   refine ⟨hAll.alephNatIn_eq hCH hG,
     hAll.continuumEqAleph2In hCH hG (supplies_promise_addsReal M hκ ho).cofinally_left, ?_,

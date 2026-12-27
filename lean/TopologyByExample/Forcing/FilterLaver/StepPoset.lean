@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureTower.Decode
 public import TopologyByExample.Forcing.FilterLaver.CoidealMixed
 public import TopologyByExample.Forcing.FilterLaver.StepCode
+public import TopologyByExample.Forcing.Model.Sections
 
 /-!
 # One step which prolongs a tower and fills a family
@@ -310,7 +311,7 @@ theorem isFilledIn_fillPoset {G : Set ZFSet.{u}}
   refine he ▸ isFilledIn_extend M hH (evens_mem omega_mem) evens_inf ho hv
     fun t ht htE a ha A hA ↦ ?_
   rw [sec_mixed_even (coideal_positives hs ho hv hne) hT ht htE] at hA ⊢
-  exact inter_positives hs ha hA (sec_mem hv (trans ho ha)) fun n _ ↦ mem_sec
+  exact inter_positives hs ha hA (sectionOf_mem hv (trans ho ha)) fun n _ ↦ mem_sectionOf
 
 end Mixed
 

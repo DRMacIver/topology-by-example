@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.ProperModels.Stem
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 public import TopologyByExample.Forcing.SequentialModels.Transport
@@ -70,7 +71,7 @@ theorem HasLinkedColouring.rowPreservingFor (h : HasLinkedColouring V Q) {p : ZF
   refine ⟨ZFSet.omega, hω, isCountableIn_omega, U, hU, fun H hH _ hit ξ hξ ↦ ?_⟩
   obtain ⟨n, hn, -⟩ := hcf.2 ξ hξ
   have hnω := (ZFSet.pair_mem_prod.mp (hcf.1 hn)).2
-  have hUi {i : ZFSet.{u}} : i ∈ sec U n ↔ i ∈ ZFSet.omega ∧ ∀ z ∈ Q.P, ZFSet.pair z n ∈ c →
+  have hUi {i : ZFSet.{u}} : i ∈ natSection U n ↔ i ∈ ZFSet.omega ∧ ∀ z ∈ Q.P, ZFSet.pair z n ∈ c →
       ∃ a ∈ Q.P, Q.Le a z ∧ ZFSet.pair a i ∈ D := by
     refine ZFSet.mem_sep.trans (and_congr_right fun hi ↦ pair_mem_pairSep.trans ?_)
     exact ⟨fun h z hz hzn ↦ by

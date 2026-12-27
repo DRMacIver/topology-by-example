@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 public import TopologyByExample.Forcing.Cardinals.CountableSubsets
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Cohen.Inclusion
 public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.MartinAxiom.Statement
@@ -77,8 +78,8 @@ theorem exists_closed_subset (hCH : CHIn M) (hX : X ∈ M) {R : ZFSet.{u} → ZF
     have hWX : W ⊆ X := fun x hx ↦ by
       obtain ⟨y, hy, hx⟩ := ZFSet.mem_sUnion.mp hx
       exact (mem_Y.mp (hran hy)).1.2 hx
-    have hWs : Small M W := hasInjectionIn_sUnion_of_aleph1 (ran_mem hr)
-      (small_of_countable (ran_mem hr) (isCountableIn_of_hasInjectionIn (ran_mem hr) hξM
+    have hWs : SmallIn M W := hasInjectionIn_sUnion_of_aleph1 (ran_mem hr)
+      (smallIn_of_isCountableIn (ran_mem hr) (isCountableIn_of_hasInjectionIn (ran_mem hr) hξM
         (hasInjectionIn_ran_of_func hξM hr hrf) (isCountableIn_of_mem_aleph1In hξ)))
       fun y hy ↦ (mem_Y.mp (hran hy)).2
     have hcW : cntSubsetsIn M W ∈ M := cntSubsetsIn_mem hW
@@ -94,10 +95,10 @@ theorem exists_closed_subset (hCH : CHIn M) (hX : X ∈ M) {R : ZFSet.{u} → ZF
       exact (ZFSet.pair_mem_prod.mp (hg'f.1 hs)).2
     let U := ZFSet.sUnion (ran g')
     have hU : U ∈ M := sUnion_mem (ran_mem hg')
-    have hUs : Small M U := hasInjectionIn_sUnion_of_aleph1 (ran_mem hg')
-      ((hWs.countable_subsets hW hCH).range hcW hg' hg'f) fun t ht ↦ by
+    have hUs : SmallIn M U := hasInjectionIn_sUnion_of_aleph1 (ran_mem hg')
+      (smallIn_ran (smallIn_countable_subsets hWs hW hCH) hcW hg' hg'f) fun t ht ↦ by
         have := (mem_cntSubsetsIn hX).mp (hranX ht)
-        exact small_of_countable this.1 this.2.2
+        exact smallIn_of_isCountableIn this.1 this.2.2
     refine ⟨W ∪ U, mem_Y.mpr ⟨⟨union_mem hW hU, fun x hx ↦ ?_⟩,
       hasInjectionIn_union_aleph1 hW hU hWs hUs⟩, fun j hj x hx hjx ↦ ?_⟩
     · rcases ZFSet.mem_union.mp hx with hx | hx

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Forcing.CohenEscape.Witnesses
 public import TopologyByExample.Forcing.Cohen.Gaps
@@ -90,7 +91,7 @@ theorem escape_at (hG : IsGeneric (Add M) G)
   have hd := success_definable (finSubsetsIn_mem aleph1In_mem) hR.mem hX.mem
     (trans aleph1In_mem ha) (trans omega_mem hN) hπ (trans aleph2In_mem hξ)
   obtain ⟨q, hq, n, hn, hlate, k, hk, s, hs, hsa, hrec, hbits, l, hl, hkl, ho, hz⟩ :=
-    meets_of_cofinal hG hd (extend_test hG hR hX hi hξ ha hN hf hh ht)
+    IsGeneric.meets_of_refinements hG hd (extend_test hG hR hX hi hξ ha hN hf hh ht)
   have he := hg n hn l hl q hq ((written_iff hi hn hl).mp ho) fun r hr ↦
     (written_iff hi hn (isOrdinal_omega.isTransitive _ hl hr)).mp (hz r hr)
   refine ⟨n, hn, hlate, k, hk, ⟨s, IsFiniteIn.finite

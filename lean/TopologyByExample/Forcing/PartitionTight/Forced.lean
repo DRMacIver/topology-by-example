@@ -33,7 +33,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit CreatureQSet Encodable PartitionForcing
-open ProperIteration (prod_mem_submodel)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
   {C Ω L K I T J S θ N p q r a : ZFSet.{u}} {u v w w₀ : Node} {n m : ℕ}
@@ -126,7 +125,7 @@ theorem forced_mem (A : ArithModel V θ N) (hP : Q.P ∈ N) (hl : Q.le ∈ N) (h
   have hne := A.nonempty
   have hω := A.omega
   have h1 : below w₀ ∈ N := A.nodeRel_mem (ar_below A.arithClosed w₀)
-  exact sep_mem_model A.model (prod_mem_submodel A.model hP hω) (by bdef hne)
+  exact sep_mem_model A.model (Model.prod_mem A.model hP hω) (by bdef hne)
 
 /-- The table is contained in the forced table. -/
 theorem subset_forced (hT : PosTable C Ω Q.P Q.le T p w₀) (hr : Q.Le r p) (hw : w₀ <+: w)

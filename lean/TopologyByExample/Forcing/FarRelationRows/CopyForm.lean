@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.FarRelationRows.ProperFormula
 public import TopologyByExample.Forcing.FarRelationRows.SmallCode
 
@@ -110,7 +111,8 @@ theorem copyF_iff (hX : X ∈ V) (hr : r ∈ V) (h : IsOrderOn X r) (Q : Forcing
       fun hQ ↦ (totF_iff R).mpr (h3 ((totF_iff Q).mp hQ))⟩
 
 /-- **Existence of small copies.** -/
-theorem exists_copyF (hpw : PowerLe V) (Q : ForcingPoset V) (hQ : Q.P ⊆ PartitionForcing.Small V) :
+theorem exists_copyF (hpw : PowerOneLeTwoIn V) (Q : ForcingPoset V)
+    (hQ : Q.P ⊆ PartitionForcing.Small V) :
     ∃ r ∈ V, IsOrderOn (pairs (aleph2In V)) r ∧ CopyF V r Q.P Q.le := by
   obtain ⟨r, hr, ho, π, hπ, h1, h2⟩ := exists_copy Q (code_mem_hered hpw Q hQ)
   exact ⟨r, hr, ho, (copyF_iff _ hr ho Q).mpr ⟨⟨π, hπ⟩, h1, h2⟩⟩

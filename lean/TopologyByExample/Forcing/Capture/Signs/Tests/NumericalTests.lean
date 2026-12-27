@@ -38,7 +38,7 @@ theorem indexed {m : Language.{u}}
     (h : m.Arith fun t _ (p : ℕ × ℕ) ↦ Q t (zfNat p.1) (zfNat p.2)) :
     ∃ g ∈ m.tests, ∀ t ∈ m.space, ∀ l ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega,
       row g (ZFSet.pair t n) l ↔ Q t l n := by
-  obtain ⟨R, hr, he⟩ := h.eval m.blank
+  obtain ⟨R, hr, he⟩ := h.eval m.visible_zero
   let H (p l : ZFSet.{u}) := R (unpack p).1 (ZFSet.pair l (unpack p).2)
   have a := m.alg
   have hh : Binary m.space m.tests H := by unfold H; trace_def a [hr]

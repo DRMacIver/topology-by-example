@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Basic
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.Forcing.Definability.Choice
 
@@ -27,7 +28,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureFrame
 
 open TransitiveModel CaptureVertices CaptureTraces
-open CohenSymmetry (Small)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {T G D A Y I U r : ZFSet.{u}}
 
@@ -50,18 +50,18 @@ theorem Next.mono (h : Next V T G D A) (hs : D ⊆ Y) : Next V T G Y A := by
   · exact .inr (.inr ⟨_, hc, fun _ h ↦ hs (hcs h), hh⟩)
 
 /-- The union of a small sequence of small families is small. -/
-theorem small_levels (hi : I ∈ V) (his : Small V I) (hr : r ∈ V)
-    (hf : ZFSet.IsFunc I U r) (hs : ∀ i ∈ I, Small V (apply r i)) :
-    Small V (ZFSet.sUnion (ran r)) := by
+theorem small_levels (hi : I ∈ V) (his : SmallIn V I) (hr : r ∈ V)
+    (hf : ZFSet.IsFunc I U r) (hs : ∀ i ∈ I, SmallIn V (apply r i)) :
+    SmallIn V (ZFSet.sUnion (ran r)) := by
   refine hasInjectionIn_sUnion_of_aleph1 (ran_mem hr)
-    (CohenSymmetry.Small.range his hi hr hf) fun Y hy ↦ ?_
+    (smallIn_ran his hi hr hf) fun Y hy ↦ ?_
   obtain ⟨i, h, rfl⟩ := (CohenSymmetry.range_iff hf).mp hy
   exact hs _ h
 
 /-- One application of the closure rule preserves the size bound under CH. -/
-theorem small_next (hCH : CHIn V) (ht : T ∈ V) (hg : G ∈ V) (hgs : Small V G)
-    (hd : D ∈ V) (hds : Small V D) (hy : Y ∈ V)
-    (hh : ∀ A ∈ Y, Next V T G D A) : Small V Y := by
+theorem small_next (hCH : CHIn V) (ht : T ∈ V) (hg : G ∈ V) (hgs : SmallIn V G)
+    (hd : D ∈ V) (hds : SmallIn V D) (hy : Y ∈ V)
+    (hh : ∀ A ∈ Y, Next V T G D A) : SmallIn V Y := by
   have hn : Definable2 V fun A B ↦ B = neg T A := by zfdef [def_neg, neg_mem]
   obtain ⟨f, hf, hff, he⟩ := exists_selector_of_definable hd (powersetIn_mem ht) hn
     fun A ha ↦ ⟨_, (mem_powersetIn ht).mpr ⟨neg_mem _ ht _ (trans hd ha), ZFSet.sep_subset⟩, rfl⟩
@@ -73,9 +73,9 @@ theorem small_next (hCH : CHIn V) (ht : T ∈ V) (hg : G ∈ V) (hgs : Small V G
     refine ⟨_, (mem_powersetIn (sUnion_mem hd)).mpr ⟨sUnion_mem hC, fun z hz ↦ ?_⟩, rfl⟩
     obtain ⟨A, ha, hz⟩ := ZFSet.mem_sUnion.mp hz
     exact ZFSet.mem_sUnion.mpr ⟨_, hs ha, hz⟩
-  have hfs := CohenSymmetry.Small.range hds hd hf hff
-  have hcs := CohenSymmetry.Small.countable_subsets hds hd hCH
-  have hus := CohenSymmetry.Small.range hcs hc hgv hgf
+  have hfs := smallIn_ran hds hd hf hff
+  have hcs := CohenSymmetry.smallIn_countable_subsets hds hd hCH
+  have hus := smallIn_ran hcs hc hgv hgf
   have hjoin := hasInjectionIn_union_aleph1 hg (union_mem (ran_mem hf) (ran_mem hgv)) hgs
     (hasInjectionIn_union_aleph1 (ran_mem hf) (ran_mem hgv) hfs hus)
   refine hasInjectionIn_trans hy (union_mem hg (union_mem (ran_mem hf) (ran_mem hgv)))

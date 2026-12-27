@@ -224,4 +224,25 @@ theorem exists_isUltrafilterIn_subset : ∃ U ∈ N, U ⊆ powersetIn N ZFSet.om
     exact (h.ultra A hA hA').imp (fun h ↦ hm.mpr ⟨h, hA, hA'⟩) fun h ↦
       hm.mpr ⟨h, sdiff_mem hw hA, fun _ h ↦ (ZFSet.mem_sdiff.mp h).1⟩
 
+/-- The set `ω` belongs to each ultrafilter of the model. -/
+theorem IsUltrafilterIn.omega_mem' {U : ZFSet.{u}} (hU : IsUltrafilterIn N U) :
+    ZFSet.omega ∈ U := by
+  rcases hU.ultra _ omega_mem fun _ h ↦ h with h | h
+  · exact h
+  · obtain ⟨j, -, -, hj⟩ := hU.often _ h ∅ ZFSet.omega_zero
+    exact ((ZFSet.mem_sdiff.mp hj).2 (ZFSet.mem_sdiff.mp hj).1).elim
+
+/-- Finitely many members of an ultrafilter have a common subset in the ultrafilter. -/
+theorem IsUltrafilterIn.exists_subset {U : ZFSet.{u}} (hU : IsUltrafilterIn N U) {ι : Type*}
+    {S : Set ι} (hS : S.Finite) {Y : ι → ZFSet.{u}} (h : ∀ s ∈ S, Y s ∈ U) :
+    ∃ X ∈ U, ∀ s ∈ S, X ⊆ Y s := by
+  induction S, hS using Set.Finite.induction_on with
+  | empty => exact ⟨_, hU.omega_mem', fun _ h ↦ h.elim⟩
+  | @insert a S _ _ ih =>
+    obtain ⟨X, hX, h1⟩ := ih fun s hs ↦ h s (.inr hs)
+    refine ⟨_, hU.inter X hX _ (h a (.inl rfl)), fun s hs x hx ↦ ?_⟩
+    obtain ⟨h2, h3⟩ := ZFSet.mem_inter.mp hx
+    rcases hs with rfl | hs
+    exacts [h3, h1 s hs h2]
+
 end TopologyByExample.IndependentSplitting

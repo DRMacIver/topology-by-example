@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Codes
 public import TopologyByExample.Forcing.PointKept.Seq
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Proper.ClubWitness
 import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
@@ -39,7 +41,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N B B' C f g G S : ZFSet.{u
 
 /-- The set of finite sequences which corresponds to a set of lists. -/
 noncomputable def tset (S : List ℕ → Prop) : ZFSet.{u} :=
-  ZFSet.sep (fun t ↦ ∃ u, node u = t ∧ S u) Seqs
+  ZFSet.sep (fun t ↦ ∃ u, node u = t ∧ S u) natSeqs
 
 /-- The nodes of the tree which corresponds to a set of lists. -/
 @[simp] theorem node_mem_tset {S : List ℕ → Prop} {u : List ℕ} : node.{u} u ∈ tset S ↔ S u := by
@@ -48,10 +50,10 @@ noncomputable def tset (S : List ℕ → Prop) : ZFSet.{u} :=
   exact node_injective hv ▸ h
 
 /-- The tree consists of finite sequences. -/
-theorem tset_sub (S : List ℕ → Prop) : tset.{u} S ⊆ Seqs := ZFSet.sep_subset
+theorem tset_sub (S : List ℕ → Prop) : tset.{u} S ⊆ natSeqs := ZFSet.sep_subset
 
 /-- Sets of finite sequences are determined by the lists. -/
-theorem eq_of_nodes {s t : ZFSet.{u}} (hs : s ⊆ Seqs) (ht : t ⊆ Seqs)
+theorem eq_of_nodes {s t : ZFSet.{u}} (hs : s ⊆ natSeqs) (ht : t ⊆ natSeqs)
     (h : ∀ u, node u ∈ s ↔ node u ∈ t) : s = t := by
   refine ZFSet.ext fun x ↦ ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
   · obtain ⟨u, rfl⟩ := exists_node (hs hx)
@@ -60,13 +62,13 @@ theorem eq_of_nodes {s t : ZFSet.{u}} (hs : s ⊆ Seqs) (ht : t ⊆ Seqs)
     exact (h u).mpr hx
 
 /-- Every set of finite sequences corresponds to a set of lists. -/
-theorem tset_node {s : ZFSet.{u}} (hs : s ⊆ Seqs) : tset (fun u ↦ node u ∈ s) = s :=
+theorem tset_node {s : ZFSet.{u}} (hs : s ⊆ natSeqs) : tset (fun u ↦ node u ∈ s) = s :=
   eq_of_nodes (tset_sub _) hs fun _ ↦ node_mem_tset
 
 /-- The node `u` of the tree `S` decides that the value at the place `m` is `a`, for the name with
 the table `G`. -/
 def Val (G S : ZFSet.{u}) (u : List ℕ) (m a : ℕ) : Prop :=
-  node u ∈ S ∧ ZFSet.pair (cone S (node u)) (ZFSet.pair (zfNat m) (zfNat a)) ∈ G
+  node u ∈ S ∧ ZFSet.pair (subtreeAt S (node u)) (ZFSet.pair (zfNat m) (zfNat a)) ∈ G
 
 /-- The set `f` in `N` is the graph of the sequence `s` of members of `B`. -/
 structure Family (N B f : ZFSet.{u}) (s : ℕ → ZFSet.{u}) : Prop where
@@ -77,7 +79,7 @@ structure Family (N B f : ZFSet.{u}) (s : ℕ → ZFSet.{u}) : Prop where
 
 /-- The pairs of the code of a list and the corresponding finite sequence. -/
 noncomputable def nodeRel : ZFSet.{u} :=
-  ZFSet.pairSep (fun n t ↦ ∃ u, n = zfNat (encode u) ∧ t = node u) ZFSet.omega Seqs
+  ZFSet.pairSep (fun n t ↦ ∃ u, n = zfNat (encode u) ∧ t = node u) ZFSet.omega natSeqs
 
 /-- The code of a list is related to the finite sequence. -/
 theorem mem_nodeRel {n : ℕ} {t : ZFSet.{u}} :
@@ -95,7 +97,7 @@ variable (hN : ArithModel V θ N)
 include hN
 
 /-- The set of finite sequences belongs to the submodel. -/
-theorem seqs_mem : Seqs.{u} ∈ N :=
+theorem seqs_mem : natSeqs.{u} ∈ N :=
   elemSubmodel_finSeqs_mem hN.model.mem hN.model.regular hN.model.omega hN.model.elem.2.2 hN.omega
     hN.omega
 
@@ -109,8 +111,8 @@ theorem nodeRel_mem : nodeRel ∈ N := by
     encode l = n ∧ l[i]? = some v) (by arith h𝒩)
   obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun n _ _ ↦ ∃ l : List ℕ,
     encode l = n) (by arith h𝒩)
-  have h1 := sep_mem_model hN.model (prod_mem_submodel hN.model hω hF) (R := fun q ↦
-    ∃ n ∈ ZFSet.omega.{u}, ∃ t ∈ Seqs.{u}, q = ZFSet.pair n t ∧
+  have h1 := sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hω hF) (R := fun q ↦
+    ∃ n ∈ ZFSet.omega.{u}, ∃ t ∈ natSeqs.{u}, q = ZFSet.pair n t ∧
       ZFSet.pair n (ZFSet.pair n n) ∈ φ ∧ ∀ i ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u},
         (ZFSet.pair i v ∈ t → ZFSet.pair n (ZFSet.pair i v) ∈ ψ) ∧
         (ZFSet.pair n (ZFSet.pair i v) ∈ ψ → ZFSet.pair i v ∈ t)) (by bdef hne)
@@ -170,8 +172,8 @@ theorem exists_family {X : ℕ → List ℕ → Prop} (hX : Ar (reals N) fun p :
     ⟨_, hX, fun _ _ ↦ Iff.rfl⟩
   obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun i n _ ↦ ∃ l : List ℕ,
     encode l = n ∧ A (i, l)) (by arith h𝒩 [hA])
-  have key (i : ℕ) {s : ZFSet.{u}} (hs : s ∈ B) : (s ∈ B ∧ (∀ t ∈ s, t ∈ Seqs.{u}) ∧
-      ∀ n ∈ ZFSet.omega.{u}, ∀ t ∈ Seqs.{u}, ZFSet.pair n t ∈ nodeRel →
+  have key (i : ℕ) {s : ZFSet.{u}} (hs : s ∈ B) : (s ∈ B ∧ (∀ t ∈ s, t ∈ natSeqs.{u}) ∧
+      ∀ n ∈ ZFSet.omega.{u}, ∀ t ∈ natSeqs.{u}, ZFSet.pair n t ∈ nodeRel →
         (t ∈ s → ZFSet.pair (zfNat i) (ZFSet.pair n n) ∈ φ) ∧
         (ZFSet.pair (zfNat i) (ZFSet.pair n n) ∈ φ → t ∈ s)) ↔ s = tset (X i) := by
     have h1 (u : List ℕ) : ZFSet.pair (zfNat i) (ZFSet.pair (zfNat (encode u))
@@ -191,9 +193,9 @@ theorem exists_family {X : ℕ → List ℕ → Prop} (hX : Ar (reals N) fun p :
       obtain ⟨u, rfl, rfl⟩ := mem_nodeRel.mp h
       rw [node_mem_tset, ← h1]
       exact ⟨id, id⟩
-  refine ⟨_, sep_mem_model hN.model (prod_mem_submodel hN.model hω hB) (R := fun q ↦
-    ∃ i ∈ ZFSet.omega.{u}, ∃ s ∈ B, q = ZFSet.pair i s ∧ s ∈ B ∧ (∀ t ∈ s, t ∈ Seqs.{u}) ∧
-      ∀ n ∈ ZFSet.omega.{u}, ∀ t ∈ Seqs.{u}, ZFSet.pair n t ∈ nodeRel →
+  refine ⟨_, sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hω hB) (R := fun q ↦
+    ∃ i ∈ ZFSet.omega.{u}, ∃ s ∈ B, q = ZFSet.pair i s ∧ s ∈ B ∧ (∀ t ∈ s, t ∈ natSeqs.{u}) ∧
+      ∀ n ∈ ZFSet.omega.{u}, ∀ t ∈ natSeqs.{u}, ZFSet.pair n t ∈ nodeRel →
         (t ∈ s → ZFSet.pair i (ZFSet.pair n n) ∈ φ) ∧
         (ZFSet.pair i (ZFSet.pair n n) ∈ φ → t ∈ s)) (by bdef hne), hB, hXB, fun i y ↦ ?_⟩
   rw [ZFSet.mem_sep]
@@ -210,7 +212,7 @@ theorem family_const {b : ZFSet.{u}} (hB : B ∈ N) (hb : b ∈ N) (hbB : b ∈ 
     ∃ f, Family N B f fun _ ↦ b := by
   have hne := hN.nonempty
   have hω := hN.omega
-  refine ⟨_, sep_mem_model hN.model (prod_mem_submodel hN.model hω hB) (R := fun q ↦
+  refine ⟨_, sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hω hB) (R := fun q ↦
     ∃ i ∈ ZFSet.omega.{u}, q = ZFSet.pair i b) (by bdef hne), hB, fun _ ↦ hbB, fun i y ↦ ?_⟩
   rw [ZFSet.mem_sep]
   constructor
@@ -236,8 +238,8 @@ theorem Family.ar_tree {s : ℕ → ZFSet.{u}} (h : Family N B f s) :
   have hF := seqs_mem hN
   have hf := h.mem
   have hB := h.set
-  have h1 := sep_mem_model hN.model (prod_mem_submodel hN.model hω hF) (R := fun q ↦
-    ∃ i ∈ ZFSet.omega.{u}, ∃ t ∈ Seqs.{u}, q = ZFSet.pair i t ∧
+  have h1 := sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hω hF) (R := fun q ↦
+    ∃ i ∈ ZFSet.omega.{u}, ∃ t ∈ natSeqs.{u}, q = ZFSet.pair i t ∧
       ∃ S ∈ B, ZFSet.pair i S ∈ f ∧ t ∈ S) (by bdef hne)
   refine (ar_node₂ hN h1).of_iff fun ⟨i, u⟩ ↦ ?_
   rw [ZFSet.mem_sep]
@@ -251,7 +253,7 @@ theorem Family.ar_tree {s : ℕ → ZFSet.{u}} (h : Family N B f s) :
 /-- **The decided values are arithmetical**, uniformly for sequences of tables and of trees whose
 cones belong to a set in the submodel. -/
 theorem Family.ar_val {s r : ℕ → ZFSet.{u}} (h : Family N B f s) (h' : Family N B' g r)
-    (hC : C ∈ N) (hsC : ∀ i, ∀ v ∈ s i, cone (s i) v ∈ C) :
+    (hC : C ∈ N) (hsC : ∀ i, ∀ v ∈ s i, subtreeAt (s i) v ∈ C) :
     Ar (reals N) fun p : (ℕ × ℕ) × List ℕ × ℕ × ℕ ↦
       Val (r p.1.1) (s p.1.2) p.2.1 p.2.2.1 p.2.2.2 := by
   have hne := hN.nonempty
@@ -269,8 +271,8 @@ theorem Family.ar_val {s r : ℕ → ZFSet.{u}} (h : Family N B f s) (h' : Famil
     encode (x, u, m, a) = n) (by arith h𝒩)
   obtain ⟨χ, hχ, hχi⟩ := exists_rel_model hN (R := fun n e _ ↦ ∃ (x : ℕ × ℕ) (u : List ℕ)
     (y : ℕ × ℕ), encode (x, u, y) = n ∧ encode u = e) (by arith h𝒩)
-  have h1 := ar_mem (hN.real (R := fun n ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ i ∈ ZFSet.omega.{u},
-    ∃ m ∈ ZFSet.omega.{u}, ∃ a ∈ ZFSet.omega.{u}, ∃ e ∈ ZFSet.omega.{u}, ∃ t ∈ Seqs.{u},
+  have h1 := RandomGuess.ar_mem (hN.real (R := fun n ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ i ∈ ZFSet.omega.{u},
+    ∃ m ∈ ZFSet.omega.{u}, ∃ a ∈ ZFSet.omega.{u}, ∃ e ∈ ZFSet.omega.{u}, ∃ t ∈ natSeqs.{u},
       ZFSet.pair n (ZFSet.pair k i) ∈ φ ∧ ZFSet.pair n (ZFSet.pair m a) ∈ ψ ∧
       ZFSet.pair n (ZFSet.pair e e) ∈ χ ∧ ZFSet.pair e t ∈ nodeRel ∧
       ∃ S ∈ B, ZFSet.pair i S ∈ f ∧ ∃ G ∈ B', ZFSet.pair k G ∈ g ∧ t ∈ S ∧

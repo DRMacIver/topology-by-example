@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactPoints.ClosedPoset
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.CreatureQSet.Fusion
 
 /-!
@@ -48,10 +49,10 @@ variable (S : PointFamily V I R k)
 
 include S
 
-private theorem around_finite (hzu : IsUltra V (· ∈ z)) (hW : W ∈ reals V) (hWz : Around V R z W)
+private theorem around_finite (hzu : IsUltra V (· ∈ z)) (hW : W ∈ realsIn V) (hWz : Around V R z W)
     {T : ZFSet.{u} → ZFSet.{u}} {F : Set ZFSet.{u}} (hF : F.Finite)
-    (h : ∀ α ∈ F, T α ∈ reals V ∧ Around V R z (T α)) :
-    ∃ D ∈ reals V, Around V R z D ∧ D ⊆ W ∧ ∀ α ∈ F, D ⊆ T α := by
+    (h : ∀ α ∈ F, T α ∈ realsIn V ∧ Around V R z (T α)) :
+    ∃ D ∈ realsIn V, Around V R z D ∧ D ⊆ W ∧ ∀ α ∈ F, D ⊆ T α := by
   induction F, hF using Set.Finite.induction_on with
   | empty => exact ⟨W, hW, hWz, fun _ h ↦ h, fun _ h ↦ h.elim⟩
   | insert _ _ ih =>
@@ -67,20 +68,20 @@ private theorem around_finite (hzu : IsUltra V (· ∈ z)) (hW : W ∈ reals V) 
 /-- One point of the closure of a condition inside `ℵ₁` given sets around `z`. -/
 private theorem exists_point (hP : HasPseudointersections V) (hzu : IsUltra V (· ∈ z))
     (hbs : b ⊆ I) (hb : b ∈ V) (hbc : IsCountableIn V b) (hbz : Adh V R k b (· ∈ z)) (hT : T ∈ V)
-    (hTf : ZFSet.IsFunc (aleph1In V) (reals V) T)
-    (hTz : ∀ α ∈ aleph1In V, Around V R z (apply T α)) (hW : W ∈ reals V)
+    (hTf : ZFSet.IsFunc (aleph1In V) (realsIn V) T)
+    (hTz : ∀ α ∈ aleph1In V, Around V R z (apply T α)) (hW : W ∈ realsIn V)
     (hWz : Around V R z W) :
     ∃ ξ ∈ I, Adh V R k b (In k ξ) ∧ (∀ α ∈ aleph1In V, Deep V R k ξ (apply T α)) ∧
       Deep V R k ξ W := by
   have hω := omega_mem (M := V)
   have h1 := aleph1In_mem (M := V)
-  have hr := reals_mem (V := V)
+  have hr := realsIn_mem (V := V)
   have hWV := trans hr hW
   have hk := S.filt_mem
   obtain ⟨η₀, hη₀, -⟩ := S.exists_in_of_adh hbs hbz hW hWz
   obtain ⟨e, he, hef, hes⟩ := CreatureQSet.exists_repeating hb hbc hη₀
   have heb {n} (hn : n ∈ ZFSet.omega) : apply e n ∈ b := apply_mem_codomain hef hn
-  have hTr {α} (hα : α ∈ aleph1In V) : apply T α ∈ reals V := apply_mem_codomain hTf hα
+  have hTr {α} (hα : α ∈ aleph1In V) : apply T α ∈ realsIn V := apply_mem_codomain hTf hα
   let P (α n : ZFSet.{u}) := In k (apply e n) (apply T α ∩ W)
   have hPd : Definable2 V P := by
     refine .mem' (.pair (.apply (.const he) (.var 1)) ?_) (.const hk)
@@ -114,7 +115,7 @@ private theorem exists_point (hP : HasPseudointersections V) (hzu : IsUltra V (�
       exact ⟨_, hbs (heb (hXs hn)), n, hn, hmn, rfl⟩
   obtain ⟨ξ, hξ, hcl⟩ := S.cluster s hs hsf
   -- almost all terms of the subsequence contain each of the sets
-  have hdeep {A α : ZFSet.{u}} (hα : α ∈ aleph1In V) (hA : A ∈ reals V)
+  have hdeep {A α : ZFSet.{u}} (hα : α ∈ aleph1In V) (hA : A ∈ realsIn V)
       (hs : apply T α ∩ W ⊆ A) : Deep V R k ξ A := fun D hD hf hξD ↦ by
     obtain ⟨m, hm, hma⟩ := hXa α hα
     obtain ⟨m', hm', hmm, hn⟩ := hcl A hA D hD (S.symm hD hA hf) hξD m hm
@@ -134,15 +135,15 @@ private theorem exists_point (hP : HasPseudointersections V) (hzu : IsUltra V (�
 closure are deep in `ℵ₁` given sets around `z`. -/
 theorem exists_deep_all (hP : HasPseudointersections V) (hF : NoFree V R) (hz : z ∈ V)
     (hzu : IsUltra V (· ∈ z)) (hb : b ∈ closers V I R k z) (hT : T ∈ V)
-    (hTf : ZFSet.IsFunc (aleph1In V) (reals V) T)
+    (hTf : ZFSet.IsFunc (aleph1In V) (realsIn V) T)
     (hTz : ∀ α ∈ aleph1In V, Around V R z (apply T α)) :
     ∃ d ∈ closers V I R k z, CloserLe V R k d b ∧
       ∀ ξ ∈ I, Adh V R k d (In k ξ) → ∀ α ∈ aleph1In V, Deep V R k ξ (apply T α) := by
   have hI := S.idx_mem
   have h1 := aleph1In_mem (M := V)
-  have hr := reals_mem (V := V)
+  have hr := realsIn_mem (V := V)
   obtain ⟨hbV, hbs, hbc, hbz⟩ := (mem_closers hI).mp hb
-  have hTr {α} (hα : α ∈ aleph1In V) : apply T α ∈ reals V := apply_mem_codomain hTf hα
+  have hTr {α} (hα : α ∈ aleph1In V) : apply T α ∈ realsIn V := apply_mem_codomain hTf hα
   let D := ZFSet.sep (fun ξ ↦ Adh V R k b (In k ξ) ∧
     ∀ α ∈ aleph1In V, Deep V R k ξ (apply T α)) I
   have hDd : Definable1 V fun ξ ↦ Adh V R k b (In k ξ) ∧

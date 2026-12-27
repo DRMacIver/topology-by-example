@@ -48,7 +48,7 @@ theorem omit_union (c : Construction V) (hm : m ∈ V) (hp : p ∈ V)
   have ht := tuples_mem _ c.mem_X _ hm
   have hd : Definable2 V fun A ξ ↦ Inside c m p (neg (tuples V c.X m) A) ξ := by
     zfdef [def_neg, neg_mem, def_inside c hm]
-  obtain ⟨β, hβ, hb⟩ := bound_requests hc hcc hd h
+  obtain ⟨β, hβ, hb⟩ := exists_countable_bound hc hcc hd h
   refine ⟨_, hβ, fun t ht ho ↦ mem_neg.mpr ⟨ht.1, fun he ↦ ?_⟩⟩
   obtain ⟨A, ha, hta⟩ := ZFSet.mem_sUnion.mp he
   obtain ⟨ξ, hξ, h'⟩ := hb _ ha

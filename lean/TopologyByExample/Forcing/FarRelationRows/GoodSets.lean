@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FarRelationRows.Setting
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TreePoset.Poset
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -39,22 +40,22 @@ variable {A C F J K L O W W' z α : ZFSet.{u}}
 
 /-- The relation has no free sequence of length `ω₁` in the model. -/
 @[expose] def NoFree (V : Set ZFSet.{u}) [TransitiveModel V] (R : ZFSet.{u}) : Prop :=
-  ∀ A ∈ V, ∀ B ∈ V, ¬ IsFreeSequenceOn V (aleph1In V) (reals V) ZFSet.omega R A B
+  ∀ A ∈ V, ∀ B ∈ V, ¬ IsFreeSequenceOn V (aleph1In V) (realsIn V) ZFSet.omega R A B
 
 /-- Some member of `z` is far from the complement of `W`. -/
 @[expose] def Around (V : Set ZFSet.{u}) [TransitiveModel V] (R z W : ZFSet.{u}) : Prop :=
-  ∃ F ∈ reals V, F ∈ z ∧ Far R (co W) F
+  ∃ F ∈ realsIn V, F ∈ z ∧ Far R (co W) F
 
 /-- Some set outside `J` is far from the complement of `O`. -/
 @[expose] def Positive (V : Set ZFSet.{u}) [TransitiveModel V] (R J O : ZFSet.{u}) : Prop :=
-  ∃ K ∈ reals V, Far R (co O) K ∧ K ∉ J
+  ∃ K ∈ realsIn V, Far R (co O) K ∧ K ∉ J
 
 theorem Around.positive (h : Around V R z O) (hz : ∀ K ∈ z, K ∉ J) : Positive V R J O :=
   let ⟨F, hF, hFz, h⟩ := h
   ⟨F, hF, h, hz F hFz⟩
 
-theorem Around.inter (S : FarRel V R) (hz : ∀ K ∈ z, ∀ L ∈ z, K ∩ L ∈ z) (hW : W ∈ reals V)
-    (hW' : W' ∈ reals V) (h : Around V R z W) (h' : Around V R z W') :
+theorem Around.inter (S : FarRel V R) (hz : ∀ K ∈ z, ∀ L ∈ z, K ∩ L ∈ z) (hW : W ∈ realsIn V)
+    (hW' : W' ∈ realsIn V) (h : Around V R z W) (h' : Around V R z W') :
     Around V R z (W ∩ W') := by
   obtain ⟨F, hF, hFk, h⟩ := h
   obtain ⟨F', hF', hFk', h'⟩ := h'
@@ -63,20 +64,20 @@ theorem Around.inter (S : FarRel V R) (hz : ∀ K ∈ z, ∀ L ∈ z, K ∩ L �
     (S.mono_right (co_mem hW) hi hF (fun _ h ↦ (ZFSet.mem_inter.mp h).1) h)
     (S.mono_right (co_mem hW') hi hF' (fun _ h ↦ (ZFSet.mem_inter.mp h).2) h')⟩
 
-theorem Positive.shrink (S : FarRel V R) (hO : O ∈ reals V) (h : Positive V R J O) :
-    ∃ O' ∈ reals V, Far R (co O) O' ∧ Positive V R J O' := by
+theorem Positive.shrink (S : FarRel V R) (hO : O ∈ realsIn V) (h : Positive V R J O) :
+    ∃ O' ∈ realsIn V, Far R (co O) O' ∧ Positive V R J O' := by
   obtain ⟨K, hK, h, hm⟩ := h
   obtain ⟨O', hO', h1, h2⟩ := S.between (co_mem hO) hK h
   exact ⟨O', hO', h1, K, hK, h2, hm⟩
 
 theorem definable_around (S : FarRel V R) (hz : z ∈ V) : Definable1 V (Around V R z) := by
   unfold Around Far
-  exact .bex' (.const reals_mem) (.and (.mem' (.var 0) (.const hz))
+  exact .bex' (.const realsIn_mem) (.and (.mem' (.var 0) (.const hz))
     (.mem' (.pair (defTerm_co (.var 1)) (.var 0)) (.const S.rel_mem)))
 
 theorem definable_positive (S : FarRel V R) (hJ : J ∈ V) : Definable1 V (Positive V R J) := by
   unfold Positive Far
-  exact .bex' (.const reals_mem) (.and
+  exact .bex' (.const realsIn_mem) (.and
     (.mem' (.pair (defTerm_co (.var 1)) (.var 0)) (.const S.rel_mem))
     (.not (.mem' (.var 0) (.const hJ))))
 
@@ -91,15 +92,15 @@ include S
 /-- Every set `X` around `z` contains some member of `C` up to a set in `J`. -/
 @[expose] def _root_.TopologyByExample.Forcing.FarRelationRows.Describes
     (V : Set ZFSet.{u}) [TransitiveModel V] (R J z C : ZFSet.{u}) : Prop :=
-  ∀ X ∈ reals V, Around V R z X → ∃ O ∈ C, O ∩ co X ∈ J
+  ∀ X ∈ realsIn V, Around V R z X → ∃ O ∈ C, O ∩ co X ∈ J
 
 private theorem exists_pair (hJV : J ∈ V)
-    (hno : ∀ C ∈ V, C ⊆ reals V → IsCountableIn V C → (∀ O ∈ C, Positive V R J O ∧ O ⊆ W) →
-      ¬ Describes V R J z C) (hC : C ∈ V) (hCs : C ⊆ reals V) (hCc : IsCountableIn V C)
+    (hno : ∀ C ∈ V, C ⊆ realsIn V → IsCountableIn V C → (∀ O ∈ C, Positive V R J O ∧ O ⊆ W) →
+      ¬ Describes V R J z C) (hC : C ∈ V) (hCs : C ⊆ realsIn V) (hCc : IsCountableIn V C)
     (hCg : ∀ O ∈ C, Positive V R J O ∧ O ⊆ W) :
-    ∃ A ∈ reals V, ∃ A' ∈ reals V, Far R A A' ∧ Around V R z A' ∧
+    ∃ A ∈ realsIn V, ∃ A' ∈ realsIn V, Far R A A' ∧ Around V R z A' ∧
       ∀ O ∈ C, Positive V R J (O ∩ A) := by
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hC hP
     (P := fun O O' ↦ Far R (co O) O' ∧ Positive V R J O')
     (.and (.mem' (.pair (defTerm_co (.var 0)) (.var 1)) (.const S.rel_mem))
@@ -143,17 +144,17 @@ private theorem exists_pair (hJV : J ∈ V)
 
 /-- The next member of the recursion: a pair `(a, b)` and a countable family `C` of good sets. -/
 private def Step (V : Set ZFSet.{u}) [TransitiveModel V] (R J z W E α r y : ZFSet.{u}) : Prop :=
-  ∃ a ∈ reals V, ∃ b ∈ reals V, ∃ C ∈ E, y = ZFSet.pair (ZFSet.pair a b) C ∧
+  ∃ a ∈ realsIn V, ∃ b ∈ realsIn V, ∃ C ∈ E, y = ZFSet.pair (ZFSet.pair a b) C ∧
     ZFSet.pair a b ∈ R ∧ Around V R z b ∧ W ∈ C ∧
     (∀ O ∈ C, (Positive V R J O ∧ O ⊆ W) ∧ Positive V R J (O ∩ a)) ∧
-    ∀ η ∈ α, ∀ a' ∈ reals V, ∀ b' ∈ reals V, ∀ C' ∈ E,
+    ∀ η ∈ α, ∀ a' ∈ realsIn V, ∀ b' ∈ realsIn V, ∀ C' ∈ E,
       ZFSet.pair η (ZFSet.pair (ZFSet.pair a' b') C') ∈ r → ∀ O ∈ C',
         O ∩ a' ∈ C ∧ (Around V R z O → O ∩ b' ∈ C)
 
 private theorem definable_step (hJV : J ∈ V) (hz : z ∈ V) (hW : W ∈ V) {E : ZFSet.{u}}
     (hE : E ∈ V) : Definable3 V (Step V R J z W E) := by
   have h1 := S.rel_mem
-  have h2 := reals_mem (V := V)
+  have h2 := realsIn_mem (V := V)
   have h3 := definable_around S hz
   have h4 := definable_positive S hJV
   have h5 : ∀ a ∈ V, ∀ b ∈ V, a ∩ b ∈ V := fun a ha b hb ↦ inter_mem ha hb
@@ -170,18 +171,18 @@ private theorem countable_sub {X Y : ZFSet.{u}} (hX : X ∈ V) (hY : Y ∈ V) (h
 
 /-- The next member of the recursion exists. -/
 private theorem exists_step (hJV : J ∈ V) (hz : z ∈ V) (hzJ : ∀ K ∈ z, K ∉ J)
-    (hzi : ∀ K ∈ z, ∀ L ∈ z, K ∩ L ∈ z) (hW : W ∈ reals V) (hWp : Around V R z W)
-    (hno : ∀ C ∈ V, C ⊆ reals V → IsCountableIn V C → (∀ O ∈ C, Positive V R J O ∧ O ⊆ W) →
+    (hzi : ∀ K ∈ z, ∀ L ∈ z, K ∩ L ∈ z) (hW : W ∈ realsIn V) (hWp : Around V R z W)
+    (hno : ∀ C ∈ V, C ⊆ realsIn V → IsCountableIn V C → (∀ O ∈ C, Positive V R J O ∧ O ⊆ W) →
       ¬ Describes V R J z C) (hα : α ∈ aleph1In V) {r : ZFSet.{u}} (hr : r ∈ V)
-    (hrf : ZFSet.IsFunc α (ZFSet.prod (ZFSet.prod (reals V) (reals V)) (ctbl V (reals V))) r)
-    (hprev : ∀ β ∈ α, Step V R J z W (ctbl V (reals V)) β (restrict r β) (apply r β)) :
-    ∃ y ∈ ZFSet.prod (ZFSet.prod (reals V) (reals V)) (ctbl V (reals V)),
-      Step V R J z W (ctbl V (reals V)) α r y := by
-  have hP := reals_mem (V := V)
+    (hrf : ZFSet.IsFunc α (ZFSet.prod (ZFSet.prod (realsIn V) (realsIn V)) (ctbl V (realsIn V))) r)
+    (hprev : ∀ β ∈ α, Step V R J z W (ctbl V (realsIn V)) β (restrict r β) (apply r β)) :
+    ∃ y ∈ ZFSet.prod (ZFSet.prod (realsIn V) (realsIn V)) (ctbl V (realsIn V)),
+      Step V R J z W (ctbl V (realsIn V)) α r y := by
+  have hP := realsIn_mem (V := V)
   have hE := ctbl_mem hP
   have hin := definable_around S hz
   have hαV := trans aleph1In_mem hα
-  let Q (η O : ZFSet.{u}) : Prop := ∃ a' ∈ reals V, ∃ b' ∈ reals V, ∃ C' ∈ ctbl V (reals V),
+  let Q (η O : ZFSet.{u}) : Prop := ∃ a' ∈ realsIn V, ∃ b' ∈ realsIn V, ∃ C' ∈ ctbl V (realsIn V),
     ZFSet.pair η (ZFSet.pair (ZFSet.pair a' b') C') ∈ r ∧ ∃ O' ∈ C',
       O = O' ∩ a' ∨ Around V R z O' ∧ O = O' ∩ b'
   have hQ : Definable2 V Q := by
@@ -190,14 +191,14 @@ private theorem exists_step (hJV : J ∈ V) (hz : z ∈ V) (hzJ : ∀ K ∈ z, K
   have hrF := isFunction_of_isFunc hrf
   -- the values of the sequence
   have hval {η a b C} (h : ZFSet.pair η (ZFSet.pair (ZFSet.pair a b) C) ∈ r) :
-      η ∈ α ∧ a ∈ reals V ∧ b ∈ reals V ∧ C ∈ ctbl V (reals V) ∧ Around V R z b ∧
+      η ∈ α ∧ a ∈ realsIn V ∧ b ∈ realsIn V ∧ C ∈ ctbl V (realsIn V) ∧ Around V R z b ∧
         ∀ O ∈ C, (Positive V R J O ∧ O ⊆ W) ∧ Positive V R J (O ∩ a) := by
     have hη := (ZFSet.pair_mem_prod.mp (hrf.1 h)).1
     obtain ⟨a', ha, b', hb, C', hC, he, -, hbp, -, hg, -⟩ := hprev η hη
     obtain ⟨he', rfl⟩ := ZFSet.pair_inj.mp ((apply_eq_of_mem hrF h).symm.trans he)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
     exact ⟨hη, ha, hb, hC, hbp, hg⟩
-  let D := ZFSet.sep (fun O ↦ ∃ η ∈ α, Q η O) (reals V)
+  let D := ZFSet.sep (fun O ↦ ∃ η ∈ α, Q η O) (realsIn V)
   have hD : D ∈ V := sep_mem_of_definable (by zfdef [hQ]) hP
   have hDc : IsCountableIn V D := by
     refine CccPrecaliber.isCountableIn_biUnion hαV hP (isCountableIn_of_mem_aleph1In hα) hQ
@@ -209,7 +210,7 @@ private theorem exists_step (hJV : J ∈ V) (hz : z ∈ V) (hzJ : ∀ K ∈ z, K
     have haV := trans hP ha
     have hbV := trans hP hb
     have hX {c : ZFSet.{u}} (hc : c ∈ V) :
-        ZFSet.sep (fun O ↦ ∃ O' ∈ C, O = O' ∩ c) (reals V) ∈ V := by
+        ZFSet.sep (fun O ↦ ∃ O' ∈ C, O = O' ∩ c) (realsIn V) ∈ V := by
       refine sep_mem_of_definable ?_ hP
       zfdef [definable_inter]
     have hXc {c : ZFSet.{u}} (hc : c ∈ V) := countable_sub (hX hc) hCV hCc
@@ -227,7 +228,7 @@ private theorem exists_step (hJV : J ∈ V) (hz : z ∈ V) (hzJ : ∀ K ∈ z, K
     · exact ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr ⟨hO, O', hO', h⟩))
   have hWV := trans hP hW
   have hC : insert W D ∈ V := insert_mem hWV hD
-  have hCs : insert W D ⊆ reals V := fun O hO ↦ by
+  have hCs : insert W D ⊆ realsIn V := fun O hO ↦ by
     rcases ZFSet.mem_insert_iff.mp hO with rfl | hO
     exacts [hW, (ZFSet.mem_sep.mp hO).1]
   have hCc := isCountableIn_insert hWV hD hDc
@@ -248,7 +249,7 @@ private theorem exists_step (hJV : J ∈ V) (hz : z ∈ V) (hzJ : ∀ K ∈ z, K
     rfl, hab, hbp, ZFSet.mem_insert _ _, fun O hO ↦ ⟨hCg O hO, hg O hO⟩,
     fun η hη a' ha' b' hb' C' hC' h O hO ↦ ?_⟩
   have hO' := ((mem_ctbl hP).mp hC').2.1 hO
-  have hm {c} (hc : c ∈ reals V) (hq : Q η (O ∩ c)) : O ∩ c ∈ insert W D :=
+  have hm {c} (hc : c ∈ realsIn V) (hq : Q η (O ∩ c)) : O ∩ c ∈ insert W D :=
     ZFSet.mem_insert_of_mem _ (ZFSet.mem_sep.mpr ⟨inter_reals hO' hc, η, hη, hq⟩)
   exact ⟨hm ha' ⟨a', ha', b', hb', C', hC', h, O, hO, .inl rfl⟩,
     fun hi ↦ hm hb' ⟨a', ha', b', hb', C', hC', h, O, hO, .inr ⟨hi, rfl⟩⟩⟩
@@ -269,16 +270,16 @@ countable family of subsets `O` of `W`, each with a positive set far from its co
 for every set `X` around `z` some `O \ X` is in `J`. If `J` is the union of families `I₀, I₁, …`,
 then `O \ X` is in one of them. -/
 theorem exists_family (hF : NoFree V R) (hJV : J ∈ V) (hJ0 : ∅ ∈ J) (hz : z ∈ V)
-    (hzJ : ∀ K ∈ z, K ∉ J) (hzi : ∀ K ∈ z, ∀ L ∈ z, K ∩ L ∈ z) (hW : W ∈ reals V)
+    (hzJ : ∀ K ∈ z, K ∉ J) (hzi : ∀ K ∈ z, ∀ L ∈ z, K ∩ L ∈ z) (hW : W ∈ realsIn V)
     (hWp : Around V R z W) :
-    ∃ C ∈ V, C ⊆ reals V ∧ IsCountableIn V C ∧ (∀ O ∈ C, Positive V R J O ∧ O ⊆ W) ∧
+    ∃ C ∈ V, C ⊆ realsIn V ∧ IsCountableIn V C ∧ (∀ O ∈ C, Positive V R J O ∧ O ⊆ W) ∧
       Describes V R J z C := by
   by_contra! hno
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have hE := ctbl_mem hP
   have h1 := aleph1In_mem (M := V)
   have ho := isOrdinal_aleph1In (M := V)
-  have h0P : ∅ ∈ reals V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
+  have h0P : ∅ ∈ realsIn V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
   obtain ⟨f, hf, hstep⟩ := exists_ord_seq_of_step h1 ho
     (prod_mem (prod_mem hP hP) hE)
     (ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h0P, h0P⟩,
@@ -287,10 +288,10 @@ theorem exists_family (hF : NoFree V R) (hJV : J ∈ V) (hJ0 : ∅ ∈ J) (hz : 
     fun α hα r hr hrf hprev ↦ S.exists_step hJV hz hzJ hzi hW hWp hno hα hr hrf hprev
   obtain ⟨hf, hff⟩ := (mem_funsIn h1 (prod_mem (prod_mem hP hP) hE)).mp hf
   have hfF := isFunction_of_isFunc hff
-  have hst : ∀ α ∈ aleph1In V, ∃ a b C, a ∈ reals V ∧ b ∈ reals V ∧ C ∈ ctbl V (reals V) ∧
+  have hst : ∀ α ∈ aleph1In V, ∃ a b C, a ∈ realsIn V ∧ b ∈ realsIn V ∧ C ∈ ctbl V (realsIn V) ∧
       ZFSet.pair α (ZFSet.pair (ZFSet.pair a b) C) ∈ f ∧ ZFSet.pair a b ∈ R ∧
       Around V R z b ∧ W ∈ C ∧ (∀ O ∈ C, Positive V R J O) ∧
-      ∀ η ∈ α, ∀ a' ∈ reals V, ∀ b' ∈ reals V, ∀ C' ∈ ctbl V (reals V),
+      ∀ η ∈ α, ∀ a' ∈ realsIn V, ∀ b' ∈ realsIn V, ∀ C' ∈ ctbl V (realsIn V),
         ZFSet.pair η (ZFSet.pair (ZFSet.pair a' b') C') ∈ f → ∀ O ∈ C',
           O ∩ a' ∈ C ∧ (Around V R z O → O ∩ b' ∈ C) := fun α hα ↦ by
     obtain ⟨a, ha, b, hb, C, hC, he, h1, h2, h3, h4, h5⟩ := hstep α hα
@@ -299,10 +300,10 @@ theorem exists_family (hF : NoFree V R) (hJV : J ∈ V) (hJ0 : ∅ ∈ J) (hz : 
         h5 η hη a' ha' b' hb' C' hC' (pair_mem_restrict.mpr ⟨h, hη⟩)⟩
   choose! a b C ha hb hC hfm hab hbp hWC hg hnext using hst
   -- the two sequences
-  let F₁ := ZFSet.pairSep (fun ξ x ↦ ∃ y ∈ reals V, ∃ D ∈ ctbl V (reals V),
-    ZFSet.pair ξ (ZFSet.pair (ZFSet.pair x y) D) ∈ f) (aleph1In V) (reals V)
-  let F₂ := ZFSet.pairSep (fun ξ y ↦ ∃ x ∈ reals V, ∃ D ∈ ctbl V (reals V),
-    ZFSet.pair ξ (ZFSet.pair (ZFSet.pair x y) D) ∈ f) (aleph1In V) (reals V)
+  let F₁ := ZFSet.pairSep (fun ξ x ↦ ∃ y ∈ realsIn V, ∃ D ∈ ctbl V (realsIn V),
+    ZFSet.pair ξ (ZFSet.pair (ZFSet.pair x y) D) ∈ f) (aleph1In V) (realsIn V)
+  let F₂ := ZFSet.pairSep (fun ξ y ↦ ∃ x ∈ realsIn V, ∃ D ∈ ctbl V (realsIn V),
+    ZFSet.pair ξ (ZFSet.pair (ZFSet.pair x y) D) ∈ f) (aleph1In V) (realsIn V)
   have hF₁V : F₁ ∈ V := pairSep_mem (by zfdef) h1 hP
   have hF₂V : F₂ ∈ V := pairSep_mem (by zfdef) h1 hP
   have huniq {ξ x y D} (hξ : ξ ∈ aleph1In V)
@@ -324,7 +325,8 @@ theorem exists_family (hF : NoFree V R) (hJV : J ∈ V) (hJ0 : ∅ ∈ J) (hz : 
     · rintro ⟨hξ, rfl⟩
       exact ⟨hξ, hb ξ hξ, a ξ, ha ξ hξ, C ξ, hC ξ hξ, hfm ξ hξ⟩
   have hsub {Q : ZFSet.{u} → ZFSet.{u} → Prop} :
-      ZFSet.pairSep Q (aleph1In V) (reals V) ⊆ ZFSet.prod (aleph1In V) (reals V) := fun z hz ↦ by
+      ZFSet.pairSep Q (aleph1In V) (realsIn V) ⊆ ZFSet.prod (aleph1In V) (realsIn V) :=
+      fun z hz ↦ by
     obtain ⟨x, hx, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
   refine hF F₁ hF₁V F₂ hF₂V ⟨⟨hsub, fun ξ hξ ↦ ⟨a ξ, hF₁.mpr ⟨hξ, rfl⟩, fun x hx ↦

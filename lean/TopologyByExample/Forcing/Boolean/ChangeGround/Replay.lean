@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Names
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Naturality
 public import TopologyByExample.Forcing.Boolean.Embedding.Naturality
+public import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Replaying names through the comparison

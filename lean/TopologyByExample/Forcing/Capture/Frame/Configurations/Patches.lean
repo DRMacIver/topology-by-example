@@ -44,7 +44,7 @@ theorem patches_mem : patches V ∈ V :=
 
 /-- The patch family is internally countable. -/
 theorem patches_count : IsCountableIn V (patches V) :=
-  Capture.Coding.fin_countable (prod_mem omega_mem omega_mem) hasInjectionIn_omega_prod_omega
+  isCountableIn_finSubsetsIn (prod_mem omega_mem omega_mem) hasInjectionIn_omega_prod_omega
 
 /-- Each patch is a configuration. -/
 theorem patch_mem (h : Domain S) (hc : C ∈ patches V) : C ∈ S := by

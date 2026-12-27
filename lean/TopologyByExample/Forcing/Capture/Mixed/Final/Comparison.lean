@@ -81,7 +81,7 @@ theorem part_congr {P₁ Q₁ : ForcingPoset V} {P₂ Q₂ : ForcingPoset W}
 
 /-- A filter which is generic for an order read in a larger model is generic for the order. -/
 theorem generic_of_later {hs : V ⊆ W} {P : ForcingPoset V} {Q : ForcingPoset W}
-    {J : Set ZFSet.{u}} (he : Q = later P hs) (hG : IsGeneric Q J) : IsGeneric P J := by
+    {J : Set ZFSet.{u}} (he : Q = P.over hs) (hG : IsGeneric Q J) : IsGeneric P J := by
   subst he
   exact CaptureMixed.generic_down _ hG
 

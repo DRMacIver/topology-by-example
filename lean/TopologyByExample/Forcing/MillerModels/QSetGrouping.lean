@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CreatureQSet.Params
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.LaverAlternation.Iteration
+public import TopologyByExample.Forcing.MillerModels.IterationApproximation
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
 public import TopologyByExample.Forcing.RandomGuess.LastModel
 import TopologyByExample.Forcing.CreatureModel.Model
@@ -71,12 +72,6 @@ theorem UsesAtEmpty.atLimits {S R : CSIterSpec M (aleph2In M.carrier)}
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : UsesAtEmpty b S R)
     (hl : EmptyAtLimits M b) (hR : Supplies R Φ) : AtLimits S Φ :=
   fun β hβ hβl _ hK ↦ (h β hβ (hl β hβ hβl)).stage hR hβ hK
-
-private theorem supplies_miller_addsGrouping : Supplies (millerIterSpec M) AddsGrouping :=
-  supplies_miller.mono fun N _ h ↦ h ▸ addsGrouping_miller N
-
-private theorem supplies_laver_addsGrouping : Supplies (laverIterSpec M) AddsGrouping :=
-  supplies_laver.mono fun N _ h ↦ h ▸ addsGrouping_laver N
 
 variable (sh : Bool)
 

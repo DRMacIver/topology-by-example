@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Width
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Definability.Choice
@@ -109,10 +110,10 @@ theorem Runs.Tame.keepsCatching {N : Set ZFSet.{u}} [TransitiveModel N] {I r E R
   obtain ⟨σ, hσ, hσf, hσe, hσs⟩ := hs e he
   let Miss (q i : ZFSet.{u}) := ∀ ρ ∈ aleph1In N, ZFSet.pair ρ q ∈ R → ∀ ξ ∈ aleph1In N,
     ZFSet.pair ρ ξ ∈ T → ZFSet.pair ξ i ∉ r
-  let Q := ZFSet.sep (fun q ↦ (∃ i ∈ e, Miss q i) ∨ ¬ Meet (aleph1In N) R q η) (aleph1In N)
-  have hQ : Q ∈ N := sep_mem' hW (by unfold Meet; zfdef)
+  let Q := ZFSet.sep (fun q ↦ (∃ i ∈ e, Miss q i) ∨ ¬ Meets (aleph1In N) R q η) (aleph1In N)
+  have hQ : Q ∈ N := sep_mem' hW (by unfold Meets; zfdef)
   obtain ⟨u, huΦ, huQ, β, hβ, hu'⟩ := htame Q hQ ZFSet.sep_subset (fun ζ hζ ↦ by
-    by_cases hc : Meet (aleph1In N) R ζ η
+    by_cases hc : Meets (aleph1In N) R ζ η
     · obtain ⟨c, hc, h₁, h₂⟩ := hc
       obtain ⟨i, hi, q, hq, hqc, hm⟩ := (hno c hc h₂).1 e he
       exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, .inl ⟨i, hi, fun ρ hρ hρq ξ hξ hρξ hri ↦

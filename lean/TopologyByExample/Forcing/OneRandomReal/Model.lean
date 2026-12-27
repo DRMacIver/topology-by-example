@@ -8,10 +8,12 @@ module
 public import TopologyByExample.Forcing.Boolean.Builds
 public import TopologyByExample.Forcing.OneRandomReal.Random
 public import TopologyByExample.Forcing.OneRandomReal.Split
+public import TopologyByExample.Forcing.Principles.Meagre
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Boolean.ByRecipe
 import TopologyByExample.Forcing.Boolean.Measure
 import TopologyByExample.Forcing.OneRandomReal.QSet
+import TopologyByExample.Forcing.Principles.Sentences
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.Universe.Partition
@@ -45,7 +47,8 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {m : MeasureRep.{u, v} M.car
 theorem generic_meagreCovering (m : MeasureRep.{u, v} M.carrier P) (hp : HasCCC M.carrier P)
     (hc : MeagreCoveringEqAleph1In M.carrier) (hb : ¬ BoundingNumberEqAleph1In M.carrier) :
     ∀ G, ∀ hG : IsGeneric P G, MeagreCoveringEqAleph1In (M.extend P hG).carrier := by
-  let s : SentenceFor.{u} MeagreCoveringEqAleph1In := .ofExists meagreCovering_sentence
+  let s : SentenceFor.{u} MeagreCoveringEqAleph1In := .ofExists
+    (HasSentence.of_uniform uniform_meagreCovering)
   exact (m.forall_generic_iff_ae (s.byRequests M)).mpr (ae_meagreCovering m hp hc hb)
 
 /-- The splitting family argument works for every generic. -/

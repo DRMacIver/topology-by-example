@@ -64,6 +64,12 @@ pseudo-intersection. -/
 def SequentialFamiliesFilledIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ v ∈ M, IsSequentialIn M (aleph1In M) v → IsFilledIn M (aleph1In M) v
 
+/-- A property implied by a positive one is positive. -/
+theorem PositiveOn.mono {o v : ZFSet.{u}} {P Q : ZFSet.{u} → Prop} (h : PositiveOn o v P)
+    (hPQ : ∀ n ∈ ZFSet.omega.{u}, P n → Q n) : PositiveOn o v Q := fun a ha k hk ↦
+  let ⟨n, hn, hkn, hP, hv⟩ := h a ha k hk
+  ⟨n, hn, hkn, hPQ n hn hP, hv⟩
+
 section Syntax
 
 open PureDelta0

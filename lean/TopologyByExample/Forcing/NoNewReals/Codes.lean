@@ -130,7 +130,7 @@ theorem exists_codes (hδN : δ ∈ N) : ∃ 𝒴 ∈ N, ∀ ζ B, ZFSet.pair ζ
   have hCG := hN.conds_mem hS hG
   have hA := names_mem hN hKN
   have hAK : names P K ⊆ K := ZFSet.sep_subset
-  have hpA := model_prod_mem hN.model hA hN.pairs
+  have hpA := Model.prod_mem hN.model hA hN.pairs
   have hFA := model_finSubsets_mem hN.model hpA
   obtain ⟨E, hE, hEn, hEv⟩ := exists_evalName hN.model hN.one_mem hA fun x hx ↦ (mem_names.mp hx).2
   have he := hEv G hG
@@ -142,7 +142,7 @@ theorem exists_codes (hδN : δ ∈ N) : ∃ 𝒴 ∈ N, ∀ ζ B, ZFSet.pair ζ
     (PureDelta0.bex_pair 0 (.bex 5 ((pureDelta0_evR 4 1 0).and (.bex_pair_mem 4
       ((PureDelta0.eq 1 4).and ((PureDelta0.pair_mem 9 2 0).and (pureDelta0_used 7 0))))))).of_iff
         fun _ ↦ Iff.rfl
-  have hprod := hN.sub hG (model_prod_mem hN.model hA hFA)
+  have hprod := hN.sub hG (Model.prod_mem hN.model hA hFA)
   have h𝒴 := hNG.sep hprod hR [val G E, conds (M.extend P hG).carrier,
     fins (M.extend P hG).carrier, δ] (by
       simp [heG, hCG, model_fins_mem hNG hCG, hN.sub hG hδN]) fun _ _ ↦ Iff.rfl

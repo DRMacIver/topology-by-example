@@ -43,7 +43,7 @@ theorem Computes.labels (h : a.Computes k w) (hw : Known w)
       a.labels.test V v e (changeToken k m.space r) u) :
     Germ.Array m.space m.tests v' ∧
       ∀ t ∈ m.space, ∀ n, seq v' t n = seq v t (w v e t r n) := by
-  obtain ⟨P, hp, hh⟩ := Arith.eval (hw m _ _ hv he) m.blank
+  obtain ⟨P, hp, hh⟩ := Arith.eval (hw m _ _ hv he) m.visible_zero
   let R t n z := ∃ j ∈ ZFSet.omega,
     P t (ZFSet.pair (ZFSet.pair (zfNat r) n) j) ∧ row v (ZFSet.pair t j) z
   have hr (t) (ht : t ∈ m.space) n (hn : n ∈ ZFSet.omega) z :

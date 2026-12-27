@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.RandomExtension.Splitting
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PPoint.Chain
 
@@ -140,22 +141,22 @@ theorem meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In
     fun T hT ↦ (ZFSet.mem_union.mp hT).elim (h𝒰n T) (h𝒱n T)
   have hxC := hXC hxX
   have hxF := (mem_cantorRealsIn.mp hxC).2
-  have hin : IsInfiniteSubOmega (A ∩ ones x) := by
+  have hin : IsInfiniteSubOmega (A ∩ onesOf x) := by
     refine ⟨fun _ h ↦ hi.1 (ZFSet.mem_inter.mp h).1, fun N hN ↦ ?_⟩
     obtain ⟨n, hn, hNn, v, hv, hvx, hvb⟩ := exists_other_value h𝒰N
       (fun T hT ↦ hx T (ZFSet.mem_union.mpr (.inl hT))) hN hi.1
     rcases eq_zero_or_one_of_mem_two hv with rfl | rfl
     · exact (hvb rfl).elim
-    · exact ⟨n, ZFSet.mem_inter.mpr ⟨hn, mem_ones.mpr ⟨hi.1 hn, hvx⟩⟩, hNn⟩
-  have hout : IsInfiniteSubOmega (A \ ones x) := by
+    · exact ⟨n, ZFSet.mem_inter.mpr ⟨hn, mem_onesOf.mpr ⟨hi.1 hn, hvx⟩⟩, hNn⟩
+  have hout : IsInfiniteSubOmega (A \ onesOf x) := by
     refine ⟨fun _ h ↦ hi.1 (ZFSet.mem_sdiff.mp h).1, fun N hN ↦ ?_⟩
     obtain ⟨n, hn, hNn, v, hv, hvx, hvb⟩ := exists_other_value h𝒱N
       (fun T hT ↦ hx T (ZFSet.mem_union.mpr (.inr hT))) hN hi.1
     exact ⟨n, ZFSet.mem_sdiff.mpr ⟨hn, fun ho ↦ hvb
-      ((hxF.2 n (hi.1 hn)).unique hvx (mem_ones.mp ho).2)⟩, hNn⟩
-  refine ⟨ones x, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hW).mpr
-    ⟨ones_mem (trans hX hxX), ZFSet.sep_subset⟩, ⟨ZFSet.sep_subset, fun N hN ↦ ?_⟩, x, hxX,
-      fun n hn ↦ by simp only [mem_ones, hn, true_and]⟩, hin, hout⟩
+      ((hxF.2 n (hi.1 hn)).unique hvx (mem_onesOf.mp ho).2)⟩, hNn⟩
+  refine ⟨onesOf x, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hW).mpr
+    ⟨onesOf_mem (trans hX hxX), ZFSet.sep_subset⟩, ⟨ZFSet.sep_subset, fun N hN ↦ ?_⟩, x, hxX,
+      fun n hn ↦ by simp only [mem_onesOf, hn, true_and]⟩, hin, hout⟩
   obtain ⟨n, hn, hNn⟩ := hin.2 N hN
   exact ⟨n, (ZFSet.mem_inter.mp hn).2, hNn⟩
 

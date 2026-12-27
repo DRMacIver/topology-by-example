@@ -12,8 +12,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PointKept.System
+import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # The ground model for the measured poset
@@ -67,11 +67,11 @@ at `q`. -/
 @[expose] def functions (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set ℕ) :
     ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ (α : ZFSet.{u}) (q v : ℕ),
-    z = ZFSet.pair α (ZFSet.pair (zfNat q) (zfNat v)) ∧ v ∈ slot (row (U α) 2) q)
+    z = ZFSet.pair α (ZFSet.pair (zfNat q) (zfNat v)) ∧ v ∈ row (row (U α) 2) q)
     (ZFSet.prod (aleph1In V) (ZFSet.prod ZFSet.omega ZFSet.omega))
 
 /-- The slalom of a stage. -/
-@[expose] def slalom (U : Set ℕ) (q : ℕ) : Set ℕ := slot (row U 1) q
+@[expose] def slalom (U : Set ℕ) (q : ℕ) : Set ℕ := row (row U 1) q
 
 /-- The system of tests at a countable ordinal. -/
 @[expose] def baseSystem (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set ℕ)
@@ -80,7 +80,7 @@ at `q`. -/
 /-- Members of the set of functions. -/
 theorem mem_functions {α : ZFSet.{u}} {q : ℕ} {b : ZFSet.{u}} :
     ZFSet.pair α (ZFSet.pair (zfNat q) b) ∈ functions V U ↔
-      α ∈ aleph1In V ∧ ∃ v ∈ slot (row (U α) 2) q, b = zfNat v := by
+      α ∈ aleph1In V ∧ ∃ v ∈ row (row (U α) 2) q, b = zfNat v := by
   refine ZFSet.mem_sep.trans ⟨?_, ?_⟩
   · rintro ⟨h, α', q', v, he, hv⟩
     obtain ⟨rfl, h2⟩ := ZFSet.pair_inj.mp he
@@ -94,10 +94,10 @@ theorem mem_functions {α : ZFSet.{u}} {q : ℕ} {b : ZFSet.{u}} :
 namespace IsBase
 
 private theorem ar_slot {S : Set ℕ} (hS : S ∈ reals V) (k : ℕ) :
-    Ar (reals V) fun p : ℕ × ℕ ↦ p.2 ∈ slot (row S k) p.1 := by
+    Ar (reals V) fun p : ℕ × ℕ ↦ p.2 ∈ row (row S k) p.1 := by
   have hA := arithClosed_reals (V := V)
   have h := ar_mem hS
-  simp only [slot, row, Set.mem_ofPred_eq]
+  simp only [row, row, Set.mem_ofPred_eq]
   arith hA [h, Primrec₂.natPair]
 
 /-- The functions form a set in the model. -/
@@ -120,7 +120,7 @@ theorem functions_mem (h : IsBase V ι r U) : functions V U ∈ V := by
   have key {α : ZFSet.{u}} (hα : α ∈ aleph1In V) (q v : ℕ) :
       (∃ w ∈ powersetIn V ZFSet.omega, ZFSet.pair α w ∈ r ∧ ∃ i ∈ ZFSet.omega.{u},
         ∃ j ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair (zfNat q) (zfNat v)) i ∈ π ∧
-          ZFSet.pair (ZFSet.pair (zfNat 2) i) j ∈ π ∧ j ∈ w) ↔ v ∈ slot (row (U α) 2) q := by
+          ZFSet.pair (ZFSet.pair (zfNat 2) i) j ∈ π ∧ j ∈ w) ↔ v ∈ row (row (U α) 2) q := by
     have hf := isFunction_of_isFunc h.func
     have hpr := pair_apply_mem hf ((dom_eq_of_isFunc h.func).symm ▸ hα)
     rw [(h.real α hα).2] at hpr
@@ -160,13 +160,13 @@ theorem isFamily (h : IsBase V ι r U) : IsFamily V Num.P (functions V U) where
   diff l hl l' hl' := by
     obtain ⟨G, -, hG, hGe, -⟩ := h.stage l hl
     obtain ⟨n, hn⟩ := hGe l' hl'
-    have hg (q : ℕ) : goals G (row (U l) 1) (Nat.pair 2 n) q = slot (row (U l') 2) q := by
+    have hg (q : ℕ) : goals G (row (U l) 1) (Nat.pair 2 n) q = row (row (U l') 2) q := by
       ext v
       simp [goals, hn]
     obtain ⟨G', -, hG', -⟩ := h.stage l' (isOrdinal_aleph1In.isTransitive _ hl hl')
     obtain ⟨m, hm⟩ := hG.avoid (Nat.pair 2 n) 0 fun q _ ↦ by
       obtain ⟨v, -, hv⟩ := hG'.value q
-      rw [hg, few_iff, show slot (row (U l') 2) q = {v} from Set.ext fun w ↦ hv w,
+      rw [hg, few_iff, show row (row (U l') 2) q = {v} from Set.ext fun w ↦ hv w,
         Set.encard_singleton]
       exact_mod_cast Nat.one_le_two_pow
     filter_upwards [eventually_ge_atTop m] with q hq a ha ha'
@@ -177,7 +177,7 @@ theorem isFamily (h : IsBase V ι r U) : IsFamily V Num.P (functions V U) where
 
 /-- **Late functions avoid the slaloms of all earlier stages**, and the slalom of their stage. -/
 theorem misses_slalom (h : IsBase V ι r U) (hδ : δ ∈ aleph1In V) (hl : l ∈ aleph1In V)
-    (hδl : l ∉ δ) : ∀ᶠ q : ℕ in atTop, ∀ v ∈ slot (row (U l) 2) q, v ∉ slalom (U δ) q := by
+    (hδl : l ∉ δ) : ∀ᶠ q : ℕ in atTop, ∀ v ∈ row (row (U l) 2) q, v ∉ slalom (U δ) q := by
   have ho := isOrdinal_aleph1In (M := V)
   obtain ⟨G, -, hG, hGe, -⟩ := h.stage l hl
   rcases (ho.mem hl).mem_trichotomous (ho.mem hδ) with hlt | rfl | hlt
@@ -207,7 +207,7 @@ theorem avoiding (h : IsBase V ι r U) : Avoiding V Num.s (functions V U) := by
       ZFSet.pair (ZFSet.pair q v) n ∈ π ∧ ZFSet.pair q v ∈ S) (by zfdef) fun n ↦ ?_
     simp only [exists_mem_omega, hp]
     exact Iff.rfl
-  have hTs {q v : ℕ} : v ∈ slot T q ↔ ZFSet.pair (zfNat q) (zfNat v) ∈ S := by
+  have hTs {q v : ℕ} : v ∈ row T q ↔ ZFSet.pair (zfNat q) (zfNat v) ∈ S := by
     constructor
     · rintro ⟨q', v', he, h1⟩
       obtain ⟨rfl, rfl⟩ := Nat.pair_eq_pair.mp he
@@ -220,7 +220,7 @@ theorem avoiding (h : IsBase V ι r U) : Avoiding V Num.s (functions V U) := by
   refine ⟨insert ξ ξ, isLimitOrdinal_aleph1In.2.2 _ hξ1, fun l hl hξl ↦ ?_⟩
   obtain ⟨G, -, hG, -, hGr⟩ := h.stage l hl
   obtain ⟨n, hn⟩ := hGr T hT ξ (hξl (ZFSet.mem_insert _ _)) hξ
-  have hg (q : ℕ) : goals G (row (U l) 1) (Nat.pair 0 n) q = slot T q := by
+  have hg (q : ℕ) : goals G (row (U l) 1) (Nat.pair 0 n) q = row T q := by
     ext v
     simp [goals, hn]
   obtain ⟨m, hm⟩ := hG.avoid (Nat.pair 0 n) 0 fun q _ ↦ by
@@ -309,7 +309,7 @@ private theorem exists_slender {t : ℕ → ℕ → Test} {e : ℕ} (y : ℕ →
   refine narrowAt_iff.mpr (le_trans ?_ (he' q hq))
   refine (few_iff (A := vals (codes t) y q)).mpr ?_ L hL hLv
   -- each test contributes a narrow set
-  have h1 (i m : ℕ) : {v | ∃ k, (q, seg y k, v) ∈ (t i m).2}.encard ≤ width e q := by
+  have h1 (i m : ℕ) : {v | ∃ k, (q, seg y k, v) ∈ (t i m).2}.encard ≤ PointKept.maxWidth e q := by
     have hfin : {v | ∃ k, (q, seg y k, v) ∈ (t i m).2}.Finite := by
       refine ((t i m).2.finite_toSet.image fun p ↦ p.2.2).subset ?_
       rintro v ⟨k, h⟩
@@ -332,7 +332,7 @@ private theorem exists_slender {t : ℕ → ℕ → Test} {e : ℕ} (y : ℕ →
     simp only [Set.mem_iUnion, Finset.mem_product, Finset.mem_range]
     exact ⟨(i, m), ⟨by dsimp only; omega, by dsimp only; omega⟩, k, h4⟩
   have h4 (F : Finset (ℕ × ℕ)) : (⋃ p ∈ F, {v | ∃ k, (q, seg y k, v) ∈ (t p.1 p.2).2}).encard ≤
-      (F.card * width e q : ℕ) := by
+      (F.card * PointKept.maxWidth e q : ℕ) := by
     induction F using Finset.induction_on with
     | empty => simp
     | insert p F hp ih =>
@@ -416,7 +416,7 @@ theorem exists_param (h : IsBase V ι r U) (Z : ZFSet.{u}) (hZ : Z ∈ V) : ∃ 
   have h0 : ∅ ∈ aleph1In V := isOrdinal_aleph1In.isTransitive.mem_trans ZFSet.omega_zero
     omega_mem_aleph1In
   have hi := h.isIn h0
-  obtain ⟨z, hz, hN⟩ := exists_pack (V := V) (xs := [primSet, ι, Z, functions V U, aleph1In V,
+  obtain ⟨z, hz, hN⟩ := exists_parameter (V := V) (xs := [primSet, ι, Z, functions V U, aleph1In V,
     rates, (baseSystem V U ∅).A, (baseSystem V U ∅).W, ∅]) (by
       simp [primSet_mem, h.memι, hZ, h.functions_mem, h1, rates_mem, hi.A, hi.W, empty_mem])
   refine ⟨z, hz, fun θ N hm hzN ↦ ?_⟩

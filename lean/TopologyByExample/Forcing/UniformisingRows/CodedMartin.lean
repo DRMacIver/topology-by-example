@@ -160,7 +160,8 @@ theorem CodedMartin.not_existsBinarySouslinTreeIn (h : CodedMartin V N I s) (hs 
     ((PureDelta0.mem_dom 0 1).toDefinable2 (M := N) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := h.exists_filter (Q := souslinTreePoset T hT hST)
     (souslinTree_empty_and_inj hT hST).2 (souslinTreePoset_hasCCC T hT hST)
-    (.inr ⟨hs, souslinTree_settling hT hST hI hIc⟩) h1 (hasInjectionIn_of_subset h1 fun _ h ↦ h)
+    (.inr ⟨hs, settlingPoset_souslinTree hT hST hI hIc⟩) h1 (hasInjectionIn_of_subset h1 fun _ h ↦
+    h)
     hR fun α hα t ht ↦ by
       have hα1 := isLimitOrdinal_aleph1In.2.2 α hα
       obtain ⟨γ, hγ, htf⟩ := hST.1 t ht

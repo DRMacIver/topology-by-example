@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Escape
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability

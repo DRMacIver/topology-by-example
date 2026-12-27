@@ -48,7 +48,7 @@ theorem projected_union (h : Regular (orders K c) X m (step K c hT hD) H)
   have hE := plain_code (C.sys.tail K.mem) hT (Code.union hD he)
   refine Borel.of_happens (I.rho_code K hT hE.mem) h.vertices h.arity ?_
   intro J hj
-  obtain ⟨G, L, hg, hl, rfl⟩ := split_generic hj
+  obtain ⟨G, L, hg, hl, rfl⟩ := Product.exists_eq_joint hj
   have hs := pattern_of_generic (C := C) hl
   have hw := (hsafe _ hi).prepared.fixed hl
   obtain ⟨α, hα, hstop⟩ :=

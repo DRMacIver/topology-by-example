@@ -10,6 +10,8 @@ public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionLocalization.Decide
 public import TopologyByExample.Forcing.PartitionLocalization.Order
 public import TopologyByExample.Forcing.PartitionTight.Fusion
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.OpenColouring.Statement
@@ -40,7 +42,6 @@ namespace TopologyByExample.Forcing.PartitionLocalization
 
 open TransitiveModel PPointLimit PartitionForcing PartitionForcing.Different CreatureQSet
 open CreatureQSet.Params PartitionTight
-open ProperIteration (prod_mem_submodel)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [TransitiveModel V]
   {D : Params M} {𝒟 A f p q s t v x y S T U X θ N : ZFSet.{u}} {h j k m n : ℕ}
@@ -167,7 +168,7 @@ theorem fatF_iff (hT : T ∈ V) :
     FatF D.full (lenSet D) (sucSet D) (famSet D) (bigSet D) T ↔ IsFat D V T := by
   constructor
   · rintro ⟨h1, ⟨t₀, ht₀, -⟩, h3, h4, h5⟩
-    have h3' : ∀ t ∈ T, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ T := fun t ht s hs hst ↦
+    have h3' : ∀ t ∈ T, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ T := fun t ht s hs hst ↦
       h3 t ht s (full_down (h1 t ht) hs hst) fun _ h ↦ hst h
     refine ⟨hT, ⟨fun t ht ↦ h1 t ht, h3 t₀ ht₀ ∅ empty_mem_full fun _ h ↦
       absurd h (ZFSet.notMem_empty _), h3', fun t ht ↦ ?_⟩, fun n ↦ ?_⟩
@@ -341,10 +342,10 @@ theorem mem_orders (hMV : M ⊆ V) : ZFSet.pair (zfNat n) (ZFSet.pair y x) ∈ o
 
 /-- The triples in the set of cones. -/
 theorem mem_cones (hMV : M ⊆ V) : ZFSet.pair t (ZFSet.pair x q) ∈ cones D hMV ↔
-    t ∈ D.full ∧ IsFat D V x ∧ IsFat D V q ∧ x = cone q t := by
-  have key (hx : IsFat D V x) (hq : IsFat D V q) : ConeF D.full t x q ↔ x = cone q t := by
+    t ∈ D.full ∧ IsFat D V x ∧ IsFat D V q ∧ x = subtreeAt q t := by
+  have key (hx : IsFat D V x) (hq : IsFat D V q) : ConeF D.full t x q ↔ x = subtreeAt q t := by
     rw [ZFSet.ext_iff]
-    simp only [mem_cone]
+    simp only [mem_subtreeAt]
     constructor
     · exact fun h s ↦ ⟨fun hs ↦ (h s (hx.tree.sub hs)).1 hs, fun hs ↦
         (h s (hq.tree.sub hs.1)).2 hs⟩
@@ -358,7 +359,7 @@ theorem mem_cones (hMV : M ⊆ V) : ZFSet.pair t (ZFSet.pair x q) ∈ cones D hM
     exact ⟨ht, h4.1, h4.2.1, (key h4.1 h4.2.1).mp h3⟩
   · rintro ⟨ht, hd, hq, h3⟩
     have he : (fatPoset D hMV).Le x q :=
-      (fatPoset_le hMV).mpr ⟨hd, hq, h3 ▸ fun _ h ↦ cone_sub h⟩
+      (fatPoset_le hMV).mpr ⟨hd, hq, h3 ▸ fun _ h ↦ subtreeAt_subset h⟩
     exact ⟨ZFSet.pair_mem_prod.mpr ⟨ht, he⟩, t, ht, _, he, x, (mem_fats hMV).mpr hd, q,
       (mem_fats hMV).mpr hq, rfl, rfl, (key hd hq).mpr h3⟩
 
@@ -389,8 +390,8 @@ theorem mem_submodel (hMV : M ⊆ V) (A : ArithModel V θ N) (hP : (fatPoset D h
   have hne := A.nonempty
   have hω := A.omega
   obtain ⟨h1, h2, h3, h4⟩ := h
-  refine ⟨sep_mem_model hm (prod_mem_submodel hm hω hl) ?_,
-    sep_mem_model hm (prod_mem_submodel hm h1 hl) ?_, h1, fun t ht ↦
+  refine ⟨sep_mem_model hm (Model.prod_mem hm hω hl) ?_,
+    sep_mem_model hm (Model.prod_mem hm h1 hl) ?_, h1, fun t ht ↦
       elemSubmodel_countable_subset hm.mem hm.regular hm.omega hm.elem.2.2 h1
         (isCountableIn_of_subset (hMV D.full_mem) (finSeqs_mem_of_mem omega_mem)
           (fun _ h ↦ full_sub h) isCountableIn_finSeqs_omega) ht⟩
@@ -429,7 +430,7 @@ the order with number `n`, at all long nodes. -/
 theorem exists_cones (hMV : M ⊆ V) (h𝒟 : 𝒟 ∈ V) (hsub : 𝒟 ⊆ (fatPoset D hMV).P)
     (hdown : ∀ d ∈ 𝒟, ∀ r, (fatPoset D hMV).Le r d → r ∈ 𝒟) (hp : IsFat D V p)
     (hdense : ∀ r, (fatPoset D hMV).Le r p → ∃ d ∈ 𝒟, (fatPoset D hMV).Le d r) (n : ℕ) :
-    ∃ q, IsFat D V q ∧ Fuses D n q p ∧ ∃ l : ℕ, ∀ t ∈ q, l ≤ lh t → cone q t ∈ 𝒟 := by
+    ∃ q, IsFat D V q ∧ Fuses D n q p ∧ ∃ l : ℕ, ∀ t ∈ q, l ≤ lh t → subtreeAt q t ∈ 𝒟 := by
   have hopen : ∀ a ∈ 𝒟, ∀ b, IsFat D V b → b ⊆ a → b ∈ 𝒟 := fun a ha b hb hba ↦
     hdown a ha b ((fatPoset_le hMV).mpr ⟨hb, (mem_fats hMV).mp (hsub ha), hba⟩)
   obtain ⟨U, l, hU⟩ := exists_reduced_of_dense (𝒟 := 𝒟) (k := n) (m := level D n p) hMV h𝒟 hp
@@ -441,9 +442,10 @@ theorem exists_cones (hMV : M ⊆ V) (h𝒟 : 𝒟 ∈ V) (hsub : 𝒟 ⊆ (fatP
 
 /-- The cones at the nodes of a level are predense. -/
 theorem exists_common (hr : IsFat D V p) (hrq : p ⊆ q) (l : ℕ) :
-    ∃ t ∈ q, lh t = l ∧ IsFat D V (cone p t) ∧ cone p t ⊆ p ∧ cone p t ⊆ cone q t := by
+    ∃ t ∈ q, lh t = l ∧ IsFat D V (subtreeAt p t) ∧ subtreeAt p t ⊆ p ∧ subtreeAt p t ⊆ subtreeAt q
+    t := by
   obtain ⟨t, ht, -, hl⟩ := hr.tree.exists_above hr.tree.ne (n := l) (lh_empty ▸ Nat.zero_le _)
-  exact ⟨t, hrq ht, hl, hr.cone ht, fun _ h ↦ cone_sub h, cone_mono hrq⟩
+  exact ⟨t, hrq ht, hl, hr.cone ht, fun _ h ↦ subtreeAt_subset h, subtreeAt_mono hrq⟩
 
 /-- **The forcing with fat trees allows fusion.** -/
 theorem fusing (hMV : M ⊆ V) :
@@ -466,7 +468,7 @@ theorem fusing (hMV : M ⊆ V) :
   fin E hE hEP hdown p hp hdense n := by
     have hp := (mem_fats hMV).mp hp
     obtain ⟨q, hq, h1, l, hl⟩ := exists_cones hMV hE hEP hdown hp hdense n
-    refine ⟨q, (mem_orders hMV).mpr ⟨hq, hp, h1⟩, cone q '' {t | t ∈ q ∧ lh t = l},
+    refine ⟨q, (mem_orders hMV).mpr ⟨hq, hp, h1⟩, subtreeAt q '' {t | t ∈ q ∧ lh t = l},
       Set.Finite.image _ ((D.finite_level l).subset fun t ht ↦ ⟨hq.tree.sub ht.1, ht.2⟩), ?_,
       fun r hr ↦ ?_⟩
     · rintro _ ⟨t, ⟨ht, htl⟩, rfl⟩

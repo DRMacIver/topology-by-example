@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 public import TopologyByExample.Forcing.SmallSplitting.ManySplit
 
@@ -68,9 +69,9 @@ theorem ManySplitIn.extend (M : CTM.{u}) (h : ManySplitIn M.carrier) {G : Set ZF
   have hT : T ∈ M.carrier := sep_mem_of_definable (by
     unfold I C B
     tvdef [pred_ext, hEd']) hS
-  have hTs : IsSmall M.carrier T := by
-    refine isSmall_of_cover (I := ZFSet.omega) (R := fun p ξ ↦ I (de ℕ p) ∧ ¬ C (de ℕ p) ξ) hT
-      omega_mem (isSmall_of_countable omega_mem isCountableIn_omega) (by
+  have hTs : SmallIn M.carrier T := by
+    refine smallIn_of_cover (I := ZFSet.omega) (R := fun p ξ ↦ I (de ℕ p) ∧ ¬ C (de ℕ p) ξ) hT
+      omega_mem (smallIn_of_isCountableIn omega_mem isCountableIn_omega) (by
         unfold I C B
         tvdef [pred_ext, hEd']) (fun ξ hξ ↦ ?_) fun p _ U hU hUT hUp ↦ ?_
     · obtain ⟨-, p, hp⟩ := ZFSet.mem_sep.mp hξ
@@ -79,14 +80,14 @@ theorem ManySplitIn.extend (M : CTM.{u}) (h : ManySplitIn M.carrier) {G : Set ZF
       · obtain ⟨T', hT', hs, hc⟩ := h _ (hB (de ℕ p)) fun m hm ↦ by
           obtain ⟨j, hj, hmj, hjB⟩ := hI m hm
           exact ⟨j, hj, hmj, (hBm hj).mpr hjB⟩
-        refine hs.subset hU hT' fun ξ hξ ↦ by_contra fun hξT ↦ (hUp ξ hξ).2 ?_
+        refine smallIn_of_subset hU hT' (fun ξ hξ ↦ by_contra fun hξT ↦ (hUp ξ hξ).2 ?_) hs
         obtain ⟨h3, h4⟩ := hc ξ (ZFSet.mem_sep.mp (hUT hξ)).1 hξT
         refine ⟨fun m hm ↦ ?_, fun m hm ↦ ?_⟩
         · obtain ⟨j, hj, hmj, h5, h6⟩ := h3 m hm
           exact ⟨j, hj, hmj, h5, (hBm hj).mp h6⟩
         · obtain ⟨j, hj, hmj, h5, h6⟩ := h4 m hm
           exact ⟨j, hj, hmj, h5, (hBm hj).mp h6⟩
-      · refine isSmall_of_countable hU (isCountableIn_of_finite hU
+      · refine smallIn_of_isCountableIn hU (isCountableIn_of_finite hU
           (Set.Subsingleton.finite fun ξ hξ ↦ (hI (hUp ξ hξ).1).elim))
   refine ⟨T, hsub hT, ?_, fun ξ hξ hξT ↦ ?_⟩
   · change HasInjectionIn _ T (aleph1In _)

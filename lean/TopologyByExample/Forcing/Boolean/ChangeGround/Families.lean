@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Local
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Joins
+public import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Detecting incompleteness using new families of old elements

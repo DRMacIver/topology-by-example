@@ -55,12 +55,6 @@ structure StemModel (ℙ : ForcingPoset M) (St : ZFSet.{u} → ZFSet.{u} → Pro
   correct : Correct ℙ St I
   info : I.In {x | x ∈ N}
 
-/-- Appending a term to a finite sequence is a bounded operation. -/
-theorem bdef_snoc {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : BTerm N t)
-    (hs : BTerm N s) (hr : BTerm N r) : BDef N (fun ρ ↦ t ρ = snoc (s ρ) (r ρ)) :=
-  BDef.atom (B := fun a b c _ ↦ a = snoc b c) (fun i j k _ ↦ PureDelta0.isSnoc j k i)
-    (fun _ _ _ _ _ ↦ Iff.rfl) ht hs hr ht
-
 /-- Natural numbers inject into the conditions of a forcing with stems. -/
 theorem Stemmed.omega_injects (hS : Stemmed ℙ St) : HasInjectionIn M ZFSet.omega ℙ.P := by
   have hd := hS.definable
@@ -109,7 +103,7 @@ theorem exists_stemModel (hS : Stemmed ℙ St) (h : ArithModel M θ N) (hP : ℙ
   have hω := h.omega
   have hi := hS.omega_injects
   have hp₁ := powerset_mem h.model ℙ.P_mem hpow hω hi
-  have hp₂ := powerset_mem h.model ℙ.P_mem hpow (prod_mem_submodel h.model hω hω)
+  have hp₂ := powerset_mem h.model ℙ.P_mem hpow (Model.prod_mem h.model hω hω)
     (hasInjectionIn_prod_of_infinite ℙ.P_mem hi omega_mem omega_mem hi hi)
   have h𝒩 := h.arithClosed
   have hF : finSeqs ZFSet.omega.{u} ∈ N := elemSubmodel_finSeqs_mem h.model.mem h.model.regular
@@ -120,12 +114,12 @@ theorem exists_stemModel (hS : Stemmed ℙ St) (h : ArithModel M θ N) (hP : ℙ
   obtain ⟨s₁, h₄, h₄'⟩ := MeasuredQSet.exists_rel_model h (ar_strRel' h𝒩)
   obtain ⟨s₂, h₅, h₅'⟩ := MeasuredQSet.exists_rel_model h (ar_loRel' h𝒩)
   have hprod {A B : ZFSet.{u}} (hA : A ∈ N) (hB : B ∈ N) : ZFSet.prod A B ∈ N :=
-    prod_mem_submodel h.model hA hB
+    Model.prod_mem h.model hA hB
   have hv (i : ℕ) : BTerm N fun ρ ↦ ρ i := .var hne i
   have hsu := sep_mem_model h.model (hprod hP (hprod hF hω)) (R := fun z ↦ ∃ X ∈ ℙ.P,
     ∃ t ∈ finSeqs ZFSet.omega, ∃ k ∈ ZFSet.omega, (∃ y ∈ z, ∃ x ∈ y, x = ZFSet.pair t k ∧
       z = ZFSet.pair X x) ∧ ∃ s ∈ finSeqs ZFSet.omega, s = snoc t k ∧ ZFSet.pair X s ∈ st) (by
-      bdef hne [bdef_snoc (hv _) (hv _) (hv _)])
+      bdef hne [BDef.isSnoc (hv _) (hv _) (hv _)])
   have h₆' : ∀ X t, ZFSet.pair X t ∈ st ↔ X ∈ ℙ.P ∧ t ∈ finSeqs ZFSet.omega ∧ St X t :=
     fun X t ↦ (hsti X t).trans ⟨fun h ↦ ⟨hS.mem h, hS.seq h, h⟩, fun h ↦ h.2.2⟩
   obtain ⟨su, h₇, h₇'⟩ : ∃ su ∈ N, ∀ X t k, ZFSet.pair X (ZFSet.pair t k) ∈ su ↔ X ∈ ℙ.P ∧
@@ -238,7 +232,7 @@ theorem exists_sequence (hE : E ∈ N) (hEd : Down ℙ E) {Ψ : ZFSet.{u} → ZF
   have i₇ : I.s₂ ∈ N := h.info.s₂
   have hIM : I.In M := ⟨hm.trans i₁, hm.trans i₂, hm.trans i₃, hm.trans i₄, hm.trans i₅,
     hm.trans i₆, hm.trans i₇⟩
-  have hB := sep_mem_model hm (prod_mem_submodel hm hω hP) (R := fun z ↦ ∃ i ∈ ZFSet.omega,
+  have hB := sep_mem_model hm (Model.prod_mem hm hω hP) (R := fun z ↦ ∃ i ∈ ZFSet.omega,
     ∃ X ∈ ℙ.P, z = ZFSet.pair i X ∧ Ψ i X ∧ ReadF ℙ I E X) (by
       have h1 : BDef N fun ρ ↦ Ψ (ρ 1) (ρ 0) := bdef_reindex hΨ fun | 0 => 1 | _ => 0
       unfold ReadF NearF

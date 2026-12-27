@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.IndependentSplitting.Ultrafilter
 
 /-!
@@ -71,7 +72,7 @@ private theorem finite_seq {L : Set ZFSet.{u}} (hL : L.Finite) (hδ : δ ∈ ale
 
 /-- A set which meets the first sets of the sequence belongs to an ultrafilter which contains
 these sets. -/
-theorem exists_point (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ) (hK : K ∈ reals V) (h : Meets B δ K) :
+theorem exists_point (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ) (hK : K ∈ realsIn V) (h : Meets B δ K) :
     ∃ ξ ∈ aleph1In V, In k ξ K ∧ ∀ α ∈ δ, In k ξ (apply B α) := by
   have hw {ξ} (h : ξ ∈ δ) : ξ ∈ aleph1In V := isOrdinal_aleph1In.isTransitive _ hδ h
   obtain ⟨s, hs, hsi, hsK, hsB⟩ := IndependentSplitting.exists_pseudointersection (K := K)
@@ -97,23 +98,23 @@ theorem exists_point (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ) (hK : K ∈ rea
 of the first `δ` sets of the sequence. -/
 @[expose] def _root_.TopologyByExample.Forcing.FarRelationRows.Covers
     (V : Set ZFSet.{u}) [TransitiveModel V] (R k B δ p C : ZFSet.{u}) : Prop :=
-  ∀ X ∈ reals V, Inside V R k p X → ∃ O ∈ C, ∃ α ∈ δ, AlmostSubset (O ∩ apply B α) X
+  ∀ X ∈ realsIn V, Inside V R k p X → ∃ O ∈ C, ∃ α ∈ δ, AlmostSubset (O ∩ apply B α) X
 
 /-- **Countable families of good sets.** If there is no free sequence, then for each ultrafilter
 `p` inside `W` which contains the first `δ` sets there is a countable family of good subsets of `W`
 which describes the sets around `p`. -/
 theorem exists_family (hF : NoFree V R) (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ)
-    (hp : p ∈ aleph1In V) (hpB : ∀ α ∈ δ, In k p (apply B α)) (hW : W ∈ reals V)
+    (hp : p ∈ aleph1In V) (hpB : ∀ α ∈ δ, In k p (apply B α)) (hW : W ∈ realsIn V)
     (hWp : Inside V R k p W) :
-    ∃ C ∈ V, C ⊆ reals V ∧ IsCountableIn V C ∧ (∀ O ∈ C, Good V R B δ O ∧ O ⊆ W) ∧
+    ∃ C ∈ V, C ⊆ realsIn V ∧ IsCountableIn V C ∧ (∀ O ∈ C, Good V R B δ O ∧ O ⊆ W) ∧
       Covers V R k B δ p C := by
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have h1 := aleph1In_mem (M := V)
   have hk := S.filt_mem
   have hpV := trans h1 hp
   have hδV := trans h1 hδ
-  let z := ZFSet.sep (fun F ↦ ZFSet.pair p F ∈ k) (reals V)
-  let J := ZFSet.sep (fun K ↦ ∃ α ∈ δ, ¬ IsInfiniteSubOmega (K ∩ apply B α)) (reals V)
+  let z := ZFSet.sep (fun F ↦ ZFSet.pair p F ∈ k) (realsIn V)
+  let J := ZFSet.sep (fun K ↦ ∃ α ∈ δ, ¬ IsInfiniteSubOmega (K ∩ apply B α)) (realsIn V)
   have hz : z ∈ V := sep_mem_of_definable (by zfdef) hP
   have hJ : J ∈ V := by
     refine sep_mem_of_definable ?_ hP
@@ -121,7 +122,7 @@ theorem exists_family (hF : NoFree V R) (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ 
     refine .bex' (.const hδV) (.not ?_)
     exact definable1_infiniteSubOmega.app
       (.inter (.var 1) (.apply (.const S.seq_mem) (.var 0)))
-  have hmJ {K} (hK : K ∈ reals V) : K ∉ J ↔ Meets B δ K := by
+  have hmJ {K} (hK : K ∈ realsIn V) : K ∉ J ↔ Meets B δ K := by
     rw [ZFSet.mem_sep, and_iff_right hK, Meets]
     push Not
     rfl

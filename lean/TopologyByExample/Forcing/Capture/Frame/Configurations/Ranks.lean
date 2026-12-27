@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.StepSize
 public import TopologyByExample.Forcing.Capture.Frame.Events.Extension
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Compression
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
@@ -29,7 +30,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureFrame
 
 open TransitiveModel CaptureVertices CaptureTraces
-open CohenSymmetry (Small)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {T G A C r α β : ZFSet.{u}}
 
@@ -98,7 +98,7 @@ theorem bounded (hc : C ∈ V) (hs : C ⊆ ZFSet.sUnion (ran r)) (hcnt : IsCount
     ∃ β ∈ aleph1In V, C ⊆ apply r β := by
   have hr := h.mem
   have hd : Definable2 V fun A α ↦ A ∈ apply r α := by zfdef
-  obtain ⟨β, hβ, hh⟩ := bound_requests hc hcnt hd fun _ ha ↦ h.appears.mp (hs ha)
+  obtain ⟨β, hβ, hh⟩ := exists_countable_bound hc hcnt hd fun _ ha ↦ h.appears.mp (hs ha)
   refine ⟨_, hβ, fun A ha ↦ ?_⟩
   obtain ⟨α, hα, he⟩ := hh _ ha
   exact h.mono hβ hα he

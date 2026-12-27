@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Joint
 public import TopologyByExample.Forcing.Capture.Mixed.TraceQuiet.Start
+public import TopologyByExample.Forcing.Proper.ChainCondition
 
 /-!
 # The chain condition of the patterns at the first stage and at limits
@@ -75,8 +76,8 @@ theorem start_keeps {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P) :
   have hu := hh P.P (by simp)
   have hv := hh P.le (by simp)
   refine ⟨_, _, hk, hq, hl, hu, hv, hh A (by simp), _, .refl hp,
-    ccc_master (start_ccc _) hk hq hl hp, fun w hw ↦ ?_⟩
-  exact ccc_master (start_product hc) hk (model_prod_mem hk hq hu)
+    HasCCC.isNGenericIn (start_ccc _) hk hq hl hp, fun w hw ↦ ?_⟩
+  exact HasCCC.isNGenericIn (start_product hc) hk (Model.prod_mem hk hq hu)
     (product_relation_mem hk hq hl hu hv) (ZFSet.pair_mem_prod.mpr ⟨hp, hw⟩)
 
 namespace History
@@ -106,7 +107,7 @@ theorem joint_limit (hl : Limit i) (hg : IsGeneric (Λ.hor hi) G) :
   have hccc : HasCCC (Λ.world hg).carrier (Λ.old hg ho hsi) := by
     rw [hstart]; exact start_ccc _
   obtain ⟨p, hpp, hpr⟩ := hc'.reduce _ hy
-  have hh := ccc_master hccc hp.toModel hp.points hp.order hpp
+  have hh := HasCCC.isNGenericIn hccc hp.toModel hp.points hp.order hpp
   obtain ⟨d, -, hd, hj⟩ := h.single hg hl hk hx hik ho hl.1 hsi h0 hy (he y (by simp))
     hh (mem_shadow.mpr ⟨hpp, hpr⟩)
   exact ⟨_, _, hq.toModel, hq.points, hq.order, hs hu, hs hv, he A (by simp), _, hd, hj⟩

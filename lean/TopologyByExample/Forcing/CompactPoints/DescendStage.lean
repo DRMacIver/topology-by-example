@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactPoints.Descend
 public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.CompactPoints.ClosedTower
 import TopologyByExample.Forcing.FarRelationRows.InfStage
@@ -72,12 +73,12 @@ theorem descend_isPicIn (hF : NoFree V R) : IsPicIn V (descend S hz hzu) :=
     closers_subset
 
 /-- Closures are the same in two models with the same sets of natural numbers. -/
-theorem adh_iff {W : Set ZFSet.{u}} [TransitiveModel W] (hr : reals W = reals V)
+theorem adh_iff {W : Set ZFSet.{u}} [TransitiveModel W] (hr : realsIn W = realsIn V)
     {P : ZFSet.{u} → Prop} : Adh W R k c P ↔ Adh V R k c P := by
   unfold Adh
   rw [hr]
 
-theorem isUltra_iff {W : Set ZFSet.{u}} [TransitiveModel W] (hr : reals W = reals V)
+theorem isUltra_iff {W : Set ZFSet.{u}} [TransitiveModel W] (hr : realsIn W = realsIn V)
     {P : ZFSet.{u} → Prop} (h : IsUltra V P) : IsUltra W P :=
   ⟨h.nonempty, h.inter, fun h1 h2 ↦ h.up h1 (hr ▸ h2), fun h1 ↦ h.ultra (hr ▸ h1)⟩
 
@@ -92,7 +93,7 @@ theorem PointList.extend (S : PointList M.carrier R k) {P : ForcingPoset M.carri
   have hsub : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier :=
     countablyClosed_aleph1In_eq M _ hP hG
-  have hr : reals (M.extend P hG).carrier = reals M.carrier :=
+  have hr : realsIn (M.extend P hG).carrier = realsIn M.carrier :=
     countablyClosed_powersetIn_omega_eq M _ hP hG
   refine { S.toFarRel.mono_model hsub hr with
     far_empty := S.far_empty
@@ -118,8 +119,8 @@ sequence of closed sets of points as in the definition of `PointSetting`, and al
 second step on this sequence are satisfied. -/
 theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
     (hz : z ∈ M.carrier) (hzu : IsUltra M.carrier (· ∈ z))
-    (haway : ∀ ξ ∈ aleph1In M.carrier, ∃ A ∈ reals M.carrier, In k ξ A ∧
-      ∃ a ∈ reals M.carrier, a ∈ z ∧ Far R A a) (hF : NoFree M.carrier R)
+    (haway : ∀ ξ ∈ aleph1In M.carrier, ∃ A ∈ realsIn M.carrier, In k ξ A ∧
+      ∃ a ∈ realsIn M.carrier, a ∈ z ∧ Far R A a) (hF : NoFree M.carrier R)
     (hG : IsGeneric (descend S hz hzu) G) :
     ∃ I, PointSetting (M.extend _ hG).carrier R k I ∧ CHIn (M.extend _ hG).carrier ∧
       Close (M.extend _ hG).carrier R k I ∧ Pointed (M.extend _ hG).carrier R k I ∧
@@ -129,7 +130,7 @@ theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     countablyClosed_aleph1In_eq M _ hP hG
-  have hr : reals (M.extend _ hG).carrier = reals M.carrier :=
+  have hr : realsIn (M.extend _ hG).carrier = realsIn M.carrier :=
     countablyClosed_powersetIn_omega_eq M _ hP hG
   have hO := isOrdinal_aleph1In (M := M.carrier)
   have h1M := aleph1In_mem (M := M.carrier)

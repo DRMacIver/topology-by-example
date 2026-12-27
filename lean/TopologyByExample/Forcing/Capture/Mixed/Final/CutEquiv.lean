@@ -470,7 +470,7 @@ private theorem equiv_of_same_short_case {N₁ : CTM.{u}} {L₁ L₂ : Layout N�
         rw [hpres2_i H hi₁ hH₁]; exact isOrdinal_aleph2In.mem_trans hja d.ha)
       have hQ_eq₂ : record (L₂.old hH₂ hj₂ hsub_n) = record (Q n) := by
         have hrec_later {U₁ U₂ : Set ZFSet.{u}} [TransitiveModel U₁] [TransitiveModel U₂]
-            (hU : U₁ ⊆ U₂) (P : ForcingPoset U₁) : record (later P hU) = record P := rfl
+            (hU : U₁ ⊆ U₂) (P : ForcingPoset U₁) : record (P.over hU) = record P := rfl
         have h1 : record (L₁.old hH₁ hj₁ hsub_n) = record (L₁.order hHj₁) :=
           (congrArg record (L₁.old_eq hH₁ hj₁ hsub_n)).trans (hrec_later _ _)
         have h2 : record (L₂.old hH₂ hj₂ hsub_n) = record (L₂.order hHn₂) := by
@@ -680,7 +680,7 @@ theorem equiv_of_same_at_cut {N₁ : CTM.{u}} {L₁ L₂ : Layout N₁} {X₁ θ
           hH₁ hH₂ hfp.2.2.1 hfp.2.2.2.2.2.1 (b_i := b_i) (b_j := b_j) hb_i_val
           (fun τ hτK hτN ↦ by rw [← hpart_j]; exact hb_j_val τ hτK hτN) hp_K_j).2
         have ⟨hmp_j, hiff_j⟩ := hb_j_eq p hhpj hp_K_j
-        have hcut_j : Cut (later (W := (L₁.world hH₁).carrier) (L₁.order hHj₁)
+        have hcut_j : Cut (ForcingPoset.over (W := (L₁.world hH₁).carrier) (L₁.order hHj₁)
             ((L₁.cut hj₁ hi₁ hsub_j).extension H)) (L₁.order hH₁) := by
           have hc := old_cut_order hH₁ hj₁ hsub_j
           rwa [L₁.old_eq hH₁ hj₁ hsub_j] at hc

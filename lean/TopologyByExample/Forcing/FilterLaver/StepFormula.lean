@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Formula
 public import TopologyByExample.Forcing.FilterLaver.StepPoset
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.FilterLaver.Internal
 
@@ -129,21 +130,23 @@ private theorem bodyOn_iff (h2 : ρ 2 = finSeqs ZFSet.omega) (h5 : ρ 5 = o)
     BodyOn N ρ v H F ↔ Body N (mixed N (positives N o v) H) F := by
   unfold BodyOn FamPosOn
   rw [h2, h5, h7, h8, h12]
-  have hsub (hF' : F ⊆ full) (t : ZFSet.{u}) : sec F t ⊆ ZFSet.omega := fun k hk ↦
-    (ZFSet.pair_mem_prod.mp (hF' (mem_sec.mp hk))).2
+  have hsub (hF' : F ⊆ full) (t : ZFSet.{u}) : sectionOf F t ⊆ ZFSet.omega := fun k hk ↦
+    (ZFSet.pair_mem_prod.mp (hF' (mem_sectionOf.mp hk))).2
   have hev {t : ZFSet.{u}} (ht : t ∈ finSeqs ZFSet.omega) :
       t ∈ evenSeqs ↔ dom t ∈ evens ZFSet.omega := ZFSet.mem_sep.trans (and_iff_right ht)
   constructor
   · rintro ⟨h, h'⟩
     refine ⟨hF, h, fun t ht ↦ (mem_sec_mixed h1 hH ht).mpr ?_⟩
     obtain ⟨Y, hY, hYo, h3, h4, h5, h6⟩ := h' t ht
-    obtain rfl : Y = sec F t := ZFSet.ext fun k ↦ ⟨fun hk ↦ mem_sec.mpr (h3 k (hYo hk) hk),
-      fun hk ↦ h4 k (hsub h t hk) (mem_sec.mp hk)⟩
+    obtain rfl : Y = sectionOf F t :=
+      ZFSet.ext fun k ↦ ⟨fun hk ↦ mem_sectionOf.mpr (h3 k (hYo hk) hk),
+      fun hk ↦ h4 k (hsub h t hk) (mem_sectionOf.mp hk)⟩
     exact ⟨fun he ↦ mem_positives.mpr ⟨hY, hYo, h5 ((hev ht).mpr he)⟩, fun he ↦
       h6 fun h ↦ he ((hev ht).mp h)⟩
   · intro h
-    refine ⟨h.sub, fun t ht ↦ ⟨sec F t, sec_mem hF (seq_mem ht), hsub h.sub t,
-      fun k _ hk ↦ mem_sec.mp hk, fun k _ hk ↦ mem_sec.mpr hk, fun he ↦ ?_, fun he ↦ ?_⟩⟩
+    refine ⟨h.sub, fun t ht ↦ ⟨sectionOf F t, sectionOf_mem hF (seq_mem ht), hsub h.sub t,
+      fun k _ hk ↦ mem_sectionOf.mp hk, fun k _ hk ↦ mem_sectionOf.mpr hk, fun he ↦ ?_, fun he ↦
+      ?_⟩⟩
     · exact (mem_positives.mp (((mem_sec_mixed h1 hH ht).mp (h.part t ht)).1
         ((hev ht).mp he))).2.2
     · exact ((mem_sec_mixed h1 hH ht).mp (h.part t ht)).2 fun h ↦ he ((hev ht).mpr h)
@@ -174,12 +177,12 @@ theorem strongerOn_iff (h2 : ρ 2 = finSeqs ZFSet.omega) (h7 : ρ 7 = ZFSet.omeg
   rw [h2, h7]
   refine and_congr (and_congr_right fun _ ↦ forall₂_congr fun u hu ↦ forall₂_congr fun k hk ↦
     imp_congr_right fun _ ↦ imp_congr ⟨?_, fun h ↦ ⟨_, snoc_mem_finSeqs hu hk, rfl, h⟩⟩
-      mem_sec.symm) (forall₂_congr fun u _ ↦ imp_congr_right fun _ ↦ ⟨fun h k hk ↦ ?_,
-        fun h k _ hk ↦ mem_sec.mp (h (mem_sec.mpr hk))⟩)
+      mem_sectionOf.symm) (forall₂_congr fun u _ ↦ imp_congr_right fun _ ↦ ⟨fun h k hk ↦ ?_,
+        fun h k _ hk ↦ mem_sectionOf.mp (h (mem_sectionOf.mpr hk))⟩)
   · rintro ⟨y, -, rfl, h⟩
     exact h
-  · have hk := mem_sec.mp hk
-    exact mem_sec.mpr (h k (ZFSet.pair_mem_prod.mp (hG hk)).2 hk)
+  · have hk := mem_sectionOf.mp hk
+    exact mem_sectionOf.mpr (h k (ZFSet.pair_mem_prod.mp (hG hk)).2 hk)
 
 open Classical in
 /-- The forcing at a stage: if the family `v` is sequential and the coideal of the tower `T` is

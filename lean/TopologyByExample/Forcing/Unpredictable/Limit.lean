@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Dense
 public import TopologyByExample.Forcing.Unpredictable.Translate
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.PartitionForcing.Iterate
@@ -170,7 +171,7 @@ theorem upTo_limitTwin (hI : Invariant S x) (hlim : ∀ c ∈ b, insert c c ∈ 
   have hbo := csIter_isOrdinal S hb
   have hcb' := hbo.isTransitive c hcb
   have hg := upTo_generic hc hcb' (limitTwin_generic hI hlim hxb htw hL)
-  refine (eq_of_subset hA'.right hg.toIsFilter fun r hr ↦ ?_).symm
+  refine (IsGeneric.eq_of_subset_filter hA'.right hg.toIsFilter fun r hr ↦ ?_).symm
   have hrP := hA'.right.subset hr
   refine ⟨hrP, mem_mono hb hcb' hrP, fun e he heb hxe B hB ↦ ?_⟩
   by_cases hec : e ∈ c

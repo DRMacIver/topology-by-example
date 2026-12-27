@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Equality
 public import TopologyByExample.Forcing.Capture.Signs.Letters.AssignedFamilies
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.SuccessorGerms
 public import TopologyByExample.Forcing.Model.Elements

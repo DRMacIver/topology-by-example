@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Suborder
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Thin
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 
 /-!
 # Deciding the trace of a pattern filter on a model
@@ -77,7 +78,7 @@ theorem decisions {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P) (hf : Q
     refine ⟨_, hpg, fun x hx hxp hh q hq hqp ↦ ?_⟩
     obtain ⟨r, hr, hrp, hrx⟩ := hh
     exact (ha q hq hqp x hx hxp).2 ((ha r hr hrp x hx hxp).1 hrx)
-  obtain ⟨A, ha, hs, hv, hh, hg⟩ := CaptureEvents.pieces hc hd
+  obtain ⟨A, ha, hs, hv, hh, hg⟩ := HasCCC.exists_countable_deciding hc hd
     (fun _ _ hl h ↦ h.mono hl) ht
   refine ⟨_, ha, hs, hv, hh, fun v hv ↦ ?_⟩
   obtain ⟨G, hG, hvg⟩ := exists_generic M P hv

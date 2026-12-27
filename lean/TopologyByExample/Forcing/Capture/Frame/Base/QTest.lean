@@ -104,7 +104,7 @@ theorem enough_test (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
   have hd' : Definable2 V (fun a z ↦ ¬ Enough V D Y H a z) := by
     unfold Enough row
     zfdef [accept_def hmv D hy]
-  have ht := hs.union (finSubsetsIn_mem hd) (fin_countable hd
+  have ht := hs.union (finSubsetsIn_mem hd) (isCountableIn_finSubsetsIn hd
     (isCountableIn_of_mem_aleph1In hδ)) hd' (by
       intro a ha
       have ha' := trans (finSubsetsIn_mem hd) ha

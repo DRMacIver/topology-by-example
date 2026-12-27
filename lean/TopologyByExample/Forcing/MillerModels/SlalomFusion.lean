@@ -16,6 +16,7 @@ public import TopologyByExample.Forcing.Miller.Cone
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionForcing.Width
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Model.DependentChoice
 
@@ -144,7 +145,7 @@ theorem Table.refine_node (h : Table N W Y Δ) (hT : IsMillerTree N T) (hd : Dec
   have hYm {A w} (hA : A ∈ Y) (hw : w ∈ A) : w ∈ N := trans (trans h₂ hA) hw
   obtain ⟨d, hdn⟩ := mem_omega_iff.mp hds
   have hw : ∀ i ∈ ZFSet.omega, snoc s i ∈ T → ∃ c ∈ I,
-      (millerPoset N).Le (apply E c) (millerSubtree T (snoc s i)) ∧
+      (millerPoset N).Le (apply E c) (subtreeAt T (snoc s i)) ∧
         ∃ f : Fin (W d) → ZFSet.{u}, ∀ y ∈ powersetIn N i, P i y c → ∃ j, f j = y := by
     intro i hi hiT
     obtain ⟨c, hc, A, hA⟩ := hd _ hds _ (millerSubtree_le hT hiT)

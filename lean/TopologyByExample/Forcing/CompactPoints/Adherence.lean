@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.NoNewReals.Chain
@@ -55,9 +56,9 @@ structure IsUltra (V : Set ZFSet.{u}) [TransitiveModel V] (P : ZFSet.{u} → Pro
   /-- Intersections of two members are members. -/
   inter : ∀ {W W'}, P W → P W' → P (W ∩ W')
   /-- Larger sets are members. -/
-  up : ∀ {W W'}, P W → W' ∈ reals V → W ⊆ W' → P W'
+  up : ∀ {W W'}, P W → W' ∈ realsIn V → W ⊆ W' → P W'
   /-- One of each set and its complement is a member. -/
-  ultra : ∀ {W}, W ∈ reals V → P W ∨ P (co W)
+  ultra : ∀ {W}, W ∈ realsIn V → P W ∨ P (co W)
 
 /-- The relation `R` of being far and a family `k` of ultrafilters with indices in `I`, called
 points. Each sequence of points has a cluster point in the family, and a countable set of points is
@@ -71,16 +72,16 @@ structure PointFamily (V : Set ZFSet.{u}) [TransitiveModel V] (I R k : ZFSet.{u}
   /-- The family of points belongs to the model. -/
   filt_mem : k ∈ V
   /-- The points consist of sets of natural numbers. -/
-  filt_sub : k ⊆ ZFSet.prod I (reals V)
+  filt_sub : k ⊆ ZFSet.prod I (realsIn V)
   /-- The points are ultrafilters. -/
   isUltra : ∀ {ξ}, ξ ∈ I → IsUltra V (In k ξ)
   /-- Each sequence of points has a cluster point. -/
   cluster : ∀ f ∈ V, ZFSet.IsFunc ZFSet.omega I f → ∃ ξ ∈ I,
-    ∀ A ∈ reals V, ∀ a ∈ reals V, Far R A a → In k ξ a →
+    ∀ A ∈ realsIn V, ∀ a ∈ realsIn V, Far R A a → In k ξ a →
       ∀ m ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, m ∈ n ∧ ¬ In k (apply f n) A
   /-- Some countable set of points is dense. -/
   dense : ∃ E ∈ V, E ⊆ I ∧ IsCountableIn V E ∧
-    ∀ A ∈ reals V, (∀ η ∈ E, In k η A) → ∀ a ∈ reals V, Far R A a → a = ∅
+    ∀ A ∈ realsIn V, (∀ η ∈ E, In k η A) → ∀ a ∈ realsIn V, Far R A a → a = ∅
 
 /-- A list `k` of `ω₁` points, with respect to the relation `R` of being far. -/
 abbrev PointList (V : Set ZFSet.{u}) [TransitiveModel V] (R k : ZFSet.{u}) : Prop :=
@@ -89,11 +90,11 @@ abbrev PointList (V : Set ZFSet.{u}) [TransitiveModel V] (R k : ZFSet.{u}) : Pro
 /-- The ultrafilter given by `P` is in the closure of the set `c` of points. -/
 @[expose] def Adh (V : Set ZFSet.{u}) [TransitiveModel V] (R k c : ZFSet.{u})
     (P : ZFSet.{u} → Prop) : Prop :=
-  ∀ A ∈ reals V, (∀ η ∈ c, In k η A) → ∀ a ∈ reals V, P a → ¬ Far R A a
+  ∀ A ∈ realsIn V, (∀ η ∈ c, In k η A) → ∀ a ∈ realsIn V, P a → ¬ Far R A a
 
 /-- The point with number `ξ` contains no set far from `W`, so it is in the closure of `W`. -/
 @[expose] def Deep (V : Set ZFSet.{u}) [TransitiveModel V] (R k ξ W : ZFSet.{u}) : Prop :=
-  ∀ A ∈ reals V, Far R A W → ¬ In k ξ A
+  ∀ A ∈ realsIn V, Far R A W → ¬ In k ξ A
 
 theorem Adh.mono (h : Adh V R k c P) (hs : c ⊆ d) : Adh V R k d P :=
   fun A hA hd ↦ h A hA fun η hη ↦ hd η (hs hη)
@@ -125,7 +126,7 @@ variable (S : PointFamily V I R k)
 
 include S
 
-theorem in_reals (h : In k ξ W) : ξ ∈ I ∧ W ∈ reals V :=
+theorem in_reals (h : In k ξ W) : ξ ∈ I ∧ W ∈ realsIn V :=
   ZFSet.pair_mem_prod.mp (S.filt_sub h)
 
 /-! ### Closures -/
@@ -133,26 +134,26 @@ theorem in_reals (h : In k ξ W) : ξ ∈ I ∧ W ∈ reals V :=
 theorem definable_adh : Definable2 V fun c ξ ↦ Adh V R k c (In k ξ) := by
   have h1 := S.rel_mem
   have h2 := S.filt_mem
-  have h3 := reals_mem (V := V)
+  have h3 := realsIn_mem (V := V)
   unfold Adh In Far
   zfdef
 
 theorem definable_adh_set (hz : z ∈ V) : Definable1 V fun c ↦ Adh V R k c (· ∈ z) := by
   have h1 := S.rel_mem
   have h2 := S.filt_mem
-  have h3 := reals_mem (V := V)
+  have h3 := realsIn_mem (V := V)
   unfold Adh In Far
   zfdef
 
 theorem definable_deep : Definable2 V (Deep V R k) := by
   have h1 := S.rel_mem
   have h2 := S.filt_mem
-  have h3 := reals_mem (V := V)
+  have h3 := realsIn_mem (V := V)
   unfold Deep In Far
   zfdef
 
 /-- An ultrafilter does not contain two far sets. -/
-theorem not_far (hP : IsUltra V P) (hA : A ∈ reals V) (ha : a ∈ reals V) (h : P A) (h' : P a) :
+theorem not_far (hP : IsUltra V P) (hA : A ∈ realsIn V) (ha : a ∈ realsIn V) (h : P A) (h' : P a) :
     ¬ Far R A a := fun hf ↦ by
   obtain ⟨n, hn⟩ := hP.nonempty (hP.inter h h')
   obtain ⟨h1, h2⟩ := ZFSet.mem_inter.mp hn
@@ -188,14 +189,14 @@ theorem adh_union (hc : c ⊆ I) (hd : d ⊆ I) (hP : IsUltra V P)
 
 /-- The closure of the empty set is empty. -/
 theorem not_adh_empty (hP : IsUltra V P) : ¬ Adh V R k ∅ P := fun h ↦ by
-  have he : (∅ : ZFSet.{u}) ∈ reals V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
+  have he : (∅ : ZFSet.{u}) ∈ realsIn V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
   refine h ∅ he (fun η hη ↦ (ZFSet.notMem_empty _ hη).elim) _ omega_reals ?_ S.far_empty
   refine (hP.ultra omega_reals).resolve_right fun h' ↦ ?_
   obtain ⟨n, hn⟩ := hP.nonempty h'
   exact (mem_co.mp hn).2 (mem_co.mp hn).1
 
 /-- A set of points with an ultrafilter in its closure meets each set around the ultrafilter. -/
-theorem exists_in_of_adh (hc : c ⊆ I) (h : Adh V R k c (· ∈ z)) (hW : W ∈ reals V)
+theorem exists_in_of_adh (hc : c ⊆ I) (h : Adh V R k c (· ∈ z)) (hW : W ∈ realsIn V)
     (hWz : Around V R z W) : ∃ η ∈ c, In k η W := by
   by_contra! hno
   obtain ⟨F, hF, hFz, hf⟩ := hWz
@@ -203,7 +204,7 @@ theorem exists_in_of_adh (hc : c ⊆ I) (h : Adh V R k c (· ∈ z)) (hW : W ∈
     hF hFz hf
 
 /-- The ultrafilters in the closure of a set of points deep in `W` are deep in `W`. -/
-theorem deep_of_adh (hc : c ⊆ I) (h : ∀ η ∈ c, Deep V R k η W) (hW : W ∈ reals V)
+theorem deep_of_adh (hc : c ⊆ I) (h : ∀ η ∈ c, Deep V R k η W) (hW : W ∈ realsIn V)
     (hξ : Adh V R k c (In k ξ)) : Deep V R k ξ W := fun A hA hf hξA ↦ by
   obtain ⟨D, hD, h1, h2⟩ := S.between hA hW hf
   exact hξ D hD (fun η hη ↦ ((S.isUltra (hc hη)).ultra hD).resolve_right
@@ -219,9 +220,9 @@ theorem exists_common (hδ : δ ∈ aleph1In V) (h0 : ∃ v, v ∈ δ) {Y : ZFSe
     (hY : Definable2 V Y) (hYa : ∀ w ∈ δ, ∀ v ∈ w, ∀ ξ ∈ I, Y w ξ → Y v ξ)
     (hYc : ∀ v ∈ δ, ∀ c ∈ V, c ⊆ I → IsCountableIn V c → (∀ η ∈ c, Y v η) →
       ∀ ξ ∈ I, Adh V R k c (In k ξ) → Y v ξ) {Z : ZFSet.{u} → Prop}
-    (hZ : ∀ W ∈ reals V, ∀ W' ∈ reals V, Z W → Z W' → Z (W ∩ W'))
-    (h : ∀ v ∈ δ, ∀ W ∈ reals V, Z W → ∃ ξ ∈ I, Y v ξ ∧ In k ξ W) (hN : N ∈ V)
-    (hNs : N ⊆ reals V) (hNc : IsCountableIn V N) (hN0 : ∃ W, W ∈ N) (hNZ : ∀ W ∈ N, Z W) :
+    (hZ : ∀ W ∈ realsIn V, ∀ W' ∈ realsIn V, Z W → Z W' → Z (W ∩ W'))
+    (h : ∀ v ∈ δ, ∀ W ∈ realsIn V, Z W → ∃ ξ ∈ I, Y v ξ ∧ In k ξ W) (hN : N ∈ V)
+    (hNs : N ⊆ realsIn V) (hNc : IsCountableIn V N) (hN0 : ∃ W, W ∈ N) (hNZ : ∀ W ∈ N, Z W) :
     ∃ ξ ∈ I, (∀ v ∈ δ, Y v ξ) ∧ ∀ W ∈ N, Deep V R k ξ W := by
   have h1 := S.idx_mem
   have hω := omega_mem (M := V)
@@ -235,7 +236,7 @@ theorem exists_common (hδ : δ ∈ aleph1In V) (h0 : ∃ v, v ∈ δ) {Y : ZFSe
   have hsv {i} (hi : i ∈ ZFSet.omega) : apply s i ∈ δ := apply_mem_codomain hsf hi
   have htv {i} (hi : i ∈ ZFSet.omega) : apply t i ∈ N := apply_mem_codomain htf hi
   -- finitely many requirements
-  have hfin (m : ℕ) : ∃ v ∈ δ, ∃ W ∈ reals V, Z W ∧
+  have hfin (m : ℕ) : ∃ v ∈ δ, ∃ W ∈ realsIn V, Z W ∧
       ∀ i ∈ zfNat m, apply s i ⊆ v ∧ W ⊆ apply t i := by
     induction m with
     | zero => exact ⟨v₀, hv₀, W₀, hNs hW₀, hNZ _ hW₀, fun i hi ↦ (ZFSet.notMem_empty _ hi).elim⟩
@@ -288,11 +289,11 @@ theorem exists_common (hδ : δ ∈ aleph1In V) (h0 : ∃ v, v ∈ δ) {Y : ZFSe
 
 /-- **A criterion for free sequences.** -/
 theorem isFreeSequenceOn {L : Set ZFSet.{u}} {A B : ZFSet.{u}}
-    (hA : ZFSet.IsFunc (aleph1In V) (reals V) A) (hB : ZFSet.IsFunc (aleph1In V) (reals V) B)
+    (hA : ZFSet.IsFunc (aleph1In V) (realsIn V) A) (hB : ZFSet.IsFunc (aleph1In V) (realsIn V) B)
     (hR : ∀ ξ ∈ aleph1In V, Far R (apply A ξ) (apply B ξ))
     (h : ∀ η ∈ aleph1In V, ∃ x ∈ I, ∀ ξ ∈ aleph1In V,
       (ξ ⊆ η → In k x (apply B ξ)) ∧ (η ∈ ξ → In k x (apply A ξ))) :
-    IsFreeSequenceOn L (aleph1In V) (reals V) ZFSet.omega R A B :=
+    IsFreeSequenceOn L (aleph1In V) (realsIn V) ZFSet.omega R A B :=
   isFreeSequenceOn_of_filters hA hB hR fun η hη ↦
     let ⟨x, hx, h⟩ := h η hη
     have hu := S.isUltra hx
@@ -324,11 +325,11 @@ private noncomputable abbrev cx (y : ZFSet.{u}) : ZFSet.{u} := snd (snd y)
 omit S in
 private noncomputable def states (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) :
     ZFSet.{u} :=
-  ZFSet.prod (ZFSet.prod (reals V) (reals V)) (ZFSet.prod (reals V) X)
+  ZFSet.prod (ZFSet.prod (realsIn V) (realsIn V)) (ZFSet.prod (realsIn V) X)
 
 omit S in
 private theorem mem_states {y : ZFSet.{u}} (h : y ∈ states V X) :
-    ca y ∈ reals V ∧ cd y ∈ reals V ∧ ce y ∈ reals V ∧ cx y ∈ X := by
+    ca y ∈ realsIn V ∧ cd y ∈ realsIn V ∧ ce y ∈ realsIn V ∧ cx y ∈ X := by
   obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp h
   obtain ⟨c, hc, d, hd, rfl⟩ := ZFSet.mem_prod.mp ha
   obtain ⟨e, he, f, hf, rfl⟩ := ZFSet.mem_prod.mp hb
@@ -347,13 +348,13 @@ theorem not_noFree (hz : z ∈ V) (hX : X ∈ V) (hX0 : ∃ x, x ∈ X)
       (∀ w ∈ α, ∀ v ∈ w, Q (apply g v) (apply g w)) →
       (∀ β ∈ α, ¬ Adh V R k (idxs I g β) (· ∈ z)) → ¬ Adh V R k (idxs I g α) (· ∈ z))
     (h2 : ∀ α ∈ aleph1In V, ∀ g ∈ V, ZFSet.IsFunc α X g →
-      (∀ w ∈ α, ∀ v ∈ w, Q (apply g v) (apply g w)) → ∀ N ∈ V, N ⊆ reals V → IsCountableIn V N →
+      (∀ w ∈ α, ∀ v ∈ w, Q (apply g v) (apply g w)) → ∀ N ∈ V, N ⊆ realsIn V → IsCountableIn V N →
       (∃ W, W ∈ N) → (∀ W ∈ N, Around V R z W) →
         ∃ x ∈ X, (∀ v ∈ α, Q (apply g v) x) ∧ ∀ W ∈ N, Deep V R k (fst x) W) :
     ¬ NoFree V R := fun hF ↦ by
   have ha1 := aleph1In_mem (M := V)
   have hO := isOrdinal_aleph1In (M := V)
-  have hr := reals_mem (V := V)
+  have hr := realsIn_mem (V := V)
   have hk := S.filt_mem
   have hSt : states V X ∈ V := prod_mem (prod_mem hr hr) (prod_mem hr hX)
   obtain ⟨x₀, hx₀⟩ := hX0
@@ -510,13 +511,13 @@ theorem exists_lower (hF : NoFree V R) (hz : z ∈ V) (hzu : IsUltra V (· ∈ z
     (hδ : δ ∈ aleph1In V) (h0 : ∃ v, v ∈ δ) (hT : T ∈ V)
     (hTf : ZFSet.IsFunc δ (ctbl V I) T)
     (hTa : ∀ w ∈ δ, ∀ v ∈ w, ∀ ξ ∈ apply T w, Adh V R k (apply T v) (In k ξ))
-    (hTz : ∀ v ∈ δ, Adh V R k (apply T v) (· ∈ z)) (hN : N ∈ V) (hNs : N ⊆ reals V)
+    (hTz : ∀ v ∈ δ, Adh V R k (apply T v) (· ∈ z)) (hN : N ∈ V) (hNs : N ⊆ realsIn V)
     (hNc : IsCountableIn V N) (hNz : ∀ W ∈ N, Around V R z W) :
     ∃ d ∈ ctbl V I, Adh V R k d (· ∈ z) ∧
       (∀ v ∈ δ, ∀ ξ ∈ d, Adh V R k (apply T v) (In k ξ)) ∧
         ∀ ξ ∈ I, Adh V R k d (In k ξ) → ∀ W ∈ N, Deep V R k ξ W := by
   have h1 := S.idx_mem
-  have hr := reals_mem (V := V)
+  have hr := realsIn_mem (V := V)
   have hTs {v} (hv : v ∈ δ) : apply T v ⊆ I :=
     ((mem_ctbl h1).mp (apply_mem_codomain hTf hv)).2.1
   have had := S.definable_adh

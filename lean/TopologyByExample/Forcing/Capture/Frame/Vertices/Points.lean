@@ -84,7 +84,7 @@ theorem bound (ha : A ∈ V) (hc : IsCountableIn V A) (hs : A ⊆ c.X) :
   have hd : Definable2 V fun x ξ ↦ point c.sequence ξ = x := by
     unfold point
     zfdef
-  obtain ⟨β, hβ, h⟩ := bound_requests ha hc hd fun _ hx ↦ c.mem_X_iff.mp (hs hx)
+  obtain ⟨β, hβ, h⟩ := exists_countable_bound ha hc hd fun _ hx ↦ c.mem_X_iff.mp (hs hx)
   exact ⟨_, hβ, fun _ hx ↦ mem_gather.mpr (h _ hx)⟩
 
 /-- No vertex chosen later lies in the earlier segment. -/

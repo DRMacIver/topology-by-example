@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 public import TopologyByExample.Forcing.PnRows.SetNames
+public import TopologyByExample.Forcing.Poset.Meets
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoveredNodes.Delta

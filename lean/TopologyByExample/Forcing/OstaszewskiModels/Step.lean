@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.SouslinFree.Preserve
 
@@ -104,19 +105,19 @@ theorem kept_succ {Φ : ZFSet.{u}} (hΦ : Φ ∈ M.carrier) (hΦf : IsFins (alep
   refine ⟨F', hF', hFf', fun δ hδ t ht hr hc m hm ↦ ?_⟩
   let L (ζ : ZFSet.{u}) : Prop := ∃ n ∈ ZFSet.omega, m ∈ n ∧ ∃ y ∈ Φ, ∃ z ∈ Φ, Tr t n y z ∧
     ∃ v ∈ Φ, Tr Y ζ y v ∧ v ⊆ z
-  let E := ZFSet.sep (fun ζ ↦ L ζ ∨ ¬ Meet (aleph1In M.carrier) R ζ (apply q₀ β))
+  let E := ZFSet.sep (fun ζ ↦ L ζ ∨ ¬ Meets (aleph1In M.carrier) R ζ (apply q₀ β))
     (aleph1In M.carrier)
   have hE : E ∈ (M.extend _ hK).carrier := by
     have hraw := (PureDelta0.bex.{u} 3 ((PureDelta0.mem 7 0).and (PureDelta0.bex 3
       (PureDelta0.bex 4 ((delta0_tr 7 2 1 0).and (PureDelta0.bex 5
-        ((delta0_tr 9 4 2 0).and (PureDelta0.subset 0 1)))))))).or (delta0_meet 1 7 0 8).not
+        ((delta0_tr 9 4 2 0).and (PureDelta0.subset 0 1)))))))).or (pureDelta0_meets 1 7 0 8).not
     exact sep_mem_of_definable ((hraw.toDefinable1 (M := (M.extend _ hK).carrier)
       [aleph1In M.carrier, Φ, ZFSet.omega, t, Y, m, R, apply q₀ β] (by
         simp [hMK hΦ, hMK hW, hR, hY, hMK ht, trans omega_mem hm, hMK (trans hW hζ₀),
           omega_mem])).of_iff fun _ _ ↦ Iff.rfl) (hMK hW)
   obtain ⟨q, hq, hqd, hqE⟩ := exists_top_mem hβ hG hK hE fun ζ hζ ↦ by
     rw [← hRd]
-    by_cases h : Meet (aleph1In M.carrier) R ζ (apply q₀ β)
+    by_cases h : Meets (aleph1In M.carrier) R ζ (apply q₀ β)
     · obtain ⟨c, hcW, hcζ, hc₀⟩ := h
       obtain ⟨n, hn, hmn, y, hy, z, hz, hyz, ζ', hζ', hle, h⟩ :=
         hkeep δ hδ t hr hc c hcW hc₀ m hm

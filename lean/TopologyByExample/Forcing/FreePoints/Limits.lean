@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Poset
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionTight.Closure
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TreePoset.Iso
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -50,7 +51,7 @@ structure HasPars (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ J K : ZFSet.{
   points : τ ∈ K
   cover : φ ∈ K
   ideal : J ∈ K
-  reals : rls V ∈ K
+  reals : realsIn V ∈ K
   squares : rlsq V ∈ K
   boxes : bxs V X ∈ K
 
@@ -74,10 +75,10 @@ def PtF (X τ R x : ZFSet.{u}) : Prop :=
       (ZFSet.pair ξ w ∈ x → w ∈ t) ∧ (w ∈ t → ZFSet.pair ξ w ∈ x)
 
 theorem ptF_iff (hX : X ∈ V) (hx : x ∈ V) : PtF X τ (rlsq V) x ↔ x ∈ pts V X τ := by
-  have hs := sq_mem (V := V)
-  have hw {w : ZFSet.{u}} : (∃ s ∈ rlsq V, w ∈ s) ↔ w ∈ sq :=
+  have hs := natPairs_mem (V := V)
+  have hw {w : ZFSet.{u}} : (∃ s ∈ rlsq V, w ∈ s) ↔ w ∈ natPairs :=
     ⟨fun ⟨s, h, h'⟩ ↦ ((mem_powersetIn hs).mp h).2 h', fun h ↦
-      ⟨sq, (mem_powersetIn hs).mpr ⟨hs, fun _ h ↦ h⟩, h⟩⟩
+      ⟨natPairs, (mem_powersetIn hs).mpr ⟨hs, fun _ h ↦ h⟩, h⟩⟩
   rw [pts, ZFSet.mem_sep, mem_powersetIn (prod_mem hX hs), and_iff_right hx]
   refine and_congr ⟨fun h z hz ↦ ?_, fun h z hz ↦ ?_⟩ (forall₂_congr fun ξ _ ↦ exists_congr fun t ↦
     and_congr_right fun _ ↦ and_congr_right fun _ ↦ ⟨fun h z hz ↦ ?_, fun h s hs z hz ↦
@@ -164,7 +165,7 @@ theorem HasPars.onSet (h : HasPars V X τ φ J K) (hK : Model V θ K) (hO : O �
   have h2 := h.reals
   have hXV := hK.trans h1
   obtain ⟨-, -, u, hu, -, huc, hOu⟩ := (mem_fms hXV).mp hO
-  have hs := sep_mem_model hK h1 (R := fun ξ ↦ ∃ b ∈ O, ∃ A ∈ rls V, ZFSet.pair ξ A ∈ b)
+  have hs := sep_mem_model hK h1 (R := fun ξ ↦ ∃ b ∈ O, ∃ A ∈ realsIn V, ZFSet.pair ξ A ∈ b)
     (by bdef hne)
   have hsub := hK.countable_subset hs (isCountableIn_of_subset (hK.trans hs) hu (fun ξ hξ ↦ by
     obtain ⟨hξ, b, hb, A, hA, hp⟩ := ZFSet.mem_sep.mp hξ
@@ -181,7 +182,7 @@ theorem idx_mem (hX : X ∈ V) (hK : IsCountableElemSubmodel V K (heredCardLtIn 
 
 /-- Subsets of the square of `ω` are hereditarily countable. -/
 theorem rlsq_hered (ht : t ∈ rlsq V) : t ∈ heredCardLtIn V (aleph1In V) := by
-  obtain ⟨htV, hs⟩ := (mem_powersetIn sq_mem).mp ht
+  obtain ⟨htV, hs⟩ := (mem_powersetIn natPairs_mem).mp ht
   have h1 : aleph1In V ∈ V := aleph1In_mem
   have hc := isCardinalIn_aleph1In (M := V)
   have hω := ordinal_mem_heredCardLtIn h1 hc (omega_mem_aleph1In (M := V))
@@ -189,7 +190,7 @@ theorem rlsq_hered (ht : t ∈ rlsq V) : t ∈ heredCardLtIn V (aleph1In V) := b
     (prod_mem_heredCardLtIn h1 isRegularCardinalIn_aleph1In omega_mem_aleph1In hω hω) hs
 
 /-- Sets of natural numbers are hereditarily countable. -/
-theorem rls_hered (ht : t ∈ rls V) : t ∈ heredCardLtIn V (aleph1In V) := by
+theorem rls_hered (ht : t ∈ realsIn V) : t ∈ heredCardLtIn V (aleph1In V) := by
   obtain ⟨htV, hs⟩ := (mem_powersetIn omega_mem).mp ht
   have h1 : aleph1In V ∈ V := aleph1In_mem
   have hc := isCardinalIn_aleph1In (M := V)
@@ -208,7 +209,7 @@ structure Fixes (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ J θ K₁ K₂ 
   points : apply h τ = τ
   cover : apply h φ = φ
   ideal : apply h J = J
-  reals : apply h (rls V) = rls V
+  reals : apply h (realsIn V) = realsIn V
   squares : apply h (rlsq V) = rlsq V
 
 /-- An isomorphism which fixes the set of conditions fixes the parameters. -/
@@ -297,7 +298,7 @@ theorem map_inSome (hx : x ∈ K₁) (hO : O ∈ K₁) :
         ((PureDelta0.bex 5 (PureDelta0.bex 0 (PureDelta0.bex 0
           ((PureDelta0.isPair 4 3 0).and (PureDelta0.isPair 6 0 2))))).of_iff fun ρ ↦ ?_)
         (PureDelta0.mem 0 2)))))))
-  · have := F.iso.transfer_list hR [x, O, X, rls V, ZFSet.omega]
+  · have := F.iso.transfer_list hR [x, O, X, realsIn V, ZFSet.omega]
       (by simp [hx, hO, F.left.index, F.left.reals, F.omega₁]) hx
     simp only [List.map_cons, List.map_nil, F.index, F.reals, F.iso.omega_eq F.omega₁] at this
     exact this
@@ -406,8 +407,8 @@ theorem Setting.exists_limits (S : Setting V X τ φ J) (F : Fixes V X τ φ J �
       have hUK := hK.sUnion_mem hwK
       obtain ⟨x, hx, hxU⟩ := I.exists_avoid hU
       have hxV := TransitiveModel.trans hY hx
-      obtain ⟨x', hx'K, hx', hx'U⟩ := exists_mem_model hK (B := ZFSet.prod X sq)
-        (model_prod_mem hK F.left.index (model_prod_mem hK F.omega₁ F.omega₁))
+      obtain ⟨x', hx'K, hx', hx'U⟩ := exists_mem_model hK (B := ZFSet.prod X natPairs)
+        (Model.prod_mem hK F.left.index (Model.prod_mem hK F.omega₁ F.omega₁))
         (R := fun x ↦ PtF X τ (rlsq V) x ∧ ¬ InSome V X x (ZFSet.sUnion w))
         (.and (F.left.bdef_ptF (.var hne 0))
           (.not (F.left.bdef_inSome F.omega₁ (.var hne 0) (.const hUK)))) hxV

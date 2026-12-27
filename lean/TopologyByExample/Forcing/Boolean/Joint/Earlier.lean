@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Equality
 public import TopologyByExample.Forcing.Boolean.Joint.Observe
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Examples.MartinAxiom

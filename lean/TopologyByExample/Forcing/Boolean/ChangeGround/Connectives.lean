@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Truth
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Joins
+public import TopologyByExample.Forcing.Boolean.Equality
+public import TopologyByExample.Forcing.Logic.Assignments
 
 /-!
 # Boolean semantics of connectives and quantifiers
@@ -53,15 +55,9 @@ theorem truthValue_not :
     ⟨fun h q hq he => h q he.mem_left he ((P.mem_truthCode φ).mp hq), ?_⟩
   exact fun h q _ he hf => h q ((P.mem_truthCode φ).mpr hf) he
 
-omit [TransitiveModel M] in
-theorem envCons_in {x : ZFSet.{u}} (hx : x ∈ M) (hm : ∀ n, ρ n ∈ M) :
-    ∀ n, envCons x ρ n ∈ M
-  | 0 => hx
-  | n + 1 => hm n
-
 /-- Evaluate the body with an arbitrary ground name as the new parameter. -/
 def witnessValue (x : {τ : ZFSet.{u} // τ ∈ M ∧ IsName P.P τ}) : P.completion :=
-  P.truthValue φ (envCons_in x.property.1 hm)
+  P.truthValue φ (envCons_mem x.property.1 hm)
 
 /-- The existential truth value is the actual supremum in the ambient
 complete algebra. Only names of the current ground occur in the join. -/

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Submodels.Elementary
+public import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # Reflecting sections of a ground-model relation
@@ -26,46 +26,6 @@ universe u
 namespace TopologyByExample.Forcing.PPointLimit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N x T A : ZFSet.{u}}
-
-/-- A countable elementary submodel of a sufficiently large H(θ). -/
-structure Model (V : Set ZFSet.{u}) [TransitiveModel V] (θ N : ZFSet.{u}) : Prop where
-  mem : θ ∈ V
-  regular : IsRegularCardinalIn V θ
-  large : aleph1In V ∈ θ
-  elem : IsCountableElemSubmodel V N (heredCardLtIn V θ)
-
-theorem Model.trans (h : Model V θ N) (hx : x ∈ N) : x ∈ V :=
-  ((mem_heredCardLtIn h.mem h.regular.1).mp (h.elem.2.2.1 hx)).1
-
-theorem Model.omega (h : Model V θ N) : ZFSet.omega.{u} ∈ θ :=
-  h.regular.1.1.isTransitive.mem_trans omega_mem_aleph1In h.large
-
-theorem Model.pick (h : Model V θ N) (ha : A ∈ N) (hn : ∃ x, x ∈ A) :
-    ∃ x ∈ N, x ∈ A := by
-  obtain ⟨x, hx⟩ := hn
-  have hh := heredCardLtIn_isTransitive h.mem h.regular.1
-  exact elemSubmodel_witness h.elem.2.2 (φ := .mem 0 1) (ρ := fun _ ↦ A)
-    (fun _ ↦ ha) ⟨x, hh _ (h.elem.2.2.1 ha) hx, hx⟩
-
-theorem Model.section_mem (h : Model V θ N) (ha : A ∈ N) (ht : T ∈ N) (hx : x ∈ N) :
-    ZFSet.sep (fun y ↦ ZFSet.pair x y ∈ T) A ∈ N := by
-  have hh := heredCardLtIn_isTransitive h.mem h.regular.1
-  have hd : Definable1 V (fun y ↦ ZFSet.pair x y ∈ T) :=
-    ((Delta0Pred.pair_mem_const TransitiveModel.trans TransitiveModel.nonempty
-      (h.trans ht) 0 1).spec (h.trans hx)).toDefinable
-  have hm := TransitiveModel.sep_mem_of_definable hd (h.trans ha)
-  have hs := subset_mem_heredCardLtIn_of_mem h.mem h.regular.1 hm
-    (h.elem.2.2.1 ha) ZFSet.sep_subset
-  obtain ⟨φ, _, hφ⟩ := PureDelta0.pair_mem.{u} 1 0 2
-  let ρ := fun (i : ℕ) ↦ if i = 0 then x else T
-  have hρ (i) : ρ i ∈ N := by unfold ρ; split <;> assumption
-  refine elemSubmodel_sep_mem h.elem.2.2 hh (φ := φ) hρ ha hs ZFSet.sep_subset
-    fun y hy ↦ ?_
-  rw [hφ {z | z ∈ heredCardLtIn V θ} (fun _ _ hu hv ↦ hh _ hu hv) _ (fun i ↦ by
-    cases i with
-    | zero => exact hh _ (h.elem.2.2.1 ha) hy
-    | succ i => exact h.elem.2.2.1 (hρ i))]
-  exact ⟨fun h ↦ (ZFSet.mem_sep.mp h).2, fun h ↦ ZFSet.mem_sep.mpr ⟨hy, h⟩⟩
 
 /-- All sections of R at parameters in N belong to N. The first argument
 ranges over A, the remaining arguments over the indicated domains. -/

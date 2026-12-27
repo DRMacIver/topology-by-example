@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.CreatureBranch
+public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.MeasuredModel.Rows
 public import TopologyByExample.Forcing.ProperModels.LimitStages
@@ -155,7 +156,7 @@ private theorem IsMixed.localizes (hS : IsMixed F S) {γ : ZFSet.{u}}
   rcases h with (rfl | ⟨hd, hg, rfl⟩ | ⟨hT, hTS, rfl⟩ | rfl) | h
   · exact ((hasLaverProperty_laver H hH).of_subset hsub).localizesIn _ _
   · exact F.localizes _ hsub hd hg H hH
-  · exact key (PartitionQSet.totallyProper_souslinTree hT hTS)
+  · exact key (FarRelationRows.totallyProper_souslinTree hT hTS)
   · exact key (RowHitting.totallyProper_onePoint _)
   · exact key h
 

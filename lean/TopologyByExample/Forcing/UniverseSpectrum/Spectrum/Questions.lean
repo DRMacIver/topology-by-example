@@ -10,9 +10,11 @@ public import TopologyByExample.Forcing.CountablyClosed.LargePower
 public import TopologyByExample.Forcing.MartinAxiom.Formulas
 public import TopologyByExample.Forcing.MartinAxiom.Models
 public import TopologyByExample.Forcing.MartinAxiom.Sentences
+public import TopologyByExample.Forcing.Principles.BorelConjecture
+public import TopologyByExample.Forcing.Principles.Meagre
+public import TopologyByExample.Forcing.Principles.Sentences
 public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.Forcing.Sentences.Reals
-public import TopologyByExample.Forcing.UniverseSpectrum.BorelSentence.Borel
 public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 
 /-!
@@ -68,18 +70,20 @@ def dominating : SentenceFor.{u} (fun N _ => ¬ DominatingNumberEqAleph1In N) :=
 
 /-- The meagre covering number exceeds the first uncountable cardinal. -/
 def covering : SentenceFor.{u} (fun N _ => ¬ MeagreCoveringEqAleph1In N) :=
-  (SentenceFor.ofExists (φ := MeagreCoveringEqAleph1In) meagreCovering_sentence).neg
+  (SentenceFor.ofExists (φ := MeagreCoveringEqAleph1In)
+    (HasSentence.of_uniform uniform_meagreCovering)).neg
 
 /-- The meagre uniformity number exceeds the first uncountable cardinal. -/
 def uniformity : SentenceFor.{u} (fun N _ => ¬ MeagreUniformityEqAleph1In N) :=
-  (SentenceFor.ofExists (φ := MeagreUniformityEqAleph1In) meagreUniformity_sentence).neg
+  (SentenceFor.ofExists (φ := MeagreUniformityEqAleph1In)
+    (HasSentence.of_uniform uniform_meagreUniformity)).neg
 
 /-- All Q-sets are countable. -/
 def noQSet : SentenceFor.{u} (fun N _ => ¬ ExistsQSetIn N) :=
   (SentenceFor.ofExists (φ := ExistsQSetIn) existsQSet_sentence).neg
 
 /-- The library's internal Borel principle. -/
-def borel : SentenceFor.{u} BorelIn := .ofExists borel_sentence
+def borel : SentenceFor.{u} BorelIn := .ofExists (HasSentence.of_uniform BorelIn.uniform)
 
 /-- Martin's axiom for the first uncountable cardinal. -/
 def martin : SentenceFor.{u} MartinAxiomAleph1In :=

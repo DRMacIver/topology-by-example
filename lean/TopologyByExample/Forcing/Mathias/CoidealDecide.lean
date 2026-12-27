@@ -180,7 +180,7 @@ theorem hPredense_join (h : HCond N H s A)
 theorem hDecide_predense (h : HCond N H s A) (hD : D ∈ N) :
     ∃ B, HCond N H s B ∧ B ⊆ A ∧ (IsPredenseBelow (coidealPoset hH) D (code s B) ∨
       ∀ q, (coidealPoset hH).Le q (code s B) → ¬ IsPredenseBelow (coidealPoset hH) D q) := by
-  have hd := definable_predenseBelow (coidealPoset hH) hD
+  have hd := definable1_isPredenseBelow (coidealPoset hH) hD
   obtain ⟨B, hB, hBA, h'⟩ := hPure_decision hH h
     (R := fun t X ↦ IsPredenseBelow (coidealPoset hH) D (code t X))
     (hd.app (dt_code (.var 0) (.var 1)))
@@ -268,5 +268,19 @@ theorem hExists_countable (h : HCond N H s A) (hD : D ∈ N)
     (hB.le_node hH ht hX hXB).trans (hfR _ _ hp)⟩
 
 end
+
+/-- The code of a stem and a set is a set of finite sequences. -/
+theorem code_mem_powersetIn (ht : t ∈ N) (hX : X ∈ N) :
+    code t X ∈ powersetIn N (finSeqs ZFSet.omega.{u}) :=
+  (mem_powersetIn (finSeqs_mem_of_mem omega_mem)).mpr ⟨code_mem ht hX, ZFSet.sep_subset⟩
+
+/-- The infinite part of a condition is an infinite set of natural numbers of the model. -/
+theorem Cond.mem_parts (h : Cond N s X) : X ∈ parts N ZFSet.omega :=
+  mem_nat_parts.mpr ⟨h.mem, h.inf⟩
+
+/-- The infinite part of a condition can be replaced by an infinite subset. -/
+theorem Cond.of_mem_parts (h : Cond N s X) (hY : Y ∈ parts N ZFSet.omega) (hYX : Y ⊆ X) :
+    Cond N s Y :=
+  h.shrink (mem_nat_parts.mp hY).1 (mem_nat_parts.mp hY).2 hYX
 
 end TopologyByExample.Forcing.Mathias

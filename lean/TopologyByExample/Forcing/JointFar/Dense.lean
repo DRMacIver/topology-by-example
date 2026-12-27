@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.JointFar.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Meeting dense sets
@@ -44,11 +45,11 @@ given set around some late ultrafilter. -/
 theorem JointSetting.exists_catch (S : JointSetting V E Z k B) (hR : R ∈ E)
     (hp : p ∈ jconds V E Z k B) (hDV : D ∈ V) (hDs : D ⊆ jconds V E Z k B)
     (hd : ∀ q ∈ jconds V E Z k B, ∃ r ∈ D, JLe k B r q) (hγ : γ ∈ aleph1In V) :
-    ∃ β ∈ aleph1In V, ∀ ξ ∈ aleph1In V, In k ξ (apply B β) → ∀ W ∈ reals V, Inside V R k ξ W →
+    ∃ β ∈ aleph1In V, ∀ ξ ∈ aleph1In V, In k ξ (apply B β) → ∀ W ∈ realsIn V, Inside V R k ξ W →
       Hits k B p D γ W := by
   by_contra! hno
   have h1 := aleph1In_mem (M := V)
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have hk := S.list_mem
   have hB := S.seq_mem
   have hRV := trans S.rels_mem hR

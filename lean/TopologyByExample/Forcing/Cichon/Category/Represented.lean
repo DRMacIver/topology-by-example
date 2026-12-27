@@ -42,6 +42,7 @@ theorem eventually_congr (h : Represented p) (he : ∀ᶠ w in evaluations B, p 
 theorem imp (h : Represented p) (k : Represented q) : Represented (fun w => p w → q w) :=
   (h.neg.disj k).congr fun _ => or_iff_not_imp_left.trans (by simp)
 
+/-- A countable union, also when the indices are proofs. -/
 theorem ex {ι : Sort v} [Countable ι] {P : ι → Point B → Prop} (h : ∀ i, Represented (P i)) :
     Represented (fun w => ∃ i, P i w) :=
   ⟨_, Rep.iSup fun i => (h i).rep⟩

@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
@@ -42,14 +44,14 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {D : Params M} {T Y p t s A �
 theorem IsTree.exists_glue (hp : D.IsTree p) (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V)
     (hY : Y ∈ V) (hpV : p ∈ V) (hAV : A ∈ V) (hA : A ⊆ p) (hAl : ∀ s ∈ A, lh s = l)
     (hne : ∃ s, s ∈ A) {𝓡 : ZFSet.{u} → ZFSet.{u} → Prop} (h𝓡 : Definable2 V 𝓡)
-    (h : ∀ s ∈ A, ∃ r ∈ V, D.IsCond T Y r ∧ s ∈ r ∧ r ⊆ cone p s ∧ 𝓡 s r) :
+    (h : ∀ s ∈ A, ∃ r ∈ V, D.IsCond T Y r ∧ s ∈ r ∧ r ⊆ subtreeAt p s ∧ 𝓡 s r) :
     ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ p ∧ (∀ v ∈ q, l ≤ lh v → ∃ s ∈ A, s ⊆ v) ∧
-      ∀ s ∈ A, s ∈ q ∧ D.IsCond T Y (cone q s) ∧ 𝓡 s (cone q s) := by
+      ∀ s ∈ A, s ∈ q ∧ D.IsCond T Y (subtreeAt q s) ∧ 𝓡 s (subtreeAt q s) := by
   have hCV := D.conds_mem hMV hT hY
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable hAV hCV
-    (P := fun s r ↦ s ∈ r ∧ r ⊆ cone p s ∧ 𝓡 s r) (by
+    (P := fun s r ↦ s ∈ r ∧ r ⊆ subtreeAt p s ∧ 𝓡 s r) (by
       zfdef [h𝓡]
-      exact .cone (.const hpV) (.var _)) fun s hs ↦ by
+      exact .subtreeAt (.const hpV) (.var _)) fun s hs ↦ by
       obtain ⟨r, hrV, hr, h⟩ := h s hs
       exact ⟨r, (mem_conds_of_valid hMV hv).mpr ⟨hrV, hr⟩, h⟩
   have hfc {s : ZFSet.{u}} (hs : s ∈ A) : D.IsCond T Y (apply f s) :=
@@ -58,12 +60,12 @@ theorem IsTree.exists_glue (hp : D.IsTree p) (hv : D.Valid V) (hMV : M ⊆ V) (h
   have hqV : q ∈ V := sep_mem_of_definable (by zfdef) hpV
   have hq {v : ZFSet.{u}} : v ∈ q ↔ ∃ s ∈ A, v ∈ apply f s := by
     refine ZFSet.mem_sep.trans ⟨fun ⟨_, s, hs, r, _, hsr, hv⟩ ↦ ⟨s, hs, ?_⟩, fun ⟨s, hs, hv⟩ ↦
-      ⟨cone_sub ((hfs s hs).2.1 hv), s, hs, _, apply_mem_codomain hff hs,
+      ⟨subtreeAt_subset ((hfs s hs).2.1 hv), s, hs, _, apply_mem_codomain hff hs,
         pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hs), hv⟩⟩
     rwa [apply_eq_of_mem (isFunction_of_isFunc hff) hsr]
   have hqs {s v : ZFSet.{u}} (hs : s ∈ A) (hsv : s ⊆ v) (hv : v ∈ q) : v ∈ apply f s := by
     obtain ⟨s', hs', hv'⟩ := hq.mp hv
-    have hvp := cone_sub ((hfs s' hs').2.1 hv')
+    have hvp := subtreeAt_subset ((hfs s' hs').2.1 hv')
     have hvS := hp.seq hvp
     have hsS := hp.seq (hA hs)
     have hl := lh_mono hsS hvS hsv
@@ -89,12 +91,12 @@ theorem IsTree.exists_glue (hp : D.IsTree p) (hv : D.Valid V) (hMV : M ⊆ V) (h
       ∃ k, ∀ s ∈ A, ∃ k' ≤ k, R s k' := by
     choose! k hk using h
     exact ⟨B.sup k, fun s hs ↦ ⟨k s, Finset.le_sup (hBA.mpr hs), hk s hs⟩⟩
-  have hcone {s : ZFSet.{u}} (hs : s ∈ A) : cone q s = apply f s := ZFSet.ext fun v ↦ by
-    refine mem_cone.trans ⟨fun ⟨hvq, hv⟩ ↦ ?_, fun hv ↦ ⟨hq.mpr ⟨s, hs, hv⟩, ?_⟩⟩
+  have hcone {s : ZFSet.{u}} (hs : s ∈ A) : subtreeAt q s = apply f s := ZFSet.ext fun v ↦ by
+    refine mem_subtreeAt.trans ⟨fun ⟨hvq, hv⟩ ↦ ?_, fun hv ↦ ⟨hq.mpr ⟨s, hs, hv⟩, ?_⟩⟩
     · rcases hv with hv | hv
       · exact (hfc hs).down s (hfs s hs).1 v (hp.seq (ZFSet.sep_subset hvq)) hv
       · exact hqs hs hv hvq
-    · exact (mem_cone.mp ((hfs s hs).2.1 hv)).2
+    · exact (mem_subtreeAt.mp ((hfs s hs).2.1 hv)).2
   refine ⟨q, hqV, ⟨fun v hv ↦ hp.sub (ZFSet.sep_subset hv), ?_, fun v hv w hw hwv ↦ ?_,
     fun v hv ↦ ?_, fun n ↦ ?_, fun α hα ↦ ?_⟩, ZFSet.sep_subset, fun v hv hl ↦ ?_, fun s hs ↦ ?_⟩
   · obtain ⟨s, hs⟩ := hne
@@ -139,12 +141,12 @@ theorem OpenDense.isOpen (h : D.OpenDense V T Y 𝒟) : D.IsOpen V T Y 𝒟 := �
 conditions in `𝒟`. -/
 structure Fronted (D : Params M) (T 𝒟 : ZFSet.{u}) (n₀ : ℕ) (s r : ZFSet.{u}) : Prop where
   big : ∀ v ∈ r, s ⊆ v → zfNat (lh v) ∈ T → D.BigAt (lh v) n₀ (nums (lab r v))
-  front : ∃ L ≥ lh s, ∀ v ∈ r, lh v = L → cone r v ∈ 𝒟
+  front : ∃ L ≥ lh s, ∀ v ∈ r, lh v = L → subtreeAt r v ∈ 𝒟
 
 /-- The definition of fronts in the model. -/
 def FrontedOn (D : Params M) (T 𝒟 n s r : ZFSet.{u}) : Prop :=
   (∀ v ∈ r, s ⊆ v → dom v ∈ T → ZFSet.pair (dom v) (ZFSet.pair n (lab r v)) ∈ D.β) ∧
-    ∃ L ∈ ZFSet.omega.{u}, dom s ⊆ L ∧ ∀ v ∈ r, dom v = L → cone r v ∈ 𝒟
+    ∃ L ∈ ZFSet.omega.{u}, dom s ⊆ L ∧ ∀ v ∈ r, dom v = L → subtreeAt r v ∈ 𝒟
 
 theorem frontedOn_iff {r : ZFSet.{u}} (hr : D.IsTree r) (hs : s ∈ r) :
     FrontedOn D T 𝒟 (zfNat n₀) s r ↔ D.Fronted T 𝒟 n₀ s r := by
@@ -157,8 +159,8 @@ theorem frontedOn_iff {r : ZFSet.{u}} (hr : D.IsTree r) (hs : s ∈ r) :
     refine forall₂_congr fun v hv ↦ ?_
     rw [dom_eq (hr.seq hv), D.mem_β, and_iff_right (hsub hv)]
     rfl
-  have h2 : (∃ L ∈ ZFSet.omega.{u}, dom s ⊆ L ∧ ∀ v ∈ r, dom v = L → cone r v ∈ 𝒟) ↔
-      ∃ L ≥ lh s, ∀ v ∈ r, lh v = L → cone r v ∈ 𝒟 := by
+  have h2 : (∃ L ∈ ZFSet.omega.{u}, dom s ⊆ L ∧ ∀ v ∈ r, dom v = L → subtreeAt r v ∈ 𝒟) ↔
+      ∃ L ≥ lh s, ∀ v ∈ r, lh v = L → subtreeAt r v ∈ 𝒟 := by
     rw [exists_mem_omega]
     refine exists_congr fun L ↦ and_congr ?_ (forall₂_congr fun v hv ↦ ?_)
     · rw [dom_eq (hr.seq hs), zfNat_subset_iff]
@@ -172,11 +174,11 @@ private theorem definable_frontedOn (hMV : M ⊆ V) (hT : T ∈ V) (h𝒟 : 𝒟
   have hn := zfNat_mem (M := V) n₀
   unfold FrontedOn
   zfdef
-  all_goals first | exact .lab (.var _) (.var _) | exact .cone (.var _) (.var _)
+  all_goals first | exact .lab (.var _) (.var _) | exact .subtreeAt (.var _) (.var _)
 
 /-- The node `s` of `p` lies in a condition with a front in `𝒟`. -/
 def Good (D : Params M) (V : Set ZFSet.{u}) (T Y 𝒟 p : ZFSet.{u}) (n₀ : ℕ) (s : ZFSet.{u}) : Prop :=
-  ∃ r ∈ V, D.IsCond T Y r ∧ s ∈ r ∧ r ⊆ cone p s ∧ D.Fronted T 𝒟 n₀ s r
+  ∃ r ∈ V, D.IsCond T Y r ∧ s ∈ r ∧ r ⊆ subtreeAt p s ∧ D.Fronted T 𝒟 n₀ s r
 
 /-- Conditions with fronts can be glued. -/
 theorem IsTree.glue_fronted (hp : D.IsTree p) (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V)
@@ -184,17 +186,17 @@ theorem IsTree.glue_fronted (hp : D.IsTree p) (hv : D.Valid V) (hMV : M ⊆ V) (
     (hAl : ∀ s ∈ A, lh s = l) (hne : ∃ s, s ∈ A) (h : ∀ s ∈ A, D.Good V T Y 𝒟 p n₀ s) :
     ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ p ∧ (∀ v ∈ q, l ≤ lh v → ∃ s ∈ A, s ⊆ v) ∧ A ⊆ q ∧
       (∀ v ∈ q, l ≤ lh v → zfNat (lh v) ∈ T → D.BigAt (lh v) n₀ (nums (lab q v))) ∧
-      ∃ L ≥ l, ∀ v ∈ q, lh v = L → cone q v ∈ 𝒟 := by
+      ∃ L ≥ l, ∀ v ∈ q, lh v = L → subtreeAt q v ∈ 𝒟 := by
   obtain ⟨q, hqV, hq, hqp, hqA, hqs⟩ := hp.exists_glue hv hMV hT hY hpV hAV hA hAl hne
     (definable_frontedOn (D := D) (n₀ := n₀) hMV hT h𝒟.mem) fun s hs ↦ by
       obtain ⟨r, hrV, hr, hsr, hrs, hf⟩ := h s hs
       exact ⟨r, hrV, hr, hsr, hrs, (frontedOn_iff hr.tree hsr).mpr hf⟩
-  have hfr {s} (hs : s ∈ A) : D.Fronted T 𝒟 n₀ s (cone q s) := by
+  have hfr {s} (hs : s ∈ A) : D.Fronted T 𝒟 n₀ s (subtreeAt q s) := by
     obtain ⟨hsq, hc, hf⟩ := hqs s hs
-    exact (frontedOn_iff hc.tree (mem_cone.mpr ⟨hsq, .inl fun _ h ↦ h⟩)).mp hf
+    exact (frontedOn_iff hc.tree (mem_subtreeAt.mpr ⟨hsq, .inl fun _ h ↦ h⟩)).mp hf
   refine ⟨q, hqV, hq, hqp, hqA, fun s hs ↦ (hqs s hs).1, fun v hv hl hjT ↦ ?_, ?_⟩
   · obtain ⟨s, hs, hsv⟩ := hqA v hv hl
-    exact lab_cone (p := q) hsv ▸ (hfr hs).big v (mem_cone.mpr ⟨hv, .inr hsv⟩) hsv hjT
+    exact lab_cone (p := q) hsv ▸ (hfr hs).big v (mem_subtreeAt.mpr ⟨hv, .inr hsv⟩) hsv hjT
   have hfin : {s | s ∈ A}.Finite := (D.finite_level l).subset fun s hs ↦ ⟨hp.sub (hA hs), hAl s hs⟩
   obtain ⟨B, hB⟩ := hfin.exists_finset_coe
   have hBA {s : ZFSet.{u}} : s ∈ B ↔ s ∈ A := by rw [← Finset.mem_coe, hB]; rfl
@@ -207,15 +209,16 @@ theorem IsTree.glue_fronted (hp : D.IsTree p) (hv : D.Valid V) (hMV : M ⊆ V) (
     (by have := Finset.le_sup (f := k) (hBA.mpr hs); omega)
   have hsw := sub_of_lh (hq.tree.seq hsq) hw hvS hsv hwv (by have := hk s hs; omega)
   have hwq := hq.down v hv w hw hwv
-  refine h𝒟.mono _ (hkf s hs w (mem_cone.mpr ⟨hwq, .inr hsw⟩) hwl) _ (cone_mem hqV (trans hqV hv))
+  refine h𝒟.mono _ (hkf s hs w (mem_subtreeAt.mpr ⟨hwq, .inr hsw⟩) hwl) _
+    (subtreeAt_mem hqV (trans hqV hv))
     (hq.isCond_cone hv) fun x hx ↦ ?_
-  obtain ⟨hxq, hx⟩ := mem_cone.mp hx
+  obtain ⟨hxq, hx⟩ := mem_subtreeAt.mp hx
   have hxS := hq.tree.seq hxq
-  have hcmp {a : ZFSet.{u}} (ha : a ∈ Seqs.{u}) (hav : a ⊆ v) : x ⊆ a ∨ a ⊆ x := by
+  have hcmp {a : ZFSet.{u}} (ha : a ∈ natSeqs.{u}) (hav : a ⊆ v) : x ⊆ a ∨ a ⊆ x := by
     rcases hx with hx | hx
     · exact finSeqs_prefix_linear hxS ha hvS hx hav
     · exact .inr fun _ h ↦ hx (hav h)
-  exact mem_cone.mpr ⟨mem_cone.mpr ⟨hxq, hcmp (hq.tree.seq hsq) hsv⟩, hcmp hw hwv⟩
+  exact mem_subtreeAt.mpr ⟨mem_subtreeAt.mpr ⟨hxq, hcmp (hq.tree.seq hsq) hsv⟩, hcmp hw hwv⟩
 
 /-- A node is good if many successors are good. -/
 theorem IsTree.good_of_succs (hp : D.IsTree p) (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V)
@@ -257,7 +260,7 @@ theorem IsTree.good_of_succs (hp : D.IsTree p) (hv : D.Valid V) (hMV : M ⊆ V) 
     have := eq_of_lh (snoc_mem_finSeqs htS (zfNat_mem_omega k))
       (snoc_mem_finSeqs htS (zfNat_mem_omega d)) hsd (by rw [lh_snoc htS, lh_snoc htS])
     exact ((snoc_eq_iff htS htS).mp this).2 ▸ hk
-  refine ⟨q, hqV, hq, htq, fun v hvq ↦ mem_cone.mpr ⟨hqp hvq, ?_⟩, fun v hvq htv hjT ↦ ?_, L,
+  refine ⟨q, hqV, hq, htq, fun v hvq ↦ mem_subtreeAt.mpr ⟨hqp hvq, ?_⟩, fun v hvq htv hjT ↦ ?_, L,
     by omega, hf⟩
   · have hvS := hp.seq (hqp hvq)
     by_cases hl : lh t + 1 ≤ lh v
@@ -282,18 +285,19 @@ theorem IsCond.exists_bad (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
     (hY : Y ∈ V) (hpV : p ∈ V) (h𝒟 : D.IsOpen V T Y 𝒟)
     (hb : ∀ t ∈ p, l ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) (n₀ + 1) (nums (lab p t)))
     (hs : s ∈ p) (hsl : l ≤ lh s) (hbad : ¬D.Good V T Y 𝒟 p n₀ s) :
-    ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ cone p s ∧ ∀ t ∈ q, lh s ≤ lh t → ¬D.Good V T Y 𝒟 p n₀ t := by
+    ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ subtreeAt p s ∧ ∀ t ∈ q,
+    lh s ≤ lh t → ¬D.Good V T Y 𝒟 p n₀ t := by
   classical
   have hsV := trans hpV hs
   have hpt := hp.tree
   have hCV := D.conds_mem hMV hT hY
   -- The nodes which are not good.
-  let B := ZFSet.sep (fun t ↦ ¬∃ r ∈ D.conds V T Y, t ∈ r ∧ r ⊆ cone p t ∧
+  let B := ZFSet.sep (fun t ↦ ¬∃ r ∈ D.conds V T Y, t ∈ r ∧ r ⊆ subtreeAt p t ∧
     FrontedOn D T 𝒟 (zfNat n₀) t r) p
   have hBV : B ∈ V := by
     refine sep_mem_of_definable ?_ hpV
     zfdef [definable_frontedOn (D := D) (n₀ := n₀) hMV hT h𝒟.mem]
-    exact .cone (.const hpV) (.var _)
+    exact .subtreeAt (.const hpV) (.var _)
   have hB {t : ZFSet.{u}} : t ∈ B ↔ t ∈ p ∧ ¬D.Good V T Y 𝒟 p n₀ t := by
     refine ZFSet.mem_sep.trans (and_congr_right fun ht ↦ not_congr
       ⟨fun ⟨r, hr, htr, hrt, hf⟩ ↦ ?_, fun ⟨r, hrV, hr, htr, hrt, hf⟩ ↦ ?_⟩)
@@ -302,8 +306,8 @@ theorem IsCond.exists_bad (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
     · exact ⟨r, (mem_conds_of_valid hMV hv).mpr ⟨hrV, hr⟩, htr, hrt,
         (frontedOn_iff hr.tree htr).mpr hf⟩
   have hc := hp.isCond_cone hs
-  have hcV : cone p s ∈ V := cone_mem hpV hsV
-  have hsub {t : ZFSet.{u}} (ht : t ∈ cone p s) (hl : lh s ≤ lh t) := hpt.sub_of_cone hs ht hl
+  have hcV : subtreeAt p s ∈ V := subtreeAt_mem hpV hsV
+  have hsub {t : ZFSet.{u}} (ht : t ∈ subtreeAt p s) (hl : lh s ≤ lh t) := hpt.sub_of_cone hs ht hl
   have hn1 (j : ℕ) (O : Set ℕ) : D.rightOn Y ∅ j O = O :=
     Set.ext fun d ↦ and_iff_left fun α hα ↦ (ZFSet.notMem_empty α hα).elim
   obtain ⟨q, hqV, hq, hqp, hql, hqB⟩ := hc.exists_thin (l := lh s) (n₀ := n₀) (a := ∅)
@@ -312,18 +316,19 @@ theorem IsCond.exists_bad (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
       zfdef [definable_snoc]
       exact snoc_mem_model) (fun t ht hl hjT ↦ by
       rw [hn1, lab_cone (hsub ht hl)]
-      exact (hb t (cone_sub ht) (hsl.trans hl) hjT).hasBig) (fun t ht hl hjT O hOV hO hne ↦ by
+      exact (hb t (subtreeAt_subset ht) (hsl.trans hl) hjT).hasBig)
+        (fun t ht hl hjT O hOV hO hne ↦ by
       refine ⟨O, fun _ h ↦ h, hne, fun htB d hd ↦ ?_⟩
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp (hO hd)).1
-      have hdp := cone_sub (mem_nums_lab.mp (hO hd))
+      have hdp := subtreeAt_subset (mem_nums_lab.mp (hO hd))
       refine hB.mpr ⟨hdp, fun hg ↦ (hB.mp htB).2 ?_⟩
       have h1 : ({zfNat d} : ZFSet.{u}) ∈ V := singleton_mem (zfNat_mem d)
-      refine hpt.good_of_succs hv hMV hT hY hpV h𝒟 (cone_sub ht) h1 (fun x hx ↦ ?_)
+      refine hpt.good_of_succs hv hMV hT hY hpV h𝒟 (subtreeAt_subset ht) h1 (fun x hx ↦ ?_)
         ⟨_, ZFSet.mem_singleton.mpr rfl⟩ (fun h ↦ (hjT h).elim) fun k hk ↦ ?_
       · exact ZFSet.mem_singleton.mp hx ▸ ZFSet.mem_sep.mpr ⟨zfNat_mem_omega d, hdp⟩
       · obtain rfl := zfNat_injective (ZFSet.mem_singleton.mp hk)
         exact hg) fun t ht hl hjT m hm O hOV hO hOb ↦ by
-      have htp := cone_sub ht
+      have htp := subtreeAt_subset ht
       have hC := Num.add_two_le_C (lh t)
       by_cases htB : t ∈ B
       swap
@@ -341,7 +346,7 @@ theorem IsCond.exists_bad (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
       refine ⟨O₁, hO₁O, hO₁ ▸ hOb', fun _ d hd ↦ ?_⟩
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp (hOω (hO₁O hd))
       have hdO : d ∈ O' := hO₁ ▸ (hd : d ∈ nums O₁)
-      refine hB.mpr ⟨cone_sub (mem_nums_lab.mp (hO (hO₁O hd))), fun hg ↦ (hB.mp htB).2 ?_⟩
+      refine hB.mpr ⟨subtreeAt_subset (mem_nums_lab.mp (hO (hO₁O hd))), fun hg ↦ (hB.mp htB).2 ?_⟩
       have hi0 : i = 0 := (hO' hdO).2.mpr hg
       have hfin : {x | x ∈ O₁}.Finite := by
         refine ((Set.finite_lt_nat (D.N (lh t))).image zfNat).subset fun x hx ↦ ?_
@@ -352,10 +357,10 @@ theorem IsCond.exists_bad (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
       refine hpt.good_of_succs hv hMV hT hY hpV h𝒟 htp hO₁V (fun x hx ↦ ?_) ⟨_, hd⟩
         (fun _ ↦ hO₁ ▸ hOb'.mono hm) fun k hk ↦ ?_
       · obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp (hO (hO₁O hx))
-        exact ZFSet.mem_sep.mpr ⟨h1, cone_sub h2⟩
+        exact ZFSet.mem_sep.mpr ⟨h1, subtreeAt_subset h2⟩
       · exact (hO' (hO₁ ▸ hk : k ∈ O')).2.mp hi0
   -- All nodes above `s` in the thinner condition are bad.
-  have hsq : s ∈ q := hql s (mem_cone.mpr ⟨hs, .inl fun _ h ↦ h⟩) le_rfl
+  have hsq : s ∈ q := hql s (mem_subtreeAt.mpr ⟨hs, .inl fun _ h ↦ h⟩) le_rfl
   have hall : ∀ t ∈ q, lh s ≤ lh t → t ∈ B := by
     refine hq.tree.induction (fun h ↦ ?_) fun t ht d hd ih hl ↦ ?_
     · have : (∅ : ZFSet.{u}) = s := eq_of_lh empty_mem_finSeqs_omega (hpt.seq hs)
@@ -378,20 +383,20 @@ theorem IsOpen.exists_good (h𝒟 : D.IsOpen V T Y 𝒟) {r : ZFSet.{u}} (hr𝒟
   obtain ⟨k, hk⟩ := hr.big n₀
   obtain ⟨v, hvr, -, hvl⟩ := hr.tree.exists_above hr.ne (n := max k k₀)
     (by rw [lh_empty]; omega)
-  refine ⟨v, hvr, by omega, cone r v, cone_mem hrV (trans hrV hvr), hr.isCond_cone hvr,
-    mem_cone.mpr ⟨hvr, .inl fun _ h ↦ h⟩, fun x hx ↦ mem_cone.mpr
-      ⟨hrp (cone_sub hx), (mem_cone.mp hx).2⟩, fun w hw hvw hjT ↦ ?_,
+  refine ⟨v, hvr, by omega, subtreeAt r v, subtreeAt_mem hrV (trans hrV hvr), hr.isCond_cone hvr,
+    mem_subtreeAt.mpr ⟨hvr, .inl fun _ h ↦ h⟩, fun x hx ↦ mem_subtreeAt.mpr
+      ⟨hrp (subtreeAt_subset hx), (mem_subtreeAt.mp hx).2⟩, fun w hw hvw hjT ↦ ?_,
     lh v, le_rfl, fun w hw hwl ↦ ?_⟩
-  · have hwr := cone_sub hw
+  · have hwr := subtreeAt_subset hw
     have := lh_mono (hr.tree.seq hvr) (hr.tree.seq hwr) hvw
     rw [lab_cone hvw]
     exact hk w hwr (by omega) hjT
-  · have hwr := cone_sub hw
+  · have hwr := subtreeAt_subset hw
     have : v = w := eq_of_lh (hr.tree.seq hvr) (hr.tree.seq hwr)
       (hr.tree.sub_of_cone hvr hw hwl.ge) hwl.le
     subst this
-    exact h𝒟.mono r hr𝒟 _ (cone_mem (cone_mem hrV (trans hrV hvr)) (trans hrV hvr))
-      ((hr.isCond_cone hvr).isCond_cone hw) fun _ hx ↦ cone_sub (cone_sub hx)
+    exact h𝒟.mono r hr𝒟 _ (subtreeAt_mem (subtreeAt_mem hrV (trans hrV hvr)) (trans hrV hvr))
+      ((hr.isCond_cone hvr).isCond_cone hw) fun _ hx ↦ subtreeAt_subset (subtreeAt_subset hx)
 
 /-- All late nodes of a condition with big sets of labels are good. -/
 theorem IsCond.good (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V)
@@ -401,7 +406,8 @@ theorem IsCond.good (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V) (hT :
   by_contra hbad
   obtain ⟨q, hqV, hq, hqp, hall⟩ := hp.exists_bad hv hMV hT hY hpV h𝒟.isOpen hb hs hsl hbad
   obtain ⟨r, hr𝒟, hrq⟩ := h𝒟.dense q hqV hq
-  obtain ⟨v, hv, hl, h⟩ := h𝒟.isOpen.exists_good hr𝒟 (fun _ h ↦ cone_sub (hqp (hrq h))) n₀ (lh s)
+  obtain ⟨v, hv, hl, h⟩ :=
+    h𝒟.isOpen.exists_good hr𝒟 (fun _ h ↦ subtreeAt_subset (hqp (hrq h))) n₀ (lh s)
   exact hall v (hrq hv) hl h
 
 /-- If all nodes of some level are good, then a smaller condition with the same nodes up to this
@@ -411,7 +417,7 @@ theorem IsCond.exists_decide_of_good (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV
     (hg : ∀ s ∈ p, lh s = l → D.Good V T Y 𝒟 p n₀ s) :
     ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ p ∧ (∀ t ∈ p, lh t ≤ l → t ∈ q) ∧
       (∀ t ∈ q, l ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) n₀ (nums (lab q t))) ∧
-      ∃ L ≥ l, ∀ v ∈ q, lh v = L → cone q v ∈ 𝒟 := by
+      ∃ L ≥ l, ∀ v ∈ q, lh v = L → subtreeAt q v ∈ 𝒟 := by
   have hlV := zfNat_mem (M := V) l
   let A := ZFSet.sep (fun s ↦ dom s = zfNat l) p
   have hAV : A ∈ V := sep_mem_of_definable (by zfdef) hpV
@@ -434,7 +440,7 @@ theorem IsCond.exists_decide (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆
     (hb : ∀ t ∈ p, l ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) (n₀ + 1) (nums (lab p t))) :
     ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ p ∧ (∀ t ∈ p, lh t ≤ l → t ∈ q) ∧
       (∀ t ∈ q, l ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) n₀ (nums (lab q t))) ∧
-      ∃ L ≥ l, ∀ v ∈ q, lh v = L → cone q v ∈ 𝒟 :=
+      ∃ L ≥ l, ∀ v ∈ q, lh v = L → subtreeAt q v ∈ 𝒟 :=
   hp.exists_decide_of_good hv hMV hT hY hpV h𝒟.isOpen fun _ hs hl ↦
     hp.good hv hMV hT hY hpV h𝒟 hb hs hl.ge
 

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.SymmetricSystems.Decide
 public import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 public import TopologyByExample.Forcing.SymmetricSystems.Operations
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # The data of a relation of being far
@@ -314,7 +315,7 @@ theorem exists_data
     ok_ex := fun α hα ↦ ?_
     key := fun Y hY ↦ ?_ }, rfl, X, hX, B, hB, hXf, hBf, fun j hj ↦ (hXB j hj).2.2,
     fun i j h ↦ (hmi.mp h).2.2, fun α i h ↦ (hmo.mp h).2.2.2⟩
-  · refine hered_of_subset hTN (fun t ht ↦ ?_) (SplittingColumns.souslinTree_small hTN hT')
+  · refine hered_of_subset hTN (fun t ht ↦ ?_) (hT'.hasInjectionIn_aleph1 hTN)
     obtain ⟨α, hα, htf⟩ := hT'.1 t ht
     exact hered_subset (hered_prod (hered_trans aleph1_mem_hered hα) (omega_sub_hered 2))
       (trans hTN ht) htf.1

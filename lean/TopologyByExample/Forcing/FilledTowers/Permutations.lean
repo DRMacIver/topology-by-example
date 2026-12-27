@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.FilledTowers.Coding
 public import TopologyByExample.Forcing.FilledTowers.Order
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
@@ -85,16 +86,11 @@ theorem tow_mem_reals (ok : D.Ok N.carrier) (hα : B.Index α) (hK : IsGeneric (
     simpa using h
   · exact fun h ↦ ⟨_, _, (Nat.pair_unpair n).symm, h⟩
 
-/-- Membership in a set of the model is an arithmetical property. -/
-theorem ar_mem {W : Set ZFSet.{u}} {S : Set ℕ} (hS : S ∈ reals W) :
-    Ar (reals W) fun n : ℕ ↦ n ∈ S := by
-  simpa [Ar] using hS
-
 /-- A relation coded by a set of the model is arithmetical. -/
 theorem ar_pair {W : Set ZFSet.{u}} [TransitiveModel W] {R : ℕ → ℕ → Prop}
     (hR : {n : ℕ | R n.unpair.1 n.unpair.2} ∈ reals W) :
     Ar (reals W) fun p : ℕ × ℕ ↦ R p.1 p.2 :=
-  ((ar_mem hR).comp arithClosed_reals (f := fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2)
+  ((RandomGuess.ar_mem hR).comp arithClosed_reals (f := fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2)
     (Primrec₂.natPair.comp .fst .snd)).of_iff fun p ↦ by simp
 
 section Top

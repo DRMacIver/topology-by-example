@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.JointFar.Ranks
 public import TopologyByExample.Forcing.JointFar.Shift
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PartitionTight.Closure
 
 /-!
@@ -129,7 +130,7 @@ theorem ParModel.exists_above (hK : ParModel V θ K E k B)
 /-- The ultrafilter `y` has a witness for the set `O` and the index `t`. -/
 def IsPoint (V : Set ZFSet.{u}) [TransitiveModel V] (E k B K O t y : ZFSet.{u}) : Prop :=
   y ∈ Model.height V K ∧ ∃ e ∈ K, ∃ R ∈ E, ∃ X ∈ K, ∃ r ∈ ZFSet.omega.{u},
-    ∃ γ ∈ Model.height V K, ∃ α ∈ γ, ∃ W ∈ reals V,
+    ∃ γ ∈ Model.height V K, ∃ α ∈ γ, ∃ W ∈ realsIn V,
       (IsCountableIn V e ∧ (∀ d ∈ e, IsTask V E d) ∧ Coherent V e R X ∧ R ∈ K) ∧
       (fst t ⊆ r ∧ fst (snd t) ⊆ e ∧ snd (snd t) ⊆ R) ∧ ZFSet.pair r γ ∈ X ∧ W ∈ K ∧
       (∀ ζ ∈ γ, In k y (apply B ζ)) ∧ Inside V R k y W ∧ AlmostSubset (W ∩ apply B α) O
@@ -166,7 +167,7 @@ theorem definable_isPoint (hE : E ∈ V) (hk : k ∈ V) (hB : B ∈ V) (hK : K �
     zfdef
   unfold IsPoint In
   refine .and (.mem' h₃ (.const hδ)) (.bex' (.const hK) (.bex' (.const hE) (.bex' (.const hK)
-    (.bex' (.const hω) (.bex' (.const hδ) (.bex' (.var 0) (.bex' (.const reals_mem) (.and
+    (.bex' (.const hω) (.bex' (.const hδ) (.bex' (.var 0) (.bex' (.const realsIn_mem) (.and
       (.and ?_ (.and ?_ (.and ?_ ?_))) (.and (.and ?_ (.and ?_ ?_)) (.and ?_ (.and ?_ (.and ?_
         (.and ?_ ?_)))))))))))))
   · exact definable1_isCountableIn.app (.var 6)
@@ -200,7 +201,7 @@ variable (S : JointSetting V E Z k B) (hK : ParModel V θ K E k B)
 include S
 
 /-- The ultrafilters of an index contain the set. -/
-theorem in_of_isPoint (hO : O ∈ reals V) (h : IsPoint V E k B K O t y) : In k y O := by
+theorem in_of_isPoint (hO : O ∈ realsIn V) (h : IsPoint V E k B K O t y) : In k y O := by
   obtain ⟨-, e, he, R, hR, X, hX, r, hr, γ, hγ, α, hα, W, hW, -, -, -, -, h7, h8, h9⟩ := h
   exact S.up (S.inter ((S.setting R hR).in_of_inside hW h8) (h7 α hα)) hO h9
 
@@ -221,7 +222,7 @@ theorem usable_omega : Usable V E k B K ZFSet.omega := by
   obtain ⟨hγK, hγ1⟩ := ZFSet.mem_inter.mp hγ
   obtain ⟨y, hy, h1⟩ := T.exists_in (T.seq_reals hγ1) (T.seq_infinite hγ1)
   obtain ⟨y, hyK, h2⟩ := hM.pick (sep_mem_model hM (hM.aleph1 heK)
-    (R := fun y ↦ ∃ b ∈ reals V, ZFSet.pair γ b ∈ B ∧ ZFSet.pair y b ∈ k) (by bdef hne))
+    (R := fun y ↦ ∃ b ∈ realsIn V, ZFSet.pair γ b ∈ B ∧ ZFSet.pair y b ∈ k) (by bdef hne))
       ⟨y, ZFSet.mem_sep.mpr ⟨hy, (T.in_apply_iff hγ1).mp h1⟩⟩
   obtain ⟨hy, h2⟩ := ZFSet.mem_sep.mp h2
   have hyγ := (T.in_apply_iff hγ1).mpr h2
@@ -242,7 +243,7 @@ theorem usable_omega : Usable V E k B K ZFSet.omega := by
 /-- **Intersections.** If for each index some ultrafilter contains `F`, and `F` is far from the
 complement of `G`, then the intersection with `G` is usable. -/
 theorem usable_inter (hσ : Side V E k B K σ) (hF : ∀ R ∈ E, NoFree V R) (hQ : Q ∈ E) (hQK : Q ∈ K)
-    (hG : G ∈ reals V) (hFr : F ∈ reals V) (h : Far (σ Q) (co G) F)
+    (hG : G ∈ realsIn V) (hFr : F ∈ realsIn V) (h : Far (σ Q) (co G) F)
     (hO : ∀ t ∈ indices V E K, ∃ y, IsPoint V E k B K O t y ∧ In k y F) :
     Usable V E k B K (O ∩ G) := by
   intro t ht
@@ -273,7 +274,7 @@ ultrafilters of the index. -/
 theorem ParModel.exists_task (hK : ParModel V θ K E k B) (hO : Usable V E k B K O)
     (ht : t ∈ indices V E K) (hdK : d ∈ K) (hd : IsTask V E d) :
     ∃ R ∈ E, R ∈ K ∧ ∃ γ ∈ Model.height V K, ∃ β ∈ Model.height V K,
-      ZFSet.pair R (ZFSet.pair γ β) ∈ d ∧ ∃ W ∈ reals V, W ∈ K ∧ ∃ y ∈ Model.height V K,
+      ZFSet.pair R (ZFSet.pair γ β) ∈ d ∧ ∃ W ∈ realsIn V, W ∈ K ∧ ∃ y ∈ Model.height V K,
         In k y (apply B β) ∧ Inside V R k y W ∧ ∀ η ∈ Model.height V K,
           (∀ ζ ∈ γ, In k η (apply B ζ)) → Inside V R k η W → IsPoint V E k B K O t η := by
   obtain ⟨r₀, e₀, R₀, rfl, hr₀, heK₀, hRK₀, hec₀, he₀, hR₀⟩ := exists_of_mem_indices ht

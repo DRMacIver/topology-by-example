@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Miller.Predict
 public import TopologyByExample.Forcing.MillerModels.SlalomFusion
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
 public import TopologyByExample.Forcing.ProperIteration.ReflectReals
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Guessing sets of naturals which are captured by a slalom along the Miller real
@@ -41,13 +42,13 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {H : Set ZFSet.{u}} {T v γ : Z
 Miller real. -/
 theorem subtree_mem (hH : IsGeneric (millerPoset N) H) (hT : T ∈ H)
     (hv : v ∈ finSeqs ZFSet.omega) (hsub : v ⊆ val H (millerRealName N)) :
-    millerSubtree T v ∈ H := by
+    subtreeAt T v ∈ H := by
   have hTm := mem_millerP.mp (hH.subset hT)
   have hvT := miller_prefix_mem hH hT hv hsub
   have hvN : v ∈ N := trans hTm.1 hvT
   have hsT := hTm.subtree hvT
   have hsN := hsT.1
-  have hd : Definable1 N fun S ↦ v ∉ S ∨ S ⊆ millerSubtree T v := by zfdef
+  have hd : Definable1 N fun S ↦ v ∉ S ∨ S ⊆ subtreeAt T v := by zfdef
   obtain ⟨S, hS, hS', -⟩ := hH.meets_definable_denseBelow hT hd (by
     intro S hS hST
     by_cases h : v ∈ S

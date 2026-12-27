@@ -28,7 +28,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel
-open LaverHitting (definable2_positive)
 
 open CapturePatterns
 
@@ -136,7 +135,7 @@ theorem quotient_generic (h : j ⊆ i) (hH : IsGeneric I.poset H) :
   have hj := J.mem
   have hR : Definable1 M.carrier R := by
     unfold R
-    zfdef [definable_le I.poset, definable2_positive J.poset hτ]
+    zfdef [definable_le I.poset, definable2_forcesCheckMem J.poset hτ]
   have hf (q : ZFSet.{u}) (hq : q ∈ I.poset.P) :
       q ∈ val (C.project j H) τ ↔ ∃ u ∈ C.project j H,
         ForcesMem J.poset u (check J.poset.one q) τ := by

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.NarrowColumns.Shadows
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -49,8 +50,8 @@ theorem FewTraces.split_tests {N : CTM.{u}} {Q : ForcingPoset N.carrier}
       IsInfiniteSubOmega (A ∩ T) := by
     refine ⟨fun _ hn ↦ hi.1 (ZFSet.mem_inter.mp hn).1, fun m hm ↦ ?_⟩
     have hmN := trans hw hm
-    obtain ⟨s, hs, n, hn, hmn, a, haP, han, hsa⟩ := CohenSymmetry.meets_of_cofinal hH
-      (Q := fun s ↦ ∃ n ∈ T, m ∈ n ∧ ∃ a ∈ Q.P, ZFSet.pair a n ∈ R ∧ ZFSet.pair s a ∈ Q.le)
+    obtain ⟨s, hs, n, hn, hmn, a, haP, han, hsa⟩ := IsGeneric.meets_of_refinements hH
+      (F := fun s ↦ ∃ n ∈ T, m ∈ n ∧ ∃ a ∈ Q.P, ZFSet.pair a n ∈ R ∧ ZFSet.pair s a ∈ Q.le)
       (by zfdef) fun p hp ↦ by
         have hsh := shadow_mem hw hR hRc (hH.subset hp)
         have hsp : A ⊆ shadow Q ZFSet.omega R p := by

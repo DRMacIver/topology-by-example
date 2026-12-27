@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.MeasuredModel.CodeName
 public import TopologyByExample.Forcing.MeasuredModel.Family
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.TestSystems.LastValue
 
 /-!
@@ -32,19 +33,16 @@ open CanjarIteration
 
 /-! ### Names -/
 
-/-- The assignment given by a list of sets. -/
-@[expose] noncomputable def asg (l : List ZFSet.{u}) (i : ℕ) : ZFSet.{u} := l.getD i ∅
-
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
 
 /-- True statements about the values of names are forced by a condition in the generic set. -/
 theorem exists_forces_asg (hG : IsGeneric P G) {R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (hR : PureFormula R) {l : List ZFSet.{u}} (hl : ∀ τ ∈ l, τ ∈ M.carrier ∧ IsName P.P τ)
-    (h : R (M.extend P hG).carrier fun i ↦ val G (asg l i)) :
+    (h : R (M.extend P hG).carrier fun i ↦ val G (envOfList l i)) :
     ∃ p ∈ G, ∀ K, ∀ hK : IsGeneric P K, p ∈ K →
-      R (M.extend P hK).carrier fun i ↦ val K (asg l i) := by
-  have ha (i : ℕ) : asg l i ∈ M.carrier ∧ IsName P.P (asg l i) := by
-    rw [asg, List.getD_eq_getElem?_getD]
+      R (M.extend P hK).carrier fun i ↦ val K (envOfList l i) := by
+  have ha (i : ℕ) : envOfList l i ∈ M.carrier ∧ IsName P.P (envOfList l i) := by
+    rw [envOfList, List.getD_eq_getElem?_getD]
     rcases hi : l[i]? with _ | τ
     · exact ⟨empty_mem _, isName_empty _⟩
     · exact hl τ (List.mem_of_getElem? hi)
@@ -202,7 +200,7 @@ theorem codeRels_mem {V : Set ZFSet.{u}} [TransitiveModel V] : evenRel.{u} ∈ V
 in the ground model. -/
 theorem exists_table (hP : IsProperIn M.carrier P) (hG : IsGeneric P G) {f : ℕ → ℕ}
     (hf : pairs.{u} (fun j v ↦ f j = v) ∈ (M.extend P hG).carrier) :
-    ∃ D ∈ M.carrier, Table P ZFSet.omega ZFSet.omega grid D ∧ ∀ j v : ℕ,
+    ∃ D ∈ M.carrier, Table P ZFSet.omega ZFSet.omega natPairs D ∧ ∀ j v : ℕ,
       (∃ t ∈ G, ZFSet.pair t (ZFSet.pair (zfNat j) (zfNat v)) ∈ D) ↔ f j = v := by
   obtain ⟨τ, hτ, hn, hτv⟩ := id hf
   obtain ⟨θ, N, hm, hx, hPN, -⟩ := exists_model_generic hP hG
@@ -222,7 +220,7 @@ theorem exists_table (hP : IsProperIn M.carrier P) (hG : IsGeneric P G) {f : ℕ
       rw [← h2, zfNat_injective h3]
   have hap (j : ℕ) : apply (pairs.{u} fun j v ↦ f j = v) (zfNat j) = zfNat (f j) :=
     apply_eq_of_mem (isFunction_of_isFunc hfn) (pair_mem.mpr rfl)
-  obtain ⟨D, hD, hDT, h⟩ := exists_table_of_name hm hpow hPN ho hG hω hω (prod_in hm hω hω)
+  obtain ⟨D, hD, hDT, h⟩ := exists_table_of_name hm hpow hPN ho hG hω hω (Model.prod_mem hm hω hω)
     ((mem_genericSubmodel_iff _ hG.one_mem).mpr ⟨τ, hτN, hn, hτv⟩) hfn fun x hx ↦
       ZFSet.pair_mem_prod.mpr ⟨hx, apply_mem_codomain hfn hx⟩
   have h' (j : ℕ) : ∃ w ∈ G, ZFSet.pair w (ZFSet.pair (zfNat j) (zfNat (f j))) ∈ D :=
@@ -256,8 +254,8 @@ theorem mem_mixTable {E D t : ZFSet.{u}} {j v : ℕ} :
 
 /-- The mixed table belongs to the model. -/
 theorem mixTable_mem {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {E D : ZFSet.{u}}
-    (hE : E ∈ V) (hD : D ∈ V) (hET : Table Q ZFSet.omega ZFSet.omega grid E)
-    (hDT : Table Q ZFSet.omega ZFSet.omega grid D) : mixTable E D ∈ V := by
+    (hE : E ∈ V) (hD : D ∈ V) (hET : Table Q ZFSet.omega ZFSet.omega natPairs E)
+    (hDT : Table Q ZFSet.omega ZFSet.omega natPairs D) : mixTable E D ∈ V := by
   have he : evenRel.{u} ∈ V := codeRels_mem.1
   have hP := Q.P_mem
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
@@ -295,10 +293,10 @@ theorem mixTable_mem {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V
 
 /-- The mixture of two tables is a table. -/
 theorem table_mixTable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    {E D : ZFSet.{u}} (hE : Table Q ZFSet.omega ZFSet.omega grid E)
-    (hD : Table Q ZFSet.omega ZFSet.omega grid D) :
-    Table Q ZFSet.omega ZFSet.omega grid (mixTable E D) := by
-  have hs {y} (hy : y ∈ mixTable E D) : y ∈ ZFSet.prod Q.P grid :=
+    {E D : ZFSet.{u}} (hE : Table Q ZFSet.omega ZFSet.omega natPairs E)
+    (hD : Table Q ZFSet.omega ZFSet.omega natPairs D) :
+    Table Q ZFSet.omega ZFSet.omega natPairs (mixTable E D) := by
+  have hs {y} (hy : y ∈ mixTable E D) : y ∈ ZFSet.prod Q.P natPairs :=
     (ZFSet.mem_union.mp (ZFSet.mem_sep.mp hy).1).elim (hE.sub ·) (hD.sub ·)
   have hc {t x a} (h : ZFSet.pair t (ZFSet.pair x a) ∈ mixTable E D) :
       ∃ j v : ℕ, x = zfNat j ∧ a = zfNat v := by

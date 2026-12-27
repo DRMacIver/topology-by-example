@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Events.Global
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 
 /-!
 # Uniform bounds for countable ordinals
@@ -70,12 +71,12 @@ theorem bounded (hc : HasCCC M.carrier P) (he : Code P (aleph1In M.carrier) E)
   have h1 := aleph1In_mem (M := M.carrier)
   have hd : Definable1 M.carrier fun p ↦ ∃ β ∈ aleph1In M.carrier, Bounds P E p β := by
     zfdef [def_bounds P he.mem]
-  obtain ⟨D, hD, _, hc, h, hh⟩ := pieces hc hd
+  obtain ⟨D, hD, _, hc, h, hh⟩ := HasCCC.exists_countable_deciding hc hd
     (fun _ _ h ⟨β, hβ, hh⟩ ↦ ⟨_, hβ, fun _ hα hs ↦ (hh _ hα hs).mono h⟩) fun G hg ↦ by
       obtain ⟨β, hβ, h⟩ := hb _ hg
       obtain ⟨p, hp, hb⟩ := local_bound he.mem hg hβ h
       exact ⟨_, hp, _, hβ, hb⟩
-  obtain ⟨β, hβ, hu⟩ := bound_requests hD hc (def_bounds P he.mem) h
+  obtain ⟨β, hβ, hu⟩ := exists_countable_bound hD hc (def_bounds P he.mem) h
   refine ⟨_, hβ, fun α hα hle p hp ha ↦ ?_⟩
   obtain ⟨G, hg, hp⟩ := exists_generic M P hp
   obtain ⟨q, hq, hqg⟩ := hh _ hg

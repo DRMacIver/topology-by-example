@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.Setting
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
@@ -203,7 +204,7 @@ abbrev supps (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} := ctbl V (alep
 /-- The parameters of the poset. Under the continuum hypothesis they are hereditarily of size at
 most `ℵ₁`, unlike the set of promises. -/
 def pars (V : Set ZFSet.{u}) [TransitiveModel V] (R k B : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pair (ZFSet.pair R k) (ZFSet.pair B (reals V))
+  ZFSet.pair (ZFSet.pair R k) (ZFSet.pair B (realsIn V))
 
 /-- The condition with the given components. -/
 def cond (V : Set ZFSet.{u}) [TransitiveModel V] (R k B s β Φ : ZFSet.{u}) : ZFSet.{u} :=
@@ -222,7 +223,7 @@ def pro (p : ZFSet.{u}) : ZFSet.{u} := snd (snd (fst p))
 @[simp] theorem ht_mk : ht (cond V R k B s β Φ) = β := by simp [ht, cond]
 @[simp] theorem pro_mk : pro (cond V R k B s β Φ) = Φ := by simp [pro, cond]
 
-theorem prod_mem' : ZFSet.prod (aleph1In V) (reals V) ∈ V := prod_mem aleph1In_mem reals_mem
+theorem prod_mem' : ZFSet.prod (aleph1In V) (realsIn V) ∈ V := prod_mem aleph1In_mem realsIn_mem
 
 theorem supps_mem : supps V ∈ V := ctbl_mem aleph1In_mem
 

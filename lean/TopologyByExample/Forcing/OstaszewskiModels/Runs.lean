@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
+public import TopologyByExample.Forcing.Poset.Meets
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Definability.Choice
 
@@ -156,15 +157,6 @@ theorem Often.and_mem {Φ δ t : ZFSet.{u}} {L : ZFSet.{u} → ZFSet.{u} → Pro
   obtain ⟨h₃, h₄⟩ := hkm n hn hkn
   exact ⟨n, hn, h₃, y, hy, z, hz, ht, h, hr.sub ht, h₁ n hn h₄ y hy z hz ht⟩
 
-/-- Two conditions of the relation `R` on `W` have a common lower bound. -/
-@[expose] def Meet (W R a b : ZFSet.{u}) : Prop :=
-  ∃ c ∈ W, ZFSet.pair c a ∈ R ∧ ZFSet.pair c b ∈ R
-
-theorem delta0_meet (W R a b : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Meet (ρ W) (ρ R) (ρ a) (ρ b)) :=
-  PureDelta0.bex W ((PureDelta0.pair_mem 0 (a + 1) (R + 1)).and
-    (PureDelta0.pair_mem 0 (b + 1) (R + 1)))
-
 /-- The conditions whose finite set, given by `A`, meets `β + 1` in a subset of `y`. -/
 @[expose] def Small (W A β y ζ : ZFSet.{u}) : Prop :=
   ∀ x ∈ W, ZFSet.pair ζ x ∈ A → x ∈ β ∨ x = β → x ∈ y
@@ -172,8 +164,8 @@ theorem delta0_meet (W R a b : ℕ) :
 /-- A tame relation, with respect to the predense sets of the model `K`. -/
 @[expose] def Tame (K : Set ZFSet.{u}) (W Φ R : ZFSet.{u}) : Prop :=
   ∃ A ∈ K, (∀ ζ ∈ W, ∃ y ∈ Φ, ∀ x ∈ W, ZFSet.pair ζ x ∈ A → x ∈ y) ∧
-    ∀ Q ∈ K, Q ⊆ W → (∀ ζ ∈ W, ∃ η ∈ Q, Meet W R ζ η) → ∀ y ∈ Φ, ∃ u ∈ Φ, u ⊆ Q ∧
-      ∃ β ∈ W, ∀ ζ ∈ W, Small W A β y ζ → ∃ η ∈ u, Meet W R ζ η
+    ∀ Q ∈ K, Q ⊆ W → (∀ ζ ∈ W, ∃ η ∈ Q, Meets W R ζ η) → ∀ y ∈ Φ, ∃ u ∈ Φ, u ⊆ Q ∧
+      ∃ β ∈ W, ∀ ζ ∈ W, Small W A β y ζ → ∃ η ∈ u, Meets W R ζ η
 
 variable {K : Set ZFSet.{u}} [TransitiveModel K] {W Φ R Y ζ₀ : ZFSet.{u}}
 
@@ -192,35 +184,35 @@ theorem Tame.exists_keeper (hW : W ∈ K) (hΦK : Φ ∈ K) (hΦ : IsFins W Φ) 
         ∃ ζ' ∈ W, ZFSet.pair ζ' ζ ∈ R ∧ ∃ v ∈ Φ, Tr Y ζ' y v ∧ v ⊆ z := by
   obtain ⟨A, hA, hAf, hT⟩ := hT
   let P (y w : ZFSet.{u}) : Prop := ∃ u ∈ Φ, ∃ β ∈ w, β ∈ W ∧
-    (∀ η ∈ u, Meet W R η ζ₀ → ∃ v ∈ Φ, v ⊆ w ∧ Tr Y η y v) ∧
-      ∀ ζ ∈ W, Small W A β y ζ → ∃ η ∈ u, Meet W R ζ η
+    (∀ η ∈ u, Meets W R η ζ₀ → ∃ v ∈ Φ, v ⊆ w ∧ Tr Y η y v) ∧
+      ∀ ζ ∈ W, Small W A β y ζ → ∃ η ∈ u, Meets W R ζ η
   have hP : Definable2 K P := by
     have hraw := PureDelta0.bex.{u} 3 (PureDelta0.bex 2 ((PureDelta0.mem 0 4).and
-      ((PureDelta0.ball 1 ((delta0_meet 5 7 0 10).imp (PureDelta0.bex 6
+      ((PureDelta0.ball 1 ((pureDelta0_meets 5 7 0 10).imp (PureDelta0.bex 6
         ((PureDelta0.subset 0 5).and (delta0_tr 10 1 4 0))))).and
       (PureDelta0.ball 4 ((PureDelta0.ball 5 ((PureDelta0.pair_mem 1 0 9).imp
         (((PureDelta0.mem 0 2).or (PureDelta0.eq 0 2)).imp (PureDelta0.mem 0 4)))).imp
-          (PureDelta0.bex 2 (delta0_meet 6 8 1 0)))))))
+          (PureDelta0.bex 2 (pureDelta0_meets 6 8 1 0)))))))
     exact (hraw.toDefinable2 (M := K) [W, Φ, R, A, Y, ζ₀] (by
       simp [hW, hΦK, hR, hA, hY, trans hW hζ₀])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨F, hF, hFf, hFP⟩ := exists_selector_of_definable hΦK hΦK hP fun y hy ↦ by
-    let Q := ZFSet.sep (fun η ↦ (∃ v ∈ Φ, Tr Y η y v) ∨ ¬ Meet W R η ζ₀) W
+    let Q := ZFSet.sep (fun η ↦ (∃ v ∈ Φ, Tr Y η y v) ∨ ¬ Meets W R η ζ₀) W
     have hQ : Q ∈ K := sep_mem_of_definable ((((PureDelta0.bex.{u} 1 (delta0_tr 4 1 3 0)).or
-      (delta0_meet 4 5 0 6).not).toDefinable1 (M := K) [Φ, y, Y, W, R, ζ₀] (by
+      (pureDelta0_meets 4 5 0 6).not).toDefinable1 (M := K) [Φ, y, Y, W, R, ζ₀] (by
         simp [hΦK, trans hΦK hy, hY, hW, hR, trans hW hζ₀])).of_iff fun _ _ ↦ Iff.rfl) hW
     obtain ⟨u, hu, huQ, β, hβ, h⟩ := hT Q hQ ZFSet.sep_subset (fun ζ hζ ↦ by
-      by_cases hc : Meet W R ζ ζ₀
+      by_cases hc : Meets W R ζ ζ₀
       · obtain ⟨c, hc, h₁, h₂⟩ := hc
         obtain ⟨η, hη, hηc, hv⟩ := hd y hy c hc h₂
         obtain ⟨θ, hθ, hθη, -⟩ := hd y hy η hη (htr _ _ _ hηc h₂)
         exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, .inl hv⟩, θ, hθ, htr _ _ _ hθη (htr _ _ _ hηc h₁), hθη⟩
       · exact ⟨ζ, ZFSet.mem_sep.mpr ⟨hζ, .inr hc⟩, ζ, hζ, hrefl ζ hζ, hrefl ζ hζ⟩) y hy
-    have hv (η : ZFSet.{u}) (hη : η ∈ u) (hm : Meet W R η ζ₀) : ∃ v ∈ Φ, Tr Y η y v :=
+    have hv (η : ZFSet.{u}) (hη : η ∈ u) (hm : Meets W R η ζ₀) : ∃ v ∈ Φ, Tr Y η y v :=
       (ZFSet.mem_sep.mp (huQ hη)).2.resolve_right fun h ↦ h hm
     choose! f hfΦ hfY using hv
-    have hu' : {η | η ∈ u ∧ Meet W R η ζ₀}.Finite := ((hΦ u).mp hu).2.subset fun η h ↦ h.1
+    have hu' : {η | η ∈ u ∧ Meets W R η ζ₀}.Finite := ((hΦ u).mp hu).2.subset fun η h ↦ h.1
     obtain ⟨w, hw, hwS⟩ := hΦ.exists_eq (S := insert β
-      (⋃ η ∈ {η | η ∈ u ∧ Meet W R η ζ₀}, {x | x ∈ f η})) ((Set.Finite.biUnion hu' fun η h ↦
+      (⋃ η ∈ {η | η ∈ u ∧ Meets W R η ζ₀}, {x | x ∈ f η})) ((Set.Finite.biUnion hu' fun η h ↦
         ((hΦ _).mp (hfΦ η h.1 h.2)).2).insert β) fun x hx ↦ by
       rcases hx with rfl | hx
       · exact hβ

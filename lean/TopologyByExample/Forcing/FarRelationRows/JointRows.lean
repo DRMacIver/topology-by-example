@@ -231,7 +231,7 @@ theorem exists_promise_joint : ∃ N : CTM.{u},
   · exact iff_of_false Bool.false_ne_true (not_not_intro (souslinFree_meagreUniformityEqAleph1In
       hCH (hJ.supplies (Φ := fun N Q ↦ RowPreserving N.carrier Q) (fun _ _ h ↦ h.rowPreserving)
         (supplies_promise_rowPreserving M _ _)) hG))
-  · exact iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
+  · exact iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
       ((promiseStages_nonlimit _ _ _ _).avoiding hCH hAll hG))
   · exact hJ.unseparatedStepsIn hCH (supplies_promise_isPicIn M _ _)
       ((supplies_promise_rowPreserving M _ _).mono fun _ _ h ↦ .inl h) hG
@@ -401,7 +401,7 @@ theorem exists_promise_wide_joint : ∃ N : CTM.{u},
           (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG)
   · exact iff_of_true rfl (hAll.not_meagreUniformity hCH hG
       (supplies_wide_makesMeagre M _ _).cofinally_limitSucc)
-  · exact iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
+  · exact iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
       ((promiseStages_nonlimit _ _ _ _).avoiding hCH hAll hG))
 
 end TopologyByExample.Forcing.FarRelationRows

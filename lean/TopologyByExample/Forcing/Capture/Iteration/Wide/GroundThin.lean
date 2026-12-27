@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Reading.ProdCCC
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.LocalThin
-public import TopologyByExample.Forcing.Capture.Iteration.Wide.Possible
 
 /-!
 # Decorating the vertices by forcing conditions
@@ -77,7 +77,7 @@ theorem ground_thin {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P) (hy :
     ha _ h _ h' hn x (hh h).1 q (hh h).2.mem_left y (hh h').1 r (hh h').2.mem_left rfl rfl
   let R (r x : ZFSet.{u}) := ∃ q ∈ P.P, ZFSet.pair x q ∈ A ∧ P.Le r q
   have hR : Definable2 M.carrier R := by unfold R; zfdef [definable_le P]
-  obtain ⟨B, hB, -, hcnt, hsub⟩ := possible hc hy hR (by
+  obtain ⟨B, hB, -, hcnt, hsub⟩ := Boolean.Reading.possible_of_ccc hc hy hR (by
     rintro r b h x ⟨q, hq, hx, hl⟩
     exact ⟨_, hq, hx, h.trans hl⟩) (by
       intro G hG

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Below.Generic
 import TopologyByExample.Forcing.Boolean.Over
+public import TopologyByExample.Forcing.Boolean.Equality
 public import TopologyByExample.Forcing.Boolean.Extension
 import TopologyByExample.Forcing.Boolean.Minimality
 

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Selection
 
 /-!
@@ -34,7 +35,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {T : TestS
 
 /-- The set `g` is a function from pairs of numbers to `A` with graph contained in `W`. -/
 structure Values (A W g : ZFSet.{u}) : Prop where
-  func : ZFSet.IsFunc grid A g
+  func : ZFSet.IsFunc natPairs A g
   small : ∀ z ∈ g, z ∈ W
 
 /-- The function `g` interprets the table `D` below the condition `C`: any finite part of `g` is
@@ -67,7 +68,7 @@ private theorem pair_mem_one {y : ZFSet.{u}} :
   ZFSet.pair_mem_prod.trans (and_iff_right (ZFSet.mem_singleton.mpr rfl))
 
 /-- Functions are tables for the poset with one condition. -/
-theorem Values.table (h : Values A W g) : Table (pointPoset V) grid A W (ZFSet.prod {∅} g) where
+theorem Values.table (h : Values A W g) : Table (pointPoset V) natPairs A W (ZFSet.prod {∅} g) where
   sub z hz := by
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, h.func.1 hb⟩
@@ -81,9 +82,9 @@ theorem Values.table (h : Values A W g) : Table (pointPoset V) grid A W (ZFSet.p
     pair_apply_mem (isFunction_of_isFunc h.func) ((dom_eq_of_isFunc h.func).symm ▸ hy)⟩⟩
 
 /-- Tables for the poset with one condition are functions. -/
-theorem exists_values {E : ZFSet.{u}} (h : Table (pointPoset V) grid A W E) :
-    E = ZFSet.prod {∅} (ZFSet.sep (fun y ↦ ZFSet.pair ∅ y ∈ E) (ZFSet.prod grid A)) ∧
-      Values A W (ZFSet.sep (fun y ↦ ZFSet.pair ∅ y ∈ E) (ZFSet.prod grid A)) := by
+theorem exists_values {E : ZFSet.{u}} (h : Table (pointPoset V) natPairs A W E) :
+    E = ZFSet.prod {∅} (ZFSet.sep (fun y ↦ ZFSet.pair ∅ y ∈ E) (ZFSet.prod natPairs A)) ∧
+      Values A W (ZFSet.sep (fun y ↦ ZFSet.pair ∅ y ∈ E) (ZFSet.prod natPairs A)) := by
   have h0 : (∅ : ZFSet.{u}) ∈ (pointPoset V).P := ZFSet.mem_singleton.mpr rfl
   refine ⟨ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩, ⟨⟨ZFSet.sep_subset, fun y hy ↦ ?_⟩,
     fun z hz ↦ ?_⟩⟩
@@ -132,7 +133,8 @@ theorem freeOn_one : FreeOn (pointPoset V) T.bad (ZFSet.prod {∅} g) Z ∅ ↔ 
     exact h z hz a (pair_mem_one.mp ha)
 
 /-- **Interpretations exist below every condition.** -/
-theorem exists_interpretation (hA : A ∈ V) (hD : Table Q grid A W D) (hDV : D ∈ V) (hC : C ∈ Q.P) :
+theorem exists_interpretation (hA : A ∈ V) (hD : Table Q natPairs A W D) (hDV : D ∈ V)
+    (hC : C ∈ Q.P) :
     ∃ g ∈ V, Values A W g ∧ ReadsF A Q g D C := by
   have h0 : (∅ : ZFSet.{u}) ∈ (pointPoset V).P := ZFSet.mem_singleton.mpr rfl
   have hF : Start (pointPoset V) Q ∅ (ZFSet.prod {∅} {C}) := by
@@ -152,7 +154,7 @@ theorem exists_interpretation (hA : A ∈ V) (hD : Table Q grid A W D) (hDV : D 
   have h5 := h4 _ _ (ZFSet.pair_mem_prod.mpr ⟨h0, ZFSet.mem_singleton.mpr rfl⟩)
   obtain ⟨h6, h7⟩ := exists_values h3
   rw [h6] at h5
-  have hg : grid ∈ V := prod_mem (omega_mem (M := V)) omega_mem
+  have hg : natPairs ∈ V := prod_mem (omega_mem (M := V)) omega_mem
   exact ⟨_, sep_mem_of_definable (by zfdef) (prod_mem hg hA), h7, reads_iff.mp h5⟩
 
 /-- Interpretations avoid the bad tests in the places which are decided. -/
@@ -173,11 +175,11 @@ private theorem one_mem_model (hm : Model V θ N) (hQN : Has N Q) :
 /-- **Selection for one poset.** A condition with an interpretation which avoids the bad tests in
 the first `c` rows can be strengthened to fulfil a given task. -/
 theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hG : T.Good N) {c : ℕ}
-    (hW : Rated {T.W} W) (hWN : W ∈ N) (hD : Table Q grid T.A W D) (hDN : D ∈ N)
+    (hW : Rated {T.W} W) (hWN : W ∈ N) (hD : Table Q natPairs T.A W D) (hDN : D ∈ N)
     (hg : Values T.A W g) (hgN : g ∈ N) (hZN : Z ∈ N) (hZ : Demand (zfNat c) Z) (hp : p ∈ Q.P)
     (hpN : p ∈ N) (hr : ReadsF T.A Q g D p) (hfree : FreeF T.bad g Z) (hx : x ∈ N) (j : ℕ) :
     ∃ p' ∈ N, ∃ W' ∈ N, ∃ D' ∈ N, ∃ g' ∈ N, ∃ Z' ∈ N, Q.Le p' p ∧ Rated {T.W} W' ∧
-      Table Q grid T.A W' D' ∧ Values T.A W' g' ∧ Demand (zfNat (c + 1)) Z' ∧
+      Table Q natPairs T.A W' D' ∧ Values T.A W' g' ∧ Demand (zfNat (c + 1)) Z' ∧
       ReadsF T.A Q g' D' p' ∧ FreeF T.bad g' Z' ∧ Z ⊆ Z' ∧ SameRows (zfNat c) D D' ∧
       Safe T.bad D' Z (zfNat j) p' ∧ Done T {T.W} Q x (zfNat j) (zfNat c) D' p' := by
   obtain ⟨h0, h1, hO⟩ := one_mem_model hm hQN
@@ -204,10 +206,10 @@ theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hG : T
       obtain rfl := hle hu
       obtain rfl := ZFSet.mem_singleton.mp hρ
       obtain ⟨h2, h3⟩ := exists_values hHt
-      have hdom (i m : ℕ) : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ grid :=
+      have hdom (i m : ℕ) : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ natPairs :=
         ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
       have hfn := isFunction_of_isFunc h3.func
-      obtain ⟨k, hk⟩ := hG.avoid _ (sep_mem_model hm (prod_in hm hgr hA) (by bdef hne))
+      obtain ⟨k, hk⟩ := hG.avoid _ (sep_mem_model hm (Model.prod_mem hm hgr hA) (by bdef hne))
         ⟨h3.func, fun i m ↦ (mem_wide.mp (h3.small _ (pair_apply_mem hfn
           ((dom_eq_of_isFunc h3.func).symm ▸ hdom i m)))).2.2.2⟩
       refine ⟨∅, .refl hP0, k, fun i hi m hm w hw a ha ↦ ?_⟩
@@ -226,12 +228,12 @@ theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hG : T
           fun b hb ↦ htt.unique (ZFSet.mem_sep.mp hb).2 h2⟩
       have hmem (n : ℕ) := (ZFSet.mem_sep.mp (pair_apply_mem (isFunction_of_isFunc hf)
         ((dom_eq_of_isFunc hf).symm ▸ zfNat_mem_omega.{u} n))).2
-      obtain ⟨n, hn, h2⟩ := hG.catch_ _ (sep_mem_model hm (prod_in hm hωN hB) (by bdef hne))
+      obtain ⟨n, hn, h2⟩ := hG.catch_ _ (sep_mem_model hm (Model.prod_mem hm hωN hB) (by bdef hne))
         ⟨hf, fun n ↦ htt.small (hmem n)⟩ k
       exact ⟨∅, .refl hP0, n, hn, _, h2, hmem n⟩
   obtain ⟨a', ha', p', hp', W', hW', D', hD', E', hE', Z', hZ', h4, h5, h6, h7, h8, h9, -, h11,
     h12, h13, h14, h15⟩ := select hm hO hQN h0 proj_one hT hR hq hgood hW hWN hD hDN
-      (hg.table (V := V)) (prod_in hm h1 hgN) hZN hZ hp hpN
+      (hg.table (V := V)) (Model.prod_mem hm h1 hgN) hZN hZ hp hpN
       ((restrict_empty_right p).symm ▸ h0) ((restrict_empty_right p).symm ▸ reads_iff.mpr hr)
       (.refl hP0)
       ((restrict_empty_right p).symm ▸ .refl hP0) (freeOn_one.mpr hfree) hx j
@@ -241,7 +243,8 @@ theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hG : T
   rw [h16] at h11
   have hgr := grid_in hm hQN
   have hA := hT.A
-  exact ⟨p', hp', W', hW', D', hD', _, sep_mem_model hm (prod_in hm hgr hA) (by bdef hne), Z', hZ',
+  exact ⟨p', hp', W', hW', D', hD', _, sep_mem_model hm (Model.prod_mem hm hgr hA) (by bdef hne),
+    Z', hZ',
     h4, h5, h6, h17, h8, reads_iff.mp h9, freeOn_one.mp h11, h12, h13, h14, h15⟩
 
 end TopologyByExample.Forcing.RandomGuess

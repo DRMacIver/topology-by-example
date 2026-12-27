@@ -33,39 +33,6 @@ namespace TopologyByExample.Forcing.SplittingColumns
 open TransitiveModel UniverseProfile
 open TopologyByExample.Forcing.SplittingCompacta
 
-/-- In a ccc extension the number of subsets of a set `D` of the ground model is at most the
-number of the subsets of `D × P` in the ground model. -/
-theorem powersetIn_le_ground (M : CTM.{u}) (P : ForcingPoset M.carrier) {G : Set ZFSet.{u}}
-    (hG : IsGeneric P G) {D : ZFSet.{u}} (hD : D ∈ M.carrier) :
-    HasInjectionIn (M.extend P hG).carrier (powersetIn (M.extend P hG).carrier D)
-      (powersetIn M.carrier (ZFSet.prod P.P D)) := by
-  let N := (M.extend P hG).carrier
-  have hMN : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  have hP := P.P_mem
-  have hPD : ZFSet.prod P.P D ∈ M.carrier := prod_mem hP hD
-  have hg : genericSet P G ∈ N := genericSet_mem_genericExtension P hG.toIsFilter
-  have hDN := hMN hD
-  have hB := hMN (powersetIn_mem (M := M.carrier) hPD)
-  obtain ⟨f, hf, hff, hfE⟩ := exists_selector_of_definable (M := N)
-    (P := fun Y E ↦ ∀ z ∈ D, z ∈ Y ↔ ∃ p ∈ genericSet P G, ZFSet.pair p z ∈ E)
-    (powersetIn_mem hDN) hB (by zfdef) fun Y hY ↦ by
-      obtain ⟨E, hE, -, h⟩ := exists_decisions M P hG ((mem_powersetIn hDN).mp hY).1 hD
-      refine ⟨E ∩ ZFSet.prod P.P D, (mem_powersetIn hPD).mpr
-        ⟨inter_mem hE hPD, fun _ h ↦ (ZFSet.mem_inter.mp h).2⟩, fun z hz ↦
-          (h z hz).trans (exists_congr fun p ↦ ?_)⟩
-      rw [mem_genericSet hG.subset, ZFSet.mem_inter, ZFSet.pair_mem_prod]
-      exact and_congr_right fun hp ↦ ⟨fun h ↦ ⟨h, hG.subset hp, hz⟩, fun h ↦ h.1⟩
-  refine ⟨f, hf, hff, fun x hx y hy E _ hxE hyE ↦ ?_⟩
-  have h := hfE x hx
-  have h' := hfE y hy
-  rw [apply_eq_of_mem (isFunction_of_isFunc hff) hxE] at h
-  rw [apply_eq_of_mem (isFunction_of_isFunc hff) hyE] at h'
-  ext z
-  exact ⟨fun hz ↦ (h' z (((mem_powersetIn hDN).mp hx).2 hz)).mpr
-      ((h z (((mem_powersetIn hDN).mp hx).2 hz)).mp hz),
-    fun hz ↦ (h z (((mem_powersetIn hDN).mp hy).2 hz)).mpr
-      ((h' z (((mem_powersetIn hDN).mp hy).2 hz)).mp hz)⟩
-
 /-- After adding `ℵ₂` Cohen reals to a model of GCH the splitting columns condition holds. -/
 theorem splittingColumnsIn_cohen_aleph2 (M : CTM.{u}) (hGCH : GCHIn M.carrier) {G : Set ZFSet.{u}}
     (hG : IsGeneric (cohenPoset M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
@@ -107,7 +74,7 @@ theorem splittingColumnsIn_cohen_alephOmega (M : CTM.{u}) (hGCH : GCHIn M.carrie
         (hasInjectionIn_card_prod_self hw isCardinalIn_alephOmegaIn hsub)))
       (hGCH _ hw isCardinalIn_alephOmegaIn hsub)
     exact hasInjectionIn_trans (powersetIn_mem hwN) (hMN (powersetIn_mem hPw)) hSN
-      (powersetIn_le_ground M P hG hw) ⟨i, hMN hi, hii⟩
+      (forcing_powersetIn_bound M P hG hw) ⟨i, hMN hi, hii⟩
   have hSc : HasInjectionIn N (cardSuccIn M.carrier (alephOmegaIn M.carrier))
       (powersetIn N ZFSet.omega) := by
     have := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hRN (alephOmegaIn_mem (M := N))

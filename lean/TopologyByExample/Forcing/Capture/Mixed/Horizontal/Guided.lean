@@ -156,7 +156,7 @@ valid in any further universe `W` containing `M[G]`. -/
 theorem quotient_reflects_lift {j i : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d.δ) (hs : j ⊆ i)
     (hg : IsGeneric (d.horPoset hj) G)
     (hw : (M.extend _ hg).carrier ⊆ W) :
-    ReflectsCompat (later (quotient (d.hor_cut hj hi hs) hg) hw)
+    ReflectsCompat (ForcingPoset.over (quotient (d.hor_cut hj hi hs) hg) hw)
       ((d.S.poset (sdiff_mem (usedSet_mem (TransitiveModel.trans d.δ_mem hi))
         (usedSet_mem (TransitiveModel.trans d.δ_mem hj)))).lift
         ((subset_genericExtension _ hg.one_mem).trans hw))
@@ -344,9 +344,10 @@ theorem quotient_reflects_lift {j i : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d
 theorem controls {j i : ZFSet.{u}} (hj : j ∈ d.δ) (hi : i ∈ d.δ) (hs : j ⊆ i)
     (hg : IsGeneric (d.horPoset hj) G)
     (W : Set ZFSet.{u}) [TransitiveModel W] (hw : (M.extend _ hg).carrier ⊆ W)
-    (hc : HasCCC W (later (d.patPoset hj) ((subset_genericExtension _ hg.one_mem).trans hw))) :
-    HasCCC W (prodPoset (later (quotient (d.hor_cut hj hi hs) hg) hw)
-      (later (d.patPoset hi) ((subset_genericExtension _ hg.one_mem).trans hw))) := by
+    (hc : HasCCC W (ForcingPoset.over (d.patPoset hj) ((subset_genericExtension _ hg.one_mem).trans
+    hw))) :
+    HasCCC W (prodPoset (ForcingPoset.over (quotient (d.hor_cut hj hi hs) hg) hw)
+      (ForcingPoset.over (d.patPoset hi) ((subset_genericExtension _ hg.one_mem).trans hw))) := by
   have hjM := TransitiveModel.trans d.δ_mem hj
   have hiM := TransitiveModel.trans d.δ_mem hi
   have hMW : M.carrier ⊆ W := (subset_genericExtension _ hg.one_mem).trans hw

@@ -49,7 +49,7 @@ theorem germMap (ha : Answers I.prev I) (hc : C.Sound f (insert j j)) (ht : T �
   have hm (A) (hA : A ∈ graphs I.augmented T) (x : I.prev.augmented.Generics) :
       val x.val (apply R A) ∈ T' := by
     obtain ⟨J, hx⟩ := x
-    obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hx
+    obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hx
     exact (he A hA G hg H hh hx).1
   have local_at (a : I.augmented.ElementName T) A (hA : a.Realizes A)
       {G} (hg : IsGeneric I.prev.poset G) {H} (hh : IsGeneric (C.sys.tail I.prev.mem) H)
@@ -62,7 +62,7 @@ theorem germMap (ha : Answers I.prev I) (hc : C.Sound f (insert j j)) (ht : T �
   obtain ⟨K, hd, hv⟩ := GermMap.of_names (f := ha.pureHom (subset_insert_self _)) ht ht' hr hn hm
       (by
         rintro a b A D hA hD ⟨J, hx⟩
-        obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hx
+        obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hx
         obtain ⟨k, hk, hsk⟩ :=
           (pattern_of_generic (C := C) hh).value I.last_mem (ZFSet.mem_irrefl _)
         obtain ⟨Q, hQ, hl⟩ := h G hg
@@ -71,7 +71,7 @@ theorem germMap (ha : Answers I.prev I) (hc : C.Sound f (insert j j)) (ht : T �
             (a.eventually_eq b (hx.point.comp (ha.pureHom (subset_insert_self _)))).symm)
       (by
         rintro a A hA t hv ⟨J, hx⟩
-        obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hx
+        obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hx
         obtain ⟨k, hk, hsk⟩ :=
           (pattern_of_generic (C := C) hh).value I.last_mem (ZFSet.mem_irrefl _)
         obtain ⟨Q, hQ, hl⟩ := h G hg

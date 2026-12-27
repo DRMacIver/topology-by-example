@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.MartinAxiom.Definitions
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.SubOstaszewski.Preserve
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Definability.Choice
@@ -46,7 +47,7 @@ open TransitiveModel NeighbourhoodSystem Runs CanjarIteration
 /-- There is no bad sequence for the relation `X` on `B`. -/
 @[expose] def Keeps (N : Set ZFSet.{u}) [TransitiveModel N] (T B X : ZFSet.{u}) : Prop :=
   ∀ ρ ∈ N, ∀ υ ∈ N, ZFSet.IsFunc (aleph1In N) B ρ →
-    ¬ IsBad (aleph1In N) T υ fun c c' ↦ Meet B X (apply ρ c) (apply ρ c')
+    ¬ IsBad (aleph1In N) T υ fun c c' ↦ Meets B X (apply ρ c) (apply ρ c')
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {T B X : ZFSet.{u}}
 

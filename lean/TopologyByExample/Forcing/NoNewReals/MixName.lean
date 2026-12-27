@@ -25,6 +25,7 @@ public import TopologyByExample.Forcing.Iteration.TwoStep.CanonicalNames
 public import TopologyByExample.Forcing.Iteration.TwoStep.Generic
 public import TopologyByExample.Forcing.Iteration.TwoStep.Poset
 public import TopologyByExample.Forcing.Iteration.TwoStep.Proper
+public import TopologyByExample.Forcing.Logic.Assignments
 public import TopologyByExample.Forcing.Preservation.KappaCC
 public import TopologyByExample.Forcing.Proper.GenericSubmodel
 public import TopologyByExample.Forcing.Proper.GenericSubmodelIso
@@ -54,13 +55,6 @@ namespace TopologyByExample.Forcing.NoNewReals
 open TransitiveModel
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {q : ZFSet.{u}}
-
-private theorem envOfList_property {R : ZFSet.{u} → Prop} {l : List ZFSet.{u}}
-    (hl : ∀ x ∈ l, R x) (h0 : R ∅) (i : ℕ) : R (envOfList l i) := by
-  unfold envOfList
-  by_cases hi : i < l.length
-  · simp only [List.getD, hi, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hi)]
-  · simpa only [List.getD, List.getElem?_eq_none (Nat.le_of_not_lt hi), Option.getD_none] using h0
 
 /-- **Mixing.** A name for an element of the iterand with a bounded property. -/
 theorem exists_mix_name (Q : ForcedPosetData M P) {R : (ℕ → ZFSet.{u}) → Prop}

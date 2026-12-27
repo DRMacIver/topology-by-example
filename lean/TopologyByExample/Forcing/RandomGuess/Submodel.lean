@@ -77,7 +77,7 @@ theorem exists_double_mem (hm : ArithModel W θ N) {A : ZFSet.{u}} (hA : A ∈ N
         ZFSet.mem_pair.mpr (.inl rfl), _, ZFSet.mem_pair.mpr (.inr rfl), rfl, _,
         zfNat_mem_omega i, _, zfNat_mem_omega m, rfl, (hRa i m b b b).mpr h⟩
   have hFN : ZFSet.sep F (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) A) ∈ N := by
-    refine sep_mem_model hm.model (prod_in hm.model (prod_in hm.model hω hω) hA) ?_
+    refine sep_mem_model hm.model (Model.prod_mem hm.model (Model.prod_mem hm.model hω hω) hA) ?_
     have e1 : BDef N fun ρ ↦ R (ρ 1) (ρ 0) (ρ 2) (ρ 2) (ρ 2) :=
       bdef_reindex hR fun | 0 => 1 | 1 => 0 | _ => 2
     unfold F
@@ -160,7 +160,7 @@ theorem exists_single_mem (hm : ArithModel W θ N) {B : ZFSet.{u}} (hB : B ∈ N
     · exact fun h ↦ ⟨{zfNat n, natSet X}, by simp [ZFSet.pair], _,
         ZFSet.mem_pair.mpr (.inl rfl), _, ZFSet.mem_pair.mpr (.inr rfl), rfl, h⟩
   have hFN : ZFSet.sep F (ZFSet.prod ZFSet.omega B) ∈ N := by
-    refine sep_mem_model hm.model (prod_in hm.model hω hB) ?_
+    refine sep_mem_model hm.model (Model.prod_mem hm.model hω hB) ?_
     have e1 : BDef N fun ρ ↦ R (ρ 2) (ρ 0) (ρ 0) (ρ 0) (ρ 0) :=
       bdef_reindex hR fun | 0 => 2 | _ => 0
     unfold F

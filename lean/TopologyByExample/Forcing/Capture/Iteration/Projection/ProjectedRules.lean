@@ -42,7 +42,7 @@ theorem projected_iff (hi : i ⊆ δ) (hg : IsGeneric I.augmented G) (hT : T ∈
     Happens (projected K i T E) G t ↔ Happens (projected K i T F) G t := by
   refine I.rho_iff K hi hg hT ht (plain_code _ hT he) hT ht (plain_code _ hT hf) ?_
   intro J hj
-  obtain ⟨_, _, hl, hh, rfl⟩ := split_generic hj
+  obtain ⟨_, _, hl, hh, rfl⟩ := Product.exists_eq_joint hj
   rw [happens_plain he hh, happens_plain hf hh]
   exact h _ hl
 
@@ -56,7 +56,7 @@ theorem projected_const (hi : i ⊆ δ) (hg : IsGeneric I.augmented G) (hT : T �
     (const_code K.augmented ha hs) ?_
   intro J hj
   rw [happens_const hj.toIsFilter]
-  obtain ⟨_, _, hl, hh, rfl⟩ := split_generic hj
+  obtain ⟨_, _, hl, hh, rfl⟩ := Product.exists_eq_joint hj
   rw [happens_plain he hh, happens_const hl.toIsFilter]
 
 /-- Project a restriction by a region of the ordinary iteration. -/
@@ -71,7 +71,7 @@ theorem projected_mask (hi : i ⊆ δ) (hg : IsGeneric I.augmented G) (hT : T �
   refine I.rho_and K hi hg hs h₀ (plain_code _ hs hr) hT ht (plain_code _ hT he)
     hT ht (plain_code _ hT hm) ?_
   intro J hj
-  obtain ⟨_, _, hl, hh, rfl⟩ := split_generic hj
+  obtain ⟨_, _, hl, hh, rfl⟩ := Product.exists_eq_joint hj
   rw [happens_plain hm hh, happens_plain hr hh, happens_plain he hh,
     happens_mask hl.toIsFilter hd he]
   exact and_congr_left' (exists_congr fun _ ↦ and_congr_right fun _ ↦
@@ -89,7 +89,7 @@ theorem projected_opposite (ha : Answers I K) (hi : i ⊆ δ) (hg : IsGeneric I.
     (opposite_code K.augmented hT hp.mem) ?_
   intro J hj
   rw [happens_opposite hT hp hj ht]
-  obtain ⟨_, _, hl, hh, rfl⟩ := split_generic hj
+  obtain ⟨_, _, hl, hh, rfl⟩ := Product.exists_eq_joint hj
   rw [happens_plain hn hh, happens_plain he hh, happens_opposite hT he hl ht]
 
 end TopologyByExample.Forcing.CaptureProjection

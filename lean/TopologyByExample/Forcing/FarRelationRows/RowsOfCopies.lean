@@ -135,7 +135,7 @@ theorem _root_.TopologyByExample.Forcing.NamedOrder.IsCopy.indexedRowPreserving
       (C.map_mem_submodel hm hπ hP' hTP hT) (C.map_mem hTP)
   obtain ⟨a, ha, rfl⟩ := C.onto S hS.mem_left
   refine ⟨a, (C.le_iff a ha T hTP).mpr hS, C.isNGenericIn hm hπ hP' ha hgen, fun D hD hDt r hr ↦ ?_⟩
-  obtain ⟨q, hq, w, hw, h1, h2⟩ := hpre _ (sep_mem_model hm (prod_mem_submodel hm hP' hω)
+  obtain ⟨q, hq, w, hw, h1, h2⟩ := hpre _ (sep_mem_model hm (Model.prod_mem hm hP' hω)
     (R := fun z ↦ ∃ q ∈ Q.P, ∃ i ∈ ZFSet.omega.{u}, z = ZFSet.pair q i ∧ ∃ a ∈ R.P,
       ZFSet.pair a q ∈ π ∧ ZFSet.pair a i ∈ D) (by bdef hne)) (fun q hq m hmJ ↦ by
       obtain ⟨b, hb, rfl⟩ := C.onto q hq

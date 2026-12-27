@@ -6,11 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.System
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Merge
 public import TopologyByExample.Forcing.TrivialMiller.Reading
 import TopologyByExample.Forcing.RandomGuess.Submodel
+import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.TestSystems.Names
-import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.TrivialMiller.Fubini
 
 /-!
@@ -221,11 +222,11 @@ private theorem goodAt (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
 /-- The row `e` of a table of names of a double sequence. -/
 @[expose] noncomputable def row (P A D e : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ p ∈ P, ∃ m ∈ ZFSet.omega, ∃ a ∈ A, ∃ s ∈ ZFSet.prod ZFSet.omega A,
-    ∃ x ∈ grid, s = ZFSet.pair m a ∧ x = ZFSet.pair e m ∧ z = ZFSet.pair p s ∧
+    ∃ x ∈ natPairs, s = ZFSet.pair m a ∧ x = ZFSet.pair e m ∧ z = ZFSet.pair p s ∧
       ZFSet.pair p (ZFSet.pair x a) ∈ D) (ZFSet.prod P (ZFSet.prod ZFSet.omega A))
 
 theorem mem_row {P A e p m a : ZFSet.{u}}
-    (hD : D ⊆ ZFSet.prod P (ZFSet.prod grid A)) :
+    (hD : D ⊆ ZFSet.prod P (ZFSet.prod natPairs A)) :
     ZFSet.pair p (ZFSet.pair m a) ∈ row P A D e ↔
       ZFSet.pair p (ZFSet.pair (ZFSet.pair e m) a) ∈ D := by
   constructor
@@ -243,7 +244,7 @@ theorem mem_row {P A e p m a : ZFSet.{u}}
       rfl, rfl, rfl, h⟩
 
 private theorem table_row {T : TestSystem.{u}} {Q : ForcingPoset W.carrier}
-    (hD : Table Q grid T.A (wide T.A T.W) D) (e : ℕ) :
+    (hD : Table Q natPairs T.A (wide T.A T.W) D) (e : ℕ) :
     Table Q ZFSet.omega T.A T.W (row Q.P T.A D (zfNat e)) := by
   have hm {p m a : ZFSet.{u}} := mem_row (p := p) (m := m) (a := a) (e := zfNat e) hD.sub
   refine ⟨ZFSet.sep_subset, fun {p q x} hq h ↦ ?_, fun {p x a b} h h' ↦ ?_, fun {p x a} h ↦ ?_,
@@ -278,10 +279,10 @@ theorem oneStep_randomTrees (hI : (tests V y Set.univ d).IsIn W.carrier)
   have hAN := hTN.A
   have hω := hm.omega
   have hgr := grid_in hm₀ hPN
-  have hoA := prod_in hm₀ hω hAN
+  have hoA := Model.prod_mem hm₀ hω hAN
   have hrow (e : ℕ) : row (randomTrees W.carrier).P (tests V y Set.univ d).A D (zfNat e) ∈ N := by
     have he := hm.nat e
-    exact sep_mem_model hm₀ (prod_in hm₀ hP hoA) (by bdef hne)
+    exact sep_mem_model hm₀ (Model.prod_mem hm₀ hP hoA) (by bdef hne)
   have hr (i : ℕ) : apply r (zfNat i) ∈ (randomTrees W.carrier).P := (hint.below i).mem_left
   choose E v hR hE using fun e ↦ exists_small hm hPN hTN hG (hrow e) (table_row hD e)
   obtain ⟨Z, hZ, hZc⟩ := exists_code_mem hm hPN

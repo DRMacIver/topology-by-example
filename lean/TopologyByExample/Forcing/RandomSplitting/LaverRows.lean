@@ -87,7 +87,7 @@ theorem exists_random_laver_supportedSplitting (power : Bool) :
   obtain ⟨G, hG, -⟩ := exists_generic W (randomAleph2 W) (randomAleph2 W).one_mem_P
   have hR := randomAleph2_profile W hG hc.2 hS
   have hpow : ¬ PowerAleph1EqContinuumIn (W.extend _ hG).carrier := fun h ↦
-    hp (hc.power_iff.mp ((randomAleph2_power_iff W hG hc.2).mp h))
+    hp ((power_iff_of_continuum hc).mp ((randomAleph2_power_iff W hG hc.2).mp h))
   have hW : (withTree true true true true false true true false).Holds
       (W.extend _ hG).carrier :=
     holds_of_power ((randomAleph2_values_of_hitAvoidance W hA hb hG hR.splitting).cell_withTree

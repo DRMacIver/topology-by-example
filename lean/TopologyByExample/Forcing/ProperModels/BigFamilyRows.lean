@@ -482,7 +482,7 @@ theorem fmPoset_rowPreservingOn (hdir : DirectedRows e r) (hr : r ∈ V) :
   refine ⟨cd q, cd_le hq hp hqo hpo hqp, ⟨cd_mem_P hq hqo, fun E hE hEP hEd v hv ↦ ?_⟩,
     fun D hD hDt v hv ↦ ?_⟩
   · obtain ⟨a, i, haN, -, hai, haP, hva⟩ := key (T := ZFSet.prod E ZFSet.omega)
-      (ProperIteration.prod_mem_submodel hm hE hω) ⟨fun z hz ↦ by
+      (Model.prod_mem hm hE hω) ⟨fun z hz ↦ by
         obtain ⟨a, ha, i, hi, rfl⟩ := ZFSet.mem_prod.mp hz
         exact ZFSet.pair_mem_prod.mpr ⟨hEP ha, hi⟩, fun x hx n hn ↦ by
         obtain ⟨i, hi, hie⟩ := hne.2 n hn

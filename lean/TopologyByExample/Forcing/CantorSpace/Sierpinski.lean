@@ -187,8 +187,8 @@ private theorem nullCodeInter_mem {𝒞₀ g : ZFSet.{u}} (h𝒞M : 𝒞₀ ∈ 
           ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) :=
     PureDelta0.bex 4
       ((PureDelta0.ball 0 (PureDelta0.bex 4 (PureDelta0.bex 4
-        ((PureDelta0.isPair 1 0 2).and (rnd_pureDelta0_domEq 1 4))))).and
-       ((PureDelta0.ball 3 ((rnd_pureDelta0_domEq 0 2).imp
+        ((PureDelta0.isPair 1 0 2).and (pureDelta0_dom_eq 1 4))))).and
+       ((PureDelta0.ball 3 ((pureDelta0_dom_eq 0 2).imp
           (PureDelta0.bex 3 (PureDelta0.pair_mem 1 0 2)))).and
         ((PureDelta0.ball 3 (PureDelta0.ball 3 (PureDelta0.ball 4
           ((PureDelta0.pair_mem 2 1 3).imp ((PureDelta0.pair_mem 2 0 3).imp

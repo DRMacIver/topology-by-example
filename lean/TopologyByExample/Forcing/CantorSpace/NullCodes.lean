@@ -418,13 +418,13 @@ private theorem pureDelta0_hasRatioInj :
   have hInA (p k n B : ℕ) : PureDelta0 (fun σ : ℕ → ZFSet.{u} =>
       ∃ a ∈ σ k, ∃ s ∈ σ B, σ p = ZFSet.pair a s ∧ dom s = σ n) :=
     PureDelta0.bex k (PureDelta0.bex (B + 1)
-      ((PureDelta0.isPair 1 0 (p + 2)).and (rnd_pureDelta0_domEq 0 (n + 2))))
+      ((PureDelta0.isPair 1 0 (p + 2)).and (pureDelta0_dom_eq 0 (n + 2))))
   have hInB (q T k n ω : ℕ) : PureDelta0 (fun σ : ℕ → ZFSet.{u} =>
       ∃ b ∈ σ ω, ∃ t ∈ σ T, σ q = ZFSet.pair b t ∧ (b ∈ σ k ∨ b = σ k) ∧ dom t = σ n) :=
     PureDelta0.bex ω (PureDelta0.bex (T + 1)
       ((PureDelta0.isPair 1 0 (q + 2)).and
         (((PureDelta0.mem 1 (k + 2)).or (PureDelta0.eq 1 (k + 2))).and
-          (rnd_pureDelta0_domEq 0 (n + 2)))))
+          (pureDelta0_dom_eq 0 (n + 2)))))
   have hC1 : PureDelta0 (fun σ : ℕ → ZFSet.{u} =>
       ∀ pr ∈ σ 0, ∃ p ∈ σ 6, ∃ q ∈ σ 6, pr = ZFSet.pair p q ∧
         (∃ a ∈ σ 2, ∃ s ∈ σ 5, p = ZFSet.pair a s ∧ dom s = σ 3) ∧

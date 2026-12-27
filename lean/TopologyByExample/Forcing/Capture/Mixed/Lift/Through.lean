@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Factorization.Reading
+public import TopologyByExample.Forcing.Boolean.Factorization.Refinement
 public import TopologyByExample.Forcing.Capture.Mixed.Cuts.Extension
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Pairs
 
@@ -33,20 +35,6 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.
   {P : ForcingPoset M.carrier} {R : ForcedPosetData M P} {a b i p q r t u v w x τ σ : ZFSet.{u}}
   {G J : Set ZFSet.{u}}
 
-/-- Each actual second value is represented over the prefix generic. -/
-theorem pair_for (hg : IsGeneric P G) (hr : r ∈ (R.eval hg).P) :
-    ∃ p ∈ G, ∃ σ, ZFSet.pair p σ ∈ twoStepP M P R ∧ val G σ = r := by
-  obtain ⟨τ, ht, hn, he⟩ := (M.extend _ hg).model.trans (R.eval hg).P_mem hr
-  obtain ⟨p, hp, hf⟩ := (truth_mem hg ht R.Q_P_mem hn R.Q_P_name).mp
-    (by rw [he, ← R.eval_P hg]; exact hr)
-  obtain ⟨σ, hs, hh⟩ := R.B_full _ (hg.subset hp) τ ht hn hf
-  have hv := trans R.B_mem hs
-  have hσ := R.B_names _ hs
-  have he' := ((truth_eq hg hv ht hσ hn).mpr ⟨_, hp, hh⟩).trans he
-  obtain ⟨q, hq, hf⟩ := (truth_mem hg hv R.Q_P_mem hσ R.Q_P_name).mp
-    (by rw [he', ← R.eval_P hg]; exact hr)
-  exact ⟨_, hq, _, mem_twoStepP.mpr ⟨hg.subset hq, hs, hf⟩, he'⟩
-
 /-- Strengthening the second value can be witnessed on the first coordinates. -/
 theorem compare (hg : IsGeneric P G) (hp : p ∈ G)
     (ha : ZFSet.pair p σ ∈ twoStepP M P R) (hq : q ∈ G)
@@ -61,7 +49,7 @@ theorem compare (hg : IsGeneric P G) (hp : p ∈ G)
   obtain ⟨w, hw, hwp, hwq⟩ := hg.directed hp hq
   obtain ⟨u, hu, huw, huv⟩ := hg.directed hw hv
   exact ⟨_, hu, huw.trans hwp, twoStepPoset_le_iff.mpr
-    ⟨(change_first ha (huw.trans hwp)).mem_left, hb, huw.trans hwq, hle.mono huv⟩⟩
+    ⟨(TwoStep.strengthen ha (huw.trans hwp)).mem_left, hb, huw.trans hwq, hle.mono huv⟩⟩
 
 /-- Sharing a pair and an old condition forces membership of the pair
 with the stronger prefix. -/
@@ -77,7 +65,7 @@ theorem pair_in_image (t : Presented R i) (hj : IsGeneric t.poset J)
   obtain ⟨x, hx, hx₁, hx₂⟩ := him.directed h₁ h₂
   obtain ⟨a, -, b, -, rfl⟩ := ZFSet.mem_prod.mp
     (ZFSet.sep_subset (show x ∈ twoStepP M P R from him.subset hx))
-  have he := (change_first hp hl).mem_left
+  have he := (TwoStep.strengthen hp hl).mem_left
   exact him.upward hx he (twoStepPoset_le_iff.mpr ⟨him.subset hx, he,
     (twoStepPoset_le_iff.mp hx₂).2.2.1, (twoStepPoset_le_iff.mp hx₁).2.2.2⟩)
 
@@ -87,7 +75,7 @@ theorem through (t : Presented R i) (hn : Normal P) (hg : IsGeneric P G)
     ∃ J, IsGeneric t.poset J ∧ part P J = G ∧
       ∀ q ∈ G, ∀ τ, ZFSet.pair q τ ∈ twoStepP M P R → (R.eval hg).Le r (val G τ) →
         ZFSet.pair i (ZFSet.pair q τ) ∈ J := by
-  obtain ⟨p, hp, σ, ha, rfl⟩ := pair_for hg hr
+  obtain ⟨p, hp, σ, ha, rfl⟩ := TwoStep.exists_pair_of_eval_mem hg hr
   obtain ⟨J, hj, hjp, he⟩ := (cut t hn).extend hg (t.tag ha) ⟨_, hp, reduction t ha⟩
   refine ⟨_, hj, he, fun q hq τ hb hl ↦ ?_⟩
   obtain ⟨u, hu, hup, hut⟩ := compare hg hp ha hq hb hl

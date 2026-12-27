@@ -38,7 +38,6 @@ universe u
 namespace TopologyByExample.Forcing.RandomKept
 
 open TransitiveModel PartitionTight PPointLimit RandomGuess MeasuredQSet MeasuredModel CreatureQSet
-open ProperIteration (prod_mem_submodel)
 
 variable {M : CTM.{u}} {ι r O J z d : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ} {a : ℕ → Bool}
   {S : ℕ → Set ℕ}
@@ -63,8 +62,8 @@ private theorem exists_laverStems (V : Set ZFSet.{u}) [TransitiveModel V] : ∃ 
     have hω := elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 hne
     have hF := elemSubmodel_finSeqs_mem hm.mem hm.regular hm.omega hm.elem.2.2 hω hω
     have hv (i : ℕ) : BTerm _ fun ρ ↦ ρ i := .var hne i
-    exact sep_mem_model hm (prod_mem_submodel hm hP hF)
-      (by bdef hne [Stem.bdef_snoc (hv _) (hv _) (hv _)])
+    exact sep_mem_model hm (Model.prod_mem hm hP hF)
+      (by bdef hne [BDef.isSnoc (hv _) (hv _) (hv _)])
 
 attribute [local irreducible] OneStepR
 

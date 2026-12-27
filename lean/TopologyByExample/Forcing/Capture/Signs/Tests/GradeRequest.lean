@@ -59,7 +59,7 @@ theorem grade_request [Numerical m] (hw : W ∈ m.tests) (hd : Domain W)
     (he : e ∈ m.tests) (hv : Basis m.space m.tests m.space v)
     (h : ∀ t ∈ m.space, Fresh W R (seq v t)) :
     ∃ H ∈ m.tests, Secures m.space m.tests W R A e v H := by
-  obtain ⟨Q, hQ, heQ⟩ := (arith_requires (m := m) hw hr ha he hv).eval m.blank
+  obtain ⟨Q, hQ, heQ⟩ := (arith_requires (m := m) hw hr ha he hv).eval m.visible_zero
   let G z p := (∃ a : ℕ × ℕ × ℕ, m.write a = (unpack z).2) →
     Q (ZFSet.pair (unpack z).1 p) (unpack z).2
   have a := m.alg

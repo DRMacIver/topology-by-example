@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Souslin.Levels

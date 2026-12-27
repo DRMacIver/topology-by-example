@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealFusion
 public import TopologyByExample.Forcing.FilterMiller.Param
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.LaverHitting.Fusion
 
 /-!
@@ -39,7 +40,7 @@ variable (hC : Family V C)
 /-- A set is predense below a condition if it is predense below all conditions with one more
 term. -/
 theorem Body.predense_join (hF : Body V C F) (hs : s ∈ finSeqs ZFSet.omega)
-    (h : ∀ k ∈ sec F s, IsPredenseBelow (poset hC) D (ZFSet.pair (snoc s k) F)) :
+    (h : ∀ k ∈ sectionOf F s, IsPredenseBelow (poset hC) D (ZFSet.pair (snoc s k) F)) :
     IsPredenseBelow (poset hC) D (ZFSet.pair s F) := by
   intro r hr
   obtain ⟨t, ht, X, hX, rfl, hst, hXF⟩ := of_le hC hr
@@ -63,7 +64,7 @@ condition. -/
 theorem Body.decide_predense (hF : Body V C F) (hs : s ∈ finSeqs ZFSet.omega) (hD : D ∈ V) :
     ∃ G, Body V C G ∧ Thin s G F ∧ (IsPredenseBelow (poset hC) D (ZFSet.pair s G) ∨
       ∀ q, (poset hC).Le q (ZFSet.pair s G) → ¬ IsPredenseBelow (poset hC) D q) := by
-  have hd := definable_predenseBelow (poset hC) hD
+  have hd := definable1_isPredenseBelow (poset hC) hD
   rcases hF.pure_decision hC (Q := fun t F ↦ IsPredenseBelow (poset hC) D (ZFSet.pair t F))
     (hd.app (.pair (.var 0) (.var 1))) (hereditary_predense hC)
     (fun t ht F hF h ↦ hF.predense_join hC ht h) hs with ⟨G, hG, hGF, h⟩ | ⟨G, hG, hGF, h⟩

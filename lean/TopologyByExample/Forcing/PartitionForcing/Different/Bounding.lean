@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Approx
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reflect
 import Mathlib.Data.Set.Finite.Lattice
@@ -121,9 +122,9 @@ theorem Reflecting.exists_hit (hQ : Reflecting V Q) (hD : Table Q p X D) (hp : p
       have hn := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hPN⟩
         (zfNat_mem_omega n)
       have h := hm.section_mem hPN (hN E (by simp)) hn
-      have : sec E (zfNat n) = ZFSet.sep (fun s ↦ ZFSet.pair (zfNat n) s ∈ E) Q.P := by
+      have : sectionOf E (zfNat n) = ZFSet.sep (fun s ↦ ZFSet.pair (zfNat n) s ∈ E) Q.P := by
         ext s
-        rw [mem_sec, ZFSet.mem_sep]
+        rw [mem_sectionOf, ZFSet.mem_sep]
         exact ⟨fun h ↦ ⟨(hEi.mp h).2.1, h⟩, And.right⟩
       exact this ▸ h)
     (fun _ _ h ↦ (hEi.mp h).2.1) (fun j a b h hb ↦ by

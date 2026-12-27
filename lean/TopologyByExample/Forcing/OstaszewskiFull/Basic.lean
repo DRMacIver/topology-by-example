@@ -137,6 +137,18 @@ theorem definable_miss (hT : T ∈ N) : Definable2 N (Miss N T) :=
     [aleph1In N, T, ZFSet.omega] (by simp [hT, aleph1In_mem, omega_mem])).of_iff
       fun _ _ ↦ Iff.rfl
 
+/-- The empty set is one of the finite sets. -/
+theorem empty_mem_finSets : ∅ ∈ finSets N :=
+  mem_finSets.mpr ⟨fun x hx ↦ (ZFSet.notMem_empty x hx).elim, by simp⟩
+
+/-- The union of two finite sets is a finite set. -/
+theorem union_mem_finSets {a b : ZFSet.{u}} (ha : a ∈ finSets N) (hb : b ∈ finSets N) :
+    a ∪ b ∈ finSets N := by
+  obtain ⟨h₁, h₂⟩ := mem_finSets.mp ha
+  obtain ⟨h₃, h₄⟩ := mem_finSets.mp hb
+  exact mem_finSets.mpr ⟨fun _ hx ↦ (ZFSet.mem_union.mp hx).elim (@h₁ _) (@h₃ _),
+    (h₂.union h₄).subset fun _ hx ↦ ZFSet.mem_union.mp hx⟩
+
 section Transfer
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] (h1 : aleph1In N = aleph1In M)

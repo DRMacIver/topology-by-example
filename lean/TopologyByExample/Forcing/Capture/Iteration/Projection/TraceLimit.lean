@@ -44,7 +44,7 @@ theorem projected_disjoint (hi : i ⊆ δ) (ha : Apart K.poset X m g)
     (hβ : β ∈ aleph1In M.carrier) (ht : t ∈ tuples M.carrier X m)
     (h : Happens (projected K i (tuples M.carrier X m) (apply g α)) G t)
     (h' : Happens (projected K i (tuples M.carrier X m) (apply g β)) G t) : α = β := by
-  obtain ⟨L, H, hL, hH, rfl⟩ := split_generic hG
+  obtain ⟨L, H, hL, hH, rfl⟩ := Product.exists_eq_joint hG
   rw [projected, I.happens_rho K hi hL hH ht] at h h'
   obtain ⟨p, hp, hpg, hm, hf⟩ := h
   obtain ⟨q, hq, hqg, hm', hf'⟩ := h'

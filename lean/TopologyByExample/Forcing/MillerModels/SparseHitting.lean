@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.HittingIn
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.PartitionTight.Arithmetic
 public import TopologyByExample.Forcing.PartitionTight.Labels
 import Mathlib.Data.Set.Finite.Lattice
@@ -134,7 +135,7 @@ theorem not_smallHittingSubfamiliesIn_of_unrelated {E : ℕ → ℕ → Prop}
           ZFSet.pair (zfNat q) (ZFSet.pair n i) ∈ ρ ∧ ZFSet.pair n i ∈ D} ∈ reals M :=
         mem_reals (P := fun q ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ i ∈ ZFSet.omega.{u},
           ZFSet.pair q (ZFSet.pair n i) ∈ ρ ∧ ZFSet.pair n i ∈ D) (by zfdef) fun n ↦ Iff.rfl
-      refine ((MeasuredQSet.ar_mem h1).comp h𝒩 Primrec.encode).of_iff fun ⟨n, i⟩ ↦ ?_
+      refine ((RandomGuess.ar_mem h1).comp h𝒩 Primrec.encode).of_iff fun ⟨n, i⟩ ↦ ?_
       constructor
       · rintro ⟨_, hn, _, hi, hq, hD⟩
         obtain ⟨n', rfl⟩ := mem_omega_iff.mp hn

@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Interface.FamilyRequest
 public import TopologyByExample.Forcing.Capture.Interface.Task
+public import TopologyByExample.Forcing.Cardinals.SmallSets
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
@@ -46,9 +48,9 @@ theorem appears_family (h : FanRuns V W R) (ht : T ∈ V) (hs : SmallIn V T)
 /-- Every family of functions of size at most the first uncountable cardinal is bounded. -/
 theorem not_bounding (h : FanRuns V W R) : ¬ BoundingNumberEqAleph1In W := by
   rintro ⟨A, hA, ha, hsub, hu⟩
-  have hs : ∀ x ∈ A, x ⊆ speeds := fun _ h ↦ (mem_omegaFunsIn.mp (hsub h)).2.1
-  obtain ⟨N, hn, F, -, G, hg, he⟩ := h.appears_family speeds_mem
-    (small_of_countable speeds_mem speeds_countable) hA hs ha
+  have hs : ∀ x ∈ A, x ⊆ natPairs := fun _ h ↦ (mem_omegaFunsIn.mp (hsub h)).2.1
+  obtain ⟨N, hn, F, -, G, hg, he⟩ := h.appears_family natPairs_mem
+    (smallIn_of_isCountableIn natPairs_mem isCountableIn_natPairs) hA hs ha
   obtain ⟨g, hG, hd⟩ := F.addsDominating G hg
   obtain ⟨hm, hf⟩ := mem_omegaFunsIn.mp hG
   obtain ⟨x, hx, he'⟩ := hu _ (mem_omegaFunsIn.mpr ⟨he hm, hf⟩)

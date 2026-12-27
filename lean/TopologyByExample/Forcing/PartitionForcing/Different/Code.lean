@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Codes for wide trees
@@ -106,7 +108,7 @@ theorem listsAt_iff : ListsAt full.{u} J x k w t f ↔ Lists (treeOf J x) k w t 
     exact ⟨v, (mem_treeOf.mp hv).1, (mem_treeOf.mp hv).2, h⟩
 
 private theorem splits_of_lists {V : Set ZFSet.{u}} [TransitiveModel V] (hTV : T ∈ V)
-    (hT : T ⊆ full.{u}) (ht : t ∈ T) (hf : f ∈ finSeqs Seqs.{u})
+    (hT : T ⊆ full.{u}) (ht : t ∈ T) (hf : f ∈ finSeqs natSeqs.{u})
     (h : Lists T (zfNat n) ZFSet.omega t f) : Splits n T t := by
   obtain ⟨h₁, h₂⟩ := h
   have hkV : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
@@ -141,11 +143,6 @@ private theorem exists_number (hs : s ∈ full.{u}) : ∃ i ∈ ZFSet.omega.{u},
   obtain ⟨i, hi, -⟩ := hJ.1.2 s hs
   exact ⟨i, (ZFSet.pair_mem_prod.mp (hJ.1.1 hi)).2, hi⟩
 
-private theorem number_inj {i : ZFSet.{u}} (hs : ZFSet.pair s i ∈ J) (ht : ZFSet.pair t i ∈ J) :
-    s = t :=
-  have h := ZFSet.pair_mem_prod.mp (hJ.1.1 hs)
-  hJ.2 s h.1 t (ZFSet.pair_mem_prod.mp (hJ.1.1 ht)).1 i h.2 hs ht
-
 /-- A tree is determined by its code. -/
 theorem treeOf_codeOf (hT : T ⊆ full.{u}) : treeOf J (codeOf J T) = T := by
   ext s
@@ -157,7 +154,7 @@ theorem treeOf_codeOf (hT : T ⊆ full.{u}) : treeOf J (codeOf J T) = T := by
     exact h i (ZFSet.mem_sep.mpr ⟨hi, s, hs, hsT, hsi⟩) hsi
   · refine fun hs ↦ ⟨hT hs, fun i hi hsi ↦ ?_⟩
     obtain ⟨-, t, -, ht, hti⟩ := ZFSet.mem_sep.mp hi
-    exact ht (number_inj hJ hsi hti ▸ hs)
+    exact ht (IsInjection.eq_of_pair_mem hJ hsi hti ▸ hs)
 
 /-- The code of a coded tree. -/
 theorem codeOf_treeOf (hx : ∀ i ∈ x, ∃ s ∈ full.{u}, ZFSet.pair s i ∈ J) :
@@ -191,10 +188,10 @@ theorem codeOf_mem (hT : T ∈ V) : codeOf J T ∈ V :=
 
 omit hJ in
 /-- The bounded relation describes the codes of wide trees. -/
-theorem isCode_iff (hx : x ∈ V) : IsCode x full.{u} J (finSeqs Seqs.{u}) ZFSet.omega ↔
+theorem isCode_iff (hx : x ∈ V) : IsCode x full.{u} J (finSeqs natSeqs.{u}) ZFSet.omega ↔
     (∀ i ∈ x, ∃ s ∈ full.{u}, ZFSet.pair s i ∈ J) ∧ IsWide V (treeOf J x) := by
   refine and_congr_right fun _ ↦ ⟨fun ⟨⟨s, hs, hk⟩, h₂, h₃, h₄⟩ ↦ ?_, fun h ↦ ?_⟩
-  · have hdown : ∀ t ∈ treeOf J x, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ treeOf J x := by
+  · have hdown : ∀ t ∈ treeOf J x, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ treeOf J x := by
       intro t ht s hs hst
       obtain ⟨ht, hk⟩ := mem_treeOf.mp ht
       have hs := full_down ht hs hst
@@ -244,7 +241,7 @@ variable {M : CTM.{u}}
 
 /-- The bounded formulas for the codes of wide trees. -/
 def wideBounded (M : CTM.{u}) {J : ZFSet.{u}} (hJM : J ∈ M.carrier) : BoundedPoset M where
-  env := fun | 0 => full | 1 => J | 2 => finSeqs Seqs | _ => ZFSet.omega
+  env := fun | 0 => full | 1 => J | 2 => finSeqs natSeqs | _ => ZFSet.omega
   env_mem := by
     rintro (_ | _ | _ | i)
     exacts [full_mem, hJM, finSeqs_mem_of_mem (finSeqs_mem_of_mem omega_mem), omega_mem]

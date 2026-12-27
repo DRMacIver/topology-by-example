@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionLocalization.Model
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # The poset of fat trees preserves Souslin trees
@@ -41,7 +42,7 @@ private def GoodAt (V : Set ZFSet.{u}) (E x T k s : ZFSet.{u}) : Prop :=
   ∃ U ∈ V, IsFat D V U ∧ U ⊆ T ∧ s ∈ U ∧ (∀ t ∈ U, t ⊆ s ∨ s ⊆ t) ∧
     (∀ t ∈ U, s ⊆ t → ∃ O ∈ V, ZFSet.pair (dom t) (ZFSet.pair k O) ∈ D.β ∧
       ∀ d ∈ O, snoc t d ∈ U) ∧
-    ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → ZFSet.pair (cone U t) x ∈ E
+    ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → ZFSet.pair (subtreeAt U t) x ∈ E
 
 variable (D) in
 /-- The trees forcing `x` into the set named by `E`. -/
@@ -72,7 +73,7 @@ private theorem definable_goodAt (hMV : M ⊆ V) (hE : E ∈ V) (hT : T ∈ V) (
   have hβ := hMV D.β_mem
   have hkV : zfNat.{u} k ∈ V := zfNat_mem k
   unfold GoodAt
-  zfdef [hw, definable_snoc, DefTerm.cone (.var _) (.var _)]
+  zfdef [hw, definable_snoc, DefTerm.subtreeAt (.var _) (.var _)]
   exact fun a ha b hb ↦ snoc_mem_model a ha b hb
 
 private theorem exists_settled_level {Q : ForcingPoset V} (hMV : M ⊆ V) (hS : S ∈ V)
@@ -116,7 +117,7 @@ theorem fatPoset_exists_bounded (hMN : M.carrier ⊆ N.carrier) (hS : S ∈ N.ca
       have hw := definable_isFat (D := D) hMN
       have hβ := hMN D.β_mem
       unfold Settled GoodAt
-      zfdef [hw, definable_snoc, DefTerm.cone (.var _) (.var _)]
+      zfdef [hw, definable_snoc, DefTerm.subtreeAt (.var _) (.var _)]
       all_goals exact fun a ha b hb ↦ snoc_mem_model a ha b hb)
   obtain ⟨θ, N', hm, hN⟩ := exists_model (V := N.carrier)
     (xs := [primSet, D.full, lenSet D, famSet D, bigSet D, (fatPoset D hMN).P,
@@ -139,11 +140,11 @@ theorem fatPoset_exists_bounded (hMN : M.carrier ⊆ N.carrier) (hS : S ∈ N.ca
   have hBi {R : ZFSet.{u}} : R ∈ B ↔ IsFat D N.carrier R ∧ R ∈ N' ∧ R ⊆ p := by
     rw [ZFSet.mem_sep, mem_fats hMN]
   let R := ZFSet.pairSep (fun n R ↦ ∃ l ∈ ZFSet.omega.{u}, ∀ t ∈ R, l ⊆ dom t →
-    ∃ x ∈ S, ZFSet.pair n x ∈ e ∧ ZFSet.pair (cone R t) x ∈ E) ZFSet.omega B
+    ∃ x ∈ S, ZFSet.pair n x ∈ e ∧ ZFSet.pair (subtreeAt R t) x ∈ E) ZFSet.omega B
   have hR : R ∈ N.carrier := by
     refine pairSep_mem ?_ hω hB
     zfdef
-    exact .cone (.var _) (.var _)
+    exact .subtreeAt (.var _) (.var _)
   obtain ⟨q, hq, hqp, h⟩ := exists_fusion (D := D) (p := p) hMN hB (fun R hR ↦ (hBi.mp hR).1) hR
     (hBi.mpr ⟨hpf, hpN, fun _ h ↦ h⟩) 0 fun i T hT m ↦ by
       obtain ⟨hT, hTN, hTp⟩ := hBi.mp hT
@@ -175,7 +176,7 @@ theorem fatPoset_exists_bounded (hMN : M.carrier ⊆ N.carrier) (hS : S ∈ N.ca
             ZFSet.pair t (ZFSet.pair c U) ∈ cones D hMN ∧ ZFSet.pair c a ∈ E) (by bdef hne))
         ⟨U, ZFSet.mem_sep.mpr ⟨(mem_fats hMN).mpr hU.fat, (mem_orders hMN).mpr
           ⟨hU.fat, hT, hU.sub, hU.low, hU.thick⟩, _, zfNat_mem_omega h, fun t ht hl ↦
-            ⟨cone U t, (mem_fats hMN).mpr (hU.fat.cone ht), (mem_cones hMN).mpr
+            ⟨subtreeAt U t, (mem_fats hMN).mpr (hU.fat.cone ht), (mem_cones hMN).mpr
               ⟨hU.fat.tree.sub ht, hU.fat.cone ht, hU.fat, rfl⟩, (ZFSet.mem_sep.mp (hU.hit t ht
                 ((forall_len (hU.fat.tree.sub ht)).mp hl))).2⟩⟩⟩
       obtain ⟨hU'P, hUT, l, hl, hUl⟩ := ZFSet.mem_sep.mp hU'

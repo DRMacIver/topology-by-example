@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TrivialGluing.MeasureLines
 public import TopologyByExample.Forcing.TrivialGluing.RandomMeasure
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
@@ -37,14 +38,10 @@ universe u
 namespace TopologyByExample.TrivialGluing
 
 open Forcing Forcing.TransitiveModel Forcing.PartitionTight Forcing.PartitionForcing MeasureTheory
-open Forcing.ProperIteration (prod_mem_submodel)
 
 section Parameters
 
 variable (M : Set ZFSet.{u}) [TransitiveModel M]
-
-/-- The pairs of natural numbers. -/
-private noncomputable def pairs : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
 
 /-- The finite sets of finite binary sequences. -/
 private noncomputable def finSets : ZFSet.{u} := finSubsetsIn M rndBinSeqs
@@ -55,7 +52,7 @@ private noncomputable def lessSet : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ a ∈ ZFSet.omega.{u}, ∃ b ∈ ZFSet.omega.{u}, ∃ a' ∈ ZFSet.omega.{u},
     ∃ b' ∈ ZFSet.omega.{u}, z = ZFSet.pair a (ZFSet.pair b (ZFSet.pair a' b')) ∧
       ∃ X ∈ M, ∃ Y ∈ M, X = ZFSet.prod a' b ∧ Y = ZFSet.prod a b' ∧ ¬ HasInjectionIn M X Y)
-    (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega pairs))
+    (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega natPairs))
 
 /-- The set of all `((a, b), (n, F))` such that `F` consists of sequences of length `n` and the
 product of `a` and the set of all these sequences can be mapped into the product of `b`
@@ -65,15 +62,13 @@ private noncomputable def levelSet : ZFSet.{u} :=
     ∃ F ∈ finSets M, z = ZFSet.pair (ZFSet.pair a b) (ZFSet.pair n F) ∧ (∀ s ∈ F, dom s = n) ∧
       ∃ L ∈ M, ∃ X ∈ M, ∃ Y ∈ M, L = lvl rndBinSeqs n ∧ X = ZFSet.prod a L ∧
         Y = ZFSet.prod b F ∧ HasInjectionIn M X Y)
-    (ZFSet.prod pairs (ZFSet.prod ZFSet.omega (finSets M)))
+    (ZFSet.prod natPairs (ZFSet.prod ZFSet.omega (finSets M)))
 
 /-- The parameters used to compare the measures of trees with rational numbers. -/
 noncomputable def measureParams : ZFSet.{u} :=
   ZFSet.pair (lessSet M) (ZFSet.pair (levelSet M) (finSets M))
 
 variable {M}
-
-private theorem pairs_mem : pairs.{u} ∈ M := prod_mem omega_mem omega_mem
 
 private theorem finSets_mem : finSets M ∈ M := finSubsetsIn_mem rndBinSeqs_mem
 
@@ -87,7 +82,7 @@ private theorem definable_lvl : Definable3 M (fun X a b ↦ X = lvl a b) := by
     exact ⟨fun z hz ↦ ZFSet.mem_sep.mp hz, fun z hz hd ↦ ZFSet.mem_sep.mpr ⟨hz, hd⟩⟩
 
 theorem measureParams_mem : measureParams M ∈ M := by
-  have h1 := pairs_mem (M := M)
+  have h1 := natPairs_mem (V := M)
   have h2 := finSets_mem (M := M)
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
@@ -237,7 +232,7 @@ end Parameters
 private noncomputable def largeSet (M : Set ZFSet.{u}) [TransitiveModel M] (P : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ a ∈ ZFSet.omega.{u}, ∃ y ∈ ZFSet.prod ZFSet.omega P, z = ZFSet.pair a y ∧
-    ∃ b ∈ ZFSet.omega.{u}, ∃ T ∈ P, y = ZFSet.pair b T ∧ ∃ e ∈ pairs,
+    ∃ b ∈ ZFSet.omega.{u}, ∃ T ∈ P, y = ZFSet.pair b T ∧ ∃ e ∈ natPairs,
       ZFSet.pair a (ZFSet.pair b e) ∈ lessSet M ∧ ∀ n ∈ ZFSet.omega.{u}, ∃ F ∈ finSets M,
         ZFSet.pair e (ZFSet.pair n F) ∈ levelSet M ∧ ∀ s ∈ F, s ∈ T)
     (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega P))
@@ -246,7 +241,7 @@ private theorem mem_largeSet {M : Set ZFSet.{u}} [TransitiveModel M] {W : Set ZF
     [TransitiveModel W] {a b : ℕ} {T : ZFSet.{u}} :
     ZFSet.pair (zfNat a) (ZFSet.pair (zfNat b) T) ∈ largeSet M (randomTreesP W) ↔
       T ∈ randomTreesP W ∧ (a : ℝ) < b * rndMeas T := by
-  have key (hT : T ∈ randomTreesP W) : (a : ℝ) < b * rndMeas T ↔ ∃ e ∈ pairs,
+  have key (hT : T ∈ randomTreesP W) : (a : ℝ) < b * rndMeas T ↔ ∃ e ∈ natPairs,
       ZFSet.pair (zfNat a) (ZFSet.pair (zfNat b) e) ∈ lessSet M ∧ ∀ n ∈ ZFSet.omega.{u},
         ∃ F ∈ finSets M, ZFSet.pair e (ZFSet.pair n F) ∈ levelSet M ∧ ∀ s ∈ F, s ∈ T := by
     rw [lt_mul_iff_exists]
@@ -301,8 +296,8 @@ theorem preservesLines_randomTrees {M W : CTM.{u}} {C Ω B X : ZFSet.{u}}
     have hω := A.omega
     obtain ⟨h1, h2⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 (hX θ N A hXN)
     obtain ⟨h2, h3⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h2
-    have h4 : pairs ∈ N := prod_mem_submodel hm hω hω
-    have h5 := prod_mem_submodel hm hω hP
-    exact sep_mem_model hm (prod_mem_submodel hm hω h5) (by bdef hne)
+    have h4 : natPairs ∈ N := PPointLimit.Model.prod_mem hm hω hω
+    have h5 := PPointLimit.Model.prod_mem hm hω hP
+    exact sep_mem_model hm (PPointLimit.Model.prod_mem hm hω h5) (by bdef hne)
 
 end TopologyByExample.TrivialGluing

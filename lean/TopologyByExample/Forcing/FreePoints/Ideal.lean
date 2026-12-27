@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Boxes
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
@@ -59,18 +60,19 @@ include S₀
 
 /-- Finitely many members of the covers do not cover the product. -/
 private theorem exists_avoid_singles {F : ZFSet.{u}} (hF : F ∈ V) (hf : {x | x ∈ F}.Finite)
-    (hs : ∀ O ∈ F, ∃ p ∈ φ, p ∈ ZFSet.prod X (rls V) ∧ Single p O) :
+    (hs : ∀ O ∈ F, ∃ p ∈ φ, p ∈ ZFSet.prod X (realsIn V) ∧ Single p O) :
     ∃ x ∈ pts V X τ, ∀ O ∈ F, ¬ InSome V X x O := by
   have hX := S₀.index_mem
   have hω := omega_mem (M := V)
   have h3 := S₀.cover_mem
-  have hR := rls_mem (V := V)
-  obtain ⟨x, hx, h⟩ := S₀.exists_point (P := fun ξ t ↦ ∀ A ∈ rls V, ZFSet.pair ξ A ∈ φ →
+  have hR := realsIn_mem (V := V)
+  obtain ⟨x, hx, h⟩ := S₀.exists_point (P := fun ξ t ↦ ∀ A ∈ realsIn V, ZFSet.pair ξ A ∈ φ →
       (∃ O ∈ F, Single (ZFSet.pair ξ A) O) → ¬ NearIn t (· ∈ A))
     (by unfold Single NearIn; zfdef) fun ξ hξ ↦ by
       have hξV := trans hX hξ
       have hT := S₀.family ξ hξ
-      let C := ZFSet.sep (fun A ↦ ZFSet.pair ξ A ∈ φ ∧ ∃ O ∈ F, Single (ZFSet.pair ξ A) O) (rls V)
+      let C := ZFSet.sep (fun A ↦ ZFSet.pair ξ A ∈ φ ∧ ∃ O ∈ F, Single (ZFSet.pair ξ A) O)
+        (realsIn V)
       have hC : C ∈ V := sep_mem_of_definable (by unfold Single; zfdef) hR
       have hCF : {A | A ∈ C}.Finite := by
         refine Set.Finite.of_finite_image (f := fun A ↦ {{ZFSet.pair ξ A}}) (hf.subset ?_) ?_
@@ -109,7 +111,7 @@ private theorem exists_avoid_singles {F : ZFSet.{u}} (hF : F ∈ V) (hf : {x | x
 theorem exists_maxIdeal : ∃ J, MaxIdeal V X τ φ J := by
   have hX := S₀.index_mem
   have hφ := S₀.cover_mem
-  have hR := rls_mem (V := V)
+  have hR := realsIn_mem (V := V)
   have hXR := prod_mem hX hR
   have hY := S₀.pts_mem
   have hE := fms_mem hX
@@ -123,7 +125,7 @@ theorem exists_maxIdeal : ∃ J, MaxIdeal V X τ φ J := by
   have h01 : zfNat.{u} 0 ≠ zfNat.{u} 1 := fun h ↦ by simpa using zfNat_injective h
   obtain ⟨γ, hγ, hγo, e, he, hef, hes⟩ := TransitiveModel.choice hE
   have heF := isFunction_of_isFunc hef
-  let Sg (O : ZFSet.{u}) : Prop := ∃ p ∈ φ, p ∈ ZFSet.prod X (rls V) ∧ Single p O
+  let Sg (O : ZFSet.{u}) : Prop := ∃ p ∈ φ, p ∈ ZFSet.prod X (realsIn V) ∧ Single p O
   let G (α r : ZFSet.{u}) : Prop := ∀ F ∈ finSubsetsIn V (fms V X), (∀ O ∈ F,
     (∃ β ∈ α, ZFSet.pair β (zfNat 1) ∈ r ∧ ZFSet.pair β O ∈ e) ∨ Sg O) →
       ∃ x ∈ pts V X τ, (∀ O ∈ fms V X, ZFSet.pair α O ∈ e → ¬ InSome V X x O) ∧

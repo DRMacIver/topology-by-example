@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Reflection.SectionValues
 public import TopologyByExample.Forcing.Cichon.Maximum.Transfer
+public import TopologyByExample.Forcing.Cichon.SmallChange.Uncountable
 
 /-!
 # Passing between the section statements and the ideals
@@ -38,26 +39,15 @@ theorem HasCharts.of_tables (hn : Sequence.table Clopen.value ∈ N) (hm : Cylin
   ⟨Clopen.certified hn, Cylinder.certified hm⟩
 
 open ZFSet in
-private theorem uncountable_of_least {K : ZFSet.{u}} {P : ZFSet.{u} → Prop}
-    (h : LeastSizeIn N P K) (hp : ∀ d ∈ N, IsCountableIn N d → ¬ P d) : omega ∈ K := by
-  have hn (hs : K ⊆ omega) : False := by
-    obtain ⟨d, hd, hi, he⟩ := h.2.2.1
-    exact hp _ hd (isCountableIn_of_hasInjectionIn hd h.1 hi (hasInjectionIn_of_subset h.1 hs)) he
-  rcases IsOrdinal.mem_trichotomous isOrdinal_omega h.2.1.1 with h | he | h
-  · exact h
-  · exact (hn (he ▸ fun _ hx => hx)).elim
-  · exact (hn (isOrdinal_omega.isTransitive _ h)).elim
-
-open ZFSet in
 theorem SigmaIdealIn.add_uncountable {X K : ZFSet.{u}} {J : ZFSet.{u} → Prop}
     (h : SigmaIdealIn N X J) (ha : LeastSizeIn N (AdditiveIn N J) K) : omega ∈ K := by
-  refine uncountable_of_least ha fun F hF hc he => ?_
+  refine LeastSizeIn.uncountable ha fun F hF hc he => ?_
   obtain ⟨S, hS, hs⟩ := he.2 _ (TransitiveModel.sUnion_mem hF) (h.union hF hc he.1)
   exact hs fun _ hx => mem_sUnion.mpr ⟨S, hS, hx⟩
 
 theorem SigmaIdealIn.non_uncountable {X K : ZFSet.{u}} {J : ZFSet.{u} → Prop}
     (h : SigmaIdealIn N X J) (hu : LeastSizeIn N (NonIn X J) K) : ZFSet.omega ∈ K :=
-  uncountable_of_least hu fun _ hd hc he => he.2 (h.countable hd he.1 hc)
+  LeastSizeIn.uncountable hu fun _ hd hc he => he.2 (h.countable hd he.1 hc)
 
 /-- Agreement with all twelve assertions on the actual point sets in the model. -/
 theorem HasCharts.exact_iff (h : HasCharts N) :

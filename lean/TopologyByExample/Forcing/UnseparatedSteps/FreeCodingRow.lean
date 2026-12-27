@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
 import TopologyByExample.Forcing.HitSystems.SmallTree
@@ -124,7 +125,7 @@ private theorem exists_witness : ∃ M : CTM.{0}, M.Witnesses CodingQSetHypothes
       (.of_sentence SplittingFarHasFreeSequenceIn.exists_sentence
         splittingFarHasFreeSequenceIn_univ_iff hfree)
       (.of_sentence UnseparatedStepsIn.exists_sentence UnseparatedStepsIn.univ_iff hsteps))
-      (.of_sentence ExistsQSetIn.exists_sentence existsQSetIn_univ_iff hQ))
+      (.of_sentence existsQSet_sentence existsQSetIn_univ_iff hQ))
     (.and (.arithmetic hc hQ.powerAleph1EqContinuumIn) (.and
       (.and (.splitting_eq (hM.smallSplitting.mp rfl)) (.and (.bounding_eq hb)
         (.and (.covering_eq hv) (.and (.uniformity_eq hn)

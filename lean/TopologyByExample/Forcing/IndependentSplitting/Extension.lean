@@ -364,6 +364,11 @@ structure Spread (N : Set ZFSet.{u}) [TransitiveModel N] (P σ T f : ZFSet.{u}) 
   above : ∀ γ ∈ T, ∀ η ∈ γ, ZFSet.pair (apply f γ) η ∉ σ
   below : ∀ γ ∈ T, ∀ δ ∈ T, γ ∈ δ → ∀ η, ZFSet.pair (apply f γ) η ∈ σ → η ∈ δ
 
+/-- A finite set of countable ordinals is bounded. -/
+theorem exists_finite_bound {s : Set ZFSet.{u}} (hs : s.Finite) (h : ∀ x ∈ s, x ∈ aleph1In N) :
+    ∃ α ∈ aleph1In N, ∀ x ∈ s, x ∈ α :=
+  exists_aleph1In_above_finite hs h
+
 namespace HasSupports
 
 variable {T f : ZFSet.{u}}

@@ -62,7 +62,7 @@ theorem rowPreservingFor_of_isCopy (C : IsCopy R Q π) (hd : InSubmodels R Q)
       (C.map_mem_submodel hm hπ hP' hTP hT) (C.map_mem hTP)
   obtain ⟨a, ha, rfl⟩ := C.onto S hS.mem_left
   refine ⟨a, (C.le_iff a ha T hTP).mpr hS, C.isNGenericIn hm hπ hP' ha hgen, fun D hD hDt r hr ↦ ?_⟩
-  obtain ⟨q, hq, w, hw, h1, h2⟩ := hpre _ (sep_mem_model hm (prod_mem_submodel hm hP' hω)
+  obtain ⟨q, hq, w, hw, h1, h2⟩ := hpre _ (sep_mem_model hm (Model.prod_mem hm hP' hω)
     (R := fun z ↦ ∃ q ∈ Q.P, ∃ i ∈ ZFSet.omega.{u}, z = ZFSet.pair q i ∧ ∃ a ∈ R.P,
       ZFSet.pair a q ∈ π ∧ ZFSet.pair a i ∈ D) (by bdef hne)) (fun q hq m hmω ↦ by
       obtain ⟨b, hb, rfl⟩ := C.onto q hq
@@ -100,7 +100,7 @@ theorem inSubmodels_mathias (C : IsCopy R (mathiasPoset V) π) : InSubmodels R (
       rfl
   refine ⟨hQN, ?_⟩
   let S := ZFSet.prod (mathiasPoset V).P (mathiasPoset V).P
-  have hprod : S ∈ N := prod_mem_submodel hm hQN hQN
+  have hprod : S ∈ N := Model.prod_mem hm hQN hQN
   refine mem_submodel_of_def hm (subset_mem_heredCardLtIn_of_mem hm.mem hm.regular.1
     (ForcingPoset.le_mem _) (hm.elem.2.2.1 hprod) (ForcingPoset.le_subset _))
     ((PureDelta0.mem 0 3).and (PureDelta0.bex_pair 0 (delta0_orderOn 1 0 3 4)))

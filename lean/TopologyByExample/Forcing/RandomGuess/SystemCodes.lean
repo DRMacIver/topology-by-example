@@ -30,10 +30,6 @@ open scoped ENNReal
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {ι r : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ}
 
-private theorem uar_pre (k : ℕ) : UAr V fun _ U (c : Str) ↦ Pre (row U k) c := by
-  simp only [Pre, row, Set.mem_ofPred_eq]
-  uarith [Primrec₂.natPair]
-
 /-- Being a bad test is arithmetical in the code of the stage. -/
 private theorem uar_bad : UAr V fun _ U (a : ℕ) ↦ ∃ s ∈ listSet a, s = seg (ptY U) s.length := by
   obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → Str → Prop, UAr V Q ∧

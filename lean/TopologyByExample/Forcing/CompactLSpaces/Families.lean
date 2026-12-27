@@ -16,7 +16,7 @@ import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Sequence.Finite
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # Wide families and finite choices in elementary submodels

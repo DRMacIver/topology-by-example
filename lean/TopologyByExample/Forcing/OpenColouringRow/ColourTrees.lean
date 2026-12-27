@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.InclusionRelations
 public import TopologyByExample.Forcing.OpenColouringRow.ColourPair
+public import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.OpenColouringRow.SquareChains
@@ -258,15 +260,15 @@ theorem IsColourPair.not_existsBinarySouslinTreeIn {N : CTM.{u}} {D : Bool → Z
     (hD : IsColourPair N.carrier D)
     (hF : ∀ Q : ForcingPoset N.carrier, HasInjectionIn N.carrier Q.P (aleph1In N.carrier) →
       (∀ i, HasCCC N.carrier (prodPoset Q (colPoset N.carrier (D i) (hD.mem i)))) →
-        HasFilters N.carrier Q) : ¬ ExistsBinarySouslinTreeIn N.carrier := by
+        HasFiltersIn N.carrier Q) : ¬ ExistsBinarySouslinTreeIn N.carrier := by
   rintro ⟨T, hTN, hT⟩
   have hi := (souslinTree_empty_and_inj hTN hT).2
-  obtain ⟨A, hA, hAT, hAu, hfree⟩ := exists_free (hX := hTN) (hD := treeOrder_mem hTN) hi
-    (not_countable_tree hTN hT) (fun x h ↦ (mem_treeOrder.mp h).2.2.2 rfl)
+  obtain ⟨A, hA, hAT, hAu, hfree⟩ := exists_free (hX := hTN) (hD := strictInclusionOn_mem hTN) hi
+    (not_countable_tree hTN hT) (fun x h ↦ (pair_mem_strictInclusionOn.mp h).2.2.2 rfl)
       (hF _ (hasInjectionIn_colourPoset hi) fun i ↦ prod_hasCCC_of_thinIn (hD.ccc i) fun H hH ↦
         (thinOrder_extend hTN hT (hD.ccc i) (square_hasCCC (hD.ccc i)) hH).thinIn
           (subset_genericExtension _ hH.one_mem))
   exact hAu (hT.2.2.2.2.2 A hA hAT fun s hs t ht hne hst ↦
-    hfree s hs t ht (mem_treeOrder.mpr ⟨hAT hs, hAT ht, hst, hne⟩))
+    hfree s hs t ht (pair_mem_strictInclusionOn.mpr ⟨hAT hs, hAT ht, hst, hne⟩))
 
 end TopologyByExample.Forcing.KeptPair

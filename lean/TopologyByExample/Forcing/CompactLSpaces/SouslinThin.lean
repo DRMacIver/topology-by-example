@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.CompactLSpaces.Incomparable
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Model.InclusionRelations
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Model
@@ -36,17 +37,6 @@ open TransitiveModel PPointLimit TreePoset
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {T S R x y : ZFSet.{u}}
 
-/-- The set of all pairs of elements of `S` of which the first is contained in the second. -/
-noncomputable def incl (S : ZFSet.{u}) : ZFSet.{u} := ZFSet.pairSep (· ⊆ ·) S S
-
-theorem mem_incl : ZFSet.pair x y ∈ incl S ↔ x ∈ S ∧ y ∈ S ∧ x ⊆ y := by
-  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨x, ha, y, hb, rfl, h⟩⟩
-  rintro ⟨_, ha, _, hb, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨ha, hb, h⟩
-
-theorem incl_mem (hS : S ∈ V) : incl S ∈ V := pairSep_mem (by zfdef) hS hS
-
 /-- A thin tree in which each finite set has incomparable elements outside each countable set. -/
 structure IsRoomy (V : Set ZFSet.{u}) [TransitiveModel V] (T R : ZFSet.{u}) : Prop
     extends IsThinTree V T R where
@@ -55,42 +45,44 @@ structure IsRoomy (V : Set ZFSet.{u}) [TransitiveModel V] (T R : ZFSet.{u}) : Pr
 
 /-- **Subsets of Souslin trees** are thin trees with respect to inclusion. -/
 theorem isThinTree_of_souslin (hT : T ∈ V) (h : IsBinarySouslinTreeIn V T) (hS : S ∈ V)
-    (hST : S ⊆ T) : IsThinTree V S (incl S) where
+    (hST : S ⊆ T) : IsThinTree V S (inclusionOn S) where
   mem := hS
-  rel_mem := incl_mem hS
-  refl x hx := mem_incl.mpr ⟨hx, hx, fun _ h ↦ h⟩
+  rel_mem := inclusionOn_mem hS
+  refl x hx := pair_mem_inclusionOn.mpr ⟨hx, hx, fun _ h ↦ h⟩
   trans x hx y _ z hz hxy hyz :=
-    mem_incl.mpr ⟨hx, hz, fun _ hw ↦ (mem_incl.mp hyz).2.2 ((mem_incl.mp hxy).2.2 hw)⟩
+    pair_mem_inclusionOn.mpr ⟨hx, hz, fun _ hw ↦
+      (pair_mem_inclusionOn.mp hyz).2.2 ((pair_mem_inclusionOn.mp hxy).2.2 hw)⟩
   tree x hx y hy z hz hxz hyz := by
     have ho := isOrdinal_aleph1In (M := V)
     have hf := tree_isFunction h (hST hz)
-    have hxz := (mem_incl.mp hxz).2.2
-    have hyz := (mem_incl.mp hyz).2.2
+    have hxz := (pair_mem_inclusionOn.mp hxz).2.2
+    have hyz := (pair_mem_inclusionOn.mp hyz).2.2
     have hdx := h.isOrdinal_dom (hST hx)
     have hdy := h.isOrdinal_dom (hST hy)
     rcases (ho.mem hdx).mem_trichotomous (ho.mem hdy) with h' | h' | h'
-    · exact .inl (mem_incl.mpr ⟨hx, hy, subset_of_dom_subset hf hxz hyz
+    · exact .inl (pair_mem_inclusionOn.mpr ⟨hx, hy, subset_of_dom_subset hf hxz hyz
         ((ho.mem hdy).isTransitive _ h')⟩)
-    · exact .inl (mem_incl.mpr ⟨hx, hy, subset_of_dom_subset hf hxz hyz fun _ h ↦ h' ▸ h⟩)
-    · exact .inr (mem_incl.mpr ⟨hy, hx, subset_of_dom_subset hf hyz hxz
+    · exact .inl (pair_mem_inclusionOn.mpr ⟨hx, hy, subset_of_dom_subset hf hxz hyz fun _ h ↦
+        h' ▸ h⟩)
+    · exact .inr (pair_mem_inclusionOn.mpr ⟨hy, hx, subset_of_dom_subset hf hyz hxz
         ((ho.mem hdx).isTransitive _ h')⟩)
   below y hy := by
     have ho := isOrdinal_aleph1In (M := V)
     have hf := tree_isFunction h (hST hy)
     have hd := h.isOrdinal_dom (hST hy)
-    have hR := incl_mem hS
+    have hR := inclusionOn_mem hS
     have hyV := TransitiveModel.trans hS hy
     have hs : insert (dom y) (dom y) ∈ aleph1In V := isLimitOrdinal_aleph1In.2.2 _ hd
     have hsV := TransitiveModel.trans aleph1In_mem hs
-    have hB : ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ incl S) S ∈ V := sep_mem_of_definable (by
-      generalize incl S = R at hR ⊢
+    have hB : ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ inclusionOn S) S ∈ V := sep_mem_of_definable (by
+      generalize inclusionOn S = R at hR ⊢
       zfdef) hS
     refine hasInjectionIn_trans hB hsV omega_mem ⟨ZFSet.pairSep (fun x α ↦ α = dom x) _ _,
       pairSep_mem (by zfdef) hB hsV, ⟨fun z hz ↦ ?_, fun x hx ↦ ⟨dom x, ?_, fun b hb ↦ ?_⟩⟩,
         fun x hx x' hx' α _ h1 h2 ↦ ?_⟩ (isCountableIn_of_mem_aleph1In hs)
     · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-    · have hxy := (mem_incl.mp (ZFSet.mem_sep.mp hx).2).2.2
+    · have hxy := (pair_mem_inclusionOn.mp (ZFSet.mem_sep.mp hx).2).2.2
       have hxd := h.isOrdinal_dom (hST (ZFSet.mem_sep.mp hx).1)
       have hss : dom x ⊆ dom y := fun a ha ↦ by
         obtain ⟨b, hb⟩ := mem_dom.mp ha
@@ -105,13 +97,14 @@ theorem isThinTree_of_souslin (hT : T ∈ V) (h : IsBinarySouslinTreeIn V T) (hS
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       obtain ⟨_, -, _, -, he, h2⟩ := ZFSet.mem_pairSep.mp h2
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact eq_of_dom hf (mem_incl.mp (ZFSet.mem_sep.mp hx).2).2.2
-        (mem_incl.mp (ZFSet.mem_sep.mp hx').2).2.2 (h1.symm.trans h2)
+      exact eq_of_dom hf (pair_mem_inclusionOn.mp (ZFSet.mem_sep.mp hx).2).2.2
+        (pair_mem_inclusionOn.mp (ZFSet.mem_sep.mp hx').2).2.2 (h1.symm.trans h2)
   chain C hC hCS hc := by
     have ho := isOrdinal_aleph1In (M := V)
     have hCT {x} (hx : x ∈ C) : x ∈ T := hST (hCS hx)
     have hc' x (hx : x ∈ C) y (hy : y ∈ C) : x ⊆ y ∨ y ⊆ x :=
-      (hc x hx y hy).imp (fun h ↦ (mem_incl.mp h).2.2) fun h ↦ (mem_incl.mp h).2.2
+      (hc x hx y hy).imp (fun h ↦ (pair_mem_inclusionOn.mp h).2.2) fun h ↦
+        (pair_mem_inclusionOn.mp h).2.2
     by_contra hC'
     refine souslinTree_no_filter hT h hC (fun x hx ↦ hCT hx) (fun s hs t ht ↦ ?_) fun α hα ↦ ?_
     · rcases hc' s hs t ht with h' | h'
@@ -184,7 +177,7 @@ private theorem exists_side (h : IsBinarySouslinTreeIn V T) (n : ℕ) :
 /-- **Room in Souslin trees.** The nodes with the value `1` at a finite place form a thin tree in
 which each finite set has incomparable elements outside each countable set. -/
 theorem isRoomy_sideNodes (hT : T ∈ V) (h : IsBinarySouslinTreeIn V T) :
-    IsRoomy V (sideNodes T) (incl (sideNodes T)) where
+    IsRoomy V (sideNodes T) (inclusionOn (sideNodes T)) where
   toIsThinTree := isThinTree_of_souslin hT h (sideNodes_mem hT) sideNodes_subset
   room Q hQ hQc F hF hFT := by
     have ho := isOrdinal_aleph1In (M := V)
@@ -213,8 +206,9 @@ theorem isRoomy_sideNodes (hT : T ∈ V) (h : IsBinarySouslinTreeIn V T) :
         · exact (tree_isFunction h hx).2 _ _ _ h0 (hs (hp y hy))
       exact absurd (zfNat_injective h01) (by decide)
     refine ⟨x, ZFSet.mem_sep.mpr ⟨hx, _, zfNat_mem_omega _, hdx hd1⟩, fun hxQ ↦ ?_, fun y hy ↦
-      ⟨fun h' ↦ hne hy (.inr (tree_isFunction h hx)) (.inl (mem_incl.mp h').2.2), fun h' ↦
-        hne hy (.inr (tree_isFunction h hx)) (.inr (mem_incl.mp h').2.2)⟩⟩
+      ⟨fun h' ↦ hne hy (.inr (tree_isFunction h hx)) (.inl (pair_mem_inclusionOn.mp h').2.2),
+        fun h' ↦
+        hne hy (.inr (tree_isFunction h hx)) (.inr (pair_mem_inclusionOn.mp h').2.2)⟩⟩
     obtain ⟨γ, hγ, hxγ⟩ := hb x (ZFSet.mem_sep.mpr ⟨hx, hxQ⟩)
     have he : α ∪ dom d = γ := hxd.symm.trans hxγ
     have hγ' : γ ∈ α ∪ dom d := ZFSet.mem_union.mpr (.inl hγ)

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactLSpaces.CommonPoints
 public import TopologyByExample.Forcing.CompactLSpaces.SouslinThin
 public import TopologyByExample.Forcing.GenericLSpace.KeepingOrder
+public import TopologyByExample.Forcing.Model.InclusionRelations
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.HechlerSouslin.Trees
 import TopologyByExample.Forcing.PartitionForcing.Slalom
@@ -39,47 +40,37 @@ open TopologyByExample.Forcing.CompactLSpaces
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S T b x y : ZFSet.{u}}
 
-/-- The pairs of different elements of `T` of which the first is contained in the second. -/
-@[expose] noncomputable def strictIncl (T : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pairSep (fun x y ↦ x ⊆ y ∧ x ≠ y) T T
-
-theorem mem_strictIncl : ZFSet.pair x y ∈ strictIncl T ↔ x ∈ T ∧ y ∈ T ∧ x ⊆ y ∧ x ≠ y := by
-  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨ha, hb, h⟩ ↦ ⟨x, ha, y, hb, rfl, h⟩⟩
-  rintro ⟨_, ha, _, hb, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨ha, hb, h⟩
-
-theorem strictIncl_mem (hT : T ∈ V) : strictIncl T ∈ V :=
-  pairSep_mem (((PureDelta0.subset 0 1).and (PureDelta0.eq 0 1).not).toDefinablePred.of_iff
-    fun _ _ ↦ Iff.rfl) hT hT
-
 /-- A Souslin tree with strict inclusion is a thin order. -/
 theorem thinOrder_strictIncl (hT : T ∈ V) (h : IsBinarySouslinTreeIn V T) :
-    ThinOrder V T (strictIncl T) := by
+    ThinOrder V T (strictInclusionOn T) := by
   have ht := isThinTree_of_souslin hT h hT fun _ h ↦ h
-  have hi {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ strictIncl T) : ZFSet.pair x y ∈ incl T :=
-    mem_incl.mpr ⟨(mem_strictIncl.mp h).1, (mem_strictIncl.mp h).2.1, (mem_strictIncl.mp h).2.2.1⟩
-  have hs {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ incl T) (hne : x ≠ y) :
-      ZFSet.pair x y ∈ strictIncl T :=
-    mem_strictIncl.mpr ⟨(mem_incl.mp h).1, (mem_incl.mp h).2.1, (mem_incl.mp h).2.2, hne⟩
-  refine ⟨fun x h ↦ (mem_strictIncl.mp h).2.2.2 rfl, fun x y z hxy hyz ↦ ?_,
+  have hi {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ strictInclusionOn T) : ZFSet.pair x y ∈
+    inclusionOn T :=
+    pair_mem_inclusionOn.mpr ⟨(pair_mem_strictInclusionOn.mp h).1,
+      (pair_mem_strictInclusionOn.mp h).2.1, (pair_mem_strictInclusionOn.mp h).2.2.1⟩
+  have hs {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ inclusionOn T) (hne : x ≠ y) :
+      ZFSet.pair x y ∈ strictInclusionOn T :=
+    pair_mem_strictInclusionOn.mpr ⟨(pair_mem_inclusionOn.mp h).1, (pair_mem_inclusionOn.mp h).2.1,
+      (pair_mem_inclusionOn.mp h).2.2, hne⟩
+  refine ⟨fun x h ↦ (pair_mem_strictInclusionOn.mp h).2.2.2 rfl, fun x y z hxy hyz ↦ ?_,
     fun x y z hxz hyz ↦ ?_, fun y hy ↦ ?_, fun C hC hCT hc ↦ ht.chain C hC hCT fun x hx y hy ↦ ?_⟩
-  · obtain ⟨hx, hy, hxy, hne⟩ := mem_strictIncl.mp hxy
-    obtain ⟨-, hz, hyz, -⟩ := mem_strictIncl.mp hyz
-    exact mem_strictIncl.mpr ⟨hx, hz, fun _ h ↦ hyz (hxy h), fun he ↦
+  · obtain ⟨hx, hy, hxy, hne⟩ := pair_mem_strictInclusionOn.mp hxy
+    obtain ⟨-, hz, hyz, -⟩ := pair_mem_strictInclusionOn.mp hyz
+    exact pair_mem_strictInclusionOn.mpr ⟨hx, hz, fun _ h ↦ hyz (hxy h), fun he ↦
       hne (ZFSet.ext fun w ↦ ⟨fun h ↦ hxy h, fun h ↦ he ▸ hyz h⟩)⟩
   · by_cases hne : x = y
     · exact .inl hne
-    · obtain ⟨hx, hz, -⟩ := mem_strictIncl.mp hxz
-      exact .inr ((ht.tree x hx y (mem_strictIncl.mp hyz).1 z hz (hi hxz) (hi hyz)).imp (hs · hne)
+    · obtain ⟨hx, hz, -⟩ := pair_mem_strictInclusionOn.mp hxz
+      exact .inr ((ht.tree x hx y (pair_mem_strictInclusionOn.mp hyz).1 z hz (hi hxz) (hi hyz)).imp
+        (hs · hne)
         (hs · (Ne.symm hne)))
   · have hyV := trans hT hy
-    have hm : ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ strictIncl T) T ∈ V := sep_mem_of_definable
-      (((PureDelta0.pair_mem 0 1 2).toDefinable1 (M := V) [y, strictIncl T]
-        (by simp [hyV, strictIncl_mem hT])).of_iff fun _ _ ↦ Iff.rfl) hT
-    have hm' : ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ incl T) T ∈ V := sep_mem_of_definable
-      (((PureDelta0.pair_mem 0 1 2).toDefinable1 (M := V) [y, incl T]
-        (by simp [hyV, incl_mem hT])).of_iff fun _ _ ↦ Iff.rfl) hT
+    have hm : ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ strictInclusionOn T) T ∈ V := sep_mem_of_definable
+      (((PureDelta0.pair_mem 0 1 2).toDefinable1 (M := V) [y, strictInclusionOn T]
+        (by simp [hyV, strictInclusionOn_mem hT])).of_iff fun _ _ ↦ Iff.rfl) hT
+    have hm' : ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ inclusionOn T) T ∈ V := sep_mem_of_definable
+      (((PureDelta0.pair_mem 0 1 2).toDefinable1 (M := V) [y, inclusionOn T]
+        (by simp [hyV, inclusionOn_mem hT])).of_iff fun _ _ ↦ Iff.rfl) hT
     exact hasInjectionIn_trans hm hm' omega_mem (hasInjectionIn_of_subset hm fun x hx ↦
       ZFSet.mem_sep.mpr ⟨(ZFSet.mem_sep.mp hx).1, hi (ZFSet.mem_sep.mp hx).2⟩) (ht.below y hy)
   · by_cases hne : x = y
@@ -89,7 +80,7 @@ theorem thinOrder_strictIncl (hT : T ∈ V) (h : IsBinarySouslinTreeIn V T) :
 /-- The specialising poset of a Souslin tree. -/
 noncomputable abbrev specialisingPoset (V : Set ZFSet.{u}) [TransitiveModel V] {T : ZFSet.{u}}
     (hT : T ∈ V) : ForcingPoset V :=
-  colourPoset V T (strictIncl T) hT (strictIncl_mem hT)
+  colourPoset V T (strictInclusionOn T) hT (strictInclusionOn_mem hT)
 
 section Souslin
 
@@ -98,14 +89,15 @@ include h
 
 /-- The specialising poset of a Souslin tree is ccc. -/
 theorem hasCCC_specialisingPoset : HasCCC V (specialisingPoset V hT) := fun A hA hAa ↦
-  (thinOrder_strictIncl hT h).thinIn (hX := hT) (hD := strictIncl_mem hT) (fun _ h ↦ h) A hA hAa.1
+  (thinOrder_strictIncl hT h).thinIn (hX := hT) (hD :=
+    strictInclusionOn_mem hT) (fun _ h ↦ h) A hA hAa.1
     fun p hp q hq hne ↦ hAa.2 p hp q hq hne
 
 /-- Sets of pairwise incomparable elements of a Souslin tree are countable. -/
 private theorem countable_antichain {A : ZFSet.{u}} (hA : A ∈ V) (hAT : A ⊆ T)
-    (hi : ∀ x ∈ A, ∀ y ∈ A, ZFSet.pair x y ∉ strictIncl T) : IsCountableIn V A :=
+    (hi : ∀ x ∈ A, ∀ y ∈ A, ZFSet.pair x y ∉ strictInclusionOn T) : IsCountableIn V A :=
   h.2.2.2.2.2 A hA hAT fun x hx y hy hne hxy ↦
-    hi x hx y hy (mem_strictIncl.mpr ⟨hAT hx, hAT hy, hxy, hne⟩)
+    hi x hx y hy (pair_mem_strictInclusionOn.mpr ⟨hAT hx, hAT hy, hxy, hne⟩)
 
 /-- The specialising poset of a Souslin tree has countable traces. -/
 theorem hasCountableTraces_specialisingPoset : HasCountableTraces V (specialisingPoset V hT) :=
@@ -126,7 +118,7 @@ theorem not_isCountableIn_of_souslin (hT : T ∈ V) : ¬ IsCountableIn V T := fu
 end Souslin
 
 /-- **The specialising poset keeps the systems of sequences of nodes.** -/
-theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (incl T))
+theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (inclusionOn T))
     (hb : b ∈ aleph1In V) : KeepsSystem (specialisingPoset V hT) (finSeqs ZFSet.omega)
       (objects V S b) (lefts V S b) (rights V S b) := by
   intro D hD
@@ -159,7 +151,7 @@ theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (incl
     exact (mem_powersetIn hT).mpr ⟨haV, haT⟩
   let F := ZFSet.sep (fun z ↦ ∃ s ∈ P, r₀ ⊆ s ∧ ∃ o ∈ objects V S b, ∃ ρ ∈ Fin,
     z = ZFSet.pair o ρ ∧ ZFSet.pair s o ∈ D ∧ New s ρ) (ZFSet.prod (objects V S b) Fin)
-  have hF : F ∈ K := hK.sep (TreePoset.model_prod_mem hK hOK hFin) (.bex 1
+  have hF : F ∈ K := hK.sep (Model.prod_mem hK hOK hFin) (.bex 1
     ((PureDelta0.subset 3 0).and (.bex 4 (.bex 6 ((PureDelta0.isPair 1 0 3).and
       ((PureDelta0.pair_mem 2 1 8).and (.ball 9 (.ball 11 ((PureDelta0.pair_mem 1 0 4).imp
         ((PureDelta0.pair_mem 1 0 7).or (PureDelta0.mem 1 2)))))))))))
@@ -204,9 +196,10 @@ theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (incl
   -- comparable elements with the same colour do not occur in both conditions
   have key {x y n : ZFSet.{u}} (hx : x ∈ T) (hy : y ∈ T) (hn : n ∈ ZFSet.omega)
       (hxr : ZFSet.pair x n ∈ r) (hys : ZFSet.pair y n ∈ s) :
-      ZFSet.pair x y ∉ strictIncl T ∧ ZFSet.pair y x ∉ strictIncl T := by
-    have ho {x y : ZFSet.{u}} (hx : x ∈ T) (hy : y ∈ T) (hxy : ZFSet.pair x y ∈ strictIncl T) :
-        ZFSet.pair (ZFSet.pair x n) (ZFSet.pair y n) ∈ colourOrder T (strictIncl T) :=
+      ZFSet.pair x y ∉ strictInclusionOn T ∧ ZFSet.pair y x ∉ strictInclusionOn T := by
+    have ho {x y : ZFSet.{u}} (hx : x ∈ T) (hy : y ∈ T)
+        (hxy : ZFSet.pair x y ∈ strictInclusionOn T) :
+        ZFSet.pair (ZFSet.pair x n) (ZFSet.pair y n) ∈ colourOrder T (strictInclusionOn T) :=
       mem_colourOrder.mpr ⟨x, hx, y, hy, n, hn, rfl, rfl, hxy⟩
     rcases hsN y hy n hn hys with h' | hyρ
     · have h' := (ZFSet.mem_sep.mp h').1
@@ -215,10 +208,12 @@ theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (incl
     · exact ⟨fun h ↦ hsc _ (hrs hxr₀) _ hys (ho hx hy h),
         fun h ↦ hsc _ hys _ (hrs hxr₀) (ho hy hx h)⟩
     have hf := hj y hyρ x (ZFSet.mem_sep.mpr ⟨hx, n, hn, hxr, hxr₀⟩)
-    have hi {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ strictIncl T) : ZFSet.pair x y ∈ incl T :=
-      mem_incl.mpr ⟨(mem_strictIncl.mp h).1, (mem_strictIncl.mp h).2.1, (mem_strictIncl.mp h).2.2.1⟩
+    have hi {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ strictInclusionOn T) : ZFSet.pair x y ∈
+      inclusionOn T :=
+      pair_mem_inclusionOn.mpr ⟨(pair_mem_strictInclusionOn.mp h).1,
+        (pair_mem_strictInclusionOn.mp h).2.1, (pair_mem_strictInclusionOn.mp h).2.2.1⟩
     exact ⟨fun h ↦ hf.2 (hi h), fun h ↦ hf.1 (hi h)⟩
-  have hu : r ∪ s ∈ colourConditions V T (strictIncl T) := by
+  have hu : r ∪ s ∈ colourConditions V T (strictInclusionOn T) := by
     refine (mem_colourConditions hT).mpr ⟨union_mem hrV hsV, fun z hz ↦
       (ZFSet.mem_union.mp hz).elim (hrT ·) (hsT ·), isFiniteIn_union hrV hsV hrf hsf,
         fun a ha c hc hac ↦ ?_⟩
@@ -238,7 +233,7 @@ theorem exists_not_filter_specialisingPoset (hT : T ∈ V) (h : IsBinarySouslinT
         (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, (specialisingPoset V hT).Le r p ∧
           (specialisingPoset V hT).Le r q) → ¬ ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D := by
   have ht := thinOrder_strictIncl hT h
-  obtain ⟨F, hF, hFi, hFx, hFm⟩ := HechlerSouslin.exists_family hT (strictIncl_mem hT)
+  obtain ⟨F, hF, hFi, hFx, hFm⟩ := HechlerSouslin.exists_family hT (strictInclusionOn_mem hT)
     (souslinTree_empty_and_inj hT h).2
   refine ⟨F, hF, hFi, fun A hA ↦ ?_, fun H hH hHP hdir hmeet ↦ ?_⟩
   · obtain ⟨x, hx, rfl⟩ := hFm A hA

@@ -34,18 +34,6 @@ open TransitiveModel PPointLimit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ K₁ K₂ h A B x : ZFSet.{u}}
 
-/-- Two sets in a submodel are equal if they have the same elements in it. -/
-private theorem eq_of_same (hN : Model V θ K₁) (hA : A ∈ K₁) (hB : B ∈ K₁)
-    (h : ∀ x ∈ K₁, x ∈ A ↔ x ∈ B) : A = B := by
-  have key {A B : ZFSet.{u}} (hA : A ∈ K₁) (hB : B ∈ K₁) (h : ∀ x ∈ K₁, x ∈ A → x ∈ B) :
-      A ⊆ B := fun x hx ↦ by
-    by_contra hn
-    obtain ⟨y, hy, hyA, hyB⟩ := hN.witness hA (P := fun x ↦ x ∉ B)
-      (PureDelta0.mem 0 1).not [B] (by simpa using hB) (fun _ _ ↦ Iff.rfl) ⟨x, hx, hn⟩
-    exact hyB (h y hy hyA)
-  exact ZFSet.ext fun x ↦ ⟨fun hx ↦ key hA hB (fun y hy ↦ (h y hy).mp) hx,
-    fun hx ↦ key hB hA (fun y hy ↦ (h y hy).mpr) hx⟩
-
 variable (H : IsoPair V θ K₁ K₂ h)
 include H
 
@@ -59,7 +47,7 @@ theorem mem_apply_iff (hA : A ∈ K₁) (hx : x ∈ K₁) (hc : x ∈ heredCardL
 image, which is also such a set, then the image is the set itself. -/
 theorem apply_eq_self (hA : A ∈ K₁) (hAc : A ⊆ heredCardLtIn V (aleph1In V)) (hB : apply h A ∈ K₁)
     (hBc : apply h A ⊆ heredCardLtIn V (aleph1In V)) : apply h A = A :=
-  eq_of_same H.model₁ hB hA fun _ hx ↦
+  Model.eq_of_forall_mem_iff H.model₁ hB hA fun _ hx ↦
     ⟨fun h ↦ (H.mem_apply_iff hA hx (hBc h)).mp h, fun h ↦ (H.mem_apply_iff hA hx (hAc h)).mpr h⟩
 
 /-- A set of hereditarily countable sets which belongs to the second submodel and to the first one

@@ -104,7 +104,7 @@ private theorem prepared_of_iterand (hCH : CHIn M.carrier) (hBe : SplitsFreeStag
       supplies_silver hξ _
   · exact ((key hξ (hl hξ h)).trans (.mix_left _ hξT)).stage (Φ := Separable)
       (BoundedPoset.supplies _ _ _ fun _ hN ↦ separable_cohenBounded hN) hξ _
-  · obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := exists_limit h1 hα
+  · obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := Reaching.exists_limit h1 hα
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((key hβ hβl).trans (.mix_left _ hβT)).stage
       (Φ := AddsCohen) (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsCohen_cohenBounded hN) hβ hK⟩
 

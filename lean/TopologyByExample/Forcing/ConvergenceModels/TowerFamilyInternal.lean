@@ -78,14 +78,6 @@ private theorem almostDisjoint_iff {A B : Set ℕ} :
     obtain ⟨n, hnA, rfl⟩ := nat.mem_subsetCode.mp hn
     exact absurd (hm ⟨hnA, nat.enc_mem.mp hB⟩) (not_le.mpr (zfNat_mem_iff.mp hmn))
 
-private theorem subsetCode_subset {α : Type} {X : ZFSet.{0}} (c : UniverseCode α X)
-    {S T : Set α} : c.subsetCode S ⊆ c.subsetCode T ↔ S ⊆ T := by
-  constructor
-  · exact fun h _ ha ↦ c.enc_mem.mp (h (c.enc_mem.mpr ha))
-  · intro h x hx
-    obtain ⟨a, ha, rfl⟩ := c.mem_subsetCode.mp hx
-    exact c.enc_mem.mpr (h ha)
-
 private theorem isTowerFamily_iff {A : Set (Set ℕ)} {B : Set (Set (Set ℕ))} :
     IsTowerFamilyIn U (R.subsetCode A) (R.pow.subsetCode B) ↔ IsTowerFamily A B := by
   have hb (S : Set (Set ℕ)) (l : Set ℕ) : (∀ a ∈ R.subsetCode S, Forcing.AlmostSubset (R.enc l) a) ↔
@@ -105,8 +97,8 @@ private theorem isTowerFamily_iff {A : Set (Set ℕ)} {B : Set (Set (Set ℕ))} 
   · intro h
     refine ⟨fun a ha ↦ MillerBridge.infinite_iff.mp (h.infinite _ (R.enc_mem.mpr ha)),
       fun a ha b hb ↦ ?_, fun S hS ↦ (hbound S).mp (h.bound _ (mem_univ _)
-        ((subsetCode_subset R).mpr hS)),
-      fun C hC ↦ (subsetCode_subset R).mp (h.subset _ (R.pow.enc_mem.mpr hC)),
+        ((subsetCode_subset_iff R).mpr hS)),
+      fun C hC ↦ (subsetCode_subset_iff R).mp (h.subset _ (R.pow.enc_mem.mpr hC)),
       fun C hC a ha b hb ↦ ?_, fun C hC D hD hne ↦ ?_⟩
     · have := h.nested _ (R.enc_mem.mpr ha) _ (R.enc_mem.mpr hb)
       rwa [almostSubset_iff, almostSubset_iff, almostDisjoint_iff] at this
@@ -118,7 +110,7 @@ private theorem isTowerFamily_iff {A : Set (Set ℕ)} {B : Set (Set (Set ℕ))} 
   · intro h
     refine ⟨R.all_subset_iff.mpr fun a ha ↦ MillerBridge.infinite_iff.mpr (h.infinite a ha),
       R.all_subset_iff.mpr fun a ha ↦ R.all_subset_iff.mpr fun b hb ↦ ?_, fun S _ hS ↦ ?_,
-      R.pow.all_subset_iff.mpr fun C hC ↦ (subsetCode_subset R).mpr (h.subset C hC),
+      R.pow.all_subset_iff.mpr fun C hC ↦ (subsetCode_subset_iff R).mpr (h.subset C hC),
       R.pow.all_subset_iff.mpr fun C hC ↦ R.all_subset_iff.mpr fun a ha ↦
         R.all_subset_iff.mpr fun b hb ↦ ?_,
       R.pow.all_subset_iff.mpr fun C hC ↦ R.pow.all_subset_iff.mpr fun D hD hne ↦ ?_⟩
@@ -128,7 +120,7 @@ private theorem isTowerFamily_iff {A : Set (Set ℕ)} {B : Set (Set (Set ℕ))} 
         obtain ⟨a, -, rfl⟩ := R.mem_subsetCode.mp (hS hx)
         exact R.mem a
       obtain ⟨S, rfl⟩ := (R.pow.mem_iff _).mp (mem_powersetIn_univ.mpr hSP)
-      exact (hbound S).mpr (h.bound S ((subsetCode_subset R).mp hS))
+      exact (hbound S).mpr (h.bound S ((subsetCode_subset_iff R).mp hS))
     · rw [almostSubset_iff, almostSubset_iff]
       exact h.chain C hC a ha b hb
     · have := h.separated C hC D hD fun he ↦ hne (he ▸ rfl)

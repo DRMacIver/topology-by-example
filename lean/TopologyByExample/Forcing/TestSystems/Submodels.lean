@@ -49,18 +49,6 @@ section Members
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N l A : ZFSet.{u}}
 
-/-- One parameter for finitely many. -/
-theorem exists_pack {xs : List ZFSet.{u}} (h : ∀ x ∈ xs, x ∈ V) :
-    ∃ z ∈ V, ∀ θ N, Model V θ N → z ∈ N → ∀ x ∈ xs, x ∈ N := by
-  induction xs with
-  | nil => exact ⟨∅, empty_mem V, fun _ _ _ _ x hx ↦ (List.not_mem_nil hx).elim⟩
-  | cons y ys ih =>
-    obtain ⟨z, hz, hk⟩ := ih fun x hx ↦ h x (.tail _ hx)
-    refine ⟨ZFSet.pair y z, pair_mem (h y (.head _)) hz, fun θ N hm hN x hx ↦ ?_⟩
-    obtain ⟨h₁, h₂⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hN
-    rcases List.mem_cons.mp hx with rfl | hx
-    exacts [h₁, hk θ N hm h₂ x hx]
-
 /-- The submodel contains the power sets of its members of hereditarily small size. -/
 theorem powerset_mem (hm : Model V θ N) (hl : l ∈ V)
     (hr : IsRegularCardinalIn V l) (hH : heredCardLtIn V l ∈ N) (hA : A ∈ N)
@@ -365,7 +353,7 @@ theorem powName_in {V : Set ZFSet.{u}} [TransitiveModel V] {o B : ZFSet.{u}} (hm
     (ho : o ∈ N) (hE : checks o C ∈ N) (hB : powersetIn V (ZFSet.prod (checks o C) B) ∈ N)
     (hBV : B ∈ V) (hA : A ∈ N) (hAB : A ⊆ B) : powName V o C A ∈ N := by
   have hne : ∃ a, a ∈ N := ⟨_, ho⟩
-  have hEA := prod_in hm hE hA
+  have hEA := Model.prod_mem hm hE hA
   have hEV := hm.trans hE
   have he : powersetIn V (ZFSet.prod (checks o C) A) =
       ZFSet.sep (fun x ↦ ∀ z ∈ x, z ∈ ZFSet.prod (checks o C) A)
@@ -375,7 +363,7 @@ theorem powName_in {V : Set ZFSet.{u}} [TransitiveModel V] {o B : ZFSet.{u}} (hm
     refine ⟨fun h ↦ ⟨⟨h.1, fun z hz ↦ ?_⟩, fun z hz ↦ h.2 hz⟩, fun h ↦ ⟨h.1.1, fun z hz ↦ h.2 z hz⟩⟩
     obtain ⟨e, he, a, ha, rfl⟩ := ZFSet.mem_prod.mp (h.2 hz)
     exact ZFSet.pair_mem_prod.mpr ⟨he, hAB ha⟩
-  refine prod_in hm ?_ ?_
+  refine Model.prod_mem hm ?_ ?_
   · rw [he]
     exact sep_mem_model hm hB (by bdef hne)
   · exact hm.finite_mem ho (Set.finite_singleton o |>.subset fun x hx ↦ ZFSet.mem_singleton.mp hx)
@@ -462,7 +450,7 @@ theorem heredCardLtIn_mem_extend (hG : IsGeneric P G) (hm : Model M.carrier θ N
   -- the set `H(χ)` of the extension
   let ν := ZFSet.prod (names P.P (heredCardLtIn M.carrier χ)) {P.one}
   have hνN : ν ∈ N := by
-    refine prod_in hm (sep_mem_model hm hH (by bdef hne)) ?_
+    refine Model.prod_mem hm (sep_mem_model hm hH (by bdef hne)) ?_
     exact hm.finite_mem ho (Set.finite_singleton _ |>.subset fun x hx ↦ ZFSet.mem_singleton.mp hx)
       fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ ho
   have hνn : IsName P.P ν := isName_iff.mpr fun z hz ↦ by

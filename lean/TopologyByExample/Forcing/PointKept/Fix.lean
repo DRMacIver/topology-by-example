@@ -100,7 +100,7 @@ theorem ar_bigIn (hN : ArithModel V θ N) (hL : Large V P H) (hK : (env D V T Y 
     encode (j, k, o) = n) (by arith h𝒩)
   obtain ⟨χ, hχ, hχi⟩ := exists_rel_model hN (R := fun n d _ ↦ ∃ (j k : ℕ) (o : List ℕ),
     encode (j, k, o) = n ∧ d ∈ o) (by arith h𝒩)
-  have h1 := MeasuredQSet.ar_mem (hN.real (R := fun n ↦ ∃ j ∈ ZFSet.omega.{u},
+  have h1 := ar_mem (hN.real (R := fun n ↦ ∃ j ∈ ZFSet.omega.{u},
     ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair n (ZFSet.pair j k) ∈ φ ∧ (j ∈ T → ∃ O ∈ H,
       ZFSet.pair j (ZFSet.pair k O) ∈ D.β ∧
         (∀ d ∈ O, d ∈ ZFSet.omega.{u} ∧ ZFSet.pair n (ZFSet.pair d d) ∈ χ) ∧
@@ -160,7 +160,7 @@ theorem ar_fixedPts (hN : ArithModel V θ N) (hK : (env D V T Y H).In {x | x ∈
     encode (i, o, p) = n) (by arith h𝒩)
   obtain ⟨χ, hχ, hχi⟩ := exists_rel_model hN (R := fun n d _ ↦ ∃ (i p : ℕ) (o : List ℕ),
     encode (i, o, p) = n ∧ d ∈ o) (by arith h𝒩)
-  have h1 := MeasuredQSet.ar_mem (hN.real (R := fun n ↦ ∃ i ∈ ZFSet.omega.{u},
+  have h1 := ar_mem (hN.real (R := fun n ↦ ∃ i ∈ ZFSet.omega.{u},
     ∃ p ∈ ZFSet.omega.{u}, ZFSet.pair n (ZFSet.pair i p) ∈ φ ∧ i ∈ T ∧ ∃ α ∈ aleph1In M,
       ZFSet.pair α (ZFSet.pair i p) ∈ D.x ∧ ∃ q ∈ ZFSet.prod (aleph1In M) ZFSet.omega,
         q = ZFSet.pair α i ∧ ∀ d ∈ ZFSet.omega.{u}, ∀ d' ∈ ZFSet.omega.{u},

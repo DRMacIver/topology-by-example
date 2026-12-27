@@ -134,6 +134,13 @@ theorem powerset_of_card (ha : a ∈ HThetaSpace V θ)
   obtain ⟨hyV, hya⟩ := (mem_powersetIn haV).mp hy
   exact s.subset hyV ha hya
 
+/-- The set which is formed from a list of members of the space belongs to the space. -/
+theorem foldr_insert_mem (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ HThetaSpace V θ) :
+    l.foldr Insert.insert (∅ : ZFSet.{u}) ∈ HThetaSpace V θ := by
+  induction l with
+  | nil => exact s.empty
+  | cons a l ih => exact s.insert (hl a (.head _)) (ih fun x hx ↦ hl x (.tail _ hx))
+
 end HThetaSize
 
 end TopologyByExample.Forcing.Elementary

@@ -108,7 +108,7 @@ theorem exists_noPartition_tree (power : Bool) :
     (.of_dominating (hsl.dominatingNumberEqAleph1In hsub hCH h1)
       (iff_of_false Bool.false_ne_true
         (not_not_intro (hsl.meagreUniformityEqAleph1In hsub hCH h1)))
-      (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_promiseSpec hκ ho).avoiding hCH hAll hG))))
   exact ⟨M, G, hG, N, hM, hsl, hc, hN, h⟩
 
@@ -141,7 +141,7 @@ theorem exists_noPartition_uniformity_tree (power : Bool) :
         (supplies_promise_givesBounding M hκ ho) (supplies_wide_givesBounding M hκ ho) hG)
       (iff_of_true rfl (hAll.not_meagreUniformity hCH hG
         (supplies_wide_makesMeagre M hκ ho).cofinally_right))
-      (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_alternate hκ ho _).avoiding hCH hAll hG))))
   exact ⟨M, G, hG, N, hM, hc, hN, h⟩
 

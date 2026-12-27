@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Family
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.ProperTreeAxiom.FreeFilter
 import TopologyByExample.Forcing.ProperTreeAxiom.FreeSequences
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
@@ -42,23 +43,23 @@ open Forcing TransitiveModel CompactPoints TreePoset FarRelationRows
 an ultrafilter `z` gives a countably compact family of points. Each point has a member which is far
 from a member of `z`. The continuum hypothesis is not needed. -/
 theorem exists_pointFamily {V : Set ZFSet.{u}} [TransitiveModel V] {R F z : ZFSet.{u}}
-    (S : Omits V R F z) : ∃ k z', PointFamily V (reals V) R k ∧ z' ∈ V ∧ IsUltra V (· ∈ z') ∧
-      ∀ j ∈ reals V, ∃ A ∈ reals V, ∃ a ∈ reals V, Far R A a ∧ In k j A ∧ a ∈ z' := by
-  have hr := reals_mem (V := V)
+    (S : Omits V R F z) : ∃ k z', PointFamily V (realsIn V) R k ∧ z' ∈ V ∧ IsUltra V (· ∈ z') ∧
+      ∀ j ∈ realsIn V, ∃ A ∈ realsIn V, ∃ a ∈ realsIn V, Far R A a ∧ In k j A ∧ a ∈ z' := by
+  have hr := realsIn_mem (V := V)
   have hω := omega_mem (M := V)
   have hR := S.rel_mem
   have hF := S.fam_mem
-  let k := ZFSet.pairSep (fun x A ↦ ZFSet.pair x A ∈ F) (reals V) (reals V)
+  let k := ZFSet.pairSep (fun x A ↦ ZFSet.pair x A ∈ F) (realsIn V) (realsIn V)
   have hd : Definable2 V fun x A ↦ ZFSet.pair x A ∈ F := by zfdef
   have hk : k ∈ V := pairSep_mem hd hr hr
-  have hik {x A} : In k x A ↔ x ∈ reals V ∧ A ∈ reals V ∧ ZFSet.pair x A ∈ F := pair_mem_pairSep
-  have hpt (x) (hx : x ∈ reals V) : ∃ A ∈ reals V, ∃ a ∈ reals V,
-      Far R A a ∧ In k x A ∧ a ∈ z ∩ reals V := by
+  have hik {x A} : In k x A ↔ x ∈ realsIn V ∧ A ∈ realsIn V ∧ ZFSet.pair x A ∈ F := pair_mem_pairSep
+  have hpt (x) (hx : x ∈ realsIn V) : ∃ A ∈ realsIn V, ∃ a ∈ realsIn V,
+      Far R A a ∧ In k x A ∧ a ∈ z ∩ realsIn V := by
     by_contra! hno
     refine S.not_point ⟨x, hx, fun A hA B hB hAB hAz hBF ↦ ?_⟩
     exact hno B hB A hA (S.symm hA hB hAB) (hik.mpr ⟨hx, hB, hBF⟩) (ZFSet.mem_inter.mpr ⟨hAz, hA⟩)
   obtain ⟨A₀, hA₀, a₀, ha₀, h₀, -⟩ := hpt _ omega_reals
-  refine ⟨k, z ∩ reals V, { S.toFarRel with
+  refine ⟨k, z ∩ realsIn V, { S.toFarRel with
     far_empty := far_empty_of_far S.toFarRel hA₀ ha₀ h₀
     idx_mem := hr
     filt_mem := hk
@@ -71,7 +72,7 @@ theorem exists_pointFamily {V : Set ZFSet.{u}} [TransitiveModel V] {R F z : ZFSe
     dense := ?_ }, inter_mem S.set_mem hr, isUltra_of_isUltraOn S.set_ultra fun A ↦
       ZFSet.mem_inter.trans and_comm, hpt⟩
   · -- the cluster point is the limit of a subsequence
-    have hfm {n} (hn : n ∈ ZFSet.omega) : apply f n ∈ reals V := apply_mem_codomain hff hn
+    have hfm {n} (hn : n ∈ ZFSet.omega) : apply f n ∈ realsIn V := apply_mem_codomain hff hn
     have hs : Definable2 V fun n m ↦ m ∈ apply f n :=
       .mem' (.var 1) (.apply (.const hf) (.var 0))
     have hsm {n m} : ZFSet.pair n m ∈ ZFSet.pairSep (fun n m ↦ m ∈ apply f n) ZFSet.omega
@@ -86,7 +87,7 @@ theorem exists_pointFamily {V : Set ZFSet.{u}} [TransitiveModel V] {R F z : ZFSe
     refine ⟨n, hnω, hmn, fun hA' ↦ h n hn hln _ (hfm hnω) (fun i hi ↦ ?_) (hik.mp hA').2.2⟩
     exact ⟨fun h ↦ hsm.mpr ⟨hnω, hi, h⟩, fun h ↦ (hsm.mp h).2.2⟩
   · -- the points of the natural numbers are dense
-    have hD : Definable2 V fun n x ↦ ∀ A ∈ reals V, ∀ B ∈ reals V, ZFSet.pair A B ∈ R → n ∈ A →
+    have hD : Definable2 V fun n x ↦ ∀ A ∈ realsIn V, ∀ B ∈ realsIn V, ZFSet.pair A B ∈ R → n ∈ A →
         ZFSet.pair x B ∉ F := by zfdef
     obtain ⟨g, hg, hgf, h⟩ := exists_selector_of_definable hω hr hD S.compact.1
     have hT : Definable1 V fun x ↦ x = x := .eq' (.var 0) (.var 0)
@@ -116,7 +117,7 @@ theorem ProperTreeAxiomIn.seqCompactPointsFullIn (h : ProperTreeAxiomIn W N.carr
   obtain ⟨R, F, z, hO, hfree⟩ := exists_omits hno
   have hR := hO.rel_mem
   obtain ⟨k, z', hfam, hz', hzu, hz⟩ := exists_pointFamily hO
-  have S : TreeGround N.carrier (reals N.carrier) R k z' W :=
+  have S : TreeGround N.carrier (realsIn N.carrier) R k z' W :=
     { fam := hfam
       mem := hz'
       ultra := hzu

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Minimality
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 
@@ -73,8 +74,8 @@ theorem isGeneric (hG : IsGeneric P G) (hk : ∀ p, p ∈ K ↔ p ∈ G ∧ p �
       h.fixed ((hk _).mp hq).2 ▸ h.mono hrq⟩
   · intro D hD hd
     have he := h.mem
-    obtain ⟨p, hp, ha⟩ := CohenSymmetry.meets_of_cofinal hG
-      (Q := fun p ↦ restrict p e ∈ D) (by zfdef) fun p hp ↦ by
+    obtain ⟨p, hp, ha⟩ := IsGeneric.meets_of_refinements hG
+      (F := fun p ↦ restrict p e ∈ D) (by zfdef) fun p hp ↦ by
         obtain ⟨q, hq, hqp⟩ := hd _ (h.res (hG.subset hp))
         obtain ⟨r, hr, hrp, hre⟩ := h.lift (hG.subset hp) hqp
         exact ⟨r, hr, hrp, hre.symm ▸ hq⟩
@@ -158,8 +159,8 @@ theorem generic_quotient (hG : IsGeneric P G) (hk : ∀ p, p ∈ K ↔ p ∈ G �
     have hP := P.P_mem
     have hl := P.le_mem
     have he := h.mem
-    obtain ⟨p, hp, d, hdP, hpd, hed⟩ := CohenSymmetry.meets_of_cofinal hG
-      (Q := fun p ↦ ∃ d ∈ P.P, ZFSet.pair p d ∈ P.le ∧ ZFSet.pair (restrict p e) d ∈ E)
+    obtain ⟨p, hp, d, hdP, hpd, hed⟩ := IsGeneric.meets_of_refinements hG
+      (F := fun p ↦ ∃ d ∈ P.P, ZFSet.pair p d ∈ P.le ∧ ZFSet.pair (restrict p e) d ∈ E)
       (by zfdef) fun p hp ↦ by
         obtain ⟨d, hdD, hdp⟩ := hd _ (sub hp)
         obtain ⟨hd', -, hdp'⟩ := (h.quotient_le hK).mp hdp

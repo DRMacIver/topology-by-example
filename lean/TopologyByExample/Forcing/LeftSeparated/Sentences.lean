@@ -24,6 +24,7 @@ public import TopologyByExample.Forcing.HigherSouslin.Sequences
 public import TopologyByExample.Forcing.HigherSouslin.SmallForcing
 public import TopologyByExample.Forcing.HigherSouslin.Souslin
 public import TopologyByExample.Forcing.LeftSeparated.Principles
+public import TopologyByExample.Forcing.Logic.Assignments
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Sequence.Binary
@@ -51,12 +52,6 @@ section InternalPredicates
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-! ### Closed sentences for the two principles -/
-
-/-- If `x ∈ M` and `∀ n, ρ n ∈ M`, then `∀ n, envCons x ρ n ∈ M`. -/
-private lemma envCons_mem_M {M : Set ZFSet.{u}} {x : ZFSet.{u}} {ρ : ℕ → ZFSet.{u}}
-    (hx : x ∈ M) (hρ : ∀ n, ρ n ∈ M) : ∀ n, envCons x ρ n ∈ M
-  | 0 => hx
-  | _ + 1 => hρ _
 
 /-- Formula asserting `v_c = zfSucc v_a` (i.e. `∀ z, z ∈ v_c ↔ z = v_a ∨ z ∈ v_a`). -/
 def isZfSuccF (a c : ℕ) : ZFFormula :=
@@ -177,7 +172,7 @@ private theorem realize_isBaseFuncF {M : Set ZFSet.{u}} [TransitiveModel M]
       have h2 := h1 hαw2 n hnM
       rw [realize_imp, realize_mem, realize_ex] at h2
       obtain ⟨U, hUM, h3⟩ := h2 hnw
-      have hρ3 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
+      have hρ3 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM hρ))
       rw [realize_and, realize_subset hT (by simpa only [envCons_zero] using hUM), realize_and,
         realize_baseTripleF hρ3, realize_all] at h3
       obtain ⟨hUSub, hTrip, hUniq⟩ := h3
@@ -187,7 +182,7 @@ private theorem realize_isBaseFuncF {M : Set ZFSet.{u}} [TransitiveModel M]
         hT (hT (hT (hρ B) hU') (ZFSet.mem_pair.mpr (Or.inr rfl)))
           (ZFSet.mem_pair.mpr (Or.inr rfl))
       have hU'R := hUniq U' hU'M
-      rw [realize_imp, realize_baseTripleF (envCons_mem_M hU'M hρ3), realize_eq] at hU'R
+      rw [realize_imp, realize_baseTripleF (envCons_mem hU'M hρ3), realize_eq] at hU'R
       exact hU'R (by simpa only [envCons_zero, envCons_succ] using hU')
   · rintro ⟨hSub, hTot⟩
     refine ⟨fun z hzM => ?_, fun α hαM => ?_⟩
@@ -213,12 +208,12 @@ private theorem realize_isBaseFuncF {M : Set ZFSet.{u}} [TransitiveModel M]
       intro hnw
       obtain ⟨U, hUMem, hUUniq⟩ := hTot (ZFSet.pair α n) (ZFSet.pair_mem_prod.mpr ⟨hαw2, hnw⟩)
       obtain ⟨hUM, hUSub⟩ := hPow.mp (ZFSet.pair_mem_prod.mp (hSub hUMem)).2
-      have hρ3 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
+      have hρ3 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM hρ))
       refine ⟨U, hUM, ?_⟩
       rw [realize_and, realize_subset hT (by simpa only [envCons_zero] using hUM), realize_and,
         realize_baseTripleF hρ3, realize_all]
       refine ⟨hUSub, by simpa only [envCons_zero, envCons_succ] using hUMem, fun U' hU'M => ?_⟩
-      rw [realize_imp, realize_baseTripleF (envCons_mem_M hU'M hρ3), realize_eq]
+      rw [realize_imp, realize_baseTripleF (envCons_mem hU'M hρ3), realize_eq]
       intro hU'Trip
       exact hUUniq U' (by simpa only [envCons_zero, envCons_succ] using hU'Trip)
 
@@ -292,13 +287,13 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       rw [realize_imp, realize_mem, realize_all] at h2
       have h3 := h2 (by simpa only [envCons_zero, envCons_succ, hw] using hn) _ hUM
       rw [realize_imp,
-        realize_baseTripleF (envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))),
+        realize_baseTripleF (envCons_mem hUM (envCons_mem hnM (envCons_mem hαM hρ))),
         realize_mem] at h3
       exact h3 (by simpa only [envCons_zero, envCons_succ] using hMem)
     · intro h α hαM; rw [realize_imp, realize_mem, realize_all]; intro hα n hnM
       rw [realize_imp, realize_mem, realize_all]; intro hn U hUM
       rw [realize_imp,
-        realize_baseTripleF (envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))),
+        realize_baseTripleF (envCons_mem hUM (envCons_mem hnM (envCons_mem hαM hρ))),
         realize_mem]
       intro hTrip
       simp only [envCons_zero, envCons_succ, hw2, hw] at hα hn hTrip ⊢
@@ -314,20 +309,20 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       have h2 := h1 (by simpa only [envCons_zero, envCons_succ, hw2] using hα) n hnM
       rw [realize_imp, realize_mem, realize_all] at h2
       have h3 := h2 (by simpa only [envCons_zero, envCons_succ, hw] using hn) (zfSucc n) hsnM
-      have hρ3 := envCons_mem_M hsnM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
+      have hρ3 := envCons_mem hsnM (envCons_mem hnM (envCons_mem hαM hρ))
       rw [realize_imp, realize_isZfSuccF hρ3, realize_all] at h3
       have h4 := h3 rfl _ hU1M
-      rw [realize_imp, realize_baseTripleF (envCons_mem_M hU1M hρ3), realize_all] at h4
+      rw [realize_imp, realize_baseTripleF (envCons_mem hU1M hρ3), realize_all] at h4
       have h5 := h4 (by simpa only [envCons_zero, envCons_succ] using hMem1) _ hU2M
-      rw [realize_imp, realize_baseTripleF (envCons_mem_M hU2M (envCons_mem_M hU1M hρ3)),
+      rw [realize_imp, realize_baseTripleF (envCons_mem hU2M (envCons_mem hU1M hρ3)),
         realize_subset hT (by simpa only [envCons_zero] using hU2M)] at h5
       exact h5 (by simpa only [envCons_zero, envCons_succ] using hMem2)
     · intro h α hαM; rw [realize_imp, realize_mem, realize_all]; intro hα n hnM
       rw [realize_imp, realize_mem, realize_all]; intro hn sn hsnM
-      have hρ3 := envCons_mem_M hsnM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
+      have hρ3 := envCons_mem hsnM (envCons_mem hnM (envCons_mem hαM hρ))
       rw [realize_imp, realize_isZfSuccF hρ3, realize_all]; intro hsnEq U1 hU1M
-      rw [realize_imp, realize_baseTripleF (envCons_mem_M hU1M hρ3), realize_all]; intro hT1 U2 hU2M
-      rw [realize_imp, realize_baseTripleF (envCons_mem_M hU2M (envCons_mem_M hU1M hρ3)),
+      rw [realize_imp, realize_baseTripleF (envCons_mem hU1M hρ3), realize_all]; intro hT1 U2 hU2M
+      rw [realize_imp, realize_baseTripleF (envCons_mem hU2M (envCons_mem hU1M hρ3)),
         realize_subset hT (by simpa only [envCons_zero] using hU2M)]
       intro hT2
       simp only [envCons_zero, envCons_succ, hw2, hw] at hα hn hsnEq hT1 hT2 ⊢
@@ -342,7 +337,7 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
         ((TransitiveModel.mem_powersetIn aleph2In_mem).mp
           (ZFSet.pair_mem_prod.mp (hFunc.1 hMem)).2).2 hβU
       have hβM := hT aleph2In_mem hβ2
-      have hρ3 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
+      have hρ3 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM hρ))
       have h1 := h α hαM; rw [realize_imp, realize_mem, realize_all] at h1
       have h2 := h1 (by simpa only [envCons_zero, envCons_succ, hw2] using hα) n hnM
       rw [realize_imp, realize_mem, realize_all] at h2
@@ -353,13 +348,13 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       obtain ⟨m, hmM, h5⟩ := h4 hβU
       rw [realize_and, realize_mem, realize_ex] at h5
       obtain ⟨hmW, V, hVM, h6⟩ := h5
-      have hρ6 := envCons_mem_M hVM (envCons_mem_M hmM (envCons_mem_M hβM hρ3))
+      have hρ6 := envCons_mem hVM (envCons_mem hmM (envCons_mem hβM hρ3))
       rw [realize_and, realize_baseTripleF hρ6, realize_subset hT (by simpa using hVM)] at h6
       simp only [envCons_zero, envCons_succ, hw] at hmW h6
       exact ⟨m, hmW, ((hAppB β hβ2 m hmW).2.2 V).mp h6.1 ▸ h6.2⟩
     · intro h α hαM; rw [realize_imp, realize_mem, realize_all]; intro hα n hnM
       rw [realize_imp, realize_mem, realize_all]; intro hn U hUM
-      have hρ3 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
+      have hρ3 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM hρ))
       rw [realize_imp, realize_baseTripleF hρ3, realize_all]; intro hTrip β hβM
       rw [realize_imp, realize_mem, realize_ex]; intro hβU
       simp only [envCons_zero, envCons_succ, hw2, hw] at hα hn hTrip hβU
@@ -375,7 +370,7 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       rw [realize_and, realize_mem, realize_ex]
       refine ⟨by simpa only [envCons_zero, envCons_succ, hw] using hmW,
         apply (ρ B) (ZFSet.pair β m), hVM, ?_⟩
-      have hρ6 := envCons_mem_M hVM (envCons_mem_M hmM (envCons_mem_M hβM hρ3))
+      have hρ6 := envCons_mem hVM (envCons_mem hmM (envCons_mem hβM hρ3))
       rw [realize_and, realize_baseTripleF hρ6, realize_subset hT (by simpa using hVM)]
       exact ⟨by simpa only [envCons_zero, envCons_succ] using hVMem, hSub⟩
   · rw [realize_all]; constructor
@@ -383,7 +378,7 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       obtain ⟨hMem, hUM, _⟩ := hAppB α hα n hn
       have hαM := hT aleph2In_mem hα; have hnM := hT TransitiveModel.omega_mem hn
       have hβM := hT aleph2In_mem hβ2
-      have hρ3 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
+      have hρ3 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM hρ))
       have h1 := h α hαM; rw [realize_imp, realize_mem, realize_all] at h1
       have h2 := h1 (by simpa only [envCons_zero, envCons_succ, hw2] using hα) n hnM
       rw [realize_imp, realize_mem, realize_all] at h2
@@ -394,13 +389,13 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       obtain ⟨m, hmM, h5⟩ := h4 (by simpa only [envCons_zero, envCons_succ, hw2] using hβ2) hβNot
       rw [realize_and, realize_mem, realize_ex] at h5
       obtain ⟨hmW, V, hVM, h6⟩ := h5
-      have hρ6 := envCons_mem_M hVM (envCons_mem_M hmM (envCons_mem_M hβM hρ3))
+      have hρ6 := envCons_mem hVM (envCons_mem hmM (envCons_mem hβM hρ3))
       rw [realize_and, realize_baseTripleF hρ6, realize_disjointF hρ6] at h6
       simp only [envCons_zero, envCons_succ, hw] at hmW h6
       exact ⟨m, hmW, ((hAppB β hβ2 m hmW).2.2 V).mp h6.1 ▸ h6.2⟩
     · intro h α hαM; rw [realize_imp, realize_mem, realize_all]; intro hα n hnM
       rw [realize_imp, realize_mem, realize_all]; intro hn U hUM
-      have hρ3 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
+      have hρ3 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM hρ))
       rw [realize_imp, realize_baseTripleF hρ3, realize_all]; intro hTrip β hβM
       rw [realize_imp, realize_mem, realize_imp, realize_not, realize_mem, realize_ex]
       intro hβ2 hβNot
@@ -414,7 +409,7 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       rw [realize_and, realize_mem, realize_ex]
       refine ⟨by simpa only [envCons_zero, envCons_succ, hw] using hmW,
         apply (ρ B) (ZFSet.pair β m), hVM, ?_⟩
-      have hρ6 := envCons_mem_M hVM (envCons_mem_M hmM (envCons_mem_M hβM hρ3))
+      have hρ6 := envCons_mem hVM (envCons_mem hmM (envCons_mem hβM hρ3))
       rw [realize_and, realize_baseTripleF hρ6, realize_disjointF hρ6]
       exact ⟨by simpa only [envCons_zero, envCons_succ] using hVMem, hDisj⟩
   · rw [realize_all]; constructor
@@ -426,7 +421,7 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       obtain ⟨n, hnM, h3⟩ := h2 (by simpa only [envCons_zero, envCons_succ, hw2] using hβ) hne
       rw [realize_and, realize_mem, realize_ex] at h3
       obtain ⟨hnW, U, hUM, h4⟩ := h3
-      have hρ4 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hβM (envCons_mem_M hαM hρ)))
+      have hρ4 := envCons_mem hUM (envCons_mem hnM (envCons_mem hβM (envCons_mem hαM hρ)))
       rw [realize_and, realize_baseTripleF hρ4, realize_not, realize_mem] at h4
       simp only [envCons_zero, envCons_succ, hw] at hnW h4
       exact ⟨n, hnW, ((hAppB α hα n hnW).2.2 U).mp h4.1 ▸ h4.2⟩
@@ -441,7 +436,7 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       rw [realize_and, realize_mem, realize_ex]
       refine ⟨by simpa only [envCons_zero, envCons_succ, hw] using hnW,
         apply (ρ B) (ZFSet.pair α n), hUM, ?_⟩
-      have hρ4 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hβM (envCons_mem_M hαM hρ)))
+      have hρ4 := envCons_mem hUM (envCons_mem hnM (envCons_mem hβM (envCons_mem hαM hρ)))
       rw [realize_and, realize_baseTripleF hρ4, realize_not, realize_mem]
       exact ⟨by simpa only [envCons_zero, envCons_succ] using hUMem, hNot⟩
 
@@ -517,8 +512,8 @@ private theorem realize_hasBasicCellularityF {M : Set ZFSet.{u}} [TransitiveMode
       have h3 := h2 hqA hne _ hUpM
       rw [realize_imp, realize_pairMemF (M := M) (by simpa using hρ B), realize_all] at h3
       have h4 := h3 (by simpa only [envCons_zero, envCons_succ] using hUp) _ hVqM
-      have hρ5 := envCons_mem_M hVqM (envCons_mem_M hUpM
-        (envCons_mem_M hqM (envCons_mem_M hpM (envCons_mem_M hAM hρ))))
+      have hρ5 := envCons_mem hVqM (envCons_mem hUpM
+        (envCons_mem hqM (envCons_mem hpM (envCons_mem hAM hρ))))
       rw [realize_imp, realize_pairMemF (M := M) (by simpa using hρ B), realize_disjointF hρ5] at h4
       exact h4 (by simpa only [envCons_zero, envCons_succ] using hVq)
     · intro h p hpM; rw [realize_imp, realize_mem, realize_all]; intro hpA q hqM
@@ -526,8 +521,8 @@ private theorem realize_hasBasicCellularityF {M : Set ZFSet.{u}} [TransitiveMode
       intro hqA hne U hUM
       rw [realize_imp, realize_pairMemF (M := M) (by simpa using hρ B), realize_all]
       intro hUT V hVM
-      have hρ5 := envCons_mem_M hVM (envCons_mem_M hUM
-        (envCons_mem_M hqM (envCons_mem_M hpM (envCons_mem_M hAM hρ))))
+      have hρ5 := envCons_mem hVM (envCons_mem hUM
+        (envCons_mem hqM (envCons_mem hpM (envCons_mem hAM hρ))))
       rw [realize_imp, realize_pairMemF (M := M) (by simpa using hρ B), realize_disjointF hρ5]
       intro hVT
       simp only [envCons_zero, envCons_succ] at hne hUT hVT ⊢
@@ -588,8 +583,8 @@ private theorem realize_hasBasicLindelofF {M : Set ZFSet.{u}} [TransitiveModel M
     rw [realize_and, realize_mem, realize_and,
       realize_pairMemF (M := M) (by simpa using hfM), realize_ex] at h5
     obtain ⟨hnW, hPair, U, hUM, h6⟩ := h5
-    have hρ6 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM
-      (envCons_mem_M hβM (envCons_mem_M hSM (envCons_mem_M hfM hρ)))))
+    have hρ6 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM
+      (envCons_mem hβM (envCons_mem hSM (envCons_mem hfM hρ)))))
     rw [realize_and, realize_baseTripleF hρ6, realize_mem] at h6
     simp only [envCons_zero, envCons_succ, hw] at hnW hPair h6
     have hnEq : n = apply f α := (apply_eq_of_mem (isFunction_of_isFunc hfFunc) hPair).symm
@@ -625,8 +620,8 @@ private theorem realize_hasBasicLindelofF {M : Set ZFSet.{u}} [TransitiveModel M
         simpa only [envCons_zero, envCons_succ] using
           pair_apply_mem (isFunction_of_isFunc hfR) (dom_eq_of_isFunc hfR ▸ hα2),
       apply (ρ B) (ZFSet.pair α n), hUM, ?_⟩
-    have hρ6 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM
-      (envCons_mem_M hβM (envCons_mem_M hSM (envCons_mem_M hfM hρ)))))
+    have hρ6 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM
+      (envCons_mem hβM (envCons_mem hSM (envCons_mem hfM hρ)))))
     rw [realize_and, realize_baseTripleF hρ6, realize_mem]
     exact ⟨by simpa only [envCons_zero, envCons_succ] using hUMem, hβB⟩
 
@@ -671,7 +666,7 @@ private theorem realize_hasClosedDiscreteF {M : Set ZFSet.{u}} [TransitiveModel 
     obtain ⟨n, hnM, h2⟩ := h1 (by simpa only [envCons_zero, envCons_succ, hw2] using hα)
     rw [realize_and, realize_mem, realize_ex] at h2
     obtain ⟨hnW, U, hUM, h3⟩ := h2
-    have hρ4 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM (envCons_mem_M hEM hρ)))
+    have hρ4 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM (envCons_mem hEM hρ)))
     rw [realize_and, realize_baseTripleF hρ4, realize_all] at h3
     simp only [envCons_zero, envCons_succ, hw] at hnW h3
     have hUEq := ((hAppB α hα n hnW).2.2 U).mp h3.1
@@ -689,7 +684,7 @@ private theorem realize_hasClosedDiscreteF {M : Set ZFSet.{u}} [TransitiveModel 
     rw [realize_and, realize_mem, realize_ex]
     refine ⟨by simpa only [envCons_zero, envCons_succ, hw] using hnW,
       apply (ρ B) (ZFSet.pair α n), hUM, ?_⟩
-    have hρ4 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM (envCons_mem_M hEM hρ)))
+    have hρ4 := envCons_mem hUM (envCons_mem hnM (envCons_mem hαM (envCons_mem hEM hρ)))
     rw [realize_and, realize_baseTripleF hρ4, realize_all]
     refine ⟨by simpa only [envCons_zero, envCons_succ] using hUMem, fun β _ => ?_⟩
     rw [realize_imp, realize_mem, realize_imp, realize_mem, realize_eq]
@@ -739,8 +734,8 @@ theorem satisfies_existsSmallLindelofBaseSentence_iff (M : Set ZFSet.{u}) [Trans
     rw [realize_and, realize_isCardSuccF_aleph1 (by simpa using hw1A) hw2M, realize_ex] at h3'
     obtain ⟨hw2Eq, B, hBM, h4'⟩ := h3'
     let ρ := envCons B (envCons w2 (envCons w1 (envCons w (fun _ => (∅ : ZFSet.{u})))))
-    have hρ : ∀ n, ρ n ∈ M := envCons_mem_M hBM (envCons_mem_M hw2M (envCons_mem_M hw1M
-      (envCons_mem_M hwM (fun _ => h0M))))
+    have hρ : ∀ n, ρ n ∈ M := envCons_mem hBM (envCons_mem hw2M (envCons_mem hw1M
+      (envCons_mem hwM (fun _ => h0M))))
     have hρ1 : ρ 2 = aleph1In M := by simpa [ρ] using hw1A
     have hρ2 : ρ 1 = aleph2In M := by simpa [ρ] using hw2Eq
     have hρw : ρ 3 = ZFSet.omega := by simpa [ρ] using hwO
@@ -759,8 +754,8 @@ theorem satisfies_existsSmallLindelofBaseSentence_iff (M : Set ZFSet.{u}) [Trans
     refine ⟨rfl, B, hBM, ?_⟩
     let ρ := envCons B (envCons (aleph2In M) (envCons (aleph1In M)
       (envCons ZFSet.omega (fun _ => (∅ : ZFSet.{u})))))
-    have hρ : ∀ n, ρ n ∈ M := envCons_mem_M hBM (envCons_mem_M h2 (envCons_mem_M h1
-      (envCons_mem_M hW (fun _ => h0M))))
+    have hρ : ∀ n, ρ n ∈ M := envCons_mem hBM (envCons_mem h2 (envCons_mem h1
+      (envCons_mem hW (fun _ => h0M))))
     have hρ1 : ρ 2 = aleph1In M := rfl
     have hρ2 : ρ 1 = aleph2In M := rfl
     have hρw : ρ 3 = ZFSet.omega := rfl
@@ -788,8 +783,8 @@ theorem satisfies_existsClosedDiscreteBaseSentence_iff (M : Set ZFSet.{u}) [Tran
     rw [realize_and, realize_isCardSuccF_aleph1 (by simpa using hw1A) hw2M, realize_ex] at h3'
     obtain ⟨hw2Eq, B, hBM, h4'⟩ := h3'
     let ρ := envCons B (envCons w2 (envCons w1 (envCons w (fun _ => (∅ : ZFSet.{u})))))
-    have hρ : ∀ n, ρ n ∈ M := envCons_mem_M hBM (envCons_mem_M hw2M (envCons_mem_M hw1M
-      (envCons_mem_M hwM (fun _ => h0M))))
+    have hρ : ∀ n, ρ n ∈ M := envCons_mem hBM (envCons_mem hw2M (envCons_mem hw1M
+      (envCons_mem hwM (fun _ => h0M))))
     have hρ1 : ρ 2 = aleph1In M := by simpa [ρ] using hw1A
     have hρ2 : ρ 1 = aleph2In M := by simpa [ρ] using hw2Eq
     have hρw : ρ 3 = ZFSet.omega := by simpa [ρ] using hwO
@@ -808,8 +803,8 @@ theorem satisfies_existsClosedDiscreteBaseSentence_iff (M : Set ZFSet.{u}) [Tran
     refine ⟨rfl, B, hBM, ?_⟩
     let ρ := envCons B (envCons (aleph2In M) (envCons (aleph1In M)
       (envCons ZFSet.omega (fun _ => (∅ : ZFSet.{u})))))
-    have hρ : ∀ n, ρ n ∈ M := envCons_mem_M hBM (envCons_mem_M h2 (envCons_mem_M h1
-      (envCons_mem_M hW (fun _ => h0M))))
+    have hρ : ∀ n, ρ n ∈ M := envCons_mem hBM (envCons_mem h2 (envCons_mem h1
+      (envCons_mem hW (fun _ => h0M))))
     have hρ1 : ρ 2 = aleph1In M := rfl
     have hρ2 : ρ 1 = aleph2In M := rfl
     have hρw : ρ 3 = ZFSet.omega := rfl

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Poset
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
 public import TopologyByExample.Forcing.CountablyClosed.Basic

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.Model.Functions
 
 /-!
@@ -83,5 +84,22 @@ theorem restrict_empty_right (r : ZFSet.{u}) : restrict r ∅ = ∅ :=
   (ZFSet.eq_empty _).mpr fun _ hz ↦
     let ⟨_, y, hy, _⟩ := mem_restrict.mp hz
     ZFSet.notMem_empty y hy
+
+/-- An injection relates a value to only one argument. -/
+theorem IsInjection.eq_of_pair_mem {a b c : ZFSet.{u}} (hf : IsInjection A B f)
+    (ha : ZFSet.pair a c ∈ f) (hb : ZFSet.pair b c ∈ f) : a = b :=
+  have h := ZFSet.pair_mem_prod.mp (hf.1.1 ha)
+  hf.2 a h.1 b (ZFSet.pair_mem_prod.mp (hf.1.1 hb)).1 c h.2 ha hb
+
+/-- The first members of the pairs in a finite set form a finite set. -/
+theorem finite_setOf_pair_mem {F : ZFSet.{u}} (hF : {p | p ∈ F}.Finite) :
+    {x | ∃ n, ZFSet.pair x n ∈ F}.Finite := by
+  classical
+  refine (hF.image fun p ↦ Classical.epsilon fun a ↦ ∃ n, p = ZFSet.pair a n).subset ?_
+  rintro a ⟨n, ha⟩
+  refine ⟨_, ha, ?_⟩
+  obtain ⟨m, hm⟩ := Classical.epsilon_spec
+    (p := fun a' ↦ ∃ m, ZFSet.pair a n = ZFSet.pair a' m) ⟨a, n, rfl⟩
+  exact (ZFSet.pair_inj.mp hm).1.symm
 
 end TopologyByExample.Forcing

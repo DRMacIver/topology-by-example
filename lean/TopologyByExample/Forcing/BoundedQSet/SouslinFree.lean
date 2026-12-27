@@ -38,13 +38,6 @@ namespace TopologyByExample.Forcing.BoundedQSet
 
 open TransitiveModel PartitionForcing ProperIteration PartitionForcing.Different
 
-/-- The trees can be used at the stages without a task. -/
-theorem isBackdrop_tree {M : CTM.{u}} {b k : ZFSet.{u}} (hb : b ∈ M.carrier)
-    (hk : k ∈ M.carrier) : IsBackdrop (treeSpec M hk hb) where
-  pic := supplies_tree_isPicIn M hk hb
-  bounding := supplies_tree_givesBounding M hk hb
-  small := treeSpec_small M hk hb
-
 /-- A model with an uncountable `Q`-set and without Souslin trees in which point-countable families
 of closed sets omit points, with `𝔡 = non(ℳ) = ℵ₁` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
 theorem exists_ctm_qSet_noSouslin :

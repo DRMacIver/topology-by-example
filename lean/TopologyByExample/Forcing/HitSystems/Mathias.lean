@@ -70,16 +70,6 @@ private theorem PutAt.wide (h : PutAt V T A D x n q) (hAs : A ⊆ finSets V)
   obtain ⟨w, hw, hwr, F, hF, hxF, hwF⟩ := h r hr hrq
   exact ⟨w, hw, hwr, F, hF, fun z hz ↦ hy z ((mem_finSets.mp (hAs hF)).1 hz) (hxF z hz), hwF⟩
 
-private theorem mem_nat_parts : X ∈ parts V ZFSet.omega ↔ X ∈ V ∧ IsInfiniteSubOmega X :=
-  (mem_parts omega_mem).trans ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, h.2.1, h.2⟩⟩
-
-private theorem cond_parts (h : Cond V s X) : X ∈ parts V ZFSet.omega :=
-  mem_nat_parts.mpr ⟨h.mem, h.inf⟩
-
-private theorem cond_shrink (h : Cond V s X) (hY : Y ∈ parts V ZFSet.omega) (hYX : Y ⊆ X) :
-    Cond V s Y :=
-  h.shrink (mem_nat_parts.mp hY).1 (mem_nat_parts.mp hY).2 hYX
-
 /-- Members can always be put if this holds for all one-step extensions. -/
 private theorem PutAt.join (hD : IsFamily (mathiasPoset V) A D) (hX : Cond V t X)
     (h : ∀ k ∈ X, PutAt V T A D x n (code (snoc t k) (tail (snoc t k) X))) :
@@ -95,10 +85,6 @@ private theorem PutAt.join (hD : IsFamily (mathiasPoset V) A D) (hX : Cond V t X
 
 section Definability
 
-private theorem code_mem_pow (ht : t ∈ V) (hX : X ∈ V) :
-    code t X ∈ powersetIn V (finSeqs ZFSet.omega.{u}) :=
-  (mem_powersetIn (finSeqs_mem_of_mem omega_mem)).mpr ⟨code_mem ht hX, ZFSet.sep_subset⟩
-
 private theorem definable_putAt (hT : T ∈ V) (hA : A ∈ V) (hD : D ∈ V) :
     Definable3 V (PutAt V T A D) := by
   have hnr := definable_near hT
@@ -107,13 +93,10 @@ private theorem definable_putAt (hT : T ∈ V) (hA : A ∈ V) (hD : D ∈ V) :
   unfold PutAt
   zfdef [hnr]
 
-private theorem definable_isCode : Definable3 V fun q t X ↦ q = code t X :=
-  definable_eq_code 0 1 2
-
 private theorem definable_lim (hT : T ∈ V) (hA : A ∈ V) (hD : D ∈ V) :
     Definable3 V (Lim V T A D) := by
   have hpu := definable_putAt hT hA hD
-  have hco := definable_isCode (V := V)
+  have hco := definable_code3 (N := V)
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have hI := parts_mem hw
   have hF := powersetIn_mem (finSeqs_mem_of_mem hw)
@@ -123,12 +106,12 @@ private theorem definable_lim (hT : T ∈ V) (hA : A ∈ V) (hD : D ∈ V) :
   refine h.of_iff fun ρ hρ ↦ ?_
   refine forall₂_congr fun n _ ↦ forall₂_congr fun Y _ ↦ imp_congr_right fun _ ↦
     exists_congr fun Z ↦ and_congr_right fun hZ ↦ and_congr_right fun _ ↦ ?_
-  exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, code_mem_pow (hρ 0) (trans hI hZ), rfl, h⟩⟩
+  exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, code_mem_powersetIn (hρ 0) (trans hI hZ), rfl, h⟩⟩
 
 private theorem definable_weak (hT : T ∈ V) (hA : A ∈ V) (hD : D ∈ V) :
     Definable3 V (Weak V T A D) := by
   have hpu := definable_putAt hT hA hD
-  have hco := definable_isCode (V := V)
+  have hco := definable_code3 (N := V)
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have hI := parts_mem hw
   have hF := powersetIn_mem (finSeqs_mem_of_mem hw)
@@ -138,7 +121,7 @@ private theorem definable_weak (hT : T ∈ V) (hA : A ∈ V) (hD : D ∈ V) :
   refine h.of_iff fun ρ hρ ↦ ?_
   refine forall₂_congr fun n _ ↦ exists_congr fun Z ↦ and_congr_right fun hZ ↦
     and_congr_right fun _ ↦ ?_
-  exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, code_mem_pow (hρ 0) (trans hI hZ), rfl, h⟩⟩
+  exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, code_mem_powersetIn (hρ 0) (trans hI hZ), rfl, h⟩⟩
 
 end Definability
 
@@ -199,7 +182,7 @@ private theorem exists_lim_of_snoc (h : IsDenseSystemIn V T) (hcp : IsCompactIn 
   have hXV := hX.mem
   have hl := definable_lim hT hA hD.mem
   have hpu := definable_putAt hT hA hD.mem
-  have hco := definable_isCode (V := V)
+  have hco := definable_code3 (N := V)
   have hPF := powersetIn_mem hF
   have hnb := definable_nb hT
   have hsn : Definable2 V fun k v ↦ v = snoc t k :=
@@ -215,12 +198,12 @@ private theorem exists_lim_of_snoc (h : IsDenseSystemIn V T) (hcp : IsCompactIn 
     obtain ⟨k, hk, hik⟩ := hX.inf.2 i hi'
     obtain ⟨x, hx, hcx, hl⟩ := hi k hk
     exact ⟨k, hX.inf.1 hk, hik, x, hx, hcx, hk, _, (hnode hk).seq, rfl, _,
-      cond_parts (hnode hk), rfl, hl⟩
+      Cond.mem_parts (hnode hk), rfl, hl⟩
   have hxV := trans hW hx
   -- the properties of `k` which give the neighbourhoods of `x`
   let G (n k : ZFSet.{u}) : Prop := ∃ b ∈ aleph1In V, R k b ∧ ∃ m ∈ ZFSet.omega.{u},
     ∀ y ∈ aleph1In V, Nb T b m y → Nb T x n y
-  obtain ⟨Y, hY, hYX, hYG⟩ := exists_diagonal (G := G) (cond_parts hX)
+  obtain ⟨Y, hY, hYX, hYG⟩ := exists_diagonal (G := G) (Cond.mem_parts hX)
     (by unfold G; zfdef [hR, hnb])
     (fun i j hij k ⟨b, hb, hR, m, hm, h'⟩ ↦ ⟨b, hb, hR, m, hm, fun y hy hby ↦
       h.nb_anti hij (h' y hy hby)⟩) fun n i hi ↦ by
@@ -238,7 +221,7 @@ private theorem exists_lim_of_snoc (h : IsDenseSystemIn V T) (hcp : IsCompactIn 
     DefinablePred.of_iff (show Definable2 V fun u Z ↦ ∀ k ∈ W₀, u = snoc t k →
       ∃ q ∈ powersetIn V (finSeqs ZFSet.omega.{u}), q = code u Z ∧ PutAt V T A D x (zfNat n) q
         by zfdef [hsn, hco, hpu]) fun ρ hρ ↦ forall₂_congr fun k _ ↦ imp_congr_right fun _ ↦
-        ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, code_mem_pow (hρ 0) (hρ 1), rfl, h⟩⟩
+        ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, code_mem_powersetIn (hρ 0) (hρ 1), rfl, h⟩⟩
   obtain ⟨B, hB, hBW, hBp⟩ := Mathias.fusion hc₀ hS
     (fun u X Y _ hX hY _ hYX h k hk he ↦ (h k hk he).mono (hX.le_shrink hY hYX))
     fun u Z _ hZ hZW ↦ by
@@ -246,11 +229,11 @@ private theorem exists_lim_of_snoc (h : IsDenseSystemIn V T) (hcp : IsCompactIn 
       · obtain ⟨k, hk, rfl⟩ := he
         obtain ⟨b, -, ⟨-, _, -, rfl, _, -, rfl, hl⟩, m, hm, hbx⟩ :=
           hiG k (hWY (hW₀W hk)) (hbd k hk)
-        obtain ⟨Z', hZ', hZZ, hp⟩ := hl m hm Z (cond_parts hZ)
+        obtain ⟨Z', hZ', hZZ, hp⟩ := hl m hm Z (Cond.mem_parts hZ)
           (hZ.subset_tail fun _ h ↦ hW₀X (hZW h))
-        exact ⟨Z', cond_shrink hZ hZ' hZZ, hZZ, fun _ _ _ ↦ hp.wide hAs hbx⟩
+        exact ⟨Z', Cond.of_mem_parts hZ hZ' hZZ, hZZ, fun _ _ _ ↦ hp.wide hAs hbx⟩
       · exact ⟨Z, hZ, fun _ h ↦ h, fun k hk h ↦ (he ⟨k, hk, h⟩).elim⟩
-  exact ⟨B, cond_parts hB, fun _ h ↦ hW₀W (hBW h), .join hD hB fun k hk ↦
+  exact ⟨B, Cond.mem_parts hB, fun _ h ↦ hW₀W (hBW h), .join hD hB fun k hk ↦
     hBp _ (.step .base hk (hB.above k hk)) k (hBW hk) rfl⟩
 
 /-- **Pure limits.** If the family is unbounded below all conditions, then each condition has a pure
@@ -277,7 +260,7 @@ private theorem exists_lim (h : IsDenseSystemIn V T) (hcp : IsCompactIn V T)
   obtain ⟨B, hB, hBX, hdec⟩ := pure_decision hX (R := Star) (by unfold Star; zfdef [hG])
     (fun t X Y _ _ _ _ hYX h Z hZ hZY ↦ h Z hZ fun _ h ↦ hYX (hZY h))
     fun t X _ hX _ hk Y hY hYX ↦ by
-      have hcY := cond_shrink hX hY hYX
+      have hcY := Cond.of_mem_parts hX hY hYX
       have hYV := hcY.mem
       have htV := trans hF hX.seq
       have hsn : Definable2 V fun k v ↦ v = snoc t k :=
@@ -288,15 +271,15 @@ private theorem exists_lim (h : IsDenseSystemIn V T) (hcp : IsCompactIn V T)
         (fun u X Y _ _ _ _ hYX h k hk he ↦ hGm (h k hk he) hYX) fun u Z _ hZ hZY ↦ by
           by_cases he : ∃ k ∈ Y, u = snoc t k
           · obtain ⟨k, hkY, rfl⟩ := he
-            obtain ⟨Z', hZ', hZZ, hg⟩ := hk k (hYX hkY) Z (cond_parts hZ)
+            obtain ⟨Z', hZ', hZZ, hg⟩ := hk k (hYX hkY) Z (Cond.mem_parts hZ)
               (hZ.subset_tail fun _ h ↦ hYX (hZY h))
-            exact ⟨Z', cond_shrink hZ hZ' hZZ, hZZ, fun _ _ _ ↦ hg⟩
+            exact ⟨Z', Cond.of_mem_parts hZ hZ' hZZ, hZZ, fun _ _ _ ↦ hg⟩
           · exact ⟨Z, hZ, fun _ h ↦ h, fun k hk h ↦ (he ⟨k, hk, h⟩).elim⟩
       obtain ⟨Z, hZ, hZB, hg⟩ := exists_lim_of_snoc h hcp hT hA hAs hD hc hB fun k hk ↦
         hBG _ (.step .base hk (hB.above k hk)) k (hBY hk) rfl
       exact ⟨Z, hZ, fun _ h ↦ hBY (hZB h), hg⟩
   rcases hdec with hs | hno
-  · obtain ⟨Z, hZ, hZB, hg⟩ := hs B (cond_parts hB) fun _ h ↦ h
+  · obtain ⟨Z, hZ, hZB, hg⟩ := hs B (Cond.mem_parts hB) fun _ h ↦ h
     exact ⟨Z, hZ, fun _ h ↦ hBX (hZB h), hg⟩
   · have hBP := code_mem_P hB
     obtain ⟨r, hr, hrB, F, hF, hcF, hrF⟩ := hl _ hBP _ hBP (.refl hBP) c hc
@@ -306,7 +289,8 @@ private theorem exists_lim (h : IsDenseSystemIn V T) (hcp : IsCompactIn V T)
       fun n hn Z hZ hZY ↦ ⟨Z, hZ, fun _ h ↦ h, fun q hq hqZ ↦ ⟨q, hq,
         (mathiasPoset V).le_refl q hq, F, hF, fun y hy ↦ hFx y hy ▸ h.2.1 x hx n hn,
         hD.down hrF (ForcingPoset.Le.trans (poset := mathiasPoset V) hqZ
-          (hX'.le_shrink (cond_shrink hX' hZ fun _ h ↦ hYX (hZY h)) fun _ h ↦ hYX (hZY h)))⟩⟩⟩).elim
+          (hX'.le_shrink (Cond.of_mem_parts hX' hZ fun _ h ↦ hYX (hZY h)) fun _ h ↦
+          hYX (hZY h)))⟩⟩⟩).elim
 
 /-- **Reflection.** The infinite part of a condition can be shrunk inside a countable elementary
 submodel so that a given neighbourhood of a point beyond the submodel is always allowed. -/
@@ -380,7 +364,7 @@ private theorem exists_settled_mathias (h : IsDenseSystemIn V T) (hf : IsHitIn 1
   have hfs := finSets_mem (N := V)
   have hpu := definable_putAt hT hA hD.mem
   have hwk := definable_weak hT hA hD.mem
-  have hco := definable_isCode (V := V)
+  have hco := definable_code3 (N := V)
   -- the tables of limits and of the pairs allowing a neighbourhood
   let E := ZFSet.pairSep (fun z G ↦ ∃ t ∈ finSeqs ZFSet.omega.{u}, ∃ X ∈ parts V ZFSet.omega,
     z = ZFSet.pair t X ∧ ∃ x ∈ aleph1In V, (x ∈ G ∧ ∀ y ∈ G, y = x) ∧ Weak V T A D t X x)
@@ -404,7 +388,7 @@ private theorem exists_settled_mathias (h : IsDenseSystemIn V T) (hf : IsHitIn 1
     refine fun Y hY x hx n hn ↦ pair_mem_pairSep.trans
       ⟨fun ⟨_, _, t', _, x', _, n', _, he, q, _, hq, h⟩ ↦ ?_, fun h ↦ ⟨hY,
         ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.pair_mem_prod.mpr ⟨hx, hn⟩⟩, t, ht, x, hx, n, hn, rfl,
-          _, code_mem_pow (trans hF ht) (trans hI hY), rfl, h⟩⟩
+          _, code_mem_powersetIn (trans hF ht) (trans hI hY), rfl, h⟩⟩
     obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he
     obtain ⟨h2, h3⟩ := ZFSet.pair_inj.mp h2
     rwa [h1, h2, h3, ← hq]
@@ -440,10 +424,10 @@ private theorem exists_settled_mathias (h : IsDenseSystemIn V T) (hf : IsHitIn 1
     · intro h j hj hjt y _ n _ hje
       obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((hxe j _).mp hje)
-      exact ⟨_, code_mem_pow (trans hF hY.seq) hY.mem, rfl, h j ((hdom hY.seq).mp hjt)⟩
+      exact ⟨_, code_mem_powersetIn (trans hF hY.seq) hY.mem, rfl, h j ((hdom hY.seq).mp hjt)⟩
   obtain ⟨B, hB, hBX, hBR⟩ := fusion_in (S := S) (R := R) hX
     (sep_mem_of_definable (by zfdef) (parts_mem hX.mem)) ZFSet.sep_subset
-    (hSm.mpr ⟨cond_parts hX, fun _ h ↦ h, hXK⟩) (fun Y hY n hn ↦ by
+    (hSm.mpr ⟨Cond.mem_parts hX, fun _ h ↦ h, hXK⟩) (fun Y hY n hn ↦ by
       obtain ⟨hY, hYX, hYK⟩ := hSm.mp hY
       let Z := ZFSet.sep (fun k ↦ n ∈ k) Y
       have hZ : Z ∈ K := hK.sep hYK (PureDelta0.mem 1 0) [n] (by simp [hws hn]) fun _ _ ↦ Iff.rfl
@@ -467,7 +451,7 @@ private theorem exists_settled_mathias (h : IsDenseSystemIn V T) (hf : IsHitIn 1
         | succ i ih =>
           obtain ⟨Z, hZ, hZY, hZp⟩ := ih
           obtain ⟨hZi, hZX, hZK⟩ := hSm.mp hZ
-          have hcZ := cond_shrink hc hZi hZY
+          have hcZ := Cond.of_mem_parts hc hZi hZY
           obtain ⟨Z', hZK', hZi', hZZ, hZp'⟩ := exists_putAt hK h hf hT hTK hA hAs hD.mem hEK
             (hEm hc.seq hZi) hCK (hCm hc.seq) hfK hIK (hFs hc.seq) hZK (fun c hcc ↦ by
               obtain ⟨W, hW, hWZ, y, hy, hcy, hly⟩ :=
@@ -478,10 +462,10 @@ private theorem exists_settled_mathias (h : IsDenseSystemIn V T) (hf : IsHitIn 1
           refine ⟨Z', hSm.mpr ⟨hZi', fun _ h ↦ hZX (hZZ h), hZK'⟩, fun _ h ↦ hZY (hZZ h),
             fun j hj ↦ ?_⟩
           rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
-          · exact (hZp j hj).mono (hcZ.le_shrink (cond_shrink hcZ hZi' hZZ) hZZ)
+          · exact (hZp j hj).mono (hcZ.le_shrink (Cond.of_mem_parts hcZ hZi' hZZ) hZZ)
           · exact hZp'
       obtain ⟨Z, hZ, hZY, hZp⟩ := key l
-      exact ⟨Z, hZ, hZY, (hRi (cond_shrink hc (hSm.mp hZ).1 hZY)).mpr fun j hj ↦
+      exact ⟨Z, hZ, hZY, (hRi (Cond.of_mem_parts hc (hSm.mp hZ).1 hZY)).mpr fun j hj ↦
         hZp j (zfNat_mem_iff.mp (htl ▸ hj))⟩
   refine ⟨code s B, hX.le_shrink hB hBX, β, hβ, fun a ha hβa n hn r hr hrB ↦ ?_⟩
   obtain ⟨j, hj⟩ := hcl a ha hβa n hn

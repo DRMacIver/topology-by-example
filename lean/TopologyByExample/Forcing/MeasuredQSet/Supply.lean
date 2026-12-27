@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.MeasuredQSet.Families
 public import TopologyByExample.Forcing.MeasuredQSet.Sequence
 public import TopologyByExample.Forcing.PointKept.Sequence
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.CreatureQSet.Proper
 
 /-!
@@ -44,7 +46,7 @@ def IsRow (P : ForcingPoset V) (e : ℕ) (G : ZFSet.{u}) : Prop :=
 
 /-- The value at the place `m` of the name with the table `G` is decided at the level `e`. -/
 def DecidesVal (S G : ZFSet.{u}) (m e : ℕ) : Prop := ∀ v ∈ S, lh v = e →
-  ∃ x ∈ ZFSet.omega.{u}, ZFSet.pair (cone S v) (ZFSet.pair (zfNat m) x) ∈ G
+  ∃ x ∈ ZFSet.omega.{u}, ZFSet.pair (subtreeAt S v) (ZFSet.pair (zfNat m) x) ∈ G
 
 /-- The members of a row are tests. -/
 theorem IsRow.exists_test {P : ForcingPoset V} (h : IsRow P e G) {p x : ZFSet.{u}}
@@ -139,7 +141,7 @@ def DecNat (E : Env.{u}) (S G : ZFSet.{u}) : Prop := ∀ m ∈ ZFSet.omega.{u}, 
 /-- The formula for decisions. -/
 theorem decNat_iff (hMV : M ⊆ V) (hv : D.Valid V) (hS : S ∈ D.conds V T Y) :
     DecNat (env D V T Y H) S G ↔ ∀ m, ∃ k, DecidesVal S G m k := by
-  have hs : S ⊆ Seqs := fun _ h ↦ full_sub (((mem_conds_of_valid hMV hv).mp hS).2.sub h)
+  have hs : S ⊆ natSeqs := fun _ h ↦ full_sub (((mem_conds_of_valid hMV hv).mp hS).2.sub h)
   have key (m k : ℕ) : (∀ v ∈ S, ZFSet.pair v (zfNat k) ∈ lengths.{u} → ∃ x ∈ ZFSet.omega.{u},
       ∃ c ∈ (env D V T Y H).C, Env.IsCone S v c ∧ ZFSet.pair c (ZFSet.pair (zfNat m) x) ∈ G) ↔
         DecidesVal S G m k := by
@@ -235,10 +237,10 @@ theorem exists_steps (h : Setting D V T Y H θ N l) {b : ZFSet.{u}} (hS : S ∈ 
         exact ⟨q, hqC, fun _ ↦ (hiff hqC).mpr ⟨hqs, hqd⟩⟩
       · exact ⟨S, hSc, fun h' ↦ (hLl (zfNat_subset_iff.mp fun _ h ↦ h' _ h)).elim⟩
   have hFF := isFunction_of_isFunc hFf
-  obtain ⟨f, hf, hfs, hfc⟩ := exists_mem_model hN.model (prod_mem_submodel hN.model hω hC)
+  obtain ⟨f, hf, hfs, hfc⟩ := exists_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hω hC)
     (R := fun f ↦ (∀ q ∈ f, q ∈ ZFSet.prod ZFSet.omega (D.conds V T Y)) ∧
       Chooses (env D V T Y H) S b (zfNat n) (zfNat l₀) G f)
-    (.and (by have := prod_mem_submodel hN.model hω hC; bdef hne)
+    (.and (by have := PPointLimit.Model.prod_mem hN.model hω hC; bdef hne)
       (bdef_chooses h.env hne hS hb (hN.nat n) (hN.nat l₀) hG)) hF hFf.1
     ⟨fun q hq ↦ hFf.1 hq, fun L hL ↦ ⟨_, apply_mem_codomain hFf hL,
       pair_apply_mem hFF ((dom_eq_of_isFunc hFf).symm ▸ hL),
@@ -271,7 +273,7 @@ theorem supply (h : Setting D V T Y H θ N l) {e : ℕ → ℕ}
     have hts (L : ℕ) : tset (fun u ↦ node u ∈ s L) = s L :=
       tset_node fun _ h ↦ full_sub ((hsc L).sub h)
     have hPN : ZFSet.prod ZFSet.omega (D.conds V T Y) ∈ N :=
-      prod_mem_submodel hN.model hN.omega hC
+      PPointLimit.Model.prod_mem hN.model hN.omega hC
     obtain ⟨g, hg⟩ := family_const hN (B := insert (K n) ∅) (by
       exact elemSubmodel_insert_mem hN.model.mem hN.model.regular hN.model.omega
         hN.model.elem.2.2 (hd.K_mem n) h.env.empty) (hd.K_mem n) (ZFSet.mem_insert _ _)

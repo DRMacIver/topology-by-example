@@ -73,8 +73,8 @@ theorem lists_iff (hmv : M ⊆ V) (hc : Scales M C K) :
       E he.test ((array_iff hβ he.test).mpr he)
     exact ⟨L, (sized_iff (hγ.mono hmv) hl).mp hs, hh⟩
   · intro h γ hγ β hβ E he ha
-    obtain ⟨c, hw⟩ := width_of_mem (hc.widths_sub hγ)
-    obtain ⟨b, hb⟩ := width_of_mem (hc.sizes_sub hβ)
+    obtain ⟨c, hw⟩ := exists_width_of_mem (hc.widths_sub hγ)
+    obtain ⟨b, hb⟩ := exists_width_of_mem (hc.sizes_sub hβ)
     obtain ⟨L, hl, hh⟩ := h c ((hc.widths.iff hw).mp hγ) b ((hc.sizes.iff hb).mp hβ) E
       ((array_iff hb he).mp ha)
     exact ⟨L, hl.mem, (sized_iff (hw.mono hmv) hl.mem).mpr hl, hh⟩

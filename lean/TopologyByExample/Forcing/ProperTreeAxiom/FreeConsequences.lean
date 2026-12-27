@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Consistent
 public import TopologyByExample.Forcing.SequentialModels.FarRelation
+public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 public import TopologyByExample.Theorems.QSetExtent
 import TopologyByExample.Forcing.ProperTreeAxiom.FreeSequences
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
@@ -52,7 +53,7 @@ theorem SetTheory.ProperTreeAxiom.seqCompactSpace (h : SetTheory.ProperTreeAxiom
 /-- The proper forcing axiom for a Souslin tree gives an uncountable `Q`-set. -/
 theorem SetTheory.ProperTreeAxiom.existsQSet (h : SetTheory.ProperTreeAxiom) :
     ∃ Q : Set (ℕ → Bool), ¬ Q.Countable ∧ IsQSubset Q := by
-  obtain ⟨φ, hφ, hs⟩ := ExistsQSetIn.exists_sentence
+  obtain ⟨φ, hφ, hs⟩ := UniverseProfile.existsQSet_sentence
   exact existsQSetIn_univ_iff.mp <| (hs Set.univ).mp <|
     satisfies_univ_imp_of_forall_ctm (φ := properTreeSentence) (ψ := φ)
       isSentence_properTreeSentence hφ

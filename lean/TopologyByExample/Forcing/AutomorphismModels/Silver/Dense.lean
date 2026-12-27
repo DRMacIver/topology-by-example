@@ -246,7 +246,7 @@ theorem exists_locallyInduced_stage (hAll : ProperIteration.AllPic S) (hCH : CHI
       obtain ⟨t', -, Φ', -, w', -, c', -, h9, -, h10⟩ := h7 H hH hHK
       obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp (h9.symm.trans ht)
       have h11 : apply (val H f) (st A) = b := apply_eq_of_mem (isFunction_of_isFunc h5) h10
-      rw [hof hA, ofFun, mapOf, apply_eq_of_mem (isFunction_of_isFunc hF) h8, h11]
+      rw [hof hA, ofFun, ofFun, apply_eq_of_mem (isFunction_of_isFunc hF) h8, h11]
       simp [AlmostEq, symmDiff_self]) hd hdi
   exact ⟨B, g, hB, hBd, hBi, hg, hgi.1, fun e he heB ↦ by
     rw [image_eq_img]

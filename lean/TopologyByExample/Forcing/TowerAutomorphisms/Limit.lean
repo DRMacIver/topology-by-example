@@ -41,25 +41,6 @@ variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {K : Set ZFSet.{u}} {β η μ
   ZFSet.IsFunc (zfNat J) (ZFSet.sUnion D.X) g ∧ ∀ x ∈ ZFSet.sUnion D.X,
     (∃ l ∈ zfNat.{u} J, ZFSet.pair l x ∈ g) ↔ x ∈ low (D.pr η (apply q η)) β
 
-/-- Finitely many members of an ultrafilter contain a common member of it. -/
-theorem _root_.TopologyByExample.IndependentSplitting.IsUltrafilterIn.exists_subset
-    {V : Set ZFSet.{u}} [TransitiveModel V] (hU : IsUltrafilterIn V U) {ι : Type*} {S : Set ι}
-    (hS : S.Finite) {Y : ι → ZFSet.{u}} (h : ∀ s ∈ S, Y s ∈ U) :
-    ∃ X ∈ U, ∀ s ∈ S, X ⊆ Y s := by
-  induction S, hS using Set.Finite.induction_on with
-  | empty =>
-    have hω : ZFSet.omega.{u} ∈ V := omega_mem
-    rcases hU.ultra _ hω fun _ h ↦ h with h | h
-    · exact ⟨_, h, fun _ h ↦ h.elim⟩
-    · obtain ⟨j, -, -, hj⟩ := hU.often _ h ∅ ZFSet.omega_zero
-      exact ((ZFSet.mem_sdiff.mp hj).2 (ZFSet.mem_sdiff.mp hj).1).elim
-  | @insert a S _ _ ih =>
-    obtain ⟨X, hX, h1⟩ := ih fun s hs ↦ h s (.inr hs)
-    refine ⟨_, hU.inter X hX _ (h a (.inl rfl)), fun s hs x hx ↦ ?_⟩
-    obtain ⟨h2, h3⟩ := ZFSet.mem_inter.mp hx
-    rcases hs with rfl | hs
-    exacts [h3, h1 s hs h2]
-
 /-- Sequences of sets of natural numbers have limits along an ultrafilter. -/
 theorem exists_limits {V : Set ZFSet.{u}} [TransitiveModel V] (hU : IsUltrafilterIn V U)
     {R : ZFSet.{u}} (hR : R ∈ V) : ∃ C : ℕ → ZFSet.{u}, (∀ l, C l ∈ V) ∧ ∀ J n : ℕ,

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cichon.Preparation.Names
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Topology.ClopenBox
+public import TopologyByExample.Forcing.Random.FairCoin
 
 /-!
 # A tail estimate for the clopen codes of null sets
@@ -30,15 +31,8 @@ namespace TopologyByExample.Forcing.Preparation.Random
 /-- Cantor space. -/
 abbrev Bits := ℕ → Bool
 
-/-- A fair coin on a single coordinate. -/
-def coin : Measure Bool := Measure.uniformOfFinset Finset.univ
-
-instance : IsProbabilityMeasure coin := by
-  refine ⟨?_⟩
-  simp [coin, Measure.uniformOfFinset_apply, ENNReal.div_self]
-
 /-- The law of independent fair coin tosses. -/
-def μ : Measure Bits := Measure.infinitePi fun _ ↦ coin
+def μ : Measure Bits := Measure.infinitePi fun _ ↦ fairCoin
 
 instance : IsProbabilityMeasure μ := by
   unfold μ
@@ -62,8 +56,8 @@ theorem word_measure {n : ℕ} (v : Fin n → Bool) :
     change w k = a k
     rw [show a k = v ⟨k, hkn⟩ from dite_eq_left hkn]
     exact congrFun hw ⟨k, hkn⟩
-  have hcoin (k : ℕ) : coin {a k} = 2⁻¹ := by
-    simp [coin, Measure.uniformOfFinset_apply_singleton]
+  have hcoin (k : ℕ) : fairCoin {a k} = 2⁻¹ := by
+    simp [fairCoin, Measure.uniformOfFinset_apply_singleton]
   have he := Set.Subset.antisymm hsub (by
     intro w hw
     funext j

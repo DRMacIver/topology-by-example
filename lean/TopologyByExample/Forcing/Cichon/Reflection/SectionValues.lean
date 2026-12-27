@@ -38,11 +38,11 @@ def SectionValues (N : Set ZFSet.{u}) (v : Fin 10 → ZFSet.{u}) : Prop :=
   FirstUncountable N (v 0) ∧
   ((nullProblem N).inclusion N).dual.Minimum N (v 1) ∧
   (nullProblem N).swap.Minimum N (v 2) ∧
-  MinimumIn N (fun x y => ¬ Dominated y x) (v 3) ∧
+  MinimumIn N (fun x y => ¬ BooleanCategory.Order.Dom y x) (v 3) ∧
   ((meagreProblem N).inclusion N).dual.Minimum N (v 3) ∧
   (meagreProblem N).neg.Minimum N (v 4) ∧
   (meagreProblem N).swap.Minimum N (v 5) ∧
-  MinimumIn N Dominated (v 6) ∧
+  MinimumIn N BooleanCategory.Order.Dom (v 6) ∧
   ((meagreProblem N).inclusion N).Minimum N (v 6) ∧
   (nullProblem N).neg.Minimum N (v 7) ∧
   ((nullProblem N).inclusion N).Minimum N (v 8) ∧

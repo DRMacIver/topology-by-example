@@ -78,7 +78,7 @@ theorem realizes : ∃ Q : ForcingPoset s.world.carrier, ∃ D, s.board.Realizes
 theorem trace_iff (ha : a ∈ s.I) (K g : ZFSet.{u}) :
     Trace (s.old ha) K g ↔ Trace (Λ.order (s.local_gen ha)) K g := by
   have ht (V : Set ZFSet.{u}) [TransitiveModel V] (P : ForcingPoset V)
-      (hw : V ⊆ (Λ.world s.hg).carrier) : Trace (later P hw) K g ↔ Trace P K g :=
+      (hw : V ⊆ (Λ.world s.hg).carrier) : Trace (P.over hw) K g ↔ Trace P K g :=
     ⟨fun h ↦ ⟨h.sub, h.up, h.meets⟩, fun h ↦ h.later hw⟩
   rw [← ht _ (s.old ha) ((Λ.cut s.hσ s.hi s.le).extension s.G), ← s.unchanged ha]
   unfold far
@@ -88,7 +88,7 @@ theorem trace_iff (ha : a ∈ s.I) (K g : ZFSet.{u}) :
 /-- The event is computed identically in each reading. -/
 theorem event_eq (ha : a ∈ s.I) (T g : ZFSet.{u}) :
     event (s.old ha) T g = event (Λ.order (s.local_gen ha)) T g := by
-  change event (later (V := s.world.carrier) (W := (Λ.world s.hg).carrier) (s.old ha)
+  change event (ForcingPoset.over (V := s.world.carrier) (W := (Λ.world s.hg).carrier) (s.old ha)
     ((Λ.cut s.hσ s.hi s.le).extension s.G)) T g = _
   rw [← s.unchanged ha]
   unfold far

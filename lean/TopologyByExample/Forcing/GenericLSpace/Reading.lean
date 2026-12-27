@@ -81,11 +81,6 @@ structure IsExhaustion (N : Set ZFSet.{u}) [TransitiveModel N] (F e : ZFSet.{u})
   finite : ∀ m ∈ ZFSet.omega, {x | ZFSet.pair m x ∈ F}.Finite
 
 open PureDelta0 in
-private theorem same_def (S d n d' n' x : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    Same (ρ S) (ρ d) (ρ n) (ρ d') (ρ n') (ρ x)) :=
-  (delta0_tr S d n x).iff (delta0_tr S d' n' x)
-
-open PureDelta0 in
 /-- Fitting a task is a bounded formula. -/
 theorem delta0_fits (S o w F e d a K m : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     Fits (ρ S) (ρ o) (ρ w) (ρ F) (ρ e) (ρ d) (ρ a) (ρ K) (ρ m)) :=

@@ -30,7 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.DiamondModels
 
 open TransitiveModel PPointLimit LaverHitting.Successor Unpredictable
-open RandomGuess (Has prod_in)
+open RandomGuess (Has)
 open PartitionForcing (stage_zero)
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {b c d γ θ N : ZFSet.{u}}

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.ProperTreeAxiom.Principle
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.ProperTreeAxiom.Combinatorial
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.PFA
@@ -32,7 +33,7 @@ open SuslinLine SetTheory
 theorem keepsTreeIn_univ_iff {Q : ForcingPoset (Set.univ : Set ZFSet.{0})} {W : ZFSet.{0}}
     {B : BinarySouslinTree} {f : B.Node → ZFSet.{0}} (hf : IsTreeCode B W f) :
     KeepsTreeIn (Set.univ : Set ZFSet.{0}) Q.P Q.le W ↔ KeepsTree B Q.Conditions := by
-  have comp {p q : Q.Conditions} : CompatIn Q.P Q.le p.val q.val ↔ Compatible p q :=
+  have comp {p q : Q.Conditions} : Meets Q.P Q.le p.val q.val ↔ Compatible p q :=
     ⟨fun ⟨r, hr, h, h'⟩ ↦ ⟨⟨r, hr⟩, h, h'⟩, fun ⟨r, h, h'⟩ ↦ ⟨r.val, r.property, h, h'⟩⟩
   constructor
   · intro h A hA p

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Iterate
+public import TopologyByExample.Forcing.BoundedQSet.Realised
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
 public import TopologyByExample.Forcing.PartitionForcing.Cardinals
 public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
@@ -125,24 +126,6 @@ theorem exists_qSet_unsplit_free :
       (hT.toIsLocalizing.small_conditions hb hCH) hG⟩
 
 /-! ### Small dominating number -/
-
-/-- The uniformity of the meagre ideal after an iteration in which all iterands have the slalom
-property, or in which the reals of earlier models become meagre at arbitrarily late stages. -/
-private theorem uniformity_iff {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S)
-    (hCH : CHIn M.carrier) (n : Bool)
-    (h : if n then Cofinally S MakesMeagre else
-      ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
-        (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K) H
-        (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
-        Slalom (M.extend _ hK).carrier ((M.extend _ hK).extend _ hH).carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
-    n ↔ ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier := by
-  cases n
-  · have hs := slalom_iteration_of_proper hAll.proper h _ (ZFSet.mem_insert _ _) G hG
-    exact iff_of_false Bool.false_ne_true (not_not_intro (hs.meagreUniformityEqAleph1In
-      (subset_genericExtension _ hG.one_mem) hCH
-      (proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert _ _)) hG)))
-  · exact iff_of_true rfl (hAll.not_meagreUniformity hCH hG h)
 
 /-- **Free sequences with an uncountable `Q`-set and `𝔡 = ℵ₁`, without partitions.** The model has
 no Souslin trees. The argument says whether `non(ℳ) > ℵ₁`. -/

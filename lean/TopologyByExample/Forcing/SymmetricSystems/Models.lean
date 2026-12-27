@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.SymmetricSystems.ModelSystem
 public import TopologyByExample.Forcing.SymmetricSystems.Sys
 import TopologyByExample.Forcing.Cardinals.Finite
@@ -42,7 +43,7 @@ structure IsModel (E : Sys V) (M : ZFSet.{u}) : Prop where
   /-- It belongs to the ground model. -/
   mem : M ∈ V
   /-- It consists of members of `H(ℵ₂)`. -/
-  sub : M ⊆ hered V
+  sub : M ⊆ PartitionForcing.Small V
   /-- It is countable. -/
   countable : IsCountableIn V M
   /-- It contains the natural numbers. -/
@@ -56,7 +57,7 @@ variable (hM : IsModel E M)
 
 include hM
 
-theorem mem_hered : M ∈ hered V := hered_of_countable hM.mem hM.sub hM.countable
+theorem mem_hered : M ∈ PartitionForcing.Small V := hered_of_countable hM.mem hM.sub hM.countable
 
 theorem empty_mem : ∅ ∈ M := hM.nat 0
 

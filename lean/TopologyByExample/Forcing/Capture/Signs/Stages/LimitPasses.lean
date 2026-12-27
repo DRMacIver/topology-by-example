@@ -164,7 +164,7 @@ theorem BookModel.passing_of_rows (b : BookModel hj s L a)
   intro v hv hb E hE t ht r p hp
   have hjo := isOrdinal_aleph2In.mem hj
   have hK := a.hK.toElemModel
-  have hiK := a.ground_sub hi
+  have hiK := a.ground hi
   have hI := b.stage hi hij I
   have hm : (widePlan hg hjo).Master θ a.K a.t := a.master hjo
   have hS := L.steps.base.mem_S
@@ -233,7 +233,7 @@ theorem BookModel.row_passes (b : BookModel hj s L a)
   have hjo := isOrdinal_aleph2In.mem hj
   have hij : i ⊆ j := fun _ h ↦ hk (hik h)
   have hK := a.hK.toElemModel
-  have hiK := a.ground_sub hi
+  have hiK := a.ground hi
   have hI := b.stage hi hij I
   have hS := L.steps.base.mem_S
   have hsafe : Safe I := (L.steps.kept _ I hij).safe
@@ -273,7 +273,7 @@ theorem BookModel.covered_rows {Ξ : ZFSet.{u}} (b : BookModel hj s L a)
   have hK := a.hK.toElemModel
   have hS := L.steps.base.mem_S
   have hJ := b.stage hl.1 hlj J
-  have hlK := a.ground_sub hl.1
+  have hlK := a.ground hl.1
   have hsafe : Safe J := (L.steps.kept _ J hlj).safe
   have hcodes := (R.projected _ J (ZFSet.empty_subset _) hl.2
     (L.plan.projection J J₀ (ZFSet.empty_subset _) hl.2 hk)).output
@@ -283,7 +283,7 @@ theorem BookModel.covered_rows {Ξ : ZFSet.{u}} (b : BookModel hj s L a)
   obtain ⟨hcut, U, V, hU, hV, hcov⟩ := hΞ J hil hlj hlim hc'.labels.code hc'.table.toCode
     (CaptureProjection.bounded hsafe.ccc hbasis (hc'.labels.named L.steps.base L.steps.sections))
     (CaptureProjection.bounded hsafe.ccc hbasis hc'.table)
-  have hx := hK.lookup hΞK (hK.pair (a.ground_sub hi.1) (hK.pair hlK (hK.pair hA' hF')))
+  have hx := hK.lookup hΞK (hK.pair (a.ground hi.1) (hK.pair hlK (hK.pair hA' hF')))
   refine ⟨_, hcut, fun n hn ↦ ?_, ?_⟩
   · have hn' := hcut.inside n hn
     exact ⟨(a.inter_ground _).mp ⟨hK.lookup hx (hK.omega_sub hn), trans hjM (hlj hn')⟩,

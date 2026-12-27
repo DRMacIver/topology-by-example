@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedLocalization.Internal
 public import TopologyByExample.Forcing.Laver.Iteration
 public import TopologyByExample.Forcing.Mathias.Spec
+public import TopologyByExample.Forcing.MillerModels.IterationApproximation
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
 public import TopologyByExample.Forcing.Principles.Miller
 public import TopologyByExample.Forcing.Principles.SmallHitting
@@ -71,14 +72,8 @@ end Transfer
 
 variable {M : CTM.{u}}
 
-theorem laver_grouping : Supplies (laverIterSpec M) AddsGrouping :=
-  supplies_laver.mono fun N _ h ↦ h ▸ addsGrouping_laver N
-
 theorem mathias_grouping : Supplies (mathiasIterSpec M) AddsGrouping :=
   supplies_mathias.mono fun N _ h ↦ h ▸ addsGrouping_mathias N
-
-private theorem miller_grouping : Supplies (millerIterSpec M) AddsGrouping :=
-  supplies_miller.mono fun N _ h ↦ h ▸ addsGrouping_miller N
 
 private theorem bigFamilies_grouping : Supplies (FilterMiller.iterSpec M) AddsGrouping :=
   FilterMiller.supplies_fmPoset.mono fun N _ h ↦ h ▸ addsGrouping_fmPoset N
@@ -105,7 +100,7 @@ theorem exists_laver_tree_grouping (power : Bool) :
   exact ⟨N, h, hN.continuumEqAleph2In hc,
     hN.boundedLocalizationIn (boundedLocalizationIn_laver hM.ch hG),
     (hN.millerGroupingIn_iff hc).mpr
-      (allPic_laver.millerGroupingIn hM.ch laver_grouping.atLimits hG),
+      (allPic_laver.millerGroupingIn hM.ch supplies_laver_addsGrouping.atLimits hG),
     (hN.smallHittingIn_iff hc).mpr (smallHittingIn_laver M hM.ch hG)⟩
 
 /-- `𝔰 = cov(ℳ) = ℵ₁ < 𝔟` and Borel's conjecture, with no Souslin tree, `𝔠 = ℵ₂`, bounded
@@ -119,7 +114,8 @@ theorem exists_laver_noTree_grouping (power : Bool) :
     supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver
   exact ⟨N, h, hN.continuumEqAleph2In hc, hN.boundedLocalizationIn
     (boundedLocalizationIn_alternate_treePoset _ _ hM.ch hA supplies_laver_hasLaverProperty hG),
-    (hN.millerGroupingIn_iff hc).mpr (souslinFree_millerGroupingIn hM.ch hA laver_grouping hG)⟩
+    (hN.millerGroupingIn_iff hc).mpr
+    (souslinFree_millerGroupingIn hM.ch hA supplies_laver_addsGrouping hG)⟩
 
 /-! ### Mathias forcing -/
 
@@ -172,7 +168,8 @@ theorem exists_miller_noTree_grouping (power : Bool) :
     (boundedLocalizationIn_alternate_treePoset _ _ hM.ch hA supplies_miller_hasLaverProperty hG),
     hN.millerReapingIn_iff.mpr
       (souslinFree_reaping hM.ch hA miller_preservesPPoints hG),
-    (hN.millerGroupingIn_iff hc).mpr (souslinFree_millerGroupingIn hM.ch hA miller_grouping hG)⟩
+    (hN.millerGroupingIn_iff hc).mpr
+    (souslinFree_millerGroupingIn hM.ch hA supplies_miller_addsGrouping hG)⟩
 
 /-! ### Forcing with big families -/
 

@@ -43,12 +43,6 @@ variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
 theorem fin_iff (ha : a ∈ V) : O ∈ finSubsetsIn V a ↔ Small a O :=
   (mem_finSubsetsIn_iff ha).trans and_comm
 
-/-- The finite subsets of a countable set are countable. -/
-theorem fin_countable (ha : a ∈ V) (hc : IsCountableIn V a) :
-    IsCountableIn V (finSubsetsIn V a) :=
-  hasInjectionIn_finSubsetsIn ha omega_mem (isCardinalIn_alephNatIn 0)
-    (fun _ h ↦ h) hc
-
 /-- The set of all possible pairs of levels and finite label sets. -/
 def pool (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
   ZFSet.prod ZFSet.omega (finSubsetsIn V ZFSet.omega)
@@ -59,7 +53,7 @@ theorem pool_mem : pool V ∈ V := prod_mem omega_mem (finSubsetsIn_mem omega_me
 /-- The pool is countable. -/
 theorem pool_countable : IsCountableIn V (pool V) :=
   isCountableIn_prod omega_mem (finSubsetsIn_mem omega_mem)
-    isCountableIn_omega (fin_countable omega_mem isCountableIn_omega)
+    isCountableIn_omega (isCountableIn_finSubsetsIn omega_mem isCountableIn_omega)
 
 /-- Finite sets of numbers are configurations. -/
 theorem fin_sub (V : Set ZFSet.{u}) [TransitiveModel V] (h : Domain S) :

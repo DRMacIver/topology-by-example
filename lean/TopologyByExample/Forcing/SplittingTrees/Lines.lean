@@ -35,7 +35,6 @@ namespace TopologyByExample.SplittingTrees
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller Forcing.PartitionTight
 open Forcing.PPointLimit
-open Forcing.ProperIteration (prod_mem_submodel)
 
 variable {M : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V] (hV : M.carrier ⊆ V)
   {c d p q t z : ZFSet.{u}} {n : ℕ}
@@ -242,8 +241,8 @@ theorem preservesLines_split {W : CTM.{u}} (hW : M.carrier ⊆ W.carrier) {C Ω 
   have hω := A.omega
   obtain ⟨h1, h2⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 (hX θ N A hXN)
   obtain ⟨h2, h3⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h2
-  have hPQ := prod_mem_submodel hm hP hP
-  have hPP := prod_mem_submodel hm hω hPQ
+  have hPQ := Model.prod_mem hm hP hP
+  have hPP := Model.prod_mem hm hω hPQ
   refine ⟨?_, sep_mem_model hm hPP (by bdef hne), hω, fun t ht ↦
     elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 hne ht⟩
   unfold orders Keeps Srv

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Properties
+public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 public import TopologyByExample.Theorems.QSetExtent
 import TopologyByExample.Forcing.Principles.CantorTrees
 import TopologyByExample.Forcing.Principles.Sentences
@@ -58,31 +59,6 @@ private theorem statement_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ �
               (.ex ((PureDelta0.mem 0 2).toPureFormula.and (follows_def 7 5 1 0)))).and
             (.imp (.ex ((PureDelta0.mem 0 2).toPureFormula.and (follows_def 7 5 1 0)))
               (PureDelta0.mem 0 2).toPureFormula)))))))))))
-
-/-- A closed sentence says in every transitive model that there is an uncountable `Q`-set. -/
-theorem ExistsQSetIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ (M : Set ZFSet.{0}) [TransitiveModel M], Satisfies M φ ↔ ExistsQSetIn M := by
-  obtain ⟨φ, h, hφ⟩ := PureFormula.exists_sentence_aleph1 statement_def
-  refine ⟨φ, h, fun M _ ↦ (hφ M).trans ?_⟩
-  have h2 : zfNat 2 ∈ M := trans omega_mem (zfNat_mem_omega 2)
-  have hf {x Y : ZFSet.{0}} : Follows M ZFSet.omega (zfNat 2) x Y ↔ InTreeBody x Y :=
-    ⟨fun h s hs ↦ h s (trans rndBinSeqs_mem hs) (mem_finSeqs.mp hs),
-      fun h s _ hs ↦ h s (mem_finSeqs.mpr hs)⟩
-  constructor
-  · rintro ⟨_, -, rfl, X, hX, hc, hXf, hQ⟩
-    refine ⟨X, hX, hc, fun x hx ↦ (mem_funsIn omega_mem h2).mpr ⟨trans hX hx, hXf x hx⟩,
-      fun A hA hAX ↦ ?_⟩
-    obtain ⟨F, hF, hFc, h⟩ := hQ A hA hAX
-    simp only [hf] at h
-    exact ⟨F, hF, hFc, fun x hx ↦ ⟨fun hx' ↦ let ⟨Y, _, hY⟩ := (h x hx).1 hx'; ⟨Y, hY⟩,
-      fun ⟨Y, hY, hx'⟩ ↦ (h x hx).2 ⟨Y, trans hF hY, hY, hx'⟩⟩⟩
-  · rintro ⟨X, hX, hc, hXf, hQ⟩
-    refine ⟨_, h2, rfl, X, hX, hc, fun x hx ↦ ((mem_funsIn omega_mem h2).mp (hXf hx)).2,
-      fun A hA hAX ↦ ?_⟩
-    obtain ⟨F, hF, hFc, h⟩ := hQ A hA hAX
-    simp only [hf]
-    exact ⟨F, hF, hFc, fun x hx ↦ ⟨fun hx' ↦ let ⟨Y, hY, h'⟩ := (h x hx).1 hx';
-      ⟨Y, trans hF hY, hY, h'⟩, fun ⟨Y, _, hY⟩ ↦ (h x hx).2 ⟨Y, hY⟩⟩⟩
 
 /-! ### The universe -/
 
@@ -150,7 +126,7 @@ private theorem isQSetIn_iff {Q : Set (ℕ → Bool)} :
 /-- A sentence says that there is no uncountable `Q`-set. -/
 theorem not_existsQSetIn_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ (K : Set ZFSet.{0}) [TransitiveModel K], Satisfies K φ ↔ ¬ ExistsQSetIn K := by
-  obtain ⟨φ, hs, hφ⟩ := ExistsQSetIn.exists_sentence
+  obtain ⟨φ, hs, hφ⟩ := UniverseProfile.existsQSet_sentence
   exact ⟨.not φ, hs, fun K _ ↦ not_congr (hφ K)⟩
 
 /-- In the universe of all sets the internal statement says that Cantor space has an uncountable

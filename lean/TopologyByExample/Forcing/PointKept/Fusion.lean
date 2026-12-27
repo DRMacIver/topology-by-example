@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PointKept.Choose
 public import TopologyByExample.Forcing.PointKept.Limit
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # The limit of a run
@@ -133,11 +134,11 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [Transitive
 
 /-- **Arithmetical sets of lists of numbers give sets of finite sequences.** -/
 theorem exists_nodeSet (hN : ArithModel V θ N) {P : List ℕ → Prop} (hP : Ar (reals V) P) :
-    ∃ q ∈ V, q ⊆ Seqs.{u} ∧ ∀ u, node u ∈ q ↔ P u := by
+    ∃ q ∈ V, q ⊆ natSeqs.{u} ∧ ∀ u, node u ∈ q ↔ P u := by
   have h𝒩 := hN.arithClosed
   have h𝒱 := arithClosed_reals (V := V)
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hF : Seqs.{u} ∈ V := finSeqs_mem_of_mem hω
+  have hF : natSeqs.{u} ∈ V := finSeqs_mem_of_mem hω
   obtain ⟨ψ, hψ, hψi⟩ := exists_rel_model hN (R := fun n i v ↦ ∃ l : List ℕ,
     encode l = n ∧ l[i]? = some v) (by arith h𝒩)
   have hψV := hN.model.trans hψ
@@ -152,7 +153,7 @@ theorem exists_nodeSet (hN : ArithModel V θ N) {P : List ℕ → Prop} (hP : Ar
     exact ⟨fun ⟨l, h1, h2⟩ ↦ encode_injective h1 ▸ h2, fun h ↦ ⟨u, rfl, h⟩⟩
   refine ⟨ZFSet.sep (fun t ↦ ∃ n ∈ natSet.{u} {n | ∃ u, encode u = n ∧ P u},
     ∀ i ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u}, ZFSet.pair n (ZFSet.pair i v) ∈ ψ ↔
-      ZFSet.pair i v ∈ t) Seqs, sep_mem_of_definable (by zfdef) hF, ZFSet.sep_subset, fun u ↦ ?_⟩
+      ZFSet.pair i v ∈ t) natSeqs, sep_mem_of_definable (by zfdef) hF, ZFSet.sep_subset, fun u ↦ ?_⟩
   rw [ZFSet.mem_sep, and_iff_right (node_mem u)]
   constructor
   · rintro ⟨n, hn, h1⟩

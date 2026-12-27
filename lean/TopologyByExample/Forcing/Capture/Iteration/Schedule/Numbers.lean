@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Early
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Jobs
+public import TopologyByExample.Forcing.Cardinals.SmallSets
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
@@ -51,9 +53,9 @@ theorem Built.not_bounding (B : C.Built R Z d f C.κ)
     (hG : IsGeneric B.iter.poset G) :
     ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier := by
   rintro ⟨A, hA, ha, hsub, hu⟩
-  have hs : ∀ x ∈ A, x ⊆ speeds := fun _ h ↦ (mem_omegaFunsIn.mp (hsub h)).2.1
-  obtain ⟨j, hj, hh⟩ := B.iter.appears_family hκ (B.iter.ccc hc) hG speeds_mem
-    (small_of_countable speeds_mem speeds_countable) hA hs ha
+  have hs : ∀ x ∈ A, x ⊆ natPairs := fun _ h ↦ (mem_omegaFunsIn.mp (hsub h)).2.1
+  obtain ⟨j, hj, hh⟩ := B.iter.appears_family hκ (B.iter.ccc hc) hG natPairs_mem
+    (smallIn_of_isCountableIn natPairs_mem isCountableIn_natPairs) hA hs ha
   obtain ⟨g, hg, hd⟩ := B.dominates hG hj
   obtain ⟨x, hx, hn⟩ := hu _ hg
   exact hn (hd x (mem_omegaFunsIn.mpr ⟨hh x hx, (mem_omegaFunsIn.mp (hsub hx)).2⟩))

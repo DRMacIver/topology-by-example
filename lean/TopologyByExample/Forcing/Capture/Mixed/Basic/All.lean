@@ -112,7 +112,7 @@ theorem old_live {hi : i ∈ L.δ} (hg : IsGeneric (L.hor hi) G) (hj : j ∈ L.�
 
 /-- The earlier order agrees literally with the order in its own world. -/
 theorem old_eq {hi : i ∈ L.δ} (hg : IsGeneric (L.hor hi) G) (hj : j ∈ L.δ) (hs : j ⊆ i) :
-    L.old hg hj hs = later (W := (L.world hg).carrier)
+    L.old hg hj hs = ForcingPoset.over (W := (L.world hg).carrier)
       (L.order ((L.cut hj hi hs).generic hg)) ((L.cut hj hi hs).extension G) :=
   record_inj ((L.old_live hg hj hs).code.symm.trans
     ((L.value hj hi hs G).symm.trans (L.live ((L.cut hj hi hs).generic hg)).code))

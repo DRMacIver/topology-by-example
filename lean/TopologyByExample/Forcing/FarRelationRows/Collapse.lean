@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
@@ -157,28 +159,22 @@ section Ground
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- The set of all subsets of `ω`. -/
-private noncomputable abbrev Sets (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  powersetIn M ZFSet.omega
-
 /-- The set of all requirements. -/
 private noncomputable abbrev Reqs (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  ZFSet.prod ZFSet.omega (ZFSet.prod (Sets M) (Sets M))
+  ZFSet.prod ZFSet.omega (ZFSet.prod (realsIn M) (realsIn M))
 
-private theorem sets_mem : Sets M ∈ M := powersetIn_mem omega_mem
+private theorem reqs_mem : Reqs M ∈ M := prod_mem omega_mem (prod_mem realsIn_mem realsIn_mem)
 
-private theorem reqs_mem : Reqs M ∈ M := prod_mem omega_mem (prod_mem sets_mem sets_mem)
-
-private theorem mem_reqs {n : ℕ} {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M) :
+private theorem mem_reqs {n : ℕ} {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) :
     ZFSet.pair (zfNat n) (ZFSet.pair A B) ∈ Reqs M :=
   ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, ZFSet.pair_mem_prod.mpr ⟨hA, hB⟩⟩
 
-private theorem mem_of_mem_sets {A x : ZFSet.{u}} (hA : A ∈ Sets M) (hx : x ∈ A) :
+private theorem mem_of_mem_sets {A x : ZFSet.{u}} (hA : A ∈ realsIn M) (hx : x ∈ A) :
     x ∈ ZFSet.omega := ((mem_powersetIn omega_mem).mp hA).2 hx
 
-private theorem union_mem_sets {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M) :
-    A ∪ B ∈ Sets M := (mem_powersetIn omega_mem).mpr
-  ⟨union_mem (trans sets_mem hA) (trans sets_mem hB), fun _ hx ↦
+private theorem union_mem_sets {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) :
+    A ∪ B ∈ realsIn M := (mem_powersetIn omega_mem).mpr
+  ⟨union_mem (trans realsIn_mem hA) (trans realsIn_mem hB), fun _ hx ↦
     (ZFSet.mem_union.mp hx).elim (mem_of_mem_sets hA) (mem_of_mem_sets hB)⟩
 
 /-- In a model of `𝔠 = ℵ₂` there are at most `ℵ₂` requirements. -/
@@ -186,7 +182,7 @@ private theorem reqs_le (hc : ContinuumEqAleph2In M) : HasInjectionIn M (Reqs M)
   have h2 : aleph2In M ∈ M := aleph2In_mem
   have h2c : IsCardinalIn M (aleph2In M) := isCardinalIn_aleph2In
   have hω2 : ZFSet.omega ⊆ aleph2In M := omega_subset_alephNatIn 2
-  have hP := sets_mem (M := M)
+  have hP := realsIn_mem (V := M)
   exact hasInjectionIn_prod_of_bounds h2 h2c hω2 omega_mem (prod_mem hP hP)
     (hasInjectionIn_of_subset omega_mem hω2) (hasInjectionIn_prod_of_bounds h2 h2c hω2 hP hP
       hc.2 hc.2)
@@ -194,21 +190,21 @@ private theorem reqs_le (hc : ContinuumEqAleph2In M) : HasInjectionIn M (Reqs M)
 /-- A set of statements which settles all requirements and has no contradiction describes a
 splitting relation of being far. -/
 private theorem isFar_of_settles {B : ZFSet.{u}}
-    (hB : ∀ i ∈ Reqs M, ∃ z ∈ B, SettlesReq (Sets M) i z) (hc : ¬ Contra (Sets M) B) :
-    IsFarOn ZFSet.omega (Sets M)
-        (ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 0) x ∈ B) (ZFSet.prod (Sets M) (Sets M))) ∧
-      IsSplittingFarOn ZFSet.omega (Sets M)
-        (ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 0) x ∈ B) (ZFSet.prod (Sets M) (Sets M))) := by
+    (hB : ∀ i ∈ Reqs M, ∃ z ∈ B, SettlesReq (realsIn M) i z) (hc : ¬ Contra (realsIn M) B) :
+    IsFarOn ZFSet.omega (realsIn M)
+        (ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 0) x ∈ B) (ZFSet.prod (realsIn M) (realsIn M))) ∧
+      IsSplittingFarOn ZFSet.omega (realsIn M)
+        (ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 0) x ∈ B) (ZFSet.prod (realsIn M) (realsIn M))) := by
   obtain ⟨h1, hc⟩ := not_or.mp hc
   obtain ⟨h2, hc⟩ := not_or.mp hc
   obtain ⟨h3, h4⟩ := not_or.mp hc
-  have hd {A B' : ZFSet.{u}} (hA : A ∈ Sets M) (hB' : B' ∈ Sets M) (h : no A B' ∉ B) :
+  have hd {A B' : ZFSet.{u}} (hA : A ∈ realsIn M) (hB' : B' ∈ realsIn M) (h : no A B' ∉ B) :
       yes A B' ∈ B := by
     obtain ⟨z, hz, hs⟩ := hB _ (mem_reqs (n := 0) hA hB')
     rcases (hs A hA B' hB').1 rfl with rfl | rfl
     exacts [hz, (h hz).elim]
-  have hm {A B' : ZFSet.{u}} (hA : A ∈ Sets M) (hB' : B' ∈ Sets M) : ZFSet.pair A B' ∈
-      ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 0) x ∈ B) (ZFSet.prod (Sets M) (Sets M)) ↔
+  have hm {A B' : ZFSet.{u}} (hA : A ∈ realsIn M) (hB' : B' ∈ realsIn M) : ZFSet.pair A B' ∈
+      ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 0) x ∈ B) (ZFSet.prod (realsIn M) (realsIn M)) ↔
         yes A B' ∈ B :=
     ZFSet.mem_sep.trans (and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hA, hB'⟩))
   refine ⟨⟨fun A hA B' hB' h ↦ ?_, fun A hA B' hB' h n hn hn' ↦ ?_,
@@ -238,19 +234,20 @@ private theorem isFar_of_settles {B : ZFSet.{u}}
 /-- The statements in `K` contradict each other or contain those which make some pair of functions
 a free sequence. -/
 private def Good (M : Set ZFSet.{u}) [TransitiveModel M] (K : ZFSet.{u}) : Prop :=
-  Contra (Sets M) K ∨ ∃ A ∈ funsIn M (aleph1In M) (Sets M), ∃ B ∈ funsIn M (aleph1In M) (Sets M),
-    (∀ ξ ∈ aleph1In M, ∀ a ∈ Sets M, ∀ b ∈ Sets M, ZFSet.pair ξ a ∈ A → ZFSet.pair ξ b ∈ B →
+  Contra (realsIn M) K ∨ ∃ A ∈ funsIn M (aleph1In M) (realsIn M),
+    ∃ B ∈ funsIn M (aleph1In M) (realsIn M),
+    (∀ ξ ∈ aleph1In M, ∀ a ∈ realsIn M, ∀ b ∈ realsIn M, ZFSet.pair ξ a ∈ A → ZFSet.pair ξ b ∈ B →
       yes a b ∈ K) ∧
     ∀ η ∈ aleph1In M, ∀ s ∈ M, ∀ t ∈ M, (s ⊆ aleph1In M ∧ ∃ n ∈ ZFSet.omega.{u},
       HasInjectionIn M s n) → (t ⊆ aleph1In M ∧ ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn M t n) →
         (∀ ξ ∈ s, ξ ⊆ η) → (∀ ξ ∈ t, η ∈ ξ) →
-          ∃ n ∈ ZFSet.omega.{u}, (∀ ξ ∈ s, ∃ b ∈ Sets M, ZFSet.pair ξ b ∈ B ∧ n ∈ b) ∧
-            ∀ ξ ∈ t, ∃ a ∈ Sets M, ZFSet.pair ξ a ∈ A ∧ n ∈ a
+          ∃ n ∈ ZFSet.omega.{u}, (∀ ξ ∈ s, ∃ b ∈ realsIn M, ZFSet.pair ξ b ∈ B ∧ n ∈ b) ∧
+            ∀ ξ ∈ t, ∃ a ∈ realsIn M, ZFSet.pair ξ a ∈ A ∧ n ∈ a
 
 private theorem good_def : Definable1 M (Good M) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 : aleph1In M ∈ M := aleph1In_mem
-  have hP := sets_mem (M := M)
+  have hP := realsIn_mem (V := M)
   have hF := funsIn_mem h1 hP
   have hi := definable_hasInjectionIn (V := M)
   have n0 := zfNat_mem (M := M) 0
@@ -259,9 +256,9 @@ private theorem good_def : Definable1 M (Good M) := by
   unfold Good Contra
   zfdef [hi]
 
-private theorem settles_def : Definable2 M (SettlesReq (Sets M)) := by
+private theorem settles_def : Definable2 M (SettlesReq (realsIn M)) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  have hP := sets_mem (M := M)
+  have hP := realsIn_mem (V := M)
   have n0 := zfNat_mem (M := M) 0
   have n1 := zfNat_mem (M := M) 1
   have n2 := zfNat_mem (M := M) 2
@@ -271,10 +268,10 @@ private theorem settles_def : Definable2 M (SettlesReq (Sets M)) := by
 /-- In a model in which splitting relations of being far have free sequences, each set of statements
 which settles all requirements has a good subset of size at most `ℵ₁`. -/
 private theorem exists_good (h : SplittingFarHasFreeSequenceIn M) {B : ZFSet.{u}} (hBM : B ∈ M)
-    (hB : ∀ i ∈ Reqs M, ∃ z ∈ B, SettlesReq (Sets M) i z) :
+    (hB : ∀ i ∈ Reqs M, ∃ z ∈ B, SettlesReq (realsIn M) i z) :
     ∃ K ∈ M, K ⊆ B ∧ HasInjectionIn M K (aleph1In M) ∧ Good M K := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
-  by_cases hc : Contra (Sets M) B
+  by_cases hc : Contra (realsIn M) B
   · obtain ⟨a, ha, b, hb, c, hc, hab⟩ := hc.exists_triple
     have ha' := trans hBM ha
     have hb' := trans hBM hb
@@ -286,7 +283,7 @@ private theorem exists_good (h : SplittingFarHasFreeSequenceIn M) {B : ZFSet.{u}
       rcases hz with rfl | rfl | rfl <;> assumption
     · have := smallIn_insert hc' (empty_mem M) smallIn_empty
       rwa [LawfulSingleton.insert_empty_eq] at this
-  have hP := sets_mem (M := M)
+  have hP := realsIn_mem (V := M)
   have n0 := zfNat_mem (M := M) 0
   have hPP := prod_mem hP hP
   obtain ⟨hF, hsp⟩ := isFar_of_settles hB hc
@@ -297,7 +294,8 @@ private theorem exists_good (h : SplittingFarHasFreeSequenceIn M) {B : ZFSet.{u}
     (ZFSet.mem_sep.mp (hAD ξ hξ a (ZFSet.pair_mem_prod.mp (hAf.1 ha)).2 b
       (ZFSet.pair_mem_prod.mp (hDf.1 hb)).2 ha hb)).2
   -- The statements needed by the free sequence are the values of a function on `ω₁`.
-  let k := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph1In M, ∃ a ∈ Sets M, ∃ b ∈ Sets M, ZFSet.pair ξ a ∈ A ∧
+  let k := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph1In M, ∃ a ∈ realsIn M, ∃ b ∈ realsIn M,
+    ZFSet.pair ξ a ∈ A ∧
     ZFSet.pair ξ b ∈ D ∧ p = ZFSet.pair ξ (yes a b)) (ZFSet.prod (aleph1In M) B)
   have hk : k ∈ M := sep_mem_of_definable (by zfdef) (prod_mem h1 hBM)
   have hkf : ZFSet.IsFunc (aleph1In M) B k := by
@@ -329,17 +327,17 @@ theorem SplittingFarHasFreeSequenceIn.collapseAleph2 (h : SplittingFarHasFreeSeq
   intro R hR hF hsp
   have hN := collapseAleph2_noNewAleph1Sequences M hA hG
   let N := (M.extend (collapseAleph2Poset M.carrier A hA) hG).carrier
-  have hP := sets_mem (M := M.carrier)
-  have hPN : Sets N = Sets M.carrier := hN.powersetIn_omega_eq
+  have hP := realsIn_mem (V := M.carrier)
+  have hPN : realsIn N = realsIn M.carrier := hN.powersetIn_omega_eq
   rw [show powersetIn (M.extend (collapseAleph2Poset M.carrier A hA) hG).carrier ZFSet.omega =
-    Sets M.carrier from hPN] at hF hsp ⊢
+    realsIn M.carrier from hPN] at hF hsp ⊢
   have hPP := prod_mem hP hP
   -- The set of all true statements.
-  let Z := ZFSet.prod ZFSet.omega (ZFSet.prod (Sets M.carrier) (Sets M.carrier) ∪
-    ZFSet.prod (ZFSet.prod (Sets M.carrier) (Sets M.carrier))
-      (ZFSet.prod (Sets M.carrier) (Sets M.carrier)))
+  let Z := ZFSet.prod ZFSet.omega (ZFSet.prod (realsIn M.carrier) (realsIn M.carrier) ∪
+    ZFSet.prod (ZFSet.prod (realsIn M.carrier) (realsIn M.carrier))
+      (ZFSet.prod (realsIn M.carrier) (realsIn M.carrier)))
   have hZ : Z ∈ M.carrier := prod_mem omega_mem (union_mem hPP (prod_mem hPP hPP))
-  have hd : Definable1 N (Holds (Sets M.carrier) R) := by
+  have hd : Definable1 N (Holds (realsIn M.carrier) R) := by
     have hP' := hN.subset hP
     have n0 := zfNat_mem (M := N) 0
     have n1 := zfNat_mem (M := N) 1
@@ -347,8 +345,8 @@ theorem SplittingFarHasFreeSequenceIn.collapseAleph2 (h : SplittingFarHasFreeSeq
     unfold Holds
     zfdef
   have hH := sep_mem_of_definable hd (hN.subset hZ)
-  have hmem {z : ZFSet.{u}} (hz : Holds (Sets M.carrier) R z) :
-      z ∈ ZFSet.sep (Holds (Sets M.carrier) R) Z := by
+  have hmem {z : ZFSet.{u}} (hz : Holds (realsIn M.carrier) R z) :
+      z ∈ ZFSet.sep (Holds (realsIn M.carrier) R) Z := by
     refine ZFSet.mem_sep.mpr ⟨?_, hz⟩
     obtain ⟨A, hA, B, hB, ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨C, hC, D, hD, rfl, _⟩⟩ := hz <;>
       refine ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, ZFSet.mem_union.mpr ?_⟩
@@ -361,13 +359,13 @@ theorem SplittingFarHasFreeSequenceIn.collapseAleph2 (h : SplittingFarHasFreeSeq
       obtain ⟨n, hn, p, hp, rfl⟩ := ZFSet.mem_prod.mp hi
       obtain ⟨A, hA, B, hB, rfl⟩ := ZFSet.mem_prod.mp hp
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-      have key {z : ZFSet.{u}} (hz : Holds (Sets M.carrier) R z)
+      have key {z : ZFSet.{u}} (hz : Holds (realsIn M.carrier) R z)
           (h : (n = 0 → z = yes A B ∨ z = no A B) ∧
-            (n = 1 → z = no A B ∨ ∃ C ∈ Sets M.carrier, ∃ D ∈ Sets M.carrier,
+            (n = 1 → z = no A B ∨ ∃ C ∈ realsIn M.carrier, ∃ D ∈ realsIn M.carrier,
               (∀ n ∈ ZFSet.omega, n ∈ D ↔ n ∉ C) ∧ z = both A C D B) ∧
-            (n = 2 → (∀ k ∈ ZFSet.omega, ∃ n ∈ A, k ∈ n) → ∃ C ∈ Sets M.carrier,
-              ∃ D ∈ Sets M.carrier, z = yes C D ∧ Meets A C ∧ Meets A D)) :
-          ∃ z ∈ ZFSet.sep (Holds (Sets M.carrier) R) Z, SettlesReq (Sets M.carrier)
+            (n = 2 → (∀ k ∈ ZFSet.omega, ∃ n ∈ A, k ∈ n) → ∃ C ∈ realsIn M.carrier,
+              ∃ D ∈ realsIn M.carrier, z = yes C D ∧ Meets A C ∧ Meets A D)) :
+          ∃ z ∈ ZFSet.sep (Holds (realsIn M.carrier) R) Z, SettlesReq (realsIn M.carrier)
             (ZFSet.pair (zfNat n) (ZFSet.pair A B)) z := by
         refine ⟨z, hmem hz, fun A' _ B' _ ↦ ⟨fun he ↦ ?_, fun he ↦ ?_, fun he ↦ ?_⟩⟩ <;>
           obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he <;>
@@ -396,7 +394,8 @@ theorem SplittingFarHasFreeSequenceIn.collapseAleph2 (h : SplittingFarHasFreeSeq
   · exact (not_contra hF (fun _ hA _ hB ↦ union_mem_sets hA hB) hKh hg).elim
   · obtain ⟨hAM, hAf⟩ := (mem_funsIn aleph1In_mem hP).mp hA
     obtain ⟨hBM, hBf⟩ := (mem_funsIn aleph1In_mem hP).mp hB
-    have hf : IsFreeSequenceOn M.carrier (aleph1In M.carrier) (Sets M.carrier) ZFSet.omega R A B :=
+    have hf : IsFreeSequenceOn M.carrier (aleph1In M.carrier) (realsIn M.carrier)
+        ZFSet.omega R A B :=
       ⟨hAf, hBf, fun ξ hξ a ha b hb h h' ↦ holds_yes (hKh _ (hAB ξ hξ a ha b hb h h')), hfree⟩
     rw [hN.aleph1In_eq]
     exact ⟨A, hN.subset hAM, B, hN.subset hBM, hf.of_model_subset aleph1In_mem⟩

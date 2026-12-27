@@ -121,7 +121,7 @@ private theorem rnd_exhaustion_good_iff {U : ZFSet.{u}}
     have hDSetM : DSet ∈ M := by
       have hDRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
           (∃ s ∈ ρ 1, dom s = ρ 2 ∧ s ⊆ ρ 0) ∧ ¬ (ρ 0 ∈ ρ 1)) :=
-        (PureDelta0.bex 1 ((rnd_pureDelta0_domEq 0 3).and (PureDelta0.subset 0 1))).and
+        (PureDelta0.bex 1 ((pureDelta0_dom_eq 0 3).and (PureDelta0.subset 0 1))).and
           (PureDelta0.mem 0 1).not
       have hLM : zfNat.{u} L ∈ M := TransitiveModel.trans hW (zfNat_mem_omega L)
       have hD1 := hDRaw.toDefinable1 (M := M) [Uj, zfNat.{u} L] (by simp [Uj, hUjM, hLM])
@@ -232,7 +232,7 @@ private theorem rnd_exhaustion_levels {U : ZFSet.{u}}
     TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hZProdM hB)
   have hD : PureDelta0 (fun τ : ℕ → ZFSet.{u} =>
       (∃ s ∈ τ 9, dom s = τ 8 ∧ s ⊆ τ 0) ∧ ¬ (τ 0 ∈ τ 9)) :=
-    (PureDelta0.bex 9 ((rnd_pureDelta0_domEq 0 9).and (PureDelta0.subset 0 1))).and
+    (PureDelta0.bex 9 ((pureDelta0_dom_eq 0 9).and (PureDelta0.subset 0 1))).and
       (PureDelta0.mem 0 9).not
   have hInjP := rnd_pureDelta0_inj_bound hD
   let sh : ℕ → ℕ := fun i => match i with
@@ -369,7 +369,7 @@ private theorem rndExhaustionCompl_mem_and_tree {S₀ U LFun : ZFSet.{u}}
         ((PureDelta0.pair_mem 1 0 4).imp
           ((PureDelta0.ball 0 (PureDelta0.mem_dom 0 3)).imp
             (PureDelta0.ball 5 ((PureDelta0.pair_mem 2 0 7).imp
-              (PureDelta0.bex 0 ((rnd_pureDelta0_domEq 0 2).and (PureDelta0.subset 0 4))).not)))))
+              (PureDelta0.bex 0 ((pureDelta0_dom_eq 0 2).and (PureDelta0.subset 0 4))).not)))))
     have hD1 := hRaw.toDefinable1 (M := M)
       [ZFSet.omega.{u}, LFun, TransitiveModel.powersetIn M rndBinSeqs.{u}, U]
       (by simp [hW, hLFunM, hPowBM, hUM])

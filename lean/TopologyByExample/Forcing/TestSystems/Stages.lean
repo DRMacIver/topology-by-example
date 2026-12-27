@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitSetup
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Selection
 
 /-!
@@ -47,7 +48,7 @@ structure Thread {M : CTM.{u}} (T : TestSystem.{u}) (bad : ZFSet.{u} → ZFSet.{
     (R : ZFSet.{u}) (Q : ForcingPoset M.carrier) (G : Set ZFSet.{u})
     (s W D Z t : ℕ → ZFSet.{u}) (d : ℕ → ℕ) : Prop where
   mem : ∀ i, s i ∈ G
-  table : ∀ i, Table Q grid T.A (W i) (D i)
+  table : ∀ i, Table Q natPairs T.A (W i) (D i)
   demand : ∀ i, Demand (zfNat (d i)) (Z i)
   succ : ∀ i, d (i + 1) = d i + 1
   sub : ∀ i, Z i ⊆ Z (i + 1)
@@ -190,28 +191,28 @@ def ReadsR (C A L A' L' k E D s r : ZFSet.{u}) : Prop :=
 
 /-- The set of the sets of small pairs, for all rates. -/
 noncomputable def wides (V : Set ZFSet.{u}) [TransitiveModel V] (A R : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun W ↦ ∃ ρ ∈ R, W = wide A ρ) (powersetIn V (ZFSet.prod grid A))
+  ZFSet.sep (fun W ↦ ∃ ρ ∈ R, W = wide A ρ) (powersetIn V (ZFSet.prod natPairs A))
 
 /-- Sets of small pairs belong to the model. -/
 theorem wide_mem {ρ : ZFSet.{u}} (hA : A ∈ V) (hρ : ρ ∈ V) : wide A ρ ∈ V := by
-  have hg : grid ∈ V := prod_mem (omega_mem (M := V)) omega_mem
+  have hg : natPairs ∈ V := prod_mem (omega_mem (M := V)) omega_mem
   exact sep_mem_of_definable (by zfdef) (prod_mem hg hA)
 
 /-- Elements of the set of sets of small pairs. -/
 theorem mem_wides (hA : A ∈ V) (hR : R ∈ V) : W ∈ wides V A R ↔ ∃ ρ ∈ R, W = wide A ρ := by
-  have hg : grid ∈ V := prod_mem (omega_mem (M := V)) omega_mem
+  have hg : natPairs ∈ V := prod_mem (omega_mem (M := V)) omega_mem
   refine ⟨fun h ↦ (ZFSet.mem_sep.mp h).2, fun h ↦ ZFSet.mem_sep.mpr ⟨?_, h⟩⟩
   obtain ⟨ρ, hρ, rfl⟩ := h
   exact (mem_powersetIn (prod_mem hg hA)).mpr ⟨wide_mem hA (trans hR hρ), ZFSet.sep_subset⟩
 
 /-- The set of sets of small pairs belongs to the model. -/
 theorem wides_mem (hA : A ∈ V) (hR : R ∈ V) : wides V A R ∈ V := by
-  have hg : grid ∈ V := prod_mem (omega_mem (M := V)) omega_mem
-  have hB : powersetIn V (ZFSet.prod grid A) ∈ V := powersetIn_mem (prod_mem hg hA)
+  have hg : natPairs ∈ V := prod_mem (omega_mem (M := V)) omega_mem
+  have hB : powersetIn V (ZFSet.prod natPairs A) ∈ V := powersetIn_mem (prod_mem hg hA)
   have h : wides V A R = ZFSet.sep (fun W ↦ ∃ ρ ∈ R, (∀ z ∈ W, ∃ e ∈ ZFSet.omega,
       ∃ m ∈ ZFSet.omega, ∃ a ∈ A, z = ZFSet.pair (ZFSet.pair e m) a ∧ ZFSet.pair m a ∈ ρ) ∧
       ∀ e ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega, ∀ a ∈ A, ZFSet.pair m a ∈ ρ →
-        ZFSet.pair (ZFSet.pair e m) a ∈ W) (powersetIn V (ZFSet.prod grid A)) := by
+        ZFSet.pair (ZFSet.pair e m) a ∈ W) (powersetIn V (ZFSet.prod natPairs A)) := by
     ext W
     unfold wides
     rw [ZFSet.mem_sep, ZFSet.mem_sep]
@@ -237,7 +238,7 @@ theorem wides_mem (hA : A ∈ V) (hR : R ∈ V) : wides V A R ∈ V := by
 order. Here `Ω` is the set of sets of small pairs. -/
 def Relative.GoodAtR (T : TestSystem.{u}) (bad : ZFSet.{u} → ZFSet.{u} → Prop)
     (Ω N A L q : ZFSet.{u}) : Prop :=
-  (∀ W ∈ Ω, ∀ H ∈ N, TableR A L grid T.A W H → ∀ u ∈ A, ZFSet.pair u q ∈ L →
+  (∀ W ∈ Ω, ∀ H ∈ N, TableR A L natPairs T.A W H → ∀ u ∈ A, ZFSet.pair u q ∈ L →
     ∃ u' ∈ A, ZFSet.pair u' u ∈ L ∧ ∃ k ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, i ∉ k →
       ∀ m ∈ ZFSet.omega, m ∉ i → ∀ w ∈ A, ZFSet.pair w u' ∈ L → ∀ a ∈ T.A,
         ZFSet.pair w (ZFSet.pair (ZFSet.pair i m) a) ∈ H → ¬ bad w a) ∧
@@ -354,7 +355,7 @@ theorem Relative.definable_goodS (hT : T.IsIn M.carrier) (hb : Definable2 M.carr
     (hΩ : Ω ∈ M.carrier) (hN : N ∈ M.carrier) (hw : w ∈ M.carrier) :
     Definable2 M.carrier (Relative.GoodS S T bad Ω N w) := by
   obtain ⟨hA, -, hbad, hB, hU, hhit, -, -⟩ := hT
-  have hg : grid ∈ M.carrier := prod_mem omega_mem omega_mem
+  have hg : natPairs ∈ M.carrier := prod_mem omega_mem omega_mem
   have hG := csIterGraph_mem S
   unfold GoodS AtS GoodAtR TableR
   zfdef [hb]
@@ -390,9 +391,9 @@ structure Problem {V : Set ZFSet.{u}} [TransitiveModel V] (T : TestSystem.{u}) (
   cond_mem : p ∈ N
   rated : Rated R W
   small_mem : W ∈ N
-  table : Table Q grid T.A W D
+  table : Table Q natPairs T.A W D
   table_mem : D ∈ N
-  values : Table P grid T.A W E
+  values : Table P natPairs T.A W E
   values_mem : E ∈ N
   demand : Demand (zfNat c) Z
   demand_mem : Z ∈ N
@@ -481,7 +482,7 @@ theorem badAt_restrict (h : β₀ ⊆ k) : BadAt β₀ Bd (restrict w k) a ↔ B
 end Bad
 
 /-- Freeness for tables at an earlier stage does not depend on the stage. -/
-theorem Relative.freeOn_iff (hk : k ∈ insert κ κ) (hkβ : k ⊆ β) (hE : Table (P S hk) grid C W E)
+theorem Relative.freeOn_iff (hk : k ∈ insert κ κ) (hkβ : k ⊆ β) (hE : Table (P S hk) natPairs C W E)
     {bad : ZFSet.{u} → ZFSet.{u} → Prop} (ht : t ∈ (P S hk).P) :
     FreeOn (P S hβ) bad E Z t ↔ FreeOn (P S hk) bad E Z t := by
   refine ⟨fun h w hw ↦ h w (lift_le hβ hkβ hw), fun h w hw z hz a ha ↦ h w ?_ z hz a ha⟩
@@ -518,7 +519,7 @@ def Sup (i x t : ZFSet.{u}) : Prop :=
   ∃ s ∈ M.carrier, ∃ c ∈ M.carrier, ∃ W ∈ M.carrier, ∃ D ∈ M.carrier, ∃ Z ∈ M.carrier,
     ∃ F ∈ M.carrier, ∃ E ∈ M.carrier, x = labelSet s c W D Z F E ∧
     (∃ k ∈ M.carrier, ∃ A ∈ M.carrier, ∃ L ∈ M.carrier, AtS S w i k A L ∧
-      TableR A L grid T.A W E ∧
+      TableR A L natPairs T.A W E ∧
       ReadsR T.A A L (P S hβ).P (P S hβ).le k E D (restrict s k) s) ∧ FreeV S hβ bad E Z t
 
 /-- The condition `t` meets the demands of the label in the first interpretation at the stage `i`,
@@ -528,7 +529,7 @@ def PreAt (i x t : ZFSet.{u}) : Prop :=
     ∃ F ∈ M.carrier, ∃ E ∈ M.carrier, x = labelSet s c W D Z F E ∧
     (∃ k ∈ M.carrier, ∃ A ∈ M.carrier, ∃ L ∈ M.carrier, ∃ k' ∈ M.carrier, ∃ A' ∈ M.carrier,
       ∃ L' ∈ M.carrier, AtS S w i k A L ∧ AtS S w (insert i i) k' A' L' ∧
-      TableR A L grid T.A W F ∧ TableR A' L' grid T.A W E ∧
+      TableR A L natPairs T.A W F ∧ TableR A' L' natPairs T.A W E ∧
       ReadsR T.A A' L' (P S hβ).P (P S hβ).le k' E D (restrict s k') s ∧
       ReadsR T.A A L A' L' k F E (restrict s k) (restrict s k')) ∧ FreeV S hβ bad F Z t
 
@@ -558,7 +559,7 @@ noncomputable def labels : ZFSet.{u} := ZFSet.sep (fun x ↦ ∃ s ∈ N, ∃ c 
   ∃ D ∈ N, ∃ Z ∈ N, ∃ F ∈ N, ∃ E ∈ N, x = labelSet s c W D Z F E ∧ s ∈ (P S hβ).P ∧
     (∀ e ∈ ZFSet.omega, ∃ ρ ∈ R, ∀ m ∈ M.carrier, ∀ a ∈ M.carrier,
       ZFSet.pair (ZFSet.pair e m) a ∈ W → ZFSet.pair m a ∈ ρ) ∧
-    TableR (P S hβ).P (P S hβ).le grid T.A W D ∧ (∀ z ∈ Z, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega,
+    TableR (P S hβ).P (P S hβ).le natPairs T.A W D ∧ (∀ z ∈ Z, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega,
       z = ZFSet.pair e m ∧ e ∈ c) ∧ ∀ e ∈ c, ∃ k ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega,
         (ZFSet.pair e m ∈ Z ↔ m ∉ k)) N
 
@@ -568,7 +569,7 @@ variable {S hβ T bad R N w e}
 theorem labels_mem (hT : T.IsIn M.carrier) (hR : R ∈ M.carrier) (hN : N ∈ M.carrier) :
     labels S hβ T R N ∈ M.carrier := by
   obtain ⟨hA, -⟩ := hT
-  have hg : grid ∈ M.carrier := prod_mem omega_mem omega_mem
+  have hg : natPairs ∈ M.carrier := prod_mem omega_mem omega_mem
   have hP := (P S hβ).P_mem
   have hL := (P S hβ).le_mem
   unfold labels TableR labelSet
@@ -577,7 +578,7 @@ theorem labels_mem (hT : T.IsIn M.carrier) (hR : R ∈ M.carrier) (hN : N ∈ M.
 theorem definable_sup (hT : T.IsIn M.carrier) (hb : Definable2 M.carrier bad)
     (hw : w ∈ M.carrier) : Definable3 M.carrier (Sup S hβ T bad w) := by
   obtain ⟨hA, -, hbad, -⟩ := hT
-  have hg : grid ∈ M.carrier := prod_mem omega_mem omega_mem
+  have hg : natPairs ∈ M.carrier := prod_mem omega_mem omega_mem
   have hP := (P S hβ).P_mem
   have hL := (P S hβ).le_mem
   have hle := definable_le (P S hβ)
@@ -588,7 +589,7 @@ theorem definable_sup (hT : T.IsIn M.carrier) (hb : Definable2 M.carrier bad)
 theorem definable_pre (hT : T.IsIn M.carrier) (hb : Definable2 M.carrier bad)
     (hw : w ∈ M.carrier) : Definable3 M.carrier (PreAt S hβ T bad w) := by
   obtain ⟨hA, -, hbad, -⟩ := hT
-  have hg : grid ∈ M.carrier := prod_mem omega_mem omega_mem
+  have hg : natPairs ∈ M.carrier := prod_mem omega_mem omega_mem
   have hP := (P S hβ).P_mem
   have hL := (P S hβ).le_mem
   have hle := definable_le (P S hβ)

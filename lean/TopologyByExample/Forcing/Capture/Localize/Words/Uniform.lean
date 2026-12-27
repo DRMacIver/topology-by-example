@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 public import TopologyByExample.Forcing.Capture.Localize.Words.Bounds
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 
 /-!
 # A common bound for lists chosen on a ccc order
@@ -52,7 +53,8 @@ theorem uniform_witness {Q : ForcingPoset M.carrier} {R : ZFSet.{u} → ZFSet.{u
   have hs := slaloms_mem hy hγ
   have he : Definable1 M.carrier fun p ↦ ∃ L ∈ slaloms M.carrier Y w, R p L := by
     zfdef [hd]
-  obtain ⟨A, ha, -, ha', hh, hA⟩ := pieces hc he (fun p q hqp ⟨L, hL, hp⟩ ↦
+  obtain ⟨A, ha, -, ha', hh, hA⟩ :=
+    HasCCC.exists_countable_deciding hc he (fun p q hqp ⟨L, hL, hp⟩ ↦
     ⟨L, hL, hdown _ p q hqp hp⟩) fun G hG ↦ by
       obtain ⟨L, hl, p, hp, hp'⟩ := h _ hG
       exact ⟨p, hp, L, (mem_slaloms hy).mpr hl, hp'⟩

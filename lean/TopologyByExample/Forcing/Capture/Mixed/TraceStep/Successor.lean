@@ -132,7 +132,8 @@ theorem next_eq {hi : insert b b ∈ Λ.δ} (hg : IsGeneric (Λ.hor hi) G)
     (hj : IsGeneric (Λ.hor hb) (part (Λ.hor hb) G))
     {R : ForcedPosetData (Λ.world hj) (Λ.order hj)}
     (hu : Uses Λ.recipe (Λ.patternsAt hj) R) :
-    Λ.order hg = later (W := (Λ.world hg).carrier) (Layout.presentAt (Λ.live hj) R).poset
+    Λ.order hg = ForcingPoset.over (W :=
+    (Λ.world hg).carrier) (Layout.presentAt (Λ.live hj) R).poset
       ((Λ.cut hb hi hbi).extension G) := by
   have hc := Λ.cut hb hi hbi
   have he := (CaptureStages.lift (G := G) hc ((Λ.next_code hb).name (Λ.code_mem hi))).2

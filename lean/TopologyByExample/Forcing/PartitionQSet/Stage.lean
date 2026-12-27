@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionQSet.System
 public import TopologyByExample.Forcing.PartitionTight.OneStep
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -209,7 +209,7 @@ theorem Stage.next (S : RowCoding V B A e P W)
   set U₁ := U ∩ ZFSet.prod D ZFSet.omega with hU₁
   have hU₁N : U₁ ∈ N := by
     have := h.omega
-    have h1 := prod_mem_submodel h.model hDN this
+    have h1 := h.model.prod_mem hDN this
     have h2 := hs.table
     have h3 := sep_mem_model h.model h2 (R := fun z ↦ z ∈ ZFSet.prod D ZFSet.omega) (by bdef hne)
     convert h3 using 1

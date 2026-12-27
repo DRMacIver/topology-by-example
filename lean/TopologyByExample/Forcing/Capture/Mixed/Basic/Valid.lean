@@ -53,11 +53,11 @@ theorem Live.cut (h : L.Live G i P) (hj : j ∈ i) (he : val G (L.code j) = reco
 /-- Transport a live order into a larger universe. -/
 theorem Live.transfer (h : L.Live G i P) (hw : V ⊆ W)
     (hv : ∀ j, j ∈ insert i i → val G (L.code j) = val J (L.code j)) :
-    L.Live J i (later P hw) := by
+    L.Live J i (P.over hw) := by
   refine ⟨⟨h.normal, h.top, h.labels⟩, (hv i (ZFSet.mem_insert i i)).symm.trans h.code, ?_⟩
   intro j hj
   obtain ⟨Q, he, hc⟩ := h.before j hj
-  exact ⟨later Q hw, (hv j (ZFSet.mem_insert_of_mem i hj)).symm.trans he, hc.later hw⟩
+  exact ⟨Q.over hw, (hv j (ZFSet.mem_insert_of_mem i hj)).symm.trans he, hc.later hw⟩
 
 /-- Liveness for every horizontal generic at a cut. -/
 def Valid (L : Layout M) {i} (hi : i ∈ L.δ) :=

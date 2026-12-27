@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SilverModels.DecisiveMerge
 import TopologyByExample.Forcing.TestSystems.Names
 
@@ -92,25 +93,23 @@ end Generic
 
 /-- Being a double sequence of small tests, by a bounded formula. -/
 private def DoubleB (A W H : ZFSet.{u}) : Prop :=
-  (∀ z ∈ H, z ∈ ZFSet.prod grid A) ∧
-  (∀ x ∈ grid, ∃ b ∈ A, ZFSet.pair x b ∈ H ∧ ∀ c ∈ A, ZFSet.pair x c ∈ H → c = b) ∧
-  ∀ i ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega, ∀ x ∈ grid, x = ZFSet.pair i m → ∀ b ∈ A,
+  (∀ z ∈ H, z ∈ ZFSet.prod natPairs A) ∧
+  (∀ x ∈ natPairs, ∃ b ∈ A, ZFSet.pair x b ∈ H ∧ ∀ c ∈ A, ZFSet.pair x c ∈ H → c = b) ∧
+  ∀ i ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega, ∀ x ∈ natPairs, x = ZFSet.pair i m → ∀ b ∈ A,
     ZFSet.pair x b ∈ H → ZFSet.pair m b ∈ W
-
-private theorem nat_grid (i m : ℕ) : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ grid :=
-  ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
 
 private theorem doubleB_iff {T : TestSystem.{u}} {H : ZFSet.{u}} :
     DoubleB T.A T.W H ↔ T.Double H := by
   constructor
   · rintro ⟨h1, h2, h3⟩
-    have hf : ZFSet.IsFunc grid T.A H := by
+    have hf : ZFSet.IsFunc natPairs T.A H := by
       refine ⟨fun z hz ↦ h1 z hz, fun x hx ↦ ?_⟩
       obtain ⟨b, -, hb, h⟩ := h2 x hx
       exact ⟨b, hb, fun c hc ↦ h c (ZFSet.pair_mem_prod.mp (h1 _ hc)).2 hc⟩
     exact ⟨hf, fun i m ↦ h3 _ (zfNat_mem_omega i) _ (zfNat_mem_omega m) _
-      (nat_grid i m) rfl _ (apply_mem_codomain hf (nat_grid i m))
-        (pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ nat_grid i m))⟩
+      (pair_zfNat_mem_natPairs i m) rfl _ (apply_mem_codomain hf (pair_zfNat_mem_natPairs i m))
+        (pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸
+        pair_zfNat_mem_natPairs i m))⟩
   · intro h
     refine ⟨fun z hz ↦ h.func.1 hz, fun x hx ↦ ?_, fun i hi m hm x _ hx b _ hb ↦ ?_⟩
     · obtain ⟨b, hb, hu⟩ := h.func.2 x hx
@@ -133,10 +132,11 @@ private theorem exists_reach_mem (hm : Model V θ N) (hQN : Has N Q) (hJN : J �
   have hgr := grid_in hm hQN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   refine ⟨ZFSet.sep (fun z ↦ ∃ j ∈ ZFSet.omega, ∃ k ∈ ZFSet.omega, z = ZFSet.pair j k ∧
-    Reach J j k) grid, sep_mem_model hm hgr (by unfold Decisive.Reach; bdef hne), fun j ↦ ?_,
+    Reach J j k) natPairs, sep_mem_model hm hgr (by unfold Decisive.Reach; bdef hne), fun j ↦ ?_,
       fun j _ k _ h ↦ ?_⟩
   · obtain ⟨k, hk⟩ := exists_reach hJ j
-    exact ⟨k, ZFSet.mem_sep.mpr ⟨nat_grid j k, _, zfNat_mem_omega j, _, zfNat_mem_omega k, rfl,
+    exact ⟨k, ZFSet.mem_sep.mpr ⟨pair_zfNat_mem_natPairs j k, _, zfNat_mem_omega j, _,
+      zfNat_mem_omega k, rfl,
       hk⟩⟩
   · obtain ⟨-, j', -, k', -, h1, h2⟩ := ZFSet.mem_sep.mp h
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
@@ -154,7 +154,7 @@ private theorem exists_rows (hQ : FinitelyDecisive V Q) (hm : Model V θ N) (hQN
     (hT : T.Mem N) (hO : O ∈ N) (hJN : J ∈ N) (hJ : T.Merges O J) (hLN : L ∈ N)
     (hLt : ∀ j : ℕ, ∃ k : ℕ, ZFSet.pair (zfNat j) (zfNat k) ∈ L)
     (hL : ∀ j ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, ZFSet.pair j k ∈ L → Reach J j k)
-    (hDN : D ∈ N) (hD : Table Q grid T.A (wide T.A T.W) D) (hrN : r ∈ N)
+    (hDN : D ∈ N) (hD : Table Q natPairs T.A (wide T.A T.W) D) (hrN : r ∈ N)
     (hr : ZFSet.IsFunc ZFSet.omega Q.P r) :
     ∃ H ∈ N, T.Double H ∧ ∀ l ∈ ZFSet.omega, RowAt Q.P Q.le T.A O L D r H l := by
   have hω := omega_in hm hQN
@@ -162,7 +162,7 @@ private theorem exists_rows (hQ : FinitelyDecisive V Q) (hm : Model V θ N) (hQN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hA := hT.A
   have hW := hT.W
-  have hgA := prod_in hm hgr hA
+  have hgA := Model.prod_mem hm hgr hA
   obtain ⟨hP, hle⟩ := hQN
   have hωV := hm.trans hω
   have hgV := hm.trans hgr
@@ -183,7 +183,7 @@ private theorem exists_rows (hQ : FinitelyDecisive V Q) (hm : Model V θ N) (hQN
     exact ⟨H, hH, doubleB_iff.mp h1, h2⟩
   have hB := powersetIn_mem hgAV
   obtain ⟨Φ, hΦ, hΦf, h⟩ := exists_selector_of_definable (M := V) (I := ZFSet.omega)
-    (B := powersetIn V (ZFSet.prod grid T.A))
+    (B := powersetIn V (ZFSet.prod natPairs T.A))
     (P := fun l H ↦ DoubleB T.A T.W H ∧ RowAt Q.P Q.le T.A O L D r H l) hωV hB
     (by unfold DoubleB RowAt Follows; zfdef) fun l hl ↦ by
       obtain ⟨l, rfl⟩ := mem_omega_iff.mp hl
@@ -195,8 +195,8 @@ private theorem exists_rows (hQ : FinitelyDecisive V Q) (hm : Model V θ N) (hQN
         ⟨_, zfNat_mem_omega k, hk, _, hv, pair_apply_mem (isFunction_of_isFunc hr)
           ((dom_eq_of_isFunc hr).symm ▸ zfNat_mem_omega k), hs⟩, h2 _ hl⟩
   let H := ZFSet.sep (fun z ↦ ∃ l ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ b ∈ T.A,
-    z = ZFSet.pair (ZFSet.pair l m) b ∧ ∃ H' ∈ powersetIn V (ZFSet.prod grid T.A),
-      ZFSet.pair l H' ∈ Φ ∧ z ∈ H') (ZFSet.prod grid T.A)
+    z = ZFSet.pair (ZFSet.pair l m) b ∧ ∃ H' ∈ powersetIn V (ZFSet.prod natPairs T.A),
+      ZFSet.pair l H' ∈ Φ ∧ z ∈ H') (ZFSet.prod natPairs T.A)
   have hHi {l m b : ZFSet.{u}} (hl : l ∈ ZFSet.omega) (hm : m ∈ ZFSet.omega) :
       ZFSet.pair (ZFSet.pair l m) b ∈ H ↔ ZFSet.pair (ZFSet.pair l m) b ∈ apply Φ l := by
     constructor
@@ -226,13 +226,13 @@ private theorem exists_rows (hQ : FinitelyDecisive V Q) (hm : Model V θ N) (hQN
 /-- A row which avoids the bad tests from the diagonal on bounds only good values. -/
 private theorem Follows.notMem_bad {l k : ℕ} {s : ZFSet.{u}} (hJ : T.Merges O J)
     (hH : T.Double H) (h : Follows Q.P Q.le T.A O L D H (zfNat l) s)
-    (hD : Table Q grid T.A (wide T.A T.W) D) (hlk : ZFSet.pair (zfNat l) (zfNat k) ∈ L)
+    (hD : Table Q natPairs T.A (wide T.A T.W) D) (hlk : ZFSet.pair (zfNat l) (zfNat k) ∈ L)
     (hf : T.Free H l l) {i n : ℕ} (hn : k ≤ n) (hi : i ≤ n) {t a : ZFSet.{u}} (ht : Q.Le t s)
     (ha : ZFSet.pair t (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat n)) a) ∈ D) : a ∉ T.bad := by
   obtain ⟨m, hm, hmj, _, -, rfl, b, -, h1, a', -, h2, h3⟩ := h _ (zfNat_mem_omega l) _
     (zfNat_mem_omega k) hlk _ (zfNat_mem_omega i) _ (zfNat_mem_omega n)
     (fun h ↦ (zfNat_mem_iff.mp h).not_ge hn) (fun h ↦ (zfNat_mem_iff.mp h).not_ge hi) _
-    (nat_grid i n) rfl t ht.mem_left ht a (hD.mem ha).2.2 ha
+    (pair_zfNat_mem_natPairs i n) rfl t ht.mem_left ht a (hD.mem ha).2.2 ha
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   have h4 := hf m (not_lt.mp fun h ↦ hmj (zfNat_mem_iff.mpr h))
   rw [apply_eq_of_mem (isFunction_of_isFunc hH.func) h1] at h4
@@ -247,7 +247,7 @@ private theorem exists_caught (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N)
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hB := hT.B
   have hU := hT.U
-  have hωB := prod_in hm hω hB
+  have hωB := Model.prod_mem hm hω hB
   obtain ⟨hP, hle⟩ := hQN
   have hωV := hm.trans hω
   have hBV := hm.trans hB
@@ -307,7 +307,7 @@ merged, if each good submodel which contains the parameter contains the sets whi
 merging, and the set of all double sequences of tests. -/
 theorem oneStep_of_finitelyDecisive (hQ : FinitelyDecisive M.carrier Q) (hI : T.IsIn M.carrier)
     (hJ : T.Merges O J) (hz : ∀ {θ N : ZFSet.{u}}, Model M.carrier θ N → z ∈ N → O ∈ N ∧ J ∈ N ∧
-      powersetIn M.carrier (ZFSet.prod grid T.A) ∈ N) : OneStep M T Q z := by
+      powersetIn M.carrier (ZFSet.prod natPairs T.A) ∈ N) : OneStep M T Q z := by
   intro θ N W D r g c n hθ hθr hθ1 hpow hN hPN hLN hzN hT hR hg hDN _ hD hW hrN _ hi hf
   have hm : Model M.carrier θ N := ⟨hθ, hθr, hθ1, hN⟩
   have hQN : Has N Q := ⟨hPN, hLN⟩
@@ -412,15 +412,16 @@ theorem oneStep_of_finitelyDecisive (hQ : FinitelyDecisive M.carrier Q) (hI : T.
   have hgood : GoodAt T {T.W} Q N q := by
     refine ⟨fun ρ hρ K hK hKt u hu ↦ ?_, fun t ht htt u hu k ↦ ?_⟩
     · obtain rfl := ZFSet.mem_singleton.mp hρ
-      let E := ZFSet.sep (fun s ↦ ∃ H ∈ powersetIn M.carrier (ZFSet.prod grid T.A),
+      let E := ZFSet.sep (fun s ↦ ∃ H ∈ powersetIn M.carrier (ZFSet.prod natPairs T.A),
         DoubleB T.A T.W H ∧ ∀ l ∈ ZFSet.omega, Follows Q.P Q.le T.A O L K H l s) Q.P
-      have hgA := prod_in hm hgr hA
+      have hgA := Model.prod_mem hm hgr hA
       have hE : E ∈ N := sep_mem_model hm hP (by unfold DoubleB Follows; bdef hne)
       obtain ⟨d, hd, hdN, w, hw, hwu, hwd⟩ := hgen hE ZFSet.sep_subset (fun s hs ↦ by
         obtain ⟨s', h1, H, hH, h2, h3⟩ := exists_follows hQ hI.A hI.W (hm.trans hO)
           (hm.trans hJN) hJ hL (hm.trans hK) hKt hs
         exact ⟨s', ZFSet.mem_sep.mpr ⟨h1.mem_left, H, (mem_powersetIn
-          (hm.trans (prod_in hm hgr hA))).mpr ⟨hH, h2.func.1⟩, doubleB_iff.mpr h2, h3⟩, h1⟩) hu
+          (hm.trans (Model.prod_mem hm hgr hA))).mpr ⟨hH, h2.func.1⟩, doubleB_iff.mpr h2, h3⟩, h1⟩)
+          hu
       obtain ⟨H, hHN, hH⟩ := hm.pick (sep_mem_model hm hB (R := fun H ↦ DoubleB T.A T.W H ∧
         ∀ l ∈ ZFSet.omega, Follows Q.P Q.le T.A O L K H l d) (by unfold DoubleB Follows; bdef hne))
         (by

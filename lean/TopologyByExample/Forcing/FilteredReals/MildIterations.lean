@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FilteredReals.Internal
 public import TopologyByExample.Forcing.SouslinFree.Preserve
@@ -330,7 +331,7 @@ private theorem traced_limit {β₀ K R x : ZFSet.{u}} (hα : B.Index α) (h0 : 
     exact ⟨β, hβK, h0δ.trans hδβ, fun x hx ↦ hδβ (hγδ (hpγ hx))⟩
   have hSx {p n : ZFSet.{u}} (hp : p ∈ G) (hn : n ∈ ZFSet.omega) (h1 : S p n) : n ∈ x := by
     have hnM := trans hω hn
-    obtain ⟨r, hr, hrn⟩ := meets_of_cofinal hG (Q := fun r ↦ ZFSet.pair r n ∈ F ∨
+    obtain ⟨r, hr, hrn⟩ := IsGeneric.meets_of_refinements hG (F := fun r ↦ ZFSet.pair r n ∈ F ∨
         ¬∃ s ∈ P.P, ZFSet.pair s r ∈ P.le ∧ ZFSet.pair s p ∈ P.le)
         (by have := trans hP (hG.subset hp); zfdef) fun q hq ↦ by
       have hqP := hG.subset hq
@@ -383,8 +384,8 @@ private theorem traced_limit {β₀ K R x : ZFSet.{u}} (hα : B.Index α) (h0 : 
     have hD : Definable1 M.carrier D := by
       dsimp only [D]
       zfdef
-    obtain ⟨p, hp, hpD⟩ := meets_of_cofinal hG
-        (Q := fun p ↦ D p ∨ ∀ q ∈ P.P, ZFSet.pair q p ∈ P.le → ¬D q) (by zfdef [hD]) fun p hp ↦ by
+    obtain ⟨p, hp, hpD⟩ := IsGeneric.meets_of_refinements hG
+        (F := fun p ↦ D p ∨ ∀ q ∈ P.P, ZFSet.pair q p ∈ P.le → ¬D q) (by zfdef [hD]) fun p hp ↦ by
       have hpP := hG.subset hp
       by_cases h1 : ∃ q ∈ P.P, ZFSet.pair q p ∈ P.le ∧ D q
       · obtain ⟨q, hq, hqp, h1⟩ := h1

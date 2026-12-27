@@ -28,29 +28,6 @@ universe u
 
 open Reflection.Expresses
 
-/-- At most ℵ₁ nowhere dense closed sets cover the internal Cantor space. -/
-theorem meagreCovering_sentence :
-    ∃ φ : ZFFormula, φ.IsSentence ∧ ∀ (N : Set ZFSet.{u}) [TransitiveModel N],
-      Satisfies N φ ↔ MeagreCoveringEqAleph1In N := by
-  refine cantor_sentence (E := fun N C a => ∃ F ∈ N, HasInjectionIn N F a ∧
-    (∀ T ∈ F, IsNowhereDenseTree T) ∧ ∀ x ∈ C, ∃ T ∈ F, InTreeBody x T) ?_
-  exact ((of_pure (PureFormula.hasInjectionIn 0 2)).and
-    ((forall_mem 0 (nowhereDenseTree 0)).and
-      (forall_mem 1 (exists_mem 1 (inTreeBody 1 0))))).exists_set
-
-/-- A set of at most ℵ₁ Cantor reals escapes every internal countable
-family of nowhere dense closed sets. -/
-theorem meagreUniformity_sentence :
-    ∃ φ : ZFFormula, φ.IsSentence ∧ ∀ (N : Set ZFSet.{u}) [TransitiveModel N],
-      Satisfies N φ ↔ MeagreUniformityEqAleph1In N := by
-  refine cantor_sentence (E := fun N C a => ∃ X ∈ N, HasInjectionIn N X a ∧ X ⊆ C ∧
-    ∀ F ∈ N, IsCountableIn N F → (∀ T ∈ F, IsNowhereDenseTree T) →
-      ∃ x ∈ X, ∀ T ∈ F, ¬ InTreeBody x T) ?_
-  exact ((of_pure (PureFormula.hasInjectionIn 0 2)).and
-    ((of_delta (PureDelta0.subset 0 1)).and
-      ((countable 0).imp ((forall_mem 0 (nowhereDenseTree 0)).imp
-        (exists_mem 1 (forall_mem 1 (inTreeBody 1 0).not)))).forall_set)).exists_set
-
 /-- An uncountable Q-set exists, with every internal subset represented
 by the trace of a countable union of closed sets. -/
 theorem existsQSet_sentence :

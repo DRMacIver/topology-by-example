@@ -41,7 +41,7 @@ variable {G : Set ZFSet.{u}} (I : C.Iter f i) (J : C.Iter f j)
 theorem rho_self (hG : IsGeneric I.augmented G) (hT : T ∈ M.carrier)
     (ht : t ∈ T) (hE : Code I.augmented T E) :
     Happens (C.rho f i i T E) G t ↔ Happens E G t := by
-  obtain ⟨K, H, hK, hH, rfl⟩ := split_generic hG
+  obtain ⟨K, H, hK, hH, rfl⟩ := Product.exists_eq_joint hG
   rw [I.happens_rho I (fun _ h ↦ h) hK hH ht, I.witness_self hK,
     I.seen_generic hH hG (trans hT ht) hE]
 
@@ -53,7 +53,7 @@ theorem rho_imp (h : i ⊆ j) (hG : IsGeneric I.augmented G)
     (hT' : T' ∈ M.carrier) (ht' : t' ∈ T') (hF : Code J.augmented T' F)
     (hi : ∀ H, IsGeneric J.augmented H → Happens E H t → Happens F H t') :
     Happens (C.rho f i j T E) G t → Happens (C.rho f i j T' F) G t' := by
-  obtain ⟨K, H, hK, hH, rfl⟩ := split_generic hG
+  obtain ⟨K, H, hK, hH, rfl⟩ := Product.exists_eq_joint hG
   rw [I.happens_rho J h hK hH ht, I.happens_rho J h hK hH ht']
   rintro ⟨a, ha, hg, hm, b, hb, hbs, hf⟩
   exact ⟨a, ha, hg, hm, b, hb, hbs, (CaptureEvents.forces_iff hF (trans hT' ht')).mpr

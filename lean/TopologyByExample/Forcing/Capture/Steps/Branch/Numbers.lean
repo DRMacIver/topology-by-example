@@ -67,7 +67,7 @@ theorem numbers (hs : S ∈ V) (h : IsBinarySouslinTreeIn V S) (ha : α ∈ alep
     intro k hk
     obtain ⟨_, hv⟩ := mem_dom.mp hk
     exact (ZFSet.notMem_empty _ hv).elim
-  obtain ⟨x, hx, hd, -⟩ := h.2.2.2.2.1 _ h.empty_mem _ ha h0
+  obtain ⟨x, hx, hd, -⟩ := h.2.2.2.2.1 _ (empty_mem_souslinTree h) _ ha h0
   obtain ⟨f, hf, hfi, hfs⟩ := copies hA hc (x := x) (ZFSet.mem_sep.mpr ⟨hx, hd⟩)
   refine ⟨f, (mem_powersetIn (prod_mem omega_mem (prod_mem hs omega_mem))).mpr ⟨hf, ?_⟩,
     ?_, ?_, fun _ hk _ hl ↦ hfi.apply_inj hk hl⟩

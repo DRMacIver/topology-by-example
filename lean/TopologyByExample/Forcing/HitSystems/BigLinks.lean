@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FilterMiller.Proper
 public import TopologyByExample.Forcing.FiniteNorm.Model
 public import TopologyByExample.Forcing.HitSystems.FullTests
+public import TopologyByExample.Forcing.HitSystems.GoodSteps
 
 /-!
 # Pure extensions for big families whose nodes put sets near a point
@@ -161,12 +162,8 @@ theorem exists_all_nodes (hD : DefP V T) (hT : Inherits V T)
 
 /-! ### Nodes which put sets near a point -/
 
-/-- The condition `C` puts a member into the family which is related to `c`. -/
-def Put (B A E c : ZFSet.{u}) (C : Pre) : Prop :=
-  ∃ F ∈ A, ZFSet.pair c F ∈ B ∧ ZFSet.pair (cd C) F ∈ E
-
-theorem Put.mono {c' : ZFSet.{u}} {C : Pre} (h : Put B A E c C)
-    (hc : ∀ F, ZFSet.pair c F ∈ B → ZFSet.pair c' F ∈ B) : Put B A E c' C :=
+theorem Put.mono {c' : ZFSet.{u}} {C : Pre} (h : FiniteNorm.Put B A E c C)
+    (hc : ∀ F, ZFSet.pair c F ∈ B → ZFSet.pair c' F ∈ B) : FiniteNorm.Put B A E c' C :=
   let ⟨F, hF, h1, h2⟩ := h
   ⟨F, hF, hc F h1, h2⟩
 
@@ -178,7 +175,7 @@ theorem inherits_of_isFamily (hE : IsFamily (fmPoset V) A E) (R : ZFSet.{u} → 
   obtain rfl := cd_injective he
   exact ⟨F, hF, hR, hE.down h (cd_le hC' h1 hu h2 hle)⟩
 
-theorem inherits_put (hE : IsFamily (fmPoset V) A E) : Inherits V (Put B A E c) :=
+theorem inherits_put (hE : IsFamily (fmPoset V) A E) : Inherits V (FiniteNorm.Put B A E c) :=
   inherits_of_isFamily hE _
 
 section Definable
@@ -187,21 +184,21 @@ variable {f : (ℕ → ZFSet.{u}) → ZFSet.{u}} {P Q : (ℕ → ZFSet.{u}) → 
   {m m' : (ℕ → ZFSet.{u}) → ℕ}
 
 theorem def_put (hB : B ∈ V) (hA : A ∈ V) (hE : E ∈ V) (hf : DefTerm V f) (hP : PTerm V P) :
-    DefinablePred V (fun ρ ↦ Put B A E (f ρ) (P ρ)) := by
+    DefinablePred V (fun ρ ↦ FiniteNorm.Put B A E (f ρ) (P ρ)) := by
   have hc := (DefTerm.cd hP).shift
   have hf' := hf.shift
-  unfold Put
+  unfold FiniteNorm.Put
   zfdef [hc, hf']
 
 theorem def_link (hB : B ∈ V) (hA : A ∈ V) (hE : E ∈ V) (o : Finset ℕ) (hf : DefTerm V f)
     (hm : Term V m) (hP : PTerm V P) (hQ : PTerm V Q) (hm' : Term V m') :
-    DefinablePred V (fun ρ ↦ Link o (Put B A E (f ρ)) (m ρ) (P ρ) (Q ρ) (m' ρ)) := by
-  have h : DefinablePred V (fun ρ ↦ Put B A E (f fun n ↦ ρ (n + 1))
+    DefinablePred V (fun ρ ↦ Link o (FiniteNorm.Put B A E (f ρ)) (m ρ) (P ρ) (Q ρ) (m' ρ)) := by
+  have h : DefinablePred V (fun ρ ↦ FiniteNorm.Put B A E (f fun n ↦ ρ (n + 1))
       (above (de (Finset ℕ) (ρ 0)) (Q fun n ↦ ρ (n + 1)))) :=
     def_put hB hA hE hf.shift (.above (.ofDef (.var 0)) hQ.shift)
   have h' : DefinablePred V (fun ρ ↦ Cond (Q ρ) o ∧ Below' (Q ρ) (P ρ) ∧ m ρ < m' ρ ∧
       Window (Q ρ).Z (m ρ) (m ρ) (m' ρ) ∧ ∀ t : Finset ℕ, t ∈ (Q ρ).S → t ≠ o →
-        (∀ a ∈ t, a < m' ρ) → Put B A E (f ρ) (above t (Q ρ))) := by
+        (∀ a ∈ t, a < m' ρ) → FiniteNorm.Put B A E (f ρ) (above t (Q ρ))) := by
     have hw := STerm.window hQ.Z hm hm hm'
     pdef [hP, hQ, hm, hm', hw, h]
   exact h'.of_iff fun _ _ ↦ ⟨fun ⟨h1, h2, h3, h4, h5⟩ ↦ ⟨h1, h2, h3, h4, h5⟩,
@@ -219,7 +216,7 @@ theorem exists_bound_links (hZ : Z ∈ V) (hs : IsDenseSystemIn V Z) (hf : IsFul
       Near Z y m F → ZFSet.pair (ZFSet.pair y m) F ∈ B)
     (hp : RealP V p) (hpo : Cond p o) :
     ∃ γ ∈ aleph1In V, ∀ y ∈ aleph1In V, γ ∈ y → ∀ m ∈ ZFSet.omega.{u}, ∀ u : ℕ, ∃ q v,
-      RealP V q ∧ Link o (Put B A E (ZFSet.pair y m)) u p q v := by
+      RealP V q ∧ Link o (FiniteNorm.Put B A E (ZFSet.pair y m)) u p q v := by
   have hEV := hE.mem
   have hsh := definable_shuns (i := κ) hZ
   obtain ⟨W, hWs, hWV, hWi, hAW⟩ := hAi.exists_superset hAs
@@ -228,9 +225,10 @@ theorem exists_bound_links (hZ : Z ∈ V) (hs : IsDenseSystemIn V Z) (hf : IsFul
   have hSm {G F : ZFSet.{u}} (hG : G ∈ finSets V) : ZFSet.pair G F ∈ S ↔ F ∈ A ∧ F ⊆ G :=
     pair_mem_pairSep.trans (and_iff_right hG)
   obtain ⟨γ, hγ, h⟩ := hf.exists_bound_levels hs hZ (i := κ) (W := W) (l₀ := 0)
-    (R := fun l G ↦ G ⊆ W ∧ ∃ q, RealP V q ∧ ∃ v, Link o (Put S A E G) (de ℕ l) p q v) (by
+    (R := fun l G ↦ G ⊆ W ∧ ∃ q, RealP V q ∧ ∃ v, Link o (FiniteNorm.Put S A E G) (de ℕ l) p q v)
+    (by
       refine .and (by zfdef) (ex_pre (ex_coded (P := fun v ρ ↦
-        Link o (Put S A E (ρ 2)) (de ℕ (ρ 1)) p (dp (ρ 0)) v) ?_))
+        Link o (FiniteNorm.Put S A E (ρ 2)) (de ℕ (ρ 1)) p (dp (ρ 0)) v) ?_))
       exact def_link hS hA hEV o (.var 3) (.ofDef (.var 2)) (.const hp) (.dp (.var 1))
         (.ofDef (.var 0)))
     hWi (fun _ _ h ↦ h.1) fun u _ τ hτ ↦ by

@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
+import TopologyByExample.Forcing.Souslin.TreeSize
 import TopologyByExample.Forcing.TestSystems.Tables
 
 /-!
@@ -36,39 +37,6 @@ universe u
 namespace TopologyByExample.Forcing.SplittingColumns
 
 open TransitiveModel CohenSymmetry PartitionForcing
-
-/-- A Souslin tree has size at most `ℵ₁`. -/
-theorem souslinTree_small {M : Set ZFSet.{u}} [TransitiveModel M] {S : ZFSet.{u}} (hS : S ∈ M)
-    (hT : IsBinarySouslinTreeIn M S) : HasInjectionIn M S (aleph1In M) := by
-  have h1 : aleph1In M ∈ M := aleph1In_mem
-  have hPS : powersetIn M S ∈ M := powersetIn_mem hS
-  have hdom : Definable2 M (fun p η : ZFSet.{u} ↦ dom p = η) :=
-    (pureDelta0_dom_eq 0 1).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨f, hf, hff, hfL⟩ := exists_selector_of_definable
-    (P := fun α L ↦ ∀ t ∈ S, t ∈ L ↔ dom t = α) h1 hPS (by zfdef [hdom]) fun α hα ↦ by
-      have hαM := trans h1 hα
-      exact ⟨ZFSet.sep (fun t ↦ dom t = α) S, (mem_powersetIn hS).mpr
-        ⟨sep_mem_of_definable (by zfdef [hdom]) hS, ZFSet.sep_subset⟩,
-          fun t ht ↦ by rw [ZFSet.mem_sep, and_iff_right ht]⟩
-  have hU := hasInjectionIn_sUnion_of_indexed_card h1 isCardinalIn_aleph1In
-    omega_subset_aleph1In h1 (hasInjectionIn_of_subset h1 fun _ h ↦ h) hf
-    (isFunction_of_isFunc hff) (dom_eq_of_isFunc hff) fun α hα ↦ by
-      have he : apply f α = ZFSet.sep (fun t ↦ dom t = α) S := by
-        ext t
-        rw [ZFSet.mem_sep]
-        constructor
-        · intro ht
-          have htS := ((mem_powersetIn hS).mp (apply_mem_codomain hff hα)).2 ht
-          exact ⟨htS, (hfL α hα t htS).mp ht⟩
-        · exact fun ht ↦ (hfL α hα t ht.1).mpr ht.2
-      have hm := ((mem_powersetIn hS).mp (apply_mem_codomain hff hα)).1
-      exact hasInjectionIn_trans hm omega_mem h1 (he ▸ isCountableIn_treeLevel hS hT hα)
-        (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
-  refine hasInjectionIn_trans hS (sUnion_mem (ran_mem hf)) h1
-    (hasInjectionIn_of_subset hS fun t ht ↦ ?_) hU
-  have hα := hT.isOrdinal_dom ht
-  exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨_, pair_apply_mem_of_isFunc hff hα⟩,
-    (hfL _ hα t ht).mpr rfl⟩
 
 section Collapse
 
@@ -443,7 +411,7 @@ theorem _root_.TopologyByExample.Forcing.LastStep.smallTestsIn {W N : CTM.{u}} (
   cases h with
   | refl => exact hW
   | souslinTree hS hT hG =>
-    exact hW.extend (souslinTree_small hS hT) (fun H hH ↦
+    exact hW.extend (hT.hasInjectionIn_aleph1 hS) (fun H hH ↦
       souslinTree_powersetIn_omega_eq W hS hT hH) hG (souslinTree_aleph1In_eq W hS hT hG)
   | collapse hG => exact hW.collapse hc _ hG
 
@@ -452,5 +420,13 @@ theorem _root_.TopologyByExample.Forcing.LastStep.splittingColumnsIn {W N : CTM.
     (h : LastStep W N) (hc : ContinuumEqAleph2In W.carrier) (hW : SmallTestsIn W.carrier)
     (hp : PowerAleph1EqContinuumIn N.carrier) : SplittingColumnsIn N.carrier :=
   (splittingColumnsIn_iff (h.continuumEqAleph2In hc)).mpr ⟨hp, h.smallTestsIn hc hW⟩
+
+/-- The property holds in the last extension if its profile has no large power. -/
+theorem _root_.TopologyByExample.Forcing.LastStep.splittingColumnsIn_of_holds {v : UniverseProfile}
+    {W N : CTM.{u}} (hN : LastStep W N) (hc : ContinuumEqAleph2In W.carrier)
+    (hW : SmallTestsIn W.carrier) (h : v.Holds N.carrier) (hv : v.largePower = false) :
+    SplittingColumnsIn N.carrier :=
+  hN.splittingColumnsIn hc hW <| not_not.mp fun h' ↦
+    Bool.false_ne_true (hv.symm.trans (h.largePower.mpr h'))
 
 end TopologyByExample.Forcing.SplittingColumns

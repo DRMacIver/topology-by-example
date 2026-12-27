@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Names
 public import TopologyByExample.Forcing.TestSystems.Quotient
 import TopologyByExample.Forcing.CanjarIteration.Definable
@@ -321,7 +322,7 @@ theorem exists_eval {P : ForcingPoset M.carrier} (hm : Model M.carrier θ N) (hP
     · rintro ⟨w, hw, h⟩
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr (ht.mem h).2, w,
         (mem_genericSet hG.subset).mpr hw, h⟩
-  refine ⟨_, sep_mem_model m₁ (prod_in m₁ hI' hC') (by bdef hne),
+  refine ⟨_, sep_mem_model m₁ (Model.prod_mem m₁ hI' hC') (by bdef hne),
     ⟨ZFSet.sep_subset, fun x hx ↦ ?_⟩, fun x a ↦ hfm⟩
   have hle := definable_le P
   have hCM := hm.trans hC
@@ -340,7 +341,7 @@ theorem exists_eval {P : ForcingPoset M.carrier} (hm : Model M.carrier θ N) (hP
 submodel, if there is a condition for each finite part. -/
 theorem exists_interprets {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
     {g : ZFSet.{u}} {c : ℕ} (hm : Model V θ N) (hQ : Has N Q) (hA : T.A ∈ N) (hD : D ∈ N)
-    (hg : g ∈ N) (hgf : ZFSet.IsFunc grid T.A g) (hrate : ∀ e : ℕ, ∃ ρ ∈ R, ∀ m : ℕ,
+    (hg : g ∈ N) (hgf : ZFSet.IsFunc natPairs T.A g) (hrate : ∀ e : ℕ, ∃ ρ ∈ R, ∀ m : ℕ,
       ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat e) (zfNat m))) ∈ ρ)
     (hy : y ∈ N) (hyQ : y ∈ Q.P)
     (h : ∀ i : ℕ, ∃ v, Q.Le v y ∧ ∀ e < c, ∀ m < i, ZFSet.pair v
@@ -356,10 +357,10 @@ theorem exists_interprets {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPo
   have hgr := grid_in hm hQ
   let B := ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ v ∈ Q.P, z = ZFSet.pair i v ∧
     ZFSet.pair v y ∈ Q.le ∧ ((∀ j ∈ i, j ∉ i) → v = y) ∧
-      ∀ e ∈ zfNat c, ∀ m ∈ i, ∃ a ∈ T.A, ∃ x ∈ grid, x = ZFSet.pair e m ∧
+      ∀ e ∈ zfNat c, ∀ m ∈ i, ∃ a ∈ T.A, ∃ x ∈ natPairs, x = ZFSet.pair e m ∧
         ZFSet.pair x a ∈ g ∧ ∃ w ∈ D, ∃ b ∈ g, b = ZFSet.pair x a ∧ w = ZFSet.pair v b)
           (ZFSet.prod ZFSet.omega Q.P)
-  have hB : B ∈ N := sep_mem_model hm (prod_in hm hω hQc) (by bdef hne)
+  have hB : B ∈ N := sep_mem_model hm (Model.prod_mem hm hω hQc) (by bdef hne)
   have hval (e m : ℕ) : ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m))
       (apply g (ZFSet.pair (zfNat e) (zfNat m))) ∈ g :=
     pair_apply_mem (isFunction_of_isFunc hgf) ((dom_eq_of_isFunc hgf).symm ▸
@@ -416,7 +417,7 @@ theorem exists_good_join {β₀ Bd O' : ZFSet.{u}} {h₀ : β₀ ∈ insert κ �
         OneStepR (M.extend _ hK) (systemAt T β₀ Bd K) R
           ((csIterStageQ M S hγ).eval hK) ζ)
     {c : ℕ} (hp : p ∈ (P S hs).P) (hpN : p ∈ N) (hR : Rated R W) (hW : W ∈ N)
-    (hD : Table (P S hs) grid T.A W D) (hDN : D ∈ N) (hE : Table (stage S hγ) grid T.A W E)
+    (hD : Table (P S hs) natPairs T.A W D) (hDN : D ∈ N) (hE : Table (stage S hγ) natPairs T.A W E)
     (hEN : E ∈ N) (hZ : Demand (zfNat c) Z)
     (hr : Reads T.A (stage S hγ) (P S hs) γ E D (restrict p γ) p) :
     ∃ H, IsGeneric ((csIterStageQ M S hγ).eval hK) H ∧
@@ -468,19 +469,19 @@ theorem exists_good_join {β₀ Bd O' : ZFSet.{u}} {h₀ : β₀ ∈ insert κ �
     ⟨up E'.sys.A, up E'.sys.W, up E'.sys.B, up E'.sys.U, up E'.sys.X⟩
   -- The tables in the extension.
   have hgN := grid_in hm E'.has
-  let D' := quot (Q.eval hK).P grid T.A (val K Y) D
-  have hDt : Table (Q.eval hK) grid T.A W D' :=
+  let D' := quot (Q.eval hK).P natPairs T.A (val K Y) D
+  have hDt : Table (Q.eval hK) natPairs T.A W D' :=
     quot_table hK hY hD (hm.trans hDN) hI.A (hm.trans hgN)
   have hD' : D' ∈ N₁ := by
     have h1 := up hgN
     have h2 := up E'.sys.A
     have h3 := up hDN
-    have h4 := prod_in m₁ h1 h2
-    have h5 := prod_in m₁ hQ.carrier h4
+    have h4 := Model.prod_mem m₁ h1 h2
+    have h5 := Model.prod_mem m₁ hQ.carrier h4
     have h6 := up E'.has.carrier
-    have heq : D' = ZFSet.sep (fun z ↦ ∃ y ∈ (Q.eval hK).P, ∃ x ∈ ZFSet.prod grid T.A,
+    have heq : D' = ZFSet.sep (fun z ↦ ∃ y ∈ (Q.eval hK).P, ∃ x ∈ ZFSet.prod natPairs T.A,
         z = ZFSet.pair y x ∧ ∃ s ∈ (P S hs).P, ZFSet.pair y s ∈ val K Y ∧ ZFSet.pair s x ∈ D)
-          (ZFSet.prod (Q.eval hK).P (ZFSet.prod grid T.A)) := by
+          (ZFSet.prod (Q.eval hK).P (ZFSet.prod natPairs T.A)) := by
       ext z
       unfold D' quot
       rw [ZFSet.mem_sep, ZFSet.mem_sep]

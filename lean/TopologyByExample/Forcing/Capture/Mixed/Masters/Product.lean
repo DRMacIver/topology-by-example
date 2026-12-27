@@ -51,7 +51,7 @@ theorem ProductTrace.full (h : ProductTrace L₀ P K Q) (hk : Model V θ K)
     obtain ⟨r, hr, hrq⟩ := hd' q hq
     exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hr, hv⟩, prodPoset_le_iff.mpr
       ⟨hrq, P.le_refl _ hv⟩⟩
-  obtain ⟨q, hq, v, -, hqv, -⟩ := h _ (model_prod_mem hk hd hp) hsub' hh P.one P.one_mem_P
+  obtain ⟨q, hq, v, -, hqv, -⟩ := h _ (Model.prod_mem hk hd hp) hsub' hh P.one P.one_mem_P
   exact ⟨_, (ZFSet.pair_mem_prod.mp hqv).1, hs hq, hq⟩
 
 /-- A lower bound for the series paired with any pattern condition

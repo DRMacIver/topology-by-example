@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PointKept.Fusion
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Properties of the limit of a run
@@ -82,7 +84,7 @@ theorem avoids (R : Run h x S F b G L lv c) (hs : Stages (fun n t ↦ node t ∈
     (R.good m).step.sub le_rfl
   obtain ⟨a', h1, h2⟩ := hd.exists_value h.valid hGt (R.mem_conds (m + 1)) hw hwS hvw hvl.ge
   have h3 := hGt.down ((poset_le h.sub h.T_mem h.Y_mem).mpr
-    ⟨cone_mem_conds h.sub h.valid hw hvw, hw, cone_sub⟩) ha
+    ⟨cone_mem_conds h.sub h.valid hw hvw, hw, subtreeAt_subset⟩) ha
   obtain rfl := zfNat_injective (hGt.unique h1 h3)
   have hnot := hs.notMem hB hvq (hvl ▸ (hs.lt m).le) (hvl ▸ hs.next_level (m + 1)) hj
     (hvl ▸ (hjm.trans (hs.lt m)).le) (hvl ▸ hs.level' m j hjm)
@@ -106,28 +108,29 @@ theorem Setting.exists_dense_table (h : Setting D V T Y H θ N l) (hd : d ∈ N)
   have hne := hN.nonempty
   have hω := hN.omega
   have hC : codeSet.{u} ∈ N := h.env.code
-  have hgr := prod_mem_submodel hN.model hω hω
-  have hgC := prod_mem_submodel hN.model hgr hC
+  have hgr := PPointLimit.Model.prod_mem hN.model hω hω
+  have hgC := PPointLimit.Model.prod_mem hN.model hgr hC
   have hPc := hP.carrier
   have hle := hP.order
   let Q := D.poset h.sub h.T_mem h.Y_mem
   let o : ZFSet.{u} := zfNat (encode ([] : List Str))
   have ho : o ∈ N := hN.nat _
   have hoC : o ∈ codeSet.{u} := zfNat_mem_natSet.mpr ⟨[], rfl⟩
-  have hG := sep_mem_model hN.model (prod_mem_submodel hN.model hPc hgC) (R := fun z ↦
-    ∃ w ∈ Q.P, ∃ y ∈ ZFSet.prod grid codeSet, z = ZFSet.pair w y ∧ (∃ x ∈ grid,
+  have hG := sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hPc hgC) (R := fun z ↦
+    ∃ w ∈ Q.P, ∃ y ∈ ZFSet.prod natPairs codeSet, z = ZFSet.pair w y ∧ (∃ x ∈ natPairs,
       y = ZFSet.pair x o) ∧ ∃ a ∈ d, ZFSet.pair w a ∈ Q.le) (by bdef hne)
   have hmem {w y : ZFSet.{u}} : ZFSet.pair w y ∈ ZFSet.sep (fun z ↦
-      ∃ w ∈ Q.P, ∃ y ∈ ZFSet.prod grid codeSet, z = ZFSet.pair w y ∧ (∃ x ∈ grid,
+      ∃ w ∈ Q.P, ∃ y ∈ ZFSet.prod natPairs codeSet, z = ZFSet.pair w y ∧ (∃ x ∈ natPairs,
         y = ZFSet.pair x o) ∧ ∃ a ∈ d, ZFSet.pair w a ∈ Q.le) (ZFSet.prod Q.P
-          (ZFSet.prod grid codeSet)) ↔ (∃ x ∈ grid, y = ZFSet.pair x o) ∧ ∃ a ∈ d, Q.Le w a := by
+          (ZFSet.prod natPairs codeSet)) ↔ (∃ x ∈ natPairs, y = ZFSet.pair x o) ∧ ∃ a ∈ d,
+          Q.Le w a := by
     rw [ZFSet.mem_sep]
     constructor
     · rintro ⟨-, w', -, y', -, he, h1⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact h1
     · rintro ⟨⟨x, hx, rfl⟩, a, ha, hwa⟩
-      have hy : ZFSet.pair x o ∈ ZFSet.prod grid codeSet := ZFSet.pair_mem_prod.mpr ⟨hx, hoC⟩
+      have hy : ZFSet.pair x o ∈ ZFSet.prod natPairs codeSet := ZFSet.pair_mem_prod.mpr ⟨hx, hoC⟩
       exact ⟨ZFSet.pair_mem_prod.mpr ⟨hwa.mem_left, hy⟩, w, hwa.mem_left, _, hy, rfl,
         ⟨x, hx, rfl⟩, a, ha, hwa⟩
   refine ⟨_, hG, ⟨ZFSet.sep_subset, fun {p q x} hqp hp ↦ ?_, fun {p x a a'} ha ha' ↦ ?_,
@@ -177,14 +180,14 @@ theorem generic (R : Run h x S F b G L lv c) (hP : Has N (D.poset h.sub h.T_mem 
   have hne := h.model.nonempty
   obtain ⟨a, haN, ha⟩ := hN.pick (sep_mem_model hN hdN (R := fun a ↦ ∀ x ∈ S (n + 1),
     ((∀ y ∈ x, y ∈ v) ∨ ∀ y ∈ v, y ∈ x) → x ∈ a) (by bdef hne))
-    ⟨a, ZFSet.mem_sep.mpr ⟨ha, fun x hx h1 ↦ hva (mem_cone.mpr ⟨hx, h1.imp
+    ⟨a, ZFSet.mem_sep.mpr ⟨ha, fun x hx h1 ↦ hva (mem_subtreeAt.mpr ⟨hx, h1.imp
       (fun h _ h' ↦ h _ h') fun h _ h' ↦ h _ h'⟩)⟩⟩
   obtain ⟨ha, hSa⟩ := ZFSet.mem_sep.mp ha
   have hcC := cone_mem_conds h.sub h.valid hrC hvr
-  refine ⟨a, ZFSet.mem_inter.mpr ⟨ha, haN⟩, cone r v, hcC,
-    (poset_le h.sub h.T_mem h.Y_mem).mpr ⟨hcC, hrC, cone_sub⟩,
+  refine ⟨a, ZFSet.mem_inter.mpr ⟨ha, haN⟩, subtreeAt r v, hcC,
+    (poset_le h.sub h.T_mem h.Y_mem).mpr ⟨hcC, hrC, subtreeAt_subset⟩,
     (poset_le h.sub h.T_mem h.Y_mem).mpr ⟨hcC, hds ha, fun x hx ↦ ?_⟩⟩
-  obtain ⟨hx, hxv⟩ := mem_cone.mp hx
+  obtain ⟨hx, hxv⟩ := mem_subtreeAt.mp hx
   exact hSa x (hrS hx) (hxv.imp (fun h _ h' ↦ h h') fun h _ h' ↦ h h')
 
 end Run

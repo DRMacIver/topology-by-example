@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Rows
 
 /-!
@@ -55,7 +56,7 @@ theorem FreeOn.mono (h : FreeOn P B E Z u) (hv : P.Le v u) : FreeOn P B E Z v :=
 are caught. -/
 structure GoodAt (T : TestSystem.{u}) (B : ZFSet.{u} → ZFSet.{u} → Prop) (R : ZFSet.{u})
     (P : ForcingPoset V) (N q : ZFSet.{u}) : Prop where
-  avoid : ∀ ρ ∈ R, ∀ H ∈ N, Table P grid T.A (wide T.A ρ) H → ∀ u, P.Le u q → ∃ u', P.Le u' u ∧
+  avoid : ∀ ρ ∈ R, ∀ H ∈ N, Table P natPairs T.A (wide T.A ρ) H → ∀ u, P.Le u q → ∃ u', P.Le u' u ∧
     ∃ k : ℕ, ∀ i ≥ k, ∀ m ≥ i, ∀ w, P.Le w u' → ∀ a,
       ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) a) ∈ H → ¬ B w a
   catch_ : ∀ t ∈ N, Table P ZFSet.omega T.B T.U t → ∀ u, P.Le u q → ∀ k : ℕ, ∃ u', P.Le u' u ∧
@@ -71,9 +72,10 @@ def Settles (D Z j p : ZFSet.{u}) : Prop := ∀ e ∈ j, ∀ m ∈ j, ZFSet.pair
 the submodel which meets the requirement with index `i`. -/
 theorem exists_selected (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
     (h : Proj P Q k) (hq : IsNGenericIn V P N q) {c i : ℕ} {C : ZFSet.{u}}
-    (hE : Table P grid T.A C E) (hD' : Table Q grid T.A W D') (hsame : SameRows (zfNat c) D D')
+    (hE : Table P natPairs T.A C E) (hD' : Table Q natPairs T.A W D')
+    (hsame : SameRows (zfNat c) D D')
     (hF : Table P ZFSet.omega Q.P X F) (hFN : F ∈ N)
-    (hH : Table P (ZFSet.prod ZFSet.omega grid) T.A (lift₂ T.A W) H)
+    (hH : Table P (ZFSet.prod ZFSet.omega natPairs) T.A (lift₂ T.A W) H)
     (hFH : ∀ v i r, ZFSet.pair v (ZFSet.pair i r) ∈ F → Choice T.A P Q k E D D' p s v i r ∧
       Reads T.A P Q k (sec P.P T.A H i) D' v r)
     (hZ : ∀ z ∈ Z, ∃ e < c, ∃ m : ℕ, z = ZFSet.pair (zfNat e) (zfNat m)) (hci : c ≤ i)
@@ -155,7 +157,7 @@ theorem exists_selected (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk 
 
 /-- A row of a table avoids the bad tests from some place on. -/
 theorem GoodAt.exists_free (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN : Has N P)
-    (hT : T.Mem N) (hW : Rated R W) (hE : Table P grid T.A W E) (hEN : E ∈ N) (c : ℕ)
+    (hT : T.Mem N) (hW : Rated R W) (hE : Table P natPairs T.A W E) (hEN : E ∈ N) (c : ℕ)
     (hu : P.Le u q) :
     ∃ u', P.Le u' u ∧ ∃ k : ℕ, ∀ m ≥ k, ∀ w, P.Le w u' → ∀ a,
       ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat c) (zfNat m)) a) ∈ E →
@@ -164,13 +166,13 @@ theorem GoodAt.exists_free (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN : 
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   obtain ⟨hPc, hPo⟩ := hPN
   have hA := hT.A
-  have hg := prod_in hm hω hω
-  have hgA := prod_in hm hg hA
+  have hg := Model.prod_mem hm hω hω
+  have hgA := Model.prod_mem hm hg hA
   have hc := zfNat_mem_omega.{u} c
   have hcN : zfNat c ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 hne hc
   obtain ⟨ρ, hρ, hρW⟩ := hW _ hc
   let K (r y a : ZFSet.{u}) : Prop := ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, y = ZFSet.pair i m ∧
-    ∃ z ∈ grid, z = ZFSet.pair (zfNat c) m ∧ ZFSet.pair r (ZFSet.pair z a) ∈ E
+    ∃ z ∈ natPairs, z = ZFSet.pair (zfNat c) m ∧ ZFSet.pair r (ZFSet.pair z a) ∈ E
   have hK {r i m a} : K r (ZFSet.pair i m) a ↔ i ∈ ZFSet.omega ∧ m ∈ ZFSet.omega ∧
       ZFSet.pair r (ZFSet.pair (ZFSet.pair (zfNat c) m) a) ∈ E := by
     constructor
@@ -179,7 +181,7 @@ theorem GoodAt.exists_free (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN : 
       exact ⟨hi, hm, h2⟩
     · rintro ⟨hi, hm, h⟩
       exact ⟨i, hi, m, hm, rfl, _, ZFSet.pair_mem_prod.mpr ⟨hc, hm⟩, rfl, h⟩
-  have hH : Table P grid T.A (wide T.A ρ) (tabSet P.P grid T.A K) := by
+  have hH : Table P natPairs T.A (wide T.A ρ) (tabSet P.P natPairs T.A K) := by
     refine table_tabSet ?_ ?_ ?_ ?_
     · rintro v w y a hle ⟨i, hi, m, hm, rfl, z, hz, h1, h⟩
       exact ⟨i, hi, m, hm, rfl, z, hz, h1, hE.down hle h⟩
@@ -191,7 +193,8 @@ theorem GoodAt.exists_free (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN : 
       obtain ⟨i, hi, m, hm, rfl⟩ := ZFSet.mem_prod.mp hy
       obtain ⟨w, a, h1, h2⟩ := hE.dense v hv _ (ZFSet.pair_mem_prod.mpr ⟨hc, hm⟩)
       exact ⟨w, h1, a, (hE.mem h2).2.2, hK.mpr ⟨hi, hm, h2⟩⟩
-  obtain ⟨u', hu', k, hk⟩ := hG.avoid ρ hρ _ (sep_mem_model hm (prod_in hm hPc (prod_in hm hg hA))
+  obtain ⟨u', hu', k, hk⟩ :=
+    hG.avoid ρ hρ _ (sep_mem_model hm (Model.prod_mem hm hPc (Model.prod_mem hm hg hA))
     (by unfold K; bdef hne)) hH u hu
   refine ⟨u', hu', k, fun m hmk w hw a ha ↦ hk k le_rfl m hmk w hw a (mem_tabSet.mpr ?_)⟩
   exact ⟨hw.mem_left, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega k, zfNat_mem_omega m⟩,
@@ -199,7 +202,8 @@ theorem GoodAt.exists_free (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN : 
 
 /-- Finitely many rows of all sections avoid the bad tests from the index of the section on. -/
 theorem GoodAt.exists_avoid (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN : Has N P)
-    (hT : T.Mem N) (hW : Rated R W) (hH : Table P (ZFSet.prod ZFSet.omega grid) T.A (lift₂ T.A W) H)
+    (hT : T.Mem N) (hW : Rated R W) (hH : Table P (ZFSet.prod ZFSet.omega natPairs) T.A
+    (lift₂ T.A W) H)
     (hHN : H ∈ N) (c : ℕ) (hu : P.Le u q) :
     ∃ u', P.Le u' u ∧ ∃ k : ℕ, ∀ i ≥ k, ∀ e < c, ∀ m ≥ i, ∀ w, P.Le w u' → ∀ b,
       ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat i) (ZFSet.pair (zfNat e) (zfNat m))) b) ∈ H →
@@ -208,9 +212,9 @@ theorem GoodAt.exists_avoid (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN :
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   obtain ⟨hPc, hPo⟩ := hPN
   have hA := hT.A
-  have hg := prod_in hm hω hω
-  have hgA := prod_in hm hg hA
-  have hog := prod_in hm hω hg
+  have hg := Model.prod_mem hm hω hω
+  have hgA := Model.prod_mem hm hg hA
+  have hog := Model.prod_mem hm hω hg
   induction c with
   | zero => exact ⟨u, .refl hu.mem_left, 0, fun _ _ e he ↦ by omega⟩
   | succ c ih =>
@@ -220,7 +224,7 @@ theorem GoodAt.exists_avoid (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN :
       hc
     obtain ⟨ρ, hρ, hρW⟩ := hW _ hc
     let K (r y a : ZFSet.{u}) : Prop := ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, y = ZFSet.pair i m ∧
-      ∃ x ∈ grid, x = ZFSet.pair (zfNat c) m ∧ ∃ z ∈ ZFSet.prod ZFSet.omega grid,
+      ∃ x ∈ natPairs, x = ZFSet.pair (zfNat c) m ∧ ∃ z ∈ ZFSet.prod ZFSet.omega natPairs,
         z = ZFSet.pair i x ∧ ZFSet.pair r (ZFSet.pair z a) ∈ H
     have hK {r i m a} : K r (ZFSet.pair i m) a ↔ i ∈ ZFSet.omega ∧ m ∈ ZFSet.omega ∧
         ZFSet.pair r (ZFSet.pair (ZFSet.pair i (ZFSet.pair (zfNat c) m)) a) ∈ H := by
@@ -231,7 +235,7 @@ theorem GoodAt.exists_avoid (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN :
       · rintro ⟨hi, hm, h⟩
         have hx := ZFSet.pair_mem_prod.mpr ⟨hc, hm⟩
         exact ⟨i, hi, m, hm, rfl, _, hx, rfl, _, ZFSet.pair_mem_prod.mpr ⟨hi, hx⟩, rfl, h⟩
-    have hK' : Table P grid T.A (wide T.A ρ) (tabSet P.P grid T.A K) := by
+    have hK' : Table P natPairs T.A (wide T.A ρ) (tabSet P.P natPairs T.A K) := by
       refine table_tabSet ?_ ?_ ?_ ?_
       · rintro v w y a hle ⟨i, hi, m, hm, rfl, x, hx, h1, z, hz, h2, h⟩
         exact ⟨i, hi, m, hm, rfl, x, hx, h1, z, hz, h2, hH.down hle h⟩
@@ -246,7 +250,8 @@ theorem GoodAt.exists_avoid (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN :
           ⟨hi, ZFSet.pair_mem_prod.mpr ⟨hc, hm⟩⟩)
         exact ⟨w, h1, a, (hH.mem h2).2.2, hK.mpr ⟨hi, hm, h2⟩⟩
     obtain ⟨u₂, h3, k₂, h4⟩ := hG.avoid ρ hρ _ (sep_mem_model hm
-      (prod_in hm hPc (prod_in hm hg hA)) (by unfold K; bdef hne)) hK' u₁ (h1.trans hu)
+      (Model.prod_mem hm hPc (Model.prod_mem hm hg hA)) (by unfold K; bdef hne)) hK' u₁
+      (h1.trans hu)
     refine ⟨u₂, h3.trans h1, max k₁ k₂, fun i hi e he m hmi w hw b hb ↦ ?_⟩
     rcases Nat.lt_succ_iff_lt_or_eq.mp he with he | rfl
     · exact h2 i (le_trans (le_max_left _ _) hi) e he m hmi w (hw.trans h3) b hb
@@ -260,23 +265,24 @@ the given task. -/
 theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
     (h : Proj P Q k) (hT : T.Mem N) (hRN : R ∈ N) (hq : IsNGenericIn V P N q)
     (hG : GoodAt T B R P N q) {c : ℕ}
-    (hW : Rated R W) (hWN : W ∈ N) (hD : Table Q grid T.A W D) (hDN : D ∈ N)
-    (hE : Table P grid T.A W E) (hEN : E ∈ N)
+    (hW : Rated R W) (hWN : W ∈ N) (hD : Table Q natPairs T.A W D) (hDN : D ∈ N)
+    (hE : Table P natPairs T.A W E) (hEN : E ∈ N)
     (hZN : Z ∈ N) (hZ : Demand (zfNat c) Z) (hp : p ∈ Q.P) (hpN : p ∈ N)
     (hsN : restrict p k ∈ N) (hr : Reads T.A P Q k E D (restrict p k) p) (haq : P.Le a q)
     (has : P.Le a (restrict p k)) (hfree : FreeOn P B E Z a) (hx : x ∈ N) (j : ℕ) :
     ∃ a', P.Le a' a ∧ ∃ p' ∈ N, ∃ W' ∈ N, ∃ D' ∈ N, ∃ E' ∈ N, ∃ Z' ∈ N, Q.Le p' p ∧
-      Rated R W' ∧ Table Q grid T.A W' D' ∧ Table P grid T.A W' E' ∧ Demand (zfNat (c + 1)) Z' ∧
+      Rated R W' ∧ Table Q natPairs T.A W' D' ∧ Table P natPairs T.A W' E' ∧
+      Demand (zfNat (c + 1)) Z' ∧
       Reads T.A P Q k E' D' (restrict p' k) p' ∧ P.Le a' (restrict p' k) ∧
       FreeOn P B E' Z' a' ∧ Z ⊆ Z' ∧ SameRows (zfNat c) D D' ∧
       Settles D' Z (zfNat j) p' ∧ Done T R Q x (zfNat j) (zfNat c) D' p' := by
   have hω := omega_in hm hPN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
-  have hg := prod_in hm hω hω
+  have hg := Model.prod_mem hm hω hω
   have hA := hT.A
   have hB := hT.B
-  have hgA := prod_in hm hg hA
-  have hωB := prod_in hm hω hB
+  have hgA := Model.prod_mem hm hg hA
+  have hωB := Model.prod_mem hm hω hB
   have nat (n : ℕ) : zfNat n ∈ N :=
     elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 hne (zfNat_mem_omega n)
   obtain ⟨W', hWN', hW', D', hDN', hD', hsame, hrow⟩ :=
@@ -310,7 +316,8 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
           obtain ⟨b, hb, h5⟩ := h2 i r (ZFSet.mem_sep.mp (hF.small h4)).2 hc
           exact ⟨w, h3, b, hb, r, (hF.mem h4).2.2, h4, h5⟩
       obtain ⟨a₂, h3, n, hn, b, hb, h4⟩ := hG.catch_ _ (sep_mem_model hm
-        (prod_in hm hPc (prod_in hm hω hB)) (by unfold K; bdef hne)) hK' a₁ (ha₁.trans haq)
+        (Model.prod_mem hm hPc (Model.prod_mem hm hω hB)) (by unfold K; bdef hne)) hK' a₁
+        (ha₁.trans haq)
           (max k₁ (max c j))
       obtain ⟨-, -, -, r, -, h5, h6⟩ := mem_tabSet.mp h4
       exact ⟨a₂, h3, n, hn, fun _ ↦ ⟨b, hb, r, h5, h6⟩⟩
@@ -332,8 +339,8 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
   have hcN := nat c
   have hEN' : E' ∈ N := by
     have hPc := hPN.carrier
-    have hog := prod_in hm hω hg
-    have hsec : E' = tabSet P.P grid T.A fun v x a ↦ ∃ y ∈ ZFSet.prod ZFSet.omega grid,
+    have hog := Model.prod_mem hm hω hg
+    have hsec : E' = tabSet P.P natPairs T.A fun v x a ↦ ∃ y ∈ ZFSet.prod ZFSet.omega natPairs,
         y = ZFSet.pair (zfNat n) x ∧ ZFSet.pair v (ZFSet.pair y a) ∈ H := by
       unfold E' sec
       congr 1
@@ -342,13 +349,13 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
       rintro ⟨y, -, rfl, h⟩
       exact h
     rw [hsec]
-    exact sep_mem_model hm (prod_in hm hPc (prod_in hm hg hA)) (by bdef hne)
-  have hE' : Table P grid T.A W' E' := table_sec hH (zfNat_mem_omega n)
+    exact sep_mem_model hm (Model.prod_mem hm hPc (Model.prod_mem hm hg hA)) (by bdef hne)
+  have hE' : Table P natPairs T.A W' E' := table_sec hH (zfNat_mem_omega n)
   obtain ⟨a₄, ha₄, m₀, hm₀⟩ := hG.exists_free hm hPN hT hW' hE' hEN' c
     (ha₃.trans (ha₂'.trans haq))
   have hmN := nat m₀
   let Z' := ZFSet.sep (fun z ↦ z ∈ Z ∨ ∃ m ∈ ZFSet.omega, z = ZFSet.pair (zfNat c) m ∧
-    m ∉ zfNat m₀) grid
+    m ∉ zfNat m₀) natPairs
   have hZm {e m} : ZFSet.pair e m ∈ Z' ↔ ZFSet.pair e m ∈ Z ∨
       (e = zfNat c ∧ m ∈ ZFSet.omega ∧ m ∉ zfNat m₀) := by
     constructor
@@ -419,13 +426,14 @@ abbrev GoodAt (T : TestSystem.{u}) (R : ZFSet.{u}) (P : ForcingPoset V) (N q : Z
 theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
     (h : Proj P Q k) (hT : T.Mem N) (hRN : R ∈ N) (hq : IsNGenericIn V P N q)
     (hG : GoodAt T R P N q) {c : ℕ}
-    (hW : Rated R W) (hWN : W ∈ N) (hD : Table Q grid T.A W D) (hDN : D ∈ N)
-    (hE : Table P grid T.A W E) (hEN : E ∈ N)
+    (hW : Rated R W) (hWN : W ∈ N) (hD : Table Q natPairs T.A W D) (hDN : D ∈ N)
+    (hE : Table P natPairs T.A W E) (hEN : E ∈ N)
     (hZN : Z ∈ N) (hZ : Demand (zfNat c) Z) (hp : p ∈ Q.P) (hpN : p ∈ N)
     (hsN : restrict p k ∈ N) (hr : Reads T.A P Q k E D (restrict p k) p) (haq : P.Le a q)
     (has : P.Le a (restrict p k)) (hfree : FreeOn P T.bad E Z a) (hx : x ∈ N) (j : ℕ) :
     ∃ a', P.Le a' a ∧ ∃ p' ∈ N, ∃ W' ∈ N, ∃ D' ∈ N, ∃ E' ∈ N, ∃ Z' ∈ N, Q.Le p' p ∧
-      Rated R W' ∧ Table Q grid T.A W' D' ∧ Table P grid T.A W' E' ∧ Demand (zfNat (c + 1)) Z' ∧
+      Rated R W' ∧ Table Q natPairs T.A W' D' ∧ Table P natPairs T.A W' E' ∧
+      Demand (zfNat (c + 1)) Z' ∧
       Reads T.A P Q k E' D' (restrict p' k) p' ∧ P.Le a' (restrict p' k) ∧
       FreeOn P T.bad E' Z' a' ∧ Z ⊆ Z' ∧ SameRows (zfNat c) D D' ∧
       Safe T.bad D' Z (zfNat j) p' ∧ Done T R Q x (zfNat j) (zfNat c) D' p' := by

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # Orders with countable traces and a ccc product with a Souslin tree
@@ -257,6 +258,23 @@ theorem admissible_full (hS : S ∈ N) (hT : IsBinarySouslinTreeIn N S) :
   exact ⟨⟨∅, h0, ZFSet.pair_mem_prod.mpr ⟨h0, h0⟩⟩, fun ξ hξ ↦ ZFSet.pair_mem_prod.mpr ⟨hξ, hξ⟩,
     fun ξ hξ e he _ ↦ ZFSet.pair_mem_prod.mpr ⟨hξ, he⟩, fun ξ hξ η _ ζ hζ _ _ ↦
       ZFSet.pair_mem_prod.mpr ⟨hξ, hζ⟩, hlink, countableTraces_full⟩
+
+/-- Linked sets are described by a formula. -/
+theorem pureFormula_linked : PureFormula.{u} (fun N ρ ↦ Linked N (ρ 2) (ρ 1) (ρ 0)) := by
+  have htriple (i x p e : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+      ZFSet.pair (ρ x) (ZFSet.pair (ρ p) (ρ e)) ∈ ρ i) :=
+    (PureDelta0.bex_ran i ((PureDelta0.isPair (p + 1) (e + 1) 0).and
+      (PureDelta0.pair_mem (x + 1) 0 (i + 1)))).of_iff fun ρ ↦
+        ⟨fun ⟨q, _, he, h⟩ ↦ by
+          simp only [envCons_zero, envCons_succ] at he h
+          rwa [he] at h, fun h ↦ ⟨_, mem_ran.mpr ⟨_, h⟩, rfl, h⟩⟩
+  have h := (PureDelta0.ball 2 (PureDelta0.bex 3 ((PureDelta0.mem 1 0).and (PureDelta0.bex 4
+    (PureDelta0.bex 6 (htriple 4 2 1 0)))))).imp (PureDelta0.bex 2 (PureDelta0.bex 3
+      ((PureDelta0.eq 1 0).not.and (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7
+        (PureDelta0.bex 8 ((htriple 6 5 3 1).and ((htriple 6 4 2 0).and
+          ((pureDelta0_meets 8 7 3 2).and (PureDelta0.bex 9 ((PureDelta0.subset 2 0).and
+            (PureDelta0.subset 1 0)))))))))))))
+  exact h.toPureFormula.all
 
 end HechlerSouslin
 

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Basic
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.TestSystems.Submodels
@@ -30,7 +31,6 @@ universe u
 namespace TopologyByExample.Forcing.MeasuredModel
 
 open TransitiveModel PPointLimit PartitionTight RandomGuess
-open ProperIteration (prod_mem_submodel)
 
 /-- There are no sequences of tests to be caught, and no prescribed traces. -/
 @[expose] def Plain (T : TestSystem.{u}) : Prop := T.U = ∅ ∧ T.X = ∅
@@ -48,9 +48,6 @@ structure Translates (T : TestSystem.{u}) (R : ZFSet.{u}) (T' : TestSystem.{u})
 
 variable {T T' : TestSystem.{u}} {R R' L L' θ N g : ZFSet.{u}}
 
-private theorem mem_grid (i m : ℕ) : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ grid :=
-  ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
-
 section Function
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
@@ -58,21 +55,21 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 /-- The translation of a double sequence. -/
 private theorem exists_translation (hm : Model V θ N) (hL : Translates T R T' R' L) (hLN : L ∈ N)
     (hA : T.A ∈ N) (hA' : T'.A ∈ N) (hω : ZFSet.omega ∈ N) (hgN : g ∈ N)
-    (hg : ZFSet.IsFunc grid T.A g) : ∃ g' ∈ N, ZFSet.IsFunc grid T'.A g' ∧
+    (hg : ZFSet.IsFunc natPairs T.A g) : ∃ g' ∈ N, ZFSet.IsFunc natPairs T'.A g' ∧
       ∀ i m : ℕ, ZFSet.pair (ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat i) (zfNat m))))
         (apply g' (ZFSet.pair (zfNat i) (zfNat m))) ∈ L := by
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
-  have hgr : grid ∈ N := prod_mem_submodel hm hω hω
+  have hgr : natPairs ∈ N := Model.prod_mem hm hω hω
   have hgn := isFunction_of_isFunc hg
-  let g' := ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ x ∈ grid, ∃ b ∈ T'.A,
+  let g' := ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ x ∈ natPairs, ∃ b ∈ T'.A,
     ∃ a ∈ T.A, x = ZFSet.pair i m ∧ z = ZFSet.pair x b ∧ ZFSet.pair x a ∈ g ∧
       ∃ y ∈ ZFSet.prod ZFSet.omega T.A, y = ZFSet.pair m a ∧ ZFSet.pair y b ∈ L)
-    (ZFSet.prod grid T'.A)
-  have hωA := prod_mem_submodel hm hω hA
-  have hg'N : g' ∈ N := sep_mem_model hm (prod_mem_submodel hm hgr hA') (by bdef hne)
+    (ZFSet.prod natPairs T'.A)
+  have hωA := Model.prod_mem hm hω hA
+  have hg'N : g' ∈ N := sep_mem_model hm (Model.prod_mem hm hgr hA') (by bdef hne)
   have hp (i m : ℕ) : ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m))
       (apply g (ZFSet.pair (zfNat i) (zfNat m))) ∈ g :=
-    pair_apply_mem hgn ((dom_eq_of_isFunc hg).symm ▸ mem_grid i m)
+    pair_apply_mem hgn ((dom_eq_of_isFunc hg).symm ▸ pair_zfNat_mem_natPairs i m)
   have hg'i {i m : ℕ} {b : ZFSet.{u}} : ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) b ∈ g' ↔
       b ∈ T'.A ∧ ZFSet.pair (ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat i) (zfNat m)))) b
         ∈ L := by
@@ -86,19 +83,20 @@ private theorem exists_translation (hm : Model V θ N) (hL : Translates T R T' R
       rw [apply_eq_of_mem hgn h2]
       exact ⟨hb, h3⟩
     · rintro ⟨hb, h⟩
-      have ha := apply_mem_codomain hg (mem_grid i m)
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨mem_grid i m, hb⟩, _, zfNat_mem_omega i, _,
-        zfNat_mem_omega m, _, mem_grid i m, _, hb, _, ha, rfl, rfl, hp i m, _,
+      have ha := apply_mem_codomain hg (pair_zfNat_mem_natPairs i m)
+      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨pair_zfNat_mem_natPairs i m, hb⟩, _,
+        zfNat_mem_omega i, _,
+        zfNat_mem_omega m, _, pair_zfNat_mem_natPairs i m, _, hb, _, ha, rfl, rfl, hp i m, _,
         ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega m, ha⟩, rfl, h⟩
-  have hf : ZFSet.IsFunc grid T'.A g' := by
+  have hf : ZFSet.IsFunc natPairs T'.A g' := by
     refine ⟨ZFSet.sep_subset, fun x hx ↦ ?_⟩
     obtain ⟨i, hi, m, hm, rfl⟩ := ZFSet.mem_prod.mp hx
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    obtain ⟨b, hb, h⟩ := hL.total m _ (apply_mem_codomain hg (mem_grid i m))
+    obtain ⟨b, hb, h⟩ := hL.total m _ (apply_mem_codomain hg (pair_zfNat_mem_natPairs i m))
     exact ⟨b, hg'i.mpr ⟨hb, h⟩, fun c hc ↦ hL.unique (hg'i.mp hc).2 h⟩
   exact ⟨g', hg'N, hf, fun i m ↦ (hg'i.mp (pair_apply_mem (isFunction_of_isFunc hf)
-    ((dom_eq_of_isFunc hf).symm ▸ mem_grid i m))).2⟩
+    ((dom_eq_of_isFunc hf).symm ▸ pair_zfNat_mem_natPairs i m))).2⟩
 
 /-- **Good submodels and translations.** -/
 theorem goodR_of_translates (hm : Model V θ N) (hL : Translates T R T' R' L) (hLN : L ∈ N)
@@ -126,23 +124,23 @@ theorem _root_.TopologyByExample.Forcing.RandomGuess.OneStepR.translate {M : CTM
   obtain ⟨hzN, hLN, hLN', hTN', hRN'⟩ := hz θ N hm hz'
   have hω := omega_in hm hPN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
-  have hgr : grid ∈ N := prod_mem_submodel hm hω hω
+  have hgr : natPairs ∈ N := Model.prod_mem hm hω hω
   have hA := hTN.A
   have hA' := hTN'.A
-  have hωA := prod_mem_submodel hm hω hA
-  have hgA := prod_mem_submodel hm hgr hA
-  have hgA' := prod_mem_submodel hm hgr hA'
+  have hωA := Model.prod_mem hm hω hA
+  have hgA := Model.prod_mem hm hgr hA
+  have hgA' := Model.prod_mem hm hgr hA'
   -- the translated table
-  let E := ZFSet.sep (fun w ↦ ∃ p ∈ Q.P, ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ x ∈ grid,
-    ∃ b ∈ T'.A, ∃ a ∈ T.A, ∃ y ∈ ZFSet.prod grid T'.A, ∃ y' ∈ ZFSet.prod grid T.A,
+  let E := ZFSet.sep (fun w ↦ ∃ p ∈ Q.P, ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ x ∈ natPairs,
+    ∃ b ∈ T'.A, ∃ a ∈ T.A, ∃ y ∈ ZFSet.prod natPairs T'.A, ∃ y' ∈ ZFSet.prod natPairs T.A,
     ∃ v ∈ ZFSet.prod ZFSet.omega T.A, x = ZFSet.pair i m ∧ y = ZFSet.pair x b ∧
       y' = ZFSet.pair x a ∧ v = ZFSet.pair m a ∧ w = ZFSet.pair p y ∧ ZFSet.pair p y' ∈ D ∧
-      ZFSet.pair v b ∈ L) (ZFSet.prod Q.P (ZFSet.prod grid T'.A))
-  have hEN : E ∈ N := sep_mem_model hm (prod_mem_submodel hm hPc hgA') (by bdef hne)
-  let Y := ZFSet.sep (fun w ↦ ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ x ∈ grid,
+      ZFSet.pair v b ∈ L) (ZFSet.prod Q.P (ZFSet.prod natPairs T'.A))
+  have hEN : E ∈ N := sep_mem_model hm (Model.prod_mem hm hPc hgA') (by bdef hne)
+  let Y := ZFSet.sep (fun w ↦ ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ x ∈ natPairs,
     ∃ b ∈ T'.A, ∃ a ∈ T.A, ∃ v ∈ ZFSet.prod ZFSet.omega T.A, x = ZFSet.pair i m ∧
       v = ZFSet.pair m a ∧ w = ZFSet.pair x b ∧ ZFSet.pair x a ∈ W ∧ ZFSet.pair v b ∈ L)
-    (ZFSet.prod grid T'.A)
+    (ZFSet.prod natPairs T'.A)
   have hYN : Y ∈ N := sep_mem_model hm hgA' (by bdef hne)
   have hE {p : ZFSet.{u}} {i m : ℕ} {b : ZFSet.{u}} :
       ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) b) ∈ E ↔ b ∈ T'.A ∧ ∃ a,
@@ -158,7 +156,7 @@ theorem _root_.TopologyByExample.Forcing.RandomGuess.OneStepR.translate {M : CTM
       exact ⟨hb, a, h2, h3⟩
     · rintro ⟨hb, a, h1, h2⟩
       obtain ⟨hp, -, ha⟩ := hD.mem h1
-      have hx := mem_grid.{u} i m
+      have hx := pair_zfNat_mem_natPairs.{u} i m
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.pair_mem_prod.mpr ⟨hx, hb⟩⟩, p,
         hp, _, zfNat_mem_omega i, _, zfNat_mem_omega m, _, hx, b, hb, a, ha, _,
         ZFSet.pair_mem_prod.mpr ⟨hx, hb⟩, _, ZFSet.pair_mem_prod.mpr ⟨hx, ha⟩, _,
@@ -167,8 +165,9 @@ theorem _root_.TopologyByExample.Forcing.RandomGuess.OneStepR.translate {M : CTM
       (h1 : ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) a ∈ W)
       (h2 : ZFSet.pair (ZFSet.pair (zfNat m) a) b ∈ L) :
       ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) b ∈ Y :=
-    ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨mem_grid i m, hb⟩, _, zfNat_mem_omega i, _,
-      zfNat_mem_omega m, _, mem_grid i m, b, hb, a, ha, _,
+    ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨pair_zfNat_mem_natPairs i m, hb⟩, _,
+      zfNat_mem_omega i, _,
+      zfNat_mem_omega m, _, pair_zfNat_mem_natPairs i m, b, hb, a, ha, _,
       ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega m, ha⟩, rfl, rfl, rfl, h1, h2⟩
   have hEx {p x b : ZFSet.{u}} (h : ZFSet.pair p (ZFSet.pair x b) ∈ E) :
       ∃ i m : ℕ, x = ZFSet.pair (zfNat i) (zfNat m) := by
@@ -177,7 +176,7 @@ theorem _root_.TopologyByExample.Forcing.RandomGuess.OneStepR.translate {M : CTM
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     exact ⟨i, m, rfl⟩
-  have hET : Table Q grid T'.A Y E := by
+  have hET : Table Q natPairs T'.A Y E := by
     refine ⟨ZFSet.sep_subset, fun {q p x} hqp hx ↦ ?_, fun {p x b c} hb hc ↦ ?_,
       fun {p x b} hb ↦ ?_, fun p hp x hx ↦ ?_⟩
     · obtain ⟨y, hy, b, hb, rfl⟩ := ZFSet.mem_prod.mp
@@ -212,7 +211,7 @@ theorem _root_.TopologyByExample.Forcing.RandomGuess.OneStepR.translate {M : CTM
   obtain ⟨g', hgN', hgf', hgg⟩ := exists_translation hm hL hLN hA hA' hω hgN hi.value
   have hi' : InterpretsR T' R' Q E c r g' := by
     refine ⟨hi.func, hi.below, hgf', fun e ↦ ?_, fun i e he m hm' ↦ hE.mpr
-      ⟨apply_mem_codomain hgf' (mem_grid e m), _, hi.decides i e he m hm', hgg e m⟩⟩
+      ⟨apply_mem_codomain hgf' (pair_zfNat_mem_natPairs e m), _, hi.decides i e he m hm', hgg e m⟩⟩
     obtain ⟨ρ, hρ, h1⟩ := hi.rate e
     obtain ⟨ρ', hρ', h2⟩ := hL.rate ρ hρ
     exact ⟨ρ', hρ', fun m ↦ h2 _ _ _ (h1 m) (hgg e m)⟩

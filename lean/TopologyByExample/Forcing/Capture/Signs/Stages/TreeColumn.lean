@@ -86,7 +86,7 @@ theorem uniform_treeRows (N : Device.{u}) : Uniform.{u} fun V _ ρ ↦
     TreeRows V N (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 7) (ρ 8) (ρ 9) := by
   unfold TreeRows
   uform_auto [Formula.tall, Formula.conditions, uniform_treePanel, Formula.markedRows,
-    Formula.cut, Formula.guide, Rule.signed N 0 1 2 3 4 5 6 7 8]
+    FormulaMeta.term_restrict, Formula.guide, Rule.signed N 0 1 2 3 4 5 6 7 8]
 
 /-- Choose one signed graph for every guide inside the model. -/
 theorem treeRows_exists (h : Algebra S B) (ho : Ω ∈ V) (hS : S ∈ V) (hB : B ∈ V)
@@ -99,7 +99,7 @@ theorem treeRows_exists (h : Algebra S B) (ho : Ω ∈ V) (hS : S ∈ V) (hB : B
   have hd : Definable2 V fun η R ↦ restrict R Ω = guideAt Ω U η ∧
       Rule.Signed N S B Ω Ω (apply U Ω) w q (apply H (ZFSet.pair i (apply w η))) R := by
     zfparams [ho, hu, hS, hB, hw, hq, hh, hi] using
-      [Formula.cut, Formula.guide, Rule.signed N 0 1 2 3 4 5 6 7 8]
+      [FormulaMeta.term_restrict, Formula.guide, Rule.signed N 0 1 2 3 4 5 6 7 8]
   obtain ⟨R, hr, -, -, -, he⟩ := exists_selector_in_model ho hd a
   exact ⟨R, hr, U, hu, D.system, rfl, (treePanel_iff h ho hu).mpr p, r, he⟩
 

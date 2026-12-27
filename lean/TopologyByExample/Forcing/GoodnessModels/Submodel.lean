@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitMaster
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.Precaliber.Toolkit

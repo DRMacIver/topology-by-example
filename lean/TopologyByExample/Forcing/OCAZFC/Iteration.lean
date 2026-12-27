@@ -149,9 +149,9 @@ theorem exists_iteration (M : CTM.{u}) (hGCH : GCHIn M.carrier) {tag maBook ocaB
             (ZFSet.mem_insert_of_mem _ hα2)) K), p₁ ∈ K →
           let Pα := fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)
           let MK := (M.extend Pα hK).carrier
-          let EX := ocaVal (ZFSet.prod (aleph1In M.carrier)
+          let EX := nameValue (ZFSet.prod (aleph1In M.carrier)
             (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX (genericSet Pα K)
-          let B := ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
+          let B := nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
             τB (genericSet Pα K)
           ∃ xEnum ∈ MK, ZFSet.IsFunc (aleph1In MK) (omegaFunsIn MK) xEnum ∧
             (∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
@@ -163,9 +163,9 @@ theorem exists_iteration (M : CTM.{u}) (hGCH : GCHIn M.carrier) {tag maBook ocaB
           let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
             (ZFSet.mem_insert _ _)
           let MG := (M.extend P₂ hG).carrier
-          let EX := ocaVal (ZFSet.prod (aleph1In M.carrier)
+          let EX := nameValue (ZFSet.prod (aleph1In M.carrier)
             (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX (genericSet P₂ G)
-          let B := ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
+          let B := nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
             τB (genericSet P₂ G)
           ∀ xEnum ∈ MG, ZFSet.IsFunc (aleph1In M.carrier) (omegaFunsIn MG) xEnum →
             (∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
@@ -186,17 +186,18 @@ theorem exists_iteration (M : CTM.{u}) (hGCH : GCHIn M.carrier) {tag maBook ocaB
   have hGω := ccc_aleph1In_eq M _ (hccc _ _) hG
   -- the names have the same values in both extensions
   have hval {D τ : ZFSet.{u}} (h : ∀ k ∈ D, ∀ t ∈ apply τ k, t ∈ fsDomain M.carrier α) :
-      ocaVal D τ (genericSet (B.poset (B.index_lt hα)) (B.res G α)) =
-        ocaVal D τ (genericSet (B.poset B.index_top) G) := by
+      nameValue D τ (genericSet (B.poset (B.index_lt hα)) (B.res G α)) =
+        nameValue D τ (genericSet (B.poset B.index_top) G) := by
     refine ZFSet.ext fun k ↦ mem_ocaVal.trans (Iff.trans ?_ mem_ocaVal.symm)
     refine and_congr_right fun hk ↦ exists_congr fun t ↦ and_congr_right fun ht ↦ ?_
     rw [mem_genericSet hK.subset, mem_genericSet hG.subset]
     exact ⟨And.left, fun h' ↦ ⟨h', h k hk t ht⟩⟩
   rw [← hval hBα]
   rw [← hval hXα] at hxE
-  let EX := ocaVal (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX
+  let EX := nameValue (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}))
+    τX
     (genericSet (B.poset (B.index_lt hα)) (B.res G α))
-  let EB := ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
+  let EB := nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
     (genericSet (B.poset (B.index_lt hα)) (B.res G α))
   have hEB : EB ∈ (M.extend _ hK).carrier := by
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem

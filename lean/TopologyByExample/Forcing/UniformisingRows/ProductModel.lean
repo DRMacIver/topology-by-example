@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Iteration.NamedPoset
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.Boolean.ChainCondition
@@ -100,7 +101,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
             (M.extend _ hK).carrier (aleph1In V) (B.rel hβ K) e) ∧
       (∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
         (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-          FSBook.Always M B.mem B.func (FSBook.Witnessed Ψ) p F hα) →
+          FSBook.Always M B.mem B.func (SomeSet Ψ) p F hα) →
             ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply B.f α = F) ∧
       ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G,
         ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧
@@ -115,7 +116,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     exact ⟨rndBinSeqs_mem, hJ⟩
   obtain ⟨Θ, hΘ, hspec⟩ := Narrow.exists_property.{u}
-  obtain ⟨B, hB, hhit, hlate⟩ := Book.exists_mixed M hGCH (Ψ := FSBook.Witnessed Ψ) (.ex hΨ) hΘ
+  obtain ⟨B, hB, hhit, hlate⟩ := Book.exists_mixed M hGCH (Ψ := SomeSet Ψ) (.ex hΨ) hΘ
     hp (q := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J)))
     (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
@@ -130,7 +131,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
         (B.rel hβ K) (aleph1In M.carrier) e :=
     (hspec (M.extend _ hK).carrier _ _ _ (subset_genericExtension _ hK.one_mem hL)).mp (h K hK)
   have hnice {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
-      (h : FSBook.Always M B.mem B.func (FSBook.Witnessed Ψ) p (apply B.f β) hβ) (K : Set ZFSet.{u})
+      (h : FSBook.Always M B.mem B.func (SomeSet Ψ) p (apply B.f β) hβ) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hβ)) K) :
       ∃ e ∈ (M.extend _ hK).carrier,
         ProductNice (powersetIn V (ZFSet.prod (aleph1In V) (aleph1In V))) T.P T.le I s

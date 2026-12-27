@@ -41,7 +41,7 @@ namespace TopologyByExample.TrivialGluing
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.FilterMiller
 open Forcing.Unpredictable Forcing.TrivialInPowerRows Forcing.PPointLimit
 open Forcing.LaverHitting.Successor (stage)
-open TopologyByExample.TrivialAutomorphisms (finite_iff)
+open TopologyByExample.TrivialAutomorphisms (finite_iff ofFun)
 
 section Model
 
@@ -54,7 +54,7 @@ theorem finite_iff_of_inducesOn
     (hF : ZFSet.IsFunc (powersetIn N ZFSet.omega) (powersetIn N ZFSet.omega) F)
     (hL : LiftsAut (powersetIn N ZFSet.omega) ZFSet.omega F) {X : Set (ℕ × ℕ)} (hX : Real N X)
     (hi : InducesOn N F X) {a : Set ℕ} (ha : Real N a) :
-    {q ∈ X | ¬(q.2 ∈ mapOf F a ↔ q.1 ∈ a)}.Finite := by
+    {q ∈ X | ¬(q.2 ∈ ofFun F a ↔ q.1 ∈ a)}.Finite := by
   obtain ⟨-, h2, -, -⟩ := mapOf_spec hF hL
   let D : Set ℕ := {l | ∃ j, (l, j) ∈ X}
   have v (k : ℕ) : Term N (fun ρ : ℕ → ZFSet.{u} ↦ de ℕ (ρ k)) := .ofDef (.var k)
@@ -62,7 +62,7 @@ theorem finite_iff_of_inducesOn
   have hc : Real N (a ∩ D) := STerm.real (.inter (.const ha) (.const hD))
   have h3 := hi.2 _ hc fun l hl ↦ hl.2
   have h4 := hi.2 _ hD fun l hl ↦ hl
-  have h5 : image X (a ∩ D) =* mapOf F a ∩ image X D :=
+  have h5 : image X (a ∩ D) =* ofFun F a ∩ image X D :=
     h3.trans ((h2 a ha D hD).trans (.inter (.refl _) h4.symm))
   refine Set.Finite.of_finite_image (f := Prod.snd) (h5.subset ?_) fun q hq r hr h ↦
     Prod.ext ((hi.1 q hq.1 r hr.1).mpr h) h
@@ -79,9 +79,9 @@ theorem finite_iff_of_inducesOn
 theorem finite_iff_of_inducesOn'
     (hF : ZFSet.IsFunc (powersetIn N ZFSet.omega) (powersetIn N ZFSet.omega) F)
     (hL : LiftsAut (powersetIn N ZFSet.omega) ZFSet.omega F) {X : Set (ℕ × ℕ)} (hX : Real N X)
-    (hi : InducesOn N F X) {a c : Set ℕ} (hc : Real N c) (hca : mapOf F c =* a) :
+    (hi : InducesOn N F X) {a c : Set ℕ} (hc : Real N c) (hca : ofFun F c =* a) :
     {q ∈ X | ¬(q.1 ∈ c ↔ q.2 ∈ a)}.Finite := by
-  have h1 : {q ∈ X | ¬(q.2 ∈ mapOf F c ↔ q.2 ∈ a)}.Finite := by
+  have h1 : {q ∈ X | ¬(q.2 ∈ ofFun F c ↔ q.2 ∈ a)}.Finite := by
     refine Set.Finite.of_finite_image (f := Prod.snd) (hca.subset ?_) fun q hq r hr h ↦
       Prod.ext ((hi.1 q hq.1 r hr.1).mpr h) h
     rintro _ ⟨q, ⟨-, h⟩, rfl⟩
@@ -89,7 +89,7 @@ theorem finite_iff_of_inducesOn'
     tauto
   refine ((finite_iff_of_inducesOn hF hL hX hi hc).union h1).subset fun q hq ↦ ?_
   obtain ⟨hq, h⟩ := hq
-  by_cases h2 : q.2 ∈ mapOf F c ↔ q.1 ∈ c
+  by_cases h2 : q.2 ∈ ofFun F c ↔ q.1 ∈ c
   · exact .inr ⟨hq, fun h3 ↦ h (h2.symm.trans h3)⟩
   · exact .inl ⟨hq, h2⟩
 
@@ -201,7 +201,7 @@ theorem exists_candidates_of_name (hproper : CSIterAllProper M S)
             | exact isName_of_subset (fun _ h ↦ mem_mono hα hξs h) hE'n) (by
       simp only [Function.comp_apply, ρ, hωv hG, hσv, hyv, hzv, hwv, hEv hGK]
       refine ⟨⟨fun n hn ↦ ?_, pair_mem hΦ (hxH hG hGK)⟩, pair_mem hΦ hCr,
-        (finite_iff (A := mapOf (val G f) C) (B := A) fun n ↦ ?_).mpr hCA⟩
+        (finite_iff (A := ofFun (val G f) C) (B := A) fun n ↦ ?_).mpr hCA⟩
       · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
         refine (en_mem_st (a := n)).trans ⟨fun h ↦ ?_, fun ⟨T, hT, h⟩ ↦ ?_⟩
         · obtain ⟨T, hT, h⟩ := hE.truth _ (hC hG hGK) _ hn h
@@ -230,10 +230,10 @@ theorem exists_candidates_of_name (hproper : CSIterAllProper M S)
   have h10 := ZFSet.pair_mem_prod.mp (hΨ.1 h7)
   have h11 := (mem_powersetIn omega_mem).mp h9.1
   have h12 := (mem_powersetIn omega_mem).mp h10.1
-  rw [← hσH, rd_eq_mapOf hΨ h11.2 h6]
+  rw [← hσH, rd_eq_ofFun hΨ h11.2 h6]
   refine ⟨finite_iff_of_inducesOn hΨ hΨL hXH hi (real_rd h11.1),
     finite_iff_of_inducesOn' hΨ hΨL hXH hi (real_rd h12.1) ?_⟩
-  rw [← rd_eq_mapOf hΨ h12.2 h7]
+  rw [← rd_eq_ofFun hΨ h12.2 h7]
   exact (finite_iff fun n ↦ Iff.rfl).mp h8
 
 end Iteration

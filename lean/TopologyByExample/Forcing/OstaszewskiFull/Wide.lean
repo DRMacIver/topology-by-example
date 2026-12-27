@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.OstaszewskiFull.Unbounded
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
@@ -48,7 +50,7 @@ private theorem mem_put {a : ZFSet.{u}} : a ∈ Put V A D E ↔
 private def PutRed (V : Set ZFSet.{u}) [TransitiveModel V] (A D E S m k : ZFSet.{u}) : Prop :=
   ∃ U ∈ (widePoset V).P, U ⊆ S ∧ (∀ t ∈ S, dom t ⊆ m → t ∈ U) ∧
     (∀ t ∈ U, m ⊆ dom t → HasInjectionIn V k (succs U t)) ∧
-    ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → ∃ F ∈ A, F ⊆ E ∧ ZFSet.pair (cone U t) F ∈ D
+    ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t → ∃ F ∈ A, F ⊆ E ∧ ZFSet.pair (subtreeAt U t) F ∈ D
 
 private theorem putRed_iff (hS : IsWide V S) : PutRed V A D E S (zfNat m) (zfNat k) ↔
     ∃ U h, Reduced V (Put V A D E) S m k U h := by
@@ -88,7 +90,7 @@ private theorem unbdd_putRed (hT : T ∈ V) (hA : A ∈ V) (hAs : A ⊆ finSets 
       (fun b hb hbs ↦ ZFSet.mem_sep.mpr ⟨widePoset_mem.mpr hb, F, hF, hcF,
         hD.down hsF (widePoset_le.mpr ⟨hb, hsw, hbs⟩)⟩) k n
     exact ⟨t, hsR ht, hlt, hg⟩
-  have hF t (ht : t ∈ U ∧ lh t = h) : ∃ F ∈ A, Miss V T c F ∧ ZFSet.pair (cone U t) F ∈ D :=
+  have hF t (ht : t ∈ U ∧ lh t = h) : ∃ F ∈ A, Miss V T c F ∧ ZFSet.pair (subtreeAt U t) F ∈ D :=
     (ZFSet.mem_sep.mp (hU.hit t ht.1 ht.2.ge)).2
   choose! F hFA hFc hFD using hF
   have hfin : {t | t ∈ U ∧ lh t = h}.Finite :=
@@ -105,8 +107,8 @@ private theorem unbdd_putRed (hT : T ∈ V) (hA : A ∈ V) (hAs : A ⊆ finSets 
     have hvU := hU.wide.down t ht v hv hvt
     refine mem_put.mpr ⟨hU.wide.cone ht, F v, hFA v ⟨hvU, hvl⟩, hE ⟨hvU, hvl⟩, hD.down
       (hFD v ⟨hvU, hvl⟩) (widePoset_le.mpr ⟨hU.wide.cone ht, hU.wide.cone hvU, fun x hx ↦ ?_⟩)⟩
-    obtain ⟨hx, hc⟩ := mem_cone.mp hx
-    refine mem_cone.mpr ⟨hx, ?_⟩
+    obtain ⟨hx, hc⟩ := mem_subtreeAt.mp hx
+    refine mem_subtreeAt.mpr ⟨hx, ?_⟩
     rcases hc with hc | hc
     · exact finSeqs_prefix_linear (hU.wide.seq hx) hv (hU.wide.seq ht) hc hvt
     · exact .inr fun _ h ↦ hc (hvt h)
@@ -130,7 +132,7 @@ theorem isFullIn_of_wide {M : CTM.{u}} {G : Set ZFSet.{u}} (hT : T ∈ M.carrier
     (by simp [hP, hω]) (R := fun ν ↦ PutRed M.carrier A D (ν 0) (ν 1) (ν 2) (ν 3)) (by
       have hi := definable_hasInjectionIn (V := M.carrier)
       unfold PutRed
-      zfdef [hi, DefTerm.succs (.var _) (.var _), DefTerm.cone (.var _) (.var _)])
+      zfdef [hi, DefTerm.succs (.var _) (.var _), DefTerm.subtreeAt (.var _) (.var _)])
   obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := M.carrier)
     [(widePoset M.carrier).P, D, A, T, p, B] (by simp [hP, hDV, hA, hT, hpV, hB])
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hk
@@ -169,7 +171,7 @@ theorem isFullIn_of_wide {M : CTM.{u}} {G : Set ZFSet.{u}} (hT : T ∈ M.carrier
         (PureDelta0.pair_mem 1 0 3))) [A, D, F] (by simp [hAK, hDK, hFK]) fun _ _ ↦ Iff.rfl
       obtain ⟨U, hUK, h, hU⟩ := exists_reduced_model hK hPK hpK hSK hS
         ((putRed_iff hS).mp (ZFSet.mem_sep.mp hF).2)
-      refine ⟨U, hUK, h, { hU with hit := fun t ht hl ↦ mem_sec.mpr (hmE.mpr ?_) }⟩
+      refine ⟨U, hUK, h, { hU with hit := fun t ht hl ↦ mem_sectionOf.mpr (hmE.mpr ?_) }⟩
       obtain ⟨hw, F', hF', hs, hD'⟩ := mem_put.mp (hU.hit t ht hl)
       exact ⟨widePoset_mem.mpr hw, F', hF', fun v hv ↦ hFx v (hs hv), hD'⟩)
   refine ⟨q, hq, β, hβ, fun a ha hβa n hn r hr hrq ↦ ?_⟩

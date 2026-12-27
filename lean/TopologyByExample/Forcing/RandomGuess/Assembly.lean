@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
 public import TopologyByExample.Forcing.RandomGuess.MillerStep
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 public import TopologyByExample.Forcing.TestSystems.Supply
 import TopologyByExample.Forcing.PartitionQSet.Trees
@@ -51,7 +52,7 @@ sequences of tests which are needed for the one-step properties. -/
 def Suits (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set ℕ) (O J p₀ : ZFSet.{u})
     (N : Set ZFSet.{u}) [TransitiveModel N] (z : ZFSet.{u}) : Prop :=
   ∀ θ K, Model N θ K → z ∈ K → (O ∈ K ∧ J ∈ K ∧ primSet ∈ K ∧ p₀ ∈ K) ∧
-    powersetIn N (ZFSet.prod grid (sys V U ∅).A) ∈ K ∧
+    powersetIn N (ZFSet.prod natPairs (sys V U ∅).A) ∈ K ∧
       powersetIn N (ZFSet.prod ZFSet.omega (sys V U ∅).B) ∈ K
 
 /-- There are parameters which consist of a set of the ground model and of the power set of another
@@ -63,7 +64,7 @@ theorem exists_suits (h : IsGround V ι r U) (hO : O ∈ V) (hJ : J ∈ V) (hp :
     omega_mem_aleph1In
   have hi := h.isIn ⟨∅, h0, rfl⟩
   have hω := omega_mem (M := V)
-  let a := ZFSet.prod grid (sys V U ∅).A
+  let a := ZFSet.prod natPairs (sys V U ∅).A
   let b := ZFSet.prod ZFSet.omega (sys V U ∅).B
   have ha : a ∈ V := prod_mem (prod_mem hω hω) hi.A
   have hb : b ∈ V := prod_mem hω hi.B
@@ -95,7 +96,7 @@ def CodeStep (h : IsGround V ι r U) (p₀ : ZFSet.{u}) : Prop :=
   ∀ (N : CTM.{u}) (hVN : V ⊆ N.carrier), Supplied N.carrier (systems V U) →
     ∀ T ∈ systems V U, ∀ (Y : ZFSet.{u}) (hY : Y ∈ N.carrier) (z : ZFSet.{u}),
       (∀ θ K, Model N.carrier θ K → z ∈ K →
-        p₀ ∈ K ∧ powersetIn N.carrier (ZFSet.prod grid T.A) ∈ K) →
+        p₀ ∈ K ∧ powersetIn N.carrier (ZFSet.prod natPairs T.A) ∈ K) →
         OneStep N T (codePoset h hVN hY) z
 
 /-- The one-step property for all systems of the ground model and all suitable parameters. -/
@@ -103,17 +104,12 @@ def SystemSteps (V : Set ZFSet.{u}) [TransitiveModel V] (U : ZFSet.{u} → Set �
     (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
   V ⊆ N.carrier → ∀ T ∈ systems V U, ∀ z, Suits V U O J p₀ N.carrier z → OneStep N T Q z
 
-omit [TransitiveModel V] in
-/-- Systems of the ground model belong to larger models. -/
-private theorem isIn_of_subset {T : TestSystem.{u}} {W : Set ZFSet.{u}} (hT : T.IsIn V)
-    (hVW : V ⊆ W) : T.IsIn W :=
-  ⟨hVW hT.A, hVW hT.W, hVW hT.bad, hVW hT.B, hVW hT.U, hVW hT.hit, hVW hT.X, hVW hT.K⟩
-
 /-- Miller forcing has the one-step property for the systems of the ground model. -/
 theorem steps_miller (h : IsGround V ι r U) (hm : ∀ T ∈ systems V U, T.Merges O J)
     (N : CTM.{u}) : SystemSteps V U O J p₀ N (millerPoset N.carrier) := by
   intro hVN T hT z hz
-  refine oneStep_miller (isIn_of_subset (h.isIn hT) hVN) (hm T hT) fun {θ K} hK hzK hTK hG ↦ ?_
+  refine oneStep_miller (TestSystem.IsIn.mono (h.isIn hT) hVN) (hm T hT) fun {θ K} hK hzK hTK hG ↦
+    ?_
   obtain ⟨⟨h1, h2, h3, -⟩, h4, -⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2, h4, IsGround.fatouAt hK h3 ⟨δ, hδ, rfl⟩ hTK hG⟩
@@ -122,7 +118,7 @@ theorem steps_miller (h : IsGround V ι r U) (hm : ∀ T ∈ systems V U, T.Merg
 theorem steps_totallyProper (h : IsGround V ι r U) {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : TotallyProper N.carrier Q) : SystemSteps V U O J p₀ N Q := by
   intro hVN T hT z hz
-  refine oneStepR_of_powersets hQ (isIn_of_subset (h.isIn hT) hVN) fun θ K hK hzK _ ↦ ?_
+  refine oneStepR_of_powersets hQ (TestSystem.IsIn.mono (h.isIn hT) hVN) fun θ K hK hzK _ ↦ ?_
   obtain ⟨-, h1, h2⟩ := hz θ K hK hzK
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2⟩

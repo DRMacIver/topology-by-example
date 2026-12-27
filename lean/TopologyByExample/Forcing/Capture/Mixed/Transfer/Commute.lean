@@ -51,29 +51,29 @@ theorem Knows.quotient_data (hp : Knows P θ K) (hq : Knows Q θ K) (c : Cut P Q
       (ZFSet.prod (quotient c hg).P (quotient c hg).P) :=
     ZFSet.ext fun z ↦ ZFSet.mem_inter.trans ZFSet.mem_sep.symm
   rw [he]
-  exact hk.sep (model_prod_mem hk hd hd) (PureDelta0.mem 0 1) [Q.le]
+  exact hk.sep (Model.prod_mem hk hd hd) (PureDelta0.mem 0 1) [Q.le]
     (by simp [hp.sub hg hq.order]) (fun _ _ ↦ Iff.rfl)
 
 /-- The first forcing preserves the countable chain condition of the second. -/
 def Keeps (P Q : ForcingPoset M.carrier) :=
   ∀ G, ∀ hg : IsGeneric P G, HasCCC (M.extend P hg).carrier
-    (later Q (subset_genericExtension _ hg.one_mem))
+    (Q.over (subset_genericExtension _ hg.one_mem))
 
 /-- Preservation of the first uncountable ordinal. -/
 def PreservesOne (P : ForcingPoset M.carrier) :=
   ∀ G, ∀ hg : IsGeneric P G, aleph1In (M.extend P hg).carrier = aleph1In M.carrier
 
 /-- A generic over a larger universe is generic over the smaller one. -/
-theorem generic_down {P : ForcingPoset V} (hs : V ⊆ W) (hg : IsGeneric (later P hs) G) :
+theorem generic_down {P : ForcingPoset V} (hs : V ⊆ W) (hg : IsGeneric (P.over hs) G) :
     IsGeneric P G :=
   ⟨⟨hg.subset, hg.one_mem, hg.upward, hg.directed⟩, fun D hd hv ↦ hg.meets_dense D (hs hd) hv⟩
 
 /-- Commute the vertical extension through the horizontal quotient. -/
 theorem commute_quotient (c : Cut P Q) (hg : IsGeneric Q G)
     {R : ForcingPoset (M.extend P (c.generic hg)).carrier}
-    (hj : IsGeneric (later R (W := (M.extend Q hg).carrier) (c.extension G)) J) :
+    (hj : IsGeneric (R.over (W := (M.extend Q hg).carrier) (c.extension G)) J) :
     ∃ h : IsGeneric R J,
-      IsGeneric (later (quotient c (c.generic hg))
+      IsGeneric (ForcingPoset.over (quotient c (c.generic hg))
         (W := ((M.extend P (c.generic hg)).extend R h).carrier)
         (subset_genericExtension R h.one_mem)) G := by
   let U := M.extend P (c.generic hg)
@@ -81,7 +81,8 @@ theorem commute_quotient (c : Cut P Q) (hg : IsGeneric Q G)
   have hz := quotient_generic c hg
   have hw : (U.extend Z hz).carrier ⊆ (M.extend Q hg).carrier :=
     (congrArg CTM.carrier (extend_quotient c _ hz hg)).subset
-  let R' : ForcingPoset (U.extend Z hz).carrier := later R (subset_genericExtension _ hz.one_mem)
+  let R' : ForcingPoset (U.extend Z hz).carrier :=
+    R.over (subset_genericExtension _ hz.one_mem)
   have h : IsGeneric R' J :=
     ⟨⟨hj.subset, hj.one_mem, hj.upward, hj.directed⟩, fun D hd hv ↦ hj.meets_dense D (hw hd) hv⟩
   obtain ⟨hf, hh, -⟩ := Product.commute (Q := R) hz h

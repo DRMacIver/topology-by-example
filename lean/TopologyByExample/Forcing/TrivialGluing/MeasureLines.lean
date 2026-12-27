@@ -46,7 +46,6 @@ universe u v
 namespace TopologyByExample.Forcing
 
 open TransitiveModel MeasureTheory PartitionTight PPointLimit CreatureQSet PartitionForcing
-open ProperIteration (prod_mem_submodel)
 
 namespace MeasureRep
 
@@ -176,18 +175,6 @@ theorem exists_forall_dense (hH : H ∈ V) (hq : q ∈ Q.P) (h0 : 0 < δ)
   · obtain ⟨t, h2, h3, -⟩ := m.inter q hq s (hS s hs).1 (hpos.trans_le
       (measureReal_mono (by gcongr; exact Set.inter_subset_right) (measure_ne_top _ _)))
     exact h1 t h3.mem_left h3 h2
-
-/-- The weakest condition has measure one. -/
-private theorem measure_one : m.μ.real (m.c Q.one) = 1 := by
-  refine le_antisymm measureReal_le_one (le_of_forall_pos_lt_add fun ε hε ↦ ?_)
-  obtain ⟨S, hS, -, hlt⟩ := m.exhaust_dense (D := fun s ↦ s = s)
-    ((PureDelta0.eq 0 0).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl)
-    (fun p hp ↦ ⟨p, .refl hp, rfl⟩) hε
-  have h1 : m.μ.real (m.c Q.one)ᶜ ≤ m.μ.real (⋃ s ∈ S, m.c s)ᶜ := by
-    refine measureReal_mono (Set.compl_subset_compl.mpr ?_) (measure_ne_top _ _)
-    exact Set.iUnion₂_subset fun s hs ↦ m.mono _ _ (Q.le_one s (hS s hs).1)
-  rw [probReal_compl_eq_one_sub (m.meas _ Q.one_mem_P)] at h1
-  linarith
 
 end MeasureRep
 
@@ -419,7 +406,7 @@ theorem preservesLines_of_measureRep (m : MeasureRep.{u, v} M.carrier Q)
       (∀ j ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat 1) (ZFSet.pair j r) ∈ Λ →
         ZFSet.pair (zfNat 1) (ZFSet.pair j c) ∈ Λ) ∧ ZFSet.pair c z ∈ forced Q T w₀)
     (ZFSet.prod Q.P ZFSet.omega)
-  have hJN : J ∈ N := sep_mem_model hm (prod_mem_submodel hm hP hω) (by bdef hne)
+  have hJN : J ∈ N := sep_mem_model hm (Model.prod_mem hm hP hω) (by bdef hne)
   have hJi {r : ZFSet.{u}} {z : Node} : ZFSet.pair r (nd z) ∈ J ↔ r ∈ Q.P ∧ ∃ c, Q.Le c r ∧
       (∀ j ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat 1) (ZFSet.pair j r) ∈ Λ →
         ZFSet.pair (zfNat 1) (ZFSet.pair j c) ∈ Λ) ∧ ZFSet.pair c (nd z) ∈ forced Q T w₀ := by
@@ -431,7 +418,7 @@ theorem preservesLines_of_measureRep (m : MeasureRep.{u, v} M.carrier Q)
     · exact fun ⟨hr, c, h1, h2⟩ ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
         ⟨hr, nd_mem_omega z⟩, r, hr, _, nd_mem_omega z, rfl, c, h1.mem_left, h1, h2⟩
   let e := ZFSet.sep (fun y ↦ ∃ a ∈ Q.P, y = ZFSet.pair a a) (ZFSet.prod Q.P Q.P)
-  have heN : e ∈ N := sep_mem_model hm (prod_mem_submodel hm hP hP) (by bdef hne)
+  have heN : e ∈ N := sep_mem_model hm (Model.prod_mem hm hP hP) (by bdef hne)
   have hei {a b : ZFSet.{u}} : ZFSet.pair a b ∈ e ↔ a ∈ Q.P ∧ a = b := by
     constructor
     · intro h

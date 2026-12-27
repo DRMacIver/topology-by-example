@@ -45,14 +45,6 @@ open CreatureQSet hiding Avoiding
 
 variable {M : CTM.{u}}
 
-/-- Mixtures can be used together with splitting posets. -/
-private theorem isLocalizing_mix {F : SplittingPoset M} {A A' : CSIterSpec M (aleph2In M.carrier)}
-    {s : ZFSet.{u}} (hs : s ∈ M.carrier) (h : F.IsLocalizing A) (h' : F.IsLocalizing A') :
-    F.IsLocalizing (mix A A' hs) where
-  pic := supplies_mix hs h.pic h'.pic
-  localizes := supplies_mix hs h.localizes h'.localizes
-  small := .mix hs h.small h'.small
-
 /-- **Free sequences with an uncountable `Q`-set, Borel's conjecture and `𝔰 = cov(ℳ) = ℵ₁ < 𝔟`.**
 The model has no Souslin trees. -/
 theorem exists_qSet_measured_free :
@@ -63,9 +55,10 @@ theorem exists_qSet_measured_free :
   have hBk := hB.isBookkeeping
   obtain ⟨U, D, F, s, hs, hD, hF⟩ := MeasuredModel.exists_isMeasured hCH
   let T := guessStages B (twoIterands hb (laverIterSpec M) (smallTreeSpec M))
-  have hT : F.IsLocalizing T := isLocalizing_mix _ (isFiller_inf.isPartner F).toIsLocalizing
-    (isLocalizing_mix _ ((isFiller_free B).isPartner F).toIsLocalizing
-      (isLocalizing_mix (emptyStages_mem hb) (isLocalizing_laver F)
+  have hT : F.IsLocalizing T :=
+    SplittingPoset.IsLocalizing.mix _ (isFiller_inf.isPartner F).toIsLocalizing
+    (SplittingPoset.IsLocalizing.mix _ ((isFiller_free B).isPartner F).toIsLocalizing
+      (SplittingPoset.IsLocalizing.mix (emptyStages_mem hb) (isLocalizing_laver F)
         (isFiller_smallTree.isPartner F).toIsLocalizing))
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (F.withSplitting hb T)
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FanGuessing.Internal
 public import TopologyByExample.Forcing.FanGuessing.Labels
 public import TopologyByExample.Forcing.FanGuessing.LateStages
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
@@ -111,9 +112,6 @@ abbrev Relation := Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Z
 /-- A first-order formula defines the relation in all transitive models. -/
 @[expose] def IsFirstOrder (K : Relation.{u}) : Prop := ∀ δ t q a b ζ p : ℕ,
   PureFormula (fun T ρ ↦ K T (ρ δ) (ρ t) (ρ q) (ρ a) (ρ b) (ρ ζ) (fun i ↦ ρ (i + p)))
-
-/-- The set which the relation `F` assigns to `t`. -/
-@[expose] def section_ (F Y t : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun y ↦ ZFSet.pair t y ∈ F) Y
 
 /-- The sets `f`, `x` and `E` refute the conclusion. -/
 private def Fails (K : Relation.{u}) (ps : ℕ → ZFSet.{u}) (T : Set ZFSet.{u})
@@ -387,9 +385,9 @@ private theorem hist_isFunc {g δ : ZFSet.{u}} (hδ : δ ⊆ aleph1In M.carrier)
 
 private theorem section_eq {o Y F F₁ t : ZFSet.{u}}
     (h : ∀ y ∈ Y, insert (ZFSet.pair o y) t ∈ F₁ ↔ ZFSet.pair t y ∈ F) :
-    SectionAt o Y F₁ t (section_ F Y t) :=
+    SectionAt o Y F₁ t (sectionIn F Y t) :=
   sectionAt_iff.mpr ⟨ZFSet.sep_subset, fun y hy ↦ by
-    rw [h y hy, section_, ZFSet.mem_sep]
+    rw [h y hy, sectionIn, ZFSet.mem_sep]
     exact and_iff_right hy⟩
 
 /-- **A function which predicts a first-order relation.** -/
@@ -407,13 +405,13 @@ theorem exists_predicting (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : C
     (hex : ∀ δ ∈ aleph1In M.carrier, δ ≠ ∅ → ∀ t ∈ (finalModel hG).carrier,
       ZFSet.IsFunc δ (aleph1In M.carrier) t → ∀ a ∈ (finalModel hG).carrier, a ⊆ δ →
         ∀ b ∈ (finalModel hG).carrier, b ⊆ δ → ∃ ζ ∈ aleph1In M.carrier,
-          K (finalModel hG).carrier δ t (section_ F Y t) a b ζ (envOfList ps)) :
+          K (finalModel hG).carrier δ t (sectionIn F Y t) a b ζ (envOfList ps)) :
     ∃ T ∈ (finalModel hG).carrier,
       ZFSet.IsFunc (aleph1In M.carrier) (aleph1In M.carrier) T ∧
       ∀ f ∈ (finalModel hG).carrier, ∀ x ∈ (finalModel hG).carrier,
         ∀ E ∈ (finalModel hG).carrier, PureDelta0.ClubAt (aleph1In M.carrier) E →
           ∃ δ ∈ E, δ ≠ ∅ ∧ ∃ ζ, ZFSet.pair δ ζ ∈ T ∧ K (finalModel hG).carrier δ (restrict T δ)
-            (section_ F Y (restrict T δ)) (f ∩ δ) (x ∩ δ) ζ (envOfList ps) := by
+            (sectionIn F Y (restrict T δ)) (f ∩ δ) (x ∩ δ) ζ (envOfList ps) := by
   let W := finalModel hG
   let o := aleph1In M.carrier
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
@@ -478,7 +476,7 @@ theorem exists_predicting (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : C
     have hts : hist o Λ I (val G ν) δ ⊆ ZFSet.prod o o := fun z hz ↦ by
       obtain ⟨d, hd, ζ, hζ, rfl⟩ := ZFSet.mem_prod.mp (hist_subset hz)
       exact ZFSet.pair_mem_prod.mpr ⟨hoT hδo hd, hζ⟩
-    have hq : section_ F Y (hist o Λ I (val G ν) δ) ∈ W.carrier := by
+    have hq : sectionIn F Y (hist o Λ I (val G ν) δ) ∈ W.carrier := by
       have h1 := hhm hδW
       exact sep_mem_of_definable (by zfdef) (hMW hY)
     refine ⟨_, hhm hδW, _, hq, val G σf ∩ δ, inter_mem ⟨σf, hσf, hσfn, rfl⟩ hδW, val G σx ∩ δ,
@@ -546,7 +544,7 @@ theorem exists_predicting (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : C
     have hpγ := (poset_iff (S := S) hγ).mpr ⟨hp, hd⟩
     have h := Set.ext_iff.mp hG'.low p
     exact ⟨fun h' ↦ (h.mpr ⟨hpγ, h'⟩).2, fun h' ↦ (h.mp ⟨hpγ, h'⟩).2⟩
-  obtain rfl : section_ F Y t = q' := by
+  obtain rfl : sectionIn F Y t = q' := by
     obtain ⟨hq1, hq2⟩ := sectionAt_iff.mp h2
     have key {y : ZFSet.{u}} (hy : y ∈ Y) := hkept hρ (insert (ZFSet.pair o y) t)
       (insert_mem (ground_stage hG hρ (pair_mem ho (trans hY hy))) htρ) (insert_subset hts hy)

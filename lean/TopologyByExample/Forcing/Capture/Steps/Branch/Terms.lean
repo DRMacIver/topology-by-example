@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Decode
 public import TopologyByExample.Forcing.FormulaMeta.Combinators
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Uniform terms used to describe tree slots
@@ -23,7 +24,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
-open FormulaMeta (term_singleton)
+open FormulaMeta (term_prod term_singleton)
 
 namespace Formula
 
@@ -31,32 +32,6 @@ open CaptureFormula
 open TreePoset (Uniform)
 
 variable {s t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-
-/-- Cartesian product of two terms. -/
-theorem product (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ ZFSet.prod (t V ρ) (s V ρ) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ZFSet.prod (ρ 1) (ρ 2) := by
-    refine by_members₂ (f := fun _ _ ↦ ZFSet.prod) (fun _ _ _ hx _ hy ↦ prod_mem hx hy) ?_
-    have hd : Uniform.{u} fun _ _ ρ ↦ ∃ a ∈ ρ 1, ∃ b ∈ ρ 2, ρ 0 = ZFSet.pair a b := by uform
-    exact hd.of_iff fun _ _ _ _ ↦ ZFSet.mem_prod.symm
-  exact ⟨fun V _ ρ h ↦ prod_mem (ht.mem V ρ h) (hs.mem V ρ h),
-    app₃ (R := fun _ _ y x z ↦ y = ZFSet.prod x z) h (.var 0) ht.shift hs.shift⟩
-
-/-- Restrict a graph to a specified domain. -/
-theorem cut (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ restrict (t V ρ) (s V ρ) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = restrict (ρ 1) (ρ 2) := by
-    refine by_members₂ (f := fun _ _ ↦ restrict)
-      (fun _ _ _ hx _ hy ↦ restrict_mem hx hy) ?_
-    have hd : Uniform.{u} fun V _ ρ ↦ ρ 0 ∈ ρ 1 ∧ ∃ a ∈ ρ 2, ∃ b ∈ V,
-        ρ 0 = ZFSet.pair a b := by uform
-    refine hd.of_iff fun _ _ ρ h ↦ ?_
-    rw [mem_restrict]
-    refine and_congr_right fun hx ↦ ?_
-    exact ⟨fun ⟨a, ha, b, _, he⟩ ↦ ⟨_, ha, _, he⟩, fun ⟨a, ha, b, he⟩ ↦
-      ⟨_, ha, _, trans (ran_mem (h 1)) (mem_ran.mpr ⟨a, he ▸ hx⟩), he⟩⟩
-  exact ⟨fun V _ ρ h ↦ restrict_mem (ht.mem V ρ h) (hs.mem V ρ h),
-    app₃ (R := fun _ _ y x z ↦ y = restrict x z) h (.var 0) ht.shift hs.shift⟩
 
 /-- The identity graph on the alphabet of numbers. -/
 theorem identity : Term.{u} fun _ _ _ ↦ idFunc ZFSet.omega := by
@@ -69,10 +44,10 @@ theorem identity : Term.{u} fun _ _ _ ↦ idFunc ZFSet.omega := by
 
 /-- The default system on the given height. -/
 theorem default_system (ht : Term t) : Term fun V _ ρ ↦ flat (t V ρ) :=
-  product (product ht ht) (term_singleton identity)
+  term_prod (term_prod ht ht) (term_singleton identity)
 
 /-- The fixed square of number pairs. -/
-theorem number_pairs : Term.{u} fun _ _ _ ↦ square := product .omega .omega
+theorem number_pairs : Term.{u} fun _ _ _ ↦ natPairs := term_prod .omega .omega
 
 end Formula
 

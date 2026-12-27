@@ -41,15 +41,6 @@ theorem ptX_iff {S : Set ℕ} {i : ℕ} : ptX S i = true ↔ Nat.pair 2 i ∈ S 
   simp only [ptX, pt, row, Set.mem_ofPred_eq]
   classical exact decide_eq_true_iff
 
-/-- Different countable ordinals give different points. -/
-theorem IsGround.injective (h : IsGround V ι r U) : Function.Injective (points V U) := by
-  rintro ⟨a, ha⟩ ⟨b, hb⟩ he
-  have ho := isOrdinal_aleph1In (M := V)
-  rcases (ho.mem ha).mem_trichotomous (ho.mem hb) with hlt | rfl | hlt
-  · exact (h.ptX_ne hb hlt he.symm).elim
-  · rfl
-  · exact (h.ptX_ne ha hlt he).elim
-
 /-- The stages with indices in the submodel belong to the submodel. -/
 theorem IsGround.stage_mem (h : IsGround V ι r U) (hm : ArithModel W θ N) (hr : r ∈ N)
     (hPV : powersetIn V ZFSet.omega ∈ N) {β : ZFSet.{u}} (hβ : β ∈ aleph1In V) (hβN : β ∈ N) :
@@ -191,7 +182,7 @@ theorem exists_avoiding (h : IsGround V ι r U) (hP : IsCodes V W (points V U) (
   have hAW := arithClosed_reals (V := W)
   have hAV := arithClosed_reals (V := V)
   obtain ⟨hFW, -, hFc⟩ := (hP.mem F).mp hF
-  obtain ⟨n, hn⟩ := hFc.exists_avoid hAV hP.point h.injective (l := ⟨l, hl⟩) hlY
+  obtain ⟨n, hn⟩ := hFc.exists_avoid hAV hP.point (IsGround.points_injective h) (l := ⟨l, hl⟩) hlY
   let F' : Set ℕ := {m | ∃ s ∈ avoid (treeOf F) (ptX (U l)) n, encode s = m}
   have hF't : treeOf F' = avoid (treeOf F) (ptX (U l)) n := by
     ext s

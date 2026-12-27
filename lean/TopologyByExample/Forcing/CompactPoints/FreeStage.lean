@@ -44,10 +44,10 @@ theorem hasFreeSequenceOver_points (hA : Supplies A fun N Q ↦ IsPicIn N.carrie
     (hS : Omits (stage hG hα).carrier (relOf p C) (famOf p C) (ultOf p C)) :
     HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier (relOf p C) := by
   have hlast : NoLast α := (ZFSet.mem_sep.mp hl).2
-  have hs1 := succ_mem hα
-  have hs2 := succ_mem hs1
-  have hs3 := succ_mem hs2
-  have hs4 := succ_mem hs3
+  have hs1 := insert_self_mem_aleph2In hα
+  have hs2 := insert_self_mem_aleph2In hs1
+  have hs3 := insert_self_mem_aleph2In hs2
+  have hs4 := insert_self_mem_aleph2In hs3
   have ho {x : ZFSet.{u}} (h : x ∈ aleph2In M.carrier) :=
     (isOrdinal_aleph2In (M := M.carrier)).mem h
   have hu1 := sUnion_insert_self (ho hα)

@@ -55,7 +55,7 @@ theorem exists_promise_pointFamiliesFreeIn (power : Bool) :
           (Φ := fun N Q ↦ RowPreserving N.carrier Q)
           (supplies_fewSpec (supplies_promise_rowPreserving M _ _))
           (fun _ _ h ↦ h.rowPreserving) hγ hK) (ZFSet.mem_insert _ _) hG)))
-      (iff_of_false Bool.false_ne_true (PartitionPromise.not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_nonlimit_of_supplies (supplies_fewSpec (supplies_promise M _ _))
           _ _).avoiding hCH hAll hG)))) power
 
@@ -78,7 +78,7 @@ theorem exists_promise_wide_pointFamiliesFreeIn (power : Bool) :
         (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG))
       (iff_of_true rfl (hAll.not_meagreUniformity hCH hG
         (supplies_wide_makesMeagre M _ _).cofinally_limitSucc))
-      (iff_of_false Bool.false_ne_true (PartitionPromise.not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_nonlimit_of_supplies (supplies_fewSpec (supplies_promise M _ _))
           _ _).avoiding hCH hAll hG)))) power
 

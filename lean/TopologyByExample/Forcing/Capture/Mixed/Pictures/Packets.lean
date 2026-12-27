@@ -56,7 +56,7 @@ include S
 
 /-- The inner-name packets belong to the outer model. -/
 theorem codes_mem : codes P K ∈ N :=
-  model_finSubsets_mem S.outer.model (model_prod_mem S.outer.model S.name_set S.outer.pairs)
+  model_finSubsets_mem S.outer.model (Model.prod_mem S.outer.model S.name_set S.outer.pairs)
 
 /-- A packet consists of matching pairs of inner names and ground binary sequences. -/
 theorem code_sub (hb : B ∈ codes P K) :

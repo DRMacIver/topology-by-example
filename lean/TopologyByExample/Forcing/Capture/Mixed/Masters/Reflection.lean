@@ -37,7 +37,7 @@ theorem relation_mem (hk : Model V θ K) (ha : A ∈ V) (hc : conditions P A ∈
     (poset P ha).le ∈ K := by
   let C := conditions P A
   let R z := ∃ x y, z = ZFSet.pair x y ∧ Further x y
-  have hh : ZFSet.sep R (ZFSet.prod C C) ∈ K := hk.sep (model_prod_mem hk hc hc)
+  have hh : ZFSet.sep R (ZFSet.prod C C) ∈ K := hk.sep (Model.prod_mem hk hc hc)
     (PureDelta0.bex_pair 0 (pure_further 1 0)) [] (by simp) fun _ _ ↦ Iff.rfl
   convert hh using 1
   ext z
@@ -56,8 +56,8 @@ theorem product_relation_mem (hk : Model V θ K) (hr : R₀.P ∈ K) (hr' : R₀
   let C := (prodPoset R₀ P).P
   let S z := ∃ x y, z = ZFSet.pair x y ∧ ∃ p u, x = ZFSet.pair p u ∧
     ∃ q v, y = ZFSet.pair q v ∧ R₀.Le p q ∧ P.Le u v
-  have hc := model_prod_mem hk hr hp
-  have hh : ZFSet.sep S (ZFSet.prod C C) ∈ K := hk.sep (model_prod_mem hk hc hc)
+  have hc := Model.prod_mem hk hr hp
+  have hh : ZFSet.sep S (ZFSet.prod C C) ∈ K := hk.sep (Model.prod_mem hk hc hc)
     (PureDelta0.bex_pair 0 (PureDelta0.bex_pair 1 (PureDelta0.bex_pair 2
       ((PureDelta0.pair_mem 3 1 7).and (PureDelta0.pair_mem 2 0 8)))))
     [R₀.le, P.le] (by simp [hr', hp']) fun _ _ ↦ Iff.rfl
@@ -82,7 +82,7 @@ theorem master_set_mem {ha : A ∈ V} (hk : Model V θ K) (hc : conditions P A �
   let R := poset P ha
   let S := prodPoset R P
   have hr := relation_mem hk ha hc
-  have hs := model_prod_mem hk hc hp.order
+  have hs := Model.prod_mem hk hc hp.order
   have hs' := product_relation_mem hk hc hr hp.order hp.relation
   refine hk.sep hc (PureDelta0.ball 1 (pure_joint 3 4 5 6 0 1))
     [T, R.P, R.le, S.P, S.le] ?_ fun _ _ ↦ ?_

@@ -48,11 +48,13 @@ theorem minimum_continuum_iff : MinimumIn N Eq K ↔ ContinuumIn N K := by
   rw [minimum_eq_iff]
   constructor
   · rintro ⟨hK, hk, hi, hlo⟩
-    exact ⟨hK, hk, hasInjectionIn_trans hK hm hp (inject_of_minimal hK hk.1 hm hlo) baire_to_power,
+    exact ⟨hK, hk, hasInjectionIn_trans hK hm hp (inject_of_minimal hK hk.1 hm hlo)
+      rnd_hasInjectionIn_omegaFunsIn_powerset,
       hasInjectionIn_trans hp hm hK power_to_baire hi⟩
   · rintro ⟨hK, hk, hi, hj⟩
     have h := hasInjectionIn_trans hK hp hm hi power_to_baire
-    refine ⟨hK, hk, hasInjectionIn_trans hm hp hK baire_to_power hj, fun a ha he => ?_⟩
+    refine ⟨hK, hk, hasInjectionIn_trans hm hp hK rnd_hasInjectionIn_omegaFunsIn_powerset hj,
+      fun a ha he => ?_⟩
     exact hk.2 a ha (hasInjectionIn_trans hK hm (TransitiveModel.trans hK ha) h he)
 
 theorem minimum_aleph2_iff :

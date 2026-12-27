@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Probability.Distributions.Uniform
 public import Mathlib.Probability.ProductMeasure
+public import TopologyByExample.Forcing.Random.FairCoin
 public import TopologyByExample.Forcing.StringMeasure.Weight
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.NormNum
@@ -34,19 +35,8 @@ theorem take_seg {y : ℕ → Bool} {i l : ℕ} (h : i ≤ l) : (seg y l).take i
   have := eq_seg (x := y) (k := l) (List.take_prefix i (seg y l))
   rwa [List.length_take, length_seg, min_eq_left h] at this
 
-/-- The fair measure on two points. -/
-def coin : Measure Bool := Measure.uniformOfFinset Finset.univ
-
-instance : IsProbabilityMeasure coin := ⟨by
-  rw [coin, Measure.uniformOfFinset_apply]
-  simp [ENNReal.div_self]⟩
-
-theorem coin_singleton (b : Bool) : coin {b} = 2⁻¹ := by
-  rw [coin, Measure.uniformOfFinset_apply_singleton]
-  simp
-
 /-- Independent fair bits, one for each natural number. -/
-def bits : Measure (ℕ → Bool) := Measure.infinitePi fun _ ↦ coin
+def bits : Measure (ℕ → Bool) := Measure.infinitePi fun _ ↦ fairCoin
 
 instance : IsProbabilityMeasure bits := by
   unfold bits
@@ -64,7 +54,7 @@ theorem bits_values (F : Finset ℕ) (v : ℕ → Bool) :
     ext y
     simp [Set.mem_pi]
   rw [h, bits, Measure.infinitePi_pi _ fun _ _ ↦ (Set.toFinite _).measurableSet]
-  simp [coin_singleton]
+  simp [fairCoin_singleton]
 
 theorem measurableSet_values (F : Finset ℕ) (v : ℕ → Bool) :
     MeasurableSet {y : ℕ → Bool | ∀ i ∈ F, y i = v i} := by

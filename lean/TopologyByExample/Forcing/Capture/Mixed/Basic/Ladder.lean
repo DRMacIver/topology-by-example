@@ -152,4 +152,14 @@ theorem Ladder.limit (h : Ladder V σ η) (ho : σ.IsOrdinal) : Limit σ := by
   have hu := ZFSet.mem_sUnion.mpr ⟨_, h.mem (n + 1), h.step n⟩
   exact (ZFSet.rank_lt_of_mem ((ho.mem (h.mem n)).mem_trans hu hn)).false
 
+/-- A nonempty countable family is enumerated by a series. -/
+theorem exists_series {A x : ZFSet.{u}} (ha : A ∈ V) (hc : IsCountableIn V A) (hx : x ∈ A) :
+    ∃ η, Series V η ∧ (∀ n, η n ∈ A) ∧ ∀ x ∈ A, ∃ n, η n = x := by
+  have hd : Definable3 V fun w _ y ↦ y = w := by zfdef
+  obtain ⟨F, hf, η, v, he, hv, -, hs, hh⟩ :=
+    NoNewReals.exists_graph_run ha hx ha hc hx hd fun _ hw _ _ ↦ ⟨_, hw, rfl⟩
+  refine ⟨_, ⟨_, hf, he⟩, hv, fun x hx ↦ ?_⟩
+  obtain ⟨n, -, hn⟩ := hh x hx 0
+  exact ⟨_, (hs n).trans hn⟩
+
 end TopologyByExample.Forcing.CaptureMixed

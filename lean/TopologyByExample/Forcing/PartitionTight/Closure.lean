@@ -189,6 +189,12 @@ theorem tripleMem (ht : BTerm N t) (hs : BTerm N s) (hr : BTerm N r) (hc : BTerm
       simp [ZFSet.pair]
     · exact ZFSet.mem_pair.mpr (.inr rfl)
 
+/-- Appending a value to a sequence is a bounded operation. -/
+theorem isSnoc (ht : BTerm N t) (hs : BTerm N s) (hr : BTerm N r) :
+    BDef N (fun ρ ↦ t ρ = snoc (s ρ) (r ρ)) :=
+  BDef.atom (B := fun a b c _ ↦ a = snoc b c) (fun i j k _ ↦ PureDelta0.isSnoc j k i)
+    (fun _ _ _ _ _ ↦ Iff.rfl) ht hs hr ht
+
 end BDef
 
 /-- Prove that a property is given by a bounded formula with parameters in a set. The first argument

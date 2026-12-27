@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 public import TopologyByExample.OpenProblems.Resolved.TightModel.CaptureModel
 public import TopologyByExample.OpenProblems.Resolved.TightModel.MoveMaster
 

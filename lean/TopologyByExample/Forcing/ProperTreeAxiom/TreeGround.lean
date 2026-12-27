@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.DeepPoints
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeFusion
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.CreatureQSet.Fusion
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
@@ -152,7 +153,7 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ clo
       ∀ y ∈ c, Φ q y t := by
   have hω := omega_mem (M := V)
   have hI := S.fam.idx_mem
-  have hr := reals_mem (V := V)
+  have hr := realsIn_mem (V := V)
   have hk := S.fam.filt_mem
   have hL := S.fam.definable_condLe
   have htV := TransitiveModel.trans S.tree_mem ht
@@ -178,15 +179,15 @@ theorem exists_path (N : NodeRel V I R k z W Φ) (hC : C ∈ V) (hCs : C ⊆ clo
     | base => exact S.fam.condLe_refl (S.sub (ham m))
     | succ n _ ih => exact S.le_trans (ham n) (has _ (zfNat_mem_omega n)).1 ih
   -- the sets with a neighbourhood which avoids one term of the sequence
-  let P (K : ZFSet.{u}) := ∃ j ∈ ZFSet.omega, ∃ P ∈ reals V, Far R (co P) K ∧
+  let P (K : ZFSet.{u}) := ∃ j ∈ ZFSet.omega, ∃ P ∈ realsIn V, Far R (co P) K ∧
     ∀ s ∈ apply a j, ¬ In k s P
   have hPd : Definable1 V P := by
     refine .bex' (.const hω) (.bex' (.const hr) (.and
       (.mem' (.pair (defTerm_co (.var 0)) (.var 2)) (.const S.fam.rel_mem))
       (.ball' (.apply (.const ha) (.var 1)) (.not ?_))))
     exact .mem' (.pair (.var 0) (.var 1)) (.const hk)
-  let J := ZFSet.sep P (reals V)
-  have he : (∅ : ZFSet.{u}) ∈ reals V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
+  let J := ZFSet.sep P (realsIn V)
+  have he : (∅ : ZFSet.{u}) ∈ realsIn V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
   have hce : co (∅ : ZFSet.{u}) = ZFSet.omega := ZFSet.ext fun n ↦
     ⟨fun h ↦ (mem_co.mp h).1, fun h ↦ mem_co.mpr ⟨h, ZFSet.notMem_empty _⟩⟩
   have hco : co ZFSet.omega = (∅ : ZFSet.{u}) := (ZFSet.eq_empty _).mpr fun n h ↦

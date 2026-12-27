@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Projection
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Catalog
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
@@ -38,7 +39,7 @@ theorem pool_bound (C : Plan V) (hκ : C.κ = aleph2In V)
     ∃ i ∈ C.κ, ∀ j ∈ C.κ, i ⊆ j → X ⊆ C.pool j := by
   have hc : HasInjectionIn V (support X) (aleph1In V) :=
     hasInjectionIn_dom_sUnion aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hX hcnt
-      fun _ h ↦ small_of_countable (dom_mem (trans hX h)) (mem_pool.mp (hsub h)).countable
+      fun _ h ↦ smallIn_of_isCountableIn (dom_mem (trans hX h)) (mem_pool.mp (hsub h)).countable
   have hs : support X ⊆ C.κ := by
     intro k hk
     obtain ⟨p, hp, hk⟩ := mem_support.mp hk
@@ -60,7 +61,7 @@ theorem catalog_bound (C : Plan V) (hκ : C.κ = aleph2In V)
   have hc := hasInjectionIn_trans (ran_mem ha) hT aleph1In_mem
     (hasInjectionIn_ran_of_func hT ha hf) hcnt
   have h := hasInjectionIn_sUnion_of_aleph1 (ran_mem ha) hc
-    (fun _ h ↦ small_of_countable (he h).1 (he h).2.2)
+    (fun _ h ↦ smallIn_of_isCountableIn (he h).1 (he h).2.2)
   have hs : ZFSet.sUnion (ran a) ⊆ C.pool C.κ := by
     intro p hp
     obtain ⟨A, hA, hp⟩ := ZFSet.mem_sUnion.mp hp

@@ -62,14 +62,6 @@ theorem smallTestsIn_sacks (hCH : CHIn M.carrier) (hG : IsGeneric (sacksIterPose
     SmallTestsIn (M.extend _ hG).carrier :=
   smallTestsIn_iteration allPic_sacks supplies_sacks_rowPreserving.stage hCH hG
 
-/-- If `2^ℵ₁ > 𝔠` is false in the profile of the last model, then the last step gives the splitting
-columns condition. -/
-private theorem splittingColumnsIn_of_holds {v : UniverseProfile} {W N : CTM.{u}}
-    (hN : LastStep W N) (hc : ContinuumEqAleph2In W.carrier) (hW : SmallTestsIn W.carrier)
-    (h : v.Holds N.carrier) (hv : v.largePower = false) : SplittingColumnsIn N.carrier :=
-  hN.splittingColumnsIn hc hW <| not_not.mp fun h' ↦
-    Bool.false_ne_true (hv.symm.trans (h.largePower.mpr h'))
-
 /-- **Model 13, the Miller model, with the splitting columns condition.** -/
 theorem exists_ctm_miller_splittingColumns :
     ∃ N : CTM.{u}, (MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
@@ -124,7 +116,7 @@ theorem realised_miller_splittingColumns :
   obtain ⟨M, G, hG, N, hM, hc, hN, h⟩ := exists_miller_tree.{u} false
   exact ⟨N, h, hN.continuumEqAleph2In hc,
     hN.boundedLocalizationIn (boundedLocalizationIn_miller hM.ch hG),
-    splittingColumnsIn_of_holds hN hc (smallTestsIn_miller hM.ch hG) h rfl⟩
+    LastStep.splittingColumnsIn_of_holds hN hc (smallTestsIn_miller hM.ch hG) h rfl⟩
 
 /-- `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁ < 𝔡`, with `2^ℵ₁ = 𝔠 = ℵ₂`, no Souslin trees, bounded
 localisation and the splitting columns condition. -/
@@ -137,7 +129,7 @@ theorem realised_miller_noTree_splittingColumns :
     supplies_miller.mono fun _ _ h ↦ h ▸ isPicIn_miller
   exact ⟨N, h, hN.continuumEqAleph2In hc, hN.boundedLocalizationIn
       (boundedLocalizationIn_alternate_treePoset _ _ hM.ch hA supplies_miller_hasLaverProperty hG),
-    splittingColumnsIn_of_holds hN hc
+    LastStep.splittingColumnsIn_of_holds hN hc
       (smallTestsIn_souslinFree hA supplies_miller_rowPreserving hM.ch hG) h rfl⟩
 
 /-- `𝔡 = non(ℳ) = ℵ₁`, with a partition of Cantor space into `ℵ₁` closed sets, with
@@ -150,7 +142,7 @@ theorem realised_sacks_splittingColumns :
   exact ⟨N, h, hN.continuumEqAleph2In hc,
     hN.slalomPropertyIn (slalomPropertyIn_sacks hM.ch hG),
     hN.boundedLocalizationIn (boundedLocalizationIn_sacks hM.ch hG),
-    splittingColumnsIn_of_holds hN hc (smallTestsIn_sacks hM.ch hG) h rfl⟩
+    LastStep.splittingColumnsIn_of_holds hN hc (smallTestsIn_sacks hM.ch hG) h rfl⟩
 
 /-- `𝔡 = non(ℳ) = ℵ₁`, with a partition of Cantor space into `ℵ₁` closed sets, with
 `2^ℵ₁ = 𝔠 = ℵ₂`, no Souslin trees, the slalom property, bounded localisation and the splitting
@@ -169,7 +161,7 @@ theorem realised_sacks_noTree_splittingColumns :
       (slalomPropertyIn_souslinFree hM.ch hA supplies_sacks_hasLaverProperty hG hd),
     hN.boundedLocalizationIn
       (boundedLocalizationIn_alternate_treePoset _ _ hM.ch hA supplies_sacks_hasLaverProperty hG),
-    splittingColumnsIn_of_holds hN hc
+    LastStep.splittingColumnsIn_of_holds hN hc
       (smallTestsIn_souslinFree hA supplies_sacks_rowPreserving hM.ch hG) h rfl⟩
 
 end TopologyByExample.Forcing.SplittingColumns

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Laver.AgreementNodeGeneric
 public import TopologyByExample.Forcing.Laver.PureFusion
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Avoidance of slaloms after one Laver step
@@ -218,14 +219,14 @@ theorem bounded_decisions (hτ : τ ∈ M) (hw : w ∈ omegaFunsIn M)
   refine ⟨b, hb, fun U hu t ht he k hk hkt ↦ ?_⟩
   have hU := (laverPoset_le_iff.mp hu).1
   obtain ⟨hS, hs⟩ := isLaverTree_laverSubtree hU ht hkt (subset_snoc t k)
-  have hsu := laverPoset_le_iff.mpr ⟨hS, hU, laverSubtree_subset _ _⟩
+  have hsu := laverPoset_le_iff.mpr ⟨hS, hU, subtreeAt_subset⟩
   let I := ↥(lists M k b)
   have : Finite I := (finite_lists (M := M) (b := b) hk).to_subtype
   let P (a : I) := Entry M τ n a.val
   have hp (a : I) : Definable1 M (P a) :=
     ((definable_entry hτ 0 1 2).spec (trans hω hn)).spec
       (trans (powersetIn_mem hω) a.property.1)
-  have hd (Q) (hq : (laverPoset M).Le Q (laverSubtree U (snoc t k))) :
+  have hd (Q) (hq : (laverPoset M).Le Q (subtreeAt U (snoc t k))) :
       ∃ R, (laverPoset M).Le R Q ∧ ∃ a, P a R := by
     have hQ := (laverPoset_le_iff.mp hq).1
     obtain ⟨q, hsq⟩ := hQ.2.2.2

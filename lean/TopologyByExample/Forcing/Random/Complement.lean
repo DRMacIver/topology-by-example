@@ -67,10 +67,10 @@ theorem rnd_pureDelta0_complInj :
         (∀ z₁ ∈ ρ 1, ∀ z₂ ∈ ρ 1, ∀ t ∈ ρ 2,
           ZFSet.pair z₁ t ∈ f → ZFSet.pair z₂ t ∈ f → z₁ = z₂)) :=
   let c1 := PureDelta0.ball 0 (PureDelta0.bex 3 (PureDelta0.bex 5
-    ((PureDelta0.isPair 1 0 2).and ((rnd_pureDelta0_domEq 0 8).and
+    ((PureDelta0.isPair 1 0 2).and ((pureDelta0_dom_eq 0 8).and
       (PureDelta0.bex 7 (PureDelta0.bex 7 ((PureDelta0.isPair 1 0 3).and
-        ((rnd_pureDelta0_domEq 0 10).and (PureDelta0.mem 0 11).not))))))))
-  let c2 := PureDelta0.ball 4 (PureDelta0.ball 4 ((rnd_pureDelta0_domEq 0 7).imp
+        ((pureDelta0_dom_eq 0 10).and (PureDelta0.mem 0 11).not))))))))
+  let c2 := PureDelta0.ball 4 (PureDelta0.ball 4 ((pureDelta0_dom_eq 0 7).imp
     ((PureDelta0.mem 0 8).not.imp (PureDelta0.bex 5 (PureDelta0.bex 5
       ((PureDelta0.isPair 3 2 0).and (PureDelta0.pair_mem 0 1 4)))))))
   let c3 := PureDelta0.ball 2 (PureDelta0.ball 4 (PureDelta0.ball 5

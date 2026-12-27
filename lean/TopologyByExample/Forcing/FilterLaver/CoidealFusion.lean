@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FilterLaver.CoidealTree
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.Model.Reachability
 
 /-!
@@ -156,10 +157,10 @@ variable (hC : Family N C)
 include hC in
 /-- Fewer terms may be permitted at one sequence, and above each of its extensions by one of the
 terms remaining any stronger condition may be used. -/
-theorem Body.exists_glue (hF : Body N C F) (ht : t ∈ finSeqs ZFSet.omega) (hA : A ∈ sec C t)
-    (hAF : A ⊆ sec F t) {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable2 N Q)
+theorem Body.exists_glue (hF : Body N C F) (ht : t ∈ finSeqs ZFSet.omega) (hA : A ∈ sectionOf C t)
+    (hAF : A ⊆ sectionOf F t) {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable2 N Q)
     (hd : ∀ k ∈ A, ∃ G, Body N C G ∧ Thin (snoc t k) G F ∧ Q k G) :
-    ∃ G, Body N C G ∧ Thin t G F ∧ sec G t = A ∧
+    ∃ G, Body N C G ∧ Thin t G F ∧ sectionOf G t = A ∧
       ∀ k ∈ A, ∃ X, Body N C X ∧ Q k X ∧ Thin (snoc t k) G X := by
   have hFS : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   have htN := seq_mem (N := N) ht
@@ -175,26 +176,28 @@ theorem Body.exists_glue (hF : Body N C F) (ht : t ∈ finSeqs ZFSet.omega) (hA 
   let B := bodies N C
   have hBN : B ∈ N := bodies_mem hC.mem
   let G := ZFSet.pairSep (fun u l ↦ (u = t ∧ l ∈ A) ∨
-    (∃ k ∈ A, snoc t k ⊆ u ∧ ∃ X ∈ B, ZFSet.pair k X ∈ g ∧ l ∈ sec X u) ∨
-      (u ≠ t ∧ (∀ k ∈ A, ¬ snoc t k ⊆ u) ∧ l ∈ sec F u)) (finSeqs ZFSet.omega) ZFSet.omega
+    (∃ k ∈ A, snoc t k ⊆ u ∧ ∃ X ∈ B, ZFSet.pair k X ∈ g ∧ l ∈ sectionOf X u) ∨
+      (u ≠ t ∧ (∀ k ∈ A, ¬ snoc t k ⊆ u) ∧ l ∈ sectionOf F u)) (finSeqs ZFSet.omega) ZFSet.omega
   have hG : G ∈ N := pairSep_mem (by
-    zfdef [DefTerm.snoc (V := N) (.const htN) (.var 0), dt_sec (N := N) (.var 0) (.var 2),
-      dt_sec (N := N) (.const hFN) (.var 0)]) hFS omega_mem
-  have hGi {u l} : l ∈ sec G u ↔ u ∈ finSeqs ZFSet.omega ∧ l ∈ ZFSet.omega ∧
-      ((u = t ∧ l ∈ A) ∨ (∃ k ∈ A, snoc t k ⊆ u ∧ ∃ X ∈ B, ZFSet.pair k X ∈ g ∧ l ∈ sec X u) ∨
-        (u ≠ t ∧ (∀ k ∈ A, ¬ snoc t k ⊆ u) ∧ l ∈ sec F u)) := by
-    refine mem_sec.trans (ZFSet.mem_pairSep.trans ⟨?_, fun ⟨h1, h2, h⟩ ↦ ⟨_, h1, _, h2, rfl, h⟩⟩)
+    zfdef [DefTerm.snoc (V := N) (.const htN) (.var 0), DefTerm.sectionOf (N :=
+      N) (.var 0) (.var 2),
+      DefTerm.sectionOf (N := N) (.const hFN) (.var 0)]) hFS omega_mem
+  have hGi {u l} : l ∈ sectionOf G u ↔ u ∈ finSeqs ZFSet.omega ∧ l ∈ ZFSet.omega ∧
+      ((u = t ∧ l ∈ A) ∨ (∃ k ∈ A, snoc t k ⊆ u ∧ ∃ X ∈ B, ZFSet.pair k X ∈ g ∧ l ∈ sectionOf X u) ∨
+        (u ≠ t ∧ (∀ k ∈ A, ¬ snoc t k ⊆ u) ∧ l ∈ sectionOf F u)) := by
+    refine mem_sectionOf.trans (ZFSet.mem_pairSep.trans ⟨?_, fun ⟨h1, h2, h⟩ ↦
+      ⟨_, h1, _, h2, rfl, h⟩⟩)
     rintro ⟨_, h1, _, h2, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨h1, h2, h⟩
-  have hGt : sec G t = A := ZFSet.ext fun l ↦ by
+  have hGt : sectionOf G t = A := ZFSet.ext fun l ↦ by
     refine hGi.trans ⟨fun ⟨_, _, h⟩ ↦ ?_, fun h ↦ ⟨ht, hAo h, .inl ⟨rfl, h⟩⟩⟩
     rcases h with h | ⟨k, _, h, _⟩ | h
     · exact h.2
     · exact (not_snoc_subset h).elim
     · exact (h.1 rfl).elim
   have hGk {u k X} (hu : u ∈ finSeqs ZFSet.omega) (hk : k ∈ A) (hku : snoc t k ⊆ u)
-      (hX : ZFSet.pair k X ∈ g) : sec G u = sec X u := ZFSet.ext fun l ↦ by
+      (hX : ZFSet.pair k X ∈ g) : sectionOf G u = sectionOf X u := ZFSet.ext fun l ↦ by
     have hXB := (ZFSet.pair_mem_prod.mp (hgf.1 hX)).2
     refine hGi.trans ⟨fun ⟨_, _, h⟩ ↦ ?_, fun h ↦ ⟨hu, (mem_bodies.mp hXB).omega h, .inr (.inl
       ⟨k, hk, hku, X, hXB, hX, h⟩)⟩⟩
@@ -205,7 +208,7 @@ theorem Body.exists_glue (hF : Body N C F) (ht : t ∈ finSeqs ZFSet.omega) (hA 
       exact hl
     · exact (h.2.1 k hk hku).elim
   have hGF {u} (hu : u ∈ finSeqs ZFSet.omega) (hne : u ≠ t) (h : ∀ k ∈ A, ¬ snoc t k ⊆ u) :
-      sec G u = sec F u := ZFSet.ext fun l ↦ by
+      sectionOf G u = sectionOf F u := ZFSet.ext fun l ↦ by
     refine hGi.trans ⟨fun ⟨_, _, h'⟩ ↦ ?_, fun h' ↦ ⟨hu, hF.omega h', .inr (.inr ⟨hne, h, h'⟩)⟩⟩
     rcases h' with h' | ⟨k, hk, h', _⟩ | h'
     · exact (hne h'.1).elim
@@ -249,7 +252,7 @@ def Hereditary (N : Set ZFSet.{u}) (C : ZFSet.{u}) (Q : ZFSet.{u} → ZFSet.{u} 
 /-- A property of conditions which passes from the conditions with one more term to a
 condition. -/
 def Joinable (N : Set ZFSet.{u}) (C : ZFSet.{u}) (Q : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
-  ∀ t ∈ finSeqs ZFSet.omega, ∀ F, Body N C F → (∀ k ∈ sec F t, Q (snoc t k) F) → Q t F
+  ∀ t ∈ finSeqs ZFSet.omega, ∀ F, Body N C F → (∀ k ∈ sectionOf F t, Q (snoc t k) F) → Q t F
 
 include hC in
 /-- **Pure decision.** A hereditary and joinable property holds for some condition with the given
@@ -271,14 +274,16 @@ theorem Body.pure_decision {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definabl
   · obtain ⟨G, hG, h⟩ := hgs
     exact .inl ⟨G, mem_bodies.mp hG, h⟩
   refine .inr ?_
-  let G := ZFSet.pairSep (fun u l ↦ l ∈ sec F u ∧ (Good u ∨ ¬ Good (snoc u l)))
+  let G := ZFSet.pairSep (fun u l ↦ l ∈ sectionOf F u ∧ (Good u ∨ ¬ Good (snoc u l)))
     (finSeqs ZFSet.omega) ZFSet.omega
   have hG : G ∈ N := pairSep_mem (by
-    zfdef [hgd, DefTerm.snoc (V := N) (.var 0) (.var 1), dt_sec (N := N) (.const hFN) (.var 0)])
+    zfdef [hgd, DefTerm.snoc (V := N) (.var 0) (.var 1), DefTerm.sectionOf (N :=
+      N) (.const hFN) (.var 0)])
     hFS omega_mem
   have hGi {u l} (hu : u ∈ finSeqs ZFSet.omega) :
-      l ∈ sec G u ↔ l ∈ sec F u ∧ (Good u ∨ ¬ Good (snoc u l)) := by
-    refine mem_sec.trans (ZFSet.mem_pairSep.trans ⟨?_, fun h ↦ ⟨_, hu, _, hF.omega h.1, rfl, h⟩⟩)
+      l ∈ sectionOf G u ↔ l ∈ sectionOf F u ∧ (Good u ∨ ¬ Good (snoc u l)) := by
+    refine mem_sectionOf.trans (ZFSet.mem_pairSep.trans ⟨?_, fun h ↦
+      ⟨_, hu, _, hF.omega h.1, rfl, h⟩⟩)
     rintro ⟨_, h1, _, h2, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact h
@@ -287,7 +292,8 @@ theorem Body.pure_decision {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definabl
     · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
     by_cases hg : Good u
-    · have : sec G u = sec F u := ZFSet.ext fun l ↦ (hGi hu).trans (and_iff_left (.inl hg))
+    · have : sectionOf G u = sectionOf F u :=
+        ZFSet.ext fun l ↦ (hGi hu).trans (and_iff_left (.inl hg))
       rw [this]
       exact hF.part u hu
     have huN := seq_mem (N := N) hu
@@ -305,7 +311,7 @@ theorem Body.pure_decision {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definabl
       rw [hXu] at hk
       obtain ⟨Z, hZ, hZQ, hXZ⟩ := hXk k hk
       exact hh _ (snoc_mem_finSeqs hu (hF.omega (ZFSet.mem_inter.mp hk).1)) Z X hZ hX hXZ hZQ
-    · have : sec G u = sec F u \ Y := ZFSet.ext fun l ↦ by
+    · have : sectionOf G u = sectionOf F u \ Y := ZFSet.ext fun l ↦ by
         refine (hGi hu).trans (Iff.trans ?_ ZFSet.mem_sdiff.symm)
         refine and_congr_right fun hl ↦ (or_iff_right hg).trans (not_congr ?_)
         exact ⟨fun h ↦ ZFSet.mem_sep.mpr ⟨hF.omega hl, h⟩, fun h ↦ (ZFSet.mem_sep.mp h).2⟩
@@ -326,7 +332,7 @@ theorem Body.exists_diagonal (hF : Body N C F) (hs : s ∈ finSeqs ZFSet.omega) 
     (h1 : ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t → ∀ k ∈ ZFSet.omega,
       Thin (snoc t k) (apply f (snoc t k)) (apply f t)) :
     ∃ G, Body N C G ∧ ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t →
-      sec G t = sec (apply f t) t ∧ Thin t G (apply f t) := by
+      sectionOf G t = sectionOf (apply f t) t ∧ Thin t G (apply f t) := by
   have hFq : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   have hFN := hF.mem
   have hsN := seq_mem (N := N) hs
@@ -337,19 +343,22 @@ theorem Body.exists_diagonal (hF : Body N C F) (hs : s ∈ finSeqs ZFSet.omega) 
     refine seq_induction ht (P := fun u ↦ Thin u (apply f u) (apply f t)) .refl
       (fun u hu htu k hk ih ↦ ?_) hu htu
     exact (h1 u hu (fun _ h ↦ htu (hst h)) k hk).trans (ih.mono (subset_snoc _ _))
-  let G := ZFSet.pairSep (fun u l ↦ (s ⊆ u ∧ ∃ X ∈ S, ZFSet.pair u X ∈ f ∧ l ∈ sec X u) ∨
-    (¬ s ⊆ u ∧ l ∈ sec F u)) (finSeqs ZFSet.omega) ZFSet.omega
+  let G := ZFSet.pairSep (fun u l ↦ (s ⊆ u ∧ ∃ X ∈ S, ZFSet.pair u X ∈ f ∧ l ∈ sectionOf X u) ∨
+    (¬ s ⊆ u ∧ l ∈ sectionOf F u)) (finSeqs ZFSet.omega) ZFSet.omega
   have hG : G ∈ N := pairSep_mem (by
-    zfdef [dt_sec (N := N) (.var 0) (.var 1), dt_sec (N := N) (.const hFN) (.var 0)])
+    zfdef [DefTerm.sectionOf (N := N) (.var 0) (.var 1), DefTerm.sectionOf (N :=
+      N) (.const hFN) (.var 0)])
     hFq omega_mem
-  have hGi {u l} (hu : u ∈ finSeqs ZFSet.omega) : l ∈ sec G u ↔ l ∈ ZFSet.omega ∧
-      ((s ⊆ u ∧ ∃ X ∈ S, ZFSet.pair u X ∈ f ∧ l ∈ sec X u) ∨ (¬ s ⊆ u ∧ l ∈ sec F u)) := by
-    refine mem_sec.trans (ZFSet.mem_pairSep.trans ⟨?_, fun h ↦ ⟨_, hu, _, h.1, rfl, h.2⟩⟩)
+  have hGi {u l} (hu : u ∈ finSeqs ZFSet.omega) : l ∈ sectionOf G u ↔ l ∈ ZFSet.omega ∧
+      ((s ⊆ u ∧ ∃ X ∈ S, ZFSet.pair u X ∈ f ∧ l ∈ sectionOf X u) ∨
+      (¬ s ⊆ u ∧ l ∈ sectionOf F u)) := by
+    refine mem_sectionOf.trans (ZFSet.mem_pairSep.trans ⟨?_, fun h ↦ ⟨_, hu, _, h.1, rfl, h.2⟩⟩)
     rintro ⟨_, h1, _, h2, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨h2, h⟩
   have hfi := isFunction_of_isFunc hff
-  have hGs {u} (hu : u ∈ finSeqs ZFSet.omega) (hsu : s ⊆ u) : sec G u = sec (apply f u) u :=
+  have hGs {u} (hu : u ∈ finSeqs ZFSet.omega) (hsu : s ⊆ u) : sectionOf G u =
+    sectionOf (apply f u) u :=
     ZFSet.ext fun l ↦ by
       refine (hGi hu).trans ⟨fun ⟨_, h⟩ ↦ ?_, fun h ↦ ⟨(hSb _ (hfS hu)).omega h, .inl
         ⟨hsu, _, hfS hu, pair_apply_mem hfi ((dom_eq_of_isFunc hff).symm ▸ hu), h⟩⟩⟩
@@ -362,7 +371,7 @@ theorem Body.exists_diagonal (hF : Body N C F) (hs : s ∈ finSeqs ZFSet.omega) 
     by_cases hsu : s ⊆ u
     · rw [hGs hu hsu]
       exact (hSb _ (hfS hu)).part u hu
-    · have : sec G u = sec F u := ZFSet.ext fun l ↦ (hGi hu).trans
+    · have : sectionOf G u = sectionOf F u := ZFSet.ext fun l ↦ (hGi hu).trans
         ⟨fun ⟨_, h⟩ ↦ (h.resolve_left fun h ↦ hsu h.1).2, fun h ↦ ⟨hF.omega h, .inr ⟨hsu, h⟩⟩⟩
       rw [this]
       exact hF.part u hu

@@ -84,7 +84,7 @@ theorem obstacle_table (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
   have h := F.alg
   have hω := F.naturals
   have ho := hs.countable h (finSubsetsIn_mem omega_mem)
-    (fin_countable omega_mem isCountableIn_omega) (fin_sub V h.toDomain)
+    (isCountableIn_finSubsetsIn omega_mem isCountableIn_omega) (fin_sub V h.toDomain)
   refine ⟨A, hb, ?_, ?_⟩
   · unfold obstacles
     trace_def h [chosen_test hmv F hs D hy he hi hH ha, locked_test hmv h hs D]

@@ -123,7 +123,7 @@ theorem BookModel.covered (b : BookModel hj s L a)
     hent
     he.subset
   have hp₀' := J.prev.mem_iff.mp (hy'.subset hp₀)
-  have hm' := hm.change (a.ground_sub hi') hi (a.ground_sub hnK) hn₂
+  have hm' := hm.change (a.ground hi') hi (a.ground hnK) hn₂
   obtain ⟨hwP, hwd⟩ := mem_onSet.mp hw
   have hagree : Agree (overlay a.t {ZFSet.pair i n}) w := by
     intro l x x' h₁ h₂

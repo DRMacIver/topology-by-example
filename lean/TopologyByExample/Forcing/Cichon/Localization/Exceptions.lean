@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Bookkeeping.RandomStep
 public import TopologyByExample.Forcing.Cichon.Localization.Misses
 public import TopologyByExample.Forcing.Cichon.Localization.Kernel
 
@@ -30,10 +31,7 @@ namespace TopologyByExample.Forcing.Cichon.Localization
 
 open Preparation Preparation.Random Point
 
-theorem cells_countable : Countable (Clopens Bits) :=
-  Clopens.countable_iff_secondCountable.mpr inferInstance
-
-attribute [local instance] cells_countable
+attribute [local instance] countable_bases
 
 /-- A fixed enumeration of the clopens. -/
 def cell : ℕ → Clopens Bits := Classical.choose (exists_surjective_nat (Clopens Bits))

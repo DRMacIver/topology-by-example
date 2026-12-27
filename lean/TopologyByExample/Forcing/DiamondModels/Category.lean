@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ProperPreservation.Stages
 public import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Unpredictable.Extend
@@ -155,24 +156,6 @@ end Ground
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {G : Set ZFSet.{u}}
 
-/-- The stage zero adds nothing. -/
-private theorem carrier_zero (h0 : ∅ ∈ insert κ κ) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (P S h0) K) : (M.extend _ hK).carrier = M.carrier := by
-  refine Set.Subset.antisymm ?_ (subset_genericExtension _ hK.one_mem)
-  refine genericExtension_subset_of_mem _ hK.subset (fun _ h ↦ h) ?_
-  have h1 (p : ZFSet.{u}) (hp : p ∈ (P S h0).P) : p = ∅ := by
-    have h := ((mem_csIterP S h0).mp hp).2
-    refine (ZFSet.eq_empty p).mpr fun z hz ↦ ?_
-    obtain ⟨a, v, rfl⟩ := h.1.1 z hz
-    exact ZFSet.notMem_empty a (h.2.1 (mem_dom.mpr ⟨v, hz⟩))
-  have h2 : genericSet (P S h0) K = (P S h0).P := by
-    ext p
-    rw [mem_genericSet hK.subset]
-    refine ⟨fun h ↦ hK.subset h, fun hp ↦ ?_⟩
-    rw [h1 p hp, ← h1 _ (hK.subset hK.one_mem)]
-    exact hK.one_mem
-  exact h2 ▸ (P S h0).P_mem
-
 /-- **The functions of the ground model meet countably many dense sets of the last model.** -/
 theorem exists_ground_function (hproper : CSIterAllProper M S)
     (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
@@ -190,7 +173,7 @@ theorem exists_ground_function (hproper : CSIterAllProper M S)
   have hA := finSeqs_mem_of_mem hw
   obtain ⟨i, hi, hii⟩ : IsCountableIn M.carrier (finSeqs ZFSet.omega) := isCountableIn_finSeqs_omega
   have hK := csIter_generic_restrict S h0 (ZFSet.mem_insert κ κ) hsub hG
-  have he := carrier_zero h0 hK
+  have he := ProperPreservation.extend_zero h0 hK
   have hW : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have hmap {s : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.omega) : ∃ k ∈ ZFSet.omega,
       ZFSet.pair s k ∈ i := by
@@ -232,6 +215,5 @@ theorem exists_ground_function (hproper : CSIterAllProper M S)
   obtain ⟨s, hs, hsD, hsk⟩ := h a ha hn
   obtain ⟨t, ht, htk, htc⟩ := hbc k hkb
   exact ⟨s, hs, hsD, hii.2 _ hs _ ht k hk hsk htk ▸ htc⟩
-
 
 end TopologyByExample.Forcing.DiamondModels

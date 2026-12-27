@@ -145,7 +145,7 @@ theorem realised_bigFamilies_cohen_tree_compactDenseSystem (power : Bool) :
     (fun _ ↦ bigFamiliesCohen_keepsHit) (fun M hCH hAll G hG ↦ by
       have hs := hAll.not_splitting hCH hG (cofinally_mix_limit FilterMiller.supplies_addsUnsplit)
       have hcov := hAll.not_meagreCovering hCH hG
-        (cofinally_mix_succ (supplies_cohen_addsCohen M _ _))
+        (cofinally_limitMix (supplies_cohen_addsCohen M _ _))
       have hAr : Supplies (bigFamiliesCohenSpec M) fun N Q ↦
           RowPreservingOn N.carrier Q columnRows lowerRight :=
         supplies_limitMix (FilterMiller.supplies_fmPoset.mono fun _ _ h ↦ h ▸

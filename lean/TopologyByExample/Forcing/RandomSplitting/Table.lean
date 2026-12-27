@@ -133,9 +133,6 @@ namespace IsOrderTable
 variable (h : IsOrderTable V L D c z)
 include h
 
-omit h in
-theorem zero_mem : (∅ : ZFSet.{u}) ∈ aleph1In V := omega_subset_aleph1In ZFSet.omega_zero
-
 omit [TransitiveModel V] h in
 theorem ok_base (h0 : ∀ β, ZFSet.pair ∅ β ∉ D) : Ok O D v (base O D v ξ) := by
   unfold base
@@ -146,7 +143,7 @@ omit h in
 theorem base_mem (hξ : ξ ∈ aleph1In V) : base (aleph1In V) D v ξ ∈ aleph1In V := by
   unfold base
   split_ifs
-  exacts [hξ, zero_mem]
+  exacts [hξ, zero_mem_aleph1]
 
 /-- The twist is the order of the representatives. -/
 theorem twist_iff (hξ : ξ ∈ aleph1In V) (hη : η ∈ aleph1In V) :
@@ -155,7 +152,7 @@ theorem twist_iff (hξ : ξ ∈ aleph1In V) (hη : η ∈ aleph1In V) :
   refine pair_mem_twist.trans ?_
   simp only [hξ, hη, true_and]
   unfold base
-  have h0 := zero_mem (V := V)
+  have h0 := zero_mem_aleph1 (M := V)
   by_cases h1 : Ok (aleph1In V) D v ξ <;> by_cases h2 : Ok (aleph1In V) D v η <;>
     simp only [h1, h2, ite_true, ite_false, not_true, not_false_iff, true_and, false_and, false_or,
       or_false, true_or, true_iff]
@@ -182,7 +179,7 @@ theorem twist_refl (hξ : ξ ∈ aleph1In V) : ZFSet.pair ξ ξ ∈ twist (aleph
   (h.twist_iff hξ hξ).mpr (h.refl _ (base_mem hξ))
 
 theorem twist_top (hξ : ξ ∈ aleph1In V) : ZFSet.pair ξ ∅ ∈ twist (aleph1In V) L D v := by
-  refine (h.twist_iff hξ zero_mem).mpr ?_
+  refine (h.twist_iff hξ zero_mem_aleph1).mpr ?_
   rw [show base (aleph1In V) D v ∅ = ∅ by unfold base; split_ifs <;> rfl]
   exact h.top _ (base_mem hξ)
 
@@ -237,9 +234,9 @@ theorem linked {d : EscapeData.{u}} (hW : d.W = aleph1In V) (hZ : d.Z = powerset
       (pull (aleph1In V) D v z (powersetIn V ZFSet.omega)) := by
   refine ⟨?_, ?_, ?_⟩
   · rw [hW]
-    exact pull_func zero_mem h.colour
+    exact pull_func zero_mem_aleph1 h.colour
   · rw [hW, hZ]
-    exact pull_func zero_mem h.label
+    exact pull_func zero_mem_aleph1 h.label
   · rw [hW, hZ, hF]
     intro ζ hζ η hη hle n _ hn u _ hu
     obtain ⟨Q, hQ, h1, h2⟩ := h.twist_joint hD hζ hη hle hn hu
@@ -254,11 +251,11 @@ theorem jointlyLinked : JointlyLinked (aleph1In V) (twist (aleph1In V) L D v)
     (pull (aleph1In V) D v c ZFSet.omega) (pull (aleph1In V) D v z (powersetIn V ZFSet.omega))
       (powersetIn V ZFSet.omega) (finSubsetsIn V ZFSet.omega) (avoidRel V) where
   color ξ hξ := by
-    have hf := pull_func (D := D) (v := v) zero_mem h.colour
+    have hf := pull_func (D := D) (v := v) zero_mem_aleph1 h.colour
     obtain ⟨n, hn, -⟩ := hf.2 ξ hξ
     exact ⟨n, (ZFSet.pair_mem_prod.mp (hf.1 hn)).2, hn⟩
   label ξ hξ := by
-    have hf := pull_func (D := D) (v := v) zero_mem h.label
+    have hf := pull_func (D := D) (v := v) zero_mem_aleph1 h.label
     obtain ⟨n, hn, -⟩ := hf.2 ξ hξ
     exact ⟨n, (ZFSet.pair_mem_prod.mp (hf.1 hn)).2, hn⟩
   joint ζ hζ η hη hle n _ hn u hu' hu := by
@@ -274,7 +271,7 @@ theorem isCentring (hdir : IsDirectedTable V L D c) (hN : V ⊆ N) (hv : v ∈ N
   have hO := hN (aleph1In_mem (M := V))
   have hw := omega_mem (M := N)
   have hc := pull_mem hO (hN h.D_mem) hv (hN h.c_mem) hw
-  have hf := pull_func (D := D) (v := v) zero_mem h.colour
+  have hf := pull_func (D := D) (v := v) zero_mem_aleph1 h.colour
   have hm (ξ n : ZFSet.{u}) := pair_mem_pull (O := aleph1In V) (D := D) (v := v) (t := c)
     (Y := ZFSet.omega) (ξ := ξ) (n := n)
   generalize pull (aleph1In V) D v c ZFSet.omega = c' at *

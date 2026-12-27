@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Successor
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.TestSystems.TotallyProper
@@ -50,7 +51,8 @@ variable {M : CTM.{u}} {κ β θ N F O J R a₀ z₀ z l C z₁ I W H o : ZFSet.
 /-- The table with one value. -/
 private theorem table_const {V : Set ZFSet.{u}} [TransitiveModel V] (ha : a₀ ∈ T.A)
     (P : ForcingPoset V) :
-    Table P grid T.A (ZFSet.prod grid {a₀}) (ZFSet.prod P.P (ZFSet.prod grid {a₀})) := by
+    Table P natPairs T.A (ZFSet.prod natPairs {a₀})
+    (ZFSet.prod P.P (ZFSet.prod natPairs {a₀})) := by
   refine ⟨fun z hz ↦ ?_, fun h hx ↦ ?_, fun h h' ↦ ?_, fun {p x a} h ↦ ?_, fun p hp x hx ↦
     ⟨p, a₀, .refl hp, ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.pair_mem_prod.mpr ⟨hx,
       ZFSet.mem_singleton.mpr rfl⟩⟩⟩⟩
@@ -112,14 +114,14 @@ private theorem exists_good (hβ : β ∈ insert κ κ) (hE : ExtendsAt S T R O 
     ZFSet.ext fun z ↦ ⟨fun hz ↦ by
       obtain ⟨-, δ, hδ, -⟩ := mem_restrict.mp hz
       exact (ZFSet.notMem_empty _ hδ).elim, fun hz ↦ (ZFSet.notMem_empty _ hz).elim⟩
-  have hw : ZFSet.prod grid {a₀} ∈ N := by
-    refine prod_in hm (grid_in hm C.has) ?_
+  have hw : ZFSet.prod natPairs {a₀} ∈ N := by
+    refine Model.prod_mem hm (grid_in hm C.has) ?_
     exact hm.finite_mem haN (Set.finite_singleton _ |>.subset fun x hx ↦ ZFSet.mem_singleton.mp hx)
       fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ haN
   obtain ⟨r, hr, hgood, -⟩ := hE C h0 h0β h0N hgen
-    (goodAt_trivial hm htr C0.has h0N C.sys hG) (p := p) (W := ZFSet.prod grid {a₀})
-    (D := ZFSet.prod (P S hβ).P (ZFSet.prod grid {a₀}))
-    (E := ZFSet.prod (P S h0).P (ZFSet.prod grid {a₀})) (Z := ∅) (c := 0)
+    (goodAt_trivial hm htr C0.has h0N C.sys hG) (p := p) (W := ZFSet.prod natPairs {a₀})
+    (D := ZFSet.prod (P S hβ).P (ZFSet.prod natPairs {a₀}))
+    (E := ZFSet.prod (P S h0).P (ZFSet.prod natPairs {a₀})) (Z := ∅) (c := 0)
     { cond := hp
       cond_mem := hpN
       rated := fun e _ ↦ by
@@ -130,9 +132,9 @@ private theorem exists_good (hβ : β ∈ insert κ κ) (hE : ExtendsAt S T R O 
         exact ZFSet.mem_singleton.mp h3 ▸ h m
       small_mem := hw
       table := table_const ha _
-      table_mem := prod_in hm C.has.carrier hw
+      table_mem := Model.prod_mem hm C.has.carrier hw
       values := table_const ha _
-      values_mem := prod_in hm C0.has.carrier hw
+      values_mem := Model.prod_mem hm C0.has.carrier hw
       demand := ⟨ZFSet.empty_subset _, fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim,
         fun e he ↦ by simp [zfNat] at he⟩
       demand_mem := h0N
@@ -140,9 +142,9 @@ private theorem exists_good (hβ : β ∈ insert κ κ) (hE : ExtendsAt S T R O 
         obtain rfl := stage_zero hs'
         refine ⟨p, hp, .refl hp, by rw [hz]; exact .refl h1, fun e he m hm' ↦ ?_⟩
         have hω : ZFSet.IsTransitive ZFSet.omega.{u} := isOrdinal_omega.isTransitive
-        have hx : ZFSet.pair e m ∈ grid :=
+        have hx : ZFSet.pair e m ∈ natPairs :=
           ZFSet.pair_mem_prod.mpr ⟨hω.mem_trans he hi, hω.mem_trans hm' hi⟩
-        have h2 : ZFSet.pair (ZFSet.pair e m) a₀ ∈ ZFSet.prod grid {a₀} :=
+        have h2 : ZFSet.pair (ZFSet.pair e m) a₀ ∈ ZFSet.prod natPairs {a₀} :=
           ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mpr rfl⟩
         exact ⟨a₀, ha, ZFSet.pair_mem_prod.mpr ⟨by rw [hz]; exact h1, h2⟩,
           ZFSet.pair_mem_prod.mpr ⟨hp, h2⟩⟩ }
@@ -160,7 +162,7 @@ private theorem definable_hits {T₀ : TestSystem.{u}} {Ω A L : ZFSet.{u}} (hT 
     (hF : F ∈ M.carrier) (hΩ : Ω ∈ M.carrier) (hA : A ∈ M.carrier) (hL : L ∈ M.carrier) :
     Definable2 M.carrier (Hits M T₀ F Ω A L) := by
   obtain ⟨h1, -, -, h2, h3, -, h4, -⟩ := hT
-  have hg : grid ∈ M.carrier := prod_mem omega_mem omega_mem
+  have hg : natPairs ∈ M.carrier := prod_mem omega_mem omega_mem
   unfold Hits Relative.GoodAtR TableR
   dsimp only
   zfdef

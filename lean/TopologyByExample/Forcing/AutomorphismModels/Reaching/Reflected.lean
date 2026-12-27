@@ -42,7 +42,7 @@ namespace TopologyByExample.TrivialGluing
 open OpenProblems.Solutions.OcaTrivial Forcing Forcing.TransitiveModel Forcing.FilterMiller
 open Forcing.Unpredictable Forcing.TrivialInPowerRows Forcing.PPointLimit Forcing.MillerReflect
 open TrivialAutomorphisms (ReflectsTo below pair_mem_below)
-open TopologyByExample.TrivialAutomorphisms (st_rd)
+open TopologyByExample.TrivialAutomorphisms (ofFun st_rd)
 open TopologyByExample.Forcing (zfNat_mem_iff)
 
 /-- The name `f` for a lifted automorphism reflects to the stage `ξ`: the restriction of its value
@@ -347,10 +347,10 @@ theorem exists_stageReflects (hAll : ProperIteration.AllPic S) (hCH : CHIn M.car
   -- the values on the sets of the stage
   have hval {H : Set ZFSet.{u}} (hH : IsGeneric (last S) H) (hHG : part S hξ H = part S hξ G)
       {c : Set ℕ} (hc : Real (At hξ hG).carrier c) :
-      mapOf (val H f) c = mapOf (below (At hξ hG).carrier (val G f)) c := by
+      ofFun (val H f) c = ofFun (below (At hξ hG).carrier (val G f)) c := by
     have h4 := hext hH hHG (TrivialGluing.pair_mem hRef.func hc)
     have := (M.extend _ hH).model
-    rw [mapOf, apply_eq_of_mem (isFunction_of_isFunc (hlif hH hHG).1) h4, mapOf]
+    rw [ofFun, apply_eq_of_mem (isFunction_of_isFunc (hlif hH hHG).1) h4, ofFun]
   refine ⟨ξ, hξ, hξU, hβ₀ξ, hb, ⟨hRef, fun H hH hHG ↦ (hlif hH hHG).1, fun H hH hHG ↦
     (hlif hH hHG).2, fun H hH hHG ↦ hext hH hHG, fun X hX hi H hH hHG ↦ ?_⟩, fun h hh hX ↦ ?_⟩
   · have := (M.extend _ hH).model

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.GenericLSpace.KeepsTight
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # The class of orders which keep a set of approximation systems

@@ -50,14 +50,6 @@ theorem mem_cutoff (hk : κ.IsOrdinal) (ho : K.IsOrdinal) :
   rw [cutoff_of_notMem (fun h => ZFSet.mem_irrefl _ (ho.isTransitive.mem_trans h he))]
   exact ⟨fun h => ⟨h, ho.isTransitive.mem_trans h he⟩, And.left⟩
 
-/-- A cover is unchanged when passing to an extension with the same reals. -/
-theorem SameReals.lift_cover (h : SameReals M N) (he : ∀ x y, r x y ↔ s x y)
-    (hl : CoversIn M r K) : CoversIn N s K := by
-  obtain ⟨T, ht, hT⟩ := hl
-  refine ⟨T, ⟨h.subset ht.1, ht.2⟩, fun x hx => ?_⟩
-  obtain ⟨i, hi, y, hy, hxy⟩ := hT x (h.inside.mpr hx)
-  exact ⟨i, hi, y, hy, (he _ _).mp hxy⟩
-
 theorem CoversIn.enlarge (h : CoversIn N s K) (hk : K ∈ N) (hl : L ∈ N)
     (hi : HasInjectionIn N K L) : CoversIn N s L := by
   obtain ⟨D, hd, hj, hs, he⟩ := (covers_iff hk).mp h
@@ -72,7 +64,7 @@ open Reflection
 theorem covers (h : ShortSequences M N κ) (hw : omega ∈ κ) (hd : δ ∈ κ)
     (he : ∀ x y, r x y ↔ s x y) : CoversIn N s δ ↔ CoversIn M r δ := by
   have hr := h.reals hw
-  refine ⟨fun hc => ?_, hr.lift_cover he⟩
+  refine ⟨fun hc => ?_, hr.covers he⟩
   have hm := TransitiveModel.trans h.bound hd
   obtain ⟨D, hD, hi, hs, ht⟩ := (covers_iff (h.subset hm)).mp hc
   rw [← hr.space] at hs
@@ -94,7 +86,7 @@ theorem minimum (h : ShortSequences M N κ) (hw : omega ∈ κ) (hk : IsCardinal
   obtain ⟨hc, hd, hj⟩ := hcap
   have hx : ∀ δ ∈ cutoff κ K, δ ∈ κ ∧ δ ∈ K :=
     fun _ ha => (mem_cutoff hk.1 hm.2.1.1).mp ha
-  have hy := (h.reals hw).lift_cover he hm.2.2.1
+  have hy := (h.reals hw).covers he hm.2.2.1
   refine ⟨h.subset hc, h.cardinal hc (fun a ha => (hx a ha).1) hd,
     hy.enlarge (h.subset hm.1) (h.subset hc) hj, fun a ha hv => ?_⟩
   exact hm.2.2.2 _ (hx a ha).2 ((h.covers hw (hx a ha).1 he).mp hv)

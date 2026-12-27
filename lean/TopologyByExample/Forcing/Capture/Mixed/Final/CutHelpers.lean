@@ -298,7 +298,7 @@ theorem exists_tail_uncountable_antichain (U : CTM.{u}) (Q : ForcingPoset U.carr
         obtain ⟨w, hwH, hw₁, hw₂⟩ := hH.directed hs₁H hs₂H
         exact hApair.2 x₁ hx₁T s₁ (hH.subset hs₁H) x₂ hx₂T s₂ (hH.subset hs₂H) hp₁ hp₂
           hne (.inl hle) ⟨w, hH.subset hwH, hw₁, hw₂⟩)
-    obtain ⟨β, hβ1, hβ⟩ := CaptureVertices.bound_requests hBW hBcnt (by zfdef)
+    obtain ⟨β, hβ1, hβ⟩ := exists_countable_bound hBW hBcnt (by zfdef)
       fun x hx ↦ ⟨_, h1_eq H hH ▸ hT.isOrdinal_dom (ZFSet.sep_subset hx), rfl⟩
     rw [h1_eq H hH] at hβ1
     let ρ : ℕ → ZFSet.{u} := envCons τG (envCons (check Q.one A) (fun _ ↦ check Q.one β))
@@ -357,7 +357,7 @@ theorem exists_tail_uncountable_antichain (U : CTM.{u}) (Q : ForcingPoset U.carr
       simp only [Function.comp_apply, envCons_zero, envCons_succ]
       exact ⟨fun ⟨β, _, hβ, h⟩ ↦ ⟨β, hβ, h⟩, fun ⟨β, hβ, h⟩ ↦ ⟨β, trans ha₁U hβ, hβ, h⟩⟩) Q.P_mem
   obtain ⟨D, hDant, hDsub, hDmax⟩ := exists_max_antichain_in_subset Q hDecM ZFSet.sep_subset
-  obtain ⟨γ₀, hγ₀1, hγ₀⟩ := CaptureVertices.bound_requests
+  obtain ⟨γ₀, hγ₀1, hγ₀⟩ := exists_countable_bound
     ((mem_antichainsIn Q).mp hDant).1
     (hQcc D ((mem_antichainsIn Q).mp hDant).1 ((mem_antichainsIn Q).mp hDant).2) hdomD
     fun _ hq ↦ let ⟨β, hβ, h⟩ := (ZFSet.mem_sep.mp (hDsub hq)).2; ⟨β, hβ, hβ, h⟩

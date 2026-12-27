@@ -115,7 +115,7 @@ theorem reflect (hf : Growth V F) (hd : Definable2 V R)
   let A (ξ ν : ZFSet.{u}) := ∀ u ∈ V, u ∈ F ξ → ∃ η ∈ ν, R u η
   have ha : Definable2 V A := by unfold A; zfdef [hd, hf.test]
   have he (ξ) (hξ : ξ ∈ aleph1In V) : ∃ ν ∈ aleph1In V, A ξ ν := by
-    obtain ⟨ν, hν, h⟩ := bound_requests (hf.mem hξ) (hf.count hξ) hd (h _ hξ)
+    obtain ⟨ν, hν, h⟩ := exists_countable_bound (hf.mem hξ) (hf.count hξ) hd (h _ hξ)
     exact ⟨_, hν, fun _ _ hu ↦ h _ hu⟩
   filter_upwards [club_limit V, club_closed ha he] with δ hδ hh u hu
   obtain ⟨ξ, hξ, hu'⟩ := hf.low hδ.2 hu

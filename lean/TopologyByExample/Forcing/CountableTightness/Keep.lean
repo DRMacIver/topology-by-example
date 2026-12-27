@@ -97,7 +97,7 @@ private theorem often_limit (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) 
   have hne : ∃ x, x ∈ K := ⟨X, hXK⟩
   have h1 := hK.aleph1 hXK
   have h0 := elemSubmodel_empty_mem hK.mem hK.regular hK.omega hK.elem.2.2 hne
-  have hB : boxes V X ∈ K := model_finSubsets_mem hK (model_prod_mem hK hXK h1)
+  have hB : boxes V X ∈ K := model_finSubsets_mem hK (Model.prod_mem hK hXK h1)
   have hwK' : w ∈ K := hK.finite_mem hXK ((mem_finSubsetsIn_iff hX).mp hw).2 fun _ h ↦ hwK h
   let R (a : ZFSet.{u}) : Prop := ∀ t ∈ boxes V X, ((∀ i ∈ X, ∀ γ ∈ aleph1In V,
       ZFSet.pair i γ ∈ t → i ∈ w) ∧ ∀ i ∈ w, ∃ γ ∈ aleph1In V, ZFSet.pair i γ ∈ t ∧

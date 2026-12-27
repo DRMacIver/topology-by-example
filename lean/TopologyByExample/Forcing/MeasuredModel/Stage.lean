@@ -64,9 +64,6 @@ theorem few_iff {A : Set ℕ} {c : ℕ} : Few A c ↔ A.encard ≤ c := by
 theorem Few.mono {A B : Set ℕ} {c : ℕ} (h : Few B c) (hA : A ⊆ B) : Few A c :=
   fun L hL hv ↦ h L hL fun v hm ↦ hA (hv v hm)
 
-/-- The section of a set of codes of pairs. -/
-@[expose] def slot (T : Set ℕ) (q : ℕ) : Set ℕ := {v | Nat.pair q v ∈ T}
-
 /-- The values at the level `q` and the point `y` which are given by codes of triples. -/
 @[expose] def vals (T : Set ℕ) (y : ℕ → Bool) (q : ℕ) : Set ℕ :=
   {v | ∃ k, encode (q, seg y k, v) ∈ T}
@@ -86,19 +83,19 @@ private theorem mem_vals {T Y : Set ℕ} {q v : ℕ} :
 /-- The slaloms which the function should avoid: the rows, the slaloms and the functions of earlier
 stages, and the slalom of the stage itself. -/
 @[expose] def goals (G S : Set ℕ) (j q : ℕ) : Set ℕ := {v |
-  (j.unpair.1 = 0 ∧ v ∈ slot (row G j.unpair.2) q) ∨
-  (j.unpair.1 = 1 ∧ v ∈ slot (row (row G j.unpair.2) 1) q) ∨
-  (j.unpair.1 = 2 ∧ v ∈ slot (row (row G j.unpair.2) 2) q) ∨ (j.unpair.1 = 3 ∧ v ∈ slot S q)}
+  (j.unpair.1 = 0 ∧ v ∈ row (row G j.unpair.2) q) ∨
+  (j.unpair.1 = 1 ∧ v ∈ row (row (row G j.unpair.2) 1) q) ∨
+  (j.unpair.1 = 2 ∧ v ∈ row (row (row G j.unpair.2) 2) q) ∨ (j.unpair.1 = 3 ∧ v ∈ row S q)}
 
 /-- The set `U` codes a stage for the data coded by `G`. -/
 structure IsStage (G U : Set ℕ) : Prop where
   pass : ∀ n : ℕ, weight (strings (row G n)) ≠ ∞ → Passes (ptY U) (strings (row G n))
-  few : ∀ q : ℕ, Few (slot (row U 1) q) (Num.s q)
+  few : ∀ q : ℕ, Few (row (row U 1) q) (Num.s q)
   catch_ : ∀ n e : ℕ, Slender (row G n) (ptY U) e → ∃ m : ℕ, ∀ q : ℕ, m ≤ q →
-    ∀ v : ℕ, v ∈ vals (row G n) (ptY U) q → v ∈ slot (row U 1) q
-  value : ∀ q : ℕ, ∃ v : ℕ, v < Num.P q ∧ ∀ w : ℕ, w ∈ slot (row U 2) q ↔ w = v
+    ∀ v : ℕ, v ∈ vals (row G n) (ptY U) q → v ∈ row (row U 1) q
+  value : ∀ q : ℕ, ∃ v : ℕ, v < Num.P q ∧ ∀ w : ℕ, w ∈ row (row U 2) q ↔ w = v
   avoid : ∀ j e : ℕ, (∀ q : ℕ, e ≤ q → Few (goals G (row U 1) j q) (Num.s q)) →
-    ∃ m : ℕ, ∀ q : ℕ, m ≤ q → ∀ v : ℕ, v ∈ slot (row U 2) q → ¬ v ∈ goals G (row U 1) j q
+    ∃ m : ℕ, ∀ q : ℕ, m ≤ q → ∀ v : ℕ, v ∈ row (row U 2) q → ¬ v ∈ goals G (row U 1) j q
 
 private theorem primrec_code : Primrec fun p : ℕ × Str × ℕ ↦ encode p := Primrec.encode
 
@@ -133,11 +130,11 @@ theorem definable_isStage : ∃ P : ZFSet.{u} → ZFSet.{u} → Prop, Definable2
       uarith [hQ, hQ']
     exact UAr.all (α := ℕ) (P := fun G U _ n ↦ weight (strings (row G n)) ≠ ∞ →
       Passes (ptY U) (strings (row G n))) (h2.comp (α := ℕ × ℕ) .snd)
-  have h₂ : UAr V fun G U (_ : ℕ) ↦ ∀ q : ℕ, Few (slot (row U 1) q) (Num.s q) := by
-    simp only [Few, slot, row, Set.mem_ofPred_eq]
+  have h₂ : UAr V fun G U (_ : ℕ) ↦ ∀ q : ℕ, Few (row (row U 1) q) (Num.s q) := by
+    simp only [Few, row, row, Set.mem_ofPred_eq]
     uarith [hp, hn, hs]
   have h₃ : UAr V fun G U (_ : ℕ) ↦ ∀ n e : ℕ, Slender (row G n) (ptY U) e → ∃ m : ℕ, ∀ q : ℕ,
-      m ≤ q → ∀ v : ℕ, v ∈ vals (row G n) (ptY U) q → v ∈ slot (row U 1) q := by
+      m ≤ q → ∀ v : ℕ, v ∈ vals (row G n) (ptY U) q → v ∈ row (row U 1) q := by
     have h1 : UAr V fun G U (p : ℕ × ℕ × ℕ) ↦ p.2.2 ∈ vals (row G p.1) (ptY U) p.2.1 := by
       obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → Str → Prop, UAr V Q ∧
         ∀ G U s, Pre (row U 0) s ↔ Q G U s := ⟨_, hpre, fun _ _ _ ↦ Iff.rfl⟩
@@ -150,23 +147,23 @@ theorem definable_isStage : ∃ P : ZFSet.{u} → ZFSet.{u} → Prop, Definable2
       ∀ G U n q v, v ∈ vals (row G n) (ptY U) q ↔ Q G U (n, q, v) :=
         ⟨_, h1, fun _ _ _ _ _ ↦ Iff.rfl⟩
     simp only [Slender, h]
-    simp only [slot, row, Set.mem_ofPred_eq]
+    simp only [row, row, Set.mem_ofPred_eq]
     uarith [hQ, hp, hn, hk, CreatureQSet.Num.primrec_pow]
   have h₄ : UAr V fun G U (_ : ℕ) ↦ ∀ q : ℕ, ∃ v : ℕ, v < Num.P q ∧
-      ∀ w : ℕ, w ∈ slot (row U 2) q ↔ w = v := by
-    simp only [slot, row, Set.mem_ofPred_eq]
+      ∀ w : ℕ, w ∈ row (row U 2) q ↔ w = v := by
+    simp only [row, row, Set.mem_ofPred_eq]
     uarith [hp, hP]
   have h₅ : UAr V fun G U (_ : ℕ) ↦ ∀ j e : ℕ,
       (∀ q : ℕ, e ≤ q → Few (goals G (row U 1) j q) (Num.s q)) →
-        ∃ m : ℕ, ∀ q : ℕ, m ≤ q → ∀ v : ℕ, v ∈ slot (row U 2) q →
+        ∃ m : ℕ, ∀ q : ℕ, m ≤ q → ∀ v : ℕ, v ∈ row (row U 2) q →
           ¬ v ∈ goals G (row U 1) j q := by
     have h1 : UAr V fun G U (p : ℕ × ℕ × ℕ) ↦ p.2.2 ∈ goals G (row U 1) p.1 p.2.1 := by
-      simp only [goals, slot, row, Set.mem_ofPred_eq]
+      simp only [goals, row, row, Set.mem_ofPred_eq]
       uarith [hp, Primrec.unpair]
     obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → ℕ × ℕ × ℕ → Prop, UAr V Q ∧
       ∀ G U j q v, v ∈ goals G (row U 1) j q ↔ Q G U (j, q, v) := ⟨_, h1, fun _ _ _ _ _ ↦ Iff.rfl⟩
     simp only [Few, h]
-    simp only [slot, row, Set.mem_ofPred_eq]
+    simp only [row, row, Set.mem_ofPred_eq]
     uarith [hQ, hp, hn, hs]
   exact UAr.definable ((h₁.and (h₂.and (h₃.and (h₄.and h₅)))).of_iff fun G U _ ↦
     ⟨fun ⟨h₁, h₂, h₃, h₄, h₅⟩ ↦ ⟨h₁, h₂, h₃, h₄, h₅⟩,
@@ -188,9 +185,9 @@ private theorem ar_few {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) {α : T
 /-- **A slalom which almost contains countably many narrow ones.** -/
 private theorem exists_slot {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) {F : ℕ → ℕ → Set ℕ}
     (hF : Ar 𝒩 fun p : (ℕ × ℕ) × ℕ ↦ p.2 ∈ F p.1.1 p.1.2) : ∃ S ∈ 𝒩,
-      (∀ q, Few (slot S q) (Num.s q)) ∧ ∀ n e : ℕ, (∀ q, e ≤ q → ∀ L : List ℕ, L.Nodup →
+      (∀ q, Few (row S q) (Num.s q)) ∧ ∀ n e : ℕ, (∀ q, e ≤ q → ∀ L : List ℕ, L.Nodup →
         (∀ v : ℕ, v ∈ L → v ∈ F n q) → ∃ l : ℕ, L.length ≤ 2 ^ l ∧ l ^ (e + 1) ≤ Num.k q ^ e) →
-          ∃ m, ∀ q, m ≤ q → F n q ⊆ slot S q := by
+          ∃ m, ∀ q, m ≤ q → F n q ⊆ row S q := by
   classical
   have hk : Primrec Num.k := Num.primrec_k'
   have hs := Primrec.nat_iff.mpr Num.primrec_s
@@ -217,8 +214,8 @@ private theorem exists_slot {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) {F
       ∀ n q v, v ∈ B n q ↔ Q ((n, q), v) := ⟨_, hB, fun _ _ _ ↦ Iff.rfl⟩
     simp only [S, Set.mem_ofPred_eq, h, h']
     arith h𝒩 [hQ, hQ', Primrec.unpair]
-  have hSm {q v : ℕ} : v ∈ slot S q ↔ ∃ m ≤ q, Few (B m q) (Num.s q) ∧ v ∈ B m q := by
-    simp [slot, S]
+  have hSm {q v : ℕ} : v ∈ row S q ↔ ∃ m ≤ q, Few (B m q) (Num.s q) ∧ v ∈ B m q := by
+    simp [row, S]
   refine ⟨S, hS, fun q ↦ ?_, fun n e hn ↦ ?_⟩
   · by_cases hq : ∃ m ≤ q, Few (B m q) (Num.s q)
     · let m := Nat.findGreatest (fun m ↦ Few (B m q) (Num.s q)) q
@@ -229,7 +226,7 @@ private theorem exists_slot {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩) {F
       obtain ⟨i, hi, h2, k, hk, h3⟩ := hSm.mp hv
       exact ⟨k, hk.trans_le (Nat.le_findGreatest hi h2), h3⟩
     · refine few_iff.mpr ?_
-      have : slot S q = ∅ := Set.eq_empty_of_forall_notMem fun v hv ↦ by
+      have : row S q = ∅ := Set.eq_empty_of_forall_notMem fun v hv ↦ by
         obtain ⟨i, hi, h2, -⟩ := hSm.mp hv
         exact hq ⟨i, hi, h2⟩
       simp [this]
@@ -339,7 +336,7 @@ theorem exists_isStage {G : Set ℕ} (hG : G ∈ reals V) : ∃ U ∈ reals V, I
       exact iff_def.symm) Iff.rfl)
   have hSA := ar_mem hS
   obtain ⟨x, hx, hxP, hxG⟩ := exists_avoiding hA (F := goals G S) (by
-    simp only [goals, slot, row, Set.mem_ofPred_eq]
+    simp only [goals, row, row, Set.mem_ofPred_eq]
     arith hA [hGA, hSA, hp, Primrec.unpair])
   let U : Set ℕ := {n | (n.unpair.1 = 0 ∧ y n.unpair.2 = true) ∨
     (n.unpair.1 = 1 ∧ n.unpair.2 ∈ S) ∨
@@ -354,7 +351,7 @@ theorem exists_isStage {G : Set ℕ} (hG : G ∈ reals V) : ∃ U ∈ reals V, I
     refine Eq.trans ?_ hYy
     simp [ptY, row, U, Y]
   have h1 : row U 1 = S := by simp [row, U]
-  have h2 (q : ℕ) : slot (row U 2) q = {x q} := by
+  have h2 (q : ℕ) : row (row U 2) q = {x q} := by
     ext v
     change Nat.pair 2 (Nat.pair q v) ∈ U ↔ v = x q
     simp [U, eq_comm (a := v)]

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Dense
 public import TopologyByExample.Forcing.Unpredictable.Crossing
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.DiamondModels.Flip
@@ -189,7 +190,7 @@ theorem exists_swap_flip (hT : PureFormula fun V ρ ↦ T V (ρ 0) (ρ 1) (ρ 2)
   · obtain ⟨hB, hBA, hBd⟩ := hgen A hA
     obtain ⟨hC, hCB, hCd⟩ := hgen _ hB
     have hK := upTo_generic hdi subset_succ hA
-    refine eq_of_subset hC hA.toIsFilter fun t ht ↦ ?_
+    refine IsGeneric.eq_of_subset_filter hC hA.toIsFilter fun t ht ↦ ?_
     have htP := hC.subset ht
     refine (mem_succ_iff hd hA htP).mpr ⟨?_, fun hdt ↦ ?_⟩
     · rw [← hBA, ← hCB]

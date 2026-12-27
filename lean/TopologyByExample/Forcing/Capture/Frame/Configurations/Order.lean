@@ -76,7 +76,7 @@ theorem first_difference (hx : ZFSet.IsFunc ZFSet.omega ZFSet.omega x)
   let D := {i | i ∈ ZFSet.omega.{u} ∧ apply x i ≠ apply y i}
   have hd : D.Nonempty := by
     by_contra! he
-    exact h (func_ext hx hy fun i hi ↦ by
+    exact h (eq_of_apply_eq hx hy fun i hi ↦ by
       by_contra hne
       exact Set.notMem_empty i (he ▸ (show i ∈ D from ⟨hi, hne⟩)))
   obtain ⟨j, ⟨hj, hn⟩, hm⟩ := ZFSet.mem_wf.has_min D hd

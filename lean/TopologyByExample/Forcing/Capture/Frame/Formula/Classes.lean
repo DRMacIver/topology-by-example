@@ -41,13 +41,6 @@ structure ClassCode (M : Set ZFSet.{u}) (P : (ℕ → ℕ) → Prop) (C : ZFSet.
   /-- Its members are precisely the codes of functions in the class. -/
   iff : ∀ ⦃b γ⦄, Width M b γ → (γ ∈ C ↔ P b)
 
-/-- Each function of the model has an external description. -/
-theorem width_of_mem (h : γ ∈ omegaFunsIn M) : ∃ c, Width M c γ := by
-  obtain ⟨hm, hf⟩ := mem_omegaFunsIn.mp h
-  choose c hc using fun n ↦ mem_omega_iff.mp (apply_mem_codomain hf (zfNat_mem_omega n))
-  exact ⟨c, hm, hf, fun n ↦ hc n ▸ pair_apply_mem (isFunction_of_isFunc hf)
-    ((dom_eq_of_isFunc hf).symm ▸ zfNat_mem_omega n)⟩
-
 variable {P : (ℕ → ℕ) → Prop}
 
 /-- A definable condition on codes gives an internal class. -/

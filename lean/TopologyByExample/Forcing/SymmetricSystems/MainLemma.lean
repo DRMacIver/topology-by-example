@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
+public import TopologyByExample.Forcing.Submodels.CountableModel
 public import TopologyByExample.Forcing.SymmetricSystems.Poset
-public import TopologyByExample.Forcing.TreePoset.Model
 
 /-!
 # The main lemma
@@ -152,7 +153,8 @@ noncomputable def ext : ZFSet.{u} := (exists_extends E).choose
 
 /-- The parameter contained in the submodels. -/
 noncomputable def param : ZFSet.{u} :=
-  ZFSet.pair (aleph1In V) (ZFSet.pair (hered V) (ZFSet.pair E.Φ (ZFSet.pair (fins V)
+  ZFSet.pair (aleph1In V)
+    (ZFSet.pair (PartitionForcing.Small V) (ZFSet.pair E.Φ (ZFSet.pair (fins V)
     (ZFSet.pair E.S.P (ZFSet.pair E.conds (ZFSet.pair E.ext (ZFSet.pair (ZFSet.prod (fins V) E.S.P)
       (ZFSet.pair (ZFSet.prod E.conds (fins V)) (ZFSet.prod E.conds E.S.P)))))))))
 
@@ -173,7 +175,7 @@ theorem mem_ext {q r : Finset (Elt E)} (ha : a ∈ fins V) :
 /-- The submodel contains the components of the parameter. -/
 structure Good (E : Sys V) (θ K : ZFSet.{u}) : Prop extends Model V θ K where
   /-- The set `H(ℵ₂)`. -/
-  hered : hered V ∈ K
+  hered : PartitionForcing.Small V ∈ K
   /-- The function which codes the operations. -/
   Φ : E.Φ ∈ K
   /-- The finite sets of countable ordinals. -/
@@ -204,7 +206,7 @@ theorem good_of_param (hK : Model V θ K) (h : E.param ∈ K) : Good E θ K := b
   exact ⟨hK, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, h₉⟩
 
 /-- The part of the submodel in `H(ℵ₂)` is a model. -/
-theorem Good.isModel (hK : Good E θ K) : IsModel E (K ∩ SymmetricSystems.hered V) := by
+theorem Good.isModel (hK : Good E θ K) : IsModel E (K ∩ PartitionForcing.Small V) := by
   have hKV := hK.elem.1
   have hV := inter_mem hKV (hered_mem (V := V))
   have hω := hK.omega_mem hK.hered
@@ -216,7 +218,7 @@ theorem Good.isModel (hK : Good E θ K) : IsModel E (K ∩ SymmetricSystems.here
   obtain ⟨hy, hy'⟩ := ZFSet.mem_inter.mp hy
   have hn := hK.countable_subset hω hωc (zfNat_mem_omega n)
   have hz := hK.pair (hK.pair hn hx) hy
-  have hvH : op E.Φ n x y ∈ SymmetricSystems.hered V := apply_mem_codomain E.Φ_func
+  have hvH : op E.Φ n x y ∈ PartitionForcing.Small V := apply_mem_codomain E.Φ_func
     (ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hx'⟩, hy'⟩)
   obtain ⟨v, hv, -, h⟩ := hK.witness hK.hered (P := fun v ↦ ZFSet.pair
     (ZFSet.pair (ZFSet.pair (zfNat n) x) y) v ∈ E.Φ) (PureDelta0.pair_mem 1 0 2)
@@ -226,8 +228,8 @@ theorem Good.isModel (hK : Good E θ K) : IsModel E (K ∩ SymmetricSystems.here
 
 /-- The elements of a condition in the submodel belong to the model of the submodel. -/
 theorem Good.mem_of_codes (hK : Good E θ K) {q : Finset (Elt E)} (hq : codes q ∈ K) {b : Elt E}
-    (hb : b ∈ q) : b.carrier ∈ K ∩ SymmetricSystems.hered V ∧
-      b.point ∈ K ∩ SymmetricSystems.hered V := by
+    (hb : b ∈ q) : b.carrier ∈ K ∩ PartitionForcing.Small V ∧
+      b.point ∈ K ∩ PartitionForcing.Small V := by
   have hc := hK.countable_subset hq (isCountableIn_of_isFiniteIn (trans hK.elem.1 hq)
     ((mem_finSubsetsIn E.elts_mem).mp (codes_mem_fin q)).2.2) (code_mem_codes.mpr hb)
   obtain ⟨h₁, h₂⟩ := hK.unpair hc
@@ -246,14 +248,14 @@ theorem Good.codes_mem (hK : Good E θ K) {q : Finset (Elt E)}
 `(p, t) ∈ Z ∈ K`. Then some `(q, s) ∈ Z ∩ K` is compatible with `(p, t)`. -/
 theorem main_lemma (hK : Good E θ K) (hZ : Z ∈ K) {p : Finset (Elt E)}
     (hp : IsCondition E.system p) {N : Elt E} (hN : N ∈ p)
-    (hNK : N.carrier = K ∩ SymmetricSystems.hered V) (ht : t ∈ E.S.P)
+    (hNK : N.carrier = K ∩ PartitionForcing.Small V) (ht : t ∈ E.S.P)
     (hpt : ZFSet.pair (codes p) t ∈ Z) :
     ∃ q : Finset (Elt E), IsCondition E.system q ∧ codes q ∈ K ∧ ∃ s ∈ K, s ∈ E.S.P ∧
       ZFSet.pair (codes q) s ∈ Z ∧ E.S.Compat s t ∧
         ∃ v, IsCondition E.system v ∧ Below E.system v p ∧ Below E.system v q := by
   classical
   have hM := hK.isModel
-  have hMK {x} (hx : x ∈ K ∩ SymmetricSystems.hered V) := (ZFSet.mem_inter.mp hx).1
+  have hMK {x} (hx : x ∈ K ∩ PartitionForcing.Small V) := (ZFSet.mem_inter.mp hx).1
   let r := trace E.system p N
   have hr : IsCondition E.system r := hp.isCondition_trace hN
   have hrK : codes r ∈ K := hK.codes_mem fun b hb ↦ by
@@ -283,7 +285,7 @@ theorem main_lemma (hK : Good E θ K) (hZ : Z ∈ K) {p : Finset (Elt E)}
     · rintro ⟨ha, ht, q, hq, h⟩
       exact ⟨⟨ha, ht⟩, a, ha, t, ht, rfl, _, codes_mem_conds.mpr hq.1, _,
         ZFSet.pair_mem_prod.mpr ⟨codes_mem_conds.mpr hr, ha⟩, rfl, (mem_ext ha).mpr hq, h⟩
-  have hCM : C ∈ K ∩ SymmetricSystems.hered V := ZFSet.mem_inter.mpr ⟨hCK, hered_subset
+  have hCM : C ∈ K ∩ PartitionForcing.Small V := ZFSet.mem_inter.mpr ⟨hCK, hered_subset
     (hered_prod fins_mem_hered E.small) (trans hK.elem.1 hCK) ZFSet.sep_subset⟩
   -- the points of `p` from the level of `N` on
   obtain ⟨L, hLp, hL, hcov⟩ := hp.toIsSystem.exists_chain hN

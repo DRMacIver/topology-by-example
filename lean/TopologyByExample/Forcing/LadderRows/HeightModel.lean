@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Combinatorics.PressingDown
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.Proper.ClubWitness
 import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 import TopologyByExample.Forcing.ProperForcingAxiom.Sentence

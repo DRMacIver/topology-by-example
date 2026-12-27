@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.Dominating
 public import TopologyByExample.Forcing.Cardinals.DominatingSentence
 public import TopologyByExample.Forcing.Cichon.Families.Covers
+public import TopologyByExample.Forcing.Cichon.MeagreOrder.Domination
 public import TopologyByExample.Forcing.Cohen.Dominating
 public import TopologyByExample.Forcing.Sequence.BinaryAll
 
@@ -29,26 +30,24 @@ namespace TopologyByExample.Forcing.Reflection
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {K : ZFSet.{u}}
 
-/-- Ordinary eventual domination, on Baire reals. -/
-def Dominated (x y : ℕ → ℕ) : Prop := ∃ N, ∀ n ≥ N, x n ≤ y n
-
 theorem covers_dominating_iff (hK : K ∈ N) :
-    CoversIn N Dominated K ↔ ∃ d ∈ N, HasInjectionIn N d K ∧ IsDominatingIn N d :=
+    CoversIn N BooleanCategory.Order.Dom K ↔ ∃ d ∈ N, HasInjectionIn N d K ∧ IsDominatingIn N d :=
   covers_graph_iff hK (P := EventuallyLe) fun _ hf _ hg _ _ hx hy =>
     hx.eventuallyLe hy (mem_omegaFunsIn.mp hf).2 (mem_omegaFunsIn.mp hg).2
 
 theorem covers_unbounded_iff (hK : K ∈ N) :
-    CoversIn N (fun x y => ¬ Dominated y x) K ↔
+    CoversIn N (fun x y => ¬ BooleanCategory.Order.Dom y x) K ↔
       ∃ d ∈ N, HasInjectionIn N d K ∧ IsUnboundedIn N d :=
   covers_graph_iff hK (P := fun f g => ¬ EventuallyLe g f) fun _ hf _ hg _ _ hx hy =>
     not_congr (hy.eventuallyLe hx (mem_omegaFunsIn.mp hg).2 (mem_omegaFunsIn.mp hf).2)
 
 theorem minimum_dominating_iff :
-    MinimumIn N Dominated K ↔ LeastSizeIn N (IsDominatingIn N) K :=
+    MinimumIn N BooleanCategory.Order.Dom K ↔ LeastSizeIn N (IsDominatingIn N) K :=
   minimum_iff_leastSize fun _ ha => covers_dominating_iff ha
 
 theorem minimum_unbounded_iff :
-    MinimumIn N (fun x y => ¬ Dominated y x) K ↔ LeastSizeIn N (IsUnboundedIn N) K :=
+    MinimumIn N (fun x y => ¬ BooleanCategory.Order.Dom y x) K ↔
+      LeastSizeIn N (IsUnboundedIn N) K :=
   minimum_iff_leastSize fun _ ha => covers_unbounded_iff ha
 
 theorem covers_eq_iff (hK : K ∈ N) :

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Cover
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
@@ -32,7 +33,7 @@ open TransitiveModel PartitionForcing PPointLimit
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {B T U R t u : ZFSet.{u}}
 
 /-- Restricting a subtree to a cylinder gives a subtree of the corresponding restriction. -/
-theorem cone_mono (h : T ⊆ U) (t : ZFSet.{u}) : sacksSubtree T t ⊆ sacksSubtree U t :=
+theorem cone_mono (h : T ⊆ U) (t : ZFSet.{u}) : subtreeAt T t ⊆ subtreeAt U t :=
   fun _ hx ↦ ZFSet.mem_sep.mpr ⟨h (ZFSet.mem_sep.mp hx).1, (ZFSet.mem_sep.mp hx).2⟩
 
 /-- A cylinder restriction below a tree is below every larger tree. -/
@@ -41,12 +42,13 @@ theorem Cuts.mono (h : Cuts R T) (hle : T ⊆ U) : Cuts R U := by
   exact ⟨t, ht, fun _ h' ↦ hle (h h')⟩
 
 /-- Cones from `B` are dense among the restrictions of `T`. -/
-def Based (B T : ZFSet.{u}) : Prop := ∀ t ∈ T, ∃ R ∈ B, Cuts R (sacksSubtree T t)
+def Based (B T : ZFSet.{u}) : Prop := ∀ t ∈ T, ∃ R ∈ B, Cuts R (subtreeAt T t)
 
 /-- The density requirement is definable. -/
 theorem definable_based : Definable2 V Based := by
   unfold Based
-  zfdef [definable_cuts, def_cone, cone_mem]
+  have hm : ∀ T ∈ V, ∀ s ∈ V, subtreeAt T s ∈ V := fun _ hT _ hs ↦ subtreeAt_mem hT hs
+  zfdef [definable_cuts, def_cone, hm]
 
 /-- Each original tree satisfies the density requirement. -/
 theorem based_of_mem (ht : T ∈ B) : Based B T :=
@@ -64,7 +66,7 @@ theorem Based.union (ht : Based B T) (hu : Based B U) : Based B (T ∪ U) := by
 omit [TransitiveModel V] in
 /-- Cones based at longer nodes refine cones based at shorter ones. -/
 theorem cone_le (h : IsSacksTree V T) (ht : t ∈ T) (hu : u ∈ T) (htu : t ⊆ u) :
-    sacksSubtree T u ⊆ sacksSubtree T t := by
+    subtreeAt T u ⊆ subtreeAt T t := by
   intro x hx
   obtain ⟨hx, hxu | hux⟩ := ZFSet.mem_sep.mp hx
   · exact ZFSet.mem_sep.mpr ⟨hx, finSeqs_prefix_linear (h.subset_finSeqs hx)
@@ -74,7 +76,7 @@ theorem cone_le (h : IsSacksTree V T) (ht : t ∈ T) (hu : u ∈ T) (htu : t ⊆
 omit [TransitiveModel V] in
 /-- The requirement passes to a cone. -/
 theorem Based.cone (hb : Based B T) (h : IsSacksTree V T) (ht : t ∈ T) :
-    Based B (sacksSubtree T t) := by
+    Based B (subtreeAt T t) := by
   intro u hu
   obtain ⟨hu, hut | htu⟩ := ZFSet.mem_sep.mp hu
   · obtain ⟨R, hr, hc⟩ := hb _ ht
@@ -99,7 +101,7 @@ theorem tree_union (ht : IsSacksTree V T) (hu : IsSacksTree V U) :
   exact ⟨s, ZFSet.mem_union.mpr (.inr hs), hts, h.mono fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩
 
 private theorem submodel_cone {θ N : ZFSet.{u}} (hm : Model V θ N)
-    (h : IsSacksTree V T) (hT : T ∈ N) (ht : t ∈ T) : sacksSubtree T t ∈ N := by
+    (h : IsSacksTree V T) (hT : T ∈ N) (ht : t ∈ T) : subtreeAt T t ∈ N := by
   have htN := elemSubmodel_countable_subset hm.mem hm.regular hm.omega hm.elem.2.2 hT
     (isCountableIn_of_subset h.1 (finSeqs_mem_of_mem omega_mem) h.subset_finSeqs
       isCountableIn_finSeqs_omega) ht
@@ -135,7 +137,7 @@ theorem exists_hull (hb : B ∈ V) (hc : IsCountableIn V B) (hs : B ⊆ sacksP V
   intro T ht
   obtain ⟨-, ht, hb⟩ := ZFSet.mem_sep.mp ht
   obtain ⟨R, hr, h⟩ := hb _ (mem_sacksP.mp ht).2.2.1
-  exact ⟨_, hr, h.mono (laverSubtree_subset _ _)⟩
+  exact ⟨_, hr, h.mono (subtreeAt_subset)⟩
 
 /-- A starting countable forest containing the full tree. -/
 theorem exists_initial : ∃ J, Forest V J ∧ IsCountableIn V J := by

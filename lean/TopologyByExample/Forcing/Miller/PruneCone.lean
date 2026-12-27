@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Graft
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Replacing the cones above a splitting node
@@ -48,7 +49,7 @@ structure Data (M : Set ZFSet.{u}) [TransitiveModel M] (T s J F : ZFSet.{u}) : P
   family : F ∈ M
   functional : IsFunction F
   domain : dom F = J
-  le : ∀ i ∈ J, (millerPoset M).Le (apply F i) (millerSubtree T (snoc s i))
+  le : ∀ i ∈ J, (millerPoset M).Le (apply F i) (subtreeAt T (snoc s i))
 
 /-- The node is outside every cone changed by the pruning. -/
 def Outside (s m u : ZFSet.{u}) : Prop :=
@@ -95,14 +96,14 @@ theorem mem_iff : u ∈ prune T s m J F ↔ u ∈ T ∧
 theorem piece (hi : i ∈ J) : IsMillerTree M (apply F i) :=
   (millerPoset_le_iff.mp (h.le _ hi)).1
 
-theorem piece_subset (hi : i ∈ J) : apply F i ⊆ millerSubtree T (snoc s i) :=
+theorem piece_subset (hi : i ∈ J) : apply F i ⊆ subtreeAt T (snoc s i) :=
   (millerPoset_le_iff.mp (h.le _ hi)).2.2
 
 theorem child_in_piece (hi : i ∈ J) : snoc s i ∈ apply F i := by
   obtain ⟨u, hu, -, hsp⟩ := (h.piece hi).exists_split (h.piece hi).2.2.1
   have hv := h.child _ hi
   have hsub := h.piece_subset hi
-  have hu' : snoc s i ∈ millerSubtree T (snoc s i) :=
+  have hu' : snoc s i ∈ subtreeAt T (snoc s i) :=
     ZFSet.mem_sep.mpr ⟨hv, .inl fun _ hx ↦ hx⟩
   have hs := (hsp.mono hsub).above_trunk (h.tree.subtree hv).2.1 (hsub hu) hu'
     (fun _ hx ↦ (ZFSet.mem_sep.mp hx).2)
@@ -123,7 +124,7 @@ theorem piece_survives (hi : i ∈ J) : apply F i ⊆ prune T s m J F := by
 
 theorem cone_subset (hi : i ∈ ZFSet.omega) (hmi : m ∈ i)
     (hchild : snoc s i ∈ prune T s m J F) :
-    i ∈ J ∧ millerSubtree (prune T s m J F) (snoc s i) ⊆ apply F i := by
+    i ∈ J ∧ subtreeAt (prune T s m J F) (snoc s i) ⊆ apply F i := by
   obtain ⟨hij, hc⟩ := (h.mem_iff.mp hchild).2 i hi hmi (fun _ hx ↦ hx)
   refine ⟨hij, fun u hu ↦ ?_⟩
   obtain ⟨hu, hus | hsu⟩ := ZFSet.mem_sep.mp hu
@@ -298,9 +299,9 @@ theorem miller_prune_cone {T n s J F X : ZFSet.{u}} (hT : IsMillerTree M T)
     (hn : n ∈ ZFSet.omega) (hs : s ∈ T) (hsp : MillerSplit T s)
     (hj : J ∈ M) (hi : IsInfiniteSubOmega J) (hc : ∀ i ∈ J, snoc s i ∈ T)
     (hf : F ∈ M) (hF : ZFSet.IsFunc J X F)
-    (hle : ∀ i ∈ J, (millerPoset M).Le (apply F i) (millerSubtree T (snoc s i))) :
+    (hle : ∀ i ∈ J, (millerPoset M).Le (apply F i) (subtreeAt T (snoc s i))) :
     ∃ S, MillerLeAt M n S T ∧ ∃ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega,
-      m ∈ i → snoc s i ∈ S → i ∈ J ∧ millerSubtree S (snoc s i) ⊆ apply F i := by
+      m ∈ i → snoc s i ∈ S → i ∈ J ∧ subtreeAt S (snoc s i) ⊆ apply F i := by
   have h : MillerPruneCone.Data M T s J F := ⟨hT, hs, hj, hi, hc, hf, isFunction_of_isFunc hF,
     dom_eq_of_isFunc hF, hle⟩
   obtain ⟨m, hm, hnm, hchild⟩ := hsp _ hn

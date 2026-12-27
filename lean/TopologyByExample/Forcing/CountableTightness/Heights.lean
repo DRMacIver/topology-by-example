@@ -101,7 +101,7 @@ theorem exists_heights (hK : Model V θ K) (hne : ∃ x, x ∈ K) :
     obtain ⟨n, hn, h⟩ := hes B hB
     exact ⟨n, hn, fun k hk hnk ↦ (hζP k hk).2.2 n hnk B hB h ht⟩
   refine ⟨ζ, ⟨hζ, hζf, fun k hk ↦ (hζP k hk).2.1, fun k hk ↦ (hζP k hk).1, fun y hy hyK ↦ ?_⟩, hsw⟩
-  obtain ⟨n, hn, h⟩ := hsw _ (model_prod_mem hK (hK.aleph1 hyK) (hK.finite_mem hyK (x := {y})
+  obtain ⟨n, hn, h⟩ := hsw _ (Model.prod_mem hK (hK.aleph1 hyK) (hK.finite_mem hyK (x := {y})
     (by simp) (by simpa using hyK))) fun y' hy' ↦ ⟨y, hy, ZFSet.pair_mem_prod.mpr
       ⟨hy', ZFSet.mem_singleton.mpr rfl⟩⟩
   refine ⟨n, hn, fun k hk hnk ↦ ?_⟩

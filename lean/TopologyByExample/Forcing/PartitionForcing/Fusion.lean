@@ -8,6 +8,7 @@ module
 public import Mathlib.Data.Set.Card
 public import TopologyByExample.Forcing.PartitionForcing.Ray
 public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Fusion of thin trees
@@ -45,7 +46,7 @@ private theorem Ray.trim (hE : Pool V I R E D) (h : Ray E D T y) (hT : T ∈ V) 
   obtain ⟨s, hs, hts, hsy, a, haD, ha⟩ := h.cones _ (zfNat_mem_omega n) t ht hty
   have haT := (hE.thin a (hE.req _ _ haD)).1
   have hsT := h.branch s hs hsy
-  refine ⟨_, laverSubtree_mem hT (trans hT hsT), ZFSet.sep_subset, a,
+  refine ⟨_, subtreeAt_mem hT (trans hT hsT), ZFSet.sep_subset, a,
     ⟨h.point, fun _ h' ↦ h.sub (ZFSet.mem_sep.mp h').1, ?_, ?_, ?_, ?_, ?_⟩, haD, ?_,
       s, hs, hsy, fun _ h ↦ finSeqs_subset_dom_of_subset hts (hd ▸ h),
       fun v hv ↦ (ZFSet.mem_sep.mp hv).2⟩
@@ -359,7 +360,7 @@ omit [TransitiveModel V] in
 /-- If finitely many trees cover a perfect tree, one of them contains a cone of it. -/
 theorem exists_cone {T : ZFSet.{u}} (hT : IsSacksTree V T) {K : Set ZFSet.{u}}
     (hK : K.Finite) (hpre : ∀ S ∈ K, ∀ v ∈ S, ∀ w ∈ rndBinSeqs.{u}, w ⊆ v → w ∈ S)
-    (hc : ∀ u ∈ T, ∃ S ∈ K, u ∈ S) : ∃ S ∈ K, ∃ u ∈ T, sacksSubtree T u ⊆ S := by
+    (hc : ∀ u ∈ T, ∃ S ∈ K, u ∈ S) : ∃ S ∈ K, ∃ u ∈ T, subtreeAt T u ⊆ S := by
   by_contra hno
   push Not at hno
   have key : ∀ K' : Set ZFSet.{u}, K'.Finite → K' ⊆ K → ∃ u ∈ T, ∀ S ∈ K', u ∉ S := by
@@ -370,7 +371,7 @@ theorem exists_cone {T : ZFSet.{u}} (hT : IsSacksTree V T) {K : Set ZFSet.{u}}
       intro hs
       obtain ⟨u, hu, hn⟩ := ih fun _ h ↦ hs (.inr h)
       have h := hno S (hs (.inl rfl)) u hu
-      obtain ⟨v, hv, hvS⟩ : ∃ v ∈ sacksSubtree T u, v ∉ S := by
+      obtain ⟨v, hv, hvS⟩ : ∃ v ∈ subtreeAt T u, v ∉ S := by
         by_contra h'
         push Not at h'
         exact h h'
@@ -389,7 +390,7 @@ theorem exists_cone {T : ZFSet.{u}} (hT : IsSacksTree V T) {K : Set ZFSet.{u}}
 
 /-- The part of a thin tree around one of its nodes is thin. -/
 theorem IsThin.subtree {t : ZFSet.{u}} (h : IsThin V I R T) (ht : t ∈ T) :
-    IsThin V I R (sacksSubtree T t) := by
+    IsThin V I R (subtreeAt T t) := by
   refine ⟨h.1.subtree ht, fun i hi v hv ↦ ?_⟩
   obtain ⟨hvT, hvt | htv⟩ := ZFSet.mem_sep.mp hv
   · obtain ⟨s, hs, hts, hn⟩ := h.2 i hi t ht

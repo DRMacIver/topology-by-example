@@ -32,7 +32,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit CreatureQSet Encodable PartitionForcing
-open ProperIteration (prod_mem_submodel)
 
 /-! ### Definability -/
 
@@ -121,7 +120,7 @@ private theorem full_mem_fusionTasks {θ : ZFSet.{u}} (A : ArithModel V θ N) (h
     (hd : ∀ m : ℕ, ∀ r ∈ Q.P, ∃ d ∈ D, ZFSet.pair (zfNat m) (ZFSet.pair d r) ∈ L) :
     ZFSet.pair (ZFSet.prod Q.P ZFSet.omega) D ∈ fusionTasks Q C Ω L N := by
   have hm := A.model
-  have hX := prod_mem_submodel hm hP A.omega
+  have hX := Model.prod_mem hm hP A.omega
   have hin {r : ZFSet.{u}} (hr : r ∈ Q.P) (w : Node) :
       ZFSet.pair r (nd w) ∈ ZFSet.prod Q.P ZFSet.omega :=
     ZFSet.pair_mem_prod.mpr ⟨hr, nd_mem_omega w⟩

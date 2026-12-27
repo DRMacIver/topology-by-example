@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Uniform.Choose
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # Internal simultaneous choices at a limit stage
@@ -48,7 +49,7 @@ theorem slot_inj : slot a g p A = slot b f q B ↔ a = b ∧ g = f ∧ p = q ∧
 
 /-- Checking a projection using only the order sets and relations. -/
 def Projection (B L C E A D : ZFSet.{u}) :=
-  A ⊆ B ∧ ∀ p ∈ B, p ∈ A ↔ ∀ q ∈ B, ZFSet.pair q p ∈ L → ∃ d ∈ D, Compatible C E q d
+  A ⊆ B ∧ ∀ p ∈ B, p ∈ A ↔ ∀ q ∈ B, ZFSet.pair q p ∈ L → ∃ d ∈ D, Meets C E q d
 
 /-- Exact projection with explicit order data. -/
 theorem projection_iff : Projection P.P P.le Q.P Q.le A D ↔ cover P Q D = A := by
@@ -97,13 +98,13 @@ theorem admit_def (P : ForcingPoset V) (hi : I ∈ V) (hu : U ∈ V) (ho : O ∈
     Definable1 V (Admit P I U O K N T) := by
   have hp := P.P_mem
   have hl := P.le_mem
-  unfold Admit slot Read triple Allowed Valid Reduction Projection Compatible Fit
+  unfold Admit slot Read triple Allowed Valid Reduction Projection Meets Fit
     CaptureMarks.Predense
   zfdef
 
 /-- The transition test is definable. -/
 theorem move_def (P : ForcingPoset V) (ho : O ∈ V) : Definable3 V (Move P O) := by
-  unfold Move slot Read triple Projection Compatible
+  unfold Move slot Read triple Projection Meets
   zfdef [definable_le P]
 
 end TopologyByExample.Forcing.CaptureNoNew

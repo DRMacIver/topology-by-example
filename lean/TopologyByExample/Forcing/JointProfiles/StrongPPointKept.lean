@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
 
 /-!
@@ -128,14 +129,6 @@ theorem exists_named (h1 : ∀ K (hK : IsGeneric P K),
     have hm : val K τ ∈ (M.extend P hK).carrier := ⟨τ, hτ, hn, rfl⟩
     exact (NoStrongPPointIn.strong_iff hm).mp h
 
-/-- The sets of naturals forced into the ultrafilter by one condition. -/
-noncomputable def part (F q : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun B ↦ ZFSet.pair q B ∈ F) (ran F)
-
-theorem mem_part {F q B : ZFSet.{u}} : B ∈ part F q ↔ ZFSet.pair q B ∈ F := by
-  rw [part, ZFSet.mem_sep]
-  exact ⟨And.right, fun h ↦ ⟨mem_ran.mpr ⟨q, h⟩, h⟩⟩
-
 namespace Named
 
 variable {τ F p q r B : ZFSet.{u}} (h : Named M P τ F p)
@@ -147,23 +140,18 @@ theorem mono (hB : ZFSet.pair q B ∈ F) (hr : P.Le r q) : ZFSet.pair r B ∈ F 
   exact (h.iff hr.mem_left hB').mpr fun K hK hrK ↦
     (h.iff hq hB').mp hB K hK (hK.upward hrK hq hr)
 
-theorem part_mem (hq : q ∈ P.P) : part F q ∈ M.carrier :=
-  sep_mem_of_definable (((Delta0Pred.pair_mem_const trans nonempty h.table 0 1).toDefinable.spec
-    (trans P.P_mem hq)).of_iff fun _ _ ↦ by simp only [envCons_zero, envCons_succ])
-    (ran_mem h.table)
-
 /-- A condition which decides the whole ultrafilter gives a strong P-point of the ground model. -/
 theorem of_decided (hs : ∀ K (hK : IsGeneric P K), SameReals M.carrier (M.extend P hK).carrier)
     (hq : P.Le q p)
     (hd : ∀ B ∈ powersetIn M.carrier ZFSet.omega, ZFSet.pair q B ∈ F ∨
       ZFSet.pair q (ZFSet.omega \ B) ∈ F)
     (hP : ∀ K (hK : IsGeneric P K), powersetIn (M.extend P hK).carrier ZFSet.omega =
-      powersetIn M.carrier ZFSet.omega) : IsStrongPPointIn M.carrier (part F q) := by
+      powersetIn M.carrier ZFSet.omega) : IsStrongPPointIn M.carrier (sectionOf F q) := by
   obtain ⟨K, hK, hqK⟩ := exists_generic M P hq.mem_left
   have hU := h.strong hK (hK.upward hqK h.cond hq)
-  have he : val K τ = part F q := by
+  have he : val K τ = sectionOf F q := by
     ext B
-    rw [mem_part]
+    rw [mem_sectionOf]
     refine ⟨fun hB ↦ ?_, fun hB ↦ (h.iff hq.mem_left (h.sub hB).2).mp hB K hK hqK⟩
     have hBP : B ∈ powersetIn M.carrier ZFSet.omega :=
       hP K hK ▸ (mem_powersetIn omega_mem).mpr ⟨hU.1.mem_model hB, hU.1.subset hB⟩
@@ -171,7 +159,8 @@ theorem of_decided (hs : ∀ K (hK : IsGeneric P K), SameReals M.carrier (M.exte
     have := (h.iff hq.mem_left (h.sub h').2).mp h' K hK hqK
     obtain ⟨n, hn, hn'⟩ := hU.1.inter_nonempty hB this
     exact (ZFSet.mem_sdiff.mp hn').2 hn
-  exact IsStrongPPointIn.down (hs K hK) (h.part_mem hq.mem_left) (he ▸ hU)
+  exact IsStrongPPointIn.down (hs K hK)
+    (sectionOf_mem h.table (TransitiveModel.trans P.P_mem hq.mem_left)) (he ▸ hU)
 
 end Named
 

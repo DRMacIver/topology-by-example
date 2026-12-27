@@ -58,7 +58,7 @@ private theorem givesValues {C : Iterands.{u}} (hC : ∀ M, Supplies (C M) Gives
       (supplies_limitMix (supplies_mix hT supplies_split_givesBounding
         supplies_silver_givesBounding) (supplies_promise_givesBounding M _ _)) (hC M) hG)
     (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
+    (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
       ((promiseStages_nonlimit _ _ _ _).avoiding hCH hAll hG)))
 
 /-- **Trivial automorphisms with `𝔡 = non(ℳ) = ℵ₁` and without Souslin trees.** A model of `𝔠 = ℵ₂`

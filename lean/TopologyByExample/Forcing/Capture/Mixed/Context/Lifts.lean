@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Interval
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
 public import TopologyByExample.Forcing.NoNewReals.Eval
+public import TopologyByExample.Forcing.Proper.ChainCondition
 
 /-!
 # Lifts of models and chains through the horizontal forcing
@@ -94,7 +95,7 @@ theorem chain {hi : i ∈ L.δ} (hg : IsGeneric (L.hor hi) G)
   exact NoNewReals.exists_chain_extend hg (ccc_aleph1In_eq M _ (h.ccc hi) hg) ht
     (fun K hk ↦ (hn K hk).points) (fun K hk ↦ (hn K hk).order)
     (fun K hk ↦ (hn K hk).top) (fun K hk ↦ (hn K hk).pow) fun K hk ↦
-      ⟨_, hg.one_mem, ccc_master (h.ccc hi) (ht.model K hk)
+      ⟨_, hg.one_mem, HasCCC.isNGenericIn (h.ccc hi) (ht.model K hk)
         (hn K hk).points (hn K hk).order (L.hor hi).one_mem_P⟩
 
 end Context

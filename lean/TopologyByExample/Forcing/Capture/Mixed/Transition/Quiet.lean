@@ -42,7 +42,7 @@ theorem preserves_one (h : CaptureMarks.Quiet P) : PreservesOne P :=
 after a horizontal forcing which stays ccc. -/
 theorem quiet_vertical (h : CaptureMarks.Quiet P) (hc : Keeps P Q) (hg : IsGeneric Q G) :
     CaptureMarks.Quiet (M := M.extend Q hg)
-      (later P (subset_genericExtension _ hg.one_mem)) :=
+      (P.over (subset_genericExtension _ hg.one_mem)) :=
   fun J hj ↦ ⟨subset_genericExtension _ hj.one_mem,
     CapturePatterns.noNew_after (P := P) (Q := Q) (fun _ hp ↦ (h _ hp).old) hc hg J hj⟩
 
@@ -51,9 +51,9 @@ forcing still adds none in the vertical extension. -/
 theorem quiet_horizontal (hp : CaptureMarks.Quiet P) (hq : CaptureMarks.Quiet Q)
     (hc : Keeps P Q) (hg : IsGeneric P G) :
     CaptureMarks.Quiet (M := M.extend P hg)
-      (later Q (subset_genericExtension _ hg.one_mem)) := by
+      (Q.over (subset_genericExtension _ hg.one_mem)) := by
   let U := M.extend P hg
-  let Q' := later Q (W := U.carrier) (subset_genericExtension _ hg.one_mem)
+  let Q' := Q.over (W := U.carrier) (subset_genericExtension _ hg.one_mem)
   intro J hj
   obtain ⟨hj₀, hg', he⟩ := Product.commute (Q := Q) hg hj
   have hv := (hq _ hj₀).transitive (quiet_vertical hp hc hj₀ _ hg')
@@ -69,14 +69,14 @@ theorem quiet_horizontal (hp : CaptureMarks.Quiet P) (hq : CaptureMarks.Quiet Q)
 theorem quiet_across (c : Cut P Q) (hg : IsGeneric Q G)
     {R : ForcingPoset (M.extend P (c.generic hg)).carrier}
     (h : CaptureMarks.Quiet R) (hc : Keeps R (quotient c (c.generic hg))) :
-    CaptureMarks.Quiet (M := M.extend Q hg) (later R (c.extension G)) := by
+    CaptureMarks.Quiet (M := M.extend Q hg) (R.over (c.extension G)) := by
   have hf := quiet_vertical h hc (quotient_generic c hg)
   have he := extend_quotient c (c.generic hg) (quotient_generic c hg) hg
   have ht {U W : CTM.{u}} (he : U = W)
       {h₁ : (M.extend P (c.generic hg)).carrier ⊆ U.carrier}
       {h₂ : (M.extend P (c.generic hg)).carrier ⊆ W.carrier}
-      (hv : CaptureMarks.Quiet (M := U) (later R h₁)) :
-      CaptureMarks.Quiet (M := W) (later R h₂) := by
+      (hv : CaptureMarks.Quiet (M := U) (R.over h₁)) :
+      CaptureMarks.Quiet (M := W) (R.over h₂) := by
     subst W
     exact hv
   exact ht he hf
@@ -93,7 +93,7 @@ theorem step_quiet (t : Presented R i) (hn : Normal P) (hp : CaptureMarks.Quiet 
 /-- Preservation of the chain condition composes. -/
 theorem step_keeps (t : Presented R i) (hn : Normal P)
     (hr : ∀ G, ∀ hg : IsGeneric P G,
-      Keeps (R.eval hg) (later Q (subset_genericExtension _ hg.one_mem))) :
+      Keeps (R.eval hg) (Q.over (subset_genericExtension _ hg.one_mem))) :
     Keeps t.poset Q := by
   intro J hj A ha hA
   have hg := (CaptureLift.cut t hn).generic hj

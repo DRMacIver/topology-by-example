@@ -148,7 +148,7 @@ private theorem exists_reading {c : ZFSet.{u}} (hc : c ∈ M.carrier) (hcl : IsL
         exact ⟨t, by simpa using (hKs t j).mp htj, by simpa [D] using htc⟩
       · rintro ⟨t, ht, htc⟩
         exact ⟨_, _, (Nat.pair_unpair k).symm, _, toSet_mem t, (hKs t _).mpr ht, htc⟩
-    refine ((MeasuredQSet.ar_mem h1).comp h𝒱 (f := fun p : ℕ × Str ↦ Nat.pair p.1 (encode p.2))
+    refine ((RandomGuess.ar_mem h1).comp h𝒱 (f := fun p : ℕ × Str ↦ Nat.pair p.1 (encode p.2))
       (by arith h𝒱 [Primrec₂.natPair])).of_iff fun p ↦ by simp
   have hlen (n : ℕ) : ∃ d, ∀ t : Str, D n t → t.length = d := by
     obtain ⟨d, hd, h⟩ := hcl.2 _ (zfNat_mem_omega n)

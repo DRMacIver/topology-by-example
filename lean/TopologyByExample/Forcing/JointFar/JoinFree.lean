@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 public import TopologyByExample.Forcing.JointFar.Join
 public import TopologyByExample.Forcing.JointFar.Ultra
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.SouslinFree.Catch
 
 /-!
@@ -43,20 +44,20 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {A B C F W X z R R' : ZFSet.{u}
 
 /-! ### Sets around an ultrafilter -/
 
-theorem IsUltra.of_around (S : FarRel V R) (h : IsUltra V z) (hW : W ∈ reals V)
+theorem IsUltra.of_around (S : FarRel V R) (h : IsUltra V z) (hW : W ∈ realsIn V)
     (h' : Around V R z W) : W ∈ z :=
   let ⟨_, hF, hFz, h'⟩ := h'
   h.up hFz hW (S.subset hW hF h')
 
-theorem IsUltra.around_inter (S : FarRel V R) (h : IsUltra V z) (hW : W ∈ reals V)
-    (hX : X ∈ reals V) (h₁ : Around V R z W) (h₂ : Around V R z X) : Around V R z (W ∩ X) :=
+theorem IsUltra.around_inter (S : FarRel V R) (h : IsUltra V z) (hW : W ∈ realsIn V)
+    (hX : X ∈ realsIn V) (h₁ : Around V R z W) (h₂ : Around V R z X) : Around V R z (W ∩ X) :=
   h₁.inter S h.inter hW hX h₂
 
 theorem IsUltra.around_omega (h0 : Far R ∅ ZFSet.omega) (h : IsUltra V z) :
     Around V R z ZFSet.omega := by
   have hco : co ZFSet.omega.{u} = ∅ := (ZFSet.eq_empty _).mpr fun n hn ↦
     (mem_co.mp hn).2 (mem_co.mp hn).1
-  have h0r : ∅ ∈ reals V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
+  have h0r : ∅ ∈ realsIn V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
   rcases h.ultra _ omega_reals with h' | h'
   · exact ⟨_, omega_reals, h', hco.symm ▸ h0⟩
   · exact (h.empty (hco ▸ h')).elim
@@ -65,9 +66,9 @@ theorem IsUltra.around_omega (h0 : Far R ∅ ZFSet.omega) (h : IsUltra V z) :
 sets for the two relations whose intersection is disjoint from `C`. -/
 theorem IsUltra.exists_around (S : FarRel V R) (S' : FarRel V R') (h0 : Far R ∅ ZFSet.omega)
     (h0' : Far R' ∅ ZFSet.omega) (h : IsUltra V z) (hF : F ∈ z) (hA : Far (joinRel V R R') A F) :
-    ∃ X ∈ reals V, ∃ X' ∈ reals V, Around V R z X ∧ Around V R' z X' ∧
+    ∃ X ∈ realsIn V, ∃ X' ∈ realsIn V, Around V R z X ∧ Around V R' z X' ∧
       ∀ n ∈ A, n ∈ X → n ∉ X' := by
-  let Q (A : ZFSet.{u}) := ∃ X ∈ reals V, ∃ X' ∈ reals V, Around V R z X ∧ Around V R' z X' ∧
+  let Q (A : ZFSet.{u}) := ∃ X ∈ realsIn V, ∃ X' ∈ realsIn V, Around V R z X ∧ Around V R' z X' ∧
     ∀ n ∈ A, n ∈ X → n ∉ X'
   have hw := h.around_omega h0
   have hw' := h.around_omega h0'
@@ -79,7 +80,7 @@ theorem IsUltra.exists_around (S : FarRel V R) (S' : FarRel V R') (h0 : Far R �
     obtain ⟨h7, h8⟩ := ZFSet.mem_inter.mp hn1
     obtain ⟨h9, h10⟩ := ZFSet.mem_inter.mp hn2
     exact (ZFSet.mem_union.mp hn).elim (h3 n · h7 h9) (h6 n · h8 h10)
-  have hb {A C} (hA : A ∈ reals V) (hC : C ∈ reals V) (hCz : C ∈ z)
+  have hb {A C} (hA : A ∈ realsIn V) (hC : C ∈ realsIn V) (hCz : C ∈ z)
       (hf : Far R A C ∨ Far R' A C) : Q A := by
     have hAc := co_co (sub_omega hA)
     rcases hf with hf | hf
@@ -100,7 +101,7 @@ theorem IsUltra.exists_around (S : FarRel V R) (S' : FarRel V R') (h0 : Far R �
 /-- A free sequence gives ultrafilters `p_η` which contain the second sets with number at most `η`
 and the first sets with larger number, and an ultrafilter each member of which is in some `p_η`. -/
 theorem exists_ultras (hCH : CHIn V) (hA : A ∈ V) (hB : B ∈ V)
-    (h : IsFreeSequenceOn V (aleph1In V) (reals V) ZFSet.omega R A B) :
+    (h : IsFreeSequenceOn V (aleph1In V) (realsIn V) ZFSet.omega R A B) :
     ∃ p ∈ V, (∀ η ∈ aleph1In V, IsUltra V (apply p η) ∧
       (∀ ξ ∈ aleph1In V, ξ ⊆ η → apply B ξ ∈ apply p η) ∧
         ∀ ξ ∈ aleph1In V, η ∈ ξ → apply A ξ ∈ apply p η) ∧
@@ -109,7 +110,7 @@ theorem exists_ultras (hCH : CHIn V) (hA : A ∈ V) (hB : B ∈ V)
   obtain ⟨hAf, hBf, -, hfree⟩ := h
   have h1 := aleph1In_mem (M := V)
   have hO := isOrdinal_aleph1In (M := V)
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have hPP := powersetIn_mem hP
   have hfin := finSubsetsIn_mem h1
   have hAp {ξ} (hξ : ξ ∈ aleph1In V) : ZFSet.pair ξ (apply A ξ) ∈ A :=
@@ -122,24 +123,24 @@ theorem exists_ultras (hCH : CHIn V) (hA : A ∈ V) (hB : B ∈ V)
     apply_eq_of_mem (isFunction_of_isFunc hBf) h
   -- the property of the ultrafilters
   let U (y : ZFSet.{u}) : Prop := ∅ ∉ y ∧ (∀ A ∈ y, ∀ C ∈ y, A ∩ C ∈ y) ∧
-    ∀ A ∈ reals V, A ∈ y ∨ co A ∈ y
+    ∀ A ∈ realsIn V, A ∈ y ∨ co A ∈ y
   have hU : Definable1 V U := by
     refine .and ?_ (.and ?_ ?_)
     · zfdef
     · exact .ball' (.var 0) (.ball' (.var 1) (.mem' (.inter (.var 1) (.var 0)) (.var 2)))
     · exact .ball' (.const hP) (.or (.mem' (.var 0) (.var 1))
         (.mem' (defTerm_co (.var 0)) (.var 1)))
-  have hUi {y} (hy : y ∈ powersetIn V (reals V)) (h : U y) : IsUltra V y :=
+  have hUi {y} (hy : y ∈ powersetIn V (realsIn V)) (h : U y) : IsUltra V y :=
     ⟨((mem_powersetIn hP).mp hy).2, h.1, h.2.1, h.2.2⟩
   obtain ⟨p, hp, hpf, hps⟩ := exists_selector_of_definable (M := V) (I := aleph1In V)
-    (B := powersetIn V (reals V)) (P := fun η y ↦ U y ∧ ∀ ξ ∈ aleph1In V, ∀ a ∈ reals V,
+    (B := powersetIn V (realsIn V)) (P := fun η y ↦ U y ∧ ∀ ξ ∈ aleph1In V, ∀ a ∈ realsIn V,
       (ξ ⊆ η → ZFSet.pair ξ a ∈ B → a ∈ y) ∧ (η ∈ ξ → ZFSet.pair ξ a ∈ A → a ∈ y)) h1 hPP
     (by zfdef [hU]) fun η hη ↦ by
       have hηV := trans h1 hη
       let F := ZFSet.sep (fun X ↦ ∃ s ∈ finSubsetsIn V (aleph1In V),
         ∃ t ∈ finSubsetsIn V (aleph1In V), ((∀ ξ ∈ s, ξ ⊆ η) ∧ ∀ ξ ∈ t, η ∈ ξ) ∧
-          ∀ n ∈ ZFSet.omega, (∀ ξ ∈ s, ∀ a ∈ reals V, ZFSet.pair ξ a ∈ B → n ∈ a) →
-            (∀ ξ ∈ t, ∀ a ∈ reals V, ZFSet.pair ξ a ∈ A → n ∈ a) → n ∈ X) (reals V)
+          ∀ n ∈ ZFSet.omega, (∀ ξ ∈ s, ∀ a ∈ realsIn V, ZFSet.pair ξ a ∈ B → n ∈ a) →
+            (∀ ξ ∈ t, ∀ a ∈ realsIn V, ZFSet.pair ξ a ∈ A → n ∈ a) → n ∈ X) (realsIn V)
       have hF : F ∈ V := sep_mem_of_definable (by zfdef) hP
       have h0 : ∅ ∈ finSubsetsIn V (aleph1In V) :=
         mem_finSubsetsIn_of_finite h1 (by simp) (ZFSet.empty_subset _)
@@ -192,7 +193,7 @@ theorem exists_ultras (hCH : CHIn V) (hA : A ∈ V) (hB : B ∈ V)
     ((hps η hη).2 ξ hξ _ (apply_mem_codomain hBf hξ)).1 h (hBp hξ)
   refine ⟨p, hp, fun η hη ↦ ⟨hpu hη, fun ξ hξ ↦ hpB hη hξ, fun ξ hξ h ↦
     ((hps η hη).2 ξ hξ _ (apply_mem_codomain hAf hξ)).2 h (hAp hξ)⟩, ?_⟩
-  let F := ZFSet.sep (fun X ↦ ∃ γ ∈ aleph1In V, ∀ η ∈ aleph1In V, γ ⊆ η → X ∈ apply p η) (reals V)
+  let F := ZFSet.sep (fun X ↦ ∃ γ ∈ aleph1In V, ∀ η ∈ aleph1In V, γ ⊆ η → X ∈ apply p η) (realsIn V)
   have hF : F ∈ V := by
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
@@ -229,20 +230,20 @@ theorem noFree_join (hCH : CHIn V) (S : FarRel V R) (S' : FarRel V R')
   obtain ⟨hAf, hBf, hfar, -⟩ := hfree
   have h1 := aleph1In_mem (M := V)
   have hO := isOrdinal_aleph1In (M := V)
-  have hP := reals_mem (V := V)
-  have hAr {ξ} (hξ : ξ ∈ aleph1In V) : apply A ξ ∈ reals V := apply_mem_codomain hAf hξ
+  have hP := realsIn_mem (V := V)
+  have hAr {ξ} (hξ : ξ ∈ aleph1In V) : apply A ξ ∈ realsIn V := apply_mem_codomain hAf hξ
   have hfar' {ξ} (hξ : ξ ∈ aleph1In V) : Far (joinRel V R R') (apply A ξ) (apply B ξ) :=
     hfar ξ hξ _ (hAr hξ) _ (apply_mem_codomain hBf hξ)
       (pair_apply_mem (isFunction_of_isFunc hAf) ((dom_eq_of_isFunc hAf).symm ▸ hξ))
       (pair_apply_mem (isFunction_of_isFunc hBf) ((dom_eq_of_isFunc hBf).symm ▸ hξ))
-  have h0r : ∅ ∈ reals V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
+  have h0r : ∅ ∈ realsIn V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
   -- the sets which are not positive
-  let J := ZFSet.sep (fun K ↦ ∀ η ∈ aleph1In V, K ∉ apply p η) (reals V)
+  let J := ZFSet.sep (fun K ↦ ∀ η ∈ aleph1In V, K ∉ apply p η) (realsIn V)
   have hJ : J ∈ V := by
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
     exact .ball' (.const h1) (.not (.mem' (.var 1) (.apply (.const hp) (.var 0))))
-  have hJs {K L} (hK : K ∈ reals V) (hL : L ∈ J) (hs : K ⊆ L) : K ∈ J :=
+  have hJs {K L} (hK : K ∈ realsIn V) (hL : L ∈ J) (hs : K ⊆ L) : K ∈ J :=
     ZFSet.mem_sep.mpr ⟨hK, fun η hη h ↦ (ZFSet.mem_sep.mp hL).2 η hη
       ((hpU η hη).1.up h (ZFSet.mem_sep.mp hL).1 hs)⟩
   have hJu {K L} (hK : K ∈ J) (hL : L ∈ J) : K ∪ L ∈ J := by
@@ -258,7 +259,7 @@ theorem noFree_join (hCH : CHIn V) (S : FarRel V R) (S' : FarRel V R')
   have hinter : ∀ a ∈ V, ∀ b ∈ V, a ∩ b ∈ V := fun a ha b hb ↦ inter_mem ha hb
   have hw' := hzU.around_omega h0'
   -- the first relation
-  let J₁ := ZFSet.sep (fun K ↦ ∃ X ∈ reals V, Around V R' z X ∧ K ∩ X ∈ J) (reals V)
+  let J₁ := ZFSet.sep (fun K ↦ ∃ X ∈ realsIn V, Around V R' z X ∧ K ∩ X ∈ J) (realsIn V)
   have hJ₁ : J₁ ∈ V := by
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
@@ -271,7 +272,7 @@ theorem noFree_join (hCH : CHIn V) (S : FarRel V R) (S' : FarRel V R')
       exact hJz (hzU.inter _ hK _ (hzU.of_around S' hX h2)) h3) hzU.inter omega_reals
         (hzU.around_omega h0)
   obtain ⟨O, hO, hOu⟩ := exists_unbounded_piece hC hCc h1
-    (R := fun O ξ ↦ ∃ Y ∈ reals V, Around V R' z Y ∧ O ∩ apply A ξ ∩ Y ∈ J)
+    (R := fun O ξ ↦ ∃ Y ∈ realsIn V, Around V R' z Y ∧ O ∩ apply A ξ ∩ Y ∈ J)
     (.bex' (.const hP) (.and (har.app (.var 0)) (.mem' (.inter (.inter (.var 1)
       (.apply (.const hA) (.var 2))) (.var 0)) (.const hJ))))
     (fun β hβ ↦ ⟨_, isLimitOrdinal_aleph1In.2.2 β hβ, ZFSet.mem_insert _ _⟩) (fun _ h ↦ h)
@@ -287,24 +288,24 @@ theorem noFree_join (hCH : CHIn V) (S : FarRel V R) (S' : FarRel V R')
       exact ⟨⟨hn.1.1, sub_omega (hCr hO) hn.1.1, fun h ↦ h4 n hn.1.2 h hn.2.1⟩, hn.2.2⟩
   have hOr := hCr hO
   have hOV := trans hP hOr
-  have hOp {X} (hX : X ∈ reals V) (h : Around V R' z X) : O ∩ X ∉ J := by
+  have hOp {X} (hX : X ∈ realsIn V) (h : Around V R' z X) : O ∩ X ∉ J := by
     obtain ⟨K, hK, h2, h3⟩ := (hCp O hO).1
     exact fun h4 ↦ h3 (ZFSet.mem_sep.mpr ⟨hK, X, hX, h, hJs (inter_reals hK hX) h4 fun n hn ↦
       let ⟨h5, h6⟩ := ZFSet.mem_inter.mp hn
       ZFSet.mem_inter.mpr ⟨S.subset hOr hK h2 h5, h6⟩⟩)
   -- the second relation
-  let J₂ := ZFSet.sep (fun K ↦ K ∩ O ∈ J) (reals V)
+  let J₂ := ZFSet.sep (fun K ↦ K ∩ O ∈ J) (realsIn V)
   have hJ₂ : J₂ ∈ V := by
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
     exact .mem' (.inter (.var 0) (.const hOV)) (.const hJ)
-  let z' := ZFSet.sep (fun K ↦ ∃ X ∈ reals V, Around V R' z X ∧ O ∩ X ⊆ K) (reals V)
+  let z' := ZFSet.sep (fun K ↦ ∃ X ∈ realsIn V, Around V R' z X ∧ O ∩ X ⊆ K) (realsIn V)
   have hz' : z' ∈ V := by
     refine sep_mem_of_definable ?_ hP
     unfold Definable1
     exact .bex' (.const hP) (.and (har.app (.var 0))
       (.subset' (.inter (.const hOV) (.var 0)) (.var 1)))
-  have hz'a {X} (hX : X ∈ reals V) (h : Around V R' z X) : Around V R' z' X := by
+  have hz'a {X} (hX : X ∈ realsIn V) (h : Around V R' z X) : Around V R' z' X := by
     obtain ⟨F, hF, hFz, h⟩ := h
     obtain ⟨D, hD, h2, h3⟩ := S'.between (co_mem hX) hF h
     exact ⟨D, hD, ZFSet.mem_sep.mpr ⟨hD, D, hD, ⟨F, hF, hFz, h3⟩, zfInter_subset_right⟩, h2⟩
@@ -320,7 +321,7 @@ theorem noFree_join (hCH : CHIn V) (S : FarRel V R) (S' : FarRel V R')
       obtain ⟨hn, hn'⟩ := ZFSet.mem_inter.mp hn
       exact ZFSet.mem_inter.mpr ⟨h3 (ZFSet.mem_inter.mpr ⟨hn, zfInter_subset_left hn'⟩),
         h5 (ZFSet.mem_inter.mpr ⟨hn, zfInter_subset_right hn'⟩)⟩) omega_reals (hz'a omega_reals hw')
-  let E := ZFSet.sep (fun ξ ↦ ∃ Y ∈ reals V, Around V R' z Y ∧ O ∩ apply A ξ ∩ Y ∈ J) (aleph1In V)
+  let E := ZFSet.sep (fun ξ ↦ ∃ Y ∈ realsIn V, Around V R' z Y ∧ O ∩ apply A ξ ∩ Y ∈ J) (aleph1In V)
   have hE : E ∈ V := by
     refine sep_mem_of_definable ?_ h1
     unfold Definable1

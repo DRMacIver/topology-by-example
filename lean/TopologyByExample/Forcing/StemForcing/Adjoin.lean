@@ -120,10 +120,6 @@ def comap (h𝒱 : ArithClosed 𝒱) (A : Approx 𝒱 R) {f : ℕ → ℕ} (hf :
   weight_le n := A.weight_le (f n)
   agree n := A.agree (f n)
 
-private theorem take_seg {y : ℕ → Bool} {i l : ℕ} (h : i ≤ l) : (seg y l).take i = seg y i := by
-  have := eq_seg (x := y) (k := l) (List.take_prefix i (seg y l))
-  rwa [List.length_take, length_seg, min_eq_left h] at this
-
 /-- Conjunction. -/
 def and (h𝒱 : ArithClosed 𝒱) (A : Approx 𝒱 R) (B : Approx 𝒱 R') :
     Approx 𝒱 fun n y ↦ R n y ∧ R' n y where
@@ -160,7 +156,7 @@ def and (h𝒱 : ArithClosed 𝒱) (A : Approx 𝒱 R) (B : Approx 𝒱 R') :
   agree n k y hy := by
     have h1 := A.agree n (k + 1) y fun l h ↦ hy l (.inl h)
     have h2 := B.agree n (k + 1) y fun l h ↦ hy l (.inr h)
-    rw [take_seg (Nat.le_add_right _ _), take_seg (Nat.le_add_left _ _), h1, h2]
+    rw [FairBits.take_seg (Nat.le_add_right _ _), FairBits.take_seg (Nat.le_add_left _ _), h1, h2]
 
 /-- The open set which approximates a projection. -/
 private def opn (A : Approx 𝒱 R) (n k : ℕ) : Set Str := {s | ∃ m : ℕ,
@@ -250,14 +246,14 @@ theorem proj (h𝒱 : ArithClosed 𝒱) (A : Approx 𝒱 R) :
   constructor
   · rintro ⟨m, hm⟩
     have h3 : seg y (A.h (Nat.pair n m) (m + (k + 1) + 1)) ∈ A.opn n k :=
-      ⟨m, by simp, by rw [take_seg le_rfl]; exact (h2 m).mp hm⟩
+      ⟨m, by simp, by rw [FairBits.take_seg le_rfl]; exact (h2 m).mp hm⟩
     obtain ⟨l, -, hl⟩ := exists_least h3
     refine ⟨_, seg_prefix y (not_lt.mp fun hlt ↦ hy l (.inl ⟨hl, ?_⟩)), hl⟩
     simpa using hlt.le
   · rintro ⟨t, ht, ⟨m, h3, h4⟩, -⟩
     refine ⟨m, (h2 m).mpr ?_⟩
     rw [eq_seg ht, length_seg] at h3
-    rwa [eq_seg ht, take_seg h3] at h4
+    rwa [eq_seg ht, FairBits.take_seg h3] at h4
 
 end Approx
 

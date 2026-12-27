@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.ThinSets
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.CreatureModel.Instance
 import TopologyByExample.Forcing.CreatureQSet.Generic
 import TopologyByExample.Forcing.MeasuredQSet.Codes
@@ -141,7 +142,7 @@ theorem ar_labels (D : Params M.carrier) :
       · exact fun h ↦ ⟨_, zfNat_mem_omega k.unpair.1, _, zfNat_mem_omega k.unpair.2, _,
           zfNat_mem_omega _, (hφi _ _ _).mpr (Nat.pair_unpair k).symm, D.width_N.val _,
           zfNat_mem_iff.mpr h⟩
-  refine ((MeasuredQSet.ar_mem h).comp h𝒩 (f := fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2)
+  refine ((RandomGuess.ar_mem h).comp h𝒩 (f := fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2)
     Primrec₂.natPair).of_iff fun p ↦ ?_
   simp
 

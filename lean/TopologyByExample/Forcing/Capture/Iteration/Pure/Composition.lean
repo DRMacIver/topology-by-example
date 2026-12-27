@@ -89,24 +89,13 @@ theorem Mixing.witness_compose {K₀ : C.Iter f k} (B : Mixing K₀) (I : C.Iter
   exact ⟨a, ha, by rw [← restrict_restrict_of_subset hij, he]; exact hg,
     Matches.join (he.symm ▸ hm) hm', hf'⟩
 
-/-- Decompose a product generic as a product of its two projections. -/
-theorem split_generic {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset V}
-    (h : IsGeneric (prodPoset P Q) G) :
-    ∃ K H, IsGeneric P K ∧ IsGeneric Q H ∧ G = joint K H := by
-  obtain ⟨hK, hH, he⟩ := prod_generic_split h
-  refine ⟨_, _, hK, hH, Set.ext fun z ↦ ⟨fun hz ↦ ?_, ?_⟩⟩
-  · obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp (h.subset hz)
-    exact mem_joint.mpr ((he _ _).mp hz)
-  rintro ⟨p, hp, q, hq, rfl⟩
-  exact (he _ _).mpr ⟨hp, hq⟩
-
 /-- The pure truth operations compose at intermediate cuts. -/
 theorem Mixing.rho_compose {K₀ : C.Iter f k} (B : Mixing K₀) (I : C.Iter f i) (J : C.Iter f j)
     (hij : i ⊆ j) (hjk : j ⊆ k) (hc : C.Sound f k)
     (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code K₀.augmented T E)
     (hG : IsGeneric I.augmented G) :
     Happens (C.rho f i j T (C.rho f j k T E)) G t ↔ Happens (C.rho f i k T E) G t := by
-  obtain ⟨K, H, hK, hH, rfl⟩ := split_generic hG
+  obtain ⟨K, H, hK, hH, rfl⟩ := Product.exists_eq_joint hG
   rw [I.happens_rho J hij hK hH ht, I.happens_rho K₀ (fun _ h ↦ hjk (hij h)) hK hH ht]
   exact B.witness_compose I J hij hjk hc hT ht hE (pattern_of_generic hH)
 

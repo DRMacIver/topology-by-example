@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Branch
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Requests
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Separate
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # A new vertex and the sections of predense sets
@@ -122,7 +123,7 @@ theorem Forest.avoid_incompat (hJ : Forest V J) {R : ZFSet.{u}}
   have hRt := hJ.tree hR
   have hs' := hRt.subset_finSeqs hs
   obtain ⟨n, hn⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega hs')
-  refine ⟨_, hJ.cone _ hR _ hs, laverSubtree_subset _ _, fun x hx hU ⟨hxS, hxT⟩ ↦ ?_⟩
+  refine ⟨_, hJ.cone _ hR _ hs, subtreeAt_subset, fun x hx hU ⟨hxS, hxT⟩ ↦ ?_⟩
   have hxf := (mem_cantorRealsIn.mp hx).2
   have hd : zfNat.{u} n ⊆ dom x := by
     rw [dom_eq_of_isFunc hxf]

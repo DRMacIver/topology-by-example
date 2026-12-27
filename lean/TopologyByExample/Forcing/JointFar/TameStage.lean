@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.FarRelationRows.InfStage
 public import TopologyByExample.Forcing.JointFar.JoinFree
 public import TopologyByExample.Forcing.JointFar.Setting
 public import TopologyByExample.Forcing.JointFar.Wide
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # All relations of being far after adding a generic filter for the infinite sets
@@ -47,21 +48,21 @@ variable {A B C R R' W a k q z ξ : ZFSet.{u}}
 /-- The nonprincipal ultrafilters of the model on the natural numbers. -/
 noncomputable def ultras (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ (∀ A ∈ z, IsInfiniteSubOmega A) ∧ (∀ A ∈ z, ∀ C ∈ z, A ∩ C ∈ z) ∧
-    ∀ A ∈ reals V, A ∈ z ∨ co A ∈ z) (powersetIn V (reals V))
+    ∀ A ∈ realsIn V, A ∈ z ∨ co A ∈ z) (powersetIn V (realsIn V))
 
 /-- The pairs of a nonprincipal ultrafilter and one of its members. -/
 noncomputable def ultTab (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  ZFSet.pairSep (fun z A ↦ A ∈ z) (ultras V) (reals V)
+  ZFSet.pairSep (fun z A ↦ A ∈ z) (ultras V) (realsIn V)
 
 theorem ultras_mem : ultras V ∈ V := by
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   refine sep_mem_of_definable ?_ (powersetIn_mem hP)
   refine .and (.ball' (.var 0) (definable1_infiniteSubOmega.app (.var 0))) (.and
     (.ball' (.var 0) (.ball' (.var 1) (.mem' (.inter (.var 1) (.var 0)) (.var 2))))
     (.ball' (.const hP) (.or (.mem' (.var 0) (.var 1)) (.mem' (defTerm_co (.var 0)) (.var 1)))))
 
 theorem mem_ultras : z ∈ ultras V ↔ z ∈ V ∧ IsUltra V z ∧ ∀ A ∈ z, IsInfiniteSubOmega A := by
-  rw [ultras, ZFSet.mem_sep, mem_powersetIn reals_mem]
+  rw [ultras, ZFSet.mem_sep, mem_powersetIn realsIn_mem]
   refine ⟨fun ⟨⟨h1, h2⟩, h3, h4, h5⟩ ↦ ⟨h1, ⟨h2, fun h ↦ ?_, h4, h5⟩, h3⟩,
     fun ⟨h1, h2, h3⟩ ↦ ⟨⟨h1, h2.sub⟩, h3, h2.inter, h2.ultra⟩⟩
   obtain ⟨n, hn, -⟩ := (h3 ∅ h).2 _ ZFSet.omega_zero
@@ -73,7 +74,7 @@ theorem in_ultTab : In (ultTab V) z A ↔ z ∈ ultras V ∧ A ∈ z := by
 
 /-- The members of a set `Z` of ultrafilters with property as in `ultras` contain almost larger
 sets. -/
-theorem up_of_mem_ultras (hz : z ∈ ultras V) (hA : A ∈ z) (hC : C ∈ reals V)
+theorem up_of_mem_ultras (hz : z ∈ ultras V) (hA : A ∈ z) (hC : C ∈ realsIn V)
     (hs : AlmostSubset A C) : C ∈ z := by
   obtain ⟨-, hU, hi⟩ := mem_ultras.mp hz
   refine (hU.ultra C hC).resolve_right fun h ↦ ?_
@@ -85,7 +86,7 @@ theorem up_of_mem_ultras (hz : z ∈ ultras V) (hA : A ∈ z) (hC : C ∈ reals 
 /-- Each infinite set belongs to a nonprincipal ultrafilter. -/
 theorem exists_mem_ultras (hA : A ∈ infs V) : ∃ z ∈ ultras V, A ∈ z := by
   obtain ⟨z, hz, hzU, h⟩ := exists_ultrafilter_mem hA
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   obtain ⟨hzV, hzP⟩ := (mem_powersetIn hP).mp hz
   refine ⟨z, ZFSet.mem_sep.mpr ⟨hz, fun A hA ↦ ⟨sub_omega (hzP hA), fun N hN ↦ ?_⟩, hzU.inter,
     fun A hA ↦ hzU.ultra A (mem_reals.mp hA).1 (sub_omega hA)⟩, h⟩
@@ -94,7 +95,7 @@ theorem exists_mem_ultras (hA : A ∈ infs V) : ∃ z ∈ ultras V, A ∈ z := b
 
 /-- All nonprincipal ultrafilters form a list. -/
 theorem ultraList_ultras : UltraList V (ultras V) (ultTab V) where
-  filt_mem := pairSep_mem (by zfdef) ultras_mem reals_mem
+  filt_mem := pairSep_mem (by zfdef) ultras_mem realsIn_mem
   filt_sub x hx := by
     obtain ⟨z, hz, A, hA, rfl, -⟩ := ZFSet.mem_pairSep.mp hx
     exact ZFSet.pair_mem_prod.mpr ⟨hz, hA⟩
@@ -117,19 +118,19 @@ theorem exists_ultraList (hCH : CHIn V) : ∃ k, UltraList V (aleph1In V) k := b
   have hZ := ultras_mem (V := V)
   have L := ultraList_ultras (V := V)
   obtain ⟨r, hr, hrf, hrs⟩ := hasSurjectionIn_of_hasInjectionIn hi h1 omega_mem_infs
-    (hasInjectionIn_trans hi reals_mem h1 (hasInjectionIn_of_subset hi infs_sub) hCH)
+    (hasInjectionIn_trans hi realsIn_mem h1 (hasInjectionIn_of_subset hi infs_sub) hCH)
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (M := V)
     (P := fun i z ↦ apply r i ∈ z) h1 hZ (.mem' (.apply (.const hr) (.var 0)) (.var 1))
     fun i hi ↦ exists_mem_ultras (apply_mem_codomain hrf hi)
-  have hm {ξ A} : In (ZFSet.pairSep (fun ξ A ↦ A ∈ apply F ξ) (aleph1In V) (reals V)) ξ A ↔
+  have hm {ξ A} : In (ZFSet.pairSep (fun ξ A ↦ A ∈ apply F ξ) (aleph1In V) (realsIn V)) ξ A ↔
       ξ ∈ aleph1In V ∧ In (ultTab V) (apply F ξ) A := by
     refine pair_mem_pairSep.trans ⟨fun ⟨h, _, h'⟩ ↦ ⟨h, in_ultTab.mpr
       ⟨apply_mem_codomain hFf h, h'⟩⟩, fun ⟨h, h'⟩ ↦ ⟨h, ?_, (in_ultTab.mp h').2⟩⟩
     exact (ZFSet.pair_mem_prod.mp (L.filt_sub h')).2
-  have hk : ZFSet.pairSep (fun ξ A ↦ A ∈ apply F ξ) (aleph1In V) (reals V) ∈ V := by
-    refine pairSep_mem ?_ h1 reals_mem
+  have hk : ZFSet.pairSep (fun ξ A ↦ A ∈ apply F ξ) (aleph1In V) (realsIn V) ∈ V := by
+    refine pairSep_mem ?_ h1 realsIn_mem
     exact .mem' (.var 1) (.apply (.const hF) (.var 0))
-  refine ⟨ZFSet.pairSep (fun ξ A ↦ A ∈ apply F ξ) (aleph1In V) (reals V), {
+  refine ⟨ZFSet.pairSep (fun ξ A ↦ A ∈ apply F ξ) (aleph1In V) (realsIn V), {
     filt_mem := hk
     filt_sub := fun x hx ↦ ?_
     infinite := fun h ↦ L.infinite (hm.mp h).2
@@ -153,12 +154,12 @@ theorem exists_isLimitOf (hCH : CHIn V) {J 𝒩 : ZFSet.{u}} (L : UltraList V J 
     (hne : ∃ Y, Y ∈ 𝒩) (hY : ∀ Y ∈ 𝒩, Y ⊆ J ∧ ∃ ξ, ξ ∈ Y)
     (hd : ∀ Y ∈ 𝒩, ∀ Y' ∈ 𝒩, ∃ X ∈ 𝒩, X ⊆ Y ∧ X ⊆ Y') : ∃ z ∈ ultras V, IsLimitOf k 𝒩 z := by
   have hk := L.filt_mem
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have hω {ξ} (hξ : ξ ∈ J) : In k ξ ZFSet.omega := by
     refine (L.ultra hξ omega_reals).resolve_right fun h ↦ ?_
     obtain ⟨n, hn, -⟩ := (L.infinite h).2 _ ZFSet.omega_zero
     exact (mem_co.mp hn).2 (mem_co.mp hn).1
-  let F := ZFSet.sep (fun X ↦ ∃ Y ∈ 𝒩, ∀ ξ ∈ Y, ZFSet.pair ξ X ∈ k) (reals V)
+  let F := ZFSet.sep (fun X ↦ ∃ Y ∈ 𝒩, ∀ ξ ∈ Y, ZFSet.pair ξ X ∈ k) (realsIn V)
   have hF : F ∈ V := sep_mem_of_definable (by zfdef) hP
   obtain ⟨Y₀, hY₀⟩ := hne
   obtain ⟨z, hz, hzU, hFz⟩ := exists_isUltra hCH hF ZFSet.sep_subset (fun X hX X' hX' ↦ by
@@ -191,42 +192,43 @@ theorem exists_isLimitOf (hCH : CHIn V) {J 𝒩 : ZFSet.{u}} (L : UltraList V J 
 /-- The splitting relations of being far in `V` without a free sequence of length `ω₁` in `N`. -/
 noncomputable def farRels (V N : Set ZFSet.{u}) [TransitiveModel V] [TransitiveModel N] :
     ZFSet.{u} :=
-  ZFSet.sep (fun R ↦ IsFarOn ZFSet.omega (reals V) R ∧ IsSplittingFarOn ZFSet.omega (reals V) R ∧
-    NoFree N R) (powersetIn V (ZFSet.prod (reals V) (reals V)))
+  ZFSet.sep (fun R ↦ IsFarOn ZFSet.omega (realsIn V) R ∧
+    IsSplittingFarOn ZFSet.omega (realsIn V) R ∧ NoFree N R)
+    (powersetIn V (ZFSet.prod (realsIn V) (realsIn V)))
 
 theorem mem_farRels {N : Set ZFSet.{u}} [TransitiveModel N] : R ∈ farRels V N ↔ FarRel V R ∧
-    R ⊆ ZFSet.prod (reals V) (reals V) ∧ IsSplittingFarOn ZFSet.omega (reals V) R ∧
+    R ⊆ ZFSet.prod (realsIn V) (realsIn V) ∧ IsSplittingFarOn ZFSet.omega (realsIn V) R ∧
       NoFree N R := by
-  rw [farRels, ZFSet.mem_sep, mem_powersetIn (prod_mem reals_mem reals_mem)]
+  rw [farRels, ZFSet.mem_sep, mem_powersetIn (prod_mem realsIn_mem realsIn_mem)]
   exact ⟨fun ⟨⟨h1, h2⟩, h3, h4, h5⟩ ↦ ⟨⟨h1, h3⟩, h2, h4, h5⟩,
     fun ⟨h1, h2, h4, h5⟩ ↦ ⟨⟨h1.rel_mem, h2⟩, h1.far, h4, h5⟩⟩
 
 theorem farRels_mem {N : Set ZFSet.{u}} [TransitiveModel N] (h : V ⊆ N) : farRels V N ∈ N := by
   have h1 := aleph1In_mem (M := N)
-  have h2 := reals_mem (V := N)
-  have h3 := h (reals_mem (V := V))
-  refine sep_mem_of_definable ?_ (h (powersetIn_mem (prod_mem reals_mem reals_mem)))
+  have h2 := realsIn_mem (V := N)
+  have h3 := h (realsIn_mem (V := V))
+  refine sep_mem_of_definable ?_ (h (powersetIn_mem (prod_mem realsIn_mem realsIn_mem)))
   unfold IsFarOn IsSplittingFarOn NoFree IsFreeSequenceOn HasInjectionIn IsInjection
   zfdef
 
 /-- The join is the same in two models with the same sets of natural numbers. -/
-theorem joinRel_eq {N : Set ZFSet.{u}} [TransitiveModel N] (hr : reals N = reals V) :
+theorem joinRel_eq {N : Set ZFSet.{u}} [TransitiveModel N] (hr : realsIn N = realsIn V) :
     joinRel N R R' = joinRel V R R' := by
-  have hf : finSubsetsIn N (reals N) = finSubsetsIn V (reals V) := by
+  have hf : finSubsetsIn N (realsIn N) = finSubsetsIn V (realsIn V) := by
     ext P
     constructor <;> intro hP
-    · exact mem_finSubsetsIn_of_finite reals_mem
-        (finite_of_mem_finSubsetsIn reals_mem hP)
-        (hr ▸ ((mem_finSubsetsIn reals_mem).mp hP).2.1)
-    · exact mem_finSubsetsIn_of_finite reals_mem
-        (finite_of_mem_finSubsetsIn reals_mem hP)
-        (hr ▸ ((mem_finSubsetsIn reals_mem).mp hP).2.1)
+    · exact mem_finSubsetsIn_of_finite realsIn_mem
+        (finite_of_mem_finSubsetsIn realsIn_mem hP)
+        (hr ▸ ((mem_finSubsetsIn realsIn_mem).mp hP).2.1)
+    · exact mem_finSubsetsIn_of_finite realsIn_mem
+        (finite_of_mem_finSubsetsIn realsIn_mem hP)
+        (hr ▸ ((mem_finSubsetsIn realsIn_mem).mp hP).2.1)
   unfold joinRel
   rw [hf, hr]
 
 /-- Any two of the relations are contained in a third. -/
 theorem directed_farRels {N : Set ZFSet.{u}} [TransitiveModel N] (h : V ⊆ N)
-    (hr : reals N = reals V) (hCH : CHIn N) (hR : R ∈ farRels V N) (hR' : R' ∈ farRels V N) :
+    (hr : realsIn N = realsIn V) (hCH : CHIn N) (hR : R ∈ farRels V N) (hR' : R' ∈ farRels V N) :
     ∃ S ∈ farRels V N, R ⊆ S ∧ R' ⊆ S := by
   obtain ⟨h1, h2, h3, h4⟩ := mem_farRels.mp hR
   obtain ⟨h1', h2', h3', h4'⟩ := mem_farRels.mp hR'
@@ -241,12 +243,12 @@ theorem directed_farRels {N : Set ZFSet.{u}} [TransitiveModel N] (h : V ⊆ N)
       (h1.far_empty h3) (h1'.far_empty h3') h4 h4'
 
 /-- Each infinite set has an infinite subset which is far from a member of a given ultrafilter. -/
-theorem exists_apart_mem (S : FarRel V R) (hs : IsSplittingFarOn ZFSet.omega (reals V) R)
+theorem exists_apart_mem (S : FarRel V R) (hs : IsSplittingFarOn ZFSet.omega (realsIn V) R)
     (hz : IsUltra V z) (hq : q ∈ infs V) : ∃ W ∈ z, ∃ a ∈ infs V, a ⊆ q ∧ Far R W a := by
   have hqr := infs_sub hq
   obtain ⟨A, hA, C, hC, hAC, h1, h2⟩ := hs q hqr (mem_infs.mp hq).2.2
   obtain ⟨D, hD, h3, h4⟩ := S.between hA hC hAC
-  have hi {A} (hA : A ∈ reals V) (h : ∀ m ∈ ZFSet.omega, ∃ n ∈ q, m ∈ n ∧ n ∈ A) :
+  have hi {A} (hA : A ∈ realsIn V) (h : ∀ m ∈ ZFSet.omega, ∃ n ∈ q, m ∈ n ∧ n ∈ A) :
       q ∩ A ∈ infs V := by
     have h' := inter_reals hqr hA
     refine mem_infs.mpr ⟨(mem_reals.mp h').1, sub_omega h', fun m hm ↦ ?_⟩
@@ -269,7 +271,7 @@ structure IsTower (M : CTM.{u}) {U : Set ZFSet.{u}} (hU : IsGeneric (infPoset M.
   /-- The sequence belongs to the extension. -/
   mem : B ∈ (M.extend _ hU).carrier
   /-- The sequence is a function. -/
-  func : ZFSet.IsFunc (aleph1In M.carrier) (reals M.carrier) B
+  func : ZFSet.IsFunc (aleph1In M.carrier) (realsIn M.carrier) B
   /-- The first member is the set of all natural numbers. -/
   zero : apply B ∅ = ZFSet.omega
   /-- The members belong to the filter. -/
@@ -322,7 +324,7 @@ theorem IsTower.tame (hB : IsTower M hU B) (hCH : CHIn M.carrier)
   have hCH' := countablyClosed_preserves_chIn M _ infPoset_isCountablyClosed hU hCH
   have hBi {α} (hα : α ∈ aleph1In M.carrier) : apply B α ∈ infs M.carrier :=
     hU.subset (hB.gen α hα)
-  have hUr {b} (hb : b ∈ U) : b ∈ reals M.carrier := infs_sub (hU.subset hb)
+  have hUr {b} (hb : b ∈ U) : b ∈ realsIn M.carrier := infs_sub (hU.subset hb)
   have L' := L.mono hsub hr
   rw [← h1] at L'
   have LZ := (ultraList_ultras (V := M.carrier)).mono hsub hr

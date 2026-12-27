@@ -102,7 +102,7 @@ theorem UniverseProfile.realised_noSouslin_noPartition (power : Bool) :
   have hd := alternate_dominatingNumberEqAleph1In hCH hAll (supplies_promise_givesBounding M hκ ho)
     (supplies_treePoset_givesBounding _ _) hG
   have hn := souslinFree_meagreUniformityEqAleph1In hCH (supplies_promise_rowPreserving M hκ ho) hG
-  have hP := not_closedPartitionIn_of_avoiding
+  have hP := BoundedQSet.not_closedPartitionIn_of_avoiding
     ((promiseStages_alternate hκ ho _).avoiding hCH hAll hG)
   have hb := dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd
   have hs := dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hd

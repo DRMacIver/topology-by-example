@@ -44,7 +44,7 @@ theorem Access.across {hi : i ∈ L.δ} (h : L.Access X)
     (h₁ : PreservesOne P) (hc : Keeps P (quotient (L.cut hj hi hs) ((L.cut hj hi hs).generic hg))) :
     let N := genericSubmodel (L.hor hj) K (part (L.hor hj) G)
     let N' := L.view hg K
-    let R := later P (W := (L.world hg).carrier) ((L.cut hj hi hs).extension G)
+    let R := P.over (W := (L.world hg).carrier) ((L.cut hj hi hs).extension G)
     (∀ p ∈ P.P, p ∈ N' → p ∈ N) ∧
       ∀ p, IsNGenericIn (L.world hg).carrier R N p ↔ IsNGenericIn (L.world hg).carrier R N' p := by
   have c := L.cut hj hi hs
@@ -99,7 +99,7 @@ theorem Access.transferNext {hj : j ∈ L.δ} {hi : insert j j ∈ L.δ} (h : L.
   obtain ⟨P, hp, h₁, hq⟩ := hc _ hg
   have hs : j ⊆ insert j j := fun _ hz ↦ ZFSet.mem_insert_of_mem _ hz
   have c := L.cut hj hi hs
-  have he : L.order hg = later P (W := (L.world hg).carrier) (c.extension G) :=
+  have he : L.order hg = P.over (W := (L.world hg).carrier) (c.extension G) :=
     record_inj ((L.live hg).code.symm.trans
       ((CaptureStages.lift c ((L.next_code hj).name (L.code_mem hi))).2.symm.trans hp.code))
   have hv := h.across hg hk hx hik hj hjk hs hi hik (fun _ hz ↦ hz) hp h₁ hq

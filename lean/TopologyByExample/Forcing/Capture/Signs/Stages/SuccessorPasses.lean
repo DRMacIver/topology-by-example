@@ -95,7 +95,7 @@ theorem BookModel.passesAt_succ (b : BookModel hj s L a) (hi : i ∈ j) (hi' : i
       rw [hv.aleph1]
       exact sc.cover
     have hX := (a.hK.unpair (a.hK.unpair (a.hK.unpair
-      (ht ▸ a.hK.toElemModel.lookup b.table (a.ground_sub hi'))).2).2).2
+      (ht ▸ a.hK.toElemModel.lookup b.table (a.ground hi'))).2).2).2
     have hpass := hc _ (B.last_generic hy hQ')
     have hE := B.extension_eq hy hQ'
     have ht' : tests ((M.extend _ hg).extend _ hy).carrier c.X c.S =
@@ -108,7 +108,7 @@ theorem BookModel.passesAt_succ (b : BookModel hj s L a) (hi : i ∈ j) (hi' : i
     obtain ⟨hE₁, hE₂⟩ := ZFSet.mem_inter.mp hE'
     refine ZFSet.mem_inter.mpr ⟨?_, hE₂⟩
     refine B.subset_mem_iterated hy hQ' (b.stage hii hin J) hp a.hK.countable hcc sc.ccc
-      r.forcing (a.ground_sub hi') hX a.entries_mem b.space hE₁ ?_
+      r.forcing (a.ground hi') hX a.entries_mem b.space hE₁ ?_
     exact ((mem_powersetIn hS).mp (ZFSet.mem_sep.mp hE₂).1).2
   refine hcov ht hy sc.cover fun p hp' ↦ ?_
   obtain ⟨k, hk, hk1, hpk⟩ := hc p hp'

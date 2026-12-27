@@ -192,7 +192,7 @@ theorem bound_add {a : F.poset.ElementName T} (ha : a.Realizes D) {ε b : ℝ}
   have hwt {i : ℕ} (hi : F.AtStem (snoc s (zfNat i)) fun x ↦
       Weight (c x) d C ∧ value (c x) (assignment Z ∘ seq (eval S A x.val) t) ≤ b) :
       Weight (series g (joinArg t i)) d C :=
-    limit_weight (((System.atStem_iff (hs' i)).mp hi).mono fun _ h ↦ h.1) (hlim hi)
+    Weight.lim (((System.atStem_iff (hs' i)).mp hi).mono fun _ h ↦ h.1) (hlim hi)
   have ht' := w.tendsto_series hf hfa hg hgB (h.naturals.trans h.grow) (fun x hx i ↦ (hT x hx i).1)
     (fun x hx i ↦ by rw [p.tag]; exact (hT x hx i).2) ht ?_ (l := l) (fun j ↦ ⟨?_, ?_⟩)
     (hch.mono fun i hi ↦ hwt hi).frequently (G := G) ?_ ?_

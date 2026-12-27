@@ -97,7 +97,7 @@ theorem DecidesName.exists_reads (h : IsGround V ι r U) (hc : Catching V W U) (
   have hAN : A ∈ N := hN _ (by simp)
   have hPN : P ∈ N := hN _ (by simp)
   have hFN : natSet F ∈ N := hN _ (by simp)
-  have hg := prod_in hm hω hω
+  have hg := Model.prod_mem hm hω hω
   have hAr := arithClosed_reals (V := W)
   obtain ⟨G, -, hG, hGG, hGk⟩ := exists_fusion h hc hm' (hN _ (by simp)) (hN _ (by simp))
     (hN _ (by simp)) hY hP hPN (R := fun k F ↦ ∃ a, Dc F k.unpair.1 k.unpair.2 a) (fun b hb ↦ by

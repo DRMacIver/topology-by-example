@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PPoint.LimitPairs
 public import TopologyByExample.Forcing.PartitionPromise.Poset
 public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -36,7 +37,7 @@ structure Pool (V : Set ZFSet.{u}) [TransitiveModel V] (E D : ZFSet.{u}) : Prop 
   mem : E ∈ V
   req_mem : D ∈ V
   cond : ∀ r ∈ E, r ∈ (promisePoset V).P
-  cone : ∀ T F, ZFSet.pair T F ∈ E → ∀ t ∈ T, ZFSet.pair (sacksSubtree T t) F ∈ E
+  cone : ∀ T F, ZFSet.pair T F ∈ E → ∀ t ∈ T, ZFSet.pair (subtreeAt T t) F ∈ E
   dense : ∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ E, ∃ a, ZFSet.pair n a ∈ D ∧ (promisePoset V).Le a r
   req : ∀ n a, ZFSet.pair n a ∈ D → a ∈ E
 
@@ -50,7 +51,7 @@ structure Ray (V : Set ZFSet.{u}) [TransitiveModel V] (E D T F y : ZFSet.{u}) : 
   split : ∀ t ∈ rndBinSeqs.{u}, t ⊆ y → ∃ u ∈ T, t ⊆ u ∧ ¬u ⊆ y
   cones : ∀ n ∈ ZFSet.omega.{u}, ∀ t ∈ rndBinSeqs.{u}, t ⊆ y → ∃ s ∈ rndBinSeqs.{u},
     t ⊆ s ∧ s ⊆ y ∧ ∃ a ∈ E, ZFSet.pair n a ∈ D ∧
-      (promisePoset V).Le (ZFSet.pair (sacksSubtree T s) F) a
+      (promisePoset V).Le (ZFSet.pair (subtreeAt T s) F) a
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {E D F F' S T T' a e r t x y : ZFSet.{u}}
 
@@ -363,7 +364,7 @@ theorem exists_ray (hE : Pool V E D) (hr : ZFSet.pair T F ∈ E) (heV : e ∈ V)
         ∀ S, S ⊆ T₁ → Thin V F₁ S → Thin V F' S := by
     have huB := hT'B hu
     obtain ⟨j, huj, hj⟩ := hoff u hu hny
-    refine ⟨sacksSubtree (T j) u, F j, hE.cone _ _ (H.pool j) u huj,
+    refine ⟨subtreeAt (T j) u, F j, hE.cone _ _ (H.pool j) u huj,
       ZFSet.mem_sep.mpr ⟨huj, .inl fun _ h ↦ h⟩, fun v hv ↦ ?_, fun v hv ↦ (ZFSet.mem_sep.mp hv).2,
       (hcond j).2.subtree huj, fun S hS ht ↦ ⟨ht.1, fun b hb v₀ hv₀ ↦ ?_⟩⟩
     · obtain ⟨hvj, h | h⟩ := ZFSet.mem_sep.mp hv

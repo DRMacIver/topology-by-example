@@ -9,6 +9,7 @@ public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.FarRelationRows.CopyRows
 public import TopologyByExample.Forcing.FarRelationRows.Uniformity
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 public import TopologyByExample.Theorems.QSetExtent
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.JointProfiles.Profiles
@@ -97,7 +98,7 @@ private theorem exists_witness : ∃ M : CTM.{0}, M.Witnesses CohenFreeSequenceH
   exact ⟨M, .and (.and
       (.of_sentence SplittingFarHasFreeSequenceIn.exists_sentence
         splittingFarHasFreeSequenceIn_univ_iff hfree)
-      (.of_sentence (.not ExistsQSetIn.exists_sentence) (not_congr existsQSetIn_univ_iff)
+      (.of_sentence (.not UniverseProfile.existsQSet_sentence) (not_congr existsQSetIn_univ_iff)
         (hM.noQSet.mp rfl)))
     (.and (.arithmetic hc hp) (.and
       (.and (.splitting_eq (hM.smallSplitting.mp rfl)) (.and (.bounding_eq hb) (.uniformity_eq hn)))

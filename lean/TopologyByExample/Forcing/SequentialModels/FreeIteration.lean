@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.SequentialModels.MartinLast
 public import TopologyByExample.Forcing.SequentialModels.StageName
@@ -50,9 +51,6 @@ successor. -/
   ∀ γ ∈ aleph2In M.carrier, (∀ δ, γ ≠ insert δ δ) →
     ZFSet.pair γ ∅ ∈ b ∧ ZFSet.pair (insert γ γ) ∅ ∈ b
 
-theorem succ_mem_aleph2 {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) :
-    insert β β ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 _ hβ
-
 /-- Over a model of GCH there is such a bookkeeping function. -/
 theorem exists_nearBook (hGCH : GCHIn M.carrier) :
     ∃ b ∈ M.carrier, IsBookkeeping M b ∧ EmptyNearLimits M b := by
@@ -75,7 +73,7 @@ theorem exists_nearBook (hGCH : GCHIn M.carrier) :
   have hs0 := PartitionForcing.small_empty (V := M.carrier)
   refine ⟨b, pairSep_mem (by zfdef [hR]) hκ hS, ⟨⟨fun z hz ↦ ?_, fun β hβ ↦ ?_⟩,
     fun x hx α hα ↦ ?_⟩, fun γ hγ hn ↦ ⟨hm.mpr ⟨hγ, hs0, .inr ⟨?_, rfl⟩⟩,
-      hm.mpr ⟨succ_mem_aleph2 hγ, hs0, .inr ⟨?_, rfl⟩⟩⟩⟩
+      hm.mpr ⟨insert_self_mem_aleph2In hγ, hs0, .inr ⟨?_, rfl⟩⟩⟩⟩
   · obtain ⟨β, hβ, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hβ, hx⟩
   · by_cases h : ∃ γ ∈ aleph2In M.carrier, β = insert (insert γ γ) (insert γ γ)
@@ -91,9 +89,10 @@ theorem exists_nearBook (hGCH : GCHIn M.carrier) :
       · exact (h ⟨δ, hδ, he⟩).elim
       · exact h'
   · obtain ⟨β, hβ, hαβ, -, h⟩ := hcs x hx α hα
-    exact ⟨_, succ_mem_aleph2 (succ_mem_aleph2 hβ), fun z hz ↦ ZFSet.mem_insert_of_mem _
+    exact ⟨_, insert_self_mem_aleph2In (insert_self_mem_aleph2In hβ), fun z hz ↦
+      ZFSet.mem_insert_of_mem _
       (ZFSet.mem_insert_of_mem _ (hαβ hz)),
-        hm.mpr ⟨succ_mem_aleph2 (succ_mem_aleph2 hβ), hx, .inl ⟨β, hβ, rfl, h⟩⟩⟩
+        hm.mpr ⟨insert_self_mem_aleph2In (insert_self_mem_aleph2In hβ), hx, .inl ⟨β, hβ, rfl, h⟩⟩⟩
   · rintro ⟨δ, -, h⟩
     exact hn _ h
   · rintro ⟨δ, -, h⟩
@@ -137,8 +136,8 @@ end Supply
 theorem exists_step_eq {T : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
     (hG : IsGeneric (full T) G) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     ∃ H, ∃ hH : IsGeneric ((csIterStageQ M T hα).eval (ProperIteration.generic_upTo hG hα)) H,
-      stage hG (succ_mem_aleph2 hα) = (stage hG hα).extend _ hH := by
-  have hs := succ_mem_aleph2 hα
+      stage hG (insert_self_mem_aleph2In hα) = (stage hG hα).extend _ hH := by
+  have hs := insert_self_mem_aleph2In hα
   have hi := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hs
   have hJ := ProperIteration.generic_upTo hG hs
   let s : CSIterSucc.Stage := ⟨M, _, T, α, hα, hi, _, hJ⟩
@@ -162,7 +161,7 @@ theorem sUnion_eq_self {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (hn : 
     exact ho.isTransitive _ hy hz
   · intro hz
     have hs : ZFSet.IsOrdinal (insert z z) :=
-      hκo.mem (succ_mem_aleph2 (hκo.isTransitive _ hα hz))
+      hκo.mem (insert_self_mem_aleph2In (hκo.isTransitive _ hα hz))
     rcases hs.mem_trichotomous ho with h | h | h
     · exact ⟨_, h, ZFSet.mem_insert _ _⟩
     · exact (hn z h.symm).elim
@@ -235,7 +234,7 @@ theorem hasFreeSequenceOver_mixed (hGCH : GCHIn M.carrier) (hbk : IsBookkeeping 
   have hκ := aleph2In_mem (M := M.carrier)
   have hκo : ZFSet.IsOrdinal (aleph2In M.carrier) := isOrdinal_aleph2In
   have hαM := trans hκ hα
-  have hβ := succ_mem_aleph2 hα
+  have hβ := insert_self_mem_aleph2In hα
   have hβM := trans hκ hβ
   have hαo := hκo.mem hα
   have hfb := isFunction_of_isFunc hbk.1
@@ -313,7 +312,7 @@ theorem hasFreeSequenceOver_mixed (hGCH : GCHIn M.carrier) (hbk : IsBookkeeping 
     (hMW hαM) (hNW hY) h1 hc2 hK
   have hcs := congrArg CTM.carrier he'
   exact h2.mono (hNW.trans (subset_genericExtension _ hK.one_mem))
-    (hcs.ge.trans (stage_subset hG (succ_mem_aleph2 hβ))) fun _ h ↦ h
+    (hcs.ge.trans (stage_subset hG (insert_self_mem_aleph2In hβ))) fun _ h ↦ h
 
 end Steps
 

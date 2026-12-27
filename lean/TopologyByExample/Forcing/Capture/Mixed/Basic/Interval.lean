@@ -42,14 +42,9 @@ def masters (P : ForcingPoset V) (T : ZFSet.{u}) :=
 theorem mem_masters : p ∈ masters P T ↔ p ∈ P.P ∧ ∀ K ∈ T, IsNGenericIn V P K p :=
   ZFSet.mem_sep
 
-/-- The membership relation is definable. -/
-theorem def_master (P : ForcingPoset V) :
-    Definable2 V fun K p ↦ IsNGenericIn V P K p := by
-  exact definable2_isNGenericIn P
-
 /-- The set of master conditions belongs to the model. -/
 theorem masters_mem (P : ForcingPoset V) (ht : T ∈ V) : masters P T ∈ V :=
-  sep_mem_of_definable (by zfdef [def_master P]) P.P_mem
+  sep_mem_of_definable (by zfdef [definable2_isNGenericIn P]) P.P_mem
 
 /-- Masterhood is a regular open property. -/
 theorem masters_value (P : ForcingPoset V) (T : ZFSet.{u}) : Value P (masters P T) := by

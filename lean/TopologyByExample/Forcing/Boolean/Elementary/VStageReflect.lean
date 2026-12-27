@@ -52,8 +52,8 @@ private theorem tuple_mem_tupleSpace {M : CTM.{u}} {m : ℕ} {S : ZFSet.{u}} (hS
   have htM : t ∈ M.carrier := by
     have heq : (List.ofFn fun i : Fin m ↦ ZFSet.pair (zfNat i.val) (ρ i.val)).foldr
         insert (∅ : ZFSet.{u}) = t := ZFSet.ext fun p ↦ by
-      rw [mem_list_foldr_insert, List.mem_ofFn, ZFSet.mem_range]
-    exact heq ▸ list_foldr_insert_mem _ fun _ hp ↦ by
+      rw [mem_foldr_insert, List.mem_ofFn, ZFSet.mem_range]
+    exact heq ▸ foldr_insert_mem _ fun _ hp ↦ by
       obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hp
       exact pair_mem (trans omega_mem (zfNat_mem_omega i.val)) (trans hSM (hρ i.val i.isLt))
   have hff : ZFSet.IsFunc (zfNat m) S t :=

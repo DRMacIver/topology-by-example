@@ -55,13 +55,6 @@ theorem exists_constant (M : CTM.{u}) :
   rw [entry_eq hf (ZFSet.pair_mem_prod.mpr ⟨hβ, ZFSet.mem_singleton.mpr rfl⟩)]
   exact ZFSet.mem_singleton.mpr rfl
 
-/-- The trees can be used at the stages without a code. -/
-private theorem isBackdrop_tree {M : CTM.{u}} {b k : ZFSet.{u}} (hb : b ∈ M.carrier)
-    (hk : k ∈ M.carrier) : IsBackdrop (treeSpec M hk hb) where
-  pic := supplies_tree_isPicIn M hk hb
-  bounding := supplies_tree_givesBounding M hk hb
-  small := treeSpec_small M hk hb
-
 /-- A model with an uncountable `Q`-set and a Souslin tree in which the Cantor space is a union of
 `ℵ₁` disjoint nonempty closed sets, with `𝔡 = non(ℳ) = ℵ₁` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
 theorem exists_ctm_souslinTree :

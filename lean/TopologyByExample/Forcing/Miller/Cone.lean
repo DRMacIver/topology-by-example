@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Miller.Convergence
 public import TopologyByExample.Forcing.Miller.PruneCone
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Approximating a coherent name above one Miller node
@@ -145,10 +146,10 @@ theorem select_children (hT : IsMillerTree N T) (hs : s ∈ N) (hI : I ∈ N)
     (he : E ∈ N) (hE : ZFSet.IsFunc I X E) (hp : Definable3 N P)
     (hd : D ∈ N) (hdom : ∀ i ∈ D, i ∈ ZFSet.omega ∧ snoc s i ∈ T)
     (hw : ∀ i ∈ ZFSet.omega, snoc s i ∈ T → ∃ c ∈ I,
-      (millerPoset N).Le (apply E c) (millerSubtree T (snoc s i)) ∧
+      (millerPoset N).Le (apply E c) (subtreeAt T (snoc s i)) ∧
       ∃ f : Fin W → ZFSet.{u}, ∀ y ∈ powersetIn N i, P i y c → ∃ j, f j = y) :
     ∃ H ∈ N, ZFSet.IsFunc D I H ∧ ∀ i ∈ D,
-      (millerPoset N).Le (apply E (apply H i)) (millerSubtree T (snoc s i)) ∧
+      (millerPoset N).Le (apply E (apply H i)) (subtreeAt T (snoc s i)) ∧
       ∃ f : Fin W → ZFSet.{u}, ∀ y ∈ powersetIn N ZFSet.omega,
         y ⊆ i → P i y (apply H i) → ∃ j, f j = y := by
   let Q (i c) := RefinesChild N E T s i c ∧ ∃ f : Fin W → ZFSet.{u},
@@ -336,14 +337,14 @@ theorem one_cone (hT : IsMillerTree N T) (hn : n ∈ ZFSet.omega)
     (hcoh : ∀ c ∈ I, ∀ k ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, k ⊆ i →
       ∀ z ∈ powersetIn N k, P k z c → ∃ y ∈ powersetIn N i, P i y c ∧ Match k z y)
     (hw : ∀ i ∈ ZFSet.omega, snoc s i ∈ T → ∃ c ∈ I,
-      (millerPoset N).Le (apply E c) (millerSubtree T (snoc s i)) ∧
+      (millerPoset N).Le (apply E c) (subtreeAt T (snoc s i)) ∧
       ∃ f : Fin W → ZFSet.{u}, ∀ y ∈ powersetIn N i, P i y c → ∃ j, f j = y) :
     ∃ S, MillerLeAt N n S T ∧ ∃ B ∈ N, B ⊆ powersetIn N ZFSet.omega ∧
       B ≠ ∅ ∧ IsFiniteIn N B ∧ ∃ m ∈ omegaFunsIn N, ∃ C ∈ N,
         C ⊆ I ∧ IsCountableIn N C ∧ ∃ M0 ∈ ZFSet.omega,
           (∀ k ∈ ZFSet.omega, M0 ⊆ apply m k ∧ k ⊆ apply m k) ∧
           ∀ i ∈ ZFSet.omega, M0 ∈ i → snoc s i ∈ S → ∃ c ∈ C,
-            millerSubtree S (snoc s i) ⊆ apply E c ∧ ∀ k ∈ ZFSet.omega,
+            subtreeAt S (snoc s i) ⊆ apply E c ∧ ∀ k ∈ ZFSet.omega,
               apply m k ∈ i → ∀ z ∈ powersetIn N k, P k z c → ∃ y ∈ B, Match k z y := by
   have hω : ZFSet.omega ∈ N := omega_mem
   by_cases hsp : MillerSplit T s
@@ -379,7 +380,7 @@ theorem one_cone (hT : IsMillerTree N T) (hn : n ∈ ZFSet.omega)
   obtain ⟨J, hj, hjd, hiJ, B, hb, hsub, hne, hfin, hlim⟩ :=
     thin_selected hd hi hh hH hp (fun i h ↦ (hsel i h).2)
   obtain ⟨F, hf, hF, heq⟩ := child_trees he hE hh hH hj hjd
-  have hle : ∀ i ∈ J, (millerPoset N).Le (apply F i) (millerSubtree T (snoc s i)) := by
+  have hle : ∀ i ∈ J, (millerPoset N).Le (apply F i) (subtreeAt T (snoc s i)) := by
     intro i hij
     rw [heq i hij]
     exact (hsel i (hjd hij)).1

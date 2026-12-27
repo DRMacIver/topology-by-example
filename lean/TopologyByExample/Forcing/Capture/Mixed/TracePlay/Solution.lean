@@ -80,7 +80,7 @@ end Board
 
 /-- A solution is absolute upwards. -/
 theorem Solution.later (h : Solution P U Z p f) (hw : V ⊆ W) :
-    Solution (later P hw) U Z p f :=
+    Solution (P.over hw) U Z p f :=
   ⟨hw h.mem, h.sub, h.start, h.up, h.meets⟩
 
 /-- Recover a trace in a larger order when all its model conditions

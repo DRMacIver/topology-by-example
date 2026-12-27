@@ -30,20 +30,6 @@ open TransitiveModel PPointLimit
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {T x y c s A B θ K : ZFSet.{u}}
 
-/-- The submodel is closed under products. -/
-theorem model_prod_mem (h : Model V θ K) (hA : A ∈ K) (hB : B ∈ K) : ZFSet.prod A B ∈ K := by
-  have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ (∀ z ∈ ρ 0, ∃ x ∈ ρ 1, ∃ y ∈ ρ 2,
-      z = ZFSet.pair x y) ∧ ∀ x ∈ ρ 1, ∀ y ∈ ρ 2, ZFSet.pair x y ∈ ρ 0) :=
-    (PureDelta0.ball 0 (.bex 2 (.bex 4 (PureDelta0.isPair 1 0 2)))).and
-      (.ball 1 (.ball 3 (PureDelta0.pair_mem 1 0 2)))
-  refine h.of_unique (prod_mem_heredCardLtIn h.mem h.regular h.omega (h.hered hA) (h.hered hB))
-    hR [A, B] (by simp [hA, hB]) ⟨A, hA⟩ fun P _ ↦ ⟨fun ⟨h₁, h₂⟩ ↦ ?_, ?_⟩
-  · ext z
-    rw [ZFSet.mem_prod]
-    exact ⟨h₁ z, fun ⟨x, hx, y, hy, he⟩ ↦ he ▸ h₂ x hx y hy⟩
-  · rintro rfl
-    exact ⟨fun z hz ↦ ZFSet.mem_prod.mp hz, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩
-
 /-- The nodes are the elements of the members of the promises of the conditions. -/
 theorem mem_nodes_iff : c ∈ nodes V ↔ ∃ p ∈ conds V, ∃ a F, p = ZFSet.pair a F ∧
     ∃ Z ∈ F, ∃ z ∈ Z, ∃ β s, z = ZFSet.pair β s ∧ c ∈ s := by

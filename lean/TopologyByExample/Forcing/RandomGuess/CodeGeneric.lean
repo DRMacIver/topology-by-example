@@ -237,7 +237,7 @@ theorem CodeCarries.exists_step {k : ℕ} {s : CodeState} (hs : CodeCarries V P 
     h6 r hr (le_trans (by simp) hl), hw, fun v hv hl ↦ h11 (.inr ⟨hv, le_trans (by simp) hl⟩),
     fun v hv hl j hj hfj ↦ h12 j hj hfj v (.inr ⟨hv, le_trans (by simp) hl⟩) _⟩,
     fun n v hn hv ↦ ?_, fun v hv hn ↦ ?_, fun j hj hej ↦ ?_⟩
-  · have hvl := hcF.length_term h7 hv
+  · have hvl := hcF.length_get h7 hv
     rcases Nat.lt_or_ge n (t i).length with h13 | h13
     · have h14 : (t i)[n]? = some v := by
         obtain ⟨r, rfl⟩ := h9

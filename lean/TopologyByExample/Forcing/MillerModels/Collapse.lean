@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
@@ -93,7 +94,8 @@ private theorem ground_relation {D : ZFSet.{u}} (hD : D ∈ N) :
       ∀ i ∈ ZFSet.omega, ZFSet.pair n i ∈ D' ↔ ZFSet.pair n i ∈ D := by
   have hW : ZFSet.prod ZFSet.omega ZFSet.omega.{u} ∈ M := prod_mem omega_mem omega_mem
   refine ⟨ZFSet.sep (fun z ↦ z ∈ D) (ZFSet.prod ZFSet.omega ZFSet.omega), ?_, fun n hn i hi ↦ ?_⟩
-  · rw [← h.powersetIn_eq hW (small_of_countable (h.subset hW) hasInjectionIn_omega_prod_omega)]
+  · rw [← h.powersetIn_eq hW
+      (smallIn_of_isCountableIn (h.subset hW) hasInjectionIn_omega_prod_omega)]
     exact (mem_powersetIn (h.subset hW)).mpr
       ⟨sep_mem_of_definable (by zfdef) (h.subset hW), ZFSet.sep_subset⟩
   · rw [ZFSet.mem_sep, and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩)]

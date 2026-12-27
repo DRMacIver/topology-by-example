@@ -35,14 +35,6 @@ open LaverHitting.Successor (stage)
 
 variable {M : CTM.{u}} {κ α e r F : ZFSet.{u}} {S : CSIterSpec M κ}
 
-/-- All generic sets for stage zero are the same. -/
-private theorem generic_zero (h : ∅ ∈ insert κ κ) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (P S h) K) : K = {∅} := by
-  ext p
-  refine ⟨fun hp ↦ stage_zero (hK.subset hp), ?_⟩
-  rintro rfl
-  exact hK.one_mem
-
 /-- **Families of closed sets.** A countable support iteration of proper posets which preserve the
 sets closed under `r` keeps every family of such sets in the ground model which catches the rows
 of `e`. -/
@@ -96,7 +88,7 @@ theorem catchesRows_iterate_on (hproper : CSIterAllProper M S) (hlim : ∀ γ �
   obtain ⟨s, ⟨hsq, hng, hs⟩, hkeep⟩ := hext h.mem h.regular h.large h.power h.elem
     h.fullSet h.fullOrder hrN h0 h0α h.index hrows hq hgen hτ (isName_check P.one_mem_P _)
     (fun K hK hk W hW hWm ↦ by
-      obtain rfl : K = L := (generic_zero h0 hK).trans (generic_zero h0 hL).symm
+      obtain rfl : K = L := (generic_stage_zero hK).trans (generic_stage_zero hL).symm
       rw [val_check (show ∅ ∈ K from hK.one_mem)]
       exact hit W hW ((meetsRows_constTable hK.one_mem).mp hWm)) h.cond (hG.subset hpG)
   have hss := csIter_le_restrict_self S h0 hα h0α hng.1

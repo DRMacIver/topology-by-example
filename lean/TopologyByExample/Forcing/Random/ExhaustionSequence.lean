@@ -107,7 +107,7 @@ private theorem rnd_exhaust_goodF_exists {κ e_I Φ : ZFSet.{u}} {k m₀ : ℕ}
       ((PureDelta0.pair_mem 0 1 9).imp (PureDelta0.ball 1 (PureDelta0.bex 14
         ((PureDelta0.pair_mem 0 6 14).and (PureDelta0.pair_mem 0 1 14))).not))))
     have hRaw := PureDelta0.bex 1 ((PureDelta0.isPair 3 0 1).and (PureDelta0.ball 4
-      ((rnd_pureDelta0_domEq 0 6).imp (hasLe.or allInc))))
+      ((pureDelta0_dom_eq 0 6).imp (hasLe.or allInc))))
     have hD1 := hRaw.toDefinable1 (M := M)
       [TSet, e_I, rndBinSeqs.{u}, zfNat.{u} n, Φ, Dom, zfNat.{u} k, poset.le, poset.P]
       (by simp [hTSetM, he_IM, hB, TransitiveModel.trans hW (zfNat_mem_omega n), hΦM, hDomM,
@@ -268,7 +268,7 @@ private theorem rnd_exhaust_goodF_def {κ e_I Φ : ZFSet.{u}} {k m₀ : ℕ}
     ((PureDelta0.pair_mem 0 1 14).imp (PureDelta0.ball 1 (PureDelta0.bex 8
       ((PureDelta0.pair_mem 0 6 10).and (PureDelta0.pair_mem 0 1 10))).not))))
   let cDec := PureDelta0.ball 1 (PureDelta0.bex 7 ((PureDelta0.isPair 9 0 1).and
-    (PureDelta0.ball 10 ((rnd_pureDelta0_domEq 0 3).imp (hasLe.or allInc)))))
+    (PureDelta0.ball 10 ((pureDelta0_dom_eq 0 3).imp (hasLe.or allInc)))))
   let shC : ℕ → ℕ := fun i => match i with
     | 0 => 17 | 1 => 18 | 2 => 11 | 3 => 1 | 4 => 0 | _ => 2
   let cU := PureDelta0.bex 6
@@ -278,8 +278,8 @@ private theorem rnd_exhaust_goodF_def {κ e_I Φ : ZFSet.{u}} {k m₀ : ℕ}
         (PureDelta0.ball 0 (PureDelta0.mem 0 3))))).and
       (PureDelta0.bex 13
         ((PureDelta0.ball 0 (PureDelta0.bex 16 (PureDelta0.bex 12 ((PureDelta0.isPair 1 0 2).and
-          (rnd_pureDelta0_domEq 0 5))))).and
-         ((PureDelta0.ball 15 (PureDelta0.ball 11 ((rnd_pureDelta0_domEq 0 4).imp
+          (pureDelta0_dom_eq 0 5))))).and
+         ((PureDelta0.ball 15 (PureDelta0.ball 11 ((pureDelta0_dom_eq 0 4).imp
             (PureDelta0.pair_mem 1 0 2)))).and
           (PureDelta0.ball 6 (rnd_pureDelta0_complInj.reindex shC)))))))
   have hRaw := cAnti.and (cFin.and (cDec.and cU))

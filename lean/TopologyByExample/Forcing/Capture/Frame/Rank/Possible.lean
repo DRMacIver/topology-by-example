@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Rank.Thin
 public import TopologyByExample.Forcing.Capture.Frame.Events.Bound
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 
 /-!
 # Thin sets of possible changes
@@ -110,7 +111,8 @@ theorem thin_of_not_thick (hc : HasCCC M.carrier P) (he : Code P I E)
     Thin M.carrier X m (fun t ↦ ∃ p ∈ P.P, At E p t) := by
   have hev := he.mem
   have hd : Definable1 M.carrier (Covered P X m E) := by zfdef [def_covered P hx hm]
-  obtain ⟨D, hd, -, hcnt, hcov, h⟩ := pieces hc hd (fun _ _ h hc ↦ hc.mono h) fun G hg ↦ by
+  obtain ⟨D, hd, -, hcnt, hcov, h⟩ :=
+    HasCCC.exists_countable_deciding hc hd (fun _ _ h hc ↦ hc.mono h) fun G hg ↦ by
     obtain ⟨p, hp, h, -⟩ := hg.meets_definable_denseBelow hg.one_mem hd fun q hq _ ↦ by
       have h := hn _ hq
       unfold Thick at h

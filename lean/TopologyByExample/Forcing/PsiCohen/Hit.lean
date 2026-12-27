@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PsiCohen.Repeat
@@ -78,7 +79,7 @@ theorem Twins.transfer_reads (h : Twins M ZFSet.omega F J R S)
   have hκ : aleph2In M ∈ M := aleph2In_mem
   have hd := combined_def (Add M).P_mem h.ground hh (trans h.large.mem hj) (trans omega_mem hk)
   obtain ⟨r, hr, n, hn, hkn, ⟨q, hq, hhq, hqr⟩, b, hbp, hread, hbr⟩ :=
-    meets_of_cofinal hG hd (by
+    IsGeneric.meets_of_refinements hG hd (by
       intro p hp
       obtain ⟨i, hi, s, hsg, hcp⟩ := h.repeat_bits_in hG hj hp hb hs hinf
       obtain ⟨n, hn, hkn, ⟨a, ha, hh⟩, b, hb, hread⟩ := hrows i hi

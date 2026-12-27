@@ -391,7 +391,7 @@ theorem exists_tree_name_below_cut {hP : PowerBase M} (sd : SourceData hP) {G : 
   obtain ⟨S, hSW, hSbp, hSsz, τ_T, hτW, hτN, hτVal, hτPairs, hτsz⟩ :=
     exists_nice_name_of_small_subset (L₁.world hH_κ) (L₁.order hH_κ) hord_cc hJ_κ h1_U
       binPairs_mem hTU (souslin_subset_binPairs_ground hord_nn hJ_κ h1_U hTU hT)
-      (souslin_tree_size_aleph1 hT hTU)
+      (hT.hasInjectionIn_aleph1 hTU)
   obtain ⟨hranW, hranSub, hranSz⟩ := ran_name_small hτW hτN hτsz
   have hH_κ_N : IsGeneric (L₁.hor hκ_N) H_κ :=
     (show L₁.hor hκ_N = L₁.hor hκδ by
@@ -472,7 +472,7 @@ theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZF
           (isOrdinal_aleph2In.subset_of_mem ha)).generic hH_κ))
         (part ((sd.toSource.layout hg).old hH_κ ((sd.toSource.layout hg).ord.mem_trans ha
           (sd.toSource.last hg)) (isOrdinal_aleph2In.subset_of_mem ha)) J_κ)),
-      T ∈ CaptureMarks.targets (later (W := ((((sd.toSource.layout hg).world
+      T ∈ CaptureMarks.targets (ForcingPoset.over (W := ((((sd.toSource.layout hg).world
         (((sd.toSource.layout hg).cut ((sd.toSource.layout hg).ord.mem_trans ha
           (sd.toSource.last hg)) (sd.toSource.last hg)
           (isOrdinal_aleph2In.subset_of_mem ha)).generic hH_κ)).extend _ hJ_a).carrier))
@@ -507,14 +507,15 @@ theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZF
   have hsub_a_sa : (L₁.world hH_a).carrier ⊆ (L₁.world hH_sa).carrier := by
     have := (L₁.cut haδ hsaδ ha_le_sa).extension (part (L₁.hor hsaδ) H_κ); rwa [hpart_a] at this
   have hnext : L₁.order hH_sa =
-      later (W := (L₁.world hH_sa).carrier) (L₁.presentAt (L₁.live hH_a) R₁).poset hsub_a_sa :=
+      ForcingPoset.over (W :=
+      (L₁.world hH_sa).carrier) (L₁.presentAt (L₁.live hH_a) R₁).poset hsub_a_sa :=
     (CaptureNoNew.next_eq hH_sa haδ ha_le_sa hH_a' hr₁').trans (record_inj hpos_eq.symm)
   let t := L₁.presentAt (L₁.live hH_a) R₁
   let J_t := part (L₁.old hH_κ hsaδ hsa_sub) J_κ
   have hJ_t : IsGeneric t.poset J_t := CaptureMixed.generic_down hsub_a_sa (by
     rw [← hnext]; exact (show ∀ {W₁ W₂ : Set ZFSet.{u}} [TransitiveModel W₁] [TransitiveModel W₂]
       {hs : W₁ ⊆ W₂} {P₁ : ForcingPoset W₁} {P₂ : ForcingPoset W₂} {J : Set ZFSet.{u}},
-      P₂ = later P₁ hs → IsGeneric P₂ J → IsGeneric P₁ J from by
+      P₂ = P₁.over hs → IsGeneric P₂ J → IsGeneric P₁ J from by
         intro _ _ _ _ _ _ _ _ he hg; subst he; exact CaptureMixed.generic_down _ hg)
       (L₁.old_eq hH_κ hsaδ hsa_sub) (hc_sa.generic hJ_κ))
   let hJ_a := (CaptureLift.cut t (L₁.live hH_a).normal).generic hJ_t
@@ -525,7 +526,8 @@ theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZF
         ⟨hp', by rw [L₁.old_eq hH_κ hsaδ hsa_sub, hnext]
                  exact (CaptureLift.cut t (L₁.live hH_a).normal).sub hp', hpJ⟩⟩
   have hR_eval := eval_marking (sd.recipe_eq hg ▸ hr₁) (L₁.live hH_a).top hJ_a
-  have hK_m' : IsGeneric (CaptureMarks.marking (later (W := ((L₁.world hH_a).extend _ hJ_a).carrier)
+  have hK_m' : IsGeneric (CaptureMarks.marking (ForcingPoset.over (W :=
+    ((L₁.world hH_a).extend _ hJ_a).carrier)
       (L₁.patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem))) (secondFilter t J_t) :=
     hR_eval ▸ CaptureMixed.second_generic t hJ_t hJ_a
   have hsub_ext : (((L₁.world hH_a).extend _ hJ_a).extend _ hK_m').carrier ⊆
@@ -538,14 +540,14 @@ theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZF
     intro x hx
     have hst : ∀ {W₁ W₂ : Set ZFSet.{u}} [TransitiveModel W₁] [TransitiveModel W₂]
         {hs : W₁ ⊆ W₂} {P₁ : ForcingPoset W₁} {P₂ : ForcingPoset W₂} {F : Set ZFSet.{u}},
-        P₂ = later P₁ hs → genericExtension W₁ P₁.P F ⊆ genericExtension W₂ P₂.P F := by
+        P₂ = P₁.over hs → genericExtension W₁ P₁.P F ⊆ genericExtension W₂ P₂.P F := by
       intro _ _ _ _ hs _ _ _ he; subst he; exact fun _ ⟨τ, hτ, hy⟩ ↦ ⟨τ, hs hτ, hy⟩
     exact hc_sa.extension J_κ (hst (L₁.old_eq hH_κ hsaδ hsa_sub) (hst hnext hx))
   have hcast : ∀ {G₁ G₂ : Set ZFSet.{u}} (he : G₁ = G₂)
       (g₁ : IsGeneric (L₁.order hH_a) G₁) (g₂ : IsGeneric (L₁.order hH_a) G₂),
-      T ∈ CaptureMarks.targets (later (W := ((L₁.world hH_a).extend _ g₂).carrier)
+      T ∈ CaptureMarks.targets (ForcingPoset.over (W := ((L₁.world hH_a).extend _ g₂).carrier)
         (L₁.patternsAt hH_a) (subset_genericExtension _ g₂.one_mem)) →
-      T ∈ CaptureMarks.targets (later (W := ((L₁.world hH_a).extend _ g₁).carrier)
+      T ∈ CaptureMarks.targets (ForcingPoset.over (W := ((L₁.world hH_a).extend _ g₁).carrier)
         (L₁.patternsAt hH_a) (subset_genericExtension _ g₁.one_mem)) := by
     intro _ _ he _ _ hm; subst he; exact hm
   exact (CaptureMarks.sound ((hX₁.preserved haδ).keeps hH_a _ hJ_a)).destroys hK_m' hsub_ext

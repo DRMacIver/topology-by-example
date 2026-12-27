@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionPromise.Families
 public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -168,7 +169,7 @@ theorem le_of_subset (h : ZFSet.pair T F ∈ (promisePoset V).P) (hr : Rows V F'
 
 /-- The cone of a condition at a node is a stronger condition. -/
 theorem cone_le (h : ZFSet.pair T F ∈ (promisePoset V).P) (ht : t ∈ T) :
-    (promisePoset V).Le (ZFSet.pair (sacksSubtree T t) F) (ZFSet.pair T F) :=
+    (promisePoset V).Le (ZFSet.pair (subtreeAt T t) F) (ZFSet.pair T F) :=
   le_of_subset h (mem_iff.mp h).1 ((mem_iff.mp h).2.subtree ht) ZFSet.sep_subset fun _ h ↦ h
 
 /-- A condition is compatible with every condition whose tree contains its tree and whose family is

@@ -65,7 +65,7 @@ theorem draw_test (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
   have hu : Definable2 V (Packed V D S Y e H r) := by
     unfold Packed Chosen first OptionAt row
     zfdef [accept_def hmv D hy]
-  have ht := hs.union ha (fin_countable hd (isCountableIn_of_mem_aleph1In hδ)) hu (by
+  have ht := hs.union ha (isCountableIn_finSubsetsIn hd (isCountableIn_of_mem_aleph1In hδ)) hu (by
     intro a ha'
     obtain ⟨i, hir, -⟩ := hf.1.2 a ha'
     have his := h.nat (ZFSet.pair_mem_prod.mp (hf.1.1 hir)).2
@@ -102,7 +102,7 @@ theorem sample_test (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
   have h := F.alg
   have hω := F.naturals
   have ho := hs.countable h (finSubsetsIn_mem omega_mem)
-    (fin_countable omega_mem isCountableIn_omega) (fin_sub V h.toDomain)
+    (isCountableIn_finSubsetsIn omega_mem isCountableIn_omega) (fin_sub V h.toDomain)
   unfold sample
   trace_def h [draw_test hmv F hs D hy he hi hH hδ hr hf, paired_test h hs]
 

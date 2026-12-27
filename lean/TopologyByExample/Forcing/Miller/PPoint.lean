@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Miller.PPointChoice
 public import TopologyByExample.Forcing.Miller.Proper
 public import TopologyByExample.Forcing.PPoint.LimitGenerate
 public import TopologyByExample.Forcing.PPoint.Proper
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Miller forcing preserves P-points
@@ -131,7 +132,7 @@ theorem fused (hb : Branching C E) : IsMillerTree M (fusion T C) := by
   exact h.split hb hr hs
 
 theorem cone_subset (hr : R ∈ C) (hs : IsMillerStem R r) :
-    millerSubtree (fusion T C) r ⊆ R := by
+    subtreeAt (fusion T C) r ⊆ R := by
   intro x hx
   obtain ⟨hx, hxr⟩ := ZFSet.mem_sep.mp hx
   obtain ⟨V, hv, v, ht, hxv, hf⟩ := h.mem_fusion_iff.mp hx
@@ -185,7 +186,7 @@ theorem dense (hd : Table (millerPoset M) D) (ha : A ⊆ ZFSet.omega)
     have he := hsu.unique (h.tree hU).2.1 hsv
     rw [← he] at hsub
     exact snoc_not_subset_self _ _ hsub
-  have hv' : (millerPoset M).Le (millerSubtree R v) V :=
+  have hv' : (millerPoset M).Le (subtreeAt R v) V :=
     millerPoset_le_iff.mpr ⟨hR.subtree hv, h.tree hV, fun _ hx ↦
       h.cone_subset hV hsv (ZFSet.mem_sep.mpr
         ⟨hs (ZFSet.mem_sep.mp hx).1, (ZFSet.mem_sep.mp hx).2⟩)⟩

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.FarRelationRows.FreeStage
 public import TopologyByExample.Forcing.Iteration.Iterand.Mix
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
@@ -90,9 +91,6 @@ theorem succ_mem_nexts {α : ZFSet.{u}} (hs : insert α α ∈ aleph2In M.carrie
       · exact (ZFSet.mem_asymm h h').elim
   exact h
 
-theorem succ_mem {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
-    insert α α ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 α hα
-
 /-- Above each stage there are two consecutive stages of the third kind. -/
 theorem exists_rest {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ (β ∉ limits M ∧ β ∉ nexts M) ∧
@@ -103,11 +101,11 @@ theorem exists_rest {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
     · exact ZFSet.mem_irrefl _ hxz
     · exact ZFSet.mem_asymm hz hxz
-  have h1 := succ_mem hα
-  have h2 := succ_mem h1
+  have h1 := insert_self_mem_aleph2In hα
+  have h2 := insert_self_mem_aleph2In h1
   exact ⟨_, h2, (hsub _).trans (hsub _), ⟨succ_notMem_limits, fun h ↦
     hn _ ((succ_mem_nexts h2).mp h)⟩, succ_notMem_limits, fun h ↦
-      hn _ ((succ_mem_nexts (succ_mem h2)).mp h)⟩
+      hn _ ((succ_mem_nexts (insert_self_mem_aleph2In h2)).mp h)⟩
 
 /-! ### The iteration -/
 
@@ -199,7 +197,7 @@ theorem stage_facts {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set 
     (hK : IsGeneric (poset (S := S) hα) K) :
     HasAleph2CC M.carrier (poset (S := S) hα) ∧
       (poset (S := S) hα).P ⊆ PartitionForcing.Small M.carrier ∧
-      PowerLe (M.extend _ hK).carrier ∧ CHIn (M.extend _ hK).carrier ∧
+      PowerOneLeTwoIn (M.extend _ hK).carrier ∧ CHIn (M.extend _ hK).carrier ∧
       aleph1In (M.extend _ hK).carrier = aleph1In M.carrier ∧
       aleph2In (M.extend _ hK).carrier = aleph2In M.carrier := by
   have hCH := gchIn_implies_chIn hGCH
@@ -313,8 +311,8 @@ theorem UsesFree.splittingFarHasFreeSequenceIn {B : Book M} {U : ZFSet.{u}}
     obtain ⟨β, hβ, h⟩ := hb _ (singleton_mem hyN) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hy)
       (isCountableIn_singleton hyN)
     exact ⟨β, hβ, h (ZFSet.mem_singleton.mpr rfl)⟩
-  have hs := succ_mem hα
-  have hs' := succ_mem hs
+  have hs := insert_self_mem_aleph2In hα
+  have hs' := insert_self_mem_aleph2In hs
   have hl : α ∈ limits M := ZFSet.mem_sep.mpr ⟨hα, hlast⟩
   have hn : insert α α ∈ nexts M := (succ_mem_nexts hs).mpr hlast
   obtain ⟨hcc0, hs0, hpw0, hCH0, h10, h20⟩ := stage_facts hAll hGCH hS hα (generic_upTo hG hα)

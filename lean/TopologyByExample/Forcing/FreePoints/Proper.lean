@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Limits
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
@@ -46,7 +47,7 @@ variable {X τ φ A D J K K₁ K₂ O W a a' b g g' h k m p q r t x y y₁ y₂ 
 
 /-- The rows of `y` given by `g` show that `y` belongs to the box `b`. -/
 @[expose] def Held (V : Set ZFSet.{u}) [TransitiveModel V] (X y g b : ZFSet.{u}) : Prop :=
-  ∀ ξ ∈ X, ∀ A ∈ rls V, ZFSet.pair ξ A ∈ b → ∃ k ∈ ZFSet.omega, ZFSet.pair ξ k ∈ g ∧
+  ∀ ξ ∈ X, ∀ A ∈ realsIn V, ZFSet.pair ξ A ∈ b → ∃ k ∈ ZFSet.omega, ZFSet.pair ξ k ∈ g ∧
     ∀ j ∈ ZFSet.omega, ZFSet.pair ξ (ZFSet.pair k j) ∈ y → j ∈ A
 
 /-- The boxes in `O` which contain the new points and all points near the rows given by `g` form a
@@ -84,7 +85,7 @@ theorem definable_adds (hX : X ∈ V) (hy : y ∈ V) : Definable3 V (Adds V X y)
 
 /-- `Held` is definable. -/
 theorem definable_held (hX : X ∈ V) (hy : y ∈ V) : Definable2 V (Held V X y) := by
-  have h1 := rls_mem (V := V)
+  have h1 := realsIn_mem (V := V)
   unfold Held
   zfdef
 
@@ -125,7 +126,7 @@ theorem exists_kept (hK : Model V θ K) (P : HasPars V X τ φ J K)
       P.bdef_inBox hωK h1 h2
     have h2 := P.ideal
     have hH := heredCardLtIn_isTransitive hK.mem hK.regular.1
-    have hBH := hK.elem.2.2.1 (model_prod_mem hK P.index (model_prod_mem hK hωK hωK))
+    have hBH := hK.elem.2.2.1 (Model.prod_mem hK P.index (Model.prod_mem hK hωK hωK))
     have hzH {z} (hz : z ∈ pts V X τ) : z ∈ heredCardLtIn V θ :=
       subset_mem_heredCardLtIn_of_mem hK.mem hK.regular.1 (TransitiveModel.trans S₀.pts_mem hz) hBH
         (S₀.mem_pts.mp hz).2.1
@@ -253,7 +254,7 @@ theorem exists_dense_step (F : Fixes V X τ φ J θ K₁ K₂ h) (hL : S.poset.l
   -- the points of the members of the dense set
   let E := ZFSet.sep (fun z ↦ ∃ q x, z = ZFSet.pair q x ∧ ∃ a b, q = ZFSet.pair a b ∧ ∃ s t,
     a = ZFSet.pair s t ∧ x ∈ s) (ZFSet.prod D τ)
-  have hE : E ∈ K₁ := hK.sep (model_prod_mem hK hDK P.points) (R := fun ρ ↦ ∃ q x,
+  have hE : E ∈ K₁ := hK.sep (Model.prod_mem hK hDK P.points) (R := fun ρ ↦ ∃ q x,
     ρ 0 = ZFSet.pair q x ∧ ∃ a b, q = ZFSet.pair a b ∧ ∃ s t, a = ZFSet.pair s t ∧ x ∈ s)
     (.bex_pair 0 (.bex_pair 1 (.bex_pair 1 (PureDelta0.mem 4 1)))) [] (by simp) fun _ _ ↦ Iff.rfl
   have hEm {q x} (hq : q ∈ D) : ZFSet.pair q x ∈ E ↔ x ∈ sup q := by
@@ -264,7 +265,7 @@ theorem exists_dense_step (F : Fixes V X τ φ J θ K₁ K₂ h) (hL : S.poset.l
       exact h
     · exact fun h ↦ ⟨⟨hq, ((mem_ctbl S₀.points_mem).mp (mem_conds (hDs hq)).1).2.1
         (mem_sup_iff.mpr h)⟩, _, _, rfl, h⟩
-  let R (b q : ZFSet.{u}) : Prop := ZFSet.pair q p ∈ S.poset.le ∧ ∀ ξ ∈ X, ∀ A ∈ rls V,
+  let R (b q : ZFSet.{u}) : Prop := ZFSet.pair q p ∈ S.poset.le ∧ ∀ ξ ∈ X, ∀ A ∈ realsIn V,
     ZFSet.pair ξ A ∈ b → ∀ t ∈ rlsq V, ZFSet.pair q (ZFSet.pair ξ t) ∈ E →
       ZFSet.pair ξ t ∉ sup p → ∃ m ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega, ZFSet.pair m j ∈ t → j ∈ A
   have hR {b q} (hq : q ∈ D) : R b q ↔ CondLe V X q p ∧ Fits V X (sup p) (sup q) b := by
@@ -409,16 +410,16 @@ theorem adds_all (n : ℕ) (hξ : ξ ∈ X) (hξK : ξ ∈ K) (ht : t ∈ rlsq V
 
 /-- The points in `a'` are small at the indices in `K`. -/
 theorem small (S₀ : Fams V X τ φ) (hy : y ∈ pts V X τ) (ha' : a' ⊆ τ) (hξ : ξ ∈ X)
-    (hξK : ξ ∈ K) : SmallAt V φ a' ξ (sec V sq τ ξ) := by
+    (hξK : ξ ∈ K) : SmallAt V φ a' ξ (sec V natPairs τ ξ) := by
   have T := S₀.family ξ hξ
   obtain ⟨t₀, ht₀, hpk⟩ := S₀.exists_pick hy hξ
   obtain ⟨n₀, hn₀, A, hA, hsep⟩ := T.separated t₀ ht₀
   obtain ⟨N, hN⟩ := C.all ξ hξ hξK n₀ hn₀
   obtain ⟨c, hc, hcc, hcφ, hcs⟩ := (mem_conds (C.cond N)).2.2 ξ hξ
   obtain ⟨hAr, hAφ⟩ := ZFSet.mem_sep.mp hA
-  have hAV := TransitiveModel.trans rls_mem hAr
-  obtain ⟨hcV, hcr⟩ := (mem_powersetIn rls_mem).mp hc
-  refine ⟨insert A c, (mem_powersetIn rls_mem).mpr ⟨insert_mem hAV hcV, fun B hB ↦ ?_⟩,
+  have hAV := TransitiveModel.trans realsIn_mem hAr
+  obtain ⟨hcV, hcr⟩ := (mem_powersetIn realsIn_mem).mp hc
+  refine ⟨insert A c, (mem_powersetIn realsIn_mem).mpr ⟨insert_mem hAV hcV, fun B hB ↦ ?_⟩,
     isCountableIn_insert hAV hcV hcc, fun B hB ↦ ?_, fun s hs ↦ ?_⟩
   · rcases ZFSet.mem_insert_iff.mp hB with rfl | hB
     exacts [hAr, hcr hB]
@@ -428,7 +429,7 @@ theorem small (S₀ : Fams V X τ φ) (hy : y ∈ pts V X τ) (ha' : a' ⊆ τ) 
   · exact .inl ⟨A, ZFSet.mem_insert _ _, h⟩
   rcases hcs s hs with ⟨B, hB, h⟩ | ⟨m₂, hm₂, h2⟩
   · exact .inl ⟨B, ZFSet.mem_insert_of_mem _ hB, h⟩
-  have hrow {s m n j} (hs : s ∈ sec V sq τ ξ) (hn : n ∈ ZFSet.omega) (hj : j ∈ ZFSet.omega)
+  have hrow {s m n j} (hs : s ∈ sec V natPairs τ ξ) (hn : n ∈ ZFSet.omega) (hj : j ∈ ZFSet.omega)
       (hmn : m = n ∨ m ∈ n) (h : ZFSet.pair n j ∈ s) : ZFSet.pair m j ∈ s := by
     rcases hmn with rfl | hmn
     exacts [h, T.antitone s hs n hn m hmn j hj h]
@@ -439,7 +440,7 @@ theorem small (S₀ : Fams V X τ φ) (hy : y ∈ pts V X τ) (ha' : a' ⊆ τ) 
     exact h2 t ht hN' ⟨i, hi, fun j hj hjt ↦ hrow hs hm hj hmm₂ (h j hj hjt)⟩
   obtain ⟨i, hi, h3⟩ := hts
   obtain ⟨i', hi', h4⟩ := C.adds_all N hξ hξK ht hta hN' hn₀ hN
-  have htT : t ∈ sec V sq τ ξ := ZFSet.mem_sep.mpr ⟨ht, ha' hta⟩
+  have htT : t ∈ sec V natPairs τ ξ := ZFSet.mem_sep.mpr ⟨ht, ha' hta⟩
   obtain ⟨l, hl, hil, hil'⟩ := Fams.max_omega hi hi'
   obtain ⟨j, hj, hjt⟩ := T.row_nonempty t htT l hl
   exact h1 j hj (hrow hs hm hj hmm₁ (h3 j hj (hrow htT hl hj hil hjt)))

@@ -43,7 +43,7 @@ theorem Interprets.unique (hf : Interprets V A D T B f) (hg : Interprets V A D T
     f = g := by
   obtain ⟨_, hu, hf, h⟩ := hf
   obtain ⟨_, hv, hg, h'⟩ := hg
-  refine func_ext hf hg fun i hi ↦ ?_
+  refine eq_of_apply_eq hf hg fun i hi ↦ ?_
   exact (eq_iff_forall_mem (trans hu (apply_mem_codomain hf hi))
     (trans hv (apply_mem_codomain hg hi))).mpr fun x hx ↦ (h i hi x hx).trans (h' i hi x hx).symm
 

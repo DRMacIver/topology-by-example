@@ -259,7 +259,7 @@ theorem rowPreservingFor_fkPoset (he : HasFiniteRows e) : RowPreservingFor V (fk
           by_cases hd : SetTable (fkPoset V) e E
           · let E' := ZFSet.sep (· ∈ E) (ZFSet.prod (fkPoset V).P ZFSet.omega)
             have hE' : E' ∈ N := elemSubmodel_sep_mem_of_pureDelta0 hm.mem hm.regular hm.omega
-              hm.elem (ProperIteration.prod_mem_submodel hm hPN hωN) (PureDelta0.mem 0 1) [E]
+              hm.elem (Model.prod_mem hm hPN hωN) (PureDelta0.mem 0 1) [E]
               (by simpa) fun _ _ ↦ Iff.rfl
             have hcol {i : ZFSet.{u}} (hi : i ∈ (ZFSet.omega : ZFSet.{u})) :
                 column (fkPoset V) E' i = column (fkPoset V) E i := by

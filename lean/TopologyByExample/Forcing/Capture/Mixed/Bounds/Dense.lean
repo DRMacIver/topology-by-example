@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Samples
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # Recognising dense traces in the smaller model

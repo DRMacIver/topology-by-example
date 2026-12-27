@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Factorization.Reading
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Step
 public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Action
 
@@ -124,7 +125,7 @@ theorem name :
   rw [s₀.pairs] at hh
   refine ⟨_, hc, hn, ZFSet.ext fun x ↦ ((swap_iff.mp hh) _).trans (hs x).symm,
     fun G hg ↦ ZFSet.ext fun r ↦ ⟨fun h ↦ (hv _ hg).1 h, fun hr ↦ ?_⟩⟩
-  obtain ⟨p, hp, σ, ha, he⟩ := pair_for hg hr
+  obtain ⟨p, hp, σ, ha, he⟩ := TwoStep.exists_pair_of_eval_mem hg hr
   exact mem_val.mpr ⟨_, _, (hs _).mpr ⟨_, _, ha, rfl⟩, hp, he⟩
 
 /-- Image of a tagged point. -/

@@ -33,7 +33,7 @@ public import TopologyByExample.Forcing.Proper.HThetaExtension
 public import TopologyByExample.Forcing.Proper.HThetaTruth
 public import TopologyByExample.Forcing.Proper.IsomorphicSubmodels
 public import TopologyByExample.Forcing.Proper.SkolemHullFamily
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -146,7 +146,7 @@ theorem table_complete (hf : ∀ m ∈ J, ∃ i ∈ I, ZFSet.pair m i ∈ e) (D 
   exact ⟨i, hi, he, r, hr, hle, pair_complete.mpr ⟨hr, hi, .inl hd⟩⟩
 
 theorem Ctx.prod (h : Ctx V θ N I J e H) {A B : ZFSet.{u}} (hA : A ∈ N) (hB : B ∈ N) :
-    ZFSet.prod A B ∈ N := ProperIteration.prod_mem_submodel h.model hA hB
+    ZFSet.prod A B ∈ N := Model.prod_mem h.model hA hB
 
 theorem Ctx.complete_mem (h : Ctx V θ N I J e H) (hP : Q.P ∈ N) (hl : Q.le ∈ N) (hD : D ∈ N) :
     complete I J e Q D ∈ N := by
@@ -184,7 +184,7 @@ theorem positive_mem {σ : ZFSet.{u}} (h : Model V θ N) (hI : I ∈ N)
   let ck : ℕ → ℕ := fun | 0 => 5 | 1 => 1 | _ => 0
   let fm : ℕ → ℕ := fun | 0 => 3 | 1 => 4 | 2 => 2 | 3 => 0 | _ => 6
   refine LaverHitting.reflect_relation hθ hr hw hel hP hI
-    (LaverHitting.definable2_positive Q (h.trans hσ))
+    (definable2_forcesCheckMem Q (h.trans hσ))
     (PureFormula.ex ((pureFormula_isCheck.reindex ck).and (hf.reindex fm))) hρ ?_
   intro p hp i hi
   have hp' := hh _ (hel.1 hP) hp

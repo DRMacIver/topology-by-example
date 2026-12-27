@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.Tall.Book
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 import TopologyByExample.Crosswalk.AssertDecl
@@ -38,22 +39,6 @@ theorem TreeAccept.restrict {M N : Set ZFSet.{u}} {S W R : ZFSet.{u}}
     (h : TreeAccept S W N R) (hs : M ⊆ N) : TreeAccept S W M R :=
   ⟨h.1.restrict hs, fun A hA ↦ h.2 A (hs hA)⟩
 
-private theorem linked_formula : PureFormula.{u} (fun N ρ ↦ Linked N (ρ 2) (ρ 1) (ρ 0)) := by
-  have htriple (i x p e : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-      ZFSet.pair (ρ x) (ZFSet.pair (ρ p) (ρ e)) ∈ ρ i) :=
-    (PureDelta0.bex_ran i ((PureDelta0.isPair (p + 1) (e + 1) 0).and
-      (PureDelta0.pair_mem (x + 1) 0 (i + 1)))).of_iff fun ρ ↦
-        ⟨fun ⟨q, _, he, h⟩ ↦ by
-          simp only [envCons_zero, envCons_succ] at he h
-          rwa [he] at h, fun h ↦ ⟨_, mem_ran.mpr ⟨_, h⟩, rfl, h⟩⟩
-  have h := (PureDelta0.ball 2 (PureDelta0.bex 3 ((PureDelta0.mem 1 0).and (PureDelta0.bex 4
-    (PureDelta0.bex 6 (htriple 4 2 1 0)))))).imp (PureDelta0.bex 2 (PureDelta0.bex 3
-      ((PureDelta0.eq 1 0).not.and (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7
-        (PureDelta0.bex 8 ((htriple 6 5 3 1).and ((htriple 6 4 2 0).and
-          ((pureDelta0_meets 8 7 3 2).and (PureDelta0.bex 9 ((PureDelta0.subset 2 0).and
-            (PureDelta0.subset 1 0)))))))))))))
-  exact h.toPureFormula.all
-
 /-- Relation `R` is the outcome of testing `D` with the fixed tree. -/
 @[expose] def TreeUses (S W : ZFSet.{u}) (N : Set ZFSet.{u}) (R D : ZFSet.{u}) : Prop :=
   (TreeAccept S W N D ∧ R = D) ∨
@@ -62,7 +47,7 @@ private theorem linked_formula : PureFormula.{u} (fun N ρ ↦ Linked N (ρ 2) (
 private theorem tree_formula : PureFormula.{u}
     (fun N ρ ↦ TreeUses (ρ 3) (ρ 2) N (ρ 0) (ρ 1)) := by
   have h := (accept_formula.{u}.reindex (fun | 1 => 1 | _ => 2)).and
-    (linked_formula.reindex (fun | 0 => 1 | 1 => 2 | _ => 3))
+    (pureFormula_linked.reindex (fun | 0 => 1 | 1 => 2 | _ => 3))
   exact (h.and (PureDelta0.eq 0 1).toPureFormula).or (h.not.and
     (PureDelta0.ball 2 (PureDelta0.ball 3 (PureDelta0.pair_mem 1 0 2))).toPureFormula)
 

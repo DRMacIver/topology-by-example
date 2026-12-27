@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.SymmetricSystems.Models
 
 /-!
@@ -35,7 +36,8 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {E : Sys V} {M N A T x y z : ZF
 
 /-! ### Definability -/
 
-theorem pair_mem_Φ {n : ℕ} {v : ZFSet.{u}} (hx : x ∈ hered V) (hy : y ∈ hered V) :
+theorem pair_mem_Φ {n : ℕ} {v : ZFSet.{u}} (hx : x ∈ PartitionForcing.Small V)
+    (hy : y ∈ PartitionForcing.Small V) :
     ZFSet.pair (ZFSet.pair (ZFSet.pair (zfNat n) x) y) v ∈ E.Φ ↔ op E.Φ n x y = v :=
   pair_mem_iff_apply_eq E.Φ_func (ZFSet.pair_mem_prod.mpr
     ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hx⟩, hy⟩)
@@ -44,7 +46,7 @@ theorem definable_isModel : Definable1 V (IsModel E) := by
   have h₁ := definable1_isCountableIn (M := V)
   have := hered_mem (V := V)
   have := E.Φ_mem
-  have h : Definable1 V fun M ↦ M ⊆ hered V ∧ IsCountableIn V M ∧
+  have h : Definable1 V fun M ↦ M ⊆ PartitionForcing.Small V ∧ IsCountableIn V M ∧
       (∀ n ∈ ZFSet.omega, n ∈ M) ∧ ∀ n ∈ ZFSet.omega, ∀ x ∈ M, ∀ y ∈ M, ∃ v ∈ M,
         ZFSet.pair (ZFSet.pair (ZFSet.pair n x) y) v ∈ E.Φ := by zfdef [h₁]
   refine h.of_iff fun ρ hρ ↦ ⟨fun ⟨h₁, h₂, h₃, h₄⟩ ↦ ⟨hρ 0, h₁, h₂,
@@ -115,7 +117,7 @@ variable (E)
 /-- The set of the codes of elements. -/
 noncomputable def elts : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ M ∈ V, ∃ i ∈ V, z = ZFSet.pair M i ∧ IsModel E M)
-    (ZFSet.prod (powersetIn V (hered V)) (aleph1In V))
+    (ZFSet.prod (powersetIn V (PartitionForcing.Small V)) (aleph1In V))
 
 theorem elts_mem : E.elts ∈ V := by
   have h := definable_isModel (E := E)

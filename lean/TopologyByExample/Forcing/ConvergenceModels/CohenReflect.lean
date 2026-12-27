@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Cohen.Support
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
 public import TopologyByExample.Forcing.Model.FunctionValues
@@ -423,7 +424,7 @@ theorem exists_reflection (hCH : CHIn M.carrier) (hκ : κ ∈ M.carrier)
     have hcE : cntSubsetsIn M.carrier E ∈ M.carrier := cntSubsetsIn_mem hE
     have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
     have hpN : powersetIn N ZFSet.omega ∈ V := hNV (powersetIn_mem omega_mem)
-    obtain ⟨i, hi, hii⟩ := Small.countable_subsets (A := E) hEs hE hCH
+    obtain ⟨i, hi, hii⟩ := smallIn_countable_subsets (A := E) hEs hE hCH
     obtain ⟨f, hf, hff, hfR⟩ := exists_selector_of_definable (M := V)
       (P := fun x s ↦ Reads G s x) hpN (hMV hcE) (by zfdef [hread]) (by
         intro x hx

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.GoodSets
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Points of a compact space and a decreasing sequence of closed sets
@@ -44,7 +45,7 @@ def Meets (V : Set ZFSet.{u}) [TransitiveModel V] (k I δ K : ZFSet.{u}) : Prop 
 /-- The set `O` is good below `δ`: its complement is far from a set which meets the first `δ`
 sets. -/
 def Good (V : Set ZFSet.{u}) [TransitiveModel V] (R k I δ O : ZFSet.{u}) : Prop :=
-  ∃ K ∈ reals V, Far R (co O) K ∧ Meets V k I δ K
+  ∃ K ∈ realsIn V, Far R (co O) K ∧ Meets V k I δ K
 
 /-- All points of the set with number `α` contain `b`. -/
 def Within (V : Set ZFSet.{u}) [TransitiveModel V] (k I α b : ZFSet.{u}) : Prop :=
@@ -63,15 +64,15 @@ structure PointSetting (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u
   /-- The list of points belongs to the model. -/
   filt_mem : k ∈ V
   /-- The points consist of sets of natural numbers. -/
-  filt_sub : k ⊆ ZFSet.prod (aleph1In V) (reals V)
+  filt_sub : k ⊆ ZFSet.prod (aleph1In V) (realsIn V)
   /-- Members of the points are not empty. -/
   nonempty : ∀ {ξ W}, In k ξ W → ∃ n, n ∈ W
   /-- The points are closed under intersections. -/
   inter : ∀ {ξ W W'}, In k ξ W → In k ξ W' → In k ξ (W ∩ W')
   /-- The points are closed under larger sets. -/
-  up : ∀ {ξ W W'}, In k ξ W → W' ∈ reals V → W ⊆ W' → In k ξ W'
+  up : ∀ {ξ W W'}, In k ξ W → W' ∈ realsIn V → W ⊆ W' → In k ξ W'
   /-- One of each set and its complement belongs to a point. -/
-  ultra : ∀ {ξ W}, ξ ∈ aleph1In V → W ∈ reals V → In k ξ W ∨ In k ξ (co W)
+  ultra : ∀ {ξ W}, ξ ∈ aleph1In V → W ∈ realsIn V → In k ξ W ∨ In k ξ (co W)
   /-- The sequence belongs to the model. -/
   seq_mem : I ∈ V
   /-- The sequence consists of pairs of a point and a countable ordinal. -/
@@ -84,8 +85,8 @@ structure PointSetting (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u
   exists_at : ∀ {β}, β ∈ aleph1In V → ∃ ξ ∈ aleph1In V, At I ξ β
   /-- If `K` belongs to a point of each of the first `δ` sets, then some point in the closure of
   `K` belongs to all these sets. -/
-  common : ∀ {δ K}, δ ∈ aleph1In V → ∅ ∈ δ → K ∈ reals V → Meets V k I δ K →
-    ∃ ξ ∈ aleph1In V, (∀ α ∈ δ, At I ξ α) ∧ ∀ A ∈ reals V, Far R A K → ¬ In k ξ A
+  common : ∀ {δ K}, δ ∈ aleph1In V → ∅ ∈ δ → K ∈ realsIn V → Meets V k I δ K →
+    ∃ ξ ∈ aleph1In V, (∀ α ∈ δ, At I ξ α) ∧ ∀ A ∈ realsIn V, Far R A K → ¬ In k ξ A
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k I : ZFSet.{u}}
 variable {A A' C F K O O' W W' X b δ ξ α β γ p : ZFSet.{u}}
@@ -100,7 +101,7 @@ variable (S : PointSetting V R k I)
 
 include S
 
-theorem in_reals (h : In k ξ W) : ξ ∈ aleph1In V ∧ W ∈ reals V :=
+theorem in_reals (h : In k ξ W) : ξ ∈ aleph1In V ∧ W ∈ realsIn V :=
   ZFSet.pair_mem_prod.mp (S.filt_sub h)
 
 /-- A point does not contain two far sets. -/
@@ -115,11 +116,11 @@ theorem in_omega (hξ : ξ ∈ aleph1In V) : In k ξ ZFSet.omega :=
     let ⟨_, hn⟩ := S.nonempty h
     (mem_co.mp hn).2 (mem_co.mp hn).1
 
-theorem in_of_inside (hW : W ∈ reals V) (h : Inside V R k ξ W) : In k ξ W :=
+theorem in_of_inside (hW : W ∈ realsIn V) (h : Inside V R k ξ W) : In k ξ W :=
   let ⟨_, hF, hFk, h⟩ := h
   S.up hFk hW (S.subset hW hF h)
 
-theorem inside_inter (hW : W ∈ reals V) (hW' : W' ∈ reals V) (h : Inside V R k ξ W)
+theorem inside_inter (hW : W ∈ realsIn V) (hW' : W' ∈ realsIn V) (h : Inside V R k ξ W)
     (h' : Inside V R k ξ W') : Inside V R k ξ (W ∩ W') := by
   obtain ⟨F, hF, hFk, h⟩ := h
   obtain ⟨F', hF', hFk', h'⟩ := h'
@@ -153,7 +154,7 @@ theorem good_of_inside (hξ : ξ ∈ aleph1In V) (h : Inside V R k ξ O) (hB : �
 
 /-- **Points inside good sets.** Some point inside a good set belongs to the first sets of the
 sequence. -/
-theorem exists_point (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ) (hO : O ∈ reals V)
+theorem exists_point (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ) (hO : O ∈ realsIn V)
     (h : Good V R k I δ O) : ∃ ξ ∈ aleph1In V, Inside V R k ξ O ∧ ∀ α ∈ δ, At I ξ α := by
   obtain ⟨K, hK, hOK, hm⟩ := h
   obtain ⟨D, hD, h1, h2⟩ := S.between (co_mem hO) hK hOK
@@ -164,9 +165,9 @@ theorem exists_point (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ) (hO : O ∈ rea
 
 theorem definable_inside : Definable2 V (Inside V R k) := by
   have := S.filt_mem
-  have := reals_mem (V := V)
+  have := realsIn_mem (V := V)
   unfold Inside In Far
-  refine DefinablePred.bex' (.const reals_mem) (.and ?_ ?_)
+  refine DefinablePred.bex' (.const realsIn_mem) (.and ?_ ?_)
   · zfdef
   · exact .mem' (.pair (defTerm_co (.var 2)) (.var 0)) (.const S.rel_mem)
 
@@ -179,7 +180,7 @@ theorem definable_meets (hδ : δ ∈ V) : Definable1 V (Meets V k I δ) := by
 
 theorem definable_good (hδ : δ ∈ V) : Definable1 V (Good V R k I δ) := by
   unfold Good Far
-  exact DefinablePred.bex' (.const reals_mem) (.and
+  exact DefinablePred.bex' (.const realsIn_mem) (.and
     (.mem' (.pair (defTerm_co (.var 1)) (.var 0)) (.const S.rel_mem))
       ((S.definable_meets hδ).app (.var 0)))
 
@@ -189,26 +190,26 @@ theorem definable_good (hδ : δ ∈ V) : Definable1 V (Good V R k I δ) := by
 member of `C`. -/
 def _root_.TopologyByExample.Forcing.CompactPoints.Covers
     (V : Set ZFSet.{u}) [TransitiveModel V] (R k I δ p C : ZFSet.{u}) : Prop :=
-  ∀ X ∈ reals V, Inside V R k p X → ∃ O ∈ C, ∃ α ∈ δ, Below V k I O α X
+  ∀ X ∈ realsIn V, Inside V R k p X → ∃ O ∈ C, ∃ α ∈ δ, Below V k I O α X
 
 /-- **Countable families of good sets.** If there is no free sequence, then for each point `p`
 inside `W` which belongs to the first `δ` sets there is a countable family of good subsets of `W`
 which describes the sets around `p`. -/
 theorem exists_family (hF : NoFree V R) (hδ : δ ∈ aleph1In V) (h0 : ∅ ∈ δ)
-    (hp : p ∈ aleph1In V) (hpB : ∀ α ∈ δ, At I p α) (hW : W ∈ reals V)
+    (hp : p ∈ aleph1In V) (hpB : ∀ α ∈ δ, At I p α) (hW : W ∈ realsIn V)
     (hWp : Inside V R k p W) :
-    ∃ C ∈ V, C ⊆ reals V ∧ IsCountableIn V C ∧ (∀ O ∈ C, Good V R k I δ O ∧ O ⊆ W) ∧
+    ∃ C ∈ V, C ⊆ realsIn V ∧ IsCountableIn V C ∧ (∀ O ∈ C, Good V R k I δ O ∧ O ⊆ W) ∧
       Covers V R k I δ p C := by
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have h1 := aleph1In_mem (M := V)
   have hk := S.filt_mem
   have hpV := trans h1 hp
-  let z := ZFSet.sep (fun F ↦ ZFSet.pair p F ∈ k) (reals V)
-  let J := ZFSet.sep (fun K ↦ ¬ Meets V k I δ K) (reals V)
+  let z := ZFSet.sep (fun F ↦ ZFSet.pair p F ∈ k) (realsIn V)
+  let J := ZFSet.sep (fun K ↦ ¬ Meets V k I δ K) (realsIn V)
   have hz : z ∈ V := sep_mem_of_definable (by zfdef) hP
   have hm := S.definable_meets (trans h1 hδ)
   have hJ : J ∈ V := sep_mem_of_definable (by zfdef [hm]) hP
-  have hmJ {K} (hK : K ∈ reals V) : K ∉ J ↔ Meets V k I δ K := by
+  have hmJ {K} (hK : K ∈ realsIn V) : K ∉ J ↔ Meets V k I δ K := by
     rw [ZFSet.mem_sep, and_iff_right hK, not_not]
   have hin {X} (h : Inside V R k p X) : Around V R z X :=
     let ⟨F, hF, hFk, h⟩ := h

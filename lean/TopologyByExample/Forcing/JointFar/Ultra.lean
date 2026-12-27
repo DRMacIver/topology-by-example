@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FarRelationRows.Setting
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 
 /-!
@@ -34,22 +35,22 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {A C F L X e r z α β : ZFSet.
 /-- The set `z` is an ultrafilter of the model on the natural numbers, perhaps a principal one. -/
 structure IsUltra (V : Set ZFSet.{u}) [TransitiveModel V] (z : ZFSet.{u}) : Prop where
   /-- The ultrafilter consists of sets of natural numbers. -/
-  sub : z ⊆ reals V
+  sub : z ⊆ realsIn V
   /-- The empty set is not a member. -/
   empty : ∅ ∉ z
   /-- The ultrafilter is closed under intersections. -/
   inter : ∀ A ∈ z, ∀ C ∈ z, A ∩ C ∈ z
   /-- One of each set and its complement belongs to the ultrafilter. -/
-  ultra : ∀ A ∈ reals V, A ∈ z ∨ co A ∈ z
+  ultra : ∀ A ∈ realsIn V, A ∈ z ∨ co A ∈ z
 
-theorem IsUltra.up (h : IsUltra V z) (hA : A ∈ z) (hC : C ∈ reals V) (hs : A ⊆ C) : C ∈ z := by
+theorem IsUltra.up (h : IsUltra V z) (hA : A ∈ z) (hC : C ∈ realsIn V) (hs : A ⊆ C) : C ∈ z := by
   refine (h.ultra C hC).resolve_right fun h' ↦ h.empty ?_
   convert h.inter A hA _ h'
   symm
   rw [ZFSet.eq_empty]
   exact fun n hn ↦ (mem_co.mp (ZFSet.mem_inter.mp hn).2).2 (hs (ZFSet.mem_inter.mp hn).1)
 
-theorem IsUltra.of_union (h : IsUltra V z) (hA : A ∈ reals V) (hC : C ∈ reals V)
+theorem IsUltra.of_union (h : IsUltra V z) (hA : A ∈ realsIn V) (hC : C ∈ realsIn V)
     (hu : A ∪ C ∈ z) : A ∈ z ∨ C ∈ z := by
   refine (h.ultra A hA).imp_right fun h' ↦ h.up (h.inter _ hu _ h') hC fun n hn ↦ ?_
   obtain ⟨h1, h2⟩ := ZFSet.mem_inter.mp hn
@@ -58,21 +59,21 @@ theorem IsUltra.of_union (h : IsUltra V z) (hA : A ∈ reals V) (hC : C ∈ real
 /-- One step: the set `y` or its complement has the number `α`, and `y` is consistent with finitely
 many earlier sets and a member of `F`. -/
 private def Next (V : Set ZFSet.{u}) [TransitiveModel V] (e F α r y : ZFSet.{u}) : Prop :=
-  (∃ A ∈ reals V, ZFSet.pair α A ∈ e ∧ (y = A ∨ y = co A)) ∧
+  (∃ A ∈ realsIn V, ZFSet.pair α A ∈ e ∧ (y = A ∨ y = co A)) ∧
     ∀ L ∈ finSubsetsIn V (aleph1In V), L ⊆ α → ∀ X ∈ F, ∃ n ∈ X, n ∈ y ∧
-      ∀ ξ ∈ L, ∀ C ∈ reals V, ZFSet.pair ξ C ∈ r → n ∈ C
+      ∀ ξ ∈ L, ∀ C ∈ realsIn V, ZFSet.pair ξ C ∈ r → n ∈ C
 
 private theorem next_def (he : e ∈ V) (hF : F ∈ V) : Definable3 V (Next V e F) := by
-  have h1 := reals_mem (V := V)
+  have h1 := realsIn_mem (V := V)
   have h2 := finSubsetsIn_mem (aleph1In_mem (M := V))
   unfold Next
   zfdef [definable_co]
 
-private theorem next_exists (he : ZFSet.IsFunc (aleph1In V) (reals V) e)
-    (hFs : F ⊆ reals V) (hFi : ∀ A ∈ F, ∀ C ∈ F, A ∩ C ∈ F) (hα : α ∈ aleph1In V)
+private theorem next_exists (he : ZFSet.IsFunc (aleph1In V) (realsIn V) e)
+    (hFs : F ⊆ realsIn V) (hFi : ∀ A ∈ F, ∀ C ∈ F, A ∩ C ∈ F) (hα : α ∈ aleph1In V)
     (h : ∀ L ∈ finSubsetsIn V (aleph1In V), L ⊆ α → ∀ X ∈ F, ∃ n ∈ X,
-      ∀ ξ ∈ L, ∀ C ∈ reals V, ZFSet.pair ξ C ∈ r → n ∈ C) :
-    ∃ y ∈ reals V, Next V e F α r y := by
+      ∀ ξ ∈ L, ∀ C ∈ realsIn V, ZFSet.pair ξ C ∈ r → n ∈ C) :
+    ∃ y ∈ realsIn V, Next V e F α r y := by
   have h1 := aleph1In_mem (M := V)
   have hA := apply_mem_codomain he hα
   have hp : ZFSet.pair α (apply e α) ∈ e :=
@@ -99,12 +100,12 @@ private theorem next_exists (he : ZFSet.IsFunc (aleph1In V) (reals V) e)
 /-- **Ultrafilters.** Under the continuum hypothesis a family of sets of natural numbers which is
 closed under intersections and does not contain the empty set is contained in an ultrafilter of the
 model. -/
-theorem exists_isUltra (hCH : CHIn V) (hF : F ∈ V) (hFs : F ⊆ reals V)
+theorem exists_isUltra (hCH : CHIn V) (hF : F ∈ V) (hFs : F ⊆ realsIn V)
     (hFi : ∀ A ∈ F, ∀ C ∈ F, A ∩ C ∈ F) (hF0 : ∅ ∉ F) (hFn : ∃ X, X ∈ F) :
     ∃ z ∈ V, IsUltra V z ∧ F ⊆ z := by
   have h1 := aleph1In_mem (M := V)
   have hO := isOrdinal_aleph1In (M := V)
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have hω := omega_reals (V := V)
   obtain ⟨X₀, hX₀⟩ := hFn
   obtain ⟨e, he, hef, hes⟩ := hasSurjectionIn_of_hasInjectionIn hP h1 hω hCH
@@ -133,7 +134,7 @@ theorem exists_isUltra (hCH : CHIn V) (hF : F ∈ V) (hFs : F ⊆ reals V)
   have hfF := isFunction_of_isFunc hff
   have hfp {α} (hα : α ∈ aleph1In V) : ZFSet.pair α (apply f α) ∈ f :=
     pair_apply_mem hfF ((dom_eq_of_isFunc hff).symm ▸ hα)
-  have hfm {α} (hα : α ∈ aleph1In V) : apply f α ∈ reals V := apply_mem_codomain hff hα
+  have hfm {α} (hα : α ∈ aleph1In V) : apply f α ∈ realsIn V := apply_mem_codomain hff hα
   -- finitely many of the sets and a member of `F` have a common element
   have hcon (s : Set ZFSet.{u}) (hs : s.Finite) (hso : ∀ x ∈ s, x ∈ aleph1In V) (X) (hX : X ∈ F) :
       ∃ n ∈ X, ∀ ξ ∈ s, n ∈ apply f ξ := by
@@ -151,12 +152,12 @@ theorem exists_isUltra (hCH : CHIn V) (hF : F ∈ V) (hFs : F ⊆ reals V)
     obtain ⟨n, hn, -, h⟩ := (hstep β hβ).2 L hL hb X hX
     exact ⟨n, hn, fun ξ hξ ↦ h ξ ((hm ξ).mpr hξ) _ (hfm (hso ξ hξ))
       (pair_mem_restrict.mpr ⟨hfp (hso ξ hξ), hb ξ ((hm ξ).mpr hξ)⟩)⟩
-  have hdec {A} (hA : A ∈ reals V) : ∃ α ∈ aleph1In V, apply f α = A ∨ apply f α = co A := by
+  have hdec {A} (hA : A ∈ realsIn V) : ∃ α ∈ aleph1In V, apply f α = A ∨ apply f α = co A := by
     obtain ⟨α, hα, hp⟩ := hes A hA
     obtain ⟨⟨C, -, hC, h⟩, -⟩ := hstep α hα
     obtain rfl := (isFunction_of_isFunc hef).2 α _ _ hC hp
     exact ⟨α, hα, h⟩
-  let z := ZFSet.sep (fun X ↦ ∃ α ∈ aleph1In V, ZFSet.pair α X ∈ f) (reals V)
+  let z := ZFSet.sep (fun X ↦ ∃ α ∈ aleph1In V, ZFSet.pair α X ∈ f) (realsIn V)
   have hz : z ∈ V := sep_mem_of_definable (by zfdef) hP
   have hm {X} : X ∈ z ↔ ∃ α ∈ aleph1In V, apply f α = X := by
     refine ZFSet.mem_sep.trans ⟨fun ⟨_, α, hα, h⟩ ↦ ⟨α, hα, apply_eq_of_mem hfF h⟩, ?_⟩

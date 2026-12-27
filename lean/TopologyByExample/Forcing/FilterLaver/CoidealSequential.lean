@@ -46,13 +46,6 @@ theorem mem_positives : A ∈ positives N o v ↔
 theorem positives_mem (ho : o ∈ N) (hv : v ∈ N) : positives N o v ∈ N :=
   sep_mem_of_definable (by unfold PositiveOn; zfdef) (powersetIn_mem omega_mem)
 
-omit [TransitiveModel N] in
-/-- A set with a positive subset is positive. -/
-theorem PositiveOn.mono {P Q : ZFSet.{u} → Prop} (h : PositiveOn o v P)
-    (hPQ : ∀ n ∈ ZFSet.omega, P n → Q n) : PositiveOn o v Q := fun a ha k hk ↦ by
-  obtain ⟨n, hn, hkn, hP, hv⟩ := h a ha k hk
-  exact ⟨n, hn, hkn, hPQ n hn hP, hv⟩
-
 /-- A positive set meets each member of the family in a positive set. -/
 theorem inter_positives (hs : IsSequentialIn N o v) {a : ZFSet.{u}}
     (ha : a ∈ o) (hA : A ∈ positives N o v)

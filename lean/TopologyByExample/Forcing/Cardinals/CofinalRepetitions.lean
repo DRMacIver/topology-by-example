@@ -5,44 +5,41 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Size
-public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Cardinals.Hessenberg
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Cofinal repetitions in the second uncountable ordinal
+# Enumerations of length `ω₂` with cofinal repetitions
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+In a transitive model, each set of size at most `ℵ₂` has an enumeration of length `ω₂` in which
+every element occurs at arbitrarily late places. It is read off from an injection of the product of
+the set with `ω₂` into `ω₂`.
+
+This file was written by Codex (OpenAI's AI model) and Gemini (Google's AI model) working under the
+direction of David R. MacIver.
 -/
 
-@[expose] public noncomputable section
+public section
 
 universe u
 
-namespace TopologyByExample.Forcing.CaptureIteration
+namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-namespace Plan
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {A e a i : ZFSet.{u}}
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V]
-variable {i j k A d e z a b : ZFSet.{u}}
-
-open CapturePatterns CaptureEvents
-open TreePoset (ctbl ctbl_mem mem_ctbl)
-
-/-- Every vertical slice of an injection into the second uncountable ordinal is
-unbounded if the second factor is that ordinal. -/
-theorem late_index (hA : A ∈ V) (he : e ∈ V)
+/-- If `e` is an injection of `A × ω₂` into `ω₂`, then for each `a ∈ A` the values `e(a, k)` are
+unbounded in `ω₂`. -/
+theorem exists_subset_apply_pair (hA : A ∈ V) (he : e ∈ V)
     (hin : IsInjection (ZFSet.prod A (aleph2In V)) (aleph2In V) e)
     (ha : a ∈ A) (hi : i ∈ aleph2In V) :
     ∃ k ∈ aleph2In V, i ⊆ apply e (ZFSet.pair a k) := by
   by_contra! h
   have hi' := trans aleph2In_mem hi
   have ha' := trans hA ha
-  have hd : Definable2 V (fun k j ↦ j = apply e (ZFSet.pair a k)) := by
-    zfdef
+  have hd : Definable2 V (fun k j ↦ j = apply e (ZFSet.pair a k)) := by zfdef
   obtain ⟨d, hd, hf, hu⟩ := exists_selector_of_definable aleph2In_mem hi' hd fun k hk ↦ by
     have hj := apply_mem_codomain hin.1 (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
     exact ⟨_, ((isOrdinal_aleph2In.mem hj).mem_or_subset
@@ -55,12 +52,14 @@ theorem late_index (hA : A ∈ V) (he : e ∈ V)
   exact (ZFSet.pair_inj.mp (hin.apply_inj (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
     (ZFSet.pair_mem_prod.mpr ⟨ha, hl⟩) heq)).2
 
-/-- A timetable hitting every element cofinally, with no constraint at unused indices. -/
-theorem repetitions (hA : A ∈ V) (hsize : HasInjectionIn V A (aleph2In V)) :
+/-- A set of size at most `ℵ₂` has an enumeration of length `ω₂` in which each element occurs
+cofinally often. -/
+theorem exists_cofinal_repetitions (hA : A ∈ V) (hsize : HasInjectionIn V A (aleph2In V)) :
     ∃ b ∈ V, ∀ a ∈ A, ∀ i ∈ aleph2In V, ∃ j ∈ aleph2In V, i ⊆ j ∧ apply b j = a := by
   have h₂ := aleph2In_mem (M := V)
-  obtain ⟨e, he, hin⟩ := size_product 2 hA h₂ hsize
-    (hasInjectionIn_of_subset h₂ fun _ h ↦ h)
+  obtain ⟨e, he, hin⟩ := hasInjectionIn_trans (prod_mem hA h₂) (prod_mem h₂ h₂) h₂
+    (hasInjectionIn_prod_map hA h₂ h₂ h₂ hsize (hasInjectionIn_of_subset h₂ fun _ h ↦ h))
+    (hasInjectionIn_card_prod_self h₂ (isCardinalIn_alephNatIn 2) (omega_subset_alephNatIn 2))
   let R (j a : ZFSet.{u}) := ∃ k ∈ aleph2In V, apply e (ZFSet.pair a k) = j
   have hd : Definable2 V R := by unfold R; zfdef
   let b := ZFSet.pairSep R (aleph2In V) A
@@ -75,11 +74,8 @@ theorem repetitions (hA : A ∈ V) (hsize : HasInjectionIn V A (aleph2In V)) :
     exact (ZFSet.pair_inj.mp (hin.apply_inj (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
       (ZFSet.pair_mem_prod.mpr ⟨hc, hl⟩) (h₁.trans h₂.symm))).1
   refine ⟨b, pairSep_mem hd h₂ hA, fun a ha i hi ↦ ?_⟩
-  obtain ⟨k, hk, hij⟩ := late_index hA he hin ha hi
+  obtain ⟨k, hk, hij⟩ := exists_subset_apply_pair hA he hin ha hi
   have hj := apply_mem_codomain hin.1 (ZFSet.pair_mem_prod.mpr ⟨ha, hk⟩)
-  exact ⟨_, hj, hij, apply_eq_of_mem hb (pair_mem_pairSep.mpr
-    ⟨hj, ha, k, hk, rfl⟩)⟩
+  exact ⟨_, hj, hij, apply_eq_of_mem hb (pair_mem_pairSep.mpr ⟨hj, ha, k, hk, rfl⟩)⟩
 
-end Plan
-
-end TopologyByExample.Forcing.CaptureIteration
+end TopologyByExample.Forcing

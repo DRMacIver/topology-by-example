@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLevels
 public import TopologyByExample.Forcing.ProperTreeAxiom.PointChain
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 
@@ -36,14 +37,14 @@ open Forcing TransitiveModel CompactPoints FarRelationRows
 /-- Finitely many neighbourhoods give a pair of far sets. -/
 private theorem _root_.TopologyByExample.Forcing.CompactPoints.PointFamily.exists_pair
     {V : Set ZFSet.{u}} [TransitiveModel V]
-    {I R k X C : ZFSet.{u}} (S : PointFamily V I R k) (hX : ZFSet.IsFunc I (reals V) X)
-    (hC : ZFSet.IsFunc I (reals V) C) (hR : ∀ j ∈ I, Far R (co (apply X j)) (apply C j))
+    {I R k X C : ZFSet.{u}} (S : PointFamily V I R k) (hX : ZFSet.IsFunc I (realsIn V) X)
+    (hC : ZFSet.IsFunc I (realsIn V) C) (hR : ∀ j ∈ I, Far R (co (apply X j)) (apply C j))
     {s : Set ZFSet.{u}} (hs : s.Finite) (hne : s.Nonempty) (hs1 : ∀ x ∈ s, x ∈ I) :
-    ∃ A ∈ reals V, ∃ D ∈ reals V, Far R A D ∧ ∀ i ∈ I,
+    ∃ A ∈ realsIn V, ∃ D ∈ realsIn V, Far R A D ∧ ∀ i ∈ I,
       ((∃ x ∈ s, OffPt V R k (apply X x) i) → In k i A) ∧
         ((∀ x ∈ s, In k i (apply C x)) → In k i D) := by
-  have hX' {x} (hx : x ∈ I) : apply X x ∈ reals V := apply_mem_codomain hX hx
-  have hC' {x} (hx : x ∈ I) : apply C x ∈ reals V := apply_mem_codomain hC hx
+  have hX' {x} (hx : x ∈ I) : apply X x ∈ realsIn V := apply_mem_codomain hX hx
+  have hC' {x} (hx : x ∈ I) : apply C x ∈ realsIn V := apply_mem_codomain hC hx
   have hoff {x i} (hx : x ∈ I) (hi : i ∈ I) (h : OffPt V R k (apply X x) i) :
       In k i (co (apply X x)) := by
     obtain ⟨E, hE, hf, hiE⟩ := h
@@ -76,8 +77,8 @@ theorem _root_.TopologyByExample.Forcing.CompactPoints.PointFamily.hasFreeSequen
     {M : CTM.{u}} {I R k : ZFSet.{u}}
     (S : PointFamily M.carrier I R k) {N : CTM.{u}} (hMN : M.carrier ⊆ N.carrier)
     (h1 : aleph1In N.carrier = aleph1In M.carrier) {E : ChainSys N.carrier} {X C : ZFSet.{u}}
-    (hPt : E.Pt = I) (hX : ZFSet.IsFunc I (reals M.carrier) X)
-    (hC : ZFSet.IsFunc I (reals M.carrier) C)
+    (hPt : E.Pt = I) (hX : ZFSet.IsFunc I (realsIn M.carrier) X)
+    (hC : ZFSet.IsFunc I (realsIn M.carrier) C)
     (hR : ∀ j ∈ I, Far R (co (apply X j)) (apply C j))
     (hinn : ∀ i j, ZFSet.pair i j ∈ E.inn → OffPt M.carrier R k (apply X j) i)
     (hok : ∀ j ∈ I, ∀ i, ZFSet.pair (apply E.nb j) i ∈ E.ok → In k i (apply C j))
@@ -88,7 +89,7 @@ theorem _root_.TopologyByExample.Forcing.CompactPoints.PointFamily.hasFreeSequen
   have hG1 := chainPoset_aleph1In_eq hG
   obtain ⟨L, hL, hLi⟩ := exists_levels hG
   obtain ⟨a, ha, c, hc, haf, hcf, hac, h⟩ := SymmetricSystems.exists_sequences_of_levels
-    (hsub S.rel_mem) (hsub S.idx_mem) (hsub S.filt_mem) (hsub reals_mem) hL
+    (hsub S.rel_mem) (hsub S.idx_mem) (hsub S.filt_mem) (hsub realsIn_mem) hL
     (fun α i h ↦ have h := (hLi _ _).mp h; ⟨hG1 ▸ h.level_mem, hPt ▸ h.point_mem⟩)
     (fun β hβ ↦ let ⟨α, i, h, hβα⟩ := exists_level hG (hG1 ▸ hβ); ⟨α, i, (hLi _ _).mpr h, hβα⟩)
     fun δ j hj ↦ by
@@ -108,7 +109,7 @@ points with `z` in their closures there is a proper poset which keeps the Sousli
 free sequence for `R`. -/
 theorem TreeGround.exists_poset {M : CTM.{u}} {I R k z W : ZFSet.{u}}
     (S : TreeGround M.carrier I R k z W)
-    (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ reals M.carrier, Far R A a ∧ In k j A ∧ a ∈ z)
+    (hz : ∀ j ∈ I, ∃ A ∈ realsIn M.carrier, ∃ a ∈ realsIn M.carrier, Far R A a ∧ In k j A ∧ a ∈ z)
     {G : Set ZFSet.{u}} (hG : IsGeneric (descend S.fam S.mem S.ultra) G) :
     ∃ P : ForcingPoset (M.extend _ hG).carrier, IsProperIn (M.extend _ hG).carrier P ∧
       ∀ K (hK : IsGeneric P K), IsBinarySouslinTreeIn ((M.extend _ hG).extend _ hK).carrier W ∧

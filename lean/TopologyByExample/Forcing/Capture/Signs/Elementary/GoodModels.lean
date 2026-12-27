@@ -10,8 +10,11 @@ public import TopologyByExample.Forcing.Capture.Signs.Elementary.MasterMarked
 public import TopologyByExample.Forcing.Capture.Signs.Elementary.ThreadGeneric
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
-import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 import TopologyByExample.Forcing.Boolean.Elementary.Relations
+import TopologyByExample.Forcing.Boolean.Elementary.Size
+import TopologyByExample.Forcing.Combinatorics.Axioms
+import TopologyByExample.Forcing.Model.ListSets
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # Good countable elementary submodels with a generic pattern trace
@@ -84,14 +87,14 @@ theorem exists_goodModel_at (M : CTM.{u}) {D θ X S : ZFSet.{u}} (hD : D ∈ M.c
   obtain ⟨R, hRM, hWO⟩ := exists_strictWellOrder_mem (M := M.carrier) hθ.space_mem
   let baseList : List ZFSet.{u} := [∅, D, P.P, P.le, P.one, Q.P, Q.le, A, gd]
   let Bset : ZFSet.{u} := baseList.foldr insert ∅
-  have hBM : Bset ∈ M.carrier := Elementary.list_foldr_insert_mem _ fun z hz ↦ by
+  have hBM : Bset ∈ M.carrier := TransitiveModel.foldr_insert_mem _ fun z hz ↦ by
     simp only [baseList, List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       first | exact empty_mem M.carrier | exact hD | exact P.P_mem | exact P.le_mem
             | exact Q.P_mem | exact Q.le_mem | exact assignments_mem hD
             | exact gDot_mem P
   have hBH : Bset ⊆ heredCardLtIn M.carrier θ := fun z hz ↦ by
-    have hm := (Elementary.mem_list_foldr_insert baseList z).mp hz
+    have hm := (mem_foldr_insert baseList z).mp hz
     simp only [baseList, List.mem_cons, List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       first | exact hθ.empty | exact hDH | exact hPH | exact hLH
@@ -99,7 +102,7 @@ theorem exists_goodModel_at (M : CTM.{u}) {D θ X S : ZFSet.{u}} (hD : D ∈ M.c
   have hBC : IsCountableIn M.carrier Bset := by
     classical
     exact isCountableIn_of_finite hBM (baseList.toFinset.finite_toSet.subset fun z hz ↦
-      List.mem_toFinset.mpr ((Elementary.mem_list_foldr_insert baseList z).mp hz))
+      List.mem_toFinset.mpr ((mem_foldr_insert baseList z).mp hz))
   let X₀ := X ∪ Bset
   have hX₀M : X₀ ∈ M.carrier := union_mem hXM hBM
   have hX₀H : X₀ ⊆ heredCardLtIn M.carrier θ := fun _ hz ↦
@@ -160,7 +163,7 @@ theorem exists_goodModel_at (M : CTM.{u}) {D θ X S : ZFSet.{u}} (hD : D ∈ M.c
       (fun h ↦ hX₀H h)
   have hne (a₀ : ZFSet.{u}) : ∅ ∈ insert a₀ X₀ :=
     ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr (.inr
-      ((Elementary.mem_list_foldr_insert baseList ∅).mpr (by simp [baseList]))))
+      ((mem_foldr_insert baseList ∅).mpr (by simp [baseList]))))
   have hDgD : P.IsDense Dg := fun a₀ ha₀P ↦ by
     have hm := insert_mem (trans P.P_mem ha₀P) hX₀M
     have hc := isCountableIn_insert (trans P.P_mem ha₀P) hX₀M hX₀C
@@ -173,7 +176,7 @@ theorem exists_goodModel_at (M : CTM.{u}) {D θ X S : ZFSet.{u}} (hD : D ∈ M.c
         (ZFSet.mem_union.mpr (.inl hz))
     have hB {z} (hz : z ∈ baseList) : z ∈ skolemHull H R (insert a₀ X₀ ∪ δ) :=
       hsub (ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr (.inr
-        ((Elementary.mem_list_foldr_insert baseList z).mpr hz))))
+        ((mem_foldr_insert baseList z).mpr hz))))
     obtain ⟨a, t, hma, hta, haa₀, hdomt, hgen, hmeet⟩ := exists_master_marked hD hK₀
       (hB (by simp [baseList, Q])) (hB (by simp [baseList, Q])) ha₀P (hsub (ZFSet.mem_insert _ _))
     refine ⟨a, ZFSet.mem_sep.mpr ⟨hma.family, a₀, ha₀P, _, hK₀.internal, t, hta,
@@ -200,7 +203,7 @@ theorem exists_goodModel_at (M : CTM.{u}) {D θ X S : ZFSet.{u}} (hD : D ∈ M.c
     skolemHull_subset_base (hθ.union_sub (hZ _ ha₀P) hd)
       (ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert_of_mem _ hz)))
   have hBsub {z} (hz : z ∈ baseList) : z ∈ skolemHull H R (insert a₀ X₀ ∪ δ) :=
-    hsub (ZFSet.mem_union.mpr (.inr ((Elementary.mem_list_foldr_insert baseList z).mpr hz)))
+    hsub (ZFSet.mem_union.mpr (.inr ((mem_foldr_insert baseList z).mpr hz)))
   have hDK : D ∈ _ := hBsub (by simp [baseList])
   have hPK : P.P ∈ _ := hBsub (by simp [baseList, P])
   have hLK : P.le ∈ _ := hBsub (by simp [baseList, P])

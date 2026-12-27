@@ -27,7 +27,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit CreatureQSet Encodable PartitionForcing
-open ProperIteration (prod_mem_submodel)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
   {C Ω L K I P le le' T J S D O θ N p r : ZFSet.{u}} {ℓ : Line.{u}} {w w' w₀ : Node} {n : ℕ}
@@ -47,7 +46,7 @@ theorem reorder (A : ArithModel V θ N) (hF : Fast C Ω ℓ (reals N)) (hs : ℓ
   have hω := A.omega
   have h𝒩 := A.arithClosed
   -- For every node choose a condition.
-  have hB := sep_mem_model A.model (prod_mem_submodel A.model hω hPN) (R := fun y ↦
+  have hB := sep_mem_model A.model (Model.prod_mem A.model hω hPN) (R := fun y ↦
     ∃ w ∈ ZFSet.omega.{u}, ∃ r ∈ P, y = ZFSet.pair w r ∧ ZFSet.pair r p ∈ le ∧
       ZFSet.pair r w ∈ T) (by bdef hne)
   obtain ⟨f, hf, hfB, hfd, hff⟩ := exists_uniformization A.model hω hPN hB

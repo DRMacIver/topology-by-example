@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Generation
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Sizes
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 
 /-!
 # Storing the configuration tests
@@ -45,7 +46,7 @@ theorem size (hCH : CHIn V) : HasInjectionIn V (tests V X S) (aleph1In V) := by
   have ht := tests_mem h.mem_X h.mem_S
   exact hasInjectionIn_trans ht (generated_mem _ h.mem_S _ h.seeds_mem) aleph1In_mem
     (hasInjectionIn_of_subset ht h.tests_sub_generated)
-    (generated_size h.seed_basis hCH (CohenSymmetry.small_of_countable h.seeds_mem h.seeds_count))
+    (generated_size h.seed_basis hCH (smallIn_of_isCountableIn h.seeds_mem h.seeds_count))
 
 /-- The family of configuration tests meets the storage requirements. -/
 theorem stored (hCH : CHIn V) : Capture.Trace.Stored V S (tests V X S) :=

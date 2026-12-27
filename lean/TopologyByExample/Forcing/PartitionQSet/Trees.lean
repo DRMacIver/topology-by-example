@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Tree
+public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.PartitionQSet.Preserve
@@ -32,33 +33,13 @@ namespace TopologyByExample.Forcing.PartitionQSet
 open TransitiveModel PartitionTight BoundedQSet ProperIteration
 open RowHitting (TotallyProper)
 
-/-- Forcing with a Souslin tree is totally proper. -/
-theorem totallyProper_souslinTree {V : Set ZFSet.{u}} [TransitiveModel V] {S : ZFSet.{u}}
-    (hS : S ∈ V) (hT : IsBinarySouslinTreeIn V S) :
-    TotallyProper V (souslinTreePoset S hS hT) := by
-  intro θ hθ hr h1 hp N hn hP hl t ht htN
-  have hle (s t : ZFSet.{u}) := souslinTreePoset_le_iff hS hT (s := s) (t := t)
-  obtain ⟨y, -, hyt, -, hy⟩ := isProperIn_of_hasCCC _ (souslinTreePoset_hasCCC S hS hT)
-    θ hθ hr h1 hp N hn hP hl t ht htN
-  have hNV : N ∈ V := hn.1
-  obtain ⟨z, hz, hyz, h⟩ := hT.exists_settling hS hNV hn.2.1
-    (P := fun D x ↦ ∃ d ∈ D, d ∈ N ∧ d ⊆ x) (by zfdef)
-    (fun _ _ _ _ _ _ hyz ⟨d, hd, hdN, h⟩ ↦ ⟨d, hd, hdN, fun _ hz ↦ hyz (h hz)⟩) hyt.mem_left
-  have hzy := (hle z y).mpr ⟨hz, hyt.mem_left, hyz⟩
-  refine ⟨z, hzy.trans hyt, fun D hD hs hden ↦ ?_⟩
-  rcases h D hD with ⟨d, hd, hdN, hdz⟩ | h
-  · exact ⟨d, hd, hdN, (hle z d).mpr ⟨hz, hs hd, hdz⟩⟩
-  · obtain ⟨d, hd, v, hv, hvz, hvd⟩ := hy D hD hs hden z hzy
-    obtain ⟨hd, hdN⟩ := ZFSet.mem_inter.mp hd
-    exact (h v hv ((hle _ _).mp hvz).2.2 ⟨d, hd, hdN, ((hle _ _).mp hvd).2.2⟩).elim
-
 /-- The iterand for a decoded tree is totally proper. -/
 theorem totallyProper_treeStage {N : Set ZFSet.{u}} [TransitiveModel N] {X w k c g : ZFSet.{u}}
     {hX : X ∈ N} {hw : w ∈ N} {hk : k ∈ N} {hc : c ∈ N} {hg : g ∈ N} :
     TotallyProper N (treeStage N hX hw hk hc hg) := by
   by_cases h : BoundedQSet.IsTask N w (treeOf N X w k c g)
   · rw [treeStage_tree h]
-    exact totallyProper_souslinTree _ h.2
+    exact FarRelationRows.totallyProper_souslinTree _ h.2
   · rw [treeStage_one h]
     exact RowHitting.totallyProper_onePoint _
 

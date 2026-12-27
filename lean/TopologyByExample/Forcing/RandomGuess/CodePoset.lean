@@ -10,6 +10,7 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.RandomGuess.Catching
+public import TopologyByExample.Forcing.RandomGuess.CodeStep
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 public import TopologyByExample.Forcing.RandomGuess.Tree
 
@@ -84,15 +85,12 @@ theorem IsCond.subset_full {𝒱 : Set (Set ℕ)} {ι : Type*} {x : ι → ℕ �
 
 /-! ### Arithmetical parts of the definition -/
 
-/-- The finite sequences whose codes belong to `G`. -/
-abbrev dec (G : Set ℕ) : Set Seq := {s | encode s ∈ G}
-
-theorem dec_code (T : Set Seq) : dec {n | ∃ s ∈ T, encode s = n} = T := by
+theorem dec_code (T : Set Seq) : treeOf {n | ∃ s ∈ T, encode s = n} = T := by
   ext s
   exact ⟨fun ⟨_, h, he⟩ ↦ encode_injective he ▸ h, fun h ↦ ⟨s, h, rfl⟩⟩
 
-private theorem par_big : PAr.{u} fun G _ (s : Seq) ↦ Big (dec G) s := by
-  simp only [Big, dec, Set.mem_ofPred_eq]
+private theorem par_big : PAr.{u} fun G _ (s : Seq) ↦ Big (treeOf G) s := by
+  simp only [Big, treeOf, Set.mem_ofPred_eq]
   parith
 
 private theorem par_pre (k : ℕ) : PAr.{u} fun _ U (c : Str) ↦ Pre (row U k) c := by
@@ -103,11 +101,11 @@ private theorem par_pre (k : ℕ) : PAr.{u} fun _ U (c : Str) ↦ Pre (row U k) 
 private def Core (G : Set ℕ) : Prop := (∀ n : ℕ, n ∈ G → ∃ s : Seq, encode s = n) ∧
   encode ([] : Seq) ∈ G ∧ (∀ (s : Seq) (v : Str), encode (s ++ [v]) ∈ G →
     encode s ∈ G ∧ v.length = len s.length) ∧
-  ∀ s : Seq, encode s ∈ G → ∃ t : Seq, encode t ∈ G ∧ s <+: t ∧ Big (dec G) t
+  ∀ s : Seq, encode s ∈ G → ∃ t : Seq, encode t ∈ G ∧ s <+: t ∧ Big (treeOf G) t
 
 private theorem par_core : PAr.{u} fun G _ (_ : ℕ) ↦ Core G := by
   obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → Seq → Prop, PAr.{u} Q ∧
-    ∀ G U s, Big (dec G) s ↔ Q G U s := ⟨_, par_big, fun _ _ _ ↦ Iff.rfl⟩
+    ∀ G U s, Big (treeOf G) s ↔ Q G U s := ⟨_, par_big, fun _ _ _ ↦ Iff.rfl⟩
   refine PAr.of_iff (R := fun G U (_ : ℕ) ↦ (∀ n : ℕ, n ∈ G → ∃ s : Seq, encode s = n) ∧
     encode ([] : Seq) ∈ G ∧ (∀ (s : Seq) (v : Str), encode (s ++ [v]) ∈ G →
       encode s ∈ G ∧ v.length = len s.length) ∧
@@ -116,9 +114,9 @@ private theorem par_core : PAr.{u} fun G _ (_ : ℕ) ↦ Core G := by
   parith [hQ, primrec_len]
 
 private theorem par_small' : PAr.{u} fun G U (_ : ℕ) ↦ weight (strings U) ≠ ∞ ∧
-    ∃ n, Within (dec G) (strings U) n := by
+    ∃ n, Within (treeOf G) (strings U) n := by
   obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → Seq → Prop, PAr.{u} Q ∧
-    ∀ G U s, Big (dec G) s ↔ Q G U s := ⟨_, par_big, fun _ _ _ ↦ Iff.rfl⟩
+    ∀ G U s, Big (treeOf G) s ↔ Q G U s := ⟨_, par_big, fun _ _ _ ↦ Iff.rfl⟩
   have h1 : PAr.{u} fun _ U (p : ℕ × Str) ↦ p.2 ∈ strings U := by
     simp only [strings, Set.mem_ofPred_eq]
     parith
@@ -142,10 +140,10 @@ theorem lab_iff {U : Set ℕ} {v : Str} {j : ℕ} :
     rw [h, h']
     rfl
 
-private theorem par_off : PAr.{u} fun G U (_ : ℕ) ↦ ∃ n : ℕ, ∀ s ∈ dec G, n ≤ s.length →
-    ¬ Big (dec G) s → s ++ [lab (ptX U) s.length] ∉ dec G := by
+private theorem par_off : PAr.{u} fun G U (_ : ℕ) ↦ ∃ n : ℕ, ∀ s ∈ treeOf G, n ≤ s.length →
+    ¬ Big (treeOf G) s → s ++ [lab (ptX U) s.length] ∉ treeOf G := by
   obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → Seq → Prop, PAr.{u} Q ∧
-    ∀ G U s, Big (dec G) s ↔ Q G U s := ⟨_, par_big, fun _ _ _ ↦ Iff.rfl⟩
+    ∀ G U s, Big (treeOf G) s ↔ Q G U s := ⟨_, par_big, fun _ _ _ ↦ Iff.rfl⟩
   obtain ⟨Q', hQ', h'⟩ : ∃ Q : Set ℕ → Set ℕ → Str → Prop, PAr.{u} Q ∧
     ∀ G U s, Pre (row U 2) s ↔ Q G U s := ⟨_, par_pre 2, fun _ _ _ ↦ Iff.rfl⟩
   refine PAr.of_iff (R := fun G U (_ : ℕ) ↦ ∃ n : ℕ, ∀ s : Seq, encode s ∈ G → n ≤ s.length →
@@ -155,10 +153,10 @@ private theorem par_off : PAr.{u} fun G U (_ : ℕ) ↦ ∃ n : ℕ, ∀ s ∈ d
       rfl
   parith [hQ, hQ', primrec_len]
 
-private theorem par_on : PAr.{u} fun G U (_ : ℕ) ↦ ∃ n : ℕ, ∀ s ∈ dec G, n ≤ s.length →
-    Big (dec G) s → s ++ [lab (ptX U) s.length] ∈ dec G := by
+private theorem par_on : PAr.{u} fun G U (_ : ℕ) ↦ ∃ n : ℕ, ∀ s ∈ treeOf G, n ≤ s.length →
+    Big (treeOf G) s → s ++ [lab (ptX U) s.length] ∈ treeOf G := by
   obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → Seq → Prop, PAr.{u} Q ∧
-    ∀ G U s, Big (dec G) s ↔ Q G U s := ⟨_, par_big, fun _ _ _ ↦ Iff.rfl⟩
+    ∀ G U s, Big (treeOf G) s ↔ Q G U s := ⟨_, par_big, fun _ _ _ ↦ Iff.rfl⟩
   obtain ⟨Q', hQ', h'⟩ : ∃ Q : Set ℕ → Set ℕ → Str → Prop, PAr.{u} Q ∧
     ∀ G U s, Pre (row U 2) s ↔ Q G U s := ⟨_, par_pre 2, fun _ _ _ ↦ Iff.rfl⟩
   refine PAr.of_iff (R := fun G U (_ : ℕ) ↦ ∃ n : ℕ, ∀ s : Seq, encode s ∈ G → n ≤ s.length →
@@ -293,11 +291,11 @@ structure Vars (V : Set ZFSet.{u}) [TransitiveModel V] (r Y : ZFSet.{u})
   real : ρ 7 = powersetIn V ZFSet.omega
 
 private theorem isCode_iff {G : Set ℕ} : (∃ T, natSet.{u} G = codeT T ∧ IsCode V U Y T) ↔
-    Core G ∧ (∃ S ∈ reals V, weight (strings S) ≠ ∞ ∧ ∃ n, Within (dec G) (strings S) n) ∧
-      ∀ l ∈ aleph1In V, (l ∉ Y → ∃ n : ℕ, ∀ s ∈ dec G, n ≤ s.length → ¬ Big (dec G) s →
-        s ++ [lab (ptX (U l)) s.length] ∉ dec G) ∧
-      (l ∈ Y → ∃ n : ℕ, ∀ s ∈ dec G, n ≤ s.length → Big (dec G) s →
-        s ++ [lab (ptX (U l)) s.length] ∈ dec G) := by
+    Core G ∧ (∃ S ∈ reals V, weight (strings S) ≠ ∞ ∧ ∃ n, Within (treeOf G) (strings S) n) ∧
+      ∀ l ∈ aleph1In V, (l ∉ Y → ∃ n : ℕ, ∀ s ∈ treeOf G, n ≤ s.length → ¬ Big (treeOf G) s →
+        s ++ [lab (ptX (U l)) s.length] ∉ treeOf G) ∧
+      (l ∈ Y → ∃ n : ℕ, ∀ s ∈ treeOf G, n ≤ s.length → Big (treeOf G) s →
+        s ++ [lab (ptX (U l)) s.length] ∈ treeOf G) := by
   have hA := arithClosed_reals (V := V)
   constructor
   · rintro ⟨T, hT, h⟩
@@ -305,10 +303,10 @@ private theorem isCode_iff {G : Set ℕ} : (∃ T, natSet.{u} G = codeT T ∧ Is
     rw [dec_code]
     refine ⟨⟨fun n ⟨s, _, h⟩ ↦ ⟨s, h⟩, ⟨_, h.root, rfl⟩, fun s v hs ↦ ?_, fun s hs ↦ ?_⟩, ?_,
       fun l hl ↦ ⟨h.off ⟨l, hl⟩, h.on ⟨l, hl⟩⟩⟩
-    · have hs' : s ++ [v] ∈ dec {n | ∃ s ∈ T, encode s = n} := hs
+    · have hs' : s ++ [v] ∈ treeOf {n | ∃ s ∈ T, encode s = n} := hs
       rw [dec_code] at hs'
       exact ⟨⟨s, (h.tree s v hs').1, rfl⟩, (h.tree s v hs').2⟩
-    · have hs' : s ∈ dec {n | ∃ s ∈ T, encode s = n} := hs
+    · have hs' : s ∈ treeOf {n | ∃ s ∈ T, encode s = n} := hs
       rw [dec_code] at hs' ⊢
       obtain ⟨t, ht, h1, h2⟩ := h.big s hs'
       exact ⟨t, ⟨t, ht, rfl⟩, h1, h2⟩
@@ -318,7 +316,7 @@ private theorem isCode_iff {G : Set ℕ} : (∃ T, natSet.{u} G = codeT T ∧ Is
         exact ⟨fun ⟨_, he, h⟩ ↦ encode_injective he ▸ h, fun h ↦ ⟨s, rfl, h⟩⟩
       exact ⟨_, image_mem hS, by rwa [he], by rwa [he]⟩
   · rintro ⟨⟨h1, h2, h3, h4⟩, ⟨S, hS, hw, hn⟩, h5⟩
-    refine ⟨dec G, congrArg natSet (Set.ext fun n ↦ ⟨fun h ↦ ?_, ?_⟩), h2, h3, h4,
+    refine ⟨treeOf G, congrArg natSet (Set.ext fun n ↦ ⟨fun h ↦ ?_, ?_⟩), h2, h3, h4,
       ⟨strings S, ⟨?_, hw⟩, hn⟩, fun l hl ↦ (h5 l.val l.property).1 hl,
       fun l hl ↦ (h5 l.val l.property).2 hl⟩
     · obtain ⟨s, rfl⟩ := h1 n h
@@ -632,5 +630,15 @@ def codeDescribed (h : IsGround V ι r U) : Iterand.Described V where
     · rintro ⟨h3, h4, h5⟩
       have hs : target (aleph1In V) c g ⊆ aleph1In V := fun _ h ↦ (ZFSet.mem_sep.mp h).1
       exact ⟨_, target_mem hI hc hg, ⟨hs, fun l hl ↦ (hi hl).symm⟩, h1.mpr h3, h2.mpr h4, h5⟩
+
+/-- Different countable ordinals give different points. -/
+theorem IsGround.points_injective {V : Set ZFSet.{u}} [TransitiveModel V] {ι r : ZFSet.{u}}
+    {U : ZFSet.{u} → Set ℕ} (h : IsGround V ι r U) : Function.Injective (points V U) := by
+  rintro ⟨a, ha⟩ ⟨b, hb⟩ he
+  have ho := isOrdinal_aleph1In (M := V)
+  rcases (ho.mem ha).mem_trichotomous (ho.mem hb) with hlt | rfl | hlt
+  · exact (h.ptX_ne hb hlt he.symm).elim
+  · rfl
+  · exact (h.ptX_ne ha hlt he).elim
 
 end TopologyByExample.Forcing.RandomGuess

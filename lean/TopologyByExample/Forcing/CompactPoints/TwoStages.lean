@@ -188,11 +188,11 @@ theorem hasFreeSequenceOver_of_chosenAt {α β γ δ : ZFSet.{u}} (hα' : α ∈
     (hS : Omits (stage hG hα').carrier (relOf p C) (famOf p C) (ultOf p C)) :
     HasFreeSequenceOver (stage hG hα').carrier (finalModel hG).carrier (relOf p C) := by
   subst hp
-  have hs1 := succ_mem hα'
-  have hs2 := succ_mem hs1
-  have hs3 := succ_mem hs2
-  have hs4 := succ_mem hs3
-  have hs5 := succ_mem hs4
+  have hs1 := insert_self_mem_aleph2In hα'
+  have hs2 := insert_self_mem_aleph2In hs1
+  have hs3 := insert_self_mem_aleph2In hs2
+  have hs4 := insert_self_mem_aleph2In hs3
+  have hs5 := insert_self_mem_aleph2In hs4
   rw [← hβ] at hs2 hs3 hs4 hs5
   rw [← hγ] at hs3 hs4 hs5
   rw [← hδ] at hs4 hs5

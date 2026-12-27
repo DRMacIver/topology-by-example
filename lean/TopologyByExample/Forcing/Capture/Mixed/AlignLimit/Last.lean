@@ -68,7 +68,7 @@ theorem law_limit (hu : s₀.Common i) (hl : Limit i) (ht : Λ.Transfer X hu.mem
   obtain ⟨hv, hv', hs, Z, hz, hz', he⟩ := duties hu hg hl hb hσ hsi hc rfl
   have hZ : (Λ.order hg).P ∩ Λ.view hg s₀.K ∈ Z :=
     (he _).mpr ⟨_, (s₀.current hg hu).points, fun _ h ↦ h, fun _ h ↦ ⟨_, h, .refl h⟩, rfl⟩
-  obtain ⟨D, hd, hm, hm'⟩ := enumerate hz hz' hZ
+  obtain ⟨D, hd, hm, hm'⟩ := exists_series hz hz' hZ
   let s : Site s₀ := ⟨i, hu, hl, G, hg, σ, hσ, hsi, hc, hv, η, hη, hco, hv', hs,
     D, hd, fun z ↦ Iff.trans ⟨by rintro ⟨n, rfl⟩; exact hm n, hm' z⟩ (he _), ht, ih⟩
   subst a

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Closure
 public import TopologyByExample.Forcing.Model.FunctionValues
 
@@ -90,7 +91,7 @@ private theorem support_bounds (hf : f ∈ M)
     intro i hi
     obtain ⟨hsm, hs, hsc⟩ := (mem_cntSubsetsIn hk).mp (apply_mem_codomain h hi)
     obtain ⟨β, hβ, hb⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hsm hs
-      (small_of_countable hsm hsc)
+      (smallIn_of_isCountableIn hsm hsc)
     exact ⟨β, hβ, fun _ _ hp ↦ apply_eq_of_mem (isFunction_of_isFunc h) hp ▸ hb⟩)
   exact ⟨b, hbm, hbf, fun i hi ↦
     hb _ _ (pair_apply_mem_of_isFunc hbf hi) _ (apply_mem_codomain h hi)
@@ -100,7 +101,7 @@ private theorem support_bounds (hf : f ∈ M)
 of size ω₂ in the model, assuming CH there. Repeated supports are allowed. -/
 theorem countable_delta_system (hCH : CHIn M) (hf : f ∈ M)
     (h : ZFSet.IsFunc (aleph2In M) (cntSubsetsIn M (aleph2In M)) f) :
-    ∃ R ∈ cntSubsetsIn M (aleph2In M), ∃ J ∈ M, J ⊆ aleph2In M ∧ ¬Small M J ∧
+    ∃ R ∈ cntSubsetsIn M (aleph2In M), ∃ J ∈ M, J ⊆ aleph2In M ∧ ¬SmallIn M J ∧
       (∀ i ∈ J, R ⊆ apply f i) ∧ ∀ i ∈ J, ∀ j ∈ J, i ≠ j → apply f i ∩ apply f j = R := by
   let κ := aleph2In M
   have hk : κ ∈ M := aleph2In_mem

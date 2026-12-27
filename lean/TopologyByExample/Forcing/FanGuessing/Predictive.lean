@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.FanGuessing.Iteration
@@ -56,10 +57,10 @@ structure PredictiveExtension (V N : Set ZFSet.{u}) [TransitiveModel V] [Transit
   predicts : ∀ Y ∈ V, HasInjectionIn V Y (aleph1In V) → ∀ F ∈ N, ∀ K : Relation.{u},
     IsFirstOrder K → ∀ ps : List ZFSet.{u}, (∀ p ∈ ps, p ∈ V) →
     (∀ δ ∈ aleph1In V, δ ≠ ∅ → ∀ t ∈ N, ZFSet.IsFunc δ (aleph1In V) t → ∀ a ∈ N, a ⊆ δ →
-      ∀ b ∈ N, b ⊆ δ → ∃ ζ ∈ aleph1In V, K N δ t (section_ F Y t) a b ζ (envOfList ps)) →
+      ∀ b ∈ N, b ⊆ δ → ∃ ζ ∈ aleph1In V, K N δ t (sectionIn F Y t) a b ζ (envOfList ps)) →
     ∃ T ∈ N, ZFSet.IsFunc (aleph1In V) (aleph1In V) T ∧ ∀ f ∈ N, ∀ x ∈ N, ∀ E ∈ N,
       PureDelta0.ClubAt (aleph1In V) E → ∃ δ ∈ E, δ ≠ ∅ ∧ ∃ ζ, ZFSet.pair δ ζ ∈ T ∧
-        K N δ (restrict T δ) (section_ F Y (restrict T δ)) (f ∩ δ) (x ∩ δ) ζ (envOfList ps)
+        K N δ (restrict T δ) (sectionIn F Y (restrict T δ)) (f ∩ δ) (x ∩ δ) ζ (envOfList ps)
 
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
 
@@ -81,7 +82,7 @@ theorem PredictiveExtension.fanGuessingIn (h : PredictiveExtension V N) : FanGue
       rcases hp with rfl | rfl | rfl | rfl
       exacts [hw, hoV, hAC.left_mem, hAC.right_mem])
     fun δ hδ _ t ht htf a ha _ b hb _ ↦ by
-      have hq : section_ F (codeSet V) t ∈ N :=
+      have hq : sectionIn F (codeSet V) t ∈ N :=
         sep_mem_of_definable (by zfdef) (h.subset codeSet_mem)
       exact exists_correct h.subset h.aleph1 h.localizes h.ground hAC hδ ht htf hq ha hb
   refine ⟨comp A T, comp_mem hAN hTN, comp C T, comp_mem hCN hTN, isGuess_comp h.subset hAC hTf,

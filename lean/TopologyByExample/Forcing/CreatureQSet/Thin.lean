@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Mix
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Model.FunctionValues
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Model.Sections
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
@@ -358,31 +359,31 @@ theorem IsCond.exists_mixture (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
     (hΦs : Φ ⊆ ZFSet.prod (powersetIn V (aleph1In M)) (ZFSet.prod p ZFSet.omega))
     (hΦl : ∀ b t d, ZFSet.pair b (ZFSet.pair t d) ∈ Φ → l ≤ lh t)
     (hO : ∀ {b t}, b ∈ powersetIn V (aleph1In M) → t ∈ p → l ≤ lh t →
-      ThinAt D 𝓗 T Y p a n₀ b t (sec (sec Φ b) t)) {B : ZFSet.{u}} (hB : B ∈ V)
+      ThinAt D 𝓗 T Y p a n₀ b t (sectionOf (sectionOf Φ b) t)) {B : ZFSet.{u}} (hB : B ∈ V)
     (hBi : ∀ n, ∃ k, n ≤ k ∧ zfNat k ∈ B) :
     ∃ q ∈ V, D.IsCond T Y q ∧ q ⊆ p ∧ (∀ t ∈ p, lh t ≤ l → t ∈ q) ∧
       ∃ ℓ : ℕ → ℕ, StrictMono ℓ ∧ ℓ 0 = l ∧ (∀ n, zfNat (ℓ (n + 1)) ∈ B) ∧
         ∀ n, ∃ b ∈ powersetIn V (aleph1In M), ∀ t ∈ q, ℓ n ≤ lh t → lh t < ℓ (n + 1) →
-          lab q t = sec (sec Φ b) t := by
+          lab q t = sectionOf (sectionOf Φ b) t := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have h1V : aleph1In M ∈ V := hMV aleph1In_mem
   have hx := hMV D.family.mem
   have hpt := hp.tree
   let A := powersetIn V (aleph1In M)
   have hAV : A ∈ V := powersetIn_mem h1V
-  let O (b t : ZFSet.{u}) := sec (sec Φ b) t
-  let S (b : ZFSet.{u}) := sec Φ b
-  have hSV {b} (hb : b ∈ V) : S b ∈ V := sec_mem hΦ hb
+  let O (b t : ZFSet.{u}) := sectionOf (sectionOf Φ b) t
+  let S (b : ZFSet.{u}) := sectionOf Φ b
+  have hSV {b} (hb : b ∈ V) : S b ∈ V := sectionOf_mem hΦ hb
   have hSp {b z : ZFSet.{u}} (hz : z ∈ S b) : ∃ t ∈ p, ∃ d ∈ ZFSet.omega.{u}, z = ZFSet.pair t d ∧
       ZFSet.pair b (ZFSet.pair t d) ∈ Φ := by
-    have hz := mem_sec.mp hz
+    have hz := mem_sectionOf.mp hz
     obtain ⟨t, ht, d, hd, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hΦs hz)).2
     exact ⟨t, ht, d, hd, rfl, hz⟩
   have hS {b t : ZFSet.{u}} (_ : b ∈ A) (d : ℕ) : ZFSet.pair t (zfNat d) ∈ S b ↔
       t ∈ p ∧ l ≤ lh t ∧ d ∈ nums (O b t) := by
-    have he : d ∈ nums (O b t) ↔ ZFSet.pair t (zfNat d) ∈ S b := mem_sec
-    refine ⟨fun h ↦ ⟨?_, hΦl b t _ (mem_sec.mp h), he.mpr h⟩, fun h ↦ he.mp h.2.2⟩
-    exact (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hΦs (mem_sec.mp h))).2).1
+    have he : d ∈ nums (O b t) ↔ ZFSet.pair t (zfNat d) ∈ S b := mem_sectionOf
+    refine ⟨fun h ↦ ⟨?_, hΦl b t _ (mem_sectionOf.mp h), he.mpr h⟩, fun h ↦ he.mp h.2.2⟩
+    exact (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hΦs (mem_sectionOf.mp h))).2).1
   have h0V : (∅ : ZFSet.{u}) ∈ V := empty_mem V
   have hs0 : ({∅} : ZFSet.{u}) ∈ V := singleton_empty_mem
   have hSl {b t : ZFSet.{u}} (hb : b ∈ A) (i : ℕ) (hne : (labels (single (S b)) i t).Nonempty) :
@@ -416,7 +417,7 @@ theorem IsCond.exists_mixture (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
         obtain ⟨t, ht, d, hd, rfl, h⟩ := hSp hz
         exact ⟨t, ht, d, hd, ZFSet.mem_singleton.mp ho ▸ rfl, h⟩
       · rintro ⟨t, ht, d, hd, rfl, h⟩
-        exact ⟨_, ZFSet.mem_singleton.mpr rfl, _, mem_sec.mpr h, rfl⟩
+        exact ⟨_, ZFSet.mem_singleton.mpr rfl, _, mem_sectionOf.mpr h, rfl⟩
     constructor
     · rintro ⟨K, hKV', hKi, h⟩
       have : K = single (S b) := ZFSet.ext fun y ↦
@@ -451,8 +452,8 @@ theorem IsCond.exists_mixture (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
       z = ZFSet.pair t d ∧ ZFSet.pair b (ZFSet.pair t d) ∈ Φ)
     ZFSet.omega (ZFSet.prod p ZFSet.omega)
   have hH : H ∈ V := pairSep_mem (by zfdef) hω (prod_mem hpV hω)
-  have hHs (n : ℕ) : sec H (zfNat n) = S (b n) := by
-    refine ZFSet.ext fun z ↦ mem_sec.trans ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
+  have hHs (n : ℕ) : sectionOf H (zfNat n) = S (b n) := by
+    refine ZFSet.ext fun z ↦ mem_sectionOf.trans ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
     · obtain ⟨_, -, _, -, he', b', hb', h3, h4, t, ht, d, hd, rfl, h5⟩ := ZFSet.mem_pairSep.mp hz
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
       have : b' = b n := ZFSet.ext fun α ↦ ⟨fun hα ↦ by
@@ -461,14 +462,14 @@ theorem IsCond.exists_mixture (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
         fun hα ↦ by
           obtain ⟨hα, i, hi, hiα⟩ := ZFSet.mem_sep.mp hα
           exact h4 i hi α hα hiα⟩
-      exact mem_sec.mpr (this ▸ h5)
+      exact mem_sectionOf.mpr (this ▸ h5)
     · obtain ⟨t, ht, d, hd, rfl, h5⟩ := hSp hz
       exact ZFSet.mem_pairSep.mpr ⟨_, zfNat_mem_omega n, _, ZFSet.pair_mem_prod.mpr ⟨ht, hd⟩, rfl,
         b n, hbA n, fun α hα ↦ (ZFSet.mem_sep.mp hα).2,
         fun i hi α hα hiα ↦ ZFSet.mem_sep.mpr ⟨hα, i, hi, hiα⟩, t, ht, d, hd, rfl, h5⟩
   have hHl (n : ℕ) (t : ZFSet.{u}) (d : ℕ) :
       d ∈ labels H n t ↔ t ∈ p ∧ l ≤ lh t ∧ d ∈ nums (O (b n) t) := by
-    rw [← hS (hbA n), ← hHs, mem_sec]
+    rw [← hS (hbA n), ← hHs, mem_sectionOf]
     rfl
   have hHe (n : ℕ) {t : ZFSet.{u}} (ht : t ∈ p) (hl : l ≤ lh t) :
       labels H n t = nums (O (b n) t) :=
@@ -500,7 +501,7 @@ theorem IsCond.exists_mixture (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
   have hef' : ZFSet.IsFunc ZFSet.omega (aleph1In M) e := isFunc_mono_right hef hδs
   have hmiss (n : ℕ) (α : ZFSet.{u}) (hα : α ∈ aleph1In M) (hδα : δ ⊆ α) :
       ∀ᶠ j : ℕ in Filter.atTop,
-        Misses D.x α (D.fixedValues T (single (sec H (zfNat n)))) (zfNat j) := by
+        Misses D.x α (D.fixedValues T (single (sectionOf H (zfNat n)))) (zfNat j) := by
     obtain ⟨ξ, hξ, hξb⟩ := hδc _ (hbA n) (hbf n) (hbδ n)
     obtain ⟨_, -, _, -, he', hQb⟩ := ZFSet.mem_pairSep.mp hξb
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
@@ -575,12 +576,12 @@ theorem IsCond.exists_thin (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
     rw [dom_eq (hpt.seq ht), zfNat_subset_iff] at hl
     exact ⟨hb, ht, hl, hd, (hOP hb ht).mp h⟩
   have hO {b t : ZFSet.{u}} (hb : b ∈ A) (ht : t ∈ p) (hl : l ≤ lh t) :
-      ThinAt D 𝓗 T Y p a n₀ b t (sec (sec Ψ b) t) := by
+      ThinAt D 𝓗 T Y p a n₀ b t (sectionOf (sectionOf Ψ b) t) := by
     have h := (thinOn_iff hpt ht).mp
       (hΦs _ (ZFSet.pair_mem_prod.mpr ⟨hb, ht⟩) b hb t ht rfl
         (dom_eq (hpt.seq ht) ▸ zfNat_subset_iff.mpr hl))
-    have he : sec (sec Ψ b) t = apply Φ (ZFSet.pair b t) := ZFSet.ext fun d ↦
-      mem_sec.trans (mem_sec.trans (hΨ.trans ⟨fun h ↦ h.2.2.2.2,
+    have he : sectionOf (sectionOf Ψ b) t = apply Φ (ZFSet.pair b t) := ZFSet.ext fun d ↦
+      mem_sectionOf.trans (mem_sectionOf.trans (hΨ.trans ⟨fun h ↦ h.2.2.2.2,
         fun hd ↦ ⟨hb, ht, hl, (ZFSet.mem_sep.mp (h.sub hd)).1, hd⟩⟩))
     exact he ▸ h
   obtain ⟨q, hqV, hq, hqp, hql, ℓ, hℓ, hℓ0, -, hℓq⟩ := hp.exists_mixture (l := l) (n₀ := n₀) hv hMV

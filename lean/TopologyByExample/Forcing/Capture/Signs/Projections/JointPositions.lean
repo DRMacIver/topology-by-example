@@ -75,7 +75,7 @@ theorem joint_positions {G : ZFSet.{u} → ZFSet.{u} → ℕ → ℕ}
     (hv : Array m.space m.tests v) (h : m.Fn fun w _ ↦ G (unpack w).1 (unpack w).2) :
     ∃ f ∈ arraysOn m.space m.tests m.space, ∀ t ∈ m.space, ∀ z ∈ m.space, ∀ j,
       atLetter f (joinArg t j) z = seq v t (G t z j) := by
-  obtain ⟨R, hr, he⟩ := Arith.eval h m.blank
+  obtain ⟨R, hr, he⟩ := Arith.eval h m.visible_zero
   have a := m.alg
   have hω := m.naturals
   let P x z y := ∃ i ∈ ZFSet.omega,

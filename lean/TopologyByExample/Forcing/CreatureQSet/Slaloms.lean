@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Trees
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Different.Reflect
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Set.Card.Arithmetic
@@ -209,12 +210,12 @@ theorem definable_fixedValues (hMV : M ⊆ V) (hT : T ∈ V) :
 
 /-- For countably many sequences of assignments the exceptions are bounded uniformly. -/
 theorem exists_dominating (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hK : K ∈ V)
-    {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In M) (hKt : ∀ m : ℕ, D.Tame T (sec K (zfNat m)))
+    {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In M) (hKt : ∀ m : ℕ, D.Tame T (sectionOf K (zfNat m)))
     (h : ∀ m : ℕ, ∀ l ∈ aleph1In M, δ ⊆ l →
-      ∀ᶠ j : ℕ in Filter.atTop, Misses D.x l (D.fixedValues T (sec K (zfNat m))) (zfNat j)) :
+      ∀ᶠ j : ℕ in Filter.atTop, Misses D.x l (D.fixedValues T (sectionOf K (zfNat m))) (zfNat j)) :
     ∃ g ∈ V, ZFSet.IsFunc ZFSet.omega ZFSet.omega g ∧ ∀ l ∈ aleph1In M, δ ⊆ l →
       ∀ᶠ m : ℕ in Filter.atTop, ∀ b, ZFSet.pair (zfNat m) (zfNat b) ∈ g → ∀ j, b ≤ j →
-        D.Free T (sec K (zfNat m)) l j := by
+        D.Free T (sectionOf K (zfNat m)) l j := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hF := hMV D.full_mem
   have hE := hMV D.E_mem
@@ -224,19 +225,20 @@ theorem exists_dominating (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hK : 
   let S := ZFSet.pairSep (fun m z ↦ ∃ K' ∈ V, (∀ y ∈ V, y ∈ K' ↔ ZFSet.pair m y ∈ K) ∧
     z ∈ D.fixedValues T K') ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega)
   have hS : S ∈ V := pairSep_mem (by zfdef [hR]) hω (prod_mem hω hω)
-  have hsec (m : ℕ) : sec K (zfNat m) ∈ V := sec_mem hK (zfNat_mem m)
-  have hpart (m : ℕ) : part S (zfNat m) = D.fixedValues T (sec K (zfNat m)) := by
+  have hsec (m : ℕ) : sectionOf K (zfNat m) ∈ V := sectionOf_mem hK (zfNat_mem m)
+  have hpart (m : ℕ) : part S (zfNat m) = D.fixedValues T (sectionOf K (zfNat m)) := by
     refine ZFSet.ext fun z ↦ mem_part.trans ?_
     rw [ZFSet.mem_pairSep]
     constructor
     · rintro ⟨-, _, -, _, -, he, K', hK', hKi, hz⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       convert hz
-      refine ZFSet.ext fun y ↦ mem_sec.trans ⟨fun hy ↦ ?_, fun hy ↦ (hKi y (trans hK' hy)).mp hy⟩
-      exact (hKi y (trans (hsec m) (mem_sec.mpr hy))).mpr hy
+      refine ZFSet.ext fun y ↦
+        mem_sectionOf.trans ⟨fun hy ↦ ?_, fun hy ↦ (hKi y (trans hK' hy)).mp hy⟩
+      exact (hKi y (trans (hsec m) (mem_sectionOf.mpr hy))).mpr hy
     · intro hz
       have hz' : z ∈ ZFSet.prod ZFSet.omega ZFSet.omega := fixedValues_sub hz
-      exact ⟨hz', _, zfNat_mem_omega m, _, hz', rfl, _, hsec m, fun y _ ↦ mem_sec, hz⟩
+      exact ⟨hz', _, zfNat_mem_omega m, _, hz', rfl, _, hsec m, fun y _ ↦ mem_sectionOf, hz⟩
   obtain ⟨g, hg, hgf, h'⟩ := hv.avoiding.exists_uniform (s' := D.W) (d := δ) hx hS D.mul_W_le
     (fun m ↦ hpart m ▸ (hKt m).slim hMV hT (hsec m))
     (fun m l hl hδl ↦ hpart m ▸ h m l (hv.aleph1 ▸ hl) hδl) (hMV (trans aleph1In_mem hδ))

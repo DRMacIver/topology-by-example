@@ -169,18 +169,6 @@ theorem node_hered (hT : T ∈ trees V) (hx : x ∈ T) : x ∈ heredCardLtIn V (
     (prod_mem_heredCardLtIn h1 isRegularCardinalIn_aleph1In omega_mem_aleph1In
       (ordinal_mem_heredCardLtIn h1 hc hα) (ordinal_mem_heredCardLtIn h1 hc h2)) hf.1
 
-/-- Elements of a submodel with the same elements in the submodel are equal. -/
-theorem eq_of_model {K : ZFSet.{u}} (hK : Model V θ K) (hA : A ∈ K) (hB : B ∈ K)
-    (h : ∀ x ∈ K, x ∈ A ↔ x ∈ B) : A = B := by
-  have hsub {A B : ZFSet.{u}} (hA : A ∈ K) (hB : B ∈ K) (hAB : ∀ x ∈ K, x ∈ A → x ∈ B) :
-      A ⊆ B := fun x hx ↦ by
-    by_contra hn
-    obtain ⟨y, hy, hyA, hyB⟩ := hK.witness hA (P := fun x ↦ x ∉ B)
-      (PureDelta0.mem 0 1).not [B] (by simpa using hB) (fun _ _ ↦ Iff.rfl) ⟨x, hx, hn⟩
-    exact hyB (hAB y hy hyA)
-  exact ZFSet.ext fun x ↦ ⟨fun hx ↦ hsub hA hB (fun y hy ↦ (h y hy).mp) hx,
-    fun hx ↦ hsub hB hA (fun y hy ↦ (h y hy).mpr) hx⟩
-
 section
 variable (H : IsoPair V θ K₁ K₂ h)
 include H
@@ -190,7 +178,8 @@ theorem map_nodes_of_iff (hC : ∀ c, c ∈ nodes V ↔ ∃ p ∈ C, ∃ a F, p 
     ∃ Z ∈ F, ∃ z ∈ Z, ∃ β s, z = ZFSet.pair β s ∧ c ∈ s) (hCK : C ∈ K₁) (hh : apply h C = C) :
     apply h (nodes V) = nodes V := by
   have hn := model_nodes_mem_of_iff H.model₁ hCK hC
-  refine eq_of_model H.model₂ (H.image hn) (model_nodes_mem_of_iff H.model₂ (hh ▸ H.image hCK) hC)
+  refine Model.eq_of_forall_mem_iff H.model₂ (H.image hn)
+    (model_nodes_mem_of_iff H.model₂ (hh ▸ H.image hCK) hC)
     fun y hy ↦ ?_
   obtain ⟨x, hx, rfl⟩ := H.preimage hy
   rw [← H.mem_iff hx hn, hC, hC]
@@ -206,7 +195,8 @@ theorem map_nodes (hP : conds V ∈ K₁) (hh : apply h (conds V) = conds V) :
 /-- The isomorphism fixes `ω₁`. -/
 theorem map_aleph1 (hx : x ∈ K₁) : apply h (aleph1In V) = aleph1In V := by
   have h1 := H.model₁.aleph1 hx
-  refine eq_of_model H.model₂ (H.image h1) (H.model₂.aleph1 (H.image hx)) fun y hy ↦ ?_
+  refine Model.eq_of_forall_mem_iff H.model₂ (H.image h1) (H.model₂.aleph1 (H.image hx)) fun y hy ↦
+    ?_
   have hh {ξ} (h : ξ ∈ aleph1In V) :=
     ordinal_mem_heredCardLtIn (M := V) aleph1In_mem isCardinalIn_aleph1In h
   constructor
@@ -259,7 +249,8 @@ private theorem map_fin (hs : s ∈ fins V) (hsK : s ∈ K₁) : apply h s ∈ f
 theorem map_fins : apply h (fins V) = fins V := by
   have hfK := model_finSubsets_mem H.model₁ hP
   have hP₂ : nodes V ∈ K₂ := hh ▸ H.image hP
-  refine eq_of_model H.model₂ (H.image hfK) (model_finSubsets_mem H.model₂ hP₂) fun y hy ↦ ?_
+  refine Model.eq_of_forall_mem_iff H.model₂ (H.image hfK) (model_finSubsets_mem H.model₂ hP₂)
+    fun y hy ↦ ?_
   constructor
   · intro hs
     obtain ⟨s, hs', rfl⟩ := H.preimage hy
@@ -275,7 +266,7 @@ omit hP hh in
 /-- A tree of the first submodel which is the image of a tree of the first submodel is fixed. -/
 theorem tree_eq (hT : T ∈ trees V) (hTK : T ∈ K₁) (hS : S ∈ trees V) (hSK : S ∈ K₁)
     (he : T = apply h S) : S = T :=
-  eq_of_model H.model₁ hSK hTK fun y hy ↦
+  Model.eq_of_forall_mem_iff H.model₁ hSK hTK fun y hy ↦
     ⟨fun hyS ↦ he ▸ H.fix hy (node_hered hS hyS) ▸ (H.mem_iff hy hSK).mp hyS,
       fun hyT ↦ (H.mem_iff hy hSK).mpr (by rwa [H.fix hy (node_hered hT hyT), ← he])⟩
 

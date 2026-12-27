@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # A forcing axiom in the last model
@@ -365,5 +366,20 @@ theorem Book.Ready.exists_filter {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}}
   refine ⟨_, hHm _ (ZFSet.mem_sep.mpr ⟨hξ, q, (mem_genericSet hG.subset).mpr hq.1,
     (dom_apply hα1 hq.2 hqd).2⟩), ?_⟩
   rwa [apply_eq_of_mem hff h2]
+
+/-- A Souslin tree settles countably many questions. -/
+theorem settlingPoset_souslinTree {N : Set ZFSet.{u}} [TransitiveModel N] {T I : ZFSet.{u}}
+    (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) (hI : I ∈ N) (hc : IsCountableIn N I) :
+    SettlingPoset I (souslinTreePoset T hTN hT) := by
+  intro E hE hm p hp
+  have hle (s t : ZFSet.{u}) := souslinTreePoset_le_iff hTN hT (s := s) (t := t)
+  have hP : Definable2 N (fun i x ↦ ZFSet.pair x i ∈ E) :=
+    ((PureDelta0.pair_mem 1 0 2).toDefinable2 (M := N) [E] (by simp [hE])).of_iff
+      fun _ _ ↦ Iff.rfl
+  obtain ⟨x, hx, hpx, h⟩ := hT.exists_settling hTN hI hc hP
+    (fun i hi y hy z hz hyz h ↦ hm z y ((hle z y).mpr ⟨hz, hy, hyz⟩) i hi h) hp
+  refine ⟨x, (hle x p).mpr ⟨hx, hp, hpx⟩, fun i hi ↦ (h i hi).imp id fun h r hr ↦ ?_⟩
+  obtain ⟨hr, -, hxr⟩ := (hle r x).mp hr
+  exact h r hr hxr
 
 end TopologyByExample.Forcing

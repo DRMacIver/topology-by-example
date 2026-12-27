@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Combine
 public import TopologyByExample.Forcing.MeasuredQSet.Thread
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # The choice of the first stage
@@ -52,8 +53,8 @@ theorem free_of_goodR (hN : ArithModel V θ N) (hg : GoodR (valueTests V y W δ)
   obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun i m n ↦ ∃ s : Test, encode s = n ∧
     A ((i, m), s)) (by arith h𝒩 [hA])
   simp only [← hAi] at hφi
-  have hgr := prod_mem_submodel hN.model hω hω
-  have hgN := sep_mem_model hN.model (prod_mem_submodel hN.model hgr hω) (R := fun z ↦
+  have hgr := PPointLimit.Model.prod_mem hN.model hω hω
+  have hgN := sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hgr hω) (R := fun z ↦
     ∃ i ∈ ZFSet.omega.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u},
       ∃ x ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega, x = ZFSet.pair i m ∧ z = ZFSet.pair x n ∧
         ZFSet.pair i (ZFSet.pair m n) ∈ φ) (by bdef hne)
@@ -76,7 +77,7 @@ theorem free_of_goodR (hN : ArithModel V θ N) (hg : GoodR (valueTests V y W δ)
       have h1 := ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega.{u} i, zfNat_mem_omega.{u} m⟩
       exact ⟨ZFSet.pair_mem_prod.mpr ⟨h1, zfNat_mem_omega _⟩, _, zfNat_mem_omega i, _,
         zfNat_mem_omega m, _, zfNat_mem_omega _, _, h1, rfl, rfl, (hφi _ _ _).mpr ⟨_, rfl, rfl⟩⟩
-  have hf : ZFSet.IsFunc grid (valueTests V y W δ).A g := by
+  have hf : ZFSet.IsFunc natPairs (valueTests V y W δ).A g := by
     refine ⟨fun z hz ↦ ?_, fun x hx ↦ ?_⟩
     · obtain ⟨-, i, hi, m, hm, n, -, _, h1, rfl, rfl, -⟩ := ZFSet.mem_sep.mp hz
       obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
@@ -98,7 +99,7 @@ theorem free_of_goodR (hN : ArithModel V θ N) (hg : GoodR (valueTests V y W δ)
 /-- **The choice of the first stage.** -/
 theorem exists_first (h : Setting D V T Y H θ N l) (hfix : ∀ i, D.sys.fix i ≤ patt i)
     (hfree : Free (reals N) y W)
-    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) grid testCodes Λ Γ) (hΓN : Γ ∈ N)
+    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) natPairs testCodes Λ Γ) (hΓN : Γ ∈ N)
     (hR : Rated rates Λ) (hr : r ∈ N) (hrf : ZFSet.IsFunc ZFSet.omega (D.conds V T Y) r) (c : ℕ) :
     ∃ (j : ℕ) (s : ZFSet.{u}) (Z : Set ℕ) (E : ℕ) (w : List ℕ), s ∈ D.conds V T Y ∧
       s ⊆ apply r (zfNat j) ∧

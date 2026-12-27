@@ -254,7 +254,7 @@ theorem BookModel.stepEstimate (b : BookModel hj s L a)
   have hsafe' : HasCCC _ J.prev.poset := (s.localizing.cut J.prev hsub).here.ccc
   have hfJ := b.stage hii he J
   have hfI := b.stage hi' hsub J.prev
-  obtain ⟨g, hgK, hgt⟩ := hm.value hK.empty (a.ground_sub hi') hij
+  obtain ⟨g, hgK, hgt⟩ := hm.value hK.empty (a.ground hi') hij
   have hsound := (P.segment J.prev J hi hi₁ (subset_insert_self i) he).sound
   have hpat := (P.segment J.prev J hi hi₁ (subset_insert_self i) he).pattern
   have hgs := hts hgt
@@ -267,15 +267,15 @@ theorem BookModel.stepEstimate (b : BookModel hj s L a)
   let D' := B'.coneBasis hy hQ' hgi
   have hcodes := (R.projected _ J (ZFSet.empty_subset _) (hDk _ hi₁)
     (L.plan.projection J J₀ (ZFSet.empty_subset _) (hDk _ hi₁) hk)).output
-  have hAK : apply R.bases (insert i i) ∈ a.K := hK.lookup hbases (a.ground_sub hii)
-  have hFK : apply R.exams (insert i i) ∈ a.K := hK.lookup hexams (a.ground_sub hii)
-  obtain ⟨A', hA', F', hF', hc', hev⟩ := hm.freeze_exam (a.ground_sub hii) hfJ.points hfJ.order
+  have hAK : apply R.bases (insert i i) ∈ a.K := hK.lookup hbases (a.ground hii)
+  have hFK : apply R.exams (insert i i) ∈ a.K := hK.lookup hexams (a.ground hii)
+  obtain ⟨A', hA', F', hF', hc', hev⟩ := hm.freeze_exam (a.ground hii) hfJ.points hfJ.order
     hsafe hsound L.steps.base L.steps.sections b.space hcodes hAK hFK
   have hcQ := B'.pull_exam hy hQ' hc' L.steps.base L.steps.sections hr.here.sections
   have hXK := (hK.unpair (hK.unpair (hK.unpair (htab ▸ hK.lookup b.table
-    (a.ground_sub hi'))).2).2).2
+    (a.ground hi'))).2).2).2
   have hpull {E} (hE : E ∈ a.K) := B'.pull_mem hy hQ' hfJ hfI a.hK.countable hsafe'
-    hr.forcing (a.ground_sub hi') hXK a.entries_mem b.space hE
+    hr.forcing (a.ground hi') hXK a.entries_mem b.space hE
   have hpA := hpull hA'
   have hpF := hpull hF'
   have hTi : apply L.Y i = stagePool c.S c.spec.w e i :=
@@ -288,7 +288,7 @@ theorem BookModel.stepEstimate (b : BookModel hj s L a)
   rw [← hTi, ← hTii] at hres
   have hlaw := sc.law g hg1
   rw [← hTi, ← hTii] at hlaw
-  have ht₀ := hK.inside (hK.lookup b.alphabets (a.ground_sub hii))
+  have ht₀ := hK.inside (hK.lookup b.alphabets (a.ground hii))
   have hgp := hsel.guidedProjection hy hQ' hsound hpat ht₀ hgi hgs D' hlaw p
   have htend := B'.tendsto_assigned hy hQ' hsound hpat
     (P.segment J.prev J hi hi₁ (subset_insert_self i) he).answers hgi hgs D'

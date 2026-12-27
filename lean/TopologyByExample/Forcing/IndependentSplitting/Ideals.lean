@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.IndependentSplitting.Cohen
 public import TopologyByExample.Forcing.IndependentSplitting.LaverPrikry
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.TowerQSet.Poset
 
 /-!
@@ -54,13 +55,6 @@ theorem mem_smallIdeal {X : ZFSet.{u}} : X ∈ smallIdeal N B S ↔
       ∀ D ∈ powersetIn N ZFSet.omega.{u}, Often (· ∈ D) → D ⊆ X → Caught B S D :=
   ZFSet.mem_sep.trans (and_congr_left fun _ ↦ mem_powersetIn omega_mem)
 
-theorem sec_mem {φ w : ZFSet.{u}} (hφ : φ ∈ N) (hw : w ∈ FS.{u}) : sec φ w ∈ N := by
-  have hwN := trans (FS_mem (N := N)) hw
-  exact sep_mem_of_definable (by tvdef) omega_mem
-
-theorem mem_sec {φ w k : ZFSet.{u}} : k ∈ sec φ w ↔ k ∈ ZFSet.omega.{u} ∧ ZFSet.pair w k ∈ φ :=
-  ZFSet.mem_sep
-
 theorem isAssignments_dual (hU : U ∈ N) (hne : ∃ D, D ∈ U) (hω : ∀ D ∈ U, D ⊆ ZFSet.omega)
     (hd : ∀ D ∈ U, ∀ D' ∈ U, ∃ E ∈ U, E ⊆ D ∧ E ⊆ D') :
     IsAssignments N (dualIdeal N U) (Tower.dual N U) where
@@ -71,9 +65,9 @@ theorem isAssignments_dual (hU : U ∈ N) (hne : ∃ D, D ∈ U) (hω : ∀ D �
   mem_iff φ := by
     refine Tower.mem_dual.trans (and_congr_right fun hφ ↦ and_congr_right fun _ ↦
       forall₂_congr fun w hw ↦ ?_)
-    rw [mem_dualIdeal, and_iff_right ⟨sec_mem hφ hw, ZFSet.sep_subset⟩]
+    rw [mem_dualIdeal, and_iff_right ⟨natSection_mem hφ (trans FS_mem hw), ZFSet.sep_subset⟩]
     exact exists_congr fun D ↦ and_congr_right fun hD ↦ forall₂_congr fun k hk ↦
-      not_congr (mem_sec.trans (and_iff_right (hω D hD hk))).symm
+      not_congr (mem_natSection.trans (and_iff_right (hω D hD hk))).symm
   down X hX Z hZ h := by
     obtain ⟨⟨-, h1⟩, D, hD, h2⟩ := mem_dualIdeal.mp hX
     exact mem_dualIdeal.mpr ⟨⟨hZ, h.trans h1⟩, D, hD, fun k hk hkZ ↦ h2 k hk (h hkZ)⟩
@@ -140,9 +134,9 @@ theorem isAssignments_small (hB : B ∈ N) (hS : S ∈ N) :
     refine ZFSet.mem_sep.trans ?_
     rw [mem_powersetIn (prod_mem FS_mem omega_mem), and_assoc]
     refine and_congr_right fun hφ ↦ and_congr_right fun _ ↦ forall₂_congr fun w hw ↦ ?_
-    rw [mem_smallIdeal, and_iff_right ⟨sec_mem hφ hw, ZFSet.sep_subset⟩]
+    rw [mem_smallIdeal, and_iff_right ⟨natSection_mem hφ (trans FS_mem hw), ZFSet.sep_subset⟩]
     refine forall₂_congr fun D hD ↦ imp_congr_right fun _ ↦ imp_congr_left ?_
-    exact forall₂_congr fun k hk ↦ (mem_sec.trans (and_iff_right
+    exact forall₂_congr fun k hk ↦ (mem_natSection.trans (and_iff_right
       (((mem_powersetIn omega_mem).mp hD).2 hk))).symm
   down X hX Z hZ h := by
     obtain ⟨⟨-, h1⟩, h2⟩ := mem_smallIdeal.mp hX

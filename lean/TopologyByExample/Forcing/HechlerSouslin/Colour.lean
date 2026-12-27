@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # The specialising poset has countable traces

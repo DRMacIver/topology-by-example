@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.GradedFull.LateFull
 public import TopologyByExample.Forcing.GradedFull.Row
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
+public import TopologyByExample.Forcing.Logic.Assignments
 import TopologyByExample.Forcing.HitSystems.Generic
 
 /-!
@@ -46,12 +47,12 @@ theorem isFullIn_of_hits {V : Set ZFSet.{u}} [TransitiveModel V] {T B θ N L : Z
   have hω := hm.omega_mem hT
   have hE : finSets V ∈ N := TreePoset.model_finSubsets_mem hm h1
   have hC : codes V ∈ N :=
-    TreePoset.model_finSubsets_mem hm (ProperIteration.prod_mem_submodel hm h1 hω)
+    TreePoset.model_finSubsets_mem hm (Model.prod_mem hm h1 hω)
   have hH : IsTransitiveClass {z | z ∈ heredCardLtIn V θ} :=
     fun _ _ hu hv ↦ heredCardLtIn_isTransitive hm.mem hm.regular.1 _ hu hv
   obtain ⟨φ, hφ⟩ := def_bad.{u}
   let ρ := envOfList [T, aleph1In V, ZFSet.omega, codes V, finSets V]
-  have hρ : ∀ i, ρ i ∈ N := envOfList_mem hm (by simp [hT, h1, hω, hE, hC]) hT
+  have hρ : ∀ i, ρ i ∈ N := hm.envOfList_mem (by simp [hT, h1, hω, hE, hC]) ⟨_, hT⟩
   have hr {Y : ZFSet.{u}} (hY : Y ∈ heredCardLtIn V θ) := hφ _ hH (envCons Y ρ) fun i ↦ by
     cases i with
     | zero => exact hY

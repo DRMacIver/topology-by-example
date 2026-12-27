@@ -257,4 +257,27 @@ theorem objects_small (hS : S ∈ V) (hb : b ∈ V) :
         (hasInjectionIn_of_subset omega_mem hω))
       (hasInjectionIn_finSubsetsIn hW hW hc hω (hasInjectionIn_refl hW)))
 
+section Transfer
+
+variable {W : Set ZFSet.{u}} [TransitiveModel W] (h : aleph1In W = aleph1In V)
+
+include h
+
+/-- The objects depend only on `ω₁`. -/
+theorem objects_congr : objects W S b = objects V S b := by
+  unfold objects Apart
+  rw [h, finSets_congr h]
+
+/-- The first relation depends only on `ω₁`. -/
+theorem lefts_congr : lefts W S b = lefts V S b := by
+  unfold lefts
+  rw [objects_congr h, h, finSets_congr h]
+
+/-- The second relation depends only on `ω₁`. -/
+theorem rights_congr : rights W S b = rights V S b := by
+  unfold rights
+  rw [objects_congr h, h, finSets_congr h]
+
+end Transfer
+
 end TopologyByExample.Forcing.CompactLSpaces

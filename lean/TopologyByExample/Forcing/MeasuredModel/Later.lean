@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.Reflect
 public import TopologyByExample.Forcing.PointKept.Cover
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.NoNewReals.NameChain
@@ -31,7 +32,6 @@ universe u
 namespace TopologyByExample.Forcing.MeasuredModel
 
 open TransitiveModel PPointLimit PartitionTight PartitionForcing RandomGuess PointKept Encodable
-open ProperIteration (prod_mem_submodel)
 
 /-- For the coded system good submodels are those whose narrow slaloms the point avoids. -/
 theorem goodR_coded_iff {W : Set ZFSet.{u}} [TransitiveModel W] {θ N : ZFSet.{u}}
@@ -97,7 +97,7 @@ private theorem works_of_covers {K : Set ZFSet.{u}} (hK : IsGeneric (P S h₀) K
     obtain ⟨a, ha⟩ := exists_values hK hsub (hm.trans hA) hAt
     obtain ⟨Γ, hΓ, hΓK⟩ := exists_genericSet hm hPN hK
     have hAK := sub_extend' hm hPN hK hA
-    have hωω := prod_mem_submodel hm'.model hω hω
+    have hωω := Model.prod_mem hm'.model hω hω
     let g := ZFSet.sep (fun y ↦ ∃ w ∈ Γ, ZFSet.pair w y ∈ A) (ZFSet.prod ZFSet.omega ZFSet.omega)
     have hgN : g ∈ genericSubmodel (P S h₀) N K := sep_mem_model hm'.model hωω (by bdef hne)
     have hgi {m : ℕ} {y : ZFSet.{u}} : ZFSet.pair (zfNat m) y ∈ g ↔ y = zfNat (a m) := by
@@ -144,7 +144,7 @@ private theorem works_of_covers {K : Set ZFSet.{u}} (hK : IsGeneric (P S h₀) K
 
 /-- The table of a constant name for the sequence of empty tests. -/
 private theorem table_empty {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) :
-    Table Q grid freeSystem.{u}.A (wide freeSystem.{u}.A (pairs (IsCoded 0)))
+    Table Q natPairs freeSystem.{u}.A (wide freeSystem.{u}.A (pairs (IsCoded 0)))
       (ZFSet.prod Q.P (triples fun _ m a ↦ encode (m, ([] : List Str)) = a)) := by
   refine ⟨fun z hz ↦ ?_, fun h hx ↦ ?_, fun h h' ↦ ?_, fun {p x a} h ↦ ?_, fun p hp x hx ↦ ?_⟩
   · obtain ⟨p, hp, y, hy, rfl⟩ := ZFSet.mem_prod.mp hz
@@ -204,7 +204,8 @@ theorem exists_later_generic (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ
   let w := wide freeSystem.{u}.A (pairs (IsCoded 0))
   have hρ : pairs.{u} (IsCoded 0) ∈ codedRates.{u} := mem_family.mpr ⟨0, rfl⟩
   have hwM : w ∈ M.carrier := wide_mem hI.A (trans codedRates_mem hρ)
-  obtain ⟨z', hz', hpack⟩ := exists_pack (V := M.carrier) (xs := [z, E, β₀, freeSystem.{u}.A, ∅,
+  obtain ⟨z', hz', hpack⟩ :=
+    exists_parameter (V := M.carrier) (xs := [z, E, β₀, freeSystem.{u}.A, ∅,
     codedRates, codedInclusions, codedIndices, g, w, primSet]) (by
       simp [hz, hEM, csIter_mem_M S h₀, hI.A, empty_mem, codedRates_mem, codedInclusions_mem,
         codedIndices_mem, hgM, hwM, primSet_mem])
@@ -270,9 +271,9 @@ theorem exists_later_generic (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ
       rated := fun e _ ↦ ⟨_, hρ, fun m a h ↦ (mem_wide.mp h).2.2.2⟩
       small_mem := hwN
       table := table_empty _
-      table_mem := prod_in hm C.has.carrier hgN
+      table_mem := Model.prod_mem hm C.has.carrier hgN
       values := table_empty _
-      values_mem := prod_in hm C₀.has.carrier hgN
+      values_mem := Model.prod_mem hm C₀.has.carrier hgN
       demand := ⟨ZFSet.empty_subset _, fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim,
         fun e he ↦ by simp [zfNat] at he⟩
       demand_mem := h0N

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Sacks.Poset
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Splitting levels of Sacks trees
@@ -142,9 +143,9 @@ theorem sacksMinSplit_mem_of_le {R T t : ZFSet.{u}} (hR : IsSacksTree M R) (hT :
       (hu.2.2.2 v (hRT hvR) htv hspT)
     exact heq ▸ hvR
 
-/-- Every splitting node of `sacksSubtree T t` extends `t`. -/
+/-- Every splitting node of `subtreeAt T t` extends `t`. -/
 theorem SacksSplit.subtree_extends {T t v : ZFSet.{u}} (hT : IsSacksTree M T) (ht : t ∈ T)
-    (hv : v ∈ sacksSubtree T t) (hsp : SacksSplit (sacksSubtree T t) v) : t ⊆ v := by
+    (hv : v ∈ subtreeAt T t) (hsp : SacksSplit (subtreeAt T t) v) : t ⊆ v := by
   obtain ⟨hvT, hvt | htv⟩ := ZFSet.mem_sep.mp hv
   · by_cases hEq : v = t
     · exact hEq ▸ fun _ hx => hx
@@ -155,7 +156,7 @@ theorem SacksSplit.subtree_extends {T t v : ZFSet.{u}} (hT : IsSacksTree M T) (h
         obtain ⟨_, _, htF⟩ := mem_finSeqs.mp (hT.2.1 ht)
         exact apply_mem_codomain htF (dom_eq_of_isFunc htF ▸ hdlt)
       have hContra : ∀ b ∈ zfNat.{u} 2, b ≠ apply t (dom v) →
-          snoc v b ∈ sacksSubtree T t → False := fun b hb hne hmem => by
+          snoc v b ∈ subtreeAt T t → False := fun b hb hne hmem => by
         have hF := finSeqs_isFunction (rndBinSeqs_subset_finSeqs
           (snoc_mem_rndBinSeqs (hT.2.1 hvT) hb))
         rcases (ZFSet.mem_sep.mp hmem).2 with hbt | htb
@@ -173,9 +174,9 @@ theorem SacksSplit.subtree_extends {T t v : ZFSet.{u}} (hT : IsSacksTree M T) (h
 
 end MinSplit
 
-/-- Minimal splitting extension in `sacksSubtree T t` agrees with that in `T` above `t`. -/
+/-- Minimal splitting extension in `subtreeAt T t` agrees with that in `T` above `t`. -/
 theorem sacksMinSplit_subtree {T t : ZFSet.{u}} (hT : IsSacksTree M T) (ht : t ∈ T) :
-    sacksMinSplit (sacksSubtree T t) ∅ = sacksMinSplit T t := by
+    sacksMinSplit (subtreeAt T t) ∅ = sacksMinSplit T t := by
   have hSub := hT.subtree ht
   have hu := sacksMinSplit_spec hT ht
   refine sacksMinSplit_eq_of hSub hSub.2.2.1 ⟨ZFSet.mem_sep.mpr ⟨hu.1, Or.inr hu.2.1⟩,

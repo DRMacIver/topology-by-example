@@ -108,7 +108,7 @@ theorem Answers.rho_opposite {I : C.Iter f i} {J : C.Iter f j} (ha : Answers I J
     (hG : IsGeneric I.augmented G) :
     Happens (C.rho f i j T (opposite J.augmented T E)) G t ↔
       ¬ Happens (C.rho f i j T E) G t := by
-  obtain ⟨K, H, hK, hH, rfl⟩ := split_generic hG
+  obtain ⟨K, H, hK, hH, rfl⟩ := Product.exists_eq_joint hG
   rw [I.happens_rho J h hK hH ht, I.happens_rho J h hK hH ht]
   have hs := pattern_of_generic (C := C) hH
   exact ⟨fun hn hw ↦ I.witness_excludes J h hK hs.fn hE hw hn,

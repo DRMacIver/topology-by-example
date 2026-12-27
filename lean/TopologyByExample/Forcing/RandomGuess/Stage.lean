@@ -318,4 +318,10 @@ theorem exists_isStage {G : Set ℕ} (hG : G ∈ reals V) : ∃ U ∈ reals V, I
     exact fun i hi s h ↦ ⟨i, le_iff.mpr hi, h⟩
   · rw [h1, h2]; exact hxG
 
+/-- The compatibility of a string with a row is arithmetic. -/
+theorem uar_pre (k : ℕ) :
+    UAr V fun _ U (c : Str) ↦ Pre (row U k) c := by
+  simp only [Pre, row, Set.mem_ofPred_eq]
+  uarith [Primrec₂.natPair]
+
 end TopologyByExample.Forcing.RandomGuess

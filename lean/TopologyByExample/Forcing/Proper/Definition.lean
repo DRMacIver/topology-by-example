@@ -82,6 +82,15 @@ def IsAxiomAWitnessIn (M : Set ZFSet.{u}) [TransitiveModel M] (poset : ForcingPo
 def IsAxiomAIn (M : Set ZFSet.{u}) [TransitiveModel M] (poset : ForcingPoset M) : Prop :=
   ∃ leSeq ∈ M, IsAxiomAWitnessIn M poset leSeq
 
+/-- Predensity below a condition is definable. -/
+theorem definable1_isPredenseBelow (P : ForcingPoset M) {D : ZFSet.{u}} (hD : D ∈ M) :
+    Definable1 M (IsPredenseBelow P D) := by
+  have ht := TransitiveModel.trans (M := M)
+  refine (Delta0Pred.ball_const ht P.P_mem
+    ((P.delta0_le 0 1).imp
+      (Delta0Pred.bex_const ht hD (P.delta0_compat 1 0)))).toDefinable.of_iff fun ρ _ ↦ ?_
+  exact ⟨fun h r hr ↦ h r hr.mem_left hr, fun h r _ hr ↦ h r hr⟩
+
 end
 
 end TopologyByExample.Forcing

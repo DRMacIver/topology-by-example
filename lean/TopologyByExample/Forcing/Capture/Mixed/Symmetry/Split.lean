@@ -104,15 +104,6 @@ theorem prep_eq_of_noNew {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveMo
       exact ⟨hsub ham, has, ⟨hac.choose, hsub hac.choose_spec.1, hac.choose_spec.2⟩, hcoh⟩
   exact ForcingPoset.ofExtension_eq_lift hsub hP_eq
 
-/-- Swap the factors of a product generic. -/
-theorem swap_prod_generic {P Q : ForcingPoset M.carrier}
-    (hG : IsGeneric (prodPoset P Q) G) :
-    let G₁ := (prodInl P Q).preimage G
-    let G₂ := (prodInr P Q).preimage G
-    ∃ hswap : IsGeneric (prodPoset Q P) (joint G₂ G₁),
-      (M.extend (prodPoset Q P) hswap).carrier = (M.extend (prodPoset P Q) hG).carrier := by
-  exact Product.swap hG
-
 /-- Split a `symPrep` generic into `G_tok` first, then `G_prep` over `M_tok`, with
 identical extension carrier and `S : System M_prep.carrier κ B false` having ccc. -/
 theorem factor_symPrep_tok_first (_hP : PowerBase M)
@@ -138,7 +129,7 @@ theorem factor_symPrep_tok_first (_hP : PowerBase M)
   let G_prep := (prodInl P₁ P₂).preimage G
   let G_tok := (prodInr P₁ P₂).preimage G
   obtain ⟨hGp₀, hGt, -⟩ := split_symPrep_generic hG
-  obtain ⟨hswap, hswap_eq⟩ := swap_prod_generic hG
+  obtain ⟨hswap, hswap_eq⟩ := Product.swap hG
   have hGp_later := second_generic hGt hGp₀ hswap
   have hje := joint_extension hGt hGp_later
   let htr_t : TransitiveModel (M.extend P₂ hGt).carrier := (M.extend P₂ hGt).model

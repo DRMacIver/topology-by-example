@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Sacks.Poset
@@ -28,18 +29,11 @@ universe u
 namespace TopologyByExample.Forcing.CaptureVertices
 
 open TransitiveModel
-open CohenSymmetry (Small)
+open CohenSymmetry (smallIn_sequences smallIn_countable_subsets)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {A B x y α : ZFSet.{u}}
 
-private theorem prod_small (ha : A ∈ V) (hb : B ∈ V) (h : Small V A) (h' : Small V B) :
-    Small V (ZFSet.prod A B) := by
-  have h1 := aleph1In_mem (M := V)
-  exact hasInjectionIn_trans (prod_mem ha hb) (prod_mem h1 h1) h1
-    (hasInjectionIn_prod_map ha hb h1 h1 h h')
-    (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
-
-private theorem sacks_small (h : CHIn V) : Small V (sacksP V) := by
+private theorem sacks_small (h : CHIn V) : SmallIn V (sacksP V) := by
   have hf := finSeqs_mem_of_mem (omega_mem (M := V))
   have hw := omega_mem (M := V)
   refine hasInjectionIn_trans sacksP_mem (powersetIn_mem hf) aleph1In_mem
@@ -50,7 +44,7 @@ private theorem sacks_small (h : CHIn V) : Small V (sacksP V) := by
   have hT := mem_sacksP.mp ht
   exact (mem_powersetIn hf).mpr ⟨hT.1, hT.subset_finSeqs⟩
 
-private theorem tuples_small (h : CHIn V) : Small V (finSeqs (sacksP V)) := by
+private theorem tuples_small (h : CHIn V) : SmallIn V (finSeqs (sacksP V)) := by
   have h1 := aleph1In_mem (M := V)
   have hf := finSeqs_mem_of_mem h1
   exact hasInjectionIn_trans (finSeqs_mem_of_mem sacksP_mem) hf h1
@@ -69,16 +63,16 @@ theorem jobs_mem : jobs V ∈ V :=
     (prod_mem (funsIn_mem omega_mem omega_mem)
       (funsIn_mem omega_mem (cntSubsetsIn_mem (finSeqs_mem_of_mem sacksP_mem))))
 
-private theorem jobs_small (h : CHIn V) : Small V (jobs V) := by
+private theorem jobs_small (h : CHIn V) : SmallIn V (jobs V) := by
   have hw := omega_mem (M := V)
   have hf := finSeqs_mem_of_mem (sacksP_mem (M := V))
   have hc := cntSubsetsIn_mem hf
-  have hs := CohenSymmetry.small_of_countable hw isCountableIn_omega
+  have hs := smallIn_of_isCountableIn hw isCountableIn_omega
   have ht := tuples_small h
-  exact prod_small (prod_mem hw hf) (prod_mem (funsIn_mem hw hw) (funsIn_mem hw hc))
-    (prod_small hw hf hs ht)
-    (prod_small (funsIn_mem hw hw) (funsIn_mem hw hc) (hs.sequences hw h)
-      ((ht.countable_subsets hf h).sequences hc h))
+  exact smallIn_prod (prod_mem hw hf) (prod_mem (funsIn_mem hw hw) (funsIn_mem hw hc))
+    (smallIn_prod hw hf hs ht)
+    (smallIn_prod (funsIn_mem hw hw) (funsIn_mem hw hc) (smallIn_sequences hs hw h)
+      (smallIn_sequences (smallIn_countable_subsets ht hf h) hc h))
 
 /-- An injection assigning distinct stages to all requests with repetition indices. -/
 structure Schedule (V : Set ZFSet.{u}) [TransitiveModel V] (A : ZFSet.{u}) where
@@ -90,8 +84,8 @@ structure Schedule (V : Set ZFSet.{u}) [TransitiveModel V] (A : ZFSet.{u}) where
 namespace Schedule
 
 /-- Repetition of each element of a set of size at most the first uncountable cardinal. -/
-theorem exists_schedule (ha : A ∈ V) (h : Small V A) : Nonempty (Schedule V A) := by
-  obtain ⟨f, hf, h⟩ := prod_small ha aleph1In_mem h (hasInjectionIn_refl aleph1In_mem)
+theorem exists_schedule (ha : A ∈ V) (h : SmallIn V A) : Nonempty (Schedule V A) := by
+  obtain ⟨f, hf, h⟩ := smallIn_prod ha aleph1In_mem h (hasInjectionIn_refl aleph1In_mem)
   exact ⟨⟨f, hf, h⟩⟩
 
 variable (s : Schedule V A)

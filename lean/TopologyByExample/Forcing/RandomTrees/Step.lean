@@ -146,7 +146,7 @@ theorem exists_step (hK : Model V θ K) (hP : idealConds V ∈ K)
   have h1K := hK.aleph1 hP
   have hI := directed_of_goods hF hf
   have hIK := model_prodIdeal_mem hK hP hF hf hFK
-  have hXK := model_prod_mem hK hFK h1K
+  have hXK := Model.prod_mem hK hFK h1K
   obtain ⟨⟨hx, -, hxc⟩, -, hfit, -⟩ := mem_idealConds.mp hp
   set x₀ := x ∩ ZFSet.prod F (aleph1In V) with hx₀
   have hx₀K : x₀ ∈ K := by

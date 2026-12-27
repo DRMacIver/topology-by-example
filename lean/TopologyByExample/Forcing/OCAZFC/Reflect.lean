@@ -333,10 +333,10 @@ theorem not_sigmaK1HomIn_stage (hα : α ∈ aleph2In M.carrier)
     (hp : p₁ ∈ fsDomain M.carrier (aleph2In M.carrier))
     (hforce : ∀ K, IsGeneric (iter₂ M hBookM hBookFunc) K → p₁ ∈ K →
       OCABounded M.carrier
-        (ocaVal (ZFSet.prod (aleph2In M.carrier)
+        (nameValue (ZFSet.prod (aleph2In M.carrier)
           (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τ
           (genericSet (iter₂ M hBookM hBookFunc) K))
-        (ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
+        (nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
           (genericSet (iter₂ M hBookM hBookFunc) K))
         (genericSet (iter₂ M hBookM hBookFunc) K) b)
     (hef : ZFSet.IsFunc (aleph1In M.carrier) α e)
@@ -353,9 +353,9 @@ theorem not_sigmaK1HomIn_stage (hα : α ∈ aleph2In M.carrier)
       (ZFSet.mem_insert_of_mem _ hα)) K) (hpK : p₁ ∈ K) :
     let Pα := fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα)
     let MK := (M.extend Pα hK).carrier
-    let EX := ocaVal (ZFSet.prod (aleph1In M.carrier)
+    let EX := nameValue (ZFSet.prod (aleph1In M.carrier)
       (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX (genericSet Pα K)
-    let B := ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
+    let B := nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
       τB (genericSet Pα K)
     ∃ xEnum ∈ MK, ZFSet.IsFunc (aleph1In MK) (omegaFunsIn MK) xEnum ∧
       (∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
@@ -390,19 +390,19 @@ theorem not_sigmaK1HomIn_stage (hα : α ∈ aleph2In M.carrier)
     rw [mem_genericSet hK.subset, mem_genericSet hG.subset, ← hint]
     exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, ht⟩⟩
   have hvals {D σ : ZFSet.{u}} (h : ∀ k ∈ D, ∀ t ∈ apply σ k, t ∈ fsDomain M.carrier α) :
-      ocaVal D σ (genericSet Pα K) = ocaVal D σ (genericSet P₂ G) := by
+      nameValue D σ (genericSet Pα K) = nameValue D σ (genericSet P₂ G) := by
     ext k
     rw [mem_ocaVal, mem_ocaVal]
     exact and_congr_right fun hk ↦ exists_congr fun t ↦ and_congr_right fun ht ↦
       hsame (h k hk t ht)
   obtain ⟨htot, hsymm, hbd⟩ := hforce G hG hpG
   have hBeq : B = _ := hvals hBα
-  let EG := ocaVal (ZFSet.prod (aleph2In M.carrier)
+  let EG := nameValue (ZFSet.prod (aleph2In M.carrier)
     (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τ (genericSet P₂ G)
   have hEX (ξ) (hξ : ξ ∈ aleph1In M.carrier) (k)
       (hk : k ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}) :
       ZFSet.pair ξ k ∈ EX ↔ ZFSet.pair (apply e ξ) k ∈ EG := by
-    change _ ∈ ocaVal _ _ (genericSet Pα K) ↔ _
+    change _ ∈ nameValue _ _ (genericSet Pα K) ↔ _
     rw [hvals hXα, mem_ocaVal, mem_ocaVal, hXs ξ hξ k hk,
       and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hξ, hk⟩),
       and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hαs (apply_mem_codomain hef hξ), hk⟩)]
@@ -440,7 +440,7 @@ theorem not_sigmaK1HomIn_stage (hα : α ∈ aleph2In M.carrier)
   obtain ⟨γ, hγ, hβγ, hcγ⟩ := hcl β hβ
   have hαo := isOrdinal_aleph2In.mem hα
   obtain ⟨y, hy, hry⟩ := hcγ.1 r hr (hrβ.mono ((hαo.mem hγ).isTransitive _ hβγ))
-  have hTG : ocaVal codeIndex r (genericSet P₂ G) = T := (hvals hrα).symm.trans hrv
+  have hTG : nameValue codeIndex r (genericSet P₂ G) = T := (hvals hrα).symm.trans hrv
   rw [hBeq] at hT₁
   obtain ⟨i, -, hib, hnc⟩ := hbd r hr (by rw [hTG]; exact hT₁)
   rw [hTG] at hnc

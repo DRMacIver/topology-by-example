@@ -357,4 +357,17 @@ theorem exists_mixture_of_subset {V : Set ZFSet.{u}} [TransitiveModel V] {Y ρ j
   obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
   exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
 
+/-- Each function of the model on the natural numbers has a width. -/
+theorem exists_width_of_mem {γ : ZFSet.{u}} (h : γ ∈ omegaFunsIn V) : ∃ c, Width V c γ := by
+  obtain ⟨hm, hf⟩ := mem_omegaFunsIn.mp h
+  choose c hc using fun n ↦ mem_omega_iff.mp (apply_mem_codomain hf (zfNat_mem_omega n))
+  exact ⟨c, hm, hf, fun n ↦ hc n ▸ pair_apply_mem (isFunction_of_isFunc hf)
+    ((dom_eq_of_isFunc hf).symm ▸ zfNat_mem_omega n)⟩
+
+omit [TransitiveModel V] in
+/-- The values of the function given by a set. -/
+theorem Width.apply_eq {c : ℕ → ℕ} {γ : ZFSet.{u}} (h : Width V c γ) (n : ℕ) :
+    apply γ (zfNat n) = zfNat (c n) :=
+  apply_eq_of_mem (isFunction_of_isFunc h.func) (h.val n)
+
 end TopologyByExample.Forcing.PartitionForcing

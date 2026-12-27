@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 public import TopologyByExample.Forcing.FilterLaver.Internal
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.ProperIteration.Pic
 
 /-!
@@ -121,19 +122,20 @@ theorem restrict_real (hG : IsGeneric (poset hC) G) (h : ZFSet.pair s F ∈ G) (
 /-- If a set of the ground model meets the members of each coideal in members, almost all values
 of the generic real are permitted by it. -/
 theorem real_follows (hG : IsGeneric (poset hC) G) (hD : D ∈ N)
-    (h : ∀ t ∈ finSeqs ZFSet.omega, ∀ A ∈ sec C t, A ∩ sec D t ∈ sec C t) :
+    (h : ∀ t ∈ finSeqs ZFSet.omega, ∀ A ∈ sectionOf C t, A ∩ sectionOf D t ∈ sectionOf C t) :
     ∃ m ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, m ⊆ n →
-      apply (real G) n ∈ sec D (restrict (real G) n) := by
+      apply (real G) n ∈ sectionOf D (restrict (real G) n) := by
   have hFS : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   have hB : bodies N C ∈ N := bodies_mem hC.mem
-  have hDt : Definable1 N (fun X ↦ ∀ t ∈ finSeqs ZFSet.omega, sec X t ⊆ sec D t) := by
-    zfdef [dt_sec (N := N) (.var 1) (.var 0), dt_sec (N := N) (.const hD) (.var 0)]
+  have hDt : Definable1 N (fun X ↦ ∀ t ∈ finSeqs ZFSet.omega, sectionOf X t ⊆ sectionOf D t) := by
+    zfdef [DefTerm.sectionOf (N := N) (.var 1) (.var 0), DefTerm.sectionOf (N :=
+      N) (.const hD) (.var 0)]
   obtain ⟨q, hq, ⟨s, hs, X, hX, rfl, hXD⟩, -⟩ := hG.meets_definable_denseBelow hG.one_mem
     (Q := fun q ↦ ∃ t ∈ finSeqs ZFSet.omega, ∃ X ∈ bodies N C, q = ZFSet.pair t X ∧
-      ∀ t ∈ finSeqs ZFSet.omega, sec X t ⊆ sec D t) (by zfdef [hDt]) fun q hq _ ↦ by
+      ∀ t ∈ finSeqs ZFSet.omega, sectionOf X t ⊆ sectionOf D t) (by zfdef [hDt]) fun q hq _ ↦ by
       obtain ⟨s, hs, F, hF, rfl⟩ := (mem_poset hC).mp hq
-      have hsec {t} : sec (F ∩ D) t = sec F t ∩ sec D t := ZFSet.ext fun k ↦ by
-        rw [mem_sec, ZFSet.mem_inter, ZFSet.mem_inter, mem_sec, mem_sec]
+      have hsec {t} : sectionOf (F ∩ D) t = sectionOf F t ∩ sectionOf D t := ZFSet.ext fun k ↦ by
+        rw [mem_sectionOf, ZFSet.mem_inter, ZFSet.mem_inter, mem_sectionOf, mem_sectionOf]
       have hY : Body N C (F ∩ D) := ⟨inter_mem hF.mem hD,
         fun _ hx ↦ hF.sub (ZFSet.mem_inter.mp hx).1, fun t ht ↦ hsec ▸ h t ht _ (hF.part t ht)⟩
       refine ⟨_, hY.mem_P hC hs, hF.thin_le hC hs hY fun t _ _ k hk ↦ ?_, s, hs, _,
@@ -164,8 +166,9 @@ theorem real_beyond (hG : IsGeneric (poset hC) G) (hg : g ∈ N)
   let D := ZFSet.pairSep (fun t k ↦ ∀ a ∈ ZFSet.omega, ZFSet.pair t a ∈ g → a ∈ k)
     (finSeqs ZFSet.omega) ZFSet.omega
   have hD : D ∈ N := pairSep_mem (by zfdef) hFS omega_mem
-  have hDi {t k} : k ∈ sec D t ↔ t ∈ finSeqs ZFSet.omega ∧ k ∈ ZFSet.omega ∧ apply g t ∈ k := by
-    refine mem_sec.trans (ZFSet.mem_pairSep.trans ⟨?_, fun ⟨ht, hk, h⟩ ↦ ⟨t, ht, k, hk, rfl,
+  have hDi {t k} : k ∈ sectionOf D t ↔ t ∈ finSeqs ZFSet.omega ∧ k ∈ ZFSet.omega ∧
+    apply g t ∈ k := by
+    refine mem_sectionOf.trans (ZFSet.mem_pairSep.trans ⟨?_, fun ⟨ht, hk, h⟩ ↦ ⟨t, ht, k, hk, rfl,
       fun a _ ha ↦ apply_eq_of_mem hgi ha ▸ h⟩⟩)
     rintro ⟨_, ht, _, hk, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -173,7 +176,7 @@ theorem real_beyond (hG : IsGeneric (poset hC) G) (hg : g ∈ N)
       (pair_apply_mem hgi ((dom_eq_of_isFunc hgf).symm ▸ ht))⟩
   obtain ⟨m, hm, h⟩ := real_follows hG hD fun t ht A hA ↦ by
     have hH := hC.coideal t ht
-    have he : A ∩ sec D t = beyond (apply g t) A := ZFSet.ext fun k ↦ by
+    have he : A ∩ sectionOf D t = beyond (apply g t) A := ZFSet.ext fun k ↦ by
       rw [ZFSet.mem_inter, hDi, mem_beyond]
       exact ⟨fun h ↦ ⟨h.1, h.2.2.2⟩, fun h ↦ ⟨h.1, ht, (hH.inf A hA).1 h.1, h.2⟩⟩
     exact he ▸ hH.beyond_mem hA (apply_mem_codomain hgf ht)
@@ -215,25 +218,26 @@ theorem real_dominates (hG : IsGeneric (poset hC) G) (hg : g ∈ omegaFunsIn N) 
 /-- The values of the generic real at the places in `J` are almost contained in each set which
 meets the members of the coideals at the sequences with length in `J` in members. -/
 theorem real_almost_mem (hG : IsGeneric (poset hC) G) (hJ : J ∈ N) (hY : Y ∈ N)
-    (h : ∀ t ∈ finSeqs ZFSet.omega, dom t ∈ J → ∀ A ∈ sec C t, A ∩ Y ∈ sec C t) :
+    (h : ∀ t ∈ finSeqs ZFSet.omega, dom t ∈ J → ∀ A ∈ sectionOf C t, A ∩ Y ∈ sectionOf C t) :
     ∃ m ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, m ⊆ n → n ∈ J → apply (real G) n ∈ Y := by
   have hFS : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   let D := ZFSet.pairSep (fun t k ↦ dom t ∈ J → k ∈ Y) (finSeqs ZFSet.omega) ZFSet.omega
   have hD : D ∈ N := pairSep_mem (by zfdef) hFS omega_mem
-  have hDi {t k} : k ∈ sec D t ↔ t ∈ finSeqs ZFSet.omega ∧ k ∈ ZFSet.omega ∧
+  have hDi {t k} : k ∈ sectionOf D t ↔ t ∈ finSeqs ZFSet.omega ∧ k ∈ ZFSet.omega ∧
       (dom t ∈ J → k ∈ Y) := by
-    refine mem_sec.trans (ZFSet.mem_pairSep.trans ⟨?_, fun ⟨ht, hk, h⟩ ↦ ⟨t, ht, k, hk, rfl, h⟩⟩)
+    refine mem_sectionOf.trans (ZFSet.mem_pairSep.trans ⟨?_, fun ⟨ht, hk, h⟩ ↦
+      ⟨t, ht, k, hk, rfl, h⟩⟩)
     rintro ⟨_, ht, _, hk, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨ht, hk, h⟩
   obtain ⟨m, hm, h'⟩ := real_follows hG hD fun t ht A hA ↦ by
     have hAo := ((hC.coideal t ht).inf A hA).1
     by_cases htJ : dom t ∈ J
-    · have he : A ∩ sec D t = A ∩ Y := ZFSet.ext fun k ↦ by
+    · have he : A ∩ sectionOf D t = A ∩ Y := ZFSet.ext fun k ↦ by
         rw [ZFSet.mem_inter, hDi, ZFSet.mem_inter]
         exact ⟨fun h ↦ ⟨h.1, h.2.2.2 htJ⟩, fun h ↦ ⟨h.1, ht, hAo h.1, fun _ ↦ h.2⟩⟩
       exact he ▸ h t ht htJ A hA
-    · have he : A ∩ sec D t = A := ZFSet.ext fun k ↦ by
+    · have he : A ∩ sectionOf D t = A := ZFSet.ext fun k ↦ by
         rw [ZFSet.mem_inter, hDi]
         exact ⟨And.left, fun h ↦ ⟨h, ht, hAo h, fun h ↦ (htJ h).elim⟩⟩
       exact he.symm ▸ hA
@@ -292,7 +296,7 @@ theorem values_inf (hG : IsGeneric (poset hC) G) (hJ : IsInfiniteSubOmega J) :
 coideals at the sequences with length in `J` in members. -/
 theorem values_almostSubset (hG : IsGeneric (poset hC) G) (hJ : J ∈ N) (hJo : J ⊆ ZFSet.omega)
     (hY : Y ∈ N)
-    (h : ∀ t ∈ finSeqs ZFSet.omega, dom t ∈ J → ∀ A ∈ sec C t, A ∩ Y ∈ sec C t) :
+    (h : ∀ t ∈ finSeqs ZFSet.omega, dom t ∈ J → ∀ A ∈ sectionOf C t, A ∩ Y ∈ sectionOf C t) :
     ∃ l ∈ ZFSet.omega, ∀ k ∈ values G J, l ∈ k → k ∈ Y := by
   obtain ⟨m, hm, hall⟩ := real_almost_mem hG hJ hY h
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
@@ -355,14 +359,15 @@ infinite set of the ground model in members, the family has an infinite pseudo-i
 the extension. -/
 theorem isFilledIn_extend (hG : IsGeneric (poset hC) G) (hJ : J ∈ M.carrier)
     (hJi : IsInfiniteSubOmega J) (ho : o ∈ M.carrier) (hv : v ∈ M.carrier)
-    (h : ∀ t ∈ finSeqs ZFSet.omega, dom t ∈ J → ∀ a ∈ o, ∀ A ∈ sec C t, A ∩ sec v a ∈ sec C t) :
+    (h : ∀ t ∈ finSeqs ZFSet.omega, dom t ∈ J → ∀ a ∈ o, ∀ A ∈ sectionOf C t,
+    A ∩ sectionOf v a ∈ sectionOf C t) :
     IsFilledIn (M.extend (poset hC) hG).carrier o v := by
   refine ⟨values G J, values_mem M hG hJ, fun k hk ↦ ?_, fun a ha ↦ ?_⟩
   · obtain ⟨n, hn, hkn⟩ := (values_inf hG hJi).2 k hk
     exact ⟨n, (values_inf hG hJi).1 hn, hkn, hn⟩
-  · obtain ⟨l, hl, h'⟩ := values_almostSubset hG hJ hJi.1 (sec_mem hv (trans ho ha))
+  · obtain ⟨l, hl, h'⟩ := values_almostSubset hG hJ hJi.1 (sectionOf_mem hv (trans ho ha))
       fun t ht htJ ↦ h t ht htJ a ha
-    exact ⟨l, hl, fun n _ hln hn ↦ mem_sec.mp (h' n hn hln)⟩
+    exact ⟨l, hl, fun n _ hln hn ↦ mem_sectionOf.mp (h' n hn hln)⟩
 
 /-- The poset satisfies the isomorphism condition. -/
 theorem poset_isPicIn {V : Set ZFSet.{u}} [TransitiveModel V] {C : ZFSet.{u}} (hC : Family V C) :

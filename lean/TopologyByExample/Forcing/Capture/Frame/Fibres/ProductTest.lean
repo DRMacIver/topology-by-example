@@ -34,7 +34,7 @@ theorem ext (hx : X ∈ V) (ht : t ∈ tuples V X (zfNat (k + l)))
     (hv : v ∈ tuples V X (zfNat (k + l))) (hf : apply s.fst t = apply s.fst v)
     (hg : apply s.snd t = apply s.snd v) : t = v := by
   have hm := zfNat_mem_omega.{u} (k + l)
-  refine func_ext ((mem_tuples hx hm).mp ht) ((mem_tuples hx hm).mp hv) fun i hi ↦ ?_
+  refine eq_of_apply_eq ((mem_tuples hx hm).mp ht) ((mem_tuples hx hm).mp hv) fun i hi ↦ ?_
   obtain ⟨i, rfl⟩ := index_cases hi
   cases i using Fin.addCases with
   | left i =>

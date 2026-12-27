@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.CohenSymmetry.Batch
 public import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 public import TopologyByExample.Forcing.CohenSymmetry.Traces
@@ -105,7 +106,7 @@ theorem independent (hG : IsGeneric (Add M) G) (hc : C ∈ M)
       exact ⟨j, hj, hγj, x.2, hcol, h'⟩
     obtain ⟨n, hn, hn'⟩ := hl.meet ht.finite E hE
     exact h.combine hG ht hp hn hn'
-  obtain ⟨r, hr, n, hn, hw⟩ := meets_of_cofinal hG
+  obtain ⟨r, hr, n, hn, hw⟩ := IsGeneric.meets_of_refinements hG
     (ht.definable h.large.mem hc (Add M).P_mem h.ground) hcone
   refine ⟨n, hn, fun x hx ↦ ?_⟩
   obtain ⟨a, ha, hh, hsub⟩ := hw x hx

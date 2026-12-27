@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.FilterLaver.SoleFormula
 public import TopologyByExample.Forcing.FilterLaver.StepReflect
 public import TopologyByExample.Forcing.Iteration.Iterand.Mix
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.FilterLaver.Filled
 
 /-!
@@ -69,7 +70,7 @@ theorem isFilledIn_solePoset (hs : IsSequentialIn N.carrier o v) {G : Set ZFSet.
   refine he ▸ isFilledIn_extend N hH (evens_mem omega_mem) evens_inf ho hv
     fun t ht _ a ha A hA ↦ ?_
   rw [sec_soleFam ho hne hv ht, soleFam_pos hs] at hA ⊢
-  exact inter_positives hs ha hA (sec_mem hv (trans ho ha)) fun n _ ↦ mem_sec
+  exact inter_positives hs ha hA (sectionOf_mem hv (trans ho ha)) fun n _ ↦ mem_sectionOf
 
 end Poset
 

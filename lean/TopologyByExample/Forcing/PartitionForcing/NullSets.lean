@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
 public import TopologyByExample.Forcing.PartitionForcing.Cardinals
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.CantorSpace.Luzin
 import TopologyByExample.Forcing.CantorSpace.NullCodes
 import TopologyByExample.Forcing.CantorSpace.Rothberger

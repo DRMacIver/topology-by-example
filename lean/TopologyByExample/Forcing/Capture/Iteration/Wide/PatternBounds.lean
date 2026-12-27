@@ -82,7 +82,7 @@ theorem unbounded_agreement (I : C.Iter f i) (h₀ : ∅ ∈ i)
   have hf := h.mem
   have hd' : Definable2 M.carrier fun j β ↦ R (apply F j) β := by
     zfdef [hr]
-  obtain ⟨β, hβ, hb⟩ := bound_requests h.cuts h.count hd' h.good
+  obtain ⟨β, hβ, hb⟩ := exists_countable_bound h.cuts h.count hd' h.good
   obtain ⟨hp, hdom⟩ := System.mem_poset.mp (hp _ hβ)
   obtain ⟨j, hj, ha⟩ := h.cover _ hp hdom
   obtain ⟨α, hα, hr⟩ := hb _ hj

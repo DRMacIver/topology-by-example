@@ -9,6 +9,7 @@ public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedMix
 import TopologyByExample.Forcing.BoundedQSet.Avoid
@@ -173,7 +174,7 @@ private theorem witnesses_hypotheses {M : CTM.{0}} {n : Bool}
       (.of_sentence SplittingFarHasFreeSequenceIn.exists_sentence
         splittingFarHasFreeSequenceIn_univ_iff hfree)
       (.of_sentence UnseparatedStepsIn.exists_sentence UnseparatedStepsIn.univ_iff hsteps))
-      (.of_sentence ExistsQSetIn.exists_sentence existsQSetIn_univ_iff hQ))
+      (.of_sentence UniverseProfile.existsQSet_sentence existsQSetIn_univ_iff hQ))
     (.and (.arithmetic hc hQ.powerAleph1EqContinuumIn) (.and
       (.dominating_eq hd) (.noSouslinTree (hM.souslinHypothesis.mp rfl))))
 

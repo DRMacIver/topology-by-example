@@ -47,7 +47,7 @@ theorem Readable.first {p : Point B → ℕ → Prop} (h : ∀ i, Represented (f
   intro k
   refine (((h k).conj (Represented.all fun i =>
     (Represented.const (i < k)).imp (h i).neg)).disj
-    ((Represented.ex h).neg.conj (Represented.const (0 = k)))).congr ?_
+    ((Represented.some h).neg.conj (Represented.const (0 = k)))).congr ?_
   intro w
   dsimp only [Point.first]
   split

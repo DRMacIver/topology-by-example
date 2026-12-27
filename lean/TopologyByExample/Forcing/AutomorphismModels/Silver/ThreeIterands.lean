@@ -69,19 +69,6 @@ theorem limit_of_countablyBounded {N : Set ZFSet.{u}} [TransitiveModel N] {ξ : 
   exact isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hξ)
     (hN (TransitiveModel.trans aleph2In_mem hξ)) hb
 
-/-- A reaching set contains arbitrarily large limit stages. -/
-theorem exists_limit_of_reaching {U : ZFSet.{u}} (hU : letI := M.model
-    Reaching M.carrier U) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
-    ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ U ∧ IsLimitOrdinal β := by
-  have := M.model
-  have hP : TrivialAutomorphisms.ClosureTest M.carrier (fun i y ↦ i ∈ y) :=
-    ⟨by zfdef, fun x hx ↦ ⟨_, isLimitOrdinal_aleph2In.2.2 _ hx, ZFSet.mem_insert _ _,
-      ZFSet.mem_insert _ _⟩, fun x _ y _ z hz hyz h ↦
-        (isOrdinal_aleph2In.mem hz).isTransitive _ hyz h⟩
-  obtain ⟨β, hβ, hβU, hαβ, hb, -⟩ := hU.exists_above hP hα
-  exact ⟨β, hβ, (isOrdinal_aleph2In.mem hβ).isTransitive _ hαβ, hβU,
-    limit_of_countablyBounded subset_rfl hβ hb⟩
-
 /-- The iteration which uses at the limit stages the iterand of `A` in `T` and Silver forcing
 outside `T`, at the other even stages the iterand of `B`, and at the odd stages the iterand of
 `C`. -/
@@ -101,7 +88,7 @@ theorem silverMix_stage (hT : T ∈ M.carrier) (hA : Supplies A Φ) (hS : Suppli
 theorem cofinally_silverMix_left (hT : T ∈ M.carrier) (hTr : letI := M.model
     Reaching M.carrier T) (h : Supplies A Φ) : Cofinally (silverMix A B C hT) Φ := by
   intro α hα
-  obtain ⟨β, hβ, hαβ, hs, he⟩ := exists_limit_of_reaching hTr hα
+  obtain ⟨β, hβ, hαβ, hs, he⟩ := Reaching.exists_limit hTr hα
   exact ⟨β, hβ, hαβ, fun hβ _ hK ↦ limit_stage_of_mem hT h hβ he hs hK⟩
 
 /-- Silver forcing occurs cofinally. -/
@@ -109,7 +96,7 @@ theorem cofinally_silverMix_right (hT : T ∈ M.carrier) (hTr : letI := M.model
     Reaching M.carrier (aleph2In M.carrier \ T)) (h : Supplies (silverSpec M) Φ) :
     Cofinally (silverMix A B C hT) Φ := by
   intro α hα
-  obtain ⟨β, hβ, hαβ, hs, he⟩ := exists_limit_of_reaching hTr hα
+  obtain ⟨β, hβ, hαβ, hs, he⟩ := Reaching.exists_limit hTr hα
   exact ⟨β, hβ, hαβ, fun hβ _ hK ↦
     limit_stage_of_notMem hT h hβ he (ZFSet.mem_sdiff.mp hs).2 hK⟩
 

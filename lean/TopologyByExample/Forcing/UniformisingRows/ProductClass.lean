@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.UniformisingRows.CodedClass
 
 /-!
@@ -34,7 +35,7 @@ open TransitiveModel
 /-- The function `e` codes compatibility in the relation `R` on `W` by a member of `H`. -/
 structure CompatCoded (H W R e : ZFSet.{u}) : Prop where
   func : ZFSet.IsFunc W W e
-  compat : ∃ r ∈ H, ∀ ξ ∈ W, ∀ η ∈ W, Joined W R ξ η ↔
+  compat : ∃ r ∈ H, ∀ ξ ∈ W, ∀ η ∈ W, Meets W R ξ η ↔
     ∃ a ∈ W, ∃ b ∈ W, ZFSet.pair ξ a ∈ e ∧ ZFSet.pair η b ∈ e ∧ ZFSet.pair a b ∈ r
 
 /-- The pairs `x` and `y` have a common lower bound in the product of the relation `R` on `W` and
@@ -117,7 +118,7 @@ private theorem pureDelta0_compat (e R W H : ℕ) : PureDelta0 (fun ρ : ℕ →
           (PureDelta0.pair_mem 1 0 4)))))))))).of_iff
             fun _ ↦ ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.func, h.compat⟩⟩
 
-private theorem pureDelta0_meets (W R P L x y : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+private theorem pureDelta0_pairsMeet (W R P L x y : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     PairsMeet (ρ W) (ρ R) (ρ P) (ρ L) (ρ x) (ρ y)) :=
   PureDelta0.bex W (PureDelta0.bex (P + 1) (PureDelta0.bex (W + 2) (PureDelta0.bex (W + 3)
     (PureDelta0.bex (P + 4) (PureDelta0.bex (P + 5) ((PureDelta0.isPair 3 1 (x + 6)).and
@@ -129,7 +130,7 @@ private theorem pureFormula_thin (W R P L : ℕ) :
     PureFormula (fun N : Set ZFSet.{u} ↦ fun ρ ↦ ProductThin N (ρ W) (ρ R) (ρ P) (ρ L)) :=
   PureFormula.all (((PureDelta0.ball 0 (PureDelta0.bex (W + 2) (PureDelta0.bex (P + 3)
     (PureDelta0.isPair 1 0 2)))).toPureFormula).imp (((PureDelta0.ball 0 (PureDelta0.ball 1
-      ((PureDelta0.eq 1 0).not.imp (pureDelta0_meets (W + 3) (R + 3) (P + 3) (L + 3) 1 0).not)
+      ((PureDelta0.eq 1 0).not.imp (pureDelta0_pairsMeet (W + 3) (R + 3) (P + 3) (L + 3) 1 0).not)
         )).toPureFormula).imp (PureFormula.all
           ((PureDelta0.isInjection (W + 2) 1 0).not.toPureFormula))))
 

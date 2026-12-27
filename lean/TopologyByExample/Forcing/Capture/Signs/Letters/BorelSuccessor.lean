@@ -32,16 +32,6 @@ open TransitiveModel CaptureEvents CapturePatterns CaptureFrame CaptureTraces Fo
 
 variable {M : CTM.{u}}
 
-/-- The product extension contains the extension by the left factor. -/
-theorem CapturePatterns.left_sub {P Q : ForcingPoset M.carrier} {G H : Set ZFSet.{u}}
-    (hg : IsGeneric P G) (hh : IsGeneric Q H) (hx : IsGeneric (prodPoset P Q) (joint G H)) :
-    (M.extend _ hg).carrier ⊆ (M.extend _ hx).carrier := by
-  rintro t ⟨τ, hm, hn, rfl⟩
-  let b : P.Name := ⟨τ, hm, hn⟩
-  change b.eval hg ∈ (M.extend _ hx).carrier
-  rw [← eval_left hg hh hx b]
-  exact (b.map (prodInl _ _)).mem_extend hx
-
 namespace CaptureIteration.Plan.GuideLink
 
 variable {wide : Bool} {C : Plan M.carrier wide} {j f X Y S T T' : ZFSet.{u}}
@@ -58,7 +48,7 @@ theorem Selects.borelVariables (p : B.Selects Z K) (h : Base M.carrier X S)
         LabelLaw Q T T' (apply (W.eval hg) k) (Z.eval hg) k ∧
           BorelLabels Q X S T T' (Z.eval hg) k) : BorelVariables X S K := by
   rintro v ⟨A, hA, hv⟩ hb ⟨J, hx⟩
-  obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hx
+  obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hx
   obtain ⟨Q, hQ, ha⟩ := hl G hg
   have hpat := pattern_of_generic (C := C) hh
   obtain ⟨k, hk, hsk⟩ := hpat.value I.last_mem (ZFSet.mem_irrefl _)
@@ -68,7 +58,7 @@ theorem Selects.borelVariables (p : B.Selects Z K) (h : Base M.carrier X S)
     fun t ht' ↦ ⟨(K.label (v t)).mem x, p.label_at ht hg hh hx hQ hsk (ha k hk).1
       (hv _ ht') (hw _ ht') (hr _ ht')⟩
   have hm : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
-  exact ⟨g, (h.lift hm).tests_mono (left_sub hg hh hx) hmem, he⟩
+  exact ⟨g, (h.lift hm).tests_mono (CaptureLocate.inclusion hg hh hx) hmem, he⟩
 
 end CaptureIteration.Plan.GuideLink
 

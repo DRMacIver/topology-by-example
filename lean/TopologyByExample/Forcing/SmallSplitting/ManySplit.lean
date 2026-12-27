@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.LargeMASplitting.Splitting
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -32,8 +33,8 @@ open TransitiveModel LargeMASplitting
 /-- There is a family of `ℵ₂` sets of natural numbers, the sections of `A` at the members of `S`,
 such that each infinite set is split by all of them outside a set of size at most `ℵ₁`. -/
 def ManySplitIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
-  ∃ S ∈ M, ∃ A ∈ M, ¬ IsSmall M S ∧ HasInjectionIn M S (aleph2In M) ∧
-    ∀ x ∈ M, Hechler.Often (· ∈ x) → ∃ T ∈ M, IsSmall M T ∧
+  ∃ S ∈ M, ∃ A ∈ M, ¬ SmallIn M S ∧ HasInjectionIn M S (aleph2In M) ∧
+    ∀ x ∈ M, Hechler.Often (· ∈ x) → ∃ T ∈ M, SmallIn M T ∧
       ∀ ξ ∈ S, ξ ∉ T → Hechler.Cuts A ξ (· ∈ x)
 
 /-- A family of `ℵ₂` sets which split each infinite set with at most `ℵ₁` exceptions gives
@@ -45,7 +46,7 @@ theorem ManySplitIn.splittingNumberLeAleph2In {N : Set ZFSet.{u}} [TransitiveMod
     intro x hx hxi
     obtain ⟨T, hT, hTs, hc⟩ := h x hx hxi
     by_contra! hno
-    exact hn (hTs.subset hS' hT fun ξ hξ ↦ by_contra fun h ↦ hno ξ hξ (hc ξ hξ h))
+    exact hn (smallIn_of_subset hS' hT (fun ξ hξ ↦ by_contra fun h ↦ hno ξ hξ (hc ξ hξ h)) hTs)
   -- the family of the infinite ones
   have hwN : ZFSet.omega.{u} ∈ N := omega_mem
   obtain ⟨E, hE, hEi, hEs, hEe⟩ := Hechler.exists_family hA (hS') hwN

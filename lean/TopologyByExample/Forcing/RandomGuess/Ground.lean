@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.RandomGuess.System
 import TopologyByExample.Forcing.Model.Naturals
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # An uncountable set of points and slaloms for all countable submodels

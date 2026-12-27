@@ -100,7 +100,7 @@ theorem oneStepR_values_of_settings {M : CTM.{u}} {U : ZFSet.{u} → Set ℕ} {�
     have : {n : ℕ | Nat.pair 0 n ∈ U δ} ∈ reals W.carrier := by simpa using this
     exact Eq.mp (congrArg (· ∈ reals W.carrier) (Set.ext fun n ↦ decide_eq_true_iff.symm)) this
   have hW : Ar (reals W.carrier) fun p : ℕ × ℕ ↦ p.2 ∈ MeasuredModel.slalom (U δ) p.1 := by
-    simp only [MeasuredModel.slalom, slot, row, Set.mem_ofPred_eq]
+    simp only [MeasuredModel.slalom, row, row, Set.mem_ofPred_eq]
     arith h𝒱 [hUA, hpair]
   have hM := hOJ (ptY (U δ)) (MeasuredModel.slalom (U δ)) δ
   change MergesR (baseSystem M.carrier U δ) rates O J at hM

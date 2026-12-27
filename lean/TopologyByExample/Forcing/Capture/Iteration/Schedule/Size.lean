@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Size
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Catalog
+public import TopologyByExample.Forcing.Cardinals.SmallSets
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
@@ -57,7 +59,7 @@ theorem catalog_size (C : Plan V) (hκ : C.κ = aleph2In V) (hCH : CHIn V)
 /-- CH suffices for a countable scheduling domain. -/
 theorem countable_room (C : Plan V) (hκ : C.κ = aleph2In V) (hCH : CHIn V)
     (hT : T ∈ V) (ht : IsCountableIn V T) : C.Room T :=
-  ⟨hT, small_of_countable hT ht, C.catalog_size hκ hCH hT omega_mem ht
+  ⟨hT, smallIn_of_isCountableIn hT ht, C.catalog_size hκ hCH hT omega_mem ht
     (hasInjectionIn_funsIn_omega_alephNat_of_ch hCH 1)⟩
 
 /-- With the next power fixed as well we can schedule subsets of a larger domain. -/
@@ -67,29 +69,17 @@ theorem uncountable_room (C : Plan V) (hκ : C.κ = aleph2In V) (hCH : CHIn V)
   ⟨hT, ht, C.catalog_size hκ hCH hT aleph1In_mem ht
     (hasInjectionIn_funsIn_aleph1_aleph2_of_pow1To2 hp)⟩
 
-/-- Every function on the natural numbers is a subset of this domain. -/
-def speeds : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
-
-/-- The domain for function names belongs to every model. -/
-theorem speeds_mem : speeds ∈ V := prod_mem omega_mem omega_mem
-
-/-- Only countably many pairs of natural numbers are needed. -/
-theorem speeds_countable : IsCountableIn V speeds := by
-  have hi : HasInjectionIn V ZFSet.omega ZFSet.omega :=
-    hasInjectionIn_of_subset omega_mem fun _ h ↦ h
-  exact size_product 0 omega_mem omega_mem hi hi
-
 /-- An enlarged domain for both functions and subsets of the family of graphs. -/
-def requests (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} := speeds ∪ aleph1In V
+def requests (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} := natPairs ∪ aleph1In V
 
 /-- This domain still has size at most the first uncountable cardinal. -/
 theorem requests_small : HasInjectionIn V (requests V) (aleph1In V) :=
-  hasInjectionIn_union_aleph1 speeds_mem aleph1In_mem
-    (small_of_countable speeds_mem speeds_countable)
+  hasInjectionIn_union_aleph1 natPairs_mem aleph1In_mem
+    (smallIn_of_isCountableIn natPairs_mem isCountableIn_natPairs)
     (hasInjectionIn_of_subset aleph1In_mem fun _ h ↦ h)
 
 /-- The enlarged domain includes the domain for function names. -/
-theorem speeds_subset : speeds ⊆ requests V := fun _ h ↦ ZFSet.mem_union.mpr (.inl h)
+theorem speeds_subset : natPairs ⊆ requests V := fun _ h ↦ ZFSet.mem_union.mpr (.inl h)
 
 /-- The enlarged domain includes the index set of the graphs. -/
 theorem indices_subset : aleph1In V ⊆ requests V := fun _ h ↦ ZFSet.mem_union.mpr (.inr h)

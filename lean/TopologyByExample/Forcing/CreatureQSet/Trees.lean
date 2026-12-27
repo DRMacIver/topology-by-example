@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.PartitionForcing.Different.Trees
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Set.Card.Arithmetic
@@ -40,8 +42,8 @@ def prune (p H : ZFSet.{u}) : ZFSet.{u} :=
 theorem prune_sub {H : ZFSet.{u}} : prune p H ⊆ p := ZFSet.sep_subset
 
 /-- A sequence of positive length is an extension of a shorter one by a number. -/
-theorem exists_last (ht : t ∈ Seqs.{u}) (h : 0 < lh t) :
-    ∃ s ∈ Seqs.{u}, ∃ d : ℕ, t = snoc s (zfNat d) ∧ lh t = lh s + 1 := by
+theorem exists_last (ht : t ∈ natSeqs.{u}) (h : 0 < lh t) :
+    ∃ s ∈ natSeqs.{u}, ∃ d : ℕ, t = snoc s (zfNat d) ∧ lh t = lh s + 1 := by
   obtain ⟨s, hs, hst, hl⟩ := exists_cut (n := lh t - 1) ht (by omega)
   obtain ⟨hd, h'⟩ := exists_snoc_subset_of_ssubset hs ht hst (by rintro rfl; omega)
   obtain ⟨d, hd'⟩ := mem_omega_iff.mp (finSeqs_apply_mem_omega ht hd)
@@ -52,7 +54,7 @@ theorem exists_last (ht : t ∈ Seqs.{u}) (h : 0 < lh t) :
   omega
 
 /-- Initial segments of an extension by one number. -/
-theorem sub_snoc_iff (hs : s ∈ Seqs.{u}) (ht : t ∈ Seqs.{u}) {d : ℕ} :
+theorem sub_snoc_iff (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) {d : ℕ} :
     s ⊆ snoc t (zfNat d) ↔ s ⊆ t ∨ s = snoc t (zfNat d) := by
   have hsn := snoc_mem_finSeqs ht (zfNat_mem_omega.{u} d)
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -63,7 +65,7 @@ theorem sub_snoc_iff (hs : s ∈ Seqs.{u}) (ht : t ∈ Seqs.{u}) {d : ℕ} :
     exacts [fun _ hx ↦ subset_snoc _ _ (h hx), fun _ h ↦ h]
 
 /-- Extensions by numbers are different for different nodes or numbers. -/
-theorem snoc_eq_iff (hs : s ∈ Seqs.{u}) (ht : t ∈ Seqs.{u}) {d e : ℕ} :
+theorem snoc_eq_iff (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) {d e : ℕ} :
     snoc s (zfNat d) = snoc t (zfNat e) ↔ s = t ∧ d = e := by
   refine ⟨fun h ↦ ?_, fun ⟨h, h'⟩ ↦ h ▸ h' ▸ rfl⟩
   have hl : lh s = lh t := by
@@ -83,7 +85,7 @@ variable {D : Params M} {T Y : ZFSet.{u}}
 structure IsTree (D : Params M) (p : ZFSet.{u}) : Prop where
   sub : p ⊆ D.full
   ne : ∅ ∈ p
-  down : ∀ t ∈ p, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ p
+  down : ∀ t ∈ p, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ p
   next : ∀ t ∈ p, ∃ d : ℕ, snoc t (zfNat d) ∈ p
 
 /-- Conditions are trees. -/
@@ -92,7 +94,7 @@ theorem IsCond.tree (h : D.IsCond T Y p) : D.IsTree p := ⟨h.sub, h.ne, h.down,
 namespace IsTree
 
 /-- Nodes are finite sequences. -/
-theorem seq (h : D.IsTree p) (ht : t ∈ p) : t ∈ Seqs.{u} := full_sub (h.sub ht)
+theorem seq (h : D.IsTree p) (ht : t ∈ p) : t ∈ natSeqs.{u} := full_sub (h.sub ht)
 
 /-- Every node has extensions of all larger lengths. -/
 theorem exists_above (h : D.IsTree p) (ht : t ∈ p) {n : ℕ} (hn : lh t ≤ n) :
@@ -168,26 +170,26 @@ theorem prune_mem {V : Set ZFSet.{u}} [TransitiveModel V] {H : ZFSet.{u}} (hp : 
 /-! ### Cones -/
 
 /-- The labels in a cone above its node. -/
-theorem lab_cone (hts : s ⊆ t) : nums (lab (cone p s) t) = nums (lab p t) :=
+theorem lab_cone (hts : s ⊆ t) : nums (lab (subtreeAt p s) t) = nums (lab p t) :=
   Set.ext fun _ ↦ by
-    rw [mem_nums_lab, mem_nums_lab, mem_cone]
+    rw [mem_nums_lab, mem_nums_lab, mem_subtreeAt]
     exact and_iff_left (.inr fun _ h ↦ subset_snoc _ _ (hts h))
 
 /-- The nodes of a tree comparable with one of its nodes form a tree. -/
-theorem IsTree.isTree_cone (h : D.IsTree p) (hs : s ∈ p) : D.IsTree (cone p s) where
-  sub := fun _ ht ↦ h.sub (cone_sub ht)
-  ne := mem_cone.mpr ⟨h.ne, .inl (ZFSet.empty_subset _)⟩
+theorem IsTree.isTree_cone (h : D.IsTree p) (hs : s ∈ p) : D.IsTree (subtreeAt p s) where
+  sub := fun _ ht ↦ h.sub (subtreeAt_subset ht)
+  ne := mem_subtreeAt.mpr ⟨h.ne, .inl (ZFSet.empty_subset _)⟩
   down := fun t ht v hv hvt ↦ by
-    obtain ⟨htp, ht⟩ := mem_cone.mp ht
-    refine mem_cone.mpr ⟨h.down t htp v hv hvt, ?_⟩
+    obtain ⟨htp, ht⟩ := mem_subtreeAt.mp ht
+    refine mem_subtreeAt.mpr ⟨h.down t htp v hv hvt, ?_⟩
     rcases ht with ht | ht
     · exact .inl fun _ hx ↦ ht (hvt hx)
     · exact finSeqs_prefix_linear hv (h.seq hs) (h.seq htp) hvt ht
   next := fun t ht ↦ by
-    obtain ⟨htp, ht⟩ := mem_cone.mp ht
+    obtain ⟨htp, ht⟩ := mem_subtreeAt.mp ht
     by_cases hst : s ⊆ t
     · obtain ⟨d, hd⟩ := h.next t htp
-      exact ⟨d, mem_cone.mpr ⟨hd, .inr fun _ hx ↦ subset_snoc _ _ (hst hx)⟩⟩
+      exact ⟨d, mem_subtreeAt.mpr ⟨hd, .inr fun _ hx ↦ subset_snoc _ _ (hst hx)⟩⟩
     · have hts := ht.resolve_right hst
       have hlt : lh t < lh s := by
         by_contra hl
@@ -197,25 +199,25 @@ theorem IsTree.isTree_cone (h : D.IsTree p) (hs : s ∈ p) : D.IsTree (cone p s)
       have : t = v' := eq_of_lh (h.seq htp) hv' (sub_of_lh (h.seq htp) hv' hv htv
         (subset_snoc _ _) (by omega)) (by omega)
       subst this
-      exact ⟨d, mem_cone.mpr ⟨h.down s hs _ hv hvs, .inl hvs⟩⟩
+      exact ⟨d, mem_subtreeAt.mpr ⟨h.down s hs _ hv hvs, .inl hvs⟩⟩
 
 /-- Nodes in a cone which are long enough extend its node. -/
-theorem IsTree.sub_of_cone (h : D.IsTree p) (hs : s ∈ p) (ht : t ∈ cone p s)
+theorem IsTree.sub_of_cone (h : D.IsTree p) (hs : s ∈ p) (ht : t ∈ subtreeAt p s)
     (hl : lh s ≤ lh t) : s ⊆ t := by
-  obtain ⟨htp, ht⟩ := mem_cone.mp ht
+  obtain ⟨htp, ht⟩ := mem_subtreeAt.mp ht
   exact sub_of_comparable (h.seq hs) (h.seq htp) ht.symm hl
 
 /-- The nodes of a condition comparable with one of its nodes form a condition. -/
-theorem IsCond.isCond_cone (h : D.IsCond T Y p) (hs : s ∈ p) : D.IsCond T Y (cone p s) := by
+theorem IsCond.isCond_cone (h : D.IsCond T Y p) (hs : s ∈ p) : D.IsCond T Y (subtreeAt p s) := by
   have ht := h.tree.isTree_cone hs
   refine ⟨ht.sub, ht.ne, ht.down, ht.next, fun n ↦ ?_, fun l hl ↦ ?_⟩
   · obtain ⟨k, hk⟩ := h.big n
     refine ⟨max k (lh s), fun t ht hkt hT ↦ ?_⟩
     rw [lab_cone (h.tree.sub_of_cone hs ht (by omega))]
-    exact hk t (cone_sub ht) (by omega) hT
+    exact hk t (subtreeAt_subset ht) (by omega) hT
   · obtain ⟨k, hk⟩ := h.right l hl
     refine ⟨max k (lh s), fun t ht hkt hT ↦ ?_⟩
-    obtain ⟨d, hd, hr⟩ := hk t (cone_sub ht) (by omega) hT
+    obtain ⟨d, hd, hr⟩ := hk t (subtreeAt_subset ht) (by omega) hT
     refine ⟨d, mem_nums_lab.mp ?_, hr⟩
     rw [lab_cone (h.tree.sub_of_cone hs ht (by omega))]
     exact mem_nums_lab.mpr hd

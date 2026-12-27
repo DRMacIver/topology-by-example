@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Events.Global
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.BookDef
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Represent
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 
 /-!
 # Uniform countable witnesses for replacements
@@ -125,7 +126,7 @@ theorem uniform (hr : Replacement M.carrier R) (hc : HasCCC M.carrier P)
     unfold S
     zfdef [hr.def_replies (P := P) hx ht he.mem, definable_le P]
   have hd : Definable1 M.carrier fun p ↦ ∃ D ∈ cntSubsetsIn M.carrier X, S p D := by zfdef [hs]
-  obtain ⟨I, hi, -, hc', hI, hmeet⟩ := pieces hc hd
+  obtain ⟨I, hi, -, hc', hI, hmeet⟩ := HasCCC.exists_countable_deciding hc hd
     (fun _ _ hl ⟨_, hd, hh⟩ ↦ ⟨_, hd, fun _ hq h ↦ hh _ hq (h.trans hl)⟩)
     fun _ hg ↦ hr.local_replies hc hx ht he hg (h _ hg)
   obtain ⟨D, hd, hh⟩ := common hx hi hc' hs

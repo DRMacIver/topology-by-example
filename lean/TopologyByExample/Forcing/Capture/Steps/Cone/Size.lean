@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Configurations.Sizes
 public import TopologyByExample.Forcing.Capture.Steps.Cone.Guide
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 import TopologyByExample.Forcing.Capture.Frame.Configurations.Blocks
 
 /-!
@@ -34,7 +35,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {X n U : ZFSet.{u}}
 theorem CaptureTraces.borel_size (hx : X ∈ V) (hn : n ∈ ZFSet.omega) (hc : CHIn V) :
     HasInjectionIn V (borel V X n) (aleph1In V) :=
   generated_size (CaptureEvents.cylinders_basis hx (trans omega_mem hn)) hc
-    (CohenSymmetry.small_of_countable (cylinders_mem _ hx _ (trans omega_mem hn))
+    (smallIn_of_isCountableIn (cylinders_mem _ hx _ (trans omega_mem hn))
       (cylinders_count hx hn))
 
 namespace PositiveCone

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Vertices.Fusion
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Narrow
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionForcing.Width
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Set.Finite.Range
 
@@ -34,18 +35,19 @@ open TransitiveModel PartitionForcing
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {J l p q r A D : ZFSet.{u}} {k m : ℕ}
 
 /-- A perfect subtree has a cone contained in the prescribed tree. -/
-def Cuts (T S : ZFSet.{u}) : Prop := ∃ t ∈ T, sacksSubtree T t ⊆ S
+def Cuts (T S : ZFSet.{u}) : Prop := ∃ t ∈ T, subtreeAt T t ⊆ S
 
 /-- Cylinder refinements are definable. -/
 theorem definable_cuts : Definable2 V Cuts := by
   unfold Cuts
-  zfdef [def_cone, cone_mem]
+  have hm : ∀ T ∈ V, ∀ s ∈ V, subtreeAt T s ∈ V := fun _ hT _ hs ↦ subtreeAt_mem hT hs
+  zfdef [def_cone, hm]
 
 /-- A cone witnessing inclusion gives compatibility in any forest containing the trees. -/
 theorem Cuts.common {T S : ZFSet.{u}} (h : Cuts T S) (hJ : Forest V J) (ht : T ∈ J) :
     Common J T S := by
   obtain ⟨t, ht', h⟩ := h
-  exact ⟨_, hJ.cone _ ht _ ht', laverSubtree_subset _ _, h⟩
+  exact ⟨_, hJ.cone _ ht _ ht', subtreeAt_subset, h⟩
 
 /-- Every tuple of perfect subtrees can be restricted to a rectangle in the cover. -/
 def Covers (V : Set ZFSet.{u}) [TransitiveModel V] (l p A : ZFSet.{u}) : Prop :=

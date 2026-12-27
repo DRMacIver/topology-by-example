@@ -136,7 +136,7 @@ theorem TabledIn.ar (hm : ArithModel W θ N) (hPN : P ∈ N) (hPω : ∀ p ∈ P
     Ar (reals N) fun p : ℕ × ℕ × ℕ × ℕ ↦ Dc (row H p.1) p.2.1 p.2.2.1 p.2.2.2 := by
   have hne := hm.nonempty
   have hω := hm.omega
-  have hg := prod_in hm.model hω hω
+  have hg := Model.prod_mem hm.model hω hω
   have hA := hm.arithClosed
   obtain ⟨A, hAN, hAD⟩ := hD
   obtain ⟨K, hK, hKR⟩ := PAr.bdef hm (R := fun H U n ↦ ∀ m : ℕ, m ∈ U ↔ Nat.pair n m ∈ H)
@@ -163,7 +163,7 @@ theorem TabledIn.reads (hm : ArithModel W θ N) (hP : IsCodes V W x Z P) (hPN : 
       ∀ F, natSet F ∈ P → (K (natSet F) ↔ ReadsC Dc F d) := by
   have hne := hm.nonempty
   have hω := hm.omega
-  have hg := prod_in hm.model hω hω
+  have hg := Model.prod_mem hm.model hω hω
   have hA := hm.arithClosed
   have hd := hm.nat d
   obtain ⟨A, hAN, hAD⟩ := hD
@@ -276,7 +276,7 @@ theorem exists_readsC (h : IsGround V ι r U) (hc : Catching V W U) (hY : Y ∈ 
   have h1 : aleph1In V ∈ N := hN _ (by simp)
   have hPV : powersetIn V ZFSet.omega ∈ N := hN _ (by simp)
   have hFN : natSet F ∈ N := hN _ (by simp)
-  have hg := prod_in hm hω hω
+  have hg := Model.prod_mem hm hω hω
   have hAr := arithClosed_reals (V := W)
   obtain ⟨G, -, hG, hGG, hGk⟩ := exists_fusion h hc hm' hr h1 hPV hY hP hPN
     (R := fun k F ↦ ∃ a, Dc F k.unpair.1 k.unpair.2 a) (fun b hb ↦ by

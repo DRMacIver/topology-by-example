@@ -14,6 +14,7 @@ public import TopologyByExample.Forcing.Proper.Closed
 public import TopologyByExample.Forcing.Proper.Decisions
 public import TopologyByExample.Forcing.Proper.Definition
 public import TopologyByExample.Forcing.Sequence.Append
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Laver trees
@@ -100,33 +101,18 @@ theorem IsLaverStem.subset_of_tree_subset {T' T s' s : ZFSet.{u}}
         exact (hkne heq).elim
   · exact hge
 
-/-- Subtree of `T` determined by a node `t ∈ T`: `{ u ∈ T | u ⊆ t ∨ t ⊆ u }`. -/
-def laverSubtree (T t : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun u => u ⊆ t ∨ t ⊆ u) T
-
-theorem laverSubtree_mem {T t : ZFSet.{u}} (hTM : T ∈ M) (htM : t ∈ M) :
-    laverSubtree T t ∈ M := by
-  have hP : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ρ 0 ⊆ ρ 1 ∨ ρ 1 ⊆ ρ 0) :=
-    (PureDelta0.subset 0 1).or (PureDelta0.subset 1 0)
-  have hD1 := hP.toDefinable1 (M := M) [t] (fun z hz => by
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz; exact hz ▸ htM)
-  exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]) hTM
-
-theorem laverSubtree_subset (T t : ZFSet.{u}) : laverSubtree T t ⊆ T := ZFSet.sep_subset
-
 theorem isLaverTree_laverSubtree {T s t : ZFSet.{u}} (hT : IsLaverTree M T)
     (hs : IsLaverStem T s) (htT : t ∈ T) (hst : s ⊆ t) :
-    IsLaverTree M (laverSubtree T t) ∧ IsLaverStem (laverSubtree T t) t := by
+    IsLaverTree M (subtreeAt T t) ∧ IsLaverStem (subtreeAt T t) t := by
   have hTrans := TransitiveModel.trans (M := M)
   have htM : t ∈ M := hTrans hT.1 htT
-  have hStem : IsLaverStem (laverSubtree T t) t := by
+  have hStem : IsLaverStem (subtreeAt T t) t := by
     refine ⟨ZFSet.mem_sep.mpr ⟨htT, Or.inl (fun _ h => h)⟩,
       fun u hu => (ZFSet.mem_sep.mp hu).2, fun u hu htu N hNW => ?_⟩
     obtain ⟨k, hkW, hNk, hsn⟩ :=
       hs.2.2 u (ZFSet.mem_sep.mp hu).1 (fun _ h => htu (hst h)) N hNW
     exact ⟨k, hkW, hNk, ZFSet.mem_sep.mpr ⟨hsn, Or.inr (fun _ h => subset_snoc u k (htu h))⟩⟩
-  refine ⟨⟨laverSubtree_mem hT.1 htM, fun _ hu => hT.2.1 (ZFSet.mem_sep.mp hu).1,
+  refine ⟨⟨subtreeAt_mem hT.1 htM, fun _ hu => hT.2.1 (ZFSet.mem_sep.mp hu).1,
     fun u hu m hm => ?_, t, hStem⟩, hStem⟩
   obtain ⟨huT, hcomp⟩ := ZFSet.mem_sep.mp hu
   have hresT : restrict u m ∈ T := hT.2.2.1 u huT m hm

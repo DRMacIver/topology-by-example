@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HitSystems.BigLinks
+public import TopologyByExample.Forcing.HitSystems.GoodSteps
 import TopologyByExample.Forcing.FilterMiller.Souslin
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
@@ -61,13 +62,13 @@ private theorem mem_nearGraph {y k F : ZFSet.{u}} (hy : y ∈ aleph1In V)
 /-- All parts of `d` above nodes other than `t` put a member near `c` into the family. -/
 private def All (V : Set ZFSet.{u}) [TransitiveModel V] (Z A E c : ZFSet.{u}) (t : Finset ℕ)
     (d : Pre) : Prop :=
-  ∀ s ∈ d.S, s ≠ t → Put (nearGraph V Z A) A E c (above s d)
+  ∀ s ∈ d.S, s ≠ t → FiniteNorm.Put (nearGraph V Z A) A E c (above s d)
 
 private theorem def_all (hZ : Z ∈ V) (hA : A ∈ V) (hE : E ∈ V)
     {f : (ℕ → ZFSet.{u}) → ZFSet.{u}} {g : (ℕ → ZFSet.{u}) → Finset ℕ}
     {P : (ℕ → ZFSet.{u}) → Pre} (hf : DefTerm V f) (hg : Term V g) (hP : PTerm V P) :
     DefinablePred V (fun ρ ↦ All V Z A E (f ρ) (g ρ) (P ρ)) := by
-  have h : DefinablePred V (fun ρ ↦ Put (nearGraph V Z A) A E (f fun n ↦ ρ (n + 1))
+  have h : DefinablePred V (fun ρ ↦ FiniteNorm.Put (nearGraph V Z A) A E (f fun n ↦ ρ (n + 1))
       (above (de (Finset ℕ) (ρ 0)) (P fun n ↦ ρ (n + 1)))) :=
     def_put (nearGraph_mem hZ hA) hA hE hf.shift (.above (.ofDef (.var 0)) hP.shift)
   unfold All
@@ -77,9 +78,9 @@ private theorem def_all (hZ : Z ∈ V) (hA : A ∈ V) (hE : E ∈ V)
 private theorem put_near {x m y k : ZFSet.{u}} {C : Pre} (hx : x ∈ aleph1In V)
     (hm : m ∈ ZFSet.omega.{u}) (hy : y ∈ aleph1In V) (hk : k ∈ ZFSet.omega.{u})
     (h : ∀ v, Nb Z y k v → Nb Z x m v)
-    (hC : Put (nearGraph V Z A) A E (ZFSet.pair y k) C) :
-    Put (nearGraph V Z A) A E (ZFSet.pair x m) C :=
-  hC.mono fun _ hF ↦
+    (hC : FiniteNorm.Put (nearGraph V Z A) A E (ZFSet.pair y k) C) :
+    FiniteNorm.Put (nearGraph V Z A) A E (ZFSet.pair x m) C :=
+  hC.mono fun _ _ hF ↦
     let ⟨hF, h'⟩ := (mem_nearGraph hy hk).mp hF
     (mem_nearGraph hx hm).mpr ⟨hF, fun v hv ↦ h v (h' v hv)⟩
 
@@ -98,20 +99,22 @@ private theorem exists_bound_all (hZ : Z ∈ V) (hs : IsDenseSystemIn V Z) (hf :
   have hC : ZFSet.prod (aleph1In V) ZFSet.omega ∈ V := prod_mem h1 hω
   have hbound := ev_pick_set (V := V) h1 (R := fun p _ γ ↦ ∀ y ∈ aleph1In V, γ ∈ y →
       ∀ k ∈ ZFSet.omega.{u}, ∀ u ∈ ZFSet.omega.{u}, ∃ q, RealP V q ∧ ∃ v,
-        Link o (Put (nearGraph V Z A) A E (ZFSet.pair y k)) (de ℕ u) p q v) (by
+        Link o (FiniteNorm.Put (nearGraph V Z A) A E (ZFSet.pair y k)) (de ℕ u) p q v) (by
     have h : DefinablePred V (fun ρ ↦ ∃ q, RealP V q ∧ ∃ v,
-        Link o (Put (nearGraph V Z A) A E (ZFSet.pair (ρ 2) (ρ 1))) (de ℕ (ρ 0)) (dp (ρ 4)) q v) :=
-      ex_pre (ex_coded (P := fun v ρ ↦ Link o (Put (nearGraph V Z A) A E
+        Link o (FiniteNorm.Put (nearGraph V Z A) A E (ZFSet.pair (ρ 2) (ρ 1))) (de ℕ (ρ 0))
+        (dp (ρ 4)) q v) :=
+      ex_pre (ex_coded (P := fun v ρ ↦ Link o (FiniteNorm.Put (nearGraph V Z A) A E
         (ZFSet.pair (ρ 3) (ρ 2))) (de ℕ (ρ 1)) (dp (ρ 5)) (dp (ρ 0)) v)
           (def_link hBV hA hEV o (.pair (.var 4) (.var 3)) (.ofDef (.var 2)) (.dp (.var 6))
             (.dp (.var 1)) (.ofDef (.var 0))))
     zfdef [h])
   have hpick := ev_pick (V := V) (prod_mem hC hω) (R := fun e p _ d ↦
       ∀ c ∈ ZFSet.prod (aleph1In V) ZFSet.omega, ∀ u ∈ ZFSet.omega.{u}, e = ZFSet.pair c u →
-        ∃ v, Link o (Put (nearGraph V Z A) A E c) (de ℕ u) p d v) (by
+        ∃ v, Link o (FiniteNorm.Put (nearGraph V Z A) A E c) (de ℕ u) p d v) (by
     have h : DefinablePred V (fun ρ ↦ ∃ v,
-        Link o (Put (nearGraph V Z A) A E (ρ 1)) (de ℕ (ρ 0)) (dp (ρ 3)) (dp (ρ 5)) v) :=
-      ex_coded (P := fun v ρ ↦ Link o (Put (nearGraph V Z A) A E (ρ 1)) (de ℕ (ρ 0)) (dp (ρ 3))
+        Link o (FiniteNorm.Put (nearGraph V Z A) A E (ρ 1)) (de ℕ (ρ 0)) (dp (ρ 3)) (dp (ρ 5)) v) :=
+      ex_coded (P := fun v ρ ↦ Link o (FiniteNorm.Put (nearGraph V Z A) A E (ρ 1)) (de ℕ (ρ 0))
+        (dp (ρ 3))
         (dp (ρ 5)) v) (def_link hBV hA hEV o (.var 2) (.ofDef (.var 1)) (.dp (.var 4))
           (.dp (.var 6)) (.ofDef (.var 0)))
     zfdef [h])
@@ -121,7 +124,7 @@ private theorem exists_bound_all (hZ : Z ∈ V) (hs : IsDenseSystemIn V Z) (hf :
   have hnat (n : ℕ) : zfNat.{u} n ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega
     hm.elem.2.2 ⟨_, hZN⟩ (zfNat_mem_omega n)
   refine ⟨_, hm.height_mem, fun x hx hxN m hmω ↦ ?_⟩
-  let T := Put (nearGraph V Z A) A E (ZFSet.pair x m)
+  let T := FiniteNorm.Put (nearGraph V Z A) A E (ZFSet.pair x m)
   have hX : DefinablePred V (fun ρ ↦ cd (dp (ρ 1)) ∈ N ∧ Cond (dp (ρ 1)) o ∧
       ∀ a ∈ o, a < de ℕ (ρ 0)) := by
     have hc : DefTerm V (fun ρ ↦ cd (dp (ρ 1))) := .cd (.dp (.var 1))

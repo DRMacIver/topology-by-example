@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.ConvergenceModels.CohenReflect
 public import TopologyByExample.Forcing.ConvergenceModels.Step
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
@@ -96,8 +97,8 @@ theorem part_isGeneric_part (hκ : κ ∈ M.carrier) (he : e ∈ M.carrier) (he�
       q ∈ val (part e G) δ ↔ ∃ a ∈ part e G, ForcesMem Q a (check Q.one q) δ := by
     have := truth_mem hH (check_mem h1 (trans hD hq)) hδ (isName_check Q.one_mem_P q) hδn
     rwa [val_check hH.one_mem] at this
-  obtain ⟨r, hr, a, ha, q, hq, har, hqr, h⟩ := meets_of_cofinal hG
-    (Q := fun r ↦ ∃ a ∈ Q.P, ∃ q ∈ D.P, a ⊆ r ∧ q ⊆ r ∧ ForcesMem Q a (check Q.one q) δ)
+  obtain ⟨r, hr, a, ha, q, hq, har, hqr, h⟩ := IsGeneric.meets_of_refinements hG
+    (F := fun r ↦ ∃ a ∈ Q.P, ∃ q ∈ D.P, a ⊆ r ∧ q ⊆ r ∧ ForcesMem Q a (check Q.one q) δ)
     (by zfdef [hf.app (.var _) (hc (.var _))]) (by
       intro p hp
       have hpP := hG.subset hp

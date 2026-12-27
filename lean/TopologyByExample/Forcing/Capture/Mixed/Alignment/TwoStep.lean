@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Factorization.Reading
 public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Interval
 public import TopologyByExample.Forcing.Capture.Mixed.Alignment.Marking
 public import TopologyByExample.Forcing.Capture.Mixed.Transition.Step
@@ -69,7 +70,7 @@ theorem paired (hj : IsGeneric t₀.poset J) (hg : IsGeneric P (part P J))
 in the full generic filter. -/
 theorem reaches (hj : IsGeneric t₀.poset J) (hg : IsGeneric P (part P J))
     (hp : p ∈ part P J) (hu : p ∈ aligned P K h)
-    (he : Meets (R.eval hg) (genericSubmodel P K (part P J)) (secondFilter t₀ J))
+    (he : CaptureMixed.Meets (R.eval hg) (genericSubmodel P K (part P J)) (secondFilter t₀ J))
     (hm : Matches P K h (part P J) (secondFilter t₀ J)) :
     Hit J (aligned t₀.poset K h) := by
   let X := ZFSet.sep (fun τ ↦ val (part P J) τ ∈ secondFilter t₀ J) (names P K)
@@ -109,7 +110,7 @@ theorem interval : Align P t₀.poset K h := by
   subst G
   have hxj := hj.upward (hJi _ hdg _ he hr) hx htx
   have hrH : r ∈ secondFilter t₀ J := by
-    obtain ⟨a, ha, τ, hτ, rfl⟩ := pair_for hg hr.mem_left
+    obtain ⟨a, ha, τ, hτ, rfl⟩ := TwoStep.exists_pair_of_eval_mem hg hr.mem_left
     exact ((active_tag t₀ hj hg hτ).mp (hJi _ ha _ hτ (.refl hr.mem_left))).2
   obtain ⟨hH, hm⟩ := hl _ (second_generic t₀ hj hg) hrH
   obtain ⟨q, hq, hu⟩ := s₀.reaches hj hg hpg hp hH hm

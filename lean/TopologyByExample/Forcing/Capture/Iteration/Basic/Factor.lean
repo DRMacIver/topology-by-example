@@ -33,16 +33,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V}
 variable {G H : Set ZFSet.{u}}
 variable {i j f p q : ZFSet.{u}}
 
-/-- A condition compatible with every member of a generic filter belongs to it. -/
-theorem mem_of_compat (hG : IsGeneric P G) (hp : p ∈ P.P)
-    (h : ∀ q ∈ G, P.Compat p q) : p ∈ G := by
-  have hp' := trans P.P_mem hp
-  obtain ⟨q, hq, hl⟩ := generic_hit hG (R := fun q ↦ P.Le q p) (by zfdef [definable_le P])
-    (fun q hq ↦ by
-      obtain ⟨r, -, hrp, hrq⟩ := h q hq
-      exact ⟨r, hrq, hrp⟩)
-  exact hG.upward hq hp hl
-
 namespace Plan.Iter
 
 variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
@@ -96,7 +86,7 @@ theorem project_from_quotient (h : j ⊆ i) (hG : IsGeneric J.poset G)
     exact hpG
   have hh := I.project_generic J h (I.from_quotient J h hG hH)
   exact Set.Subset.antisymm hs fun _ hp ↦
-    mem_of_compat hh (hG.subset hp) fun _ hq ↦ hG.compat hp (hs hq)
+    mem_of_compatible hh (hG.subset hp) fun _ hq ↦ hG.compat hp (hs hq)
 
 /-- Forcing first with the prefix then with the quotient produces exactly the
 same extension as the generic for the longer iteration. -/

@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Capture.Frame.Vertices.Requests
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Separate
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Extending a forest while preserving seals
@@ -54,7 +55,7 @@ private theorem assign_tree (hJ : Forest V J) (hJ' : Forest V J')
   refine ⟨_, hJ.full, v, isOrdinal_omega.isTransitive.mem_trans hi hl,
     _, hc, h, fun he ↦ (he hi).elim, fun _ ↦ ?_⟩
   rw [apply_eq_of_mem (isFunction_of_isFunc hp) hv]
-  exact laverSubtree_subset _ _
+  exact subtreeAt_subset
 
 /-- The mixed requirements suffice for predensity after taking the hull. -/
 theorem Protected.seals (h : Protected V J K l p) (hJ : Forest V J) (hs : Seals V J K)

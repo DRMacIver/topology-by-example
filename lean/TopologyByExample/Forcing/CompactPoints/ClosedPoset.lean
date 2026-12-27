@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Adherence
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!
@@ -90,7 +91,7 @@ theorem top_mem (hzu : IsUltra V (· ∈ z)) : S.top ∈ closers V I R k z :=
 /-- Below each condition there is one such that all points in its closure are deep in countably many
 given sets around `z`. -/
 theorem exists_below (hF : NoFree V R) (hz : z ∈ V) (hzu : IsUltra V (· ∈ z))
-    (hb : b ∈ closers V I R k z) (hN : N ∈ V) (hNs : N ⊆ reals V) (hNc : IsCountableIn V N)
+    (hb : b ∈ closers V I R k z) (hN : N ∈ V) (hNs : N ⊆ realsIn V) (hNc : IsCountableIn V N)
     (hNz : ∀ W ∈ N, Around V R z W) : ∃ d ∈ closers V I R k z, CloserLe V R k d b ∧
       ∀ ξ ∈ I, Adh V R k d (In k ξ) → ∀ W ∈ N, Deep V R k ξ W := by
   have h1 := S.idx_mem

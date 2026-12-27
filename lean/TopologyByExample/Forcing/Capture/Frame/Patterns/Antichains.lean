@@ -27,7 +27,6 @@ universe u
 namespace TopologyByExample.Forcing.CapturePatterns
 
 open TransitiveModel
-open LaverHitting (definable2_positive)
 
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
@@ -99,7 +98,7 @@ theorem pattern_pairs_countable {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD)
     exact hanti s t z w
       ((hread (pair_mem (trans hT hs) (trans hZ hz))).mpr ⟨a, ha, hf⟩)
       ((hread (pair_mem (trans hT ht) (trans hZ hw))).mpr ⟨a, ha, hg⟩)
-  obtain ⟨B, hB, h⟩ := seal_generic hG hZ hi hI hc (definable2_positive P hτ) hs
+  obtain ⟨B, hB, h⟩ := seal_generic hG hZ hi hI hc (definable2_forcesCheckMem P hτ) hs
     (fun _ _ hl _ hf ↦ ForcesMem.mono hf hl)
   obtain ⟨hm, -, ⟨e, he, hi⟩⟩ := (mem_ctbl (prod_mem hT hZ)).mp hB
   have hV : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension P hG.one_mem

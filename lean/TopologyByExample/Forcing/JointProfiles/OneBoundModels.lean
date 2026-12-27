@@ -36,11 +36,6 @@ open TransitiveModel PartitionForcing CreatureQSet ProperPreservation
 variable {M V W N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V] [TransitiveModel W]
   [TransitiveModel N]
 
-omit [TransitiveModel V] in
-private theorem Width.apply_eq {c : ℕ → ℕ} {γ : ZFSet.{u}} (h : Width V c γ) (n : ℕ) :
-    apply γ (zfNat n) = zfNat (c n) :=
-  apply_eq_of_mem (isFunction_of_isFunc h.func) (h.val n)
-
 /-- If the functions below `b` in an extension of a model `V` of the continuum hypothesis with the
 same `ω₁` are captured by slaloms of `V` of a much smaller width, then localisation below one bound
 holds in the extension. -/

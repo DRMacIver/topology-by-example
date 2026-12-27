@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Powerset
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Sequence
 public import TopologyByExample.Forcing.Model.FunctionValues
 
@@ -37,7 +38,7 @@ structure Large (M : Set ZFSet.{u}) [TransitiveModel M] (J : ZFSet.{u}) : Prop w
   /-- Each row is indexed by an ordinal below ω₂. -/
   sub : J ⊆ aleph2In M
   /-- Its cardinality exceeds ℵ₁ in the model. -/
-  big : ¬Small M J
+  big : ¬SmallIn M J
 
 /-- A large set meets every strict tail. -/
 theorem Large.above (h : Large M J) {β : ZFSet.{u}} (hβ : β ∈ aleph2In M) :
@@ -54,7 +55,7 @@ theorem Large.above (h : Large M J) {β : ZFSet.{u}} (hβ : β ∈ aleph2In M) :
   simp [h]
 
 /-- Uniformise a definable choice from a small set of codes on a large subfamily. -/
-theorem Large.thin (h : Large M J) (hD : D ∈ M) (hsmall : Small M D)
+theorem Large.thin (h : Large M J) (hD : D ∈ M) (hsmall : SmallIn M D)
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hd : Definable2 M R)
     (hex : ∀ i ∈ J, ∃ d ∈ D, R i d) :
     ∃ J' ⊆ J, Large M J' ∧ ∃ d ∈ D, ∀ i ∈ J', R i d := by
@@ -71,12 +72,12 @@ theorem Large.thin (h : Large M J) (hD : D ∈ M) (hsmall : Small M D)
     have hkm : K ∈ M := sep_mem_of_definable (P := fun i ↦ R i d)
       ((hd.reindex (fun | 0 => 1 | _ => 0)).spec (ht hD hdm)) h.mem
     have hks : K ⊆ aleph2In M := fun _ hi ↦ h.sub (ZFSet.mem_sep.mp hi).1
-    have hkSmall : Small M K := by
+    have hkSmall : SmallIn M K := by
       by_contra hbig
       exact hno ⟨K, ZFSet.sep_subset, ⟨hkm, hks, hbig⟩, d, hdm, fun _ hi ↦ (ZFSet.mem_sep.mp hi).2⟩
     obtain ⟨β, hβ, hsub⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hkm hks hkSmall
     exact ⟨β, hβ, fun i hi hi' ↦ hsub (ZFSet.mem_sep.mpr ⟨hi, hi'⟩)⟩)
-  obtain ⟨β, hβ, hlt⟩ := hsmall.bound hD hbm hbf (fun _ hx ↦ hx)
+  obtain ⟨β, hβ, hlt⟩ := exists_bound_of_smallIn hsmall hD hbm hbf (fun _ hx ↦ hx)
   obtain ⟨i, hi, hβi⟩ := h.above hβ
   obtain ⟨d, hdm, hd'⟩ := hex i hi
   have hit := pair_apply_mem_of_isFunc hbf hdm
@@ -93,7 +94,7 @@ theorem Large.same_set (h : Large M J) (hCH : CHIn M) (hD : D ∈ M) (hc : IsCou
   have dc : Definable2 M code :=
     DefinablePred.ball_const ht hD
       ((hd.reindex (fun | 0 => 1 | _ => 0)).iff (DefinablePred.mem hn 0 2))
-  have hs : Small M (powersetIn M D) := hasInjectionIn_trans (powersetIn_mem hD)
+  have hs : SmallIn M (powersetIn M D) := hasInjectionIn_trans (powersetIn_mem hD)
     (powersetIn_mem omega_mem) aleph1In_mem
     (hasInjectionIn_powersetIn_of_hasInjectionIn hD omega_mem hc) hCH
   obtain ⟨J', hsub, hl, S, _, hS⟩ := h.thin (powersetIn_mem hD) hs dc (by

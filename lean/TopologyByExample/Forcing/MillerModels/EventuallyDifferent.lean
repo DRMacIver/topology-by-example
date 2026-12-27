@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
@@ -44,7 +45,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel PartitionTight Filter
-open RandomGuess (primrec_two_pow)
+open RandomGuess (ar_mem primrec_two_pow)
 
 /-- The set selects at most one number below `2 ^ (n + 2)` for each `n`. -/
 @[expose] def Selects (S : Set ℕ) : Prop := ∀ n, ∀ v < 2 ^ (n + 2), ∀ w < 2 ^ (n + 2),
@@ -73,7 +74,7 @@ theorem EventuallyDifferentIn.not_smallHittingIn (h : EventuallyDifferentIn M) :
     rintro j ⟨h1, -, h2⟩
     exact ⟨_, h2, by rw [h1, Nat.pair_unpair]⟩
   · obtain ⟨z, hz, hzl, hzS⟩ := h D hD hDω hD1
-    have hz' : Ar (reals M) fun k : ℕ ↦ z k.unpair.1 = k.unpair.2 := MeasuredQSet.ar_mem hz
+    have hz' : Ar (reals M) fun k : ℕ ↦ z k.unpair.1 = k.unpair.2 := ar_mem hz
     have hinj : Function.Injective fun n ↦ Nat.pair n (z n) := fun m n h ↦
       (Nat.pair_eq_pair.mp h).1
     refine ⟨Set.range fun n ↦ Nat.pair n (z n), ?_, Set.infinite_range_of_injective hinj,
@@ -216,7 +217,7 @@ theorem eventuallyDifferentIn_of_random (h : ∀ D ∈ M, D ⊆ powersetIn M ZFS
   have h1 : zfNat.{u} 1 ∈ M := trans hω (zfNat_mem_omega 1)
   have hpow := primrec_two_pow
   let X : Set ℕ := {n | ZFSet.pair (zfNat n) (zfNat.{u} 1) ∈ r}
-  have hX : Ar (reals M) fun n : ℕ ↦ n ∈ X := MeasuredQSet.ar_mem
+  have hX : Ar (reals M) fun n : ℕ ↦ n ∈ X := ar_mem
     (mem_reals (P := fun n ↦ ZFSet.pair n (zfNat 1) ∈ r) (by zfdef) fun n ↦ Iff.rfl)
   -- `z n` has the digits which `r` has in the `n`th block.
   have hz (n : ℕ) : ∃ v < 2 ^ (n + 2), ∀ j < n + 2, v / 2 ^ j % 2 = 1 ↔ Nat.pair n j ∈ X := by
@@ -257,7 +258,7 @@ theorem eventuallyDifferentIn_of_random (h : ∀ D ∈ M, D ⊆ powersetIn M ZFS
       have h5 := hzd k.unpair.1
       rw [show z k.unpair.1 = k.unpair.2 from h] at h4 h5
       exact ⟨h4, h5⟩, fun ⟨h4, h5⟩ ↦ huniq _ _ h4 h5⟩
-  · have hS' : Ar (reals N) fun n : ℕ ↦ n ∈ S := MeasuredQSet.ar_mem (hDN _ hS)
+  · have hS' : Ar (reals N) fun n : ℕ ↦ n ∈ S := ar_mem (hDN _ hS)
     have hY : Ar (reals N) fun k : ℕ ↦ ∃ v : ℕ, v < 2 ^ (k.unpair.1 + 2) ∧
         Nat.pair k.unpair.1 v ∈ S ∧ v / 2 ^ k.unpair.2 % 2 = 1 := by
       have h3 := hS'.comp h𝒩 (f := fun p : ℕ × ℕ ↦ Nat.pair p.1.unpair.1 p.2)

@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 public import TopologyByExample.Forcing.ProperModels.Reals
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
 
 /-!
@@ -113,7 +115,7 @@ theorem exists_pruned (hJ : IsInjection (ZFSet.prod ZFSet.omega ZFSet.omega) ZFS
     · push Not at ha
       refine (Nat.cast_le.mpr (Nat.le_succ k)).trans (h.trans (size_mono fun x hx ↦ ?_))
       exact ZFSet.mem_sep.mpr ⟨ha x hx, (ZFSet.mem_sep.mp hx).2⟩
-  have hdown : ∀ t ∈ U, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ U := fun t ht s hs hst ↦
+  have hdown : ∀ t ∈ U, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ U := fun t ht s hs hst ↦
     hU.mpr ⟨hT.down t (hU.mp ht).1 s hs hst, fun n hn hmn i hi h ↦
       (hU.mp ht).2 n hn hmn i hi (hst h)⟩
   refine ⟨U, ⟨hUV, hsub, ⟨∅, hU.mpr ⟨hT.empty_mem, fun _ _ _ _ _ h ↦
@@ -147,8 +149,9 @@ theorem exists_decides (hT : IsWide V T) (hn : n ∈ ZFSet.omega.{u}) :
     rw [dom_eq hs', hl]
     exact zfNat_mem_iff.mpr (Nat.lt_succ_self n)
   obtain ⟨i, hi⟩ := mem_dom.mp hns
-  refine ⟨cone T s, hT.cone hs, cone_sub, i, (value_mem (hT.sub hs) hi).2.1, fun t ht hnt ↦ ?_⟩
-  obtain ⟨ht, h | h⟩ := mem_cone.mp ht
+  refine ⟨subtreeAt T s, hT.cone hs, subtreeAt_subset, i, (value_mem (hT.sub hs) hi).2.1,
+    fun t ht hnt ↦ ?_⟩
+  obtain ⟨ht, h | h⟩ := mem_subtreeAt.mp ht
   · obtain ⟨j, hj⟩ := mem_dom.mp hnt
     exact (finSeqs_isFunction hs').2 _ _ _ hi (h hj) ▸ hj
   · exact h hi

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.FreePoints.Points
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
@@ -41,21 +42,17 @@ open TransitiveModel
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {X τ φ A F J N O O' S U W b g k l m n s t u x y z ξ η σ : ZFSet.{u}}
 
-/-- The set of all sets of natural numbers. -/
-abbrev rls (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  powersetIn V ZFSet.omega
-
 /-- The set of boxes. -/
 @[expose] def bxs (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) : ZFSet.{u} :=
-  finSubsetsIn V (ZFSet.prod X (rls V))
+  finSubsetsIn V (ZFSet.prod X (realsIn V))
 
 /-- The point `x` belongs to the box `b`. -/
 @[expose] def InBox (V : Set ZFSet.{u}) [TransitiveModel V] (X x b : ZFSet.{u}) : Prop :=
-  ∀ ξ ∈ X, ∀ A ∈ rls V, ZFSet.pair ξ A ∈ b → NearAt x ξ (· ∈ A)
+  ∀ ξ ∈ X, ∀ A ∈ realsIn V, ZFSet.pair ξ A ∈ b → NearAt x ξ (· ∈ A)
 
 /-- All indices of the box `b` belong to `u`. -/
 @[expose] def OnSet (V : Set ZFSet.{u}) [TransitiveModel V] (X b u : ZFSet.{u}) : Prop :=
-  ∀ ξ ∈ X, ∀ A ∈ rls V, ZFSet.pair ξ A ∈ b → ξ ∈ u
+  ∀ ξ ∈ X, ∀ A ∈ realsIn V, ZFSet.pair ξ A ∈ b → ξ ∈ u
 
 /-- The set of families of boxes with countably many indices. -/
 @[expose] def fms (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) : ZFSet.{u} :=
@@ -78,22 +75,21 @@ structure MaxIdeal (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ J : ZFSet.{u
     ∃ x ∈ pts V X τ, ∀ O ∈ F, ¬ InSome V X x O
   max : ∀ O ∈ fms V X, O ∉ J → ∃ F : Set ZFSet.{u}, F.Finite ∧ (∀ O ∈ F, O ∈ J) ∧
     ∀ x ∈ pts V X τ, InSome V X x O ∨ ∃ O' ∈ F, InSome V X x O'
-  cover : ∀ ξ ∈ X, ∀ A ∈ rls V, ZFSet.pair ξ A ∈ φ → {{ZFSet.pair ξ A}} ∈ J
+  cover : ∀ ξ ∈ X, ∀ A ∈ realsIn V, ZFSet.pair ξ A ∈ φ → {{ZFSet.pair ξ A}} ∈ J
 
-theorem rls_mem : rls V ∈ V := powersetIn_mem omega_mem
-
-theorem bxs_mem (hX : X ∈ V) : bxs V X ∈ V := finSubsetsIn_mem (prod_mem hX rls_mem)
+theorem bxs_mem (hX : X ∈ V) : bxs V X ∈ V := finSubsetsIn_mem (prod_mem hX realsIn_mem)
 
 theorem mem_bxs (hX : X ∈ V) : b ∈ bxs V X ↔
-    b ⊆ ZFSet.prod X (rls V) ∧ {x | x ∈ b}.Finite := mem_finSubsetsIn_iff (prod_mem hX rls_mem)
+    b ⊆ ZFSet.prod X (realsIn V) ∧ {x | x ∈ b}.Finite :=
+    mem_finSubsetsIn_iff (prod_mem hX realsIn_mem)
 
 theorem definable_inBox (hX : X ∈ V) : Definable2 V (InBox V X) := by
-  have h1 := rls_mem (V := V)
+  have h1 := realsIn_mem (V := V)
   unfold InBox NearAt
   zfdef
 
 theorem definable_onSet (hX : X ∈ V) : Definable2 V (OnSet V X) := by
-  have h1 := rls_mem (V := V)
+  have h1 := realsIn_mem (V := V)
   unfold OnSet
   zfdef
 
@@ -143,11 +139,11 @@ theorem sep_mem_fms (hX : X ∈ V) (hu : u ∈ V) (huX : u ⊆ X) (huc : IsCount
   exact (mem_fms hX).mpr ⟨sep_mem_of_definable (by zfdef [h, hP]) (bxs_mem hX), ZFSet.sep_subset,
     u, hu, huX, huc, fun b hb ↦ (ZFSet.mem_sep.mp hb).2.1⟩
 
-theorem single_mem_fms (hX : X ∈ V) (hξ : ξ ∈ X) (hA : A ∈ rls V) :
+theorem single_mem_fms (hX : X ∈ V) (hξ : ξ ∈ X) (hA : A ∈ realsIn V) :
     {{ZFSet.pair ξ A}} ∈ fms V X := by
   have hξV := trans hX hξ
   have hp := ZFSet.pair_mem_prod.mpr ⟨hξ, hA⟩
-  have hpV := trans (prod_mem hX rls_mem) hp
+  have hpV := trans (prod_mem hX realsIn_mem) hp
   have hc : IsCountableIn V {ξ} := by
     have := isCountableIn_insert hξV (empty_mem V) isCountableIn_empty
     rwa [LawfulSingleton.insert_empty_eq] at this
@@ -159,7 +155,7 @@ theorem single_mem_fms (hX : X ∈ V) (hξ : ξ ∈ X) (hA : A ∈ rls V) :
   · rw [ZFSet.mem_singleton.mp hb, ZFSet.mem_singleton] at h
     exact ZFSet.mem_singleton.mpr (ZFSet.pair_inj.mp h).1
 
-theorem inSome_single (hξ : ξ ∈ X) (hA : A ∈ rls V) :
+theorem inSome_single (hξ : ξ ∈ X) (hA : A ∈ realsIn V) :
     InSome V X x {{ZFSet.pair ξ A}} ↔ NearAt x ξ (· ∈ A) := by
   constructor
   · rintro ⟨b, hb, h⟩
@@ -194,7 +190,7 @@ theorem NearG.mono (h : NearG X x g y) {g' : ZFSet.{u}} (hs : g' ⊆ g) : NearG 
 
 /-- Each box containing `x` contains a neighbourhood of `x`. -/
 theorem exists_nhds (hX : X ∈ V) (hu : u ∈ V) (hb : b ∈ bxs V X) (hbu : OnSet V X b u)
-    (hx : InBox V X x b) : ∃ g ∈ gds V u, ∀ ξ ∈ X, ∀ A ∈ rls V, ZFSet.pair ξ A ∈ b →
+    (hx : InBox V X x b) : ∃ g ∈ gds V u, ∀ ξ ∈ X, ∀ A ∈ realsIn V, ZFSet.pair ξ A ∈ b →
       ∃ k ∈ ZFSet.omega, ZFSet.pair ξ k ∈ g ∧
         ∀ j ∈ ZFSet.omega, ZFSet.pair ξ (ZFSet.pair k j) ∈ x → j ∈ A := by
   obtain ⟨hs, hf⟩ := (mem_bxs hX).mp hb
@@ -227,7 +223,7 @@ theorem exists_nhds_box (hX : X ∈ V) (hu : u ∈ V) (huX : u ⊆ X) (hx : x �
         (fun j ↦ ZFSet.pair ξ (ZFSet.pair k j) ∈ x) ZFSet.omega) ∈ b := by
   obtain ⟨hs, hf⟩ := (mem_gds hu).mp hg
   have hω := omega_mem (M := V)
-  have h (p : {p // p ∈ g}) : ∃ q ∈ ZFSet.prod X (rls V), ∃ ξ k, p.val = ZFSet.pair ξ k ∧
+  have h (p : {p // p ∈ g}) : ∃ q ∈ ZFSet.prod X (realsIn V), ∃ ξ k, p.val = ZFSet.pair ξ k ∧
       q = ZFSet.pair ξ (ZFSet.sep (fun j ↦ ZFSet.pair ξ (ZFSet.pair k j) ∈ x) ZFSet.omega) := by
     obtain ⟨p, hp⟩ := p
     obtain ⟨ξ, hξ, k, hk, rfl⟩ := ZFSet.mem_prod.mp (hs hp)
@@ -238,7 +234,7 @@ theorem exists_nhds_box (hX : X ∈ V) (hu : u ∈ V) (huX : u ⊆ X) (hx : x �
   choose q hq hqv using h
   have : Finite {p // p ∈ g} := hf
   have hr : (Set.range q).Finite := Set.finite_range q
-  obtain ⟨b, hb, hbm⟩ := CccPrecaliber.exists_finite_mem (M := V) (prod_mem hX rls_mem)
+  obtain ⟨b, hb, hbm⟩ := CccPrecaliber.exists_finite_mem (M := V) (prod_mem hX realsIn_mem)
     hr.toFinset fun x hx ↦ by
       obtain ⟨p, rfl⟩ := hr.mem_toFinset.mp hx
       exact hq p
@@ -361,7 +357,7 @@ theorem exists_compl (hO : O ∈ fms V X) (h : O ∉ J) :
 theorem sUnion (hS : S ∈ V) (hSc : IsCountableIn V S) (hSJ : S ⊆ J) : ZFSet.sUnion S ∈ J := by
   have hX := S₀.index_mem
   have hY := S₀.pts_mem
-  have hR := rls_mem (V := V)
+  have hR := realsIn_mem (V := V)
   have hω := omega_mem (M := V)
   have hUV := sUnion_mem hS
   have hsome := definable_inSome hX

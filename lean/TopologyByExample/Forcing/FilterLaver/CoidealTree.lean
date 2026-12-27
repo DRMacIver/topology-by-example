@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.CoidealDecide
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.Sections
 
 /-!
 # Laver forcing relative to a family of coideals
@@ -34,32 +35,6 @@ open TransitiveModel Mathias
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {C F G R X Y s t u v x y k l p q : ZFSet.{u}}
 
 /-! ### Sections and finite sequences -/
-
-/-- The section of a set of pairs. -/
-def sec (R x : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun y ↦ ZFSet.pair x y ∈ R) (ran R)
-
-/-- The members of a section. -/
-theorem mem_sec : y ∈ sec R x ↔ ZFSet.pair x y ∈ R :=
-  ZFSet.mem_sep.trans (and_iff_right_of_imp fun h ↦ mem_ran.mpr ⟨x, h⟩)
-
-/-- Sections belong to the model. -/
-theorem sec_mem (hR : R ∈ N) (hx : x ∈ N) : sec R x ∈ N :=
-  sep_mem_of_definable (by zfdef) (ran_mem hR)
-
-/-- The section is a definable function. -/
-theorem definable_sec : Definable3 N (fun y R x ↦ y = sec R x) := by
-  have h : Definable3 N (fun y R x ↦ (∀ k ∈ y, ZFSet.pair x k ∈ R) ∧
-      ∀ k ∈ ran R, ZFSet.pair x k ∈ R → k ∈ y) :=
-    ((PureDelta0.ball 0 (PureDelta0.pair_mem 3 0 2)).and (PureDelta0.ball_ran 1
-      ((PureDelta0.pair_mem 3 0 2).imp (PureDelta0.mem 0 1)))).toDefinablePred
-  exact h.of_iff fun ρ _ ↦ ⟨fun h ↦ ZFSet.ext fun k ↦ ⟨fun hk ↦ mem_sec.mpr (h.1 k hk),
-    fun hk ↦ h.2 k (mem_ran.mpr ⟨_, mem_sec.mp hk⟩) (mem_sec.mp hk)⟩, fun (h : ρ 0 = _) ↦ h ▸
-      ⟨fun _ hk ↦ mem_sec.mp hk, fun _ _ h ↦ mem_sec.mpr h⟩⟩
-
-/-- Sections of definable terms are definable terms. -/
-theorem dt_sec {a b : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ha : DefTerm N a) (hb : DefTerm N b) :
-    DefTerm N (fun ρ ↦ sec (a ρ) (b ρ)) :=
-  .app2 definable_sec (fun _ h _ h' ↦ sec_mem h h') ha hb
 
 /-- Finite sequences of natural numbers belong to the model. -/
 theorem seq_mem (hs : s ∈ finSeqs ZFSet.omega) : s ∈ N := trans (finSeqs_mem_of_mem omega_mem) hs
@@ -124,7 +99,7 @@ structure Family (N : Set ZFSet.{u}) (C : ZFSet.{u}) : Prop where
   /-- The family belongs to the model. -/
   mem : C ∈ N
   /-- Its sections are selective coideals. -/
-  coideal : ∀ t ∈ finSeqs ZFSet.omega, Coideal N (sec C t)
+  coideal : ∀ t ∈ finSeqs ZFSet.omega, Coideal N (sectionOf C t)
 
 /-- A set of permitted terms: for each finite sequence a member of the coideal is given. -/
 structure Body (N : Set ZFSet.{u}) (C F : ZFSet.{u}) : Prop where
@@ -133,27 +108,28 @@ structure Body (N : Set ZFSet.{u}) (C F : ZFSet.{u}) : Prop where
   /-- It is a set of pairs of a sequence and a number. -/
   sub : F ⊆ ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega
   /-- The terms permitted at a sequence form a member of the coideal. -/
-  part : ∀ t ∈ finSeqs ZFSet.omega, sec F t ∈ sec C t
+  part : ∀ t ∈ finSeqs ZFSet.omega, sectionOf F t ∈ sectionOf C t
 
 /-- The set `G` permits fewer terms than `F` at the sequences extending `t`. -/
-def Thin (t G F : ZFSet.{u}) : Prop := ∀ u ∈ finSeqs ZFSet.omega, t ⊆ u → sec G u ⊆ sec F u
+def Thin (t G F : ZFSet.{u}) : Prop :=
+  ∀ u ∈ finSeqs ZFSet.omega, t ⊆ u → sectionOf G u ⊆ sectionOf F u
 
 /-- The sequence `t` extends `s` by terms permitted by `F`. -/
 def Reach (s F t : ZFSet.{u}) : Prop :=
-  s ⊆ t ∧ ∀ u ∈ finSeqs ZFSet.omega, ∀ k ∈ ZFSet.omega, s ⊆ u → snoc u k ⊆ t → k ∈ sec F u
+  s ⊆ t ∧ ∀ u ∈ finSeqs ZFSet.omega, ∀ k ∈ ZFSet.omega, s ⊆ u → snoc u k ⊆ t → k ∈ sectionOf F u
 
 /-- The relation `Thin` is definable. -/
 theorem definable_thin : Definable3 N Thin := by
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   unfold Thin
-  zfdef [dt_sec (N := N) (.var 1) (.var 0), dt_sec (N := N) (.var 2) (.var 0),
-    dt_sec (N := N) (.var 3) (.var 0)]
+  zfdef [DefTerm.sectionOf (N := N) (.var 1) (.var 0), DefTerm.sectionOf (N := N) (.var 2) (.var 0),
+    DefTerm.sectionOf (N := N) (.var 3) (.var 0)]
 
 /-- The relation `Reach` is definable. -/
 theorem definable_reach : Definable3 N Reach := by
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
   unfold Reach
-  zfdef [dt_sec (N := N) (.var 3) (.var 1), DefTerm.snoc (V := N) (.var 1) (.var 0)]
+  zfdef [DefTerm.sectionOf (N := N) (.var 3) (.var 1), DefTerm.snoc (V := N) (.var 1) (.var 0)]
 
 omit [TransitiveModel N] in
 /-- The relation `Thin` is reflexive. -/
@@ -176,7 +152,7 @@ theorem Reach.refl : Reach s F s :=
 
 /-- A permitted term may be added. -/
 theorem Reach.step (h : Reach s F t) (ht : t ∈ finSeqs ZFSet.omega) (hk : k ∈ ZFSet.omega)
-    (hkF : k ∈ sec F t) : Reach s F (snoc t k) :=
+    (hkF : k ∈ sectionOf F t) : Reach s F (snoc t k) :=
   ⟨fun _ hx ↦ subset_snoc _ _ (h.1 hx), fun u hu l hl hsu hul ↦
     (snoc_subset_snoc ht hu hk hl hul).elim (fun h ↦ h.1 ▸ h.2 ▸ hkF) fun h' ↦ h.2 u hu l hl hsu h'⟩
 
@@ -209,7 +185,7 @@ theorem Reach.initial (h : Reach s F u) (hst : s ⊆ t) (htu : t ⊆ u) : Reach 
 /-- A sequence which is reached is the stem, or a permitted first term leads to it. -/
 theorem Reach.eq_or_first (h : Reach s F t) (hs : s ∈ finSeqs ZFSet.omega)
     (ht : t ∈ finSeqs ZFSet.omega) :
-    s = t ∨ ∃ k ∈ ZFSet.omega, k ∈ sec F s ∧ snoc s k ⊆ t := by
+    s = t ∨ ∃ k ∈ ZFSet.omega, k ∈ sectionOf F s ∧ snoc s k ⊆ t := by
   refine or_iff_not_imp_left.mpr fun hne ↦ ?_
   obtain ⟨k, hk, hkt⟩ := exists_next hs ht h.1 hne
   exact ⟨k, hk, h.2 s hs k hk (fun _ h ↦ h) hkt, hkt⟩
@@ -217,7 +193,7 @@ theorem Reach.eq_or_first (h : Reach s F t) (hs : s ∈ finSeqs ZFSet.omega)
 /-- Induction on the sequences which are reached. -/
 theorem Reach.rec_on {P : ZFSet.{u} → Prop} (h : Reach s F t) (hs : s ∈ finSeqs ZFSet.omega)
     (ht : t ∈ finSeqs ZFSet.omega) (h0 : P s)
-    (h1 : ∀ t ∈ finSeqs ZFSet.omega, Reach s F t → ∀ k ∈ ZFSet.omega, k ∈ sec F t →
+    (h1 : ∀ t ∈ finSeqs ZFSet.omega, Reach s F t → ∀ k ∈ ZFSet.omega, k ∈ sectionOf F t →
       P t → P (snoc t k)) : P t := by
   refine seq_induction hs (P := fun t ↦ Reach s F t → P t) (fun _ ↦ h0)
     (fun t ht hst k hk ih h ↦ ?_) ht h.1 h
@@ -226,7 +202,7 @@ theorem Reach.rec_on {P : ZFSet.{u} → Prop} (h : Reach s F t) (hs : s ∈ finS
 
 /-- The set of the sets of permitted terms. -/
 noncomputable def bodies (N : Set ZFSet.{u}) [TransitiveModel N] (C : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun F ↦ ∀ t ∈ finSeqs ZFSet.omega, sec F t ∈ sec C t)
+  ZFSet.sep (fun F ↦ ∀ t ∈ finSeqs ZFSet.omega, sectionOf F t ∈ sectionOf C t)
     (powersetIn N (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega))
 
 /-- The members of `bodies`. -/
@@ -238,8 +214,9 @@ theorem mem_bodies : F ∈ bodies N C ↔ Body N C F := by
 /-- The set of the sets of permitted terms belongs to the model. -/
 theorem bodies_mem (hC : C ∈ N) : bodies N C ∈ N := by
   have hF : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem omega_mem
-  have h : Definable1 N (fun F ↦ ∀ t ∈ finSeqs ZFSet.omega, sec F t ∈ sec C t) := by
-    zfdef [dt_sec (N := N) (.var 1) (.var 0), dt_sec (N := N) (.const hC) (.var 0)]
+  have h : Definable1 N (fun F ↦ ∀ t ∈ finSeqs ZFSet.omega, sectionOf F t ∈ sectionOf C t) := by
+    zfdef [DefTerm.sectionOf (N := N) (.var 1) (.var 0), DefTerm.sectionOf (N :=
+      N) (.const hC) (.var 0)]
   exact sep_mem_of_definable h (powersetIn_mem (prod_mem hF omega_mem))
 
 /-- The order: the new stem is reached, and fewer terms are permitted above it. -/
@@ -273,8 +250,8 @@ variable (hC : Family N C)
 theorem body_top (hC : Family N C) :
     Body N C (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega) := by
   refine ⟨prod_mem (finSeqs_mem_of_mem omega_mem) omega_mem, fun _ h ↦ h, fun t ht ↦ ?_⟩
-  have : sec (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega) t = ZFSet.omega :=
-    ZFSet.ext fun k ↦ mem_sec.trans (ZFSet.pair_mem_prod.trans (and_iff_right ht))
+  have : sectionOf (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega) t = ZFSet.omega :=
+    ZFSet.ext fun k ↦ mem_sectionOf.trans (ZFSet.pair_mem_prod.trans (and_iff_right ht))
   rw [this]
   exact (hC.coideal t ht).top
 
@@ -298,11 +275,11 @@ noncomputable def poset (hC : Family N C) : ForcingPoset N :=
     fun p hp ↦ by
       obtain ⟨s, hs, F, hF, rfl⟩ := ZFSet.mem_prod.mp hp
       have h1 {u k : ZFSet.{u}} (hu : u ∈ finSeqs ZFSet.omega) (hk : k ∈ ZFSet.omega) :
-          k ∈ sec (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega) u :=
-        mem_sec.mpr (ZFSet.pair_mem_prod.mpr ⟨hu, hk⟩)
+          k ∈ sectionOf (ZFSet.prod (finSeqs ZFSet.omega) ZFSet.omega) u :=
+        mem_sectionOf.mpr (ZFSet.pair_mem_prod.mpr ⟨hu, hk⟩)
       exact stronger_iff.mpr ⟨⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun u hu k hk _ _ ↦
         h1 hu hk⟩, fun u hu _ k hk ↦ h1 hu (ZFSet.pair_mem_prod.mp
-          ((mem_bodies.mp hF).sub (mem_sec.mp hk))).2⟩
+          ((mem_bodies.mp hF).sub (mem_sectionOf.mp hk))).2⟩
 
 /-- The conditions are the pairs of a finite sequence and a set of permitted terms. -/
 theorem mem_poset : p ∈ (poset hC).P ↔
@@ -335,14 +312,14 @@ theorem of_le (h : (poset hC).Le q (ZFSet.pair s F)) : ∃ t ∈ finSeqs ZFSet.o
 
 omit [TransitiveModel N] in
 /-- Permitted terms are natural numbers. -/
-theorem Body.omega (hF : Body N C F) (hk : k ∈ sec F t) : k ∈ ZFSet.omega :=
-  (ZFSet.pair_mem_prod.mp (hF.sub (mem_sec.mp hk))).2
+theorem Body.omega (hF : Body N C F) (hk : k ∈ sectionOf F t) : k ∈ ZFSet.omega :=
+  (ZFSet.pair_mem_prod.mp (hF.sub (mem_sectionOf.mp hk))).2
 
 omit [TransitiveModel N] in
 include hC in
 /-- Some term is permitted beyond any bound. -/
 theorem Body.exists_large (hF : Body N C F) (ht : t ∈ finSeqs ZFSet.omega) (hl : l ∈ ZFSet.omega) :
-    ∃ k ∈ ZFSet.omega, k ∈ sec F t ∧ l ∈ k := by
+    ∃ k ∈ ZFSet.omega, k ∈ sectionOf F t ∧ l ∈ k := by
   obtain ⟨k, hk, h⟩ := ((hC.coideal t ht).inf _ (hF.part t ht)).2 l hl
   exact ⟨k, hF.omega hk, hk, h⟩
 

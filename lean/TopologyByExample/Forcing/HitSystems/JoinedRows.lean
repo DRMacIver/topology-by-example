@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
+public import TopologyByExample.Forcing.MillerModels.IterationApproximation
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 public import TopologyByExample.Forcing.Principles.SmallHitting
+public import TopologyByExample.Forcing.Sequence.Subtrees
 public import TopologyByExample.Forcing.Unpredictable.LimitMix
 import TopologyByExample.Forcing.HitSystems.HechlerRows
 import TopologyByExample.Forcing.HitSystems.MathiasRows
@@ -75,12 +77,13 @@ theorem realised_laver_noTree_compactDenseSystem_unpredictable (power : Bool) :
         supplies_laver_keepsHit hG)).existsCompactDenseSystemIn le_rfl,
     hN.boundedLocalizationIn (boundedLocalizationIn_alternate_treePoset _ _ hM.ch hA
       supplies_laver_hasLaverProperty hG),
-    (hN.millerGroupingIn_iff hc).mpr (souslinFree_millerGroupingIn hM.ch hA laver_grouping hG),
+    (hN.millerGroupingIn_iff hc).mpr
+    (souslinFree_millerGroupingIn hM.ch hA supplies_laver_addsGrouping hG),
     (hN.smallHittingIn_iff hc).mpr
       (souslinFree_smallHittingIn hM.ch hA supplies_laver_rowPreservingFor hG),
     hN.unpredictabilityPrincipleIn hS (unpredictabilityPrinciple_souslinFree hM.ch hA
       (isDetermined_of_eq laverPoset supplies_laver) isImage_def exchanges_mem
-      (laverSubtree_mem (finSeqs_mem_of_mem omega_mem)
+      (subtreeAt_mem (finSeqs_mem_of_mem omega_mem)
         (trans (finSeqs_mem_of_mem omega_mem) zeroSeq_mem))
       (supplies_laver.mono fun N _ h ↦ h ▸ hasInvolution_laver N) hG)⟩
 

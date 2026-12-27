@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
+public import TopologyByExample.Forcing.Poset.Meets
 import TopologyByExample.Forcing.LongMixedTower.WidePad
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 

@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Factorization.Reading
+public import TopologyByExample.Forcing.Boolean.Factorization.Refinement
 public import TopologyByExample.Forcing.Capture.Mixed.Interval.Basic
 public import TopologyByExample.Forcing.Capture.Mixed.Interval.Family
 public import TopologyByExample.Forcing.Capture.Mixed.Interval.Pair
@@ -87,13 +89,13 @@ theorem mark_interval (ht : IsChain M.carrier θ T)
   have hd : d ∈ G := he ▸ mem_part.mpr
     ⟨(mem_twoStepP.mp ha).1, hj.upward hxj hxd.mem_right hxd⟩
   obtain ⟨r, hm', hl⟩ := mark_inside ht hk hf hr hg hpg hm hd ha fun N hN ↦ hmin N hN hσ
-  obtain ⟨q, hq, τ, hb, hb'⟩ := pair_for hg (mem_masters.mp hm').1
+  obtain ⟨q, hq, τ, hb, hb'⟩ := TwoStep.exists_pair_of_eval_mem hg (mem_masters.mp hm').1
   rw [← hb'] at hm' hl
   obtain ⟨u, hu, -, hle⟩ := CaptureLift.compare hg hq hb hd ha hl
   obtain ⟨v, hv, hforce⟩ := secure ht hg (mem_twoStepP.mp hb).2.1 hm'
   obtain ⟨w, hw, hwp, hwv⟩ := hg.directed hpg hv
   obtain ⟨z, -, hzw, hzu⟩ := hg.directed hw hu
-  have hza := (change_first hle.mem_left hzu).trans hle
+  have hza := (TwoStep.strengthen hle.mem_left hzu).trans hle
   have hzp := hzw.trans hwp
   refine ⟨_, mem_masters.mpr ⟨t₀.tag hza.mem_left, fun N hN ↦ ?_⟩,
     (tag_below t₀ hza.mem_left).trans (c.mono hzp), ?_⟩

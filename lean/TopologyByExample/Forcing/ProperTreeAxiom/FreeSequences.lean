@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.ProperTreeAxiom.ChainSequence
 import TopologyByExample.Forcing.ProperTreeAxiom.FreeFilter
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # Free sequences from the proper forcing axiom for a Souslin tree
@@ -105,7 +106,7 @@ theorem ProperTreeAxiomIn.splittingFarHasFreeSequenceIn (h : ProperTreeAxiomIn W
   have hW := pair_mem h.1 (pair_mem (pair_mem h1 hp) (pair_mem hω hR))
   obtain ⟨Q, hQ⟩ := exists_forcedPosetData_keeping (φ := φ) hW P fun G hG ↦ by
     obtain ⟨Q, hQ, hk⟩ := exists_poset_of_far h.not_towerNumberEqAleph1In hR hf hs h.1 h.2.1
-      (SplittingColumns.souslinTree_small h.1 h.2.1) hG
+      (h.2.1.hasInjectionIn_aleph1 h.1) hG
     refine ⟨Q, hQ, fun K hK ↦ ?_⟩
     have hs : N.carrier ⊆ ((N.extend P hG).extend Q hK).carrier :=
       (hsub hG).trans (subset_genericExtension Q hK.one_mem)

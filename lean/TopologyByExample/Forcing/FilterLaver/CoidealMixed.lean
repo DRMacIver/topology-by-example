@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.FilterLaver.CoidealReal
 public import TopologyByExample.Forcing.FilterLaver.CoidealSequential
 public import TopologyByExample.Forcing.FilterLaver.CoidealLaver
 public import TopologyByExample.Forcing.FilterLaver.CoidealSouslin
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 
 /-!
@@ -45,9 +46,9 @@ noncomputable def mixed (N : Set ZFSet.{u}) [TransitiveModel N] (H H' : ZFSet.{u
 
 /-- The members of the coideals of the mixed family. -/
 theorem mem_sec_mixed (hH : Coideal N H) (hH' : Coideal N H') (ht : t ∈ finSeqs ZFSet.omega) :
-    A ∈ sec (mixed N H H') t ↔ (dom t ∈ evens ZFSet.omega → A ∈ H) ∧
+    A ∈ sectionOf (mixed N H H') t ↔ (dom t ∈ evens ZFSet.omega → A ∈ H) ∧
       (dom t ∉ evens ZFSet.omega → A ∈ H') := by
-  refine mem_sec.trans (ZFSet.mem_pairSep.trans ⟨?_, fun h ↦ ⟨t, ht, A, ?_, rfl, h⟩⟩)
+  refine mem_sectionOf.trans (ZFSet.mem_pairSep.trans ⟨?_, fun h ↦ ⟨t, ht, A, ?_, rfl, h⟩⟩)
   · rintro ⟨_, -, _, -, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact h
@@ -57,13 +58,13 @@ theorem mem_sec_mixed (hH : Coideal N H) (hH' : Coideal N H') (ht : t ∈ finSeq
 
 /-- The coideal at a sequence of even length is the first one. -/
 theorem sec_mixed_even (hH : Coideal N H) (hH' : Coideal N H') (ht : t ∈ finSeqs ZFSet.omega)
-    (he : dom t ∈ evens ZFSet.omega) : sec (mixed N H H') t = H :=
+    (he : dom t ∈ evens ZFSet.omega) : sectionOf (mixed N H H') t = H :=
   ZFSet.ext fun _ ↦ (mem_sec_mixed hH hH' ht).trans
     ⟨fun h ↦ h.1 he, fun h ↦ ⟨fun _ ↦ h, fun h ↦ (h he).elim⟩⟩
 
 /-- The coideal at a sequence of odd length is the second one. -/
 theorem sec_mixed_odd (hH : Coideal N H) (hH' : Coideal N H') (ht : t ∈ finSeqs ZFSet.omega)
-    (he : dom t ∉ evens ZFSet.omega) : sec (mixed N H H') t = H' :=
+    (he : dom t ∉ evens ZFSet.omega) : sectionOf (mixed N H H') t = H' :=
   ZFSet.ext fun _ ↦ (mem_sec_mixed hH hH' ht).trans
     ⟨fun h ↦ h.2 he, fun h ↦ ⟨fun h ↦ (he h).elim, fun _ ↦ h⟩⟩
 
@@ -124,7 +125,7 @@ theorem exists_step (hs : IsSequentialIn M.carrier o v) (ho : o ∈ M.carrier) (
       values_inf hG odds_inf, fun Y hY h ↦ ?_⟩⟩
   · refine isFilledIn_extend M hG hE evens_inf ho hv fun t ht htE a ha A hA ↦ ?_
     rw [sec_mixed_even hP hH ht htE] at hA ⊢
-    exact inter_positives hs ha hA (sec_mem hv (trans ho ha)) fun n _ ↦ mem_sec
+    exact inter_positives hs ha hA (sectionOf_mem hv (trans ho ha)) fun n _ ↦ mem_sectionOf
   · refine values_almostSubset hG (sdiff_mem omega_mem hE) odds_inf.1 hY fun t ht htE A hA ↦ ?_
     rw [sec_mixed_odd hP hH ht (ZFSet.mem_sdiff.mp htE).2] at hA ⊢
     exact h A hA

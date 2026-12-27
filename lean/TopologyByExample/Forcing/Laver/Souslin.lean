@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Laver.Iteration
 public import TopologyByExample.Forcing.ProperPreservation.TreeSouslin
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Laver.TreeFusion
 import TopologyByExample.Forcing.ProperIteration.Iterands
 
@@ -77,18 +78,18 @@ private theorem laver_predense_row (hS : S ∈ N) (hB : IsBinarySouslinTreeIn N 
       by_contra hno
       have hbad : ¬ C t x := fun ⟨V, hV, hs, hp⟩ ↦ hno ⟨V, hV, hs, hp⟩
       obtain ⟨hU, hu⟩ := isLaverTree_laverSubtree hT hs ht hst
-      have hUT := laverPoset_le_iff.mpr ⟨hU, hT, laverSubtree_subset _ _⟩
+      have hUT := laverPoset_le_iff.mpr ⟨hU, hT, subtreeAt_subset⟩
       obtain ⟨R, hR, hRs, hall⟩ := laver_prune hU hu
         (P := fun v ↦ ¬ C v x) (definable1_laverHasColor hT (hrow hxS)).not hbad
         fun v hv htv hvb N hN ↦ by
-          have hvT := laverSubtree_subset _ _ hv
+          have hvT := subtreeAt_subset hv
           have hn := mt (LaverHasColor.of_succ hT (hrow hxS) hvT) hvb
           push Not at hn
           obtain ⟨B, hBw, hb⟩ := hn
           obtain ⟨k, hk, hkN, hkU⟩ := hu.2.2 v hv htv (N ∪ B)
             (union_mem_of_isOrdinal isOrdinal_omega hN hBw)
           have hnk := mem_of_union_mem_omega hN hBw hk hkN
-          exact ⟨k, hk, hnk.1, hkU, hb k hk hnk.2 (laverSubtree_subset _ _ hkU)⟩
+          exact ⟨k, hk, hnk.1, hkU, hb k hk hnk.2 (subtreeAt_subset hkU)⟩
       obtain ⟨W, y, hW, hy, hxy, hWy⟩ := hd R (hR.trans hUT) x hxS
       obtain ⟨hWt, hRt, hsub⟩ := laverPoset_le_iff.mp hW
       obtain ⟨w, hw⟩ := hWt.2.2.2

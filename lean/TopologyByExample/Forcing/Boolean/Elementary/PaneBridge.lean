@@ -5,10 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
+public import TopologyByExample.Forcing.Boolean.Elementary.Size
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Model.ListSets
 public import TopologyByExample.Forcing.Proper.GenericSubmodel
 public import TopologyByExample.Forcing.Proper.HThetaTruth
+public import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # Pane bridges, `ℵ₂`-cc generic lifting, and uniform forcing formulas
@@ -289,7 +293,7 @@ theorem fixes_node (hxK : x ∈ K) (hnode : ∃ α ∈ aleph1In V, ZFSet.IsFunc 
 /-- `b` fixes every binary Souslin tree in `K`. -/
 theorem fixes_binary_souslin_tree {T : ZFSet.{u}}
     (hTK : T ∈ K) (hT : IsBinarySouslinTreeIn V T) : b.map T = T := by
-  have hTsz := souslin_tree_size_aleph1 hT (b.source.inside hTK)
+  have hTsz := hT.hasInjectionIn_aleph1 (b.source.inside hTK)
   exact b.fixed_set hTK hTsz fun t ht ↦ b.fixes_node (b.pane.small hTK hTsz ht) (hT.1 t ht)
 
 end PaneBridge

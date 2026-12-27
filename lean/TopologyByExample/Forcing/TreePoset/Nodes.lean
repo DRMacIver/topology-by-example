@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
@@ -44,6 +44,9 @@ def Lev (c β : ZFSet.{u}) : Prop := ∃ T x, c = ZFSet.pair T x ∧ dom x = β
 
 /-- The node `c` has height at most `β`. -/
 def LevLe (c β : ZFSet.{u}) : Prop := ∃ T x, c = ZFSet.pair T x ∧ dom x ⊆ β
+
+/-- Membership of a pair in a separated product. -/
+alias pair_mem_sep := pair_mem_pairSep
 
 /-- Every node of `t` extends a node of `s`. -/
 def Above (t s : ZFSet.{u}) : Prop := ∀ d ∈ t, ∃ c ∈ s, NodeLe c d
@@ -194,6 +197,10 @@ theorem eq_of_dom (hf : IsFunction r) (hx : x ⊆ r) (hy : y ⊆ r) (hd : dom x 
     x = y :=
   ZFSet.ext fun _ ↦ ⟨fun h ↦ subset_of_dom_subset hf hx hy (fun _ h ↦ hd ▸ h) h,
     fun h ↦ subset_of_dom_subset hf hy hx (fun _ h ↦ hd ▸ h) h⟩
+
+/-- Parts of a function are ordered by inclusion as their domains are. -/
+theorem subset_of_dom (hf : IsFunction r) (hx : x ⊆ r) (hy : y ⊆ r) (hd : dom x ⊆ dom y) :
+    x ⊆ y := subset_of_dom_subset hf hx hy hd
 
 /-- Every node has a predecessor at every lower height. -/
 theorem exists_restrict (hT : IsBinarySouslinTreeIn V T) (hx : x ∈ T) (hγ : γ ∈ aleph1In V)

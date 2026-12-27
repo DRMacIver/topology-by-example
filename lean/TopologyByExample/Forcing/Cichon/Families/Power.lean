@@ -77,11 +77,4 @@ theorem power_to_baire : HasInjectionIn N (TransitiveModel.powersetIn N omega) (
   exact ⟨fun he => (k n (hs he)).mpr ((h n (hs he)).mp he),
     fun he => (h n (ht' he)).mpr ((k n (ht' he)).mp he)⟩
 
-theorem baire_to_power : HasInjectionIn N (omegaFunsIn N) (TransitiveModel.powersetIn N omega) := by
-  have hw : omega ∈ N := TransitiveModel.omega_mem
-  have hp := TransitiveModel.prod_mem hw hw
-  exact hasInjectionIn_trans omegaFunsIn_mem (TransitiveModel.powersetIn_mem hp)
-    (TransitiveModel.powersetIn_mem hw) (hasInjectionIn_of_subset omegaFunsIn_mem ZFSet.sep_subset)
-    (hasInjectionIn_powersetIn_of_hasInjectionIn hp hw hasInjectionIn_omega_prod_omega)
-
 end TopologyByExample.Forcing.Reflection

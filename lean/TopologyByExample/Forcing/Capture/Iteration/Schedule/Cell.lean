@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Numbers
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Outcome
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Run
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Universe.Partition
 
@@ -45,7 +46,7 @@ namespace Source
 /-- The values of the cardinal characteristics and of Borel's conjecture, for either value of
 `2^ℵ₁ > 𝔠`. -/
 theorem cell (s : Source.{u}) {S : ZFSet.{u}} {L : Auxiliary.{u}}
-    (D : s.Parameters S) (K : s.base.Calendar T d) (hsp : speeds ⊆ T)
+    (D : s.Parameters S) (K : s.base.Calendar T d) (hsp : natPairs ⊆ T)
     (B : s.base.Built (jobs L) (D.token Z) d f s.base.κ)
     {G : Set ZFSet.{u}} (hG : IsGeneric B.iter.poset G)
     (hcov : MeagreCoveringEqAleph1In (s.middle.extend _ hG).carrier)

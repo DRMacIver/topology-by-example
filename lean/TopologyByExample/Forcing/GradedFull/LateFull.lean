@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.Successor
 public import TopologyByExample.Forcing.GradedFull.Tuples
+public import TopologyByExample.Forcing.Logic.Assignments
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.OstaszewskiFull.Unbounded
 import TopologyByExample.Forcing.TestSystems.TotallyProper
@@ -34,15 +35,6 @@ open TransitiveModel PPointLimit SubOstaszewski TreePoset
 section Families
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {T Y Z : ZFSet.{u}}
-
-/-- Assignments given by lists of members of a submodel have values in the submodel. -/
-theorem envOfList_mem {θ N d : ZFSet.{u}} (hm : Model V θ N) {l : List ZFSet.{u}}
-    (hl : ∀ x ∈ l, x ∈ N) (hd : d ∈ N) (i : ℕ) : envOfList l i ∈ N := by
-  unfold envOfList
-  by_cases hj : i < l.length
-  · simp only [List.getD, hj, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hj)]
-  simpa only [List.getD, List.getElem?_eq_none (Nat.le_of_not_gt hj), Option.getD_none]
-    using elemSubmodel_empty_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨d, hd⟩
 
 /-- The set `w` is a graded finite set with the finite set `E` and with a number including `m`. -/
 private def Of (m w E : ZFSet.{u}) : Prop :=
@@ -244,8 +236,8 @@ theorem oneStep_of_isFullIn (h : RowHitting.TotallyProper M.carrier Q) (hT : T �
     subset_mem_heredCardLtIn_of_mem hm.mem hm.regular.1 hf (prod_mem_heredCardLtIn hm.mem
       hm.regular hm.omega (hm.hered hωN) (hm.hered hctx.index)) h.1.1
   let l := [graded M.carrier, rows M.carrier, rel M.carrier T, ZFSet.omega, Q.P, Q.le, D]
-  have hl := envOfList_mem hm (l := l) (by
-    simp [l, hctx.index, hctx.rows, hctx.rel, hωN, hP, hL, hDN]) hP
+  have hl := hm.envOfList_mem (l := l) (by
+    simp [l, hctx.index, hctx.rows, hctx.rel, hωN, hP, hL, hDN]) ⟨_, hP⟩
   -- the set of deciding conditions belongs to the submodel
   let A := ZFSet.sep (fun d ↦ ∃ f ∈ heredCardLtIn M.carrier θ, Dec d f) Q.P
   have hA : A ∈ N := by

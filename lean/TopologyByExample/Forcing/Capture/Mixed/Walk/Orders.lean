@@ -95,7 +95,7 @@ theorem sub : w.world.carrier ⊆ w.full.carrier :=
   (Λ.cut w.index w.hi w.s.le).extension _
 
 /-- The earlier vertical order is a complete suborder of the last. -/
-theorem cut : Cut (later w.P w.sub) w.Q := by
+theorem cut : Cut (ForcingPoset.over w.P w.sub) w.Q := by
   have h := between (Λ.old_live w.hg w.index w.s.le) (Λ.live w.hg) w.index w.hi w.s.le
   rw [Λ.old_eq] at h
   exact h
@@ -120,7 +120,7 @@ abbrev near (n : ℕ) := Λ.old w.here (w.rung n) (w.small n)
 abbrev far (n : ℕ) := Λ.old w.hg (w.rung n) (w.large n)
 
 /-- The orders have not changed. -/
-theorem same (n : ℕ) : w.far n = later (w.near n) w.sub :=
+theorem same (n : ℕ) : w.far n = ForcingPoset.over (w.near n) w.sub :=
   old_before w.hg (w.rung n) w.index (w.small n) w.s.le (w.large n)
 
 /-- Projection to the rung in the smaller universe. -/

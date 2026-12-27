@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Forest
 public import TopologyByExample.Forcing.Sacks.Fusion
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Finite fronts of products of perfect trees
@@ -33,7 +34,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {J T R t : ZFSet.{u}} {k l : �
 omit [TransitiveModel V] in
 /-- Every perfect tree contained in a cone contains the node defining that cone. -/
 theorem mem_of_sub_cone (ht : IsSacksTree V T) (ht' : t ∈ T)
-    (hr : IsSacksTree V R) (hle : R ⊆ sacksSubtree T t) : t ∈ R := by
+    (hr : IsSacksTree V R) (hle : R ⊆ subtreeAt T t) : t ∈ R := by
   obtain ⟨v, hv, -, hsplit⟩ := hr.exists_split hr.2.2.1
   exact hr.prefix_mem hv (ht.subset_finSeqs ht')
     (SacksSplit.subtree_extends ht ht' (hle hv) (hsplit.mono hle))
@@ -55,7 +56,7 @@ abbrev Leaf (l k : ℕ) := Fin l × (Fin k → Bool)
 
 /-- The cone of a leaf before it is narrowed. -/
 def leaf (p : Fin l → ZFSet.{u}) (e : Leaf l k) : ZFSet.{u} :=
-  sacksSubtree (p e.1) (sacksBranch (p e.1) k e.2)
+  subtreeAt (p e.1) (sacksBranch (p e.1) k e.2)
 
 /-- The new tree in a coordinate is the union of its narrowed pieces. -/
 def glue (A : Leaf l k → ZFSet.{u}) (i : Fin l) : ZFSet.{u} :=
@@ -95,7 +96,7 @@ include h
 /-- The gluing preserves the first `k` fusion levels. -/
 theorem keep (i : Fin l) : SacksLeAt V (zfNat k) (glue A i) (p i) := by
   have hle (w : Fin k → Bool) : (sacksPoset V).Le (A (i, w))
-      (sacksSubtree (p i) (sacksBranch (p i) k w)) :=
+      (subtreeAt (p i) (sacksBranch (p i) k w)) :=
     sacksPoset_le_iff.mpr ⟨h.piece _, (h.tree i).subtree (sacksBranch_mem (h.tree i) _ _),
       h.sub _⟩
   exact SacksLeAt.mono (zfNat_subset_iff.mpr (Nat.le_succ k))
@@ -105,7 +106,7 @@ omit [TransitiveModel V] in
 private theorem unique {i : Fin l} {w v : Fin k → Bool} {x : ZFSet.{u}}
     (hs : sacksBranch (p i) k w ⊆ x) (hx : x ∈ A (i, v)) : w = v := by
   have ht := h.tree i
-  have hm : x ∈ sacksSubtree (p i) (sacksBranch (p i) k v) := h.sub (i, v) hx
+  have hm : x ∈ subtreeAt (p i) (sacksBranch (p i) k v) := h.sub (i, v) hx
   obtain ⟨hxt, h' | h'⟩ := ZFSet.mem_sep.mp hm
   · exact Classical.byContradiction fun h ↦ sacksBranch_incomparable ht h fun _ hx ↦ h' (hs hx)
   rcases finSeqs_prefix_linear (ht.subset_finSeqs (sacksBranch_mem ht _ _))
@@ -116,10 +117,10 @@ private theorem unique {i : Fin l} {w v : Fin k → Bool} {x : ZFSet.{u}}
 /-- Every stronger tree has a cylinder restriction contained in a single leaf. -/
 theorem cone {i : Fin l} (hr : IsSacksTree V R) (hle : R ⊆ glue A i) :
     ∃ w : Fin k → Bool, sacksBranch (p i) k w ∈ R ∧
-      sacksSubtree R (sacksBranch (p i) k w) ⊆ A (i, w) := by
+      subtreeAt R (sacksBranch (p i) k w) ⊆ A (i, w) := by
   have ht := h.tree i
   have hp (w : Fin k → Bool) : (sacksPoset V).Le (A (i, w))
-      (sacksSubtree (p i) (sacksBranch (p i) k w)) :=
+      (subtreeAt (p i) (sacksBranch (p i) k w)) :=
     sacksPoset_le_iff.mpr ⟨h.piece _, ht.subtree (sacksBranch_mem ht _ _), h.sub _⟩
   obtain ⟨w, R', hr', ha⟩ := (sacks_keep_pieces ht (k + 1) _ hp).2 R
     (sacksPoset_le_iff.mpr ⟨hr, (sacksPoset_le_iff.mp (h.keep i).le).1, hle⟩)

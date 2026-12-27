@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Agreement
+public import TopologyByExample.Forcing.Proper.ChainCondition
 
 /-!
 # A graph between horizontal lifts
@@ -104,8 +105,8 @@ theorem iso_graph (hg : IsGeneric P G) (hc : HasCCC M.carrier P)
       (graph P K N h G) := by
   obtain ⟨hm, hv⟩ := genericSubmodel_iso_eq_and_mem M P H₀.mem H₀.regular H₀.omega
     hk.pow H₀.left H₀.right H₀.iso hk.points hk.order hp hl
-    (ccc_master hc hk.toModel hk.points hk.order P.one_mem_P)
-    (ccc_master hc hn.toModel hn.points hn.order P.one_mem_P) hg hg.one_mem he
+    (HasCCC.isNGenericIn hc hk.toModel hk.points hk.order P.one_mem_P)
+    (HasCCC.isNGenericIn hc hn.toModel hn.points hn.order P.one_mem_P) hg hg.one_mem he
   have h₁ := hk.lift hc hg
   have h₂ := hn.lift hc hg
   let g := graph P K N h G

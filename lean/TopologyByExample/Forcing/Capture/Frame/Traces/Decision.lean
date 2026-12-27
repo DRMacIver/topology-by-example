@@ -106,7 +106,7 @@ theorem dense_ensures (c : Construction V) (hm : m ∈ ZFSet.omega)
   have hd : Definable1 V fun r ↦ Ensures c m r A := by zfdef [def_ensures c hv]
   obtain ⟨E, he, hc, he', α, hα, hcover⟩ := cover_dense c hm hp hd h
   have hi : Definable2 V fun r ξ ↦ Inside c m r A ξ := by zfdef [def_inside c hv]
-  obtain ⟨β, hβ, hb⟩ := bound_requests he hc hi fun _ h ↦ (he' _ h).2
+  obtain ⟨β, hβ, hb⟩ := exists_countable_bound he hc hi fun _ h ↦ (he' _ h).2
   obtain ⟨δ, hδ, h₁, h₂⟩ := exists_mem_aleph1In_above hα hβ
   refine ⟨_, hδ, fun t ht ho ↦ ?_⟩
   obtain ⟨d, hd, htd⟩ := hcover _ (ht.earlier (sub_stage hδ h₁)) ho

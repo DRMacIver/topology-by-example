@@ -45,7 +45,7 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}}
 /-- Finitely decisive posets keep full systems. -/
 theorem SubOstaszewski.keepsFull_of_finitelyDecisive {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : FinitelyDecisive N.carrier Q) : KeepsFull N Q :=
-  fun _ hT h hf _ hH ↦ isFullIn_of_meetsDense (meetsDense_of_finitelyDecisive hQ) hT h hf hH
+  fun _ hT h hf _ hH ↦ isFullIn_of_meetsDense (FinitelyDecisive.meeting hQ) hT h hf hH
     (proper_preserves_aleph1 N Q hQ.isProper hH)
 
 /-- The iterands of the forcing with promises keep full systems. -/
@@ -110,7 +110,7 @@ theorem realised_noPartition_tree_compactDenseSystem (power : Bool) :
     .of_dominating (hs.dominatingNumberEqAleph1In hsub hM.ch h1)
       (iff_of_false Bool.false_ne_true
         (not_not_intro (hs.meagreUniformityEqAleph1In hsub hM.ch h1)))
-      (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_promiseSpec aleph2In_mem isOrdinal_aleph2In).avoiding hM.ch hAll hG)))
   obtain ⟨T, hTM, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
   obtain ⟨N, hN, hWN, h⟩ := exists_withTree_noNewAleph1Sequences power _

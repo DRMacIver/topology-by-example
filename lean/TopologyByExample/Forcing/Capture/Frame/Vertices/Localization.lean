@@ -57,7 +57,7 @@ theorem thin_sequence (hm : m ∈ ZFSet.omega) (hd : D ∈ V)
   have hc : C ∈ V := cntSubsetsIn_mem hfs
   let R (j ξ : ZFSet.{u}) := ∃ A ∈ C, A ⊆ apply D j ∧ ZFSet.pair m A ∈ marks c.sequence ξ
   have hr : Definable2 V R := by unfold R marks; zfdef
-  obtain ⟨β, hβ, h⟩ := bound_requests hω isCountableIn_omega hr fun j hj ↦ by
+  obtain ⟨β, hβ, h⟩ := exists_countable_bound hω isCountableIn_omega hr fun j hj ↦ by
     have hp := hD j hj
     obtain ⟨δ, hδ, A, ha, hs, hca, he⟩ := c.thin hm (apply_mem hd (trans hω hj)) hp
     exact ⟨_, hδ, A, (mem_cntSubsetsIn hfs).mpr ⟨ha, fun _ h ↦

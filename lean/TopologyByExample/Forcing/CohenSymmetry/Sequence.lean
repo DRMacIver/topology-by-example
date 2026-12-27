@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.Forcing.Model.FunctionValues
 
@@ -29,17 +30,8 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {A B C f : ZFSet.{u}}
 
-/-- An internal function into ω₂ has bounded values on any small subset. -/
-theorem Small.bound (ha : Small M A) (hAM : A ∈ M) (hf : f ∈ M)
-    (h : ZFSet.IsFunc B (aleph2In M) f) (hAB : A ⊆ B) :
-    ∃ β ∈ aleph2In M, ∀ x ∈ A, ∀ y, ZFSet.pair x y ∈ f → y ∈ β := by
-  have hr := isFunc_restrict_of_subset h hAB
-  have hrM := restrict_mem hf hAM
-  obtain ⟨β, hβ, hβ'⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 (ran_mem hrM)
-    (fun y hy ↦ by
-      obtain ⟨_, hxy⟩ := mem_ran.mp hy
-      exact (ZFSet.pair_mem_prod.mp (hr.1 hxy)).2) (ha.range hAM hrM hr)
-  exact ⟨β, hβ, fun x hx y hy ↦ hβ' (mem_ran.mpr ⟨x, pair_mem_restrict.mpr ⟨hy, hx⟩⟩)⟩
+/-- A function restricts to every subset of its domain. -/
+alias restrict_func := isFunc_restrict_of_subset
 
 /-- Internally construct an increasing sequence, each term satisfying a prescribed
 definable requirement relative to a cut above all earlier bounds. -/
@@ -70,12 +62,12 @@ theorem separated_sequence (hAM : A ∈ M) (hA : ZFSet.IsOrdinal A) (hsub : A �
   have hstep (η : ZFSet.{u}) (hη : η ∈ A) (r : ZFSet.{u}) (hr : r ∈ M)
       (hrf : ZFSet.IsFunc η κ r) : ∃ i ∈ κ, Step η r i := by
     have hηM := ht hAM hη
-    have hs : Small M η := hasInjectionIn_of_mem_cardSuccIn aleph1In_mem (hsub hη)
+    have hs : SmallIn M η := hasInjectionIn_of_mem_cardSuccIn aleph1In_mem (hsub hη)
     have hm := compFunc_mem hηM hk hk hr hfM
     have hc := isFunc_compFunc hrf hf
     have hu := union_mem (ran_mem hr) (ran_mem hm)
     have h₁ := hasInjectionIn_union_aleph1 (ran_mem hr) (ran_mem hm)
-      (hs.range hηM hr hrf) (hs.range hηM hm hc)
+      (smallIn_ran hs hηM hr hrf) (smallIn_ran hs hηM hm hc)
     have hrsub {s : ZFSet.{u}} (h : ZFSet.IsFunc η κ s) : ran s ⊆ κ := fun _ hy ↦ by
       obtain ⟨_, hp⟩ := mem_ran.mp hy
       exact (ZFSet.pair_mem_prod.mp (h.1 hp)).2
@@ -84,7 +76,8 @@ theorem separated_sequence (hAM : A ∈ M) (hA : ZFSet.IsOrdinal A) (hsub : A �
       (fun _ hz ↦ (ZFSet.mem_union.mp hz).elim
         (fun h ↦ (ZFSet.mem_union.mp h).elim (fun hz ↦ hrsub hrf hz) (fun hz ↦ hrsub hc hz))
         (fun h ↦ (ZFSet.mem_singleton.mp h).symm ▸ hsub hη))
-      (hasInjectionIn_union_aleph1 hu he h₁ (small_of_countable he (isCountableIn_singleton hηM)))
+      (hasInjectionIn_union_aleph1 hu he h₁
+      (smallIn_of_isCountableIn he (isCountableIn_singleton hηM)))
     obtain ⟨i, hi, hbi, hiR⟩ := hex β hβ
     refine ⟨i, hi, β, hβ, hb (ZFSet.mem_union.mpr (.inr (ZFSet.mem_singleton.mpr rfl))), hbi,
       hiR, fun ξ hξ z hz hξz ↦ ⟨?_, fun w hw hzw ↦ ?_⟩⟩

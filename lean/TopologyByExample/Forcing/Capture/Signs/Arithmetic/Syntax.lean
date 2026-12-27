@@ -141,6 +141,12 @@ theorem Formula.eval (h : m.Formula R) (hf : m.Visible f) :
     exact Read.of_iff a.toDomain ih fun _ hρ ↦ and_congr_right fun hx ↦
       he _ (hρ 0) _ (hf.total _ (hρ 0)) _ hx
 
+/-- The empty function variable is visible. -/
+theorem visible_zero (m : Language.{u}) : m.Visible fun _ _ ↦ ∅ := by
+  have h := m.alg
+  have hh := m.known
+  exact ⟨fun _ _ ↦ m.zero, by trace_def h⟩
+
 end Language
 
 end TopologyByExample.Forcing.CaptureSmall

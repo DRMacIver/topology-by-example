@@ -322,18 +322,6 @@ private theorem exists_separating {x : ZFSet.{u}} (hx : ZFSet.IsFunc ZFSet.omega
   exact ⟨_, restrict_mem_rndBinSeqs_of_cantor hx m, hs, fun y hy hsy ↦
     (h y hy).2 (hm y hy _ (isFunc_restrict hx m) hs hsy)⟩
 
-/-- The first coordinates of the pairs in a finite set form a finite set. -/
-theorem finite_fst {a : ZFSet.{u}} (ha : Set.Finite {x | x ∈ a}) :
-    Set.Finite {n | ∃ s, ZFSet.pair n s ∈ a} := by
-  classical
-  refine (ha.image fun z ↦ if h : ∃ n s, z = ZFSet.pair n s then h.choose else ∅).subset ?_
-  rintro n ⟨s, hs⟩
-  refine ⟨_, hs, ?_⟩
-  have h : ∃ n' s', ZFSet.pair n s = ZFSet.pair n' s' := ⟨n, s, rfl⟩
-  dsimp only
-  rw [dite_eq_left h]
-  exact (ZFSet.pair_inj.mp h.choose_spec.choose_spec).1.symm
-
 /-- A section of a finite set of pairs is finite. -/
 theorem finite_section {a n : ZFSet.{u}} (ha : Set.Finite {x | x ∈ a}) :
     Set.Finite {s | ZFSet.pair n s ∈ a} :=
@@ -386,7 +374,7 @@ theorem exists_sepDense {X : ZFSet.{u}} (hY : Y ∈ N) (hYX : Y ⊆ X)
   by_cases hxY : x ∈ Y
   · obtain ⟨m, hm⟩ : ∃ m : ℕ, ∀ s, ZFSet.pair (zfNat m) s ∉ a := by
       have hf : Set.Finite {m : ℕ | ∃ s, ZFSet.pair (zfNat.{u} m) s ∈ a} :=
-        (finite_fst ha2).preimage (f := zfNat) zfNat_injective.injOn
+        (finite_setOf_pair_mem ha2).preimage (f := zfNat) zfNat_injective.injOn
       obtain ⟨m, hm⟩ := hf.exists_notMem
       exact ⟨m, fun s hs ↦ hm ⟨s, hs⟩⟩
     have hq : ZFSet.pair a (insert (ZFSet.pair (zfNat m) x) E) ∈ sepP N Y := by

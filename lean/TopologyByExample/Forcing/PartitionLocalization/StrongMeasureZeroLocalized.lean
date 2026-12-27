@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.OstaszewskiModels.Guess
 public import TopologyByExample.Forcing.Universe.OpenCells
 public import TopologyByExample.Theorems.BoundedLocalization.OneBound
 import Mathlib.Probability.Distributions.Uniform
@@ -32,9 +33,6 @@ open Cardinal Filter Set MeasureTheory PiNat
 open TopologyByExample.CardinalCharacteristics TopologyByExample.OpenCells
 
 namespace TopologyByExample
-
-private theorem mk_omegaOne' : #OmegaOne = ℵ₁ := by
-  simp [OmegaOne]
 
 /-- The uniform probability measure on the numbers up to `b n`. -/
 private noncomputable def below (b : ℕ → ℕ) (n : ℕ) : Measure ℕ :=
@@ -99,9 +97,10 @@ theorem SetTheory.OneBoundLocalization.nullCoveringNumber_eq
     have h3 : 2 * w n < 2 ^ (2 * w n) := Nat.lt_two_pow_self
     exact h3.le.trans (Nat.lt_two_pow_self.le.trans h2)
   obtain ⟨g, hg⟩ := SetTheory.exists_forall_of_cardinal_lt_nullCoveringNumber
-    (Measure.infinitePi (below b)) (J := OmegaOne) (by rwa [mk_omegaOne'])
+    (Measure.infinitePi (below b)) (J := OmegaOne) (by rwa [NeighbourhoodSystem.mk_omegaOne])
     fun ξ ↦ ae_escapes (hwb.mono fun n hn ↦ (Nat.mul_le_mul_left 2 (hS ξ n)).trans hn)
-  have : Nonempty OmegaOne := mk_ne_zero_iff.mp (mk_omegaOne' ▸ (aleph_pos 1).ne')
+  have : Nonempty OmegaOne :=
+    mk_ne_zero_iff.mp (NeighbourhoodSystem.mk_omegaOne ▸ (aleph_pos 1).ne')
   obtain ⟨ξ, hξ⟩ := hcatch g (hg (Classical.arbitrary _)).1
   exact (hg ξ).2 hξ
 
@@ -121,7 +120,7 @@ theorem OpenCells.IsStrongMeasureZero.exists_localizes {X : Set (ℕ → Bool)}
     (hf : ∀ n x, f n x ≤ b n) :
     ∃ ξ, ∀ x ∈ X, ∀ᶠ n in atTop, f n x ∈ S ξ n := by
   by_contra! hne
-  obtain ⟨p, c, hp, hc⟩ := exists_diagonal_guess hX (by rwa [mk_omegaOne'])
+  obtain ⟨p, c, hp, hc⟩ := exists_diagonal_guess hX (by rwa [NeighbourhoodSystem.mk_omegaOne])
     (fun ξ n ↦ {x | f n x ∉ S ξ n}) g
     (fun ξ n x y hy hx ↦ by rwa [mem_ofPred_eq, ← hg n x y hy]) hne
   -- In the `j`-th interval take the values at the `j`-th guess.

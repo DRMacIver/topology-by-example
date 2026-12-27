@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.SymmetricSystems.Isomorphism
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.TreePoset.Promise
@@ -35,7 +36,8 @@ open Forcing TransitiveModel PPointLimit ProperIteration Sys
 /-- Every condition has an extension which contains the model of a submodel with given elements. -/
 theorem exists_top_model {V : Set ZFSet.{u}} [TransitiveModel V] {E : Sys V}
     {p : Finset (Elt E)} (hp : IsCondition E.system p) (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ V) :
-    ∃ θ K, Good E θ K ∧ (∀ x ∈ l, x ∈ K) ∧ E.param ∈ K ∧ ∃ N : Elt E, N.carrier = K ∩ hered V ∧
+    ∃ θ K, Good E θ K ∧ (∀ x ∈ l, x ∈ K) ∧ E.param ∈ K ∧ ∃ N : Elt E,
+    N.carrier = K ∩ PartitionForcing.Small V ∧
       ∃ q, N ∈ q ∧ IsCondition E.system q ∧ Below E.system q p := by
   have hpV : codes p ∈ V := trans E.conds_mem (codes_mem_conds.mpr hp)
   obtain ⟨θ, K, hK, hlK⟩ := TreePoset.exists_model_list (codes p :: E.param :: l) fun x hx ↦ by

@@ -116,7 +116,7 @@ theorem exists_stages (hCH : CHIn M) {𝒜 : ZFSet.{u}} (h𝒜 : 𝒜 ∈ M) :
         (PureDelta0.bex 7 ((PureDelta0.subset 0 2).and (PureDelta0.ball 0 (PureDelta0.ball 10
           ((PureDelta0.pair_mem 1 0 3).imp (PureDelta0.mem 0 8))))))))).and
       (PureDelta0.ball_ran 1 (PureDelta0.bex 7 (PureDelta0.ball 4
-        ((rnd_pureDelta0_domEq 0 1).imp (PureDelta0.mem 0 2).not))))
+        ((pureDelta0_dom_eq 0 1).imp (PureDelta0.mem 0 2).not))))
     exact (h.toDefinable3 (M := M) [E, 𝒜, rndBinSeqs, ZFSet.omega]
       (by simp [hE, h𝒜, hB, hW])).of_iff fun _ _ ↦ Iff.rfl
   let R (α f K : ZFSet.{u}) := Q α f K ∨ K = ∅ ∧ ¬ ∃ K' ∈ W, Q α f K'

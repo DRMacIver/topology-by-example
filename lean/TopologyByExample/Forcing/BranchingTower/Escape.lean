@@ -82,7 +82,7 @@ private theorem exists_hitting (S : Setting V B A e Y) (hsep : Separated (aleph1
   have hEV := hm.trans hEN
   have hCNV := TransitiveModel.inter_mem hC hNV
   have hωN := elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hPN⟩
-  have hprN := ProperIteration.prod_mem_submodel hm hCN hωN
+  have hprN := Model.prod_mem hm hCN hωN
   have hprV := hm.trans hprN
   obtain ⟨ν, hνV, hν⟩ := ((isCountableIn_iff_empty_or_surj hm.elem.1).mp hm.elem.2.1).resolve_left
     fun h ↦ ZFSet.notMem_empty p (h ▸ hpN)
@@ -153,12 +153,12 @@ theorem codePoset_rowPreservingFor {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} 
   obtain ⟨q, hq, hqp, h⟩ := exists_hitting S hsep hP hE hne hm (hcode θ N hm hcN) hPN hEN hCN hH
     hit hp hpN
   have hωN := elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hPN⟩
-  have hprN := ProperIteration.prod_mem_submodel hm hCN hωN
+  have hprN := Model.prod_mem hm hCN hωN
   refine ⟨q, codePoset_le.mpr ⟨hq, hp, hqp⟩, ⟨hq, fun D hDN hDC hDd v hv ↦ ?_⟩,
     fun D hDN hDt v hv ↦ ?_⟩
   · obtain ⟨hvP, -, hvq⟩ := codePoset_le.mp hv
     obtain ⟨i, -, a, haN, ha, hai, s, hs, hsv, hsa⟩ := h (ZFSet.prod D ZFSet.omega)
-      (ProperIteration.prod_mem_submodel hm hDN hωN) (fun z hz ↦ by
+      (Model.prod_mem hm hDN hωN) (fun z hz ↦ by
         obtain ⟨a, ha, i, hi, rfl⟩ := ZFSet.mem_prod.mp hz
         exact ZFSet.pair_mem_prod.mpr ⟨hDC ha, hi⟩) (fun r hr j hj ↦ by
         obtain ⟨i, hi, hji⟩ := hne.2 j hj

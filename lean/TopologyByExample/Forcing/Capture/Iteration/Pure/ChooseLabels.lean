@@ -64,7 +64,7 @@ theorem choose_labels (hc : C.Sound f (insert j j)) (ht : T ∈ M.carrier)
     entry_const, entry_index, eval_checkName, eval_sUnion] at choose
   obtain ⟨R, hr, hn, he⟩ := choose (by
     intro E hE J hx
-    obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hx
+    obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hx
     obtain ⟨k, hk, hsk⟩ :=
       (pattern_of_generic (C := C) hh).value I.last_mem (ZFSet.mem_irrefl _)
     obtain ⟨Q, hQ, hl⟩ := h G hg

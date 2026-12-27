@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Sequence.Finite
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Fusion of Miller trees
@@ -68,7 +69,7 @@ theorem MillerBounded.snoc_index {k : ZFSet.{u}} (h : MillerBounded n (snoc t k)
   exact (ZFSet.pair_inj.mp he).2.symm ▸ hl
 
 theorem MillerFirstSplit.stem (h : MillerFirstSplit T t u) :
-    IsMillerStem (millerSubtree T t) u := by
+    IsMillerStem (subtreeAt T t) u := by
   obtain ⟨htu, hu, hsp, hc⟩ := h
   refine ⟨ZFSet.mem_sep.mpr ⟨hu, .inr htu⟩, ?_, hsp.subtree htu⟩
   intro v hv
@@ -80,7 +81,7 @@ theorem IsMillerTree.firstSplit (h : IsMillerTree M T) (ht : t ∈ T) :
     ∃ u, MillerFirstSplit T t u := by
   have hs := h.subtree ht
   obtain ⟨u, hu⟩ := hs.exists_stem
-  have hm : t ∈ millerSubtree T t := ZFSet.mem_sep.mpr ⟨ht, .inl fun _ hx ↦ hx⟩
+  have hm : t ∈ subtreeAt T t := ZFSet.mem_sep.mpr ⟨ht, .inl fun _ hx ↦ hx⟩
   exact ⟨u, hu.2.2.above_trunk hs.2.1 hu.1 hm (fun _ hx ↦ (ZFSet.mem_sep.mp hx).2),
     (ZFSet.mem_sep.mp hu.1).1, hu.2.2.mono ZFSet.sep_subset,
     fun _ hv htv ↦ hu.2.1 _ (ZFSet.mem_sep.mpr ⟨hv, .inr htv⟩)⟩

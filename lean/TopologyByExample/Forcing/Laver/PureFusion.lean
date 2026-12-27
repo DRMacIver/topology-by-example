@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Laver.Decision
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Laver.NestedTrees
 import TopologyByExample.Forcing.Model.Reachability
@@ -93,7 +94,7 @@ private theorem states (hT : IsLaverTree M T) (hs : IsLaverStem T s)
   have hut := hle hu
   obtain ⟨hU, -, hsub⟩ := laverPoset_le_iff.mp hut
   obtain ⟨htree, hstem⟩ := isLaverTree_laverSubtree hU hsu hsk (subset_snoc u k)
-  have htu := laverPoset_le_iff.mpr ⟨htree, hU, laverSubtree_subset _ _⟩
+  have htu := laverPoset_le_iff.mpr ⟨htree, hU, subtreeAt_subset⟩
   obtain ⟨W, hwt, hws, hpw⟩ := hd _ (htu.trans hut) _ hstem
   have hwu := hwt.trans htu
   have hwa : W ∈ A := ZFSet.mem_sep.mpr ⟨hwu.mem_left, hwu.trans hut, hpw⟩
@@ -112,7 +113,7 @@ theorem laver_pure_fusion {T s : ZFSet.{u}} (hT : IsLaverTree M T) (hs : IsLaver
     (hd : ∀ U, (laverPoset M).Le U T → ∀ t, IsLaverStem U t →
       ∃ V, (laverPoset M).Le V U ∧ IsLaverStem V t ∧ P V) :
     ∃ S, (laverPoset M).Le S T ∧ IsLaverStem S s ∧ ∀ t ∈ S, s ⊆ t →
-      ∃ V, (laverPoset M).Le V T ∧ IsLaverStem V t ∧ P V ∧ laverSubtree S t ⊆ V := by
+      ∃ V, (laverPoset M).Le V T ∧ IsLaverStem V t ∧ P V ∧ subtreeAt S t ⊆ V := by
   obtain ⟨W, hwt, hws, hw⟩ := hd _ ((laverPoset M).le_refl T (mem_laverP.mpr hT)) _ hs
   have hW := (laverPoset_le_iff.mp hwt).1
   obtain ⟨R, hr, E, hf, hpR, hch⟩ := states hW hws hp hw fun U hu ↦ hd U (hu.trans hwt)

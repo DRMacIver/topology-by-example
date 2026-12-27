@@ -66,7 +66,7 @@ theorem successor (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
     Borel J.prev.augmented X m (C.rho f i (insert i i) (tuples M.carrier X m) E) := by
   have hT := tuples_mem _ hx _ (trans omega_mem hm)
   refine Borel.of_happens (J.prev.rho_code J hT he.mem) hx hm fun K hK ↦ ?_
-  obtain ⟨G, H, hG, hH, rfl⟩ := split_generic hK
+  obtain ⟨G, H, hG, hH, rfl⟩ := Product.exists_eq_joint hK
   have hf := joint_fixed hc hG (second_generic hG hH hK)
   have hw := witness_test L hc hx hm hG (ht _ hG) (hl _ hG) he (pattern_of_generic hH)
   have h₁ : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem

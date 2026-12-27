@@ -160,6 +160,14 @@ theorem last_model_of_not_ch (hGCH : GCHIn M.carrier)
   obtain ⟨a, -, ha⟩ := hx.val l hl j
   exact ⟨a, (ha _).mpr rfl⟩
 
+omit hT in
+/-- Two iterations of localizing posets can be mixed. -/
+theorem mix {A B : CSIterSpec M (aleph2In M.carrier)} {E : ZFSet.{u}} (hE : E ∈ M.carrier)
+    (hA : F.IsLocalizing A) (hB : F.IsLocalizing B) : F.IsLocalizing (mix A B hE) where
+  pic := supplies_mix _ hA.pic hB.pic
+  localizes := supplies_mix _ hA.localizes hB.localizes
+  small := .mix _ hA.small hB.small
+
 end IsLocalizing
 
 namespace IsPartner

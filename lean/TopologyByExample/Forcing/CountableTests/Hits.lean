@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.CountableTests.Transfer
 public import TopologyByExample.Forcing.PsiCohen.Matrix
 import all TopologyByExample.Forcing.PsiCohen.Hit
@@ -43,7 +44,7 @@ theorem transfer_hits (h : Twins M ZFSet.omega F J R S) (hG : IsGeneric (Add M) 
   have hd := combined_def (CohenSymmetry.Add M).P_mem h.ground hh
     (trans h.large.mem hj) (trans omega_mem hk)
   obtain ⟨r, hr, n, hn, hkn, ⟨q, hq, hhq, hqr⟩, b, hbp, hread, hbr⟩ :=
-    meets_of_cofinal hG hd (by
+    IsGeneric.meets_of_refinements hG hd (by
       intro p hp
       obtain ⟨i, hi, ⟨s, hs, hcp⟩, n, hn, hkn, ⟨u, hu, hit⟩, b, hb, hread⟩ := hrows p hp
       obtain ⟨q, hq, ht⟩ := transfer h ha hi hj hn hit

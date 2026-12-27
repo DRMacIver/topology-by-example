@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Capture.Mixed.Context.Model
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Generic
 public import TopologyByExample.Forcing.NoNewReals.Codes
 public import TopologyByExample.Forcing.NoNewReals.Transfer
+public import TopologyByExample.Forcing.Proper.ChainCondition
 
 /-!
 # Truth on a countable elementary model from an earlier cut
@@ -64,7 +65,7 @@ theorem common (_hj : IsGeneric Q J) (he : part P J = part P G)
     (hd : D ∈ K) (hs : D ⊆ Q.P) (hv : Q.IsDense D) : ∃ u ∈ D, u ∈ G ∧ u ∈ J := by
   have h := s.knows
   obtain ⟨q, hq, hh⟩ := generic_meets_dense_inter_submodel Q h.elem.1 (h.toModel.trans hd)
-    hd hs hv (ccc_master s.ccc h.toModel h.points h.order Q.one_mem_P) hg hg.one_mem
+    hd hs hv (HasCCC.isNGenericIn s.ccc h.toModel h.points h.order Q.one_mem_P) hg hg.one_mem
   obtain ⟨hdq, hkq⟩ := ZFSet.mem_inter.mp hh
   have hu : q ∈ part P J := he.symm ▸ (mem_part.mpr ⟨s.bound q (hs hdq) hkq, hq⟩ : q ∈ part P G)
   exact ⟨_, hdq, hq, (mem_part.mp hu).2⟩

@@ -41,7 +41,7 @@ theorem shade_mem (h : ArithModel V θ N) (hP : P ∈ N) (hT : T ∈ N) (w : Nod
   obtain ⟨J, hJ, hJd⟩ := h.exists_rel (E := fun v u q _ _ ↦ Under (q.getD 0 0) v u ∧
     encode (v.take (q.getD 0 0)) ≤ q.getD 1 0) (ar_root h𝒩)
   have hi := h.initial_mem
-  have := sep_mem_model h.model (prod_mem_submodel h.model hP hω) (R := fun z ↦ ∃ s ∈ P,
+  have := sep_mem_model h.model (h.model.prod_mem hP hω) (R := fun z ↦ ∃ s ∈ P,
     ∃ u ∈ ZFSet.omega.{u}, z = ZFSet.pair s u ∧ ∃ v ∈ ZFSet.omega.{u},
       ZFSet.pair (nd w) v ∈ initial ∧ J v u (nd [n, c]) u u ∧ ZFSet.pair s v ∈ T)
     (by bdef hne [hJd _ _ _ _ _ (.var hne 0) (.var hne 1) (.const hq) (.var hne 1) (.var hne 1)])
@@ -72,7 +72,7 @@ theorem exists_start (h : ArithModel V θ N) (hP : Params N P A e)
     ((¬ ∃ r' ∈ P, ZFSet.pair r' p ∈ le ∧ ZFSet.pair r' a ∈ T) ∧ r = p)
   have hWN : ZFSet.sep (fun z ↦ ∃ a ∈ ZFSet.omega.{u}, ∃ r ∈ P, z = ZFSet.pair a r ∧ W a r)
       (ZFSet.prod ZFSet.omega P) ∈ N :=
-    sep_mem_model h.model (prod_mem_submodel h.model hω hPN) (by unfold W; bdef hne)
+    sep_mem_model h.model (h.model.prod_mem hω hPN) (by unfold W; bdef hne)
   obtain ⟨f, hf, hfW, hfe, hfu⟩ := exists_uniformization h.model hω hPN hWN
   have hfi {a r : ZFSet.{u}} (h : ZFSet.pair a r ∈ f) : W a r := by
     obtain ⟨-, a', -, r', -, he, h⟩ := ZFSet.mem_sep.mp (hfW _ h)
@@ -88,7 +88,7 @@ theorem exists_start (h : ArithModel V θ N) (hP : Params N P A e)
     · exact hW hpP (.inr ⟨h1, rfl⟩)
   let g := ZFSet.sep (fun z ↦ ∃ a ∈ ZFSet.omega.{u}, ∃ s ∈ rndBinSeqs.{u}, z = ZFSet.pair a s ∧
     ∃ r ∈ P, ZFSet.pair a r ∈ f ∧ s ∈ r) (ZFSet.prod ZFSet.omega rndBinSeqs)
-  have hg : g ∈ N := sep_mem_model h.model (prod_mem_submodel h.model hω hr) (by bdef hne)
+  have hg : g ∈ N := sep_mem_model h.model (h.model.prod_mem hω hr) (by bdef hne)
   have hcond {a : ℕ} {r : ZFSet.{u}} (hr : r ∈ P) (h : ZFSet.pair (zfNat a) r ∈ f) :
       cond g a = r := by
     refine ((isCond_iff (hP.sub r hr)).mp fun s hs ↦ ⟨fun hsr ↦ ?_, fun hsg ↦ ?_⟩).symm
@@ -175,7 +175,7 @@ theorem exists_tasks (hle : ∀ a ∈ P, ∀ b ∈ P, ZFSet.pair a b ∈ le ↔ 
     elemSubmodel_empty_mem hm.mem hm.regular hm.omega hm.elem.2.2 h.nonempty
   have hx₀ : ZFSet.pair P (ZFSet.pair (ZFSet.prod P ZFSet.omega) ∅)
       ∈ X := hXi.mpr ⟨_, _, _, rfl, hP, ⟨fun _ h ↦ h, fun _ _ s hs _ ↦ hs,
-        fun r hr _ ↦ ⟨r, hr, fun _ h ↦ h⟩⟩, prod_mem_submodel hm hP h.omega,
+        fun r hr _ ↦ ⟨r, hr, fun _ h ↦ h⟩⟩, hm.prod_mem hP h.omega,
         posTable_full (fun r hr ↦ (hle _ hr _ hr).mpr fun _ h ↦ h) (fun _ h ↦ h),
         fun s hs ↦ ⟨s, hs, fun _ h ↦ h, ZFSet.pair_mem_prod.mpr ⟨hs, nd_mem_omega _⟩⟩, hemp,
         omega_subset_alephNatIn 1 ZFSet.omega_zero⟩

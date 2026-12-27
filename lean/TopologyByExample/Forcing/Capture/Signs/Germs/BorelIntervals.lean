@@ -38,7 +38,7 @@ theorem BorelSteps.limit (B : BorelSteps L X S) (D : BorelBefore L X S J hj)
     (P : L.Projection I J ho hij hj) (hi : i ∈ j) (hl : ∀ k ∈ j, insert k k ∈ j) :
     BorelVariables X S P.map := by
   rintro v hv hb ⟨U, hu⟩
-  obtain ⟨G, W, hg, hw, rfl⟩ := split_generic hu
+  obtain ⟨G, W, hg, hw, rfl⟩ := Product.exists_eq_joint hu
   have hJ := B.kept j J hj
   have hsub := B.pool _ J (fun _ h ↦ hij (ho h)) hj
   obtain ⟨A, he⟩ := hv.events B.base.mem_S B.base.domain

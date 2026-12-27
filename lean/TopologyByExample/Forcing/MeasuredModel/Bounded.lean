@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Names
 import Mathlib.Computability.Primrec.Basic
 import TopologyByExample.Forcing.TestSystems.Submodels
@@ -61,7 +62,7 @@ private theorem sqrt_pair {e m : ℕ} (h : e ≤ m) : (Nat.pair e m).sqrt = m :=
 condition there is one which leaves at most `m + 1` values at the places `(e, m)` with
 `e ≤ m`. -/
 theorem exists_slalom (hL : HasLaverProperty Q) (hA : A ∈ M.carrier) (hW : W ∈ M.carrier)
-    (hD : RandomGuess.Table Q grid A W D) (hDM : D ∈ M.carrier)
+    (hD : RandomGuess.Table Q natPairs A W D) (hDM : D ∈ M.carrier)
     (hfin : ∀ e m : ℕ, {a | ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a ∈ W}.Finite)
     (hp : p ∈ Q.P) : ∃ s, Q.Le s p ∧ ∃ S ∈ M.carrier,
       (∀ e m : ℕ, e ≤ m →
@@ -74,7 +75,7 @@ theorem exists_slalom (hL : HasLaverProperty Q) (hA : A ∈ M.carrier) (hW : W �
   have hαM := hα.mem
   have hβM := hβ.mem
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hg : grid ∈ M.carrier := prod_mem hω hω
+  have hg : natPairs ∈ M.carrier := prod_mem hω hω
   have hPM := Q.P_mem
   have hle := definable_le Q
   -- the place with a given number
@@ -87,7 +88,7 @@ theorem exists_slalom (hL : HasLaverProperty Q) (hA : A ∈ M.carrier) (hW : W �
       rw [hα.eq h1, hβ.eq h2]
     · rintro rfl
       exact ⟨_, zfNat_mem_omega _, _, zfNat_mem_omega _, hα.val n, hβ.val n, rfl⟩
-  let F := ZFSet.pairSep (fun n a ↦ ∃ x ∈ grid, At n x ∧ ZFSet.pair x a ∈ W) ZFSet.omega A
+  let F := ZFSet.pairSep (fun n a ↦ ∃ x ∈ natPairs, At n x ∧ ZFSet.pair x a ∈ W) ZFSet.omega A
   have hFM : F ∈ M.carrier := pairSep_mem (by unfold At; zfdef) hω hA
   have hF {n : ℕ} {a} : ZFSet.pair (zfNat n) a ∈ F ↔ a ∈ A ∧
       ZFSet.pair (ZFSet.pair (zfNat n.unpair.1) (zfNat n.unpair.2)) a ∈ W := by
@@ -103,7 +104,7 @@ theorem exists_slalom (hL : HasLaverProperty Q) (hA : A ∈ M.carrier) (hW : W �
   have hsub : M.carrier ⊆ (M.extend Q hG).carrier := subset_genericExtension Q hG.one_mem
   have hgen : genericSet Q G ∈ (M.extend Q hG).carrier :=
     genericSet_mem_genericExtension Q hG.toIsFilter
-  let f := ZFSet.pairSep (fun n a ↦ ∃ x ∈ grid, At n x ∧ ∃ h ∈ genericSet Q G,
+  let f := ZFSet.pairSep (fun n a ↦ ∃ x ∈ natPairs, At n x ∧ ∃ h ∈ genericSet Q G,
     ZFSet.pair h (ZFSet.pair x a) ∈ D) ZFSet.omega A
   have hfM : f ∈ (M.extend Q hG).carrier := by
     have h1 := hsub hαM
@@ -126,7 +127,7 @@ theorem exists_slalom (hL : HasLaverProperty Q) (hA : A ∈ M.carrier) (hW : W �
     · obtain ⟨n, hn, a, ha, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hn, ha⟩
     · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-      have hx : ZFSet.pair (zfNat.{u} n.unpair.1) (zfNat n.unpair.2) ∈ grid :=
+      have hx : ZFSet.pair (zfNat.{u} n.unpair.1) (zfNat n.unpair.2) ∈ natPairs :=
         ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, zfNat_mem_omega _⟩
       have hxM := trans hg hx
       obtain ⟨h, hh, ⟨a, ha, h'⟩, -⟩ := hG.meets_definable_denseBelow hpG
@@ -150,7 +151,8 @@ theorem exists_slalom (hL : HasLaverProperty Q) (hA : A ∈ M.carrier) (hW : W �
       exact ZFSet.pair_mem_prod.mpr ⟨hn, ha⟩)
     (fun n ↦ (hfin _ _).subset fun a ha ↦ (hF.mp ha).2) f hfM hfun hfF
   have hSM' := hS'.mem
-  let S := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega, ∃ x ∈ grid, At n x ∧ ∃ a ∈ A, z = ZFSet.pair x a ∧
+  let S := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega, ∃ x ∈ natPairs, At n x ∧ ∃ a ∈ A,
+    z = ZFSet.pair x a ∧
     ZFSet.pair n a ∈ S') W
   have hSM : S ∈ M.carrier := sep_mem_of_definable (by unfold At; zfdef) hW
   have hS {n : ℕ} {a} (h : ZFSet.pair (ZFSet.pair (zfNat n.unpair.1) (zfNat n.unpair.2)) a ∈ S) :
@@ -177,10 +179,11 @@ theorem exists_slalom (hL : HasLaverProperty Q) (hA : A ∈ M.carrier) (hW : W �
   have hSW : S ⊆ W := ZFSet.sep_subset
   clear_value S
   obtain ⟨s, hs, h | ⟨x, -, a, -, h, h'⟩, hsp⟩ := hG.meets_definable_denseBelow hpG
-    (Q := fun s ↦ (∀ w ∈ Q.P, Q.Le w s → ∀ x ∈ grid, ∀ a ∈ A, ZFSet.pair w (ZFSet.pair x a) ∈ D →
-      ZFSet.pair x a ∈ S) ∨ ∃ x ∈ grid, ∃ a ∈ A, ZFSet.pair s (ZFSet.pair x a) ∈ D ∧
+    (Q := fun s ↦ (∀ w ∈ Q.P, Q.Le w s → ∀ x ∈ natPairs, ∀ a ∈ A,
+    ZFSet.pair w (ZFSet.pair x a) ∈ D →
+      ZFSet.pair x a ∈ S) ∨ ∃ x ∈ natPairs, ∃ a ∈ A, ZFSet.pair s (ZFSet.pair x a) ∈ D ∧
         ZFSet.pair x a ∉ S) (by zfdef [hle]) fun v hv _ ↦ by
-          by_cases h : ∀ w ∈ Q.P, Q.Le w v → ∀ x ∈ grid, ∀ a ∈ A,
+          by_cases h : ∀ w ∈ Q.P, Q.Le w v → ∀ x ∈ natPairs, ∀ a ∈ A,
             ZFSet.pair w (ZFSet.pair x a) ∈ D → ZFSet.pair x a ∈ S
           · exact ⟨v, hv, .refl hv, .inl h⟩
           · push Not at h
@@ -270,10 +273,10 @@ theorem avoid_of_upper (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hA : T.A �
   obtain ⟨hbf, ⟨ρ, hρ, hbρ⟩, k, hk, hY⟩ := h
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
-  have hgN : grid ∈ N := ProperIteration.prod_mem_submodel hm hω hω
-  let g := ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ x ∈ grid, ∃ a ∈ T.A,
-    x = ZFSet.pair i m ∧ z = ZFSet.pair x a ∧ ZFSet.pair m a ∈ b) (ZFSet.prod grid T.A)
-  have hgm : g ∈ N := sep_mem_model hm (ProperIteration.prod_mem_submodel hm hgN hA) (by bdef hne)
+  have hgN : natPairs ∈ N := Model.prod_mem hm hω hω
+  let g := ZFSet.sep (fun z ↦ ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ x ∈ natPairs, ∃ a ∈ T.A,
+    x = ZFSet.pair i m ∧ z = ZFSet.pair x a ∧ ZFSet.pair m a ∈ b) (ZFSet.prod natPairs T.A)
+  have hgm : g ∈ N := sep_mem_model hm (Model.prod_mem hm hgN hA) (by bdef hne)
   have hgi {i m : ℕ} {a} : ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) a ∈ g ↔
       a ∈ T.A ∧ ZFSet.pair (zfNat m) a ∈ b := by
     constructor
@@ -283,11 +286,11 @@ theorem avoid_of_upper (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hA : T.A �
       obtain ⟨-, rfl⟩ := ZFSet.pair_inj.mp h2
       exact ⟨ha, h⟩
     · rintro ⟨ha, h⟩
-      have hx : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ grid :=
+      have hx : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ natPairs :=
         ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hx, ha⟩, _, zfNat_mem_omega i, _,
         zfNat_mem_omega m, _, hx, a, ha, rfl, rfl, h⟩
-  have hgf : ZFSet.IsFunc grid T.A g := by
+  have hgf : ZFSet.IsFunc natPairs T.A g := by
     refine ⟨ZFSet.sep_subset, fun x hx ↦ ?_⟩
     obtain ⟨i, hi, m, hm, rfl⟩ := ZFSet.mem_prod.mp hx
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
@@ -316,17 +319,18 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {T : TestSystem.{u}}
 
 /-- The values at the places `(i, m)` with `i ≤ m` which are possible below `s`. -/
 private def Below (P le H s m a : ZFSet.{u}) : Prop := ∃ i ∈ ZFSet.omega, (i ∈ m ∨ i = m) ∧
-  ∃ x ∈ grid, x = ZFSet.pair i m ∧ ∃ w ∈ P, ZFSet.pair w s ∈ le ∧ ZFSet.pair w (ZFSet.pair x a) ∈ H
+  ∃ x ∈ natPairs, x = ZFSet.pair i m ∧ ∃ w ∈ P, ZFSet.pair w s ∈ le ∧ ZFSet.pair w (ZFSet.pair x a)
+  ∈ H
 
 /-- Densely many conditions have an upper bound for the values of a table. -/
 private theorem exists_upper_below (hL : HasLaverProperty P) (hA : T.A ∈ M.carrier)
     (hR : R ∈ M.carrier) (hO : O ∈ M.carrier) (hρR : ρ ∈ R) (hρ : IsBounded T R O ρ)
-    (hH : Table P grid T.A (wide T.A ρ) H) (hHM : H ∈ M.carrier) (hp : p ∈ P.P) :
+    (hH : Table P natPairs T.A (wide T.A ρ) H) (hHM : H ∈ M.carrier) (hp : p ∈ P.P) :
     ∃ s, P.Le s p ∧ ∃ b ∈ M.carrier, b ⊆ ZFSet.prod ZFSet.omega T.A ∧
       Upper T.A R O (Below P.P P.le H s) b := by
   have hρM : ρ ∈ M.carrier := trans hR hρR
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hg : grid ∈ M.carrier := prod_mem hω hω
+  have hg : natPairs ∈ M.carrier := prod_mem hω hω
   have hPM := P.P_mem
   have hlM := P.le_mem
   have hW : wide T.A ρ ∈ M.carrier := sep_mem_of_definable (by zfdef) (prod_mem hg hA)
@@ -366,13 +370,13 @@ theorem avoid_of_isNGenericIn (hL : HasLaverProperty P) (hm : Model M.carrier θ
     (hA : T.A ∈ N) (hF : powersetIn M.carrier (ZFSet.prod ZFSet.omega T.A) ∈ N) (hR : R ∈ N)
     (hO : O ∈ N) (hup : ∀ a b, ZFSet.pair a b ∈ O → b ∉ T.bad → a ∉ T.bad) (hg : GoodR T R N)
     (hq : IsNGenericIn M.carrier P N q) (hρR : ρ ∈ R) (hρ : IsBounded T R O ρ) (hHN : H ∈ N)
-    (hH : Table P grid T.A (wide T.A ρ) H) (hu : P.Le u q) :
+    (hH : Table P natPairs T.A (wide T.A ρ) H) (hu : P.Le u q) :
     ∃ u', P.Le u' u ∧ ∃ k : ℕ, ∀ i ≥ k, ∀ m ≥ i, ∀ w, P.Le w u' → ∀ a,
       ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) a) ∈ H → a ∉ T.bad := by
   have hω := omega_in hm hPN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hgr := grid_in hm hPN
-  have hωA := prod_in hm hω hA
+  have hωA := Model.prod_mem hm hω hA
   obtain ⟨hPc, hPo⟩ := hPN
   let E := ZFSet.sep (fun s ↦ ∃ b ∈ powersetIn M.carrier (ZFSet.prod ZFSet.omega T.A),
     Upper T.A R O (Below P.P P.le H s) b) P.P
@@ -401,7 +405,7 @@ theorem exists_thinning (hL : HasLaverProperty P) (hm : Model M.carrier θ N) (h
     (hA : T.A ∈ N) (hF : powersetIn M.carrier (ZFSet.prod ZFSet.omega T.A) ∈ N)
     (hR : R ∈ N) (hO : O ∈ N)
     (hup : ∀ a b, ZFSet.pair a b ∈ O → b ∉ T.bad → a ∉ T.bad) (hg : GoodR T R N)
-    (hH : Table P grid T.A W H) (hHN : H ∈ N) (hWM : W ∈ M.carrier) {c : ℕ}
+    (hH : Table P natPairs T.A W H) (hHN : H ∈ N) (hWM : W ∈ M.carrier) {c : ℕ}
     (hfin : ∀ e m : ℕ, {a | ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a ∈ W}.Finite)
     (hW : ∀ e < c, ∃ ρ ∈ R, IsBounded T R O ρ ∧ ∀ m a,
       ZFSet.pair (ZFSet.pair (zfNat e) m) a ∈ W → ZFSet.pair m a ∈ ρ)
@@ -414,8 +418,8 @@ theorem exists_thinning (hL : HasLaverProperty P) (hm : Model M.carrier θ N) (h
   have hω := omega_in hm hPN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hgr := grid_in hm hPN
-  have hωA := prod_in hm hω hA
-  have hωP := prod_in hm hω hPN.carrier
+  have hωA := Model.prod_mem hm hω hA
+  have hωP := Model.prod_mem hm hω hPN.carrier
   obtain ⟨hPc, hPo⟩ := hPN
   have hωM : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hgM := hm.trans hgr
@@ -464,7 +468,7 @@ theorem exists_thinning (hL : HasLaverProperty P) (hm : Model M.carrier θ N) (h
       · exact (zfNat_injective h).le
   -- the values possible in a row
   let Row (s e m a : ZFSet.{u}) : Prop := (e ∈ m ∨ e = m) ∧ ∃ i ∈ ZFSet.omega, (i ∈ m ∨ i = m) ∧
-    ∃ t ∈ P.P, ZFSet.pair i t ∈ s ∧ ∃ x ∈ grid, x = ZFSet.pair e m ∧ ∃ w ∈ P.P,
+    ∃ t ∈ P.P, ZFSet.pair i t ∈ s ∧ ∃ x ∈ natPairs, x = ZFSet.pair e m ∧ ∃ w ∈ P.P,
       ZFSet.pair w t ∈ P.le ∧ ZFSet.pair w (ZFSet.pair x a) ∈ H
   -- the choice in the model
   have hchoice : ∃ s ∈ M.carrier, ZFSet.IsFunc ZFSet.omega P.P s ∧
@@ -599,7 +603,7 @@ theorem exists_oneStepR (hL : HasLaverProperty P) (hprop : IsProperIn M.carrier 
     (hT : T.IsIn M.carrier) (hU : T.U = ∅) (hO : O ∈ M.carrier)
     (hup : ∀ a b, ZFSet.pair a b ∈ O → b ∉ T.bad → a ∉ T.bad)
     (hb : ∀ ρ ∈ R, IsBounded T R O ρ) : ∃ z ∈ M.carrier, OneStepR M T R P z := by
-  obtain ⟨z, hz, hzN⟩ := exists_pack (V := M.carrier) (xs := [O,
+  obtain ⟨z, hz, hzN⟩ := exists_parameter (V := M.carrier) (xs := [O,
     powersetIn M.carrier (ZFSet.prod ZFSet.omega T.A)]) (by
       simp [hO, powersetIn_mem (prod_mem (omega_mem (M := M.carrier)) hT.A)])
   refine ⟨z, hz, oneStepR_of_mem hL hprop hT hU hup hb fun θ N hm hz' _ ↦ ?_⟩

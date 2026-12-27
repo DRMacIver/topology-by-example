@@ -59,9 +59,9 @@ private theorem params_mem (hm : Model V θ N) (hY : Y ∈ N) : ZFSet.omega ∈ 
   have hω := hm.omega_mem hY
   have h1 := hm.aleph1 hY
   have hE : finSets V ∈ N := TreePoset.model_finSubsets_mem hm h1
-  have h2 := ProperIteration.prod_mem_submodel hm hω hE
-  have h3 := ProperIteration.prod_mem_submodel hm h1 h2
-  exact ⟨hω, hE, h2, h3, ProperIteration.prod_mem_submodel hm hω h3⟩
+  have h2 := Model.prod_mem hm hω hE
+  have h3 := Model.prod_mem hm h1 h2
+  exact ⟨hω, hE, h2, h3, Model.prod_mem hm hω h3⟩
 
 theorem ofFamily_mem (hm : Model V θ N) (hY : Y ∈ N) : ofFamily V Y ∈ N := by
   obtain ⟨hω, hE, h2, h3, h4⟩ := params_mem hm hY

@@ -81,8 +81,8 @@ theorem addsUltraPredictor_miller (N : CTM.{u}) :
     obtain ⟨hwL, hwω⟩ := (mem_powersetIn omega_mem).mp (ZFSet.pair_mem_prod.mp (hS.sub hw)).2
     refine ⟨w, ZFSet.mem_pairSep.mpr ⟨_, hn, w, (mem_powersetIn omega_mem).mpr ⟨hLN hwL, hwω⟩, rfl,
       _, zfNat_mem_omega (e n), hη.val n, hw⟩, fun j hj ↦ hwx j ?_⟩
-    rw [apply_width hm] at hj
-    rw [apply_width hg]
+    rw [Width.apply_eq hm] at hj
+    rw [Width.apply_eq hg]
     obtain ⟨j, hjn, rfl⟩ := mem_zfNat_nat_iff.mp hj
     exact zfNat_mem_iff.mpr (hjn.trans_le (hm' _ _ (he n).2))
 

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.TreePoset.Params
@@ -129,7 +129,7 @@ theorem exists_coherent_model (hK : Model V θ K) (heK : e ∈ K) (hec : IsCount
   have h0 := hK.countable_subset hω isCountableIn_omega ZFSet.omega_zero
   obtain ⟨X, hX, hXs, h⟩ := exists_coherent (hK.trans heK) hec he hR (hK.trans hRK) hr
     (omega_subset_aleph1In ZFSet.omega_zero)
-  obtain ⟨X, hXK, hXc, h⟩ := exists_mem_model hK (model_prod_mem hK hω h1)
+  obtain ⟨X, hXK, hXc, h⟩ := exists_mem_model hK (Model.prod_mem hK hω h1)
     (R := fun X ↦ Coherent V e R X ∧ ∃ γ ∈ aleph1In V, ∅ ∈ γ ∧ ZFSet.pair r γ ∈ X)
     (by unfold Coherent; bdef hne) hX hXs h
   obtain ⟨γ, hγK, h⟩ := hK.pick (sep_mem_model hK h1

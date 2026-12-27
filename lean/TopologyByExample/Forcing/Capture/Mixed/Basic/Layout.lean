@@ -45,7 +45,7 @@ theorem Total.uses (h : Total Φ) {P : ForcingPoset M.carrier}
   intro G hg
   have ht : ∅ ∈ G := ho ▸ hg.one_mem
   rw [val_check ht, val_check ht, val_check ht]
-  exact h (M.extend P hg) (later Q (subset_genericExtension P hg.one_mem))
+  exact h (M.extend P hg) (Q.over (subset_genericExtension P hg.one_mem))
 
 /-- The data used to form the vertical orders. -/
 structure Layout (M : CTM.{u}) where
@@ -90,7 +90,7 @@ abbrev world {hi : i ∈ L.δ} (hg : IsGeneric (L.hor hi) G) := M.extend _ hg
 /-- The pattern order interpreted in the construction universe. -/
 abbrev patternsAt {hi : i ∈ L.δ} (hg : IsGeneric (L.hor hi) G) :
     ForcingPoset (L.world hg).carrier :=
-  later (L.pat hi) (subset_genericExtension _ hg.one_mem)
+  ForcingPoset.over (L.pat hi) (subset_genericExtension _ hg.one_mem)
 
 /-- A name for the order at the indicated cut. -/
 abbrev code := atCut L.recipe L.horizontal L.patterns

@@ -162,7 +162,7 @@ theorem exists_common (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) (k : ℕ
         exacts [(ho.mem hH).isTransitive.mem_trans h' hdH, hdH]
       obtain ⟨d₁, hd₁, f₁, hf₁, a₁, ha₁, he₁, haH₁⟩ := key h1
       obtain ⟨d₂, hd₂, f₂, hf₂, a₂, ha₂, he₂, haH₂⟩ := key h2
-      have ha := union_finSets ha₁ ha₂
+      have ha := union_mem_finSets ha₁ ha₂
       obtain ⟨-, -, hbH, hap, -⟩ := stem_tup.mp hst'
       refine ⟨H, ZFSet.pair (tup m z') (a₁ ∪ a₂), ρ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
         ⟨mem_objects.mpr ⟨hH, tup_mem _ _, ha, hbH, fun x hx ↦ .inl
@@ -330,8 +330,8 @@ private theorem exists_triple_code : ∃ B ∈ V, ∀ θ K, Model V θ K → B �
       fun i j hij o₁ _ ρ₁ _ o₂ _ ρ₂ _ he₁ he₂ ↦ ?_⟩
   · obtain ⟨hOj, hρj⟩ := ZFSet.pair_mem_prod.mp (hFX (hmem (ho' j).1).1)
     obtain ⟨d', hd', f', hf', hoj⟩ := hAo j
-    exact ⟨_, hOj, _, hρj, rfl, (lefts_congr hOj (mem_of_lefts (ho' j).2).1).mpr (ho' j).2, d', hd',
-      f', hf', A j, hAf j, hoj, fun x hx ↦ (hÂA x).mpr ⟨j, hx⟩⟩
+    exact ⟨_, hOj, _, hρj, rfl, (tr_lefts_congr hOj (mem_of_lefts (ho' j).2).1).mpr (ho' j).2, d',
+      hd', f', hf', A j, hAf j, hoj, fun x hx ↦ (hÂA x).mpr ⟨j, hx⟩⟩
   · obtain ⟨-, rfl⟩ := ZFSet.pair_inj.mp he₁
     obtain ⟨-, rfl⟩ := ZFSet.pair_inj.mp he₂
     exact hfr i j hij

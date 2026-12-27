@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
+public import TopologyByExample.Forcing.Souslin.Poset
 import TopologyByExample.Forcing.Cardinals.Cardinality
 import TopologyByExample.Forcing.Names.Pools
 
@@ -51,31 +52,6 @@ section Tree
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {S : ZFSet.{u}}
 
-/-- The empty sequence is a node of every binary Souslin tree. -/
-theorem IsBinarySouslinTreeIn.empty_mem (hT : IsBinarySouslinTreeIn N S) : ∅ ∈ S := by
-  obtain ⟨t, ht⟩ := (ZFSet.eq_empty_or_nonempty S).resolve_left hT.2.1
-  obtain ⟨α, hα, hf⟩ := hT.1 t ht
-  have hd := dom_eq_of_isFunc hf
-  by_cases h0 : ∅ ∈ α
-  · have := hT.2.2.1 t ht ∅ (hd.symm ▸ h0)
-    convert this
-    ext p
-    simp [ZFSet.mem_sep]
-  · have : α = ∅ := by
-      by_contra hne
-      obtain ⟨x, hx⟩ := (ZFSet.eq_empty_or_nonempty α).resolve_left hne
-      rcases ZFSet.isOrdinal_empty.mem_trichotomous (isOrdinal_aleph1In.mem hα) with h | h | h
-      · exact h0 h
-      · exact hne h.symm
-      · exact ZFSet.notMem_empty _ h
-    subst this
-    have : t = ∅ := by
-      ext p
-      refine ⟨fun hp ↦ ?_, fun hp ↦ (ZFSet.notMem_empty _ hp).elim⟩
-      obtain ⟨a, ha, -⟩ := ZFSet.mem_prod.mp (hf.1 hp)
-      exact (ZFSet.notMem_empty _ ha).elim
-    exact this ▸ ht
-
 /-- Two nodes below a common node are ordered by their heights. -/
 theorem IsBinarySouslinTreeIn.subset_of_subset (hT : IsBinarySouslinTreeIn N S)
     {x y z : ZFSet.{u}} (hx : x ∈ S) (hz : z ∈ S) (hxz : x ⊆ z) (hyz : y ⊆ z)
@@ -97,7 +73,7 @@ theorem IsBinarySouslinTreeIn.exists_relation (hS : S ∈ N) (hT : IsBinarySousl
   obtain ⟨t, ht, htf, hts⟩ := Singular.select_rel hW hS (R := fun α s ↦ dom s = α)
     (((pureDelta0_dom_eq 0 1).toDefinablePred.reindex (fun | 0 => 1 | _ => 0)).of_iff
       fun _ _ ↦ Iff.rfl) fun α hα ↦ by
-      obtain ⟨s, hs, hd, -⟩ := hT.2.2.2.2.1 ∅ hT.empty_mem α hα fun x hx ↦ by
+      obtain ⟨s, hs, hd, -⟩ := hT.2.2.2.2.1 ∅ (empty_mem_souslinTree hT) α hα fun x hx ↦ by
         obtain ⟨y, hy⟩ := mem_dom.mp hx
         exact (ZFSet.notMem_empty _ hy).elim
       exact ⟨s, hs, hd⟩

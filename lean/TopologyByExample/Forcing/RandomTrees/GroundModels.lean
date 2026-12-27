@@ -164,7 +164,7 @@ theorem promise_withIdeals (hκ : aleph2In M.carrier ∈ M.carrier)
     (withIdeals_dominatingNumberEqAleph1In hM.ch hB (supplies_promise_givesBounding M hκ ho) hG)
     (iff_of_false hf (not_not_intro (withIdeals_meagreUniformityEqAleph1In hM.ch
       (supplies_promise_rowPreserving M hκ ho) hG)))
-    (iff_of_false hf (not_closedPartitionIn_of_avoiding hA)), hA⟩
+    (iff_of_false hf (BoundedQSet.not_closedPartitionIn_of_avoiding hA)), hA⟩
 
 /-- There is a model of the principle for directed ideals with `𝔠 = ℵ₂ < 2^ℵ₁` and
 `non(ℳ) = 𝔡 = ℵ₁` in which the Cantor space has no partition into `ℵ₁` closed sets. The last

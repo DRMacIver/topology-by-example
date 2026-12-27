@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Decode
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Size
 public import TopologyByExample.Forcing.Capture.Interface.GroundCalendar
+public import TopologyByExample.Forcing.Cardinals.SmallSets
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
@@ -40,7 +42,7 @@ def marker (V : Set ZFSet.{u}) [TransitiveModel V] := slots (aleph1In V) ∪ req
 def domain (V : Set ZFSet.{u}) [TransitiveModel V] := insert (marker V) (marker V)
 
 theorem marker.mem : marker V ∈ V :=
-  union_mem (slots_mem aleph1In_mem) (union_mem speeds_mem aleph1In_mem)
+  union_mem (slots_mem aleph1In_mem) (union_mem natPairs_mem aleph1In_mem)
 
 theorem domain.mem : domain V ∈ V := insert_mem marker.mem marker.mem
 
@@ -74,11 +76,11 @@ theorem domain.eq (h : aleph1In W = aleph1In V) : domain W = domain V := by
 theorem slots_small : SmallIn V (slots (aleph1In V)) := by
   have ho := aleph1In_mem (M := V)
   have hi := hasInjectionIn_refl ho
-  exact size_product 1 (prod_mem ho ho) square_mem (size_product 1 ho ho hi hi)
-    (small_of_countable speeds_mem speeds_countable)
+  exact size_product 1 (prod_mem ho ho) natPairs_mem (size_product 1 ho ho hi hi)
+    (smallIn_of_isCountableIn natPairs_mem isCountableIn_natPairs)
 
 theorem marker.small : SmallIn V (marker V) :=
-  hasInjectionIn_union_aleph1 (slots_mem aleph1In_mem) (union_mem speeds_mem aleph1In_mem)
+  hasInjectionIn_union_aleph1 (slots_mem aleph1In_mem) (union_mem natPairs_mem aleph1In_mem)
     slots_small requests_small
 
 theorem domain.small : SmallIn V (domain V) :=

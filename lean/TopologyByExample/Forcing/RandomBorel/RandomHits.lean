@@ -121,11 +121,6 @@ theorem definable_hit (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) (hee : ee
 
 end Definability
 
-private theorem definable1_agree {P : ForcingPoset M.carrier} (hE : E ∈ M.carrier)
-    (hξ : ξ ∈ M.carrier) (hq : q ∈ M.carrier) (hg : g ∈ M.carrier) :
-    Definable1 M.carrier (Agree P E ξ k q g) :=
-  definable_agree' hE (.const hξ) (.const k) (.const hq) (.const hg) (.var 0)
-
 /-- A guess has at most one value at almost every point of its condition. -/
 theorem IsGuess.ae_unique (h : IsGuess (randomPoset M.carrier κ hκ hω) ee w a q g) :
     ∀ᵐ x ∂coinMeasure.{u}, x ∈ randomSet q → ∀ i j : ℕ,
@@ -152,7 +147,7 @@ private theorem Likely.le (H : Names hκ hω E p₀ ee w) (hξ : ξ ∈ w)
       coinMeasure.real (randomSet p₀ ∩ Correct (randomPoset M.carrier κ hκ hω).P E ξ k q g) := by
   obtain ⟨r, hr, hrp, hd, hl⟩ := h
   rw [← measure_points_agree H.isTable hq]
-  exact large_le (definable1_agree H.E_mem (trans H.w_mem hξ) (trans (ForcingPoset.P_mem _) hq) hg)
+  exact large_le (definable_agree H.E_mem (trans H.w_mem hξ) (trans (ForcingPoset.P_mem _) hq) hg)
     (fun _ _ h h' ↦ h'.down H.isTable h) hrp hd hl.2
 
 /-- **Realized sets of types are sparse.** From some coordinate on, more than `2ⁿ⁺²` names do not
@@ -277,7 +272,7 @@ theorem likely_of_typeCode_eq (H : Names hκ hω E p₀ ee w) (ha : Avoids M.car
     generalize (2 ^ n : ℝ)⁻¹ = y at *
     linarith
   obtain ⟨r, hrp, hr, hl⟩ := exists_large (n := n + 1)
-    (definable1_agree H.E_mem (hM hη) (trans (ForcingPoset.P_mem _) hG.1) hg)
+    (definable_agree H.E_mem (hM hη) (trans (ForcingPoset.P_mem _) hG.1) hg)
     (fun _ _ h h' ↦ h'.down H.isTable h) H.p_mem h7
   exact ⟨r, hrp.mem_left, hrp, hr, hrp.mem_left, hl⟩
 

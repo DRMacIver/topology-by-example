@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionLocalization.Poset
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.FilterMiller.Param
@@ -87,20 +88,6 @@ theorem exists_fusion (hMV : M ⊆ V) (hA : A ∈ V) (hAf : ∀ S ∈ A, IsFat D
     ⟨a (n + 1), haA _, (hqa (n + 1)).sub, (ha n).1⟩⟩
 
 /-! ### Properness -/
-
-/-- For every finite list of members of the model there is a parameter such that the submodels
-containing the parameter contain the members of the list. -/
-theorem exists_param {xs : List ZFSet.{u}} (h : ∀ x ∈ xs, x ∈ V) :
-    ∃ z ∈ V, ∀ θ N, Model V θ N → z ∈ N → ∀ x ∈ xs, x ∈ N := by
-  induction xs with
-  | nil => exact ⟨∅, empty_mem V, fun _ _ _ _ x hx ↦ (List.not_mem_nil hx).elim⟩
-  | cons y ys ih =>
-    obtain ⟨z, hz, hk⟩ := ih fun x hx ↦ h x (.tail _ hx)
-    refine ⟨ZFSet.pair y z, pair_mem (h y (.head _)) hz, fun θ N hm hN x hx ↦ ?_⟩
-    obtain ⟨h₁, h₂⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hN
-    cases hx with
-    | head => exact h₁
-    | tail _ hx => exact hk θ N hm h₂ x hx
 
 /-- **Generic conditions.** Submodels with the parameters have generic conditions. -/
 theorem exists_generic_cond (hMV : M ⊆ V) {θ N : ZFSet.{u}} (hN : ArithModel V θ N)
@@ -187,7 +174,7 @@ theorem exists_generic_cond (hMV : M ⊆ V) {θ N : ZFSet.{u}} (hN : ArithModel 
 
 /-- The poset is proper. -/
 theorem fatPoset_isProper (hMV : M ⊆ V) : IsProperIn V (fatPoset D hMV) := by
-  obtain ⟨π, hπV, hπ⟩ := exists_param (V := V)
+  obtain ⟨π, hπV, hπ⟩ := exists_parameter (V := V)
     (xs := [primSet, D.full, lenSet D, famSet D, bigSet D]) (by
       simp [primSet_mem, hMV D.full_mem, hMV (lenSet_mem D), hMV (famSet_mem D),
         hMV (bigSet_mem D)])
@@ -207,7 +194,7 @@ theorem fatPoset_isPicIn (hMV : M ⊆ V) : IsPicIn V (fatPoset D hMV) :=
 given table. The condition is smaller for the order with number `k`. -/
 theorem exists_levels (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E) (hp : IsFat D V p)
     (k : ℕ) : ∃ q, IsFat D V q ∧ Fuses D k q p ∧ ∀ n : ℕ, ∃ L : ℕ, ∀ v ∈ q, L ≤ lh v →
-      ∃ x ∈ X, ZFSet.pair (cone q v) (ZFSet.pair (zfNat n) x) ∈ E := by
+      ∃ x ∈ X, ZFSet.pair (subtreeAt q v) (ZFSet.pair (zfNat n) x) ∈ E := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hEV := hE.mem
   have hX := hE.set
@@ -216,11 +203,11 @@ theorem exists_levels (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E) (hp : 
   let A := ZFSet.sep (fun S ↦ S ⊆ p) (fats D V)
   have hA : A ∈ V := sep_mem_of_definable (by zfdef) hPV
   let R := ZFSet.pairSep (fun n S ↦ ∃ l ∈ ZFSet.omega.{u}, ∀ t ∈ S, l ⊆ dom t →
-    ∃ x ∈ X, ZFSet.pair (cone S t) (ZFSet.pair n x) ∈ E) ZFSet.omega A
+    ∃ x ∈ X, ZFSet.pair (subtreeAt S t) (ZFSet.pair n x) ∈ E) ZFSet.omega A
   have hR : R ∈ V := by
     refine pairSep_mem ?_ hω hA
     zfdef
-    exact .cone (.var _) (.var _)
+    exact .subtreeAt (.var _) (.var _)
   obtain ⟨q, hq, hqp, h⟩ := exists_fusion (D := D) hMV hA
     (fun S hS ↦ (mem_fats hMV).mp (ZFSet.mem_sep.mp hS).1) hR
     (ZFSet.mem_sep.mpr ⟨(mem_fats hMV).mpr hp, fun _ h ↦ h⟩) k fun n S hS m ↦ by
@@ -249,7 +236,7 @@ theorem exists_levels (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E) (hp : 
   refine ⟨l, fun v hv hvl ↦ ?_⟩
   obtain ⟨x, hx, h1⟩ := h v (hqS hv) ((le_lh (hq.seq hv)).mpr hvl)
   exact ⟨x, hx, hE.down _ _ _ _ h1 ((fatPoset_le hMV).mpr
-    ⟨hq.cone hv, hSf.cone (hqS hv), cone_mono hqS⟩)⟩
+    ⟨hq.cone hv, hSf.cone (hqS hv), subtreeAt_mono hqS⟩)⟩
 
 /-- Names of functions are captured by sequences of finite sets below some conditions. -/
 private theorem exists_fat (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E)
@@ -262,12 +249,13 @@ private theorem exists_fat (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E)
   obtain ⟨q, hq, hqp, hlev⟩ := exists_levels hMV hE hpf 0
   have hqV := hq.mem
   have hqt := hq.tree
-  let S := ZFSet.pairSep (fun i x ↦ ∃ v ∈ q, ZFSet.pair (cone q v) (ZFSet.pair i x) ∈ E ∧
-    ∀ w ∈ q, w ⊆ v → w ≠ v → ∀ x' ∈ X, ZFSet.pair (cone q w) (ZFSet.pair i x') ∉ E) ZFSet.omega X
+  let S := ZFSet.pairSep (fun i x ↦ ∃ v ∈ q, ZFSet.pair (subtreeAt q v) (ZFSet.pair i x) ∈ E ∧
+    ∀ w ∈ q, w ⊆ v → w ≠ v → ∀ x' ∈ X, ZFSet.pair (subtreeAt q w) (ZFSet.pair i x') ∉ E) ZFSet.omega
+    X
   have hS : S ∈ V := by
     refine pairSep_mem ?_ hω hX
     zfdef
-    all_goals exact .cone (.const hqV) (.var _)
+    all_goals exact .subtreeAt (.const hqV) (.var _)
   refine ⟨q, (fatPoset_le hMV).mpr ⟨hq, hpf, hqp.sub⟩, S, ⟨hS, fun z hz ↦ ?_, fun n ↦ ?_⟩,
     fun n hn s hs ↦ ?_⟩
   · obtain ⟨i, hi, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
@@ -276,7 +264,7 @@ private theorem exists_fat (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E)
     have hfin : (⋃ j ∈ Set.Iic L, {t | t ∈ D.full ∧ lh t = j}).Finite :=
       (Set.finite_Iic L).biUnion fun j _ ↦ D.finite_level j
     have key : ∀ x ∈ slice S n, ∃ v ∈ ⋃ j ∈ Set.Iic L, {t | t ∈ D.full ∧ lh t = j},
-        ZFSet.pair (cone q v) (ZFSet.pair (zfNat n) x) ∈ E := by
+        ZFSet.pair (subtreeAt q v) (ZFSet.pair (zfNat n) x) ∈ E := by
       intro x hx
       obtain ⟨_, -, _, -, he, v, hvq, hvE, hmin⟩ := ZFSet.mem_pairSep.mp hx
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -297,12 +285,13 @@ private theorem exists_fat (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E)
     -- The shortest initial segment which decides the value.
     classical
     have hex : ∃ m, ∃ w ∈ q, w ⊆ v ∧ lh w = m ∧
-        ∃ x ∈ X, ZFSet.pair (cone q w) (ZFSet.pair (zfNat n) x) ∈ E :=
+        ∃ x ∈ X, ZFSet.pair (subtreeAt q w) (ZFSet.pair (zfNat n) x) ∈ E :=
       ⟨L, v, hsq hvs, fun _ h ↦ h, hvl, hL v (hsq hvs) hvl.ge⟩
     obtain ⟨w, hwq, hwv, hwl, x, hx, hxE⟩ := Nat.find_spec hex
     have hws := hsf.tree.down v hvs w (hqt.seq hwq) hwv
-    refine ⟨cone s w, (fatPoset_le hMV).mpr ⟨hsf.cone hws, hsf, fun _ h ↦ cone_sub h⟩, x,
-      hE.down _ _ _ _ hxE ((fatPoset_le hMV).mpr ⟨hsf.cone hws, hq.cone hwq, cone_mono hsq⟩),
+    refine ⟨subtreeAt s w, (fatPoset_le hMV).mpr ⟨hsf.cone hws, hsf, fun _ h ↦ subtreeAt_subset h⟩,
+      x,
+      hE.down _ _ _ _ hxE ((fatPoset_le hMV).mpr ⟨hsf.cone hws, hq.cone hwq, subtreeAt_mono hsq⟩),
       ZFSet.mem_pairSep.mpr ⟨_, hn, x, hx, rfl, w, hwq, hxE, fun w' hw' hww hne x' hx' hxE' ↦ ?_⟩⟩
     refine Nat.find_min hex (m := lh w') ?_ ⟨w', hw', fun _ h ↦ hwv (hww h), rfl, x', hx', hxE'⟩
     have hle := lh_mono (hqt.seq hw') (hqt.seq hwq) hww

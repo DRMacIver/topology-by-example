@@ -114,6 +114,14 @@ theorem stage_zero {h : ∅ ∈ insert κ κ} {p : ZFSet.{u}} (hp : p ∈ (P S h
   obtain ⟨δ, v, rfl⟩ := hs.2.1.1 z hz
   exact (ZFSet.notMem_empty δ (hs.2.2.1 (mem_dom.mpr ⟨v, hz⟩))).elim
 
+/-- Stage zero has only one generic filter. -/
+theorem generic_stage_zero {h : ∅ ∈ insert κ κ} {K : Set ZFSet.{u}} (hK : IsGeneric (P S h) K) :
+    K = {∅} := by
+  ext p
+  refine ⟨fun hp ↦ stage_zero (hK.subset hp), ?_⟩
+  rintro rfl
+  exact hK.one_mem
+
 end TopologyByExample.Forcing.PartitionForcing
 
 namespace TopologyByExample.Forcing.ProperPreservation

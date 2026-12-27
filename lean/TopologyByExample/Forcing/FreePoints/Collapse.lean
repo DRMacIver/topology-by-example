@@ -6,10 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PointFamilies.Internal
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.FarRelationRows.Collapse
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 
@@ -39,9 +41,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
-
-/-- The square of `ω`. -/
-private noncomputable abbrev Z₂ : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
 
 /-- The rows of the point `t` are decreasing and not empty. -/
 private def Fine (t : ZFSet.{u}) : Prop :=
@@ -182,28 +181,20 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The set of all subsets of the square of `ω`. -/
 private noncomputable abbrev Pts (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  powersetIn M Z₂
+  powersetIn M natPairs
 
-/-- The set of all subsets of `ω`. -/
-private noncomputable abbrev Sets (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  powersetIn M ZFSet.omega
-
-private theorem z₂_mem : Z₂ ∈ M := prod_mem omega_mem omega_mem
-
-private theorem pts_mem : Pts M ∈ M := powersetIn_mem z₂_mem
-
-private theorem sets_mem : Sets M ∈ M := powersetIn_mem omega_mem
+private theorem pts_mem : Pts M ∈ M := powersetIn_mem natPairs_mem
 
 /-- A set of statements which settles all requirements and has no contradiction describes a point
 family. -/
 private theorem isPointFamilyIn_of_settles {B : ZFSet.{u}}
-    (hB : ∀ i, Req (Pts M) (Sets M) (funsIn M ZFSet.omega (Pts M))
-      (funsIn M ZFSet.omega (Sets M)) i →
-      ∃ z ∈ B, SettlesReq (Pts M) (Sets M) (funsIn M ZFSet.omega (Pts M))
-        (funsIn M ZFSet.omega (Sets M)) i z)
-    (hc : ¬ Contra (Pts M) (Sets M) B) :
+    (hB : ∀ i, Req (Pts M) (realsIn M) (funsIn M ZFSet.omega (Pts M))
+      (funsIn M ZFSet.omega (realsIn M)) i →
+      ∃ z ∈ B, SettlesReq (Pts M) (realsIn M) (funsIn M ZFSet.omega (Pts M))
+        (funsIn M ZFSet.omega (realsIn M)) i z)
+    (hc : ¬ Contra (Pts M) (realsIn M) B) :
     IsPointFamilyIn M (ZFSet.sep (fun t ↦ ZFSet.pair (zfNat 0) t ∈ B) (Pts M))
-      (ZFSet.sep (fun A ↦ ZFSet.pair (zfNat 2) A ∈ B) (Sets M)) := by
+      (ZFSet.sep (fun A ↦ ZFSet.pair (zfNat 2) A ∈ B) (realsIn M)) := by
   obtain ⟨h1, hc⟩ := not_or.mp hc
   obtain ⟨h2, hc⟩ := not_or.mp hc
   obtain ⟨h3, h4⟩ := not_or.mp hc
@@ -213,7 +204,7 @@ private theorem isPointFamilyIn_of_settles {B : ZFSet.{u}}
     by_contra h
     exact h3 ⟨t, ht, htB, h⟩
   constructor
-  · exact fun t ht ↦ ((mem_powersetIn z₂_mem).mp (ZFSet.mem_sep.mp ht).1).2
+  · exact fun t ht ↦ ((mem_powersetIn natPairs_mem).mp (ZFSet.mem_sep.mp ht).1).2
   · exact fun A hA ↦ ((mem_powersetIn omega_mem).mp (ZFSet.mem_sep.mp hA).1).2
   · obtain ⟨z, hz, h⟩ := hB _ (.inl rfl)
     rcases h with ⟨_, t, ht, rfl⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩ | ⟨_, _, he, _⟩
@@ -262,7 +253,7 @@ private theorem isPointFamilyIn_of_settles {B : ZFSet.{u}}
         exact h4 ⟨t, ht, n, hn, A, hA, hz, .inr ⟨s, hs, hsB, h⟩⟩
     all_goals exact (pair_zfNat_ne (by decide) he).elim
   · intro a ha haf
-    have haS : a ∈ funsIn M ZFSet.omega (Sets M) := (mem_funsIn omega_mem sets_mem).mpr
+    have haS : a ∈ funsIn M ZFSet.omega (realsIn M) := (mem_funsIn omega_mem realsIn_mem).mpr
       ⟨ha, fun z hz ↦ by
         obtain ⟨i, hi, b, hb, rfl⟩ := ZFSet.mem_prod.mp (haf.1 hz)
         exact ZFSet.pair_mem_prod.mpr ⟨hi, (ZFSet.mem_sep.mp hb).1⟩, haf.2⟩
@@ -280,35 +271,38 @@ private theorem isPointFamilyIn_of_settles {B : ZFSet.{u}}
 /-- In a model of `𝔠 = ℵ₂` there are at most `ℵ₂` requirements. -/
 private theorem req_le (hc : ContinuumEqAleph2In M) :
     ∃ I ∈ M, HasInjectionIn M I (aleph2In M) ∧ ∀ i, i ∈ I ↔
-      Req (Pts M) (Sets M) (funsIn M ZFSet.omega (Pts M)) (funsIn M ZFSet.omega (Sets M)) i := by
+      Req (Pts M) (realsIn M) (funsIn M ZFSet.omega (Pts M)) (funsIn M ZFSet.omega (realsIn M))
+      i := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hP := pts_mem (M := M)
-  have hQ := sets_mem (M := M)
+  have hQ := realsIn_mem (V := M)
   have hS := funsIn_mem hw hP
   have hS' := funsIn_mem hw hQ
   have h2 : aleph2In M ∈ M := aleph2In_mem
   have h2c : IsCardinalIn M (aleph2In M) := isCardinalIn_aleph2In
   have hω2 : ZFSet.omega ⊆ aleph2In M := omega_subset_alephNatIn 2
   have cP : HasInjectionIn M (Pts M) (aleph2In M) := hasInjectionIn_trans hP hQ h2
-    (hasInjectionIn_powersetIn_of_hasInjectionIn z₂_mem hw hasInjectionIn_omega_prod_omega) hc.2
-  have cS' : HasInjectionIn M (funsIn M ZFSet.omega (Sets M)) (aleph2In M) :=
+    (hasInjectionIn_powersetIn_of_hasInjectionIn natPairs_mem hw hasInjectionIn_omega_prod_omega)
+    hc.2
+  have cS' : HasInjectionIn M (funsIn M ZFSet.omega (realsIn M)) (aleph2In M) :=
     hasInjectionIn_trans hS' hP h2 (hasInjectionIn_funsIn_powersetIn hw hw) cP
   have cS : HasInjectionIn M (funsIn M ZFSet.omega (Pts M)) (aleph2In M) :=
     hasInjectionIn_trans hS hS' h2 (hasInjectionIn_funsIn_of_codomain hw hP hQ
-      (hasInjectionIn_powersetIn_of_hasInjectionIn z₂_mem hw hasInjectionIn_omega_prod_omega)) cS'
+      (hasInjectionIn_powersetIn_of_hasInjectionIn natPairs_mem hw hasInjectionIn_omega_prod_omega))
+      cS'
   have hun {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M) (h : HasInjectionIn M a (aleph2In M))
       (h' : HasInjectionIn M b (aleph2In M)) : HasInjectionIn M (a ∪ b) (aleph2In M) :=
     hasInjectionIn_union_of_card h2 h2c hω2 ha hb h h'
-  let U := ZFSet.omega ∪ (Pts M ∪ (Sets M ∪ (funsIn M ZFSet.omega (Pts M) ∪
-    funsIn M ZFSet.omega (Sets M))))
+  let U := ZFSet.omega ∪ (Pts M ∪ (realsIn M ∪ (funsIn M ZFSet.omega (Pts M) ∪
+    funsIn M ZFSet.omega (realsIn M))))
   have u1 := union_mem hS hS'
   have u2 := union_mem hQ u1
   have u3 := union_mem hP u2
   have hU : U ∈ M := union_mem hw u3
   have cU : HasInjectionIn M U (aleph2In M) := hun hw u3 (hasInjectionIn_of_subset hw hω2)
     (hun hP u2 cP (hun hQ u1 hc.2 (hun hS hS' cS cS')))
-  have hd : Definable1 M (Req (Pts M) (Sets M) (funsIn M ZFSet.omega (Pts M))
-      (funsIn M ZFSet.omega (Sets M))) := by
+  have hd : Definable1 M (Req (Pts M) (realsIn M) (funsIn M ZFSet.omega (Pts M))
+      (funsIn M ZFSet.omega (realsIn M))) := by
     have n0 := zfNat_mem (M := M) 0
     have n1 := zfNat_mem (M := M) 1
     have n2 := zfNat_mem (M := M) 2
@@ -333,13 +327,13 @@ private theorem req_le (hc : ContinuumEqAleph2In M) :
 /-- The statements in `K` contradict each other or contain the points of an uncountable free
 set. -/
 private def Good (M : Set ZFSet.{u}) [TransitiveModel M] (K : ZFSet.{u}) : Prop :=
-  Contra (Pts M) (Sets M) K ∨ ∃ D ∈ powersetIn M (Pts M), ¬ IsCountableIn M D ∧ IsFreeIn D ∧
+  Contra (Pts M) (realsIn M) K ∨ ∃ D ∈ powersetIn M (Pts M), ¬ IsCountableIn M D ∧ IsFreeIn D ∧
     ∀ t ∈ D, ZFSet.pair (zfNat 0) t ∈ K
 
 private theorem good_def : Definable1 M (Good M) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have hP := pts_mem (M := M)
-  have hQ := sets_mem (M := M)
+  have hQ := realsIn_mem (V := M)
   have hPP := powersetIn_mem hP
   have hc := definable1_isCountableIn (M := M)
   have n0 := zfNat_mem (M := M) 0
@@ -351,9 +345,9 @@ private theorem good_def : Definable1 M (Good M) := by
   zfdef [hc]
 
 private theorem settles_def {S S' : ZFSet.{u}} (hS : S ∈ M) (hS' : S' ∈ M) :
-    Definable2 M (SettlesReq (Pts M) (Sets M) S S') := by
+    Definable2 M (SettlesReq (Pts M) (realsIn M) S S') := by
   have hP := pts_mem (M := M)
-  have hQ := sets_mem (M := M)
+  have hQ := realsIn_mem (V := M)
   have n0 := zfNat_mem (M := M) 0
   have n1 := zfNat_mem (M := M) 1
   have n2 := zfNat_mem (M := M) 2
@@ -365,13 +359,13 @@ private theorem settles_def {S S' : ZFSet.{u}} (hS : S ∈ M) (hS' : S' ∈ M) :
 /-- In a model in which point families have uncountable free sets, each set of statements which
 settles all requirements has a good subset of size at most `ℵ₁`. -/
 private theorem exists_good (h : PointFamiliesFreeIn M) {B : ZFSet.{u}} (hBM : B ∈ M)
-    (hB : ∀ i, Req (Pts M) (Sets M) (funsIn M ZFSet.omega (Pts M))
-      (funsIn M ZFSet.omega (Sets M)) i →
-      ∃ z ∈ B, SettlesReq (Pts M) (Sets M) (funsIn M ZFSet.omega (Pts M))
-        (funsIn M ZFSet.omega (Sets M)) i z) :
+    (hB : ∀ i, Req (Pts M) (realsIn M) (funsIn M ZFSet.omega (Pts M))
+      (funsIn M ZFSet.omega (realsIn M)) i →
+      ∃ z ∈ B, SettlesReq (Pts M) (realsIn M) (funsIn M ZFSet.omega (Pts M))
+        (funsIn M ZFSet.omega (realsIn M)) i z) :
     ∃ K ∈ M, K ⊆ B ∧ HasInjectionIn M K (aleph1In M) ∧ Good M K := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
-  by_cases hc : Contra (Pts M) (Sets M) B
+  by_cases hc : Contra (Pts M) (realsIn M) B
   · obtain ⟨a, ha, b, hb, hab⟩ := hc.exists_pair
     have ha' := trans hBM ha
     have hb' := trans hBM hb
@@ -381,7 +375,7 @@ private theorem exists_good (h : PointFamiliesFreeIn M) {B : ZFSet.{u}} (hBM : B
     · have := smallIn_insert hb' (empty_mem M) smallIn_empty
       rwa [LawfulSingleton.insert_empty_eq] at this
   have hP := pts_mem (M := M)
-  have hQ := sets_mem (M := M)
+  have hQ := realsIn_mem (V := M)
   have n0 := zfNat_mem (M := M) 0
   have n2 := zfNat_mem (M := M) 2
   obtain ⟨D, hD, hDT, hDc, hDf⟩ := h _ (sep_mem_of_definable (by zfdef) hP) _
@@ -425,23 +419,23 @@ theorem PointFamiliesFreeIn.collapseAleph2 (h : PointFamiliesFreeIn M.carrier)
   let N := (M.extend (collapseAleph2Poset M.carrier A hA) hG).carrier
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hP := pts_mem (M := M.carrier)
-  have hQ := sets_mem (M := M.carrier)
+  have hQ := realsIn_mem (V := M.carrier)
   have hS := funsIn_mem hw hP
   have hS' := funsIn_mem hw hQ
-  have hPN : Pts N = Pts M.carrier := hN.powersetIn_eq z₂_mem (small_of_countable
-    (hN.subset z₂_mem) hasInjectionIn_omega_prod_omega)
+  have hPN : Pts N = Pts M.carrier := hN.powersetIn_eq natPairs_mem (smallIn_of_isCountableIn
+    (hN.subset natPairs_mem) hasInjectionIn_omega_prod_omega)
   have hTP : T ⊆ Pts M.carrier := fun t ht ↦
-    hPN ▸ (mem_powersetIn (hN.subset z₂_mem)).mpr ⟨trans hT ht, hTF.subset t ht⟩
-  have hQN : Sets N = Sets M.carrier := hN.powersetIn_omega_eq
-  have hFQ : F ⊆ Sets M.carrier := fun A hA ↦
+    hPN ▸ (mem_powersetIn (hN.subset natPairs_mem)).mpr ⟨trans hT ht, hTF.subset t ht⟩
+  have hQN : realsIn N = realsIn M.carrier := hN.powersetIn_omega_eq
+  have hFQ : F ⊆ realsIn M.carrier := fun A hA ↦
     hQN ▸ (mem_powersetIn omega_mem).mpr ⟨trans hF hA, hTF.subset_omega A hA⟩
   obtain ⟨I, hI, hI2, hIR⟩ := req_le hc
   -- The set of all true statements.
-  let Z := ZFSet.prod ZFSet.omega (Pts M.carrier ∪ (Sets M.carrier ∪
-    ZFSet.prod (Pts M.carrier) (ZFSet.prod ZFSet.omega (Sets M.carrier))))
+  let Z := ZFSet.prod ZFSet.omega (Pts M.carrier ∪ (realsIn M.carrier ∪
+    ZFSet.prod (Pts M.carrier) (ZFSet.prod ZFSet.omega (realsIn M.carrier))))
   have hZ : Z ∈ M.carrier :=
     prod_mem hw (union_mem hP (union_mem hQ (prod_mem hP (prod_mem hw hQ))))
-  have hd : Definable1 N (Holds (Pts M.carrier) (Sets M.carrier) T F) := by
+  have hd : Definable1 N (Holds (Pts M.carrier) (realsIn M.carrier) T F) := by
     have hP' := hN.subset hP
     have hQ' := hN.subset hQ
     have n0 := zfNat_mem (M := N) 0
@@ -452,8 +446,8 @@ theorem PointFamiliesFreeIn.collapseAleph2 (h : PointFamiliesFreeIn M.carrier)
     unfold Holds Sep NearIn
     zfdef
   have hH := sep_mem_of_definable hd (hN.subset hZ)
-  have hmem {z : ZFSet.{u}} (hz : Holds (Pts M.carrier) (Sets M.carrier) T F z) :
-      z ∈ ZFSet.sep (Holds (Pts M.carrier) (Sets M.carrier) T F) Z := by
+  have hmem {z : ZFSet.{u}} (hz : Holds (Pts M.carrier) (realsIn M.carrier) T F z) :
+      z ∈ ZFSet.sep (Holds (Pts M.carrier) (realsIn M.carrier) T F) Z := by
     refine ZFSet.mem_sep.mpr ⟨?_, hz⟩
     rcases hz with ⟨t, ht, rfl⟩ | ⟨t, ht, -, rfl⟩ | ⟨A, hA, rfl⟩ | ⟨A, hA, -, rfl⟩ |
       ⟨t, ht, n, hn, A, hA, rfl, -⟩ <;>

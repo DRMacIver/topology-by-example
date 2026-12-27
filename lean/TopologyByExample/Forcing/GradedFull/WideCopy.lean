@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.Wide
 public import TopologyByExample.Forcing.PartitionForcing.Different.Code
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Proper.ClubWitness
 import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
@@ -75,7 +77,7 @@ theorem OneStep.of_copy (hc : Copy Q Q' e) (heN : e ∈ N) (hP : Q.P ∈ N) (hL 
     obtain ⟨z', hz'⟩ := hc.image hz
     exact ⟨d, ZFSet.mem_inter.mpr ⟨hd, hforth haN hda⟩, z', (hc.mem_P hz').2,
       (hc.le _ _ _ _ hz' hre).mp hzr, (hc.le _ _ _ _ hz' hda).mp hza⟩
-  · have hPI := ProperIteration.prod_mem_submodel hm hP h.index
+  · have hPI := Model.prod_mem hm hP h.index
     let D := ZFSet.sep (fun w ↦ ∃ a ∈ Q.P, ∃ i ∈ I, w = ZFSet.pair a i ∧ ∃ y ∈ Q'.P,
       ZFSet.pair a y ∈ e ∧ ZFSet.pair y i ∈ D') (ZFSet.prod Q.P I)
     have hD : D ∈ N := by
@@ -116,9 +118,10 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N J : ZFSet.{u}}
 private theorem omega_injects : HasInjectionIn V ZFSet.omega.{u} (widePoset V).P := by
   have hP := (widePoset V).P_mem
   have hf := full_mem (V := V)
-  have hcd (i : ℕ) : DefTerm V (fun ρ ↦ cone full.{u} (ρ i)) := DefTerm.cone (.const hf) (.var i)
+  have hcd (i : ℕ) : DefTerm V (fun ρ ↦ subtreeAt full.{u} (ρ i)) :=
+    DefTerm.subtreeAt (.const hf) (.var i)
   let R (c i : ZFSet.{u}) : Prop := ∃ t ∈ full.{u}, dom t = insert (insert i i) (insert i i) ∧
-    c = cone full.{u} t
+    c = subtreeAt full.{u} t
   let S := ZFSet.sep (fun c ↦ ∃ i ∈ ZFSet.omega.{u}, R c i) (widePoset V).P
   have hS : S ∈ V := sep_mem_of_definable (by unfold R; zfdef [hcd 0]) hP
   have huniq {c i j} (hi : i ∈ ZFSet.omega.{u}) (hj : j ∈ ZFSet.omega.{u}) (h : R c i)
@@ -130,15 +133,16 @@ private theorem omega_injects : HasInjectionIn V ZFSet.omega.{u} (widePoset V).P
     have hl : lh t = m + 2 := lh_eq (full_sub ht) hd
     have hl' : lh t' = n + 2 := lh_eq (full_sub ht') hd'
     have key {m n : ℕ} {t t' : ZFSet.{u}} (ht : t ∈ full.{u}) (ht' : t' ∈ full.{u})
-        (hl : lh t = m + 2) (hl' : lh t' = n + 2) (he : cone full.{u} t = cone full.{u} t') :
+        (hl : lh t = m + 2) (hl' : lh t' = n + 2) (he : subtreeAt full.{u} t =
+        subtreeAt full.{u} t') :
         ¬ m < n := by
       intro hmn
       have hs := full_sub ht
       have hs' := full_sub ht'
       have hall (k : ℕ) (hk : k ≤ lh t) : snoc t (zfNat k) ⊆ t' := by
         obtain ⟨hv, htv, hlv⟩ := (mem_succs (fun _ h ↦ h) hs).mp (snoc_full ht hk)
-        have := (mem_cone.mp (he ▸ mem_cone.mpr ⟨hv, .inr htv⟩ :
-          snoc t (zfNat k) ∈ cone full.{u} t')).2
+        have := (mem_subtreeAt.mp (he ▸ mem_subtreeAt.mpr ⟨hv, .inr htv⟩ :
+          snoc t (zfNat k) ∈ subtreeAt full.{u} t')).2
         exact sub_of_comparable (full_sub hv) hs' this (by omega)
       have h0 := hall 0 (Nat.zero_le _) (mem_snoc.mpr (.inl rfl))
       have h1 := hall 1 (by omega) (mem_snoc.mpr (.inl rfl))
@@ -172,9 +176,9 @@ private theorem omega_injects : HasInjectionIn V ZFSet.omega.{u} (widePoset V).P
         (le_max_left (lh s) (n + 2))
       obtain ⟨t, ht, htr, hl⟩ := exists_cut (full_sub hr) (hl ▸ le_max_right (lh s) (n + 2))
       exact ⟨t, full_down hr ht htr, trivial, hl⟩
-    have h : R (cone full.{u} t) (zfNat n) :=
+    have h : R (subtreeAt full.{u} t) (zfNat n) :=
       ⟨t, ht, by rw [dom_eq (full_sub ht), hl]; rfl, rfl⟩
-    have hcS : cone full.{u} t ∈ S := ZFSet.mem_sep.mpr ⟨widePoset_mem.mpr
+    have hcS : subtreeAt full.{u} t ∈ S := ZFSet.mem_sep.mpr ⟨widePoset_mem.mpr
       (isWide_full.cone ht), _, hiω, h⟩
     exact ⟨_, hcS, hi.mpr ⟨hcS, hiω, h⟩⟩
 
@@ -195,7 +199,7 @@ private theorem exists_copy_mem {Q Q' : ForcingPoset V} {e : ZFSet.{u}} (hm : Mo
     (hc : Copy Q Q' e) (hP : Q.P ∈ N) (hL : Q.le ∈ N) (ho : Q.one ∈ N) (hP' : Q'.P ∈ N)
     (hL' : Q'.le ∈ N) (ho' : Q'.one ∈ N) : ∃ e ∈ N, Copy Q Q' e := by
   have hne : ∃ a, a ∈ N := ⟨_, hP⟩
-  have hR := ProperIteration.prod_mem_submodel hm hP hP'
+  have hR := Model.prod_mem hm hP hP'
   have hin : CopyIn Q.P Q.le Q.one Q'.P Q'.le Q'.one (ZFSet.prod Q.P Q'.P) e := by
     refine ⟨fun z hz ↦ hc.func.1 hz, fun x hx ↦ ?_, fun y hy ↦ ?_, fun x _ x' _ y _ ↦
       hc.inj x x' y, hc.one, fun x _ x' _ y _ y' _ h h' ↦ (iff_def.mp (hc.le _ _ _ _ h h'))⟩
@@ -229,7 +233,7 @@ theorem oneStep_code_wide {W : CTM.{u}} {B T L : ZFSet.{u}}
   have hne : ∃ a, a ∈ N := ⟨_, hP'⟩
   obtain ⟨e, hc⟩ := exists_copy hJ hJM hW
   have hω := hm.omega_mem hP'
-  have hS : Seqs.{u} ∈ N :=
+  have hS : natSeqs.{u} ∈ N :=
     elemSubmodel_finSeqs_mem hm.mem hm.regular hm.omega hm.elem.2.2 hω hω
   have hf : full.{u} ∈ N := by
     unfold full
@@ -265,7 +269,7 @@ theorem oneStep_code_wide {W : CTM.{u}} {B T L : ZFSet.{u}}
     rw [this]
     exact sep_mem_model hm hPf (by bdef hne)
   have hL : (widePoset W.carrier).le ∈ N := by
-    have hPP := ProperIteration.prod_mem_submodel hm hP hP
+    have hPP := Model.prod_mem hm hP hP
     have : (widePoset W.carrier).le = ZFSet.sep (fun z ↦ ∃ S ∈ (widePoset W.carrier).P,
         ∃ T ∈ (widePoset W.carrier).P, z = ZFSet.pair S T ∧ ∀ x ∈ S, x ∈ T)
         (ZFSet.prod (widePoset W.carrier).P (widePoset W.carrier).P) := by

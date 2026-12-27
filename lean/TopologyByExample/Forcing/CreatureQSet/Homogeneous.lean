@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.Sections
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
@@ -172,8 +174,8 @@ private theorem IsCond.exists_block_assignment (hp : D.IsCond T Y p) (hpV : p �
     (hbig : ∀ t ∈ p, β₀ ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) (n₀ + 1) (nums (lab p t)))
     (hβ : β₀ ≤ β) :
     ∃ E ∈ powersetIn V (ZFSet.prod p ZFSet.omega), ∀ t ∈ p, β ≤ lh t → lh t < β' →
-      ThinAt D (fun _ _ ↦ True) T Y p ∅ n₀ c t (sec E t) ∧
-      ∀ i < lh t, DecidedAt U p β' i → Constant U F p β' (sec E) t i := by
+      ThinAt D (fun _ _ ↦ True) T Y p ∅ n₀ c t (sectionOf E t) ∧
+      ∀ i < lh t, DecidedAt U p β' i → Constant U F p β' (sectionOf E) t i := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hpt := hp.tree
   obtain ⟨O, hO⟩ := hpt.exists_homogeneous (β := β) (β' := β') hU hF hF0
@@ -208,8 +210,9 @@ private theorem IsCond.exists_block_assignment (hp : D.IsCond T Y p) (hpV : p �
     exact Set.mem_iUnion₂.mpr ⟨t, Set.mem_iUnion₂.mpr ⟨lh t, hl, hpt.sub ht, rfl⟩, d, hd, rfl⟩
   obtain ⟨E, hEV, hE⟩ := PartitionForcing.finite_mem hfin fun z ⟨t, ht, _, d, _, _, hz⟩ ↦
     hz ▸ pair_mem (trans hpV ht) (zfNat_mem d)
-  have hsec {t : ZFSet.{u}} (ht : t ∈ p) (h1 : β ≤ lh t) (h2 : lh t < β') : sec E t = O t := by
-    refine ZFSet.ext fun x ↦ mem_sec.trans ((hE _).trans ⟨?_, fun hx ↦ ?_⟩)
+  have hsec {t : ZFSet.{u}} (ht : t ∈ p) (h1 : β ≤ lh t) (h2 : lh t < β') : sectionOf E t =
+    O t := by
+    refine ZFSet.ext fun x ↦ mem_sectionOf.trans ((hE _).trans ⟨?_, fun hx ↦ ?_⟩)
     · rintro ⟨_, _, _, d, _, hd, he⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact hd
@@ -271,23 +274,23 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
   -- The meaning of the property.
   have hP {c E : ZFSet.{u}} (hc : c ∈ A) (hE : E ∈ 𝓔) (n : ℕ) : P (ZFSet.pair c (zfNat n)) E ↔
       ∀ t ∈ p, s n ≤ lh t → lh t < s (n + 1) →
-        ThinAt D (fun _ _ ↦ True) T Y p ∅ n₀ c t (sec E t) ∧
+        ThinAt D (fun _ _ ↦ True) T Y p ∅ n₀ c t (sectionOf E t) ∧
         ∀ i < lh t, DecidedAt U p (s (n + 1)) i → ∃ x ∈ X, ∀ v ∈ p, lh v = s (n + 1) → t ⊆ v →
-          Follows p (sec E) t v → ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U := by
+          Follows p (sectionOf E) t v → ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U := by
     have hEV := trans h𝓔V hE
     have hcV := trans hAV hc
     have hdl {v : ZFSet.{u}} (hv : v ∈ p) {k : ℕ} : dom v = zfNat k ↔ lh v = k := by
       rw [dom_eq (hpt.seq hv), zfNat_injective.eq_iff]
     have hsec {t O : ZFSet.{u}} (ht : t ∈ p) (hO : O ∈ V)
-        (h : ∀ d ∈ V, d ∈ O ↔ ZFSet.pair t d ∈ E) : O = sec E t := ZFSet.ext fun d ↦
-      ⟨fun hd ↦ mem_sec.mpr ((h d (trans hO hd)).mp hd), fun hd ↦
-        (h d (trans (sec_mem hEV (trans hpV ht)) hd)).mpr (mem_sec.mp hd)⟩
+        (h : ∀ d ∈ V, d ∈ O ↔ ZFSet.pair t d ∈ E) : O = sectionOf E t := ZFSet.ext fun d ↦
+      ⟨fun hd ↦ mem_sectionOf.mpr ((h d (trans hO hd)).mp hd), fun hd ↦
+        (h d (trans (sectionOf_mem hEV (trans hpV ht)) hd)).mpr (mem_sectionOf.mp hd)⟩
     have hfol {t v : ZFSet.{u}} : (∀ r ∈ p, t ⊆ r → ∀ d ∈ ZFSet.omega.{u}, snoc r d ⊆ v →
-        ZFSet.pair r d ∈ E) ↔ Follows p (sec E) t v := by
+        ZFSet.pair r d ∈ E) ↔ Follows p (sectionOf E) t v := by
       refine forall₂_congr fun r hr ↦ imp_congr_right fun _ ↦ ⟨fun h d hd ↦
-        mem_sec.mpr (h _ (zfNat_mem_omega d) hd), fun h d hd hdv ↦ ?_⟩
+        mem_sectionOf.mpr (h _ (zfNat_mem_omega d) hd), fun h d hd hdv ↦ ?_⟩
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp hd
-      exact mem_sec.mp (h d hdv)
+      exact mem_sectionOf.mp (h d hdv)
     have hdec {i : ℕ} : (∀ v ∈ p, dom v = zfNat (s (n + 1)) →
         ∃ x ∈ X, ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U) ↔ DecidedAt U p (s (n + 1)) i := by
       refine forall₂_congr fun v hv ↦ imp_congr (hdl hv) ⟨fun ⟨x, _, h⟩ ↦ ⟨x, h⟩,
@@ -295,7 +298,7 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
     have hcst {t x : ZFSet.{u}} {i : ℕ} : (∀ v ∈ p, dom v = zfNat (s (n + 1)) → t ⊆ v →
         (∀ r ∈ p, t ⊆ r → ∀ d ∈ ZFSet.omega.{u}, snoc r d ⊆ v → ZFSet.pair r d ∈ E) →
           ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U) ↔ ∀ v ∈ p, lh v = s (n + 1) → t ⊆ v →
-          Follows p (sec E) t v → ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U :=
+          Follows p (sectionOf E) t v → ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U :=
       forall₂_congr fun v hv ↦ imp_congr (hdl hv) (imp_congr_right fun _ ↦
         imp_congr hfol Iff.rfl)
     constructor
@@ -312,7 +315,7 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
       obtain rfl := (isFunction_of_isFunc hσ.func).2 _ _ _ hβ' (hσ.val (n + 1))
       rw [dom_eq (hpt.seq ht)] at h1 h2
       obtain ⟨h3, h4⟩ := h t ht (zfNat_subset_iff.mp h1) (zfNat_mem_iff.mp h2)
-      refine ⟨⟨_, sec_mem hEV (trans hpV ht), fun _ _ ↦ mem_sec,
+      refine ⟨⟨_, sectionOf_mem hEV (trans hpV ht), fun _ _ ↦ mem_sectionOf,
         (thinOn_iff hpt ht).mpr h3⟩, fun i hi hd ↦ ?_⟩
       rw [dom_eq (hpt.seq ht)] at hi
       obtain ⟨i, hi', rfl⟩ := mem_zfNat_nat_iff.mp hi
@@ -361,8 +364,9 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
       · exact pair_apply_mem (isFunction_of_isFunc hΛf) ((dom_eq_of_isFunc hΛf).symm ▸
           ZFSet.pair_mem_prod.mpr ⟨hc, zfNat_mem_omega n⟩)
   have hsecΦ {c t : ZFSet.{u}} (hc : c ∈ A) (ht : t ∈ p) {n : ℕ} (h1 : s n ≤ lh t)
-      (h2 : lh t < s (n + 1)) : sec (sec Φ c) t = sec (E c n) t := ZFSet.ext fun d ↦ by
-    rw [mem_sec, mem_sec, mem_sec, hΦ hc]
+      (h2 : lh t < s (n + 1)) : sectionOf (sectionOf Φ c) t = sectionOf (E c n) t :=
+      ZFSet.ext fun d ↦ by
+    rw [mem_sectionOf, mem_sectionOf, mem_sectionOf, hΦ hc]
     refine ⟨fun ⟨_, m, h3, h4, h⟩ ↦ ?_, fun h ↦ ⟨ht, n, h1, h2, h⟩⟩
     obtain rfl : n = m := le_antisymm (block_le hs h1 h4) (block_le hs h3 h2)
     exact h
@@ -388,7 +392,7 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
       exact ⟨m, zfNat_injective ((isFunction_of_isFunc hσ.func).2 _ _ _ hm (hσ.val m))⟩
   -- The assignment used in the block with number `n`.
   have hblock (n : ℕ) : ∃ c ∈ A, ∀ t ∈ q, s n ≤ lh t → lh t < s (n + 1) →
-      lab q t = sec (E c n) t := by
+      lab q t = sectionOf (E c n) t := by
     obtain ⟨k, h1, h2⟩ := exists_block hℓ (j := s n) (hℓ0 ▸ hs.monotone (Nat.zero_le n))
     obtain ⟨c, hc, h⟩ := hℓq k
     obtain ⟨m, hm⟩ := hℓs (k + 1)
@@ -404,7 +408,7 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
     refine ⟨x, fun v hv hvl htv ↦ hx v (hqp hv) hvl htv fun r hr htr d hdv ↦ ?_⟩
     have hrs := hpt.seq hr
     have hrv : r ⊆ v := fun _ hx ↦ hdv (subset_snoc _ _ hx)
-    have hsn : snoc r (zfNat d) ∈ Seqs.{u} := snoc_mem_finSeqs hrs (zfNat_mem_omega d)
+    have hsn : snoc r (zfNat d) ∈ natSeqs.{u} := snoc_mem_finSeqs hrs (zfNat_mem_omega d)
     have h3 := lh_mono hsn (hpt.seq (hqp hv)) hdv
     have h4 := lh_mono (hpt.seq (hqp ht)) hrs htr
     rw [lh_snoc hrs] at h3

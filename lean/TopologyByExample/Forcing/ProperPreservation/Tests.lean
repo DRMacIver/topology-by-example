@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -73,16 +74,12 @@ theorem RowPreservingOn.rowPreservingFor (h : RowPreservingOn V Q e ∅) :
   exact h H hH (closedUnder_empty H) h1 h2 h3 h4 h5 h6 h7 h8
     (elemSubmodel_empty_mem h1 h2 hω h5.2.2 ⟨_, h6⟩) h9 hit
 
-/-- The section of `U` at `a`. -/
-noncomputable def sec (U a : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun i ↦ ZFSet.pair a i ∈ U) ZFSet.omega
-
 /-- For each table there is a countable family of tests, given as the sections of a set `U`. Every
 closed set meeting all tests which meet all rows meets the set named by the table. -/
 def HasTests (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) (e r : ZFSet.{u}) :
     Prop :=
   ∀ D ∈ V, SetTable Q e D → ∃ I ∈ V, IsCountableIn V I ∧ ∃ U ∈ V, ∀ H ∈ V, ClosedUnder r H →
-    (∀ a ∈ I, MeetsSet e (sec U a) → ∃ i ∈ sec U a, i ∈ H) →
+    (∀ a ∈ I, MeetsSet e (natSection U a) → ∃ i ∈ natSection U a, i ∈ H) →
     ∀ ξ ∈ Q.P, ∃ a ∈ choices Q D H, Q.Compat ξ a
 
 /-- The set `B` codes a sequence of tests. -/
@@ -98,9 +95,6 @@ private theorem pure_tests : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
   unfold Tests
   open CanjarIteration in pure_terms
 
-private theorem mem_sec {U a i : ZFSet.{u}} : i ∈ sec U a ↔ i ∈ ZFSet.omega ∧ ZFSet.pair a i ∈ U :=
-  ZFSet.mem_sep
-
 /-- The tests can be indexed by the natural numbers. -/
 private theorem HasTests.exists_code (h : HasTests V Q e r) {D : ZFSet.{u}} (hD : D ∈ V)
     (ht : SetTable Q e D) : ∃ B ∈ V, B ⊆ ZFSet.prod ZFSet.omega ZFSet.omega ∧ ∀ T ⊆ V,
@@ -112,7 +106,7 @@ private theorem HasTests.exists_code (h : HasTests V Q e r) {D : ZFSet.{u}} (hD 
     fun T hT H hH hHω hHc hit ξ hξ ↦ ?_⟩
   · obtain ⟨n, hn, i, hi, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩
-  suffices h' : ∀ a ∈ I, MeetsSet e (sec U a) → ∃ i ∈ sec U a, i ∈ H by
+  suffices h' : ∀ a ∈ I, MeetsSet e (natSection U a) → ∃ i ∈ natSection U a, i ∈ H by
     obtain ⟨a, ha, hc⟩ := h H (hT hH) hHc h' ξ hξ
     obtain ⟨haP, i, hi, hai⟩ := ZFSet.mem_sep.mp ha
     exact ⟨a, haP, i, hi, hai, hc⟩
@@ -124,9 +118,9 @@ private theorem HasTests.exists_code (h : HasTests V Q e r) {D : ZFSet.{u}} (hD 
     exact fun a' ha' hn' ↦ hgi.2 a ha a' ha' n hnω hn hn' ▸ h
   obtain ⟨i, hi, hiB, hiH⟩ := hit n hnω fun m hm' ↦ by
     obtain ⟨i, hi, hie⟩ := hm.2 m hm'
-    obtain ⟨hi, hai⟩ := mem_sec.mp hi
+    obtain ⟨hi, hai⟩ := mem_natSection.mp hi
     exact ⟨i, hi, hie, (hB hi).mpr hai⟩
-  exact ⟨i, mem_sec.mpr ⟨hi, (hB hi).mp hiB⟩, hiH⟩
+  exact ⟨i, mem_natSection.mpr ⟨hi, (hB hi).mp hiB⟩, hiH⟩
 
 /-- **Preservation from countably many tests.** A poset with the countable chain condition and with
 countably many tests for each table preserves the closed sets. -/
@@ -171,7 +165,7 @@ theorem HasTests.rowPreservingOn (hccc : HasCCC V Q) (h : HasTests V Q e r) :
         ⟨hHc i hi j hj hij (ZFSet.mem_inter.mp hiH).1, hj⟩) h' ξ hξ.mem_left
     exact ⟨d, ZFSet.mem_sep.mpr ⟨hd, i, (ZFSet.mem_inter.mp hi).1, hdi⟩, hc⟩
   intro n hn hm
-  have hsN : sec C n ∈ N := by
+  have hsN : natSection C n ∈ N := by
     refine elemSubmodel_sep_mem_of_pureDelta0 hθ hreg hω hN hwN (PureDelta0.pair_mem 1 0 2)
       [n, C] ?_ fun _ _ ↦ Iff.rfl
     simp only [List.mem_cons, List.not_mem_nil, or_false]
@@ -179,8 +173,8 @@ theorem HasTests.rowPreservingOn (hccc : HasCCC V Q) (h : HasTests V Q e r) :
     exacts [hωN hn, hC]
   obtain ⟨i, hi, hiH⟩ := hit _ hsN ⟨ZFSet.sep_subset, fun m hm' ↦ by
     obtain ⟨i, hi, hie, hni⟩ := hm m hm'
-    exact ⟨i, mem_sec.mpr ⟨hi, hni⟩, hie⟩⟩
-  obtain ⟨hi, hni⟩ := mem_sec.mp hi
+    exact ⟨i, mem_natSection.mpr ⟨hi, hni⟩, hie⟩⟩
+  obtain ⟨hi, hni⟩ := mem_natSection.mp hi
   exact ⟨i, hi, hni, ZFSet.mem_inter.mpr ⟨hiH, hi⟩⟩
 
 end TopologyByExample.Forcing.ProperPreservation

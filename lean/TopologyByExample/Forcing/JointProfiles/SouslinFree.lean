@@ -215,34 +215,6 @@ theorem exists_bigFamilies_cohen_noTree (power : Bool) :
 
 open PartitionPromise PartitionForcing.Different
 
-/-- Extensions by totally proper posets have the slalom property, since they add no countable
-sequences. -/
-theorem slalom_of_totallyProper {N : CTM.{u}} {Q : ForcingPoset N.carrier}
-    (h : TotallyProper N.carrier Q) {H : Set ZFSet.{u}} (hH : IsGeneric Q H) :
-    Slalom N.carrier (N.extend Q hH).carrier := by
-  refine slalom_of_hit hH fun c γ _ _ h1 X p D hD hp ↦ ?_
-  obtain ⟨q, hq, hd⟩ := ProperPreservation.exists_decides h hD hp
-  let S := ZFSet.pairSep (fun n x ↦ ZFSet.pair q (ZFSet.pair n x) ∈ D) ZFSet.omega X
-  have hDm := hD.mem
-  have hqV : q ∈ N.carrier := trans Q.P_mem hq.mem_left
-  have hi {n x} : ZFSet.pair n x ∈ S ↔ ZFSet.pair q (ZFSet.pair n x) ∈ D := by
-    constructor
-    · intro h
-      obtain ⟨_, -, _, -, heq, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      exact h
-    · intro h
-      exact ZFSet.mem_pairSep.mpr ⟨_, (hD.sub _ _ _ h).2.1, _, (hD.sub _ _ _ h).2.2, rfl, h⟩
-  refine ⟨q, hq, S, ⟨pairSep_mem (by zfdef) omega_mem hD.set, fun z hz ↦ ?_, fun n ↦ ?_⟩,
-    fun n hn s hs ↦ ?_⟩
-  · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  · have hs : (slice S n).Subsingleton := fun x hx y hy ↦
-      hD.uniq _ _ _ _ (hi.mp hx) (hi.mp hy)
-    exact (Set.encard_le_one_iff_subsingleton.mpr hs).trans (by exact_mod_cast h1 n)
-  · obtain ⟨x, hx⟩ := hd n hn
-    exact ⟨s, .refl hs.mem_left, x, hD.down _ _ _ _ hx hs, hi.mpr hx⟩
-
 /-- **Souslin's hypothesis with `non(ℳ) = 𝔡 = ℵ₁` and without partitions, with the profile.**
 Alternate the forcing with promises with the poset destroying Souslin trees. The extension `M[G]`
 has the slalom property over `M`. -/
@@ -261,7 +233,7 @@ theorem exists_noPartition_noTree (power : Bool) :
         (supplies_treePoset_givesBounding _ _) hG)
       (iff_of_false Bool.false_ne_true (not_not_intro
         (souslinFree_meagreUniformityEqAleph1In hCH (supplies_promise_rowPreserving M _ _) hG)))
-      (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_alternate _ _ _).avoiding hCH hAll hG)))) power
   refine ⟨M, G, hG, N, hM, ?_, h⟩
   exact BoundedQSet.slalom_iteration_of_proper
@@ -293,7 +265,7 @@ theorem exists_noPartition_uniformity_noTree (power : Bool) :
           (supplies_wide_givesBounding M _ _)) (supplies_treePoset_givesBounding _ _) hG)
       (iff_of_true rfl (hAll.not_meagreUniformity hCH hG
         (supplies_wide_makesMeagre M _ _).cofinally_nonlimit))
-      (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_limitMix _ _ _ _).avoiding hCH hAll hG)))) power
 
 /-- **Souslin's hypothesis with `𝔡 = ℵ₁ < non(ℳ)` and with partitions, with the profile.**

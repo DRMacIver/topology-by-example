@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.LadderRows.OffFrame
 public import TopologyByExample.Forcing.ProperIteration.Stages
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.TreePoset.Iso
 

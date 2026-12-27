@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
+public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 import TopologyByExample.Forcing.Model.DependentChoice
@@ -146,11 +148,6 @@ private def hull (c q : ZFSet.{u}) : ZFSet.{u} :=
 
 variable {Q}
 
-private theorem check_term {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm N.carrier t) :
-    DefTerm N.carrier (fun ρ ↦ check Q.one (t ρ)) :=
-  .app1 (F := check Q.one) (((definable2_check Q.one_mem).reindex (fun | 0 => 1 | _ => 0)).of_iff
-    fun _ _ ↦ Iff.rfl) (fun _ hx ↦ check_mem Q.one_mem hx) ht
-
 private theorem compat_def : Definable2 N.carrier Q.Compat := by
   have hP := Q.P_mem
   have : Definable2 N.carrier (fun p q ↦ ∃ r ∈ Q.P, Q.Le r p ∧ Q.Le r q) := by
@@ -160,7 +157,9 @@ private theorem compat_def : Definable2 N.carrier Q.Compat := by
 private theorem hull_mem {c q : ZFSet.{u}} (hc : c ∈ N.carrier) (hq : q ∈ N.carrier) :
     hull Q c q ∈ N.carrier := by
   have hP := Q.P_mem
-  exact sep_mem_of_definable (by zfdef [check_term (.var _), compat_def (Q := Q)]) omega_mem
+  exact sep_mem_of_definable (by
+    zfdef [FormulaMeta.defTerm_check Q.one_mem (.var _), compat_def (Q := Q)])
+    omega_mem
 
 private theorem mem_hull {c q n : ZFSet.{u}} : n ∈ hull Q c q ↔
     n ∈ ZFSet.omega ∧ ∃ p ∈ Q.P, ZFSet.pair (check Q.one n) p ∈ c ∧ Q.Compat p q := ZFSet.mem_sep
@@ -170,7 +169,7 @@ private theorem hull_def {c : ZFSet.{u}} (hc : c ∈ N.carrier) :
   have hP := Q.P_mem
   have : Definable2 N.carrier (fun y q ↦ y ⊆ ZFSet.omega ∧ ∀ n ∈ ZFSet.omega, (n ∈ y ↔
       ∃ p ∈ Q.P, ZFSet.pair (check Q.one n) p ∈ c ∧ Q.Compat p q)) := by
-    zfdef [check_term (.var _), compat_def (Q := Q)]
+    zfdef [FormulaMeta.defTerm_check Q.one_mem (.var _), compat_def (Q := Q)]
   refine this.of_iff fun ρ _ ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · ext n
     rw [mem_hull]
@@ -265,9 +264,9 @@ theorem exists_meetsBoth (hQ : IsCountableIn N.carrier Q.P) (hH : IsGeneric Q H)
       (hcF : ∀ r ∈ Q.P, Q.Le r q₀ → hull Q c r ∈ D) (m : ZFSet.{u}) (hm : m ∈ ZFSet.omega) :
       ∃ n ∈ T, m ∈ n ∧ n ∈ val H c := by
     have hmN := trans hω hm
-    obtain ⟨s, hs, n, hn, hmn, p, hp, hpc, hsp⟩ := CohenSymmetry.meets_of_cofinal hH
-      (Q := fun s ↦ ∃ n ∈ T, m ∈ n ∧ ∃ p ∈ Q.P, ZFSet.pair (check Q.one n) p ∈ c ∧ Q.Le s p)
-      (by zfdef [hle, check_term (.var _)]) (by
+    obtain ⟨s, hs, n, hn, hmn, p, hp, hpc, hsp⟩ := IsGeneric.meets_of_refinements hH
+      (F := fun s ↦ ∃ n ∈ T, m ∈ n ∧ ∃ p ∈ Q.P, ZFSet.pair (check Q.one n) p ∈ c ∧ Q.Le s p)
+      (by zfdef [hle, FormulaMeta.defTerm_check Q.one_mem (.var _)]) (by
         intro p hp
         obtain ⟨r, hr, hrp, hrq⟩ := hH.directed hp hq₀
         obtain ⟨m', hm', h⟩ := hSD _ (hcF r (hH.subset hr) hrq)

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Step
 public import TopologyByExample.Forcing.PointKept.Formula
 public import TopologyByExample.Forcing.PointKept.Seq
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Model.Naturals
 
 /-!
@@ -37,7 +38,7 @@ noncomputable def env (D : Params M) (V : Set ZFSet.{u}) [TransitiveModel V] (T 
     Env.{u} := ⟨D.conds V T Y, H, D.full, D.β, D.E, aleph1In M, T, Y⟩
 
 /-- The set of lengths. -/
-theorem mem_lengths (ht : t ∈ Seqs.{u}) {x : ZFSet.{u}} :
+theorem mem_lengths (ht : t ∈ natSeqs.{u}) {x : ZFSet.{u}} :
     ZFSet.pair t x ∈ lengths ↔ x = zfNat (lh t) := by
   rw [← dom_eq ht]
   refine ZFSet.mem_pairSep.trans ⟨?_, fun h ↦ ⟨t, ht, x, h ▸ dom_eq ht ▸ zfNat_mem_omega _, rfl, h⟩⟩
@@ -46,7 +47,7 @@ theorem mem_lengths (ht : t ∈ Seqs.{u}) {x : ZFSet.{u}} :
   exact h
 
 /-- The formula for extensions of nodes. -/
-theorem snoc_iff (hp : p ⊆ Seqs.{u}) (ht : t ∈ Seqs.{u}) :
+theorem snoc_iff (hp : p ⊆ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) :
     Env.Snoc p t (zfNat d) ↔ snoc t (zfNat d) ∈ p := by
   constructor
   · rintro ⟨s, hs, h⟩
@@ -60,7 +61,7 @@ theorem snoc_iff (hp : p ⊆ Seqs.{u}) (ht : t ∈ Seqs.{u}) :
       ⟨zfNat_mem_omega d, hp h⟩, rfl, _, zfNat_mem_omega d, _, hp h, rfl, rfl⟩⟩
 
 /-- Statements about the length of a node. -/
-theorem forall_length (ht : t ∈ Seqs.{u}) {Q : ZFSet.{u} → Prop} :
+theorem forall_length (ht : t ∈ natSeqs.{u}) {Q : ZFSet.{u} → Prop} :
     (∀ j ∈ ZFSet.omega.{u}, ZFSet.pair t j ∈ lengths → Q j) ↔ Q (zfNat (lh t)) :=
   ⟨fun h ↦ h _ (zfNat_mem_omega _) ((mem_lengths ht).mpr rfl),
     fun h _ _ hj ↦ (mem_lengths ht).mp hj ▸ h⟩
@@ -70,7 +71,7 @@ theorem bigFrom_iff (hp : p ∈ V) (hpf : p ⊆ D.full)
     (hH : ∀ O ∈ V, O ⊆ ZFSet.omega → O ∈ H) :
     (env D V T Y H).BigFrom p (zfNat n) (zfNat k) ↔
       ∀ t ∈ p, k ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) n (nums (lab p t)) := by
-  have hps : p ⊆ Seqs := fun _ h ↦ full_sub (hpf h)
+  have hps : p ⊆ natSeqs := fun _ h ↦ full_sub (hpf h)
   refine forall₂_congr fun t ht ↦ (forall_length (hps ht)).trans ?_
   refine imp_congr zfNat_subset_iff (imp_congr_right fun _ ↦ ?_)
   constructor
@@ -103,7 +104,7 @@ theorem cond_iff (hp : p ∈ V) (hH : ∀ O ∈ V, O ⊆ ZFSet.omega → O ∈ H
   constructor
   · rintro ⟨h1, h2, h3, h4, h5, h6⟩
     have hpf : p ⊆ D.full := fun t ht ↦ h1 t ht
-    have hps : p ⊆ Seqs := fun _ h ↦ full_sub (hpf h)
+    have hps : p ⊆ natSeqs := fun _ h ↦ full_sub (hpf h)
     refine ⟨hpf, h2, fun t ht s hs hst ↦ h3 t ht s (full_down (hpf ht) hs hst) fun _ h ↦ hst h,
       fun t ht ↦ ?_, fun n ↦ ?_, fun α hα ↦ ?_⟩
     · obtain ⟨d, h⟩ := exists_mem_omega.mp (h4 t ht)
@@ -116,7 +117,7 @@ theorem cond_iff (hp : p ∈ V) (hH : ∀ O ∈ V, O ⊆ ZFSet.omega → O ∈ H
         ((forall_length (hps ht)).mp (h t ht) (zfNat_subset_iff.mpr hk) hT)
       exact ⟨d, (snoc_iff hps (hps ht)).mp h7, (right_iff_right hα).mp h8⟩
   · intro h
-    have hps : p ⊆ Seqs := fun _ h' ↦ full_sub (h.sub h')
+    have hps : p ⊆ natSeqs := fun _ h' ↦ full_sub (h.sub h')
     refine ⟨fun t ht ↦ h.sub ht, h.ne, fun t ht s hs hst ↦ h.down t ht s (full_sub hs)
       fun y hy ↦ hst y hy, fun t ht ↦ ?_, fun n hn ↦ ?_, fun α hα ↦ ?_⟩
     · obtain ⟨d, hd⟩ := h.next t ht
@@ -133,8 +134,8 @@ theorem cond_iff (hp : p ∈ V) (hH : ∀ O ∈ V, O ⊆ ZFSet.omega → O ∈ H
 theorem isStep_iff (hS : D.IsCond T Y S) (hS' : D.IsCond T Y S') (hSV : S' ∈ V)
     (ha : a ⊆ aleph1In M) (hH : ∀ O ∈ V, O ⊆ ZFSet.omega → O ∈ H) :
     (env D V T Y H).IsStep S a (zfNat n) (zfNat k) S' ↔ D.Step T Y S a n k S' := by
-  have hs : S ⊆ Seqs := fun _ h ↦ full_sub (hS.sub h)
-  have hs' : S' ⊆ Seqs := fun _ h ↦ full_sub (hS'.sub h)
+  have hs : S ⊆ natSeqs := fun _ h ↦ full_sub (hS.sub h)
+  have hs' : S' ⊆ natSeqs := fun _ h ↦ full_sub (hS'.sub h)
   constructor
   · rintro ⟨h1, h2, h3, h4⟩
     refine ⟨hS', fun t ht ↦ h1 t ht, fun t ht hl ↦ (forall_length (hs ht)).mp (h2 t ht)
@@ -153,7 +154,7 @@ theorem isStep_iff (hS : D.IsCond T Y S) (hS' : D.IsCond T Y S') (hSV : S' ∈ V
 /-- The formula for decisions. -/
 theorem dec_iff (hMV : M ⊆ V) (hv : D.Valid V) (hS : S ∈ D.conds V T Y) :
     (env D V T Y H).Dec S G (ZFSet.pair (zfNat i) (zfNat j)) (zfNat m) ↔ DecidesAt S G i j m := by
-  have hs : S ⊆ Seqs := fun _ h ↦ full_sub (((mem_conds_of_valid hMV hv).mp hS).2.sub h)
+  have hs : S ⊆ natSeqs := fun _ h ↦ full_sub (((mem_conds_of_valid hMV hv).mp hS).2.sub h)
   refine forall₂_congr fun v hvS ↦ ?_
   rw [mem_lengths (hs hvS), zfNat_injective.eq_iff, eq_comm]
   refine imp_congr_right fun _ ↦ exists_congr fun a ↦ and_congr_right fun _ ↦ ?_

@@ -69,7 +69,7 @@ theorem Words.late_lists (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega)
   obtain ⟨f, hf, hff, h⟩ := exists_selector_of_definable he hs hr fun _ hd ↦ (he' _ hd).2
   have hi : Definable2 V fun d ξ ↦ Captured c (zfNat l) F d (apply f d) ξ := by
     zfdef [hd]
-  obtain ⟨β, hβ, hb⟩ := bound_requests he hc hi h
+  obtain ⟨β, hβ, hb⟩ := exists_countable_bound he hc hi h
   obtain ⟨δ, hδ, h₁, h₂⟩ := exists_mem_aleph1In_above hα hβ
   refine ⟨_, ran_mem hf, ?_, isCountableIn_ran he hc hf hff, _, hδ, fun t ht ↦ ?_⟩
   · intro S hS

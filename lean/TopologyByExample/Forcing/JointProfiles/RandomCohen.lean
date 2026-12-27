@@ -128,11 +128,13 @@ theorem exists_treeBase_large_bounding (power : Bool) : ∃ V : CTM.{u}, TreeBas
     ¬ BorelIn V.carrier := by
   cases power
   · obtain ⟨V, hW, hc, hp, hMA, hCH, -, hb⟩ := exists_ctm_sigmaCentred_souslinPair.{u}
-    exact ⟨V, ⟨iff_of_false Bool.false_ne_true (not_not_intro (hc.power_iff.mpr hp)), fun _ ↦ hW,
+    exact ⟨V, ⟨iff_of_false Bool.false_ne_true (not_not_intro ((power_iff_of_continuum hc).mpr hp)),
+      fun _ ↦ hW,
       hW.imp fun _ h ↦ ⟨h.1, h.2.1⟩⟩, hc, hb, not_borelIn_of_not_meagreCoveringEqAleph1In
         (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hMA hCH)⟩
   · obtain ⟨V, hS, -, hb, hc, hp, hX⟩ := exists_ctm_souslin_predicts.{u}
-    exact ⟨V, ⟨iff_of_true rfl (mt hc.power_iff.mp hp), fun h ↦ (Bool.false_ne_true h.symm).elim,
+    exact ⟨V, ⟨iff_of_true rfl (mt (power_iff_of_continuum hc).mp hp), fun h ↦
+      (Bool.false_ne_true h.symm).elim,
       hS⟩, hc, hb, BorelIn.not_borelIn_of_exists_predicts hX⟩
 
 /-- **Random reals over a model of `𝔟 > ℵ₁`, with the profile.** The model `N` is obtained by a last
@@ -183,7 +185,7 @@ theorem exists_random_martin :
   have hcG := randomAleph2_continuum V hG hc.2
   exact ⟨V, G, hG, hMA, hc, hcG, (InvariantValues.of_randomMartin h).holds_withoutTree
     (continuumEqAleph2In_implies_not_chIn hcG) (iff_of_false Bool.false_ne_true
-      (not_not_intro ((randomAleph2_power_iff V hG hc.2).mpr (hc.power_iff.mpr hp))))
+      (not_not_intro ((randomAleph2_power_iff V hG hc.2).mpr ((power_iff_of_continuum hc).mpr hp))))
     h.souslin h.qSet⟩
 
 /-- **Random reals over a model of a restricted form of Martin's axiom, with the profile.** The
@@ -245,7 +247,8 @@ theorem exists_random_martin_power :
       ContinuumGtAleph2In (V.extend _ hG).carrier ∧
       (withoutTree true true true true false true false false).Holds (V.extend _ hG).carrier := by
   obtain ⟨V, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_ma_aleph1_profile.{u}
-  obtain ⟨κ, hκ, hω, hcard, h2, H⟩ := exists_random_continuumGt V (hc.power_iff.mpr hp)
+  obtain ⟨κ, hκ, hω, hcard, h2, H⟩ :=
+    exists_random_continuumGt V ((power_iff_of_continuum hc).mpr hp)
   obtain ⟨G, hG, -⟩ := exists_generic V (randomPoset V.carrier κ hκ hω)
     (ForcingPoset.one_mem_P _)
   obtain ⟨hgt, hpG⟩ := H G hG

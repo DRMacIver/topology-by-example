@@ -238,7 +238,7 @@ theorem exists_inducesOn_of_rows
     (hF : ZFSet.IsFunc (powersetIn N ZFSet.omega) (powersetIn N ZFSet.omega) F)
     (hL : LiftsAut (powersetIn N ZFSet.omega) ZFSet.omega F)
     (ha : Real N a) (hai : a.Infinite) (hg : Real N g) (hgf : ∀ l, {j | (l, j) ∈ g}.Finite)
-    (hind : ∀ c, Real N c → c ⊆ a → image g c =* mapOf F c) :
+    (hind : ∀ c, Real N c → c ⊆ a → image g c =* TrivialAutomorphisms.ofFun F c) :
     ∃ X, Real N X ∧ InducesOn N F X ∧ X ⊆ g ∧ {q ∈ X | q.1 ∈ a}.Infinite := by
   obtain ⟨-, h2, h3, h4⟩ := mapOf_spec hF hL
   obtain ⟨X, h5, h6, h7, h8, h9, h10⟩ := exists_partialInj_of_rows h2 h3 h4 ha hai hg hgf hind
@@ -256,7 +256,8 @@ theorem exists_inducesMap_of_rows (hFN : F ∈ N)
     {h : ℕ → Set (ℕ × ℕ)} (hN : Real N {q : ℕ × ℕ × ℕ | q.2 ∈ h q.1}) (hh : ∀ k, PartialInj (h k))
     (hcov : ∀ X, Real N X → InducesOn N F X → ∃ k, (X \ h k).Finite)
     (hl : ∀ c : Set ℕ, Real N c → c.Infinite → ∃ b g, Real N b ∧ b ⊆ c ∧ b.Infinite ∧ Real N g ∧
-      (∀ l, {j | (l, j) ∈ g}.Finite) ∧ ∀ d, Real N d → d ⊆ b → image g d =* mapOf F d) :
+      (∀ l, {j | (l, j) ∈ g}.Finite) ∧ ∀ d, Real N d → d ⊆ b →
+      image g d =* TrivialAutomorphisms.ofFun F d) :
     ∃ G ∈ N, G ⊆ ZFSet.prod ZFSet.omega ZFSet.omega ∧
       InducesMap (powersetIn N ZFSet.omega) ZFSet.omega F G := by
   refine exists_inducesMap hFN hF hL hN hh hcov fun c hc hci ↦ ?_

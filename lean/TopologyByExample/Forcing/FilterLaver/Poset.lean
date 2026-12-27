@@ -33,12 +33,6 @@ open TransitiveModel Hechler Avoid
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {o v φ ψ : ZFSet.{u}}
 
-/-- A property implied by a positive one is positive. -/
-theorem PositiveOn.mono {P Q : ZFSet.{u} → Prop} (h : PositiveOn o v P)
-    (hPQ : ∀ n ∈ ZFSet.omega.{u}, P n → Q n) : PositiveOn o v Q := fun a ha k hk ↦
-  let ⟨n, hn, hkn, hP, hv⟩ := h a ha k hk
-  ⟨n, hn, hkn, hPQ n hn hP, hv⟩
-
 /-- A property with only finitely many instances is not positive. -/
 theorem not_positiveOn {P : ZFSet.{u} → Prop} (ho : ∃ a, a ∈ o) (h : ¬ Often P) :
     ¬ PositiveOn o v P := fun hP ↦

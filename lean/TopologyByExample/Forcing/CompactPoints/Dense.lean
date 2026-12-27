@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Poset
 public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.PartitionTight.Closure
@@ -69,11 +70,11 @@ points containing any given set around the late points. -/
 theorem exists_countable_catch (hCH : CHIn V) (hp : p ∈ conds V R k I) (hDV : D ∈ V)
     (hDs : D ⊆ conds V R k I) (hd : ∀ q ∈ conds V R k I, ∃ r ∈ D, CondLe k I r q) :
     ∃ T ∈ V, T ⊆ D ∧ IsCountableIn V T ∧ ∃ β ∈ aleph1In V, ∀ ξ ∈ aleph1In V,
-      At I ξ β → ∀ W ∈ reals V, Inside V R k ξ W →
+      At I ξ β → ∀ W ∈ realsIn V, Inside V R k ξ W →
         ∃ q ∈ T, CondLe k I q p ∧ ∀ η ∈ sup q, η ∉ sup p → In k η W := by
   by_contra! hno
   have h1 := aleph1In_mem (M := V)
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have hk := S.filt_mem
   have hI := S.seq_mem
   have hpV := trans S.conds_mem hp
@@ -166,7 +167,7 @@ theorem exists_countable_catch (hCH : CHIn V) (hp : p ∈ conds V R k I) (hDV : 
 omit S in
 /-- The parameters belong to each elementary submodel containing a condition. -/
 theorem pars_mem_model (hK : Model V θ K) (hp : p ∈ conds V R k I) (hpK : p ∈ K) :
-    (R ∈ K ∧ k ∈ K ∧ I ∈ K ∧ reals V ∈ K) ∧ pars V R k I ∈ K ∧ sup p ∈ K ∧ ht p ∈ K ∧
+    (R ∈ K ∧ k ∈ K ∧ I ∈ K ∧ realsIn V ∈ K) ∧ pars V R k I ∈ K ∧ sup p ∈ K ∧ ht p ∈ K ∧
       pro p ∈ K := by
   rw [eq_mk hp] at hpK
   obtain ⟨h1, h2⟩ := hK.unpair hpK
@@ -201,7 +202,7 @@ private theorem mem_points : ZFSet.pair q η ∈ points V D ↔ q ∈ D ∧ η �
 
 omit S in
 private theorem points_mem_model (hK : Model V θ K) (hD : D ∈ K) : points V D ∈ K :=
-  hK.sep (model_prod_mem hK hD (hK.aleph1 hD)) (R := fun ρ ↦ ∃ q η, ρ 0 = ZFSet.pair q η ∧
+  hK.sep (Model.prod_mem hK hD (hK.aleph1 hD)) (R := fun ρ ↦ ∃ q η, ρ 0 = ZFSet.pair q η ∧
       ∃ a b, q = ZFSet.pair a b ∧ ∃ s t, a = ZFSet.pair s t ∧ η ∈ s)
     (.bex_pair 0 (.bex_pair 1 (.bex_pair 1 (PureDelta0.mem 4 1)))) [] (by simp) fun _ _ ↦ Iff.rfl
 
@@ -218,8 +219,8 @@ theorem exists_bound_model (hC : Close V R k I) (hK : Model V θ K) (hp : p ∈ 
   obtain ⟨β, hβ, h⟩ := S.exists_bound hC hfV hfp
   have hm := sep_mem_model hK h1 (R := fun β ↦ ∀ ξ ∈ aleph1In V,
     ZFSet.pair ξ β ∈ I → ∀ γ ∈ aleph1In V,
-      ∃ α ∈ aleph1In V, ∃ W ∈ reals V, ZFSet.pair α W ∈ f ∧ (∃ F ∈ reals V, ZFSet.pair ξ F ∈ k ∧
-        ∃ C ∈ reals V, (∀ n ∈ ZFSet.omega.{u}, (n ∈ C → n ∉ W) ∧ (n ∉ W → n ∈ C)) ∧
+      ∃ α ∈ aleph1In V, ∃ W ∈ realsIn V, ZFSet.pair α W ∈ f ∧ (∃ F ∈ realsIn V, ZFSet.pair ξ F ∈ k ∧
+        ∃ C ∈ realsIn V, (∀ n ∈ ZFSet.omega.{u}, (n ∈ C → n ∉ W) ∧ (n ∉ W → n ∈ C)) ∧
           ZFSet.pair C F ∈ R) ∧ γ ∈ α) (by bdef hne)
   have hiff {β} (hβ : β ∈ aleph1In V) : (∀ ξ ∈ aleph1In V, At I ξ β →
       Often V (Inside V R k ξ) f) ↔ _ := forall₂_congr fun ξ hξ ↦ imp_congr Iff.rfl
@@ -235,7 +236,7 @@ the submodel all of whose new points contain `O`. -/
 theorem exists_dense_step (hCH : CHIn V) (hK : Model V θ K) (hL : S.poset.le ∈ K)
     (hp : p ∈ conds V R k I) (hpK : p ∈ K) (hDK : D ∈ K) (hDs : D ⊆ conds V R k I)
     (hd : ∀ q ∈ conds V R k I, ∃ r ∈ D, CondLe k I r q) (h0 : ∅ ∈ Model.height V K)
-    (hO : O ∈ reals V) (hOg : Good V R k I (Model.height V K) O) :
+    (hO : O ∈ realsIn V) (hOg : Good V R k I (Model.height V K) O) :
     ∃ q ∈ D, q ∈ K ∧ CondLe k I q p ∧ ∀ η ∈ sup q, η ∉ sup p → In k η O := by
   obtain ⟨⟨hR, hk, hB, hP⟩, hpa, hs, -, -⟩ := pars_mem_model hK hp hpK
   have h1 := hK.aleph1 hpK
@@ -249,8 +250,8 @@ theorem exists_dense_step (hCH : CHIn V) (hK : Model V θ K) (hL : S.poset.le �
     exact fun h ↦ ((mem_ctbl aleph1In_mem).mp (mem_conds (hDs hq)).1).2.1 h
   set E := points V D
   let R₁ (β g : ZFSet.{u}) : Prop := ∀ ξ ∈ aleph1In V,
-    ZFSet.pair ξ β ∈ I → ∀ W ∈ reals V,
-      (∃ F ∈ reals V, ZFSet.pair ξ F ∈ k ∧ ∃ C ∈ reals V,
+    ZFSet.pair ξ β ∈ I → ∀ W ∈ realsIn V,
+      (∃ F ∈ realsIn V, ZFSet.pair ξ F ∈ k ∧ ∃ C ∈ realsIn V,
         (∀ n ∈ ZFSet.omega.{u}, (n ∈ C → n ∉ W) ∧ (n ∉ W → n ∈ C)) ∧ ZFSet.pair C F ∈ R) →
       ∃ n ∈ ZFSet.omega.{u}, ∃ q ∈ D, ZFSet.pair n q ∈ g ∧ ZFSet.pair q p ∈ S.poset.le ∧
         ∀ η ∈ aleph1In V, η ∉ sup p → ZFSet.pair q η ∈ E → ZFSet.pair η W ∈ k
@@ -271,7 +272,7 @@ theorem exists_dense_step (hCH : CHIn V) (hK : Model V θ K) (hL : S.poset.le �
     · rintro ⟨hq, h⟩
       have hn := (ZFSet.pair_mem_prod.mp (hjf.1 h)).2
       exact ⟨⟨hn, hTD hq⟩, n, hn, q, hq, rfl, h⟩
-  have hprod := model_prod_mem hK hω hDK
+  have hprod := Model.prod_mem hK hω hDK
   obtain ⟨g, hgK, hgu, hgβ⟩ := exists_mem_model hK hprod (R := R₂)
     (by unfold R₂ R₁; bdef hne) hg₀ ZFSet.sep_subset ⟨fun n hn q _ q' _ h h' ↦ by
       obtain ⟨h1, h2⟩ := hgm.mp h

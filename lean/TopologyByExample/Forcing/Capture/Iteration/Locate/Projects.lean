@@ -69,7 +69,7 @@ theorem of_plain (hi : i ⊆ j) (h : Safe K) (hx : X ∈ M.carrier) (hm : m ∈ 
   intro E he
   have ht := tuples_mem _ hx _ (trans omega_mem hm)
   refine Borel.of_happens (I.rho_code K ht he.mem) hx hm fun J hj ↦ ?_
-  obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hj
+  obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hj
   have hs := pattern_of_generic (C := C) hh
   obtain ⟨y, hy, hys, F, hf, hr⟩ := read_pattern h hx hm he (hs.tail I.mem K.mem hi)
   have hv : M.carrier ⊆ (M.extend _ hj).carrier := subset_genericExtension _ hj.one_mem
@@ -87,7 +87,7 @@ theorem of_witness (hi : i ⊆ j) (hx : X ∈ M.carrier) (hm : m ∈ ZFSet.omega
   intro E he
   have ht := tuples_mem _ hx _ (trans omega_mem hm)
   refine Borel.of_happens (I.rho_code K ht he.mem) hx hm fun J hj ↦ ?_
-  obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hj
+  obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hj
   have hs := pattern_of_generic (C := C) hh
   have hv : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
   have hsub := inclusion hg hh hj

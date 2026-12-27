@@ -511,7 +511,7 @@ theorem cut_fits_and_binPairs {hP : PowerBase M} (sd : SourceData hP) {G : Set Z
       Cut (L.old hH_κ hiδ hisub) (L.order hH_κ) := old_cut_order hH_κ hiδ hisub
   have hcast_old {H_κ : Set ZFSet.{u}} (hH_κ : IsGeneric (L.hor hκδ) H_κ) {H : Set ZFSet.{u}}
       (hH : IsGeneric (L.hor hiδ) H) (he : part (L.hor hiδ) H_κ = H) :
-      L.old hH_κ hiδ hisub = later (W := (L.world hH_κ).carrier) (L.order hH)
+      L.old hH_κ hiδ hisub = ForcingPoset.over (W := (L.world hH_κ).carrier) (L.order hH)
         (by have := hhor_cut.extension H_κ; rwa [he] at this) := by
     have hcast : ∀ {S₁ S₂ : Set ZFSet.{u}} (hS : S₁ = S₂)
         (g₁ : IsGeneric (L.hor hiδ) S₁) (g₂ : IsGeneric (L.hor hiδ) S₂),
@@ -548,12 +548,13 @@ theorem cut_fits_and_binPairs {hP : PowerBase M} (sd : SourceData hP) {G : Set Z
   have h1U := h1W'.trans h1W
   have hθU : HThetaSize U.carrier θ := size_extension hord_fits hJ h1W'
   let Q := quotient hhor_cut hH
-  obtain ⟨H_t, hH_t, -⟩ := exists_generic U (later (W := U.carrier) Q hsub_WU) Q.one_mem_P
+  obtain ⟨H_t, hH_t, -⟩ :=
+    exists_generic U (ForcingPoset.over (W := U.carrier) Q hsub_WU) Q.one_mem_P
   obtain ⟨hH_t_W, hJ_old, hU_comm⟩ := Product.commute (Q := Q) hJ hH_t
   obtain ⟨hH_κ', hpart_eq⟩ := generic_of_quotient hhor_cut hH hH_t_W
   have hW_eq := congrArg CTM.carrier (extend_quotient hhor_cut hH hH_t_W hH_κ').symm
   have hord_old_eq := hcast_old hH_κ' hH hpart_eq
-  let P_old := later (W := (W.extend Q hH_t_W).carrier) (L.order hH)
+  let P_old := ForcingPoset.over (W := (W.extend Q hH_t_W).carrier) (L.order hH)
     (subset_genericExtension Q hH_t_W.one_mem)
   have hP_old_eq : P_old.P = (L.old hH_κ' hiδ hisub).P :=
     congrArg ForcingPoset.P hord_old_eq.symm

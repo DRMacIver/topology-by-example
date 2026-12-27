@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Examples.LargeMAModel
 public import TopologyByExample.Forcing.Model.Elements
@@ -37,56 +38,6 @@ universe u
 namespace TopologyByExample.Forcing.LargeMASplitting
 
 open TransitiveModel
-
-section Small
-
-variable {V : Set ZFSet.{u}} [TransitiveModel V]
-
-/-- A set of size at most `ℵ₁` in the model. -/
-abbrev IsSmall (V : Set ZFSet.{u}) [TransitiveModel V] (T : ZFSet.{u}) : Prop :=
-  HasInjectionIn V T (aleph1In V)
-
-theorem IsSmall.subset {T U : ZFSet.{u}} (hT : T ∈ V) (hU : U ∈ V) (h : IsSmall V U)
-    (hs : T ⊆ U) : IsSmall V T :=
-  hasInjectionIn_trans hT hU aleph1In_mem (hasInjectionIn_of_subset hT hs) h
-
-theorem isSmall_of_countable {T : ZFSet.{u}} (hT : T ∈ V) (h : IsCountableIn V T) :
-    IsSmall V T :=
-  hasInjectionIn_trans hT omega_mem aleph1In_mem h
-    (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1))
-
-/-- A set covered by at most `ℵ₁` definable small pieces is small. -/
-theorem isSmall_of_cover {T I : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u} → Prop} (hT : T ∈ V)
-    (hI : I ∈ V) (hi : IsSmall V I) (hR : Definable2 V R) (hc : ∀ x ∈ T, ∃ i ∈ I, R i x)
-    (hs : ∀ i ∈ I, ∀ U ∈ V, U ⊆ T → (∀ x ∈ U, R i x) → IsSmall V U) : IsSmall V T := by
-  have hsec (i : ZFSet.{u}) (hi : i ∈ V) : ZFSet.sep (fun x ↦ R i x) T ∈ V :=
-    sep_mem_of_definable (by zfdef [hR]) hT
-  obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable
-    (P := fun i A ↦ ∀ x ∈ T, x ∈ A ↔ R i x) hI (powersetIn_mem hT) (by zfdef [hR])
-    (fun i hi ↦ ⟨ZFSet.sep (fun x ↦ R i x) T, (mem_powersetIn hT).mpr
-      ⟨hsec i (trans hI hi), ZFSet.sep_subset⟩, fun x hx ↦
-        ZFSet.mem_sep.trans (and_iff_right hx)⟩)
-  have hFn := isFunction_of_isFunc hFf
-  have hd := dom_eq_of_isFunc hFf
-  refine IsSmall.subset hT (sUnion_mem (ran_mem hF)) (hasInjectionIn_sUnion_of_indexed_card
-    aleph1In_mem isCardinalIn_aleph1In (omega_subset_alephNatIn 1) hI hi hF hFn hd
-    fun i hi ↦ ?_) fun x hx ↦ ?_
-  · obtain ⟨hA, hAT⟩ := (mem_powersetIn hT).mp (apply_mem_codomain hFf hi)
-    exact hs i hi _ hA hAT fun x hx ↦ (hFs i hi x (hAT hx)).mp hx
-  · obtain ⟨i, hi, h⟩ := hc x hx
-    exact ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨i, pair_apply_mem hFn (hd.symm ▸ hi)⟩,
-      (hFs i hi x hx).mpr h⟩
-
-/-- A set covered by two small sets is small. -/
-theorem IsSmall.union {T U W : ZFSet.{u}} (hT : T ∈ V) (hU : U ∈ V) (hW : W ∈ V)
-    (h : IsSmall V U) (h' : IsSmall V W) (hc : ∀ x ∈ T, x ∈ U ∨ x ∈ W) : IsSmall V T := by
-  have hS : ({U, W} : ZFSet.{u}) ∈ V := insert_mem hU (singleton_mem hW)
-  refine IsSmall.subset hT (sUnion_mem hS) (hasInjectionIn_sUnion_of_aleph1 hS
-    (isSmall_of_countable hS (isCountableIn_upair hU hW)) fun A hA ↦ ?_) fun x hx ↦ ?_
-  · rcases ZFSet.mem_pair.mp hA with rfl | rfl <;> assumption
-  · exact ZFSet.mem_sUnion.mpr ((hc x hx).elim (fun h ↦ ⟨U, by simp, h⟩) fun h ↦ ⟨W, by simp, h⟩)
-
-end Small
 
 section Tail
 
@@ -270,7 +221,7 @@ theorem definable3_good {o P le : ZFSet.{u}} (ho : o ∈ V) (hP : P ∈ V) (hle 
 /-- At stage `α` only a small set of indices in `S` has good conditions for one name. -/
 def Narrow (V : Set ZFSet.{u}) [TransitiveModel V] (book S W α : ZFSet.{u}) : Prop :=
   ∀ X ∈ V, ∀ T ∈ V, (∀ ξ ∈ T, ξ ∈ S ∧ ξ ∈ α ∧ ∃ p ∈ fsDomain V α,
-    Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ) → IsSmall V T
+    Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ) → SmallIn V T
 
 variable {α β X T u p : ZFSet.{u}}
 
@@ -278,7 +229,7 @@ variable {α β X T u p : ZFSet.{u}}
 theorem Narrow.of_tail (hB : book ∈ V) (hα : IsStage V α)
     (hβ : IsStage V β) (hs : β ⊆ α) (h : Narrow V book S W β) (hX : X ∈ V) (hu : u ∈ V)
     (hT : T ∈ V) (hc : ∀ ξ ∈ T, ξ ∈ S ∧ ξ ∈ β ∧ ∃ p ∈ fsDomain V α, tail p β = u ∧
-      Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ) : IsSmall V T := by
+      Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ) : SmallIn V T := by
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have hP := fsDomain_mem (M := V) hα.mem
   have hQ := fsDomain_mem (M := V) hβ.mem
@@ -328,9 +279,9 @@ theorem narrow_succ (hB : book ∈ V) (hW : W ∈ V)
   have hβV := hβ.mem
   have hgood := definable3_good h1 hP hle hW
   have hT' : ZFSet.sep (· ∈ β) T ∈ V := sep_mem_of_definable (by zfdef) hT
-  refine IsSmall.union hT (singleton_mem hβV) hT'
-    (isSmall_of_countable (singleton_mem hβV) (isCountableIn_singleton hβV)) ?_ fun ξ hξ ↦ ?_
-  · refine isSmall_of_cover (I := aleph1In V) (R := fun η ξ ↦ ∃ p ∈ fsDomain V (insert β β),
+  refine smallIn_of_cover_two hT (singleton_mem hβV) hT'
+    (smallIn_of_isCountableIn (singleton_mem hβV) (isCountableIn_singleton hβV)) ?_ fun ξ hξ ↦ ?_
+  · refine smallIn_of_cover (I := aleph1In V) (R := fun η ξ ↦ ∃ p ∈ fsDomain V (insert β β),
       (∀ z ∈ p, z ∈ restrict p β ∨ z = ZFSet.pair β η) ∧
         Good (aleph1In V) (fsDomain V (insert β β)) (lmaIterLe V book (insert β β)) X W p ξ)
       hT' h1 (hasInjectionIn_refl h1) (by zfdef [hgood]) (fun ξ hξ ↦ ?_) fun η hη U hU hUT hR ↦ ?_
@@ -360,7 +311,7 @@ theorem narrow_succ (hB : book ∈ V) (hW : W ∈ V)
           obtain ⟨hξU, hp⟩ := ZFSet.mem_sep.mp hξ
           obtain ⟨hξT, hξβ⟩ := ZFSet.mem_sep.mp (hUT hξU)
           exact ⟨(hc ξ hξT).1, hξβ, hp⟩
-      refine IsSmall.union hU (hsub _ (empty_mem V)) (hsub _ (singleton_mem hv))
+      refine smallIn_of_cover_two hU (hsub _ (empty_mem V)) (hsub _ (singleton_mem hv))
         (hsm _ (empty_mem V)) (hsm _ (singleton_mem hv)) fun ξ hξ ↦ ?_
       obtain ⟨p, hp, hz, hg⟩ := hR ξ hξ
       by_cases hv' : ∀ z ∈ p, z ∈ restrict p β
@@ -539,7 +490,7 @@ theorem narrow_limit (hB : book ∈ V) (hW : W ∈ V)
   -- the indices with a good condition bounded by `β` form a small set
   have small {β : ZFSet.{u}} (hβ : β ∈ α) {U : ZFSet.{u}} (hU : U ∈ V) (hUT : U ⊆ T)
       (hR : ∀ ξ ∈ U, ξ ∈ β ∧ ∃ p ∈ fsDomain V α, (∀ z ∈ p, z ∈ restrict p β) ∧
-        Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ) : IsSmall V U :=
+        Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ) : SmallIn V U :=
     (h β hβ).of_tail hB hα (hα.down hβ) (hα.subset_of_mem hβ) hX (empty_mem V) hU
       fun ξ hξ ↦ by
         obtain ⟨hξβ, p, hp, hz, hg⟩ := hR ξ hξ
@@ -549,17 +500,17 @@ theorem narrow_limit (hB : book ∈ V) (hW : W ∈ V)
       (∀ z ∈ p, z ∈ restrict p (insert γ γ)) ∧
         Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ
   by_cases hall : ∀ ξ ∈ T, ∃ d ∈ X, R d ξ
-  · refine isSmall_of_cover hT hX (isSmall_of_countable hX hXc)
+  · refine smallIn_of_cover hT hX (smallIn_of_isCountableIn hX hXc)
       (by simp only [R]; zfdef [hgood]) hall fun d hd U hU hUT hR ↦ ?_
     rcases ZFSet.eq_empty_or_nonempty U with rfl | ⟨ξ₀, hξ₀⟩
     · exact hasInjectionIn_of_subset hU (ZFSet.empty_subset _)
     obtain ⟨m, hm, t, ht, rfl, -⟩ := hR ξ₀ hξ₀
     have htV := trans hP ht
     have htf := ((mem_fsDomain hα.mem).mp ht).2.2.2
-    refine isSmall_of_cover (I := dom t) (R := fun γ ξ ↦ ξ ∈ insert γ γ ∧ ∃ p ∈ fsDomain V α,
+    refine smallIn_of_cover (I := dom t) (R := fun γ ξ ↦ ξ ∈ insert γ γ ∧ ∃ p ∈ fsDomain V α,
       (∀ z ∈ p, z ∈ restrict p (insert γ γ)) ∧
         Good (aleph1In V) (fsDomain V α) (lmaIterLe V book α) X W p ξ) hU (dom_mem htV)
-      (isSmall_of_countable (dom_mem htV) (isCountableIn_of_isFiniteIn (dom_mem htV) htf))
+      (smallIn_of_isCountableIn (dom_mem htV) (isCountableIn_of_isFiniteIn (dom_mem htV) htf))
       (by zfdef [hgood]) (fun ξ hξ ↦ ?_) fun γ hγ U' hU' hUU hR' ↦ ?_
     · obtain ⟨m', -, t', -, he, γ, hγ, h⟩ := hR ξ hξ
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he

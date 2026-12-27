@@ -50,7 +50,7 @@ theorem follow (h : Fusion w.P w.P.P w.near w.value (w.move task) x p d S)
 set below the fused condition. -/
 theorem meets (h : Fusion w.P w.P.P w.near w.value (w.move task) x p d S)
     (n : ℕ) (hu : w.Q.Le u d) : ∃ y, task n y ∧ w.Q.Compat u y := by
-  have hd : d ∈ (later w.P w.sub).P := h.below.mem_left
+  have hd : d ∈ (ForcingPoset.over w.P w.sub).P := h.below.mem_left
   obtain ⟨v, -, hvd, hv⟩ := w.cut.below hd ⟨_, hu.mem_left, hu, .refl hu.mem_left⟩
   obtain ⟨y, q, hq, r, hr, hrv, hrq⟩ := h.meets hvd (n+1)
   obtain ⟨_, _, _, _, he⟩ := h.move hq

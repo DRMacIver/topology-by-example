@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OpenColouringRow.ColouringTraces
+public import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.HechlerSouslin.Trees
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 
@@ -31,19 +32,13 @@ namespace TopologyByExample.Forcing.KeptPair
 
 open TransitiveModel CoherentTree CccPrecaliber
 
-/-- Any `ℵ₁` dense subsets of the poset are met by a filter of the model. -/
-@[expose] def HasFilters (N : Set ZFSet.{u}) [TransitiveModel N] (Q : ForcingPoset N) : Prop :=
-  ∀ 𝒟 ∈ N, HasInjectionIn N 𝒟 (aleph1In N) → (∀ D ∈ 𝒟, Q.IsDense D) →
-    ∃ H ∈ N, H ⊆ Q.P ∧ Q.one ∈ H ∧ (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
-      (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧ ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D
-
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {X D : ZFSet.{u}}
 
 /-- If the colouring poset of an irreflexive relation on an uncountable set has filters for `ℵ₁`
 dense sets, then there is an uncountable set without related elements. -/
 theorem exists_free {hX : X ∈ N} {hD : D ∈ N} (hXi : HasInjectionIn N X (aleph1In N))
     (hXu : ¬ IsCountableIn N X) (hirr : ∀ x, ZFSet.pair x x ∉ D)
-    (hF : HasFilters N (colourPoset N X D hX hD)) :
+    (hF : HasFiltersIn N (colourPoset N X D hX hD)) :
     ∃ A ∈ N, A ⊆ X ∧ ¬ IsCountableIn N A ∧ ∀ x ∈ A, ∀ y ∈ A, ZFSet.pair x y ∉ D := by
   obtain ⟨F, hFN, hFi, hFx, hFm⟩ := HechlerSouslin.exists_family hX hD hXi
   obtain ⟨H, hH, hHP, -, -, hdir, hmeet⟩ := hF F hFN hFi fun A hA ↦ by

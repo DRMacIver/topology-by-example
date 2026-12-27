@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Images
 public import TopologyByExample.Forcing.Capture.Mixed.Climb.Series
 public import TopologyByExample.Forcing.Capture.Mixed.Climb.Table
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # Recording the alignment choices in the smaller universe
@@ -57,7 +58,7 @@ theorem definable_choice (Q : ForcingPoset V) (hf : F ∈ V) (hk : K ∈ V) (hh 
       Permitted B L Q.P Q.le K h x p) := by
   have hp := Q.P_mem
   have hl := Q.le_mem
-  unfold Read triple Permitted CaptureNoNew.Reduction CaptureNoNew.Compatible
+  unfold Read triple Permitted CaptureNoNew.Reduction Meets
     CaptureMarks.Predense
   zfdef
 

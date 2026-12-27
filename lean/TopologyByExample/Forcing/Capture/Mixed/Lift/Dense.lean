@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Factorization.Reading
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Model
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Through
 public import TopologyByExample.Forcing.NoNewReals.Codes
@@ -74,7 +75,7 @@ theorem name :
   obtain ⟨C, -, hn, -, hc, hs, hv⟩ := twoStep_swapDense_name M P R h.model.mem
     h.model.regular h.model.omega h.model.elem h.pairs (fun _ h ↦ h) hd
   refine ⟨_, hc, hn, fun G hg ↦ ZFSet.ext fun r ↦ ⟨fun h ↦ (hv _ hg).1 h, fun hr ↦ ?_⟩⟩
-  obtain ⟨p, hp, σ, ha, he⟩ := pair_for hg hr
+  obtain ⟨p, hp, σ, ha, he⟩ := TwoStep.exists_pair_of_eval_mem hg hr
   exact mem_val.mpr ⟨_, _, (hs _).mpr ⟨_, _, ha, rfl⟩, hp, he⟩
 
 /-- A hit in the lifted inner model supplies an actual tagged pair in

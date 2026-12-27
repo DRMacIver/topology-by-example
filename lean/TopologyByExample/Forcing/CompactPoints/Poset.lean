@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # The poset for a sequence of closed sets of points
@@ -36,7 +37,7 @@ variable {f p q r s t W α β ξ Φ : ZFSet.{u}}
 
 /-- The set of promises. -/
 def proms (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (IsPromise V R k I) (powersetIn V (ZFSet.prod (aleph1In V) (reals V)))
+  ZFSet.sep (IsPromise V R k I) (powersetIn V (ZFSet.prod (aleph1In V) (realsIn V)))
 
 /-- The possible pairs of the second and the third component of a condition. -/
 abbrev rests (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u}) : ZFSet.{u} :=
@@ -45,7 +46,7 @@ abbrev rests (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u}) : ZFSet
 /-- Some set belonging to all members of `s` is far from a set which belongs to all points of the
 set with number `β` of the sequence. -/
 def Apart (V : Set ZFSet.{u}) [TransitiveModel V] (R k I s β : ZFSet.{u}) : Prop :=
-  ∃ W ∈ reals V, ∃ b ∈ reals V, Far R W b ∧ (∀ ξ ∈ s, In k ξ W) ∧ Within V k I β b
+  ∃ W ∈ realsIn V, ∃ b ∈ realsIn V, Far R W b ∧ (∀ ξ ∈ s, In k ξ W) ∧ Within V k I β b
 
 /-- The set of conditions. -/
 def conds (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u}) : ZFSet.{u} :=
@@ -80,7 +81,7 @@ theorem mem_conds (hp : p ∈ conds V R k I) : sup p ∈ supps V ∧ ht p ∈ al
 theorem CondLe.refl : CondLe k I p p :=
   ⟨fun _ h ↦ h, fun _ h ↦ h, fun _ h h' ↦ (h' h).elim, fun _ hf ↦ restr_self.symm ▸ hf⟩
 
-theorem mem_proms : f ∈ proms V R k I ↔ f ∈ V ∧ f ⊆ ZFSet.prod (aleph1In V) (reals V) ∧
+theorem mem_proms : f ∈ proms V R k I ↔ f ∈ V ∧ f ⊆ ZFSet.prod (aleph1In V) (realsIn V) ∧
     IsPromise V R k I f := by
   rw [proms, ZFSet.mem_sep, mem_powersetIn FarRelationRows.prod_mem', and_assoc]
 
@@ -96,10 +97,10 @@ theorem proms_mem : proms V R k I ∈ V :=
 theorem rests_mem : rests V R k I ∈ V := prod_mem aleph1In_mem (ctbl_mem S.proms_mem)
 
 theorem pars_mem : pars V R k I ∈ V :=
-  pair_mem (pair_mem S.rel_mem S.filt_mem) (pair_mem S.seq_mem reals_mem)
+  pair_mem (pair_mem S.rel_mem S.filt_mem) (pair_mem S.seq_mem realsIn_mem)
 
 theorem conds_mem : conds V R k I ∈ V := by
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have h1 := S.rel_mem
   have h2 := S.filt_mem
   have h3 := S.seq_mem
@@ -145,7 +146,7 @@ theorem condLe_one (hp : p ∈ conds V R k I) : CondLe k I p (cond V R k I ∅ �
     exact (ZFSet.notMem_empty _ hf).elim
 
 theorem one_mem : cond V R k I ∅ ∅ ∅ ∈ conds V R k I := by
-  have h0 : ∅ ∈ reals V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
+  have h0 : ∅ ∈ realsIn V := mem_reals.mpr ⟨empty_mem V, ZFSet.empty_subset _⟩
   refine mk_mem.mpr ⟨(mem_ctbl aleph1In_mem).mpr ⟨empty_mem V, ZFSet.empty_subset _,
     isCountableIn_empty⟩, omega_subset_aleph1In ZFSet.omega_zero, (mem_ctbl S.proms_mem).mpr
       ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty⟩, ∅, h0, _, omega_reals, S.far_empty,

@@ -79,7 +79,7 @@ theorem complete (B : C.Built R Z d f δ) (I : C.Iter f i) (hi : i ⊆ δ)
     (hv : Happens (C.rho f i δ (tuples M.carrier X m) (ZFSet.sUnion D)) G t) :
     Happens ((orders B.iter h).layer (tuples M.carrier X m) A ∅) G t := by
   by_contra hn
-  obtain ⟨L, H, hl, hh, rfl⟩ := split_generic hg
+  obtain ⟨L, H, hl, hh, rfl⟩ := Product.exists_eq_joint hg
   have hs := pattern_of_generic (C := C) hh
   have h₀ : (∅ : ZFSet.{u}) ∈ ZFSet.omega := zfNat_mem_omega 0
   have hfirst : (orders B.iter h).poset ∅ h₀ = I.augmented := by

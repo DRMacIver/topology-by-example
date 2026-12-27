@@ -36,7 +36,7 @@ theorem identity (hx : X ∈ V) (hm : m ∈ ZFSet.omega) :
     ∃ f, Substitution V X m m f ∧ ∀ t ∈ tuples V X m, apply f t = t := by
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hm
   obtain ⟨f, hf, he⟩ := select hx (id : Fin k → Fin k)
-  refine ⟨_, hf, fun t ht ↦ func_ext ((mem_tuples hx hm).mp (apply_mem_codomain hf.func ht))
+  refine ⟨_, hf, fun t ht ↦ eq_of_apply_eq ((mem_tuples hx hm).mp (apply_mem_codomain hf.func ht))
     ((mem_tuples hx hm).mp ht) fun i hi ↦ ?_⟩
   obtain ⟨i, rfl⟩ := index_cases hi
   exact he _ ht i
@@ -49,7 +49,7 @@ theorem const (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (ha : a ∈ V) (ht : x ∈
   choose v hv using fun i : Fin k ↦ Variable.const hx ha (apply_mem_codomain htf (index_mem i))
   obtain ⟨f, hf, hff, hr, he⟩ := Variable.tuple hx ha v
   refine ⟨_, ⟨hf, hff, hr⟩, fun t ht' ↦
-    func_ext ((mem_tuples hx hm).mp (apply_mem_codomain hff ht')) htf fun i hi ↦ ?_⟩
+    eq_of_apply_eq ((mem_tuples hx hm).mp (apply_mem_codomain hff ht')) htf fun i hi ↦ ?_⟩
   obtain ⟨i, rfl⟩ := index_cases hi
   exact (he _ ht' i).trans (hv i _ ht')
 

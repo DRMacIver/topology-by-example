@@ -91,27 +91,23 @@ section Ground
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- The set of all subsets of `ω`. -/
-private noncomputable abbrev Sets (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  powersetIn M ZFSet.omega
-
 /-- The set of all sequences of indices. -/
 private noncomputable abbrev Seqs (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   powersetIn M (ZFSet.prod ZFSet.omega ZFSet.omega)
 
 /-- The indices: all subsets of `ω`, and one more for the ultrafilter which is not a point. -/
 private noncomputable abbrev Inds (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  insert (Sets M) (Sets M)
+  insert (realsIn M) (realsIn M)
 
 /-- The set of all codes of facts. -/
 private noncomputable abbrev Facts (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  ZFSet.prod ZFSet.omega (ZFSet.prod (Inds M) (Sets M) ∪
-    ZFSet.prod (Seqs M) (ZFSet.prod (Sets M) (Sets M)))
+  ZFSet.prod ZFSet.omega (ZFSet.prod (Inds M) (realsIn M) ∪
+    ZFSet.prod (Seqs M) (ZFSet.prod (realsIn M) (realsIn M)))
 
 /-- The set of all requirements. -/
 private noncomputable abbrev Reqs (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   ZFSet.prod (ZFSet.prod (Seqs M) (Inds M))
-    (ZFSet.prod (ZFSet.prod (Sets M) (Sets M)) (ZFSet.prod (Sets M) (Sets M)))
+    (ZFSet.prod (ZFSet.prod (realsIn M) (realsIn M)) (ZFSet.prod (realsIn M) (realsIn M)))
 
 /-- The facts satisfy the requirement `i`. -/
 private def Req (P Q S i p q : ZFSet.{u}) : Prop :=
@@ -119,51 +115,50 @@ private def Req (P Q S i p q : ZFSet.{u}) : Prop :=
     i = ZFSet.pair (ZFSet.pair s y) (ZFSet.pair (ZFSet.pair b A') (ZFSet.pair A B)) →
       FarReq P A A' B p q ∧ UltraReq P y A A' p q ∧ (y ∈ P → PointReq P s y b A' A B p q)
 
-private theorem sets_mem : Sets M ∈ M := powersetIn_mem omega_mem
-
 private theorem seqs_mem : Seqs M ∈ M := powersetIn_mem (prod_mem omega_mem omega_mem)
 
-private theorem inds_mem : Inds M ∈ M := insert_mem sets_mem sets_mem
+private theorem inds_mem : Inds M ∈ M := insert_mem realsIn_mem realsIn_mem
 
 private theorem facts_mem : Facts M ∈ M := prod_mem omega_mem
-  (union_mem (prod_mem inds_mem sets_mem) (prod_mem seqs_mem (prod_mem sets_mem sets_mem)))
+  (union_mem (prod_mem inds_mem realsIn_mem) (prod_mem seqs_mem (prod_mem realsIn_mem realsIn_mem)))
 
 private theorem reqs_mem : Reqs M ∈ M := prod_mem (prod_mem seqs_mem inds_mem)
-  (prod_mem (prod_mem sets_mem sets_mem) (prod_mem sets_mem sets_mem))
+  (prod_mem (prod_mem realsIn_mem realsIn_mem) (prod_mem realsIn_mem realsIn_mem))
 
-private theorem ind_of_set {A : ZFSet.{u}} (hA : A ∈ Sets M) : A ∈ Inds M :=
+private theorem ind_of_set {A : ZFSet.{u}} (hA : A ∈ realsIn M) : A ∈ Inds M :=
   ZFSet.mem_insert_iff.mpr (.inr hA)
 
-private theorem ind_self : Sets M ∈ Inds M := ZFSet.mem_insert_iff.mpr (.inl rfl)
+private theorem ind_self : realsIn M ∈ Inds M := ZFSet.mem_insert_iff.mpr (.inl rfl)
 
-private theorem fact_mem (n : ℕ) {y A : ZFSet.{u}} (hy : y ∈ Inds M) (hA : A ∈ Sets M) :
+private theorem fact_mem (n : ℕ) {y A : ZFSet.{u}} (hy : y ∈ Inds M) (hA : A ∈ realsIn M) :
     ZFSet.pair (zfNat n) (ZFSet.pair y A) ∈ Facts M :=
   ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n,
     ZFSet.mem_union.mpr (.inl (ZFSet.pair_mem_prod.mpr ⟨hy, hA⟩))⟩
 
-private theorem lim_mem {s b x : ZFSet.{u}} (hs : s ∈ Seqs M) (hb : b ∈ Sets M) (hx : x ∈ Sets M) :
+private theorem lim_mem {s b x : ZFSet.{u}} (hs : s ∈ Seqs M) (hb : b ∈ realsIn M)
+    (hx : x ∈ realsIn M) :
     lim s b x ∈ Facts M :=
   ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega 3, ZFSet.mem_union.mpr (.inr (ZFSet.pair_mem_prod.mpr
     ⟨hs, ZFSet.pair_mem_prod.mpr ⟨hb, hx⟩⟩))⟩
 
-private theorem mem_of_mem_sets {A x : ZFSet.{u}} (hA : A ∈ Sets M) (hx : x ∈ A) :
+private theorem mem_of_mem_sets {A x : ZFSet.{u}} (hA : A ∈ realsIn M) (hx : x ∈ A) :
     x ∈ ZFSet.omega := ((mem_powersetIn omega_mem).mp hA).2 hx
 
-private theorem ext_sets {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M)
+private theorem ext_sets {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M)
     (h : ∀ n ∈ ZFSet.omega, n ∈ A ↔ n ∈ B) : A = B :=
   ZFSet.ext fun n ↦ ⟨fun hn ↦ (h n (mem_of_mem_sets hA hn)).mp hn, fun hn ↦
     (h n (mem_of_mem_sets hB hn)).mpr hn⟩
 
-private theorem omega_mem_sets : ZFSet.omega ∈ Sets M :=
+private theorem omega_mem_sets : ZFSet.omega ∈ realsIn M :=
   (mem_powersetIn omega_mem).mpr ⟨omega_mem, fun _ h ↦ h⟩
 
-private theorem num_mem_sets {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : n ∈ Sets M :=
+private theorem num_mem_sets {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : n ∈ realsIn M :=
   (mem_powersetIn omega_mem).mpr ⟨trans (M := M) omega_mem hn,
     isOrdinal_omega.isTransitive _ hn⟩
 
-private theorem req_def : Definable3 M (Req (Sets M) (Inds M) (Seqs M)) := by
+private theorem req_def : Definable3 M (Req (realsIn M) (Inds M) (Seqs M)) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  have hP := sets_mem (M := M)
+  have hP := realsIn_mem (V := M)
   have hQ := inds_mem (M := M)
   have hS := seqs_mem (M := M)
   have n0 := zfNat_mem (M := M) 0
@@ -179,13 +174,13 @@ private theorem reqs_le (hc : ContinuumEqAleph2In M) : HasInjectionIn M (Reqs M)
   have h2c : IsCardinalIn M (aleph2In M) := isCardinalIn_aleph2In
   have hω2 : ZFSet.omega ⊆ aleph2In M := omega_subset_alephNatIn 2
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  have hP := sets_mem (M := M)
+  have hP := realsIn_mem (V := M)
   have hS := seqs_mem (M := M)
   have hS2 : HasInjectionIn M (Seqs M) (aleph2In M) :=
     hasInjectionIn_trans hS hP h2 (hasInjectionIn_powersetIn_of_hasInjectionIn (prod_mem hw hw) hw
       hasInjectionIn_omega_prod_omega) hc.2
   have hQ2 : HasInjectionIn M (Inds M) (aleph2In M) := by
-    rw [show Inds M = {Sets M} ∪ Sets M from ZFSet.insert_eq _ _]
+    rw [show Inds M = {realsIn M} ∪ realsIn M from ZFSet.insert_eq _ _]
     exact hasInjectionIn_union_of_card h2 h2c hω2 (singleton_mem hP) hP
       (hasInjectionIn_trans (singleton_mem hP) hw h2 (isCountableIn_singleton hP)
         (hasInjectionIn_of_subset hw hω2)) hc.2
@@ -198,19 +193,19 @@ private theorem reqs_le (hc : ContinuumEqAleph2In M) : HasInjectionIn M (Reqs M)
 
 /-- The set `Y` contains the facts which a free sequence needs. -/
 private def Good (M : Set ZFSet.{u}) [TransitiveModel M] (Y : ZFSet.{u}) : Prop :=
-  ∃ A ∈ funsIn M (aleph1In M) (Sets M), ∃ B ∈ funsIn M (aleph1In M) (Sets M),
-    (∀ ξ ∈ aleph1In M, ∀ a ∈ Sets M, ∀ b ∈ Sets M, ZFSet.pair ξ a ∈ A → ZFSet.pair ξ b ∈ B →
+  ∃ A ∈ funsIn M (aleph1In M) (realsIn M), ∃ B ∈ funsIn M (aleph1In M) (realsIn M),
+    (∀ ξ ∈ aleph1In M, ∀ a ∈ realsIn M, ∀ b ∈ realsIn M, ZFSet.pair ξ a ∈ A → ZFSet.pair ξ b ∈ B →
       rel a b ∈ Y) ∧
     ∀ η ∈ aleph1In M, ∀ s ∈ M, ∀ t ∈ M, (s ⊆ aleph1In M ∧ ∃ n ∈ ZFSet.omega.{u},
       HasInjectionIn M s n) → (t ⊆ aleph1In M ∧ ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn M t n) →
         (∀ ξ ∈ s, ξ ⊆ η) → (∀ ξ ∈ t, η ∈ ξ) →
-          ∃ n ∈ ZFSet.omega.{u}, (∀ ξ ∈ s, ∃ b ∈ Sets M, ZFSet.pair ξ b ∈ B ∧ n ∈ b) ∧
-            ∀ ξ ∈ t, ∃ a ∈ Sets M, ZFSet.pair ξ a ∈ A ∧ n ∈ a
+          ∃ n ∈ ZFSet.omega.{u}, (∀ ξ ∈ s, ∃ b ∈ realsIn M, ZFSet.pair ξ b ∈ B ∧ n ∈ b) ∧
+            ∀ ξ ∈ t, ∃ a ∈ realsIn M, ZFSet.pair ξ a ∈ A ∧ n ∈ a
 
 private theorem good_def : Definable1 M (Good M) := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 : aleph1In M ∈ M := aleph1In_mem
-  have hP := sets_mem (M := M)
+  have hP := realsIn_mem (V := M)
   have hF := funsIn_mem h1 hP
   have hi := definable_hasInjectionIn (V := M)
   have n0 := zfNat_mem (M := M) 0
@@ -220,40 +215,41 @@ private theorem good_def : Definable1 M (Good M) := by
 /-- Sets of facts in the ground model which satisfy all requirements describe a relation with a
 free sequence, and this needs few facts. -/
 private theorem exists_facts (h : SeqCompactPointsFullIn M) {p q : ZFSet.{u}}
-    (hp : p ∈ M) (hpq : ∀ e ∈ p, e ∉ q) (hr : ∀ i ∈ Reqs M, Req (Sets M) (Inds M) (Seqs M) i p q) :
+    (hp : p ∈ M) (hpq : ∀ e ∈ p, e ∉ q)
+    (hr : ∀ i ∈ Reqs M, Req (realsIn M) (Inds M) (Seqs M) i p q) :
     ∃ Y ∈ M, Y ⊆ p ∧ HasInjectionIn M Y (aleph1In M) ∧ Good M Y := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  have hP := sets_mem (M := M)
+  have hP := realsIn_mem (V := M)
   have hPP := prod_mem hP hP
   have n0 := zfNat_mem (M := M) 0
   have n1 := zfNat_mem (M := M) 1
-  have key {s y b A' A B : ZFSet.{u}} (hs : s ∈ Seqs M) (hy : y ∈ Inds M) (hb : b ∈ Sets M)
-      (hA' : A' ∈ Sets M) (hA : A ∈ Sets M) (hB : B ∈ Sets M) :
-      FarReq (Sets M) A A' B p q ∧ UltraReq (Sets M) y A A' p q ∧
-        (y ∈ Sets M → PointReq (Sets M) s y b A' A B p q) :=
+  have key {s y b A' A B : ZFSet.{u}} (hs : s ∈ Seqs M) (hy : y ∈ Inds M) (hb : b ∈ realsIn M)
+      (hA' : A' ∈ realsIn M) (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) :
+      FarReq (realsIn M) A A' B p q ∧ UltraReq (realsIn M) y A A' p q ∧
+        (y ∈ realsIn M → PointReq (realsIn M) s y b A' A B p q) :=
     hr _ (ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hy⟩, ZFSet.pair_mem_prod.mpr
       ⟨ZFSet.pair_mem_prod.mpr ⟨hb, hA'⟩, ZFSet.pair_mem_prod.mpr ⟨hA, hB⟩⟩⟩)
       s hs y hy b hb A' hA' A hA B hB rfl
   have hs0 : (∅ : ZFSet.{u}) ∈ Seqs M :=
     (mem_powersetIn (prod_mem hw hw)).mpr ⟨empty_mem M, ZFSet.empty_subset _⟩
   have ho := omega_mem_sets (M := M)
-  let R := ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 0) x ∈ p) (ZFSet.prod (Sets M) (Sets M))
-  let F := ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 1) x ∈ p) (ZFSet.prod (Sets M) (Sets M))
-  let z := ZFSet.sep (fun A ↦ fam (Sets M) A ∈ p) (Sets M)
+  let R := ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 0) x ∈ p) (ZFSet.prod (realsIn M) (realsIn M))
+  let F := ZFSet.sep (fun x ↦ ZFSet.pair (zfNat 1) x ∈ p) (ZFSet.prod (realsIn M) (realsIn M))
+  let z := ZFSet.sep (fun A ↦ fam (realsIn M) A ∈ p) (realsIn M)
   have hR : R ∈ M := sep_mem_of_definable (by zfdef) hPP
   have hF : F ∈ M := sep_mem_of_definable (by zfdef) hPP
   have hz : z ∈ M := sep_mem_of_definable (by zfdef) hP
-  have hRm {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M) :
+  have hRm {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) :
       ZFSet.pair A B ∈ R ↔ rel A B ∈ p :=
     ZFSet.mem_sep.trans (and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hA, hB⟩))
-  have hFm {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M) :
+  have hFm {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) :
       ZFSet.pair A B ∈ F ↔ fam A B ∈ p :=
     ZFSet.mem_sep.trans (and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hA, hB⟩))
-  have hzm {A : ZFSet.{u}} (hA : A ∈ Sets M) : A ∈ z ↔ fam (Sets M) A ∈ p :=
+  have hzm {A : ZFSet.{u}} (hA : A ∈ realsIn M) : A ∈ z ↔ fam (realsIn M) A ∈ p :=
     ZFSet.mem_sep.trans (and_iff_right hA)
   have hultra {y : ZFSet.{u}} (hy : y ∈ Inds M) {V : ZFSet.{u} → Prop}
-      (hV : ∀ A ∈ Sets M, V A ↔ fam y A ∈ p) : IsUltraOn ZFSet.omega (Sets M) V := by
+      (hV : ∀ A ∈ realsIn M, V A ↔ fam y A ∈ p) : IsUltraOn ZFSet.omega (realsIn M) V := by
     refine ⟨fun A hA B hB hs h ↦ ?_, fun A hA B hB C hC he h h' ↦ ?_, fun A hA B hB he ↦ ?_⟩
     · exact (hV B hB).mpr (((key hs0 hy ho hB hA ho).2.1.1 hs).resolve_left
         (hpq _ ((hV A hA).mp h)))
@@ -266,7 +262,7 @@ private theorem exists_facts (h : SeqCompactPointsFullIn M) {p q : ZFSet.{u}}
       rcases h'' with ⟨h1, h2⟩ | ⟨h1, h2⟩
       · exact iff_of_false (fun h ↦ hpq _ h h2) (not_not_intro h1)
       · exact iff_of_true h2 fun h ↦ hpq _ h h1
-  have hfar : IsFarOn ZFSet.omega (Sets M) R := by
+  have hfar : IsFarOn ZFSet.omega (realsIn M) R := by
     refine ⟨fun A hA B hB h ↦ ?_, fun A hA B hB h ↦ ?_, fun A hA A' hA' B hB hs h ↦ ?_,
       fun A hA A' hA' B hB C hC he h h' ↦ ?_, fun A hA B hB h ↦ ?_⟩
     · exact (hRm hB hA).mpr ((key hs0 ind_self ho ho hA hB).1.1.resolve_left
@@ -281,7 +277,7 @@ private theorem exists_facts (h : SeqCompactPointsFullIn M) {p q : ZFSet.{u}}
     · obtain ⟨C, hC, hAC, D, hD, hd, hDB⟩ :=
         (key hs0 ind_self ho ho hA hB).1.2.2.2.2.resolve_left (hpq _ ((hRm hA hB).mp h))
       exact ⟨C, hC, (hRm hA hC).mpr hAC, D, hD, hd, (hRm hD hB).mpr hDB⟩
-  have hcomp : IsSeqCompactFamilyOn M ZFSet.omega (Sets M) R F := by
+  have hcomp : IsSeqCompactFamilyOn M ZFSet.omega (realsIn M) R F := by
     refine ⟨fun n hn ↦ ?_, fun s hs ↦ ?_⟩
     · obtain ⟨x, hx, hf⟩ := ((key hs0 (ind_of_set ho) ho (num_mem_sets hn) ho ho).2.2 ho).2.1 hn
       refine ⟨x, hx, fun A hA B hB hAB hnA hB' ↦ ?_⟩
@@ -306,10 +302,11 @@ private theorem exists_facts (h : SeqCompactPointsFullIn M) {p q : ZFSet.{u}}
   · obtain ⟨C, hC, D, hD, h1, h2, h3⟩ := ((key hs0 (ind_of_set hx) ho ho ho ho).2.2 hx).1
     exact (h C hC D hD ((hRm hC hD).mpr h1) ((hzm hC).mpr h2) ((hFm hx hD).mpr h3)).elim
   -- The pairs of the free sequence are the values of a function on `ω₁`.
-  let k := ZFSet.sep (fun x ↦ ∃ ξ ∈ aleph1In M, ∃ a ∈ Sets M, ∃ b ∈ Sets M, ZFSet.pair ξ a ∈ A ∧
+  let k := ZFSet.sep (fun x ↦ ∃ ξ ∈ aleph1In M, ∃ a ∈ realsIn M, ∃ b ∈ realsIn M,
+    ZFSet.pair ξ a ∈ A ∧
     ZFSet.pair ξ b ∈ B ∧ x = ZFSet.pair ξ (rel a b)) (ZFSet.prod (aleph1In M) p)
   have hk : k ∈ M := sep_mem_of_definable (by zfdef) (prod_mem h1 hp)
-  have hin {ξ a b : ZFSet.{u}} (hξ : ξ ∈ aleph1In M) (ha : a ∈ Sets M) (hb : b ∈ Sets M)
+  have hin {ξ a b : ZFSet.{u}} (hξ : ξ ∈ aleph1In M) (ha : a ∈ realsIn M) (hb : b ∈ realsIn M)
       (haA : ZFSet.pair ξ a ∈ A) (hbB : ZFSet.pair ξ b ∈ B) : rel a b ∈ p :=
     (hRm ha hb).mp (hAB ξ hξ a ha b hb haA hbB)
   have hkf : ZFSet.IsFunc (aleph1In M) p k := by
@@ -414,22 +411,22 @@ section Ensured
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {R F z U : ZFSet.{u}}
 
 private theorem set_of_num {A : ZFSet.{u}} {T : ZFSet.{u} → Prop} (hd : Definable1 M T)
-    (hT : A = ZFSet.sep T ZFSet.omega) : A ∈ Sets M :=
+    (hT : A = ZFSet.sep T ZFSet.omega) : A ∈ realsIn M :=
   (mem_powersetIn omega_mem).mpr (hT ▸ ⟨sep_mem_of_definable hd omega_mem, ZFSet.sep_subset⟩)
 
-private theorem union_mem_sets {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M) :
-    A ∪ B ∈ Sets M := (mem_powersetIn omega_mem).mpr
-  ⟨union_mem (trans sets_mem hA) (trans sets_mem hB), fun _ hx ↦
+private theorem union_mem_sets {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) :
+    A ∪ B ∈ realsIn M := (mem_powersetIn omega_mem).mpr
+  ⟨union_mem (trans realsIn_mem hA) (trans realsIn_mem hB), fun _ hx ↦
     (ZFSet.mem_union.mp hx).elim (mem_of_mem_sets hA) (mem_of_mem_sets hB)⟩
 
-private theorem inter_mem_sets {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M) :
-    ZFSet.sep (· ∈ B) A ∈ Sets M := (mem_powersetIn omega_mem).mpr
-  ⟨sep_mem_of_definable (by have := trans sets_mem hB; zfdef) (trans sets_mem hA),
+private theorem inter_mem_sets {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) :
+    ZFSet.sep (· ∈ B) A ∈ realsIn M := (mem_powersetIn omega_mem).mpr
+  ⟨sep_mem_of_definable (by have := trans realsIn_mem hB; zfdef) (trans realsIn_mem hA),
     fun _ hx ↦ mem_of_mem_sets hA (ZFSet.mem_sep.mp hx).1⟩
 
-private theorem compl_mem_sets {A : ZFSet.{u}} (hA : A ∈ Sets M) :
-    ZFSet.sep (· ∉ A) ZFSet.omega ∈ Sets M := (mem_powersetIn omega_mem).mpr
-  ⟨sep_mem_of_definable (by have := trans sets_mem hA; zfdef) omega_mem, ZFSet.sep_subset⟩
+private theorem compl_mem_sets {A : ZFSet.{u}} (hA : A ∈ realsIn M) :
+    ZFSet.sep (· ∉ A) ZFSet.omega ∈ realsIn M := (mem_powersetIn omega_mem).mpr
+  ⟨sep_mem_of_definable (by have := trans realsIn_mem hA; zfdef) omega_mem, ZFSet.sep_subset⟩
 
 /-- If a fact is true, then the property may be derived from it, and otherwise from its negation. -/
 private theorem ensured_or {e : ZFSet.{u}} (he : e ∈ Facts M) {Φ : ZFSet.{u} → ZFSet.{u} → Prop}
@@ -439,14 +436,14 @@ private theorem ensured_or {e : ZFSet.{u}} (he : e ∈ Facts M) {Φ : ZFSet.{u} 
   · exact (h heU).mono fun _ _ ↦ .inr
   · exact (Ensured.neg facts_mem he heU).mono fun _ _ ↦ .inl
 
-private theorem ensured_far (hR : IsFarOn ZFSet.omega (Sets M) R)
-    (hU : ∀ A ∈ Sets M, ∀ B ∈ Sets M, rel A B ∈ U ↔ ZFSet.pair A B ∈ R) {A A' B : ZFSet.{u}}
-    (hA : A ∈ Sets M) (hA' : A' ∈ Sets M) (hB : B ∈ Sets M) :
-    Ensured M (Facts M) U (FarReq (Sets M) A A' B) := by
+private theorem ensured_far (hR : IsFarOn ZFSet.omega (realsIn M) R)
+    (hU : ∀ A ∈ realsIn M, ∀ B ∈ realsIn M, rel A B ∈ U ↔ ZFSet.pair A B ∈ R) {A A' B : ZFSet.{u}}
+    (hA : A ∈ realsIn M) (hA' : A' ∈ realsIn M) (hB : B ∈ realsIn M) :
+    Ensured M (Facts M) U (FarReq (realsIn M) A A' B) := by
   have hE := facts_mem (M := M)
-  have hf {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M) : rel A B ∈ Facts M :=
+  have hf {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) : rel A B ∈ Facts M :=
     fact_mem 0 (ind_of_set hA) hB
-  have hp {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M) (h : ZFSet.pair A B ∈ R) :
+  have hp {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) (h : ZFSet.pair A B ∈ R) :
       Ensured M (Facts M) U fun p _ ↦ rel A B ∈ p := .pos hE (hf hA hB) ((hU A hA B hB).mpr h)
   refine .and hE (ensured_or (hf hA hB) fun h ↦ ?_) (.and hE (ensured_or (hf hA hB) fun h ↦ ?_)
     (.and hE ?_ (.and hE (ensured_or (hf hA hB) fun h ↦ ensured_or (hf hA' hB) fun h' ↦ ?_)
@@ -463,13 +460,13 @@ private theorem ensured_far (hR : IsFarOn ZFSet.omega (Sets M) R)
   · obtain ⟨C, hC, hAC, D, hD, hd, hDB⟩ := hR.2.2.2.2 A hA B hB ((hU A hA B hB).mp h)
     exact ((hp hA hC hAC).and hE (hp hD hB hDB)).mono fun _ _ h ↦ ⟨C, hC, h.1, D, hD, hd, h.2⟩
 
-private theorem ensured_ultra {V : ZFSet.{u} → Prop} (hV : IsUltraOn ZFSet.omega (Sets M) V)
-    {y : ZFSet.{u}} (hy : y ∈ Inds M) (hU : ∀ A ∈ Sets M, fam y A ∈ U ↔ V A) {A A' : ZFSet.{u}}
-    (hA : A ∈ Sets M) (hA' : A' ∈ Sets M) :
-    Ensured M (Facts M) U (UltraReq (Sets M) y A A') := by
+private theorem ensured_ultra {V : ZFSet.{u} → Prop} (hV : IsUltraOn ZFSet.omega (realsIn M) V)
+    {y : ZFSet.{u}} (hy : y ∈ Inds M) (hU : ∀ A ∈ realsIn M, fam y A ∈ U ↔ V A) {A A' : ZFSet.{u}}
+    (hA : A ∈ realsIn M) (hA' : A' ∈ realsIn M) :
+    Ensured M (Facts M) U (UltraReq (realsIn M) y A A') := by
   have hE := facts_mem (M := M)
-  have hf {A : ZFSet.{u}} (hA : A ∈ Sets M) : fam y A ∈ Facts M := fact_mem 1 hy hA
-  have hp {A : ZFSet.{u}} (hA : A ∈ Sets M) (h : V A) :
+  have hf {A : ZFSet.{u}} (hA : A ∈ realsIn M) : fam y A ∈ Facts M := fact_mem 1 hy hA
+  have hp {A : ZFSet.{u}} (hA : A ∈ realsIn M) (h : V A) :
       Ensured M (Facts M) U fun p _ ↦ fam y A ∈ p := .pos hE (hf hA) ((hU A hA).mpr h)
   refine .and hE ?_ (.and hE (ensured_or (hf hA) fun h ↦ ensured_or (hf hA') fun h' ↦ ?_) ?_)
   · by_cases hs : A ⊆ A'
@@ -490,25 +487,26 @@ private theorem ensured_ultra {V : ZFSet.{u} → Prop} (hV : IsUltraOn ZFSet.ome
         (hp hC (hi.mpr h))).mono fun _ _ h ↦ ⟨_, hC, hc, .inr h⟩
 
 private theorem ensured_point (hc : IsSeqCompactFamilyOn {s | s ∈ Seqs M} ZFSet.omega
-    (Sets M) R F) (hno : ¬ IsPointOn (Sets M) R F z)
-    (hU : ∀ e ∈ Facts M, e ∈ U ↔ Holds (Sets M) (Seqs M) R F z e) {s y b n A B : ZFSet.{u}}
-    (hs : s ∈ Seqs M) (hy : y ∈ Sets M) (hb : b ∈ Sets M) (hn : n ∈ Sets M) (hA : A ∈ Sets M)
-    (hB : B ∈ Sets M) : Ensured M (Facts M) U (PointReq (Sets M) s y b n A B) := by
+    (realsIn M) R F) (hno : ¬ IsPointOn (realsIn M) R F z)
+    (hU : ∀ e ∈ Facts M, e ∈ U ↔ Holds (realsIn M) (Seqs M) R F z e) {s y b n A B : ZFSet.{u}}
+    (hs : s ∈ Seqs M) (hy : y ∈ realsIn M) (hb : b ∈ realsIn M) (hn : n ∈ realsIn M)
+    (hA : A ∈ realsIn M)
+    (hB : B ∈ realsIn M) : Ensured M (Facts M) U (PointReq (realsIn M) s y b n A B) := by
   have hE := facts_mem (M := M)
-  have hr {A B : ZFSet.{u}} (hA : A ∈ Sets M) (hB : B ∈ Sets M) :
+  have hr {A B : ZFSet.{u}} (hA : A ∈ realsIn M) (hB : B ∈ realsIn M) :
       rel A B ∈ Facts M ∧ (rel A B ∈ U ↔ ZFSet.pair A B ∈ R) :=
     have h := fact_mem 0 (ind_of_set hA) hB
     ⟨h, (hU _ h).trans (holds_rel hA hB)⟩
-  have hf {y A : ZFSet.{u}} (hy : y ∈ Sets M) (hA : A ∈ Sets M) :
+  have hf {y A : ZFSet.{u}} (hy : y ∈ realsIn M) (hA : A ∈ realsIn M) :
       fam y A ∈ Facts M ∧ (fam y A ∈ U ↔ ZFSet.pair y A ∈ F) :=
     have h := fact_mem 1 (ind_of_set hy) hA
     ⟨h, (hU _ h).trans (holds_fam hy hA)⟩
-  have hx {n x : ZFSet.{u}} (hn : n ∈ Sets M) (hx : x ∈ Sets M) :
-      fix n x ∈ Facts M ∧ (fix n x ∈ U ↔ Fixes (Sets M) R F n x) :=
+  have hx {n x : ZFSet.{u}} (hn : n ∈ realsIn M) (hx : x ∈ realsIn M) :
+      fix n x ∈ Facts M ∧ (fix n x ∈ U ↔ Fixes (realsIn M) R F n x) :=
     have h := fact_mem 2 (ind_of_set hn) hx
     ⟨h, (hU _ h).trans (holds_fix hn hx)⟩
-  have hl {b x : ZFSet.{u}} (hb : b ∈ Sets M) (hx : x ∈ Sets M) :
-      lim s b x ∈ Facts M ∧ (lim s b x ∈ U ↔ Tends (Sets M) R F s b x) :=
+  have hl {b x : ZFSet.{u}} (hb : b ∈ realsIn M) (hx : x ∈ realsIn M) :
+      lim s b x ∈ Facts M ∧ (lim s b x ∈ U ↔ Tends (realsIn M) R F s b x) :=
     have h := lim_mem hs hb hx
     ⟨h, (hU _ h).trans (holds_lim hs hb hx)⟩
   refine .and hE ?_ (.and hE ?_ (.and hE (ensured_or (hx hn hy).1 fun h ↦ ?_) (.and hE ?_
@@ -535,13 +533,13 @@ private theorem ensured_point (hc : IsSeqCompactFamilyOn {s | s ∈ Seqs M} ZFSe
       fun _ _ h ↦ ⟨c, hc', hcu, x, hx', h⟩
   · obtain ⟨k, hk, h3⟩ := (hl hb hy).2.mp h A hA B hB ((hr hA hB).2.mp h') ((hf hy hA).2.mp h'')
     have hw : ZFSet.omega.{u} ∈ M := omega_mem
-    have hP := sets_mem (M := M)
+    have hP := realsIn_mem (V := M)
     have hkM := trans hw hk
     have hbM := trans hP hb
     have hBM := trans hP hB
     have hsM := trans seqs_mem hs
     have n1 := zfNat_mem (M := M) 1
-    refine (Ensured.neg_set hE (b := ZFSet.sep (fun e ↦ ∃ m ∈ b, k ∈ m ∧ ∃ t ∈ Sets M,
+    refine (Ensured.neg_set hE (b := ZFSet.sep (fun e ↦ ∃ m ∈ b, k ∈ m ∧ ∃ t ∈ realsIn M,
       (∀ l ∈ ZFSet.omega.{u}, l ∈ t ↔ ZFSet.pair m l ∈ s) ∧ e = fam t B) (Facts M))
       ((mem_powersetIn hE).mpr ⟨sep_mem_of_definable (by zfdef) hE, ZFSet.sep_subset⟩) ?_).mono
         fun p q h ↦ ⟨k, hk, fun m hm hkm t ht hts ↦ h (ZFSet.mem_sep.mpr
@@ -565,13 +563,13 @@ theorem SeqCompactPointsFullIn.collapseAleph2 (h : SeqCompactPointsFullIn M.carr
   refine or_iff_not_imp_left.mpr fun hno ↦ ?_
   have hN := collapseAleph2_noNewAleph1Sequences M hA hG
   let N := (M.extend (collapseAleph2Poset M.carrier A hA) hG).carrier
-  have hPN : Sets N = Sets M.carrier := hN.powersetIn_omega_eq
+  have hPN : realsIn N = realsIn M.carrier := hN.powersetIn_omega_eq
   rw [show powersetIn (M.extend (collapseAleph2Poset M.carrier A hA) hG).carrier ZFSet.omega =
-    Sets M.carrier from hPN] at hfar hFu hFc hzu hno ⊢
+    realsIn M.carrier from hPN] at hfar hFu hFc hzu hno ⊢
   have hE := facts_mem (M := M.carrier)
-  have hd : Definable1 N (Holds (Sets M.carrier) (Seqs M.carrier) R F z) := by
+  have hd : Definable1 N (Holds (realsIn M.carrier) (Seqs M.carrier) R F z) := by
     have hw : ZFSet.omega.{u} ∈ N := omega_mem
-    have hP := hN.subset (sets_mem (M := M.carrier))
+    have hP := hN.subset (realsIn_mem (V := M.carrier))
     have hS := hN.subset (seqs_mem (M := M.carrier))
     have n0 := zfNat_mem (M := N) 0
     have n1 := zfNat_mem (M := N) 1
@@ -580,8 +578,8 @@ theorem SeqCompactPointsFullIn.collapseAleph2 (h : SeqCompactPointsFullIn M.carr
     unfold Holds Fixes Tends
     zfdef
   obtain ⟨U, hUM, hUm, hUH⟩ : ∃ U ∈ N, (∀ e ∈ Facts M.carrier, e ∈ U ↔
-      Holds (Sets M.carrier) (Seqs M.carrier) R F z e) ∧
-        ∀ e ∈ U, Holds (Sets M.carrier) (Seqs M.carrier) R F z e :=
+      Holds (realsIn M.carrier) (Seqs M.carrier) R F z e) ∧
+        ∀ e ∈ U, Holds (realsIn M.carrier) (Seqs M.carrier) R F z e :=
     ⟨ZFSet.sep _ (Facts M.carrier), sep_mem_of_definable hd (hN.subset hE),
       fun e he ↦ ZFSet.mem_sep.trans (and_iff_right he), fun e he ↦ (ZFSet.mem_sep.mp he).2⟩
   obtain ⟨Y, -, hYU, A', hA', B', hB', hAB, hfree⟩ := collapseAleph2_structure M hA hG hE reqs_mem
@@ -594,15 +592,15 @@ theorem SeqCompactPointsFullIn.collapseAleph2 (h : SeqCompactPointsFullIn M.carr
       obtain ⟨A, hA, B, hB, rfl⟩ := ZFSet.mem_prod.mp hw
       have h1 := ensured_far hfar (fun A hA B hB ↦ (hUm _ (fact_mem 0 (ind_of_set hA) hB)).trans
         (holds_rel hA hB)) hA hA' hB
-      have h2 : Ensured M.carrier (Facts M.carrier) U (UltraReq (Sets M.carrier) y A A') := by
+      have h2 : Ensured M.carrier (Facts M.carrier) U (UltraReq (realsIn M.carrier) y A A') := by
         rcases ZFSet.mem_insert_iff.mp hy with rfl | hy'
         · exact ensured_ultra hzu hy (fun A hA ↦ (hUm _ (fact_mem 1 hy hA)).trans
             (holds_pt hA)) hA hA'
         · exact ensured_ultra (hFu y hy') hy (fun A hA ↦ (hUm _ (fact_mem 1 hy hA)).trans
             (holds_fam hy' hA)) hA hA'
-      have h3 : Ensured M.carrier (Facts M.carrier) U fun p q ↦ y ∈ Sets M.carrier →
-          PointReq (Sets M.carrier) s y b A' A B p q := by
-        by_cases hy' : y ∈ Sets M.carrier
+      have h3 : Ensured M.carrier (Facts M.carrier) U fun p q ↦ y ∈ realsIn M.carrier →
+          PointReq (realsIn M.carrier) s y b A' A B p q := by
+        by_cases hy' : y ∈ realsIn M.carrier
         · exact (ensured_point ⟨hFc.1, fun s hs ↦ hFc.2 s (hN.subset (trans seqs_mem hs))⟩ hno hUm
             hs hy' hb hA' hA hB).mono fun _ _ h _ ↦ h
         · exact .of_true hE fun _ _ h ↦ (hy' h).elim
@@ -613,10 +611,11 @@ theorem SeqCompactPointsFullIn.collapseAleph2 (h : SeqCompactPointsFullIn M.carr
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h6
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h7
       exact h
-  have hP := sets_mem (M := M.carrier)
+  have hP := realsIn_mem (V := M.carrier)
   obtain ⟨hAM, hAf⟩ := (mem_funsIn aleph1In_mem hP).mp hA'
   obtain ⟨hBM, hBf⟩ := (mem_funsIn aleph1In_mem hP).mp hB'
-  have hf : IsFreeSequenceOn M.carrier (aleph1In M.carrier) (Sets M.carrier) ZFSet.omega R A' B' :=
+  have hf : IsFreeSequenceOn M.carrier (aleph1In M.carrier) (realsIn M.carrier) ZFSet.omega R A'
+    B' :=
     ⟨hAf, hBf, fun ξ hξ a ha b hb h h' ↦ (holds_rel ha hb).mp
       (hUH _ (hYU (hAB ξ hξ a ha b hb h h'))), hfree⟩
   rw [hN.aleph1In_eq]

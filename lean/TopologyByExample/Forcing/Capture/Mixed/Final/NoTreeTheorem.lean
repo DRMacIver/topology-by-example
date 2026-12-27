@@ -72,19 +72,20 @@ private theorem cover_pair_antichain_supports {hP : PowerBase M} (sd : SourceDat
     (hF_sz : ∀ t ∈ ((sd.toSource.layout hg).pat (sd.toSource.index hg ha)).P,
       apply F t ⊆ aleph2In M.carrier \ a ∧ IsCountableIn (M.extend _ hg).carrier (apply F t))
     (hA₀pair : IsPairAntichain
-      (later (W := (((sd.toSource.layout hg).world hH_a).extend _ hJ_a).carrier)
+      (ForcingPoset.over (W := (((sd.toSource.layout hg).world hH_a).extend _ hJ_a).carrier)
         ((sd.toSource.layout hg).patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem)) T A₀)
     (hA₀unc : ¬ IsCountableIn
       (((sd.toSource.layout hg).world hH_a).extend _ hJ_a).carrier (dom A₀)) :
     let U_a := ((sd.toSource.layout hg).world hH_a).extend _ hJ_a
-    let P_a := later (W := U_a.carrier) ((sd.toSource.layout hg).patternsAt hH_a)
+    let P_a := ForcingPoset.over (W := U_a.carrier) ((sd.toSource.layout hg).patternsAt hH_a)
       (subset_genericExtension _ hJ_a.one_mem)
     ∃ A₁ ∈ U_a.carrier, ∃ C ∈ M.carrier, IsPairAntichain P_a T A₁ ∧
       ¬ IsCountableIn U_a.carrier (dom A₁) ∧ C ⊆ aleph2In M.carrier \ a ∧
       HasInjectionIn M.carrier C (aleph1In M.carrier) ∧
       (∀ x ∈ T, ∀ t ∈ P_a.P, ZFSet.pair x t ∈ A₁ → apply F t ⊆ C) := by
   let L₁ := sd.toSource.layout hg; let U_a := (L₁.world hH_a).extend _ hJ_a
-  let P_a := later (W := U_a.carrier) (L₁.patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem)
+  let P_a := ForcingPoset.over (W :=
+    U_a.carrier) (L₁.patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem)
   let : TransitiveModel U_a.carrier := U_a.model
   have hsub_NU : (M.extend _ hg).carrier ⊆ U_a.carrier := fun _ hx ↦
     subset_genericExtension _ hJ_a.one_mem (subset_genericExtension _ hH_a.one_mem hx)
@@ -300,12 +301,12 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
     (hA₁U : A₁ ∈ (((sd.toSource.layout hg).world hH_a).extend
       ((sd.toSource.layout hg).order hH_a) hJ_a).carrier)
     (hA₁pair : IsPairAntichain
-      (later (W := (((sd.toSource.layout hg).world hH_a).extend
+      (ForcingPoset.over (W := (((sd.toSource.layout hg).world hH_a).extend
         ((sd.toSource.layout hg).order hH_a) hJ_a).carrier)
         ((sd.toSource.layout hg).patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem)) T A₁)
     (hA₁unc : ¬ IsCountableIn (((sd.toSource.layout hg).world hH_a).extend
       ((sd.toSource.layout hg).order hH_a) hJ_a).carrier (dom A₁))
-    (hA₁sub : ∀ x ∈ T, ∀ t ∈ (later (W := (((sd.toSource.layout hg).world hH_a).extend
+    (hA₁sub : ∀ x ∈ T, ∀ t ∈ (ForcingPoset.over (W := (((sd.toSource.layout hg).world hH_a).extend
         ((sd.toSource.layout hg).order hH_a) hJ_a).carrier)
       ((sd.toSource.layout hg).patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem)).P,
       ZFSet.pair x t ∈ A₁ → apply F t ⊆ C) :
@@ -324,7 +325,8 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
   let hκδ' := sd.toSource.last hg'; let haδ := sd.toSource.index hg haκ
   let haδ' := sd.toSource.index hg' haκ; let ha_sub := isOrdinal_aleph2In.subset_of_mem haκ
   let U_a := (L₁.world hH_a).extend (L₁.order hH_a) hJ_a
-  let P_a := later (W := U_a.carrier) (L₁.patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem)
+  let P_a := ForcingPoset.over (W :=
+    U_a.carrier) (L₁.patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem)
   have hhor_a_rec := (hsame.records a subset_rfl haδ haδ').1
   have hH_a' : IsGeneric (L₂.hor haδ') H_a := generic_of_record_eq hsame.world hhor_a_rec hH_a
   obtain ⟨gf, hgfW', hgf_mem, hgf_refl⟩ := hdisc H_a hH_a'
@@ -334,10 +336,12 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
   have hsub_WU : (L₂.world hH_a').carrier ⊆ U_a.carrier := fun _ hx ↦
     subset_genericExtension (L₁.order hH_a) hJ_a.one_mem (hW_a_eq ▸ hx)
   obtain ⟨A', hA'U, hA'pair, hA'unc⟩ := push_pair_antichain (U := U_a) (P := P_a)
-    (Q := later (W := U_a.carrier) Q_a hsub_WU) hTUa hA₁U (hsub_WU hgfW') hA₁pair hA₁unc hA₁sub
+    (Q := ForcingPoset.over (W := U_a.carrier) Q_a hsub_WU) hTUa hA₁U (hsub_WU hgfW') hA₁pair hA₁unc
+    hA₁sub
     (fun t ht hs ↦ hgf_mem t ht hs) (fun t ht hs u hu hsu hc ↦ hgf_refl t ht hs u hu hsu hc)
   obtain ⟨X₂, hX₂⟩ := sd.guided hg'
-  have hPa'_ccc : HasCCC U_a.carrier (later (W := U_a.carrier) (L₂.patternsAt hH_a') hsub_WU) := by
+  have hPa'_ccc : HasCCC U_a.carrier (ForcingPoset.over (W :=
+    U_a.carrier) (L₂.patternsAt hH_a') hsub_WU) := by
     have hrec := (hsame.records a subset_rfl haδ haδ').2
     have hP := (ZFSet.pair_inj.mp hrec).1
     have hl := (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp hrec).2).1
@@ -348,16 +352,16 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
   have hQ_ccc := (prodInl _ _).hasCCC
     (hX₂.controls haδ' hκδ' ha_sub hH_a' U_a.carrier hsub_WU hPa'_ccc)
   obtain ⟨H_t, hH_t, B, hBUt, hBT, hBanti, hBunc_t⟩ := exists_tail_uncountable_antichain U_a
-    (later (W := U_a.carrier) Q_a hsub_WU) hQ_ccc hT_Ua hTUa hA'U hA'pair hA'unc
+    (ForcingPoset.over (W := U_a.carrier) Q_a hsub_WU) hQ_ccc hT_Ua hTUa hA'U hA'pair hA'unc
   obtain ⟨hH_t_W, hJ_old, hU_comm⟩ := Product.commute
-    (Q := later (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hJ_a hH_t
+    (Q := ForcingPoset.over (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hJ_a hH_t
   have hcastG : ∀ {Na Nb : CTM.{u}} (hN : Na.carrier = Nb.carrier)
       {P₁ : ForcingPoset Na.carrier} {P₂ : ForcingPoset Nb.carrier}
       (hr : record P₁ = record P₂) {H : Set ZFSet.{u}}, IsGeneric P₁ H → IsGeneric P₂ H := by
     rintro ⟨_, _⟩ ⟨_, _⟩ hN _ _ hr _ hG; dsimp only at hN; subst hN; exact record_inj hr ▸ hG
   have hcastLater : ∀ {Va Vb : Set ZFSet.{u}} [TransitiveModel Va] [TransitiveModel Vb]
       (hN : Va = Vb) (Q : ForcingPoset Va) (hs : Va ⊆ Vb) {H : Set ZFSet.{u}},
-      IsGeneric (later Q hs) H → IsGeneric Q H := by
+      IsGeneric (Q.over hs) H → IsGeneric Q H := by
     intro Va Vb _ _ hN Q hs H hG; subst hN; cases Q; exact hG
   have hH_t_W' : IsGeneric Q_a H_t := hcastLater hW_a_eq Q_a hW_a_eq.subset hH_t_W
   obtain ⟨hH_κ', hH_part_eq⟩ := generic_of_quotient (L₂.cut haδ' hκδ' ha_sub) hH_a' hH_t_W'
@@ -365,11 +369,11 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
     (congrArg CTM.carrier (extend_quotient (L₂.cut haδ' hκδ' ha_sub) hH_a' hH_t_W' hH_κ')).symm
   have hceLater : ∀ {Va Vb : Set ZFSet.{u}} [TransitiveModel Va] [TransitiveModel Vb]
       (hN : Va = Vb) (Q : ForcingPoset Va) (hs : Va ⊆ Vb) (H : Set ZFSet.{u}),
-      genericExtension Va Q.P H = genericExtension Vb (later Q hs).P H := by
+      genericExtension Va Q.P H = genericExtension Vb (Q.over hs).P H := by
     intro Va Vb _ _ hN Q hs H; subst hN; cases Q; rfl
   have hW_κ'_eq : (L₂.world hH_κ').carrier =
       ((L₁.world hH_a).extend
-        (later (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hH_t_W).carrier :=
+        (ForcingPoset.over (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hH_t_W).carrier :=
     hQ_ext_eq.trans (hceLater hW_a_eq Q_a hW_a_eq.subset H_t)
   have hord_eq_g : ∀ {S₁ S₂ : Set ZFSet.{u}} (he : S₁ = S₂) (g₁ : IsGeneric (L₂.hor haδ') S₁)
       (g₂ : IsGeneric (L₂.hor haδ') S₂), record (L₂.order g₁) = record (L₂.order g₂) := by
@@ -383,19 +387,19 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
     (isOrdinal_aleph2In.subset_of_mem haκ)
   have hJ_old' : IsGeneric (L₂.old hH_κ' haδ' ha_sub) J_a :=
     hcastG (Na := (L₁.world hH_a).extend
-        (later (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hH_t_W)
+        (ForcingPoset.over (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hH_t_W)
       (Nb := L₂.world hH_κ') hW_κ'_eq.symm
-      (P₁ := later (W := ((L₁.world hH_a).extend
-        (later (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hH_t_W).carrier)
+      (P₁ := ForcingPoset.over (W := ((L₁.world hH_a).extend
+        (ForcingPoset.over (W := (L₁.world hH_a).carrier) Q_a hW_a_eq.subset) hH_t_W).carrier)
         (L₁.order hH_a) (subset_genericExtension _ hH_t_W.one_mem))
       (P₂ := L₂.old hH_κ' haδ' ha_sub)
       (by have : ∀ {Va Vb : Set ZFSet.{u}} [TransitiveModel Va] [TransitiveModel Vb]
-            (P : ForcingPoset Va) (hs : Va ⊆ Vb), record (later P hs) = record P := by
+            (P : ForcingPoset Va) (hs : Va ⊆ Vb), record (P.over hs) = record P := by
             intro _ _ _ _ P _; cases P; rfl
           exact (this (L₁.order hH_a) _).trans hord_old_a_rec) hJ_old
   obtain ⟨J_κ', hJ_κ', hJ_part_eq⟩ := exists_generic_extending_cut (L₂.world hH_κ') hord_cut_a'
     hJ_old'
-  have hsub_Ut_Uκ' : (U_a.extend (later (W := U_a.carrier) Q_a hsub_WU) hH_t).carrier ⊆
+  have hsub_Ut_Uκ' : (U_a.extend (ForcingPoset.over (W := U_a.carrier) Q_a hsub_WU) hH_t).carrier ⊆
       ((L₂.world hH_κ').extend (L₂.order hH_κ') hJ_κ').carrier := fun x hx ↦ by
     obtain ⟨σ, hσ, hσN, rfl⟩ := hU_comm ▸ hx
     exact hord_cut_a'.extension J_κ' ⟨σ, hW_κ'_eq.symm ▸ hσ,
@@ -1045,7 +1049,8 @@ theorem no_binary_souslin_tree_final {hP : PowerBase M} (sd : SourceData hP) {G 
     (isOrdinal_aleph2In.subset_of_mem haκ)
   have hJ_a := generic_of_later (L₁.old_eq hH_κ haδ ha_sub) (hord_cut_a.generic hJ_κ)
   let U_a := (L₁.world hH_a).extend _ hJ_a
-  let P_a := later (W := U_a.carrier) (L₁.patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem)
+  let P_a := ForcingPoset.over (W :=
+    U_a.carrier) (L₁.patternsAt hH_a) (subset_genericExtension _ hJ_a.one_mem)
   by_cases hmark : T ∈ CaptureMarks.targets P_a
   · exact case_marked_destroys sd hg hX₁ hH_κ hJ_κ haκ hT (fun _ ↦ hmark)
   · have h1_Wa := (ccc_aleph1In_eq _ _ ((sd.chainAt hg).hor_ccc haδ) hH_a).trans

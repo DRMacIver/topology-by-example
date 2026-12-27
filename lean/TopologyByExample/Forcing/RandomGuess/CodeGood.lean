@@ -369,7 +369,7 @@ theorem StageAt.exists_step (hRe : ∀ j, e' j → ∀ F, natSet F ∈ P → Rq 
         obtain ⟨r, rfl⟩ := h5
         rwa [List.getElem?_append_left h14] at hv
       obtain ⟨v', w', -, hv', -⟩ := h8
-      have h16 := hcF.length_term (hcF.tree u v' (h7 v' hv')).1 hv
+      have h16 := hcF.length_get (hcF.tree u v' (h7 v' hv')).1 hv
       refine hcs.sub v ((htw i).1.term hn h15) ?_
       rw [h16]
       exact hn.trans (le_len n).le

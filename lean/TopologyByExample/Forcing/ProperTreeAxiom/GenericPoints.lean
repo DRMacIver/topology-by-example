@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.ProperTreeAxiom.SettlePoints
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 import TopologyByExample.Forcing.CompactPoints.ClosedTower
 import TopologyByExample.Forcing.Model.DependentChoice
@@ -48,7 +49,7 @@ longer node such that a condition in `H` is in the closure of a countable set of
 
 /-- The point `j` contains a set which is far from `X`. -/
 @[expose] def OffPt (V : Set ZFSet.{u}) [TransitiveModel V] (R k X j : ZFSet.{u}) : Prop :=
-  ∃ E ∈ reals V, Far R X E ∧ In k j E
+  ∃ E ∈ realsIn V, Far R X E ∧ In k j E
 
 namespace TreeGround
 
@@ -64,7 +65,7 @@ theorem definable_adh_of_subset {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M
     Definable2 N fun c ξ ↦ Adh M.carrier R k c (In k ξ) := by
   have h1 := hMN hR
   have h2 := hMN hk
-  have h3 := hMN (reals_mem (V := M.carrier))
+  have h3 := hMN (realsIn_mem (V := M.carrier))
   unfold Adh In Far
   zfdef
 
@@ -285,17 +286,17 @@ include hG in
 /-- **Neighbourhoods.** If no point has the same place as `z`, then there are functions `X`, `B` and
 `C` in the extension such that the point `j` is off `X j`, the complement of `X j` is far from
 `C j`, and all points in the closure of the member `B j` of the generic filter contain `C j`. -/
-theorem exists_nbhds (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ reals M.carrier,
+theorem exists_nbhds (hz : ∀ j ∈ I, ∃ A ∈ realsIn M.carrier, ∃ a ∈ realsIn M.carrier,
       Far R A a ∧ In k j A ∧ a ∈ z) (hH : ∀ q, q ∈ H ↔ q ∈ G)
     (hHN : H ∈ (M.extend _ hG).carrier) :
     ∃ X ∈ (M.extend _ hG).carrier, ∃ B ∈ (M.extend _ hG).carrier, ∃ C ∈ (M.extend _ hG).carrier,
-      ZFSet.IsFunc I (reals M.carrier) X ∧ ZFSet.IsFunc I H B ∧
-        ZFSet.IsFunc I (reals M.carrier) C ∧ ∀ j ∈ I, OffPt M.carrier R k (apply X j) j ∧
+      ZFSet.IsFunc I (realsIn M.carrier) X ∧ ZFSet.IsFunc I H B ∧
+        ZFSet.IsFunc I (realsIn M.carrier) C ∧ ∀ j ∈ I, OffPt M.carrier R k (apply X j) j ∧
           Far R (co (apply X j)) (apply C j) ∧
             ∀ i ∈ I, Adh M.carrier R k (apply B j) (In k i) → In k i (apply C j) := by
   let N := (M.extend _ hG).carrier
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have hr := reals_mem (V := M.carrier)
+  have hr := realsIn_mem (V := M.carrier)
   have hI := S.fam.idx_mem
   have hR := S.fam.rel_mem
   have hk := S.fam.filt_mem
@@ -315,10 +316,11 @@ theorem exists_nbhds (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ rea
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (M := N) (hsub hI)
     (prod_mem hHN (hsub hprod)) (hdef hsub) fun j hj ↦ by
       have hjM := TransitiveModel.trans hI hj
-      let D := ZFSet.sep (fun q ↦ ∃ p ∈ ZFSet.prod (reals M.carrier) (reals M.carrier),
+      let D := ZFSet.sep (fun q ↦ ∃ p ∈ ZFSet.prod (realsIn M.carrier) (realsIn M.carrier),
         OffPt M.carrier R k (fst p) j ∧ Far R (co (fst p)) (snd p) ∧
           ∀ i ∈ I, Adh M.carrier R k q (In k i) → In k i (snd p)) (closers M.carrier I R k z)
-      have hDd : Definable1 M.carrier fun q ↦ ∃ p ∈ ZFSet.prod (reals M.carrier) (reals M.carrier),
+      have hDd : Definable1 M.carrier fun q ↦
+        ∃ p ∈ ZFSet.prod (realsIn M.carrier) (realsIn M.carrier),
           OffPt M.carrier R k (fst p) j ∧ Far R (co (fst p)) (snd p) ∧
             ∀ i ∈ I, Adh M.carrier R k q (In k i) → In k i (snd p) := by
         refine .bex' (.const hprod) ((((hdef fun _ h ↦ h).app (.const hjM)
@@ -343,7 +345,7 @@ theorem exists_nbhds (hz : ∀ j ∈ I, ∃ A ∈ reals M.carrier, ∃ a ∈ rea
       refine ⟨ZFSet.pair q p, ZFSet.pair_mem_prod.mpr ⟨(hH q).mpr hq, hp⟩, ?_⟩
       rwa [fst_pair, snd_pair]
   have hm {j : ZFSet.{u}} (hj : j ∈ I) : fst (apply F j) ∈ H ∧
-      fst (snd (apply F j)) ∈ reals M.carrier ∧ snd (snd (apply F j)) ∈ reals M.carrier := by
+      fst (snd (apply F j)) ∈ realsIn M.carrier ∧ snd (snd (apply F j)) ∈ realsIn M.carrier := by
     obtain ⟨q, hq, p, hp, he⟩ := ZFSet.mem_prod.mp (apply_mem_codomain hFf hj)
     obtain ⟨X, hX, C, hC, rfl⟩ := ZFSet.mem_prod.mp hp
     rw [he]

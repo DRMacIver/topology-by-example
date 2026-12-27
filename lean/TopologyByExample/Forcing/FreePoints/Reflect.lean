@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PointFamilies.Internal
 public import TopologyByExample.Forcing.FreePoints.Traces
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -30,11 +31,8 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel ProperIteration StageReflect MillerReflect
 
-/-- The square of `ω`. -/
-private noncomputable abbrev Z : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
-
 /-- The set `v` consists of the pairs `p` such that `(k, p)` belongs to `x`. -/
-private def Slice (x k v : ZFSet.{u}) : Prop := ∀ p ∈ Z, p ∈ v ↔ ZFSet.pair k p ∈ x
+private def Slice (x k v : ZFSet.{u}) : Prop := ∀ p ∈ natPairs, p ∈ v ↔ ZFSet.pair k p ∈ x
 
 /-- The set `A` is the row of `v` with number `i`. -/
 private def IsRow (v i A : ZFSet.{u}) : Prop :=
@@ -59,10 +57,8 @@ section
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {T F P : ZFSet.{u}}
   {W W' : ZFSet.{u} → ZFSet.{u} → Prop}
 
-private theorem square_mem : Z ∈ N := prod_mem omega_mem omega_mem
-
 private theorem slice_def : Definable3 N Slice := by
-  have h := square_mem (N := N)
+  have h := natPairs_mem (V := N)
   unfold Slice
   zfdef
 
@@ -84,7 +80,7 @@ private theorem test₄_def (hT : T ∈ N) (hF : F ∈ N) (hP : P ∈ N) (hW : D
   zfdef [h, hW]
 
 omit [TransitiveModel N] in
-private theorem slice_unique {x k v v' : ZFSet.{u}} (hv : v ⊆ Z) (hv' : v' ⊆ Z)
+private theorem slice_unique {x k v v' : ZFSet.{u}} (hv : v ⊆ natPairs) (hv' : v' ⊆ natPairs)
     (h : Slice x k v) (h' : Slice x k v') : v = v' :=
   ZFSet.ext fun p ↦ ⟨fun hp ↦ (h' p (hv hp)).mpr ((h p (hv hp)).mp hp),
     fun hp ↦ (h p (hv' hp)).mpr ((h' p (hv' hp)).mp hp)⟩
@@ -111,7 +107,7 @@ private theorem exists_tests (hT : T ∈ N) (hF : F ∈ N) (h : IsPointFamilyIn 
     {κ : ZFSet.{u}} (hκ : ∃ β, β ∈ κ) (hW : ∀ t ∈ T, ∃ β ∈ κ, W t β)
     (hW' : ∀ A ∈ F, ∃ β ∈ κ, W' A β) (x : ZFSet.{u}) (hx : x ∈ N) :
     (∃ β ∈ κ, Test₂ T W x β) ∧ (∃ β ∈ κ, Test₃ T F W' x β) ∧
-      ∃ β ∈ κ, Test₄ T F (powersetIn N Z) W x β := by
+      ∃ β ∈ κ, Test₄ T F (powersetIn N natPairs) W x β := by
   obtain ⟨β₀, hβ₀⟩ := hκ
   have hsd {x : ZFSet.{u}} (hx : x ∈ N) : Definable2 N (Slice x) := by
     have h := slice_def (N := N)
@@ -135,9 +131,9 @@ private theorem exists_tests (hT : T ∈ N) (hF : F ∈ N) (h : IsPointFamilyIn 
       obtain rfl := slice_unique (h.subset v hv) (h.subset v' hv') hxv hxv'
       exact ⟨n, hn, A, hA, hw, hs⟩
     · exact ⟨β₀, hβ₀, fun v hv h ↦ (hc ⟨v, hv, h⟩).elim⟩
-  · by_cases hc : ∃ v ∈ powersetIn N Z, Slice x ∅ v ∧ ∀ i ∈ ZFSet.omega, ∃ A ∈ F, IsRow v i A
+  · by_cases hc : ∃ v ∈ powersetIn N natPairs, Slice x ∅ v ∧ ∀ i ∈ ZFSet.omega, ∃ A ∈ F, IsRow v i A
     · obtain ⟨v, hv, hxv, hr⟩ := hc
-      obtain ⟨hvN, hvZ⟩ := (mem_powersetIn square_mem).mp hv
+      obtain ⟨hvN, hvZ⟩ := (mem_powersetIn natPairs_mem).mp hv
       have hd : Definable2 N (IsRow v) := by
         unfold IsRow
         zfdef
@@ -146,7 +142,7 @@ private theorem exists_tests (hT : T ∈ N) (hF : F ∈ N) (h : IsPointFamilyIn 
           row_unique (h.subset_omega b hb) (h.subset_omega b' hb'))
       obtain ⟨β, hβ, hw⟩ := hW t ht
       refine ⟨β, hβ, fun v' hv' hxv' _ ↦ ⟨t, ht, hw, fun i hi A hA hiA ↦ ?_⟩⟩
-      obtain rfl := slice_unique hvZ ((mem_powersetIn square_mem).mp hv').2 hxv hxv'
+      obtain rfl := slice_unique hvZ ((mem_powersetIn natPairs_mem).mp hv').2 hxv hxv'
       exact hn i hi A hA (pair_mem_pairSep.mpr ⟨hi, hA, hiA⟩)
     · exact ⟨β₀, hβ₀, fun v hv h h' ↦ (hc ⟨v, hv, h, h'⟩).elim⟩
 
@@ -156,17 +152,17 @@ private theorem isPointFamilyIn_of_tests {K : Set ZFSet.{u}} [TransitiveModel K]
     (h : IsPointFamilyIn N T F) {T' F' α : ZFSet.{u}} (hT' : T' ∈ K) (hF' : F' ∈ K)
     (hmT : ∀ t, t ∈ T' ↔ t ∈ T ∧ W t α) (hmF : ∀ A, A ∈ F' ↔ A ∈ F ∧ W' A α)
     (h1 : ∃ t ∈ T, W t α)
-    (ht : ∀ x ∈ K, x ⊆ ZFSet.prod ZFSet.omega Z →
-      Test₂ T W x α ∧ Test₃ T F W' x α ∧ Test₄ T F (powersetIn N Z) W x α) :
+    (ht : ∀ x ∈ K, x ⊆ ZFSet.prod ZFSet.omega natPairs →
+      Test₂ T W x α ∧ Test₃ T F W' x α ∧ Test₄ T F (powersetIn N natPairs) W x α) :
     IsPointFamilyIn K T' F' := by
-  have hZ := square_mem (N := K)
+  have hZ := natPairs_mem (V := K)
   have hw := omega_mem (M := K)
   have hT {t : ZFSet.{u}} (ht : t ∈ T') : t ∈ T := ((hmT t).mp ht).1
   have hF {A : ZFSet.{u}} (hA : A ∈ F') : A ∈ F := ((hmF A).mp hA).1
   have h0 : (∅ : ZFSet.{u}) ∈ ZFSet.omega := ZFSet.omega_zero
   -- A set whose slice at zero is given.
-  have hsl (v : ZFSet.{u}) (hv : v ∈ K) (hvZ : v ⊆ Z) :
-      ∃ x ∈ K, x ⊆ ZFSet.prod ZFSet.omega Z ∧ Slice x ∅ v := by
+  have hsl (v : ZFSet.{u}) (hv : v ∈ K) (hvZ : v ⊆ natPairs) :
+      ∃ x ∈ K, x ⊆ ZFSet.prod ZFSet.omega natPairs ∧ Slice x ∅ v := by
     refine ⟨ZFSet.prod {∅} v, prod_mem (singleton_mem (empty_mem K)) hv, fun z hz ↦ ?_,
       fun p _ ↦ ?_⟩
     · obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
@@ -181,7 +177,7 @@ private theorem isPointFamilyIn_of_tests {K : Set ZFSet.{u}} [TransitiveModel K]
   · exact fun t ht ↦ h.antitone t (hT ht)
   · exact fun t ht ↦ h.row_nonempty t (hT ht)
   · intro s hs hsf
-    let x := ZFSet.pairSep (fun k p ↦ ∃ y ∈ T', ZFSet.pair k y ∈ s ∧ p ∈ y) ZFSet.omega Z
+    let x := ZFSet.pairSep (fun k p ↦ ∃ y ∈ T', ZFSet.pair k y ∈ s ∧ p ∈ y) ZFSet.omega natPairs
     have hxK : x ∈ K := pairSep_mem (by zfdef) hw hZ
     have hx {k y : ZFSet.{u}} (hky : ZFSet.pair k y ∈ s) : Slice x k y := fun p hp ↦ by
       obtain ⟨hk, hy⟩ := ZFSet.pair_mem_prod.mp (hsf.1 hky)
@@ -207,7 +203,7 @@ private theorem isPointFamilyIn_of_tests {K : Set ZFSet.{u}} [TransitiveModel K]
   · intro a ha haf
     let v := ZFSet.pairSep (fun i j ↦ ∃ A ∈ F', ZFSet.pair i A ∈ a ∧ j ∈ A) ZFSet.omega ZFSet.omega
     have hvK : v ∈ K := pairSep_mem (by zfdef) hw hw
-    have hvZ : v ⊆ Z := fun z hz ↦ by
+    have hvZ : v ⊆ natPairs := fun z hz ↦ by
       obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
     have hv {i A : ZFSet.{u}} (hiA : ZFSet.pair i A ∈ a) : IsRow v i A := fun j hj ↦ by
@@ -217,7 +213,7 @@ private theorem isPointFamilyIn_of_tests {K : Set ZFSet.{u}} [TransitiveModel K]
       exact (haf.2 i hi).unique hiA' hiA ▸ h
     obtain ⟨x, hx, hxs, hxv⟩ := hsl v hvK hvZ
     obtain ⟨t, htT, hwt, hn⟩ := (ht x hx hxs).2.2 v
-      ((mem_powersetIn square_mem).mpr ⟨hKN hvK, hvZ⟩) hxv fun i hi ↦ by
+      ((mem_powersetIn natPairs_mem).mpr ⟨hKN hvK, hvZ⟩) hxv fun i hi ↦ by
         obtain ⟨A, hiA, -⟩ := haf.2 i hi
         exact ⟨A, hF (ZFSet.pair_mem_prod.mp (haf.1 hiA)).2, hv hiA⟩
     exact ⟨t, (hmT t).mpr ⟨htT, hwt⟩, fun i hi A hA hiA ↦ hn i hi A (hF hA) (hv hiA)⟩
@@ -235,9 +231,9 @@ theorem exists_isPointFamilyIn_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
       ∃ T' ∈ (stage hG hα).carrier, ∃ F' ∈ (stage hG hα).carrier, T' ⊆ T ∧ F' ⊆ F ∧
         IsPointFamilyIn (stage hG hα).carrier T' F' := by
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hZ := square_mem (N := M.carrier)
-  have h3 : ZFSet.prod ZFSet.omega Z ∈ M.carrier := prod_mem hw hZ
-  have h3c : IsCountableIn M.carrier (ZFSet.prod ZFSet.omega Z) :=
+  have hZ := natPairs_mem (V := M.carrier)
+  have h3 : ZFSet.prod ZFSet.omega natPairs ∈ M.carrier := prod_mem hw hZ
+  have h3c : IsCountableIn M.carrier (ZFSet.prod ZFSet.omega natPairs) :=
     isCountableIn_prod hw hZ (hasInjectionIn_refl hw) hasInjectionIn_omega_prod_omega
   have hfin := ground_subset hG
   obtain ⟨W, hWd, hWm, hWe, hWs⟩ := exists_trace hG hAll hCH hZ hasInjectionIn_omega_prod_omega hT
@@ -250,7 +246,7 @@ theorem exists_isPointFamilyIn_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
     · exact ⟨γ, hγ, hγo.isTransitive _ hl, fun _ h ↦ h⟩
     · exact ⟨β, hβ, fun _ h ↦ h, fun _ h ↦ h⟩
     · exact ⟨β, hβ, fun _ h ↦ h, hβo.isTransitive _ hl⟩
-  have hP := powersetIn_mem (square_mem (N := (finalModel hG).carrier))
+  have hP := powersetIn_mem (natPairs_mem (V := (finalModel hG).carrier))
   have hm₁ {β γ : ZFSet.{u}} (hs : β ⊆ γ) : (∃ t ∈ T, W t β) → ∃ t ∈ T, W t γ :=
     fun ⟨t, ht, h⟩ ↦ ⟨t, ht, hWm t β γ hs h⟩
   have hm₂ {x β γ : ZFSet.{u}} (hs : β ⊆ γ) (h : Test₂ T W x β) : Test₂ T W x γ := fun h' ↦
@@ -261,13 +257,13 @@ theorem exists_isPointFamilyIn_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
       let ⟨n, hn, A, hA, hw, hr⟩ := h v hv hx
       ⟨n, hn, A, hA, hWm' A β γ hs hw, hr⟩
   have hm₄ {x β γ : ZFSet.{u}} (hs : β ⊆ γ)
-      (h : Test₄ T F (powersetIn (finalModel hG).carrier Z) W x β) :
-      Test₄ T F (powersetIn (finalModel hG).carrier Z) W x γ := fun v hv hx hr ↦
+      (h : Test₄ T F (powersetIn (finalModel hG).carrier natPairs) W x β) :
+      Test₄ T F (powersetIn (finalModel hG).carrier natPairs) W x γ := fun v hv hx hr ↦
     let ⟨t, ht, hw, h⟩ := h v hv hx hr
     ⟨t, ht, hWm t β γ hs hw, h⟩
   have hd₁ : Definable2 (finalModel hG).carrier fun _ α ↦ ∃ t ∈ T, W t α := by zfdef [hWd]
   have hd₂ : Definable2 (finalModel hG).carrier fun x α ↦ (∃ t ∈ T, W t α) ∧ Test₂ T W x α ∧
-      Test₃ T F W' x α ∧ Test₄ T F (powersetIn (finalModel hG).carrier Z) W x α :=
+      Test₃ T F W' x α ∧ Test₄ T F (powersetIn (finalModel hG).carrier natPairs) W x α :=
     hd₁.and ((test₂_def hT hWd).and ((test₃_def hT hF hWd').and (test₄_def hT hF hP hWd)))
   obtain ⟨α, hα, hcb, ht⟩ := reflect hG hAll hCH h3 h3c hd₂
     (fun x hx ↦ by
@@ -285,10 +281,10 @@ theorem exists_isPointFamilyIn_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
     fun x _ β γ hs ⟨h1, h2, h3, h4⟩ ↦ ⟨hm₁ hs h1, hm₂ hs h2, hm₃ hs h3, hm₄ hs h4⟩
   obtain ⟨hd, hs⟩ := hWs α hα
   obtain ⟨hd', hs'⟩ := hWs' α hα
-  have hZ' := square_mem (N := (stage hG hα).carrier)
+  have hZ' := natPairs_mem (V := (stage hG hα).carrier)
   have hw' := omega_mem (M := (stage hG hα).carrier)
   have hmT (t : ZFSet.{u}) :
-      t ∈ ZFSet.sep (W · α) (powersetIn (stage hG hα).carrier Z) ↔ t ∈ T ∧ W t α := by
+      t ∈ ZFSet.sep (W · α) (powersetIn (stage hG hα).carrier natPairs) ↔ t ∈ T ∧ W t α := by
     rw [ZFSet.mem_sep, mem_powersetIn hZ']
     exact ⟨fun ⟨⟨_, htZ⟩, hw⟩ ↦ ⟨(hs t htZ hw).1, hw⟩, fun ⟨ht, hw⟩ ↦
       ⟨⟨(hs t (h.subset t ht) hw).2, h.subset t ht⟩, hw⟩⟩
@@ -300,7 +296,7 @@ theorem exists_isPointFamilyIn_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
       ⟨⟨(hs' A (h.subset_omega A hA) hw).2, h.subset_omega A hA⟩, hw⟩⟩
   have hT' := sep_mem_of_definable hd (powersetIn_mem hZ')
   have hF' := sep_mem_of_definable hd' (powersetIn_mem hw')
-  have h3' : ZFSet.prod ZFSet.omega Z ∈ (stage hG hα).carrier := prod_mem hw' hZ'
+  have h3' : ZFSet.prod ZFSet.omega natPairs ∈ (stage hG hα).carrier := prod_mem hw' hZ'
   refine ⟨α, hα, hcb, _, hT', _, hF', fun t ht ↦ ((hmT t).mp ht).1, fun A hA ↦ ((hmF A).mp hA).1,
     isPointFamilyIn_of_tests (stage_subset hG hα) h hT' hF' hmT hmF
       (ht ∅ ((mem_powersetIn h3').mpr ⟨empty_mem _, ZFSet.empty_subset _⟩)).1

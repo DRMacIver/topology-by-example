@@ -277,7 +277,7 @@ theorem PreservesLines.exists_good (hQ : PreservesLines V.carrier Q C Ω B X)
     by_cases h : Meets C ℓ (treeAt Q.P Q.le T p) w₀
     · exact ⟨T, hT, w₀, hpos p hp, h, fun _ ↦ ⟨rfl, rfl⟩⟩
     · obtain ⟨w₁, h1⟩ := exists_meets_univ A.arithClosed hF
-      refine ⟨ZFSet.prod Q.P ZFSet.omega, prod_mem_submodel hm hP A.omega, w₁,
+      refine ⟨ZFSet.prod Q.P ZFSet.omega, Model.prod_mem hm hP A.omega, w₁,
         posTable_full Q.le_refl fun _ h ↦ h, fun l ↦ ?_, fun h' ↦ (h h').elim⟩
       obtain ⟨w, -, h2⟩ := h1 l
       exact ⟨w, ⟨p, hp, Q.le_refl p hp, ZFSet.pair_mem_prod.mpr ⟨hp, nd_mem_omega w⟩⟩, h2⟩

@@ -34,20 +34,6 @@ open TransitiveModel ProperIteration ProperPreservation LaverHits
 
 variable {M : CTM.{u}} {A : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-/-- At the stages which are not limits the iterand has the properties supplied by the second one. -/
-theorem cofinally_limitMix {B : CSIterSpec M (aleph2In M.carrier)}
-    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies B Φ) :
-    Cofinally (limitMix A B) Φ := by
-  intro α hα
-  have hs := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2 α hα
-  refine ⟨_, hs, fun _ h ↦ ZFSet.mem_insert_of_mem _ h, fun hβ K hK ↦ ?_⟩
-  unfold limitMix at hK ⊢
-  refine mix_of_notMem _ h hβ (fun hl ↦ ?_) hK
-  have hl := (ZFSet.mem_sep.mp hl).2
-  rcases ZFSet.mem_insert_iff.mp (hl.2.2 α (ZFSet.mem_insert _ _)) with h | h
-  · exact ZFSet.mem_irrefl _ (h.subset (ZFSet.mem_insert _ _))
-  · exact ZFSet.mem_asymm h (ZFSet.mem_insert _ _)
-
 /-- **Laver forcing with the principle for directed ideals.** Any iterand with the isomorphism
 condition and the Laver property which adds uncountable sets for all directed ideals gives a model
 of the principle which avoids sparse hit relations. -/

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.TreePoset
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Definability.Choice
@@ -52,8 +53,8 @@ private theorem exists_inter {𝒰 T : ZFSet.{u}} (hT : T ∈ 𝒰)
 /-- In a ccc poset every predense set has a countable predense subset. -/
 private theorem exists_countable_predense {W : ZFSet.{u}} (P : ForcingPoset N) (hP : P.P = W)
     (hR : P.le = R) (hccc : HasCCC N P) {Q : ZFSet.{u}} (hQ : Q ∈ N) (hQW : Q ⊆ W)
-    (hp : ∀ ζ ∈ W, ∃ η ∈ Q, Meet W R ζ η) :
-    ∃ Q₀ ∈ N, Q₀ ⊆ Q ∧ IsCountableIn N Q₀ ∧ ∀ ζ ∈ W, ∃ η ∈ Q₀, Meet W R ζ η := by
+    (hp : ∀ ζ ∈ W, ∃ η ∈ Q, Meets W R ζ η) :
+    ∃ Q₀ ∈ N, Q₀ ⊆ Q ∧ IsCountableIn N Q₀ ∧ ∀ ζ ∈ W, ∃ η ∈ Q₀, Meets W R ζ η := by
   subst hP hR
   have hPN := P.P_mem
   have hlN := P.le_mem
@@ -84,8 +85,8 @@ private theorem exists_countable_predense {W : ZFSet.{u}} (P : ForcingPoset N) (
 private theorem tame_of_countable {W : ZFSet.{u}} (P : ForcingPoset N) (hP : P.P = W)
     (hR : P.le = R) (hccc : HasCCC N P) {A : ZFSet.{u}} (hA : A ∈ N)
     (hrow : ∀ ζ ∈ W, ∃ y ∈ Φ, ∀ x ∈ W, ZFSet.pair ζ x ∈ A → x ∈ y)
-    (h : ∀ Q ∈ N, Q ⊆ W → IsCountableIn N Q → (∀ ζ ∈ W, ∃ η ∈ Q, Meet W R ζ η) → ∀ y ∈ Φ,
-      ∃ u ∈ Φ, u ⊆ Q ∧ ∃ β ∈ W, ∀ ζ ∈ W, Small W A β y ζ → ∃ η ∈ u, Meet W R ζ η) :
+    (h : ∀ Q ∈ N, Q ⊆ W → IsCountableIn N Q → (∀ ζ ∈ W, ∃ η ∈ Q, Meets W R ζ η) → ∀ y ∈ Φ,
+      ∃ u ∈ Φ, u ⊆ Q ∧ ∃ β ∈ W, ∀ ζ ∈ W, Small W A β y ζ → ∃ η ∈ u, Meets W R ζ η) :
     Tame N W Φ R := by
   refine ⟨A, hA, hrow, fun Q hQ hQW hp y hy ↦ ?_⟩
   obtain ⟨Q₀, hQ₀, hs, hc, hp⟩ := exists_countable_predense P hP hR hccc hQ hQW hp
@@ -97,19 +98,19 @@ definable class, then there is a sequence of such conditions, and the condition 
 incompatible with the first `j` terms of an enumeration of the predense set. -/
 private theorem exists_bad_sequence (hΦ : IsFins (aleph1In N) Φ) (hR : R ∈ N)
     {Q : ZFSet.{u}} (hQ : Q ∈ N) (hQW : Q ⊆ aleph1In N) (hQc : IsCountableIn N Q)
-    (hp : ∀ ζ ∈ aleph1In N, ∃ η ∈ Q, Meet (aleph1In N) R ζ η) {C : ZFSet.{u}} (hC : C ∈ N)
-    (hno : ∀ u ∈ Φ, u ⊆ Q → ∃ ζ ∈ aleph1In N, ζ ∈ C ∧ ∀ η ∈ u, ¬ Meet (aleph1In N) R ζ η) :
+    (hp : ∀ ζ ∈ aleph1In N, ∃ η ∈ Q, Meets (aleph1In N) R ζ η) {C : ZFSet.{u}} (hC : C ∈ N)
+    (hno : ∀ u ∈ Φ, u ⊆ Q → ∃ ζ ∈ aleph1In N, ζ ∈ C ∧ ∀ η ∈ u, ¬ Meets (aleph1In N) R ζ η) :
     ∃ z ∈ N, ZFSet.IsFunc ZFSet.omega (aleph1In N) z ∧ (∀ j ∈ ZFSet.omega, apply z j ∈ C) ∧
       ∀ q ∈ Q, ∃ m ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega, m ∈ j →
-        ¬ Meet (aleph1In N) R (apply z j) q := by
+        ¬ Meets (aleph1In N) R (apply z j) q := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hW := aleph1In_mem (M := N)
   obtain ⟨q₀, hq₀, -⟩ := hp ∅ (omega_subset_aleph1In ZFSet.omega_zero)
   obtain ⟨g, hg, hgf, hgs⟩ := hasSurjectionIn_of_hasInjectionIn hQ hw hq₀ hQc
   have hgi := isFunction_of_isFunc hgf
   obtain ⟨z, hz, hzf, hzs⟩ := exists_selector_of_definable (M := N)
-    (P := fun j ζ ↦ ζ ∈ C ∧ ∀ m ∈ j, ∀ q ∈ Q, ZFSet.pair m q ∈ g → ¬ Meet (aleph1In N) R ζ q)
-    hw hW (by unfold Definable2 Meet; zfdef) fun j hj ↦ by
+    (P := fun j ζ ↦ ζ ∈ C ∧ ∀ m ∈ j, ∀ q ∈ Q, ZFSet.pair m q ∈ g → ¬ Meets (aleph1In N) R ζ q)
+    hw hW (by unfold Definable2 Meets; zfdef) fun j hj ↦ by
       obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
       obtain ⟨u, hu, huS⟩ := hΦ.exists_eq (S := {q | ∃ m < j, ZFSet.pair (zfNat.{u} m) q ∈ g})
         (((Finset.range j).finite_toSet.image fun m : ℕ ↦ apply g (zfNat.{u} m)).subset (by
@@ -145,7 +146,7 @@ theorem tame_of_clustered (hΦ : IsFins (aleph1In N) Φ) (P : ForcingPoset N)
     exact ⟨y, hy, fun x _ hx ↦ (hyS x).mpr (hu x hx)⟩
   -- one colour
   have key (n : ZFSet.{u}) (hn : n ∈ ZFSet.omega) : ∃ u ∈ Φ, u ⊆ Q ∧
-      ∀ ζ ∈ aleph1In N, ZFSet.pair ζ n ∈ c → ∃ η ∈ u, Meet (aleph1In N) R ζ η := by
+      ∀ ζ ∈ aleph1In N, ZFSet.pair ζ n ∈ c → ∃ η ∈ u, Meets (aleph1In N) R ζ η := by
     by_contra! hno
     have hnN := trans hw hn
     obtain ⟨z, hz, hzf, hzC, hzq⟩ := exists_bad_sequence hΦ hRN hQ hQW hQc hp

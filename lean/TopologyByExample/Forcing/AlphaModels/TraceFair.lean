@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.AlphaModels.FairNames
 public import TopologyByExample.Forcing.AlphaModels.StemFair
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # Two kinds of orders which keep fair sequences

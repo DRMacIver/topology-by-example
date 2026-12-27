@@ -68,7 +68,7 @@ theorem realised_noPartition_uniformity_tree_compactDenseSystem (power : Bool) :
         (supplies_promise_givesBounding M hκ ho) (supplies_wide_givesBounding M hκ ho) hG)
       (iff_of_true rfl (hAll.not_meagreUniformity hCH hG
         (supplies_wide_makesMeagre M hκ ho).cofinally_right))
-      (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_alternate hκ ho _).avoiding hCH hAll hG)))
   obtain ⟨T, hTM, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
   have hT := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH ↦

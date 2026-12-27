@@ -192,7 +192,7 @@ theorem rndPosetLe_mem {κ : ZFSet.{u}} (hκM : κ ∈ M) : rndPosetLe M κ ∈ 
           ZFSet.pair j x ∈ σ 3 → ZFSet.pair i x ∈ σ 1 →
           ∀ b ∈ σ 12, ZFSet.pair j b ∈ t → ZFSet.pair i b ∈ s) :=
     PureDelta0.ball 2 (PureDelta0.ball 11 (PureDelta0.bex 2
-      ((rnd_pureDelta0_domEq 0 1).and
+      ((pureDelta0_dom_eq 0 1).and
         (PureDelta0.ball_dom 2 (PureDelta0.ball 2 (PureDelta0.ball_ran 6
           ((PureDelta0.pair_mem 2 0 9).imp ((PureDelta0.pair_mem 1 0 7).imp
             (PureDelta0.ball 18

@@ -45,7 +45,7 @@ variable {m : Language.{u}} {D : Filter ZFSet.{u}} {α : Type*} [Codec m α]
 /-- Use an arithmetic answer on the first component of a pair of configurations. -/
 theorem Arith.first {Q : ZFSet.{u} → α → Prop} (h : m.Arith fun t _ ↦ Q t) :
     m.Arith fun t _ ↦ Q (unpack t).1 := by
-  obtain ⟨R, hr, he⟩ := h.eval m.blank
+  obtain ⟨R, hr, he⟩ := h.eval m.visible_zero
   exact Arith.start (R := fun w x ↦ R (unpack w).1 x)
     (hr.app (.left (.var 0)) (.var 1)) fun w hw ↦ he _ (m.alg.projections hw).1
 
@@ -53,7 +53,7 @@ theorem Arith.first {Q : ZFSet.{u} → α → Prop} (h : m.Arith fun t _ ↦ Q t
 theorem Arith.bundle_pair (h : m.Arith fun w _ ↦ P (unpack w).1 (unpack w).2) :
     ∃ Q, Binary m.space m.tests Q ∧ ∀ t ∈ m.space, ∀ a, ∀ z ∈ m.space,
       Q (ZFSet.pair t (m.write a)) z ↔ P t z a := by
-  obtain ⟨R, hr, he⟩ := h.eval m.blank
+  obtain ⟨R, hr, he⟩ := h.eval m.visible_zero
   let Q x z := R (ZFSet.pair (unpack x).1 z) (unpack x).2
   have hq : Binary m.space m.tests Q := by unfold Q; trace_def m.alg [hr]
   refine ⟨Q, hq, fun t ht a z hz ↦ ?_⟩

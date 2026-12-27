@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FanGuessing.Predictive
 public import TopologyByExample.Forcing.FanGuessing.SouslinStep
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.Square.Poset
 import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.FanGuessing.Iteration
@@ -149,10 +150,10 @@ private theorem PredictiveExtension.exists_works (h : PredictiveExtension V W) {
     (bounded W (aleph1In V)) (codeSet V)
   have hF : F ∈ W := pairSep_mem (by zfdef) hI hCW
   have hFg {t : ZFSet.{u}} (ht : t ∈ bounded W (aleph1In V)) :
-      section_ F (codeSet V) t = apply g t := by
+      sectionIn F (codeSet V) t = apply g t := by
     have hq := apply_mem_codomain hgf ht
     ext y
-    rw [section_, ZFSet.mem_sep, ZFSet.mem_pairSep]
+    rw [sectionIn, ZFSet.mem_sep, ZFSet.mem_pairSep]
     constructor
     · rintro ⟨-, t', -, y', -, he, q, -, hq, hy⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -167,7 +168,7 @@ private theorem PredictiveExtension.exists_works (h : PredictiveExtension V W) {
       rcases hp with rfl | rfl | rfl | rfl
       exacts [omega_mem, hoV, hAB.left_mem, hAB.right_mem])
     fun δ hδ _ t ht htf a ha _ b hb _ ↦ by
-      have hq : section_ F (codeSet V) t ∈ W := sep_mem_of_definable (by zfdef) hCW
+      have hq : sectionIn F (codeSet V) t ∈ W := sep_mem_of_definable (by zfdef) hCW
       exact exists_correct h.subset h.aleph1 h.localizes h.ground hAB hδ ht htf hq ha hb
   have hTb {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In V) := restrict_mem_bounded hoW hTW h.aleph1 hTf hδ
   let K := ZFSet.sep (fun z ↦ ∃ δ ∈ aleph1In V, ∃ q ∈ powersetIn W (codeSet V),
@@ -227,9 +228,9 @@ theorem PredictiveExtension.fanGuessingIn_collapse {V : Set ZFSet.{u}} [Transiti
   rw [he] at hQf ⊢
   obtain ⟨F, hF, hFi⟩ := exists_answers (hWN hoW) (hWN hAW) (hWN hBW) hQ (hWN hCW)
   have hsec {t : ZFSet.{u}} (ht : t ∈ bounded W.carrier (aleph1In V)) :
-      section_ F (codeSet V) t ∈ powersetIn W.carrier (codeSet V) := by
+      sectionIn F (codeSet V) t ∈ powersetIn W.carrier (codeSet V) := by
     have htN := hWN (trans hI ht)
-    have hs : section_ F (codeSet V) t ∈ (W.extend _ hG).carrier :=
+    have hs : sectionIn F (codeSet V) t ∈ (W.extend _ hG).carrier :=
       sep_mem_of_definable (by zfdef) (hWN hCW)
     refine (mem_powersetIn hCW).mpr ⟨(hno.small_mem hs hCW ZFSet.sep_subset
       (hasInjectionIn_trans hs (hWN hCW) aleph1In_mem
@@ -309,7 +310,7 @@ theorem PredictiveExtension.fanGuessingIn_collapse {V : Set ZFSet.{u}} [Transiti
   refine isCorrect_of_guessRel hVN hAB (hWN hTW) hTf hδ hδζ hee hB'
     (fun c hc c' hc' ↦ hQf δ hδ _ hu c hc c' hc') hTr (fun y ↦ ?_)
       (hg'.mono h.subset hWN hno.powersetIn_omega_eq hAB hδW htW hζW)
-  rw [← hFi _ (hWN htW) hts, section_, ZFSet.mem_sep]
+  rw [← hFi _ (hWN htW) hts, sectionIn, ZFSet.mem_sep]
   exact ⟨fun hy ↦ ⟨((mem_powersetIn hCW).mp hq).2 hy,
     (hq' y (((mem_powersetIn hCW).mp hq).2 hy)).mp hy⟩, fun ⟨hy, h⟩ ↦ (hq' y hy).mpr h⟩
 

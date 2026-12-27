@@ -111,7 +111,7 @@ theorem exists_promise_wide_ladder (power : Bool) :
         (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG))
       (iff_of_true rfl (hAll.not_meagreUniformity hG
         (supplies_wide_makesMeagre M _ _).cofinally_nonlimit))
-      (iff_of_false Bool.false_ne_true (PartitionPromise.not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_limitMix _ _ _ _).avoiding_of_chStages hAll hG)))) power
   exact ⟨N, h⟩
 

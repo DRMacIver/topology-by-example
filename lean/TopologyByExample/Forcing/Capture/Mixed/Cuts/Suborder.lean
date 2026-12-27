@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Lift
+public import TopologyByExample.Forcing.Boolean.Over
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -105,11 +106,9 @@ theorem trans (g : Cut Q R) : Cut P R := by
 
 end Cut
 
-/-- An order with the same underlying sets in a larger model. -/
-abbrev later (P : ForcingPoset V) (h : V ⊆ W) : ForcingPoset W := P.lift h
-
 /-- A complete suborder remains complete for the fixed orders in an extension. -/
 theorem Cut.later (h : Cut P Q) (hw : V ⊆ W) :
-    Cut (later P hw) (later Q hw) := ⟨h.sub, h.top, h.le, h.reflect, h.reduce⟩
+    Cut (P.over hw) (Q.over hw) :=
+    ⟨h.sub, h.top, h.le, h.reflect, h.reduce⟩
 
 end TopologyByExample.Forcing.CaptureCuts

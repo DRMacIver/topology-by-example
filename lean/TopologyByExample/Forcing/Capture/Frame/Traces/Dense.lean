@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Borel
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Rectangles
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Meeting a dense set below a rectangle
@@ -32,7 +33,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {c : Construction V}
 
 /-- A branch in a cone extends the node defining that cone. -/
 theorem extends_node (ht : IsSacksTree V T) (hs : s ∈ T)
-    (hx : x ∈ cantorRealsIn V) (h : InTreeBody x (sacksSubtree T s)) : s ⊆ x := by
+    (hx : x ∈ cantorRealsIn V) (h : InTreeBody x (subtreeAt T s)) : s ⊆ x := by
   have hxf := (mem_cantorRealsIn.mp hx).2
   obtain ⟨k, hk⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega (ht.subset_finSeqs hs))
   have h' := (inTreeBody_iff_restrict hxf).mp h k
@@ -81,7 +82,7 @@ theorem narrow (c : Construction V) (hm : m ∈ ZFSet.omega) (hp : ZFSet.IsFunc 
   refine ⟨r, hr, fun k hk ↦ ?_, fun t htt hon ↦ ?_⟩
   · by_cases e : k = i
     · rw [e, he]
-      exact laverSubtree_subset _ _
+      exact subtreeAt_subset
     rw [h k hk e]
   exact extends_node (c.forest.tree ht) hs
     (c.points (apply_mem_codomain ((mem_tuples c.mem_X hm).mp htt) hi)) (he ▸ hon _ hi)

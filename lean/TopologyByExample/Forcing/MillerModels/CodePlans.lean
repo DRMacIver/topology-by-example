@@ -287,7 +287,7 @@ theorem ReadSetting.exists_next {k : ℕ} {s : CodeState} (hc : CodeCarries V P 
   let A (i : ℕ) : Set Str := piece (t i) (u i) (strings (row E i)) ∪ (A₁ i ∪ A₂ i)
   have hsl {n : ℕ} {m : ℕ} {v : Str} (hv : (s' n)[m]? = some v) : v.length = len m := by
     have h1 := (hXs n).2.1.2
-    exact ((hP.mem _).mp h1.mem).2.2.length_term h1.node hv
+    exact ((hP.mem _).mp h1.mem).2.2.length_get h1.node hv
   have hul (i : ℕ) : i ≤ (u i).length := (htR i).2.1.trans (hst.above i).length_le
   have hwt (i : ℕ) : weight (A (i + 3)) ≤ 2⁻¹ ^ i := by
     have h1 : weight (piece (t (i + 3)) (u (i + 3)) (strings (row E (i + 3)))) ≤
@@ -374,7 +374,7 @@ theorem ReadSetting.exists_next {k : ℕ} {s : CodeState} (hc : CodeCarries V P 
   refine ⟨l, by omega, c, u l, g, hcb ▸ hst.mem l, hcb ▸ hst.le l, hsu, hcb ▸ hst.big l,
     fun n v hn hv ↦ ?_, fun v hv hn ↦ ?_, fun j hj hej ↦ ?_, fun hk ↦ hcb ▸ hKa l _ (hst.mem l)
       (hst.req l) hk, fun m hm ↦ ?_, fun w hw ↦ ?_⟩
-  · have hvl := (hcF l).length_term (hst.node l) hv
+  · have hvl := (hcF l).length_get (hst.node l) hv
     rcases Nat.lt_or_ge n (t l).length with h13 | h13
     · have h14 : (t l)[n]? = some v := by
         obtain ⟨r, hr⟩ := hst.above l

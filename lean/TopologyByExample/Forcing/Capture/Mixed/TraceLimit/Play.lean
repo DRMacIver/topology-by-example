@@ -63,11 +63,11 @@ theorem pass (ha : a ∈ s.I) (hb : b ∈ s.I) (hab : a ∈ b)
     ∃ f, Seed (s.local_gen hb) s.K s.n s.i f ∧ d ∈ f ∧
       Advances (s.far ha) (s.far hb) (s.board.rest a ha) (s.board.rest b hb) g f := by
   have h := (Λ.ord.mem (s.indices hb)).subset_of_mem hab
-  have he : s.far ha = later (V := (Λ.world (s.local_gen hb)).carrier)
+  have he : s.far ha = ForcingPoset.over (V := (Λ.world (s.local_gen hb)).carrier)
       (W := (Λ.world s.hg).carrier) (Λ.old (s.local_gen hb) (s.indices ha) h)
       ((Λ.cut (s.indices hb) s.hi (s.below hb)).extension s.G) :=
     old_before s.hg _ _ _ (s.below hb) _
-  have he' : s.far hb = later (V := (Λ.world (s.local_gen hb)).carrier)
+  have he' : s.far hb = ForcingPoset.over (V := (Λ.world (s.local_gen hb)).carrier)
       (W := (Λ.world s.hg).carrier) (Λ.order (s.local_gen hb))
       ((Λ.cut (s.indices hb) s.hi (s.below hb)).extension s.G) :=
     Λ.old_eq s.hg _ _

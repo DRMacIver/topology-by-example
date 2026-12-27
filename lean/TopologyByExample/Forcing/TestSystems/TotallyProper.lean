@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 public import TopologyByExample.Forcing.NoNewReals.Induct
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Selection
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.TestSystems.Names
@@ -58,7 +60,7 @@ private theorem exists_func (hm : Model V θ N) (hP : ∀ p ∈ P.P, p = P.one) 
     obtain ⟨q, a, hq, ha⟩ := hT.dense _ P.one_mem_P x hx
     obtain rfl := hP q hq.mem_left
     exact ⟨a, hf.mpr ha, fun b hb ↦ hT.unique (hf.mp hb) ha⟩
-  refine ⟨f, sep_mem_model hm (prod_in hm hI hC) (by bdef hne), hfun, fun x hx a ↦ ?_⟩
+  refine ⟨f, sep_mem_model hm (Model.prod_mem hm hI hC) (by bdef hne), hfun, fun x hx a ↦ ?_⟩
   rw [← hf]
   have hfn := isFunction_of_isFunc hfun
   refine ⟨fun h ↦ (apply_eq_of_mem hfn h).symm, ?_⟩
@@ -72,7 +74,7 @@ theorem goodAt_trivial (hm : Model V θ N) (hP : ∀ p ∈ P.P, p = P.one) (hPN 
   have hg := grid_in hm hPN
   refine ⟨fun ρ hρ H hH ht u hu ↦ ?_, fun t ht hT' u hu k ↦ ?_⟩
   · obtain ⟨f, hf, hfun, hv⟩ := exists_func hm hP ho hg hT.A hH ht
-    have hp (i m : ℕ) : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ grid :=
+    have hp (i m : ℕ) : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ natPairs :=
       ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
     obtain ⟨k, hk⟩ := hG.avoid ρ hρ f hf hfun fun i m ↦
       (mem_wide.mp (ht.small ((hv _ (hp i m) _).mpr rfl))).2.2.2
@@ -167,14 +169,14 @@ theorem func_mem {θ q A X f : ZFSet.{u}} (h : TotallyProper M.carrier Q)
 @[expose] def Completes (P le A D r F : ZFSet.{u}) : Prop :=
   ZFSet.IsFunc ZFSet.omega P F ∧ ∀ i ∈ ZFSet.omega, ∀ s ∈ P, ZFSet.pair i s ∈ F →
     (∀ t ∈ P, ZFSet.pair i t ∈ r → ZFSet.pair s t ∈ le) ∧
-    ∀ x ∈ grid, ∃ a ∈ A, ZFSet.pair s (ZFSet.pair x a) ∈ D
+    ∀ x ∈ natPairs, ∃ a ∈ A, ZFSet.pair s (ZFSet.pair x a) ∈ D
 
 /-- Below each condition there is one which decides all values of a table. -/
 theorem exists_complete (h : TotallyProper M.carrier Q) (hA : A ∈ M.carrier)
-    (hDM : D ∈ M.carrier) (hD : Table Q grid A W D) {p : ZFSet.{u}} (hp : p ∈ Q.P) :
-    ∃ s, Q.Le s p ∧ ∀ x ∈ grid, ∃ a ∈ A, ZFSet.pair s (ZFSet.pair x a) ∈ D := by
+    (hDM : D ∈ M.carrier) (hD : Table Q natPairs A W D) {p : ZFSet.{u}} (hp : p ∈ Q.P) :
+    ∃ s, Q.Le s p ∧ ∀ x ∈ natPairs, ∃ a ∈ A, ZFSet.pair s (ZFSet.pair x a) ∈ D := by
   obtain ⟨θ, N, hm, hN⟩ := exists_model (V := M.carrier)
-    (xs := [Q.P, Q.le, p, powersetIn M.carrier Q.P, D, A, grid]) (by
+    (xs := [Q.P, Q.le, p, powersetIn M.carrier Q.P, D, A, natPairs]) (by
       simp only [List.mem_cons, List.not_mem_nil, or_false]
       rintro x (rfl | rfl | rfl | rfl | rfl | rfl | rfl)
       exacts [Q.P_mem, Q.le_mem, trans Q.P_mem hp, powersetIn_mem Q.P_mem, hDM, hA,
@@ -232,7 +234,7 @@ theorem oneStepR_of_powersets {z : ZFSet.{u}} (h : TotallyProper M.carrier Q)
   have hrM := hm.trans hrN
   have hω : ZFSet.omega.{u} ∈ N :=
     elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hPN⟩
-  have hw : grid ∈ N := prod_in hm hω hω
+  have hw : natPairs ∈ N := Model.prod_mem hm hω hω
   have hwM := hm.trans hw
   have hrf := isFunction_of_isFunc hi.func
   have hr' (i : ℕ) : apply r (zfNat i) ∈ Q.P := apply_mem_codomain hi.func (zfNat_mem_omega i)
@@ -243,16 +245,16 @@ theorem oneStepR_of_powersets {z : ZFSet.{u}} (h : TotallyProper M.carrier Q)
     obtain ⟨F, hFM, hF, hFp⟩ := exists_selector_of_definable (M := M.carrier)
       (I := ZFSet.omega) (B := Q.P) (P := fun i s ↦
         (∀ t ∈ Q.P, ZFSet.pair i t ∈ r → ZFSet.pair s t ∈ Q.le) ∧
-          ∀ x ∈ grid, ∃ a ∈ T.A, ZFSet.pair s (ZFSet.pair x a) ∈ D) omega_mem hP (by zfdef)
+          ∀ x ∈ natPairs, ∃ a ∈ T.A, ZFSet.pair s (ZFSet.pair x a) ∈ D) omega_mem hP (by zfdef)
       fun i hi' ↦ by
         obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi'
         obtain ⟨s, hs, hd⟩ := exists_complete h hA hDM hD (hr' i)
         refine ⟨s, hs.mem_left, fun t _ hit ↦ ?_, hd⟩
         obtain rfl := hrf.2 _ _ _ hit (hrp i)
         exact hs
-    refine exists_mem_model hm (prod_in hm hω hPN)
+    refine exists_mem_model hm (Model.prod_mem hm hω hPN)
       (R := Completes Q.P Q.le T.A D r) ?_ hFM hF.1 ⟨hF, fun i hi s _ his ↦ ?_⟩
-    · have hωP := prod_in hm hω hPN
+    · have hωP := Model.prod_mem hm hω hPN
       simp only [Completes, isFunc_iff]
       bdef hne
     · obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hF) his
@@ -266,12 +268,13 @@ theorem oneStepR_of_powersets {z : ZFSet.{u}} (h : TotallyProper M.carrier Q)
   have hsr (i : ℕ) : Q.Le (s i) (apply r (zfNat i)) := (hsc i).1 _ (hr' i) (hrp i)
   -- The values decided form double sequences in the submodel.
   let H (e : ℕ) := ZFSet.sep (fun y ↦ ∃ i ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ a ∈ T.A, ∃ s ∈ Q.P,
-      ∃ x ∈ grid, ∃ w ∈ grid, x = ZFSet.pair i m ∧ w = ZFSet.pair (zfNat e) m ∧ y = ZFSet.pair x a ∧
-        ZFSet.pair i s ∈ F ∧ ZFSet.pair s (ZFSet.pair w a) ∈ D) (ZFSet.prod grid T.A)
+      ∃ x ∈ natPairs, ∃ w ∈ natPairs, x = ZFSet.pair i m ∧ w = ZFSet.pair (zfNat e) m ∧ y =
+      ZFSet.pair x a ∧
+        ZFSet.pair i s ∈ F ∧ ZFSet.pair s (ZFSet.pair w a) ∈ D) (ZFSet.prod natPairs T.A)
   have hHN (e : ℕ) : H e ∈ N := by
     have he : zfNat.{u} e ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2
       ⟨_, hPN⟩ (zfNat_mem_omega e)
-    exact sep_mem_model hm (prod_in hm hw hTA) (by bdef hne)
+    exact sep_mem_model hm (Model.prod_mem hm hw hTA) (by bdef hne)
   have hHi {e i m : ℕ} {a} : ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) a ∈ H e ↔
       ZFSet.pair (s i) (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ D := by
     constructor
@@ -284,7 +287,7 @@ theorem oneStepR_of_powersets {z : ZFSet.{u}} (h : TotallyProper M.carrier Q)
       have ha := (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hD.sub h)).2).2
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨pair_nat, ha⟩, _, zfNat_mem_omega i, _,
         zfNat_mem_omega m, a, ha, _, hsP i, _, pair_nat, _, pair_nat, rfl, rfl, rfl, hsF i, h⟩
-  have hHf (e : ℕ) : ZFSet.IsFunc grid T.A (H e) := by
+  have hHf (e : ℕ) : ZFSet.IsFunc natPairs T.A (H e) := by
     refine ⟨ZFSet.sep_subset, fun x hx ↦ ?_⟩
     obtain ⟨i, hi, m, hm, rfl⟩ := ZFSet.mem_prod.mp hx
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
@@ -321,8 +324,8 @@ theorem oneStepR_of_powersets {z : ZFSet.{u}} (h : TotallyProper M.carrier Q)
 /-- Totally proper posets have the one-step property for each system, for a suitable parameter. -/
 theorem oneStep_of_totallyProper (h : TotallyProper M.carrier Q) (hT : T.IsIn M.carrier) :
     ∃ z ∈ M.carrier, OneStep M T Q z := by
-  obtain ⟨z, hz, hzN⟩ := exists_pack (V := M.carrier) (xs := [powersetIn M.carrier (ZFSet.prod
-    grid T.A), powersetIn M.carrier (ZFSet.prod ZFSet.omega T.B)]) (by
+  obtain ⟨z, hz, hzN⟩ := exists_parameter (V := M.carrier) (xs := [powersetIn M.carrier (ZFSet.prod
+    natPairs T.A), powersetIn M.carrier (ZFSet.prod ZFSet.omega T.B)]) (by
       simp [powersetIn_mem (prod_mem (prod_mem omega_mem omega_mem) hT.A),
         powersetIn_mem (prod_mem omega_mem hT.B)])
   refine ⟨z, hz, oneStepR_of_powersets h hT fun θ N hm hz' _ ↦ ?_⟩
@@ -351,8 +354,10 @@ theorem oneStepR_pair_of_totallyProper (h : TotallyProper M.carrier Q) (hT : T.I
   have hωH : ZFSet.omega ∈ heredCardLtIn M.carrier l :=
     omega_mem_heredCardLtIn hl hr.1 hωl
   have hwH := prod_mem_heredCardLtIn hl hr hωl hωH hωH
-  exact ⟨powerset_mem hm hl hr hH (prod_in hm (prod_in hm hω hω) hTN.A)
-    (prod_mem_heredCardLtIn hl hr hωl hwH hA), powerset_mem hm hl hr hH (prod_in hm hω hTN.B)
+  exact ⟨powerset_mem hm hl hr hH
+    (PPointLimit.Model.prod_mem hm (PPointLimit.Model.prod_mem hm hω hω) hTN.A)
+    (prod_mem_heredCardLtIn hl hr hωl hwH hA),
+    powerset_mem hm hl hr hH (PPointLimit.Model.prod_mem hm hω hTN.B)
     (prod_mem_heredCardLtIn hl hr hωl hωH hB)⟩
 
 /-- Forcing with a Souslin tree has the one-step property for each set of rates. -/
@@ -361,6 +366,6 @@ theorem oneStepR_pair_souslinTree {t : ZFSet.{u}} (ht : t ∈ M.carrier)
     (hr : IsRegularCardinalIn M.carrier l) (h1 : aleph1In M.carrier ∈ l)
     (hA : T.A ∈ heredCardLtIn M.carrier l) (hB : T.B ∈ heredCardLtIn M.carrier l) :
     OneStepR M T R (souslinTreePoset t ht hS) (ZFSet.pair z₀ (heredCardLtIn M.carrier l)) :=
-  oneStepR_pair_of_totallyProper (PartitionQSet.totallyProper_souslinTree ht hS) hT hl hr h1 hA hB
+  oneStepR_pair_of_totallyProper (FarRelationRows.totallyProper_souslinTree ht hS) hT hl hr h1 hA hB
 
 end TopologyByExample.Forcing.SuppliedRates

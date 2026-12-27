@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.DiamondModels.SacksRead
 public import TopologyByExample.Forcing.DiamondModels.SacksSwap
 public import TopologyByExample.Forcing.FanGuessing.BlockReading
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # A function read from a generic filter of perfect trees
@@ -248,7 +249,7 @@ theorem Decides.new (hx : Decides H x) (hc : c ∈ V) (N : ℕ) :
     obtain ⟨m, hm⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega huF)
     have hNm : N < m := zfNat_mem_iff.mp (hm ▸ finSeqs_subset_dom_of_subset htu hNt)
     have key {b b' : ZFSet.{u}} (hb : snoc u b ∈ T) (hne : b ≠ b') :
-        ∀ s ∈ sacksSubtree T (snoc u b), ZFSet.pair (zfNat m) b' ∉ s := by
+        ∀ s ∈ subtreeAt T (snoc u b), ZFSet.pair (zfNat m) b' ∉ s := by
       intro s hs hsb
       have hbu : ZFSet.pair (zfNat m) b ∈ snoc u b := mem_snoc.mpr (.inl (hm ▸ rfl))
       obtain ⟨hsT, h | h⟩ := ZFSet.mem_sep.mp hs

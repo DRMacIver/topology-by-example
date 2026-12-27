@@ -68,10 +68,10 @@ theorem lower (hs : K ⊆ K') (he : ∀ x ∈ K, apply h x = apply h' x)
 theorem Align.transfer (hI : Align P Q K h) (c : Cut P Q) (hw : V ⊆ W)
     (hs : K ⊆ K') (he : ∀ x ∈ K, apply h x = apply h' x)
     (hb : ∀ p ∈ Q.P, p ∈ K' → p ∈ K)
-    (hm : ∀ p, IsNGenericIn W (later Q hw) K p → IsNGenericIn W (later Q hw) K' p) :
-    Align (later P hw) (later Q hw) K' h' := by
+    (hm : ∀ p, IsNGenericIn W (Q.over hw) K p → IsNGenericIn W (Q.over hw) K' p) :
+    Align (P.over hw) (Q.over hw) K' h' := by
   intro x hx hk p hp hr
-  have hp' := lower hs he (P := later P hw) (fun _ hy ↦ hb _ (c.sub hy)) hp
+  have hp' := lower hs he (P := P.over hw) (fun _ hy ↦ hb _ (c.sub hy)) hp
   obtain ⟨q, hq, hqp, hqx⟩ := hI _ hx (hb _ hx hk) _ hp' hr
   exact ⟨_, up he hb hm hq, hqp, hqx⟩
 

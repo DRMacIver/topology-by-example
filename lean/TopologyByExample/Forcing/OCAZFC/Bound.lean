@@ -61,8 +61,8 @@ def OCABounded (M : Set ZFSet.{u}) [TransitiveModel M] (EX B g b : ZFSet.{u}) : 
       ∀ m' ∈ ZFSet.omega.{u}, ZFSet.pair i (ZFSet.pair n m') ∈ EX → m' = m) ∧
   (∀ s ∈ finSeqs ZFSet.omega.{u}, ∀ t ∈ finSeqs ZFSet.omega.{u},
     ZFSet.pair s t ∈ B → ZFSet.pair t s ∈ B) ∧
-  ∀ r ∈ ocaNamesT M, OCATreeK1 (ocaVal codeIndex r g) B →
-    ∃ i ∈ aleph2In M, i ∈ apply b r ∧ ¬ OCACovAt EX (ocaVal codeIndex r g) i
+  ∀ r ∈ ocaNamesT M, OCATreeK1 (nameValue codeIndex r g) B →
+    ∃ i ∈ aleph2In M, i ∈ apply b r ∧ ¬ OCACovAt EX (nameValue codeIndex r g) i
 
 /-- `OCATreeK1` for the slice of `TT` at `r`, with the parameters displayed. -/
 private def K1Raw (w fs TT B r : ZFSet.{u}) : Prop :=
@@ -109,7 +109,7 @@ private theorem covRaw_iff {EX TT r T i : ZFSet.{u}} (h : ∀ k, ZFSet.pair r k 
   simp only [CovRaw, OCACovAt, h]
 
 private theorem boundedRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M] {EX B TT g b : ZFSet.{u}}
-    (h : ∀ r ∈ ocaNamesT M, ∀ k, ZFSet.pair r k ∈ TT ↔ k ∈ ocaVal codeIndex r g)
+    (h : ∀ r ∈ ocaNamesT M, ∀ k, ZFSet.pair r k ∈ TT ↔ k ∈ nameValue codeIndex r g)
     (hb : ZFSet.IsFunc (ocaNamesT M) (aleph2In M) b) :
     BoundedRaw EX B TT (aleph2In M) ZFSet.omega (finSeqs ZFSet.omega) (ocaNamesT M) b ↔
       OCABounded M EX B g b := by
@@ -132,7 +132,7 @@ variable {M hBookM hBookFunc} {G : Set ZFSet.{u}}
 
 theorem ocaVal_mem_extend {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}} (hG : IsGeneric P G)
     {D τ : ZFSet.{u}} (hD : D ∈ M.carrier) (hτ : τ ∈ M.carrier) :
-    ocaVal D τ (genericSet P G) ∈ (M.extend P hG).carrier :=
+    nameValue D τ (genericSet P G) ∈ (M.extend P hG).carrier :=
   have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
   ocaVal_mem (hs hD) (hs hτ) (genericSet_mem_genericExtension P hG.toIsFilter)
 
@@ -144,7 +144,7 @@ theorem exists_ocaNames_stage {α : ZFSet.{u}}
     (hY : Y ∈ (M.extend (fsIterPoset M.carrier book hBookM hBookFunc α hα) hG).carrier)
     (hYD : Y ⊆ D) :
     ∃ τ ∈ ocaNames M.carrier D, (∀ k ∈ D, ∀ t ∈ apply τ k, t ∈ fsDomain M.carrier α) ∧
-      ocaVal D τ (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α hα) G) = Y := by
+      nameValue D τ (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α hα) G) = Y := by
   obtain ⟨τ₀, hτ₀, hN, rfl⟩ := hY
   obtain ⟨τ, hτ, -, hev⟩ := ccc_nice_antichain_map M
     (fsIterPoset M.carrier book hBookM hBookFunc α hα) hD hτ₀ hN
@@ -173,15 +173,15 @@ theorem exists_ocaNames (hG : IsGeneric (iter₂ M hBookM hBookFunc) G) {D Y : Z
     (hD : D ∈ M.carrier) (hY : Y ∈ (M.extend (iter₂ M hBookM hBookFunc) hG).carrier)
     (hYD : Y ⊆ D) :
     ∃ τ ∈ ocaNames M.carrier D,
-      ocaVal D τ (genericSet (iter₂ M hBookM hBookFunc) G) = Y :=
+      nameValue D τ (genericSet (iter₂ M hBookM hBookFunc) G) = Y :=
   let ⟨τ, hτ, _, h⟩ := exists_ocaNames_stage _ (fun _ h ↦ h) hG hD hY hYD
   ⟨τ, hτ, h⟩
 
 /-- One nice name for the sequence of all sets named by members of `ocaNamesT`. -/
 private theorem exists_universalCode (N : Set ZFSet.{u}) [TransitiveModel N] :
     ∃ τ ∈ ocaNames N (ZFSet.prod (ocaNamesT N) codeIndex), ∀ g, ∀ r ∈ ocaNamesT N, ∀ k,
-      ZFSet.pair r k ∈ ocaVal (ZFSet.prod (ocaNamesT N) codeIndex) τ g ↔
-        k ∈ ocaVal codeIndex r g := by
+      ZFSet.pair r k ∈ nameValue (ZFSet.prod (ocaNamesT N) codeIndex) τ g ↔
+        k ∈ nameValue codeIndex r g := by
   have hR := ocaNamesT_mem (M := N)
   have hc := codeIndex_mem (M := N)
   have hD := prod_mem hR hc
@@ -212,17 +212,17 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
     ∃ τ ∈ ocaNamesSeq M.carrier, ∃ τB ∈ ocaNamesB M.carrier, ∃ b ∈ M.carrier,
       ZFSet.IsFunc (ocaNamesT M.carrier) (aleph2In M.carrier) b ∧
       (∀ i ∈ aleph2In M.carrier, ∀ p ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u},
-        ZFSet.pair i p ∈ ocaVal (ZFSet.prod (aleph2In M.carrier)
+        ZFSet.pair i p ∈ nameValue (ZFSet.prod (aleph2In M.carrier)
           (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τ
           (genericSet (iter₂ M hBookM hBookFunc) G) ↔ p ∈ apply xE i) ∧
-      ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
+      nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
         (genericSet (iter₂ M hBookM hBookFunc) G) = B ∧
       ∃ p₁ ∈ G, ∀ K, IsGeneric (iter₂ M hBookM hBookFunc) K → p₁ ∈ K →
         OCABounded M.carrier
-          (ocaVal (ZFSet.prod (aleph2In M.carrier)
+          (nameValue (ZFSet.prod (aleph2In M.carrier)
             (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τ
             (genericSet (iter₂ M hBookM hBookFunc) K))
-          (ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
+          (nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τB
             (genericSet (iter₂ M hBookM hBookFunc) K))
           (genericSet (iter₂ M hBookM hBookFunc) K) b := by
   let P₂ := iter₂ M hBookM hBookFunc
@@ -271,7 +271,7 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
   obtain ⟨τB, hτB, hτBv⟩ := exists_ocaNames hG (prod_mem hFS hFS) hB hBs
   obtain ⟨τT, hτT, hTT⟩ := exists_universalCode M.carrier
   have hDT := prod_mem hR hc
-  let TT := ocaVal (ZFSet.prod (ocaNamesT M.carrier) codeIndex) τT g
+  let TT := nameValue (ZFSet.prod (ocaNamesT M.carrier) codeIndex) τT g
   have hTTM : TT ∈ MG := ocaVal_mem_extend hG hDT ((mem_ocaNames hDT).mp hτT).1
   -- the witnesses in the extension and their bound
   have hdw : Definable2 MG (fun r i ↦ K1Raw ZFSet.omega (finSeqs ZFSet.omega) TT B r →
@@ -284,7 +284,7 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
     have h0 : (∅ : ZFSet.{u}) ∈ aleph2In M.carrier :=
       isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
         (omega_subset_aleph1In (zfNat_mem_omega 0))
-    refine hnot (sigmaK1HomIn_of_treeCode (T := ocaVal codeIndex r g) (ran_mem hx)
+    refine hnot (sigmaK1HomIn_of_treeCode (T := nameValue codeIndex r g) (ran_mem hx)
       (fun x hxr ↦ (ZFSet.pair_mem_prod.mp (hxf.1 (mem_ran.mp hxr).choose_spec)).2)
       (ocaVal_mem_extend hG hc ((mem_ocaNames hc).mp hr).1)
       ((k1Raw_iff (hTT g r hr)).mp (hno ∅ h0).1) fun x hxr ↦ ?_)
@@ -317,7 +317,7 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
   -- a condition forcing it
   have hname {D σ : ZFSet.{u}} (hD : D ∈ M.carrier) (hσ : σ ∈ ocaNames M.carrier D) :
       ∃ ν ∈ M.carrier, IsName P₂.P ν ∧ ∀ K, IsGeneric P₂ K →
-        val K ν = ocaVal D σ (genericSet P₂ K) := by
+        val K ν = nameValue D σ (genericSet P₂ K) := by
     have hσM := ((mem_ocaNames hD).mp hσ).1
     obtain ⟨ν, hν, hn, h⟩ := exists_name_of_relation (Q := P₂) (R := fun k t ↦ t ∈ apply σ k) hD
       (by zfdef)
@@ -344,15 +344,15 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
   have hval (K) (hK : IsGeneric P₂ K) :
       BoundedRaw ((val K ∘ ρ) 0) ((val K ∘ ρ) 1) ((val K ∘ ρ) 2) ((val K ∘ ρ) 3)
         ((val K ∘ ρ) 4) ((val K ∘ ρ) 5) ((val K ∘ ρ) 6) ((val K ∘ ρ) 7) ↔
-      BoundedRaw (ocaVal D₂ τ (genericSet P₂ K)) (ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u})
+      BoundedRaw (nameValue D₂ τ (genericSet P₂ K)) (nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u})
         (finSeqs ZFSet.omega.{u})) τB (genericSet P₂ K))
-        (ocaVal (ZFSet.prod (ocaNamesT M.carrier) codeIndex) τT (genericSet P₂ K))
+        (nameValue (ZFSet.prod (ocaNamesT M.carrier) codeIndex) τT (genericSet P₂ K))
         (aleph2In M.carrier) ZFSet.omega (finSeqs ZFSet.omega) (ocaNamesT M.carrier) b := by
     have h0K : (∅ : ZFSet.{u}) ∈ K := hK.one_mem
-    have e0 : (val K ∘ ρ) 0 = ocaVal D₂ τ (genericSet P₂ K) := hσXv K hK
-    have e1 : (val K ∘ ρ) 1 = ocaVal (ZFSet.prod (finSeqs ZFSet.omega.{u})
+    have e0 : (val K ∘ ρ) 0 = nameValue D₂ τ (genericSet P₂ K) := hσXv K hK
+    have e1 : (val K ∘ ρ) 1 = nameValue (ZFSet.prod (finSeqs ZFSet.omega.{u})
         (finSeqs ZFSet.omega.{u})) τB (genericSet P₂ K) := hσBv K hK
-    have e2 : (val K ∘ ρ) 2 = ocaVal (ZFSet.prod (ocaNamesT M.carrier) codeIndex) τT
+    have e2 : (val K ∘ ρ) 2 = nameValue (ZFSet.prod (ocaNamesT M.carrier) codeIndex) τT
         (genericSet P₂ K) := hσTv K hK
     have e3 : (val K ∘ ρ) 3 = aleph2In M.carrier := val_check h0K _
     have e4 : (val K ∘ ρ) 4 = ZFSet.omega.{u} := val_check h0K _
@@ -363,7 +363,7 @@ theorem exists_bounding_condition (hG : IsGeneric (iter₂ M hBookM hBookFunc) G
   obtain ⟨p₁, hp₁, hforce⟩ := PureFormula.exists_forcing pd_boundedRaw.toPureFormula M P₂ hG hρM
     hρN ((hval G hG).mpr (by rw [hτv, hτBv]; exact hbounded))
   refine ⟨τ, hτ, τB, hτB, b, hb, hbf, fun i hi p hp ↦ ?_, hτBv, p₁, hp₁, fun K hK hpK ↦ ?_⟩
-  · change _ ∈ ocaVal D₂ τ _ ↔ _
+  · change _ ∈ nameValue D₂ τ _ ↔ _
     rw [hτv]; exact hEXiff i hi p hp
   · exact (boundedRaw_iff (hTT _) hbf).mp ((hval K hK).mp (hforce K hK hpK))
 

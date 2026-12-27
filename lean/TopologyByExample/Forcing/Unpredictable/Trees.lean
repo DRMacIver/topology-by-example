@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.Swap
+public import TopologyByExample.Forcing.Sequence.Subtrees
 public import TopologyByExample.Forcing.Unpredictable.LastStep
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.JointProfiles.Iterations
@@ -140,8 +141,8 @@ private theorem mem_zeroSeq {z : ZFSet.{u}} : z ∈ zeroSeq ↔ z = ZFSet.pair �
 trees of finite sequences which have nonempty members. -/
 private theorem hasInvolution_trees {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (hQ : Symmetric Q (finSeqs ZFSet.omega) exchanges) {F : ZFSet.{u}}
-    (he : laverSubtree F zeroSeq ∈ Q.P) (hs : ∀ T ∈ Q.P, ∃ t ∈ T, ∃ k, snoc t k ∈ T) :
-    HasInvolution IsImage exchanges (laverSubtree F zeroSeq) N Q := by
+    (he : subtreeAt F zeroSeq ∈ Q.P) (hs : ∀ T ∈ Q.P, ∃ t ∈ T, ∃ k, snoc t k ∈ T) :
+    HasInvolution IsImage exchanges (subtreeAt F zeroSeq) N Q := by
   have := N.model
   have hl := exchange_isLevelwise.{u}
   have h01 := empty_ne_zfNat_one.{u}
@@ -151,7 +152,7 @@ private theorem hasInvolution_trees {N : CTM.{u}} {Q : ForcingPoset N.carrier}
   obtain ⟨-, -, h2⟩ := (hQ.le _ _).mp h2
   obtain ⟨t, -, k, htk⟩ := hs T hT
   have hF := hQ.sub T hT htk
-  have hfst {t i : ZFSet.{u}} (ht : t ∈ laverSubtree F zeroSeq) (htF : t ∈ finSeqs ZFSet.omega)
+  have hfst {t i : ZFSet.{u}} (ht : t ∈ subtreeAt F zeroSeq) (htF : t ∈ finSeqs ZFSet.omega)
       (hi : ZFSet.pair ∅ i ∈ t) : i = ∅ := by
     rcases (ZFSet.mem_sep.mp ht).2 with h | h
     · exact (ZFSet.pair_inj.mp (mem_zeroSeq.mp (h hi))).2
@@ -181,7 +182,7 @@ theorem zeroSeq_mem_bin : zeroSeq.{u} ∈ rndBinSeqs :=
 
 /-- The exchange of the first values is an involution of Miller forcing. -/
 theorem hasInvolution_miller (N : CTM.{u}) : letI := N.model
-    HasInvolution IsImage exchanges (laverSubtree (finSeqs ZFSet.omega) zeroSeq) N
+    HasInvolution IsImage exchanges (subtreeAt (finSeqs ZFSet.omega) zeroSeq) N
       (millerPoset N.carrier) := by
   have := N.model
   refine hasInvolution_trees (miller_symmetric exchange_isLevelwise exchange_mem exchange_fix)
@@ -239,7 +240,7 @@ private theorem laver_symmetric :
 
 /-- The exchange of the first values is an involution of Laver forcing. -/
 theorem hasInvolution_laver (N : CTM.{u}) : letI := N.model
-    HasInvolution IsImage exchanges (laverSubtree (finSeqs ZFSet.omega) zeroSeq) N
+    HasInvolution IsImage exchanges (subtreeAt (finSeqs ZFSet.omega) zeroSeq) N
       (laverPoset N.carrier) := by
   have := N.model
   have hs : IsLaverStem (finSeqs ZFSet.omega.{u}) ∅ :=
@@ -322,7 +323,7 @@ theorem sacks_symmetric :
 
 /-- The exchange of the first values is an involution of Sacks forcing. -/
 theorem hasInvolution_sacks (N : CTM.{u}) : letI := N.model
-    HasInvolution IsImage exchanges (laverSubtree rndBinSeqs zeroSeq) N (sacksPoset N.carrier) := by
+    HasInvolution IsImage exchanges (subtreeAt rndBinSeqs zeroSeq) N (sacksPoset N.carrier) := by
   have := N.model
   refine hasInvolution_trees sacks_symmetric (sacksSubtree_le
     (mem_sacksP.mp (sacksPoset N.carrier).one_mem_P) zeroSeq_mem_bin).mem_left fun T hT ↦ ?_
@@ -353,7 +354,7 @@ theorem realised_noSouslin_miller_unpredictable (power : Bool) : ∃ N : CTM.{u}
     (fun _ ↦ supplies_miller.mono fun _ _ h ↦ h ▸ addsReal_miller _)
     (fun _ ↦ isDetermined_of_eq millerPoset supplies_miller) isImage_def
     (fun M ↦ have := M.model; exchanges_mem)
-    (fun M ↦ have := M.model; laverSubtree_mem (finSeqs_mem_of_mem omega_mem)
+    (fun M ↦ have := M.model; subtreeAt_mem (finSeqs_mem_of_mem omega_mem)
       (trans (finSeqs_mem_of_mem omega_mem) zeroSeq_mem))
     fun _ ↦ supplies_miller.mono fun N _ h ↦ h ▸ hasInvolution_miller N
 
@@ -368,7 +369,7 @@ theorem realised_noSouslin_laver_unpredictable (power : Bool) : ∃ N : CTM.{u},
     (fun _ ↦ supplies_laver.mono fun _ _ h ↦ h ▸ addsReal_laver _)
     (fun _ ↦ isDetermined_of_eq laverPoset supplies_laver) isImage_def
     (fun M ↦ have := M.model; exchanges_mem)
-    (fun M ↦ have := M.model; laverSubtree_mem (finSeqs_mem_of_mem omega_mem)
+    (fun M ↦ have := M.model; subtreeAt_mem (finSeqs_mem_of_mem omega_mem)
       (trans (finSeqs_mem_of_mem omega_mem) zeroSeq_mem))
     fun _ ↦ supplies_laver.mono fun N _ h ↦ h ▸ hasInvolution_laver N
 
@@ -383,7 +384,7 @@ theorem realised_noSouslin_sacks_unpredictable (power : Bool) : ∃ N : CTM.{u},
     (fun _ ↦ supplies_sacks.mono fun _ _ h ↦ h ▸ addsReal_sacks _)
     (fun _ ↦ isDetermined_of_eq sacksPoset supplies_sacks) isImage_def
     (fun M ↦ have := M.model; exchanges_mem)
-    (fun M ↦ have := M.model; laverSubtree_mem rndBinSeqs_mem
+    (fun M ↦ have := M.model; subtreeAt_mem rndBinSeqs_mem
       (trans rndBinSeqs_mem zeroSeq_mem_bin))
     fun _ ↦ supplies_sacks.mono fun N _ h ↦ h ▸ hasInvolution_sacks N
 

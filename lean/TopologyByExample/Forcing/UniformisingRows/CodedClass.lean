@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.QSetIteration.Class
 
 /-!
@@ -33,16 +34,12 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- The elements `ξ` and `η` of `W` have a common lower bound for the relation `R`. -/
-def Joined (W R ξ η : ZFSet.{u}) : Prop :=
-  ∃ ρ ∈ W, ZFSet.pair ρ ξ ∈ R ∧ ZFSet.pair ρ η ∈ R
-
 /-- The function `e` codes compatibility in the relation `R` on `W` by a member of `H`, and
 a member of `H` colours the codes, so that sets in `Fn` with codes of one colour have lower bounds.
 -/
 structure CodedBy (H Fn W R e : ZFSet.{u}) : Prop where
   func : ZFSet.IsFunc W W e
-  compat : ∃ r ∈ H, ∀ ξ ∈ W, ∀ η ∈ W, Joined W R ξ η ↔
+  compat : ∃ r ∈ H, ∀ ξ ∈ W, ∀ η ∈ W, Meets W R ξ η ↔
     ∃ a ∈ W, ∃ b ∈ W, ZFSet.pair ξ a ∈ e ∧ ZFSet.pair η b ∈ e ∧ ZFSet.pair a b ∈ r
   centred : ∃ g ∈ H, (∀ a ∈ W, ∃ n ∈ ZFSet.omega, ZFSet.pair a n ∈ g) ∧
     ∀ n ∈ ZFSet.omega, ∀ A ∈ Fn, (∀ ξ ∈ A, ∃ a ∈ W, ZFSet.pair ξ a ∈ e ∧ ZFSet.pair a n ∈ g) →

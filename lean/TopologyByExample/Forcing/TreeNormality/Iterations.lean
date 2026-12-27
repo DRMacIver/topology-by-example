@@ -191,7 +191,7 @@ private theorem noPartition_of_iteration {power : Bool} {M : CTM.{u}}
         (dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hd)),
       iff_of_false hf (not_not_intro (hsl.meagreUniformityEqAleph1In hsub hCH h1)),
       iff_of_false hf (not_borelIn_of_boundingNumberEqAleph1In hb),
-      iff_of_false hf (not_closedPartitionIn_of_avoiding ha)⟩ (by simp) fun _ ↦ .inr ha
+      iff_of_false hf (BoundedQSet.not_closedPartitionIn_of_avoiding ha)⟩ (by simp) fun _ ↦ .inr ha
   exact ⟨N, h, hN.continuumEqAleph2In hc, hN.slalomPropertyIn (hsl.slalomPropertyIn hsub hCH h1),
     hN.boundedLocalizationIn (hsl.boundedLocalizationIn hsub hCH h1), hN.separationPrincipleIn,
     hN.unpredictabilityPrincipleIn⟩
@@ -236,7 +236,7 @@ private theorem noPartition_uniformity_of_pair {power : Bool} (W : CTM.{u})
       iff_of_false hf (not_not_intro
         (dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hd)), iff_of_true rfl hn,
       iff_of_false hf (not_borelIn_of_boundingNumberEqAleph1In hb),
-      iff_of_false hf (not_closedPartitionIn_of_avoiding ha)⟩
+      iff_of_false hf (BoundedQSet.not_closedPartitionIn_of_avoiding ha)⟩
   obtain ⟨N, hN, h⟩ := exists_treeExtension_of_pair W (hv.cell_withTree power hc hp) hT (by simp)
     fun _ ↦ .inr ha
   exact ⟨N, h, hN.continuumEqAleph2In hc, hN.separationPrincipleIn,

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Height
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Table
 public import TopologyByExample.Forcing.PPoint.LimitMaster
+public import TopologyByExample.Forcing.Proper.ChainCondition
 
 /-!
 # An elementary model with the data of a forcing order
@@ -41,16 +42,6 @@ structure Knows (P : ForcingPoset V) (θ K : ZFSet.{u}) : Prop extends Model V �
   /-- Subsets of the forcing form a small enough set. -/
   pow : powersetIn V P.P ∈ heredCardLtIn V θ
 
-/-- Every condition of a ccc forcing is a master condition. -/
-theorem ccc_master (hc : HasCCC V P) (hk : Model V θ K) (hp : P.P ∈ K)
-    (hl : P.le ∈ K) (hq : q ∈ P.P) : IsNGenericIn V P K q := by
-  refine ⟨hq, fun D hd hs hh r hr ↦ ?_⟩
-  obtain ⟨A, ha, hm, hd'⟩ := elemSubmodel_exists_maxAntichain_in hk.mem hk.regular
-    hk.elem.2.2 P hp hl hd hs hh
-  obtain ⟨a, haa, hv⟩ := hm.2 r hr.mem_left
-  exact ⟨_, ZFSet.mem_inter.mpr ⟨hd' haa,
-    hk.countable_subset ha (hc _ (hk.trans ha) hm.1) haa⟩, hv⟩
-
 namespace Knows
 
 variable {P : ForcingPoset M.carrier} (h : Knows P θ K)
@@ -73,12 +64,12 @@ theorem ground (hg : IsGeneric P G) (hm : IsNGenericIn M.carrier P K p) (hp : p 
 theorem lift (hc : HasCCC M.carrier P) (hg : IsGeneric P G) :
     Model (M.extend P hg).carrier θ (genericSubmodel P K G) :=
   NoNewReals.model_extend hg (ccc_aleph1In_eq M P hc hg) h.toModel h.points h.order h.pow
-    (ccc_master hc h.toModel h.points h.order P.one_mem_P) hg.one_mem
+    (HasCCC.isNGenericIn hc h.toModel h.points h.order P.one_mem_P) hg.one_mem
 
 /-- Specialisation of the old-set property to a ccc forcing. -/
 theorem old (hc : HasCCC M.carrier P) (hg : IsGeneric P G) (ha : A ∈ K)
     (hx : x ∈ genericSubmodel P K G) (hxa : x ∈ A) : x ∈ K :=
-  h.ground hg (ccc_master hc h.toModel h.points h.order P.one_mem_P) hg.one_mem ha hx hxa
+  h.ground hg (HasCCC.isNGenericIn hc h.toModel h.points h.order P.one_mem_P) hg.one_mem ha hx hxa
 
 end Knows
 

@@ -35,7 +35,7 @@ open CaptureNoNew
 two directions of masterhood that are used. -/
 theorem Interval.transport (h : Interval P Q T)
     {P' Q' : ForcingPoset W} {U U' : ForcingPoset M.carrier}
-    (hh : V ⊆ W) (hp : P' = later P hh) (hq : Q' = later Q hh)
+    (hh : V ⊆ W) (hp : P' = P.over hh) (hq : Q' = Q.over hh)
     (he : Lifts U G A T) (he' : Lifts U' J A S)
     (ht : ∀ K ∈ A,
       (∀ p, IsNGenericIn W P' (genericSubmodel U' K J) p →
@@ -56,7 +56,7 @@ theorem Interval.transport (h : Interval P Q T)
     intro N hn
     obtain ⟨K, hk, rfl⟩ := (he _).mp hn
     exact (ht K hk).2.1 _ hx (hx' _ ((he' _).mpr ⟨_, hk, rfl⟩))
-  refine cover_mono (later P hh) (later Q hh)
+  refine cover_mono (P.over hh) (Q.over hh)
     (A := masters Q T ∩ shadow Q Q x) ?_ (h _ hx hk (ZFSet.mem_inter.mpr ⟨hm', hs⟩))
   intro q hq
   obtain ⟨ha, hb⟩ := ZFSet.mem_inter.mp hq

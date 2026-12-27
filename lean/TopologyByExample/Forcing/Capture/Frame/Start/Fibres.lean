@@ -106,7 +106,7 @@ theorem words (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (ha : Alphabet V Y H)
       exact ⟨hp, ZFSet.mem_sep.mpr ⟨ht, rfl⟩⟩
   refine ⟨?_, hff, hs, fun j hj y hy ↦ (h.test_iff hx hm).mp (hf.fibres _ hj _ hy)⟩
   suffices F = g by rw [this]; exact hg
-  refine func_ext hff hgf fun t ht ↦ func_ext (hh _ ht)
+  refine eq_of_apply_eq hff hgf fun t ht ↦ eq_of_apply_eq (hh _ ht)
     ((mem_funsIn omega_mem hy).mp (apply_mem_codomain hgf ht)).2 fun j hj ↦ ?_
   obtain ⟨hp, ht'⟩ := hg' _ ht _ hj
   rw [he' _ _ hp] at ht'

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.FreePoints.Boxes
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # A poset which adds a set of points to each point family
@@ -41,7 +42,7 @@ variable {X τ φ A J O a a' b c m p q r s t x ξ Φ : ZFSet.{u}}
 
 /-- All points in `a'` which are not in `a` belong to the box `b`. -/
 def Fits (V : Set ZFSet.{u}) [TransitiveModel V] (X a a' b : ZFSet.{u}) : Prop :=
-  ∀ ξ ∈ X, ∀ A ∈ rls V, ZFSet.pair ξ A ∈ b → ∀ t ∈ rlsq V, ZFSet.pair ξ t ∈ a' →
+  ∀ ξ ∈ X, ∀ A ∈ realsIn V, ZFSet.pair ξ A ∈ b → ∀ t ∈ rlsq V, ZFSet.pair ξ t ∈ a' →
     ZFSet.pair ξ t ∉ a → NearIn t (· ∈ A)
 
 /-- The boxes in `O` which contain all points in `a'` which are not in `a`. -/
@@ -50,13 +51,13 @@ def restr (V : Set ZFSet.{u}) [TransitiveModel V] (X O a a' : ZFSet.{u}) : ZFSet
 
 /-- Some countable part of the cover with index `ξ` shows that the points in `a` are small. -/
 def SmallAt (V : Set ZFSet.{u}) [TransitiveModel V] (φ a ξ : ZFSet.{u}) (T : ZFSet.{u}) : Prop :=
-  ∃ c ∈ powersetIn V (rls V), IsCountableIn V c ∧ (∀ A ∈ c, ZFSet.pair ξ A ∈ φ) ∧
+  ∃ c ∈ powersetIn V (realsIn V), IsCountableIn V c ∧ (∀ A ∈ c, ZFSet.pair ξ A ∈ φ) ∧
     ∀ s ∈ T, (∃ A ∈ c, NearIn s (· ∈ A)) ∨ ∃ m ∈ ZFSet.omega, ∀ t ∈ rlsq V, ZFSet.pair ξ t ∈ a →
       ¬ NearIn t fun j ↦ ZFSet.pair m j ∈ s
 
 /-- The points in `a` are small at each index. -/
 def Small (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ a : ZFSet.{u}) : Prop :=
-  ∀ ξ ∈ X, SmallAt V φ a ξ (sec V sq τ ξ)
+  ∀ ξ ∈ X, SmallAt V φ a ξ (sec V natPairs τ ξ)
 
 /-- The set of promises. -/
 def proms (V : Set ZFSet.{u}) [TransitiveModel V] (X J : ZFSet.{u}) : ZFSet.{u} := fms V X \ J
@@ -64,7 +65,7 @@ def proms (V : Set ZFSet.{u}) [TransitiveModel V] (X J : ZFSet.{u}) : ZFSet.{u} 
 /-- The parameters of the poset. -/
 def pars (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ J : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pair (ZFSet.pair (ZFSet.pair X τ) (ZFSet.pair φ J))
-    (ZFSet.pair (ZFSet.pair (rls V) (rlsq V)) (bxs V X))
+    (ZFSet.pair (ZFSet.pair (realsIn V) (rlsq V)) (bxs V X))
 
 /-- The condition with the given components. -/
 def cond (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ J a Φ : ZFSet.{u}) : ZFSet.{u} :=
@@ -133,7 +134,7 @@ theorem CondLe.refl : CondLe V X p p :=
 theorem CondLe.trans (h : CondLe V X r q) (h' : CondLe V X q p) : CondLe V X r p :=
   ⟨fun _ hx ↦ h.1 (h'.1 hx), fun O hO ↦ restr_restr (V := V) (X := X) h'.1 h.1 ▸ h.2 _ (h'.2 O hO)⟩
 
-theorem rlsq_mem : rlsq V ∈ V := powersetIn_mem sq_mem
+theorem rlsq_mem : rlsq V ∈ V := powersetIn_mem natPairs_mem
 
 theorem mem_proms : O ∈ proms V X J ↔ O ∈ fms V X ∧ O ∉ J := ZFSet.mem_sdiff
 
@@ -154,7 +155,7 @@ theorem definable_pro : Definable2 V fun y p : ZFSet.{u} ↦ y = pro p := by
   exact fun _ ↦ fst_mem
 
 theorem definable_fits (hX : X ∈ V) : Definable3 V (Fits V X) := by
-  have h1 := rls_mem (V := V)
+  have h1 := realsIn_mem (V := V)
   have h2 := rlsq_mem (V := V)
   unfold Fits NearIn
   zfdef
@@ -166,11 +167,11 @@ theorem restr_mem (hX : X ∈ V) (hO : O ∈ V) (ha : a ∈ V) (ha' : a' ∈ V) 
 
 theorem definable_small (hX : X ∈ V) (hτ : τ ∈ V) (hφ : φ ∈ V) :
     Definable1 V (Small V X τ φ) := by
-  have h1 := rls_mem (V := V)
+  have h1 := realsIn_mem (V := V)
   have h2 := rlsq_mem (V := V)
   have h3 := powersetIn_mem h1
   have hc := definable1_isCountableIn (M := V)
-  have h : Definable1 V fun a ↦ ∀ ξ ∈ X, ∃ c ∈ powersetIn V (rls V), IsCountableIn V c ∧
+  have h : Definable1 V fun a ↦ ∀ ξ ∈ X, ∃ c ∈ powersetIn V (realsIn V), IsCountableIn V c ∧
       (∀ A ∈ c, ZFSet.pair ξ A ∈ φ) ∧ ∀ s ∈ rlsq V, ZFSet.pair ξ s ∈ τ →
         ((∃ A ∈ c, NearIn s (· ∈ A)) ∨ ∃ m ∈ ZFSet.omega, ∀ t ∈ rlsq V, ZFSet.pair ξ t ∈ a →
           ¬ NearIn t fun j ↦ ZFSet.pair m j ∈ s) := by
@@ -209,7 +210,7 @@ include S
 
 theorem pars_mem : pars V X τ φ J ∈ V :=
   pair_mem (pair_mem (pair_mem S.fams.index_mem S.fams.points_mem)
-    (pair_mem S.fams.cover_mem S.ideal.mem)) (pair_mem (pair_mem rls_mem rlsq_mem)
+    (pair_mem S.fams.cover_mem S.ideal.mem)) (pair_mem (pair_mem realsIn_mem rlsq_mem)
       (bxs_mem S.fams.index_mem))
 
 theorem conds_mem : conds V X τ φ J ∈ V := by
@@ -221,7 +222,7 @@ theorem conds_mem : conds V X τ φ J ∈ V := by
 
 omit S in
 theorem _root_.TopologyByExample.Forcing.PointProduct.small_empty : Small V X τ φ ∅ :=
-  fun _ _ ↦ ⟨∅, (mem_powersetIn rls_mem).mpr ⟨empty_mem V, ZFSet.empty_subset _⟩,
+  fun _ _ ↦ ⟨∅, (mem_powersetIn realsIn_mem).mpr ⟨empty_mem V, ZFSet.empty_subset _⟩,
     isCountableIn_empty,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ _ ↦ .inr ⟨∅, ZFSet.omega_zero,
       fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩⟩

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PartitionTight.Extension
 public import TopologyByExample.Forcing.PartitionTight.Tail
 import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.PartitionTight.ForceMix
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # Successor stages for lines

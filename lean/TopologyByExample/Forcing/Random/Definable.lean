@@ -60,13 +60,13 @@ theorem rnd_pureDelta0_isPrunedTree :
       ∀ s ∈ ρ 0, ∀ m ∈ ρ 1, (∀ i ∈ m, i ∈ dom s) → ∃ r ∈ ρ 0, dom r = m ∧ r ⊆ s) :=
     PureDelta0.ball 0 (PureDelta0.ball 2
       ((PureDelta0.ball 0 (PureDelta0.mem_dom 0 2)).imp
-        (PureDelta0.bex 2 ((rnd_pureDelta0_domEq 0 1).and (PureDelta0.subset 0 2)))))
+        (PureDelta0.bex 2 ((pureDelta0_dom_eq 0 1).and (PureDelta0.subset 0 2)))))
   have h3 : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ∀ s ∈ ρ 0, ∀ n ∈ ρ 1, dom s = n →
         ∃ t ∈ ρ 0, (∀ i ∈ dom t, i ∈ n ∨ i = n) ∧ (∀ i ∈ n, i ∈ dom t) ∧
           n ∈ dom t ∧ s ⊆ t) :=
     PureDelta0.ball 0 (PureDelta0.ball 2
-      ((rnd_pureDelta0_domEq 1 0).imp
+      ((pureDelta0_dom_eq 1 0).imp
         (PureDelta0.bex 2
           ((PureDelta0.ball_dom 0 ((PureDelta0.mem 0 2).or (PureDelta0.eq 0 2))).and
             ((PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).and
@@ -169,13 +169,13 @@ theorem rnd_pureDelta0_hasK :
       ∀ pr ∈ σ 0, ∃ s ∈ σ 5, ∃ y ∈ σ 6, pr = ZFSet.pair s y ∧ dom s = σ 1 ∧
         ∃ a ∈ σ 4, ∃ t ∈ σ 3, y = ZFSet.pair a t ∧ (a ∈ σ 2 ∨ a = σ 2) ∧ dom t = σ 1) :=
     PureDelta0.ball 0 (PureDelta0.bex 6 (PureDelta0.bex 8
-      ((PureDelta0.isPair 1 0 2).and ((rnd_pureDelta0_domEq 1 4).and
+      ((PureDelta0.isPair 1 0 2).and ((pureDelta0_dom_eq 1 4).and
         (PureDelta0.bex 7 (PureDelta0.bex 7
           ((PureDelta0.isPair 1 0 2).and
-            (((PureDelta0.mem 1 7).or (PureDelta0.eq 1 7)).and (rnd_pureDelta0_domEq 0 6)))))))))
+            (((PureDelta0.mem 1 7).or (PureDelta0.eq 1 7)).and (pureDelta0_dom_eq 0 6)))))))))
   have hC2 : PureDelta0 (fun σ : ℕ → ZFSet.{u} =>
       ∀ s ∈ σ 5, dom s = σ 1 → ∃ y ∈ σ 6, ZFSet.pair s y ∈ σ 0) :=
-    PureDelta0.ball 5 ((rnd_pureDelta0_domEq 0 2).imp
+    PureDelta0.ball 5 ((pureDelta0_dom_eq 0 2).imp
       (PureDelta0.bex 7 (PureDelta0.pair_mem 1 0 2)))
   have hC3 : PureDelta0 (fun σ : ℕ → ZFSet.{u} =>
       ∀ s ∈ σ 5, ∀ y₁ ∈ σ 6, ∀ y₂ ∈ σ 6,

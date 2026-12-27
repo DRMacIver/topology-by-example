@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Category.Simple
 public import TopologyByExample.Forcing.Cichon.Localization.Represented
 
 /-!
@@ -24,27 +25,23 @@ universe u
 
 namespace TopologyByExample.Forcing.Point
 
-open Classical in
-/-- First witness, or zero if none exists. -/
-def chooseIndex (p : ℕ → Prop) : ℕ := if h : ∃ i, p i then Nat.find h else 0
-
-theorem chooseIndex_spec {p : ℕ → Prop} (h : ∃ i, p i) : p (chooseIndex p) := by
+theorem chooseIndex_spec {p : ℕ → Prop} (h : ∃ i, p i) : p (first p) := by
   classical
-  rw [chooseIndex, dite_eq_left h]
+  rw [first, dite_eq_left h]
   exact Nat.find_spec h
 
 theorem chooseIndex_eq_iff (p : ℕ → Prop) (i : ℕ) :
-    chooseIndex p = i ↔ (p i ∧ ∀ j < i, ¬ p j) ∨ (0 = i ∧ ¬ ∃ j, p j) := by
+    first p = i ↔ (p i ∧ ∀ j < i, ¬ p j) ∨ (0 = i ∧ ¬ ∃ j, p j) := by
   classical
   by_cases h : ∃ i, p i
-  · simp [chooseIndex, h, Nat.find_eq_iff]
+  · simp [first, h, Nat.find_eq_iff]
   · have hi : ¬ p i := fun hi ↦ h ⟨_, hi⟩
-    simp [chooseIndex, h, hi]
+    simp [first, h, hi]
 
 variable {B : Type u} [CompleteBooleanAlgebra B]
 
 theorem readable_chooseIndex {p : Point B → ℕ → Prop} (h : ∀ i, Represented fun w ↦ p w i) :
-    Readable fun w ↦ chooseIndex (p w) := by
+    Readable fun w ↦ first (p w) := by
   intro i
   simp_rw [chooseIndex_eq_iff]
   refine ((h i).conj ?_).disj ((Represented.const _).conj (Represented.some h).neg)

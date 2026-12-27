@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Pairing.Action
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # The chain condition at the proper cuts
@@ -41,7 +42,7 @@ variable {Λ : Layout M} {κ : ZFSet.{u}}
 /-- The entries of a sequence of pairwise incompatible conditions. -/
 def Separated (B L κ f : ZFSet.{u}) :=
   (∀ ξ ∈ κ, apply f ξ ∈ B) ∧
-    ∀ ξ ∈ κ, ∀ η ∈ κ, ξ ∈ η → ¬CaptureNoNew.Compatible B L (apply f ξ) (apply f η)
+    ∀ ξ ∈ κ, ∀ η ∈ κ, ξ ∈ η → ¬Meets B L (apply f ξ) (apply f η)
 
 /-- To verify the chain condition it suffices to rule out such sequences. -/
 theorem chain (P : ForcingPoset V) (he : aleph2In V = κ)

@@ -35,7 +35,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ x : ZFSet.{u}}
 
 /-- If `2 ^ ℵ₁ = ℵ₂`, then `H(ℵ₂)` has at most `ℵ₂` elements. -/
 theorem hered_card (hP : HasInjectionIn V (powersetIn V (aleph1In V)) (aleph2In V)) :
-    HasInjectionIn V (hered V) (aleph2In V) := by
+    HasInjectionIn V (PartitionForcing.Small V) (aleph2In V) := by
   have h1 := aleph1In_mem (M := V)
   have h2 := aleph2In_mem (M := V)
   have h11 := prod_mem h1 h1
@@ -66,7 +66,7 @@ theorem hered_card (hP : HasInjectionIn V (powersetIn V (aleph1In V)) (aleph2In 
           exact h'
         · exact fun h ↦ ⟨ξ, hξ, η, hη, rfl, h⟩
       · exact fun ξ hξ ↦ ⟨fun h ↦ (ZFSet.mem_sep.mp h).2, fun h ↦ ZFSet.mem_sep.mpr ⟨hξ, h⟩⟩)
-  have hi : HasInjectionIn V (Small V) (ZFSet.prod (powersetIn V
+  have hi : HasInjectionIn V (PartitionForcing.Small V) (ZFSet.prod (powersetIn V
       (ZFSet.prod (aleph1In V) (aleph1In V))) (powersetIn V (aleph1In V))) := by
     refine ⟨F, hF, hFf, fun x hx x' hx' c hc h h' ↦ ?_⟩
     have hn := isFunction_of_isFunc hFf
@@ -87,7 +87,7 @@ variable (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h2θ : aleph2In V ∈
 include hθ hr h2θ
 
 /-- The members of `H(ℵ₂)` belong to `H(θ)`. -/
-theorem hered_subset_heredCardLtIn : hered V ⊆ heredCardLtIn V θ := fun x hx ↦ by
+theorem hered_subset_heredCardLtIn : PartitionForcing.Small V ⊆ heredCardLtIn V θ := fun x hx ↦ by
   obtain ⟨hxV, κ, hκ, h⟩ := (mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In).mp hx
   exact (mem_heredCardLtIn hθ hr.1).mpr ⟨hxV, κ, hr.1.1.isTransitive _ h2θ hκ, h⟩
 
@@ -101,7 +101,7 @@ theorem symPoset_mem_heredCardLtIn (E : Sys V)
   have prod {a b} := prod_mem_heredCardLtIn (a := a) (b := b) hθ hr hω
   have sub {a b : ZFSet.{u}} (ha : a ∈ V) (h : a ⊆ b) (hb : b ∈ heredCardLtIn V θ) :=
     subset_mem_heredCardLtIn_of_mem hθ hr.1 ha hb h
-  have hH : hered V ∈ heredCardLtIn V θ :=
+  have hH : PartitionForcing.Small V ∈ heredCardLtIn V θ :=
     mem_heredCardLtIn_of_subset hθ hr hω hered_mem hsub ⟨_, h2θ, hered_card hP⟩
   have hF : fins V ∈ heredCardLtIn V θ := hsub fins_mem_hered
   have hS : E.S.P ∈ heredCardLtIn V θ := hsub E.small

@@ -18,6 +18,7 @@ import TopologyByExample.Forcing.NSVTower.Model
 import TopologyByExample.Forcing.NSVTower.Product
 import TopologyByExample.Forcing.NSVTower.Stabilise
 import TopologyByExample.Forcing.Preservation.CCCClubs
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # The splitting diamond after forcing with a Souslin tree
@@ -258,7 +259,7 @@ theorem splittingDiamondIn_souslinTree (M : CTM.{u}) (hS : S ∈ M.carrier)
   have hoc : HasInjectionIn M.carrier (insert o o) o :=
     hasInjectionIn_of_mem_cardSuccIn h1 (isLimitOrdinal_aleph2In.2.2 _ aleph1In_mem_aleph2In)
   obtain ⟨c, hc, hci⟩ := hasInjectionIn_prod_of_bounds h1 isCardinalIn_aleph1In
-    omega_subset_aleph1In hS hoi (SplittingColumns.souslinTree_small hS hT) hoc
+    omega_subset_aleph1In hS hoi (hT.hasInjectionIn_aleph1 hS) hoc
   let C' := ZFSet.sep (fun z ↦ ∃ δ ∈ o, ∃ m ∈ ZFSet.omega.{u}, ∃ F ∈ Φ,
     z = ZFSet.pair δ (ZFSet.pair m F) ∧ Column S Φ o k σ c D δ m F)
       (ZFSet.prod o (ZFSet.prod ZFSet.omega Φ))

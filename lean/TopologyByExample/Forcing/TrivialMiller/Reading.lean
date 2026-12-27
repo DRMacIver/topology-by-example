@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TrivialMiller.Generic
 import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.CreatureQSet.Fusion
@@ -90,7 +91,7 @@ private def Rows (P le C K X : ZFSet.{u}) : Prop :=
 
 private theorem exists_rows (hQ : HasCCC V Q) (hC : C ∈ V) (hK : K ∈ V)
     (hT : Table Q ZFSet.omega C U K) :
-    ∃ X ∈ V, X ⊆ ZFSet.prod grid Q.P ∧ Rows Q.P Q.le C K X := by
+    ∃ X ∈ V, X ⊆ ZFSet.prod natPairs Q.P ∧ Rows Q.P Q.le C K X := by
   have hP := Q.P_mem
   have hl := Q.le_mem
   have hω := omega_mem (M := V)
@@ -101,7 +102,7 @@ private theorem exists_rows (hQ : HasCCC V Q) (hC : C ∈ V) (hK : K ∈ V)
   have hfn := isFunction_of_isFunc hf
   let X := ZFSet.pairSep (fun x p ↦ ∃ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, x = ZFSet.pair m i ∧
     ∃ ν ∈ powersetIn V (ZFSet.prod ZFSet.omega Q.P), ZFSet.pair m ν ∈ Φ ∧ ZFSet.pair i p ∈ ν)
-    grid Q.P
+    natPairs Q.P
   have hX {m i p : ZFSet.{u}} (hm : m ∈ ZFSet.omega) (hi : i ∈ ZFSet.omega) (hp : p ∈ Q.P) :
       ZFSet.pair (ZFSet.pair m i) p ∈ X ↔ ZFSet.pair i p ∈ apply Φ m := by
     have hd := pair_apply_mem hfn ((dom_eq_of_isFunc hf).symm ▸ hm)
@@ -131,12 +132,12 @@ private theorem exists_rows_mem (hm : Model V θ N) (hPN : Has N Q) (hQ : HasCCC
   have hg := grid_in hm hPN
   -- Pairs of numbers are bounded by the set of all pairs.
   let R (X : ZFSet.{u}) : Prop :=
-    (∀ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, ∃ p ∈ Q.P, ∃ x ∈ grid, x = ZFSet.pair m i ∧
+    (∀ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, ∃ p ∈ Q.P, ∃ x ∈ natPairs, x = ZFSet.pair m i ∧
       ZFSet.pair x p ∈ X) ∧
-    (∀ x ∈ grid, ∀ p ∈ Q.P, ∀ q ∈ Q.P, ZFSet.pair x p ∈ X → ZFSet.pair x q ∈ X → p = q) ∧
-    (∀ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, ∀ x ∈ grid, ∀ p ∈ Q.P, x = ZFSet.pair m i →
+    (∀ x ∈ natPairs, ∀ p ∈ Q.P, ∀ q ∈ Q.P, ZFSet.pair x p ∈ X → ZFSet.pair x q ∈ X → p = q) ∧
+    (∀ m ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, ∀ x ∈ natPairs, ∀ p ∈ Q.P, x = ZFSet.pair m i →
       ZFSet.pair x p ∈ X → ∃ a ∈ C, ZFSet.pair p (ZFSet.pair m a) ∈ K) ∧
-    ∀ m ∈ ZFSet.omega, ∀ p ∈ Q.P, ∃ i ∈ ZFSet.omega, ∃ q ∈ Q.P, ∃ x ∈ grid, x = ZFSet.pair m i ∧
+    ∀ m ∈ ZFSet.omega, ∀ p ∈ Q.P, ∃ i ∈ ZFSet.omega, ∃ q ∈ Q.P, ∃ x ∈ natPairs, x = ZFSet.pair m i ∧
       ZFSet.pair x q ∈ X ∧ ∃ r ∈ Q.P, ZFSet.pair r p ∈ Q.le ∧ ZFSet.pair r q ∈ Q.le
   have hR (X : ZFSet.{u}) : R X ↔ Rows Q.P Q.le C K X := by
     refine and_congr ?_ (and_congr ?_ (and_congr ?_ ?_))
@@ -159,7 +160,8 @@ private theorem exists_rows_mem (hm : Model V θ N) (hPN : Has N Q) (hQ : HasCCC
           ⟨?_, fun h ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨hm, hi⟩, rfl, h⟩⟩
       rintro ⟨_, -, rfl, h⟩
       exact h
-  obtain ⟨Y, hY, h'⟩ := exists_mem_model hm (prod_in hm hg hP) (R := R) (by unfold R; bdef hne) hX
+  obtain ⟨Y, hY, h'⟩ := exists_mem_model hm (Model.prod_mem hm hg hP) (R :=
+    R) (by unfold R; bdef hne) hX
     hXs ((hR X).mpr h)
   exact ⟨Y, hY, (hR Y).mp h'⟩
 
@@ -206,7 +208,7 @@ theorem exists_code_mem (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTre
     bdef_reindex hR fun | 0 => 2 | 1 => 1 | _ => 0
   have e2 : BDef N fun ρ ↦ S (ρ 0) (ρ 0) (ρ 0) (ρ 0) (ρ 0) := bdef_reindex hS fun _ ↦ 0
   refine ⟨ZFSet.sep F (ZFSet.prod rndBinSeqs ZFSet.omega), sep_mem_model hm.model
-    (prod_in hm.model hB hω) (by unfold F; bdef hne [e1, e2]), fun s n ↦ ?_⟩
+    (Model.prod_mem hm.model hB hω) (by unfold F; bdef hne [e1, e2]), fun s n ↦ ?_⟩
   have key (s' : Str) (i : ℕ) (b : Bool) :
       R (zfNat (encode s')) (zfNat i) (bit b) (bit b) (bit b) ↔ s'[i]? = some b := by
     refine (hRp _ i (encode b) (encode b) (encode b)).trans
@@ -305,7 +307,7 @@ theorem exists_reading (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
     · obtain ⟨i, hi, q, hq, h, r, hr, h6, h7⟩ := h4 _ (hn m) p hp
       exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, i, hi, q, hq, h, h7⟩, h6⟩
   · have h := ar_of_bdef hm (R := fun m l n _ _ ↦ ∃ p ∈ (randomTrees W.carrier).P,
-      ∃ x ∈ grid, x = ZFSet.pair m l ∧ ZFSet.pair x p ∈ X ∧ ∃ t ∈ p, ZFSet.pair t n ∈ Z)
+      ∃ x ∈ natPairs, x = ZFSet.pair m l ∧ ZFSet.pair x p ∈ X ∧ ∃ t ∈ p, ZFSet.pair t n ∈ Z)
       (by bdef hne)
     refine (h.comp hA (f := fun p : (ℕ × ℕ) × Str ↦ (p.1.1, p.1.2, encode p.2, 0, 0))
       (by arith hA)).of_iff fun ⟨⟨m, l⟩, s⟩ ↦ ?_
@@ -317,7 +319,7 @@ theorem exists_reading (hm : ArithModel W.carrier θ N) (hPN : Has N (randomTree
     · exact fun h ↦ ⟨_, hc m l, _, ZFSet.pair_mem_prod.mpr ⟨hn m, hn l⟩, rfl, hcX m l, _, h,
         (hZc _ _).mpr rfl⟩
   · have h := ar_of_bdef hm (R := fun m l a _ _ ↦ ∃ p ∈ (randomTrees W.carrier).P,
-      ∃ x ∈ grid, x = ZFSet.pair m l ∧ ZFSet.pair x p ∈ X ∧ ZFSet.pair p (ZFSet.pair m a) ∈ K)
+      ∃ x ∈ natPairs, x = ZFSet.pair m l ∧ ZFSet.pair x p ∈ X ∧ ZFSet.pair p (ZFSet.pair m a) ∈ K)
       (by bdef hne)
     refine (h.comp hA (f := fun p : (ℕ × ℕ) × ℕ ↦ (p.1.1, p.1.2, p.2, 0, 0))
       (by arith hA)).of_iff fun ⟨⟨m, l⟩, a⟩ ↦ ?_

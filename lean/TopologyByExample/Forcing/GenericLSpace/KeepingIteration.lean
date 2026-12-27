@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GenericLSpace.KeepingOrder
 public import TopologyByExample.Forcing.GenericLSpace.MixedBook
+public import TopologyByExample.Forcing.Poset.Meets
 import TopologyByExample.Forcing.GenericLSpace.FiniteSupportLimit
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.QSetIteration.Preserve

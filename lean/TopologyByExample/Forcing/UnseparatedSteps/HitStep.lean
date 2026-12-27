@@ -252,7 +252,7 @@ theorem CodeCarries.exists_stepTo_hit (hm : ArithModel W θ N)
   swap
   · have := htu.length_le
     omega
-  have hvl := hcG.length_term huG hv
+  have hvl := hcG.length_get huG hv
   have hvs : s.2.2.length ≤ v.length := by
     rw [hvl]
     exact hn.trans (le_len n).le

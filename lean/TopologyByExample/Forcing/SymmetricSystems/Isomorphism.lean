@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SymmetricSystems.MainLemma
+public import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # The isomorphism condition for the forcing with symmetric systems
@@ -36,16 +38,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {E : Sys V} {θ K₁ K₂ h x y
 /-- The forcing with symmetric systems. -/
 noncomputable def symPoset (E : Sys V) : ForcingPoset V := E.poset E.param_mem
 
-theorem model_left (H : IsoPair V θ K₁ K₂ h) : Model V θ K₁ := ⟨H.mem, H.regular, H.large, H.left⟩
-
-theorem model_right (H : IsoPair V θ K₁ K₂ h) : Model V θ K₂ :=
-  ⟨H.mem, H.regular, H.large, H.right⟩
-
-theorem apply_pair (H : IsoPair V θ K₁ K₂ h) (hx : x ∈ K₁) (hy : y ∈ K₁) :
-    apply h (ZFSet.pair x y) = ZFSet.pair (apply h x) (apply h y) :=
-  (H.transfer (PureDelta0.isPair 0 1 2) (ρ := fun | 0 => x | 1 => y | _ => ZFSet.pair x y)
-    (by rintro (_ | _ | _); exacts [hx, hy, (model_left H).pair hx hy])).mp rfl
-
 theorem apply_ord (H : IsoPair V θ K₁ K₂ h) (hx : x ∈ K₁) (h1 : x ∈ aleph1In V) :
     apply h x = x :=
   H.fix hx (ordinal_mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In h1)
@@ -54,26 +46,27 @@ theorem apply_ord (H : IsoPair V θ K₁ K₂ h) (hx : x ∈ K₁) (h1 : x ∈ a
 theorem apply_unpair (H : IsoPair V θ K₁ K₂ h) (hp : ZFSet.pair x y ∈ K₁)
     (he : apply h (ZFSet.pair x y) = ZFSet.pair x y) :
     (x ∈ K₁ ∧ apply h x = x) ∧ y ∈ K₁ ∧ apply h y = y := by
-  obtain ⟨hx, hy⟩ := (model_left H).unpair hp
-  rw [apply_pair H hx hy] at he
+  obtain ⟨hx, hy⟩ := (IsoPair.model₁ H).unpair hp
+  rw [IsoPair.map_pair H hx hy] at he
   exact ⟨⟨hx, (ZFSet.pair_inj.mp he).1⟩, hy, (ZFSet.pair_inj.mp he).2⟩
 
 /-- An isomorphism of submodels, which fixes the parameter, restricts to an isomorphism of
 models. -/
 theorem same_of_isoPair (H : IsoPair V θ K₁ K₂ h) (hT : E.param ∈ K₁)
     (hhT : apply h E.param = E.param) :
-    Iso E (K₁ ∩ hered V) (K₂ ∩ hered V) (apply h) ∧ Same E (K₁ ∩ hered V) (K₂ ∩ hered V) := by
+    Iso E (K₁ ∩ PartitionForcing.Small V) (K₂ ∩ PartitionForcing.Small V) (apply h) ∧
+    Same E (K₁ ∩ PartitionForcing.Small V) (K₂ ∩ PartitionForcing.Small V) := by
   obtain ⟨⟨h1K, h1⟩, hT', hhT'⟩ := apply_unpair H hT hhT
   obtain ⟨⟨hHK, hH⟩, hT', hhT'⟩ := apply_unpair H hT' hhT'
   obtain ⟨⟨hΦK, hΦ⟩, -⟩ := apply_unpair H hT' hhT'
-  have hG₁ := good_of_param (model_left H) hT
-  have hG₂ := good_of_param (model_right H) (hhT ▸ H.image hT)
+  have hG₁ := good_of_param (IsoPair.model₁ H) hT
+  have hG₂ := good_of_param (IsoPair.model₂ H) (hhT ▸ H.image hT)
   have hM₁ := hG₁.isModel
   have hM₂ := hG₂.isModel
   have hm {x a} (hx : x ∈ K₁) (ha : a ∈ K₁) (he : apply h a = a) : x ∈ a ↔ apply h x ∈ a := by
     have := H.iso.2 x hx a ha
     rwa [he] at this
-  have hi : Iso E (K₁ ∩ hered V) (K₂ ∩ hered V) (apply h) := by
+  have hi : Iso E (K₁ ∩ PartitionForcing.Small V) (K₂ ∩ PartitionForcing.Small V) (apply h) := by
     refine ⟨fun x hx ↦ ?_, fun y hy ↦ ?_, fun x hx y hy ↦ H.iso.2 x (ZFSet.mem_inter.mp hx).1 y
       (ZFSet.mem_inter.mp hy).1, fun n x hx y hy ↦ ?_,
       fun ξ hξ hx ↦ apply_ord H (ZFSet.mem_inter.mp hx).1 hξ, fun ξ hξ hy ↦ ?_⟩
@@ -90,11 +83,11 @@ theorem same_of_isoPair (H : IsoPair V θ K₁ K₂ h) (hT : E.param ∈ K₁)
       obtain ⟨hn, -⟩ := ZFSet.mem_inter.mp hn
       obtain ⟨hx, hx'⟩ := ZFSet.mem_inter.mp hx
       obtain ⟨hy, hy'⟩ := ZFSet.mem_inter.mp hy
-      have hK := model_left H
+      have hK := IsoPair.model₁ H
       have hp := (hm (hK.pair (hK.pair (hK.pair hn hx) hy) hv) hΦK hΦ).mp
         ((pair_mem_Φ hx' hy').mpr rfl)
-      rw [apply_pair H (hK.pair (hK.pair hn hx) hy) hv, apply_pair H (hK.pair hn hx) hy,
-        apply_pair H hn hx, hnh] at hp
+      rw [IsoPair.map_pair H (hK.pair (hK.pair hn hx) hy) hv, IsoPair.map_pair H (hK.pair hn hx) hy,
+        IsoPair.map_pair H hn hx, hnh] at hp
       exact ((pair_mem_Φ ((hm hx hHK hH).mp hx') ((hm hy hHK hH).mp hy')).mp hp).symm
     · obtain ⟨hy, hy'⟩ := ZFSet.mem_inter.mp hy
       obtain ⟨x, hx, rfl⟩ := H.preimage hy
@@ -114,7 +107,7 @@ theorem symPoset_le {q p : Finset (Elt E)} :
 /-- A condition which contains the model of a submodel is generic. -/
 theorem generic_of_mem {K : ZFSet.{u}} (hK : Good E θ K) (hT : E.param ∈ K)
     {q : Finset (Elt E)} (hq : IsCondition E.system q) {N : Elt E} (hN : N ∈ q)
-    (hNK : N.carrier = K ∩ hered V) :
+    (hNK : N.carrier = K ∩ PartitionForcing.Small V) :
     IsNGenericIn V (symPoset E) K (ZFSet.pair (codes q) E.param) := by
   refine ⟨mem_symPoset.mpr ⟨q, hq, rfl⟩, fun D hD hDP hd r hr ↦ ?_⟩
   obtain ⟨d, hdD, hdr⟩ := hd r hr.mem_left
@@ -141,7 +134,7 @@ theorem generic_of_mem {K : ZFSet.{u}} (hK : Good E θ K) (hT : E.param ∈ K)
 theorem isPicIn_symPoset (E : Sys V) : IsPicIn V (symPoset E) := by
   classical
   intro θ K₁ K₂ h H _ hP _ hhP _ p hp hpK
-  have hK₁ := model_left H
+  have hK₁ := IsoPair.model₁ H
   -- the isomorphism fixes the parameter
   have hPm {a} (ha : a ∈ K₁) (haP : a ∈ (symPoset E).P) : apply h a ∈ (symPoset E).P := by
     have := (H.iso.2 a ha _ hP).mp haP
@@ -150,10 +143,10 @@ theorem isPicIn_symPoset (E : Sys V) : IsPicIn V (symPoset E) := by
   obtain ⟨hpK', hT⟩ := hK₁.unpair hpK
   have hhT : apply h E.param = E.param := by
     obtain ⟨p', -, he⟩ := mem_symPoset.mp (hPm hpK hp)
-    rw [apply_pair H hpK' hT] at he
+    rw [IsoPair.map_pair H hpK' hT] at he
     exact (ZFSet.pair_inj.mp he).2
   have hG₁ := good_of_param hK₁ hT
-  have hG₂ := good_of_param (model_right H) (hhT ▸ H.image hT)
+  have hG₂ := good_of_param (IsoPair.model₂ H) (hhT ▸ H.image hT)
   obtain ⟨hi, hs⟩ := same_of_isoPair H hT hhT
   -- the two models with a common point
   obtain ⟨i, hi1, hok⟩ := E.ok_ex _ hG₁.isModel.height_mem
@@ -174,7 +167,7 @@ theorem isPicIn_symPoset (E : Sys V) : IsPicIn V (symPoset E) := by
   let a' := a.image (E.system.map N₁ N₂)
   have hcode (X) (hX : X ∈ a) : apply h X.code = (E.system.map N₁ N₂ X).code := by
     obtain ⟨h₁, h₂⟩ := hin haK X hX
-    rw [Elt.code, apply_pair H (ZFSet.mem_inter.mp h₁).1 (ZFSet.mem_inter.mp h₂).1,
+    rw [Elt.code, IsoPair.map_pair H (ZFSet.mem_inter.mp h₁).1 (ZFSet.mem_inter.mp h₂).1,
       apply_ord H (ZFSet.mem_inter.mp h₂).1 X.point_mem]
     exact congrArg₂ _ (Elt.map_fst hN ⟨h₁, h₂⟩ hi).symm (Elt.map_snd hN ⟨h₁, h₂⟩).symm
   have hcK (X) (hX : X ∈ a) : X.code ∈ K₁ := by
@@ -186,7 +179,7 @@ theorem isPicIn_symPoset (E : Sys V) : IsPicIn V (symPoset E) := by
     ext z
     constructor
     · intro hz
-      obtain ⟨x, hx, rfl⟩ := H.preimage ((model_right H).countable_subset (H.image haK)
+      obtain ⟨x, hx, rfl⟩ := H.preimage ((IsoPair.model₂ H).countable_subset (H.image haK)
         (H.countable_image haK hc) hz)
       obtain ⟨X, hX, rfl⟩ := mem_codes.mp ((H.iso.2 x hx _ haK).mpr hz)
       rw [hcode X hX]
@@ -196,7 +189,7 @@ theorem isPicIn_symPoset (E : Sys V) : IsPicIn V (symPoset E) := by
       obtain ⟨X, hX, rfl⟩ := Finset.mem_image.mp hY
       rw [← hcode X hX]
       exact (H.iso.2 _ (hcK X hX) _ haK).mp (code_mem_codes.mpr hX)
-  rw [apply_pair H haK hT, hhT, he] at hhaP ⊢
+  rw [IsoPair.map_pair H haK hT, hhT, he] at hhaP ⊢
   obtain ⟨b, hb, he'⟩ := mem_symPoset.mp hhaP
   obtain rfl := codes_injective (ZFSet.pair_inj.mp he').1
   exact symPoset_le.mpr ⟨hv, hb, hva.map hv (hvq.subset hq₁) (hvq.subset hq₂) hN (hin haK)

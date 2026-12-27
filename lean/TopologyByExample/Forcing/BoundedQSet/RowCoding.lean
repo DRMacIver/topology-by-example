@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.BoundedQSet.Coding
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Width
 public import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # Conditions which code something on each row of an almost disjoint family

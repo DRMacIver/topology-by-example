@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.SymmetricSystems.KeepsSouslin
 
 /-!
@@ -143,7 +144,8 @@ theorem exists_level (hβ : β ∈ aleph1In M.carrier) : ∃ α i, IsLevel E G �
   have hparM := E.param_mem
   have hhM := hered_mem (V := M.carrier)
   let D := ZFSet.sep (fun z ↦ ∃ c ∈ E.conds, z = ZFSet.pair c E.param ∧
-    ∃ m ∈ hered M.carrier, ∃ i ∈ aleph1In M.carrier, ZFSet.pair m i ∈ c ∧ β ∈ m) (symPoset E).P
+    ∃ m ∈ PartitionForcing.Small M.carrier, ∃ i ∈ aleph1In M.carrier, ZFSet.pair m i ∈ c ∧ β ∈ m)
+    (symPoset E).P
   have hD : D ∈ M.carrier := sep_mem_of_definable (by zfdef) (symPoset E).P_mem
   obtain ⟨p, hpG, hpD⟩ := hG.meets_dense D hD fun p hp ↦ by
     obtain ⟨p, hpc, rfl⟩ := mem_symPoset.mp hp
@@ -170,7 +172,7 @@ theorem exists_levels : ∃ L ∈ (M.extend _ hG).carrier, ∀ α i, ZFSet.pair 
   have hhM := hsub (hered_mem (V := M.carrier))
   let L := ZFSet.sep (fun z ↦ ∃ α ∈ aleph1In M.carrier, ∃ i ∈ aleph1In M.carrier,
     z = ZFSet.pair α i ∧ ∃ c ∈ E.conds, ZFSet.pair c E.param ∈ genericSet (symPoset E) G ∧
-      ∃ m ∈ hered M.carrier, ZFSet.pair m i ∈ c ∧ (∀ ξ ∈ α, ξ ∈ m) ∧
+      ∃ m ∈ PartitionForcing.Small M.carrier, ZFSet.pair m i ∈ c ∧ (∀ ξ ∈ α, ξ ∈ m) ∧
         ∀ ξ ∈ m, ξ ∈ aleph1In M.carrier → ξ ∈ α)
         (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
   refine ⟨L, sep_mem_of_definable (by zfdef) (prod_mem h1 h1), fun α i ↦

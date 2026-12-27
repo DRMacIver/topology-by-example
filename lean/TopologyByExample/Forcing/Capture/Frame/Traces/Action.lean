@@ -30,20 +30,6 @@ open TransitiveModel CaptureVertices
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {X H m n σ i a t x y u v f : ZFSet.{u}}
 
-/-- A function on a fixed domain is determined by its entries. -/
-theorem func_ext {Y : ZFSet.{u}} (hu : ZFSet.IsFunc m X u) (hv : ZFSet.IsFunc m Y v)
-    (he : ∀ i ∈ m, apply u i = apply v i) : u = v := by
-  ext z
-  constructor
-  · intro h
-    obtain ⟨i, hi, x, -, rfl⟩ := ZFSet.mem_prod.mp (hu.1 h)
-    rw [← apply_eq_of_mem (isFunction_of_isFunc hu) h, he i hi]
-    exact pair_apply_mem_of_isFunc hv hi
-  intro h
-  obtain ⟨i, hi, x, -, rfl⟩ := ZFSet.mem_prod.mp (hv.1 h)
-  rw [← apply_eq_of_mem (isFunction_of_isFunc hv) h, ← he i hi]
-  exact pair_apply_mem_of_isFunc hu hi
-
 omit [TransitiveModel V] in
 /-- The value of a symbol is unique. -/
 theorem Reads.unique (h : Reads V a t x) (h' : Reads V a t y) : x = y := by
@@ -55,7 +41,7 @@ omit [TransitiveModel V] in
 /-- Pattern evaluation is unique on tuples. -/
 theorem Fills.unique (h : Fills V m σ t u) (h' : Fills V m σ t v)
     (hu : ZFSet.IsFunc m X u) (hv : ZFSet.IsFunc m X v) : u = v :=
-  func_ext hu hv fun _ hi ↦ (h _ hi).unique (h' _ hi)
+  eq_of_apply_eq hu hv fun _ hi ↦ (h _ hi).unique (h' _ hi)
 
 /-- The value of an allowed symbol exists. -/
 theorem read_exists (hn : n ∈ V) (hs : H ⊆ X) (ha : a ∈ symbols n H)

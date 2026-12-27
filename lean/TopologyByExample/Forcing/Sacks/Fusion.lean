@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Sacks.Splitting
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Fusion of Sacks trees, Axiom A and properness
@@ -289,14 +290,14 @@ a Sacks tree `S` with `SacksLeAt M (zfNat n) S T` such that every Sacks tree `R 
 further extension `R' ≤ V w` for some `w`. -/
 theorem sacks_keep_pieces {T : ZFSet.{u}} (hT : IsSacksTree M T) (n : ℕ)
     (V : (Fin (n - 1) → Bool) → ZFSet.{u})
-    (hV : ∀ w, (sacksPoset M).Le (V w) (sacksSubtree T (sacksBranch T (n - 1) w))) :
+    (hV : ∀ w, (sacksPoset M).Le (V w) (subtreeAt T (sacksBranch T (n - 1) w))) :
     SacksLeAt M (zfNat.{u} n) (sacksUnion (n - 1) V) T ∧
       ∀ R, (sacksPoset M).Le R (sacksUnion (n - 1) V) →
         ∃ w, ∃ R', (sacksPoset M).Le R' R ∧ (sacksPoset M).Le R' (V w) := by
   let k := n - 1
   let S := sacksUnion k V
   have hVT : ∀ w, IsSacksTree M (V w) := fun w => (sacksPoset_le_iff.mp (hV w)).1
-  have hVSub : ∀ w, V w ⊆ sacksSubtree T (sacksBranch T k w) := fun w =>
+  have hVSub : ∀ w, V w ⊆ subtreeAt T (sacksBranch T k w) := fun w =>
     (sacksPoset_le_iff.mp (hV w)).2.2
   have hS_sub : S ⊆ T := fun x hx => by
     obtain ⟨w, hxw⟩ := mem_sacksUnion_iff.mp hx
@@ -359,7 +360,7 @@ theorem sacks_keep_pieces {T : ZFSet.{u}} (hT : IsSacksTree M T) (n : ℕ)
       obtain ⟨w', hrw'⟩ := mem_sacksUnion_iff.mp (hRsub hrR)
       have hEq := hUniqueBranch rfl rfl hwr hrw'
       exact hEq ▸ hrw'
-    refine ⟨w, sacksSubtree R r, sacksSubtree_le hR hrR,
+    refine ⟨w, subtreeAt R r, sacksSubtree_le hR hrR,
       sacksPoset_le_iff.mpr ⟨hR.subtree hrR, hVT w, fun x hx => ?_⟩⟩
     obtain ⟨hxR, hxr | hrx⟩ := ZFSet.mem_sep.mp hx
     · exact (hVT w).prefix_mem hrVw (hR.subset_finSeqs hxR) hxr
@@ -376,7 +377,7 @@ theorem sacks_axiomA_compat {T A : ZFSet.{u}} (hT : IsSacksTree M T) {n : ZFSet.
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
   let k := m - 1
   let pick : (Fin k → Bool) → ZFSet.{u} × ZFSet.{u} := fun w =>
-    let Tw := sacksSubtree T (sacksBranch T k w)
+    let Tw := subtreeAt T (sacksBranch T k w)
     open Classical in
     if h : ∃ a ∈ A, (sacksPoset M).Compat Tw a then
       let a := Classical.choose h
@@ -385,7 +386,7 @@ theorem sacks_axiomA_compat {T A : ZFSet.{u}} (hT : IsSacksTree M T) {n : ZFSet.
     else (Tw, ∅)
   let V : (Fin k → Bool) → ZFSet.{u} := fun w => (pick w).1
   let B : (Fin k → Bool) → ZFSet.{u} := fun w => (pick w).2
-  have hV : ∀ w, (sacksPoset M).Le (V w) (sacksSubtree T (sacksBranch T k w)) := fun w => by
+  have hV : ∀ w, (sacksPoset M).Le (V w) (subtreeAt T (sacksBranch T k w)) := fun w => by
     classical
     dsimp only [V, pick]
     split_ifs with h
@@ -419,7 +420,7 @@ theorem sacks_axiomA_compat {T A : ZFSet.{u}} (hT : IsSacksTree M T) {n : ZFSet.
     have hR'P : R' ∈ (sacksPoset M).P := mem_sacksP.mpr (sacksPoset_le_iff.mp hR'R).1
     have hR'a : (sacksPoset M).Le R' a := (sacksPoset M).le_trans hR'R hRa
     classical
-    have hEx : ∃ b ∈ A, (sacksPoset M).Compat (sacksSubtree T (sacksBranch T k w)) b :=
+    have hEx : ∃ b ∈ A, (sacksPoset M).Compat (subtreeAt T (sacksBranch T k w)) b :=
       ⟨a, haA, R', hR'P, (sacksPoset M).le_trans hR'V (hV w), hR'a⟩
     refine mem_sacksUnion_iff.mpr ⟨w, ?_⟩
     dsimp only [B, pick]

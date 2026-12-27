@@ -52,7 +52,7 @@ theorem IsSeq.mem_submodel {C 𝔽 B f : ZFSet.{u}} {ℓ : ℕ → ℕ} {S F : �
     (i : ℕ) : S i ∈ N ∧ F i ∈ N := by
   have hne := hN.nonempty
   have hω := hN.omega
-  have hCF := prod_mem_submodel hN.model hC h𝔽
+  have hCF := PPointLimit.Model.prod_mem hN.model hC h𝔽
   have hi := hN.nat i
   constructor
   · obtain ⟨S', hS', h1⟩ := hN.model.pick (sep_mem_model hN.model hC

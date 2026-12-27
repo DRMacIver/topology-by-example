@@ -116,7 +116,7 @@ theorem plain_borel (Q : ForcingPoset M.carrier)
     Borel (prodPoset P Q) X m (plain P Q (tuples M.carrier X m) E) := by
   refine Borel.of_happens (plain_code Q (tuples_mem _ hx _ (trans omega_mem hm)) he.toCode)
     hx hm fun J hj ↦ ?_
-  obtain ⟨G, H, hg, hh, rfl⟩ := split_generic hj
+  obtain ⟨G, H, hg, hh, rfl⟩ := Product.exists_eq_joint hj
   exact (CaptureSucc.test_up (inclusion hg hh hj) (subset_genericExtension _ hg.one_mem hx) hm
     (he.happens hx hm hg)).of_iff fun _ _ ↦ (happens_plain he.toCode hh).symm
 

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.CheckTerm
+public import TopologyByExample.Forcing.Model.InclusionRelations
 public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Boolean.Preservation
 public import TopologyByExample.Forcing.Boolean.SetOrder
@@ -38,15 +39,9 @@ namespace ForcingPoset
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   {P : ForcingPoset V} {A o : ZFSet.{u}}
 
-/-- The set coding inclusion on a family of sets. -/
-def inclusionGraph (A : ZFSet.{u}) := ZFSet.pairSep (fun p q ↦ p ⊆ q) A A
-
-theorem inclusionGraph_mem (ha : A ∈ V) : inclusionGraph A ∈ V :=
-  pairSep_mem (by zfdef) ha ha
-
-theorem inclusionGraph_term : Term.{u} fun _ _ ρ ↦ inclusionGraph (ρ 0) := by
-  refine Term.of_mem (fun _ _ _ h ↦ inclusionGraph_mem (h 0)) ?_
-  simp only [inclusionGraph, ZFSet.mem_pairSep]
+theorem inclusionGraph_term : Term.{u} fun _ _ ρ ↦ inclusionOn (ρ 0) := by
+  refine Term.of_mem (fun _ _ _ h ↦ inclusionOn_mem (h 0)) ?_
+  simp only [inclusionOn, ZFSet.mem_pairSep]
   uform_auto
 
 theorem ofInclusion_sets {ha : A ∈ V} {ho : o ∈ A} {h : ∀ ⦃p⦄, p ∈ A → p ⊆ o}
@@ -57,7 +52,7 @@ theorem ofInclusion_sets {ha : A ∈ V} {ho : o ∈ A} {h : ∀ ⦃p⦄, p ∈ A
 theorem SetOrder.lift (h : P.SetOrder) (hs : V ⊆ W) : (P.lift hs).SetOrder :=
   ⟨h.nonempty, h.le_iff⟩
 
-theorem SetOrder.graph (h : P.SetOrder) : P.le = inclusionGraph P.P := by
+theorem SetOrder.graph (h : P.SetOrder) : P.le = inclusionOn P.P := by
   refine ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
   · obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp (P.le_subset hz)
     exact mem_relation.mpr ⟨hp, hq, (h.le_iff hp hq).mp hz⟩
@@ -101,7 +96,7 @@ variable {R : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) �
 
 /-- Forcing a property of a ground parameter by the inclusion order on `A`. -/
 def OnSets (V : Set ZFSet.{u}) (A o x : ZFSet.{u}) : Prop :=
-  h.Forced V A (inclusionGraph A) o fun _ ↦ check o x
+  h.Forced V A (inclusionOn A) o fun _ ↦ check o x
 
 theorem onSets : Uniform.{u} fun V _ ρ ↦ h.OnSets V (ρ 0) (ρ 1) (ρ 2) :=
   h.forced_terms (.var 0) inclusionGraph_term (.var 1) (.last (.checkName (.var 1) (.var 2)))

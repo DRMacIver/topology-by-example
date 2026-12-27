@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterLaver.StepFormula
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Model.DependentChoice
 
@@ -148,7 +149,7 @@ theorem family_soleFam (ho : o ∈ N) (hne : o.Nonempty) (hv : v ∈ N) :
 
 /-- The sections of the family of coideals. -/
 theorem sec_soleFam (ho : o ∈ N) (hne : o.Nonempty) (hv : v ∈ N) (ht : t ∈ finSeqs ZFSet.omega) :
-    sec (mixed N (positives N o (soleFam N o v)) (positives N o (soleFam N o v))) t =
+    sectionOf (mixed N (positives N o (soleFam N o v)) (positives N o (soleFam N o v))) t =
       positives N o (soleFam N o v) := by
   have h := coideal_soleFam ho hne hv
   by_cases he : dom t ∈ evens ZFSet.omega
@@ -206,21 +207,23 @@ private theorem soleBodyOn_iff (h2 : ρ 2 = finSeqs ZFSet.omega) (h5 : ρ 5 = o)
     SoleBodyOn N ρ v F ↔ Body N (mixed N (positives N o v) (positives N o v)) F := by
   unfold SoleBodyOn FamPosOn
   rw [h2, h5, h7, h12]
-  have hsub (hF' : F ⊆ full) (t : ZFSet.{u}) : sec F t ⊆ ZFSet.omega := fun k hk ↦
-    (ZFSet.pair_mem_prod.mp (hF' (mem_sec.mp hk))).2
+  have hsub (hF' : F ⊆ full) (t : ZFSet.{u}) : sectionOf F t ⊆ ZFSet.omega := fun k hk ↦
+    (ZFSet.pair_mem_prod.mp (hF' (mem_sectionOf.mp hk))).2
   have hsec {t : ZFSet.{u}} (ht : t ∈ finSeqs ZFSet.omega) :
-      sec F t ∈ sec (mixed N (positives N o v) (positives N o v)) t ↔ sec F t ∈ positives N o v :=
+      sectionOf F t ∈ sectionOf (mixed N (positives N o v) (positives N o v)) t ↔ sectionOf F t ∈
+      positives N o v :=
     (mem_sec_mixed h1 h1 ht).trans ⟨fun h ↦ (em _).elim h.1 h.2, fun h ↦ ⟨fun _ ↦ h, fun _ ↦ h⟩⟩
   constructor
   · rintro ⟨h, h'⟩
     refine ⟨hF, h, fun t ht ↦ (hsec ht).mpr ?_⟩
     obtain ⟨Y, hY, hYo, h3, h4, h5⟩ := h' t ht
-    obtain rfl : Y = sec F t := ZFSet.ext fun k ↦ ⟨fun hk ↦ mem_sec.mpr (h3 k (hYo hk) hk),
-      fun hk ↦ h4 k (hsub h t hk) (mem_sec.mp hk)⟩
+    obtain rfl : Y = sectionOf F t :=
+      ZFSet.ext fun k ↦ ⟨fun hk ↦ mem_sectionOf.mpr (h3 k (hYo hk) hk),
+      fun hk ↦ h4 k (hsub h t hk) (mem_sectionOf.mp hk)⟩
     exact mem_positives.mpr ⟨hY, hYo, h5⟩
   · intro h
-    exact ⟨h.sub, fun t ht ↦ ⟨sec F t, sec_mem hF (seq_mem ht), hsub h.sub t,
-      fun k _ hk ↦ mem_sec.mp hk, fun k _ hk ↦ mem_sec.mpr hk,
+    exact ⟨h.sub, fun t ht ↦ ⟨sectionOf F t, sectionOf_mem hF (seq_mem ht), hsub h.sub t,
+      fun k _ hk ↦ mem_sectionOf.mp hk, fun k _ hk ↦ mem_sectionOf.mpr hk,
         (mem_positives.mp ((hsec ht).mp (h.part t ht))).2.2⟩⟩
 
 private theorem soleOn_iff (hJ : J ∈ N) (hJc : IsCoding J) (ho : o ∈ N) (hne : o.Nonempty)

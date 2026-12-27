@@ -32,7 +32,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel PartitionForcing ProperIteration
-open BoundedQSet (isBackdrop_tree)
 
 namespace BoundedQSet
 

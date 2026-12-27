@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Laver.Decision
 public import TopologyByExample.Forcing.Laver.FiniteUnions
 public import TopologyByExample.Forcing.Laver.ProtectedNodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Localizing a name while preserving a level of Laver fusion
@@ -101,7 +102,7 @@ theorem laver_keep_pieces (hT : IsLaverTree M T) (n : ℕ) {P : ZFSet.{u} → Pr
   refine laver_keep_pieces_at hT n (P := P) ?_
   intro s hs t ht hst
   obtain ⟨hU, hu⟩ := isLaverTree_laverSubtree hT hs ht hst
-  have hle := laverPoset_le_iff.mpr ⟨hU, hT, laverSubtree_subset _ _⟩
+  have hle := laverPoset_le_iff.mpr ⟨hU, hT, subtreeAt_subset⟩
   obtain ⟨V, hv, hv', hh⟩ := hp _ hle t hu
   exact ⟨V, hv.trans hle, hv', hh⟩
 

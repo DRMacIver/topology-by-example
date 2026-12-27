@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Equality
 public import TopologyByExample.Forcing.Boolean.Reading.TableLift
 public import TopologyByExample.Forcing.Boolean.Reading.Enumeration
 

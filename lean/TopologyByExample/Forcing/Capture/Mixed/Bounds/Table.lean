@@ -90,7 +90,7 @@ theorem Context.previous {hi : i ∈ L.δ} (h : L.Context X) (hg : IsGeneric (L.
     refine ⟨_, hj, ?_⟩
     rw [table_apply _ _ _ hj, ← (he _ ha' _).mp har, (L.code_iff (L.ord.mem_trans hj hi)).mp hja]
   rw [hv]
-  exact hm.sep (model_prod_mem hm (hs hik) hb)
+  exact hm.sep (Model.prod_mem hm (hs hik) hb)
     (PureDelta0.bex 1 (PureDelta0.bex 3 (PureDelta0.bex 5
       ((PureDelta0.pair_mem 2 1 7).and
         ((PureDelta0.pair_mem 1 0 8).and (PureDelta0.isPair 2 0 3))))))

@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.FiniteSupportAlpha.RandomSubmodels
 public import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 import TopologyByExample.Forcing.Preservation.ContinuumBound
@@ -194,7 +196,7 @@ theorem LastStep.avoidsSparseIn {W N : CTM.{u}} (h : LastStep W N) {K : ZFSet.{u
     have hn := collapseAleph2_noNewAleph1Sequences W _ hG
     refine key hn.subset fun D hD hDK hD1 ↦ ?_
     have hKs : HasInjectionIn _ K (aleph1In _) :=
-      CohenSymmetry.small_of_countable (hn.subset hK) (hn.up hKc)
+      smallIn_of_isCountableIn (hn.subset hK) (hn.up hKc)
     have hDP : D ⊆ powersetIn W.carrier K := fun F hF ↦ by
       rw [← hn.powersetIn_eq hK hKs]
       exact (mem_powersetIn (hn.subset hK)).mpr ⟨trans hD hF, hDK F hF⟩

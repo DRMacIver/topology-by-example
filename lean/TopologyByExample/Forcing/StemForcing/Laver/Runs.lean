@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.Subtrees
 public import TopologyByExample.Forcing.StemForcing.Laver.Reading
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.FilterMiller.Coding
@@ -409,9 +410,9 @@ theorem exists_laver_run (h : Labels (laverPoset V) (LaverStem V) L Z)
             obtain ⟨n, hn⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega hvs)
             rwa [hT.unique n hx hyW hn]
         obtain rfl := hT.time hE'
-        have hCt : IsLaverTree V (laverSubtree t (snoc v j)) := by
+        have hCt : IsLaverTree V (subtreeAt t (snoc v j)) := by
           by_cases hvu' : snoc v j ⊆ u
-          · have : laverSubtree t (snoc v j) = t := ZFSet.ext fun w ↦ by
+          · have : subtreeAt t (snoc v j) = t := ZFSet.ext fun w ↦ by
               refine ⟨fun h ↦ (ZFSet.mem_sep.mp h).1, fun h ↦ ZFSet.mem_sep.mpr ⟨h, ?_⟩⟩
               rcases hu.2.1 w h with h1 | h1
               · exact finSeqs_prefix_linear (htT.2.1 h) hvjs (htT.2.1 hu.1) h1 hvu'
@@ -420,15 +421,15 @@ theorem exists_laver_run (h : Labels (laverPoset V) (LaverStem V) L Z)
           · rcases hu.2.1 _ hvt with h1 | h1
             · exact (hvu' h1).elim
             · exact (isLaverTree_laverSubtree htT hu hvt h1).1
-        have hsub : laverSubtree t (snoc v j) ⊆ C' := fun w hw ↦ by
+        have hsub : subtreeAt t (snoc v j) ⊆ C' := fun w hw ↦ by
           obtain ⟨hwt, hw'⟩ := ZFSet.mem_sep.mp hw
           have hst := (h.stem hy2).2
           rcases hw' with h1 | h1
           · exact (mem_laverP.mp hC').prefix_mem hst.1 (htT.2.1 hwt) h1
           · obtain ⟨l, D', a, hwW⟩ := hQi.mp (hqQ _ (htq hwt) fun _ ha ↦ h1 (hv₀ ha))
             exact hT.nested' hy hwW h1 (h.stem (hWL hwW).2).2.1
-        exact ⟨laverSubtree t (snoc v j), mem_laverP.mpr hCt,
-          laverPoset_le_iff.mpr ⟨hCt, htT, laverSubtree_subset _ _⟩, _, hy, j, hj, C', hC', z', hz',
+        exact ⟨subtreeAt t (snoc v j), mem_laverP.mpr hCt,
+          laverPoset_le_iff.mpr ⟨hCt, htT, subtreeAt_subset⟩, _, hy, j, hj, C', hC', z', hz',
           rfl, hE', laverPoset_le_iff.mpr ⟨hCt, mem_laverP.mp hC', hsub⟩⟩
     exact ⟨_, ⟨hx', _, _, _, rfl, hG.upward hsG hsC.mem_right hsC⟩, hER hE'⟩
   choose nx hnx hnxR using hnext

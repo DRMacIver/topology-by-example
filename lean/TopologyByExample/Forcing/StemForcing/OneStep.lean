@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.StemForcing.Construct
 import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.TestSystems.Names
@@ -67,7 +68,7 @@ private theorem exists_first_state {V : Set ZFSet.{u}} [TransitiveModel V]
     {ℙ : ForcingPoset V} {I : Info.{u}}
     {D D₀ W₀ r g : ZFSet.{u}} {Row : ℕ → ZFSet.{u}} {e₀ : ℕ → ℕ} {c : ℕ} {n : ℕ → ℕ}
     (h : StemModel ℙ St θ N I) (hc : Caught (reals N) a S) (hR : Rows ℙ e₀ D)
-    (hnm : ∀ κ, nm ℙ D κ ∈ N) (hL : IsList Row D) (hT : Table ℙ grid tests W₀ D₀)
+    (hnm : ∀ κ, nm ℙ D κ ∈ N) (hL : IsList Row D) (hT : Table ℙ natPairs tests W₀ D₀)
     (hRow : ∀ e < c, Row e = rowOf ℙ D₀ e) (hr : r ∈ N) (hg : g ∈ N)
     (hI : InterpretsR (valueTests V a S d) rates ℙ D₀ c r g)
     (hfree : ∀ e < c, (valueTests V a S d).Free g e (n e)) :

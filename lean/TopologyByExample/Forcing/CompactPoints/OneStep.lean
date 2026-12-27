@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.CompactPoints.Family
 public import TopologyByExample.Forcing.CompactPoints.FreeSequence
 public import TopologyByExample.Forcing.CompactPoints.Proper
 public import TopologyByExample.Forcing.FarRelationRows.SmallCopy
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.CompactPoints.Small
 
 /-!
@@ -63,7 +64,7 @@ family omits the point of an ultrafilter. There is a good poset with at most `�
 that each extension by it contains a good poset which adds a free sequence for the relation of being
 far. -/
 theorem Omits.exists_step {N : CTM.{u}} (S : Omits N.carrier R F z) (hCH : CHIn N.carrier)
-    (hRs : R ⊆ ZFSet.prod (reals N.carrier) (reals N.carrier)) :
+    (hRs : R ⊆ ZFSet.prod (realsIn N.carrier) (realsIn N.carrier)) :
     ∃ Q : ForcingPoset N.carrier, GoodPoset N Q ∧
       HasInjectionIn N.carrier Q.P (aleph1In N.carrier) ∧ ∀ G (hG : IsGeneric Q G),
         ∃ Q' : ForcingPoset (N.extend Q hG).carrier, GoodPoset (N.extend Q hG) Q' ∧
@@ -94,7 +95,7 @@ theorem Omits.exists_step {N : CTM.{u}} (S : Omits N.carrier R F z) (hCH : CHIn 
           (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In))
   have h1 : aleph1In (N.extend _ hG).carrier = aleph1In N.carrier :=
     countablyClosed_aleph1In_eq N _ hcl hG
-  have hr : reals (N.extend _ hG).carrier = reals N.carrier :=
+  have hr : realsIn (N.extend _ hG).carrier = realsIn N.carrier :=
     countablyClosed_powersetIn_omega_eq N _ hcl hG
   have hsub := subset_genericExtension (descend T hz hzu) hG.one_mem
   obtain ⟨I, P, hCH', hC, hP, hW⟩ := exists_pointSetting hCH T hz hzu haway hF hG
@@ -116,7 +117,7 @@ theorem Omits.exists_step {N : CTM.{u}} (S : Omits N.carrier R F z) (hCH : CHIn 
 /-- **Larger models.** The hypotheses pass to larger models with the same sets of natural
 numbers. -/
 theorem Omits.lift {V V' : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel V']
-    (S : Omits V R F z) (hV : V ⊆ V') (hr : reals V' = reals V) : Omits V' R F z := by
+    (S : Omits V R F z) (hV : V ⊆ V') (hr : realsIn V' = realsIn V) : Omits V' R F z := by
   have hω := omega_mem (M := V)
   have hω' := omega_mem (M := V')
   refine ⟨⟨hV S.rel_mem, hr ▸ S.far⟩, hV S.fam_mem, hr ▸ S.fam_ultra, hr ▸ ⟨S.compact.1,
@@ -128,7 +129,7 @@ theorem Omits.lift {V V' : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel V
   let c := ZFSet.sep (fun m ↦ ∃ q ∈ s, ZFSet.pair q m ∈ e) ZFSet.omega
   have hd : Definable1 V' fun m ↦ ∃ q ∈ s, ZFSet.pair q m ∈ e :=
     .bex' (.const hs) (.mem' (.pair (.var 0) (.var 1)) (.const heV))
-  have hc : c ∈ reals V := hr ▸ mem_reals.mpr ⟨sep_mem_of_definable hd hω', ZFSet.sep_subset⟩
+  have hc : c ∈ realsIn V := hr ▸ mem_reals.mpr ⟨sep_mem_of_definable hd hω', ZFSet.sep_subset⟩
   have hcV := (mem_reals.mp hc).1
   have hd' : Definable2 V fun n m ↦ ∃ l ∈ c, ZFSet.pair (ZFSet.pair n m) l ∈ e :=
     .bex' (.const hcV) (.mem' (.pair (.pair (.var 1) (.var 2)) (.var 0)) (.const he))

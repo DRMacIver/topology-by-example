@@ -122,11 +122,11 @@ theorem exists_isPointBook (hGCH : GCHIn M.carrier) : ∃ b ∈ M.carrier, IsPoi
       exacts [(h γ' hγ' h').elim, h']
   · obtain ⟨γ, hγ, hαγ, hγx⟩ := hbs x hx α hα
     have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-    have h1 := succ_mem hγ
-    have h2 := succ_mem h1
-    have h3 := succ_mem h2
-    have h4 := succ_mem h3
-    have h5 := succ_mem h4
+    have h1 := insert_self_mem_aleph2In hγ
+    have h2 := insert_self_mem_aleph2In h1
+    have h3 := insert_self_mem_aleph2In h2
+    have h4 := insert_self_mem_aleph2In h3
+    have h5 := insert_self_mem_aleph2In h4
     exact ⟨_, h5, hαγ.trans ((hsub _).trans ((hsub _).trans ((hsub _).trans ((hsub _).trans
       (hsub _))))), isFree_of_five h2 rfl h3 h4 rfl h5,
         hm.mpr ⟨h5, hx, .inl ⟨γ, hγ, ⟨isFree_of_five h2 rfl h3 h4 rfl h5, fifth_succ γ rfl rfl⟩,

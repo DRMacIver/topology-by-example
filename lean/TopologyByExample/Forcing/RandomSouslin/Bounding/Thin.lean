@@ -32,11 +32,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel MeasureTheory CanjarIteration
 
-/-- The function `h` is constant on `J`, or its values tend to infinity along `J`. -/
-@[expose] def SettledOn (M : Set ZFSet.{u}) [TransitiveModel M] (h J : ZFSet.{u}) : Prop :=
-  (∃ c, ∀ ξ ∈ J, apply h ξ = c) ∨
-    ∀ γ ∈ aleph1In M, ∃ δ ∈ aleph1In M, ∀ ξ ∈ J, δ ∈ ξ → γ ∈ apply h ξ
-
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (m : MeasureRep.{u, v} M.carrier P)
   {p₀ E : ZFSet.{u}}
 
@@ -128,7 +123,7 @@ theorem IsForcedRelation.exists_thin (h₀ : IsForcedRelation M P p₀ E) {A F J
     ∃ (n : ℕ) (f : ℕ → ZFSet.{u}) (c d c' d' : ℕ → ℕ), ∃ K ∈ M.carrier, K ⊆ J ∧
       IsCofinalAleph1In M.carrier K ∧ (∀ i, f i ∈ M.carrier) ∧
       (∀ i, ZFSet.IsFunc (aleph1In M.carrier) (aleph1In M.carrier) (f i)) ∧
-      (∀ i < n, SettledOn M.carrier (f i) K) ∧ (∀ i < n, c i * d' i < c' i * d i) ∧
+      (∀ i < n, ConstantOrUnbounded M.carrier (f i) K) ∧ (∀ i < n, c i * d' i < c' i * d i) ∧
       ∀ ξ ∈ K, (∀ x, x ∈ ran (apply F ξ) ↔ ∃ i < n, x = ZFSet.pair (apply (f i) ξ)
         (ZFSet.pair (zfNat (c i)) (zfNat (d i)))) ∧ ∀ i < n,
           (c' i : ℝ) * m.μ.real (m.c p₀) < d' i * res m p₀ E (pts (apply F ξ)) (apply (f i) ξ) := by

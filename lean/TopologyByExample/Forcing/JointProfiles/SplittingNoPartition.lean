@@ -50,8 +50,7 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel ProperIteration BoundedQSet PartitionForcing.Different UniverseProfile
-open CreatureModel ProperPreservation
-open PartitionPromise hiding not_closedPartitionIn_of_avoiding
+open CreatureModel ProperPreservation PartitionPromise
 open PartitionForcing hiding stagePoset
 
 /-! ### Splitting posets in arbitrary iterations -/

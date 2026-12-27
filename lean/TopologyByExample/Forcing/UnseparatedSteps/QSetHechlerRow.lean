@@ -9,6 +9,7 @@ public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.Principles.SmallHitting
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
@@ -119,7 +120,7 @@ private theorem exists_witness : ∃ M : CTM.{0}, M.Witnesses QSetFreeSequenceHy
       (.of_sentence SplittingFarHasFreeSequenceIn.exists_sentence
         splittingFarHasFreeSequenceIn_univ_iff hfree)
       (.of_sentence UnseparatedStepsIn.exists_sentence UnseparatedStepsIn.univ_iff hsteps))
-      (.of_sentence ExistsQSetIn.exists_sentence existsQSetIn_univ_iff hQ))
+      (.of_sentence UniverseProfile.existsQSet_sentence existsQSetIn_univ_iff hQ))
     (.and (.arithmetic hc hQ.powerAleph1EqContinuumIn) (.and
       (.and (.splitting_eq (hM.smallSplitting.mp rfl))
         (.and (.bounding_ne (hM.largeBounding.mp rfl)) (.covering_ne (hM.largeCovering.mp rfl))))

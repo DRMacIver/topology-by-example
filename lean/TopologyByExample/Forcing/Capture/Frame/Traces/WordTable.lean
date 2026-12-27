@@ -118,7 +118,7 @@ theorem Words.rectangle (h : Words V c.X m Y H F) (hm : m ∈ ZFSet.omega)
   have hrv := func_mem hm c.forest.mem hrf
   have hi : Definable2 V fun j α ↦ Inside c (zfNat l) r (apply E j) α := by
     zfdef [def_inside c hv]
-  obtain ⟨β, hβ, hb⟩ := bound_requests omega_mem isCountableIn_omega hi fun j hj ↦ by
+  obtain ⟨β, hβ, hb⟩ := exists_countable_bound omega_mem isCountableIn_omega hi fun j hj ↦ by
     refine dense_ensures c hm hrf (apply_mem hev (trans omega_mem hj)) fun q hq hqr ↦ ?_
     obtain ⟨s, hsq, y, hy, hyS⟩ := hh j hj q (c.forest.le_iff.mpr ⟨hq, hrf, hqr⟩)
     obtain ⟨hsf, -, hle⟩ := c.forest.le_iff.mp hsq

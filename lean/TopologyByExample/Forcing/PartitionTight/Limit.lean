@@ -28,7 +28,6 @@ universe u
 namespace TopologyByExample.Forcing.PartitionTight
 
 open TransitiveModel PPointLimit PPointLimit.Setup CreatureQSet Encodable PartitionForcing
-open ProperIteration (prod_mem_submodel)
 open RandomGuess (Rules StageSequence)
 
 variable {M : CTM.{u}} {κ β k p q r s v x T C Ω B X O 𝒯 t e W i : ZFSet.{u}} {S : CSIterSpec M κ}
@@ -48,7 +47,7 @@ theorem posTable_allTable :
 
 /-- The table of all pairs belongs to the submodel. -/
 theorem allTable_mem (E : Ctx S hβ C Ω θ N) : allTable S hβ ∈ N :=
-  prod_mem_submodel E.arith.model E.carrier E.arith.omega
+  Model.prod_mem E.arith.model E.carrier E.arith.omega
 
 /-- The table of all pairs is one of the full tables in the submodel. -/
 theorem allTable_tabs (E : Ctx S hβ C Ω θ N) : allTable S hβ ∈ tabs S hβ C Ω N :=

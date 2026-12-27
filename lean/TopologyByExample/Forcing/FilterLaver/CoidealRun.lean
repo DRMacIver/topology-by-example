@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FilterLaver.CoidealReal
 public import TopologyByExample.Forcing.FilterLaver.CoidealStem
+public import TopologyByExample.Forcing.Model.Sections
 
 /-!
 # Laver forcing with selective coideals has stems
@@ -73,8 +74,8 @@ private theorem exists_body {Z L : ZFSet.{u}} (hL : Labels ℙ (StemOf e) L Z)
     {C₀ z₀ : ZFSet.{u}} (h₀ : lstate s C₀ z₀ ∈ L) :
     ∃ f G, Body N C G ∧ apply f s = timed (zfNat 0) s C₀ z₀ ∧
       (∀ t ∈ finSeqs ZFSet.omega, ∀ n v C z F, apply f t = timed n v C z → Lifts e v F C →
-        s ⊆ t → ∀ u ∈ finSeqs ZFSet.omega, t ⊆ u → sec G u ⊆ sec F u) ∧
-      ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t → ∀ k ∈ sec G t, ∀ n C z, apply f t = timed n t C z →
+        s ⊆ t → ∀ u ∈ finSeqs ZFSet.omega, t ⊆ u → sectionOf G u ⊆ sectionOf F u) ∧
+      ∀ t ∈ finSeqs ZFSet.omega, s ⊆ t → ∀ k ∈ sectionOf G t, ∀ n C z, apply f t = timed n t C z →
         Good ℙ.P ℙ.le Z L R t (apply f t) k (apply f (snoc t k)) := by
   have hω := omega_mem (M := N)
   have hFS := finSeqs_mem_of_mem (M := N) hω
@@ -118,16 +119,17 @@ private theorem exists_body {Z L : ZFSet.{u}} (hL : Labels ℙ (StemOf e) L Z)
     pair_apply_mem hfi ((dom_eq_of_isFunc hff).symm ▸ ht)
   let G := ZFSet.pairSep (fun u k ↦ ∃ x ∈ S, ZFSet.pair u x ∈ f ∧ ∃ n ∈ ZFSet.omega,
     ∃ v ∈ finSeqs ZFSet.omega, ∃ C' ∈ ℙ.P, ∃ z ∈ Z, x = timed n v C' z ∧ ∃ F ∈ bodies N C,
-      ZFSet.pair (ZFSet.pair v F) C' ∈ e ∧ k ∈ sec F u ∧
+      ZFSet.pair (ZFSet.pair v F) C' ∈ e ∧ k ∈ sectionOf F u ∧
         (v = u → Gd u x k)) (finSeqs ZFSet.omega) ZFSet.omega
   have hG : G ∈ N := pairSep_mem (by
     clear_value Gd
-    zfdef [hGd, dt_sec (N := N) (.var 0) (.var 6)]) hFS hω
+    zfdef [hGd, DefTerm.sectionOf (N := N) (.var 0) (.var 6)]) hFS hω
   have hGi {t n v C' z F k : ZFSet.{u}} (ht : t ∈ finSeqs ZFSet.omega)
-      (hx : apply f t = timed n v C' z) (hF : Lifts e v F C') : k ∈ sec G t ↔
-        k ∈ sec F t ∧ (v = t → ∃ y ∈ S, Good ℙ.P ℙ.le Z L R t (apply f t) k y) := by
+      (hx : apply f t = timed n v C' z) (hF : Lifts e v F C') : k ∈ sectionOf G t ↔
+        k ∈ sectionOf F t ∧ (v = t → ∃ y ∈ S, Good ℙ.P ℙ.le Z L R t (apply f t) k y) := by
     obtain ⟨hv, hFb, hCP⟩ := hF.parts he
-    refine mem_sec.trans (ZFSet.mem_pairSep.trans ⟨?_, fun h ↦ ⟨t, ht, k, hFb.omega h.1, rfl, _,
+    refine mem_sectionOf.trans (ZFSet.mem_pairSep.trans ⟨?_, fun h ↦
+      ⟨t, ht, k, hFb.omega h.1, rfl, _,
       hfS ht, hfp ht, ?_⟩⟩)
     · rintro ⟨_, -, _, -, h1, x, -, h2, n', -, v', -, C'', -, z', -, rfl, F', -, h3, h4, h5⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
@@ -148,7 +150,8 @@ private theorem exists_body {Z L : ZFSet.{u}} (hL : Labels ℙ (StemOf e) L Z)
     · subst hvu
       obtain ⟨W, hW, ⟨F', hWF⟩, h1⟩ := hstep n hn v C' z hxL
       obtain ⟨-, hFb', hWP⟩ := hWF.parts he
-      refine (hC.coideal v hu).up _ (hFb'.part v hu) _ (sec_mem hG (seq_mem hu)) (fun k hk ↦ ?_)
+      refine (hC.coideal v hu).up _ (hFb'.part v hu) _ (sectionOf_mem hG (seq_mem hu)) (fun k hk ↦
+        ?_)
         fun k hk ↦ ?_
       · have hkω := hFb'.omega hk
         obtain ⟨Y, hY⟩ := hFb'.exists_lifts he (snoc_mem_finSeqs hu hkω)
@@ -160,7 +163,7 @@ private theorem exists_body {Z L : ZFSet.{u}} (hL : Labels ℙ (StemOf e) L Z)
             h3, h4⟩
         exact ⟨_, hgS h5, h5⟩
       · exact hFb.omega ((hGi hu hx hF).mp hk).1
-    · have : sec G u = sec F u := ZFSet.ext fun k ↦
+    · have : sectionOf G u = sectionOf F u := ZFSet.ext fun k ↦
         (hGi hu hx hF).trans (and_iff_left fun h ↦ (hvu h).elim)
       exact this ▸ hFb.part u hu
   · have key : ∀ n' v' D z' F', apply f u = timed n' v' D z' → Lifts e v' F' D → Thin u F' F := by
@@ -192,12 +195,12 @@ omit he in
 /-- The generic sequence through a condition. -/
 private theorem exists_path {H : Set ZFSet.{u}} (hH : IsGeneric (poset hC) H)
     (h : ZFSet.pair s G ∈ H) : ∃ t : ℕ → ZFSet.{u}, t 0 = s ∧
-      (∀ n, ZFSet.pair (t n) G ∈ H ∧ s ⊆ t n ∧ ∃ k ∈ sec G (t n), t (n + 1) = snoc (t n) k) ∧
+      (∀ n, ZFSet.pair (t n) G ∈ H ∧ s ⊆ t n ∧ ∃ k ∈ sectionOf G (t n), t (n + 1) = snoc (t n) k) ∧
       ∀ p ∈ H, ∀ n, ∃ m ≥ n, ∃ X, ZFSet.pair (t m) X ∈ H ∧ (poset hC).Le (ZFSet.pair (t m) X) p ∧
         Thin (t m) X G := by
   obtain ⟨hs, hG⟩ := parts_of_mem hH h
   have hnext {t : ZFSet.{u}} (ht : ZFSet.pair t G ∈ H) :
-      ∃ k ∈ sec G t, ZFSet.pair (snoc t k) G ∈ H := by
+      ∃ k ∈ sectionOf G t, ZFSet.pair (snoc t k) G ∈ H := by
     obtain ⟨htF, -⟩ := parts_of_mem hH ht
     obtain ⟨u, X, hu, hdu, h1, h2⟩ := exists_long_mem hH ht (finSeqs_dom_mem_omega htF)
     obtain ⟨huF, hX⟩ := parts_of_mem hH hu

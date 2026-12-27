@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Laver trees with successors in an ultrafilter
@@ -120,19 +121,19 @@ theorem Stem.mono (ht : F.Stem S t) (hle : F.poset.Le S T) (hs : F.Stem T s) : s
 
 /-- Every node extending the stem gives a stronger condition with that node as stem. -/
 theorem Stem.cone (hs : F.Stem T s) (hT : T ∈ F.poset.P) (ht : t ∈ T) (hst : s ⊆ t) :
-    F.poset.Le (laverSubtree T t) T ∧ F.Stem (laverSubtree T t) t := by
+    F.poset.Le (subtreeAt T t) T ∧ F.Stem (subtreeAt T t) t := by
   have h := (F.mem_poset.mp hT).1
   obtain ⟨hC, hct⟩ := isLaverTree_laverSubtree h (hs.laver h.2.1) ht hst
-  have hstem : F.Stem (laverSubtree T t) t := by
+  have hstem : F.Stem (subtreeAt T t) t := by
     refine ⟨hct.1, hct.2.1, fun v hv htv ↦ ?_⟩
-    have he : lab (laverSubtree T t) v = lab T v := by
+    have he : lab (subtreeAt T t) v = lab T v := by
       refine ZFSet.ext fun k ↦ ?_
-      simp only [lab, laverSubtree, ZFSet.mem_sep]
+      simp only [lab, subtreeAt, ZFSet.mem_sep]
       exact ⟨fun ⟨hk, hvk, _⟩ ↦ ⟨hk, hvk⟩, fun ⟨hk, hvk⟩ ↦
         ⟨hk, hvk, Or.inr fun _ h ↦ subset_snoc v k (htv h)⟩⟩
     rw [he]
-    exact hs.2.2 v (laverSubtree_subset _ _ hv) (fun _ h ↦ htv (hst h))
-  exact ⟨F.le_iff.mpr ⟨F.mem_poset.mpr ⟨hC, _, hstem⟩, hT, laverSubtree_subset _ _⟩, hstem⟩
+    exact hs.2.2 v (subtreeAt_subset hv) (fun _ h ↦ htv (hst h))
+  exact ⟨F.le_iff.mpr ⟨F.mem_poset.mpr ⟨hC, _, hstem⟩, hT, subtreeAt_subset⟩, hstem⟩
 
 /-- Intersections give common extensions of conditions with equal stem. -/
 theorem Stem.inter (hs : F.Stem S s) (hS : S ∈ F.poset.P) (ht : F.Stem T s)

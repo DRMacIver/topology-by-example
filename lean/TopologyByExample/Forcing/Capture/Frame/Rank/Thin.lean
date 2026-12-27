@@ -68,7 +68,7 @@ theorem of_pairwise_thin (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hc : TraceCCC 
     rw [he _ hα, he _ hβ] at hi
     exact hne (congrArg _ (hj _ hα _ hβ hi))
   have hi : Definable2 V fun A α ↦ apply F α = A := by zfdef
-  obtain ⟨β, hβ, h⟩ := bound_requests hC hcnt hi idx
+  obtain ⟨β, hβ, h⟩ := exists_countable_bound hC hcnt hi idx
   refine ⟨_, hβ, fun α hα hba ↦ thin_iff.mpr fun hp ↦ ?_⟩
   rw [← he _ hα] at hp
   have ha : apply F α ∈ C :=
@@ -120,7 +120,7 @@ theorem union (hx : X ∈ V) (hm : m ∈ V) (hi : I ∈ V) (hc : IsCountableIn V
   have hr : Definable2 V R := by
     unfold R Thin
     zfdef [definable1_isCountableIn, definable_distinct, definable_avoids, hd]
-  obtain ⟨δ, hδ, h⟩ := bound_requests hi hc hr ht
+  obtain ⟨δ, hδ, h⟩ := exists_countable_bound hi hc hr ht
   refine ⟨_, hδ, fun α hα hda ↦ ?_⟩
   have hαv := trans h1 hα
   have he : Definable2 V fun i t ↦ Q i α t := by zfdef [hd]

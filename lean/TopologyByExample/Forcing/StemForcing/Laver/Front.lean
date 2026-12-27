@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.Subtrees
 public import TopologyByExample.Forcing.StemForcing.Laver.Reading
 import TopologyByExample.Forcing.Laver.PureFusion
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -31,10 +32,10 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {T D s t : ZFSet.{u}}
 
 /-- The part of a tree above a node is the largest subtree with this stem. -/
 theorem LaverStem.isCut (h : LaverStem M T s) (ht : t ∈ T) (hst : s ⊆ t) :
-    IsCut (laverPoset M) (LaverStem M) T t (laverSubtree T t) := by
+    IsCut (laverPoset M) (LaverStem M) T t (subtreeAt T t) := by
   have hT := mem_laverP.mp h.1
   obtain ⟨h1, h2⟩ := isLaverTree_laverSubtree hT h.2 ht hst
-  exact ⟨laverPoset_le_iff.mpr ⟨h1, hT, laverSubtree_subset _ _⟩, ⟨mem_laverP.mpr h1, h2⟩,
+  exact ⟨laverPoset_le_iff.mpr ⟨h1, hT, subtreeAt_subset⟩, ⟨mem_laverP.mpr h1, h2⟩,
     fun Z hZ hZT hZt ↦ laverPoset_le_iff.mpr ⟨mem_laverP.mp hZ, h1, fun w hw ↦
       ZFSet.mem_sep.mpr ⟨(laverPoset_le_iff.mp hZT).2.2 hw, hZt.2.2.1 w hw⟩⟩⟩
 
@@ -68,9 +69,9 @@ theorem LaverStem.exists_fronted (h : LaverStem M T s) (hDM : D ∈ M)
   have hVt' := (laverPoset_le_iff.mp hVT).1
   have hcut := LaverStem.isCut ⟨hST.mem_left, hSs⟩ (hdS ht.1) hst
   have hSt' := mem_laverP.mp hcut.2.1.1
-  have h1 : (laverPoset M).Le d (laverSubtree S t) := laverPoset_le_iff.mpr ⟨hdt, hSt', fun w hw ↦
+  have h1 : (laverPoset M).Le d (subtreeAt S t) := laverPoset_le_iff.mpr ⟨hdt, hSt', fun w hw ↦
     ZFSet.mem_sep.mpr ⟨hdS hw, ht.2.1 w hw⟩⟩
-  have h2 : (laverPoset M).Le (laverSubtree S t) V := laverPoset_le_iff.mpr ⟨hSt', hVt', hSV⟩
+  have h2 : (laverPoset M).Le (subtreeAt S t) V := laverPoset_le_iff.mpr ⟨hSt', hVt', hSV⟩
   obtain ⟨e, he, hVe⟩ := hPV d (mem_laverP.mpr hdt) (h1.trans h2) t
     ((laverPoset_le_iff.mp hVT).2.2 hVt.1) ⟨hVT, hVt⟩ ⟨(h1.trans h2).trans hVT, ht⟩
     ⟨d, hd, .refl (mem_laverP.mpr hdt)⟩

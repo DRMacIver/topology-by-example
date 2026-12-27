@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactPoints.Setting
 public import TopologyByExample.Forcing.FarRelationRows.Families
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # The closed sets given by a decreasing sequence
@@ -52,10 +53,10 @@ variable (S : Setting V R k B)
 
 include S
 
-theorem within (hb : b ∈ reals V) (h : AlmostSubset (apply B α) b) :
+theorem within (hb : b ∈ realsIn V) (h : AlmostSubset (apply B α) b) :
     Within V k (closedSets V k B) α b := fun _ _ hα ↦ S.up (at_closedSets.mp hα).2.2 hb h
 
-theorem meets_iff (hδ : δ ∈ aleph1In V) (hK : K ∈ reals V) :
+theorem meets_iff (hδ : δ ∈ aleph1In V) (hK : K ∈ realsIn V) :
     CompactPoints.Meets V k (closedSets V k B) δ K ↔ Meets B δ K := by
   refine forall₂_congr fun α hα ↦ ?_
   have hα := isOrdinal_aleph1In.isTransitive.mem_trans hα hδ

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CoherentTree.Antichains
+public import TopologyByExample.Forcing.Model.InclusionRelations
 public import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -298,52 +299,41 @@ theorem countable_chain_extend {N : CTM.{u}} {T : ZFSet.{u}} (hTN : T ∈ N.carr
   · by_contra! hno
     exact h₂ u hu (Q.le_trans hup hpp₂) ⟨γ, hγ, hno⟩
 
-/-- The strict order of a tree of sequences. -/
-noncomputable def treeOrder (T : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pairSep (fun s t ↦ s ⊆ t ∧ s ≠ t) T T
-
-theorem mem_treeOrder {T s t : ZFSet.{u}} :
-    ZFSet.pair s t ∈ treeOrder T ↔ s ∈ T ∧ t ∈ T ∧ s ⊆ t ∧ s ≠ t := by
-  refine ZFSet.mem_pairSep.trans ⟨fun ⟨a, ha, b, hb, he, h⟩ ↦ ?_, fun ⟨h1, h2, h⟩ ↦
-    ⟨s, h1, t, h2, rfl, h⟩⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨ha, hb, h⟩
-
-theorem treeOrder_mem {N : Set ZFSet.{u}} [TransitiveModel N] {T : ZFSet.{u}} (hT : T ∈ N) :
-    treeOrder T ∈ N := pairSep_mem (by zfdef) hT hT
-
 /-- The strict order of a Souslin tree has no uncountable chain in the extension by a poset with a
 ccc square. -/
 theorem thinOrder_extend {N : CTM.{u}} {T : ZFSet.{u}} (hTN : T ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier T) {Q : ForcingPoset N.carrier}
     (hQc : HasCCC N.carrier Q) (hQ : HasCCC N.carrier (prodPoset Q Q)) {H : Set ZFSet.{u}}
-    (hH : IsGeneric Q H) : ThinOrder (N.extend Q hH).carrier T (treeOrder T) := by
+    (hH : IsGeneric Q H) : ThinOrder (N.extend Q hH).carrier T (strictInclusionOn T) := by
   have hs : N.carrier ⊆ (N.extend Q hH).carrier := subset_genericExtension _ hH.one_mem
   have h1 : aleph1In (N.extend Q hH).carrier = aleph1In N.carrier := ccc_aleph1In_eq N Q hQc hH
-  refine ⟨fun x h ↦ (mem_treeOrder.mp h).2.2.2 rfl, fun x y z h h' ↦ ?_, fun x y z h h' ↦ ?_,
+  refine ⟨fun x h ↦ (pair_mem_strictInclusionOn.mp h).2.2.2 rfl, fun x y z h h' ↦
+    ?_, fun x y z h h' ↦ ?_,
     fun y hy ↦ ?_, fun C hC hCT h ↦ countable_chain_extend hTN hT hQc hQ hH hC hCT
       fun s hs t ht ↦ ?_⟩
-  · obtain ⟨hx, hy, h2, h3⟩ := mem_treeOrder.mp h
-    obtain ⟨-, hz, h4, h5⟩ := mem_treeOrder.mp h'
-    refine mem_treeOrder.mpr ⟨hx, hz, fun _ h ↦ h4 (h2 h), fun he ↦ h3 ?_⟩
+  · obtain ⟨hx, hy, h2, h3⟩ := pair_mem_strictInclusionOn.mp h
+    obtain ⟨-, hz, h4, h5⟩ := pair_mem_strictInclusionOn.mp h'
+    refine pair_mem_strictInclusionOn.mpr ⟨hx, hz, fun _ h ↦ h4 (h2 h), fun he ↦ h3 ?_⟩
     subst he
     exact subset_antisymm h2 h4
-  · obtain ⟨hx, hz, h2, -⟩ := mem_treeOrder.mp h
-    obtain ⟨hy, -, h4, -⟩ := mem_treeOrder.mp h'
+  · obtain ⟨hx, hz, h2, -⟩ := pair_mem_strictInclusionOn.mp h
+    obtain ⟨hy, -, h4, -⟩ := pair_mem_strictInclusionOn.mp h'
     by_cases he : x = y
     · exact .inl he
-    · exact .inr ((below hTN hT hx hy hz h2 h4).imp (fun h ↦ mem_treeOrder.mpr ⟨hx, hy, h, he⟩)
-        fun h ↦ mem_treeOrder.mpr ⟨hy, hx, h, Ne.symm he⟩)
+    · exact .inr ((below hTN hT hx hy hz h2 h4).imp (fun h ↦
+        pair_mem_strictInclusionOn.mpr ⟨hx, hy, h, he⟩)
+        fun h ↦ pair_mem_strictInclusionOn.mpr ⟨hy, hx, h, Ne.symm he⟩)
   · obtain ⟨α, hα, hl, -⟩ := exists_height hT hy
     have hsα := isLimitOrdinal_aleph1In.2.2 α hα
     have hTK := hs hTN
     have hyK := hs (trans hTN hy)
-    have hDK := treeOrder_mem hTK
+    have hDK := strictInclusionOn_mem hTK
     refine countable_of_heights hT h1 (sep_mem_of_definable (by zfdef) hTK) ZFSet.sep_subset
       (fun s hs t ht ↦ ?_) hsα fun s hs ↦ ?_
     · obtain ⟨hs, hsy⟩ := ZFSet.mem_sep.mp hs
       obtain ⟨ht, hty⟩ := ZFSet.mem_sep.mp ht
-      exact below hTN hT hs ht hy (mem_treeOrder.mp hsy).2.2.1 (mem_treeOrder.mp hty).2.2.1
+      exact below hTN hT hs ht hy (pair_mem_strictInclusionOn.mp hsy).2.2.1
+        (pair_mem_strictInclusionOn.mp hty).2.2.1
     · obtain ⟨hs, hsy⟩ := ZFSet.mem_sep.mp hs
       obtain ⟨β, hβ, h3, h4⟩ := exists_height hT hs
       refine ⟨β, ?_, h3, h4⟩
@@ -352,10 +342,10 @@ theorem thinOrder_extend {N : CTM.{u}} {T : ZFSet.{u}} (hTN : T ∈ N.carrier)
       · exact ZFSet.mem_insert_of_mem _ h
       · exact h ▸ ZFSet.mem_insert _ _
       · obtain ⟨c, hc, h⟩ := h4 α h
-        exact (ZFSet.mem_irrefl α (hl α hα c hc ((mem_treeOrder.mp hsy).2.2.1 h))).elim
+        exact (ZFSet.mem_irrefl α (hl α hα c hc ((pair_mem_strictInclusionOn.mp hsy).2.2.1 h))).elim
   · by_cases he : s = t
     · exact .inl (he ▸ fun _ h ↦ h)
-    · exact (h s hs t ht he).imp (fun h ↦ (mem_treeOrder.mp h).2.2.1)
-        fun h ↦ (mem_treeOrder.mp h).2.2.1
+    · exact (h s hs t ht he).imp (fun h ↦ (pair_mem_strictInclusionOn.mp h).2.2.1)
+        fun h ↦ (pair_mem_strictInclusionOn.mp h).2.2.1
 
 end TopologyByExample.Forcing.KeptPair

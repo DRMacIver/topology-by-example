@@ -102,7 +102,8 @@ theorem not_existsBinarySouslinTreeIn_of_trees (hkf : IsInjection (digits M.carr
     · exact fun h ↦ ZFSet.mem_pairSep.mpr ⟨_, hξ, _, hηw, rfl, t, htT, ht, z, h, hη⟩
   -- take a late stage at which the bookkeeping gives a name for the relation
   obtain ⟨α, hα, hαT⟩ := hAll.exists_stage_souslinTree hCH hG hTW hT
-  obtain ⟨E, hE, -, α', hα', hEX⟩ := exists_taskName (hAll.aleph2CC hCH) hPs hG (prod_mem hw hw)
+  obtain ⟨E, hE, -, α', hα', hEX⟩ :=
+    exists_smallName_of_small (hAll.aleph2CC hCH) hPs hG (prod_mem hw hw)
     (fun z hz ↦ by
       obtain ⟨i, hi, j, hj, rfl⟩ := ZFSet.mem_prod.mp hz
       exact small_pair (hsm hi) (hsm hj))
@@ -239,6 +240,12 @@ theorem IsBackdrop.no_souslinTree (D : Ground M.carrier)
   not_existsBinarySouslinTreeIn_of_trees hb hk hkf ((hR.withTrees hb hk).allPic D hb) hCH
     ((hR.withTrees hb hk).small_withTasks D hb hCH)
     (usesTrees_mix hb hk (isFunction_of_isFunc hbf)) hbf hbs hG
+
+/-- The Souslin trees can be used at the stages without a task. -/
+theorem isBackdrop_tree : IsBackdrop (treeSpec M hk hb) where
+  pic := supplies_tree_isPicIn M hk hb
+  bounding := supplies_tree_givesBounding M hk hb
+  small := treeSpec_small M hk hb
 
 end TopologyByExample.Forcing.BoundedQSet
 

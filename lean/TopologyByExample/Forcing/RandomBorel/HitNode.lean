@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomBorel.HitAvoid
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Thinning a Laver tree against a sparse hit relation
@@ -46,7 +47,7 @@ theorem thin_node {n b D : ZFSet.{u}} (hH : H ∈ M) (hs : IsSparse H X) (hX : X
     ∃ U, (laverPoset M).Le U T ∧ IsLaverStem U t ∧
       ∃ C ∈ M, C ⊆ X ∧ IsCountableIn M C ∧
         ∀ x ∈ X, x ∉ C → ∃ N ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, N ⊆ k → snoc t k ∈ U →
-          ∃ V ∈ laverP M, laverSubtree U (snoc t k) ⊆ V ∧ ∃ a ∈ B,
+          ∃ V ∈ laverP M, subtreeAt U (snoc t k) ⊆ V ∧ ∃ a ∈ B,
             ZFSet.pair V (ZFSet.pair k a) ∈ D ∧
               ∀ i ∈ ZFSet.omega, Hits H n x k i → i ∉ a := by
   let S := ZFSet.sep (fun k ↦ snoc t k ∈ T) ZFSet.omega
@@ -128,7 +129,7 @@ theorem exists_good {b : ZFSet.{u}} (hH : H ∈ M) (hsp : IsSparse H X) (hX : X 
 /-- Avoidance above a node passes to any tree whose subtree at that
 node lies in the witnessing condition. -/
 theorem Avoid.mono (h : Avoid M H B Z V t x) (hS : IsLaverTree M S)
-    (ht : t ∈ S) (hs : laverSubtree S t ⊆ V) : Avoid M H B Z S t x := by
+    (ht : t ∈ S) (hs : subtreeAt S t ⊆ V) : Avoid M H B Z S t x := by
   obtain ⟨N, hN, hn⟩ := h
   refine ⟨N, hN, fun k hk hnk u hu he ↦ ?_⟩
   have htu : t ⊆ u := he.symm ▸ subset_snoc t k
@@ -147,7 +148,7 @@ local witnesses containing the corresponding subtrees are needed. -/
 theorem collect (hH : H ∈ M) (hX : X ∈ M) (hS : IsLaverTree M S) (hs : s ∈ M)
     (hB : B ∈ M) (hZ : Z ∈ M)
     (h : ∀ t ∈ S, s ⊆ t → ∃ V, (laverPoset M).Le V T ∧ IsLaverStem V t ∧
-      Good M H X T B Z V ∧ laverSubtree S t ⊆ V) :
+      Good M H X T B Z V ∧ subtreeAt S t ⊆ V) :
     ∃ C ∈ M, C ⊆ X ∧ IsCountableIn M C ∧
       ∀ x ∈ X, x ∉ C → ∀ t ∈ S, s ⊆ t → Avoid M H B Z S t x := by
   let I := ZFSet.sep (fun t ↦ s ⊆ t) S
@@ -182,7 +183,7 @@ theorem all_nodes (hH : H ∈ M) (hsp : IsSparse H X) (hX : X ∈ M)
         ∃ V, (laverPoset M).Le V U ∧ IsLaverStem V t ∧ P V) →
       ∃ S, (laverPoset M).Le S T ∧ IsLaverStem S s ∧
         ∀ t ∈ S, s ⊆ t → ∃ V, (laverPoset M).Le V T ∧ IsLaverStem V t ∧ P V ∧
-          laverSubtree S t ⊆ V) :
+          subtreeAt S t ⊆ V) :
     ∃ S, (laverPoset M).Le S T ∧ IsLaverStem S s ∧
       ∃ C ∈ M, C ⊆ X ∧ HasInjectionIn M C ZFSet.omega ∧
         ∀ x ∈ X, x ∉ C → ∀ t ∈ S, s ⊆ t → Avoid M H B Z S t x := by

@@ -6,7 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.OneStep
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Proper.ClubWitness
 import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
@@ -88,18 +91,18 @@ private noncomputable def reached (V : Set ZFSet.{u}) [TransitiveModel V] (B D S
     ZFSet.{u} :=
   ZFSet.sep (fun u ↦ ∃ x ∈ ZFSet.omega.{u}, ∃ i ∈ aleph1In V, ∃ z ∈ ZFSet.omega.{u},
     ∃ E ∈ finSets V, IsTup V u x i z E ∧ ∃ U ∈ (widePoset V).P,
-      Red U (putSet V B D x i z E) S m k (finSeqs Seqs.{u}) ZFSet.omega) (graded V)
+      Red U (putSet V B D x i z E) S m k (finSeqs natSeqs.{u}) ZFSet.omega) (graded V)
 
 private theorem params (hm : Model V θ N) (hP : (widePoset V).P ∈ N) : ZFSet.omega ∈ N ∧
-    aleph1In V ∈ N ∧ finSets V ∈ N ∧ graded V ∈ N ∧ finSeqs Seqs.{u} ∈ N ∧
+    aleph1In V ∈ N ∧ finSets V ∈ N ∧ graded V ∈ N ∧ finSeqs natSeqs.{u} ∈ N ∧
     ZFSet.prod ZFSet.omega (finSets V) ∈ N ∧
     ZFSet.prod (aleph1In V) (ZFSet.prod ZFSet.omega (finSets V)) ∈ N := by
   have hω := hm.omega_mem hP
   have h1 := hm.aleph1 hP
   have hE : finSets V ∈ N := TreePoset.model_finSubsets_mem hm h1
-  have h2 := ProperIteration.prod_mem_submodel hm hω hE
-  have h3 := ProperIteration.prod_mem_submodel hm h1 h2
-  exact ⟨hω, h1, hE, ProperIteration.prod_mem_submodel hm hω h3,
+  have h2 := Model.prod_mem hm hω hE
+  have h3 := Model.prod_mem hm h1 h2
+  exact ⟨hω, h1, hE, Model.prod_mem hm hω h3,
     elemSubmodel_finSeqs_mem hm.mem hm.regular hm.omega hm.elem.2.2
       (elemSubmodel_finSeqs_mem hm.mem hm.regular hm.omega hm.elem.2.2 hω hω) hω, h2, h3⟩
 
@@ -153,7 +156,7 @@ private theorem reached_meets (hT : T ∈ V) (hB : ∀ i ∈ aleph1In V, ∀ j �
         widePoset_le.mpr ⟨hb, hsw, hbs⟩, u, hu, hrow, hsD⟩) k l
     exact ⟨t, hsR ht, hlt, hg⟩
   have hF t (ht : t ∈ U ∧ lh t = h) : ∃ u ∈ graded V, ZFSet.pair (ZFSet.pair n c) u ∈ rel V T ∧
-      ∃ y ∈ (widePoset V).P, (widePoset V).Le (cone U t) y ∧ ZFSet.pair y u ∈ D := by
+      ∃ y ∈ (widePoset V).P, (widePoset V).Le (subtreeAt U t) y ∧ ZFSet.pair y u ∈ D := by
     obtain ⟨-, y, hy, hyc, u, hu, h1, h2⟩ := ZFSet.mem_sep.mp (hU.hit t ht.1 ht.2.ge)
     exact ⟨u, hu, h1, y, hy, hyc, h2⟩
   choose! u huI hur y hyP hyU hyD using hF
@@ -169,10 +172,10 @@ private theorem reached_meets (hT : T ∈ V) (hB : ∀ i ∈ aleph1In V, ∀ j �
     pair_mem_rel.mpr ⟨⟨hn, hc⟩, hu, fun _ h ↦ h, hcE⟩⟩
   obtain ⟨v, hv, hvt, hvl⟩ := exists_cut (hU.wide.seq ht) hlt
   have hvU := hU.wide.down t ht v hv hvt
-  have hle : (widePoset V).Le (cone U t) (cone U v) := widePoset_le.mpr
+  have hle : (widePoset V).Le (subtreeAt U t) (subtreeAt U v) := widePoset_le.mpr
     ⟨hU.wide.cone ht, hU.wide.cone hvU, fun x hx ↦ by
-      obtain ⟨hx, hc⟩ := mem_cone.mp hx
-      refine mem_cone.mpr ⟨hx, ?_⟩
+      obtain ⟨hx, hc⟩ := mem_subtreeAt.mp hx
+      refine mem_subtreeAt.mpr ⟨hx, ?_⟩
       rcases hc with hc | hc
       · exact finSeqs_prefix_linear (hU.wide.seq hx) hv (hU.wide.seq ht) hc hvt
       · exact .inr fun _ h ↦ hc (hvt h)⟩
@@ -242,7 +245,7 @@ theorem oneStep_wide {M : CTM.{u}} {θ N B T L : ZFSet.{u}} (hT : T ∈ M.carrie
       have huN := (pair_mem_hitSet.mp hxu).2.2.1
       obtain ⟨U, hUN, h', hU⟩ := exists_reduced_model hm hP
         (putSet_mem hm hP hle hBN hD₀ huN) hSN hS ⟨U, (red_iff hS (widePoset_mem.mp hUP)).mp hU⟩
-      refine ⟨U, hUN, h', { hU with hit := fun t ht hl ↦ mem_sec.mpr (hEi.mpr
+      refine ⟨U, hUN, h', { hU with hit := fun t ht hl ↦ mem_sectionOf.mpr (hEi.mpr
         ⟨zfNat_mem_omega n, widePoset_mem.mpr (hU.wide.cone ht), fun D' _ x' _ hf' hT' ↦ ?_⟩) }⟩
       obtain ⟨rfl, rfl⟩ := huniq hf' hfi'
       obtain rfl := hDD hT'
@@ -255,11 +258,11 @@ theorem oneStep_wide {M : CTM.{u}} {θ N B T L : ZFSet.{u}} (hT : T ∈ M.carrie
       obtain ⟨hiN, huN⟩ := hm.unpair huN
       obtain ⟨hzN, hE₁N⟩ := hm.unpair huN
       obtain ⟨w, hwN, hw⟩ := hm.pick (sep_mem_model hm hD₀ (R := fun w ↦ ∃ y ∈ Q.P,
-        ∃ v ∈ graded M.carrier, w = ZFSet.pair y v ∧ ZFSet.pair (cone U t) y ∈ Q.le ∧
+        ∃ v ∈ graded M.carrier, w = ZFSet.pair y v ∧ ZFSet.pair (subtreeAt U t) y ∈ Q.le ∧
           ∃ x' ∈ ZFSet.omega.{u}, ∃ i' ∈ aleph1In M.carrier, ∃ z' ∈ ZFSet.omega.{u},
             ∃ E' ∈ finSets M.carrier, IsTup M.carrier v x' i' z' E' ∧ x₁ ⊆ x' ∧ E' ⊆ E₁ ∧
               Below B i₁ z₁ i' z') (by
-          generalize cone U t = c at hcN
+          generalize subtreeAt U t = c at hcN
           unfold IsTup Below
           simp only [ZFSet.subset_def]
           bdef hne)) ⟨_, ZFSet.mem_sep.mpr ⟨hyv, y, hy, v, hv, rfl, hcy, x', hx', i', hi', z', hz',

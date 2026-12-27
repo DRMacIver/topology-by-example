@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.StemForcing.Choose
 public import TopologyByExample.Forcing.StemForcing.Rows
 import TopologyByExample.Forcing.MeasuredQSet.Arith
@@ -198,7 +199,7 @@ theorem StemModel.nm_mem (h : StemModel ℙ St θ N I) (hL : IsList Row D) (hRow
       obtain ⟨ρ, hρ, hρ'⟩ := exists_rel_model h.arith (R := fun m a n ↦ ∃ t : Test,
         encode t = a ∧ encode (κ, m, t) = n) (by arith hA)
       have hR := hRow κ
-      refine ⟨_, sep_mem_model hm (prod_mem_submodel hm hP hω) (R := fun z ↦ z ∈ D' ∨
+      refine ⟨_, sep_mem_model hm (Model.prod_mem hm hP hω) (R := fun z ↦ z ∈ D' ∨
         ∃ p ∈ ℙ.P, ∃ n ∈ ZFSet.omega, z = ZFSet.pair p n ∧ ∃ m ∈ ZFSet.omega,
           ∃ a ∈ ZFSet.omega, ZFSet.pair m (ZFSet.pair a n) ∈ ρ ∧
             ZFSet.pair p (ZFSet.pair m a) ∈ Row κ) (by bdef hne), fun p ⟨e, m, t⟩ ↦ ?_⟩
@@ -227,7 +228,7 @@ theorem StemModel.nm_mem (h : StemModel ℙ St θ N I) (hL : IsList Row D) (hRow
     (by arith hA [h1])
   obtain ⟨σ, hσ, hσ'⟩ := exists_rel_model h.arith (ar_hitCode hA)
   have hk := h.arith.nat κ
-  have h2 := sep_mem_model hm (prod_mem_submodel hm hP hω) (R := fun z ↦ ∃ p ∈ ℙ.P,
+  have h2 := sep_mem_model hm (Model.prod_mem hm hP hω) (R := fun z ↦ ∃ p ∈ ℙ.P,
     ∃ c ∈ ZFSet.omega, z = ZFSet.pair p c ∧ ∃ n ∈ ZFSet.omega,
       (∀ x ∈ ZFSet.omega, ZFSet.pair n (ZFSet.pair x x) ∈ ρ → ZFSet.pair p x ∈ D') ∧
         ZFSet.pair (zfNat κ) (ZFSet.pair n c) ∈ σ) (by bdef hne)
@@ -282,10 +283,10 @@ private theorem table_empty : Table ℙ ZFSet.omega tests (rate 0)
 def rowOf (ℙ : ForcingPoset M) (D₀ : ZFSet.{u}) (e : ℕ) : ZFSet.{u} :=
   ZFSet.sep (fun z ↦ ∃ p ∈ ℙ.P, ∃ m ∈ ZFSet.omega, ∃ a ∈ tests,
     (∃ y ∈ z, ∃ x ∈ y, x = ZFSet.pair m a ∧ z = ZFSet.pair p x) ∧
-      ∃ x ∈ grid, x = ZFSet.pair (zfNat e) m ∧ ZFSet.pair p (ZFSet.pair x a) ∈ D₀)
+      ∃ x ∈ natPairs, x = ZFSet.pair (zfNat e) m ∧ ZFSet.pair p (ZFSet.pair x a) ∈ D₀)
     (ZFSet.prod (ℙ.P) (ZFSet.prod ZFSet.omega tests))
 
-theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table ℙ grid tests W₀ D₀) {e : ℕ}
+theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table ℙ natPairs tests W₀ D₀) {e : ℕ}
     {m : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair m a) ∈ rowOf ℙ D₀ e ↔
       ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) m) a) ∈ D₀ := by
   rw [rowOf, ZFSet.mem_sep]
@@ -301,7 +302,7 @@ theorem mem_rowOf {W₀ D₀ a : ZFSet.{u}} (h : Table ℙ grid tests W₀ D₀)
       ⟨{p, ZFSet.pair m a}, by simp [ZFSet.pair], _, ZFSet.mem_pair.mpr (.inr rfl), rfl, rfl⟩,
       _, hx, rfl, h1⟩
 
-private theorem table_rowOf {W₀ D₀ ρ : ZFSet.{u}} (h : Table ℙ grid tests W₀ D₀)
+private theorem table_rowOf {W₀ D₀ ρ : ZFSet.{u}} (h : Table ℙ natPairs tests W₀ D₀)
     {e : ℕ} (hρ : ∀ m a, ZFSet.pair (ZFSet.pair (zfNat e) m) a ∈ W₀ → ZFSet.pair m a ∈ ρ) :
     Table ℙ ZFSet.omega tests ρ (rowOf ℙ D₀ e) := by
   refine ⟨ZFSet.sep_subset, fun {p q x} hq hx ↦ ?_, fun h1 h2 ↦ ?_, fun h1 ↦ ?_, fun p hp m hm ↦ ?_⟩
@@ -319,7 +320,7 @@ private theorem table_rowOf {W₀ D₀ ρ : ZFSet.{u}} (h : Table ℙ grid tests
 /-- **The list of all names of sequences of tests in the submodel.** The first `c` rows are those of
 a given table. -/
 theorem StemModel.exists_list (h : StemModel ℙ St θ N I) (hA : tests ∈ N) (hR : rates ∈ N)
-    {W₀ D₀ : ZFSet.{u}} (hD₀ : D₀ ∈ N) (hT : Table ℙ grid tests W₀ D₀)
+    {W₀ D₀ : ZFSet.{u}} (hD₀ : D₀ ∈ N) (hT : Table ℙ natPairs tests W₀ D₀)
     (hW : Rated rates W₀) (c : ℕ) : ∃ D ∈ M, ∃ (Row : ℕ → ZFSet.{u}) (r : ℕ → ℕ), IsList Row D ∧
       (∀ e, Row e ∈ N ∧ Table ℙ ZFSet.omega tests (rate (r e)) (Row e)) ∧
       (∀ e < c, Row e = rowOf ℙ D₀ e) ∧ ∀ ρ ∈ rates, ∀ K ∈ N,
@@ -330,8 +331,8 @@ theorem StemModel.exists_list (h : StemModel ℙ St θ N I) (hA : tests ∈ N) (
   have hω := h.arith.omega
   have hP := h.cond
   have hle := h.le
-  have hgr := prod_mem_submodel hm hω hω
-  have hJ := prod_mem_submodel hm hP (prod_mem_submodel hm hω hA)
+  have hgr := Model.prod_mem hm hω hω
+  have hJ := Model.prod_mem hm hP (Model.prod_mem hm hω hA)
   have hPM := hm.trans hP
   have hlM := hm.trans hle
   have hωM := hm.trans hω
@@ -353,7 +354,7 @@ theorem StemModel.exists_list (h : StemModel ℙ St θ N I) (hA : tests ∈ N) (
     · exact fun ⟨e, h1⟩ ↦ ⟨_, mem_rates.mpr ⟨e, rfl⟩, tableB_iff.mpr h1⟩
   have hSne : ZFSet.prod (ℙ.P) (ZFSet.prod ZFSet.omega
       {zfNat (encode (([], []) : Test))}) ∈ S := by
-    refine hSi.mpr ⟨prod_mem_submodel hm hP (prod_mem_submodel hm hω ?_), 0, table_empty⟩
+    refine hSi.mpr ⟨Model.prod_mem hm hP (Model.prod_mem hm hω ?_), 0, table_empty⟩
     have h0 := h.arith.nat (encode (([], []) : Test))
     have h1 := sep_mem_model hm hω (R := fun z ↦ z = zfNat (encode (([], []) : Test)))
       (by bdef hne)

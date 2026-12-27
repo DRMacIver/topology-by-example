@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.DiamondModels.Colouring
 public import TopologyByExample.Forcing.DiamondModels.Flip
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 import TopologyByExample.Forcing.Unpredictable.Limit
 
 /-!

@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.OpenColouring.CliqueMap
 public import TopologyByExample.Forcing.OpenColouringRow.ColourStages
+public import TopologyByExample.Forcing.Poset.Meets
+public import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.MixedIteration.Book
@@ -49,23 +51,6 @@ private def Task (N : Set ZFSet.{u}) (S₀ S₁ R A O : ZFSet.{u}) : Prop :=
   (Allowed N S₀ S₁ A O ∧ R = A) ∨ (¬ Allowed N S₀ S₁ A O ∧
     (Useful N S₀ S₁ O A R ∨ ((¬ ∃ R' ∈ N, Useful N S₀ S₁ O A R') ∧ R = ZFSet.prod O O)))
 
-private theorem linked_def : PureFormula (fun (T : Set ZFSet.{u}) ρ ↦
-    HechlerSouslin.Linked T (ρ 2) (ρ 1) (ρ 0)) := by
-  have htriple (i x p e : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-      ZFSet.pair (ρ x) (ZFSet.pair (ρ p) (ρ e)) ∈ ρ i) :=
-    (PureDelta0.bex_ran i ((PureDelta0.isPair (p + 1) (e + 1) 0).and
-      (PureDelta0.pair_mem (x + 1) 0 (i + 1)))).of_iff fun ρ ↦
-        ⟨fun ⟨q, _, he, h⟩ ↦ by
-          simp only [envCons_zero, envCons_succ] at he h
-          rwa [he] at h, fun h ↦ ⟨_, mem_ran.mpr ⟨_, h⟩, rfl, h⟩⟩
-  have h5 := (PureDelta0.ball 2 (PureDelta0.bex 3 ((PureDelta0.mem 1 0).and (PureDelta0.bex 4
-    (PureDelta0.bex 6 (htriple 4 2 1 0)))))).imp (PureDelta0.bex 2 (PureDelta0.bex 3
-      ((PureDelta0.eq 1 0).not.and (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7
-        (PureDelta0.bex 8 ((htriple 6 5 3 1).and ((htriple 6 4 2 0).and
-          ((pureDelta0_meets 8 7 3 2).and (PureDelta0.bex 9 ((PureDelta0.subset 2 0).and
-            (PureDelta0.subset 1 0)))))))))))))
-  exact h5.toPureFormula.all.of_iff fun _ _ _ _ ↦ Iff.rfl
-
 /-- Allowed relations as a property of the assignment `S₀, S₁, R, O`. -/
 private def AllowedF (N : Set ZFSet.{u}) (σ : ℕ → ZFSet.{u}) : Prop :=
   (∀ z ∈ σ 2, ∃ a ∈ σ 3, ∃ b ∈ σ 3, z = ZFSet.pair a b) ∧
@@ -81,8 +66,8 @@ private theorem allowedF_def : PureFormula (AllowedF.{u}) :=
       (.and (.ball 3 (.ball 4 (.imp (.ball 0 (PureDelta0.eq 0 0).not) (.pair_mem 1 0 4))))
         (.ball 3 (.ball 4 (.ball 5 (.imp (.pair_mem 2 1 5) (.imp (.pair_mem 1 0 5)
           (.pair_mem 2 0 5)))))))))
-      ((linked_def.reindex (fun | 0 => 2 | 1 => 3 | _ => 0)).and
-        (linked_def.reindex (fun | 0 => 2 | 1 => 3 | _ => 1))))
+      ((pureFormula_linked.reindex (fun | 0 => 2 | 1 => 3 | _ => 0)).and
+        (pureFormula_linked.reindex (fun | 0 => 2 | 1 => 3 | _ => 1))))
 
 private theorem allowedF_iff {N : Set ZFSet.{u}} {σ : ℕ → ZFSet.{u}} (h0 : ∅ ∈ σ 3) :
     AllowedF N σ ↔ Allowed N (σ 0) (σ 1) (σ 2) (σ 3) := by
@@ -200,7 +185,7 @@ private theorem Late.hasFilters (hL : Late B D) {G : Set ZFSet.{u}}
     (hG : IsGeneric (B.poset B.index_top) G) (Q : ForcingPoset (M.extend _ hG).carrier)
     (hQ : HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier))
     (hQk : ∀ i, HasCCC (M.extend _ hG).carrier (prodPoset Q (colPoset (M.extend _ hG).carrier
-      (D i) ((hL.pair B.index_top hG).mem i)))) : HasFilters (M.extend _ hG).carrier Q := by
+      (D i) ((hL.pair B.index_top hG).mem i)))) : HasFiltersIn (M.extend _ hG).carrier Q := by
   intro 𝒟 h𝒟 h𝒟i h𝒟d
   have h1 := aleph1In_mem (M := M.carrier)
   have h2o := isOrdinal_aleph2In (M := M.carrier)
@@ -347,7 +332,7 @@ theorem exists_colour_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hD : IsColour
         HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier) →
         (∀ (h : ∀ i, D i ∈ (M.extend _ hG).carrier) (i : Bool), HasCCC (M.extend _ hG).carrier
           (prodPoset Q (colPoset (M.extend _ hG).carrier (D i) (h i)))) →
-        HasFilters (M.extend _ hG).carrier Q) ∧
+        HasFiltersIn (M.extend _ hG).carrier Q) ∧
       ∀ A ∈ (M.extend _ hG).carrier, A ⊆ ZFSet.prod (aleph1In (M.extend _ hG).carrier)
           (aleph1In (M.extend _ hG).carrier) → ZFSet.pair ∅ ∅ ∉ A →
         ∀ l : List ZFSet.{u}, (∀ X ∈ l, X ∈ (M.extend _ hG).carrier ∧ ∃ J ∈ M.carrier,

@@ -50,7 +50,6 @@ private theorem map_coinMeasure : coinMeasure.{u}.map (fun x i ↦ x (zfNat i)) 
   rw [h, coinMeasure, Measure.infinitePi_pi _ fun _ _ ↦ (Set.toFinite _).measurableSet,
     Finset.prod_image fun i _ j _ h ↦ zfNat_injective h]
   simp only [Function.leftInverse_invFun zfNat_injective _]
-  rfl
 
 private theorem bit_eq (b : Bool) : PartitionTight.bit.{u} b = RandomColumns.bit b := by
   cases b <;> simp [PartitionTight.bit, RandomColumns.bit, zfNat]

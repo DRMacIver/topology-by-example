@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
+public import TopologyByExample.Forcing.Iteration.NamedPoset
 public import TopologyByExample.Forcing.QSetIteration.Class
 public import TopologyByExample.Forcing.UniformisingRows.LargeTower
 import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
@@ -65,10 +66,6 @@ theorem exists_book_always (M : CTM.{u})
     fun F hF α₀ hα₀ h ↦ hhit F hF α₀ hα₀ fun α hα h0 ↦
       (loc_iff M hb hbf hφ hp hF hα).mpr (h α hα h0)⟩
 
-/-- The property of having a witness. -/
-@[expose] def Witnessed (Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (T : Set ZFSet.{u})
-    (ρ : ℕ → ZFSet.{u}) : Prop := ∃ e ∈ T, Ψ T (envCons e ρ)
-
 variable {M : CTM.{u}} {book p : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
 
@@ -118,15 +115,15 @@ theorem exists_filter_witness {Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Pr
     (hp : p ∈ M.carrier)
     (hhit : ∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
       (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-        Always M hb hbf (Witnessed Ψ) p F hα) → ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply book α = F)
+        Always M hb hbf (SomeSet Ψ) p F hα) → ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply book α = F)
     (hdown : ∀ N N' : CTM.{u}, N.carrier ⊆ N'.carrier → ∀ X Y,
       Ψ N'.carrier (envCons Y (env X (aleph1In M.carrier) p)) →
         Ψ N.carrier (envCons Y (env X (aleph1In M.carrier) p)))
     (hfull : ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
-      (hK : IsGeneric (before M hb hbf hα) K), Witnessed Ψ (M.extend _ hK).carrier
+      (hK : IsGeneric (before M hb hbf hα) K), SomeSet Ψ (M.extend _ hK).carrier
         (env (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) (aleph1In M.carrier) p))
     (hpre : ∀ (N : Set ZFSet.{u}) (R : ZFSet.{u}),
-      Witnessed Ψ N (env R (aleph1In M.carrier) p) → BoundedPreorder N (aleph1In M.carrier) R)
+      SomeSet Ψ N (env R (aleph1In M.carrier) p) → BoundedPreorder N (aleph1In M.carrier) R)
     {G : Set ZFSet.{u}} (hG : IsGeneric (FilteredBook.final M hb hbf) G)
     (Q : ForcingPoset (M.extend _ hG).carrier)
     (hQ : HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In M.carrier))

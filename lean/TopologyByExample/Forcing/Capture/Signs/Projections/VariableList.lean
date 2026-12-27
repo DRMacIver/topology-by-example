@@ -56,7 +56,7 @@ def Positions (S v f : ZFSet.{u}) (G : ZFSet.{u} → ℕ → ℕ → ℕ) :=
 theorem positions (hω : ZFSet.omega ∈ m.tests) (hv : Array m.space m.tests v)
     (h : m.Fn fun t _ (p : ℕ × ℕ) ↦ G t p.1 p.2) :
     ∃ f, Array m.space m.tests f ∧ Positions m.space v f G := by
-  obtain ⟨R, hr, he⟩ := Arith.eval h m.blank
+  obtain ⟨R, hr, he⟩ := Arith.eval h m.visible_zero
   have a := m.alg
   let P t l y := ∃ i ∈ ZFSet.omega, R (unpack t).1
     (ZFSet.pair (ZFSet.pair l (unpack t).2) i) ∧ row v (ZFSet.pair (unpack t).1 i) y

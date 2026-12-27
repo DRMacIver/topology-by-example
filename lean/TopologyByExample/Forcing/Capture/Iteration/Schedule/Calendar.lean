@@ -6,10 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Step
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Bound
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Name
-public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Repeat
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Size
+public import TopologyByExample.Forcing.Cardinals.CofinalRepetitions
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Scheduling every subset cofinally often
@@ -45,7 +48,7 @@ structure Calendar (C : Plan V) (T d : ZFSet.{u}) : Prop where
 /-- Repeat all codes on an arbitrary domain with the required size bounds. -/
 theorem calendar (C : Plan V) (hκ : C.κ = aleph2In V) (h : C.Room T) :
     ∃ d, C.Calendar T d := by
-  obtain ⟨b, hb, hh⟩ := repetitions (C.catalog_mem h.mem) h.size
+  obtain ⟨b, hb, hh⟩ := exists_cofinal_repetitions (C.catalog_mem h.mem) h.size
   have hd : Definable2 V (fun j y ↦ y = C.slotName T j (apply b j)) := by
     zfdef [C.slotName_def h.mem]
   obtain ⟨d, hd, -, -, he⟩ := mkFuncIn_mem C.sys.coords
@@ -60,14 +63,14 @@ theorem calendar (C : Plan V) (hκ : C.κ = aleph2In V) (h : C.Room T) :
 
 /-- The function schedule uses only CH. -/
 theorem speed_schedule (C : Plan V) (hκ : C.κ = aleph2In V) (hCH : CHIn V) :
-    ∃ d, C.Calendar speeds d :=
-  C.calendar hκ (C.countable_room hκ hCH speeds_mem speeds_countable)
+    ∃ d, C.Calendar natPairs d :=
+  C.calendar hκ (C.countable_room hκ hCH natPairs_mem isCountableIn_natPairs)
 
 /-- With the next power fixed, also schedule every subset of the graph indices. -/
 theorem graph_schedule (C : Plan V) (hκ : C.κ = aleph2In V) (hCH : CHIn V)
     (hp : HasInjectionIn V (powersetIn V (aleph1In V)) (aleph2In V)) :
     ∃ d, C.Calendar (requests V) d :=
-  C.calendar hκ (C.uncountable_room hκ hCH hp (union_mem speeds_mem aleph1In_mem) requests_small)
+  C.calendar hκ (C.uncountable_room hκ hCH hp (union_mem natPairs_mem aleph1In_mem) requests_small)
 
 section CTM
 

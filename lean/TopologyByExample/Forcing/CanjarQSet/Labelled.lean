@@ -38,22 +38,17 @@ open TransitiveModel CanjarIteration
 @[expose] def At (F D y n v : ZFSet.{u}) : Prop :=
   ∃ O ∈ F, (∀ k ∈ O, k ∉ y) ∧ ZFSet.pair n (ZFSet.pair v O) ∈ D
 
-/-- The section of `B` at `ρ` meets the relation `P` infinitely often. -/
-@[expose] def Hits (B ρ : ZFSet.{u}) (P : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
-  ∀ m ∈ ZFSet.omega.{u}, ∃ n ∈ ZFSet.omega.{u}, m ⊆ n ∧ ∃ v ∈ ZFSet.omega.{u},
-    P n v ∧ ZFSet.pair ρ (ZFSet.pair n v) ∈ B
-
 /-- For every code in the model, one section of `B` meets infinitely often all the relations
 given by labels for which the relation is total. -/
 @[expose] def LabelledUnbounded (N : Set ZFSet.{u}) (O B Z F : ZFSet.{u}) : Prop :=
   ∀ D ∈ N, ∃ ρ ∈ O, ∀ y ∈ Z, (∀ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, At F D y n v) →
-    Hits B ρ (At F D y)
+    Codes.Hits B ρ (At F D y)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {O B Z F : ZFSet.{u}}
 
 /-- Larger sections meet the same relations. -/
 theorem Hits.up {ξ η : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → Prop} (hB : Increasing O B)
-    (hξ : ξ ∈ O) (hη : η ∈ O) (hlt : ξ ∈ η) (h : Hits B ξ P) : Hits B η P := by
+    (hξ : ξ ∈ O) (hη : η ∈ O) (hlt : ξ ∈ η) (h : Codes.Hits B ξ P) : Codes.Hits B η P := by
   intro m hm
   obtain ⟨k, hk, hkB⟩ := hB ξ hξ η hη hlt
   obtain ⟨a, rfl⟩ := mem_omega_iff.mp hm
@@ -129,7 +124,7 @@ theorem LabelledUnbounded.of_catches {N₀ : Set ZFSet.{u}} [TransitiveModel N�
     (fun β hβ ↦ ⟨insert β β, isLimitOrdinal_aleph1In.2.2 β hβ, ZFSet.mem_insert _ _⟩) (fun _ h ↦ h)
     fun ξ hξ ↦ by
       obtain ⟨y, hy, ht, hh⟩ := hno ξ hξ
-      unfold Hits at hh
+      unfold Codes.Hits at hh
       push Not at hh
       obtain ⟨k, hk, hh⟩ := hh
       exact ⟨k, hk, y, hy, ht, fun n hn hkn v hv ha ↦ hh n hn hkn v hv ha⟩

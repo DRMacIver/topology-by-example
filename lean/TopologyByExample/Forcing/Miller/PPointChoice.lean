@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.PPoint.Diagonal
 public import TopologyByExample.Forcing.PPoint.Limit
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.Sequence.Finite
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 import TopologyByExample.Forcing.MartinAxiom.Hechler
 import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
@@ -60,11 +61,11 @@ theorem definable_step : Definable3 M Step :=
         (((PureDelta0.isSnoc 2 4 0).and (PureDelta0.subset 0 1)).toDefinablePred))))))
 
 theorem Step.of_cone (hR : IsMillerTree M R) (hr : IsMillerStem R r)
-    (hm : snoc r k ∈ R) (hs : (millerPoset M).Le S (millerSubtree R (snoc r k))) :
+    (hm : snoc r k ∈ R) (hs : (millerPoset M).Le S (subtreeAt R (snoc r k))) :
     Step R k S := by
   obtain ⟨hS, hT, hsub⟩ := millerPoset_le_iff.mp hs
   obtain ⟨s, hs⟩ := hS.exists_stem
-  have hw : snoc r k ∈ millerSubtree R (snoc r k) :=
+  have hw : snoc r k ∈ subtreeAt R (snoc r k) :=
     ZFSet.mem_sep.mpr ⟨hm, .inl fun _ hx ↦ hx⟩
   have hc := (hs.2.2.mono hsub).above_trunk hT.2.1 (hsub hs.1) hw
     (fun _ hx ↦ (ZFSet.mem_sep.mp hx).2)

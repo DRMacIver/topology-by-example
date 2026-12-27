@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.Predictive
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
@@ -18,6 +19,7 @@ import TopologyByExample.Forcing.NSVTower.Model
 import TopologyByExample.Forcing.NSVTower.Product
 import TopologyByExample.Forcing.NSVTower.Stabilise
 import TopologyByExample.Forcing.Preservation.CCCClubs
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # The fan guessing principle after forcing with a Souslin tree
@@ -170,7 +172,7 @@ private theorem exists_node_codes (hVW : V ⊆ W) (he : aleph1In W = aleph1In V)
   have hoi : insert (aleph1In V) (aleph1In V) ∈ W := insert_mem hoW hoW
   rw [← he] at hoi ⊢
   exact hasInjectionIn_prod_of_bounds aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
-    hS hoi (_root_.TopologyByExample.Forcing.SplittingColumns.souslinTree_small hS hT)
+    hS hoi (hT.hasInjectionIn_aleph1 hS)
     (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem
       (isLimitOrdinal_aleph2In.2.2 _ aleph1In_mem_aleph2In))
 
@@ -285,10 +287,10 @@ private theorem PredictiveExtension.exists_names_guess (h : PredictiveExtension 
   -- The task of a marked node.
   have hFs {t : ZFSet.{u}} (ht : t ∈ histories W (aleph1In V)) {p η s y : ZFSet.{u}} (hp : p ∈ S)
       (hη : ZFSet.pair (ZFSet.pair p (aleph1In V)) η ∈ c)
-      (hs : ZFSet.pair (ZFSet.pair t p) s ∈ σ) : ZFSet.pair η y ∈ section_ F Y t ↔
+      (hs : ZFSet.pair (ZFSet.pair t p) s ∈ σ) : ZFSet.pair η y ∈ sectionIn F Y t ↔
         y ∈ codeSet V ∧ IsTask S (aleph1In V) c D (dom t) t s y := by
     have hηo := (ZFSet.pair_mem_prod.mp (hci.1.1 hη)).2
-    rw [section_, ZFSet.mem_sep, ZFSet.mem_pairSep]
+    rw [sectionIn, ZFSet.mem_sep, ZFSet.mem_pairSep]
     constructor
     · rintro ⟨-, t', -, z, -, he, p', hp', η', hη', y', hy', hz, h1, s', -, h2, h3⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -308,15 +310,15 @@ private theorem PredictiveExtension.exists_names_guess (h : PredictiveExtension 
       rcases hp with rfl | rfl | rfl | rfl
       exacts [omega_mem, hoV, hAB.left_mem, hAB.right_mem])
     fun δ hδ _ t ht htf a ha _ b hb _ ↦ by
-      by_cases hex : ∃ η ∈ a, Marks ZFSet.omega (section_ F Y t) δ η ∧
-        ∀ η' ∈ a, Marks ZFSet.omega (section_ F Y t) δ η' → η' = η
+      by_cases hex : ∃ η ∈ a, Marks ZFSet.omega (sectionIn F Y t) δ η ∧
+        ∀ η' ∈ a, Marks ZFSet.omega (sectionIn F Y t) δ η' → η' = η
       swap
       · exact ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun η hη h1 h2 ↦
           (hex ⟨η, hη, h1, h2⟩).elim⟩
       obtain ⟨η, hη, h1, h2⟩ := hex
       have hηW := trans ha hη
-      have hsW : section_ F Y t ∈ W := sep_mem_of_definable (by zfdef) (h.subset hY)
-      have hq : ZFSet.sep (fun y ↦ ZFSet.pair η y ∈ section_ F Y t) (codeSet V) ∈ W :=
+      have hsW : sectionIn F Y t ∈ W := sep_mem_of_definable (by zfdef) (h.subset hY)
+      have hq : ZFSet.sep (fun y ↦ ZFSet.pair η y ∈ sectionIn F Y t) (codeSet V) ∈ W :=
         sep_mem_of_definable (by zfdef) hCW
       obtain ⟨ζ, hζ, hg⟩ := exists_correct h.subset he h.localizes h.ground hAB hδ ht htf hq ha hb
       refine ⟨ζ, hζ, fun η' hη' h1' _ ↦ ?_⟩
@@ -366,7 +368,7 @@ private theorem PredictiveExtension.exists_names_guess (h : PredictiveExtension 
   have hsec {y : ZFSet.{u}} := hFs (y := y) hth hp hη hs
   rw [hdom] at hds hset hsec
   have hmark {η' : ZFSet.{u}} (hη' : η' ∈ f ∩ δ)
-      (h' : Marks ZFSet.omega (section_ F Y (restrict T δ)) δ η') : η' = η := by
+      (h' : Marks ZFSet.omega (sectionIn F Y (restrict T δ)) δ η') : η' = η := by
     obtain ⟨i, -, h'⟩ := h'
     obtain ⟨t', -, z, -, he, p', hp', η'', hη'', y', -, hz, h1, -⟩ :=
       ZFSet.mem_pairSep.mp (ZFSet.mem_sep.mp h').2
@@ -527,13 +529,13 @@ theorem PredictiveExtension.fanGuessingIn_souslinTree {V : Set ZFSet.{u}} [Trans
   -- In the extension the decisions of the node are the values of the task and of the two sets.
   have hagree {y : ZFSet.{u}} (hy : y ∈ codeSet V) (hy' : ∀ i ∈ ZFSet.omega, ∀ ζ ∈ aleph1In V,
       y = ZFSet.pair i ζ → ζ ∈ δ) :
-      y ∈ section_ F (codeSet V) (restrict T δ) ↔ y ∈ q := by
-    rw [section_, ZFSet.mem_sep, and_iff_right hy, hqi y hy, hDi _ (ZFSet.pair_mem_prod.mpr
+      y ∈ sectionIn F (codeSet V) (restrict T δ) ↔ y ∈ q := by
+    rw [sectionIn, ZFSet.mem_sep, and_iff_right hy, hqi y hy, hDi _ (ZFSet.pair_mem_prod.mpr
       ⟨(mem_powersetIn hoo).mpr ⟨htW, hts⟩, hy⟩)]
     exact hset hDm hsG (h1 y hy hy')
   have hread {f a D' y : ZFSet.{u}} (ha : ∀ ξ ∈ δ, ξ ∈ a ↔ ZFSet.pair s ξ ∈ D')
       (hf : ∀ ξ ∈ δ, ξ ∈ f ↔ ZFSet.pair s ξ ∈ D')
-      (h : Reads ZFSet.omega (section_ F (codeSet V) (restrict T δ)) δ (f ∩ δ) y) :
+      (h : Reads ZFSet.omega (sectionIn F (codeSet V) (restrict T δ)) δ (f ∩ δ) y) :
       Reads ZFSet.omega q δ a y := by
     refine ⟨h.1, fun i hi ↦ (h.2 i hi).trans (exists_congr fun ξ ↦ and_congr_right fun hξ ↦
       and_congr (hagree (ZFSet.mem_union.mpr (.inl (ZFSet.pair_mem_prod.mpr ⟨hi, hδo hξ⟩)))

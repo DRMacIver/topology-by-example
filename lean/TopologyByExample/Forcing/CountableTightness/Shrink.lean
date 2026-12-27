@@ -111,7 +111,7 @@ theorem exists_box_model (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hA
   have hne : ∃ x, x ∈ K := ⟨X, hXK⟩
   have h1 := hK.aleph1 hXK
   have hω := hK.omega_mem hXK
-  have hB : boxes V X ∈ K := model_finSubsets_mem hK (model_prod_mem hK hXK h1)
+  have hB : boxes V X ∈ K := model_finSubsets_mem hK (Model.prod_mem hK hXK h1)
   have hvK' : v ∈ K := hK.finite_mem hXK ((mem_finSubsetsIn_iff hX).mp hv).2 fun _ h ↦ hvK h
   obtain ⟨c, hc, hcP⟩ := exists_tuple hX hv (P := fun i γ ↦ (∃ x ∈ aleph1In V, At A i z x ∧
     At U i γ x) ∧ ∀ x ∈ aleph1In V, At U i γ x → At U i (apply o i) x ∧ At U i (apply b i) x)
@@ -152,7 +152,7 @@ theorem exists_box_model (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hA
           ∀ β ∈ aleph1In V, ZFSet.pair i β ∈ b → β = γ := by
     rw [mem_tuples, and_iff_right hb, Spaces.isFunc_iff ((mem_boxes hX).mp hb).1]
   obtain ⟨E, hE, hEB, hEu, hEv⟩ := S.pibase v hv z hz
-  obtain ⟨E', hE'K, hE'R⟩ := exists_mem_model hK (model_prod_mem hK hω hB)
+  obtain ⟨E', hE'K, hE'R⟩ := exists_mem_model hK (Model.prod_mem hK hω hB)
     (R := R) (by unfold R; bdef hne) hE hEB ⟨hEu, fun o ho h2 h3 ↦ by
         obtain ⟨n, hn, b, hb, h4, h5, h6⟩ := hEv o ((htup ho).mpr h2) h3
         have hbB := (mem_tuples.mp hb).1

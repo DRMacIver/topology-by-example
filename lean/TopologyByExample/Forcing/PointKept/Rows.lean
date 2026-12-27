@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PointKept.Avoid
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.TestSystems.Names
 
@@ -36,31 +37,31 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N 𝒟 𝒲 : ZFSet.{u}} {l
 /-- **Finitely many rows with different rates.** The first rows of a table are the rows of a table
 all of whose rows have the same rate. -/
 theorem exists_rows (hN : ArithModel V θ N) (hC : codeSet.{u} ∈ N) (hP : Has N Q) (hD : 𝒟 ∈ N)
-    (hDt : Table Q grid codeSet 𝒲 𝒟) (hR : Rated (rates.{u} l) 𝒲) (c : ℕ) :
+    (hDt : Table Q natPairs codeSet 𝒲 𝒟) (hR : Rated (rates.{u} l) 𝒲) (c : ℕ) :
     ∃ G ∈ N, ∃ e, IsTable l e Q G ∧ ∀ i < c, ∀ w m a, ZFSet.pair w
       (ZFSet.pair (ZFSet.pair (zfNat i) m) a) ∈ 𝒟 → ZFSet.pair w
         (ZFSet.pair (ZFSet.pair (zfNat i) m) a) ∈ G := by
   have hne := hN.nonempty
   have hω := hN.omega
-  have hgr := prod_mem_submodel hN.model hω hω
-  have hgC := prod_mem_submodel hN.model hgr hC
+  have hgr := PPointLimit.Model.prod_mem hN.model hω hω
+  have hgC := PPointLimit.Model.prod_mem hN.model hgr hC
   have hPc := hP.carrier
   have hc := hN.nat c
   let o : ZFSet.{u} := zfNat (encode ([] : List Str))
   have ho : o ∈ N := hN.nat _
   have hoC : o ∈ codeSet.{u} := zfNat_mem_natSet.mpr ⟨[], rfl⟩
-  let Z (z : ZFSet.{u}) : Prop := ∃ w ∈ Q.P, ∃ y ∈ ZFSet.prod grid codeSet, z = ZFSet.pair w y ∧
-    ∃ i ∈ ZFSet.omega.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ p ∈ grid.{u}, p = ZFSet.pair i m ∧
+  let Z (z : ZFSet.{u}) : Prop := ∃ w ∈ Q.P, ∃ y ∈ ZFSet.prod natPairs codeSet, z = ZFSet.pair w y ∧
+    ∃ i ∈ ZFSet.omega.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ p ∈ natPairs.{u}, p = ZFSet.pair i m ∧
       ∃ a ∈ codeSet.{u}, y = ZFSet.pair p a ∧
         ((i ∈ zfNat.{u} c ∧ z ∈ 𝒟) ∨ (i ∉ zfNat.{u} c ∧ a = o))
-  have hG : ZFSet.sep Z (ZFSet.prod Q.P (ZFSet.prod grid codeSet)) ∈ N :=
-    sep_mem_model hN.model (prod_mem_submodel hN.model hPc hgC) (by
+  have hG : ZFSet.sep Z (ZFSet.prod Q.P (ZFSet.prod natPairs codeSet)) ∈ N :=
+    sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hPc hgC) (by
       simp only [Z]
       bdef hne)
   have hmem {w a : ZFSet.{u}} {i m : ℕ} : ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m))
-      a) ∈ ZFSet.sep Z (ZFSet.prod Q.P (ZFSet.prod grid codeSet)) ↔ (i < c ∧ ZFSet.pair w
+      a) ∈ ZFSet.sep Z (ZFSet.prod Q.P (ZFSet.prod natPairs codeSet)) ↔ (i < c ∧ ZFSet.pair w
         (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) a) ∈ 𝒟) ∨ (c ≤ i ∧ w ∈ Q.P ∧ a = o) := by
-    have hp : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ grid :=
+    have hp : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ natPairs :=
       ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
     rw [ZFSet.mem_sep]
     constructor
@@ -87,14 +88,14 @@ theorem exists_rows (hN : ArithModel V θ N) (hC : codeSet.{u} ∈ N) (hP : Has 
     obtain ⟨e, rfl⟩ := mem_rates.mp hρ
     exact ⟨e, h1⟩
   choose ε hε using hR'
-  have hgrid {p : ZFSet.{u}} (hp : p ∈ grid.{u}) :
+  have hgrid {p : ZFSet.{u}} (hp : p ∈ natPairs.{u}) :
       ∃ i m : ℕ, p = ZFSet.pair (zfNat i) (zfNat m) := by
     obtain ⟨i, hi, m, hm, rfl⟩ := ZFSet.mem_prod.mp hp
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     exact ⟨i, m, rfl⟩
   have hsub {w y : ZFSet.{u}} (h : ZFSet.pair w y ∈ ZFSet.sep Z (ZFSet.prod Q.P
-      (ZFSet.prod grid codeSet))) : ∃ (i m : ℕ) (a : ZFSet.{u}), y = ZFSet.pair (ZFSet.pair
+      (ZFSet.prod natPairs codeSet))) : ∃ (i m : ℕ) (a : ZFSet.{u}), y = ZFSet.pair (ZFSet.pair
         (zfNat i) (zfNat m)) a := by
     obtain ⟨p, hp, a, -, rfl⟩ := ZFSet.mem_prod.mp
       (ZFSet.pair_mem_prod.mp (ZFSet.sep_subset h)).2
@@ -140,7 +141,7 @@ theorem Setting.exists_kept (h : Setting D W.carrier T Y H θ N l)
     (hP : Has N (D.poset h.sub h.T_mem h.Y_mem)) (hT : (pointSystem.{u} x).Mem N)
     (hx : {i | x i = true} ∈ reals W.carrier) (hR : rates.{u} l ∈ N)
     (hg : GoodR (pointSystem x) (rates l) N) (hD : 𝒟 ∈ N)
-    (hDt : Table (D.poset h.sub h.T_mem h.Y_mem) grid codeSet 𝒲 𝒟) (hW : Rated (rates.{u} l) 𝒲)
+    (hDt : Table (D.poset h.sub h.T_mem h.Y_mem) natPairs codeSet 𝒲 𝒟) (hW : Rated (rates.{u} l) 𝒲)
     (hr : r ∈ N) (hi : InterpretsR (pointSystem x) (rates l) (D.poset h.sub h.T_mem h.Y_mem) 𝒟 c r
       g) (hf : ∀ e < c, (pointSystem.{u} x).Free g e (n e)) :
     ∃ q, (D.poset h.sub h.T_mem h.Y_mem).Le q (apply r (zfNat 0)) ∧

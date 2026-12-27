@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomGuess.Switch
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.RandomGuess.MillerFan
 import TopologyByExample.Forcing.RandomGuess.MillerGame
@@ -61,7 +62,7 @@ private structure IsState (V : Set ZFSet.{u}) [TransitiveModel V] (T : TestSyste
   node : v ∈ C
   comp : ∀ t ∈ C, t ⊆ v ∨ v ⊆ t
   rated : Rated {T.W} W
-  table : Table (millerPoset V) grid T.A W D
+  table : Table (millerPoset V) natPairs T.A W D
   values : Values T.A W g
   demand : Demand (zfNat c) Z
   reads : ReadsF T.A (millerPoset V) g D C
@@ -74,8 +75,8 @@ private def StateR (V : Set ZFSet.{u}) [TransitiveModel V] (T : TestSystem.{u})
     (∀ t ∈ C, (∀ y ∈ t, y ∈ v) ∨ ∀ y ∈ v, y ∈ t) ∧
     (∀ e ∈ ZFSet.omega, ∀ m ∈ V, ∀ a ∈ V, ZFSet.pair (ZFSet.pair e m) a ∈ W →
       ZFSet.pair m a ∈ T.W) ∧
-    TableR (millerPoset V).P (millerPoset V).le grid T.A W D ∧
-    g ⊆ ZFSet.prod grid T.A ∧ ValB T.A W g ∧
+    TableR (millerPoset V).P (millerPoset V).le natPairs T.A W D ∧
+    g ⊆ ZFSet.prod natPairs T.A ∧ ValB T.A W g ∧
     ((∀ z ∈ Z, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, z = ZFSet.pair e m ∧ e ∈ c) ∧
       ∀ e ∈ c, ∃ k ∈ ZFSet.omega, ∀ m ∈ ZFSet.omega, (ZFSet.pair e m ∈ Z ↔ m ∉ k)) ∧
     ReadsF T.A (millerPoset V) g D C ∧ ∀ z ∈ Z, ∀ a ∈ V, ZFSet.pair z a ∈ g → a ∉ T.bad
@@ -95,7 +96,7 @@ private theorem stateSet_mem (hI : T.IsIn V) (hN : N ∈ V) : stateSet V T N ∈
   have hF := finSeqs_mem_of_mem hω
   have hP := (millerPoset V).P_mem
   have hl := (millerPoset V).le_mem
-  have hgr : grid ∈ V := prod_mem hω hω
+  have hgr : natPairs ∈ V := prod_mem hω hω
   have hGA := prod_mem hgr hA
   have hd : dats N ∈ V := prod_mem hω (prod_mem hN (prod_mem hN (prod_mem hN hN)))
   refine sep_mem_of_definable ?_ (prod_mem hF (prod_mem hP hd))
@@ -214,7 +215,7 @@ private theorem next_iff {v' C' W' D' Z' g' : ZFSet.{u}} {i : ℕ} (hN : N ∈ V
 
 /-- States have successors. -/
 private theorem exists_next (hm : Model V θ N) (hQN : Has N (millerPoset V)) (hT : T.Mem N)
-    (hG : T.Good N) (hF : FatouAt T N) (hB : powersetIn V (ZFSet.prod grid T.A) ∈ N)
+    (hG : T.Good N) (hF : FatouAt T N) (hB : powersetIn V (ZFSet.prod natPairs T.A) ∈ N)
     (hen : IsSurjection ZFSet.omega (ZFSet.prod N ZFSet.omega) e) (i : ℕ)
     (h : IsState V T N v C c W D Z g) :
     ∃ u ∈ finSeqs ZFSet.omega, v ⊆ u ∧ ∀ n ∈ ZFSet.omega, ∃ j ∈ ZFSet.omega, n ∈ j ∧ ∃ C' z',
@@ -255,7 +256,7 @@ variable {M : CTM.{u}} {T : TestSystem.{u}} {θ N D g r O J z : ZFSet.{u}} {c : 
 
 /-- Demands on finitely many rows belong to the submodel. -/
 private theorem exists_demand {V : Set ZFSet.{u}} [TransitiveModel V] (hm : Model V θ N)
-    (hω : ZFSet.omega ∈ N) (n : ℕ → ℕ) (c : ℕ) : ∃ Z ∈ N, Z ⊆ grid ∧ ∀ e m : ℕ,
+    (hω : ZFSet.omega ∈ N) (n : ℕ → ℕ) (c : ℕ) : ∃ Z ∈ N, Z ⊆ natPairs ∧ ∀ e m : ℕ,
       ZFSet.pair (zfNat e) (zfNat m) ∈ Z ↔ e < c ∧ n e ≤ m := by
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hs : ZFSet.omega.{u} ⊆ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega
@@ -268,7 +269,8 @@ private theorem exists_demand {V : Set ZFSet.{u}} [TransitiveModel V] (hm : Mode
     have h1 := hs (zfNat_mem_omega c)
     have h2 := hs (zfNat_mem_omega (n c))
     refine ⟨ZFSet.sep (fun z ↦ z ∈ Z ∨ ∃ m ∈ ZFSet.omega, m ∉ zfNat (n c) ∧
-      z = ZFSet.pair (zfNat c) m) grid, sep_mem_model hm (prod_in hm hω hω) (by bdef hne),
+      z = ZFSet.pair (zfNat c) m) natPairs, sep_mem_model hm (Model.prod_mem hm hω hω)
+      (by bdef hne),
         ZFSet.sep_subset, fun e m ↦ ?_⟩
     rw [ZFSet.mem_sep, h, and_iff_right (ZFSet.pair_mem_prod.mpr
       ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)]
@@ -286,9 +288,9 @@ private theorem exists_demand {V : Set ZFSet.{u}} [TransitiveModel V] (hm : Mode
 /-- A table with an interpretation of its first `c` rows can be changed in the other rows such that
 the whole table is interpreted. -/
 theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.carrier θ N)
-    (hQN : Has N Q) (hT : T.Mem N) (hDN : D ∈ N) (hD : Table Q grid T.A (wide T.A T.W) D)
+    (hQN : Has N Q) (hT : T.Mem N) (hDN : D ∈ N) (hD : Table Q natPairs T.A (wide T.A T.W) D)
     (hgN : g ∈ N) (h : InterpretsR T {T.W} Q D c r g) :
-    ∃ D' ∈ N, Table Q grid T.A (wide T.A T.W) D' ∧
+    ∃ D' ∈ N, Table Q natPairs T.A (wide T.A T.W) D' ∧
       SameRows (zfNat c) D D' ∧ Values T.A (wide T.A T.W) g ∧
       ReadsF T.A Q g D' (apply r (zfNat 0)) := by
   have hω := omega_in hm hQN
@@ -307,12 +309,12 @@ theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.carrier θ
       ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)
   have hga (e m : ℕ) : apply g (ZFSet.pair (zfNat e) (zfNat m)) ∈ T.A :=
     apply_mem_codomain hgf (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)
-  let D' := ZFSet.sep (fun x ↦ ∃ p ∈ Q.P, ∃ y ∈ ZFSet.prod grid T.A, x = ZFSet.pair p y ∧
-    ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ s ∈ grid, s = ZFSet.pair e m ∧ ∃ a ∈ T.A,
+  let D' := ZFSet.sep (fun x ↦ ∃ p ∈ Q.P, ∃ y ∈ ZFSet.prod natPairs T.A, x = ZFSet.pair p y ∧
+    ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ s ∈ natPairs, s = ZFSet.pair e m ∧ ∃ a ∈ T.A,
       y = ZFSet.pair s a ∧ ((e ∈ zfNat c ∧ x ∈ D) ∨ (e ∉ zfNat c ∧ y ∈ g)))
-    (ZFSet.prod Q.P (ZFSet.prod grid T.A))
-  have hgA := prod_in hm hgr hA
-  have hD' : D' ∈ N := sep_mem_model hm (prod_in hm hP hgA) (by bdef hne)
+    (ZFSet.prod Q.P (ZFSet.prod natPairs T.A))
+  have hgA := Model.prod_mem hm hgr hA
+  have hD' : D' ∈ N := sep_mem_model hm (Model.prod_mem hm hP hgA) (by bdef hne)
   have hmem {p a : ZFSet.{u}} {e m : ℕ} : ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m))
       a) ∈ D' ↔ (e < c ∧ ZFSet.pair p (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a) ∈ D) ∨
         (c ≤ e ∧ p ∈ Q.P ∧ ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) a ∈ g) := by
@@ -331,7 +333,7 @@ theorem exists_start_table {Q : ForcingPoset M.carrier} (hm : Model M.carrier θ
         · obtain ⟨h1, h2⟩ := ZFSet.pair_mem_prod.mp (hD.sub h1)
           exact ⟨h1, (ZFSet.pair_mem_prod.mp h2).2⟩
         · exact ⟨h1, (ZFSet.pair_mem_prod.mp (hgf.1 h2)).2⟩
-      have h2 : ZFSet.pair (zfNat.{u} e) (zfNat m) ∈ grid :=
+      have h2 : ZFSet.pair (zfNat.{u} e) (zfNat m) ∈ natPairs :=
         ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩
       have h3 := ZFSet.pair_mem_prod.mpr ⟨h2, h1.2⟩
       refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h1.1, h3⟩, p, h1.1, _, h3, rfl, _,
@@ -430,7 +432,7 @@ private theorem exists_run {q W Z e : ZFSet.{u}} {G : Set ZFSet.{u}} {s : ℕ �
 good submodel which contains the parameter satisfies Fatou's lemma. -/
 theorem oneStep_miller (hI : T.IsIn M.carrier) (hJ : T.Merges O J)
     (hz : ∀ {θ N : ZFSet.{u}}, Model M.carrier θ N → z ∈ N → T.Mem N → T.Good N →
-      O ∈ N ∧ J ∈ N ∧ powersetIn M.carrier (ZFSet.prod grid T.A) ∈ N ∧ FatouAt T N) :
+      O ∈ N ∧ J ∈ N ∧ powersetIn M.carrier (ZFSet.prod natPairs T.A) ∈ N ∧ FatouAt T N) :
     OneStep M T (millerPoset M.carrier) z := by
   intro θ N W₀ D r g c n hθ hθr hθ1 hpow hNe hP hl hzN hT hR hG hDN _ hD₀ hW₀ hrN hgN hint hfree
   have hD := hD₀.widen hW₀
@@ -444,8 +446,8 @@ theorem oneStep_miller (hI : T.IsIn M.carrier) (hJ : T.Merges O J)
   obtain ⟨hO, hJN, hB, hF⟩ := hz hm hzN hT hG
   obtain ⟨D₀, hD₀, h1, h2, h3, h4⟩ := exists_start_table hm hQN hT hDN hD hgN hint
   obtain ⟨Z, hZN, hZg, hZ⟩ := exists_demand hm hω n c
-  have hwN : wide T.A T.W ∈ N :=
-    sep_mem_model hm (prod_in hm (grid_in hm hQN) hA) (by have hgr := grid_in hm hQN; bdef hne)
+  have hgr := grid_in hm hQN
+  have hwN : wide T.A T.W ∈ N := sep_mem_model hm (hm.prod_mem hgr hA) (by bdef hne)
   have hC : apply r (zfNat 0) ∈ (millerPoset M.carrier).P := (hint.below 0).mem_left
   have hCN : apply r (zfNat 0) ∈ N := by
     have hs : ZFSet.omega.{u} ⊆ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega

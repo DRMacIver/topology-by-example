@@ -32,13 +32,6 @@ namespace SameReals
 
 variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
 
-theorem covers (h : SameReals M N) (he : ∀ x y, r x y ↔ s x y) (hc : CoversIn M r K) :
-    CoversIn N s K := by
-  obtain ⟨T, ht, hv⟩ := hc
-  refine ⟨T, ⟨h.subset ht.1, ht.2⟩, fun x hx => ?_⟩
-  obtain ⟨i, hi, y, hy, hr⟩ := hv x (h.inside.mpr hx)
-  exact ⟨i, hi, y, hy, (he x y).mp hr⟩
-
 theorem minimum_aleph1 (h : SameReals M N) (ha : aleph1In N = aleph1In M)
     (he : ∀ x y, r x y ↔ s x y) (hm : MinimumIn M r (aleph1In M)) :
     MinimumIn N s (aleph1In M) := by

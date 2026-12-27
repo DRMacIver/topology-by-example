@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.ConvergenceModels.LastStep
 public import TopologyByExample.Forcing.ConvergenceModels.Small
 public import TopologyByExample.Forcing.SmallSplitting.Model
 public import TopologyByExample.Forcing.SmallSplitting.Power
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # Splitting columns after a Souslin tree when the continuum is a successor
@@ -113,7 +114,7 @@ theorem splittingColumnsIn_souslin_aleph3 (h : BoundedTestsIn M.carrier (aleph2I
     (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     SplittingColumnsIn (M.extend (souslinTreePoset S hS hT) hG).carrier := by
   have hsmall : HasInjectionIn M.carrier S (aleph2In M.carrier) :=
-    hasInjectionIn_trans hS aleph1In_mem aleph2In_mem (souslinTree_small hS hT)
+    hasInjectionIn_trans hS aleph1In_mem aleph2In_mem (hT.hasInjectionIn_aleph1 hS)
       (hasInjectionIn_of_subset aleph1In_mem
         (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In))
   exact h.splittingColumnsIn_extend aleph2In_mem isCardinalIn_aleph2In

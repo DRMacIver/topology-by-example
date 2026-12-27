@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CompactPoints.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.Definability.Choice
@@ -125,11 +126,11 @@ theorem exists_extend (S : PointSetting V R k I) (hC : Close V R k I) (hP : Poin
 
 /-- **A criterion for free sequences.** -/
 theorem isFreeSequenceOn (S : PointSetting V R k I) {L : Set ZFSet.{u}} {A B : ZFSet.{u}}
-    (hA : ZFSet.IsFunc (aleph1In V) (reals V) A) (hB : ZFSet.IsFunc (aleph1In V) (reals V) B)
+    (hA : ZFSet.IsFunc (aleph1In V) (realsIn V) A) (hB : ZFSet.IsFunc (aleph1In V) (realsIn V) B)
     (hR : ∀ ξ ∈ aleph1In V, ZFSet.pair (apply A ξ) (apply B ξ) ∈ R)
     (h : ∀ η ∈ aleph1In V, ∃ x ∈ aleph1In V, ∀ ξ ∈ aleph1In V,
       (ξ ⊆ η → In k x (apply B ξ)) ∧ (η ∈ ξ → In k x (apply A ξ))) :
-    IsFreeSequenceOn L (aleph1In V) (reals V) ZFSet.omega R A B :=
+    IsFreeSequenceOn L (aleph1In V) (realsIn V) ZFSet.omega R A B :=
   isFreeSequenceOn_of_filters hA hB hR fun η hη ↦
     let ⟨x, hx, h⟩ := h η hη
     ⟨In k x, S.in_omega hx, S.inter, fun h ↦
@@ -148,7 +149,7 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
   have hsub : N.carrier ⊆ (N.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 := hsub (aleph1In_mem (M := N.carrier))
   have hO := isOrdinal_aleph1In (M := N.carrier)
-  have hr := hsub (reals_mem (V := N.carrier))
+  have hr := hsub (realsIn_mem (V := N.carrier))
   have hB := hsub S.seq_mem
   have hR := hsub S.rel_mem
   have hk := hsub S.filt_mem
@@ -258,7 +259,7 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
       exact ⟨ZFSet.pair W b, ZFSet.pair_mem_prod.mpr ⟨hW, hb⟩, by rwa [fst_pair, snd_pair],
         by rwa [fst_pair], by rwa [snd_pair]⟩
   have hTm {ξ} (hξ : ξ ∈ aleph1In N.carrier) :
-      fst (apply T ξ) ∈ reals N.carrier ∧ snd (apply T ξ) ∈ reals N.carrier := by
+      fst (apply T ξ) ∈ realsIn N.carrier ∧ snd (apply T ξ) ∈ realsIn N.carrier := by
     obtain ⟨W, hW, b, hb, h⟩ := ZFSet.mem_prod.mp (apply_mem_codomain hTf hξ)
     rw [h, fst_pair, snd_pair]
     exact ⟨hW, hb⟩

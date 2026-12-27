@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.Sequence.Nodes
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # The generic point
@@ -30,7 +31,7 @@ open TransitiveModel
 def Stem (T t : ZFSet.{u}) : Prop := t ∈ T ∧ ∀ v ∈ T, v ⊆ t ∨ t ⊆ v
 
 theorem stem_subtree {T t : ZFSet.{u}} (ht : t ∈ T) :
-    Stem (sacksSubtree T t) t :=
+    Stem (subtreeAt T t) t :=
   ⟨ZFSet.mem_sep.mpr ⟨ht, .inl fun _ h ↦ h⟩, fun _ hv ↦ (ZFSet.mem_sep.mp hv).2⟩
 
 /-- If the family is point-countable and there is a thin tree, then the forcing adds a point which
@@ -49,14 +50,14 @@ theorem exists_new_point (M : CTM.{u}) {I R T₀ : ZFSet.{u}} (hI : I ∈ M.carr
   have hle {S T} (hS : IsThin M.carrier I R S) (hT : T ∈ Q.P) (h : S ⊆ T) : Q.Le S T :=
     thinPoset_le.mpr ⟨.inr ⟨hc, hS⟩, thinPoset_mem.mp hT, h⟩
   have meet {A : ZFSet.{u} → Prop} (hA : Definable1 M.carrier A)
-      (h : ∀ T, IsThin M.carrier I R T → ∃ t ∈ T, A (sacksSubtree T t)) :
+      (h : ∀ T, IsThin M.carrier I R T → ∃ t ∈ T, A (subtreeAt T t)) :
       ∃ T ∈ G, IsThin M.carrier I R T ∧ A T := by
     obtain ⟨T, hT, h, -⟩ := hG.meets_definable_denseBelow hG.one_mem
       (Q := fun T ↦ IsThin M.carrier I R T ∧ A T) (hthin.and hA) (fun T hT _ ↦ by
         obtain ⟨S, hS, hST⟩ := hcond hT
         obtain ⟨t, ht, hA⟩ := h S hS
         have hs := hS.subtree ht
-        have hsub : sacksSubtree S t ⊆ T := fun _ hv ↦ hST (ZFSet.mem_sep.mp hv).1
+        have hsub : subtreeAt S t ⊆ T := fun _ hv ↦ hST (ZFSet.mem_sep.mp hv).1
         have hl := hle hs hT hsub
         exact ⟨_, hl.mem_left, hl, hs, hA⟩)
     exact ⟨T, hT, h⟩

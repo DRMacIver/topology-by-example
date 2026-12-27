@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Forcing with wide trees keeps approximation systems tight
@@ -66,7 +68,7 @@ private theorem exists_step (h : IsApprox V J O C L R) (hf : IsTight V J O L R)
     (hth : ∀ t ∈ S, m ≤ lh t → Splits (2 * k) S t) (ht : t ∈ J) :
     ∃ U ∈ K, ∃ n, IsWide V U ∧ U ⊆ S ∧ (∀ t ∈ S, lh t ≤ m → t ∈ U) ∧
       (∀ t ∈ U, m ≤ lh t → Splits k U t) ∧
-        ∀ v ∈ U, n ≤ lh v → Decides (widePoset V) O L R B (Model.height V K) t (cone U v) := by
+        ∀ v ∈ U, n ≤ lh v → Decides (widePoset V) O L R B (Model.height V K) t (subtreeAt U v) := by
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hs
   obtain ⟨hP, hBK, hJ, hO, hC, hL, hR⟩ := hs
   set W := puts V O B S (zfNat k)
@@ -108,16 +110,17 @@ private theorem exists_step (h : IsApprox V J O C L R) (hf : IsTight V J O L R)
         have hrw := hr.cone hw
         have hrS : r ⊆ S := fun _ h ↦ haS (hra h)
         obtain ⟨o', ho', hoW, hoL⟩ := hg w (hrS hw) t' ht' ⟨o, ho, mem_puts.mpr
-          ⟨hr.sub hw, ho, _, hrw, fun _ h ↦ hrS (cone_sub h), mem_cone.mpr ⟨hw, .inl fun _ h ↦ h⟩,
-            fun v hv ↦ (mem_cone.mp hv).2, fun v hv hwv ↦ by
+          ⟨hr.sub hw, ho, _, hrw, fun _ h ↦ hrS (subtreeAt_subset h),
+          mem_subtreeAt.mpr ⟨hw, .inl fun _ h ↦ h⟩,
+            fun v hv ↦ (mem_subtreeAt.mp hv).2, fun v hv hwv ↦ by
               have := lh_mono (hr.seq hw) (hrw.seq hv) hwv
               rw [Splits, succs_cone hwv]
-              exact hl v (cone_sub hv) (by omega),
-            hB.down hro (widePoset_le.mpr ⟨hrw, hr, cone_sub⟩)⟩, hoR⟩
+              exact hl v (subtreeAt_subset hv) (by omega),
+            hB.down hro (widePoset_le.mpr ⟨hrw, hr, subtreeAt_subset⟩)⟩, hoR⟩
         obtain ⟨-, -, r', hr', h₁, h₂, h₃, h₄, h₅⟩ := mem_puts.mp hoW
         exact ⟨w, hra hw, by omega, r', 0, hr', h₁, h₂, h₃, h₄, fun v hv _ ↦
           ZFSet.mem_sep.mpr ⟨hP'.mpr (hr'.cone hv), .inl ⟨o', ho', hoL,
-            hB.down h₅ (widePoset_le.mpr ⟨hr'.cone hv, hr', cone_sub⟩)⟩⟩⟩
+            hB.down h₅ (widePoset_le.mpr ⟨hr'.cone hv, hr', subtreeAt_subset⟩)⟩⟩⟩
       · exact good_of_mem ha haS (fun b hb hba ↦ ZFSet.mem_sep.mpr ⟨hP'.mpr hb,
           .inr fun r hr hrb o ho hoR hro ↦
             hp ⟨r, hr, fun _ h ↦ hba (hrb h), o, ho, hoR, hro⟩⟩) k n
@@ -190,12 +193,12 @@ theorem isTight_of_wide {M : CTM.{u}} {G : Set ZFSet.{u}} (h : IsApprox M.carrie
       by_cases ht : ∃ t ∈ J, ZFSet.pair t (zfNat n) ∈ i
       · obtain ⟨t, ht, htn⟩ := ht
         obtain ⟨U, hUK, l, hU, h₁, h₂, h₃, h₄⟩ := hstep S hSK hS k m hk hth t ht
-        refine ⟨U, hUK, l, hU, h₁, h₂, h₃, fun v hv hl ↦ mem_sec.mpr (hmE.mpr
+        refine ⟨U, hUK, l, hU, h₁, h₂, h₃, fun v hv hl ↦ mem_sectionOf.mpr (hmE.mpr
           ⟨widePoset_mem.mpr (hU.cone hv), fun t' ht' htn' ↦ ?_⟩)⟩
         exact hin.2 t ht t' ht' _ (zfNat_mem_omega n) htn htn' ▸ h₄ v hv hl
       · exact ⟨S, hSK, 0, hS, fun _ h ↦ h, fun _ h _ ↦ h, fun t ht hl ↦
           le_trans (by exact_mod_cast (by omega : k ≤ 2 * k)) (hth t ht hl), fun v hv _ ↦
-            mem_sec.mpr (hmE.mpr ⟨widePoset_mem.mpr (hS.cone hv), fun t ht' htn ↦
+            mem_sectionOf.mpr (hmE.mpr ⟨widePoset_mem.mpr (hS.cone hv), fun t ht' htn ↦
               (ht ⟨t, ht', htn⟩).elim⟩)⟩)
   refine ⟨q, hq, δ, hδ, fun t ht r hr ↦ ?_⟩
   obtain ⟨n, hn, -⟩ := hin.1.2 t ht

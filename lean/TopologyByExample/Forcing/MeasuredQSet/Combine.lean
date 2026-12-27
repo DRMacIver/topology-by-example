@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Proper
 public import TopologyByExample.Forcing.MeasuredQSet.Start
 public import TopologyByExample.Forcing.MeasuredQSet.Supply
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # The trees for the first stage
@@ -69,7 +71,7 @@ theorem mem_combRow {P : ForcingPoset V} {p b : ZFSet.{u}} (hp : p ∈ P.P) :
     exact ⟨hp, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, zfNat_mem_omega _⟩, m, ts, h, rfl⟩
 
 /-- The combined row is a table. -/
-theorem table_combRow {P : ForcingPoset V} (h : RandomGuess.Table P grid testCodes W Γ)
+theorem table_combRow {P : ForcingPoset V} (h : RandomGuess.Table P natPairs testCodes W Γ)
     (hV : combRow P Γ c ∈ V) (q : ZFSet.{u}) :
     PartitionForcing.Table P q ZFSet.omega (combRow P Γ c) where
   mem := hV
@@ -117,14 +119,14 @@ theorem combRow_mem (hN : ArithModel V θ N) {P : ForcingPoset V} (hP : P.P ∈ 
     (c : ℕ) : combRow P Γ c ∈ N := by
   have hne := hN.nonempty
   have hω := hN.omega
-  have hωω := prod_mem_submodel hN.model hω hω
+  have hωω := PPointLimit.Model.prod_mem hN.model hω hω
   have h𝒩 := hN.arithClosed
   obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun n b _ ↦ ∃ ts : List Test, encode ts = n ∧
     ts.length = c ∧ encode (comb ts) = b) (by arith h𝒩 [primrec_comb])
   obtain ⟨ψ, hψ, hψi⟩ := exists_rel_model hN (R := fun n e v ↦ ∃ (ts : List Test) (t : Test),
     encode ts = n ∧ ts[e]? = some t ∧ encode t = v) (by arith h𝒩)
   refine Eq.mp (congrArg (· ∈ N) (ZFSet.ext fun z ↦ ?_)) (sep_mem_model hN.model
-    (prod_mem_submodel hN.model hP hωω) (R := fun z ↦ ∃ p ∈ P.P, ∃ m ∈ ZFSet.omega.{u},
+    (PPointLimit.Model.prod_mem hN.model hP hωω) (R := fun z ↦ ∃ p ∈ P.P, ∃ m ∈ ZFSet.omega.{u},
       ∃ b ∈ ZFSet.omega.{u}, (∃ y ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega,
         y = ZFSet.pair m b ∧ z = ZFSet.pair p y) ∧ ∃ n ∈ ZFSet.omega.{u},
         ZFSet.pair n (ZFSet.pair b b) ∈ φ ∧ ∀ e ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u},
@@ -201,10 +203,11 @@ theorem exists_refinements (h : Setting D V T Y H θ N l) (hr : r ∈ N)
       exact ⟨q, hqC, fun p _ hp' x hx ↦ apply_eq_of_mem hrF hp' ▸ hqs.sub hx,
         (decNat_iff h.sub h.valid hqC).mpr hqd⟩
   have hFF := isFunction_of_isFunc hFf
-  obtain ⟨f, hf, hfs, hfc⟩ := exists_mem_model hN.model (prod_mem_submodel hN.model hω hC)
+  obtain ⟨f, hf, hfs, hfc⟩ := exists_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hω hC)
     (R := fun f ↦ (∀ q ∈ f, q ∈ ZFSet.prod ZFSet.omega (D.conds V T Y)) ∧
       Refines (env D V T Y H) r G f)
-    (.and (by have := prod_mem_submodel hN.model hω hC; bdef hne) (bdef_refines h.env hne hr hG))
+    (.and (by have := PPointLimit.Model.prod_mem hN.model hω hC; bdef hne)
+    (bdef_refines h.env hne hr hG))
     hF hFf.1 ⟨fun q hq ↦ hFf.1 hq, fun L hL ↦ ⟨_, apply_mem_codomain hFf hL,
       pair_apply_mem hFF ((dom_eq_of_isFunc hFf).symm ▸ hL),
       fun S'' _ h1 ↦ (apply_eq_of_mem hFF h1).symm, hFs L hL⟩⟩
@@ -223,7 +226,7 @@ def decAt (G S : ZFSet.{u}) (j : ℕ) (u : List ℕ) (m : ℕ) (t : Test) : Prop
 
 /-- One rate suffices for finitely many ones. -/
 theorem exists_sum_width (E : ℕ → ℕ) (c : ℕ) : ∃ E', (∀ e < c, E e ≤ E') ∧ ∀ q ≥ E',
-    ∑ e ∈ Finset.range c, width (E e) q ≤ width E' q := by
+    ∑ e ∈ Finset.range c, maxWidth (E e) q ≤ maxWidth E' q := by
   induction c with
   | zero => exact ⟨0, fun e he ↦ (Nat.not_lt_zero e he).elim, fun q _ ↦ by simp⟩
   | succ c ih =>
@@ -249,8 +252,8 @@ private theorem weight_comb_le {ts : List Test} {x : ℝ≥0∞}
       (ih fun t' ht' ↦ h t' (List.mem_cons_of_mem _ ht')))
 
 private theorem encard_comb_le {q : ℕ} {w : Str} {E : ℕ → ℕ} {ts : List Test}
-    (h : ∀ (e : ℕ) t, ts[e]? = some t → (fib t q w).encard ≤ width (E e) q) :
-    (fib (comb ts) q w).encard ≤ (∑ e ∈ Finset.range ts.length, width (E e) q : ℕ) := by
+    (h : ∀ (e : ℕ) t, ts[e]? = some t → (fib t q w).encard ≤ maxWidth (E e) q) :
+    (fib (comb ts) q w).encard ≤ (∑ e ∈ Finset.range ts.length, maxWidth (E e) q : ℕ) := by
   induction ts using List.reverseRecOn with
   | nil => simp [comb, fib]
   | append_singleton ts t ih =>
@@ -265,11 +268,11 @@ private theorem encard_comb_le {q : ℕ} {w : Str} {E : ℕ → ℕ} {ts : List 
 
 /-- **The trees for the first stage satisfy the requirements.** -/
 theorem isTree_decAt (h : Setting D V T Y H θ N l)
-    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) grid testCodes W Γ)
+    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) natPairs testCodes W Γ)
     (hG : combRow (D.poset h.sub h.T_mem h.Y_mem) Γ c ∈ V) {E : ℕ → ℕ} {E' : ℕ}
     (hW : ∀ e < c, ∀ m t, ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) (zfNat (encode t)) ∈ W →
       Small (E e) m t) (hE : ∀ e < c, E e ≤ E')
-    (hE' : ∀ q ≥ E', ∑ e ∈ Finset.range c, width (E e) q ≤ width E' q) {S : ZFSet.{u}}
+    (hE' : ∀ q ≥ E', ∑ e ∈ Finset.range c, maxWidth (E e) q ≤ maxWidth E' q) {S : ZFSet.{u}}
     (hS : S ∈ D.conds V T Y)
     (hd : ∀ m, ∃ k, DecidesVal S (combRow (D.poset h.sub h.T_mem h.Y_mem) Γ c) m k) (j : ℕ) :
     (Stage.bare (fun u ↦ node u ∈ S)
@@ -286,7 +289,7 @@ theorem isTree_decAt (h : Setting D V T Y H θ N l)
         cone_sub_cone hSc.tree (fun _ h ↦ h) (node_mem v) (node_mem u)
           (node_subset_iff.mpr huv)⟩)⟩
   have hval {u : List ℕ} {m : ℕ} {t : Test} (h1 : Val G S u m (encode t)) :
-      ∃ ts, Lists Γ (cone S (node u)) c m ts ∧ t = comb ts := by
+      ∃ ts, Lists Γ (subtreeAt S (node u)) c m ts ∧ t = comb ts := by
     obtain ⟨ts, h2, h3⟩ := (mem_combRow (cone_mem_conds h.sub h.valid hS h1.1)).mp h1.2
     exact ⟨ts, h2, encode_injective (zfNat_injective h3)⟩
   have hsm {p : ZFSet.{u}} {m : ℕ} {ts : List Test} (h1 : Lists Γ p c m ts) {e : ℕ} {t : Test}

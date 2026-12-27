@@ -118,7 +118,8 @@ theorem exists_ctm_noPartition_uniformity_large_power :
     alternate_dominatingNumberEqAleph1In hCH hAll (supplies_promise_givesBounding M hκ ho)
       (supplies_wide_givesBounding M hκ ho) hG,
     hAll.not_meagreUniformity hCH hG (supplies_wide_makesMeagre M hκ ho).cofinally_right,
-    not_closedPartitionIn_of_avoiding ((promiseStages_alternate hκ ho B).avoiding hCH hAll hG)⟩
+    BoundedQSet.not_closedPartitionIn_of_avoiding ((promiseStages_alternate hκ ho B).avoiding hCH
+    hAll hG)⟩
 
 end PartitionPromise
 
@@ -156,7 +157,7 @@ theorem realised_noSouslin_noPartition_uniformity (power : Bool) :
     (supplies_limitMix (supplies_promise_givesBounding M hκ ho)
       (supplies_wide_givesBounding M hκ ho)) (supplies_treePoset_givesBounding _ _) hG
   have hn := hAll.not_meagreUniformity hCH hG hw.cofinally_nonlimit
-  have hP := not_closedPartitionIn_of_avoiding
+  have hP := BoundedQSet.not_closedPartitionIn_of_avoiding
     ((promiseStages_limitMix hκ ho _ _).avoiding hCH hAll hG)
   have hb := dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd
   have hs := dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hd

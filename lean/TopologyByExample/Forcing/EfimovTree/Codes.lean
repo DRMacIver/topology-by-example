@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.EfimovTree.Nodes
 public import TopologyByExample.Forcing.EfimovTree.Reflect
 public import TopologyByExample.Forcing.IndependentSplitting.LastModel
@@ -101,7 +102,7 @@ theorem exists_code (hCH : CHIn T) : ∃ e ∈ T, (∀ s ∈ T, ∀ a ∈ aleph1
     ∀ p q t, ZFSet.pair p t ∈ e → ZFSet.pair q t ∈ e → p = q := by
   have hO := aleph1In_mem (M := T)
   have hP := cntSubsetsIn_mem hO
-  have h₁ := CohenSymmetry.Small.countable_subsets (M := T) (hasInjectionIn_refl hO) hO hCH
+  have h₁ := CohenSymmetry.smallIn_countable_subsets (M := T) (hasInjectionIn_refl hO) hO hCH
   have hOO := prod_mem hO hO
   obtain ⟨e, he, hef, hei⟩ : HasInjectionIn T
       (ZFSet.prod (cntSubsetsIn T (aleph1In T)) (ZFSet.prod (aleph1In T) (aleph1In T)))

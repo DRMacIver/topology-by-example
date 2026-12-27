@@ -59,9 +59,9 @@ theorem product_pick (c : Cut P Q) (hk : Knows P θ K) (hq : Knows Q θ K)
       ((PureDelta0.isPair 1 0 2).and (PureDelta0.pair_mem 1 5 6))))
       [Q.P, U.P, x, Q.le] (by simp [hq.points, hu, hx, hq.order]) (fun _ _ ↦ Iff.rfl)
   obtain ⟨z, hz, hzk, r, hr, hrs⟩ := choose_in_model hk.toModel
-    (model_prod_mem hk.toModel hk.points hu)
+    (Model.prod_mem hk.toModel hk.points hu)
     (product_relation_mem hk.toModel hk.points hk.order hu hl)
-    (model_prod_mem hk.toModel hq.points hu)
+    (Model.prod_mem hk.toModel hq.points hu)
     (product_relation_mem hk.toModel hq.points hq.order hu hl)
     (product_cut c U) (hm.product _ ht) ha (product_cover hD ht hs)
   obtain ⟨hzD, y, hy, v, hv, rfl, hl⟩ := ZFSet.mem_sep.mp hz
@@ -86,7 +86,7 @@ theorem product_basic (hk : Model V θ K) {P U : ForcingPoset V}
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
     obtain ⟨x, hx, hxa⟩ := hv a ha
     exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hx, hb⟩, prodPoset_le_iff.mpr ⟨hxa, .refl hb⟩⟩
-  obtain ⟨z, hz, hh⟩ := h.2 _ (model_prod_mem hk hd hu) hsub hden _
+  obtain ⟨z, hz, hh⟩ := h.2 _ (Model.prod_mem hk hd hu) hsub hden _
     (prodPoset_le_iff.mpr ⟨hr, .refl U.one_mem_P⟩)
   obtain ⟨hd', hk'⟩ := ZFSet.mem_inter.mp hz
   obtain ⟨x, hx, b, _, rfl⟩ := ZFSet.mem_prod.mp hd'

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import TopologyByExample.Forcing.Souslin.Levels
 

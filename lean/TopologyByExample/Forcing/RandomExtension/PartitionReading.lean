@@ -158,7 +158,7 @@ theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}} (h�
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ A ∈ ρ 2, ZFSet.pair A (ρ 0) ∈ ρ 3 →
         ∃ s ∈ ρ 4, s ⊆ ρ 5 ∧ dom s = ρ 1 ∧ s ∉ A) :=
       PureDelta0.ball 2 ((PureDelta0.pair_mem 0 1 4).imp (PureDelta0.bex 5
-        ((PureDelta0.subset 0 7).and ((rnd_pureDelta0_domEq 0 3).and (PureDelta0.mem 0 1).not))))
+        ((PureDelta0.subset 0 7).and ((pureDelta0_dom_eq 0 3).and (PureDelta0.mem 0 1).not))))
     exact (h.toDefinable2 (M := N) [𝒜, e, rndBinSeqs, x]
       (by simp [hs h𝒜, hs he, hs hB, hxN])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨a, ha, has⟩ := choose_fun hP fun k ↦ by
@@ -177,7 +177,7 @@ theorem exists_closed (hs : M ⊆ N) (hb : Bounds M N) {𝒜 x : ZFSet.{u}} (h�
         ∀ l ∈ ρ 2, ZFSet.pair k l ∈ ρ 4 → ∀ s ∈ ρ 5, s ⊆ ρ 0 → dom s = l → s ∉ A) :=
       PureDelta0.ball 1 (PureDelta0.ball 3 ((PureDelta0.pair_mem 1 0 5).imp
         (PureDelta0.ball 4 ((PureDelta0.pair_mem 1 0 7).imp (PureDelta0.ball 8
-          ((PureDelta0.subset 0 4).imp ((rnd_pureDelta0_domEq 0 1).imp
+          ((PureDelta0.subset 0 4).imp ((pureDelta0_dom_eq 0 1).imp
             (PureDelta0.mem 0 3).not)))))))
     exact (h.toDefinable1 (M := M) [𝒜, ZFSet.omega, e, BorelIn.code b, rndBinSeqs]
       (by simp [omega_mem (M := M), h𝒜, he, hB, hbM])).of_iff fun _ _ ↦ Iff.rfl

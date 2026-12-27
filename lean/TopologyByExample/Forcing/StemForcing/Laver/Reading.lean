@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.Subtrees
 public import TopologyByExample.Forcing.StemForcing.Basic
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.Laver.Decision
@@ -171,9 +172,9 @@ private theorem Diag.join {f g : ZFSet.{u}} {G : ℕ → ℕ} (h : Diag (M := M)
     obtain ⟨h1, h2⟩ := hfA (n + 1)
     obtain ⟨h3, h4⟩ := isLaverTree_laverSubtree (laverPoset_le_iff.mp h1).1 h2 (hGt n)
       (subset_snoc _ _)
-    have h5 : (laverPoset M).Le (laverSubtree (apply f (zfNat (n + 1)))
+    have h5 : (laverPoset M).Le (subtreeAt (apply f (zfNat (n + 1)))
         (snoc t (zfNat (G (n + 1))))) (apply f (zfNat (n + 1))) :=
-      laverPoset_le_iff.mpr ⟨h3, (laverPoset_le_iff.mp h1).1, laverSubtree_subset _ _⟩
+      laverPoset_le_iff.mpr ⟨h3, (laverPoset_le_iff.mp h1).1, subtreeAt_subset⟩
     exact ZFSet.mem_sep.mpr ⟨(laverPoset_le_iff.mp h1).2.2 (hGt n), _, h5.mem_left, _,
       zfNat_mem_omega (n + 1), _, zfNat_mem_omega (G (n + 1)),
       hG (n + 1) ▸ pair_apply_mem (isFunction_of_isFunc hgf)

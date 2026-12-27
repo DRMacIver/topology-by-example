@@ -45,7 +45,7 @@ open Set Filter
 namespace TopologyByExample.Forcing.TrivialInPowerRows
 
 open TransitiveModel PPointLimit TrivialAutomorphisms Silver RowHitting
-open TrivialGluing (mapOf mapOf_spec)
+open TrivialGluing (mapOf_spec)
 open OpenProblems.Solutions.OcaTrivial
 open FilterMiller hiding Ext
 open LaverHitting.Successor (stage)
@@ -70,7 +70,7 @@ theorem exists_inducedOn_of_silver (hproper : CSIterAllProper M S)
         ZFSet.IsFunc (powersetIn (M.extend _ hH).carrier ZFSet.omega)
           (powersetIn (M.extend _ hH).carrier ZFSet.omega) (val H f) ∧
         LiftsAut (powersetIn (M.extend _ hH).carrier ZFSet.omega) ZFSet.omega (val H f) ∧
-        ∀ A, Real (M.extend _ hK).carrier A → mapOf (val H f) A =* Φ A)
+        ∀ A, Real (M.extend _ hK).carrier A → ofFun (val H f) A =* Φ A)
     (hc : Real (M.extend _ hK).carrier c) (hci : c.Infinite) :
     ∃ B ⊆ c, Real (M.extend _ hK).carrier B ∧ B.Infinite ∧
       ∃ g, Real (M.extend _ hK).carrier g ∧ InducedOn (M.extend _ hK).carrier Φ B g := by
@@ -160,13 +160,13 @@ theorem exists_inducedOn_of_silver (hproper : CSIterAllProper M S)
           have hxa : real H ∩ a = b := by
             ext n
             exact ⟨fun h ↦ (hHb n h.2).mp h.1, fun h ↦ ⟨(hHb n (hba h)).mpr h, hba h⟩⟩
-          have hyx (j : ℕ) : j ∈ rd ℕ (val G y) ↔ j ∈ mapOf (val G f) (real H) := by
+          have hyx (j : ℕ) : j ∈ rd ℕ (val G y) ↔ j ∈ ofFun (val G f) (real H) := by
             rw [hyv G hG j, hGH]
             have hxp : st (real H) ∈ powersetIn (M.extend _ hG).carrier ZFSet.omega :=
               (mem_powersetIn omega_mem).mpr ⟨hx, st_subset _⟩
             constructor
             · rintro ⟨w, hw, hj⟩
-              rwa [mapOf, ← (pair_mem_iff_eq_apply hF hxp).mp hw]
+              rwa [ofFun, ← (pair_mem_iff_eq_apply hF hxp).mp hw]
             · exact fun hj ↦ ⟨_, (pair_mem_iff_eq_apply hF hxp).mpr rfl, hj⟩
           have h1 := (mapOf_spec hF hL).2.1 _ hx a (hWG ha)
           rw [hxa] at h1

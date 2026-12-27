@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomGuess.CodeGood
 public import TopologyByExample.Forcing.RandomGuess.CodeNames
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Names
 import Mathlib.Analysis.SpecificLimits.Basic
 import TopologyByExample.Forcing.Arithmetic.Submodel
@@ -281,7 +282,7 @@ private theorem exists_req (h : IsGround V ι r U) (hm : ArithModel W θ N) (hr 
       (Table Q ZFSet.omega (tests V y S d).B (tests V y S d).U X → q = X) := by
     by_cases hXt : Table Q ZFSet.omega (tests V y S d).B (tests V y S d).U X
     · exact ⟨X, hX, relNames_of_table hP hle hXt, fun _ ↦ rfl⟩
-    · exact ⟨_, prod_in hm.model hPN (prod_in hm.model hω (hm.nat 1)), relNames_zero,
+    · exact ⟨_, Model.prod_mem hm.model hPN (Model.prod_mem hm.model hω (hm.nat 1)), relNames_zero,
         fun h ↦ (hXt h).elim⟩
   refine ⟨fun F ↦ K₁ F ∧ K₂ F, by bdef hne [hK₁, hK₂], fun F F' hF hFF h ↦
     ⟨hK₁o F F' hF hFF h.1, hK₂o F F' hF hFF h.2⟩, fun F hF ↦ ?_, q, hq, hqr,
@@ -311,7 +312,7 @@ private theorem exists_fused_condition (h : IsGround V ι r U) (hc : Catching V 
     (hP : IsCodes V W (points V U) (indices V Y) Q.P)
     (hle : ∀ p q, Q.Le p q ↔ p ∈ Q.P ∧ q ∈ Q.P ∧ p ⊆ q) (hQN : Has N Q) (hδ : δ ∈ aleph1In V)
     (hT : (sys V U δ).Mem N) (hG : (sys V U δ).Good N) {D R : ZFSet.{u}} (hDN : D ∈ N)
-    (hD : Table Q grid (sys V U δ).A (wide (sys V U δ).A (sys V U δ).W) D) (hRN : R ∈ N)
+    (hD : Table Q natPairs (sys V U δ).A (wide (sys V U δ).A (sys V U δ).W) D) (hRN : R ∈ N)
     (hRf : ZFSet.IsFunc ZFSet.omega Q.P R) {c : ℕ} {g : ℕ → ℕ → ℕ} {n : ℕ → ℕ}
     (hgi : ∀ i, ∀ e < c, ∀ m < i, ZFSet.pair (apply R (zfNat i))
       (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) (zfNat (g e m))) ∈ D)
@@ -351,7 +352,7 @@ private theorem exists_fused_condition (h : IsGround V ι r U) (hc : Catching V 
   obtain rfl : f = fun _ ↦ False := funext fun j ↦ propext ⟨hf z f hfN j, False.elim⟩
   obtain ⟨l, hl, hlf, hlN, hlX⟩ := exists_listing hm
   obtain ⟨A, hA, K, hK, hAlow, hAhigh, hAB⟩ := exists_all_names hm.model hQN hT hTI hDN hD c
-    (prod_in hm.model hPN (prod_in hm.model hω (hm.nat 1))) table_zero
+    (Model.prod_mem hm.model hPN (Model.prod_mem hm.model hω (hm.nat 1))) table_zero
   -- the tables
   have htab (k : ℕ) : ∃ Dc', Decided Q.P Dc' ∧ TabledIn N Dc' ∧
       ∀ F e m a, e < c + k → (Dc' F e m a ↔ tabDc A F e m a) := by

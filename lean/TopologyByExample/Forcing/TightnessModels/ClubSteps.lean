@@ -167,9 +167,9 @@ private theorem bdef_gives (K : ClubData M) (hN : ArithModel V θ N) (hK : Has K
   have hω := hN.omega
   have h0 : (∅ : ZFSet.{u}) ∈ N := hN.nat 0
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ := hK
-  have hIω := prod_mem_submodel hN.model h7 hω
-  have hIωω := prod_mem_submodel hN.model hIω hω
-  have hZ := prod_mem_submodel hN.model h7 (prod_mem_submodel hN.model hω hω)
+  have hIω := PPointLimit.Model.prod_mem hN.model h7 hω
+  have hIωω := PPointLimit.Model.prod_mem hN.model hIω hω
+  have hZ := PPointLimit.Model.prod_mem hN.model h7 (PPointLimit.Model.prod_mem hN.model hω hω)
   unfold Gives IsEdges Value Coded Env.Cond Env.BigFrom Env.Snoc Env.Right
   dsimp only
   bdef hne
@@ -181,9 +181,9 @@ private theorem bdef_gives' (K : ClubData M) (hN : ArithModel V θ N) (hK : Has 
   have hω := hN.omega
   have h0 : (∅ : ZFSet.{u}) ∈ N := hN.nat 0
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ := hK
-  have hIω := prod_mem_submodel hN.model h7 hω
-  have hIωω := prod_mem_submodel hN.model hIω hω
-  have hZ := prod_mem_submodel hN.model h7 (prod_mem_submodel hN.model hω hω)
+  have hIω := PPointLimit.Model.prod_mem hN.model h7 hω
+  have hIωω := PPointLimit.Model.prod_mem hN.model hIω hω
+  have hZ := PPointLimit.Model.prod_mem hN.model h7 (PPointLimit.Model.prod_mem hN.model hω hω)
   unfold Gives IsEdges Value Coded Env.Cond Env.BigFrom Env.Snoc Env.Right
   dsimp only
   bdef hne
@@ -197,7 +197,8 @@ private theorem exists_code_mem (K : ClubData M) (hN : ArithModel V θ N) (hK : 
     ∃ C' ∈ N, ∃ h' ∈ N, ∃ (hC' : C' ∈ V) (hCI' : C' ⊆ aleph1In M) (hh' : h' ∈ V),
       (K.codeParams hMV h1 hC' hCI' hh' (hav C' hC' hCI' h' hh')).conds V ZFSet.omega C' = P := by
   have hZH : triples M ∈ H := hL.prod hI (hL.prod hL.omega hL.omega)
-  have hZN := prod_mem_submodel hN.model hK.I (prod_mem_submodel hN.model hN.omega hN.omega)
+  have hZN := PPointLimit.Model.prod_mem hN.model hK.I (PPointLimit.Model.prod_mem hN.model hN.omega
+    hN.omega)
   obtain ⟨C', hC', hCI', h₁, hh₁, hg⟩ := exists_mem_model hN.model hK.I (R := fun C ↦
     (∀ z ∈ C, z ∈ aleph1In M) ∧ ∃ h ∈ H, Gives K P H C h) (bdef_gives' K hN hK hP hH) hC hCI
     ⟨fun _ h ↦ hCI h, h, hL.sub hh hZH hhZ, (gives_iff K hMV h1 hC hCI hh hhZ _ hL hI hF).mpr he⟩
@@ -286,10 +287,10 @@ private theorem exists_setting (K : ClubData M.carrier) (hM : IsMeasured M U K.D
   have hne := hA.nonempty
   have hωN := hA.omega
   obtain ⟨hK1, hK2, hK3, hK4, hK5, hK6, hK7, hK8, hK9, hK10⟩ := hK
-  have hωω := prod_mem_submodel hm hωN hωN
-  have hIω := prod_mem_submodel hm hK7 hωN
+  have hωω := PPointLimit.Model.prod_mem hm hωN hωN
+  have hIω := PPointLimit.Model.prod_mem hm hK7 hωN
   have hxN : clubFamily (aleph1In M.carrier) C h K.B K.f K.y ∈ N := by
-    refine sep_mem_model hm (prod_mem_submodel hm hK7 hωω) ?_
+    refine sep_mem_model hm (PPointLimit.Model.prod_mem hm hK7 hωω) ?_
     refine BDef.of_iff (P := fun ρ ↦ ∃ l ∈ aleph1In M.carrier, ∃ j ∈ ZFSet.omega.{u},
       ∃ a ∈ ZFSet.omega.{u}, (∃ q ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega, q = ZFSet.pair j a ∧
         ρ 0 = ZFSet.pair l q) ∧ Value C h K.B K.f K.y l j a)
@@ -298,7 +299,7 @@ private theorem exists_setting (K : ClubData M.carrier) (hM : IsMeasured M U K.D
       fun hj ↦ exists_congr fun a ↦ and_congr_right fun ha ↦ and_congr_left fun _ ↦ ?_
     exact ⟨fun ⟨q, _, h, h'⟩ ↦ h ▸ h', fun h ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨hj, ha⟩, rfl, h⟩⟩
   have hEN : D.E ∈ N := by
-    refine sep_mem_model hm (prod_mem_submodel hm hIω hωN) (R := fun z ↦
+    refine sep_mem_model hm (PPointLimit.Model.prod_mem hm hIω hωN) (R := fun z ↦
       ∃ l ∈ aleph1In M.carrier, ∃ j ∈ ZFSet.omega.{u}, ∃ d ∈ ZFSet.omega.{u}, ∃ a ∈ ZFSet.omega.{u},
         ZFSet.pair l (ZFSet.pair j a) ∈ clubFamily (aleph1In M.carrier) C h K.B K.f K.y ∧
           ZFSet.pair j (ZFSet.pair d a) ∈ K.U ∧ z = ZFSet.pair (ZFSet.pair l j) d) ?_
@@ -316,7 +317,7 @@ private theorem exists_setting (K : ClubData M.carrier) (hM : IsMeasured M U K.D
   have hnar : Narrow K.D.sys.fix := narrow_fix hM
   refine ⟨C, h, hCW', hCI, hhW, ⟨subset_rfl, hω, hCW', hA, valid_codeParams K hMW h1 hCW' hCI hhW _,
     he.symm ▸ hL, ⟨hP', hHN, hK1, hK2, hEN, hΩ, hωN, hC, hωN, hA.nat 0, hK8, hK9, hK10,
-      hωω, prod_mem_submodel hm hΩ hωN, prod_mem_submodel hm hP' hHN⟩, hxN, hl,
+      hωω, PPointLimit.Model.prod_mem hm hΩ hωN, PPointLimit.Model.prod_mem hm hP' hHN⟩, hxN, hl,
       hM.labels, hM.thins, hnar⟩, ?_⟩
   unfold CreatureQSet.Params.poset
   congr 1

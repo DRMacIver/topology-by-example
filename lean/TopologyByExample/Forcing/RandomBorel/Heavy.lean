@@ -33,13 +33,6 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (m : MeasureRep.{u, v} M.car
 /-- The measure of the condition `r` is at least `2⁻ⁿ`. -/
 @[expose] def Heavy (n : ℕ) (r : ZFSet.{u}) : Prop := (1 : ℝ) ≤ 2 ^ n * m.μ.real (m.c r)
 
-private theorem measure_one : m.μ.real (m.c P.one) = 1 := by
-  have h : ∀ᵐ x ∂m.μ, x ∈ m.c P.one := by
-    filter_upwards [m.ae_isGeneric] with x hx using hx.one_mem.2
-  have h' : m.c P.one =ᵐ[m.μ] Set.univ := by
-    filter_upwards [h] with x hx using iff_true_intro hx
-  rw [measureReal_congr h', probReal_univ]
-
 theorem heavy_iff {n : ℕ} {r : ZFSet.{u}} : m.Heavy n r ↔ (2 ^ n : ℝ)⁻¹ ≤ m.μ.real (m.c r) := by
   rw [Heavy, inv_le_iff_one_le_mul₀ (by positivity)]
   exact iff_of_eq (by rw [mul_comm])

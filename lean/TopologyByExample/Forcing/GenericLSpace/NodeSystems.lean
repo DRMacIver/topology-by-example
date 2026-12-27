@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GenericLSpace.GroundModel
 public import TopologyByExample.Forcing.GenericLSpace.KeepingIteration
+public import TopologyByExample.Forcing.Model.InclusionRelations
 import TopologyByExample.Forcing.GenericLSpace.SpecialisingPoset
 
 /-!
@@ -32,20 +33,6 @@ open TopologyByExample.Forcing.CompactLSpaces TopologyByExample.Forcing.GenericL
 local notation "Seqs" => finSeqs ZFSet.omega
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {S b : ZFSet.{u}}
-
-/-! ### Extensions with the same `ω₁` -/
-
-theorem objects_congr (h1 : aleph1In W = aleph1In V) : objects W S b = objects V S b := by
-  unfold objects Apart
-  rw [h1, finSets_congr h1]
-
-theorem lefts_congr (h1 : aleph1In W = aleph1In V) : lefts W S b = lefts V S b := by
-  unfold lefts
-  rw [objects_congr h1, h1, finSets_congr h1]
-
-theorem rights_congr (h1 : aleph1In W = aleph1In V) : rights W S b = rights V S b := by
-  unfold rights
-  rw [objects_congr h1, h1, finSets_congr h1]
 
 /-! ### The set of systems -/
 
@@ -228,7 +215,7 @@ theorem KeepsSystems.not_existsBinarySouslinTreeIn
   have hY := isSystems_nodeSystems h
   have ht := allTight_nodeSystems h hg
   have htG := hB.allTight hY ht B.index_top hG
-  have hD : IsCopyData (M.extend _ hG).carrier S T (incl T) :=
+  have hD : IsCopyData (M.extend _ hG).carrier S T (inclusionOn T) :=
     ⟨h.mono hs h1, isThinTree_of_souslin hT hST hT fun _ h ↦ h, fun b hb ↦ by
       rw [objects_congr h1, lefts_congr h1, rights_congr h1]
       exact htG _ _ _ ((mem_nodeSystems h).mpr ⟨b, h1 ▸ hb, rfl⟩)⟩

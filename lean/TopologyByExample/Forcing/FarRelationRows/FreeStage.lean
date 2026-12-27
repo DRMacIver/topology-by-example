@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.FarRelationRows.FreeForm
 public import TopologyByExample.Forcing.FarRelationRows.Guess
 public import TopologyByExample.Forcing.FarRelationRows.Setting
 public import TopologyByExample.Forcing.FarRelationRows.SmallCopy
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Boolean.Extension
 import TopologyByExample.Forcing.CompactPoints.FreeSequence
 import TopologyByExample.Forcing.CompactPoints.Proper
@@ -73,7 +75,7 @@ variable {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
 
 /-- **The iterand adds a free sequence** if some poset of small conditions does so. -/
 theorem free_of_poset (hcc : HasAleph2CC M.carrier P)
-    (hs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerLe (M.extend P hG).carrier)
+    (hs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerOneLeTwoIn (M.extend P hG).carrier)
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier)
     (h2 : aleph2In (M.extend P hG).carrier = aleph2In M.carrier)
     (Q : ForcingPoset (M.extend P hG).carrier)
@@ -121,11 +123,12 @@ end Stage
 /-- **Existence of the poset.** The model `N'` arises from `N` by adding a generic filter for the
 infinite sets modulo finite sets. -/
 theorem exists_poset {N N' : CTM.{u}} (hCH : CHIn N.carrier) (hCH' : CHIn N'.carrier)
-    {R : ZFSet.{u}} (hR : R ∈ N.carrier) (hRs : R ⊆ ZFSet.prod (reals N.carrier) (reals N.carrier))
-    (hf : IsFarOn ZFSet.omega (reals N.carrier) R)
-    (hs : IsSplittingFarOn ZFSet.omega (reals N.carrier) R) {U : Set ZFSet.{u}}
+    {R : ZFSet.{u}} (hR : R ∈ N.carrier)
+    (hRs : R ⊆ ZFSet.prod (realsIn N.carrier) (realsIn N.carrier))
+    (hf : IsFarOn ZFSet.omega (realsIn N.carrier) R)
+    (hs : IsSplittingFarOn ZFSet.omega (realsIn N.carrier) R) {U : Set ZFSet.{u}}
     (hU : IsGeneric (infPoset N.carrier) U) (he : N'.carrier = (N.extend _ hU).carrier) :
-    (reals N'.carrier = reals N.carrier ∧ aleph1In N'.carrier = aleph1In N.carrier) ∧
+    (realsIn N'.carrier = realsIn N.carrier ∧ aleph1In N'.carrier = aleph1In N.carrier) ∧
       (HasFreeSequenceOver N.carrier N'.carrier R ∨ ∃ Q : ForcingPoset N'.carrier,
         Q.P ⊆ PartitionForcing.Small N'.carrier ∧ IsPicIn N'.carrier Q ∧
           TotallyProper N'.carrier Q ∧ ∀ H (hH : IsGeneric Q H),

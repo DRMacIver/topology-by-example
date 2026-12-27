@@ -217,10 +217,10 @@ theorem rnd_pureDelta0_inj_bound {D : (ℕ → ZFSet.{u}) → Prop}
           q = ZFSet.pair a u ∧ z = ZFSet.pair q v ∧ dom u = τ 2 ∧ dom v = τ 1 ∧
           D (envCons v (fun n => τ (n + 1)))) :=
     PureDelta0.ball 0 (PureDelta0.bex 7 (PureDelta0.bex 6
-      ((PureDelta0.isPair 1 0 2).and ((rnd_pureDelta0_domEq 0 4).and
+      ((PureDelta0.isPair 1 0 2).and ((pureDelta0_dom_eq 0 4).and
         (PureDelta0.bex 6 (PureDelta0.bex 8 (PureDelta0.bex 10 (PureDelta0.bex 10
           ((PureDelta0.isPair 3 2 1).and ((PureDelta0.isPair 1 0 5).and
-            ((rnd_pureDelta0_domEq 2 9).and ((rnd_pureDelta0_domEq 0 8).and hD1))))))))))))
+            ((pureDelta0_dom_eq 2 9).and ((pureDelta0_dom_eq 0 8).and hD1))))))))))))
   -- C2: under ∀ a∈c, ∀ u∈B, ∀ q∈CProd, ∀ v∈B (4 binders -> shift +5):
   -- 0=v, 1=q, 2=u, 3=a, 4=f, 5=L', 6=j, 7=c, 8=B, 9=CProd, 10=ZProd
   let sh2 : ℕ → ℕ := fun i => match i with | 0 => 0 | n + 1 => n + 5
@@ -230,9 +230,9 @@ theorem rnd_pureDelta0_inj_bound {D : (ℕ → ZFSet.{u}) → Prop}
       ∀ a ∈ τ 3, ∀ u ∈ τ 4, dom u = τ 2 → ∀ q ∈ τ 5, q = ZFSet.pair a u →
         ∀ v ∈ τ 4, dom v = τ 1 → D (envCons v (fun n => τ (n + 1))) →
         ∃ z ∈ τ 6, z = ZFSet.pair q v ∧ ∃ w ∈ τ 4, ZFSet.pair z w ∈ τ 0) :=
-    PureDelta0.ball 3 (PureDelta0.ball 5 ((rnd_pureDelta0_domEq 0 4).imp
+    PureDelta0.ball 3 (PureDelta0.ball 5 ((pureDelta0_dom_eq 0 4).imp
       (PureDelta0.ball 7 ((PureDelta0.isPair 2 1 0).imp
-        (PureDelta0.ball 7 ((rnd_pureDelta0_domEq 0 5).imp
+        (PureDelta0.ball 7 ((pureDelta0_dom_eq 0 5).imp
           (hD2.imp
             (PureDelta0.bex 10 ((PureDelta0.isPair 2 1 0).and
               (PureDelta0.bex 9 (PureDelta0.pair_mem 1 0 6)))))))))))

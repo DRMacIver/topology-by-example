@@ -116,7 +116,7 @@ private theorem exists_raises (hS : IsSplittingNodes V S) (hb : b ∈ aleph1In V
       Same S h (zfNat (s' j i)) d (zfNat (r i)) x :=
     (hs' j i x hx (.inl (hbd hxb))).trans ((hsr j hj i).1 x hx hxb)
   refine ⟨h, hh, hdh, s', g, hg, hge, fun j hj ↦ ⟨mem_objects.mpr ⟨hh, tup_mem _ _,
-    union_finSets ha hg, .inl (hle (.inl (hbd (.inr rfl)))), fun x hx ↦ .inl (hle ?_),
+    union_mem_finSets ha hg, .inl (hle (.inl (hbd (.inr rfl)))), fun x hx ↦ .inl (hle ?_),
       hap.of_agree fun i _ ↦ hs'b j hj i⟩, hs'b j hj, fun i x hx ↦ (hs' j i x
         ((mem_finSets.mp ha).1 hx) (had x hx)).trans ((hsr j hj i).2 x hx)⟩,
     fun j hj j' hj' i hi i' hi' hne ↦ ?_⟩

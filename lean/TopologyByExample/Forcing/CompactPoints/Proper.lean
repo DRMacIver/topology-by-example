@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CompactPoints.Dense
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.ProperIteration.Masters
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.TreePoset.Fusion
 
@@ -67,8 +68,8 @@ theorem raise (hp : p ∈ conds V R k I) (hβ : β ∈ aleph1In V) (h : ht p ⊆
 /-- A promise can be kept with a smaller good set. -/
 private theorem exists_kept (hC : Close V R k I) (hF : NoFree V R) (hK : Model V θ K)
     (h0 : ∅ ∈ Model.height V K) (hq : q ∈ conds V R k I) (hqK : q ∈ K) (hqu : CondLe k I q u)
-    (hf : f ∈ pro u) (hO : O ∈ reals V) (hOg : Good V R k I (Model.height V K) O) :
-    ∃ O' ∈ reals V, O' ⊆ O ∧ Good V R k I (Model.height V K) O' ∧ ∃ α ∈ Model.height V K,
+    (hf : f ∈ pro u) (hO : O ∈ realsIn V) (hOg : Good V R k I (Model.height V K) O) :
+    ∃ O' ∈ realsIn V, O' ⊆ O ∧ Good V R k I (Model.height V K) O' ∧ ∃ α ∈ Model.height V K,
       Often V (fun W ↦ (∀ η ∈ sup q, η ∉ sup u → In k η W) ∧
         Below V k I O' α W) f := by
   have hg := hqu.2.2.2 f hf
@@ -125,16 +126,16 @@ private theorem map_le (H : IsoPair V θ K₁ K₂ h) (hL : S.poset.le ∈ K₁)
 
 /-- The stages of the construction: a condition of the submodel and a good set. -/
 private def stages (V : Set ZFSet.{u}) [TransitiveModel V] (R k I K δ : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pairSep (fun p O ↦ p ∈ K ∧ Good V R k I δ O) (conds V R k I) (reals V)
+  ZFSet.pairSep (fun p O ↦ p ∈ K ∧ Good V R k I δ O) (conds V R k I) (realsIn V)
 
 omit S in
 private theorem mem_stages : ZFSet.pair p O ∈ stages V R k I K δ ↔
-    p ∈ conds V R k I ∧ O ∈ reals V ∧ p ∈ K ∧ Good V R k I δ O := pair_mem_pairSep
+    p ∈ conds V R k I ∧ O ∈ realsIn V ∧ p ∈ K ∧ Good V R k I δ O := pair_mem_pairSep
 
 private theorem stages_mem (hK : K ∈ V) (hδ : δ ∈ V) : stages V R k I K δ ∈ V := by
   have hd : Definable2 V fun p O ↦ p ∈ K ∧ Good V R k I δ O :=
     .and (.mem' (.var 0) (.const hK)) ((S.definable_good hδ).app (.var 1))
-  exact pairSep_mem hd S.conds_mem reals_mem
+  exact pairSep_mem hd S.conds_mem realsIn_mem
 
 /-- One step of the construction, for the element `z` of the submodel. -/
 private def Step (V : Set ZFSet.{u}) [TransitiveModel V] (R k I K h z x y : ZFSet.{u}) : Prop :=
@@ -148,7 +149,7 @@ private def Step (V : Set ZFSet.{u}) [TransitiveModel V] (R k I K h z x y : ZFSe
 private theorem definable_kept : DefinablePred V fun ρ : ℕ → ZFSet.{u} ↦
     Kept V k I (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
   have h1 := aleph1In_mem (M := V)
-  have h2 := reals_mem (V := V)
+  have h2 := realsIn_mem (V := V)
   have h3 := S.filt_mem
   have h4 := S.seq_mem
   unfold Kept Often Below At In
@@ -243,7 +244,7 @@ private theorem exists_step (hCH : CHIn V) (hC : Close V R k I) (hF : NoFree V R
   have h3 : α₂ ⊆ β := fun _ h ↦ ZFSet.mem_union.mpr (.inr h)
   obtain ⟨hr, hrq⟩ := S.raise hq hβ1 h1
   have hrK : cond V R k I (sup q) β (pro q) ∈ K₁ := hK.pair (hK.pair hsK (hK.pair hβK hfK)) hpa
-  have hal {O' α W} (hO' : O' ∈ reals V) (hs : O₂ ⊆ O') (hα : α ∈ δ) (hαβ : α ⊆ β)
+  have hal {O' α W} (hO' : O' ∈ realsIn V) (hs : O₂ ⊆ O') (hα : α ∈ δ) (hαβ : α ⊆ β)
       (h : Below V k I O' α W) : Below V k I O₂ β W :=
     h.mono (fun _ _ h ↦ S.up h hO' hs) fun _ _ h ↦ S.at_le hαβ (ZFSet.mem_inter.mp hα).2 h
   refine ⟨_, mem_stages.mpr ⟨hr, hO₂, hrK, hO₂g⟩, ?_, fun h ↦ ?_, fun u' hu'' f' hf' he hpu' ↦ ?_⟩
@@ -267,7 +268,7 @@ theorem hasPairedMasters (hCH : CHIn V) (hC : Close V R k I) (hF : NoFree V R)
   have hK := H.model₁
   have hKV := H.left.1
   have hKV' := H.right.1
-  have hP' := reals_mem (V := V)
+  have hP' := realsIn_mem (V := V)
   have h1 := aleph1In_mem (M := V)
   have h0 : ∅ ∈ Model.height V K₁ := ZFSet.mem_inter.mpr
     ⟨elemSubmodel_empty_mem hK.mem hK.regular hK.omega hK.elem.2.2 ⟨p, hpK⟩,
@@ -280,7 +281,7 @@ theorem hasPairedMasters (hCH : CHIn V) (hC : Close V R k I) (hF : NoFree V R)
     (mem_stages.mpr ⟨hp, hW₀, hpK, hW₀g⟩) hKV H.left.2.1 hpK (S.definable_step hKV H.map_mem)
     fun z hz x hx ↦ S.exists_step hCH hC hF H hP hh hL hhL h0 hz hx
   -- the components of the run
-  have hc (n) : ∃ p O, s n = ZFSet.pair p O ∧ p ∈ conds V R k I ∧ O ∈ reals V ∧ p ∈ K₁ := by
+  have hc (n) : ∃ p O, s n = ZFSet.pair p O ∧ p ∈ conds V R k I ∧ O ∈ realsIn V ∧ p ∈ K₁ := by
     obtain ⟨p, hp, O, hO, he, hpK, -⟩ := ZFSet.mem_pairSep.mp (hsA n)
     exact ⟨p, O, he, hp, hO, hpK⟩
   choose P O hs hPc hOr hPK using hc

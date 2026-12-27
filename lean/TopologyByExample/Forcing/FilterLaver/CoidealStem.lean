@@ -10,6 +10,7 @@ public import Mathlib.MeasureTheory.Covering.Besicovitch
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 public import TopologyByExample.Forcing.FilterLaver.CoidealSequential
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
 public import TopologyByExample.Forcing.StemForcing.Basic
 import TopologyByExample.Forcing.Model.DependentChoice
@@ -42,11 +43,11 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 /-- Each member of a coideal of the family contains the sections of a countable sequence of infinite
 sets such that each subset meeting all of them in infinite sets is a member of the coideal. -/
 def HasSequences (N : Set ZFSet.{u}) (C : ZFSet.{u}) : Prop :=
-  ∀ t ∈ finSeqs ZFSet.omega, ∀ A ∈ sec C t, ∃ E ∈ N,
+  ∀ t ∈ finSeqs ZFSet.omega, ∀ A ∈ sectionOf C t, ∃ E ∈ N,
     (∀ i ∈ ZFSet.omega, (∀ n ∈ ZFSet.omega, ZFSet.pair i n ∈ E → n ∈ A) ∧
       ∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, k ∈ n ∧ ZFSet.pair i n ∈ E) ∧
     ∀ B ∈ N, B ⊆ A → (∀ i ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega,
-      k ∈ n ∧ n ∈ B ∧ ZFSet.pair i n ∈ E) → B ∈ sec C t
+      k ∈ n ∧ n ∈ B ∧ ZFSet.pair i n ∈ E) → B ∈ sectionOf C t
 
 /-- The condition `X` of a copy corresponds to the condition `(t, F)`. -/
 abbrev Lifts (e t F X : ZFSet.{u}) : Prop := ZFSet.pair (ZFSet.pair t F) X ∈ e
@@ -100,11 +101,11 @@ omit [TransitiveModel N] in
 omit he in
 /-- An immediate successor is reached when its last term is permitted. -/
 theorem reach_snoc : Reach t F (snoc t k) → t ∈ finSeqs ZFSet.omega → k ∈ ZFSet.omega →
-    k ∈ sec F t := fun h ht hk ↦ h.2 t ht k hk (fun _ h ↦ h) fun _ h ↦ h
+    k ∈ sectionOf F t := fun h ht hk ↦ h.2 t ht k hk (fun _ h ↦ h) fun _ h ↦ h
 
 omit he in
 /-- An immediate successor with a permitted last term is reached. -/
-theorem reach_of_mem (ht : t ∈ finSeqs ZFSet.omega) (hk : k ∈ ZFSet.omega) (h : k ∈ sec F t) :
+theorem reach_of_mem (ht : t ∈ finSeqs ZFSet.omega) (hk : k ∈ ZFSet.omega) (h : k ∈ sectionOf F t) :
     Reach t F (snoc t k) := Reach.refl.step ht hk h
 
 /-- Stems in a copy are definable. -/
@@ -125,7 +126,7 @@ theorem exists_succ_copy (h : StemOf e X t) (b : ℕ) :
     F, hY⟩
 
 /-- Fewer terms may be permitted at the stem. -/
-theorem exists_restrict (hX : Lifts e t F X) (hB : B ∈ sec C t) (hBF : B ⊆ sec F t) :
+theorem exists_restrict (hX : Lifts e t F X) (hB : B ∈ sectionOf C t) (hBF : B ⊆ sectionOf F t) :
     ∃ W, ℙ.Le W X ∧ StemOf e W t ∧ ∀ k ∈ ZFSet.omega, ∀ Y, ℙ.Le Y W → StemOf e Y (snoc t k) →
       k ∈ B := by
   obtain ⟨ht, hF, -⟩ := hX.parts he
@@ -156,7 +157,7 @@ theorem exists_isRich (hR : HasSequences N C) (h : StemOf e X t) :
     exact ⟨Y, (hY.parts he).2.2, (lifts_le he hY hX).mpr
       ⟨reach_of_mem ht hk ((h1 j hj).1 k hk (hE'.mp hjk).1), .refl⟩, F, hY⟩
   · obtain ⟨hBN, hBω⟩ := (mem_powersetIn hω).mp hB
-    have h3 : B ∩ sec F t ∈ sec C t := h2 _ (inter_mem hBN hAN)
+    have h3 : B ∩ sectionOf F t ∈ sectionOf C t := h2 _ (inter_mem hBN hAN)
       (fun k hk ↦ (ZFSet.mem_inter.mp hk).2) fun j hj n hn ↦ by
         obtain ⟨k, hk, hnk, hjk⟩ := hBm j hj n hn
         have h4 := (hE'.mp hjk).1
@@ -271,9 +272,12 @@ theorem exists_readsAt_copy {T U : ZFSet.{u}} {Φ : ZFSet.{u} → ZFSet.{u} → 
     | succ n _ ih => exact (hfs _ (zfNat_mem_omega n)).1.trans ih
   -- the diagonal intersection of the sets of successors
   have hCt := hC.coideal t ht
-  let φ := ZFSet.pairSep (fun n A ↦ ∃ X ∈ S, ZFSet.pair n X ∈ f ∧ A = sec X t) ZFSet.omega (sec C t)
-  have hφ : φ ∈ N := pairSep_mem (by zfdef [dt_sec (N := N) (.var 0) (.const htN)]) hω hCt.mem
-  have hφi {n A : ZFSet.{u}} : ZFSet.pair n A ∈ φ ↔ n ∈ ZFSet.omega ∧ A = sec (apply f n) t := by
+  let φ := ZFSet.pairSep (fun n A ↦ ∃ X ∈ S, ZFSet.pair n X ∈ f ∧ A = sectionOf X t) ZFSet.omega
+    (sectionOf C t)
+  have hφ : φ ∈ N := pairSep_mem (by zfdef [DefTerm.sectionOf (N := N) (.var 0) (.const htN)]) hω
+    hCt.mem
+  have hφi {n A : ZFSet.{u}} : ZFSet.pair n A ∈ φ ↔ n ∈ ZFSet.omega ∧ A =
+    sectionOf (apply f n) t := by
     refine ZFSet.mem_pairSep.trans ⟨?_, ?_⟩
     · rintro ⟨n', hn, A', -, h1, X, -, hX, h2⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
@@ -282,16 +286,16 @@ theorem exists_readsAt_copy {T U : ZFSet.{u}} {Φ : ZFSet.{u} → ZFSet.{u} → 
       have h1 := apply_mem_codomain hff hn
       exact ⟨n, hn, _, (hSi.mp h1).1.part t ht, rfl, _, h1,
         pair_apply_mem hfi ((dom_eq_of_isFunc hff).symm ▸ hn), rfl⟩
-  have hφf : ZFSet.IsFunc ZFSet.omega (sec C t) φ := by
+  have hφf : ZFSet.IsFunc ZFSet.omega (sectionOf C t) φ := by
     refine ⟨fun z hz ↦ ?_, fun n hn ↦ ⟨_, hφi.mpr ⟨hn, rfl⟩, fun A hA ↦ (hφi.mp hA).2⟩⟩
     obtain ⟨n, hn, A, hA, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hn, hA⟩
-  have hφa (n : ℕ) : apply φ (zfNat n) = sec (apply f (zfNat n)) t :=
+  have hφa (n : ℕ) : apply φ (zfNat n) = sectionOf (apply f (zfNat n)) t :=
     apply_eq_of_mem (isFunction_of_isFunc hφf) (hφi.mpr ⟨zfNat_mem_omega n, rfl⟩)
   obtain ⟨B, hB, hB0, hBd⟩ := hCt.diag φ hφ hφf fun n ↦ by
     rw [hφa, hφa]
     exact hfm (Nat.le_succ n) t ht fun _ h ↦ h
-  have hB0 : B ⊆ sec F t := by
+  have hB0 : B ⊆ sectionOf F t := by
     have := hφa 0
     rw [show (zfNat 0 : ZFSet.{u}) = ∅ from rfl, hf0] at this
     exact this ▸ hB0
@@ -300,13 +304,13 @@ theorem exists_readsAt_copy {T U : ZFSet.{u}} {Φ : ZFSet.{u} → ZFSet.{u} → 
   -- the conditions at the successors
   obtain ⟨G, hG, hGF, hGt, hGk⟩ := hF.exists_glue hC ht hB hB0
     (Q := fun k G ↦ ∃ m ∈ ZFSet.omega, (∀ n ∈ ZFSet.omega, n ∈ B → n ∈ k → n ∈ m) ∧
-      ∃ X ∈ S, ZFSet.pair m X ∈ f ∧ k ∈ sec X t ∧ Thin (snoc t k) G X)
-    (by zfdef [hth, dt_sec (N := N) (.var 0) (.const htN),
+      ∃ X ∈ S, ZFSet.pair m X ∈ f ∧ k ∈ sectionOf X t ∧ Thin (snoc t k) G X)
+    (by zfdef [hth, DefTerm.sectionOf (N := N) (.var 0) (.const htN),
       DefTerm.snoc (V := N) (.const htN) (.var 2)])
     fun k hk ↦ by
       obtain ⟨K, rfl⟩ := mem_omega_iff.mp (hBinf.1 hk)
       obtain ⟨m, h1, h2⟩ : ∃ m : ℕ, (∀ n : ℕ, zfNat n ∈ B → n < K → n < m) ∧
-          zfNat K ∈ sec (apply f (zfNat m)) t := by
+          zfNat K ∈ sectionOf (apply f (zfNat m)) t := by
         by_cases h3 : ∃ n < K, zfNat n ∈ B
         · have h4 : ∃ n < K, zfNat n ∈ B ∧ ∀ l < K, zfNat l ∈ B → l ≤ n := by
             let W := (Finset.range K).filter fun n ↦ zfNat n ∈ B

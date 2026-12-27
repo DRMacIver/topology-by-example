@@ -113,7 +113,7 @@ theorem _root_.TopologyByExample.Forcing.NamedOrder.IsCopy.preservesLines
   have hω := A.omega
   have hs' := powerset_mem_of_copy D hm.mem hm.regular hm.omega hs (hm.elem.2.2.1 hP')
   have himg {A' T' : ZFSet.{u}} (h1 : A' ∈ N) (h2 : T' ∈ N) : img Q π A' T' ∈ N :=
-    sep_mem_model hm (prod_mem_submodel hm hP' hω) (by bdef hne)
+    sep_mem_model hm (Model.prod_mem hm hP' hω) (by bdef hne)
   let A₀ := ZFSet.sep (fun a ↦ ZFSet.pair a p ∈ R.le) R.P
   have hA₀ (a) : a ∈ A₀ ↔ R.Le a p :=
     ZFSet.mem_sep.trans (and_iff_right_of_imp fun h ↦ ForcingPoset.Le.mem_left h)

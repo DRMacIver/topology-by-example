@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Boolean.ChangeGround.Comparison
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Connectives
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Transport
 public import TopologyByExample.Forcing.Boolean.Reflector.Endpoints
+public import TopologyByExample.Forcing.Logic.Assignments
 
 /-!
 # The same name codes can give different unbounded truth values
@@ -69,7 +70,7 @@ theorem atomicChoice_truth_changes (h : M.carrier ⊆ N.carrier) (ha : A ∈ M.c
       (P.over h).booleanPoset.truthValue missingSubset (ρ := ρ) (fun n => h (hr n)) = ⊤ := by
   let P := atomicChoice ha
   let ρ := envCons A (fun _ => powersetIn M.carrier A)
-  have hr := envCons_in ha (ρ := fun _ => powersetIn M.carrier A) (fun _ => powersetIn_mem ha)
+  have hr := envCons_mem ha (ρ := fun _ => powersetIn M.carrier A) (fun _ => powersetIn_mem ha)
   let σ := check P.booleanPoset.one ∘ ρ
   have hs : ∀ n, σ n ∈ M.carrier := fun n => check_mem P.booleanPoset.one_mem (hr n)
   refine ⟨σ, hs, fun _ => isName_check P.booleanPoset.one_mem_P _, ?_, ?_⟩

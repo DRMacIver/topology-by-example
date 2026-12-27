@@ -91,7 +91,8 @@ theorem UsesMartin.martinAxiomFor (hst : UsesMartin hΛ hb S) (hC : IsCode T θ 
   have hv {ξ} (hξ : ξ ∈ aleph1In M.carrier) := apply_mem_codomain hπf hξ
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
   -- A stage at which the order is described and to which the family of dense sets belongs.
-  obtain ⟨E', hE', ⟨-, hE1⟩, α, hα, hEα⟩ := exists_taskName hcc hPs hG h11 (fun z hz ↦ by
+  obtain ⟨E', hE', ⟨-, hE1⟩, α, hα, hEα⟩ :=
+    PartitionForcing.exists_smallName_of_small hcc hPs hG h11 (fun z hz ↦ by
     obtain ⟨ξ, hξ, η, hη, rfl⟩ := ZFSet.mem_prod.mp hz
     have hsm {i} (hi : i ∈ aleph1In M.carrier) : i ∈ PartitionForcing.Small M.carrier :=
       ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In

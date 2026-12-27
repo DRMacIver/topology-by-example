@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
+public import TopologyByExample.Forcing.Proper.ChainCondition
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.HechlerIteration.Cond
 import TopologyByExample.Forcing.NoNewReals.Eval
@@ -35,17 +36,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel PPointLimit Runs Approximation SubOstaszewski
-
-/-- In a ccc poset each condition is generic for the countable elementary submodels. -/
-theorem HasCCC.isNGenericIn {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    {θ N q : ZFSet.{u}} (hccc : HasCCC V Q) (hm : Model V θ N) (hP : Q.P ∈ N) (hle : Q.le ∈ N)
-    (hq : q ∈ Q.P) : IsNGenericIn V Q N q := by
-  refine ⟨hq, fun D hDN hDs hD r hr ↦ ?_⟩
-  obtain ⟨A, hAN, hA, hAD⟩ :=
-    elemSubmodel_exists_maxAntichain_in hm.mem hm.regular hm.elem.2.2 Q hP hle hDN hDs hD
-  obtain ⟨a, ha, hc⟩ := hA.2 r hr.mem_left
-  exact ⟨a, ZFSet.mem_inter.mpr ⟨hAD ha,
-    hm.countable_subset hAN (hccc A (hm.trans hAN) hA.1) ha⟩, hc⟩
 
 namespace Book
 
@@ -112,7 +102,7 @@ private theorem stage_mem_model (hα : B.Index α) (hk : B.Index k) (hs : k ⊆ 
     · obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp hz
       exact (fsIter_le_iff_of_mem hα hk hs hp hq).mp hz'
   rw [he]
-  exact hm.sep (TreePoset.model_prod_mem hm hP' hP') (PureDelta0.mem 0 1) [(B.poset hα).le]
+  exact hm.sep (Model.prod_mem hm hP' hP') (PureDelta0.mem 0 1) [(B.poset hα).le]
     (by simpa using hle) fun _ _ ↦ Iff.rfl
 
 /-- A condition which puts an object through `(δ, t)` into the set is compatible with one which puts

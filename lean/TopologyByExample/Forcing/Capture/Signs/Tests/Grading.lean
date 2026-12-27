@@ -54,7 +54,7 @@ theorem read_exam [Numerical m] (he : e ∈ m.tests) :
 
 theorem store_exam {A : ZFSet.{u} → Exam ℕ} (ha : m.Scalar fun t _ ↦ A t) :
     ∃ e ∈ m.tests, ∀ t ∈ m.space, exam e t = A t := by
-  obtain ⟨P, hp, he⟩ := Arith.eval ha m.blank
+  obtain ⟨P, hp, he⟩ := Arith.eval ha m.visible_zero
   refine ⟨_, hp.test, fun t ht ↦ ?_⟩
   funext i
   have hh (q : Fraction) : row (ZFSet.sep (fun z ↦ P (unpack z).1 (unpack z).2) m.space)

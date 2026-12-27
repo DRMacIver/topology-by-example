@@ -52,7 +52,7 @@ theorem conditions (ht : Term t) (hs : Term s) :
       (fun _ _ _ hx _ hy ↦ regions_mem hx hy) ?_
     have hd : Uniform.{u} fun _ _ ρ ↦ ρ 0 ⊆ nodes (ρ 1) ∧ Region (ρ 1) (ρ 2) (ρ 0) := by
       unfold nodes
-      uform [product, region]
+      uform [FormulaMeta.term_prod, region]
     exact hd.of_iff fun _ _ _ h ↦ ((mem_regions (h 1)).trans (and_iff_right (h 0))).symm
   exact ⟨fun V _ ρ h ↦ regions_mem (ht.mem V ρ h) (hs.mem V ρ h),
     app₃ (R := fun V _ y x z ↦ y = regions V x z) h (.var 0) ht.shift hs.shift⟩

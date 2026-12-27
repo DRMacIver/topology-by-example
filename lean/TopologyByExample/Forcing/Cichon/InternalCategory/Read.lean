@@ -53,7 +53,7 @@ theorem named_wordCode (c : RealName B) : Code.Named (fun w => wordCode (real w 
 
 theorem represented_dense (c : RealName B) :
     Represented (fun w => (wordCode (real w c)).Dense) :=
-  Represented.all fun n => Represented.all fun s => Represented.ex fun t =>
+  Represented.all fun n => Represented.all fun s => Represented.some fun t =>
     (Represented.const (s <+: t)).conj (named_wordCode c n t)
 
 theorem named_checked (c : RealName B) : Code.Named (fun w => checkedCode (real w c)) :=
@@ -62,7 +62,7 @@ theorem named_checked (c : RealName B) : Code.Named (fun w => checkedCode (real 
 theorem readable_write (C : MeagreCode B) (i : ℕ) :
     Readable (fun w => writeCode (C.atPoint w) i) := by
   have he : Represented (fun w => ∃ n s, testIndex n s = i ∧ C.atPoint w n s) :=
-    Represented.ex fun n => Represented.ex fun s =>
+    Represented.some fun n => Represented.some fun s =>
       (Represented.const _).conj (C.represented n s)
   intro k
   refine ((he.conj (Represented.const (1 = k))).disj

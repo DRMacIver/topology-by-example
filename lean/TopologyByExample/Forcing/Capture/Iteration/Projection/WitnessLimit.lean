@@ -58,7 +58,7 @@ theorem sound_at (hc : C.Sound f δ) (hm : Mixing K) (hs : C.Pattern i s)
     rcases (h.seen_out hc hs hn hβ' ht hl).mp ho with ⟨F, hF, hw⟩ | hw
     · refine hw.imp (trans hT ht) (plain_code _ hT (he _ hF)) hU ?_
       intro A hA
-      obtain ⟨_, _, _, hh, rfl⟩ := split_generic hA
+      obtain ⟨_, _, _, hh, rfl⟩ := Product.exists_eq_joint hA
       rw [happens_plain (he _ hF) hh, happens_plain hu hh]
       exact fun hf ↦ happens_union.mpr ⟨_, hF, hf⟩
     have I := K.stage _ (c.inside n hn)

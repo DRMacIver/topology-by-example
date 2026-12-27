@@ -110,7 +110,7 @@ theorem System.exists_step (S : System V E L) (hN : Model V θ N)
   set A := ZFSet.prod Φ (ZFSet.prod (aleph1In V) ZFSet.omega) with hA
   have hAV : A ∈ V := prod_mem hΦV (prod_mem h1 hω)
   have hFN : finSubsetsIn V A ∈ N := TreePoset.model_finSubsets_mem hN
-    (TreePoset.model_prod_mem hN hΦN (TreePoset.model_prod_mem hN h1N hωN))
+    (Model.prod_mem hN hΦN (Model.prod_mem hN h1N hωN))
   -- a bound for the given condition
   obtain ⟨β₀, hβ₀N, hβ₀, hlow⟩ := hN.witness h1N (P := fun β ↦ Low β p) (pureDelta0_low 0 1) [p]
     (by simpa using hpN) (fun _ _ ↦ Iff.rfl) (by

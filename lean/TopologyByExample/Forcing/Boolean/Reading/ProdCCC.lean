@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Boolean.ChainCondition
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Boolean.Reading.NameReading
 public import TopologyByExample.Forcing.FormulaMeta.HTheta
+public import TopologyByExample.Forcing.Preservation.CountableDecision
 public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
@@ -35,47 +36,6 @@ namespace TopologyByExample.Forcing.Boolean.Reading
 open TransitiveModel FormulaMeta
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
-/-- Symmetry of `HasCCC` for `prodPoset`, via `HasCCC.of_relation`. -/
-theorem prodPoset_ccc_symm {M : Set ZFSet.{u}} [TransitiveModel M]
-    {P Q : ForcingPoset M} (h : HasCCC M (prodPoset Q P)) :
-    HasCCC M (prodPoset P Q) := by
-  have hR : Definable2 M fun a b ↦
-      ∃ p ∈ P.P, ∃ q ∈ Q.P, a = ZFSet.pair p q ∧ b = ZFSet.pair q p := by
-    zfparams [P.P_mem, Q.P_mem]
-  refine h.of_relation hR
-    (fun _ ha ↦ by
-      obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp ha
-      exact ⟨ZFSet.pair q p, ZFSet.pair_mem_prod.mpr ⟨hq, hp⟩, p, hp, q, hq, rfl, rfl⟩) ?_
-  rintro _ _ _ _ _ _ _ _ ⟨p₁, hp₁, q₁, hq₁, rfl, rfl⟩ ⟨p₂, hp₂, q₂, hq₂, rfl, rfl⟩ ⟨r, hr, h1, h2⟩
-  obtain ⟨q, hq, p, hp, rfl⟩ := ZFSet.mem_prod.mp hr
-  obtain ⟨-, -, -, -, hqq₁, hpp₁⟩ := prodPoset_le_iff_mem.mp h1
-  obtain ⟨-, -, -, -, hqq₂, hpp₂⟩ := prodPoset_le_iff_mem.mp h2
-  exact ⟨ZFSet.pair p q, ZFSet.pair_mem_prod.mpr ⟨hp, hq⟩,
-    prodPoset_le_iff_mem.mpr ⟨hp, hq, hp₁, hq₁, hpp₁, hqq₁⟩,
-    prodPoset_le_iff_mem.mpr ⟨hp, hq, hp₂, hq₂, hpp₂, hqq₂⟩⟩
-
-/-- Thin a dense family of downward-closed witnesses in a ccc forcing to a
-countable antichain in the ground model. -/
-theorem pieces_of_ccc {M : CTM.{u}} {P : ForcingPoset M.carrier}
-    {R : ZFSet.{u} → Prop} (hc : HasCCC M.carrier P) (hd : Definable1 M.carrier R)
-    (hdown : ∀ p q, P.Le q p → R p → R q)
-    (h : ∀ G, IsGeneric P G → ∃ p ∈ G, R p) :
-    ∃ D ∈ M.carrier, D ⊆ P.P ∧ IsCountableIn M.carrier D ∧
-      (∀ p ∈ D, R p) ∧ ∀ G, IsGeneric P G → ∃ p ∈ D, p ∈ G := by
-  obtain ⟨D, hdD, hs, hh⟩ := exists_max_antichain_in_subset P
-    (sep_mem_of_definable hd P.P_mem) ZFSet.sep_subset
-  obtain ⟨hdv, ha⟩ := (mem_antichainsIn P).mp hdD
-  refine ⟨D, hdv, ha.1, hc _ hdv ha, fun _ hp ↦ (ZFSet.mem_sep.mp (hs hp)).2, fun G hG ↦ ?_⟩
-  have he : Definable1 M.carrier fun q ↦ ∃ p ∈ D, P.Le q p :=
-    (Delta0Pred.bex_const TransitiveModel.trans hdv (P.delta0_le 1 0)).toDefinable
-  obtain ⟨q, hq, ⟨p, hp, hqp⟩, -⟩ := hG.meets_definable_denseBelow hG.one_mem he fun u hu _ ↦ by
-    obtain ⟨H, hH, hu'⟩ := exists_generic M P hu
-    obtain ⟨v, hvG, hr⟩ := h H hH
-    obtain ⟨w, hw, hwu, hwv⟩ := hH.directed hu' hvG
-    obtain ⟨d, hd', r, hrP, hrw, hrd⟩ := hh w (ZFSet.mem_sep.mpr ⟨hH.subset hw, hdown _ _ hwv hr⟩)
-    exact ⟨r, hrP, hrw.trans hwu, d, hd', hrd⟩
-  exact ⟨p, hp, hG.upward hq (ha.1 hp) hqp⟩
-
 /-- Under `HasCCC M.carrier P`, if a downward-closed definable relation `R ⊆ P.P × X`
 is covered by a countable set in every `P`-generic, all `x ∈ X` possibly satisfying `R`
 form a countable set in `M`. -/
@@ -98,7 +58,7 @@ theorem possible_of_ccc {M : CTM.{u}} {P : ForcingPoset M.carrier}
         (Delta0Pred.mem TransitiveModel.nonempty 0 3).toDefinable)))).of_iff fun _ _ ↦ by
       simp only [Function.comp_def, envCons_zero, envCons_succ, Bound]
   obtain ⟨D, hDm, -, hDc, hs, hh⟩ :=
-    pieces_of_ccc (R := fun p ↦ ∃ B ∈ ctbl M.carrier X, Bound p B) hc
+    HasCCC.exists_countable_deciding (R := fun p ↦ ∃ B ∈ ctbl M.carrier X, Bound p B) hc
     ((DefinablePred.bex_const hT hBm (hD.reindex fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ by
       simp only [Function.comp_def, envCons_zero, envCons_succ])
     (fun _ _ h ⟨B, hB, ht⟩ ↦ ⟨B, hB, fun r hr hl ↦ ht r hr (hl.trans h)⟩)
@@ -277,6 +237,6 @@ theorem exists_cond_forcing_not_ccc_of_prod {M : CTM.{u}} {P Q : ForcingPoset M.
     (hQ : HasCCC M.carrier Q) (hnot : ¬ HasCCC M.carrier (prodPoset P Q)) :
     ∃ B ∈ Q.P, ∀ G, ∀ hG : IsGeneric Q G, B ∈ G →
       ¬ HasCCC (M.extend Q hG).carrier (P.lift (subset_genericExtension Q hG.one_mem)) :=
-  exists_cond_forcing_not_ccc hQ (mt prodPoset_ccc_symm hnot)
+  exists_cond_forcing_not_ccc hQ (mt CoherentTree.prod_hasCCC_comm hnot)
 
 end TopologyByExample.Forcing.Boolean.Reading

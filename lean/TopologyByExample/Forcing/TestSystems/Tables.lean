@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PPoint.LimitOrder
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.ProperModels.TraceReflect
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Basic
 import TopologyByExample.Forcing.Model.DependentChoice
 
@@ -75,7 +76,8 @@ def Reads (C : ZFSet.{u}) (P Q : ForcingPoset V) (k E D s r : ZFSet.{u}) : Prop 
     P.Le (restrict r' k) s' ∧ Agree C E D (restrict r' k) r' i
 
 /-- Agreement passes to stronger conditions. -/
-theorem Agree.mono (h : Agree C E D s r i) (hE : Table P grid C W E) (hD : Table Q grid C W D)
+theorem Agree.mono (h : Agree C E D s r i) (hE : Table P natPairs C W E)
+    (hD : Table Q natPairs C W D)
     (hs : P.Le s' s) (hr : Q.Le r' r) : Agree C E D s' r' i := fun e he m hm ↦ by
   obtain ⟨a, ha, h1, h2⟩ := h e he m hm
   exact ⟨a, ha, hE.down hs h1, hD.down hr h2⟩
@@ -92,7 +94,7 @@ theorem Reads.mono (h : Reads C P Q k E D s r) (hs : P.Le s' s) (hr : Q.Le r r')
   exact ⟨u, hu, h1.trans hr, h2⟩
 
 /-- Every condition has an extension deciding a given finite part of the table. -/
-theorem Table.exists_decides (h : Table Q grid C W D) (hi : i ∈ ZFSet.omega) (hr : r ∈ Q.P) :
+theorem Table.exists_decides (h : Table Q natPairs C W D) (hi : i ∈ ZFSet.omega) (hr : r ∈ Q.P) :
     ∃ r', Q.Le r' r ∧ Decides C D r' i := by
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
   have key (S : Finset (ℕ × ℕ)) : ∃ r', Q.Le r' r ∧ ∀ c ∈ S, ∃ a ∈ C,
@@ -248,9 +250,9 @@ theorem exists_start {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 V R
 
 /-- **Interpretations exist.** For a coherent assignment there is one table which interprets the
 given table below all assigned conditions. -/
-theorem exists_reads (hk : k ∈ V) (hpr : Proj P Q k) (hC : C ∈ V) (hD : Table Q grid C W D)
+theorem exists_reads (hk : k ∈ V) (hpr : Proj P Q k) (hC : C ∈ V) (hD : Table Q natPairs C W D)
     (hDV : D ∈ V) (hF : Start P Q k F) (hFV : F ∈ V) :
-    ∃ E ∈ V, Table P grid C W E ∧ ∀ v r, ZFSet.pair v r ∈ F → Reads C P Q k E D v r := by
+    ∃ E ∈ V, Table P natPairs C W E ∧ ∀ v r, ZFSet.pair v r ∈ F → Reads C P Q k E D v r := by
   have hP := P.P_mem
   have hQ := Q.P_mem
   have hL := definable_le P
@@ -325,9 +327,9 @@ theorem exists_reads (hk : k ∈ V) (hpr : Proj P Q k) (hC : C ∈ V) (hD : Tabl
       obtain ⟨r₁, -, h1, h2, -⟩ := hdec h
       obtain ⟨r₂, h3, h4⟩ := ih h1
       exact ⟨r₂, h3, h2.trans h4⟩
-  let E := ZFSet.sep (fun z ↦ ∃ v ∈ P.P, ∃ x ∈ ZFSet.prod grid C, z = ZFSet.pair v x ∧
+  let E := ZFSet.sep (fun z ↦ ∃ v ∈ P.P, ∃ x ∈ ZFSet.prod natPairs C, z = ZFSet.pair v x ∧
     ∃ i ∈ ZFSet.omega, ∃ X ∈ B, ZFSet.pair i X ∈ f ∧ ∃ r ∈ Q.P, ZFSet.pair v r ∈ X ∧
-      ZFSet.pair r x ∈ D) (ZFSet.prod P.P (ZFSet.prod grid C))
+      ZFSet.pair r x ∈ D) (ZFSet.prod P.P (ZFSet.prod natPairs C))
   have hEm {v x} : ZFSet.pair v x ∈ E ↔ ∃ (n : ℕ) (r : ZFSet.{u}), ZFSet.pair v r ∈ G n ∧
       ZFSet.pair r x ∈ D := by
     constructor
@@ -343,7 +345,7 @@ theorem exists_reads (hk : k ∈ V) (hpr : Proj P Q k) (hC : C ∈ V) (hD : Tabl
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h4.1, h5⟩, v, h4.1, x, h5, rfl, _,
         zfNat_mem_omega n, _, hGB n, pair_apply_mem (isFunction_of_isFunc hff)
           ((dom_eq_of_isFunc hff).symm ▸ zfNat_mem_omega n), r, h4.2, h2, h3⟩
-  have hgrid : ZFSet.prod grid C ∈ V := prod_mem (prod_mem hω hω) hC
+  have hgrid : ZFSet.prod natPairs C ∈ V := prod_mem (prod_mem hω hω) hC
   have hE : E ∈ V := sep_mem_of_definable (by zfdef) (prod_mem hP hgrid)
   refine ⟨E, hE, ⟨ZFSet.sep_subset, fun h1 h2 ↦ ?_, fun h1 h2 ↦ ?_, fun h1 ↦ ?_,
     fun s hs x hx ↦ ?_⟩, fun v r h i hi s hs hle ↦ ?_⟩
@@ -392,10 +394,10 @@ def Last (C : ZFSet.{u}) (P' Q : ForcingPoset V) (k k' E D p u r : ZFSet.{u}) : 
 condition `p`. For an intermediate poset `P'` there is a table `E'` which interprets `D` below `p`,
 and which is interpreted by `E` below the restriction of `p`. -/
 theorem exists_divide (hkV : k ∈ V) (hkV' : k' ∈ V) (hkk : k ⊆ k') (h₁ : Proj P P' k)
-    (h₂ : Proj P' Q k') (hC : C ∈ V) (hD : Table Q grid C W D) (hDV : D ∈ V)
-    (hE : Table P grid C W E) (hEV : E ∈ V) (hp : p ∈ Q.P)
+    (h₂ : Proj P' Q k') (hC : C ∈ V) (hD : Table Q natPairs C W D) (hDV : D ∈ V)
+    (hE : Table P natPairs C W E) (hEV : E ∈ V) (hp : p ∈ Q.P)
     (hr : Reads C P Q k E D (restrict p k) p) :
-    ∃ E' ∈ V, Table P' grid C W E' ∧ Reads C P' Q k' E' D (restrict p k') p ∧
+    ∃ E' ∈ V, Table P' natPairs C W E' ∧ Reads C P' Q k' E' D (restrict p k') p ∧
       Reads C P P' k E E' (restrict p k) (restrict p k') := by
   have hP := P'.P_mem
   have hQ := Q.P_mem
@@ -404,7 +406,7 @@ theorem exists_divide (hkV : k ∈ V) (hkV' : k' ∈ V) (hkk : k ⊆ k') (h₁ :
   have hω := omega_mem (M := V)
   have hpV := trans hQ hp
   have h1V := Q.one_mem
-  have hgV : grid ∈ V := prod_mem hω hω
+  have hgV : natPairs ∈ V := prod_mem hω hω
   have hrr (r : ZFSet.{u}) : restrict (restrict r k') k = restrict r k :=
     restrict_restrict_of_subset hkk
   let S := Last C P' Q k k' E D p
@@ -453,10 +455,10 @@ theorem exists_divide (hkV : k ∈ V) (hkV' : k' ∈ V) (hkk : k ⊆ k') (h₁ :
     obtain ⟨a, h3, ⟨h4, h5, h6⟩ | ⟨-, h6, -⟩⟩ := hFR v r h2
     · exact ⟨v, h1, .inl ⟨a, h4.mem_left, h3, r, h5.mem_left, h2, h6⟩⟩
     · exact ⟨v, h1, .inr (hZd h6 h3)⟩
-  let E' := ZFSet.sep (fun z ↦ ∃ v ∈ P'.P, ∃ x ∈ ZFSet.prod grid C, z = ZFSet.pair v x ∧
+  let E' := ZFSet.sep (fun z ↦ ∃ v ∈ P'.P, ∃ x ∈ ZFSet.prod natPairs C, z = ZFSet.pair v x ∧
     ((Y v ∧ z ∈ E₁) ∨ (Z v ∧ ZFSet.pair (restrict v k) x ∈ E)))
-      (ZFSet.prod P'.P (ZFSet.prod grid C))
-  have hgC : ZFSet.prod grid C ∈ V := prod_mem hgV hC
+      (ZFSet.prod P'.P (ZFSet.prod natPairs C))
+  have hgC : ZFSet.prod natPairs C ∈ V := prod_mem hgV hC
   have hE'V : E' ∈ V := sep_mem_of_definable (by zfdef [hY, hZ]) (prod_mem hP hgC)
   have hm {v x} (hv : v ∈ P'.P) : ZFSet.pair v x ∈ E' ↔
       (Y v ∧ ZFSet.pair v x ∈ E₁) ∨ (Z v ∧ ZFSet.pair (restrict v k) x ∈ E) := by
@@ -466,7 +468,7 @@ theorem exists_divide (hkV : k ∈ V) (hkV' : k' ∈ V) (hkk : k ⊆ k') (h₁ :
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact h
     · intro h
-      have hx : x ∈ ZFSet.prod grid C := by
+      have hx : x ∈ ZFSet.prod natPairs C := by
         rcases h with ⟨-, h⟩ | ⟨-, h⟩
         · exact (ZFSet.pair_mem_prod.mp (hE₁.sub h)).2
         · exact (ZFSet.pair_mem_prod.mp (hE.sub h)).2
@@ -586,14 +588,9 @@ theorem mem_resSet (h : Proj P Q k) : ZFSet.pair r s ∈ resSet P Q k ↔
 theorem omega_in (hm : Model V θ N) (hP : Has N P) : ZFSet.omega ∈ N :=
   elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hP.carrier⟩
 
-/-- Products of members belong to the submodel. -/
-theorem prod_in (hm : Model V θ N) {A B : ZFSet.{u}} (hA : A ∈ N) (hB : B ∈ N) :
-    ZFSet.prod A B ∈ N :=
-  ProperIteration.prod_mem_submodel hm hA hB
-
 /-- The set of pairs of natural numbers belongs to the submodel. -/
-theorem grid_in (hm : Model V θ N) (hP : Has N P) : grid ∈ N :=
-  prod_in hm (omega_in hm hP) (omega_in hm hP)
+theorem grid_in (hm : Model V θ N) (hP : Has N P) : natPairs ∈ N :=
+  Model.prod_mem hm (omega_in hm hP) (omega_in hm hP)
 
 /-- The restriction relation belongs to the submodel. -/
 theorem resSet_in (hm : Model V θ N) (hP : Has N P) (hQ : Has N Q) (hk : k ∈ N) :
@@ -644,7 +641,7 @@ def ReadsB (O G C PP Pl QP Ql R E D s r : ZFSet.{u}) : Prop :=
         ZFSet.pair r' (ZFSet.pair x a) ∈ D
 
 /-- The bounded formula describes interpretations. -/
-theorem readsB_iff (h : Proj P Q k) : ReadsB ZFSet.omega grid C P.P P.le Q.P Q.le (resSet P Q k)
+theorem readsB_iff (h : Proj P Q k) : ReadsB ZFSet.omega natPairs C P.P P.le Q.P Q.le (resSet P Q k)
     E D s r ↔ Reads C P Q k E D s r := by
   refine forall₂_congr fun i hi ↦ forall₂_congr fun s' _ ↦ imp_congr_right fun _ ↦
     exists_congr fun r' ↦ and_congr_right fun hr' ↦ and_congr_right fun _ ↦ ?_
@@ -664,10 +661,11 @@ theorem readsB_iff (h : Proj P Q k) : ReadsB ZFSet.omega grid C P.P P.le Q.P Q.l
 /-- **Division at an intermediate stage in the submodel.** -/
 theorem exists_divide_mem (hm : Model V θ N) (hP : Has N P) (hP' : Has N P') (hQ : Has N Q)
     (hk : k ∈ N) (hk' : k' ∈ N) (hkk : k ⊆ k') (h₁ : Proj P P' k) (h₂ : Proj P' Q k')
-    (hC : C ∈ N) (hW : W ∈ N) (hD : Table Q grid C W D) (hDN : D ∈ N) (hE : Table P grid C W E)
+    (hC : C ∈ N) (hW : W ∈ N) (hD : Table Q natPairs C W D) (hDN : D ∈ N)
+    (hE : Table P natPairs C W E)
     (hEN : E ∈ N) (hp : p ∈ Q.P) (hpN : p ∈ N) (hs : restrict p k ∈ N) (hs' : restrict p k' ∈ N)
     (hr : Reads C P Q k E D (restrict p k) p) :
-    ∃ E' ∈ N, Table P' grid C W E' ∧ Reads C P' Q k' E' D (restrict p k') p ∧
+    ∃ E' ∈ N, Table P' natPairs C W E' ∧ Reads C P' Q k' E' D (restrict p k') p ∧
       Reads C P P' k E E' (restrict p k) (restrict p k') := by
   obtain ⟨E', hE', h1, h2, h3⟩ := exists_divide (hm.trans hk) (hm.trans hk') hkk h₁ h₂
     (hm.trans hC) hD (hm.trans hDN) hE (hm.trans hEN) hp hr
@@ -679,11 +677,11 @@ theorem exists_divide_mem (hm : Model V θ N) (hP : Has N P) (hP' : Has N P') (h
   obtain ⟨hPc, hPo⟩ := hP
   obtain ⟨hPc', hPo'⟩ := hP'
   obtain ⟨hQc, hQo⟩ := hQ
-  have hJ := prod_in hm hPc' (prod_in hm hg hC)
+  have hJ := Model.prod_mem hm hPc' (Model.prod_mem hm hg hC)
   obtain ⟨X, hX, h4, h5, h6⟩ := exists_mem_model hm hJ (R := fun X ↦
-    TableB P'.P P'.le (ZFSet.prod P'.P (ZFSet.prod grid C)) grid C W X ∧
-    ReadsB ZFSet.omega grid C P'.P P'.le Q.P Q.le (resSet P' Q k') X D (restrict p k') p ∧
-    ReadsB ZFSet.omega grid C P.P P.le P'.P P'.le (resSet P P' k) E X (restrict p k)
+    TableB P'.P P'.le (ZFSet.prod P'.P (ZFSet.prod natPairs C)) natPairs C W X ∧
+    ReadsB ZFSet.omega natPairs C P'.P P'.le Q.P Q.le (resSet P' Q k') X D (restrict p k') p ∧
+    ReadsB ZFSet.omega natPairs C P.P P.le P'.P P'.le (resSet P P' k) E X (restrict p k)
       (restrict p k')) (by unfold TableB ReadsB; bdef hne) hE' h1.sub
     ⟨tableB_iff.mpr h1, (readsB_iff h₂).mpr h2, (readsB_iff h₁).mpr h3⟩
   exact ⟨X, hX, tableB_iff.mp h4, (readsB_iff h₂).mp h5, (readsB_iff h₁).mp h6⟩

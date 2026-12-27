@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 public import TopologyByExample.Forcing.Tall.Transfer
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.SplittingCompacta.Cohen
@@ -43,7 +44,7 @@ private theorem countable_filter {A : ZFSet.{u} → Prop}
       ∀ D ∈ K, Q.IsDense D → ∃ p ∈ H, p ∈ D := by
   have hP := Q.P_mem
   have hL := Q.le_mem
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := onto Q hW (hw ZFSet.omega_zero)
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := exists_surjection_map_empty Q hW (hw ZFSet.omega_zero)
     (hasInjectionIn_trans hP omega_mem hW hq (hasInjectionIn_of_subset omega_mem hw))
   have hpf := isFunction_of_isFunc hπf
   have hpp {x} (hx : x ∈ W) : ZFSet.pair x (apply π x) ∈ π :=

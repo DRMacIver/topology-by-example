@@ -96,8 +96,8 @@ theorem famSet_mem (h : ArithModel V θ N) {G : Set (Node × St)} (hG : Ar (real
     (hG.comp h.arithClosed (f := fun p : Node5 ↦ (p.1, (encode p.2.1, p.2.2.1)))
       (Primrec.pair .fst (Primrec.pair (Primrec.encode.comp (Primrec.fst.comp .snd))
         (Primrec.fst.comp (Primrec.snd.comp .snd)))))
-  have h1 := prod_mem_submodel h.model hω hω
-  have := sep_mem_model h.model (prod_mem_submodel h.model hω h1) (R := fun z ↦
+  have h1 := h.model.prod_mem hω hω
+  have := sep_mem_model h.model (h.model.prod_mem hω h1) (R := fun z ↦
     ∃ u ∈ ZFSet.omega.{u}, ∃ y ∈ ZFSet.prod ZFSet.omega ZFSet.omega, z = ZFSet.pair u y ∧
       ∃ a ∈ ZFSet.omega.{u}, ∃ F ∈ ZFSet.omega.{u}, y = ZFSet.pair a F ∧ R u a F F F)
     (by bdef hne [hRd _ _ _ _ _ (.var hne 3) (.var hne 1) (.var hne 0) (.var hne 0) (.var hne 0)])

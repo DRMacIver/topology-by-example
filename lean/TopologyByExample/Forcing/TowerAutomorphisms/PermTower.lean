@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
 import Mathlib.Data.Set.Finite.Lattice
@@ -42,10 +43,6 @@ section Arithmetic
 
 variable {𝒩 : Set (Set ℕ)}
 
-/-- Membership in a set of the family is an arithmetical property. -/
-theorem ar_mem {S : Set ℕ} (hS : S ∈ 𝒩) : Ar 𝒩 fun n : ℕ ↦ n ∈ S := by
-  simpa [Ar] using hS
-
 /-- Arithmetical sets belong to the family. -/
 theorem mem_of_ar {R : ℕ → Prop} (h : Ar 𝒩 R) : {n | R n} ∈ 𝒩 := by
   simpa [Ar] using h
@@ -53,7 +50,7 @@ theorem mem_of_ar {R : ℕ → Prop} (h : Ar 𝒩 R) : {n | R n} ∈ 𝒩 := by
 /-- A relation coded by a set of the family is arithmetical. -/
 theorem ar_pair (hA : ArithClosed 𝒩) {R : ℕ → ℕ → Prop}
     (hR : {n : ℕ | R n.unpair.1 n.unpair.2} ∈ 𝒩) : Ar 𝒩 fun p : ℕ × ℕ ↦ R p.1 p.2 :=
-  ((ar_mem hR).comp hA (f := fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2)
+  ((RandomGuess.ar_mem hR).comp hA (f := fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2)
     (Primrec₂.natPair.comp .fst .snd)).of_iff fun p ↦ by simp
 
 /-- A relation coded by a set of the family, as a property of pairs. -/
@@ -159,7 +156,7 @@ private theorem image_mem (h : PermTower V T f W) (hζ : ζ ∈ T) (hx : x ∈ W
     f ζ '' x ∈ W ζ ∧ f ζ ⁻¹' x ∈ W ζ := by
   have hA := h.arith ζ hζ
   obtain ⟨Q, hQ, hQf⟩ := exists_ar_pair hA (R := fun i j ↦ f ζ i = j) (h.perm_mem ζ hζ)
-  have hx := ar_mem hx
+  have hx := RandomGuess.ar_mem hx
   have h1 : Ar (W ζ) fun y : ℕ ↦ ∃ i : ℕ, i ∈ x ∧ Q (i, y) := by arith hA [hQ, hx]
   have h2 : Ar (W ζ) fun i : ℕ ↦ ∃ y : ℕ, y ∈ x ∧ Q (i, y) := by arith hA [hQ, hx]
   simp only [hQf] at h1 h2

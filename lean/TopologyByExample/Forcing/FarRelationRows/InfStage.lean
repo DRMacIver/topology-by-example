@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.FarRelationRows.ToPoints
 public import TopologyByExample.Forcing.FarRelationRows.Ultra
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 import TopologyByExample.Forcing.NoNewReals.Chain
 
@@ -49,11 +50,11 @@ variable {A B C D H J R a b k y ξ : ZFSet.{u}}
 
 /-- **A criterion for free sequences.** -/
 theorem UltraList.isFreeSequenceOn (L : UltraList V J k) {T : Set ZFSet.{u}} {A B : ZFSet.{u}}
-    (hA : ZFSet.IsFunc (aleph1In V) (reals V) A) (hB : ZFSet.IsFunc (aleph1In V) (reals V) B)
+    (hA : ZFSet.IsFunc (aleph1In V) (realsIn V) A) (hB : ZFSet.IsFunc (aleph1In V) (realsIn V) B)
     (hR : ∀ ξ ∈ aleph1In V, ZFSet.pair (apply A ξ) (apply B ξ) ∈ R)
     (h : ∀ η ∈ aleph1In V, ∃ x ∈ J, ∀ ξ ∈ aleph1In V,
       (ξ ⊆ η → In k x (apply B ξ)) ∧ (η ∈ ξ → In k x (apply A ξ))) :
-    IsFreeSequenceOn T (aleph1In V) (reals V) ZFSet.omega R A B :=
+    IsFreeSequenceOn T (aleph1In V) (realsIn V) ZFSet.omega R A B :=
   isFreeSequenceOn_of_filters hA hB hR fun η hη ↦
     let ⟨x, hx, h⟩ := h η hη
     ⟨In k x, (L.ultra hx omega_reals).resolve_right fun h ↦
@@ -71,13 +72,13 @@ countably many ultrafilters whose closure contains `b`. -/
 private def Settles (V : Set ZFSet.{u}) [TransitiveModel V] (R J k D b : ZFSet.{u}) : Prop :=
   (∀ q ∈ infs V, AlmostSubset q b → ∀ ξ ∈ J, ZFSet.pair ξ q ∈ D → ZFSet.pair ξ b ∉ k) ∨
     ∃ c ∈ V, c ⊆ J ∧ IsCountableIn V c ∧ (∀ ξ ∈ c, ZFSet.pair ξ b ∈ D) ∧
-      ∀ a ∈ infs V, a ⊆ b → ∀ A ∈ reals V, (∀ ξ ∈ c, ZFSet.pair ξ A ∈ k) → ZFSet.pair A a ∉ R
+      ∀ a ∈ infs V, a ⊆ b → ∀ A ∈ realsIn V, (∀ ξ ∈ c, ZFSet.pair ξ A ∈ k) → ZFSet.pair A a ∉ R
 
 private theorem definable_settles (S : FarRel V R) (L : UltraList V J k) (hJ : J ∈ V)
     (hD : D ∈ V) : Definable1 V (Settles V R J k D) := by
   have h1 := S.rel_mem
   have h2 := L.filt_mem
-  have h3 := reals_mem (V := V)
+  have h3 := realsIn_mem (V := V)
   have h4 := infs_mem (V := V)
   have h5 := definable2_almostSubset (M := V)
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
@@ -92,13 +93,13 @@ private noncomputable abbrev below (y : ZFSet.{u}) : ZFSet.{u} := snd (snd y)
 /-- The states of the recursion. -/
 private noncomputable def states (V : Set ZFSet.{u}) [TransitiveModel V] (J : ZFSet.{u}) :
     ZFSet.{u} :=
-  ZFSet.prod (ZFSet.prod (reals V) (infs V)) (ZFSet.prod J (infs V))
+  ZFSet.prod (ZFSet.prod (realsIn V) (infs V)) (ZFSet.prod J (infs V))
 
 private theorem states_mem (hJ : J ∈ V) : states V J ∈ V :=
-  prod_mem (prod_mem reals_mem infs_mem) (prod_mem hJ infs_mem)
+  prod_mem (prod_mem realsIn_mem infs_mem) (prod_mem hJ infs_mem)
 
 private theorem mem_states (h : y ∈ states V J) :
-    left y ∈ reals V ∧ right y ∈ infs V ∧ point y ∈ J ∧ below y ∈ infs V := by
+    left y ∈ realsIn V ∧ right y ∈ infs V ∧ point y ∈ J ∧ below y ∈ infs V := by
   obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp h
   obtain ⟨c, hc, d, hd, rfl⟩ := ZFSet.mem_prod.mp ha
   obtain ⟨e, he, f, hf, rfl⟩ := ZFSet.mem_prod.mp hb
@@ -152,7 +153,7 @@ private theorem exists_settles (S : FarRel V R) (L : UltraList V J k) (hJ : J �
   -- the second clause fails
   have hno₂ {a c} (ha : a ∈ infs V) (hab : AlmostSubset a b) (hc : c ∈ V) (hcJ : c ⊆ J)
       (hcc : IsCountableIn V c) (hcD : ∀ ξ ∈ c, ZFSet.pair ξ a ∈ D) :
-      ∃ a' ∈ infs V, a' ⊆ a ∧ ∃ A ∈ reals V, (∀ ξ ∈ c, ZFSet.pair ξ A ∈ k) ∧
+      ∃ a' ∈ infs V, a' ⊆ a ∧ ∃ A ∈ realsIn V, (∀ ξ ∈ c, ZFSet.pair ξ A ∈ k) ∧
         ZFSet.pair A a' ∈ R := by
     have := hno a ha hab
     unfold Settles at this
@@ -249,11 +250,11 @@ private theorem exists_settles (S : FarRel V R) (L : UltraList V J k) (hJ : J �
     (hstep v hv).2 w hw _ (apply_mem_codomain hff hw') (pair_mem_restrict.mpr
       ⟨pair_apply_mem hfF ((dom_eq_of_isFunc hff).symm ▸ hw'), hw⟩)
   obtain ⟨F₁, hF₁, hFf₁, hFs₁⟩ := exists_selector_of_definable
-    (P := fun v q ↦ q = left (apply f v)) h1 (reals_mem (V := V))
+    (P := fun v q ↦ q = left (apply f v)) h1 (realsIn_mem (V := V))
     (.eq' (.var 1) (defTerm_fst (defTerm_fst (.apply (.const hfV) (.var 0)))))
     fun v hv ↦ ⟨_, (hfm hv).1, rfl⟩
   obtain ⟨F₂, hF₂, hFf₂, hFs₂⟩ := exists_selector_of_definable
-    (P := fun v q ↦ q = right (apply f v)) h1 (reals_mem (V := V))
+    (P := fun v q ↦ q = right (apply f v)) h1 (realsIn_mem (V := V))
     (.eq' (.var 1) (defTerm_snd (defTerm_fst (.apply (.const hfV) (.var 0)))))
     fun v hv ↦ ⟨_, infs_sub (hfm hv).2.1, rfl⟩
   refine hF F₁ hF₁ F₂ hF₂ (L.isFreeSequenceOn hFf₁ hFf₂ (fun ξ hξ ↦ ?_) fun η hη ↦
@@ -310,7 +311,7 @@ variable (M : CTM.{u}) {U : Set ZFSet.{u}} (hU : IsGeneric (infPoset M.carrier) 
 include hU
 
 /-- The extension has the same sets of natural numbers. -/
-theorem reals_infStage : reals (M.extend _ hU).carrier = reals M.carrier :=
+theorem reals_infStage : realsIn (M.extend _ hU).carrier = realsIn M.carrier :=
   countablyClosed_powersetIn_omega_eq M _ infPoset_isCountablyClosed hU
 
 /-- The extension has the same countable ordinals. -/
@@ -325,7 +326,7 @@ theorem exists_close_wide (S : FarRel M.carrier R) (L : UltraList M.carrier J k)
     (hJ : J ∈ M.carrier) (hF : NoFree M.carrier R) (hH : H ∈ (M.extend _ hU).carrier) (hHJ : H ⊆ J)
     (h : ∀ b ∈ U, ∃ ξ ∈ H, In k ξ b) :
     ∃ c ∈ M.carrier, c ⊆ H ∧ IsCountableIn M.carrier c ∧ ∃ b ∈ U, ∀ a ∈ infs M.carrier, a ⊆ b →
-      ∀ A ∈ reals M.carrier, (∀ ξ ∈ c, In k ξ A) → ¬ Far R A a := by
+      ∀ A ∈ realsIn M.carrier, (∀ ξ ∈ c, In k ξ A) → ¬ Far R A a := by
   obtain ⟨D, hD, hDm, hDH⟩ := exists_monotone_relation M _ hU hJ hH
   have hsub {b} (hb : b ∈ U) : b ∈ infs M.carrier := hU.subset hb
   obtain ⟨b, hb, hbD, -⟩ := hU.meets_definable_denseBelow hU.one_mem
@@ -375,7 +376,7 @@ theorem exists_lower_of_countable (hC : C ∈ (M.extend _ hU).carrier) (hCU : �
 /-- **A tower.** Under the continuum hypothesis the generic filter has a decreasing base of length
 `ω₁` which starts with the set of all natural numbers. -/
 theorem exists_tower (hCH : CHIn M.carrier) : ∃ B ∈ (M.extend _ hU).carrier,
-    ZFSet.IsFunc (aleph1In M.carrier) (reals M.carrier) B ∧ apply B ∅ = ZFSet.omega ∧
+    ZFSet.IsFunc (aleph1In M.carrier) (realsIn M.carrier) B ∧ apply B ∅ = ZFSet.omega ∧
       (∀ α ∈ aleph1In M.carrier, apply B α ∈ U) ∧
       (∀ α ∈ aleph1In M.carrier, ∀ β ∈ α, AlmostSubset (apply B α) (apply B β)) ∧
         ∀ b ∈ U, ∃ α ∈ aleph1In M.carrier, AlmostSubset (apply B α) b := by
@@ -385,7 +386,7 @@ theorem exists_tower (hCH : CHIn M.carrier) : ∃ B ∈ (M.extend _ hU).carrier,
   have hO := isOrdinal_aleph1In (M := M.carrier)
   have h11 := aleph1In_infStage M hU
   obtain ⟨e, heM, hef, hes⟩ := hasSurjectionIn_of_hasInjectionIn hiM h1M omega_mem_infs
-    (hasInjectionIn_trans hiM reals_mem h1M (hasInjectionIn_of_subset hiM infs_sub) hCH)
+    (hasInjectionIn_trans hiM realsIn_mem h1M (hasInjectionIn_of_subset hiM infs_sub) hCH)
   have he := hsub heM
   have h1 := hsub h1M
   have hi := hsub hiM
@@ -471,7 +472,7 @@ theorem exists_setting (hCH : CHIn M.carrier) (Q : Points M.carrier) :
   have h1 := aleph1In_infStage M hU
   have hr := reals_infStage M hU
   have hBi {α} (hα : α ∈ aleph1In M.carrier) : apply B α ∈ infs M.carrier := hU.subset (hBU α hα)
-  have hUr {b} (hb : b ∈ U) : b ∈ reals M.carrier := infs_sub (hU.subset hb)
+  have hUr {b} (hb : b ∈ U) : b ∈ realsIn M.carrier := infs_sub (hU.subset hb)
   have L' := L.mono hsub hr
   rw [← h1] at L'
   have T : Setting (M.extend _ hU).carrier Q.R Q.tab B := { S.mono_model hsub hr, L' with
@@ -486,7 +487,7 @@ theorem exists_setting (hCH : CHIn M.carrier) (Q : Points M.carrier) :
   · rw [h1] at hξ
     obtain ⟨X, -, b, -, hXf, -, h⟩ := Q.family.exists_nbhds hU
     obtain ⟨⟨F, hF, h2⟩, hb, h4⟩ := h ξ hξ
-    have hX : apply X ξ ∈ reals M.carrier := apply_mem_codomain hXf hξ
+    have hX : apply X ξ ∈ realsIn M.carrier := apply_mem_codomain hXf hξ
     obtain ⟨γ, hγ, h5⟩ := hBb _ hb
     have hbr := hr.symm ▸ hUr hb
     refine ⟨co (apply X ξ), hr.symm ▸ co_mem hX,

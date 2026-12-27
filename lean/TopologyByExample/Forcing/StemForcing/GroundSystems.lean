@@ -54,7 +54,7 @@ theorem oneStepR_baseSystem (hB : IsBase M.carrier ι r U) (hMN : M.carrier ⊆ 
     simp only [h]
     arith hA [hU, Primrec₂.natPair]
   have hs : Ar (reals M.carrier) fun p : ℕ × ℕ ↦ p.2 ∈ slalom (U δ) p.1 := by
-    simp only [slalom, slot, row, Set.mem_ofPred_eq]
+    simp only [slalom, row, row, Set.mem_ofPred_eq]
     arith hA [hU, Primrec₂.natPair]
   rw [he] at hI' hJ ⊢
   exact oneStepR_stemmed hS hst hI' (hMN (pointCode_mem hA hp hs)) hJ hz

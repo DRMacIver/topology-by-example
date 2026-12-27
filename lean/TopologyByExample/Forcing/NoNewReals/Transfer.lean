@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Data.Rat.Floor
+public import TopologyByExample.Forcing.Logic.Assignments
 public import TopologyByExample.Forcing.PPoint.LimitMaster
-public import TopologyByExample.Forcing.TreePoset.Model
+public import TopologyByExample.Forcing.Submodels.CountableModel
 public import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.Cardinals.PowersUnderCH
 import TopologyByExample.Forcing.Combinatorics.ClosingChain
@@ -59,13 +60,6 @@ namespace TopologyByExample.Forcing.NoNewReals
 open TransitiveModel PPointLimit TreePoset
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G G' : Set ZFSet.{u}} {θ K : ZFSet.{u}}
-
-private theorem envOfList_property {R : ZFSet.{u} → Prop} {l : List ZFSet.{u}}
-    (hl : ∀ x ∈ l, R x) (h0 : R ∅) (i : ℕ) : R (envOfList l i) := by
-  unfold envOfList
-  by_cases hi : i < l.length
-  · simp only [List.getD, hi, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hi)]
-  · simpa only [List.getD, List.getElem?_eq_none (Nat.le_of_not_lt hi), Option.getD_none] using h0
 
 /-- **Transfer.** Generic filters with a common element in each dense set of the submodel `K` give
 the names in `K` the same bounded properties. -/

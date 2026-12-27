@@ -88,12 +88,12 @@ theorem exists_qSet_mathias_compactDenseSystem (sh : Bool) :
     exact (hfree β hβ (hBe.even β he hβ)).trans (.mix_left _ he)
   have hmath := (hBe.cofinally hfree).2
   have hcoh : Cofinally (withAvoid hB hb R) AddsCohen := fun α hα ↦ by
-    obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := exists_limit h1 hα
+    obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := Reaching.exists_limit h1 hα
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((hlim hβ hβl).trans (.mix_left _ hβT)).stage
       (Φ := AddsCohen) (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsCohen_cohenBounded hN) hβ hK⟩
   have hother (Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop) (h : Supplies X Φ) :
       Cofinally (withAvoid hB hb R) Φ := fun α hα ↦ by
-    obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := exists_limit h2 hα
+    obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := Reaching.exists_limit h2 hα
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((hlim hβ hβl).trans
       (.mix_right _ (ZFSet.mem_sdiff.mp hβT).2)).stage h hβ hK⟩
   obtain ⟨G, hG, -⟩ := exists_generic M

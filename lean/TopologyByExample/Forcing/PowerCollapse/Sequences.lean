@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.Definability.Choice
@@ -94,12 +95,6 @@ private theorem surj_ran {N : Set ZFSet.{u}} {a b f : ZFSet.{u}} (hf : f ∈ N)
   · obtain ⟨x, h⟩ := mem_ran.mp hy
     exact ⟨x, (ZFSet.pair_mem_prod.mp (hfb.1 h)).1, h⟩
 
-theorem small_of_countable {N : Set ZFSet.{u}} [TransitiveModel N] {a : ZFSet.{u}}
-    (ha : a ∈ N) (hc : IsCountableIn N a) :
-    HasInjectionIn N a (aleph1In N) :=
-  hasInjectionIn_trans ha omega_mem aleph1In_mem hc
-    (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
-
 theorem hasInjectionIn_omega_aleph1In {N : Set ZFSet.{u}} [TransitiveModel N] :
     HasInjectionIn N ZFSet.omega.{u} (aleph1In N) :=
   hasInjectionIn_of_subset omega_mem omega_subset_aleph1In
@@ -181,7 +176,7 @@ theorem func_mem (ha : a ∈ M) (hs : HasInjectionIn N a (aleph1In N)) (hZ : Z �
 there. -/
 theorem countable_mem (hY : Y ∈ N) (hZ : Z ∈ M) (hYZ : Y ⊆ Z) (hc : IsCountableIn N Y) :
     Y ∈ M ∧ IsCountableIn M Y := by
-  have hs := small_of_countable hY hc
+  have hs := smallIn_of_isCountableIn hY hc
   have hYM := (h.small_mem hY hZ hYZ hs).1
   exact ⟨hYM, h.inj_down' hYM omega_mem (h.aleph1In_eq ▸ hs) hc⟩
 
@@ -223,7 +218,7 @@ theorem cantorRealsIn_eq : cantorRealsIn N = cantorRealsIn M :=
   h.funsIn_eq omega_mem hasInjectionIn_omega_aleph1In (trans omega_mem (zfNat_mem_omega 2))
 
 private theorem powersetIn_binSeqs_eq : powersetIn N rndBinSeqs = powersetIn M rndBinSeqs :=
-  h.powersetIn_eq rndBinSeqs_mem (small_of_countable rndBinSeqs_mem isCountableIn_rndBinSeqs)
+  h.powersetIn_eq rndBinSeqs_mem (smallIn_of_isCountableIn rndBinSeqs_mem isCountableIn_rndBinSeqs)
 
 theorem small_up (hs : HasInjectionIn M a (aleph1In M)) :
     HasInjectionIn N a (aleph1In N) :=
@@ -324,7 +319,7 @@ theorem existsBinarySouslinTreeIn_iff :
       obtain ⟨α, hα, hf⟩ := hS.1 t ht
       have hα' : α ∈ aleph1In M := h.aleph1In_eq ▸ hα
       have htM := h.func_mem (trans h1 hα')
-        (small_of_countable (trans aleph1In_mem hα) (isCountableIn_of_mem_aleph1In hα)) h2
+        (smallIn_of_isCountableIn (trans aleph1In_mem hα) (isCountableIn_of_mem_aleph1In hα)) h2
         (trans hT ht) hf
       refine (mem_powersetIn (prod_mem h1 h2)).mpr ⟨htM, fun p hp ↦ ?_⟩
       obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)

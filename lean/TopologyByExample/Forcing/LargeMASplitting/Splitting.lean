@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.LargeMASplitting.Preserve
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -16,7 +17,7 @@ We say that `𝔰 ≤ ℵ₂` if there is a splitting family of size at most `�
 `TopologyByExample.Forcing.Examples.LargeMAModel`, which adds Cohen reals at certain stages. If an
 infinite set `x` of the extension is not split by the real added at `ξ`, some condition forces that
 a tail of `x` avoids that real or its complement (`exists_good`). By `narrow` this happens for at
-most `ℵ₁` stages `ξ` for each tail, hence for at most `ℵ₁` stages altogether (`isSmall_tails`).
+most `ℵ₁` stages `ξ` for each tail, hence for at most `ℵ₁` stages altogether (`smallIn_tails`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -41,7 +42,7 @@ namespace LargeMASplitting
 /-- A set that is at least as large as `ℵ₂` has a subset of size exactly `ℵ₂`. -/
 theorem exists_subset_aleph2 {V : Set ZFSet.{u}} [TransitiveModel V] {S : ZFSet.{u}}
     (h : HasInjectionIn V (aleph2In V) S) :
-    ∃ S' ∈ V, S' ⊆ S ∧ ¬ IsSmall V S' ∧ HasInjectionIn V S' (aleph2In V) := by
+    ∃ S' ∈ V, S' ⊆ S ∧ ¬ SmallIn V S' ∧ HasInjectionIn V S' (aleph2In V) := by
   obtain ⟨g, hg, hgf, hgi⟩ := h
   have h2 := aleph2In_mem (M := V)
   have hr := ran_mem hg
@@ -116,7 +117,7 @@ theorem exists_good {G : Set ZFSet.{u}} {α X W ξ : ZFSet.{u}} (hα : IsStage M
 
 /-- Only a small set of indices has a good condition, for one of two relations, for some tail of a
 name. -/
-theorem isSmall_tails {S W W' X T : ZFSet.{u}}
+theorem smallIn_tails {S W W' X T : ZFSet.{u}}
     (hN : Narrow M.carrier book S W (lmaLambda M.carrier)) (hW : W ∈ M.carrier)
     (hN' : Narrow M.carrier book S W' (lmaLambda M.carrier)) (hW' : W' ∈ M.carrier)
     (hX : X ∈ M.carrier) (hT : T ∈ M.carrier) (hTS : T ⊆ S) (hTL : T ⊆ lmaLambda M.carrier)
@@ -130,7 +131,7 @@ theorem isSmall_tails {S W W' X T : ZFSet.{u}}
         (ZFSet.pairSep (fun m t ↦ k ∈ m ∧ ZFSet.pair m t ∈ X) ZFSet.omega
           (fsDomain M.carrier (lmaLambda M.carrier))) W' p ξ)
     (hle : lmaIterLe M.carrier book (lmaLambda M.carrier) ∈ M.carrier) :
-    IsSmall M.carrier T := by
+    SmallIn M.carrier T := by
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hP := fsDomain_mem (M := M.carrier) lmaLambda_mem
@@ -156,7 +157,7 @@ theorem isSmall_tails {S W W' X T : ZFSet.{u}}
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact h
     · exact fun h ↦ ZFSet.mem_pairSep.mpr ⟨m, hm, t, ht, rfl, h⟩
-  refine isSmall_of_cover (I := ZFSet.omega.{u}) (R := fun k ξ ↦
+  refine smallIn_of_cover (I := ZFSet.omega.{u}) (R := fun k ξ ↦
     ∃ Z ∈ powersetIn M.carrier (ZFSet.prod ZFSet.omega
         (fsDomain M.carrier (lmaLambda M.carrier))),
       (∀ m ∈ ZFSet.omega.{u}, ∀ t ∈ fsDomain M.carrier (lmaLambda M.carrier),
@@ -166,15 +167,15 @@ theorem isSmall_tails {S W W' X T : ZFSet.{u}}
           (lmaIterLe M.carrier book (lmaLambda M.carrier)) Z W p ξ ∨
         Good (aleph1In M.carrier) (fsDomain M.carrier (lmaLambda M.carrier))
           (lmaIterLe M.carrier book (lmaLambda M.carrier)) Z W' p ξ)
-    hT hw (isSmall_of_countable hw isCountableIn_omega) (by zfdef [hgood, hgood']) (fun ξ hξ ↦ ?_)
-    fun k hk U hU hUT hR ↦ ?_
+    hT hw (smallIn_of_isCountableIn hw isCountableIn_omega) (by zfdef [hgood, hgood'])
+    (fun ξ hξ ↦ ?_) fun k hk U hU hUT hR ↦ ?_
   · obtain ⟨k, hk, p, hp, hg⟩ := h ξ hξ
     exact ⟨k, hk, Y k, (mem_powersetIn hprod).mpr ⟨hY hk, hYs k⟩,
       fun m hm t ht ↦ hYm hm ht, p, hp, hg⟩
   · have hYk := hY hk
     -- the part of `U` with good conditions for one relation
     have part {Q : ZFSet.{u}} (hNQ : Narrow M.carrier book S Q (lmaLambda M.carrier))
-        (hQ : Q ∈ M.carrier) : ∃ T' ∈ M.carrier, IsSmall M.carrier T' ∧
+        (hQ : Q ∈ M.carrier) : ∃ T' ∈ M.carrier, SmallIn M.carrier T' ∧
           ∀ ξ ∈ U, ∀ p ∈ fsDomain M.carrier (lmaLambda M.carrier),
             Good (aleph1In M.carrier) (fsDomain M.carrier (lmaLambda M.carrier))
               (lmaIterLe M.carrier book (lmaLambda M.carrier)) (Y k) Q p ξ → ξ ∈ T' := by
@@ -189,7 +190,7 @@ theorem isSmall_tails {S W W' X T : ZFSet.{u}}
       exact ⟨hTS (hUT hξ), hTL (hUT hξ), hg⟩
     obtain ⟨T₁, hT₁, hs₁, hc₁⟩ := part hN hW
     obtain ⟨T₂, hT₂, hs₂, hc₂⟩ := part hN' hW'
-    refine IsSmall.union hU hT₁ hT₂ hs₁ hs₂ fun ξ hξ ↦ ?_
+    refine smallIn_of_cover_two hU hT₁ hT₂ hs₁ hs₂ fun ξ hξ ↦ ?_
     obtain ⟨Z, hZ, he, p, hp, hg⟩ := hR ξ hξ
     have hZs := ((mem_powersetIn hprod).mp hZ).2
     obtain rfl : Z = Y k := by

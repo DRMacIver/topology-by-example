@@ -63,7 +63,7 @@ theorem named_combine {B : Type u} [CompleteBooleanAlgebra B]
     {c : Point B → ℕ → Code} (h : ∀ i, Named fun w => c w i) :
     Named fun w => combine (c w) :=
   fun n s => Represented.all fun i => (Represented.const (i ≤ n)).imp
-    (Represented.ex fun t => (Represented.const (t <+: s)).conj (h i n t))
+    (Represented.some fun t => (Represented.const (t <+: s)).conj (h i n t))
 
 end Code
 

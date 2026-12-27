@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
+public import TopologyByExample.Forcing.GradedFull.ListStages
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
 public import TopologyByExample.Forcing.HitSystems.Steps
 public import TopologyByExample.Forcing.RandomGuess.LastModel
@@ -49,13 +50,6 @@ theorem supplies_smallTree_keepsHit {w : ℕ∞} : Supplies (smallTreeSpec M) (K
     rw [codedAt, ForcingPoset.guarded_of_not hw]
     exact isCountableIn_singleton (empty_mem _)
 
-/-- The iterand destroys the Souslin trees of each preceding extension with the same `ω₁`. -/
-theorem supplies_smallTree_destroys : Supplies (smallTreeSpec M) fun N Q ↦
-    aleph1In N.carrier = aleph1In M.carrier → DestroysSouslinTrees N Q := by
-  refine (supplies_smallTree M).mono fun N Q h hw ↦ ?_
-  rw [h, ← hw, codedAt_aleph1]
-  exact destroysSouslinTrees_codedPoset
-
 /-- If the iterand is used at arbitrarily late stages, then the last model has no Souslin trees. -/
 theorem not_existsBinarySouslinTreeIn_of_smallTree {S : CSIterSpec M (aleph2In M.carrier)}
     (hAll : AllPic S) (hCH : CHIn M.carrier)
@@ -64,7 +58,7 @@ theorem not_existsBinarySouslinTreeIn_of_smallTree {S : CSIterSpec M (aleph2In M
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
   refine hAll.not_existsBinarySouslinTreeIn hCH hG fun α hα ↦ ?_
-  obtain ⟨β, hβ, hαβ, hd⟩ := h _ supplies_smallTree_destroys α hα
+  obtain ⟨β, hβ, hαβ, hd⟩ := h _ GradedFull.supplies_smallTree_destroys α hα
   exact ⟨β, hβ, hαβ, fun hβ K hK ↦
     hd hβ K hK
     (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK)⟩

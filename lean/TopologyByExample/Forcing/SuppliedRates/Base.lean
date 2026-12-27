@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.Ground
 public import TopologyByExample.Forcing.TestSystems.Supply
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # Good submodels for tests with values at all stages of an iteration
@@ -57,7 +57,7 @@ private theorem uar_bad : UAr V fun _ U (n : ℕ) ↦
     simp only [Pre, row, Set.mem_ofPred_eq]
     uarith [hp]
   have hslot : UAr V fun _ U (p : ℕ × ℕ) ↦ p.2 ∈ slalom U p.1 := by
-    simp only [slalom, slot, row, Set.mem_ofPred_eq]
+    simp only [slalom, row, row, Set.mem_ofPred_eq]
     uarith [hp]
   obtain ⟨Q, hQ, h⟩ : ∃ Q : Set ℕ → Set ℕ → Str → Prop, UAr V Q ∧
     ∀ G U s, s = seg (ptY U) s.length ↔ Q G U s := ⟨_, hpre, fun _ _ _ ↦ pre_iff.symm⟩

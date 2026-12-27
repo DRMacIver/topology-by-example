@@ -91,21 +91,6 @@ private theorem linkedPoset_of_countable {M N : Set ZFSet.{u}} [TransitiveModel 
   · obtain rfl := hci.2 q hpq.mem_right r hr n hn hqn hrn
     exact ⟨p, hpq.mem_left, Q.le_refl p hpq.mem_left, hpq⟩
 
-/-- A Souslin tree settles countably many questions. -/
-theorem settlingPoset_souslinTree {N : Set ZFSet.{u}} [TransitiveModel N] {T I : ZFSet.{u}}
-    (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) (hI : I ∈ N) (hc : IsCountableIn N I) :
-    SettlingPoset I (souslinTreePoset T hTN hT) := by
-  intro E hE hm p hp
-  have hle (s t : ZFSet.{u}) := souslinTreePoset_le_iff hTN hT (s := s) (t := t)
-  have hP : Definable2 N (fun i x ↦ ZFSet.pair x i ∈ E) :=
-    ((PureDelta0.pair_mem 1 0 2).toDefinable2 (M := N) [E] (by simp [hE])).of_iff
-      fun _ _ ↦ Iff.rfl
-  obtain ⟨x, hx, hpx, h⟩ := hT.exists_settling hTN hI hc hP
-    (fun i hi y hy z hz hyz h ↦ hm z y ((hle z y).mpr ⟨hz, hy, hyz⟩) i hi h) hp
-  refine ⟨x, (hle x p).mpr ⟨hx, hp, hpx⟩, fun i hi ↦ (h i hi).imp id fun h r hr ↦ ?_⟩
-  obtain ⟨hr, -, hxr⟩ := (hle r x).mp hr
-  exact h r hr hxr
-
 /-- The forcing axiom of the last model, for families of dense sets. -/
 theorem exists_filter_dense {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I : ZFSet.{u}}
     {s : Prop} (hr : B.Ready d I s) {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)

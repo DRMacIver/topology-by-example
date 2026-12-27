@@ -157,7 +157,7 @@ theorem IsTame.existsQSetIn (hT : IsTame T) {x i : ZFSet.{u}} (hx : Codes M.carr
     refine ZFSet.mem_sep.trans ⟨fun ⟨_, y, hy, hp⟩ ↦ ?_, fun h ↦
       ⟨hξ, _, h, pair_apply_mem_of_isFunc hx.func hξ⟩⟩
     rwa [apply_eq_of_mem hxF hp]
-  obtain ⟨E, hE, ⟨hE0, hE1⟩, α, hα, hEX⟩ := exists_taskName (hAll.aleph2CC hCH)
+  obtain ⟨E, hE, ⟨hE0, hE1⟩, α, hα, hEX⟩ := exists_smallName_of_small (hAll.aleph2CC hCH)
     (hT.small_withAvoid hB hb hCH) hG h1M (fun ξ hξ ↦ ordinal_mem_heredCardLtIn h2
       isCardinalIn_aleph2In (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hξ))
     (hasInjectionIn_of_subset h1M fun _ h ↦ h) hX

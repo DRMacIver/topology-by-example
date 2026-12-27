@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Uniform.Bounded
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # Choosing a trace in the next model
@@ -66,25 +67,15 @@ theorem bounds_mem (hf : f ∈ N) : CaptureNoNew.bounds Q f ∈ N :=
 
 end Equipped
 
-/-- Compatibility expressed through carrier and relation. -/
-def Compatible (B L p q : ZFSet.{u}) :=
-  ∃ r ∈ B, ZFSet.pair r p ∈ L ∧ ZFSet.pair r q ∈ L
-
-/-- A bounded compatibility test. -/
-theorem pure_compatible (B L p q : ℕ) :
-    PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ Compatible (ρ B) (ρ L) (ρ p) (ρ q) :=
-  .bex B ((PureDelta0.pair_mem 0 (p + 1) (L + 1)).and
-    (PureDelta0.pair_mem 0 (q + 1) (L + 1)))
-
 /-- The reduction test with explicit parameters. -/
 def Reduction (B L Y J p q : ZFSet.{u}) :=
-  ∀ r ∈ B, ZFSet.pair r p ∈ L → Compatible Y J r q
+  ∀ r ∈ B, ZFSet.pair r p ∈ L → Meets Y J r q
 
 /-- Reductions are bounded. -/
 theorem pure_reduction (B L Y J p q : ℕ) :
     PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ Reduction (ρ B) (ρ L) (ρ Y) (ρ J) (ρ p) (ρ q) :=
   .ball B ((PureDelta0.pair_mem 0 (p + 1) (L + 1)).imp
-    (pure_compatible (Y + 1) (J + 1) 0 (q + 1)))
+    (pureDelta0_meets (Y + 1) (J + 1) 0 (q + 1)))
 
 /-- Any specified shadow belongs to an elementary model containing its parameters. -/
 theorem Equipped.shadow_mem (h : Equipped P Q θ N) (hq : q ∈ N) : CaptureCuts.shadow P Q q ∈ N := by

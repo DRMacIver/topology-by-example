@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerQSet.Slim
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Keep
+public import TopologyByExample.Forcing.Poset.Meets
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.OstaszewskiPreservation.Antichain
 import TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook
@@ -34,7 +35,7 @@ open TransitiveModel CanjarIteration Runs
 /-- There is no bad sequence in `N` for the relation `X` on `W`. -/
 @[expose] def NoBad (N : Set ZFSet.{u}) (T X W : ZFSet.{u}) : Prop :=
   ∀ ρ ∈ N, ∀ υ ∈ N, ZFSet.IsFunc W W ρ →
-    ¬ IsBad W T υ fun c c' ↦ Meet W X (apply ρ c) (apply ρ c')
+    ¬ IsBad W T υ fun c c' ↦ Meets W X (apply ρ c) (apply ρ c')
 
 private def SlimKeepsRaw (N : Set ZFSet.{u}) (σ : ℕ → ZFSet.{u}) : Prop :=
   ∃ x y, σ 2 = ZFSet.pair x y ∧ Avoid.SlimIf True N σ ∧

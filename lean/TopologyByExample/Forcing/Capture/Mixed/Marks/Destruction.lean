@@ -86,7 +86,7 @@ theorem Sound.destroys (hs : Sound P A) (hg : IsGeneric (poset P hs.mem) G)
   intro hT
   obtain ⟨B, hb, hbt, ha, hu⟩ := hs.antichain hg ht
   have hd : Definable2 W fun x α ↦ dom x = α := by zfdef
-  obtain ⟨α, hα, h⟩ := CaptureVertices.bound_requests (hw hb)
+  obtain ⟨α, hα, h⟩ := exists_countable_bound (hw hb)
     (hT.2.2.2.2.2 _ (hw hb) hbt ha) hd fun x hx ↦ ⟨_, hT.isOrdinal_dom (hbt hx), rfl⟩
   obtain ⟨x, hx, he⟩ := hu _ (h₁ ▸ hα)
   obtain ⟨_, hγ, rfl⟩ := h _ hx

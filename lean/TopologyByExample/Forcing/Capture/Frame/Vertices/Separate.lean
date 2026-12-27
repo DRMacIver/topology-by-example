@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Mixed
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Separating finitely many perfect trees
@@ -46,7 +47,7 @@ theorem node_length (ht : IsSacksTree V T) (hn : n ∈ ZFSet.omega) :
 omit [TransitiveModel V] in
 private theorem apart_cones (hS : IsSacksTree V S) (hT : IsSacksTree V T)
     (hs : s ∈ S) (ht : t ∈ T) (he : dom s = dom t) (hne : s ≠ t) :
-    Apart (dom s) (sacksSubtree S s) (sacksSubtree T t) := by
+    Apart (dom s) (subtreeAt S s) (subtreeAt T t) := by
   have hs' := hS.subset_finSeqs hs
   have ht' := hT.subset_finSeqs ht
   have hst : ¬ s ⊆ t := fun h ↦ hne (finSeqs_eq_of_subset_dom_eq hs' ht' h he)
@@ -80,8 +81,8 @@ theorem Forest.separate (hJ : Forest V J) (hs : S ∈ J) (ht : T ∈ J) :
     exact ⟨_, h₀, he.symm, h⟩
   obtain ⟨s, hsv, hs', hne⟩ := hx
   obtain ⟨k, hk⟩ := mem_omega_iff.mp (finSeqs_dom_mem_omega (hS.subset_finSeqs hsv))
-  exact ⟨_, hJ.cone _ hs _ hsv, _, hJ.cone _ ht _ htv, laverSubtree_subset _ _,
-    laverSubtree_subset _ _, k, hk ▸ apart_cones hS hT hsv htv hs' hne⟩
+  exact ⟨_, hJ.cone _ hs _ hsv, _, hJ.cone _ ht _ htv, subtreeAt_subset,
+    subtreeAt_subset, k, hk ▸ apart_cones hS hT hsv htv hs' hne⟩
 
 private theorem separate_pairs (hJ : Forest V J) {f : Fin m → ZFSet.{u}} (hf : ∀ i, f i ∈ J)
     {H : Set (Fin m × Fin m)} (hH : H.Finite) (hne : ∀ a ∈ H, a.1 ≠ a.2) :

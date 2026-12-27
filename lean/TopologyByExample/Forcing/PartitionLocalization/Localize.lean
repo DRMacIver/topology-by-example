@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CreatureQSet.Localize
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionLocalization.Homogeneous
 public import TopologyByExample.Forcing.PartitionLocalization.Model
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Localization for the poset of fat trees
@@ -51,14 +52,14 @@ private theorem decides_of_level' (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p
     (hEF : ∀ s a, ZFSet.pair s a ∈ E → a ∈ F) (hFX : F ⊆ ZFSet.prod ZFSet.omega X)
     (hsat : Saturated (fatPoset D hMV) X E) (hq : IsFat D V q)
     {x : ZFSet.{u}} (ht : t ∈ q) {i L : ℕ} (hx : x ∈ X) (hl : lh t ≤ L)
-    (h : ∀ v ∈ q, lh v = L → t ⊆ v → ZFSet.pair (cone q v) (ZFSet.pair (zfNat i) x) ∈ E) :
-    ZFSet.pair (cone q t) (ZFSet.pair (zfNat i) x) ∈ E := by
+    (h : ∀ v ∈ q, lh v = L → t ⊆ v → ZFSet.pair (subtreeAt q v) (ZFSet.pair (zfNat i) x) ∈ E) :
+    ZFSet.pair (subtreeAt q t) (ZFSet.pair (zfNat i) x) ∈ E := by
   refine hsat _ ((mem_fats hMV).mpr (hq.cone ht)) _ (zfNat_mem_omega i) x hx fun r hr ↦ ?_
   obtain ⟨hr, -, hrq⟩ := (fatPoset_le hMV).mp hr
   obtain ⟨v, hvr, -, hvl⟩ := hr.tree.exists_above hr.tree.ne (n := L) (by rw [lh_empty]; omega)
-  refine ⟨cone r v, (fatPoset_le hMV).mpr ⟨hr.cone hvr, hr, fun _ h ↦ cone_sub h⟩, ?_⟩
-  exact table_down hMV hE hEF hFX (hr.cone hvr) (cone_mono fun _ h ↦ cone_sub (hrq h))
-    (h v (cone_sub (hrq hvr)) hvl (hq.tree.sub_of_cone ht (hrq hvr) (by omega)))
+  refine ⟨subtreeAt r v, (fatPoset_le hMV).mpr ⟨hr.cone hvr, hr, fun _ h ↦ subtreeAt_subset h⟩, ?_⟩
+  exact table_down hMV hE hEF hFX (hr.cone hvr) (subtreeAt_mono fun _ h ↦ subtreeAt_subset (hrq h))
+    (h v (subtreeAt_subset (hrq hvr)) hvl (hq.tree.sub_of_cone ht (hrq hvr) (by omega)))
 
 /-- A pass of the homogenisation, for the values of a function with a saturated table. -/
 private theorem exists_pass_table' (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) r X E)
@@ -70,13 +71,13 @@ private theorem exists_pass_table' (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) 
     ∃ q, IsFat D V q ∧ q ⊆ p ∧ (∀ t ∈ q, s 0 ≤ lh t → Spl D n₀ q t) ∧
       ∀ n, ∀ t ∈ q, s n ≤ lh t → lh t < s (n + 1) → ∀ i < lh t,
         (∀ v ∈ p, lh v = s (n + 1) →
-          ∃ x, ZFSet.pair (cone p v) (ZFSet.pair (zfNat i) x) ∈ E) →
-        ∃ x, ZFSet.pair (cone q t) (ZFSet.pair (zfNat i) x) ∈ E := by
+          ∃ x, ZFSet.pair (subtreeAt p v) (ZFSet.pair (zfNat i) x) ∈ E) →
+        ∃ x, ZFSet.pair (subtreeAt q t) (ZFSet.pair (zfNat i) x) ∈ E := by
   have hEV := hE.mem
   have hX := hE.set
   have hpV := hp.mem
-  let U := ZFSet.pairSep (fun v a ↦ ZFSet.pair (cone p v) a ∈ E) p (ZFSet.prod ZFSet.omega X)
-  have hU {v a : ZFSet.{u}} : ZFSet.pair v a ∈ U ↔ v ∈ p ∧ ZFSet.pair (cone p v) a ∈ E := by
+  let U := ZFSet.pairSep (fun v a ↦ ZFSet.pair (subtreeAt p v) a ∈ E) p (ZFSet.prod ZFSet.omega X)
+  have hU {v a : ZFSet.{u}} : ZFSet.pair v a ∈ U ↔ v ∈ p ∧ ZFSet.pair (subtreeAt p v) a ∈ E := by
     refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨h1, h2⟩ ↦ ⟨v, h1, a, hFX (hEF _ _ h2), rfl, h2⟩⟩
     rintro ⟨_, h1, _, -, he, h2⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -84,7 +85,7 @@ private theorem exists_pass_table' (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) 
   have hUV : U ∈ V := by
     refine pairSep_mem ?_ hpV (prod_mem omega_mem hX)
     zfdef
-    exact .cone (.const hpV) (.var _)
+    exact .subtreeAt (.const hpV) (.var _)
   obtain ⟨q, hq, hqp, hqb, h⟩ := hp.exists_pass hMV hX hUV hσ hs
     (fun v i x h ↦ hEF _ _ (hU.mp h).2) hF hF0
     (fun i x hx ↦ (ZFSet.pair_mem_prod.mp (hFX hx)).2) hC hn₀ hbig
@@ -94,7 +95,7 @@ private theorem exists_pass_table' (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) 
   obtain ⟨v, hvq, htv, hvl⟩ := hq.tree.exists_above ht h2.le
   have hxX := (ZFSet.pair_mem_prod.mp (hFX (hEF _ _ (hU.mp (hx v hvq hvl htv)).2))).2
   exact ⟨x, decides_of_level' hMV hE hEF hFX hsat hq ht hxX h2.le fun v hv hvl htv ↦
-    table_down hMV hE hEF hFX (hq.cone hv) (cone_mono hqp) (hU.mp (hx v hv hvl htv)).2⟩
+    table_down hMV hE hEF hFX (hq.cone hv) (subtreeAt_mono hqp) (hU.mp (hx v hv hvl htv)).2⟩
 
 /-- Below a condition there is one all of whose late nodes decide the values of a function with
 index less than their length. -/
@@ -104,7 +105,7 @@ private theorem exists_uniform_cond' (hMV : M ⊆ V) (hE : Table (fatPoset D hMV
     (hF : ∀ i, (slice F i).encard ≤ b i)
     (hC : ∀ᶠ j in Filter.atTop, ∏ i ∈ Finset.range j, b i ≤ Num.C j) :
     ∃ q, IsFat D V q ∧ q ⊆ p ∧ ∃ k, ∀ t ∈ q, k ≤ lh t → ∀ i < lh t,
-      ∃ x, ZFSet.pair (cone q t) (ZFSet.pair (zfNat i) x) ∈ E := by
+      ∃ x, ZFSet.pair (subtreeAt q t) (ZFSet.pair (zfNat i) x) ∈ E := by
   have hEX (s n x) (h : ZFSet.pair s (ZFSet.pair n x) ∈ E) : x ∈ X := (hE.sub _ _ _ h).2.2
   have hF0 (i : ℕ) : (slice F i).Nonempty := by
     obtain ⟨_, -, x, hx⟩ := hE.dense _ (zfNat_mem_omega i) p (.refl ((mem_fats hMV).mpr hp))
@@ -154,13 +155,13 @@ private theorem exists_slim' (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E)
   have hmV := zfNat_mem (M := V) m
   let S := ZFSet.pairSep (fun i x ↦ ∃ t ∈ q, t₀ ⊆ t ∧
     ((i ∈ zfNat m ∧ dom t = zfNat m) ∨ (zfNat m ⊆ i ∧ dom t = insert i i)) ∧
-      ZFSet.pair (cone q t) (ZFSet.pair i x) ∈ E) ZFSet.omega X
+      ZFSet.pair (subtreeAt q t) (ZFSet.pair i x) ∈ E) ZFSet.omega X
   have hSV : S ∈ V := by
     refine pairSep_mem ?_ hω hX
     zfdef
-    exact .cone (.const hqV) (.var _)
+    exact .subtreeAt (.const hqV) (.var _)
   have hS {i : ℕ} {x : ZFSet.{u}} : ZFSet.pair (zfNat i) x ∈ S ↔ ∃ t ∈ q, t₀ ⊆ t ∧
-      lh t = max m (i + 1) ∧ ZFSet.pair (cone q t) (ZFSet.pair (zfNat i) x) ∈ E := by
+      lh t = max m (i + 1) ∧ ZFSet.pair (subtreeAt q t) (ZFSet.pair (zfNat i) x) ∈ E := by
     have hd {t : ZFSet.{u}} (ht : t ∈ q) : ((zfNat i ∈ zfNat.{u} m ∧ dom t = zfNat m) ∨
         (zfNat.{u} m ⊆ zfNat i ∧ dom t = insert (zfNat i) (zfNat i))) ↔ lh t = max m (i + 1) := by
       rw [dom_eq (hq.tree.seq ht), show insert (zfNat.{u} i) (zfNat i) = zfNat (i + 1) from rfl,
@@ -171,7 +172,8 @@ private theorem exists_slim' (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E)
     rintro ⟨_, -, _, -, he, t, h1, h2, h3, h4⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨t, h1, h2, (hd h1).mp h3, h4⟩
-  refine ⟨cone q t₀, (fatPoset_le hMV).mpr ⟨hq.cone ht₀, hp, fun _ h ↦ hqp (cone_sub h)⟩, S,
+  refine ⟨subtreeAt q t₀, (fatPoset_le hMV).mpr ⟨hq.cone ht₀, hp, fun _ h ↦
+    hqp (subtreeAt_subset h)⟩, S,
     ⟨hSV, fun z hz ↦ ?_, fun i ↦ ?_⟩, fun n hn s hs ↦ ?_⟩
   · obtain ⟨i, hi, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hi, hx⟩
@@ -192,11 +194,12 @@ private theorem exists_slim' (hMV : M ⊆ V) (hE : Table (fatPoset D hMV) p X E)
     obtain ⟨hsf, -, hsq⟩ := (fatPoset_le hMV).mp hs
     obtain ⟨v, hvs, -, hvl⟩ := hsf.tree.exists_above hsf.tree.ne (n := max m (i + 1))
       (by rw [lh_empty]; omega)
-    have hvq := cone_sub (hsq hvs)
+    have hvq := subtreeAt_subset (hsq hvs)
     obtain ⟨x, hx⟩ := hk v hvq (by omega) i (by omega)
-    refine ⟨cone s v, (fatPoset_le hMV).mpr ⟨hsf.cone hvs, hsf, fun _ h ↦ cone_sub h⟩, x,
+    refine ⟨subtreeAt s v, (fatPoset_le hMV).mpr ⟨hsf.cone hvs, hsf, fun _ h ↦ subtreeAt_subset h⟩,
+      x,
       hE.down _ _ _ _ hx ((fatPoset_le hMV).mpr ⟨hsf.cone hvs, hq.cone hvq,
-        cone_mono fun _ h ↦ cone_sub (hsq h)⟩),
+        subtreeAt_mono fun _ h ↦ subtreeAt_subset (hsq h)⟩),
       hS.mpr ⟨v, hvq, hq.tree.sub_of_cone ht₀ (hsq hvs) (by omega), hvl, hx⟩⟩
 
 end

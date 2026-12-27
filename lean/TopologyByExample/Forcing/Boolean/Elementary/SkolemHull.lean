@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Submodels.SkolemHull
 import TopologyByExample.Forcing.FormulaMeta.Tactic
 
@@ -54,45 +55,6 @@ theorem pureDelta0_toDefParams {V : Set ZFSet.{u}} [TransitiveModel V] (k : ℕ)
   exact (hφ V (fun _ _ hu hv ↦ trans hu hv) (fun i ↦ if i < k then ρ i else ps (i - k))
     fun i ↦ by split_ifs <;> [exact hρ _; exact hps _]).symm
 
-private theorem size_prod_aleph1 {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}}
-    (ha : a ∈ V) (hb : b ∈ V)
-    (h1 : HasInjectionIn V a (aleph1In V)) (h2 : HasInjectionIn V b (aleph1In V)) :
-    HasInjectionIn V (ZFSet.prod a b) (aleph1In V) := by
-  let a₁ := aleph1In V; have ha₁ : a₁ ∈ V := aleph1In_mem
-  obtain ⟨f, hfM, hf⟩ := h1; obtain ⟨g, hgM, hg⟩ := h2
-  let h := ZFSet.sep (fun pr ↦ ∃ x ∈ a, ∃ y ∈ b, ∃ u ∈ a₁, ∃ v ∈ a₁,
-      pr = ZFSet.pair (ZFSet.pair x y) (ZFSet.pair u v) ∧
-      ZFSet.pair x u ∈ f ∧ ZFSet.pair y v ∈ g)
-    (ZFSet.prod (ZFSet.prod a b) (ZFSet.prod a₁ a₁))
-  have hhM : h ∈ V := by
-    have hD : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-        ∃ x ∈ ρ 1, ∃ y ∈ ρ 2, ∃ u ∈ ρ 3, ∃ v ∈ ρ 3,
-          ρ 0 = ZFSet.pair (ZFSet.pair x y) (ZFSet.pair u v) ∧
-          ZFSet.pair x u ∈ ρ 4 ∧ ZFSet.pair y v ∈ ρ 5 := by
-      pure_delta0
-    exact sep_mem_of_definable ((pureDelta0_toDefParams 1 hD [a, b, a₁, f, g] (by
-      simp [ha, hb, ha₁, hfM, hgM])).of_iff fun _ _ ↦ by
-      simp) (prod_mem (prod_mem ha hb) (prod_mem ha₁ ha₁))
-  have hAB : HasInjectionIn V (ZFSet.prod a b) (ZFSet.prod a₁ a₁) := by
-    refine ⟨h, hhM, ⟨ZFSet.sep_subset, fun xy hxy ↦ ?_⟩, fun p1 hp1 p2 hp2 uv _ h1 h2 ↦ ?_⟩
-    · obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hxy
-      obtain ⟨u, hxu, huU⟩ := hf.1.2 x hx; obtain ⟨v, hyv, hvU⟩ := hg.1.2 y hy
-      have hu : u ∈ a₁ := (ZFSet.pair_mem_prod.mp (hf.1.1 hxu)).2
-      have hv : v ∈ a₁ := (ZFSet.pair_mem_prod.mp (hg.1.1 hyv)).2
-      refine ⟨ZFSet.pair u v, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
-        ⟨hxy, ZFSet.pair_mem_prod.mpr ⟨hu, hv⟩⟩, x, hx, y, hy, u, hu, v, hv, rfl, hxu, hyv⟩,
-        fun uv' h' ↦ ?_⟩
-      obtain ⟨_, _, _, _, _, u', _, v', _, e, hxu', hyv'⟩ := ZFSet.mem_sep.mp h'
-      obtain ⟨e1, e2⟩ := ZFSet.pair_inj.mp e; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e1
-      rw [e2, huU u' hxu', hvU v' hyv']
-    · obtain ⟨_, x1, hx1, y1, hy1, u1, hu1, v1, hv1, e1, hxu1, hyv1⟩ := ZFSet.mem_sep.mp h1
-      obtain ⟨_, x2, hx2, y2, hy2, u2, _, v2, _, e2, hxu2, hyv2⟩ := ZFSet.mem_sep.mp h2
-      obtain ⟨e1a, e1b⟩ := ZFSet.pair_inj.mp e1; obtain ⟨e2a, e2b⟩ := ZFSet.pair_inj.mp e2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (e1b.symm.trans e2b)
-      rw [e1a, e2a, hf.2 x1 hx1 x2 hx2 u1 hu1 hxu1 hxu2, hg.2 y1 hy1 y2 hy2 v1 hv1 hyv1 hyv2]
-  exact hasInjectionIn_trans (prod_mem ha hb) (prod_mem ha₁ ha₁) ha₁ hAB
-    (hasInjectionIn_card_prod_self ha₁ isCardinalIn_aleph1In omega_subset_aleph1In)
-
 private def SkolemWit (A R F S Y C w x : ZFSet.{u}) : Prop :=
   ∃ c ∈ C, ∃ s ∈ F, (∀ p ∈ s, ∃ j v, p = ZFSet.pair j v ∧ v ∈ Y) ∧
     (∃ s' ∈ F, IsConsFinSeq w A x s s' ∧ ZFSet.pair c s' ∈ S) ∧
@@ -120,7 +82,7 @@ private theorem size_aleph1_skolemStep {V : Set ZFSet.{u}} [TransitiveModel V]
         (finSeqs_mem_of_mem ha₁))
   let D := ZFSet.prod codedFormulas.{u} (finSeqs Y)
   have hDM : D ∈ V := prod_mem hCM hFYM
-  have hDsz : HasInjectionIn V D a₁ := size_prod_aleph1 hCM hFYM
+  have hDsz : HasInjectionIn V D a₁ := smallIn_prod hCM hFYM
     (hasInjectionIn_trans hCM hW ha₁ isCountableIn_codedFormulas
       (hasInjectionIn_of_subset hW omega_subset_aleph1In)) hFYsz
   let Z := ZFSet.sep (SkolemWit A R (finSeqs A) (satRel A) Y codedFormulas.{u} ZFSet.omega.{u}) A

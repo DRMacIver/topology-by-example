@@ -195,11 +195,6 @@ private theorem rel_def (hB : B ∈ M.carrier) (hΦ : Φ ∈ M.carrier) :
   unfold Rel
   zfdef [h1, h2]
 
-private theorem check_inj {o x y : ZFSet.{u}} (h : check o x = check o y) : x = y := by
-  have h1 := val_check (G := ({o} : Set ZFSet.{u})) (Set.mem_singleton o) x
-  rw [h, val_check (Set.mem_singleton o)] at h1
-  exact h1.symm
-
 private theorem exists_name (hB : B ∈ M.carrier) (hΦ : Φ ∈ M.carrier) :
     ∃ ν ∈ M.carrier, IsName (P S hs).P ν ∧ ∀ A, IsGeneric (P S hs) A → ∀ p, p ∈ val A ν ↔
       p ∈ (P S hs).P ∧ ∃ q ∈ A, Rel S hs B Φ p q := by

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Definable
 public import TopologyByExample.Forcing.Capture.Frame.Formula.Terms
 public import TopologyByExample.Forcing.Iteration.UniformForces
+import TopologyByExample.Forcing.FormulaMeta.HTheta
 
 /-!
 # Writing forcing assertions inside another forcing language
@@ -31,12 +32,8 @@ open TransitiveModel
 open CaptureFormula
 
 /-- A name has a set of subnames closed under passing to entries. -/
-theorem isName : Uniform.{u} fun _ _ ρ ↦ IsName (ρ 0) (ρ 1) := by
-  have h : Uniform.{u} fun V _ ρ ↦ ∃ A ∈ V, ρ 1 ∈ A ∧ IsNameSet (ρ 0) A := by
-    unfold IsNameSet
-    uform
-  exact h.of_iff fun _ _ _ hρ ↦ ⟨fun ⟨_, _, hx, ha⟩ ↦ ha.isName hx,
-    IsName.exists_nameSet_mem (hρ 0) (hρ 1)⟩
+theorem isName : Uniform.{u} fun _ _ ρ ↦ IsName (ρ 0) (ρ 1) :=
+  FormulaMeta.u_isName
 
 /-- The atomic forcing relation for equality has no parameters. -/
 theorem forcesEq : Uniform.{u} fun V _ ρ ↦

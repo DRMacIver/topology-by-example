@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.SequentialModels.CodedOrder
 
 /-!
@@ -29,12 +30,8 @@ open TransitiveModel PartitionForcing NamedOrder
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-- The model satisfies `2^ℵ₁ ≤ ℵ₂`. -/
-def PowerLe (V : Set ZFSet.{u}) [TransitiveModel V] : Prop :=
-  HasInjectionIn V (powersetIn V (aleph1In V)) (aleph2In V)
-
 /-- If `2^ℵ₁ ≤ ℵ₂`, then there are at most `ℵ₂` small sets. -/
-theorem small_card_of_power (hpw : PowerLe V) :
+theorem small_card_of_power (hpw : PowerOneLeTwoIn V) :
     HasInjectionIn V (PartitionForcing.Small V) (aleph2In V) := by
   have h1 := aleph1In_mem (M := V)
   have h2 := aleph2In_mem (M := V)
@@ -87,7 +84,7 @@ theorem small_card_of_power (hpw : PowerLe V) :
   · exact hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
 
 /-- **A poset of small conditions has at most `ℵ₂` hereditary elements.** -/
-theorem code_mem_hered (hpw : PowerLe V) (Q : ForcingPoset V)
+theorem code_mem_hered (hpw : PowerOneLeTwoIn V) (Q : ForcingPoset V)
     (hQ : Q.P ⊆ PartitionForcing.Small V) : code Q ∈ heredCardLtIn V (NamedOrder.aleph3In V) := by
   have h2 := aleph2In_mem (M := V)
   have h3 := NamedOrder.aleph3In_mem (V := V)

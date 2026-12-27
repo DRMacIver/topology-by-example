@@ -67,11 +67,12 @@ theorem Supports.product {P Q : ForcingPoset M.carrier} (s : Supports P Q θ K)
     {R : ForcingPoset (M.extend Q hg).carrier}
     (U : ForcingPoset (M.extend P (s.cut.generic hg)).carrier)
     (hp : R.P ∈ genericSubmodel Q K G) (hl : R.le ∈ genericSubmodel Q K G)
-    (hc : Cut (later U (W := (M.extend Q hg).carrier) (s.cut.extension G)) R)
+    (hc : Cut (U.over (W := (M.extend Q hg).carrier) (s.cut.extension G)) R)
     (hi : R.P ∩ genericSubmodel Q K G =
       U.P ∩ genericSubmodel P K (part P G)) :
     Traced (M.extend P (s.cut.generic hg)).carrier
-      (prodPoset R (later B (subset_genericExtension _ hg.one_mem))) (genericSubmodel Q K G) := by
+      (prodPoset R (B.over (subset_genericExtension _ hg.one_mem)))
+      (genericSubmodel Q K G) := by
   let W := M.extend P (s.cut.generic hg)
   let N := genericSubmodel Q K G
   let N' := genericSubmodel P K (part P G)
@@ -86,9 +87,9 @@ theorem Supports.product {P Q : ForcingPoset M.carrier} (s : Supports P Q θ K)
       fun hv ↦ s.knows.sub hg hv⟩
   have hn := genericSubmodel_mem _ s.knows.elem.1 (s.cut.generic hg)
   have hm := prod_mem (inter_mem U.P_mem hn) (hsub (inter_mem B.P_mem s.knows.elem.1))
-  let T := later B (W := (M.extend Q hg).carrier) (subset_genericExtension _ hg.one_mem)
-  refine s.traced hg (prodPoset R T) (prodPoset U (later B hsub))
-    (model_prod_mem hk hp (s.knows.sub hg hb))
+  let T := B.over (W := (M.extend Q hg).carrier) (subset_genericExtension _ hg.one_mem)
+  refine s.traced hg (prodPoset R T) (prodPoset U (B.over hsub))
+    (Model.prod_mem hk hp (s.knows.sub hg hb))
     (CaptureMarks.product_relation_mem (P := T) hk hp hl (s.knows.sub hg hb) (s.knows.sub hg hb'))
     (he.symm ▸ hm) ?_ ?_
   · change ZFSet.prod R.P B.P ∩ N ⊆ N'

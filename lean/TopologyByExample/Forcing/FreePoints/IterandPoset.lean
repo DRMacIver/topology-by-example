@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Generic
 public import TopologyByExample.Forcing.FreePoints.IterandCopy
 public import TopologyByExample.Forcing.LindelofCones.SlalomIn
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.CompactPoints.Small
 import TopologyByExample.Forcing.FreePoints.Ideal
 import TopologyByExample.Forcing.SymmetricSystems.Operations
@@ -47,7 +48,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {κ x ξ A B : ZFSet.{u}}
 variable (V) in
 /-- The set of all point families of the model. -/
 @[expose] noncomputable def allFams : ZFSet.{u} :=
-  ZFSet.pairSep (IsPointFamilyIn V) (powersetIn V (rlsq V)) (powersetIn V (rls V))
+  ZFSet.pairSep (IsPointFamilyIn V) (powersetIn V (rlsq V)) (powersetIn V (realsIn V))
 
 variable (V) in
 /-- The points of all point families. -/
@@ -57,12 +58,13 @@ variable (V) in
 variable (V) in
 /-- The members of the covers of all point families. -/
 @[expose] noncomputable def allCovers : ZFSet.{u} :=
-  ZFSet.pairSep (fun ξ A ↦ A ∈ snd ξ) (allFams V) (rls V)
+  ZFSet.pairSep (fun ξ A ↦ A ∈ snd ξ) (allFams V) (realsIn V)
 
 theorem allFams_mem : allFams V ∈ V := by
   have h0 := omega_mem (M := V)
-  have hs := sq_mem (V := V)
-  have h : Definable2 V fun T F : ZFSet.{u} ↦ ((∀ t ∈ T, t ⊆ sq) ∧ (∀ A ∈ F, A ⊆ ZFSet.omega) ∧
+  have hs := natPairs_mem (V := V)
+  have h : Definable2 V fun T F : ZFSet.{u} ↦
+    ((∀ t ∈ T, t ⊆ natPairs) ∧ (∀ A ∈ F, A ⊆ ZFSet.omega) ∧
       (∃ t ∈ T, t = t) ∧ (∀ t ∈ T, ∀ n ∈ ZFSet.omega, ∀ m ∈ n, ∀ j ∈ ZFSet.omega,
         ZFSet.pair n j ∈ t → ZFSet.pair m j ∈ t) ∧
       ∀ t ∈ T, ∀ n ∈ ZFSet.omega, ∃ j ∈ ZFSet.omega, ZFSet.pair n j ∈ t) ∧
@@ -76,7 +78,7 @@ theorem allFams_mem : allFams V ∈ V := by
     unfold NearIn
     zfdef
   refine pairSep_mem (h.of_iff fun ρ _ ↦ ⟨?_, ?_⟩) (powersetIn_mem rlsq_mem)
-    (powersetIn_mem rls_mem)
+    (powersetIn_mem realsIn_mem)
   · rintro ⟨⟨h1, h2, ⟨t, ht, -⟩, h4, h5⟩, h6, h7, h8⟩
     exact ⟨h1, h2, ⟨t, ht⟩, h4, h5, h6, h7, h8⟩
   · rintro ⟨h1, h2, ⟨t, ht⟩, h4, h5, h6, h7, h8⟩
@@ -84,25 +86,25 @@ theorem allFams_mem : allFams V ∈ V := by
 
 theorem mem_allFams : ξ ∈ allFams V ↔
     ∃ T ∈ V, ∃ F ∈ V, ξ = ZFSet.pair T F ∧ IsPointFamilyIn V T F := by
-  have hs := sq_mem (V := V)
+  have hs := natPairs_mem (V := V)
   have hω := omega_mem (M := V)
   rw [allFams, ZFSet.mem_pairSep]
   constructor
   · rintro ⟨T, hT, F, hF, rfl, h⟩
-    exact ⟨T, trans (powersetIn_mem rlsq_mem) hT, F, trans (powersetIn_mem rls_mem) hF, rfl, h⟩
+    exact ⟨T, trans (powersetIn_mem rlsq_mem) hT, F, trans (powersetIn_mem realsIn_mem) hF, rfl, h⟩
   · rintro ⟨T, hT, F, hF, rfl, h⟩
     exact ⟨T, (mem_powersetIn rlsq_mem).mpr ⟨hT, fun t ht ↦ (mem_powersetIn hs).mpr
-      ⟨trans hT ht, h.subset t ht⟩⟩, F, (mem_powersetIn rls_mem).mpr ⟨hF, fun A hA ↦
+      ⟨trans hT ht, h.subset t ht⟩⟩, F, (mem_powersetIn realsIn_mem).mpr ⟨hF, fun A hA ↦
         (mem_powersetIn hω).mpr ⟨trans hF hA, h.subset_omega A hA⟩⟩, rfl, h⟩
 
 theorem sec_allPoints {T F : ZFSet.{u}} (h : ZFSet.pair T F ∈ allFams V) :
-    sec V sq (allPoints V) (ZFSet.pair T F) = T := by
+    sec V natPairs (allPoints V) (ZFSet.pair T F) = T := by
   obtain ⟨T', hT, F', -, he, hf⟩ := mem_allFams.mp h
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   ext t
-  rw [mem_sec sq_mem, allPoints, pair_mem_pairSep, fst_pair]
+  rw [mem_sec natPairs_mem, allPoints, pair_mem_pairSep, fst_pair]
   exact ⟨fun h ↦ h.2.2.2.2, fun ht ↦ ⟨trans hT ht, hf.subset t ht, h,
-    (mem_powersetIn sq_mem).mpr ⟨trans hT ht, hf.subset t ht⟩, ht⟩⟩
+    (mem_powersetIn natPairs_mem).mpr ⟨trans hT ht, hf.subset t ht⟩, ht⟩⟩
 
 theorem sec_allCovers {T F : ZFSet.{u}} (h : ZFSet.pair T F ∈ allFams V) :
     sec V ZFSet.omega (allCovers V) (ZFSet.pair T F) = F := by
@@ -120,7 +122,7 @@ theorem fams_all : Fams V (allFams V) (allPoints V) (allCovers V) where
   points_sub := fun z hz ↦ by
     obtain ⟨ξ, hξ, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hξ, ht⟩
-  cover_mem := pairSep_mem (by zfdef [definable_snd]; exact fun _ ↦ snd_mem) allFams_mem rls_mem
+  cover_mem := pairSep_mem (by zfdef [definable_snd]; exact fun _ ↦ snd_mem) allFams_mem realsIn_mem
   family ξ hξ := by
     obtain ⟨T, -, F, -, rfl, h⟩ := mem_allFams.mp hξ
     rwa [sec_allPoints hξ, sec_allCovers hξ]
@@ -163,12 +165,12 @@ variable (hCH : CHIn V)
 
 include hCH
 
-theorem small_rls : rls V ∈ Sm := CompactPoints.reals_small hCH
+theorem small_rls : realsIn V ∈ Sm := CompactPoints.reals_small hCH
 
 theorem small_rlsq : rlsq V ∈ Sm := by
   have hω := omega_mem (M := V)
-  have hs := sq_mem (V := V)
-  have hsS : sq ∈ Sm := hered_prod PartitionForcing.omega_small PartitionForcing.omega_small
+  have hs := natPairs_mem (V := V)
+  have hsS : natPairs ∈ Sm := hered_prod PartitionForcing.omega_small PartitionForcing.omega_small
   refine small_of_subset rlsq_mem (fun t ht ↦ ?_) (hasInjectionIn_trans rlsq_mem
     (powersetIn_mem hω) aleph1In_mem
       (hasInjectionIn_powersetIn_of_hasInjectionIn hs hω hasInjectionIn_omega_prod_omega) hCH)
@@ -178,7 +180,7 @@ theorem small_rlsq : rlsq V ∈ Sm := by
 theorem allFams_small : allFams V ⊆ Sm := fun ξ hξ ↦ by
   obtain ⟨T, hT, F, hF, rfl, -⟩ := ZFSet.mem_pairSep.mp hξ
   obtain ⟨h1, h2⟩ := (mem_powersetIn rlsq_mem).mp hT
-  obtain ⟨h3, h4⟩ := (mem_powersetIn rls_mem).mp hF
+  obtain ⟨h3, h4⟩ := (mem_powersetIn realsIn_mem).mp hF
   exact small_pair (small_subset h1 (small_rlsq hCH) h2) (small_subset h3 (small_rls hCH) h4)
 
 theorem fms_small {X : ZFSet.{u}} (hX : X ∈ V) (hXs : X ⊆ Sm) : fms V X ⊆ Sm := fun O hO ↦ by
@@ -186,7 +188,7 @@ theorem fms_small {X : ZFSet.{u}} (hX : X ∈ V) (hXs : X ⊆ Sm) : fms V X ⊆ 
   have hus : u ∈ Sm := small_countable hu huc (huX.trans hXs)
   refine small_subset hOV (small_fin (hered_prod hus (small_rls hCH))) fun b hb ↦ ?_
   obtain ⟨h1, h2⟩ := (mem_bxs hX).mp (hOb hb)
-  refine (mem_finSubsetsIn_iff (prod_mem hu rls_mem)).mpr ⟨fun z hz ↦ ?_, h2⟩
+  refine (mem_finSubsetsIn_iff (prod_mem hu realsIn_mem)).mpr ⟨fun z hz ↦ ?_, h2⟩
   obtain ⟨ξ, hξ, A, hA, rfl⟩ := ZFSet.mem_prod.mp (h1 hz)
   exact ZFSet.pair_mem_prod.mpr ⟨h b hb ξ hξ A hA hz, hA⟩
 
@@ -212,15 +214,15 @@ theorem code_inject (hκ : κ ∈ V) (hpair : ∀ a ∈ κ, ∀ b ∈ κ, ZFSet.
     obtain ⟨ξ, hξ, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact small_pair (hXs hξ) (small_trans hR ht)
   have hb : bxs V (allFams V) ⊆ Sm := fun b hb ↦ by
-    obtain ⟨h1, h2⟩ := (mem_finSubsetsIn_iff (prod_mem hX rls_mem)).mp hb
+    obtain ⟨h1, h2⟩ := (mem_finSubsetsIn_iff (prod_mem hX realsIn_mem)).mp hb
     refine small_countable (trans (bxs_mem hX) hb)
       (isCountableIn_of_isFiniteIn (trans (bxs_mem hX) hb)
-        ((mem_finSubsetsIn (prod_mem hX rls_mem)).mp hb).2.2) (h1.trans fun z hz ↦ ?_)
+        ((mem_finSubsetsIn (prod_mem hX realsIn_mem)).mp hb).2.2) (h1.trans fun z hz ↦ ?_)
     obtain ⟨ξ, hξ, A, hA, rfl⟩ := ZFSet.mem_prod.mp hz
     exact small_pair (hXs hξ) (small_trans hR hA)
   have hpars : pars V (allFams V) (allPoints V) (allCovers V) J ∈ heredCardLtIn V l :=
     hp (hp (hp (hH hX hXs) (hH S.fams.points_mem hτ)) (hp (hH S.fams.cover_mem hφ)
-      (hH S.ideal.mem (S.ideal.sub.trans hfs)))) (hp (hp (hH rls_mem fun _ h ↦ small_trans hR h)
+      (hH S.ideal.mem (S.ideal.sub.trans hfs)))) (hp (hp (hH realsIn_mem fun _ h ↦ small_trans hR h)
         (hH rlsq_mem fun _ h ↦ small_trans hR2 h)) (hH (bxs_mem hX) hb))
   have hP : S.poset.P ∈ heredCardLtIn V l := by
     refine subset_mem_heredCardLtIn_of_mem hl hr.1 S.conds_mem (prod_mem_heredCardLtIn hl hr hω hSm

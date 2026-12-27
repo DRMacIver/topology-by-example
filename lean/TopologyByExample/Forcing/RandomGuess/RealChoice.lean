@@ -84,7 +84,7 @@ theorem exists_real_choice (hm : ArithModel W θ N) (hX : X ∈ N) (hXω : ∀ x
   have hB : ZFSet.sep (fun z ↦ ∃ c ∈ z, ∃ n ∈ c, ∃ x ∈ c, z = ZFSet.pair n x ∧ K n x)
       (ZFSet.prod ZFSet.omega X) ∈ N := by
     have e : BDef N fun ρ ↦ K (ρ 1) (ρ 0) := bdef_reindex hK fun | 0 => 1 | _ => 0
-    exact sep_mem_model hm.model (prod_in hm.model hω hX) (by bdef hne [e])
+    exact sep_mem_model hm.model (Model.prod_mem hm.model hω hX) (by bdef hne [e])
   have hBm {n x : ZFSet.{u}} : ZFSet.pair n x ∈ ZFSet.sep (fun z ↦ ∃ c ∈ z, ∃ n ∈ c, ∃ x ∈ c,
       z = ZFSet.pair n x ∧ K n x) (ZFSet.prod ZFSet.omega X) ↔ n ∈ ZFSet.omega ∧ x ∈ X ∧ K n x := by
     rw [ZFSet.mem_sep, ZFSet.pair_mem_prod, and_assoc]

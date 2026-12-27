@@ -58,7 +58,7 @@ theorem arithmetic_bound {A : ZFSet.{u} → Oracle.{u} → Exam ℕ} (h : m.Scal
 
 /-- Restriction to the bounded parameters preserves the test algebra. -/
 theorem guard_mem (he : e ∈ m.tests) (r d : ℕ) : guard e r d ∈ m.tests := by
-  obtain ⟨R, hr, hh⟩ := Arith.eval (arithmetic_bound (read_exam (m := m) he)) m.blank
+  obtain ⟨R, hr, hh⟩ := Arith.eval (arithmetic_bound (read_exam (m := m) he)) m.visible_zero
   have h : Unary m.space m.tests fun u ↦ u ∈ e ∧ R (unpack u).1 (m.write (r, d)) :=
     Read.and m.alg (Read.pred m.alg he (.var 0))
       (Binary.app hr (.left (.var 0)) (.const (m.arg (r, d))))

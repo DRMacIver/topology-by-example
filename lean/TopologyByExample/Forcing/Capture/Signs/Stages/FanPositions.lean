@@ -144,14 +144,6 @@ section Limit
 
 variable {α : Type*} {D : Filter α} [D.NeBot] {F : α → Series ℕ} {G : Series ℕ}
 
-/-- The limit of series of bounded weight has the same bound. -/
-theorem limit_weight (hw : ∀ᶠ x in D, Weight (F x) d C)
-    (hG : ∀ m, Tendsto (fun x ↦ F x m) D (𝓝 (G m))) : Weight G d C := by
-  refine ⟨fun m hm ↦ ?_, fun s ↦ ?_⟩
-  · exact tendsto_nhds_unique (hG m)
-      (tendsto_const_nhds.congr' (hw.mono fun x hx ↦ (hx.degree m hm).symm))
-  exact le_of_tendsto (tendsto_finsetSum s fun m _ ↦ (hG m).abs) (hw.mono fun x hx ↦ hx.cost s)
-
 /-- An upper bound on the values passes to the limit, up to the common error. -/
 theorem limit_value {K : ℕ} {z : α → ℕ → Bool} {y : ℕ → Bool} {b : ℝ}
     (hw : ∀ᶠ x in D, Weight (F x) d C) (hG : ∀ m, Tendsto (fun x ↦ F x m) D (𝓝 (G m)))
@@ -175,7 +167,7 @@ theorem limit_value {K : ℕ} {z : α → ℕ → Bool} {y : ℕ → Bool} {b : 
     refine tendsto_finsetSum _ fun m _ ↦ (hG m).mul (tendsto_const_nhds.congr' ?_)
     filter_upwards [m.finite_toSet.eventually_all.mpr fun i _ ↦ hz i] with x hx
     exact (Finset.prod_congr rfl fun i hi ↦ congrArg sign (hx i hi)).symm
-  have h₁ := (abs_le.mp (hT.eval (limit_weight hw hG) y)).2
+  have h₁ := (abs_le.mp (hT.eval (Weight.lim hw hG) y)).2
   have h₂ : value (below K G) y ≤ b + ε := by
     refine le_of_tendsto hv ?_
     filter_upwards [hw, hK, hb] with x h₁ h₂ h₃

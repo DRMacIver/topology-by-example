@@ -192,7 +192,7 @@ private theorem exists_miss {A : ZFSet.{u}} (hT : T ∈ M) (hTt : rndIsTree T) (
   let P (t : ZFSet.{u}) := ∃ s ∈ A, dom s = zfNat n ∧ s ⊆ t
   have hP : Definable1 M P := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ s ∈ ρ 1, dom s = ρ 2 ∧ s ⊆ ρ 0) :=
-      PureDelta0.bex 1 ((rnd_pureDelta0_domEq 0 3).and (PureDelta0.subset 0 1))
+      PureDelta0.bex 1 ((pureDelta0_dom_eq 0 3).and (PureDelta0.subset 0 1))
     exact (h.toDefinable1 (M := M) [A, zfNat n] (by simp [hA, hnM])).of_iff fun _ _ ↦ Iff.rfl
   let S := ZFSet.sep (fun t ↦ ¬ P t) T
   let R := ZFSet.sep (fun t ↦ zfNat n ⊆ dom t → P t) T
@@ -400,7 +400,7 @@ theorem pos_of_branch
           ∀ x ∈ ran (ρ 3), ZFSet.pair j x ∈ d → ZFSet.pair i x ∈ ρ 3 → ∀ b ∈ ρ 4,
             ZFSet.pair j b ∈ t → ZFSet.pair i b ∈ s)) :=
       PureDelta0.bex_pair 0 (PureDelta0.bex 3 (PureDelta0.ball 1
-        ((rnd_pureDelta0_domEq 0 1).imp (rnd_pureDelta0_memPullback.reindex fun
+        ((pureDelta0_dom_eq 0 1).imp (rnd_pureDelta0_memPullback.reindex fun
           | 0 => 0 | 1 => 5 | 2 => 6 | 3 => 7 | 4 => 3 | _ => 8).not)))
     exact (h.toDefinable1 (M := M.carrier) [ZFSet.omega, S, e, zfNat 2]
       (by simp [omega_mem (M := M.carrier), hS, he, zfNat_two_mem (M := M.carrier)])).of_iff

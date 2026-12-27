@@ -222,7 +222,7 @@ theorem joined_mem (h : ArithModel V θ N) (hP : P ∈ N) (hle : le ∈ N) (hT :
   have hw : nd w ∈ N := h.nat _
   have hs : nd s ∈ N := h.nat _
   obtain ⟨E, hE, hd⟩ := h.exists_rel (ar_mixed h.arithClosed)
-  have := sep_mem_model h.model (prod_mem_submodel h.model hP hω) (R := fun z ↦ ∃ r' ∈ P,
+  have := sep_mem_model h.model (Model.prod_mem h.model hP hω) (R := fun z ↦ ∃ r' ∈ P,
     ∃ u ∈ ZFSet.omega.{u}, z = ZFSet.pair r' u ∧ ZFSet.pair r' r ∈ le ∧ ∃ v ∈ ZFSet.omega.{u},
       ∃ v' ∈ ZFSet.omega.{u}, E u (nd w) (nd s) v v' ∧ ZFSet.pair r' v ∈ T ∧ ZFSet.pair r' v' ∈ S)
     (by bdef hne [hd _ _ _ _ _ (.var hne 2) (.const hw) (.const hs) (.var hne 1) (.var hne 0)])
@@ -268,8 +268,8 @@ theorem join (h : ArithModel V θ N) (hF : Fast C Ω ℓ (reals N)) (hs : ℓ.St
   have hne := h.nonempty
   have hω := h.omega
   have h𝒩 := h.arithClosed
-  have hX := prod_mem_submodel h.model hRN hω
-  have hY := prod_mem_submodel h.model hω hX
+  have hX := Model.prod_mem h.model hRN hω
+  have hY := Model.prod_mem h.model hω hX
   -- For every node choose a condition and a node of the other table.
   obtain ⟨L, hL, hLd⟩ := h.exists_rel (E := fun a b _ _ _ ↦ b.length = a.length) (by arith h𝒩)
   let Q (w : ZFSet.{u}) (z : ZFSet.{u}) := ∃ r ∈ R, ∃ s ∈ ZFSet.omega.{u}, z = ZFSet.pair r s ∧

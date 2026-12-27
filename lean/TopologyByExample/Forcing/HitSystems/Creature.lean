@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Proper
 public import TopologyByExample.Forcing.HitSystems.FullTests
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
@@ -43,17 +44,18 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [Transitive
 
 /-- All nodes of some level of `q` put a subset of `G` into the family. -/
 private def Covers (A E q G : ZFSet.{u}) : Prop :=
-  ∃ L ∈ ZFSet.omega.{u}, ∀ v ∈ q, dom v = L → ∃ F ∈ A, F ⊆ G ∧ ZFSet.pair (cone q v) F ∈ E
+  ∃ L ∈ ZFSet.omega.{u}, ∀ v ∈ q, dom v = L → ∃ F ∈ A, F ⊆ G ∧ ZFSet.pair (subtreeAt q v) F ∈ E
 
 /-- All nodes of some level of `q` put a set near a point into the family. -/
 private def Puts (Z A E q x m : ZFSet.{u}) : Prop :=
-  ∃ L ∈ ZFSet.omega.{u}, ∀ v ∈ q, dom v = L → ∃ F ∈ A, Near Z x m F ∧ ZFSet.pair (cone q v) F ∈ E
+  ∃ L ∈ ZFSet.omega.{u}, ∀ v ∈ q, dom v = L →
+    ∃ F ∈ A, Near Z x m F ∧ ZFSet.pair (subtreeAt q v) F ∈ E
 
 private theorem definable_covers (hA : A ∈ V) (hE : E ∈ V) : Definable2 V (Covers A E) := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   unfold Covers
   zfdef
-  exact .cone (.var _) (.var _)
+  exact .subtreeAt (.var _) (.var _)
 
 private theorem definable_puts (hZ : Z ∈ V) (hA : A ∈ V) (hE : E ∈ V) :
     Definable3 V (Puts Z A E) := by
@@ -61,7 +63,7 @@ private theorem definable_puts (hZ : Z ∈ V) (hA : A ∈ V) (hE : E ∈ V) :
   have hn := definable_near hZ
   unfold Puts
   zfdef [hn]
-  exact .cone (.var _) (.var _)
+  exact .subtreeAt (.var _) (.var _)
 
 /-- After the point `γ`, there are steps at all late levels which put sets near a given point into
 the family. -/
@@ -237,13 +239,14 @@ private theorem exists_settled (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hZ
   obtain ⟨v, hvs, -, hvl⟩ := hsc.tree.exists_above hsc.ne (n := L) (by rw [lh_empty]; omega)
   have hvr := h.sub (j + 1) (hsq hvs)
   obtain ⟨F, hF, hFy, hFE⟩ := hput v hvr (by rw [dom_eq (hsc.tree.seq hvs), hvl])
-  have hcC := (mem_conds_of_valid hMV hv).mpr ⟨cone_mem hsV (trans hsV hvs), hsc.isCond_cone hvs⟩
-  refine ⟨cone s v, hcC, (poset_le hMV hT hY).mpr ⟨hcC, hsC, cone_sub⟩, F, hF,
+  have hcC := (mem_conds_of_valid hMV hv).mpr ⟨subtreeAt_mem hsV (trans hsV hvs),
+    hsc.isCond_cone hvs⟩
+  refine ⟨subtreeAt s v, hcC, (poset_le hMV hT hY).mpr ⟨hcC, hsC, subtreeAt_subset⟩, F, hF,
     fun z hz ↦ hj z (hyy z ((mem_finSets.mp (hAs hF)).1 hz) (hFy z hz)), ?_⟩
   refine hE.down hFE ((poset_le hMV hT hY).mpr ⟨hcC, (ZFSet.pair_mem_prod.mp (hE.sub hFE)).1,
     fun y hy ↦ ?_⟩)
-  obtain ⟨hy, hyv⟩ := mem_cone.mp hy
-  exact mem_cone.mpr ⟨h.sub _ (hsq hy), hyv⟩
+  obtain ⟨hy, hyv⟩ := mem_subtreeAt.mp hy
+  exact mem_subtreeAt.mpr ⟨h.sub _ (hsq hy), hyv⟩
 
 /-- **The poset of trees with big sets of labels keeps full systems.** -/
 theorem poset_isFullIn (N : CTM.{u}) (hMN : M ⊆ N.carrier) (hT : T ∈ N.carrier)

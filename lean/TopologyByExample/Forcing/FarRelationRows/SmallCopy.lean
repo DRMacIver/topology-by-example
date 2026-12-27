@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.FarRelationRows.CopyForm
 public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
@@ -239,7 +240,7 @@ theorem supplies_copy_totallyProper (hA : Supplies A fun N Q ↦ TotallyProper N
 include ho in
 /-- **The small copy is a copy.** -/
 theorem exists_isCopy (hcc : HasAleph2CC M.carrier P)
-    (hs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerLe (M.extend P hG).carrier)
+    (hs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerOneLeTwoIn (M.extend P hG).carrier)
     (h2 : aleph2In (M.extend P hG).carrier = aleph2In M.carrier)
     (Q : ForcedPosetData M P) (h₁ : Q.qP = A.stageQP β P.P P.le)
     (h₂ : Q.qLe = A.stageQle β P.P P.le)
@@ -347,7 +348,7 @@ theorem infs_small {V : Set ZFSet.{u}} [TransitiveModel V] :
 
 /-- The iterand is a copy of the infinite sets modulo finite sets. -/
 theorem exists_isCopy_inf (hcc : HasAleph2CC M.carrier P)
-    (hs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerLe (M.extend P hG).carrier)
+    (hs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerOneLeTwoIn (M.extend P hG).carrier)
     (h2 : aleph2In (M.extend P hG).carrier = aleph2In M.carrier) :
     ∃ π, IsCopy ((infChoice M).orders.stagePoset P ho hG hβ)
       (infPoset (M.extend P hG).carrier) π := by

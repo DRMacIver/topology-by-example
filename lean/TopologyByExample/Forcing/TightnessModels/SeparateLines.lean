@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.TightnessModels.LineTasks
 
@@ -66,7 +67,7 @@ theorem separates_of_lines (hprop : CSIterAllProper M S)
     (hag : Fits (M.extend _ hG).carrier (aleph1In M.carrier) B₀ B) :
     ∃ P ∈ (M.extend _ hG).carrier, Separates (aleph1In M.carrier) A Y P := by
   obtain ⟨E₀, hE₀, hE₀I, hag⟩ : ∃ E₀ ∈ (M.extend _ hG).carrier, E₀ ⊆ aleph1In M.carrier ∧
-      (B₀ = ∅ ∨ IsClubOf (aleph1In M.carrier) E₀ ∧ ∀ d ∈ E₀, ∀ k ∈ ZFSet.omega.{u},
+      (B₀ = ∅ ∨ PureDelta0.ClubAt (aleph1In M.carrier) E₀ ∧ ∀ d ∈ E₀, ∀ k ∈ ZFSet.omega.{u},
         ZFSet.pair d k ∈ B ↔ ZFSet.pair d k ∈ B₀) := by
     rcases hag with h | ⟨E₀, hE₀, h⟩
     exacts [⟨∅, empty_mem _, ZFSet.empty_subset _, .inl h⟩, ⟨E₀, hE₀, h.1.1, .inr h⟩]
@@ -100,7 +101,7 @@ theorem separates_of_lines (hprop : CSIterAllProper M S)
   have hZ1 : HasInjectionIn M.carrier (ZFSet.prod (I ∪ K) (zfNat 4)) I :=
     hasInjectionIn_trans hZ (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hL h3 h1 h1
       (hasInjectionIn_union_aleph1 h1 hKM hI1 hK1) (hasInjectionIn_of_subset h3 h31)) hII
-  obtain ⟨E, hE, ⟨-, -⟩, α, hα, hEX⟩ := exists_taskName hcc hPs hG hZ (fun z hz ↦ by
+  obtain ⟨E, hE, ⟨-, -⟩, α, hα, hEX⟩ := exists_smallName_of_small hcc hPs hG hZ (fun z hz ↦ by
     obtain ⟨x, hx, n, hn, rfl⟩ := ZFSet.mem_prod.mp hz
     refine small_pair ?_ (hsm (h31 hn))
     rcases ZFSet.mem_union.mp hx with hx | hx

@@ -68,7 +68,7 @@ theorem branches_mem (hS : Setting P C) (hN : Base P C θ' N) (hKN : K ∈ N)
   have hNG := hN.extend hS hG hqN
   have hCG := hN.conds_mem hS hG
   have hA := names_mem hN hKN
-  have hpA := hN.model.trans (model_prod_mem hN.model hA hN.pairs)
+  have hpA := hN.model.trans (Model.prod_mem hN.model hA hN.pairs)
   obtain ⟨E, hE, hEn, hEv⟩ := exists_evalName hN.model hN.one_mem hA fun x hx ↦ (mem_names.mp hx).2
   have heG : val G E ∈ genericSubmodel P N G :=
     (mem_genericSubmodel_iff P hG.one_mem).mpr ⟨E, hE, hEn, rfl⟩
@@ -85,7 +85,7 @@ theorem branches_mem (hS : Setting P C) (hN : Base P C θ' N) (hKN : K ∈ N)
       EvR (ρ 3) B (ρ 0) :=
     (PureDelta0.bex_pair_mem 2 ((PureDelta0.eq 1 3).and (pureDelta0_evR 5 0 2))).of_iff
       fun _ ↦ Iff.rfl
-  refine hNG.sep (model_finSubsets_mem hNG (model_prod_mem hNG hT (hN.sub hG hN.pairs))) hR
+  refine hNG.sep (model_finSubsets_mem hNG (Model.prod_mem hNG hT (hN.sub hG hN.pairs))) hR
     [ζ, 𝒴, val G E] (by simp [heG, hN.sub hG h𝒴, hN.sub hG (hN.model.countable_subset hKN hKc
       (mem_names.mp hζ).1)]) fun t _ ↦ ?_
   have hB {B} (h : ZFSet.pair ζ B ∈ 𝒴) : EvR (val G E) B t ↔ Ev G B t :=

@@ -84,7 +84,7 @@ variable (D : Params M)
 /-- All finite sequences of labels. -/
 def full : ZFSet.{u} :=
   ZFSet.sep (fun s ↦ ∀ n ∈ ZFSet.omega.{u}, ∀ v ∈ ZFSet.omega.{u}, ZFSet.pair n v ∈ s →
-    ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ D.ν ∧ v ∈ b) Seqs.{u}
+    ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ D.ν ∧ v ∈ b) natSeqs.{u}
 
 /-- The set of labels is big at the place `j`, with the exponent `n`. -/
 def BigAt (j n : ℕ) (O : Set ℕ) : Prop := D.sys.Big j n O
@@ -126,7 +126,7 @@ def Right (Y l : ZFSet.{u}) (j d : ℕ) : Prop :=
 structure IsCond (T Y p : ZFSet.{u}) : Prop where
   sub : p ⊆ D.full
   ne : ∅ ∈ p
-  down : ∀ t ∈ p, ∀ s ∈ Seqs.{u}, s ⊆ t → s ∈ p
+  down : ∀ t ∈ p, ∀ s ∈ natSeqs.{u}, s ⊆ t → s ∈ p
   next : ∀ t ∈ p, ∃ d : ℕ, snoc t (zfNat d) ∈ p
   big : ∀ n : ℕ, ∃ k : ℕ, ∀ t ∈ p, k ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) n (nums (lab p t))
   right : ∀ l ∈ aleph1In M, ∃ k : ℕ, ∀ t ∈ p, k ≤ lh t → zfNat (lh t) ∈ T →
@@ -172,10 +172,10 @@ theorem full_mem : D.full ∈ M := by
   exact sep_mem_of_definable (by zfdef) (finSeqs_mem_of_mem hω)
 
 /-- Nodes are finite sequences. -/
-theorem full_sub : D.full ⊆ Seqs.{u} := ZFSet.sep_subset
+theorem full_sub : D.full ⊆ natSeqs.{u} := ZFSet.sep_subset
 
 /-- Initial segments of nodes are nodes. -/
-theorem full_down (ht : t ∈ D.full) {s : ZFSet.{u}} (hs : s ∈ Seqs.{u}) (h : s ⊆ t) :
+theorem full_down (ht : t ∈ D.full) {s : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (h : s ⊆ t) :
     s ∈ D.full :=
   ZFSet.mem_sep.mpr ⟨hs, fun n hn v hv hp ↦ (ZFSet.mem_sep.mp ht).2 n hn v hv (h hp)⟩
 
@@ -202,7 +202,7 @@ theorem snoc_mem_full (ht : t ∈ D.full) {d : ℕ} : snoc t (zfNat d) ∈ D.ful
     · exact (ZFSet.mem_sep.mp ht).2 a ha v hv hp
 
 /-- The length of an immediate successor. -/
-theorem lh_snoc (ht : t ∈ Seqs.{u}) (d : ℕ) : lh (snoc t (zfNat d)) = lh t + 1 :=
+theorem lh_snoc (ht : t ∈ natSeqs.{u}) (d : ℕ) : lh (snoc t (zfNat d)) = lh t + 1 :=
   lh_eq (snoc_mem_finSeqs ht (zfNat_mem_omega d))
     (by rw [dom_snoc ht (zfNat_mem_omega d), dom_eq ht]; rfl)
 
@@ -270,7 +270,7 @@ theorem isCond_full : D.IsCond T Y D.full where
     exact ⟨d, mem_nums_lab.mp hd, h⟩⟩
 
 /-- The formula for domains. -/
-theorem domOn_iff (ht : t ∈ Seqs.{u}) {j : ℕ} :
+theorem domOn_iff (ht : t ∈ natSeqs.{u}) {j : ℕ} :
     DomOn ZFSet.omega.{u} t (zfNat j) ↔ j = lh t := by
   have hf {i : ℕ} : (∃ v ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat i) v ∈ t) ↔ i < lh t := by
     rw [← zfNat_mem_iff, ← dom_eq ht]
@@ -292,7 +292,7 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
     (hy : ∀ l ∈ aleph1In M, y l ↔ l ∈ Y) :
     CondOn V D.full ∅ D.E (aleph1In M) ZFSet.omega D.β T y p ↔ D.IsCond T Y p := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hsub {k t : ZFSet.{u}} {Q : ZFSet.{u} → Prop} (ht : t ∈ Seqs.{u}) (hk : k ∈ ZFSet.omega) :
+  have hsub {k t : ZFSet.{u}} {Q : ZFSet.{u} → Prop} (ht : t ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega) :
       (∀ j ∈ ZFSet.omega.{u}, k ⊆ j → DomOn ZFSet.omega t j → j ∈ T → Q j) ↔
         (k ⊆ zfNat (lh t) → zfNat (lh t) ∈ T → Q (zfNat (lh t))) := by
     constructor

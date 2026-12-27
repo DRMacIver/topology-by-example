@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cichon.Bookkeeping.RandomStep
+public import TopologyByExample.Forcing.Cichon.Category.Simple
 public import TopologyByExample.Forcing.Cichon.Localization.Prefix
 public import TopologyByExample.Forcing.Cichon.Localization.Choose
 
@@ -29,7 +31,7 @@ namespace TopologyByExample.Forcing.Cichon.Localization
 
 open Preparation Preparation.Random Point
 
-attribute [local instance] cells_countable
+attribute [local instance] countable_bases
 
 /-- Stage specified by a pair code. -/
 def stage (t : ℕ) : ℕ := t.unpair.1
@@ -62,7 +64,7 @@ def candidate (x : ℕ → ℕ) (m : ℕ) (C : Clopens Bits) (t : ℕ) : Clopens
 
 /-- Select the first late pair preserving positive intersection with the kernel. -/
 def pick (x z : ℕ → ℕ) (m : ℕ) (C : Clopens Bits) : ℕ :=
-  chooseIndex fun t ↦ m ≤ stage t ∧ 0 < μ.real (kernel z ∩ candidate x m C t)
+  first fun t ↦ m ≤ stage t ∧ 0 < μ.real (kernel z ∩ candidate x m C t)
 
 theorem pick_spec {x z : ℕ → ℕ} (h : ¬ Localized x (response z)) (m : ℕ)
     (C : Clopens Bits) (hc : 0 < μ.real (kernel z ∩ C)) :

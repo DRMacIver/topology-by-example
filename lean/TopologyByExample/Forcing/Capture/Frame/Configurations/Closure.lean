@@ -83,7 +83,7 @@ theorem take_step (hu : U ∈ V) (hr : Definable2 V R) (ho : Operation U R)
   refine ⟨A ∪ ran f, (mem_powersetIn hu).mpr ⟨union_mem ha (ran_mem hf),
     fun _ he ↦ (ZFSet.mem_union.mp he).elim (fun h ↦ hs h) (fun h ↦ hsv h)⟩,
     fun y ↦ ?_, fun hc ↦ isCountableIn_union ha (ran_mem hf) hc
-      (isCountableIn_ran hi (Capture.Coding.fin_countable ha hc) hf hff)⟩
+      (isCountableIn_ran hi (isCountableIn_finSubsetsIn ha hc) hf hff)⟩
   rw [ZFSet.mem_union]
   refine or_congr Iff.rfl ⟨fun hy ↦ ⟨hsv hy, ?_⟩, ?_⟩
   · obtain ⟨E, he, rfl⟩ := (CohenSymmetry.range_iff hff).mp hy

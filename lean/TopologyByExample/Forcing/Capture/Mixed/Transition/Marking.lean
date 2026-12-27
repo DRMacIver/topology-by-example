@@ -46,7 +46,7 @@ theorem markAll_total : Total markAll.{u} := fun _ Q ↦ ⟨_, markAll_spec Q⟩
 
 /-- The interpreted successor forcing in the first extension. -/
 theorem eval_marking (hr : Uses markAll Q R) (ho : P.one = ∅) (hg : IsGeneric P G) :
-    R.eval hg = marking (later Q (W := (M.extend P hg).carrier)
+    R.eval hg = marking (Q.over (W := (M.extend P hg).carrier)
       (subset_genericExtension _ hg.one_mem)) := by
   have he := hr.eval _ hg
   have ht : ∅ ∈ G := ho ▸ hg.one_mem

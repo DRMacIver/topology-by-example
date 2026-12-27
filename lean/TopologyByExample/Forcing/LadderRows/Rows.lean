@@ -100,7 +100,7 @@ theorem exists_promise_ladder (power : Bool) :
         isLimitOrdinal_aleph2In.2.2 (fun γ hγ K hK ↦ S.mixed_stage
           (Φ := fun N Q ↦ RowPreserving N.carrier Q) (supplies_promise_rowPreserving M _ _)
           (fun _ _ h ↦ h.rowPreserving) hγ hK) (ZFSet.mem_insert _ _) hG)))
-      (iff_of_false Bool.false_ne_true (PartitionPromise.not_closedPartitionIn_of_avoiding
+      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
         ((promiseStages_limitMix _ _ _ _).avoiding_of_chStages hAll hG)))) power
   have := (M.extend _ hG).model
   refine ⟨N, h, hc, hU, hN.slalomPropertyIn (Slalom.slalomPropertyIn

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.ChangeGround.Names
+public import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Names over a forcing poset

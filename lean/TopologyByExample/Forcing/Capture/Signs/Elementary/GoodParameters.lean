@@ -6,7 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Elementary.GoodModels
-import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
+import TopologyByExample.Forcing.Boolean.Elementary.Size
+import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+import TopologyByExample.Forcing.Combinatorics.Axioms
+import TopologyByExample.Forcing.Model.ListSets
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # Choosing a model with a generic pattern and prescribed parameters
@@ -48,10 +52,10 @@ theorem exists_goodModel_mem (hg : IsGeneric (prep hD true) G)
     simp [L, hD, powersetIn_mem P.P_mem, P.le_mem, P.one_mem, Q.P_mem,
       Q.le_mem, assignments_mem hD, gDot_mem P, hτ]
   obtain ⟨θ, ht, hr, hf, hl⟩ := exists_regular_uncountable_cardinal_with
-    (list_foldr_insert_mem L hm)
+    (TransitiveModel.foldr_insert_mem L hm)
   have hθ : HThetaSize M.carrier θ := ⟨ht, hr, hf⟩
   have h (x) (hx : x ∈ L) : x ∈ HThetaSpace M.carrier θ :=
-    hθ.down hl ((mem_list_foldr_insert L x).mpr hx)
+    hθ.down hl ((mem_foldr_insert L x).mpr hx)
   obtain ⟨a, ha, hd⟩ := exists_goodModel_at M hD hg hθ
     (h _ (by simp [L, P])) (h _ (by simp [L])) (h _ (by simp [L, P]))
     (h _ (by simp [L, P])) (h _ (by simp [L, Q])) (h _ (by simp [L, Q]))

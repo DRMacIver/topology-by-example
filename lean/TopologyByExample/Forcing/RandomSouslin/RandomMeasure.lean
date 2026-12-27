@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Random.ChainCondition
 public import TopologyByExample.Forcing.Random.Counting
 public import TopologyByExample.Forcing.Random.Definable
 public import TopologyByExample.Forcing.Random.Exhaustion
+public import TopologyByExample.Forcing.Random.FairCoin
 public import TopologyByExample.Forcing.Random.Levels
 public import TopologyByExample.Forcing.Random.Merge
 public import TopologyByExample.Forcing.Random.Model
@@ -41,17 +42,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel MeasureTheory Filter Topology
-
-/-- A fair coin. -/
-noncomputable def fairCoin : Measure Bool := Measure.uniformOfFinset Finset.univ
-
-instance : IsProbabilityMeasure fairCoin := ⟨by
-  rw [fairCoin, Measure.uniformOfFinset_apply]
-  simp [ENNReal.div_self]⟩
-
-theorem fairCoin_singleton (b : Bool) : fairCoin {b} = 2⁻¹ := by
-  rw [fairCoin, Measure.uniformOfFinset_apply_singleton]
-  simp
 
 /-- Independent fair coins, one for each set. -/
 noncomputable def coinMeasure : Measure (ZFSet.{u} → Bool) :=

@@ -7,8 +7,12 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Size
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.TaskBounds
+public import TopologyByExample.Forcing.Cardinals.CofinalRepetitions
+public import TopologyByExample.Forcing.Cardinals.SmallSets
 import TopologyByExample.Forcing.Capture.Frame.Start.Fixed
-import TopologyByExample.Forcing.Capture.Iteration.Schedule.Repeat
+import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
+import TopologyByExample.Forcing.Capture.Iteration.Schedule.Size
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Scheduling the two-step readings in the original ground
@@ -80,7 +84,8 @@ theorem ground_calendar (hCH : CHIn V)
     (hp : HasInjectionIn V (powersetIn V (aleph1In V)) (aleph2In V))
     (ht : T ∈ V) (hs : SmallIn V T) (wide : Bool) :
     ∃ d, GroundCalendar V T wide d := by
-  obtain ⟨d, hd, hh⟩ := Plan.repetitions (tasks_mem ht wide) (tasks_size hCH hp ht hs wide)
+  obtain ⟨d, hd, hh⟩ :=
+    exists_cofinal_repetitions (tasks_mem ht wide) (tasks_size hCH hp ht hs wide)
   exact ⟨d, ht, hs, hd, hh⟩
 
 /-- Find a later occurrence encompassing both supports of a given task. -/

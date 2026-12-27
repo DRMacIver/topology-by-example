@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.GradedFull.Coded
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.ProperIteration.Guarded
+public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
@@ -118,22 +119,6 @@ theorem isPicIn_codedAt : IsPicIn V (codedAt V w) := .guarded fun _ ↦ isPicIn_
 
 end
 
-/-- Totally proper posets have the slalom property. -/
-theorem slalom_of_totallyProper {N : CTM.{u}} {Q : ForcingPoset N.carrier}
-    (h : TotallyProper N.carrier Q) {H : Set ZFSet.{u}} (hH : IsGeneric Q H) :
-    Slalom N.carrier (N.extend Q hH).carrier := by
-  intro c γ hc hg h1 X hX f hf hfX
-  refine Slalom.refl c γ hc hg h1 X hX f ?_ hfX
-  have hcount : IsCountableIn (N.extend Q hH).carrier f := by
-    have hr := countable_ran_of_isFunction hf (isFunction_of_isFunc hfX)
-      ((dom_eq_of_isFunc hfX).symm ▸ isCountableIn_omega)
-    refine isCountableIn_of_subset hf (prod_mem omega_mem (ran_mem hf)) (fun z hz ↦ ?_)
-      (isCountableIn_prod omega_mem (ran_mem hf) isCountableIn_omega hr)
-    obtain ⟨a, ha, b, -, rfl⟩ := ZFSet.mem_prod.mp (hfX.1 hz)
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, mem_ran.mpr ⟨a, hz⟩⟩
-  exact (RandomGuess.hasMasters_of_totallyProper h).noNew _ hH _ (prod_mem omega_mem hX) _ hf
-    hfX.1 hcount
-
 variable (M : CTM.{u})
 
 /-- The iterand as a poset whose order is given by a formula. -/
@@ -175,7 +160,8 @@ theorem supplies_smallTree_totallyProper :
 
 /-- The iterands have the slalom property. -/
 theorem suppliesSlalom_smallTree : SuppliesSlalom (smallTreeSpec M) :=
-  (supplies_smallTree_totallyProper M).mono fun _ _ h _ hH ↦ slalom_of_totallyProper h hH
+  (supplies_smallTree_totallyProper M).mono fun _ _ h _ hH ↦
+    ProperPreservation.slalom_of_totallyProper h hH
 
 /-- The names of the conditions are small. -/
 theorem smallTree_small : Iterand.HasSmallNames (smallTreeSpec M) := by

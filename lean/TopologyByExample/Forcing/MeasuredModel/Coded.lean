@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.SetsOfNumbers
 public import TopologyByExample.Forcing.MeasuredModel.Transfer
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Merge
 
 /-!
@@ -60,7 +61,7 @@ open MeasuredQSet Encodable Filter
 /-- The indices of the tests which are merged: the test at the place `m` bounds the tests in the
 rows `i ≤ m` at the place `m`. -/
 @[expose] def codedIndices : ZFSet.{u} := ZFSet.sep (fun z ↦ ∃ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega,
-    (i ∈ m ∨ i = m) ∧ z = ZFSet.pair m (ZFSet.pair i m)) (ZFSet.prod ZFSet.omega grid)
+    (i ∈ m ∨ i = m) ∧ z = ZFSet.pair m (ZFSet.pair i m)) (ZFSet.prod ZFSet.omega natPairs)
 
 variable {l : ℕ → ℕ} {x : ℕ → Bool} {e m a b : ℕ} {V : Set ZFSet.{u}} [TransitiveModel V]
 

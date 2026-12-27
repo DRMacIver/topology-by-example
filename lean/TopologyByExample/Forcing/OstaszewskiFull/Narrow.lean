@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
 public import TopologyByExample.Forcing.OstaszewskiFull.Usable
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
@@ -44,18 +45,14 @@ private noncomputable def members (V : Set ZFSet.{u}) [TransitiveModel V] (L P e
   ZFSet.pairSep (fun v F ↦ ∃ a ∈ P, ZFSet.pair a F ∈ D ∧ ∃ Z ∈ powersetIn V ZFSet.omega,
     IsNarrow ZFSet.omega FS L Z ∧ ZFSet.pair a (ZFSet.pair v Z) ∈ e) FS A
 
-/-- The members which are put into the family by conditions with the sequence `v`. -/
-private noncomputable def part (B A v : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun F ↦ ZFSet.pair v F ∈ B) A
-
 /-- Each set `Y` of width `w` allows an extension `v` of `s` for which `E` contains a usable set. -/
 private def Serves (V : Set ZFSet.{u}) [TransitiveModel V] (L T A B s w E : ZFSet.{u}) : Prop :=
   ∀ Y ∈ powersetIn V ZFSet.omega, Thin L w Y → ∃ v ∈ FS.{u}, NLe ZFSet.omega v Y s Y ∧
-    ∃ F ∈ finSets V, F ⊆ E ∧ Usable V T (part B A v) F
+    ∃ F ∈ finSets V, F ⊆ E ∧ Usable V T (sectionIn B A v) F
 
-private theorem usable_part_iff {B v F : ZFSet.{u}} : Usable V T (part B A v) F ↔ ∀ c ∈ codes V,
-    ∃ G ∈ A, ZFSet.pair v G ∈ B ∧ F ⊆ G ∧ ∀ x ∈ G, x ∈ F ∨ ¬ Cov V T c x :=
-  forall₂_congr fun c _ ↦ exists_congr fun G ↦ by simp only [part, ZFSet.mem_sep, and_assoc]
+private theorem usable_part_iff {B v F : ZFSet.{u}} : Usable V T (sectionIn B A v) F ↔
+    ∀ c ∈ codes V, ∃ G ∈ A, ZFSet.pair v G ∈ B ∧ F ⊆ G ∧ ∀ x ∈ G, x ∈ F ∨ ¬ Cov V T c x :=
+  forall₂_congr fun c _ ↦ exists_congr fun G ↦ by simp only [sectionIn, ZFSet.mem_sep, and_assoc]
 
 /-- **There are unboundedly many sets which serve all narrow sets of a given width.** -/
 private theorem exists_serves (hL : L ∈ V) (he : e ∈ V)
@@ -104,7 +101,7 @@ private theorem exists_serves (hL : L ∈ V) (he : e ∈ V)
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn hj)
     exact ⟨j, by simpa using zfNat_mem_iff.mp hj, apply_eq_of_mem hgF hjx⟩
   by_contra! hno
-  have hU : Definable2 V fun v F ↦ Usable V T (part B A v) F := by
+  have hU : Definable2 V fun v F ↦ Usable V T (sectionIn B A v) F := by
     have hC := codes_mem (N := V)
     have h2 : Definable2 V (Cov V T) := ((delta0_cov 2 3 0 1 4).toDefinable2 (M := V)
       [aleph1In V, T, ZFSet.omega] (by simp [hW, hT, hω])).of_iff fun _ _ ↦ Iff.rfl
@@ -114,7 +111,8 @@ private theorem exists_serves (hL : L ∈ V) (he : e ∈ V)
     exact h3.of_iff fun _ _ ↦ usable_part_iff.symm
   obtain ⟨f, hf, hff, hfB⟩ := exists_selector_of_definable (P := fun n Y ↦ Thin L w Y ∧
       ∀ v ∈ FS.{u}, NLe ZFSet.omega v Y s Y → ∀ F ∈ finSets V, (∀ x ∈ F, x ∈ δ ∧ R n x) →
-        ¬ Usable V T (part B A v) F) hω hPω (by unfold Thin NLe; zfdef [hU, hcov]) fun n hn ↦ by
+        ¬ Usable V T (sectionIn B A v) F) hω hPω (by unfold Thin NLe; zfdef [hU, hcov])
+        fun n hn ↦ by
     have := hno _ (hRf hn) ZFSet.sep_subset fun x hx ↦ (ZFSet.mem_sep.mp hx).2.2
     unfold Serves at this
     push Not at this
@@ -145,9 +143,10 @@ private theorem exists_serves (hL : L ∈ V) (he : e ∈ V)
   obtain ⟨v, hv, Z, hZ, hZn, hav⟩ := hc.total a ha
   have hle := (hc.le_iff a ha ξ hξ v hv s hs Z hZ Y hY hZn hYn hav hξs).mp haξ
   have hvK : v ∈ K := hK.countable_subset hFK isCountableIn_finSeqs_omega hv
-  have hpK : part B A v ∈ K := hK.sep hAK (PureDelta0.pair_mem 1 0 2) [v, B] (by simp [hvK, hBK])
+  have hpK : sectionIn B A v ∈ K :=
+    hK.sep hAK (PureDelta0.pair_mem 1 0 2) [v, B] (by simp [hvK, hBK])
     fun _ _ ↦ Iff.rfl
-  have hGp : G ∈ part B A v := ZFSet.mem_sep.mpr ⟨hG, hBm.mpr ⟨hv, hG, a, ha, haG, Z,
+  have hGp : G ∈ sectionIn B A v := ZFSet.mem_sep.mpr ⟨hG, hBm.mpr ⟨hv, hG, a, ha, haG, Z,
     (mem_powersetIn hω).mpr ⟨hZ, hZn.1⟩, hZn, hav⟩⟩
   have hus := usable_cut (fun _ _ _ hn _ hb ↦ h.nb_le hn hb) hK hTK hpK hCK
     (fun x hx ↦ hAs (ZFSet.sep_subset hx)) hGp
@@ -249,7 +248,8 @@ theorem isFullIn_of_isCopy {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set Z
   have hEs : E ⊆ K := hK.countable_subset hEK (isCountableIn_of_finite
     (hK.trans hEK) (mem_finSets.mp hEf).2)
   have hFK' : F ∈ K := hK.finite_mem hTK (mem_finSets.mp hF).2 fun x hx ↦ hEs (hFE hx)
-  have hpK : part B A v ∈ K := hK.sep hAK (PureDelta0.pair_mem 1 0 2) [v, B] (by simp [hvK, hBK])
+  have hpK : sectionIn B A v ∈ K :=
+    hK.sep hAK (PureDelta0.pair_mem 1 0 2) [v, B] (by simp [hvK, hBK])
     fun _ _ ↦ Iff.rfl
   obtain ⟨C, hC, -, hCa⟩ := hu.reflect h hf hK hTK hpK hSK
     (fun x hx ↦ hAs (ZFSet.sep_subset hx)) (hAm.mono ZFSet.sep_subset) hFK' hn ha haK

@@ -34,11 +34,6 @@ open Language Filter CreatureQSet
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {L x Y : ZFSet.{u}}
   {E : ZFSet.{u} → ℕ × ℕ → Finset ℕ}
 
-theorem Language.visible_zero (m : Language.{u}) : m.Visible fun _ _ ↦ ∅ := by
-  have h := m.alg
-  have hh := m.known
-  exact ⟨fun _ _ ↦ m.zero, by trace_def h⟩
-
 theorem exception_test (F : Frame V S X B) (hs : Stored V S B)
     (he : (language F).Fn (fun t _ ↦ E t)) :
     ∃ R, Binary S B R ∧ ∀ t ∈ S, ∀ n j p,

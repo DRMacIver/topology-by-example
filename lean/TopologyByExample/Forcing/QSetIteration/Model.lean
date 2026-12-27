@@ -64,21 +64,6 @@ private theorem exists_linked_of_countable {N : Set ZFSet.{u}} [TransitiveModel 
   · obtain rfl := hci q hpq.mem_right r hr n hn hqn hrn
     exact ⟨p, hpq.mem_left, Q.le_refl p hpq.mem_left, hpq⟩
 
-/-- A Souslin tree settles all questions in a countable set. -/
-theorem souslinTree_settling {N : Set ZFSet.{u}} [TransitiveModel N] {S I : ZFSet.{u}}
-    (hS : S ∈ N) (hT : IsBinarySouslinTreeIn N S) (hI : I ∈ N) (hc : IsCountableIn N I) :
-    SettlingPoset I (souslinTreePoset S hS hT) := by
-  intro E hE hmono p hp
-  have hle {s t : ZFSet.{u}} : (souslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
-    souslinTreePoset_le_iff hS hT
-  have hP : Definable2 N (fun i x ↦ ZFSet.pair x i ∈ E) :=
-    ((PureDelta0.pair_mem 1 0 2).toDefinable2 (M := N) [E] (by simp [hE])).of_iff
-      fun _ _ ↦ Iff.rfl
-  obtain ⟨x, hx, hpx, h⟩ := hT.exists_settling hS hI hc hP
-    (fun i hi y hy z hz hyz h ↦ hmono z y (hle.mpr ⟨hz, hy, hyz⟩) i hi h) hp
-  exact ⟨x, hle.mpr ⟨hx, hp, hpx⟩, fun i hi ↦ (h i hi).imp id fun h r hr ↦
-    h r (hle.mp hr).1 (hle.mp hr).2.2⟩
-
 /-- A filter on a Souslin tree does not meet all levels. -/
 theorem souslinTree_no_filter {N : Set ZFSet.{u}} [TransitiveModel N] {T H : ZFSet.{u}}
     (hT : T ∈ N) (hST : IsBinarySouslinTreeIn N T) (hH : H ∈ N) (hHT : H ⊆ T)
@@ -163,7 +148,7 @@ theorem not_existsBinarySouslinTreeIn (hr : B.Ready d I s) (hs : s) (hI : IsCoun
       fun _ _ ↦ Iff.rfl
   obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := hr.exists_filter hG (souslinTreePoset T hT hST)
     (souslinTreePoset_hasCCC T hT hST) (souslinTree_empty_and_inj hT hST).2
-    (.inr ⟨hs, souslinTree_settling hT hST (hMN hr.questions) hIN⟩) h1
+    (.inr ⟨hs, settlingPoset_souslinTree hT hST (hMN hr.questions) hIN⟩) h1
     (hasInjectionIn_of_subset h1 fun _ h ↦ h) (pairSep_mem hR h1 hT) fun α hα t ht ↦ by
       have hα1 := isLimitOrdinal_aleph1In.2.2 α hα
       obtain ⟨γ, hγ, htf⟩ := hST.1 t ht

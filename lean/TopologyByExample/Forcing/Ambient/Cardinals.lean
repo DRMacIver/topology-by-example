@@ -92,10 +92,10 @@ theorem hasInjectionIn_univ_iff {a b : ZFSet.{u}} :
     fun h => let ⟨f, hf⟩ := isInjection_of_card_le h; ⟨f, Set.mem_univ f, hf⟩⟩
 
 /-- The von Neumann `ω` is the `ZFSet` of the ordinal `ω`. -/
-theorem omega0_toZFSet' : (ω : Ordinal.{u}).toZFSet = ZFSet.omega.{u} := omega0_toZFSet_eq_omega
+alias omega0_toZFSet' := omega0_toZFSet_eq_omega
 
 theorem card_omega : ZFSet.card ZFSet.omega.{u} = ℵ₀ := by
-  rw [← omega0_toZFSet', Ordinal.card_toZFSet, Ordinal.card_omega0]
+  rw [← omega0_toZFSet_eq_omega, Ordinal.card_toZFSet, Ordinal.card_omega0]
 
 /-- In the universe, `a` is countable iff `card a ≤ ℵ₀`. -/
 theorem isCountableIn_univ_iff {a : ZFSet.{u}} :
@@ -125,7 +125,7 @@ theorem cardSuccIn_univ (a : ZFSet.{u}) :
 theorem alephNatIn_univ (n : ℕ) :
     alephNatIn (Set.univ : Set ZFSet.{u}) n = (ω_ (n : Ordinal.{u})).toZFSet := by
   induction n with
-  | zero => rw [alephNatIn_zero, Nat.cast_zero, Ordinal.omega_zero, omega0_toZFSet']
+  | zero => rw [alephNatIn_zero, Nat.cast_zero, Ordinal.omega_zero, omega0_toZFSet_eq_omega]
   | succ n ih =>
     rw [alephNatIn, ih, cardSuccIn_univ, Ordinal.card_toZFSet, Ordinal.card_omega,
       Cardinal.succ_aleph, Cardinal.ord_aleph, Nat.cast_succ]

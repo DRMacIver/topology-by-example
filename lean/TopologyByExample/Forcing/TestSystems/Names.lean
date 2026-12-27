@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Selection
 import TopologyByExample.Forcing.TestSystems.Submodels
 
@@ -69,7 +70,7 @@ theorem exists_forced (hm : Model M.carrier θ N)
       ((pureFormula_isCheck.reindex s₁).and (hφp.reindex s₂)))))
   let c : ℕ → ZFSet.{u} := fun | 0 => P.P | 1 => P.le | 2 => P.one | 3 => τ | _ => X
   have hc : ∀ i, c i ∈ N := fun i ↦ by rcases i with _ | _ | _ | _ | _ <;> assumption
-  have hXP := prod_in hm hP hX
+  have hXP := Model.prod_mem hm hP hX
   refine elemSubmodel_sep_mem hm.elem.2.2 hHt (φ := ψ) hc hXP
     (subset_mem_heredCardLtIn_of_mem hm.mem hm.regular.1 hEM (hH hXP) ZFSet.sep_subset)
       ZFSet.sep_subset fun z hz ↦ ?_
@@ -105,7 +106,7 @@ theorem exists_table_of_name (hm : Model M.carrier θ N)
     ∃ D ∈ N, Table P I C W D ∧
       ∀ x ∈ I, ∃ w ∈ G, ZFSet.pair w (ZFSet.pair x (apply g x)) ∈ D := by
   obtain ⟨τ, hτ, hn, rfl⟩ := (mem_genericSubmodel_iff P hG.one_mem).mp hg
-  have hIC := prod_in hm hI hC
+  have hIC := Model.prod_mem hm hI hC
   obtain ⟨E, hE, -, hEm⟩ := exists_forced hm hpow hPN ho hIC hτ
   have hP := hPN.carrier
   have hl := hPN.order
@@ -140,11 +141,11 @@ theorem exists_table_of_name (hm : Model M.carrier θ N)
         exact ⟨v, h1, b, hb, h2, .inl h3⟩
       · exact ⟨s, .refl hs, _, hap hx, hgW x hx, .inr fun v hv h1 b hb h2 h3 ↦
           h ⟨v, hv, h1, b, hb, h2, h3⟩⟩
-  obtain ⟨D', hD', h3, h4⟩ := exists_mem_model hm (prod_in hm hP hIC) (R := fun D ↦
+  obtain ⟨D', hD', h3, h4⟩ := exists_mem_model hm (Model.prod_mem hm hP hIC) (R := fun D ↦
     TableB P.P P.le (ZFSet.prod P.P (ZFSet.prod I C)) I C W D ∧
       ∀ v ∈ P.P, ∀ x ∈ I, ∀ a ∈ C, ZFSet.pair v (ZFSet.pair x a) ∈ D → ∃ u ∈ P.P,
         ZFSet.pair v u ∈ P.le ∧ S u x a) (by
-      have := prod_in hm hP hIC
+      have := Model.prod_mem hm hP hIC
       unfold TableB S
       bdef hne) hD h1.sub ⟨tableB_iff.mpr h1, fun v _ x _ a _ h ↦ by
         obtain ⟨u, h5, h6⟩ := h2 v x a h
@@ -174,14 +175,14 @@ theorem exists_table_of_name (hm : Model M.carrier θ N)
 theorem exists_rate (hm : Model M.carrier θ N)
     (hpow : powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ) (hPN : Has N P) (ho : P.one ∈ N)
     (hq : IsNGenericIn M.carrier P N q) (hG : IsGeneric P G) (hqG : q ∈ G) (hC : C ∈ N)
-    (hR : R ∈ N) (hg : g ∈ genericSubmodel P N G) (hgf : ZFSet.IsFunc grid C g) (hρ : ρ ∈ R)
+    (hR : R ∈ N) (hg : g ∈ genericSubmodel P N G) (hgf : ZFSet.IsFunc natPairs C g) (hρ : ρ ∈ R)
     (hgρ : ∀ i m : ℕ, ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat i) (zfNat m))) ∈ ρ) :
     ∃ ρ' ∈ R, ρ' ∈ N ∧
       ∀ i m : ℕ, ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat i) (zfNat m))) ∈ ρ' := by
   obtain ⟨τ, hτ, hn, rfl⟩ := (mem_genericSubmodel_iff P hG.one_mem).mp hg
   have hω := omega_in hm hPN
   have hgr := grid_in hm hPN
-  have hIC := prod_in hm hgr hC
+  have hIC := Model.prod_mem hm hgr hC
   obtain ⟨E, hE, -, hEm⟩ := exists_forced hm hpow hPN ho hIC hτ
   have hP := hPN.carrier
   have hl := hPN.order
@@ -203,12 +204,12 @@ theorem exists_rate (hm : Model M.carrier θ N)
     rw [val_check hG.one_mem] at h
     exact (apply_eq_of_mem hgfn h).symm
   let S (p σ : ZFSet.{u}) : Prop := ∀ v ∈ P.P, ZFSet.pair v p ∈ P.le → ∀ e ∈ ZFSet.omega,
-    ∀ m ∈ ZFSet.omega, ∀ x ∈ grid, x = ZFSet.pair e m → ∀ a ∈ C,
+    ∀ m ∈ ZFSet.omega, ∀ x ∈ natPairs, x = ZFSet.pair e m → ∀ a ∈ C,
       ZFSet.pair v (ZFSet.pair x a) ∈ E → ZFSet.pair m a ∈ σ
   -- Some condition in the generic set forces the given rate.
   obtain ⟨p, hpG, hp⟩ : ∃ p ∈ G, S p ρ := by
     obtain ⟨p, hpG, hp⟩ := hG.meets_dense (ZFSet.sep (fun p ↦ S p ρ ∨ ∃ e ∈ ZFSet.omega,
-      ∃ m ∈ ZFSet.omega, ∃ x ∈ grid, x = ZFSet.pair e m ∧ ∃ a ∈ C,
+      ∃ m ∈ ZFSet.omega, ∃ x ∈ natPairs, x = ZFSet.pair e m ∧ ∃ a ∈ C,
         ZFSet.pair p (ZFSet.pair x a) ∈ E ∧ ZFSet.pair m a ∉ ρ) P.P)
       (sep_mem_of_definable (by unfold S; zfdef) hPM) fun p hp ↦ by
         by_cases h : S p ρ
@@ -256,7 +257,7 @@ theorem exists_rate (hm : Model M.carrier θ N)
       exact ⟨σ, ZFSet.mem_sep.mpr ⟨h1, h2⟩⟩)
   obtain ⟨hσR, hσ⟩ := ZFSet.mem_sep.mp hσ
   refine ⟨σ, hσR, hσN, fun i m ↦ ?_⟩
-  have hx : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ grid :=
+  have hx : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ natPairs :=
     ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
   have hap := apply_mem_codomain hgf hx
   have hxa := ZFSet.pair_mem_prod.mpr ⟨hx, hap⟩
@@ -280,7 +281,7 @@ private theorem Relative.goodR_of_goodAt_one {bad : ZFSet.{u} → ZFSet.{u} → 
     (hC : ∀ a ∈ C, ∃ t ∈ G, bad t a) : GoodR { T with bad := C } R (genericSubmodel P N G) := by
   have hω := omega_in hm hPN
   have hgr := grid_in hm hPN
-  have hgA := prod_in hm hgr hT.A
+  have hgA := Model.prod_mem hm hgr hT.A
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hPM := P.P_mem
   have hlM := P.le_mem

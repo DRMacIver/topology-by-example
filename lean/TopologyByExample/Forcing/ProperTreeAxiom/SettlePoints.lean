@@ -6,10 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.TreeGround
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.ProperTreeAxiom.CountableClosure
 import TopologyByExample.Forcing.RandomSouslin.Tree
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # Settling relations between points and nodes of a Souslin tree
@@ -215,7 +217,7 @@ private theorem exists_miss_of_static (hq : q ∈ closers V I R k z) (hb : b ∈
   have hI := S.fam.idx_mem
   have hX := S.conds_in
   have hW := S.tree_mem
-  have hr := reals_mem (V := V)
+  have hr := realsIn_mem (V := V)
   have hL := S.fam.definable_condLe
   have ht₀V := TransitiveModel.trans hW ht₀
   have hqV := TransitiveModel.trans hX hq
@@ -226,7 +228,7 @@ private theorem exists_miss_of_static (hq : q ∈ closers V I R k z) (hb : b ∈
     (.bex' (.const hX) (.and (hL.app (.var 0) (.const hqV))
       (N.definable.app (.var 0) (.var 2) (.var 1))))
   obtain ⟨e, he, hef, hes⟩ := hasSurjectionIn_of_hasInjectionIn hW aleph1In_mem ht₀
-    (SplittingColumns.souslinTree_small hW S.tree)
+    (S.tree.hasInjectionIn_aleph1 hW)
   have heW {α : ZFSet.{u}} (hα : α ∈ aleph1In V) : apply e α ∈ W := apply_mem_codomain hef hα
   obtain ⟨T, hT, hTf, hTs⟩ := exists_selector_of_definable (aleph1In_mem (M := V)) hr
     (P := fun α E ↦ Around V R z E ∧
@@ -318,7 +320,7 @@ theorem exists_settled (hq₀ : q₀ ∈ closers V I R k z) :
             (IsGood V I R k z Φ q' s ∨ Misses V I R k z W Φ q' a s) := by
   have hO := S.closedOrder
   have hW := S.tree_mem
-  have h0 := S.tree.empty_mem
+  have h0 := (empty_mem_souslinTree S.tree)
   have hG := S.definable_isGood N
   have hP := S.definable_isPoor N
   have hM := S.definable_misses N

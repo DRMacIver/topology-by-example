@@ -86,18 +86,6 @@ section Congr
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {S b : ZFSet.{u}}
 
-private theorem objects_congr (h : aleph1In W = aleph1In V) : objects W S b = objects V S b := by
-  unfold objects Apart
-  rw [h, finSets_congr h]
-
-private theorem lefts_congr (h : aleph1In W = aleph1In V) : lefts W S b = lefts V S b := by
-  unfold lefts
-  rw [objects_congr h, h, finSets_congr h]
-
-private theorem rights_congr (h : aleph1In W = aleph1In V) : rights W S b = rights V S b := by
-  unfold rights
-  rw [objects_congr h, h, finSets_congr h]
-
 end Congr
 
 /-- The approximation systems belong to one set of the model. -/

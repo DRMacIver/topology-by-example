@@ -89,7 +89,7 @@ theorem stop_on (hx : X ∈ V) (hm : m ∈ ZFSet.omega)
     have hd' : Definable2 V P := by
       unfold P
       zfdef [def_acts hx hkv' hkv, hr]
-    obtain ⟨β, hβ, hb⟩ := bound_requests (patterns_mem hk' hk hd)
+    obtain ⟨β, hβ, hb⟩ := exists_countable_bound (patterns_mem hk' hk hd)
       (patterns_count hk' hk hd hc) hd' fun σ hσ ↦ by
         obtain ⟨g, hg, ha⟩ := acts_exists hx hk' hk hd hs hσ
         obtain ⟨a, ha', he⟩ := hf.comp (.of_acts hkv hs hσ hg ha) hx (trans omega_mem hm) hkv

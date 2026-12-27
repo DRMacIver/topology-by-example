@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Width
+public import TopologyByExample.Forcing.Poset.Meets
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.HechlerIteration.Poset
 import TopologyByExample.Forcing.OpenColouring.Statement
@@ -265,7 +266,7 @@ theorem meet_iff (hE : IsFins (ZFSet.prod ZFSet.omega W) E) (hΦ : IsFins W Φ) 
     (hξ : ξ ∈ W) (hη : η ∈ W) (ha : a ∈ Φ) (hb : b ∈ Φ) (hU : U ∈ N) (hV : V ∈ N)
     (hU' : TreeCond ZFSet.omega W E Φ S a U) (hV' : TreeCond ZFSet.omega W E Φ S b V)
     (h1 : ZFSet.pair ξ (ZFSet.pair a U) ∈ e) (h2 : ZFSet.pair η (ZFSet.pair b V) ∈ e) :
-    Meet W R ξ η ↔ (∀ x ∈ a, x ∉ V) ∧ ∀ x ∈ b, x ∉ U := by
+    Meets W R ξ η ↔ (∀ x ∈ a, x ∉ V) ∧ ∀ x ∈ b, x ∉ U := by
   constructor
   · rintro ⟨ζ, hζ, h3, h4⟩
     obtain ⟨c, hc, X, hX, hX', h5⟩ := h.total ζ hζ

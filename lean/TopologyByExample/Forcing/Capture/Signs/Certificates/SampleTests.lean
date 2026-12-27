@@ -54,7 +54,7 @@ theorem Readings.avoid_test (h : Readings m x F) (hr : Binary m.space m.tests R)
     apply Scalar.le (Scalar.abs (Scalar.comp₂ h.fields Simple.id.fst.snd.fn Simple.id.snd.fn))
     exact (Scalar.of_fraction (Fn.const (1, 0, k))).of_eq fun _ _ _ ↦ by
       simp [threshold, fraction]
-  obtain ⟨K, hK, hk⟩ := (ha.and hf).eval m.blank
+  obtain ⟨K, hK, hk⟩ := (ha.and hf).eval m.visible_zero
   refine Read.of_iff m.alg.toDomain (Read.and m.alg hr
     (hK.app (.pair (.var 0) (.var 1)) (.const (m.arg 0)))) fun ρ hρ ↦ ?_
   refine and_congr Iff.rfl ?_
@@ -64,7 +64,7 @@ theorem Readings.cell_test (h : Readings m x F) (hr : Binary m.space m.tests R)
     (he : m.Fn fun _ _ i ↦ e (zfNat i))
     (hε : m.Scalar fun _ _ (_ : ℕ) ↦ ε / 2) :
     Ternary m.space m.tests fun t ↦ cell e ε (R t) (x t) (F t) := by
-  obtain ⟨K, hK, hk⟩ := (he.fits h.positions h.fields hε).eval m.blank
+  obtain ⟨K, hK, hk⟩ := (he.fits h.positions h.fields hε).eval m.visible_zero
   have ht : Ternary m.space m.tests fun t i z ↦ i ∈ ZFSet.omega ∧ R t z ∧
       K (ZFSet.pair t z) i := by
     have hω := m.naturals

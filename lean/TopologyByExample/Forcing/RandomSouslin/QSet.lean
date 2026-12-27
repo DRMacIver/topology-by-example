@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Random.FairCoin
 public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.RandomSouslin.Points
 public import TopologyByExample.Forcing.RandomSouslin.Random

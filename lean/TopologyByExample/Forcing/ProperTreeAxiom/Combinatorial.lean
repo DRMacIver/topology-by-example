@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -35,21 +36,17 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CccPrecaliber
 
-/-- The conditions `p` and `q` have a common extension. -/
-def CompatIn (P le p q : ZFSet.{u}) : Prop :=
-  ∃ r ∈ P, ZFSet.pair r p ∈ le ∧ ZFSet.pair r q ∈ le
-
 /-- The set `A` of pairs of a condition and a node is a name for an antichain of `W`. -/
 def IsAntichainTable (P le W A : ZFSet.{u}) : Prop :=
   A ⊆ ZFSet.prod P W ∧ ∀ p ∈ P, ∀ q ∈ P, ∀ s ∈ W, ∀ t ∈ W, ZFSet.pair p s ∈ A →
-    ZFSet.pair q t ∈ A → CompatIn P le p q → s ≠ t → ¬ s ⊆ t
+    ZFSet.pair q t ∈ A → Meets P le p q → s ≠ t → ¬ s ⊆ t
 
 /-- The poset keeps the tree `W`: below every condition, the antichain given by a table has a
 countable bound. -/
 def KeepsTreeIn (N : Set ZFSet.{u}) (P le W : ZFSet.{u}) : Prop :=
   ∀ A ∈ N, IsAntichainTable P le W A → ∀ p ∈ P, ∃ q ∈ P, ZFSet.pair q p ∈ le ∧
     ∃ C ∈ N, IsCountableIn N C ∧
-      ∀ r ∈ P, ∀ s ∈ W, ZFSet.pair r s ∈ A → CompatIn P le r q → s ∈ C
+      ∀ r ∈ P, ∀ s ∈ W, ZFSet.pair r s ∈ A → Meets P le r q → s ∈ C
 
 /-- **The proper forcing axiom for some Souslin tree.** There is a Souslin tree `W` such that every
 proper poset which keeps `W` has filters meeting any `ℵ₁` dense sets. -/

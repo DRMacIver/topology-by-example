@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PointKept.Readable
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Proper.ClubWitness
 import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
@@ -45,18 +47,18 @@ structure IsSeq (C 𝔽 B f : ZFSet.{u}) (ℓ : ℕ → ℕ) (S F : ℕ → ZFSe
   cond : ∀ i, S i ∈ C
   fin : ∀ i, F i ∈ 𝔽
   sub : ∀ i L H, ZFSet.pair L H ∈ F i → H ∈ B
-  cone : ∀ i, ∀ v ∈ S i, cone (S i) v ∈ C
+  cone : ∀ i, ∀ v ∈ S i, subtreeAt (S i) v ∈ C
 
 /-- Membership in the cone of a node, with bounded quantifiers. -/
-theorem eq_cone_iff {c T v : ZFSet.{u}} : c = cone T v ↔ (∀ x ∈ c, x ∈ T ∧
+theorem eq_cone_iff {c T v : ZFSet.{u}} : c = subtreeAt T v ↔ (∀ x ∈ c, x ∈ T ∧
     ((∀ y ∈ x, y ∈ v) ∨ ∀ y ∈ v, y ∈ x)) ∧
       ∀ x ∈ T, ((∀ y ∈ x, y ∈ v) ∨ ∀ y ∈ v, y ∈ x) → x ∈ c := by
   constructor
   · rintro rfl
-    exact ⟨fun x hx ↦ mem_cone.mp hx, fun x hx h ↦ mem_cone.mpr ⟨hx, h⟩⟩
+    exact ⟨fun x hx ↦ mem_subtreeAt.mp hx, fun x hx h ↦ mem_subtreeAt.mpr ⟨hx, h⟩⟩
   · rintro ⟨h1, h2⟩
-    exact ZFSet.ext fun x ↦ ⟨fun hx ↦ mem_cone.mpr (h1 x hx), fun hx ↦
-      h2 x (mem_cone.mp hx).1 (mem_cone.mp hx).2⟩
+    exact ZFSet.ext fun x ↦ ⟨fun hx ↦ mem_subtreeAt.mpr (h1 x hx), fun hx ↦
+      h2 x (mem_subtreeAt.mp hx).1 (mem_subtreeAt.mp hx).2⟩
 
 namespace IsSeq
 
@@ -81,11 +83,11 @@ theorem ar_level (hN : ArithModel V θ N) (hf : f ∈ N) (hC : C ∈ N) (h𝔽 :
     Ar (reals N) fun p : ℕ × ℕ ↦ ℓ p.1 = p.2 := by
   have hne := hN.nonempty
   have hω := hN.omega
-  have hCF := prod_mem_submodel hN.model hC h𝔽
+  have hCF := PPointLimit.Model.prod_mem hN.model hC h𝔽
   have h𝒩 := hN.arithClosed
   obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun n i v ↦ encode (i, v) = n)
     (by arith h𝒩)
-  have h1 := MeasuredQSet.ar_mem (hN.real (R := fun n ↦
+  have h1 := ar_mem (hN.real (R := fun n ↦
     ∃ i ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, ZFSet.pair n (ZFSet.pair i v) ∈ φ ∧
     ∃ m ∈ ZFSet.omega, ∃ z ∈ ZFSet.prod C 𝔽,
       ZFSet.pair i (ZFSet.pair m z) ∈ f ∧ ∃ T ∈ C, ∃ G ∈ 𝔽, z = ZFSet.pair T G ∧ m = v)
@@ -106,10 +108,10 @@ theorem ar_tree (hN : ArithModel V θ N) (hf : f ∈ N) (hC : C ∈ N) (h𝔽 : 
     Ar (reals N) fun p : ℕ × List ℕ ↦ node p.2 ∈ S p.1 := by
   have hne := hN.nonempty
   have hω := hN.omega
-  have hCF := prod_mem_submodel hN.model hC h𝔽
+  have hCF := PPointLimit.Model.prod_mem hN.model hC h𝔽
   have hF : finSeqs ZFSet.omega.{u} ∈ N := elemSubmodel_finSeqs_mem hN.model.mem hN.model.regular
     hN.model.omega hN.model.elem.2.2 hω hω
-  have h1 := sep_mem_model hN.model (prod_mem_submodel hN.model hω hF) (R := fun q ↦
+  have h1 := sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hω hF) (R := fun q ↦
     ∃ i ∈ ZFSet.omega.{u}, ∃ v ∈ finSeqs ZFSet.omega.{u}, q = ZFSet.pair i v ∧
       ∃ m ∈ ZFSet.omega, ∃ z ∈ ZFSet.prod C 𝔽, ZFSet.pair i (ZFSet.pair m z) ∈ f ∧
         ∃ T ∈ C, ∃ G ∈ 𝔽, z = ZFSet.pair T G ∧ v ∈ T) (by bdef hne)
@@ -128,8 +130,8 @@ theorem ar_codes (hN : ArithModel V θ N) (hf : f ∈ N) (hC : C ∈ N) (h𝔽 :
       p.2.2 ∈ codesAt (S p.1.1) (F p.1.1) p.1.2 p.2.1 := by
   have hne := hN.nonempty
   have hω := hN.omega
-  have hg := prod_mem_submodel hN.model hω hω
-  have hCF := prod_mem_submodel hN.model hC h𝔽
+  have hg := PPointLimit.Model.prod_mem hN.model hω hω
+  have hCF := PPointLimit.Model.prod_mem hN.model hC h𝔽
   have h𝒩 := hN.arithClosed
   have hF : finSeqs ZFSet.omega.{u} ∈ N := elemSubmodel_finSeqs_mem hN.model.mem hN.model.regular
     hN.model.omega hN.model.elem.2.2 hω hω
@@ -139,7 +141,7 @@ theorem ar_codes (hN : ArithModel V θ N) (hf : f ∈ N) (hC : C ∈ N) (h𝔽 :
     (by arith h𝒩)
   let K (j a v T G : ZFSet.{u}) : Prop := v ∈ T ∧ ∃ L ∈ ZFSet.omega.{u}, (∀ y ∈ L, y ∈ j) ∧
     ∃ H ∈ B, ZFSet.pair L H ∈ G ∧ ∃ i ∈ ZFSet.omega.{u}, (∀ y ∈ i, y ∈ j) ∧
-      ∃ x ∈ grid, x = ZFSet.pair i j ∧ ∃ c ∈ C, ((∀ x ∈ c, x ∈ T ∧
+      ∃ x ∈ natPairs, x = ZFSet.pair i j ∧ ∃ c ∈ C, ((∀ x ∈ c, x ∈ T ∧
         ((∀ y ∈ x, y ∈ v) ∨ ∀ y ∈ v, y ∈ x)) ∧
           ∀ x ∈ T, ((∀ y ∈ x, y ∈ v) ∨ ∀ y ∈ v, y ∈ x) → x ∈ c) ∧
             ZFSet.pair c (ZFSet.pair x a) ∈ H
@@ -156,7 +158,7 @@ theorem ar_codes (hN : ArithModel V θ N) (hf : f ∈ N) (hC : C ∈ N) (h𝔽 :
       exact ⟨h1, _, zfNat_mem_omega L, zfNat_subset_iff.mpr hL, H, hHB, hH, _, zfNat_mem_omega i',
         zfNat_subset_iff.mpr hi, _, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i', zfNat_mem_omega j⟩,
         rfl, _, h.cone i _ h1, eq_cone_iff.mp rfl, h2⟩
-  have h1 := sep_mem_model hN.model (prod_mem_submodel hN.model hω hF) (R := fun q ↦
+  have h1 := sep_mem_model hN.model (PPointLimit.Model.prod_mem hN.model hω hF) (R := fun q ↦
     ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ finSeqs ZFSet.omega.{u}, q = ZFSet.pair n v ∧
       ∃ i ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u}, ∃ a ∈ ZFSet.omega.{u},
         ZFSet.pair n (ZFSet.pair i j) ∈ φ ∧ ZFSet.pair n (ZFSet.pair j a) ∈ ψ ∧

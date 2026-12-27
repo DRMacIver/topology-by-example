@@ -75,6 +75,16 @@ theorem split {P Q : ForcingPoset V} {K : Set ZFSet.{u}}
   · rintro ⟨p, hp, q, hq, rfl⟩
     exact (he p q).mpr ⟨hp, hq⟩
 
+/-- A generic filter of a product is a product of generic filters. -/
+theorem exists_eq_joint {P Q : ForcingPoset V} (h : IsGeneric (prodPoset P Q) G) :
+    ∃ K H, IsGeneric P K ∧ IsGeneric Q H ∧ G = joint K H := by
+  obtain ⟨hK, hH, he⟩ := prod_generic_split h
+  refine ⟨_, _, hK, hH, Set.ext fun z ↦ ⟨fun hz ↦ ?_, ?_⟩⟩
+  · obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp (h.subset hz)
+    exact mem_joint.mpr ((he _ _).mp hz)
+  rintro ⟨p, hp, q, hq, rfl⟩
+  exact (he _ _).mpr ⟨hp, hq⟩
+
 variable {P Q : ForcingPoset V}
   (hg : IsGeneric P G) (hh : IsGeneric Q H)
   (hx : IsGeneric (prodPoset P Q) (joint G H))

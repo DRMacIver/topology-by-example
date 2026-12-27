@@ -159,22 +159,6 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (m : MeasureRep.{u, v} M.car
 
 include m
 
-/-- The weakest condition represents a set of measure one. -/
-theorem measure_one : m.μ.real (m.c P.one) = 1 := by
-  refine le_antisymm measureReal_le_one
-    (le_of_forall_pos_lt_add fun ε hε ↦ ?_)
-  obtain ⟨Q, hQ, h⟩ := m.exhaust {P.one} (singleton_mem P.one_mem)
-    (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ P.one_mem_P)
-    ⟨fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ P.one_mem_P, fun p hp q hq hne ↦
-      (hne ((ZFSet.mem_singleton.mp hp).trans (ZFSet.mem_singleton.mp hq).symm)).elim⟩
-    (fun p hp ↦ ⟨_, ZFSet.mem_singleton.mpr rfl, p, hp, .refl hp, P.le_one p hp⟩) ε hε
-  have h1 : (⋃ q ∈ Q, m.c q) ⊆ m.c P.one :=
-    Set.iUnion₂_subset fun q hq ↦ (ZFSet.mem_singleton.mp (hQ q hq) ▸ subset_rfl)
-  have h2 := (measureReal_mono (μ := m.μ) (Set.compl_subset_compl.mpr h1)).trans_lt h
-  rw [measureReal_compl (m.meas _ P.one_mem_P)] at h2
-  simp only [probReal_univ] at h2
-  linarith
-
 /-- The union of a regular set lies in the set of the weakest condition. -/
 theorem event_subset_one (S : ZFSet.{u} → Prop) : m.event S ⊆ m.c P.one :=
   Set.iUnion₂_subset fun q hq ↦ m.mono _ _ (P.le_one q hq.1)

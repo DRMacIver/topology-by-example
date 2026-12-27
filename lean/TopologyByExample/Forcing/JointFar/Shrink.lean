@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointFar.Usable
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.SouslinFree.Catch
 
@@ -65,7 +66,7 @@ theorem ParModel.exists_index_seq (hK : ParModel V θ K E k B) (hE : ∃ R, R �
     ((Set.finite_singleton x).subset fun _ h ↦ ZFSet.mem_singleton.mp h)
       fun _ h ↦ ZFSet.mem_singleton.mp h ▸ hx
   let d := ZFSet.prod E (ZFSet.prod (aleph1In V) {β})
-  have hdK : d ∈ K := model_prod_mem hM hK.rels (model_prod_mem hM h1 (hs hβK))
+  have hdK : d ∈ K := Model.prod_mem hM hK.rels (Model.prod_mem hM h1 (hs hβK))
   have hd : IsTask V E d := fun R hR γ hγ ↦ ⟨β, hβ1, ZFSet.pair_mem_prod.mpr ⟨hR,
     ZFSet.pair_mem_prod.mpr ⟨hγ, ZFSet.mem_singleton.mpr rfl⟩⟩⟩
   refine ⟨ZFSet.pair (insert ∅ ∅) (ZFSet.pair {d} R), mem_indices.mpr
@@ -168,13 +169,13 @@ theorem exists_isLimit (hOV : O ∈ V) (hO : Usable V E k B K O) :
 
 /-- **Keeping a promise.** Below a usable set there are a usable set and an index such that
 uncountably many sets of the promise belong to all ultrafilters of the index. -/
-theorem exists_kept (hσ : Side V E k B K σ) (hOr : O ∈ reals V) (hO : Usable V E k B K O)
+theorem exists_kept (hσ : Side V E k B K σ) (hOr : O ∈ realsIn V) (hO : Usable V E k B K O)
     (hQ : Q ∈ E) (hQK : Q ∈ K) (hfV : f ∈ V) (hβ : β ∈ Model.height V K)
     (hb : ∀ z ∈ Z, apply B β ∈ z → Often V (Around V (σ Q) z) f) :
-    ∃ G ∈ reals V, Usable V E k B K (O ∩ G) ∧ ∃ t ∈ indices V E K,
+    ∃ G ∈ realsIn V, Usable V E k B K (O ∩ G) ∧ ∃ t ∈ indices V E K,
       Often V (fun W ↦ ∀ y, IsPoint V E k B K (O ∩ G) t y → In k y W) f := by
   have hKV := hK.elem.1
-  have hP := reals_mem (V := V)
+  have hP := realsIn_mem (V := V)
   have h1 := aleph1In_mem (M := V)
   have hE := S.rels_mem
   have hOV := trans hP hOr
@@ -190,13 +191,13 @@ theorem exists_kept (hσ : Side V E k B K σ) (hOr : O ∈ reals V) (hO : Usable
   have hpos {F} (hF : F ∈ z) := hlim F hF
   -- the sets which are not positive
   let J := ZFSet.sep (fun X ↦ ∃ t ∈ indices V E K, ∀ y ∈ Model.height V K,
-    IsPoint V E k B K O t y → ¬ In k y X) (reals V)
+    IsPoint V E k B K O t y → ¬ In k y X) (realsIn V)
   have hdJ : Definable1 V fun X ↦ ∃ t ∈ indices V E K, ∀ y ∈ Model.height V K,
       IsPoint V E k B K O t y → ¬ In k y X := .bex' (.const hT) (.ball' (.const hδ) (.imp
     (definable_isPoint hE hkV S.seq_mem hKV (.const hOV) (.var 1) (.var 0))
       (.not (.mem' (.pair (.var 0) (.var 2)) (.const hkV)))))
   have hJV : J ∈ V := sep_mem_of_definable hdJ hP
-  have hJ {X} (hX : X ∈ reals V) (h : X ∉ J) : ∀ t ∈ indices V E K,
+  have hJ {X} (hX : X ∈ realsIn V) (h : X ∉ J) : ∀ t ∈ indices V E K,
       ∃ y, IsPoint V E k B K O t y ∧ In k y X := fun t ht ↦ by
     by_contra! hno
     exact h (ZFSet.mem_sep.mpr ⟨hX, t, ht, fun y _ hy ↦ hno y hy⟩)
@@ -216,11 +217,11 @@ theorem exists_kept (hσ : Side V E k B K σ) (hOr : O ∈ reals V) (hO : Usable
     (S.ults_inter z hz) omega_reals ⟨_, omega_reals, S.omega_mem_of_isLimit hK hz hlim,
       hco ▸ T.far_empty⟩
   -- one member of the family and one index are used often
-  let H := ZFSet.sep (fun α ↦ ∃ W ∈ reals V, ZFSet.pair α W ∈ f ∧ Around V (σ Q) z W) (aleph1In V)
+  let H := ZFSet.sep (fun α ↦ ∃ W ∈ realsIn V, ZFSet.pair α W ∈ f ∧ Around V (σ Q) z W) (aleph1In V)
   have hH : H ∈ V := by
     have := definable_around T.toFarRel hzV
     exact sep_mem_of_definable (by zfdef [this]) h1
-  let A (i ξ : ZFSet.{u}) : Prop := ∃ W ∈ reals V, ZFSet.pair ξ W ∈ f ∧ ∀ y ∈ Model.height V K,
+  let A (i ξ : ZFSet.{u}) : Prop := ∃ W ∈ realsIn V, ZFSet.pair ξ W ∈ f ∧ ∀ y ∈ Model.height V K,
     IsPoint V E k B K (O ∩ fst i) (snd i) y → In k y W
   have hA : Definable2 V A := .bex' (.const hP) (.and (.mem' (.pair (.var 2) (.var 0)) (.const hfV))
     (.ball' (.const hδ) (.imp (definable_isPoint hE hkV S.seq_mem hKV
@@ -250,11 +251,11 @@ theorem exists_kept (hσ : Side V E k B K σ) (hOr : O ∈ reals V) (hO : Usable
 
 /-- **Being apart.** Below a usable set there is a usable set which is far from a set almost
 containing a member of the sequence. -/
-theorem exists_usable_apart (hσ : Side V E k B K σ) (hOr : O ∈ reals V)
+theorem exists_usable_apart (hσ : Side V E k B K σ) (hOr : O ∈ realsIn V)
     (hO : Usable V E k B K O) (hQ : Q ∈ E) (hQK : Q ∈ K) :
-    ∃ G ∈ reals V, Usable V E k B K (O ∩ G) ∧ ∃ b ∈ reals V, Far (σ Q) G b ∧
+    ∃ G ∈ realsIn V, Usable V E k B K (O ∩ G) ∧ ∃ b ∈ realsIn V, Far (σ Q) G b ∧
       ∃ γ ∈ aleph1In V, AlmostSubset (apply B γ) b := by
-  obtain ⟨z, hz, hlim⟩ := S.exists_isLimit hK (trans reals_mem hOr) hO
+  obtain ⟨z, hz, hlim⟩ := S.exists_isLimit hK (trans realsIn_mem hOr) hO
   have hQ' := hσ.mem Q hQ hQK
   have T := (S.setting _ hQ').toFarRel
   obtain ⟨W, hWz, b, hb, hWb, γ, hγ, hs⟩ := S.exists_apart _ hQ' z hz

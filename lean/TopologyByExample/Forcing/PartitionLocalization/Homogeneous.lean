@@ -8,7 +8,9 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Homogeneous
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionLocalization.Meagre
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Cardinals.CountablePowers
@@ -84,7 +86,7 @@ private theorem exists_block_assignment (hp : IsFat D V p) {b : ℕ → ℕ} {β
     (hC : ∀ j, β₀ ≤ j → ∏ i ∈ Finset.range j, b i ≤ Num.C j)
     (hbig : ∀ t ∈ p, β₀ ≤ lh t → Spl D 1 p t) (hβ : β₀ ≤ β) :
     ∃ E ∈ powersetIn V (ZFSet.prod p ZFSet.omega), ∀ t ∈ p, β ≤ lh t → lh t < β' →
-      Keeps D p E t ∧ ∀ i < lh t, DecidedAt U p β' i → Constant U F p β' (sec E) t i := by
+      Keeps D p E t ∧ ∀ i < lh t, DecidedAt U p β' i → Constant U F p β' (sectionOf E) t i := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hpV := hp.mem
   have hpt := hp.tree
@@ -134,7 +136,7 @@ private theorem exists_block_assignment (hp : IsFat D V p) {b : ℕ → ℕ} {β
     have h5 := lh_mono (snoc_mem_finSeqs (hpt.seq hr) (zfNat_mem_omega d)) (hpt.seq hv) hdv
     have h6 := lh_mono (hpt.seq ht) (hpt.seq hr) htr
     rw [lh_snoc (hpt.seq hr)] at h5
-    exact (hEi hr (by omega) (by omega)).mp (mem_sec.mp (hf r hr htr d hdv))
+    exact (hEi hr (by omega) (by omega)).mp (mem_sectionOf.mp (hf r hr htr d hdv))
 
 /-- **Homogeneous conditions.** Let `s` be an increasing sequence of levels of the model. A fat
 tree with big sets of labels contains one in which each node `t` with length between `s n` and
@@ -177,7 +179,7 @@ theorem IsFat.exists_pass (hp : IsFat D V p) (hMV : M ⊆ V) (hXV : X ∈ V) (hU
   have hP {E : ZFSet.{u}} (n : ℕ) : P (zfNat n) E ↔
       ∀ t ∈ p, s n ≤ lh t → lh t < s (n + 1) → Keeps D p E t ∧
         ∀ i < lh t, DecidedAt U p (s (n + 1)) i → ∃ x ∈ X, ∀ v ∈ p, lh v = s (n + 1) → t ⊆ v →
-          Follows p (sec E) t v → ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U := by
+          Follows p (sectionOf E) t v → ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U := by
     have hdl {v : ZFSet.{u}} (hv : v ∈ p) {k : ℕ} : dom v = zfNat k ↔ lh v = k := by
       rw [dom_eq (hpt.seq hv), zfNat_injective.eq_iff]
     have hkeep {t : ZFSet.{u}} (ht : t ∈ p) : (∀ m ∈ ZFSet.omega.{u}, m ⊆ dom t →
@@ -207,11 +209,11 @@ theorem IsFat.exists_pass (hp : IsFat D V p) (hMV : M ⊆ V) (hXV : X ∈ V) (hU
         rw [dom_eq (hpt.seq ht), zfNat_subset_iff] at hmt
         exact (hA m).mp (h m hmt ((hS m).mpr hs))
     have hfol {t v : ZFSet.{u}} : (∀ r ∈ p, t ⊆ r → ∀ d ∈ ZFSet.omega.{u}, snoc r d ⊆ v →
-        ZFSet.pair r d ∈ E) ↔ Follows p (sec E) t v := by
+        ZFSet.pair r d ∈ E) ↔ Follows p (sectionOf E) t v := by
       refine forall₂_congr fun r hr ↦ imp_congr_right fun _ ↦ ⟨fun h d hd ↦
-        mem_sec.mpr (h _ (zfNat_mem_omega d) hd), fun h d hd hdv ↦ ?_⟩
+        mem_sectionOf.mpr (h _ (zfNat_mem_omega d) hd), fun h d hd hdv ↦ ?_⟩
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp hd
-      exact mem_sec.mp (h d hdv)
+      exact mem_sectionOf.mp (h d hdv)
     have hdec {i : ℕ} : (∀ v ∈ p, dom v = zfNat (s (n + 1)) →
         ∃ x ∈ X, ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U) ↔ DecidedAt U p (s (n + 1)) i := by
       refine forall₂_congr fun v hv ↦ imp_congr (hdl hv) ⟨fun ⟨x, _, h⟩ ↦ ⟨x, h⟩,
@@ -219,7 +221,7 @@ theorem IsFat.exists_pass (hp : IsFat D V p) (hMV : M ⊆ V) (hXV : X ∈ V) (hU
     have hcst {t x : ZFSet.{u}} {i : ℕ} : (∀ v ∈ p, dom v = zfNat (s (n + 1)) → t ⊆ v →
         (∀ r ∈ p, t ⊆ r → ∀ d ∈ ZFSet.omega.{u}, snoc r d ⊆ v → ZFSet.pair r d ∈ E) →
           ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U) ↔ ∀ v ∈ p, lh v = s (n + 1) → t ⊆ v →
-          Follows p (sec E) t v → ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U :=
+          Follows p (sectionOf E) t v → ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U :=
       forall₂_congr fun v hv ↦ imp_congr (hdl hv) (imp_congr_right fun _ ↦
         imp_congr hfol Iff.rfl)
     constructor
@@ -300,11 +302,11 @@ theorem IsFat.exists_pass (hp : IsFat D V p) (hMV : M ⊆ V) (hXV : X ∈ V) (hU
   obtain ⟨x, -, hx⟩ := (hE n t htp h1 h2).2 i hi hd
   refine ⟨x, fun v hv hvl htv ↦ hx v (prune_sub hv) hvl htv fun r hr htr d hdv ↦ ?_⟩
   have hrs := hpt.seq hr
-  have hsn : snoc r (zfNat d) ∈ Seqs.{u} := snoc_mem_finSeqs hrs (zfNat_mem_omega d)
+  have hsn : snoc r (zfNat d) ∈ natSeqs.{u} := snoc_mem_finSeqs hrs (zfNat_mem_omega d)
   have h3 := lh_mono hsn (hpt.seq (prune_sub hv)) hdv
   have h4 := lh_mono (hpt.seq htp) hrs htr
   rw [lh_snoc hrs] at h3
-  exact mem_sec.mpr ((hblock hr (by omega) (by omega)).mp
+  exact mem_sectionOf.mpr ((hblock hr (by omega) (by omega)).mp
     ((ZFSet.mem_sep.mp hv).2 r hr _ (zfNat_mem_omega d) hdv))
 
 end TopologyByExample.Forcing.PartitionLocalization

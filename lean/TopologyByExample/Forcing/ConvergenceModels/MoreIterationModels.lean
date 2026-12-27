@@ -54,12 +54,6 @@ theorem supplies_cohen_rowPreserving (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdi
     rw [cohenBounded_P hN]
     exact isCountableIn_rndBinSeqs
 
-private theorem splittingColumnsIn_of_holds {v : UniverseProfile} {W N : CTM.{u}}
-    (hN : LastStep W N) (hc : ContinuumEqAleph2In W.carrier) (hW : SmallTestsIn W.carrier)
-    (h : v.Holds N.carrier) (hv : v.largePower = false) : SplittingColumnsIn N.carrier :=
-  hN.splittingColumnsIn hc hW <| not_not.mp fun h' ↦
-    Bool.false_ne_true (hv.symm.trans (h.largePower.mpr h'))
-
 open UniverseProfile
 
 /-- `𝔰 = 𝔟 = non(ℳ) = ℵ₁ < cov(ℳ)`, with `2^ℵ₁ = 𝔠 = ℵ₂`, no Souslin trees and the splitting columns
@@ -68,7 +62,7 @@ theorem realised_cohen_noTree_splittingColumns :
     ∃ N : CTM.{u}, (withoutTree false true false true true false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SplittingColumnsIn N.carrier := by
   obtain ⟨M, G, hG, N, hM, hc, hN, h⟩ := exists_cohen_noTree.{u} false
-  exact ⟨N, h, hN.continuumEqAleph2In hc, splittingColumnsIn_of_holds hN hc
+  exact ⟨N, h, hN.continuumEqAleph2In hc, LastStep.splittingColumnsIn_of_holds hN hc
     (smallTestsIn_souslinFree (supplies_cohen_isPicIn M _ _)
       (supplies_cohen_rowPreserving _ _) hM.ch hG) h rfl⟩
 
@@ -83,7 +77,7 @@ theorem realised_noPartition_splittingColumns :
   have hAll := (supplies_promise_isPicIn M aleph2In_mem isOrdinal_aleph2In).stage
   obtain ⟨hSP, hBL⟩ := AllPic.principles_of_slalom hAll hM.ch hG hs
   exact ⟨N, h, hN.continuumEqAleph2In hc, hN.slalomPropertyIn hSP, hN.boundedLocalizationIn hBL,
-    splittingColumnsIn_of_holds hN hc (smallTestsIn_iteration hAll
+    LastStep.splittingColumnsIn_of_holds hN hc (smallTestsIn_iteration hAll
       (supplies_promise_rowPreserving _ _).stage hM.ch hG) h rfl⟩
 
 /-- `𝔡 = non(ℳ) = ℵ₁` without a partition of Cantor space into `ℵ₁` closed sets, with
@@ -97,7 +91,7 @@ theorem realised_noPartition_noTree_splittingColumns :
   have hA := supplies_promise_isPicIn M aleph2In_mem isOrdinal_aleph2In
   obtain ⟨hSP, hBL⟩ := AllPic.principles_of_slalom (allPic_souslinFree hA) hM.ch hG hs
   exact ⟨N, h, hN.continuumEqAleph2In hc, hN.slalomPropertyIn hSP, hN.boundedLocalizationIn hBL,
-    splittingColumnsIn_of_holds hN hc (smallTestsIn_souslinFree hA
+    LastStep.splittingColumnsIn_of_holds hN hc (smallTestsIn_souslinFree hA
       (supplies_promise_rowPreserving _ _) hM.ch hG) h rfl⟩
 
 end SplittingColumns

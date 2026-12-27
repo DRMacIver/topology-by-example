@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Factorization.Reading
+public import TopologyByExample.Forcing.Boolean.Factorization.Refinement
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Boolean.Equality
@@ -160,17 +162,6 @@ private theorem mem_joined {p τ : ZFSet.{u}} : ZFSet.pair p τ ∈ joined P Q H
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact ⟨hp, h⟩
 
-include hH in
-/-- The order of the values of names. -/
-private theorem le_iff {τ σ : ZFSet.{u}} (hτ : τ ∈ Q.B) (hσ : σ ∈ Q.B) :
-    (Q.eval hH).Le (val H τ) (val H σ) ↔
-      ∃ p ∈ H, ForcesMem P p (opairName P.one τ σ) Q.qLe := by
-  have hm {τ} (h : τ ∈ Q.B) := trans Q.B_mem h
-  refine Iff.trans ?_ (truth_mem hH (opairName_mem P.one_mem (hm hτ) (hm hσ)) Q.Q_le_mem
-    (isName_opairName P.one_mem_P (Q.B_names τ hτ) (Q.B_names σ hσ)) Q.Q_le_name)
-  rw [val_opairName hH.one_mem, ← Q.eval_le hH]
-  exact Iff.rfl
-
 /-- Forcing passes to stronger conditions. -/
 private theorem forcesMem_mono {p q σ τ : ZFSet.{u}} (hσ : σ ∈ M.carrier) (hτ : τ ∈ M.carrier)
     (hσn : IsName P.P σ) (hτn : IsName P.P τ) (h : ForcesMem P p σ τ) (hq : P.Le q p) :
@@ -178,36 +169,6 @@ private theorem forcesMem_mono {p q σ τ : ZFSet.{u}} (hσ : σ ∈ M.carrier) 
   (forcesMem_iff_forall_generic M P hq.mem_left hσ hτ hσn hτn).mpr fun K hK hqK ↦
     (forcesMem_iff_forall_generic M P hq.mem_right hσ hτ hσn hτn).mp h K hK
       (hK.upward hqK hq.mem_right hq)
-
-include hH in
-/-- Each condition of the second poset has a name with a condition in the first filter. -/
-private theorem exists_name_pair {y : ZFSet.{u}} (hy : y ∈ (Q.eval hH).P) :
-    ∃ p ∈ H, ∃ τ, ZFSet.pair p τ ∈ twoStepP M P Q ∧ val H τ = y := by
-  obtain ⟨σ, hσ, hσn, rfl⟩ := trans (Q.eval hH).P_mem hy
-  rw [Q.eval_P hH] at hy
-  obtain ⟨p, hp, hf⟩ := (truth_mem hH hσ Q.Q_P_mem hσn Q.Q_P_name).mp hy
-  obtain ⟨τ, hτ, he⟩ := Q.B_full p (hH.subset hp) σ hσ hσn hf
-  have hv := (truth_eq hH (trans Q.B_mem hτ) hσ (Q.B_names τ hτ) hσn).mpr ⟨p, hp, he⟩
-  refine ⟨p, hp, τ, mem_twoStepP.mpr ⟨hH.subset hp, hτ, ?_⟩, hv⟩
-  refine (forcesMem_iff_forall_generic M P (hH.subset hp) (trans Q.B_mem hτ) Q.Q_P_mem
-    (Q.B_names τ hτ) Q.Q_P_name).mpr fun K hK hpK ↦ ?_
-  rw [(truth_eq hK (trans Q.B_mem hτ) hσ (Q.B_names τ hτ) hσn).mpr ⟨p, hpK, he⟩]
-  exact (truth_mem hK hσ Q.Q_P_mem hσn Q.Q_P_name).mpr ⟨p, hpK, hf⟩
-
-/-- A pair stays in the iteration when its first part becomes stronger. -/
-private theorem pair_strengthen {p q τ : ZFSet.{u}} (h : ZFSet.pair p τ ∈ twoStepP M P Q)
-    (hq : P.Le q p) : (twoStepPoset M P Q).Le (ZFSet.pair q τ) (ZFSet.pair p τ) := by
-  obtain ⟨hp, hτ, hf⟩ := mem_twoStepP.mp h
-  have hτM := trans Q.B_mem hτ
-  have hτn := Q.B_names τ hτ
-  refine twoStepPoset_le_iff.mpr ⟨mem_twoStepP.mpr ⟨hq.mem_left, hτ,
-    forcesMem_mono hτM Q.Q_P_mem hτn Q.Q_P_name hf hq⟩, h, hq, ?_⟩
-  refine (forcesMem_iff_forall_generic M P hq.mem_left (opairName_mem P.one_mem hτM hτM)
-    Q.Q_le_mem (isName_opairName P.one_mem_P hτn hτn) Q.Q_le_name).mpr fun K hK hqK ↦ ?_
-  rw [val_opairName hK.one_mem, ← Q.eval_le hK]
-  refine (Q.eval hK).le_refl _ ?_
-  rw [Q.eval_P hK]
-  exact (truth_mem hK hτM Q.Q_P_mem hτn Q.Q_P_name).mpr ⟨p, hK.upward hqK hp hq, hf⟩
 
 include hH' in
 /-- The pairs form a filter. -/
@@ -223,7 +184,7 @@ private theorem isFilter_joined : IsFilter (twoStepPoset M P Q) (joined P Q H H'
     obtain ⟨-, -, h1, h2⟩ := twoStepPoset_le_iff.mp hxy
     have hτB := (mem_twoStepP.mp hxP).2.1
     have hσB := (mem_twoStepP.mp hy).2.1
-    have hle := (le_iff hH hτB hσB).mpr ⟨p, hp, h2⟩
+    have hle := (TwoStep.eval_le_iff hH hτB hσB).mpr ⟨p, hp, h2⟩
     exact mem_joined.mpr ⟨hy, hH.upward hp h1.mem_right h1, hH'.upward hτ hle.mem_right hle⟩
   directed x y hx hy := by
     obtain ⟨hxP, p, hp, τ, rfl, hτ⟩ := hx
@@ -231,15 +192,15 @@ private theorem isFilter_joined : IsFilter (twoStepPoset M P Q) (joined P Q H H'
     have hτB := (mem_twoStepP.mp hxP).2.1
     have hσB := (mem_twoStepP.mp hyP).2.1
     obtain ⟨z, hz, hzτ, hzσ⟩ := hH'.directed hτ hσ
-    obtain ⟨r, hr, ρ, hρ, rfl⟩ := exists_name_pair hH (hH'.subset hz)
+    obtain ⟨r, hr, ρ, hρ, rfl⟩ := TwoStep.exists_pair_of_eval_mem hH (hH'.subset hz)
     have hρB := (mem_twoStepP.mp hρ).2.1
-    obtain ⟨s, hs, hsf⟩ := (le_iff hH hρB hτB).mp hzτ
-    obtain ⟨t, ht, htf⟩ := (le_iff hH hρB hσB).mp hzσ
+    obtain ⟨s, hs, hsf⟩ := (TwoStep.eval_le_iff hH hρB hτB).mp hzτ
+    obtain ⟨t, ht, htf⟩ := (TwoStep.eval_le_iff hH hρB hσB).mp hzσ
     obtain ⟨a, ha, hap, haq⟩ := hH.directed hp hq
     obtain ⟨b, hb, hbs, hbt⟩ := hH.directed hs ht
     obtain ⟨c, hc, hca, hcb⟩ := hH.directed ha hb
     obtain ⟨d, hd, hdc, hdr⟩ := hH.directed hc hr
-    have hdρ := (twoStepPoset_le_iff.mp (pair_strengthen hρ hdr)).1
+    have hdρ := (twoStepPoset_le_iff.mp (TwoStep.strengthen hρ hdr)).1
     have hm {τ} (h : τ ∈ Q.B) := trans Q.B_mem h
     refine ⟨_, mem_joined.mpr ⟨hdρ, hd, hz⟩, twoStepPoset_le_iff.mpr ⟨hdρ, hxP,
       hdc.trans (hca.trans hap), ?_⟩, twoStepPoset_le_iff.mpr ⟨hdρ, hyP,
@@ -270,7 +231,7 @@ private theorem isGeneric_joined : IsGeneric (twoStepPoset M P Q) (joined P Q H 
       (Q := fun y ↦ ∃ p ∈ genericSet P H, ∃ τ ∈ Q.B, ZFSet.pair p τ ∈ twoStepP M P Q ∧
         ZFSet.pair p τ ∈ D ∧ ZFSet.pair τ y ∈ E)
       (by zfdef) fun x hx _ ↦ by
-        obtain ⟨p₀, hp₀, ρ, hρ, rfl⟩ := exists_name_pair hH hx
+        obtain ⟨p₀, hp₀, ρ, hρ, rfl⟩ := TwoStep.exists_pair_of_eval_mem hH hx
         have hx₀ := pair_mem (trans P.P_mem (hH.subset hp₀))
           (trans Q.B_mem (mem_twoStepP.mp hρ).2.1)
         obtain ⟨p, hp, ⟨τ, hτB, hpD, hle⟩, -⟩ := hH.meets_definable_denseBelow hp₀
@@ -283,13 +244,13 @@ private theorem isGeneric_joined : IsGeneric (twoStepPoset M P Q) (joined P Q H 
             exact exists_congr fun τ ↦ and_congr_right fun _ ↦
               ⟨fun ⟨z, h, he, h'⟩ ↦ he ▸ ⟨h, h'⟩, fun h ↦ ⟨_, h.1, rfl, h.2⟩⟩)
           fun r hr hrp ↦ by
-            have hrρ := pair_strengthen hρ hrp
+            have hrρ := TwoStep.strengthen hρ hrp
             obtain ⟨z, hz, hzr⟩ := hDd _ hrρ.mem_left
             obtain ⟨q, hq, τ, hτ, rfl⟩ := ZFSet.mem_prod.mp
               (ZFSet.sep_subset (show z ∈ twoStepP M P Q from hzr.mem_left))
             exact ⟨q, hq, (twoStepPoset_le_iff.mp hzr).2.2.1, τ, hτ, hz, hzr.trans hrρ⟩
         obtain ⟨hpP, -, -, hf⟩ := twoStepPoset_le_iff.mp hle
-        have hle := (le_iff hH hτB (mem_twoStepP.mp hρ).2.1).mpr ⟨p, hp, hf⟩
+        have hle := (TwoStep.eval_le_iff hH hτB (mem_twoStepP.mp hρ).2.1).mpr ⟨p, hp, hf⟩
         exact ⟨val H τ, hle.mem_left, hle, p, (mem_genericSet hH.subset).mpr hp, τ, hτB, hpP, hpD,
           (hEv τ hτB _).mpr rfl⟩
     obtain rfl := (hEv τ hτB _).mp hτy
@@ -328,7 +289,7 @@ theorem exists_extend_eq {H : Set ZFSet.{u}} (hH : IsGeneric P H)
     · rintro ⟨p, -, τ, h, rfl⟩
       exact (mem_joined.mp h).2.2
     · intro hy
-      obtain ⟨p, hp, τ, h, rfl⟩ := exists_name_pair hH (hH'.subset hy)
+      obtain ⟨p, hp, τ, h, rfl⟩ := TwoStep.exists_pair_of_eval_mem hH (hH'.subset hy)
       exact ⟨p, hp, τ, mem_joined.mpr ⟨h, hp, hy⟩, rfl⟩
   clear hj
   subst e₁ e₂

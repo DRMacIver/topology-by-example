@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PointFamilies.Internal
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -39,11 +40,8 @@ open TransitiveModel
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {X τ φ A N S W b k l n m s t u x y z ξ η σ : ZFSet.{u}}
 
-/-- The square of `ω`. -/
-@[expose] def sq : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
-
 /-- The set of all subsets of the square of `ω`. -/
-abbrev rlsq (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} := powersetIn V sq
+abbrev rlsq (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} := powersetIn V natPairs
 
 /-- The subsets of `W` with index `ξ` in the table `τ`. -/
 @[expose] def sec (V : Set ZFSet.{u}) [TransitiveModel V] (W τ ξ : ZFSet.{u}) : ZFSet.{u} :=
@@ -56,8 +54,8 @@ structure Fams (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ : ZFSet.{u}) : P
   points_mem : τ ∈ V
   points_sub : τ ⊆ ZFSet.prod X (rlsq V)
   cover_mem : φ ∈ V
-  family : ∀ ξ ∈ X, IsPointFamilyIn V (sec V sq τ ξ) (sec V ZFSet.omega φ ξ)
-  ext : ∀ ξ ∈ X, ∀ η ∈ X, sec V sq τ ξ = sec V sq τ η →
+  family : ∀ ξ ∈ X, IsPointFamilyIn V (sec V natPairs τ ξ) (sec V ZFSet.omega φ ξ)
+  ext : ∀ ξ ∈ X, ∀ η ∈ X, sec V natPairs τ ξ = sec V natPairs τ η →
     sec V ZFSet.omega φ ξ = sec V ZFSet.omega φ η → ξ = η
 
 /-- The point `x` is near `P` at the index `ξ`. -/
@@ -65,16 +63,14 @@ structure Fams (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ : ZFSet.{u}) : P
   ∃ m ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega, ZFSet.pair ξ (ZFSet.pair m j) ∈ x → P j
 
 /-- The member of the family with index `ξ` chosen by `x` is `t`. -/
-@[expose] def Picks (x ξ t : ZFSet.{u}) : Prop := ∀ z ∈ sq, ZFSet.pair ξ z ∈ x ↔ z ∈ t
+@[expose] def Picks (x ξ t : ZFSet.{u}) : Prop := ∀ z ∈ natPairs, ZFSet.pair ξ z ∈ x ↔ z ∈ t
 
 /-- The set of points of the product. -/
 @[expose] def pts (V : Set ZFSet.{u}) [TransitiveModel V] (X τ : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun x ↦ ∀ ξ ∈ X, ∃ t ∈ powersetIn V sq, ZFSet.pair ξ t ∈ τ ∧ Picks x ξ t)
-    (powersetIn V (ZFSet.prod X sq))
+  ZFSet.sep (fun x ↦ ∀ ξ ∈ X, ∃ t ∈ powersetIn V natPairs, ZFSet.pair ξ t ∈ τ ∧ Picks x ξ t)
+    (powersetIn V (ZFSet.prod X natPairs))
 
-theorem sq_mem : sq ∈ V := prod_mem omega_mem omega_mem
-
-theorem pair_mem_sq : ZFSet.pair m n ∈ sq ↔ m ∈ ZFSet.omega ∧ n ∈ ZFSet.omega :=
+theorem pair_mem_sq : ZFSet.pair m n ∈ natPairs ↔ m ∈ ZFSet.omega ∧ n ∈ ZFSet.omega :=
   ZFSet.pair_mem_prod
 
 theorem mem_sec (hW : W ∈ V) : t ∈ sec V W τ ξ ↔ t ∈ V ∧ t ⊆ W ∧ ZFSet.pair ξ t ∈ τ := by
@@ -102,21 +98,21 @@ include S₀
 theorem pts_mem : pts V X τ ∈ V := by
   have h1 := S₀.index_mem
   have h2 := S₀.points_mem
-  have h3 := sq_mem (V := V)
+  have h3 := natPairs_mem (V := V)
   have h4 := powersetIn_mem h3
   refine sep_mem_of_definable ?_ (powersetIn_mem (prod_mem h1 h3))
   unfold Picks
   zfdef
 
-theorem mem_pts : x ∈ pts V X τ ↔ x ∈ V ∧ x ⊆ ZFSet.prod X sq ∧
-    ∀ ξ ∈ X, ∃ t ∈ sec V sq τ ξ, Picks x ξ t := by
-  rw [pts, ZFSet.mem_sep, mem_powersetIn (prod_mem S₀.index_mem sq_mem), and_assoc]
+theorem mem_pts : x ∈ pts V X τ ↔ x ∈ V ∧ x ⊆ ZFSet.prod X natPairs ∧
+    ∀ ξ ∈ X, ∃ t ∈ sec V natPairs τ ξ, Picks x ξ t := by
+  rw [pts, ZFSet.mem_sep, mem_powersetIn (prod_mem S₀.index_mem natPairs_mem), and_assoc]
   refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ forall₂_congr fun ξ _ ↦
     exists_congr fun t ↦ ?_
   rw [sec, ZFSet.mem_sep, and_assoc]
 
 theorem exists_pick (hx : x ∈ pts V X τ) (hξ : ξ ∈ X) :
-    ∃ t ∈ sec V sq τ ξ, Picks x ξ t := (S₀.mem_pts.mp hx).2.2 ξ hξ
+    ∃ t ∈ sec V natPairs τ ξ, Picks x ξ t := (S₀.mem_pts.mp hx).2.2 ξ hξ
 
 /-- The rows of a point are decreasing. -/
 theorem row_anti (hx : x ∈ pts V X τ) (hξ : ξ ∈ X) (hn : n ∈ ZFSet.omega) (hm : m ∈ n)
@@ -167,19 +163,19 @@ theorem not_near_disjoint {P : ZFSet.{u} → Prop} (hx : x ∈ pts V X τ) (hξ 
 
 /-- Choosing a member of each family gives a point of the product. -/
 theorem exists_point {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 V P)
-    (h : ∀ ξ ∈ X, ∃ t ∈ sec V sq τ ξ, P ξ t) :
-    ∃ x ∈ pts V X τ, ∀ ξ ∈ X, ∃ t ∈ sec V sq τ ξ, Picks x ξ t ∧ P ξ t := by
+    (h : ∀ ξ ∈ X, ∃ t ∈ sec V natPairs τ ξ, P ξ t) :
+    ∃ x ∈ pts V X τ, ∀ ξ ∈ X, ∃ t ∈ sec V natPairs τ ξ, Picks x ξ t ∧ P ξ t := by
   have h1 := S₀.index_mem
   have h2 := S₀.points_mem
-  have h3 := sq_mem (V := V)
+  have h3 := natPairs_mem (V := V)
   have h4 := powersetIn_mem h3
   obtain ⟨F, hF, hFf, hFP⟩ := exists_selector_of_definable
     (P := fun ξ t ↦ ZFSet.pair ξ t ∈ τ ∧ P ξ t) h1 h4 (by zfdef [hP]) fun ξ hξ ↦ by
       obtain ⟨t, ht, h⟩ := h ξ hξ
       obtain ⟨ht, ht'⟩ := ZFSet.mem_sep.mp ht
       exact ⟨t, ht, ht', h⟩
-  let x := ZFSet.sep (fun p ↦ ∃ ξ ∈ X, ∃ z ∈ sq, p = ZFSet.pair ξ z ∧
-    ∃ t ∈ powersetIn V sq, ZFSet.pair ξ t ∈ F ∧ z ∈ t) (ZFSet.prod X sq)
+  let x := ZFSet.sep (fun p ↦ ∃ ξ ∈ X, ∃ z ∈ natPairs, p = ZFSet.pair ξ z ∧
+    ∃ t ∈ powersetIn V natPairs, ZFSet.pair ξ t ∈ F ∧ z ∈ t) (ZFSet.prod X natPairs)
   have hx : x ∈ V := sep_mem_of_definable (by zfdef) (prod_mem h1 h3)
   have hp (ξ) (hξ : ξ ∈ X) : Picks x ξ (apply F ξ) := fun z hz ↦ by
     rw [ZFSet.mem_sep, and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hξ, hz⟩)]
@@ -189,7 +185,7 @@ theorem exists_point {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 V P
       exact apply_eq_of_mem (isFunction_of_isFunc hFf) ht ▸ h
     · exact fun h ↦ ⟨ξ, hξ, z, hz, rfl, _, apply_mem_codomain hFf hξ,
         pair_apply_mem (isFunction_of_isFunc hFf) ((dom_eq_of_isFunc hFf).symm ▸ hξ), h⟩
-  have hs (ξ) (hξ : ξ ∈ X) : apply F ξ ∈ sec V sq τ ξ :=
+  have hs (ξ) (hξ : ξ ∈ X) : apply F ξ ∈ sec V natPairs τ ξ :=
     ZFSet.mem_sep.mpr ⟨apply_mem_codomain hFf hξ, (hFP ξ hξ).1⟩
   exact ⟨x, S₀.mem_pts.mpr ⟨hx, ZFSet.sep_subset, fun ξ hξ ↦ ⟨_, hs ξ hξ, hp ξ hξ⟩⟩,
     fun ξ hξ ↦ ⟨_, hs ξ hξ, hp ξ hξ, (hFP ξ hξ).2⟩⟩
@@ -215,20 +211,21 @@ include S₀
 /-- A sequence has a subsequence which converges at a given index. -/
 private theorem exists_conv_one (hσ : σ ∈ V) (hσf : ZFSet.IsFunc ZFSet.omega (pts V X τ) σ)
     (hN : N ∈ V) (hNi : IsInfiniteSubOmega N) (hξ : ξ ∈ X) :
-    ∃ N' ∈ V, IsInfiniteSubOmega N' ∧ N' ⊆ N ∧ ∃ t ∈ sec V sq τ ξ,
+    ∃ N' ∈ V, IsInfiniteSubOmega N' ∧ N' ⊆ N ∧ ∃ t ∈ sec V natPairs τ ξ,
       Conv (pts V X τ) σ N' ξ t := by
   have hω := omega_mem (M := V)
   have hY := S₀.pts_mem
   have h2 := S₀.points_mem
-  have h3 := sq_mem (V := V)
+  have h3 := natPairs_mem (V := V)
   have h4 := powersetIn_mem h3
   have hξV := trans S₀.index_mem hξ
-  have hT : sec V sq τ ξ ∈ V := sep_mem_of_definable (by zfdef) h4
+  have hT : sec V natPairs τ ξ ∈ V := sep_mem_of_definable (by zfdef) h4
   have hσF := isFunction_of_isFunc hσf
   have hval {l : ZFSet.{u}} (hl : l ∈ ZFSet.omega) := apply_mem_codomain hσf hl
   have hpv {l : ZFSet.{u}} (hl : l ∈ ZFSet.omega) : ZFSet.pair l (apply σ l) ∈ σ :=
     pair_apply_mem hσF ((dom_eq_of_isFunc hσf).symm ▸ hl)
-  obtain ⟨s, hs, hsf, hsv⟩ := exists_selector_of_definable (I := ZFSet.omega) (B := sec V sq τ ξ)
+  obtain ⟨s, hs, hsf, hsv⟩ := exists_selector_of_definable (I := ZFSet.omega) (B :=
+    sec V natPairs τ ξ)
     (P := fun k t ↦ ∃ l ∈ N, k ∈ l ∧ ∃ x ∈ pts V X τ, ZFSet.pair l x ∈ σ ∧ Picks x ξ t) hω hT
     (by unfold Picks; zfdef) fun k hk ↦ by
       obtain ⟨l, hl, hkl⟩ := hNi.2 k hk
@@ -279,10 +276,10 @@ theorem exists_conv (hσ : σ ∈ V) (hσf : ZFSet.IsFunc ZFSet.omega (pts V X �
   have hω := omega_mem (M := V)
   have hY := S₀.pts_mem
   have h2 := S₀.points_mem
-  have h4 := powersetIn_mem (sq_mem (V := V))
+  have h4 := powersetIn_mem (natPairs_mem (V := V))
   have hP := powersetIn_mem hω
   obtain ⟨S, hS, hSi, hSN, hSc⟩ : ∃ S ∈ V, IsInfiniteSubOmega S ∧ S ⊆ N ∧
-      ∀ ξ ∈ u, ∃ t ∈ sec V sq τ ξ, Conv (pts V X τ) σ S ξ t := by
+      ∀ ξ ∈ u, ∃ t ∈ sec V natPairs τ ξ, Conv (pts V X τ) σ S ξ t := by
     by_cases hw : ∃ w, w ∈ u
     swap
     · exact ⟨N, hN, hNi, fun _ h ↦ h, fun ξ hξ ↦ (hw ⟨ξ, hξ⟩).elim⟩
@@ -304,7 +301,7 @@ theorem exists_conv (hσ : σ ∈ V) (hσf : ZFSet.IsFunc ZFSet.omega (pts V X �
       (hmB.mpr ⟨hN, hNi, fun _ h ↦ h, hl₀⟩) hu huc hw
       (R := fun ξ p q ↦ ∃ S ∈ powersetIn V ZFSet.omega, ∃ l ∈ ZFSet.omega,
         ∃ S' ∈ powersetIn V ZFSet.omega, ∃ l' ∈ ZFSet.omega, p = ZFSet.pair S l ∧
-          q = ZFSet.pair S' l' ∧ S' ⊆ S ∧ l ∈ l' ∧ ∃ t ∈ powersetIn V sq, ZFSet.pair ξ t ∈ τ ∧
+          q = ZFSet.pair S' l' ∧ S' ⊆ S ∧ l ∈ l' ∧ ∃ t ∈ powersetIn V natPairs, ZFSet.pair ξ t ∈ τ ∧
             Conv (pts V X τ) σ S' ξ t)
       (by unfold Conv NearAt; zfdef) fun ξ hξ p hp ↦ by
         obtain ⟨S, -, l, -, rfl, -⟩ := ZFSet.mem_pairSep.mp hp
@@ -321,7 +318,7 @@ theorem exists_conv (hσ : σ ∈ V) (hσf : ZFSet.IsFunc ZFSet.omega (pts V X �
       exact ⟨S, l, h⟩
     choose T l hrn using hc
     have hT (n) := hmB.mp (hrn n ▸ hrA n)
-    have hst (n) : T (n + 1) ⊆ T n ∧ l n ∈ l (n + 1) ∧ ∃ t ∈ sec V sq τ (v n),
+    have hst (n) : T (n + 1) ⊆ T n ∧ l n ∈ l (n + 1) ∧ ∃ t ∈ sec V natPairs τ (v n),
         Conv (pts V X τ) σ (T (n + 1)) (v n) t := by
       obtain ⟨S, -, k, -, S', -, k', -, h1, h2, h3, h4, t, ht, ht', h5⟩ := hstep n
       rw [hrn] at h1 h2

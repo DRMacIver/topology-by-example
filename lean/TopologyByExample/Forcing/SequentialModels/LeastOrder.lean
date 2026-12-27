@@ -34,27 +34,6 @@ namespace TopologyByExample.Forcing.NamedOrder
 open TransitiveModel PartitionForcing ProperIteration
 open Iterand (powN checkN mem_powN powN_mem mem_checkN checkN_mem exists_niceN)
 
-/-- A definable predicate may be specialised at infinitely many variables. -/
-theorem definable_specialise {V : Set ZFSet.{u}}
-    {R : (ℕ → ZFSet.{u}) → Prop} (hR : DefinablePred V R) {c : ℕ → ZFSet.{u}}
-    (hc : ∀ i, c i ∈ V) : DefinablePred V fun ρ ↦ R (interleave ρ c) := by
-  obtain ⟨φ, σ, hσ, h⟩ := hR
-  have hi {a b : ℕ → ZFSet.{u}} (ha : ∀ i, a i ∈ V) (hb : ∀ i, b i ∈ V) (i : ℕ) :
-      interleave a b i ∈ V := by
-    unfold interleave
-    split_ifs
-    exacts [ha _, hb _]
-  let f (n : ℕ) : ℕ := if n % 2 = 0 then (if (n / 2) % 2 = 0 then 2 * (n / 2 / 2)
-    else 2 * (2 * (n / 2 / 2)) + 1) else 2 * (2 * (n / 2) + 1) + 1
-  refine ⟨φ.reindex f, interleave c σ, hi hc hσ, fun ρ hρ ↦ ?_⟩
-  refine (h _ (hi hρ hc)).trans ?_
-  rw [realize_reindex]
-  have he : interleave ρ (interleave c σ) ∘ f = interleave (interleave ρ c) σ := by
-    funext n
-    simp only [Function.comp_apply, f, interleave]
-    split_ifs <;> first | omega | (congr 1; omega)
-  rw [he]
-
 /-! ### The property -/
 
 /-- The formula for orders on a subset of the set given by the variable `2`. The variable `3` is the
@@ -203,7 +182,7 @@ theorem definable_good : DefinablePred M.carrier fun ρ ↦ E.Good (ρ 0) (ρ 1)
     | 0 => 8
     | 1 => 0
     | i + 2 => 2 * (i + 1) + 1
-  have h := definable_specialise (DefinablePred.uniformForces (M := M.carrier)
+  have h := DefinablePred.interleave_params (DefinablePred.uniformForces (M := M.carrier)
     (pure_chosenF E.pure).exists_formula.choose 4 6 1 σ) hc
   have ha := E.definable_aux.reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)
   refine ((DefinablePred.isName 1 3).and (DefinablePred.ex (ha.and h))).of_iff fun ρ hρ ↦

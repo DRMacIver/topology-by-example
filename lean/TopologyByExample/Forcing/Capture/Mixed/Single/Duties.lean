@@ -47,16 +47,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [Transitive
   {M : CTM.{u}} {P Q : ForcingPoset V} {A D F K T X Z n p t u v w x y z : ZFSet.{u}}
   {η : ℕ → ZFSet.{u}} {n : ℕ} {Λ : Layout M}
 
-/-- Enumerating a nonempty countable family internally. -/
-theorem serial (ha : A ∈ V) (hc : IsCountableIn V A) (hx : x ∈ A) :
-    ∃ η, Series V η ∧ (∀ n, η n ∈ A) ∧ ∀ x ∈ A, ∃ n, η n = x := by
-  have hd : Definable3 V fun w _ y ↦ y = w := by zfdef
-  obtain ⟨F, hf, η, v, he, hv, -, hs, hh⟩ :=
-    NoNewReals.exists_graph_run ha hx ha hc hx hd fun _ hw _ _ ↦ ⟨_, hw, rfl⟩
-  refine ⟨_, ⟨_, hf, he⟩, hv, fun x hx ↦ ?_⟩
-  obtain ⟨n, -, hn⟩ := hh x hx 0
-  exact ⟨_, (hs n).trans hn⟩
-
 namespace Walk
 
 variable (w : Walk Λ X)
@@ -115,11 +105,11 @@ theorem duties (hk : K ∈ w.T) : ∃ η, w.Duties K η := by
   obtain ⟨Z, hz, hc, he⟩ := w.traces hk
   obtain ⟨A, ha, hs, hc', hh, hv⟩ := w.decide hk
   have h := w.knows hk
-  have hp : w.joint.P ∈ Λ.view w.hg K := model_prod_mem h.toModel h.points (w.pattern_view hk).1
+  have hp : w.joint.P ∈ Λ.view w.hg K := Model.prod_mem h.toModel h.points (w.pattern_view hk).1
   have hd : w.joint.IsDense w.joint.P := fun _ h ↦ ⟨_, h, .refl h⟩
   have hx := (he _).mpr ⟨_, hp, fun _ h ↦ h, hd, rfl⟩
   obtain ⟨t, ht, -⟩ := hv _ (Λ.patternsAt w.hg).one_mem_P
-  obtain ⟨η, hη, hm, hη'⟩ := serial (prod_mem hz ha) (isCountableIn_prod hz ha hc hc')
+  obtain ⟨η, hη, hm, hη'⟩ := exists_series (prod_mem hz ha) (isCountableIn_prod hz ha hc hc')
     (ZFSet.pair_mem_prod.mpr ⟨hx, ht⟩)
   refine ⟨_, hη, fun n ↦ ?_, fun D hD hs hd v hv' ↦ ?_⟩
   · obtain ⟨z, hZ, t, ht, hn⟩ := ZFSet.mem_prod.mp (hm n)

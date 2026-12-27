@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
 public import TopologyByExample.Forcing.PartitionTight.Uniform
+public import TopologyByExample.Forcing.PointKept.System
 public import TopologyByExample.Forcing.StemForcing.Capture
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List
@@ -41,7 +42,7 @@ def Adm (e q : ℕ) (l : List ℕ) : Prop := (∀ v ∈ l, v < Num.P q) ∧ Narr
 
 /-- There are finitely many admissible lists at each level. -/
 theorem finite_adm (e q : ℕ) : {l | Adm e q l}.Finite := by
-  have h1 : {l : List (Fin (Num.P q)) | l.length < width e q + 1}.Finite :=
+  have h1 : {l : List (Fin (Num.P q)) | l.length < PointKept.maxWidth e q + 1}.Finite :=
     List.finite_length_lt _ _
   refine (h1.image (List.map Fin.val)).subset ?_
   rintro l ⟨h2, h3⟩
@@ -78,7 +79,7 @@ theorem exists_adm (r : ℕ → ℕ) (κ e₀ : ℕ) : ∃ ε ≥ e₀, ∀ (dec
   classical
   let R := (Finset.range κ).sup r
   have hR {e : ℕ} (he : e < κ) : r e ≤ R := Finset.le_sup (Finset.mem_range.mpr he)
-  have h1 : Narrow fun q ↦ κ * (q + 1) * width R q := by
+  have h1 : Narrow fun q ↦ κ * (q + 1) * PointKept.maxWidth R q := by
     refine Narrow.mul ((narrow_two_pow 2).mono ?_) (narrow_width R)
     filter_upwards [eventually_ge_atTop κ] with q hq
     calc κ * (q + 1) ≤ (q + 2) ^ 2 := by nlinarith
@@ -92,7 +93,8 @@ theorem exists_adm (r : ℕ → ℕ) (κ e₀ : ℕ) : ∃ ε ≥ e₀, ∀ (dec
     exact ((hs e m t h3).level q s v h4).2
   refine ⟨l, ⟨fun v hv ↦ by simpa using (List.mem_filter.mp hv).1, narrowAt_iff.mpr ?_⟩, hl⟩
   let F (p : ℕ × ℕ) : Set ℕ := {v | ∃ t, dec p.1 p.2 t ∧ v ∈ fib t q w}
-  have hF : ∀ p ∈ Finset.range κ ×ˢ Finset.range (q + 1), (F p).encard ≤ width R q := by
+  have hF : ∀ p ∈ Finset.range κ ×ˢ Finset.range (q + 1),
+    (F p).encard ≤ PointKept.maxWidth R q := by
     intro p hp
     have hpκ := Finset.mem_range.mp (Finset.mem_product.mp hp).1
     by_cases h : ∃ t, dec p.1 p.2 t
@@ -115,7 +117,7 @@ theorem exists_adm (r : ℕ → ℕ) (κ e₀ : ℕ) : ∃ ε ≥ e₀, ∀ (dec
   have h4 : ({v | v ∈ l} : Set ℕ).encard = l.length := by
     have : l.Nodup := List.nodup_range.filter _
     rw [← List.coe_toFinset, Set.encard_coe_eq_coe_finsetCard, List.toFinset_card_of_nodup this]
-  have h5 : (l.length : ℕ∞) ≤ (κ * (q + 1) * width R q : ℕ) := by
+  have h5 : (l.length : ℕ∞) ≤ (κ * (q + 1) * PointKept.maxWidth R q : ℕ) := by
     rw [← h4]
     refine (Set.encard_le_encard h3).trans ((Finset.set_encard_biUnion_le _ _).trans
       ((Finset.sum_le_sum hF).trans (le_of_eq ?_)))

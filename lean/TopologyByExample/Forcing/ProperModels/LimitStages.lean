@@ -130,4 +130,12 @@ theorem Supplies.cofinally_nonlimit (h : Supplies B Φ) :
     ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))
   exact SameStage.stage (.trans (.mix_left _ he) (.mix_right _ hs)) h hβ hK
 
+/-- What the second iterand supplies occurs cofinally in the combined iteration. -/
+theorem cofinally_limitMix (h : Supplies B Φ) : Cofinally (limitMix A B) Φ := fun α hα ↦ by
+  have hβ := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2 α hα
+  refine ⟨_, hβ, fun _ ↦ ZFSet.mem_insert_of_mem _, fun hβ _ hK ↦ ?_⟩
+  have hs : insert α α ∉ limits (aleph2In M.carrier) := fun h ↦
+    ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))
+  exact SameStage.stage (.mix_right _ hs) h hβ hK
+
 end TopologyByExample.Forcing.ProperIteration

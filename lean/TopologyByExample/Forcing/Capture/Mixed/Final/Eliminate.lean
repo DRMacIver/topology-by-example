@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Interface
 public import TopologyByExample.Forcing.Capture.Mixed.TraceStep.Successor
 public import TopologyByExample.Forcing.Capture.Mixed.Transition.Marking
+import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+import TopologyByExample.Forcing.Cardinals.SmallSets
 
 /-!
 # Orders and promises which depend only on earlier data
@@ -231,54 +233,8 @@ theorem same_promises_compat_iff {P : ForcingPoset M.carrier}
 
 private theorem fin_size_aleph1 {u : ZFSet.{u}} (hu : u ∈ fins M.carrier) :
     HasInjectionIn M.carrier u (aleph1In M.carrier) := by
-  have hum := trans fins_mem hu; have hfin := (mem_fins.mp hu).2
-  classical
-  let l := hfin.toFinset.toList
-  let f := ZFSet.range fun i : Fin l.length ↦ ZFSet.pair l[i] (zfNat i.val)
-  have hfm : f ∈ M.carrier := by
-    have hfold : ∀ (m : List ZFSet.{u}), (∀ p ∈ m, p ∈ M.carrier) →
-        m.foldr insert ∅ ∈ M.carrier := by
-      intro m; induction m with
-      | nil => intro _; exact empty_mem M.carrier
-      | cons a m ih =>
-        intro hm
-        change insert a (m.foldr insert (∅ : ZFSet.{u})) ∈ M.carrier
-        exact insert_mem (hm a (by simp))
-          (ih fun p hp ↦ hm p (List.mem_cons_of_mem a hp))
-    have hfr : ∀ (m : List ZFSet.{u}) p, p ∈ m.foldr insert (∅ : ZFSet.{u}) ↔ p ∈ m := by
-      intro m; induction m with
-      | nil => intro p; simp [ZFSet.notMem_empty]
-      | cons a m ih =>
-        intro p
-        change p ∈ insert a (m.foldr insert (∅ : ZFSet.{u})) ↔ p ∈ a :: m
-        rw [ZFSet.mem_insert_iff, ih p, List.mem_cons]
-    have : (List.ofFn fun i : Fin l.length ↦ ZFSet.pair l[i] (zfNat i.val)).foldr
-        insert ∅ = f := ZFSet.ext fun p ↦ by rw [hfr, List.mem_ofFn, ZFSet.mem_range]
-    exact this ▸ hfold _ fun _ hp ↦ by
-      obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hp
-      exact pair_mem (trans hum ((Set.Finite.mem_toFinset hfin).mp
-        (Finset.mem_toList.mp (List.getElem_mem i.isLt))))
-        (trans omega_mem (zfNat_mem_omega i.val))
-  refine hasInjectionIn_trans hum omega_mem aleph1In_mem
-    ⟨f, hfm, ⟨fun _ hp ↦ let ⟨i, he⟩ := ZFSet.mem_range.mp hp
-        he ▸ ZFSet.pair_mem_prod.mpr ⟨(Set.Finite.mem_toFinset hfin).mp
-          (Finset.mem_toList.mp (List.getElem_mem i.isLt)), zfNat_mem_omega i.val⟩,
-      fun x hx ↦ by
-        have hxl : x ∈ l := Finset.mem_toList.mpr ((Set.Finite.mem_toFinset hfin).mpr hx)
-        obtain ⟨i, hi, e⟩ := List.mem_iff_getElem.mp hxl
-        exact ⟨zfNat i, ZFSet.mem_range.mpr ⟨⟨i, hi⟩, congrArg (fun a ↦ ZFSet.pair a _) e⟩,
-          fun _ hy ↦ by
-            obtain ⟨j, hj⟩ := ZFSet.mem_range.mp hy
-            obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp hj
-            have hji : j = ⟨i, hi⟩ :=
-              (List.nodup_iff_injective_getElem.mp (Finset.nodup_toList hfin.toFinset))
-                (show l[j.val] = l[i] from h1.trans e.symm)
-            rw [← h2, hji]⟩⟩,
-      fun _ _ _ _ _ _ h1 h2 ↦ by
-        obtain ⟨i, hi⟩ := ZFSet.mem_range.mp h1; obtain ⟨j, hj⟩ := ZFSet.mem_range.mp h2
-        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hi; obtain ⟨rfl, he⟩ := ZFSet.pair_inj.mp hj
-        exact congrArg (fun k : Fin l.length ↦ l[k]) (Fin.ext (zfNat_injective he).symm)⟩
-    (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
+  have hum := trans fins_mem hu
+  exact smallIn_of_isCountableIn hum (isCountableIn_of_finite hum (mem_fins.mp hu).2)
 
 private theorem bridge_fixes_above_fin (b : PaneBridge M.carrier M.carrier θ K)
     {A r : ZFSet.{u}} (hATrees : A ⊆ TreePoset.trees M.carrier)
@@ -294,7 +250,7 @@ private theorem bridge_fixes_above_fin (b : PaneBridge M.carrier M.carrier θ K)
     obtain ⟨rfl, -⟩ := nodeLe_pair.mp hcd
     have hTT := (mem_trees.mp (hATrees hTA)).2
     have hxK := b.pane.small hTK
-      (souslin_tree_size_aleph1 hTT (mem_trees.mp (hATrees hTA)).1) hxS
+      (hTT.hasInjectionIn_aleph1 (mem_trees.mp (hATrees hTA)).1) hxS
     exact ⟨b.source.pair hTK hxK, by
       rw [b.pair hTK hxK, b.fixes_binary_souslin_tree hTK hTT, b.fixes_node hxK (hTT.1 x hxS)]⟩
   refine ⟨b.fixed_set hrK (fin_size_aleph1 hrf) fun c hc ↦
@@ -304,13 +260,6 @@ private theorem bridge_fixes_above_fin (b : PaneBridge M.carrier M.carrier θ K)
         ((mem_fins.mp hrf).1 hc)).2, fun s hsf hsa ↦ ?_⟩
   have hsf' : ∀ d ∈ s, d ∈ K ∧ b.map d = d := fun d hd ↦
     hfix_elem (fun _ he ↦ hsa _ (ZFSet.mem_singleton.mp he ▸ hd)) ((mem_fins.mp hsf).1 hd)
-  have hfr : ∀ (l : List ZFSet.{u}) x, x ∈ l.foldr insert (∅ : ZFSet.{u}) ↔ x ∈ l := by
-    intro l; induction l with
-    | nil => intro x; exact iff_of_false (ZFSet.notMem_empty x) (by simp)
-    | cons c l ih =>
-      intro x
-      change x ∈ insert c (l.foldr insert (∅ : ZFSet.{u})) ↔ x ∈ c :: l
-      rw [ZFSet.mem_insert_iff, ih x, List.mem_cons]
   classical
   have hsK : s ∈ K := by
     have hfin_in : ∀ (t : Finset ZFSet.{u}), (∀ d ∈ t, d ∈ K) →
@@ -320,11 +269,12 @@ private theorem bridge_fixes_above_fin (b : PaneBridge M.carrier M.carrier θ K)
       | insert a t _ ih =>
         have : (insert a t).toList.foldr insert ∅ = insert a (t.toList.foldr insert ∅) :=
           ZFSet.ext fun x ↦ by
-            rw [hfr, Finset.mem_toList, Finset.mem_insert, ZFSet.mem_insert_iff, hfr,
-              Finset.mem_toList]
+            rw [mem_foldr_insert, Finset.mem_toList, Finset.mem_insert, ZFSet.mem_insert_iff,
+              mem_foldr_insert, Finset.mem_toList]
         exact this ▸ b.source.insert (ht a (Finset.mem_insert_self a t))
           (ih fun d hd ↦ ht d (Finset.mem_insert_of_mem hd))
-    exact (ZFSet.ext fun x ↦ by rw [hfr, Finset.mem_toList, Set.Finite.mem_toFinset]; rfl :
+    exact (ZFSet.ext fun x ↦ by
+        rw [mem_foldr_insert, Finset.mem_toList, Set.Finite.mem_toFinset]; rfl :
       (mem_fins.mp hsf).2.toFinset.toList.foldr insert ∅ = s) ▸
       hfin_in _ fun d hd ↦ (hsf' d ((Set.Finite.mem_toFinset _).mp hd)).1
   exact ⟨hsK, b.fixed_set hsK (fin_size_aleph1 hsf) fun d hd ↦ (hsf' d hd).2⟩

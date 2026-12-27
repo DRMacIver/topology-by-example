@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 public import TopologyByExample.Forcing.SplittingCompacta.Over
 import Mathlib.Data.Set.Finite.Lattice
@@ -257,7 +258,7 @@ theorem cohenPoset_splittingOver (M : CTM.{u}) (hκ : κ ∈ M.carrier) {G : Set
       (∃ A ∈ antichainsIn M.carrier Q, ZFSet.pair n A ∈ F ∧ ∃ u ∈ A, u ⊆ q) ∧
         ZFSet.pair (ZFSet.pair i n) v ∈ q := by
     have hvM : v ∈ M.carrier := trans (trans omega_mem (zfNat_mem_omega 2)) hv
-    refine meets_of_cofinal hG (by zfdef) fun p hp ↦ ?_
+    refine IsGeneric.meets_of_refinements hG (by zfdef) fun p hp ↦ ?_
     have hpP := hG.subset hp
     obtain ⟨k, hk, -, hkn⟩ := exists_undecided hκ hpP i hm
     obtain ⟨n, hn, hkn'⟩ := hinf k hk

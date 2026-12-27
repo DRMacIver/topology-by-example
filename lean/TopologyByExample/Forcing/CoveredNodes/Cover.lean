@@ -54,14 +54,6 @@ private theorem fin_sub (ha : a ∈ finSets V) {x : ZFSet.{u}} (hx : x ∈ a) : 
 
 private theorem fin_fin (ha : a ∈ finSets V) : {x | x ∈ a}.Finite := (mem_finSets.mp ha).2
 
-private theorem fin_union (ha : a ∈ finSets V) (hb : b ∈ finSets V) : a ∪ b ∈ finSets V :=
-  mem_finSets.mpr ⟨fun _ hx ↦ (ZFSet.mem_union.mp hx).elim (fin_sub ha) (fin_sub hb),
-    ((fin_fin ha).union (fin_fin hb)).subset fun _ hx ↦ ZFSet.mem_union.mp hx⟩
-
-private theorem fin_empty : ∅ ∈ finSets V :=
-  mem_finSets.mpr ⟨fun _ hx ↦ (ZFSet.notMem_empty _ hx).elim,
-    Set.finite_empty.subset fun _ hx ↦ (ZFSet.notMem_empty _ hx).elim⟩
-
 /-! ### Points and near functions -/
 
 /-- The point `q` avoids the member of the family with the index `η`. -/
@@ -134,10 +126,10 @@ private theorem exists_limit (hS : IsPoints V S W Q)
   let A (b : {b // b ∈ finSets V ∧ b ⊆ J}) : Set ZFSet.{u} :=
     {q | q ∈ Q ∧ T q ∧ ∀ η ∈ b.val, Off V W Y Z q η}
   have hne : Nonempty {b // b ∈ finSets V ∧ b ⊆ J} :=
-    ⟨⟨∅, fin_empty, fun x hx ↦ (ZFSet.notMem_empty x hx).elim⟩⟩
+    ⟨⟨∅, empty_mem_finSets, fun x hx ↦ (ZFSet.notMem_empty x hx).elim⟩⟩
   have hF : (⨅ b, Filter.principal (A b)).NeBot := by
     refine Filter.iInf_neBot_of_directed (fun b b' ↦ ?_) fun b ↦ ?_
-    · refine ⟨⟨b.val ∪ b'.val, fin_union b.property.1 b'.property.1, fun x hx ↦
+    · refine ⟨⟨b.val ∪ b'.val, union_mem_finSets b.property.1 b'.property.1, fun x hx ↦
         (ZFSet.mem_union.mp hx).elim (fun h ↦ b.property.2 h) fun h ↦ b'.property.2 h⟩, ?_, ?_⟩
       · exact Filter.principal_mono.mpr fun q ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, fun η hη ↦
           h3 η (ZFSet.mem_union.mpr (.inl hη))⟩
@@ -162,7 +154,8 @@ private theorem exists_limit (hS : IsPoints V S W Q)
   obtain ⟨s, hs, hsa⟩ := exists_fin (V := V) ((fin_fin ha).insert c) (by
     rintro x (rfl | hx)
     exacts [hc, fin_sub ha hx])
-  obtain ⟨q, hq, -, -, hqf⟩ := key s hs ∅ fin_empty fun x hx ↦ (ZFSet.notMem_empty x hx).elim
+  obtain ⟨q, hq, -, -, hqf⟩ :=
+    key s hs ∅ empty_mem_finSets fun x hx ↦ (ZFSet.notMem_empty x hx).elim
   have hqc := (hqf c ((hsa c).mpr (.inl rfl))).mpr hfc
   rcases (hS.mem_pts q).mp hq with rfl | ⟨m, hm, n, hn, rfl, hmn⟩
   · exact (hS.empty_val c hqc).elim
@@ -211,7 +204,7 @@ private theorem exists_bad (h : IsLSpaceNodes V (aleph1In V) ZFSet.omega S) (hW 
     (by unfold Near Off; zfdef) fun k _ ↦ by
       by_cases hk : ∀ c ∈ finSets V, (∀ x ∈ c, x ∈ e ∨ x = e) →
           Near V W Q Y Z I (fun x ↦ ZFSet.pair (ZFSet.pair e k) x ∈ W) c
-      · exact ⟨∅, fin_empty, fun x hx ↦ (ZFSet.notMem_empty x hx).elim, fun _ ↦ hk⟩
+      · exact ⟨∅, empty_mem_finSets, fun x hx ↦ (ZFSet.notMem_empty x hx).elim, fun _ ↦ hk⟩
       · push Not at hk
         obtain ⟨c, hc, h1, h2⟩ := hk
         exact ⟨c, hc, h1, fun h ↦ (h2 h).elim⟩
@@ -404,7 +397,7 @@ private theorem exists_level (h : IsLSpaceNodes V (aleph1In V) ZFSet.omega S)
   have ho := isOrdinal_aleph1In (M := V)
   obtain ⟨e, he, hfree⟩ := exists_free h hW hY hZ hI
   refine ⟨e, he, fun f hf hfe ↦ ?_⟩
-  have h0 := hfe ∅ fin_empty fun x hx ↦ (ZFSet.notMem_empty x hx).elim
+  have h0 := hfe ∅ empty_mem_finSets fun x hx ↦ (ZFSet.notMem_empty x hx).elim
   have h02 : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := zfNat_mem_iff.mpr zero_lt_two
   have h12 : zfNat.{u} 1 ∈ zfNat.{u} 2 := zfNat_mem_iff.mpr one_lt_two
   have h10 : zfNat.{u} 1 ≠ ∅ := fun h ↦ one_ne_zero (zfNat_injective (h : zfNat 1 = zfNat 0))
@@ -438,7 +431,7 @@ private theorem exists_level (h : IsLSpaceNodes V (aleph1In V) ZFSet.omega S)
         ⟨q, hq, h3, h2⟩
       have hgf {x} (hx : x ∈ a) (hxd : x ∈ d) : g x ↔ f x := by
         have hx' := (haa x).mpr ⟨hx, hxd⟩
-        obtain ⟨q, -, h1, -, h3⟩ := hgn a' ha' ∅ fin_empty fun x hx ↦
+        obtain ⟨q, -, h1, -, h3⟩ := hgn a' ha' ∅ empty_mem_finSets fun x hx ↦
           (ZFSet.notMem_empty x hx).elim
         exact (h3 x hx').symm.trans (h1 x hx')
       by_cases hgd : g d
@@ -526,7 +519,8 @@ theorem IsLSpaceNodes.isCoveredNodes (hS : S ∈ V)
     have hcΦ := (finPart_iff hc).mp hcf
     obtain ⟨b, hb, hbξ⟩ := exists_fin (V := V) (Set.finite_singleton ξ) fun x hx ↦ hx ▸ hξO
     obtain ⟨q, hq, h1, h2⟩ := hnear c hcΦ b hb fun x hx ↦ (hbξ x).mp hx ▸ hξ
-    obtain ⟨q', hq', h3, -, h4⟩ := hfn c hcΦ ∅ fin_empty fun x hx ↦ (ZFSet.notMem_empty x hx).elim
+    obtain ⟨q', hq', h3, -, h4⟩ :=
+      hfn c hcΦ ∅ empty_mem_finSets fun x hx ↦ (ZFSet.notMem_empty x hx).elim
     refine h2 ξ ((hbξ ξ).mpr rfl) fun x hx ↦ ?_
     have h5 := not_not.mp h3 x hx
     have hqq (hx' : x ∈ c) : ZFSet.pair q x ∈ W ↔ ZFSet.pair q' x ∈ W :=

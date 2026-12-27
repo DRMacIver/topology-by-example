@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Marks
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Panel
 public import TopologyByExample.Forcing.Capture.Steps.Branch.TowerTest
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Uniform decoding of tree slots and guide records
@@ -23,7 +24,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureBranch
 
 open TransitiveModel
-open FormulaMeta (term_powersetIn term_singleton)
+open FormulaMeta (term_powersetIn term_prod term_restrict term_singleton)
 
 namespace Formula
 
@@ -38,9 +39,9 @@ theorem decoded (ht : Term t) (hs : Term s) :
   have h : Uniform.{u} fun V _ ρ ↦ ρ 0 = decode V (ρ 1) (ρ 2) := by
     refine by_members₂ (f := fun V _ ↦ decode V)
       (fun _ _ _ hx _ hy ↦ decode_mem hx hy) ?_
-    have hd : Uniform.{u} fun V _ ρ ↦ ∃ i ∈ ZFSet.prod (ρ 1) (ρ 1), ∃ g ∈ powersetIn V square,
-        ρ 0 = ZFSet.pair i g ∧ ∀ z ∈ square, z ∈ g ↔ ZFSet.pair i z ∈ ρ 2 := by
-      uform [product, term_powersetIn, number_pairs]
+    have hd : Uniform.{u} fun V _ ρ ↦ ∃ i ∈ ZFSet.prod (ρ 1) (ρ 1), ∃ g ∈ powersetIn V natPairs,
+        ρ 0 = ZFSet.pair i g ∧ ∀ z ∈ natPairs, z ∈ g ↔ ZFSet.pair i z ∈ ρ 2 := by
+      uform [term_prod, term_powersetIn, number_pairs]
     exact hd.of_iff fun _ _ _ _ ↦ ZFSet.mem_pairSep.symm
   exact ⟨fun V _ ρ h ↦ decode_mem (ht.mem V ρ h) (hs.mem V ρ h),
     app₃ (R := fun V _ y x z ↦ y = decode V x z) h (.var 0) ht.shift hs.shift⟩
@@ -69,7 +70,7 @@ theorem system (ht : Term t) (hs : Term s) :
 
 /-- Reading a guide from a record. -/
 theorem guide (ht : Term t) (hs : Term s) (hr : Term r) :
-    Term fun V _ ρ ↦ guideAt (t V ρ) (s V ρ) (r V ρ) := cut (hs.value hr) ht
+    Term fun V _ ρ ↦ guideAt (t V ρ) (s V ρ) (r V ρ) := term_restrict (hs.value hr) ht
 
 /-- Marked regions are defined uniformly. -/
 theorem marked : Uniform.{u} fun _ _ ρ ↦ Marks (ρ 0) (ρ 1) (ρ 2) := by

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.PartitionTight.Labels
 public import TopologyByExample.Forcing.Principles.NullCovering
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import Mathlib.Order.CompletePartialOrder
 import Mathlib.Order.Interval.Set.Nat
 import TopologyByExample.Forcing.Cichon.FourModels
@@ -84,10 +85,6 @@ open TransitiveModel PartitionTight NullCodes
 /-- The pairs of numbers and sets of numbers in a set. -/
 @[expose] def realFamily (F : ZFSet.{u}) : Set (ℕ × Set ℕ) :=
   {p | ZFSet.pair (zfNat p.1) (natSet p.2) ∈ F}
-
-/-- The set of all places where a binary sequence has the value one. -/
-@[expose] def onesOf (r : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun n ↦ ZFSet.pair n (zfNat 1) ∈ r) ZFSet.omega
 
 theorem natSet_inter_zfNat (Y : Set ℕ) (n : ℕ) :
     natSet.{u} Y ∩ zfNat n = natSet (Y ∩ Iio n) := by

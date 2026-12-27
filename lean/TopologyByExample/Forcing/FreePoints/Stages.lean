@@ -76,10 +76,10 @@ theorem exists_other_stage {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∉ limits M ∧ β ∉ nexts M ∧ β ∉ thirds M ∧
       β ∉ fourths M := by
   have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have h1 := succ_mem hα
-  have h2 := succ_mem h1
-  have h3 := succ_mem h2
-  have h4 := succ_mem h3
+  have h1 := insert_self_mem_aleph2In hα
+  have h2 := insert_self_mem_aleph2In h1
+  have h3 := insert_self_mem_aleph2In h2
+  have h4 := insert_self_mem_aleph2In h3
   exact ⟨_, h4, (hsub _).trans ((hsub _).trans ((hsub _).trans (hsub _))), succ_notMem_limits,
     fun h ↦ noLast_succ _ ((succ_mem_nexts h4).mp h),
     fun h ↦ noLast_succ _ ((succ_succ_mem_thirds h4).mp h),
@@ -171,10 +171,10 @@ theorem pointFamiliesFreeIn_freeSets {G : Set ZFSet.{u}}
     obtain ⟨β, hβ, h⟩ := hb _ (singleton_mem hyN) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hy)
       (isCountableIn_singleton hyN)
     exact ⟨β, hβ, h (ZFSet.mem_singleton.mpr rfl)⟩
-  have h1 := succ_mem hα
-  have h2 := succ_mem h1
-  have h3 := succ_mem h2
-  have h4 := succ_mem h3
+  have h1 := insert_self_mem_aleph2In hα
+  have h2 := insert_self_mem_aleph2In h1
+  have h3 := insert_self_mem_aleph2In h2
+  have h4 := insert_self_mem_aleph2In h3
   have hl : α ∈ limits M := ZFSet.mem_sep.mpr ⟨hα, hlast⟩
   have hn : insert α α ∈ nexts M := (succ_mem_nexts h1).mpr hlast
   have ht := (succ_succ_mem_thirds h2).mpr hlast
@@ -188,10 +188,11 @@ theorem pointFamiliesFreeIn_freeSets {G : Set ZFSet.{u}}
       (h : NoSequences (stage hG hβ) ((csIterStageQ M (freeSets B A) hβ).eval (generic_upTo hG hβ)))
       (hTF : T ∈ (stage hG hβ).carrier ∧ F ∈ (stage hG hβ).carrier ∧
         IsPointFamilyIn (stage hG hβ).carrier T F) :
-      T ∈ (stage hG (succ_mem hβ)).carrier ∧ F ∈ (stage hG (succ_mem hβ)).carrier ∧
-        IsPointFamilyIn (stage hG (succ_mem hβ)).carrier T F := by
-    obtain ⟨H, hH, he⟩ := exists_split_upTo hG hβ (succ_mem hβ)
-    have hm := stage_mono hG hβ (succ_mem hβ) (hsub β)
+      T ∈ (stage hG (insert_self_mem_aleph2In hβ)).carrier ∧
+      F ∈ (stage hG (insert_self_mem_aleph2In hβ)).carrier ∧
+        IsPointFamilyIn (stage hG (insert_self_mem_aleph2In hβ)).carrier T F := by
+    obtain ⟨H, hH, he⟩ := exists_split_upTo hG hβ (insert_self_mem_aleph2In hβ)
+    have hm := stage_mono hG hβ (insert_self_mem_aleph2In hβ) (hsub β)
     obtain ⟨hT, hF, hTF⟩ := hTF
     refine ⟨hm hT, hm hF, hTF.mono hT hF fun Z hZ f hf hfZ ↦ ?_⟩
     rw [he] at hf

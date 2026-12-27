@@ -26,7 +26,6 @@ universe u
 namespace TopologyByExample.Forcing.CapturePatterns
 
 open TransitiveModel
-open LaverHitting (definable2_positive)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V}
 variable {M : CTM.{u}} {G : Set ZFSet.{u}}
@@ -94,7 +93,7 @@ theorem countable_code {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P)
   let F (p n y : ZFSet.{u}) := ForcesMem P p (check P.one (ZFSet.pair n y)) τ
   have hF : Definable3 M.carrier F := by
     unfold F
-    zfdef [definable2_positive P hτ]
+    zfdef [definable2_forcesCheckMem P hτ]
   have hr {n y} (h₁ : n ∈ ZFSet.omega) (h₂ : y ∈ A) :
       ZFSet.pair n y ∈ val G τ ↔ ∃ p ∈ G, F p n y := by
     have h := truth_mem hG (check_mem P.one_mem (pair_mem (trans omega_mem h₁) (trans hA h₂)))

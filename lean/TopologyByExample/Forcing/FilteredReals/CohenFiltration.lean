@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.FilteredReals.Internal
 public import TopologyByExample.Forcing.JointProfiles.RandomCohen
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
@@ -129,7 +130,7 @@ private theorem mem_of_good (hG : IsGeneric (cohenPoset M.carrier κ hκ) G) (hF
     (h : Good (cohenPoset M.carrier κ hκ).P g F T s n) : ∃ v ∈ G, ZFSet.pair n v ∈ F := by
   have hP := (cohenPoset M.carrier κ hκ).P_mem
   obtain ⟨q, hq, -, h1⟩ := h
-  obtain ⟨t, ht, h2⟩ := meets_of_cofinal hG (Q := fun t ↦
+  obtain ⟨t, ht, h2⟩ := IsGeneric.meets_of_refinements hG (F := fun t ↦
       (∃ v ∈ (cohenPoset M.carrier κ hκ).P, ZFSet.pair n v ∈ F ∧ v ⊆ t) ∨
         ∀ v ∈ (cohenPoset M.carrier κ hκ).P, ZFSet.pair n v ∈ F →
           ¬∃ r ∈ (cohenPoset M.carrier κ hκ).P, t ⊆ r ∧ v ⊆ r) (by zfdef) fun p hp ↦ by
@@ -168,7 +169,7 @@ private theorem exists_good (hG : IsGeneric (cohenPoset M.carrier κ hκ) G) (hF
     zfdef
   have hE : Definable1 M.carrier fun p ↦ D p ∨ ∀ t ∈ P, p ⊆ t → ¬D t := by
     zfdef [hD]
-  obtain ⟨p, hp, h1⟩ := meets_of_cofinal hG hE fun p hp ↦ by
+  obtain ⟨p, hp, h1⟩ := IsGeneric.meets_of_refinements hG hE fun p hp ↦ by
     have hpP := hG.subset hp
     by_cases h : ∃ t ∈ P, p ⊆ t ∧ D t
     · obtain ⟨t, ht, h2, h3⟩ := h

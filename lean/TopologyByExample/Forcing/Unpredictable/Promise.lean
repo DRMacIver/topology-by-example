@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
+public import TopologyByExample.Forcing.Sequence.Subtrees
 public import TopologyByExample.Forcing.Unpredictable.LocalSwap
 public import TopologyByExample.Forcing.Unpredictable.Trees
 
@@ -278,15 +279,15 @@ private theorem exists_weaker : ∃ W : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u
 
 /-- The condition of the sequences which begin with `0`, with the empty family. -/
 private noncomputable def zeroCone : ZFSet.{u} :=
-  ZFSet.pair (sacksSubtree rndBinSeqs zeroSeq) ∅
+  ZFSet.pair (subtreeAt rndBinSeqs zeroSeq) ∅
 
 private theorem zeroCone_mem : zeroCone.{u} ∈ (promisePoset V).P :=
   (cone_le (promisePoset V).one_mem_P zeroSeq_mem_bin).mem_left
 
 /-- No perfect tree is contained in both cones. -/
 private theorem not_both (N : CTM.{u}) (hS : IsSacksTree N.carrier S)
-    (h1 : S ⊆ sacksSubtree rndBinSeqs zeroSeq)
-    (h2 : S ⊆ turned (sacksSubtree rndBinSeqs zeroSeq)) : False := by
+    (h1 : S ⊆ subtreeAt rndBinSeqs zeroSeq)
+    (h2 : S ⊆ turned (subtreeAt rndBinSeqs zeroSeq)) : False := by
   have := N.model
   obtain ⟨f, hf, hT, -, he, hi⟩ := hasInvolution_sacks N
   have hm := hf _ he

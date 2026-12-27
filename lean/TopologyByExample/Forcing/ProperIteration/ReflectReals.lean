@@ -68,20 +68,12 @@ theorem exists_code {G : Set ZFSet.{u}} (hG : IsGeneric P G) (hz : Z ∈ A)
   obtain ⟨σ, hσ, h⟩ := exists_mem_subCheckPool P hz ht htn
   exact ⟨σ, hσ, ZFSet.ext fun z ↦ (h G hG z).trans (and_iff_right_of_imp (hsub ·))⟩
 
-/-- On a ground set of names the valuation relation is definable in
-any transitive model containing the generic extension. -/
-theorem eval_def {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-    {N : Set ZFSet.{u}} [TransitiveModel N]
-    (h : genericExtension A P.P G ⊆ N) {C : ZFSet.{u}} (hc : C ∈ A) :
-    Definable2 N (fun σ x ↦ σ ∈ C ∧ IsName P.P σ ∧ val G σ = x) :=
-  P.eval_def hG h hc
-
 /-- Valuation restricted to codes of subsets. -/
 theorem code_eval_def {G : Set ZFSet.{u}} (hG : IsGeneric P G)
     {N : Set ZFSet.{u}} [TransitiveModel N]
     (h : genericExtension A P.P G ⊆ N) (hz : Z ∈ A) :
     Definable2 N (fun σ x ↦ σ ∈ codes P Z ∧ val G σ = x) :=
-  (eval_def P hG h (codes_mem P hz)).of_iff fun _ _ ↦
+  (ForcingPoset.eval_def P hG h (codes_mem P hz)).of_iff fun _ _ ↦
     ⟨fun ⟨hs, _, he⟩ ↦ ⟨hs, he⟩, fun ⟨hs, he⟩ ↦ ⟨hs, code_name P hz hs, he⟩⟩
 
 end
@@ -117,7 +109,6 @@ theorem lift_def {Q : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
     have hp := ZFSet.pair_mem_prod.mpr ⟨hy, hz⟩
     exact ⟨_, hp, rfl, ZFSet.mem_pairSep.mpr ⟨_, hx, _, hp, rfl, _, hy, _, hz, rfl, hh⟩⟩
 
-
 /-- Choose a small set of names whose evaluations enumerate a small
 family in the generic extension. The names all come from a ground set. -/
 theorem representatives (P : ForcingPoset A) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
@@ -133,7 +124,7 @@ theorem representatives (P : ForcingPoset A) {G : Set ZFSet.{u}} (hG : IsGeneric
   let C := dom τ
   have hc : C ∈ A := dom_mem ht
   have hcN : C ∈ N := hsub (subset_genericExtension P hG.one_mem hc)
-  have hR := eval_def P hG hsub hc
+  have hR := ForcingPoset.eval_def P hG hsub hc
   have hh (d) (h : d ∈ D) : ∃ σ ∈ C, σ ∈ C ∧ IsName P.P σ ∧ val G σ = d := by
     rw [← he] at h
     obtain ⟨σ, p, hp, _, hval⟩ := mem_val.mp h
@@ -196,7 +187,6 @@ theorem rows_exist (ha : a ∈ A) (hf : ZFSet.IsFunc ZFSet.omega (powersetIn N Z
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
       exact (isFunction_of_isFunc hf).2 i t y ht hy ▸ hmem
     · exact fun hv ↦ ZFSet.mem_pairSep.mpr ⟨i, hi, n, hn, rfl, y, mem_ran.mpr ⟨i, hy⟩, hy, hv⟩
-
 
 /-- A sequence is uniquely determined by the rows. -/
 theorem rows_unique (ha : a ∈ funsIn N ZFSet.omega (powersetIn N ZFSet.omega))

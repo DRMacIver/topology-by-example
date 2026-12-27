@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Mixed
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.PartitionQSet.Preserve
 import TopologyByExample.Forcing.Boolean.Equality
 import TopologyByExample.Forcing.ProperModels.TraceReflect
@@ -31,15 +32,10 @@ namespace TopologyByExample.Forcing.TowerCoding
 
 open TransitiveModel PartitionTight BoundedQSet PartitionQSet PPointLimit PartitionForcing
 
-/-- The set `E` is closed and unbounded in the ordinal `I`. -/
-def IsClubOf (I E : ZFSet.{u}) : Prop :=
-  E ⊆ I ∧ (∀ α ∈ I, ∃ β ∈ E, α ∈ β) ∧
-    ∀ α ∈ I, α ≠ ∅ → (∀ β ∈ α, ∃ γ ∈ E, β ∈ γ ∧ γ ∈ α) → α ∈ E
-
 /-- The relations `B` and `B'` have the same rows at all indices in a closed unbounded set which
 belongs to `W`. -/
 def Agrees (W : Set ZFSet.{u}) (I B B' : ZFSet.{u}) : Prop :=
-  ∃ E ∈ W, IsClubOf I E ∧
+  ∃ E ∈ W, PureDelta0.ClubAt I E ∧
     ∀ d ∈ E, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair d k ∈ B' ↔ ZFSet.pair d k ∈ B
 
 /-- The assignment for the formula of the order. -/
@@ -227,18 +223,18 @@ theorem preservesLines_mixPoset_of_agrees (hi : IsIndex M.carrier I) (h0 : ∅ �
     subset_mem_heredCardLtIn_of_mem hm.mem hreg.1 hx hy hxy
   have hHM {x : ZFSet.{u}} (hx : x ∈ heredCardLtIn M.carrier θ) : x ∈ M.carrier :=
     ((mem_heredCardLtIn hm.mem hreg.1).mp hx).1
-  have hKN := ProperIteration.prod_mem_submodel hm h1N h.omega
+  have hKN := Model.prod_mem hm h1N h.omega
   have hcN : c' ∈ heredCardLtIn M.carrier θ := by
     refine hsubH hc' (hm.elem.2.2.1 (elemSubmodel_insert_mem hm.mem hreg hm.omega hm.elem.2.2
-      (h.nat 0) (ProperIteration.prod_mem_submodel hm (h.nat 1)
-        (ProperIteration.prod_mem_submodel hm h1N (h.nat 1))))) fun z hz ↦ ?_
+      (h.nat 0) (Model.prod_mem hm (h.nat 1)
+        (Model.prod_mem hm h1N (h.nat 1))))) fun z hz ↦ ?_
     rcases ZFSet.mem_insert_iff.mp hz with hz | hz
     · exact ZFSet.mem_insert_iff.mpr (.inl hz)
     · obtain ⟨p, hp, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.mem_insert_iff.mpr (.inr (ZFSet.pair_mem_prod.mpr ⟨hp, hx⟩))
   have hfun (f) (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f) :
       f ∈ {z | z ∈ heredCardLtIn M.carrier θ} ↔ f ∈ M.carrier :=
-    ⟨hHM, fun h' ↦ hsubH h' (hm.elem.2.2.1 (ProperIteration.prod_mem_submodel hm h.omega h.omega))
+    ⟨hHM, fun h' ↦ hsubH h' (hm.elem.2.2.1 (Model.prod_mem hm h.omega h.omega))
       hf.1⟩
   have hrH := hm.elem.2.2.1 hr
   -- The order of the forcing is given by the formula in the large set.
@@ -281,7 +277,7 @@ theorem preservesLines_mixPoset_of_agrees (hi : IsIndex M.carrier I) (h0 : ∅ �
   obtain ⟨E₁, hE₁, h₀, h₂, hE₁c, hE₁B⟩ := reflect_witness hm pure_desc
     (hcons hg₁ (hcons hc₁ (hcons hA₁ (hcons hB₁ hconst)))) h₁
   have h₀ : ∅ ∈ c₁ := h₀
-  have hE₁c : IsClubOf (aleph1In M.carrier) E₁ := hE₁c
+  have hE₁c : PureDelta0.ClubAt (aleph1In M.carrier) E₁ := hE₁c
   have hE₁B : ∀ d ∈ E₁, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair d k ∈ B₁ ↔ ZFSet.pair d k ∈ B₀ := hE₁B
   have hle {S U : ZFSet.{u}} (hS : S ∈ heredCardLtIn M.carrier θ)
       (hU : U ∈ heredCardLtIn M.carrier θ) : ZFSet.pair S U ∈ Q.le ↔

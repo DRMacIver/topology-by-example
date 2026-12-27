@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.SymmetricSystems.Operations
 
 /-!
@@ -35,37 +36,44 @@ structure Sys (V : Set ZFSet.{u}) [TransitiveModel V] extends Data V where
   /-- The function belongs to the model. -/
   Φ_mem : Φ ∈ V
   /-- It is a function. -/
-  Φ_func : ZFSet.IsFunc (ZFSet.prod (ZFSet.prod ZFSet.omega (hered V)) (hered V)) (hered V) Φ
+  Φ_func : ZFSet.IsFunc (ZFSet.prod (ZFSet.prod ZFSet.omega (PartitionForcing.Small V))
+  (PartitionForcing.Small V)) (PartitionForcing.Small V) Φ
   /-- The operation `1` codes the elements of a set by countable ordinals. -/
-  code_mem : ∀ x ∈ hered V, ∀ y ∈ x, op Φ 1 x y ∈ aleph1In V
+  code_mem : ∀ x ∈ PartitionForcing.Small V, ∀ y ∈ x, op Φ 1 x y ∈ aleph1In V
   /-- The codes of the elements of a countable set are natural numbers. -/
-  code_omega : ∀ x ∈ hered V, IsCountableIn V x → ∀ y ∈ x, op Φ 1 x y ∈ ZFSet.omega
+  code_omega : ∀ x ∈ PartitionForcing.Small V, IsCountableIn V x → ∀ y ∈ x, op Φ 1 x y ∈ ZFSet.omega
   /-- The operation `0` decodes. -/
-  decode : ∀ x ∈ hered V, ∀ y ∈ x, op Φ 0 x (op Φ 1 x y) = y
+  decode : ∀ x ∈ PartitionForcing.Small V, ∀ y ∈ x, op Φ 0 x (op Φ 1 x y) = y
   /-- The operation `2` finds an element which shows that two sets are different. -/
-  diff : ∀ x ∈ hered V, ∀ y ∈ hered V, x ≠ y → ¬ (op Φ 2 x y ∈ x ↔ op Φ 2 x y ∈ y)
+  diff : ∀ x ∈ PartitionForcing.Small V, ∀ y ∈ PartitionForcing.Small V,
+  x ≠ y → ¬ (op Φ 2 x y ∈ x ↔ op Φ 2 x y ∈ y)
   /-- The operation `3` decides whether a set is countable. -/
-  countable : ∀ x ∈ hered V, op Φ 3 x ∅ = ∅ ↔ IsCountableIn V x
+  countable : ∀ x ∈ PartitionForcing.Small V, op Φ 3 x ∅ = ∅ ↔ IsCountableIn V x
   /-- The operation `4` is the intersection with `ω₁`. -/
-  height : ∀ x ∈ hered V, op Φ 4 x ∅ = x ∩ aleph1In V
+  height : ∀ x ∈ PartitionForcing.Small V, op Φ 4 x ∅ = x ∩ aleph1In V
   /-- The operation `5` inserts an element. -/
-  insert_eq : ∀ x ∈ hered V, ∀ y ∈ hered V, op Φ 5 x y = insert x y
+  insert_eq : ∀ x ∈ PartitionForcing.Small V, ∀ y ∈ PartitionForcing.Small V,
+  op Φ 5 x y = insert x y
   /-- The operation `6` gives a level for a set of points. -/
-  level : ∀ C ∈ hered V, ∀ a ∈ hered V, op Φ 6 C a ∈ aleph1In V ∧ ∀ t ∈ S.P, ∀ x ∈ aleph1In V,
+  level : ∀ C ∈ PartitionForcing.Small V, ∀ a ∈ PartitionForcing.Small V, op Φ 6 C a ∈ aleph1In V ∧
+  ∀ t ∈ S.P, ∀ x ∈ aleph1In V,
     ZFSet.pair (op Φ 6 C a) x ∈ ok → ZFSet.pair (insert x a) t ∈ C →
       ∃ t' ∈ S.P, S.Le t' t ∧ toData.Pos C a t'
   /-- The operation `7` gives the set for the shorter sequences. -/
-  down_eq : ∀ C ∈ hered V, op Φ 7 C ∅ = toData.down C
+  down_eq : ∀ C ∈ PartitionForcing.Small V, op Φ 7 C ∅ = toData.down C
   /-- The operation `8` gives witnesses. -/
-  witness : ∀ C ∈ hered V, ∀ a ∈ hered V, ∀ t ∈ hered V, toData.Pos C a t →
+  witness : ∀ C ∈ PartitionForcing.Small V, ∀ a ∈ PartitionForcing.Small V,
+  ∀ t ∈ PartitionForcing.Small V, toData.Pos C a t →
     ∃ c ∈ V, ∃ γ ∈ aleph1In V, op Φ 8 C (ZFSet.pair a t) = ZFSet.pair c γ ∧ toData.PosW C a t c γ
   /-- The operation `9` gives a weaker condition. -/
-  up : ∀ C ∈ hered V, ∀ a ∈ hered V, ∀ t ∈ hered V,
+  up : ∀ C ∈ PartitionForcing.Small V, ∀ a ∈ PartitionForcing.Small V,
+  ∀ t ∈ PartitionForcing.Small V,
     (∃ s ∈ S.P, S.Le t s ∧ ZFSet.pair a s ∈ C) →
       op Φ 9 C (ZFSet.pair a t) ∈ S.P ∧ S.Le t (op Φ 9 C (ZFSet.pair a t)) ∧
         ZFSet.pair a (op Φ 9 C (ZFSet.pair a t)) ∈ C
   /-- The operation `10` gives a countable predense set. -/
-  anti : ∀ C ∈ hered V, ∀ a ∈ hered V, toData.Anti C a (op Φ 10 C a)
+  anti : ∀ C ∈ PartitionForcing.Small V, ∀ a ∈ PartitionForcing.Small V,
+  toData.Anti C a (op Φ 10 C a)
 
 /-- The function `e` codes the elements of `x`. -/
 private def IsCode (V : Set ZFSet.{u}) [TransitiveModel V] (x e : ZFSet.{u}) : Prop :=
@@ -73,11 +81,11 @@ private def IsCode (V : Set ZFSet.{u}) [TransitiveModel V] (x e : ZFSet.{u}) : P
   (∀ y ∈ x, ∀ y' ∈ x, ∀ ξ ∈ aleph1In V, ZFSet.pair y ξ ∈ e → ZFSet.pair y' ξ ∈ e → y = y') ∧
   (IsCountableIn V x → ∀ y ∈ x, ∀ ξ ∈ aleph1In V, ZFSet.pair y ξ ∈ e → ξ ∈ ZFSet.omega)
 
-private theorem exists_isCode (hx : x ∈ hered V) :
-    ∃ e ∈ powersetIn V (ZFSet.prod (hered V) (aleph1In V)), IsCode V x e := by
+private theorem exists_isCode (hx : x ∈ PartitionForcing.Small V) :
+    ∃ e ∈ powersetIn V (ZFSet.prod (PartitionForcing.Small V) (aleph1In V)), IsCode V x e := by
   have key {κ e} (he : e ∈ V) (hi : IsInjection x κ e) (hκ : κ ⊆ aleph1In V)
       (hc : IsCountableIn V x → κ ⊆ ZFSet.omega) :
-      ∃ e ∈ powersetIn V (ZFSet.prod (hered V) (aleph1In V)), IsCode V x e := by
+      ∃ e ∈ powersetIn V (ZFSet.prod (PartitionForcing.Small V) (aleph1In V)), IsCode V x e := by
     have hf := isFunction_of_isFunc hi.1
     refine ⟨e, (mem_powersetIn (prod_mem hered_mem aleph1In_mem)).mpr ⟨he, fun z hz ↦ ?_⟩,
       fun y hy ↦ ⟨_, hκ (apply_mem_codomain hi.1 hy),
@@ -160,19 +168,20 @@ private theorem definable_rels {F : ZFSet.{u}} (hF : F ∈ V) : ∀ R ∈ D.rels
 
 /-- There is a function which codes the operations. -/
 theorem exists_sys : ∃ E : Sys V, E.toData = D := by
-  have hB : powersetIn V (ZFSet.prod (hered V) (aleph1In V)) ∈ V :=
+  have hB : powersetIn V (ZFSet.prod (PartitionForcing.Small V) (aleph1In V)) ∈ V :=
     powersetIn_mem (prod_mem hered_mem aleph1In_mem)
   obtain ⟨F, hF, hFf, hFc⟩ := exists_selector_of_definable hered_mem hB definable_isCode
     fun x hx ↦ exists_isCode hx
   have hFfun := isFunction_of_isFunc hFf
-  have hFe {x e} (hx : x ∈ hered V) (h : ZFSet.pair x e ∈ F) : IsCode V x e :=
+  have hFe {x e} (hx : x ∈ PartitionForcing.Small V) (h : ZFSet.pair x e ∈ F) : IsCode V x e :=
     apply_eq_of_mem hFfun h ▸ hFc x hx
-  have hFa {x} (hx : x ∈ hered V) : ZFSet.pair x (apply F x) ∈ F :=
+  have hFa {x} (hx : x ∈ PartitionForcing.Small V) : ZFSet.pair x (apply F x) ∈ F :=
     pair_apply_mem hFfun ((dom_eq_of_isFunc hFf).symm ▸ hx)
-  have hFV {x} (hx : x ∈ hered V) : apply F x ∈ V := trans hB (apply_mem_codomain hFf hx)
-  have h0 : (∅ : ZFSet.{u}) ∈ hered V := omega_sub_hered 0
-  have h1 {ξ} (h : ξ ∈ aleph1In V) : ξ ∈ hered V := hered_trans aleph1_mem_hered h
-  have hS {t} (h : t ∈ D.S.P) : t ∈ hered V := hered_trans D.small h
+  have hFV {x} (hx : x ∈ PartitionForcing.Small V) : apply F x ∈ V :=
+    trans hB (apply_mem_codomain hFf hx)
+  have h0 : (∅ : ZFSet.{u}) ∈ PartitionForcing.Small V := omega_sub_hered 0
+  have h1 {ξ} (h : ξ ∈ aleph1In V) : ξ ∈ PartitionForcing.Small V := hered_trans aleph1_mem_hered h
+  have hS {t} (h : t ∈ D.S.P) : t ∈ PartitionForcing.Small V := hered_trans D.small h
   obtain ⟨Φ, hΦ, hf, h⟩ := exists_op hered_mem ⟨_, h0⟩ (D.rels F) (D.definable_rels hF) (by
     simp only [rels, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     refine ⟨fun x hx ξ _ ↦ ?_, fun x hx y _ ↦ ?_, fun x hx y hy ↦ ?_, fun x _ _ _ ↦ ?_,
@@ -253,7 +262,8 @@ theorem exists_sys : ∃ E : Sys V, E.toData = D := by
   have g0 := h 0 (by omega)
   have g1 := h 1 (by omega)
   have g7 := h 7 (by omega)
-  have hcode {x y} (hx : x ∈ hered V) (hy : y ∈ x) := g1 x hx y (hered_trans hx hy) hy
+  have hcode {x y} (hx : x ∈ PartitionForcing.Small V) (hy : y ∈ x) :=
+    g1 x hx y (hered_trans hx hy) hy
   refine ⟨{ toData := D, Φ := Φ, Φ_mem := hΦ, Φ_func := hf
             code_mem := fun x hx y hy ↦ (hcode hx hy).1
             code_omega := fun x hx hc y hy ↦ (hFc x hx).2.2 hc y hy _ (hcode hx hy).1

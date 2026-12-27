@@ -34,7 +34,7 @@ theorem SameReals.ch_of_injection (hr : SameReals M N) (h : ContinuumIn M θ)
   have hp := powersetIn_mem (M := M) omega_mem
   have hb : omegaFunsIn M ∈ M := omegaFunsIn_mem
   have he : HasInjectionIn M (omegaFunsIn M) θ :=
-    hasInjectionIn_trans hb hp h.1 baire_to_power h.2.2.2
+    hasInjectionIn_trans hb hp h.1 rnd_hasInjectionIn_omegaFunsIn_powerset h.2.2.2
   have he' := he.in_larger_model hr.subset
   rw [hr.space] at he'
   have hw := powersetIn_mem (M := N) omega_mem

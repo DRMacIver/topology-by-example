@@ -74,7 +74,7 @@ theorem represent (c : Construction V) (hm : m ∈ ZFSet.omega) (ha : A ∈ bore
     fun _ hp _ ↦ resolved c hm ha _ hp
   have hr : Definable2 V fun q ξ ↦ Inside c (zfNat l) q A ξ ∨ Inside c (zfNat l) q N ξ := by
     zfdef [def_inside c hv]
-  obtain ⟨β, hβ, h'⟩ := bound_requests hd hc hr fun _ hd ↦ by
+  obtain ⟨β, hβ, h'⟩ := exists_countable_bound hd hc hr fun _ hd ↦ by
     rcases (hd' _ hd).2 with ⟨ξ, hξ, h⟩ | ⟨ξ, hξ, h⟩
     · exact ⟨_, hξ, .inl h⟩
     exact ⟨_, hξ, .inr h⟩

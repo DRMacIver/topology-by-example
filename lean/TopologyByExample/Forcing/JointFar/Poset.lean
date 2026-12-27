@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.JointFar.Setting
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # A poset adding free sequences for a family of relations of being far
@@ -52,11 +53,11 @@ def marks (V : Set ZFSet.{u}) [TransitiveModel V] (E Z : ZFSet.{u}) : ZFSet.{u} 
 /-- The set of pairs of a relation and a promise for it. -/
 def jproms (V : Set ZFSet.{u}) [TransitiveModel V] (E k B : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep (fun R f ↦ IsPromise V R k B f) E
-    (powersetIn V (ZFSet.prod (aleph1In V) (reals V)))
+    (powersetIn V (ZFSet.prod (aleph1In V) (realsIn V)))
 
 /-- The parameters which do not depend on the relations. -/
 def jpars (V : Set ZFSet.{u}) [TransitiveModel V] (k B : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pair k (ZFSet.pair B (reals V))
+  ZFSet.pair k (ZFSet.pair B (realsIn V))
 
 /-- The condition with the given components. -/
 def jcond (V : Set ZFSet.{u}) [TransitiveModel V] (k B s β M Φ : ZFSet.{u}) : ZFSet.{u} :=
@@ -76,7 +77,7 @@ def prm (p : ZFSet.{u}) : ZFSet.{u} := snd (pro p)
 /-- For each mark `(R, t)` in `M`, some set belonging to all members of `s` outside `t` is far from
 a set almost containing the set with number `β` of the sequence. -/
 def MarksApart (V : Set ZFSet.{u}) [TransitiveModel V] (k B s β M : ZFSet.{u}) : Prop :=
-  ∀ m ∈ M, ∃ W ∈ reals V, ∃ b ∈ reals V, Far (fst m) W b ∧
+  ∀ m ∈ M, ∃ W ∈ realsIn V, ∃ b ∈ realsIn V, Far (fst m) W b ∧
     (∀ ξ ∈ s, ξ ∉ fst (snd m) → In k ξ W) ∧ AlmostSubset (apply B β) b
 
 /-- The set of conditions. -/
@@ -114,11 +115,11 @@ theorem mem_jconds (hp : p ∈ jconds V E Z k B) : sup p ∈ supps V ∧ ht p �
   exact hp
 
 theorem mem_jproms : ZFSet.pair R f ∈ jproms V E k B ↔ R ∈ E ∧ f ∈ V ∧
-    f ⊆ ZFSet.prod (aleph1In V) (reals V) ∧ IsPromise V R k B f := by
+    f ⊆ ZFSet.prod (aleph1In V) (realsIn V) ∧ IsPromise V R k B f := by
   rw [jproms, pair_mem_pairSep, mem_powersetIn prod_mem', and_assoc]
 
 theorem exists_of_mem_jproms (h : g ∈ jproms V E k B) : ∃ R f, g = ZFSet.pair R f ∧ R ∈ E ∧
-    f ∈ V ∧ f ⊆ ZFSet.prod (aleph1In V) (reals V) ∧ IsPromise V R k B f := by
+    f ∈ V ∧ f ⊆ ZFSet.prod (aleph1In V) (realsIn V) ∧ IsPromise V R k B f := by
   obtain ⟨R, -, f, -, rfl, -⟩ := ZFSet.mem_pairSep.mp h
   exact ⟨R, f, rfl, mem_jproms.mp h⟩
 
@@ -152,7 +153,7 @@ theorem marks_mem : marks V E Z ∈ V :=
 theorem jproms_mem : jproms V E k B ∈ V :=
   pairSep_mem (definable_isPromise S.list_mem S.seq_mem) S.rels_mem (powersetIn_mem prod_mem')
 
-theorem jpars_mem : jpars V k B ∈ V := pair_mem S.list_mem (pair_mem S.seq_mem reals_mem)
+theorem jpars_mem : jpars V k B ∈ V := pair_mem S.list_mem (pair_mem S.seq_mem realsIn_mem)
 
 theorem jconds_mem : jconds V E Z k B ∈ V := by
   have h2 := S.list_mem
@@ -160,7 +161,7 @@ theorem jconds_mem : jconds V E Z k B ∈ V := by
   refine sep_mem_of_definable ?_ (prod_mem (prod_mem supps_mem (prod_mem aleph1In_mem
     (prod_mem (ctbl_mem S.marks_mem) (ctbl_mem S.jproms_mem)))) (singleton_mem S.jpars_mem))
   unfold MarksApart Far In
-  exact .ball' (defTerm_mar (.var 0)) (.bex' (.const reals_mem) (.bex' (.const reals_mem)
+  exact .ball' (defTerm_mar (.var 0)) (.bex' (.const realsIn_mem) (.bex' (.const realsIn_mem)
     (.and (.mem' (.pair (.var 1) (.var 0)) (defTerm_fst (.var 2))) (.and
       (.ball' (defTerm_sup (.var 3)) (.imp
         (.not (.mem' (.var 0) (defTerm_fst (defTerm_snd (.var 3)))))

@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.OneSidedCoding.Copies
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
+public import TopologyByExample.Forcing.Sequence.Subtrees
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
 import TopologyByExample.Forcing.OneSidedCoding.WideGood
 import TopologyByExample.Forcing.Precaliber.Toolkit
@@ -80,7 +82,7 @@ private def GoodFor (V : Set ZFSet.{u}) [TransitiveModel V] (X i T k s : ZFSet.{
   ∃ U ∈ V, IsWide V U ∧ U ⊆ T ∧ s ∈ U ∧ (∀ t ∈ U, t ⊆ s ∨ s ⊆ t) ∧
     (∀ t ∈ U, s ⊆ t → HasInjectionIn V k (succs U t)) ∧
     ∃ h ∈ ZFSet.omega.{u}, ∀ t ∈ U, h ⊆ dom t →
-      ∃ c ∈ wideP V, cone U t ⊆ c ∧ ZFSet.pair c i ∈ X
+      ∃ c ∈ wideP V, subtreeAt U t ⊆ c ∧ ZFSet.pair c i ∈ X
 
 private theorem goodFor_iff : GoodFor V X x T (zfNat k) s ↔ Good V (into V X {x}) T k s := by
   have hkV : zfNat.{u} k ∈ V := trans omega_mem (zfNat_mem_omega k)
@@ -140,7 +142,7 @@ private theorem exists_reduceCode : ∃ c ∈ V, ∀ θ N, Model V θ N → c �
       have hw := definable_isWide (V := V)
       have hi := definable_hasInjectionIn (V := V)
       unfold GoodFor
-      zfdef [hw, hi, DefTerm.succs (.var _) (.var _), DefTerm.cone (.var _) (.var _)])
+      zfdef [hw, hi, DefTerm.succs (.var _) (.var _), DefTerm.subtreeAt (.var _) (.var _)])
   obtain ⟨c₁, hc₁, hinto⟩ := code_sections (V := V) (domains := [powersetIn V (ZFSet.prod (wideP V)
     ZFSet.omega), powersetIn V ZFSet.omega]) hP (by simp [hprod, powersetIn_mem hω])
     (R := fun ν ↦ ∃ c ∈ wideP V, ν 0 ⊆ c ∧ ∃ i ∈ ν 2, ZFSet.pair c i ∈ ν 1) (by zfdef)
@@ -208,7 +210,7 @@ theorem widePoset_rowPreservingFor (he : RowsOfTwo e) : RowPreservingFor V (wide
   replace hup := hup θ N hm n₁
   have hNV := hm.elem.1
   have hωN := elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hPN⟩
-  have hprodN := prod_mem_submodel hm hPN hωN
+  have hprodN := Model.prod_mem hm hPN hωN
   obtain ⟨ν, hνV, hν⟩ := ((isCountableIn_iff_empty_or_surj hm.elem.1).mp hm.elem.2.1).resolve_left
     fun h ↦ ZFSet.notMem_empty p (h ▸ hpN)
   let G X := X ⊆ ZFSet.prod (wideP V) ZFSet.omega ∧ ∀ r ∈ wideP V, ∀ m ∈ ZFSet.omega.{u},
@@ -229,13 +231,13 @@ theorem widePoset_rowPreservingFor (he : RowsOfTwo e) : RowPreservingFor V (wide
       by_cases hex : ∃ X ∈ N, ZFSet.pair (zfNat n) X ∈ ν ∧ G X
       · obtain ⟨X, hXN, hX, hXG⟩ := hex
         obtain ⟨U, hUN, h, hU⟩ := hred X hXN hXG.1 (hG hXG) T hTN hT m k hk hth
-        refine ⟨U, hUN, h, { hU with hit := fun t ht hl ↦ mem_sec.mpr (hRi.mpr ?_) }⟩
+        refine ⟨U, hUN, h, { hU with hit := fun t ht hl ↦ mem_sectionOf.mpr (hRi.mpr ?_) }⟩
         obtain ⟨ha, h⟩ := ZFSet.mem_sep.mp (hU.hit t ht hl)
         refine ⟨zfNat_mem_omega n, ha, fun X' _ hX' _ ↦ ?_⟩
         obtain rfl := (isFunction_of_isFunc hν.1).2 _ _ _ hX hX'
         exact h
       · exact ⟨T, hTN, 0, hT, fun _ h ↦ h, fun _ h _ ↦ h, fun t ht h ↦ (hth t ht h).mono (by omega),
-          fun t ht _ ↦ mem_sec.mpr (hRi.mpr ⟨zfNat_mem_omega n, mem_wideP.mpr (hT.cone ht),
+          fun t ht _ ↦ mem_sectionOf.mpr (hRi.mpr ⟨zfNat_mem_omega n, mem_wideP.mpr (hT.cone ht),
             fun X hXN hX hXG ↦ (hex ⟨X, hXN, hX, hXG⟩).elim⟩)⟩
   have key {X} (hXN : X ∈ N) (hX : G X) {v} (hv : (widePoset V).Le v q) : ∃ a ∈ N, a ∈ wideP V ∧
       (∃ c ∈ wideP V, a ⊆ c ∧ ∃ i ∈ H, ZFSet.pair c i ∈ X) ∧ (widePoset V).Compat v a := by
@@ -246,7 +248,7 @@ theorem widePoset_rowPreservingFor (he : RowsOfTwo e) : RowPreservingFor V (wide
     exact ⟨a, hAN _ _ ha, haP, h X hXN hnX hX, hva⟩
   refine ⟨q, hqp, ⟨hqp.mem_left, fun D hDN hDP hD v hv ↦ ?_⟩, fun D hDN hD v hv ↦ ?_⟩
   · obtain ⟨a, haN, ha, ⟨c, -, hac, i, -, hci⟩, w, hw, hwv, hwa⟩ := key
-      (prod_mem_submodel hm hDN hωN) ⟨fun z hz ↦ by
+      (Model.prod_mem hm hDN hωN) ⟨fun z hz ↦ by
         obtain ⟨a, ha, i, hi, rfl⟩ := ZFSet.mem_prod.mp hz
         exact ZFSet.pair_mem_prod.mpr ⟨hDP ha, hi⟩, fun r hr m hm ↦ by
           obtain ⟨i, hi, hie⟩ := he.meetsSet.2 m hm

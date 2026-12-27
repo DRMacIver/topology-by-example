@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 public import TopologyByExample.Forcing.MartinAxiom.Towers
 public import TopologyByExample.Forcing.MartinAxiom.Unions
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Avoiding decisions throughout a Laver tree
@@ -164,7 +165,7 @@ theorem subtree_join (ht : t ∈ finSeqs ZFSet.omega)
     (hf : ZFSet.IsFunc I (laverP M) F)
     (hw : ∀ u ∈ I, (laverPoset M).Le (apply F u) T ∧ IsLaverStem (apply F u) u)
     {k : ZFSet.{u}} (hk : snoc t k ∈ ZFSet.sUnion (ran F)) :
-    snoc t k ∈ I ∧ laverSubtree (ZFSet.sUnion (ran F)) (snoc t k) ⊆ apply F (snoc t k) := by
+    snoc t k ∈ I ∧ subtreeAt (ZFSet.sUnion (ran F)) (snoc t k) ⊆ apply F (snoc t k) := by
   have hmem (v) (hv : v ∈ ZFSet.sUnion (ran F)) :
       ∃ u ∈ I, v ∈ apply F u := by
     obtain ⟨V, hV, hv⟩ := ZFSet.mem_sUnion.mp hv
@@ -206,7 +207,7 @@ variable {X T S s t x B Z C : ZFSet.{u}}
 /-- The subtree at an immediate successor is contained in a deciding
 condition whose list misses the indicated graph value. -/
 def Decides (M : Set ZFSet.{u}) [TransitiveModel M] (B Z V n u x k : ZFSet.{u}) : Prop :=
-  ∃ W ∈ laverP M, laverSubtree V u ⊆ W ∧ ∃ a ∈ B,
+  ∃ W ∈ laverP M, subtreeAt V u ⊆ W ∧ ∃ a ∈ B,
     ZFSet.pair n (ZFSet.pair W (ZFSet.pair k a)) ∈ Z ∧
       ∀ i ∈ ZFSet.omega, ZFSet.pair k i ∈ x → i ∉ a
 
@@ -218,7 +219,7 @@ def Avoid (M : Set ZFSet.{u}) [TransitiveModel M] (B Z V t x : ZFSet.{u}) : Prop
 
 /-- Inclusion of a subtree in a condition is a bounded relation. -/
 theorem delta0_subtree (i j k : ℕ) :
-    Delta0Pred M fun ρ ↦ laverSubtree (ρ i) (ρ j) ⊆ ρ k := by
+    Delta0Pred M fun ρ ↦ subtreeAt (ρ i) (ρ j) ⊆ ρ k := by
   have h := trans (M := M)
   have hn := nonempty (M := M)
   have hd : Delta0Pred M (fun ρ ↦ ∀ v ∈ ρ i, v ⊆ ρ j ∨ ρ j ⊆ v → v ∈ ρ k) :=
@@ -295,7 +296,7 @@ each sufficiently large retained successor lies outside its list. -/
 theorem avoid_iff (hx : x ∈ omegaFunsIn M) :
     Avoid M B Z T t x ↔
       ∃ N ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, N ⊆ k → snoc t k ∈ T →
-        ∃ V ∈ laverP M, laverSubtree T (snoc t k) ⊆ V ∧ ∃ a ∈ B,
+        ∃ V ∈ laverP M, subtreeAt T (snoc t k) ⊆ V ∧ ∃ a ∈ B,
           ZFSet.pair (dom t) (ZFSet.pair V (ZFSet.pair k a)) ∈ Z ∧ apply x k ∉ a := by
   have hf := (mem_omegaFunsIn.mp hx).2
   constructor
@@ -338,7 +339,7 @@ theorem thin {X T t b B D : ZFSet.{u}}
     ∃ U, (laverPoset M).Le U T ∧ IsLaverStem U t ∧
       ∃ C ∈ M, C ⊆ X ∧ HasInjectionIn M C b ∧
         ∀ x ∈ X, x ∉ C → ∃ N ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, N ⊆ k → snoc t k ∈ U →
-          ∃ V ∈ laverP M, laverSubtree U (snoc t k) ⊆ V ∧ ∃ a ∈ B,
+          ∃ V ∈ laverP M, subtreeAt U (snoc t k) ⊆ V ∧ ∃ a ∈ B,
             ZFSet.pair V (ZFSet.pair k a) ∈ D ∧ apply x k ∉ a := by
   let S := ZFSet.sep (fun k ↦ snoc t k ∈ T) ZFSet.omega
   have hd : Definable1 M (fun k ↦ snoc t k ∈ T) := by
@@ -492,7 +493,7 @@ variable {X S T V B Z s t x : ZFSet.{u}}
 /-- Avoidance above a node passes to any tree whose subtree at that
 node lies in the witnessing condition. -/
 theorem Avoid.mono (h : Avoid M B Z V t x) (hS : IsLaverTree M S)
-    (ht : t ∈ S) (hs : laverSubtree S t ⊆ V) : Avoid M B Z S t x := by
+    (ht : t ∈ S) (hs : subtreeAt S t ⊆ V) : Avoid M B Z S t x := by
   obtain ⟨N, hN, hn⟩ := h
   refine ⟨N, hN, fun k hk hnk u hu he ↦ ?_⟩
   have htu : t ⊆ u := he.symm ▸ subset_snoc t k
@@ -511,7 +512,7 @@ local witnesses containing the corresponding subtrees are needed. -/
 theorem collect (hX : X ∈ M) (hS : IsLaverTree M S) (hs : s ∈ M)
     (hB : B ∈ M) (hZ : Z ∈ M)
     (h : ∀ t ∈ S, s ⊆ t → ∃ V, (laverPoset M).Le V T ∧ IsLaverStem V t ∧
-      Good M X T B Z V ∧ laverSubtree S t ⊆ V) :
+      Good M X T B Z V ∧ subtreeAt S t ⊆ V) :
     ∃ C ∈ M, C ⊆ X ∧ IsCountableIn M C ∧
       ∀ x ∈ X, x ∉ C → ∀ t ∈ S, s ⊆ t → Avoid M B Z S t x := by
   let I := ZFSet.sep (fun t ↦ s ⊆ t) S
@@ -559,12 +560,12 @@ theorem all_nodes {X T s B Z : ZFSet.{u}}
         ∃ V, (laverPoset M).Le V U ∧ IsLaverStem V t ∧ P V) →
       ∃ S, (laverPoset M).Le S T ∧ IsLaverStem S s ∧
         ∀ t ∈ S, s ⊆ t → ∃ V, (laverPoset M).Le V T ∧ IsLaverStem V t ∧ P V ∧
-          laverSubtree S t ⊆ V) :
+          subtreeAt S t ⊆ V) :
     ∃ S, (laverPoset M).Le S T ∧ IsLaverStem S s ∧
       ∃ C ∈ M, C ⊆ X ∧ HasInjectionIn M C ZFSet.omega ∧
         ∀ x ∈ X, x ∉ C → ∀ t ∈ S, s ⊆ t → ∃ N ∈ ZFSet.omega,
           ∀ k ∈ ZFSet.omega, N ⊆ k → snoc t k ∈ S →
-            ∃ V ∈ laverP M, laverSubtree S (snoc t k) ⊆ V ∧ ∃ a ∈ B,
+            ∃ V ∈ laverP M, subtreeAt S (snoc t k) ⊆ V ∧ ∃ a ∈ B,
               ZFSet.pair (dom t) (ZFSet.pair V (ZFSet.pair k a)) ∈ Z ∧ apply x k ∉ a := by
   obtain ⟨S, hS, hss, he⟩ := hFuse _ (definable_good hX hT hB hZ) fun U hU t ht ↦ by
     obtain ⟨b, hb, hw⟩ := h _ (finSeqs_dom_mem_omega ((laverPoset_le_iff.mp hU).1.2.1 ht.1))

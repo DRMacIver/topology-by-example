@@ -58,7 +58,7 @@ theorem old_here {hi : i ∈ Λ.δ} (hg : IsGeneric (Λ.hor hi) G) (hs : i ⊆ i
 /-- Order data two cuts back can be retrieved through the intermediate cut. -/
 theorem old_before {hi : i ∈ Λ.δ} (hg : IsGeneric (Λ.hor hi) G)
     (ha : a ∈ Λ.δ) (hb : b ∈ Λ.δ) (hab : a ⊆ b) (hbi : b ⊆ i) (hai : a ⊆ i) :
-    Λ.old hg ha hai = later (W := (Λ.world hg).carrier)
+    Λ.old hg ha hai = ForcingPoset.over (W := (Λ.world hg).carrier)
       (Λ.old ((Λ.cut hb hi hbi).generic hg) ha hab) ((Λ.cut hb hi hbi).extension G) := by
   have he : val G (Λ.code a) = val (part (Λ.hor hb) G) (Λ.code a) := by
     rw [← Λ.value ha hb hab (part (Λ.hor hb) G), (Λ.cut ha hb hab).part_part,

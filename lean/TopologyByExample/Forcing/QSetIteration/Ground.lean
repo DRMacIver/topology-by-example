@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cardinals.Finite
@@ -97,14 +98,14 @@ private theorem mem_addOne {p : ZFSet.{u}} : p ∈ (addOne M).P ↔
   · rintro ⟨hs, hf, hfin⟩
     obtain ⟨q, hq, -, hqp⟩ := exists_isFiniteIn_of_finite hfin fun _ hx ↦ trans hB (hs hx)
     obtain rfl : q = p := ZFSet.ext hqp
-    refine ⟨hq, hs, hf, isFiniteIn_of_finite (dom_mem hq) ((finite_fst hfin).subset ?_)⟩
+    refine ⟨hq, hs, hf, isFiniteIn_of_finite (dom_mem hq) ((finite_setOf_pair_mem hfin).subset ?_)⟩
     exact fun x hx ↦ mem_dom.mp hx
 
 /-- A finite partial function from `ω` to `2` extends to a finite binary sequence. -/
 theorem exists_binSeq_extending {a : ZFSet.{u}} (ha : a ⊆ ZFSet.prod ZFSet.omega (zfNat 2))
     (hf : IsFunction a) (hfin : Set.Finite {x | x ∈ a}) : ∃ s ∈ rndBinSeqs.{u}, a ⊆ s := by
   have hf' : Set.Finite {m : ℕ | ∃ b, ZFSet.pair (zfNat.{u} m) b ∈ a} :=
-    (finite_fst hfin).preimage (f := zfNat) zfNat_injective.injOn
+    (finite_setOf_pair_mem hfin).preimage (f := zfNat) zfNat_injective.injOn
   obtain ⟨n, hn⟩ := hf'.bddAbove
   have h0 : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := zfNat_mem_iff (m := 0).mpr (by omega)
   let R (m b : ZFSet.{u}) := ZFSet.pair m b ∈ a ∨ ((∀ c, ZFSet.pair m c ∉ a) ∧ b = ∅)
@@ -270,7 +271,7 @@ private theorem not_misses {τ Φ ξ y : ZFSet.{u}} (hG : IsGeneric (addOne M) G
           exact ⟨m, b, rfl⟩, fun m b b' h h' ↦ hqf.2 _ _ _ (ham.mp h) (ham.mp h')⟩
       have hafin : Set.Finite {x | x ∈ a} := by
         have hm : Set.Finite {m | ∃ b, ZFSet.pair m b ∈ a} :=
-          ((finite_fst hqfin).preimage (f := ZFSet.pair ξ) fun _ _ _ _ h ↦
+          ((finite_setOf_pair_mem hqfin).preimage (f := ZFSet.pair ξ) fun _ _ _ _ h ↦
             (ZFSet.pair_inj.mp h).2).subset fun m ⟨b, hb⟩ ↦ ⟨b, ham.mp hb⟩
         refine (hm.image fun m ↦ ZFSet.pair m (apply a m)).subset fun z hz ↦ ?_
         obtain ⟨m, -, b, -, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.mem_sep.mp hz).1
@@ -326,7 +327,7 @@ private theorem not_misses {τ Φ ξ y : ZFSet.{u}} (hG : IsGeneric (addOne M) G
         rw [ZFSet.mem_union, ZFSet.mem_union]
       have hP : (q ∪ r) ∪ c ∈ (addOne M).P := by
         refine mem_addOne.mpr ⟨fun z hz ↦ ?_, ⟨fun z hz ↦ ?_, fun x b b' h h' ↦ ?_⟩,
-          finite_union (finite_union hqfin hrfin) (((finite_fst htfin).image fun m ↦
+          finite_union (finite_union hqfin hrfin) (((finite_setOf_pair_mem htfin).image fun m ↦
             ZFSet.pair (ZFSet.pair ξ m) (apply t m)).subset fun z hz ↦ ?_)⟩
         · rcases hu.mp hz with (h | h) | h
           exacts [hqs h, hrs h, (ZFSet.mem_sep.mp h).1]

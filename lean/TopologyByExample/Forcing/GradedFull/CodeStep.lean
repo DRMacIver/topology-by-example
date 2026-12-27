@@ -213,7 +213,7 @@ theorem exists_step_table {L n : ZFSet.{u}} (hm : Model V θ N)
   have hP := TreePoset.model_finSubsets_mem hm hωN
   have hE : finSets V ∈ N := TreePoset.model_finSubsets_mem hm h1N
   have hprod {X Y : ZFSet.{u}} (hX : X ∈ N) (hY : Y ∈ N) : ZFSet.prod X Y ∈ N :=
-    ProperIteration.prod_mem_submodel hm hX hY
+    Model.prod_mem hm hX hY
   have hI₂ := hprod hωN hE
   have hI₁ := hprod h1N hI₂
   have hI : graded V ∈ N := hprod hωN hI₁

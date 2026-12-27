@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
 import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+public import TopologyByExample.Forcing.Names.CheckInjective
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.SymmetricSystems.Operations
@@ -70,54 +72,10 @@ theorem small_opairName {a b : ZFSet.{u}} (ha : a ∈ PartitionForcing.Small V)
     small_upair (small_pair ha small_empty) (small_pair hb small_empty)
   exact key (key ha ha) (key ha hb)
 
-/-- A nice name over a small poset with the `ℵ₂`-chain condition is small if there are at most `ℵ₁`
-possible elements. -/
-theorem niceN_small_aleph1 {P : ForcingPoset V} (hcc : HasAleph2CC V P)
-    (hs : P.P ⊆ PartitionForcing.Small V) (hC : C ∈ V) (hCs : C ⊆ PartitionForcing.Small V)
-    (hC1 : HasInjectionIn V C (aleph1In V)) :
-    niceN V C P.P P.le ⊆ PartitionForcing.Small V := by
-  intro τ hτ
-  have hP := P.P_mem
-  obtain ⟨hτ, hanti⟩ := ZFSet.mem_sep.mp hτ
-  obtain ⟨hτV, hτs⟩ := (mem_powN hP hC).mp hτ
-  have h1 := aleph1In_mem (M := V)
-  have hpow := powersetIn_mem hP
-  have hsub : ZFSet.omega ⊆ aleph1In V := omega_subset_alephNatIn 1
-  obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable
-    (P := fun c A ↦ ∀ q ∈ P.P, q ∈ A ↔ ZFSet.pair c q ∈ τ) hC hpow (by zfdef) (fun c hc ↦ by
-      have hcV := trans hC hc
-      exact ⟨ZFSet.sep (fun q ↦ ZFSet.pair c q ∈ τ) P.P, (mem_powersetIn hP).mpr
-        ⟨sep_mem_of_definable (by zfdef) hP, ZFSet.sep_subset⟩,
-        fun q hq ↦ ⟨fun h ↦ (ZFSet.mem_sep.mp h).2, fun h ↦ ZFSet.mem_sep.mpr ⟨hq, h⟩⟩⟩)
-  have hU := sUnion_mem (ran_mem hF)
-  have hU1 : HasInjectionIn V (ZFSet.sUnion (ran F)) (aleph1In V) :=
-    hasInjectionIn_sUnion_of_indexed_card h1 isCardinalIn_aleph1In hsub hC hC1 hF
-      (isFunction_of_isFunc hFf) (dom_eq_of_isFunc hFf) fun c hc ↦ by
-        obtain ⟨hA, hAP⟩ := (mem_powersetIn hP).mp (apply_mem_codomain hFf hc)
-        refine hcc _ hA ⟨hAP, fun p hp q hq hne ↦ ?_⟩
-        exact hanti c hc p (hAP hp) q (hAP hq) ((hFs c hc p (hAP hp)).mp hp)
-          ((hFs c hc q (hAP hq)).mp hq) hne
-  have hprod := prod_mem hC hU
-  refine small_of_subset hτV (fun z hz ↦ ?_) (hasInjectionIn_trans hτV hprod h1
-    (hasInjectionIn_of_subset hτV fun z hz ↦ ?_) (hasInjectionIn_trans hprod (prod_mem h1 h1) h1
-      (hasInjectionIn_prod_map hC hU h1 h1 hC1 hU1)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In hsub)))
-  · obtain ⟨c, hc, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hτs hz)
-    exact small_pair (hCs hc) (hs hq)
-  · obtain ⟨c, hc, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hτs hz)
-    refine ZFSet.pair_mem_prod.mpr ⟨hc, ZFSet.mem_sUnion.mpr ⟨apply F c, mem_ran.mpr ⟨c,
-      pair_apply_mem (isFunction_of_isFunc hFf) ((dom_eq_of_isFunc hFf).symm ▸ hc)⟩, ?_⟩⟩
-    exact (hFs c hc q hq).mpr hz
-
 /-- The function which maps `x` to its canonical name is definable. -/
 theorem definable_check : Definable2 V fun y x ↦ y = check ∅ x :=
   ((definable2_check (M := V) (empty_mem V)).reindex (fun | 0 => 1 | _ => 0)).of_iff
     fun _ _ ↦ Iff.rfl
-
-/-- Canonical names of different sets are different. -/
-theorem check_inj {x y : ZFSet.{u}} (h : check ∅ x = check ∅ y) : x = y := by
-  have h := congrArg (val {(∅ : ZFSet.{u})}) h
-  rwa [val_check rfl, val_check rfl] at h
 
 /-- The canonical names of the elements of a small set `X` form a small set. -/
 theorem small_checkN {X : ZFSet.{u}} (hX : X ∈ PartitionForcing.Small V) :
@@ -301,7 +259,7 @@ theorem exists_small_family (hs : P.P ⊆ PartitionForcing.Small M.carrier) {w �
     refine (h _ (mem_checkN.mpr ⟨t, ht, rfl⟩) p hp).trans ⟨?_, fun h ↦ ⟨t, ht, rfl, _, h,
       (hK (hDt hi ht)).mpr rfl⟩⟩
     rintro ⟨t', ht', he, y, hy, hKy⟩
-    obtain rfl := check_inj he
+    obtain rfl := check_injective he
     exact (hK (hDt hi ht)).mp hKy ▸ hy
   have hex {i} (hi : i ∈ w) : ∃ s ∈ treeN M.carrier P.P, Row i s := by
     have hiM := trans hw hi
@@ -332,7 +290,7 @@ theorem exists_small_family (hs : P.P ⊆ PartitionForcing.Small M.carrier) {w �
     · rintro z - z' - y ⟨t, ht, p, -, _, -, rfl, rfl, h⟩ ⟨t', ht', p', -, _, -, rfl, rfl, h'⟩
       obtain ⟨he, rfl⟩ := ZFSet.pair_inj.mp
         (((hK (hDt hi ht)).mp h).symm.trans ((hK (hDt hi ht')).mp h'))
-      rw [(ZFSet.pair_inj.mp (check_inj he)).2]
+      rw [(ZFSet.pair_inj.mp (check_injective he)).2]
   -- The name for the family.
   let S (s p y : ZFSet.{u}) := ∃ i ∈ w, Row i s ∧ K y i rndBinSeqs.{u} p
   let ρ := ZFSet.pairSep (fun s p ↦ ∃ y ∈ κ, S s p y) (treeN M.carrier P.P) P.P
@@ -355,7 +313,7 @@ theorem exists_small_family (hs : P.P ⊆ PartitionForcing.Small M.carrier) {w �
   · rintro z - z' - y ⟨s, hsN, p, -, rfl, i, hi, h, hy⟩ ⟨s', hsN', p', -, rfl, i', hi', h', hy'⟩
     obtain ⟨he, rfl⟩ := ZFSet.pair_inj.mp
       (((hK (hDm hi)).mp hy).symm.trans ((hK (hDm hi')).mp hy'))
-    obtain rfl := (ZFSet.pair_inj.mp (check_inj he)).1
+    obtain rfl := (ZFSet.pair_inj.mp (check_injective he)).1
     rw [huniq hsN hsN' h h']
   · obtain ⟨s, hsN, p, hp, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ⟨s, p, rfl, hp, isName_treeN hP h0P hsN⟩
@@ -420,7 +378,7 @@ theorem exists_small_condition (hcc : HasAleph2CC M.carrier P)
     val_check (ho ▸ hG.one_mem) x
   -- The tree.
   obtain ⟨τ₁, hτ₁, hv₁⟩ := exists_niceN M P ho hB hσ₁M hσ₁n
-  have hτ₁s := niceN_small_aleph1 hcc hs (checkN_mem hB)
+  have hτ₁s := Iterand.niceN_small hcc hs (checkN_mem hB)
     (fun _ ↦ small_trans (small_checkN small_nodes))
       (card_hered (small_checkN small_nodes)) hτ₁
   -- The code of the family.
@@ -476,7 +434,7 @@ theorem exists_small_condition (hcc : HasAleph2CC M.carrier P)
       (hasInjectionIn_card_prod_self hw isCardinalIn_aleph1In hsub))
     obtain ⟨i, hi, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
     exact small_pair (small_trans aleph1_mem_hered hi) (hIs ht)
-  have hκs := niceN_small_aleph1 hcc hs (checkN_mem hD)
+  have hκs := Iterand.niceN_small hcc hs (checkN_mem hD)
     (fun _ ↦ small_trans (small_checkN hDs)) (card_hered (small_checkN hDs)) hκ
   obtain ⟨τ₂, hτ₂, hτ₂n, hv₂⟩ := exists_small_family M P ho hs hw hκs (ZFSet.mem_sep.mp hκ).1
   refine ⟨_, small_opairName hτ₁s hτ₂, isName_opairName h0P

@@ -55,7 +55,7 @@ theorem exists_random_noTree_supportedSplitting_of_hitAvoidance (W : CTM.{u})
       (hasInjectionIn_infinite_ord_prod_omega aleph2In_mem isOrdinal_aleph2In
         (omega_subset_alephNatIn 2)) hG)
   have hpow : ¬ PowerAleph1EqContinuumIn (W.extend _ hG).carrier := fun h ↦
-    hp (hc.power_iff.mp ((randomAleph2_power_iff W hG hc.2).mp h))
+    hp ((power_iff_of_continuum hc).mp ((randomAleph2_power_iff W hG hc.2).mp h))
   have hW : (withoutTree true true true true false true true false).Holds
       (W.extend _ hG).carrier :=
     (randomAleph2_values_of_hitAvoidance W hA hb hG hs).holds_withoutTree

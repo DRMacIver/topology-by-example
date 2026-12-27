@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.SequentialModels.FarRelation
+public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 public import TopologyByExample.Theorems.QSetExtent
 import TopologyByExample.Forcing.SequentialModels.FreeRow
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
@@ -48,7 +49,7 @@ private theorem exists_witness : ∃ M : CTM.{0}, M.Witnesses FreeSequenceHypoth
   exact ⟨M, .and (.and
       (.of_sentence SplittingFarHasFreeSequenceIn.exists_sentence
         splittingFarHasFreeSequenceIn_univ_iff hfree)
-      (.of_sentence (.not ExistsQSetIn.exists_sentence) (not_congr existsQSetIn_univ_iff)
+      (.of_sentence (.not UniverseProfile.existsQSet_sentence) (not_congr existsQSetIn_univ_iff)
         (hM.noQSet.mp rfl)))
     (.and (.arithmetic hc hp) (.and (.splitting_ne hs)
       (.and (.bounding_ne (hM.largeBounding.mp rfl)) (.and (.covering_ne (hM.largeCovering.mp rfl))

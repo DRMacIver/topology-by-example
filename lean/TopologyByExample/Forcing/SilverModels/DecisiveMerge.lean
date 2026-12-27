@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 
@@ -63,15 +64,15 @@ theorem exists_reach (hJ : T.Merges O J) (j : ℕ) : ∃ k : ℕ, Reach J (zfNat
 row `l` of the double sequence `H`, where `n` is large in dependence of the index of the term. -/
 def Follows (P le A O L D H l s : ZFSet.{u}) : Prop :=
   ∀ j ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, ZFSet.pair j k ∈ L → ∀ i ∈ ZFSet.omega,
-    ∀ n ∈ ZFSet.omega, n ∉ k → n ∉ i → ∀ y ∈ grid, y = ZFSet.pair i n → ∀ t ∈ P,
+    ∀ n ∈ ZFSet.omega, n ∉ k → n ∉ i → ∀ y ∈ natPairs, y = ZFSet.pair i n → ∀ t ∈ P,
       ZFSet.pair t s ∈ le → ∀ a ∈ A, ZFSet.pair t (ZFSet.pair y a) ∈ D →
-        ∃ m ∈ ZFSet.omega, m ∉ j ∧ ∃ x ∈ grid, x = ZFSet.pair l m ∧ ∃ b ∈ A,
+        ∃ m ∈ ZFSet.omega, m ∉ j ∧ ∃ x ∈ natPairs, x = ZFSet.pair l m ∧ ∃ b ∈ A,
           ZFSet.pair x b ∈ H ∧ ∃ a' ∈ A, ZFSet.pair a a' ∈ O ∧ ZFSet.pair a' b ∈ O
 
 /-- A slalom of width `m + 1` is covered by the first `m + 1` rows of a double sequence. -/
 theorem exists_enumeration (hA : A ∈ V) (hW : W ∈ V) (hS : Slim V A (fun n ↦ n + 1) S)
     (hne : ∀ m : ℕ, ∃ b ∈ A, ZFSet.pair (zfNat m) b ∈ W) :
-    ∃ e ∈ V, ZFSet.IsFunc grid A e ∧
+    ∃ e ∈ V, ZFSet.IsFunc natPairs A e ∧
       (∀ s m : ℕ, ZFSet.pair (zfNat m) (apply e (ZFSet.pair (zfNat s) (zfNat m))) ∈ W) ∧
       ∀ m : ℕ, ∀ b, ZFSet.pair (zfNat m) b ∈ S → ZFSet.pair (zfNat m) b ∈ W → ∃ s ≤ m,
         ZFSet.pair (ZFSet.pair (zfNat s) (zfNat m)) b ∈ e := by
@@ -144,8 +145,8 @@ theorem exists_enumeration (hA : A ∈ V) (hW : W ∈ V) (hS : Slim V A (fun n �
         omega
   let e := ZFSet.sep (fun z ↦ ∃ s ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ b ∈ A,
     z = ZFSet.pair (ZFSet.pair s m) b ∧ ∃ F ∈ powersetIn V (ZFSet.prod ZFSet.omega A),
-      ZFSet.pair m F ∈ Φ ∧ ZFSet.pair s b ∈ F) (ZFSet.prod grid A)
-  have hgr : grid.{u} ∈ V := prod_mem hω hω
+      ZFSet.pair m F ∈ Φ ∧ ZFSet.pair s b ∈ F) (ZFSet.prod natPairs A)
+  have hgr : natPairs.{u} ∈ V := prod_mem hω hω
   have he : e ∈ V := sep_mem_of_definable (by zfdef) (prod_mem hgr hA)
   have hei {s m : ℕ} {b} : ZFSet.pair (ZFSet.pair (zfNat s) (zfNat m)) b ∈ e ↔
       ZFSet.pair (zfNat s) b ∈ apply Φ (zfNat m) := by
@@ -162,7 +163,7 @@ theorem exists_enumeration (hA : A ∈ V) (hW : W ∈ V) (hS : Slim V A (fun n �
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr
         ⟨zfNat_mem_omega s, zfNat_mem_omega m⟩, hb⟩, _, zfNat_mem_omega s, _, zfNat_mem_omega m,
         b, hb, rfl, _, apply_mem_codomain hΦf (zfNat_mem_omega m), hmΦ, h1⟩
-  have hef : ZFSet.IsFunc grid A e := by
+  have hef : ZFSet.IsFunc natPairs A e := by
     refine ⟨ZFSet.sep_subset, fun x hx ↦ ?_⟩
     obtain ⟨s, hs, m, hm, rfl⟩ := ZFSet.mem_prod.mp hx
     obtain ⟨s, rfl⟩ := mem_omega_iff.mp hs
@@ -170,7 +171,7 @@ theorem exists_enumeration (hA : A ∈ V) (hW : W ∈ V) (hS : Slim V A (fun n �
     obtain ⟨b, hb, hu⟩ := (h _ hm).1.2 _ hs
     exact ⟨b, hei.mpr hb, fun y hy ↦ hu y (hei.mp hy)⟩
   refine ⟨e, he, hef, fun s m ↦ ?_, fun m b h1 h2 ↦ ?_⟩
-  · have hx : ZFSet.pair (zfNat.{u} s) (zfNat m) ∈ grid :=
+  · have hx : ZFSet.pair (zfNat.{u} s) (zfNat m) ∈ natPairs :=
       ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega s, zfNat_mem_omega m⟩
     exact (h _ (zfNat_mem_omega m)).2.1 _ (zfNat_mem_omega s) _ (apply_mem_codomain hef hx)
       (hei.mp (pair_apply_mem (isFunction_of_isFunc hef) ((dom_eq_of_isFunc hef).symm ▸ hx)))
@@ -181,15 +182,15 @@ theorem exists_enumeration (hA : A ∈ V) (hW : W ∈ V) (hS : Slim V A (fun n �
 
 /-- A name of a double sequence is bounded by a name of a sequence. -/
 theorem exists_bound (hA : T.A ∈ V) (hW : T.W ∈ V) (hO : O ∈ V) (hJV : J ∈ V)
-    (hJ : T.Merges O J) (hDV : D ∈ V) (hD : Table Q grid T.A (wide T.A T.W) D) :
+    (hJ : T.Merges O J) (hDV : D ∈ V) (hD : Table Q natPairs T.A (wide T.A T.W) D) :
     ∃ K ∈ V, Table Q ZFSet.omega T.A T.W K ∧ ∀ u m b, ZFSet.pair u (ZFSet.pair m b) ∈ K →
-      ∀ y ∈ grid, ZFSet.pair m y ∈ J → ∃ a ∈ T.A, ZFSet.pair u (ZFSet.pair y a) ∈ D ∧
+      ∀ y ∈ natPairs, ZFSet.pair m y ∈ J → ∃ a ∈ T.A, ZFSet.pair u (ZFSet.pair y a) ∈ D ∧
         ZFSet.pair a b ∈ O := by
   classical
   have hω := omega_mem (M := V)
-  have hgr : grid.{u} ∈ V := prod_mem hω hω
+  have hgr : natPairs.{u} ∈ V := prod_mem hω hω
   obtain ⟨K, hK, h1, h2⟩ := exists_table (P := Q) (W := T.W) hω hA
-    (R := fun u m b ↦ ZFSet.pair m b ∈ T.W ∧ ∀ y ∈ grid, ZFSet.pair m y ∈ J →
+    (R := fun u m b ↦ ZFSet.pair m b ∈ T.W ∧ ∀ y ∈ natPairs, ZFSet.pair m y ∈ J →
       ∃ a ∈ T.A, ZFSet.pair u (ZFSet.pair y a) ∈ D ∧ ZFSet.pair a b ∈ O)
     (by zfdef) (fun _ _ _ h ↦ h.1) fun s hs m hm' ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
@@ -222,12 +223,12 @@ write this sequence as a double sequence with constant columns. -/
 theorem exists_follows (hQ : FinitelyDecisive V Q) (hA : T.A ∈ V) (hW : T.W ∈ V) (hO : O ∈ V)
     (hJV : J ∈ V) (hJ : T.Merges O J)
     (hL : ∀ j ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, ZFSet.pair j k ∈ L → Reach J j k)
-    (hDV : D ∈ V) (hD : Table Q grid T.A (wide T.A T.W) D) (hp : p ∈ Q.P) :
+    (hDV : D ∈ V) (hD : Table Q natPairs T.A (wide T.A T.W) D) (hp : p ∈ Q.P) :
     ∃ s, Q.Le s p ∧ ∃ H ∈ V, T.Double H ∧
       ∀ l ∈ ZFSet.omega, Follows Q.P Q.le T.A O L D H l s := by
   classical
   have hω := omega_mem (M := V)
-  have hgr : grid.{u} ∈ V := prod_mem hω hω
+  have hgr : natPairs.{u} ∈ V := prod_mem hω hω
   obtain ⟨K, hKV, hK, hKD⟩ := exists_bound hA hW hO hJV hJ hDV hD
   -- Cover the name by a slalom, and list the elements of the slalom.
   obtain ⟨γ, hγ⟩ : ∃ γ, Width V (fun n ↦ n + 1) γ :=
@@ -242,11 +243,11 @@ theorem exists_follows (hQ : FinitelyDecisive V Q) (hA : T.A ∈ V) (hW : T.W �
   obtain ⟨e, he, hef, hes, hec⟩ := exists_enumeration hA hW hS fun m ↦ by
     obtain ⟨t, a, -, h⟩ := hK.dense p hp _ (zfNat_mem_omega m)
     exact ⟨a, (hK.mem h).2.2, hK.small h⟩
-  have hx (s m : ℕ) : ZFSet.pair (zfNat.{u} s) (zfNat m) ∈ grid :=
+  have hx (s m : ℕ) : ZFSet.pair (zfNat.{u} s) (zfNat m) ∈ natPairs :=
     ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega s, zfNat_mem_omega m⟩
   -- Merge the listed tests.
   obtain ⟨B, hB, hBf, hBs⟩ := exists_selector_of_definable (M := V) (I := ZFSet.omega) (B := T.A)
-    (P := fun m' b ↦ ZFSet.pair m' b ∈ T.W ∧ ∀ y ∈ grid, ZFSet.pair m' y ∈ J → ∀ a ∈ T.A,
+    (P := fun m' b ↦ ZFSet.pair m' b ∈ T.W ∧ ∀ y ∈ natPairs, ZFSet.pair m' y ∈ J → ∀ a ∈ T.A,
       ZFSet.pair y a ∈ e → ZFSet.pair a b ∈ O) hω hA (by zfdef) fun m hm ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       obtain ⟨ρ, hρ, hmerge⟩ := hJ.merge _ (ZFSet.mem_singleton.mpr rfl)
@@ -259,7 +260,7 @@ theorem exists_follows (hQ : FinitelyDecisive V Q) (hA : T.A ∈ V) (hW : T.W �
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact apply_eq_of_mem (isFunction_of_isFunc hef) ha ▸ h2 i n h
   let H := ZFSet.sep (fun z ↦ ∃ l ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ b ∈ T.A,
-    z = ZFSet.pair (ZFSet.pair l m) b ∧ ZFSet.pair m b ∈ B) (ZFSet.prod grid T.A)
+    z = ZFSet.pair (ZFSet.pair l m) b ∧ ZFSet.pair m b ∈ B) (ZFSet.prod natPairs T.A)
   have hHi {l m b : ZFSet.{u}} (hl : l ∈ ZFSet.omega) (hm : m ∈ ZFSet.omega) :
       ZFSet.pair (ZFSet.pair l m) b ∈ H ↔ b = apply B m := by
     have hmB := pair_apply_mem (isFunction_of_isFunc hBf) ((dom_eq_of_isFunc hBf).symm ▸ hm)
@@ -273,7 +274,7 @@ theorem exists_follows (hQ : FinitelyDecisive V Q) (hA : T.A ∈ V) (hW : T.W �
       have hb := apply_mem_codomain hBf hm
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hl, hm⟩, hb⟩,
         _, hl, _, hm, _, hb, rfl, hmB⟩
-  have hHf : ZFSet.IsFunc grid T.A H := by
+  have hHf : ZFSet.IsFunc natPairs T.A H := by
     refine ⟨ZFSet.sep_subset, fun x hx ↦ ?_⟩
     obtain ⟨l, hl, m, hm, rfl⟩ := ZFSet.mem_prod.mp hx
     exact ⟨_, (hHi hl hm).mpr rfl, fun y hy ↦ (hHi hl hm).mp hy⟩

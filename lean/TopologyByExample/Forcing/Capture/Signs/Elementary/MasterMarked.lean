@@ -12,7 +12,10 @@ public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Model.DependentChoice
 public import TopologyByExample.Forcing.Model.FunctionValues
-import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
+import TopologyByExample.Forcing.Boolean.Elementary.Size
+import TopologyByExample.Forcing.Combinatorics.Axioms
+import TopologyByExample.Forcing.Model.ListSets
+import TopologyByExample.Forcing.Souslin.TreeSize
 
 /-!
 # Master conditions in the marked preparation order

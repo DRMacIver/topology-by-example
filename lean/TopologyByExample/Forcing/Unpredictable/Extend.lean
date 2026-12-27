@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Dense
 public import TopologyByExample.Forcing.TestSystems.Quotient
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 
@@ -64,23 +65,6 @@ theorem exists_generic_in (M : CTM.{u}) (Q : ForcingPoset M.carrier) {C : Set ZF
     have h := h2 n (s n) (hv.symm ▸ hDd)
     rw [hv] at h
     exact h
-
-/-- A generic filter contained in another filter is equal to it. -/
-theorem eq_of_subset {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    {G H : Set ZFSet.{u}} (hG : IsGeneric Q G) (hH : IsFilter Q H) (h : G ⊆ H) : G = H := by
-  refine h.antisymm fun p hp ↦ ?_
-  have hpM : p ∈ V := trans Q.P_mem (hH.subset hp)
-  have h1 : Definable1 V fun r ↦ Q.Le r p := ((Q.delta0_le 1 0).spec hpM).toDefinable
-  have h2 : Definable1 V fun r ↦ Q.Incompat r p := ((Q.delta0_incompat 1 0).spec hpM).toDefinable
-  obtain ⟨r, hr, hr', -⟩ := hG.meets_definable_denseBelow hG.one_mem
-      (Q := fun r ↦ Q.Le r p ∨ Q.Incompat r p) (h1.or h2) fun q hq _ ↦ by
-    by_cases hc : Q.Compat q p
-    · obtain ⟨r, hr, hrq, hrp⟩ := hc
-      exact ⟨r, hr, hrq, .inl hrp⟩
-    · exact ⟨q, hq, .refl hq, .inr hc⟩
-  rcases hr' with hr' | hr'
-  · exact hG.upward hr hr'.mem_right hr'
-  · exact (hr' (hH.compat (h hr) hp)).elim
 
 /-- The value of a name depends on the conditions of the poset in the filter only. -/
 theorem val_congr {A : ZFSet.{u}} {G H : Set ZFSet.{u}} (h : ∀ p ∈ A, p ∈ G ↔ p ∈ H)
@@ -149,7 +133,8 @@ theorem exists_generic_extending (hcb : c ⊆ b) (hK : IsGeneric (P S hc) K) {p 
           rw [h2] at h5
           exact ⟨_, h5.mem_left, h5, r, hr, h4.trans h3, rfl⟩
       exact ⟨r, ⟨hrq.mem_left, hu⟩, hr, hrq⟩) (p := p) ⟨hp, hpK⟩
-  refine ⟨G, hG, hpG, eq_of_subset (upTo_generic hc hcb hG) hK.toIsFilter fun q hq ↦ ?_⟩
+  refine ⟨G, hG, hpG, IsGeneric.eq_of_subset_filter (upTo_generic hc hcb hG) hK.toIsFilter
+    fun q hq ↦ ?_⟩
   obtain ⟨r, hr, -, hrq⟩ := hcof q hq.2
   have h := proj_le hc hrq hq.1
   exact hK.upward hr.2 hq.1 h
@@ -179,7 +164,8 @@ theorem upTo_join (hs : insert γ γ ∈ insert κ κ) (hK : IsGeneric (stage S 
     (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H) :
     upTo S (ZFSet.mem_insert_of_mem κ hγ) (RandomGuess.join S hs K H) = K := by
   have hsub : γ ⊆ insert γ γ := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  refine eq_of_subset (upTo_generic _ hsub (join_generic hs hK hH)) hK.toIsFilter fun p hp ↦ ?_
+  refine IsGeneric.eq_of_subset_filter (upTo_generic _ hsub (join_generic hs hK hH)) hK.toIsFilter
+    fun p hp ↦ ?_
   exact res_self hp.1 ▸ hp.2.2.1
 
 end TopologyByExample.Forcing.Unpredictable

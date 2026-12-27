@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Laver.Fusion
 public import TopologyByExample.Forcing.Laver.InitialSuccessors
 public import TopologyByExample.Forcing.Laver.Trees
 public import TopologyByExample.Forcing.Sequence.Append
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import Mathlib.Data.Set.Finite.Basic
 
 /-!
@@ -94,8 +95,8 @@ theorem laver_compat_of_finite_cover {ι : Type*} [Finite ι] {R : ZFSet.{u}}
     | @insert i J _ _ ih =>
       obtain ⟨x, hx, hrx, h'⟩ := ih
       have hS := (isLaverTree_laverSubtree hR hr hx hrx).1
-      have hsub : ¬ laverSubtree R x ⊆ A i := fun he ↦ hn i
-        ⟨_, mem_laverP.mpr hS, laverPoset_le_iff.mpr ⟨hS, hR, laverSubtree_subset R x⟩,
+      have hsub : ¬ subtreeAt R x ⊆ A i := fun he ↦ hn i
+        ⟨_, mem_laverP.mpr hS, laverPoset_le_iff.mpr ⟨hS, hR, subtreeAt_subset⟩,
           laverPoset_le_iff.mpr ⟨hS, hA i, he⟩⟩
       rw [ZFSet.subset_def] at hsub
       push Not at hsub

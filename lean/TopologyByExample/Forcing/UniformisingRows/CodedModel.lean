@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Iteration.NamedPoset
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.UniformisingRows.CodedStep
@@ -102,7 +103,7 @@ theorem exists_coded_iteration (s : Prop) (V : CTM.{u})
   generalize codedParam H (finSubsetsIn V.carrier (aleph1In V.carrier))
     (ZFSet.prod rndBinSeqs d.F) (aleph1In V.carrier) = p at hp hΨi
   obtain ⟨book, hb, hbf, hgood, hhit⟩ :=
-    FSBook.exists_book_always M hpowM (Φ := FSBook.Witnessed Ψ) (.ex hΨ) hp
+    FSBook.exists_book_always M hpowM (Φ := SomeSet Ψ) (.ex hΨ) hp
   let B : Book M := ⟨book, hb, hbf⟩
   have hB (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hβ)) K) : ∃ e ∈ (M.extend _ hK).carrier,

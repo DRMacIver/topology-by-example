@@ -56,7 +56,7 @@ theorem ar_entry (hs : IsSeq (D.conds V T Y) H H f ℓ S F) (hf : f ∈ N) (hA :
     encode ((n, v), v') = q ∧ m = n + 1) (by arith h𝒩)
   obtain ⟨χ, hχ, hχi⟩ := exists_rel_model hN (R := fun q L _ ↦ ∃ (n v v' : ℕ),
     encode ((n, v), v') = q ∧ L = v'.unpair.2) (by arith h𝒩 [Primrec.unpair])
-  have h1 := MeasuredQSet.ar_mem (hN.real (R := fun q ↦ ∃ n ∈ ZFSet.omega.{u},
+  have h1 := ar_mem (hN.real (R := fun q ↦ ∃ n ∈ ZFSet.omega.{u},
     ∃ v ∈ ZFSet.omega.{u}, ZFSet.pair q (ZFSet.pair n v) ∈ φ ∧ ∃ m ∈ ZFSet.omega.{u},
     ∃ v' ∈ ZFSet.omega.{u}, ZFSet.pair q (ZFSet.pair m v') ∈ ψ ∧ ∃ L ∈ ZFSet.omega.{u},
     ZFSet.pair q (ZFSet.pair L L) ∈ χ ∧ ∃ a ∈ 𝒜, ZFSet.pair n a ∈ β ∧ ∃ g ∈ H, ZFSet.pair n g ∈ τ ∧

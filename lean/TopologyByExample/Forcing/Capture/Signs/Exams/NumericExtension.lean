@@ -38,7 +38,7 @@ theorem numerical_enlarge [Numerical m] (a : Algebra m.space B) (h : m.tests ⊆
     Numerical (m.enlarge a h) := by
   constructor
   · intro f hf
-    obtain ⟨R, hr, he⟩ := Arith.eval (Numerical.prim (m := m) f hf) m.blank
+    obtain ⟨R, hr, he⟩ := Arith.eval (Numerical.prim (m := m) f hf) m.visible_zero
     have hr' : Binary m.space B R := fun e he ↦ h (hr e he)
     exact Arith.start (m := m.enlarge a h) hr' he
   exact fun e he ↦ h (Numerical.size (m := m) e he)

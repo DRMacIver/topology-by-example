@@ -58,7 +58,7 @@ private def Branch (w g p : ZFSet.{u}) : Prop :=
 
 private theorem branch_def (w g p : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ Branch (ρ w) (ρ g) (ρ p)) :=
-  .bex_pair p (.ball (w + 2) (.bex 1 ((rnd_pureDelta0_domEq 0 1).and
+  .bex_pair p (.ball (w + 2) (.bex 1 ((pureDelta0_dom_eq 0 1).and
     (pureDelta0_follows (g + 4) 3 0))))
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (hω : ZFSet.omega.{u} ⊆ κ)

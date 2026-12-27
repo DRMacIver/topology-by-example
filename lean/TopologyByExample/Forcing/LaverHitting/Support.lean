@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LaverHitting.Decision
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Fusion through predense families of Laver trees
@@ -74,12 +75,12 @@ private theorem mem_of_le_stem {S : ZFSet.{u}} (h : (laverPoset M).Le S T)
 /-- Cone restrictions preserve support if N is closed under them. -/
 theorem Supported.cone (h : Supported M N T) (hT : IsLaverTree M T)
     (hs : IsLaverStem T s) (ht : t ∈ T) (hst : s ⊆ t)
-    (hN : ∀ W ∈ N, IsLaverTree M W → ∀ v ∈ W, laverSubtree W v ∈ N) :
-    Supported M N (laverSubtree T t) := by
+    (hN : ∀ W ∈ N, IsLaverTree M W → ∀ v ∈ W, subtreeAt W v ∈ N) :
+    Supported M N (subtreeAt T t) := by
   obtain ⟨hU, hut⟩ := isLaverTree_laverSubtree hT hs ht hst
   intro R hr
   obtain ⟨W, hw, hwt, V, hv, hvr, hvw⟩ := h R
-    (hr.trans (laverPoset_le_iff.mpr ⟨hU, hT, laverSubtree_subset _ _⟩))
+    (hr.trans (laverPoset_le_iff.mpr ⟨hU, hT, subtreeAt_subset⟩))
   obtain ⟨hW, _, hsub⟩ := laverPoset_le_iff.mp hwt
   obtain ⟨w, hw'⟩ := hW.2.2.2
   have hvu := hvr.trans hr

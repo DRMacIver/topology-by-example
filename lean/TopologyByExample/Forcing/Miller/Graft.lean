@@ -8,6 +8,7 @@ module
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import TopologyByExample.Forcing.Laver.FiniteUnions
 public import TopologyByExample.Forcing.Miller.Fusion
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import Mathlib.Data.Set.Finite.Range
 import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 import TopologyByExample.Forcing.MartinAxiom.Hechler
@@ -149,7 +150,7 @@ structure MillerGraft (M : Set ZFSet.{u}) [TransitiveModel M] (n T I F : ZFSet.{
   sites : MillerSites n T I
   internal : F ∈ M
   func : ZFSet.IsFunc I (millerP M) F
-  below : ∀ v ∈ I, (millerPoset M).Le (apply F v) (millerSubtree T v)
+  below : ∀ v ∈ I, (millerPoset M).Le (apply F v) (subtreeAt T v)
 
 variable {n T I F t u v R : ZFSet.{u}}
 
@@ -167,14 +168,14 @@ theorem piece (h : MillerGraft M n T I F) (hv : v ∈ I) : IsMillerTree M (apply
   (millerPoset_le_iff.mp (h.below v hv)).1
 
 theorem piece_subset (h : MillerGraft M n T I F) (hv : v ∈ I) :
-    apply F v ⊆ millerSubtree T v :=
+    apply F v ⊆ subtreeAt T v :=
   (millerPoset_le_iff.mp (h.below v hv)).2.2
 
 theorem piece_mem (h : MillerGraft M n T I F) (hv : v ∈ I) : v ∈ apply F v := by
   obtain ⟨t, ht, -, hsp⟩ := (h.piece hv).exists_split (h.piece hv).2.2.1
   have hm := (h.sites.site v hv).1
   have hc := h.tree.subtree hm
-  have hv' : v ∈ millerSubtree T v := ZFSet.mem_sep.mpr ⟨hm, .inl fun _ hx ↦ hx⟩
+  have hv' : v ∈ subtreeAt T v := ZFSet.mem_sep.mpr ⟨hm, .inl fun _ hx ↦ hx⟩
   have hs := (hsp.mono (h.piece_subset hv)).above_trunk hc.2.1 (h.piece_subset hv ht) hv'
     (fun _ hx ↦ (ZFSet.mem_sep.mp hx).2)
   exact (h.piece hv).prefix_mem ht (h.tree.2.1 hm) hs
@@ -291,7 +292,7 @@ variable {n T I F A B v : ZFSet.{u}}
 chosen inside the model. -/
 theorem MillerSites.select (h : MillerSites n T I) (hT : IsMillerTree M T)
     (hi : I ∈ M) {Q : ZFSet.{u} → Prop} (hd : Definable1 M Q)
-    (he : ∀ v ∈ I, ∃ V, (millerPoset M).Le V (millerSubtree T v) ∧ Q V) :
+    (he : ∀ v ∈ I, ∃ V, (millerPoset M).Le V (subtreeAt T v) ∧ Q V) :
     ∃ F, MillerGraft M n T I F ∧ ∀ v ∈ I, Q (apply F v) := by
   let R (v V : ZFSet.{u}) := V ⊆ T ∧ (∀ x ∈ V, x ⊆ v ∨ v ⊆ x) ∧ Q V
   have hr : Definable2 M R :=
@@ -323,12 +324,12 @@ theorem definable_millerAccept (hA : A ∈ M) (hB : B ∈ M) :
 theorem MillerSites.accept (h : MillerSites n T I) (hT : IsMillerTree M T) (hi : I ∈ M)
     (hA : A ∈ M) (ha : (millerPoset M).IsAntichain A)
     (hB : B ∈ M) (hs : B ⊆ A)
-    (hw : ∀ v ∈ I, (∃ a ∈ A, (millerPoset M).Compat (millerSubtree T v) a) →
-      ∃ b ∈ B, (millerPoset M).Compat (millerSubtree T v) b) :
+    (hw : ∀ v ∈ I, (∃ a ∈ A, (millerPoset M).Compat (subtreeAt T v) a) →
+      ∃ b ∈ B, (millerPoset M).Compat (subtreeAt T v) b) :
     ∃ F, MillerGraft M n T I F ∧ ∀ v ∈ I, MillerAccept M A B (apply F v) := by
   apply h.select hT hi (definable_millerAccept hA hB)
   intro v hv
-  by_cases he : ∃ a ∈ A, (millerPoset M).Compat (millerSubtree T v) a
+  by_cases he : ∃ a ∈ A, (millerPoset M).Compat (subtreeAt T v) a
   · obtain ⟨b, hb, V, hm, hl, hlb⟩ := hw v hv he
     refine ⟨V, hl, fun a h' hc ↦ ?_⟩
     have he : a = b := by
@@ -399,8 +400,8 @@ theorem MillerSites.thin (h : MillerSites n T I) (hT : IsMillerTree M T)
     (hn : n ∈ ZFSet.omega) (hi : I ∈ M)
     (hA : A ∈ M) (ha : (millerPoset M).IsAntichain A)
     (hB : B ∈ M) (hs : B ⊆ A)
-    (hw : ∀ v ∈ I, (∃ a ∈ A, (millerPoset M).Compat (millerSubtree T v) a) →
-      ∃ b ∈ B, (millerPoset M).Compat (millerSubtree T v) b) :
+    (hw : ∀ v ∈ I, (∃ a ∈ A, (millerPoset M).Compat (subtreeAt T v) a) →
+      ∃ b ∈ B, (millerPoset M).Compat (subtreeAt T v) b) :
     ∃ S, MillerLeAt M n S T ∧
       IsCountableIn M (ZFSet.sep (fun a ↦ (millerPoset M).Compat S a) A) ∧
       ∀ a ∈ A, (millerPoset M).Compat S a → a ∈ B := by
@@ -576,7 +577,7 @@ section
 variable {T A B : ZFSet.{u}}
 
 theorem PureDelta0.millerSubtree (T v S : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    ρ S = TopologyByExample.Forcing.millerSubtree (ρ T) (ρ v)) := by
+    ρ S = subtreeAt (ρ T) (ρ v)) := by
   have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ S ⊆ ρ T ∧
       ∀ x ∈ ρ T, x ∈ ρ S ↔ x ⊆ ρ v ∨ ρ v ⊆ x) :=
     (subset S T).and (ball T ((mem 0 (S + 1)).iff ((subset 0 (v + 1)).or (subset (v + 1) 0))))
@@ -588,12 +589,12 @@ theorem PureDelta0.millerSubtree (T v S : ℕ) : PureDelta0 (fun ρ : ℕ → ZF
       fun h ↦ ZFSet.mem_sep.mpr ⟨hx, h⟩⟩⟩
 
 theorem definable_millerConeCompat (hT : T ∈ M) (hB : B ∈ M) :
-    Definable1 M (fun v ↦ ∃ a ∈ B, (millerPoset M).Compat (millerSubtree T v) a) := by
+    Definable1 M (fun v ↦ ∃ a ∈ B, (millerPoset M).Compat (subtreeAt T v) a) := by
   refine (DefinablePred.ex (((PureDelta0.millerSubtree 0 2 1).toDefinablePred.spec hT).and
     (DefinablePred.bex_const trans hB ((millerPoset M).delta0_compat 1 0).toDefinable))).of_iff
       fun ρ hρ ↦ ?_
   simp only [envCons_zero, envCons_succ]
-  exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, laverSubtree_mem hT (hρ 0), rfl, h⟩⟩
+  exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, subtreeAt_mem hT (hρ 0), rfl, h⟩⟩
 
 /-- Preserve the indicated Miller fusion level while reducing a predense
 antichain to countably many compatible members of at most
@@ -607,7 +608,7 @@ theorem miller_narrow_antichain (hT : IsMillerTree M T) (n : ℕ)
       ∃ C ∈ M, IsCountableIn M C ∧ ∃ f : Fin (millerWidth n) → ι,
         ∀ a ∈ A, (millerPoset M).Compat S a → a ∈ C ∧ ∃ j, a ∈ D (f j) := by
   let P := millerPoset M
-  let Q (i v) := ∃ a ∈ D i, P.Compat (millerSubtree T v) a
+  let Q (i v) := ∃ a ∈ D i, P.Compat (subtreeAt T v) a
   have hq : ∀ v ∈ T, ∃ i, Q i v := by
     intro v hv
     obtain ⟨a, hm, hc⟩ := hd _ (millerSubtree_le hT hv)
@@ -632,7 +633,7 @@ theorem miller_narrow_antichain (hT : IsMillerTree M T) (n : ℕ)
     exact ⟨fun ⟨a, ha', hc⟩ ↦
       let ⟨i, hi⟩ := (hm a).mp ha'
       ⟨i, a, hi, hc⟩, fun ⟨i, a, hi, hc⟩ ↦ ⟨a, (hm a).mpr ⟨i, hi⟩, hc⟩⟩
-  have hw : ∀ v ∈ I, ∃ b ∈ B, P.Compat (millerSubtree T v) b := by
+  have hw : ∀ v ∈ I, ∃ b ∈ B, P.Compat (subtreeAt T v) b := by
     intro v hv
     obtain ⟨_, _, i, b, hi, hc⟩ := ZFSet.mem_sep.mp hv
     exact ⟨b, (hm b).mpr ⟨i, hi⟩, hc⟩

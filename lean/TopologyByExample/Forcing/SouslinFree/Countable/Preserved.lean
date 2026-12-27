@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Trace
+public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 public import TopologyByExample.Forcing.LaverHitting.Witness
 public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
@@ -148,11 +150,6 @@ noncomputable def nameTable (P : ForcingPoset M.carrier) (J ε : ZFSet.{u}) : ZF
       ¬ ForcesMem P r (check P.one (ZFSet.pair m j)) ε))
     (ZFSet.prod P.P (ZFSet.prod J ZFSet.omega))
 
-private theorem check_term {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm M.carrier t) :
-    DefTerm M.carrier (fun ρ ↦ check P.one (t ρ)) :=
-  .app1 (F := check P.one) (((definable2_check P.one_mem).reindex (fun | 0 => 1 | _ => 0)).of_iff
-    fun _ _ ↦ Iff.rfl) (fun _ hx ↦ check_mem P.one_mem hx) ht
-
 private theorem forces_def (hε : ε ∈ M.carrier) :
     Definable2 M.carrier (fun p σ ↦ ForcesMem P p σ ε) :=
   ((definable3_forcesMem P).reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).spec hε
@@ -163,7 +160,8 @@ private theorem nameTable_mem (hj : J ∈ M.carrier) (hε : ε ∈ M.carrier) :
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hf := forces_def (P := P) hε
   refine sep_mem_of_definable ?_ (prod_mem hP (prod_mem hj hω))
-  zfdef [hf.app (.var _) (check_term (.pair (.var _) (.var _))), definable_le P]
+  zfdef [hf.app (.var _) (FormulaMeta.defTerm_check P.one_mem (.pair (.var _) (.var _))),
+    definable_le P]
 
 private theorem pair_nameTable {p : ZFSet.{u}} :
     ZFSet.pair p (ZFSet.pair m i) ∈ nameTable P J ε ↔ p ∈ P.P ∧ m ∈ J ∧ i ∈ ZFSet.omega ∧
@@ -207,11 +205,13 @@ private theorem nameTable_iff (hG : IsGeneric P G) (hj : J ∈ M.carrier) (hε :
       exact ⟨p, hp, pair_nameTable.mpr ⟨hG.subset hp, hm, hi, .inl hf⟩⟩
     replace h := h.resolve_left hm'
     have hf := forces_def (P := P) hε
-    obtain ⟨p, hp, hp' | ⟨j, hj, hp'⟩⟩ := CohenSymmetry.meets_of_cofinal hG
-      (Q := fun p ↦ (∀ j ∈ ZFSet.omega, ∀ r ∈ P.P, P.Le r p →
+    obtain ⟨p, hp, hp' | ⟨j, hj, hp'⟩⟩ := IsGeneric.meets_of_refinements hG
+      (F := fun p ↦ (∀ j ∈ ZFSet.omega, ∀ r ∈ P.P, P.Le r p →
         ¬ ForcesMem P r (check P.one (ZFSet.pair m j)) ε) ∨
           ∃ j ∈ ZFSet.omega, ForcesMem P p (check P.one (ZFSet.pair m j)) ε)
-      (by zfdef [hf.app (.var _) (check_term (.pair (.const hmM) (.var _))), definable_le P])
+      (by
+        zfdef [hf.app (.var _) (FormulaMeta.defTerm_check P.one_mem (.pair (.const hmM) (.var _))),
+          definable_le P])
       (fun p hp ↦ by
         by_cases hq : ∃ j ∈ ZFSet.omega, ∃ r ∈ P.P, P.Le r p ∧
             ForcesMem P r (check P.one (ZFSet.pair m j)) ε

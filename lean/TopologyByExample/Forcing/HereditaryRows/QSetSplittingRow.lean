@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FilledTowers.Unbounded
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
@@ -61,28 +62,6 @@ private theorem isCountablePreorder_of_stage {N : Set ZFSet.{u}} [TransitiveMode
     apply_eq_of_mem (isFunction_of_isFunc hgf) h ▸ hgs ξ hξ
   obtain ⟨ζ, hζ, -, h3, h4⟩ := hcol k hk ξ (hAW hξ) η (hAW hη) (key hξ h1) (key hη h2)
   exact hanti ξ hξ η hη hne ⟨ζ, hζ, h3, h4⟩
-
-/-- A family whose sections are closed under smaller values has spines. -/
-private theorem spined_of_down {N : Set ZFSet.{u}} [TransitiveModel N] {A k W : ZFSet.{u}}
-    (hdown : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
-      ZFSet.pair ξ (ZFSet.pair n w) ∈ A) :
-    Spined N W (ZFSet.prod ZFSet.omega ZFSet.omega) A (starts N k) := by
-  intro e he
-  obtain ⟨n, hn, -, h1, h2⟩ := (ZFSet.mem_sep.mp he).2
-  have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hnN := TransitiveModel.trans hω hn
-  obtain ⟨σ, hσ, hσf, hσs⟩ := exists_selector_of_definable hω (prod_mem hω hω)
-    (P := fun m p ↦ p = ZFSet.pair n m) (by zfdef)
-      fun m hm ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩, rfl⟩
-  refine ⟨σ, hσ, hσf, fun k hk ↦ (hσs k hk).symm ▸ h1 k hk, fun i hi ↦ ?_⟩
-  obtain ⟨m, hm, rfl⟩ := h2 i hi
-  refine ⟨m, hm, fun j hj hmj ξ _ hr ↦ ?_⟩
-  rw [hσs j hj] at hr
-  by_cases hjm : j = m
-  · exact hjm ▸ hr
-  · refine hdown ξ n j m ?_ hr
-    rcases (isOrdinal_omega.mem hm).mem_trichotomous (isOrdinal_omega.mem hj) with h | h | h
-    exacts [h, (hjm h.symm).elim, (ZFSet.mem_irrefl _ (hmj h)).elim]
 
 /-- The rule of the iteration. -/
 private noncomputable def largeSplittingRule (M : CTM.{u}) (d : EscapeData.{u})
@@ -158,7 +137,7 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
       have hcat := hcat hu hk
       have hsp : Spined (M.extend _ hK).carrier (aleph1In M.carrier)
           (ZFSet.prod ZFSet.omega ZFSet.omega) A (starts M.carrier k) :=
-        (spined_of_down hdown).mono hMK
+        (MixedTower.spined_starts hdown).mono hMK
       rw [← h1K] at hcat hsp ⊢
       exact hc.keepsLabels hS hR he (hMK hd.Z) (hMK hd.F) (prod_mem omega_mem omega_mem)
         (h.isCountableIn_questions.in_larger_model hMK) (fun _ ↦ h.exists_bound)

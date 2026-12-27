@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Diagram.Clopens
+public import TopologyByExample.Forcing.Random.FairCoin
 
 /-!
 # Independent clopens for localization
@@ -34,12 +35,12 @@ private theorem split_measure (C : Set Bits) (hC : MeasurableSet C) (s : Finset 
     μ.real {w | ∀ j ∈ s, splitBits w j ∈ C} = (μ.real C) ^ s.card := by
   let e := MeasurableEquiv.piCongrLeft (fun _ : ℕ ↦ Bool) Nat.pairEquiv
   let d := MeasurableEquiv.curry ℕ ℕ Bool
-  have he : μ.map e.symm = Measure.infinitePi (fun _ : ℕ × ℕ ↦ coin) := by
+  have he : μ.map e.symm = Measure.infinitePi (fun _ : ℕ × ℕ ↦ fairCoin) := by
     rw [MeasurableEquiv.map_apply_eq_iff_map_symm_apply_eq]
-    exact (Measure.infinitePi_map_piCongrLeft (fun _ : ℕ ↦ coin) Nat.pairEquiv).symm
+    exact (Measure.infinitePi_map_piCongrLeft (fun _ : ℕ ↦ fairCoin) Nat.pairEquiv).symm
   have hd : μ.map (d ∘ e.symm) = Measure.infinitePi (fun _ : ℕ ↦ μ) := by
     rw [← Measure.map_map d.measurable e.symm.measurable, he]
-    exact Measure.infinitePi_map_curry (fun (_ _ : ℕ) ↦ coin)
+    exact Measure.infinitePi_map_curry (fun (_ _ : ℕ) ↦ fairCoin)
   have hc := MeasurableSet.pi (Finset.countable_toSet s)
     (t := fun _ : ℕ ↦ C) (fun _ _ ↦ hC)
   have h : {w | ∀ j ∈ s, splitBits w j ∈ C} = (d ∘ e.symm) ⁻¹' Set.pi s (fun _ ↦ C) := by

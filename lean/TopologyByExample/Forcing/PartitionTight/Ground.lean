@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.PartitionTight.System
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # A partition of the Cantor space which is met by all countable submodels

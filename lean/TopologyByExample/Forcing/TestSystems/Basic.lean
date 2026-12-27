@@ -32,6 +32,7 @@ public import TopologyByExample.Forcing.Proper.HThetaExtension
 public import TopologyByExample.Forcing.Proper.HThetaTruth
 public import TopologyByExample.Forcing.Proper.IsomorphicSubmodels
 public import TopologyByExample.Forcing.Proper.SkolemHullFamily
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
 # Systems of tests which are avoided almost always and caught infinitely often
@@ -87,13 +88,10 @@ theorem Table.mem (h : Table Q I C W D) (hx : ZFSet.pair p (ZFSet.pair x a) ∈ 
   obtain ⟨h1, h2⟩ := ZFSet.pair_mem_prod.mp (h.sub hx)
   exact ⟨h1, ZFSet.pair_mem_prod.mp h2⟩
 
-/-- The pairs of natural numbers. -/
-abbrev grid : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
-
 /-- The pairs of a pair `(e, m)` and a test which is small of order `m` for the rate `ρ`. -/
 noncomputable def wide (A ρ : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun z ↦ ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ a ∈ A, ∃ x ∈ grid,
-    x = ZFSet.pair e m ∧ z = ZFSet.pair x a ∧ ZFSet.pair m a ∈ ρ) (ZFSet.prod grid A)
+  ZFSet.sep (fun z ↦ ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, ∃ a ∈ A, ∃ x ∈ natPairs,
+    x = ZFSet.pair e m ∧ z = ZFSet.pair x a ∧ ZFSet.pair m a ∈ ρ) (ZFSet.prod natPairs A)
 
 /-- Elements of this set. -/
 theorem mem_wide : ZFSet.pair (ZFSet.pair e m) a ∈ wide A ρ ↔
@@ -114,8 +112,8 @@ def Rated (R W : ZFSet.{u}) : Prop := ∀ e ∈ ZFSet.omega, ∃ ρ ∈ R, ∀ m
   ZFSet.pair (ZFSet.pair e m) a ∈ W → ZFSet.pair m a ∈ ρ
 
 /-- If there is only one rate, then all values of the table have it. -/
-theorem Table.widen (h : Table Q grid A W D) (hW : Rated {ρ} W) :
-    Table Q grid A (wide A ρ) D := by
+theorem Table.widen (h : Table Q natPairs A W D) (hW : Rated {ρ} W) :
+    Table Q natPairs A (wide A ρ) D := by
   refine ⟨h.sub, h.down, h.unique, fun {p x a} hx ↦ ?_, h.dense⟩
   obtain ⟨-, h1, ha⟩ := h.mem hx
   obtain ⟨e, he, m, hm, rfl⟩ := ZFSet.mem_prod.mp h1
@@ -151,7 +149,7 @@ variable (T : TestSystem.{u}) {N : ZFSet.{u}}
 
 /-- A double sequence in `A` whose terms with second index `m` are small of order `m`. -/
 structure Double (g : ZFSet.{u}) : Prop where
-  func : ZFSet.IsFunc grid T.A g
+  func : ZFSet.IsFunc natPairs T.A g
   small : ∀ i m : ℕ, ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat i) (zfNat m))) ∈ T.W
 
 /-- A sequence in `B` whose `n`-th term is small of order `n`. -/
@@ -193,6 +191,11 @@ theorem Free.of_agree {g g' : ZFSet.{u}} {i j k : ℕ} (h : T.Free g j k) (h' : 
   · exact ha m hi ▸ h m hm
   · exact h' m hi
 
+/-- A test system of a model belongs to each larger model. -/
+theorem IsIn.mono {T : TestSystem.{u}} {V W : Set ZFSet.{u}} (hT : T.IsIn V) (hVW : V ⊆ W) :
+    T.IsIn W :=
+  ⟨hVW hT.A, hVW hT.W, hVW hT.bad, hVW hT.B, hVW hT.U, hVW hT.hit, hVW hT.X, hVW hT.K⟩
+
 end TestSystem
 
 variable {T : TestSystem.{u}} {R N W D g r z : ZFSet.{u}}
@@ -202,7 +205,7 @@ variable {T : TestSystem.{u}} {R N W D g r z : ZFSet.{u}}
 /-- Double sequences in `N` which have a rate in `R` avoid the bad tests, sequences in `N` are
 caught infinitely often, and the trace of `N` on `X` is the given one. -/
 structure GoodR (T : TestSystem.{u}) (R N : ZFSet.{u}) : Prop where
-  avoid : ∀ ρ ∈ R, ∀ g ∈ N, ZFSet.IsFunc grid T.A g →
+  avoid : ∀ ρ ∈ R, ∀ g ∈ N, ZFSet.IsFunc natPairs T.A g →
     (∀ i m : ℕ, ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat i) (zfNat m))) ∈ ρ) →
       ∃ k : ℕ, ∀ i ≥ k, T.Free g i i
   catch_ : ∀ t ∈ N, T.Single t → ∀ k : ℕ, ∃ n ≥ k, apply t (zfNat n) ∈ T.hit
@@ -210,7 +213,7 @@ structure GoodR (T : TestSystem.{u}) (R N : ZFSet.{u}) : Prop where
 
 /-- Finitely many double sequences with rates are free from the diagonal on at almost all rows. -/
 theorem GoodR.avoid_all (h : GoodR T R N) {c : ℕ} {g : ℕ → ZFSet.{u}} (hg : ∀ e < c, g e ∈ N)
-    (hf : ∀ e < c, ZFSet.IsFunc grid T.A (g e)) (hd : ∀ e < c, ∃ ρ ∈ R, ∀ i m : ℕ,
+    (hf : ∀ e < c, ZFSet.IsFunc natPairs T.A (g e)) (hd : ∀ e < c, ∃ ρ ∈ R, ∀ i m : ℕ,
       ZFSet.pair (zfNat m) (apply (g e) (ZFSet.pair (zfNat i) (zfNat m))) ∈ ρ) :
     ∃ l : ℕ, ∀ e < c, ∀ i ≥ l, T.Free (g e) i i := by
   induction c with
@@ -263,7 +266,7 @@ structure InterpretsR (T : TestSystem.{u}) (R : ZFSet.{u}) (Q : ForcingPoset V) 
     (c : ℕ) (r g : ZFSet.{u}) : Prop where
   func : ZFSet.IsFunc ZFSet.omega Q.P r
   below : ∀ i : ℕ, Q.Le (apply r (zfNat i)) (apply r (zfNat 0))
-  value : ZFSet.IsFunc grid T.A g
+  value : ZFSet.IsFunc natPairs T.A g
   rate : ∀ e : ℕ, ∃ ρ ∈ R, ∀ m : ℕ,
     ZFSet.pair (zfNat m) (apply g (ZFSet.pair (zfNat e) (zfNat m))) ∈ ρ
   decides : ∀ i : ℕ, ∀ e < c, ∀ m < i, ZFSet.pair (apply r (zfNat i))
@@ -298,7 +301,7 @@ def OneStepR (M : CTM.{u}) (T : TestSystem.{u}) (R : ZFSet.{u}) (Q : ForcingPose
     powersetIn M.carrier Q.P ∈ heredCardLtIn M.carrier θ →
     IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ) →
     Q.P ∈ N → Q.le ∈ N → z ∈ N → T.Mem N → R ∈ N → GoodR T R N → D ∈ N → W ∈ N →
-    Table Q grid T.A W D → Rated R W → r ∈ N → g ∈ N →
+    Table Q natPairs T.A W D → Rated R W → r ∈ N → g ∈ N →
     InterpretsR T R Q D c r g → (∀ e < c, T.Free g e (n e)) →
     ∃ q, Q.Le q (apply r (zfNat 0)) ∧ IsNGenericIn M.carrier Q N q ∧ KeepsAtR M T R Q N D c n q
 

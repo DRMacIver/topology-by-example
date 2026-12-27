@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Jobs
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Capture.Frame.Base.QStep
 
 /-!
@@ -50,7 +51,7 @@ theorem tasks (D : Data N S X A) (h : N ⊆ V) (ht : Stage L V U (D.token Z) j Y
 theorem Built.not_borel (D : Data N S X A) (B : C.Built (jobs L) (D.token Z) d f C.κ)
     (hNM : N ⊆ M.carrier) (h₁ : aleph1In M.carrier = aleph1In N)
     (hκ : C.κ = aleph2In M.carrier) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
-    (hG : IsGeneric B.iter.poset G) (K : C.Calendar T d) (hsp : speeds ⊆ T) :
+    (hG : IsGeneric B.iter.poset G) (K : C.Calendar T d) (hsp : natPairs ⊆ T) :
     ¬ BorelIn (M.extend _ hG).carrier := by
   have hm : N ⊆ (M.extend _ hG).carrier := hNM.trans (subset_genericExtension _ hG.one_mem)
   have he := (ccc_aleph1In_eq _ _ (B.iter.ccc hc) hG).trans h₁

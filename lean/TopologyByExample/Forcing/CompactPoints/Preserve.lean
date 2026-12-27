@@ -77,9 +77,9 @@ theorem reals_extend (h : TotallyProper N.carrier Q) {G : Set ZFSet.{u}} (hG : I
   exact he ▸ sep_mem_of_definable hd' hω
 
 /-- **Small posets preserve `2^ℵ₁ ≤ ℵ₂`.** -/
-theorem powerLe_extend (hpw : PowerLe N.carrier) (hQ : IsProperIn N.carrier Q)
+theorem powerLe_extend (hpw : PowerOneLeTwoIn N.carrier) (hQ : IsProperIn N.carrier Q)
     (hc : HasInjectionIn N.carrier Q.P (aleph1In N.carrier)) {G : Set ZFSet.{u}}
-    (hG : IsGeneric Q G) : PowerLe (N.extend Q hG).carrier := by
+    (hG : IsGeneric Q G) : PowerOneLeTwoIn (N.extend Q hG).carrier := by
   have h1 := aleph1In_mem (M := N.carrier)
   have h2 := aleph2In_mem (M := N.carrier)
   have h11 := prod_mem h1 h1
@@ -102,7 +102,7 @@ theorem powerLe_extend (hpw : PowerLe N.carrier) (hQ : IsProperIn N.carrier Q)
   have h := aleph2CC_powerset_aleph1_bound N Q hcc hG h2 isCardinalIn_aleph2In
     (isOrdinal_aleph2In.isTransitive _ PartitionForcing.omega_mem_aleph2)
     (hasInjectionIn_trans Q.P_mem h1 h2 hc h12) hf
-  unfold PowerLe
+  unfold PowerOneLeTwoIn
   rwa [show aleph1In (N.extend Q hG).carrier = aleph1In N.carrier from
       proper_and_aleph2CC_preserves_alephNat N Q hQ hcc hG 1,
     show aleph2In (N.extend Q hG).carrier = aleph2In N.carrier from

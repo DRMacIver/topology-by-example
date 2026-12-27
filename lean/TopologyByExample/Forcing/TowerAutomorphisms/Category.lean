@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Arithmetic.Choice
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 public import TopologyByExample.Forcing.PartitionTight.Labels
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
@@ -191,7 +192,8 @@ private theorem ar_seq {T : ZFSet.{u}} (hT : T ∈ W) :
     mem_reals (P := fun n ↦ ∃ s ∈ rndBinSeqs.{u}, s ∈ T ∧ ∀ i ∈ ZFSet.omega.{u},
       ∀ b ∈ ZFSet.omega.{u}, ZFSet.pair n (ZFSet.pair i b) ∈ ρ ↔ ZFSet.pair i b ∈ s)
       (by zfdef) fun _ ↦ Iff.rfl
-  refine ((ar_mem h1).comp hA (f := fun l : List Bool ↦ encode l) Primrec.encode).of_iff fun l ↦ ?_
+  refine ((RandomGuess.ar_mem h1).comp hA (f := fun l : List Bool ↦ encode l) Primrec.encode).of_iff
+    fun l ↦ ?_
   constructor
   · rintro ⟨s, hs, hsT, hs'⟩
     obtain ⟨l', rfl⟩ := exists_seq_eq hs

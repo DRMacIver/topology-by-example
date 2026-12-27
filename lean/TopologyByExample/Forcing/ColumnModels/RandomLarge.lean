@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ColumnModels.RandomDensity
 public import TopologyByExample.Forcing.ColumnModels.RandomReadings
 public import TopologyByExample.Forcing.ColumnModels.RandomValues
+public import TopologyByExample.Forcing.Random.FairCoin
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

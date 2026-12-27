@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Uniform.Choose
+public import TopologyByExample.Forcing.Poset.Meets
 
 /-!
 # Meeting projected sets in a model
@@ -44,7 +45,7 @@ theorem choose (hc : Cut P Q) (ha : A ∈ N) (hm : IsNGenericIn V P N p)
   let D := ZFSet.sep (fun u ↦ (∃ a ∈ A, Reduces P Q u a) ∨ ¬Over Q u A) P.P
   have hd : D ∈ N := h.model.sep h.first
     ((PureDelta0.bex 5 (pure_reduction 2 3 4 5 1 0)).or
-      (PureDelta0.bex 5 (pure_compatible 4 5 1 0)).not)
+      (PureDelta0.bex 5 (pureDelta0_meets 4 5 1 0)).not)
     [P.P, P.le, Q.P, Q.le, A] (by simp [h.first, h.le, h.last, h.relation, ha])
       fun _ _ ↦ Iff.rfl
   have hd' : P.IsDense D := by

@@ -73,7 +73,7 @@ theorem tables_mem (hn : Model V θ N) (hk : K ∈ N) (hc : IsCountableIn V K)
     (hb : binPairs V ∈ N) (hh : powersetIn V (binPairs V) ∈ heredCardLtIn V θ) :
     CaptureMarks.tablesIn V K ∈ N :=
   ProperIteration.powerset_mem hn binPairs_mem hh
-    (model_prod_mem hn hk (model_finSubsets_mem hn (model_prod_mem hn hk hb)))
+    (Model.prod_mem hn hk (model_finSubsets_mem hn (Model.prod_mem hn hk hb)))
     (packets_size binPairs_mem omega_pairs (hn.trans hk) hc)
 
 /-- The power set of a countable member is likewise available. -/

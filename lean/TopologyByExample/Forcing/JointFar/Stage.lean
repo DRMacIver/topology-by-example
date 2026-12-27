@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperIteration.Pic
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.FarRelationRows.FreeForm
@@ -45,8 +46,8 @@ open TransitiveModel TreePoset SymmetricSystems ProperIteration RowHitting Named
 
 /-- The poset frees the splitting relations of being far which belong to a smaller model. -/
 private def Frees (N K : CTM.{u}) (Q : ForcingPoset K.carrier) : Prop :=
-  ∀ R ∈ N.carrier, R ⊆ ZFSet.prod (reals N.carrier) (reals N.carrier) →
-    IsFarOn ZFSet.omega (reals N.carrier) R → IsSplittingFarOn ZFSet.omega (reals N.carrier) R →
+  ∀ R ∈ N.carrier, R ⊆ ZFSet.prod (realsIn N.carrier) (realsIn N.carrier) →
+    IsFarOn ZFSet.omega (realsIn N.carrier) R → IsSplittingFarOn ZFSet.omega (realsIn N.carrier) R →
       ∀ H (hH : IsGeneric Q H), HasFreeSequenceOver N.carrier (K.extend Q hH).carrier R
 
 /-- The second step. -/
@@ -56,7 +57,7 @@ private theorem exists_second {N : CTM.{u}} (hCH : CHIn N.carrier) {U : Set ZFSe
         Frees N (N.extend _ hU) Q := by
   let K := N.extend _ hU
   have h1 : aleph1In K.carrier = aleph1In N.carrier := aleph1In_infStage N hU
-  have hr : reals K.carrier = reals N.carrier := reals_infStage N hU
+  have hr : realsIn K.carrier = realsIn N.carrier := reals_infStage N hU
   -- the relations which have a free sequence already
   have hold {Q : ForcingPoset K.carrier} {R : ZFSet.{u}} (hR : ¬ NoFree K.carrier R)
       {H : Set ZFSet.{u}} (hH : IsGeneric Q H) :
@@ -67,9 +68,9 @@ private theorem exists_second {N : CTM.{u}} (hCH : CHIn N.carrier) {U : Set ZFSe
     rw [h1, hr] at h
     exact HasFreeSequenceOver.mono (L := K.carrier) ⟨A, hA, B, hB, h⟩
       (subset_genericExtension _ hU.one_mem) (subset_genericExtension _ hH.one_mem) fun _ h ↦ h
-  have hfar {R} (hR : R ∈ N.carrier) (hs : R ⊆ ZFSet.prod (reals N.carrier) (reals N.carrier))
-      (hf : IsFarOn ZFSet.omega (reals N.carrier) R)
-      (hsp : IsSplittingFarOn ZFSet.omega (reals N.carrier) R) (hn : NoFree K.carrier R) :
+  have hfar {R} (hR : R ∈ N.carrier) (hs : R ⊆ ZFSet.prod (realsIn N.carrier) (realsIn N.carrier))
+      (hf : IsFarOn ZFSet.omega (realsIn N.carrier) R)
+      (hsp : IsSplittingFarOn ZFSet.omega (realsIn N.carrier) R) (hn : NoFree K.carrier R) :
       R ∈ farRels N.carrier K.carrier := mem_farRels.mpr ⟨⟨hR, hf⟩, hs, hsp, hn⟩
   by_cases hne : ∃ R, R ∈ farRels N.carrier K.carrier
   · obtain ⟨k, L⟩ := exists_ultraList hCH
@@ -88,7 +89,7 @@ private theorem exists_second {N : CTM.{u}} (hCH : CHIn N.carrier) {U : Set ZFSe
       rw [he]
       unfold HasFreeSequenceOver at h ⊢
       change ∃ A ∈ _, ∃ B ∈ _,
-        IsFreeSequenceOn _ (aleph1In K.carrier) (reals K.carrier) _ _ _ _ at h
+        IsFreeSequenceOn _ (aleph1In K.carrier) (realsIn K.carrier) _ _ _ _ at h
       rwa [h1, hr] at h
     · exact hold hn hH
   · have hX : ({∅} : ZFSet.{u}) ∈ K.carrier := singleton_mem (empty_mem _)
@@ -126,16 +127,16 @@ theorem exists_stagePoset (N : CTM.{u}) (hCH : CHIn N.carrier) :
         IsSplittingFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) R →
           ∀ H (hH : IsGeneric Q H), HasFreeSequenceOver N.carrier (N.extend Q hH).carrier R := by
   have h1 := aleph1In_mem (M := N.carrier)
-  have hP := reals_mem (V := N.carrier)
+  have hP := realsIn_mem (V := N.carrier)
   let I := addTop (infPoset N.carrier) empty_notMem_infs
   have hI : TotallyProper N.carrier I :=
     totallyProper_addTop (totallyProper_of_isCountablyClosedIn infPoset_isCountablyClosed)
   -- the relations
-  let o := ZFSet.pair (aleph1In N.carrier) (reals N.carrier)
+  let o := ZFSet.pair (aleph1In N.carrier) (realsIn N.carrier)
   have ho : o ∈ N.carrier := pair_mem h1 hP
-  let F := ZFSet.sep (fun R ↦ IsFarOn ZFSet.omega (reals N.carrier) R ∧
-    IsSplittingFarOn ZFSet.omega (reals N.carrier) R)
-    (powersetIn N.carrier (ZFSet.prod (reals N.carrier) (reals N.carrier)))
+  let F := ZFSet.sep (fun R ↦ IsFarOn ZFSet.omega (realsIn N.carrier) R ∧
+    IsSplittingFarOn ZFSet.omega (realsIn N.carrier) R)
+    (powersetIn N.carrier (ZFSet.prod (realsIn N.carrier) (realsIn N.carrier)))
   have hPP := prod_mem hP hP
   have hF : F ∈ N.carrier := by
     refine sep_mem_of_definable ?_ (powersetIn_mem hPP)

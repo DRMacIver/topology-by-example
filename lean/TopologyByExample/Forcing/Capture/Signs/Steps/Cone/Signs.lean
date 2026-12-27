@@ -48,7 +48,7 @@ theorem bounded {m : Language.{u}} [Numerical m] (h : Readings m x F)
       (h.positions.pull Simple.id.snd)).imp (Arith.eq Simple.id.fst.snd.fn Simple.id.snd.fn)))
   have hw : m.Arith fun t _ (_ : ℕ) ↦ ∀ j, Weight (F (unpack t).1 (unpack t).2 j) d d :=
     Arith.all ((h.fields.comp Simple.id.snd.fn).weight (Fn.const d) (Scalar.of_nat (Fn.const d)))
-  obtain ⟨K, hK, hk⟩ := (hi.and hw).eval m.blank
+  obtain ⟨K, hK, hk⟩ := (hi.and hw).eval m.visible_zero
   refine Read.of_iff m.alg.toDomain (Read.and m.alg hr
     (hK.app (.pair (.var 0) (.var 1)) (.const (m.arg 0)))) fun ρ hρ ↦ ?_
   have he := hk _ (m.alg.pair (hρ 0) (hρ 1)) 0

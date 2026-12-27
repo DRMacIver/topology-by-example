@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.FilterMiller.Decide
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # The forcing with big families keeps escapes
@@ -271,7 +271,7 @@ private theorem fmPoset_rows {c₀ c₁ : ZFSet.{u}} (hc : Digits c₀ c₁) :
   · obtain ⟨r, u, -, hr, -, hru, -, rfl, hrq⟩ := le_cd_iff.mp hv
     have hD' : D ∩ ZFSet.prod (fmPoset V).P ZFSet.omega ∈ N :=
       hm.sep hD (PureDelta0.mem 0 1) [ZFSet.prod (fmPoset V).P ZFSet.omega]
-        (by simpa using ProperIteration.prod_mem_submodel hm hP hω) fun _ _ ↦ Iff.rfl
+        (by simpa using Model.prod_mem hm hP hω) fun _ _ ↦ Iff.rfl
     obtain ⟨i, hiH, a, haP, hai, hc⟩ := (h r u hr hru hrq).2 _ hD'
       ⟨fun _ h ↦ (ZFSet.mem_inter.mp h).2, fun x hx n hn ↦ by
         obtain ⟨i, hi, hie, a, ha, hax, hai⟩ := hDt x hx n hn

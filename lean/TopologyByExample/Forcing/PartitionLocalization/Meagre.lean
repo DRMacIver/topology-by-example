@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Real
 public import TopologyByExample.Forcing.PartitionLocalization.Poset
+public import TopologyByExample.Forcing.Sequence.Subtrees
 
 /-!
 # Pruning fat trees, and the generic sequence of labels
@@ -113,9 +114,9 @@ theorem IsFat.exists_decides (hp : IsFat D V p) (n : ℕ) :
     rw [dom_eq hs', hl]
     exact zfNat_mem_iff.mpr (Nat.lt_succ_self n)
   obtain ⟨i, hi⟩ := mem_dom.mp hns
-  refine ⟨Different.cone p s, hp.cone hs, fun _ h ↦ cone_sub h, i, ?_, fun t ht hnt ↦ ?_⟩
+  refine ⟨subtreeAt p s, hp.cone hs, fun _ h ↦ subtreeAt_subset h, i, ?_, fun t ht hnt ↦ ?_⟩
   · exact apply_eq_of_mem (finSeqs_isFunction hs') hi ▸ finSeqs_apply_mem_omega hs' hns
-  · obtain ⟨ht, h | h⟩ := mem_cone.mp ht
+  · obtain ⟨ht, h | h⟩ := mem_subtreeAt.mp ht
     · obtain ⟨j, hj⟩ := mem_dom.mp hnt
       exact (finSeqs_isFunction hs').2 _ _ _ hi (h hj) ▸ hj
     · exact h hi

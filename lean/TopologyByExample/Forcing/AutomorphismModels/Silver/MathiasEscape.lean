@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Mathias.Pieces
 import TopologyByExample.Forcing.Mathias.Real
-import TopologyByExample.Forcing.TreePoset.Model
+import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
 # Mathias forcing keeps escapes
@@ -65,23 +65,6 @@ private theorem definable_low : Definable3 V (Low V) := by
   unfold Low
   zfdef
 
-private theorem definable_isCode : Definable3 V fun q t X ↦ q = code t X :=
-  definable_eq_code 0 1 2
-
-private theorem code_mem_pow (ht : t ∈ V) (hX : X ∈ V) :
-    code t X ∈ powersetIn V (finSeqs ZFSet.omega.{u}) :=
-  (mem_powersetIn (finSeqs_mem_of_mem omega_mem)).mpr ⟨code_mem ht hX, ZFSet.sep_subset⟩
-
-private theorem mem_nat_parts : X ∈ parts V ZFSet.omega ↔ X ∈ V ∧ IsInfiniteSubOmega X :=
-  (mem_parts omega_mem).trans ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, h.2.1, h.2⟩⟩
-
-private theorem cond_parts (h : Cond V s X) : X ∈ parts V ZFSet.omega :=
-  mem_nat_parts.mpr ⟨h.mem, h.inf⟩
-
-private theorem cond_shrink (h : Cond V s X) (hY : Y ∈ parts V ZFSet.omega) (hYX : Y ⊆ X) :
-    Cond V s Y :=
-  h.shrink (mem_nat_parts.mp hY).1 (mem_nat_parts.mp hY).2 hYX
-
 /-- **Fusion over a submodel.** Suppose that each condition with infinite part in the submodel has a
 pure extension there with the sections of `G₁` and `G₂` at a given element of the submodel predense
 below it. Then one pure extension works for all elements of the submodel. -/
@@ -97,7 +80,7 @@ private theorem exists_fused (hK : Model V θ K) (hI : parts V ZFSet.omega ∈ K
   have hF : finSeqs ZFSet.omega.{u} ∈ V := finSeqs_mem_of_mem hw
   have hPF := powersetIn_mem hF
   have hlo := definable_low (V := V)
-  have hco := definable_isCode (V := V)
+  have hco := definable_code3 (N := V)
   have hws := hK.countable_subset (hK.omega_mem hI) isCountableIn_omega
   obtain ⟨g, hg, hgi⟩ := hK.elem.2.1
   let S := ZFSet.sep (· ∈ K) (parts V X)
@@ -121,10 +104,11 @@ private theorem exists_fused (hK : Model V θ K) (hI : parts V ZFSet.omega ∈ K
       exact h
     · intro h j hj hjt D hD hDj
       obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
-      exact ⟨_, code_mem_pow (trans hF hY.seq) hY.mem, rfl, h j ((hdom hY.seq).mp hjt) D hD hDj⟩
+      exact ⟨_, code_mem_powersetIn (trans hF hY.seq) hY.mem, rfl,
+        h j ((hdom hY.seq).mp hjt) D hD hDj⟩
   obtain ⟨B, hB, hBX, hBR⟩ := fusion_in (S := S) (R := R) hX
     (sep_mem_of_definable (by zfdef) (parts_mem hX.mem)) ZFSet.sep_subset
-    (hSm.mpr ⟨cond_parts hX, fun _ h ↦ h, hXK⟩) (fun Y hY n hn ↦ by
+    (hSm.mpr ⟨Cond.mem_parts hX, fun _ h ↦ h, hXK⟩) (fun Y hY n hn ↦ by
       obtain ⟨hY, hYX, hYK⟩ := hSm.mp hY
       let Z := ZFSet.sep (fun k ↦ n ∈ k) Y
       have hZ : Z ∈ K := hK.sep hYK (PureDelta0.mem 1 0) [n] (by simp [hws hn]) fun _ _ ↦ Iff.rfl
@@ -149,12 +133,12 @@ private theorem exists_fused (hK : Model V θ K) (hI : parts V ZFSet.omega ∈ K
         | succ i ih =>
           obtain ⟨Z, hZ, hZY, hZp⟩ := ih
           obtain ⟨hZi, hZX, hZK⟩ := hSm.mp hZ
-          have hcZ := cond_shrink hc hZi hZY
+          have hcZ := Cond.of_mem_parts hc hZi hZY
           by_cases hex : ∃ D ∈ K, ZFSet.pair D (zfNat i) ∈ g
           · obtain ⟨D, hD, hDi⟩ := hex
             obtain ⟨Z₁, hZ₁K, hZ₁, hc₁, hl₁⟩ := h₁ D hD t Z hZK hcZ
             obtain ⟨Z₂, hZ₂K, hZ₂, hc₂, hl₂⟩ := h₂ D hD t Z₁ hZ₁K hc₁
-            refine ⟨Z₂, hSm.mpr ⟨cond_parts hc₂, fun _ h ↦ hZX (hZ₁ (hZ₂ h)), hZ₂K⟩,
+            refine ⟨Z₂, hSm.mpr ⟨Cond.mem_parts hc₂, fun _ h ↦ hZX (hZ₁ (hZ₂ h)), hZ₂K⟩,
               fun _ h ↦ hZY (hZ₁ (hZ₂ h)), fun j hj D' hD' hDj ↦ ?_⟩
             rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
             · have hle := hcZ.le_shrink hc₂ fun _ h ↦ hZ₁ (hZ₂ h)
@@ -166,7 +150,7 @@ private theorem exists_fused (hK : Model V θ K) (hI : parts V ZFSet.omega ∈ K
             · exact hZp j hj D' hD' hDj
             · exact (hex ⟨D', hD', hDj⟩).elim
       obtain ⟨Z, hZ, hZY, hZp⟩ := key l
-      exact ⟨Z, hZ, hZY, (hRi (cond_shrink hc (hSm.mp hZ).1 hZY)).mpr fun j hj ↦
+      exact ⟨Z, hZ, hZY, (hRi (Cond.of_mem_parts hc (hSm.mp hZ).1 hZY)).mpr fun j hj ↦
         hZp j (zfNat_mem_iff.mp (htl ▸ hj))⟩
   refine ⟨B, hBX, hB, fun D hD ↦ ?_⟩
   obtain ⟨j, hj, hDj⟩ : ∃ j ∈ ZFSet.omega.{u}, ZFSet.pair D j ∈ g := by
@@ -232,7 +216,7 @@ private theorem lowTable_mem : lowTable V ∈ V := by
   have hI := parts_mem hw
   have hT := powersetIn_mem (prod_mem (mathiasPoset V).P_mem hw)
   have hlo := definable_low (V := V)
-  have hco := definable_isCode (V := V)
+  have hco := definable_code3 (N := V)
   exact pairSep_mem (by zfdef [hlo, hco]) (prod_mem hI hw) (prod_mem hF hT)
 
 private theorem mem_lowTable (hY : Y ∈ parts V ZFSet.omega) (hi : i ∈ ZFSet.omega)
@@ -250,7 +234,7 @@ private theorem mem_lowTable (hY : Y ∈ parts V ZFSet.omega) (hi : i ∈ ZFSet.
     exact h
   · exact fun h ↦ ZFSet.mem_pairSep.mpr ⟨_, ZFSet.pair_mem_prod.mpr ⟨hY, hi⟩, _,
       ZFSet.pair_mem_prod.mpr ⟨ht, hD⟩, rfl, Y, hY, i, hi, t, ht, D, hD, rfl, rfl, _,
-        code_mem_pow (trans hF ht) (trans (parts_mem omega_mem) hY), rfl, h⟩
+        code_mem_powersetIn (trans hF ht) (trans (parts_mem omega_mem) hY), rfl, h⟩
 
 /-- In the submodel there is a pure extension forcing a member of `H` into the named set. -/
 private theorem exists_hit (hK : Model V θ K) (hI : parts V ZFSet.omega ∈ K)
@@ -265,7 +249,7 @@ private theorem exists_hit (hK : Model V θ K) (hI : parts V ZFSet.omega ∈ K)
     (mem_powersetIn (prod_mem (mathiasPoset V).P_mem omega_mem)).mpr ⟨hDV, hDs⟩
   let S := ZFSet.sep (fun z ↦ ZFSet.pair z (ZFSet.pair t D) ∈ lowTable V)
     (ZFSet.prod (parts V ZFSet.omega) ZFSet.omega)
-  have hS : S ∈ K := hK.sep (ProperIteration.prod_mem_submodel hK hI hωK)
+  have hS : S ∈ K := hK.sep (Model.prod_mem hK hI hωK)
     (PureDelta0.pair_mem 0 1 2) [ZFSet.pair t D, lowTable V] (by simp [hK.pair htK hD, hL])
     fun _ _ ↦ Iff.rfl
   have hSm {Y i} (hY : Y ∈ parts V ZFSet.omega) (hi : i ∈ ZFSet.omega) :
@@ -278,12 +262,13 @@ private theorem exists_hit (hK : Model V θ K) (hI : parts V ZFSet.omega ∈ K)
     fun _ _ ↦ Iff.rfl
   obtain ⟨i, hi, hiH⟩ := hH W hW ⟨ZFSet.sep_subset, fun j hj ↦ by
     obtain ⟨Y, hY, hYX, i, hi, hji, h⟩ := exists_pure hX hDV hc hT hj
-    exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, Y, cond_parts hY, hYX, (hSm (cond_parts hY) hi).mpr h⟩, hji⟩⟩
+    exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, Y, Cond.mem_parts hY, hYX, (hSm (Cond.mem_parts hY) hi).mpr h⟩,
+      hji⟩⟩
   obtain ⟨hiω, hi⟩ := ZFSet.mem_sep.mp hi
   obtain ⟨Z, hZK, hZ, hZX, hZi⟩ := hK.witness hI (P := fun Z ↦ Z ⊆ X ∧ ZFSet.pair Z i ∈ S)
     ((PureDelta0.subset 0 1).and (PureDelta0.pair_mem 0 2 3)) [X, i, S]
     (by simp [hXK, hS, hK.countable_subset hωK isCountableIn_omega hiω]) (fun _ _ ↦ Iff.rfl) hi
-  exact ⟨Z, hZK, hZX, cond_shrink hX hZ hZX, i, hiH, (hSm hZ hiω).mp hZi⟩
+  exact ⟨Z, hZK, hZX, Cond.of_mem_parts hX hZ hZX, i, hiH, (hSm hZ hiω).mp hZi⟩
 
 /-- The infinite sets `Y`, paired with a countable set `U`, such that `U` contains the members of
 `A` compatible with the condition with stem `t` and infinite part `Y`. -/
@@ -306,7 +291,7 @@ private theorem fewTable_mem : fewTable V ∈ V := by
   have hL := (mathiasPoset V).le_mem
   have hPP := powersetIn_mem hP
   have hct := definable1_isCountableIn (M := V)
-  have hco := definable_isCode (V := V)
+  have hco := definable_code3 (N := V)
   exact pairSep_mem (by zfdef [hct, hco]) (prod_mem hI hPP) (prod_mem hF hPP)
 
 private theorem mem_fewTable (hY : Y ∈ parts V ZFSet.omega)
@@ -325,7 +310,7 @@ private theorem mem_fewTable (hY : Y ∈ parts V ZFSet.omega)
     exact ⟨hc, h⟩
   · exact fun ⟨hc, h⟩ ↦ ZFSet.mem_pairSep.mpr ⟨_, ZFSet.pair_mem_prod.mpr ⟨hY, hU⟩, _,
       ZFSet.pair_mem_prod.mpr ⟨ht, hA⟩, rfl, Y, hY, W, hU, t, ht, A, hA, rfl, rfl, hc, _,
-        code_mem_pow (trans hF ht) (trans (parts_mem omega_mem) hY), rfl, h⟩
+        code_mem_powersetIn (trans hF ht) (trans (parts_mem omega_mem) hY), rfl, h⟩
 
 /-- In the submodel there is a pure extension below which the members in the submodel of a given
 maximal antichain are predense. -/
@@ -338,7 +323,7 @@ private theorem exists_few (hK : Model V θ K) (hI : parts V ZFSet.omega ∈ K)
     (mem_powersetIn (mathiasPoset V).P_mem).mpr ⟨hAV, hAm.1.1⟩
   let S := ZFSet.sep (fun z ↦ ZFSet.pair z (ZFSet.pair t A) ∈ fewTable V)
     (ZFSet.prod (parts V ZFSet.omega) (powersetIn V (mathiasPoset V).P))
-  have hS : S ∈ K := hK.sep (ProperIteration.prod_mem_submodel hK hI hPP)
+  have hS : S ∈ K := hK.sep (Model.prod_mem hK hI hPP)
     (PureDelta0.pair_mem 0 1 2) [ZFSet.pair t A, fewTable V] (by simp [hK.pair htK hA, hL])
     fun _ _ ↦ Iff.rfl
   have hSm {Y U} (hY : Y ∈ parts V ZFSet.omega) (hU : U ∈ powersetIn V (mathiasPoset V).P) :
@@ -355,12 +340,12 @@ private theorem exists_few (hK : Model V θ K) (hI : parts V ZFSet.omega ∈ K)
           powersetIn V (mathiasPoset V).P :=
         (mem_powersetIn (mathiasPoset V).P_mem).mpr ⟨compatible_mem hAV (code_mem_P hB),
           fun _ h ↦ hAm.1.1 (ZFSet.sep_subset h)⟩
-      exact ⟨B, cond_parts hB, hBX, _, hU, (hSm (cond_parts hB) hU).mpr
+      exact ⟨B, Cond.mem_parts hB, hBX, _, hU, (hSm (Cond.mem_parts hB) hU).mpr
         ⟨hc, fun a ha h ↦ ZFSet.mem_sep.mpr ⟨ha, h⟩⟩⟩)
   obtain ⟨U, hUK, hU, hZU⟩ := hK.witness hPP (P := fun U ↦ ZFSet.pair Z U ∈ S)
     (PureDelta0.pair_mem 1 0 2) [Z, S] (by simp [hZK, hS]) (fun _ _ ↦ Iff.rfl) hex
   obtain ⟨hUc, hUa⟩ := (hSm hZ hU).mp hZU
-  refine ⟨Z, hZK, hZX, cond_shrink hX hZ hZX, fun r hr ↦ ?_⟩
+  refine ⟨Z, hZK, hZX, Cond.of_mem_parts hX hZ hZX, fun r hr ↦ ?_⟩
   obtain ⟨a, ha, w, hw, hwr, hwa⟩ := hAm.2 r hr.mem_left
   exact ⟨a, ZFSet.mem_inter.mpr ⟨ha, hK.countable_subset hUK hUc
     (hUa a ha ⟨w, hw, ForcingPoset.Le.trans (poset := mathiasPoset V) hwr hr, hwa⟩)⟩,
@@ -371,7 +356,7 @@ private theorem omega_injects : HasInjectionIn V ZFSet.omega (mathiasPoset V).P 
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have hF : finSeqs ZFSet.omega.{u} ∈ V := finSeqs_mem_of_mem hw
   have hI := parts_mem hw
-  have hco := definable_isCode (V := V)
+  have hco := definable_code3 (N := V)
   have hta : Definable3 V fun Y t B ↦ Y = tail t B := definable_eq_tail 0 1 2
   let R (n q : ZFSet.{u}) : Prop := ∃ t ∈ finSeqs ZFSet.omega.{u}, (∀ z ∈ t, z = ZFSet.pair ∅ n) ∧
     ZFSet.pair ∅ n ∈ t ∧ ∃ Y ∈ parts V ZFSet.omega, Y = tail t ZFSet.omega ∧ q = code t Y
@@ -394,7 +379,7 @@ private theorem omega_injects : HasInjectionIn V ZFSet.omega (mathiasPoset V).P 
         exact ⟨h1 z, fun h ↦ h ▸ h2⟩
       exact ⟨hc, rfl⟩
     · rintro ⟨-, rfl⟩
-      exact ⟨_, hc.seq, by simp [hs], by simp [hs], _, cond_parts hc, rfl, rfl⟩
+      exact ⟨_, hc.seq, by simp [hs], by simp [hs], _, Cond.mem_parts hc, rfl, rfl⟩
   let f := ZFSet.pairSep R ZFSet.omega (mathiasPoset V).P
   have hf {n q} : ZFSet.pair n q ∈ f ↔ n ∈ ZFSet.omega ∧ q ∈ (mathiasPoset V).P ∧ R n q := by
     constructor
@@ -455,7 +440,7 @@ private theorem rowPreservingFor_of_mem {c₀ c₁ : ZFSet.{u}} (hc : Digits c�
   have hD' {D : ZFSet.{u}} (hD : D ∈ N) :
       D ∩ ZFSet.prod (mathiasPoset V).P ZFSet.omega ∈ N :=
     hm.sep hD (PureDelta0.mem 0 1) [ZFSet.prod (mathiasPoset V).P ZFSet.omega]
-      (by simpa using ProperIteration.prod_mem_submodel hm hPN hωN) fun _ _ ↦ Iff.rfl
+      (by simpa using Model.prod_mem hm hPN hωN) fun _ _ ↦ Iff.rfl
   have hTab {D : ZFSet.{u}} (hT : SetTable (mathiasPoset V) (c₀ ∪ c₁) D) :
       SetTable (mathiasPoset V) (c₀ ∪ c₁) (D ∩ ZFSet.prod (mathiasPoset V).P ZFSet.omega) :=
     fun R hR m hm ↦

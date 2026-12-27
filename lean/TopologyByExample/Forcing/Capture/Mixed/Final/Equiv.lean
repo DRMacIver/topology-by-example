@@ -135,9 +135,9 @@ theorem equiv_step_present {W : CTM.{u}} {θ K : ZFSet.{u}}
     (hmapP : b.map pat.P = pat.P) (hmapL : b.map pat.le = pat.le) (hmap1 : b.map pat.one = pat.one)
     (hpat_eval : ∀ J (hJ : IsGeneric P J),
       R.eval hJ = @marking (W.extend P hJ).carrier (W.extend P hJ).model
-        (later pat (subset_genericExtension P hJ.one_mem)))
+        (pat.over (subset_genericExtension P hJ.one_mem)))
     (hpat_ccc : ∀ J (hJ : IsGeneric P J),
-      HasCCC (W.extend P hJ).carrier (later pat (subset_genericExtension P hJ.one_mem)))
+      HasCCC (W.extend P hJ).carrier (pat.over (subset_genericExtension P hJ.one_mem)))
     (hpat_simple : ∀ t ∈ pat.P, Simple W.carrier t)
     (hfins_ok : ∀ J (hJ : IsGeneric P J),
       let : TransitiveModel (W.extend P hJ).carrier := (W.extend P hJ).model
@@ -197,7 +197,7 @@ theorem equiv_step_present {W : CTM.{u}} {θ K : ZFSet.{u}}
       have hfins := hfins_ok G₁ hJ₁
       obtain ⟨hnodesH, hfinH⟩ := fins_mem_space_of_powersets bJ.target hfins.1 hfins.2
       obtain ⟨hfinK, hmap_fin⟩ := bridge_fixes_fins bJ hfins.1 hfins.2 hnodesH hfinH
-      have hfix_pat' : ∀ t ∈ (later pat (subset_genericExtension P hJ₁.one_mem)).P,
+      have hfix_pat' : ∀ t ∈ (pat.over (subset_genericExtension P hJ₁.one_mem)).P,
           t ∈ genericSubmodel P K G₁ → bJ.map t = t := fun t ht htK ↦
         bridge_simple bJ htK (simple_up (subset_genericExtension P hJ₁.one_mem) h1_eq h2_eq
           (hpat_simple t ht))
@@ -206,12 +206,12 @@ theorem equiv_step_present {W : CTM.{u}} {θ K : ZFSet.{u}}
         (mem_genericSubmodel_iff P hJ₁.one_mem).mpr ⟨τ, hτK, hτN, rfl⟩
       have hpat_P_eq := congrArg ForcingPoset.P hpat_eq
       have hx_mem : val G₁ τ ∈
-          (marking (later pat (subset_genericExtension P hJ₁.one_mem))).P := by
+          (marking (pat.over (subset_genericExtension P hJ₁.one_mem))).P := by
         have h1 := (truth_mem hJ₁ (b.source.inside hτK) R.Q_P_mem hτN R.Q_P_name).mpr
           ⟨c, hcJ, hcF⟩
         rwa [← R.eval_P hJ₁, hpat_P_eq] at h1
       have hmx_mem : bJ.map (val G₁ τ) ∈
-          (marking (later pat (subset_genericExtension P hJ₁.one_mem))).P := by
+          (marking (pat.over (subset_genericExtension P hJ₁.one_mem))).P := by
         have h1 := (truth_mem hJ₁ (b.target.mem_V (b.image hτK)) R.Q_P_mem hmτN R.Q_P_name).mpr
           ⟨b.map c, hmcJ, hmcF⟩
         rw [← R.eval_P hJ₁, hpat_P_eq] at h1; rwa [hval_bJ]

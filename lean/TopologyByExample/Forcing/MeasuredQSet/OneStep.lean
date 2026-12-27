@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Limit
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
+public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.TestSystems.Names
 
 /-!
@@ -45,7 +47,7 @@ theorem exists_keepsAtR (h : Setting D V.carrier T Y H θ N l) (hfix : ∀ i, D.
     (hRN : rates ∈ N) (hON : O ∈ N) (hJN : J ∈ N)
     (hJ : MergesR (valueTests V.carrier y W δ) rates O J)
     (hg : GoodR (valueTests V.carrier y W δ) rates N)
-    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) grid
+    (hΓ : RandomGuess.Table (D.poset h.sub h.T_mem h.Y_mem) natPairs
       (valueTests V.carrier y W δ).A Λ Γ) (hΓN : Γ ∈ N) (hR : Rated rates Λ) (hr : r ∈ N)
     (hi : InterpretsR (valueTests V.carrier y W δ) rates (D.poset h.sub h.T_mem h.Y_mem) Γ c r g)
     (hf : ∀ e < c, (valueTests V.carrier y W δ).Free g e (n e)) :
@@ -97,9 +99,9 @@ theorem exists_keepsAtR (h : Setting D V.carrier T Y H θ N l) (hfix : ∀ i, D.
   obtain ⟨ts, hts, rfl⟩ := (mem_combRow (P := P) hcs).mp hx
   have hb := hdec u m (comb ts) hvq (.inr ⟨hmj, hvs, hx⟩)
   have he' : ts[e]? = some (ts[e]'(hts.1 ▸ he)) := List.getElem?_eq_getElem _
-  have h1 := hΓ.down (hle.mpr ⟨hct, hcs, fun z hz ↦ mem_cone.mpr
-    ⟨hqs ((hle.mp htq).2.2 (mem_cone.mp hz).1), (mem_cone.mp hz).2⟩⟩) (hts.2 e _ he')
-  have h2 := hΓ.down ((hle.mpr ⟨hct, htC, cone_sub⟩).trans htp) ha
+  have h1 := hΓ.down (hle.mpr ⟨hct, hcs, fun z hz ↦ mem_subtreeAt.mpr
+    ⟨hqs ((hle.mp htq).2.2 (mem_subtreeAt.mp hz).1), (mem_subtreeAt.mp hz).2⟩⟩) (hts.2 e _ he')
+  have h2 := hΓ.down ((hle.mpr ⟨hct, htC, subtreeAt_subset⟩).trans htp) ha
   obtain rfl := encode_injective (zfNat_injective (hΓ.unique h2 h1))
   have hm := List.mem_of_getElem? he'
   exact fun h ↦ hb (h.mono (fun z hz ↦ List.mem_flatMap.mpr ⟨_, hm, hz⟩)

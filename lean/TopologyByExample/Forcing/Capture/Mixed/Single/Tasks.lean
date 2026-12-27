@@ -59,7 +59,7 @@ def request (η : ℕ → ZFSet.{u}) (n : ℕ) (y : ZFSet.{u}) :=
 /-- The requests only use parameters in the smaller universe. -/
 theorem request_internal (h : w.Duties K η) : w.InternalTask (w.request η) := by
   obtain ⟨F, hf, -, -, he⟩ := h.list.graph
-  let U := later (Λ.pat w.hi) w.ground
+  let U := ForcingPoset.over (Λ.pat w.hi) w.ground
   let R (k y : ZFSet.{u}) := ∃ Z ∈ w.world.carrier, ∃ t ∈ U.P, apply F k = ZFSet.pair Z t ∧
     ∃ v ∈ U.P, ZFSet.pair y v ∈ Z ∧ U.Compat t v
   refine ⟨R, ?_, fun n y _ ↦ ?_⟩

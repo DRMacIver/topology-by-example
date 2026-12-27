@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Steps.Branch.High
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Accurate
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Safe
+public import TopologyByExample.Forcing.Model.Sections
 
 /-!
 # Absoluteness of the tree forcing and of the slot tests
@@ -49,9 +50,9 @@ theorem old_region (L : Levels V Ω π) (hr : R ∈ regions W Ω π) : R ∈ V :
   have L' := (levels_iff h L.mem).mpr L
   obtain ⟨hR, -, α, ha, -, hf⟩ := (mem_regions L'.indices).mp hr
   have haV := trans L.indices ha
-  have hs : sectionAt R α ∈ powersetIn W ZFSet.omega :=
+  have hs : natSection R α ∈ powersetIn W ZFSet.omega :=
     (mem_powersetIn omega_mem).mpr
-      ⟨section_mem hR (h.sub haV), fun _ he ↦ (mem_section.mp he).1⟩
+      ⟨natSection_mem hR (h.sub haV), fun _ he ↦ (mem_natSection.mp he).1⟩
   rw [h.reals] at hs
   rw [← expand L' hr ha hf]
   exact above_mem L.indices L.mem haV ((mem_powersetIn omega_mem).mp hs).1
