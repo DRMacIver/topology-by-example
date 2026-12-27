@@ -30,7 +30,7 @@ captured in an uncountable set.
 Under [Martin’s axiom at $\aleph_1$](../../axioms/martins-axiom-aleph-one.md)
 and [$\mathfrak c=\aleph_2$](../../axioms/continuum-aleph-two.md)
 such a fan is obtained by
-[successive thinning](../../theorems/transversal-fan-martin.md).
+[successive thinning](../../theorems/transversal-fan-martin-thinning.md).
 
 ## Description
 
