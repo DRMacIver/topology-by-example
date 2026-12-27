@@ -3194,8 +3194,13 @@ the extra cardinal bounds.
 
 | Coarse | Fine | Overlap | Combined |
 | ---: | ---: | ---: | ---: |
-| 12,376,358,912 | 12,631,166,976 | 11,317,250,048 | 13,690,275,840 |
+| 12,376,358,912 | 13,975,033,856 | 12,320,079,872 | 14,031,312,896 |
 | 19,353,612,288 | 22,350,151,168 | 19,319,696,128 | 22,384,067,328 |
+
+The [cardinality of an open extension](../../content/theorems/open-extension-cardinality-2-to-c.md)
+settles the strict bound $|X| < 2^{\mathfrak c}$ for seven more inputs.
+This adds 341,037,056 outputs to the first calculation after subtracting
+the overlap. The second calculation omits the strict bound and is unchanged.
 
 The [101-coordinate calculation](covers/orbit101.json) now compresses
 546 inputs to 515 distinct terms. In the split by the H-space property,
