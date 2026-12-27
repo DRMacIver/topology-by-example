@@ -32,7 +32,7 @@ variable {X N : Type*} [TopologicalSpace X] [TopologicalSpace N]
 namespace CocountableExtension
 
 /-- The original space and the new clopen copies in a co-countable extension. -/
-theorem clopenCopies : CocountableCopies (base : X → CocountableExtension X N) copy where
+theorem clopenCopies : CocountableCopyFamily (base : X → CocountableExtension X N) copy where
   base := isClosedEmbedding_base
   opened := isOpenEmbedding_copy
   closed := isClosedEmbedding_copy
@@ -82,7 +82,7 @@ end CocountableExtension
 namespace PrivateCocountableExtension
 
 /-- The original space and the new clopen copies in a private co-countable extension. -/
-theorem clopenCopies : CocountableCopies (base : X → PrivateCocountableExtension X N) copy where
+theorem clopenCopies : CocountableCopyFamily (base : X → PrivateCocountableExtension X N) copy where
   base := isClosedEmbedding_base
   opened := isOpenEmbedding_copy
   closed := isClosedEmbedding_copy

@@ -30,7 +30,7 @@ variable {X N Y ι : Type*} [TopologicalSpace X] [TopologicalSpace N] [Topologic
 
 /-- A closed copy of the original space and disjoint clopen copies of a second
 space. Every Gδ meeting the first space contains a whole clopen copy. -/
-structure CocountableCopies (b : X → Y) (f : ι → N → Y) : Prop where
+structure CocountableCopyFamily (b : X → Y) (f : ι → N → Y) : Prop where
   /-- The original space is a closed subspace. -/
   base : IsClosedEmbedding b
   /-- Each new copy is an open subspace. -/
@@ -46,7 +46,7 @@ structure CocountableCopies (b : X → Y) (f : ι → N → Y) : Prop where
   /-- Countable intersections of neighbourhoods contain a whole new copy. -/
   whole : ∀ G : Set Y, IsGδ G → ∀ x, b x ∈ G → ∃ i, ∀ n, f i n ∈ G
 
-namespace CocountableCopies
+namespace CocountableCopyFamily
 
 variable {b : X → Y} {f : ι → N → Y}
 
@@ -54,7 +54,7 @@ variable {b : X → Y} {f : ι → N → Y}
 def repeatSet (f : ι → N → Y) (A : Set N) : Set Y := ⋃ i, f i '' A
 
 /-- The repeated set has the original subset as its trace in each new copy. -/
-theorem trace (h : CocountableCopies b f) (i : ι) (A : Set N) :
+theorem trace (h : CocountableCopyFamily b f) (i : ι) (A : Set N) :
     f i ⁻¹' repeatSet f A = A := by
   ext n
   constructor
@@ -65,14 +65,14 @@ theorem trace (h : CocountableCopies b f) (i : ι) (A : Set N) :
   exact fun hn ↦ mem_iUnion.mpr ⟨i, n, hn, rfl⟩
 
 /-- A repeated set misses every original point. -/
-theorem outside (h : CocountableCopies b f) (A : Set N) (x : X) :
+theorem outside (h : CocountableCopyFamily b f) (A : Set N) (x : X) :
     b x ∉ repeatSet f A := by
   intro hx
   obtain ⟨i, n, _, he⟩ := mem_iUnion.mp hx
   exact h.apart x i n he.symm
 
 /-- Disjoint subsets remain disjoint when repeated. -/
-theorem repeat_disjoint (h : CocountableCopies b f) {A B : Set N} (hd : Disjoint A B) :
+theorem repeat_disjoint (h : CocountableCopyFamily b f) {A B : Set N} (hd : Disjoint A B) :
     Disjoint (repeatSet f A) (repeatSet f B) := by
   refine disjoint_left.mpr fun y hy hz ↦ ?_
   obtain ⟨i, n, hn, rfl⟩ := mem_iUnion.mp hy
@@ -83,7 +83,7 @@ theorem repeat_disjoint (h : CocountableCopies b f) {A B : Set N} (hd : Disjoint
 variable [Nonempty N]
 
 /-- Every nonempty open set meets at least one new copy. -/
-theorem meets (h : CocountableCopies b f) {U : Set Y} (hu : IsOpen U) (hn : U.Nonempty) :
+theorem meets (h : CocountableCopyFamily b f) {U : Set Y} (hu : IsOpen U) (hn : U.Nonempty) :
     ∃ i, (f i ⁻¹' U).Nonempty := by
   obtain ⟨y, hy⟩ := hn
   rcases h.cover y with ⟨x, rfl⟩ | ⟨i, n, rfl⟩
@@ -92,7 +92,7 @@ theorem meets (h : CocountableCopies b f) {U : Set Y} (hu : IsOpen U) (hn : U.No
   exact ⟨i, n, hy⟩
 
 /-- The new copies detect density. -/
-theorem dense (h : CocountableCopies b f) {A : Set Y} (hd : ∀ i, Dense (f i ⁻¹' A)) :
+theorem dense (h : CocountableCopyFamily b f) {A : Set Y} (hd : ∀ i, Dense (f i ⁻¹' A)) :
     Dense A := by
   refine dense_iff_inter_open.mpr fun U hu hn ↦ ?_
   obtain ⟨i, hi⟩ := h.meets hu hn
@@ -101,7 +101,7 @@ theorem dense (h : CocountableCopies b f) {A : Set Y} (hd : ∀ i, Dense (f i �
   exact ⟨f i n, hn, hm⟩
 
 /-- The complement of the original space is dense. -/
-theorem dense_compl (h : CocountableCopies b f) : Dense (range b)ᶜ := by
+theorem dense_compl (h : CocountableCopyFamily b f) : Dense (range b)ᶜ := by
   apply h.dense
   intro i
   refine dense_univ.mono ?_
@@ -109,12 +109,12 @@ theorem dense_compl (h : CocountableCopies b f) : Dense (range b)ᶜ := by
   exact h.apart x i n he
 
 /-- Repeating a dense subset gives a dense subset of the extension. -/
-theorem repeat_dense (h : CocountableCopies b f) {A : Set N} (ha : Dense A) :
+theorem repeat_dense (h : CocountableCopyFamily b f) {A : Set N} (ha : Dense A) :
     Dense (repeatSet f A) :=
   h.dense fun i ↦ by rwa [h.trace]
 
 /-- Repeating a nowhere dense subset gives a nowhere dense subset of the extension. -/
-theorem repeat_nowhereDense (h : CocountableCopies b f) {A : Set N} (ha : IsNowhereDense A) :
+theorem repeat_nowhereDense (h : CocountableCopyFamily b f) {A : Set N} (ha : IsNowhereDense A) :
     IsNowhereDense (repeatSet f A) := by
   change interior _ = ∅
   by_contra hn
@@ -129,11 +129,11 @@ variable [Nonempty X]
 
 omit [Nonempty N] in
 /-- When the original space is nonempty there is at least one copy. -/
-theorem inhabited (h : CocountableCopies b f) : Nonempty ι :=
+theorem inhabited (h : CocountableCopyFamily b f) : Nonempty ι :=
   ⟨(h.whole univ isOpen_univ.isGδ (Classical.arbitrary X) trivial).choose⟩
 
 /-- Isolated points are dense exactly when they are dense in a new copy. -/
-theorem denseIsolated_iff (h : CocountableCopies b f) :
+theorem denseIsolated_iff (h : CocountableCopyFamily b f) :
     DenseIsolatedPoints Y ↔ DenseIsolatedPoints N := by
   refine ⟨DenseIsolatedPoints.of_isOpenEmbedding (h.opened h.inhabited.some), fun hd ↦ ?_⟩
   apply h.dense
@@ -145,13 +145,13 @@ theorem denseIsolated_iff (h : CocountableCopies b f) :
   exact (h.opened i).isOpenMap _ hn
 
 /-- Resolvability agrees with resolvability of a new copy. -/
-theorem resolvable_iff (h : CocountableCopies b f) : ResolvableSpace Y ↔ ResolvableSpace N := by
+theorem resolvable_iff (h : CocountableCopyFamily b f) : ResolvableSpace Y ↔ ResolvableSpace N := by
   refine ⟨ResolvableSpace.of_isOpenMap (h.opened h.inhabited.some).isOpenMap, ?_⟩
   rintro ⟨A, B, ha, hb, hd⟩
   exact ⟨_, _, h.repeat_dense ha, h.repeat_dense hb, h.repeat_disjoint hd⟩
 
 /-- The half separation axiom requires T₁ at the original points. -/
-theorem tHalf_iff (h : CocountableCopies b f) : THalfSpace Y ↔ T1Space X ∧ THalfSpace N := by
+theorem tHalf_iff (h : CocountableCopyFamily b f) : THalfSpace Y ↔ T1Space X ∧ THalfSpace N := by
   constructor
   · intro ht
     have ho := h.opened h.inhabited.some
@@ -169,7 +169,7 @@ theorem tHalf_iff (h : CocountableCopies b f) : THalfSpace Y ↔ T1Space X ∧ T
 
 /-- The nodec condition amounts to a discrete original space and new copies
 with the partition topology. -/
-theorem nodec_iff (h : CocountableCopies b f) :
+theorem nodec_iff (h : CocountableCopyFamily b f) :
     NodecSpace Y ↔ DiscreteTopology X ∧ PartitionTopologySpace N := by
   constructor
   · intro hn
@@ -195,7 +195,7 @@ theorem nodec_iff (h : CocountableCopies b f) :
   rwa [image_preimage_eq_of_subset hs] at hc
 
 /-- Both constituent spaces must be discrete for submaximality. -/
-theorem submaximal_iff (h : CocountableCopies b f) :
+theorem submaximal_iff (h : CocountableCopyFamily b f) :
     SubmaximalSpace Y ↔ DiscreteTopology X ∧ DiscreteTopology N := by
   constructor
   · intro hs
@@ -210,6 +210,6 @@ theorem submaximal_iff (h : CocountableCopies b f) :
   rw [← image_singleton]
   exact (h.opened i).isOpenMap _ (isOpen_discrete _)
 
-end CocountableCopies
+end CocountableCopyFamily
 
 end TopologyByExample

@@ -24,13 +24,13 @@ public section
 
 open Set Topology
 
-namespace TopologyByExample.CocountableCopies
+namespace TopologyByExample.CocountableCopyFamily
 
 variable {X N Y ι : Type*} [TopologicalSpace X] [TopologicalSpace N] [TopologicalSpace Y]
 variable {b : X → Y} {f : ι → N → Y}
 
 /-- Repeat a Gδ set in every copy, using the same sequence of open sets in all copies. -/
-theorem repeat_isGδ (h : CocountableCopies b f) {A : Set N} (ha : IsGδ A) :
+theorem repeat_isGδ (h : CocountableCopyFamily b f) {A : Set N} (ha : IsGδ A) :
     IsGδ (repeatSet f A) := by
   obtain ⟨U, hu, rfl⟩ := ha.eq_iInter_nat
   have he : repeatSet f (⋂ n, U n) = ⋂ n, repeatSet f (U n) := by
@@ -46,7 +46,7 @@ theorem repeat_isGδ (h : CocountableCopies b f) {A : Set N} (ha : IsGδ A) :
 variable [Nonempty N] [Nonempty X]
 
 /-- The almost P condition agrees with that of any one of the copies. -/
-theorem almostP_iff (h : CocountableCopies b f) : AlmostPSpace Y ↔ AlmostPSpace N := by
+theorem almostP_iff (h : CocountableCopyFamily b f) : AlmostPSpace Y ↔ AlmostPSpace N := by
   refine ⟨AlmostPSpace.of_isOpenEmbedding (h.opened h.inhabited.some), ?_⟩
   rintro hp G hg ⟨y, hy⟩
   rcases h.cover y with ⟨x, rfl⟩ | ⟨i, z, rfl⟩
@@ -56,7 +56,7 @@ theorem almostP_iff (h : CocountableCopies b f) : AlmostPSpace Y ↔ AlmostPSpac
   exact hp.interior_of_mem_image (h.opened i).continuous (h.opened i).isOpenMap hg hy
 
 /-- Volterra is detected on a single copy. -/
-theorem volterra_iff (h : CocountableCopies b f) : VolterraSpace Y ↔ VolterraSpace N := by
+theorem volterra_iff (h : CocountableCopyFamily b f) : VolterraSpace Y ↔ VolterraSpace N := by
   refine ⟨VolterraSpace.of_isOpenEmbedding (h.opened h.inhabited.some), ?_⟩
   intro hv A B da ga db gb
   apply h.dense
@@ -66,7 +66,7 @@ theorem volterra_iff (h : CocountableCopies b f) : VolterraSpace Y ↔ VolterraS
     (db.preimage ho.isOpenMap) (gb.preimage ho.continuous)
 
 /-- Weakly Volterra is detected on a single copy. -/
-theorem weaklyVolterra_iff (h : CocountableCopies b f) :
+theorem weaklyVolterra_iff (h : CocountableCopyFamily b f) :
     WeaklyVolterraSpace Y ↔ WeaklyVolterraSpace N := by
   have ho := h.opened h.inhabited.some
   refine ⟨?_, WeaklyVolterraSpace.map ho.continuous ho.isOpenMap⟩
@@ -78,7 +78,7 @@ theorem weaklyVolterra_iff (h : CocountableCopies b f) :
     (h.repeat_isGδ gb)).ne_empty (disjoint_iff_inter_eq_empty.mp hd)
 
 /-- No sigma-locally finite π-base is possible. -/
-theorem no_piBase (h : CocountableCopies b f) : ¬ SigmaLocallyFinitePiBase Y := by
+theorem no_piBase (h : CocountableCopyFamily b f) : ¬ SigmaLocallyFinitePiBase Y := by
   intro hp
   let x := Classical.arbitrary X
   have he : (interior (saturation ({b x} : Set Y))).Nonempty := by
@@ -95,4 +95,4 @@ theorem no_piBase (h : CocountableCopies b f) : ¬ SigmaLocallyFinitePiBase Y :=
   exact hn' _ ⟨(h.closed i).isClosed_range.isOpen_compl,
     singleton_subset_iff.mpr hx⟩ (mem_range_self _)
 
-end TopologyByExample.CocountableCopies
+end TopologyByExample.CocountableCopyFamily
