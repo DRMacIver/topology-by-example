@@ -50,7 +50,7 @@ theorem exists_isListing {H : ZFSet.{u}} (hH : H ∈ K) : ∃ W ∈ K, IsListing
   let I := ZFSet.sep (fun D ↦ D ≠ ∅ ∧ HasInjectionIn K D (aleph2In K)) H
   have h0 := empty_mem K
   have hI : I ∈ K := sep_mem_of_definable
-    (by zfdef [PartitionForcing.definable_hasInjectionIn (V := K)]) hH
+    (by zfdef [definable_hasInjectionIn (V := K)]) hH
   obtain ⟨W, hW, hWf, hWE⟩ := exists_selector_of_definable (P := IsList K) hI (powersetIn_mem hU)
     (by unfold IsList; zfdef) fun D hD ↦ by
     obtain ⟨hDH, hD0, hDi⟩ := ZFSet.mem_sep.mp hD

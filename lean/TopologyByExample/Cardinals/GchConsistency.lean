@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Cardinals.GchBaseConsistency
 public import TopologyByExample.Cardinals.GchSpaces
+public import TopologyByExample.Forcing.Ambient.Tree
 public import TopologyByExample.Forcing.LeftSeparated.Amalgamation
 public import TopologyByExample.Forcing.LeftSeparated.Blocks
 public import TopologyByExample.Forcing.LeftSeparated.Cellularity
@@ -24,7 +25,6 @@ public import TopologyByExample.Forcing.LeftSeparated.Poset
 public import TopologyByExample.Forcing.LeftSeparated.Principles
 public import TopologyByExample.Forcing.LeftSeparated.Reflection
 public import TopologyByExample.Forcing.LeftSeparated.Sentences
-public import TopologyByExample.Forcing.Preservation.GCHAleph2CC
 import Mathlib.Tactic.TypeStar
 
 /-!

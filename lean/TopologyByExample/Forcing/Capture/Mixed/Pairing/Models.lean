@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Layout
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Rules
-import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 
 /-!
 # Isomorphic models with separated indices
@@ -30,7 +29,6 @@ namespace TopologyByExample.Forcing.CapturePairing
 
 open TransitiveModel PPointLimit TreePoset
 open CaptureCuts CaptureThreads CaptureMixed
-open Elementary (sUnion_insert_self)
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {M : CTM.{u}}
   {K N X : ZFSet.{u}} {h i j k u x y z θ : ZFSet.{u}}

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Cardinals.CountablePowers
-import TopologyByExample.Forcing.Combinatorics.ClubIntersections
+import TopologyByExample.Forcing.Cardinals.AlephOne
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

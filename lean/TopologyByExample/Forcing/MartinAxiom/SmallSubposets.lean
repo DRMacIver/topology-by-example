@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.Poset.Inclusion
-import TopologyByExample.Forcing.Cardinals.AlephOneUnions
-import TopologyByExample.Forcing.Cardinals.CountableUnions
+import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
+import TopologyByExample.Forcing.Cardinals.Unions
 import TopologyByExample.Forcing.Cardinals.Hessenberg
 import TopologyByExample.Forcing.PPoint.Recursion
 

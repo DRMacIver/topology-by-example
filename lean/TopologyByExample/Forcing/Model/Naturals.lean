@@ -52,6 +52,11 @@ theorem rank_zfNat (n : ℕ) : (zfNat.{u} n).rank = (n : Ordinal.{u}) := by
 theorem zfNat_mem_omega (n : ℕ) : zfNat.{u} n ∈ ZFSet.omega :=
   mem_omega_iff.mpr ⟨n, rfl⟩
 
+/-- The natural numbers belong to every transitive model. -/
+theorem TransitiveModel.zfNat_mem {M : Set ZFSet.{u}} [TransitiveModel M] (n : ℕ) :
+    zfNat.{u} n ∈ M :=
+  trans omega_mem (zfNat_mem_omega n)
+
 theorem zfNat_mem_iff {m n : ℕ} : zfNat.{u} m ∈ zfNat.{u} n ↔ m < n := by
   rw [zfNat_eq_toZFSet, zfNat_eq_toZFSet, Ordinal.toZFSet_mem_toZFSet_iff, Nat.cast_lt]
 
@@ -71,6 +76,19 @@ theorem zfNat_injective : Function.Injective (zfNat.{u}) := by
   have := congrArg ZFSet.rank h
   rw [rank_zfNat, rank_zfNat] at this
   exact Nat.cast_injective this
+
+/-- The map `x ↦ x ∪ {x}` is injective. -/
+theorem insert_self_inj {x y : ZFSet.{u}} (h : insert x x = insert y y) : x = y :=
+  (ZFSet.mem_insert_iff.mp (h ▸ ZFSet.mem_insert x x)).elim id fun h1 ↦
+    (ZFSet.mem_insert_iff.mp (h.symm ▸ ZFSet.mem_insert y y)).elim Eq.symm fun h2 ↦
+      (ZFSet.mem_asymm h1 h2).elim
+
+/-- A natural number has finitely many members. -/
+theorem finite_zfNat (n : ℕ) : {x | x ∈ zfNat.{u} n}.Finite := by
+  induction n with
+  | zero => simp [zfNat]
+  | succ n ih =>
+    exact (ih.insert (zfNat n)).subset fun x hx ↦ ZFSet.mem_insert_iff.mp hx
 
 /-- `ZFSet.omega` is a limit ordinal. -/
 theorem isLimitOrdinal_omega : IsLimitOrdinal ZFSet.omega.{u} :=
@@ -117,5 +135,11 @@ theorem exists_omega_bound_finite {T : Set ZFSet.{u}} (hT : T.Finite)
     (h : ∀ x ∈ T, x ∈ ZFSet.omega) : ∃ m ∈ ZFSet.omega, ∀ x ∈ T, x ∈ m :=
   exists_bound_finite isOrdinal_omega ZFSet.omega_zero
     (fun _ hγ ↦ ⟨_, ZFSet.omega_succ hγ, ZFSet.mem_insert _ _⟩) hT h
+
+/-- Every element of `zfNat 2` is either `∅` or `zfNat 1`. -/
+theorem mem_zfNat_two_iff {b : ZFSet.{u}} : b ∈ zfNat.{u} 2 ↔ b = ∅ ∨ b = zfNat.{u} 1 := by
+  change b ∈ insert (zfNat.{u} 1) (insert (∅ : ZFSet.{u}) ∅) ↔ _
+  simp only [ZFSet.mem_insert_iff, ZFSet.notMem_empty, or_false]
+  exact or_comm
 
 end TopologyByExample.Forcing

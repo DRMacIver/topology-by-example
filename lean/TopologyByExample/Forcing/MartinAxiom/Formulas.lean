@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Combinatorics.Pseudointersection
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.Poset.Basic
 public import TopologyByExample.Forcing.Sentences.Blocks
 

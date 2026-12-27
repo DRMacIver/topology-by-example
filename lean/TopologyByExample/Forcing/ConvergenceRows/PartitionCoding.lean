@@ -235,7 +235,7 @@ theorem Partitions.exists_recoding (h : Partitions N R T) :
     apply_eq_of_mem (isFunction_of_isFunc hZf) hab ▸ hZe a (ZFSet.pair_mem_prod.mp (hZf.1 hab)).1
   have hfol : Definable2 N (Follows T Z) := by unfold Follows; zfdef
   -- the pieces which contain a branch following this function
-  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (N := N) hT
+  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (M := N) hT
     (hasInjectionIn_trans hT hB omega_mem (hasInjectionIn_of_subset hT hTs.2.1)
       isCountableIn_rndBinSeqs)
     (R := fun u δ ↦ ∃ g ∈ funsIn N ZFSet.omega T, Follows T Z u g ∧ ∀ i ∈ aleph1In N,

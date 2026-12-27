@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.Iteration.SequenceNames
 public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.Combinatorics.AxiomsCardinal
 import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 import TopologyByExample.Forcing.Proper.AlephTwoChain

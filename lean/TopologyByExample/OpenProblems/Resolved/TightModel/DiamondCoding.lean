@@ -47,7 +47,7 @@ theorem approach_iff {o : Ordinal.{0}} {a : o.ToType} :
   constructor
   · rintro ⟨f, hf, hff, h⟩
     obtain ⟨u, rfl⟩ := ((c.maps d).mem_iff f).mp
-      ((mem_funsIn (mem_univ _) (mem_univ _)).mpr ⟨hf, hff⟩)
+      ((TransitiveModel.mem_funsIn (mem_univ _) (mem_univ _)).mpr ⟨hf, hff⟩)
     refine ⟨u, fun b hb ↦ ?_⟩
     obtain ⟨n, hn, y, -, he, hy⟩ := h _ (toZFSetOrderIso_mem_iff.mpr hb)
     obtain ⟨i, rfl⟩ := (c.mem_iff n).mp hn

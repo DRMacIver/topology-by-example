@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Book
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.ChainCondition
 import TopologyByExample.Forcing.Boolean.Product.Extension
 import TopologyByExample.Forcing.SouslinPair.Coherent
@@ -51,12 +50,6 @@ theorem prodPoset_snd_generic {H : Set ZFSet.{u}} (hH : IsGeneric (prodPoset P T
   Product.second_projection (P := P) (Q := T) hH hK hKH
 
 end Product
-
-/-- If the product of a ccc poset with `T` is ccc, then `T` is ccc in the extensions. -/
-theorem lift_hasCCC_of_prod {P T : ForcingPoset M.carrier} (hP : HasCCC M.carrier P)
-    (h : HasCCC M.carrier (prodPoset P T)) {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
-    HasCCC (M.extend P hK).carrier (T.lift (subset_genericExtension _ hK.one_mem)) :=
-  fun A hA h' ↦ thinIn_of_prod_hasCCC hP (prod_hasCCC_comm h) hK A hA h'.1 h'.2
 
 section Iteration
 

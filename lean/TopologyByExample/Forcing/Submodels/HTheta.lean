@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 public import TopologyByExample.Forcing.Cardinals.Powerset
 public import TopologyByExample.Forcing.Cardinals.Regular

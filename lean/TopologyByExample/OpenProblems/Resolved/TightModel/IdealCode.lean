@@ -50,7 +50,7 @@ theorem directed_iff {J : Set (Set X)} :
     exact pair_apply_mem (isFunction_of_isFunc hfun) ((dom_eq_of_isFunc hfun).symm ▸ t.mem n)
   intro h F hF hfun
   obtain ⟨g, rfl⟩ := ((t.maps d).mem_iff F).mp
-    ((mem_funsIn (mem_univ _) (mem_univ _)).mpr ⟨hF, hfun⟩)
+    ((TransitiveModel.mem_funsIn (mem_univ _) (mem_univ _)).mpr ⟨hF, hfun⟩)
   obtain ⟨B, hb, h⟩ := h (fun n ↦ (g n).val) fun n ↦ (g n).property
   refine ⟨_, c.pow.enc_mem.mpr hb, fun x hx A _ he ↦ ?_⟩
   obtain ⟨n, rfl⟩ := (t.mem_iff _).mp hx

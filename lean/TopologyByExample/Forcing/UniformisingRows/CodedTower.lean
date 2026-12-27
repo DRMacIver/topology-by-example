@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Extension.ProductComm
 public import TopologyByExample.Forcing.NSVTower.Sentence
 public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Principles.MartinTower
-public import TopologyByExample.Forcing.Souslin.ProductCCC
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.NSVTower.Extension

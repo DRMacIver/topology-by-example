@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Combinatorics.AxiomsReals
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Combinatorics.BoundingNumber
+public import TopologyByExample.Forcing.Model.PairingNaturals
 public import TopologyByExample.Forcing.MartinAxiom.Approximation
-import TopologyByExample.Forcing.Cardinals.CountableUnions
+import TopologyByExample.Forcing.Cardinals.Unions
 
 /-!
 # Martin's axiom and the bounding number

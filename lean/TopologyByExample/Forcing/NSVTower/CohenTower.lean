@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cohen.Poset
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.NSVTower.Definitions
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cohen.Inclusion

@@ -10,10 +10,9 @@ public import TopologyByExample.Forcing.Cardinals.SplittingTower
 public import TopologyByExample.Forcing.Cardinals.TowerLength
 public import TopologyByExample.Forcing.Cardinals.UnderCH
 public import TopologyByExample.Forcing.Cohen.BoundingNumber
-public import TopologyByExample.Forcing.Cohen.Precaliber
 public import TopologyByExample.Forcing.Cohen.Profiles
 public import TopologyByExample.Forcing.Cohen.SplittingNumber
-public import TopologyByExample.Forcing.Logic.CountableModels
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets

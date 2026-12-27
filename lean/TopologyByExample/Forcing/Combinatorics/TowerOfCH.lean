@@ -5,31 +5,32 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Combinatorics.AxiomsReals
-public import TopologyByExample.Forcing.Combinatorics.Club
+public import TopologyByExample.Forcing.Combinatorics.InfiniteSets
+import TopologyByExample.Forcing.Combinatorics.BoundingNumber
 import TopologyByExample.Forcing.PPoint.Recursion
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Towers of length `ω₁`
 
+* `not_isCountableIn_of_isTowerIn`: no tower has countable length, since a countable sequence which
+  decreases modulo finite sets has an infinite pseudointersection.
 * `exists_thin_subset`: an infinite subset of `ω` has an infinite subset whose gaps are longer than
   a given function requires.
-* `exists_disjoint_infinite_split`: an infinite subset of `ω` contains two disjoint infinite sets.
 * `boundingNumberEqAleph1In_implies_towerNumberEqAleph1In`: if a transitive model has an unbounded
   family of `ℵ₁` functions, it has a tower of length `ω₁`.
 * `chIn_implies_towerNumberEqAleph1In`: this holds under the continuum hypothesis.
 
-The tower is built by recursion. No tower has countable length, so the sets chosen so far have an
-infinite pseudo-intersection. A subset of it with long gaps is chosen for the next function of the
-unbounded family. If the infinite set `S` were almost contained in all sets of the tower, the
-function which maps `n` to the second member of `S` above `n` would bound the family.
+The tower is built by recursion. The sets chosen so far have an infinite pseudointersection. A
+subset of it with long gaps is chosen for the next function of the unbounded family. If the infinite
+set `S` were almost contained in all sets of the tower, the function which maps `n` to the second
+member of `S` above `n` would bound the family.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
 -/
 
-@[expose] public noncomputable section
+public section
 
 universe u
 
@@ -39,24 +40,26 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- Maximum of two natural numbers in `ZFSet.omega`. -/
-theorem omega_max {N₀ N₁ : ZFSet.{u}} (hN₀ : N₀ ∈ ZFSet.omega) (hN₁ : N₁ ∈ ZFSet.omega) :
-    ∃ N ∈ ZFSet.omega, (∀ x ∈ ZFSet.omega, N ∈ x → N₀ ∈ x ∧ N₁ ∈ x) := by
-  rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_omega.mem hN₀)
-      (isOrdinal_omega.mem hN₁) with hlt | rfl | hgt
-  · exact ⟨N₁, hN₁, fun x hx hN₁x =>
-      ⟨(isOrdinal_omega.mem hx).isTransitive.mem_trans hlt hN₁x, hN₁x⟩⟩
-  · exact ⟨N₀, hN₀, fun _ _ h => ⟨h, h⟩⟩
-  · exact ⟨N₀, hN₀, fun x hx hN₀x =>
-      ⟨hN₀x, (isOrdinal_omega.mem hx).isTransitive.mem_trans hgt hN₀x⟩⟩
+/-- Every tower in `M` has uncountable length in `M`. -/
+theorem not_isCountableIn_of_isTowerIn {κ T : ZFSet.{u}} (hκM : κ ∈ M) (hTM : T ∈ M)
+    (hT : IsTowerIn M κ T) : ¬ IsCountableIn M κ := fun hc ↦ by
+  obtain ⟨ho, -, hi, hd, hmax⟩ := hT
+  obtain ⟨P, hP, hPi, hPd⟩ := exists_pseudointersection_of_decreasing hκM ho hc hTM hi
+    fun β hβ γ hγ ↦ (hd γ (ho.mem_trans hγ hβ) β hβ hγ).1
+  obtain ⟨α, hα, h⟩ := hmax P ((mem_powersetIn omega_mem).mpr ⟨hP, hPi.1⟩) hPi
+  exact h (hPd α hα)
 
-theorem almostSubset_trans {a b c : ZFSet.{u}} (ha : a ⊆ ZFSet.omega)
-    (hab : AlmostSubset a b) (hbc : AlmostSubset b c) : AlmostSubset a c := by
-  obtain ⟨N₀, hN₀, h0⟩ := hab
-  obtain ⟨N₁, hN₁, h1⟩ := hbc
-  obtain ⟨N, hN, hmax⟩ := omega_max hN₀ hN₁
-  exact ⟨N, hN, fun x hx hNx =>
-    h1 x (h0 x hx (hmax x (ha hx) hNx).1) (hmax x (ha hx) hNx).2⟩
+/-- Under `CH` every tower in `M` has length at least `𝔠`. -/
+theorem chIn_implies_towerNumberEqContinuumIn (hCH : CHIn M) : TowerNumberEqContinuumIn M := by
+  intro κ hκM hκOrd ⟨T, hTM, hT⟩
+  have hunc : ¬ IsCountableIn M κ := not_isCountableIn_of_isTowerIn hκM hTM hT
+  have h1sub : aleph1In M ⊆ κ := by
+    rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In (M := M)) hκOrd with hlt | rfl | hgt
+    · exact hκOrd.isTransitive _ hlt
+    · exact fun _ h => h
+    · exact (hunc (isCountableIn_of_mem_aleph1In hgt)).elim
+  exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem)
+    aleph1In_mem hκM hCH (hasInjectionIn_of_subset aleph1In_mem h1sub)
 
 /-- Each infinite subset of `ω` has an infinite subset `A` such that for `a < b` in `A` the values
 of a given function up to `a` are less than `b`. -/
@@ -143,28 +146,6 @@ theorem exists_thin_subset {S f : ZFSet.{u}} (hS : S ∈ M) (hSi : IsInfiniteSub
     · exact (ZFSet.mem_irrefl _ hab).elim
     · exact (ZFSet.mem_asymm hab (key hk h).1).elim
 
-/-- Every infinite subset of `ω` contains two disjoint infinite sets. -/
-theorem exists_disjoint_infinite_split {S : ZFSet.{u}} (hSM : S ∈ M)
-    (hSinf : IsInfiniteSubOmega S) :
-    ∃ S₀ ∈ M, ∃ S₁ ∈ M, S₀ ⊆ S ∧ S₁ ⊆ S ∧ S₀ ∩ S₁ = ∅ ∧
-      IsInfiniteSubOmega S₀ ∧ IsInfiniteSubOmega S₁ := by
-  have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  obtain ⟨f, hf, hff, hfS⟩ := exists_selector_of_definable (M := M) (I := ZFSet.omega)
-    (B := ZFSet.omega) (P := fun n v ↦ v ∈ S ∧ n ∈ v) hw hw (by zfdef) fun n hn ↦ by
-      obtain ⟨v, hv, h⟩ := hSinf.2 n hn
-      exact ⟨v, hSinf.1 hv, hv, h⟩
-  obtain ⟨A, hA, hAS, hAi, hAt⟩ := exists_thin_subset hSM hSinf (mem_omegaFunsIn.mpr ⟨hf, hff⟩)
-  refine ⟨A, hA, ZFSet.sep (fun n ↦ n ∉ A) S, sep_mem_of_definable (by zfdef) hSM, hAS,
-    ZFSet.sep_subset, ?_, hAi, fun n hn ↦ hSinf.1 (ZFSet.mem_sep.mp hn).1, fun N hN ↦ ?_⟩
-  · ext n
-    simp only [ZFSet.mem_inter, ZFSet.mem_sep, ZFSet.notMem_empty, iff_false]
-    exact fun h ↦ h.2.2 h.1
-  · obtain ⟨a, ha, hNa⟩ := hAi.2 N hN
-    have hv := apply_mem_codomain hff (hAi.1 ha)
-    obtain ⟨h1, h2⟩ := hfS a (hAi.1 ha)
-    exact ⟨_, ZFSet.mem_sep.mpr ⟨h1, fun h ↦ ZFSet.mem_irrefl _ (hAt a ha _ h h2 a (hAi.1 ha)
-      fun _ h ↦ h)⟩, (isOrdinal_omega.mem hv).isTransitive.mem_trans hNa h2⟩
-
 /-- **The tower number is at most the bounding number**, for the value `ℵ₁`: a model with an
 unbounded family of `ℵ₁` functions has a tower of length `ω₁`. -/
 theorem boundingNumberEqAleph1In_implies_towerNumberEqAleph1In
@@ -222,12 +203,10 @@ theorem boundingNumberEqAleph1In_implies_towerNumberEqAleph1In
         (hFs (apply_mem_codomain hef hα))
       refine hTR α hα ⟨y, hIm.mpr ⟨hy, hyi⟩, fun β hβ z _ hz ↦ ?_, hyt⟩
       obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hTf) (mem_restrict.mp hz).1
-      obtain ⟨N, hN, h⟩ := hPT β hβ
-      refine ⟨⟨N, hN, fun n hn hNn ↦ h n (h0 (hyP hn)) hNn⟩, fun ⟨N', hN', h'⟩ ↦ ?_⟩
-      obtain ⟨m, hm, hmax⟩ := omega_max hN hN'
-      obtain ⟨n, hn, hmn⟩ := hi1.2 m hm
-      obtain ⟨h2, h3⟩ := hmax n (hi1.1 hn) hmn
-      exact ZFSet.notMem_empty n (hd ▸ ZFSet.mem_inter.mpr ⟨hyP (h' n (h n (h1' hn) h2) h3), hn⟩)
+      have hP {Y : ZFSet.{u}} (hY : Y ⊆ P) (hi : IsInfiniteSubOmega Y) :
+          AlmostSubset Y (apply T β) := (AlmostSubset.of_subset hY).trans (hPT β hβ) hi.1
+      exact ⟨hP (hyP.trans h0) hyi, fun h ↦ hi1.not_almostSubset_of_inter hd
+        (((hP h1' hi1).trans h hi1.1).trans (.of_subset hyP) hi1.1) (.of_subset fun _ h ↦ h)⟩
   refine ⟨T, hT, isOrdinal_aleph1In, ⟨fun p hp ↦ ?_, hTf.2⟩, fun α hα ↦ (hTv hα).2,
     fun α hα β hβ hαβ ↦ (key β hβ).1 α hαβ _ (apply_mem_codomain hTf hα) (hTr hβ hαβ),
     fun S hS hSi ↦ ?_⟩

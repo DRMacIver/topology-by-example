@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.Forces.Truth
 import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Extension.Decisions
 
 /-!
 # Uncountable sets added by a countable poset

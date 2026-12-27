@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
-public import TopologyByExample.Forcing.Cardinals.PowersUnderCH
 public import TopologyByExample.Forcing.Combinatorics.ClosingChain
 public import TopologyByExample.Forcing.Definability.PureToDefinable
 public import TopologyByExample.Forcing.Poset.CompleteEmbedding
@@ -1090,7 +1089,7 @@ theorem exists_isomorphic_submodels_of_ch {M : Set ZFSet.{u}} [TransitiveModel M
   have hElOf : ∀ ξ (hξ : ξ ∈ aleph2In M), IsCountableElemSubmodel M (apply Nmap ξ) H ∧
       S₀ ⊆ apply Nmap ξ := fun ξ hξ => by
     rw [hNmapApp ξ hξ]
-    exact ⟨⟨skolemHull_mem_general hHM hRM (TransitiveModel.insert_mem (hTrans h2M hξ) hS₀M),
+    exact ⟨⟨skolemHull_mem hHM hRM (TransitiveModel.insert_mem (hTrans h2M hξ) hS₀M),
         hNmapApp ξ hξ ▸ hNCnt ξ hξ, skolemHull_subset_ambient,
         fun φ ρ hρ => skolemHull_realize_iff hWO φ ρ hρ⟩,
       fun x hx => skolemHull_subset_base (hBaseSub ξ hξ) (ZFSet.mem_insert_of_mem _ hx)⟩

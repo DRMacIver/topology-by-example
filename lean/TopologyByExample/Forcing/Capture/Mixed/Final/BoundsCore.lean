@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Final.CutEquiv
-import TopologyByExample.Forcing.Cardinals.InfiniteSets
 
 /-!
 # Sizes of the orders and of power sets in the three extensions

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Density
+import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Coding tests and branches by antichains

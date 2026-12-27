@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.RegularPowers
+public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Levels
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.HigherSouslin.Cardinals
 public import TopologyByExample.Forcing.HigherSouslin.GenericTree
@@ -170,7 +171,7 @@ theorem higherSouslinPoset_generic_isSouslin (M : CTM.{u})
     obtain ⟨_, γ, _, hvF⟩ := (mem_binSeqsLtIn hκpM hκpCard.1).mp (hCq.2.2.1 hvtq)
     rw [(dom_eq_of_isFunc hvF).symm.trans hdv] at hvF
     have hResF : ZFSet.IsFunc β (zfNat.{u} 2) (restrict v β) :=
-      isFunc_restrict_bin hvF ((hκpCard.1.mem hCq.1).isTransitive _ hβαq)
+      isFunc_restrict_of_subset hvF ((hκpCard.1.mem hCq.1).isTransitive _ hβαq)
     obtain ⟨_, δs, _, hsF⟩ := (mem_binSeqsLtIn hκpM hκpCard.1).mp (hCq.2.2.1 hsq)
     have hSubRes : s ⊆ restrict v β := fun z hz => by
       obtain ⟨x, hx, b, _, rfl⟩ := ZFSet.mem_prod.mp (hsF.1 hz)
@@ -178,10 +179,11 @@ theorem higherSouslinPoset_generic_isSouslin (M : CTM.{u})
     exact ⟨restrict v β, hMemT.mpr ⟨αq, tq, hqG, hResMem⟩, dom_eq_of_isFunc hResF, hSubRes⟩
   · intro A hAMG hASub hAAnti
     obtain ⟨A', hA'MG, hAA', hA'Sub, hA'Anti, hA'Max⟩ :=
-      exists_maximal_antichain_extending hTgenMG hAMG hASub hAAnti
+      exists_maxAntichain_extending hTgenMG hAMG hASub hAAnti
     obtain ⟨τ, hτM, hτName, hvalτ⟩ := hA'MG
     obtain ⟨p₀, hp₀G, hp₀Spec⟩ :=
-      exists_p0_forces_max_antichain M hκM hκReg.1 hWκ hG hτM hτName (hvalτ ▸ ⟨hA'Sub, hA'Max⟩)
+      exists_p0_forces_max_antichain M hκM hκReg.1 hWκ hG hτM hτName (hvalτ ▸ ⟨hA'Sub, fun u hu ↦
+        let ⟨a, ha, h⟩ := hA'Max u hu; ⟨a, ha, h.symm⟩⟩)
     have hp₀P : p₀ ∈ poset.P := hG.subset hp₀G
     have hp₀M : p₀ ∈ M.carrier := hT poset.P_mem hp₀P
     have hBinM := binSeqsLtIn_mem hκpM
@@ -264,7 +266,7 @@ theorem higherSouslinPoset_generic_isSouslin (M : CTM.{u})
       · let b := restrict c αq
         have hbr : b ∈ tr := hCr.2.2.2.2.2.2.1 c hcr αq (hdc.symm ▸ hgt)
         have hbFunc : ZFSet.IsFunc αq (zfNat.{u} 2) b :=
-          isFunc_restrict_bin hcFunc ((hκpCard.1.mem hβκp).isTransitive _ hgt)
+          isFunc_restrict_of_subset hcFunc ((hκpCard.1.mem hβκp).isTransitive _ hgt)
         have hdb : dom b = αq := dom_eq_of_isFunc hbFunc
         have hbtq : b ∈ tq := (hrq.2.2.2.2 b hbr).mpr (by rw [hdb])
         obtain ⟨a, hatq, hab, hFa⟩ := hSeal b hbtq hdb

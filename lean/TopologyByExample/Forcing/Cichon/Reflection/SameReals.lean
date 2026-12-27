@@ -9,8 +9,7 @@ public import TopologyByExample.Forcing.Cichon.Families.Covers
 public import TopologyByExample.Forcing.Cichon.Families.IdealDefs
 public import TopologyByExample.Forcing.Cichon.Families.Internal
 public import TopologyByExample.Forcing.Cichon.Families.Power
-public import TopologyByExample.Forcing.Collapse.ShortSequences
-public import TopologyByExample.Forcing.Preservation.CountablyClosed
+public import TopologyByExample.Forcing.Preservation.Closed
 
 /-!
 # Countable covers when no real is added

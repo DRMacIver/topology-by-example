@@ -12,10 +12,6 @@ public import TopologyByExample.Forcing.Cohen.ChainCondition
 public import TopologyByExample.Forcing.Cohen.ClubGuessing
 public import TopologyByExample.Forcing.Cohen.SplittingNumber
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 public import TopologyByExample.Forcing.NSVTower.ChainCondition
@@ -25,7 +21,16 @@ public import TopologyByExample.Forcing.NSVTower.Product
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Preservation.CCCClubs
+public import TopologyByExample.Forcing.Preservation.GCH
 public import TopologyByExample.Forcing.Preservation.PowerSetNames
+import TopologyByExample.Forcing.Cardinals.Continuum
+import TopologyByExample.Forcing.Cohen.AlephTwo
+import TopologyByExample.Forcing.Cohen.BoundingNumber
+import TopologyByExample.Forcing.Cohen.Tower
+import TopologyByExample.Forcing.Combinatorics.ClubGuessing
+import TopologyByExample.Forcing.Combinatorics.SouslinTree.Diamond
+import TopologyByExample.Forcing.Constructible.Consequences
+import TopologyByExample.Forcing.Preservation.PowerBounds
 
 /-!
 # Cohen reals and a tower

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.LimitPlusFinite
+public import TopologyByExample.Forcing.Cardinals.Hessenberg
 public import TopologyByExample.Forcing.Cichon.Families.Small
 
 /-!
@@ -60,7 +60,7 @@ theorem prod_omega (hd : Small N K D) (hK : K ∈ N) (ho : IsOrdinal K) (hi : om
   have hw : omega ∈ N := TransitiveModel.omega_mem
   have hp := TransitiveModel.prod_mem hd.1 hw
   exact ⟨hp, hasInjectionIn_trans hp (TransitiveModel.prod_mem hK hw) hK
-    (hasInjectionIn_prod_right hd.1 hK hw hd.2)
+    (hasInjectionIn_prod_map hd.1 hw hK hw hd.2 (hasInjectionIn_refl hw))
     (hasInjectionIn_infinite_ord_prod_omega hK ho hi)⟩
 
 theorem collect_omega (hd : Small N K D) (hK : K ∈ N) (ho : IsOrdinal K) (hi : omega ⊆ K)

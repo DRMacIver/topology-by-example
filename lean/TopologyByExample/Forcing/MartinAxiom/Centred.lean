@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Preservation.CCC
-import TopologyByExample.Forcing.Cardinals.DefinableInjection
+import TopologyByExample.Forcing.Cardinals.Injection
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # σ-centred posets inside a model

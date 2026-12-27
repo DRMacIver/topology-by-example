@@ -238,34 +238,4 @@ theorem not_existsBinarySouslinTreeIn (h : ProductMartin V N T I s) (hs : s) (hI
 
 end ProductMartin
 
-/-- A Souslin tree of `V` whose poset is ccc in a larger model with the same `ω₁` is a Souslin tree
-of the larger model. -/
-theorem isBinarySouslinTreeIn_of_hasCCC (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V) {S : ZFSet.{u}}
-    (hS : S ∈ V) (hST : IsBinarySouslinTreeIn V S)
-    (hc : HasCCC N ((souslinTreePoset S hS hST).lift hVN)) : IsBinarySouslinTreeIn N S := by
-  rw [SouslinPair.isBinarySouslinTreeIn_iff] at hST ⊢
-  rw [h1]
-  -- two members of `S` below a common member are comparable
-  have key {r s t α β γ : ZFSet.{u}} (hr : SouslinPair.Bin γ r) (hs : SouslinPair.Bin α s)
-      (ht : SouslinPair.Bin β t) (hsr : s ⊆ r) (htr : t ⊆ r) (h : α ⊆ β) : s ⊆ t := fun z hz ↦ by
-    obtain ⟨a, ha, b, -, rfl⟩ := ZFSet.mem_prod.mp (hs.1 hz)
-    obtain ⟨b', hb', -⟩ := ht.2 a (h ha)
-    obtain rfl := (isFunction_of_isFunc hr).2 _ _ _ (hsr hz) (htr hb')
-    exact hb'
-  refine ⟨hST.1, fun A hA hAS hanti ↦ hc A hA ⟨hAS, fun s hs t ht hne hst ↦ ?_⟩⟩
-  obtain ⟨r, hr, h, h'⟩ := hst
-  have hle {s t : ZFSet.{u}} := souslinTreePoset_le_iff (s := s) (t := t) hS
-    (SouslinPair.isBinarySouslinTreeIn_iff.mpr hST)
-  have hsr := (hle.mp h).2.2
-  have htr := (hle.mp h').2.2
-  obtain ⟨α, hα, hαs⟩ := hST.1.1 s (hAS hs)
-  obtain ⟨β, hβ, hβt⟩ := hST.1.1 t (hAS ht)
-  obtain ⟨γ, -, hγr⟩ := hST.1.1 r hr
-  have hαo := isOrdinal_aleph1In.mem hα
-  have hβo := isOrdinal_aleph1In.mem hβ
-  rcases ZFSet.IsOrdinal.mem_trichotomous hαo hβo with h | rfl | h
-  · exact hanti s hs t ht hne (key hγr hαs hβt hsr htr (hβo.isTransitive _ h))
-  · exact hanti s hs t ht hne (key hγr hαs hβt hsr htr fun _ h ↦ h)
-  · exact hanti t ht s hs hne.symm (key hγr hβt hαs htr hsr (hαo.isTransitive _ h))
-
 end TopologyByExample.Forcing

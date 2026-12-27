@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.MartinAxiom.Centred
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Martin's axiom inside a model

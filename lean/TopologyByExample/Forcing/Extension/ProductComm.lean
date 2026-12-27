@@ -30,48 +30,6 @@ open ZFFormula
 
 section
 
-/-- If `p ∈ M` is a function with finite domain in `M`, then `p` itself is finite in `M`. -/
-theorem isFiniteIn_of_isFunction_dom_finite {M : Set ZFSet.{u}} [TransitiveModel M]
-    {p : ZFSet.{u}} (hpM : p ∈ M) (hpFn : IsFunction p) (hpFin : IsFiniteIn M (dom p)) :
-    IsFiniteIn M p := by
-  obtain ⟨n, hnW, hDomInj⟩ := (isFiniteIn_iff_exists_hasInjectionIn_omega (dom_mem hpM)).mp hpFin
-  have hnM : n ∈ M := TransitiveModel.trans TransitiveModel.omega_mem hnW
-  let π := ZFSet.sep (fun pr => ∃ x ∈ dom p, ∃ y ∈ ran p,
-      ZFSet.pair x y ∈ p ∧ pr = ZFSet.pair (ZFSet.pair x y) x)
-    (ZFSet.prod p (dom p))
-  have hπM : π ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ x ∈ ρ 1, ∃ y ∈ ρ 2, ∃ z ∈ ρ 3, z = ZFSet.pair x y ∧ ρ 0 = ZFSet.pair z x) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 (PureDelta0.bex 5
-        ((PureDelta0.isPair 2 1 0).and (PureDelta0.isPair 0 2 3))))
-    have hD1 := hRaw.toDefinable1 (M := M) [dom p, ran p, p] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl
-      · exact dom_mem hpM
-      · exact ran_mem hpM
-      · exact hpM)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-      exact ⟨fun ⟨x, hx, y, hy, z, hzp, hzEq, hEq⟩ => ⟨x, hx, y, hy, hzEq ▸ hzp, hzEq ▸ hEq⟩,
-        fun ⟨x, hx, y, hy, hxy, hEq⟩ => ⟨x, hx, y, hy, ZFSet.pair x y, hxy, rfl, hEq⟩⟩)
-      (TransitiveModel.prod_mem hpM (dom_mem hpM))
-  have hπInj : HasInjectionIn M p (dom p) := by
-    refine ⟨π, hπM, ⟨ZFSet.sep_subset, fun z hz => ?_⟩, fun z₁ _ z₂ _ x _ h1 h2 => ?_⟩
-    · obtain ⟨x, y, rfl⟩ := hpFn.1 z hz
-      have hx : x ∈ dom p := mem_dom.mpr ⟨y, hz⟩
-      refine ⟨x, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hz, hx⟩,
-        x, hx, y, mem_ran.mpr ⟨x, hz⟩, hz, rfl⟩, fun x' hx' => ?_⟩
-      obtain ⟨_, x₁, _, y₁, _, _, hEq⟩ := ZFSet.mem_sep.mp hx'
-      obtain ⟨hPair, rfl⟩ := ZFSet.pair_inj.mp hEq
-      exact (ZFSet.pair_inj.mp hPair).1.symm
-    · obtain ⟨_, x₁, _, y₁, _, hxy₁, hEq1⟩ := ZFSet.mem_sep.mp h1
-      obtain ⟨_, x₂, _, y₂, _, hxy₂, hEq2⟩ := ZFSet.mem_sep.mp h2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq1
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq2
-      rw [hpFn.2 x y₁ y₂ hxy₁ hxy₂]
-  exact (isFiniteIn_iff_exists_hasInjectionIn_omega hpM).mpr
-    ⟨n, hnW, hasInjectionIn_trans hpM (dom_mem hpM) hnM hπInj hDomInj⟩
-
 /-- `Add(ω, 1)` is absolute between transitive models `M₀ ⊆ M₀'`. -/
 theorem cohenPoset_one_eq_of_subset {M₀ M₀' : Set ZFSet.{u}}
     [TransitiveModel M₀] [TransitiveModel M₀'] (hSub : M₀ ⊆ M₀') :
@@ -116,8 +74,7 @@ theorem cohenPoset_one_eq_of_subset {M₀ M₀' : Set ZFSet.{u}}
   refine ⟨hPEq, ?_, rfl⟩
   have hPEq' : finPartialFunsIn M₀ (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2) =
       finPartialFunsIn M₀' (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2) := hPEq
-  ext pr
-  simp only [cohenPoset, ZFSet.mem_sep, hPEq']
+  exact congrArg (fun A ↦ ZFSet.pairSep (fun p q ↦ q ⊆ p) A A) hPEq'
 
 /-- Let `P` and `Q` be posets of `M₀`, let `G₁` be generic for `P` over `M₀`, and let `G₂` be
 generic over `M₀[G₁]` for a poset `Q₁` of `M₀[G₁]` with the same `P`, `le` and `one` as `Q`. Then

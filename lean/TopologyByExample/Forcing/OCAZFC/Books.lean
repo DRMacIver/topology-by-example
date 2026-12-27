@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.OCAZFC.Stages
-import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 
 /-!
 # Bookkeeping by guessing names for sequences of reals of length `ω₂`

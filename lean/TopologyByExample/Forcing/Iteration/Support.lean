@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
+public import TopologyByExample.Forcing.Cardinals.Unions
 
 /-!
 # Countable unions of supports in a transitive model

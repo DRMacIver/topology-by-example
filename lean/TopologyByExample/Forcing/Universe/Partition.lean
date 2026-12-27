@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Universe.Properties
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Partitions of Cantor space into `ℵ₁` closed sets

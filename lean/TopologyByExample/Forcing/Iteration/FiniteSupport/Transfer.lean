@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.Extension.Model
-import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

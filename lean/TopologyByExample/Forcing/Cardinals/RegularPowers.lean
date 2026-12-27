@@ -5,24 +5,25 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 public import TopologyByExample.Forcing.Cardinals.CountableSubsets
-public import TopologyByExample.Forcing.Cardinals.Powerset
 public import TopologyByExample.Forcing.Cardinals.Regular
-public import TopologyByExample.Forcing.Cohen.Inclusion
 public import TopologyByExample.Forcing.Combinatorics.Axioms
-public import TopologyByExample.Forcing.MartinAxiom.Statement
-public import TopologyByExample.Forcing.Model.ChoiceRecursion
-import Mathlib.Tactic.Lemma
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Powers of regular cardinals under GCH
+# Powers of regular cardinals
 
-Assume GCH. If `κ` is a regular uncountable cardinal, then there are at most `κ` functions from a
-given `θ < κ` into a set of size `κ`, and at most `κ` countable subsets of such a set.
+A function from `θ` into a regular cardinal `κ > θ` is bounded. So there are at most `κ` functions
+from `θ` to `κ` if there are at most `κ` functions from `θ` to each member of `κ`; in particular,
+if there are at most `κ⁺` functions from `θ ≤ κ` to `κ`, then there are at most `κ⁺` functions from
+`θ` to `κ⁺`.
 
-This file was written by Gemini (Google's AI model) and refactored by
-Antigravity (Google's AI model) working under the direction of David R. MacIver.
+Assume GCH. If `κ` is a regular uncountable cardinal and `θ < κ`, then there are at most `κ`
+functions from `θ` into a set of size `κ`, and at most `κ` subsets of size at most `θ` of such a
+set. The cases for `ℵ₁`, `ℵ₂` and `ℵ₃` are stated separately.
+
+This file was written by Gemini (Google's AI model), refactored by Antigravity (Google's AI model),
+and rewritten by Claude (Anthropic's AI model), working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -31,7 +32,86 @@ universe u
 
 namespace TopologyByExample.Forcing
 
+open TransitiveModel
+
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
+
+/-- Let `κ` be an uncountable regular cardinal, and let `θ ∈ κ` be such that for every `δ ∈ κ` there
+are at most `κ` functions from `θ` to `δ`. Then there are at most `κ` functions from `θ` to `κ`,
+since each of them is bounded. -/
+theorem hasInjectionIn_funsIn_of_regular {κ θ : ZFSet.{u}} (hκ : κ ∈ M)
+    (hr : IsRegularCardinalIn M κ) (hθ : θ ∈ κ)
+    (h : ∀ δ ∈ κ, HasInjectionIn M (funsIn M θ δ) κ) : HasInjectionIn M (funsIn M θ κ) κ := by
+  have hθM := trans hκ hθ
+  have hF := funsIn_mem hθM hκ
+  refine hasInjectionIn_of_cover (R := fun δ f ↦ ∀ x ∈ θ, apply f x ∈ δ) hκ hr.1 hr.2.1 hF hκ
+    (hasInjectionIn_refl hκ) (by zfdef) (fun f hf ↦ ?_) fun δ hδ ↦ ?_
+  · obtain ⟨hf, hfn⟩ := (mem_funsIn hθM hκ).mp hf
+    exact hr.2.2 θ hθ f hf hfn
+  · have hδM := trans hκ hδ
+    refine hasInjectionIn_trans (sep_mem_of_definable (by zfdef) hF) (funsIn_mem hθM hδM) hκ
+      (hasInjectionIn_of_subset (sep_mem_of_definable (by zfdef) hF) fun f hf ↦ ?_) (h δ hδ)
+    obtain ⟨hf, hb⟩ := ZFSet.mem_sep.mp hf
+    obtain ⟨hf, hfn⟩ := (mem_funsIn hθM hκ).mp hf
+    refine (mem_funsIn hθM hδM).mpr ⟨hf, fun z hz ↦ ?_, hfn.2⟩
+    obtain ⟨x, hx, y, -, rfl⟩ := ZFSet.mem_prod.mp (hfn.1 hz)
+    exact ZFSet.pair_mem_prod.mpr ⟨hx, apply_eq_of_mem (isFunction_of_isFunc hfn) hz ▸ hb x hx⟩
+
+/-- Let `κ` be an infinite cardinal and let `θ` have size at most `κ`. If there are at most `κ⁺`
+functions from `θ` to `κ`, then there are at most `κ⁺` functions from `θ` to `κ⁺`. -/
+theorem hasInjectionIn_funsIn_cardSuccIn {κ θ : ZFSet.{u}} (hκM : κ ∈ M) (hκ : IsCardinalIn M κ)
+    (hωκ : ZFSet.omega ⊆ κ) (hθ : θ ∈ cardSuccIn M κ)
+    (h : HasInjectionIn M (funsIn M θ κ) (cardSuccIn M κ)) :
+    HasInjectionIn M (funsIn M θ (cardSuccIn M κ)) (cardSuccIn M κ) := by
+  have hs := cardSuccIn_mem hκM
+  have hθM := trans hs hθ
+  refine hasInjectionIn_funsIn_of_regular hs (isRegularCardinalIn_cardSuccIn hκM hκ hωκ).1 hθ
+    fun δ hδ ↦ ?_
+  have hδM := trans hs hδ
+  exact hasInjectionIn_trans (funsIn_mem hθM hδM) (funsIn_mem hθM hκM) hs
+    (hasInjectionIn_funsIn_of_codomain hθM hδM hκM (hasInjectionIn_of_mem_cardSuccIn hκM hδ)) h
+
+/-! ### The generalized continuum hypothesis -/
+
+/-- If `2 ^ μ = μ⁺`, then a set of at most `μ⁺` elements has at most `μ⁺` subsets of size at most
+`μ`. -/
+theorem hasInjectionIn_small_subsets_of_power {μ S X : ZFSet.{u}} (hμ : μ ∈ M)
+    (hc : IsCardinalIn M μ) (hω : ZFSet.omega ⊆ μ)
+    (hp : HasInjectionIn M (powersetIn M μ) (cardSuccIn M μ)) (hS : S ∈ M) (hX : X ∈ M)
+    (hXν : HasInjectionIn M X (cardSuccIn M μ)) (hSX : ∀ A ∈ S, A ⊆ X)
+    (h : ∀ A ∈ S, HasInjectionIn M A μ) : HasInjectionIn M S (cardSuccIn M μ) := by
+  have hν := cardSuccIn_mem hμ
+  have hμν := mem_cardSuccIn_of_isOrdinal hμ hc.1
+  have hων := hω.trans ((isOrdinal_cardSuccIn hμ).isTransitive _ hμν)
+  have hμμ := prod_mem hμ hμ
+  have hXM := insert_mem hX hX
+  have hfμ : HasInjectionIn M (funsIn M μ μ) (cardSuccIn M μ) :=
+    hasInjectionIn_trans (funsIn_mem hμ hμ) (powersetIn_mem hμμ) hν
+      (hasInjectionIn_funsIn_powersetIn_prod hμ hμ) (hasInjectionIn_trans (powersetIn_mem hμμ)
+        (powersetIn_mem hμ) hν (hasInjectionIn_powersetIn_of_hasInjectionIn hμμ hμ
+          (hasInjectionIn_card_prod_self hμ hc hω)) hp)
+  have hXν' : HasInjectionIn M (insert X X) (cardSuccIn M μ) :=
+    hasInjectionIn_insert_of_infinite hν (hasInjectionIn_of_subset omega_mem hων) hX hX hXν
+  exact hasInjectionIn_trans hS (funsIn_mem hμ hXM) hν
+    (hasInjectionIn_subsets_funsIn hS hX hμ hSX h)
+    (hasInjectionIn_trans (funsIn_mem hμ hXM) (funsIn_mem hμ hν) hν
+      (hasInjectionIn_funsIn_of_codomain hμ hXM hν hXν')
+      (hasInjectionIn_funsIn_cardSuccIn hμ hc hω hμν hfμ))
+
+/-- Under GCH, `|b| ^ |a| ≤ κ⁺` for an infinite cardinal `κ` and all sets `a` and `b` of size at
+most `κ`. -/
+theorem hasInjectionIn_funsIn_of_gch (hGCH : GCHIn M) {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
+    (hκ : IsCardinalIn M κ) (hωκ : ZFSet.omega.{u} ⊆ κ) (ha : a ∈ M) (hb : b ∈ M)
+    (haκ : HasInjectionIn M a κ) (hbκ : HasInjectionIn M b κ) :
+    HasInjectionIn M (funsIn M a b) (cardSuccIn M κ) := by
+  have hab := prod_mem ha hb
+  have hF := funsIn_mem ha hb
+  have hS := cardSuccIn_mem hκM
+  exact hasInjectionIn_trans hF (powersetIn_mem hab) hS
+    (hasInjectionIn_funsIn_powersetIn_prod ha hb)
+    (hasInjectionIn_trans (powersetIn_mem hab) (powersetIn_mem hκM) hS
+      (hasInjectionIn_powersetIn_of_hasInjectionIn hab hκM
+        (hasInjectionIn_prod_of_bounds hκM hκ hωκ ha hb haκ hbκ)) (hGCH κ hκM hκ hωκ))
 
 /-- If `κ` is a regular uncountable cardinal in `M` and `GCHIn M` holds, then for every
 `θ ∈ κ` and every `A ∈ M` injecting into `κ`, `funsIn M θ A` injects into `κ`. -/
@@ -39,271 +119,78 @@ theorem hasInjectionIn_funsIn_of_gch_regular (hGCH : GCHIn M)
     {κ θ A : ZFSet.{u}} (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ)
     (hWκ : ZFSet.omega.{u} ∈ κ) (hθκ : θ ∈ κ) (hAM : A ∈ M) (hAκ : HasInjectionIn M A κ) :
     HasInjectionIn M (TransitiveModel.funsIn M θ A) κ := by
-  have hT := TransitiveModel.trans (M := M)
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hκOrd : ZFSet.IsOrdinal κ := hκReg.1.1
-  have hWSubκ : ZFSet.omega.{u} ⊆ κ := hκOrd.isTransitive _ hWκ
-  have hθM : θ ∈ M := hT hκM hθκ
-  have hFA_M : TransitiveModel.funsIn M θ A ∈ M := TransitiveModel.funsIn_mem hθM hAM
-  have hFκ_M : TransitiveModel.funsIn M θ κ ∈ M := TransitiveModel.funsIn_mem hθM hκM
-  have hAtoκ := hasInjectionIn_funsIn_of_codomain hθM hAM hκM hAκ
-  -- Step 2: `funsIn M θ κ = ⋃_{β ∈ κ} funsIn M θ β`, each of size `≤ κ` under GCH!
-  let F := ZFSet.sep (fun p => ∃ β ∈ κ, p = ZFSet.pair β (TransitiveModel.funsIn M θ β))
-    (ZFSet.prod κ (TransitiveModel.powersetIn M (TransitiveModel.funsIn M θ κ)))
-  have hFM : F ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ β ∈ ρ 1, ∃ S ∈ ρ 2, ρ 0 = ZFSet.pair β S ∧
-          (∀ f ∈ S, ZFSet.IsFunc (ρ 3) β f) ∧
-          (∀ f ∈ ρ 4, ZFSet.IsFunc (ρ 3) β f → f ∈ S)) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        ((PureDelta0.ball 0 (PureDelta0.isFunc 6 2 0)).and
-          (PureDelta0.ball 6 ((PureDelta0.isFunc 6 2 0).imp (PureDelta0.mem 0 1))))))
-    have hD := hRaw.toDefinable1 (M := M)
-      [κ, TransitiveModel.powersetIn M (TransitiveModel.funsIn M θ κ), θ,
-        TransitiveModel.funsIn M θ κ] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl <;>
-        first | assumption | exact TransitiveModel.powersetIn_mem hFκ_M)
-    refine TransitiveModel.sep_mem_of_definable (hD.of_iff fun p _ => ?_)
-      (TransitiveModel.prod_mem hκM (TransitiveModel.powersetIn_mem hFκ_M))
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-    constructor
-    · rintro ⟨β, hβκ, S, hSP, hpeq, h1, h2⟩
-      refine ⟨β, hβκ, ?_⟩
-      rw [hpeq]; congr 1; ext f
-      rw [TransitiveModel.mem_funsIn hθM (hT hκM hβκ)]
-      constructor
-      · intro hfS
-        exact ⟨hT (hT (TransitiveModel.powersetIn_mem hFκ_M) hSP) hfS, h1 f hfS⟩
-      · rintro ⟨hfM, hfF⟩
-        have hfIn : f ∈ TransitiveModel.funsIn M θ κ :=
-          (TransitiveModel.mem_funsIn hθM hκM).mpr ⟨hfM,
-            ⟨fun pr hpr => by
-              obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hfF.1 hpr)
-              exact ZFSet.pair_mem_prod.mpr ⟨hx, hκOrd.isTransitive _ hβκ hy⟩, hfF.2⟩⟩
-        exact h2 f hfIn hfF
-    · rintro ⟨β, hβκ, hpeq⟩
-      have hSub : TransitiveModel.funsIn M θ β ⊆ TransitiveModel.funsIn M θ κ := fun f hf => by
-        obtain ⟨hfM, hfF⟩ := (TransitiveModel.mem_funsIn hθM (hT hκM hβκ)).mp hf
-        exact (TransitiveModel.mem_funsIn hθM hκM).mpr ⟨hfM,
-          ⟨fun pr hpr => by
-            obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hfF.1 hpr)
-            exact ZFSet.pair_mem_prod.mpr ⟨hx, hκOrd.isTransitive _ hβκ hy⟩, hfF.2⟩⟩
-      have hInP : TransitiveModel.funsIn M θ β ∈
-          TransitiveModel.powersetIn M (TransitiveModel.funsIn M θ κ) :=
-        (TransitiveModel.mem_powersetIn hFκ_M).mpr
-          ⟨TransitiveModel.funsIn_mem hθM (hT hκM hβκ), hSub⟩
-      refine ⟨β, hβκ, TransitiveModel.funsIn M θ β, hInP, hpeq,
-        fun f hf => ((TransitiveModel.mem_funsIn hθM (hT hκM hβκ)).mp hf).2,
-        fun f hf hfF => (TransitiveModel.mem_funsIn hθM (hT hκM hβκ)).mpr
-          ⟨((TransitiveModel.mem_funsIn hθM hκM).mp hf).1, hfF⟩⟩
-  have hFFunc : ZFSet.IsFunc κ (TransitiveModel.powersetIn M (TransitiveModel.funsIn M θ κ)) F := by
-    refine ⟨ZFSet.sep_subset, fun β hβ => ?_⟩
-    have hSub : TransitiveModel.funsIn M θ β ⊆ TransitiveModel.funsIn M θ κ := fun f hf => by
-      obtain ⟨hfM, hfF⟩ := (TransitiveModel.mem_funsIn hθM (hT hκM hβ)).mp hf
-      exact (TransitiveModel.mem_funsIn hθM hκM).mpr ⟨hfM,
-        ⟨fun pr hpr => by
-          obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hfF.1 hpr)
-          exact ZFSet.pair_mem_prod.mpr ⟨hx, hκOrd.isTransitive _ hβ hy⟩, hfF.2⟩⟩
-    have hInP : TransitiveModel.funsIn M θ β ∈
-        TransitiveModel.powersetIn M (TransitiveModel.funsIn M θ κ) :=
-      (TransitiveModel.mem_powersetIn hFκ_M).mpr ⟨TransitiveModel.funsIn_mem hθM (hT hκM hβ), hSub⟩
-    refine ⟨TransitiveModel.funsIn M θ β,
-      ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hβ, hInP⟩, β, hβ, rfl⟩, fun S hS => ?_⟩
-    obtain ⟨_, _, _, hp⟩ := ZFSet.mem_sep.mp hS
-    obtain ⟨rfl, hSEq⟩ := ZFSet.pair_inj.mp hp
-    exact hSEq
-  have hFSub : TransitiveModel.funsIn M θ κ ⊆ ZFSet.sUnion (ran F) := fun f hf => by
-    obtain ⟨hfM, hfF⟩ := (TransitiveModel.mem_funsIn hθM hκM).mp hf
-    obtain ⟨β, hβκ, hbd⟩ := hκReg.2.2 θ hθκ f hfM hfF
-    have hfβ : f ∈ TransitiveModel.funsIn M θ β :=
-      (TransitiveModel.mem_funsIn hθM (hT hκM hβκ)).mpr ⟨hfM,
-        ⟨fun pr hpr => by
-          obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hfF.1 hpr)
-          have hyEq : y = apply f x := (apply_eq_of_mem (isFunction_of_isFunc hfF) hpr).symm
-          exact ZFSet.pair_mem_prod.mpr ⟨hx, hyEq ▸ hbd x hx⟩, hfF.2⟩⟩
-    have hpair : ZFSet.pair β (TransitiveModel.funsIn M θ β) ∈ F := by
-      have hSub : TransitiveModel.funsIn M θ β ⊆ TransitiveModel.funsIn M θ κ := fun g hg => by
-        obtain ⟨hgM, hgF⟩ := (TransitiveModel.mem_funsIn hθM (hT hκM hβκ)).mp hg
-        exact (TransitiveModel.mem_funsIn hθM hκM).mpr ⟨hgM,
-          ⟨fun pr hpr => by
-            obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hgF.1 hpr)
-            exact ZFSet.pair_mem_prod.mpr ⟨hx, hκOrd.isTransitive _ hβκ hy⟩, hgF.2⟩⟩
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
-        ⟨hβκ, (TransitiveModel.mem_powersetIn hFκ_M).mpr
-          ⟨TransitiveModel.funsIn_mem hθM (hT hκM hβκ), hSub⟩⟩, β, hβκ, rfl⟩
-    exact ZFSet.mem_sUnion.mpr ⟨TransitiveModel.funsIn M θ β, mem_ran.mpr ⟨β, hpair⟩, hfβ⟩
-  have hEach : ∀ β ∈ κ, HasInjectionIn M (apply F β) κ := by
-    intro β hβκ
-    have hβM : β ∈ M := hT hκM hβκ
-    have hApp : apply F β = TransitiveModel.funsIn M θ β := by
-      have hSub : TransitiveModel.funsIn M θ β ⊆ TransitiveModel.funsIn M θ κ := fun g hg => by
-        obtain ⟨hgM, hgF⟩ := (TransitiveModel.mem_funsIn hθM hβM).mp hg
-        exact (TransitiveModel.mem_funsIn hθM hκM).mpr ⟨hgM,
-          ⟨fun pr hpr => by
-            obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hgF.1 hpr)
-            exact ZFSet.pair_mem_prod.mpr ⟨hx, hκOrd.isTransitive _ hβκ hy⟩, hgF.2⟩⟩
-      have hpair : ZFSet.pair β (TransitiveModel.funsIn M θ β) ∈ F :=
-        ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
-          ⟨hβκ, (TransitiveModel.mem_powersetIn hFκ_M).mpr
-            ⟨TransitiveModel.funsIn_mem hθM hβM, hSub⟩⟩, β, hβκ, rfl⟩
-      exact apply_eq_of_mem (isFunction_of_isFunc hFFunc) hpair
-    rw [hApp]
-    -- Let `γ = ω ∪ θ ∪ β ∈ κ` and `μ = cardIn M γ ∈ κ`.
-    let γ := ZFSet.omega.{u} ∪ θ ∪ β
-    have hγM : γ ∈ M := TransitiveModel.union_mem (TransitiveModel.union_mem hW hθM) hβM
-    have hγκ : γ ∈ κ := union_mem_of_isOrdinal hκOrd (union_mem_of_isOrdinal hκOrd hWκ hθκ) hβκ
-    let μ := cardIn M γ
-    have hμM : μ ∈ M := cardIn_mem hγM
-    have hμCard : IsCardinalIn M μ := isCardinalIn_cardIn hγM
-    have hWSubγ : ZFSet.omega.{u} ⊆ γ := fun z hz =>
-      ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_union.mpr (Or.inl hz)))
-    have hWμ : ZFSet.omega.{u} ⊆ μ := by
-      rcases ZFSet.IsOrdinal.mem_trichotomous isOrdinal_omega hμCard.1 with hlt | heq | hgt
-      · exact hμCard.1.isTransitive _ hlt
-      · exact heq ▸ fun _ h => h
-      · exfalso
-        have hWtoμ : HasInjectionIn M ZFSet.omega.{u} μ :=
-          hasInjectionIn_trans hW hγM hμM (hasInjectionIn_of_subset hW hWSubγ)
-            (hasInjectionIn_cardIn hγM)
-        exact (isCardinalIn_alephNatIn (M := M) 0).2 μ hgt hWtoμ
-    have hμκ : μ ∈ κ := (cardIn_mem_iff hγM hκM hκOrd).mpr ⟨γ, hγκ, hasInjectionIn_refl hγM⟩
-    have hSuccSubκ : cardSuccIn M μ ⊆ κ := by
-      rcases ZFSet.IsOrdinal.mem_trichotomous (isCardinalIn_cardSuccIn hμM).1 hκOrd with
-        hlt | heq | hgt
-      · exact hκOrd.isTransitive _ hlt
-      · exact heq ▸ fun _ h => h
-      · exact (hκReg.1.2 μ hμκ (hasInjectionIn_of_mem_cardSuccIn hμM hgt)).elim
-    have hθγ : θ ⊆ γ := fun z hz =>
-      ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_union.mpr (Or.inr hz)))
-    have hβγ : β ⊆ γ := fun z hz => ZFSet.mem_union.mpr (Or.inr hz)
-    have hProdInj : HasInjectionIn M (ZFSet.prod θ β) μ :=
-      hasInjectionIn_trans (TransitiveModel.prod_mem hθM hβM)
-        (TransitiveModel.prod_mem hμM hμM) hμM
-        (hasInjectionIn_prod_map hθM hβM hμM hμM
-          (hasInjectionIn_trans hθM hγM hμM
-            (hasInjectionIn_of_subset hθM hθγ) (hasInjectionIn_cardIn hγM))
-          (hasInjectionIn_trans hβM hγM hμM
-            (hasInjectionIn_of_subset hβM hβγ) (hasInjectionIn_cardIn hγM)))
-        (hasInjectionIn_card_prod_self hμM hμCard hWμ)
-    have hFSubPow : TransitiveModel.funsIn M θ β ⊆
-        TransitiveModel.powersetIn M (ZFSet.prod θ β) := fun f hf => by
-      obtain ⟨hfM, hfF⟩ := (TransitiveModel.mem_funsIn hθM hβM).mp hf
-      exact (TransitiveModel.mem_powersetIn (TransitiveModel.prod_mem hθM hβM)).mpr ⟨hfM, hfF.1⟩
-    exact hasInjectionIn_trans (TransitiveModel.funsIn_mem hθM hβM)
-      (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hθM hβM)) hκM
-      (hasInjectionIn_of_subset (TransitiveModel.funsIn_mem hθM hβM) hFSubPow)
-      (hasInjectionIn_trans (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hθM hβM))
-        (TransitiveModel.powersetIn_mem hμM) hκM
-        (hasInjectionIn_powersetIn_of_hasInjectionIn
-          (TransitiveModel.prod_mem hθM hβM) hμM hProdInj)
-        (hasInjectionIn_trans (TransitiveModel.powersetIn_mem hμM) (cardSuccIn_mem hμM) hκM
-          (hGCH μ hμM hμCard hWμ)
-          (hasInjectionIn_of_subset (cardSuccIn_mem hμM) hSuccSubκ)))
-  have hUnionInj : HasInjectionIn M (ZFSet.sUnion (ran F)) κ :=
-    hasInjectionIn_sUnion_of_indexed_card hκM hκReg.1 hWSubκ hκM (hasInjectionIn_refl hκM)
-      hFM (isFunction_of_isFunc hFFunc) (dom_eq_of_isFunc hFFunc) hEach
-  exact hasInjectionIn_trans hFA_M hFκ_M hκM hAtoκ
-    (hasInjectionIn_trans hFκ_M (TransitiveModel.sUnion_mem (ran_mem hFM)) hκM
-      (hasInjectionIn_of_subset hFκ_M hFSub) hUnionInj)
+  have hθM := trans hκM hθκ
+  have ho := hκReg.1.1
+  refine hasInjectionIn_trans (funsIn_mem hθM hAM) (funsIn_mem hθM hκM) hκM
+    (hasInjectionIn_funsIn_of_codomain hθM hAM hκM hAκ)
+    (hasInjectionIn_funsIn_of_regular hκM hκReg hθκ fun δ hδ ↦ ?_)
+  -- the functions from `θ` to `δ` are subsets of a product of size at most `μ < κ`
+  have hδM := trans hκM hδ
+  have hn := union_mem_of_isOrdinal ho (union_mem_of_isOrdinal ho hWκ hθκ) hδ
+  obtain ⟨μ, hμ, hμM, hc, hωμ, hnμ⟩ := exists_infinite_cardinal_mem hκM ho hn fun z hz ↦ by
+    simp [hz]
+  have hsub {x : ZFSet.{u}} (h : x ⊆ ZFSet.omega ∪ θ ∪ δ) (hxM : x ∈ M) : HasInjectionIn M x μ :=
+    hasInjectionIn_trans hxM (trans hκM hn) hμM (hasInjectionIn_of_subset hxM h) hnμ
+  have hp := prod_mem hθM hδM
+  have hP := powersetIn_mem hp
+  have hPμ := powersetIn_mem hμM
+  refine hasInjectionIn_trans (funsIn_mem hθM hδM) hP hκM
+    (hasInjectionIn_funsIn_powersetIn_prod hθM hδM) (hasInjectionIn_trans hP hPμ hκM
+      (hasInjectionIn_powersetIn_of_hasInjectionIn hp hμM (hasInjectionIn_prod_of_bounds hμM hc hωμ
+        hθM hδM (hsub (fun z hz ↦ by simp [hz]) hθM) (hsub (fun z hz ↦ by simp [hz]) hδM)))
+      (hasInjectionIn_trans hPμ (cardSuccIn_mem hμM) hκM (hGCH μ hμM hc hωμ)
+        (hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hκM hμM (hκReg.1.2 μ hμ))))
+
+/-- Under GCH, let `κ` be a regular uncountable cardinal and `θ ∈ κ`. A set of subsets of `X`, all
+of size at most `θ`, has size at most `κ` if `X` has size at most `κ`. -/
+theorem hasInjectionIn_subsets_of_gch_regular (hGCH : GCHIn M) {κ θ S X : ZFSet.{u}} (hκM : κ ∈ M)
+    (hκReg : IsRegularCardinalIn M κ) (hWκ : ZFSet.omega.{u} ∈ κ) (hθκ : θ ∈ κ) (hSM : S ∈ M)
+    (hXM : X ∈ M) (hXκ : HasInjectionIn M X κ) (hSX : ∀ A ∈ S, A ⊆ X)
+    (hS : ∀ A ∈ S, HasInjectionIn M A θ) : HasInjectionIn M S κ := by
+  have hi := insert_mem hXM hXM
+  have hω := hasInjectionIn_of_subset (M := M) omega_mem (hκReg.1.1.isTransitive _ hWκ)
+  exact hasInjectionIn_trans hSM (funsIn_mem (trans hκM hθκ) hi) hκM
+    (hasInjectionIn_subsets_funsIn hSM hXM (trans hκM hθκ) hSX hS)
+    (hasInjectionIn_funsIn_of_gch_regular hGCH hκM hκReg hWκ hθκ hi
+      (hasInjectionIn_insert_of_infinite hκM hω hXM hXM hXκ))
 
 /-- Under `GCHIn M`, for any regular uncountable cardinal `κ ∈ M` and `A ∈ M` with
 `HasInjectionIn M A κ`, the set `cntSubsetsIn M A` of countable subsets of `A` injects into `κ`. -/
-lemma hasInjectionIn_cntSubsetsIn_of_gch_regular (hGCH : GCHIn M) {κ A : ZFSet.{u}}
+theorem hasInjectionIn_cntSubsetsIn_of_gch_regular (hGCH : GCHIn M) {κ A : ZFSet.{u}}
     (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ) (hWκLt : ZFSet.omega.{u} ∈ κ)
     (hAM : A ∈ M) (hAInj : HasInjectionIn M A κ) :
-    HasInjectionIn M (cntSubsetsIn M A) κ := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hWκ : ZFSet.omega.{u} ⊆ κ := hκReg.1.1.isTransitive _ hWκLt
-  have hCM : cntSubsetsIn M A ∈ M := cntSubsetsIn_mem hAM
-  have hFWAM : TransitiveModel.funsIn M ZFSet.omega A ∈ M := TransitiveModel.funsIn_mem hW hAM
-  -- Split `cntSubsetsIn M A` into `{∅}` and nonempty countable subsets (`= ran f` for `f : ω → A`).
-  let NE := ZFSet.sep (fun S => ∃ x ∈ S, x = x) (cntSubsetsIn M A)
-  have hNEM : NE ∈ M := TransitiveModel.sep_mem_of_definable
-    ((Delta0Pred.bex (TransitiveModel.trans (M := M)) 0
-      (Delta0Pred.eq (TransitiveModel.nonempty (M := M)) 0 0)).toDefinable.of_iff fun _ _ => by
-        simp only [envCons_zero]) hCM
-  have hSurjNE : HasSurjectionIn M (TransitiveModel.funsIn M ZFSet.omega A) NE := by
-    let Φ := ZFSet.sep (fun pr => ∃ f ∈ TransitiveModel.funsIn M ZFSet.omega A,
-        ∃ S ∈ NE, pr = ZFSet.pair f S ∧ (∀ x ∈ S, x ∈ ran f) ∧ (∀ x ∈ ran f, x ∈ S))
-      (ZFSet.prod (TransitiveModel.funsIn M ZFSet.omega A) NE)
-    have hΦM : Φ ∈ M := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-          ∃ f ∈ ρ 1, ∃ S ∈ ρ 2, ρ 0 = ZFSet.pair f S ∧
-            (∀ x ∈ S, x ∈ ran f) ∧ (∀ x ∈ ran f, x ∈ S)) :=
-        PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-          ((PureDelta0.ball 0 (PureDelta0.mem_ran 0 2)).and
-            (PureDelta0.ball_ran 1 (PureDelta0.mem 0 1)))))
-      have hD1 := hRaw.toDefinable1 (M := M) [TransitiveModel.funsIn M ZFSet.omega A, NE]
-        (fun z hz => by
-          simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-          rcases hz with rfl | rfl <;> assumption)
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-        (TransitiveModel.prod_mem hFWAM hNEM)
-    refine ⟨Φ, hΦM, ⟨ZFSet.sep_subset, fun f hf => ?_⟩, fun S hS => ?_⟩
-    · obtain ⟨hfM, hfFunc⟩ := (TransitiveModel.mem_funsIn hW hAM).mp hf
-      have hRanM : ran f ∈ M := ran_mem hfM
-      have hRanSub : ran f ⊆ A := fun x hx =>
-        let ⟨_, hnx⟩ := mem_ran.mp hx; (ZFSet.pair_mem_prod.mp (hfFunc.1 hnx)).2
-      have hRanCnt : IsCountableIn M (ran f) :=
-        isCountableIn_of_hasSurjectionIn hRanM hW
-          ⟨f, hfM, ⟨fun z hz => by
-            obtain ⟨n, hn, x, _, rfl⟩ := ZFSet.mem_prod.mp (hfFunc.1 hz)
-            exact ZFSet.pair_mem_prod.mpr ⟨hn, mem_ran.mpr ⟨n, hz⟩⟩, hfFunc.2⟩,
-           fun x hx => let ⟨n, hnx⟩ := mem_ran.mp hx
-             ⟨n, (ZFSet.pair_mem_prod.mp (hfFunc.1 hnx)).1, hnx⟩⟩ isCountableIn_omega
-      obtain ⟨x₀, hx₀, _⟩ := hfFunc.2 ∅ ZFSet.omega_zero
-      have hRanNE : ran f ∈ NE := ZFSet.mem_sep.mpr
-        ⟨(mem_cntSubsetsIn hAM).mpr ⟨hRanM, hRanSub, hRanCnt⟩, x₀, mem_ran.mpr ⟨∅, hx₀⟩, rfl⟩
-      refine ⟨ran f, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hf, hRanNE⟩,
-        f, hf, ran f, hRanNE, rfl, fun _ h => h, fun _ h => h⟩, fun S' hS' => ?_⟩
-      obtain ⟨_, _, _, _, _, hEq, h1, h2⟩ := ZFSet.mem_sep.mp hS'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-      exact ZFSet.ext fun x => ⟨h1 x, h2 x⟩
-    · obtain ⟨hSCnt, x₀, hx₀S, _⟩ := ZFSet.mem_sep.mp hS
-      obtain ⟨hSM, hSSub, hSC⟩ := (mem_cntSubsetsIn hAM).mp hSCnt
-      rcases (isCountableIn_iff_empty_or_surj hSM).mp hSC with rfl | ⟨f, hfM, hfFunc, hfSurj⟩
-      · exact (ZFSet.notMem_empty x₀ hx₀S).elim
-      · have hfSubA : f ⊆ ZFSet.prod ZFSet.omega A := fun z hz => by
-          obtain ⟨n, hn, x, hxS, rfl⟩ := ZFSet.mem_prod.mp (hfFunc.1 hz)
-          exact ZFSet.pair_mem_prod.mpr ⟨hn, hSSub hxS⟩
-        have hfIn : f ∈ TransitiveModel.funsIn M ZFSet.omega A :=
-          (TransitiveModel.mem_funsIn hW hAM).mpr ⟨hfM, hfSubA, hfFunc.2⟩
-        exact ⟨f, hfIn, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hfIn, hS⟩, f, hfIn, S, hS, rfl,
-          fun x hx => let ⟨n, _, hnx⟩ := hfSurj x hx; mem_ran.mpr ⟨n, hnx⟩,
-          fun x hx => let ⟨_, hnx⟩ := mem_ran.mp hx; (ZFSet.pair_mem_prod.mp (hfFunc.1 hnx)).2⟩⟩
-  have hFWAκ : HasInjectionIn M (TransitiveModel.funsIn M ZFSet.omega A) κ :=
-    hasInjectionIn_funsIn_of_gch_regular hGCH hκM hκReg hWκLt hWκLt hAM hAInj
-  have hNEInj : HasInjectionIn M NE κ :=
-    hasInjectionIn_trans hNEM hFWAM hκM (hasInjectionIn_of_hasSurjectionIn hNEM hFWAM hSurjNE) hFWAκ
-  have hSingM : ({(∅ : ZFSet.{u})} : ZFSet.{u}) ∈ M :=
-    TransitiveModel.singleton_mem (TransitiveModel.empty_mem M)
-  have hSingInj : HasInjectionIn M ({(∅ : ZFSet.{u})} : ZFSet.{u}) κ := by
-    have h0κ : (∅ : ZFSet.{u}) ∈ κ := hWκ ZFSet.omega_zero
-    let f : ZFSet.{u} := {ZFSet.pair ∅ ∅}
-    have hfM : f ∈ M := TransitiveModel.singleton_mem
-      (TransitiveModel.pair_mem (TransitiveModel.empty_mem M) (TransitiveModel.empty_mem M))
-    refine ⟨f, hfM, ⟨fun z hz => by
-      rw [ZFSet.mem_singleton.mp hz]
-      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, h0κ⟩,
-      fun x hx => by
-        rw [ZFSet.mem_singleton.mp hx]
-        exact ⟨∅, ZFSet.mem_singleton.mpr rfl,
-          fun y hy => (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hy)).2⟩⟩,
-      fun x₁ hx₁ x₂ hx₂ _ _ _ _ =>
-        (ZFSet.mem_singleton.mp hx₁).trans (ZFSet.mem_singleton.mp hx₂).symm⟩
-  have hSubUnion : cntSubsetsIn M A ⊆ NE ∪ {(∅ : ZFSet.{u})} := fun S hS => by
-    by_cases h0 : S = ∅
-    · exact ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_singleton.mpr h0))
-    · have hne : ∃ x, x ∈ S := by
-        by_contra hAll; push Not at hAll
-        exact h0 (ZFSet.ext fun x => ⟨fun hx => (hAll x hx).elim,
-          fun hx => (ZFSet.notMem_empty x hx).elim⟩)
-      obtain ⟨x, hx⟩ := hne
-      exact ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_sep.mpr ⟨hS, x, hx, rfl⟩))
-  exact hasInjectionIn_trans hCM (TransitiveModel.union_mem hNEM hSingM) hκM
-    (hasInjectionIn_of_subset hCM hSubUnion)
-    (hasInjectionIn_union_of_card hκM hκReg.1 hWκ hNEM hSingM hNEInj hSingInj)
+    HasInjectionIn M (cntSubsetsIn M A) κ :=
+  hasInjectionIn_subsets_of_gch_regular hGCH hκM hκReg hWκLt hWκLt (cntSubsetsIn_mem hAM) hAM hAInj
+    (fun _ h ↦ ((mem_cntSubsetsIn hAM).mp h).2.1) fun _ h ↦ ((mem_cntSubsetsIn hAM).mp h).2.2
+
+/-- Under `GCHIn M`, `funsIn M ω₁^M ω₂^M` injects into `ω₂^M`. -/
+theorem hasInjectionIn_funsIn_aleph1_aleph2_of_gch (hGCH : GCHIn M) :
+    HasInjectionIn M (TransitiveModel.funsIn M (aleph1In M) (aleph2In M)) (aleph2In M) :=
+  have h := isRegularCardinalIn_alephNatIn (M := M) 1
+  hasInjectionIn_funsIn_of_gch_regular hGCH aleph2In_mem h.1 h.2 aleph1In_mem_aleph2In aleph2In_mem
+    (hasInjectionIn_refl aleph2In_mem)
+
+/-- Under `GCHIn M`, `funsIn M ω ω₂^M` injects into `ω₂^M`. -/
+theorem hasInjectionIn_funsIn_omega_aleph2_of_gch (hGCH : GCHIn M) :
+    HasInjectionIn M (TransitiveModel.funsIn M ZFSet.omega.{u} (aleph2In M)) (aleph2In M) :=
+  have h := isRegularCardinalIn_alephNatIn (M := M) 1
+  hasInjectionIn_funsIn_of_gch_regular hGCH aleph2In_mem h.1 h.2 h.2 aleph2In_mem
+    (hasInjectionIn_refl aleph2In_mem)
+
+/-- Under `GCH`, `|funsIn M ω₂ ω₂| ≤ ℵ₃`. -/
+theorem hasInjectionIn_funsIn_aleph2_aleph2_of_gch (hGCH : GCHIn M) :
+    HasInjectionIn M (TransitiveModel.funsIn M (aleph2In M) (aleph2In M)) (aleph3In M) :=
+  hasInjectionIn_funsIn_of_gch hGCH aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
+    aleph2In_mem aleph2In_mem (hasInjectionIn_refl aleph2In_mem) (hasInjectionIn_refl aleph2In_mem)
+
+/-- Under `GCH`, a set of subsets of `X` which all have size at most `ℵ₁` has size at most `ℵ₂`, if
+`X` has size at most `ℵ₂`. -/
+theorem hasInjectionIn_aleph2_of_small_subsets_of_gch (hGCH : GCHIn M) {S X : ZFSet.{u}}
+    (hSM : S ∈ M) (hXM : X ∈ M) (hX2 : HasInjectionIn M X (aleph2In M))
+    (hSub : S ⊆ TransitiveModel.powersetIn M X)
+    (hSmall : ∀ A ∈ S, HasInjectionIn M A (aleph1In M)) : HasInjectionIn M S (aleph2In M) :=
+  have h := isRegularCardinalIn_alephNatIn (M := M) 1
+  hasInjectionIn_subsets_of_gch_regular hGCH aleph2In_mem h.1 h.2 aleph1In_mem_aleph2In hSM hXM hX2
+    (fun _ hA ↦ ((mem_powersetIn hXM).mp (hSub hA)).2) hSmall
 
 end TopologyByExample.Forcing

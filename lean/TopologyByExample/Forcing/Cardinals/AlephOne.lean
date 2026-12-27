@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Successor
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The first uncountable cardinals of a model
@@ -34,6 +35,9 @@ def aleph2In (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
 
 theorem aleph1In_mem : aleph1In M ∈ M := cardSuccIn_mem TransitiveModel.omega_mem
 
+macro_rules
+| `(tactic| zfdef_const) => `(tactic| with_reducible exact DefTerm.const aleph1In_mem)
+
 theorem isOrdinal_aleph1In : ZFSet.IsOrdinal (aleph1In M) :=
   isOrdinal_cardSuccIn TransitiveModel.omega_mem
 
@@ -55,6 +59,10 @@ theorem omega_subset_aleph1In : ZFSet.omega.{u} ⊆ aleph1In M :=
 
 theorem isLimitOrdinal_aleph1In : IsLimitOrdinal (aleph1In M) :=
   isLimitOrdinal_of_isCardinalIn aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
+
+/-- The set `ω₁^M` is closed under ordinal successors. -/
+theorem succ_mem_aleph1 {α : ZFSet.{u}} (hα : α ∈ aleph1In M) : insert α α ∈ aleph1In M :=
+  isLimitOrdinal_aleph1In.2.2 α hα
 
 /-- Uniqueness characterization of `ω₁^M`: the unique uncountable ordinal in `M` whose every
 element is countable in `M`. -/

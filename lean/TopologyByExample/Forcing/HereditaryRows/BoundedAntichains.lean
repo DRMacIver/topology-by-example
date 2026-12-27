@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 
 /-!
 # Finite free sets for a relation without uncountable bounded sets

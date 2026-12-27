@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Canonical
 public import TopologyByExample.Forcing.Boolean.Tower.Decode
-public import TopologyByExample.Forcing.Cardinals.PowersUnderCH
 public import TopologyByExample.Forcing.Combinatorics.ClosingChain
 public import TopologyByExample.Forcing.Definability.PureToDefinable
 public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC

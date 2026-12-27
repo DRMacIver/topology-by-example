@@ -46,7 +46,7 @@ theorem isHitIn_of_countable (hT : T ∈ M.carrier) (hf : IsHitIn w M.carrier T)
   have hI : I ∈ M.carrier := sep_mem_of_definable (by zfdef) hP
   let R (q β : ZFSet.{u}) := ∀ a ∈ aleph1In M.carrier, β ∈ a → ∀ n ∈ ZFSet.omega.{u},
     ∃ F ∈ A, Near T a n F ∧ ∃ s ∈ P.P, ZFSet.pair s q ∈ P.le ∧ ZFSet.pair s F ∈ D
-  obtain ⟨β, hβ, h⟩ := exists_countable_bound (N := M.carrier) hI
+  obtain ⟨β, hβ, h⟩ := exists_countable_bound (M := M.carrier) hI
     (isCountableIn_of_subset hI hP ZFSet.sep_subset hc) (R := R) (by zfdef [hn]) fun q hq ↦ by
       obtain ⟨hq, hqp⟩ := ZFSet.mem_sep.mp hq
       have hqM := trans hP hq

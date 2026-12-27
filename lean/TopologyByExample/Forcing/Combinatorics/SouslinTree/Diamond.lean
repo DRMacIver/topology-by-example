@@ -358,7 +358,7 @@ private theorem souslin_antichain_countable {D c T A : ZFSet.{u}}
   have h2M : zfNat.{u} 2 ∈ M := hTrans hW (zfNat_mem_omega 2)
   let step := souslinLevelStep M D c
   obtain ⟨A', hA'M, hAA', hA'Max⟩ :=
-    exists_maxAntichain_extending hTM hTB hcM hcInj hAM hAT hAanti
+    exists_maxAntichain_extending hTM hAM hAT hAanti
   obtain ⟨hCM, hCClub⟩ := exists_sealing_club hTM hTB hTltCnt hcM hcInj hA'M hA'Max
   let C := ZFSet.sep (fun lam => IsLimitOrdinal lam ∧
     (∀ t ∈ T, dom t ∈ lam → apply c t ∈ lam) ∧

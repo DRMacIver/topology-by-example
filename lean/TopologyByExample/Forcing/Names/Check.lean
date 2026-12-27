@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Model.Recursion
 public import TopologyByExample.Forcing.Names.Basic
+public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Poset.Basic
 
 /-!
@@ -122,6 +123,15 @@ theorem definable2_check {M : Set ZFSet.{u}} [TransitiveModel M] {one : ZFSet.{u
     (fun _ _ _ hr => TransitiveModel.prod_mem (ran_mem hr) (TransitiveModel.singleton_mem hone))
     (definable3_checkStep hone)
 
+/-- Check names of definable terms are definable terms. -/
+theorem DefTerm.check {M : Set ZFSet.{u}} [TransitiveModel M] {one : ZFSet.{u}}
+    {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hone : one ∈ M) (ht : DefTerm M t) :
+    DefTerm M fun ρ ↦ Forcing.check one (t ρ) :=
+  .app1 ((definable2_check hone).reindex (fun | 0 => 1 | _ => 0)) (fun _ ↦ check_mem hone) ht
+
+macro_rules
+| `(tactic| zfdef_const) => `(tactic| with_reducible refine DefTerm.check (by assumption) ?_)
+
 /-- Canonical name `Ġ = { ⟨p̌, p⟩ | p ∈ P }` for the generic filter `G`. -/
 def gDot (P one : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.range (fun p : P => ZFSet.pair (check one p.val) p.val)
@@ -171,5 +181,15 @@ theorem gDot_mem {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M
     · rintro ⟨_, p, hpP, rfl⟩
       exact ⟨p, hpP, rfl⟩
   exact heq ▸ hbM
+
+theorem mem_dom_check_iff {one A π : ZFSet.{u}} :
+    π ∈ dom (check one A) ↔ ∃ a ∈ A, π = check one a := by
+  rw [mem_dom]
+  constructor
+  · rintro ⟨p, hp⟩
+    obtain ⟨a, ha, hEq⟩ := mem_check.mp hp
+    exact ⟨a, ha, (ZFSet.pair_inj.mp hEq).1⟩
+  · rintro ⟨a, ha, rfl⟩
+    exact ⟨one, mem_check.mpr ⟨a, ha, rfl⟩⟩
 
 end TopologyByExample.Forcing

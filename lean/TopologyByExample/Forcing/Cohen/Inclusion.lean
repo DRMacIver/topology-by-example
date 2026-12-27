@@ -28,34 +28,6 @@ namespace TopologyByExample.Forcing
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- Two Cohen conditions in `Add(ω, κ)` agreeing on their shared domain are compatible via
-`p₁ ∪ p₂`. -/
-theorem cohenPoset_union_compat {κ p₁ p₂ : ZFSet.{u}} (hκM : κ ∈ M)
-    (hp₁ : p₁ ∈ (cohenPoset M κ hκM).P) (hp₂ : p₂ ∈ (cohenPoset M κ hκM).P)
-    (hAgree : ∀ x y₁ y₂, ZFSet.pair x y₁ ∈ p₁ → ZFSet.pair x y₂ ∈ p₂ → y₁ = y₂) :
-    (cohenPoset M κ hκM).Compat p₁ p₂ := by
-  obtain ⟨hp₁M, hp₁sub, hp₁Fn, hp₁Fin⟩ := (mem_cohenPoset_P hκM).mp hp₁
-  obtain ⟨hp₂M, hp₂sub, hp₂Fn, hp₂Fin⟩ := (mem_cohenPoset_P hκM).mp hp₂
-  have hFn : IsFunction (p₁ ∪ p₂) := by
-    refine ⟨fun z hz => (ZFSet.mem_union.mp hz).elim (hp₁Fn.1 z) (hp₂Fn.1 z),
-      fun x y₁ y₂ h1 h2 => ?_⟩
-    rcases ZFSet.mem_union.mp h1 with h1 | h1 <;> rcases ZFSet.mem_union.mp h2 with h2 | h2
-    · exact hp₁Fn.2 x y₁ y₂ h1 h2
-    · exact hAgree x y₁ y₂ h1 h2
-    · exact (hAgree x y₂ y₁ h2 h1).symm
-    · exact hp₂Fn.2 x y₁ y₂ h1 h2
-  have hDomU : dom (p₁ ∪ p₂) = dom p₁ ∪ dom p₂ := by
-    ext x; simp only [mem_dom, ZFSet.mem_union]
-    exact ⟨fun ⟨y, h⟩ => h.elim (fun h1 => Or.inl ⟨y, h1⟩) (fun h2 => Or.inr ⟨y, h2⟩),
-      fun h => h.elim (fun ⟨y, h1⟩ => ⟨y, Or.inl h1⟩) (fun ⟨y, h2⟩ => ⟨y, Or.inr h2⟩)⟩
-  have hU : p₁ ∪ p₂ ∈ (cohenPoset M κ hκM).P := (mem_cohenPoset_P hκM).mpr
-    ⟨TransitiveModel.union_mem hp₁M hp₂M,
-     fun z hz => (ZFSet.mem_union.mp hz).elim (fun h => hp₁sub h) (fun h => hp₂sub h),
-     hFn, hDomU ▸ isFiniteIn_union (dom_mem hp₁M) (dom_mem hp₂M) hp₁Fin hp₂Fin⟩
-  exact ⟨p₁ ∪ p₂, hU,
-    (cohenPoset_le_iff hκM).mpr ⟨hU, hp₁, fun _ h => ZFSet.mem_union.mpr (Or.inl h)⟩,
-    (cohenPoset_le_iff hκM).mpr ⟨hU, hp₂, fun _ h => ZFSet.mem_union.mpr (Or.inr h)⟩⟩
-
 /-- Functoriality of Cohen forcing under injections: `I ↪ J` induces
 `(Add(ω, I)).P ↪ (Add(ω, J)).P`. -/
 theorem hasInjectionIn_cohenPoset_of_hasInjectionIn {I J : ZFSet.{u}}

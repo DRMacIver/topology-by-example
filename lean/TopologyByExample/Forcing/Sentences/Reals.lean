@@ -162,7 +162,7 @@ theorem satisfies_diamondSentence_iff {M : Set ZFSet.{u}} [TransitiveModel M] :
   have hT := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hP1 := TransitiveModel.powersetIn_mem (aleph1In_mem (M := M))
-  unfold Satisfies diamondSentence DiamondIn IsStationaryIn
+  unfold Satisfies diamondSentence DiamondIn IsStationaryIn IsStationaryInAt
   constructor
   · rintro ⟨w, hwM, hΩ, w1, hw1M, hW1, P1, hP1M, hP1', D, hDM, hDF, hDSub, hDStat⟩
     rw [realize_isOmega_iff hT hwM] at hΩ; simp only [envCons_zero] at hΩ; subst hΩ

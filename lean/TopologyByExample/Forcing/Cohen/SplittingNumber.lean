@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
-public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 public import TopologyByExample.Forcing.Cohen.Inclusion
 public import TopologyByExample.Forcing.Cohen.Support
 public import TopologyByExample.Forcing.Combinatorics.Splitting
@@ -14,6 +13,7 @@ public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 public import TopologyByExample.Forcing.Model.ChoiceRecursion
+public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Cohen forcing keeps a small splitting family
@@ -460,7 +460,8 @@ theorem cohenPoset_preserves_splitting_aleph1 (M : CTM.{u}) (hCH : CHIn M.carrie
   let I := ZFSet.sep (fun α => ∃ n ∈ ZFSet.omega.{u},
     ∃ p ∈ apply F n, ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
       ZFSet.pair (ZFSet.pair α m) b ∈ p) κ
-  obtain ⟨hIM, hICnt⟩ := cohenPoset_nice_support_countable (M := M.carrier) hκM hFFuns
+  obtain ⟨hIM, hICnt⟩ := cohenPoset_support_countable (M := M.carrier) hκM hW
+    isCountableIn_omega hFFuns
   have hHit : ∀ r ∈ (cohenPoset M.carrier I hIM).P, poset.Compat p₀ r →
       ∀ B ∈ ZFSet.omega.{u}, ∃ a ∈ ZFSet.omega.{u}, B ∈ a ∧
         ∃ u ∈ apply F a, poset.Compat r u := by

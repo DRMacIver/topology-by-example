@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SouslinExtension.QSet
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
-import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
 # Cardinal characteristics after forcing with a Souslin tree
@@ -59,7 +58,7 @@ private theorem antichains_le_continuum (P : ForcingPoset M) (hc : HasCCC M P)
   have hPW := powersetIn_mem hW
   have hWW := prod_mem hW hW
   exact hasInjectionIn_trans (antichainsIn_mem P) (funsIn_mem hW h1) hPW
-    (hasInjectionIn_antichainsIn_funsIn P hc h1 omega_subset_aleph1In hP)
+    (hasInjectionIn_antichainsIn_funsIn h1 omega_subset_aleph1In hW P hP hc)
     (hasInjectionIn_trans (funsIn_mem hW h1) (funsIn_mem hW hPW) hPW
       (hasInjectionIn_funsIn_of_codomain hW h1 hPW (hasInjectionIn_cardSuccIn_powersetIn hW))
       (hasInjectionIn_trans (funsIn_mem hW hPW) (powersetIn_mem hWW) hPW

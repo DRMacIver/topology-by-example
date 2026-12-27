@@ -9,6 +9,7 @@ public import Mathlib.Data.Set.Finite.Lattice
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Delta
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Lift
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Rare
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 
 /-!
 # A double Δ-system with numbered tokens

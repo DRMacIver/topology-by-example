@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Amalgamation
+public import TopologyByExample.Forcing.Preservation.SigmaCentred
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Definability.Choice
 

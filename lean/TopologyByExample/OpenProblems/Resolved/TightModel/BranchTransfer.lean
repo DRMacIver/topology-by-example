@@ -65,7 +65,7 @@ theorem countable (l : Lift V W) (ha : A ∈ V) (h : IsCountableIn W A) : IsCoun
 
 /-- An old club remains a club when ω₁ is preserved. -/
 theorem club (he : aleph1In W = aleph1In V) (hc : IsClubIn V C) : IsClubIn W C := by
-  unfold IsClubIn
+  unfold IsClubIn IsClubInAt
   rw [he]
   exact hc
 

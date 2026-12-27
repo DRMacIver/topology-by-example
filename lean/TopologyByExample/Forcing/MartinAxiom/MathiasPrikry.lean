@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.Pseudointersection
 public import TopologyByExample.Forcing.MartinAxiom.Approximation
-import TopologyByExample.Forcing.Cardinals.InfiniteSets
+import TopologyByExample.Forcing.Cardinals.Hessenberg
 
 /-!
 # Pseudointersections from Martin's axiom

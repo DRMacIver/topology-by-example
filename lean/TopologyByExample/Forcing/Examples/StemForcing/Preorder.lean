@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.SmallSubsets
+public import TopologyByExample.Forcing.FormulaMeta.Tactic
 import TopologyByExample.Forcing.FormulaMeta.Lib
 import TopologyByExample.Forcing.IndependentSplitting.Uniform
-public meta import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!
 # The product of Mathias forcing with an ultrafilter and Hechler forcing

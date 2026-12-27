@@ -163,7 +163,7 @@ theorem exists_decides (hb : IsGeneric (souslinTreePoset S hS hT) b) (hs₀ : s�
   have haN := trans hκN ha
   have haK := hNK haN
   -- the section is bounded, so it belongs to the ground model
-  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (N := K) hw isCountableIn_omega
+  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (M := K) hw isCountableIn_omega
     (R := fun m γ ↦ ∀ c ∈ κ, Rel (R b) a m c → c ∈ γ) (by unfold Rel; zfdef) fun m hm ↦ by
       have hmK : m ∈ K := trans hw hm
       obtain ⟨β, hβ, h⟩ := exists_bound_of_isCountableIn_aleph1 (M := K)
@@ -195,7 +195,7 @@ theorem exists_decides (hb : IsGeneric (souslinTreePoset S hS hT) b) (hs₀ : s�
   let g := genericSet (souslinTreePoset S hS hT) b
   have hg : g ∈ K := genericSet_mem_genericExtension _ hb.toIsFilter
   have hgm {z} : z ∈ g ↔ z ∈ b := mem_genericSet hb.subset
-  obtain ⟨α', hα', hαb'⟩ := exists_countable_bound (N := K) hYK
+  obtain ⟨α', hα', hαb'⟩ := exists_countable_bound (M := K) hYK
     (isCountableIn_of_subset hYK (prod_mem hw hαK) ZFSet.sep_subset
       (isCountableIn_prod hw hαK isCountableIn_omega (isCountableIn_of_mem_aleph1In hα)))
     (R := fun z γ ↦ ∃ s ∈ g, dom s = γ ∧ ∃ m ∈ ZFSet.omega, ∃ c ∈ κ, z = ZFSet.pair m c ∧

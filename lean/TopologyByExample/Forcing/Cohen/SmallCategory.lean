@@ -45,7 +45,7 @@ public noncomputable def smallCategoryAtAlephThree :
   faithful := and_congr (satisfies_continuumAtSentence_univ_iff 3)
     meagreUniformityEqAleph1IndependentOfZFC.faithful
   model := by
-    obtain ⟨M, hCH⟩ := exists_ctm_CH.{0}
+    obtain ⟨M, hCH⟩ := exists_ctm_ch_constructible.{0}
     let P := cohenPoset M.carrier (alephNatIn M.carrier 3) (alephNatIn_mem 3)
     obtain ⟨G, hG, _⟩ := exists_generic M P P.one_mem_P
     have hs : aleph1In M.carrier ⊆ alephNatIn M.carrier 3 :=

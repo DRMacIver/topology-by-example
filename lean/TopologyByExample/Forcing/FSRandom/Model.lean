@@ -513,7 +513,7 @@ private theorem fsRandom_prod_hasCCC_succ (M : CTM.{u}) {book β : ZFSet.{u}}
           ⟨hwp, γ, hγβ, η,
             (ZFSet.pair_mem_prod.mp (((mem_fsDomain hInsM).mp hpP).2.1 (hE ▸ hwp))).2, hE⟩,
         fun w hwp ⟨γ, hγβ, η, _, hE⟩ => mem_restrict.mpr ⟨hwp, γ, hγβ, η, hE⟩⟩
-  exact fsIter_prod_succ_contra M Prodβ hIH hfM
+  exact HasCCC.false_of_bounded M Prodβ hIH hfM
     (fun ξ hξ1 => by
       obtain ⟨p, hpP, t, htT, _, _, hfγ⟩ := hfSpec ξ hξ1
       exact ⟨ZFSet.pair (restrict p β) t,

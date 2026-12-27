@@ -8,7 +8,9 @@ module
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Collapse.CH
+public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Sentences.Blocks
+import TopologyByExample.Forcing.Ambient.Cardinals
 import TopologyByExample.Forcing.Examples.StemForcing.Model
 
 /-!
@@ -142,7 +144,7 @@ def smallPowerAboveContinuumIndependentOfZFC :
   faithful := satisfies_smallPowerAboveContinuumSentence_univ_iff
   model := let ⟨M, h⟩ := exists_ctm_smallPowerAboveContinuum.{0}
     ⟨M, satisfies_smallPowerAboveContinuumSentence_iff.mpr h⟩
-  model_not := let ⟨M, h⟩ := exists_ctm_CH.{0}
+  model_not := let ⟨M, h⟩ := exists_ctm_ch_constructible.{0}
     ⟨M, fun hs ↦ not_smallPowerAboveContinuumIn_of_chIn h
       (satisfies_smallPowerAboveContinuumSentence_iff.mp hs)⟩
 

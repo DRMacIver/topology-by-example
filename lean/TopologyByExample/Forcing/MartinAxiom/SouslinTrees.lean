@@ -7,9 +7,10 @@ module
 
 public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.Souslin.Poset
-import TopologyByExample.Forcing.Cardinals.AlephOneUnions
+import TopologyByExample.Forcing.Cardinals.Unions
 import TopologyByExample.Forcing.Cardinals.CountableFunctions
-import TopologyByExample.Forcing.Cardinals.CountableUnions
+import TopologyByExample.Forcing.Cohen.Poset
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Martin's axiom and Souslin trees

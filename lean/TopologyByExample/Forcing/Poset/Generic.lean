@@ -101,6 +101,42 @@ theorem meets_definable_denseBelow (hG : IsGeneric poset G) {p : ZFSet.{u}} (hp 
   obtain ⟨q, hqG, hqD, hqp⟩ := hG.meets_denseBelow hp hDM hD
   exact ⟨q, hqG, (ZFSet.mem_sep.mp hqD).2, hqp⟩
 
+/-- Below every member of a generic filter there is a member which satisfies a definable property
+`Q`, or no stronger condition of which satisfies `Q`. -/
+theorem exists_decides (hG : IsGeneric poset G) {p : ZFSet.{u}} (hp : p ∈ G)
+    {Q : ZFSet.{u} → Prop} (hQ : Definable1 M Q) :
+    ∃ q ∈ G, poset.Le q p ∧ (Q q ∨ ∀ r ∈ poset.P, poset.Le r q → ¬ Q r) := by
+  obtain ⟨q, hq, h, hqp⟩ := hG.meets_definable_denseBelow hp
+    (Q := fun q ↦ Q q ∨ ∀ r ∈ poset.P, poset.Le r q → ¬ Q r)
+    (hQ.or (DefinablePred.ball_const TransitiveModel.trans poset.P_mem
+      ((poset.delta0_le 0 1).toDefinable.imp hQ.not))) fun q hq _ ↦ by
+    by_cases h : ∃ r ∈ poset.P, poset.Le r q ∧ Q r
+    · obtain ⟨r, hr, hrq, h⟩ := h
+      exact ⟨r, hr, hrq, .inl h⟩
+    · exact ⟨q, hq, .refl hq, .inr fun r hr hrq hQ ↦ h ⟨r, hr, hrq, hQ⟩⟩
+  exact ⟨q, hq, hqp, h⟩
+
+/-- A generic filter contains a condition with a definable property if every member of the filter
+has an extension with this property. -/
+theorem meets_of_refinements (hG : IsGeneric poset G) {F : ZFSet.{u} → Prop} (hF : Definable1 M F)
+    (h : ∀ p ∈ G, ∃ q ∈ poset.P, poset.Le q p ∧ F q) : ∃ p ∈ G, F p := by
+  obtain ⟨p, hp, -, hq⟩ := hG.exists_decides hG.one_mem hF
+  obtain ⟨q, hq', hqp, hf⟩ := h p hp
+  exact ⟨p, hp, hq.resolve_right fun h ↦ h q hq' hqp hf⟩
+
+/-- A condition which is compatible with all members of a generic filter belongs to the filter. -/
+theorem mem_of_compat (hG : IsGeneric poset G) {p : ZFSet.{u}} (hp : p ∈ poset.P)
+    (h : ∀ q ∈ G, poset.Compat q p) : p ∈ G := by
+  have hd : Definable1 M (fun q ↦ poset.Le q p) :=
+    ((poset.delta0_le 1 0).spec (TransitiveModel.trans poset.P_mem hp)).toDefinable
+  obtain ⟨q, hq, hqp⟩ := hG.meets_of_refinements hd h
+  exact hG.upward hq hp hqp
+
+/-- A generic filter is maximal among the filters. -/
+theorem eq_of_subset_filter {H : Set ZFSet.{u}} (hG : IsGeneric poset G) (hH : IsFilter poset H)
+    (h : G ⊆ H) : G = H :=
+  h.antisymm fun _ hp ↦ hG.mem_of_compat (hH.subset hp) fun _ hq ↦ hH.compat (h hq) hp
+
 end IsGeneric
 
 /-- The ZFC set corresponding to a subset `G ⊆ poset.P`. -/

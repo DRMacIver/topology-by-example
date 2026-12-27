@@ -239,6 +239,19 @@ theorem finite_of_relation {α β : Type*} [Nonempty α] {s : Set α} {t : Set �
   exact hs.of_injOn (f := g) (fun y hy ↦ hg y hy) fun y hy z hz he ↦
     h _ (hg y hy) y z (hg' y hy) (he.symm ▸ hg' z hz)
 
+/-- A function with a finite domain is finite. -/
+theorem isFiniteIn_of_isFunction_dom_finite {p : ZFSet.{u}} (hp : p ∈ M) (hf : IsFunction p)
+    (hd : IsFiniteIn M (dom p)) : IsFiniteIn M p := by
+  refine isFiniteIn_of_finite hp ((hd.finite.image fun x ↦ ZFSet.pair x (apply p x)).subset
+    fun z hz ↦ ?_)
+  obtain ⟨x, y, rfl⟩ := hf.1 z hz
+  exact ⟨x, mem_dom.mpr ⟨y, hz⟩, congrArg _ (apply_eq_of_mem hf hz)⟩
+
+/-- Every natural number is countable. -/
+theorem isCountableIn_zfNat (n : ℕ) : IsCountableIn M (zfNat n) :=
+  hasInjectionIn_of_subset (TransitiveModel.zfNat_mem n)
+    (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n))
+
 /-- Projection of the domain of a finite relation. -/
 theorem finite_dom {A : ZFSet.{u}} (h : Set.Finite {x | x ∈ A}) : Set.Finite {x | x ∈ dom A} := by
   refine finite_of_relation h (fun z a ↦ ∃ b, z = ZFSet.pair a b) ?_ ?_
@@ -316,5 +329,15 @@ theorem mem_finSubsetsIn {A s : ZFSet.{u}} (hA : A ∈ M) :
 
 theorem finSubsetsIn_mem {A : ZFSet.{u}} (hA : A ∈ M) : finSubsetsIn M A ∈ M :=
   TransitiveModel.sep_mem_of_definable definable1_isFiniteIn (TransitiveModel.powersetIn_mem hA)
+
+omit [TransitiveModel M] in
+/-- For a set `d` which is finite in `M` and any `α` and `β` there is a natural number `n` such that
+neither `(α, n)` nor `(β, n)` lies in `d`. -/
+theorem exists_nat_notMem_pair_dom {d : ZFSet.{u}} (hd : IsFiniteIn M d) (α β : ZFSet.{u}) :
+    ∃ n : ℕ, ZFSet.pair α (zfNat n) ∉ d ∧ ZFSet.pair β (zfNat n) ∉ d := by
+  have h (γ : ZFSet.{u}) : {n : ℕ | ZFSet.pair γ (zfNat n) ∈ d}.Finite :=
+    hd.finite.preimage fun _ _ _ _ h ↦ zfNat_injective (ZFSet.pair_inj.mp h).2
+  obtain ⟨n, hn⟩ := ((h α).union (h β)).exists_notMem
+  exact ⟨n, not_or.mp hn⟩
 
 end TopologyByExample.Forcing

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cohen.AlephTwoModel
-public import TopologyByExample.Forcing.Logic.CountableModels
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.Forcing.Sentences.Reals
 import TopologyByExample.Forcing.Cohen.AlephOmega

@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 public import TopologyByExample.Forcing.LargeCardinals.StageClosure
 public import TopologyByExample.Forcing.LargeCardinals.UltrapowerSubsets
 public import TopologyByExample.Forcing.Names.Pools
-public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 public import TopologyByExample.Forcing.Proper.ClubWitness
 public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 public import TopologyByExample.Forcing.ProperForcingAxiom.Iteration

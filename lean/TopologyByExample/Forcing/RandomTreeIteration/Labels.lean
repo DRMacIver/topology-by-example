@@ -10,7 +10,7 @@ import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.HechlerIteration.Cond
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Kept
-import TopologyByExample.Forcing.Names.Decisions
+import TopologyByExample.Forcing.Extension.Decisions
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

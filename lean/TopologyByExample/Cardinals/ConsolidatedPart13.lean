@@ -1491,7 +1491,7 @@ private theorem old_double_subset {M N : Set ZFSet.{u}} [TransitiveModel M] [Tra
   · rw [he]
   have hi := (hasInjectionIn_of_mem_cardSuccIn hm h).in_larger_model hMN
   exact (not_hasInjectionIn_cardSuccIn hn (hasInjectionIn_trans (cardSuccIn_mem hn) (hMN hm)
-    hn hi (hasInjectionIn_of_subset (hMN hm) (old_successor_subset hMN hκ)))).elim
+    hn hi (hasInjectionIn_of_subset (hMN hm) (cardSuccIn_subset_of_subset hMN hκ)))).elim
 
 private theorem old_double_extension {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
     (ho : OldDoubleBound M) (hMN : M ⊆ N) {κ : ZFSet.{u}} (hκ : κ ∈ M)

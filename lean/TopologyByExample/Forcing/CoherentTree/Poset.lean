@@ -7,10 +7,12 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.CoherentTree.Branches
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
+public import TopologyByExample.Forcing.CoherentTree.Thin
+public import TopologyByExample.Forcing.Poset.Product
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
 import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Preservation.ProductCCC
 
 /-!
 # Destroying the Souslin trees of an extension

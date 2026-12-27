@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
-import TopologyByExample.Forcing.Combinatorics.ClubIntersections
-import TopologyByExample.Forcing.Combinatorics.PressingDown
+import TopologyByExample.Forcing.Cardinals.CountableFunctions
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Souslin.Levels
 
@@ -201,7 +200,7 @@ theorem exists_club_settled (hS : S ∈ M) (hT : IsBinarySouslinTreeIn M S) (hD 
           · push Not at h
             exact ⟨x, hx, fun _ h ↦ h, .inr h⟩
       have hγM := trans h1 hγ
-      obtain ⟨α, hα, hb⟩ := exists_countable_bound (N := M)
+      obtain ⟨α, hα, hb⟩ := exists_countable_bound (M := M)
         (sep_mem_of_definable (P := fun t ↦ dom t = γ) (by zfdef [hd]) hS)
         (isCountableIn_treeLevel hS hT hγ) (R := fun t q ↦ ZFSet.pair (ZFSet.pair t β) q ∈ c)
         (by zfdef) fun t ht ↦ by

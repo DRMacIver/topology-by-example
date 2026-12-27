@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
 public import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
+import TopologyByExample.Forcing.Submodels.SkolemHullSize
+import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!
 # Existence of countable and `ℵ₁`-sized long-limit elementary submodels
@@ -43,13 +44,37 @@ theorem exists_countableElemModel {V : Set ZFSet.{u}} [TransitiveModel V]
   have hX'M : X' ∈ V := insert_mem (empty_mem V) hXM
   have hX'H : X' ⊆ heredCardLtIn V θ := fun z hz ↦
     (ZFSet.mem_insert_iff.mp hz).elim (fun h ↦ h ▸ hSize.empty) (fun h ↦ hXH h)
-  have hX'C : IsCountableIn V X' := by
-    have h0 : IsCountableIn V ({∅} : ZFSet.{u}) := isCountableIn_singleton (empty_mem V)
-    have heq : X' = {∅} ∪ X := by ext z; simp [X', ZFSet.mem_insert_iff, ZFSet.mem_union]
-    rw [heq]; exact isCountableIn_union (singleton_mem (empty_mem V)) hXM h0 hXC
+  have hX'C : IsCountableIn V X' := isCountableIn_insert (empty_mem V) hXM hXC
   obtain ⟨K, -, hX'K, hEl⟩ := exists_countable_elemSubmodel hSize.space_mem hX'M hX'H hX'C
   exact ⟨K, fun z hz ↦ hX'K (ZFSet.mem_insert_of_mem _ hz),
     CountableElemModel.ofIsCountableElemSubmodel hSize hEl ⟨∅, hX'K (ZFSet.mem_insert _ _)⟩⟩
+
+/-- Convert a `PureDelta0` predicate into a `DefinablePred` binding `ls` after the first
+`k` free variables. -/
+theorem pureDelta0_toDefParams {V : Set ZFSet.{u}} [TransitiveModel V] (k : ℕ)
+    {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P)
+    (ls : List ZFSet.{u}) (hls : ∀ z ∈ ls, z ∈ V) :
+    DefinablePred V (fun ρ ↦ P (fun i ↦ if i < k then ρ i else ls.getD (i - k) ∅)) := by
+  obtain ⟨φ, hφ⟩ := hP.toPureFormula
+  let ps : ℕ → ZFSet.{u} := fun i ↦ ls.getD i ∅
+  have hps : ∀ i, ps i ∈ V := fun i ↦ by
+    dsimp only [ps]
+    induction ls generalizing i with
+    | nil => exact empty_mem V
+    | cons a l ih =>
+      cases i with
+      | zero => exact hls a (by simp)
+      | succ i => exact ih (fun z hz ↦ hls z (by simp [hz])) i
+  let sh : ℕ → ℕ := fun i ↦ if i < k then 2 * i else 2 * (i - k) + 1
+  refine ⟨φ.reindex sh, ps, hps, fun ρ hρ ↦ ?_⟩
+  rw [realize_reindex]
+  have hc : interleave ρ ps ∘ sh = fun i ↦ if i < k then ρ i else ps (i - k) := by
+    funext i; dsimp only [Function.comp_apply, sh]; split_ifs
+    · exact interleave_even ρ ps i
+    · exact interleave_odd ρ ps (i - k)
+  rw [hc]
+  exact (hφ V (fun _ _ hu hv ↦ trans hu hv) (fun i ↦ if i < k then ρ i else ps (i - k))
+    fun i ↦ by split_ifs <;> [exact hρ _; exact hps _]).symm
 
 /-! ### `ω₁`-chain of Skolem hulls closed under `ω₂`-suprema -/
 
@@ -81,9 +106,9 @@ private theorem paneStep_mem {V : Set ZFSet.{u}} [TransitiveModel V] {H R Z₀ �
     (hHM : H ∈ V) (hRM : R ∈ V) (hZ₀M : Z₀ ∈ V) (hκ : κ ∈ V) (hα : α ∈ V) (hg : g ∈ V) :
     paneStep H R Z₀ κ α g ∈ V := by
   unfold paneStep; split_ifs
-  · exact skolemHull_mem_general hHM hRM hZ₀M
+  · exact skolemHull_mem hHM hRM hZ₀M
   · have hprev := apply_mem hg (sUnion_mem hα)
-    exact skolemHull_mem_general hHM hRM (insert_mem (sUnion_mem (inter_mem hprev hκ)) hprev)
+    exact skolemHull_mem hHM hRM (insert_mem (sUnion_mem (inter_mem hprev hκ)) hprev)
   · exact sUnion_mem (ran_mem hg)
 
 private theorem sUnion_inter_aleph2_mem {V : Set ZFSet.{u}} [TransitiveModel V] {U : ZFSet.{u}}
@@ -259,7 +284,8 @@ private theorem paneChain_props {V : Set ZFSet.{u}} [TransitiveModel V]
       rw [hweq]
       by_cases h0 : α = ∅
       · rw [h0, paneStep_zero]
-        exact ⟨skolemHull_subset_ambient, size_aleph1_skolemHull hHM hRM hZ₀M hZ₀H hWO hZ₀sz⟩
+        exact ⟨skolemHull_subset_ambient, hasInjectionIn_skolemHull hHM hRM hZ₀M hZ₀H hWO
+          aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hZ₀sz⟩
       · by_cases hs : ZFSet.sUnion α ∈ α
         · rw [paneStep_succ _ _ _ _ _ _ hs]
           have hprev : apply (wfRecGraph stepF α) (ZFSet.sUnion α) = seq (ZFSet.sUnion α) :=
@@ -283,7 +309,8 @@ private theorem paneChain_props {V : Set ZFSet.{u}} [TransitiveModel V]
               ext x; simp [ZFSet.mem_insert_iff, ZFSet.mem_union]
             rw [he]; exact hasInjectionIn_union_aleph1 (singleton_mem (trans hκ hγ))
               (hseqM _ hpa) hsng (ih _ hs hpa).2
-          exact ⟨skolemHull_subset_ambient, size_aleph1_skolemHull hHM hRM hWM hWH hWO hWsz⟩
+          exact ⟨skolemHull_subset_ambient, hasInjectionIn_skolemHull hHM hRM hWM hWH hWO
+            aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hWsz⟩
         · rw [paneStep_limit _ _ _ _ _ _ h0 hs]
           have hGαM : wfRecGraph stepF α ∈ V :=
             wfRecGraph_mem (fun _ hα' _ hg ↦ paneStep_mem hHM hRM hZ₀M hκ hα' hg)

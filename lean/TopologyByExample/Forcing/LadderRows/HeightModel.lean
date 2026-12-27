@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Combinatorics.PressingDown
 public import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.Proper.ClubWitness
 import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
@@ -41,7 +40,7 @@ theorem model_hull (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : aleph1
     (hXH : X ⊆ heredCardLtIn V θ) (hc : IsCountableIn V X) :
     Model V θ (skolemHull (heredCardLtIn V θ) R X) :=
   have hHM : heredCardLtIn V θ ∈ V := heredCardLtIn_mem hθ
-  ⟨hθ, hr, h1, skolemHull_mem_general hHM hR hX, isCountableIn_skolemHull hHM hR hX hXH hWO hc,
+  ⟨hθ, hr, h1, skolemHull_mem hHM hR hX, isCountableIn_skolemHull hHM hR hX hXH hWO hc,
     skolemHull_subset_ambient, fun φ ρ hρ ↦ skolemHull_realize_iff hWO φ ρ hρ⟩
 
 /-- A stationary set contains the height of the Skolem hull of the union of a given countable set
@@ -65,7 +64,7 @@ theorem exists_hull_height (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 
     skolemHull_subset_base (hXH he)
   have hsub {e : ZFSet.{u}} (he : e ∈ aleph1In V) : e ⊆ aleph1In V := hwo.isTransitive _ he
   have hNmM {e : ZFSet.{u}} (he : e ∈ aleph1In V) : Nm e ∈ V :=
-    skolemHull_mem_general hHM hR (union_mem (trans hwM he) hS)
+    skolemHull_mem hHM hR (union_mem (trans hwM he) hS)
   have hNmc {e : ZFSet.{u}} (he : e ∈ aleph1In V) : IsCountableIn V (Nm e) :=
     isCountableIn_skolemHull hHM hR (union_mem (trans hwM he) hS) (hXH (hsub he)) hWO
       (isCountableIn_union (trans hwM he) hS (isCountableIn_of_mem_aleph1In he) hc)

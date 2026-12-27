@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Names.Decisions
+public import TopologyByExample.Forcing.Extension.Decisions
 public import TopologyByExample.Forcing.Souslin.Levels
 public import TopologyByExample.Forcing.Souslin.Poset
 

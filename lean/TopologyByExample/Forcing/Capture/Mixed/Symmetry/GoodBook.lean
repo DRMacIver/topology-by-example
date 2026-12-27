@@ -113,7 +113,8 @@ private theorem horSentence_extension_iff (M : CTM.{u}) (P : ForcingPoset M.carr
     powersetIn_mem_heredCardLtIn_extension M P h.mem h.regular h.omega hA h.power
       (powersetIn_mem_heredCardLtIn_of_injection h.mem h.regular h.omega (h.prod hA h.points)
         (prod_mem aleph1In_mem P.P_mem)
-        (hasInjectionIn_prod_right (h.mem_V hA) aleph1In_mem P.P_mem hi) hp) hH
+        (hasInjectionIn_prod_map (h.mem_V hA) P.P_mem aleph1In_mem P.P_mem hi
+          (hasInjectionIn_refl P.P_mem)) hp) hH
   have count {A : ZFSet.{u}} (hA : A ∈ heredCardLtIn M.carrier θ)
       (hc : IsCountableIn M.carrier A) :=
     pow hA (hasInjectionIn_trans (h.mem_V hA) omega_mem aleph1In_mem hc

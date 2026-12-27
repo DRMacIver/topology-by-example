@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Laver.LevelFusion
 public import TopologyByExample.Forcing.Laver.Slalom
 public import TopologyByExample.Forcing.LaverHitting.Support
-public import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Preserving a hitting set through Laver fusion

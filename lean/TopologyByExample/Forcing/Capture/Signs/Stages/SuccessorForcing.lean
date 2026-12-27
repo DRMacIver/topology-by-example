@@ -102,8 +102,8 @@ theorem forcingModel (h : ForcingModel I.poset θ K) (h' : ForcingModel I.prev.p
   have hNM := h.inside hN
   have hpush : HasInjectionIn M.carrier (ZFSet.prod (entries M.carrier true) I.prev.poset.P)
       I.poset.P := by
-    refine hasInjectionIn_of_uniqueCode (prod_mem hNM I.prev.poset.P_mem) I.poset.P_mem
-      (R := fun z q ↦ ∃ e ∈ entries M.carrier true, ∃ p ∈ I.prev.poset.P,
+    refine hasInjectionIn_of_selector (prod_mem hNM I.prev.poset.P_mem) I.poset.P_mem
+      (P := fun z q ↦ ∃ e ∈ entries M.carrier true, ∃ p ∈ I.prev.poset.P,
         z = ZFSet.pair e p ∧ (∀ x ∈ p, x ∈ q) ∧ ZFSet.pair j e ∈ q ∧
           ∀ x ∈ q, x ∈ p ∨ x = ZFSet.pair j e) ?_ ?_ ?_
     · have hP := I.prev.poset.P_mem
@@ -134,8 +134,8 @@ theorem forcingModel (h : ForcingModel I.poset θ K) (h' : ForcingModel I.prev.p
     (el.inside (up hN)) ?_ hext
   have hXV := el.inside (up hX)
   have hYV := el.inside hYN
-  refine hasInjectionIn_of_uniqueCode (el.inside hP) (el.inside (up hN))
-    (R := fun t e ↦ ∃ a ∈ (M.extend _ hg).carrier, a = apply X e ∧ ZFSet.pair a t ∈ val G Y)
+  refine hasInjectionIn_of_selector (el.inside hP) (el.inside (up hN))
+    (P := fun t e ↦ ∃ a ∈ (M.extend _ hg).carrier, a = apply X e ∧ ZFSet.pair a t ∈ val G Y)
     ?_ ?_ ?_
   · zfdef [apply_def (V := (M.extend _ hg).carrier)]
   · intro t ht

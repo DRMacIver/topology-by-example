@@ -22,6 +22,8 @@ universe u
 
 namespace TopologyByExample.Forcing
 
+open TransitiveModel (funsIn funsIn_mem mem_funsIn powersetIn powersetIn_mem mem_powersetIn)
+
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Candidate counterexample pair `q = (h, D)` at stage `α` relative to earlier guesses `r`:
@@ -80,7 +82,7 @@ private theorem isCandAt_iff_raw {κ S α r q : ZFSet.{u}}
         ∀ β ∈ D,
           (∃ f ∈ funsIn M κ κ, (∀ p ∈ h, p ∈ f) ∧
               (∀ p ∈ f, p ∈ h ∨ ∃ ξ ∈ κ, ξ ∉ α ∧ ∃ z ∈ κ, z = ∅ ∧ p = ZFSet.pair ξ z) ∧
-              ∃ y ∈ TransitiveModel.powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) →
+              ∃ y ∈ powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) →
           ∃ h' ∈ ran r, ZFSet.pair β h' ∈ r ∧
             ¬ ((∀ p ∈ h, (∃ ξ ∈ β, ∃ u ∈ α, p = ZFSet.pair ξ u) → p ∈ h') ∧
                (∀ p ∈ h', p ∈ h ∧ ∃ ξ ∈ β, ∃ u ∈ α, p = ZFSet.pair ξ u)) := by
@@ -107,7 +109,7 @@ private theorem isCandAt_iff_raw {κ S α r q : ZFSet.{u}}
       (β ∈ apply S (zeroExt κ α h) ↔
         ∃ f ∈ funsIn M κ κ, (∀ p ∈ h, p ∈ f) ∧
           (∀ p ∈ f, p ∈ h ∨ ∃ ξ ∈ κ, ξ ∉ α ∧ ∃ z ∈ κ, z = ∅ ∧ p = ZFSet.pair ξ z) ∧
-          ∃ y ∈ TransitiveModel.powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) := by
+          ∃ y ∈ powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) := by
     intro h β hhM hhF
     obtain ⟨hExtFuns, _, hExtUniq⟩ := zeroExt_props hκM hκOrd h0κ hακ hhM hhF
     constructor
@@ -196,10 +198,10 @@ theorem diamondStat_guess_exists (hProp : SatisfiesAxLProp M)
       Order.IsSuccLimit θ₀ ∧ Ordinal.omega0.{u} < θ₀ ∧
       θ₀.toZFSet ∈ M ∧ lStage θ₀ ∈ M ∧ lOrder θ₀ ∈ M ∧
       κ ∈ lStage θ₀ ∧ S ∈ lStage θ₀ ∧ funsIn M κ κ ∈ lStage θ₀ ∧
-      TransitiveModel.powersetIn M κ ∈ lStage θ₀ ∧
-      TransitiveModel.powersetIn M (ZFSet.prod κ κ) ∈ lStage θ₀ ∧
+      powersetIn M κ ∈ lStage θ₀ ∧
+      powersetIn M (ZFSet.prod κ κ) ∈ lStage θ₀ ∧
       g ∈ M ∧
-      ZFSet.IsFunc κ (TransitiveModel.powersetIn M (ZFSet.prod κ κ)) g ∧
+      ZFSet.IsFunc κ (powersetIn M (ZFSet.prod κ κ)) g ∧
       (∀ α ∈ κ, ZFSet.IsFunc α α (apply g α)) ∧
       (∀ α ∈ κ, ∀ h D, ZFSet.pair h D ∈ lStage θ₀ →
         IsCandAt κ S α (restrict g α) (ZFSet.pair h D) →
@@ -207,16 +209,16 @@ theorem diamondStat_guess_exists (hProp : SatisfiesAxLProp M)
           ¬ IsCandAt κ S α (restrict g α) q') →
         apply g α = h) := by
   have hT := TransitiveModel.trans (M := M)
-  have hκOrd : ZFSet.IsOrdinal κ := hReg.1.1
-  have h0κ : (∅ : ZFSet.{u}) ∈ κ := hκOrd.isTransitive _ hReg.2.1 ZFSet.omega_zero
+  have hκOrd : ZFSet.IsOrdinal κ := hReg.1.1.1
+  have h0κ : (∅ : ZFSet.{u}) ∈ κ := hReg.1.2.1 ZFSet.omega_zero
   have hFunsM : funsIn M κ κ ∈ M := funsIn_mem hκM hκM
-  have hPowκM : TransitiveModel.powersetIn M κ ∈ M := TransitiveModel.powersetIn_mem hκM
+  have hPowκM : powersetIn M κ ∈ M := powersetIn_mem hκM
   have hProdM : ZFSet.prod κ κ ∈ M := TransitiveModel.prod_mem hκM hκM
-  have hPowProdM : TransitiveModel.powersetIn M (ZFSet.prod κ κ) ∈ M :=
-    TransitiveModel.powersetIn_mem hProdM
+  have hPowProdM : powersetIn M (ZFSet.prod κ κ) ∈ M :=
+    powersetIn_mem hProdM
   let A₀ := insert κ (insert S (insert (funsIn M κ κ)
-    (insert (TransitiveModel.powersetIn M κ)
-      (insert (TransitiveModel.powersetIn M (ZFSet.prod κ κ)) (∅ : ZFSet.{u})))))
+    (insert (powersetIn M κ)
+      (insert (powersetIn M (ZFSet.prod κ κ)) (∅ : ZFSet.{u})))))
   have hA₀M : A₀ ∈ M := TransitiveModel.insert_mem hκM (TransitiveModel.insert_mem hSM
     (TransitiveModel.insert_mem hFunsM (TransitiveModel.insert_mem hPowκM
       (TransitiveModel.insert_mem hPowProdM (TransitiveModel.empty_mem M)))))
@@ -226,13 +228,13 @@ theorem diamondStat_guess_exists (hProp : SatisfiesAxLProp M)
   have hSL : S ∈ lStage θ₀ := hTr _ hA₀L (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _))
   have hFunsL : funsIn M κ κ ∈ lStage θ₀ := hTr _ hA₀L
     (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _)))
-  have hPowκL : TransitiveModel.powersetIn M κ ∈ lStage θ₀ := hTr _ hA₀L
+  have hPowκL : powersetIn M κ ∈ lStage θ₀ := hTr _ hA₀L
     (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _
       (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _))))
-  have hPowProdL : TransitiveModel.powersetIn M (ZFSet.prod κ κ) ∈ lStage θ₀ := hTr _ hA₀L
+  have hPowProdL : powersetIn M (ZFSet.prod κ κ) ∈ lStage θ₀ := hTr _ hA₀L
     (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _
       (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _)))))
-  let l := [κ, S, funsIn M κ κ, TransitiveModel.powersetIn M κ, lStage θ₀, lOrder θ₀]
+  let l := [κ, S, funsIn M κ κ, powersetIn M κ, lStage θ₀, lOrder θ₀]
   have hl : ∀ z ∈ l, z ∈ M := fun z hz => by
     simp only [l, List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl | rfl | rfl | rfl <;> assumption
@@ -244,7 +246,7 @@ theorem diamondStat_guess_exists (hProp : SatisfiesAxLProp M)
           ∀ β ∈ D,
             (∃ f ∈ funsIn M κ κ, (∀ p' ∈ h, p' ∈ f) ∧
                 (∀ p' ∈ f, p' ∈ h ∨ ∃ ξ ∈ κ, ξ ∉ α ∧ ∃ z ∈ κ, z = ∅ ∧ p' = ZFSet.pair ξ z) ∧
-                ∃ y ∈ TransitiveModel.powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) →
+                ∃ y ∈ powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) →
             ∃ h' ∈ ran r, ZFSet.pair β h' ∈ r ∧
               ¬ ((∀ p' ∈ h, (∃ ξ ∈ β, ∃ u ∈ α, p' = ZFSet.pair ξ u) → p' ∈ h') ∧
                  (∀ p' ∈ h', p' ∈ h ∧ ∃ ξ ∈ β, ∃ u ∈ α, p' = ZFSet.pair ξ u))) ∧
@@ -253,7 +255,7 @@ theorem diamondStat_guess_exists (hProp : SatisfiesAxLProp M)
             ∀ β ∈ D,
               (∃ f ∈ funsIn M κ κ, (∀ p' ∈ h, p' ∈ f) ∧
                   (∀ p' ∈ f, p' ∈ h ∨ ∃ ξ ∈ κ, ξ ∉ α ∧ ∃ z ∈ κ, z = ∅ ∧ p' = ZFSet.pair ξ z) ∧
-                  ∃ y ∈ TransitiveModel.powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) →
+                  ∃ y ∈ powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) →
               ∃ h' ∈ ran r, ZFSet.pair β h' ∈ r ∧
                 ¬ ((∀ p' ∈ h, (∃ ξ ∈ β, ∃ u ∈ α, p' = ZFSet.pair ξ u) → p' ∈ h') ∧
                    (∀ p' ∈ h', p' ∈ h ∧ ∃ ξ ∈ β, ∃ u ∈ α, p' = ZFSet.pair ξ u)))) ∧
@@ -263,21 +265,21 @@ theorem diamondStat_guess_exists (hProp : SatisfiesAxLProp M)
           ∀ β ∈ D,
             (∃ f ∈ funsIn M κ κ, (∀ p' ∈ h, p' ∈ f) ∧
                 (∀ p' ∈ f, p' ∈ h ∨ ∃ ξ ∈ κ, ξ ∉ α ∧ ∃ z ∈ κ, z = ∅ ∧ p' = ZFSet.pair ξ z) ∧
-                ∃ y ∈ TransitiveModel.powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) →
+                ∃ y ∈ powersetIn M κ, ZFSet.pair f y ∈ S ∧ β ∈ y) →
             ∃ h' ∈ ran r, ZFSet.pair β h' ∈ r ∧
               ¬ ((∀ p' ∈ h, (∃ ξ ∈ β, ∃ u ∈ α, p' = ZFSet.pair ξ u) → p' ∈ h') ∧
                  (∀ p' ∈ h', p' ∈ h ∧ ∃ ξ ∈ β, ∃ u ∈ α, p' = ZFSet.pair ξ u)))) ∧
        ∃ ξ ∈ α, ∃ z ∈ κ, z = ∅ ∧ p = ZFSet.pair ξ z)) (ZFSet.prod κ κ)
   let g := wfRecGraph G κ
   have hgM : g ∈ M := wfRecGraph_mem hGM hGDef hκM
-  have hgFunc : ZFSet.IsFunc κ (TransitiveModel.powersetIn M (ZFSet.prod κ κ)) g := by
+  have hgFunc : ZFSet.IsFunc κ (powersetIn M (ZFSet.prod κ κ)) g := by
     refine ⟨fun p hp => ?_, fun α hα => ?_⟩
     · obtain ⟨α, hα, rfl⟩ := mem_wfRecGraph.mp hp
       have hValM : wfRec G α ∈ M := wfRec_mem hGM hGDef (hT hκM hα)
       have hValSub : wfRec G α ⊆ ZFSet.prod κ κ := by
         rw [wfRec_eq]; exact fun _ hx => (ZFSet.mem_sep.mp hx).1
       exact ZFSet.pair_mem_prod.mpr
-        ⟨hα, (TransitiveModel.mem_powersetIn hProdM).mpr ⟨hValM, hValSub⟩⟩
+        ⟨hα, (mem_powersetIn hProdM).mpr ⟨hValM, hValSub⟩⟩
     · refine ⟨wfRec G α, mem_wfRecGraph.mpr ⟨α, hα, rfl⟩, fun y hy => ?_⟩
       obtain ⟨_, _, hp⟩ := mem_wfRecGraph.mp hy; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; rfl
   have hgApp (α : ZFSet.{u}) (hα : α ∈ κ) : apply g α = wfRec G α :=

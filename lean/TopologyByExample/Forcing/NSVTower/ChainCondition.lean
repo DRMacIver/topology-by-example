@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.NSVTower.CohenTower
 public import TopologyByExample.Forcing.NSVTower.Product
 import Mathlib.Data.Set.Finite.Lattice

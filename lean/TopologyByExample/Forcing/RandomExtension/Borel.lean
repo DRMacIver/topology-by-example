@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.RandomExtension.Bounding
-import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Borel's conjecture after adding random reals

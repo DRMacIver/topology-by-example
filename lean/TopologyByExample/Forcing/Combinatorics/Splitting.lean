@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOne
-public import TopologyByExample.Forcing.Combinatorics.AxiomsReals
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Model.PairingNaturals
 import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PPoint.Recursion

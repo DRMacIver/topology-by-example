@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Unbounded
-import TopologyByExample.Forcing.Combinatorics.ClubIntersections
+import TopologyByExample.Forcing.Cardinals.AlephOne
 import TopologyByExample.Forcing.Combinatorics.Scales
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

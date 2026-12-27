@@ -6,651 +6,181 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOne
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Cardinals.Unions
+import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Model.ChoiceRecursion
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The `Δ`-system lemma
 
-In a transitive model every uncountable family of finite sets has an uncountable subfamily in which
-any two members have the same intersection.
+Let a function of a transitive model `M` assign a finite set to each member of an uncountable set.
+Then there is an uncountable subset such that any two values of the function on it have the same
+intersection (`exists_uncountable_delta_subset`). In particular every uncountable family of finite
+sets has an uncountable subfamily in which any two members have the same intersection
+(`delta_system_lemma`).
 
-This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The proof is by induction on the number of elements of the finite sets outside a common part `r`.
+Take a maximal set of indices such that any two of the finite sets meet only in `r`. If it is
+countable, then some `x ∉ r` belongs to uncountably many of the finite sets, by the pigeonhole
+principle (`pigeonhole_uncountable_to_countable`), and `x` is added to `r`.
+
+This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
-@[expose] public noncomputable section
+public section
 
 universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+open TransitiveModel
 
-/-- Step function for constructing an uncountable pairwise-disjoint subfamily by `wfRec` on
-`ω₁^M`: given a surjection `e : γ ↠ A`, at each step pick `e(ξ)` for the least `ξ ∈ γ` disjoint
-from `⋃₀ (ran r)`. -/
-private def disjStep (γ e : ZFSet.{u}) (_ r : ZFSet.{u}) : ZFSet.{u} :=
-  open Classical in
-  let U := ZFSet.sUnion (ran r)
-  if h : ∃ ξ ∈ γ, (apply e ξ) ∩ U = ∅ then
-    let S : Set Ordinal.{u} := { α | ∃ ξ ∈ γ, α = ξ.rank ∧ (apply e ξ) ∩ U = ∅ }
-    have hSne : S.Nonempty := by
-      obtain ⟨ξ, hξ, hdisj⟩ := h
-      exact ⟨ξ.rank, ξ, hξ, rfl, hdisj⟩
-    apply e (WellFounded.min (wellFounded_lt (α := Ordinal.{u})) S hSne).toZFSet
-  else ∅
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {A C F U W f r : ZFSet.{u}}
 
-private theorem disjStep_eq_iff {γ e x r y : ZFSet.{u}}
-    (hγOrd : ZFSet.IsOrdinal γ) (heFunc : IsFunction e) (heDom : dom e = γ) :
-    y = disjStep γ e x r ↔
-      (∃ ξ ∈ γ, ZFSet.pair ξ y ∈ e ∧
-        (∀ z ∈ y, ∀ t ∈ ran r, z ∉ t) ∧
-        ∀ η ∈ ξ, ∀ w ∈ ran e, ZFSet.pair η w ∈ e → ∃ z ∈ w, ∃ t ∈ ran r, z ∈ t) ∨
-      ((∀ ξ ∈ γ, ∀ w ∈ ran e, ZFSet.pair ξ w ∈ e → ∃ z ∈ w, ∃ t ∈ ran r, z ∈ t) ∧ y = ∅) := by
-  have hdisj_iff : ∀ w, w ∩ ZFSet.sUnion (ran r) = ∅ ↔ ∀ z ∈ w, ∀ t ∈ ran r, z ∉ t := by
-    intro w
-    constructor
-    · intro h z hzw t htr hzt
-      have : z ∈ w ∩ ZFSet.sUnion (ran r) :=
-        ZFSet.mem_inter.mpr ⟨hzw, ZFSet.mem_sUnion.mpr ⟨t, htr, hzt⟩⟩
-      exact ZFSet.notMem_empty _ (h ▸ this)
-    · intro h
-      ext z
-      simp only [ZFSet.mem_inter, ZFSet.mem_sUnion, ZFSet.notMem_empty, iff_false, not_and,
-        not_exists]
-      exact fun hzw t htr hzt => h z hzw t htr hzt
-  unfold disjStep
-  dsimp only
-  split_ifs with h
-  · let S : Set Ordinal.{u} :=
-      { α | ∃ ξ ∈ γ, α = ξ.rank ∧ (apply e ξ) ∩ ZFSet.sUnion (ran r) = ∅ }
-    have hSne : S.Nonempty := by
-      obtain ⟨ξ, hξ, hd⟩ := h; exact ⟨ξ.rank, ξ, hξ, rfl, hd⟩
-    let α₀ := WellFounded.min (wellFounded_lt (α := Ordinal.{u})) S hSne
-    obtain ⟨ξ₀, hξ₀γ, hξ₀r, hξ₀d⟩ := WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S hSne
-    have hα₀eq : α₀.toZFSet = ξ₀ := by
-      dsimp only [α₀]
-      rw [hξ₀r, (hγOrd.mem hξ₀γ).toZFSet_rank_eq]
-    have hξ₀pair : ZFSet.pair ξ₀ (apply e ξ₀) ∈ e := pair_apply_mem heFunc (heDom ▸ hξ₀γ)
-    have hmin : ∀ η ∈ ξ₀, ∀ w ∈ ran e, ZFSet.pair η w ∈ e → ∃ z ∈ w, ∃ t ∈ ran r, z ∈ t := by
-      intro η hη w _ hηw
-      have hηγ : η ∈ γ := hγOrd.isTransitive.mem_trans hη hξ₀γ
-      by_contra hno
-      push Not at hno
-      have hd : apply e η ∩ ZFSet.sUnion (ran r) = ∅ := by
-        rw [apply_eq_of_mem heFunc hηw]
-        exact (hdisj_iff w).mpr hno
-      exact WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
-        ⟨η, hηγ, rfl, hd⟩ (hξ₀r ▸ ZFSet.rank_lt_of_mem hη)
-    constructor
-    · intro hy
-      left
-      rw [hy, hα₀eq]
-      exact ⟨ξ₀, hξ₀γ, hξ₀pair, (hdisj_iff _).mp hξ₀d, hmin⟩
-    · rintro (⟨ξ, hξγ, hξy, hξd, hξmin⟩ | ⟨hnone, _⟩)
-      · have hξeq : ξ = ξ₀ := by
-          rcases ZFSet.IsOrdinal.mem_trichotomous (hγOrd.mem hξγ) (hγOrd.mem hξ₀γ) with
-            hlt | heq | hgt
-          · obtain ⟨z, hzy, t, htr, hzt⟩ := hmin ξ hlt y (mem_ran.mpr ⟨ξ, hξy⟩) hξy
-            exact (hξd z hzy t htr hzt).elim
-          · exact heq
-          · obtain ⟨z, hzy, t, htr, hzt⟩ :=
-              hξmin ξ₀ hgt (apply e ξ₀) (mem_ran.mpr ⟨ξ₀, hξ₀pair⟩) hξ₀pair
-            exact ((hdisj_iff _).mp hξ₀d z hzy t htr hzt).elim
-        rw [hα₀eq, ← hξeq]
-        exact (apply_eq_of_mem heFunc hξy).symm
-      · exfalso
-        obtain ⟨z, hzy, t, htr, hzt⟩ :=
-          hnone ξ₀ hξ₀γ (apply e ξ₀) (mem_ran.mpr ⟨ξ₀, hξ₀pair⟩) hξ₀pair
-        exact ((hdisj_iff _).mp hξ₀d z hzy t htr hzt).elim
-  · constructor
-    · intro hy
-      right
-      refine ⟨fun ξ hξγ w _ hξw => ?_, hy⟩
-      by_contra hno
-      push Not at hno
-      apply h
-      refine ⟨ξ, hξγ, ?_⟩
-      rw [apply_eq_of_mem heFunc hξw]
-      exact (hdisj_iff w).mpr hno
-    · rintro (⟨ξ, hξγ, hξy, hξd, _⟩ | ⟨_, hy⟩)
-      · exfalso
-        apply h
-        refine ⟨ξ, hξγ, ?_⟩
-        rw [apply_eq_of_mem heFunc hξy]
-        exact (hdisj_iff y).mpr hξd
-      · exact hy
+/-- Pigeonhole principle for a definable relation: if every member of an uncountable set `W` is
+related to a member of a countable set `C`, then uncountably many of them are related to the same
+member of `C`. -/
+theorem exists_uncountable_fibre {R : ZFSet.{u} → ZFSet.{u} → Prop} (hW : W ∈ M) (hC : C ∈ M)
+    (hWc : ¬ IsCountableIn M W) (hCc : IsCountableIn M C) (hR : Definable2 M R)
+    (h : ∀ γ ∈ W, ∃ c ∈ C, R c γ) : ∃ c ∈ C, ¬ IsCountableIn M (ZFSet.sep (R c) W) := by
+  by_contra! hno
+  exact hWc (hasInjectionIn_of_cover omega_mem isCardinalIn_omega subset_rfl hW hC hCc hR h hno)
 
-private theorem definable3_disjStep {γ e : ZFSet.{u}}
-    (hγM : γ ∈ M) (hγOrd : ZFSet.IsOrdinal γ)
-    (heM : e ∈ M) (heFunc : IsFunction e) (heDom : dom e = γ) :
-    Definable3 M (fun x r y => y = disjStep γ e x r) := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have heRanM : ran e ∈ M := ran_mem heM
-  -- `∃ R ∈ M, R = ran r ∧ (...)` where `R = ran r` is definable!
-  have hIsRan : Definable2 M (fun r R => R = ran r) := by
-    have h1 : Delta0Pred M (fun ρ =>
-        ∀ b ∈ ρ 1, ∃ p ∈ ρ 0, ∃ u ∈ p, ∃ a ∈ u, p = ZFSet.pair a b) :=
-      Delta0Pred.ball hTrans 1
-        (Delta0Pred.bex hTrans 1
-          (Delta0Pred.bex hTrans 0
-            (Delta0Pred.bex hTrans 0 (Delta0Pred.isPair hTrans hNe 0 3 2))))
-    have h2 : Delta0Pred M (fun ρ =>
-        ∀ p ∈ ρ 0, ∀ u ∈ p, ∀ a ∈ u, ∀ v ∈ p, ∀ b ∈ v, p = ZFSet.pair a b → b ∈ ρ 1) :=
-      Delta0Pred.ball hTrans 0
-        (Delta0Pred.ball hTrans 0
-          (Delta0Pred.ball hTrans 0
-            (Delta0Pred.ball hTrans 2
-              (Delta0Pred.ball hTrans 0
-                ((Delta0Pred.isPair hTrans hNe 2 0 4).imp (Delta0Pred.mem hNe 0 6))))))
-    refine (h1.and h2).toDefinable.of_iff fun ρ _ => ?_
-    constructor
-    · rintro ⟨hfwd, hbwd⟩
-      ext b
-      rw [mem_ran]
-      constructor
-      · intro hb
-        obtain ⟨p, hp, _, _, a, _, rfl⟩ := hfwd b hb
-        exact ⟨a, hp⟩
-      · rintro ⟨a, ha⟩
-        exact hbwd (ZFSet.pair a b) ha {a} (ZFSet.mem_pair.mpr (Or.inl rfl)) a
-          (ZFSet.mem_singleton.mpr rfl) {a, b} (ZFSet.mem_pair.mpr (Or.inr rfl)) b
-          (ZFSet.mem_pair.mpr (Or.inr rfl)) rfl
-    · intro heq
-      refine ⟨fun b hb => ?_, fun p hp _ _ a _ _ _ b _ hpeq => ?_⟩
-      · rw [heq, mem_ran] at hb
-        obtain ⟨a, ha⟩ := hb
-        exact ⟨ZFSet.pair a b, ha, {a}, ZFSet.mem_pair.mpr (Or.inl rfl), a,
-          ZFSet.mem_singleton.mpr rfl, rfl⟩
-      · rw [heq, mem_ran]; exact ⟨a, hpeq ▸ hp⟩
-  -- Inside `∃ R ∈ M, R = ran (ρ 1) ∧ ...`: env has `0 = R, 1 = x, 2 = r, 3 = y`.
-  have hBranch1 : Delta0Pred M (fun ρ =>
-      ∃ ξ ∈ γ, ZFSet.pair ξ (ρ 3) ∈ e ∧
-        (∀ z ∈ ρ 3, ∀ t ∈ ρ 0, z ∉ t) ∧
-        ∀ η ∈ ξ, ∀ w ∈ ran e, ZFSet.pair η w ∈ e → ∃ z ∈ w, ∃ t ∈ ρ 0, z ∈ t) :=
-    Delta0Pred.bex_const hTrans hγM
-      ((Delta0Pred.pair_mem_const hTrans hNe heM 0 4).and
-        ((Delta0Pred.ball hTrans 4
-          (Delta0Pred.ball hTrans 2 (Delta0Pred.mem hNe 1 0).not)).and
-          (Delta0Pred.ball hTrans 0
-            (Delta0Pred.ball_const hTrans heRanM
-              ((Delta0Pred.pair_mem_const hTrans hNe heM 1 0).imp
-                (Delta0Pred.bex hTrans 0
-                  (Delta0Pred.bex hTrans 4 (Delta0Pred.mem hNe 1 0))))))))
-  have hBranch2 : Delta0Pred M (fun ρ =>
-      (∀ ξ ∈ γ, ∀ w ∈ ran e, ZFSet.pair ξ w ∈ e → ∃ z ∈ w, ∃ t ∈ ρ 0, z ∈ t) ∧ ρ 3 = ∅) :=
-    (Delta0Pred.ball_const hTrans hγM
-      (Delta0Pred.ball_const hTrans heRanM
-        ((Delta0Pred.pair_mem_const hTrans hNe heM 1 0).imp
-          (Delta0Pred.bex hTrans 0
-            (Delta0Pred.bex hTrans 3 (Delta0Pred.mem hNe 1 0)))))).and
-      (Delta0Pred.isEmpty hTrans hNe 3)
-  have hFull : DefinablePred M (fun ρ =>
-      ∃ R ∈ M, R = ran (ρ 1) ∧
-        ((∃ ξ ∈ γ, ZFSet.pair ξ (ρ 2) ∈ e ∧
-          (∀ z ∈ ρ 2, ∀ t ∈ R, z ∉ t) ∧
-          ∀ η ∈ ξ, ∀ w ∈ ran e, ZFSet.pair η w ∈ e → ∃ z ∈ w, ∃ t ∈ R, z ∈ t) ∨
-        ((∀ ξ ∈ γ, ∀ w ∈ ran e, ZFSet.pair ξ w ∈ e → ∃ z ∈ w, ∃ t ∈ R, z ∈ t) ∧ ρ 2 = ∅))) :=
-    DefinablePred.ex
-      ((hIsRan.reindex (fun | 0 => 2 | 1 => 0 | n => n)).and (hBranch1.or hBranch2).toDefinable)
-  refine hFull.of_iff fun ρ hρ => ?_
-  dsimp only
-  rw [disjStep_eq_iff hγOrd heFunc heDom]
-  constructor
-  · rintro ⟨R, _, rfl, h⟩; exact h
-  · intro h; exact ⟨ran (ρ 1), ran_mem (hρ 1), rfl, h⟩
+/-- Pigeonhole principle in `M`: if `f : W → C` maps an uncountable set `W ∈ M` into a countable
+set `C ∈ M`, then some fiber `{ γ ∈ W | (γ, c) ∈ f }` is uncountable in `M`. -/
+theorem pigeonhole_uncountable_to_countable (hWM : W ∈ M) (hCM : C ∈ M) (hfM : f ∈ M)
+    (hWUnc : ¬ IsCountableIn M W) (hCCnt : IsCountableIn M C) (hfFunc : ZFSet.IsFunc W C f) :
+    ∃ c ∈ C, ¬ IsCountableIn M (ZFSet.sep (fun γ => ZFSet.pair γ c ∈ f) W) :=
+  exists_uncountable_fibre hWM hCM hWUnc hCCnt (by zfdef) fun γ hγ ↦ by
+    obtain ⟨c, hc, -⟩ := hfFunc.2 γ hγ
+    exact ⟨c, (ZFSet.pair_mem_prod.mp (hfFunc.1 hc)).2, hc⟩
 
-private theorem sep_mem_elem_mem {x A : ZFSet.{u}} (hx : x ∈ M) (hA : A ∈ M) :
-    ZFSet.sep (fun s => x ∈ s) A ∈ M := by
-  have hP : Definable1 M (fun s => x ∈ s) :=
-    ((Delta0Pred.mem (TransitiveModel.nonempty (M := M)) 0 1).spec hx).toDefinable.of_iff
-      fun _ _ => by simp only [envCons_zero, envCons_succ]
-  exact TransitiveModel.sep_mem_of_definable hP hA
-
-private theorem sep_inter_nonempty_mem {U A : ZFSet.{u}} (hUM : U ∈ M) (hAM : A ∈ M) :
-    ZFSet.sep (fun s => s ∩ U ≠ ∅) A ∈ M := by
-  have hP : Definable1 M (fun s => ∃ z ∈ s, z ∈ U) :=
-    (Delta0Pred.bex (TransitiveModel.trans (M := M)) 0 (Delta0Pred.mem_const hUM 0)).toDefinable
-  have hP' : Definable1 M (fun s => s ∩ U ≠ ∅) := hP.of_iff fun ρ _ => by
-    constructor
-    · rintro ⟨z, hzs, hzU⟩ h0
-      exact ZFSet.notMem_empty _ (h0 ▸ ZFSet.mem_inter.mpr ⟨hzs, hzU⟩)
-    · intro hne
-      rcases ZFSet.eq_empty_or_nonempty (ρ 0 ∩ U) with h0 | ⟨z, hz⟩
-      · exact (hne h0).elim
-      · exact ⟨z, (ZFSet.mem_inter.mp hz).1, (ZFSet.mem_inter.mp hz).2⟩
-  exact TransitiveModel.sep_mem_of_definable hP' hAM
-
-private theorem bad_countable_of_low {A U : ZFSet.{u}}
-    (hAM : A ∈ M) (hUM : U ∈ M) (hUcnt : IsCountableIn M U)
-    (hLowU : ∀ x ∈ U, IsCountableIn M (ZFSet.sep (fun s => x ∈ s) A)) :
-    IsCountableIn M (ZFSet.sep (fun s => s ∩ U ≠ ∅) A) := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  let Q : ZFSet.{u} → ZFSet.{u} → Prop := fun x B => B = ZFSet.sep (fun s => x ∈ s) A
-  have hQDef : Definable2 M Q := by
-    have h1 : Delta0Pred M (fun ρ =>
-        (∀ s ∈ ρ 1, s ∈ A ∧ ρ 0 ∈ s) ∧ (∀ s ∈ A, ρ 0 ∈ s → s ∈ ρ 1)) :=
-      (Delta0Pred.ball hTrans 1 ((Delta0Pred.mem_const hAM 0).and (Delta0Pred.mem hNe 1 0))).and
-        (Delta0Pred.ball_const hTrans hAM
-          ((Delta0Pred.mem hNe 1 0).imp (Delta0Pred.mem hNe 0 2)))
-    refine h1.toDefinable.of_iff fun ρ _ => ?_
-    constructor
-    · rintro ⟨hf, hb⟩; ext s; rw [ZFSet.mem_sep]; exact ⟨hf s, fun ⟨h1, h2⟩ => hb s h1 h2⟩
-    · intro heq; rw [heq]
-      exact ⟨fun s hs => ZFSet.mem_sep.mp hs, fun s h1 h2 => ZFSet.mem_sep.mpr ⟨h1, h2⟩⟩
-  have hfun : ∀ x ∈ U, ∃! B, B ∈ M ∧ Q x B := fun x hx =>
-    ⟨ZFSet.sep (fun s => x ∈ s) A, ⟨sep_mem_elem_mem (hTrans hUM hx) hAM, rfl⟩, fun _ ⟨_, h⟩ => h⟩
-  obtain ⟨Fam, hFamM, hFam⟩ := TransitiveModel.replacement_of_definable hQDef hUM hfun
-  have hFamCnt : IsCountableIn M Fam := by
-    obtain ⟨g, hgM, hgFn, hgdom, hgapp⟩ :=
-      mkFuncIn_mem hUM (fun x hx => sep_mem_elem_mem (hTrans hUM hx) hAM) hQDef
-    have hsurj : HasSurjectionIn M U Fam := by
-      refine ⟨g, hgM, ⟨fun p hp => ?_, fun x hx => ?_⟩, fun B hB => ?_⟩
-      · obtain ⟨x, w, rfl⟩ := hgFn.1 p hp
-        have hxU : x ∈ U := hgdom ▸ mem_dom.mpr ⟨w, hp⟩
-        have hw : w = ZFSet.sep (fun s => x ∈ s) A :=
-          (apply_eq_of_mem hgFn hp).symm.trans (hgapp x hxU)
-        exact ZFSet.pair_mem_prod.mpr
-          ⟨hxU, (hFam w).mpr ⟨hw ▸ sep_mem_elem_mem (hTrans hUM hxU) hAM, x, hxU, hw⟩⟩
-      · obtain ⟨w, hw⟩ := mem_dom.mp (hgdom.symm ▸ hx)
-        exact ⟨w, hw, fun w' hw' => hgFn.2 x w' w hw' hw⟩
-      · obtain ⟨_, x, hxU, rfl⟩ := (hFam B).mp hB
-        exact ⟨x, hxU, hgapp x hxU ▸ pair_apply_mem hgFn (hgdom ▸ hxU)⟩
-    exact isCountableIn_of_hasSurjectionIn hFamM hUM hsurj hUcnt
-  have hUnionCnt : IsCountableIn M (ZFSet.sUnion Fam) := by
-    refine isCountableIn_sUnion_of_isCountableIn hFamM hFamCnt fun B hB => ?_
-    obtain ⟨_, x, hxU, rfl⟩ := (hFam B).mp hB
-    exact hLowU x hxU
-  refine isCountableIn_of_subset (sep_inter_nonempty_mem hUM hAM) (TransitiveModel.sUnion_mem hFamM)
-    (fun s hs => ?_) hUnionCnt
-  obtain ⟨hsA, hne⟩ := ZFSet.mem_sep.mp hs
-  rcases ZFSet.eq_empty_or_nonempty (s ∩ U) with h0 | ⟨x, hx⟩
-  · exact (hne h0).elim
-  · obtain ⟨hxs, hxU⟩ := ZFSet.mem_inter.mp hx
-    exact ZFSet.mem_sUnion.mpr ⟨ZFSet.sep (fun t => x ∈ t) A,
-      (hFam _).mpr ⟨sep_mem_elem_mem (hTrans hUM hxU) hAM, x, hxU, rfl⟩,
-      ZFSet.mem_sep.mpr ⟨hsA, hxs⟩⟩
-
-private theorem delta_system_disjoint_case {A : ZFSet.{u}}
-    (hAM : A ∈ M) (hUnc : ¬ IsCountableIn M A)
-    (hFin : ∀ s ∈ A, IsFiniteIn M s) (hNeA : ∀ s ∈ A, s ≠ ∅)
-    (hLow : ∀ x ∈ ZFSet.sUnion A, IsCountableIn M (ZFSet.sep (fun s => x ∈ s) A)) :
-    ∃ B ∈ M, B ⊆ A ∧ ¬ IsCountableIn M B ∧ ∀ x ∈ B, ∀ y ∈ B, x ≠ y → x ∩ y = ∅ := by
-  have hTrans := TransitiveModel.trans (M := M)
-  obtain ⟨γ, hγM, hγOrd, e, heM, heFunc, heSurj⟩ := TransitiveModel.choice hAM
-  have heFn := isFunction_of_isFunc heFunc
-  have heDom := dom_eq_of_isFunc heFunc
-  have hStepDef := definable3_disjStep hγM hγOrd heM heFn heDom
-  have hStepMem : ∀ x ∈ M, ∀ r ∈ M, disjStep γ e x r ∈ M := by
-    intro x _ r _
-    unfold disjStep
-    dsimp only
-    split_ifs with h
-    · exact apply_mem heM (hTrans hγM (by
-        let S : Set Ordinal.{u} :=
-          { α | ∃ ξ ∈ γ, α = ξ.rank ∧ (apply e ξ) ∩ ZFSet.sUnion (ran r) = ∅ }
-        have hSne : S.Nonempty := let ⟨ξ, hξ, hd⟩ := h; ⟨ξ.rank, ξ, hξ, rfl, hd⟩
-        obtain ⟨ξ₀, hξ₀γ, hξ₀r, _⟩ := WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S hSne
-        rwa [hξ₀r, (hγOrd.mem hξ₀γ).toZFSet_rank_eq]))
-    · exact TransitiveModel.empty_mem M
-  -- Define `F : ω₁^M → A` via `wfRec (disjStep γ e)` and build its graph in `M`.
-  obtain ⟨F, hFM, hFFn, hFdom, hFapp⟩ :=
-    mkFuncIn_mem (aleph1In_mem (M := M))
-      (fun α hα => wfRec_mem hStepMem hStepDef (hTrans aleph1In_mem hα))
-      (wfRec_definable hStepMem hStepDef)
-  -- Show by induction on `α ∈ ω₁^M` that `apply F α ∈ A` is disjoint from earlier values.
-  have hFgood : ∀ α ∈ aleph1In M, apply F α ∈ A ∧ ∀ β ∈ α, apply F α ∩ apply F β = ∅ := by
-    intro α hα
-    induction α using ZFSet.inductionOn with
-    | h α ih =>
-      have hαM : α ∈ M := hTrans aleph1In_mem hα
-      let r := restrict F α
-      have hrM : r ∈ M := restrict_mem hFM hαM
-      have hrFn : IsFunction r := isFunction_restrict hFFn
-      have hrdom : dom r = α := by
-        rw [dom_restrict, hFdom]
-        ext z
-        rw [ZFSet.mem_inter]
-        exact ⟨And.right, fun hz => ⟨isOrdinal_aleph1In.isTransitive.mem_trans hz hα, hz⟩⟩
-      have hreq : r = wfRecGraph (disjStep γ e) α := by
-        ext p
-        rw [mem_restrict, mem_wfRecGraph]
-        constructor
-        · rintro ⟨hpF, β, hβα, w, rfl⟩
-          have hβ1 : β ∈ aleph1In M := isOrdinal_aleph1In.isTransitive.mem_trans hβα hα
-          have hw : w = apply F β := (apply_eq_of_mem hFFn hpF).symm
-          rw [hw, hFapp β hβ1]
-          exact ⟨β, hβα, rfl⟩
-        · rintro ⟨β, hβα, rfl⟩
-          have hβ1 : β ∈ aleph1In M := isOrdinal_aleph1In.isTransitive.mem_trans hβα hα
-          rw [← hFapp β hβ1]
-          exact ⟨pair_apply_mem hFFn (hFdom ▸ hβ1), β, hβα, apply F β, rfl⟩
-      let U := ZFSet.sUnion (ran r)
-      have hUM : U ∈ M := TransitiveModel.sUnion_mem (ran_mem hrM)
-      have hUcnt : IsCountableIn M U := by
-        refine isCountableIn_sUnion_of_isCountableIn (ran_mem hrM) ?_ ?_
-        · have hαcnt : IsCountableIn M α := isCountableIn_of_mem_aleph1In hα
-          have hsurj : HasSurjectionIn M α (ran r) := by
-            refine ⟨r, hrM, ⟨fun p hp => ?_, fun β hβ => ?_⟩, fun s hs => ?_⟩
-            · obtain ⟨β, w, rfl⟩ := hrFn.1 p hp
-              exact ZFSet.pair_mem_prod.mpr ⟨hrdom ▸ mem_dom.mpr ⟨w, hp⟩, mem_ran.mpr ⟨β, hp⟩⟩
-            · obtain ⟨w, hw⟩ := mem_dom.mp (hrdom.symm ▸ hβ)
-              exact ⟨w, hw, fun w' hw' => hrFn.2 β w' w hw' hw⟩
-            · obtain ⟨β, hβs⟩ := mem_ran.mp hs
-              exact ⟨β, hrdom ▸ mem_dom.mpr ⟨s, hβs⟩, hβs⟩
-          exact isCountableIn_of_hasSurjectionIn (ran_mem hrM) hαM hsurj hαcnt
-        · intro s hs
-          obtain ⟨β, hβs⟩ := mem_ran.mp hs
-          have hβα : β ∈ α := hrdom ▸ mem_dom.mpr ⟨s, hβs⟩
-          have hβ1 : β ∈ aleph1In M := isOrdinal_aleph1In.isTransitive.mem_trans hβα hα
-          have hseq : s = apply F β := (apply_eq_of_mem hFFn (mem_restrict.mp hβs).1).symm
-          have hsA : s ∈ A := hseq ▸ (ih β hβα hβ1).1
-          exact isCountableIn_of_isFiniteIn (hTrans hAM hsA) (hFin s hsA)
-      have hBadCnt : IsCountableIn M (ZFSet.sep (fun s => s ∩ U ≠ ∅) A) := by
-        refine bad_countable_of_low hAM hUM hUcnt fun x hxU => ?_
-        obtain ⟨s, hsran, hxs⟩ := ZFSet.mem_sUnion.mp hxU
-        obtain ⟨β, hβs⟩ := mem_ran.mp hsran
-        have hβα : β ∈ α := hrdom ▸ mem_dom.mpr ⟨s, hβs⟩
-        have hβ1 : β ∈ aleph1In M := isOrdinal_aleph1In.isTransitive.mem_trans hβα hα
-        have hsA : s ∈ A :=
-          ((apply_eq_of_mem hFFn (mem_restrict.mp hβs).1).symm) ▸ (ih β hβα hβ1).1
-        exact hLow x (ZFSet.mem_sUnion.mpr ⟨s, hsA, hxs⟩)
-      have hex : ∃ ξ ∈ γ, (apply e ξ) ∩ U = ∅ := by
-        by_contra hno
-        push Not at hno
-        have hsub : A ⊆ ZFSet.sep (fun s => s ∩ U ≠ ∅) A := by
-          intro s hsA
-          obtain ⟨ξ, hξγ, hξs⟩ := heSurj s hsA
-          exact ZFSet.mem_sep.mpr ⟨hsA, (apply_eq_of_mem heFn hξs) ▸ hno ξ hξγ⟩
-        exact hUnc (isCountableIn_of_subset hAM (sep_inter_nonempty_mem hUM hAM) hsub hBadCnt)
-      have hval : apply F α = disjStep γ e α r := by
-        rw [hFapp α hα, wfRec_eq, ← hreq]
-      have hdisj_all := (disjStep_eq_iff hγOrd heFn heDom).mp hval
-      rcases hdisj_all with ⟨ξ, hξγ, hξy, hdisj, _⟩ | ⟨hnone, _⟩
-      · refine ⟨(ZFSet.pair_mem_prod.mp (heFunc.1 hξy)).2, fun β hβα => ?_⟩
-        ext z
-        simp only [ZFSet.mem_inter, ZFSet.notMem_empty, iff_false, not_and]
-        intro hzα hzβ
-        have hβ1 : β ∈ aleph1In M := isOrdinal_aleph1In.isTransitive.mem_trans hβα hα
-        have htran : apply F β ∈ ran r :=
-          mem_ran.mpr ⟨β, pair_mem_restrict.mpr ⟨pair_apply_mem hFFn (hFdom ▸ hβ1), hβα⟩⟩
-        exact hdisj z hzα (apply F β) htran hzβ
-      · exfalso
-        obtain ⟨ξ, hξγ, hd⟩ := hex
-        have hξp := pair_apply_mem heFn (heDom ▸ hξγ)
-        obtain ⟨z, hzw, t, htr, hzt⟩ := hnone ξ hξγ (apply e ξ) (mem_ran.mpr ⟨ξ, hξp⟩) hξp
-        have : z ∈ apply e ξ ∩ U := ZFSet.mem_inter.mpr ⟨hzw, ZFSet.mem_sUnion.mpr ⟨t, htr, hzt⟩⟩
-        exact ZFSet.notMem_empty _ (hd ▸ this)
-  let B := ran F
-  have hBM : B ∈ M := ran_mem hFM
-  have hBsub : B ⊆ A := by
-    intro s hs
-    obtain ⟨α, hαs⟩ := mem_ran.mp hs
-    have hα1 : α ∈ aleph1In M := hFdom ▸ mem_dom.mpr ⟨s, hαs⟩
-    rw [← apply_eq_of_mem hFFn hαs]
-    exact (hFgood α hα1).1
-  have hFinj : IsInjection (aleph1In M) B F := by
-    refine ⟨⟨fun p hp => ?_, fun α hα => ?_⟩, fun α₁ hα₁ α₂ hα₂ s _ h₁ h₂ => ?_⟩
-    · obtain ⟨α, s, rfl⟩ := hFFn.1 p hp
-      exact ZFSet.pair_mem_prod.mpr ⟨hFdom ▸ mem_dom.mpr ⟨s, hp⟩, mem_ran.mpr ⟨α, hp⟩⟩
-    · obtain ⟨s, hs⟩ := mem_dom.mp (hFdom.symm ▸ hα)
-      exact ⟨s, hs, fun s' hs' => hFFn.2 α s' s hs' hs⟩
-    · rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In.mem hα₁)
-        (isOrdinal_aleph1In.mem hα₂) with hlt | heq | hgt
-      · exfalso
-        have hdisj := (hFgood α₂ hα₂).2 α₁ hlt
-        rw [apply_eq_of_mem hFFn h₁, apply_eq_of_mem hFFn h₂] at hdisj
-        have : s ∩ s = s := by ext z; simp only [Std.le_refl, ZFSet.inter_eq_left_of_subset]
-        exact hNeA s (hBsub (mem_ran.mpr ⟨α₁, h₁⟩)) (this ▸ hdisj)
-      · exact heq
-      · exfalso
-        have hdisj := (hFgood α₁ hα₁).2 α₂ hgt
-        rw [apply_eq_of_mem hFFn h₁, apply_eq_of_mem hFFn h₂] at hdisj
-        have : s ∩ s = s := by ext z; simp only [Std.le_refl, ZFSet.inter_eq_left_of_subset]
-        exact hNeA s (hBsub (mem_ran.mpr ⟨α₁, h₁⟩)) (this ▸ hdisj)
-  have hBunc : ¬ IsCountableIn M B := fun hc =>
-    not_isCountableIn_aleph1In (isCountableIn_of_hasInjectionIn aleph1In_mem hBM ⟨F, hFM, hFinj⟩ hc)
-  refine ⟨B, hBM, hBsub, hBunc, fun s₁ hs₁ s₂ hs₂ hne => ?_⟩
-  obtain ⟨α₁, hα₁⟩ := mem_ran.mp hs₁
-  obtain ⟨α₂, hα₂⟩ := mem_ran.mp hs₂
-  have h1 : α₁ ∈ aleph1In M := hFdom ▸ mem_dom.mpr ⟨s₁, hα₁⟩
-  have h2 : α₂ ∈ aleph1In M := hFdom ▸ mem_dom.mpr ⟨s₂, hα₂⟩
-  rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In.mem h1)
-      (isOrdinal_aleph1In.mem h2) with hlt | rfl | hgt
-  · have := (hFgood α₂ h2).2 α₁ hlt
-    rw [apply_eq_of_mem hFFn hα₁, apply_eq_of_mem hFFn hα₂] at this
-    have hcomm : s₁ ∩ s₂ = s₂ ∩ s₁ := by ext z; simp only [ZFSet.mem_inter, and_comm]
-    rwa [hcomm]
-  · exact (hne (hFFn.2 α₁ s₁ s₂ hα₁ hα₂)).elim
-  · have := (hFgood α₁ h1).2 α₂ hgt
-    rwa [apply_eq_of_mem hFFn hα₁, apply_eq_of_mem hFFn hα₂] at this
-
-private theorem delta_system_of_size (k : ℕ) :
-    ∀ {A : ZFSet.{u}}, A ∈ M → ¬ IsCountableIn M A →
-      (∀ s ∈ A, HasBijectionIn M (zfNat.{u} k) s) →
-      ∃ B ∈ M, B ⊆ A ∧ ¬ IsCountableIn M B ∧
-        ∃ r ∈ M, ∀ x ∈ B, ∀ y ∈ B, x ≠ y → x ∩ y = r := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
+/-- The induction for the `Δ`-system lemma, on the size `k` of the sets `F γ \ r`. -/
+private theorem exists_delta_of_size (hF : F ∈ M) (hFf : IsFunction F) (k : ℕ) :
+    ∀ {W r : ZFSet.{u}}, W ∈ M → r ∈ M → ¬ IsCountableIn M W →
+      (∀ γ ∈ W, r ⊆ apply F γ ∧ HasBijectionIn M (zfNat k) (apply F γ \ r)) →
+    ∃ W' ∈ M, W' ⊆ W ∧ ¬ IsCountableIn M W' ∧ ∃ r' ∈ M, (∀ γ ∈ W', r' ⊆ apply F γ) ∧
+      ∀ γ₁ ∈ W', ∀ γ₂ ∈ W', γ₁ ≠ γ₂ → apply F γ₁ ∩ apply F γ₂ = r' := by
   induction k with
   | zero =>
-    intro A hAM hUnc hsz
-    exfalso
-    have hsub : A ⊆ ({∅} : ZFSet.{u}) := by
-      intro s hs
-      rw [ZFSet.mem_singleton]
-      obtain ⟨f, _, _, hfS⟩ := hsz s hs
-      ext z; simp only [ZFSet.notMem_empty, iff_false]
-      intro hzs; obtain ⟨i, hi, _⟩ := hfS.2 z hzs; exact ZFSet.notMem_empty _ hi
-    exact hUnc (isCountableIn_of_subset hAM
-      (TransitiveModel.singleton_mem (TransitiveModel.empty_mem M)) hsub
-      (isCountableIn_singleton (TransitiveModel.empty_mem M)))
+    intro W r hW hr hWc h
+    refine ⟨W, hW, subset_rfl, hWc, r, hr, fun γ hγ ↦ (h γ hγ).1, fun γ₁ h₁ γ₂ h₂ _ ↦ ?_⟩
+    have he {γ : ZFSet.{u}} (hγ : γ ∈ W) : apply F γ ⊆ r := fun x hx ↦ by
+      by_contra hxr
+      obtain ⟨g, -, -, hg⟩ := (h γ hγ).2
+      obtain ⟨n, hn, -⟩ := hg.2 x (ZFSet.mem_sdiff.mpr ⟨hx, hxr⟩)
+      exact ZFSet.notMem_empty n hn
+    exact ZFSet.ext fun x ↦ ZFSet.mem_inter.trans
+      ⟨fun hx ↦ he h₁ hx.1, fun hx ↦ ⟨(h _ h₁).1 hx, (h _ h₂).1 hx⟩⟩
   | succ k ih =>
-    intro A hAM hUnc hsz
-    by_cases hhigh : ∃ x ∈ ZFSet.sUnion A, ¬ IsCountableIn M (ZFSet.sep (fun s => x ∈ s) A)
-    · obtain ⟨x, hxU, hAxUnc⟩ := hhigh
-      have hxM : x ∈ M := hTrans (TransitiveModel.sUnion_mem hAM) hxU
-      let Ax := ZFSet.sep (fun s => x ∈ s) A
-      have hAxM : Ax ∈ M := sep_mem_elem_mem hxM hAM
-      -- Form `A' = { s \ {x} | s ∈ Ax } ∈ M`.
-      have hDiffDef : Definable2 M (fun s t => t = s \ {x}) := by
-        have h1 : Delta0Pred M (fun ρ =>
-            (∀ z ∈ ρ 1, z ∈ ρ 0 ∧ z ≠ x) ∧ (∀ z ∈ ρ 0, z ≠ x → z ∈ ρ 1)) :=
-          (Delta0Pred.ball hTrans 1 ((Delta0Pred.mem hNe 0 1).and
-            ((Delta0Pred.eq hNe 1 0).spec hxM).not)).and
-            (Delta0Pred.ball hTrans 0 (((Delta0Pred.eq hNe 1 0).spec hxM).not.imp
-              (Delta0Pred.mem hNe 0 2)))
-        refine h1.toDefinable.of_iff fun ρ _ => ?_
-        constructor
-        · rintro ⟨hf, hb⟩; ext z; rw [ZFSet.mem_sdiff, ZFSet.mem_singleton]
-          exact ⟨hf z, fun ⟨h1, h2⟩ => hb z h1 h2⟩
-        · intro heq; rw [heq]
-          exact ⟨fun z hz => by simpa [ZFSet.mem_sdiff, ZFSet.mem_singleton] using hz,
-            fun z h1 h2 => ZFSet.mem_sdiff.mpr ⟨h1, by simpa [ZFSet.mem_singleton] using h2⟩⟩
-      obtain ⟨A', hA'M, hA'⟩ := TransitiveModel.replacement_of_definable hDiffDef hAxM
-        fun s hs => ⟨s \ {x}, ⟨TransitiveModel.sdiff_mem (hTrans hAxM hs)
-          (TransitiveModel.singleton_mem hxM), rfl⟩, fun _ ⟨_, h⟩ => h⟩
-      -- `s ↦ s \ {x}` is an injection `Ax ↪ A'` in `M`!
-      obtain ⟨g, hgM, hgFn, hgdom, hgapp⟩ := mkFuncIn_mem hAxM
-        (fun s hs => TransitiveModel.sdiff_mem (hTrans hAxM hs) (TransitiveModel.singleton_mem hxM))
-        hDiffDef
-      have hgInj : IsInjection Ax A' g := by
-        refine ⟨⟨fun p hp => ?_, fun s hs => ?_⟩, fun s₁ hs₁ s₂ hs₂ t _ h₁ h₂ => ?_⟩
-        · obtain ⟨s, t, rfl⟩ := hgFn.1 p hp
-          have hsAx : s ∈ Ax := hgdom ▸ mem_dom.mpr ⟨t, hp⟩
-          have ht : t = s \ {x} := (apply_eq_of_mem hgFn hp).symm.trans (hgapp s hsAx)
-          exact ZFSet.pair_mem_prod.mpr ⟨hsAx, (hA' t).mpr
-            ⟨ht ▸ TransitiveModel.sdiff_mem (hTrans hAxM hsAx) (TransitiveModel.singleton_mem hxM),
-              s, hsAx, ht⟩⟩
-        · obtain ⟨t, ht⟩ := mem_dom.mp (hgdom.symm ▸ hs)
-          exact ⟨t, ht, fun t' ht' => hgFn.2 s t' t ht' ht⟩
-        · have ht₁ : t = s₁ \ {x} := (apply_eq_of_mem hgFn h₁).symm.trans (hgapp s₁ hs₁)
-          have ht₂ : t = s₂ \ {x} := (apply_eq_of_mem hgFn h₂).symm.trans (hgapp s₂ hs₂)
-          have hx₁ : x ∈ s₁ := (ZFSet.mem_sep.mp hs₁).2
-          have hx₂ : x ∈ s₂ := (ZFSet.mem_sep.mp hs₂).2
-          ext z
-          by_cases hzx : z = x
-          · subst hzx; exact ⟨fun _ => hx₂, fun _ => hx₁⟩
-          · have hmem₁ : z ∈ s₁ \ {x} ↔ z ∈ s₁ := by
-              simp only [ZFSet.mem_sdiff, ZFSet.mem_singleton, hzx, not_false_eq_true, and_true]
-            have hmem₂ : z ∈ s₂ \ {x} ↔ z ∈ s₂ := by
-              simp only [ZFSet.mem_sdiff, ZFSet.mem_singleton, hzx, not_false_eq_true, and_true]
-            rw [← hmem₁, ← hmem₂, ← ht₁, ← ht₂]
-      have hA'Unc : ¬ IsCountableIn M A' := fun hc =>
-        hAxUnc (isCountableIn_of_hasInjectionIn hAxM hA'M ⟨g, hgM, hgInj⟩ hc)
-      have hA'sz : ∀ t ∈ A', HasBijectionIn M (zfNat.{u} k) t := by
-        intro t ht
-        obtain ⟨_, s, hsAx, rfl⟩ := (hA' t).mp ht
-        obtain ⟨hsA, hxs⟩ := ZFSet.mem_sep.mp hsAx
-        exact hasBijectionIn_sdiff_singleton (hTrans hAM hsA) hxs (hsz s hsA)
-      obtain ⟨B', hB'M, hB'sub, hB'Unc, r', hr'M, hB'root⟩ := ih hA'M hA'Unc hA'sz
-      -- Lift `B'` back to `B = { insert x t | t ∈ B' } ∈ M` with root `r = insert x r'`.
-      have hInsDef : Definable2 M (fun t s => s = insert x t) := by
-        have h1 : Delta0Pred M (fun ρ =>
-            (∀ z ∈ ρ 1, z = x ∨ z ∈ ρ 0) ∧ x ∈ ρ 1 ∧ ρ 0 ⊆ ρ 1) :=
-          (Delta0Pred.ball hTrans 1 (((Delta0Pred.eq hNe 1 0).spec hxM).or
-            (Delta0Pred.mem hNe 0 1))).and
-            (((Delta0Pred.mem hNe 0 2).spec hxM).and (Delta0Pred.subset hTrans hNe 0 1))
-        refine h1.toDefinable.of_iff fun ρ _ => ?_
-        constructor
-        · rintro ⟨hf, hx1, hsub⟩; ext z; rw [ZFSet.mem_insert_iff]
-          exact ⟨hf z, fun h => h.elim (· ▸ hx1) (fun hz => hsub hz)⟩
-        · intro heq; rw [heq]
-          exact ⟨fun z hz => ZFSet.mem_insert_iff.mp hz, ZFSet.mem_insert _ _,
-            fun z hz => ZFSet.mem_insert_iff.mpr (Or.inr hz)⟩
-      obtain ⟨B, hBM, hB⟩ := TransitiveModel.replacement_of_definable hInsDef hB'M
-        fun t ht => ⟨insert x t, ⟨TransitiveModel.insert_mem hxM (hTrans hB'M ht), rfl⟩,
-          fun _ ⟨_, h⟩ => h⟩
-      have hBsub : B ⊆ A := by
-        intro s hs
-        obtain ⟨_, t, htB', rfl⟩ := (hB s).mp hs
-        obtain ⟨_, s₀, hs₀Ax, rfl⟩ := (hA' t).mp (hB'sub htB')
-        obtain ⟨hs₀A, hxs₀⟩ := ZFSet.mem_sep.mp hs₀Ax
-        have : insert x (s₀ \ {x}) = s₀ := by
-          ext z; rw [ZFSet.mem_insert_iff, ZFSet.mem_sdiff, ZFSet.mem_singleton]
-          exact ⟨fun h => h.elim (· ▸ hxs₀) And.left, fun hz => by
-              by_cases h : z = x
-              · exact Or.inl h
-              · exact Or.inr ⟨hz, h⟩⟩
-        rwa [this]
-      have hBUnc : ¬ IsCountableIn M B := by
-        intro hc
-        obtain ⟨h, hhM, hhFn, hhdom, hhapp⟩ := mkFuncIn_mem hB'M
-          (fun t ht => TransitiveModel.insert_mem hxM (hTrans hB'M ht)) hInsDef
-        have hhInj : IsInjection B' B h := by
-          refine ⟨⟨fun p hp => ?_, fun t ht => ?_⟩, fun t₁ ht₁ t₂ ht₂ s _ h₁ h₂ => ?_⟩
-          · obtain ⟨t, s, rfl⟩ := hhFn.1 p hp
-            have htB' : t ∈ B' := hhdom ▸ mem_dom.mpr ⟨s, hp⟩
-            have hs : s = insert x t := (apply_eq_of_mem hhFn hp).symm.trans (hhapp t htB')
-            exact ZFSet.pair_mem_prod.mpr ⟨htB', (hB s).mpr
-              ⟨hs ▸ TransitiveModel.insert_mem hxM (hTrans hB'M htB'), t, htB', hs⟩⟩
-          · obtain ⟨s, hs⟩ := mem_dom.mp (hhdom.symm ▸ ht)
-            exact ⟨s, hs, fun s' hs' => hhFn.2 t s' s hs' hs⟩
-          · have hs₁ : s = insert x t₁ := (apply_eq_of_mem hhFn h₁).symm.trans (hhapp t₁ ht₁)
-            have hs₂ : s = insert x t₂ := (apply_eq_of_mem hhFn h₂).symm.trans (hhapp t₂ ht₂)
-            obtain ⟨_, w₁, _, rfl⟩ := (hA' t₁).mp (hB'sub ht₁)
-            obtain ⟨_, w₂, _, rfl⟩ := (hA' t₂).mp (hB'sub ht₂)
-            have hxnt₁ : x ∉ w₁ \ {x} :=
-              fun h => (ZFSet.mem_sdiff.mp h).2 (ZFSet.mem_singleton.mpr rfl)
-            have hxnt₂ : x ∉ w₂ \ {x} :=
-              fun h => (ZFSet.mem_sdiff.mp h).2 (ZFSet.mem_singleton.mpr rfl)
-            ext z
-            by_cases hzx : z = x
-            · subst hzx; exact ⟨fun h => (hxnt₁ h).elim, fun h => (hxnt₂ h).elim⟩
-            · have hm₁ : z ∈ insert x (w₁ \ {x}) ↔ z ∈ w₁ \ {x} := by
-                simp only [ZFSet.mem_insert_iff, hzx, ZFSet.mem_sdiff, ZFSet.mem_singleton,
-                    not_false_eq_true, and_true, false_or]
-              have hm₂ : z ∈ insert x (w₂ \ {x}) ↔ z ∈ w₂ \ {x} := by
-                simp only [ZFSet.mem_insert_iff, hzx, ZFSet.mem_sdiff, ZFSet.mem_singleton,
-                    not_false_eq_true, and_true, false_or]
-              rw [← hm₁, ← hm₂, ← hs₁, ← hs₂]
-        exact hB'Unc (isCountableIn_of_hasInjectionIn hB'M hBM ⟨h, hhM, hhInj⟩ hc)
-      refine ⟨B, hBM, hBsub, hBUnc, insert x r', TransitiveModel.insert_mem hxM hr'M,
-        fun s₁ hs₁ s₂ hs₂ hne => ?_⟩
-      obtain ⟨_, t₁, ht₁B', rfl⟩ := (hB s₁).mp hs₁
-      obtain ⟨_, t₂, ht₂B', rfl⟩ := (hB s₂).mp hs₂
-      have htne : t₁ ≠ t₂ := fun h => hne (h ▸ rfl)
-      have hroot := hB'root t₁ ht₁B' t₂ ht₂B' htne
-      ext z
-      rw [ZFSet.mem_inter, ZFSet.mem_insert_iff, ZFSet.mem_insert_iff, ZFSet.mem_insert_iff,
-        ← hroot, ZFSet.mem_inter]
-      tauto
-    · push Not at hhigh
-      have hNeA : ∀ s ∈ A, s ≠ ∅ := by
-        intro s hs h0
-        obtain ⟨_, _, hfI, _⟩ := hsz s hs
-        obtain ⟨y, hy, _⟩ := hfI.1.2 (zfNat.{u} k) (ZFSet.mem_insert _ _)
-        exact ZFSet.notMem_empty _ (h0 ▸ (ZFSet.pair_mem_prod.mp (hfI.1.1 hy)).2)
-      obtain ⟨B, hBM, hBsub, hBUnc, hdisj⟩ :=
-        delta_system_disjoint_case hAM hUnc (fun s hs => ⟨k + 1, hsz s hs⟩) hNeA hhigh
-      exact ⟨B, hBM, hBsub, hBUnc, ∅, TransitiveModel.empty_mem M, hdisj⟩
+    intro W r hW hr hWc h
+    have hFγ {γ : ZFSet.{u}} (hγ : γ ∈ W) : apply F γ ∈ M := apply_mem hF (trans hW hγ)
+    -- a maximal set of indices such that any two of the finite sets meet only in `r`
+    obtain ⟨D, hD, -, hDW, hDr, hmax⟩ := exists_maximal_pairwise hW (empty_mem M)
+      (R := fun γ δ ↦ ∀ x ∈ apply F γ, x ∈ apply F δ → x ∈ r) (by zfdef)
+      (fun γ δ h x hx hx' ↦ h x hx' hx) (ZFSet.empty_subset _)
+      fun _ h ↦ (ZFSet.notMem_empty _ h).elim
+    by_cases hDc : IsCountableIn M D
+    · -- some point outside `r` belongs to uncountably many of the finite sets
+      have hU : ZFSet.sep (fun x ↦ x ∉ r ∧ ∃ δ ∈ D, x ∈ apply F δ) (ZFSet.sUnion (ran F)) ∈ M :=
+        sep_mem_of_definable (by zfdef) (sUnion_mem (ran_mem hF))
+      have hUm {x δ : ZFSet.{u}} (hδ : δ ∈ D) (hx : x ∈ apply F δ) (hxr : x ∉ r) :
+          x ∈ ZFSet.sep (fun x ↦ x ∉ r ∧ ∃ δ ∈ D, x ∈ apply F δ) (ZFSet.sUnion (ran F)) := by
+        have hd : δ ∈ dom F := by
+          by_contra hd
+          exact ZFSet.notMem_empty x (apply_eq_empty_of_notMem_dom hd ▸ hx)
+        exact ZFSet.mem_sep.mpr ⟨ZFSet.mem_sUnion.mpr
+          ⟨_, mem_ran.mpr ⟨δ, pair_apply_mem hFf hd⟩, hx⟩, hxr, δ, hδ, hx⟩
+      have hUc := hasInjectionIn_of_cover (R := fun δ x ↦ x ∈ apply F δ) omega_mem
+        isCardinalIn_omega subset_rfl hU hD hDc (by zfdef)
+        (fun x hx ↦ (ZFSet.mem_sep.mp hx).2.2) fun δ hδ ↦ by
+          -- a finite set has countably many members in `U`
+          have hd := sdiff_mem (hFγ (hDW hδ)) hr
+          have hs : ZFSet.sep (fun x ↦ x ∈ apply F δ) (ZFSet.sep (fun x ↦ x ∉ r ∧
+              ∃ δ ∈ D, x ∈ apply F δ) (ZFSet.sUnion (ran F))) ∈ M :=
+            have hδM := trans hD hδ
+            sep_mem_of_definable (by zfdef) hU
+          exact isCountableIn_of_subset hs hd (fun x hx ↦ ZFSet.mem_sdiff.mpr
+            ⟨(ZFSet.mem_sep.mp hx).2, (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hx).1).2.1⟩)
+            (isCountableIn_of_isFiniteIn hd ⟨k + 1, (h δ (hDW hδ)).2⟩)
+      obtain ⟨x, hxU, hx⟩ := exists_uncountable_fibre (R := fun x γ ↦ x ∈ apply F γ) hW hU hWc
+        hUc (by zfdef) fun γ hγ ↦ by
+          rcases hmax γ hγ with hγD | ⟨δ, hδ, hne⟩
+          · obtain ⟨g, -, hg, -⟩ := (h γ hγ).2
+            obtain ⟨hx, hxr⟩ := ZFSet.mem_sdiff.mp
+              (apply_mem_codomain hg.1 (zfNat_mem_iff.mpr k.succ_pos))
+            exact ⟨_, hUm hγD hx hxr, hx⟩
+          · push Not at hne
+            obtain ⟨x, hx, hxδ, hxr⟩ := hne
+            exact ⟨x, hUm hδ hxδ hxr, hx⟩
+      obtain ⟨-, hxr, -⟩ := ZFSet.mem_sep.mp hxU
+      have hW₁ : ZFSet.sep (fun γ ↦ x ∈ apply F γ) W ∈ M :=
+        have hxM := trans hU hxU
+        sep_mem_of_definable (by zfdef) hW
+      obtain ⟨W', hW', hsub, hW'c, r', hr', h1, h2⟩ := ih hW₁ (insert_mem (trans hU hxU) hr) hx
+        fun γ hγ ↦ by
+          obtain ⟨hγ, hxγ⟩ := ZFSet.mem_sep.mp hγ
+          refine ⟨fun z hz ↦ ?_, ?_⟩
+          · rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
+            exacts [hxγ, (h γ hγ).1 hz]
+          · have he : apply F γ \ insert x r = (apply F γ \ r) \ {x} := ZFSet.ext fun z ↦ by
+              simp only [ZFSet.mem_sdiff, ZFSet.mem_insert_iff, ZFSet.mem_singleton]
+              tauto
+            exact he ▸ hasBijectionIn_sdiff_singleton (sdiff_mem (hFγ hγ) hr)
+              (ZFSet.mem_sdiff.mpr ⟨hxγ, hxr⟩) (h γ hγ).2
+      exact ⟨W', hW', fun γ hγ ↦ (ZFSet.mem_sep.mp (hsub hγ)).1, hW'c, r', hr', h1, h2⟩
+    · refine ⟨D, hD, hDW, hDc, r, hr, fun γ hγ ↦ (h γ (hDW hγ)).1, fun γ₁ h₁ γ₂ h₂ hne ↦ ?_⟩
+      exact ZFSet.ext fun x ↦ ZFSet.mem_inter.trans ⟨fun hx ↦ hDr _ h₁ _ h₂ hne x hx.1 hx.2,
+        fun hx ↦ ⟨(h _ (hDW h₁)).1 hx, (h _ (hDW h₂)).1 hx⟩⟩
+
+/-- **The `Δ`-system lemma for indexed families**: given an uncountable `W ∈ M` and a function
+`F : W → Fin(U)` in `M`, there exist an uncountable `W' ⊆ W` (`W' ∈ M`) and a finite root `R ∈ M`
+such that `apply F γ₁ ∩ apply F γ₂ = R` for all distinct `γ₁, γ₂ ∈ W'`. -/
+theorem exists_uncountable_delta_subset
+    (hWM : W ∈ M) (hUM : U ∈ M) (hFM : F ∈ M) (hWUnc : ¬ IsCountableIn M W)
+    (hFFunc : ZFSet.IsFunc W (finSubsetsIn M U) F) :
+    ∃ W' ∈ M, W' ⊆ W ∧ ¬ IsCountableIn M W' ∧
+      ∃ R ∈ M, IsFiniteIn M R ∧ R ⊆ U ∧
+        ∀ γ₁ ∈ W', ∀ γ₂ ∈ W', γ₁ ≠ γ₂ → apply F γ₁ ∩ apply F γ₂ = R := by
+  have hF {γ : ZFSet.{u}} (hγ : γ ∈ W) := (mem_finSubsetsIn hUM).mp (apply_mem_codomain hFFunc hγ)
+  have h0 (a : ZFSet.{u}) : a \ ∅ = a := ZFSet.ext fun x ↦ by simp
+  -- uncountably many of the sets have the same size
+  obtain ⟨n, hn, hWn⟩ := exists_uncountable_fibre (R := fun n γ ↦ HasBijectionIn M n (apply F γ))
+    hWM omega_mem hWUnc (hasInjectionIn_refl omega_mem)
+    (by have := definable_hasBijectionIn (V := M); zfdef [this]) fun γ hγ ↦ by
+      obtain ⟨n, hn⟩ := (hF hγ).2.2
+      exact ⟨_, zfNat_mem_omega n, hn⟩
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
+  have hWk : ZFSet.sep (fun γ ↦ HasBijectionIn M (zfNat k) (apply F γ)) W ∈ M :=
+    have hkM := trans omega_mem hn
+    sep_mem_of_definable (by have := definable_hasBijectionIn (V := M); zfdef [this]) hWM
+  obtain ⟨W', hW', hsub, hW'c, r, hr, h1, h2⟩ := exists_delta_of_size hFM
+    (isFunction_of_isFunc hFFunc) k hWk (empty_mem M) hWn fun γ hγ ↦
+      ⟨ZFSet.empty_subset _, (h0 _).symm ▸ (ZFSet.mem_sep.mp hγ).2⟩
+  have hsub' : W' ⊆ W := fun γ hγ ↦ (ZFSet.mem_sep.mp (hsub hγ)).1
+  obtain ⟨γ, hγ⟩ := (ZFSet.eq_empty_or_nonempty W').resolve_left fun h ↦
+    hW'c (h ▸ isCountableIn_of_isFiniteIn (empty_mem M) isFiniteIn_empty)
+  have hγF := hF (hsub' hγ)
+  exact ⟨W', hW', hsub', hW'c, r, hr, isFiniteIn_of_subset hr hγF.1 (h1 γ hγ) hγF.2.2,
+    fun x hx ↦ hγF.2.1 (h1 γ hγ hx), h2⟩
 
 /-- **The `Δ`-System Lemma inside `TransitiveModel M`**: every uncountable family `A ∈ M`
 of finite sets contains an uncountable `Δ`-system `B ⊆ A` (`B ∈ M`) with root `r ∈ M`. -/
-theorem delta_system_lemma {A : ZFSet.{u}}
-    (hAM : A ∈ M) (hUnc : ¬ IsCountableIn M A) (hFin : ∀ s ∈ A, IsFiniteIn M s) :
+theorem delta_system_lemma (hAM : A ∈ M) (hUnc : ¬ IsCountableIn M A)
+    (hFin : ∀ s ∈ A, IsFiniteIn M s) :
     ∃ B ∈ M, B ⊆ A ∧ ¬ IsCountableIn M B ∧
       ∃ r ∈ M, ∀ x ∈ B, ∀ y ∈ B, x ≠ y → x ∩ y = r := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  -- Partition `A` by size: `A_n = { s ∈ A | HasBijectionIn M n s }` for `n ∈ ω`.
-  have hAnMem : ∀ n ∈ ZFSet.omega, ZFSet.sep (fun s => HasBijectionIn M n s) A ∈ M := by
-    intro n hn
-    have hnM := hTrans hW hn
-    have hP : Definable1 M (fun s => ∃ f ∈ M, IsBijection n s f) :=
-      DefinablePred.ex ((Delta0Pred.isBijection hTrans hNe 0 2 1).spec hnM).toDefinable
-    exact TransitiveModel.sep_mem_of_definable hP hAM
-  -- Some `n ∈ ω` has `A_n` uncountable (otherwise `A = ⋃_{n ∈ ω} A_n` would be countable!).
-  have hex : ∃ n ∈ ZFSet.omega,
-      ¬ IsCountableIn M (ZFSet.sep (fun s => HasBijectionIn M n s) A) := by
-    by_contra hno
-    push Not at hno
-    have hBij2 : Definable2 M (fun n s => HasBijectionIn M n s) :=
-      DefinablePred.ex (Delta0Pred.isBijection hTrans hNe 1 2 0).toDefinable
-    have hQDef : Definable2 M (fun n B => B = ZFSet.sep (fun s => HasBijectionIn M n s) A) := by
-      have h1 : DefinablePred M (fun ρ =>
-          (∀ s ∈ ρ 1, s ∈ A ∧ HasBijectionIn M (ρ 0) s) ∧
-          (∀ s ∈ A, HasBijectionIn M (ρ 0) s → s ∈ ρ 1)) :=
-        (DefinablePred.ball hTrans 1
-          ((Delta0Pred.mem_const hAM 0).toDefinable.and
-            (hBij2.reindex (fun | 0 => 1 | 1 => 0 | n => n)))).and
-          (DefinablePred.ball_const hTrans hAM
-            ((hBij2.reindex (fun | 0 => 1 | 1 => 0 | n => n)).imp
-              (Delta0Pred.mem hNe 0 2).toDefinable))
-      refine h1.of_iff fun ρ _ => ?_
-      constructor
-      · rintro ⟨hf, hb⟩; ext s; rw [ZFSet.mem_sep]; exact ⟨hf s, fun ⟨h1, h2⟩ => hb s h1 h2⟩
-      · intro heq; rw [heq]
-        exact ⟨fun s hs => ZFSet.mem_sep.mp hs, fun s h1 h2 => ZFSet.mem_sep.mpr ⟨h1, h2⟩⟩
-    obtain ⟨F, hFM, hFFn, hFdom, hFapp⟩ := mkFuncIn_mem hW hAnMem hQDef
-    have hAeq : A = ZFSet.sUnion (ran F) := by
-      ext s
-      rw [ZFSet.mem_sUnion]
-      constructor
-      · intro hsA
-        obtain ⟨k, hbij⟩ := hFin s hsA
-        have hk : zfNat.{u} k ∈ ZFSet.omega := zfNat_mem_omega k
-        refine ⟨apply F (zfNat.{u} k),
-          mem_ran.mpr ⟨zfNat.{u} k, pair_apply_mem hFFn (hFdom ▸ hk)⟩, ?_⟩
-        rw [hFapp _ hk]
-        exact ZFSet.mem_sep.mpr ⟨hsA, hbij⟩
-      · rintro ⟨B, hBran, hsB⟩
-        obtain ⟨n, hnB⟩ := mem_ran.mp hBran
-        have hn : n ∈ ZFSet.omega := hFdom ▸ mem_dom.mpr ⟨B, hnB⟩
-        have hBeq : B = ZFSet.sep (fun s => HasBijectionIn M n s) A :=
-          (apply_eq_of_mem hFFn hnB).symm.trans (hFapp n hn)
-        exact (ZFSet.mem_sep.mp (hBeq ▸ hsB)).1
-    have hcnt : IsCountableIn M (ZFSet.sUnion (ran F)) :=
-      hasInjectionIn_sUnion_of_indexed_countable hW hasInjectionIn_omega_prod_omega hFM hFFn hFdom
-        fun n hn => hFapp n hn ▸ hno n hn
-    exact hUnc (hAeq ▸ hcnt)
-  obtain ⟨n, hn, hAnUnc⟩ := hex
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-  obtain ⟨B, hBM, hBsub, hBUnc, r, hrM, hBroot⟩ :=
-    delta_system_of_size k (hAnMem (zfNat.{u} k) hn) hAnUnc fun s hs => (ZFSet.mem_sep.mp hs).2
-  exact ⟨B, hBM, fun s hs => (ZFSet.mem_sep.mp (hBsub hs)).1, hBUnc, r, hrM, hBroot⟩
+  have hU := sUnion_mem hAM
+  obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable hAM (finSubsetsIn_mem hU)
+    (P := fun s t ↦ t = s) (by zfdef) fun s hs ↦ ⟨s, (mem_finSubsetsIn hU).mpr
+      ⟨trans hAM hs, fun _ h ↦ ZFSet.mem_sUnion.mpr ⟨s, hs, h⟩, hFin s hs⟩, rfl⟩
+  obtain ⟨B, hB, hBA, hBc, r, hr, -, -, h⟩ :=
+    exists_uncountable_delta_subset hAM hU hF hUnc hFf
+  refine ⟨B, hB, hBA, hBc, r, hr, fun x hx y hy hne ↦ ?_⟩
+  have h := h x hx y hy hne
+  rwa [hFs x (hBA hx), hFs y (hBA hy)] at h
 
 end TopologyByExample.Forcing

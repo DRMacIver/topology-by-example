@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ColumnModels.ContinuumReadings
 public import TopologyByExample.Forcing.ColumnModels.RandomSystem
-import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
 # Adding `μ⁺` random reals
@@ -70,14 +69,6 @@ private theorem randomPoset_le {κ : ZFSet.{u}} (hκ : κ ∈ M) (hω : ZFSet.om
         (hasInjectionIn_powersetIn_of_hasInjectionIn hB omega_mem isCountableIn_rndBinSeqs) hc))
       (hasInjectionIn_card_prod_self hκ hκc hω))
 
-/-- A ccc poset of size at most `κ` has at most `κ` antichains if `κ ^ ω ≤ κ`. -/
-private theorem antichains_le {κ : ZFSet.{u}} (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ)
-    (P : ForcingPoset M) (hccc : HasCCC M P) (hP : HasInjectionIn M P.P κ)
-    (hF : HasInjectionIn M (funsIn M ZFSet.omega κ) κ) :
-    HasInjectionIn M (antichainsIn M P) κ :=
-  hasInjectionIn_trans (antichainsIn_mem P) (funsIn_mem omega_mem hκ) hκ
-    (hasInjectionIn_antichainsIn_funsIn P hccc hκ hω hP) hF
-
 end Arithmetic
 
 /-- **Adding `μ⁺` random reals.** Let `μ` be an uncountable cardinal of `V` with `μ ^ ω = μ` and
@@ -113,7 +104,8 @@ theorem exists_randomSuccessor (V : CTM.{u}) {μ : ZFSet.{u}} (hμ : μ ∈ V.ca
     (hasInjectionIn_infinite_ord_prod_omega hκ hκc.1 hω) hG
   obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans (funsIn_mem hμ hA) (funsIn_mem hμ hκ) hκ
     (hasInjectionIn_funsIn_of_codomain hμ hA hκ
-      (antichains_le hκ hω P hccc (randomPoset_le hκ hω hκc hFκ hcκ) hFκ))
+      (hasInjectionIn_antichains_of_countable_power hκ hκc hω hFκ P hccc
+        (randomPoset_le hκ hω hκc hFκ hcκ)))
     (funsIn_succ_le hμ hμc hωμ hp hμ (hasInjectionIn_refl hμ))
   have hle := hasInjectionIn_trans (powersetIn_mem (hs hμ)) (hs (funsIn_mem hμ hA)) (hs hκ)
     (ccc_powersetIn_injects_funsIn_antichains V P hG hμ) ⟨f, hs hf, hfi⟩

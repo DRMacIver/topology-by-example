@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.HigherSouslin.Cardinals
 public import TopologyByExample.Forcing.HigherSouslin.Chains
 public import TopologyByExample.Forcing.HigherSouslin.Distributive
@@ -33,7 +29,6 @@ public import TopologyByExample.Forcing.LeftSeparated.Principles
 public import TopologyByExample.Forcing.LeftSeparated.Sentences
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
-public import TopologyByExample.Forcing.Preservation.GCHAleph2CC
 public import TopologyByExample.Forcing.Sequence.Binary
 import Mathlib.Tactic.Lemma
 

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Generic
 public import TopologyByExample.Forcing.Preservation.Hitting
 import TopologyByExample.Forcing.Cardinals.CountableCovers
-import TopologyByExample.Forcing.Names.Decisions
+import TopologyByExample.Forcing.Extension.Decisions
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

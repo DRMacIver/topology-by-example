@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cohen.Support
 public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Cohen forcing preserves towers of length `ω₁`
@@ -374,7 +375,8 @@ theorem cohenPoset_preserves_omega1_tower (M : CTM.{u}) {κ T : ZFSet.{u}} (hκM
   have hFM := ((TransitiveModel.mem_funsIn hW (antichainsIn_mem poset)).mp hFFuns).1
   let I := ZFSet.sep (fun α => ∃ n ∈ ZFSet.omega.{u}, ∃ p ∈ apply F n,
     ∃ m ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2, ZFSet.pair (ZFSet.pair α m) b ∈ p) κ
-  obtain ⟨hIM, hICnt⟩ := cohenPoset_nice_support_countable (M := M.carrier) hκM hFFuns
+  obtain ⟨hIM, hICnt⟩ := cohenPoset_support_countable (M := M.carrier) hκM hW
+    isCountableIn_omega hFFuns
   let posI := cohenPoset M.carrier I hIM
   have hPICnt := isCountableIn_cohenPoset_of_isCountableIn (M := M.carrier) hIM hICnt
   -- Find `p₀ ∈ G` forcing that `τ` is cofinal in `ω`.

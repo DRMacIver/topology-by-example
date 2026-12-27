@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.QSet
 public import TopologyByExample.Forcing.TightnessModels.AgreeingTower
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.TightnessModels.IncreasingEnumeration
 
 /-!

@@ -49,8 +49,8 @@ private theorem indicator (hk : κ ∈ V) (hr : IsRegularUncountableIn V κ)
   have h0 : (∅ : ZFSet.{u}) ∈ ZFSet.omega := zfNat_mem_omega 0
   have h (x) (_ : x ∈ κ) : ∃ y ∈ κ, T x y := by
     by_cases hx : x ∈ A
-    · exact ⟨_, hr.1.1.isTransitive _ hr.2.1 h0, iff_of_true hx rfl⟩
-    exact ⟨_, hr.2.1, iff_of_false hx fun he ↦ ZFSet.notMem_empty _ (he ▸ h0)⟩
+    · exact ⟨_, hr.1.1.1.isTransitive _ hr.2 h0, iff_of_true hx rfl⟩
+    exact ⟨_, hr.2, iff_of_false hx fun he ↦ ZFSet.notMem_empty _ (he ▸ h0)⟩
   obtain ⟨f, hf, hff, hsel⟩ := exists_selector_of_definable hk hk ht h
   refine ⟨f, (mem_funsIn hk hk).mpr ⟨hf, hff⟩, fun x hx ↦ ?_⟩
   have hfun := isFunction_of_isFunc hff
@@ -78,7 +78,7 @@ theorem of_systems (hk : κ ∈ V) (hr : IsRegularUncountableIn V κ)
   obtain ⟨hak, haw, he⟩ := ZFSet.mem_sep.mp ha'
   rw [hw' f hf] at haw
   refine ⟨a, haw, hac, fun x hx ↦ ?_⟩
-  have hxk := hr.1.1.isTransitive _ hak hx
+  have hxk := hr.1.1.1.isTransitive _ hak hx
   have hfun := isFunction_of_isFunc hgf
   rw [pair_mem_pairSep, ← hf' x hxk]
   constructor

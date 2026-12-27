@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Combinatorics.Club
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 
 /-!
 # Thinning uncountable families

@@ -13,7 +13,6 @@ public import TopologyByExample.Forcing.Cardinals.TowerLength
 public import TopologyByExample.Forcing.Cardinals.UnderCH
 public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Cohen.BoundingNumber
-public import TopologyByExample.Forcing.Cohen.Precaliber
 public import TopologyByExample.Forcing.Cohen.Profiles
 public import TopologyByExample.Forcing.Cohen.SplittingNumber
 public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing

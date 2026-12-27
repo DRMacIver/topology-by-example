@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.HechlerIteration.Step
 public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Ambient.Ordinals
 
 /-!
 # From a sequence of finite guesses to a predictor

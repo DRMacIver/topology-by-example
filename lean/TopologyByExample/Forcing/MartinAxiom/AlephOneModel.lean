@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.FinalModel
 public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
 public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 
 /-!
 # A model of Martin's axiom at `ℵ₁`

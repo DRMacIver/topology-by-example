@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.Cardinals.ClosureOrdinals
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.SouslinExtension.Basic
+import TopologyByExample.Forcing.Preservation.GCH
 
 /-!
 # Closed stages of a finite support iteration

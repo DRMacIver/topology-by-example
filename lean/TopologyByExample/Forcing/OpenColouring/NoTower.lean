@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.NSVTower.Definitions
 public import TopologyByExample.Forcing.OpenColouring.Statement
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 
 /-!
 # There is no NSV tower under open colouring and Martin's axiom

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountableTightness.Zones
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.TreePoset.Params
 

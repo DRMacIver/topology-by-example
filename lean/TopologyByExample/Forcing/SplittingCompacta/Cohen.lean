@@ -8,9 +8,11 @@ module
 public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 public import TopologyByExample.Forcing.SplittingCompacta.Over
 import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.Forcing.Cohen.CCC
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Cohen reals split with supports

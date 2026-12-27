@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.Predictive
-import TopologyByExample.Forcing.Combinatorics.PressingDown
+import TopologyByExample.Forcing.Cardinals.CountableFunctions
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.FanGuessing.Iteration
@@ -341,7 +341,7 @@ private theorem PredictiveExtension.exists_names_guess (h : PredictiveExtension 
   have hE' := inter_mem (inter_mem hE h3) (inter_mem hE₁ hE₂)
   have hEc' := isClubIn_inter (inter_mem hE h3) (inter_mem hE₁ hE₂) (isClubIn_inter hE h3 hEc h4)
     (isClubIn_inter hE₁ hE₂ hE₁c hE₂c)
-  unfold IsClubIn at hEc'
+  unfold IsClubIn IsClubInAt at hEc'
   rw [he] at hEc'
   obtain ⟨δ, hδ, hδ0, ζ, hζ, hrel⟩ := hpred f hf x hx _ hE' hEc'
   have hδo := hEc'.1 hδ

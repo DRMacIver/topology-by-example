@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.Order.Ring.Nat
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 public import TopologyByExample.Forcing.Satisfaction.Definable
+import Mathlib.Algebra.Order.Ring.Nat
 
 /-!
 # The satisfaction relation belongs to every model

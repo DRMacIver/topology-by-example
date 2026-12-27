@@ -31,7 +31,6 @@ universe u v
 namespace TopologyByExample.Forcing
 
 open TransitiveModel MeasureTheory CanjarIteration
-open PartitionForcing (definable_hasInjectionIn)
 
 section Fractions
 

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
 import TopologyByExample.Forcing.Extension.ProductComm
-import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Martin's axiom for a ccc poset and cardinal characteristics

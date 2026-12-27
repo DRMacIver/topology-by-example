@@ -178,7 +178,7 @@ theorem exists_index (S : RowCoding V B A e P W) (h : ArithModel V θ N)
     have hBV := S.memB
     have hf := definable_free S.meme
     have hC := S.memC
-    obtain ⟨α, hα, h4⟩ := exists_countable_bound (N := V) omega_mem isCountableIn_omega
+    obtain ⟨α, hα, h4⟩ := exists_countable_bound (M := V) omega_mem isCountableIn_omega
       (R := fun a i ↦ ∃ r ∈ P, (∀ s ∈ rndBinSeqs.{u}, s ∈ r ↔ ZFSet.pair a s ∈ g) ∧
         Ev fun k ↦ ZFSet.pair i k ∈ B → Free e r k) (by unfold Ev; zfdef [hf]) fun a ha ↦ by
         obtain ⟨a, rfl⟩ := mem_omega_iff.mp ha

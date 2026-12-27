@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.QSetIteration.Ground
 import TopologyByExample.Forcing.SmallSplitting.CohenTree
+import TopologyByExample.Forcing.Preservation.GCH
 
 /-!
 # A colouring of pairs given by a Cohen real

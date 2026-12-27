@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.CantorSpace.Category
 import TopologyByExample.Forcing.CantorSpace.CountableForcing
 import TopologyByExample.Forcing.CoherentTree.Martin
 import TopologyByExample.Forcing.Extension.ProductComm
-import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # The product of the Cohen poset and a ccc poset at a stage of an iteration

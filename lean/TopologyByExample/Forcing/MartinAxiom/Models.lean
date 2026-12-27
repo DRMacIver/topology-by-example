@@ -7,8 +7,14 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.Pseudointersection
 public import TopologyByExample.Forcing.Combinatorics.Splitting
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.MartinAxiom.Statement
 import TopologyByExample.Forcing.Cohen.Profiles
+import TopologyByExample.Forcing.Cardinals.SplittingTower
+import TopologyByExample.Forcing.Cardinals.UnderCH
+import TopologyByExample.Forcing.Cohen.SplittingNumber
+import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
+import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 
 /-!
 # Martin's axiom for centred posets in three models

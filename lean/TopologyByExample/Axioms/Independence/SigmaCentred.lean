@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.Extension.ProductComm
 public import TopologyByExample.Forcing.NSVTower.CentredModel
 public import TopologyByExample.Forcing.NSVTower.Sentence
 public import TopologyByExample.Forcing.PreorderFilters
-public import TopologyByExample.Forcing.Souslin.ProductCCC
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Forcing.MartinAxiom.CentredModel

@@ -7,10 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-import TopologyByExample.Forcing.CountablyClosed.Basic
-import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 import TopologyByExample.Forcing.Preservation.Aleph2CC
 

@@ -24,6 +24,8 @@ universe u
 
 namespace TopologyByExample.Forcing
 
+open TransitiveModel (funsIn funsIn_mem mem_funsIn powersetIn powersetIn_mem mem_powersetIn)
+
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Uniform first-order predicate expressing `x <_L y` inside any transitive model of `axL`. -/

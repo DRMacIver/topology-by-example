@@ -37,7 +37,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
-open PartitionForcing (definable_hasInjectionIn)
 
 /-- The code of the fact that `A` and `B` are far. -/
 private noncomputable abbrev rel (A B : ZFSet.{u}) : ZFSet.{u} :=

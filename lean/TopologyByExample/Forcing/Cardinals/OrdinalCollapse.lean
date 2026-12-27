@@ -5,14 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.Successor
+public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.Submodels.Collapse
 
 /-!
 # Bijections with ordinals
 
 Every set of a transitive model is in bijection with an ordinal in the model. If an ordinal `κ` of
-the model does not inject into a set `a`, then `a` injects into an element of `κ`.
+the model does not inject into a set `a`, then `a` injects into an element of `κ`. If `a` does not
+inject into `b`, then the cardinal successor of `b` injects into `a`; in particular `ω₁` injects
+into every uncountable set.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
@@ -22,6 +24,8 @@ This file was written by Gemini (Google's AI model) working under the direction 
 universe u
 
 namespace TopologyByExample.Forcing
+
+open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -179,90 +183,20 @@ theorem ordCollapse_graph_mem {S : ZFSet.{u}} (hSM : S ∈ M)
 /-- Every set `a ∈ M` is in bijection with some ordinal `θ ∈ M` inside `M`. -/
 theorem exists_hasBijectionIn_ordinal {a : ZFSet.{u}} (ha : a ∈ M) :
     ∃ θ ∈ M, ZFSet.IsOrdinal θ ∧ HasBijectionIn M θ a := by
-  obtain ⟨γ, hγM, hγOrd, e, heM, heFunc, heSurj⟩ := TransitiveModel.choice ha
-  obtain ⟨f, hfM, hfInj⟩ := hasInjectionIn_of_hasSurjectionIn ha hγM ⟨e, heM, heFunc, heSurj⟩
-  let S := ran f
-  have hSM : S ∈ M := ran_mem hfM
-  have hSSub : S ⊆ γ := fun y hy => by
-    obtain ⟨x, hxy⟩ := mem_ran.mp hy; exact (ZFSet.pair_mem_prod.mp (hfInj.1.1 hxy)).2
-  have hSExt : IsExtensionalIn {z | z ∈ S} := fun x hx y hy hEq => by
-    rcases ZFSet.IsOrdinal.mem_trichotomous (hγOrd.mem (hSSub hx)) (hγOrd.mem (hSSub hy)) with
-      hlt | heq | hgt
-    · exact (ZFSet.mem_irrefl x ((hEq x hx).mpr hlt)).elim
-    · exact heq
-    · exact (ZFSet.mem_irrefl y ((hEq y hy).mp hgt)).elim
-  have hColM := mostowskiCollapseGraph_mem (M := M) hSM
-  let col := mostowskiCollapseGraph S
-  let θ := ran col
-  have hθM : θ ∈ M := ran_mem hColM
-  have hColMem : ∀ p, p ∈ col ↔ ∃ x ∈ S, p = ZFSet.pair x (mostowskiCollapse {z | z ∈ S} x) := by
-    intro p; simp only [col, mostowskiCollapseGraph, mem_wfRecGraph]
-    exact exists_congr fun x => and_congr_right fun _ => by rw [wfRec_collapseStep_eq S x]
-  have hColOrd : ∀ x ∈ S, ZFSet.IsOrdinal (mostowskiCollapse {z | z ∈ S} x) := by
-    intro x hx
-    refine ZFSet.mem_wf.induction
-      (C := fun y => y ∈ S → ZFSet.IsOrdinal (mostowskiCollapse {z | z ∈ S} y))
-      x (fun y ih hy => ?_) hx
-    refine ZFSet.isOrdinal_iff_forall_mem_isOrdinal.mpr ⟨fun a ha b hb => ?_, fun a ha => ?_⟩
-    · obtain ⟨u, huS, huy, rfl⟩ := mem_mostowskiCollapse.mp ha
-      obtain ⟨v, hvS, hvu, rfl⟩ := mem_mostowskiCollapse.mp hb
-      exact mem_mostowskiCollapse.mpr
-        ⟨v, hvS, (hγOrd.mem (hSSub hy)).isTransitive _ huy hvu, rfl⟩
-    · obtain ⟨u, huS, huy, rfl⟩ := mem_mostowskiCollapse.mp ha; exact ih u huy huS
-  have hθOrd : ZFSet.IsOrdinal θ := by
-    refine ZFSet.isOrdinal_iff_forall_mem_isOrdinal.mpr ⟨fun a ha b hb => ?_, fun a ha => ?_⟩
-    · obtain ⟨x, hx⟩ := mem_ran.mp ha
-      obtain ⟨x', hx'S, hp⟩ := (hColMem _).mp hx; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      obtain ⟨y, hyS, _, rfl⟩ := mem_mostowskiCollapse.mp hb
-      exact mem_ran.mpr ⟨y, (hColMem _).mpr ⟨y, hyS, rfl⟩⟩
-    · obtain ⟨x, hx⟩ := mem_ran.mp ha
-      obtain ⟨x', hx'S, hp⟩ := (hColMem _).mp hx; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      exact hColOrd x hx'S
-  -- Combine `col⁻¹ : θ ↔ S` and `f⁻¹ : S ↔ a` into `g : θ ↔ a`.
-  let g := ZFSet.sep (fun pr => ∃ ξ ∈ θ, ∃ x ∈ a, pr = ZFSet.pair ξ x ∧
-      ∃ y ∈ S, ZFSet.pair x y ∈ f ∧ ZFSet.pair y ξ ∈ col) (ZFSet.prod θ a)
-  have hgM : g ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ ξ ∈ ρ 1, ∃ x ∈ ρ 2, ρ 0 = ZFSet.pair ξ x ∧
-          ∃ y ∈ ρ 3, ZFSet.pair x y ∈ ρ 4 ∧ ZFSet.pair y ξ ∈ ρ 5) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        (PureDelta0.bex 5 ((PureDelta0.pair_mem 1 0 7).and (PureDelta0.pair_mem 0 2 8)))))
-    have hD1 := hRaw.toDefinable1 (M := M) [θ, a, S, f, col] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList,
-        List.getD_cons_zero, List.getD_cons_succ]) (TransitiveModel.prod_mem hθM ha)
-  have hgFunc : ZFSet.IsFunc θ a g := by
-    refine ⟨fun pr hpr => (ZFSet.mem_sep.mp hpr).1, fun ξ hξ => ?_⟩
-    obtain ⟨y, hycol⟩ := mem_ran.mp hξ
-    obtain ⟨y', hy'S, hp⟩ := (hColMem _).mp hycol; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-    obtain ⟨x, hxy⟩ := mem_ran.mp hy'S
-    have hxa : x ∈ a := (ZFSet.pair_mem_prod.mp (hfInj.1.1 hxy)).1
-    refine ⟨x, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hxa⟩,
-      _, hξ, x, hxa, rfl, y, hy'S, hxy, hycol⟩, fun x' hx' => ?_⟩
-    obtain ⟨_, _, _, _, _, hp', y'', hy''S, hx'y'', hy''col⟩ := ZFSet.mem_sep.mp hx'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp'
-    obtain ⟨y₂, hy₂S, hp₂⟩ := (hColMem _).mp hy''col; obtain ⟨rfl, hEqC⟩ := ZFSet.pair_inj.mp hp₂
-    have hyEq : y'' = y := mostowskiCollapse_injOn hSExt hy₂S hy'S hEqC.symm
-    exact hfInj.2 x' (ZFSet.pair_mem_prod.mp (hfInj.1.1 hx'y'')).1 x hxa y (hSSub hy'S)
-      (hyEq ▸ hx'y'') hxy
-  refine ⟨θ, hθM, hθOrd, g, hgM, ⟨hgFunc, fun ξ₁ _ ξ₂ _ x _ h1 h2 => ?_⟩, hgFunc, fun x hxa => ?_⟩
-  · obtain ⟨_, _, _, _, _, hp1, y₁, _, hxy₁, hy₁col⟩ := ZFSet.mem_sep.mp h1
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1
-    obtain ⟨_, _, _, _, _, hp2, y₂, _, hxy₂, hy₂col⟩ := ZFSet.mem_sep.mp h2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
-    have hyEq : y₁ = y₂ := (isFunction_of_isFunc hfInj.1).2 x y₁ y₂ hxy₁ hxy₂
-    obtain ⟨_, _, hp1'⟩ := (hColMem _).mp hy₁col; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1'
-    obtain ⟨_, _, hp2'⟩ := (hColMem _).mp hy₂col; obtain ⟨hEqY, rfl⟩ := ZFSet.pair_inj.mp hp2'
-    rw [hyEq, hEqY]
-  · obtain ⟨y, hxy, _⟩ := hfInj.1.2 x hxa
-    have hyS : y ∈ S := mem_ran.mpr ⟨x, hxy⟩
-    have hcol : ZFSet.pair y (mostowskiCollapse {z | z ∈ S} y) ∈ col :=
-      (hColMem _).mpr ⟨y, hyS, rfl⟩
-    have hξθ : mostowskiCollapse {z | z ∈ S} y ∈ θ := mem_ran.mpr ⟨y, hcol⟩
-    exact ⟨_, hξθ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξθ, hxa⟩,
-      _, hξθ, x, hxa, rfl, y, hyS, hxy, hcol⟩⟩
+  obtain ⟨γ, hγ, ho, e, he, hf, hs⟩ := TransitiveModel.choice ha
+  obtain ⟨f, hf, hi⟩ := hasInjectionIn_of_hasSurjectionIn ha hγ ⟨e, he, hf, hs⟩
+  have hr := ran_mem hf
+  have hS : ∀ y ∈ ran f, ZFSet.IsOrdinal y := fun y hy ↦ by
+    obtain ⟨x, h⟩ := mem_ran.mp hy
+    exact ho.mem (ZFSet.pair_mem_prod.mp (hi.1.1 h)).2
+  obtain ⟨hθ, g, hg, hb, -⟩ := ordCollapse_graph_mem hr hS
+  have hd := dom_eq_of_isFunc hi.1
+  have hf' : ZFSet.IsFunc a (ran f) f := hd ▸ (isFunction_of_isFunc hi.1).isFunc_dom_ran
+  refine ⟨_, hθ, isOrdinal_ordType hS, hasBijectionIn_symm ha hθ (hasBijectionIn_trans ha hr hθ
+    ⟨f, hf, isInjection_of_apply_inj hf' fun x hx y hy h ↦ hi.apply_inj hx hy h, hf',
+      fun y hy ↦ ?_⟩ ⟨g, hg, hb⟩)⟩
+  obtain ⟨x, h⟩ := mem_ran.mp hy
+  exact ⟨x, hd ▸ mem_dom.mpr ⟨y, h⟩, h⟩
 
 /-- If an ordinal `κ ∈ M` does not inject into `a ∈ M`, then `a` injects into some `γ ∈ κ`. -/
 theorem exists_mem_hasInjectionIn_of_not_hasInjectionIn {κ a : ZFSet.{u}}
@@ -288,5 +222,26 @@ theorem hasInjectionIn_self_cardSuccIn {a : ZFSet.{u}} (ha : a ∈ M) :
   exact hasInjectionIn_trans ha (TransitiveModel.trans (cardSuccIn_mem ha) hγ) (cardSuccIn_mem ha)
     hinj (hasInjectionIn_of_subset (TransitiveModel.trans (cardSuccIn_mem ha) hγ)
       ((isOrdinal_cardSuccIn (M := M) ha).isTransitive _ hγ))
+
+/-- If a cardinal `κ` of `M` does not inject into `A ∈ M`, then `A` injects into a member of `κ`.
+This is the contrapositive. -/
+theorem hasInjectionIn_of_not_exists_lt_card {κ A : ZFSet.{u}} (hκM : κ ∈ M)
+    (hκCard : IsCardinalIn M κ) (hAM : A ∈ M)
+    (hNo : ¬ ∃ μ ∈ κ, HasInjectionIn M A μ) : HasInjectionIn M κ A :=
+  by_contra fun h ↦ hNo (exists_mem_hasInjectionIn_of_not_hasInjectionIn hκM hκCard.1 hAM h)
+
+/-- If `a` does not inject into `b` in `M`, then `cardSuccIn M b` injects into `a` in `M`. -/
+theorem hasInjectionIn_cardSuccIn_of_not_hasInjectionIn {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
+    (hno : ¬ HasInjectionIn M a b) : HasInjectionIn M (cardSuccIn M b) a := by
+  have hs := cardSuccIn_mem hb
+  by_contra h
+  obtain ⟨γ, hγ, h⟩ := exists_mem_hasInjectionIn_of_not_hasInjectionIn hs (isOrdinal_cardSuccIn hb)
+    ha h
+  exact hno (hasInjectionIn_trans ha (trans hs hγ) hb h (hasInjectionIn_of_mem_cardSuccIn hb hγ))
+
+/-- Every uncountable set `a ∈ M` receives an injection from `ω₁^M` inside `M`. -/
+theorem hasInjectionIn_aleph1_of_not_isCountableIn {a : ZFSet.{u}} (ha : a ∈ M)
+    (hUnc : ¬ IsCountableIn M a) : HasInjectionIn M (aleph1In M) a :=
+  hasInjectionIn_cardSuccIn_of_not_hasInjectionIn ha TransitiveModel.omega_mem hUnc
 
 end TopologyByExample.Forcing

@@ -63,7 +63,7 @@ theorem path (hσ : σ ∈ names P K) (hp : val G σ ∈ (S.order hg).P)
   have ht₀ := (S.sound _ hg.generic).trees ht
   have hbp : x ∈ binPairs (world hg') := by
     have hA {V : Set ZFSet.{u}} [TransitiveModel V] :
-        ZFSet.prod (aleph1In V) (zfNat.{u} 2) ∈ V := prod_mem aleph1In_mem (TreePoset.zfNat_mem 2)
+        ZFSet.prod (aleph1In V) (zfNat.{u} 2) ∈ V := prod_mem aleph1In_mem (zfNat_mem 2)
     obtain ⟨h, h'⟩ := (mem_powersetIn hA).mp (old_sequence (S.quiet _ hg.generic) ht₀ hx)
     refine (mem_powersetIn hA).mpr ⟨(S.quiet _ hg'.generic).sub h, ?_⟩
     rwa [(S.quiet _ hg'.generic).aleph1]

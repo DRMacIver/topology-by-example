@@ -9,10 +9,8 @@ public import TopologyByExample.Forcing.CountablePower.Relative
 public import TopologyByExample.Forcing.PowerFunction.PeakCertificate
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Cardinals.Continuum
-import TopologyByExample.Forcing.Cardinals.InfiniteSets
 import TopologyByExample.Forcing.Cardinals.TowerLength
 import TopologyByExample.Forcing.Cohen.BoundingNumber
-import TopologyByExample.Forcing.Cohen.Precaliber
 import TopologyByExample.Forcing.Cohen.Profiles
 import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
 import TopologyByExample.Forcing.Preservation.PowerBounds
@@ -83,11 +81,11 @@ theorem exists_ctm_singular_peak_gap_with (k n : ℕ) (M : CTM.{u})
   have hΛ : Λ ∈ M.carrier := cardSuccIn_mem hκ
   have hκΛ : κ ∈ Λ := mem_cardSuccIn_of_isOrdinal hκ hc.1
   obtain ⟨N, hch, ⟨hsN, hUN⟩, hk, hl, hck, hcl, hΩN, he, hpN, hL⟩ :=
-    exists_ctm_peak_first_from M hCH hp hκ hc hΛ (isCardinalIn_cardSuccIn hκ) hκΛ hΩ hpow
+    exists_ctm_peak_first_from M hCH hp hκ hc hΛ (isCardinalIn_cardSuccIn hκ) hΩ hpow
       (fun N ↦ CountablePowerIn N.carrier n ∧ U N) (fun _ hG ↦ ⟨hs.preserve
         (subset_genericExtension _ hG.one_mem)
         (addOmega2Poset_preserves_alephOmega_of_power M hp hΛ hG)
-        (addOmega2Poset_preserves_cardSuccIn_of_power M hp hΛ hG),
+        (fun hκ hc _ ↦ addOmega2Poset_preserves_cardSuccIn_of_power M hp hΛ hG hκ hc.1),
         hclosed M _ (addOmega2Poset_countablyClosed hΛ) hG hU⟩)
   have hiN : HasInjectionIn N.carrier
       (cardSuccIn N.carrier (cardSuccIn N.carrier (alephOmegaIn N.carrier))) κ := by
@@ -103,7 +101,7 @@ theorem exists_ctm_singular_peak_gap_with (k n : ℕ) (M : CTM.{u})
       (fun G hG ↦ ⟨afterCohen_of_generic (k + 3) N hch κ hk hΩN G hG,
         hsN.preserve (subset_genericExtension P hG.one_mem)
           (aleph2CC_and_countablyClosed_preserves_alephOmega N P hclo hcc hG)
-          (aleph2CC_and_countablyClosed_preserves_cardSuccIn N P hclo hcc hG),
+          (aleph2CC_preserves_cardSuccIn_ge_aleph1 N P hcc hG),
         hclosed N _ hclo hG hUN⟩)
   refine exists_ctm_peak_final_from k L hchL hcm hdm hccard hdcard hcd ha hlow hu hdl
     (fun E ↦ Satisfies E familySentence ∧ Satisfies E (countablePowerSentence n) ∧ V E) ?_

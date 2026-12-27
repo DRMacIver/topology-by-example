@@ -100,7 +100,7 @@ theorem IsFullIn.exists_bound_tests (hf : IsFullIn V T) (h : IsDenseSystemIn V T
     obtain ⟨r, hr⟩ : ∃ r : ℕ, ∀ t ∈ aleph1In V, ∃ F ∈ finSets V, P F ∧
         HasInjectionIn V F (zfNat r) ∧ ∀ x ∈ F, x ∉ t := by
       by_contra! hno
-      obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (N := V) hω isCountableIn_omega
+      obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (M := V) hω isCountableIn_omega
         (R := fun r γ ↦ ∀ F ∈ finSets V, P F → HasInjectionIn V F r → ∃ x ∈ F, x ∈ γ)
         (by unfold HasInjectionIn IsInjection; zfdef [hP]) fun r hr ↦ by
           obtain ⟨r, rfl⟩ := mem_omega_iff.mp hr
@@ -164,7 +164,7 @@ theorem IsFullIn.exists_bound_levels (hf : IsFullIn V T) (h : IsDenseSystemIn V 
   have hn := definable_near hT
   have hW1 := aleph1In_mem (M := V)
   have hl₀ : zfNat.{u} l₀ ∈ V := trans hω (zfNat_mem_omega l₀)
-  obtain ⟨β, hβ, hb⟩ := exists_countable_bound (N := V) hω isCountableIn_omega
+  obtain ⟨β, hβ, hb⟩ := exists_countable_bound (M := V) hω isCountableIn_omega
     (R := fun l γ ↦ zfNat l₀ ⊆ l → ∀ a ∈ aleph1In V, γ ∈ a → ∀ n ∈ ZFSet.omega.{u},
       ∃ G ∈ finSets V, R l G ∧ Near T a n G) (by zfdef [hR, hn]) fun l hl ↦ by
         obtain ⟨l, rfl⟩ := mem_omega_iff.mp hl
@@ -250,7 +250,7 @@ theorem isFullIn_of_tests (hT : T ∈ V) (h : ∀ i, ∀ Y ∈ V, Y ⊆ finSets 
         hFf.2.subset fun x hx ↦ hs hx⟩, fun x hx ↦ (ZFSet.mem_inter.mp hx).2, hcut hF⟩,
           fun x hx ↦ hcF x (hs hx)⟩
   -- the late parts of the members with a given early part
-  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (N := V) h𝓔 h𝓔c
+  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (M := V) h𝓔 h𝓔c
     (R := fun E γ ↦ ∀ a ∈ aleph1In V, γ ∈ a → ∀ n ∈ ZFSet.omega.{u}, ∃ G ∈ Y, E ⊆ G ∧
       ∀ x ∈ G, x ∈ E ∨ Nb T a n x) (by
         have hn : Definable3 V (Nb T) := ((delta0_nb 3 0 1 2).toDefinable3 (M := V) [T]

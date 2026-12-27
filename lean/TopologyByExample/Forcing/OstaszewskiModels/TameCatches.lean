@@ -84,7 +84,7 @@ theorem Runs.Tame.keepsCatching {N : Set ZFSet.{u}} [TransitiveModel N] {I r E R
   let Bad (i γ : ZFSet.{u}) := ∀ ξ ∈ J, ZFSet.pair ξ i ∈ r → γ ∉ ξ
   let I₀ := ZFSet.sep (fun i ↦ ∃ γ ∈ aleph1In N, Bad i γ) I
   have hI₀ : I₀ ∈ N := sep_mem' hI (by zfdef)
-  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (N := N) hI₀
+  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (M := N) hI₀
     (isCountableIn_of_subset hI₀ hI ZFSet.sep_subset hIc) (R := Bad) (by
       unfold Definable2; zfdef) fun i hi ↦ (ZFSet.mem_sep.mp hi).2
   have hαN := trans hW hα

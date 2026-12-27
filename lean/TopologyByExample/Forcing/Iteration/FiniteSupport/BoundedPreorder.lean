@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Forcing.Preservation.CCC
 import TopologyByExample.Forcing.Combinatorics.Club
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Preorders on `ω₁` with bounded antichains

@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.Combinatorics.DiamondCH
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Sealing
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Combinatorics.DiamondStar
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.PPoint.LimitRelations
 import TopologyByExample.Forcing.Square.ChainStep
 
@@ -771,7 +769,7 @@ theorem diamondIn_exists_merging_souslin (h : DiamondIn M) :
     exact ⟨_, (hWm _).mpr ⟨splice_mem htM (ht hB (hf β hβ).1) (ht h1 hα), β, hβ, hs,
       (hn.trans (hfn hβ hα h)).union (near_of_subset fun _ h ↦ h) splice_subset⟩,
       hs.dom_eq, subset_splice⟩
-  · obtain ⟨A', hA', hAA', hm⟩ := exists_maxAntichain_extending hW hWB he hei hA hAW hAa
+  · obtain ⟨A', hA', hAA', hm⟩ := exists_maxAntichain_extending hW hA hAW hAa
     obtain ⟨hC, hCc⟩ := exists_sealing_club hW hWB (fun _ ↦ hlc) he hei hA' hm
     let X := ZFSet.sep (fun ξ ↦ ∃ a ∈ A', ZFSet.pair a ξ ∈ e) (aleph1In M)
     have hX : X ∈ M := sep_mem_of_definable ((DefinablePred.bex_const ht hA'

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.Joint
+public import TopologyByExample.Forcing.Ambient.Tree
 
 /-!
 # Normal binary Souslin trees: faithfulness and independence

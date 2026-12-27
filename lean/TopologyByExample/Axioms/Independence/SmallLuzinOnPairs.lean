@@ -52,7 +52,7 @@ def existsSmallLuzinOnPairsIndependentOfZFC : IndependentOfZFC ExistsSmallLuzinO
     obtain ⟨N, h⟩ := CohenPairs.exists_model.{0}
     exact ⟨N, (CohenPairs.sentence_iff N.carrier).mpr h⟩
   model_not := by
-    obtain ⟨N, h⟩ := exists_ctm_CH.{0}
+    obtain ⟨N, h⟩ := exists_ctm_ch_constructible.{0}
     exact ⟨N, fun hs ↦ ((CohenPairs.sentence_iff N.carrier).mp hs).2 h⟩
 
 end TopologyByExample.Forcing

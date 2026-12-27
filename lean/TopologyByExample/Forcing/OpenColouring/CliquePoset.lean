@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Thin
 public import TopologyByExample.Forcing.OpenColouring.FiniteCliques
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
-import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Combinatorics.Club
 import TopologyByExample.Forcing.Poset.Superset

@@ -423,7 +423,7 @@ theorem exists_free (hξ : ξ ∈ X) : ∃ D ∈ (N.extend _ hH).carrier, D ⊆ 
     obtain ⟨-, v, hv, _, -, rfl, h⟩ := ZFSet.mem_sep.mp ht
     exact ⟨v, hv, h⟩
   refine ⟨D, hDV, ZFSet.sep_subset, fun hc ↦ not_isCountableIn_aleph1In (hasInjectionIn_trans h1 hDV
-    omega_mem (hasInjectionIn_of_uniqueCode h1 hDV (R := fun v t ↦ ∃ z ∈ Z, z = apply f v ∧
+    omega_mem (hasInjectionIn_of_selector h1 hDV (P := fun v t ↦ ∃ z ∈ Z, z = apply f v ∧
       t = fst z) (by zfdef [hR]) (fun v hv ↦ ?_) fun v hv w hw t _ h h' ↦ ?_) hc), fun t ht ↦ ?_⟩
   · exact ⟨_, ZFSet.mem_sep.mpr ⟨(hZm (hfZ hv)).1, v, hv, _, hfZ hv, rfl, rfl⟩, _, hfZ hv, rfl,
       rfl⟩

@@ -7,10 +7,11 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.PartialFunctions
 public import TopologyByExample.Forcing.Combinatorics.AxiomsCardinal
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.NSVTower.Definitions
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cardinals.Finite
-import TopologyByExample.Forcing.Cardinals.SmallSubsets
+import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!
@@ -47,7 +48,7 @@ theorem mem_clubsIn {C : ZFSet.{u}} :
   exact ⟨fun ⟨⟨hM, _⟩, hC⟩ => ⟨hM, hC⟩, fun ⟨hM, hC⟩ => ⟨⟨hM, hC.1⟩, hC⟩⟩
 
 theorem clubsIn_mem : clubsIn M ∈ M :=
-  sep_mem_of_definable (by unfold IsClubIn; zfdef) (powersetIn_mem aleph1In_mem)
+  sep_mem_of_definable (by unfold IsClubIn IsClubInAt; zfdef) (powersetIn_mem aleph1In_mem)
 
 /-- The set of pairs of a club and a natural number. -/
 def nsvProdIdx (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=

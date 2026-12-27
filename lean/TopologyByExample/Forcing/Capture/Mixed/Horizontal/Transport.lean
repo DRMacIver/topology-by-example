@@ -12,7 +12,6 @@ public import TopologyByExample.Forcing.Capture.Frame.Patterns.OrderMatch
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Split
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.Extension.ProductComm
-import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Relabelling pattern systems and splitting preparations

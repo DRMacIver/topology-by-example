@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Combinatorics.Pseudointersection
 public import TopologyByExample.Forcing.Combinatorics.Splitting
 public import TopologyByExample.Forcing.MartinAxiom.Statement
-import TopologyByExample.Forcing.Cardinals.AlephOneUnions
+import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
 import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 import TopologyByExample.Forcing.Model.ChoiceRecursion
 import TopologyByExample.Forcing.PartitionForcing.Definability

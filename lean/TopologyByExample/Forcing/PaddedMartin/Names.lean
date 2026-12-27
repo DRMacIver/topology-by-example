@@ -83,8 +83,8 @@ theorem proposals_le (h : aleph1In N ⊆ I.W) (hw : HasInjectionIn N I.W (aleph3
   have hN {F : ZFSet.{u}} (hF : F ∈ proposals I) :=
     (mem_funsIn hWW hC).mp (ZFSet.mem_sep.mp hF).1
   refine hasInjectionIn_trans proposals_mem hY h₃
-    (hasInjectionIn_of_uniqueCode proposals_mem hY
-      (R := fun F K ↦ ∀ z ∈ K, z ∈ F) (by zfdef) ?_ ?_) hYi
+    (hasInjectionIn_of_selector proposals_mem hY
+      (P := fun F K ↦ ∀ z ∈ K, z ∈ F) (by zfdef) ?_ ?_) hYi
   · intro F hF
     obtain ⟨hFM, hFf⟩ := hN hF
     refine ⟨F ∩ ZFSet.prod (ZFSet.prod (aleph1In N) (aleph1In N))

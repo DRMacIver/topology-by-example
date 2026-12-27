@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Cardinals.TowerLength
 public import TopologyByExample.Forcing.Cohen.AlephOmega
 public import TopologyByExample.Forcing.Cohen.AlephTwo
 public import TopologyByExample.Forcing.Cohen.BoundingNumber
-public import TopologyByExample.Forcing.Cohen.Precaliber
+public import TopologyByExample.Forcing.Cohen.ChainCondition
 public import TopologyByExample.Forcing.Cohen.Tower
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.FinalModel

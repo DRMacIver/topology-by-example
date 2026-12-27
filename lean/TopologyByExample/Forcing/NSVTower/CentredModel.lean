@@ -12,7 +12,17 @@ public import TopologyByExample.Forcing.NSVTower.Product
 public import TopologyByExample.Forcing.NSVTower.Sentence
 import TopologyByExample.Forcing.NSVTower.ChainCondition
 import TopologyByExample.Forcing.NSVTower.Extension
-import TopologyByExample.Forcing.Souslin.ProductCCC
+import TopologyByExample.Forcing.Preservation.ProductCCC
+import TopologyByExample.Forcing.Preservation.SouslinProduct
+import TopologyByExample.Forcing.Cohen.CCC
+import TopologyByExample.Forcing.Cohen.ChainCondition
+import TopologyByExample.Forcing.Combinatorics.SouslinTree.Diamond
+import TopologyByExample.Forcing.Constructible.Consequences
+import TopologyByExample.Forcing.Extension.ProductComm
+import TopologyByExample.Forcing.Iteration.FiniteSupport.PowerBounds
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
+import TopologyByExample.Forcing.Preservation.PowerBounds
 
 /-!
 # A model with a Souslin tree and an NSV tower
@@ -62,12 +72,12 @@ theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
   let M₁ := M₀.extend P hGc
   have hs : M₀.carrier ⊆ M₁.carrier := subset_genericExtension P hGc.one_mem
   have hT₁ : IsBinarySouslinTreeIn M₁.carrier T₀ :=
-    cohenPoset_one_preserves_binarySouslinTree M₀ hT₀M hST₀ hGc
+    cohenPoset_preserves_binarySouslinTree M₀ hn hGc hT₀M hST₀
   have hc := cohenReal1_mem M₀ hGc
   let S := souslinTreePoset T₀ hT₀M hST₀
   let S₁ := souslinTreePoset T₀ (hs hT₀M) hT₁
   refine prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M₁ _ (hs hT₀M) hT₁
-    (prod_ccc_of_generic_ccc_for_souslin M₁ _ (hs hT₀M) hT₁ fun G hG U hU hUs hUa ↦ ?_) hH
+    (prod_hasCCC_of_thinIn (souslinTreePoset_hasCCC T₀ (hs hT₀M) hT₁) fun G hG U hU hUs hUa ↦ ?_) hH
   -- the Cohen real is generic over the extension of the ground model by the tree
   obtain ⟨hG₀, hcomm⟩ := prod_generic_comm M₀ P S hGc S₁ rfl rfl rfl hG
   let N := M₀.extend S hG₀

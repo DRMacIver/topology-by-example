@@ -44,12 +44,6 @@ open TransitiveModel
 
 /-! ### Values and initial segments -/
 
-/-- Every element of `zfNat 2` is either `∅` or `zfNat 1`. -/
-theorem mem_zfNat_two_iff {b : ZFSet.{u}} : b ∈ zfNat.{u} 2 ↔ b = ∅ ∨ b = zfNat.{u} 1 := by
-  change b ∈ insert (zfNat.{u} 1) (insert (∅ : ZFSet.{u}) ∅) ↔ _
-  simp only [ZFSet.mem_insert_iff, ZFSet.notMem_empty, or_false]
-  exact or_comm
-
 theorem empty_ne_zfNat_one : (∅ : ZFSet.{u}) ≠ zfNat.{u} 1 := fun h => by
   have hmem : (∅ : ZFSet.{u}) ∈ zfNat.{u} 1 := ZFSet.mem_insert _ _
   rw [← h] at hmem

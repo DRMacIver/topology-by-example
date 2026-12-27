@@ -166,7 +166,7 @@ leaving their proofs intact. The public leftSepBasePoset_countablyClosed,
 leftSepBasePoset_aleph2_cc, leftSepBasePoset_P_size and
 countablyClosed_aleph2CC_small_preserves_gchIn give the forcing bounds and GCH.
 Use aleph2CC_and_countablyClosed_preserves_alephNat and
-aleph2CC_and_countablyClosed_preserves_cardSuccIn. The size bound ≤ ℵ₂
+kappaCC_shortSequences_cardSuccIn_eq. The size bound ≤ ℵ₂
 allows small_poset_preserves_higherSouslinTree at λ = ℵ₂ and ℵ₃, i.e. for
 heights ℵ₃ and ℵ₄. The height ℵ₂ tree would need size ≤ ℵ₁. Countable closure's
 preservation of an ordinary ω₁-Souslin tree does not cover this case either.

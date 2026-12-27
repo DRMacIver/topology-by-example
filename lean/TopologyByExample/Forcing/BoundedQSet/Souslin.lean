@@ -107,13 +107,13 @@ private theorem exists_level_all {Q : ForcingPoset M.carrier}
   have hR : Definable3 M.carrier R := by unfold R Puts Follows; zfdef [hh, hfr]
   have hmono {m w α β} (hαβ : α ∈ β) (hβ : β ∈ aleph1In M.carrier) (h : R m w α) : R m w β :=
     fun y hy hd ↦ h y hy fun _ hx ↦ hd ((ho.mem hβ).isTransitive _ hαβ hx)
-  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (N := M.carrier) hω isCountableIn_omega
+  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (M := M.carrier) hω isCountableIn_omega
     (R := fun m γ ↦ ∀ w ∈ powersetIn M.carrier ZFSet.omega.{u}, w ⊆ m → R m w γ)
     (by zfdef [hR]) fun m hm ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       have hmV : zfNat.{u} m ∈ M.carrier := trans hω hm
       have hPm := powersetIn_mem hmV
-      obtain ⟨α, hα, hb⟩ := exists_countable_bound (N := M.carrier) hPm
+      obtain ⟨α, hα, hb⟩ := exists_countable_bound (M := M.carrier) hPm
         (countable_of_size hPm (size_subsets m)) (R := R (zfNat m)) (by zfdef [hR]) fun w hw ↦
           S.exists_level_one hle hT hTS hE hp hr hrp hF hFm hf m ((mem_powersetIn hmV).mp hw).1
       refine ⟨α, hα, fun w hw hwm ↦ ?_⟩

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.HereditaryRows.BoundedAntichains
+import TopologyByExample.Forcing.Preservation.ProductCCC
 
 /-!
 # Martin's axiom for a Souslin tree and colourings with free colours

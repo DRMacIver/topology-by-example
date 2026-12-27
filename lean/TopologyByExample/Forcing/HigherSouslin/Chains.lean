@@ -332,7 +332,7 @@ private lemma isFunc_sUnion_bin_chain {M : Set ZFSet.{u}} [TransitiveModel M]
   refine ⟨η, hηγ, hζd, ?_⟩
   have hζSub : ζ ⊆ dom (apply r η) :=
     (hκpOrd.mem (hDomMem η hηγ).1).isTransitive _ hζd
-  have hRes1 := isFunc_restrict_bin (hDomMem η hηγ).2 hζSub
+  have hRes1 := isFunc_restrict_of_subset (hDomMem η hηγ).2 hζSub
   have hResSub : restrict (apply r η) ζ ⊆ w := fun z hz => hSub η hηγ (restrict_subset_self hz)
   exact restrict_eq_of_subset_isFunc hRes1 hwFunc hResSub
 
@@ -532,7 +532,7 @@ private lemma cofinal_branch_step_exists {M : Set ZFSet.{u}} [TransitiveModel M]
   rcases ZFSet.IsOrdinal.mem_trichotomous hαξOrd hβ₀Ord with hlt | heq | hgt
   · let v := restrict u₀ αξ
     have hvFunc : ZFSet.IsFunc αξ (zfNat.{u} 2) v :=
-      isFunc_restrict_bin hu₀Func (hβ₀Ord.isTransitive _ hlt)
+      isFunc_restrict_of_subset hu₀Func (hβ₀Ord.isTransitive _ hlt)
     have hdv : dom v = αξ := dom_eq_of_isFunc hvFunc
     have hvT : v ∈ T := by
       obtain ⟨_, p0, hp0Ran, α0, _, t0, _, hp0Eq, hu0t0⟩ := ZFSet.mem_sep.mp hu₀

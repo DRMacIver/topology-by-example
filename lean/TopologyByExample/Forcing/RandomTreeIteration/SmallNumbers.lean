@@ -104,14 +104,12 @@ theorem KeepsSpined.mono {I I' : ZFSet.{u}} (h : KeepsSpined K N I') (hI : I ⊆
   h r hr E hE (fun e he ↦ (hEI e he).trans hI) (hs.mono_values hI) hc
 
 /-- A sequence of reals of a smaller model with the same `ℵ₁`. -/
-private theorem isFunc_mono (hKN : K ⊆ N) (h1 : aleph1In N = aleph1In K) {x : ZFSet.{u}}
+private theorem isFunc_reals_mono (hKN : K ⊆ N) (h1 : aleph1In N = aleph1In K) {x : ZFSet.{u}}
     (hx : ZFSet.IsFunc (aleph1In K) (cantorRealsIn K) x) :
     ZFSet.IsFunc (aleph1In N) (cantorRealsIn N) x := by
   rw [h1]
-  refine ⟨fun z hz ↦ ?_, hx.2⟩
-  obtain ⟨ξ, hξ, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hx.1 hz)
-  obtain ⟨hy, hyf⟩ := mem_cantorRealsIn.mp hy
-  exact ZFSet.pair_mem_prod.mpr ⟨hξ, mem_cantorRealsIn.mpr ⟨hKN hy, hyf⟩⟩
+  exact isFunc_mono hx fun y hy ↦
+    mem_cantorRealsIn.mpr ⟨hKN (mem_cantorRealsIn.mp hy).1, (mem_cantorRealsIn.mp hy).2⟩
 
 /-- If a larger model with the same `ℵ₁` keeps the relations of a model of the continuum hypothesis
 which catch the cones, then it satisfies `non(ℳ) = ℵ₁`. -/
@@ -120,7 +118,7 @@ theorem meagreUniformityEqAleph1In_of_catches (hCH : CHIn K) (hKN : K ⊆ N)
     (h : ∀ r ∈ K, Catches (aleph1In K) r cones K → Catches (aleph1In K) r cones N) :
     MeagreUniformityEqAleph1In N := by
   obtain ⟨x, hx, hxf, hc⟩ := exists_catches_cones hCH
-  exact Catches.meagreUniformityEqAleph1In (hKN hx) (isFunc_mono hKN h1 hxf)
+  exact Catches.meagreUniformityEqAleph1In (hKN hx) (isFunc_reals_mono hKN h1 hxf)
     (h1.symm ▸ h _ (segments_mem aleph1In_mem hx) hc)
 
 /-- If a larger model with the same `ℵ₁` keeps the catching relations of a model of the continuum
@@ -134,7 +132,7 @@ theorem KeepsSpined.boundingNumber_and_splittingNumber
     rw [h1]
     exact h _ (runs_mem aleph1In_mem hx (trans (trans omega_mem (zfNat_mem_omega 2)) hb)) _
       (starts_mem hk) (fun e he ↦ subset_of_mem_starts he) spined_runs (hc.runs hk hb)
-  have hxf := isFunc_mono hKN h1 hxf
+  have hxf := isFunc_reals_mono hKN h1 hxf
   exact ⟨hruns.boundingNumberEqAleph1In (hKN hx) hxf, hruns.splittingNumberEqAleph1In (hKN hx) hxf⟩
 
 /-- Suppose that each sequence of `ℵ₁` reals belongs to a model of the continuum hypothesis with the

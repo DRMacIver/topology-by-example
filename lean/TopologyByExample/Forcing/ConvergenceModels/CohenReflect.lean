@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cohen.Support
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
+public import TopologyByExample.Forcing.Preservation.NiceNames
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.CohenSymmetry.Names
 import TopologyByExample.Forcing.ConvergenceModels.Closure

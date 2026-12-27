@@ -36,7 +36,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
-open PartitionForcing (definable_hasInjectionIn)
 
 namespace Filling
 

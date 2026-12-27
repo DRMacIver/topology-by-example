@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Extension.Model
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.NSVTower.Conditions
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Definability.Choice

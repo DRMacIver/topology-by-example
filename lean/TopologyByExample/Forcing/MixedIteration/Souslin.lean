@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 
 /-!
 # Destroying Souslin trees in an iteration

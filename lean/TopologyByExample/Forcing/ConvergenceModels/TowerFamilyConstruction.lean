@@ -330,7 +330,7 @@ theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M
         exact fun a ha ↦ (ZFSet.mem_sep.mp (he ▸ ha)).1
       exact ⟨hC, X, hX, (hCB hX hC).mpr h⟩
   refine ⟨A, hAM, B, hBM, fun N ↦ hnodes.isTowerFamilyIn hA hB N, ?_⟩
-  refine hasInjectionIn_of_uniqueCode hPκ hBM (R := fun X C ↦ ∀ a ∈ P, a ∈ C ↔ InBranch X a)
+  refine hasInjectionIn_of_selector hPκ hBM (P := fun X C ↦ ∀ a ∈ P, a ∈ C ↔ InBranch X a)
     (by zfdef [hdef]) (fun X hX ↦ ?_) fun X hX Y hY C hC h h' ↦ ?_
   · have hXM := trans hPκ hX
     have hC : ZFSet.sep (InBranch X) P ∈ powersetIn M P := (mem_powersetIn hP).mpr

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallProduct
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 
 /-!
 # A triple that witnesses proper extension by the NSV product

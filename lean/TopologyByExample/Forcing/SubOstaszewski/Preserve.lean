@@ -51,12 +51,6 @@ theorem IsDenseSystemIn.mono (h : IsDenseSystemIn M T) (hMN : M ⊆ N)
 
 end Transfer
 
-/-- Every sequence of `ω₁` conditions in the model has an uncountable subsequence of pairwise
-compatible conditions. -/
-@[expose] def HasPropertyKIn (M : Set ZFSet.{u}) [TransitiveModel M] (P : ForcingPoset M) : Prop :=
-  ∀ ρ ∈ M, ZFSet.IsFunc (aleph1In M) P.P ρ → ∃ A ∈ M, A ⊆ aleph1In M ∧ ¬ IsCountableIn M A ∧
-    ∀ c ∈ A, ∀ c' ∈ A, P.Compat (apply ρ c) (apply ρ c')
-
 /-- The sequence `υ` of points and the relation `C` on their indices contradict density if `C`
 holds on an uncountable set. -/
 @[expose] def IsBad (O T υ : ZFSet.{u}) (C : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=

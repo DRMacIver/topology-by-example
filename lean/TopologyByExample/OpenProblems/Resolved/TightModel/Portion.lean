@@ -86,7 +86,7 @@ theorem directory (hd : D ∈ V) (ht : D.IsTransitive) : Nonempty (Directory V D
   let R (C f : ZFSet.{u}) := HasInjectionIn V C (aleph2In V) → IsInjection C (aleph2In V) f
   have hr : Definable2 V R := by
     unfold R IsInjection
-    zfdef [PartitionForcing.definable_hasInjectionIn (V := V)]
+    zfdef [definable_hasInjectionIn (V := V)]
   obtain ⟨F, hf, _, h⟩ := exists_selector_of_definable hd (powersetIn_mem hp) hr (by
     intro C hc
     by_cases hs : HasInjectionIn V C (aleph2In V)
