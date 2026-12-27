@@ -10,9 +10,11 @@ public import TopologyByExample.Theorems.MaltsevCompact.K.Thom
 /-!
 # The equivariant Thom isomorphism in scalar directions
 
-The correspondence identifies equivariant K classes of a compact base
-with equivariant K classes on the compactified scalar directions that
-vanish at infinity. It is natural with respect to the base and group.
+For a finite group the correspondence identifies equivariant K classes
+of a compact base with the classes on the compactified scalar directions
+that vanish at infinity. For an arbitrary discrete group we prove only
+uniqueness on both sides and that every class vanishing at infinity is
+attained. The correspondence is natural with respect to the base and group.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

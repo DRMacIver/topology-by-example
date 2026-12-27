@@ -26,7 +26,8 @@ open Set Function Filter Topology TopologicalSpace
 namespace TopologyByExample.MaltsevCompact.K
 
 /-- A natural family of identifications with the subgroup of classes on the
-one-point compactification that vanish at infinity, with a specified Euler class. -/
+one-point compactification that vanish at infinity, with a specified Euler class.
+Existence of a Thom class is required only for finite groups. -/
 structure ThomData (n : ℕ) (V : Type)
     [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V] where
   /-- Correspondence between a base class and its Thom class. -/

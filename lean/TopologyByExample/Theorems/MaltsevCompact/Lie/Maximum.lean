@@ -41,7 +41,8 @@ namespace Family
 
 variable {I : Type} (F : Family T I)
 
-/-- The matrix of root values on the coroot family. -/
+/-- The matrix with entries `α i (h j)`, the transpose of the Cartan matrix in the
+convention `⟨αᵢ^∨, αⱼ⟩`. -/
 def matrix : Matrix I I ℝ := Matrix.of (fun i j ↦ F.α i (F.h j))
 
 theorem entry (i j : I) : F.matrix i j = F.α i (F.h j) := rfl

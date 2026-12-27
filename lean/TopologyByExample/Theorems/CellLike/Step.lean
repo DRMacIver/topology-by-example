@@ -29,7 +29,8 @@ namespace SqOp
 
 variable {p q i : ℕ} {X : SSet.{0}} {x : H X}
 
-/-- The square taking degree p into degree q, with zero outside the stable bounds. -/
+/-- The square taking degree p into degree q, with zero outside the range
+`p ≤ q ≤ 2p`. -/
 def step (p q : ℕ) : SqOp p q :=
   if h : p ≤ q ∧ q ≤ p + p then
     ofWord ⟨[p + p - q], ⟨trivial, by change p + p - q ≤ p; omega⟩,

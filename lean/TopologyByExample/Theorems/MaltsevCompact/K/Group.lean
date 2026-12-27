@@ -28,7 +28,11 @@ open Algebra
 
 variable {G : Type} [Group G] {X Y Z : Base G}
 
-/-- Equivariant K in degree zero, formed from image bundles. -/
+/-- Equivariant K in degree zero, formed from bundles presented as images of equivariant
+idempotents in a constant finite-dimensional representation. For a finite group every
+equivariant vector bundle over a compact Hausdorff space has this form, so this is the usual
+group. That comparison is not proved here. For an infinite group it may differ from the group
+of all equivariant bundles. -/
 abbrev K₀ (X : Base G) := GrothendieckAddGroup (Classes X)
 
 /-- The K class of an equivariant image bundle. -/

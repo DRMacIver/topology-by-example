@@ -12,8 +12,8 @@ public import Mathlib.Topology.Homotopy.Lifting
 /-!
 # Homology in covers of compact matrix groups
 
-A simply connected compact neighbourhood extensor which is a retract
-of a compact Hausdorff group has split injections on singular homology
+A simply connected, locally path connected compact neighbourhood
+extensor which is a retract of a compact Hausdorff group has split injections on singular homology
 into every surjective cover of a single compact connected matrix group.
 In particular the same torsion is present on all these covers.
 
@@ -60,8 +60,8 @@ theorem domination_cover {i : C(X, Y)} {r : C(Y, X)}
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [T2Space G] [CompactSpace X] [T2Space X]
 
-/-- Torsion on a simply connected compact group retract that is a neighbourhood
-extensor survives on all covers of one compact connected matrix group. -/
+/-- Torsion on a simply connected, locally path connected compact group retract that is a
+neighbourhood extensor survives on all covers of one compact connected matrix group. -/
 theorem CompactANE.torsion_in_matrix_covers (hX : CompactANE X)
     {e : X → G} {r : G → X} (he : Continuous e) (hr : Continuous r) (hre : LeftInverse r e)
     {n : ℕ} {m : ℤ} {a : SingularHomology ℤ X n} (ha : a ≠ 0) (hm : m • a = 0) :

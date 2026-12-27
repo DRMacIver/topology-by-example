@@ -50,7 +50,8 @@ structure Initial (X : Floor m 0) where
   sphere : X.k ≫ coord.hom = startMap m
   source : Generates coord.hom X.A (incoming m 0 0)
 
-/-- An Adams tower under the simplicial sphere. -/
+/-- An unstable mod two Adams tower, of Massey–Peterson type, under the simplicial sphere.
+Its convergence is not considered here. -/
 structure Tower (m : ℕ) where
   positive : 0 < m
   /-- Individual stages. -/

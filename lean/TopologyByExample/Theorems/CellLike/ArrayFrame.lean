@@ -11,8 +11,9 @@ public import TopologyByExample.Theorems.CellLike.ProductCoordinates
 /-!
 # Polynomial and simple systems on simultaneous cocycle spaces
 
-The pullbacks of the polynomial generators on each coordinate freely
-generate all cohomology. Their powers of two constitute the preferred
+For positive degrees, with finitely many factors up to each degree, the
+pullbacks of the polynomial generators on each coordinate freely
+generate the cohomology in every degree. Their powers of two constitute the preferred
 simple generating system.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

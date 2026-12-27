@@ -41,7 +41,7 @@ structure Family (T : Cartan S) (I : Type) where
   α : I → T.Weight
   /-- Normalized triples for these roots. -/
   p : ∀ i, Triple (α i)
-  /-- Common regular direction. -/
+  /-- Common direction on which all the roots are positive. -/
   d : T.space
   pos : ∀ i, 0 < α i d
   lower : ∀ i j, i ≠ j → ⁅(p j).eᴴ, (p i).e⁆ = (0 : Mat ι)
