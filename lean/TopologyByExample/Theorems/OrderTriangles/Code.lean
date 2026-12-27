@@ -218,8 +218,8 @@ theorem edge_aspherical (hh : HeightTwo c.Space) :
   aspherical_iff (Classical.choice (edge_presentation h hh))
 
 include h in
-/-- Transport of asphericity along a sequence of geometric changes
-made to the numerical edge presentation. -/
+/-- Asphericity of the finite space can be tested on any presentation
+whose complex is homotopy equivalent to that of the edge presentation. -/
 theorem edge_transfer (hh : HeightTwo c.Space) (P : Pres)
     (e : Nonempty (complex (edgePres c t) ≃ₕ complex P)) :
     AsphericalSpace c.Space ↔ AsphericalSpace (complex P) :=
