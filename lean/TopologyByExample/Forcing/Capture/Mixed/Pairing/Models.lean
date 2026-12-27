@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Layout
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Rules
 import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull

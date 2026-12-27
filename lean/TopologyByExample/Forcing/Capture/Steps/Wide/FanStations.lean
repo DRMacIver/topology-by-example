@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Steps.Fan.Labelling
 public import TopologyByExample.Forcing.Capture.Steps.Wide.ColumnGuides
 public import TopologyByExample.Forcing.Capture.Steps.Wide.FanCertificates
 

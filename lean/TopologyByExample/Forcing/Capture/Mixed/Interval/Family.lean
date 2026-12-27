@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Pairs
 public import TopologyByExample.Forcing.Capture.Mixed.TraceLimit.Lists
 
 /-!
@@ -31,7 +32,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [Transitive
   {A B C D E F H I K L N S T X Y Z a b c d e f i j k l m n p q r t u v w x y z
     α β γ δ κ θ σ τ : ZFSet.{u}}
 
-open CaptureNoNew
+open CaptureLift CaptureNoNew
 
 variable {P : ForcingPoset M.carrier} {R : ForcedPosetData M P} {t₀ : Presented R i}
 

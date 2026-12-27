@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Mixed.Marks.Pool
+public import TopologyByExample.Forcing.Capture.Mixed.Lift.Pairs
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Reflect
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Commute
 public import TopologyByExample.Forcing.CoherentTree.Iteration
@@ -25,7 +27,7 @@ namespace TopologyByExample.Forcing.CaptureMixed
 
 open TransitiveModel PPointLimit TreePoset CaptureFormula CaptureIteration
 
-open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
+open CaptureCanonical CaptureCuts CaptureThreads CaptureStages CaptureLift
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
   {M : CTM.{u}}
@@ -34,6 +36,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [Transitive
     α β γ δ κ θ σ τ : ZFSet.{u}}
   {t₀ : Presented R i}
 
+open CaptureMarks
 
 /-- Commuting a product test past the quotient. -/
 theorem keeps_after {N : CTM.{u}} {P Z B : ForcingPoset N.carrier}

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Localize.Borel.Step
 public import TopologyByExample.Forcing.Capture.Frame.Events.Global
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground

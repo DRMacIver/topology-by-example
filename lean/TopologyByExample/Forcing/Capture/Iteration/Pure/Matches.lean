@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Chains
-public import TopologyByExample.Forcing.Boolean.Product.Filters
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 public import TopologyByExample.Forcing.Capture.Frame.Events.Connectives
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Restriction
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Suffix

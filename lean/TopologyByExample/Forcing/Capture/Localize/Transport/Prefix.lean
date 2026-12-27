@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Boolean.Product.Extension
+public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 public import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Tail
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.Augment

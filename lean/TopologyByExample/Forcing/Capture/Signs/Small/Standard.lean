@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Configurations.Move
+public import TopologyByExample.Forcing.Capture.Signs.Small.Device
 public import TopologyByExample.Forcing.Capture.Signs.Small.Envelope
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Reflection
 public import TopologyByExample.Forcing.Capture.Signs.Small.Ranked

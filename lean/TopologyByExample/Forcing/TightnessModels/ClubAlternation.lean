@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.TightnessModels.FreeStages
 public import TopologyByExample.Forcing.TightnessModels.ClubSteps
 import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.MeasuredQSet.Keeps
