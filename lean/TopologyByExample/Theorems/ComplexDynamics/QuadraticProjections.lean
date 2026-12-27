@@ -28,6 +28,13 @@ open Bornology Function Metric Set Topology
 
 namespace TopologyByExample
 
+/-- Filled Julia sets over a compact parameter set share a compact bound. -/
+theorem exists_compact_filledJuliaSet_bound (K : Set ℂ) (hk : IsCompact K) :
+    ∃ L : Set ℂ, IsCompact L ∧ ∀ c ∈ K, filledJuliaSet c ⊆ L := by
+  obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.mp hk.isBounded
+  exact ⟨_, isCompact_closedBall (0 : ℂ) (max 2 R), fun c hc ↦ (filledJuliaSet_subset c).trans
+    (closedBall_subset_closedBall (max_le_max le_rfl (hR _ hc)))⟩
+
 /-- The graph of the filled Julia set projects closed sets to
 closed sets in the parameter plane. -/
 theorem isClosed_fst_image_of_filledJuliaSet {S : Set (ℂ × ℂ)} (hs : IsClosed S)
@@ -35,10 +42,8 @@ theorem isClosed_fst_image_of_filledJuliaSet {S : Set (ℂ × ℂ)} (hs : IsClos
     IsClosed (Prod.fst '' S) := by
   apply isClosed_fst_image_of_compact_bounds hs
   intro K hk
-  obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.mp hk.isBounded
-  exact ⟨_, isCompact_closedBall (0 : ℂ) (max 2 R), fun z hz hK ↦
-    closedBall_subset_closedBall (max_le_max le_rfl (hR _ hK)) (filledJuliaSet_subset _
-      (h z hz))⟩
+  obtain ⟨L, hl, hb⟩ := exists_compact_filledJuliaSet_bound K hk
+  exact ⟨L, hl, fun z hz hK ↦ hb z.1 hK (h z hz)⟩
 
 /-- Upper semicontinuity of the filled Julia set. -/
 theorem isOpen_setOf_filledJuliaSet_subset {U : Set ℂ} (ho : IsOpen U) :
