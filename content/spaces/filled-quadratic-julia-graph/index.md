@@ -28,3 +28,6 @@ fibres above interior parameters of the Mandelbrot set. Its
 [boundary](../quadratic-julia-graph-closure/index.md) is the closure of
 the Julia graph. Its [complement](../quadratic-escape-pairs/index.md)
 is a connected open four-manifold.
+One [path component](results/dense-component.md) has nowhere dense complement.
+A continuous choice of starting point on any parameter circle $|c|=R$ with $R>2$
+[escapes somewhere](results/escape-circle.md).

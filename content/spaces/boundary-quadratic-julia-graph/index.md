@@ -31,3 +31,5 @@ the parameter to $B$. The parameter boundary is a
 Julia points supports [arbitrarily small loops](results/loops.md)
 which remain distinct after abelianisation in $\mathcal J_B$.
 Every nonempty open subset [fails semilocal simple connectivity](results/open.md).
+Even with paths restricted to boundary parameters, a single path
+component [meets every fibre densely](results/fibre-density.md).

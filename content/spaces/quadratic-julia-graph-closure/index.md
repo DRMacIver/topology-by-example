@@ -28,3 +28,5 @@ Mandelbrot boundary and $J_c$ everywhere else. Taking the closure
 gives [local compactness](locally-compact.md) and preserves
 [connectedness](connected.md). The Cantor fibres over the exterior
 still obstruct [local connectedness](locally-connected.md).
+The path component through $(-2,0)$ contains a
+[dense open subset](results/dense-component.md).

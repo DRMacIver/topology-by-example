@@ -112,3 +112,6 @@ one can move $J_c$ locally in parameter space by a
 The [graph of these sets](../../spaces/quadratic-julia-graph/index.md)
 is connected. [Local holomorphic sections](../../spaces/quadratic-julia-graph/results/sections.md)
 pass through a dense set of points of every fibre.
+Along the real ray $b\le -2$ the [sign coding](results/sign-coding.md)
+varies continuously up to the interval fibre. At $b=-2$ a point has
+[exactly two codes](results/two-codes.md) precisely when its orbit hits zero.

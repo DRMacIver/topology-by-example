@@ -36,3 +36,9 @@ there are compact neighbourhoods but no locally connected open ones.
 Above the boundary there are [no compact neighbourhoods](results/compact.md).
 The [closure](../quadratic-julia-graph-closure/index.md) fills in exactly
 the bounded Fatou domains over the boundary.
+One [path component](results/dense-component.md) contains a dense open
+subset. It includes every exterior fibre, joined by paths through the
+[interval over $-2$](results/one-interval.md). It also meets each fibre
+over $M$ [densely](results/fibre-density.md). Despite the abundance
+of [local sections](results/sections.md), the parameter projection has
+[no global section](results/no-section.md).

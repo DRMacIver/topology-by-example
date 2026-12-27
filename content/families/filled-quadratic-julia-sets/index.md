@@ -96,3 +96,6 @@ $K_{1/4}$ is still a [closed topological disc](results/closed-disc.md), but [fai
 The [filled graph](../../spaces/filled-quadratic-julia-graph/index.md)
 has proper projections onto both the parameter and the dynamical plane.
 Its complement is the [space of escaping pairs](../../spaces/quadratic-escape-pairs/index.md).
+Every sequence of [weak signs](results/signs.md) occurs along a bounded orbit.
+For real $c\le-2$ these orbits are [real](results/real-orbits.md)
+and [determined by the signs](results/sign-separation.md).
