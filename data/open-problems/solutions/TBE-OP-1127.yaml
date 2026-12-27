@@ -1,0 +1,41 @@
+problem_id: TBE-OP-1127
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Evgenii Pavlov"
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaSpread.not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      No under CH, even for abelian σ-compact groups. Take the one-point
+      compactification K of Todorčević's strong S-space. Its finite powers
+      are hereditarily separable by Deklan Webster's StrongSCpNetwork.powers.
+      Take the integer span of evaluations on K in a product of real lines,
+      using TierS.Op0081. This is a countable union of continuous images of
+      finite powers of K. Each such image meets a discrete subspace in a
+      countable set. A countable network would make the embedded original
+      S-space Lindelöf.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Evgenii Pavlov"
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaSpread.of_pfa
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    points: 30
+    notes: >-
+      Yes under PFA, consistently relative to a supercompact cardinal.
+      By Todorčević's theorem regular spaces of countable spread are then
+      hereditarily Lindelöf. Use countably many small translates to get
+      closed sets separating ordered pairs in the group. Compactness of
+      the fibres and closedness of the projection to the separable metric
+      parameter space turn those separators into a countable network.
+      Together the two sides settle the catalogue version of Arhangel'skii
+      and Tkachenko, Topological Groups and Related Structures (2008),
+      Open Problem 5.3.4, p. 316.
