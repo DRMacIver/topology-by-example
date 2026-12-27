@@ -1,0 +1,50 @@
+problem_id: TBE-OP-2629
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverSelections.op2629
+    forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+    notes: >-
+      The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
+      size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
+      Laver's model. A set of reals avoids sequences if for every sequence of points there are
+      positive radii such that each point of the set lies in only finitely many of the
+      corresponding punctured intervals. For such a set, the index sets of intervals that cover
+      at most aleph_1 of its points infinitely often form an omega-hitting family, so the set
+      has at most aleph_1 < b points. By Dow's argument, a set of reals with S_1(Gamma, Gamma)
+      avoids sequences, so it has fewer than b points, and on such a small set pointwise
+      convergence of continuous functions to zero is quasi-normal by the definition of b. The
+      bound on the size is a theorem of A. W. Miller and B. Tsaban, Point-cofinite covers in the
+      Laver model, Proc. Amer. Math. Soc. 138 (2010), 3313-3321. Only the consistency of a
+      positive answer is proved here.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RichTrees.op2629
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      The example consists of aleph_1 branches of rich trees of finite sequences over the
+      one-point compactification of the natural numbers: a node is either good, with infinitely
+      many finite successors (all of them in the first version), or has a single successor. Each
+      Borel set can be decided by passing to a rich subtree, and under CH a fusion of length
+      aleph_1 meets all the required dense families of trees. In the second version good nodes
+      keep an infinite set of finite successors. An ultrafilter is chosen under CH so that, for
+      each matrix of open sets whose rows converge to the branches of a rich tree, some rich
+      subtree is contained in ultrafilter many members of each row. Outside a countable set, the
+      set X of branches is therefore covered by countably many pieces of this kind for each
+      sequence of open gamma-covers of a subset, and a diagonal choice shows that all subsets of
+      X satisfy S_1(Gamma, Gamma). The continuous functions with value 2^(-n) at the points
+      whose nth value is m, and 0 elsewhere, converge to 0 pointwise on X, but not
+      quasi-normally, since every function is exceeded infinitely often by finite values of some
+      branch. So X is not a QN-space under CH. Nothing is claimed about other models.
+    points: 30

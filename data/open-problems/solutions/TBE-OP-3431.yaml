@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3431
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TauSelections.op3431
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the continuum hypothesis there are γ-sets of reals whose product is not a Menger
+  space. Their disjoint union satisfies S₁(Τ, Τ), because this property is additive for sets
+  of reals, but the square of the union contains the product as a closed subspace and
+  therefore does not have the Hurewicz property, which S₁(Τ, Τ) would imply. The pair of
+  γ-sets and the negative answer under the continuum hypothesis are due to A. W. Miller, B.
+  Tsaban and L. Zdomskyy, Selective covering properties of product spaces, II: γ spaces,
+  Trans. Amer. Math. Soc. 368 (2016), 2865-2889.
+points: 30

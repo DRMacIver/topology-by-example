@@ -1,0 +1,46 @@
+problem_id: TBE-OP-4629
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerSplitting.op4629
+    forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+    notes: >-
+      Assume that there is a reaping family of size at most ℵ₁ and that the grouping principle
+      for ℵ₁ families holds; both are true in the Miller model. Then a set of reals satisfies
+      Split(Λ, Λ) if and only if it has the Hurewicz property, an equivalence obtained under the
+      inequality u < g by L. Zdomskyy, A semifilter approach to selection principles, Comment.
+      Math. Univ. Carolin. 46 (2005), 525-539. The product of a Hurewicz space with a compact
+      space is Hurewicz, and Hurewicz spaces satisfy Split(Λ, Λ), so a positive answer is
+      consistent with ZFC.
+    points: 10
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CofiniteTrees.op4629
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH a recursion of length aleph_1 gives a set Y of sequences of natural numbers,
+      coded as interval partitions, with two properties: for each infinite set A of natural
+      numbers almost all intervals of some member of Y meet A, and whenever all members of Y lie
+      in infinitely many of the open sets U_0, U_1, ..., one set B of indices splits the index
+      sets of all members of Y. The recursion uses trees in which every node has cofinitely many
+      successors. For a sequence of open sets, either some tree of this kind consists of points
+      that lie in only finitely many of them, and a new member of Y is taken from it, or a rank
+      argument gives a set B that splits the possible indices above each node, and all later
+      members of Y are chosen so that B splits their index sets. So the open large covers of Y
+      split. In the product of the Cantor space and Y, select from each interval of y in Y the
+      first element of x, or the left end if there is none. The sets of pairs for which k is
+      selected form a clopen large cover. For each infinite set A of natural numbers some pair
+      selects only finitely many numbers outside A, so this cover does not split. So the product
+      of a compact set with a set of reals satisfying Split(Lambda, Lambda) need not satisfy it
+      under CH. Nothing is claimed about other models.
+    points: 10

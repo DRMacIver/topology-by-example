@@ -1,0 +1,49 @@
+problem_id: TBE-OP-3743
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitTau.op3743
+    forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+    notes: >-
+      Assume that every omega-hitting family of sets of natural numbers contains an
+      omega-hitting subfamily of size at most aleph_1, and that the bounding number is larger
+      than aleph_1; both hold in Laver's model. Then the members of every family of infinite
+      sets of natural numbers that are pairwise comparable modulo finite sets meet almost all
+      intervals of one interval partition, because such a family without an infinite
+      pseudointersection has a coinitial subfamily of size at most aleph_1. So one set of
+      natural numbers splits all members of the family. The traces of the points on a countable
+      open tau-cover are such a family, hence every open tau-cover of a hereditarily Lindelöf
+      space splits into two tau-covers. So all sets of reals and all their finite powers satisfy
+      Split(Τ, Τ).
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitPowers.op3743
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the continuum hypothesis there is a set X of reals such that every open tau-cover of
+      X splits into two tau-covers, while the square of X has a countable clopen tau-cover that
+      is not the disjoint union of two covers. The set is built by a recursion of length
+      continuum in the product of the Cantor space, regarded as a set of columns, with the power
+      set of the natural numbers and a two-point space. Two of its points in a common column lie
+      on different sides and differ by a member of a given family of sets of natural numbers,
+      and all members of the family occur as such differences. At each stage a sequence of open
+      sets either is spoiled by finitely many new points, or its indices can be divided into two
+      parts that remain good for all finite sets of later points. The second alternative uses
+      that an analytic family of tuples which is met by a set of fewer than continuum many
+      points is met by a countable set, and the theorem of Jalali-Naini and Talagrand on meagre
+      filters. Under the continuum hypothesis some family of infinite sets of natural numbers
+      that are pairwise comparable modulo finite sets contains, for each set of natural numbers,
+      a subset of the set or of its complement; for this family the traces of the points of the
+      square are its members and the cofinite sets.
+    points: 30

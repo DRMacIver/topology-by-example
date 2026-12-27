@@ -1,0 +1,25 @@
+problem_id: TBE-OP-3760
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverChains.op3760
+forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+notes: >-
+  The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
+  size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
+  Laver's model. Under it, for every chain of infinite sets of natural numbers, ordered by
+  inclusion modulo finite sets, there is one function g such that each member of the chain
+  meets almost all intervals [N, g(N)): otherwise the sets that are almost disjoint from
+  some member would form an omega-hitting family without a small omega-hitting subfamily.
+  Hence U_fin(O, T) is the Hurewicz property, which implies in ZFC that every open large
+  cover contains a tau-groupable open cover. Conversely, suppose that open large covers have
+  tau-groupable subcovers, and let G be the largest open set on which a given sequence of
+  open covers is bounded. Outside G, sets defined by continuous functions that control the
+  covers form a large cover in which each point lies in at most two sets of each row, and a
+  tau-groupable subcover gives a bound there too. Only the consistency of a positive answer
+  is proved here.
+points: 30

@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1313
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalMeasurability.op1313
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the continuum hypothesis take a Luzin set, an uncountable set of reals that meets
+  every meagre set in a countable set. For every Borel probability measure there is a dense
+  G-delta set of measure zero, so every subset of the Luzin set is countable up to a null
+  Borel set and hence is universally measurable. This gives more than continuum many
+  universally measurable sets. The argument is classical. P. Larson, I. Neeman and S.
+  Shelah, Universally measurable sets in generic extensions, Fund. Math. 208 (2010),
+  173-192, show that a negative answer is also consistent; only the consistency of a
+  positive answer is proved here.
+points: 30
