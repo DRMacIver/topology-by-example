@@ -1,0 +1,28 @@
+problem_id: TBE-OP-3842
+resolution: consistent
+side: consistent_not
+points: 30
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSequenceSolution.op3842
+forcing_declaration: TopologyByExample.Forcing.PsiCohen.independent
+notes: >-
+  Use Cantor fibres in a split sequence fan with real tips and code
+  each direction by a distinct binary sequence. At level n use the
+  clopen cylinder given by its first n bits. Distinct directions have
+  disjoint patches eventually. The resulting fan is Moore with
+  cardinality and weight at most the continuum. The basic tails are
+  compact, since deleting a smaller tail leaves just finitely many
+  compact pieces. This addresses the local compactness alternative
+  in van Douwen’s E4 in Pearl (2003), p. 112.
+  For arbitrary shrunken row tails and any countable set of tips,
+  choose a direction hitting exactly these rows beyond their cutoffs.
+  Its limit and one marked point per cell give a countable compact
+  test. A separable regular first countable extension would then give
+  a λ-set of cardinality continuum. In the Cohen model every λ-set
+  has size at most ℵ₁ and the dominating number exceeds ℵ₁. This
+  proves the negative consistency direction. The ZFC question
+  remains open here.
