@@ -1,0 +1,24 @@
+problem_id: TBE-OP-4118
+resolution: consistent
+side: consistent_not
+points: 30
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TransversalFanEmbeddingSolution.op4118
+forcing_declaration: TopologyByExample.Forcing.PsiCohen.independent
+notes: >-
+  On the tree of finite real sequences take a tip for each branch and
+  isolated nodes for all countable partial transversals. This is a Moore
+  space of cardinality and weight at most the continuum with a point-countable
+  base. An embedding in a separable regular first countable space would
+  let us code tip neighbourhoods by traces on a countable dense set.
+  After shrinking, a diagonal family of continuum many tips admits
+  singleton tests for every countable membership pattern. Its set of
+  trace codes is a λ-set of size continuum. In the Cohen model every λ-set
+  has size at most ℵ₁ and the dominating number exceeds ℵ₁. This proves
+  the negative consistency direction. The ZFC question remains open here.
+  Pearl (2003), p. 112, lists the point-countable basis alternative
+  second in the unnumbered alternatives of van Douwen’s E4.

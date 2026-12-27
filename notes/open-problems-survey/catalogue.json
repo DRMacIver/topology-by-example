@@ -87099,7 +87099,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 6.1, p. 174",
       "axioms_or_forcing_note": "Davis, Reed, and Wage (1976) proved yes for density <= aleph_1 and gave a counterexample under MA + aleph_2 < c; consistency of yes is open.",
-      "status_notes": "Positive consistency formalised using constructibility. The argument proves the conclusion for first-countable T₁ spaces, and more generally when every nonisolated point accumulates a countable set of other points. See Z. T. Balogh, S. W. Davis, W. Just, S. Shelah and P. J. Szeptycki, Strongly almost disjoint sets and weakly uniform bases, arXiv:math/9803167, Corollary 5 and Theorem 7. The opposing consistency result under MA and continuum greater than ℵ₂ remains to be formalised.",
+      "status_notes": "Settled by independence. The positive answer is formalised using constructibility. That argument proves the conclusion for first-countable T₁ spaces, and more generally when every nonisolated point accumulates a countable set of other points. See Z. T. Balogh, S. W. Davis, W. Just, S. Shelah and P. J. Szeptycki, Strongly almost disjoint sets and weakly uniform bases, arXiv:math/9803167, Corollary 5 and Theorem 7. The negative answer is formalised in a model of MA(ℵ₁) and continuum ℵ₂ by a transversal fan space, a Moore space with a weakly uniform base and no point-countable base.",
       "rank": 2964,
       "id": "TBE-OP-2964"
     },
