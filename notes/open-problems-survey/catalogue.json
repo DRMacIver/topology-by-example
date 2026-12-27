@@ -108419,8 +108419,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Peregudov), Problem 2, p. 160",
-      "axioms_or_forcing_note": "Consistency (ruled out under MA + not-CH; consistency of existence open)",
-      "status_notes": "Open as of 2026. Peregudov's Problem 2 on L-spaces with weakly uniform bases.",
+      "axioms_or_forcing_note": "Existence under diamond on ω₁ and nonexistence under MA(ℵ₁)",
+      "status_notes": "Independent. Functional diamond on ω₁ gives a regular T₁ nonseparable space with a clopen weakly uniform base. Guessing finite neighbourhood witnesses makes every subspace Lindelöf. Under MA(ℵ₁) the punctured stars give a point-countable base, and Szentmiklóssy's theorem gives separability.",
       "rank": 3725,
       "id": "TBE-OP-3725"
     },
