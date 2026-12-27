@@ -14,7 +14,8 @@ public import TopologyByExample.Forcing.Model.Separation
 Intersections, differences and products in a transitive model; domain, range, application and
 restriction of functions coded as sets of pairs; the set of functions between two sets which belong
 to the model. These notions are given by bounded formulas and stay in the model. The graph of a
-definable function on a set of the model is an element of the model. Strict well-orders of a set are
+definable function on a set of the model is an element of the model. A function is determined by its
+domain and its values. Strict well-orders of a set are
 defined here as well.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
@@ -253,6 +254,13 @@ theorem pair_apply_mem {f a : ZFSet.{u}} (hf : IsFunction f) (ha : a ∈ dom f) 
   obtain ⟨b, hb⟩ := mem_dom.mp ha
   rwa [apply_eq_of_mem hf hb]
 
+/-- The values of a function from `a` to `b` belong to `b`. -/
+theorem apply_mem_codomain {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
+    apply f x ∈ b := by
+  have hfn := isFunction_of_isFunc hf
+  have hp : ZFSet.pair x (apply f x) ∈ f := pair_apply_mem hfn ((dom_eq_of_isFunc hf).symm ▸ hx)
+  exact (ZFSet.pair_mem_prod.mp (hf.1 hp)).2
+
 theorem apply_mem {M : Set ZFSet.{u}} [TransitiveModel M] {f a : ZFSet.{u}}
     (hf : f ∈ M) (ha : a ∈ M) : apply f a ∈ M := by
   unfold apply
@@ -260,6 +268,37 @@ theorem apply_mem {M : Set ZFSet.{u}} [TransitiveModel M] {f a : ZFSet.{u}}
     ((Delta0Pred.pair_mem_const TransitiveModel.trans TransitiveModel.nonempty hf 0 1).spec
       ha).toDefinable
   exact TransitiveModel.sUnion_mem (TransitiveModel.sep_mem_of_definable hP (ran_mem hf))
+
+/-- The members of the range of a function are its values. -/
+theorem mem_ran_iff {f y : ZFSet.{u}} (hf : IsFunction f) :
+    y ∈ ran f ↔ ∃ x ∈ dom f, y = apply f x := by
+  rw [mem_ran]
+  exact ⟨fun ⟨x, h⟩ ↦ ⟨x, mem_dom.mpr ⟨y, h⟩, (apply_eq_of_mem hf h).symm⟩,
+    fun ⟨x, hx, h⟩ ↦ ⟨x, h ▸ pair_apply_mem hf hx⟩⟩
+
+/-- A function into `b` is a function into any larger set. -/
+theorem isFunc_mono {a b c f : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (h : b ⊆ c) :
+    ZFSet.IsFunc a c f :=
+  ⟨fun z hz ↦ by
+    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
+    exact ZFSet.pair_mem_prod.mpr ⟨hx, h hy⟩, hf.2⟩
+
+/-- A function with domain `a` whose values belong to `b` is a function from `a` to `b`. -/
+theorem isFunc_of_apply_mem {a b f : ZFSet.{u}} (hf : IsFunction f) (hd : dom f = a)
+    (h : ∀ x ∈ a, apply f x ∈ b) : ZFSet.IsFunc a b f :=
+  isFunc_mono (hd ▸ hf.isFunc_dom_ran) fun y hy ↦ by
+    obtain ⟨x, hx, rfl⟩ := (mem_ran_iff hf).mp hy
+    exact h x (hd ▸ hx)
+
+/-- Two functions with the same domain and the same values are equal. -/
+theorem isFunc_ext {a b c f g : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hg : ZFSet.IsFunc a c g)
+    (h : ∀ x ∈ a, apply f x = apply g x) : f = g := by
+  have key {b c f g : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hg : ZFSet.IsFunc a c g)
+      (h : ∀ x ∈ a, apply f x = apply g x) : f ⊆ g := fun z hz ↦ by
+    obtain ⟨x, hx, y, -, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
+    rw [← apply_eq_of_mem (isFunction_of_isFunc hf) hz, h x hx]
+    exact pair_apply_mem (isFunction_of_isFunc hg) (dom_eq_of_isFunc hg ▸ hx)
+  exact subset_antisymm (key hf hg h) (key hg hf fun x hx ↦ (h x hx).symm)
 
 /-- Restriction of a ZFC relation/function `f` to a domain `a`. -/
 def restrict (f a : ZFSet.{u}) : ZFSet.{u} :=
@@ -306,6 +345,22 @@ theorem apply_restrict {f a x : ZFSet.{u}} (hf : IsFunction f) (hx : x ∈ dom f
     apply (restrict f a) x = apply f x :=
   apply_eq_of_mem (isFunction_restrict hf)
     (pair_mem_restrict.mpr ⟨pair_apply_mem hf hx, hxa⟩)
+
+/-- Restricting twice to nested domains `β ⊆ α` equals restricting directly to `β`. -/
+theorem restrict_restrict_of_subset {p α β : ZFSet.{u}} (hsub : β ⊆ α) :
+    restrict (restrict p α) β = restrict p β := by
+  ext z
+  simp only [mem_restrict]
+  exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun ⟨h, x, hx, h'⟩ ↦ ⟨⟨h, x, hsub hx, h'⟩, x, hx, h'⟩⟩
+
+/-- The restriction of a function to a subset of its domain. -/
+theorem isFunc_restrict_of_subset {f a b c : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (h : c ⊆ a) :
+    ZFSet.IsFunc c b (restrict f c) := by
+  refine ⟨fun p hp ↦ ?_, fun x hx ↦ ?_⟩
+  · obtain ⟨hp, x, hx, y, rfl⟩ := mem_restrict.mp hp
+    exact ZFSet.pair_mem_prod.mpr ⟨hx, (ZFSet.pair_mem_prod.mp (hf.1 hp)).2⟩
+  · obtain ⟨y, hy, hu⟩ := hf.2 x (h hx)
+    exact ⟨y, pair_mem_restrict.mpr ⟨hy, hx⟩, fun z hz ↦ hu z (pair_mem_restrict.mp hz).1⟩
 
 /-! ### `Δ₀` Definability of `dom`, `IsFunction`, `apply`, and `restrict` -/
 
@@ -480,5 +535,16 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 theorem finSeqs_subset_dom_of_subset {s t : ZFSet.{u}} (hst : s ⊆ t) : dom s ⊆ dom t :=
   fun _ ha => let ⟨b, hab⟩ := mem_dom.mp ha; mem_dom.mpr ⟨b, hst hab⟩
+
+/-- The union of a chain of functions is a function. -/
+theorem isFunction_sUnion {A : ZFSet.{u}} (h : ∀ p ∈ A, IsFunction p)
+    (hc : ∀ p ∈ A, ∀ q ∈ A, p ⊆ q ∨ q ⊆ p) : IsFunction (ZFSet.sUnion A) := by
+  refine ⟨fun z hz ↦ ?_, fun a b₁ b₂ h₁ h₂ ↦ ?_⟩
+  · obtain ⟨p, hp, hz⟩ := ZFSet.mem_sUnion.mp hz
+    exact (h p hp).1 z hz
+  · obtain ⟨p, hp, h₁⟩ := ZFSet.mem_sUnion.mp h₁
+    obtain ⟨q, hq, h₂⟩ := ZFSet.mem_sUnion.mp h₂
+    rcases hc p hp q hq with hpq | hqp
+    exacts [(h q hq).2 a b₁ b₂ (hpq h₁) h₂, (h p hp).2 a b₁ b₂ h₁ (hqp h₂)]
 
 end TopologyByExample.Forcing

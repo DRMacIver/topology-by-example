@@ -223,7 +223,7 @@ private theorem finite_diff {N : Set ZFSet.{u}} [TransitiveModel N] (hc : Cohere
     exact ⟨ξ, h1 ▸ isOrdinal_aleph1In.isTransitive _ (hT.isOrdinal_dom (hb.subset t ht)) hξ,
       c, hc, rfl⟩
   have h2 : zfNat.{u} 2 ∈ N := ht omega_mem (zfNat_mem_omega 2)
-  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (N := N) omega_mem isCountableIn_omega
+  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (M := N) omega_mem isCountableIn_omega
     (R := fun n ξ ↦ ∃ c ∈ zfNat.{u} 2, ∃ p ∈ B, p = ZFSet.pair ξ c ∧ ZFSet.pair n p ∈ i)
     ((Delta0Pred.bex_const ht h2 (Delta0Pred.bex_const ht hBN ((Delta0Pred.isPair ht hn 3 1 0).and
       (Delta0Pred.pair_mem_const ht hn hi 2 0)))).toDefinable.of_iff fun _ _ ↦ Iff.rfl)

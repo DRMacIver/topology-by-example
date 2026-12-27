@@ -23,7 +23,6 @@ public import TopologyByExample.Forcing.LeftSeparated.Poset
 public import TopologyByExample.Forcing.LeftSeparated.Principles
 public import TopologyByExample.Forcing.LeftSeparated.Reflection
 public import TopologyByExample.Forcing.LeftSeparated.Sentences
-public import TopologyByExample.Forcing.Preservation.GCHAleph2CC
 
 /-!
 # Bounding Number Step Lemmas for FS-Iterated Random Forcing
@@ -1897,8 +1896,8 @@ private theorem fsRndSucc_step_exists (M : CTM.{u}) {book eBook β U s m : ZFSet
       simp only [envCons_zero, envCons_succ]
       exact ⟨fun ⟨K₀, _, hK₀, hC⟩ => ⟨K₀, hK₀, hC hK₀⟩,
         fun ⟨K₀, hK₀, hC⟩ => ⟨K₀, hTrans hW hK₀, hK₀, fun _ => hC⟩⟩) Pβ.P_mem
-  obtain ⟨Am, hAmM, hAmSub, hAmAnti, hAmMax⟩ :=
-    exists_maximal_antichain_in_subset Pβ hDmM ZFSet.sep_subset
+  obtain ⟨Am, hAm, hAmSub, hAmMax⟩ := exists_max_antichain_in_subset Pβ hDmM ZFSet.sep_subset
+  obtain ⟨hAmM, hAmAnti⟩ := (mem_antichainsIn Pβ).mp hAm
   have hAmCnt : IsCountableIn M.carrier Am := hCCCβ Am hAmM hAmAnti
   let Y := ZFSet.sep (fun pr => ∃ K₀ ∈ ZFSet.omega.{u}, ∃ w ∈ Am,
       pr = ZFSet.pair (ZFSet.pair m K₀) w ∧

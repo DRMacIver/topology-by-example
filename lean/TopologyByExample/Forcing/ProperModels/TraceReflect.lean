@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Cardinals.InfiniteSets
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Proper.ClubWitness
 import TopologyByExample.Forcing.ProperForcingAxiom.Formulas

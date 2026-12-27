@@ -74,7 +74,7 @@ theorem inseparableStepsIn_of_chIn (hCH : CHIn N) : InseparableStepsIn N := by
   have hR : ∀ α ∈ aleph1In N, ∃ β ∈ aleph1In N, R α β := fun α hα ↦ by
     have hαN : α ∈ N := trans hO hα
     have hαc : IsCountableIn N α := hasInjectionIn_of_mem_cardSuccIn hω hα
-    obtain ⟨β, hβ, h⟩ := exists_countable_bound (N := N) hαN hαc
+    obtain ⟨β, hβ, h⟩ := exists_countable_bound (M := N) hαN hαc
       (R := fun v γ ↦ ∀ W ∈ powersetIn N ZFSet.omega, ZFSet.pair W v ∈ j →
         (∃ γ' ∈ aleph1In N, Hit A W α γ') → Hit A W α γ) (by unfold Hit; zfdef) fun v hv ↦ by
           by_cases h : ∃ W ∈ powersetIn N ZFSet.omega, ZFSet.pair W v ∈ j ∧

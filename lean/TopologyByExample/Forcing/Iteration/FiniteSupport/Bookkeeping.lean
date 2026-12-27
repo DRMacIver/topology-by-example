@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.SmallSubsets
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Recursion
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Stage
 import TopologyByExample.Forcing.Iteration.Listing

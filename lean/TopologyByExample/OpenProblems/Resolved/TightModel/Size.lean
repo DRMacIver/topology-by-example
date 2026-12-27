@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.AddOmegaOne.Bounds
 public import TopologyByExample.OpenProblems.Resolved.TightModel.LabelGraph
 public import TopologyByExample.OpenProblems.Resolved.TightModel.SmallPool
-import TopologyByExample.Forcing.Cardinals.SmallSubsets
 
 /-!
 # Counting countable support iterations with small name pools

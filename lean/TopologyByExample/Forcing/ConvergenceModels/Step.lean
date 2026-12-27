@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
 public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
-import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

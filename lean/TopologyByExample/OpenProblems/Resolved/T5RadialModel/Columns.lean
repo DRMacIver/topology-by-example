@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.Cardinals.Finite
-public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Clubs
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Reflect
 

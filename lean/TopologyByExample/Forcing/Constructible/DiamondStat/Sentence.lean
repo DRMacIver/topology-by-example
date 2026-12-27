@@ -23,6 +23,8 @@ universe u
 
 namespace TopologyByExample.Forcing
 
+open TransitiveModel (funsIn funsIn_mem mem_funsIn powersetIn powersetIn_mem mem_powersetIn)
+
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 theorem pureFormula_isRegularUncountable :
@@ -193,10 +195,10 @@ theorem satisfies_diamondStatSentence_iff :
         (∀ δ ∈ κ, ∀ f ∈ M, ZFSet.IsFunc δ κ f →
           ∃ β ∈ κ, ∀ ξ ∈ δ, ∀ y ∈ κ, ZFSet.pair ξ y ∈ f → y ∈ β)) ↔
       IsRegularUncountableIn M κ := fun κ hκM => by
-    unfold IsRegularUncountableIn IsCardinalIn HasInjectionIn
+    unfold IsRegularUncountableIn IsRegularCardinalIn IsCardinalIn HasInjectionIn
     refine ⟨fun ⟨hOrd, hCard, ⟨_, hw, rfl⟩, hReg⟩ =>
-      ⟨⟨hOrd, fun β hβ ⟨f, hfM, hfInj⟩ => hCard β hβ f hfM hfInj⟩, hw, fun δ hδ f hfM hfF => ?_⟩,
-      fun ⟨⟨hOrd, hCard⟩, hw, hReg⟩ =>
+      ⟨⟨⟨hOrd, fun β hβ ⟨f, hfM, hfInj⟩ => hCard β hβ f hfM hfInj⟩, hOrd.isTransitive _ hw,
+        fun δ hδ f hfM hfF => ?_⟩, hw⟩, fun ⟨⟨⟨hOrd, hCard⟩, _, hReg⟩, hw⟩ =>
       ⟨hOrd, fun β hβ f hfM hfInj => hCard β hβ ⟨f, hfM, hfInj⟩, ⟨_, hw, rfl⟩,
         fun δ hδ f hfM hfF => ?_⟩⟩
     · obtain ⟨β, hβκ, hbd⟩ := hReg δ hδ f hfM hfF
@@ -243,11 +245,11 @@ theorem satisfies_diamondStatSentence_iff :
   refine forall_congr' fun κ => imp_congr_right fun hκM => ?_
   rw [hRegIff κ hκM]
   refine imp_congr_right fun hReg => forall_congr' fun S => imp_congr_right fun hSM => ?_
-  have hκOrd : ZFSet.IsOrdinal κ := hReg.1.1
+  have hκOrd : ZFSet.IsOrdinal κ := hReg.1.1.1
   have hFunsM : funsIn M κ κ ∈ M := funsIn_mem hκM hκM
-  have hPowκM : TransitiveModel.powersetIn M κ ∈ M := TransitiveModel.powersetIn_mem hκM
-  have hPowProdM : TransitiveModel.powersetIn M (ZFSet.prod κ κ) ∈ M :=
-    TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hκM hκM)
+  have hPowκM : powersetIn M κ ∈ M := powersetIn_mem hκM
+  have hPowProdM : powersetIn M (ZFSet.prod κ κ) ∈ M :=
+    powersetIn_mem (TransitiveModel.prod_mem hκM hκM)
   have hSysIff :
       ((∀ p ∈ S, ∃ f y, p = ZFSet.pair f y ∧ ZFSet.IsFunc κ κ f ∧ y ⊆ κ) ∧
        (∀ f ∈ M, ZFSet.IsFunc κ κ f →
@@ -261,7 +263,7 @@ theorem satisfies_diamondStatSentence_iff :
     unfold IsStationarySystemIn
     constructor
     · rintro ⟨hDom, hTot, hStat, hCoh⟩
-      have hSFunc : ZFSet.IsFunc (funsIn M κ κ) (TransitiveModel.powersetIn M κ) S := by
+      have hSFunc : ZFSet.IsFunc (funsIn M κ κ) (powersetIn M κ) S := by
         refine ⟨fun p hp => ?_, fun f hf => ?_⟩
         · obtain ⟨f, y, rfl, hfF, hySub⟩ := hDom p hp
           have hfM : f ∈ M :=
@@ -270,7 +272,7 @@ theorem satisfies_diamondStatSentence_iff :
             hT (hT (hT hSM hp) (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)))
               (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl))
           exact ZFSet.pair_mem_prod.mpr ⟨(mem_funsIn hκM hκM).mpr ⟨hfM, hfF⟩,
-            (TransitiveModel.mem_powersetIn hκM).mpr ⟨hyM, hySub⟩⟩
+            (mem_powersetIn hκM).mpr ⟨hyM, hySub⟩⟩
         · obtain ⟨hfM, hfF⟩ := (mem_funsIn hκM hκM).mp hf
           obtain ⟨y, hyM, hySub, hfy, huniq⟩ := hTot f hfM hfF
           exact ⟨y, hfy, fun y' hy' => huniq y' (hT (hT (hT hSM hy') (ZFSet.mem_insert_of_mem _
@@ -294,11 +296,11 @@ theorem satisfies_diamondStatSentence_iff :
         fun f hfM hfF g hgM hgF y₁ _ hfy₁ y₂ _ hgy₂ α hα hAg => ?_⟩
       · obtain ⟨f, hf, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hSFunc.1 hp)
         exact ⟨f, y, rfl, ((mem_funsIn hκM hκM).mp hf).2,
-          ((TransitiveModel.mem_powersetIn hκM).mp hy).2⟩
+          ((mem_powersetIn hκM).mp hy).2⟩
       · have hf : f ∈ funsIn M κ κ := (mem_funsIn hκM hκM).mpr ⟨hfM, hfF⟩
         obtain ⟨y, hfy, huniq⟩ := hSFunc.2 f hf
         have hyP := (ZFSet.pair_mem_prod.mp (hSFunc.1 hfy)).2
-        obtain ⟨hyM, hySub⟩ := (TransitiveModel.mem_powersetIn hκM).mp hyP
+        obtain ⟨hyM, hySub⟩ := (mem_powersetIn hκM).mp hyP
         exact ⟨y, hyM, hySub, hfy, fun y' _ hy' => huniq y' hy'⟩
       · have hyEq : y = apply S f := (apply_eq_of_mem (isFunction_of_isFunc hSFunc) hfy).symm
         exact hyEq ▸ hStat f ((mem_funsIn hκM hκM).mpr ⟨hfM, hfF⟩)
@@ -311,7 +313,7 @@ theorem satisfies_diamondStatSentence_iff :
   refine imp_congr_right fun hSys => exists_congr fun g => and_congr_right fun hgM => ?_
   constructor
   · rintro ⟨hDom, hTot, hHit⟩
-    have hgFunc : ZFSet.IsFunc κ (TransitiveModel.powersetIn M (ZFSet.prod κ κ)) g := by
+    have hgFunc : ZFSet.IsFunc κ (powersetIn M (ZFSet.prod κ κ)) g := by
       refine ⟨fun p hp => ?_, fun α hα => ?_⟩
       · obtain ⟨α, h, rfl, hακ, hhF⟩ := hDom p hp
         have hhM : h ∈ M := hT (hT (hT hgM hp) (ZFSet.mem_insert_of_mem _
@@ -320,7 +322,7 @@ theorem satisfies_diamondStatSentence_iff :
           obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hhF.1 hq)
           exact ZFSet.pair_mem_prod.mpr ⟨hκOrd.isTransitive _ hακ ha, hb⟩
         exact ZFSet.pair_mem_prod.mpr ⟨hακ,
-          (TransitiveModel.mem_powersetIn (TransitiveModel.prod_mem hκM hκM)).mpr ⟨hhM, hhSub⟩⟩
+          (mem_powersetIn (TransitiveModel.prod_mem hκM hκM)).mpr ⟨hhM, hhSub⟩⟩
       · obtain ⟨h, _, hαh, huniq⟩ := hTot α hα
         exact ⟨h, hαh, fun h' hh' => huniq h' (hT (hT (hT hgM hh') (ZFSet.mem_insert_of_mem _
           (ZFSet.mem_singleton.mpr rfl))) (ZFSet.mem_insert_of_mem _

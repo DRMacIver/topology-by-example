@@ -53,7 +53,7 @@ theorem Coloured.countableTraces {N : Set ZFSet.{u}} [TransitiveModel N] {R c : 
     obtain ⟨σ, hσ, h1, h2⟩ := h.compat ρ hρ p hpW hρp n hn hp q
       (ZFSet.pair_mem_prod.mp (h.func.1 hq)).1 hq
     exact ⟨σ, hσ, htr _ _ _ h1 hρk, h2⟩
-  obtain ⟨δ', hδ', hb⟩ := exists_countable_bound (N := N) omega_mem isCountableIn_omega
+  obtain ⟨δ', hδ', hb⟩ := exists_countable_bound (M := N) omega_mem isCountableIn_omega
     (R := fun n γ ↦ (∃ ζ ∈ aleph1In N, ZFSet.pair ζ n ∈ c) → ZFSet.pair γ n ∈ c)
     ((((PureDelta0.bex 2 (PureDelta0.pair_mem 0 1 4)).imp
       (PureDelta0.pair_mem 1 0 3)).toDefinable2 (M := N) [aleph1In N, c]

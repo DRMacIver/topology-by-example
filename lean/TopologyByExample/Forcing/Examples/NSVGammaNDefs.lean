@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
-public import TopologyByExample.Forcing.Combinatorics.DeltaSystemFunction
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.Sentences.BlocksReals
 

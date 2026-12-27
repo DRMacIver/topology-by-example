@@ -57,7 +57,7 @@ theorem Inseparable.uniform {N : Set ZFSet.{u}} [TransitiveModel N] {Y I T : ZFS
         ZFSet.pair i n ∉ T) → α ∈ γ := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hO : aleph1In N ∈ N := aleph1In_mem
-  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (N := N) hI hc (R := fun i γ ↦
+  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (M := N) hI hc (R := fun i γ ↦
       (∀ α ∈ aleph1In N, (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → ZFSet.pair α n ∈ Y →
         ZFSet.pair i n ∈ T) → α ∈ γ) ∨
       ∀ α ∈ aleph1In N, (∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, k ∈ n → ZFSet.pair α n ∈ Y →

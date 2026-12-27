@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.Model.Naturals
+import Mathlib.Data.Set.Card
 
 /-!
 # Countable sets and cardinals in a model
@@ -76,6 +77,14 @@ theorem isCountableIn_iff_empty_or_surj {a : ZFSet.{u}} (ha : a ∈ M) :
     · exact isCountableIn_empty
     · exact hasInjectionIn_of_hasSurjectionIn ha TransitiveModel.omega_mem hsurj
 
+/-- A definable total relation into a countable set which relates none of its members to two members
+of `P` shows that `P` is countable. -/
+theorem SouslinPair.countable_of_relation {P Q : ZFSet.{u}} (hP : P ∈ M) (hQ : Q ∈ M)
+    (hc : IsCountableIn M Q) {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R)
+    (ht : ∀ p ∈ P, ∃ q ∈ Q, R p q) (hi : ∀ p ∈ P, ∀ p' ∈ P, ∀ q ∈ Q, R p q → R p' q → p = p') :
+    IsCountableIn M P :=
+  isCountableIn_of_hasInjectionIn hP hQ (hasInjectionIn_of_selector hP hQ hR ht hi) hc
+
 theorem not_isCountableIn_powersetIn_omega :
     ¬ IsCountableIn M (TransitiveModel.powersetIn M ZFSet.omega) := by
   intro hc
@@ -85,6 +94,36 @@ theorem not_isCountableIn_powersetIn_omega :
       ⟨TransitiveModel.empty_mem M, ZFSet.empty_subset _⟩
   exact not_hasSurjectionIn_powersetIn TransitiveModel.omega_mem
     (hasSurjectionIn_of_hasInjectionIn hPM TransitiveModel.omega_mem hne hc)
+
+omit [TransitiveModel M] in
+/-- Natural numbers are cardinals of the model. -/
+theorem isCardinalIn_zfNat (n : ℕ) : IsCardinalIn M (zfNat n) := by
+  have hc (k : ℕ) : {x | x ∈ zfNat.{u} k}.ncard = k := by
+    have h : {x | x ∈ zfNat.{u} k} = zfNat '' (Finset.range k : Set ℕ) := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega k) hx)
+        exact ⟨i, by simpa using zfNat_mem_iff.mp hx, rfl⟩
+      · rintro ⟨i, hi, rfl⟩
+        exact zfNat_mem_iff.mpr (by simpa using hi)
+    rw [h, Set.ncard_image_of_injective _ zfNat_injective, Set.ncard_coe_finset, Finset.card_range]
+  refine ⟨isOrdinal_omega.mem (zfNat_mem_omega n), fun α hα ⟨f, _, hf⟩ ↦ ?_⟩
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hα)
+  have h : {x | x ∈ zfNat.{u} n}.ncard ≤ {x | x ∈ zfNat.{u} k}.ncard :=
+    Set.ncard_le_ncard_of_injOn (apply f) (fun x hx ↦ apply_mem_codomain hf.1 hx)
+      (fun x hx y hy h ↦ hf.apply_inj hx hy h) (finite_zfNat k)
+  rw [hc, hc] at h
+  exact absurd (zfNat_mem_iff.mp hα) (by omega)
+
+omit [TransitiveModel M] in
+/-- `ω` is a cardinal of the model. -/
+theorem isCardinalIn_omega : IsCardinalIn M ZFSet.omega :=
+  ⟨isOrdinal_omega, fun _ hα ⟨f, _, hf⟩ ↦ by
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hα
+    exact Set.infinite_of_injective_forall_mem (f := fun k : ℕ ↦ apply f (zfNat k))
+      (fun k l h ↦ zfNat_injective (hf.apply_inj (zfNat_mem_omega k) (zfNat_mem_omega l) h))
+      (fun k ↦ apply_mem_codomain hf.1 (zfNat_mem_omega k)) (finite_zfNat n)⟩
 
 /-- Existence of an ordinal `γ ∈ M` that does not inject into `a ∈ M` inside `M`. -/
 theorem exists_ordinal_not_hasInjectionIn {a : ZFSet.{u}} (ha : a ∈ M) :

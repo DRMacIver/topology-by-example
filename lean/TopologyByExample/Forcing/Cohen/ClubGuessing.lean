@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.Cardinals.UnderCH
 public import TopologyByExample.Forcing.Cohen.SplittingNumber
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
 public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
 public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.MartinAxiom.Definitions
@@ -32,7 +31,7 @@ public import TopologyByExample.Forcing.Preservation.PowerSetNames
 /-!
 # Cohen forcing keeps club guessing
 
-A countable forcing preserves GCH. Cohen forcing for any number of reals preserves the principle
+Cohen forcing for any number of reals preserves the principle
 `♣*`: from a name of an uncountable set we find a ladder of the ground model which meets it.
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -48,50 +47,6 @@ namespace TopologyByExample.Forcing
 open ZFFormula
 
 section
-
-/-- Any countable forcing poset preserves `GCHIn`. -/
-theorem countable_forcing_preserves_gchIn (M : CTM.{u}) (poset : ForcingPoset M.carrier)
-    (hCnt : IsCountableIn M.carrier poset.P) {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
-    (hGCH : GCHIn M.carrier) :
-    GCHIn (M.extend poset hG).carrier := by
-  let MG := (M.extend poset hG).carrier
-  have : TransitiveModel M.carrier := M.model
-  have : TransitiveModel MG := (M.extend poset hG).model
-  have hSub : M.carrier ⊆ MG := subset_genericExtension poset hG.one_mem
-  have hCCC : HasCCC M.carrier poset := fun A hAM hAnti =>
-    isCountableIn_of_subset hAM poset.P_mem hAnti.1 hCnt
-  intro κ hκMG hκCardMG hWκ
-  -- Since `poset` is ccc, `κ` is an ordinal in `M` and a cardinal in `M`!
-  have hκM : κ ∈ M.carrier := (isOrdinal_mem_genericExtension_iff hG hκCardMG.1).mp hκMG
-  have hκCardM : IsCardinalIn M.carrier κ :=
-    ⟨hκCardMG.1, fun α hα ⟨f, hfM, hfInj⟩ =>
-      hκCardMG.2 α hα ⟨f, hSub hfM, hfInj⟩⟩
-  have hSuccEq : cardSuccIn MG κ = cardSuccIn M.carrier κ :=
-    ccc_cardSuccIn_eq M poset hCCC hG hκM hκCardM
-  have hPowBound := forcing_powersetIn_bound M poset hG hκM
-  have hPκInj : HasInjectionIn M.carrier (ZFSet.prod poset.P κ) κ :=
-    hasInjectionIn_trans (TransitiveModel.prod_mem poset.P_mem hκM)
-      (TransitiveModel.prod_mem hκM hκM) hκM
-      (hasInjectionIn_prod_map poset.P_mem hκM hκM hκM
-        (hasInjectionIn_trans poset.P_mem TransitiveModel.omega_mem hκM hCnt
-          (hasInjectionIn_of_subset TransitiveModel.omega_mem hWκ))
-        (hasInjectionIn_refl hκM))
-      (hasInjectionIn_card_prod_self hκM hκCardM hWκ)
-  have hPowProdToPowκ : HasInjectionIn M.carrier
-      (TransitiveModel.powersetIn M.carrier (ZFSet.prod poset.P κ))
-      (TransitiveModel.powersetIn M.carrier κ) :=
-    hasInjectionIn_powersetIn_of_hasInjectionIn
-      (TransitiveModel.prod_mem poset.P_mem hκM) hκM hPκInj
-  have hPowκToSucc : HasInjectionIn M.carrier
-      (TransitiveModel.powersetIn M.carrier κ) (cardSuccIn M.carrier κ) :=
-    hGCH κ hκM hκCardM hWκ
-  obtain ⟨e, heM, heInj⟩ := hasInjectionIn_trans
-    (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem poset.P_mem hκM))
-    (TransitiveModel.powersetIn_mem hκM) (cardSuccIn_mem hκM) hPowProdToPowκ hPowκToSucc
-  rw [hSuccEq]
-  exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem hκMG)
-    (hSub (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem poset.P_mem hκM)))
-    (hSub (cardSuccIn_mem hκM)) hPowBound ⟨e, hSub heM, heInj⟩
 
 /-- Given a finite subset `d ∈ M` of `U` and a finite `R ∈ M`, `d \ R` is finite in `M`. -/
 private theorem isFiniteIn_sdiff {M : Set ZFSet.{u}} [TransitiveModel M]

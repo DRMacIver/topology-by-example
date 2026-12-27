@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Step
-import TopologyByExample.Forcing.Cardinals.InfiniteSets
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

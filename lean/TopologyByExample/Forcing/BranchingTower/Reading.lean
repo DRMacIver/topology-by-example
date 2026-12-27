@@ -187,7 +187,7 @@ private theorem exists_index (h : Data V θ N B A e Y E p t l D) (hEV : E ∈ V)
   -- A common bound for the rows.
   let R' x b₀ := ∀ b ∈ aleph1In V, b₀ = b ∨ b₀ ∈ b → R x b
   have hR' : Definable2 V R' := by unfold R'; zfdef [hR]
-  obtain ⟨α, hα, hb⟩ := exists_countable_bound (N := V) (prod_mem hω hω)
+  obtain ⟨α, hα, hb⟩ := exists_countable_bound (M := V) (prod_mem hω hω)
     hasInjectionIn_omega_prod_omega hR' fun x hx ↦ by
       obtain ⟨m, hm, j, hj, rfl⟩ := ZFSet.mem_prod.mp hx
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm

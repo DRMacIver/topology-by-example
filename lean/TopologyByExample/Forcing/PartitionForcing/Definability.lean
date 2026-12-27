@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.Model.Functions
 public import TopologyByExample.Forcing.Model.Naturals
-public import TopologyByExample.Forcing.PPoint.Recursion
 public import TopologyByExample.Forcing.Poset.Basic
 
 /-!
@@ -195,6 +193,11 @@ theorem isFunc' (ht : DefTerm V t) (hs : DefTerm V s) (hr : DefTerm V r) :
   Definable3.app (P := fun a b f ↦ ZFSet.IsFunc a b f)
     (Delta0Pred.isFunc TransitiveModel.trans TransitiveModel.nonempty 0 1 2).toDefinable ht hs hr
 
+/-- Being an ordinal is definable. -/
+theorem isOrdinal' (ht : DefTerm V t) : DefinablePred V (fun ρ ↦ ZFSet.IsOrdinal (t ρ)) :=
+  Definable1.app (P := ZFSet.IsOrdinal) (Delta0Pred.isOrdinal TransitiveModel.trans
+    TransitiveModel.nonempty 0).toDefinable ht
+
 /-- A predicate not depending on the environment. -/
 theorem prop' (p : Prop) : DefinablePred V (fun _ ↦ p) := by
   by_cases h : p
@@ -276,6 +279,22 @@ theorem apply (ht : DefTerm V t) (hs : DefTerm V s) :
       (.mem' (.var 1) (.var 0)))
   exact h.of_iff fun _ _ ↦ by simp [Forcing.apply, and_assoc]
 
+/-- The power set in the model of a definable term is a definable term. -/
+theorem powersetIn (ht : DefTerm V t) :
+    DefTerm V (fun ρ ↦ TransitiveModel.powersetIn V (t ρ)) := by
+  refine of_mem (fun ρ hρ ↦ powersetIn_mem (ht.mem ρ hρ)) ?_
+  refine (DefinablePred.subset' (.var 0) ht.shift).of_iff fun ρ hρ ↦ ?_
+  rw [mem_powersetIn (ht.mem _ fun i ↦ hρ (i + 1))]
+  exact (and_iff_right (hρ 0)).symm
+
+/-- The set of functions in the model between two definable terms is a definable term. -/
+theorem funsIn (ht : DefTerm V t) (hs : DefTerm V s) :
+    DefTerm V (fun ρ ↦ TransitiveModel.funsIn V (t ρ) (s ρ)) := by
+  refine of_mem (fun ρ hρ ↦ funsIn_mem (ht.mem ρ hρ) (hs.mem ρ hρ)) ?_
+  refine (DefinablePred.isFunc' ht.shift hs.shift (.var 0)).of_iff fun ρ hρ ↦ ?_
+  rw [mem_funsIn (ht.mem _ fun i ↦ hρ (i + 1)) (hs.mem _ fun i ↦ hρ (i + 1))]
+  exact (and_iff_right (hρ 0)).symm
+
 open ZFFormula in
 /-- Separation with the other variables of the environment held fixed. -/
 theorem sep {P : ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (ht : DefTerm V t)
@@ -294,6 +313,15 @@ theorem sep {P : ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (ht : DefTerm V t)
 end DefTerm
 
 end Terms
+
+/-- Closes the goal that a standard constant of the model is a definable term. Modules which define
+such constants add them by further macro rules. A module can also add a rule for a function, which
+leaves the goals that its arguments are definable terms. -/
+syntax "zfdef_const" : tactic
+
+macro_rules
+| `(tactic| zfdef_const) =>
+  `(tactic| with_reducible exact DefTerm.const TransitiveModel.omega_mem)
 
 /-- Derive definability over a transitive model from the shape of a formula. The optional list
 gives definability results for the relations occurring in it. -/
@@ -340,6 +368,7 @@ macro_rules
       | with_reducible refine DefinablePred.eq' ?_ ?_
       | with_reducible refine DefinablePred.subset' ?_ ?_
       | with_reducible refine DefinablePred.isFunc' ?_ ?_ ?_
+      | with_reducible refine DefinablePred.isOrdinal' ?_
       | with_reducible refine DefinablePred.not ?_
       | with_reducible refine DefinablePred.and ?_ ?_
       | with_reducible refine DefinablePred.or ?_ ?_
@@ -349,7 +378,9 @@ macro_rules
       | with_reducible refine DefinablePred.bex' ?_ ?_
       | with_reducible refine DefinablePred.ball' ?_ ?_
       | with_reducible refine DefinablePred.imp ?_ ?_
-      | with_reducible exact DefTerm.const aleph1In_mem
+      | zfdef_const
+      | with_reducible refine DefTerm.powersetIn ?_
+      | with_reducible refine DefTerm.funsIn ?_ ?_
       | with_reducible exact DefTerm.zfNat _)))
 
 end TopologyByExample.Forcing

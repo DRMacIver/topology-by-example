@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.CoveredNodes.Internal
 import Mathlib.Order.Filter.Ultrafilter.Basic
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -478,7 +477,7 @@ theorem IsLSpaceNodes.isCoveredNodes (hS : S ∈ V)
       fun x hx ↦ ZFSet.mem_insert_iff.mpr (hae x hx).symm, ((mem_finSubsetsIn hO).mp ha).2.2⟩
   let Cov (a y b : ZFSet.{u}) : Prop := ∀ q ∈ Q, (∀ x ∈ a, ZFSet.pair q x ∈ W ↔ x ∈ y) →
     ∃ η ∈ b, ¬ Off V W Y Z q η
-  obtain ⟨c₀, hc₀, hcov⟩ := exists_countable_bound (N := V) (I := ZFSet.prod D D)
+  obtain ⟨c₀, hc₀, hcov⟩ := exists_countable_bound (M := V) (I := ZFSet.prod D D)
     (R := fun z v ↦ ∀ a ∈ D, ∀ y ∈ D, z = ZFSet.pair a y → (∃ b ∈ finSets V, b ⊆ I ∧ Cov a y b) →
       ∃ b ∈ finSets V, b ⊆ I ∧ (∀ η ∈ b, η ∈ v) ∧ Cov a y b) (prod_mem hD hD)
     (isCountableIn_prod hD hD hDc hDc) (by unfold Cov Off; zfdef) fun z hz ↦ by

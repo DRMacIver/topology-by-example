@@ -13,7 +13,6 @@ public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.MillerModels.RandomModels
 public import TopologyByExample.Forcing.Principles.NullCovering
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
-import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.RandomExtension.Partition
 
 /-!

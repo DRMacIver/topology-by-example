@@ -339,8 +339,9 @@ theorem fsRnd_exists_global_predenseName (M : CTM.{u}) {book : ZFSet.{u}}
     obtain ⟨r, hrF, hrG⟩ := (hF₀Spec _ (ZFSet.pair_mem_prod.mpr ⟨hmW, hkW⟩) G hG).mp hPairG
     obtain ⟨q, hqG, hqp, hqr⟩ := hG.directed hpG hrG
     exact hNo (apply g m) hkW r hrF q (hG.subset hqG) hqp hqr
-  obtain ⟨Abad, hAbadM, hAbadSub, hAbadAnti, hAbadMax⟩ :=
-    exists_maximal_antichain_in_subset P₂ hSbadM ZFSet.sep_subset
+  obtain ⟨Abad, hAbad, hAbadSub, hAbadMax⟩ :=
+    exists_max_antichain_in_subset P₂ hSbadM ZFSet.sep_subset
+  obtain ⟨hAbadM, hAbadAnti⟩ := (mem_antichainsIn P₂).mp hAbad
   have hAbadCnt : IsCountableIn M.carrier Abad := hCCC₂ Abad hAbadM hAbadAnti
   let Cont := ZFSet.prod (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}) P₂.P
   have hContM : Cont ∈ M.carrier := TransitiveModel.prod_mem hWW P₂.P_mem

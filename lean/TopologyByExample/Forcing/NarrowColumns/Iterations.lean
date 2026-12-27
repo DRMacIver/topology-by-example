@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NarrowColumns.Projection
-import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -91,7 +90,7 @@ theorem Earlier.fewTraces_succ (he : Earlier Q P β) (hβ : β ∈ N)
   have h1 : aleph1In N ∈ N := aleph1In_mem
   let R (ξ p : ZFSet.{u}) := (ξ = aleph1In N ∧ β ∉ dom p) ∨ ZFSet.pair β ξ ∈ p
   refine isSmall_of_cover (R := R) hT (insert_mem h1 h1)
-    (card_insert_self_inj h1 omega_subset_aleph1In) (by unfold R; zfdef) ?_ ?_
+    (hasInjectionIn_insert_card h1 omega_subset_aleph1In h1) (by unfold R; zfdef) ?_ ?_
   · intro p hp
     by_cases h : β ∈ dom p
     · obtain ⟨ξ, hξ⟩ := mem_dom.mp h

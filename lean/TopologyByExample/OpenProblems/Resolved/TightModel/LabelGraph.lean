@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Width
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Numbering
-import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.LaverHitting.Names
 
@@ -56,7 +55,7 @@ def pieces (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) :=
 /-- The collection belongs to the model. -/
 theorem pieces_mem (hx : X ∈ V) : pieces V X ∈ V := by
   have h₁ : aleph1In V ∈ V := aleph1In_mem
-  exact sep_mem_of_definable (by zfdef [PartitionForcing.definable_hasInjectionIn (V := V)])
+  exact sep_mem_of_definable (by zfdef [definable_hasInjectionIn (V := V)])
     (powersetIn_mem hx)
 
 /-- Counting small subsets in the ground model. -/

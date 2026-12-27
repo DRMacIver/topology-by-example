@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
-import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
 # The equation `cov(𝒩) = 𝔠` after adding random reals

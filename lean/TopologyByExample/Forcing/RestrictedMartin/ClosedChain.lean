@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
 public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
 public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat

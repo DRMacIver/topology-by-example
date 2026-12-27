@@ -202,7 +202,7 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
     have hsnd {v} (h : v ∈ α) : snd (apply r v) ∈ aleph1In N.carrier :=
       let ⟨q, hq, h⟩ := (hv h).2.1
       hsup (hgm.mp hq) h
-    obtain ⟨β, hβ, hβb⟩ := exists_countable_bound (N := (N.extend _ hG).carrier)
+    obtain ⟨β, hβ, hβb⟩ := exists_countable_bound (M := (N.extend _ hG).carrier)
       (R := fun v γ ↦ ¬ ZFSet.pair (snd (apply r v)) γ ∈ I) (trans h1 hα) hαc
       (.not (.mem' (.pair (defTerm_snd (defTerm_apply hrL (.var 0))) (.var 1))
         (.const hB))) fun v h ↦ by
@@ -211,7 +211,7 @@ theorem hasFreeSequenceOver (S : PointSetting N.carrier R k I)
             S.not_in_of_far hWb (S.in_of_inside hW hi) (hγb _ (hsnd h) h')⟩
     rw [hω] at hβ
     obtain ⟨p, hp, hβp, -⟩ := hdense hβ
-    obtain ⟨β', hβ', hβb'⟩ := exists_countable_bound (N := (N.extend _ hG).carrier)
+    obtain ⟨β', hβ', hβb'⟩ := exists_countable_bound (M := (N.extend _ hG).carrier)
       (R := fun v γ ↦ γ = ht (fst (apply r v))) (trans h1 hα) hαc
       (.eq' (.var 1) (defTerm_ht (defTerm_fst (defTerm_apply hrL (.var 0))))) fun v h ↦
         ⟨_, hω.symm ▸ hht (hgm.mp (hv h).1), rfl⟩

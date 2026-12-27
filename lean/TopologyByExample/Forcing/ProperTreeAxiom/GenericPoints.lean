@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.ProperTreeAxiom.SettlePoints
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 import TopologyByExample.Forcing.CompactPoints.ClosedTower
-import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

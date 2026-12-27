@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Front
-import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Fusion in finite products

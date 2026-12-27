@@ -63,7 +63,7 @@ theorem PointCountable.down {N W : Set ZFSet.{u}} [TransitiveModel N] [Transitiv
   refine ⟨fun i hi t ht s hs hst hit ↦ (he i hi s hs).mpr
     (h.1 i hi t ht s hs hst ((he i hi t ht).mp hit)), fun x hx hxp ↦ ?_⟩
   obtain ⟨e, heW, hef, hcov⟩ := h.2 x (hNW hx) hxp
-  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (N := W) (I := ZFSet.omega.{u}) omega_mem
+  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (M := W) (I := ZFSet.omega.{u}) omega_mem
     (hasInjectionIn_of_subset omega_mem fun _ h ↦ h) (R := fun n i ↦ ZFSet.pair n i ∈ e)
     (by zfdef) (fun n hn ↦ by
       obtain ⟨i, hi, -⟩ := hef.2 n hn

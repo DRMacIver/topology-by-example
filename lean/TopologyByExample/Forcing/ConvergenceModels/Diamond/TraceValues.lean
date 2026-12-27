@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.SacksRead
-import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Nodes
 
 /-!

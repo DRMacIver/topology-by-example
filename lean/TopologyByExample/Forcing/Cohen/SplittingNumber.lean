@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
-public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 public import TopologyByExample.Forcing.Cohen.Support
 public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 public import TopologyByExample.Forcing.MartinAxiom.Definitions

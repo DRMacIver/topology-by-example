@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.Hessenberg
 public import TopologyByExample.Forcing.Cardinals.PartialFunctions
 public import TopologyByExample.Forcing.Cardinals.Powerset
+public import TopologyByExample.Forcing.Cardinals.Unions
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!

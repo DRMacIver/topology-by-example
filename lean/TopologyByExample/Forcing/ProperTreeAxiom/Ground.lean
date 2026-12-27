@@ -20,7 +20,6 @@ import TopologyByExample.Forcing.LargeCardinals.UltrapowerSets
 import TopologyByExample.Forcing.LargeCardinals.UltrapowerSubsets
 import TopologyByExample.Forcing.Names.MixTwo
 import TopologyByExample.Forcing.Names.PairFormula
-import TopologyByExample.Forcing.Preservation.PowerOfAleph2
 import TopologyByExample.Forcing.ProperForcingAxiom.Collapses
 import TopologyByExample.Forcing.ProperForcingAxiom.GoodStages
 import TopologyByExample.Forcing.ProperForcingAxiom.Graph

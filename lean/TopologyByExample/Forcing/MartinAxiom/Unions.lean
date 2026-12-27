@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 public import TopologyByExample.Forcing.Cardinals.CountableSubsets
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets

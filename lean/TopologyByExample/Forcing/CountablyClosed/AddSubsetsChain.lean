@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 public import TopologyByExample.Forcing.Cardinals.CountableSubsets
-public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 public import TopologyByExample.Forcing.Cohen.Inclusion
 public import TopologyByExample.Forcing.Cohen.Power
 public import TopologyByExample.Forcing.Cohen.Size
@@ -16,7 +14,6 @@ public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
 public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.Model.ChoiceRecursion
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
-public import TopologyByExample.Forcing.Preservation.CountablyClosed
 public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!

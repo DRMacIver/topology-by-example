@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Boolean.Equality
 public import TopologyByExample.Forcing.Boolean.Factorization.Relation
 public import TopologyByExample.Forcing.Boolean.Label.Evaluation
-public import TopologyByExample.Forcing.Cardinals.PowersUnderCH
 public import TopologyByExample.Forcing.Combinatorics.ClosingChain
 public import TopologyByExample.Forcing.Definability.PureToDefinable
 public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC

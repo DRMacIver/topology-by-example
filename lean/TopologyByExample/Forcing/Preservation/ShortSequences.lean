@@ -6,23 +6,25 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Regular
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Extensions with no new short sequences
 
-For every ground set, sequences of its elements with length below κ are
-already in the ground. Consequently so are small subsets of any ground
-set, with their size bounds. Cardinality and regularity through κ are
-preserved.
+Let `M ⊆ N` be transitive models such that every sequence in `N` of length less than `κ` of members
+of a set of `M` belongs to `M`. Then `N` has no new functions from a small set of `M` into a set of
+`M` and no new small subsets of a set of `M`, and the cardinals and regular cardinals of `M` up to
+`κ` and the successors of the ordinals below `κ` remain the same in `N`.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
 
-namespace TopologyByExample.Forcing
-
 universe u
+
+namespace TopologyByExample.Forcing
 
 open ZFSet
 
@@ -37,7 +39,7 @@ structure ShortSequences (M N : Set ZFSet.{u}) (κ : ZFSet.{u}) : Prop where
 
 namespace ShortSequences
 
-variable {M N W : Set ZFSet.{u}} {κ μ δ A B : ZFSet.{u}}
+variable {M N W : Set ZFSet.{u}} {κ μ δ A B D Y f : ZFSet.{u}}
 
 theorem trans (h : ShortSequences M N κ) (k : ShortSequences N W κ) :
     ShortSequences M W κ :=
@@ -102,6 +104,58 @@ theorem successor (h : ShortSequences M N κ) (hd : δ ∈ κ) :
 theorem aleph1 (h : ShortSequences M N κ) (hw : omega ∈ κ) :
     aleph1In N = aleph1In M :=
   h.successor hw
+
+/-- A small set of the ground model has the same subsets in both models. -/
+theorem powersetIn_eq (h : ShortSequences M N κ) (hd : δ ∈ κ) (hA : A ∈ M)
+    (hi : HasInjectionIn M A δ) :
+    TransitiveModel.powersetIn N A = TransitiveModel.powersetIn M A := by
+  have hδ := h.subset (TransitiveModel.trans h.bound hd)
+  ext X
+  rw [TransitiveModel.mem_powersetIn hA, TransitiveModel.mem_powersetIn (h.subset hA)]
+  refine ⟨fun ⟨hX, hs⟩ => ⟨(h.small hd hX hA hs ?_).1, hs⟩, fun ⟨hX, hs⟩ => ⟨h.subset hX, hs⟩⟩
+  exact hasInjectionIn_trans hX (h.subset hA) hδ (hasInjectionIn_of_subset hX hs) (h.up hi)
+
+/-- Functions on small ground domains into old sets were present in the ground. -/
+theorem function (h : ShortSequences M N κ) (hd : δ ∈ κ) (hD : D ∈ M)
+    (hi : HasInjectionIn M D δ) (hY : Y ∈ M) (hf : f ∈ N) (hu : IsFunc D Y f) :
+    f ∈ M := by
+  have hDY := TransitiveModel.prod_mem hD hY
+  have hD' := h.subset hD
+  -- the function is a small subset of `D × Y`
+  refine (h.small hd hf hDY hu.1 (hasInjectionIn_trans hf hD' (h.subset
+    (TransitiveModel.trans h.bound hd)) (hasInjectionIn_of_selector
+      (P := fun z x => ∃ y ∈ Y, z = pair x y) hf hD' ?_ ?_ ?_) (h.up hi))).1
+  · have hY' := h.subset hY
+    zfdef
+  · intro z hz
+    obtain ⟨x, hx, y, hy, rfl⟩ := mem_prod.mp (hu.1 hz)
+    exact ⟨x, hx, y, hy, rfl⟩
+  · rintro _ hz _ hz' x hx ⟨y, _, rfl⟩ ⟨y', _, rfl⟩
+    rw [(hu.2 x hx).unique hz hz']
+
+/-- If `N` has no new functions from the ordinal `κ` into sets of `M`, then it has no new sequences
+of length less than `κ⁺`. -/
+theorem of_functions (hκ : κ ∈ M) (ho : κ.IsOrdinal) (hMN : M ⊆ N)
+    (h : ∀ Z ∈ M, ∀ f ∈ N, IsFunc κ Z f → f ∈ M) : ShortSequences M N (cardSuccIn M κ) := by
+  suffices hs : ShortSequences M N (insert κ κ) from
+    ⟨cardSuccIn_mem hκ, hMN, fun hδ hZ hf hu => hs.function (mem_insert κ κ)
+      (TransitiveModel.trans (cardSuccIn_mem hκ) hδ) (hasInjectionIn_of_mem_cardSuccIn hκ hδ) hZ
+      hf hu⟩
+  refine ⟨TransitiveModel.insert_mem hκ hκ, hMN, fun {δ Z f} hδ hZ hf hu => ?_⟩
+  have hδκ : δ ⊆ κ := (mem_insert_iff.mp hδ).elim (fun h => h ▸ subset_rfl) (ho.isTransitive _)
+  have hδM := TransitiveModel.trans (TransitiveModel.insert_mem hκ hκ) hδ
+  -- extend `f` to `κ` by the value `∅`
+  obtain ⟨g, hg, hgn, hgd, hgv⟩ := mkFuncIn_mem (M := N) (F := apply f) (hMN hκ)
+    (fun x hx => apply_mem hf (TransitiveModel.trans (hMN hκ) hx)) (by zfdef)
+  have hgf : IsFunc κ (insert ∅ Z) g := isFunc_of_apply_mem hgn hgd fun x hx => by
+    rw [hgv x hx]
+    by_cases hx : x ∈ δ
+    · exact mem_insert_of_mem _ (apply_mem_codomain hu hx)
+    · exact mem_insert_iff.mpr (.inl (apply_eq_empty_of_notMem_dom (dom_eq_of_isFunc hu ▸ hx)))
+  have he : f = restrict g δ := isFunc_ext hu (isFunc_restrict_of_subset hgf hδκ) fun x hx => by
+    rw [apply_restrict hgn (hgd ▸ hδκ hx) hx, hgv x (hδκ hx)]
+  exact he ▸ restrict_mem (h _ (TransitiveModel.insert_mem (TransitiveModel.empty_mem M) hZ) g hg
+    hgf) hδM
 
 end ShortSequences
 

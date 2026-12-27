@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Alephs
+public import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
 
 /-!
 # The cardinality of a set in a model
@@ -21,6 +22,8 @@ This file was written by Gemini (Google's AI model) working under the direction 
 universe u
 
 namespace TopologyByExample.Forcing
+
+open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -175,58 +178,38 @@ theorem definable2_cardIn : Definable2 M (fun x κ => κ = cardIn M x) := by
     exact ZFSet.mem_irrefl α (cardIn_le_of_hasInjectionIn hxM hαM hαOrd hinj hα)
 
 /-- Every set `A ∈ M` admits a strict well-order `R ∈ M` (via `TransitiveModel.choice`). -/
-theorem exists_strictWellOrder_mem {A : ZFSet.{u}} (hAM : A ∈ M) :
+theorem exists_strictWellOrder_mem {A : ZFSet.{u}} (hA : A ∈ M) :
     ∃ R ∈ M, IsStrictWellOrder A R := by
-  have hTrans := TransitiveModel.trans (M := M)
-  obtain ⟨α, hαM, hαOrd, f, hfM, hfInj⟩ := exists_ordinal_hasInjectionIn (M := M) hAM
-  let R := ZFSet.sep (fun p => ∃ x ∈ A, ∃ y ∈ A, p = ZFSet.pair x y ∧
-      ∃ ξ ∈ α, ∃ η ∈ α, ZFSet.pair x ξ ∈ f ∧ ZFSet.pair y η ∈ f ∧ ξ ∈ η)
-    (ZFSet.prod A A)
-  have hRM : R ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ x ∈ ρ 1, ∃ y ∈ ρ 1, ρ 0 = ZFSet.pair x y ∧
-          ∃ ξ ∈ ρ 2, ∃ η ∈ ρ 2, ZFSet.pair x ξ ∈ ρ 3 ∧ ZFSet.pair y η ∈ ρ 3 ∧ ξ ∈ η) :=
-      PureDelta0.bex 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
-        (PureDelta0.bex 4 (PureDelta0.bex 5
-          ((PureDelta0.pair_mem 3 1 7).and
-            ((PureDelta0.pair_mem 2 0 7).and (PureDelta0.mem 1 0)))))))
-    have hD1 := hRaw.toDefinable1 (M := M) [A, α, f] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-      (TransitiveModel.prod_mem hAM hAM)
-  have hRmem : ∀ x y, x ∈ A → y ∈ A →
-      (ZFSet.pair x y ∈ R ↔ apply f x ∈ apply f y) := fun x y hx hy => by
-    have hfn := isFunction_of_isFunc hfInj.1
-    have hdom := dom_eq_of_isFunc hfInj.1
-    have hpx := pair_apply_mem hfn (hdom.symm ▸ hx)
-    have hpy := pair_apply_mem hfn (hdom.symm ▸ hy)
-    have hax := apply_mem_codomain hfInj.1 hx
-    have hay := apply_mem_codomain hfInj.1 hy
-    simp only [R, ZFSet.mem_sep, ZFSet.pair_mem_prod]
-    constructor
-    · rintro ⟨_, x', _, y', _, hp, ξ, _, η, _, hx'ξ, hy'η, hξη⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      rw [apply_eq_of_mem hfn hx'ξ, apply_eq_of_mem hfn hy'η]
-      exact hξη
-    · intro hlt
-      exact ⟨⟨hx, hy⟩, x, hx, y, hy, rfl, apply f x, hax, apply f y, hay, hpx, hpy, hlt⟩
-  refine ⟨R, hRM, ZFSet.sep_subset, fun x hx hxx => ZFSet.mem_irrefl _ ((hRmem x x hx hx).mp hxx),
-    fun x hx y hy z hz hxy hyz => (hRmem x z hx hz).mpr
-      ((hαOrd.mem (apply_mem_codomain hfInj.1 hz)).isTransitive.mem_trans
-        ((hRmem x y hx hy).mp hxy) ((hRmem y z hy hz).mp hyz)),
-    fun x hx y hy => ?_, ?_⟩
-  · rcases ZFSet.IsOrdinal.mem_trichotomous (hαOrd.mem (apply_mem_codomain hfInj.1 hx))
-        (hαOrd.mem (apply_mem_codomain hfInj.1 hy)) with hlt | heq | hgt
-    · exact Or.inl ((hRmem x y hx hy).mpr hlt)
-    · exact Or.inr (Or.inl (hfInj.apply_inj hx hy heq))
-    · exact Or.inr (Or.inr ((hRmem y x hy hx).mpr hgt))
-  · refine Subrelation.wf (r := fun a b : { z : ZFSet.{u} // z ∈ A } =>
-        (apply f a.val).rank < (apply f b.val).rank) ?_
-      (InvImage.wf (fun a : { z : ZFSet.{u} // z ∈ A } => (apply f a.val).rank)
-        (wellFounded_lt (α := Ordinal.{u})))
-    intro a b hab
-    exact ZFSet.rank_lt_of_mem ((hRmem a.val b.val a.property b.property).mp hab)
+  obtain ⟨α, hα, ho, f, hf, hi⟩ := exists_ordinal_hasInjectionIn (M := M) hA
+  have hR {x y : ZFSet.{u}} (hx : x ∈ A) (hy : y ∈ A) :
+      ZFSet.pair x y ∈ ZFSet.pairSep (fun x y ↦ apply f x ∈ apply f y) A A ↔
+        apply f x ∈ apply f y := by simp [hx, hy]
+  have hv {x : ZFSet.{u}} (hx : x ∈ A) := ho.mem (apply_mem_codomain hi.1 hx)
+  refine ⟨_, pairSep_mem (P := fun x y ↦ apply f x ∈ apply f y) (by zfdef) hA hA, fun z hz ↦ ?_,
+    fun x hx h ↦ ZFSet.mem_irrefl _ ((hR hx hx).mp h), fun x hx y hy z hz h h' ↦ (hR hx hz).mpr
+      ((hv hz).mem_trans ((hR hx hy).mp h) ((hR hy hz).mp h')), fun x hx y hy ↦ ?_, ?_⟩
+  · obtain ⟨x, hx, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
+  · rw [hR hx hy, hR hy hx]
+    exact (hv hx).mem_trichotomous (hv hy) |>.imp_right (.imp_left (hi.apply_inj hx hy))
+  · exact Subrelation.wf (fun {a b} h ↦ (hR a.property b.property).mp h)
+      (InvImage.wf (fun a : { z : ZFSet.{u} // z ∈ A } ↦ apply f a) ZFSet.mem_wf)
+
+/-- The cardinal of a set injects into the set. -/
+theorem hasInjectionIn_cardIn_rev {A : ZFSet.{u}} (hA : A ∈ M) :
+    HasInjectionIn M (cardIn M A) A := by
+  by_contra h
+  exact ZFSet.mem_irrefl _ ((cardIn_mem_iff hA (cardIn_mem hA) (isOrdinal_cardIn hA)).mpr
+    (exists_mem_hasInjectionIn_of_not_hasInjectionIn (cardIn_mem hA) (isOrdinal_cardIn hA) hA h))
+
+/-- The cardinal of an infinite set is infinite. -/
+theorem omega_subset_cardIn {A : ZFSet.{u}} (hA : A ∈ M) (hω : HasInjectionIn M ZFSet.omega A) :
+    ZFSet.omega ⊆ cardIn M A := by
+  have hc := isCardinalIn_cardIn hA
+  rcases isOrdinal_omega.mem_trichotomous hc.1 with h | h | h
+  · exact hc.1.isTransitive _ h
+  · exact h.subset
+  · exact ((isCardinalIn_alephNatIn (M := M) 0).2 _ h
+      (hasInjectionIn_trans omega_mem hA (cardIn_mem hA) hω (hasInjectionIn_cardIn hA))).elim
 
 end TopologyByExample.Forcing

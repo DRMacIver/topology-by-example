@@ -5,19 +5,25 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.Hessenberg
-public import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
-public import TopologyByExample.Forcing.Cohen.Poset
-public import TopologyByExample.Forcing.Preservation.CCC
+public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.PureBridges
+public import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Recursion with choice inside a model
 
-A definable step which is always possible can be repeated along an ordinal, with a sequence of
-choices in the model.
+Let `M` be a transitive model.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+* `exists_ord_seq_of_step`: a definable step which is always possible can be repeated along an
+  ordinal of `M`, with a sequence of choices in `M`.
+* `exists_omega_chain_of_step`, `exists_sequence_of_definable`: dependent choice, the case of the
+  steps from `n` to `n + 1`.
+* `exists_maximal_pairwise`: maximal sets whose members are pairwise related, for a definable
+  symmetric relation. This gives maximal antichains in posets and in trees.
+
+This file was written by Gemini (Google's AI model), Codex (OpenAI's AI model) and Claude
+(Anthropic's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -25,6 +31,8 @@ David R. MacIver, who reviews it and is responsible for it.
 universe u
 
 namespace TopologyByExample.Forcing
+
+open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -39,146 +47,60 @@ theorem exists_ord_seq_of_step {κ A a₀ : ZFSet.{u}}
     (hStepEx : ∀ α ∈ κ, ∀ r ∈ M, ZFSet.IsFunc α A r →
       (∀ β ∈ α, Step β (restrict r β) (apply r β)) → ∃ y ∈ A, Step α r y) :
     ∃ f ∈ TransitiveModel.funsIn M κ A, ∀ α ∈ κ, Step α (restrict f α) (apply f α) := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have ha₀M : a₀ ∈ M := hTrans hAM ha₀
-  obtain ⟨θ, hθM, hθOrd, W, hWM, hWFunc, hWSurj⟩ := TransitiveModel.choice hAM
-  let G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} := fun α r =>
-    open Classical in
-    if h : ∃ ξ ∈ θ, ∃ y ∈ A, ZFSet.pair ξ y ∈ W ∧ Step α r y then
-      let S : Set Ordinal.{u} :=
-        { γ | ∃ ξ ∈ θ, γ = ξ.rank ∧ ∃ y ∈ A, ZFSet.pair ξ y ∈ W ∧ Step α r y }
-      apply W (WellFounded.min (wellFounded_lt (α := Ordinal.{u})) S
-        (let ⟨ξ, hξ, y, hy, hξy, hSt⟩ := h; ⟨ξ.rank, ξ, hξ, rfl, y, hy, hξy, hSt⟩)).toZFSet
-    else a₀
-  have hGMemA : ∀ α r, G α r ∈ A := fun α r => by
-    dsimp only [G]; split_ifs with h
-    · let S : Set Ordinal.{u} :=
-        { γ | ∃ ξ ∈ θ, γ = ξ.rank ∧ ∃ y ∈ A, ZFSet.pair ξ y ∈ W ∧ Step α r y }
-      have hSne : S.Nonempty :=
-        let ⟨ξ, hξ, y, hy, hξy, hSt⟩ := h; ⟨ξ.rank, ξ, hξ, rfl, y, hy, hξy, hSt⟩
-      obtain ⟨ξ₀, hξ₀θ, hξ₀r, y₀, hy₀A, hξ₀y₀, _⟩ :=
-        WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S hSne
-      rw [hξ₀r, (hθOrd.mem hξ₀θ).toZFSet_rank_eq,
-        apply_eq_of_mem (isFunction_of_isFunc hWFunc) hξ₀y₀]
-      exact hy₀A
-    · exact ha₀
-  have hGMem : ∀ α ∈ M, ∀ r ∈ M, G α r ∈ M := fun α _ r _ => hTrans hAM (hGMemA α r)
-  have hGDef : Definable3 M (fun α r y => y = G α r) := by
-    -- Branch 1: `∃ ξ ∈ θ, (ξ, y) ∈ W ∧ y ∈ A ∧ Step α r y ∧` minimality of `ξ`
-    have hB1 : DefinablePred M (fun ρ =>
-        ∃ ξ ∈ θ, ZFSet.pair ξ (ρ 2) ∈ W ∧ ρ 2 ∈ A ∧ Step (ρ 0) (ρ 1) (ρ 2) ∧
-          ∀ η ∈ ξ, ∀ z ∈ A, ZFSet.pair η z ∈ W → ¬ Step (ρ 0) (ρ 1) z) :=
-      (DefinablePred.bex_const hTrans hθM
-        ((Delta0Pred.pair_mem_const hTrans hNe hWM 0 3).toDefinable.and
-          ((Delta0Pred.mem_const hAM 3).toDefinable.and
-            ((hStepDef.reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | n => n)).and
-              (DefinablePred.ball hTrans 0 (DefinablePred.ball_const hTrans hAM
-                ((Delta0Pred.pair_mem_const hTrans hNe hWM 1 0).toDefinable.imp
-                  (hStepDef.reindex (fun | 0 => 3 | 1 => 4 | 2 => 0 | n => n)).not))))))).of_iff
-        fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]
-    -- Branch 2: `(∀ ξ ∈ θ, ∀ z ∈ A, (ξ, z) ∈ W → ¬ Step α r z) ∧ y = a₀`
-    have hB2 : DefinablePred M (fun ρ =>
-        (∀ ξ ∈ θ, ∀ z ∈ A, ZFSet.pair ξ z ∈ W → ¬ Step (ρ 0) (ρ 1) z) ∧ ρ 2 = a₀) :=
-      ((DefinablePred.ball_const hTrans hθM (DefinablePred.ball_const hTrans hAM
-          ((Delta0Pred.pair_mem_const hTrans hNe hWM 1 0).toDefinable.imp
-            (hStepDef.reindex (fun | 0 => 2 | 1 => 3 | 2 => 0 | n => n)).not))).and
-        ((Delta0Pred.eq hNe 3 0).spec ha₀M).toDefinable).of_iff fun _ _ => by
-        simp only [Function.comp_apply, envCons_zero, envCons_succ]
-    refine (hB1.or hB2).of_iff fun ρ _ => ?_
-    dsimp only [G]; split_ifs with h
-    · let S : Set Ordinal.{u} :=
-        { γ | ∃ ξ ∈ θ, γ = ξ.rank ∧ ∃ y ∈ A, ZFSet.pair ξ y ∈ W ∧ Step (ρ 0) (ρ 1) y }
-      have hSne : S.Nonempty :=
-        let ⟨ξ, hξ, y, hy, hξy, hSt⟩ := h; ⟨ξ.rank, ξ, hξ, rfl, y, hy, hξy, hSt⟩
-      obtain ⟨ξ₀, hξ₀θ, hξ₀r, y₀, hy₀A, hξ₀y₀, hSt₀⟩ :=
-        WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S hSne
-      rw [hξ₀r, (hθOrd.mem hξ₀θ).toZFSet_rank_eq,
-        apply_eq_of_mem (isFunction_of_isFunc hWFunc) hξ₀y₀]
+  have hκA := prod_mem hκM hAM
+  -- the partial functions and a choice of the next value
+  let I := ZFSet.sep (fun r ↦ ∃ α ∈ κ, ZFSet.IsFunc α A r) (powersetIn M (ZFSet.prod κ A))
+  have hI : I ∈ M := sep_mem_of_definable (by zfdef) (powersetIn_mem hκA)
+  obtain ⟨F, hF, hFn, hFs⟩ := exists_selector_of_definable hI hAM
+    (P := fun r y ↦ (∃ z ∈ A, Step (dom r) r z) → Step (dom r) r y) (by zfdef [hStepDef])
+    fun r _ ↦ by
+      by_cases h : ∃ z ∈ A, Step (dom r) r z
+      · exact h.imp fun z hz ↦ ⟨hz.1, fun _ ↦ hz.2⟩
+      · exact ⟨a₀, ha₀, fun h' ↦ (h h').elim⟩
+  let G (_ r : ZFSet.{u}) := apply F r
+  have hGM : ∀ x ∈ M, ∀ r ∈ M, G x r ∈ M := fun _ _ r hr ↦ apply_mem hF hr
+  have hf : wfRecGraph G κ ∈ M := wfRecGraph_mem hGM (by zfdef) hκM
+  obtain ⟨hfn, hd, hv⟩ := wfRecGraph_props G κ
+  set f := wfRecGraph G κ
+  have key (α : ZFSet.{u}) : α ∈ κ → apply f α ∈ A ∧ Step α (restrict f α) (apply f α) := by
+    refine ZFSet.inductionOn α fun α ih hα ↦ ?_
+    have hαs := hκOrd.isTransitive _ hα
+    have hr : ZFSet.IsFunc α A (restrict f α) := by
+      refine ⟨fun p hp ↦ ?_, fun β hβ ↦ ?_⟩
+      · obtain ⟨hp, β, hβ, y, rfl⟩ := mem_restrict.mp hp
+        exact ZFSet.pair_mem_prod.mpr ⟨hβ, apply_eq_of_mem hfn hp ▸ (ih β hβ (hαs hβ)).1⟩
+      · exact ⟨_, pair_mem_restrict.mpr ⟨pair_apply_mem hfn (hd ▸ hαs hβ), hβ⟩, fun y hy ↦
+          (apply_eq_of_mem hfn (pair_mem_restrict.mp hy).1).symm⟩
+    have hrM := restrict_mem hf (trans hκM hα)
+    have hrI : restrict f α ∈ I := ZFSet.mem_sep.mpr ⟨(mem_powersetIn hκA).mpr ⟨hrM, fun p hp ↦ by
+      obtain ⟨β, hβ, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hr.1 hp)
+      exact ZFSet.pair_mem_prod.mpr ⟨hαs hβ, hy⟩⟩, α, hα, hr⟩
+    have he : apply f α = apply F (restrict f α) := by
+      rw [hv α hα, wfRec_eq]
+      refine congrArg (apply F) (ZFSet.ext fun p ↦ ?_)
+      rw [mem_wfRecGraph, mem_restrict]
       constructor
-      · rintro (⟨ξ, hξθ, hξy, hyA, hSty, hMin⟩ | ⟨hNo, _⟩)
-        · have hξEq : ξ = ξ₀ := by
-            rcases ZFSet.IsOrdinal.mem_trichotomous (hθOrd.mem hξθ) (hθOrd.mem hξ₀θ) with
-              hlt | heq | hgt
-            · exact (WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
-                ⟨ξ, hξθ, rfl, ρ 2, hyA, hξy, hSty⟩ (hξ₀r ▸ ZFSet.rank_lt_of_mem hlt)).elim
-            · exact heq
-            · exact (hMin ξ₀ hgt y₀ hy₀A hξ₀y₀ hSt₀).elim
-          exact (isFunction_of_isFunc hWFunc).2 ξ₀ (ρ 2) y₀ (hξEq ▸ hξy) hξ₀y₀
-        · exact (hNo ξ₀ hξ₀θ y₀ hy₀A hξ₀y₀ hSt₀).elim
-      · rintro rfl
-        exact Or.inl ⟨ξ₀, hξ₀θ, hξ₀y₀, hy₀A, hSt₀, fun η hη z hz hηz hStz =>
-          WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
-            ⟨η, hθOrd.isTransitive _ hξ₀θ hη, rfl, z, hz, hηz, hStz⟩
-            (hξ₀r ▸ ZFSet.rank_lt_of_mem hη)⟩
-    · constructor
-      · rintro (⟨ξ, hξθ, hξy, hyA, hSty, _⟩ | ⟨_, hEq⟩)
-        · exact (h ⟨ξ, hξθ, ρ 2, hyA, hξy, hSty⟩).elim
-        · exact hEq
-      · rintro rfl
-        exact Or.inr ⟨fun ξ hξ z hz hξz hStz => h ⟨ξ, hξ, z, hz, hξz, hStz⟩, rfl⟩
-  let f := wfRecGraph G κ
-  have hfM : f ∈ M := wfRecGraph_mem hGMem hGDef hκM
-  have hfFunc : ZFSet.IsFunc κ A f := by
-    refine ⟨fun p hp => ?_, fun α hα => ?_⟩
-    · obtain ⟨α, hα, rfl⟩ := mem_wfRecGraph.mp hp
-      exact ZFSet.pair_mem_prod.mpr ⟨hα, by rw [wfRec_eq]; exact hGMemA _ _⟩
-    · refine ⟨wfRec G α, mem_wfRecGraph.mpr ⟨α, hα, rfl⟩, fun y hy => ?_⟩
-      obtain ⟨α', _, hp⟩ := mem_wfRecGraph.mp hy
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; rfl
-  have hfApp : ∀ α ∈ κ, apply f α = wfRec G α := fun α hα =>
-    apply_eq_of_mem (isFunction_of_isFunc hfFunc) (mem_wfRecGraph.mpr ⟨α, hα, rfl⟩)
-  have hfRestr : ∀ α ∈ κ, restrict f α = wfRecGraph G α := fun α hα => by
-    ext p; rw [mem_restrict]; constructor
-    · rintro ⟨hp, β, hβα, y, rfl⟩
-      obtain ⟨β', _, hp'⟩ := mem_wfRecGraph.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp'
-      exact mem_wfRecGraph.mpr ⟨β, hβα, rfl⟩
-    · intro hp
-      obtain ⟨β, hβα, rfl⟩ := mem_wfRecGraph.mp hp
-      exact ⟨mem_wfRecGraph.mpr ⟨β, hκOrd.isTransitive _ hα hβα, rfl⟩, β, hβα, wfRec G β, rfl⟩
-  refine ⟨f, (TransitiveModel.mem_funsIn hκM hAM).mpr ⟨hfM, hfFunc⟩, fun α hα => ?_⟩
-  refine ZFSet.mem_wf.induction (C := fun α => α ∈ κ → Step α (restrict f α) (apply f α)) α
-    (fun α ih hα => ?_) hα
-  have hrM : restrict f α ∈ M := restrict_mem hfM (hTrans hκM hα)
-  have hrFunc : ZFSet.IsFunc α A (restrict f α) :=
-    ⟨fun p hp => let ⟨hpf, β, hβα, y, hE⟩ := mem_restrict.mp hp
-      hE ▸ ZFSet.pair_mem_prod.mpr ⟨hβα, (ZFSet.pair_mem_prod.mp (hfFunc.1 (hE ▸ hpf))).2⟩,
-     fun β hβα => let ⟨y, hβy, hu⟩ := hfFunc.2 β (hκOrd.isTransitive _ hα hβα)
-      ⟨y, mem_restrict.mpr ⟨hβy, β, hβα, y, rfl⟩, fun y' hy' => hu y' (mem_restrict.mp hy').1⟩⟩
-  have hrPrev : ∀ β ∈ α, Step β (restrict (restrict f α) β) (apply (restrict f α) β) := by
-    intro β hβα
-    have hβκ : β ∈ κ := hκOrd.isTransitive _ hα hβα
-    have hRestrEq : restrict (restrict f α) β = restrict f β := by
-      ext p; simp only [mem_restrict]
-      exact ⟨fun ⟨⟨hpf, _⟩, γ, hγβ, y, hE⟩ => ⟨hpf, γ, hγβ, y, hE⟩,
-        fun ⟨hpf, γ, hγβ, y, hE⟩ => ⟨⟨hpf, γ, (hκOrd.mem hα).isTransitive _ hβα hγβ, y, hE⟩,
-          γ, hγβ, y, hE⟩⟩
-    have hAppEq : apply (restrict f α) β = apply f β :=
-      apply_eq_of_mem (isFunction_of_isFunc hrFunc)
-        (mem_restrict.mpr ⟨pair_apply_mem (isFunction_of_isFunc hfFunc)
-          ((dom_eq_of_isFunc hfFunc).symm ▸ hβκ), β, hβα, apply f β, rfl⟩)
-    rw [hRestrEq, hAppEq]
-    exact ih β hβα hβκ
-  obtain ⟨y₁, hy₁A, hSty₁⟩ := hStepEx α hα (restrict f α) hrM hrFunc hrPrev
-  obtain ⟨ξ₁, hξ₁θ, hξ₁y₁⟩ := hWSurj y₁ hy₁A
-  rw [hfApp α hα, wfRec_eq, ← hfRestr α hα]
-  dsimp only [G]
-  have hEx : ∃ ξ ∈ θ, ∃ y ∈ A, ZFSet.pair ξ y ∈ W ∧ Step α (restrict f α) y :=
-    ⟨ξ₁, hξ₁θ, y₁, hy₁A, hξ₁y₁, hSty₁⟩
-  simp only [hEx, ↓reduceDIte]
-  let S : Set Ordinal.{u} :=
-    { γ | ∃ ξ ∈ θ, γ = ξ.rank ∧ ∃ y ∈ A, ZFSet.pair ξ y ∈ W ∧ Step α (restrict f α) y }
-  have hSne : S.Nonempty := ⟨ξ₁.rank, ξ₁, hξ₁θ, rfl, y₁, hy₁A, hξ₁y₁, hSty₁⟩
-  obtain ⟨ξ₀, hξ₀θ, hξ₀r, y₀, _, hξ₀y₀, hSt₀⟩ :=
-    WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S hSne
-  rw [hξ₀r, (hθOrd.mem hξ₀θ).toZFSet_rank_eq,
-    apply_eq_of_mem (isFunction_of_isFunc hWFunc) hξ₀y₀]
-  exact hSt₀
+      · rintro ⟨β, hβ, rfl⟩
+        exact ⟨mem_wfRecGraph.mpr ⟨β, hαs hβ, rfl⟩, β, hβ, _, rfl⟩
+      · rintro ⟨hp, β, hβ, y, rfl⟩
+        exact ⟨β, hβ, by rw [← hv β (hαs hβ), apply_eq_of_mem hfn hp]⟩
+    rw [he]
+    refine ⟨apply_mem_codomain hFn hrI, ?_⟩
+    have h := hFs _ hrI
+    rw [dom_eq_of_isFunc hr] at h
+    refine h (hStepEx α hα _ hrM hr fun β hβ ↦ ?_)
+    rw [restrict_restrict_of_subset ((hκOrd.mem hα).isTransitive _ hβ),
+      apply_restrict hfn (hd ▸ hαs hβ) hβ]
+    exact (ih β hβ (hαs hβ)).2
+  exact ⟨f, (mem_funsIn hκM hAM).mpr ⟨hf, fun p hp ↦ by
+    obtain ⟨α, hα, rfl⟩ := mem_wfRecGraph.mp hp
+    exact ZFSet.pair_mem_prod.mpr ⟨hα, hv α hα ▸ (key α hα).1⟩, fun α hα ↦
+      ⟨_, pair_apply_mem hfn (hd ▸ hα), fun y hy ↦ (apply_eq_of_mem hfn hy).symm⟩⟩,
+    fun α hα ↦ (key α hα).2⟩
 
-/-- Specialized `ω`-chain recursion inside `M`: given `A ∈ M`, `a₀ ∈ A`, and a `Definable3 M`
-transition predicate `Step n prev y` such that every `(n, prev) ∈ ω × A` has some `y ∈ A` with
-`Step n prev y`, there exists `f ∈ funsIn M ω A` with `f(0) = a₀` and `Step n (f n) (f (n+1))`. -/
+/-- Dependent choice in `M`: let `a₀ ∈ A ∈ M`, and let `Step n x y` be a definable relation such
+that for all `n ∈ ω` and `x ∈ A` there is `y ∈ A` with `Step n x y`. Then there is a sequence
+`f ∈ M` in `A` with `f 0 = a₀` and `Step n (f n) (f (n + 1))` for all `n`. -/
 theorem exists_omega_chain_of_step {A a₀ : ZFSet.{u}} (hAM : A ∈ M) (ha₀ : a₀ ∈ A)
     {Step : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
     (hStepDef : Definable3 M Step)
@@ -186,51 +108,88 @@ theorem exists_omega_chain_of_step {A a₀ : ZFSet.{u}} (hAM : A ∈ M) (ha₀ :
     ∃ f ∈ TransitiveModel.funsIn M ZFSet.omega A,
       apply f ∅ = a₀ ∧ ∀ n : ℕ, Step (zfNat.{u} n) (apply f (zfNat.{u} n))
         (apply f (zfNat.{u} (n + 1))) := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have ha₀M : a₀ ∈ M := hTrans hAM ha₀
-  let StepOrd : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop := fun n r y =>
-    (n = ∅ ∧ y = a₀) ∨ (∃ k ∈ n, n = insert k k ∧ ∃ prev ∈ A, ZFSet.pair k prev ∈ r ∧ Step k prev y)
-  have hStepOrdDef : Definable3 M StepOrd :=
-    (((Delta0Pred.isEmpty hTrans hNe 0).and ((Delta0Pred.eq hNe 3 0).spec ha₀M)).toDefinable.or
-      (DefinablePred.bex hTrans 0 ((Delta0Pred.isSucc hTrans hNe 0 1).toDefinable.and
-        (DefinablePred.bex_const hTrans hAM
-          ((Delta0Pred.pair_mem hTrans hNe 1 0 3).toDefinable.and
-            (hStepDef.reindex (fun | 0 => 1 | 1 => 0 | 2 => 4 | n => n))))))).of_iff fun _ _ => by
-      simp only [StepOrd, Function.comp_apply, envCons_zero, envCons_succ]
-  obtain ⟨f, hfFuns, hfSpec⟩ := exists_ord_seq_of_step hW isOrdinal_omega hAM ha₀ hStepOrdDef
-    (fun n hnW r _ hrFunc _ => by
-      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hnW
+  have ha := trans hAM ha₀
+  obtain ⟨f, hf, h⟩ := exists_ord_seq_of_step omega_mem isOrdinal_omega hAM ha₀
+    (Step := fun n r y ↦ (n = ∅ → y = a₀) ∧ ∀ k ∈ n, n = insert k k → Step k (apply r k) y)
+    (by zfdef [hStepDef]) fun n hn r _ hr _ ↦ by
+      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
       cases m with
-      | zero => exact ⟨a₀, ha₀, Or.inl ⟨rfl, rfl⟩⟩
+      | zero => exact ⟨a₀, ha₀, fun _ ↦ rfl, fun k hk ↦ (ZFSet.notMem_empty k hk).elim⟩
       | succ k =>
-        obtain ⟨prev, hkp, _⟩ := hrFunc.2 (zfNat k) (ZFSet.mem_insert _ _)
-        have hprevA : prev ∈ A := (ZFSet.pair_mem_prod.mp (hrFunc.1 hkp)).2
-        obtain ⟨y, hyA, hSty⟩ := hStepEx (zfNat k) (zfNat_mem_omega k) prev hprevA
-        exact ⟨y, hyA, Or.inr ⟨zfNat k, ZFSet.mem_insert _ _, rfl, prev, hprevA, hkp, hSty⟩⟩)
-  have hfFunc := ((TransitiveModel.mem_funsIn hW hAM).mp hfFuns).2
-  refine ⟨f, hfFuns, ?_, fun n => ?_⟩
-  · rcases hfSpec ∅ ZFSet.omega_zero with ⟨_, h0⟩ | ⟨k, hk, _⟩
-    · exact h0
-    · exact (ZFSet.notMem_empty k hk).elim
-  · rcases hfSpec (zfNat (n + 1)) (zfNat_mem_omega (n + 1)) with
-      ⟨h0, _⟩ | ⟨k, hk, hEq, prev, _, hkp, hSt⟩
-    · exact (ZFSet.notMem_empty (zfNat n) (h0 ▸ ZFSet.mem_insert _ _)).elim
-    · obtain ⟨j, rfl⟩ := mem_omega_iff.mp
-        (isOrdinal_omega.isTransitive _ (zfNat_mem_omega (n + 1)) hk)
-      have hjn : j = n := Nat.succ.inj (zfNat_injective hEq.symm)
-      subst hjn
-      have hprevEq : prev = apply f (zfNat j) :=
-        (apply_eq_of_mem (isFunction_of_isFunc hfFunc) (mem_restrict.mp hkp).1).symm
-      exact hprevEq ▸ hSt
+        obtain ⟨y, hy, h⟩ := hStepEx _ (zfNat_mem_omega k) _
+          (apply_mem_codomain hr (ZFSet.mem_insert _ _))
+        refine ⟨y, hy, fun h ↦ (ZFSet.notMem_empty (zfNat k) (h ▸ ZFSet.mem_insert _ _)).elim,
+          fun j _ hj ↦ ?_⟩
+        exact insert_self_inj hj ▸ h
+  obtain ⟨-, hfn⟩ := (mem_funsIn omega_mem hAM).mp hf
+  refine ⟨f, hf, (h ∅ ZFSet.omega_zero).1 rfl, fun n ↦ ?_⟩
+  have h := (h _ (zfNat_mem_omega (n + 1))).2 _ (ZFSet.mem_insert _ _) rfl
+  exact apply_restrict (isFunction_of_isFunc hfn)
+    ((dom_eq_of_isFunc hfn).symm ▸ zfNat_mem_omega n) (ZFSet.mem_insert _ _) ▸ h
 
-/-- Restricting twice to nested domains `β ⊆ α` equals restricting directly to `β`. -/
-theorem restrict_restrict_of_subset {p α β : ZFSet.{u}} (hsub : β ⊆ α) :
-    restrict (restrict p α) β = restrict p β := by
-  ext z; simp only [mem_restrict]
-  constructor
-  · rintro ⟨⟨hzp, _⟩, γ, hγβ, ξ, rfl⟩; exact ⟨hzp, γ, hγβ, ξ, rfl⟩
-  · rintro ⟨hzp, γ, hγβ, ξ, rfl⟩; exact ⟨⟨hzp, γ, hsub hγβ, ξ, rfl⟩, γ, hγβ, ξ, rfl⟩
+/-- Dependent choice in `M`, with the successor of `k ∈ ω` written as `insert k k`. -/
+theorem exists_sequence_of_definable {A a : ZFSet.{u}}
+    (hA : A ∈ M) (ha : a ∈ A) {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
+    (hR : Definable3 M R) (htotal : ∀ k ∈ ZFSet.omega, ∀ x ∈ A, ∃ y ∈ A, R k x y) :
+    ∃ f ∈ M, ZFSet.IsFunc ZFSet.omega A f ∧ apply f ∅ = a ∧
+      ∀ k ∈ ZFSet.omega, R k (apply f k) (apply f (insert k k)) := by
+  obtain ⟨f, hf, h0, h⟩ := exists_omega_chain_of_step hA ha hR htotal
+  exact ⟨f, ((mem_funsIn omega_mem hA).mp hf).1, ((mem_funsIn omega_mem hA).mp hf).2, h0,
+    forall_mem_omega.mpr h⟩
+
+/-- Let `R` be a definable symmetric relation. Every subset `A₀` of `S`, of which any two different
+members are related, is contained in a maximal subset with this property. -/
+theorem exists_maximal_pairwise {S A₀ : ZFSet.{u}} (hS : S ∈ M) (hA₀ : A₀ ∈ M)
+    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R) (hs : ∀ p q, R p q → R q p)
+    (hAS : A₀ ⊆ S) (h₀ : ∀ p ∈ A₀, ∀ q ∈ A₀, p ≠ q → R p q) :
+    ∃ A ∈ M, A₀ ⊆ A ∧ A ⊆ S ∧ (∀ p ∈ A, ∀ q ∈ A, p ≠ q → R p q) ∧
+      ∀ p ∈ S, p ∈ A ∨ ∃ q ∈ A, ¬ R p q := by
+  obtain ⟨γ, hγ, ho, e, he, hen, hes⟩ := TransitiveModel.choice hS
+  have h2 : zfNat.{u} 2 ∈ M := trans omega_mem (zfNat_mem_omega 2)
+  -- `h α = 1` if the `α`-th member of `S` is related to all members which were taken before
+  let Ok (α r : ZFSet.{u}) := (∀ q ∈ A₀, q ≠ apply e α → R (apply e α) q) ∧
+    ∀ β ∈ α, apply r β = zfNat 1 → apply e β ≠ apply e α → R (apply e α) (apply e β)
+  have hOk : Definable2 M Ok := by zfdef [hR]
+  obtain ⟨h, hh, hstep⟩ := exists_ord_seq_of_step hγ ho h2 (zfNat_mem_iff.mpr Nat.zero_lt_two)
+    (Step := fun α r y ↦ (y = zfNat 1 ∧ Ok α r) ∨ (y = zfNat 0 ∧ ¬ Ok α r)) (by zfdef [hOk])
+    fun α _ r _ _ _ ↦ by
+      by_cases h : Ok α r
+      · exact ⟨_, zfNat_mem_iff.mpr Nat.one_lt_two, .inl ⟨rfl, h⟩⟩
+      · exact ⟨_, zfNat_mem_iff.mpr Nat.zero_lt_two, .inr ⟨rfl, h⟩⟩
+  obtain ⟨hhM, hhn⟩ := (mem_funsIn hγ h2).mp hh
+  have hOk' (α : ZFSet.{u}) (hα : α ∈ γ) : apply h α = zfNat 1 ↔ Ok α h := by
+    have hr : Ok α (restrict h α) ↔ Ok α h := by
+      refine and_congr_right fun _ ↦ forall₂_congr fun β hβ ↦ ?_
+      rw [apply_restrict (isFunction_of_isFunc hhn)
+        ((dom_eq_of_isFunc hhn).symm ▸ ho.isTransitive _ hα hβ) hβ]
+    rw [← hr]
+    rcases hstep α hα with ⟨h, h'⟩ | ⟨h, h'⟩
+    · exact iff_of_true h h'
+    · exact iff_of_false (fun h1 ↦ absurd (zfNat_injective (h1.symm.trans h)) one_ne_zero) h'
+  let A := ZFSet.sep (fun p ↦ p ∈ A₀ ∨ ∃ α ∈ γ, apply h α = zfNat 1 ∧ apply e α = p) S
+  have hA {p : ZFSet.{u}} : p ∈ A ↔ p ∈ S ∧ (p ∈ A₀ ∨ ∃ α ∈ γ, apply h α = zfNat 1 ∧
+    apply e α = p) := ZFSet.mem_sep
+  have hAe {α : ZFSet.{u}} (hα : α ∈ γ) (h : apply h α = zfNat 1) : apply e α ∈ A :=
+    hA.mpr ⟨apply_mem_codomain hen hα, .inr ⟨α, hα, h, rfl⟩⟩
+  refine ⟨A, sep_mem_of_definable (by zfdef) hS, fun p hp ↦ hA.mpr ⟨hAS hp, .inl hp⟩,
+    ZFSet.sep_subset, fun p hp q hq hpq ↦ ?_, fun p hp ↦ ?_⟩
+  · rcases (hA.mp hp).2 with hp | ⟨α, hα, h1, rfl⟩ <;>
+      rcases (hA.mp hq).2 with hq | ⟨β, hβ, h1', rfl⟩
+    · exact h₀ p hp q hq hpq
+    · exact hs _ _ (((hOk' β hβ).mp h1').1 p hp hpq)
+    · exact ((hOk' α hα).mp h1).1 q hq hpq.symm
+    · rcases (ho.mem hα).mem_trichotomous (ho.mem hβ) with h | rfl | h
+      · exact hs _ _ (((hOk' β hβ).mp h1').2 α h h1 hpq)
+      · exact (hpq rfl).elim
+      · exact ((hOk' α hα).mp h1).2 β h h1' hpq.symm
+  · obtain ⟨α, hα, hαp⟩ := hes p hp
+    obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hen) hαp
+    by_cases h1 : apply h α = zfNat 1
+    · exact .inl (hAe hα h1)
+    right
+    by_contra hno
+    push Not at hno
+    exact h1 ((hOk' α hα).mpr ⟨fun q hq _ ↦ hno q (hA.mpr ⟨hAS hq, .inl hq⟩), fun β hβ h' _ ↦
+      hno _ (hAe (ho.isTransitive _ hα hβ) h')⟩)
 
 end TopologyByExample.Forcing

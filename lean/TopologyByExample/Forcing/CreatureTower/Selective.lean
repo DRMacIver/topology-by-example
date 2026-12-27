@@ -104,7 +104,7 @@ theorem exists_countable_support (hprop : CSIterAllProper M S) (hG : IsGeneric (
       (fun d hd ↦ (ZFSet.mem_sep.mp hd).2) fun d _ d' _ p _ h h' ↦ h.trans h'.symm) hBc
   let D' := ZFSet.sep (fun d ↦ IsCountableIn M.carrier d) D
   have hcd : Definable1 M.carrier fun d ↦ IsCountableIn M.carrier d :=
-    (PartitionForcing.definable_hasInjectionIn.app (.var 0) (.const omega_mem))
+    (definable_hasInjectionIn.app (.var 0) (.const omega_mem))
   have hD' : D' ∈ M.carrier := sep_mem_of_definable hcd hD
   refine ⟨ZFSet.sUnion D', sUnion_mem hD', isCountableIn_sUnion_of_isCountableIn hD'
     (isCountableIn_of_subset hD' hD ZFSet.sep_subset hDc) (fun s hs ↦ (ZFSet.mem_sep.mp hs).2),

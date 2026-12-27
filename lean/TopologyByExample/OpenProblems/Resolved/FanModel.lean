@@ -5,6 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cohen.Power
+public import TopologyByExample.Forcing.Cohen.Size
 public import TopologyByExample.OpenProblems.Resolved.FanReflect
 
 /-!

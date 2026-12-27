@@ -17,7 +17,6 @@ public import TopologyByExample.Forcing.Random.Sierpinski
 public import TopologyByExample.Forcing.Random.Uniformity
 import TopologyByExample.Forcing.Examples.StemForcing.Model
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
-import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting
 
@@ -96,9 +95,8 @@ theorem antichains_card_le (P : ForcingPoset M) (hccc : HasCCC M P)
     (hP : HasInjectionIn M P.P (aleph2In M))
     (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
     HasInjectionIn M (antichainsIn M P) (aleph2In M) :=
-  hasInjectionIn_trans (antichainsIn_mem P) (funsIn_mem omega_mem aleph2In_mem) aleph2In_mem
-    (hasInjectionIn_antichainsIn_funsIn P hccc aleph2In_mem (omega_subset_alephNatIn 2) hP)
-    (hasInjectionIn_omega_aleph2 hc)
+  hasInjectionIn_antichains_of_countable_power aleph2In_mem isCardinalIn_aleph2In
+    (omega_subset_alephNatIn 2) (hasInjectionIn_omega_aleph2 hc) P hccc hP
 
 end Arithmetic
 

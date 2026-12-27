@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

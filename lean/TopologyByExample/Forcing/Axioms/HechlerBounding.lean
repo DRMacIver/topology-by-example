@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Axioms.SmallSubposets
+public import TopologyByExample.Forcing.Combinatorics.BoundingNumber
 
 /-!
 # `MA(σ-centred)` gives `𝔟 > ℵ₁`

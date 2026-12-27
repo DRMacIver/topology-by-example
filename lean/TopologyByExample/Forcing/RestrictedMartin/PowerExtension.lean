@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Preservation.Cardinals
 public import TopologyByExample.Forcing.RestrictedMartin.Covers
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.RestrictedMartin.ClosedChain

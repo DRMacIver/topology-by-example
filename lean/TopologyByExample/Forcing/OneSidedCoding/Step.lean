@@ -127,7 +127,7 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hD : D ∈ V)
   have hB := S.memB
   have hh := definable_has S.meme
   have hf := definable_free S.meme
-  obtain ⟨α, hα, hb⟩ := exists_countable_bound (N := V) hω isCountableIn_omega
+  obtain ⟨α, hα, hb⟩ := exists_countable_bound (M := V) hω isCountableIn_omega
     (R := fun K i ↦ ∃ z ∈ ZFSet.omega.{u}, ∃ r ∈ Cnd V B A e Y, Fits B e p D i K z r)
     (by unfold Fits Keeps; zfdef [hh, hf]) fun K hK ↦ by
       obtain ⟨K, rfl⟩ := mem_omega_iff.mp hK

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.Hessenberg
+public import TopologyByExample.Forcing.Cardinals.Unions
 public import TopologyByExample.Forcing.Extension.Model
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Adding subsets of `ω₂`

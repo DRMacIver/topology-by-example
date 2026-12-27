@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 public import TopologyByExample.Forcing.Cardinals.CountableSubsets
 public import TopologyByExample.Forcing.Cohen.Inclusion
 public import TopologyByExample.Forcing.MartinAxiom.Statement

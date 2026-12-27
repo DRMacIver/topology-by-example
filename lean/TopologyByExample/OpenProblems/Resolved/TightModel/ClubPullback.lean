@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
 public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
 public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
@@ -48,11 +47,8 @@ namespace Guessing
 
 /-- Regularity in the convention used for diamond. -/
 theorem regular_two (V : Set ZFSet.{u}) [TransitiveModel V] :
-    IsRegularUncountableIn V (aleph2In V) := by
-  have hr := (isRegularCardinalIn_cardSuccIn (M := V) aleph1In_mem isCardinalIn_aleph1In
-    (omega_subset_alephNatIn 1)).1
-  exact ⟨hr.1, isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In omega_mem_aleph1In,
-    hr.2.2⟩
+    IsRegularUncountableIn V (aleph2In V) :=
+  isRegularCardinalIn_alephNatIn 1
 
 variable (Q : ForcingPoset V)
 

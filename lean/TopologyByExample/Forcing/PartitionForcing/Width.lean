@@ -114,23 +114,6 @@ theorem hasInjectionIn_iff_size (hA : A ∈ V) (hB : B ∈ V) (hfin : size B ≠
 theorem size_ne_top_of_le {n : ℕ} (h : size A ≤ n) : size A ≠ ⊤ :=
   ne_top_of_le_ne_top (ENat.natCast_ne_top n) h
 
-/-- The existence of an injection in the model is definable. -/
-theorem definable_hasInjectionIn : Definable2 V (HasInjectionIn V) := by
-  unfold HasInjectionIn IsInjection
-  zfdef
-
-/-- The power set in the model of a definable term is a definable term. -/
-theorem _root_.TopologyByExample.Forcing.DefTerm.powersetIn
-    {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t) :
-    DefTerm V (fun ρ ↦ powersetIn V (t ρ)) := by
-  refine .app1 ?_ (fun _ ha ↦ powersetIn_mem ha) ht
-  have h : Definable2 V fun y a ↦ ∀ z ∈ V, z ∈ y ↔ z ⊆ a := by zfdef
-  refine h.of_iff fun ρ hρ ↦ ⟨fun h ↦ ZFSet.ext fun z ↦ ?_, fun h z hz ↦ ?_⟩
-  · exact ⟨fun hz ↦ (mem_powersetIn (hρ 1)).mpr ⟨trans (hρ 0) hz, (h z (trans (hρ 0) hz)).mp hz⟩,
-      fun hz ↦ (h z ((mem_powersetIn (hρ 1)).mp hz).1).mpr ((mem_powersetIn (hρ 1)).mp hz).2⟩
-  · rw [h, mem_powersetIn (hρ 1)]
-    exact and_iff_right hz
-
 /-- The power set of the natural number `n` has `2 ^ n` elements. -/
 theorem size_powersetIn (n : ℕ) : size (TransitiveModel.powersetIn V (zfNat.{u} n)) = 2 ^ n := by
   have hn : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)

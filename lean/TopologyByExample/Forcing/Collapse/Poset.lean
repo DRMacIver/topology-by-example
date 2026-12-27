@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Collapse.Closed
+public import TopologyByExample.Forcing.Preservation.Closed
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!

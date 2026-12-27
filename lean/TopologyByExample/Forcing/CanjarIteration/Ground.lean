@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.CanjarIteration.Promise
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.PPoint.Recursion
-import TopologyByExample.Forcing.Cardinals.SmallSubsets
 
 /-!
 # The unbounded family of the ground model

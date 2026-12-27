@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
-public import TopologyByExample.Forcing.Cardinals.LimitPlusFinite
+public import TopologyByExample.Forcing.Cardinals.Unions
 public import TopologyByExample.Forcing.HighSplitting.Family
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # An assignment of thresholds to the levels

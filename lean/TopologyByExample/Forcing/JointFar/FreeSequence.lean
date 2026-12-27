@@ -91,7 +91,7 @@ theorem exists_not_in (hξ : ξ ∈ aleph1In V) : ∃ γ ∈ aleph1In V, ¬ In k
 theorem exists_all_not_in (htV : t ∈ V) (ht : t ⊆ aleph1In V) (hc : IsCountableIn V t) :
     ∃ γ ∈ aleph1In V, ∀ δ ∈ aleph1In V, γ ⊆ δ → ∀ ξ ∈ t, ¬ In k ξ (apply B δ) := by
   have hO := isOrdinal_aleph1In (M := V)
-  obtain ⟨γ, hγ, h⟩ := exists_countable_bound (N := V)
+  obtain ⟨γ, hγ, h⟩ := exists_countable_bound (M := V)
     (R := fun ξ γ ↦ ¬ ZFSet.pair ξ (apply B γ) ∈ k) htV hc
     (.not (.mem' (.pair (.var 0) (defTerm_apply T.seq_mem (.var 1))) (.const T.list_mem)))
     fun ξ hξ ↦ T.exists_not_in (ht hξ)
@@ -147,7 +147,7 @@ theorem exists_extend (hp : p ∈ jconds V E Z k B) (hβ : β ∈ aleph1In V) :
   have hyV := trans h1 hy
   have hsV := insert_mem hyV h5
   -- a common bound for the marks
-  obtain ⟨δ, hδ, hδm⟩ := exists_countable_bound (N := V) (R := fun m γ ↦ ∃ W ∈ reals V,
+  obtain ⟨δ, hδ, hδm⟩ := exists_countable_bound (M := V) (R := fun m γ ↦ ∃ W ∈ reals V,
       ∃ b ∈ reals V, ZFSet.pair W b ∈ fst m ∧ ZFSet.pair y W ∈ k ∧ AlmostSubset (apply B γ) b)
     hM1 hM3 (.bex' (.const hP) (.bex' (.const hP) (.and
       (.mem' (.pair (.var 1) (.var 0)) (defTerm_fst (.var 2))) (.and
@@ -336,7 +336,7 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
     have hsnd {v} (h : v ∈ α) : snd (apply r v) ∈ aleph1In N.carrier :=
       let ⟨q, hq, h⟩ := (hv h).2.1
       hsup (hgm.mp hq) h
-    obtain ⟨β, hβ, hβb⟩ := exists_countable_bound (N := (N.extend _ hG).carrier)
+    obtain ⟨β, hβ, hβb⟩ := exists_countable_bound (M := (N.extend _ hG).carrier)
       (R := fun v γ ↦ ¬ ZFSet.pair (snd (apply r v)) (apply B γ) ∈ k) (trans h1 hα) hαc
       (.not (.mem' (.pair (defTerm_snd (defTerm_apply hrL (.var 0))) (defTerm_apply hB (.var 1)))
         (.const hk))) fun v h ↦ by
@@ -344,7 +344,7 @@ theorem Tame.hasFreeSequenceOver {N : CTM.{u}} (T : Tame N.carrier E Z k B)
           exact ⟨γ, hω.symm ▸ hγ, h⟩
     rw [hω] at hβ
     obtain ⟨p, hp, hmp, hβp, -⟩ := hdense hβ
-    obtain ⟨β', hβ', hβb'⟩ := exists_countable_bound (N := (N.extend _ hG).carrier)
+    obtain ⟨β', hβ', hβb'⟩ := exists_countable_bound (M := (N.extend _ hG).carrier)
       (R := fun v γ ↦ γ = ht (fst (apply r v))) (trans h1 hα) hαc
       (.eq' (.var 1) (defTerm_ht (defTerm_fst (defTerm_apply hrL (.var 0))))) fun v h ↦
         ⟨_, hω.symm ▸ hht (hgm.mp (hv h).1), rfl⟩

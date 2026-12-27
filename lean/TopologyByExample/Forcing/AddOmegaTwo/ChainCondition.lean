@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Closed
-public import TopologyByExample.Forcing.Cardinals.PowersUnderCH
 public import TopologyByExample.Forcing.Combinatorics.ClosingChain
 public import TopologyByExample.Forcing.Definability.PureToDefinable
 public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
@@ -78,7 +77,7 @@ theorem hasInjectionIn_smallSubsetsIn {κ X : ZFSet.{u}}
   have hFκ := hasInjectionIn_trans hF (TransitiveModel.funsIn_mem h1 hκM) hκM
     (hasInjectionIn_funsIn_of_codomain h1 hX hκM hXκ) hpow
   obtain ⟨R, hRM, hFn, hDom, hApp⟩ := mkFuncIn_mem hF
-    (fun f hf => ran_mem (TransitiveModel.trans hF hf)) definable2_rangeMap
+    (fun f hf => ran_mem (TransitiveModel.trans hF hf)) (by zfdef)
   have hSurj : HasSurjectionIn M (TransitiveModel.funsIn M (aleph1In M) X) (ran R) := by
     rw [← hDom]
     refine ⟨R, hRM, hFn.isFunc_dom_ran, fun S hS => ?_⟩

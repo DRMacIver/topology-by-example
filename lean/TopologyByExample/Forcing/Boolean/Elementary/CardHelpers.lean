@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 
 Shared, model-independent helpers for finite sets, `ω`, and binary Souslin trees:
 - `mem_list_foldr_insert`, `list_foldr_insert_mem`, `list_foldr_insert_mem_space`,
-- `isCardinalIn_omega`,
 - `finite_hasInjectionIn_aleph1`,
 - `souslin_tree_size_aleph1`.
 
@@ -59,27 +58,6 @@ theorem list_foldr_insert_mem_space {V : Set ZFSet.{u}} [TransitiveModel V]
   | cons a l ih =>
     change insert a (l.foldr insert (∅ : ZFSet.{u})) ∈ HThetaSpace V θ
     exact hθ.insert (hl a (by simp)) (ih fun x hx ↦ hl x (List.mem_cons_of_mem a hx))
-
-/-- `ω` is a cardinal in every transitive model `V`. -/
-@[nolint unusedArguments]
-theorem isCardinalIn_omega {V : Set ZFSet.{u}} [TransitiveModel V] :
-    IsCardinalIn V ZFSet.omega.{u} :=
-  ⟨isOrdinal_omega, fun α hα ⟨f, _, hinj⟩ ↦ by
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hα
-    have hmap : ∀ i : Fin (n + 1), ∃ j : Fin n, ZFSet.pair (zfNat i.val) (zfNat j.val) ∈ f :=
-      fun i ↦ by
-        obtain ⟨y, hy, _⟩ := hinj.1.2 (zfNat i.val) (zfNat_mem_omega i.val)
-        have hy2 := (ZFSet.pair_mem_prod.mp (hinj.1.1 hy)).2
-        obtain ⟨j, rfl⟩ := mem_omega_iff.mp
-          (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hy2)
-        exact ⟨⟨j, zfNat_mem_iff.mp hy2⟩, hy⟩
-    have hfinj : Function.Injective fun i : Fin (n + 1) ↦ (hmap i).choose := fun i₁ i₂ he ↦
-      Fin.ext (zfNat_injective (hinj.2 _ (zfNat_mem_omega i₁.val) _ (zfNat_mem_omega i₂.val)
-        (zfNat (hmap i₁).choose.val) (zfNat_mem_iff.mpr (hmap i₁).choose.isLt)
-        (hmap i₁).choose_spec
-        (congrArg (fun k : Fin n ↦ zfNat k.val) he ▸ (hmap i₂).choose_spec)))
-    have hle := Fintype.card_le_of_injective _ hfinj
-    simp at hle⟩
 
 /-- Every externally finite set `s ∈ V` is countable in `V`. -/
 theorem finite_isCountableIn {V : Set ZFSet.{u}} [TransitiveModel V]

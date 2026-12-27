@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Easton.Clique
-public import TopologyByExample.Forcing.Cichon.Easton.Chain
+public import TopologyByExample.Forcing.Preservation.CCC
+public import TopologyByExample.Forcing.Preservation.Closed
 
 /-!
 # Stabilizing a monotone family of antichains

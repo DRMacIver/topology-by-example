@@ -100,7 +100,7 @@ theorem exists_ctm_singular_gap (k n : ℕ) (M : CTM.{u}) (hch : CHIn M.carrier)
   have hpN : CountablePowerIn N.carrier n := hp.preserve
     (subset_genericExtension P hG.one_mem)
     (aleph2CC_and_countablyClosed_preserves_alephOmega M P hcl hcc hG)
-    (aleph2CC_and_countablyClosed_preserves_cardSuccIn M P hcl hcc hG)
+    (aleph2CC_preserves_cardSuccIn_ge_aleph1 M P hcc hG)
   have hchN : CHIn N.carrier := countablyClosed_preserves_chIn M P hcl hG hch
   have hα := alephNatIn_mem (M := N.carrier) (k + 1)
   let Q := cohenPoset N.carrier (alephNatIn N.carrier (k + 1)) hα

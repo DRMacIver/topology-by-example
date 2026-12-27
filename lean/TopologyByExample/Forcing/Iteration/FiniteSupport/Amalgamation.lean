@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Combinatorics.DeltaSystemFunction
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Stage
 public import TopologyByExample.Forcing.Preservation.ProductCCC
 import TopologyByExample.Forcing.Definability.Choice

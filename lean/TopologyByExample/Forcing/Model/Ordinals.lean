@@ -42,6 +42,13 @@ theorem succ_ordinal_mem {M : Set ZFSet.{u}} [TransitiveModel M] {α : ZFSet.{u}
     insert α α ∈ M :=
   TransitiveModel.insert_mem hα hα
 
+/-- A nonzero ordinal contains `0`. -/
+theorem empty_mem_of_isOrdinal {α : ZFSet.{u}} (h : ZFSet.IsOrdinal α) (hne : α ≠ ∅) : ∅ ∈ α := by
+  obtain ⟨β, hβ, hm⟩ := ZFSet.regularity α hne
+  convert hβ
+  refine ((ZFSet.eq_empty β).mpr fun x hx ↦ ZFSet.notMem_empty x (hm ▸ ?_)).symm
+  exact ZFSet.mem_inter.mpr ⟨h.isTransitive _ hβ hx, hx⟩
+
 /-! ### Successors -/
 
 /-- Von Neumann ordinal successor `x + 1 = insert x x`. -/

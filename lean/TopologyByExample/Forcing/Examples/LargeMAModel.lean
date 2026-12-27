@@ -156,8 +156,9 @@ theorem lma_hasInjectionIn_funsIn_omega_of_gch (hGCH : GCHIn M) :
     HasInjectionIn M (TransitiveModel.funsIn M ZFSet.omega.{u} (lmaLambda M)) (lmaLambda M) :=
   hasInjectionIn_trans (TransitiveModel.funsIn_mem TransitiveModel.omega_mem lmaLambda_mem)
     (TransitiveModel.funsIn_mem aleph1In_mem lmaLambda_mem) lmaLambda_mem
-    (hasInjectionIn_funsIn_omega_to_aleph1 lmaLambda_mem
-      (omega_subset_lmaLambda (zfNat_mem_omega 0)))
+    (hasInjectionIn_funsIn_of_domain_inj TransitiveModel.omega_mem aleph1In_mem lmaLambda_mem
+      (omega_subset_lmaLambda (zfNat_mem_omega 0))
+      (hasInjectionIn_of_subset TransitiveModel.omega_mem omega_subset_aleph1In))
     (lma_hasInjectionIn_funsIn_aleph1_of_gch hGCH)
 
 theorem lma_hasInjectionIn_fsDomain :

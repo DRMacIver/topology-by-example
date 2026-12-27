@@ -63,7 +63,7 @@ def Effect (V : Set ZFSet.{u}) [TransitiveModel V] (h x : ZFSet.{u}) :=
 theorem stationary_test (ht : Term t) :
     Uniform fun V _ ρ ↦ IsStationaryIn V (t V ρ) := by
   apply ht.bind (P := fun V _ ρ ↦ IsStationaryIn V (ρ 0))
-  unfold IsStationaryIn IsClubIn
+  unfold IsStationaryIn IsStationaryInAt IsClubIn IsClubInAt
   udef
 
 /-- Uniformity of the positive alternative. -/

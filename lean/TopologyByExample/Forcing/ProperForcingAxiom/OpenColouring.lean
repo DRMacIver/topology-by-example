@@ -12,7 +12,6 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 public import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
 public import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 public import TopologyByExample.Forcing.Submodels.FiniteCharacter
-import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.Combinatorics.Club
 import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.PartitionForcing.Definability

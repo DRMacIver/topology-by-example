@@ -307,4 +307,14 @@ theorem isFunction_wfRecGraph (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (x : Z
      obtain ⟨_, _, hp2⟩ := mem_wfRecGraph.mp h2; obtain ⟨hEq, rfl⟩ := ZFSet.pair_inj.mp hp2
      exact congrArg (wfRec G) hEq⟩
 
+/-- `wfRecGraph G x` is the function with domain `x` and with the values `wfRec G y`. -/
+theorem wfRecGraph_props (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (x : ZFSet.{u}) :
+    IsFunction (wfRecGraph G x) ∧ dom (wfRecGraph G x) = x ∧
+      ∀ y ∈ x, apply (wfRecGraph G x) y = wfRec G y := by
+  refine ⟨isFunction_wfRecGraph G x, ZFSet.ext fun y ↦ ?_, fun y hy ↦ apply_eq_of_mem
+    (isFunction_wfRecGraph G x) (mem_wfRecGraph.mpr ⟨y, hy, rfl⟩)⟩
+  rw [mem_dom]
+  exact ⟨fun ⟨z, h⟩ ↦ let ⟨y', hy, he⟩ := mem_wfRecGraph.mp h; (ZFSet.pair_inj.mp he).1 ▸ hy,
+    fun hy ↦ ⟨_, mem_wfRecGraph.mpr ⟨y, hy, rfl⟩⟩⟩
+
 end TopologyByExample.Forcing

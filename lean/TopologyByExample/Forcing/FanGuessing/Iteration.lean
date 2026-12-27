@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 
 /-!
 # The fan guessing principle after an iteration
@@ -268,7 +267,7 @@ theorem fanGuessingIn_iteration (hG : IsGeneric (full S) G) (hAll : AllPic S)
       rw [h1] at hξ ⊢
       obtain ⟨η, hη, -⟩ := hgf.2 ξ hξ
       exact ⟨η, (ZFSet.pair_mem_prod.mp (hgf.1 hη)).2, hη⟩
-  unfold IsClubIn at hEc
+  unfold IsClubIn IsClubInAt at hEc
   rw [h1] at hEc
   obtain ⟨δ, hδE, -, ζ, hζ, hK⟩ := hpred f hf x hx E hE hEc
   have hδ := hEc.1 hδE

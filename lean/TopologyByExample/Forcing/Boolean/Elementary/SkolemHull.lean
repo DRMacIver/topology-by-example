@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 public import TopologyByExample.Forcing.Submodels.SkolemHull
 import TopologyByExample.Forcing.FormulaMeta.Tactic
 

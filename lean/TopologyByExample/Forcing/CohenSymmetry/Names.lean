@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Closed
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.Preservation.Antichains
 import TopologyByExample.Forcing.HighSplitting.Support
 
 /-!

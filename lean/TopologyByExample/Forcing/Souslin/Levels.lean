@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.Souslin.Antichains
 import TopologyByExample.Forcing.Proper.CountableWitnesses
 
@@ -28,26 +29,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {S I x₀ : ZFSet.{u}}
-
-/-- Countably many countable ordinals with definable properties can be chosen below one
-countable ordinal. -/
-theorem exists_countable_bound (hI : I ∈ N) (hc : IsCountableIn N I)
-    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
-    (h : ∀ i ∈ I, ∃ γ ∈ aleph1In N, R i γ) :
-    ∃ α ∈ aleph1In N, ∀ i ∈ I, ∃ γ ∈ α, R i γ := by
-  have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  obtain ⟨f, hf, hfun, hfs⟩ := exists_selector_of_definable hI aleph1In_mem hR h
-  have hi := isFunction_of_isFunc hfun
-  have hs : ran f ⊆ aleph1In N := fun y hy ↦ by
-    obtain ⟨x, hx⟩ := mem_ran.mp hy
-    exact (ZFSet.pair_mem_prod.mp (hfun.1 hx)).2
-  obtain ⟨α, hα, hb⟩ := exists_bound_lt_of_regular aleph1In_mem
-    (isRegularCardinalIn_cardSuccIn hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)).1
-    omega_mem_aleph1In (ran_mem hf) hs ⟨_, omega_mem_aleph1In,
-      countable_ran_of_isFunction hf hi ((dom_eq_of_isFunc hfun).symm ▸ hc)⟩
-  refine ⟨α, hα, fun i hiI ↦ ?_⟩
-  have hp := pair_apply_mem hi ((dom_eq_of_isFunc hfun).symm ▸ hiI)
-  exact ⟨_, hb _ (mem_ran.mpr ⟨_, hp⟩), hfs i hiI⟩
 
 theorem IsBinarySouslinTreeIn.isOrdinal_dom (hT : IsBinarySouslinTreeIn N S) {x : ZFSet.{u}}
     (hx : x ∈ S) : dom x ∈ aleph1In N := by

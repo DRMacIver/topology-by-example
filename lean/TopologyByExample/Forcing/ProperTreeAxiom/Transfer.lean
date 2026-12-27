@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperTreeAxiom.Names
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 
 /-!
 # Kept properties in ultrapowers

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.PartialFunctions
 public import TopologyByExample.Forcing.Model.Countable
-public import TopologyByExample.Forcing.Preservation.CountablyClosed
+public import TopologyByExample.Forcing.Preservation.Closed
 
 /-!
 # Forcing the continuum hypothesis

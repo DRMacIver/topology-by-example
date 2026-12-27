@@ -12,7 +12,6 @@ public import TopologyByExample.Forcing.MartinAxiom.Definitions
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.Cardinals.CountableUnions
 import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability

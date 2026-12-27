@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Certificates.Sentence
 public import TopologyByExample.Forcing.Definability.Uniform
 public import TopologyByExample.Forcing.Principles.SparseAgreement

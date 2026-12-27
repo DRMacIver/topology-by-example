@@ -76,7 +76,7 @@ theorem clubsIn_mem : clubsIn M ∈ M := by
   have hD1 := hRaw.toDefinable1 (M := M) [aleph1In M] (fun z hz => by
     simp only [List.mem_singleton] at hz; exact hz ▸ h1M)
   exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, IsClubIn])
+    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, IsClubIn, IsClubInAt])
     (TransitiveModel.powersetIn_mem h1M)
 
 /-- Index set `Clubs(M) × ω` for the finite-support NSV product. -/

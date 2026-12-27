@@ -80,7 +80,7 @@ theorem keeps_of_linked (h : IsApprox N J O C L R) (ht : IsTight N J O L R) (hc 
       | exact fun ⟨o, ho, h3⟩ ↦ by
           obtain ⟨ho, ξ, hξ, h1, h2⟩ := ZFSet.mem_sep.mp ho
           exact ⟨o, ho, ξ, hξ, h1, h2, h3⟩
-  obtain ⟨β, hβ, hb⟩ := exists_countable_bound (N := N) omega_mem isCountableIn_omega hQ
+  obtain ⟨β, hβ, hb⟩ := exists_countable_bound (M := N) omega_mem isCountableIn_omega hQ
     fun n hn ↦ by
       obtain ⟨β, hβ, hg⟩ := ht (E n) (hE hn) ZFSet.sep_subset
       exact ⟨β, hβ, hQg.mpr hg⟩

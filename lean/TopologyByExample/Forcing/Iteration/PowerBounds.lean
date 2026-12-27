@@ -12,7 +12,6 @@ public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 public import TopologyByExample.Forcing.MartinAxiom.Towers
 public import TopologyByExample.Forcing.MartinAxiom.Unions
-import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.Combinatorics.AxiomsCardinal
 import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 import TopologyByExample.Forcing.Proper.AlephTwoChain

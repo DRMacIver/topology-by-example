@@ -60,7 +60,7 @@ theorem SuccessorBase.of_ccc {M : CTM.{u}} (hM : GCHIn M.carrier) (P : ForcingPo
   obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans (funsIn_mem h2 hA) (funsIn_mem h2 h2) aleph3In_mem
     (hasInjectionIn_funsIn_of_codomain h2 hA h2
       (hasInjectionIn_antichains_of_ccc_aleph2_gch P hccc hP hM))
-    (hasInjectionIn_funsIn_aleph2_aleph2_aleph3_of_gch hM)
+    (hasInjectionIn_funsIn_aleph2_aleph2_of_gch hM)
   have e2 : aleph2In (M.extend P hG).carrier = aleph2In M.carrier := ccc_aleph2In_eq M P hccc hG
   have e3 : aleph3In (M.extend P hG).carrier = aleph3In M.carrier :=
     ccc_alephNatIn_eq M P hccc hG 3

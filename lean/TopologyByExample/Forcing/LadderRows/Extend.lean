@@ -9,7 +9,7 @@ public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Order.Interval.Set.Defs
-public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
+public import TopologyByExample.Forcing.Cardinals.Unions
 public import TopologyByExample.Forcing.LadderRows.Cells
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 

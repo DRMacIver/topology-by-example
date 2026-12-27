@@ -10,7 +10,6 @@ public import Mathlib.Data.Rat.Floor
 public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.TreePoset.Model
 public import TopologyByExample.Forcing.TreePoset.Promise
-import TopologyByExample.Forcing.Cardinals.PowersUnderCH
 import TopologyByExample.Forcing.Combinatorics.ClosingChain
 import TopologyByExample.Forcing.Definability.PureToDefinable
 import TopologyByExample.Forcing.Iteration.CS.Aleph2CC

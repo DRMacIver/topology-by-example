@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.PowerFunction.PeakFirst
 public import TopologyByExample.Forcing.PowerFunction.PowerAleph1
+public import TopologyByExample.Forcing.Preservation.Cardinals
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Raising the power of `ℵ₁`
@@ -140,9 +141,9 @@ theorem exists_ctm_peak_second_from (M : CTM.{u}) (hCH : CHIn M.carrier)
         (mem_cardSuccIn_of_isOrdinal hA isOrdinal_alephOmegaIn)
         (alephNatIn_subset_alephOmegaIn 1 hx)
     rw [aleph2CC_and_countablyClosed_preserves_alephOmega M P hClosed hcc hG,
-      aleph2CC_and_countablyClosed_preserves_cardSuccIn M P hClosed hcc hG hA
+      aleph2CC_preserves_cardSuccIn_ge_aleph1 M P hcc hG hA
         isCardinalIn_alephOmegaIn (alephNatIn_subset_alephOmegaIn 1),
-      aleph2CC_and_countablyClosed_preserves_cardSuccIn M P hClosed hcc hG (cardSuccIn_mem hA)
+      aleph2CC_preserves_cardSuccIn_ge_aleph1 M P hcc hG (cardSuccIn_mem hA)
         (isCardinalIn_cardSuccIn hA) hd]
     exact hasInjectionIn_trans (hMN (cardSuccIn_mem (cardSuccIn_mem hA))) (hMN hκ)
       (TransitiveModel.powersetIn_mem aleph1In_mem) (hi.in_larger_model hMN) hLower

@@ -25,7 +25,6 @@ public import TopologyByExample.Forcing.LeftSeparated.Poset
 public import TopologyByExample.Forcing.LeftSeparated.Principles
 public import TopologyByExample.Forcing.LeftSeparated.Reflection
 public import TopologyByExample.Forcing.LeftSeparated.Sentences
-public import TopologyByExample.Forcing.Preservation.GCHAleph2CC
 
 /-!
 # A chain meeting ω₂ many dense requirements

@@ -93,7 +93,7 @@ private theorem exists_level_all {Q : ForcingPoset M.carrier}
   have hEm := hE.mem
   have hrV := trans hC hr
   have hfr := definable_free S.meme
-  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (N := M.carrier) hω isCountableIn_omega
+  obtain ⟨γ, hγ, hb⟩ := exists_countable_bound (M := M.carrier) hω isCountableIn_omega
     (R := fun K γ ↦ ∀ y ∈ T, γ ⊆ dom y → PutsNode (Cnd M.carrier B A e Y) e E r y K)
     (by unfold PutsNode Keeps Total; zfdef [hfr]) fun K hK ↦ by
       obtain ⟨K, rfl⟩ := mem_omega_iff.mp hK

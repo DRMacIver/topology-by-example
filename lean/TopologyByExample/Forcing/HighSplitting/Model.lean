@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.HighSplitting.CohenLabels
 public import TopologyByExample.Forcing.HighSplitting.Colors
 public import TopologyByExample.Forcing.HighSplitting.Levels
-public import TopologyByExample.Forcing.Preservation.CCCAlephs
+public import TopologyByExample.Forcing.Preservation.Cardinals
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
