@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.NarrowColumns.ChainCondition
 public import TopologyByExample.Forcing.NarrowColumns.Iterations
 public import TopologyByExample.Forcing.LongMixedTower.WideQSet
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Layer015
 

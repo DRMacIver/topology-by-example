@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Tall.Book
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 
 /-!

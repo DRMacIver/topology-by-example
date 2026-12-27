@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PaddedMartin.Book
+import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Tall.Transfer
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
