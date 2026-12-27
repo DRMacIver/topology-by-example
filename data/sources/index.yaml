@@ -1878,6 +1878,19 @@
     be sober"); published as J. London Math. Soc. 113(6) (2026), e70606.
     Used in TBE-OP-0221 and TBE-OP-1415.
 
+- id: aviles-finite-sets
+  kind: reference
+  authors: [Antonio Avilés]
+  title: Countable products of spaces of finite sets
+  year: 2005
+  journal: Fundamenta Mathematicae
+  volume: '186'
+  pages: 147–159
+  url: https://arxiv.org/abs/0903.0068v1
+  notes: >-
+    The manuscript posted in 2009 defines the spaces on p. 1 and
+    treats finite and countable products in Section 2.
+
 - id: aviles-krupski-2026-metrizably-fibered
   kind: reference
   authors: [Antonio Avilés, Mikołaj Krupski]
