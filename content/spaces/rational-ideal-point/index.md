@@ -25,8 +25,8 @@ references:
 Use the [ideal point construction](../../families/ideal-point-spaces/index.md)
 on $D=\mathbb Q$. A set of labels is small when its closure
 in the usual rational line has empty interior. In the resulting
-space every rational is isolated. At the new point we may omit
-any ordinary nowhere dense set.
+space every rational is isolated. A neighbourhood of the new point
+may omit any ordinary nowhere dense set.
 
 ## Description
 

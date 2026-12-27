@@ -13,8 +13,7 @@ public import Mathlib.Topology.Order
 # Ideals of countable subsets as spaces of characteristic functions
 
 Lindelöfness in the binary cube reduces a family of finite avoidance
-tests to countably many coordinates. This observation will permit
-simultaneous changes of the target space and the number of factors.
+tests to countably many coordinates.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
