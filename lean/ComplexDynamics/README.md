@@ -139,3 +139,13 @@ AI model) working under the direction of David R. MacIver. Existing
 author and licence notices are retained. The cited checks of the
 mathematics in this repository concern the Lean statements. They do not
 certify every informal argument in the papers or the audit.
+
+The source papers are 2026 preprints. Kurik's formalisation record and the
+audit report no review by a human expert and no contact with the author of
+the papers.
+
+Some docstrings in [MLC](MLC/) keep upstream labels such as "OPEN INPUT",
+"OPEN TARGET" and "ACCEPTED". They describe earlier stages of that project.
+The final theorems have no such hypotheses. References there to
+`notes-review/`, `ACCEPTED.md` and `CHANGES.md` are to files upstream that
+are not included here.

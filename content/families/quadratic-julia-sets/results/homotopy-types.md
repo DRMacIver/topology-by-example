@@ -16,7 +16,7 @@ A dendrite is [contractible](../../../theorems/no-circle-contraction.md).
 A locally connected Julia set with nonempty filled interior contains a
 circle, by the [Jordan domain theorem](../../../theorems/full-interior-jordan-domains.md).
 This circle is a [retract](../../../theorems/circle-extension-dimension-one.md)
-since the Julia set is metrisable of [dimension at most one](../values/dim-at-most-one.md).
+since the Julia set is metrizable of [dimension at most one](../values/dim-at-most-one.md).
 A circle is [noncontractible](../../../spaces/circle/contractible.md).
 So the contractible cases are [precisely the dendrites](dendrite.md).
 They all have the homotopy type of a point.

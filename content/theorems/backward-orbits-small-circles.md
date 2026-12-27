@@ -7,7 +7,7 @@ lean: TopologyByExample.circleAccumulation_eq_univ_of_backwardSaturation
 ---
 ## Statement
 
-Let $f:X\to X$ be continuous and open with finite fibres on a metrisable
+Let $f:X\to X$ be continuous and open with finite fibres on a metrizable
 space. Let $K\subseteq X$ be compact, $f^{-1}(K)=K$, and suppose the
 full backward orbit of every point of $K$ is dense in $K$. If one point
 of $K$ has an embedded circle in each of its relative neighbourhoods,

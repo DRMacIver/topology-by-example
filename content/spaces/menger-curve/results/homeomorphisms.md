@@ -11,7 +11,7 @@ topology is totally separated.
 
 ## Proof
 
-The curve is [metrisable](../metrizable.md) and of
+The curve is [metrizable](../metrizable.md) and of
 [dimension at most one](../dim-at-most-one.md). Since every nonempty
 open set [contains a circle](circles.md), the
 [small circles criterion](../../../theorems/small-circles-homeomorphisms.md)

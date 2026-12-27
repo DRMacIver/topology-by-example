@@ -7,7 +7,7 @@ lean: TopologyByExample.mem_circleAccumulation_of_open_closed
 ---
 ## Statement
 
-Suppose $X$ is metrisable, $Y$ Hausdorff and $f:X\to Y$ continuous,
+Suppose $X$ is metrizable, $Y$ Hausdorff and $f:X\to Y$ continuous,
 open and closed with finite fibres. If every neighbourhood of $f(x)$
 contains an embedded circle, then so does every neighbourhood of $x$.
 

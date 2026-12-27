@@ -12,5 +12,5 @@ totally separated.
 ## Proof
 
 Apply the [small circles criterion](../../../theorems/small-circles-homeomorphisms.md).
-The boundary is metrisable and of [dimension at most one](../dim-at-most-one.md),
+The boundary is metrizable and of [dimension at most one](../dim-at-most-one.md),
 and [embedded circles](small-circles.md) occur in every nonempty open set. $\blacksquare$

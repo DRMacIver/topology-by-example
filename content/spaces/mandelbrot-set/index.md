@@ -10,6 +10,7 @@ lean:
 forms:
   subject: the Mandelbrot set
 references:
+  - {source: jaswal-mandelbrot-locally-connected, locator: 'whole preprint', note: 'Preprint with the original argument for local connectivity; not checked directly'}
   - {source: mlc-audit, locator: 'F 1.1 and F 4.3', note: 'The case division for local connectivity in the audit of Manvir Jaswal’s papers'}
   - {source: kurik-mandelbrot, locator: 'Main, Shrink, LyTop2 and BdE', note: 'Tuning estimates, puzzle results and the wave argument for bounded satellite type'}
 ---

@@ -15,7 +15,7 @@ homeomorphism.
 Some point of $J_c$ has a circle in every neighbourhood, by the
 [circle-free neighbourhood criterion](../../../theorems/no-circle-nearby-semilocally-simple.md).
 By the [small circle dichotomy](small-circle-dichotomy.md) this holds
-at every point. Both Julia sets are metrisable and of
+at every point. Both Julia sets are metrizable and of
 [dimension at most one](../values/dim-at-most-one.md).
 The equivalence therefore [restricts to a homeomorphism](../../../theorems/small-circles-homotopy-equivalences.md)
 of the points with arbitrarily small circles. In particular there is

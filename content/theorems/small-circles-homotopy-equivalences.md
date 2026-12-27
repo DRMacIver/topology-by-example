@@ -21,7 +21,7 @@ Likewise $fg$ fixes $W(Y)$ pointwise.
 
 Suppose $x\in W(X)$ and $V$ is a neighbourhood of $f(x)$ containing no
 embedded circle. Pick an embedded circle $e:S^1\to f^{-1}(V)$.
-The image of $fe$ is compact, connected, metrisable and
+The image of $fe$ is compact, connected, metrizable and
 [locally connected](compact-locally-connected-image.md), as a Hausdorff
 continuous image of a circle. It is
 [locally path connected](completely-metrizable-locally-connected-implies-locally-path-connected.md)

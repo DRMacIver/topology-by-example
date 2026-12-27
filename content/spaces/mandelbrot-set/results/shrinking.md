@@ -4,6 +4,9 @@ status: lean
 lean: TopologyByExample.tendsto_diam_mandelbrot_copies
 order: 4
 references:
+  - {source: jaswal-mandelbrot-locally-connected, locator: 'whole preprint', note: 'Preprint with the original argument for local connectivity; not checked directly'}
+  - {source: jaswal-primitive-copies, locator: 'whole preprint', note: 'Preprint with the primitive copy estimates; not checked directly'}
+  - {source: jaswal-satellite-parameters, locator: 'whole preprint', note: 'Preprint with the satellite estimates; not checked directly'}
   - {source: mlc-audit, locator: 'F 1.1 and F 4.3', note: 'The case division for local connectivity in the audit of Manvir Jaswal’s papers'}
   - {source: kurik-mandelbrot, locator: 'Main, Shrink, LyTop2 and BdE', note: 'Tuning estimates, puzzle results and the wave argument for bounded satellite type'}
 ---
@@ -18,6 +21,10 @@ $$
 satisfy $\operatorname{diam} M_n\to0$.
 
 ## Proof
+
+The proof takes three analytic results as given, namely the primitive copy estimate,
+the satellite estimates and the rigidity of satellite towers of bounded type. It shows
+how they combine.
 
 The sets $M_n$ are nonempty, compact and nested. It suffices to find arbitrarily small
 members, or equivalently to prove that the intersection has at most one point. Indeed, if

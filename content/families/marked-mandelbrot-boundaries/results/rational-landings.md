@@ -6,8 +6,9 @@ order: 8
 ---
 ## Statement
 
-For a fixed mark, the parameters giving an eventual repelling return
-of period dividing two form a space homeomorphic to $\mathbb Q$.
+For a fixed mark $z$, the parameters $c$ for which the orbit of $z$ under $f_c$
+eventually lands on a repelling cycle of period one or two form a space
+homeomorphic to $\mathbb Q$.
 
 ## Proof
 

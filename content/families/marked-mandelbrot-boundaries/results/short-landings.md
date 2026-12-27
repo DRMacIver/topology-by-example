@@ -1,5 +1,5 @@
 ---
-name: 'A countable dense set of repelling landings'
+name: 'Repelling landings are dense in the marked boundary'
 status: lean
 lean: TopologyByExample.closure_quadraticShortLanding
 order: 6

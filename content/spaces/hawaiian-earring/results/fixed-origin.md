@@ -10,7 +10,7 @@ If $f:E\to E$ is homotopic to the identity, then $f(o)=o$.
 
 ## Proof
 
-The earring is [metrisable](../metrizable.md) and of
+The earring is [metrizable](../metrizable.md) and of
 [dimension at most one](../dim-at-most-one.md).
 Apply the [homotopy theorem for injections](../../../theorems/small-circles-homotopies.md)
 to the identity, using [arbitrarily small circles at the origin](wild-point.md). $\blacksquare$

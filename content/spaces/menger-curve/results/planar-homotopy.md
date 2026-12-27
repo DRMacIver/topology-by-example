@@ -13,7 +13,7 @@ homotopic to the identity of the Menger curve.
 ## Proof
 
 Every neighbourhood in the Menger curve [contains an embedded circle](circles.md).
-Since the curve is metrisable of [dimension at most one](../dim-at-most-one.md),
+Since the curve is metrizable of [dimension at most one](../dim-at-most-one.md),
 a map homotopic to the identity [fixes every point](../../../theorems/small-circles-homotopies.md).
 Thus $gf$ would be the identity, making $f$ injective. Composing with
 the given plane map contradicts [nonplanarity](nonplanar.md). $\blacksquare$

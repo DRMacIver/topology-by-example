@@ -1,5 +1,5 @@
 ---
-name: 'Which Julia sets embed in the line?'
+name: 'Julia sets that embed in the line'
 status: lean
 lean: TopologyByExample.embeddableInRealLine_juliaSet_iff
 order: 5

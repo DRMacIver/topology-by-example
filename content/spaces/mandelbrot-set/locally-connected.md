@@ -3,10 +3,15 @@ value: true
 status: lean
 lean: TopologyByExample.locallyConnectedSpace_mandelbrotSet
 references:
+  - {source: jaswal-mandelbrot-locally-connected, locator: 'whole preprint', note: 'Preprint with the original argument for local connectivity; not checked directly'}
   - {source: mlc-audit, locator: 'F 1.1 and F 4.3', note: 'The case division for local connectivity in the audit of Manvir Jaswal’s papers'}
   - {source: kurik-mandelbrot, locator: 'Main, Shrink, LyTop2 and BdE', note: 'Tuning estimates, puzzle results and the wave argument for bounded satellite type'}
 ---
 ## Proof
+
+The proof uses two results on parameter puzzles without proving them here. These are
+the fibre theorem for nested copies and the theorem of Yoccoz on finitely
+renormalisable parameters.
 
 Work first with connected neighbourhoods that need not be open. It suffices to find
 arbitrarily small ones at every point. Indeed, every component of a relatively open set

@@ -4,6 +4,7 @@ status: lean
 lean: TopologyByExample.interior_mandelbrotSet_eq_quadraticAttractors
 order: 4
 references:
+  - {source: jaswal-mandelbrot-locally-connected, locator: 'whole preprint', note: 'Preprint with the original argument for local connectivity; not checked directly'}
   - {source: mlc-audit, locator: 'F 1.2–1.3 and later consequences', note: 'Density of hyperbolicity'}
   - {source: kurik-mandelbrot, locator: 'QchA, YzCp and PbTop', note: 'Multiplier charts, parameter puzzles and the tuning construction'}
 ---
@@ -12,6 +13,9 @@ references:
 $U$ is exactly the set of parameters for which $f_c$ has an attracting periodic orbit.
 
 ## Proof
+
+The proof takes as given the multiplier chart and multiplier boundary theorems, the
+parameter puzzle theorem and the untuning theorem.
 
 *From attraction to the interior.* The quadratic critical point is attracted to the
 attracting cycle. The cycle persists under perturbation, with a trapping neighbourhood

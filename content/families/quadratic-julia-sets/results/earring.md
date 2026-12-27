@@ -10,7 +10,7 @@ No quadratic Julia set is homotopy equivalent to the Hawaiian earring.
 
 ## Proof
 
-Both spaces are metrisable of dimension at most one, by the dimension
+Both spaces are metrizable of dimension at most one, by the dimension
 bounds for [Julia sets](../values/dim-at-most-one.md) and
 [the earring](../../../spaces/hawaiian-earring/dim-at-most-one.md).
 A homotopy equivalence would therefore induce a
