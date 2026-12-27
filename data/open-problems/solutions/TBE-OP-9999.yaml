@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.BlockFan.op9999
+points: 10
 notes: >-
   Use pairwise nonisomorphic reversed well-order blocks indexed by ℕ × ω₁.
   Each open meeting the apex chain contains a final rectangle of blocks. The
