@@ -18219,7 +18219,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 14, Problem 4.18, p. 643",
       "axioms_or_forcing_note": "Consistency question; in dimension 1 the long line is a ZFC T5 non-metrizable manifold, while in dimension >= 2 no ZFC example is known (consistent examples exist under CH / diamond).",
-      "status_notes": "Open as of 2026. Central problem in the theory of non-metrizable manifolds. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Alan Dow and Franklin D. Tall, Hereditarily normal manifolds of dimension > 1 may all be metrizable, arXiv:1607.04756 (v1 July 2016; PDF dated 24 Sep 2018), Theorems 1.1, 1.2, 1.4 and Section 4 (consistency of GA without large cardinals); full text audited; not yet formalised here.",
+      "status_notes": "Under CH the assertion fails even for a path-connected, hereditarily separable, perfectly normal surface. The counterexample is formalized here using the CH result of Rudin and Zenor as the target. The positive consistency direction asked in the source is reported by Alan Dow and Franklin D. Tall, Hereditarily normal manifolds of dimension > 1 may all be metrizable, arXiv:1607.04756, Theorems 1.1, 1.2, 1.4 and Section 4. That direction has not been formalized here.",
       "rank": 526,
       "id": "TBE-OP-0526"
     },
