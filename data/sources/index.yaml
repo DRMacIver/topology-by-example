@@ -1939,6 +1939,18 @@
     Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
     Locators refer to the linked manuscript.
 
+- id: tsaban-2026-d-space-v4
+  kind: reference
+  authors: [Boaz Tsaban]
+  title: A solution of the D-space problem
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.08039v4
+  notes: >-
+    Version 4, 15 December 2026. Sections 3–5 give the ranked construction
+    and its Boolean ring variant in ZFC, including their countable
+    powers. Section 7 gives covering and neighbourhood consequences.
+
 - id: tsaban-2026-d-space
   kind: reference
   authors: [Boaz Tsaban]
