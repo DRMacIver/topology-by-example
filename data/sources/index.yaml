@@ -2372,18 +2372,6 @@
   pages: 1–10
   doi: 10.82665/qagt.34.1_1
   notes: QAGT Part Q (Questions) article
-- id: vural-cardinal-point-countable-base
-  kind: reference
-  authors:
-  - Çetin Vural
-  title: Cardinal Extension of the Point-Countable Base Problem
-  year: 2004
-  journal: G.U. Journal of Science
-  volume: '17'
-  number: '2'
-  pages: 53–61
-  url: https://dergipark.org.tr/tr/download/article-file/83214
-
 - id: qagt-v35n1-p1-tkachuk
   kind: reference
   authors:
@@ -3046,6 +3034,18 @@
   notes: >-
     Preprint (arXiv:2605.11326). Proves in ZFC that adp = dp, adp₂ = ap,
     and q_{1Δ} = at = q₂, settling questions of Banakh and Bazylevych.
+- id: vural-cardinal-point-countable-base
+  kind: reference
+  authors:
+  - Çetin Vural
+  title: Cardinal Extension of the Point-Countable Base Problem
+  year: 2004
+  journal: G.U. Journal of Science
+  volume: '17'
+  number: '2'
+  pages: 53–61
+  url: https://dergipark.org.tr/tr/download/article-file/83214
+
 - id: vidnyanszky-2014
   kind: reference
   authors:
