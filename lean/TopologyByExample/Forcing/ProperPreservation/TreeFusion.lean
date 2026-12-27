@@ -45,9 +45,6 @@ class TreeFusion where
   /-- Every fusion refinement is a refinement. -/
   le {N : Set ZFSet.{u}} [TransitiveModel N] {n R T : ZFSet.{u}} :
     leAt N n R T → (poset N).Le R T
-  /-- A tree preserves each of its own levels. -/
-  refl {N : Set ZFSet.{u}} [TransitiveModel N] {n T : ZFSet.{u}} :
-    T ∈ (poset N).P → leAt N n T T
   /-- Absolute test for a fusion comparison on two conditions. -/
   test : (ℕ → ZFSet.{u}) → Prop
   /-- The test uses only bounded quantifiers. -/

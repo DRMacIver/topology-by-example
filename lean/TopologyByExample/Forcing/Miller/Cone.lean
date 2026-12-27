@@ -208,11 +208,6 @@ namespace MillerApprox
 /-- Agreement of the membership bits strictly below k. -/
 def Match (k z x : ZFSet.{u}) : Prop := ∀ j ∈ k, (j ∈ x ↔ j ∈ z)
 
-/-- A generic through c can realize the prescribed finite pattern. -/
-def Possible {M : Set ZFSet.{u}} [TransitiveModel M] (P : ForcingPoset M)
-    (x i z c : ZFSet.{u}) : Prop :=
-  ∃ G, IsGeneric P G ∧ c ∈ G ∧ Match i z (val G x)
-
 end MillerApprox
 
 /-! ### Uniform internal thresholds for a finite family of approximations

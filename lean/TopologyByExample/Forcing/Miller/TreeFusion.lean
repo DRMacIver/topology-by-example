@@ -27,7 +27,6 @@ namespace TopologyByExample.Forcing
   poset := millerPoset
   leAt := MillerLeAt
   le h := h.1
-  refl h := MillerLeAt.refl (mem_millerP.mp h)
   test ρ := ρ 0 ⊆ ρ 1 ∧ MillerKeepOn (ρ 2) (ρ 4) (ρ 0) (ρ 1)
   pure := (PureDelta0.subset 0 1).and (PureDelta0.millerKeep 2 4 0 1)
   test_iff hr ht :=

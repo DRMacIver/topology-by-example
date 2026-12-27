@@ -118,8 +118,6 @@ variable {R S T C V W k r s v w : ZFSet.{u}}
 
 theorem Route.start (p : Route C E R S) : R ∈ C := by cases p <;> assumption
 
-theorem Route.finish (p : Route C E R S) : S ∈ C := by induction p <;> assumption
-
 theorem Route.snoc_step (p : Route C E R S) (hk : k ∈ ZFSet.omega)
     (he : E S k V) (hv : V ∈ C) : Route C E R V := by
   induction p with

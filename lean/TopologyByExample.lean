@@ -2043,7 +2043,6 @@ public import TopologyByExample.Forcing.MeasuredQSet.Trivial
 public import TopologyByExample.Forcing.MeasuredTrees.Fusion
 public import TopologyByExample.Forcing.MeasuredTrees.Mass
 public import TopologyByExample.Forcing.MeasuredTrees.Section
-public import TopologyByExample.Forcing.Miller.Codes
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.Miller.Graft
 public import TopologyByExample.Forcing.Miller.Grouping

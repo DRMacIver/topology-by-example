@@ -29,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.NoNewReals
 
-open TransitiveModel CSIter PPointLimit
+open TransitiveModel PPointLimit
 open Reflection (graph_countable)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ κ X K N N' n a b η ξ : ZFSet.{u}}
