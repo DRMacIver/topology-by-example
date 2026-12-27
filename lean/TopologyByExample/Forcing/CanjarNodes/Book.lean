@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Book
 public import TopologyByExample.Forcing.CanjarNodes.Task
+public import TopologyByExample.Forcing.CanjarQSet.Book
 public import TopologyByExample.Forcing.PnRows.KindBook
 import TopologyByExample.Forcing.CanjarQSet.Coding
 import TopologyByExample.Forcing.PnRows.CentredStep
@@ -31,30 +32,6 @@ namespace TopologyByExample.Forcing.CanjarQSet
 
 open TransitiveModel PnRows CanjarIteration Runs
 open TopologyByExample.Forcing.CompactLSpaces
-
-/-- The smaller model supplies the labels. The larger one supplies both
-the increasing family and the ground nodes. -/
-structure Input (M₀ M : CTM.{u}) (d : EscapeData.{u}) (A : ZFSet.{u}) : Prop where
-  /-- Inclusion of the starting model. -/
-  sub : M₀.carrier ⊆ M.carrier
-  /-- The parameters are available before the iteration. -/
-  data : d.In M.carrier
-  /-- The family is indexed by the current `ω₁`. -/
-  index : d.W = aleph1In M.carrier
-  /-- Labels come from the starting model. -/
-  labels : d.Z = powersetIn M₀.carrier ZFSet.omega
-  /-- Finite subsets of `ω` from the starting model. -/
-  finite : d.F = b3FinSubsetsIn M₀.carrier ZFSet.omega
-  /-- The increasing family belongs to the larger model. -/
-  mem : A ∈ M.carrier
-  /-- Increasing modulo finite sets. -/
-  inc : Increasing (aleph1In M.carrier) A
-  /-- Each section is downward closed in the value. -/
-  down : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
-    ZFSet.pair ξ (ZFSet.pair n w) ∈ A
-  /-- Each section is monotone in the argument. -/
-  mono : ∀ ξ n k v, k ∈ ZFSet.omega → n ⊆ k → ZFSet.pair ξ (ZFSet.pair n v) ∈ A →
-    ZFSet.pair ξ (ZFSet.pair k v) ∈ A
 
 variable {M₀ M : CTM.{u}} {d : EscapeData.{u}} {A S : ZFSet.{u}}
 

@@ -583,7 +583,9 @@ public import TopologyByExample.Forcing.CanjarNodes.Task
 public import TopologyByExample.Forcing.CanjarNodes.Traces
 public import TopologyByExample.Forcing.CanjarNodes.Tree
 public import TopologyByExample.Forcing.CanjarNodes.Values
+public import TopologyByExample.Forcing.CanjarQSet.Book
 public import TopologyByExample.Forcing.CanjarQSet.Coding
+public import TopologyByExample.Forcing.CanjarQSet.Compatible
 public import TopologyByExample.Forcing.CanjarQSet.Ground
 public import TopologyByExample.Forcing.CanjarQSet.Iteration
 public import TopologyByExample.Forcing.CanjarQSet.Labelled
@@ -1248,8 +1250,6 @@ public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyInternal
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyNodes
 public import TopologyByExample.Forcing.ConvergenceRows.AvoidingReadings
-public import TopologyByExample.Forcing.ConvergenceRows.CompatibleIteration
-public import TopologyByExample.Forcing.ConvergenceRows.CompatibleStage
 public import TopologyByExample.Forcing.ConvergenceRows.MeasuredFamilies
 public import TopologyByExample.Forcing.ConvergenceRows.PartitionCoding
 public import TopologyByExample.Forcing.ConvergenceRows.SplittingSteps

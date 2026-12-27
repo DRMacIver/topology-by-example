@@ -39,42 +39,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
 
-/-- Linked relations are locally compatible. -/
-theorem Linked.exists_locallyCompatible {N : Set ZFSet.{u}} [TransitiveModel N]
-    {d : EscapeData.{u}} {R c e : ZFSet.{u}} (h : Linked d R c e) (hd : d.In N) (hc : c ∈ N)
-    (he : e ∈ N) (hF : IsCountableIn N d.F) : ∃ J ∈ N, ∃ V ∈ N, IsCountableIn N J ∧
-      LocallyCompatible d.W R J V := by
-  have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hdW := hd.W
-  have hdZ := hd.Z
-  have hdF := hd.F
-  have hJ := prod_mem hω hdF
-  let V := ZFSet.pairSep (fun ξ j ↦ ∃ n ∈ ZFSet.omega, ∃ O ∈ d.F, j = ZFSet.pair n O ∧
-    ZFSet.pair ξ n ∈ c ∧ ∃ z ∈ d.Z, ZFSet.pair ξ z ∈ e ∧ ∀ i ∈ O, i ∉ z) d.W
-      (ZFSet.prod ZFSet.omega d.F)
-  have hV {ξ n O : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair n O) ∈ V ↔
-      ξ ∈ d.W ∧ n ∈ ZFSet.omega ∧ O ∈ d.F ∧ ZFSet.pair ξ n ∈ c ∧
-        ∃ z ∈ d.Z, ZFSet.pair ξ z ∈ e ∧ Avoids O z := by
-    rw [ZFSet.mem_pairSep]
-    constructor
-    · rintro ⟨a, ha, j, -, hj, n', hn', O', hO', hj', h⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hj
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hj'
-      exact ⟨ha, hn', hO', h⟩
-    · rintro ⟨hξ, hn, hO, h⟩
-      exact ⟨ξ, hξ, _, ZFSet.pair_mem_prod.mpr ⟨hn, hO⟩, rfl, n, hn, O, hO, rfl, h⟩
-  refine ⟨_, hJ, V, pairSep_mem (by zfdef) hdW hJ,
-    isCountableIn_prod hω hdF isCountableIn_omega hF, fun ζ hζ η hη hζη ↦ ?_⟩
-  obtain ⟨n, hn, -⟩ := h.colour.2 η hη
-  obtain ⟨z, hz, -⟩ := h.label.2 η hη
-  have hn' := (ZFSet.pair_mem_prod.mp (h.colour.1 hn)).2
-  have hz' := (ZFSet.pair_mem_prod.mp (h.label.1 hz)).2
-  obtain ⟨O, hO, hOz, hcomp⟩ := h.compat ζ hζ η hη hζη n hn' hn z hz' hz
-  refine ⟨_, ZFSet.pair_mem_prod.mpr ⟨hn', hO⟩, hV.mpr ⟨hη, hn', hO, hn, z, hz', hz, hOz⟩,
-    fun ξ hξ hξV ↦ ?_⟩
-  obtain ⟨-, -, -, hξn, z', hz', hξz, hOz'⟩ := hV.mp hξV
-  exact hcomp ξ hξ hξn z' hz' hξz hOz'
-
 /-- The natural numbers inject into the pairs of a finite sequence and a finite set. -/
 theorem omega_injects_neighbourhoods {N : Set ZFSet.{u}} [TransitiveModel N] :
     HasInjectionIn N ZFSet.omega

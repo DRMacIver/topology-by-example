@@ -246,15 +246,13 @@ theorem Preserving.keep_order (hU : Preserving N (aleph1In N) B Z F S U)
     ζ, hζ, hsame hζe hθe hsubI, (hRiff hζe hηe).mpr ⟨fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
       fun x hx ↦ (ZFSet.mem_union.mp hx).imp_right (htA ·), hsubI'⟩⟩
 
-/-- An ultrafilter that keeps the family unbounded with labels gives a stage. -/
-theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) B Z F S U) (hch : CHIn N)
+/-- The order of pairs of a stem and a member of the ultrafilter is a stage. -/
+theorem Order.labelledStage {e R : ZFSet.{u}} (h : Order N S U e R)
+    (hU : Preserving N (aleph1In N) B Z F S U)
     (hinc : Increasing (aleph1In N) B) (hB : B ∈ N) (hZ : Z ∈ N) (hF : F ∈ N) (hS : S ∈ N)
     (hSc : IsCountableIn N S) (hSf : ∀ t, t ∈ S ↔ t ⊆ ZFSet.omega ∧ Set.Finite {x | x ∈ t}) :
-    ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧ LabelledStage N (aleph1In N)
+    LabelledStage N (aleph1In N)
       (ZFSet.prod (aleph1In N) (ZFSet.prod ZFSet.omega ZFSet.omega)) B Z F R := by
-  have hS0 : (∅ : ZFSet.{u}) ∈ S := (hSf ∅).mpr ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
-    Set.finite_empty.subset fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
-  obtain ⟨e, R, h⟩ := hU.exists_order hch hS hSc hS0
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
   have hωN : ZFSet.omega.{u} ∈ N := omega_mem
   have h1 : aleph1In N ∈ N := aleph1In_mem
@@ -278,7 +276,7 @@ theorem Preserving.exists_stage (hU : Preserving N (aleph1In N) B Z F S U) (hch 
   have huniq {ξ s A t A' : ZFSet.{u}} (h : ZFSet.pair ξ (ZFSet.pair s A) ∈ e)
       (h' : ZFSet.pair ξ (ZFSet.pair t A') ∈ e) : s = t ∧ A = A' :=
     ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h h')
-  refine ⟨R, hR, h.sub, ⟨hrefl, ?_, htrans, ?_, ?_, ?_, ?_⟩,
+  refine ⟨⟨hrefl, ?_, htrans, ?_, ?_, ?_, ?_⟩,
     hU.keep_order h hinc hB hZ hF hS hSc hSf⟩
   · rintro ξ hξ _ - rfl
     obtain ⟨s, hs, A, hA, h⟩ := hget ξ hξ

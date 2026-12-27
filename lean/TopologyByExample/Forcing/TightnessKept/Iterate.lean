@@ -89,6 +89,66 @@ private theorem inseparable_iff_catches {N : Set ZFSet.{u}} [TransitiveModel N] 
     obtain ⟨ξ, hξ, hnξ⟩ := hcov n hne
     exact hC n hn hln hnY ((ZFSet.mem_sep.mp hξ).2 n hn hkn hnξ)
 
+/-- Linked relations are locally compatible. -/
+theorem Linked.exists_locallyCompatible {N : Set ZFSet.{u}} [TransitiveModel N]
+    {d : EscapeData.{u}} {R c e : ZFSet.{u}} (h : Linked d R c e) (hd : d.In N) (hc : c ∈ N)
+    (he : e ∈ N) (hF : IsCountableIn N d.F) : ∃ J ∈ N, ∃ V ∈ N, IsCountableIn N J ∧
+      LocallyCompatible d.W R J V := by
+  have hω : ZFSet.omega.{u} ∈ N := omega_mem
+  have hdW := hd.W
+  have hdZ := hd.Z
+  have hdF := hd.F
+  have hJ := prod_mem hω hdF
+  let V := ZFSet.pairSep (fun ξ j ↦ ∃ n ∈ ZFSet.omega, ∃ O ∈ d.F, j = ZFSet.pair n O ∧
+    ZFSet.pair ξ n ∈ c ∧ ∃ z ∈ d.Z, ZFSet.pair ξ z ∈ e ∧ ∀ i ∈ O, i ∉ z) d.W
+      (ZFSet.prod ZFSet.omega d.F)
+  have hV {ξ n O : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair n O) ∈ V ↔
+      ξ ∈ d.W ∧ n ∈ ZFSet.omega ∧ O ∈ d.F ∧ ZFSet.pair ξ n ∈ c ∧
+        ∃ z ∈ d.Z, ZFSet.pair ξ z ∈ e ∧ Avoids O z := by
+    rw [ZFSet.mem_pairSep]
+    constructor
+    · rintro ⟨a, ha, j, -, hj, n', hn', O', hO', hj', h⟩
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hj
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hj'
+      exact ⟨ha, hn', hO', h⟩
+    · rintro ⟨hξ, hn, hO, h⟩
+      exact ⟨ξ, hξ, _, ZFSet.pair_mem_prod.mpr ⟨hn, hO⟩, rfl, n, hn, O, hO, rfl, h⟩
+  refine ⟨_, hJ, V, pairSep_mem (by zfdef) hdW hJ,
+    isCountableIn_prod hω hdF isCountableIn_omega hF, fun ζ hζ η hη hζη ↦ ?_⟩
+  obtain ⟨n, hn, -⟩ := h.colour.2 η hη
+  obtain ⟨z, hz, -⟩ := h.label.2 η hη
+  have hn' := (ZFSet.pair_mem_prod.mp (h.colour.1 hn)).2
+  have hz' := (ZFSet.pair_mem_prod.mp (h.label.1 hz)).2
+  obtain ⟨O, hO, hOz, hcomp⟩ := h.compat ζ hζ η hη hζη n hn' hn z hz' hz
+  refine ⟨_, ZFSet.pair_mem_prod.mpr ⟨hn', hO⟩, hV.mpr ⟨hη, hn', hO, hn, z, hz', hz, hOz⟩,
+    fun ξ hξ hξV ↦ ?_⟩
+  obtain ⟨-, -, -, hξn, z', hz', hξz, hOz'⟩ := hV.mp hξV
+  exact hcomp ξ hξ hξn z' hz' hξz hOz'
+
+/-- The natural numbers inject into the pairs of a pair of natural numbers and a member of a
+nonempty set. -/
+theorem omega_injects_labelled {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet.{u}}
+    (hF : F ∈ N) (h0 : ∅ ∈ F) : HasInjectionIn N ZFSet.omega
+      (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) F) := by
+  have hω : ZFSet.omega.{u} ∈ N := omega_mem
+  have h0N := empty_mem N
+  have hm {n j : ZFSet.{u}} : ZFSet.pair n j ∈
+      ZFSet.pairSep (fun n j ↦ j = ZFSet.pair (ZFSet.pair n n) ∅) ZFSet.omega
+        (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) F) ↔
+          n ∈ ZFSet.omega ∧ j = ZFSet.pair (ZFSet.pair n n) ∅ := by
+    rw [ZFSet.mem_pairSep]
+    constructor
+    · rintro ⟨a, ha, b, -, he, rfl⟩
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+      exact ⟨ha, rfl⟩
+    · rintro ⟨hn, rfl⟩
+      exact ⟨n, hn, _, ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hn⟩, h0⟩, rfl, rfl⟩
+  refine ⟨_, pairSep_mem (by zfdef) hω (prod_mem (prod_mem hω hω) hF), ⟨fun z hz ↦ ?_,
+    fun n hn ↦ ⟨_, hm.mpr ⟨hn, rfl⟩, fun j hj ↦ (hm.mp hj).2⟩⟩, fun n _ m _ j _ h h' ↦ ?_⟩
+  · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
+  · exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp ((hm.mp h).2.symm.trans (hm.mp h').2)).1).1
+
 namespace Book
 
 variable {M : CTM.{u}} {B : Book M} {β : ZFSet.{u}} {G : Set ZFSet.{u}}

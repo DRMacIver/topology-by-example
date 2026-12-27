@@ -30,30 +30,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
 
-/-- The natural numbers inject into the pairs of a pair of natural numbers and a member of a
-nonempty set. -/
-theorem omega_injects_labelled {N : Set ZFSet.{u}} [TransitiveModel N] {F : ZFSet.{u}}
-    (hF : F ∈ N) (h0 : ∅ ∈ F) : HasInjectionIn N ZFSet.omega
-      (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) F) := by
-  have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have h0N := empty_mem N
-  have hm {n j : ZFSet.{u}} : ZFSet.pair n j ∈
-      ZFSet.pairSep (fun n j ↦ j = ZFSet.pair (ZFSet.pair n n) ∅) ZFSet.omega
-        (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) F) ↔
-          n ∈ ZFSet.omega ∧ j = ZFSet.pair (ZFSet.pair n n) ∅ := by
-    rw [ZFSet.mem_pairSep]
-    constructor
-    · rintro ⟨a, ha, b, -, he, rfl⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨ha, rfl⟩
-    · rintro ⟨hn, rfl⟩
-      exact ⟨n, hn, _, ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hn⟩, h0⟩, rfl, rfl⟩
-  refine ⟨_, pairSep_mem (by zfdef) hω (prod_mem (prod_mem hω hω) hF), ⟨fun z hz ↦ ?_,
-    fun n hn ↦ ⟨_, hm.mpr ⟨hn, rfl⟩, fun j hj ↦ (hm.mp hj).2⟩⟩, fun n _ m _ j _ h h' ↦ ?_⟩
-  · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  · exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp ((hm.mp h).2.symm.trans (hm.mp h').2)).1).1
-
 /-- The iteration of nice and locally compatible posets gives a model with inseparable steps. -/
 private theorem exists_narrow_model (sh : Bool) : ∃ N : CTM.{u},
     (withQSet true false true true true false false sh).Holds N.carrier ∧
