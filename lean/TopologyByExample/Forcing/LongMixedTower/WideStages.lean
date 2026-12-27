@@ -63,6 +63,18 @@ theorem isGeneric_stage {β : ZFSet.{u}} (hβ : β ∈ I.L) {G : Set ZFSet.{u}}
   I.iter_generic_restrict hb hbf (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hβ)
     (I.L_ord.isTransitive _ hβ) hG
 
+include hb hbf in
+/-- The value of a name in a sequence of names belongs to the extension of its stage. -/
+theorem eval_apply_mem {raw : ZFSet.{u}} (hrf : ZFSet.IsFunc I.L I.names raw) {β : ZFSet.{u}}
+    (hβ : β ∈ I.L) {K : Set ZFSet.{u}} (hK : IsGeneric (I.before hb hbf hβ) K) :
+    I.eval (apply raw β) (genericSet (I.before hb hbf hβ) K) ∈ (M.extend _ hK).carrier :=
+  I.eval_mem_ext (N := (M.extend _ hK).carrier) (subset_genericExtension _ hK.one_mem)
+    (apply_mem_codomain hrf hβ) (genericSet_mem_genericExtension _ hK.toIsFilter)
+
+/-- The first uncountable cardinal is contained in the set of labels. -/
+theorem aleph1In_subset_wide : aleph1In M.carrier ⊆ (wide M.carrier).W :=
+  isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
+
 private theorem family_mem {N : Set ZFSet.{u}} [TransitiveModel N] {O X F f : ZFSet.{u}}
     (hO : O ∈ N) (hX : X ∈ N) (hF : F ∈ N) (hf : f ∈ N) :
     ZFSet.sep (fun z ↦ ∃ ξ ∈ O, ∃ b ∈ X, z = ZFSet.pair ξ b ∧

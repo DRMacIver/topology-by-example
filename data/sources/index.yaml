@@ -23,6 +23,20 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: baron-2017-big-graphs
+  kind: reference
+  authors: [Karol Baron]
+  title: On orthogonally additive functions with big graphs
+  year: 2017
+  journal: Annales Mathematicae Silesianae
+  volume: 31
+  pages: 57–62
+  doi: 10.1515/amsil-2016-0016
+  url: https://doi.org/10.1515/amsil-2016-0016
+  notes: >-
+    The Borel intersection condition is given on p. 58. Item 5 on
+    pp. 60–61 discusses density, category and connectedness.
+
 - id: michael-1981-selections
   kind: reference
   authors: [Ernest Michael]
@@ -1093,6 +1107,31 @@
     maximal almost-disjoint family slicing argument. The basic construction
     is in ZFC; the separate homogeneous modification in Section 9 assumes a=c.
 
+- id: balogh-et-al-2000-weakly-uniform
+  kind: reference
+  authors: [Z. T. Balogh, S. W. Davis, W. Just, S. Shelah, P. J. Szeptycki]
+  title: Strongly almost disjoint sets and weakly uniform bases
+  year: 2000
+  journal: Transactions of the American Mathematical Society
+  volume: '352'
+  number: '11'
+  pages: '4971–4987'
+  doi: 10.1090/S0002-9947-00-02599-X
+  url: https://arxiv.org/abs/math/9803167v1
+  notes: Section, example and page references use the first arXiv version.
+
+- id: van-douwen-przymusinski-1980-separable
+  kind: reference
+  authors: [E. K. van Douwen, T. C. Przymusiński]
+  title: Separable extensions of first countable spaces
+  year: 1980
+  journal: Fundamenta Mathematicae
+  volume: '105'
+  number: '2'
+  pages: '147–158'
+  doi: 10.4064/fm-105-2-147-158
+  url: https://doi.org/10.4064/fm-105-2-147-158
+
 - id: balogh-1996-dowker
   kind: reference
   authors: [Zoltán T. Balogh]
@@ -1818,6 +1857,18 @@
     rational and irrational x-axis points and adjoining a point at infinity;
     every closed set is a G-delta set and every singleton is a zero-set.
 
+- id: medini-2014-products-cdh
+  kind: reference
+  authors: [Andrea Medini]
+  title: Products and countable dense homogeneity
+  year: 2014
+  edition: arXiv:1307.0184v3
+  url: https://arxiv.org/abs/1307.0184v3
+  notes: >-
+    Section 2 gives a corrected matching argument for the Cantor space
+    under Martin’s axiom for σ-centred partial orders. Section 3 uses
+    growing orbits to build a countable dense homogeneous space.
+
 - id: agostini-medini-zdomskyy-2025-cdh-groups
   kind: reference
   authors: [Claudio Agostini, Andrea Medini, Lyubomyr Zdomskyy]
@@ -1831,9 +1882,10 @@
     Preprint dated January 2025. Theorem 3.3 constructs in ZFC a dense subgroup
     of Z^ω of size b that is a λ-set (hence meager, non-Polish, and not locally
     precompact), yielding via Medvedev's theorems the first ZFC non-Polish
-    countable dense homogeneous topological group (Corollary 3.4). Lemma 4.2
-    shows every crowded Baire CDH group admits a homeomorphism h with
-    (h - id)[X] uncountable.
+    countable dense homogeneous topological group (Corollary 3.4).
+    Conjecture 4.2 on p. 5 concerns Cantor subsets of crowded Baire CDH
+    groups. Lemma 4.3 on p. 6 gives a homeomorphism h of every such group
+    for which (h - id)[X] is uncountable.
 
 # --- Catalogue & core project references ---
 

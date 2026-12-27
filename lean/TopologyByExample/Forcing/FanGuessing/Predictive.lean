@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.Cardinals.CountablePowers
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.FanGuessing.Iteration
 import TopologyByExample.Forcing.OpenColouring.Statement
 
@@ -93,7 +92,7 @@ theorem PredictiveExtension.fanGuessingIn (h : PredictiveExtension V N) : FanGue
       rw [h.aleph1] at hξ ⊢
       obtain ⟨η, hη, -⟩ := hgf.2 ξ hξ
       exact ⟨η, (ZFSet.pair_mem_prod.mp (hgf.1 hη)).2, hη⟩
-  unfold IsClubIn at hEc
+  unfold IsClubIn IsClubInAt at hEc
   rw [h.aleph1] at hEc
   obtain ⟨δ, hδE, -, ζ, hζ, hK⟩ := hpred f hf x hx E hE hEc
   have hδ := hEc.1 hδE

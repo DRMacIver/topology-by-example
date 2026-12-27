@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Cardinals.SplittingTower
 public import TopologyByExample.Forcing.Cardinals.UnderCH
 public import TopologyByExample.Forcing.Cohen.SplittingNumber
-public import TopologyByExample.Forcing.MartinAxiom.Definitions
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 public import TopologyByExample.Forcing.Model.Elements

@@ -172,10 +172,7 @@ theorem rndReal_avoids_nullCode (M : CTM.{u}) {κ π α e_I Φ c : ZFSet.{u}}
       hB1 s hsB w (hG.toIsFilter.subset hwG) hwLe hwF
     have hAEq : A = apply Φ (ZFSet.pair (zfNat.{u} k) s) :=
       (apply_eq_of_mem (isFunction_of_isFunc hΦFunc) (hksEq ▸ hksA)).symm
-    -- Show `u` is compatible with `w` and lies in `apply Φ (k, s)` (wait: `w` might not be ≤ `u`!
-    -- Instead use a dense set below `q`? Wait: `u` is compatible with EVERY `w ≤ q` forcing `s`,
-    -- and since `rndForcesSeq` is preserved under extensions, `u ∈ apply Φ (k, s)` is PREDENSE
-    -- below `w`!)
+    -- `rndForcesSeq` passes to extensions, so `apply Φ (k, s)` is predense below `w`.
     have hPred : ∀ w' ∈ poset.P, poset.Le w' w →
         ∃ u' ∈ apply Φ (ZFSet.pair (zfNat.{u} k) s), poset.Compat w' u' := fun w' hw'P hw'Le => by
       obtain ⟨A', _, ks', _, hks'Eq, hks'A, u', hu'A, hComp'⟩ :=
@@ -184,7 +181,7 @@ theorem rndReal_avoids_nullCode (M : CTM.{u}) {κ π α e_I Φ c : ZFSet.{u}}
       have hA'Eq : A' = apply Φ (ZFSet.pair (zfNat.{u} k) s) :=
         (apply_eq_of_mem (isFunction_of_isFunc hΦFunc) (hks'Eq ▸ hks'A)).symm
       exact ⟨u', hA'Eq ▸ hu'A, hComp'⟩
-    -- Meet the dense set `D_hit = { r ∈ P | (∃ u' ∈ apply Φ (k, s), Le r u') ∨ ¬ Compat r w }`!
+    -- Meet the dense set `D_hit = { r ∈ P | (∃ u' ∈ apply Φ (k, s), Le r u') ∨ ¬ Compat r w }`.
     let A0 := apply Φ (ZFSet.pair (zfNat.{u} k) s)
     have hA0M : A0 ∈ M.carrier :=
       ((mem_antichainsIn poset).mp (apply_mem_codomain hΦFunc

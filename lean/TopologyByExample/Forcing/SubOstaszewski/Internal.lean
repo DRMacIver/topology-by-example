@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Theorems.SubOstaszewski.Stage
-import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!
 # Dense systems of neighbourhoods in a transitive model

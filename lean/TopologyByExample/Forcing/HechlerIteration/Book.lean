@@ -14,8 +14,6 @@ public import TopologyByExample.Forcing.CountablyClosed.Models
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.CentredStages
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.FormulaBook
 public import TopologyByExample.Forcing.Iteration.UniformForces
-public import TopologyByExample.Forcing.Preservation.ContinuumBound
-public import TopologyByExample.Forcing.Preservation.PowerOfAleph2
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!

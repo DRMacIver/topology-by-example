@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Forcing.OpenColouring.CliquePoset
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 import TopologyByExample.Forcing.Cardinals.Finite
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Orders on `ω₁` which add uncountable cliques

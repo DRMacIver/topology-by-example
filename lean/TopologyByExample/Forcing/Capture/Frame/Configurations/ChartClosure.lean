@@ -70,7 +70,7 @@ theorem slots_count (hm : m ∈ ZFSet.omega) :
     rw [slots, ZFSet.mem_sep, CohenSymmetry.range_iff hgf]
     constructor
     · rintro ⟨hf, i, hi, hs⟩
-      exact ⟨_, hi, eq_of_apply_eq ((mem_funsIn ht h.mem_S).mp (apply_mem_codomain hgf hi)).2
+      exact ⟨_, hi, isFunc_ext ((mem_funsIn ht h.mem_S).mp (apply_mem_codomain hgf hi)).2
         ((mem_funsIn ht h.mem_S).mp hf).2 (fun _ ht ↦ (he _ hi _ ht).trans (hs _ ht).symm)⟩
     rintro ⟨i, hi, rfl⟩
     exact ⟨apply_mem_codomain hgf hi, _, hi, he _ hi⟩

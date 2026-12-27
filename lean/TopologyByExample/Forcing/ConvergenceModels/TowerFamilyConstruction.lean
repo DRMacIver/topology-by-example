@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyNodes
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.FunctionValues

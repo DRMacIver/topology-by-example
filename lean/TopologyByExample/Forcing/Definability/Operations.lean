@@ -59,11 +59,6 @@ theorem definable_inter : Definable3 V fun y a b : ZFSet.{u} ↦ y = a ∩ b := 
   have h : Definable3 V fun z a b ↦ z ∈ a ∧ z ∈ b := by zfdef
   exact h.of_iff fun _ _ ↦ ZFSet.mem_inter.symm
 
-/-- The intersection of two definable terms is a definable term. -/
-theorem DefTerm.inter {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t) (hs : DefTerm V s) :
-    DefTerm V fun ρ ↦ t ρ ∩ s ρ :=
-  .app2 definable_inter (fun _ h _ h' ↦ inter_mem h h') ht hs
-
 /-- The extension of a definable term by a definable term is a definable term. -/
 theorem DefTerm.snoc {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t) (hs : DefTerm V s) :
     DefTerm V fun ρ ↦ Forcing.snoc (t ρ) (s ρ) :=
@@ -72,11 +67,5 @@ theorem DefTerm.snoc {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t
 /-- The extension of a sequence by one term is definable. -/
 theorem definable_snoc : Definable3 V fun y s x ↦ y = snoc s x :=
   (DefTerm.snoc (.var 0) (.var 1)).graph
-
-/-- To be an infinite set of natural numbers is definable. -/
-theorem definable1_infiniteSubOmega {M : Set ZFSet.{u}} [TransitiveModel M] :
-    Definable1 M IsInfiniteSubOmega := by
-  unfold IsInfiniteSubOmega
-  zfdef
 
 end TopologyByExample.Forcing

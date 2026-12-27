@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.HigherSouslin.Cardinals
 public import TopologyByExample.Forcing.HigherSouslin.Chains
 public import TopologyByExample.Forcing.HigherSouslin.Distributive
@@ -124,7 +120,7 @@ lemma genericLeftSepBase_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     exact hD.of_iff fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ, Pred]
   obtain ⟨γStar, hγStar2, hRefl⟩ := exists_leftSepBase_reflection_chain hGCH hPredDef
   have hγStarM : γStar ∈ M.carrier := hT h2M hγStar2
-  -- `C := γStar` covers all of `ω₂^M`!
+  -- `C := γStar` covers all of `ω₂^M`.
   refine ⟨γStar, hSub hγStarM, fun z hz =>
     isOrdinal_aleph2In.isTransitive.mem_trans hz hγStar2, ?_, ?_⟩
   · obtain ⟨g, hgM, hgInj⟩ := hasInjectionIn_of_mem_cardSuccIn h1M hγStar2
@@ -133,7 +129,7 @@ lemma genericLeftSepBase_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     by_cases hIn : β ∈ γStar
     · have hApp := apply_mem_codomain hfFunc hβ2
       exact ⟨β, hIn, hτVal ▸ hSelf β (hAleph2Eq.symm ▸ hβ2) _ hApp⟩
-    · -- Define `Dcov(β) ⊆ poset.P`!
+    · -- Define `Dcov(β) ⊆ poset.P`.
       let Dcov := ZFSet.sep (fun r => ∃ α ∈ γStar, ∃ n ∈ ZFSet.omega,
           ForcesMem poset r (check poset.one (ZFSet.pair α n)) τ ∧
           ∃ Dr ∈ cntSubsetsIn M.carrier (aleph2In M.carrier),

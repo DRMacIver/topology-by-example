@@ -104,7 +104,7 @@ theorem BoundedTestsIn.splittingColumnsIn_extend {κ : ZFSet.{u}} (h : BoundedTe
   · rw [hreal G hG]
     obtain ⟨i, hi, hii⟩ := hpow
     exact hasInjectionIn_trans (powersetIn_mem (hsub hκ)) (hsub (powersetIn_mem hκ))
-      (hsub (powersetIn_mem omega_mem)) (powerset_le_ground_of_inj M P hG hκ hcard hωκ hPκ)
+      (hsub (powersetIn_mem omega_mem)) (forcing_powersetIn_bound_of_small M P hG hκ hcard hωκ hPκ)
       ⟨i, hsub hi, hii⟩
 
 /-- The last tree preserves splitting columns at continuum `ℵ₃`. -/

@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.Injection
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

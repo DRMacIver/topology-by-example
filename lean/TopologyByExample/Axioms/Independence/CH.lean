@@ -5,6 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Cardinals
 public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Cohen.AlephOmega
 public import TopologyByExample.Forcing.Cohen.AlephTwoModel
@@ -71,7 +72,7 @@ def chIndependentOfZFC : IndependentOfZFC (Cardinal.continuum.{0} = Cardinal.ale
   sentence := chSentence
   isSentence := isSentence_chSentence
   faithful := satisfies_chSentence_univ_iff
-  model := let ⟨M, h⟩ := exists_ctm_CH.{0}; ⟨M, satisfies_chSentence_iff.mpr h⟩
+  model := let ⟨M, h⟩ := exists_ctm_ch_constructible.{0}; ⟨M, satisfies_chSentence_iff.mpr h⟩
   model_not := let ⟨M, h⟩ := exists_ctm_not_CH.{0}
     ⟨M, fun hs => h (satisfies_chSentence_iff.mp hs)⟩
 

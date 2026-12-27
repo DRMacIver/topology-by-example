@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 public import TopologyByExample.Forcing.Tall.Filters
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 
 /-!
 # Meeting dense requirements in small posets
@@ -15,7 +16,8 @@ import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 Pull an order of size at most ℵ₂ back to ω₂, and push the resulting directed set forward.
 Dense requirements may be given by a definable relation indexed by a set of size at most ℵ₂.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -155,36 +157,16 @@ abbrev Meet (N : Set ZFSet.{u}) [TransitiveModel N] : Prop := MeetAt N (aleph2In
 theorem Rows.meet (h : Rows N (aleph1In N) (aleph2In N)) : Meet N :=
   h.meetAt aleph2In_mem (omega_subset_alephNatIn 2 ZFSet.omega_zero)
 
+/-- Definable dense requirements include the members of a family of dense sets in the model. -/
+theorem MeetFor.hasFiltersFor {C : ForcingPoset N → Prop} (h : MeetFor N W C) {Q : ForcingPoset N}
+    (hc : C Q) (hQ : HasInjectionIn N Q.P W) : HasFiltersFor N Q W := by
+  intro A hA hi hd
+  obtain ⟨H, hH, hHP, hdir, hm⟩ := h Q hc hQ A hA hi (fun a p ↦ p ∈ a) (by zfdef)
+    fun a ha p hp ↦ (hd a ha p hp).imp fun q hq ↦ ⟨hq.2.mem_left, hq⟩
+  exact Q.exists_filter_of_meets hH hHP hdir hm
+
 /-- The version for orders on ω₁ gives Martin's axiom at ℵ₁. -/
-theorem Rows.martin (h : Rows N (aleph1In N) (aleph1In N)) : MartinAxiomAleph1In N := by
-  intro Q hc hQ A hA hi hd
-  have hm := h.meetAt aleph1In_mem (omega_subset_aleph1In ZFSet.omega_zero)
-  have hp := Q.P_mem
-  have hl := Q.le_mem
-  obtain ⟨H, hH, hs, hdir, hit⟩ := hm Q hc hQ A hA hi (fun a p ↦ p ∈ a)
-    (by zfdef) fun a ha p hp ↦ by
-      obtain ⟨q, hq, hle⟩ := hd a ha p hp
-      exact ⟨q, (ZFSet.pair_mem_prod.mp (Q.le_subset hle)).1, hq, hle⟩
-  let B := ZFSet.sep (fun p ↦ ZFSet.pair Q.one p ∈ Q.le ∨ ∃ x ∈ H, ZFSet.pair x p ∈ Q.le) Q.P
-  have h1 := Q.one_mem
-  have hB : B ∈ N := sep_mem_of_definable (by zfdef) hp
-  have htop : Q.one ∈ B := ZFSet.mem_sep.mpr ⟨Q.one_mem_P, Or.inl (Q.le_refl _ Q.one_mem_P)⟩
-  have sub {x} (hx : x ∈ H) : x ∈ B :=
-    ZFSet.mem_sep.mpr ⟨hs hx, Or.inr ⟨x, hx, Q.le_refl x (hs hx)⟩⟩
-  refine ⟨B, hB, ZFSet.sep_subset, htop, fun p hpb q hq hle ↦ ?_,
-    fun p hpb q hqb ↦ ?_, fun a ha ↦ ?_⟩
-  · refine ZFSet.mem_sep.mpr ⟨hq, ?_⟩
-    rcases (ZFSet.mem_sep.mp hpb).2 with h | ⟨x, hx, h⟩
-    · exact Or.inl (Q.le_trans h hle)
-    exact Or.inr ⟨x, hx, Q.le_trans h hle⟩
-  · rcases (ZFSet.mem_sep.mp hpb).2 with he | ⟨x, hx, hxp⟩
-    · exact ⟨q, hqb, Q.le_trans (Q.le_one _ (ZFSet.sep_subset hqb)) he,
-        Q.le_refl _ (ZFSet.sep_subset hqb)⟩
-    rcases (ZFSet.mem_sep.mp hqb).2 with he | ⟨y, hy, hyq⟩
-    · exact ⟨x, sub hx, hxp, Q.le_trans (Q.le_one x (hs hx)) he⟩
-    obtain ⟨z, hz, hzx, hzy⟩ := hdir x hx y hy
-    exact ⟨z, sub hz, Q.le_trans hzx hxp, Q.le_trans hzy hyq⟩
-  · obtain ⟨x, hx, he⟩ := hit a ha
-    exact ⟨x, sub hx, he⟩
+theorem Rows.martin (h : Rows N (aleph1In N) (aleph1In N)) : MartinAxiomAleph1In N :=
+  fun _ hc hQ ↦ (h.meetAt aleph1In_mem (omega_subset_aleph1In ZFSet.omega_zero)).hasFiltersFor hc hQ
 
 end TopologyByExample.Forcing.Tall

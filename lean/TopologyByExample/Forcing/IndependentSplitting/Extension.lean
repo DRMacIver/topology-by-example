@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
+public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
@@ -70,7 +71,7 @@ structure IsTable (P R : ZFSet.{u}) (H : Set ZFSet.{u}) (I C Y : ZFSet.{u}) : Pr
 
 /-- Clubs of a model are clubs of a larger model with the same `ω₁`. -/
 theorem isClubIn_congr (h1 : aleph1In N' = aleph1In N) : IsClubIn N' C ↔ IsClubIn N C := by
-  unfold IsClubIn
+  unfold IsClubIn IsClubInAt
   rw [h1]
 
 /-- A set which contains a stationary set of a larger model is stationary. -/

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.FilterLaver.StepFormula
 public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # One formula for the forcings which fill families

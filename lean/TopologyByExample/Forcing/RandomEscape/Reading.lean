@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CohenEscape.Records
 public import TopologyByExample.Forcing.CohenEscape.Statement
 public import TopologyByExample.Forcing.RandomEscape.Offers
+import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Reading offers in a generic filter

@@ -8,7 +8,6 @@ module
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Below
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Columns
 import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!
 # Diagonal bounds for the orthogonal ideal of a table

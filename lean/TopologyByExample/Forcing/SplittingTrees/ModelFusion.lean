@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionForcing.Meeting
 public import TopologyByExample.Forcing.SplittingTrees.Poset
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.Laver.Decision
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 

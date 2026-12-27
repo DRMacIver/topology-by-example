@@ -7,7 +7,7 @@ module
 
 import Mathlib.Algebra.Order.Ring.Nat
 public import TopologyByExample.Forcing.Forces.Truth
-public import TopologyByExample.Forcing.Names.Pair
+public import TopologyByExample.Forcing.Names.Valuation
 
 /-!
 # The axioms of ZFC in a generic extension

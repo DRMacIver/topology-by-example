@@ -6,16 +6,18 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AlphaModels.FairModel
+public import TopologyByExample.Forcing.Preservation.Hitting
 
 /-!
 # Names for finite measures which test a fair sequence
 
 Fairness of a sequence is expressed by countably many relations between the members of the sequence
-and the codes of finite measures: the sequence is fair if and only if each of them catches the sets
-of codes (`fair_iff`). So the theorem on limit stages `catches_limit` applies to fair sequences. For
-successor steps, a condition forces that a named set meets all rows of a relation
-(`exists_forces_rows`), and the relation `stemRel` between a stem and a finite measure says that
-some condition with this stem puts the measure into the given set.
+and sets of codes of finite measures (`FairTests`): the sequence is fair if and only if the large
+sets of codes eventually hit each of them (`fair_iff`). So finite support iterations keep a fair
+sequence if their iterands do.
+
+The relation `stemRel` between a stem and a finite measure says that some condition with this stem
+puts the measure into the given set.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -27,7 +29,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SummableLaver
 
-open TransitiveModel PartitionTight Hechler RandomGuess Encodable CreatureQSet
+open TransitiveModel PartitionTight RandomGuess Encodable CreatureQSet
 
 /-! ### Fair sequences and sets which are hit -/
 
@@ -71,56 +73,6 @@ theorem exists_test {M : Set ZFSet.{u}} [TransitiveModel M] {X O : ZFSet.{u}} (h
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
     exact zfNat_mem_natSet
 
-/-- A sequence is fair if and only if it catches the sets of measures on all final segments, for
-each error. -/
-theorem fair_iff {N : Set ZFSet.{u}} [TransitiveModel N] {X O : ZFSet.{u}}
-    {H : ℕ → ZFSet.{u}} (hH : ∀ b, ∀ η ∈ O, ∀ n : ℕ, ZFSet.pair η (zfNat n) ∈ H b ↔
-      ∃ f : Code, n = encode f ∧ Lin zeroCode zeroCode f (b + 1) (row X η)) :
-    Fair N X O ↔ ∀ b, Catches N Far (H b) O := by
-  refine forall_congr' fun b ↦ ⟨fun h W hW hr ↦ ?_, fun h T hT hr ↦ ?_⟩
-  · obtain ⟨ξ, hξ, hc⟩ := h {n | zfNat n ∈ W} (mem_reals (P := fun n ↦ n ∈ W) (by zfdef)
-      fun _ ↦ Iff.rfl) fun m ↦ by
-        obtain ⟨_, -, ⟨f, hf, rfl⟩, hW⟩ := hr m
-        exact ⟨f, hf, hW⟩
-    refine ⟨ξ, hξ, fun η hη hlt ↦ ?_⟩
-    obtain ⟨f, hf, hl⟩ := hc η hη hlt
-    exact ⟨_, zfNat_mem_omega _, hf, (hH b η hη _).mpr ⟨f, rfl, hl⟩⟩
-  · obtain ⟨ξ, hξ, hc⟩ := h (natSet T) hT fun m ↦ by
-      obtain ⟨f, hf, hT⟩ := hr m
-      exact ⟨_, zfNat_mem_omega _, ⟨f, hf, rfl⟩, zfNat_mem_natSet.mpr hT⟩
-    refine ⟨ξ, hξ, fun η hη hlt ↦ ?_⟩
-    obtain ⟨j, hj, hjT, hjH⟩ := hc η hη hlt
-    obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
-    obtain ⟨f, rfl, hl⟩ := (hH b η hη _).mp hjH
-    exact ⟨f, zfNat_mem_natSet.mp hjT, hl⟩
-
-/-- A condition which forces the named set to meet all rows of a relation. -/
-theorem exists_forces_rows {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M}
-    {Γ : ZFSet.{u}} (h : Hechler.IsCode P Γ) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-    {E : ZFSet.{u}} (hEM : E ∈ M) (ho : ∀ m ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u},
-      ZFSet.pair m j ∈ E ∧ ∃ q ∈ G, ZFSet.pair j q ∈ Γ) :
-    ∃ p ∈ G, ∀ m ∈ ZFSet.omega.{u}, ∀ r ∈ P.P, P.Le r p → ∃ j ∈ ZFSet.omega.{u},
-      ZFSet.pair m j ∈ E ∧ ∃ q, ZFSet.pair j q ∈ Γ ∧ P.Compat r q := by
-  let D := ZFSet.sep (fun r ↦ ∃ m ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, ZFSet.pair m j ∈ E →
-    ∀ q ∈ P.P, ZFSet.pair j q ∈ Γ → ¬ ∃ s ∈ P.P, ZFSet.pair s r ∈ P.le ∧
-      ZFSet.pair s q ∈ P.le) P.P
-  have hD : D ∈ M := by
-    have hw : ZFSet.omega.{u} ∈ M := omega_mem
-    have h1 := P.P_mem
-    have h2 := P.le_mem
-    have h3 := h.mem
-    exact sep_mem_of_definable (by zfdef) P.P_mem
-  obtain ⟨p, hp, -, hav⟩ := exists_cond_avoiding_of_generic P hG hG.one_mem hD
-    fun r hr hrG ↦ by
-      obtain ⟨-, m, hm, hno⟩ := ZFSet.mem_sep.mp hr
-      obtain ⟨j, hj, hmj, q, hq, hjq⟩ := ho m hm
-      obtain ⟨s, hs, hsr, hsq⟩ := hG.directed hrG hq
-      exact hno j hj hmj q (hG.subset hq) hjq ⟨s, hG.subset hs, hsr, hsq⟩
-  refine ⟨p, hp, fun m hm r hr hrp ↦ ?_⟩
-  by_contra hno
-  refine hav r hr hrp (ZFSet.mem_sep.mpr ⟨hr, m, hm, fun j hj hmj q hq hjq hs ↦ ?_⟩)
-  exact hno ⟨j, hj, hmj, q, hjq, hs⟩
-
 /-- The pairs of a number and a code of a measure on the corresponding final segment. -/
 theorem exists_rows (M : Set ZFSet.{u}) [TransitiveModel M] :
     ∃ E ∈ M, ∀ m : ℕ, ∀ j, ZFSet.pair (zfNat m) j ∈ E ↔ Far m j := by
@@ -150,6 +102,63 @@ theorem exists_rows (M : Set ZFSet.{u}) [TransitiveModel M] :
   · rintro ⟨f, hf, rfl⟩
     exact ⟨_, zfNat_mem_omega m, _, zfNat_mem_omega _, rfl, _, zfNat_mem_omega _,
       (hpi _ _ _).mpr rfl, zfNat_mem_natSet.mpr ⟨(m, f), rfl, hf⟩⟩
+
+/-- The members of `E` are the sets of codes of the measures on the final segments of the natural
+numbers, and `T` relates each `η ∈ O` to the set of codes of the measures which almost balance the
+member of `X` with index `η`. -/
+structure FairTests (X O : ZFSet.{u}) (b : ℕ) (E T : ZFSet.{u}) : Prop where
+  far : ∀ P : ZFSet.{u} → Prop, (∀ e ∈ E, ∃ i ∈ e, P i) ↔
+    ∀ m, ∃ f : Code, IsCode m f ∧ P (zfNat (encode f))
+  hits : ∀ P : ZFSet.{u} → Prop, ∀ η ∈ O, (∀ a, ZFSet.pair η a ∈ T → ∃ i ∈ a, P i) ↔
+    ∃ f : Code, P (zfNat (encode f)) ∧ Lin zeroCode zeroCode f (b + 1) (row X η)
+
+theorem exists_fairTests {M : Set ZFSet.{u}} [TransitiveModel M] {X O : ZFSet.{u}} (hX : X ∈ M)
+    (hO : O ∈ M) (b : ℕ) : ∃ E ∈ M, ∃ T ∈ M, FairTests X O b E T := by
+  have hw : ZFSet.omega.{u} ∈ M := omega_mem
+  have hp := powersetIn_mem hw
+  obtain ⟨E, hE, hEm⟩ := exists_rows M
+  obtain ⟨H, hH, hHm⟩ := exists_test hX hO b
+  refine ⟨ZFSet.sep (fun e ↦ ∃ m ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u},
+      j ∈ e ↔ ZFSet.pair m j ∈ E) (powersetIn M ZFSet.omega), sep_mem_of_definable (by zfdef) hp,
+    ZFSet.pairSep (fun η a ↦ ∀ j ∈ ZFSet.omega.{u}, j ∈ a ↔ ZFSet.pair η j ∈ H) O
+      (powersetIn M ZFSet.omega), pairSep_mem (by zfdef) hO hp,
+    fun P ↦ ⟨fun h m ↦ ?_, fun h e he ↦ ?_⟩, fun P η hη ↦ ⟨fun h ↦ ?_, fun ⟨f, hf, hl⟩ a ha ↦ ?_⟩⟩
+  · have hm := zfNat_mem_omega.{u} m
+    have hmM := TransitiveModel.trans hw hm
+    obtain ⟨j, hj, hP⟩ := h (ZFSet.sep (fun j ↦ ZFSet.pair (zfNat m) j ∈ E) ZFSet.omega)
+      (ZFSet.mem_sep.mpr ⟨(mem_powersetIn hw).mpr ⟨sep_mem_of_definable (by zfdef) hw,
+        ZFSet.sep_subset⟩, _, hm, fun j hj ↦ ZFSet.mem_sep.trans (and_iff_right hj)⟩)
+    obtain ⟨f, hf, rfl⟩ := (hEm m j).mp (ZFSet.mem_sep.mp hj).2
+    exact ⟨f, hf, hP⟩
+  · obtain ⟨-, m, hm, he⟩ := ZFSet.mem_sep.mp he
+    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+    obtain ⟨f, hf, hP⟩ := h m
+    exact ⟨_, (he _ (zfNat_mem_omega _)).mpr ((hEm m _).mpr ⟨f, hf, rfl⟩), hP⟩
+  · have hηM := TransitiveModel.trans hO hη
+    obtain ⟨j, hj, hP⟩ := h (ZFSet.sep (fun j ↦ ZFSet.pair η j ∈ H) ZFSet.omega)
+      (pair_mem_pairSep.mpr ⟨hη, (mem_powersetIn hw).mpr ⟨sep_mem_of_definable (by zfdef) hw,
+        ZFSet.sep_subset⟩, fun j hj ↦ ZFSet.mem_sep.trans (and_iff_right hj)⟩)
+    obtain ⟨hj, hjH⟩ := ZFSet.mem_sep.mp hj
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hj
+    obtain ⟨f, rfl, hl⟩ := (hHm η hη n).mp hjH
+    exact ⟨f, hP, hl⟩
+  · exact ⟨_, ((pair_mem_pairSep.mp ha).2.2 _ (zfNat_mem_omega _)).mpr
+      ((hHm η hη _).mpr ⟨f, rfl, hl⟩), hf⟩
+
+/-- A sequence is fair if and only if the sets of measures with members on all final segments
+eventually hit its tests, for each error. -/
+theorem fair_iff {N : Set ZFSet.{u}} [TransitiveModel N] {X O : ZFSet.{u}} {E T : ℕ → ZFSet.{u}}
+    (h : ∀ b, FairTests X O b (E b) (T b)) :
+    Fair N X O ↔ ∀ b, EventuallyHits N ZFSet.omega (E b) (T b) O := by
+  refine forall_congr' fun b ↦ ⟨fun hf D hD _ hl ↦ ?_, fun ht S hS hl ↦ ?_⟩
+  · obtain ⟨ξ, hξ, hc⟩ := hf {n | zfNat n ∈ D} (mem_reals (P := fun n ↦ n ∈ D) (by zfdef)
+      fun _ ↦ Iff.rfl) (((h b).far _).mp hl)
+    exact ⟨ξ, hξ, fun η hη hlt ↦ ((h b).hits _ η hη).mpr (hc η hη hlt)⟩
+  · obtain ⟨ξ, hξ, hc⟩ := ht (natSet S) hS (natSet_subset _) (((h b).far _).mpr fun m ↦
+      (hl m).imp fun f hf ↦ ⟨hf.1, zfNat_mem_natSet.mpr hf.2⟩)
+    refine ⟨ξ, hξ, fun η hη hlt ↦ ?_⟩
+    obtain ⟨f, hf, hl⟩ := ((h b).hits _ η hη).mp (hc η hη hlt)
+    exact ⟨f, zfNat_mem_natSet.mp hf, hl⟩
 
 /-- The codes of the pairs of a stem and a measure such that `Pos` relates the measure to a
 condition with this stem. -/

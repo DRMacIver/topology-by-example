@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
 public import TopologyByExample.Forcing.PaddedMartin.Power
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition

@@ -13,7 +13,6 @@ public import TopologyByExample.Forcing.Principles.NullCovering
 public import TopologyByExample.Forcing.RandomTrees.NoTree
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
-import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 

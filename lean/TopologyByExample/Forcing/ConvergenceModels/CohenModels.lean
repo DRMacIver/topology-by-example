@@ -94,8 +94,8 @@ theorem splittingColumnsIn_cohen_alephOmega (M : CTM.{u}) (hGCH : GCHIn M.carrie
     (hasInjectionIn_powersetIn_of_hasInjectionIn hSN' hwN hSw)
     (hasInjectionIn_trans (powersetIn_mem hwN) hSN hRN hpow hSc)
 
-/-- **Model 2, `L[Add(ω, ω₂)]`, with the splitting columns condition.** All known values in the
-Cohen model hold together with the splitting columns condition. -/
+/-- **The Cohen model `L[Add(ω, ω₂)]` with the splitting columns condition.** All known values in
+the Cohen model hold together with the splitting columns condition. -/
 theorem exists_ctm_cohen_aleph2_splittingColumns :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
@@ -149,8 +149,8 @@ theorem exists_ctm_cohen_aleph2_splittingColumns :
     cohenPoset_not_existsSierpinskiSetIn M₀ aleph2In_mem h2 hG,
     cohenPoset_aleph2_supportedSplittingIn M₀ hCH₀ hG, splittingColumnsIn_cohen_aleph2 M₀ hGCH hG⟩
 
-/-- **Model 3, `L[Add(ω, ℵ_ω)]`, with the splitting columns condition.** The known values in the
-model with `𝔠 = 2 ^ ℵ₁ = ℵ_{ω+1}` hold together with the splitting columns condition. -/
+/-- **The Cohen model `L[Add(ω, ℵ_ω)]` with the splitting columns condition.** The known values in
+the model with `𝔠 = 2 ^ ℵ₁ = ℵ_{ω+1}` hold together with the splitting columns condition. -/
 theorem exists_ctm_cohen_alephOmega_splittingColumns :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧

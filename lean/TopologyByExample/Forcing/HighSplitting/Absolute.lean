@@ -109,7 +109,6 @@ theorem cohen_absolute (hMN : M ⊆ N) {κ : ZFSet.{u}} (hκ : κ ∈ M) :
   refine ⟨he, ?_⟩
   have he' : finPartialFunsIn N (ZFSet.prod κ ZFSet.omega) (zfNat 2) =
     finPartialFunsIn M (ZFSet.prod κ ZFSet.omega) (zfNat 2) := he
-  ext z
-  simp only [cohenPoset, ZFSet.mem_sep, he']
+  exact congrArg (fun A ↦ ZFSet.pairSep (fun p q ↦ q ⊆ p) A A) he'
 
 end TopologyByExample.Forcing.Singular

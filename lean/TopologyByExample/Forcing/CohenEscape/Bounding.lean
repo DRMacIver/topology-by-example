@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.CohenEscape.Records
 public import TopologyByExample.Forcing.CohenEscape.Statement
-public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!

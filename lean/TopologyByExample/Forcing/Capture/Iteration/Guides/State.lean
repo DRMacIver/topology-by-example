@@ -47,7 +47,7 @@ theorem states_mem : states V S B Ω π P ∈ V := by
   have hω := omega_mem (M := V)
   apply sep_mem_of_definable _ (powersetIn_mem (prod_mem K.levels.indices K.stored.tests))
   unfold IsCountableIn
-  zfdef [K.consistent_def, PartitionForcing.definable_hasInjectionIn (V := V)]
+  zfdef [K.consistent_def, definable_hasInjectionIn (V := V)]
 
 /-- State membership with countability and consistency stated separately. -/
 theorem state_iff : C ∈ states V S B Ω π P ↔

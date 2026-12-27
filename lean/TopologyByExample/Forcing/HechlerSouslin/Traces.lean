@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.CountableTraces
 public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.Souslin.Levels
@@ -37,31 +38,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- The relation `R` on the ordinal `W` has countable traces: for each `δ` in `W`, the conditions
-below some `δ'` in `W` represent all traces on `δ`. -/
-@[expose] def CountableTraces (W R : ZFSet.{u}) : Prop :=
-  ∀ δ ∈ W, ∃ δ' ∈ W, ∀ ζ ∈ W, ∃ ζ' ∈ δ', ∀ κ ∈ δ, Meets W R κ ζ ↔ Meets W R κ ζ'
-
-/-- Countable traces are expressed by a bounded formula. -/
-theorem pureDelta0_countableTraces (W R : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ CountableTraces (ρ W) (ρ R)) :=
-  PureDelta0.ball W (PureDelta0.bex (W + 1) (PureDelta0.ball (W + 2) (PureDelta0.bex 1
-    (PureDelta0.ball 3 ((pureDelta0_meets (W + 5) (R + 5) 0 2).iff
-      (pureDelta0_meets (W + 5) (R + 5) 0 1))))))
-
-/-- The full relation has countable traces. -/
-theorem countableTraces_full {N : Set ZFSet.{u}} [TransitiveModel N] :
-    CountableTraces (aleph1In N) (ZFSet.prod (aleph1In N) (aleph1In N)) := by
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
-  intro δ hδ
-  have hm {κ ζ : ZFSet.{u}} (hκ : κ ∈ aleph1In N) (hζ : ζ ∈ aleph1In N) :
-      Meets (aleph1In N) (ZFSet.prod (aleph1In N) (aleph1In N)) κ ζ :=
-    ⟨∅, h0, ZFSet.pair_mem_prod.mpr ⟨h0, hκ⟩, ZFSet.pair_mem_prod.mpr ⟨h0, hζ⟩⟩
-  refine ⟨insert ∅ ∅, isLimitOrdinal_aleph1In.2.2 _ h0, fun ζ hζ ↦ ⟨∅, ZFSet.mem_insert _ _,
-    fun κ hκ ↦ ?_⟩⟩
-  have hκ := isOrdinal_aleph1In.isTransitive _ hδ hκ
-  exact iff_of_true (hm hκ hζ) (hm hκ h0)
-
 namespace Book
 
 variable {M : CTM.{u}} {B : Book M} {β : ZFSet.{u}} {G : Set ZFSet.{u}}
@@ -81,34 +57,13 @@ private theorem exists_predense (hβ : β ∈ aleph2In M.carrier) (hgood : B.Goo
   have hcc := fsIter_hasCCC M B.mem B.func β hil
   have hMN : M.carrier ⊆ N := subset_genericExtension _ hK.one_mem
   have h1N : aleph1In N = aleph1In M.carrier := ccc_aleph1In_eq M _ hcc hK
-  have hW : aleph1In M.carrier ∈ N := hMN aleph1In_mem
-  let Q := fsStagePoset M B.mem B.func hil (name_mem hβ) hgood.1 hK
-  have hQ : HasCCC N Q :=
-    (fsIter_isCCC_iff M B.mem B.func hil (name_mem hβ) hgood.1 hcc).mp hgood.2 _ hK
-  have hRN : B.rel hβ (B.res G β) ∈ N := Q.le_mem
-  have hR : Definable2 N (fun i γ ↦ ∀ ζ ∈ aleph1In M.carrier, ZFSet.pair ζ i ∈ Y →
-      ∃ κ ∈ γ, ZFSet.pair κ i ∈ Y ∧
-        Meets (aleph1In M.carrier) (B.rel hβ (B.res G β)) κ ζ) :=
-    ((PureDelta0.ball 2 ((PureDelta0.pair_mem 0 1 4).imp (PureDelta0.bex 2
-      ((PureDelta0.pair_mem 0 2 5).and (pureDelta0_meets 4 6 0 1))))).toDefinable2 (M := N)
-      [aleph1In M.carrier, Y, B.rel hβ (B.res G β)] (by simp [hW, hY, hRN])).of_iff
-        fun _ _ ↦ Iff.rfl
-  obtain ⟨δ, hδ, h⟩ := exists_countable_bound hI hc hR fun i hi ↦ by
-    let S := ZFSet.sep (fun ζ ↦ ZFSet.pair ζ i ∈ Y) (aleph1In M.carrier)
-    have hS : S ∈ N := sep_mem_of_definable (((PureDelta0.pair_mem 0 1 2).toDefinable1 (M := N)
-      [i, Y] (by simp [trans hI hi, hY])).of_iff fun _ _ ↦ Iff.rfl) hW
-    obtain ⟨A, hA, hAS, hAm⟩ := exists_max_antichain_in_subset Q hS ZFSet.sep_subset
-    obtain ⟨hAN, hAa⟩ := (mem_antichainsIn Q).mp hA
-    obtain ⟨γ, hγ, hb⟩ := exists_bound_of_isCountableIn_aleph1 (M := N) hAN
-      (h1N.symm ▸ hAa.1) (hQ A hAN hAa)
-    refine ⟨γ, hγ, fun ζ hζ hζi ↦ ?_⟩
-    obtain ⟨κ, hκ, ρ, hρ, h1, h2⟩ := hAm ζ (ZFSet.mem_sep.mpr ⟨hζ, hζi⟩)
-    exact ⟨κ, hb κ hκ, (ZFSet.mem_sep.mp (hAS hκ)).2, ρ, hρ, h2, h1⟩
-  rw [h1N] at hδ
-  refine ⟨δ, hδ, fun i hi ζ hζ hζi ↦ ?_⟩
-  obtain ⟨γ, hγ, hs⟩ := h i hi
-  obtain ⟨κ, hκ, h⟩ := hs ζ hζ hζi
-  exact ⟨κ, (isOrdinal_aleph1In.mem hδ).isTransitive _ hγ hκ, h⟩
+  obtain ⟨A, hA, hAP, hAc, h⟩ := HasCCC.exists_predense (Q := fsStagePoset M B.mem B.func hil
+    (name_mem hβ) hgood.1 hK) ((fsIter_isCCC_iff M B.mem B.func hil (name_mem hβ) hgood.1 hcc).mp
+      hgood.2 _ hK) hI hc hY
+  obtain ⟨δ, hδ, hb⟩ := exists_bound_of_isCountableIn_aleph1 (M := N) hA (h1N.symm ▸ hAP) hAc
+  refine ⟨δ, h1N ▸ hδ, fun i hi ζ hζ hζi ↦ ?_⟩
+  obtain ⟨κ, hκ, hκi, ρ, hρ, h⟩ := h i hi ζ hζ hζi
+  exact ⟨κ, hb κ hκ, hκi, ρ, hρ, h⟩
 
 /-- **Trace covers.** Let the iterand at the good stage `β` have countable traces, and let `x` be
 a subset of the countable set `I` in the next stage. There is a countable sequence of sets in the

@@ -1,0 +1,35 @@
+problem_id: TBE-OP-3725
+awards:
+  - resolution: literature_resolution
+    date: "2026-12-27"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.WeaklyUniformLSpaces.op3725
+    side: consistent_not
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 30
+    notes: >-
+      In a hereditarily Lindelöf T₁ space puncture the star of any point.
+      The resulting point-finite open family has only countably many nonempty
+      members. The original base is point-countable, so Szentmiklóssy's theorem
+      under MA(ℵ₁) gives separability. This settles the negative consistency
+      direction only. Pearl's problem list records this direction, under MA and the
+      failure of CH, as Peregudov's (Topology Proc. 24 (1999), 407–419).
+  - resolution: consistent
+    date: "2026-12-27"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.WeaklyUniformLSpaces.op3725_of_diamond
+    side: consistent
+    forcing_declaration: TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC
+    points: 30
+    notes: >-
+      Functional diamond on the first uncountable ordinal gives a regular
+      T₁ nonseparable space whose incidence rows have pairwise finite
+      intersections. Guessing finite neighbourhood witnesses gives a
+      countable subcover on every subspace. Together with the negative
+      direction under MA(ℵ₁), this settles the question by independence.

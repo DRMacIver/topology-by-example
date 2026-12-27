@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.ProjectedRows
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.Cardinals.SmallSets
 
 /-!

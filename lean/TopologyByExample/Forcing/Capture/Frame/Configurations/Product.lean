@@ -80,8 +80,8 @@ theorem exists_tupleSplit (hx : X ∈ V) (k l : ℕ) : Nonempty (TupleSplit V X 
     cases i using Fin.addCases with
     | left i => rw [Fin.append_left]; exact ha i
     | right i => rw [Fin.append_right]; exact hb i
-  refine ⟨_, hv, eq_of_apply_eq ((mem_tuples hx hk).mp (apply_mem_codomain hf.func hv))
-    (tuple_func ha) ?_, eq_of_apply_eq ((mem_tuples hx hl).mp (apply_mem_codomain hg.func hv))
+  refine ⟨_, hv, isFunc_ext ((mem_tuples hx hk).mp (apply_mem_codomain hf.func hv))
+    (tuple_func ha) ?_, isFunc_ext ((mem_tuples hx hl).mp (apply_mem_codomain hg.func hv))
     (tuple_func hb) ?_⟩
   · intro i hi
     obtain ⟨i, rfl⟩ := index_cases hi
@@ -123,7 +123,7 @@ theorem project_product (hx : X ∈ V) (hsec : Sections V X)
     (h _ (zfNat_mem_omega (k + l)) f g hf hg)).of_iff fun t ht ↦ ?_
   constructor
   · rintro ⟨v, hv, hs, h⟩
-    have eq := eq_of_apply_eq ((mem_tuples hx hm).mp ht)
+    have eq := isFunc_ext ((mem_tuples hx hm).mp ht)
       ((mem_tuples hx hm).mp (apply_mem_codomain hf.func hv))
       (fun _ hi ↦ (hs _ hi).trans (he _ hv _ hi).symm)
     exact ⟨_, apply_mem_codomain hg.func hv, eq.symm ▸ h⟩

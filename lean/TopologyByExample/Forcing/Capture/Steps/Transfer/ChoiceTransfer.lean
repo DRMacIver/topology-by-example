@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Start.Positive
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Accurate
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.Boolean.Equality
 
 /-!

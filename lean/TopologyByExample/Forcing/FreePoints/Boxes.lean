@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.FreePoints.Points
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers

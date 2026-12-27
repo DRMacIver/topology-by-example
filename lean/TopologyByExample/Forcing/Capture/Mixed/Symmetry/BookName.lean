@@ -195,7 +195,7 @@ private theorem horProfile_of_built_lift {M_e M_p : CTM.{u}}
 
 /-- Given a `PowerBase M` ground model and any `symPrep` generic `G`, there exists a
 `ChainData` in `M[G]` (using the canonical token and anchor data from `G`) whose real
-iteration forces `HorProfile` in every generic extension! -/
+iteration forces `HorProfile` in every generic extension. -/
 theorem exists_good_book_for_generic (hP : PowerBase M)
     {G : Set ZFSet.{u}}
     (hG : IsGeneric (fullPrep M) G) :

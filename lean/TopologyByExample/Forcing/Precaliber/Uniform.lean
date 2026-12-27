@@ -34,7 +34,6 @@ universe u
 namespace TopologyByExample.CccPrecaliber
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller
-open TopologyByExample.Forcing.PartitionForcing (definable_hasInjectionIn)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 

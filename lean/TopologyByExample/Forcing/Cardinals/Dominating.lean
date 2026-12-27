@@ -10,14 +10,10 @@ public import TopologyByExample.Forcing.Cardinals.SplittingTower
 public import TopologyByExample.Forcing.Cardinals.TowerLength
 public import TopologyByExample.Forcing.Cardinals.UnderCH
 public import TopologyByExample.Forcing.Cohen.BoundingNumber
-public import TopologyByExample.Forcing.Cohen.Precaliber
 public import TopologyByExample.Forcing.Cohen.Profiles
 public import TopologyByExample.Forcing.Cohen.SplittingNumber
-public import TopologyByExample.Forcing.Logic.CountableModels
+public import TopologyByExample.Forcing.Logic.ZFC
 public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
-public import TopologyByExample.Forcing.MartinAxiom.Definitions
-public import TopologyByExample.Forcing.MartinAxiom.LadderChain
-public import TopologyByExample.Forcing.MartinAxiom.LadderPoset
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 public import TopologyByExample.Forcing.Preservation.PowerBounds
@@ -59,12 +55,8 @@ theorem rnd_hasInjectionIn_omegaFunsIn_powerset :
     HasInjectionIn M (omegaFunsIn M) (TransitiveModel.powersetIn M ZFSet.omega) := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hWW := TransitiveModel.prod_mem hW hW
-  have hSub : omegaFunsIn M ⊆
-      TransitiveModel.powersetIn M (ZFSet.prod ZFSet.omega ZFSet.omega) := fun f hf =>
-    let ⟨hfM, hfF⟩ := mem_omegaFunsIn.mp hf
-    (TransitiveModel.mem_powersetIn hWW).mpr ⟨hfM, hfF.1⟩
   exact hasInjectionIn_trans omegaFunsIn_mem (TransitiveModel.powersetIn_mem hWW)
-    (TransitiveModel.powersetIn_mem hW) (hasInjectionIn_of_subset omegaFunsIn_mem hSub)
+    (TransitiveModel.powersetIn_mem hW) (hasInjectionIn_of_subset omegaFunsIn_mem ZFSet.sep_subset)
     (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW hasInjectionIn_omega_prod_omega)
 
 /-- `CH` implies `𝔡 = ℵ₁` (`ω^ω` itself is dominating and has size `ℵ₁`). -/

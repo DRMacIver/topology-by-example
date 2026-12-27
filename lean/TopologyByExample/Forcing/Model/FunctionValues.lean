@@ -42,15 +42,6 @@ theorem pair_mem_iff_eq_apply (hf : ZFSet.IsFunc A B f) (hx : x ∈ A) :
     ZFSet.pair x y ∈ f ↔ y = apply f x :=
   (pair_mem_iff_apply_eq hf hx).trans eq_comm
 
-/-- A restriction of a function is a function. -/
-theorem isFunc_restrict_of_subset (hf : ZFSet.IsFunc A B f) (hD : D ⊆ A) :
-    ZFSet.IsFunc D B (restrict f D) := by
-  refine ⟨fun p hp ↦ ?_, fun x hx ↦ ?_⟩
-  · obtain ⟨hz, x, hx, y, rfl⟩ := mem_restrict.mp hp
-    exact ZFSet.pair_mem_prod.mpr ⟨hx, (ZFSet.pair_mem_prod.mp (hf.1 hz)).2⟩
-  obtain ⟨y, hy, h⟩ := hf.2 x (hD hx)
-  exact ⟨y, pair_mem_restrict.mpr ⟨hy, hx⟩, fun z hz ↦ h z (pair_mem_restrict.mp hz).1⟩
-
 /-- A function into `B` is a function into each larger set. -/
 theorem isFunc_mono_right (hf : ZFSet.IsFunc A B f) (hB : B ⊆ C) : ZFSet.IsFunc A C f := by
   refine ⟨fun z hz ↦ ?_, hf.2⟩
@@ -73,11 +64,6 @@ theorem subset_of_dom_subset (hf : IsFunction f) (hp : p ⊆ f) (hr : r ⊆ f) (
   obtain ⟨a, b, rfl⟩ := hf.1 z (hp hz)
   obtain ⟨c, hc⟩ := mem_dom.mp (hd (mem_dom.mpr ⟨b, hz⟩))
   exact hf.2 _ _ _ (hp hz) (hr hc) ▸ hc
-
-/-- The domain of the empty set is empty. -/
-theorem dom_empty : dom (∅ : ZFSet.{u}) = ∅ := (ZFSet.eq_empty _).mpr fun _ hx ↦
-  let ⟨_, h⟩ := mem_dom.mp hx
-  ZFSet.notMem_empty _ h
 
 /-- The restriction of a relation to the empty set is empty. -/
 theorem restrict_empty_right (r : ZFSet.{u}) : restrict r ∅ = ∅ :=

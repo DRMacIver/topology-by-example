@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.BinarySequences
+import TopologyByExample.Forcing.Model.ChoiceRecursion
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The levels of a Souslin tree from `♢`
@@ -121,6 +123,17 @@ def IsMaxAntichainIn (Tsub A : ZFSet.{u}) : Prop :=
   A ⊆ Tsub ∧
   (∀ x ∈ A, ∀ y ∈ A, x ≠ y → ¬ (x ⊆ y)) ∧
   (∀ x ∈ Tsub, ∃ a ∈ A, a ⊆ x ∨ x ⊆ a)
+
+/-- Every antichain of a set `T`, ordered by inclusion, is contained in a maximal antichain. -/
+theorem exists_maxAntichain_extending {T A : ZFSet.{u}} (hTM : T ∈ M) (hAM : A ∈ M) (hAT : A ⊆ T)
+    (hAanti : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → ¬ (x ⊆ y)) : ∃ A' ∈ M, A ⊆ A' ∧ IsMaxAntichainIn T A' := by
+  obtain ⟨B, hB, hAB, hBT, hBa, hm⟩ := exists_maximal_pairwise hTM hAM
+    (R := fun x y ↦ ¬ x ⊆ y ∧ ¬ y ⊆ x) (by zfdef) (fun _ _ h ↦ h.symm) hAT fun x hx y hy h ↦
+      ⟨hAanti x hx y hy h, hAanti y hy x hx h.symm⟩
+  refine ⟨B, hB, hAB, hBT, fun x hx y hy h ↦ (hBa x hx y hy h).1, fun t ht ↦ ?_⟩
+  rcases hm t ht with h | ⟨q, hq, h⟩
+  · exact ⟨t, h, .inl fun _ h ↦ h⟩
+  · exact ⟨q, hq, by tauto⟩
 
 private theorem delta0Pred_isMaxAntichainIn :
     Delta0Pred M (fun ρ => IsMaxAntichainIn (ρ 0) (ρ 1)) := by

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Front
 public import TopologyByExample.Forcing.Model.FunctionValues
-import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Fusion in finite products

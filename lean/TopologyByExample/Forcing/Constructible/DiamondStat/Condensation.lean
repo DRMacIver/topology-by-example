@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.DiamondStat.Club
+public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Guess
+public import TopologyByExample.Forcing.Submodels.SkolemClub
 
 /-!
 # `♢` for stationary systems at a regular cardinal
@@ -22,6 +23,8 @@ This file was written by Gemini (Google's AI model) working under the direction 
 universe u
 
 namespace TopologyByExample.Forcing
+
+open TransitiveModel (funsIn funsIn_mem mem_funsIn powersetIn powersetIn_mem mem_powersetIn)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -232,7 +235,7 @@ private theorem diamondStat_collapse_eval {lam β : Ordinal.{u}}
     {κ S g f₀ C₀ α : ZFSet.{u}}
     (hκM : κ ∈ M) (hκOrd : ZFSet.IsOrdinal κ) (h0κ : (∅ : ZFSet.{u}) ∈ κ)
     (hSys : IsStationarySystemIn M κ S)
-    (hgFunc : ZFSet.IsFunc κ (TransitiveModel.powersetIn M (ZFSet.prod κ κ)) g)
+    (hgFunc : ZFSet.IsFunc κ (powersetIn M (ZFSet.prod κ κ)) g)
     (hgSub : ∀ ξ ∈ κ, ZFSet.IsFunc ξ ξ (apply g ξ))
     (hf₀Func : ZFSet.IsFunc κ κ f₀) (hC₀Club : IsClubInAt κ C₀)
     (hακ : α ∈ κ)
@@ -431,9 +434,9 @@ private theorem diamondStat_transfer_noSmall {θ₀ lam β : Ordinal.{u}}
     (hLamLim : Order.IsSuccLimit lam) (hLamOm : Ordinal.omega0.{u} < lam) (hθ₀LtLam : θ₀ < lam)
     {κ S g f₀ C₀ α : ZFSet.{u}}
     (hκM : κ ∈ M) (hStageM : lStage lam ∈ M)
-    (hPowκLθ₀ : TransitiveModel.powersetIn M κ ∈ lStage θ₀)
+    (hPowκLθ₀ : powersetIn M κ ∈ lStage θ₀)
     (hSys : IsStationarySystemIn M κ S)
-    (hgFunc : ZFSet.IsFunc κ (TransitiveModel.powersetIn M (ZFSet.prod κ κ)) g)
+    (hgFunc : ZFSet.IsFunc κ (powersetIn M (ZFSet.prod κ κ)) g)
     (hp₀Lθ₀ : ZFSet.pair f₀ C₀ ∈ lStage θ₀)
     (hp₀Min : ∀ q' ∈ lStage θ₀,
       (∃ f' C', q' = ZFSet.pair f' C' ∧ f' ∈ funsIn M κ κ ∧ C' ∈ M ∧ IsClubInAt κ C' ∧
@@ -537,8 +540,8 @@ theorem diamondStatInAt_of_satisfies_axL (hProp : SatisfiesAxLProp M)
     {κ : ZFSet.{u}} (hκM : κ ∈ M) (hReg : IsRegularUncountableIn M κ) :
     DiamondStatInAt M κ := by
   have hT := TransitiveModel.trans (M := M)
-  have hκOrd : ZFSet.IsOrdinal κ := hReg.1.1
-  have h0κ : (∅ : ZFSet.{u}) ∈ κ := hκOrd.isTransitive _ hReg.2.1 ZFSet.omega_zero
+  have hκOrd : ZFSet.IsOrdinal κ := hReg.1.1.1
+  have h0κ : (∅ : ZFSet.{u}) ∈ κ := hReg.1.2.1 ZFSet.omega_zero
   intro S hSM hSys
   obtain ⟨θ₀, g, hθ₀Lim, _, _, hLθ₀M, _, _, _, hFunsLθ₀, hPowκLθ₀, hPowProdLθ₀,
     hgM, hgFunc, hgSub, hgMin⟩ := diamondStat_guess_exists hProp hκM hReg hSM hSys
@@ -555,7 +558,7 @@ theorem diamondStatInAt_of_satisfies_axL (hProp : SatisfiesAxLProp M)
       ZFSet.pair f' C' ∈ lStage θ₀ := fun {f' C'} hf' hC'M hC'C =>
     pair_mem_lStage_of_limit hθ₀Lim
       (isTransitive_lStage θ₀ _ hFunsLθ₀ hf')
-      (isTransitive_lStage θ₀ _ hPowκLθ₀ ((TransitiveModel.mem_powersetIn hκM).mpr ⟨hC'M, hC'C.1⟩))
+      (isTransitive_lStage θ₀ _ hPowκLθ₀ ((mem_powersetIn hκM).mpr ⟨hC'M, hC'C.1⟩))
   let IsBad (q : ZFSet.{u}) : Prop :=
     ∃ f' C', q = ZFSet.pair f' C' ∧ f' ∈ funsIn M κ κ ∧ C' ∈ M ∧ IsClubInAt κ C' ∧
       ∀ α ∈ C', α ∈ apply S f' → restrict f' α ≠ apply g α
@@ -596,13 +599,25 @@ theorem diamondStatInAt_of_satisfies_axL (hProp : SatisfiesAxLProp M)
   have hθ₀LtLam : θ₀ < lam := by
     have hRankLt : (lStage θ₀).rank < (lStage lam).rank := ZFSet.rank_lt_of_mem hLθ₀L
     rwa [rank_lStage, rank_lStage] at hRankLt
-  obtain ⟨hEM, hEClub⟩ :=
-    diamondStat_skolemClub_exists hProp hLamM hκM hReg hκL hSL hgL hf₀L hC₀L hκL
+  let p : ZFSet.{u} := {κ, S, g, f₀, C₀}
+  have hpM : p ∈ M := TransitiveModel.insert_mem hκM (TransitiveModel.insert_mem hSM
+    (TransitiveModel.insert_mem hgM (TransitiveModel.insert_mem hf₀M
+      (TransitiveModel.singleton_mem hC₀M))))
+  have hpFin : IsFiniteIn M p := isFiniteIn_of_finite hpM
+    ((Set.toFinite {κ, S, g, f₀, C₀}).subset fun z hz ↦ by simpa [p] using hz)
+  have hpL : p ⊆ lStage lam := fun z hz ↦ by
+    simp only [p, ZFSet.mem_insert_iff, ZFSet.mem_singleton] at hz
+    rcases hz with rfl | rfl | rfl | rfl | rfl <;> assumption
+  obtain ⟨hEM, hEClub⟩ := isClubInAt_skolemHull hStageM
+    ((condensation_class hT hProp).2.2.2.2.1 lam hLamM).2.2 (isStrictWellOrder_lOrder lam) hκM hReg
+    (isTransitive_lStage lam _ hκL) hpM hpL ⟨_, hReg.2, isCountableIn_of_isFiniteIn hpM hpFin⟩
   obtain ⟨hCEM, hCEClub⟩ := isClubInAt_inter hκM hReg hC₀M hEM hC₀Club hEClub
   obtain ⟨α, hαS, hαCE⟩ := (hSys.2.1 f₀ hf₀Funs).2 _ hCEM hCEClub
   obtain ⟨hαC₀, hαE⟩ := ZFSet.mem_inter.mp hαCE
   obtain ⟨hακ, _, hWα, hHullInt⟩ := ZFSet.mem_sep.mp hαE
   let base := insert κ (insert S (insert g (insert f₀ (insert C₀ α))))
+  have hpα : p ∪ α = base := by ext z; simp [p, base, or_assoc]
+  rw [hpα] at hHullInt
   let H := skolemHull (lStage lam) (lOrder lam) base
   let π := mostowskiCollapse { z : ZFSet.{u} | z ∈ H }
   have hαM : α ∈ M := hT hκM hακ
@@ -621,8 +636,9 @@ theorem diamondStatInAt_of_satisfies_axL (hProp : SatisfiesAxLProp M)
     · exact hf₀L
     · exact hC₀L
     · exact isTransitive_lStage lam κ hκL (hκOrd.isTransitive _ hακ hzα)
-  have hBaseμ : HasInjectionIn M base μ :=
-    hasInjectionIn_trans hBaseM hαM hμM (hasInjectionIn_insert5 hκM hSM hgM hf₀M hC₀M hαM hWSub) hαμ
+  have hBaseμ : HasInjectionIn M base μ := hpα ▸ hasInjectionIn_union_of_card hμM hμCard hWμ hpM hαM
+    (hasInjectionIn_trans hpM TransitiveModel.omega_mem hμM (isCountableIn_of_isFiniteIn hpM hpFin)
+      (hasInjectionIn_of_subset TransitiveModel.omega_mem hWμ)) hαμ
   obtain ⟨_, hBaseH, _, β, hβLim, hβOm, hLβM, _, _, _, hπFunc, hπPair, hπMem, _, hπSurj⟩ :=
     condensation_skolemHull hProp hLamLim hLamOm hLamM hμM hμCard hWμ hBaseM hBaseSub
       ⟨κ, ZFSet.mem_insert _ _⟩ hBaseμ
@@ -641,9 +657,9 @@ theorem diamondStatInAt_of_satisfies_axL (hProp : SatisfiesAxLProp M)
     have hC₀rSub : C₀ ∩ α ⊆ κ := fun x hx => hC₀Club.1 (ZFSet.mem_inter.mp hx).1
     exact pair_mem_lStage_of_limit hθ₀Lim
       (isTransitive_lStage θ₀ _ hPowProdLθ₀
-        ((TransitiveModel.mem_powersetIn (TransitiveModel.prod_mem hκM hκM)).mpr ⟨hf₀rM, hf₀rSub⟩))
+        ((mem_powersetIn (TransitiveModel.prod_mem hκM hκM)).mpr ⟨hf₀rM, hf₀rSub⟩))
       (isTransitive_lStage θ₀ _ hPowκLθ₀
-        ((TransitiveModel.mem_powersetIn hκM).mpr ⟨hC₀rM, hC₀rSub⟩))
+        ((mem_powersetIn hκM).mpr ⟨hC₀rM, hC₀rSub⟩))
   have hqαLβ : ZFSet.pair (restrict f₀ α) (C₀ ∩ α) ∈ lStage β := by
     have hf₀H : f₀ ∈ H := hBaseH (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _
       (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _))))

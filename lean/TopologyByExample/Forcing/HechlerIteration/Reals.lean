@@ -407,6 +407,19 @@ theorem EventuallySplits.splittingNumberEqAleph1In {A : ZFSet.{u}} (hA : A ∈ N
     · obtain ⟨j, hj, hmj, hjA, hjx⟩ := h2 m hm'
       exact ⟨j, ZFSet.mem_sdiff.mpr ⟨hjx, fun h ↦ hjA ((hm hj).mp h)⟩, hmj⟩
 
+/-- An eventually splitting sequence has a section which is infinite and has an infinite
+complement. -/
+theorem EventuallySplits.exists_often {A : ZFSet.{u}} (hA : A ∈ N)
+    (h : EventuallySplits N A (aleph1In N)) : ∃ E ∈ N, Often (· ∈ E) ∧ Often (· ∉ E) := by
+  have hw : ZFSet.omega.{u} ∈ N := omega_mem
+  obtain ⟨ξ, hξ, h⟩ := h _ hw fun m hm ↦
+    ⟨_, ZFSet.omega_succ hm, ZFSet.mem_insert _ _, ZFSet.omega_succ hm⟩
+  have hη := succ_mem_aleph1 hξ
+  obtain ⟨h1, h2⟩ := h _ hη (ZFSet.mem_insert _ _)
+  exact ⟨_, sec_mem hA hw (TransitiveModel.trans aleph1In_mem hη),
+    h1.mono fun j hj h ↦ ZFSet.mem_sep.mpr ⟨hj, h.1⟩,
+    h2.mono fun j hj h h' ↦ h.1 (ZFSet.mem_sep.mp h').2⟩
+
 section Iteration
 
 variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
@@ -440,6 +453,57 @@ theorem exists_reals {β E : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
   exact ⟨⟨_, mem_omegaFunsIn.mpr ⟨sUnion_mem hS, h.isFunc hE hE'⟩, fun f hf ↦
     h.dominates hE hE' hf⟩, h.exists_cohen (hsub hEM) hE hE' hNK hS⟩
 
+/-- **Dominating reals and Cohen reals over the stages.** Suppose that over cofinally many stages of
+an iteration of length `ω₂` the last model has a function which dominates the functions of the stage
+and a real which avoids its nowhere dense trees. Then neither the bounding number nor the covering
+number of the meagre ideal is `ℵ₁`. -/
+theorem not_bounding_and_not_meagreCovering_of_reals
+    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G)
+    (hcof : ∀ β ∈ aleph2In M.carrier, ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), β ⊆ α ∧
+      ∀ hK : IsGeneric (FSBook.before M hb hbf hα) (FSCond.res M.carrier G α),
+        (∃ h ∈ omegaFunsIn (M.extend _ hG).carrier, ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,
+          EventuallyLe f h) ∧
+        ∃ c ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hK).carrier,
+          IsNowhereDenseTree T → ¬ InTreeBody c T) :
+    ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
+  have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
+  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have hwi {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hc : IsCountableIn M.carrier B) :
+      HasInjectionIn M.carrier B (aleph1In M.carrier) :=
+    hasInjectionIn_trans hB hw aleph1In_mem hc (hasInjectionIn_of_subset hw omega_subset_aleph1In)
+  have hK {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) :
+      IsGeneric (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β) :=
+    fsIter_generic_restrict hb hbf (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hβ)
+      (isOrdinal_aleph2In.isTransitive _ hβ) hG
+  have hmono {β α : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hα : α ∈ aleph2In M.carrier)
+      (hs : β ⊆ α) : (M.extend _ (hK hβ)).carrier ⊆ (M.extend _ (hK hα)).carrier :=
+    fsIter_extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hα) (ZFSet.mem_insert_of_mem _ hβ) hs
+      (hK hβ) (hK hα) (Set.ext fun p ↦ ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, fsDomain_mono
+        (trans aleph2In_mem hβ) (trans aleph2In_mem hα) hs h.2⟩, h.2⟩⟩)
+  constructor
+  · rintro ⟨F, hF, hFi, hFs, hFu⟩
+    have hww := prod_mem hw hw
+    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf hww (hwi hww
+      (hasInjectionIn_card_prod_self hw (isCardinalIn_alephNatIn 0) fun _ h ↦ h)) hG hF
+      (fun f hf ↦ (mem_powersetIn (hsub hww)).mpr ⟨(mem_omegaFunsIn.mp (hFs hf)).1,
+        (mem_omegaFunsIn.mp (hFs hf)).2.1⟩) hFi
+    obtain ⟨α, hα, hs, h⟩ := hcof β hβ
+    obtain ⟨⟨h, hh, hd⟩, -⟩ := h (hK hα)
+    obtain ⟨f, hf, hn⟩ := hFu h hh
+    exact hn (hd f (mem_omegaFunsIn.mpr ⟨hmono hβ hα hs (hFβ f hf),
+       (mem_omegaFunsIn.mp (hFs hf)).2⟩))
+  · rintro ⟨F, hF, hFi, hFn, hFc⟩
+    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf rndBinSeqs_mem
+      (hwi rndBinSeqs_mem isCountableIn_rndBinSeqs) hG hF
+      (fun T hT ↦ (mem_powersetIn rndBinSeqs_mem).mpr ⟨TransitiveModel.trans hF hT,
+        (hFn T hT).1⟩) hFi
+    obtain ⟨α, hα, hs, h⟩ := hcof β hβ
+    obtain ⟨-, c, hc, hd⟩ := h (hK hα)
+    obtain ⟨T, hT, hcT⟩ := hFc c hc
+    exact hd T (hmono hβ hα hs (hFβ T hT)) (hFn T hT) hcT
+
 /-- In an iteration of Hechler forcing of length `ω₂` neither the bounding number nor the covering
 number of the meagre ideal is `ℵ₁`. -/
 theorem not_bounding_and_not_meagreCovering {A : ZFSet.{u}} (hA : A ∈ M.carrier)
@@ -454,39 +518,9 @@ theorem not_bounding_and_not_meagreCovering {A : ZFSet.{u}} (hA : A ∈ M.carrie
       (ZFSet.mem_insert _ _)) G) :
     ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
-  have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  obtain ⟨E, hEM, hE, hE'⟩ : ∃ E ∈ M.carrier, Often (· ∈ E) ∧ Often (· ∉ E) := by
-    obtain ⟨ξ, hξ, h⟩ := hs _ hw fun m hm ↦
-      ⟨_, ZFSet.omega_succ hm, ZFSet.mem_insert _ _, ZFSet.omega_succ hm⟩
-    have hη := succ_mem_aleph1 hξ
-    obtain ⟨h1, h2⟩ := h _ hη (ZFSet.mem_insert _ _)
-    exact ⟨_, sec_mem hA hw (TransitiveModel.trans aleph1In_mem hη),
-      h1.mono fun j hj h ↦ ZFSet.mem_sep.mpr ⟨hj, h.1⟩,
-      h2.mono fun j hj h h' ↦ h.1 (ZFSet.mem_sep.mp h').2⟩
-  have hwi {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hc : IsCountableIn M.carrier B) :
-      HasInjectionIn M.carrier B (aleph1In M.carrier) :=
-    hasInjectionIn_trans hB hw aleph1In_mem hc (hasInjectionIn_of_subset hw omega_subset_aleph1In)
-  constructor
-  · rintro ⟨F, hF, hFi, hFs, hFu⟩
-    have hww := prod_mem hw hw
-    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf hww (hwi hww
-      (hasInjectionIn_card_prod_self hw (isCardinalIn_alephNatIn 0) fun _ h ↦ h)) hG hF
-      (fun f hf ↦ (mem_powersetIn (hsub hww)).mpr ⟨(mem_omegaFunsIn.mp (hFs hf)).1,
-        (mem_omegaFunsIn.mp (hFs hf)).2.1⟩) hFi
-    obtain ⟨⟨h, hh, hd⟩, -⟩ := exists_reals M hb hbf hβ (hbook β hβ).1 (hbook β hβ).2 hEM hE hE'
-      hG _
-    obtain ⟨f, hf, hn⟩ := hFu h hh
-    exact hn (hd f (mem_omegaFunsIn.mpr ⟨hFβ f hf, (mem_omegaFunsIn.mp (hFs hf)).2⟩))
-  · rintro ⟨F, hF, hFi, hFn, hFc⟩
-    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf rndBinSeqs_mem
-      (hwi rndBinSeqs_mem isCountableIn_rndBinSeqs) hG hF
-      (fun T hT ↦ (mem_powersetIn rndBinSeqs_mem).mpr ⟨TransitiveModel.trans hF hT,
-        (hFn T hT).1⟩) hFi
-    obtain ⟨-, c, hc, hd⟩ := exists_reals M hb hbf hβ (hbook β hβ).1 (hbook β hβ).2 hEM hE hE'
-      hG _
-    obtain ⟨T, hT, hcT⟩ := hFc c hc
-    exact hd T (hFβ T hT) (hFn T hT) hcT
+  obtain ⟨E, hEM, hE, hE'⟩ := hs.exists_often hA
+  exact not_bounding_and_not_meagreCovering_of_reals M hb hbf hG fun β hβ ↦ ⟨β, hβ, fun _ h ↦ h,
+    exists_reals M hb hbf hβ (hbook β hβ).1 (hbook β hβ).2 hEM hE hE' hG⟩
 
 end Iteration
 

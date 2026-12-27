@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Mathias.Basic
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Proper.CountableWitnesses
+import TopologyByExample.Forcing.Combinatorics.InfiniteSets
 
 /-!
 # Nodes of Mathias conditions

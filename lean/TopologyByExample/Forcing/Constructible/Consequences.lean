@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Combinatorics.AxiomsCardinal
+public import TopologyByExample.Forcing.Combinatorics.BoundingNumber
 public import TopologyByExample.Forcing.Combinatorics.ClubGuessing
 public import TopologyByExample.Forcing.Combinatorics.DiamondStar
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Diamond

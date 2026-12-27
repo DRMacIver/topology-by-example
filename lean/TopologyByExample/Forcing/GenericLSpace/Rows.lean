@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
-import TopologyByExample.Forcing.RandomTreeIteration.Model
+import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
 import TopologyByExample.Forcing.GenericLSpace.Iterate
 import TopologyByExample.Forcing.GenericLSpace.NodeSystems
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
@@ -78,7 +78,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
       ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier ZFSet.omega FS (levels j)
         (B.rel hβ K) (aleph1In M.carrier) e :=
     (hspec (M.extend _ hK).carrier _ _ _ (subset_genericExtension _ hK.one_mem hL)).mp (h K hK)
-  refine ⟨B, fun β hβ K hK ↦ (hB β hβ).imp (fun h ↦ h.keepingOrder hJ hY hK) fun h ↦ ?_,
+  refine ⟨B, fun β hβ K hK ↦ (hB β hβ).imp (fun h ↦ h.keepingOrder hK) fun h ↦ ?_,
     fun I β hβ _ K hK ↦ ?_, hhit, fun G hG ↦ ?_⟩
   · obtain ⟨c, hc, hcl, hf⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
     refine ⟨c, hc, hcl.func, fun n _ ξ _ η _ h1 h2 ↦ ?_⟩
@@ -87,7 +87,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
       exacts [h1, h2])
     exact ⟨ρ, hρ, h ξ (.inl rfl), h η (.inr rfl)⟩
   · rcases hB β hβ with h | h
-    · exact .inr (.inl (h.keepingOrder hJ hY hK).traces)
+    · exact .inr (.inl (h.keepingOrder hK).traces)
     · obtain ⟨c, hc, hcl, -⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
       exact .inl ⟨c, hc, hcl⟩
   · refine not_meagreUniformity_and_not_meagreCovering hj hji hL (fun γ hγ ↦ ?_) hG
@@ -114,71 +114,9 @@ private theorem small_of_traced {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
     (hCH : CHIn M.carrier) (hB : ∀ I, B.Traced I) (hG : IsGeneric (B.poset B.index_top) G) :
     BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
-        ¬ ExistsQSetIn (M.extend _ hG).carrier := by
-  have hW := aleph1In_mem (M := M.carrier)
-  have hI := rndBinSeqs_mem (M := M.carrier)
-  have hIc := isCountableIn_rndBinSeqs (M := M.carrier)
-  let N := M.extend _ hG
-  have h1 : aleph1In N.carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
-  have hstage {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) :
-      IsGeneric (B.poset (B.index_lt hγ)) (B.res G γ) :=
-    Book.res_generic B.index_top (B.index_lt hγ) (isOrdinal_aleph2In.isTransitive _ hγ) hG
-  have hstage1 {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) :
-      aleph1In (M.extend _ (hstage hγ)).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hγ)) (hstage hγ)
-  have h0 : ∅ ∈ aleph2In M.carrier := omega_subset_alephNatIn 2 (zfNat_mem_omega 0)
-  have hωω := prod_mem (omega_mem (M := M.carrier)) (omega_mem (M := M.carrier))
-  have hωωc : IsCountableIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega) :=
-    hasInjectionIn_card_prod_self omega_mem (isCardinalIn_alephNatIn 0) fun _ h ↦ h
-  refine and_assoc.mp ⟨?_, ?_⟩
-  · obtain ⟨x, hx, hxf, hc⟩ := exists_catches_cones (B.chIn_stage hCH h0 (hstage h0))
-    have hKN := Book.extend_mono B.index_top (B.index_lt h0)
-      (isOrdinal_aleph2In.isTransitive _ h0) hG (hstage h0)
-    have hruns : HasRuns N.carrier x := hasRuns_of_catches
-      (N₀ := (M.extend _ (hstage h0)).carrier) fun k hk b hb ↦ by
-        have h := hc.runs hk hb
-        have hr := runs_mem (aleph1In_mem (M := (M.extend _ (hstage h0)).carrier)) hx
-          (trans (trans omega_mem (zfNat_mem_omega 2)) hb)
-        rw [hstage1 h0] at h hr
-        rw [h1]
-        exact catches_top hB hG hωω hωωc h0 (hstage h0) (fun e he ↦ subset_of_mem_starts he) hr
-          (starts_mem hk) spined_runs h
-    have hxf' : ZFSet.IsFunc (aleph1In N.carrier) (cantorRealsIn N.carrier) x := by
-      rw [h1, ← hstage1 h0]
-      refine ⟨fun z hz ↦ ?_, hxf.2⟩
-      obtain ⟨ξ, hξ, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hxf.1 hz)
-      obtain ⟨hy, hyf⟩ := mem_cantorRealsIn.mp hy
-      exact ZFSet.pair_mem_prod.mpr ⟨hξ, mem_cantorRealsIn.mpr ⟨hKN hy, hyf⟩⟩
-    exact ⟨hruns.boundingNumberEqAleph1In (hKN hx) hxf',
-      hruns.splittingNumberEqAleph1In (hKN hx) hxf'⟩
-  · rintro ⟨X, hX, hXu, hXQ⟩
-    obtain ⟨x, hx, hxi⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hX hXu
-    have hr := segments_mem (N := N.carrier) aleph1In_mem hx
-    have hxf : ZFSet.IsFunc (aleph1In M.carrier) (cantorRealsIn N.carrier) x := by
-      rw [← h1]
-      refine ⟨fun z hz ↦ ?_, hxi.1.2⟩
-      obtain ⟨ξ, hξ, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hxi.1.1 hz)
-      exact ZFSet.pair_mem_prod.mpr ⟨hξ, hXQ.1 hy⟩
-    rw [h1] at hr
-    obtain ⟨γ, hγ, h⟩ := Book.exists_stage_forall hG [segments (aleph1In M.carrier) x] fun Y hY ↦ by
-      obtain rfl := List.mem_singleton.mp hY
-      exact ⟨hr, _, prod_mem hW hI, hasInjectionIn_prod_of_bounds hW isCardinalIn_aleph1In
-        omega_subset_aleph1In hW hI (hasInjectionIn_refl hW)
-        (hasInjectionIn_trans hI omega_mem hW hIc
-          (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)), segments_subset⟩
-    have hrK := h (hstage hγ) _ (List.mem_singleton.mpr rfl)
-    have hKN := Book.extend_mono B.index_top (B.index_lt hγ)
-      (isOrdinal_aleph2In.isTransitive _ hγ) hG (hstage hγ)
-    have hMK : M.carrier ⊆ (M.extend _ (hstage hγ)).carrier :=
-      subset_genericExtension _ (hstage hγ).one_mem
-    obtain ⟨A, hA, hAW, hAu, hc⟩ := exists_catches_rowsOff (B.chIn_stage hCH hγ (hstage hγ))
-      rndBinSeqs_mem isCountableIn_rndBinSeqs hrK
-    rw [hstage1 hγ] at hAW hAu hc
-    have h := catches_top hB hG hI hIc hγ (hstage hγ) (fun e he ↦ subset_of_mem_rowsOff he) hrK
-      (rowsOff_mem (hMK hW) rndBinSeqs_mem hrK hA)
-      (spined_rowsOff (isFunc_of_segments_mem (hMK hW) hxf hrK)) hc
-    exact Catches.not_isQSetIn hx hxi (hKN hA) (h1.symm ▸ hAW) (h1.symm ▸ hAu) (h1.symm ▸ h) hXQ
+        ¬ ExistsQSetIn (M.extend _ hG).carrier :=
+  B.small_of_catches hCH hG fun _ hγ hK _ hr _ hEm hE hs h ↦
+    catches_top hB hG questions_mem isCountableIn_questions hγ hK hE hr hEm hs h
 
 /-- A sequence which catches a family with spines in the ground model does so in the final model. -/
 private theorem catches_ground {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}

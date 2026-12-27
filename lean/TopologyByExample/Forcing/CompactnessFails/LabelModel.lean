@@ -42,8 +42,8 @@ variable {M : CTM.{u}} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
 
 /-- The stages have clustered or linked colourings, or are ccc with countable traces. -/
 theorem isTempered (h : IsLabelled hb hbf raw t d L) (hdW : d.W = aleph1In M.carrier)
-    (hL : L ∈ M.carrier) (hrf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names raw)
-    (ht : t ∈ M.carrier) (h0t : ∅ ∈ t) : (wide M.carrier).IsTempered hb hbf d := by
+    (hL : L ∈ M.carrier) (hrf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names raw) :
+    (wide M.carrier).IsTempered hb hbf d := by
   let I := wide M.carrier
   refine fun β hβ ↦ ⟨h.good hdW hβ, fun K hK ↦ ?_⟩
   let N := (M.extend _ hK).carrier
@@ -86,7 +86,7 @@ theorem isTempered (h : IsLabelled hb hbf raw t d L) (hdW : d.W = aleph1In M.car
   · refine .inr ⟨fun A hA' hAW hAa ↦ ?_, fun δ hδ ↦ ?_⟩
     · have hr : RelCCC N (aleph1In N) S := by
         rw [← h1] at hA
-        exact hA.relCCC (hsub ht) h0t
+        exact hA.relCCC
       rw [h1] at hr
       exact hr A hA' hAW fun x hx y hy hxy hz ↦ hAa x hx y hy hxy
         ((hmeet (hAW hx) (hAW hy)).mpr hz)
@@ -118,7 +118,6 @@ uncountable `Q`-set, in which the admissible posets of size at most `ℵ₁` hav
 `ℵ₁` given dense sets. -/
 theorem LabelGround.exists_model {K M₀ M : CTM.{u}} {d : EscapeData.{u}}
     (hd : LabelGround K M₀ M d) (T : ForcingPoset M.carrier) (hT : HasCCC M.carrier T)
-    (h0T : ∅ ∈ T.P)
     (hTc : ∀ s ∈ T.P, ∀ s' ∈ T.P, (∃ r ∈ T.P, s ⊆ r ∧ s' ⊆ r) → T.Compat s s') :
     ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
       HasCCC M.carrier P ∧ HasCCC M.carrier (prodPoset P T) ∧
@@ -189,7 +188,7 @@ theorem LabelGround.exists_model {K M₀ M : CTM.{u}} {d : EscapeData.{u}}
   obtain ⟨hbo, hsp⟩ := bounding_and_splitting_of_escapes hd.data hd.index
     (hd.points ▸ fun _ h ↦ h) hZ0 hF hFc hj hJn hd.escapes
     (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)
-    (h.isTempered hd.index hL hrf' T.P_mem h0T) hcc hLi hG
+    (h.isTempered hd.index hL hrf') hcc hLi hG
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier := ccc_aleph1In_eq M _ hccc hG
   have hXK := cantorRealsIn_mem (M := K.carrier)

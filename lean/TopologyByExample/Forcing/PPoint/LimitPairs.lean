@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Model.DependentChoice
+public import TopologyByExample.Forcing.Model.ChoiceRecursion
 
 /-!
 # Iterating a definable partial transition on pairs

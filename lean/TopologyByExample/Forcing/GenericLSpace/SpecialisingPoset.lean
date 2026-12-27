@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.CompactLSpaces.SouslinThin
 public import TopologyByExample.Forcing.GenericLSpace.KeepingOrder
 public import TopologyByExample.Forcing.Model.InclusionRelations
 import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.HechlerSouslin.Trees
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 

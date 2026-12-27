@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Ordinals
 public import TopologyByExample.Forcing.Boolean.Evaluation
 public import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.Definability.Choice

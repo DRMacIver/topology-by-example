@@ -19,6 +19,7 @@ public import TopologyByExample.Forcing.Random.Pullback
 public import TopologyByExample.Forcing.Random.Reals
 public import TopologyByExample.Forcing.Random.Supports
 public import TopologyByExample.Forcing.Random.TreeMeasure
+import TopologyByExample.Forcing.Combinatorics.Scales
 import TopologyByExample.Forcing.Definability.Choice
 
 /-!
@@ -43,17 +44,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
-
-/-- Eventual domination is transitive on functions from `ω` to `ω`. -/
-theorem EventuallyLe.trans_of {f g h : ZFSet.{u}} (h1 : EventuallyLe f g)
-    (h2 : EventuallyLe g h) : EventuallyLe f h := by
-  obtain ⟨a, ha, ha'⟩ := h1
-  obtain ⟨b, hb, hb'⟩ := h2
-  obtain ⟨a, rfl⟩ := mem_omega_iff.mp ha
-  obtain ⟨b, rfl⟩ := mem_omega_iff.mp hb
-  exact ⟨_, zfNat_mem_omega (max a b), fun n hn hle x hx ↦
-    hb' n hn (fun _ h ↦ hle (zfNat_subset_iff.mpr (le_max_right a b) h))
-      (ha' n hn (fun _ h ↦ hle (zfNat_subset_iff.mpr (le_max_left a b) h)) hx)⟩
 
 /-- Eventual domination, stated through the graphs of the two functions. -/
 @[expose] def GraphLe (f g : ZFSet.{u}) : Prop :=

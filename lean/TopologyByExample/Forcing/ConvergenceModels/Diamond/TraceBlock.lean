@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOne
-public import TopologyByExample.Forcing.Cardinals.PowersUnderCH
 public import TopologyByExample.Forcing.Combinatorics.ClosingChain
 public import TopologyByExample.Forcing.Definability.PureToDefinable
 public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
@@ -37,7 +36,6 @@ import Mathlib.MeasureTheory.Covering.Besicovitch
 import TopologyByExample.Forcing.Cardinals.ClosureOrdinals
 import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 import TopologyByExample.Forcing.DiamondModels.Iteration
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.JointProfiles.Profiles
 
 /-!

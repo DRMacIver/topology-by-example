@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.SouslinFree.Countable.Family
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.ProperPreservation.Decided
 
 /-!
@@ -156,7 +156,7 @@ theorem exists_stepFamily (hN : InseparableStepsIn N) (hA : A ∈ N)
   have hW {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : W n ∈ N := by
     have := trans hω hn
     exact sep_mem_of_definable (by zfdef) hω
-  obtain ⟨α₀, hα₀, hbound⟩ := exists_countable_bound (N := N) hω isCountableIn_omega
+  obtain ⟨α₀, hα₀, hbound⟩ := exists_countable_bound (M := N) hω isCountableIn_omega
     (R := fun n ε ↦ ∀ X ∈ powersetIn N ZFSet.omega, (∀ m ∈ ZFSet.omega, m ∈ X ↔ ∃ i ∈ ZFSet.omega,
       ZFSet.pair (ZFSet.pair m (zfNat.{u} 1)) i ∈ p ∧ ZFSet.pair n i ∈ D) →
         (∀ α ∈ aleph1In N, AlmostIn Y α X → α ∈ ε) ∨ ∀ α ∈ aleph1In N, AlmostOut Y α X → α ∈ ε)

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stems
 public import TopologyByExample.Forcing.HechlerIteration.Book
-import TopologyByExample.Forcing.Axioms.CentredColours
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 
 /-!
 # The bookkeeping of the iteration

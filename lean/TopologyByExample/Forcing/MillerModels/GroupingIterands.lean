@@ -18,7 +18,7 @@ We call a poset *grouping* if it adds an infinite set of naturals which is almos
 member of each family of this kind.
 
 * Miller forcing is grouping, by the record values of the Miller real (`addsGrouping_miller`).
-  This is the theorem of Codex (OpenAI's AI model) in `Forcing/Miller/GroupingStep.lean`.
+  The proof is in `Forcing/Miller/Grouping.lean`.
 * Laver forcing is grouping (`addsGrouping_laver`): a Laver tree is a Miller tree, so there is a
   function `f` such that each node above the stem and bounded by `n` has a successor with last
   value in `[n, f n)`. Some member `a` of the family meets all sets of successors in infinite sets,

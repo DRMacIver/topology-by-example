@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.TreePoset.Poset
 /-!
 # `ω₂` closure and transfer theorems for coherent direct limits
 
-Built natively on `DirectSystem.lean` and `Bookkeeping.lean`:
+For a coherent direct system of length `ω₂`:
 - `ccc_of_omega2` and `aleph1_of_omega2`.
 - `subset_at_stage` and `omega_fun_at_stage`.
 - `localizes_of_omega2`, `sections_of_omega2`, `appears_family_omega2`,

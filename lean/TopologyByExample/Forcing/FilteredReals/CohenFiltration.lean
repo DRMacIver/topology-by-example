@@ -351,7 +351,7 @@ private theorem isCountableIn_segments {V : Set ZFSet.{u}} [TransitiveModel V] {
     (hSc : IsCountableIn V S) :
     IsCountableIn V (ZFSet.sep (fun T ↦ ∃ β ∈ α, ∀ i ∈ S, i ∈ T ↔ i ∈ β) (powersetIn V S)) := by
   have hp := powersetIn_mem hS
-  refine CccPrecaliber.isCountableIn_of_injective (B := insert κ S)
+  refine isCountableIn_of_injective (B := insert κ S)
     (R := fun γ T ↦ ∀ i ∈ S, i ∈ T ↔ i ∈ γ)
     (sep_mem_of_definable (by zfdef) hp) (insert_mem hκ hS) (isCountableIn_insert hκ hS hSc)
     (by zfdef) (fun T hT ↦ ?_) fun γ _ T hT T' hT' h h' ↦ ?_
@@ -474,7 +474,7 @@ theorem tracedFiltrationIn_cohenAleph2 {M : CTM.{u}} (hCH : CHIn M.carrier) {G :
     have hTQ : ZFSet.prod T Q.P ∈ V := prod_mem hT hQV
     have hC : C ∈ V := sep_mem_of_definable (by zfdef [hD]) hR
     refine ⟨C, hC, ?_, fun c hc ↦ ?_, fun β hβ a ha hβa hax ↦ ?_⟩
-    · refine CccPrecaliber.isCountableIn_of_injective hC hTQ (isCountableIn_prod hT hQV hTc hQc) hD
+    · refine isCountableIn_of_injective hC hTQ (isCountableIn_prod hT hQV hTc hQc) hD
         (fun y hy ↦ (ZFSet.mem_sep.mp hy).2) ?_
       rintro z - y hy y' hy' ⟨T', -, s, -, rfl, -, h3⟩ ⟨T'', -, s', -, he, -, h4⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he

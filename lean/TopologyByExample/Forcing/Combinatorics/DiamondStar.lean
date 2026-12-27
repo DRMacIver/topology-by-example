@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
+public import TopologyByExample.Forcing.Combinatorics.Club
 
 /-!
 # `♢*` implies `♢`
@@ -527,7 +527,7 @@ theorem diamondStarIn_implies_diamondIn (hDS : DiamondStarIn M) : DiamondIn M :=
         rw [hDnApp α hα]; exact fun _ h => (ZFSet.mem_sep.mp h).1, hAll⟩
     push Not at hNotStat
     obtain ⟨Xn, hXnP, hNotS⟩ := hNotStat
-    simp only [IsStationaryIn, not_and, not_forall, not_exists] at hNotS
+    simp only [IsStationaryIn, IsStationaryInAt, not_and, not_forall, not_exists] at hNotS
     obtain ⟨Cn, hCnM, hCnClub, hDisj⟩ := hNotS (fun _ h => (ZFSet.mem_sep.mp h).1)
     refine ⟨Xn, hXnP, Cn, (TransitiveModel.mem_powersetIn hω1M).mpr ⟨hCnM, hCnClub.1⟩,
       hCnClub, fun α hαC hEq => hDisj α (ZFSet.mem_sep.mpr ⟨hCnClub.1 hαC, by

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ShortMathias.Stage
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
 import TopologyByExample.Forcing.IndependentSplitting.Uniform
 
 /-!
@@ -58,47 +59,20 @@ theorem exists_stage (hO : O ∈ N) (hwO : ZFSet.omega ⊆ O)
   have hc : IsCountableIn N F :=
     hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (hasInjectionIn_refl hw)
-  have hFB := prod_mem hF hB
-  have hi := hasInjectionIn_trans hFB (prod_mem hO hO) hO (hasInjectionIn_prod_map hF hB hO hO
+  obtain ⟨R, hR, hRs, f, hfN, hff, get, put', hz, hRe⟩ := exists_relation_copy_prod
+    (L := fun s a t b ↦ t ⊆ s ∧ a ⊆ b ∧ ∀ x ∈ s, x ∉ t → x ∈ b) hO hF hB hOO
     (hasInjectionIn_trans hF hw hO hc (hasInjectionIn_of_subset hw hwO))
-    (hasInjectionIn_trans hB hP hO (hasInjectionIn_of_subset hB ZFSet.sep_subset) hpow)) hOO
-  have hz := ZFSet.pair_mem_prod.mpr ⟨hF0, hwB⟩
-  obtain ⟨f, hfN, hff, hs, hz⟩ := Hechler.exists_pointed hO hFB (hwO ZFSet.omega_zero) hz
-    (hasSurjectionIn_of_hasInjectionIn hFB hO hz hi)
-  have get {ξ} (hξ : ξ ∈ O) : ∃ s ∈ F, ∃ a ∈ B, ZFSet.pair ξ (ZFSet.pair s a) ∈ f := by
-    obtain ⟨x, hx, -⟩ := hff.2 ξ hξ
-    obtain ⟨s, hs, a, ha, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hff.1 hx)).2
-    exact ⟨s, hs, a, ha, hx⟩
-  have put {s a} (hs' : s ∈ F) (ha : a ∈ B) : ∃ ξ ∈ O, ZFSet.pair ξ (ZFSet.pair s a) ∈ f :=
-    hs _ (ZFSet.pair_mem_prod.mpr ⟨hs', ha⟩)
+    (hasInjectionIn_trans hB hP hO (hasInjectionIn_of_subset hB ZFSet.sep_subset) hpow)
+    (hwO ZFSet.omega_zero) hF0 hwB (by zfdef)
+  replace hff := hff.1
+  replace get {ξ} (hξ : ξ ∈ O) := get ξ hξ
+  have put {s a} (hs : s ∈ F) (ha : a ∈ B) := put' s hs a ha
   have uniq {ξ s a t b} (h : ZFSet.pair ξ (ZFSet.pair s a) ∈ f)
       (h' : ZFSet.pair ξ (ZFSet.pair t b) ∈ f) : s = t ∧ a = b :=
     ZFSet.pair_inj.mp ((isFunction_of_isFunc hff).2 _ _ _ h h')
-  let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ O, ∃ η ∈ O, p = ZFSet.pair ξ η ∧
-    ∃ s ∈ F, ∃ a ∈ B, ∃ t ∈ F, ∃ b ∈ B, ZFSet.pair ξ (ZFSet.pair s a) ∈ f ∧
-      ZFSet.pair η (ZFSet.pair t b) ∈ f ∧ t ⊆ s ∧ a ⊆ b ∧ ∀ x ∈ s, x ∉ t → x ∈ b)
-    (ZFSet.prod O O)
-  have hR : R ∈ N := by
-    refine sep_mem' (prod_mem hO hO) ?_
-    zfdef
   have le {ξ η s t a b} (hξ : ZFSet.pair ξ (ZFSet.pair s a) ∈ f)
-      (hη : ZFSet.pair η (ZFSet.pair t b) ∈ f) :
-      ZFSet.pair ξ η ∈ R ↔ t ⊆ s ∧ a ⊆ b ∧ ∀ x ∈ s, x ∉ t → x ∈ b := by
-    constructor
-    · intro h
-      obtain ⟨-, _, -, _, -, hp, _, -, _, -, _, -, _, -, h1, h2, h⟩ := ZFSet.mem_sep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      obtain ⟨rfl, rfl⟩ := uniq hξ h1
-      obtain ⟨rfl, rfl⟩ := uniq hη h2
-      exact h
-    · intro h
-      obtain ⟨hξ', h⟩ := And.intro (ZFSet.pair_mem_prod.mp (hff.1 hξ)) h
-      obtain ⟨hη', htb⟩ := ZFSet.pair_mem_prod.mp (hff.1 hη)
-      obtain ⟨hs, ha⟩ := ZFSet.pair_mem_prod.mp hξ'.2
-      obtain ⟨ht, hb⟩ := ZFSet.pair_mem_prod.mp htb
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ'.1, hη'⟩, ξ, hξ'.1, η, hη', rfl,
-        s, hs, a, ha, t, ht, b, hb, hξ, hη, h⟩
-  refine ⟨R, hR, ZFSet.sep_subset, fun ξ hξ ↦ ?_, fun ξ hξ ↦ ?_,
+      (hη : ZFSet.pair η (ZFSet.pair t b) ∈ f) := hRe _ _ _ _ _ _ hξ hη
+  refine ⟨R, hR, hRs, fun ξ hξ ↦ ?_, fun ξ hξ ↦ ?_,
     fun ξ hξ η hη ζ hζ h1 h2 ↦ ?_, ?_, ?_⟩
   · obtain ⟨s, -, a, -, hs⟩ := get hξ
     exact (le hs hs).mpr ⟨fun _ h ↦ h, fun _ h ↦ h, fun _ h h' ↦ (h' h).elim⟩

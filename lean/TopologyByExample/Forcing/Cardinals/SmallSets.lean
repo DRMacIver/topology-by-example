@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
-public import TopologyByExample.Forcing.Cardinals.CountableUnions
+public import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
+public import TopologyByExample.Forcing.Cardinals.Unions
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Model.PairingNaturals
 import TopologyByExample.Forcing.Cardinals.Hessenberg
 import TopologyByExample.Forcing.Cardinals.Regular
 import TopologyByExample.Forcing.Definability.Choice

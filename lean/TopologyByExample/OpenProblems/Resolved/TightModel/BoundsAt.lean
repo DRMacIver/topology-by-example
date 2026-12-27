@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.Definability.Choice
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.TightModel.LabelGraph
 

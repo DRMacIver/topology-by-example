@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.QSetIteration.Ground
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Universe.QSet
+import TopologyByExample.Forcing.Preservation.GCH
 
 /-!
 # The first step of the iterations with a `Q`-set

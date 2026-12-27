@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.PseudoIntersectionPower
 public import TopologyByExample.Forcing.Cohen.ChainCondition
 public import TopologyByExample.Forcing.Cohen.ClubGuessing
 public import TopologyByExample.Forcing.Cohen.NSVTower
@@ -12,8 +13,11 @@ public import TopologyByExample.Forcing.CountablyClosed.Diamond
 public import TopologyByExample.Forcing.CountablyClosed.DiamondNames
 public import TopologyByExample.Forcing.CountablyClosed.Models
 public import TopologyByExample.Forcing.Examples.StemForcing.Reals
-public import TopologyByExample.Forcing.Preservation.PowerOfAleph2
-import TopologyByExample.Forcing.Preservation.ContinuumBound
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
+public import TopologyByExample.Forcing.Preservation.PowerBounds
+import TopologyByExample.Forcing.Combinatorics.DiamondCH
+import TopologyByExample.Forcing.Combinatorics.SouslinTree.Diamond
+import TopologyByExample.Forcing.Constructible.Consequences
 
 /-!
 # A model with a Souslin tree in which `ℵ₁ < 𝔰`, `ℵ₁ < 𝔟` and `𝔠 = ℵ₂ < 2 ^ ℵ₁`
@@ -142,10 +146,10 @@ theorem exists_ctm_stemForcing_iteration :
     rw [h2Eq, h5Eq]
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub12 aleph2In_mem))
       (hSub12 (TransitiveModel.powersetIn_mem aleph2In_mem)) (hSub12 (alephNatIn_mem 5))
-      (powerset_le_ground_of_inj M₁ P₂ hG₂ aleph2In_mem isCardinalIn_aleph2In
+      (forcing_powersetIn_bound_of_small M₁ P₂ hG₂ aleph2In_mem isCardinalIn_aleph2In
         (omega_subset_alephNatIn 2) hasInjectionIn_fsDomain_aleph2) ⟨e, hSub12 heM, heInj⟩
   have hNotPowCGeW : ¬ PowerContinuumGeAlephOmegaIn M₂.carrier :=
-    not_powerContinuumGeAlephOmega_of_alephNat (M := M₂.carrier) hC2 hPow2To5₂
+    not_powerContinuumGeAlephOmegaIn_of_le (M := M₂.carrier) (j := 2) hC2.2 hPow2To5₂
   exact ⟨M₁, book, eStems, hBookM, hBookFunc, G₂, hG₂, heM, heSurj, hBook, hST,
     hNotS1, hNotB1, hC2, hNotPow1, hNotPowCGeW⟩
 

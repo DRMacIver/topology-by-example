@@ -8,9 +8,8 @@ module
 public import TopologyByExample.Axioms.Independence.NSVTower
 public import TopologyByExample.Forcing.Extension.ProductComm
 public import TopologyByExample.Forcing.NSVTower.CentredModel
-public import TopologyByExample.Forcing.NSVTower.CentredSentence
+public import TopologyByExample.Forcing.NSVTower.Sentence
 public import TopologyByExample.Forcing.PreorderFilters
-public import TopologyByExample.Forcing.Souslin.ProductCCC
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
@@ -33,7 +32,7 @@ This file bridges two `σ`-centred forcing axioms from the forcing library into
 
 2. **`σ`-centred NSV towers (`NSV_σ`)** (`existsSigmaCentredNSVTowerSentence` /
    `ExistsSigmaCentredNSVTowerIn` ↔ `OrdinalCombinatorics.ExistsSigmaCentredNSVTower`):
-   * `nsvIsSigmaCentredIn_univ_iff`: `nsvIsSigmaCentredIn Set.univ poset` agrees with
+   * `isSigmaCentredIn_univ_iff`: `IsSigmaCentredIn Set.univ poset` agrees with
      `SetTheory.IsSigmaCentred poset.Conditions`.
    * `existsSigmaCentredNSVTowerIn_univ_iff` and
      `satisfies_existsSigmaCentredNSVTowerSentence_univ_iff` (reusing `nsvPosetOrderIso` from
@@ -233,41 +232,11 @@ def martinAxiomSigmaCentredIndependentOfZFC :
 
 /-! ### Faithfulness and independence of `ExistsSigmaCentredNSVTower` -/
 
-/-- `nsvIsSigmaCentredIn Set.univ poset` agrees with `SetTheory.IsSigmaCentred poset.Conditions`. -/
-theorem nsvIsSigmaCentredIn_univ_iff {poset : ForcingPoset (Set.univ : Set ZFSet.{0})} :
-    nsvIsSigmaCentredIn (Set.univ : Set ZFSet.{0}) poset ↔ IsSigmaCentred poset.Conditions := by
+/-- `IsSigmaCentredIn Set.univ poset` agrees with `SetTheory.IsSigmaCentred poset.Conditions`. -/
+theorem isSigmaCentredIn_univ_iff {poset : ForcingPoset (Set.univ : Set ZFSet.{0})} :
+    IsSigmaCentredIn (Set.univ : Set ZFSet.{0}) poset ↔ IsSigmaCentred poset.Conditions := by
   constructor
-  · rintro ⟨f, -, hfFunc, hCent⟩
-    let fiber (n : ℕ) : Set poset.Conditions :=
-      {p | ZFSet.pair p.val (zfNat.{0} n) ∈ f}
-    refine ⟨Set.range fiber, Set.countable_range fiber, ?_, ?_⟩
-    · rintro _ ⟨n, rfl⟩ F hF
-      let F_zf : ZFSet.{0} := ZFSet.range fun x : F => x.val.val
-      have hF_mem : F_zf ∈ finSubsetsIn (Set.univ : Set ZFSet.{0}) poset.P := by
-        refine (mem_finSubsetsIn (Set.mem_univ _)).mpr ⟨Set.mem_univ _, ?_, ?_⟩
-        · intro x hx
-          obtain ⟨⟨p, _⟩, rfl⟩ := ZFSet.mem_range.mp hx
-          exact p.property
-        · rw [isFiniteIn_univ_iff]
-          have hcoe : (F_zf : Set ZFSet.{0}) =
-              (fun p : poset.Conditions => p.val) '' (F : Set _) := by
-            ext x
-            simp only [SetLike.mem_coe, F_zf, ZFSet.mem_range, Set.mem_image]
-            exact ⟨fun ⟨⟨p, hp⟩, hpx⟩ => ⟨p, hp, hpx⟩, fun ⟨p, hp, hpx⟩ => ⟨⟨p, hp⟩, hpx⟩⟩
-          rw [hcoe]
-          exact F.finite_toSet.image _
-      have hF_fib : ∀ p ∈ F_zf, ZFSet.pair p (zfNat.{0} n) ∈ f := by
-        intro x hx
-        obtain ⟨⟨p, hpF⟩, rfl⟩ := ZFSet.mem_range.mp hx
-        exact hF (Finset.mem_coe.mpr hpF)
-      obtain ⟨r, hrP, hrLe⟩ := hCent (zfNat.{0} n) (zfNat_mem_omega n) F_zf hF_mem hF_fib
-      exact ⟨⟨r, hrP⟩, fun p hpF => hrLe p.val (ZFSet.mem_range.mpr ⟨⟨p, hpF⟩, rfl⟩)⟩
-    · ext p
-      simp only [Set.mem_sUnion, Set.mem_range, Set.mem_univ, iff_true]
-      obtain ⟨y, hpy, _⟩ := hfFunc.2 p.val p.property
-      have hyW : y ∈ ZFSet.omega.{0} := (ZFSet.pair_mem_prod.mp (hfFunc.1 hpy)).2
-      obtain ⟨n, rfl⟩ := mem_omega_iff.mp hyW
-      exact ⟨fiber n, ⟨n, rfl⟩, hpy⟩
+  · exact isSigmaCentred_conditions_of_isSigmaCentredIn_univ
   · intro hSC
     obtain ⟨C, hCcnt, hCcent, hCcov⟩ := hSC
     have hCne : C.Nonempty := by
@@ -287,8 +256,8 @@ theorem nsvIsSigmaCentredIn_univ_iff {poset : ForcingPoset (Set.univ : Set ZFSet
     have hpick : ∀ (p : {x : ZFSet.{0} // x ∈ poset.P}),
         (⟨p.val, p.property⟩ : poset.Conditions) ∈ enum (pick p) := fun p => (hex p).choose_spec
     let f : ZFSet.{0} := funGraph poset.P fun p => zfNat.{0} (pick p)
-    refine ⟨f, Set.mem_univ _, isFunc_funGraph fun p => zfNat_mem_omega (pick p),
-      fun wn hwn F hFmem hFfib => ?_⟩
+    refine isSigmaCentredIn_iff_exists_colouring.mpr ⟨f, Set.mem_univ _,
+      isFunc_funGraph fun p => zfNat_mem_omega (pick p), fun wn hwn F hFmem hFfib => ?_⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hwn
     obtain ⟨-, hFsub, hFfin⟩ := (mem_finSubsetsIn (Set.mem_univ _)).mp hFmem
     rw [isFiniteIn_univ_iff] at hFfin
@@ -339,7 +308,7 @@ theorem existsSigmaCentredNSVTowerIn_univ_iff :
         dsimp only [A']
         rw [OrderIso.apply_symm_apply, codeSetNat_decodeSetNat hsub, hval]
     refine ⟨A', isIncOmega1TowerIn_codeOmegaOneTower_iff.mp (hAeq ▸ hAtow), fun C hC => ?_⟩
-    have hSC := nsvIsSigmaCentredIn_univ_iff.mp
+    have hSC := isSigmaCentredIn_univ_iff.mp
       (hAsc (codeSpaceClub C) (Set.mem_univ _) (isClubIn_univ_codeSpaceClub_iff.mpr hC))
     rw [← hAeq] at hSC
     exact isSigmaCentred_of_orderIso (nsvPosetOrderIso A' C).symm hSC
@@ -360,7 +329,7 @@ theorem existsSigmaCentredNSVTowerIn_univ_iff :
       rw [codeSpaceClub, himg]
       exact congrArg Subtype.val ((setEquivSubset omegaOneOrd).apply_symm_apply ⟨C, hCsub⟩)
     rw [← hCeq] at hC ⊢
-    rw [nsvIsSigmaCentredIn_univ_iff]
+    rw [isSigmaCentredIn_univ_iff]
     exact isSigmaCentred_of_orderIso (nsvPosetOrderIso A C')
       (hAsc C' (isClubIn_univ_codeSpaceClub_iff.mp hC))
 

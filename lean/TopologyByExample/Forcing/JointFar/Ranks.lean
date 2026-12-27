@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Submodels.CountableModel
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.TreePoset.Params
 

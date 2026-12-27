@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.Regular
 public import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Cardinals.CountableUnions
 import TopologyByExample.Forcing.Model.ChoiceRecursion
 
 /-!

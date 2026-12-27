@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.SmallSets
+public import TopologyByExample.Forcing.Cohen.CCC
 public import TopologyByExample.Forcing.CohenSymmetry.Density
 public import TopologyByExample.Forcing.Model.FunctionValues
 

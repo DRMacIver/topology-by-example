@@ -92,7 +92,7 @@ theorem IsPart.compat (h : IsPart Q e S) {p q : ZFSet.{u}} (hp : p ∈ S) (hq : 
   obtain ⟨r', hr', hle, -⟩ := h.reduce r hr
   exact ⟨r', hr', h.le_iff.mpr ⟨hr', hp, hle p hp h1⟩, h.le_iff.mpr ⟨hr', hq, hle q hq h2⟩⟩
 
-/-- **The chain condition.** If `U × Q` is ccc in `N`, then so is `S × (U × Q)`. -/
+/-- If `U × Q` is ccc in `N`, then so is `S × (U × Q)`. -/
 theorem Copies.hasCCC_prod (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e S) (hVN : V ⊆ N)
     (hc : HasCCC N ((prodPoset U Q).lift hVN)) :
     HasCCC N (prodPoset (hS.poset.lift hVN) ((prodPoset U Q).lift hVN)) := by
@@ -150,12 +150,12 @@ theorem IsPart.exists_filter (hS : IsPart Q e S) (hM : ProductMartin V N T I s)
   obtain ⟨r, hr, h, h'⟩ := h3 p hp q hq
   exact ⟨r, hr, (hS.le_iff.mp h).2.2, (hS.le_iff.mp h').2.2⟩
 
-/-- **The parts are `σ`-centred.** -/
+/-- The parts are `σ`-centred. -/
 theorem Copies.isSigmaCentredIn (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e S)
     (hM : ProductMartin V N T I s)
     (hc : HasCCC N (prodPoset (hS.poset.lift hM.subset) (T.lift hM.subset)))
     (hSi : HasInjectionIn V S (aleph1In V)) :
-    nsvIsSigmaCentredIn N (hS.poset.lift hM.subset) := by
+    IsSigmaCentredIn N (hS.poset.lift hM.subset) := by
   have hVN := hM.subset
   have hSN := hVN hS.mem
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
@@ -173,7 +173,7 @@ theorem Copies.isSigmaCentredIn (he : e ∈ V) (h : Copies Q e) (hS : IsPart Q e
         (by simp [hH, hVN he])).of_iff fun _ _ ↦ Iff.rfl) fun p hp ↦ by
           obtain ⟨r, hr, m, hm, h⟩ := hm p hp
           exact ⟨m, hm, r, hr, h⟩
-  refine ⟨f, hf, hff, fun n hn F hF hFn ↦ ?_⟩
+  refine isSigmaCentredIn_iff_exists_colouring.mpr ⟨f, hf, hff, fun n hn F hF hFn ↦ ?_⟩
   rw [mem_finSubsetsIn_iff (hS.poset.lift hVN).P_mem] at hF
   obtain ⟨r, hr, hrF⟩ := exists_mem_filter_forall (Q := Q) h1 hd
     (K := fun p r ↦ ZFSet.pair (ZFSet.pair n p) r ∈ e) (fun p r r' ↦ h.mono n p r r') hF.2

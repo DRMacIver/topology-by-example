@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Recursion
 public import TopologyByExample.Forcing.Model.Elements
-import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 
 /-!
 # The equations at zero, successor and limit stages

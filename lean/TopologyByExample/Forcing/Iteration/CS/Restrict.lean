@@ -134,7 +134,7 @@ theorem csIterConcat_props {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M �
       · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
         exact ⟨Or.inr ⟨hzr', δ, v, rfl, hNot⟩, δ, hδ'γ, v, rfl⟩
   -- Prove by well-founded induction on `δ ∈ insert α α` that `restrict w δ ∈ P_δ` and
-  -- `restrict w δ ≤_δ restrict r δ`!
+  -- `restrict w δ ≤_δ restrict r δ`.
   have hMain : ∀ δ ∈ insert α α,
       restrict w δ ∈ csIterP M spec δ ∧
       ZFSet.pair (restrict w δ) (restrict r δ) ∈ csIterLe M spec δ := by
@@ -479,7 +479,7 @@ theorem csIter_limit_union {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec M �
     obtain ⟨v, hγv⟩ := mem_dom.mp hγ
     obtain ⟨r, hrR, hγvr⟩ := ZFSet.mem_sUnion.mp hγv
     exact ((mem_csIterP spec hα).mp (hRSub r hrR)).2.2.1 (mem_dom.mpr ⟨v, hγvr⟩)
-  -- `dom u = ⋃ { dom r | r ∈ R }` is a countable union of countable sets!
+  -- `dom u = ⋃ { dom r | r ∈ R }` is a countable union of countable sets.
   have huDomCnt : IsCountableIn M.carrier (dom u) := by
     have hDomMap : Definable2 M.carrier (fun r d => d = dom r) :=
       (Delta0Pred.isDom hTrans TransitiveModel.nonempty 0 1).toDefinable

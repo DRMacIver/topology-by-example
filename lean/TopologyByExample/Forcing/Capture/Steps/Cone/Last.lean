@@ -73,7 +73,7 @@ theorem constant_last (C : PositiveCone M.carrier X n) (hg : IsGeneric C.poset G
     have hfu := apply_mem_codomain hff hy
     obtain ⟨hs, hl⟩ := hh _ hy
     have heq : apply f (apply u m) = u := by
-      refine eq_of_apply_eq ((mem_tuples C.ground hm').mp hfu) ((mem_tuples C.ground hm').mp hu)
+      refine isFunc_ext ((mem_tuples C.ground hm').mp hfu) ((mem_tuples C.ground hm').mp hu)
         fun i hi ↦ ?_
       rcases ZFSet.mem_insert_iff.mp hi with rfl | hi
       · exact hl

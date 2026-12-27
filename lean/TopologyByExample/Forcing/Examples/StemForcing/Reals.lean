@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.StemForcing.Book
 import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Combinatorics.Splitting
 
 /-!
 # The reals added by the iteration of the stem forcings

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
-import TopologyByExample.Forcing.Combinatorics.PressingDown
+import TopologyByExample.Forcing.Combinatorics.Club
 
 /-!
 # Heights of Skolem hulls
@@ -53,7 +53,7 @@ theorem hull_model (hd : δ ∈ aleph1In V) :
   have hn := isCountableIn_union hx (trans aleph1In_mem hd) hc
     (isCountableIn_of_mem_aleph1In hd)
   exact CountableElemModel.ofIsCountableElemSubmodel h
-    ⟨skolemHull_mem_general h.space_mem hr hm, isCountableIn_skolemHull h.space_mem hr hm hb hw hn,
+    ⟨skolemHull_mem h.space_mem hr hm, isCountableIn_skolemHull h.space_mem hr hm hb hw hn,
       skolemHull_subset_ambient, fun φ ρ hρ ↦ skolemHull_realize_iff hw φ ρ hρ⟩
     ⟨∅, skolemHull_subset_base hb (ZFSet.mem_union.mpr (.inl hne))⟩
 

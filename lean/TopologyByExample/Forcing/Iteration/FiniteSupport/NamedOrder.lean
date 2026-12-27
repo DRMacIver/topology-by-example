@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Frame
-public import TopologyByExample.Forcing.Preservation.CCCAlephs
 public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!

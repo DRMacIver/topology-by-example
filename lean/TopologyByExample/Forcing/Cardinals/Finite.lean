@@ -157,6 +157,42 @@ theorem hasBijectionIn_sdiff_singleton {k : ℕ} {s x : ZFSet.{u}}
       exact ⟨j, hjk, (hgmem _ _).mpr ⟨hjk, hw, Or.inl ⟨rfl, rfl⟩⟩⟩
     · exact ⟨i, hik, (hgmem _ _).mpr ⟨hik, hw, Or.inr ⟨hij, hiw⟩⟩⟩
 
+/-- Removing the top image `f(k)` from a finite bijection `f : zfNat (k + 1) ↔ S` yields a
+bijection `restrict f (zfNat k) : zfNat k ↔ S \ {y₀}` in `M`. -/
+theorem isBijection_sdiff_singleton {S f : ZFSet.{u}} {k : ℕ}
+    (hSM : S ∈ M) (hfM : f ∈ M) (hfBij : IsBijection (zfNat.{u} (k + 1)) S f) :
+    ∃ y₀ ∈ S, S \ {y₀} ∈ M ∧ restrict f (zfNat.{u} k) ∈ M ∧
+      IsBijection (zfNat.{u} k) (S \ {y₀}) (restrict f (zfNat.{u} k)) := by
+  have hkMem : zfNat.{u} k ∈ zfNat.{u} (k + 1) := ZFSet.mem_insert _ _
+  obtain ⟨y₀, hkY₀, _⟩ := hfBij.1.1.2 (zfNat.{u} k) hkMem
+  have hy₀S : y₀ ∈ S := (ZFSet.pair_mem_prod.mp (hfBij.1.1.1 hkY₀)).2
+  let S' := S \ {y₀}
+  have hS'M : S' ∈ M := TransitiveModel.sdiff_mem hSM
+    (TransitiveModel.singleton_mem (TransitiveModel.trans hSM hy₀S))
+  let f' := restrict f (zfNat.{u} k)
+  have hf'M : f' ∈ M := restrict_mem hfM
+    (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega k))
+  have hf'Sub : f' ⊆ ZFSet.prod (zfNat.{u} k) S' := fun pr hpr => by
+    obtain ⟨hprF, i, hi, y, rfl⟩ := mem_restrict.mp hpr
+    have hyS := (ZFSet.pair_mem_prod.mp (hfBij.1.1.1 hprF)).2
+    refine ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.mem_sdiff.mpr ⟨hyS, fun hSing => ?_⟩⟩
+    rw [ZFSet.mem_singleton.mp hSing] at hprF
+    exact ZFSet.mem_irrefl i (hfBij.1.2 i (ZFSet.mem_insert_of_mem _ hi) (zfNat k) hkMem
+      y₀ hy₀S hprF hkY₀ ▸ hi)
+  have hf'Func : ZFSet.IsFunc (zfNat.{u} k) S' f' := ⟨hf'Sub, fun i hi => by
+    obtain ⟨y, hiy, hu⟩ := hfBij.1.1.2 i (ZFSet.mem_insert_of_mem _ hi)
+    exact ⟨y, mem_restrict.mpr ⟨hiy, i, hi, y, rfl⟩, fun y' hy' => hu y' (mem_restrict.mp hy').1⟩⟩
+  refine ⟨y₀, hy₀S, hS'M, hf'M, ⟨hf'Func, fun i₁ hi₁ i₂ hi₂ y hy h1 h2 =>
+    hfBij.1.2 i₁ (ZFSet.mem_insert_of_mem _ hi₁) i₂ (ZFSet.mem_insert_of_mem _ hi₂) y
+      (ZFSet.mem_sdiff.mp hy).1 (mem_restrict.mp h1).1 (mem_restrict.mp h2).1⟩,
+    hf'Func, fun y hy => ?_⟩
+  obtain ⟨hyS, hyne⟩ := ZFSet.mem_sdiff.mp hy
+  obtain ⟨i, hi, hiy⟩ := hfBij.2.2 y hyS
+  rcases ZFSet.mem_insert_iff.mp hi with rfl | hik
+  · exact (hyne (ZFSet.mem_singleton.mpr
+      ((isFunction_of_isFunc hfBij.1.1).2 (zfNat k) y y₀ hiy hkY₀))).elim
+  · exact ⟨i, hik, mem_restrict.mpr ⟨hiy, i, hik, y, rfl⟩⟩
+
 theorem isFiniteIn_insert {x a : ZFSet.{u}} (hx : x ∈ M) (ha : a ∈ M)
     (hfin : IsFiniteIn M a) : IsFiniteIn M (insert x a) := by
   by_cases hxa : x ∈ a
@@ -202,6 +238,19 @@ theorem finite_of_relation {α β : Type*} [Nonempty α] {s : Set α} {t : Set �
   choose! g hg hg' using ht
   exact hs.of_injOn (f := g) (fun y hy ↦ hg y hy) fun y hy z hz he ↦
     h _ (hg y hy) y z (hg' y hy) (he.symm ▸ hg' z hz)
+
+/-- A function with a finite domain is finite. -/
+theorem isFiniteIn_of_isFunction_dom_finite {p : ZFSet.{u}} (hp : p ∈ M) (hf : IsFunction p)
+    (hd : IsFiniteIn M (dom p)) : IsFiniteIn M p := by
+  refine isFiniteIn_of_finite hp ((hd.finite.image fun x ↦ ZFSet.pair x (apply p x)).subset
+    fun z hz ↦ ?_)
+  obtain ⟨x, y, rfl⟩ := hf.1 z hz
+  exact ⟨x, mem_dom.mpr ⟨y, hz⟩, congrArg _ (apply_eq_of_mem hf hz)⟩
+
+/-- Every natural number is countable. -/
+theorem isCountableIn_zfNat (n : ℕ) : IsCountableIn M (zfNat n) :=
+  hasInjectionIn_of_subset (TransitiveModel.zfNat_mem n)
+    (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n))
 
 /-- Projection of the domain of a finite relation. -/
 theorem finite_dom {A : ZFSet.{u}} (h : Set.Finite {x | x ∈ A}) : Set.Finite {x | x ∈ dom A} := by
@@ -280,5 +329,15 @@ theorem mem_finSubsetsIn {A s : ZFSet.{u}} (hA : A ∈ M) :
 
 theorem finSubsetsIn_mem {A : ZFSet.{u}} (hA : A ∈ M) : finSubsetsIn M A ∈ M :=
   TransitiveModel.sep_mem_of_definable definable1_isFiniteIn (TransitiveModel.powersetIn_mem hA)
+
+omit [TransitiveModel M] in
+/-- For a set `d` which is finite in `M` and any `α` and `β` there is a natural number `n` such that
+neither `(α, n)` nor `(β, n)` lies in `d`. -/
+theorem exists_nat_notMem_pair_dom {d : ZFSet.{u}} (hd : IsFiniteIn M d) (α β : ZFSet.{u}) :
+    ∃ n : ℕ, ZFSet.pair α (zfNat n) ∉ d ∧ ZFSet.pair β (zfNat n) ∉ d := by
+  have h (γ : ZFSet.{u}) : {n : ℕ | ZFSet.pair γ (zfNat n) ∈ d}.Finite :=
+    hd.finite.preimage fun _ _ _ _ h ↦ zfNat_injective (ZFSet.pair_inj.mp h).2
+  obtain ⟨n, hn⟩ := ((h α).union (h β)).exists_notMem
+  exact ⟨n, not_or.mp hn⟩
 
 end TopologyByExample.Forcing

@@ -796,7 +796,7 @@ theorem csIter_hasKappaCC_of_inaccessible {M : CTM.{u}} {κ : ZFSet.{u}} (spec :
   have hpNe : apply e ξ' ≠ pStar := fun hEq => hξ'Ne (heInj.2 ξ' hξ'κ γStar hγStarκ pStar hpStarA
     (hEq ▸ pair_apply_mem (isFunction_of_isFunc heInj.1) (dom_eq_of_isFunc heInj.1 ▸ hξ'κ))
     (pair_apply_mem (isFunction_of_isFunc heInj.1) (dom_eq_of_isFunc heInj.1 ▸ hγStarκ)))
-  -- Show `dom (e ξ')` and `dom (e γStar)` are disjoint above `apply γ δ₀`!
+  -- Show `dom (e ξ')` and `dom (e γStar)` are disjoint above `apply γ δ₀`.
   have hDomSubStar : dom (apply e ξ') ⊆ γStar := fun x hx =>
     hγStarOrd.isTransitive _ (hγMemStar _ hδ₀SS) (hγDom (insert δ₀ δ₀) hδ₀S ξ' hξ'B hx)
   have hDisj : ∀ x ∈ dom (apply e ξ'), x ∈ dom pStar → x ∈ apply γ δ₀ := fun x hx1 hx2 =>

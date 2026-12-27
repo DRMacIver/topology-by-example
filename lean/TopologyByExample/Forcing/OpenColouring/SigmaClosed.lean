@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.OpenColouring.Statement
-public import TopologyByExample.Forcing.Preservation.CountablyClosed
+public import TopologyByExample.Forcing.Preservation.Closed
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
-import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.OpenColouring.BadSlices
 import TopologyByExample.Forcing.OpenColouring.Covers
 

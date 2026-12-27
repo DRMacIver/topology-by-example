@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.QSetIteration.Ground
 import TopologyByExample.Forcing.SmallSplitting.CohenTree
+import TopologyByExample.Forcing.Preservation.GCH
 
 /-!
 # A colouring of pairs given by a Cohen real
@@ -32,7 +33,7 @@ universe u
 
 namespace TopologyByExample.Forcing.KeptPair
 
-open TransitiveModel CoherentTree CccPrecaliber FilterMiller CohenReal CohenTree
+open TransitiveModel CoherentTree CccPrecaliber HechlerSouslin FilterMiller CohenReal CohenTree
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {e : ZFSet.{u} → ZFSet.{u} → ℕ}
 

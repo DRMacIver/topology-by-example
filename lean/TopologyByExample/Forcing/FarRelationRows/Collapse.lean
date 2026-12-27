@@ -44,7 +44,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
-open PartitionForcing (definable_hasInjectionIn)
 
 /-- Pairs with different numbers as first members are different. -/
 theorem pair_zfNat_ne {m n : ℕ} (h : m ≠ n) {a b : ZFSet.{u}} :

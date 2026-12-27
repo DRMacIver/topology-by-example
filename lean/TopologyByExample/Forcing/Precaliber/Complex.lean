@@ -25,7 +25,6 @@ import TopologyByExample.Forcing.LeftSeparated.Poset
 import TopologyByExample.Forcing.LeftSeparated.Principles
 import TopologyByExample.Forcing.LeftSeparated.Reflection
 import TopologyByExample.Forcing.LeftSeparated.Sentences
-import TopologyByExample.Forcing.Preservation.GCHAleph2CC
 
 /-!
 # Homogeneous sets for complexes of finite sets in a transitive model
@@ -157,7 +156,8 @@ theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : 
     have hFew : Definable1 M Few := by tvdef [hExt]
     let S := ZFSet.sep Few Q.P
     have hS : S ∈ M := sep_mem_of_definable hFew Q.P_mem
-    obtain ⟨A, hA, hAS, hAa, hAm⟩ := exists_maximal_antichain_in_subset Q hS ZFSet.sep_subset
+    obtain ⟨A, hA, hAS, hAm⟩ := exists_max_antichain_in_subset Q hS ZFSet.sep_subset
+    obtain ⟨hA, hAa⟩ := (mem_antichainsIn Q).mp hA
     have hAP : A ⊆ Q.P := fun p hp ↦ ZFSet.sep_subset (hAS hp)
     have hcov : IsCountableIn M (ZFSet.sep (fun x ↦ ∃ p ∈ A, Ext p x) E) := by
       refine isCountableIn_biUnion hA hE (hccc ∅ (empty_mem_finSubsetsIn hE) good₀ A hA hAa) hExt

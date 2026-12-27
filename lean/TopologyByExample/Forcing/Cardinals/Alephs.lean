@@ -389,4 +389,26 @@ theorem isCardinalIn_alephOmegaIn : IsCardinalIn M (alephOmegaIn M) := by
         ((isOrdinal_alephNatIn n).isTransitive _ hαn))
   exact not_hasInjectionIn_cardSuccIn (alephNatIn_mem n) hinj1
 
+section Extension
+
+variable {N : Set ZFSet.{u}} [TransitiveModel N]
+
+/-- If `M ⊆ N` and the cardinals `ℵ_n` of `M` with `n ≥ 1` are cardinals of `N`, then `ℵ_n` is the
+same in both models. -/
+theorem alephNatIn_eq_of_subset (hMN : M ⊆ N) (h : ∀ n, IsCardinalIn N (alephNatIn M (n + 1)))
+    (n : ℕ) : alephNatIn N n = alephNatIn M n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [alephNatIn, ih]
+    exact cardSuccIn_eq_of_subset hMN (alephNatIn_mem n) ((h n).2 _ (alephNatIn_mem_succ n))
+
+/-- If `ℵ_n` is the same in two models for all `n`, then so is `ℵ_ω`. -/
+theorem alephOmegaIn_eq_of_alephNatIn (h : ∀ n, alephNatIn N n = alephNatIn M n) :
+    alephOmegaIn N = alephOmegaIn M := by
+  ext x
+  simp only [mem_alephOmegaIn_iff, h]
+
+end Extension
+
 end TopologyByExample.Forcing

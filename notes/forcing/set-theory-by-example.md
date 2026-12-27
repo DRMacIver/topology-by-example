@@ -486,7 +486,7 @@ which is why it acts as a "generic-filter factory" inside the model itself.)
 ccc iteration** $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \omega_2 \rangle$
 of length $\omega_2$
 ([`Iteration/FiniteSupport.lean`](../../lean/TopologyByExample/Forcing/Iteration/FiniteSupport.lean),
-[`Examples/MartinAxiom.lean`](../../lean/TopologyByExample/Forcing/Examples/MartinAxiom.lean)).
+[`MartinAxiom/AlephOneModel.lean`](../../lean/TopologyByExample/Forcing/MartinAxiom/AlephOneModel.lean)).
 Because every stage is ccc and the iteration uses finite supports, the **Solovay–Tennenbaum
 theorem** (`fsIter_hasCCC`) proves by induction on $\alpha \le \omega_2$ (using the $\Delta$-system
 lemma on the finite supports) that every $\mathbb{P}_\alpha$ is ccc. A GCH bookkeeping function
@@ -499,7 +499,7 @@ stage-$\alpha$ generic filter produces the desired filter $H \in M_0[G]$
 (`fsIter_satisfies_MA_aleph1`).
 
 **Why each axiom holds or fails in the $\mathrm{MA}(\aleph_1)$ model**
-([`Examples/MartinAxiom.lean`](../../lean/TopologyByExample/Forcing/Examples/MartinAxiom.lean),
+([`MartinAxiom`](../../lean/TopologyByExample/Forcing/MartinAxiom),
 [`exists_ctm_ma_aleph1_profile`](../../lean/TopologyByExample/Forcing/Cohen/Profiles.lean)):
 
 - **Four direct consequences of $\mathrm{MA}(\aleph_1)$ (all F):**
@@ -623,7 +623,7 @@ models to formalize:
 | Internal ZFC combinatorics | `Forcing/{Cardinals,Combinatorics}/` | `delta_system_lemma`, `diamondIn_implies_existsBinarySouslinTreeIn`, `diamondStarIn_implies_clubGuessingStarIn` |
 | Model 1 ($L$) | `Forcing/Constructible/{CountableModel,Condensation,GCH,DiamondStar,Consequences}.lean` | `exists_ctm_constructible`, `gchIn_of_satisfies_axL`, `diamondStarIn_of_satisfies_axL` |
 | Models 2 & 3 (Cohen) | `Forcing/Cohen/{AlephTwo,AlephOmega,Tower}.lean` | `cohenPoset_aleph2_cardinal_axioms`, `cohenPoset_alephOmega_axioms`, `cohenPoset_preserves_omega1_tower` |
-| Model 4 ($\mathrm{MA}(\aleph_1)$) | [`Forcing/Iteration/FiniteSupport.lean`](../../lean/TopologyByExample/Forcing/Iteration/FiniteSupport.lean), [`Forcing/Examples/MartinAxiom.lean`](../../lean/TopologyByExample/Forcing/Examples/MartinAxiom.lean) | `fsIter_hasCCC`, `fsIter_satisfies_MA_aleph1`, `martinAxiomAleph1In_implies_not_{boundingNumberEqAleph1In,towerNumberEqAleph1In,existsBinarySouslinTreeIn}` |
+| Model 4 ($\mathrm{MA}(\aleph_1)$) | [`Forcing/Iteration/FiniteSupport.lean`](../../lean/TopologyByExample/Forcing/Iteration/FiniteSupport.lean), [`Forcing/MartinAxiom`](../../lean/TopologyByExample/Forcing/MartinAxiom) | `fsIter_hasCCC`, `fsIter_satisfies_MA_aleph1`, `martinAxiomAleph1In_implies_not_{boundingNumberEqAleph1In,towerNumberEqAleph1In,existsBinarySouslinTreeIn}` |
 | Full model profiles & extended theorems | [`Forcing/Preservation/PowerBounds.lean`](../../lean/TopologyByExample/Forcing/Preservation/PowerBounds.lean) | `konig_not_hasInjectionIn_powersetIn_omega_alephOmegaIn`, `ccc_aleph2_poset_cardinal_bounds`, `cohenPoset_preserves_{binarySouslinTree,boundingNumberEqAleph1}`, `towerNumberEqContinuumIn_of_not_aleph1_and_le_aleph2`, `martinAxiomAleph1In_implies_not_clubGuessingStarIn`, `exists_ctm_model{1_L,2_cohen_aleph2,3_cohen_alephOmega,4_ma_aleph1}_profile` |
 | 12 / 12 syntactic independence | [`Forcing/Certificates/Axioms.lean`](../../lean/TopologyByExample/Forcing/Certificates/Axioms.lean) | All 12 `<axiom>_independent_of_zfc` theorems (24 unprovability theorems) |
 | Faithfulness to the Lean propositions | `Forcing/Ambient/{Order,Ordinals,Tree,Poset}.lean`, `Forcing/Certificates/Basic.lean`, `Axioms/MartinsAxiomSmallPosets.lean`, `Axioms/Independence/{CH,Club,Diamond,ClubGuessingStar,BinarySouslinTree,MartinAxiomAleph1,Joint}.lean` | `chIn_univ_iff`, `diamondIn_univ_iff`, `clubGuessingStarIn_univ_iff`, `existsBinarySouslinTreeIn_univ_iff`, `martinAxiomAleph1In_univ_iff`, `martinsAxiomKappa_iff_small_orderBot`, `chIndependentOfZFC`, `diamondIndependentOfZFC`, `clubGuessingStarIndependentOfZFC`, `binarySouslinTreeIndependentOfZFC`, `martinAxiomAleph1IndependentOfZFC` |

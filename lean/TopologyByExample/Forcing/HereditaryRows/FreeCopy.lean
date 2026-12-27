@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.HereditaryRows.FreePoset
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
 import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
 import TopologyByExample.Forcing.HereditaryRows.FreeLimit
 import TopologyByExample.Forcing.OpenColouring.Statement
 
@@ -76,39 +77,12 @@ theorem Thin.exists_isCopy (hCH : CHIn N) (hS : Thin N S) :
         (oca_ch_cntSubsets_aleph1_inj hCH)
   have hPi : HasInjectionIn N (promises N S) (aleph1In N) :=
     hasInjectionIn_finSubsetsIn hB h1 isCardinalIn_aleph1In omega_subset_aleph1In hBi
-  let C := ZFSet.prod (freeParts N S) (promises N S)
-  have hC : C ∈ N := prod_mem hA hP
-  have hz0 : ZFSet.pair ∅ ∅ ∈ C :=
-    ZFSet.pair_mem_prod.mpr ⟨empty_mem_freeParts, empty_mem_promises hS.mem⟩
   have h0 : ∅ ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
-  obtain ⟨e, he, hef, hes, he0⟩ := Hechler.exists_pointed h1 hC h0 hz0
-    (hasSurjectionIn_of_hasInjectionIn hC h1 hz0 (hasInjectionIn_trans hC (prod_mem h1 h1) h1
-      (hasInjectionIn_prod_map hA hP h1 h1 hAi hPi)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)))
-  let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph1In N, ∃ η ∈ aleph1In N, p = ZFSet.pair ξ η ∧
-    ∃ s ∈ freeParts N S, ∃ t ∈ freeParts N S, ∃ F ∈ promises N S, ∃ H ∈ promises N S,
-      ZFSet.pair ξ (ZFSet.pair s F) ∈ e ∧ ZFSet.pair η (ZFSet.pair t H) ∈ e ∧ FLe s F t H)
-        (ZFSet.prod (aleph1In N) (aleph1In N))
-  have hR : R ∈ N := by
-    refine sep_mem_of_definable ?_ (prod_mem h1 h1)
-    unfold FLe
-    generalize freeParts N S = A at *
-    generalize promises N S = P at *
-    zfdef
-  refine ⟨R, hR, ZFSet.sep_subset, e, he, ⟨fun ξ hξ ↦ ?_, fun s hs F hF ↦
-    hes _ (ZFSet.pair_mem_prod.mpr ⟨hs, hF⟩),
-    ⟨∅, h0, rfl, empty_mem_freeParts, empty_mem_promises hS.mem, he0⟩, ?_⟩⟩
-  · obtain ⟨c, hc, -⟩ := hef.2 ξ hξ
-    obtain ⟨s, hs, F, hF, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hef.1 hc)).2
-    exact ⟨s, hs, F, hF, hc⟩
-  · intro ξ hξ η hη s hs t ht F hF H hH h h'
-    refine ⟨fun hp ↦ ?_, fun hle ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hη⟩, ξ, hξ, η,
-      hη, rfl, s, hs, t, ht, F, hF, H, hH, h, h', hle⟩⟩
-    obtain ⟨-, ξ', -, η', -, hp, s', -, t', -, F', -, H', -, h1, h2, hle⟩ := ZFSet.mem_sep.mp hp
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h h1)
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h' h2)
-    exact hle
+  obtain ⟨R, hR, hRs, e, he, -, het, hes, he0, hRe⟩ := exists_relation_copy_prod (L := FLe) h1 hA hP
+    (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In) hAi hPi h0
+    empty_mem_freeParts (empty_mem_promises hS.mem) (by unfold FLe; zfdef)
+  exact ⟨R, hR, hRs, e, he, het, hes, ⟨∅, h0, rfl, empty_mem_freeParts, empty_mem_promises hS.mem,
+    he0⟩, fun _ _ _ _ _ _ _ _ _ _ _ _ h h' ↦ hRe _ _ _ _ _ _ h h'⟩
 
 namespace IsCopy
 

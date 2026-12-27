@@ -37,7 +37,7 @@ theorem append_eq (ht : ZFSet.IsFunc m X t) (hu : ZFSet.IsFunc (more m) X u)
     (hs : Same m t u) (he : apply u m = y) : append m t y = u := by
   subst y
   have hy := apply_mem_codomain hu (ZFSet.mem_insert _ _)
-  refine eq_of_apply_eq (append_func ht hy) hu fun i hi ↦ ?_
+  refine isFunc_ext (append_func ht hy) hu fun i hi ↦ ?_
   rcases ZFSet.mem_insert_iff.mp hi with rfl | hi
   · exact last_append ht hy
   exact (old_append ht hy hi).trans (hs _ hi)
@@ -120,7 +120,7 @@ theorem project {k l : ℕ} (hx : X ∈ V) (hsec : Sections V X) (hle : k ≤ l)
   | refl =>
     refine hp.of_iff fun t ht ↦ ⟨fun h ↦ ⟨_, ht, fun _ _ ↦ rfl, h⟩, ?_⟩
     rintro ⟨u, hu, he, hp⟩
-    have h := eq_of_apply_eq ((mem_tuples hx (zfNat_mem_omega k)).mp ht)
+    have h := isFunc_ext ((mem_tuples hx (zfNat_mem_omega k)).mp ht)
       ((mem_tuples hx (zfNat_mem_omega k)).mp hu) he
     exact h.symm ▸ hp
   | @step l hkl ih =>

@@ -88,7 +88,7 @@ theorem Pass.recover (h : Pass V X m n σ f) (hx : X ∈ V)
     (mem_tuples hx (ZFSet.omega_succ hn)).mpr (append_func huf hx')
   have hvu : Same n v u := fun _ hi ↦ old_append huf hx' hi
   have hh := h.2 v hv
-  refine ⟨v, hv, eq_of_apply_eq ((mem_tuples hx (ZFSet.omega_succ hm)).mp
+  refine ⟨v, hv, isFunc_ext ((mem_tuples hx (ZFSet.omega_succ hm)).mp
     (apply_mem_codomain h.1 hv)) htf ?_, hvu⟩
   intro i hi
   rcases ZFSet.mem_insert_iff.mp hi with rfl | hi

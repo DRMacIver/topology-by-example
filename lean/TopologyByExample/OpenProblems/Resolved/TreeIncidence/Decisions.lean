@@ -6,7 +6,10 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Model.Functions
+public import TopologyByExample.Forcing.Names.Valuation
+public import TopologyByExample.Forcing.Poset.Generic
+public import TopologyByExample.Forcing.Souslin.Poset
 import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.SouslinExtension.QSet
 

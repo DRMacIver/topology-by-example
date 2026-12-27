@@ -8,7 +8,6 @@ module
 public import Mathlib.Computability.Primrec.Basic
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.Model.Naturals
 
 /-!

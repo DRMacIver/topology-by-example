@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.CoherentTree.Martin
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.RandomExtension.Borel

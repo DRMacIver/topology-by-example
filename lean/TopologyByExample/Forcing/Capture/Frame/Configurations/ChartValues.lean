@@ -93,7 +93,7 @@ theorem chart_iff (hm : m ∈ ZFSet.omega) : f ∈ charts V X S m ↔
   refine ⟨fun hf ↦ ⟨h.chart_func (trans omega_mem hm) hf, h.expression hm hf⟩, ?_⟩
   rintro ⟨hf, e, he⟩
   obtain ⟨g, hg, he'⟩ := h.chart hm e
-  exact eq_of_apply_eq (h.chart_func (trans omega_mem hm) hg) hf
+  exact isFunc_ext (h.chart_func (trans omega_mem hm) hg) hf
     (fun _ ht ↦ (he' _ ht).trans (he _ ht).symm) ▸ hg
 
 /-- Changing models does not change the chart collection. -/

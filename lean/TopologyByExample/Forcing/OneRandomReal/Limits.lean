@@ -9,7 +9,8 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.Injection
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.ProperPreservation.Decided
 

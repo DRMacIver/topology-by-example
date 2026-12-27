@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Independent
+public import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # The matrix principle in the Cohen extension

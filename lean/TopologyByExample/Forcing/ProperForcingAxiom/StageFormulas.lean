@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Forces.Formula
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 public import TopologyByExample.Forcing.Names.Pools
-public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 public import TopologyByExample.Forcing.Proper.ClubWitness
 public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 public import TopologyByExample.Forcing.ProperForcingAxiom.GoodStages
@@ -21,7 +20,6 @@ import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Cardinals.SplittingTower
 import TopologyByExample.Forcing.Cardinals.UnderCH
 import TopologyByExample.Forcing.Cohen.SplittingNumber
-import TopologyByExample.Forcing.MartinAxiom.Definitions
 import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 import TopologyByExample.Forcing.OpenColouring.Statement

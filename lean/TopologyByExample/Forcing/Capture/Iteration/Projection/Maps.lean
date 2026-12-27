@@ -52,7 +52,7 @@ theorem old_map (h : V ⊆ W) (hx : X ∈ V) (hm : m ∈ ZFSet.omega) (hn : n �
   obtain ⟨g', hg', ha⟩ := acts_exists hx hm hn hx (fun _ h ↦ h)
     (ZFSet.mem_funs.mpr (tuple_func hg))
   have eq : g' = f := by
-    refine eq_of_apply_eq ha.1 hff fun t ht ↦ ha.eq hx hm ht (apply_mem_codomain hff ht) ?_
+    refine isFunc_ext ha.1 hff fun t ht ↦ ha.eq hx hm ht (apply_mem_codomain hff ht) ?_
     intro i hi
     obtain ⟨i, rfl⟩ := index_cases hi
     rw [tuple_apply]

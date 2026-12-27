@@ -48,15 +48,6 @@ theorem eq_of_insert_self_eq (h : insert a a = (insert b b : ZFSet.{u})) : a = b
 theorem isOrdinal_insert_self (hα : ZFSet.IsOrdinal α) : ZFSet.IsOrdinal (insert α α) :=
   isOrdinal_zfSucc hα
 
-/-- The union of the successor of an ordinal is this ordinal. -/
-theorem sUnion_insert_self (hα : α.IsOrdinal) : ZFSet.sUnion (insert α α) = α := by
-  ext z
-  rw [ZFSet.mem_sUnion]
-  constructor
-  · rintro ⟨w, hw, hz⟩
-    exact (ZFSet.mem_insert_iff.mp hw).elim (fun h ↦ h ▸ hz) fun h ↦ hα.isTransitive _ h hz
-  · exact fun hz ↦ ⟨α, ZFSet.mem_insert α α, hz⟩
-
 /-- A pair is not the empty set. -/
 theorem pair_ne_empty (x y : ZFSet.{u}) : ZFSet.pair x y ≠ ∅ := fun h ↦
   have h' : ({x} : ZFSet.{u}) ∈ ZFSet.pair x y := ZFSet.mem_pair.mpr (.inl rfl)
@@ -101,10 +92,6 @@ theorem finite_of_mem_omega (hn : n ∈ ZFSet.omega) : {x | x ∈ n}.Finite := b
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp (mem_omega_of_mem_zfNat hx)
   exact ⟨k, zfNat_mem_iff.mp hx, rfl⟩
 
-/-- The members of a numeral form a finite set. -/
-theorem finite_zfNat (n : ℕ) : {x | x ∈ zfNat.{u} n}.Finite :=
-  finite_of_mem_omega (zfNat_mem_omega n)
-
 /-! ### Members of a model -/
 
 /-- The entries of a pair which belongs to a transitive class belong to it. -/
@@ -119,9 +106,6 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The entries of a pair in the model belong to the model. -/
 theorem of_pair_mem (h : ZFSet.pair x y ∈ M) : x ∈ M ∧ y ∈ M := trans.of_pair_mem h
-
-/-- The natural numbers belong to the model. -/
-theorem zfNat_mem (n : ℕ) : zfNat.{u} n ∈ M := trans omega_mem (zfNat_mem_omega n)
 
 /-- The set `{∅}` belongs to the model. -/
 theorem singleton_empty_mem : ({∅} : ZFSet.{u}) ∈ M := singleton_mem (empty_mem M)

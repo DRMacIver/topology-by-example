@@ -32,30 +32,6 @@ namespace Book
 
 variable {M : CTM.{u}} {B : Book M} {α : ZFSet.{u}} {G : Set ZFSet.{u}}
 
-/-- If no set of size at most `κ` is cofinal in `α`, then at most `κ` members of `α` chosen
-definably have a common bound. -/
-theorem exists_bound (hα : α ∈ M.carrier) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
-    (hno : ∀ K ∈ M.carrier, HasInjectionIn M.carrier K κ → K ⊆ α → ∃ γ ∈ α, K ⊆ γ)
-    {I : ZFSet.{u}} (hI : I ∈ M.carrier) (hc : HasInjectionIn M.carrier I κ)
-    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M.carrier R)
-    (h : ∀ i ∈ I, ∃ γ ∈ α, R i γ) : ∃ δ ∈ α, ∀ i ∈ I, ∃ γ ∈ δ, R i γ := by
-  obtain ⟨f, hf, hfun, hfs⟩ := Singular.select_rel hI hα hR h
-  have hs : ran f ⊆ α := fun y hy ↦ by
-    obtain ⟨x, hx⟩ := mem_ran.mp hy
-    exact (ZFSet.pair_mem_prod.mp (hfun.1 hx)).2
-  have hrc : HasInjectionIn M.carrier (ran f) κ := by
-    refine hasInjectionIn_trans (ran_mem hf) hI hκ
-      (hasInjectionIn_of_hasSurjectionIn (ran_mem hf) hI ⟨f, hf, ⟨fun z hz ↦ ?_, hfun.2⟩,
-        fun y hy ↦ ?_⟩) hc
-    · obtain ⟨x, hx, y, -, rfl⟩ := ZFSet.mem_prod.mp (hfun.1 hz)
-      exact ZFSet.pair_mem_prod.mpr ⟨hx, mem_ran.mpr ⟨x, hz⟩⟩
-    · obtain ⟨x, hx⟩ := mem_ran.mp hy
-      exact ⟨x, (ZFSet.pair_mem_prod.mp (hfun.1 hx)).1, hx⟩
-  obtain ⟨δ, hδ, hb⟩ := hno _ (ran_mem hf) hrc hs
-  refine ⟨δ, hδ, fun i hi ↦ ?_⟩
-  obtain ⟨y, hy, -⟩ := hfun.2 i hi
-  exact ⟨y, hb (mem_ran.mpr ⟨i, hy⟩), hfs i y hy⟩
-
 /-- At a limit stage without a cofinal set of size at most `κ`, every subset of a ground-model set
 of size at most `κ` belongs to an earlier extension. -/
 theorem no_new_limit (hα : B.Index α) (h0 : α ≠ ∅) (hlim : ∀ β ∈ α, insert β β ∈ α)
@@ -64,67 +40,9 @@ theorem no_new_limit (hα : B.Index α) (h0 : α ≠ ∅) (hlim : ∀ β ∈ α,
     (hG : IsGeneric (B.poset hα) G) {I C : ZFSet.{u}} (hI : I ∈ M.carrier)
     (hc : HasInjectionIn M.carrier I κ) (hC : C ∈ (M.extend _ hG).carrier) (hCI : C ⊆ I) :
     ∃ β, ∃ hβ : β ∈ α, ∃ hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β),
-      C ∈ (M.extend _ hK).carrier := by
-  have hαM := B.index_mem hα
-  have hαo := B.index_ordinal hα
-  obtain ⟨τ, hτ, hn, rfl⟩ := hC
-  obtain ⟨F, hF, -, hFτ⟩ := ccc_nice_antichain_map M (B.poset hα) hI hτ hn
-  have hAM := antichainsIn_mem (M := M.carrier) (B.poset hα)
-  obtain ⟨hFM, hFf⟩ := (mem_funsIn hI hAM).mp hF
-  have hff := isFunction_of_isFunc hFf
-  have hFi (i : ZFSet.{u}) (hi : i ∈ I) : apply F i ∈ antichainsIn M.carrier (B.poset hα) ∧
-      ZFSet.pair i (apply F i) ∈ F :=
-    ⟨apply_mem_codomain hFf hi, pair_apply_mem hff (dom_eq_of_isFunc hFf ▸ hi)⟩
-  have hdom : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ x ∈ dom (ρ 0), x ∈ ρ 1) :=
-    PureDelta0.ball_dom 0 (PureDelta0.mem 0 2)
-  have h1 (i : ZFSet.{u}) (hi : i ∈ I) : ∃ γ ∈ α, ∀ p ∈ apply F i, dom p ⊆ γ := by
-    obtain ⟨hAm, hA⟩ := (mem_antichainsIn _).mp (hFi i hi).1
-    obtain ⟨δ, hδ, h⟩ := exists_bound hαM hκ hno hAm
-      (hasInjectionIn_trans hAm omega_mem hκ (fsIter_hasCCC M B.mem B.func α hα _ hAm hA)
-        (hasInjectionIn_of_subset omega_mem hωκ))
-      ((hdom.toDefinable2 (M := M.carrier) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl) fun p hp ↦ by
-        obtain ⟨hpM, hps, -, hpf⟩ := (mem_fsDomain hαM).mp (hA.1 hp)
-        exact exists_bound_finite_subset_limit hαo h0 hlim (fun x hx ↦ by
-          obtain ⟨y, hy⟩ := mem_dom.mp hx
-          exact (ZFSet.pair_mem_prod.mp (hps hy)).1) hpf
-    refine ⟨δ, hδ, fun p hp x hx ↦ ?_⟩
-    obtain ⟨γ, hγ, hx'⟩ := h p hp
-    exact (hαo.mem hδ).isTransitive _ hγ (hx' hx)
-  have hR : Definable2 M.carrier (fun i γ ↦ ∀ A ∈ antichainsIn M.carrier (B.poset hα),
-      ZFSet.pair i A ∈ F → ∀ p ∈ A, ∀ x ∈ dom p, x ∈ γ) :=
-    ((PureDelta0.ball 2 ((PureDelta0.pair_mem 1 0 4).imp (PureDelta0.ball 0
-      (PureDelta0.ball_dom 0 (PureDelta0.mem 0 4))))).toDefinable2 (M := M.carrier)
-        [antichainsIn M.carrier (B.poset hα), F] (by simp [hAM, hFM])).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨β, hβ, h⟩ := exists_bound hαM hκ hno hI hc hR fun i hi ↦ by
-    obtain ⟨γ, hγ, h⟩ := h1 i hi
-    exact ⟨γ, hγ, fun A _ hiA p hp ↦ h p (hff.2 _ _ _ hiA (hFi i hi).2 ▸ hp)⟩
-  have hβi := B.index_of_mem hα hβ
-  have hs := B.subset_of_mem hα hβ
-  have hK := res_generic hα hβi hs hG
-  have hMN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  refine ⟨β, hβ, hK, ?_⟩
-  have hD : Definable1 (M.extend _ hK).carrier (fun i ↦ ∃ A ∈ antichainsIn M.carrier (B.poset hα),
-      ZFSet.pair i A ∈ F ∧ ∃ p ∈ A, p ∈ genericSet (B.poset hβi) (B.res G β)) :=
-    ((PureDelta0.bex 1 ((PureDelta0.pair_mem 1 0 3).and (PureDelta0.bex 0
-      (PureDelta0.mem 0 5)))).toDefinable1 (M := (M.extend _ hK).carrier)
-        [antichainsIn M.carrier (B.poset hα), F, genericSet (B.poset hβi) (B.res G β)] (by
-          simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-          exact ⟨hMN hAM, hMN hFM, genericSet_mem_genericExtension _ hK.toIsFilter⟩)).of_iff
-            fun _ _ ↦ Iff.rfl
-  convert sep_mem_of_definable hD (hMN hI) using 1
-  ext i
-  rw [ZFSet.mem_sep]
-  constructor
-  · intro hiC
-    have hi := hCI hiC
-    obtain ⟨p, hp, hpG⟩ := (hFτ i hi G hG).mp hiC
-    obtain ⟨γ, hγ, hb⟩ := h i hi
-    refine ⟨hi, _, (hFi i hi).1, (hFi i hi).2, p, hp, (mem_genericSet hK.subset).mpr ⟨hpG, ?_⟩⟩
-    exact (mem_fsDomain_iff_dom_subset (B.index_mem hβi) hαM hs).mpr ⟨hG.subset hpG, fun x hx ↦
-      (hαo.mem hβ).isTransitive _ hγ (hb _ (hFi i hi).1 (hFi i hi).2 p hp x hx)⟩
-  · rintro ⟨hi, A, hA, hiA, p, hp, hpG⟩
-    obtain rfl := hff.2 _ _ _ hiA (hFi i hi).2
-    exact (hFτ i hi G hG).mpr ⟨p, hp, ((mem_genericSet hK.subset).mp hpG).1⟩
+      C ∈ (M.extend _ hK).carrier :=
+  (fsFrame M.carrier).no_new_limit (hb := B.mem) (hbf := B.func) hα
+    (fsIter_hasCCC M B.mem B.func _ hα) h0 hlim hκ hωκ hno hG hI hc hC hCI
 
 /-- At a limit stage with a countable cofinal set, a sequence escapes when it escapes at
 all earlier stages. -/

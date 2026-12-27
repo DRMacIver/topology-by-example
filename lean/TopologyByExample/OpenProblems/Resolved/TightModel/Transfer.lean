@@ -56,9 +56,9 @@ omit [TransitiveModel V] [TransitiveModel W] in
 /-- Regularity in a larger model implies regularity in the smaller one. -/
 theorem regular_down (h : V ⊆ W) (hr : IsRegularUncountableIn W κ) :
     IsRegularUncountableIn V κ := by
-  refine ⟨⟨hr.1.1, fun a ha hi ↦ ?_⟩, hr.2.1, fun a ha f hf ↦ hr.2.2 a ha f (h hf)⟩
+  refine ⟨⟨⟨hr.1.1.1, fun a ha hi ↦ ?_⟩, hr.1.2.1, fun a ha f hf ↦ hr.1.2.2 a ha f (h hf)⟩, hr.2⟩
   obtain ⟨f, hf, hfi⟩ := hi
-  exact hr.1.2 a ha ⟨f, h hf, hfi⟩
+  exact hr.1.1.2 a ha ⟨f, h hf, hfi⟩
 
 /-- Transfer through any poset of size at most ℵ₂. This also applies when the
 poset has the ℵ₂-chain condition and when the transfer is iterated. -/
@@ -68,10 +68,10 @@ theorem transfer (M : CTM.{u}) (Q : ForcingPoset M.carrier)
     AboveTwo (M.extend Q hG).carrier := by
   have sub : M.carrier ⊆ (M.extend Q hG).carrier := subset_genericExtension Q hG.one_mem
   intro κ hk hr h2
-  have hk' := (isOrdinal_mem_genericExtension_iff hG hr.1.1).mp hk
+  have hk' := (isOrdinal_mem_genericExtension_iff hG hr.1.1.1).mp hk
   have hr' := regular_down sub hr
-  have h2' := isOrdinal_aleph2In.mem_of_subset_of_mem hr.1.1 (two_mono sub) h2
-  have h1 := hr.1.1.isTransitive _ h2' aleph1In_mem_aleph2In
+  have h2' := isOrdinal_aleph2In.mem_of_subset_of_mem hr.1.1.1 (two_mono sub) h2
+  have h1 := hr.1.1.1.isTransitive _ h2' aleph1In_mem_aleph2In
   exact transfer_at hk' hr' h1 h2' hs hG (hd κ hk' hr' h2')
 
 /-- Constructibility supplies the initial diamond instances. -/

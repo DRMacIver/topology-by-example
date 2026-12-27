@@ -19,7 +19,6 @@ than `ω₁`. The conditions of the iterands are indexed by a set `W` of size at
 Each successor stage adds a function which dominates the functions of the earlier stage, and a point
 of the Cantor space outside the nowhere dense trees of the earlier stage.
 
-* `Hechler.exists_isCopy_of_power`: copies of Hechler forcing on large sets.
 * `FSFrame.exists_hechler_book`: the iteration.
 * `FSFrame.IsHechlerBook.exists_reals`: the reals added at a successor stage.
 
@@ -40,81 +39,6 @@ open TransitiveModel
 namespace Hechler
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
-
-/-- The forcing has a copy on every infinite set `O` of size at least the continuum with `O × O` of
-the size of `O`. -/
-theorem exists_isCopy_of_power {O : ZFSet.{u}} (h1 : O ∈ N) (hωO : ZFSet.omega ⊆ O)
-    (hOO : HasInjectionIn N (ZFSet.prod O O) O)
-    (hCH : HasInjectionIn N (powersetIn N ZFSet.omega) O) : ∃ R ∈ N, R ⊆ ZFSet.prod O O ∧
-    ∃ e ∈ N, IsCopy N R O e := by
-  have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
-  let F := funsIn N FS.{u} ZFSet.omega.{u}
-  have hFM : F ∈ N := funsIn_mem hFS hW
-  have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) hFS hW
-  have hFi : HasInjectionIn N F O := by
-    have hp := prod_mem hFS hW
-    refine hasInjectionIn_trans hFM (powersetIn_mem hp) h1 (hasInjectionIn_of_subset hFM
-      fun f hf ↦ (mem_powersetIn hp).mpr ⟨(hF.mp hf).1, (hF.mp hf).2.1⟩)
-      (hasInjectionIn_trans (powersetIn_mem hp) (powersetIn_mem hW) h1
-        (hasInjectionIn_powersetIn_of_hasInjectionIn hp hW ?_) hCH)
-    exact hasInjectionIn_trans hp (prod_mem hW hW) hW
-      (hasInjectionIn_prod_map hFS hW hW hW isCountableIn_finSeqs_omega (hasInjectionIn_refl hW))
-      (hasInjectionIn_card_prod_self hW (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
-  let z : ZFSet.{u} := ZFSet.prod FS {∅}
-  have hzf : ZFSet.IsFunc FS.{u} ZFSet.omega.{u} z := by
-    refine ⟨fun x hx ↦ ?_, fun x hx ↦ ⟨∅, ZFSet.pair_mem_prod.mpr
-      ⟨hx, ZFSet.mem_singleton.mpr rfl⟩, fun y hy ↦
-        ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
-    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hx
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.mem_singleton.mp hb ▸ ZFSet.omega_zero⟩
-  have hz : z ∈ F := hF.mpr ⟨prod_mem hFS (singleton_mem (empty_mem N)), hzf⟩
-  let S := ZFSet.prod FS.{u} F
-  have hS : S ∈ N := prod_mem hFS hFM
-  have hz0 : ZFSet.pair ∅ z ∈ S := ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega, hz⟩
-  have hSi : HasInjectionIn N S O :=
-    hasInjectionIn_trans hS (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hFS hFM h1 h1
-      (hasInjectionIn_trans hFS hW h1 isCountableIn_finSeqs_omega
-        (hasInjectionIn_of_subset hW hωO)) hFi)
-      hOO
-  obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed h1 hS (hωO ZFSet.omega_zero)
-    hz0 (hasSurjectionIn_of_hasInjectionIn hS h1 hz0 hSi)
-  let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ O, ∃ η ∈ O, p = ZFSet.pair ξ η ∧
-    ∃ s ∈ FS.{u}, ∃ t ∈ FS.{u}, ∃ φ ∈ F, ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
-      ZFSet.pair η (ZFSet.pair t ψ) ∈ e ∧ HLe s φ t ψ) (ZFSet.prod O O)
-  have hR : R ∈ N := by
-    have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
-      (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7 (PureDelta0.bex 8
-        ((pair_pair_mem 5 3 1 10).and ((pair_pair_mem 4 2 0 10).and (delta0_le 11 8 2 3 1 0)))))))))
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [O, FS, F, e, ZFSet.omega]
-      fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem h1 h1)
-    · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl | rfl | rfl | rfl <;> assumption
-    · simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-      refine exists_congr fun ξ ↦ and_congr_right fun _ ↦ exists_congr fun η ↦
-        and_congr_right fun _ ↦ and_congr_right fun _ ↦ exists_congr fun s ↦
-        and_congr_right fun _ ↦ exists_congr fun t ↦ and_congr_right fun _ ↦
-        exists_congr fun φ ↦ and_congr_right fun hφ ↦ exists_congr fun ψ ↦
-        and_congr_right fun hψ ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦
-          raw_le_iff (hF.mp hφ).2 (hF.mp hψ).2
-  refine ⟨R, hR, ZFSet.sep_subset, e, he, ⟨fun ξ hξ ↦ ?_, fun s hs φ hφ ↦ ?_, ⟨z, hz, fun u hu ↦
-    ((mem_iff_apply hzf hu).mp (ZFSet.pair_mem_prod.mpr
-      ⟨hu, ZFSet.mem_singleton.mpr rfl⟩)).symm, he0⟩, ?_⟩⟩
-  · obtain ⟨c, hc, -⟩ := hef.2 ξ hξ
-    obtain ⟨s, hs, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hef.1 hc)).2
-    exact ⟨s, hs, φ, hφ, hc⟩
-  · obtain ⟨ξ, hξ, h⟩ := hes _ (ZFSet.pair_mem_prod.mpr ⟨hs, hφ⟩)
-    exact ⟨ξ, hξ, h⟩
-  · intro ξ hξ η hη s hs t ht φ hφ ψ hψ h h'
-    constructor
-    · intro hp
-      obtain ⟨-, ξ', -, η', -, hp, s', -, t', -, φ', -, ψ', -, h1, h2, hle⟩ := ZFSet.mem_sep.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h h1)
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hef).2 _ _ _ h' h2)
-      exact hle
-    · exact fun hle ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hη⟩, ξ, hξ, η, hη, rfl,
-        s, hs, t, ht, φ, hφ, ψ, hψ, h, h', hle⟩
 
 /-- There is a set of natural numbers which is infinite and has an infinite complement. -/
 theorem exists_often : ∃ E ∈ N, Often (· ∈ E) ∧ Often (· ∉ E) := by

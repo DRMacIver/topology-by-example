@@ -91,28 +91,7 @@ theorem exists_setup (M : CTM.{u}) {raw : ZFSet.{u}} (hr : raw ∈ M.carrier)
   obtain ⟨e, he, hi⟩ := exists_isIndexing (N := M.carrier)
   obtain ⟨d, hd⟩ := IsBlocks.exists_isBlocks (N := M.carrier)
   obtain ⟨x, i, fam, hY⟩ := Avoid.exists_codes (N := M.carrier)
-  have hOt := prod_two_mem (N := M.carrier)
-  have hOti : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) two)
-      (aleph1In M.carrier) := by
-    refine hasInjectionIn_trans hOt (prod_mem hO hO) hO (hasInjectionIn_of_subset hOt fun z hz ↦ ?_)
-      (hasInjectionIn_card_prod_self hO isCardinalIn_aleph1In omega_subset_aleph1In)
-    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
-    refine ZFSet.pair_mem_prod.mpr ⟨ha, omega_subset_aleph1In ?_⟩
-    rcases ZFSet.mem_pair.mp hb with rfl | rfl
-    · exact ZFSet.omega_zero
-    · exact (ZFSet.ext fun x ↦ by simp : insert ∅ ∅ = ({∅} : ZFSet.{u})) ▸
-        ZFSet.omega_succ ZFSet.omega_zero
-  have hcs : cohen M.carrier ⊆ finSubsetsIn M.carrier (ZFSet.prod (aleph1In M.carrier) two) :=
-    ZFSet.sep_subset
-  have hci : HasInjectionIn M.carrier (cohen M.carrier) (aleph1In M.carrier) :=
-    hasInjectionIn_trans cohen_mem (finSubsetsIn_mem hOt) hO
-      (hasInjectionIn_of_subset cohen_mem hcs) (hasInjectionIn_finSubsetsIn hOt hO
-        isCardinalIn_aleph1In omega_subset_aleph1In hOti)
-  have h0 : ∅ ∈ cohen M.carrier := mem_cohen.mpr
-    ⟨by simp, ZFSet.empty_subset _, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
-  obtain ⟨c, hc, hcf, hcs, hc0⟩ := Hechler.exists_pointed hO (cohen_mem (N := M.carrier))
-    (omega_subset_aleph1In ZFSet.omega_zero) h0
-      (hasSurjectionIn_of_hasInjectionIn cohen_mem hO h0 hci)
+  obtain ⟨c, hc, hcf, hcs, hc0⟩ := exists_cohenList (N := M.carrier)
   refine ⟨{
     e := e, d := d, c := c, raw := raw, x := x, i := i, fam := fam
     e_mem := he

@@ -41,7 +41,7 @@ omit [TransitiveModel V] in
 /-- Pattern evaluation is unique on tuples. -/
 theorem Fills.unique (h : Fills V m σ t u) (h' : Fills V m σ t v)
     (hu : ZFSet.IsFunc m X u) (hv : ZFSet.IsFunc m X v) : u = v :=
-  eq_of_apply_eq hu hv fun _ hi ↦ (h _ hi).unique (h' _ hi)
+  isFunc_ext hu hv fun _ hi ↦ (h _ hi).unique (h' _ hi)
 
 /-- The value of an allowed symbol exists. -/
 theorem read_exists (hn : n ∈ V) (hs : H ⊆ X) (ha : a ∈ symbols n H)

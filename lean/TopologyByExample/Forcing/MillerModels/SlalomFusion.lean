@@ -10,15 +10,12 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-public import TopologyByExample.Forcing.MartinAxiom.Towers
-public import TopologyByExample.Forcing.MartinAxiom.Unions
 public import TopologyByExample.Forcing.Miller.Cone
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionForcing.Width
 public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Approximating the values of a slalom above every node of a Miller tree

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinExtension.Cardinals
-public import TopologyByExample.Forcing.CoherentTree.ProductChain
 public import TopologyByExample.Forcing.OpenColouring.PointPoset
+public import TopologyByExample.Forcing.Preservation.SouslinProduct
+public import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
 # Posets which are thin in larger models keep Souslin trees

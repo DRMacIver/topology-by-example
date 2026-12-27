@@ -14,10 +14,8 @@ import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Extension.ProductComm
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.NSVTower.CentredModel
-import TopologyByExample.Forcing.NSVTower.CentredSentence
 import TopologyByExample.Forcing.QSetIteration.Ground
 import TopologyByExample.Forcing.SequentialModels.MartinIterand
-import TopologyByExample.Forcing.Souslin.ProductCCC
 import TopologyByExample.Forcing.UniformisingRows.ProductModel
 import TopologyByExample.Forcing.UniformisingRows.ProductTower
 import TopologyByExample.Forcing.Universe.Partition
@@ -104,7 +102,7 @@ private theorem exists_product_model (sh : Bool) : ∃ N : CTM.{u},
   have hQ : HasCCC _ (nsvProdPoset V₀.carrier (V₀.extend _ hGc).carrier hV hB hc) :=
     nsvProdPoset_hasCCC V₀ hB hBt hGc
   have hSV : IsBinarySouslinTreeIn (V₀.extend _ hGc).carrier S :=
-    cohenPoset_one_preserves_binarySouslinTree V₀ hS hST hGc
+    cohenPoset_preserves_binarySouslinTree V₀ _ hGc hS hST
   have hSQ := hasCCC_souslinTree_prod_of_preserves hQ (hV hS) hSV fun H hH ↦
     nsvProdPoset_preserves_binarySouslinTree V₀ hB hBt hS hST hGc hH
   have hclub₀ := fun C ↦ ccc_club_contains_ground_club V₀ _ hcc hGc (C := C)

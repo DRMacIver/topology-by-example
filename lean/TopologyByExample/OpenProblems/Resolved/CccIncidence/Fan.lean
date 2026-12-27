@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Souslin.Levels
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Choosing colours after deciding a row

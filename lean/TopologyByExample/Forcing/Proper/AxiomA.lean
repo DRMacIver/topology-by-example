@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Proper.Definition
@@ -48,7 +44,7 @@ private theorem exists_formula_isAxiomAWitness :
       ρ 0 = leSeq → ρ 1 = poset.P → ρ 2 = poset.le → ρ 3 = ZFSet.omega.{u} →
       (∀ i, ρ i ∈ heredCardLtIn M θ) →
       (Realize { z | z ∈ heredCardLtIn M θ } φ ρ ↔ IsAxiomAWitnessIn M poset leSeq) := by
-  -- Helper: `ρ a ∈ apply (ρ f) (ρ k)` via `∃ R ∈ ran (ρ f), pair (ρ k) R ∈ ρ f ∧ ρ a ∈ R`.
+  -- `ρ a ∈ apply (ρ f) (ρ k)` via `∃ R ∈ ran (ρ f), pair (ρ k) R ∈ ρ f ∧ ρ a ∈ R`.
   -- 1. `IsFunction (ρ 0) ∧ dom (ρ 0) = ρ 3`
   have hDomEq : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       (∀ k ∈ dom (ρ 0), k ∈ ρ 3) ∧ (∀ k ∈ ρ 3, k ∈ dom (ρ 0))) :=
@@ -144,8 +140,8 @@ private theorem exists_formula_isAxiomAWitness :
   have hWH : ZFSet.omega.{u} ∈ heredCardLtIn M θ := omega_mem_heredCardLtIn hθM hθReg.1 hWθ
   rw [hφ { z | z ∈ heredCardLtIn M θ } (fun _ _ hu hv => hHTrans _ hu hv) ρ hρH]
   simp only [envCons_zero, envCons_succ, h0, h1, h2, h3, Set.mem_ofPred_eq]
-  -- Helper: any subset of `poset.P` in `M`, any `s : ω → poset.P` in `M`, and any `f : B ↪ ω`
-  -- (`B ⊆ poset.P`) in `M` automatically belongs to `H(θ)^M`!
+  -- Any subset of `poset.P` in `M`, any `s : ω → poset.P` in `M`, and any `f : B ↪ ω`
+  -- (`B ⊆ poset.P`) in `M` automatically belongs to `H(θ)^M`.
   have hSubH : ∀ A ∈ M, A ⊆ poset.P → A ∈ heredCardLtIn M θ := fun A hAM hAP =>
     subset_mem_heredCardLtIn_of_mem hθM hθReg.1 hAM hPH hAP
   have hSeqH : ∀ s ∈ M, ZFSet.IsFunc ZFSet.omega.{u} poset.P s → s ∈ heredCardLtIn M θ :=
@@ -360,7 +356,7 @@ private theorem definable_axiomAGood (poset : ForcingPoset M)
       (fun | 0 => 0 | 1 => 1 | 2 => 2 | 3 => 3 | 4 => 4 | 5 => 5 | _ => 6)
     have h5 : DefinablePred M (fun ρ =>
         poset.IsMaxAntichain (ρ 0) ∧ ρ 0 ⊆ ρ 4) := by
-      -- Specialize `5=poset.P, 6=poset.le` via `DefinablePred.spec`!
+      -- Specialize `5=poset.P, 6=poset.le` via `DefinablePred.spec`.
       have h1 := (hMaxRaw.toDefinablePred (M := M)).reindex
         (fun | 0 => 1 | 1 => 2 | 2 => 3 | 3 => 4 | 4 => 5 | 5 => 0 | _ => 6)
       have h2 := h1.spec poset.P_mem

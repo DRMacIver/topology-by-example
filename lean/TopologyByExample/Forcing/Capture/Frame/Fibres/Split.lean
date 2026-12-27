@@ -127,7 +127,7 @@ theorem largeBlock_iff (s : TupleSplit V X k l) (hx : X ∈ V)
   · intro h D hd hs hc
     obtain ⟨t, hat, he, hf⟩ := h _ ((mem_cntSubsetsIn hx).mpr ⟨hd, hs, hc⟩)
     obtain ⟨ht', hr⟩ := ZFSet.mem_sep.mp hat
-    have htx := eq_of_apply_eq ((mem_tuples hx hm).mp (apply_mem_codomain s.left.func ht'))
+    have htx := isFunc_ext ((mem_tuples hx hm).mp (apply_mem_codomain s.left.func ht'))
       ((mem_tuples hx hm).mp ht) ((s.initial _ ht').trans he.symm)
     rw [htx] at hr
     obtain ⟨hdy, hay, -⟩ := (s.fresh_iff hx ht').mp hf

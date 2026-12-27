@@ -15,7 +15,6 @@ public import TopologyByExample.Forcing.RandomExtension.Model
 public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.Sacks.Souslin
 public import TopologyByExample.Forcing.SouslinExtension.Profile
-import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Laver.Model

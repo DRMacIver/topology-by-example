@@ -53,6 +53,17 @@ namespace ForcingPoset
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M)
 
+/-- The data of a forcing order determine it. -/
+@[ext]
+theorem ext {R S : ForcingPoset M} (hP : R.P = S.P) (hl : R.le = S.le)
+    (ho : R.one = S.one) : R = S := by
+  cases R
+  cases S
+  cases hP
+  cases hl
+  cases ho
+  rfl
+
 /-- `poset.Le p q` means `p ≤ q` (`p` is stronger than `q`). -/
 def Le (p q : ZFSet.{u}) : Prop := ZFSet.pair p q ∈ poset.le
 

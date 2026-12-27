@@ -13,7 +13,6 @@ public import TopologyByExample.Forcing.FilterLaver.CoidealSequential
 public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
 public import TopologyByExample.Forcing.StemForcing.Basic
-import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

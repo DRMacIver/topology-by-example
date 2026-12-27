@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.Poset.Inclusion
 import TopologyByExample.Forcing.PartitionForcing.Width
@@ -35,7 +36,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
-open PartitionForcing (definable_hasInjectionIn)
 
 namespace Filling
 

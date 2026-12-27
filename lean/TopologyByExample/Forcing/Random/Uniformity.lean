@@ -299,7 +299,7 @@ private theorem rnd_xorRoth_nice_map (M : CTM.{u}) {κ e_I π₀ Φx x : ZFSet.{
     · intro hsIn
       -- Build the set `E` of conditions `(e_I, R)` either extending some `u ∈ apply Ψ (k, s)` or
       -- deciding `dom s` to refute `s ∈ xorRothTree π₀ y k`. Show `E` is dense on `e_I`, hence
-      -- predense!
+      -- predense.
       let A0 := apply Ψ (ZFSet.pair k s)
       have hA0M : A0 ∈ M.carrier := ((mem_antichainsIn poset).mp hMax.1).1
       let E := ZFSet.sep (fun p => (∃ R ∈ TSet, p = ZFSet.pair e_I R) ∧
@@ -425,7 +425,7 @@ private theorem rnd_xorRoth_nice_map (M : CTM.{u}) {κ e_I π₀ Φx x : ZFSet.{
             Or.inr ⟨y, hyB, fun a ha => hDomS.symm ▸ hDomY ▸ ha,
               fun a ha => hDomY.symm ▸ hDomS ▸ ha, hDec1, hyIn⟩⟩⟩
       -- By `rnd_predense_of_dense_on_eI`, `E` is predense in `poset`, so its downward closure is
-      -- dense!
+      -- dense.
       have hEPred := fun q (hq : q ∈ poset.P) =>
         rnd_predense_of_dense_on_eI (M := M.carrier) hκM hωκ he_IF he_IInj
           hCovI hEM ZFSet.sep_subset (fun p hp => let ⟨R, _, hEq⟩ :=
@@ -663,7 +663,7 @@ theorem randomPoset_not_meagreUniformityEqAleph1In (M : CTM.{u}) {κ : ZFSet.{u}
     have hTEq : T = xorRothTree π₀ r (zfNat.{u} k) :=
       (apply_eq_of_mem (isFunction_of_isFunc hcrFunc) hkT).symm.trans (hcrApp k)
     exact hTEq ▸ xorRothTree_isNowhereDense hπ₀Inj hrF (zfNat_mem_omega k)
-  -- By `hXNonMeag`, pick `x ∈ X` missing every `T ∈ ℱ`, then derive a contradiction!
+  -- By `hXNonMeag`, pick `x ∈ X` missing every `T ∈ ℱ`, then derive a contradiction.
   obtain ⟨x, hxX, hxMiss⟩ := hXNonMeag ℱ hℱMG hℱCnt hℱNwd
   obtain ⟨ξ, hξ1, hfξ⟩ := hfSurj x hxX
   have hξM : ξ ∈ M.carrier := TransitiveModel.trans hω1M hξ1
@@ -739,7 +739,7 @@ theorem randomPoset_not_meagreUniformityEqAleph1In (M : CTM.{u}) {κ : ZFSet.{u}
     · rintro ⟨_, _, _, _, _, hp, x', _, hξx', h1x'⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
       exact ((isFunction_of_isFunc hfFunc).2 ξ x' x hξx' hPairF) ▸ h1x'
-  -- Build nice antichain map `Ψ` for `c_x(k) = xorRothTree π₀ x k` supported on `ran e_I`!
+  -- Build nice antichain map `Ψ` for `c_x(k) = xorRothTree π₀ x k` supported on `ran e_I`.
   obtain ⟨Ψ, hΨFuns, hΨSupp, hΨRep⟩ := rnd_xorRoth_nice_map M hκM hωκ he_IF he_IInj
     (hRanI.symm ▸ fun _ h => ZFSet.mem_union.mpr (Or.inr h)) hπ₀M hΦξFuns hΦξSupp hG hxF hΦξRep
   obtain ⟨cx, _, _, hcxNull, hcxApp⟩ := exists_xorRothCode (M := MG) (hSubMG hπ₀M) hπ₀Inj hxMG hxF

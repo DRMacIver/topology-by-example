@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.SplittingCompacta.Over
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.RandomExtension.Splitting
 
 /-!

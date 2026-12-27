@@ -154,7 +154,7 @@ private theorem rnd_pullback_inter_cyl_density {κ e_I e R : ZFSet.{u}} {m L : �
         (Finset.mem_sdiff.mp j.property).2
           (Finset.mem_image.mpr ⟨r, Finset.mem_univ r, Fin.ext hr⟩)
       open Classical in simp only [hNo, ↓reduceDIte]
-  -- Membership in `rndPullbackTree e_I e R` depends ONLY on `Rest`!
+  -- Membership in `rndPullbackTree e_I e R` depends ONLY on `Rest`.
   have hPullIndep : ∀ v₁ v₂ : Fin L → Bool,
       (∀ j : Fin L, j ∈ Rest → v₁ j = v₂ j) →
       (rndOfFinBool.{u} v₁ ∈ rndPullbackTree e_I e R ↔
@@ -185,7 +185,7 @@ private theorem rnd_pullback_inter_cyl_density {κ e_I e R : ZFSet.{u}} {m L : �
       exact hRel (zfNat jf.val) hjDom1 i hi x hx hjx hix _ hb hjb1
     intro v₁ v₂ hAg
     exact ⟨hDir v₁ v₂ hAg, hDir v₂ v₁ fun j hj => (hAg j hj).symm⟩
-  -- Membership in `rndCylTree idx Pat` depends ONLY on `fun r => v ⟨idx r, hLt r⟩`!
+  -- Membership in `rndCylTree idx Pat` depends ONLY on `fun r => v ⟨idx r, hLt r⟩`.
   have hCylIff : ∀ v : Fin L → Bool,
       rndOfFinBool.{u} v ∈ rndCylTree idx Pat ↔ (fun r => v ⟨idx r, hLt r⟩) ∈ Pat := by
     intro v; unfold rndCylTree; rw [ZFSet.mem_sep]

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.CanjarIteration.Definable

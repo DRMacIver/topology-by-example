@@ -5,12 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Collapse.CH
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Sentences.Blocks
@@ -1536,7 +1533,7 @@ theorem group_of_ch (h : DiagonalBase M U) (hch : CHIn M) : ExistsGroup M :=
 
 /-- The generic extension of a model of CH has the required group. -/
 theorem group_model : ∃ N : CTM.{0}, ExistsGroup N.carrier := by
-  obtain ⟨M, hch⟩ := exists_ctm_CH.{0}
+  obtain ⟨M, hch⟩ := exists_ctm_ch_constructible.{0}
   obtain ⟨G, h, _⟩ := exists_generic M (poset M.carrier) (poset M.carrier).one_mem_P
   exact ⟨_, group_of_ch (generic_diagonal M h) (countablyClosed_preserves_chIn M _
     ((isCountablyClosedIn_iff_isSigmaClosed _).mpr sigmaClosed) h hch)⟩

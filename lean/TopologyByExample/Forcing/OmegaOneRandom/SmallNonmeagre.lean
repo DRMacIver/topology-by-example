@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CantorSpace.Basic
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.OmegaOneRandom.SmallFamily
 public import TopologyByExample.Forcing.PartitionTight.Pieces
 import TopologyByExample.Forcing.Model.Naturals

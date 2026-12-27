@@ -201,7 +201,7 @@ private theorem exists_step (hJV : J ∈ V) (hz : z ∈ V) (hzJ : ∀ K ∈ z, K
   let D := ZFSet.sep (fun O ↦ ∃ η ∈ α, Q η O) (realsIn V)
   have hD : D ∈ V := sep_mem_of_definable (by zfdef [hQ]) hP
   have hDc : IsCountableIn V D := by
-    refine CccPrecaliber.isCountableIn_biUnion hαV hP (isCountableIn_of_mem_aleph1In hα) hQ
+    refine isCountableIn_biUnion hαV hP (isCountableIn_of_mem_aleph1In hα) hQ
       fun η hη ↦ ?_
     obtain ⟨y, hy, -⟩ := hrf.2 η hη
     obtain ⟨ab, hab, C, hC, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hrf.1 hy)).2

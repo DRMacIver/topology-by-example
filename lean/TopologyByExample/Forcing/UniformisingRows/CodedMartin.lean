@@ -42,7 +42,7 @@ structure CodedMartin (V N : Set ZFSet.{u}) [TransitiveModel V] [TransitiveModel
   aleph1 : aleph1In N = aleph1In V
   filter : ∀ Q : ForcingPoset N, HasInjectionIn N Q.P (aleph1In N) → HasCCC N Q →
     ((∃ Q₀ : ForcingPoset V, IsReduct Q₀ Q ∧ HasInjectionIn V Q₀.P (aleph1In V) ∧
-      nsvIsSigmaCentredIn V Q₀) ∨ (s ∧ SettlingPoset I Q)) →
+      IsSigmaCentredIn V Q₀) ∨ (s ∧ SettlingPoset I Q)) →
     ∀ J ∈ N, HasInjectionIn N J (aleph1In N) → ∀ Δ ∈ N,
       (∀ j ∈ J, ∀ p ∈ Q.P, ∃ q, Q.Le q p ∧ ZFSet.pair j q ∈ Δ) →
       ∃ H ∈ N, H ⊆ Q.P ∧ Q.one ∈ H ∧ (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
@@ -55,7 +55,7 @@ variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N] {I : ZFSe
 theorem CodedMartin.exists_filter (h : CodedMartin V N I s) {Q : ForcingPoset N}
     (hQ : HasInjectionIn N Q.P (aleph1In N)) (hccc : HasCCC N Q)
     (hc : (∃ Q₀ : ForcingPoset V, IsReduct Q₀ Q ∧ HasInjectionIn V Q₀.P (aleph1In V) ∧
-      nsvIsSigmaCentredIn V Q₀) ∨ (s ∧ SettlingPoset I Q))
+      IsSigmaCentredIn V Q₀) ∨ (s ∧ SettlingPoset I Q))
     {J : ZFSet.{u}} (hJ : J ∈ N) (hJi : HasInjectionIn N J (aleph1In N))
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
     (hdense : ∀ j ∈ J, ∀ p ∈ Q.P, ∃ q, Q.Le q p ∧ R j q) :
@@ -74,7 +74,7 @@ theorem CodedMartin.exists_filter (h : CodedMartin V N I s) {Q : ForcingPoset N}
 /-- The axiom for a reduct and a definable family of dense sets. -/
 theorem CodedMartin.exists_filter_reduct (h : CodedMartin V N I s) {Q₀ : ForcingPoset V}
     {Q : ForcingPoset N} (hr : IsReduct Q₀ Q) (hi : HasInjectionIn V Q₀.P (aleph1In V))
-    (hc : nsvIsSigmaCentredIn V Q₀)
+    (hc : IsSigmaCentredIn V Q₀)
     {J : ZFSet.{u}} (hJ : J ∈ N) (hJi : HasInjectionIn N J (aleph1In N))
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
     (hdense : ∀ j ∈ J, ∀ p ∈ Q.P, ∃ q, Q.Le q p ∧ R j q) :
@@ -82,20 +82,8 @@ theorem CodedMartin.exists_filter_reduct (h : CodedMartin V N I s) {Q₀ : Forci
       (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧ ∀ j ∈ J, ∃ q ∈ H, R j q :=
   h.exists_filter (hasInjectionIn_trans Q.P_mem (h.subset Q₀.P_mem) aleph1In_mem
     (hasInjectionIn_of_subset Q.P_mem hr.subset) (h.aleph1 ▸ hi.in_larger_model h.subset))
-      (hr.hasCCC h.subset hc) (.inl ⟨Q₀, hr, hi, hc⟩) hJ hJi hR hdense
-
-/-- A countable poset is `σ`-centred. -/
-theorem isSigmaCentredIn_of_countable (Q : ForcingPoset V) (hQ : IsCountableIn V Q.P) :
-    nsvIsSigmaCentredIn V Q := by
-  obtain ⟨f, hf, hff, hfi⟩ := hQ
-  refine ⟨f, hf, hff, fun n hn F hF hFn ↦ ?_⟩
-  have hFP := ((mem_finSubsetsIn Q.P_mem).mp hF).2.1
-  by_cases h : ∃ p, p ∈ F
-  · obtain ⟨p, hp⟩ := h
-    refine ⟨p, hFP hp, fun q hq ↦ ?_⟩
-    obtain rfl := hfi p (hFP hp) q (hFP hq) n hn (hFn p hp) (hFn q hq)
-    exact Q.le_refl p (hFP hp)
-  · exact ⟨Q.one, Q.one_mem_P, fun p hp ↦ (h ⟨p, hp⟩).elim⟩
+      (isSigmaCentredIn_implies_hasCCC Q (hr.isSigmaCentredIn h.subset hc)) (.inl ⟨Q₀, hr, hi, hc⟩)
+      hJ hJi hR hdense
 
 /-- The axiom implies `cov(ℳ) > ℵ₁`. -/
 theorem CodedMartin.not_meagreCoveringEqAleph1In (h : CodedMartin V N I s) :
@@ -112,7 +100,7 @@ theorem CodedMartin.not_meagreCoveringEqAleph1In (h : CodedMartin V N I s) :
   obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := h.exists_filter_reduct hr
     (hasInjectionIn_trans (cohenOnePoset V).P_mem hωV aleph1In_mem isCountableIn_rndBinSeqs
       (hasInjectionIn_of_subset hωV omega_subset_aleph1In))
-    (isSigmaCentredIn_of_countable _ isCountableIn_rndBinSeqs)
+    (isSigmaCentredIn_of_isCountableIn _ isCountableIn_rndBinSeqs)
     (union_mem hℱ hω) (hasInjectionIn_union_aleph1 hℱ hω hℱi
       (hasInjectionIn_of_subset hω omega_subset_aleph1In)) hR fun j hj p hp ↦ by
     have hp : p ∈ rndBinSeqs.{u} := hp
@@ -180,71 +168,28 @@ theorem CodedMartin.not_existsBinarySouslinTreeIn (h : CodedMartin V N I s) (hs 
 
 /-- The poset which separates subsets of `X` is `σ`-centred. -/
 private theorem isSigmaCentredIn_sepPoset {X : ZFSet.{u}} (hX : X ∈ V) :
-    nsvIsSigmaCentredIn V (sepPoset V X hX) := by
+    IsSigmaCentredIn V (sepPoset V X hX) := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hWS := prod_mem hω (rndBinSeqs_mem (M := V))
   have hWX := prod_mem hω hX
-  have hA := sepA_mem (N := V)
   have hB := sepB_mem hX
-  have hP := sepP_mem hX
-  obtain ⟨k, hk, hki⟩ : IsCountableIn V (sepA V) :=
-    hasInjectionIn_finSubsetsIn hWS hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-      (isCountableIn_prod hω rndBinSeqs_mem isCountableIn_omega isCountableIn_rndBinSeqs)
-  let C (p n : ZFSet.{u}) := ∃ a ∈ sepA V, ∃ E ∈ sepB V X, p = ZFSet.pair a E ∧ ZFSet.pair a n ∈ k
-  have hC : Definable2 V C := ((PureDelta0.bex 2 (PureDelta0.bex 4 ((PureDelta0.isPair 1 0 2).and
-    (PureDelta0.pair_mem 1 3 6)))).toDefinable2 (M := V) [sepA V, sepB V X, k]
-      (by simp [hA, hB, hk])).of_iff fun _ _ ↦ Iff.rfl
-  have hCm {a E n : ZFSet.{u}} (hp : ZFSet.pair a E ∈ sepP V X) :
-      ZFSet.pair (ZFSet.pair a E) n ∈ ZFSet.pairSep C (sepP V X) ZFSet.omega ↔
-        ZFSet.pair a n ∈ k := by
-    rw [ZFSet.mem_pairSep]
-    constructor
-    · rintro ⟨p, -, m, -, he, a', -, E', -, rfl, h⟩
-      obtain ⟨h1, rfl⟩ := ZFSet.pair_inj.mp he
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
-      exact h
-    · intro h
-      obtain ⟨ha, hE, -⟩ := mem_sepP.mp hp
-      exact ⟨_, hp, n, (ZFSet.pair_mem_prod.mp (hki.1.1 h)).2, rfl, a, ha, E, hE, rfl, h⟩
-  refine ⟨_, pairSep_mem hC hP hω, ⟨fun z hz ↦ ?_, fun p hp ↦ ?_⟩, fun n hn F hF hFn ↦ ?_⟩
-  · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  · obtain ⟨a, ha, E, -, rfl, -⟩ := exists_of_mem_sepP hp
-    obtain ⟨m, hm, hu⟩ := hki.1.2 a ha
-    exact ⟨m, (hCm hp).mpr hm, fun m' hm' ↦ hu m' ((hCm hp).mp hm')⟩
-  · rw [mem_finSubsetsIn_iff (sepPoset V X hX).P_mem] at hF
-    obtain ⟨hFP, hFf⟩ := hF
-    by_cases hne : ∃ p, p ∈ F
-    · obtain ⟨p, hp⟩ := hne
-      obtain ⟨a, ha, E, -, rfl, -⟩ := exists_of_mem_sepP (hFP hp)
-      have han := (hCm (hFP hp)).mp (hFn _ hp)
-      have hFa {q : ZFSet.{u}} (hq : q ∈ F) : ∃ D ∈ sepB V X, q = ZFSet.pair a D ∧
-          NoConflict a D := by
-        obtain ⟨b, hb, D, hD, rfl, hbD⟩ := exists_of_mem_sepP (hFP hq)
-        obtain rfl := hki.2 a ha b hb n hn han ((hCm (hFP hq)).mp (hFn _ hq))
-        exact ⟨D, hD, rfl, hbD⟩
-      let U := ZFSet.sep (fun z ↦ ∃ D, ZFSet.pair a D ∈ F ∧ z ∈ D) (ZFSet.prod ZFSet.omega X)
-      have hD {D : ZFSet.{u}} (h : ZFSet.pair a D ∈ F) :
-          D ⊆ ZFSet.prod ZFSet.omega X ∧ Set.Finite {x | x ∈ D} := by
-        obtain ⟨D', hD', he, -⟩ := hFa h
-        obtain ⟨-, rfl⟩ := ZFSet.pair_inj.mp he
-        exact (mem_finSubsetsIn_iff hWX).mp hD'
-      have hU : ZFSet.pair a U ∈ sepP V X := by
-        refine mem_sepP.mpr ⟨ha, (mem_finSubsetsIn_iff hWX).mpr ⟨ZFSet.sep_subset, ?_⟩,
-          fun m hm t ht hmt x hx ↦ ?_⟩
-        · refine ((finite_section (n := a) hFf).biUnion fun D hD' ↦ (hD hD').2).subset
-            fun z hz ↦ ?_
-          obtain ⟨-, D, hD', hz⟩ := ZFSet.mem_sep.mp hz
-          exact Set.mem_biUnion hD' hz
-        · obtain ⟨-, D, hD', hx⟩ := ZFSet.mem_sep.mp hx
-          obtain ⟨D₂, -, he, hno⟩ := hFa hD'
-          obtain ⟨-, rfl⟩ := ZFSet.pair_inj.mp he
-          exact hno m hm t ht hmt x hx
-      refine ⟨_, hU, fun q hq ↦ ?_⟩
-      obtain ⟨D, -, rfl, -⟩ := hFa hq
-      exact sepLe_iff.mpr ⟨hU, hFP hq, fun _ h ↦ h, fun z hz ↦
-        ZFSet.mem_sep.mpr ⟨(hD hq).1 hz, D, hq, hz⟩⟩
-    · exact ⟨_, one_mem_sepP hX, fun p hp ↦ (hne ⟨p, hp⟩).elim⟩
+  refine isSigmaCentredIn_of_directed_stems (sepA_mem (N := V))
+    (hasInjectionIn_finSubsetsIn hWS hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+      (isCountableIn_prod hω rndBinSeqs_mem isCountableIn_omega isCountableIn_rndBinSeqs))
+    (R := fun a p ↦ ∃ E ∈ sepB V X, p = ZFSet.pair a E) (by zfdef) (fun p hp ↦ ?_) ?_
+  · obtain ⟨a, ha, E, hE, rfl, -⟩ := exists_of_mem_sepP hp
+    exact ⟨a, ha, E, hE, rfl⟩
+  · rintro a ha _ hp _ hq ⟨E, hE, rfl⟩ ⟨D, hD, rfl⟩
+    obtain ⟨-, -, h1⟩ := mem_sepP.mp hp
+    obtain ⟨-, -, h2⟩ := mem_sepP.mp hq
+    rw [mem_finSubsetsIn_iff hWX] at hE hD
+    have hED : E ∪ D ∈ sepB V X := (mem_finSubsetsIn_iff hWX).mpr
+      ⟨fun z hz ↦ (ZFSet.mem_union.mp hz).elim (@hE.1 z) (@hD.1 z), finite_union hE.2 hD.2⟩
+    have hr : ZFSet.pair a (E ∪ D) ∈ sepP V X := mem_sepP.mpr ⟨ha, hED, fun n hn s hs hns x hx ↦
+      (ZFSet.mem_union.mp hx).elim (h1 n hn s hs hns x) (h2 n hn s hs hns x)⟩
+    exact ⟨_, hr, ⟨_, hED, rfl⟩,
+      sepLe_iff.mpr ⟨hr, hp, subset_rfl, fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩,
+      sepLe_iff.mpr ⟨hr, hq, subset_rfl, fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩
 
 /-- The poset for a subset is a reduct of the poset for the whole set. -/
 private theorem isReduct_sepPoset {X Y : ZFSet.{u}} (hX : X ∈ V) (hY : Y ∈ N)

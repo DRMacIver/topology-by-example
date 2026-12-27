@@ -70,7 +70,7 @@ theorem realised_miller_largePower_fanGuessing :
     hc, boundedLocalizationIn_miller hCH hG, fun h ↦ hpow ((splittingColumnsIn_iff hc).mp h).1,
     splittingDiamondIn_miller hCH hG, fanGuessingIn_miller hCH hG⟩
 
-/-- **Model 13, the Miller model, with the fan guessing principle and the splitting
+/-- **The Miller model with the fan guessing principle and the splitting
 diamond.** Here `2^ℵ₁ = 𝔠`. -/
 theorem exists_ctm_miller_fanGuessing :
     ∃ N : CTM.{u}, (MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧

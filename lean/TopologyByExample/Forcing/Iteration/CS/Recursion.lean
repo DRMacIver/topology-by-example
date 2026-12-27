@@ -457,7 +457,7 @@ private theorem definable3_csIterStepP {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CS
   have : TransitiveModel M.carrier := M.model
   have hTrans := TransitiveModel.trans (M := M.carrier)
   have hNe := TransitiveModel.nonempty (M := M.carrier)
-  -- Helper: `p ⊆ a × U ∧ IsCountableIn M (dom p)` (`0=p, 1=U, 2=α, 3=r, 4=P`)
+  -- `p ⊆ a × U ∧ IsCountableIn M (dom p)` (`0=p, 1=U, 2=α, 3=r, 4=P`)
   have hSubProd : DefinablePred M.carrier (fun ρ => ρ 0 ⊆ ZFSet.prod (ρ 2) (ρ 1)) :=
     (PureDelta0.ball 0 (PureDelta0.bex_pair 0
       ((PureDelta0.mem 1 5).and (PureDelta0.mem 0 4)))).toPureFormula.toDefinablePred.of_iff
@@ -785,7 +785,7 @@ theorem csIter_isPreorder_all {M : CTM.{u}} {κ : ZFSet.{u}} (spec : CSIterSpec 
     rcases ZFSet.mem_insert_iff.mp hα with rfl | hακ
     · exact fun _ h => h
     · exact spec.κ_ord.isTransitive α hακ
-  -- For any `β ∈ α`, we have `P_β : ForcingPoset M.carrier` by IH!
+  -- For any `β ∈ α`, we have `P_β : ForcingPoset M.carrier` by IH.
   let mkPoset : ∀ {β}, β ∈ α → ForcingPoset M.carrier := fun {β} hβα =>
     let hβκ : β ∈ κ := hαSub hβα
     let hβM : β ∈ M.carrier := hTrans spec.κ_mem hβκ

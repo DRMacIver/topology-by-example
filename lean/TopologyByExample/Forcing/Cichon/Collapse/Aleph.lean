@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cichon.Collapse.Cardinal
-public import TopologyByExample.Forcing.Preservation.CCCAlephs
+public import TopologyByExample.Forcing.Preservation.CCC
 
 /-!
 # Alephs under collapse and ccc forcing

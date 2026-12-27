@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.Finite
-public import TopologyByExample.Forcing.Combinatorics.DeltaSystemFunction
+public import TopologyByExample.Forcing.Cardinals.Alephs
+public import TopologyByExample.Forcing.Cardinals.FiniteSequences
+public import TopologyByExample.Forcing.Cardinals.PartialFunctions
 public import TopologyByExample.Forcing.Poset.Generic
-public import TopologyByExample.Forcing.Satisfaction.Basic
-import TopologyByExample.Forcing.Cardinals.CountableUnions
-import TopologyByExample.Forcing.Cardinals.FiniteSequences
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -23,6 +21,8 @@ A set of a model is finite in the model if and only if it is finite. The set of 
 * `isFiniteIn_iff_exists_hasInjectionIn_omega`: finite sets inject into natural numbers.
 * `hasInjectionIn_finSubsetsIn`: if `A` injects into an infinite cardinal `κ` then so does the set
   of its finite subsets.
+* `hasInjectionIn_finPartialFunsIn`: there are at most `κ` finite partial functions between sets of
+  size at most `κ`.
 * `isCountableIn_funsIn_of_isFiniteIn`: there are countably many functions from a finite set to a
   countable set.
 * `finSubset_mem_ground`, `finSubsetsIn_eq_of_subset`: a larger model has the same finite subsets of
@@ -119,6 +119,22 @@ theorem hasInjectionIn_finSubsetsIn {A κ : ZFSet.{u}} (hA : A ∈ M) (hκ : κ 
       (hasInjectionIn_finSeqs_map hA hκ hInj)
       (hasInjectionIn_finSeqs_card hκ hκCard hWκ (finSeqs_mem_of_mem hκ)))
 
+/-- There are at most `κ` finite partial functions between sets of size at most `κ`. -/
+theorem hasInjectionIn_finPartialFunsIn {A B κ : ZFSet.{u}} (hA : A ∈ M) (hB : B ∈ M) (hκ : κ ∈ M)
+    (hκc : IsCardinalIn M κ) (hωκ : ZFSet.omega ⊆ κ) (hAκ : HasInjectionIn M A κ)
+    (hBκ : HasInjectionIn M B κ) : HasInjectionIn M (finPartialFunsIn M A B) κ := by
+  have hAB := prod_mem hA hB
+  have hP := finPartialFunsIn_mem hA hB
+  refine hasInjectionIn_trans hP (finSubsetsIn_mem hAB) hκ
+    (hasInjectionIn_of_subset hP fun p hp ↦ ?_)
+    (hasInjectionIn_finSubsetsIn hAB hκ hκc hωκ
+      (hasInjectionIn_prod_of_bounds hκ hκc hωκ hA hB hAκ hBκ))
+  obtain ⟨hpM, hps, hpf, hd⟩ := (mem_finPartialFunsIn hA hB).mp hp
+  refine (mem_finSubsetsIn hAB).mpr ⟨hpM, hps, isFiniteIn_of_finite hpM
+    ((hd.finite.image fun x ↦ ZFSet.pair x (apply p x)).subset fun z hz ↦ ?_)⟩
+  obtain ⟨x, y, rfl⟩ := hpf.1 z hz
+  exact ⟨x, mem_dom.mpr ⟨y, hz⟩, congrArg _ (apply_eq_of_mem hpf hz)⟩
+
 /-- A countable set has countably many finite subsets. -/
 theorem isCountableIn_finSubsetsIn {A : ZFSet.{u}} (hA : A ∈ M) (hACnt : IsCountableIn M A) :
     IsCountableIn M (finSubsetsIn M A) :=
@@ -153,7 +169,7 @@ theorem finSubset_omega_bounded {N : Set ZFSet.{u}} [TransitiveModel N]
 /-- Every finite subset in an outer model `N ⊇ M` of a ground-model set `A ∈ M` belongs to
 `finSubsetsIn M A`. -/
 theorem finSubset_mem_ground {M N : Set ZFSet.{u}} [TransitiveModel M]
-    [TransitiveModel N] {A F : ZFSet.{u}} (hAM : A ∈ M) (_ : F ∈ N)
+    {A F : ZFSet.{u}} (hAM : A ∈ M) (_ : F ∈ N)
     (hFA : F ⊆ A) (hFin : IsFiniteIn N F) : F ∈ finSubsetsIn M A := by
   obtain ⟨b, hb, hf, hi⟩ := exists_isFiniteIn_of_finite (M := M) hFin.finite fun x hx ↦
     TransitiveModel.trans hAM (hFA hx)

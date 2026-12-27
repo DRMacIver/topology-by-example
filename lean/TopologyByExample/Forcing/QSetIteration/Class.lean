@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.CentredColours
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedPreorder
+public import TopologyByExample.Forcing.MartinAxiom.CentredColours
 public import TopologyByExample.Forcing.QSetIteration.NoNew
 
 /-!

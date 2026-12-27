@@ -79,7 +79,7 @@ theorem rich (hv : E.Valid) : h.ladder.Rich := by
   refine ⟨ZFSet.sep_subset, fun D hd hcl ↦ ?_⟩
   have he := ccc_aleph1In_eq M _ (souslinTreePoset_hasCCC _ E.tree E.souslin) hg
   have hcl' : IsClubIn (M.extend _ hg).carrier D := by
-    unfold IsClubIn
+    unfold IsClubIn IsClubInAt
     rw [he]
     exact hcl
   obtain ⟨i, hi, hid⟩ := (hv _ hg).1.2 D (subset_genericExtension _ hg.one_mem hd) hcl'

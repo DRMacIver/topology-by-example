@@ -115,7 +115,7 @@ theorem Sorted.before (h : Sorted m t) (hm : m ∈ ZFSet.omega)
 /-- Strictly increasing lists of the same set are unique. -/
 theorem Lists.unique {H : Set ZFSet.{u}} (hx : X ∈ V) (hm : m ∈ ZFSet.omega)
     (h : Lists V X m t H) (h' : Lists V X m u H) : t = u := by
-  refine eq_of_apply_eq ((mem_tuples hx hm).mp h.1) ((mem_tuples hx hm).mp h'.1) fun i hi ↦ ?_
+  refine isFunc_ext ((mem_tuples hx hm).mp h.1) ((mem_tuples hx hm).mp h'.1) fun i hi ↦ ?_
   induction i using ZFSet.inductionOn with
   | _ i ih =>
     have hk {k} (he : k ∈ i) := (isOrdinal_omega.mem hm).isTransitive.mem_trans he hi

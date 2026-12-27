@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 
 /-!
 # Uncountable families of finite sets for a relation with sparse conflicts

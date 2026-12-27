@@ -287,7 +287,7 @@ theorem randomPoset_omega_omega_bounding (M : CTM.{u}) {κ : ZFSet.{u}} {G : Set
       exact hNoC m hmW t (hAEq ▸ htA) hCompat
   obtain ⟨q, hqG, hqD⟩ := hG.meets_dense D hDM hDDense
   obtain ⟨hqP, (⟨f, hfO, hfSpec⟩ | ⟨n, hnW, hNoC⟩)⟩ := ZFSet.mem_sep.mp hqD
-  · -- Branch (a): `f ∈ omegaFunsIn M.carrier` dominates `g` everywhere!
+  · -- Branch (a): `f ∈ omegaFunsIn M.carrier` dominates `g` everywhere.
     have : TransitiveModel M.carrier := M.model
     obtain ⟨_, hFFunc⟩ := (TransitiveModel.mem_funsIn hWWM (antichainsIn_mem poset)).mp hFFuns
     obtain ⟨_, hfFunc⟩ := (TransitiveModel.mem_funsIn hWM hWM).mp hfO

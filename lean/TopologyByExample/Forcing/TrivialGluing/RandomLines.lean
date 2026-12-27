@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TrivialGluing.MeasureLines
 public import TopologyByExample.Forcing.TrivialGluing.RandomMeasure
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.RandomSouslin.Compare
 

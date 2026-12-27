@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.RandomSplitting.Covering
 public import TopologyByExample.Forcing.RandomSplitting.Reals
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.Combinatorics.RelationCopies
 import TopologyByExample.Forcing.IndependentSplitting.Rows
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.QSetIteration.Start
@@ -49,30 +50,6 @@ section Lists
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
-/-- The finite partial functions can be listed in the type `ω₁`. -/
-private theorem exists_cohenList : ∃ c ∈ V, ZFSet.IsFunc (aleph1In V) (cohen V) c ∧
-    (∀ p ∈ cohen V, ∃ ξ ∈ aleph1In V, ZFSet.pair ξ p ∈ c) ∧ ZFSet.pair ∅ ∅ ∈ c := by
-  have hO := aleph1In_mem (M := V)
-  have hOt := prod_two_mem (N := V)
-  have hOti : HasInjectionIn V (ZFSet.prod (aleph1In V) two) (aleph1In V) := by
-    refine hasInjectionIn_trans hOt (prod_mem hO hO) hO (hasInjectionIn_of_subset hOt fun z hz ↦ ?_)
-      (hasInjectionIn_card_prod_self hO isCardinalIn_aleph1In omega_subset_aleph1In)
-    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
-    refine ZFSet.pair_mem_prod.mpr ⟨ha, omega_subset_aleph1In ?_⟩
-    rcases ZFSet.mem_pair.mp hb with rfl | rfl
-    · exact ZFSet.omega_zero
-    · exact (ZFSet.ext fun x ↦ by simp : insert ∅ ∅ = ({∅} : ZFSet.{u})) ▸
-        ZFSet.omega_succ ZFSet.omega_zero
-  have hcs : cohen V ⊆ finSubsetsIn V (ZFSet.prod (aleph1In V) two) := ZFSet.sep_subset
-  have hci : HasInjectionIn V (cohen V) (aleph1In V) :=
-    hasInjectionIn_trans cohen_mem (finSubsetsIn_mem hOt) hO
-      (hasInjectionIn_of_subset cohen_mem hcs) (hasInjectionIn_finSubsetsIn hOt hO
-        isCardinalIn_aleph1In omega_subset_aleph1In hOti)
-  have h0 : ∅ ∈ cohen V := mem_cohen.mpr
-    ⟨by simp, ZFSet.empty_subset _, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
-  exact Hechler.exists_pointed hO (cohen_mem (N := V)) (omega_subset_aleph1In ZFSet.omega_zero) h0
-    (hasSurjectionIn_of_hasInjectionIn cohen_mem hO h0 hci)
-
 /-- The conditions of the almost disjoint coding can be listed in the type `ω₁`. -/
 theorem exists_isCodingList : ∃ s, IsCodingList V s := by
   have hO := aleph1In_mem (M := V)
@@ -89,7 +66,7 @@ theorem exists_isCodingList : ∃ s, IsCodingList V s := by
     hi1 hi2
   have h0 : ZFSet.pair ∅ ∅ ∈ coding V := ZFSet.pair_mem_prod.mpr
     ⟨empty_mem_finSubsetsIn hw, empty_mem_finSubsetsIn hO⟩
-  obtain ⟨s, h1, h2, h3, h4⟩ := Hechler.exists_pointed hO (prod_mem hF hF')
+  obtain ⟨s, h1, h2, h3, h4⟩ := exists_pointed_surjection hO (prod_mem hF hF')
     (omega_subset_aleph1In ZFSet.omega_zero) h0
       (hasSurjectionIn_of_hasInjectionIn (prod_mem hF hF') hO h0 hi)
   exact ⟨s, h1, h2, h3, h4⟩
@@ -106,7 +83,7 @@ theorem exists_isCodingSetup (M₀ M : CTM.{u}) (hs : M₀.carrier ⊆ M.carrier
       (codingSup M₀.carrier s) := by
   obtain ⟨e, he, hi⟩ := exists_isIndexing (N := M.carrier)
   obtain ⟨d, hd⟩ := IsBlocks.exists_isBlocks (N := M.carrier)
-  obtain ⟨c, hc, hcf, hcs, hc0⟩ := exists_cohenList (V := M₀.carrier)
+  obtain ⟨c, hc, hcf, hcs, hc0⟩ := exists_cohenList (N := M₀.carrier)
   have hcF := isFunction_of_isFunc hcf
   have hQ : cohen M.carrier = cohen M₀.carrier := cohen_eq hO
   obtain ⟨k, z, hT⟩ := exists_cohenTable hY hc hcf hcs hc0

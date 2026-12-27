@@ -160,7 +160,7 @@ theorem rnd_exhaustion_on_eI {M : Set ZFSet.{u}} [TransitiveModel M]
         exact h2 (zfNat i.val) (zfNat_mem_iff.mpr i.isLt) _ (hRseqA i.val) hip (Rseq i.val)
           ((TransitiveModel.mem_powersetIn hB).mpr ⟨hRseqM i.val, (hRseqPr i.val).1.1⟩) rfl s hi
     exact ⟨hFunc, fun j => apply_eq_of_mem (isFunction_of_isFunc hFunc) (hPairMem j)⟩
-  -- Apply `rnd_tree_exhaustion_approx` to `S₀ = rndBinSeqs` and `U`!
+  -- Apply `rnd_tree_exhaustion_approx` to `S₀ = rndBinSeqs` and `U`.
   obtain ⟨j, hjGt⟩ := rnd_tree_exhaustion_approx hB rndBinSeqs_isPrunedTree
     ((TransitiveModel.mem_funsIn hW hPowBM).mpr ⟨hUM, hUFunc.1⟩)
     (fun j => hUFunc.2 j ▸ rndFinUnion_isTree fun i => (hRseqPr i.val).1)

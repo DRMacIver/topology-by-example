@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 import TopologyByExample.Crosswalk.AssertDecl
@@ -52,15 +48,6 @@ theorem oldBound_of_gch (h : GCHIn M) : OldBound M := by
     (hasInjectionIn_of_subset hκ
       (hr.1.1.isTransitive _ (mem_cardSuccIn_of_isOrdinal hκ hc.1)))
 
-theorem old_successor_subset (hMN : M ⊆ N) {κ : ZFSet.{u}} (hκ : κ ∈ M) :
-    cardSuccIn M κ ⊆ cardSuccIn N κ := by
-  rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_cardSuccIn hκ)
-      (isOrdinal_cardSuccIn (hMN hκ)) with h | he | h
-  · exact (isOrdinal_cardSuccIn (hMN hκ)).isTransitive _ h
-  · exact fun _ hx ↦ he ▸ hx
-  exact (not_hasInjectionIn_cardSuccIn (hMN hκ)
-    ((hasInjectionIn_of_mem_cardSuccIn hκ h).in_larger_model hMN)).elim
-
 /-- An old bound still counts the old sequences in the extension. -/
 theorem oldBound_extension (M : CTM.{u}) (P : ForcingPoset M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric P G) (ho : OldBound M.carrier)
@@ -74,7 +61,7 @@ theorem oldBound_extension (M : CTM.{u}) (P : ForcingPoset M.carrier)
   exact hasInjectionIn_trans (hMN (TransitiveModel.funsIn_mem TransitiveModel.omega_mem hκ))
     (hMN (cardSuccIn_mem hκ)) (cardSuccIn_mem (hMN hκ))
     ((ho κ hκ hc' hω).in_larger_model hMN)
-    (hasInjectionIn_of_subset (hMN (cardSuccIn_mem hκ)) (old_successor_subset hMN hκ))
+    (hasInjectionIn_of_subset (hMN (cardSuccIn_mem hκ)) (cardSuccIn_subset_of_subset hMN hκ))
 
 theorem oldBound_closed (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (hc : IsCountablyClosedIn M.carrier P) {G : Set ZFSet.{u}}

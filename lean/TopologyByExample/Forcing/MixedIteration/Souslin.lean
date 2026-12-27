@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MixedIteration.Book
+import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 
 /-!
 # Destroying Souslin trees in an iteration
@@ -33,54 +34,6 @@ open TransitiveModel
 namespace IsBinarySouslinTreeIn
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {T : ZFSet.{u}}
-
-/-- Some family of `ℵ₁` dense sets of a Souslin tree is not met by any filter. -/
-theorem exists_not_filter (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) :
-    ∃ 𝒟 ∈ N, HasInjectionIn N 𝒟 (aleph1In N) ∧
-      (∀ D ∈ 𝒟, (souslinTreePoset T hTN hT).IsDense D) ∧
-      ∀ H ∈ N, H ⊆ T →
-        (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, (souslinTreePoset T hTN hT).Le r p ∧
-          (souslinTreePoset T hTN hT).Le r q) →
-        ¬ ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D := by
-  obtain ⟨h0, -⟩ := souslinTree_empty_and_inj hTN hT
-  have hle (s t : ZFSet.{u}) := souslinTreePoset_le_iff hTN hT (s := s) (t := t)
-  obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, h𝒟m⟩ := souslinTree_dense_family hTN hT h0
-  refine ⟨𝒟, h𝒟, h𝒟i, h𝒟d, fun H hH hHT hd hm ↦ ?_⟩
-  have hfun {s : ZFSet.{u}} (hs : s ∈ H) : ∃ α ∈ aleph1In N, ZFSet.IsFunc α (zfNat.{u} 2) s :=
-    hT.1 s (hHT hs)
-  have hlev (α : ZFSet.{u}) (hα : α ∈ aleph1In N) : ∃ s ∈ H, α ∈ dom s := by
-    obtain ⟨s, hs, hsD⟩ := hm _ (h𝒟m α hα)
-    exact ⟨s, hs, (ZFSet.mem_sep.mp hsD).2⟩
-  have hB : ZFSet.IsFunc (aleph1In N) (zfNat.{u} 2) (ZFSet.sUnion H) := by
-    refine ⟨fun z hz ↦ ?_, fun α hα ↦ ?_⟩
-    · obtain ⟨s, hs, hz⟩ := ZFSet.mem_sUnion.mp hz
-      obtain ⟨γ, hγ, hsf⟩ := hfun hs
-      obtain ⟨ξ, hξ, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hsf.1 hz)
-      exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_aleph1In.isTransitive _ hγ hξ, hb⟩
-    · obtain ⟨s, hs, hαs⟩ := hlev α hα
-      obtain ⟨b, hb⟩ := mem_dom.mp hαs
-      refine ⟨b, ZFSet.mem_sUnion.mpr ⟨s, hs, hb⟩, fun c hc ↦ ?_⟩
-      obtain ⟨t, ht, hc⟩ := ZFSet.mem_sUnion.mp hc
-      obtain ⟨r, hr, hrs, hrt⟩ := hd s hs t ht
-      obtain ⟨_, -, hrf⟩ := hfun hr
-      exact (isFunction_of_isFunc hrf).2 _ _ _ (((hle _ _).mp hrt).2.2 hc)
-        (((hle _ _).mp hrs).2.2 hb)
-  refine souslinTree_no_cofinal_branch hTN hT (sUnion_mem hH) hB fun α hα ↦ ?_
-  obtain ⟨s, hs, hαs⟩ := hlev α hα
-  have he : restrict (ZFSet.sUnion H) α =
-      ZFSet.sep (fun p ↦ ∃ γ ∈ α, ∃ b ∈ zfNat.{u} 2, p = ZFSet.pair γ b) s := by
-    obtain ⟨δ, hδ, hsf⟩ := hfun hs
-    have hαδ : α ∈ δ := dom_eq_of_isFunc hsf ▸ hαs
-    ext z
-    rw [mem_restrict, ZFSet.mem_sep]
-    constructor
-    · rintro ⟨hz, γ, hγ, b, rfl⟩
-      obtain ⟨c, hc, -⟩ := hsf.2 γ ((isOrdinal_aleph1In.mem hδ).isTransitive _ hαδ hγ)
-      obtain rfl := (isFunction_of_isFunc hB).2 _ _ _ hz (ZFSet.mem_sUnion.mpr ⟨s, hs, hc⟩)
-      exact ⟨hc, γ, hγ, b, (ZFSet.pair_mem_prod.mp (hsf.1 hc)).2, rfl⟩
-    · rintro ⟨hz, γ, hγ, b, -, rfl⟩
-      exact ⟨ZFSet.mem_sUnion.mpr ⟨s, hs, hz⟩, γ, hγ, b, rfl⟩
-  exact he ▸ hT.2.2.1 s (hHT hs) α hαs
 
 /-- A Souslin tree is a Souslin tree in each smaller model with the same
 first uncountable cardinal. -/
@@ -131,14 +84,12 @@ theorem not_existsBinarySouslinTreeIn {A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}
   rintro ⟨T, hTN, hT⟩
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf _ _) hG
-  obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := hT.exists_not_filter hTN
-  obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := exists_filter hb hbf hhit hG
+  refine hT.not_hasFiltersFor hTN fun 𝒟 h𝒟 h𝒟i h𝒟d ↦ exists_filter hb hbf hhit hG
     (souslinTreePoset T hTN hT) (h1 ▸ (souslinTree_empty_and_inj hTN hT).2)
     (fun π hπ l hl hπf hπ0 hπs hls hlπ ↦ hname T hTN hT π hπ l hl hπf hπ0 hπs hls
       fun ξ hξ η hη ↦ (hlπ ξ hξ η hη).trans ((souslinTreePoset_le_iff hTN hT).trans
         ⟨fun h ↦ h.2.2, fun h ↦ ⟨apply_mem_codomain hπf hξ, apply_mem_codomain hπf hη, h⟩⟩))
     h𝒟 (h1 ▸ h𝒟i) h𝒟d
-  exact hno H hH hHT hHd hHm
 
 /-- Each relation on `ω₁` in the final model belongs to the extensions by all late stages. -/
 theorem exists_stage_mem {G : Set ZFSet.{u}} (hG : IsGeneric (final M hb hbf) G) {X : ZFSet.{u}}

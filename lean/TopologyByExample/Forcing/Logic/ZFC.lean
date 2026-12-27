@@ -12,7 +12,8 @@ public import TopologyByExample.Forcing.Logic.Provable
 # The theory ZFC
 
 The axioms and schemes of ZFC as a set `zfcTheory` of sentences. Every transitive model in the sense
-of `TransitiveModel` satisfies all of them.
+of `TransitiveModel` satisfies all of them. So a sentence which fails in some countable transitive
+model is not provable in ZFC.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
@@ -234,5 +235,25 @@ theorem satisfies_zfcTheory {M : Set ZFSet.{u}} [TransitiveModel M] :
     refine ⟨y, hyb, ?_⟩
     rw [realize_reindex]
     exact (realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mpr hxy
+
+/-! ### Unprovability from countable transitive models -/
+
+/-- If a closed sentence `φ` fails in some countable transitive model of ZFC, then `ZFC` does not
+prove `φ`. -/
+theorem not_provable_zfc_of_ctm {φ : ZFFormula}
+    (h : ∃ M : CTM.{0}, ¬ Satisfies M.carrier φ) :
+    ¬ Provable zfcTheory φ := by
+  intro hprov
+  obtain ⟨M, hnot⟩ := h
+  exact hnot (hprov.satisfies_of_sentences isSentence_zfcTheory satisfies_zfcTheory)
+
+/-- If a closed sentence `φ` holds in some countable transitive model of ZFC, then `ZFC` does not
+prove `¬ φ` (i.e., `φ` is consistent with `ZFC`). -/
+theorem not_provable_zfc_not_of_ctm {φ : ZFFormula}
+    (h : ∃ M : CTM.{0}, Satisfies M.carrier φ) :
+    ¬ Provable zfcTheory (.not φ) := by
+  intro hprov
+  obtain ⟨M, hsat⟩ := h
+  exact (hprov.satisfies_of_sentences isSentence_zfcTheory satisfies_zfcTheory) hsat
 
 end TopologyByExample.Forcing

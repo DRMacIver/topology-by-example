@@ -76,17 +76,17 @@ namespace ChainData
 
 variable (d : ChainData M)
 
-/-- Helper: `evenSet` commutes with `sdiff` on `i, j ∈ d.δ`. -/
+/-- `evenSet` commutes with `sdiff` on `i, j ∈ d.δ`. -/
 theorem evenSet_sdiff_eq {i j : ZFSet.{u}} (hi : i ∈ d.δ) (hj : j ∈ d.δ) :
     evenSet (i \ j) = evenSet i \ evenSet j :=
   evenSet_sdiff (d.δ_ord.mem hi) (d.δ_ord.mem hj)
 
-/-- Helper: `oddSet` commutes with `sdiff` on `i, j ∈ d.δ`. -/
+/-- `oddSet` commutes with `sdiff` on `i, j ∈ d.δ`. -/
 theorem oddSet_sdiff_eq {i j : ZFSet.{u}} (hi : i ∈ d.δ) (hj : j ∈ d.δ) :
     oddSet (i \ j) = oddSet i \ oddSet j :=
   oddSet_sdiff (d.δ_ord.mem hi) (d.δ_ord.mem hj)
 
-/-- Helper: `usedSet i \ usedSet j = evenSet (i \ j) ∪ oddSet (i \ j)`. -/
+/-- `usedSet i \ usedSet j = evenSet (i \ j) ∪ oddSet (i \ j)`. -/
 theorem usedSet_sdiff_eq {i j : ZFSet.{u}} (hi : i ∈ d.δ) (hj : j ∈ d.δ) :
     usedSet i \ usedSet j = evenSet (i \ j) ∪ oddSet (i \ j) := by
   rw [d.evenSet_sdiff_eq hi hj, d.oddSet_sdiff_eq hi hj]
@@ -104,7 +104,7 @@ theorem usedSet_sdiff_eq {i j : ZFSet.{u}} (hi : i ∈ d.δ) (hj : j ∈ d.δ) :
         evenSet_disjoint_oddSet d.κ_limit.1 x (evenSet_mono (d.sub_κ hj) h')
           (oddSet_mono (d.sub_κ hi) ho)) hn⟩
 
-/-- Helper: `tailSet d.κ j = (usedSet i \ usedSet j) ∪ tailSet d.κ i` when `j ⊆ i`. -/
+/-- `tailSet d.κ j = (usedSet i \ usedSet j) ∪ tailSet d.κ i` when `j ⊆ i`. -/
 theorem tailSet_split {i j : ZFSet.{u}} (hi : i ∈ d.δ) (hs : j ⊆ i) :
     tailSet d.κ j = (usedSet i \ usedSet j) ∪ tailSet d.κ i := by
   ext x
@@ -118,7 +118,7 @@ theorem tailSet_split {i j : ZFSet.{u}} (hi : i ∈ d.δ) (hs : j ⊆ i) :
     · exact ⟨usedSet_sub d.κ_limit (d.sub_κ hi) hxi, hnj⟩
     · exact ⟨hxκ, fun hxj ↦ hni (usedSet_mono hs hxj)⟩
 
-/-- Helper: `usedSet i \ usedSet j` and `tailSet d.κ i` are disjoint. -/
+/-- `usedSet i \ usedSet j` and `tailSet d.κ i` are disjoint. -/
 theorem usedSet_sdiff_disjoint_tailSet {i j : ZFSet.{u}} :
     ∀ x ∈ usedSet i \ usedSet j, x ∉ tailSet d.κ i :=
   fun _ hx ht ↦ (ZFSet.mem_sdiff.mp ht).2 (ZFSet.mem_sdiff.mp hx).1

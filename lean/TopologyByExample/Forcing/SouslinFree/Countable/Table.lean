@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.Iteration.Listing
 public import TopologyByExample.Forcing.LaverHitting.Decision
 public import TopologyByExample.Forcing.LaverHitting.Names

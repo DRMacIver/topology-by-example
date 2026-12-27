@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.Cohen.CCC
 public import TopologyByExample.Forcing.Cohen.Power
 public import TopologyByExample.Forcing.Cohen.Size
 public import TopologyByExample.Forcing.Combinatorics.Axioms
-public import TopologyByExample.Forcing.Preservation.CCCAlephs
+public import TopologyByExample.Forcing.Preservation.NiceNames
+import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Making the continuum `ℵ_n`

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 
 /-!
 # One node on every level of a Souslin tree

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.DiamondModels.SacksRead
 public import TopologyByExample.Forcing.Sequence.Nodes
-import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.PartitionForcing.Nodes
 
 /-!

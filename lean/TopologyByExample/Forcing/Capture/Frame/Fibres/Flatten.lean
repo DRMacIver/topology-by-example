@@ -73,7 +73,7 @@ theorem flatten (hx : X ∈ V) (hm : m ∈ ZFSet.omega)
   intro B R z
   refine and_congr_right fun _ ↦ ⟨fun h i ↦ ?_, fun h α hα ↦ ?_⟩
   · obtain ⟨x, ht, hsel, hr⟩ := h _ (hI.mpr ⟨i, rfl⟩)
-    have eq := eq_of_apply_eq ((mem_tuples hx hm).mp ht) (hxs i)
+    have eq := isFunc_ext ((mem_tuples hx hm).mp ht) (hxs i)
       fun _ hj ↦ (hsel _ hj).trans (he i _ hj).symm
     exact eq ▸ hr
   obtain ⟨i, rfl⟩ := hI.mp hα

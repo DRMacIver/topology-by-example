@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Preservation.CCC
@@ -108,5 +109,14 @@ theorem souslinTreePoset_hasCCC (T : ZFSet.{u}) (hTM : T ∈ M) (hST : IsBinaryS
   exact hAnti.2 s hs t ht hne ⟨t, hAnti.1 ht,
     (souslinTreePoset_le_iff hTM hST).mpr ⟨hAnti.1 ht, hAnti.1 hs, hst⟩,
     (souslinTreePoset_le_iff hTM hST).mpr ⟨hAnti.1 ht, hAnti.1 ht, fun _ h => h⟩⟩
+
+/-- A Souslin tree of `M` whose poset is ccc in a larger model with the same `ω₁` is a Souslin tree
+of the larger model. -/
+theorem isBinarySouslinTreeIn_of_hasCCC {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M ⊆ N)
+    (h1 : aleph1In N = aleph1In M) {T : ZFSet.{u}} (hT : T ∈ M) (hST : IsBinarySouslinTreeIn M T)
+    (hc : HasCCC N ((souslinTreePoset T hT hST).lift hMN)) : IsBinarySouslinTreeIn N T := by
+  have ⟨hl, h0, hi, hs, hn, _⟩ := hST
+  refine ⟨h1 ▸ hl, h0, hi, hs, h1 ▸ hn, fun A hA hAT h ↦ hc A hA ⟨hAT, fun s hs t ht hne hst ↦ ?_⟩⟩
+  exact (souslin_compat_comparable hT hST hst).elim (h s hs t ht hne) (h t ht s hs hne.symm)
 
 end TopologyByExample.Forcing

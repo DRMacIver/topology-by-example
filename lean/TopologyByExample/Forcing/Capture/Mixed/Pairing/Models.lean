@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Basic.Layout
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
+public import TopologyByExample.Forcing.Capture.Mixed.Basic.Layout
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Rules
 public import TopologyByExample.Forcing.Model.Elements
-import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 
 /-!
 # Isomorphic models with separated indices

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Tall.Narrow
-public import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
+public import TopologyByExample.Forcing.NSVTower.CentredModel
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallBase
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallHit
 
@@ -77,7 +77,7 @@ theorem nsv_after_cohen (M₀ : CTM.{u}) (hg : Ground M₀)
   refine nsvPoset_isSigmaCentredIn_of_separating_seq (hs' hA) hC hX fun F₀ F₁ hF ↦
     hXs F₀ F₁ ?_
   rw [← nsvPosetP_eq_of_aleph1_eq hs' h1' (hs hC₀)]
-  exact nsvPosetP_anti (hs' hA) hC (hs' (hs hC₀)) (fun _ h ↦ hC₁C (hC₀C h)) hF
+  exact nsvPosetP_anti hC (hs' (hs hC₀)) (fun _ h ↦ hC₁C (hC₀C h)) hF
 
 theorem nsv_recipe (M : CTM.{u}) (hg : Ground M) :
     Nonempty (CTM.Recipe NSVReady 2 M) := by

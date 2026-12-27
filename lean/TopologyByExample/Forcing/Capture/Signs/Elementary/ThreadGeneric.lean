@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Capture.Iteration.Wide.Threads
 /-!
 # Thread-pattern filters and density reflection
 
-Helpers for `GoodModels`:
+The threads which are part of a master thread meet every dense set of an elementary submodel:
 - `patternFilter t K := { p | p ∈ K ∧ p ⊆ t }`.
 - `sub_threads_mem`: any internal subset of a thread condition is a thread condition.
 - `meets_dense_threads`: a master condition `(a*, t*)` makes `patternFilter t* K`

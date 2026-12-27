@@ -7,14 +7,12 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Extension.ProductComm
-public import TopologyByExample.Forcing.NSVTower.CentredModel
-public import TopologyByExample.Forcing.NSVTower.CentredSentence
+public import TopologyByExample.Forcing.NSVTower.Sentence
 public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Principles.MartinTower
-public import TopologyByExample.Forcing.Souslin.ProductCCC
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 import TopologyByExample.Forcing.Definability.PureNotions
-import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
+import TopologyByExample.Forcing.NSVTower.Extension
 
 /-!
 # A tower of an inner model in a model of the axiom for reducts
@@ -84,35 +82,24 @@ theorem isReduct_restricted (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V)
     (hCC : C₀ ⊆ C) (h₀ : S₀ ∈ N) (h₁ : S₁ ∈ N) (ho) :
     IsReduct (nsvPoset V A C₀ hA hC₀) ((nsvPoset N A C hAN hC).restrictTo
       (restrictedP N A C S₀ S₁) (restrictedP_mem hAN hC h₀ h₁) (restrictedP_subset hAN hC) ho) := by
-  have hT := nsvTriplesIn_mem hC
-  have hP : nsvPosetP N A C ⊆ nsvPosetP V A C₀ :=
-    nsvPosetP_eq_of_aleph1_eq hVN h1 hC₀ ▸ nsvPosetP_anti hAN hC (hVN hC₀) hCC
-  have hsub : restrictedP N A C S₀ S₁ ⊆ nsvPosetP V A C₀ := fun p hp ↦ hP (ZFSet.mem_sep.mp hp).1
-  refine ⟨hsub, fun p q hpq ↦ ?_, fun r hr ↦ ?_⟩
-  · obtain ⟨hp, hq, h⟩ := ForcingPoset.restrictTo_le_iff.mp hpq
-    obtain ⟨F₀, -, F₁, -, rfl, -⟩ := exists_of_mem_restrictedP hAN hC hp
-    obtain ⟨H₀, -, H₁, -, rfl, -⟩ := exists_of_mem_restrictedP hAN hC hq
-    exact (nsvPoset_le_iff hA hC₀ (hsub hp) (hsub hq)).mpr ((nsvPoset_le_iff hAN hC
-      (ZFSet.mem_sep.mp hp).1 (ZFSet.mem_sep.mp hq).1).mp h)
-  · obtain ⟨F₀, hF₀, F₁, hF₁, rfl, hd⟩ := (mem_nsvPoset_P hA hC₀).mp hr
-    have hF {F S : ZFSet.{u}} (hF : F ∈ finSubsetsIn V (nsvTriplesIn V C₀)) (hS : S ∈ N) :
-        ZFSet.sep (fun t ↦ t ∈ S ∧ t ∈ nsvTriplesIn N C) F ∈
-          finSubsetsIn N (nsvTriplesIn N C) := by
-      rw [mem_finSubsetsIn_iff (nsvTriplesIn_mem hC₀)] at hF
-      rw [mem_finSubsetsIn_iff hT]
-      exact ⟨fun t ht ↦ (ZFSet.mem_sep.mp ht).2.2,
-        hF.2.subset fun t ht ↦ (ZFSet.mem_sep.mp ht).1⟩
-    have hr' := (mem_restrictedP (S₀ := S₀) (S₁ := S₁) hAN hC).mpr
-      ⟨(mem_nsvPoset_P hAN hC).mpr ⟨_, hF hF₀ h₀, _, hF hF₁ h₁, rfl, fun t₀ ht₀ t₁ ht₁ ↦
-        hd t₀ (ZFSet.mem_sep.mp ht₀).1 t₁ (ZFSet.mem_sep.mp ht₁).1⟩,
-          fun t ht ↦ (ZFSet.mem_sep.mp ht).2.1, fun t ht ↦ (ZFSet.mem_sep.mp ht).2.1⟩
-    refine ⟨_, hr', fun p hp hrp ↦ ForcingPoset.restrictTo_le_iff.mpr ⟨hr', hp, ?_⟩⟩
-    have hp : p ∈ restrictedP N A C S₀ S₁ := hp
-    obtain ⟨H₀, hH₀, H₁, hH₁, rfl, -, hS₀, hS₁⟩ := exists_of_mem_restrictedP hAN hC hp
-    obtain ⟨h2, h3⟩ := (nsvPoset_le_iff hA hC₀ hr (hsub hp)).mp hrp
-    exact (nsvPoset_le_iff hAN hC (ZFSet.mem_sep.mp hr').1 (ZFSet.mem_sep.mp hp).1).mpr
-      ⟨fun t ht ↦ ZFSet.mem_sep.mpr ⟨h2 ht, hS₀ ht, ((mem_finSubsetsIn hT).mp hH₀).2.1 ht⟩,
-        fun t ht ↦ ZFSet.mem_sep.mpr ⟨h3 ht, hS₁ ht, ((mem_finSubsetsIn hT).mp hH₁).2.1 ht⟩⟩
+  refine IsReduct.trans ⟨restrictedP_subset hAN hC,
+    fun p q hpq ↦ (ForcingPoset.restrictTo_le_iff.mp hpq).2.2, fun r hr ↦ ?_⟩
+      (isReduct_nsvPoset hVN h1 hA hC₀ hAN hC hCC)
+  obtain ⟨F₀, -, F₁, -, rfl, -⟩ := mem_nsvPosetP.mp hr
+  obtain ⟨⟨h2, h3, h4⟩, ⟨h5, h6, h7⟩, hd⟩ := (pair_mem_nsvPosetP hC).mp hr
+  have hr' : ZFSet.pair (F₀ ∩ S₀) (F₁ ∩ S₁) ∈ nsvPosetP N A C := (pair_mem_nsvPosetP hC).mpr
+    ⟨⟨inter_mem h2 h₀, fun t ht ↦ h3 (ZFSet.mem_inter.mp ht).1, isFiniteIn_of_subset
+      (inter_mem h2 h₀) h2 (fun _ ht ↦ (ZFSet.mem_inter.mp ht).1) h4⟩,
+    ⟨inter_mem h5 h₁, fun t ht ↦ h6 (ZFSet.mem_inter.mp ht).1, isFiniteIn_of_subset
+      (inter_mem h5 h₁) h5 (fun _ ht ↦ (ZFSet.mem_inter.mp ht).1) h7⟩, fun t₀ ht₀ t₁ ht₁ ↦
+        hd t₀ (ZFSet.mem_inter.mp ht₀).1 t₁ (ZFSet.mem_inter.mp ht₁).1⟩
+  have hrr := (mem_restrictedP (S₀ := S₀) (S₁ := S₁) hAN hC).mpr ⟨hr',
+    fun t ht ↦ (ZFSet.mem_inter.mp ht).2, fun t ht ↦ (ZFSet.mem_inter.mp ht).2⟩
+  refine ⟨_, hrr, fun p hp hrp ↦ ForcingPoset.restrictTo_le_iff.mpr ⟨hrr, hp, ?_⟩⟩
+  obtain ⟨H₀, -, H₁, -, rfl, hH, hS₀, hS₁⟩ := exists_of_mem_restrictedP hAN hC hp
+  obtain ⟨h8, h9⟩ := (nsvPoset_le_iff hAN hC hr hH).mp hrp
+  exact (nsvPoset_le_iff hAN hC hr' hH).mpr ⟨fun t ht ↦ ZFSet.mem_inter.mpr ⟨h8 ht, hS₀ ht⟩,
+    fun t ht ↦ ZFSet.mem_inter.mpr ⟨h9 ht, hS₁ ht⟩⟩
 
 /-- The poset of `A` and `C` has size at most `ℵ₁`. -/
 theorem hasInjectionIn_nsvPosetP {A C : ZFSet.{u}} (hA : A ∈ V) (hC : C ∈ V) :
@@ -138,7 +125,7 @@ theorem hasInjectionIn_nsvPosetP {A C : ZFSet.{u}} (hA : A ∈ V) (hC : C ∈ V)
 /-- Martin's axiom for the restricted posets of a club which contains a club of `V`. -/
 theorem CodedMartin.martinForRestrictedNSVIn (h : CodedMartin V N I s) {A C₀ C : ZFSet.{u}}
     (hA : A ∈ V) (hC₀ : C₀ ∈ V) (hC : C ∈ N) (hCC : C₀ ⊆ C)
-    (hc : nsvIsSigmaCentredIn V (nsvPoset V A C₀ hA hC₀)) : MartinForRestrictedNSVIn N A C := by
+    (hc : IsSigmaCentredIn V (nsvPoset V A C₀ hA hC₀)) : MartinForRestrictedNSVIn N A C := by
   intro S₀ h₀ S₁ h₁ D hD hdense
   have hAN := h.subset hA
   have hFin := finSubsetsIn_mem (nsvTriplesIn_mem hC)
@@ -187,7 +174,8 @@ theorem CodedMartin.existsMartinNSVTowerIn (h : CodedMartin V N I s)
   obtain ⟨A, hA, hAt, hAs⟩ := hV
   refine ⟨A, h.subset hA, hAt.mono h.subset h.aleph1, fun C hC hCc ↦ ?_⟩
   obtain ⟨C₀, hC₀, hC₀c, hC₀C⟩ := hclub C hC hCc
-  exact ⟨(hAs C₀ hC₀ hC₀c).mono h.subset h.aleph1 hA hC₀ (h.subset hA) hC hC₀C,
+  exact ⟨(isReduct_nsvPoset h.subset h.aleph1 hA hC₀ (h.subset hA) hC hC₀C).isSigmaCentredIn
+    h.subset (hAs C₀ hC₀ hC₀c),
     h.martinForRestrictedNSVIn hA hC₀ hC hC₀C (hAs C₀ hC₀ hC₀c)⟩
 
 end TopologyByExample.Forcing

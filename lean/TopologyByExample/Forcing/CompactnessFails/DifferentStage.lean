@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
 public import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.Unbounded
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
@@ -23,6 +24,7 @@ model, and which keeps a given family of functions unbounded.
 
 * `DifferentStage`: the properties of the preorder.
 * `FSFrame.exists_different_book`: iterations of such stages, given their existence.
+* `FSFrame.IsDifferentBook.unbounded`: these iterations keep the family unbounded.
 * `DifferentStage.exists_different`, `DifferentStage.exists_cohen`: the reals which are added.
 
 The proofs are adapted from `TopologyByExample.Forcing.CanjarIteration`.
@@ -324,6 +326,18 @@ theorem IsDifferentBook.prod_ccc (h : I.IsDifferentBook B hb hbf) {T : ForcingPo
 theorem IsDifferentBook.ccc (h : I.IsDifferentBook B hb hbf) {α : ZFSet.{u}}
     (hα : α ∈ insert I.L I.L) : HasCCC M.carrier (I.poset book hb hbf α hα) :=
   I.ccc hb hbf α hα fun β hβ _ ↦ (h β hβ).2.1 _
+
+/-- An increasing unbounded family of the first model, indexed by the ordinal `W`, remains unbounded
+at every stage of an iteration whose iterands are stages as long as the family is unbounded. Here
+countable subsets of `W` are bounded in the extension. -/
+theorem IsDifferentBook.unbounded (h : I.IsDifferentBook B hb hbf) (hB : B ∈ M.carrier)
+    (hWl : ∀ ξ ∈ I.W, insert ξ ξ ∈ I.W) (hWo : ZFSet.IsOrdinal I.W) (hinc : Increasing I.W B)
+    (h0 : Unbounded M.carrier I.W B) {α : ZFSet.{u}} (hα : α ∈ insert I.L I.L)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf α hα) G)
+    (hbd : ∀ K ∈ (M.extend _ hG).carrier, IsCountableIn (M.extend _ hG).carrier K → K ⊆ I.W →
+      ∃ β ∈ I.W, K ⊆ β) : Unbounded (M.extend _ hG).carrier I.W B :=
+  I.unbounded (fun _ hγ ↦ h.ccc hγ) hB I.W_mem hWo hWl hinc h0
+    (fun β hβ _ K hK hu ↦ ((h β hβ).2.2 K hK hu).keep) hα hG hbd
 
 end FSFrame
 

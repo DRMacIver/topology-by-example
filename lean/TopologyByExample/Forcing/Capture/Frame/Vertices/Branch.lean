@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Forest
-import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Meeting countably many dense sets in a countable forest

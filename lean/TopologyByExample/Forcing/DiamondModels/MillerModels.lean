@@ -53,7 +53,7 @@ theorem realised_miller_largePower_splittingDiamond :
     hc, boundedLocalizationIn_miller hCH hG, fun h ↦ hpow ((splittingColumnsIn_iff hc).mp h).1,
     splittingDiamondIn_miller hCH hG⟩
 
-/-- **Model 13, the Miller model, with the splitting diamond.** Here `2^ℵ₁ = 𝔠`. -/
+/-- **The Miller model with the splitting diamond.** Here `2^ℵ₁ = 𝔠`. -/
 theorem exists_ctm_miller_splittingDiamond :
     ∃ N : CTM.{u}, (MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
       MillerApproximationIn N.carrier) ∧ BoundingNumberEqAleph1In N.carrier ∧

@@ -99,7 +99,7 @@ theorem exists_partitions (h : ClosedPartitionIn K) : ∃ R T, Partitions K R T 
   have key {t} (ht : t ∈ T) {γ} (hγ : γ ∈ aleph1In K) : ∃ x ∈ K, IsPoint x ∧ t ⊆ x ∧
       (∀ u ∈ rndBinSeqs.{u}, u ⊆ x → u ∈ T) ∧ ∀ i ∈ γ, ¬RowBranch R i x := by
     obtain ⟨htB, hnt⟩ := ZFSet.mem_sep.mp ht
-    obtain ⟨δ, hδ, hb⟩ := exists_countable_bound (N := K) hB isCountableIn_rndBinSeqs
+    obtain ⟨δ, hδ, hb⟩ := exists_countable_bound (M := K) hB isCountableIn_rndBinSeqs
       (R := fun t γ ↦ (∃ γ ∈ aleph1In K, Low t γ) → Low t γ) (by zfdef [hLow]) fun t _ ↦ by
         by_cases h : ∃ γ ∈ aleph1In K, Low t γ
         · obtain ⟨γ, hγ, h⟩ := h

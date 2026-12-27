@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Size
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Catalog
 public import TopologyByExample.Forcing.Cardinals.SmallSets
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.PowerBounds
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Principles.MartinTower
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.NSVTower.CentredModel
 import TopologyByExample.Forcing.UniformisingRows.CodedModel
 import TopologyByExample.Forcing.UniformisingRows.CodedTower
 import TopologyByExample.Forcing.Universe.Partition

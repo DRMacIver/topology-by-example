@@ -1,0 +1,42 @@
+problem_id: TBE-OP-2964
+awards:
+  - resolution: literature_resolution
+    date: "2026-12-27"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.WeaklyUniformBase.op2964
+    side: consistent
+    forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+    points: 30
+    notes: >-
+      The positive consistency direction of Reed's question. The result is due to
+      Balogh, Davis, Just, Shelah and Szeptycki, arXiv:math/9803167, Theorem 7 and
+      Corollary 10. In the
+      constructible universe, a pairwise almost disjoint family can be made
+      point-finite by deleting countably many entries from each member.
+      The isolated stars of a weakly uniform base satisfy this hypothesis.
+      The proof applies to first-countable T₁ spaces and more generally when
+      every nonisolated point accumulates a countable set of other points.
+      The opposite direction is the other award on this problem.
+  - resolution: literature_resolution
+    side: consistent_not
+    points: 30
+    date: "2026-12-27"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TransversalFanMartinSolution.op2964
+    forcing_declaration: TopologyByExample.Forcing.maOneContinuumTwoConsistentWithZFC
+    notes: >-
+      The negative consistency direction was obtained by S. W. Davis, G. M. Reed and
+      M. L. Wage, Further results on weakly uniform bases, Houston J. Math. 2 (1976), who
+      construct a normal Moore space from MA and ℵ₂ < 𝔠 (as reported by Balogh, Davis,
+      Just, Shelah and Szeptycki, arXiv:math/9803167, Section 4, p. 14). The proof here
+      uses a different space. In a common model of MA(ℵ₁) and continuum ℵ₂, thin
+      uncountable transversals at each level to meet one another only finitely while
+      capturing every uncountable transversal. The resulting Moore space has a weakly
+      uniform basis, but the diagonal argument excludes any point-countable basis.
+      Together with the positive direction this settles the question by independence.

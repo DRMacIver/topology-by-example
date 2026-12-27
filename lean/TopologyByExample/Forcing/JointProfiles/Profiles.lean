@@ -17,7 +17,6 @@ import TopologyByExample.Forcing.CountablyClosed.Diamond
 import TopologyByExample.Forcing.CountablyClosed.DiamondNames
 import TopologyByExample.Forcing.CountablyClosed.Models
 import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.Preservation.PowerOfAleph2
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

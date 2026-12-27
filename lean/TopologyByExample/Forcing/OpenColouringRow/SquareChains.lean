@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.Model.InclusionRelations
+public import TopologyByExample.Forcing.Poset.Product
+public import TopologyByExample.Forcing.Satisfaction.CodedFormulas
 public import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.PartitionForcing.Definability

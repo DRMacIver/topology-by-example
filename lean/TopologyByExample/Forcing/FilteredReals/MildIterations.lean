@@ -79,7 +79,7 @@ private theorem exists_union {E : ZFSet.{u}} (hE : E ∈ N) (hJ : J ∈ N) (hJc 
   have hv {j D : ZFSet.{u}} (h : ZFSet.pair j D ∈ f) : D ∈ N ∧ D ⊆ E ∧ IsCountableIn N D :=
     (mem_cntSubsetsIn hE).mp (ZFSet.pair_mem_prod.mp (hfun.1 h)).2
   refine ⟨ZFSet.sep (fun c ↦ ∃ j ∈ J, ∃ D ∈ cntSubsetsIn N E, ZFSet.pair j D ∈ f ∧ c ∈ D) E,
-    sep_mem_of_definable (by zfdef) hE, CccPrecaliber.isCountableIn_biUnion hJ hE hJc hR
+    sep_mem_of_definable (by zfdef) hE, isCountableIn_biUnion hJ hE hJc hR
       fun j hj ↦ ?_, ZFSet.sep_subset, fun c hc ↦ ?_, fun j hj ↦ ?_⟩
   · obtain ⟨D, hD, hu⟩ := hfun.2 j hj
     have he : ZFSet.sep (fun c ↦ ∃ D ∈ cntSubsetsIn N E, ZFSet.pair j D ∈ f ∧ c ∈ D) E = D := by
@@ -208,7 +208,7 @@ private theorem traced_succ (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β
   have hJE {y : ZFSet.{u}} (hy : y ∈ J) := (mem_powersetIn hωK).mp (ZFSet.mem_sep.mp hy).1
   refine traced_of_pieces (hKG hR) hJ ?_ (fun y hy ↦ ⟨fun n hny ↦ ?_,
     (h y (hJE hy).1 (hJE hy).2).mono hKG⟩) fun a ha hax ↦ ?_
-  · refine CccPrecaliber.isCountableIn_of_injective hJ hωG isCountableIn_omega hYd
+  · refine isCountableIn_of_injective hJ hωG isCountableIn_omega hYd
       (fun y hy ↦ (ZFSet.mem_sep.mp hy).2) fun m _ y hy y' hy' h1 h2 ↦ ?_
     ext n
     exact ⟨fun hn ↦ (h2.2 n ((hJE hy).2 hn)).mpr ((h1.2 n ((hJE hy).2 hn)).mp hn),
@@ -345,7 +345,7 @@ private theorem traced_limit {β₀ K R x : ZFSet.{u}} (hα : B.Index α) (h0 : 
     · obtain ⟨s, hs, h2, h3⟩ := hG.directed hr hp
       exact (hrn ⟨s, hG.subset hs, h2, h3⟩).elim
   refine traced_of_pieces hR' hJ ?_ (fun y hy ↦ ⟨fun n hny ↦ ?_, ?_⟩) fun a ha hax ↦ ?_
-  · refine CccPrecaliber.isCountableIn_of_injective hJ hKG (hKc.in_larger_model hMG) hYd
+  · refine isCountableIn_of_injective hJ hKG (hKc.in_larger_model hMG) hYd
       (fun y hy ↦ ?_) fun γ _ y hy y' hy' h1 h2 ↦ ?_
     · obtain ⟨-, γ, hγ, -, h⟩ := ZFSet.mem_sep.mp hy
       exact ⟨γ, hγ, h⟩

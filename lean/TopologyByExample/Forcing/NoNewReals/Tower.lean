@@ -54,7 +54,7 @@ theorem exists_tower (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : alep
   obtain ⟨R, hR, hWO⟩ := exists_strictWellOrder_mem (M := V) hH
   let G (_ r : ZFSet.{u}) := skolemHull H R (insert (restrict r K) X)
   have hG : ∀ x ∈ V, ∀ r ∈ V, G x r ∈ V := fun _ _ r hr ↦
-    skolemHull_mem_general hH hR (insert_mem (restrict_mem hr hKV) hXV)
+    skolemHull_mem hH hR (insert_mem (restrict_mem hr hKV) hXV)
   have hGd : Definable3 V fun x r y ↦ y = G x r := by
     have h : Definable3 V fun s r y ↦ s = insert (restrict r K) X ∧ y = skolemHull H R s := by
       refine DefinablePred.and ?_
@@ -105,7 +105,7 @@ theorem exists_tower (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : alep
     have hsV := insert_mem (hgV hξ) hXV
     have hb := skolemHull_subset_base (R := R) hs
     rw [hrec]
-    exact ⟨⟨hθ, hr, h1, skolemHull_mem_general hH hR hsV, isCountableIn_skolemHull hH hR hsV hs hWO
+    exact ⟨⟨hθ, hr, h1, skolemHull_mem hH hR hsV, isCountableIn_skolemHull hH hR hsV hs hWO
       (isCountableIn_insert (hgV hξ) hXV hXc), skolemHull_subset_ambient,
         fun φ ρ hρ ↦ skolemHull_realize_iff hWO φ ρ hρ⟩,
       fun x hx ↦ hb (ZFSet.mem_insert_of_mem _ hx), hb (ZFSet.mem_insert _ _)⟩

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Tree
 public import TopologyByExample.Forcing.CohenSymmetry.Coding
 public import TopologyByExample.Forcing.CohenSymmetry.Statement
 

@@ -12,12 +12,12 @@ public import TopologyByExample.Forcing.FormulaMeta.Tactic
 /-!
 # Elementary submodels of `H(θ)^V`
 
-Defines the hierarchy of elementary submodels of `H(θ)^V`:
+There are three notions of an elementary submodel:
 - `ElemModel V θ K`: any internal elementary submodel `K ≺ H(θ)^V` (no `ω₁^V ⊆ K`).
 - `CountableElemModel V θ K`: countable `K ≺ H(θ)^V` (wraps `IsCountableElemSubmodel`).
 - `Pane V θ K`: `K ≺ H(θ)^V` containing every countable ordinal (`ω₁^V ⊆ K`).
 
-Shared closure and reflection helpers (`find`, `unique`, `sep`, `lookup`, `entry`,
+The closure and reflection lemmas (`find`, `unique`, `sep`, `lookup`, `entry`,
 `pair`, `unpair`, `empty`, `omega`, `first`, `listed`) live on `ElemModel`, while
 `list` and `small` (for `ℵ₁`-sized sets) live on `Pane`.
 

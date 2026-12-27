@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Source
-import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

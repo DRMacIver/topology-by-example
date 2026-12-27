@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.GenericLSpace.KeepingOrder
 public import TopologyByExample.Forcing.GenericLSpace.MixedBook
+public import TopologyByExample.Forcing.MixedIteration.NamedBook
 public import TopologyByExample.Forcing.Poset.Meets
 import TopologyByExample.Forcing.GenericLSpace.FiniteSupportLimit
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.QSetIteration.Preserve
 
 /-!
@@ -75,11 +75,10 @@ with a countable colouring such that two conditions of one colour have a common 
 
 /-- The order used at a stage of the first kind belongs to the class. -/
 theorem Uses.keepingOrder {β : ZFSet.{u}} {hβ : β ∈ aleph2In M.carrier}
-    (h : B.Uses InClass (ZFSet.pair J Y) hβ) (hJ : J ∈ M.carrier) (hY : Y ∈ M.carrier)
-    {K : Set ZFSet.{u}} (hK : IsGeneric (B.poset (B.index_lt hβ)) K) :
-    KeepingOrder (M.extend _ hK).carrier J Y (aleph1In M.carrier) (B.rel hβ K) := by
-  have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  exact (h K hK).2 J (hs hJ) Y (hs hY) rfl
+    (h : B.Uses InClass (ZFSet.pair J Y) hβ) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (B.poset (B.index_lt hβ)) K) :
+    KeepingOrder (M.extend _ hK).carrier J Y (aleph1In M.carrier) (B.rel hβ K) :=
+  inClass_iff.mp (h K hK)
 
 /-- **The systems stay tight.** -/
 theorem KeepsSystems.allTight (hB : B.KeepsSystems J Y) (hY : IsSystems M.carrier J Y)
@@ -96,33 +95,6 @@ theorem KeepsSystems.allTight (hB : B.KeepsSystems J Y) (hY : IsSystems M.carrie
       (hs hC.right_mem)) hy A (hs hC.left_mem) P (hs hC.right_mem) rfl
   · rw [← h1] at hcf hcl ⊢
     exact keeps_of_linked (hC.mono hs h1) hβt hc hcf hcl
-
-/-- A name for an order in the class gives a ccc poset. -/
-theorem stageGood_of_always (hY : IsSystems M.carrier J Y) {α F : ZFSet.{u}}
-    (hα : α ∈ aleph2In M.carrier) (hF : F ∈ fsNicePreorders M.carrier)
-    (h : FSBook.Always M B.mem B.func InClass (ZFSet.pair J Y) F hα) :
-    FSStageGood M.carrier α (fsIterLe M.carrier B.f α) F := by
-  have hα' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
-  have hA (K) (hK : IsGeneric (B.poset (B.index_lt hα)) K) :
-      KeepingOrder (M.extend _ hK).carrier J Y (aleph1In M.carrier)
-        (fsEvalRel M.carrier F (genericSet (B.poset (B.index_lt hα)) K)) := by
-    have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    exact (h K hK).2 J (hs hY.mem_label) Y (hs hY.mem) rfl
-  have hpre : FSIsPreorder M.carrier α (fsIterLe M.carrier B.f α) F := by
-    refine (fsIter_isPreorder_iff M B.mem B.func hα' hF).mpr fun K hK ↦ ?_
-    have hA := hA K hK
-    refine ⟨hA.refl, fun ξ hξ ↦ hA.top ξ hξ ∅ h0 rfl, fun ξ η ζ h1 h2 ↦ ?_⟩
-    obtain ⟨hξ, hη, -⟩ := mem_fsEvalRel.mp h1
-    exact hA.trans ξ hξ η hη ζ (mem_fsEvalRel.mp h2).2.1 h1 h2
-  refine ⟨hpre, (fsIter_isCCC_iff M B.mem B.func hα' hF hpre (fsIter_hasCCC M B.mem B.func α
-    hα')).mpr fun K hK ↦ ?_⟩
-  have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα') hK
-  have hl := (hA K hK).linked
-  refine FamilyLinked.hasCCC (Q := fsStagePoset M B.mem B.func hα' hF hpre hK) h1.symm ?_
-  rw [h1]
-  exact hl
 
 /-- **Martin's axiom for the class.** Suppose that the iteration uses each name for an order in the
 class. In the final model a ccc poset of size at most `ℵ₁` which has countable traces and keeps the
@@ -145,32 +117,14 @@ theorem KeepsSystems.exists_filter (hB : B.KeepsSystems J Y) (hY : IsSystems M.c
       (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
       (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧
       ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D := by
-  have h1 {γ : ZFSet.{u}} (hγ : B.Index γ) {K : Set ZFSet.{u}} (hK : IsGeneric (B.poset hγ) K) :
-      aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hγ) hK
-  have hw := aleph1In_mem (M := M.carrier)
-  have hs {γ : ZFSet.{u}} {hγ : B.Index γ} {K : Set ZFSet.{u}} (hK : IsGeneric (B.poset hγ) K) :
-      M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  have h1G := h1 _ hG
-  rw [h1G] at hQ h𝒟i
-  have hp : ZFSet.pair J Y ∈ M.carrier := pair_mem hY.mem_label hY.mem
-  refine FilteredBook.exists_filter B.mem B.func
-    (A := fun α _ F ↦ ∀ hα : α ∈ aleph2In M.carrier,
-      FSBook.Always M B.mem B.func InClass (ZFSet.pair J Y) F hα)
-    (fun F hF α₀ hα₀ h ↦ hhit F hF α₀ hα₀ fun α hα h0 ↦ h α hα h0 hα) hG Q hQ
-    (fun π hπ l hl hπf hπ0 hπs hls hlπ ↦ ?_) h𝒟 h𝒟i h𝒟d
-  rw [← h1G] at hπf hπs hlπ
-  have hadm := keepingOrder_of_poset hQc hQt hQk hπ hπf hπ0 hπs hlπ
-  rw [h1G] at hadm
-  obtain ⟨F, hF, α₀, hα₀, hFα⟩ := FilteredBook.exists_name B.mem B.func (Φ := InClass)
-    (σ := envCons (aleph1In M.carrier) fun _ ↦ ZFSet.pair J Y) pureFormula_inClass
-    (fun | 0 => hw | _ + 1 => hp) (fun N N' hN X _ h ↦ h.anti hN)
-    (fun α hα K hK ↦ by
-      have h := keepingOrder_full_of_allTight (hY.mono (hs hK) (h1 (B.index_lt hα) hK))
+  exact FSBook.exists_filter_always B.mem B.func pureFormula_inClass
+    (pair_mem hY.mem_label hY.mem) (fun _ _ h ↦ (inClass_iff.mp h).toBoundedPreorder)
+    (fun _ _ hN _ h ↦ inClass_iff.mpr ((inClass_iff.mp h).anti hN)) (fun α hα K hK h1 ↦ by
+      have h := keepingOrder_full_of_allTight (N := (M.extend _ hK).carrier)
+        (hY.mono (subset_genericExtension _ hK.one_mem) h1)
         (hB.allTight hY ht (B.index_lt hα) hK)
-      rw [h1 (B.index_lt hα) hK] at h
-      exact h.inClass) hG hl hls hadm.inClass
-  exact ⟨F, hF, α₀, hα₀, fun α hα h0 ↦ ⟨fun _ ↦ (hFα α hα h0).1,
-    stageGood_of_always hY hα hF (hFα α hα h0).1, (hFα α hα h0).2⟩⟩
+      rw [h1] at h
+      exact inClass_iff.mpr h) hhit hG hQ (fun _ π hπ l _ hπf hπ0 hπs hlπ ↦
+        inClass_iff.mpr (keepingOrder_of_poset hQc hQt hQk hπ hπf hπ0 hπs hlπ)) h𝒟 h𝒟i h𝒟d
 
 end TopologyByExample.Forcing.Book

@@ -163,6 +163,12 @@ structure CTM : Type (u + 1) where
 
 attribute [instance] CTM.model
 
+/-- Countable transitive models are determined by their carriers. -/
+theorem CTM.eq_of_carrier_eq {M N : CTM.{u}} (h : M.carrier = N.carrier) : M = N := by
+  cases M
+  cases N
+  congr
+
 /-- The ambient universe `Set.univ : Set ZFSet.{u}` is itself a transitive model of ZFC. -/
 instance instTransitiveModelUniv : TransitiveModel (Set.univ : Set ZFSet.{u}) where
   trans _ _ _ _ := trivial

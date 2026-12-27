@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.AddOmegaOne.Bounds
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.PowerFunction.PowerAleph1
+public import TopologyByExample.Forcing.Preservation.Cardinals
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Cardinals.RegularPowers
 import TopologyByExample.Forcing.Preservation.PowerSetNames
@@ -136,24 +137,6 @@ theorem exists_ctm_ch_large_power_alephNat (n : ℕ) :
     exact hasInjectionIn_trans
       (TransitiveModel.powersetIn_mem (subset_genericExtension P hG.one_mem (alephNatIn_mem n)))
       hκN hP1 hUpper hLower
-
-/-- A forcing of size at most the infinite cardinal κ bounds the power set
-of κ in the extension by the old power set of κ. -/
-theorem forcing_powersetIn_bound_of_small (M : CTM.{u}) (P : ForcingPoset M.carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric P G) {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier)
-    (hκ : IsCardinalIn M.carrier κ) (hωκ : ZFSet.omega ⊆ κ)
-    (hP : HasInjectionIn M.carrier P.P κ) :
-    let N := (M.extend P hG).carrier
-    HasInjectionIn N (TransitiveModel.powersetIn N κ)
-      (TransitiveModel.powersetIn M.carrier κ) := by
-  have hMN : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
-  have hprod := TransitiveModel.prod_mem P.P_mem hκM
-  have hprodκ := hasInjectionIn_prod_of_bounds hκM hκ hωκ P.P_mem hκM hP
-    (hasInjectionIn_refl hκM)
-  have hBound := hasInjectionIn_powersetIn_of_hasInjectionIn hprod hκM hprodκ
-  exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hMN hκM))
-    (hMN (TransitiveModel.powersetIn_mem hprod)) (hMN (TransitiveModel.powersetIn_mem hκM))
-    (forcing_powersetIn_bound M P hG hκM) (hBound.in_larger_model hMN)
 
 /-- Adding ℵ_(n+1) Cohen reals to the first extension preserves both
 comparisons and yields the prescribed continuum. -/

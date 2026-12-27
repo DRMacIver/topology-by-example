@@ -62,7 +62,7 @@ theorem smallTestsIn_sacks (hCH : CHIn M.carrier) (hG : IsGeneric (sacksIterPose
     SmallTestsIn (M.extend _ hG).carrier :=
   smallTestsIn_iteration allPic_sacks supplies_sacks_rowPreserving.stage hCH hG
 
-/-- **Model 13, the Miller model, with the splitting columns condition.** -/
+/-- **The Miller model with the splitting columns condition.** -/
 theorem exists_ctm_miller_splittingColumns :
     ∃ N : CTM.{u}, (MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
       MillerApproximationIn N.carrier) ∧ ¬ CHIn N.carrier ∧

@@ -6,7 +6,6 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.CoherentTree.Martin
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Homogeneity

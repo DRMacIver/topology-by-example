@@ -94,7 +94,7 @@ theorem eq (v w : Variable V X m) (hx : X ∈ V) (hr : X ⊆ omegaFunsIn V) (hm 
     exact ⟨fun ⟨_, _, h₁, h₂⟩ ↦ h₁.trans h₂.symm, fun h ↦
       ⟨_, apply_mem_codomain (hf w ht) hj, h, rfl⟩⟩
   refine (Test.all hx hm omega_mem isCountableIn_omega hd he).of_iff fun _ ht ↦ ?_
-  exact ⟨eq_of_apply_eq (hf v ht) (hf w ht), fun e _ _ ↦ by rw [e]⟩
+  exact ⟨isFunc_ext (hf v ht) (hf w ht), fun e _ _ ↦ by rw [e]⟩
 
 /-- A finite tuple of vertex-valued variables gives a Borel map between powers. -/
 theorem tuple (hx : X ∈ V) (hm : m ∈ V) {n : ℕ} (g : Fin n → Variable V X m) :

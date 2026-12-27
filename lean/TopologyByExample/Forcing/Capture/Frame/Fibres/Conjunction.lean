@@ -70,7 +70,7 @@ theorem reads (h : BorelPair V X m n R) (hx : X ∈ V)
   have hu := apply_mem_codomain hf'.func ht
   refine ⟨fun h ↦ ⟨_, hu, he _ ht, h⟩, ?_⟩
   rintro ⟨x, htx, hsel, hr⟩
-  have e := eq_of_apply_eq ((mem_tuples hx hm).mp htx) ((mem_tuples hx hm).mp hu)
+  have e := isFunc_ext ((mem_tuples hx hm).mp htx) ((mem_tuples hx hm).mp hu)
     fun _ hi ↦ (hsel _ hi).trans (he _ ht _ hi).symm
   exact e ▸ hr
 

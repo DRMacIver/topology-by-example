@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Forces.Formula
 public import TopologyByExample.Forcing.Iteration.CS.ExtendGeneric
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 public import TopologyByExample.Forcing.Names.Pools
-public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 public import TopologyByExample.Forcing.Proper.ClubWitness
 public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 public import TopologyByExample.Forcing.ProperForcingAxiom.GoodStages
@@ -28,7 +27,6 @@ import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Cardinals.SplittingTower
 import TopologyByExample.Forcing.Cardinals.UnderCH
 import TopologyByExample.Forcing.Cohen.SplittingNumber
-import TopologyByExample.Forcing.MartinAxiom.Definitions
 import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 import TopologyByExample.Forcing.OpenColouring.Statement
@@ -350,7 +348,7 @@ theorem exists_lifted_H_mem (M : CTM.{u}) {κ f lam U QP' Qle' Qone' : ZFSet.{u}
     exists_je_map_mem_ultrapower M hSC hlamM hlamCard hκLam hU hQP'H hDomNe
   have hlamN : lam ∈ N_U.carrier :=
     ord_mem_ultrapowerCarrier hSC.1 hSC.2.1 hlamM hU hlamM hlamCard.1
-  -- Build the `Pκ'`-name `τ_H' ∈ N_U.carrier`!
+  -- Build the `Pκ'`-name `τ_H' ∈ N_U.carrier`.
   let τH' := ZFSet.sep (fun pr => ∃ α ∈ lam, ∃ p ∈ P₁.P,
       pr = ZFSet.pair (apply je α) p ∧ κ ∈ dom p ∧
       ForcesEq PκN (restrict p κ) (apply e α) (apply p κ)) (ZFSet.prod (ran je) P₁.P)
@@ -481,13 +479,13 @@ theorem pfa_reflection_lemma (M : CTM.{u}) {κ f : ZFSet.{u}}
   let MG := (M.extend Pκ hG_κ).carrier
   have : TransitiveModel MG := (M.extend Pκ hG_κ).model
   have hKcc : HasKappaCC M.carrier Pκ κ := pfaIterPoset_hasKappaCC M hSC hfM hfFunc
-  -- Step 1: Mix `Q` into globally proper `P_κ`-names `(QP', Qle', Qone')`!
+  -- Step 1: Mix `Q` into globally proper `P_κ`-names `(QP', Qle', Qone')`.
   obtain ⟨QP', Qle', Qone', hQP'M, hQle'M, hQone'M, hGoodM, hValP, hValLe, hValOne⟩ :=
     mixProperPosetNames M Pκ rfl hG_κ Q hProper
   let xTriple := ZFSet.pair (ZFSet.pair QP' Qle') Qone'
   have hxM : xTriple ∈ M.carrier :=
     TransitiveModel.pair_mem (TransitiveModel.pair_mem hQP'M hQle'M) hQone'M
-  -- Step 2: Choose a cardinal `lam ≥ κ` large enough to capture `P_κ, xTriple, 𝒫^M(dom QP' × P_κ)`!
+  -- Step 2: Choose a cardinal `lam ≥ κ` large enough to capture `P_κ, xTriple, 𝒫^M(dom QP' × P_κ)`.
   let PowDom := TransitiveModel.powersetIn M.carrier (ZFSet.prod (dom QP') Pκ.P)
   have hPowDomM : PowDom ∈ M.carrier :=
     TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem (dom_mem hQP'M) Pκ.P_mem)
@@ -542,7 +540,7 @@ theorem pfa_reflection_lemma (M : CTM.{u}) {κ f : ZFSet.{u}}
   have hQone'H : Qone' ∈ heredCardLtIn M.carrier (cardSuccIn M.carrier lam) :=
     hHTrans _ (hHTrans _ hxH (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)))
       (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl))
-  -- Step 3: Invoke the Laver function `f` to get `U` with `apply (j_U f) κ = xTriple`!
+  -- Step 3: Invoke the Laver function `f` to get `U` with `apply (j_U f) κ = xTriple`.
   obtain ⟨hκM', hWκ', hlamM', U, hU, hfHit⟩ := hfLaver.2.2 xTriple hxM lam hlamM hlamCard.1 hκLam
     (hSubBigInj (tc {xTriple}) (tc_mem (TransitiveModel.singleton_mem hxM)) hxTcSubBig)
   let N_U := ultrapowerCTM M hκM hWκ hlamM hU
@@ -555,7 +553,7 @@ theorem pfa_reflection_lemma (M : CTM.{u}) {κ f : ZFSet.{u}}
   let specN := pfaIterSpec N_U hκ'N hκ'Ord hf'N
   obtain ⟨hκLt, hjP, hjLe, hStageκP, hStageκLe, hjFixP⟩ :=
     pfaIter_ultrapower_eq M hSC hfM hfFunc hlamM hlamCard.1 hκLam hU
-  -- Step 4: Verify stage `κ` of `specN` is literally `(QP', Qle', Qone')`!
+  -- Step 4: Verify stage `κ` of `specN` is literally `(QP', Qle', Qone')`.
   have hGoodN : IsGoodStageTriple N_U.carrier Pκ.P Pκ.le QP' Qle' Qone' :=
     isProperIn_ultrapower_transfer M Pκ hSC rfl hKcc hlamM hlamCard hκLam hU
       hPH hLeH hQP'H hQle'H hQone'H hPowDomInj hGoodM
@@ -585,7 +583,7 @@ theorem pfa_reflection_lemma (M : CTM.{u}) {κ f : ZFSet.{u}}
     · rw [csIterStageQ_Qle]; exact hStageGood.2.1
     · rw [csIterStageQ_Qone]; exact hStageGood.2.2.1
   -- Step 5: `G_κ` is `N_U`-generic for `P_κ^N_U = P_κ`, take `H` generic for `Q` over `N_U[G_κ]`
-  -- (which is also `M[G_κ]`-generic because `𝒫^{M[G_κ]}(Q.P) ⊆ N_U[G_κ]`!)!
+  -- (which is also `M[G_κ]`-generic because `𝒫^{M[G_κ]}(Q.P) ⊆ N_U[G_κ]`).
   let PκN := csIterPoset N_U specN (ZFSet.mem_insert_of_mem _ hκLt)
   have hG_κN : IsGeneric PκN G_κ := by
     have hPκNP : PκN.P = Pκ.P := hStageκP
@@ -609,7 +607,7 @@ theorem pfa_reflection_lemma (M : CTM.{u}) {κ f : ZFSet.{u}}
   have hQN_one : Q_N.one = Q.one := ((csIterStageQ N_U specN hκLt).eval_one hG_κN).trans
     (hStageEq.2.2.symm ▸ hValOne)
   obtain ⟨H, hH_N, _⟩ := exists_generic (N_U.extend PκN hG_κN) Q_N Q_N.one_mem_P
-  -- Show `H` is also `MG`-generic for `Q` (since `𝒫^{MG}(Q.P) ⊆ H(λ^+)^{MG} ⊆ N_U[G_κ]`)!
+  -- Show `H` is also `MG`-generic for `Q` (since `𝒫^{MG}(Q.P) ⊆ H(λ^+)^{MG} ⊆ N_U[G_κ]`).
   have hH_MG : IsGeneric Q H := by
     have hQN_eq_poset : PκN = ⟨Pκ.P, Pκ.le, Pκ.one,
         heredCardLtIn_subset_ultrapower hκM hWκ hκReg.1 hlamM hlamCard.1 hU _ hPH,
@@ -652,7 +650,7 @@ theorem pfa_reflection_lemma (M : CTM.{u}) {κ f : ZFSet.{u}}
         by change ZFSet.pair r q ∈ Q_N.le; rw [hQN_le]; exact hrq⟩
     obtain ⟨q, hqH, hqDP⟩ := hH_N.meets_dense (D ∩ Q.P) hDIntNG hDIntDense
     exact ⟨q, hqH, (ZFSet.mem_sep.mp hqDP).1⟩
-  -- Step 6: Extend `G_κ` to `G₁` on `P_{κ+1}` and `G_full` on `P_{j_U(κ)}`, lift `j_U`, get `H'`!
+  -- Step 6: Extend `G_κ` to `G₁` on `P_{κ+1}` and `G_full` on `P_{j_U(κ)}`, lift `j_U`, get `H'`.
   obtain ⟨hG₁, hGκSubG₁, _⟩ := csIter_extend_succ_generic specN hκLt hG_κN hH_N
   obtain ⟨G_full, hG_full, hG₁Sub, hG₁Back⟩ :=
     csIter_extend_tail_generic specN (csIter_succ_mem_insert specN hκLt) hG₁

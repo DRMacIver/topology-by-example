@@ -13,10 +13,7 @@ import TopologyByExample.Forcing.Extension.ProductComm
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.Model.Naturals
-import TopologyByExample.Forcing.NSVTower.CentredModel
-import TopologyByExample.Forcing.NSVTower.CentredSentence
 import TopologyByExample.Forcing.RandomExtension.Bounding
-import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Borel's conjecture after adding random reals

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
+public import TopologyByExample.Forcing.Cohen.NotCH
 public import TopologyByExample.Forcing.Cohen.Power
 public import TopologyByExample.Forcing.Cohen.Size
 public import TopologyByExample.Forcing.Combinatorics.DiamondCH

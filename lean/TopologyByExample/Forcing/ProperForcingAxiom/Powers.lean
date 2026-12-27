@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Forces.Formula
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 public import TopologyByExample.Forcing.Names.Pools
-public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 public import TopologyByExample.Forcing.Proper.ClubWitness
 public import TopologyByExample.Forcing.ProperForcingAxiom.Collapses
 public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
@@ -23,7 +22,6 @@ import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Cardinals.SplittingTower
 import TopologyByExample.Forcing.Cardinals.UnderCH
 import TopologyByExample.Forcing.Cohen.SplittingNumber
-import TopologyByExample.Forcing.MartinAxiom.Definitions
 import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 import TopologyByExample.Forcing.OpenColouring.Statement
@@ -116,7 +114,7 @@ private theorem hasInjectionIn_antichainsIn_of_hasKappaCC {M : Set ZFSet.{u}} [T
       (hasInjectionIn_sUnion_of_indexed_card hκM hκReg.1 hWκSub hκM (hasInjectionIn_refl hκM)
         hFM hFFn hFdom fun γ hγ => by
           rw [hFapp γ hγ]; dsimp only [powAt]; simp only [hγ, ↓reduceIte]; exact hSI.2.2.1 γ hγ)
-  -- Map `B ∈ antichainsIn M poset` injectively to `ι '' B ∈ U`!
+  -- Map `B ∈ antichainsIn M poset` injectively to `ι '' B ∈ U`.
   obtain ⟨ι, hιM, hιInj⟩ := hPInj
   let Φ := ZFSet.sep (fun pr => ∃ B ∈ antichainsIn M poset, ∃ S ∈ U,
       pr = ZFSet.pair B S ∧
@@ -454,7 +452,7 @@ theorem pfaIter_not_powerContinuumGeAlephOmega (M : CTM.{u}) {κ f : ZFSet.{u}}
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub hκM))
       (hSub (TransitiveModel.funsIn_mem hκM (antichainsIn_mem Pκ))) (hSub (cardSuccIn_mem hκM))
       h1 ⟨e, hSub heM, heInj⟩
-  -- Deduce `¬ (ℵ_ω ≤ 2^𝔠)` from `𝔠 = ℵ₂` and `𝒫(ℵ₂) ↪ ℵ₃`!
+  -- Deduce `¬ (ℵ_ω ≤ 2^𝔠)` from `𝔠 = ℵ₂` and `𝒫(ℵ₂) ↪ ℵ₃`.
   intro hGe
   have hPPWToPow2 : HasInjectionIn MG
       (TransitiveModel.powersetIn MG (TransitiveModel.powersetIn MG ZFSet.omega))

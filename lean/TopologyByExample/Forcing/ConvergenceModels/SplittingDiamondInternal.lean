@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
 public import TopologyByExample.Forcing.Definability.PureNotions
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.OstaszewskiModels.Sentence
@@ -176,8 +176,8 @@ private theorem isClubIn_code {S : Set OmegaOne} : IsClubIn U (code S) ↔ IsClu
   have h₀ (a : OmegaOne) : pt a ≠ ∅ ↔ ∃ b, b < a := by
     rw [ne_eq, ZFSet.eq_empty, forall_pt (p := fun _ ↦ False) (a := a)]
     simp
-  rw [IsClubIn, and_iff_right (show code S ⊆ aleph1In U from ZFSet.sep_subset), isClub_iff,
-    dirSupClosed_iff_forall_isCofinal_Iio, and_comm]
+  rw [IsClubIn, IsClubInAt, and_iff_right (show code S ⊆ aleph1In U from ZFSet.sep_subset),
+    isClub_iff, dirSupClosed_iff_forall_isCofinal_Iio, and_comm]
   simp only [forall_aleph1, exists_code, forall_pt, pt_mem_pt, pt_mem_code, h₀]
   refine and_congr Iff.rfl ⟨fun h a ↦ ?_, fun h a ↦ ?_⟩
   · obtain ⟨b, hb, hab⟩ := h a

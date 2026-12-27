@@ -277,7 +277,7 @@ theorem exists_guesses (hD : DiamondStarIn V) (hB : B ∈ V) (ht : IsTower V (al
       have hΔ : Δ ∈ V := insert_mem hdV hdV
       have hΔ1 : Δ ∈ aleph1In V := isLimitOrdinal_aleph1In.2.2 d hd
       have hΔc : IsCountableIn V Δ := isCountableIn_of_mem_aleph1In hΔ1
-      have hSc := CccPrecaliber.isCountableIn_biUnion hΔ hP hΔc
+      have hSc := isCountableIn_biUnion hΔ hP hΔc
         (R := fun δ s ↦ ∃ t ∈ ran D, ZFSet.pair δ t ∈ D ∧ s ∈ t) (by zfdef) fun δ hδ ↦ by
           have hδ1 := ho.isTransitive _ hΔ1 hδ
           refine isCountableIn_of_subset (sep_mem_of_definable (by

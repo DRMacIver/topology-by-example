@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 public import TopologyByExample.Forcing.LargeCardinals.UltrapowerSets
 public import TopologyByExample.Forcing.LargeCardinals.UltrapowerSubsets
 public import TopologyByExample.Forcing.Names.Pools
-public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 public import TopologyByExample.Forcing.Proper.ClubWitness
 public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 public import TopologyByExample.Forcing.ProperForcingAxiom.GoodStages
@@ -22,7 +21,6 @@ import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Cardinals.SplittingTower
 import TopologyByExample.Forcing.Cardinals.UnderCH
 import TopologyByExample.Forcing.Cohen.SplittingNumber
-import TopologyByExample.Forcing.MartinAxiom.Definitions
 import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 import TopologyByExample.Forcing.OpenColouring.Statement
@@ -265,7 +263,7 @@ theorem val_and_powerset_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M
     exact hasInjectionIn_trans (tc_mem hValMG) (hSub hStcM) hlamMG h1 ⟨f, hSub hfM, hfI⟩
   have hValH : val G' QP' ∈ heredCardLtIn MG (cardSuccIn MG lam) :=
     (mem_heredCardLtIn hθMG hθRegMG.1).mpr ⟨hValMG, lam, hlamθMG, hTcValInj⟩
-  -- 2. `𝒫^{M[G']}(val G' QP') ∈ H(λ^+)^{M[G']}` via `niceNamePool`!
+  -- 2. `𝒫^{M[G']}(val G' QP') ∈ H(λ^+)^{M[G']}` via `niceNamePool`.
   let Pool := TransitiveModel.powersetIn M.carrier (ZFSet.prod (dom QP') poset.P)
   have hPoolM : Pool ∈ M.carrier :=
     TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem (dom_mem hQP'M) poset.P_mem)
@@ -425,7 +423,7 @@ theorem isProperIn_ultrapower_transfer (M : CTM.{u}) (poset : ForcingPoset M.car
   refine ⟨hRawQ, ?_⟩
   let Q_MG := mkForcingPosetOfRaw hQPMG hQleMG hQoneMG hRawQ
   let Q_NG := mkForcingPosetOfRaw hQPNG hQleNG hQoneNG hRawQ
-  -- Get club-proper witness `g ∈ MG` and show `g ∈ NG` and `IsClubProperWitness NG Q_NG g`!
+  -- Get club-proper witness `g ∈ MG` and show `g ∈ NG` and `IsClubProperWitness NG Q_NG g`.
   obtain ⟨g, hgMG, hgWitMG⟩ := (isProperIn_iff_exists_clubProperWitness Q_MG).mp hPropMG
   have hWlam : ZFSet.omega.{u} ⊆ lam := fun z hz =>
     hκLam (hSC.2.2.1.1.1.isTransitive.mem_trans hz hSC.2.1)

@@ -9,13 +9,6 @@ public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Insert
-import TopologyByExample.Forcing.NSVTower.Amalgamation
-import TopologyByExample.Forcing.NSVTower.ChainCondition
-import TopologyByExample.Forcing.NSVTower.CohenTower
-import TopologyByExample.Forcing.NSVTower.Conditions
-import TopologyByExample.Forcing.NSVTower.Model
-import TopologyByExample.Forcing.NSVTower.Product
-import TopologyByExample.Forcing.NSVTower.Stabilise
 import TopologyByExample.Forcing.Preservation.CCCClubs
 
 /-!
@@ -45,28 +38,13 @@ theorem cofinal_club {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hd : Definable2 V Q
     (ht : ∀ i ∈ aleph1In V, ∃ j ∈ aleph1In V, i ∈ j ∧ Q i j) :
     ∃ C ∈ V, IsClubIn V C ∧ ∀ δ ∈ C, δ ≠ ∅ ∧
       ∀ i ∈ δ, ∃ b ∈ δ, i ∈ b ∧ ∃ j ∈ δ, Q b j := by
-  have ho : aleph1In V ∈ V := aleph1In_mem
-  obtain ⟨h, hh, hf, hg⟩ := Singular.select_rel ho ho
-    (R := fun i j ↦ i ∈ j ∧ Q i j) (by zfdef [hd]) ht
-  have hp (i) (hi : i ∈ aleph1In V) :=
-    hg _ _ (pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hi))
-  let P (δ : ZFSet.{u}) := δ ≠ ∅ ∧ ∀ i ∈ δ, ∃ b ∈ δ, i ∈ b ∧ ∃ j ∈ δ, Q b j
-  have hem : (∅ : ZFSet.{u}) ∈ V := empty_mem _
-  have hP : Definable1 V P := by unfold P; zfdef [hd]
-  refine ⟨_, sep_mem_of_definable hP ho, ⟨ZFSet.sep_subset, ?_, ?_⟩,
-    fun _ h ↦ (ZFSet.mem_sep.mp h).2⟩
-  · intro i hi
-    obtain ⟨δ, hδ, hiδ, h⟩ := exists_closed_ordinal_above hh hf (fun b hb ↦ (hp b hb).1) hi
-    refine ⟨δ, ZFSet.mem_sep.mpr ⟨hδ, fun he ↦ ZFSet.notMem_empty i (he ▸ hiδ), ?_⟩, hiδ⟩
-    intro j hj
-    obtain ⟨b, hb, hjb, hg⟩ := h j hj
-    exact ⟨_, hb, hjb, _, hg, (hp b (isOrdinal_aleph1In.isTransitive.mem_trans hb hδ)).2⟩
-  intro δ hδ hn h
-  refine ZFSet.mem_sep.mpr ⟨hδ, hn, fun i hi ↦ ?_⟩
-  obtain ⟨γ, hγ, hiγ, hγδ⟩ := h i hi
-  obtain ⟨b, hb, hib, j, hj, hq⟩ := (ZFSet.mem_sep.mp hγ).2.2 _ hiγ
-  have hs := (isOrdinal_aleph1In.mem hδ).subset_of_mem hγδ
-  exact ⟨_, hs hb, hib, _, hs hj, hq⟩
+  obtain ⟨C, hC, hCc, h⟩ := exists_club_closed hd fun i hi ↦
+    let ⟨j, hj, h⟩ := ht i hi
+    ⟨j, hj, h.2⟩
+  refine ⟨C, hC, hCc, fun δ hδ ↦ ⟨fun he ↦ ZFSet.notMem_empty _ (he ▸ (h δ hδ).1), fun i hi ↦ ?_⟩⟩
+  obtain ⟨b, hb, hib, -⟩ := (h δ hδ).2 i hi
+  obtain ⟨c, hc, -, j, hj, hq⟩ := (h δ hδ).2 b hb
+  exact ⟨b, hb, hib, j, (isOrdinal_aleph1In.mem (hCc.1 hδ)).mem_trans hj hc, hq⟩
 
 /-- A stage at which the submodel height is bounded by j. -/
 def HeightBound (V : Set ZFSet.{u}) [TransitiveModel V] (A R z i j : ZFSet.{u}) : Prop :=
@@ -107,7 +85,7 @@ theorem stage_model (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ) (h1 : aleph
     · exact hzA
     exact ordinal_mem_heredCardLtIn hθ hr.1 (hr.1.1.isTransitive.mem_trans
       (isOrdinal_aleph1In.isTransitive.mem_trans hx hi) h1)
-  exact ⟨⟨hθ, hr, h1, skolemHull_mem_general hA hR hX, isCountableIn_skolemHull hA hR hX hx hw
+  exact ⟨⟨hθ, hr, h1, skolemHull_mem hA hR hX, isCountableIn_skolemHull hA hR hX hx hw
     (isCountableIn_insert hz hv (isCountableIn_of_mem_aleph1In hi)), skolemHull_subset_ambient,
     fun φ ρ hρ ↦ skolemHull_realize_iff hw φ ρ hρ⟩, hx⟩
 

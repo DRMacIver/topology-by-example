@@ -33,7 +33,6 @@ universe u
 namespace TopologyByExample.Forcing.CompactLSpaces
 
 open TransitiveModel Runs SubOstaszewski Approximation PPointLimit TreePoset
-open PartitionForcing (definable_hasInjectionIn)
 
 local notation "Seqs" => finSeqs ZFSet.omega
 

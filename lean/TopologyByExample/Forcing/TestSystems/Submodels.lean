@@ -224,7 +224,7 @@ theorem exists_model_of_dense (hG : IsGeneric P G) {xs : List ZFSet.{u}}
       exacts [hHt.mem_trans hp hPH, hHt.mem_trans hy haH]
     have hXc : IsCountableIn M.carrier (insert p a) :=
       isCountableIn_insert hpM ha (isCountableIn_of_isFiniteIn ha haf)
-    exact ⟨⟨hθ, hθr, hθ1, skolemHull_mem_general hHM hR hX,
+    exact ⟨⟨hθ, hθr, hθ1, skolemHull_mem hHM hR hX,
       isCountableIn_skolemHull hHM hR hX hXH hWO hXc,
       skolemHull_subset_ambient, fun φ ρ hρ ↦ skolemHull_realize_iff hWO φ ρ hρ⟩,
       skolemHull_subset_base hXH⟩

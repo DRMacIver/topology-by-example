@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0694
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.not_arcwiseConnectedHomogeneousCurveLocallyConnected
+side: disproved
+points: 180
+notes: >-
+  A compact metrizable homogeneous curve can be arcwise connected and
+  fail to be locally connected. This proves the result of Prajs, Amer.
+  J. Math. 124 (2002), 649–675 (abstract checked). The construction
+  uses finite graph quotients and compatible mod-two walk parities.
+  It does not require identifying the example with the original one.
+  See notes/deferred-proofs/prajs.md for the argument and sources.

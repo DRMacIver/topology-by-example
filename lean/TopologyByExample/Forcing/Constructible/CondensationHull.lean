@@ -140,9 +140,9 @@ theorem condensation_skolemHull (hAx : SatisfiesAxLProp M) {lam : Ordinal.{u}}
   have hHμ : HasInjectionIn M H μ :=
     hasInjectionIn_skolemHull hStageM hOrdM hXM hXSub hWO hμM hμCard hWμ hXμ
   have hLβH : HasInjectionIn M (lStage β) H :=
-    hasInjectionIn_of_surjection_in_M hLβM hHM hGraphM hGraphFunc (fun z hz => by
+    hasInjectionIn_of_hasSurjectionIn hLβM hHM ⟨_, hGraphM, hGraphFunc, fun z hz => by
       obtain ⟨x, hxH, rfl⟩ := (hImgMem z).mp hz
-      exact ⟨x, hxH, hPairGraph x hxH⟩)
+      exact ⟨x, hxH, hPairGraph x hxH⟩⟩
   have hβLβ : HasInjectionIn M β.toZFSet (lStage β) :=
     hasInjectionIn_of_subset hβM hβSub
   have hβμ : HasInjectionIn M β.toZFSet μ :=

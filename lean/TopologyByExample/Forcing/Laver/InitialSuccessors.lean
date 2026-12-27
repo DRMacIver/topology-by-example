@@ -482,7 +482,7 @@ theorem KeepNodes.eq_of_le {T' T s n : ZFSet.{u}} (hT' : IsLaverTree M T') (hT :
           have hAppFK : FirstK T u n (apply t (zfNat.{u} m)) :=
             (hFKeq _).mp (hStep' (zfNat m) hmIn hsm)
           exact htSnoc ▸ KeepNodes.snoc_mem hT hnW huK hduIn hAppFK
-        · -- `dom s ⊈ m`, so since `dom s ⊆ m + 1`, we have `dom s = m + 1 = dom t`, so `s = t`!
+        · -- `dom s ⊈ m`, so since `dom s ⊆ m + 1`, we have `dom s = m + 1 = dom t`, so `s = t`.
           have hOs := isOrdinal_omega.mem (finSeqs_dom_mem_omega (hT.2.1 hs.1))
           have hOm := isOrdinal_omega.mem (zfNat_mem_omega m)
           have hdsSub : dom s ⊆ dom t := finSeqs_subset_dom_of_subset hst

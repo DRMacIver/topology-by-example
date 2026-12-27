@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cardinals.Finite
-import TopologyByExample.Forcing.PowerFunction.Plateau
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!
@@ -33,45 +32,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
-
-/-- A ccc poset of size at most `ℵ₁` preserves `GCH`. -/
-theorem ccc_small_preserves_gchIn (M : CTM.{u}) (P : ForcingPoset M.carrier)
-    (hccc : HasCCC M.carrier P) (hP : HasInjectionIn M.carrier P.P (aleph1In M.carrier))
-    (hGCH : GCHIn M.carrier) {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
-    GCHIn (M.extend P hG).carrier := by
-  have hsub : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
-  intro κ hκ hκc hωκ
-  have hκM : κ ∈ M.carrier := (isOrdinal_mem_genericExtension_iff hG hκc.1).mp hκ
-  have hκcM : IsCardinalIn M.carrier κ :=
-    ⟨hκc.1, fun α hα ⟨f, hf, hfi⟩ ↦ hκc.2 α hα ⟨f, hsub hf, hfi⟩⟩
-  have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have h1 := aleph1In_mem (M := M.carrier)
-  rw [ccc_cardSuccIn_eq M P hccc hG hκM hκcM]
-  have hS := cardSuccIn_mem hκM
-  by_cases hκω : κ ∈ aleph1In M.carrier
-  · obtain rfl : κ = ZFSet.omega := by
-      rcases ZFSet.IsOrdinal.mem_trichotomous hκc.1 isOrdinal_omega with h | h | h
-      · exact (ZFSet.mem_irrefl κ (hωκ h)).elim
-      · exact h
-      · exact (hκcM.2 _ h (isCountableIn_of_mem_aleph1In hκω)).elim
-    have hA := antichainsIn_mem P
-    have hA1 := hasInjectionIn_antichains_of_countable_power h1 isCardinalIn_aleph1In
-      (omega_subset_alephNatIn 1)
-      (hasInjectionIn_funsIn_omega_alephNat_of_ch (gchIn_implies_chIn hGCH) 0) P hccc hP
-    have hFA := funsIn_mem hω hA
-    have h := hasInjectionIn_trans hFA (funsIn_mem hω h1) h1
-      (hasInjectionIn_funsIn_of_codomain hω hA h1 hA1)
-      (hasInjectionIn_funsIn_omega_alephNat_of_ch (gchIn_implies_chIn hGCH) 0)
-    exact hasInjectionIn_trans (powersetIn_mem hκ) (hsub hFA) (hsub h1)
-      (ccc_powersetIn_injects_funsIn_antichains M P hG hω) (h.in_larger_model hsub)
-  · have h1κ : aleph1In M.carrier ⊆ κ := by
-      rcases ZFSet.IsOrdinal.mem_trichotomous hκc.1 (isOrdinal_aleph1In (M := M.carrier)) with
-        h | h | h
-      exacts [(hκω h).elim, h ▸ fun _ h ↦ h, hκc.1.isTransitive _ h]
-    exact hasInjectionIn_trans (powersetIn_mem hκ) (hsub (powersetIn_mem hκM)) (hsub hS)
-      (forcing_powersetIn_bound_of_small M P hG hκM hκcM hωκ
-        (hasInjectionIn_trans P.P_mem h1 hκM hP (hasInjectionIn_of_subset h1 h1κ)))
-      ((hGCH κ hκM hκcM hωκ).in_larger_model hsub)
 
 section Cohen
 

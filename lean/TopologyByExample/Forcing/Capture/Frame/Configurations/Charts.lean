@@ -122,7 +122,7 @@ theorem bundle_operation (d : Domain S) (hs : S ∈ V) (hp : P ∈ V) :
     exact ⟨_, haf.mem d, fun x hx ↦ (ha x).mp hx, fun _ hg ↦ (ha _).mpr ⟨_, hg, rfl⟩⟩
   have hb : Bundle P E f := h
   refine ⟨f, ⟨(mem_funsIn hp hs).mpr ⟨hf, hff⟩, hb⟩, fun g hg ↦ ?_⟩
-  exact eq_of_apply_eq ((mem_funsIn hp hs).mp hg.1).2 hff fun _ ht ↦
+  exact isFunc_ext ((mem_funsIn hp hs).mp hg.1).2 hff fun _ ht ↦
     ZFSet.ext fun _ ↦ (hg.2.mem ht).trans (hb.mem ht).symm
 
 end TopologyByExample.Forcing.CaptureFrame

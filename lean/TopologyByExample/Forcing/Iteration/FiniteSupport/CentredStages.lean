@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Cardinals.CountablePowers
-import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
 # The stages of a finite support iteration over a model of `CH`

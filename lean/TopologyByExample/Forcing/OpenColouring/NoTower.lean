@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.NSVTower.Definitions
 public import TopologyByExample.Forcing.OpenColouring.Statement
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 
 /-!
 # There is no NSV tower under open colouring and Martin's axiom
@@ -1343,7 +1344,7 @@ private theorem oca_nsv_half1_fix_countable {A H ξ : ZFSet.{u}}
         (finSeqs_mem_of_mem hW))
   obtain ⟨Ks, _, hFibUnc⟩ := pigeonhole_uncountable_to_countable hTξM
     (TransitiveModel.prod_mem hW (finSeqs_mem_of_mem hW)) hBndFM hUnc hCodCnt hBndFFunc
-  -- Any uncountable set has at least two distinct elements!
+  -- Any uncountable set has at least two distinct elements.
   have hEx2 : ∃ t₁ ∈ ZFSet.sep (fun t => ZFSet.pair t Ks ∈ BndF) Tξ,
       ∃ t₂ ∈ ZFSet.sep (fun t => ZFSet.pair t Ks ∈ BndF) Tξ, t₁ ≠ t₂ := by
     by_contra hNo; push Not at hNo

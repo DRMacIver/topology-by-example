@@ -159,7 +159,7 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hD : D �
   have hstep (m : ℕ) : ∃ i ∈ aleph1In V, ∀ w ∈ powersetIn V (zfNat.{u} m), R (zfNat m) w i := by
     have hmV : zfNat.{u} m ∈ V := trans hω (zfNat_mem_omega m)
     have hPm := powersetIn_mem hmV
-    obtain ⟨α, hα, hb⟩ := exists_countable_bound (N := V) hPm
+    obtain ⟨α, hα, hb⟩ := exists_countable_bound (M := V) hPm
       (countable_of_size hPm (size_subsets m)) (R := R (zfNat m)) (by zfdef [hR]) fun w hw ↦ by
         obtain ⟨hwV, hwm⟩ := (mem_powersetIn hmV).mp hw
         obtain ⟨r, hr, hrp, hrF, hrD, hrw⟩ := h m w ((mem_powersetIn hω).mpr ⟨hwV, fun k hk ↦
@@ -174,7 +174,7 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hF : F ∈ V) (hD : D �
     exact ⟨α, hα, fun w hw ↦ by
       obtain ⟨i, hi, h⟩ := hb w hw
       exact hmono hi hα h⟩
-  obtain ⟨α, hα, hb⟩ := exists_countable_bound (N := V) hω isCountableIn_omega
+  obtain ⟨α, hα, hb⟩ := exists_countable_bound (M := V) hω isCountableIn_omega
     (R := fun m i ↦ ∀ w ∈ powersetIn V ZFSet.omega.{u}, w ⊆ m → R m w i)
     (by have := powersetIn_mem hω; zfdef [hR]) fun m hm ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm

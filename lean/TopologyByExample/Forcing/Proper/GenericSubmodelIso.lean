@@ -108,7 +108,7 @@ theorem genericSubmodel_iso_eq_and_mem (M : CTM.{u}) (poset : ForcingPoset M.car
   have hAppMem : ∀ x ∈ N₁, apply h x ∈ N₂ := fun x hx => apply_mem_codomain hIso.1.1.1 hx
   have hPN₂ : poset.P ∈ N₂ := hhP ▸ hAppMem poset.P hPN₁
   have hLeN₂ : poset.le ∈ N₂ := hhLe ▸ hAppMem poset.le hLeN₁
-  -- Step 1: `h` preserves `IsName poset.P`!
+  -- Step 1: `h` preserves `IsName poset.P`.
   obtain ⟨φName, hφName⟩ := exists_formula_isName_heredCardLtIn (M := M.carrier)
   have hPresName : ∀ τ ∈ N₁, IsName poset.P τ → IsName poset.P (apply h τ) := by
     intro τ hτN₁ hτN
@@ -122,7 +122,7 @@ theorem genericSubmodel_iso_eq_and_mem (M : CTM.{u}) (poset : ForcingPoset M.car
       (hEl₂.2.2.2 φName (fun i => apply h (ρ i)) fun i => hAppMem _ (hρN₁ i)).mp hR2
     exact (hφName hθM hθReg hWθ hPH (hEl₂.2.2.1 (hAppMem τ hτN₁)) _ hhP rfl
       fun i => hEl₂.2.2.1 (hAppMem _ (hρN₁ i))).mp hR2H
-  -- Helper: `val G τ₁ = val G τ₂ ↔ ∃ u ∈ G ∩ N, ForcesEq poset u τ₁ τ₂` for `(N, poset)`-generic!
+  -- `val G τ₁ = val G τ₂ ↔ ∃ u ∈ G ∩ N, ForcesEq poset u τ₁ τ₂` for `(N, poset)`-generic.
   have hTruthInN : ∀ (N : ZFSet.{u}),
       IsCountableElemSubmodel M.carrier N (heredCardLtIn M.carrier θ) →
       poset.P ∈ N → poset.le ∈ N → IsNGenericIn M.carrier poset N q →

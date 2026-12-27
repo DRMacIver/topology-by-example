@@ -5,29 +5,30 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cohen.AlephOmega
-public import TopologyByExample.Forcing.Cohen.AlephTwo
-public import TopologyByExample.Forcing.Cohen.Tower
-public import TopologyByExample.Forcing.Examples.MartinAxiom
-public import TopologyByExample.Forcing.MartinAxiom.LadderChain
-public import TopologyByExample.Forcing.MartinAxiom.LadderPoset
-public import TopologyByExample.Forcing.Preservation.PowerBounds
-import TopologyByExample.Forcing.Cardinals.SplittingTower
-import TopologyByExample.Forcing.Cardinals.UnderCH
-import TopologyByExample.Forcing.Cohen.SplittingNumber
-import TopologyByExample.Forcing.MartinAxiom.Definitions
-import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
-import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
+public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.MartinAxiom.Approximation
+import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
+import TopologyByExample.Forcing.Cardinals.Unions
+import TopologyByExample.Forcing.Combinatorics.Club
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
+import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # Martin's axiom refutes club guessing
 
-Martin's axiom for `ℵ₁` dense sets refutes the club guessing principle `♣*`: no ladder system on
-`ω₁` meets every uncountable set cofinally on a club. So `♣*` fails in some countable transitive
-model.
+Let `L` assign to each limit ordinal `α < ω₁` a sequence of type `ω` which is cofinal in `α`. A
+condition of the poset `ladderAvoidPoset` is a finite set of countable ordinals with a finite set
+of limit ordinals `α`, and new ordinals are not on the sequences of these `α`. The poset has the
+countable chain condition. A filter which meets `ℵ₁` dense sets gives an uncountable set which
+meets each sequence in a finite set. So Martin's axiom for `ℵ₁` dense sets refutes the club guessing
+principle `♣*`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+* `ladderAvoidPoset_hasCCC`: the countable chain condition.
+* `martinAxiomAleph1In_implies_not_clubGuessingStarIn`: the failure of `♣*`.
+
+This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -36,303 +37,260 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-section MAClubGuessing
+open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- A family `𝒟 ∈ M` of at most `ℵ₁` dense sets of `ladderAvoidPoset`. It contains, for each
-`γ ∈ ω₁^M`, the set of `(a, F)` with a member of `a` above `γ`, and for each `α ∈ limAleph1In M` the
-set of `(a, F)` with `α ∈ F`. -/
-private theorem ladderAvoid_dense_family {L : ZFSet.{u}} (hLM : L ∈ M)
-    (hLFunc : ZFSet.IsFunc (limAleph1In M)
-      (TransitiveModel.funsIn M ZFSet.omega.{u} (aleph1In M)) L)
-    (hLad : ∀ α ∈ limAleph1In M, IsLadder α (apply L α)) :
-    let poset := ladderAvoidPoset M hLM hLFunc
-    ∃ 𝒟 ∈ M, HasInjectionIn M 𝒟 (aleph1In M) ∧ (∀ D ∈ 𝒟, poset.IsDense D) ∧
-      (∀ γ ∈ aleph1In M, ZFSet.sep (fun p => ∃ a F, p = ZFSet.pair a F ∧ ∃ ξ ∈ a, γ ∈ ξ)
-        poset.P ∈ 𝒟) ∧
-      (∀ α ∈ limAleph1In M, ZFSet.sep (fun p => ∃ a F, p = ZFSet.pair a F ∧ α ∈ F)
-        poset.P ∈ 𝒟) := by
-  let poset := ladderAvoidPoset M hLM hLFunc
-  have h1M : aleph1In M ∈ M := aleph1In_mem
-  have hPM := poset.P_mem
-  have hPPM := TransitiveModel.powersetIn_mem hPM
-  let DOf (γ : ZFSet.{u}) := ZFSet.sep (fun p => ∃ a F, p = ZFSet.pair a F ∧ ∃ ξ ∈ a, γ ∈ ξ) poset.P
-  let EOf (α : ZFSet.{u}) := ZFSet.sep (fun p => ∃ a F, p = ZFSet.pair a F ∧ α ∈ F) poset.P
-  have hDMem : ∀ γ ∈ aleph1In M, DOf γ ∈ M := fun γ hγ => by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ a F, ρ 0 = ZFSet.pair a F ∧ ∃ ξ ∈ a, ρ 1 ∈ ξ) :=
-      PureDelta0.bex_pair 0 (PureDelta0.bex 1 (PureDelta0.mem 4 0))
-    have hD1 := hRaw.toDefinable1 (M := M) [γ] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      exact hz ▸ TransitiveModel.trans h1M hγ)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]) hPM
-  have hEMem : ∀ α ∈ limAleph1In M, EOf α ∈ M := fun α hα => by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ∃ a F, ρ 0 = ZFSet.pair a F ∧ ρ 1 ∈ F) :=
-      PureDelta0.bex_pair 0 (PureDelta0.mem 3 0)
-    have hD1 := hRaw.toDefinable1 (M := M) [α] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      exact hz ▸ TransitiveModel.trans limAleph1In_mem hα)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]) hPM
-  -- Build `fD : ω₁ → 𝒫(P)` and `fE : Lim1 → 𝒫(P)` so `𝒟 = ran fD ∪ ran fE` has size `≤ ℵ₁`.
-  let fD := ZFSet.sep (fun pr => ∃ γ ∈ aleph1In M, ∃ D ∈ TransitiveModel.powersetIn M poset.P,
-      pr = ZFSet.pair γ D ∧
-      (∀ p ∈ D, ∃ a F, p = ZFSet.pair a F ∧ ∃ ξ ∈ a, γ ∈ ξ) ∧
-      (∀ p ∈ poset.P, (∃ a F, p = ZFSet.pair a F ∧ ∃ ξ ∈ a, γ ∈ ξ) → p ∈ D))
-    (ZFSet.prod (aleph1In M) (TransitiveModel.powersetIn M poset.P))
-  have hfDM : fD ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ γ ∈ ρ 1, ∃ D ∈ ρ 2, ρ 0 = ZFSet.pair γ D ∧
-          (∀ p ∈ D, ∃ a F, p = ZFSet.pair a F ∧ ∃ ξ ∈ a, γ ∈ ξ) ∧
-          (∀ p ∈ ρ 3, (∃ a F, p = ZFSet.pair a F ∧ ∃ ξ ∈ a, γ ∈ ξ) → p ∈ D)) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        ((PureDelta0.ball 0 (PureDelta0.bex_pair 0 (PureDelta0.bex 1 (PureDelta0.mem 5 0)))).and
-         (PureDelta0.ball 5 ((PureDelta0.bex_pair 0 (PureDelta0.bex 1 (PureDelta0.mem 5 0))).imp
-           (PureDelta0.mem 0 1))))))
-    have hD1 := hRaw.toDefinable1 (M := M)
-      [aleph1In M, TransitiveModel.powersetIn M poset.P, poset.P]
-      (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-      (TransitiveModel.prod_mem h1M hPPM)
-  let fE := ZFSet.sep (fun pr => ∃ α ∈ limAleph1In M, ∃ E ∈ TransitiveModel.powersetIn M poset.P,
-      pr = ZFSet.pair α E ∧
-      (∀ p ∈ E, ∃ a F, p = ZFSet.pair a F ∧ α ∈ F) ∧
-      (∀ p ∈ poset.P, (∃ a F, p = ZFSet.pair a F ∧ α ∈ F) → p ∈ E))
-    (ZFSet.prod (limAleph1In M) (TransitiveModel.powersetIn M poset.P))
-  have hfEM : fE ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ α ∈ ρ 1, ∃ E ∈ ρ 2, ρ 0 = ZFSet.pair α E ∧
-          (∀ p ∈ E, ∃ a F, p = ZFSet.pair a F ∧ α ∈ F) ∧
-          (∀ p ∈ ρ 3, (∃ a F, p = ZFSet.pair a F ∧ α ∈ F) → p ∈ E)) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        ((PureDelta0.ball 0 (PureDelta0.bex_pair 0 (PureDelta0.mem 4 0))).and
-         (PureDelta0.ball 5 ((PureDelta0.bex_pair 0 (PureDelta0.mem 4 0)).imp
-           (PureDelta0.mem 0 1))))))
-    have hD1 := hRaw.toDefinable1 (M := M)
-      [limAleph1In M, TransitiveModel.powersetIn M poset.P, poset.P] (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl
-        · exact limAleph1In_mem
-        · exact hPPM
-        · exact hPM)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-      (TransitiveModel.prod_mem limAleph1In_mem hPPM)
-  have hfDFunc : ZFSet.IsFunc (aleph1In M) (ran fD) fD := by
-    refine ⟨fun z hz => ?_, fun γ hγ => ?_⟩
-    · obtain ⟨γ, hγ, D, _, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.mem_sep.mp hz).1
-      exact ZFSet.pair_mem_prod.mpr ⟨hγ, mem_ran.mpr ⟨γ, hz⟩⟩
-    · have hDP : DOf γ ∈ TransitiveModel.powersetIn M poset.P :=
-        (TransitiveModel.mem_powersetIn hPM).mpr ⟨hDMem γ hγ, ZFSet.sep_subset⟩
-      refine ⟨DOf γ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hγ, hDP⟩, γ, hγ, DOf γ, hDP, rfl,
-        fun p hp => (ZFSet.mem_sep.mp hp).2, fun p hp h => ZFSet.mem_sep.mpr ⟨hp, h⟩⟩,
-        fun D' hD' => ?_⟩
-      obtain ⟨_, _, _, _, hD'P, hp, h1, h2⟩ := ZFSet.mem_sep.mp hD'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      ext p; rw [ZFSet.mem_sep]
-      exact ⟨fun hp => ⟨((TransitiveModel.mem_powersetIn hPM).mp hD'P).2 hp, h1 p hp⟩,
-        fun ⟨hp, h⟩ => h2 p hp h⟩
-  have hfEFunc : ZFSet.IsFunc (limAleph1In M) (ran fE) fE := by
-    refine ⟨fun z hz => ?_, fun α hα => ?_⟩
-    · obtain ⟨α, hα, E, _, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.mem_sep.mp hz).1
-      exact ZFSet.pair_mem_prod.mpr ⟨hα, mem_ran.mpr ⟨α, hz⟩⟩
-    · have hEP : EOf α ∈ TransitiveModel.powersetIn M poset.P :=
-        (TransitiveModel.mem_powersetIn hPM).mpr ⟨hEMem α hα, ZFSet.sep_subset⟩
-      refine ⟨EOf α, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hα, hEP⟩, α, hα, EOf α, hEP, rfl,
-        fun p hp => (ZFSet.mem_sep.mp hp).2, fun p hp h => ZFSet.mem_sep.mpr ⟨hp, h⟩⟩,
-        fun E' hE' => ?_⟩
-      obtain ⟨_, _, _, _, hE'P, hp, h1, h2⟩ := ZFSet.mem_sep.mp hE'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      ext p; rw [ZFSet.mem_sep]
-      exact ⟨fun hp => ⟨((TransitiveModel.mem_powersetIn hPM).mp hE'P).2 hp, h1 p hp⟩,
-        fun ⟨hp, h⟩ => h2 p hp h⟩
-  let 𝒟 := ran fD ∪ ran fE
-  have h𝒟M : 𝒟 ∈ M := TransitiveModel.union_mem (ran_mem hfDM) (ran_mem hfEM)
-  have hRanDInj : HasInjectionIn M (ran fD) (aleph1In M) :=
-    hasInjectionIn_of_hasSurjectionIn (ran_mem hfDM) h1M ⟨fD, hfDM, hfDFunc, fun D hD =>
-      let ⟨γ, hγD⟩ := mem_ran.mp hD; ⟨γ, (ZFSet.pair_mem_prod.mp (hfDFunc.1 hγD)).1, hγD⟩⟩
-  have hRanEInj : HasInjectionIn M (ran fE) (aleph1In M) :=
-    hasInjectionIn_trans (ran_mem hfEM) limAleph1In_mem h1M
-      (hasInjectionIn_of_hasSurjectionIn (ran_mem hfEM) limAleph1In_mem
-        ⟨fE, hfEM, hfEFunc, fun E hE =>
-          let ⟨α, hαE⟩ := mem_ran.mp hE
-          ⟨α, (ZFSet.pair_mem_prod.mp (hfEFunc.1 hαE)).1, hαE⟩⟩)
-      (hasInjectionIn_of_subset limAleph1In_mem ZFSet.sep_subset)
-  refine ⟨𝒟, h𝒟M, hasInjectionIn_union_aleph1 (ran_mem hfDM) (ran_mem hfEM) hRanDInj hRanEInj,
-    fun D hD => ?_, fun γ hγ => ?_, fun α hα => ?_⟩
-  · rcases ZFSet.mem_union.mp hD with hD | hE
-    · obtain ⟨γ, hγD⟩ := mem_ran.mp hD
-      obtain ⟨_, _, hγ1, _, _, hp, _, h2⟩ := ZFSet.mem_sep.mp hγD
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      intro p hp
-      obtain ⟨a, ha, F, hF, rfl⟩ := ZFSet.mem_prod.mp hp
-      obtain ⟨haM, ha1, haFin⟩ := (mem_finSubsetsIn h1M).mp ha
-      obtain ⟨hFM, hFL, hFFin⟩ := (mem_finSubsetsIn limAleph1In_mem).mp hF
-      obtain ⟨ξ, hξ1, hξBound⟩ := exists_bound_of_isCountableIn_aleph1
-        (TransitiveModel.insert_mem (TransitiveModel.trans h1M hγ1) hFM)
-        (fun x hx => (ZFSet.mem_insert_iff.mp hx).elim (fun h => h ▸ hγ1)
-          (fun h => ZFSet.sep_subset (hFL h)))
-        (isCountableIn_insert (TransitiveModel.trans h1M hγ1) hFM
-          (isCountableIn_of_isFiniteIn hFM hFFin))
-      have ha'Mem : insert ξ a ∈ finSubsetsIn M (aleph1In M) := (mem_finSubsetsIn h1M).mpr
-        ⟨TransitiveModel.insert_mem (TransitiveModel.trans h1M hξ1) haM,
-         fun x hx => (ZFSet.mem_insert_iff.mp hx).elim (fun h => h ▸ hξ1) (fun h => ha1 h),
-         isFiniteIn_insert (TransitiveModel.trans h1M hξ1) haM haFin⟩
-      have hExtP : ZFSet.pair (insert ξ a) F ∈ poset.P := ZFSet.pair_mem_prod.mpr ⟨ha'Mem, hF⟩
-      refine ⟨ZFSet.pair (insert ξ a) F, h2 _ hExtP ⟨insert ξ a, F, rfl, ξ, ZFSet.mem_insert _ _,
-        hξBound γ (ZFSet.mem_insert _ _)⟩,
-        (ladderAvoidPoset_le_iff hLM hLFunc ha'Mem hF ha hF).mpr
-          ⟨fun _ h => ZFSet.mem_insert_of_mem _ h, fun _ h => h,
-           fun x hx hxNot α hαF n _ hPair => ?_⟩⟩
-      have hxEq : x = ξ := (ZFSet.mem_insert_iff.mp hx).resolve_right hxNot
-      have hαξ : α ∈ ξ := hξBound α (ZFSet.mem_insert_of_mem _ hαF)
-      have hξα : ξ ∈ α := (ZFSet.pair_mem_prod.mp ((hLad α (hFL hαF)).2.1.1 (hxEq ▸ hPair))).2
-      exact ZFSet.mem_asymm hαξ hξα
-    · obtain ⟨α, hαE⟩ := mem_ran.mp hE
-      obtain ⟨_, _, hαLim, _, _, hp, _, h2⟩ := ZFSet.mem_sep.mp hαE
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      intro p hp
-      obtain ⟨a, ha, F, hF, rfl⟩ := ZFSet.mem_prod.mp hp
-      obtain ⟨hFM, hFL, hFFin⟩ := (mem_finSubsetsIn limAleph1In_mem).mp hF
-      have hF'Mem : insert α F ∈ finSubsetsIn M (limAleph1In M) :=
-        (mem_finSubsetsIn limAleph1In_mem).mpr
-        ⟨TransitiveModel.insert_mem (TransitiveModel.trans limAleph1In_mem hαLim) hFM,
-         fun x hx => (ZFSet.mem_insert_iff.mp hx).elim (fun h => h ▸ hαLim) (fun h => hFL h),
-         isFiniteIn_insert (TransitiveModel.trans limAleph1In_mem hαLim) hFM hFFin⟩
-      have hExtP : ZFSet.pair a (insert α F) ∈ poset.P := ZFSet.pair_mem_prod.mpr ⟨ha, hF'Mem⟩
-      exact ⟨ZFSet.pair a (insert α F), h2 _ hExtP ⟨a, insert α F, rfl, ZFSet.mem_insert _ _⟩,
-        (ladderAvoidPoset_le_iff hLM hLFunc ha hF'Mem ha hF).mpr
-          ⟨fun _ h => h, fun _ h => ZFSet.mem_insert_of_mem _ h, fun _ h hnot => (hnot h).elim⟩⟩
-  · have hDP : DOf γ ∈ TransitiveModel.powersetIn M poset.P :=
-      (TransitiveModel.mem_powersetIn hPM).mpr ⟨hDMem γ hγ, ZFSet.sep_subset⟩
-    exact ZFSet.mem_union.mpr (Or.inl (mem_ran.mpr ⟨γ, ZFSet.mem_sep.mpr
-      ⟨ZFSet.pair_mem_prod.mpr ⟨hγ, hDP⟩, γ, hγ, DOf γ, hDP, rfl,
-       fun p hp => (ZFSet.mem_sep.mp hp).2, fun p hp h => ZFSet.mem_sep.mpr ⟨hp, h⟩⟩⟩))
-  · have hEP : EOf α ∈ TransitiveModel.powersetIn M poset.P :=
-      (TransitiveModel.mem_powersetIn hPM).mpr ⟨hEMem α hα, ZFSet.sep_subset⟩
-    exact ZFSet.mem_union.mpr (Or.inr (mem_ran.mpr ⟨α, ZFSet.mem_sep.mpr
-      ⟨ZFSet.pair_mem_prod.mpr ⟨hα, hEP⟩, α, hα, EOf α, hEP, rfl,
-       fun p hp => (ZFSet.mem_sep.mp hp).2, fun p hp h => ZFSet.mem_sep.mpr ⟨hp, h⟩⟩⟩))
+/-- The countable limit ordinals. -/
+def limAleph1In (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
+  ZFSet.sep IsLimitOrdinal (aleph1In M)
+
+theorem limAleph1In_mem : limAleph1In M ∈ M :=
+  sep_mem_of_definable (by
+    have h := (Delta0Pred.isOrdinal (trans (M := M)) nonempty 0).toDefinable
+    unfold IsLimitOrdinal
+    exact h.and (by zfdef)) aleph1In_mem
+
+/-- Conditions `(a, F)` with `a` a finite subset of `ω₁` and `F` a finite set of countable limit
+ordinals. New elements of `a` are not values of the sequences `L α` for `α ∈ F`. -/
+def ladderAvoidPoset (M : Set ZFSet.{u}) [TransitiveModel M] {L : ZFSet.{u}} (hL : L ∈ M) :
+    ForcingPoset M :=
+  finitePromisePoset (finSubsetsIn_mem aleph1In_mem) ((mem_finSubsetsIn aleph1In_mem).mpr
+    ⟨empty_mem M, ZFSet.empty_subset _, isFiniteIn_empty⟩) limAleph1In_mem
+    (E := fun ξ α ↦ ∀ n ∈ ZFSet.omega, ZFSet.pair n ξ ∉ apply L α) (by zfdef)
+
+/-- The values of a cofinal sequence of type `ω` in `α` below some `δ < α` are finitely many. -/
+theorem IsLadder.finite_below {α l δ : ZFSet.{u}} (h : IsLadder α l) (hδ : δ ∈ α) :
+    {ξ | ξ ∈ δ ∧ ∃ n ∈ ZFSet.omega, ZFSet.pair n ξ ∈ l}.Finite := by
+  obtain ⟨hα, hl, hinc, hcof⟩ := h
+  obtain ⟨m, hm, hδm⟩ := hcof δ hδ
+  obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+  have hlate (k : ℕ) (hk : m ≤ k) : δ ∈ apply l (zfNat k) := by
+    induction k, hk using Nat.le_induction with
+    | base => exact hδm
+    | succ k _ ih =>
+      exact (hα.1.mem (apply_mem_codomain hl (zfNat_mem_omega (k + 1)))).isTransitive _
+        (hinc _ (zfNat_mem_omega k)) ih
+  refine ((Set.finite_lt_nat m).image fun k ↦ apply l (zfNat k)).subset ?_
+  rintro ξ ⟨hξ, n, hn, hnξ⟩
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
+  have he := apply_eq_of_mem (isFunction_of_isFunc hl) hnξ
+  exact ⟨k, not_le.mp fun hk ↦ ZFSet.mem_asymm hξ (he ▸ hlate k hk), he⟩
+
+/-- The poset has the countable chain condition. -/
+theorem ladderAvoidPoset_hasCCC {L : ZFSet.{u}} (hL : L ∈ M)
+    (hLad : ∀ α ∈ limAleph1In M, IsLadder α (apply L α)) : HasCCC M (ladderAvoidPoset M hL) := by
+  have h1 := aleph1In_mem (M := M)
+  have hω := omega_mem (M := M)
+  have hlim := limAleph1In_mem (M := M)
+  have hS := finSubsetsIn_mem h1
+  have hG := finSubsetsIn_mem hlim
+  have hls : limAleph1In M ⊆ aleph1In M := ZFSet.sep_subset
+  intro A hA hAa
+  by_contra hAu
+  -- The support of a condition, and an uncountable subfamily with supports of common intersection
+  -- `R` such that the parts of the first coordinates in `R` agree.
+  obtain ⟨s, hs, hsf, hsR⟩ := exists_selector_of_definable hA hS
+    (P := fun p d ↦ ∀ a ∈ finSubsetsIn M (aleph1In M), ∀ F ∈ finSubsetsIn M (limAleph1In M),
+      p = ZFSet.pair a F → d = a ∪ F) (by zfdef) fun p hp ↦ by
+        obtain ⟨a, ha, F, hF, rfl⟩ := ZFSet.mem_prod.mp (hAa.1 hp)
+        obtain ⟨haM, has, haf⟩ := (mem_finSubsetsIn h1).mp ha
+        obtain ⟨hFM, hFs, hFf⟩ := (mem_finSubsetsIn hlim).mp hF
+        refine ⟨a ∪ F, (mem_finSubsetsIn h1).mpr ⟨union_mem haM hFM, fun x hx ↦
+          (ZFSet.mem_union.mp hx).elim (has ·) fun h ↦ hls (hFs h),
+          isFiniteIn_union haM hFM haf hFf⟩, fun a' _ F' _ he ↦ ?_⟩
+        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+        rfl
+  obtain ⟨W, hW, hWA, hWu, R, hR, hRf, hR1, hWR⟩ := exists_uncountable_delta_subset hA h1 hs hAu hsf
+  have hRF := finSubsetsIn_mem hR
+  obtain ⟨c, hc, hcf, hcR⟩ := exists_selector_of_definable hW hRF
+    (P := fun p e ↦ ∀ a ∈ finSubsetsIn M (aleph1In M), ∀ F ∈ finSubsetsIn M (limAleph1In M),
+      p = ZFSet.pair a F → ∀ ξ ∈ R, ξ ∈ e ↔ ξ ∈ a) (by zfdef) fun p hp ↦ by
+        obtain ⟨a, ha, F, hF, rfl⟩ := ZFSet.mem_prod.mp (hAa.1 (hWA hp))
+        have haM := trans hS ha
+        have hm := inter_mem haM hR
+        refine ⟨a ∩ R, (mem_finSubsetsIn hR).mpr ⟨hm, fun x hx ↦ (ZFSet.mem_inter.mp hx).2,
+          isFiniteIn_of_subset hm hR (fun x hx ↦ (ZFSet.mem_inter.mp hx).2) hRf⟩,
+          fun a' _ F' _ he ξ hξ ↦ ?_⟩
+        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+        exact ZFSet.mem_inter.trans (and_iff_left hξ)
+  obtain ⟨e, he, hVu⟩ := pigeonhole_uncountable_to_countable hW hRF hc hWu
+    (isCountableIn_finSubsetsIn hR (isCountableIn_of_isFiniteIn hR hRf)) hcf
+  -- Uncountably many supports have no elements below a given ordinal other than those of `R`.
+  have hthin {V β : ZFSet.{u}} (hV : V ∈ M) (hVW : V ⊆ W) (hVu : ¬ IsCountableIn M V)
+      (hβ : β ∈ aleph1In M) : ∃ V' ∈ M, V' ⊆ V ∧ ¬ IsCountableIn M V' ∧
+        ∀ p ∈ V', ∀ η ∈ apply s p, η ∈ β → η ∈ R := by
+    obtain ⟨h, hu⟩ := not_isCountableIn_sep_above hV hR hβ hVu (E := apply s) (by zfdef)
+      (fun _ h ↦ apply_mem hs h)
+      (fun p hp ↦ ((mem_finSubsetsIn h1).mp (apply_mem_codomain hsf (hWA (hVW hp)))).2.1)
+      fun p hp q hq hne ↦ (hWR p (hVW hp) q (hVW hq) hne).subset
+    exact ⟨_, h, ZFSet.sep_subset, hu, fun p hp η hη hηβ ↦ by_contra fun hηR ↦
+      ZFSet.mem_asymm hηβ ((ZFSet.mem_sep.mp hp).2 η hη hηR)⟩
+  obtain ⟨ρ, hρ, hRρ⟩ := exists_bound_of_isCountableIn_aleph1 hR hR1
+    (isCountableIn_of_isFiniteIn hR hRf)
+  have heM := trans hRF he
+  obtain ⟨V, hV, hVe, hVu, hVρ⟩ :=
+    hthin (sep_mem_of_definable (by zfdef) hW) ZFSet.sep_subset hVu hρ
+  have hVW := hVe.trans ZFSet.sep_subset
+  -- Infinitely many conditions `f i`, and one condition `q` with support above theirs.
+  obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans hω h1 hV
+    (hasInjectionIn_of_subset hω omega_subset_aleph1In) (hasInjectionIn_aleph1_of_not_isCountableIn
+      hV hVu)
+  have hfV {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : apply f n ∈ V := apply_mem_codomain hfi.1 hn
+  have hsM {p : ZFSet.{u}} (hp : p ∈ A) := (mem_finSubsetsIn h1).mp (apply_mem_codomain hsf hp)
+  obtain ⟨g, hg, hgf, hge⟩ := exists_selector_of_definable hω hS
+    (P := fun n d ↦ d = apply s (apply f n)) (by zfdef) fun n hn ↦
+      ⟨_, apply_mem_codomain hsf (hWA (hVW (hfV hn))), rfl⟩
+  have hgF := isFunction_of_isFunc hgf
+  obtain ⟨δ, hδ, hgδ⟩ := exists_bound_of_isCountableIn_aleph1 (sUnion_mem (ran_mem hg))
+    (fun x hx ↦ by
+      obtain ⟨d, hd, hx⟩ := ZFSet.mem_sUnion.mp hx
+      obtain ⟨n, hn⟩ := mem_ran.mp hd
+      exact ((mem_finSubsetsIn h1).mp (ZFSet.pair_mem_prod.mp (hgf.1 hn)).2).2.1 hx)
+    (isCountableIn_sUnion_of_isCountableIn (ran_mem hg) (hasInjectionIn_ran_of_func hω hg hgf)
+      fun d hd ↦ by
+        obtain ⟨n, hn⟩ := mem_ran.mp hd
+        obtain ⟨hdM, -, hdf⟩ := (mem_finSubsetsIn h1).mp (ZFSet.pair_mem_prod.mp (hgf.1 hn)).2
+        exact isCountableIn_of_isFiniteIn hdM hdf)
+  have hsδ {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) {η} (hη : η ∈ apply s (apply f n)) : η ∈ δ :=
+    hgδ η (ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨n, pair_apply_mem hgF
+      ((dom_eq_of_isFunc hgf).symm ▸ hn)⟩, (hge n hn).symm ▸ hη⟩)
+  have hδo := isOrdinal_aleph1In.mem hδ
+  obtain ⟨V', hV', hV'V, hV'u, hV'δ⟩ := hthin hV hVW hVu (isLimitOrdinal_aleph1In.2.2 δ hδ)
+  obtain ⟨q, hq⟩ := (ZFSet.eq_empty_or_nonempty V').resolve_left fun h ↦
+    hV'u (h ▸ isCountableIn_empty)
+  have hqW := hVW (hV'V hq)
+  obtain ⟨b, hb, H, hH, hqe⟩ := ZFSet.mem_prod.mp (hAa.1 (hWA hqW))
+  have hsq := hsR q (hWA hqW) b hb H hH hqe
+  -- The elements of the finitely many sequences for `q` below `δ` are finitely many.
+  have hK : (⋃ α ∈ {α | α ∈ H}, {ξ | ξ ∈ δ ∧ δ ∈ α ∧ ∃ n ∈ ZFSet.omega,
+      ZFSet.pair n ξ ∈ apply L α}).Finite := by
+    refine Set.Finite.biUnion ((mem_finSubsetsIn hlim).mp hH).2.2.finite fun α hα ↦ ?_
+    by_cases hδα : δ ∈ α
+    · exact ((hLad α (((mem_finSubsetsIn hlim).mp hH).2.1 hα)).finite_below hδα).subset
+        fun ξ hξ ↦ ⟨hξ.1, hξ.2.2⟩
+    · exact Set.finite_empty.subset fun ξ hξ ↦ (hδα hξ.2.1).elim
+  -- So some `f i` is not `q`, and its support meets this set only in `R`.
+  obtain ⟨i, hi⟩ : ∃ i : ℕ, apply f (zfNat i) ≠ q ∧ ∀ ξ ∈ apply s (apply f (zfNat i)), ξ ∉ R →
+      ξ ∉ ⋃ α ∈ {α | α ∈ H}, {ξ | ξ ∈ δ ∧ δ ∈ α ∧ ∃ n ∈ ZFSet.omega,
+        ZFSet.pair n ξ ∈ apply L α} := by
+    have hinj {i j : ℕ} (h : apply f (zfNat i) = apply f (zfNat j)) : i = j :=
+      zfNat_injective (hfi.apply_inj (zfNat_mem_omega i) (zfNat_mem_omega j) h)
+    have hbad := ((Set.Subsingleton.finite (s := {i : ℕ | apply f (zfNat i) = q})
+      fun i hi j hj ↦ hinj (hi.trans hj.symm)).union (hK.biUnion (t := fun ξ ↦
+        {i : ℕ | ξ ∈ apply s (apply f (zfNat i)) ∧ ξ ∉ R}) fun ξ _ ↦ Set.Subsingleton.finite
+          fun i hi j hj ↦ hinj (by_contra fun hne ↦ hi.2 (hWR _ (hVW (hfV (zfNat_mem_omega i))) _
+            (hVW (hfV (zfNat_mem_omega j))) hne ▸ ZFSet.mem_inter.mpr ⟨hi.1, hj.1⟩))))
+    obtain ⟨i, hi⟩ := hbad.exists_notMem
+    exact ⟨i, fun h ↦ hi (.inl h), fun ξ h1 h2 h3 ↦ hi (.inr (Set.mem_biUnion h3 ⟨h1, h2⟩))⟩
+  obtain ⟨hiq, hiK⟩ := hi
+  have hiω := zfNat_mem_omega i
+  have hpV := hfV hiω
+  have hpW := hVW hpV
+  obtain ⟨a, ha, F, hF, hpe⟩ := ZFSet.mem_prod.mp (hAa.1 (hWA hpW))
+  have hsp := hsR _ (hWA hpW) a ha F hF hpe
+  obtain ⟨haM, has, haf⟩ := (mem_finSubsetsIn h1).mp ha
+  obtain ⟨hbM, hbs, hbf⟩ := (mem_finSubsetsIn h1).mp hb
+  obtain ⟨hFM, hFs, hFf⟩ := (mem_finSubsetsIn hlim).mp hF
+  obtain ⟨hHM, hHs, hHf⟩ := (mem_finSubsetsIn hlim).mp hH
+  have hLα {α ξ n : ZFSet.{u}} (hα : α ∈ limAleph1In M) (h : ZFSet.pair n ξ ∈ apply L α) : ξ ∈ α :=
+    (ZFSet.pair_mem_prod.mp ((hLad α hα).2.1.1 h)).2
+  -- The first coordinates of `f i` and `q` agree on `R`.
+  have hab {ξ : ZFSet.{u}} (hξ : ξ ∈ R) : ξ ∈ a ↔ ξ ∈ b := by
+    have h1 := apply_eq_of_mem (isFunction_of_isFunc hcf) (ZFSet.mem_sep.mp (hVe hpV)).2
+    have h2 := apply_eq_of_mem (isFunction_of_isFunc hcf) (ZFSet.mem_sep.mp (hVe (hV'V hq))).2
+    exact (hcR _ hpW a ha F hF hpe ξ hξ).symm.trans (h1.trans h2.symm ▸
+      hcR q hqW b hb H hH hqe ξ hξ)
+  have hU : ZFSet.pair (a ∪ b) (F ∪ H) ∈ (ladderAvoidPoset M hL).P := ZFSet.pair_mem_prod.mpr
+    ⟨(mem_finSubsetsIn h1).mpr ⟨union_mem haM hbM, fun x hx ↦ (ZFSet.mem_union.mp hx).elim (has ·)
+      (hbs ·), isFiniteIn_union haM hbM haf hbf⟩, (mem_finSubsetsIn hlim).mpr ⟨union_mem hFM hHM,
+        fun x hx ↦ (ZFSet.mem_union.mp hx).elim (hFs ·) (hHs ·), isFiniteIn_union hFM hHM hFf hHf⟩⟩
+  obtain ⟨hU1, hU2⟩ := ZFSet.pair_mem_prod.mp hU
+  refine hAa.2 _ (hWA hpW) q (hWA hqW) hiq ⟨_, hU, hpe ▸ finitePromisePoset_le_iff.mpr ⟨hU1,
+    hU2, ha, hF, fun _ h ↦ ZFSet.mem_union.mpr (.inl h), fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
+    fun ξ hξ hξa α hα n _ h ↦ ?_⟩, hqe ▸ finitePromisePoset_le_iff.mpr ⟨hU1, hU2, hb, hH,
+    fun _ h ↦ ZFSet.mem_union.mpr (.inr h), fun _ h ↦ ZFSet.mem_union.mpr (.inr h),
+    fun ξ hξ hξb α hα n hn h ↦ ?_⟩⟩
+  · -- New elements from `q` are at least `δ`, and the limit ordinals of `f i` are below `δ`.
+    have hξb := (ZFSet.mem_union.mp hξ).resolve_left hξa
+    have hξδ := hδo.isTransitive _ (hsδ hiω (hsp ▸ ZFSet.mem_union.mpr (.inr hα))) (hLα (hFs hα) h)
+    exact hξa ((hab (hV'δ q hq ξ (hsq ▸ ZFSet.mem_union.mpr (.inl hξb))
+      (ZFSet.mem_insert_of_mem _ hξδ))).mpr hξb)
+  · have hξa := (ZFSet.mem_union.mp hξ).resolve_right hξb
+    have hξs : ξ ∈ apply s (apply f (zfNat i)) := hsp ▸ ZFSet.mem_union.mpr (.inl hξa)
+    have hξR : ξ ∉ R := fun h ↦ hξb ((hab h).mp hξa)
+    have hξα := hLα (hHs hα) h
+    have hαs : α ∈ apply s q := hsq ▸ ZFSet.mem_union.mpr (.inr hα)
+    by_cases hαR : α ∈ R
+    · exact hξR (hVρ _ hpV ξ hξs ((isOrdinal_aleph1In.mem hρ).isTransitive _ (hRρ α hαR) hξα))
+    · -- Now `δ < α`, so `ξ` is one of the finitely many excluded values.
+      have hδα : δ ∈ α := by
+        have hn := fun h' ↦ hαR (hV'δ q hq α hαs h')
+        rcases ZFSet.IsOrdinal.mem_trichotomous hδo (isOrdinal_aleph1In.mem (hls (hHs hα)))
+          with h' | rfl | h'
+        · exact h'
+        · exact (hn (ZFSet.mem_insert _ _)).elim
+        · exact (hn (ZFSet.mem_insert_of_mem _ h')).elim
+      exact hiK ξ hξs hξR (Set.mem_biUnion hα ⟨hsδ hiω hξs, hδα, n, hn, h⟩)
 
 /-- Martin's Axiom at `ℵ₁` refutes Good's club-guessing principle `♣*` (`ClubGuessingStarIn M`).
 -/
 theorem martinAxiomAleph1In_implies_not_clubGuessingStarIn
     (hMA : MartinAxiomAleph1In M) : ¬ ClubGuessingStarIn M := by
-  rintro ⟨L₀, hL₀M, hL₀Lad, hL₀Guess⟩
-  obtain ⟨L, hLM, hLFunc, hLEq⟩ := normalize_ladder_system hL₀M hL₀Lad
-  have hLad : ∀ α ∈ limAleph1In M, IsLadder α (apply L α) := fun α hα => by
-    obtain ⟨hα1, hαLim⟩ := ZFSet.mem_sep.mp hα
-    rw [hLEq α hα]; exact hL₀Lad α hα1 hαLim
-  let poset := ladderAvoidPoset M hLM hLFunc
-  have hCCC := ladderAvoidPoset_hasCCC hLM hLFunc hLad
-  have hPInj := ladderAvoidPoset_P_inj hLM hLFunc
-  obtain ⟨𝒟, h𝒟M, h𝒟Inj, h𝒟Dense, hDMem, hEMem⟩ := ladderAvoid_dense_family hLM hLFunc hLad
-  obtain ⟨H, hHM, hHSub, _, _, hHDir, hHMeet⟩ := hMA poset hCCC hPInj 𝒟 h𝒟M h𝒟Inj h𝒟Dense
-  -- Let `A = { ξ ∈ ω₁ | ∃ (a, F) ∈ H, ξ ∈ a } ∈ M`.
-  let A := ZFSet.sep (fun ξ => ∃ a F, ZFSet.pair a F ∈ H ∧ ξ ∈ a) (aleph1In M)
-  have hAM : A ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ p ∈ ρ 1, ∃ a F, p = ZFSet.pair a F ∧ ρ 0 ∈ a) :=
-      PureDelta0.bex 1 (PureDelta0.bex_pair 0 (PureDelta0.mem 3 1))
-    have hD1 := hRaw.toDefinable1 (M := M) [H] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz; exact hz ▸ hHM)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]
-      exact ⟨fun ⟨p, hp, a, F, hEq, hξ⟩ => ⟨a, F, hEq ▸ hp, hξ⟩,
-        fun ⟨a, F, hp, hξ⟩ => ⟨ZFSet.pair a F, hp, a, F, rfl, hξ⟩⟩) aleph1In_mem
-  have hAUnc : ¬ IsCountableIn M A := by
-    intro hACnt
-    obtain ⟨γ, hγ1, hγBound⟩ := exists_bound_of_isCountableIn_aleph1 hAM ZFSet.sep_subset hACnt
-    obtain ⟨p, hpH, hpD⟩ := hHMeet _ (hDMem γ hγ1)
-    obtain ⟨_, a, F, rfl, ξ, hξa, hγξ⟩ := ZFSet.mem_sep.mp hpD
-    have hξ1 : ξ ∈ aleph1In M :=
-      ((mem_finSubsetsIn aleph1In_mem).mp (ZFSet.pair_mem_prod.mp (hHSub hpH)).1).2.1 hξa
-    exact ZFSet.mem_asymm hγξ (hγBound ξ (ZFSet.mem_sep.mpr ⟨hξ1, a, F, hpH, hξa⟩))
-  obtain ⟨C, _, hCClub, hCHit⟩ :=
-    hL₀Guess A ((TransitiveModel.mem_powersetIn aleph1In_mem).mpr ⟨hAM, ZFSet.sep_subset⟩) hAUnc
-  -- Pick any `α ∈ C` (nonempty since `C` is unbounded in `ω₁^M`).
-  obtain ⟨α, hαC, _⟩ := hCClub.2.1 ∅ (omega_subset_aleph1In ZFSet.omega_zero)
-  have hα1 : α ∈ aleph1In M := hCClub.1 hαC
-  obtain ⟨hαLim, hαCof⟩ := hCHit α hαC
-  have hαLimMem : α ∈ limAleph1In M := ZFSet.mem_sep.mpr ⟨hα1, hαLim⟩
-  -- `H` meets `E_α`, giving `(a₀, F₀) ∈ H` with `α ∈ F₀`, so `A ∩ ran(L₀(α)) ⊆ a₀` (finite!).
-  obtain ⟨p₀, hp₀H, hp₀E⟩ := hHMeet _ (hEMem α hαLimMem)
-  obtain ⟨_, a₀, F₀, rfl, hαF₀⟩ := ZFSet.mem_sep.mp hp₀E
-  obtain ⟨ha₀, hF₀⟩ := ZFSet.pair_mem_prod.mp (hHSub hp₀H)
-  obtain ⟨ha₀M, _, ha₀Fin⟩ := (mem_finSubsetsIn aleph1In_mem).mp ha₀
-  -- Every finite subset of `α` (a limit ordinal) is strictly bounded below `α`!
-  have hBoundα : ∃ β ∈ α, ∀ ξ ∈ a₀, ξ ∈ α → ξ ∈ β := by
-    obtain ⟨k, g, _, hgInj, hgSurj⟩ := ha₀Fin
-    have hInd : ∀ m : ℕ, m ≤ k → ∃ β ∈ α, ∀ j : ℕ, j < m →
-        apply g (zfNat j) ∈ α → apply g (zfNat j) ∈ β := by
-      intro m hmk; induction m with
-      | zero =>
-        refine ⟨∅, ?_, fun _ hj => by omega⟩
-        rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_omega.mem ZFSet.omega_zero) hαLim.1 with
-          hlt | heq | hgt
-        · exact hlt
-        · exact (hαLim.2.1 heq.symm).elim
-        · exact (ZFSet.notMem_empty _ hgt).elim
-      | succ m ih =>
-        obtain ⟨β₁, hβ₁, h1⟩ := ih (by omega)
-        by_cases hgm : apply g (zfNat m) ∈ α
-        · rcases ZFSet.IsOrdinal.mem_trichotomous (hαLim.1.mem hβ₁) (hαLim.1.mem hgm) with
-            hlt | heq | hgt
-          · refine ⟨insert (apply g (zfNat m)) (apply g (zfNat m)), hαLim.2.2 _ hgm,
-              fun j hj hja => ?_⟩
-            rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hj) with hjm | rfl
-            · exact ZFSet.mem_insert_of_mem _
-                ((hαLim.1.mem hgm).isTransitive.mem_trans (h1 j hjm hja) hlt)
-            · exact ZFSet.mem_insert _ _
-          · refine ⟨insert β₁ β₁, hαLim.2.2 _ hβ₁, fun j hj hja => ?_⟩
-            rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hj) with hjm | rfl
-            · exact ZFSet.mem_insert_of_mem _ (h1 j hjm hja)
-            · rw [← heq]; exact ZFSet.mem_insert _ _
-          · refine ⟨β₁, hβ₁, fun j hj hja => ?_⟩
-            rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hj) with hjm | rfl
-            · exact h1 j hjm hja
-            · exact hgt
-        · refine ⟨β₁, hβ₁, fun j hj hja => ?_⟩
-          rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hj) with hjm | rfl
-          · exact h1 j hjm hja
-          · exact (hgm hja).elim
-    obtain ⟨β, hβα, hβAll⟩ := hInd k le_rfl
-    refine ⟨β, hβα, fun ξ hξa₀ hξα => ?_⟩
-    obtain ⟨jW, hjW, hgj⟩ := hgSurj.2 ξ hξa₀
-    obtain ⟨j, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega k) hjW)
-    rw [← apply_eq_of_mem (isFunction_of_isFunc hgInj.1) hgj]
-    exact hβAll j (zfNat_mem_iff.mp hjW)
-      ((apply_eq_of_mem (isFunction_of_isFunc hgInj.1) hgj).symm ▸ hξα)
-  obtain ⟨β, hβα, hβAll⟩ := hBoundα
-  obtain ⟨n, hnW, hβLn, hLnA⟩ := hαCof β hβα
-  let ξ := apply (apply L₀ α) n
-  have hξEq : ξ = apply (apply L α) n := by dsimp only [ξ]; rw [hLEq α hαLimMem]
-  have hξα : ξ ∈ α := apply_mem_codomain (hL₀Lad α hα1 hαLim).2.1 hnW
-  obtain ⟨_, a₁, F₁, hp₁H, hξa₁⟩ := ZFSet.mem_sep.mp hLnA
-  obtain ⟨p₂, hp₂H, hp₂p₀, hp₂p₁⟩ := hHDir (ZFSet.pair a₀ F₀) hp₀H (ZFSet.pair a₁ F₁) hp₁H
-  obtain ⟨a₂, ha₂, F₂, hF₂, rfl⟩ := ZFSet.mem_prod.mp (hHSub hp₂H)
-  obtain ⟨ha₁, hF₁⟩ := ZFSet.pair_mem_prod.mp (hHSub hp₁H)
-  have hLe0 := (ladderAvoidPoset_le_iff hLM hLFunc ha₂ hF₂ ha₀ hF₀).mp hp₂p₀
-  have hLe1 := (ladderAvoidPoset_le_iff hLM hLFunc ha₂ hF₂ ha₁ hF₁).mp hp₂p₁
-  have hξa₀ : ξ ∈ a₀ := by
-    by_contra hNot
-    have hPair : ZFSet.pair n ξ ∈ apply L α :=
-      hξEq ▸ pair_apply_mem (isFunction_of_isFunc (hLad α hαLimMem).2.1)
-        ((dom_eq_of_isFunc (hLad α hαLimMem).2.1).symm ▸ hnW)
-    exact hLe0.2.2 ξ (hLe1.1 hξa₁) hNot α hαF₀ n hnW hPair
-  exact ZFSet.mem_asymm hβLn (hβAll ξ hξa₀ hξα)
-
-/-- The principle `♣*` fails in some countable transitive model of ZFC. -/
-theorem exists_ctm_not_clubGuessingStar :
-    ∃ M : CTM.{u}, ¬ ClubGuessingStarIn M.carrier := by
-  obtain ⟨M, hMA⟩ := exists_ctm_martinAxiomAleph1.{u}
-  exact ⟨M, martinAxiomAleph1In_implies_not_clubGuessingStarIn hMA⟩
-
-end MAClubGuessing
+  rintro ⟨L, hL, hLad, hguess⟩
+  have h1 := aleph1In_mem (M := M)
+  have hω1 := omega_subset_aleph1In (M := M)
+  have hc := isCardinalIn_aleph1In (M := M)
+  have hlim := limAleph1In_mem (M := M)
+  have hls : limAleph1In M ⊆ aleph1In M := ZFSet.sep_subset
+  have hli := hasInjectionIn_of_subset hlim hls
+  have hLad' (α) (hα : α ∈ limAleph1In M) : IsLadder α (apply L α) :=
+    hLad α (hls hα) (ZFSet.mem_sep.mp hα).2
+  -- A filter gives an uncountable set `A` which meets each sequence in a finite set.
+  obtain ⟨A, hA, hAs, hAu, hAL⟩ := exists_promise_union (hMA (ladderAvoidPoset M hL)
+    (ladderAvoidPoset_hasCCC hL hLad') (hasInjectionIn_prod_of_bounds h1 hc hω1
+      (finSubsetsIn_mem h1) (finSubsetsIn_mem hlim)
+      (hasInjectionIn_finSubsetsIn h1 h1 hc hω1 (hasInjectionIn_refl h1))
+      (hasInjectionIn_finSubsetsIn hlim h1 hc hω1 hli))) h1 h1
+    (hasInjectionIn_prod_of_bounds h1 hc hω1 hlim h1 hli (hasInjectionIn_refl h1))
+    ⟨_, ZFSet.mem_sep.mpr ⟨omega_mem_aleph1In, isLimitOrdinal_omega⟩⟩ ⟨_, hω1 ZFSet.omega_zero⟩
+    (R := fun γ a ↦ ∃ ξ ∈ a, γ ∈ ξ) (by zfdef) fun a ha F hF γ hγ ↦ by
+      obtain ⟨haM, has, haf⟩ := (mem_finSubsetsIn h1).mp ha
+      obtain ⟨hFM, hFs, hFf⟩ := (mem_finSubsetsIn hlim).mp hF
+      have hγM := trans h1 hγ
+      obtain ⟨ξ, hξ, hξF⟩ := exists_bound_of_isCountableIn_aleph1 (insert_mem hγM hFM)
+        (fun x hx ↦ (ZFSet.mem_insert_iff.mp hx).elim (· ▸ hγ) fun h ↦ hls (hFs h))
+        (isCountableIn_insert hγM hFM (isCountableIn_of_isFiniteIn hFM hFf))
+      have hξM := trans h1 hξ
+      refine ⟨insert ξ a, (mem_finSubsetsIn h1).mpr ⟨insert_mem hξM haM, fun x hx ↦
+        (ZFSet.mem_insert_iff.mp hx).elim (· ▸ hξ) (has ·), isFiniteIn_insert hξM haM haf⟩,
+        fun _ h ↦ ZFSet.mem_insert_of_mem _ h, fun z hz hza α hα n _ h ↦ ?_, ξ,
+        ZFSet.mem_insert _ _, hξF γ (ZFSet.mem_insert _ _)⟩
+      obtain rfl := (ZFSet.mem_insert_iff.mp hz).resolve_right hza
+      exact ZFSet.mem_asymm (hξF α (ZFSet.mem_insert_of_mem _ hα))
+        (ZFSet.pair_mem_prod.mp ((hLad' α (hFs hα)).2.1.1 h)).2
+  have hA1 : A ⊆ aleph1In M := fun x hx ↦
+    have ⟨_, ha, hxa, _⟩ := hAs x hx x hx
+    ((mem_finSubsetsIn h1).mp ha).2.1 hxa
+  obtain ⟨C, -, ⟨hC1, hCu, -⟩, hCL⟩ := hguess A ((mem_powersetIn h1).mpr ⟨hA, hA1⟩) fun hAc ↦ by
+    obtain ⟨γ, hγ, hAγ⟩ := exists_bound_of_isCountableIn_aleph1 hA hA1 hAc
+    obtain ⟨a, -, haA, ξ, hξ, hγξ⟩ := hAu γ hγ
+    exact ZFSet.mem_asymm hγξ (hAγ ξ (haA hξ))
+  obtain ⟨α, hα, -⟩ := hCu ∅ (hω1 ZFSet.omega_zero)
+  obtain ⟨hαl, hαA⟩ := hCL α hα
+  have hα' := ZFSet.mem_sep.mpr ⟨hC1 hα, hαl⟩
+  obtain ⟨a, ha, haA⟩ := hAL α hα'
+  -- The values of the sequence at `α` in `A` are in the finite set `a`, so they are bounded in `α`.
+  obtain ⟨haM, -, haf⟩ := (mem_finSubsetsIn h1).mp ha
+  have hαM := trans h1 (hC1 hα)
+  have hb := inter_mem haM hαM
+  obtain ⟨β, hβ, haβ⟩ := exists_bound_finite_subset_limit (M := M) hαl.1 hαl.2.1 hαl.2.2
+    (fun x hx ↦ (ZFSet.mem_inter.mp hx).2) (isFiniteIn_of_subset hb haM
+      (fun x hx ↦ (ZFSet.mem_inter.mp hx).1) haf)
+  obtain ⟨n, hn, hβn, hnA⟩ := hαA β hβ
+  have hl := (hLad' α hα').2.1
+  exact ZFSet.mem_asymm hβn (haβ (ZFSet.mem_inter.mpr ⟨by_contra fun h ↦ haA _ hnA h n hn
+    (pair_apply_mem (isFunction_of_isFunc hl) ((dom_eq_of_isFunc hl).symm ▸ hn)),
+    apply_mem_codomain hl hn⟩))
 
 end TopologyByExample.Forcing

@@ -150,7 +150,7 @@ private theorem exists_value_mem (h : IsGround V ι r U) (hc : Catching V W U) (
     refine zfNat_mem_natSet.mpr ?_
     rw [hbr]
     exact hBv m (zfNat_mem_natSet.mp hy)
-  have hCc : IsCountableIn W C := CccPrecaliber.isCountableIn_of_cover
+  have hCc : IsCountableIn W C := isCountableIn_of_cover
     (R := fun n w ↦ K (natSet b) w n) hω hC isCountableIn_omega (by zfdef [hK]) (fun n hn ↦ by
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       refine isCountableIn_of_finite
@@ -294,7 +294,7 @@ private theorem exists_slim_hit (h : IsGround V ι r U) (hVM : V ⊆ M.carrier) 
   -- number the members of the relation
   have hF' : ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ x ∈ X, z = ZFSet.pair n x) F ∈
     M.carrier := sep_mem_of_definable (by zfdef) hF
-  obtain ⟨g, hgm, hgf, hinj⟩ := CccPrecaliber.isCountableIn_of_cover
+  obtain ⟨g, hgm, hgf, hinj⟩ := isCountableIn_of_cover
     (R := fun n z ↦ ∃ y ∈ X, z = ZFSet.pair n y) hω hF' isCountableIn_omega (by zfdef)
       (fun n hn ↦ by
         obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn

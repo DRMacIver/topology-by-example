@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Forces.Formula
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 public import TopologyByExample.Forcing.LargeCardinals.StageClosure
 public import TopologyByExample.Forcing.Names.Pools
-public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 public import TopologyByExample.Forcing.Proper.ClubWitness
 public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 public import TopologyByExample.Forcing.ProperForcingAxiom.GoodStages
@@ -23,7 +22,6 @@ import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Cardinals.SplittingTower
 import TopologyByExample.Forcing.Cardinals.UnderCH
 import TopologyByExample.Forcing.Cohen.SplittingNumber
-import TopologyByExample.Forcing.MartinAxiom.Definitions
 import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 import TopologyByExample.Forcing.OpenColouring.Statement
@@ -85,7 +83,7 @@ theorem pfaIter_stage_mem_vStageIn (M : CTM.{u}) {κ f : ZFSet.{u}}
          rw [hEqY, hEqX]⟩
     obtain ⟨U, hUM, hUSpec⟩ := exists_csIterStepU spec hαM hgrM
     -- Build `Fam := { stageB β P_β le_β | β ∈ α } ⊆ V_κ^M`, show `|Fam| ≤ |α| < κ`, hence
-    -- `Fam ∈ V_κ^M`, hence `U = ⋃ Fam ∈ V_κ^M`!
+    -- `Fam ∈ V_κ^M`, hence `U = ⋃ Fam ∈ V_κ^M`.
     have hNe := TransitiveModel.nonempty (M := M.carrier)
     have hStageBAtDef : Definable2 M.carrier (fun β B =>
         ∃ Pβ ∈ M.carrier, ∃ leβ ∈ M.carrier,

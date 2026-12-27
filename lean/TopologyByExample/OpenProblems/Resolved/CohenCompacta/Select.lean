@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.Cohen.CCC
 public import TopologyByExample.Forcing.CohenSymmetry.Rename
 public import TopologyByExample.Forcing.Submodels.Elementary
 public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Statement

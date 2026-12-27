@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.LaverHitting.Names
 public import TopologyByExample.Forcing.PPoint.Limit
 public import TopologyByExample.Forcing.PPoint.LimitReflect

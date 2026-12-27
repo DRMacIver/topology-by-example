@@ -104,8 +104,6 @@ theorem isTable_tableBy {σ : ZFSet.{u}} (hγ : Width N c γ) (hσ : σ ∈ N) :
         ZFSet.pair (check (millerPoset N).one r) p ∈ σ := by
       have ho := (millerPoset N).one_mem
       zfdef [definable_le (millerPoset N)]
-      exact .app1 ((definable2_check ho).reindex (fun | 0 => 1 | _ => 0))
-        (fun x hx ↦ check_mem ho hx) (.var _)
     exact pairSep_mem hd hP (boundedBy_mem hγ.mem)
   · obtain ⟨hp, hr, -⟩ := pair_mem_tableBy.mp h
     exact ⟨hp, (hbd hr).1⟩

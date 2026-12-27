@@ -271,7 +271,7 @@ private theorem horExpandedF :
     fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ, HorExpanded]
 
-/-- Helper: equivalence between `HorBody` on the canonical sets and `HorProfile T`. -/
+/-- Equivalence between `HorBody` on the canonical sets and `HorProfile T`. -/
 private theorem horBody_iff {T : Set ZFSet.{u}} [TransitiveModel T] :
     HorBody T ZFSet.omega (aleph1In T) (aleph2In T) (alephNatIn T 3)
       (powersetIn T ZFSet.omega) (powersetIn T (aleph1In T))

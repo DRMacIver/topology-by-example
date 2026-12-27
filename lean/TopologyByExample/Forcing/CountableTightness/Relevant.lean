@@ -321,7 +321,7 @@ private theorem uniform_at (hi : i ∈ X) (hN : N ∈ V) (hNi : IsInfiniteSubOme
   let D := ZFSet.sep (fun d ↦ ∃ e ∈ ZFSet.prod N ZFSet.omega, R e d) B
   have hD : D ∈ V := sep_mem_of_definable (by zfdef [hR]) hB
   have hDc : IsCountableIn V D := by
-    refine CccPrecaliber.isCountableIn_biUnion hNO hB (isCountableIn_prod hN hω
+    refine isCountableIn_biUnion hNO hB (isCountableIn_prod hN hω
       (isCountableIn_of_subset hN hω hNω isCountableIn_omega) isCountableIn_omega) hR fun e he ↦ ?_
     have hD' := apply_mem_codomain hEf he
     obtain ⟨hD1, -, hD2⟩ := (mem_ctbl h1).mp hD'
@@ -572,7 +572,7 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
   let W := ZFSet.sep (fun e ↦ ∃ i ∈ v, R i e) (cells V X)
   have hW : W ∈ V := sep_mem_of_definable (by zfdef [hR]) hC
   have hWc : IsCountableIn V W := by
-    refine CccPrecaliber.isCountableIn_biUnion hvV hC hvc hR fun i hi ↦ ?_
+    refine isCountableIn_biUnion hvV hC hvc hR fun i hi ↦ ?_
     have hiV := trans hvV hi
     obtain ⟨hD1, -, hD2⟩ := (mem_ctbl h1).mp (apply_mem_codomain hEf hi)
     refine isCountableIn_of_subset (sep_mem_of_definable (by zfdef [hR]) hC) (prod_mem hvV hD1)
@@ -618,7 +618,7 @@ theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈
   let Q := ZFSet.sep (fun p ↦ ∃ t ∈ D, R' t p) (tuples V X v)
   have hQ : Q ∈ V := sep_mem_of_definable (by zfdef [hR']) hT
   have hQc : IsCountableIn V Q := by
-    refine CccPrecaliber.isCountableIn_biUnion hD hT hDc hR' fun t ht ↦ ?_
+    refine isCountableIn_biUnion hD hT hDc hR' fun t ht ↦ ?_
     have htV := trans hD ht
     obtain ⟨hP1, -, hP2⟩ := (mem_ctbl hT).mp (apply_mem_codomain hgf ht)
     refine isCountableIn_of_subset (sep_mem_of_definable (by zfdef [hR']) hT) hP1

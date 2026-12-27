@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Submodels.Elementary
@@ -174,7 +170,7 @@ theorem exists_checkApprox_mem_heredCardLtIn {θ one x : ZFSet.{u}} (hθM : θ �
     rcases ZFSet.mem_insert_iff.mp hz with hzx | hztc
     · exact ZFSet.mem_insert_of_mem _ (subset_tc x (hzx ▸ hwz))
     · exact ZFSet.mem_insert_of_mem _ (isTransitive_tc x z hztc hwz)
-  -- Build `f = { pair z (check one z) | z ∈ D } ∈ M` via Replacement!
+  -- Build `f = { pair z (check one z) | z ∈ D } ∈ M` via Replacement.
   have hCkDef := definable2_check (M := M) honeM
   have hPairDef : Definable2 M (fun z p => p = ZFSet.pair z (check one z)) := by
     have h1 : DefinablePred M (fun ρ =>
@@ -193,7 +189,7 @@ theorem exists_checkApprox_mem_heredCardLtIn {θ one x : ZFSet.{u}} (hθM : θ �
     have hzH : z ∈ heredCardLtIn M θ := heredCardLtIn_isTransitive hθM hθReg.1 D hDH hzD
     exact pair_mem_heredCardLtIn hθM hθReg hWθ hzH
       (check_mem_heredCardLtIn hθM hθReg hWθ hone hzH)
-  -- `|f| ≤ |D| < θ`, so `f ∈ H(θ)`!
+  -- `|f| ≤ |D| < θ`, so `f ∈ H(θ)`.
   obtain ⟨_, κ, hκθ, hDInj⟩ := (mem_heredCardLtIn hθM hθReg.1).mp hDH
   have hfInjD : HasInjectionIn M f D := by
     let g := ZFSet.sep (fun pr => ∃ z ∈ D, ∃ p ∈ f, p = ZFSet.pair z (check one z) ∧

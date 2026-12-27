@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Countable
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Successor cardinals in a model
@@ -82,14 +83,19 @@ theorem isCardinalIn_cardSuccIn {a : ZFSet.{u}} (ha : a ∈ M) :
   exact not_hasInjectionIn_cardSuccIn ha
     (hasInjectionIn_trans hκM hαM ha hinj (hasInjectionIn_of_mem_cardSuccIn ha hα))
 
+/-- An ordinal of the model is below the cardinal successor of `a` if and only if it injects into
+`a`. -/
+theorem mem_cardSuccIn_iff {a α : ZFSet.{u}} (ha : a ∈ M) (hα : α ∈ M) (ho : ZFSet.IsOrdinal α) :
+    α ∈ cardSuccIn M a ↔ HasInjectionIn M α a := by
+  refine ⟨hasInjectionIn_of_mem_cardSuccIn ha, fun h ↦ ?_⟩
+  refine (ho.mem_or_subset (isOrdinal_cardSuccIn ha)).resolve_right fun hs ↦ ?_
+  have hm := cardSuccIn_mem ha
+  exact not_hasInjectionIn_cardSuccIn ha
+    (hasInjectionIn_trans hm hα ha (hasInjectionIn_of_subset hm hs) h)
+
 theorem mem_cardSuccIn_of_isOrdinal {α : ZFSet.{u}} (hαM : α ∈ M) (hαOrd : ZFSet.IsOrdinal α) :
-    α ∈ cardSuccIn M α := by
-  have hκOrd := isOrdinal_cardSuccIn (M := M) hαM
-  rcases ZFSet.IsOrdinal.mem_trichotomous hαOrd hκOrd with h | heq | hgt
-  · exact h
-  · exact (not_hasInjectionIn_cardSuccIn hαM (heq ▸ hasInjectionIn_refl hαM)).elim
-  · exact (not_hasInjectionIn_cardSuccIn hαM
-      (hasInjectionIn_of_subset (cardSuccIn_mem hαM) (hαOrd.isTransitive _ hgt))).elim
+    α ∈ cardSuccIn M α :=
+  (mem_cardSuccIn_iff hαM hαM hαOrd).mpr (hasInjectionIn_refl hαM)
 
 /-- Every infinite cardinal `κ ∈ M` (`ω ⊆ κ`) is a limit ordinal. -/
 theorem isLimitOrdinal_of_isCardinalIn {κ : ZFSet.{u}} (hκM : κ ∈ M)
@@ -109,76 +115,28 @@ theorem isLimitOrdinal_of_isCardinalIn {κ : ZFSet.{u}} (hκM : κ ∈ M)
       rcases ZFSet.mem_insert_iff.mp hxsk with hEq | hlt'
       · exact hEq ▸ ZFSet.mem_insert x x
       · exact hβOrd.isTransitive.mem_trans (ZFSet.mem_insert x x) hlt'
-    -- Injection `insert β β ↪ β`: `β ↦ ∅`, `n ∈ ω ↦ insert n n`, `x ∈ β \ ω ↦ x`!
-    have hTrans := TransitiveModel.trans (M := M)
-    have hNe := TransitiveModel.nonempty (M := M)
-    have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-    let f := ZFSet.sep (fun p => ∃ x ∈ insert β β, ∃ y ∈ β, p = ZFSet.pair x y ∧
-        ((x = β ∧ y = ∅) ∨
-         (x ∈ ZFSet.omega ∧ y = insert x x) ∨
-         (x ∈ β ∧ x ∉ ZFSet.omega ∧ y = x))) (ZFSet.prod (insert β β) β)
-    have hfM : f ∈ M := by
-      have hP : Definable1 M (fun p => ∃ x ∈ insert β β, ∃ y ∈ β, p = ZFSet.pair x y ∧
-          ((x = β ∧ y = ∅) ∨
-           (x ∈ ZFSet.omega ∧ y = insert x x) ∨
-           (x ∈ β ∧ x ∉ ZFSet.omega ∧ y = x))) :=
-        ((Delta0Pred.bex_const hTrans (TransitiveModel.insert_mem hβM hβM)
-          (Delta0Pred.bex_const hTrans hβM
-            ((Delta0Pred.isPair hTrans hNe 1 0 2).and
-              ((((Delta0Pred.eq hNe 2 0).spec hβM).and (Delta0Pred.isEmpty hTrans hNe 0)).or
-                (((Delta0Pred.mem_const hW 1).and (Delta0Pred.isSucc hTrans hNe 1 0)).or
-                  (((Delta0Pred.mem_const hβM 1).and (Delta0Pred.mem_const hW 1).not).and
-                    (Delta0Pred.eq hNe 0 1))))))).toDefinable).of_iff fun _ _ => by
-          simp only [envCons_zero, envCons_succ, and_assoc]
-      exact TransitiveModel.sep_mem_of_definable hP
-        (TransitiveModel.prod_mem (TransitiveModel.insert_mem hβM hβM) hβM)
-    have hmem : ∀ x y, ZFSet.pair x y ∈ f ↔ x ∈ insert β β ∧ y ∈ β ∧
-        ((x = β ∧ y = ∅) ∨
-         (x ∈ ZFSet.omega ∧ y = insert x x) ∨
-         (x ∈ β ∧ x ∉ ZFSet.omega ∧ y = x)) := by
-      intro x y
-      simp only [f, ZFSet.mem_sep, ZFSet.pair_mem_prod]
-      constructor
-      · rintro ⟨⟨hx, hy⟩, x', _, y', _, hp, h⟩
-        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact ⟨hx, hy, h⟩
-      · rintro ⟨hx, hy, h⟩; exact ⟨⟨hx, hy⟩, x, hx, y, hy, rfl, h⟩
-    have hβnw : β ∉ ZFSet.omega := fun h => ZFSet.mem_irrefl β (hWsub h)
-    have h0β : (∅ : ZFSet.{u}) ∈ β := hWsub ZFSet.omega_zero
-    have hinj : IsInjection (insert β β) β f := by
-      refine ⟨⟨ZFSet.sep_subset, fun x hx => ?_⟩, fun x₁ _ x₂ _ y _ h₁ h₂ => ?_⟩
-      · rcases ZFSet.mem_insert_iff.mp hx with rfl | hxβ
-        · refine ⟨∅, (hmem _ _).mpr ⟨hx, h0β, Or.inl ⟨rfl, rfl⟩⟩, fun y hy => ?_⟩
-          obtain ⟨_, _, ⟨_, rfl⟩ | ⟨hw, _⟩ | ⟨hself, _, _⟩⟩ := (hmem _ _).mp hy
-          · rfl
-          · exact (hβnw hw).elim
-          · exact (ZFSet.mem_irrefl _ hself).elim
-        · by_cases hxw : x ∈ ZFSet.omega
-          · refine ⟨insert x x, (hmem _ _).mpr ⟨hx, hWsub (ZFSet.omega_succ hxw),
-              Or.inr (Or.inl ⟨hxw, rfl⟩)⟩, fun y hy => ?_⟩
-            obtain ⟨_, _, ⟨rfl, _⟩ | ⟨_, rfl⟩ | ⟨_, hnw, _⟩⟩ := (hmem _ _).mp hy
-            · exact (ZFSet.mem_irrefl _ hxβ).elim
-            · rfl
-            · exact (hnw hxw).elim
-          · refine ⟨x, (hmem _ _).mpr ⟨hx, hxβ, Or.inr (Or.inr ⟨hxβ, hxw, rfl⟩)⟩, fun y hy => ?_⟩
-            obtain ⟨_, _, ⟨rfl, _⟩ | ⟨hw, _⟩ | ⟨_, _, rfl⟩⟩ := (hmem _ _).mp hy
-            · exact (ZFSet.mem_irrefl _ hxβ).elim
-            · exact (hxw hw).elim
-            · rfl
-      · obtain ⟨_, _, ⟨rfl, rfl⟩ | ⟨hw₁, rfl⟩ | ⟨hβ₁, hnw₁, rfl⟩⟩ := (hmem _ _).mp h₁ <;>
-          obtain ⟨_, _, ⟨rfl, hy₂⟩ | ⟨hw₂, hy₂⟩ | ⟨hβ₂, hnw₂, hy₂⟩⟩ := (hmem _ _).mp h₂
-        · rfl
-        · exact (ZFSet.notMem_empty _ (hy₂ ▸ ZFSet.mem_insert x₂ x₂)).elim
-        · exact (hnw₂ (hy₂ ▸ ZFSet.omega_zero)).elim
-        · exact (ZFSet.notMem_empty _ (hy₂.symm ▸ ZFSet.mem_insert x₁ x₁)).elim
-        · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hw₁
-          obtain ⟨n, rfl⟩ := mem_omega_iff.mp hw₂
-          have := zfNat_injective (show zfNat (m + 1) = zfNat (n + 1) from hy₂)
-          exact congrArg zfNat (Nat.succ.inj this)
-        · exact (hnw₂ (hy₂ ▸ ZFSet.omega_succ hw₁)).elim
-        · exact (hnw₁ (hy₂.symm ▸ ZFSet.omega_zero)).elim
-        · exact (hnw₁ (hy₂.symm ▸ ZFSet.omega_succ hw₂)).elim
-        · exact hy₂
-    exact hκ.2 β hβ (heq ▸ ⟨f, hfM, hinj⟩)
+    -- shift `ω` by one: `β ↦ 0`, `n ↦ n + 1` for `n ∈ ω`, and `x ↦ x` for the other `x ∈ β`
+    refine hκ.2 β hβ (heq ▸ hasInjectionIn_of_selector (P := fun x y ↦ (x = β ∧ y = ∅) ∨
+      (x ∈ ZFSet.omega ∧ y = insert x x) ∨ (x ∈ β ∧ x ∉ ZFSet.omega ∧ y = x))
+      (TransitiveModel.insert_mem hβM hβM) hβM ?_ (fun x hx ↦ ?_) ?_)
+    · have h0 := TransitiveModel.empty_mem M
+      zfdef
+    · rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
+      · exact ⟨∅, hWsub ZFSet.omega_zero, .inl ⟨rfl, rfl⟩⟩
+      · by_cases h : x ∈ ZFSet.omega
+        exacts [⟨_, hWsub (ZFSet.omega_succ h), .inr (.inl ⟨h, rfl⟩)⟩,
+          ⟨x, hx, .inr (.inr ⟨hx, h, rfl⟩)⟩]
+    · rintro x - x' - y - (⟨rfl, rfl⟩ | ⟨hx, rfl⟩ | ⟨-, hx, rfl⟩)
+        (⟨rfl, h⟩ | ⟨hx', h⟩ | ⟨-, hx', h⟩)
+      · rfl
+      · exact (ZFSet.notMem_empty _ (h ▸ ZFSet.mem_insert x' x')).elim
+      · exact (hx' (h ▸ ZFSet.omega_zero)).elim
+      · exact (ZFSet.notMem_empty _ (h ▸ ZFSet.mem_insert x x)).elim
+      · exact insert_self_inj h
+      · exact (hx' (h ▸ ZFSet.omega_succ hx)).elim
+      · exact (hx (h ▸ ZFSet.omega_zero)).elim
+      · exact (hx (h ▸ ZFSet.omega_succ hx')).elim
+      · exact h
   · exfalso
     rcases ZFSet.mem_insert_iff.mp hgt with rfl | hκβ
     · exact ZFSet.mem_irrefl _ hβ
@@ -195,5 +153,42 @@ theorem eq_cardSuccIn_of_char {a κ : ZFSet.{u}} (ha : a ∈ M) (hκOrd : ZFSet.
   · exact (hno (hasInjectionIn_of_mem_cardSuccIn ha hlt)).elim
   · exact heq
   · exact (not_hasInjectionIn_cardSuccIn ha (hmem _ hgt)).elim
+
+/-- If `a` injects into `b`, then the cardinal successor of `a` is at most that of `b`. -/
+theorem cardSuccIn_subset_of_hasInjectionIn {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
+    (h : HasInjectionIn M a b) : cardSuccIn M a ⊆ cardSuccIn M b := fun α hα ↦ by
+  have hαM := TransitiveModel.trans (cardSuccIn_mem ha) hα
+  exact (mem_cardSuccIn_iff hb hαM ((isOrdinal_cardSuccIn ha).mem hα)).mpr
+    (hasInjectionIn_trans hαM ha hb (hasInjectionIn_of_mem_cardSuccIn ha hα) h)
+
+/-- A cardinal which is less than the cardinal successor of the ordinal `a` is at most `a`. -/
+theorem IsCardinalIn.subset_of_mem_cardSuccIn {a κ : ZFSet.{u}} (hκ : IsCardinalIn M κ) (ha : a ∈ M)
+    (hao : ZFSet.IsOrdinal a) (h : κ ∈ cardSuccIn M a) : κ ⊆ a := by
+  rcases hκ.1.mem_trichotomous hao with h' | rfl | h'
+  exacts [hao.isTransitive _ h', subset_rfl,
+    (hκ.2 a h' (hasInjectionIn_of_mem_cardSuccIn ha h)).elim]
+
+/-- The cardinal successor of a member of a cardinal is at most this cardinal. -/
+theorem IsCardinalIn.cardSuccIn_subset {a κ : ZFSet.{u}} (hκ : IsCardinalIn M κ) (hκM : κ ∈ M)
+    (h : a ∈ κ) : cardSuccIn M a ⊆ κ := by
+  have ha := TransitiveModel.trans hκM h
+  rcases (isOrdinal_cardSuccIn ha).mem_trichotomous hκ.1 with h' | h' | h'
+  exacts [hκ.1.isTransitive _ h', h' ▸ subset_rfl,
+    (hκ.2 a h (hasInjectionIn_of_mem_cardSuccIn ha h')).elim]
+
+/-- The cardinal successor in a larger model is at least the one in the smaller model. -/
+theorem cardSuccIn_subset_of_subset {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M ⊆ N)
+    {κ : ZFSet.{u}} (hκ : κ ∈ M) : cardSuccIn M κ ⊆ cardSuccIn N κ := fun α hα ↦ by
+  have hαM := TransitiveModel.trans (cardSuccIn_mem hκ) hα
+  exact (mem_cardSuccIn_iff (hMN hκ) (hMN hαM) ((isOrdinal_cardSuccIn hκ).mem hα)).mpr
+    ((hasInjectionIn_of_mem_cardSuccIn hκ hα).mono hMN)
+
+/-- Let `M ⊆ N`. If the cardinal successor of `a` in `M` does not inject into `a` in `N`, then it is
+the cardinal successor of `a` in `N`. -/
+theorem cardSuccIn_eq_of_subset {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M ⊆ N)
+    {a : ZFSet.{u}} (ha : a ∈ M) (h : ¬ HasInjectionIn N (cardSuccIn M a) a) :
+    cardSuccIn N a = cardSuccIn M a :=
+  (eq_cardSuccIn_of_char (hMN ha) (isOrdinal_cardSuccIn ha) h fun _ hα ↦
+    (hasInjectionIn_of_mem_cardSuccIn ha hα).mono hMN).symm
 
 end TopologyByExample.Forcing

@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Square.ChainStep
-import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 import TopologyByExample.Forcing.Cardinals.CountableSubsets
 import TopologyByExample.Forcing.Cohen.Inclusion
 import TopologyByExample.Forcing.MartinAxiom.Statement

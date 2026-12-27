@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OpenColouringRow.ColouringTraces
 public import TopologyByExample.Forcing.ProperForcingAxiom.Statement
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.HechlerSouslin.Trees
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 
@@ -30,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.KeptPair
 
-open TransitiveModel CoherentTree CccPrecaliber
+open TransitiveModel CoherentTree CccPrecaliber HechlerSouslin
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {X D : ZFSet.{u}}
 

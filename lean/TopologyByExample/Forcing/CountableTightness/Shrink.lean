@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
-public import TopologyByExample.Forcing.CountableTightness.Tame
+public import TopologyByExample.Forcing.Combinatorics.InfiniteSets
 public import TopologyByExample.Forcing.CountableTightness.Dense
+public import TopologyByExample.Forcing.CountableTightness.Tame
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.TreePoset.Params
@@ -34,9 +35,6 @@ open TransitiveModel TreePoset PPointLimit PartitionTight
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {X U A : ZFSet.{u}}
 variable {K b d e i o p s t v w x y z β γ θ : ZFSet.{u}}
-
-theorem isInfinite_omega : IsInfiniteSubOmega ZFSet.omega.{u} :=
-  ⟨fun _ h ↦ h, fun _ hn ↦ ⟨_, ZFSet.omega_succ hn, ZFSet.mem_insert _ _⟩⟩
 
 /-- A constant function. -/
 theorem isFunc_const {B C c : ZFSet.{u}} (hc : c ∈ C) :

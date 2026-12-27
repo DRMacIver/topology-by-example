@@ -151,16 +151,6 @@ theorem subCheckPool_mem {M : Set ZFSet.{u}} [TransitiveModel M]
   TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem
     (dom_mem (check_mem poset.one_mem hAM)) poset.P_mem)
 
-theorem mem_dom_check_iff {one A π : ZFSet.{u}} :
-    π ∈ dom (check one A) ↔ ∃ a ∈ A, π = check one a := by
-  rw [mem_dom]
-  constructor
-  · rintro ⟨p, hp⟩
-    obtain ⟨a, ha, hEq⟩ := mem_check.mp hp
-    exact ⟨a, ha, (ZFSet.pair_inj.mp hEq).1⟩
-  · rintro ⟨a, ha, rfl⟩
-    exact ⟨one, mem_check.mpr ⟨a, ha, rfl⟩⟩
-
 theorem isName_of_mem_subCheckPool {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {A τ : ZFSet.{u}} (hAM : A ∈ M) (hτ : τ ∈ subCheckPool poset A) :
     IsName poset.P τ := by
@@ -214,21 +204,5 @@ theorem exists_subCheckPool_eq (M : CTM.{u}) (P : ForcingPoset M.carrier) {A r �
   refine ⟨τ, hτ, (forcesEq_iff_forall_generic M P hr (TransitiveModel.trans
     (subCheckPool_mem P hA) hτ) hσ (isName_of_mem_subCheckPool P hA hτ) hσn).mpr fun G hG hrG ↦ ?_⟩
   exact ZFSet.ext fun x ↦ (h G hG x).trans (and_iff_right_of_imp (hs G hG hrG ·))
-
-/-- Definability of "`x ∈ X` and `p` forces `x̌ ∈ τ`". -/
-theorem definable3_forcesMem_check (M : CTM.{u}) (P : ForcingPoset M.carrier)
-    {X : ZFSet.{u}} (hXM : X ∈ M.carrier) :
-    Definable3 M.carrier (fun p τ x => x ∈ X ∧ ForcesMem P p (check P.one x) τ) := by
-  have : TransitiveModel M.carrier := M.model
-  have hTrans := TransitiveModel.trans (M := M.carrier)
-  refine ((Delta0Pred.mem_const hXM 2).toDefinable.and
-    (DefinablePred.bex_const hTrans (dom_mem (check_mem P.one_mem hXM))
-      (((definable2_check P.one_mem).reindex (fun | 0 => 3 | 1 => 0 | n => n)).and
-        ((definable3_forcesMem P).reindex (fun | 0 => 1 | 1 => 0 | 2 => 2 | n => n))))).of_iff
-    fun ρ _ => ?_
-  simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  refine and_congr_right fun hxX => ?_
-  exact ⟨fun ⟨_, _, hEq, hF⟩ => hEq ▸ hF,
-    fun hF => ⟨check P.one (ρ 2), mem_dom_check_iff.mpr ⟨ρ 2, hxX, rfl⟩, rfl, hF⟩⟩
 
 end TopologyByExample.Forcing

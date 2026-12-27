@@ -69,7 +69,7 @@ theorem states_mem (F : Frame V S X B) (hs : Stored V S B) (hP : Positive S B P 
       (∀ g ∈ C, g ∈ B ∧ Scheme S B P (row g)) ∧
       Capture.Comparable (fun b g ↦ Stronger S b g Y) C ∧ C ≠ ∅ := by
     unfold IsCountableIn Capture.Comparable
-    zfdef [hg, hr, PartitionForcing.definable_hasInjectionIn (V := V)]
+    zfdef [hg, hr, definable_hasInjectionIn (V := V)]
   refine sep_mem_of_definable (hd.of_iff fun _ _ ↦ and_congr_right fun _ ↦ ?_)
     (powersetIn_mem hs.tests)
   refine ⟨fun ⟨hv, hc, he⟩ ↦ ⟨fun _ h ↦ (hv _ h).1, fun _ h ↦ (hv _ h).2, hc,

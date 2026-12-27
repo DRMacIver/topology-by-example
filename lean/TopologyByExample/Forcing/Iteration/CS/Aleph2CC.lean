@@ -424,7 +424,7 @@ theorem csIter_pic_iso_step {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carri
             (hTrans Qδ.B_mem hhaB)) Qδ.Q_le_mem (isName_opairName Pδ.one_mem_P (Qδ.B_names _ hwB)
             (Qδ.B_names _ hhaB)) Qδ.Q_le_name).mpr ⟨restrict w δ, hwδK', hLeWha⟩
         exact hK.upward hwK haP hwLeA
-    -- Step 2: `restrict r γ` is `(N₂, P_γ)`-generic!
+    -- Step 2: `restrict r γ` is `(N₂, P_γ)`-generic.
     have hrγGen₂ : IsNGenericIn M.carrier (csIterPoset M spec hγIn) N₂ (restrict r γ) := by
       refine ⟨hrγGen₁.1, fun D hDN₂ hDSub hDDense w hwr => ?_⟩
       obtain ⟨D', hD'N₁, hD'Eq⟩ := hIso.1.2.2 D hDN₂
@@ -455,7 +455,7 @@ theorem csIter_pic_iso_step {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carri
       have hhaD : apply h a ∈ D := hhD' ▸ (hIso.2 a haN₁ D' hD'N₁).mp haD'
       obtain ⟨v, hvK, hvw, hvha⟩ := hK.directed hwK hhaK
       exact ⟨apply h a, ZFSet.mem_inter.mpr ⟨hhaD, hAppMem a haN₁⟩, v, hK.subset hvK, hvw, hvha⟩
-    -- Step 3: `CSIterStageIsoFixed` gives `val K (apply h τ) = val K τ`!
+    -- Step 3: `CSIterStageIsoFixed` gives `val K (apply h τ) = val K τ`.
     refine ⟨hrγGen₂, fun K hK hrγK => ⟨hAgree K hK hrγK, fun τ hτN₁ hτName hτQP =>
       hIsoFixed γ hγ2 K hK θ N₁ N₂ h hθM hθReg hWθ hPowγH hEl₁ hEl₂ hIso hFix hPγN₁ hLeγN₁
         hPγFix hLeγFix ⟨restrict r γ, hrγK, hrγGen₁, hrγGen₂⟩
@@ -524,7 +524,7 @@ theorem csIter_hasAleph2CC_of_ch {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.
   have hLe2N₂ : P2.le ∈ N₂ := hS₀N₂ (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _))
   have heN₂ : e ∈ N₂ := hS₀N₂ (ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _
     (ZFSet.mem_pair.mpr (Or.inl rfl))))
-  -- `p₁ := apply e i ∈ N₁`, `p₂ := apply e j ∈ N₂`, `apply h p₁ = p₂`!
+  -- `p₁ := apply e i ∈ N₁`, `p₂ := apply e j ∈ N₂`, `apply h p₁ = p₂`.
   let p₁ := apply e i; let p₂ := apply e j
   have hp₁A : p₁ ∈ A := apply_mem_codomain heInj.1 hi2
   have hp₂A : p₂ ∈ A := apply_mem_codomain heInj.1 hj2
@@ -541,7 +541,7 @@ theorem csIter_hasAleph2CC_of_ch {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.
       rwa [hhi, hFix e heN₁ heN₂] at this
     exact (isFunction_of_isFunc heInj.1).2 j (apply h p₁) p₂ hIn
       (pair_apply_mem (isFunction_of_isFunc heInj.1) (dom_eq_of_isFunc heInj.1 ▸ hj2))
-  -- Pick `(N₁, P_i)`-generic `r ≤_i restrict p₁ i` using `csIter_isProper_of_shelahIH`!
+  -- Pick `(N₁, P_i)`-generic `r ≤_i restrict p₁ i` using `csIter_isProper_of_shelahIH`.
   have hiIn : i ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) := ZFSet.mem_insert_of_mem _ hi2
   let Pi := csIterPoset M spec hiIn
   obtain ⟨hPiN₁, hLeiN₁, hPowiH⟩ := csIter_reflect_stage spec hθM hθReg h2In hPow2H hEl₁ hP2N₁
@@ -556,7 +556,7 @@ theorem csIter_hasAleph2CC_of_ch {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.
   have hPic := fun {γ : ZFSet.{u}} (hγN₁ : γ ∈ N₁) (hγi : γ ∈ i) =>
     csIter_pic_iso_step spec hIsoFixed hθM hθReg hWθ hPow2H hEl₁ hEl₂ hIso hFix hInitEq
       hP2N₁ hLe2N₁ hP2N₂ hLe2N₂ hi2 hj2 hij hiN₁ hrGen hγN₁ hγi
-  -- Show `r ≤_i restrict p₂ i`!
+  -- Show `r ≤_i restrict p₂ i`.
   have hp₂iP : restrict p₂ i ∈ Pi.P := csIterP_restrict_mem spec (isOrdinal_aleph2In.mem hi2)
     (hTrans h2M hi2) h2M hp₂P
   have hDom2Sub1 : dom (restrict p₂ i) ⊆ dom (restrict p₁ i) := fun γ hγ => by
@@ -638,7 +638,7 @@ theorem csIter_hasAleph2CC_of_ch {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.
     exact (truth_mem hK (opairName_mem Pγ.one_mem (hTrans Qγ.B_mem hrB) (hTrans Qγ.B_mem hp₁B))
       Qγ.Q_le_mem (isName_opairName Pγ.one_mem_P (Qγ.B_names _ hrB) (Qγ.B_names _ hp₁B))
       Qγ.Q_le_name).mpr ⟨restrict r γ, hrγK, hLe1⟩
-  -- `dom p₁` and `dom p₂` are disjoint above `i`!
+  -- `dom p₁` and `dom p₂` are disjoint above `i`.
   have hDisj : ∀ γ ∈ dom p₁, γ ∈ dom p₂ → γ ∈ i := fun γ hγ1 hγ2 => by
     have hp₁S := (mem_csIterP spec h2In).mp hp₁P
     have hp₂S := (mem_csIterP spec h2In).mp hp₂P

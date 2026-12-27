@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 public import TopologyByExample.Forcing.OstaszewskiModels.Width
 import TopologyByExample.Forcing.CoherentTree.Skeleton
 import TopologyByExample.Forcing.Definability.Choice
@@ -127,7 +126,7 @@ private theorem chain_bounded (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) {
     rcases hc _ (hCA hsC) _ hs with h | h
     exacts [eq_of_dom hT (hfa hsd) (hAT hs) h (hd hsd),
       (eq_of_dom hT (hAT hs) (hfa hsd) h (hd hsd).symm).symm]
-  obtain ⟨α, hα, h⟩ := exists_countable_bound (N := N) hC hCc (R := fun γ β ↦
+  obtain ⟨α, hα, h⟩ := exists_countable_bound (M := N) hC hCc (R := fun γ β ↦
     ∃ s ∈ T, ZFSet.pair γ s ∈ f ∧ R s β) (by
       have hR' : DefinablePred N fun ρ ↦ R (ρ 0) (ρ 2) :=
         (hR.reindex (fun | 0 => 0 | _ => 2)).of_iff fun _ _ ↦ Iff.rfl
@@ -287,7 +286,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
       have hj := zfNat_mem_omega.{u} j
       have hjN := TransitiveModel.trans hw hj
       have hsβ := succ_mem_aleph1 hβ
-      obtain ⟨α, hα, h⟩ := exists_countable_bound (N := N) (TransitiveModel.trans hW hsβ)
+      obtain ⟨α, hα, h⟩ := exists_countable_bound (M := N) (TransitiveModel.trans hW hsβ)
         (isCountableIn_of_mem_aleph1In hsβ) (R := fun x γ ↦ ∀ t ∈ T,
           ZFSet.pair (ZFSet.pair (zfNat.{u} j) t) x ∈ ι → Lev t γ) (by
             unfold Definable2 Lev; zfdef) fun x hx ↦ by
@@ -326,7 +325,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
         ((hAti h₁ h₁').1.trans (hAti (hc j') h₂').1.symm))
   · -- antichains
     intro X hX hXW hXS hXa
-    obtain ⟨α, hα, h⟩ := exists_countable_bound (N := N) hw isCountableIn_omega
+    obtain ⟨α, hα, h⟩ := exists_countable_bound (M := N) hw isCountableIn_omega
       (R := fun i β ↦ ∀ s ∈ T, ∀ x ∈ X, ZFSet.pair (ZFSet.pair i s) x ∈ ι → x ∈ β) (by
         unfold Definable2; zfdef) fun i hi ↦ by
         have hiN := TransitiveModel.trans hw hi
@@ -336,7 +335,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
           obtain ⟨-, x, hx, h₁⟩ := ZFSet.mem_sep.mp hs
           obtain ⟨-, x', hx', h₂⟩ := ZFSet.mem_sep.mp hs'
           exact hXa x hx x' hx' (hSm.mpr ⟨i, s, s', h₁, h₂, hss, fun h ↦ hne (hss.antisymm h)⟩)
-        obtain ⟨β, hβ, hb⟩ := exists_countable_bound (N := N) hA hAc
+        obtain ⟨β, hβ, hb⟩ := exists_countable_bound (M := N) hA hAc
           (R := fun s x ↦ ZFSet.pair (ZFSet.pair i s) x ∈ ι) (by
             unfold Definable2; zfdef) fun s hs ↦ hAt hi (ZFSet.sep_subset hs)
         refine ⟨β, hβ, fun s hs x hx h ↦ ?_⟩

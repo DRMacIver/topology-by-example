@@ -99,7 +99,7 @@ private theorem nextSet_mem : nextSet ∈ M := by
 
 private theorem largeSet_mem : largeSet M ∈ M := by
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
-  have hi := PartitionForcing.definable_hasInjectionIn (V := M)
+  have hi := definable_hasInjectionIn (V := M)
   have hS := powersetIn_mem hB
   refine pairSep_mem ?_ omega_mem (prod_mem omega_mem hS)
   zfdef [hi]

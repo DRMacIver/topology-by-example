@@ -160,7 +160,7 @@ theorem splittingDiamondIn_iteration (hG : IsGeneric (full S) G) (hAll : AllPic 
   obtain ⟨g, hg, hgc, h⟩ := exists_splitting hI isLimitOrdinal_aleph2In.2.2 hproper hS hB hBc hSh
     hΦM he hei hα heα hG hread hsplit hCα
   refine ⟨g, hg, hgc, fun A hA hAW E hE hEc ↦ ?_⟩
-  unfold IsClubIn at hEc
+  unfold IsClubIn IsClubInAt at hEc
   rw [h1] at hEc
   obtain ⟨δ, hδ, hs⟩ := h A hA hAW E hE hEc
   have hch {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : ChosenAt Φ (C ∩ Z) A δ n ↔

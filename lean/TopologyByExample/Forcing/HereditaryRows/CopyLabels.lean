@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.HereditaryRows.FreeCopy
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 import TopologyByExample.Forcing.HereditaryRows.LimitBelow
-import TopologyByExample.Forcing.QSetIteration.Preserve
 
 /-!
 # Finite free sets keep catching with labels
@@ -40,12 +39,7 @@ is one which forces that the named set is caught, or that its indices are bounde
 @[expose] def KeepsLabels (N : Set ZFSet.{u}) (W Z F R r E : ZFSet.{u}) : Prop :=
   ∀ T ∈ N, (∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T) →
     ∀ η ∈ W, ∃ q ∈ W, ZFSet.pair q η ∈ R ∧
-      ((∃ η ∈ W, ∃ y ∈ Z, ZFSet.pair q (ZFSet.pair η y) ∈ T ∧ ∃ e ∈ E, ∀ O ∈ F,
-        (∀ n ∈ O, n ∉ y) → ∀ i ∈ e, ∀ q' ∈ W, ZFSet.pair q' q ∈ R → ∃ ρ ∈ W, ZFSet.pair ρ q' ∈ R ∧
-          ∃ ξ ∈ W, ∃ y' ∈ Z, ZFSet.pair ρ (ZFSet.pair ξ y') ∈ T ∧ ZFSet.pair ξ i ∈ r ∧
-            ∀ n ∈ O, n ∉ y') ∨
-      ∃ γ ∈ W, ∀ ζ ∈ W, ZFSet.pair ζ q ∈ R → ∀ ξ ∈ W, ∀ y ∈ Z,
-        ZFSet.pair ζ (ZFSet.pair ξ y) ∈ T → γ ∉ ξ)
+      (LabelCoversAt W W Z F r E R T q ∨ LabelBoundsAt W W Z R T q)
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {W Z F I r E R c : ZFSet.{u}}
 
@@ -56,7 +50,7 @@ theorem Clustered.keepsLabels (hcol : Clustered N W R c) (hW : W = aleph1In N) (
     (htr : ∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R)
     (hs : Spined N W I r E) (h : CatchesLabelled W Z F r E N) : KeepsLabels N W Z F R r E :=
   fun _ hT hTd _ hη ↦
-    hcol.exists_covers_or_bounds hW hZ hr hR hT hc hFb hFs hrefl htr hTd hs h hη
+    hcol.exists_covers_or_bounds (hW ▸ aleph1In_mem) hW hZ hr hR hT hc hFb hFs hrefl htr hTd hs h hη
 
 /-- Relations with a linked colouring keep the property. -/
 theorem Linked.keepsLabels {d : EscapeData.{u}} {j l : ZFSet.{u}} (hL : Linked d R c l)
@@ -246,43 +240,15 @@ theorem catchesLabelled_extend_kept (hZ : Z ∈ M.carrier) (hF : F ∈ M.carrier
     (h : CatchesLabelled (aleph1In M.carrier) Z F r E M.carrier) (α : ZFSet.{u}) :
     ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G,
       CatchesLabelled (aleph1In M.carrier) Z F r E (M.extend _ hG).carrier := by
-  induction α using ZFSet.inductionOn with | _ α ih
-  intro hα G hG
-  have hW1 := aleph1In_mem (M := M.carrier)
-  have hIF' := prod_mem hI hF
-  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  -- No new subsets of `I × F` since an earlier stage.
-  have hnn (β : ZFSet.{u}) (hβ : β ∈ α)
-      (hK : IsGeneric (B.poset (B.index_of_mem hα hβ)) (B.res G β))
-      (hn : ∀ C ∈ (M.extend _ hG).carrier, C ⊆ ZFSet.prod I F → C ∈ (M.extend _ hK).carrier) :
-      CatchesLabelled (aleph1In M.carrier) Z F r E (M.extend _ hG).carrier := by
-    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    exact (ih β hβ _ _ hK).of_no_new (fsIter_extend_subset B.mem B.func hα (B.index_of_mem hα hβ)
-      (B.subset_of_mem hα hβ) hK hG rfl) (hMK hW1) (hMK hZ) (hMK hF) (hMK hI) (hMK hr)
-        (hMK hE) hEI hn
-  rcases B.index_cases hα with rfl | ⟨β, hβ, rfl⟩ | ⟨h0, hlim⟩
-  · exact h.of_no_new hMG hW1 hZ hF hI hr hE hEI fun C hC hCI ↦ no_new_zero hG hIF' hC hCI
-  · have hK := res_generic hα (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
-    have hm := ZFSet.mem_insert β β
-    by_cases hgood : B.Good β
-    · have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      rcases hB β hβ hgood _ hK with hS | hS
-      · exact catchesLabelled_succ hZ hF hβ hgood hG hK (hMK hr) (hMK hE)
-          (hS (ih β hm (B.index_lt hβ) _ hK))
-      · exact hnn β hm hK fun C hC hCI ↦ no_new_settles hβ hgood hG hK hIF' hS hC hCI
-    · exact hnn β hm hK fun C hC hCI ↦ no_new_bad hβ hgood hG hK hIF' hC hCI
-  · by_cases hno : ∀ K ∈ M.carrier, IsCountableIn M.carrier K → K ⊆ α → ∃ γ ∈ α, K ⊆ γ
-    · intro Y hY hYs hu
-      obtain ⟨β, hβ, hK, hC⟩ := no_new_limit hα h0 hlim omega_mem (fun _ h ↦ h) hno hG hIF' hIF
-        (code_mem (hMG hW1) (hMG hZ) (hMG hF) (hMG hI) (hMG hr) hY) fun z hz ↦ by
-          obtain ⟨i, hi, O, hO, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-          exact ZFSet.pair_mem_prod.mpr ⟨hi, hO⟩
-      have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      exact (ih β hβ _ _ hK).of_code (hMK hW1) (hMK hZ) (hMK hF) (hMK hI) (hMK hr) (hMK hE) hEI
-        hC hYs hu
-    · push Not at hno
-      obtain ⟨K, hK, hKc, hKα, hcof⟩ := hno
-      exact catchesLabelled_limit hZ hα h0 hlim hK hKc hKα hcof hG fun β hβ hK ↦ ih β hβ _ _ hK
+  refine fun hα G hG ↦ catchesLabelled_extend_of_succ (ι := Unit) hZ hF hI hIF (fun _ ↦ hr)
+    (fun _ ↦ hE) (fun _ ↦ hEI) (fun _ ↦ h) (fun β hβ hgood ih G hG _ ↦ ?_) α hα G hG ()
+  have hK := res_generic (B.index_succ hβ) (B.index_lt hβ)
+    (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
+  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  have hβc := ih β (fun _ h ↦ h) (B.index_lt hβ) _ hK ()
+  exact (hB β hβ hgood _ hK).elim
+    (fun hS ↦ catchesLabelled_succ hZ hF hβ hgood hG hK (hMK hr) (hMK hE) (hS hβc))
+    fun hS ↦ catchesLabelled_succ_of_settles hZ hF hI hEI hβ hgood hG hK (hMK hr) (hMK hE) hS hβc
 
 end Book
 

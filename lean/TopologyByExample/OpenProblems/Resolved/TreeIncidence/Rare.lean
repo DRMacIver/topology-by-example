@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Read
 public import TopologyByExample.OpenProblems.Resolved.TreeIncidence.Syntax
+import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 
 /-!
 # Countable exceptional sets in an internal Δ-system

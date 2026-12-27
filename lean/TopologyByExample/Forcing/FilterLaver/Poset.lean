@@ -99,7 +99,7 @@ theorem exists_isCopy (hCH : CHIn N) (ho : o ∈ N) (hv : v ∈ N) (hne : ∃ a,
 theorem isSigmaCentredIn_of_copy {R O e : ZFSet.{u}} (h : IsCopy (null N o v) R O e)
     (hs : IsSequentialIn N o v) (ho : o ∈ N) (hv : v ∈ N) (hne : ∃ a, a ∈ o)
     {P : ForcingPoset N} (hP : P.P = O) (hR : P.le = R) (he : e ∈ N) : IsSigmaCentredIn N P :=
-  Tower.isSigmaCentredIn_of_copy h (null_mem ho hv) (empty_null hne)
+  h.isSigmaCentredIn_of_union (null_mem ho hv) (empty_null hne)
     (fun _ hφ _ hψ ↦ union_null hs hφ hψ) hP hR he
 
 end FilterLaver

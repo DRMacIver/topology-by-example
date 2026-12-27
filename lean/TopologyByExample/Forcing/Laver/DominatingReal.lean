@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.PowersUnderCH
-public import TopologyByExample.Forcing.Cardinals.SmallSubsets
 public import TopologyByExample.Forcing.Combinatorics.ClosingChain
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Definability.PureToDefinable
@@ -48,8 +46,6 @@ import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Iteration.SequenceIterands
 import TopologyByExample.Forcing.MartinAxiom.Hechler
 import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-import TopologyByExample.Forcing.MartinAxiom.Towers
-import TopologyByExample.Forcing.MartinAxiom.Unions
 
 /-!
 # The Laver real dominates the ground model

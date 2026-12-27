@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Forces.Formula
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 public import TopologyByExample.Forcing.Names.Pools
-public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 public import TopologyByExample.Forcing.Proper.ClubWitness
 public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
 public import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
@@ -19,7 +18,6 @@ import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Cardinals.SplittingTower
 import TopologyByExample.Forcing.Cardinals.UnderCH
 import TopologyByExample.Forcing.Cohen.SplittingNumber
-import TopologyByExample.Forcing.MartinAxiom.Definitions
 import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 import TopologyByExample.Forcing.OpenColouring.Statement
@@ -50,14 +48,6 @@ section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-theorem isOrdinal_succ {α : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) :
-    ZFSet.IsOrdinal (insert α α) := by
-  rw [ZFSet.isOrdinal_iff_forall_mem_isOrdinal]
-  refine ⟨fun u hu v hv => ZFSet.mem_insert_iff.mpr (Or.inr
-    ((ZFSet.mem_insert_iff.mp hu).elim (fun h => h ▸ hv)
-      (fun h => hα.isTransitive.mem_trans hv h))),
-    fun u hu => (ZFSet.mem_insert_iff.mp hu).elim (fun h => h ▸ hα) (fun h => hα.mem h)⟩
-
 /-- For an uncountable cardinal `κ` in `M`, `κ.rank` is closed under `+ 1`. -/
 private theorem rank_add_one_lt_of_isCardinalIn {κ : ZFSet.{u}} (hκM : κ ∈ M)
     (hWκ : ZFSet.omega.{u} ∈ κ) (hκCard : IsCardinalIn M κ) {r : Ordinal.{u}}
@@ -66,7 +56,7 @@ private theorem rank_add_one_lt_of_isCardinalIn {κ : ZFSet.{u}} (hκM : κ ∈ 
     refine ⟨hκCard.1, fun h => ZFSet.notMem_empty _ (h ▸ hWκ), fun α hα => ?_⟩
     have hαM := TransitiveModel.trans hκM hα
     have hαOrd := hκCard.1.mem hα
-    have hSuccOrd : ZFSet.IsOrdinal (insert α α) := isOrdinal_succ hαOrd
+    have hSuccOrd : ZFSet.IsOrdinal (insert α α) := ZFSet.isOrdinal_succ hαOrd
     rcases ZFSet.IsOrdinal.mem_trichotomous hSuccOrd hκCard.1 with hlt | hEq | hgt
     · exact hlt
     · exfalso
@@ -353,7 +343,7 @@ theorem mem_vStageIn_of_subset_and_small {κ y : ZFSet.{u}} (hκM : κ ∈ M)
         z ∈ vStageIn M (insert γ γ) := fun γ hγκ => by
       have hγM := hTrans hκM hγκ
       have hγOrd := hκReg.1.1.mem hγκ
-      have hSuccOrd : ZFSet.IsOrdinal (insert γ γ) := isOrdinal_succ hγOrd
+      have hSuccOrd : ZFSet.IsOrdinal (insert γ γ) := ZFSet.isOrdinal_succ hγOrd
       have hSuccM := TransitiveModel.insert_mem hγM hγM
       have hSuccRk : (insert γ γ).rank = γ.rank + 1 := by
         apply le_antisymm
@@ -387,7 +377,8 @@ theorem mem_vStageIn_of_subset_and_small {κ y : ZFSet.{u}} (hκM : κ ∈ M)
     have hαOrd : ZFSet.IsOrdinal α := hκReg.1.1.mem hακ
     have hαM : α ∈ M := hTrans hκM hακ
     have hzIn : z ∈ vStageIn M (insert α α) := by
-      refine (mem_vStageIn_iff (TransitiveModel.insert_mem hαM hαM) (isOrdinal_succ hαOrd)).mpr
+      refine (mem_vStageIn_iff (TransitiveModel.insert_mem hαM hαM)
+        (ZFSet.isOrdinal_succ hαOrd)).mpr
         ⟨hzM, ?_⟩
       calc z.rank = α.rank := (Ordinal.rank_toZFSet z.rank).symm
         _ < (insert α α).rank := ZFSet.rank_lt_of_mem (ZFSet.mem_insert_iff.mpr (Or.inl rfl))
@@ -396,7 +387,7 @@ theorem mem_vStageIn_of_subset_and_small {κ y : ZFSet.{u}} (hκM : κ ∈ M)
       have hβM := hTrans hαM hβα
       have hβOrd := hαOrd.mem hβα
       have hLt := ((mem_vStageIn_iff (TransitiveModel.insert_mem hβM hβM)
-        (isOrdinal_succ hβOrd)).mp hzB).2
+        (ZFSet.isOrdinal_succ hβOrd)).mp hzB).2
       have hSuccLe : (insert β β).rank ≤ α.rank := ZFSet.rank_le_iff.mpr fun u hu => by
         rcases ZFSet.mem_insert_iff.mp hu with rfl | huβ
         · exact ZFSet.rank_lt_of_mem hβα
@@ -436,7 +427,7 @@ theorem mem_vStageIn_of_subset_and_small {κ y : ZFSet.{u}} (hκM : κ ∈ M)
   have hαM := hTrans hκM hακ
   have hαOrd := hκReg.1.1.mem hακ
   have hzLt := ((mem_vStageIn_iff (TransitiveModel.insert_mem hαM hαM)
-    (isOrdinal_succ hαOrd)).mp hzIn).2
+    (ZFSet.isOrdinal_succ hαOrd)).mp hzIn).2
   have hSuccLe : (insert α α).rank ≤ γ.rank := ZFSet.rank_le_iff.mpr fun u hu => by
     rcases ZFSet.mem_insert_iff.mp hu with rfl | huα
     · exact ZFSet.rank_lt_of_mem hαγ

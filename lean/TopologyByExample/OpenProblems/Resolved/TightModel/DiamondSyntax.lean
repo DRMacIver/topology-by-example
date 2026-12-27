@@ -50,11 +50,12 @@ private theorem regular_def :
   refine pureFormula_isRegularUncountable.of_iff fun T _ ρ _ ↦ ?_
   constructor
   · rintro ⟨ho, hc, ⟨_, hw, rfl⟩, hr⟩
-    refine ⟨⟨ho, fun b hb ⟨f, hf, hi⟩ ↦ hc b hb f hf hi⟩, hw, fun d hd f hf ht ↦ ?_⟩
+    refine ⟨⟨⟨ho, fun b hb ⟨f, hf, hi⟩ ↦ hc b hb f hf hi⟩, ho.isTransitive _ hw,
+      fun d hd f hf ht ↦ ?_⟩, hw⟩
     obtain ⟨b, hb, h⟩ := hr d hd f hf ht
     exact ⟨b, hb, fun x hx ↦ h x hx _ (apply_mem_codomain ht hx)
       (pair_apply_mem (isFunction_of_isFunc ht) ((dom_eq_of_isFunc ht).symm ▸ hx))⟩
-  rintro ⟨⟨ho, hc⟩, hw, hr⟩
+  rintro ⟨⟨⟨ho, hc⟩, -, hr⟩, hw⟩
   refine ⟨ho, fun b hb f hf hi ↦ hc b hb ⟨f, hf, hi⟩, ⟨_, hw, rfl⟩, fun d hd f hf ht ↦ ?_⟩
   obtain ⟨b, hb, h⟩ := hr d hd f hf ht
   exact ⟨b, hb, fun x hx y _ he ↦ apply_eq_of_mem (isFunction_of_isFunc ht) he ▸ h x hx⟩

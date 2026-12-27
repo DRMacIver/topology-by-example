@@ -29,8 +29,8 @@ Every worker and agent round on this programme appends here: the question, where
    nonabelian image in S_n (n ≤ 10, partly random) or PSL(2, p) (p ≤ 13); abelian iff a = 1. It
    resembles the Baumslag–Gersten group, whose finite quotients are all cyclic (not checked
    against the source). The two-generator one-relator rule R13 in
-   `tools/finite_t0_rules_groups.py` should decide abelianness. Status: open here; likely
-   known. Source: `work/finite-poset-study/PEND-finite-results.json`.
+   `tools/finite_t0_rules_groups.py` should decide abelianness. Status: settled here. Lean proves the
+   group nonabelian and torsion-free. Source: `work/finite-poset-study/PEND-finite-results.json`.
 
 4. **Small cancellation through finite models.** A presentation satisfying C(6) or C(4)–T(4)
    rarely still satisfies it after the round trip finite model → edge-path presentation → Tietze
@@ -49,8 +49,13 @@ Every worker and agent round on this programme appends here: the question, where
    ⟨a,b,c | ccACCbAb, AbbA⟩ (082b4bbc); ⟨a,b,c | CaabbaaCB, bbcabbbac⟩ (917c0b5b). (Capitals are
    inverses.) All infinite and nonabelian. Tried: Tietze, small cancellation (whole and per
    block), an HNN rule, Nielsen search, Todd–Coxeter, permutation representations, Knuth–Bendix
-   torsion search. Status: open here; probably decidable with standard tools (automatic
-   structures, local indicability). Source: `work/finite-poset-study/PEND-aspherical-results.json`.
+   torsion search. Status: settled here, in Lean. All six groups are
+   torsion-free. `4aba8e28` is ℤ² ⋊ ℤ and its 65-point space is not aspherical. The 52-point
+   space of `2f2da69a` is aspherical. For the other four, `Theorems/PresentationPeaks/Examples.lean`
+   proves that a path-connected finite T₀ space of height at most two with the group is aspherical
+   exactly when its Euler characteristic is zero. For `917c0b5b` this is checked on the exact
+   84-point poset (`Theorems/PresentationModel/Case917c0b5b.lean`).
+   Source: `work/finite-poset-study/PEND-aspherical-results.json`.
 
 7. **Least finite space that is connected, not aspherical, with nonabelian torsion-free π₁.**
    Current bests 23–26 points. Natural candidates: P ∨ S² for a one-relator complex P, or a
@@ -65,7 +70,10 @@ Every worker and agent round on this programme appends here: the question, where
 9. **Identify small deficiency-0 two-generator groups with torsion.** E.g. ⟨a,b | bbABabA, abAABa⟩
    has (aB²)⁵ = 1 with aB² ≠ 1; relatives from the 57–69-point samples (8bd3e718, 784bab43) have
    elements of order 2, 3, 5. Torsion settled here (Knuth–Bendix plus a permutation
-   representation); the groups themselves are not identified. Status: likely known.
+   representation); the displayed group is
+   the semidirect product of the cyclic group of order five by ℤ acting by cubing
+   (`Theorems/PresentationPairs/Cyclic.lean`). The relatives 8bd3e718 and 784bab43 are not
+   identified. Status: settled here for the displayed group.
 
 10. **Is 29 points minimal for an aspherical model of (S¹ ∨ S¹) × S¹ with no fixed-point
     property?** (row 00000011000001000000100100100101; two independent 29-point witnesses).

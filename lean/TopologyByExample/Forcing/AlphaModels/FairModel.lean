@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.AlphaModels.Catching
+public import TopologyByExample.Forcing.AlphaModels.Definable
 public import TopologyByExample.Forcing.AlphaModels.FairStep
 
 /-!
@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.SummableLaver
 
-open TransitiveModel PartitionTight Hechler RandomGuess Encodable CreatureQSet
+open TransitiveModel PartitionTight RandomGuess Encodable CreatureQSet
 open scoped ENNReal
 
 /-- The member of the sequence coded by `X` with index `η`. -/

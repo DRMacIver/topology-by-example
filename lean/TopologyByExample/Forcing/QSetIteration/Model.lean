@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Preserve
 public import TopologyByExample.Forcing.QSetIteration.Start
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!

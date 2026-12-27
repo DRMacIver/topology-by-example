@@ -88,7 +88,7 @@ private theorem exists_settled (hP : IsCodes V M.carrier x Y Q.P)
           (.cons ⟨hTN, hTP⟩ .nil)) (by
         have hTM := trans hPM hTP
         obtain ⟨W, -, -, hWi, hAW⟩ := hAi.exists_superset hAs
-        obtain ⟨γ, hγ, h⟩ := exists_countable_bound (N := M.carrier) hω isCountableIn_omega
+        obtain ⟨γ, hγ, h⟩ := exists_countable_bound (M := M.carrier) hω isCountableIn_omega
           (R := fun s γ ↦ s ∈ codeT T → ∀ a ∈ aleph1In M.carrier, γ ∈ a →
             ∀ n ∈ ZFSet.omega.{u}, ∃ F ∈ finSets M.carrier, D (codeT T) s F ∧ Near Z a n F) (by
               have := finSets_mem (N := M.carrier)

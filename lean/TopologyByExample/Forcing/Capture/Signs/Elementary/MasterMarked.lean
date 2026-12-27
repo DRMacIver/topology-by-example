@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.Distinguished
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
-public import TopologyByExample.Forcing.Model.DependentChoice
 public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Boolean.Elementary.Size
 import TopologyByExample.Forcing.Combinatorics.Axioms

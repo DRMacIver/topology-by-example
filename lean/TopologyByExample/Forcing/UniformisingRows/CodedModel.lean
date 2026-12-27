@@ -8,9 +8,10 @@ module
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Iteration.NamedPoset
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.UniformisingRows.CodedStep
-import TopologyByExample.Forcing.UniformisingRows.NamedBook
+import TopologyByExample.Forcing.MixedIteration.NamedBook
 
 /-!
 # A model of the forcing axiom for reducts with `non(ℳ) = ℵ₁`
@@ -51,7 +52,7 @@ private theorem isSigmaCentredIn_of_codedBy {V N : Set ZFSet.{u}} [TransitiveMod
   have hξP := ((mem_finSubsetsIn_iff hQ).mp hA).1 hξ
   exact apply_eq_of_mem (isFunction_of_isFunc hcf) (hAn ξ hξ) ▸ hcR ξ hξP
 
-/-- **The iteration.** Let `V` be a model of `2^ℵ₁ = ℵ₂`. There is a larger model `N` with the same
+/-- Let `V` be a model of `2^ℵ₁ = ℵ₂`. There is a larger model `N` with the same
 `ω₁` which satisfies the forcing axiom for reducts of `σ`-centred posets of size `ℵ₁` in `V`, with
 `2^ℵ₁ ≤ ℵ₂` and `non(ℳ) = ℵ₁`. If `s` is false then the Souslin trees of `V` are Souslin trees of
 `N`. -/

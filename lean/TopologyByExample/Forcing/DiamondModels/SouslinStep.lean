@@ -8,15 +8,8 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondInternal
 public import TopologyByExample.Forcing.DiamondModels.SouslinColumns
 public import TopologyByExample.Forcing.JointProfiles.Profiles
-import TopologyByExample.Forcing.Combinatorics.PressingDown
+import TopologyByExample.Forcing.Cardinals.CountableFunctions
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
-import TopologyByExample.Forcing.NSVTower.Amalgamation
-import TopologyByExample.Forcing.NSVTower.ChainCondition
-import TopologyByExample.Forcing.NSVTower.CohenTower
-import TopologyByExample.Forcing.NSVTower.Conditions
-import TopologyByExample.Forcing.NSVTower.Model
-import TopologyByExample.Forcing.NSVTower.Product
-import TopologyByExample.Forcing.NSVTower.Stabilise
 import TopologyByExample.Forcing.Preservation.CCCClubs
 import TopologyByExample.Forcing.Souslin.TreeSize
 
@@ -424,7 +417,7 @@ theorem _root_.TopologyByExample.Forcing.NoNewAleph1Sequences.splittingDiamondIn
   obtain ⟨H, hH, hHc, hs⟩ := hDP (C ∩ Z)
     (hdown (inter_mem hC (h.subset hZ)) hZ (fun _ h ↦ (ZFSet.mem_inter.mp h).2) hZi)
   refine ⟨H, h.subset hH, hHc, fun A hA hAo E hE hEc ↦ ?_⟩
-  unfold IsClubIn at hEc
+  unfold IsClubIn IsClubInAt at hEc
   rw [h.aleph1In_eq] at hEc
   obtain ⟨δ, hδ, hsδ⟩ := hs A (hdown hA h1 hAo hWW) hAo E (hdown hE h1 hEc.1 hWW) hEc
   have hch {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :

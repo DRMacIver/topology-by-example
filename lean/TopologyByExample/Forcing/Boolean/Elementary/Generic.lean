@@ -128,7 +128,7 @@ theorem IsElemGeneric.of_compatible {V : Set ZFSet.{u}} [TransitiveModel V]
   · exact (hno (hcompat ha hp)).elim
   · exact (hno (hcompat ha hq)).elim
 
-/-- Common directedness helper when `G` meets `E ∩ K` for every dense `E ∈ K`. -/
+/-- Directedness when `G` meets `E ∩ K` for every dense `E ∈ K`. -/
 private theorem isElemGeneric_of_meets_inter {V : Set ZFSet.{u}} [TransitiveModel V]
     {P : ForcingPoset V} {θ K : ZFSet.{u}} (hK : ElemModel V θ K)
     (hPN : P.P ∈ K) (hLN : P.le ∈ K) (h1K : P.one ∈ K)

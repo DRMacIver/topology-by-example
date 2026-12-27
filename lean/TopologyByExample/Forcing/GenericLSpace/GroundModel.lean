@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.GenericLSpace.Tasks
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.QSetIteration.Ground
 public import TopologyByExample.Forcing.Sequence.Nodes
+import TopologyByExample.Forcing.Preservation.GCH
 
 /-!
 # A ground model with the nodes of a compact L-space

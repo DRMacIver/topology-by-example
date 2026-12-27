@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Label
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
-public import TopologyByExample.Forcing.Model.DependentChoice
 public import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!

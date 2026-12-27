@@ -84,15 +84,6 @@ end IsStage
 
 /-! ### The iterands are centred partial orders -/
 
-theorem IsCentring.up {N' : Set ZFSet.{u}} [TransitiveModel N'] (h : IsCentring N O R I W)
-    (hs : N ⊆ N') : IsCentring N' O R I W where
-  index_mem := hs h.index_mem
-  mem := hs h.mem
-  countable := let ⟨f, hf, h1⟩ := h.countable; ⟨f, hs hf, h1⟩
-  total := h.total
-  nonempty := h.nonempty
-  directed := h.directed
-
 theorem IsCohenOrder.le_iff (h : IsCohenOrder M S.c R) {ξ η p q : ZFSet.{u}}
     (hξ : ξ ∈ aleph1In M.carrier) (hη : η ∈ aleph1In M.carrier) (hp : p ∈ cohen M.carrier)
     (hq : q ∈ cohen M.carrier) (h1 : ZFSet.pair ξ p ∈ S.c) (h2 : ZFSet.pair η q ∈ S.c) :
@@ -143,10 +134,10 @@ theorem IsStage.exists_centring (h : IsStage S N g α R) (hs : M.carrier ⊆ N)
     ⟨_, -, _, -, -, -, F₀, -, h1, k, hk, h⟩
   · obtain ⟨I, W, h⟩ := isCentring_cohen S.codes S.code.mem S.code.total S.code.surj h
     exact ⟨I, W, h.up hs⟩
-  · exact ⟨_, _, isCentring_of_copy h (Tower.dual_mem hU) (Tower.empty_dual h1)
+  · exact ⟨_, _, h.isCentring (Tower.dual_mem hU) (Tower.empty_dual h1)
       (fun _ h _ h' ↦ Tower.union_dual h2 h h') hON hk⟩
   · have hF₀ := (ZFSet.pair_mem_prod.mp (S.raw_func.1 h1)).2
-    exact ⟨_, _, isCentring_of_copy h (Avoid.small_mem (hs S.codes.B_mem)
+    exact ⟨_, _, h.isCentring (Avoid.small_mem (hs S.codes.B_mem)
       (fsEvalRel_mem_ext (N := N) hs hF₀ hg)) Avoid.empty_small (fun _ h _ h' ↦
         Avoid.union_small h h') hON hk⟩
 

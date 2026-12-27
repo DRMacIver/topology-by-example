@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.ProperModels.TraceReflect
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Basic
-import TopologyByExample.Forcing.Model.DependentChoice
 
 /-!
 # Tables of names and their interpretations at an earlier stage

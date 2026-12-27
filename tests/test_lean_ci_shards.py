@@ -1536,20 +1536,65 @@ def test_live_plan_independent_of_pythonhashseed(_heavy_shard_runs):
     assert outputs["0"] == outputs["7"]
 
 
-def test_wait_does_not_time_out_while_siblings_are_queued(monkeypatch):
-    shards = _load_shards_module()
-    jobs = [
-        {"name": "Lean worker 00", "status": "in_progress", "conclusion": None},
-        {"name": "Lean worker 01", "status": "queued", "conclusion": None},
-        {"name": "Python (tests)", "status": "queued", "conclusion": None},
+def _queue_run(run_id: int, branch: str = "topic", event: str = "pull_request") -> dict:
+    return {"id": run_id, "head_branch": branch, "event": event, "status": "queued"}
+
+
+def _queue_jobs(plan: str, workers: int = 0, done: int = 0) -> list[dict]:
+    jobs = [{"name": "Lean plan", "status": plan, "conclusion": "success"}]
+    return jobs + [
+        {"name": f"Lean worker {i:02}", "status": "completed" if i < done else "in_progress"}
+        for i in range(workers)
     ]
-    monkeypatch.setattr(shards, "_github_api_json", lambda *a, **k: ({"jobs": jobs}, None))
-    assert shards._check_worker_failures("r", "1", "t") == 1
-    # One sibling is queued: the timeout starts again, up to the limit for the whole wait.
-    assert shards._next_deadline(1500, 0, 1200, 1500, 1) == 2700
-    assert shards._next_deadline(1500, 0, 600, 1500, 1) == 2100
-    assert shards._next_deadline(2700, 0, 2600, 1500, 1) == shards.QUEUE_LIMIT_S
-    assert shards._next_deadline(1500, 0, 600, 1500, 0) == 1500
-    jobs[1] = {"name": "Lean worker 01", "status": "completed", "conclusion": "failure"}
-    with pytest.raises(RuntimeError, match="Lean worker 01"):
-        shards._check_worker_failures("r", "1", "t")
+
+
+def test_cold_builds_take_turns():
+    mod = _load_shards_module()
+    waiting = _queue_jobs("in_progress")
+    jobs = {1: _queue_jobs("completed", 18), 2: waiting, 3: waiting, 4: waiting}
+    runs = [_queue_run(i) for i in jobs]
+    can = lambda i: mod.may_start_build(i, runs, jobs.__getitem__)  # noqa: E731
+    # The two at the front fit together; the others wait, although they see the same runs.
+    assert [can(i) for i in jobs] == [True, True, False, False]
+    # As the first finishes, the next in line may start, and not the one after it.
+    jobs[1] = _queue_jobs("completed", 18, done=18)
+    jobs[2] = _queue_jobs("completed", 18)
+    assert [can(i) for i in (3, 4)] == [True, False]
+
+
+def test_waiting_builds_do_not_use_up_the_runners():
+    mod = _load_shards_module()
+    jobs = {i: _queue_jobs("in_progress") for i in range(1, 13)}
+    jobs[1] = _queue_jobs("completed", 18)
+    runs = [_queue_run(i) for i in jobs]
+    assert not mod.may_start_build(2, runs, jobs.__getitem__)
+    jobs[1] = _queue_jobs("completed", 18, done=10)
+    assert mod.may_start_build(2, runs, jobs.__getitem__)
+    # The first in line never waits, however many are behind it.
+    many = [_queue_run(i) for i in range(1, 60)]
+    assert mod.may_start_build(1, many, lambda _: pytest.fail("no request is needed"))
+
+
+def test_main_builds_before_pull_requests():
+    mod = _load_shards_module()
+    jobs = {i: _queue_jobs("in_progress") for i in (1, 2, 3, 9)}
+    runs = [_queue_run(i) for i in (1, 2, 3)] + [_queue_run(9, "main", "push")]
+    assert mod.may_start_build(9, runs, jobs.__getitem__)
+    assert not mod.may_start_build(2, runs, jobs.__getitem__)
+    # Builds that already have their runners are allowed to finish.
+    jobs[1] = jobs[2] = _queue_jobs("completed", 18)
+    assert not mod.may_start_build(9, runs, jobs.__getitem__)
+
+
+def test_wait_turn_never_blocks_on_an_api_error(monkeypatch):
+    mod = _load_shards_module()
+    monkeypatch.setenv("GITHUB_REPOSITORY", "org/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "7")
+    monkeypatch.setenv("GH_TOKEN", "tok")
+
+    def broken(*_args, **_kwargs):
+        raise RuntimeError("no network")
+
+    monkeypatch.setattr(mod, "_github_api_json", broken)
+    monkeypatch.setattr(mod.time, "sleep", lambda _: pytest.fail("should not wait"))
+    assert mod.wait_turn() < 5

@@ -5,15 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.Alephs
+public import TopologyByExample.Forcing.Cardinals.Regular
 
 /-!
 # Statements about the continuum and `ω₁` in a model
 
 Definitions, relative to a transitive model, of the generalized continuum hypothesis and several
 other statements on the size of the continuum and of its power set, of unbounded families and towers
-and the statements on the cardinals `𝔟` and `𝔱`, of clubs and stationary sets in `ω₁`, and of the
-principles `♢`, `♢*` and `♣*` and binary Souslin trees.
+and the statements on the cardinals `𝔟` and `𝔱`, of clubs and stationary sets, of the principles
+`♢`, `♢*` and `♣*` on `ω₁` and binary Souslin trees, and of Fleissner's version of `♢` for
+stationary systems on a regular cardinal.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
@@ -129,17 +130,27 @@ def TowerNumberEqContinuumIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ κ ∈ M, ZFSet.IsOrdinal κ → (∃ T ∈ M, IsTowerIn M κ T) →
     HasInjectionIn M (TransitiveModel.powersetIn M ZFSet.omega) κ
 
-/-! ### Combinatorial Principles on `ω₁` inside `M` -/
+/-! ### Clubs and stationary sets -/
+
+/-- `C` is a closed unbounded (club) subset of an ordinal `κ`. -/
+def IsClubInAt (κ C : ZFSet.{u}) : Prop :=
+  C ⊆ κ ∧
+  (∀ α ∈ κ, ∃ β ∈ C, α ∈ β) ∧
+  (∀ α ∈ κ, α ≠ ∅ → (∀ β ∈ α, ∃ γ ∈ C, β ∈ γ ∧ γ ∈ α) → α ∈ C)
+
+/-- `S` is a stationary subset of `κ` inside `M`. -/
+def IsStationaryInAt (M : Set ZFSet.{u}) (κ S : ZFSet.{u}) : Prop :=
+  S ⊆ κ ∧ ∀ C ∈ M, IsClubInAt κ C → ∃ α ∈ S, α ∈ C
 
 /-- `C` is a closed unbounded (club) subset of `ω₁^M`. -/
-def IsClubIn (M : Set ZFSet.{u}) [TransitiveModel M] (C : ZFSet.{u}) : Prop :=
-  C ⊆ aleph1In M ∧
-  (∀ α ∈ aleph1In M, ∃ β ∈ C, α ∈ β) ∧
-  (∀ α ∈ aleph1In M, α ≠ ∅ → (∀ β ∈ α, ∃ γ ∈ C, β ∈ γ ∧ γ ∈ α) → α ∈ C)
+abbrev IsClubIn (M : Set ZFSet.{u}) [TransitiveModel M] (C : ZFSet.{u}) : Prop :=
+  IsClubInAt (aleph1In M) C
 
 /-- `S` is a stationary subset of `ω₁^M` inside `M`. -/
-def IsStationaryIn (M : Set ZFSet.{u}) [TransitiveModel M] (S : ZFSet.{u}) : Prop :=
-  S ⊆ aleph1In M ∧ ∀ C ∈ M, IsClubIn M C → ∃ α ∈ S, α ∈ C
+abbrev IsStationaryIn (M : Set ZFSet.{u}) [TransitiveModel M] (S : ZFSet.{u}) : Prop :=
+  IsStationaryInAt M (aleph1In M) S
+
+/-! ### Combinatorial principles on `ω₁` inside `M` -/
 
 /-- Jensen's diamond principle `♢` on `ω₁^M` inside `M`. -/
 def DiamondIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
@@ -190,5 +201,28 @@ def IsBinarySouslinTreeIn (M : Set ZFSet.{u}) [TransitiveModel M] (T : ZFSet.{u}
 /-- Existence of a normal binary Souslin tree inside `M`. -/
 def ExistsBinarySouslinTreeIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∃ T ∈ M, IsBinarySouslinTreeIn M T
+
+/-! ### Fleissner's principle for stationary systems -/
+
+/-- `S` is a stationary system on `κ` inside `M`: a function `(κ → κ)^M → 𝒫^M(κ)` whose values
+are stationary in `κ` and whose membership at stage `α ∈ κ` depends only on `f ↾ α`. -/
+def IsStationarySystemIn (M : Set ZFSet.{u}) [TransitiveModel M] (κ S : ZFSet.{u}) : Prop :=
+  ZFSet.IsFunc (TransitiveModel.funsIn M κ κ) (TransitiveModel.powersetIn M κ) S ∧
+  (∀ f ∈ TransitiveModel.funsIn M κ κ, IsStationaryInAt M κ (apply S f)) ∧
+  (∀ f ∈ TransitiveModel.funsIn M κ κ, ∀ g ∈ TransitiveModel.funsIn M κ κ, ∀ α ∈ κ,
+    (∀ β ∈ α, apply f β = apply g β) → (α ∈ apply S f ↔ α ∈ apply S g))
+
+/-- Fleissner's diamond for stationary systems at a cardinal `κ ∈ M`. -/
+def DiamondStatInAt (M : Set ZFSet.{u}) [TransitiveModel M] (κ : ZFSet.{u}) : Prop :=
+  ∀ S ∈ M, IsStationarySystemIn M κ S →
+    ∃ g ∈ M,
+      ZFSet.IsFunc κ (TransitiveModel.powersetIn M (ZFSet.prod κ κ)) g ∧
+      (∀ α ∈ κ, ZFSet.IsFunc α κ (apply g α)) ∧
+      ∀ f ∈ TransitiveModel.funsIn M κ κ,
+        IsStationaryInAt M κ (ZFSet.sep (fun α => α ∈ apply S f ∧ restrict f α = apply g α) κ)
+
+/-- Fleissner's diamond for stationary systems at all regular uncountable cardinals inside `M`. -/
+def DiamondStatIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+  ∀ κ ∈ M, IsRegularUncountableIn M κ → DiamondStatInAt M κ
 
 end TopologyByExample.Forcing

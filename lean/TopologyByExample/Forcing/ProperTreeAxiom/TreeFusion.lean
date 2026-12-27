@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.Components
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Model.DependentChoice
 import TopologyByExample.Forcing.SymmetricSystems.Decide
 
 /-!

@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.Cardinals.RegularPowers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Preservation.PowerSetNames
+import TopologyByExample.Forcing.Proper.HThetaExtension
 
 /-!
 # Power sets of small sets in an extension
@@ -49,8 +50,8 @@ theorem powersetIn_mem_heredCardLtIn_extension (M : CTM.{u}) (P : ForcingPoset M
   have hreg' := isRegularCardinalIn_of_mem_heredCardLtIn M P hθ hreg hω hPH hG
   have hAm := ((mem_heredCardLtIn hθ hreg.1).mp hA).1
   have hswap : HasInjectionIn M.carrier (ZFSet.prod P.P A) (ZFSet.prod A P.P) := by
-    refine hasInjectionIn_of_uniqueCode (prod_mem hPm hAm) (prod_mem hAm hPm)
-      (R := fun x y ↦ ∃ p ∈ P.P, ∃ a ∈ A, x = ZFSet.pair p a ∧ y = ZFSet.pair a p) (by zfdef)
+    refine hasInjectionIn_of_selector (prod_mem hPm hAm) (prod_mem hAm hPm)
+      (P := fun x y ↦ ∃ p ∈ P.P, ∃ a ∈ A, x = ZFSet.pair p a ∧ y = ZFSet.pair a p) (by zfdef)
       (fun x hx ↦ ?_) ?_
     · obtain ⟨p, hp, a, ha, rfl⟩ := ZFSet.mem_prod.mp hx
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨ha, hp⟩, p, hp, a, ha, rfl, rfl⟩

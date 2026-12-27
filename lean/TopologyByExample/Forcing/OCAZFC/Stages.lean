@@ -42,7 +42,7 @@ theorem definable1_countablyBounded : Definable1 M (CountablyBounded M) := by
 
 /-- The second uncountable cardinal is regular and uncountable. -/
 theorem isRegularUncountableIn_aleph2 : IsRegularUncountableIn M (aleph2In M) :=
-  ⟨isCardinalIn_aleph2In, omega_mem_aleph2, aleph2_regular.2.2⟩
+  isRegularCardinalIn_alephNatIn 1
 
 /-- A countably bounded ordinal is not empty. -/
 theorem countablyBounded_nonempty {α : ZFSet.{u}} (h : CountablyBounded M α) : ∃ β, β ∈ α := by
@@ -87,18 +87,18 @@ theorem exists_guessing_sequence (hD : DiamondStatIn M) :
           ∃ α ∈ aleph2In M, CountablyBounded M α ∧ (∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ P γ α) ∧
             apply g α = restrict f α := by
   have h2 := aleph2In_mem (M := M)
-  have hF := Forcing.funsIn_mem h2 h2
+  have hF := TransitiveModel.funsIn_mem h2 h2
   have hSM := boundedStages_mem (M := M)
   have hSP : boundedStages M ∈ powersetIn M (aleph2In M) :=
     (mem_powersetIn h2).mpr ⟨hSM, ZFSet.sep_subset⟩
-  let S := ZFSet.prod (Forcing.funsIn M (aleph2In M) (aleph2In M)) {boundedStages M}
-  have hSf : ZFSet.IsFunc (Forcing.funsIn M (aleph2In M) (aleph2In M))
+  let S := ZFSet.prod (TransitiveModel.funsIn M (aleph2In M) (aleph2In M)) {boundedStages M}
+  have hSf : ZFSet.IsFunc (TransitiveModel.funsIn M (aleph2In M) (aleph2In M))
       (powersetIn M (aleph2In M)) S := by
     refine ⟨fun p hp ↦ ?_, fun f hf ↦ ⟨_, ZFSet.pair_mem_prod.mpr ⟨hf, ZFSet.mem_singleton.mpr rfl⟩,
       fun y hy ↦ ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
     obtain ⟨f, hf, y, hy, rfl⟩ := ZFSet.mem_prod.mp hp
     exact ZFSet.pair_mem_prod.mpr ⟨hf, ZFSet.mem_singleton.mp hy ▸ hSP⟩
-  have hSa (f) (hf : f ∈ Forcing.funsIn M (aleph2In M) (aleph2In M)) :
+  have hSa (f) (hf : f ∈ TransitiveModel.funsIn M (aleph2In M) (aleph2In M)) :
       apply S f = boundedStages M := apply_eq_of_mem (isFunction_of_isFunc hSf)
     (ZFSet.pair_mem_prod.mpr ⟨hf, ZFSet.mem_singleton.mpr rfl⟩)
   obtain ⟨g, hg, hgf, -, hguess⟩ := hD _ h2 isRegularUncountableIn_aleph2 S
@@ -106,7 +106,7 @@ theorem exists_guessing_sequence (hD : DiamondStatIn M) :
       rw [hSa f hf]; exact isStationaryInAt_countablyBounded,
       fun f hf f' hf' _ _ _ ↦ by rw [hSa f hf, hSa f' hf']⟩
   refine ⟨g, hg, hgf, fun f hf hff P hP hcof hmono ↦ ?_⟩
-  have hfF := (Forcing.mem_funsIn h2 h2).mpr ⟨hf, hff⟩
+  have hfF := (TransitiveModel.mem_funsIn h2 h2).mpr ⟨hf, hff⟩
   have hCd : Definable1 M (fun α ↦ ∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ P γ α) := by zfdef [hP]
   let C := ZFSet.sep (fun α ↦ ∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ P γ α) (aleph2In M)
   have hC : IsClubInAt (aleph2In M) C := by

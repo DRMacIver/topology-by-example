@@ -7,17 +7,10 @@ module
 
 public import TopologyByExample.Forcing.FanGuessing.Predictive
 public import TopologyByExample.Forcing.Model.Sections
-import TopologyByExample.Forcing.Combinatorics.PressingDown
+import TopologyByExample.Forcing.Cardinals.CountableFunctions
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.FanGuessing.Iteration
-import TopologyByExample.Forcing.NSVTower.Amalgamation
-import TopologyByExample.Forcing.NSVTower.ChainCondition
-import TopologyByExample.Forcing.NSVTower.CohenTower
-import TopologyByExample.Forcing.NSVTower.Conditions
-import TopologyByExample.Forcing.NSVTower.Model
-import TopologyByExample.Forcing.NSVTower.Product
-import TopologyByExample.Forcing.NSVTower.Stabilise
 import TopologyByExample.Forcing.Preservation.CCCClubs
 import TopologyByExample.Forcing.Souslin.TreeSize
 
@@ -350,7 +343,7 @@ private theorem PredictiveExtension.exists_names_guess (h : PredictiveExtension 
   have hE' := inter_mem (inter_mem hE h3) (inter_mem hE₁ hE₂)
   have hEc' := isClubIn_inter (inter_mem hE h3) (inter_mem hE₁ hE₂) (isClubIn_inter hE h3 hEc h4)
     (isClubIn_inter hE₁ hE₂ hE₁c hE₂c)
-  unfold IsClubIn at hEc'
+  unfold IsClubIn IsClubInAt at hEc'
   rw [he] at hEc'
   obtain ⟨δ, hδ, hδ0, ζ, hζ, hrel⟩ := hpred f hf x hx _ hE' hEc'
   have hδo := hEc'.1 hδ

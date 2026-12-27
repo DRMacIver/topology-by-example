@@ -104,7 +104,7 @@ theorem exists_poset_approx_point (M : CTM.{u}) (poset : ForcingPoset M.carrier)
           (isName_check poset.one_mem_P y₂)) hτName).mpr ⟨q, hqH, hF₂⟩
       rwa [val_opairName hH.one_mem, val_check hH.one_mem, val_check hH.one_mem] at hm
     exact (isFunction_of_isFunc hRealH).2 x y₁ y₂ hm₁ hm₂
-  -- Pick the `e`-least `q ∈ P` witnessing `y ∈ S`; this injects `S ↪ poset.P`!
+  -- Pick the `e`-least `q ∈ P` witnessing `y ∈ S`; this injects `S ↪ poset.P`.
   obtain ⟨γ, hγM, hγOrd, e, heM, heFunc, heSurj⟩ := TransitiveModel.choice poset.P_mem
   let MinQ (y q : ZFSet.{u}) : Prop :=
     ∃ ξ ∈ γ, ZFSet.pair ξ q ∈ e ∧ q ∈ poset.P ∧ poset.Le q p₀ ∧
@@ -195,7 +195,7 @@ theorem exists_covering_lt_of_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPo
   have hp₀P : p₀ ∈ poset.P := hG.subset hp₀G
   have hp₀M : p₀ ∈ M.carrier := hTrans poset.P_mem hp₀P
   have hFPM := definable3_forcesPairMem poset hτM
-  -- Define `S(x) = { y ∈ b | ∃ q ≤ p₀, q ⊩ (x̌, y̌) ∈ τ }` and collect `ℱ = { S(x) | x ∈ a } ∈ M`!
+  -- Define `S(x) = { y ∈ b | ∃ q ≤ p₀, q ⊩ (x̌, y̌) ∈ τ }` and collect `ℱ = { S(x) | x ∈ a } ∈ M`.
   let Sx (x : ZFSet.{u}) : ZFSet.{u} :=
     ZFSet.sep (fun y => ∃ q ∈ poset.P, poset.Le q p₀ ∧
       ForcesMem poset q (opairName poset.one (check poset.one x) (check poset.one y)) τ) b
@@ -225,7 +225,7 @@ theorem exists_covering_lt_of_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPo
       fun _ ⟨_, h⟩ => h⟩
   let T := ZFSet.sUnion ℱ
   have hTM : T ∈ M.carrier := TransitiveModel.sUnion_mem hℱM
-  -- `|ℱ| ≤ |a| < θ`, and every `S(x) ∈ ℱ` has `|S(x)| ≤ |poset.P| < θ`!
+  -- `|ℱ| ≤ |a| < θ`, and every `S(x) ∈ ℱ` has `|S(x)| ≤ |poset.P| < θ`.
   have hℱLt : ∃ κ ∈ θ, HasInjectionIn M.carrier ℱ κ := by
     obtain ⟨κ, hκθ, haκ⟩ := haLt
     rcases ZFSet.eq_empty_or_nonempty a with rfl | ⟨x₀, hx₀⟩
@@ -412,7 +412,7 @@ theorem val_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M.carrier)
   have htcσMG : tc σ ∈ MG := subset_genericExtension poset hG.one_mem (tc_mem hσM)
   obtain ⟨E, hEM, hEName, hEVal⟩ := exists_evalGraph_name poset (tc_mem hσM)
   have hEgMG : val G E ∈ MG := ⟨E, hEM, hEName, rfl⟩
-  -- Build a surjection from `dom(val G E) ∩ {τ | val G τ ∈ tc(val G σ)}` onto `tc(val G σ)`!
+  -- Build a surjection from `dom(val G E) ∩ {τ | val G τ ∈ tc(val G σ)}` onto `tc(val G σ)`.
   let F := ZFSet.sep (fun pr => ∃ τ ∈ tc σ, ∃ y ∈ tc (val G σ),
       pr = ZFSet.pair τ y ∧ pr ∈ val G E) (ZFSet.prod (tc σ) (tc (val G σ)))
   have hFMG : F ∈ MG := by
@@ -485,7 +485,7 @@ theorem exists_name_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M.carr
     have hxMG' : x ∈ MG := ⟨τ₀, hτ₀M, hτ₀Name, hτ₀Val⟩
     rcases ZFSet.eq_empty_or_nonempty x with rfl | ⟨y₀, hy₀x⟩
     · exact ⟨∅, empty_mem_heredCardLtIn hθM hθReg.1 hWθ, isName_empty poset.P, val_empty G⟩
-    · -- Every `y ∈ x` has a `poset`-name in `H(θ)^M` by IH; pick the `e`-least one in `M[G]`!
+    · -- Every `y ∈ x` has a `poset`-name in `H(θ)^M` by IH; pick the `e`-least one in `M[G]`.
       have hSubH : ∀ y ∈ x, ∃ σ ∈ heredCardLtIn M.carrier θ, IsName poset.P σ ∧ val G σ = y :=
         fun y hy => ih y hy (heredCardLtIn_isTransitive hθMG hθRegG.1 x hxH hy)
       -- Define `pick : x → H(θ)^M` in `M[G]` sending `y` to its `e`-least name in `H(θ)^M`.
@@ -551,16 +551,16 @@ theorem exists_name_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M.carr
       have hκMG : κ ∈ MG := subset_genericExtension poset hG.one_mem hκM
       obtain ⟨g, hgMG, hgFunc, hgSurj⟩ :=
         hasSurjectionIn_of_hasInjectionIn hxMG' hκMG hy₀x hxInj
-      -- Compose `f := compFunc κ x H(θ)^M g pick : κ → H(θ)^M` in `M[G]`!
+      -- Compose `f := compFunc κ x H(θ)^M g pick : κ → H(θ)^M` in `M[G]`.
       let f := compFunc κ x (heredCardLtIn M.carrier θ) g pick
       have hfMG : f ∈ MG := compFunc_mem hκMG hxMG' hHMG hgMG hPickMG
       have hfFunc : ZFSet.IsFunc κ (heredCardLtIn M.carrier θ) f := isFunc_compFunc hgFunc hPickFunc
-      -- Cover `ran f` by `T ∈ M` with `T ⊆ H(θ)^M` and `|T|^M < θ`!
+      -- Cover `ran f` by `T ∈ M` with `T ⊆ H(θ)^M` and `|T|^M < θ`.
       obtain ⟨T, hTM, hTSub, hTLt, hTcov⟩ := exists_covering_lt_of_mem_heredCardLtIn M poset
         hθM hθReg hWθ hPH hG hκM ⟨κ, hκθ, hasInjectionIn_refl hκM⟩ hHM hfMG hfFunc
       have hTH : T ∈ heredCardLtIn M.carrier θ :=
         mem_heredCardLtIn_of_subset hθM hθReg hWθ hTM hTSub hTLt
-      -- Build `σ_x = { (σ, p) ∈ T × poset.P | IsName P σ ∧ ForcesMem poset p σ τ₀ } ∈ H(θ)^M`!
+      -- Build `σ_x = { (σ, p) ∈ T × poset.P | IsName P σ ∧ ForcesMem poset p σ τ₀ } ∈ H(θ)^M`.
       let σx := ZFSet.sep (fun pr => ∃ σ ∈ T, ∃ p ∈ poset.P, pr = ZFSet.pair σ p ∧
           IsName poset.P σ ∧ ForcesMem poset p σ τ₀) (ZFSet.prod T poset.P)
       have hσxM : σx ∈ M.carrier := by

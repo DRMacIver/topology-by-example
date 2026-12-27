@@ -107,7 +107,7 @@ theorem exists_chosen (h : LateSequence M.carrier S δ e)
     rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
     exacts [hα, hδo.isTransitive _ hα hx]
   have hqα : q ∈ fsDomain M.carrier (insert α α) :=
-    (fsIter_succ_extend_le (book := B.f) hα2 hp₀α hv).1
+    (fsIter_insert_spec (book := B.f) hα2 hp₀α hv).1
   have hq : q ∈ fsDomain M.carrier δ := Book.domain_mono hi hiα' hαδ hqα
   have hqr : restrict q α = p₀ := Book.restrict_insert B hα2 hp₀α hv hqα
   have hqle : (B.poset hi).Le q p₀ :=

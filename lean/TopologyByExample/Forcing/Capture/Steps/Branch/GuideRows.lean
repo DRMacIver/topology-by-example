@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideRows
 public import TopologyByExample.Forcing.Capture.Iteration.Pure.GuideDecisions
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Interpreted
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Value
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
 public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!

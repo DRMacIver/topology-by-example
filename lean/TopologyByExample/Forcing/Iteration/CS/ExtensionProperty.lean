@@ -101,7 +101,7 @@ theorem csIter_forces_mem_G_of_coord_le {M : CTM.{u}} {κ : ZFSet.{u}} (spec : C
   have huvβ : Pβ.Le u (restrict v β) := hu1.trans hu₁v
   obtain ⟨w, hwG, hwr, hwu⟩ := hG.directed hrG huGβ.2
   have hwP := hG.subset hwG
-  -- Show `Pα.Le w v`, whence `v ∈ G` by upward closure!
+  -- Show `Pα.Le w v`, whence `v ∈ G` by upward closure.
   have hwv : Pα.Le w v := by
     refine (csIterPoset_le_iff spec hα).mpr ⟨hwP, hvP, fun γ hγv => ?_, fun γ hγα hγv => ?_⟩
     · by_cases hγβ : γ ∈ β
@@ -254,7 +254,7 @@ theorem eval_mem_submodel_of_generic (M : CTM.{u}) (P : ForcingPoset M.carrier)
   have hpH := hEl.2.2.1 hpN
   have hXM := ((mem_heredCardLtIn hθM hθReg.1).mp hXH).1
   have hpM := ((mem_heredCardLtIn hθM hθReg.1).mp hpH).1
-  -- Reflect a top element `uTop ∈ P.P ∩ N` to form check names in `H(θ)`!
+  -- Reflect a top element `uTop ∈ P.P ∩ N` to form check names in `H(θ)`.
   obtain ⟨uTop, huTopN, huTopP, huTopMax⟩ : ∃ u ∈ N, u ∈ P.P ∧ ∀ v ∈ P.P, P.Le v u := by
     obtain ⟨φTop, _, hφTop⟩ :=
       (PureDelta0.mem 0 1).and (PureDelta0.ball 1 (PureDelta0.pair_mem 0 1 3))
@@ -273,7 +273,7 @@ theorem eval_mem_submodel_of_generic (M : CTM.{u}) (P : ForcingPoset M.carrier)
     exact ⟨u, huN, huSpec.1, huSpec.2⟩
   have huTopH := hEl.2.2.1 huTopN
   have huTopM := hTrans P.P_mem huTopP
-  -- Dense set `E ∈ N` deciding `p_dot = check uTop s` for some `s ∈ X` (or refuting it)!
+  -- Dense set `E ∈ N` deciding `p_dot = check uTop s` for some `s ∈ X` (or refuting it).
   let E := ZFSet.sep (fun u =>
     (∀ w ∈ P.P, P.Le w u → ∀ s ∈ X, ¬ ForcesEq P w p_dot (check uTop s)) ∨
     ∃ s ∈ X, ForcesEq P u p_dot (check uTop s)) P.P

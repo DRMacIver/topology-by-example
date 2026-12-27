@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
-public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
-public import TopologyByExample.Forcing.CountablyClosed.Basic
-public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
-public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.HigherSouslin.Cardinals
 public import TopologyByExample.Forcing.HigherSouslin.Chains
 public import TopologyByExample.Forcing.HigherSouslin.Distributive
@@ -64,7 +60,7 @@ theorem leftSepBasePoset_aleph2_cc (hGCH : GCHIn M) : HasAleph2CC M (leftSepBase
   intro A hAM hAnti
   have hASub := hAnti.1
   have hAntichain := hAnti.2
-  -- Apply `exists_leftSepBase_reflection_chain` to `Pred p α n := p ∈ A ∧ α ∈ Dom(p) ∧ n = ∅`!
+  -- Apply `exists_leftSepBase_reflection_chain` to `Pred p α n := p ∈ A ∧ α ∈ Dom(p) ∧ n = ∅`.
   let Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop := fun p α n =>
     p ∈ A ∧ n = ∅ ∧ ∃ D ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
       ∃ B2 ∈ leftSepBaseSpace M, p = ZFSet.pair D (ZFSet.pair B1 B2) ∧ α ∈ D
@@ -84,7 +80,7 @@ theorem leftSepBasePoset_aleph2_cc (hGCH : GCHIn M) : HasAleph2CC M (leftSepBase
     exact hD.of_iff fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ, Pred]
   obtain ⟨γStar, hγStar2, hRefl⟩ := exists_leftSepBase_reflection_chain hGCH hPredDef
   -- Only `≤ ℵ₁` conditions in `P` have `Dom(p) ⊆ γStar`, and `A` CANNOT contain any `q` with
-  -- `∃ β ∈ Dq, β ∉ γStar` (by reflection + simple amalgamation)!
+  -- `∃ β ∈ Dq, β ∉ γStar` (by reflection + simple amalgamation).
   have hγStarM : γStar ∈ M := hT h2M hγStar2
   have hReg1 := isRegularCardinalIn_cardSuccIn (M := M) hW (isCardinalIn_alephNatIn 0) (fun _ h =>
     h)

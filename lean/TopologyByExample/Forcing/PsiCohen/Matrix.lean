@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cohen.CCC
 public import TopologyByExample.Forcing.PsiCohen.Hit
 public import TopologyByExample.Forcing.PsiCohen.Principle
 public import TopologyByExample.Forcing.PsiCohen.Rows

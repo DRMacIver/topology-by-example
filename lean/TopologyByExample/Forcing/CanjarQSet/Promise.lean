@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PPoint.Basic
 import TopologyByExample.Forcing.CanjarIteration.Step
 import TopologyByExample.Forcing.Souslin.Levels
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Promises with labels

@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
-public import TopologyByExample.Forcing.Cardinals.DefinableInjection
+public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.ColumnModels.RandomValues
 public import TopologyByExample.Forcing.FiniteSupportAlpha.NullUniformity
 public import TopologyByExample.Forcing.JointProfiles.Values

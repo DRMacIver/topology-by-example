@@ -10,6 +10,7 @@ public import Mathlib.Data.Finset.Max
 public import TopologyByExample.Forcing.Cardinals.Dominating
 public import TopologyByExample.Forcing.Cardinals.DominatingSentence
 public import TopologyByExample.Forcing.Cohen.Dominating
+public import TopologyByExample.Forcing.Preservation.PropertyK
 public import TopologyByExample.Forcing.Random.Definable
 public import TopologyByExample.Forcing.Random.Levels
 public import TopologyByExample.Forcing.Random.Poset
@@ -20,16 +21,19 @@ public import TopologyByExample.Forcing.Sequence.BinaryAll
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Forcing.Cardinals.AlephOne
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Random forcing has the countable chain condition
+# Random forcing has property (K)
 
 Among conditions of measure at least `1 / (k + 1)` there are at most `k + 1` which are pairwise
-incompatible, so random forcing satisfies the ccc. Under GCH the poset for `ω₂` random reals has
-size at most `ℵ₂`.
+incompatible. Therefore every sequence of `ω₁` conditions has an uncountable subsequence of pairwise
+compatible conditions, and random forcing is ccc. Under GCH the poset for `ω₂` random reals has size
+at most `ℵ₂`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -37,6 +41,8 @@ David R. MacIver, who reviews it and is responsible for it.
 universe u
 
 namespace TopologyByExample.Forcing
+
+open TransitiveModel
 
 section RandomForcingTrees
 
@@ -227,260 +233,63 @@ theorem rnd_no_k_plus_2_antichain {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZF
     linarith
   linarith
 
-/-- Level-`k` lower-measure predicate for a condition `p = (e, T)` in `randomPoset M κ`. -/
-def rndHasK (M : Set ZFSet.{u}) [TransitiveModel M] (κ p k : ZFSet.{u}) : Prop :=
-  let ESet := TransitiveModel.funsIn M ZFSet.omega.{u} κ
-  let TSet := TransitiveModel.powersetIn M rndBinSeqs.{u}
-  let WSet := ZFSet.prod ZFSet.omega.{u} rndBinSeqs.{u}
-  let FSet := TransitiveModel.powersetIn M (ZFSet.prod rndBinSeqs.{u} WSet)
-  ∃ e ∈ ESet, ∃ T ∈ TSet, p = ZFSet.pair e T ∧
-    ∀ n ∈ ZFSet.omega.{u}, ∃ f ∈ FSet,
-      (∀ pr ∈ f, ∃ s ∈ rndBinSeqs, ∃ y ∈ WSet, pr = ZFSet.pair s y ∧ dom s = n ∧
-        ∃ a ∈ ZFSet.omega.{u}, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ k ∨ a = k) ∧ dom t = n) ∧
-      (∀ s ∈ rndBinSeqs, dom s = n → ∃ y ∈ WSet, ZFSet.pair s y ∈ f) ∧
-      (∀ s ∈ rndBinSeqs, ∀ y₁ ∈ WSet, ∀ y₂ ∈ WSet,
-        ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-      (∀ s₁ ∈ rndBinSeqs, ∀ s₂ ∈ rndBinSeqs, ∀ y ∈ WSet,
-        ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)
+/-- A tree `T` has measure at least `1 / (k + 1)` if and only if the `n`-th level of the full binary
+tree embeds in `k + 1` copies of the `n`-th level of `T`, for all `n`. -/
+theorem le_rndMeas_iff_hasInjectionIn {T : ZFSet.{u}} (hT : T ∈ M) (k : ℕ) :
+    (1 : ℝ) / ((k : ℝ) + 1) ≤ rndMeas T ↔ ∀ n ∈ ZFSet.omega.{u}, HasInjectionIn M (rndLevel n)
+      (ZFSet.prod (insert (zfNat k) (zfNat k)) (T ∩ rndLevel n)) := by
+  rw [le_rndMeas_iff, forall_mem_omega]
+  refine forall_congr' fun n ↦ ?_
+  rw [show insert (zfNat.{u} k) (zfNat k) = zfNat (k + 1) from rfl, rnd_level_inj_iff hT k n,
+    rndDensity, div_le_div_iff₀ (by positivity) (by positivity), ← Nat.cast_le (α := ℝ)]
+  push_cast
+  constructor <;> intro h <;> linarith
 
-/-- Decompose a set `A ∈ M` of conditions into the countable family of level-`k` slices
-`{ p ∈ A | rndHasK M κ p k }` inside `M`. -/
-theorem rnd_ccc_slice_family {κ A : ZFSet.{u}} (hκM : κ ∈ M) (hAM : A ∈ M) :
-    let Fam := ZFSet.sep (fun S => ∃ k ∈ ZFSet.omega.{u},
-      (∀ p ∈ S, rndHasK M κ p k) ∧ (∀ p ∈ A, rndHasK M κ p k → p ∈ S))
-      (TransitiveModel.powersetIn M A)
-    Fam ∈ M ∧ IsCountableIn M Fam ∧
-      ∀ k ∈ ZFSet.omega.{u}, ZFSet.sep (fun p => rndHasK M κ p k) A ∈ Fam := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
-  let ESet := TransitiveModel.funsIn M ZFSet.omega.{u} κ
-  let TSet := TransitiveModel.powersetIn M rndBinSeqs.{u}
-  let WSet := ZFSet.prod ZFSet.omega.{u} rndBinSeqs.{u}
-  let FSet := TransitiveModel.powersetIn M (ZFSet.prod rndBinSeqs.{u} WSet)
-  have hESetM : ESet ∈ M := TransitiveModel.funsIn_mem hW hκM
-  have hTSetM : TSet ∈ M := TransitiveModel.powersetIn_mem hB
-  have hWSetM : WSet ∈ M := TransitiveModel.prod_mem hW hB
-  have hFSetM : FSet ∈ M := TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem hB hWSetM)
-  have hSliceM : ∀ k ∈ ZFSet.omega.{u}, ZFSet.sep (fun p => rndHasK M κ p k) A ∈ M := by
-    intro k hkW
-    have hkM := TransitiveModel.trans hW hkW
-    let sh : ℕ → ℕ := fun i => match i with | 0 => 9 | 1 => 0 | 2 => 5 | 3 => 6 | 4 => 7 | _ => 8
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ e ∈ ρ 1, ∃ T ∈ ρ 2, ρ 0 = ZFSet.pair e T ∧
-          ∀ n ∈ ρ 3, ∃ f ∈ ρ 6,
-            (∀ pr ∈ f, ∃ s ∈ ρ 4, ∃ y ∈ ρ 5, pr = ZFSet.pair s y ∧ dom s = n ∧
-              ∃ a ∈ ρ 3, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ ρ 7 ∨ a = ρ 7) ∧ dom t = n) ∧
-            (∀ s ∈ ρ 4, dom s = n → ∃ y ∈ ρ 5, ZFSet.pair s y ∈ f) ∧
-            (∀ s ∈ ρ 4, ∀ y₁ ∈ ρ 5, ∀ y₂ ∈ ρ 5,
-              ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-            (∀ s₁ ∈ ρ 4, ∀ s₂ ∈ ρ 4, ∀ y ∈ ρ 5,
-              ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3
-        ((PureDelta0.isPair 1 0 2).and (rnd_pureDelta0_hasK.reindex sh)))
-    have hD1 := hRaw.toDefinable1 (M := M) [ESet, TSet, ZFSet.omega.{u}, rndBinSeqs, WSet, FSet, k]
-      (by simp [hESetM, hTSetM, hW, hB, hWSetM, hFSetM, hkM])
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-      simp only [rndHasK, envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-        List.getD_cons_succ]; rfl) hAM
-  let Fam := ZFSet.sep (fun S => ∃ k ∈ ZFSet.omega.{u},
-    (∀ p ∈ S, rndHasK M κ p k) ∧ (∀ p ∈ A, rndHasK M κ p k → p ∈ S))
-    (TransitiveModel.powersetIn M A)
-  have hPowAM : TransitiveModel.powersetIn M A ∈ M := TransitiveModel.powersetIn_mem hAM
-  have hFamM : Fam ∈ M := by
-    let sh : ℕ → ℕ := fun i => match i with | 0 => 3 | 1 => 0 | 2 => 7 | 3 => 8 | 4 => 9 | _ => 10
-    have hHasKAt : PureDelta0 (fun τ : ℕ → ZFSet.{u} =>
-        ∃ e ∈ τ 3, ∃ T ∈ τ 4, τ 0 = ZFSet.pair e T ∧
-          ∀ n ∈ τ 5, ∃ f ∈ τ 8,
-            (∀ pr ∈ f, ∃ s ∈ τ 6, ∃ y ∈ τ 7, pr = ZFSet.pair s y ∧ dom s = n ∧
-              ∃ a ∈ τ 5, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ τ 1 ∨ a = τ 1) ∧ dom t = n) ∧
-            (∀ s ∈ τ 6, dom s = n → ∃ y ∈ τ 7, ZFSet.pair s y ∈ f) ∧
-            (∀ s ∈ τ 6, ∀ y₁ ∈ τ 7, ∀ y₂ ∈ τ 7,
-              ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-            (∀ s₁ ∈ τ 6, ∀ s₂ ∈ τ 6, ∀ y ∈ τ 7,
-              ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) :=
-      PureDelta0.bex 3 (PureDelta0.bex 5
-        ((PureDelta0.isPair 1 0 2).and (rnd_pureDelta0_hasK.reindex sh)))
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ k ∈ ρ 3,
-          (∀ p ∈ ρ 0, ∃ e ∈ ρ 1, ∃ T ∈ ρ 2, p = ZFSet.pair e T ∧
-            ∀ n ∈ ρ 3, ∃ f ∈ ρ 6,
-              (∀ pr ∈ f, ∃ s ∈ ρ 4, ∃ y ∈ ρ 5, pr = ZFSet.pair s y ∧ dom s = n ∧
-                ∃ a ∈ ρ 3, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ k ∨ a = k) ∧ dom t = n) ∧
-              (∀ s ∈ ρ 4, dom s = n → ∃ y ∈ ρ 5, ZFSet.pair s y ∈ f) ∧
-              (∀ s ∈ ρ 4, ∀ y₁ ∈ ρ 5, ∀ y₂ ∈ ρ 5,
-                ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-              (∀ s₁ ∈ ρ 4, ∀ s₂ ∈ ρ 4, ∀ y ∈ ρ 5,
-                ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) ∧
-          (∀ p ∈ ρ 7, (∃ e ∈ ρ 1, ∃ T ∈ ρ 2, p = ZFSet.pair e T ∧
-            ∀ n ∈ ρ 3, ∃ f ∈ ρ 6,
-              (∀ pr ∈ f, ∃ s ∈ ρ 4, ∃ y ∈ ρ 5, pr = ZFSet.pair s y ∧ dom s = n ∧
-                ∃ a ∈ ρ 3, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ k ∨ a = k) ∧ dom t = n) ∧
-              (∀ s ∈ ρ 4, dom s = n → ∃ y ∈ ρ 5, ZFSet.pair s y ∈ f) ∧
-              (∀ s ∈ ρ 4, ∀ y₁ ∈ ρ 5, ∀ y₂ ∈ ρ 5,
-                ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-              (∀ s₁ ∈ ρ 4, ∀ s₂ ∈ ρ 4, ∀ y ∈ ρ 5,
-                ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) → p ∈ ρ 0)) :=
-      PureDelta0.bex 3 ((PureDelta0.ball 1 hHasKAt).and
-        (PureDelta0.ball 8 (hHasKAt.imp (PureDelta0.mem 0 2))))
-    have hD1 := hRaw.toDefinable1 (M := M) [ESet, TSet, ZFSet.omega.{u}, rndBinSeqs, WSet, FSet, A]
-      (by simp [hESetM, hTSetM, hW, hB, hWSetM, hFSetM, hAM])
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-      simp only [rndHasK, envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-        List.getD_cons_succ]; rfl) hPowAM
-  have hSkMem : ∀ k ∈ ZFSet.omega.{u}, ZFSet.sep (fun p => rndHasK M κ p k) A ∈ Fam := fun k hk =>
-    ZFSet.mem_sep.mpr
-      ⟨(TransitiveModel.mem_powersetIn hAM).mpr ⟨hSliceM k hk, ZFSet.sep_subset⟩,
-        k, hk, fun p hp => (ZFSet.mem_sep.mp hp).2, fun p hpA hpK => ZFSet.mem_sep.mpr ⟨hpA, hpK⟩⟩
-  have hFamCnt : IsCountableIn M Fam := by
-    let sur := ZFSet.sep (fun pr => ∃ k ∈ ZFSet.omega.{u}, ∃ S ∈ Fam, pr = ZFSet.pair k S ∧
-      (∀ p ∈ S, rndHasK M κ p k) ∧ (∀ p ∈ A, rndHasK M κ p k → p ∈ S))
-      (ZFSet.prod ZFSet.omega.{u} Fam)
-    have hSurM : sur ∈ M := by
-      let sh : ℕ → ℕ := fun i =>
-        match i with | 0 => 4 | 1 => 0 | 2 => 6 | 3 => 10 | 4 => 11 | _ => 12
-      have hHasKAt : PureDelta0 (fun τ : ℕ → ZFSet.{u} =>
-          ∃ e ∈ τ 6, ∃ T ∈ τ 7, τ 0 = ZFSet.pair e T ∧
-            ∀ n ∈ τ 4, ∃ f ∈ τ 10,
-              (∀ pr ∈ f, ∃ s ∈ τ 8, ∃ y ∈ τ 9, pr = ZFSet.pair s y ∧ dom s = n ∧
-                ∃ a ∈ τ 4, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ τ 2 ∨ a = τ 2) ∧ dom t = n) ∧
-              (∀ s ∈ τ 8, dom s = n → ∃ y ∈ τ 9, ZFSet.pair s y ∈ f) ∧
-              (∀ s ∈ τ 8, ∀ y₁ ∈ τ 9, ∀ y₂ ∈ τ 9,
-                ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-              (∀ s₁ ∈ τ 8, ∀ s₂ ∈ τ 8, ∀ y ∈ τ 9,
-                ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) :=
-        PureDelta0.bex 6 (PureDelta0.bex 8
-          ((PureDelta0.isPair 1 0 2).and (rnd_pureDelta0_hasK.reindex sh)))
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-          ∃ k ∈ ρ 1, ∃ S ∈ ρ 2, ρ 0 = ZFSet.pair k S ∧
-            (∀ p ∈ S, ∃ e ∈ ρ 3, ∃ T ∈ ρ 4, p = ZFSet.pair e T ∧
-              ∀ n ∈ ρ 1, ∃ f ∈ ρ 7,
-                (∀ pr ∈ f, ∃ s ∈ ρ 5, ∃ y ∈ ρ 6, pr = ZFSet.pair s y ∧ dom s = n ∧
-                  ∃ a ∈ ρ 1, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ k ∨ a = k) ∧ dom t = n) ∧
-                (∀ s ∈ ρ 5, dom s = n → ∃ y ∈ ρ 6, ZFSet.pair s y ∈ f) ∧
-                (∀ s ∈ ρ 5, ∀ y₁ ∈ ρ 6, ∀ y₂ ∈ ρ 6,
-                  ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-                (∀ s₁ ∈ ρ 5, ∀ s₂ ∈ ρ 5, ∀ y ∈ ρ 6,
-                  ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) ∧
-            (∀ p ∈ ρ 8, (∃ e ∈ ρ 3, ∃ T ∈ ρ 4, p = ZFSet.pair e T ∧
-              ∀ n ∈ ρ 1, ∃ f ∈ ρ 7,
-                (∀ pr ∈ f, ∃ s ∈ ρ 5, ∃ y ∈ ρ 6, pr = ZFSet.pair s y ∧ dom s = n ∧
-                  ∃ a ∈ ρ 1, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ k ∨ a = k) ∧ dom t = n) ∧
-                (∀ s ∈ ρ 5, dom s = n → ∃ y ∈ ρ 6, ZFSet.pair s y ∈ f) ∧
-                (∀ s ∈ ρ 5, ∀ y₁ ∈ ρ 6, ∀ y₂ ∈ ρ 6,
-                  ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-                (∀ s₁ ∈ ρ 5, ∀ s₂ ∈ ρ 5, ∀ y ∈ ρ 6,
-                  ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) → p ∈ S)) :=
-        PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-          ((PureDelta0.ball 0 hHasKAt).and
-            (PureDelta0.ball 10 (hHasKAt.imp (PureDelta0.mem 0 1))))))
-      have hD1 := hRaw.toDefinable1 (M := M)
-        [ZFSet.omega.{u}, Fam, ESet, TSet, rndBinSeqs, WSet, FSet, A]
-        (by simp [hW, hFamM, hESetM, hTSetM, hB, hWSetM, hFSetM, hAM])
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-        simp only [rndHasK, envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-          List.getD_cons_succ]; rfl) (TransitiveModel.prod_mem hW hFamM)
-    refine isCountableIn_of_hasSurjectionIn hFamM hW
-      ⟨sur, hSurM, ⟨ZFSet.sep_subset, fun k hk => ?_⟩, fun S hSF => ?_⟩ isCountableIn_omega
-    · let Sk := ZFSet.sep (fun p => rndHasK M κ p k) A
-      have hSkFam : Sk ∈ Fam := hSkMem k hk
-      refine ⟨Sk, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hk, hSkFam⟩, k, hk, Sk, hSkFam, rfl,
-        fun p hp => (ZFSet.mem_sep.mp hp).2, fun p hpA hpK => ZFSet.mem_sep.mpr ⟨hpA, hpK⟩⟩,
-        fun S' hS' => ?_⟩
-      obtain ⟨_, k', _, S'', hS''F, hp, h1, h2⟩ := ZFSet.mem_sep.mp hS'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-      have hS''Sub := ((TransitiveModel.mem_powersetIn hAM).mp (ZFSet.mem_sep.mp hS''F).1).2
-      exact ZFSet.ext fun p => ⟨fun hp => ZFSet.mem_sep.mpr ⟨hS''Sub hp, h1 p hp⟩,
-        fun hp => h2 p (ZFSet.mem_sep.mp hp).1 (ZFSet.mem_sep.mp hp).2⟩
-    · obtain ⟨_, k, hk, h1, h2⟩ := ZFSet.mem_sep.mp hSF
-      exact ⟨k, hk, ZFSet.mem_sep.mpr
-        ⟨ZFSet.pair_mem_prod.mpr ⟨hk, hSF⟩, k, hk, S, hSF, rfl, h1, h2⟩⟩
-  exact ⟨hFamM, hFamCnt, hSkMem⟩
+/-- Random forcing has property (K). -/
+theorem randomPoset_hasPropertyK {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ) :
+    HasPropertyKIn M (randomPoset M κ hκM hωκ) := by
+  intro ρ hρ hρf
+  have hO := aleph1In_mem (M := M)
+  have hB := rndBinSeqs_mem (M := M)
+  have hi := definable_hasInjectionIn (V := M)
+  have hPM := (randomPoset M κ hκM hωκ).P_mem
+  have hle := (randomPoset M κ hκM hωκ).le_mem
+  have hP {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M) := apply_mem_codomain hρf hξ
+  -- the trees of uncountably many conditions have measure at least `1 / (k + 1)`
+  obtain ⟨k, hk, hu⟩ := exists_uncountable_fibre (R := fun k ξ ↦ ∃ e ∈ funsIn M ZFSet.omega κ,
+      ∃ T ∈ powersetIn M rndBinSeqs, apply ρ ξ = ZFSet.pair e T ∧ ∀ n ∈ ZFSet.omega,
+        HasInjectionIn M (rndLevel n) (ZFSet.prod (insert k k) (T ∩ rndLevel n)))
+    hO omega_mem not_isCountableIn_aleph1In isCountableIn_omega (by unfold rndLevel; zfdef [hi])
+    fun ξ hξ ↦ by
+      obtain ⟨e, he, T, hT, h, -, -, -, hpos⟩ := (mem_randomPoset_P hκM hωκ).mp (hP hξ)
+      obtain ⟨k, hk⟩ := exists_nat_one_div_lt hpos
+      exact ⟨zfNat k, zfNat_mem_omega k, e, he, T, hT, h,
+        (le_rndMeas_iff_hasInjectionIn ((mem_powersetIn hB).mp hT).1 k).mp hk.le⟩
+  have hkM : k ∈ M := trans omega_mem hk
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
+  -- among `k + 2` of them two are compatible
+  obtain ⟨A, hA, hAs, hAc, hAl⟩ := exists_uncountable_linked
+    (R := fun ξ η ↦ (randomPoset M κ hκM hωκ).Compat (apply ρ ξ) (apply ρ η))
+    (by unfold ForcingPoset.Compat ForcingPoset.Le; zfdef) (fun _ _ h ↦ h.symm) (k + 1)
+    (sep_mem_of_definable (by unfold rndLevel; zfdef [hi]) hO) hu fun S hS hSW ↦ by
+      by_contra! hno
+      let c := S.equivFinOfCardEq hS
+      have hc (i : Fin (k + 2)) := ZFSet.mem_sep.mp (hSW _ (c.symm i).property)
+      refine rnd_no_k_plus_2_antichain hκM hωκ k (fun i ↦ apply ρ (c.symm i))
+        (fun i ↦ hP (hc i).1) (fun i ↦ ?_) fun i j hij ↦ hno _ (c.symm i).property _
+          (c.symm j).property fun h ↦ hij (c.symm.injective (Subtype.ext h))
+      obtain ⟨e, -, T, hT, h, hm⟩ := (hc i).2
+      exact ⟨e, T, h, (le_rndMeas_iff_hasInjectionIn ((mem_powersetIn hB).mp hT).1 k).mpr hm⟩
+  refine ⟨A, hA, fun ξ hξ ↦ (ZFSet.mem_sep.mp (hAs hξ)).1, hAc, fun ξ hξ η hη ↦ ?_⟩
+  by_cases he : ξ = η
+  · subst he
+    exact .refl (hP (ZFSet.mem_sep.mp (hAs hξ)).1)
+  · exact hAl ξ hξ η hη he
 
-/-- Random-real forcing has the countable chain condition (ccc) in `M`: for any `κ ∈ M` with `ω ⊆
-κ`, every antichain in `randomPoset M κ` is countable in `M`. -/
+/-- Random forcing has the countable chain condition. -/
 theorem randomPoset_hasCCC {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ) :
-    HasCCC M (randomPoset M κ hκM hωκ) := by
-  intro A hAM hAnti
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
-  let WSet := ZFSet.prod ZFSet.omega.{u} rndBinSeqs.{u}
-  have hWSetM : WSet ∈ M := TransitiveModel.prod_mem hW hB
-  let Fam := ZFSet.sep (fun S => ∃ k ∈ ZFSet.omega.{u},
-    (∀ p ∈ S, rndHasK M κ p k) ∧ (∀ p ∈ A, rndHasK M κ p k → p ∈ S))
-    (TransitiveModel.powersetIn M A)
-  obtain ⟨hFamM, hFamCnt, hSkMem⟩ := rnd_ccc_slice_family (M := M) hκM hAM
-  -- Every slice `S ∈ Fam` has `< k + 2` elements, hence is countable in `M`.
-  have hEachCnt : ∀ S ∈ Fam, IsCountableIn M S := by
-    intro S hSF
-    obtain ⟨hSPow, kW, hkW, hS1, _⟩ := ZFSet.mem_sep.mp hSF
-    obtain ⟨hSM, hSSub⟩ := (TransitiveModel.mem_powersetIn hAM).mp hSPow
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hkW
-    obtain ⟨θ, hθM, hθOrd, b, hbM, hbBij⟩ := exists_hasBijectionIn_ordinal hSM
-    have hNotSub : ¬ (zfNat.{u} (k + 2) ⊆ θ) := by
-      intro hSub
-      let p : Fin (k + 2) → ZFSet.{u} := fun i => apply b (zfNat.{u} i.val)
-      have hpS : ∀ i, p i ∈ S := fun i =>
-        apply_mem_codomain hbBij.1.1 (hSub (zfNat_mem_iff.mpr i.isLt))
-      have hpP : ∀ i, p i ∈ (randomPoset M κ hκM hωκ).P := fun i => hAnti.1 (hSSub (hpS i))
-      have hpMeas : ∀ i, ∃ e T, p i = ZFSet.pair e T ∧ (1 : ℝ) / ((k : ℝ) + 1) ≤ rndMeas T := by
-        intro i
-        obtain ⟨e, _, T, hTT, hEq, hAll⟩ := hS1 (p i) (hpS i)
-        obtain ⟨hTM, hTSub⟩ := (TransitiveModel.mem_powersetIn hB).mp hTT
-        refine ⟨e, T, hEq, le_rndMeas_iff.mpr fun n => ?_⟩
-        have hInjN : HasInjectionIn M (rndLevel (zfNat.{u} n))
-            (ZFSet.prod (zfNat.{u} (k + 1)) (T ∩ rndLevel (zfNat.{u} n))) := by
-          obtain ⟨f, hfPow, hC1, hC2, hC3, hC4⟩ := hAll (zfNat n) (zfNat_mem_omega n)
-          obtain ⟨hfM, _⟩ := (TransitiveModel.mem_powersetIn
-            (TransitiveModel.prod_mem hB hWSetM)).mp hfPow
-          refine ⟨f, hfM, ⟨fun pr hpr => ?_, fun s hs => ?_⟩, fun s₁ _ s₂ _ y _ h1 h2 => ?_⟩
-          · obtain ⟨s, hsB, y, _, rfl, hDomS, a, _, t, htT, rfl, hak, hDomT⟩ := hC1 pr hpr
-            exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_sep.mpr ⟨hsB, hDomS⟩,
-              ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_iff.mpr hak.symm,
-                ZFSet.mem_inter.mpr ⟨htT, ZFSet.mem_sep.mpr ⟨hTSub htT, hDomT⟩⟩⟩⟩
-          · obtain ⟨hsB, hDomS⟩ := ZFSet.mem_sep.mp hs
-            obtain ⟨y, hyW, hsy⟩ := hC2 s hsB hDomS
-            refine ⟨y, hsy, fun y' hy' => ?_⟩
-            obtain ⟨_, _, y'', hy''W, hp, _⟩ := hC1 _ hy'
-            obtain ⟨_, rfl⟩ := ZFSet.pair_inj.mp hp
-            exact hC3 s hsB y' hy''W y hyW hy' hsy
-          · obtain ⟨s₁', hs₁'B, y', hy'W, hp1, _⟩ := hC1 _ h1
-            obtain ⟨s₂', hs₂'B, _, _, hp2, _⟩ := hC1 _ h2
-            obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1
-            obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hp2
-            exact hC4 s₁ hs₁'B s₂ hs₂'B y hy'W h1 h2
-        have hCard := (rnd_level_inj_iff (M := M) hTM k n).mp hInjN
-        unfold rndDensity
-        rw [div_le_div_iff₀ (by positivity) (by positivity)]
-        have hR : ((2 ^ n : ℕ) : ℝ) ≤ (((k + 1) * (rndLevelSet T n).card : ℕ) : ℝ) := by
-          exact_mod_cast hCard
-        push_cast at hR; linarith
-      have hpInc : ∀ i j, i ≠ j → ¬ (randomPoset M κ hκM hωκ).Compat (p i) (p j) := by
-        intro i j hij
-        refine hAnti.2 (p i) (hSSub (hpS i)) (p j) (hSSub (hpS j))
-          fun hEq => hij (Fin.ext (zfNat_injective ?_))
-        exact hbBij.1.apply_inj (hSub (zfNat_mem_iff.mpr i.isLt))
-          (hSub (zfNat_mem_iff.mpr j.isLt)) hEq
-      exact rnd_no_k_plus_2_antichain hκM hωκ k p hpP hpMeas hpInc
-    have hθMem : θ ∈ zfNat.{u} (k + 2) := by
-      rcases ZFSet.IsOrdinal.mem_trichotomous hθOrd (isOrdinal_zfNat (k + 2)) with h | rfl | h
-      · exact h
-      · exact (hNotSub fun _ hx => hx).elim
-      · exact (hNotSub fun x hx => hθOrd.isTransitive _ h hx).elim
-    have hθSubW : θ ⊆ ZFSet.omega.{u} := fun x hx =>
-      isOrdinal_omega.isTransitive _ (zfNat_mem_omega (k + 2))
-        ((isOrdinal_zfNat (k + 2)).isTransitive _ hθMem hx)
-    obtain ⟨bInv, hbInvM, hbInvBij⟩ := hasBijectionIn_symm hθM hSM ⟨b, hbM, hbBij⟩
-    exact hasInjectionIn_trans hSM hθM hW ⟨bInv, hbInvM, hbInvBij.1⟩
-      (hasInjectionIn_of_subset hθM hθSubW)
-  -- Finally `A ⊆ ⋃₀ Fam`, so `A` is countable in `M`.
-  refine isCountableIn_of_subset hAM (TransitiveModel.sUnion_mem hFamM) (fun p hpA => ?_)
-    (isCountableIn_sUnion_of_isCountableIn hFamM hFamCnt hEachCnt)
-  obtain ⟨e, heF, T, hTT, rfl, _, _, _, hPos⟩ := (mem_randomPoset_P hκM hωκ).mp (hAnti.1 hpA)
-  obtain ⟨hTM, hTSub⟩ := (TransitiveModel.mem_powersetIn hB).mp hTT
-  obtain ⟨k, hkW, hkAll⟩ := (rnd_posMeas_iff_delta0 hTM hTSub).mp hPos
-  exact ZFSet.mem_sUnion.mpr
-    ⟨ZFSet.sep (fun q => rndHasK M κ q k) A, hSkMem k hkW,
-      ZFSet.mem_sep.mpr ⟨hpA, e, heF, T, hTT, rfl, hkAll⟩⟩
+    HasCCC M (randomPoset M κ hκM hωκ) :=
+  (randomPoset_hasPropertyK hκM hωκ).hasCCC
 
 /-- Under `GCHIn M`, `randomPoset M (aleph2In M)` has size `≤ ℵ₂` in `M`. -/
 theorem randomPoset_P_inj_aleph2_of_gch (hGCH : GCHIn M) :

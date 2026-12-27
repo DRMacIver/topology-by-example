@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.EfimovSpace.Internal
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.Cardinals.CountablePowers
-import TopologyByExample.Forcing.Combinatorics.PressingDown
 import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Density
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+import TopologyByExample.Forcing.Preservation.NiceNames
 
 /-!
 # Coding tests and branches by antichains

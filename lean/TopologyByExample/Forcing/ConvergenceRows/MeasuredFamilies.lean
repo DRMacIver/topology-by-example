@@ -415,7 +415,7 @@ theorem Avoiding.exists_outside {M : CTM.{u}} (ha : Avoiding M.carrier)
     have hstep {δ} (hδ : δ ∈ W) (k : ℕ) : ∃ γ ∈ W, ∀ i ∈ δ, ∀ j ∈ W,
         ZFSet.pair (ZFSet.pair i (zfNat k)) j ∈ κ → j ∈ γ := by
       have hkM : zfNat.{u} k ∈ M.carrier := trans omega_mem (zfNat_mem_omega k)
-      obtain ⟨γ, hγ, h⟩ := exists_countable_bound (N := M.carrier) (trans hW hδ)
+      obtain ⟨γ, hγ, h⟩ := exists_countable_bound (M := M.carrier) (trans hW hδ)
         (isCountableIn_of_mem_aleph1In hδ)
         (R := fun i j ↦ ZFSet.pair (ZFSet.pair i (zfNat k)) j ∈ κ) (by zfdef) fun i hi ↦ by
           obtain ⟨j, hj, -⟩ := hκf.2 _ (ZFSet.pair_mem_prod.mpr
@@ -424,7 +424,7 @@ theorem Avoiding.exists_outside {M : CTM.{u}} (ha : Avoiding M.carrier)
       refine ⟨γ, hγ, fun i hi j _ hj ↦ ?_⟩
       obtain ⟨j', hj', h⟩ := h i hi
       exact (isFunction_of_isFunc hκf).2 _ _ _ hj h ▸ hj'
-    obtain ⟨γ, hγ, hbd⟩ := exists_countable_bound (N := M.carrier) omega_mem
+    obtain ⟨γ, hγ, hbd⟩ := exists_countable_bound (M := M.carrier) omega_mem
       (hasInjectionIn_of_subset omega_mem fun _ h ↦ h)
       (R := fun k γ ↦ ∀ i ∈ W, ∀ j ∈ W, ZFSet.pair (ZFSet.pair i k) j ∈ κ → RowBranch R j y →
         j ∈ γ) (by zfdef [hrb]) fun k hk ↦ by

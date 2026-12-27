@@ -370,7 +370,7 @@ theorem genericSubmodel_val_mem_ground (M : CTM.{u}) (poset : ForcingPoset M.car
   have hτH : τ ∈ heredCardLtIn M.carrier θ := hEl.2.2.1 hτN
   have hAM : A ∈ M.carrier := ((mem_heredCardLtIn hθM hθReg.1).mp hAH).1
   have hτM : τ ∈ M.carrier := ((mem_heredCardLtIn hθM hθReg.1).mp hτH).1
-  -- Dense set `D = { r ∈ P | (∃ a ∈ A, r ⊩ τ = ǎ) ∨ (∀ w ≤ r, ∀ a ∈ A, ¬ w ⊩ τ = ǎ) }`!
+  -- Dense set `D = { r ∈ P | (∃ a ∈ A, r ⊩ τ = ǎ) ∨ (∀ w ≤ r, ∀ a ∈ A, ¬ w ⊩ τ = ǎ) }`.
   let D := ZFSet.sep (fun r =>
     (∃ a ∈ A, ForcesEq poset r τ (check poset.one a)) ∨
     ∀ w ∈ poset.P, poset.Le w r → ∀ a ∈ A, ¬ ForcesEq poset w τ (check poset.one a)) poset.P
@@ -481,7 +481,7 @@ theorem genericSubmodel_val_mem_ground (M : CTM.{u}) (poset : ForcingPoset M.car
       exact ⟨w, ZFSet.mem_sep.mpr ⟨hwP, Or.inl ⟨a, haA, hF⟩⟩, hwu⟩
     · push Not at h
       exact ⟨u, ZFSet.mem_sep.mpr ⟨huP, Or.inr h⟩, poset.le_refl u huP⟩
-  -- `G` meets `D ∩ N`!
+  -- `G` meets `D ∩ N`.
   let DcapN := D ∩ N
   have hDcapNM : DcapN ∈ M.carrier := TransitiveModel.inter_mem hDM hEl.1
   let E := ZFSet.sep (fun w => ∃ a ∈ DcapN, poset.Le w a) poset.P
@@ -500,7 +500,7 @@ theorem genericSubmodel_val_mem_ground (M : CTM.{u}) (poset : ForcingPoset M.car
     (check_mem poset.one_mem (TransitiveModel.trans hAM hValA))
     hτName (isName_check poset.one_mem_P _)).mp hValEq
   rcases (ZFSet.mem_sep.mp hrD).2 with ⟨a₀, ha₀A, hrFa₀⟩ | hrNo
-  · -- Reflect `a ∈ A ∩ N` with `ForcesEq poset r τ (check poset.one a)`!
+  · -- Reflect `a ∈ A ∩ N` with `ForcesEq poset r τ (check poset.one a)`.
     obtain ⟨ψW, hψW⟩ := PureFormula.ex
       ((pureFormula_isCheck.reindex shCk1).and (hPF_eq.reindex shEq1))
     -- Actually bind `a` as variable `0`: `0=a, 1=r, 2=P, 3=le, 4=one, 5=τ, 6=A`

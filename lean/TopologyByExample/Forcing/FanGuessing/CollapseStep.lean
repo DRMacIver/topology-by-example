@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.FanGuessing.SouslinStep
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.Square.Poset
-import TopologyByExample.Forcing.Combinatorics.PressingDown
+import TopologyByExample.Forcing.Cardinals.CountableFunctions
 import TopologyByExample.Forcing.FanGuessing.Iteration
 import TopologyByExample.Forcing.MillerModels.CollapseReflection
 
@@ -118,7 +118,7 @@ private theorem restrict_mem_bounded {T δ : ZFSet.{u}} (ho : aleph1In V ∈ W) 
     (hδ : δ ∈ aleph1In V) : restrict T δ ∈ bounded W (aleph1In V) := by
   have hδo := isOrdinal_aleph1In.isTransitive _ hδ
   have hδW := trans ho hδ
-  obtain ⟨β, hβ, h⟩ := exists_countable_bound (N := W) hδW
+  obtain ⟨β, hβ, h⟩ := exists_countable_bound (M := W) hδW
     (isCountableIn_of_mem_aleph1In (he ▸ hδ)) (R := fun ξ η ↦ ZFSet.pair ξ η ∈ T) (by zfdef)
     fun ξ hξ ↦ by
       obtain ⟨η, hη, -⟩ := hTf.2 ξ (hδo hξ)
@@ -279,7 +279,7 @@ theorem PredictiveExtension.fanGuessingIn_collapse {V : Set ZFSet.{u}} [Transiti
       rw [he] at hξ ⊢
       obtain ⟨η, hη, -⟩ := hgf.2 ξ hξ
       exact ⟨η, (ZFSet.pair_mem_prod.mp (hgf.1 hη)).2, hη⟩
-  unfold IsClubIn at hEc
+  unfold IsClubIn IsClubInAt at hEc
   rw [he] at hEc
   obtain ⟨δ, hδE, -, ζ, hζ, hδζ, hcor⟩ := hT f (hdown hf hfs) x (hdown hx hxs) E
     (hdown hE hEc.1) hEc

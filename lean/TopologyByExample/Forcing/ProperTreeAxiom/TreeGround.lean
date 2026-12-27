@@ -123,7 +123,7 @@ theorem exists_subset (hD : D ∈ V) (hDs : D ⊆ I) (hDz : Adh V R k D (· ∈ 
     have hu : Definable1 V fun y ↦ ∃ η ∈ c, y ∈ apply g η :=
       .bex' (.const hc) (hd.app (.var 0) (.var 1))
     refine ⟨ZFSet.sep (fun y ↦ ∃ η ∈ c, y ∈ apply g η) D, (mem_ctbl hD).mpr
-      ⟨sep_mem_of_definable hu hD, ZFSet.sep_subset, CccPrecaliber.isCountableIn_biUnion hc hD
+      ⟨sep_mem_of_definable hu hD, ZFSet.sep_subset, isCountableIn_biUnion hc hD
         hcc hd fun η hη ↦ ?_⟩, fun η hη ↦ (hgs η hη).mono fun y hy ↦ ?_⟩
     · have h := (mem_ctbl hD).mp (apply_mem_codomain hgf hη)
       exact isCountableIn_of_subset (sep_mem_of_definable

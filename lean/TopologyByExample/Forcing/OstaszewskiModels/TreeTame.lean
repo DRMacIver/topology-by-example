@@ -362,7 +362,7 @@ theorem tame (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hEN : E ∈ N)
       (apply_eq_of_mem hfi h).symm) (hT₁₂ ζ hζ a ha U hU hc hζe x hx).1.mp)⟩
   obtain ⟨hyW, hyf⟩ := (hΦ y).mp hy
   -- a bound for the second coordinates
-  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (N := N) hQ hQc (R := fun q γ ↦
+  obtain ⟨α, hα, hαb⟩ := exists_countable_bound (M := N) hQ hQc (R := fun q γ ↦
     ∀ x ∈ aleph1In N, ZFSet.pair q x ∈ T₂ → x ∈ γ) (by unfold Definable2; zfdef)
       fun q hq ↦ by
         obtain ⟨a, ha, U, hU, hc, hqe⟩ := h.total q (hQW hq)

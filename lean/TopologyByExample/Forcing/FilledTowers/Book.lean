@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.GenericBook
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 public import TopologyByExample.Forcing.Model.Elements
+import TopologyByExample.Forcing.LeftSeparated.Limits
 import TopologyByExample.Forcing.MixedIteration.Rule
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Step
 public import TopologyByExample.Forcing.Model.Elements
-import TopologyByExample.Forcing.Cardinals.InfiniteSets
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

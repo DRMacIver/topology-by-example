@@ -101,7 +101,7 @@ theorem exists_formula_isName_heredCardLtIn {M : Set ZFSet.{u}} [TransitiveModel
       σ ∈ heredCardLtIn M θ → ∀ (ρ : ℕ → ZFSet.{u}), ρ 0 = P → ρ 1 = σ →
       (∀ i, ρ i ∈ heredCardLtIn M θ) →
       (Realize { z | z ∈ heredCardLtIn M θ } φ ρ ↔ IsName P σ) := by
-  -- `∃ S ∈ H(θ), σ ∈ S ∧ IsNameSet P S` where `IsNameSet P S` is `PureDelta0`!
+  -- `∃ S ∈ H(θ), σ ∈ S ∧ IsNameSet P S` where `IsNameSet P S` is `PureDelta0`.
   have hNameSet : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       -- `0=S, 1=P, 2=σ`
       ρ 2 ∈ ρ 0 ∧ ∀ x ∈ ρ 0, ∀ z ∈ x, ∃ τ p, z = ZFSet.pair τ p ∧ τ ∈ ρ 0 ∧ p ∈ ρ 1) :=
@@ -124,7 +124,7 @@ theorem exists_formula_isName_heredCardLtIn {M : Set ZFSet.{u}} [TransitiveModel
     have hPM := ((mem_heredCardLtIn hθM hθReg.1).mp hPH).1
     have hσM := ((mem_heredCardLtIn hθM hθReg.1).mp hσH).1
     obtain ⟨S₀, hS₀M, hσS₀, hNS₀⟩ := IsName.exists_nameSet_mem hPM hσM hσN
-    -- Restrict `S₀` to `S := S₀ ∩ insert σ (tc σ) ∈ H(θ)^M`!
+    -- Restrict `S₀` to `S := S₀ ∩ insert σ (tc σ) ∈ H(θ)^M`.
     let D := insert σ (tc σ)
     have hDH : D ∈ heredCardLtIn M θ :=
       insert_mem_heredCardLtIn hθM hθReg hWθ hσH (tc_mem_heredCardLtIn hθM hθReg.1 hσH)

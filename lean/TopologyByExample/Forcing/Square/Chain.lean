@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
-public import TopologyByExample.Forcing.Preservation.CountablyClosed
+public import TopologyByExample.Forcing.Preservation.Closed
 public import TopologyByExample.Forcing.Square.Bound
 
 /-!
