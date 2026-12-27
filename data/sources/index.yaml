@@ -2460,6 +2460,18 @@
   pages: 1–10
   doi: 10.82665/qagt.34.1_1
   notes: QAGT Part Q (Questions) article
+- id: tkachuk-point-countable-pi-bases
+  kind: reference
+  authors:
+  - Vladimir V. Tkachuk
+  title: Point-countable π-bases in first countable and similar spaces
+  year: 2005
+  journal: Fundamenta Mathematicae
+  volume: '186'
+  number: '1'
+  pages: 55–69
+  doi: 10.4064/fm186-1-4
+
 - id: qagt-v35n1-p1-tkachuk
   kind: reference
   authors:
