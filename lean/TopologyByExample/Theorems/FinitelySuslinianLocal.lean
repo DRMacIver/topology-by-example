@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Theorems.FinitelySuslinian
 public import Mathlib.Topology.Connected.LocallyConnected
 import TopologyByExample.Theorems.PlaneTopology.FrontierBasic
-import TopologyByExample.Theorems.TinyBundle047
+import TopologyByExample.Theorems.ContinuumRadius
+import TopologyByExample.Theorems.TinyBundle045
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -59,24 +60,15 @@ theorem IsFinitelySuslinian.finite_components_near (h : IsFinitelySuslinian S)
     rintro _ ⟨y, hy, rfl⟩
     exact Subset.antisymm (connectedComponentIn_subset _ _)
       (hc.subset_connectedComponentIn hy.1 Subset.rfl)
-  obtain ⟨w, hw, hw'⟩ := not_subset.mp hs
   apply (h.finite_large_components inter_subset_left hkt (half_pos hr)).subset
   rintro _ ⟨y, hy, rfl⟩
   have hy' : y ∈ T := ⟨hy.1, mem_closedBall.mpr
     ((mem_ball.mp hy.2).le.trans (half_le_self hr.le))⟩
   refine ⟨mem_image_of_mem _ hy', ?_⟩
-  have he : T = S \ (closedBall x r)ᶜ := by rw [sdiff_compl]
-  have hB : (connectedComponentIn T y ∩ closure (closedBall x r)ᶜ).Nonempty := by
-    rw [he] at hkt hy' ⊢
-    exact MillerTheory.connectedComponentIn_diff_inter_closure_nonempty_of_compact_diff
-      hc hkt ⟨w, hw, hw'⟩ hy'
-  obtain ⟨z, hz, hz'⟩ := hB
-  have hzout : z ∉ ball x r :=
-    closure_minimal (compl_subset_compl.mpr ball_subset_closedBall) isOpen_ball.isClosed_compl hz'
-  have hbd := hkt.isBounded.subset (connectedComponentIn_subset T y)
-  have hd := dist_le_diam_of_mem hbd hz (mem_connectedComponentIn hy')
+  have hd := le_diam_connectedComponentIn_closedBall hk hc hs hy'
   change r / 2 ≤ diam (connectedComponentIn T y)
-  linarith [not_lt.mp (mt mem_ball.mpr hzout), mem_ball.mp hy.2, dist_triangle z y x]
+  change r - dist y x ≤ diam (connectedComponentIn T y) at hd
+  linarith [mem_ball.mp hy.2]
 
 /-- Every finitely Suslinian compact connected metric set is locally connected. -/
 theorem IsFinitelySuslinian.locallyConnectedSpace (h : IsFinitelySuslinian S)
