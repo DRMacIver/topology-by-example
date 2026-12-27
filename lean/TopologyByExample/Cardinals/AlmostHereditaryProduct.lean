@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.AlmostHereditaryDegree
-public import TopologyByExample.Cardinals.CoverReduction
+public import TopologyByExample.Cardinals.AlmostHereditaryMaps
 import Mathlib.Tactic.TypeStar
 
 /-!

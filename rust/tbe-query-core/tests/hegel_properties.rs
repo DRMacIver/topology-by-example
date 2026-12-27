@@ -375,6 +375,23 @@ fn compact_diagonal_and_iweight_compile_together() {
     verify_lean(&proof.lean, query);
 }
 
+/// Symbolic powers use the chosen representative of the cardinal. The exponent can
+/// enter a bound directly, through a maximum, or as a proof that a coordinate exists.
+#[test]
+fn symbolic_power_and_reversed_product_bounds_compile() {
+    for query in [
+        "forall(x, k : card, t1(x) & k >= 1 -> delta(x) <= delta(x^k))",
+        "forall(x, k : card, compact(x) -> clop(x^k) <= max(k, clop(x)))",
+        "forall(x, k : card, ~connected(x) -> k <= clop(x^k))",
+        "forall(x, k : card, k >= 1 -> clop(x) <= clop(x^k))",
+        "forall(x, k : card, k > 0 -> clop(x) <= clop(x^k))",
+        "forall(x, y, aHL(x * y) <= max(aHL(y), nw(x)))",
+    ] {
+        let proof = positive_proof(load_engine(), query);
+        verify_lean(&proof.lean, query);
+    }
+}
+
 /// Both witnesses need `card ≤ cellularity`, which holds because the space is almost discrete.
 #[test]
 fn guarded_cardinal_rules_are_stated_with_their_guards() {

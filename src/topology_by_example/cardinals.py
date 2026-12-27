@@ -654,18 +654,25 @@ def _clopen_laws():
         id="clopenCount-power-le", operator="power", left=_res_fn(func), op="<=",
         right=_max_term(_EXP_TERM, _arg_fn(0, func)), guards=compact[:1],
         desc="clop(A^κ) ≤ max(κ, clop(A)) for compact A",
-        lean_lines=(instances[0], f"have _cb := {NS}clopenCount_power_le ({{arg0}}) "
-                    "(Quotient.out (({exp}) : Cardinal.{0}))",
-                    "rw [Cardinal.mk_out, Cardinal.lift_id] at _cb"),
+        lean_lines=(
+            instances[0],
+            f"have _cb : {NS}clopenCount (Quotient.out (({{exp}}) : Cardinal.{{0}}) → ({{arg0}})) ≤ "
+            f"max ({{exp}}) ({NS}clopenCount ({{arg0}})) := by\n"
+            f"  simpa only [Cardinal.mk_out, Cardinal.lift_id] using {NS}clopenCount_power_le "
+            "({arg0}) (Quotient.out (({exp}) : Cardinal.{0}))",
+        ),
         lean_module=module,
     )
     yield ConstructionCardinalLaw(
         id="clopenCount-power-ge-exp", operator="power", left=_EXP_TERM, op="<=",
         right=_res_fn(func), guards=(("arg0", "connected", False),),
         desc="κ ≤ clop(A^κ) for disconnected A",
-        lean_lines=(f"have _cb := {NS}lift_mk_le_clopenCount_power ({{arg0}}) "
-                    "(Quotient.out (({exp}) : Cardinal.{0})) (by first | assumption | tauto | grind)",
-                    "rw [Cardinal.mk_out, Cardinal.lift_id] at _cb"),
+        lean_lines=(
+            f"have _cb : ({{exp}}) ≤ {NS}clopenCount "
+            "(Quotient.out (({exp}) : Cardinal.{0}) → ({arg0})) := by\n"
+            f"  simpa only [Cardinal.mk_out, Cardinal.lift_id] using {NS}lift_mk_le_clopenCount_power "
+            "({arg0}) (Quotient.out (({exp}) : Cardinal.{0})) (by first | assumption | tauto | grind)",
+        ),
         lean_module=module,
     )
 
@@ -907,6 +914,14 @@ def _coordinate_laws():
         yield _positive_power_law(func, module)
 
 
+# A comparison with zero or one can certify that the power has a coordinate.
+# Give Lean the two conversions explicitly, including for symbolic exponents.
+_EXP_NONZERO = (
+    "have _cb_nz : (0 : Cardinal) < ({exp}) → ({exp}) ≠ 0 := ne_of_gt",
+    "have _cb_ge1 : (1 : Cardinal) ≤ ({exp}) → ({exp}) ≠ 0 := fun h ↦ ne_of_gt (lt_of_lt_of_le zero_lt_one h)",
+)
+
+
 def _positive_power_law(func, module, guards=(), instances=()):
     return ConstructionCardinalLaw(
         id=f"{func}-power-ge-of-pos", operator="power", exp_gt_zero=True,
@@ -921,6 +936,7 @@ def _positive_power_law(func, module, guards=(), instances=()):
             "  haveI : Nonempty (Quotient.out (({exp}) : Cardinal.{0})) := "
             "Cardinal.mk_ne_zero_iff.mp (by rwa [Cardinal.mk_out])\n"
             f"  exact {NS}{func}_le_power _ _",
+            *_EXP_NONZERO,
         ),
         lean_module=module,
     )
@@ -1180,8 +1196,7 @@ CONSTRUCTION_LAWS: tuple[ConstructionCardinalLaw, ...] = (
             "  exact TopologyByExample.Cardinals.Standard.weight_le_of_embedding "
             "(f := fun (z : {arg0}) (_ : Quotient.out (({exp}) : Cardinal.{0})) ↦ z) "
             "(Function.LeftInverse.isEmbedding (f := fun u : Quotient.out (({exp}) : Cardinal.{0}) → {arg0} ↦ u i₀) (fun _ ↦ rfl) (continuous_apply i₀) (continuous_pi fun _ ↦ continuous_id))",
-            "have _cb_nz : (0 : Cardinal) < ({exp}) → ({exp}) ≠ 0 := ne_of_gt",
-            "have _cb_ge1 : (1 : Cardinal) ≤ ({exp}) → ({exp}) ≠ 0 := fun h ↦ ne_of_gt (lt_of_lt_of_le zero_lt_one h)",
+            *_EXP_NONZERO,
         ),
         lean_module="TopologyByExample.Cardinals.StandardCompact",
     ),
