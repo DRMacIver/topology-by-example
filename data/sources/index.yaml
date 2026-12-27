@@ -187,6 +187,40 @@
     printed page + 6. Chapters are single-author articles with their own
     conventions on separation axioms.
 
+- id: tree-watson-1993-two-moore-manifolds
+  kind: reference
+  authors: [I. J. Tree, W. S. Watson]
+  title: Two Moore manifolds
+  year: 1993
+  publisher: Topology and its Applications 51(1), 27–39
+  url: https://doi.org/10.1016/0166-8641(93)90012-3
+  notes: >-
+    Constructs a locally compact, locally connected, pseudonormal Moore space
+    which is not metrizable, and a pseudocompact one under the continuum
+    hypothesis. Only the abstract was consulted.
+
+- id: dow-2005-property-d-pseudonormality
+  kind: reference
+  authors: [Alan Dow]
+  title: Property D and pseudonormality in first countable spaces
+  year: 2005
+  publisher: Commentationes Mathematicae Universitatis Carolinae 46(2), 369–372
+  url: http://dml.cz/dmlcz/119530
+  notes: >-
+    Theorem 1 shows that every first countable regular space with property D is
+    pseudonormal after adding ℵ₂ Cohen reals to a model of CH.
+
+- id: shelah-1994-cwh-remarks
+  kind: reference
+  authors: [Saharon Shelah]
+  title: Remarks on ℵ₁-metrizable not metrizable first countable spaces and CWH
+  year: 1994
+  publisher: arXiv preprint math/9408202
+  url: https://arxiv.org/abs/math/9408202
+  notes: >-
+    Theorem 4.8 states equivalences between reflection of collectionwise
+    Hausdorffness and reflection of metrizability.
+
 - id: willard
   kind: reference
   authors:
@@ -1006,6 +1040,23 @@
   notes: >-
     Contemporary Mathematics, volume 84. Bibliographic details checked on the
     title and copyright pages. The author is also commonly written Todorčević.
+- id: juhasz-shelah-1986-how-large
+  kind: reference
+  authors: [István Juhász, Saharon Shelah]
+  title: How large can a hereditarily separable or hereditarily Lindelöf space be?
+  year: 1986
+  journal: Israel Journal of Mathematics
+  volume: 53
+  number: 3
+  pages: 355–364
+  doi: 10.1007/BF02786567
+  url: https://shelah.logic.at/papers/231/
+  notes: >-
+    Theorem 1 uses a matrix of bits to obtain dual spaces in Cantor
+    cubes. One has hereditarily separable finite powers and the other
+    has hereditarily Lindelöf finite powers. The latter is dense in its
+    ambient cube, giving the weight computation on pages 358–359.
+
 - id: juhasz-kunen-rudin-1976
   kind: reference
   authors: [I. Juhász, K. Kunen, M. E. Rudin]
@@ -1072,6 +1123,31 @@
   url: https://topology.nipissingu.ca/tp/reprints/v24/tp24119.pdf
   notes: The complete primary article was checked. Section 1 supplies the diamond
     construction; Section 2 adds a separate alpha-one compactification refinement.
+- id: laberge-landver-1994-reflection
+  kind: reference
+  authors: [Tim LaBerge, Avner Landver]
+  title: Reflection and weakly collectionwise Hausdorff spaces
+  year: 1994
+  journal: Proceedings of the American Mathematical Society
+  volume: '122'
+  number: '1'
+  pages: '291–302'
+  doi: 10.1090/S0002-9939-1994-1231038-X
+  url: https://arxiv.org/abs/math/9210203v1
+  notes: Page and theorem locators refer to the 1992 arXiv version.
+- id: hayut-lambie-hanson-2017-square
+  kind: reference
+  authors: [Yair Hayut, Chris Lambie-Hanson]
+  title: Simultaneous stationary reflection and square sequences
+  year: 2017
+  journal: Journal of Mathematical Logic
+  volume: '17'
+  number: '2'
+  pages: '1750010'
+  doi: 10.1142/S0219061317500106
+  url: https://arxiv.org/abs/1603.05556v2
+  notes: Definition 1.1 and Theorem 1.3 of the arXiv version state Jensen's square and its validity in the constructible universe.
+
 - id: jensen-1972-fine-structure
   kind: reference
   authors:
@@ -1392,6 +1468,17 @@
     pages, year) checked against Crossref/Springer. That its Example 1 is the total-ideal
     construction whose finite-zero patterns the bounded part of Bell's ladder space uses is the
     upstream proof's attribution, not checked against the paper.
+
+- id: baillif-2025-non-metrizable-manifolds
+  kind: reference
+  authors: [Mathieu Baillif]
+  title: Non-metrizable manifolds and contractibility
+  year: 2025
+  publisher: Applied General Topology 26(1), 303–339
+  url: https://doi.org/10.4995/agt.2025.21796
+  notes: >-
+    Section 5, pp. 315–316 describes the Prüfer surface on an arbitrary
+    subset of the axis and recalls its contractibility.
 
 - id: baillif-mo-124458
   kind: reference
@@ -3707,3 +3794,95 @@
   pages: 107–122
   url: https://topology.nipissingu.ca/tp/reprints/v36/tp36009.pdf
   notes: Checked the statement and proof of Proposition 5.5.
+
+- id: bell-1981-combinatorial-principle
+  kind: reference
+  authors: [Murray G. Bell]
+  title: On the combinatorial principle P(c)
+  year: 1981
+  journal: Fundamenta Mathematicae
+  volume: '114'
+  pages: 149–157
+  doi: 10.4064/fm-114-2-149-157
+  url: https://doi.org/10.4064/fm-114-2-149-157
+
+- id: ulrich-2018-streamlined
+  kind: reference
+  authors: [Douglas Ulrich]
+  title: A streamlined proof of p = t
+  year: 2018
+  url: https://arxiv.org/abs/1810.09426v1
+
+- id: kojman-pcf
+  kind: reference
+  authors: [Menachem Kojman]
+  title: "The A,B,C of pcf: a companion to pcf theory, part I"
+  year: 1995
+  url: https://arxiv.org/abs/math/9512201v1
+
+- id: kojman-shelah-dowker
+  kind: reference
+  authors: [Menachem Kojman, Saharon Shelah]
+  title: "A ZFC Dowker space in ℵω+1: an application of pcf theory to topology"
+  year: 1995
+  url: https://arxiv.org/abs/math/9512202v1
+
+- id: rudin-1955-dowker
+  kind: reference
+  authors: [Mary Ellen Rudin]
+  title: Countable paracompactness and Souslin’s problem
+  year: 1955
+  journal: Canadian Journal of Mathematics
+  volume: '7'
+  pages: 543–547
+  doi: 10.4153/CJM-1955-058-8
+  url: https://doi.org/10.4153/CJM-1955-058-8
+
+- id: bardyla-osipov-2020
+  kind: reference
+  authors: [Serhii Bardyla, Alexander Osipov]
+  title: On regular κ-bounded spaces admitting only constant continuous mappings into T₁ spaces of pseudo-character ≤ κ
+  year: 2020
+  url: https://arxiv.org/abs/1912.10423v2
+
+- id: fontanella-velickovic-2011
+  kind: reference
+  authors: [Laura Fontanella, Boban Veličković]
+  title: Oscillations and their applications in partition calculus
+  year: 2011
+  publisher: arXiv
+  url: https://arxiv.org/abs/1110.0614v1
+  notes: 'Version 1, 4 October 2011. Section 4 treats oscillations along a scale and colourings that realise arbitrary finite matrices.'
+
+- id: juhasz-soukup-szentmiklossy-anti-urysohn
+  kind: reference
+  authors: [István Juhász, Lajos Soukup, Zoltán Szentmiklóssy]
+  title: Anti-Urysohn spaces
+  edition: arXiv version 1509.01420v1
+  year: 2015
+  url: https://arxiv.org/abs/1509.01420v1
+  notes: >-
+    The abstract states the condition on regular closed sets for infinite Hausdorff
+    spaces. We use the intersection condition without assuming size or separation.
+
+- id: banakh-stelmakh-coregular
+  kind: reference
+  authors: [Taras Banakh, Yaryna Stelmakh]
+  title: A universal coregular countable second-countable space
+  edition: arXiv version 2003.06293v3
+  year: 2020
+  url: https://arxiv.org/abs/2003.06293v3
+  notes: >-
+    The abstract states the finite closure-intersection condition for Hausdorff
+    spaces. We use the same condition on arbitrary spaces for nonempty finite families.
+
+- id: gerlits-nagy-1980-alpha-left
+  kind: reference
+  authors: [J. Gerlits, Zs. Nagy]
+  title: α-left and α-extended spaces
+  year: 1980
+  journal: Russian Mathematical Surveys
+  volume: 35
+  number: 3
+  pages: 201–207
+  url: https://www.mathnet.ru/eng/rm3526

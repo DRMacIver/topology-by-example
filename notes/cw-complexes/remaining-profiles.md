@@ -1,5 +1,11 @@
 # What remains in the compact connected CW study
 
+**Update for 0.10.0.** The [classification](../algebraic-topology/examples.md)
+now has 374 witnesses among 443 candidates. The [small cover](../../content/spaces/rationally-acyclic-small-cover/index.md)
+answers the manifold question below. Subdividing a cross edge in the
+join of the pentagons changes the character calculation. The counts
+and unsuccessful construction below describe the earlier investigation.
+
 The monograph's index is the exact set difference between the candidate
 cover and the distinct witnessed assignments. Its first twelve coordinates
 are homotopy invariants. The other seven start with the fixed-point

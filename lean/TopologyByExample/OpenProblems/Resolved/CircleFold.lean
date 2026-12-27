@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.GoodMaps
-public import TopologyByExample.OpenProblems.Resolved.FoldLift
+public import TopologyByExample.Theorems.FoldLift
 import TopologyByExample.OpenProblems.Resolved.RelativeFold
 import Mathlib.Tactic
 

@@ -77,6 +77,7 @@
 - [two-copies-of-four-point-crown, 8, 4, 4, 4, 4, TopologyByExample.Cardinals.Unfloored.Examples.twoCopiesFourPointCrown]
 - [two-copies-of-one-point-open-extension, 4, 2, 2, 2, 2, TopologyByExample.Cardinals.Unfloored.Examples.twoCopiesOnePointOpenExtension]
 - [two-indiscrete-pairs, 2, 2, 2, 2, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs]
+- [triangle-incidence, 9, 3, 6, 6, 6, TopologyByExample.FiniteIncidence.triangleProfile]
 - [two-point-indiscrete, 1, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete]
 - [two-pole-antipodal-sign-triples, 15, 4, 2, 6, 2, TopologyByExample.Cardinals.Unfloored.SignRanks.twoPole]
 - [two-pole-sign-triples, 28, 8, 2, 12, 2, TopologyByExample.Cardinals.Unfloored.Examples.threeSphere]

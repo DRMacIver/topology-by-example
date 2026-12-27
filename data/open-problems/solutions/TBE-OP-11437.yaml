@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11437
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProjectiveRays.rankedTriple0733
+points: 10
+notes: >-
+  Give each element of the finite sign quotient a positive real ray, with
+  the initial segments of the higher rays approaching every point below.
+  Deleting the points at rational heights leaves a totally disconnected
+  space. Compact Hausdorff subspaces test closedness. The first integral
+  homology has an element of order two by abelianization.

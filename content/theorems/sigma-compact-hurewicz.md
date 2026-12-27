@@ -1,6 +1,8 @@
 ---
 name: Sigma compact spaces are Hurewicz
-kind: general
+kind: implication
+hypotheses: [sigma-compact]
+conclusion: hurewicz
 status: lean
 lean: TopologyByExample.SelectionPrinciples.hurewicz_of_sigmaCompact
 references:

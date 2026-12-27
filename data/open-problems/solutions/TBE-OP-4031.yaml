@@ -1,0 +1,23 @@
+problem_id: TBE-OP-4031
+resolution: literature_resolution
+side: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_bellamyCantorFan
+points: 60
+notes: >-
+  The negative answer follows from published results. Continuous images of
+  the Cantor fan are the uniformly pathwise connected continua (W. Kuperberg,
+  Uniformly pathwise connected continua, in Studies in Topology, Academic
+  Press, 1975, 315–324, as cited in later papers), and I. Krzemińska and
+  J. R. Prajs, Topology Appl. 91 (1999), no. 2, 151–158,
+  DOI 10.1016/S0166-8641(97)00194-6, give one that is not g-contractible.
+  The full texts were not read. In the proof given here, the spoked circle
+  is a metric continuum admitting a continuous surjection from the Cantor
+  fan. The projection of any surjective continuous self-map onto its circle
+  coordinate cannot lift to the real line, whereas a null-homotopy would
+  give such a lift. This also disproves TBE-OP-2464.
+  The proof was developed independently of the published results.

@@ -71,7 +71,9 @@ variable {X : Type} [MetricSpace X] [CompactSpace X] [ContractibleSpace X]
     [DimAtMostOneSpace X]
 
 omit [CompactSpace X] in
-private theorem overlap {A B : Set X} (ha : IsCompact A) (hA : IsConnected A)
+/-- Two subcontinua of a contractible metric space of dimension at most one have
+preconnected intersection. -/
+public theorem overlap {A B : Set X} (ha : IsCompact A) (hA : IsConnected A)
     (hb : IsCompact B) (hB : IsConnected B) : IsPreconnected (A ∩ B) := by
   classical
   by_contra hn

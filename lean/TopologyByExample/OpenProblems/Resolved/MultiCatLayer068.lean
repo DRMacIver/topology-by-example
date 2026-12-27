@@ -496,7 +496,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology unitInterval
-open TopologyByExample.OpenProblems.Solutions.TbeOp0058
+open TopologyByExample.DendroidTrees
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0718
 
@@ -659,7 +659,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology unitInterval
-open TopologyByExample.OpenProblems.Solutions.TbeOp0058
+open TopologyByExample.DendroidTrees
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0718
 

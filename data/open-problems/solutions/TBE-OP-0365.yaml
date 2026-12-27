@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0365
+resolution: literature_resolution
+side: consistent_not
+points: 90
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op0365
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+notes: >-
+  Under Martin's axiom at ℵ₁, record intersections of neighbourhoods at
+  the tips of the branch space over a Q-set of size ℵ₁. Its graph has a
+  point-countable basis and is perfectly normal. The closed discrete
+  tips cannot be separated in the original separable space, so the graph
+  fails even collectionwise Hausdorffness. The positive side is not settled here. Pearl's
+  Classic Problem II credits the failure under MA + ¬CH to J. Silver.
