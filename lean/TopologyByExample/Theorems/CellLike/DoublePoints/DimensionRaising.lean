@@ -26,9 +26,9 @@ namespace TopologyByExample.CellLike
 
 open scoped unitInterval
 
-namespace Paired
+namespace PairedFibres
 
-variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : Paired f p)
+variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : PairedFibres f p)
 
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     [CompactSpace X] [T2Space X] [T2Space Y] [MetrizableSpace Z]
@@ -51,18 +51,18 @@ theorem cellMap (hf : CellMap f) (hp : Continuous p) : CellMap h.collapse := by
   · rw [h.outside hz]
     exact Compactum.of_subsingleton
 
-end Paired
+end PairedFibres
 
 variable {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y]
     [CompactSpace Z] [MetrizableSpace Z]
 
 /-- Suppose a continuous map p from the domain of a dimension-raising
-cell-like map f to a compact metrizable space Z satisfies `Paired f p`.
+cell-like map f to a compact metrizable space Z satisfies `PairedFibres f p`.
 Then Z also has a cell-like map onto an infinite-dimensional compact
 metrizable space. -/
 theorem dimension_raising_of_paired {f : X → Y} (hf : CellMap f) (hy : ∀ n, ¬CoveringDimLe Y n)
-    {p : X → Z} (hp : Continuous p) (h : Paired f p) :
+    {p : X → Z} (hp : Continuous p) (h : PairedFibres f p) :
     ∃ (W : Type) (_ : TopologicalSpace W) (q : Z → W), CompactSpace W ∧ MetrizableSpace W ∧
       (∀ n, ¬CoveringDimLe W n) ∧ CellMap q :=
   ⟨_, _, h.collapse, inferInstance, h.metrizable hf.1 hp,

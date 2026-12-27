@@ -27,9 +27,9 @@ namespace TopologyByExample.CellLike
 
 open scoped unitInterval
 
-namespace Paired
+namespace PairedFibres
 
-variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : Paired f p)
+variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : PairedFibres f p)
 
 /-- The induced map of the original range. -/
 def values (hs : Surjective f) (y : Y) : h.Target :=
@@ -92,6 +92,6 @@ theorem dimension [CompactSpace Y] [CompactSpace Z]
     (fun z K hK hc ↦ ?_) hd
   exact hc.isDiscrete_iff_subsingleton.mp ((h.finite_values hs z).subset hK).isDiscrete
 
-end Paired
+end PairedFibres
 
 end TopologyByExample.CellLike

@@ -25,16 +25,16 @@ namespace TopologyByExample.CellLike
 
 open scoped unitInterval
 
-namespace Paired
+namespace PairedFibres
 
-variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : Paired f p)
+variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : PairedFibres f p)
 
 /-- Equality or the identification of two possibly paired fibres. -/
 def Rel (p : X → Z) (f : X → Y) (a b : Z) : Prop :=
   a = b ∨ ∃ x y, p x = a ∧ p y = b ∧ Enlarge.Rel f p (f x) (f y)
 
 /-- The setoid for the new quotient. -/
-def setoid (h : Paired f p) : Setoid Z where
+def setoid (h : PairedFibres f p) : Setoid Z where
   r := Rel p f
   iseqv := by
     refine ⟨fun _ ↦ Or.inl rfl, ?_, ?_⟩
@@ -50,10 +50,10 @@ def setoid (h : Paired f p) : Setoid Z where
         (h.trans (Or.inr ⟨y, u, rfl, rfl, hu.symm⟩) he')⟩
 
 /-- The ambient quotient by the new relation. -/
-abbrev Target (h : Paired f p) := Quotient h.setoid
+abbrev Target (h : PairedFibres f p) := Quotient h.setoid
 
 /-- The ambient projection. -/
-def collapse (h : Paired f p) : Z → h.Target := Quotient.mk _
+def collapse (h : PairedFibres f p) : Z → h.Target := Quotient.mk _
 
 theorem eq_iff {a b : Z} : h.collapse a = h.collapse b ↔ Rel p f a b := Quotient.eq
 
@@ -86,6 +86,6 @@ theorem fibre (x : X) :
   · rintro ⟨u, hu, rfl⟩
     exact (h.original x u).mpr hu
 
-end Paired
+end PairedFibres
 
 end TopologyByExample.CellLike

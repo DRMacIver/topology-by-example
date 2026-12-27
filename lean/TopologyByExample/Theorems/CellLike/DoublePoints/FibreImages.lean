@@ -25,9 +25,9 @@ namespace TopologyByExample.CellLike
 
 open scoped unitInterval
 
-namespace Paired
+namespace PairedFibres
 
-variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : Paired f p)
+variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : PairedFibres f p)
 
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     [CompactSpace X] [T2Space X] [T2Space Y] [MetrizableSpace Z]
@@ -83,6 +83,6 @@ theorem pair (hf : CellMap f) (hp : Continuous p) {u v : X} (e : u ≠ v) (ep : 
     · rintro ⟨rfl, rfl⟩
       exact Subtype.ext ep
 
-end Paired
+end PairedFibres
 
 end TopologyByExample.CellLike

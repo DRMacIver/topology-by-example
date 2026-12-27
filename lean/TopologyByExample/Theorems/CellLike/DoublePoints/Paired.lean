@@ -28,13 +28,13 @@ open scoped unitInterval
 
 /-- Every collision is a double point, and no fibre of f contains
 two distinct points participating in collisions. -/
-structure Paired {X Y Z : Type*} (f : X → Y) (p : X → Z) : Prop where
+structure PairedFibres {X Y Z : Type*} (f : X → Y) (p : X → Z) : Prop where
   double : ∀ {u v w}, u ≠ v → p u = p v → p u = p w → w = u ∨ w = v
   unique : InjOn f {x | ∃ y, x ≠ y ∧ p x = p y}
 
-namespace Paired
+namespace PairedFibres
 
-variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : Paired f p)
+variable {X Y Z : Type*} {f : X → Y} {p : X → Z} (h : PairedFibres f p)
 
 include h
 
@@ -84,6 +84,6 @@ theorem class_cases (a : Y) :
   · exact Or.inl rfl
   · exact Or.inr ⟨u, v, rfl, rfl, hp⟩
 
-end Paired
+end PairedFibres
 
 end TopologyByExample.CellLike
