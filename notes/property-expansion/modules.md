@@ -1,8 +1,8 @@
 # Index of Lean proofs
 
 The [guide to the properties](research.md) groups results by subject.
-This index gives direct links to the 610 modules added and the one
-revised between `1e7f54333` and `ccbfec7ad`. Each description is
+This index gives direct links to the 613 modules added and the one
+revised between `f5e71b497` and `f5b1a893e`. Each description is
 the heading of the corresponding module.
 
 | Section | Modules |
@@ -10,7 +10,7 @@ the heading of the corresponding module.
 | [Cardinal functions](#cardinal-functions) | 90 |
 | [General theorems](#general-theorems) | 345 |
 | [Constructions](#constructions) | 107 |
-| [Spaces](#spaces) | 65 |
+| [Spaces](#spaces) | 68 |
 | [Catalogue questions](#catalogue-questions) | 4 |
 
 ## Cardinal functions
@@ -616,6 +616,7 @@ the heading of the corresponding module.
 | [`LargeOrientation`](../../lean/TopologyByExample/Spaces/LargeOrientation.lean) | A Hausdorff orientation space above the continuum |
 | [`LinkedCompactRows`](../../lean/TopologyByExample/Spaces/LinkedCompactRows.lean) | A chain of compact rows with countable deletions |
 | [`MarkedBaloghLines`](../../lean/TopologyByExample/Spaces/MarkedBaloghLines.lean) | A Dowker space of countable π-character |
+| [`MooreStrongFrechet`](../../lean/TopologyByExample/Spaces/MooreStrongFrechet.lean) | Moore's L-space is strongly Fréchet–Urysohn |
 | [`OrientationConnected`](../../lean/TopologyByExample/Spaces/OrientationConnected.lean) | Superconnectedness of the orientation space |
 | [`OrientationDegrees`](../../lean/TopologyByExample/Spaces/OrientationDegrees.lean) | Closed pseudocharacter of orientation spaces |
 | [`OrientationLayers`](../../lean/TopologyByExample/Spaces/OrientationLayers.lean) | Closed discrete subsets of the orientation space |
@@ -626,6 +627,7 @@ the heading of the corresponding module.
 | [`Orientations`](../../lean/TopologyByExample/Spaces/Orientations.lean) | The space of finite orientations |
 | [`PixleyRoyDevelopment`](../../lean/TopologyByExample/Spaces/PixleyRoyDevelopment.lean) | A development on the Pixley–Roy hyperspace |
 | [`PrimeIdealNodec`](../../lean/TopologyByExample/Spaces/PrimeIdealNodec.lean) | Nodec on the prime spectrum of the integers |
+| [`ProductFactorProfiles`](../../lean/TopologyByExample/Spaces/ProductFactorProfiles.lean) | Two factors of nonsequential and non-countably metacompact products |
 | [`ScottChainAlmostP`](../../lean/TopologyByExample/Spaces/ScottChainAlmostP.lean) | A Scott chain failing the almost P condition |
 | [`SequenceSelectionExamples`](../../lean/TopologyByExample/Spaces/SequenceSelectionExamples.lean) | Selection properties of the cocountable topology and principal ultrafilters |
 | [`SigmaCantorTrace`](../../lean/TopologyByExample/Spaces/SigmaCantorTrace.lean) | Star-covering obstructions in a refined Cantor cube |
@@ -635,6 +637,7 @@ the heading of the corresponding module.
 | [`SplitArensFort`](../../lean/TopologyByExample/Spaces/SplitArensFort.lean) | A countable space of countable type which is not compactly coherent |
 | [`SuccessorEdgePlank`](../../lean/TopologyByExample/Spaces/SuccessorEdgePlank.lean) | The star-Lindelöf degree of the ordinal plank with a successor edge |
 | [`SuccessorEdgePlank.Basic`](../../lean/TopologyByExample/Spaces/SuccessorEdgePlank/Basic.lean) | An ordinal plank with a successor edge |
+| [`TriangleIncidenceCardinals`](../../lean/TopologyByExample/Spaces/TriangleIncidenceCardinals.lean) | Unfloored cardinal functions of the triangle incidence space |
 | [`TwoCardinalNeighbourhoods`](../../lean/TopologyByExample/Spaces/TwoCardinalNeighbourhoods.lean) | Lindelöf neighbourhoods in the two-cardinal P-space |
 | [`UpperLexChain`](../../lean/TopologyByExample/Spaces/UpperLexChain.lean) | A locally relatively compact P-space without compact open sets |
 | [`UpperLexConnectedness`](../../lean/TopologyByExample/Spaces/UpperLexConnectedness.lean) | Hereditary connectedness of the upper lexicographic segment |

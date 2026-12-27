@@ -8,20 +8,22 @@ construction preserve a property. A shared name alone cannot establish
 that two definitions agree.
 
 The [81 additions](properties.md) bring the total to 394 at
-`ccbfec7ad`. The 273 properties counted in the bounds are unchanged.
+`f5b1a893e`. The 273 properties counted in the bounds are unchanged.
 All 394 are available to deduction before projection. A theorem about an
 uncounted property can therefore rule out an old assignment, and a space
 studied for a new property can witness an old assignment.
 
-Against `1e7f54333`, the catalogue gains 24 individual spaces,
-six constructions and 2,208 theorems. These include 983 transfer
-theorems, 650 implications and 575 other results. See the
+Against `f5e71b497`, the catalogue gains 24 individual spaces,
+six constructions and 2,212 theorems. These include 983 transfer
+theorems, 653 implications and 576 other results. See the
 [pair and triple calculations](coverage.md) for the coverage of
 the enlarged vocabulary. The [proof index](modules.md) links to all
-611 Lean modules added or changed.
+614 Lean modules added or changed.
 
 ## Where to start
 
+* [Sixteen deductions on the earlier properties](examples.md) give
+  concrete ways in which the extra properties [tighten the upper bound](coverage.md#effect-on-the-273-counted-properties).
 * [Density and resolvability](parcels/density.md) lead to examples of
   submaximal and irresolvable spaces. The
   [homology calculation](../../content/theorems/submaximal-homology.md)
@@ -35,16 +37,39 @@ the enlarged vocabulary. The [proof index](modules.md) links to all
   the various requirements on closures of open sets.
 * [Local countability](parcels/local.md) and [neighbourhood tests](parcels/neighbourhood-tests.md)
   connect the multiplicity of bases with cardinal bounds.
+* The [rational product test](../../content/theorems/strong-frechet-iff-rational-product.md)
+  gives strong Fréchet–Urysohn selection on
+  [Moore's L-space](../../content/spaces/moore-zfc-l-space/strongly-frechet-urysohn.md).
+  In the opposite direction, a nonsequential product rules it out for
+  [the collapsed Bernstein set](../../content/spaces/collapsed-bernstein-set/strongly-frechet-urysohn.md).
+  The [space of countable subsets of ω₁](../../content/spaces/countable-subsets-omega-one/p-space.md)
+  is an uncountable P-space and fails countable compactness.
 * [Covers of families](parcels/cover-degrees.md), [covering numbers](parcels/cardinals.md),
   [modified covers](parcels/modified-covers.md), [families of opens](parcels/open-families.md)
   and [diagonal arguments](parcels/diagonals.md) give the background to the
   cardinal functions. Each note links to the proofs and their hypotheses.
+* [Cardinal bounds on the space profiles](parcels/cardinal-bridge.md)
+  include the unfloored values for the triangle incidence space and the
+  exact weight of the Cantor cube refined along its Σ-product.
 * The [countable chain classification](../countable-chains/README.md)
   identifies the single property that can still split a profile. The
   [34-cube calculation](../full-cubes/maximality.md#additional-coordinates)
   rules out 75 of the 82 additional coordinates for each of the 72 cubes.
 
 ## Constructions
+
+The [transfer table](properties.md#transfers) indexes the constructions
+and map rules by property. Every addition occurs in rules for at least
+two constructions. The table links to an example for each property.
+
+Some questions compare two constructions. For nonempty $X$ and $Y$, the
+product $X\times Y$ has each of the following properties exactly when
+the sum $X\sqcup Y$ has it. The query engine uses both directions.
+
+* [The Gerlits–Nagy γ property](../../content/theorems/gamma-space-product-iff-sum.md)
+* [The Gerlits–Nagy δ property](../../content/theorems/delta-space-product-iff-sum.md)
+* [The Hurewicz property in all finite powers](../../content/theorems/omega-hurewicz-product-iff-sum.md)
+* [Powerful Lindelöfness](../../content/theorems/powerfully-lindelof-product-iff-sum.md)
 
 The links in the second column give one transfer theorem for each
 additional construction. The direction matters when recovering
@@ -83,7 +108,7 @@ i-weight uses functional Hausdorffness. The engine checks the domains
 when it applies a bound to a space or to a factor of a construction.
 
 Try these in Find & query. The [regression tests](../../tests/test_query_engine.py)
-cover all five examples.
+cover all six examples.
 
 ```text
 forall(x, compact(x) & t2(x) -> w(x) = delta(x) & iw(x) = w(x))
@@ -91,6 +116,7 @@ forall(x, sigma-closed-discrete(x) -> e(x) = max(aleph0, |x|))
 forall(x, L(gdelta-modification(x)) = Ldelta(x))
 forall(x, y, p-space(x) & lindelof(y) -> L(x * y) <= L(x))
 forall(x, submaximal(x) -> torsion-free-homology(x))
+forall(x, y, ~empty(x) & ~empty(y) & gamma-space(x * y) -> gamma-space(x + y))
 ```
 
 The notation distinguishes the [Gerlits–Nagy δ property](../../content/properties/delta-space.md)
@@ -105,7 +131,7 @@ Use `delta-space` and `delta-set-space` respectively in ASCII.
 * A [refinement of the rationals](../../content/spaces/irresolvable-rationals/index.md)
   [refutes TBE-OP-2993](../../lean/TopologyByExample/OpenProblems/Resolved/SmallExtent.lean).
   Its dispersion character equals its extent. The published question
-  requires a strict inequality. [TBE-OP-11740](../../lean/TopologyByExample/OpenProblems/StrictExtent.lean)
+  requires a strict inequality. [TBE-OP-11743](../../lean/TopologyByExample/OpenProblems/StrictExtent.lean)
   records that formulation and the published positive answer. Formalising
   the published theorem remains a separate task.
 * The [equivalence of TBE-OP-0993 and TBE-OP-0716](../../lean/TopologyByExample/OpenProblems/Resolved/MetricQSpaces.lean)

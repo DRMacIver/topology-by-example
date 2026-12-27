@@ -1,7 +1,7 @@
 # Pairs and triples involving the additional properties
 
 The [81 properties](properties.md) extend a vocabulary of 313.
-The audit at `ccbfec7ad` uses all 394, including the properties omitted
+The audit at `f5b1a893e` uses all 394, including the properties omitted
 from the bounds. The empty space is allowed.
 
 ## Two properties
@@ -49,17 +49,17 @@ positive, so the gain does not enter the implication counts.
 
 Each of the 5,054,508 sets of three distinct properties that meets the
 [additional list](properties.txt) has eight sign patterns. There are
-**39,728,340 answers in ZFC out of 40,436,064** (98.25%).
+**39,729,761 answers in ZFC out of 40,436,064** (98.25%).
 The [breakdown by property](triple-summary.csv) counts a triple once
 under each addition it contains. Only the first row counts it once overall.
 
 | Outcome | Signed triples |
 | --- | ---: |
-| Witness | 35,650,183 |
+| Witness | 35,651,315 |
 | A pair of signs is impossible | 3,543,611 |
-| All three signs are needed for the exclusion | 534,546 |
-| No answer for at least one pair | 338,644 |
-| All pairs realised but no answer for the triple | 369,080 |
+| All three signs are needed for the exclusion | 534,835 |
+| No answer for at least one pair | 338,642 |
+| All pairs realised but no answer for the triple | 367,661 |
 
 The direction $P \land Q \Rightarrow R$ corresponds to the sign pattern
 $P, Q, \neg R$. Count each choice of conclusion once. There are three
@@ -69,12 +69,12 @@ are incompatible or a single hypothesis suffices.
 
 | Additions in the triple | Signed patterns answered | Directions answered | Directions still to settle |
 | ---: | ---: | ---: | ---: |
-| 1 | 31,116,864 of 31,640,544 | 11,562,650 of 11,865,204 | 302,554 |
-| 2 | 7,945,613 of 8,112,960 | 2,937,927 of 3,042,360 | 104,433 |
-| 3 | 665,863 of 682,560 | 244,991 of 255,960 | 10,969 |
-| **Total** | **39,728,340 of 40,436,064** | **14,745,568 of 15,163,524** | **417,956** |
+| 1 | 31,117,800 of 31,640,544 | 11,563,298 of 11,865,204 | 301,906 |
+| 2 | 7,946,046 of 8,112,960 | 2,938,120 of 3,042,360 | 104,240 |
+| 3 | 665,915 of 682,560 | 244,994 of 255,960 | 10,966 |
+| **Total** | **39,729,761 of 40,436,064** | **14,746,412 of 15,163,524** | **417,112** |
 
-The calculation uses 72,234 unconditional profiles, including named
+The calculation uses 72,242 unconditional profiles, including named
 spaces, existence theorems and consequences of construction laws.
 A witness must be common to all three signs. After testing pair
 exclusions, the program computes which signs follow from two fixed
@@ -86,6 +86,39 @@ the smallest number of supporting profiles for any pair in the triple.
 Zero identifies a missing pair. To reproduce the last column of the
 table, keep the rows with exactly one tilde and count how many of the
 three property names are in the additional list.
+
+## Effect on the 273 counted properties
+
+Projecting away the extra properties keeps the set of questions fixed.
+Every realisable assignment to the 273 properties must extend to an
+assignment satisfying the enlarged theory. The [sixteen examples](examples.md)
+show how deductions through uncounted properties rule out combinations
+of counted properties.
+
+The table compares the same projection before and after the additions.
+It gives the raw upper bound from the implications, before reductions
+using the Kolmogorov quotient. The lower bound here uses named spaces
+alone. Two partial profiles are distinguishable as soon as they disagree
+on a property settled in both.
+
+| ZFC calculation | `f5e71b497` | `f5b1a893e` |
+| --- | ---: | ---: |
+| Assignments surviving the implications | 923,163,339,431,280,746 | 922,437,386,710,588,761 |
+| Distinguishable profiles of named spaces | 2,571 | 2,585 |
+
+Thus 725,952,720,691,985 fewer assignments survive. The upper count is
+exact for the clauses used. Some of the survivors may still have no
+realising space. The [bounds calculation](../../src/topology_by_example/scoring.py)
+also uses sums and other constructions to obtain stronger lower bounds.
+
+To reproduce the table, run the following at each revision, substituting
+its short commit ID for `REV`. Read `u_zfc` and `l_zfc_named` under
+`result.bounds` in `all-counts.json`.
+
+```sh
+uv run --with pyganak==2.11.0 tools/scoring.py snapshot-part \
+    --part all-counts --commit REV --out-dir work/expansion/bounds-REV
+```
 
 ## Reproduction
 

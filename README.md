@@ -9,14 +9,14 @@ SAT enumeration. The [verification guide](docs/verification.md) explains what ea
 establishes — and what it does not.
 
 What began as a formalised counterexample catalogue has grown into a library, toolset, and
-research programme spanning **3,821 topological spaces** and **75 parameterised families**,
-**394 properties**, **33 cardinal functions**, **14,754 theorems**,
+research programme spanning **3,832 topological spaces** and **77 parameterised families**,
+**394 properties**, **33 cardinal functions**, **14,933 theorems**,
 [Lean-backed LaTeX monographs](monographs/), an interactive
 browser-based **first-order query engine** (`Find & query`), a **Journal** of standalone
 human-readable mathematical papers (`journal/`), a **countable-transitive-model forcing library**
 (15 models of ZFC, including Gödel's $L$, Laver, and Baumgartner's $\mathsf{PFA}$ model), a
 **cardinal-functions classification library**, a public **open-problems desk** with
-**11,690 formalised entries**, and **two experimental Tier-2 bulk textbook
+**11,691 formalised entries**, and **two experimental Tier-2 bulk textbook
 formalisations** (Engelking's *General Topology* Ch. 1–8 and 1,113 of Halbeisen's 1,898 items).
 
 It builds on two earlier works: Steen & Seebach's book, and [π-Base](https://topology.pi-base.org),
@@ -174,7 +174,7 @@ can be read, checked, and built on without reading raw Lean code.
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- The catalogue relates **394 properties** across **145 constructions**. The bounds use
+- The catalogue relates **394 properties** across **146 constructions**. The bounds use
   **273 counted properties**. The others participate in deductions and queries before
   projection onto the counted properties. See the [property and cardinal function guide](notes/property-expansion/research.md)
   for examples and the [pair and triple audit](notes/property-expansion/coverage.md) for coverage.
