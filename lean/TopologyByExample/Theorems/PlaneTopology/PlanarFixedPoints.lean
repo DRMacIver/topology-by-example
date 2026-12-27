@@ -7,9 +7,8 @@ module
 
 public import TopologyByExample.Theorems.PlaneTopology.PlanarRetractCharacterization
 public import TopologyByExample.Theorems.SphereRetractions
-import TopologyByExample.Theorems.PlaneTopology.JordanDiscs
+public import TopologyByExample.Theorems.PlaneTopology.JordanFilling
 import TopologyByExample.Theorems.PolishSpacesCore
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The fixed-point property for locally connected planar compacta
@@ -26,7 +25,7 @@ David R. MacIver.
 
 @[expose] public section
 
-open Set Metric TauCeti
+open Set Metric
 
 namespace TopologyByExample
 
@@ -36,17 +35,9 @@ variable {K : Set ℂ}
 retract, even when the set is disconnected. -/
 theorem exists_sphere_retraction_of_not_isPreconnected_compl (hk : IsCompact K)
     [LocallyConnectedSpace K] (hu : ¬IsPreconnected Kᶜ) :
-    ∃ r : C(K, sphere (0 : ℂ) 1), ∃ i : C(sphere (0 : ℂ) 1, K), ∀ z, r (i z) = z := by
-  have h : ¬filledHull K ⊆ K := by
-    intro h
-    apply hu
-    have he := Subset.antisymm h (subset_filledHull (K := K))
-    exact he ▸ (isConnected_compl_filledHull
-      (by rw [Complex.rank_real_complex]; exact Cardinal.one_lt_two) hk.isBounded).isPreconnected
-  obtain ⟨x, hx, hn⟩ := not_subset.mp h
-  obtain ⟨e, he, hs⟩ := exists_homeomorph_image_sphere_subset_of_mem_filledHull hk ⟨hx, hn⟩
-  obtain ⟨r, i, _, hr⟩ := exists_retraction_sphere_of_image e hs (he ▸ hn)
-  exact ⟨r, i, hr⟩
+    ∃ r : C(K, sphere (0 : ℂ) 1), ∃ i : C(sphere (0 : ℂ) 1, K), ∀ z, r (i z) = z :=
+  exists_sphere_retraction_of_not_fillsJordanCurves
+    (mt (fillsJordanCurves_iff_isPreconnected_compl hk).mp hu)
 
 /-- A locally connected planar compactum has the fixed-point property
 exactly when it is a continuum with connected complement. -/
