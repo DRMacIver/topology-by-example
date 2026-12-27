@@ -9,7 +9,7 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Interval.Set.Infinite
 public import TopologyByExample.Forcing.CohenSymmetry.Finite
 public import TopologyByExample.Forcing.Internal.Selector
-public import TopologyByExample.Forcing.LargeCardinals.SupercompactCardinals
+public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 
 /-!
 # Constant finite choices on a normal ultrafilter

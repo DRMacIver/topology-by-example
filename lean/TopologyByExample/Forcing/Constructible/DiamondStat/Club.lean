@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.Cardinality
 public import TopologyByExample.Forcing.Combinatorics.ClubRegular
-public import TopologyByExample.Forcing.Constructible.CondensationLemma
+public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Submodels.SkolemHullSize
 
 /-!

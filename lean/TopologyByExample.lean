@@ -1188,8 +1188,8 @@ public import TopologyByExample.Forcing.CompactnessFails.WideStage
 public import TopologyByExample.Forcing.CompactnessFails.WideTables
 public import TopologyByExample.Forcing.CompactnessFails.WideUnbounded
 public import TopologyByExample.Forcing.Constructible.AxL
+public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Constructible.CondensationHull
-public import TopologyByExample.Forcing.Constructible.CondensationLemma
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Constructible.CountableModel
 public import TopologyByExample.Forcing.Constructible.DefinablePowerset
@@ -2005,7 +2005,7 @@ public import TopologyByExample.Forcing.LargeCardinals.Laver.Diamond
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Evaluation
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 public import TopologyByExample.Forcing.LargeCardinals.Sentence
-public import TopologyByExample.Forcing.LargeCardinals.SupercompactCardinals
+public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 public import TopologyByExample.Forcing.LargeCardinals.Ultrapower.Agreement
 public import TopologyByExample.Forcing.LargeCardinals.Ultrapower.Basic
 public import TopologyByExample.Forcing.LargeCardinals.Ultrapower.Closure
@@ -2614,7 +2614,7 @@ public import TopologyByExample.Forcing.PowerCollapse.Realised
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
 public import TopologyByExample.Forcing.PowerCollapse.Structure
 public import TopologyByExample.Forcing.PowerFunction.CHLargePower
-public import TopologyByExample.Forcing.PowerFunction.CohenAlephSeven
+public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
 public import TopologyByExample.Forcing.PowerFunction.CountableBound
 public import TopologyByExample.Forcing.PowerFunction.PeakCertificate

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Axioms.Independence.CH
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.PowerFunction.CohenAlephSeven
+public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
 
 /-!

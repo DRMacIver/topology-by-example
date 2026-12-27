@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Axioms.Independence.Cichon
 public import TopologyByExample.Forcing.Collapse.CH
 import TopologyByExample.Forcing.Examples.CichonCohen
-import TopologyByExample.Forcing.PowerFunction.CohenAlephSeven
+import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
 
 /-!

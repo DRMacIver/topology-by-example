@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Extension.Model
-public import TopologyByExample.Forcing.LargeCardinals.SupercompactCardinals
+public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 import TopologyByExample.Forcing.Examples.KappaCCPreservation
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 import TopologyByExample.Forcing.Precaliber.Toolkit

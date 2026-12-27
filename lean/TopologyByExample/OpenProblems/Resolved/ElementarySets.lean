@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.CondensationLemma
+public import TopologyByExample.Forcing.Constructible.Condensation
 
 /-!
 # Elementary subsets of a constructible level

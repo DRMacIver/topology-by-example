@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Constructible.CondensationLemma
+public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Submodels.Collapse
 public import TopologyByExample.Forcing.Submodels.SkolemHullSize
 

@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.LargeCardinals.SupercompactCardinals
+public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
 public import TopologyByExample.OpenProblems.Resolved.LeastUniverse

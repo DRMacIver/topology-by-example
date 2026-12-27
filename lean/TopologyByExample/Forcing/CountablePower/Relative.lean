@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.CountablePower.Sentence
 import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.HighSplitting.Model
 public import TopologyByExample.Forcing.HighSplitting.Rows
-public import TopologyByExample.Forcing.PowerFunction.CohenAlephSeven
+public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
 
 /-!
