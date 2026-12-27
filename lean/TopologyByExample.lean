@@ -645,6 +645,7 @@ public import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
 public import TopologyByExample.Forcing.Cardinals.PartialFunctions
 public import TopologyByExample.Forcing.Cardinals.Powerset
 public import TopologyByExample.Forcing.Cardinals.Regular
+public import TopologyByExample.Forcing.Cardinals.SmallSubsets
 public import TopologyByExample.Forcing.Cardinals.Successor
 public import TopologyByExample.Forcing.Certificates.Axioms
 public import TopologyByExample.Forcing.Certificates.CH
@@ -1916,6 +1917,7 @@ public import TopologyByExample.Forcing.Iteration.MixPool
 public import TopologyByExample.Forcing.Iteration.NamedPoset
 public import TopologyByExample.Forcing.Iteration.PowerBounds
 public import TopologyByExample.Forcing.Iteration.SequenceIterands
+public import TopologyByExample.Forcing.Iteration.SequenceNames
 public import TopologyByExample.Forcing.Iteration.SmallFamilies
 public import TopologyByExample.Forcing.Iteration.Splice
 public import TopologyByExample.Forcing.Iteration.Succ
@@ -2653,6 +2655,7 @@ public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.Preservation.CCCAlephs
 public import TopologyByExample.Forcing.Preservation.CountablyClosed
 public import TopologyByExample.Forcing.Preservation.NiceNames
+public import TopologyByExample.Forcing.Proper.AlephTwoChain
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Proper.CountableCover
 public import TopologyByExample.Forcing.Proper.CountableGeneric
