@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2464
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.bellamyUniformlyPathConnectedIsGContractible
+side: disproved
+points: 60
+notes: >-
+  The negative answer of Krzemińska and Prajs (1999) follows here by an independent
+  construction. Compact families of parallel turns and labelled spokes give uniform
+  covering paths. A phase lift prevents a surjection from being null-homotopic.
+  The primary text was unavailable and no identification of the examples is assumed.

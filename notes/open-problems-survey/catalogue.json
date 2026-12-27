@@ -72960,7 +72960,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 64, p. 377",
       "axioms_or_forcing_note": "ZFC open problem; related to Houston P65 (solved negatively by Prajs 1989).",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by I. Krzemińska and J. R. Prajs, 'A non-g-contractible uniformly path connected continuum', Topology and its Applications 91 (1999), no. 2, 151-158, DOI 10.1016/S0166-8641(97)00194-6; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved negatively in ZFC. The example uses parallel spiral turns and labelled spokes. Its uniformly controlled paths cover the space, and no null-homotopic self-map is onto. This proves the answer reported by Krzemińska and Prajs, Topology Appl. 91 (1999), 151–158, DOI 10.1016/S0166-8641(97)00194-6. The bibliographic record was checked. The construction was developed independently of the unavailable full text.",
       "rank": 2464,
       "id": "TBE-OP-2464"
     },
