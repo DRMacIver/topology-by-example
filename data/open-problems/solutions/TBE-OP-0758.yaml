@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0758
+resolution: consistent
+side: consistent
+points: 90
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op0758
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+notes: >-
+  Under Martin's axiom at ℵ₁ the graph of the tips of a branch space
+  over a Q-set of size ℵ₁ supplies the metacompact normal nonmetrizable
+  Moore space in the conclusion, without using the premise. The reduction
+  also holds in ZFC from a normal Moore space failing collectionwise
+  Hausdorffness. The unrestricted reduction in ZFC remains open.
