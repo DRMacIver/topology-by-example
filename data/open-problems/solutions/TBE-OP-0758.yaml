@@ -1,7 +1,8 @@
 problem_id: TBE-OP-0758
-resolution: consistent
+resolution: literature_resolution
 side: consistent
-points: 90
+points: 0
+points_waived: true
 date: "2026-12-26"
 contributor: "David R. MacIver"
 github: "DRMacIver"
@@ -15,3 +16,7 @@ notes: >-
   Moore space in the conclusion, without using the premise. The reduction
   also holds in ZFC from a normal Moore space failing collectionwise
   Hausdorffness. The unrestricted reduction in ZFC remains open.
+  Since the premise is not used, the points are waived. Tall's commentary
+  on Question A3 (van Mill and Reed, Open Problems in Topology, p. 24)
+  already records the reduction from a normal first countable space that is
+  not collectionwise Hausdorff.

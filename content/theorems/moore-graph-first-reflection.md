@@ -5,6 +5,10 @@ concerns:
   properties: [first-countable, t2, collectionwise-hausdorff, metrizable]
 status: lean
 lean: TopologyByExample.MooreGraphs.firstMetricReflection_iff
+references:
+  - source: shelah-1994-cwh-remarks
+    locator: 'Theorem 4.8'
+    note: 'An equivalence of this kind, with a brief proof.'
 ---
 ## Statement
 

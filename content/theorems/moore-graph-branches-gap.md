@@ -8,13 +8,13 @@ lean: TopologyByExample.MooreGraphs.Branches.not_normal_of_gap
 ---
 ## Statement
 
-Fix a set $T$ of $\aleph_1$ binary sequences.
-If $\mathfrak c<2^{\aleph_1}$, the
-[graph of its tips](moore-graph-branch-criterion.md) fails to be normal.
+There is a set $T$ of $\aleph_1$ binary sequences such that, if
+$\mathfrak c<2^{\aleph_1}$, the
+[graph of its tips](moore-graph-branch-criterion.md) is not normal.
 
 ## Proof
 
-Cantor space has a countable basis, so it has at most
+Any set $T$ of $\aleph_1$ binary sequences will do. Cantor space has a countable basis, so it has at most
 $\mathfrak c$ closed sets. There are at most
 $\mathfrak c^{\aleph_0}=\mathfrak c$ sequences of closed
 sets and hence at most $\mathfrak c$ relative $F_\sigma$

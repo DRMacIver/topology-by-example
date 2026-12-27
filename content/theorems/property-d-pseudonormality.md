@@ -3,6 +3,10 @@ name: 'Testing pseudonormality on discrete sets'
 kind: general
 status: lean
 lean: TopologyByExample.Forcing.PropertyDCohen.Principle.pseudonormal_iff
+references:
+  - source: dow-2005-property-d-pseudonormality
+    locator: 'Theorem 1, p. 370'
+    note: 'Proves that property D gives pseudonormality in the Cohen extension, by a different argument.'
 ---
 ## Statement
 

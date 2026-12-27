@@ -199,6 +199,28 @@
     which is not metrizable, and a pseudocompact one under the continuum
     hypothesis. Only the abstract was consulted.
 
+- id: dow-2005-property-d-pseudonormality
+  kind: reference
+  authors: [Alan Dow]
+  title: Property D and pseudonormality in first countable spaces
+  year: 2005
+  publisher: Commentationes Mathematicae Universitatis Carolinae 46(2), 369–372
+  url: http://dml.cz/dmlcz/119530
+  notes: >-
+    Theorem 1 shows that every first countable regular space with property D is
+    pseudonormal after adding ℵ₂ Cohen reals to a model of CH.
+
+- id: shelah-1994-cwh-remarks
+  kind: reference
+  authors: [Saharon Shelah]
+  title: Remarks on ℵ₁-metrizable not metrizable first countable spaces and CWH
+  year: 1994
+  publisher: arXiv preprint math/9408202
+  url: https://arxiv.org/abs/math/9408202
+  notes: >-
+    Theorem 4.8 states equivalences between reflection of collectionwise
+    Hausdorffness and reflection of metrizability.
+
 - id: willard
   kind: reference
   authors:

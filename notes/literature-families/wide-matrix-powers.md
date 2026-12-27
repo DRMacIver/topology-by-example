@@ -1,8 +1,10 @@
 # Countable powers of a wide row space
 
 Juhász and Shelah’s *How large can a hereditarily separable or
-hereditarily Lindelöf space be?*, Theorem 1, pp. 356–359, gives a
-matrix construction in a Cohen extension. We start with the separate
+hereditarily Lindelöf space be?*, Theorem 1, pp. 356–359, gives a matrix construction in a Cohen extension.
+Together with their Theorem 2 it gives a space of weight $2^{\mathfrak c}$
+all of whose finite powers are hereditarily Lindelöf, so the consistency of
+existence in TBE-OP-11306 was already known. We start with the separate
 CH construction of a matrix of bits in the library. Its row space
 is a dense subspace of the binary cube on the power set of $\omega_1$.
 

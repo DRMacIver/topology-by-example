@@ -99566,7 +99566,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 28 (Tall), p. 243",
       "axioms_or_forcing_note": "ZFC (raised by Tall in comparing Junqueira's stationary reflection theorem with LaBerge-Landver)",
-      "status_notes": "Open as of 2026. Formalization corrected on 2026-12-11 (issue #46). The closed discrete obstruction has cardinality exactly ℵ₁.",
+      "status_notes": "Answered positively in ZFC. Formalization corrected on 2026-12-11 (issue #46). The closed discrete obstruction has cardinality exactly ℵ₁.",
       "rank": 3411,
       "id": "TBE-OP-3411"
     },
@@ -106845,8 +106845,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 3, p. 156",
-      "axioms_or_forcing_note": "Open in ZFC; constructed consistently under b = c, while ZFC existence remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Independent of ZFC: such a space exists when 𝔡 = ℵ₁, and none exists after adding ℵ₂ Cohen reals to a model of CH.",
+      "status_notes": "Settled as independent of ZFC. Van Douwen and Wage (Small subsets of first countable spaces, 1979) constructed an example under P(c). Dow (Property D and pseudonormality in first countable spaces, Comment. Math. Univ. Carolin. 46 (2005), 369–372) showed that there is none in the Cohen model.",
       "rank": 3672,
       "id": "TBE-OP-3672"
     },

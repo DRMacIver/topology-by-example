@@ -8,6 +8,12 @@ Hausdorff Moore space? The column sequence construction gives
 both examples assuming $\mathfrak d=\aleph_1$. Here is a model
 excluding both examples.
 
+Alan Dow, *Property D and pseudonormality in first countable spaces*,
+Comment. Math. Univ. Carolin. 46 (2005), 369–372, Theorem 1, already
+proved that the first example does not exist in this model. The proof there
+uses an elementary submodel and an intermediate extension. The argument
+below is different.
+
 ## Tests on subsets of the integers
 
 Add $\aleph_2$ Cohen reals over a model of CH. Let $R_i$ be the set

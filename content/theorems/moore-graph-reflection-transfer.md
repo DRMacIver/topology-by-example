@@ -32,9 +32,9 @@ subsets have disjoint expansions. Take
 No cutoff separates all vertices, but a cutoff separates each
 set of at most $\kappa$ labels.
 
-The graph therefore fails
-[collectionwise Hausdorffness](../families/moore-graphs/values/not-collectionwise-hausdorff.md)
-and [metrizability](../families/moore-graphs/results/metrizability.md).
+The graph space is therefore
+[not collectionwise Hausdorff](../families/moore-graphs/values/not-collectionwise-hausdorff.md)
+and hence not [metrizable](../families/moore-graphs/results/metrizability.md).
 The two conclusions at size at most $\kappa$ follow from the
 [small expansion](../families/moore-graphs/results/small-expansions.md)
 and [small subspace](../families/moore-graphs/results/small-subspaces.md)

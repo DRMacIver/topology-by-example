@@ -8,9 +8,10 @@ lean: TopologyByExample.CardinalCharacteristics.aleph_one_lt_pseudoIntersectionN
 ## Statement
 
 [Martin’s axiom at $\aleph_1$](../axioms/martins-axiom-aleph-one.md)
-implies $\aleph_1<\mathfrak p$.
+implies $\aleph_1<\mathfrak p$, where $\mathfrak p$ is the
+[pseudo-intersection number](../axioms/pseudo-intersection-number-continuum.md).
 
-The *pseudointersection number* $\mathfrak p$ is the smallest
+That is, $\mathfrak p$ is the smallest
 size of a family of subsets of $\mathbb N$ whose finite
 intersections are infinite but which has no infinite
 pseudointersection. An infinite pseudointersection is an
@@ -21,7 +22,7 @@ only finitely many of its elements lie outside the member.
 
 Let $\mathcal F$ have size at most $\aleph_1$ and infinite
 finite intersections. Take conditions $(s,E)$ with
-$s\subseteq\mathbb N$ and $E\subseteq\mathcal F$ finite.
+$s\subseteq\mathbb N$ and $E\subseteq\mathcal F$ both finite.
 Extensions enlarge both coordinates, adding to $s$ only
 elements belonging to every member of $E$.
 

@@ -16,3 +16,7 @@ notes: >-
   cover members to fit inside local neighbourhoods. A reflected solution gives
   a strong development and hence a metric. The square example refutes both
   principles consistently. Their positive consistency is unanswered.
+  Shelah (Remarks on ℵ₁-metrizable not metrizable first countable spaces and CWH,
+  arXiv:math/9408202, Theorem 4.8, (A)⇔(B)) states an equivalence of this
+  kind for first countable Hausdorff spaces, with a brief proof. The argument
+  formalised here uses bipartite matrices and a strong development.

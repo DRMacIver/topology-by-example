@@ -32,4 +32,4 @@ Thus [all stars are compact](../../theorems/moore-graph-sum-stars.md).
 These [countable](../../families/moore-graphs/values/countable.md)
 spaces are [locally compact](../../families/moore-graphs/values/locally-compact.md)
 and [metrizable](../../families/moore-graphs/values/metrizable.md).
-Their infinitely many vertices prevent [compactness](../../families/moore-graphs/values/not-compact.md).
+Having infinitely many vertices, they are [not compact](../../families/moore-graphs/values/not-compact.md).

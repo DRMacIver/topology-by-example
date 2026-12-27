@@ -19,7 +19,7 @@ meaning that every subset of $T$ is a relative $F_\sigma$.
 ## Proof
 
 *Sufficiency.* The branch space over a $Q$-set is
-[normal](small-normal-extent.md) and its tips form a closed
+[normal](psi-branches-normal.md) and its tips form a closed
 discrete set. Thus every two disjoint sets of tips have
 disjoint open neighbourhoods. By [recording this separation](moore-graph-recorded-pairs.md)
 the graph satisfies the [normality criterion](../families/moore-graphs/results/normality.md).

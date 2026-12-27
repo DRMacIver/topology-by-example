@@ -1,5 +1,5 @@
 problem_id: TBE-OP-0098
-resolution: consistent
+resolution: literature_resolution
 side: consistent_not
 points: 90
 date: "2026-12-26"
@@ -15,4 +15,6 @@ notes: >-
   size at most ℵ₁ have disjoint open expansions. No vertex family of size ℵ₂
   does. This establishes the negative consistency direction for the catalogue
   assertion. The consistency of the positive principle asked for in the source
-  remains open.
+  remains open. The negative consistency was known: Fleissner from a
+  nonreflecting stationary subset of ω₂, Shelah (arXiv:math/9408202) under
+  MA + ¬CH, and LaBerge and Landver from square.

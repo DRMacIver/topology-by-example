@@ -9,7 +9,7 @@ lean: TopologyByExample.isQSubset_of_lt_pseudoIntersectionNumber
 ## Statement
 
 Let $X$ be second countable and $T_1$. If $Q\subseteq X$
-has size less than the [pseudointersection number](ma-aleph-one-pseudointersection.md)
+has size less than the [pseudo-intersection number](../axioms/pseudo-intersection-number-continuum.md)
 $\mathfrak p$, then $Q$ is a $Q$-set. That is, every subset
 of $Q$ is a relative $F_\sigma$.
 
@@ -34,4 +34,5 @@ the test defining $A_x$ succeeds at all sufficiently late
 $n_j$. Thus
 $$
 S=Q\cap\bigcup_m\bigcap_{j\ge m}(X\setminus U_{n_j}).
-$$ $\blacksquare$
+$$
+$\blacksquare$

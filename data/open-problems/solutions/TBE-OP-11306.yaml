@@ -1,5 +1,5 @@
 problem_id: TBE-OP-11306
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: '2026-12-26'
 contributor: David R. MacIver
@@ -21,4 +21,9 @@ notes: >-
   finite powers give countable ω-subcovers, and regular hereditary
   Lindelöfness makes every closed subset a Gδ. The weight bound follows
   from realization of all finite patterns in the cube. This proves
-  consistency of existence. The ZFC question remains open here.
+  consistency of existence, which was already known. Juhász and Shelah
+  (How large can a hereditarily separable or hereditarily Lindelöf space
+  be?, Israel J. Math. 53 (1986), 355–364, Theorems 1 and 2) obtain, in a
+  forcing extension, a zero-dimensional Hausdorff space of weight 2^𝔠 all
+  of whose finite powers are hereditarily Lindelöf. The recursion here is
+  a different argument, directly from CH. The ZFC question remains open here.

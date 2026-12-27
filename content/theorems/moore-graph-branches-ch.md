@@ -9,9 +9,9 @@ lean: TopologyByExample.MooreGraphs.Branches.not_normal_of_ch
 ---
 ## Statement
 
-Under the [continuum hypothesis](../axioms/ch.md), the
-[graph of branch tips](moore-graph-branch-criterion.md)
-on a fixed set of $\aleph_1$ binary sequences is not normal.
+Under the [continuum hypothesis](../axioms/ch.md) there is a set of
+$\aleph_1$ binary sequences whose
+[graph of branch tips](moore-graph-branch-criterion.md) is not normal.
 
 ## Proof
 

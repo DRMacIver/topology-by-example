@@ -43,5 +43,5 @@ set of size $\aleph_2$. The [high crossings](moore-graph-walk-crossings.md)
 by $\aleph_1$. Thus the space is not collectionwise Hausdorff,
 and hence [not metrizable](../families/moore-graphs/results/collectionwise-hausdorff.md).
 The crossings also give [inseparable sides](../families/moore-graphs/results/crossings-sides.md),
-ruling out [normality](../families/moore-graphs/values/not-normal.md)
-and [countable paracompactness](../families/moore-graphs/values/not-countably-paracompact.md). $\blacksquare$
+so the space is [not normal](../families/moore-graphs/values/not-normal.md)
+and [not countably paracompact](../families/moore-graphs/values/not-countably-paracompact.md). $\blacksquare$

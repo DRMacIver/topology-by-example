@@ -9,11 +9,10 @@ references:
 ---
 ## Statement
 
-Let $D$ be a closed discrete subset of $X(A)$.
-A *disjoint expansion* of $D$ assigns each point of $D$ an open
-neighbourhood, with all these neighbourhoods pairwise disjoint.
-Such an expansion exists if and only if some cutoff separates
-$\{x:v_x\in D\}$.
+A *disjoint expansion* of a subset $D$ of a space assigns to each point
+of $D$ an open neighbourhood, with all these neighbourhoods pairwise
+disjoint. A closed discrete subset $D$ of $X(A)$ has a disjoint expansion
+if and only if some cutoff separates $\{x:v_x\in D\}$.
 
 ## Proof
 

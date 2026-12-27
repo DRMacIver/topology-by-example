@@ -42,5 +42,5 @@ The [continuum hypothesis](../../axioms/ch.md)
 These [perfectly normal](../../families/moore-graphs/values/perfectly-normal.md)
 spaces have a [point-countable basis](../../families/moore-graphs/results/point-countable.md)
 and are [metacompact](../../families/moore-graphs/values/metacompact.md).
-They fail [collectionwise Hausdorffness](../../families/moore-graphs/values/not-collectionwise-hausdorff.md)
-and [metrizability](../../families/moore-graphs/values/not-metrizable.md).
+They are [not collectionwise Hausdorff](../../families/moore-graphs/values/not-collectionwise-hausdorff.md)
+and [not metrizable](../../families/moore-graphs/values/not-metrizable.md).

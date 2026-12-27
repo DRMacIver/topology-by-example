@@ -1,5 +1,5 @@
 problem_id: TBE-OP-3682
-resolution: consistent
+resolution: literature_resolution
 side: consistent_not
 points: 30
 date: "2026-12-26"
@@ -15,4 +15,5 @@ notes: >-
   closed discrete vertex set has cardinality ℵ₂, and every subfamily admitting
   disjoint open expansions has cardinality at most ℵ₁. This gives negative
   consistency for the catalogue assertion. The consistency of positive weak
-  reflection remains unanswered.
+  reflection remains unanswered. The negative consistency was known: Daniels
+  (1988) under MA with 𝔠 = ℵ₂, and LaBerge and Landver, Theorem 3, from square.

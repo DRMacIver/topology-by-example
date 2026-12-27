@@ -7,6 +7,9 @@ references:
   - source: van-douwen-wage-1979-small-subsets
     locator: 'Lemma 3.2, p. 106, and Section 3.4, pp. 107–108'
     note: 'The source relates this existence question to property D. Here the positive direction uses the column sequence example directly.'
+  - source: dow-2005-property-d-pseudonormality
+    locator: 'Theorem 1, p. 370'
+    note: 'With the argument of Section 3.4 of van Douwen and Wage, this gives the statement in the Cohen extension.'
 ---
 ## Statement
 

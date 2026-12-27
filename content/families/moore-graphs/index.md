@@ -129,8 +129,8 @@ gives a perfectly normal example with unseparated vertices under
 [Martin's axiom at $\aleph_1$](../../axioms/martins-axiom-aleph-one.md).
 Under [square](../../axioms/square-omega-one.md) the
 [walk graph](../../spaces/moore-graph-walks/index.md)
-has metrizable subspaces of size at most $\aleph_1$ but lacks
-[normality](values/not-normal.md).
+has metrizable subspaces of size at most $\aleph_1$ but is
+[not normal](values/not-normal.md).
 
 The [recording construction](../../theorems/moore-graph-recording.md)
 and [finite bipartite matrices](../../theorems/moore-graph-matrix.md)

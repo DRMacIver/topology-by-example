@@ -7,6 +7,9 @@ references:
   - source: van-douwen-wage-1979-small-subsets
     locator: 'Example 1.2, p. 104, and Lemma 3.2, p. 106'
     note: 'The paper gives an example under P(c) and compares the existence questions. The dominating list and countable tests here give separate arguments.'
+  - source: dow-2005-property-d-pseudonormality
+    locator: 'Theorem 1, p. 370'
+    note: 'The negative side, in the same Cohen extension, by a different argument.'
 ---
 ## Statement
 
