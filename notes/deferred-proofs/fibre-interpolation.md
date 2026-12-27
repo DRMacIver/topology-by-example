@@ -1,11 +1,11 @@
 # A fibrewise approximation argument for Brechner's question
 
 Problem 4044 concerns homeomorphisms of the pseudo-arc preserving
-every composant. The project records the positive answer of A. Codenotti
-and M. Lupini, *Two generators for the homeomorphism group of the
-pseudo-arc*, Theorem B and its corollaries, DOI 10.5281/zenodo.24425262.
-I checked the public abstract and the project's earlier account. The
-full preprint was inaccessible. The abstract of the companion treatment
+every composant. The positive answer is reported by A. Codenotti and M. Lupini, *Two
+generators for the homeomorphism group of the pseudo-arc*, Zenodo preprint
+v2 (21 November 2026), DOI 10.5281/zenodo.24425262, Theorem C and
+Corollary 1.1. The argument below was developed from the public abstract
+and the project's earlier account, not from the preprint's proof. The abstract of the companion treatment
 of stable extension and fibre interpolation, DOI 10.5281/zenodo.25150840,
 suggested using a single Whitney level. I developed this argument from
 those descriptions. No factorisation into stable maps is needed.

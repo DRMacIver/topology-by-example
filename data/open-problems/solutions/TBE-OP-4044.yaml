@@ -9,4 +9,13 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.lewis71PseudoArcCompo
 side: proved
 points: 60
 notes: >-
-  The graph approximation preserves the individual parts of a continuous Whitney partition. Each point and its image therefore share a proper subcontinuum. Both directions of the map are approximated uniformly. Codenotti and Lupini, Two generators for the homeomorphism group of the pseudo-arc, DOI 10.5281/zenodo.24425262, report the positive answer. The Lean proof is a direct fibre interpolation argument developed from the abstracts and local survey, without assuming the preprints or proving the stronger generation result.
+  The graph approximation preserves the individual parts of a continuous
+  Whitney partition. Each point and its image therefore share a proper
+  subcontinuum. Both directions of the map are approximated uniformly. A.
+  Codenotti and M. Lupini, Two generators for the homeomorphism group of the
+  pseudo-arc, Zenodo preprint v2, DOI 10.5281/zenodo.24425262, Theorem C and
+  Corollary 1.1, report the positive answer. The Lean proof is a direct
+  fibre interpolation argument that neither assumes the preprint nor proves
+  its stronger generation result. It uses the continuous Whitney levels and
+  fine pseudo-arc chains formalised by Lucas Wiman, and extends the chain
+  matching lemmas generalised under his direction.

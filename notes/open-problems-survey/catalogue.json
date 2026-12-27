@@ -13215,7 +13215,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hoehn–Oversteegen–Tymchatyn, Continuum Theory, Problem 1.7 (general case), p. 583",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Yes in ZFC. Hereditary indecomposability and span zero give interval surjections with arbitrarily small fibres. The proof also works with surjective semispan zero. See L. C. Hoehn and L. G. Oversteegen, A complete classification of homogeneous plane continua, Acta Math. 216 (2016), 177–216, arXiv:1409.6324v2, Theorem 1 and Section 8.",
+      "status_notes": "Yes in ZFC. Hereditary indecomposability and span zero give interval surjections with arbitrarily small fibres. The proof also works with surjective semispan zero. See L. C. Hoehn and L. G. Oversteegen, A complete classification of homogeneous plane continua, Acta Math. 216 (2016), 177–216, arXiv:1409.6324v2, Theorem 1, Sections 5–7, and Theorem 1′ in Section 8.",
       "rank": 350,
       "id": "TBE-OP-0350"
     },
@@ -85669,7 +85669,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 6, p. 627",
-      "axioms_or_forcing_note": "ZFC (Charalambous 2006 gave snake-like compacta with 1 <= Dg < ind = Ind = n, without determining whether Dg must equal 1).",
+      "axioms_or_forcing_note": "ZFC. Charalambous (2006) gave snake-like compacta with 1 <= Dg < ind = Ind = n without determining Dg. Charalambous and Krzempek (2010) showed that Dg can exceed 1.",
       "status_notes": "No in ZFC. M. G. Charalambous and J. Krzempek, On Dimensionsgrad, resolutions, and chainable continua, Fund. Math. 209 (2010), 243–265, DOI 10.4064/fm209-3-3, Theorem 5.7 and Remark 5.8(2). The formalisation uses a variant over the tent inverse limit. The resulting connected nondegenerate chainable compact Hausdorff space admits two closed levels such that every closed cut between them contains an arc.",
       "rank": 2913,
       "id": "TBE-OP-2913"
@@ -116724,7 +116724,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Brechner, Problem 4 (part 2), p. 144",
       "axioms_or_forcing_note": "ZFC (Lewis proved non-identity stable homeomorphisms of P exist)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether stable homeomorphisms generate the entire composant-preserving subgroup of H(P).",
+      "status_notes": "Reported yes in ZFC by A. Codenotti and M. Lupini, Zenodo preprint v2, DOI 10.5281/zenodo.24425262, Corollary 1.1 (unrefereed). Not yet formalised here.",
       "rank": 4021,
       "id": "TBE-OP-4027"
     },
@@ -116751,7 +116751,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Brechner, Problem 4 (part 1), p. 144",
       "axioms_or_forcing_note": "ZFC (normal subgroup structure of H(P))",
-      "status_notes": "Open in ZFC as of 2026. Asks whether the composant-preserving normal subgroup of H(P) is minimal nontrivial normal.",
+      "status_notes": "Reported yes in ZFC by A. Codenotti and M. Lupini, Zenodo preprint v2, DOI 10.5281/zenodo.24425262, Corollary 1.1 and Proposition 5.4 (unrefereed). Not yet formalised here.",
       "rank": 4022,
       "id": "TBE-OP-4028"
     },
@@ -117196,7 +117196,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 71, p. 173",
       "axioms_or_forcing_note": "ZFC (topological structure of H(P))",
-      "status_notes": "Yes in ZFC. The verified proof interpolates homeomorphisms on the parts of a high Whitney level and controls both maps and inverses. It proves setwise preservation of all composants. A. Codenotti and M. Lupini, Two generators for the homeomorphism group of the pseudo-arc, Zenodo preprint v2, DOI 10.5281/zenodo.24425262, report the positive answer. The formal proof uses a direct chain argument informed by the public abstracts and does not require the stronger stable subgroup theorem.",
+      "status_notes": "Yes in ZFC. The verified proof interpolates homeomorphisms on the parts of a high Whitney level and controls both maps and inverses. Every composant is preserved setwise. A. Codenotti and M. Lupini, Two generators for the homeomorphism group of the pseudo-arc, Zenodo preprint v2, DOI 10.5281/zenodo.24425262, Theorem C and Corollary 1.1, report the positive answer. The printed problem also asks whether the subgroup is of first category. The preprint reports that it is, and that part is not formalised here.",
       "rank": 4038,
       "id": "TBE-OP-4044"
     },

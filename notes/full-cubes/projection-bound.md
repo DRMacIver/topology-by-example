@@ -107,6 +107,8 @@ stabiliser, together with torsion or infinite generation in homology
 or in the fundamental group. A missing witness is no evidence of
 an obstruction, and none of these patterns has been excluded.
 They are useful in both directions. A space realising one fills a gap
-in the constructions, and a proof that one is impossible gives the bound 41.
+in the constructions, and a proof that one is impossible gives the bound 41. All $2^{21}$
+patterns [have since been realised](core-cube.md) in ZFC, so a new bound has to come
+from other properties.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

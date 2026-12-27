@@ -62,4 +62,7 @@ cannot switch from one finite spoke to another. Sampling one time in
 each rectangle places all labels encountered in a compact countable
 subset of the unit interval. Such a set cannot contain the dense labels.
 
+The recorded award for 2464 is for a separate construction, the spoked
+circle. The argument here is a second proof.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

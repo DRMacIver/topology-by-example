@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.DendriteC2.Pasting
 
 /-!
-# Reassembling a dendrite from its closure of the branch set and edges
+# Reassembling a dendrite from the closure of its branch set and its edges
 
 Orient each closed edge according to its prescribed attachments.
 The resulting maps agree on every overlap. The incidence condition
@@ -78,7 +78,7 @@ private theorem bijective_paste (σ : Edge X ≃ Edge Y)
     obtain ⟨e, he'⟩ := σ.surjective (edgeAt (show y ∈ regular Y from h))
     exact (he e).subset_range (by rw [he']; exact subset_closure (mem_edgeAt h))
 
-/-- Extend compatible maps of the two closure of the branch sets and of the edge indices
+/-- Extend compatible maps of the closures of the two branch sets and of the edge indices
 to a homeomorphism of the entire dendrites. -/
 theorem reassemble (h : (branches X).Nonempty)
     (a : Skeleton X ≃ₜ Skeleton Y) (σ : Edge X ≃ Edge Y)

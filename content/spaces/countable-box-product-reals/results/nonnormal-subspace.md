@@ -3,8 +3,8 @@ name: A nonnormal subspace from a convergent sequence
 status: lean
 lean: TopologyByExample.BoxNormality.nonnormal_subspace
 references:
-  - {source: van-douwen-1975-box-products, locator: "Section 2, pp. 128–129"}
-  - {source: steen-seebach-2e, locator: "Appendix, note 109, pp. 224–225"}
+  - {source: van-douwen-1975-box-products, locator: "Section 2, pp. 128–129", note: "the product of the irrationals with the box power of a convergent sequence is not normal"}
+  - {source: steen-seebach-2e, locator: "Appendix, note 109, pp. 224–225", note: "mentions this subspace"}
 ---
 ## Statement
 
