@@ -90,43 +90,55 @@ private theorem truncate (hk : IsCompact B) (hc : IsPreconnected B)
   · exact ⟨B, Subset.rfl, hk, ⟨⟨p, hp⟩, hc⟩, hp,
       fun x hx => le_of_not_gt fun h' => h ⟨x, hx, h'⟩, z, hz, rfl⟩
 
-/-- Any sufficiently large compact connected set contains a subcontinuum
-carrying a local fold at the required scale. -/
-theorem exists_of_dist (hk : IsCompact B) (hc : IsPreconnected B)
-    {s t : Space} (hs : s ∈ B) (ht : t ∈ B) (hd : 8 * η < dist s t)
-    (hδ : 0 < δ) (hle : δ ≤ η) : Nonempty (LocalFold B δ η) := by
-  obtain ⟨w, e, hw, _, _, he, he', hi, hn, _⟩ := fine hδ
-  obtain ⟨p, hp, hpw⟩ := hk.exists_isMinOn ⟨s, hs⟩ hw.continuousOn
-  obtain ⟨z, hz, hpz⟩ : ∃ z ∈ B, 4 * η < dist p z := by
-    by_cases h : 4 * η < dist p s
-    · exact ⟨s, hs, h⟩
-    · refine ⟨t, ht, ?_⟩
-      linarith [dist_triangle s p t, dist_comm s p]
-  have hwz : w p < w z := by
-    refine lt_of_le_of_ne (hpw hz) fun h => ?_
-    have := hn p z (by rw [h, sub_self, abs_zero]; positivity)
-    linarith
-  obtain ⟨K, hkb, hck, hconn, hpk, hmax, q, hq, hqz⟩ :=
-    truncate hk hc hp hz hw hwz.le
+private theorem oriented_chart {s t : Space} (hd : δ < dist s t) (hδ : 0 < δ) :
+    ∃ (w : Space → ℝ) (e : ℝ), Continuous w ∧ w s < w t ∧ 0 < e ∧ e < 1 - e ∧
+      (∀ x, w x ∈ Icc (0 : ℝ) 1) ∧ (∀ x y, |w x - w y| ≤ 4 * e → dist x y < δ) := by
+  obtain ⟨w, e, hw, -, -, he, he', hi, hn, -⟩ := fine hδ
+  have h : w s ≠ w t :=
+    fun h => hd.not_gt (hn s t (by rw [h, sub_self, abs_zero]; positivity))
+  rcases lt_or_gt_of_ne h with h | h
+  · exact ⟨w, e, hw, h, he, he', hi, hn⟩
+  refine ⟨fun x => 1 - w x, e, continuous_const.sub hw, by linarith, he, he', ?_, ?_⟩
+  · intro x
+    exact ⟨sub_nonneg.mpr (hi x).2, sub_le_self _ (hi x).1⟩
+  · intro x y hxy
+    apply hn
+    rwa [abs_sub_comm, sub_sub_sub_cancel_left] at hxy
+
+/-- The fold can be placed with each end arbitrarily close to a prescribed
+point, given two points separated by more than the sum of the required
+endpoint separation and the two tolerances. -/
+theorem exists_near (hk : IsCompact B) (hc : IsPreconnected B)
+    {s t : Space} (hs : s ∈ B) (ht : t ∈ B) (hd : 3 * η + 2 * δ < dist s t)
+    (hδ : 0 < δ) (hle : δ ≤ η) :
+    ∃ L : LocalFold B δ η, dist L.p.val s < δ ∧ dist L.q.val t < δ := by
+  obtain ⟨w, e, hw, hwst, he, he', hi, hn⟩ := oriented_chart
+    (show δ < dist s t by linarith) hδ
+  obtain ⟨A, hab, hca, hco, hsa, hmax, q, hq, hqt⟩ :=
+    truncate hk hc hs ht hw hwst.le
+  obtain ⟨K, hka, hck, hconn, hqk, hmin, p, hpk, hp'⟩ :=
+    truncate hca hco.2 hq hsa hw.neg (neg_le_neg (hwst.le.trans hqt.ge))
+  have hps : w p = w s := neg_injective hp'
+  have hleft : dist p s < δ := hn p s (by rw [hps, sub_self, abs_zero]; positivity)
+  have hright : dist q t < δ := hn q t (by rw [hqt, sub_self, abs_zero]; positivity)
   have hpq : 3 * η < dist p q := by
-    have := hn q z (by rw [hqz, sub_self, abs_zero]; positivity)
-    linarith [dist_triangle p q z]
-  let r := w z - w p
-  have hr : 0 < r := sub_pos.mpr hwz
-  have hr' : r ≤ 1 := sub_le_self _ (hi p).1 |>.trans (hi z).2
-  let u : Space → ℝ := fun x => (w x - w p) / r
+    linarith [dist_triangle s p t, dist_triangle p q t, dist_comm s p]
+  let r := w t - w s
+  have hr : 0 < r := sub_pos.mpr hwst
+  have hr' : r ≤ 1 := sub_le_self _ (hi s).1 |>.trans (hi t).2
+  let u : Space → ℝ := fun x => (w x - w s) / r
   have hu : Continuous u := (hw.sub continuous_const).div_const _
-  have hup : u p = 0 := by simp [u]
-  have huq : u q = 1 := by simpa [u, hqz, r] using div_self hr.ne'
+  have hup : u p = 0 := by simp [u, hps]
+  have huq : u q = 1 := by simpa [u, hqt, r] using div_self hr.ne'
   have huK (x) (hx : x ∈ K) : u x ∈ Icc (0 : ℝ) 1 :=
-    ⟨div_nonneg (sub_nonneg.mpr (hpw (hkb hx))) hr.le,
-     (div_le_one hr).2 (sub_le_sub (hmax x hx) le_rfl)⟩
+    ⟨div_nonneg (sub_nonneg.mpr (neg_le_neg_iff.mp (hmin x hx))) hr.le,
+      (div_le_one hr).2 (sub_le_sub (hmax x (hka hx)) le_rfl)⟩
   let a := e / 2
   have ha : 0 < a := half_pos he
   have ha' : a < 1 - a := by unfold a; linarith
   obtain ⟨v, hv, hvp, hvq, hv'⟩ := fold u hu hup huq a ha ha'
-  refine ⟨⟨K, hkb, hck, hconn, ⟨p, hpk⟩, ⟨q, hq⟩, u, v, hu, hv, a, ha, ha', huK,
-    hvp, hvq, hv', hup, huq, hpq, fun x y h => hn x y ?_⟩⟩
+  refine ⟨⟨K, hka.trans hab, hck, hconn, ⟨p, hpk⟩, ⟨q, hqk⟩, u, v, hu, hv, a, ha, ha',
+    huK, hvp, hvq, hv', hup, huq, hpq, fun x y h => hn x y ?_⟩, hleft, hright⟩
   have heq : w x - w y = (u x - u y) * r := by
     unfold u
     rw [← sub_div, div_mul_cancel₀ _ hr.ne']
@@ -135,6 +147,14 @@ theorem exists_of_dist (hk : IsCompact B) (hc : IsPreconnected B)
   refine (mul_le_of_le_one_right (abs_nonneg _) hr').trans ?_
   unfold a at h
   linarith
+
+/-- Any sufficiently large compact connected set contains a subcontinuum
+carrying a local fold at the required scale. -/
+theorem exists_of_dist (hk : IsCompact B) (hc : IsPreconnected B)
+    {s t : Space} (hs : s ∈ B) (ht : t ∈ B) (hd : 8 * η < dist s t)
+    (hδ : 0 < δ) (hle : δ ≤ η) : Nonempty (LocalFold B δ η) := by
+  obtain ⟨L, -, -⟩ := exists_near hk hc hs ht (η := η) (by linarith) hδ hle
+  exact ⟨L⟩
 
 variable (L : LocalFold B δ η)
 
