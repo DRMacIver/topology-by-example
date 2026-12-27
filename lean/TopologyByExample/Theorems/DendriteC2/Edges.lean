@@ -154,6 +154,16 @@ theorem of_leaf (hx : x ∈ closure e.val) (hl : Leaf x) : x ∈ e.val := by
   obtain ⟨z, hz, hz'⟩ := mem_closure_iff.mp hcl _ (side_open y x) (side_self hxy)
   exact hfree z hz hz'
 
+/-- Every edge has an endpoint in the closed skeleton if branching occurs. -/
+theorem meets_skeleton (e : Edge X) (h : (branches X).Nonempty) :
+    ∃ p ∈ closure (branches X), p ∈ closure e.val := by
+  by_contra! hn
+  have hc : IsClosed e.val := isClosed_of_closure_subset fun p hp ↦
+    Edge.of_regular hp (fun h' ↦ hn p h' hp)
+  have he := IsClopen.eq_univ ⟨hc, e.isOpen⟩ e.connected.nonempty
+  obtain ⟨p, hp⟩ := h
+  exact regular_not_branch (e.subset (he.symm ▸ mem_univ p)) hp
+
 end Edge
 
 namespace Edge

@@ -37,9 +37,9 @@ private theorem on_closed {S : Set X} (hc : IsClosed S) (h : ContinuousOn f S)
     exact mem_of_superset (hv.mem_nhds hV) fun z hz hz' ↦ hs ⟨hz, hz'⟩
   · exact mem_of_superset (hc.isOpen_compl.mem_nhds hxs) fun _ h h' ↦ (h h').elim
 
-variable [ClosedEnds X] [Tree Y]
+variable [Tree X] [Tree Y]
 
-/-- A map continuous on the closed branch set and each closed edge is
+/-- A map continuous on the closure of the branch set and each closed edge is
 continuous when it matches the closed edges according to a bijection. -/
 theorem continuous_paste (h : (branches X).Nonempty) (σ : Edge X ≃ Edge Y)
     (hc : ContinuousOn f (closure (branches X)))
@@ -65,9 +65,9 @@ theorem continuous_paste (h : (branches X).Nonempty) (σ : Edge X ≃ Edge Y)
     · exact h₂ e her hze
     have hes : e ∉ s := fun h ↦ her (.inl h)
     have het : σ e ∉ t := fun h ↦ her (.inr h)
-    obtain ⟨a, ha, hae⟩ := e.incident h
+    obtain ⟨a, ha, hae⟩ := e.meets_skeleton h
     have haw := hs' e hes ⟨z, hze, hz⟩ hae
-    exact ht' (σ e) het ⟨f a, hm e hae, hwv ⟨haw, subset_closure ha⟩⟩ (hm e hze)
+    exact ht' (σ e) het ⟨f a, hm e hae, hwv ⟨haw, ha⟩⟩ (hm e hze)
   · let e := edgeAt (show x ∈ regular X from hx)
     have hxe : x ∈ e.val := mem_edgeAt hx
     exact (he e x (subset_closure hxe)).continuousAt

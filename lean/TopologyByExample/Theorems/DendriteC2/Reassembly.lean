@@ -8,11 +8,11 @@ module
 public import TopologyByExample.Theorems.DendriteC2.Pasting
 
 /-!
-# Reassembling a dendrite from its closed branch set and edges
+# Reassembling a dendrite from its closure of the branch set and edges
 
 Orient each closed edge according to its prescribed attachments.
 The resulting maps agree on every overlap. The incidence condition
-guarantees that interior points cannot map to the closed branch set.
+guarantees that interior points cannot map to the closure of the branch set.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -42,9 +42,9 @@ private theorem on_subspace {S : Set X} {T : Set Y} (a : S ≃ₜ T)
     obtain ⟨x, hx⟩ := a.surjective ⟨y, hy⟩
     exact ⟨x.val, x.property, (ha x).trans (congrArg Subtype.val hx)⟩
 
-variable [ClosedEnds X] [ClosedEnds Y]
+variable [Tree X] [Tree Y]
 
-omit [ClosedEnds X] in
+omit [Tree X] in
 private theorem bijective_paste (σ : Edge X ≃ Edge Y)
     (ha : BijOn f (closure (branches X)) (closure (branches Y)))
     (he : ∀ e : Edge X, BijOn f (closure e.val) (closure (σ e).val))
@@ -78,7 +78,7 @@ private theorem bijective_paste (σ : Edge X ≃ Edge Y)
     obtain ⟨e, he'⟩ := σ.surjective (edgeAt (show y ∈ regular Y from h))
     exact (he e).subset_range (by rw [he']; exact subset_closure (mem_edgeAt h))
 
-/-- Extend compatible maps of the two closed branch sets and of the edge indices
+/-- Extend compatible maps of the two closure of the branch sets and of the edge indices
 to a homeomorphism of the entire dendrites. -/
 theorem reassemble (h : (branches X).Nonempty)
     (a : Skeleton X ≃ₜ Skeleton Y) (σ : Edge X ≃ Edge Y)
@@ -86,9 +86,9 @@ theorem reassemble (h : (branches X).Nonempty)
       x.val ∈ closure d.val ↔ (a x).val ∈ closure (σ d).val) :
     Nonempty (X ≃ₜ Y) := by
   classical
-  choose x hx hx' using fun e : Edge X ↦ e.incident h
+  choose x hx hx' using fun e : Edge X ↦ e.meets_skeleton h
   choose g hg using fun e : Edge X ↦
-    extend_edge a e (σ e) (fun z ↦ hm z e) ⟨x e, subset_closure (hx e)⟩ (hx' e)
+    extend_edge a e (σ e) (fun z ↦ hm z e) ⟨x e, hx e⟩ (hx' e)
   let f (z : X) := if h : z ∈ closure (branches X) then (a ⟨z, h⟩).val
     else (g (edgeAt h) ⟨z, subset_closure (mem_edgeAt h)⟩).val
   have ha (z : Skeleton X) : f z.val = (a z).val := dite_eq_left z.property
