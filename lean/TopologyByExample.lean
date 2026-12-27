@@ -534,7 +534,6 @@ public import TopologyByExample.Forcing.BoundedQSet.Step
 public import TopologyByExample.Forcing.BoundedQSet.Tasks
 public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.BoundedQSet.Uniformity
-public import TopologyByExample.Forcing.BranchingTower.DenseTower
 public import TopologyByExample.Forcing.BranchingTower.Escape
 public import TopologyByExample.Forcing.BranchingTower.Fusion
 public import TopologyByExample.Forcing.BranchingTower.KeptTowers
