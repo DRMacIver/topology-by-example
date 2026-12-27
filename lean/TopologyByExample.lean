@@ -421,6 +421,8 @@ public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
 public import TopologyByExample.Forcing.Examples.RandomCichonBase
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.Examples.TaggedRowsConsistency
+public import TopologyByExample.Forcing.Examples.ThinBranchConsistency
 public import TopologyByExample.Forcing.FSRandom.Bounding
 public import TopologyByExample.Forcing.FSRandom.BoundingSkolem
 public import TopologyByExample.Forcing.FSRandom.BoundingStep
