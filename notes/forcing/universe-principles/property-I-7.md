@@ -1,13 +1,13 @@
 # Property I, part 7: power rows with s < c
 
-Labels as in the [README](README.md). Continues property-I-5.md section 1. Theorems A and B have had a second reader; section 7 has a shorter proof for the row of Theorem B, which is compiled in Lean. No second reader: section 5, attempts 1, 2 and 4 of section 4, the reading of `exists_ctm_model7b_predicts` in section 3, and section 8.
+Labels as in the [README](README.md). Continues property-I-5.md section 1. Theorems A and B have had a second reader; section 7 has a shorter proof for the row of Theorem B, which is compiled in Lean. No second reader: section 5, attempts 1, 2 and 4 of section 4, the reading of `exists_ctm_souslin_predicts` in section 3, and section 8.
 Only one rule is used for I: **SL => ~I** (LEAN). SL says that for some cardinal k with s <= k < c the countable subsets of k have a cofinal family of size k; "s < c and s < aleph_omega" implies it. In the models of this file k = aleph2.
 Codes: BN = CH; X = 2^aleph1 > c; ~D, C, Hu, Me, R, M say that s, t, b, d, cov(M), non(M) > aleph1; ~E = uncountable Q-set; Z = Borel's conjecture; Co = MA(aleph1); ~O = Souslin tree; Pa = partition of [0,1] into aleph1 closed sets.
 
 ## 0. Errors and limits first
 
 1. The iterations of property-I-5.md 1.1, also in the Lean form (length aleph_{omega+1}, then a collapse of c to aleph3), cannot give a power row: MA(aleph1) for sigma-centred posets gives t > aleph1, hence 2^aleph1 = c, and the collapse forces 2^aleph1 <= aleph3 = c.
-2. The iteration behind `exists_ctm_model7b_predicts` does **not** work without CH in the ground (section 3).
+2. The iteration behind `exists_ctm_souslin_predicts` does **not** work without CH in the ground (section 3).
 3. The iterands of Theorem A have **no** small dense subsets (section 3), so Theorem A does not fit `fsIterPoset` or `lmaIterPoset`. Theorem B replaces them by other posets of size aleph1 and does fit `lmaIterPoset`.
 4. I have **no** proof for the row without a Souslin tree (section 4).
 5. The pattern reaches **no new row** of the table (section 5). Cell 1, power, with a tree already has ~I by `efimov-tower-power-tree` (paper, checked). What is new there is a model with SL, and a route that looks feasible in Lean.
@@ -87,9 +87,9 @@ If all given families could be treated, t > aleph1 and 2^aleph1 = c would follow
 
 ## 3. How the iterands fit the library
 
-**Does the iteration behind `exists_ctm_model7b_predicts` work without CH? No.** Read in `Forcing/RandomExtension/Borel.lean` and `Forcing/Examples/SigmaCentredModel7b.lean`. CH of the ground (`hCH1`) is used twice.
- 1. `b3_exists_book7b` needs it through `b3_exists_stage7b_nicePreorder` and `b3_stage7b_dense_localGood`: CH holds at every stage below omega2, so there are an ultrafilter enumerated by omega1 and all functions enumerated by omega1 (`b3_exists_nonprincipal_ultrafilter_of_ch`, `b3_exists_surj_aleph1_uf_funs`). The conditions, with **all** of U and omega^omega, are then coded by omega1.
- 2. `b3_ch_ccc_powerset_omega_bound` with `b2_hasInjectionIn_funsIn_omega_aleph2_of_ch` gives c <= aleph2.
+**Does the iteration behind `exists_ctm_souslin_predicts` work without CH? No.** Read in `Forcing/RandomExtension/Borel.lean` and `Forcing/Examples/StemForcing/Model.lean`. CH of the ground (`hCH1`) is used twice.
+ 1. `exists_stemForcing_book` needs it through `exists_isStemPreorder_of_ch`: CH holds at every stage below omega2, so there are an ultrafilter enumerated by omega1 and all functions enumerated by omega1 (`IndependentSplitting.exists_isUltrafilterIn_subset` for the ultrafilter). The conditions, with **all** of U and omega^omega, are then coded by omega1.
+ 2. `ch_ccc_powerset_omega_bound` with `hasInjectionIn_funsIn_omega_aleph2_of_ch` gives c <= aleph2.
 The second use is only a count. The first is essential: `fsIterPoset` takes names of preorders on omega1 (`fsNicePreorders`). Nothing else in the proof uses CH: 2^aleph1 > c comes from aleph3 subsets of omega1 in the ground, and the tree from sigma-centredness.
 
 **No dense subset helps in Theorem A.** If D is dense in Hechler forcing, the functions f with (s,f) in D for some s are a dominating family. So |D| >= d, and d = aleph3 in V_0, because of the aleph3 Cohen reals. If D is dense in M(U), the sets A with (s,A) in D generate U together with the cofinite sets, so |D| >= the character of U, which is at least cov(M) = aleph3 in V_0. So already the first step does not fit on omega1 (or on omega2).
@@ -97,7 +97,7 @@ This bookkeeping also fails for length omega2 with iterands on omega1: families 
 
 | Iterand | `fsIterPoset` (length omega2, on omega1) | `lmaIterPoset` (length aleph_{omega+1}, on omega1) |
 |---|---|---|
-| Cohen | fits | fits (`lma_cohen_nice`) |
+| Cohen | fits | fits (`FSFrame.cccPreorders_exists_cohenName`) |
 | Hechler, all functions | only under CH at each stage | no |
 | M(U), U an ultrafilter | only under CH at each stage | no |
 | Hechler for aleph1 functions | fits, but too few steps if c > aleph2 | fits (kind 1) |
@@ -135,24 +135,24 @@ At the level `paper`, I is open in 33 of the 101 rows; 9 of them have a model of
 
 ## 6. Order of lemmas for Theorem B in Lean
 
-Not needed for the row, which is compiled by the route of section 7. Steps 12 and 13 would need more than a weaker hypothesis: `exists_cohen` and `lma_cohen_nice` take the book as an argument and give the Cohen name only behind an existential quantifier, so the name has to be defined before the book.
+Not needed for the row, which is compiled by the route of section 7. Steps 12 and 13 would need more than a weaker hypothesis: `exists_cohen` and `FSFrame.cccPreorders_exists_cohenName` take the book as an argument and give the Cohen name only behind an existential quantifier, so the name has to be defined before the book.
 
 Write W for the ground, L for lambda = `lmaLambda W`. Names marked (exists) were read; the others are to be written. Many lemmas of `LargeMAModel.lean` are private and need `import all`, as in `LargeMASplitting`.
 
 1. **Ground.** `addOmega1Poset` with kappa = (aleph_{omega+1})^+ over `exists_ctm_constructible`: CH, Souslin tree, alephs up to aleph_omega (exists: `addOmega1Poset_isCountablyClosed`, `_aleph2_cc_of_ch`, `_adds_kappa_subsets`, `aleph2CC_and_countablyClosed_preserves_alephOmega`). New: aleph_{omega+1} and its successor are preserved, so 2^aleph1 does not inject into L.
 2. **Counting in W.** `cntSubsetsIn (fsDomain W L)` injects into L. The library has it under GCH (`lma_hasInjectionIn_cntSubsets_of_gch`); transfer it from the constructible model, since no countable sets are added.
 3. **Covering in W.** A family E of size L, cofinal among subsets of L of size aleph1 (from `lma_hasInjectionIn_funsIn_aleph1_of_gch` in the constructible model and the aleph2-chain condition).
-4. **Dynamic book of length L.** Port `b3_exists_dynamic_fsBook` from omega2 to L.
+4. **Dynamic book of length L.** Port `exists_dynamic_fsBook` from omega2 to L.
 5. **The posets.** In any transitive model, from a sequence of aleph1 reals: the recursion for y_i, both preorders on omega1 with top the empty set, sigma-centred, and what a filter meeting the obvious dense sets gives. This is independent of the iteration and can be done first.
-6. **Uniform names.** For the sequence of names given by e_a, one member of `lmaNicePreorders W` which evaluates to the poset of step 5 in every generic extension by P_a. By the definability of forcing and nice names; no maximal principle is needed, because the poset is defined and not chosen. The name for Cohen forcing is `lma_cohen_nice` (exists).
+6. **Uniform names.** For the sequence of names given by e_a, one member of `lmaNicePreorders W` which evaluates to the poset of step 5 in every generic extension by P_a. By the definability of forcing and nice names; no maximal principle is needed, because the poset is defined and not chosen. The name for Cohen forcing is `FSFrame.cccPreorders_exists_cohenName` (exists).
 7. **The book.** From 3, 4, 6: every active name is one of the three kinds, each pair (k,e) occurs cofinally often, and every step is `LMAStageGood`.
 8. **ccc** (exists: `lmaIter_hasCCC`).
-9. **The tree survives.** Port `fsIter_sigmaCentred_prod_hasCCC` (or `CoherentTree.fsIter_prod_hasCCC`) to `lmaIterPoset`, then `b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree` (exists, for any poset).
-10. **Capture.** A family of aleph1 reals of the final model consists of values at one step a, of any wanted kind (`ccc_exists_ground_cover` (exists), step 3, `lmaNicePreorder_support_bound` (exists)).
-11. **s, b, cov(M) > aleph1** from 5, 10 and `lmaIter_stage_generic_filter` (exists).
+9. **The tree survives.** `FSFrame.prod_ccc` with `FSFrame.stageCCC_of_sigmaCentred` (exist, for any length), then `prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree` (exists, for any poset).
+10. **Capture.** A family of aleph1 reals of the final model consists of values at one step a, of any wanted kind (`ccc_exists_ground_cover` (exists), step 3, and the support of a nice name has size at most aleph1, as in `fsNicePreorder_support_bound` for length omega2).
+11. **s, b, cov(M) > aleph1** from 5, 10 and `FSFrame.stage_filter` (exists).
 12. **s <= aleph2.** Restate `splittingNumberLeAleph2In` with the hypothesis that the one Cohen name, defined independently of the book, occurs cofinally often.
 13. **c >= aleph_omega and c > aleph2.** The same weakening of the hypothesis in `lmaIter_adds_lambda_reals`.
-14. **c <= L < 2^aleph1.** `b3_ch_ccc_powerset_omega_bound` (exists; despite its name it takes the count as a hypothesis) with step 2, then step 1.
+14. **c <= L < 2^aleph1.** `ch_ccc_powerset_omega_bound` (exists; despite its name it takes the count as a hypothesis) with step 2, then step 1.
 15. **Joint theorem.** `realised_of_power` with `withTree true false true true true true false false` (as in `realised_all_large_power`) gives the profile; `SplittingNumberLeAleph2In.splittingNumberSmallIn` (exists) gives SL. State both for the same model.
 
 The main costs are steps 4, 6 and 9. Steps 5, 12 and 13 are independent of these.

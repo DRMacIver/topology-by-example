@@ -202,7 +202,7 @@ theorem satisfies_existsSigmaCentredNSVTowerSentence {M : Set ZFSet.{u}} [Transi
     simp only [envCons_zero, envCons_succ] at hfFunc
     rw [realize_ball_of_transitive hT (by simpa using hW)] at hCent
     refine ⟨f, hfM, hfFunc, fun n hnW F hFFin hAllF => ?_⟩
-    obtain ⟨hFM, hFSub, hFFin'⟩ := (mem_nsvFinSubsetsIn (nsvPoset M A C hAM hCM).P_mem).mp hFFin
+    obtain ⟨hFM, hFSub, hFFin'⟩ := (mem_finSubsetsIn (nsvPoset M A C hAM hCM).P_mem).mp hFFin
     have hCn := hCent n hnW
     rw [realize_all] at hCn
     have hCF := hCn F hFM
@@ -256,8 +256,8 @@ theorem satisfies_existsSigmaCentredNSVTowerSentence {M : Set ZFSet.{u}} [Transi
         realize_ball_of_transitive hT hFM,
         realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hPM)]
       rintro ⟨hFSub, hFFin', hAllF⟩
-      have hFFin : F ∈ nsvFinSubsetsIn M P :=
-        (mem_nsvFinSubsetsIn hPM).mpr ⟨hFM, hFSub, hFFin'⟩
+      have hFFin : F ∈ finSubsetsIn M P :=
+        (mem_finSubsetsIn hPM).mpr ⟨hFM, hFSub, hFFin'⟩
       obtain ⟨r, hrP, hrLe⟩ := hCent n hnW F hFFin fun p hp => by
         have h1 := hAllF p hp
         rwa [realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hfM)] at h1

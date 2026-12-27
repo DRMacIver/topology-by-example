@@ -60,12 +60,12 @@ theorem treeIdeal_mem (hp : p₀ ∈ M) (hE : E ∈ M) : treeIdeal P p₀ E ∈ 
   have hW : aleph1In M ∈ M := aleph1In_mem
   exact sep_mem_of_definable (by zfdef [h1, h2]) (powersetIn_mem hW)
 
-theorem FinBelow.of_finite {α : ZFSet.{u}} (hx : x ∈ b3FinSubsetsIn M (aleph1In M)) :
+theorem FinBelow.of_finite {α : ZFSet.{u}} (hx : x ∈ finSubsetsIn M (aleph1In M)) :
     FinBelow P p₀ E x α := fun q hq _ ↦ ⟨q, hq, .refl hq, x, hx, fun _ h h' ↦ (h' h).elim⟩
 
 /-- Finite unions of finite sets are finite sets of the model. -/
-theorem finSubsets_union {X d e : ZFSet.{u}} (hX : X ∈ M) (hd : d ∈ b3FinSubsetsIn M X)
-    (he : e ∈ b3FinSubsetsIn M X) : d ∪ e ∈ b3FinSubsetsIn M X := by
+theorem finSubsets_union {X d e : ZFSet.{u}} (hX : X ∈ M) (hd : d ∈ finSubsetsIn M X)
+    (he : e ∈ finSubsetsIn M X) : d ∪ e ∈ finSubsetsIn M X := by
   obtain ⟨h1, h2⟩ := (mem_finSubsetsIn_iff hX).mp hd
   obtain ⟨h3, h4⟩ := (mem_finSubsetsIn_iff hX).mp he
   exact (mem_finSubsetsIn_iff hX).mpr ⟨fun a ha ↦ (ZFSet.mem_union.mp ha).elim (h1 ·) (h3 ·),
@@ -130,7 +130,7 @@ theorem mem_treeIdeal_of_small (h₀ : IsForcedTransitive M P p₀ E) (hδ : δ 
     fun α hα q hq hqp ↦ ?_⟩
   -- finitely many of the sets
   have hfirst (j : ℕ) (r : ZFSet.{u}) (hr : P.Le r p₀) : ∃ s, P.Le s r ∧
-      ∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), ∀ n < j, ∀ β ∈ z n, β ∉ e →
+      ∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∀ n < j, ∀ β ∈ z n, β ∉ e →
         ∀ t ∈ P.P, P.Le t s → ZFSet.pair t (ZFSet.pair β α) ∉ E := by
     induction j with
     | zero => exact ⟨r, .refl hr.mem_left, ∅, (mem_finSubsetsIn_iff hW).mpr
@@ -164,7 +164,7 @@ theorem isDirectedIdeal_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
   countable x hx := (mem_treeIdeal.mp hx).2.2.1
   finite e he := by
     obtain ⟨h1, h2⟩ := (mem_finSubsetsIn_iff aleph1In_mem).mp he
-    have heM := trans (b3FinSubsetsIn_mem aleph1In_mem) he
+    have heM := trans (finSubsetsIn_mem aleph1In_mem) he
     exact mem_treeIdeal.mpr ⟨heM, h1, CccPrecaliber.isCountableIn_of_finite heM h2,
       fun _ _ ↦ .of_finite he⟩
   down x hx y hy hyx := by
@@ -181,8 +181,8 @@ theorem isDirectedIdeal_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
     classical
     have hW : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
     have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-    have hF := b3FinSubsetsIn_mem hW
-    have hempty : ∅ ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier) :=
+    have hF := finSubsetsIn_mem hW
+    have hempty : ∅ ∈ finSubsetsIn M.carrier (aleph1In M.carrier) :=
       (mem_finSubsetsIn_iff hW).mpr ⟨ZFSet.empty_subset _, by simp⟩
     rcases (isCountableIn_iff_empty_or_surj hC).mp hCc with rfl | ⟨f, hf, hff, hfs⟩
     · refine ⟨∅, mem_treeIdeal.mpr ⟨empty_mem _, ZFSet.empty_subset _, isCountableIn_empty,
@@ -196,19 +196,19 @@ theorem isDirectedIdeal_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
     obtain ⟨c, hc, hcf, hcp, hcu, hcs⟩ := CreatureQSet.exists_enumeration hγW h0γ
     -- the next set: remove a finite set from `x n`
     let R (n w : ZFSet.{u}) := ∀ x ∈ C, ZFSet.pair n x ∈ f → w ⊆ x ∧
-      (∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), ∀ β ∈ x, β ∈ w ∨ β ∈ e) ∧
+      (∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∀ β ∈ x, β ∈ w ∨ β ∈ e) ∧
         ∀ k ∈ n, ∀ a ∈ aleph1In M.carrier, ZFSet.pair k a ∈ c → Small m p₀ E w a (de ℕ n)
     have hsm := definable3_small m h₀.mem_P h₀.mem
     have hR : Definable2 M.carrier R := by
       unfold R
-      generalize b3FinSubsetsIn M.carrier (aleph1In M.carrier) = F at *
+      generalize finSubsetsIn M.carrier (aleph1In M.carrier) = F at *
       zfdef [hsm]
     obtain ⟨Z, hZ, hZf, hZR⟩ := exists_selector_of_definable hω (powersetIn_mem hW) hR
       fun n hn ↦ by
         obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
         have hxC := apply_mem_codomain hff hn
         obtain ⟨hx, hxW, -, hxf⟩ := hCm _ hxC
-        have hstep (j : ℕ) : ∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), ∀ k < j,
+        have hstep (j : ℕ) : ∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∀ k < j,
             Small m p₀ E (apply f (zfNat n) \ e) (apply c (zfNat k)) n := by
           induction j with
           | zero => exact ⟨∅, hempty, by simp⟩

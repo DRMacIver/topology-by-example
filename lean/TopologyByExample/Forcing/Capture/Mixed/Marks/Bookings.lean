@@ -47,8 +47,8 @@ theorem Clear.union (h : Clear p B) (h' : Clear p C) : Clear p (B ∪ C) := by
   exact ⟨_, _, rfl, _, _, rfl, fun d hd ↦ (ZFSet.mem_union.mp hd).elim (h d) (h' d)⟩
 
 /-- The union of two finite sets from the pool still lies in it. -/
-theorem finite_union (hx : X ∈ V) (hb : B ∈ b3FinSubsetsIn V X)
-    (hc : C ∈ b3FinSubsetsIn V X) : B ∪ C ∈ b3FinSubsetsIn V X := by
+theorem finite_union (hx : X ∈ V) (hb : B ∈ finSubsetsIn V X)
+    (hc : C ∈ finSubsetsIn V X) : B ∪ C ∈ finSubsetsIn V X := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff hx).mp hb
   obtain ⟨hs', hf'⟩ := (mem_finSubsetsIn_iff hx).mp hc
   exact (mem_finSubsetsIn_iff hx).mpr
@@ -59,7 +59,7 @@ theorem finite_union (hx : X ∈ V) (hb : B ∈ b3FinSubsetsIn V X)
 theorem bookings (hn : N ∈ V) (hx : X ∈ V) (hk : K ∈ V) (hc : IsCountableIn V K)
     (hu : U ∈ V) (huc : IsCountableIn V U)
     (h : ∀ f ∈ U, ∀ p ∈ N, ∀ Z ∈ K, Holds p Z →
-      apply f (ZFSet.pair p Z) ∈ b3FinSubsetsIn V X ∧ Clear p (apply f (ZFSet.pair p Z))) :
+      apply f (ZFSet.pair p Z) ∈ finSubsetsIn V X ∧ Clear p (apply f (ZFSet.pair p Z))) :
     ∃ D, Schedule V N X D ∧ ∀ ⦃p B Q⦄, Run V N X D p B Q → Booked K U Q := by
   let R i p C := ∃ f ∈ U, ∃ Z ∈ K,
     i = ZFSet.pair f Z ∧ (Holds p Z → apply f (ZFSet.pair p Z) ⊆ C)

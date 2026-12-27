@@ -64,7 +64,7 @@ theorem Centred.sigma {Q : ForcingPoset N}
     (h : Centred N ZFSet.omega Q.P Q.le) : IsSigmaCentredIn N Q := by
   obtain ⟨f, hf, hff, hfc⟩ := h.2.2.2
   refine nsvIsSigmaCentredIn.isSigmaCentredIn ⟨f, hf, hff, fun n hn F hF ↦ ?_⟩
-  obtain ⟨hFN, hs, hi⟩ := (mem_nsvFinSubsetsIn Q.P_mem).mp hF
+  obtain ⟨hFN, hs, hi⟩ := (mem_finSubsetsIn Q.P_mem).mp hF
   obtain ⟨k, hk, g, hg, hgi⟩ := (isFiniteIn_iff_exists_hasInjectionIn_omega hFN).mp hi
   exact hfc F hFN hs g hg k hk hgi n hn
 

@@ -36,7 +36,7 @@ section CHCardinalBounds
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Under `CH`, `|cntSubsetsIn M ω₂| ≤ ℵ₂` inside `M` (without needing `GCH`). -/
-private theorem b2_hasInjectionIn_cntSubsets_aleph2_of_ch (hCH : CHIn M) :
+private theorem hasInjectionIn_cntSubsets_aleph2_of_ch (hCH : CHIn M) :
     HasInjectionIn M (cntSubsetsIn M (aleph2In M)) (aleph2In M) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
@@ -170,7 +170,7 @@ private theorem b2_hasInjectionIn_cntSubsets_aleph2_of_ch (hCH : CHIn M) :
           obtain ⟨x', hx', hEq⟩ := hFwd1 _ (hBwd2 x hx)
           exact (ZFSet.pair_inj.mp hEq).1 ▸ hx'
     exact hasInjectionIn_trans hBδM hCδM h1M ⟨emb, hEmbM, hEmbInj⟩
-      (b2_hasInjectionIn_cntPartialFunsIn_of_mem_aleph2_of_ch hCH hδ2)
+      (hasInjectionIn_cntPartialFunsIn_of_mem_aleph2_of_ch hCH hδ2)
   have hUProd := hasInjectionIn_sUnion_of_indexed_aleph1 h2M hFM (isFunction_of_isFunc hFFunc)
     (dom_eq_of_isFunc hFFunc) hEach1
   have hProd2 : HasInjectionIn M (ZFSet.prod (aleph2In M) (aleph1In M)) (aleph2In M) :=
@@ -185,7 +185,7 @@ private theorem b2_hasInjectionIn_cntSubsets_aleph2_of_ch (hCH : CHIn M) :
       (TransitiveModel.prod_mem h2M h1M) h2M hUProd hProd2)
 
 /-- Under `CH`, `|funsIn M ω ω₂| ≤ ℵ₂` inside `M` (Hausdorff's formula under `CH` alone). -/
-theorem b2_hasInjectionIn_funsIn_omega_aleph2_of_ch (hCH : CHIn M) :
+theorem hasInjectionIn_funsIn_omega_aleph2_of_ch (hCH : CHIn M) :
     HasInjectionIn M (TransitiveModel.funsIn M ZFSet.omega (aleph2In M)) (aleph2In M) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -318,7 +318,7 @@ theorem b2_hasInjectionIn_funsIn_omega_aleph2_of_ch (hCH : CHIn M) :
         rwa [hιInj.2 x (hS₂Sub hx) x' (hS₁Sub hx') u hu2 hxu hx'u]
   exact hasInjectionIn_trans hFW2M hCW2M h2M (hasInjectionIn_of_subset hFW2M hSub)
     (hasInjectionIn_trans hCW2M hC2M h2M ⟨push, hPushM, hPushInj⟩
-      (b2_hasInjectionIn_cntSubsets_aleph2_of_ch hCH))
+      (hasInjectionIn_cntSubsets_aleph2_of_ch hCH))
 
 /-- If `M ⊨ CH`, then forcing with `Add(ω, ω₂)` over `M` gives `𝔠 = ℵ₂`. GCH is not needed. -/
 theorem cohenPoset_aleph2_continuumEqAleph2_of_ch (M : CTM.{u}) (hCH : CHIn M.carrier)
@@ -427,13 +427,13 @@ theorem cohenPoset_aleph2_continuumEqAleph2_of_ch (M : CTM.{u}) (hCH : CHIn M.ca
             obtain ⟨p', hp', hp'u⟩ := hFwd1 u (hBwd2 p hp u hu2 hpu)
             rwa [hιInj.2 p (hA₂Sub hp) p' (hA₁Sub hp') u hu2 hpu hp'u]
       exact hasInjectionIn_trans hAM hC2M h2M ⟨push, hPushM, hPushInj⟩
-        (b2_hasInjectionIn_cntSubsets_aleph2_of_ch hCH)
+        (hasInjectionIn_cntSubsets_aleph2_of_ch hCH)
     have hFWM := TransitiveModel.funsIn_mem TransitiveModel.omega_mem (antichainsIn_mem poset)
     obtain ⟨fW, hfWM, hfWInj⟩ := hasInjectionIn_trans hFWM
       (TransitiveModel.funsIn_mem TransitiveModel.omega_mem h2M) h2M
       (hasInjectionIn_funsIn_of_codomain TransitiveModel.omega_mem (antichainsIn_mem poset) h2M
         hAntTo2)
-      (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH)
+      (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH)
     exact ⟨fW, hfWM, hfWInj, hFWM⟩
   have h1 := ccc_powersetIn_injects_funsIn_antichains M poset hG
     (TransitiveModel.omega_mem (M := M.carrier))

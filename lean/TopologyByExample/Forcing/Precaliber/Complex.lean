@@ -36,20 +36,20 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The poset of the good finite subsets of `E` containing `F₀`, larger sets being stronger. -/
 noncomputable def goodPoset {E F₀ : ZFSet.{u}} {Good : ZFSet.{u} → Prop} (hE : E ∈ M)
-    (hG : Definable1 M Good) (hF₀ : F₀ ∈ b3FinSubsetsIn M E) (h₀ : Good F₀) : ForcingPoset M where
-  P := ZFSet.sep (fun F ↦ Good F ∧ F₀ ⊆ F) (b3FinSubsetsIn M E)
-  le := ZFSet.pairSep (fun G F ↦ F ⊆ G) (ZFSet.sep (fun F ↦ Good F ∧ F₀ ⊆ F) (b3FinSubsetsIn M E))
-    (ZFSet.sep (fun F ↦ Good F ∧ F₀ ⊆ F) (b3FinSubsetsIn M E))
+    (hG : Definable1 M Good) (hF₀ : F₀ ∈ finSubsetsIn M E) (h₀ : Good F₀) : ForcingPoset M where
+  P := ZFSet.sep (fun F ↦ Good F ∧ F₀ ⊆ F) (finSubsetsIn M E)
+  le := ZFSet.pairSep (fun G F ↦ F ⊆ G) (ZFSet.sep (fun F ↦ Good F ∧ F₀ ⊆ F) (finSubsetsIn M E))
+    (ZFSet.sep (fun F ↦ Good F ∧ F₀ ⊆ F) (finSubsetsIn M E))
   one := F₀
   P_mem := by
-    have h := trans (b3FinSubsetsIn_mem hE) hF₀
-    exact sep_mem_of_definable (by tvdef [hG]) (b3FinSubsetsIn_mem hE)
+    have h := trans (finSubsetsIn_mem hE) hF₀
+    exact sep_mem_of_definable (by tvdef [hG]) (finSubsetsIn_mem hE)
   le_mem := by
-    have h := trans (b3FinSubsetsIn_mem hE) hF₀
+    have h := trans (finSubsetsIn_mem hE) hF₀
     have hP := sep_mem_of_definable (P := fun F ↦ Good F ∧ F₀ ⊆ F) (by tvdef [hG])
-      (b3FinSubsetsIn_mem hE)
+      (finSubsetsIn_mem hE)
     exact pairSep_mem (by tvdef) hP hP
-  one_mem := trans (b3FinSubsetsIn_mem hE) hF₀
+  one_mem := trans (finSubsetsIn_mem hE) hF₀
   one_mem_P := ZFSet.mem_sep.mpr ⟨hF₀, h₀, fun _ h ↦ h⟩
   le_subset z hz := by
     obtain ⟨x, hx, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
@@ -67,10 +67,10 @@ noncomputable def goodPoset {E F₀ : ZFSet.{u}} {Good : ZFSet.{u} → Prop} (hE
 section
 
 variable {E F₀ : ZFSet.{u}} {Good : ZFSet.{u} → Prop} {hE : E ∈ M}
-    {hG : Definable1 M Good} {hF₀ : F₀ ∈ b3FinSubsetsIn M E} {h₀ : Good F₀}
+    {hG : Definable1 M Good} {hF₀ : F₀ ∈ finSubsetsIn M E} {h₀ : Good F₀}
 
 theorem mem_goodPoset {F : ZFSet.{u}} : F ∈ (goodPoset hE hG hF₀ h₀).P ↔
-    F ∈ b3FinSubsetsIn M E ∧ Good F ∧ F₀ ⊆ F := by
+    F ∈ finSubsetsIn M E ∧ Good F ∧ F₀ ⊆ F := by
   simp only [goodPoset, ZFSet.mem_sep]
 
 theorem goodPoset_le {F G : ZFSet.{u}} : (goodPoset hE hG hF₀ h₀).Le G F ↔
@@ -80,26 +80,26 @@ theorem goodPoset_le {F G : ZFSet.{u}} : (goodPoset hE hG hF₀ h₀).Le G F ↔
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact ⟨h1, h2, h3⟩
 
-theorem union_mem_fin (hE : E ∈ M) {F G : ZFSet.{u}} (hF : F ∈ b3FinSubsetsIn M E)
-    (hG : G ∈ b3FinSubsetsIn M E) : F ∪ G ∈ b3FinSubsetsIn M E := by
-  obtain ⟨h1, h2, h3⟩ := (mem_b3FinSubsetsIn hE).mp hF
-  obtain ⟨h4, h5, h6⟩ := (mem_b3FinSubsetsIn hE).mp hG
-  exact (mem_b3FinSubsetsIn hE).mpr ⟨union_mem h1 h4, fun z hz ↦
+theorem union_mem_fin (hE : E ∈ M) {F G : ZFSet.{u}} (hF : F ∈ finSubsetsIn M E)
+    (hG : G ∈ finSubsetsIn M E) : F ∪ G ∈ finSubsetsIn M E := by
+  obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn hE).mp hF
+  obtain ⟨h4, h5, h6⟩ := (mem_finSubsetsIn hE).mp hG
+  exact (mem_finSubsetsIn hE).mpr ⟨union_mem h1 h4, fun z hz ↦
     (ZFSet.mem_union.mp hz).elim (fun h ↦ h2 h) (fun h ↦ h5 h), isFiniteIn_union h1 h4 h3 h6⟩
 
 theorem insert_mem_fin (hE : E ∈ M) {x F : ZFSet.{u}} (hx : x ∈ E)
-    (hF : F ∈ b3FinSubsetsIn M E) : insert x F ∈ b3FinSubsetsIn M E := by
-  obtain ⟨h1, h2, h3⟩ := (mem_b3FinSubsetsIn hE).mp hF
-  refine (mem_b3FinSubsetsIn hE).mpr ⟨insert_mem (trans hE hx) h1, fun z hz ↦ ?_,
+    (hF : F ∈ finSubsetsIn M E) : insert x F ∈ finSubsetsIn M E := by
+  obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn hE).mp hF
+  refine (mem_finSubsetsIn hE).mpr ⟨insert_mem (trans hE hx) h1, fun z hz ↦ ?_,
     isFiniteIn_insert (trans hE hx) h1 h3⟩
   rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
   exacts [hx, h2 hz]
 
-theorem empty_mem_fin (hE : E ∈ M) : ∅ ∈ b3FinSubsetsIn M E :=
-  (mem_b3FinSubsetsIn hE).mpr ⟨empty_mem M, ZFSet.empty_subset E, isFiniteIn_empty⟩
+theorem empty_mem_fin (hE : E ∈ M) : ∅ ∈ finSubsetsIn M E :=
+  (mem_finSubsetsIn hE).mpr ⟨empty_mem M, ZFSet.empty_subset E, isFiniteIn_empty⟩
 
 /-- Two conditions are compatible if and only if their union is good. -/
-theorem goodPoset_compat (mono : ∀ F ∈ b3FinSubsetsIn M E, ∀ G ∈ b3FinSubsetsIn M E, F ⊆ G →
+theorem goodPoset_compat (mono : ∀ F ∈ finSubsetsIn M E, ∀ G ∈ finSubsetsIn M E, F ⊆ G →
       Good G → Good F) {F G : ZFSet.{u}} (hF : F ∈ (goodPoset hE hG hF₀ h₀).P)
     (hG' : G ∈ (goodPoset hE hG hF₀ h₀).P) :
     (goodPoset hE hG hF₀ h₀).Compat F G ↔ Good (F ∪ G) := by
@@ -122,24 +122,24 @@ sets. -/
 theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : ZFSet.{u}}
     (hE : E ∈ M) (hEu : ¬ IsCountableIn M E) (hEi : HasInjectionIn M E (aleph1In M))
     {Good : ZFSet.{u} → Prop} (hG : Definable1 M Good)
-    (mono : ∀ F ∈ b3FinSubsetsIn M E, ∀ G ∈ b3FinSubsetsIn M E, F ⊆ G → Good G → Good F)
+    (mono : ∀ F ∈ finSubsetsIn M E, ∀ G ∈ finSubsetsIn M E, F ⊆ G → Good G → Good F)
     (single : ∀ x ∈ E, Good {x})
-    (ccc : ∀ 𝒜 ∈ M, 𝒜 ⊆ b3FinSubsetsIn M E → (∀ F ∈ 𝒜, Good F) → ¬ IsCountableIn M 𝒜 →
+    (ccc : ∀ 𝒜 ∈ M, 𝒜 ⊆ finSubsetsIn M E → (∀ F ∈ 𝒜, Good F) → ¬ IsCountableIn M 𝒜 →
       ∃ F ∈ 𝒜, ∃ G ∈ 𝒜, F ≠ G ∧ Good (F ∪ G)) :
-    ∃ X ∈ M, X ⊆ E ∧ ¬ IsCountableIn M X ∧ ∀ F ∈ b3FinSubsetsIn M E, F ⊆ X → Good F := by
-  have hFin := b3FinSubsetsIn_mem hE
+    ∃ X ∈ M, X ⊆ E ∧ ¬ IsCountableIn M X ∧ ∀ F ∈ finSubsetsIn M E, F ⊆ X → Good F := by
+  have hFin := finSubsetsIn_mem hE
   obtain ⟨x₀, hx₀⟩ : ∃ x, x ∈ E := by
     by_contra! h
     exact hEu ((ZFSet.eq_empty E).mpr h ▸
       isCountableIn_of_isFiniteIn (empty_mem M) isFiniteIn_empty)
-  have sing (x : ZFSet.{u}) (hx : x ∈ E) : ({x} : ZFSet.{u}) ∈ b3FinSubsetsIn M E := by
+  have sing (x : ZFSet.{u}) (hx : x ∈ E) : ({x} : ZFSet.{u}) ∈ finSubsetsIn M E := by
     have := insert_mem_fin hE hx (empty_mem_fin hE)
     have he : insert x (∅ : ZFSet.{u}) = {x} := ZFSet.ext fun z ↦ by simp
     rwa [he] at this
   have good₀ : Good ∅ := mono _ (empty_mem_fin hE) _ (sing x₀ hx₀) (ZFSet.empty_subset _)
     (single x₀ hx₀)
   -- all posets of good sets are ccc
-  have hccc (F₀ : ZFSet.{u}) (hF₀ : F₀ ∈ b3FinSubsetsIn M E) (h₀ : Good F₀) :
+  have hccc (F₀ : ZFSet.{u}) (hF₀ : F₀ ∈ finSubsetsIn M E) (h₀ : Good F₀) :
       HasCCC M (goodPoset hE hG hF₀ h₀) := by
     intro A hA hanti
     by_contra hAu
@@ -149,7 +149,7 @@ theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : 
   let Ext (p x : ZFSet.{u}) : Prop := Good (insert x p)
   have hExt : Definable2 M Ext := by tvdef [hG]
   -- the base
-  obtain ⟨F₀, hF₀, h₀, hbase⟩ : ∃ F₀ ∈ b3FinSubsetsIn M E, Good F₀ ∧ ∀ p ∈ b3FinSubsetsIn M E,
+  obtain ⟨F₀, hF₀, h₀, hbase⟩ : ∃ F₀ ∈ finSubsetsIn M E, Good F₀ ∧ ∀ p ∈ finSubsetsIn M E,
       Good p → F₀ ⊆ p → ¬ IsCountableIn M (ZFSet.sep (Ext p) E) := by
     by_contra! hno
     let Q := goodPoset hE hG (empty_mem_fin hE) good₀
@@ -184,7 +184,7 @@ theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : 
   have hinj : HasInjectionIn M P.P (aleph1In M) :=
     hasInjectionIn_trans P.P_mem hFin aleph1In_mem
       (hasInjectionIn_of_subset P.P_mem fun p hp ↦ (mem_goodPoset.mp hp).1)
-      (b3_hasInjectionIn_finSubsetsIn hE aleph1In_mem isCardinalIn_aleph1In
+      (hasInjectionIn_finSubsetsIn hE aleph1In_mem isCardinalIn_aleph1In
         omega_subset_aleph1In hEi)
   let A := ZFSet.sep (fun a ↦ ∃ x ∈ E, a = insert x F₀) P.P
   have hA : A ∈ M := sep_mem_of_definable (by tvdef) P.P_mem
@@ -223,7 +223,7 @@ theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : 
       simp only [ZFSet.mem_union, ZFSet.mem_insert_iff]
       exact ⟨fun h ↦ h.elim (fun h ↦ h.imp id fun h ↦ hp3 h) .inr, fun h ↦ h.elim
         (fun h ↦ .inl (.inl h)) .inr⟩
-    · obtain ⟨h1, -, h2⟩ := (mem_b3FinSubsetsIn hE).mp
+    · obtain ⟨h1, -, h2⟩ := (mem_finSubsetsIn hE).mp
         (mem_goodPoset.mp (ZFSet.mem_sep.mp (hZA ha)).1).1
       exact isCountableIn_of_isFiniteIn h1 h2)
   let X := ZFSet.sep (fun x ↦ insert x F₀ ∈ Z) E
@@ -236,7 +236,7 @@ theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : 
         ((Set.finite_singleton (insert x F₀)).subset fun a ha ↦ (ZFSet.mem_sep.mp ha).2)
     · obtain ⟨-, x, hx, rfl⟩ := ZFSet.mem_sep.mp (hZA ha)
       exact ⟨x, ZFSet.mem_sep.mpr ⟨hx, ha⟩, rfl⟩
-  · have hFf := CohenSymmetry.finite_out ((mem_b3FinSubsetsIn hE).mp hF).2.2
+  · have hFf := CohenSymmetry.finite_out ((mem_finSubsetsIn hE).mp hF).2.2
     have key : ∀ T : Finset ZFSet.{u}, (∀ x ∈ T, x ∈ X) → ∃ h ∈ H, ∀ x ∈ T, x ∈ h := by
       classical
       intro T
@@ -266,23 +266,23 @@ closed under subsets and containing the singletons, such that every uncountable 
 two different members with union in `𝒞`, but every subset of `E` with all its finite subsets in
 `𝒞` is countable. -/
 def ExistsCccComplexIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
-  ∃ E ∈ M, ∃ 𝒞 ∈ M, ¬ IsCountableIn M E ∧ 𝒞 ⊆ b3FinSubsetsIn M E ∧
-    (∀ F ∈ b3FinSubsetsIn M E, ∀ G ∈ 𝒞, F ⊆ G → F ∈ 𝒞) ∧ (∀ x ∈ E, {x} ∈ 𝒞) ∧
+  ∃ E ∈ M, ∃ 𝒞 ∈ M, ¬ IsCountableIn M E ∧ 𝒞 ⊆ finSubsetsIn M E ∧
+    (∀ F ∈ finSubsetsIn M E, ∀ G ∈ 𝒞, F ⊆ G → F ∈ 𝒞) ∧ (∀ x ∈ E, {x} ∈ 𝒞) ∧
     (∀ 𝒜 ∈ M, 𝒜 ⊆ 𝒞 → ¬ IsCountableIn M 𝒜 → ∃ F ∈ 𝒜, ∃ G ∈ 𝒜, F ≠ G ∧ F ∪ G ∈ 𝒞) ∧
-    ∀ X ∈ M, X ⊆ E → (∀ F ∈ b3FinSubsetsIn M E, F ⊆ X → F ∈ 𝒞) → IsCountableIn M X
+    ∀ X ∈ M, X ⊆ E → (∀ F ∈ finSubsetsIn M E, F ⊆ X → F ∈ 𝒞) → IsCountableIn M X
 
 /-- If `M` has no ccc complex, a definable property of finite sets with the properties of a
 complex has an uncountable homogeneous set. -/
 theorem exists_homogeneous (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E ∈ M)
     (hEu : ¬ IsCountableIn M E) {Good : ZFSet.{u} → Prop} (hG : Definable1 M Good)
-    (mono : ∀ F ∈ b3FinSubsetsIn M E, ∀ G ∈ b3FinSubsetsIn M E, F ⊆ G → Good G → Good F)
+    (mono : ∀ F ∈ finSubsetsIn M E, ∀ G ∈ finSubsetsIn M E, F ⊆ G → Good G → Good F)
     (single : ∀ x ∈ E, Good {x})
-    (ccc : ∀ 𝒜 ∈ M, 𝒜 ⊆ b3FinSubsetsIn M E → (∀ F ∈ 𝒜, Good F) → ¬ IsCountableIn M 𝒜 →
+    (ccc : ∀ 𝒜 ∈ M, 𝒜 ⊆ finSubsetsIn M E → (∀ F ∈ 𝒜, Good F) → ¬ IsCountableIn M 𝒜 →
       ∃ F ∈ 𝒜, ∃ G ∈ 𝒜, F ≠ G ∧ Good (F ∪ G)) :
-    ∃ X ∈ M, X ⊆ E ∧ ¬ IsCountableIn M X ∧ ∀ F ∈ b3FinSubsetsIn M E, F ⊆ X → Good F := by
+    ∃ X ∈ M, X ⊆ E ∧ ¬ IsCountableIn M X ∧ ∀ F ∈ finSubsetsIn M E, F ⊆ X → Good F := by
   by_contra! hno
-  have hFin := b3FinSubsetsIn_mem hE
-  refine hM ⟨E, hE, ZFSet.sep Good (b3FinSubsetsIn M E), sep_mem_of_definable hG hFin, hEu,
+  have hFin := finSubsetsIn_mem hE
+  refine hM ⟨E, hE, ZFSet.sep Good (finSubsetsIn M E), sep_mem_of_definable hG hFin, hEu,
     ZFSet.sep_subset, fun F hF G hG hFG ↦ ?_, fun x hx ↦ ?_, fun 𝒜 h𝒜 h𝒜C h𝒜u ↦ ?_,
     fun X hX hXE h ↦ ?_⟩
   · obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp hG
@@ -290,7 +290,7 @@ theorem exists_homogeneous (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : 
   · have := insert_mem_fin hE hx (empty_mem_fin hE)
     have he : insert x (∅ : ZFSet.{u}) = {x} := ZFSet.ext fun z ↦ by simp
     exact ZFSet.mem_sep.mpr ⟨he ▸ this, single x hx⟩
-  · have h1 : 𝒜 ⊆ b3FinSubsetsIn M E := fun F hF ↦ (ZFSet.mem_sep.mp (h𝒜C hF)).1
+  · have h1 : 𝒜 ⊆ finSubsetsIn M E := fun F hF ↦ (ZFSet.mem_sep.mp (h𝒜C hF)).1
     obtain ⟨F, hF, G, hG, hne, h⟩ := ccc 𝒜 h𝒜 h1 (fun F hF ↦ (ZFSet.mem_sep.mp (h𝒜C hF)).2) h𝒜u
     exact ⟨F, hF, G, hG, hne, ZFSet.mem_sep.mpr ⟨union_mem_fin hE (h1 hF) (h1 hG), h⟩⟩
   · by_contra hXu
@@ -314,14 +314,14 @@ theorem not_existsCccComplexIn_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) :
     (isCountableIn_of_hasInjectionIn aleph1In_mem hD ⟨f, hf, hfD⟩ h)
   have hDi : HasInjectionIn M D (aleph1In M) := hasInjectionIn_of_hasSurjectionIn hD aleph1In_mem
     ⟨f, hf, hfD.1, fun x hx ↦ (ZFSet.mem_sep.mp hx).2⟩
-  have hfin {F : ZFSet.{u}} (hF : F ∈ b3FinSubsetsIn M D) : F ∈ b3FinSubsetsIn M E := by
-    obtain ⟨h1, h2, h3⟩ := (mem_b3FinSubsetsIn hD).mp hF
-    exact (mem_b3FinSubsetsIn hE).mpr ⟨h1, fun x hx ↦ hDE (h2 hx), h3⟩
+  have hfin {F : ZFSet.{u}} (hF : F ∈ finSubsetsIn M D) : F ∈ finSubsetsIn M E := by
+    obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn hD).mp hF
+    exact (mem_finSubsetsIn hE).mpr ⟨h1, fun x hx ↦ hDE (h2 hx), h3⟩
   obtain ⟨X, hX, hXD, hXu, h⟩ := exists_homogeneous_of_smallPrecaliberIn hM hD hDu hDi
     (Good := (· ∈ 𝒞)) (by tvdef) (fun F hF G _ hFG h ↦ mono F (hfin hF) G h hFG)
     (fun x hx ↦ single x (hDE hx)) fun 𝒜 h𝒜 _ h𝒜C h𝒜u ↦ ccc 𝒜 h𝒜 (fun F hF ↦ h𝒜C F hF) h𝒜u
   refine hXu (hom X hX (fun x hx ↦ hDE (hXD hx)) fun F hF hFX ↦ h F ?_ hFX)
-  obtain ⟨h1, -, h3⟩ := (mem_b3FinSubsetsIn hE).mp hF
-  exact (mem_b3FinSubsetsIn hD).mpr ⟨h1, fun x hx ↦ hXD (hFX hx), h3⟩
+  obtain ⟨h1, -, h3⟩ := (mem_finSubsetsIn hE).mp hF
+  exact (mem_finSubsetsIn hD).mpr ⟨h1, fun x hx ↦ hXD (hFX hx), h3⟩
 
 end TopologyByExample.CccPrecaliber

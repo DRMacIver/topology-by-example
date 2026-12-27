@@ -181,14 +181,8 @@ theorem insert_le (hβ : β ∈ aleph2In M.carrier) {u ζ p : ZFSet.{u}}
     (hle : (B.poset (B.index_lt hβ)).Le u (restrict p β))
     (h : B.Good β → β ∈ dom p →
       FSNameMem (fsDomain M.carrier β) (fsIterLe M.carrier B.f β) (apply B.f β) u ζ (apply p β)) :
-    (B.poset (B.index_succ hβ)).Le (insert (ZFSet.pair β ζ) u) p := by
-  have hi := B.index_succ hβ
-  obtain ⟨hr, hc⟩ := fsIter_succ_extend_le (book := B.f) hβ hu hζ
-  by_cases hd : β ∈ dom p
-  · exact (fsIter_succ_amalgamate hβ hp hp hd hd hu hζ hle hle fun hg ↦
-      ⟨h hg hd, h hg hd⟩).2.1
-  · exact (fsIter_le_iff_of_mem B.index_top hi (B.index_subset hi) hr hp).mp
-      (hc p hp hle fun hd' ↦ (hd hd').elim)
+    (B.poset (B.index_succ hβ)).Le (insert (ZFSet.pair β ζ) u) p :=
+  (fsIter_insert_spec hβ hu hζ).2.2 p hp hle h
 
 end Book
 

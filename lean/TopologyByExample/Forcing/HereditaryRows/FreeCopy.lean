@@ -65,8 +65,8 @@ theorem Thin.exists_isCopy (hCH : CHIn N) (hS : Thin N S) :
   have hB := boundedSets_mem hS.mem
   have hP := promises_mem hS.mem
   have hAi : HasInjectionIn N (freeParts N S) (aleph1In N) :=
-    hasInjectionIn_trans hA (nsvFinSubsetsIn_mem h1) h1
-      (hasInjectionIn_of_subset hA ZFSet.sep_subset) (hasInjectionIn_nsvFinSubsetsIn h1 h1
+    hasInjectionIn_trans hA (finSubsetsIn_mem h1) h1
+      (hasInjectionIn_of_subset hA ZFSet.sep_subset) (hasInjectionIn_finSubsetsIn h1 h1
         isCardinalIn_aleph1In omega_subset_aleph1In (hasInjectionIn_refl h1))
   have hBi : HasInjectionIn N (boundedSets N S) (aleph1In N) :=
     hasInjectionIn_trans hB (cntSubsetsIn_mem h1) h1 (hasInjectionIn_of_subset hB fun x hx ↦ by
@@ -74,7 +74,7 @@ theorem Thin.exists_isCopy (hCH : CHIn N) (hS : Thin N S) :
       exact (mem_cntSubsetsIn h1).mpr ⟨h2, h3, hS.bounded x h2 h3 (ZFSet.mem_sep.mp hx).2⟩)
         (oca_ch_cntSubsets_aleph1_inj hCH)
   have hPi : HasInjectionIn N (promises N S) (aleph1In N) :=
-    hasInjectionIn_nsvFinSubsetsIn hB h1 isCardinalIn_aleph1In omega_subset_aleph1In hBi
+    hasInjectionIn_finSubsetsIn hB h1 isCardinalIn_aleph1In omega_subset_aleph1In hBi
   let C := ZFSet.prod (freeParts N S) (promises N S)
   have hC : C ∈ N := prod_mem hA hP
   have hz0 : ZFSet.pair ∅ ∅ ∈ C :=

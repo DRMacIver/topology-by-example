@@ -96,12 +96,12 @@ structure Shift (T v : ZFSet.{u}) (H K : Set ZFSet.{u}) : Prop where
 /-- Change the branch to go through any prescribed condition without
 changing the extension. The change admits a single reading on all branches. -/
 theorem shift (ht : T ∈ M.carrier) (hs : IsBinarySouslinTreeIn M.carrier T) (hm : Merging T)
-    (hv : v ∈ T) (hh : IsGeneric (b3SouslinTreePoset T ht hs) H) :
-    ∃ K, ∃ hk : IsGeneric (b3SouslinTreePoset T ht hs) K, v ∈ K ∧
+    (hv : v ∈ T) (hh : IsGeneric (souslinTreePoset T ht hs) H) :
+    ∃ K, ∃ hk : IsGeneric (souslinTreePoset T ht hs) K, v ∈ K ∧
       Shift T v H K ∧ (M.extend _ hk).carrier = (M.extend _ hh).carrier := by
   let W := (M.extend _ hh).carrier
   have hw : M.carrier ⊆ W := subset_genericExtension _ hh.one_mem
-  let B := ZFSet.sUnion (genericSet (b3SouslinTreePoset T ht hs) H)
+  let B := ZFSet.sUnion (genericSet (souslinTreePoset T ht hs) H)
   have hB : B ∈ W := sUnion_mem (genericSet_mem_genericExtension _ hh.toIsFilter)
   have hu (z) : z ∈ B ↔ ∃ t ∈ H, z ∈ t := by
     simp only [B, ZFSet.mem_sUnion, mem_genericSet hh.subset]

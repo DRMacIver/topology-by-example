@@ -47,7 +47,7 @@ theorem TaskBook.unbounded (h : TaskBook B d A) (t : Input M₀ M d A)
   intro β hβ K hK
   obtain ⟨F, -, h'⟩ := h.stage β hβ
   have hz := h' K hK
-  by_cases hn : Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False
+  by_cases hn : Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False
       (M.extend _ hK).carrier (B.listed (B.index_lt hβ) F K)
   · rw [hz.use hn]
     obtain ⟨c, hc, e, he, -, ⟨hl, -⟩ | ⟨hfalse, -⟩⟩ := hn

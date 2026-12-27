@@ -8,7 +8,7 @@ Labels: PROVED HERE, LEAN (statement and proof read in the library, nothing rebu
 2. **The faulty step** is the remark that D ∈ M is used only to put completions into a member meeting the requirement. In `BoundedQSet/Step.lean` (`exists_step`) D ∈ N makes the function m -> (bound of the chosen extension) a member of N, and only such functions are beaten by the gaps of B_δ. The refuting extensions depend on z ∉ M, so this is lost. The refutation over the 2^|F| assignments is not where the argument fails.
 3. **Repair:** a special tower, whose A_i are infinite parts of branches of 2^{<ω} (section 2). For it (E) is proved in section 3. Every theorem of `BoundedQSet` and `PartitionQSet` used here is stated for an arbitrary `Setting`, so the rest is unchanged.
 4. **"R has conditions of size aleph_1 under CH" is unfounded.** Conditions of `treePoset` contain countable sets of promises, and promises are uncountable subsets of ω1 × fins. The isomorphism condition itself is true (LEAN, `isPicIn_treePoset`).
-5. **The "coded versions with z_n outside the domain" do not exist in the library.** At a coding stage `withCodes` uses the same `codePoset` (`mixPoset_code`, `eval_eq_stagePoset`). There is one question (E), for both cells.
+5. **The "coded versions with z_n outside the domain" do not exist in the library.** At a coding stage `withCodes` uses the same `codePoset` (`mixPoset_code`, `Described.eval_eq`). There is one question (E), for both cells.
 6. **Lemma R is a GAP as stated.** It needs a hypothesis on the other iterands (section 5). No entry rests on it.
 
 **Theorem 9.1 is CORRECT AFTER REPAIR, and its four entries stand.** They rest on a paper proof with a tower that is not the library's.

@@ -13,7 +13,7 @@ public import TopologyByExample.Forcing.MillerModels.RandomModels
 public import TopologyByExample.Forcing.RandomTrees.NoTree
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 
@@ -86,7 +86,7 @@ theorem randomAleph1_continuum (W : CTM.{u}) (hc : ContinuumEqAleph2In W.carrier
       ⟨f, hs hf, hfi⟩ (hasInjectionIn_of_subset (hs hP) fun x hx ↦ ?_)
     obtain ⟨hx, hxω⟩ := (mem_powersetIn hw).mp hx
     exact (mem_powersetIn omega_mem).mpr ⟨hs hx, hxω⟩
-  · exact b3_ch_ccc_powerset_omega_bound W _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
+  · exact ch_ccc_powerset_omega_bound W _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
       (hasInjectionIn_omega_aleph2 hc.2) (randomAleph1_card_le hc.2) hG
 
 /-- Adding `ℵ₁` random reals keeps `𝔠 = ℵ₂ < 2^ℵ₁`. -/

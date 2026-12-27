@@ -86,7 +86,7 @@ private theorem table_subset {a x : ZFSet.{u}} (hx : Table ZFSet.omega a x) :
 
 variable (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
   (hT : IsBinarySouslinTreeIn N.carrier S) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+  (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 include hG in
 private theorem table_ground {a x : ZFSet.{u}} (ha : a ∈ aleph1In N.carrier)
@@ -109,7 +109,7 @@ private theorem table_ground {a x : ZFSet.{u}} (ha : a ∈ aleph1In N.carrier)
 include hG in
 /-- Every binary Souslin extension satisfies the partition principle. -/
 theorem splitIn_extension : SplitIn (N.extend _ hG).carrier := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let κ := aleph1In N.carrier
   let W := (N.extend P hG).carrier
   have hs : N.carrier ⊆ W := subset_genericExtension _ hG.one_mem
@@ -117,7 +117,7 @@ theorem splitIn_extension : SplitIn (N.extend _ hG).carrier := by
   have hw : ZFSet.omega.{u} ∈ N.carrier := omega_mem
   have hbr := isBranch_of_isGeneric hS hT hG
   unfold SplitIn
-  rw [ccc_aleph1In_eq N P (b3SouslinTreePoset_hasCCC S hS hT) hG]
+  rw [ccc_aleph1In_eq N P (souslinTreePoset_hasCCC S hS hT) hG]
   rintro _ ⟨R, hR, hnR, rfl⟩ hfun
   obtain ⟨f, hf, hff, hread⟩ := exists_reading_levels N hS hT hR hnR
     (powersetIn_mem (prod_mem hκ (prod_mem hw hκ)))

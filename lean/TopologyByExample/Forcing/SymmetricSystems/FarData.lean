@@ -55,7 +55,7 @@ variable {U : Set ZFSet.{u}} (hU : IsGeneric (infPoset M.carrier) U)
 
 /-- **The dichotomy for a member of the generic filter.** -/
 theorem exists_generic_decision
-    (hno : ∀ h (hh : IsGeneric (b3SouslinTreePoset T hTM hT) h),
+    (hno : ∀ h (hh : IsGeneric (souslinTreePoset T hTM hT) h),
       ¬ HasFreeSequenceOver M.carrier (M.extend _ hh).carrier Q.R)
     (hY : Y ∈ (M.extend _ hU).carrier) {t : ZFSet.{u}} (ht : t ∈ T) :
     ∃ b ∈ U, ∃ t' ∈ T, t ⊆ t' ∧
@@ -111,7 +111,7 @@ theorem exists_generic_decision
 list below `γ` into `Y`, then `t` has an extension `t'` and there are a countable set `c` of points,
 put into `Y` by nodes below `t'`, and a member of the generic filter in the closure of `c`. -/
 theorem key
-    (hno : ∀ h (hh : IsGeneric (b3SouslinTreePoset T hTM hT) h),
+    (hno : ∀ h (hh : IsGeneric (souslinTreePoset T hTM hT) h),
       ¬ HasFreeSequenceOver M.carrier (M.extend _ hh).carrier Q.R)
     (hY : Y ∈ (M.extend _ hU).carrier) :
     ∃ γ ∈ aleph1In M.carrier, ∀ t ∈ T, ∀ x ∈ aleph1In M.carrier,
@@ -134,7 +134,7 @@ theorem key
   have hW := hsub Q.tab_mem
   have hr := hsub Q.r_mem
   have hcnt := definable1_isCountableIn (M := N)
-  have hle := @souslinTreePoset_le_iff (M.extend _ hU) T hTN hT'
+  have hle := @souslinTreePoset_le_iff _ _ T hTN hT'
   obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ t, t ∈ H ↔ t ∈ U :=
     ⟨_, genericSet_mem_genericExtension _ hU.toIsFilter, fun t ↦ mem_genericSet hU.subset⟩
   have hrp {i b : ZFSet.{u}} (hi : i ∈ aleph1In M.carrier) :
@@ -151,11 +151,11 @@ theorem key
   have hP : Definable2 N P := by zfdef [hcnt]
   let S := ZFSet.sep (fun t ↦ ∃ i ∈ aleph1In M.carrier, P t i) T
   have hS : S ∈ N := sep_mem_of_definable (by zfdef [hP]) hTN
-  obtain ⟨A, hA, hAS, hAm⟩ := exists_max_antichain_in_subset (b3SouslinTreePoset T hTN hT') hS
+  obtain ⟨A, hA, hAS, hAm⟩ := exists_max_antichain_in_subset (souslinTreePoset T hTN hT') hS
     ZFSet.sep_subset
   obtain ⟨hAN, hAa⟩ := (mem_antichainsIn _).mp hA
   obtain ⟨γ, hγ, hγA⟩ := exists_countable_bound hAN
-    (b3SouslinTreePoset_hasCCC T hTN hT' A hAN hAa) hP fun t ht ↦ by
+    (souslinTreePoset_hasCCC T hTN hT' A hAN hAa) hP fun t ht ↦ by
       rw [he1]
       exact (ZFSet.mem_sep.mp (hAS ht)).2
   rw [he1] at hγ
@@ -176,7 +176,7 @@ theorem key
   have hbU := (hH _).mp hb
   rcases h with h | ⟨c, hc, hcc, h, hcl⟩
   · refine (h x hx t ht ?_ hxt (Q.mem_tab.mpr ⟨hx, hxγ i hi hbU⟩)).elim
-    exact b3_souslin_compat_comparable hTN hT'
+    exact souslin_compat_comparable hTN hT'
       ⟨t', ht', hle.mpr ⟨ht', ht, htt'⟩, hle.mpr ⟨ht', haT, hat'⟩⟩
   · obtain ⟨hc, hc1⟩ := (mem_powersetIn h1).mp hc
     exact ⟨t', ht', htt', c, hc, hcc, hc1, fun y hy ↦
@@ -236,11 +236,11 @@ the interior of the neighbourhood of `j` only if it is off the set `X j`, whose 
 from the member `B j` of the filter. A point which is admissible at `α` contains `B j` for
 `j < α`. -/
 theorem exists_data
-    (hno : ∀ h (hh : IsGeneric (b3SouslinTreePoset T hTM hT) h),
+    (hno : ∀ h (hh : IsGeneric (souslinTreePoset T hTM hT) h),
       ¬ HasFreeSequenceOver M.carrier (M.extend _ hh).carrier Q.R)
     (hTN : T ∈ (M.extend _ hU).carrier)
     (hT' : IsBinarySouslinTreeIn (M.extend _ hU).carrier T) :
-    ∃ D : Data (M.extend _ hU).carrier, D.S = b3SouslinTreePoset T hTN hT' ∧
+    ∃ D : Data (M.extend _ hU).carrier, D.S = souslinTreePoset T hTN hT' ∧
       ∃ X ∈ (M.extend _ hU).carrier, ∃ B ∈ (M.extend _ hU).carrier,
         ZFSet.IsFunc (aleph1In M.carrier) (powersetIn M.carrier ZFSet.omega) X ∧
           ZFSet.IsFunc (aleph1In M.carrier) (infs M.carrier) B ∧
@@ -257,7 +257,7 @@ theorem exists_data
   have hW := hsub Q.tab_mem
   have hO := hsub Q.family.offTab_mem
   have hr := hsub Q.r_mem
-  have hle := @souslinTreePoset_le_iff (M.extend _ hU) T hTN hT'
+  have hle := @souslinTreePoset_le_iff _ _ T hTN hT'
   obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ t, t ∈ H ↔ t ∈ U :=
     ⟨_, genericSet_mem_genericExtension _ hU.toIsFilter, fun t ↦ mem_genericSet hU.subset⟩
   obtain ⟨X, hX, B, hB, hXf, hBf, hXB⟩ := Q.family.exists_nbhds hU
@@ -302,9 +302,9 @@ theorem exists_data
       obtain rfl := (hiff hBf hj1).mp hjb
       exact Q.mem_tab.mpr ⟨hi, h' j hj⟩
   refine ⟨{
-    S := b3SouslinTreePoset T hTN hT'
+    S := souslinTreePoset T hTN hT'
     small := ?_
-    ccc := b3SouslinTreePoset_hasCCC T hTN hT'
+    ccc := souslinTreePoset_hasCCC T hTN hT'
     inn := inn
     inn_mem := hinn
     inn_refl := fun x hx ↦ ?_

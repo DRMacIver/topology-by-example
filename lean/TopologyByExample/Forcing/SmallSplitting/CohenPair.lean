@@ -172,10 +172,10 @@ theorem souslinPairIn_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
     obtain ⟨α, hα, σ, hσ, rfl, hp⟩ := ZFSet.mem_pairSep.mp hx
     refine mem_pairs.mpr ⟨h1 ▸ hα, ?_, hp⟩
     exact IndependentSplitting.fin_of_subset hP (finite_of_mem_fin (prod_mem hOm omega_mem) hσ)
-      (h1 ▸ ((mem_b3FinSubsetsIn (prod_mem hOm omega_mem)).mp hσ).2.1)
+      (h1 ▸ ((mem_finSubsetsIn (prod_mem hOm omega_mem)).mp hσ).2.1)
   let R (a x : ZFSet.{u}) : Prop := ∃ t ∈ tree (M.extend _ hG).carrier (real G) e 0,
     ∃ s ∈ tree (M.extend _ hG).carrier (real G) e 1, a = ZFSet.pair t s ∧
-      ∃ α ∈ aleph1In (M.extend _ hG).carrier, ∃ σ ∈ b3FinSubsetsIn (M.extend _ hG).carrier
+      ∃ α ∈ aleph1In (M.extend _ hG).carrier, ∃ σ ∈ finSubsetsIn (M.extend _ hG).carrier
         (ZFSet.prod (aleph1In (M.extend _ hG).carrier) ZFSet.omega), x = ZFSet.pair α σ ∧
           Below (M.extend _ hG).carrier (real G) e 0 t α σ ∧
             Below (M.extend _ hG).carrier (real G) e 1 s α σ
@@ -210,10 +210,10 @@ theorem souslinPairIn_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
     obtain ⟨r, hr, h1, h2⟩ := key (by omega) ht ht' hbt hbt'
     obtain ⟨r', hr', h3, h4⟩ := key (by omega) hs hs' hbs hbs'
     refine hanti.2 _ ha _ ha' hne ⟨ZFSet.pair r r', ZFSet.pair_mem_prod.mpr ⟨hr, hr'⟩, ?_, ?_⟩
-    · exact b3ProdPoset_le_iff.mpr ⟨hr, hr', ht, hs, (b3SouslinTreePoset_le_iff _ _).mpr
-        ⟨hr, ht, h1⟩, (b3SouslinTreePoset_le_iff _ _).mpr ⟨hr', hs, h3⟩⟩
-    · exact b3ProdPoset_le_iff.mpr ⟨hr, hr', ht', hs', (b3SouslinTreePoset_le_iff _ _).mpr
-        ⟨hr, ht', h2⟩, (b3SouslinTreePoset_le_iff _ _).mpr ⟨hr', hs', h4⟩⟩
+    · exact prodPoset_le_iff_mem.mpr ⟨hr, hr', ht, hs, (souslinTreePoset_le_iff _ _).mpr
+        ⟨hr, ht, h1⟩, (souslinTreePoset_le_iff _ _).mpr ⟨hr', hs, h3⟩⟩
+    · exact prodPoset_le_iff_mem.mpr ⟨hr, hr', ht', hs', (souslinTreePoset_le_iff _ _).mpr
+        ⟨hr, ht', h2⟩, (souslinTreePoset_le_iff _ _).mpr ⟨hr', hs', h4⟩⟩
   let Y := ZFSet.sep (fun x ↦ ∃ a ∈ A, ZFSet.pair a x ∈ F) (pairs M.carrier)
   have hY : Y ∈ (M.extend _ hG).carrier := sep_mem_of_definable (by tvdef) (hsub hZ)
   have hFR {a x : ZFSet.{u}} (ha : a ∈ A) (h : ZFSet.pair a x ∈ F) : R a x :=

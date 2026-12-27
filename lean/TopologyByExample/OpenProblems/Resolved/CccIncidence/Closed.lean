@@ -48,7 +48,7 @@ theorem big_meet (h : BasicSpace V D) (hv : D ∈ V) (hd : δ ∈ aleph1In V)
     exact ⟨y, (mem_meet hf).mpr ⟨hy, fun i hi ↦ (ZFSet.notMem_empty i (he ▸ hi)).elim⟩, h⟩
   have ho : aleph1In V ∈ V := aleph1In_mem
   have hs : sections V ∈ V := sections_mem
-  have ha' := trans (b3FinSubsetsIn_mem hv) ha
+  have ha' := trans (finSubsetsIn_mem hv) ha
   let P (i x : ZFSet.{u}) := (∃ K ∈ sections V, ZFSet.pair i K ∈ g ∧ x ∈ K) ∧ ∀ U ∈ a, x ∉ U
   have hp : Definable2 V P := by unfold P; zfdef
   obtain ⟨f, hfv, hff, ht⟩ := exists_selector_of_definable (trans ho hd) ho hp fun i hi ↦ by
@@ -82,10 +82,10 @@ def Positive (V : Set ZFSet.{u}) [TransitiveModel V] (D K : ZFSet.{u}) : Prop :=
   K ∈ sections V ∧ Shut (aleph1In V) D K ∧ Big V D K
 
 /-- Removing a finite union of basic sets leaves a closed positive subset. -/
-theorem remove (hv : D ∈ V) (hk : Positive V D K) (ha : a ∈ b3FinSubsetsIn V D) :
+theorem remove (hv : D ∈ V) (hk : Positive V D K) (ha : a ∈ finSubsetsIn V D) :
     ∃ S, Positive V D S ∧ S ⊆ K ∧ ∀ x ∈ S, ∀ U ∈ a, x ∉ U := by
   let S := ZFSet.sep (fun x ↦ ∀ U ∈ a, x ∉ U) K
-  have ha' := trans (b3FinSubsetsIn_mem hv) ha
+  have ha' := trans (finSubsetsIn_mem hv) ha
   obtain ⟨hkv, hks⟩ := (mem_powersetIn aleph1In_mem).mp hk.1
   refine ⟨S, ⟨(mem_powersetIn aleph1In_mem).mpr ⟨sep_mem_of_definable (by zfdef) hkv,
     fun _ h ↦ hks (ZFSet.mem_sep.mp h).1⟩, ?_, ?_⟩, ZFSet.sep_subset,

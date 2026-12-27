@@ -170,10 +170,10 @@ theorem exists_restriction {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- A generic branch has at most one node in each level. -/
 theorem branch_unique (M : CTM.{u}) (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     ∀ t ∈ G, ∀ t' ∈ G, dom t = dom t' → t = t' := by
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
-    souslinTreePoset_le_iff M hS hT
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hS hT
   intro t ht t' ht' hdt
   obtain ⟨r, -, h, h'⟩ := hG.directed ht ht'
   obtain ⟨hr, ht, h⟩ := hle.mp h
@@ -190,12 +190,12 @@ theorem branch_unique (M : CTM.{u}) (hS : S ∈ M.carrier)
 /-- A generic branch meets each level. -/
 theorem branch_level (M : CTM.{u}) (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     ∀ γ ∈ aleph1In M.carrier, ∃ t ∈ G, dom t = γ := by
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have ho : (aleph1In M.carrier).IsOrdinal := isOrdinal_aleph1In
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
-    souslinTreePoset_le_iff M hS hT
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hS hT
   have hd : Definable2 M.carrier (fun s γ : ZFSet.{u} ↦ dom s = γ) :=
     (pureDelta0_dom_eq 0 1).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl
   intro γ hγ
@@ -216,37 +216,37 @@ theorem branch_level (M : CTM.{u}) (hS : S ∈ M.carrier)
 /-- **Forcing with a Souslin tree keeps the splitting diamond.** -/
 theorem splittingDiamondIn_souslinTree (M : CTM.{u}) (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) (hDP : SplittingDiamondIn M.carrier) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) (hDP : SplittingDiamondIn M.carrier) :
     SplittingDiamondIn (M.extend _ hG).carrier := by
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have he := souslinTree_aleph1In_eq M hS hT hG
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
-    souslinTreePoset_le_iff M hS hT
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hS hT
   have hd : Definable2 M.carrier (fun s γ : ZFSet.{u} ↦ dom s = γ) :=
     (pureDelta0_dom_eq 0 1).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl
-  have hΦe : b3FinSubsetsIn (M.extend _ hG).carrier (aleph1In M.carrier) =
-      b3FinSubsetsIn M.carrier (aleph1In M.carrier) :=
-    ZFSet.ext fun y ↦ (isFins_b3FinSubsetsIn (hsub h1) y).trans (isFins_b3FinSubsetsIn h1 y).symm
+  have hΦe : finSubsetsIn (M.extend _ hG).carrier (aleph1In M.carrier) =
+      finSubsetsIn M.carrier (aleph1In M.carrier) :=
+    ZFSet.ext fun y ↦ (isFins_finSubsetsIn (hsub h1) y).trans (isFins_finSubsetsIn h1 y).symm
   intro C hC
   rw [he, hΦe]
-  have hΦ := isFins_b3FinSubsetsIn (M := M.carrier) h1
-  have hΦM := b3FinSubsetsIn_mem (M := M.carrier) h1
+  have hΦ := isFins_finSubsetsIn (M := M.carrier) h1
+  have hΦM := finSubsetsIn_mem (M := M.carrier) h1
   have ho : (aleph1In M.carrier).IsOrdinal := isOrdinal_aleph1In
-  generalize b3FinSubsetsIn M.carrier (aleph1In M.carrier) = Φ at hΦ hΦM ⊢
+  generalize finSubsetsIn M.carrier (aleph1In M.carrier) = Φ at hΦ hΦM ⊢
   have hZ : ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega Φ) ∈ M.carrier :=
     prod_mem h1 (prod_mem hw hΦM)
   obtain ⟨D, hD, hDm, hCD⟩ := exists_decisions M _ hG hC hZ
   have hDm' : ∀ y ∈ S, ∀ z ∈ S, ∀ i, y ⊆ z → ZFSet.pair y i ∈ D → ZFSet.pair z i ∈ D :=
     fun y hy z hz i h ↦ hDm y z i (hle.mpr ⟨hz, hy, h⟩)
   obtain ⟨Γ, hΓ, hΓf, hΓs⟩ := exists_levels hS hT hD hDm'
-  obtain rfl : b3FinSubsetsIn M.carrier (aleph1In M.carrier) = Φ :=
-    ZFSet.ext fun y ↦ (isFins_b3FinSubsetsIn h1 y).trans (hΦ y).symm
+  obtain rfl : finSubsetsIn M.carrier (aleph1In M.carrier) = Φ :=
+    ZFSet.ext fun y ↦ (isFins_finSubsetsIn h1 y).trans (hΦ y).symm
   obtain ⟨k, hk, hkf, hki⟩ := exists_level_code hS hT
   obtain ⟨σ, hσ, hσf, hσs⟩ := exists_extensions hS hT hΓ hΓf fun δ hδ ↦ (hΓs δ hδ).1
   let o := aleph1In M.carrier
-  let Φ := b3FinSubsetsIn M.carrier o
+  let Φ := finSubsetsIn M.carrier o
   have hoi : insert o o ∈ M.carrier := insert_mem h1 h1
   have hoc : HasInjectionIn M.carrier (insert o o) o :=
     hasInjectionIn_of_mem_cardSuccIn h1 (isLimitOrdinal_aleph2In.2.2 _ aleph1In_mem_aleph2In)
@@ -266,7 +266,7 @@ theorem splittingDiamondIn_souslinTree (M : CTM.{u}) (hS : S ∈ M.carrier)
     exact h
   obtain ⟨H', hH', hHc, hsplit⟩ := hDP C' hC'
   -- The branch and the function read from its column.
-  let b := genericSet (b3SouslinTreePoset S hS hT) G
+  let b := genericSet (souslinTreePoset S hS hT) G
   have hb {t : ZFSet.{u}} : t ∈ b ↔ t ∈ G := mem_genericSet hG.subset
   have hbN : b ∈ (M.extend _ hG).carrier := genericSet_mem_genericExtension _ hG.toIsFilter
   have hdN : Definable2 (M.extend _ hG).carrier (fun s γ : ZFSet.{u} ↦ dom s = γ) :=
@@ -303,7 +303,7 @@ theorem splittingDiamondIn_souslinTree (M : CTM.{u}) (hS : S ∈ M.carrier)
       ((dom_eq_of_isFunc hkf).symm ▸ hz)⟩
   have hup : ∀ t ∈ G, ∀ u ∈ S, u ⊆ t → u ∈ G := fun t ht u hu h ↦
     hG.upward ht hu (hle.mpr ⟨hG.subset ht, hu, h⟩)
-  have hset {D' z t : ZFSet.{u}} (hm : ∀ p q z, (b3SouslinTreePoset S hS hT).Le q p →
+  have hset {D' z t : ZFSet.{u}} (hm : ∀ p q z, (souslinTreePoset S hS hT).Le q p →
       ZFSet.pair p z ∈ D' → ZFSet.pair q z ∈ D') (ht : t ∈ G) (h : Settles S D' t z)
       (hz : ∃ p ∈ G, ZFSet.pair p z ∈ D') : ZFSet.pair t z ∈ D' := by
     obtain ⟨p, hp, hpz⟩ := hz
@@ -317,7 +317,7 @@ theorem splittingDiamondIn_souslinTree (M : CTM.{u}) (hS : S ∈ M.carrier)
     exact ⟨l, hl, (hHm hδ hn hl ht htd hm hkm).mpr hl',
       fun l' hl'' h ↦ hu l' hl'' ((hHm hδ hn hl'' ht htd hm hkm).mp h)⟩
   obtain ⟨E₀, hE₀, hE₀c, hE₀E⟩ := ccc_club_contains_ground_club M _
-    (b3SouslinTreePoset_hasCCC _ hS hT) hG hE hEc
+    (souslinTreePoset_hasCCC _ hS hT) hG hE hEc
   obtain ⟨DA, hDA, hDAm, hDAA⟩ := exists_decisions M _ hG hA h1
   obtain ⟨E₁, hE₁, hE₁c, hE₁s⟩ := exists_club_settled hS hT hDA
     (fun y hy z hz i h ↦ hDAm y z i (hle.mpr ⟨hz, hy, h⟩)) hc hci.1
@@ -371,7 +371,7 @@ theorem splittingDiamondIn_souslinTree (M : CTM.{u}) (hS : S ∈ M.carrier)
   choose f hf using hf
   refine ⟨δ, hE₀E hδ0, splitsAt_of_column (f := f) (fun i j hij ↦ zfNat_injective
     (hki s hsS s hsS rfl _ (zfNat_mem_omega i) _ (zfNat_mem_omega j) _ (hf i)
-      (hij ▸ hf j)).2) (chosenAt_column ho hδo (isFins_b3FinSubsetsIn h1) hci hp hsS
+      (hij ▸ hf j)).2) (chosenAt_column ho hδo (isFins_finSubsetsIn h1) hci hp hsS
         (fun m hm F hF ↦ hC'm hδo hm hF) (fun i j ↦ ⟨fun h ↦ zfNat_injective
           ((isFunction_of_isFunc hkf).2 _ _ _ h (hf i)), fun h ↦ h ▸ hf i⟩)
         (fun t ↦ ⟨fun h ↦ (isFunction_of_isFunc hσf).2 _ _ _ h hσδ, fun h ↦ h ▸ hσδ⟩) hA'c
@@ -394,19 +394,19 @@ theorem _root_.TopologyByExample.Forcing.NoNewAleph1Sequences.splittingDiamondIn
     (h : NoNewAleph1Sequences M N) (hDP : SplittingDiamondIn M) : SplittingDiamondIn N := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  have hΦe : b3FinSubsetsIn N (aleph1In M) = b3FinSubsetsIn M (aleph1In M) :=
-    ZFSet.ext fun y ↦ (isFins_b3FinSubsetsIn (h.subset h1) y).trans
-      (isFins_b3FinSubsetsIn h1 y).symm
-  have hΦM := b3FinSubsetsIn_mem (M := M) h1
+  have hΦe : finSubsetsIn N (aleph1In M) = finSubsetsIn M (aleph1In M) :=
+    ZFSet.ext fun y ↦ (isFins_finSubsetsIn (h.subset h1) y).trans
+      (isFins_finSubsetsIn h1 y).symm
+  have hΦM := finSubsetsIn_mem (M := M) h1
   have hwW : ZFSet.omega.{u} ⊆ aleph1In M := omega_subset_aleph1In
   have hWW := hasInjectionIn_of_subset h1 fun _ h ↦ h
-  let Z := ZFSet.prod (aleph1In M) (ZFSet.prod ZFSet.omega (b3FinSubsetsIn M (aleph1In M)))
+  let Z := ZFSet.prod (aleph1In M) (ZFSet.prod ZFSet.omega (finSubsetsIn M (aleph1In M)))
   have hZ : Z ∈ M := prod_mem h1 (prod_mem hw hΦM)
   have hZi : HasInjectionIn M Z (aleph1In M) :=
     hasInjectionIn_prod_of_bounds h1 isCardinalIn_aleph1In hwW h1 (prod_mem hw hΦM) hWW
       (hasInjectionIn_prod_of_bounds h1 isCardinalIn_aleph1In hwW hw hΦM
         (hasInjectionIn_of_subset hw hwW)
-        (b3_hasInjectionIn_finSubsetsIn h1 h1 isCardinalIn_aleph1In hwW hWW))
+        (hasInjectionIn_finSubsetsIn h1 h1 isCardinalIn_aleph1In hwW hWW))
   have hdown {Y Z : ZFSet.{u}} (hY : Y ∈ N) (hZ : Z ∈ M) (hYZ : Y ⊆ Z)
       (hi : HasInjectionIn M Z (aleph1In M)) : Y ∈ M :=
     (h.small_mem hY hZ hYZ (hasInjectionIn_trans hY (h.subset hZ) aleph1In_mem
@@ -420,8 +420,8 @@ theorem _root_.TopologyByExample.Forcing.NoNewAleph1Sequences.splittingDiamondIn
   rw [h.aleph1In_eq] at hEc
   obtain ⟨δ, hδ, hsδ⟩ := hs A (hdown hA h1 hAo hWW) hAo E (hdown hE h1 hEc.1 hWW) hEc
   have hch {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) :
-      ChosenAt (b3FinSubsetsIn M (aleph1In M)) (C ∩ Z) A δ n ↔
-        ChosenAt (b3FinSubsetsIn M (aleph1In M)) C A δ n := by
+      ChosenAt (finSubsetsIn M (aleph1In M)) (C ∩ Z) A δ n ↔
+        ChosenAt (finSubsetsIn M (aleph1In M)) C A δ n := by
     refine exists_congr fun s ↦ and_congr_right fun hs ↦ and_congr_left fun _ ↦ ?_
     exact ⟨fun h ↦ (ZFSet.mem_inter.mp h).1, fun h ↦ ZFSet.mem_inter.mpr ⟨h,
       ZFSet.pair_mem_prod.mpr ⟨hEc.1 hδ, ZFSet.pair_mem_prod.mpr ⟨hn, hs⟩⟩⟩⟩

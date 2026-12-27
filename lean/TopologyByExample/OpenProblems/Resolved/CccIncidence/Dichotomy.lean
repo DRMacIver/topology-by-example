@@ -48,7 +48,7 @@ theorem positive (hi : i ∈ T.I) (ht : T.Tall i) :
     ∃ B ∈ (M.extend T.poset hg).carrier, B ⊆ aleph1In M.carrier ∧
       (∀ α ∈ aleph1In M.carrier, ∃ x ∈ B, α ∈ x) ∧
       ∀ a ∈ (M.extend T.poset hg).carrier, a ⊆ B → IsCountableIn (M.extend T.poset hg).carrier a →
-        ∃ δ ∈ aleph1In M.carrier, ∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier),
+        ∃ δ ∈ aleph1In M.carrier, ∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier),
           ∀ x ∈ a, x ∈ e ∨ T.Has i δ x := by
   have := M.model
   let N := (M.extend T.poset hg).carrier
@@ -90,12 +90,12 @@ the generic extension has an unbounded set of which every countable part is smal
 theorem dichotomy (hi : i ∈ T.I) :
     (∃ B ∈ M.carrier, B ⊆ aleph1In M.carrier ∧
       (∀ α ∈ aleph1In M.carrier, ∃ x ∈ B, α ∈ x) ∧
-      ∀ δ ∈ aleph1In M.carrier, ∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier),
+      ∀ δ ∈ aleph1In M.carrier, ∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier),
         ∀ x ∈ B, T.Has i δ x → x ∈ e) ∨
     (∃ B ∈ (M.extend T.poset hg).carrier, B ⊆ aleph1In M.carrier ∧
       (∀ α ∈ aleph1In M.carrier, ∃ x ∈ B, α ∈ x) ∧
       ∀ a ∈ (M.extend T.poset hg).carrier, a ⊆ B → IsCountableIn (M.extend T.poset hg).carrier a →
-        ∃ δ ∈ aleph1In M.carrier, ∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier),
+        ∃ δ ∈ aleph1In M.carrier, ∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier),
           ∀ x ∈ a, x ∈ e ∨ T.Has i δ x) := by
   by_cases ht : T.Tall i
   · exact .inr (T.positive hg hi ht)

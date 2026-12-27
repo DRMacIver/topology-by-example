@@ -57,7 +57,7 @@ theorem Almost.trans (h : Almost x y) (h' : Almost y z) : Almost x z :=
 
 /-- The exceptional set can be taken from the finite subsets of `X` in the model. -/
 theorem almost_iff (hX : X ∈ V) (hx : x ⊆ X) :
-    Almost x y ↔ ∃ e ∈ b3FinSubsetsIn V X, ∀ a ∈ x, a ∈ y ∨ a ∈ e := by
+    Almost x y ↔ ∃ e ∈ finSubsetsIn V X, ∀ a ∈ x, a ∈ y ∨ a ∈ e := by
   constructor
   · intro h
     refine ⟨ZFSet.sep (· ∉ y) x, (mem_finSubsetsIn_iff hX).mpr
@@ -75,7 +75,7 @@ structure IsDirectedIdeal (V : Set ZFSet.{u}) [TransitiveModel V] (X I : ZFSet.{
   mem : I ∈ V
   subset : ∀ x ∈ I, x ⊆ X
   countable : ∀ x ∈ I, IsCountableIn V x
-  finite : ∀ e ∈ b3FinSubsetsIn V X, e ∈ I
+  finite : ∀ e ∈ finSubsetsIn V X, e ∈ I
   down : ∀ x ∈ I, ∀ y ∈ V, y ⊆ x → y ∈ I
   union : ∀ x ∈ I, ∀ y ∈ I, x ∪ y ∈ I
   directed : ∀ C ∈ V, C ⊆ I → IsCountableIn V C → ∃ y ∈ I, ∀ x ∈ C, Almost x y
@@ -105,7 +105,7 @@ include h
 
 /-- Almost inclusion in a member of the ideal is bounded. -/
 private theorem almost_iff' (hx : x ∈ I) :
-    Almost x y ↔ ∃ e ∈ b3FinSubsetsIn V X, ∀ a ∈ x, a ∈ y ∨ a ∈ e :=
+    Almost x y ↔ ∃ e ∈ finSubsetsIn V X, ∀ a ∈ x, a ∈ y ∨ a ∈ e :=
   almost_iff h.base_mem (h.subset x hx)
 
 /-- Some member of the ideal contains all its members in a given countable submodel modulo finite
@@ -119,7 +119,7 @@ theorem exists_bound (hN : Model V θ N) : ∃ y ∈ I, ∀ x ∈ I, x ∈ N →
 
 /-- **Reflection.** A family in the submodel is cofinal if each member of the ideal in the submodel
 is contained in one of its members modulo a finite set. -/
-theorem cofinal_of_forall (hN : Model V θ N) (hI : I ∈ N) (hF : b3FinSubsetsIn V X ∈ N)
+theorem cofinal_of_forall (hN : Model V θ N) (hI : I ∈ N) (hF : finSubsetsIn V X ∈ N)
     (hY : Y ∈ N) (hb : ∀ x ∈ I, x ∈ N → ∃ y ∈ Y, Almost x y) : Cofinal I Y := by
   by_contra hn
   have hn : ∃ x ∈ I, ∀ y ∈ Y, ¬ Almost x y := by
@@ -129,26 +129,26 @@ theorem cofinal_of_forall (hN : Model V θ N) (hI : I ∈ N) (hF : b3FinSubsetsI
   obtain ⟨x, hxN, hxI, hx⟩ := hN.witness hI (P := fun x ↦ ∀ y ∈ Y, ¬ Almost x y)
     (R := fun ρ ↦ ¬ ∃ y ∈ ρ 1, ∃ e ∈ ρ 2, ∀ a ∈ ρ 0, a ∈ y ∨ a ∈ e)
     ((PureDelta0.bex 1 (.bex 3 (.ball 2 ((PureDelta0.mem 0 2).or (.mem 0 1))))).not.of_iff
-      fun _ ↦ Iff.rfl) [Y, b3FinSubsetsIn V X] (by simp [hY, hF]) (fun x hx ↦ by
-        change (¬ ∃ y ∈ Y, ∃ e ∈ b3FinSubsetsIn V X, ∀ a ∈ x, a ∈ y ∨ a ∈ e) ↔ _
+      fun _ ↦ Iff.rfl) [Y, finSubsetsIn V X] (by simp [hY, hF]) (fun x hx ↦ by
+        change (¬ ∃ y ∈ Y, ∃ e ∈ finSubsetsIn V X, ∀ a ∈ x, a ∈ y ∨ a ∈ e) ↔ _
         simp only [h.almost_iff' hx, not_exists, not_and]) hn
   obtain ⟨y, hy, hxy⟩ := hb x hxI hxN
   exact hx y hy hxy
 
 /-- A family in the submodel is cofinal if one of its members contains all members of the ideal in
 the submodel modulo finite sets. -/
-theorem cofinal_of_bound (hN : Model V θ N) (hI : I ∈ N) (hF : b3FinSubsetsIn V X ∈ N) (hY : Y ∈ N)
+theorem cofinal_of_bound (hN : Model V θ N) (hI : I ∈ N) (hF : finSubsetsIn V X ∈ N) (hY : Y ∈ N)
     (hy : y ∈ Y) (hb : ∀ x ∈ I, x ∈ N → Almost x y) : Cofinal I Y :=
   h.cofinal_of_forall hN hI hF hY fun x hx hxN ↦ ⟨y, hy, hb x hx hxN⟩
 
 /-- **Removing a finite set.** If `x` has room in `Y`, then every subset of `x ∪ (z \ e)` has room
 in `Y`, for some finite set `e`. -/
 theorem _root_.TopologyByExample.Forcing.RandomTrees.Room.exists_remove (hr : Room I Y x)
-    (hY : Y ∈ V) (hx : x ∈ V) (hz : z ∈ I) : ∃ e ∈ b3FinSubsetsIn V X, e ⊆ z ∧
+    (hY : Y ∈ V) (hx : x ∈ V) (hz : z ∈ I) : ∃ e ∈ finSubsetsIn V X, e ⊆ z ∧
       ∀ w, (∀ a ∈ w, a ∈ x ∨ a ∈ z ∧ a ∉ e) → Room I Y w := by
   have hzV := trans h.mem hz
-  have hFV : b3FinSubsetsIn V X ∈ V := b3FinSubsetsIn_mem h.base_mem
-  let l : List ZFSet.{u} := [I, Y, x, z, b3FinSubsetsIn V X]
+  have hFV : finSubsetsIn V X ∈ V := finSubsetsIn_mem h.base_mem
+  let l : List ZFSet.{u} := [I, Y, x, z, finSubsetsIn V X]
   have hl : ∀ a ∈ l, a ∈ V := by simp [l, h.mem, hY, hx, hzV, hFV]
   obtain ⟨S, hS, -, hSl⟩ := CohenSymmetry.realise_finite (l.finite_toSet) hl
   obtain ⟨θ, N, hN, hSN⟩ := exists_model hS (CccPrecaliber.isCountableIn_of_finite hS
@@ -194,7 +194,7 @@ in `N` modulo finite sets, and let `x` and the set `B` belong to `N`. If `B` has
 between `x` and `x ∪ y`, then `x` has room in the family of the members of the ideal which contain
 `x` and are not in `B`. -/
 theorem room_of_notMem {B : ZFSet.{u}} (hN : Model V θ N) (hI : I ∈ N)
-    (hF : b3FinSubsetsIn V X ∈ N) (hB : B ∈ N) (hx : x ∈ N) (hxI : x ∈ I)
+    (hF : finSubsetsIn V X ∈ N) (hB : B ∈ N) (hx : x ∈ N) (hxI : x ∈ I)
     (hb : ∀ z ∈ I, z ∈ N → Almost z y)
     (hn : ∀ z ∈ I, z ∈ N → x ⊆ z → z ⊆ x ∪ y → z ∉ B) :
     Room I (ZFSet.sep (fun z ↦ x ⊆ z ∧ z ∉ B) I) x := by

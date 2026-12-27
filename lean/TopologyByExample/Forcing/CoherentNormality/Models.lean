@@ -42,11 +42,11 @@ theorem exists_ctm_colouring_separation :
       ContinuumEqAleph2In N.carrier ∧ ColouringPrincipleIn N.carrier ∧
       SeparationPrincipleIn N.carrier := by
   obtain ⟨N, S, hS, hT, hc, hMA, hCH, hc2, hp⟩ := exists_ctm_martinAxiomFor_coherent.{u}
-  let P := b3SouslinTreePoset S hS hT
-  have hP : HasCCC N.carrier P := b3SouslinTreePoset_hasCCC S hS hT
-  have hMAs : b3MAaleph1SigmaCentred N.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ hP)
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc2
+  let P := souslinTreePoset S hS hT
+  have hP : HasCCC N.carrier P := souslinTreePoset_hasCCC S hS hT
+  have hMAs : MartinAxiomAleph1SigmaCentredIn N.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ hP)
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc2
   have ht : ¬ TowerNumberEqAleph1In N.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
@@ -58,7 +58,7 @@ theorem exists_ctm_colouring_separation :
     ht (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In
       ((souslinTree_splittingNumberEqAleph1In_iff N hS hT hG).mp h))
   have hb : ¬ BoundingNumberEqAleph1In (N.extend P hG).carrier := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs
+    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs
       ((souslinTree_boundingNumberEqAleph1In_iff N hS hT hG).mp h)
   have hcov : ¬ MeagreCoveringEqAleph1In (N.extend P hG).carrier := fun h ↦
     martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hSC hCH

@@ -124,7 +124,7 @@ private def Knows (κ' E₂ z c b s : ZFSet.{u}) : Prop :=
 /-- Above a node which forces `p` to be a function, each node has an extension which decides the
 value at a given ordinal. -/
 private theorem exists_value (r : Reading N hS hT (ZFSet.prod κ w) E₂ R₂)
-    (hf : ∀ b (_ : IsGeneric (b3SouslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ w (R₂ b))
+    (hf : ∀ b (_ : IsGeneric (souslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ w (R₂ b))
     (hc : c ∈ S) (hs : s ∈ S) (hcs : c ⊆ s) (hg : g ∈ κ) :
     ∃ t ∈ S, s ⊆ t ∧ ∃ i ∈ w, ZFSet.pair t (ZFSet.pair g i) ∈ E₂ := by
   obtain ⟨b, hb, h⟩ := exists_branch hS hT hs
@@ -138,7 +138,7 @@ private theorem exists_value (r : Reading N hS hT (ZFSet.prod κ w) E₂ R₂)
 
 /-- The function under which the ordinals `d` are closed. -/
 private theorem exists_closure (r : Reading N hS hT (ZFSet.prod κ w) E₂ R₂)
-    (hf : ∀ b (_ : IsGeneric (b3SouslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ w (R₂ b))
+    (hf : ∀ b (_ : IsGeneric (souslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ w (R₂ b))
     (hc : c ∈ S) (hz : z ∈ N.carrier) (hzf : ZFSet.IsFunc κ κ z) :
     ∃ h ∈ N.carrier, ZFSet.IsFunc κ κ h ∧ ∀ a γ, ZFSet.pair a γ ∈ h →
       ∀ s ∈ S, γ ⊆ dom s → Knows κ E₂ z c a s := by
@@ -170,10 +170,10 @@ private theorem exists_closure (r : Reading N hS hT (ZFSet.prod κ w) E₂ R₂)
 
 /-- **The separation principle after forcing with a Souslin tree.** -/
 theorem separationPrincipleIn_extend (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     SeparationPrincipleIn (N.extend _ hb).carrier := by
   intro E hE hmono
-  rw [ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb] at hmono ⊢
+  rw [ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb] at hmono ⊢
   have hNK : N.carrier ⊆ (N.extend _ hb).carrier := subset_genericExtension _ hb.one_mem
   have hκ : κ ∈ N.carrier := aleph1In_mem
   have hw : w ∈ N.carrier := omega_mem
@@ -191,7 +191,7 @@ theorem separationPrincipleIn_extend (hS : S ∈ N.carrier) (hT : IsBinarySousli
   have hzK := hNK hz
   have hzu {g γ γ'} (h : ZFSet.pair g γ ∈ z) (h' : ZFSet.pair g γ' ∈ z) : γ = γ' :=
     (isFunction_of_isFunc hzf).2 _ _ _ h h'
-  let B := genericSet (b3SouslinTreePoset S hS hT) b
+  let B := genericSet (souslinTreePoset S hS hT) b
   have hB : B ∈ (N.extend _ hb).carrier := genericSet_mem_genericExtension _ hb.toIsFilter
   have hBm {s} : s ∈ B ↔ s ∈ b := mem_genericSet hb.subset
   -- two nodes of the branch take the same values
@@ -225,7 +225,7 @@ theorem separationPrincipleIn_extend (hS : S ∈ N.carrier) (hT : IsBinarySousli
     exact h.elim (fun h ↦ hn₁ (r₁.of_mem hb ht (ZFSet.pair_mem_prod.mpr ⟨hai', hbj'⟩) h))
       fun h ↦ hn₂ (r₁.of_mem hb ht (ZFSet.pair_mem_prod.mpr ⟨hbj', hai'⟩) h)
   have hcS := hb.subset hc
-  have hfc (b') (hb' : IsGeneric (b3SouslinTreePoset S hS hT) b') (h : c ∈ b') :
+  have hfc (b') (hb' : IsGeneric (souslinTreePoset S hS hT) b') (h : c ∈ b') :
       ZFSet.IsFunc κ w (R₂ b') :=
     hf₀ b' hb' ((isBranch_of_isGeneric hS hT hb').down c h s₀ (hb.subset hs₀) h₀c)
   obtain ⟨h, hh, hhf, hhs⟩ := exists_closure r₂ hfc hcS hz hzf

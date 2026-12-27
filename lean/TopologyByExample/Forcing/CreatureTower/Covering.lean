@@ -94,13 +94,13 @@ private theorem exists_infinite_good (ht : ¬ TowerNumberEqAleph1In M) {ℱ j : 
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
   have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
   have h1 := aleph1In_mem (M := M)
-  let F := nsvFinSubsetsIn M ℱ
-  have hF : F ∈ M := nsvFinSubsetsIn_mem hℱ
-  have hFm (J : ZFSet.{u}) : J ∈ F ↔ J ∈ M ∧ J ⊆ ℱ ∧ IsFiniteIn M J := mem_nsvFinSubsetsIn hℱ
+  let F := finSubsetsIn M ℱ
+  have hF : F ∈ M := finSubsetsIn_mem hℱ
+  have hFm (J : ZFSet.{u}) : J ∈ F ↔ J ∈ M ∧ J ⊆ ℱ ∧ IsFiniteIn M J := mem_finSubsetsIn hℱ
   let I := ZFSet.prod F ZFSet.omega
   have hI : I ∈ M := prod_mem hF hω
   have hIc : HasInjectionIn M I (aleph1In M) := hasInjectionIn_trans hI (prod_mem h1 h1) h1
-    (hasInjectionIn_prod_map hF hω h1 h1 (hasInjectionIn_nsvFinSubsetsIn hℱ h1
+    (hasInjectionIn_prod_map hF hω h1 h1 (hasInjectionIn_finSubsetsIn hℱ h1
       isCardinalIn_aleph1In (omega_subset_alephNatIn 1) hc)
         (hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1)))
     (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1))

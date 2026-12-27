@@ -210,15 +210,15 @@ theorem farRels_mem {N : Set ZFSet.{u}} [TransitiveModel N] (h : V ⊆ N) : farR
 /-- The join is the same in two models with the same sets of natural numbers. -/
 theorem joinRel_eq {N : Set ZFSet.{u}} [TransitiveModel N] (hr : reals N = reals V) :
     joinRel N R R' = joinRel V R R' := by
-  have hf : b3FinSubsetsIn N (reals N) = b3FinSubsetsIn V (reals V) := by
+  have hf : finSubsetsIn N (reals N) = finSubsetsIn V (reals V) := by
     ext P
     constructor <;> intro hP
     · exact IndependentSplitting.fin_of_subset reals_mem
         (CccPrecaliber.finite_of_mem_fin reals_mem hP)
-        (hr ▸ ((mem_b3FinSubsetsIn reals_mem).mp hP).2.1)
+        (hr ▸ ((mem_finSubsetsIn reals_mem).mp hP).2.1)
     · exact IndependentSplitting.fin_of_subset reals_mem
         (CccPrecaliber.finite_of_mem_fin reals_mem hP)
-        (hr ▸ ((mem_b3FinSubsetsIn reals_mem).mp hP).2.1)
+        (hr ▸ ((mem_finSubsetsIn reals_mem).mp hP).2.1)
   unfold joinRel
   rw [hf, hr]
 

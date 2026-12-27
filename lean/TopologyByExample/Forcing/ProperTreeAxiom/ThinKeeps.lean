@@ -34,9 +34,9 @@ theorem ThinOver.isBinarySouslinTreeIn {N : CTM.{u}} {X W : ZFSet.{u}}
     {Q : ForcingPoset N.carrier} (h : ThinOver X Q) (hX : X ∈ N.carrier) (hW : W ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier W) {H : Set ZFSet.{u}} (hH : IsGeneric Q H) :
     IsBinarySouslinTreeIn (N.extend Q hH).carrier W := by
-  refine b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q hW hT
-    (prod_hasCCC_of_thinIn (b3SouslinTreePoset_hasCCC W hW hT) fun K hK ↦ ?_) hH
-  have hs := subset_genericExtension (b3SouslinTreePoset W hW hT) hK.one_mem
+  refine prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q hW hT
+    (prod_hasCCC_of_thinIn (souslinTreePoset_hasCCC W hW hT) fun K hK ↦ ?_) hH
+  have hs := subset_genericExtension (souslinTreePoset W hW hT) hK.one_mem
   have := (N.extend _ hK).model
   have hF : finSeqs X ∈ N.carrier := finSeqs_mem_of_mem hX
   refine h (N.extend _ hK).carrier (N.extend _ hK).model hs (souslinTree_aleph1In_eq N hW hT hK)

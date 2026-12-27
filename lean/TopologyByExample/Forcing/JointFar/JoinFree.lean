@@ -112,7 +112,7 @@ theorem exists_ultras (hCH : CHIn V) (hA : A ∈ V) (hB : B ∈ V)
   have hO := isOrdinal_aleph1In (M := V)
   have hP := reals_mem (V := V)
   have hPP := powersetIn_mem hP
-  have hfin := b3FinSubsetsIn_mem h1
+  have hfin := finSubsetsIn_mem h1
   have hAp {ξ} (hξ : ξ ∈ aleph1In V) : ZFSet.pair ξ (apply A ξ) ∈ A :=
     pair_apply_mem (isFunction_of_isFunc hAf) ((dom_eq_of_isFunc hAf).symm ▸ hξ)
   have hBp {ξ} (hξ : ξ ∈ aleph1In V) : ZFSet.pair ξ (apply B ξ) ∈ B :=
@@ -137,24 +137,24 @@ theorem exists_ultras (hCH : CHIn V) (hA : A ∈ V) (hB : B ∈ V)
       (ξ ⊆ η → ZFSet.pair ξ a ∈ B → a ∈ y) ∧ (η ∈ ξ → ZFSet.pair ξ a ∈ A → a ∈ y)) h1 hPP
     (by zfdef [hU]) fun η hη ↦ by
       have hηV := trans h1 hη
-      let F := ZFSet.sep (fun X ↦ ∃ s ∈ b3FinSubsetsIn V (aleph1In V),
-        ∃ t ∈ b3FinSubsetsIn V (aleph1In V), ((∀ ξ ∈ s, ξ ⊆ η) ∧ ∀ ξ ∈ t, η ∈ ξ) ∧
+      let F := ZFSet.sep (fun X ↦ ∃ s ∈ finSubsetsIn V (aleph1In V),
+        ∃ t ∈ finSubsetsIn V (aleph1In V), ((∀ ξ ∈ s, ξ ⊆ η) ∧ ∀ ξ ∈ t, η ∈ ξ) ∧
           ∀ n ∈ ZFSet.omega, (∀ ξ ∈ s, ∀ a ∈ reals V, ZFSet.pair ξ a ∈ B → n ∈ a) →
             (∀ ξ ∈ t, ∀ a ∈ reals V, ZFSet.pair ξ a ∈ A → n ∈ a) → n ∈ X) (reals V)
       have hF : F ∈ V := sep_mem_of_definable (by zfdef) hP
-      have h0 : ∅ ∈ b3FinSubsetsIn V (aleph1In V) :=
+      have h0 : ∅ ∈ finSubsetsIn V (aleph1In V) :=
         fin_of_subset h1 (by simp) (ZFSet.empty_subset _)
-      have hsing {ξ} (hξ : ξ ∈ aleph1In V) : {ξ} ∈ b3FinSubsetsIn V (aleph1In V) :=
+      have hsing {ξ} (hξ : ξ ∈ aleph1In V) : {ξ} ∈ finSubsetsIn V (aleph1In V) :=
         fin_of_subset h1 (by simp) fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hξ
-      have hun {s t} (hs : s ∈ b3FinSubsetsIn V (aleph1In V))
-          (ht : t ∈ b3FinSubsetsIn V (aleph1In V)) : s ∪ t ∈ b3FinSubsetsIn V (aleph1In V) :=
+      have hun {s t} (hs : s ∈ finSubsetsIn V (aleph1In V))
+          (ht : t ∈ finSubsetsIn V (aleph1In V)) : s ∪ t ∈ finSubsetsIn V (aleph1In V) :=
         fin_of_subset h1 (((CccPrecaliber.finite_of_mem_fin h1 hs).union
           (CccPrecaliber.finite_of_mem_fin h1 ht)).subset fun x hx ↦ ZFSet.mem_union.mp hx)
-          fun x hx ↦ (ZFSet.mem_union.mp hx).elim (((mem_b3FinSubsetsIn h1).mp hs).2.1 ·)
-            (((mem_b3FinSubsetsIn h1).mp ht).2.1 ·)
-      have hpart {s} (hs : s ∈ b3FinSubsetsIn V (aleph1In V)) : s ∈ V ∧ s ⊆ aleph1In V ∧
+          fun x hx ↦ (ZFSet.mem_union.mp hx).elim (((mem_finSubsetsIn h1).mp hs).2.1 ·)
+            (((mem_finSubsetsIn h1).mp ht).2.1 ·)
+      have hpart {s} (hs : s ∈ finSubsetsIn V (aleph1In V)) : s ∈ V ∧ s ⊆ aleph1In V ∧
           ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn V s n := by
-        obtain ⟨hs, hs', h⟩ := (mem_b3FinSubsetsIn h1).mp hs
+        obtain ⟨hs, hs', h⟩ := (mem_finSubsetsIn h1).mp hs
         exact ⟨hs, hs', (isFiniteIn_iff_exists_hasInjectionIn_omega hs).mp h⟩
       have hsub {X} (hX : X ∈ F) := (ZFSet.mem_sep.mp hX).1
       obtain ⟨y, hy, hyU, hFy⟩ := exists_isUltra hCH hF (fun _ ↦ hsub) (fun X hX Y hY ↦ by

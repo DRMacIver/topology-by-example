@@ -59,7 +59,7 @@ variable (D : Reading V) {M : CTM.{u}} (E : Reading M.carrier)
   {G : Set ZFSet.{u}}
 
 /-- The tree poset. -/
-abbrev poset := b3SouslinTreePoset D.T D.tree D.souslin
+abbrev poset := souslinTreePoset D.T D.tree D.souslin
 
 /-- All point names in level form. -/
 def codes := ZFSet.sep (fun y ↦ ∃ δ ∈ aleph1In V,

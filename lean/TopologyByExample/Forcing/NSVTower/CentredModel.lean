@@ -69,9 +69,9 @@ theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
   let c := cohenReal1 M₀ hGc
   have hcM₁ : c ∈ M₁.carrier := cohenReal1_mem M₀ hGc
   let Q := nsvProdPoset M₀.carrier M₁.carrier hSub01 hBM hcM₁
-  let Tpos₀ := b3SouslinTreePoset T₀ hT₀M hST₀
-  let Tpos₁ := b3SouslinTreePoset T₀ hT₀M₁ hST₁
-  have hProdCCC : HasCCC M₁.carrier (b3ProdPoset Q Tpos₁) := by
+  let Tpos₀ := souslinTreePoset T₀ hT₀M hST₀
+  let Tpos₁ := souslinTreePoset T₀ hT₀M₁ hST₁
+  have hProdCCC : HasCCC M₁.carrier (prodPoset Q Tpos₁) := by
     refine prod_ccc_of_generic_ccc_for_souslin M₁ Q hT₀M₁ hST₁ fun G_T hG_T U hUM hUSub hUAnti => ?_
     obtain ⟨hG_T₀, hComm⟩ := prod_generic_comm M₀ poset_c Tpos₀ hGc Tpos₁ rfl rfl rfl hG_T
     let M₀' := M₀.extend Tpos₀ hG_T₀
@@ -86,7 +86,7 @@ theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
     have : TransitiveModel M₂'.carrier := M₂'.model
     have hSub0'2' : M₀'.carrier ⊆ M₂'.carrier := subset_genericExtension poset_c' hGc'.one_mem
     have h1Eq0' : aleph1In M₀'.carrier = aleph1In M₀.carrier :=
-      ccc_aleph1In_eq M₀ Tpos₀ (b3SouslinTreePoset_hasCCC T₀ hT₀M hST₀) hG_T₀
+      ccc_aleph1In_eq M₀ Tpos₀ (souslinTreePoset_hasCCC T₀ hT₀M hST₀) hG_T₀
     have hBTower' : IsIncOmega1TowerIn M₀'.carrier B := by
       refine ⟨⟨fun pr hpr => ?_, fun α hα => hB.1.2 α (h1Eq0' ▸ hα)⟩,
         fun α hα => hB.2.1 α (h1Eq0' ▸ hα),
@@ -118,16 +118,16 @@ theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
         unfold nsvAllTriples; rw [h1Eq0']
       have hAllCondEq : nsvAllConds M₀.carrier = nsvAllConds M₀'.carrier := by
         unfold nsvAllConds
-        rw [hAllTrEq, nsvFinSubsetsIn_eq_of_subset hSub0' (hAllTrEq.symm ▸ nsvAllTriples_mem)]
+        rw [hAllTrEq, finSubsetsIn_eq_of_subset hSub0' (hAllTrEq.symm ▸ nsvAllTriples_mem)]
       obtain ⟨hqM₀, hqSub, hqFn, hqDomFin⟩ :=
         (mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mp hqFin
       have hqDomFin' : IsFiniteIn M₀'.carrier (dom q) := by
-        have hMem : dom q ∈ nsvFinSubsetsIn M₀.carrier (nsvProdIdx M₀.carrier) :=
-          (mem_nsvFinSubsetsIn nsvProdIdx_mem).mpr
+        have hMem : dom q ∈ finSubsetsIn M₀.carrier (nsvProdIdx M₀.carrier) :=
+          (mem_finSubsetsIn nsvProdIdx_mem).mpr
             ⟨dom_mem hqM₀, fun i hi => let ⟨y, hy⟩ := mem_dom.mp hi
               (ZFSet.pair_mem_prod.mp (hqSub hy)).1, hqDomFin⟩
-        rw [← nsvFinSubsetsIn_eq_of_subset hSub0' nsvProdIdx_mem] at hMem
-        exact ((mem_nsvFinSubsetsIn (hSub0' nsvProdIdx_mem)).mp hMem).2.2
+        rw [← finSubsetsIn_eq_of_subset hSub0' nsvProdIdx_mem] at hMem
+        exact ((mem_finSubsetsIn (hSub0' nsvProdIdx_mem)).mp hMem).2.2
       refine mem_nsvProdRaw.mpr ⟨(mem_finPartialFunsIn nsvProdIdx_mem nsvAllConds_mem).mpr
         ⟨hSub0' hqM₀, fun pr hpr => by
           obtain ⟨i, hi, v, hv, rfl⟩ := ZFSet.mem_prod.mp (hqSub hpr)
@@ -148,7 +148,7 @@ theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
     -- Transfer `IsCountableIn` across `hExtEq : (M₁.extend Tpos₁ hG_T).carrier = M₂'.carrier`!
     obtain ⟨f, hfM₂', hfFunc, hfInj⟩ := hUCnt'
     exact ⟨f, hExtEq.symm ▸ hfM₂', hfFunc, hfInj⟩
-  exact b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M₁ Q hT₀M₁ hST₁ hProdCCC hH
+  exact prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M₁ Q hT₀M₁ hST₁ hProdCCC hH
 
 end
 
@@ -159,7 +159,7 @@ section
 /-- There is a countable transitive model of ZFC and `MA(σ-centred)` in which `2^ℵ₁ = 𝔠 = ℵ₂`, there
 is a binary Souslin tree, and there is an increasing `ω₁`-tower whose posets `P(A, C)` for the clubs
 `C` are all `σ`-centred. -/
-theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
+theorem exists_ctm_st_ma_sigma_centred_nsv :
     ∃ M₆b : CTM.{u},
       ExistsBinarySouslinTreeIn M₆b.carrier ∧
       MartinAxiomSigmaCentredIn M₆b.carrier ∧
@@ -189,10 +189,10 @@ theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
           (hasInjectionIn_of_subset h1NatM (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 1)))
           (hasInjectionIn_of_subset TransitiveModel.omega_mem fun _ h => h))
         (hasInjectionIn_of_subset h2NatM (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))
-    refine isCountableIn_of_subset poset_c.P_mem (nsvFinSubsetsIn_mem hDomP) (fun p hp => ?_)
-      (isCountableIn_nsvFinSubsetsIn hDomP hProd)
+    refine isCountableIn_of_subset poset_c.P_mem (finSubsetsIn_mem hDomP) (fun p hp => ?_)
+      (isCountableIn_finSubsetsIn hDomP hProd)
     obtain ⟨hpM, hpSub, hpFn, hpFin⟩ := (mem_cohenPoset_P h1NatM).mp hp
-    exact (mem_nsvFinSubsetsIn hDomP).mpr
+    exact (mem_finSubsetsIn hDomP).mpr
       ⟨hpM, hpSub, isFiniteIn_of_isFunction_dom_finite hpM hpFn hpFin⟩
   have hcInj : HasInjectionIn M₀.carrier poset_c.P (aleph2In M₀.carrier) :=
     hasInjectionIn_trans poset_c.P_mem TransitiveModel.omega_mem aleph2In_mem hcCnt
@@ -228,14 +228,8 @@ theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
       (TransitiveModel.powersetIn M₂.carrier (aleph1In M₂.carrier)) (aleph2In M₂.carrier) :=
     (ccc_aleph2_poset_pow1To2_of_pow1To2 M₁ Q hCCC_Q hQInj hPow1To2_1 hH).2
   -- Step 3: Length-`ω₂` FS iteration of `σ`-centred posets of size `≤ ℵ₁` over `M₂`.
-  obtain ⟨book, hBookM, hBookFunc, hBookSC, hBookHit⟩ :=
-    b3_exists_sigmaCentred_book (M := M₂.carrier) hPow1To2_2
-  let P₂ := fsIterPoset M₂.carrier book hBookM hBookFunc (aleph2In M₂.carrier)
-    (ZFSet.mem_insert _ _)
-  have hCCC₂ : HasCCC M₂.carrier P₂ :=
-    fsIter_hasCCC M₂ hBookM hBookFunc (aleph2In M₂.carrier) (ZFSet.mem_insert _ _)
-  have hP₂Inj : HasInjectionIn M₂.carrier P₂.P (aleph2In M₂.carrier) :=
-    hasInjectionIn_fsDomain_aleph2 (M := M₂.carrier)
+  obtain ⟨P₂, hCCC₂, hP₂Inj, hP₂⟩ :=
+    exists_forces_martinAxiomAleph1SigmaCentredIn M₂ hPow1To2_2
   obtain ⟨K, hK, _⟩ := exists_generic M₂ P₂ P₂.one_mem_P
   let M₆b := M₂.extend P₂ hK
   have : TransitiveModel M₆b.carrier := M₆b.model
@@ -243,16 +237,9 @@ theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
   have h1Eq26 : aleph1In M₆b.carrier = aleph1In M₂.carrier := ccc_aleph1In_eq M₂ P₂ hCCC₂ hK
   obtain ⟨hPowWTo2, hPow1To2⟩ :=
     ccc_aleph2_poset_pow1To2_of_pow1To2 M₂ P₂ hCCC₂ hP₂Inj hPow1To2_2 hK
-  -- Verify all Model 6b properties!
+  obtain ⟨hMA1SC, hT₂⟩ := hP₂ K hK
   have hST : ExistsBinarySouslinTreeIn M₆b.carrier :=
-    ⟨T₀, hSub26 (hSub12 (hSub01 hT₀M₀)),
-      fsIter_sigmaCentred_preserves_binarySouslinTree M₂ hBookM hBookFunc
-        (fun β hβ2 hGood Gβ hGβ => (b3_fsIter_isSigmaCentred_iff M₂ hBookM hBookFunc
-          (ZFSet.mem_insert_of_mem _ hβ2) (apply_mem_codomain hBookFunc hβ2) hGood.1).mp
-          (hBookSC β hβ2 hGood) Gβ hGβ)
-        (ZFSet.mem_insert _ _) hK (hSub12 (hSub01 hT₀M₀)) hST₂⟩
-  have hMA1SC : b3MAaleph1SigmaCentred M₆b.carrier :=
-    b3_fsIter_satisfies_MA_aleph1_sigmaCentred M₂ hBookM hBookFunc hBookHit hK
+    ⟨T₀, hSub26 (hSub12 (hSub01 hT₀M₀)), hT₂ T₀ (hSub12 (hSub01 hT₀M₀)) hST₂⟩
   have hNotCH : ¬ CHIn M₆b.carrier := m6b_ma_aleph1_sigmaCentred_implies_not_chIn hMA1SC
   have h2ToPowW : HasInjectionIn M₆b.carrier (aleph2In M₆b.carrier)
       (TransitiveModel.powersetIn M₆b.carrier ZFSet.omega) :=
@@ -260,7 +247,7 @@ theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
       (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph1In_mem hNotCH
   have hC2 : ContinuumEqAleph2In M₆b.carrier := ⟨h2ToPowW, hPowWTo2⟩
   have hMASC : MartinAxiomSigmaCentredIn M₆b.carrier :=
-    b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA1SC hC2
+    ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA1SC hC2
   have hP1 : PowerAleph1EqContinuumIn M₆b.carrier :=
     hasInjectionIn_trans (TransitiveModel.powersetIn_mem aleph1In_mem) aleph2In_mem
       (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) hPow1To2 h2ToPowW
@@ -296,12 +283,12 @@ theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
       fun F₀ F₁ hF => hSep F₀ F₁ (hPEq ▸ ?_)
     obtain ⟨F₀', hF₀', F₁', hF₁', hEq, hDisj⟩ := (mem_nsvPoset_P hAM₆ hCM₆).mp hF
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-    obtain ⟨hF₀M, hF₀S, hF₀Fin⟩ := (mem_nsvFinSubsetsIn (nsvTriplesIn_mem hCM₆)).mp hF₀'
-    obtain ⟨hF₁M, hF₁S, hF₁Fin⟩ := (mem_nsvFinSubsetsIn (nsvTriplesIn_mem hCM₆)).mp hF₁'
+    obtain ⟨hF₀M, hF₀S, hF₀Fin⟩ := (mem_finSubsetsIn (nsvTriplesIn_mem hCM₆)).mp hF₀'
+    obtain ⟨hF₁M, hF₁S, hF₁Fin⟩ := (mem_finSubsetsIn (nsvTriplesIn_mem hCM₆)).mp hF₁'
     exact (mem_nsvPoset_P hAM₆ hC₀M₆).mpr
-      ⟨F₀, (mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC₀M₆)).mpr
+      ⟨F₀, (mem_finSubsetsIn (nsvTriplesIn_mem hC₀M₆)).mpr
         ⟨hF₀M, fun t ht => nsvTriplesIn_anti hC₀SubC (hF₀S ht), hF₀Fin⟩,
-       F₁, (mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC₀M₆)).mpr
+       F₁, (mem_finSubsetsIn (nsvTriplesIn_mem hC₀M₆)).mpr
         ⟨hF₁M, fun t ht => nsvTriplesIn_anti hC₀SubC (hF₁S ht), hF₁Fin⟩, rfl, hDisj⟩
   exact ⟨M₆b, hST, hMASC, hNotCH, hC2, hP1, hNSVSC⟩
 
@@ -309,7 +296,7 @@ theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
 theorem not_provable_zfc_not_existsSigmaCentredNSVTower :
     ¬ Provable zfcTheory (.not existsSigmaCentredNSVTowerSentence) := by
   apply not_provable_zfc_not_of_ctm
-  obtain ⟨M, _, _, _, _, _, hNSVSC⟩ := exists_ctm_model6b_st_ma_sigma_centred_nsv.{0}
+  obtain ⟨M, _, _, _, _, _, hNSVSC⟩ := exists_ctm_st_ma_sigma_centred_nsv.{0}
   exact ⟨M, satisfies_existsSigmaCentredNSVTowerSentence.mpr hNSVSC⟩
 
 end

@@ -200,7 +200,7 @@ private theorem pureDelta0_hit (ξ w k : ℕ) : PureDelta0 (fun ρ : ℕ → ZFS
 theorem escapes_succ_coded {V : Set ZFSet.{u}} [TransitiveModel V] (hV : V ⊆ M.carrier)
     (h1V : aleph1In M.carrier = aleph1In V) {d : EscapeData.{u}} (hd : d.In M.carrier)
     (hW : d.W = aleph1In M.carrier) (hZ : d.Z = powersetIn V ZFSet.omega)
-    (hF : d.F = b3FinSubsetsIn V ZFSet.omega)
+    (hF : d.F = finSubsetsIn V ZFSet.omega)
     (hFc : IsCountableIn M.carrier (ZFSet.prod rndBinSeqs d.F))
     {j : ZFSet.{u}} (hj : j ∈ M.carrier) (hJ : IsJoin d j) (hβ : β ∈ aleph2In M.carrier)
     (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
@@ -361,7 +361,7 @@ set, then an escaping sequence of the ground model escapes in the extension by e
 theorem escapes_extend_coded {V : Set ZFSet.{u}} [TransitiveModel V] (hV : V ⊆ M.carrier)
     (h1V : aleph1In M.carrier = aleph1In V) {d : EscapeData.{u}} (hd : d.In M.carrier)
     (hW : d.W = aleph1In M.carrier) (hZ : d.Z = powersetIn V ZFSet.omega)
-    (hF : d.F = b3FinSubsetsIn V ZFSet.omega)
+    (hF : d.F = finSubsetsIn V ZFSet.omega)
     (hFc : IsCountableIn M.carrier (ZFSet.prod rndBinSeqs d.F))
     {j : ZFSet.{u}} (hj : j ∈ M.carrier) (hJ : IsJoin d j) {H Fn : ZFSet.{u}} (hH : H ∈ V)
     (hB : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,

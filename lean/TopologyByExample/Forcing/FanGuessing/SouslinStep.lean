@@ -443,14 +443,14 @@ principle.** -/
 theorem PredictiveExtension.fanGuessingIn_souslinTree {V : Set ZFSet.{u}} [TransitiveModel V]
     {W : CTM.{u}} (h : PredictiveExtension V W.carrier) {S : ZFSet.{u}} (hS : S ∈ W.carrier)
     (hT : IsBinarySouslinTreeIn W.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     FanGuessingIn (W.extend _ hG).carrier := by
   have hWN : W.carrier ⊆ (W.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have hVN := h.subset.trans hWN
   have he := (souslinTree_aleph1In_eq W hS hT hG).trans h.aleph1
   have hr := souslinTree_powersetIn_omega_eq W hS hT hG
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
-    souslinTreePoset_le_iff W hS hT
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset S hS hT).Le s t ↔ s ∈ S ∧ t ∈ S ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hS hT
   have hoW : aleph1In V ∈ W.carrier := h.subset aleph1In_mem
   have hw : ZFSet.omega.{u} ∈ W.carrier := omega_mem
   have hCW := h.subset (codeSet_mem (V := V))
@@ -462,12 +462,12 @@ theorem PredictiveExtension.fanGuessingIn_souslinTree {V : Set ZFSet.{u}} [Trans
   rw [he] at hQf ⊢
   obtain ⟨F, hF, hFi⟩ := exists_answers (hWN hoW) (hWN hAW) (hWN hBW) hQ (hWN hCW)
   have hup {D : ZFSet.{u}}
-      (h : ∀ p q z, (b3SouslinTreePoset S hS hT).Le q p → ZFSet.pair p z ∈ D →
+      (h : ∀ p q z, (souslinTreePoset S hS hT).Le q p → ZFSet.pair p z ∈ D →
         ZFSet.pair q z ∈ D) :
       ∀ y ∈ S, ∀ z ∈ S, ∀ i, y ⊆ z → ZFSet.pair y i ∈ D → ZFSet.pair z i ∈ D :=
     fun y hy z hz i hyz ↦ h y z i (hle.mpr ⟨hz, hy, hyz⟩)
   have hset {D z s : ZFSet.{u}}
-      (h : ∀ p q z, (b3SouslinTreePoset S hS hT).Le q p → ZFSet.pair p z ∈ D →
+      (h : ∀ p q z, (souslinTreePoset S hS hT).Le q p → ZFSet.pair p z ∈ D →
         ZFSet.pair q z ∈ D) (hs : s ∈ G) (h' : DiamondModels.Settles S D s z) :
       (∃ p ∈ G, ZFSet.pair p z ∈ D) ↔ ZFSet.pair s z ∈ D := by
     refine ⟨fun ⟨p, hp, hpz⟩ ↦ h'.resolve_right fun h' ↦ ?_, fun h ↦ ⟨s, hs, h⟩⟩
@@ -486,7 +486,7 @@ theorem PredictiveExtension.fanGuessingIn_souslinTree {V : Set ZFSet.{u}} [Trans
       obtain ⟨η, hη, -⟩ := hgf.2 ξ hξ
       exact ⟨η, (ZFSet.pair_mem_prod.mp (hgf.1 hη)).2, hη⟩
   obtain ⟨E₀, hE₀, hE₀c, hE₀E⟩ := ccc_club_contains_ground_club W _
-    (b3SouslinTreePoset_hasCCC _ hS hT) hG hE hEc
+    (souslinTreePoset_hasCCC _ hS hT) hG hE hEc
   have hrel := definable_tupleRel h.subset hAB
   obtain ⟨s, hsG, ⟨δ, hδE, hδ0, hδs, h1, h2, q, hq, a, ha, b, hb, hqi, hai, hbi, ζ, hζ, hδζ,
       δ', -, t', -, q', -, a', -, b', -, ζ', -, htup, hg⟩, -⟩ :=

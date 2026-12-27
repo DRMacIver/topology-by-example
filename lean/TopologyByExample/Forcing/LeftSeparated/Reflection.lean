@@ -130,36 +130,36 @@ private lemma reps_hasInjectionIn_aleph1 (hGCH : GCHIn M) {d S θS W RepsIdx : Z
     (hd2 : d ∈ aleph2In M) (hSM : S ∈ M) (hθSOrd : ZFSet.IsOrdinal θS) (hWM : W ∈ M)
     (hRepsM : RepsIdx ∈ M) (hWFunc : ZFSet.IsFunc θS S W)
     (hUnpackS : ∀ x ∈ S, ∃ q β n, x = ZFSet.pair q (ZFSet.pair β n) ∧
-      q ∈ (bucketDPoset M).P ∧ β ∈ aleph2In M ∧ n ∈ ZFSet.omega ∧
+      q ∈ (leftSepBasePoset M).P ∧ β ∈ aleph2In M ∧ n ∈ ZFSet.omega ∧
       ∃ Dq B1 B2, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d)
     (hRepsSub : ∀ ξ ∈ RepsIdx, ξ ∈ θS)
     (hRepsMin : ∀ ξ ∈ RepsIdx, ∀ ξ' ∈ ξ, ∀ x' ∈ S, ZFSet.pair ξ' x' ∈ W →
       ∀ x ∈ S, ZFSet.pair ξ x ∈ W →
-      ∀ q' ∈ (bucketDPoset M).P, ∀ β' ∈ aleph2In M, ∀ n' ∈ ZFSet.omega,
+      ∀ q' ∈ (leftSepBasePoset M).P, ∀ β' ∈ aleph2In M, ∀ n' ∈ ZFSet.omega,
         x' = ZFSet.pair q' (ZFSet.pair β' n') →
-      ∀ q ∈ (bucketDPoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega,
+      ∀ q ∈ (leftSepBasePoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega,
         x = ZFSet.pair q (ZFSet.pair β n) →
-      ¬ (n' = n ∧ BucketDIsomOver M d q' β' q β)) :
+      ¬ (n' = n ∧ LeftSepBaseIsomOver M d q' β' q β)) :
     HasInjectionIn M RepsIdx (aleph1In M) := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hPM : (bucketDPoset M).P ∈ M := (bucketDPoset M).P_mem
+  have hPM : (leftSepBasePoset M).P ∈ M := (leftSepBasePoset M).P_mem
   have hTriple : DefinablePred M (fun ρ => ρ 0 = ZFSet.pair (ρ 1) (ZFSet.pair (ρ 2) (ρ 3))) :=
     (DefinablePred.ex (((Delta0Pred.isPair hT hNe 3 4 0).and
       (Delta0Pred.isPair hT hNe 2 0 1)).toDefinable)).of_iff fun ρ hρ => by
       simp only [envCons_zero, envCons_succ]
       exact ⟨fun ⟨pr, _, hpr, hq⟩ => hpr ▸ hq,
         fun h => ⟨ZFSet.pair (ρ 2) (ρ 3), TransitiveModel.pair_mem (hρ 2) (hρ 3), rfl, h⟩⟩
-  obtain ⟨hCSM', hCSInj⟩ := bucketDCodeSpace_mem_and_size hGCH hd2
-  have hCodeDef := definable_bucketDHasCode hd2
-  let codeMap := ZFSet.sep (fun pr => ∃ ξ ∈ RepsIdx, ∃ c ∈ bucketDCodeSpace M d,
+  obtain ⟨hCSM', hCSInj⟩ := leftSepBaseCodeSpace_mem_and_size hGCH hd2
+  have hCodeDef := definable_leftSepBaseHasCode hd2
+  let codeMap := ZFSet.sep (fun pr => ∃ ξ ∈ RepsIdx, ∃ c ∈ leftSepBaseCodeSpace M d,
       pr = ZFSet.pair ξ c ∧ ∃ x ∈ S, ZFSet.pair ξ x ∈ W ∧
-      ∃ p ∈ (bucketDPoset M).P, ∃ α ∈ aleph2In M, ∃ n ∈ ZFSet.omega,
-        x = ZFSet.pair p (ZFSet.pair α n) ∧ BucketDHasCode M d p α n c)
-    (ZFSet.prod RepsIdx (bucketDCodeSpace M d))
+      ∃ p ∈ (leftSepBasePoset M).P, ∃ α ∈ aleph2In M, ∃ n ∈ ZFSet.omega,
+        x = ZFSet.pair p (ZFSet.pair α n) ∧ LeftSepBaseHasCode M d p α n c)
+    (ZFSet.prod RepsIdx (leftSepBaseCodeSpace M d))
   have hCodeMapM : codeMap ∈ M := by
     have hD := DefinablePred.bex_const hT hRepsM (DefinablePred.bex_const hT hCSM'
       ((Delta0Pred.isPair hT hNe 1 0 2).toDefinable.and
@@ -171,17 +171,17 @@ private lemma reps_hasInjectionIn_aleph1 (hGCH : GCHIn M) {d S θS W RepsIdx : Z
     exact TransitiveModel.sep_mem_of_definable (hD.of_iff fun _ _ => by
       simp only [Function.comp_apply, envCons_zero, envCons_succ])
       (TransitiveModel.prod_mem hRepsM hCSM')
-  have hCodeInj : IsInjection RepsIdx (bucketDCodeSpace M d) codeMap := by
+  have hCodeInj : IsInjection RepsIdx (leftSepBaseCodeSpace M d) codeMap := by
     refine ⟨⟨ZFSet.sep_subset, fun ξ hξ => ?_⟩, fun ξ1 hξ1 ξ2 hξ2 c _ h1 h2 => ?_⟩
     · have hξθ : ξ ∈ θS := hRepsSub ξ hξ
       have hP := pair_apply_mem (isFunction_of_isFunc hWFunc) (dom_eq_of_isFunc hWFunc ▸ hξθ)
       have hxS := apply_mem_codomain hWFunc hξθ
       obtain ⟨p, α, n, hxEq, hpP, hα2, hnW, D, B1, B2, hpEq, hαD, hαNd⟩ := hUnpackS _ hxS
-      have hCond : IsBucketDCond M D B1 B2 := by
-        obtain ⟨D', B1', B2', hE', hC'⟩ := mem_bucketDPoset_P.mp hpP
+      have hCond : IsLeftSepBaseCond M D B1 B2 := by
+        obtain ⟨D', B1', B2', hE', hC'⟩ := mem_leftSepBasePoset_P.mp hpP
         obtain ⟨rfl, hE2⟩ := ZFSet.pair_inj.mp (hpEq.symm.trans hE')
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2; exact hC'
-      obtain ⟨c, hcIn, hcCode⟩ := exists_bucketD_code hd2 hCond hαD hαNd hnW
+      obtain ⟨c, hcIn, hcCode⟩ := exists_leftSepBase_code hd2 hCond hαD hαNd hnW
       rw [← hpEq] at hcCode
       refine ⟨c, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hcIn⟩, ξ, hξ, c, hcIn, rfl,
         apply W ξ, hxS, hP, p, hpP, α, hα2, n, hnW, hxEq, hcCode⟩, fun c' hc' => ?_⟩
@@ -192,7 +192,7 @@ private lemma reps_hasInjectionIn_aleph1 (hGCH : GCHIn M) {d S θS W RepsIdx : Z
       have hTri := hx'Eq.symm.trans (hxEq'.trans hxEq)
       obtain ⟨rfl, hTri2⟩ := ZFSet.pair_inj.mp hTri
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hTri2
-      exact bucketDHasCode_unique hc'Code hcCode
+      exact leftSepBaseHasCode_unique hc'Code hcCode
     · obtain ⟨_, _, _, c1, _, hE1, x1, hx1S, hP1, p1, hp1, α1, hα1, n1, hn1, hx1E, hC1⟩ :=
         ZFSet.mem_sep.mp h1
       obtain ⟨_, _, _, c2, _, hE2, x2, hx2S, hP2, p2, hp2, α2, hα2, n2, hn2, hx2E, hC2⟩ :=
@@ -200,7 +200,7 @@ private lemma reps_hasInjectionIn_aleph1 (hGCH : GCHIn M) {d S θS W RepsIdx : Z
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE1
       obtain ⟨rfl, hCE⟩ := ZFSet.pair_inj.mp hE2
       rw [← hCE] at hC2
-      obtain ⟨hnEq, hIso⟩ := bucketDIsomOver_of_same_code hC1 hC2
+      obtain ⟨hnEq, hIso⟩ := leftSepBaseIsomOver_of_same_code hC1 hC2
       rcases ZFSet.IsOrdinal.mem_trichotomous (hθSOrd.mem (hRepsSub ξ1 hξ1))
           (hθSOrd.mem (hRepsSub ξ2 hξ2)) with hlt | hEq | hgt
       · exact (hRepsMin ξ2 hξ2 ξ1 hlt x1 hx1S hP1 x2 hx2S hP2
@@ -208,37 +208,37 @@ private lemma reps_hasInjectionIn_aleph1 (hGCH : GCHIn M) {d S θS W RepsIdx : Z
       · exact hEq
       · exact (hRepsMin ξ1 hξ1 ξ2 hgt x2 hx2S hP2 x1 hx1S hP1
           p2 hp2 α2 hα2 n2 hn2 hx2E p1 hp1 α1 hα1 n1 hn1 hx1E
-          ⟨hnEq.symm, bucketDIsomOver_symm hIso⟩).elim
+          ⟨hnEq.symm, leftSepBaseIsomOver_symm hIso⟩).elim
   exact hasInjectionIn_trans hRepsM hCSM' h1M ⟨codeMap, hCodeMapM, hCodeInj⟩ hCSInj
 
 /-- One step of the reflection, under `GCHIn M`: given `Definable3 M Pred` and `d ∈ ω₂^M`, there
 exists `y ∈ ω₂^M` with `d ∈ y` such that every `(q, β, n)` with `q ∈ P`, `β ∈ Dom(q) \ d`, `n ∈ ω`,
-`Pred q β n` is `BucketDIsomOver M d`-isomorphic to some `(p, α, n)` with `Pred p α n` and
+`Pred q β n` is `LeftSepBaseIsomOver M d`-isomorphic to some `(p, α, n)` with `Pred p α n` and
 `Dom(p) ⊆ y`. -/
-private lemma exists_bucketD_reps_bound (hGCH : GCHIn M)
+private lemma exists_leftSepBase_reps_bound (hGCH : GCHIn M)
     {Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hPred : Definable3 M Pred)
     {d : ZFSet.{u}} (hd2 : d ∈ aleph2In M) :
     ∃ y ∈ aleph2In M, d ∈ y ∧
-      ∀ q ∈ (bucketDPoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
+      ∀ q ∈ (leftSepBasePoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
         (∃ Dq B1 B2, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
-        ∃ p ∈ (bucketDPoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
+        ∃ p ∈ (leftSepBasePoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
           (∃ Dp B1 B2, p = ZFSet.pair Dp (ZFSet.pair B1 B2) ∧ Dp ⊆ y) ∧
-          BucketDIsomOver M d p α q β := by
+          LeftSepBaseIsomOver M d p α q β := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hdM : d ∈ M := hT h2M hd2
-  have hPM : (bucketDPoset M).P ∈ M := (bucketDPoset M).P_mem
+  have hPM : (leftSepBasePoset M).P ∈ M := (leftSepBasePoset M).P_mem
   have hCM : cntSubsetsIn M (aleph2In M) ∈ M := cntSubsetsIn_mem h2M
-  have hBM : bucketDBaseSpace M ∈ M := bucketDBaseSpace_mem
+  have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
   -- 1. Form the set `S ∈ M` of all valid triples `(q, (β, n))`.
-  let Amb := ZFSet.prod (bucketDPoset M).P (ZFSet.prod (aleph2In M) ZFSet.omega)
+  let Amb := ZFSet.prod (leftSepBasePoset M).P (ZFSet.prod (aleph2In M) ZFSet.omega)
   have hAmbM : Amb ∈ M := TransitiveModel.prod_mem hPM (TransitiveModel.prod_mem h2M hW)
-  let S := ZFSet.sep (fun x => ∃ q ∈ (bucketDPoset M).P, ∃ β ∈ aleph2In M, ∃ n ∈ ZFSet.omega,
+  let S := ZFSet.sep (fun x => ∃ q ∈ (leftSepBasePoset M).P, ∃ β ∈ aleph2In M, ∃ n ∈ ZFSet.omega,
       x = ZFSet.pair q (ZFSet.pair β n) ∧ Pred q β n ∧
-      ∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M, ∃ B2 ∈ bucketDBaseSpace M,
+      ∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M, ∃ B2 ∈ leftSepBaseSpace M,
         q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) Amb
   have hTriple : DefinablePred M (fun ρ => ρ 0 = ZFSet.pair (ρ 1) (ZFSet.pair (ρ 2) (ρ 3))) :=
     (DefinablePred.ex (((Delta0Pred.isPair hT hNe 3 4 0).and
@@ -261,21 +261,21 @@ private lemma exists_bucketD_reps_bound (hGCH : GCHIn M)
   -- 2. Well-order `S` via `TransitiveModel.choice hSM` → surjection `W : θS ↠ S`!
   obtain ⟨θS, hθSM, hθSOrd, W, hWM, hWFunc, hWSurj⟩ := TransitiveModel.choice hSM
   have hUnpackS : ∀ x ∈ S, ∃ q β n, x = ZFSet.pair q (ZFSet.pair β n) ∧
-      q ∈ (bucketDPoset M).P ∧ β ∈ aleph2In M ∧ n ∈ ZFSet.omega ∧ Pred q β n ∧
+      q ∈ (leftSepBasePoset M).P ∧ β ∈ aleph2In M ∧ n ∈ ZFSet.omega ∧ Pred q β n ∧
       ∃ Dq B1 B2, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d := by
     intro x hx
     obtain ⟨_, q, hq, β, hβ, n, hn, rfl, hPr, Dq, _, B1, _, B2, _, hqE, hβD, hβNd⟩ :=
       ZFSet.mem_sep.mp hx
     exact ⟨q, β, n, rfl, hq, hβ, hn, hPr, Dq, B1, B2, hqE, hβD, hβNd⟩
   -- 3. Define `RepsIdx := { ξ ∈ θS | ∀ ξ' ∈ ξ, ¬ SameIso (W ξ') (W ξ) }`!
-  have hIsoDef := definable_bucketDIsomOver (M := M)
+  have hIsoDef := definable_leftSepBaseIsomOver (M := M)
   let RepsIdx := ZFSet.sep (fun ξ => ∀ ξ' ∈ ξ, ∀ x' ∈ S, ZFSet.pair ξ' x' ∈ W →
       ∀ x ∈ S, ZFSet.pair ξ x ∈ W →
-      ∀ q' ∈ (bucketDPoset M).P, ∀ β' ∈ aleph2In M, ∀ n' ∈ ZFSet.omega,
+      ∀ q' ∈ (leftSepBasePoset M).P, ∀ β' ∈ aleph2In M, ∀ n' ∈ ZFSet.omega,
         x' = ZFSet.pair q' (ZFSet.pair β' n') →
-      ∀ q ∈ (bucketDPoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega,
+      ∀ q ∈ (leftSepBasePoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega,
         x = ZFSet.pair q (ZFSet.pair β n) →
-      ¬ (n' = n ∧ BucketDIsomOver M d q' β' q β)) θS
+      ¬ (n' = n ∧ LeftSepBaseIsomOver M d q' β' q β)) θS
   have hRepsM : RepsIdx ∈ M := by
     -- Inside 9 binders `ξ'(8), x'(7), x(6), q'(5), β'(4), n'(3), q(2), β(1), n(0)` over `ξ(9)`:
     have hNeg := (((PureDelta0.eq 3 0).toDefinablePred (M := M)).and
@@ -305,9 +305,9 @@ private lemma exists_bucketD_reps_bound (hGCH : GCHIn M)
   -- Map `ξ ∈ RepsIdx` to `Dom(W ξ)` (`F : RepsIdx → cntSubsetsIn M ω₂^M`):
   let F := ZFSet.sep (fun pr => ∃ ξ ∈ RepsIdx, ∃ D ∈ cntSubsetsIn M (aleph2In M),
       pr = ZFSet.pair ξ D ∧ ∃ x ∈ S, ZFSet.pair ξ x ∈ W ∧
-      ∃ p ∈ (bucketDPoset M).P, ∃ α ∈ aleph2In M, ∃ n ∈ ZFSet.omega,
+      ∃ p ∈ (leftSepBasePoset M).P, ∃ α ∈ aleph2In M, ∃ n ∈ ZFSet.omega,
         x = ZFSet.pair p (ZFSet.pair α n) ∧
-        ∃ B1 ∈ bucketDBaseSpace M, ∃ B2 ∈ bucketDBaseSpace M,
+        ∃ B1 ∈ leftSepBaseSpace M, ∃ B2 ∈ leftSepBaseSpace M,
           p = ZFSet.pair D (ZFSet.pair B1 B2))
     (ZFSet.prod RepsIdx (cntSubsetsIn M (aleph2In M)))
   have hFM : F ∈ M := by
@@ -328,13 +328,13 @@ private lemma exists_bucketD_reps_bound (hGCH : GCHIn M)
     have hP := pair_apply_mem (isFunction_of_isFunc hWFunc) (dom_eq_of_isFunc hWFunc ▸ hξθ)
     have hxS := apply_mem_codomain hWFunc hξθ
     obtain ⟨p, α, n, hxEq, hpP, hα2, hnW, _, D, B1, B2, hpEq, _, _⟩ := hUnpackS _ hxS
-    obtain ⟨D', B1', B2', hE', hC'⟩ := mem_bucketDPoset_P.mp hpP
+    obtain ⟨D', B1', B2', hE', hC'⟩ := mem_leftSepBasePoset_P.mp hpP
     obtain ⟨rfl, hE2⟩ := ZFSet.pair_inj.mp (hpEq.symm.trans hE')
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2
     refine ⟨D, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hC'.1⟩, ξ, hξ, D, hC'.1, rfl,
       _, hxS, hP, p, hpP, α, hα2, n, hnW, hxEq,
-      B1, mem_bucketDBaseSpace_of_isLeftSepBase hC'.1 hC'.2.1 hC'.2.2.2.1,
-      B2, mem_bucketDBaseSpace_of_isLeftSepBase hC'.1 hC'.2.2.1 hC'.2.2.2.2, hpEq⟩, fun D2 hD2 =>
+      B1, mem_leftSepBaseSpace_of_isLeftSepBase hC'.1 hC'.2.1 hC'.2.2.2.1,
+      B2, mem_leftSepBaseSpace_of_isLeftSepBase hC'.1 hC'.2.2.1 hC'.2.2.2.2, hpEq⟩, fun D2 hD2 =>
         ?_⟩
     obtain ⟨_, _, _, _, _, hE, x', _, hP', p', _, α', _, n', _, hx'E, B1', _, B2', _, hp'E⟩ :=
       ZFSet.mem_sep.mp hD2
@@ -363,23 +363,23 @@ private lemma exists_bucketD_reps_bound (hGCH : GCHIn M)
   refine ⟨y, hy2, hyBound d (ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_singleton.mpr rfl))), ?_⟩
   -- 6. Given any `(q, β, n)` in `S`, pick the least `ξ0 ∈ θS` equivalent to `(q, β, n)`!
   intro q hqP β hβ2 n hnW hPr ⟨Dq, B1q, B2q, hqEq, hβDq, hβNd⟩
-  have hCondQ : IsBucketDCond M Dq B1q B2q := by
-    obtain ⟨D', B1', B2', hE', hC'⟩ := mem_bucketDPoset_P.mp hqP
+  have hCondQ : IsLeftSepBaseCond M Dq B1q B2q := by
+    obtain ⟨D', B1', B2', hE', hC'⟩ := mem_leftSepBasePoset_P.mp hqP
     obtain ⟨rfl, hE2⟩ := ZFSet.pair_inj.mp (hqEq.symm.trans hE')
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2; exact hC'
   let x := ZFSet.pair q (ZFSet.pair β n)
   have hxS : x ∈ S := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
     ⟨hqP, ZFSet.pair_mem_prod.mpr ⟨hβ2, hnW⟩⟩, q, hqP, β, hβ2, n, hnW, rfl, hPr,
-    Dq, hCondQ.1, B1q, mem_bucketDBaseSpace_of_isLeftSepBase hCondQ.1 hCondQ.2.1 hCondQ.2.2.2.1,
-    B2q, mem_bucketDBaseSpace_of_isLeftSepBase hCondQ.1 hCondQ.2.2.1 hCondQ.2.2.2.2,
+    Dq, hCondQ.1, B1q, mem_leftSepBaseSpace_of_isLeftSepBase hCondQ.1 hCondQ.2.1 hCondQ.2.2.2.1,
+    B2q, mem_leftSepBaseSpace_of_isLeftSepBase hCondQ.1 hCondQ.2.2.1 hCondQ.2.2.2.2,
     hqEq, hβDq, hβNd⟩
   let EqSet : Set Ordinal.{u} :=
     { γ | ∃ ξ ∈ θS, γ = ξ.rank ∧ ∃ p α, apply W ξ = ZFSet.pair p (ZFSet.pair α n) ∧
-        BucketDIsomOver M d p α q β }
+        LeftSepBaseIsomOver M d p α q β }
   have hEqNe : EqSet.Nonempty := by
     obtain ⟨ξ, hξθ, hξx⟩ := hWSurj x hxS
     refine ⟨ξ.rank, ξ, hξθ, rfl, q, β, apply_eq_of_mem (isFunction_of_isFunc hWFunc) hξx,
-      bucketDIsomOver_refl hqP ⟨Dq, B1q, B2q, hqEq, hβDq⟩⟩
+      leftSepBaseIsomOver_refl hqP ⟨Dq, B1q, B2q, hqEq, hβDq⟩⟩
   obtain ⟨ξ0, hξ0θ, hξ0Rank, p, α, hWξ0, hIso0⟩ :=
     WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) EqSet hEqNe
   have hξ0Reps : ξ0 ∈ RepsIdx := by
@@ -393,7 +393,7 @@ private lemma exists_bucketD_reps_bound (hGCH : GCHIn M)
     have hξ'θ : ξ' ∈ θS := hθSOrd.isTransitive.mem_trans hξ' hξ0θ
     have hMemEq : ξ'.rank ∈ EqSet := ⟨ξ', hξ'θ, rfl, p', α',
       (apply_eq_of_mem (isFunction_of_isFunc hWFunc) hP').trans hx'E,
-      bucketDIsomOver_trans hIso' hIso0⟩
+      leftSepBaseIsomOver_trans hIso' hIso0⟩
     have hLt : ξ'.rank < ξ0.rank := ZFSet.rank_lt_of_mem hξ'
     exact WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) EqSet hMemEq
       (hξ0Rank ▸ hLt)
@@ -403,13 +403,13 @@ private lemma exists_bucketD_reps_bound (hGCH : GCHIn M)
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hT2
   have hDpRan : Dp ∈ ran F := by
     have hP0 := pair_apply_mem (isFunction_of_isFunc hWFunc) (dom_eq_of_isFunc hWFunc ▸ hξ0θ)
-    obtain ⟨D', B1', B2', hE', hC'⟩ := mem_bucketDPoset_P.mp hp1P
+    obtain ⟨D', B1', B2', hE', hC'⟩ := mem_leftSepBasePoset_P.mp hp1P
     obtain ⟨rfl, hE2⟩ := ZFSet.pair_inj.mp (hp1Eq.symm.trans hE')
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2
     exact mem_ran.mpr ⟨ξ0, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ0Reps, hC'.1⟩,
       ξ0, hξ0Reps, Dp, hC'.1, rfl, apply W ξ0, hx0S, hP0, p, hp1P, α, hα12, n, hn1W, hx1E,
-      B1p, mem_bucketDBaseSpace_of_isLeftSepBase hC'.1 hC'.2.1 hC'.2.2.2.1,
-      B2p, mem_bucketDBaseSpace_of_isLeftSepBase hC'.1 hC'.2.2.1 hC'.2.2.2.2, hp1Eq⟩⟩
+      B1p, mem_leftSepBaseSpace_of_isLeftSepBase hC'.1 hC'.2.1 hC'.2.2.2.1,
+      B2p, mem_leftSepBaseSpace_of_isLeftSepBase hC'.1 hC'.2.2.1 hC'.2.2.2.2, hp1Eq⟩⟩
   refine ⟨p, hp1P, α, hα12, hPr1, ⟨Dp, B1p, B2p, hp1Eq, fun z hz =>
     hyBound z (ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_sUnion.mpr ⟨Dp, hDpRan, hz⟩)))⟩, hIso0⟩
 
@@ -419,22 +419,22 @@ private lemma reflection_step_def {Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} 
     Definable3 M (fun i r y =>
       ∀ j ∈ i, ∀ d ∈ ran r, ZFSet.pair j d ∈ r →
         d ∈ y ∧
-        ∀ q ∈ (bucketDPoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
-          (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-            ∃ B2 ∈ bucketDBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
-          ∃ p ∈ (bucketDPoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
-            (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-              ∃ B2 ∈ bucketDBaseSpace M,
+        ∀ q ∈ (leftSepBasePoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
+          (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+            ∃ B2 ∈ leftSepBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
+          ∃ p ∈ (leftSepBasePoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
+            (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+              ∃ B2 ∈ leftSepBaseSpace M,
               p = ZFSet.pair Dp (ZFSet.pair B1 B2) ∧ ∀ z ∈ Dp, z ∈ y) ∧
-            BucketDIsomOver M d p α q β) := by
+            LeftSepBaseIsomOver M d p α q β) := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hPM : (bucketDPoset M).P ∈ M := (bucketDPoset M).P_mem
+  have hPM : (leftSepBasePoset M).P ∈ M := (leftSepBasePoset M).P_mem
   have hCM : cntSubsetsIn M (aleph2In M) ∈ M := cntSubsetsIn_mem h2M
-  have hBM : bucketDBaseSpace M ∈ M := bucketDBaseSpace_mem
-  have hIsoDef := definable_bucketDIsomOver (M := M)
+  have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
+  have hIsoDef := definable_leftSepBaseIsomOver (M := M)
   have hTriple : DefinablePred M (fun ρ => ρ 0 = ZFSet.pair (ρ 1) (ZFSet.pair (ρ 2) (ρ 3))) :=
     (DefinablePred.ex (((Delta0Pred.isPair hT hNe 3 4 0).and
       (Delta0Pred.isPair hT hNe 2 0 1)).toDefinable)).of_iff fun ρ hρ => by
@@ -442,7 +442,7 @@ private lemma reflection_step_def {Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} 
       exact ⟨fun ⟨pr, _, hpr, hq⟩ => hpr ▸ hq,
         fun h => ⟨ZFSet.pair (ρ 2) (ρ 3), TransitiveModel.pair_mem (hρ 2) (hρ 3), rfl, h⟩⟩
   have hPSubY : DefinablePred M (fun ρ => ∃ Dp ∈ cntSubsetsIn M (aleph2In M),
-      ∃ B1 ∈ bucketDBaseSpace M, ∃ B2 ∈ bucketDBaseSpace M,
+      ∃ B1 ∈ leftSepBaseSpace M, ∃ B2 ∈ leftSepBaseSpace M,
       ρ 0 = ZFSet.pair Dp (ZFSet.pair B1 B2) ∧ ∀ z ∈ Dp, z ∈ ρ 1) :=
     (DefinablePred.bex_const hT hCM (DefinablePred.bex_const hT hBM
       (DefinablePred.bex_const hT hBM
@@ -450,7 +450,7 @@ private lemma reflection_step_def {Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} 
          ((PureDelta0.ball 2 (PureDelta0.mem 0 5)).toDefinablePred (M := M)))))).of_iff
       fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]
   have hQOutD : DefinablePred M (fun ρ => ∃ Dq ∈ cntSubsetsIn M (aleph2In M),
-      ∃ B1 ∈ bucketDBaseSpace M, ∃ B2 ∈ bucketDBaseSpace M,
+      ∃ B1 ∈ leftSepBaseSpace M, ∃ B2 ∈ leftSepBaseSpace M,
       ρ 0 = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ ρ 1 ∈ Dq ∧ ρ 1 ∉ ρ 2) :=
     (DefinablePred.bex_const hT hCM (DefinablePred.bex_const hT hBM
       (DefinablePred.bex_const hT hBM
@@ -476,29 +476,29 @@ private lemma reflection_step_def {Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} 
     fun h _ hj d _ hjd => h hj d (mem_ran.mpr ⟨j, hjd⟩) hjd⟩
 
 /-- Builds a strictly increasing `ω₁^M`-chain `γ : ω₁^M → ω₂^M` in `M` closed under
-`BucketDIsomOver`-reflection for `Pred`. -/
-private lemma exists_bucketD_reflection_seq (hGCH : GCHIn M)
+`LeftSepBaseIsomOver`-reflection for `Pred`. -/
+private lemma exists_leftSepBase_reflection_seq (hGCH : GCHIn M)
     {Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hPred : Definable3 M Pred) :
     ∃ γ ∈ M, ZFSet.IsFunc (aleph1In M) (aleph2In M) γ ∧
       ∀ i ∈ aleph1In M, ∀ j ∈ i, ∀ d ∈ ran (restrict γ i), ZFSet.pair j d ∈ restrict γ i →
         d ∈ apply γ i ∧
-        ∀ q ∈ (bucketDPoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
-          (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-            ∃ B2 ∈ bucketDBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
-          ∃ p ∈ (bucketDPoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
-            (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-              ∃ B2 ∈ bucketDBaseSpace M,
+        ∀ q ∈ (leftSepBasePoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
+          (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+            ∃ B2 ∈ leftSepBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
+          ∃ p ∈ (leftSepBasePoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
+            (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+              ∃ B2 ∈ leftSepBaseSpace M,
               p = ZFSet.pair Dp (ZFSet.pair B1 B2) ∧ ∀ z ∈ Dp, z ∈ apply γ i) ∧
-            BucketDIsomOver M d p α q β := by
+            LeftSepBaseIsomOver M d p α q β := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hPM : (bucketDPoset M).P ∈ M := (bucketDPoset M).P_mem
+  have hPM : (leftSepBasePoset M).P ∈ M := (leftSepBasePoset M).P_mem
   have hCM : cntSubsetsIn M (aleph2In M) ∈ M := cntSubsetsIn_mem h2M
-  have hBM : bucketDBaseSpace M ∈ M := bucketDBaseSpace_mem
-  have hIsoDef := definable_bucketDIsomOver (M := M)
+  have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
+  have hIsoDef := definable_leftSepBaseIsomOver (M := M)
   have hTriple : DefinablePred M (fun ρ => ρ 0 = ZFSet.pair (ρ 1) (ZFSet.pair (ρ 2) (ρ 3))) :=
     (DefinablePred.ex (((Delta0Pred.isPair hT hNe 3 4 0).and
       (Delta0Pred.isPair hT hNe 2 0 1)).toDefinable)).of_iff fun ρ hρ => by
@@ -508,61 +508,61 @@ private lemma exists_bucketD_reflection_seq (hGCH : GCHIn M)
   let StepClose : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop := fun i r y =>
     ∀ j ∈ i, ∀ d ∈ ran r, ZFSet.pair j d ∈ r →
       d ∈ y ∧
-      ∀ q ∈ (bucketDPoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
-        (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M, ∃ B2 ∈ bucketDBaseSpace M,
+      ∀ q ∈ (leftSepBasePoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
+        (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M, ∃ B2 ∈ leftSepBaseSpace M,
           q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
-        ∃ p ∈ (bucketDPoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
-          (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M, ∃ B2 ∈ bucketDBaseSpace M,
+        ∃ p ∈ (leftSepBasePoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
+          (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M, ∃ B2 ∈ leftSepBaseSpace M,
             p = ZFSet.pair Dp (ZFSet.pair B1 B2) ∧ ∀ z ∈ Dp, z ∈ y) ∧
-          BucketDIsomOver M d p α q β
+          LeftSepBaseIsomOver M d p α q β
   have hStepDef : Definable3 M StepClose := reflection_step_def hPred
   have hStepEx : ∀ i ∈ aleph1In M, ∀ r ∈ M, ZFSet.IsFunc i (aleph2In M) r →
       (∀ j ∈ i, StepClose j (restrict r j) (apply r j)) → ∃ y ∈ aleph2In M, StepClose i r y := by
     intro i hi1 r hrM hrFunc _
     have hCloseOne : ∀ d ∈ aleph2In M, ∃ y ∈ aleph2In M, d ∈ y ∧
-        ∀ q ∈ (bucketDPoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
-          (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-            ∃ B2 ∈ bucketDBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
-          ∃ p ∈ (bucketDPoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
-            (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-              ∃ B2 ∈ bucketDBaseSpace M, p = ZFSet.pair Dp (ZFSet.pair B1 B2) ∧ ∀ z ∈ Dp, z ∈ y) ∧
-            BucketDIsomOver M d p α q β := by
+        ∀ q ∈ (leftSepBasePoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
+          (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+            ∃ B2 ∈ leftSepBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
+          ∃ p ∈ (leftSepBasePoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
+            (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+              ∃ B2 ∈ leftSepBaseSpace M, p = ZFSet.pair Dp (ZFSet.pair B1 B2) ∧ ∀ z ∈ Dp, z ∈ y) ∧
+            LeftSepBaseIsomOver M d p α q β := by
       intro d hd2
-      obtain ⟨y, hy2, hdy, hAll⟩ := exists_bucketD_reps_bound hGCH hPred hd2
+      obtain ⟨y, hy2, hdy, hAll⟩ := exists_leftSepBase_reps_bound hGCH hPred hd2
       refine ⟨y, hy2, hdy, fun q hq β hβ n hn hPr ⟨Dq, _, B1, _, B2, _, hqE, hβD, hβNd⟩ => ?_⟩
       obtain ⟨p, hp, α, hα, hPrP, ⟨Dp, B1p, B2p, hpE, hDpY⟩, hIso⟩ :=
         hAll q hq β hβ n hn hPr ⟨Dq, B1, B2, hqE, hβD, hβNd⟩
-      obtain ⟨D', B1', B2', hE', hC'⟩ := mem_bucketDPoset_P.mp hp
+      obtain ⟨D', B1', B2', hE', hC'⟩ := mem_leftSepBasePoset_P.mp hp
       obtain ⟨rfl, hE2⟩ := ZFSet.pair_inj.mp (hpE.symm.trans hE')
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE2
       exact ⟨p, hp, α, hα, hPrP, ⟨Dp, hC'.1,
-        B1p, mem_bucketDBaseSpace_of_isLeftSepBase hC'.1 hC'.2.1 hC'.2.2.2.1,
-        B2p, mem_bucketDBaseSpace_of_isLeftSepBase hC'.1 hC'.2.2.1 hC'.2.2.2.2,
+        B1p, mem_leftSepBaseSpace_of_isLeftSepBase hC'.1 hC'.2.1 hC'.2.2.2.1,
+        B2p, mem_leftSepBaseSpace_of_isLeftSepBase hC'.1 hC'.2.2.1 hC'.2.2.2.2,
         hpE, fun z hz => hDpY hz⟩, hIso⟩
     let CloseRel := ZFSet.sep (fun pr => ∃ j ∈ i, ∃ y ∈ aleph2In M, pr = ZFSet.pair j y ∧
         ∀ d ∈ ran r, ZFSet.pair j d ∈ r →
           d ∈ y ∧
-          ∀ q ∈ (bucketDPoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
-            (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-              ∃ B2 ∈ bucketDBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
-            ∃ p ∈ (bucketDPoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
-              (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-                ∃ B2 ∈ bucketDBaseSpace M,
+          ∀ q ∈ (leftSepBasePoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
+            (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+              ∃ B2 ∈ leftSepBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
+            ∃ p ∈ (leftSepBasePoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
+              (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+                ∃ B2 ∈ leftSepBaseSpace M,
                 p = ZFSet.pair Dp (ZFSet.pair B1 B2) ∧ ∀ z ∈ Dp, z ∈ y) ∧
-              BucketDIsomOver M d p α q β) (ZFSet.prod i (aleph2In M))
+              LeftSepBaseIsomOver M d p α q β) (ZFSet.prod i (aleph2In M))
     have hCRelM : CloseRel ∈ M := by
       have hiM : i ∈ M := hT h1M hi1
       have hSingle : DefinablePred M (fun ρ =>
           ∀ d ∈ ran r, ZFSet.pair (ρ 0) d ∈ r →
             d ∈ ρ 1 ∧
-            ∀ q ∈ (bucketDPoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
-              (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-                ∃ B2 ∈ bucketDBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
-              ∃ p ∈ (bucketDPoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
-                (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ bucketDBaseSpace M,
-                  ∃ B2 ∈ bucketDBaseSpace M,
+            ∀ q ∈ (leftSepBasePoset M).P, ∀ β ∈ aleph2In M, ∀ n ∈ ZFSet.omega, Pred q β n →
+              (∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+                ∃ B2 ∈ leftSepBaseSpace M, q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ β ∈ Dq ∧ β ∉ d) →
+              ∃ p ∈ (leftSepBasePoset M).P, ∃ α ∈ aleph2In M, Pred p α n ∧
+                (∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ B1 ∈ leftSepBaseSpace M,
+                  ∃ B2 ∈ leftSepBaseSpace M,
                   p = ZFSet.pair Dp (ZFSet.pair B1 B2) ∧ ∀ z ∈ Dp, z ∈ ρ 1) ∧
-                BucketDIsomOver M d p α q β) := by
+                LeftSepBaseIsomOver M d p α q β) := by
         have hIsSing : DefinablePred M (fun ρ => ρ 0 = {ρ 1}) :=
           (((PureDelta0.ball 0 (PureDelta0.eq 0 2)).and (PureDelta0.mem 1 0)).toDefinablePred
             (M := M)).of_iff fun ρ _ => by
@@ -763,16 +763,16 @@ every `(q, β, n)` with `q = (Dq, (Bq1, Bq2)) ∈ P`, `β ∈ Dq \ γStar`, `n �
 isomorphic copy `(p, α, n)` with `p = (Dp, (Bp1, Bp2)) ∈ P`, `Dp ⊆ γStar` and `Pred p α n`. The
 isomorphism `φ ∈ M` fixes the common points of the domains, which lie below all other points of
 both, preserves limit ordinals and both bases, and maps `α ∈ Dp \ Dq` to `β`. These are the
-hypotheses of `bucketD_amalgamate`. -/
-lemma exists_bucketD_reflection_chain (hGCH : GCHIn M)
+hypotheses of `leftSepBase_amalgamate`. -/
+lemma exists_leftSepBase_reflection_chain (hGCH : GCHIn M)
     {Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hPred : Definable3 M Pred) :
     ∃ γStar ∈ aleph2In M,
       ∀ Dq Bq1 Bq2 β n,
         let q := ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)
-        IsBucketDCond M Dq Bq1 Bq2 → β ∈ Dq → β ∉ γStar → n ∈ ZFSet.omega → Pred q β n →
+        IsLeftSepBaseCond M Dq Bq1 Bq2 → β ∈ Dq → β ∉ γStar → n ∈ ZFSet.omega → Pred q β n →
         ∃ Dp Bp1 Bp2 α φ,
           let p := ZFSet.pair Dp (ZFSet.pair Bp1 Bp2)
-          IsBucketDCond M Dp Bp1 Bp2 ∧ Dp ⊆ γStar ∧ Pred p α n ∧ α ∈ Dp ∧ α ∉ Dq ∧
+          IsLeftSepBaseCond M Dp Bp1 Bp2 ∧ Dp ⊆ γStar ∧ Pred p α n ∧ α ∈ Dp ∧ α ∉ Dq ∧
           φ ∈ M ∧ IsBijection Dp Dq φ ∧
           (∀ r ∈ Dp, r ∈ Dq → ∀ x ∈ Dp, x ∉ Dq → r ∈ x) ∧
           (∀ r ∈ Dp, r ∈ Dq → ∀ y ∈ Dq, y ∉ Dp → r ∈ y) ∧
@@ -787,7 +787,7 @@ lemma exists_bucketD_reflection_chain (hGCH : GCHIn M)
   have hT := TransitiveModel.trans (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
-  obtain ⟨γ, hγM, hγFunc, hγStep⟩ := exists_bucketD_reflection_seq hGCH hPred
+  obtain ⟨γ, hγM, hγFunc, hγStep⟩ := exists_leftSepBase_reflection_seq hGCH hPred
   -- `γ` is strictly increasing on `ω₁^M`!
   have hγMono : ∀ i1 ∈ aleph1In M, ∀ i2 ∈ aleph1In M, i1 ∈ i2 → apply γ i1 ∈ apply γ i2 := by
     intro i1 hi1 i2 hi2 h12
@@ -842,12 +842,12 @@ lemma exists_bucketD_reflection_chain (hGCH : GCHIn M)
     (hγStep (zfSucc i) hsi1 i (mem_zfSucc_self i) (apply γ i) (mem_ran.mpr ⟨i, hRes⟩) hRes).2
   have hβNgi : β ∉ apply γ i := fun hIn =>
     hβNStar (hγStarOrd.isTransitive.mem_trans hIn (hγInStar i hi1))
-  have hqP : ZFSet.pair Dq (ZFSet.pair Bq1 Bq2) ∈ (bucketDPoset M).P :=
-    mem_bucketDPoset_P.mpr ⟨Dq, Bq1, Bq2, rfl, hCondQ⟩
+  have hqP : ZFSet.pair Dq (ZFSet.pair Bq1 Bq2) ∈ (leftSepBasePoset M).P :=
+    mem_leftSepBasePoset_P.mpr ⟨Dq, Bq1, Bq2, rfl, hCondQ⟩
   obtain ⟨p, hpP, α, hα2, hPrP, ⟨Dp, hDp, Bp1, hBp1, Bp2, hBp2, hpEq, hDpSub⟩, hIso⟩ :=
     hStepI (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) hqP β (hDqSub hβDq) n hnW hPrQ
-      ⟨Dq, hCondQ.1, Bq1, mem_bucketDBaseSpace_of_isLeftSepBase hCondQ.1 hCondQ.2.1 hCondQ.2.2.2.1,
-        Bq2, mem_bucketDBaseSpace_of_isLeftSepBase hCondQ.1 hCondQ.2.2.1 hCondQ.2.2.2.2,
+      ⟨Dq, hCondQ.1, Bq1, mem_leftSepBaseSpace_of_isLeftSepBase hCondQ.1 hCondQ.2.1 hCondQ.2.2.2.1,
+        Bq2, mem_leftSepBaseSpace_of_isLeftSepBase hCondQ.1 hCondQ.2.2.1 hCondQ.2.2.2.2,
         rfl, hβDq, hβNgi⟩
   obtain ⟨Dp', Bp1', Bp2', hE1, hCondP, Dq', Bq1', Bq2', hE2, _, φ, hφM, hφBij,
     hFix1, hFix2, hφE, hφB1, hφB2, hαβ⟩ := hIso

@@ -49,9 +49,9 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {T s t x δ : ZFSet.{u}}
 
 private theorem below (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T)
     (hs : s ∈ T) (ht : t ∈ T) (hx : x ∈ T) (hsx : s ⊆ x) (htx : t ⊆ x) : s ⊆ t ∨ t ⊆ s :=
-  b3_souslin_compat_comparable hTN hT ⟨x, hx,
-    (b3SouslinTreePoset_le_iff hTN hT).mpr ⟨hx, hs, hsx⟩,
-    (b3SouslinTreePoset_le_iff hTN hT).mpr ⟨hx, ht, htx⟩⟩
+  souslin_compat_comparable hTN hT ⟨x, hx,
+    (souslinTreePoset_le_iff hTN hT).mpr ⟨hx, hs, hsx⟩,
+    (souslinTreePoset_le_iff hTN hT).mpr ⟨hx, ht, htx⟩⟩
 
 private theorem subset_of_low (hT : IsBinarySouslinTreeIn N T) (hs : s ∈ T)
     (h : s ⊆ t ∨ t ⊆ s) (hl : Low (aleph1In N) s δ) (hh : High t δ) : s ⊆ t := by
@@ -132,8 +132,8 @@ private theorem countable_chain (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T)
     have h0 := hT.2.2.2.1 p hp _ hz
     have h1 := hT.2.2.2.1 p hp _ ho
     have hs {c} (h : insert (ZFSet.pair (dom p) c) p ∈ T) :
-        (b3SouslinTreePoset T hTN hT).Le (insert (ZFSet.pair (dom p) c) p) p :=
-      (b3SouslinTreePoset_le_iff hTN hT).mpr ⟨h, hp, fun _ h ↦ ZFSet.mem_insert_of_mem _ h⟩
+        (souslinTreePoset T hTN hT).Le (insert (ZFSet.pair (dom p) c) p) p :=
+      (souslinTreePoset_le_iff hTN hT).mpr ⟨h, hp, fun _ h ↦ ZFSet.mem_insert_of_mem _ h⟩
     by_cases h0B : insert (ZFSet.pair (dom p) ∅) p ∈ B
     · refine ⟨_, ZFSet.mem_sdiff.mpr ⟨h1, fun h1B ↦ ?_⟩, hs h1⟩
       obtain ⟨-, x, hx, h0x⟩ := ZFSet.mem_sep.mp h0B
@@ -153,7 +153,7 @@ private theorem countable_chain (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T)
 /-- The combinatorial part: no monotone relation between conditions and nodes describes an
 uncountable chain below `p`. -/
 private theorem false_of_chain (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) {Q : ForcingPoset N}
-    (hQ : HasCCC N (b3ProdPoset Q Q)) {p E : ZFSet.{u}} (hp : p ∈ Q.P) (hE : E ∈ N)
+    (hQ : HasCCC N (prodPoset Q Q)) {p E : ZFSet.{u}} (hp : p ∈ Q.P) (hE : E ∈ N)
     (hm : ∀ u v s, Q.Le v u → ZFSet.pair u s ∈ E → ZFSet.pair v s ∈ E)
     (hc : ∀ u ∈ Q.P, Q.Le u p → ∀ s ∈ T, ∀ t ∈ T, ZFSet.pair u s ∈ E → ZFSet.pair u t ∈ E →
       s ⊆ t ∨ t ⊆ s)
@@ -223,7 +223,7 @@ private theorem false_of_chain (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) 
     obtain ⟨γ, hγ, h5, h6⟩ := exists_sup hα hβ
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hu, hv⟩, γ, hγ, u, hu, v, hv, rfl, hup, hvp,
       s, hs, t, ht, h, h', h1, h2, h3.mono h5, h4.mono h6⟩
-  obtain ⟨A, hA, hAZ, hAm⟩ := exists_max_antichain_in_subset (b3ProdPoset Q Q) hZ
+  obtain ⟨A, hA, hAZ, hAm⟩ := exists_max_antichain_in_subset (prodPoset Q Q) hZ
     ZFSet.sep_subset
   obtain ⟨hAN, hAa⟩ := (mem_antichainsIn _).mp hA
   obtain ⟨α, hα, hαA⟩ := exists_countable_bound hAN (hQ A hAN hAa) hW fun a ha ↦
@@ -234,7 +234,7 @@ private theorem false_of_chain (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) 
     hαA a ha
   have hδα := (isOrdinal_aleph1In.mem hα).isTransitive _ hδ
   obtain ⟨⟨r, hr, hru, hru'⟩, r', hr', hrv, hrv'⟩ :=
-    (b3ProdPoset_compat_iff hu' hv hu'' hv').mp hcomp
+    (prodPoset_compat_iff hu' hv hu'' hv').mp hcomp
   have h5 : s' ⊆ s := subset_of_low hT hs' (hc r hr (Q.le_trans hru hup) s' hs' s hs
     (hm _ _ _ hru' hus') (hm _ _ _ hru hus)) (hsl.mono hδα) hsα
   have h6 : t' ⊆ t := subset_of_low hT ht' (hc r' hr' (Q.le_trans hrv hvp) t' ht' t ht
@@ -247,7 +247,7 @@ end Tree
 square is countable. -/
 theorem countable_chain_extend {N : CTM.{u}} {T : ZFSet.{u}} (hTN : T ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier T) {Q : ForcingPoset N.carrier}
-    (hQc : HasCCC N.carrier Q) (hQ : HasCCC N.carrier (b3ProdPoset Q Q)) {H : Set ZFSet.{u}}
+    (hQc : HasCCC N.carrier Q) (hQ : HasCCC N.carrier (prodPoset Q Q)) {H : Set ZFSet.{u}}
     (hH : IsGeneric Q H) {C : ZFSet.{u}} (hC : C ∈ (N.extend Q hH).carrier) (hCT : C ⊆ T)
     (hc : ∀ s ∈ C, ∀ t ∈ C, s ⊆ t ∨ t ⊆ s) : IsCountableIn (N.extend Q hH).carrier C := by
   by_contra hu
@@ -322,7 +322,7 @@ theorem treeOrder_mem {N : Set ZFSet.{u}} [TransitiveModel N] {T : ZFSet.{u}} (h
 ccc square. -/
 theorem thinOrder_extend {N : CTM.{u}} {T : ZFSet.{u}} (hTN : T ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier T) {Q : ForcingPoset N.carrier}
-    (hQc : HasCCC N.carrier Q) (hQ : HasCCC N.carrier (b3ProdPoset Q Q)) {H : Set ZFSet.{u}}
+    (hQc : HasCCC N.carrier Q) (hQ : HasCCC N.carrier (prodPoset Q Q)) {H : Set ZFSet.{u}}
     (hH : IsGeneric Q H) : ThinOrder (N.extend Q hH).carrier T (treeOrder T) := by
   have hs : N.carrier ⊆ (N.extend Q hH).carrier := subset_genericExtension _ hH.one_mem
   have h1 : aleph1In (N.extend Q hH).carrier = aleph1In N.carrier := ccc_aleph1In_eq N Q hQc hH

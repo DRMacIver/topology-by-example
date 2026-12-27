@@ -38,7 +38,7 @@ section
 /-- There is a countable transitive model of ZFC and `MA(ℵ₁)` in which `2^ℵ₁ = 𝔱 = 𝔠 = ℵ₂`, the
 bounding number is not `ℵ₁`, there is no binary Souslin tree, `♣*` fails and there is an NSV tower
 (Nyikos–Soukup–Veličković 1995, Theorem 0.6). -/
-theorem exists_ctm_model6_nsv_ma_aleph1 :
+theorem exists_ctm_nsv_ma_aleph1 :
     ∃ M₆ : CTM.{u},
       MartinAxiomAleph1In M₆.carrier ∧
       ContinuumEqAleph2In M₆.carrier ∧
@@ -168,7 +168,7 @@ theorem exists_ctm_model6_nsv_ma_aleph1 :
 theorem not_provable_zfc_not_existsNSVTower :
     ¬ Provable zfcTheory (.not existsNSVTowerSentence) := by
   apply not_provable_zfc_not_of_ctm
-  obtain ⟨M, _, _, _, _, _, _, _, _, _, hNSV⟩ := exists_ctm_model6_nsv_ma_aleph1.{0}
+  obtain ⟨M, _, _, _, _, _, _, _, _, _, hNSV⟩ := exists_ctm_nsv_ma_aleph1.{0}
   exact ⟨M, satisfies_existsNSVTowerSentence.mpr hNSV⟩
 
 end

@@ -185,8 +185,8 @@ end IsDenseSystemIn
 
 /-- A compact set is covered by a finite set of indices. -/
 theorem Cpt.exists_cov {K : Set ZFSet.{u}} (hK : Cpt N T K) :
-    ∃ s ∈ b3FinSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega), ∀ x ∈ K, Cov N T s x := by
-  have hE := isFins_b3FinSubsetsIn (prod_mem (aleph1In_mem (M := N)) omega_mem)
+    ∃ s ∈ finSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega), ∀ x ∈ K, Cov N T s x := by
+  have hE := isFins_finSubsetsIn (prod_mem (aleph1In_mem (M := N)) omega_mem)
   obtain ⟨Z, hZ, hZf, hc⟩ := hK.2 fun _ ↦ 0
   obtain ⟨s, hs, hsm⟩ := hE.exists_eq (hZf.image fun z ↦ ZFSet.pair z (zfNat 0)) (by
     rintro _ ⟨z, hz, rfl⟩
@@ -215,15 +215,15 @@ theorem exists_finite_bound {F : Set ZFSet.{u}} (hF : F.Finite) (hW : ∀ x ∈ 
 theorem IsDenseSystemIn.exists_escape (h : IsDenseSystemIn N T) (hTN : T ∈ N) {f : ZFSet.{u}}
     (hf : f ∈ N) (hff : ZFSet.IsFunc (aleph1In N) (aleph1In N) f)
     (hle : ∀ α ∈ aleph1In N, apply f α ∉ α) {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In N) :
-    ∃ δ ∈ aleph1In N, ∀ s ∈ b3FinSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega),
+    ∃ δ ∈ aleph1In N, ∀ s ∈ finSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega),
       ∃ α ∈ δ, α ∉ γ ∧ ¬ Cov N T s (apply f α) := by
   by_contra! hno
   have hW := aleph1In_mem (M := N)
   have hWo := isOrdinal_aleph1In (M := N)
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hγN := trans hW hγ
-  have hEN := b3FinSubsetsIn_mem (prod_mem hW hw)
-  have hE := isFins_b3FinSubsetsIn (prod_mem hW hw)
+  have hEN := finSubsetsIn_mem (prod_mem hW hw)
+  have hE := isFins_finSubsetsIn (prod_mem hW hw)
   have hTr := ran_mem hTN
   have hfi := isFunction_of_isFunc hff
   have hfp {α : ZFSet.{u}} (hα : α ∈ aleph1In N) : ZFSet.pair α (apply f α) ∈ f :=
@@ -232,7 +232,7 @@ theorem IsDenseSystemIn.exists_escape (h : IsDenseSystemIn N T) (hTN : T ∈ N) 
     isLimitOrdinal_aleph1In.2.2 c hc
   -- the points up to `z` are in a compact set, and `g z` is a later point outside
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (M := N) (P := fun z a ↦ z ∈ a ∧
-      ∃ s ∈ b3FinSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega),
+      ∃ s ∈ finSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega),
         (∀ α ∈ aleph1In N, (α ∈ z ∨ α = z) → α ∉ γ → ∀ x ∈ aleph1In N, ZFSet.pair α x ∈ f →
           Cov N T s x) ∧ ¬ Cov N T s a) hW hW
       (by unfold Definable2 Cov Nb; zfdef) fun z hz ↦ by

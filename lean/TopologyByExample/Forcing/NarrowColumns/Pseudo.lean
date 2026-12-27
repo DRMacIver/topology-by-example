@@ -50,11 +50,11 @@ theorem FreeFilterIn.exists_pseudointersection_aleph1 (hF : FreeFilterIn N F) (h
     (ht : ¬ TowerNumberEqAleph1In N) {D : ZFSet.{u}} (hD : D ∈ N) (hDF : D ⊆ F)
     (hDc : HasInjectionIn N D (aleph1In N)) :
     ∃ S ∈ N, IsInfiniteSubOmega S ∧ ∀ E ∈ D, AlmostSubset S E := by
-  let I := nsvFinSubsetsIn N D
-  have hI : I ∈ N := nsvFinSubsetsIn_mem hD
-  have hIm (J : ZFSet.{u}) : J ∈ I ↔ J ∈ N ∧ J ⊆ D ∧ IsFiniteIn N J := mem_nsvFinSubsetsIn hD
+  let I := finSubsetsIn N D
+  have hI : I ∈ N := finSubsetsIn_mem hD
+  have hIm (J : ZFSet.{u}) : J ∈ I ↔ J ∈ N ∧ J ⊆ D ∧ IsFiniteIn N J := mem_finSubsetsIn hD
   have hIc : HasInjectionIn N I (aleph1In N) :=
-    hasInjectionIn_nsvFinSubsetsIn hD aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hDc
+    hasInjectionIn_finSubsetsIn hD aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hDc
   let Z := ZFSet.pairSep (fun J k ↦ ∀ E ∈ J, k ∈ E) I ZFSet.omega
   have hZ : Z ∈ N := pairSep_mem (by zfdef) hI omega_mem
   obtain ⟨S, hS, hSi, hSJ⟩ := exists_pseudoIntersection_of_not_towerNumberEqAleph1In ht hI hIc

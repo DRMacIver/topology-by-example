@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
-public import TopologyByExample.Forcing.UniformisingRows.ProductStages
+public import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.GenericLSpace.MixedBook
+import TopologyByExample.Forcing.QSetIteration.Start
 import TopologyByExample.Forcing.RandomTreeIteration.QSet
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.SouslinFree.Ground
@@ -74,7 +75,7 @@ private theorem productNice_full {V N : Set ZFSet.{u}} [TransitiveModel V] [Tran
   · obtain ⟨ξ, hξ, a, ha, rfl⟩ := ZFSet.mem_prod.mp hx
     exact ⟨a, ha, ξ, hξ, rfl⟩
   · rintro x - x' - a ha b hb ⟨ξ, hξ, rfl⟩ ⟨η, hη, rfl⟩ hc
-    exact (b3ProdPoset_compat_iff (P := L) hξ ha hη hb).mpr ⟨⟨ξ, hξ, hp hξ hξ, hp hξ hη⟩, hc⟩
+    exact (prodPoset_compat_iff (P := L) hξ ha hη hb).mpr ⟨⟨ξ, hξ, hp hξ hξ, hp hξ hη⟩, hc⟩
 
 /-- The iteration over a model of the generalised continuum hypothesis. All stages have a ccc
 product with `T`. The iterands are in the class `ProductNice`, or they are copies of the poset of
@@ -89,7 +90,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
       ProductNice (powersetIn V (ZFSet.prod (aleph1In V) (aleph1In V))) T.P T.le I s N (aleph1In V)
         R e) :
     ∃ B : Book M,
-      (∀ α, ∀ hα : B.Index α, HasCCC M.carrier (b3ProdPoset (B.poset hα) T)) ∧
+      (∀ α, ∀ hα : B.Index α, HasCCC M.carrier (prodPoset (B.poset hα) T)) ∧
       (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
         (∃ c ∈ (M.extend _ hK).carrier,
           Clustered (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ K) c) ∨
@@ -136,7 +137,8 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
     obtain ⟨e, he, h⟩ := h K hK
     rw [h1M] at h
     exact ⟨e, he, (hΨi _ _ _).mp h⟩
-  refine ⟨B, fsIter_prod_hasCCC_of_step B.mem B.func hT fun β hβ hP K hK Q hQP hQl ↦ ?_,
+  refine ⟨B, fun α hα ↦ prod_hasCCC_of_step (fsFrame M.carrier) B.mem B.func
+    (T := fun _ : Unit ↦ T) (fun _ ↦ hT) (fun β hβ hP K hK Q hQP hQl _ ↦ ?_) α hα (),
     fun β hβ K hK ↦ ?_, hhit, fun G hG ↦ ?_⟩
   · have hccc : HasCCC M.carrier (FSBook.before M B.mem B.func hβ) :=
       fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)
@@ -147,8 +149,8 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
       rw [h1, h1M, hQl]
       exact h
     · obtain ⟨c, hc, hcl, hcc⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
-      refine b3_prod_hasCCC_of_sigmaCentred Q _ (isSigmaCentredIn_of_colours (M := M.carrier) Q
-        (hQP ▸ hW) hc (hQP ▸ hcl.func) fun n _ A hA hAn ↦ ?_) (lift_hasCCC_of_prod hccc hP hK)
+      refine prod_hasCCC_of_sigmaCentred Q _ (isSigmaCentredIn_of_colours (M := M.carrier) Q
+        (hQP ▸ hW) hc (hQP ▸ hcl.func) fun n _ A hA hAn ↦ ?_) (lift_hasCCC_of_prod hccc (hP ()) hK)
       rw [hQP] at hA ⊢
       rw [hQl]
       exact hcc {ξ | ξ ∈ A} ((mem_finSubsetsIn_iff hW).mp hA).2 n hAn
@@ -179,33 +181,21 @@ theorem exists_product_iteration (s : Prop) (V : CTM.{u}) (hGCH₀ : GCHIn V.car
   obtain ⟨G₀, hG₀, -⟩ := exists_generic V (addOne V) (addOne V).one_mem_P
   have hVM : V.carrier ⊆ (V.extend _ hG₀).carrier := subset_genericExtension _ hG₀.one_mem
   have hccc₀ : HasCCC V.carrier (addOne V) := cohenPoset_hasCCC aleph1In_mem
-  have h1M : aleph1In (V.extend _ hG₀).carrier = aleph1In V.carrier :=
-    ccc_aleph1In_eq V _ hccc₀ hG₀
   have hGCH := ccc_small_preserves_gchIn V (addOne V) hccc₀
     (hasInjectionIn_cohenPoset_card aleph1In_mem isCardinalIn_aleph1In
       (omega_subset_alephNatIn 1)) hGCH₀ hG₀
   have hclub₀ := fun C ↦ ccc_club_contains_ground_club V _ hccc₀ hG₀ (C := C)
   have hcover₀ := fun F Z ↦ ccc_exists_ground_cover V _ hccc₀ hG₀ (F := F) (Z := Z)
-  have hd := cohenData_in hG₀
-  have hesc := cohenData_escapes hG₀
-  obtain ⟨j, hj, hJ⟩ := cohenData_exists_join hG₀
-  have hdW := cohenData_W hG₀
-  have hdL := cohenData_L hG₀
-  have hdZ := cohenData_Z hG₀
-  have hdF := cohenData_F hG₀
+  have h₀ := cohenExtension hG₀
   have hTM : HasCCC (V.extend _ hG₀).carrier (T.lift hVM) :=
     cohenPoset_preserves_hasCCC V aleph1In_mem hG₀ T hT
   generalize cohenData hG₀ = d at *
   generalize V.extend _ hG₀ = M at *
+  have hFc := h₀.isCountableIn_prod_finite (prod_mem omega_mem omega_mem)
+    (hasInjectionIn_card_prod_self omega_mem (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
+  obtain ⟨-, h1M, hd, hesc, ⟨j, hj, hJ⟩, hW, hdL, hdZ, hdF⟩ := h₀
   have hω : ZFSet.omega.{u} ∈ V.carrier := omega_mem
   have hωω := prod_mem hω hω
-  have hFc : IsCountableIn M.carrier (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F) := by
-    rw [hdF]
-    exact (isCountableIn_prod hωω (b3FinSubsetsIn_mem hω)
-      (hasInjectionIn_card_prod_self hω (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
-      (b3_hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-        isCountableIn_omega)).in_larger_model hVM
-  have hW : d.W = aleph1In M.carrier := hdW.trans h1M.symm
   have hI := prod_mem (hVM hωω) hd.F
   have h1 := aleph1In_mem (M := V.carrier)
   have h11 := prod_mem h1 h1
@@ -233,7 +223,7 @@ theorem exists_product_iteration (s : Prop) (V : CTM.{u}) (hGCH₀ : GCHIn V.car
     fun k hk b hb ↦ by
       have hbM : b ∈ M.carrier :=
         TransitiveModel.trans (TransitiveModel.trans omega_mem (zfNat_mem_omega 2)) hb
-      have h := Book.catchesLabelled_extend_coded (B := B) hVM h1M hd hW hdZ hdF (hVM hj) hJ
+      have h := Book.catchesLabelled_extend_coded (B := B) hVM h1M hd hW hdZ hdF hj hJ
         (fun O hO ↦ ?_) (fun y hy k hk ↦ ?_) (powersetIn_mem h11) (hVM hωω) hFc
         (fun β hβ _ K hK ↦ (hB β hβ K hK).imp_right fun ⟨e, he, _, _, h⟩ ↦ ?_)
         (runs_mem hd.W hd.l hbM) (starts_mem hk)

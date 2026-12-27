@@ -38,8 +38,8 @@ structure Reading (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
   mem : E ∈ N.carrier
   dom_mem : Z ∈ N.carrier
   mono : ∀ s ∈ S, ∀ t ∈ S, s ⊆ t → ∀ z, ZFSet.pair s z ∈ E → ZFSet.pair t z ∈ E
-  val_mem : ∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b), R b ∈ (N.extend _ hb).carrier
-  read : ∀ b, IsGeneric (b3SouslinTreePoset S hS hT) b → ∀ z ∈ Z,
+  val_mem : ∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b), R b ∈ (N.extend _ hb).carrier
+  read : ∀ b, IsGeneric (souslinTreePoset S hS hT) b → ∀ z ∈ Z,
     (z ∈ R b ↔ ∃ s ∈ b, ZFSet.pair s z ∈ E)
 
 variable {N : CTM.{u}} {S : ZFSet.{u}} {hS : S ∈ N.carrier}
@@ -49,13 +49,13 @@ variable {N : CTM.{u}} {S : ZFSet.{u}} {hS : S ∈ N.carrier}
 formula which it has is forced by a node of the branch. -/
 theorem exists_reading {Φ : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
     (hΦ : PureFormula fun T ρ ↦ Φ T (ρ 0) (ρ 1) (ρ 2))
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {κ w Z A : ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) {κ w Z A : ZFSet.{u}}
     (hκ : κ ∈ N.carrier) (hw : w ∈ N.carrier) (hZ : Z ∈ N.carrier)
     (hA : A ∈ (N.extend _ hb).carrier) (h : Φ (N.extend _ hb).carrier κ w A) :
     ∃ E R, Reading N hS hT Z E R ∧ R b = A ∧ ∃ s₀ ∈ b,
-      ∀ b' (hb' : IsGeneric (b3SouslinTreePoset S hS hT) b'), s₀ ∈ b' →
+      ∀ b' (hb' : IsGeneric (souslinTreePoset S hS hT) b'), s₀ ∈ b' →
         Φ (N.extend _ hb').carrier κ w (R b') := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   obtain ⟨σ, hσ, hσn, rfl⟩ := hA
   let ρ : ℕ → ZFSet.{u} := fun | 0 => check P.one κ | 1 => check P.one w | _ => σ
   obtain ⟨s₀, hs₀, hf⟩ := hΦ.exists_forcing N P hb (ρ := ρ)
@@ -80,7 +80,7 @@ theorem exists_reading {Φ : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet
   refine ⟨_, fun b ↦ val b σ, ⟨pairSep_mem hR hS hZ, hZ, fun s hs t ht h z hz ↦ ?_,
     fun b hb ↦ ⟨σ, hσ, hσn, rfl⟩, fun b hb z hz ↦ ?_⟩, rfl, s₀, hs₀, fun b' hb' h ↦ ?_⟩
   · obtain ⟨-, hz, h'⟩ := (hE s z).mp hz
-    exact (hE t z).mpr ⟨ht, hz, h'.mono ((souslinTreePoset_le_iff N hS hT).mpr ⟨ht, hs, h⟩)⟩
+    exact (hE t z).mpr ⟨ht, hz, h'.mono ((souslinTreePoset_le_iff hS hT).mpr ⟨ht, hs, h⟩)⟩
   · have h := truth_mem hb (check_mem P.one_mem (N.model.trans hZ hz)) hσ
       (isName_check P.one_mem_P _) hσn
     rw [val_check hb.one_mem] at h
@@ -91,16 +91,16 @@ theorem exists_reading {Φ : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet
 
 /-- There is a generic branch through each node, and it contains all restrictions of the node. -/
 theorem exists_branch (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S) {s : ZFSet.{u}}
-    (hs : s ∈ S) : ∃ b, IsGeneric (b3SouslinTreePoset S hS hT) b ∧ ∀ t ∈ S, t ⊆ s → t ∈ b := by
-  obtain ⟨b, hb, hsb⟩ := exists_generic N (b3SouslinTreePoset S hS hT) hs
+    (hs : s ∈ S) : ∃ b, IsGeneric (souslinTreePoset S hS hT) b ∧ ∀ t ∈ S, t ⊆ s → t ∈ b := by
+  obtain ⟨b, hb, hsb⟩ := exists_generic N (souslinTreePoset S hS hT) hs
   exact ⟨b, hb, fun t ht h ↦ (isBranch_of_isGeneric hS hT hb).down s hsb t ht h⟩
 
 /-- A branch meets a set of nodes of the ground model, or one of its nodes has no extension in the
 set. -/
-theorem meets_or_avoids (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {s₀ : ZFSet.{u}}
+theorem meets_or_avoids (hb : IsGeneric (souslinTreePoset S hS hT) b) {s₀ : ZFSet.{u}}
     (hs₀ : s₀ ∈ b) {Q : ZFSet.{u} → Prop} (hQ : Definable1 N.carrier Q) :
     (∃ s ∈ b, Q s) ∨ ∃ s ∈ b, s₀ ⊆ s ∧ ∀ t ∈ S, s ⊆ t → ¬ Q t := by
-  have hle := @souslinTreePoset_le_iff N S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   obtain ⟨s, hs, h, hsp⟩ := hb.meets_definable_denseBelow hs₀
     (Q := fun s ↦ Q s ∨ ∀ t ∈ S, s ⊆ t → ¬ Q t)
     ((hQ.or (DefinablePred.ball_const trans hS ((PureDelta0.subset 1 0).toDefinablePred.imp
@@ -118,7 +118,7 @@ variable {Z E : ZFSet.{u}} {R : Set ZFSet.{u} → ZFSet.{u}} (r : Reading N hS h
 include r
 
 /-- A node of a branch which is paired with a member of `Z` puts it into the set read. -/
-theorem of_mem (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {s z : ZFSet.{u}} (hs : s ∈ b)
+theorem of_mem (hb : IsGeneric (souslinTreePoset S hS hT) b) {s z : ZFSet.{u}} (hs : s ∈ b)
     (hz : z ∈ Z) (h : ZFSet.pair s z ∈ E) : z ∈ R b := (r.read b hb z hz).mpr ⟨s, hs, h⟩
 
 /-- A node decides a member of `Z` if it is paired with it or no extension is. -/
@@ -126,7 +126,7 @@ theorem of_mem (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {s z : ZFSet.{u}}
   ZFSet.pair s z ∈ E ∨ ∀ t ∈ S, s ⊆ t → ZFSet.pair t z ∉ E
 
 /-- A node of a branch which decides a member of `Z` decides it correctly. -/
-theorem mem_iff (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {s z : ZFSet.{u}} (hs : s ∈ b)
+theorem mem_iff (hb : IsGeneric (souslinTreePoset S hS hT) b) {s z : ZFSet.{u}} (hs : s ∈ b)
     (hz : z ∈ Z) (h : r.Decides s z) : z ∈ R b ↔ ZFSet.pair s z ∈ E := by
   refine ⟨fun hzR ↦ h.resolve_right fun hn ↦ ?_, r.of_mem hb hs hz⟩
   obtain ⟨t, ht, h⟩ := (r.read b hb z hz).mp hzR

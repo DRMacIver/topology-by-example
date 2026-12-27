@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 public import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.StemForcing.Model
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting
 
@@ -45,7 +46,7 @@ theorem hasInjectionIn_omega_aleph2
     (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
     HasInjectionIn M (funsIn M ZFSet.omega (aleph2In M)) (aleph2In M) := by
   by_cases hCH : CHIn M
-  · exact b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH
+  · exact hasInjectionIn_funsIn_omega_aleph2_of_ch hCH
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have hP := powersetIn_mem hW
   have hWW := prod_mem hW hW
@@ -86,18 +87,10 @@ private theorem randomPoset_card_le
 theorem antichains_card_le (P : ForcingPoset M) (hccc : HasCCC M P)
     (hP : HasInjectionIn M P.P (aleph2In M))
     (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
-    HasInjectionIn M (antichainsIn M P) (aleph2In M) := by
-  have hW : ZFSet.omega.{u} ∈ M := omega_mem
-  have h2 : aleph2In M ∈ M := aleph2In_mem
-  have hA := antichainsIn_mem P
-  obtain ⟨e, he, hei⟩ := hP
-  obtain ⟨D, hD, hDs, hsurj⟩ := b3_ch_ccc_surj_antichains P hccc h2 he hei
-  have hF := funsIn_mem hW (insert_mem h2 h2)
-  exact hasInjectionIn_trans hA hD h2 (hasInjectionIn_of_hasSurjectionIn hA hD hsurj)
-    (hasInjectionIn_trans hD hF h2 (hasInjectionIn_of_subset hD hDs)
-      (hasInjectionIn_trans hF (funsIn_mem hW h2) h2
-        (b3_ch_ccc_funs_k1_inj h2 (b3_card_insert_self_inj h2 (omega_subset_alephNatIn 2)))
-        (hasInjectionIn_omega_aleph2 hc)))
+    HasInjectionIn M (antichainsIn M P) (aleph2In M) :=
+  hasInjectionIn_trans (antichainsIn_mem P) (funsIn_mem omega_mem aleph2In_mem) aleph2In_mem
+    (hasInjectionIn_antichainsIn_funsIn P hccc aleph2In_mem (omega_subset_alephNatIn 2) hP)
+    (hasInjectionIn_omega_aleph2 hc)
 
 end Arithmetic
 
@@ -120,7 +113,7 @@ theorem randomAleph2_continuum
     exact randomPoset_adds_kappa_reals M _ _ (hasInjectionIn_infinite_ord_prod_omega aleph2In_mem
       isOrdinal_aleph2In (omega_subset_alephNatIn 2)) hG
   · rw [h2]
-    exact b3_ch_ccc_powerset_omega_bound M _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
+    exact ch_ccc_powerset_omega_bound M _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
       (hasInjectionIn_omega_aleph2 hc) (randomPoset_card_le hc) hG
 
 /-- After adding `ℵ₂` random reals to a model of `𝔠 ≤ ℵ₂`, the equation `2^ℵ₁ = 𝔠` holds
@@ -222,7 +215,7 @@ theorem power_iff_of_continuum {M : Set ZFSet.{u}} [TransitiveModel M]
 theorem exists_ctm_random_over_large_bounding :
     ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, hS, -, -, hc, hp, -, -, hb, -⟩ := exists_ctm_model7a_st_ma_sigma_centred.{u}
+  obtain ⟨M, hS, -, -, hc, hp, -, -, hb, -⟩ := exists_ctm_st_ma_sigma_centred.{u}
   obtain ⟨N, hN, hbN, hdN, hpN⟩ := exists_random_extension M hc.2 hS
   exact ⟨N, hN, fun h ↦ hb (hbN.mp h),
     fun h ↦ hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In (hdN.mp h)),
@@ -232,7 +225,7 @@ theorem exists_ctm_random_over_large_bounding :
 theorem exists_ctm_random_over_large_bounding_large_power :
     ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ ¬ PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, hS, -, hb, hc, -, hp, -⟩ := exists_ctm_model7b_st_not_s1_large_2aleph1.{u}
+  obtain ⟨M, hS, -, hb, hc, -, hp, -⟩ := exists_ctm_st_not_s1_large_2aleph1.{u}
   obtain ⟨N, hN, hbN, hdN, hpN⟩ := exists_random_extension M hc.2 hS
   exact ⟨N, hN, fun h ↦ hb (hbN.mp h),
     fun h ↦ hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In (hdN.mp h)),
@@ -242,7 +235,7 @@ theorem exists_ctm_random_over_large_bounding_large_power :
 theorem exists_ctm_random_over_cohen :
     ∃ N : CTM.{u}, RandomProfile N ∧ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, -, hc, hp, -, -, hS, hb, hd, -⟩ := exists_ctm_model2_cohen_cichon_profile.{u}
+  obtain ⟨M, -, hc, hp, -, -, hS, hb, hd, -⟩ := exists_ctm_cohen_cichon_profile.{u}
   obtain ⟨N, hN, hbN, hdN, hpN⟩ := exists_random_extension M hc.2 hS
   exact ⟨N, hN, hbN.mpr hb, fun h ↦ hd (hdN.mp h),
     hpN.mpr ((power_iff_of_continuum hc).mpr hp)⟩

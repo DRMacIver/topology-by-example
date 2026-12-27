@@ -100,12 +100,12 @@ theorem exists_isBound (H : IsoPair V θ K₁ K₂ h) (hP : idealConds V ∈ K�
   have hW := aleph1In_mem (M := V)
   have hJ := goods_mem (V := V)
   have hC := ctbl_mem hW
-  have hE := b3FinSubsetsIn_mem hW
+  have hE := finSubsetsIn_mem hW
   have hKV := H.left.1
   have hhV := H.map_mem
   have hD := inter_mem hKV hJ
   let R (I k : ZFSet.{u}) := k ∈ I ∧ (∀ J ∈ goods V, ZFSet.pair I J ∈ h → k ∈ J) ∧
-    ∀ z ∈ I, z ∈ K₁ → ∃ e ∈ b3FinSubsetsIn V (aleph1In V), ∀ a ∈ z, a ∈ k ∨ a ∈ e
+    ∀ z ∈ I, z ∈ K₁ → ∃ e ∈ finSubsetsIn V (aleph1In V), ∀ a ∈ z, a ∈ k ∨ a ∈ e
   have hR : Definable2 V R := by
     have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ 1 ∈ ρ 0 ∧
         (∀ J ∈ ρ 2, ZFSet.pair (ρ 0) J ∈ ρ 3 → ρ 1 ∈ J) ∧
@@ -113,7 +113,7 @@ theorem exists_isBound (H : IsoPair V θ K₁ K₂ h) (hP : idealConds V ∈ K�
       (PureDelta0.mem 1 0).and ((PureDelta0.ball 2 ((PureDelta0.pair_mem 1 0 4).imp
         (.mem 2 0))).and (.ball 0 ((PureDelta0.mem 0 5).imp (.bex 6 (.ball 1
           ((PureDelta0.mem 0 4).or (.mem 0 1)))))))
-    exact (hR.toDefinable2 (M := V) [goods V, h, K₁, b3FinSubsetsIn V (aleph1In V)] (by
+    exact (hR.toDefinable2 (M := V) [goods V, h, K₁, finSubsetsIn V (aleph1In V)] (by
       simp [hJ, hhV, hKV, hE])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨g, hg, hgf, hgR⟩ := exists_selector_of_definable hD hC hR fun I hI ↦ by
     obtain ⟨hIK, hI⟩ := ZFSet.mem_inter.mp hI
@@ -220,7 +220,7 @@ theorem map_finite (hF : F ⊆ goods V) (hf : Set.Finite {I | I ∈ F}) (hFK : F
 
 /-- What a safe promise gives. -/
 theorem Safe.exists_holds (hF : F ⊆ goods V) (hf : Set.Finite {I | I ∈ F}) (hFK : F ∈ K₁)
-    (hs : Safe (aleph1In V) (ctbl V (points V)) (b3FinSubsetsIn V (points V)) L h F Y x E) :
+    (hs : Safe (aleph1In V) (ctbl V (points V)) (finSubsetsIn V (points V)) L h F Y x E) :
     ∃ w, Holds V w (apply h F) (apply h Y) ∧ ∀ I ∈ F, ∀ a ∈ aleph1In V, (ZFSet.pair I a ∈ x ∨
       ZFSet.pair I a ∈ L ∧ ZFSet.pair I a ∉ E) → ZFSet.pair (apply h I) a ∈ w := by
   obtain ⟨F₁, F', hF', rfl, Y₁, Y', hY', rfl, w, -, hw, h'⟩ := hs
@@ -237,8 +237,8 @@ theorem exists_safe {k : ZFSet.{u} → ZFSet.{u}}
     (hk : ∀ I ∈ goods V, I ∈ K₁ → k I ∈ apply h I)
     (hL : ∀ I ∈ goods V, I ∈ K₁ → ∀ a, ZFSet.pair I a ∈ L ↔ a ∈ k I)
     (hp : ZFSet.pair x S ∈ idealConds V) (hpK : ZFSet.pair x S ∈ K₁)
-    (ht : ZFSet.pair F Y ∈ S) : ∃ e ∈ b3FinSubsetsIn V (points V), ∀ E, e ⊆ E →
-      Safe (aleph1In V) (ctbl V (points V)) (b3FinSubsetsIn V (points V)) L h F Y x E := by
+    (ht : ZFSet.pair F Y ∈ S) : ∃ e ∈ finSubsetsIn V (points V), ∀ E, e ⊆ E →
+      Safe (aleph1In V) (ctbl V (points V)) (finSubsetsIn V (points V)) L h F Y x E := by
   have hW := aleph1In_mem (M := V)
   have hK := H.model₁
   obtain ⟨⟨hx, hxs, hxc⟩, ⟨hS, -, hSc⟩, -⟩ := mem_idealConds.mp hp
@@ -271,7 +271,7 @@ theorem exists_safe {k : ZFSet.{u} → ZFSet.{u}}
   obtain ⟨e', he', -, hroom⟩ := (hr _ _ ht').exists_remove (directed_of_goods hF' hf') hYV'
     (inter_mem hx' hX) hyI
   obtain ⟨he's, he'f⟩ := (mem_finSubsetsIn_iff hX).mp he'
-  have he'V := trans (b3FinSubsetsIn_mem hX) he'
+  have he'V := trans (finSubsetsIn_mem hX) he'
   -- the finite set, moved back
   have hfin : Set.Finite (⋃ I ∈ {I | I ∈ F}, ZFSet.pair I ''
       (ZFSet.pair (apply h I) ⁻¹' {b | b ∈ e'})) := hf.biUnion fun I _ ↦

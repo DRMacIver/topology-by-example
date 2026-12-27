@@ -88,8 +88,6 @@ theorem exists_pairing : ∃ π ∈ V, ∀ a b c : ℕ,
   have hD : Definable3 V D := by
     unfold D
     zfdef
-    exacts [.prod (.const ht0) (.prod (.var _) (.var _)), .prod (.const ht1) (.var _),
-      .prod (.const ht2) (.var _)]
   have hSd : Definable3 V S := by unfold S; zfdef [hD, hi]
   have hS (a b c e : ℕ) : S (zfNat a) (ZFSet.pair (zfNat b) (zfNat c)) (zfNat e) ↔
       e = a * a + b + c := by

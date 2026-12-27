@@ -40,7 +40,7 @@ satisfy Martin's axiom for `ℵ₁` dense sets. The argument says whether there 
 theorem exists_qset_martinTower (sh : Bool) : ∃ N : CTM.{u},
     (withQSet true false true true false false false sh).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ ExistsMartinNSVTowerIn N.carrier := by
-  obtain ⟨V, ⟨T, hT, hST⟩, -, -, hcV, hpV, hV⟩ := exists_ctm_model6b_st_ma_sigma_centred_nsv.{u}
+  obtain ⟨V, ⟨T, hT, hST⟩, -, -, hcV, hpV, hV⟩ := exists_ctm_st_ma_sigma_centred_nsv.{u}
   have hω : ZFSet.omega.{u} ∈ V.carrier := omega_mem
   have hX₀ := cantorRealsIn_mem (M := V.carrier)
   obtain ⟨N, I, hI, hIc, hN, hclub, h0, h1, hn, hTree⟩ := exists_coded_iteration (sh = true) V

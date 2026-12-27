@@ -476,10 +476,10 @@ theorem isHitIn_treePoset {M : CTM.{u}} (hT : T ∈ M.carrier) (h : IsDenseSyste
   rcases hAm with ⟨hw, β, hβ, hAβ⟩ | ⟨k, hkw, hAk⟩
   · -- no countable families are added
     have hβM := trans aleph1In_mem hβ
-    have hAc : IsCountableIn M.carrier A := isCountableIn_of_subset hA (b3FinSubsetsIn_mem hβM)
+    have hAc : IsCountableIn M.carrier A := isCountableIn_of_subset hA (finSubsetsIn_mem hβM)
       (fun F hF ↦ (mem_finSubsetsIn_iff hβM).mpr
         ⟨hAβ F hF, (mem_finSets.mp (hAs hF)).2⟩)
-      (b3_hasInjectionIn_finSubsetsIn hβM omega_mem (isCardinalIn_alephNatIn 0)
+      (hasInjectionIn_finSubsetsIn hβM omega_mem (isCardinalIn_alephNatIn 0)
         (fun _ h ↦ h) (isCountableIn_of_mem_aleph1In hβ))
     have hYM := (RandomGuess.hasMasters_of_totallyProper totallyProper_treePoset).noNew
       _ hG A hA Y hY hYA (isCountableIn_of_subset hY (hMM hA) hYA (hAc.in_larger_model hMM))

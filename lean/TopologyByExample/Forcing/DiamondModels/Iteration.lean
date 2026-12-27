@@ -136,15 +136,15 @@ theorem splittingDiamondIn_iteration (hG : IsGeneric (full S) G) (hAll : AllPic 
   have hsub := ground_subset hG
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hW : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hΦ : b3FinSubsetsIn (finalModel hG).carrier (aleph1In (finalModel hG).carrier) =
-      b3FinSubsetsIn M.carrier (aleph1In M.carrier) := by
+  have hΦ : finSubsetsIn (finalModel hG).carrier (aleph1In (finalModel hG).carrier) =
+      finSubsetsIn M.carrier (aleph1In M.carrier) := by
     rw [h1]
-    exact ZFSet.ext fun y ↦ (isFins_b3FinSubsetsIn (hsub hW) y).trans
-      (isFins_b3FinSubsetsIn hW y).symm
-  have hΦM := b3FinSubsetsIn_mem (M := M.carrier) hW
+    exact ZFSet.ext fun y ↦ (isFins_finSubsetsIn (hsub hW) y).trans
+      (isFins_finSubsetsIn hW y).symm
+  have hΦM := finSubsetsIn_mem (M := M.carrier) hW
   intro C hC
   rw [hΦ, h1]
-  let Φ := b3FinSubsetsIn M.carrier (aleph1In M.carrier)
+  let Φ := finSubsetsIn M.carrier (aleph1In M.carrier)
   let Z := ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega Φ)
   have hZ : Z ∈ M.carrier := prod_mem hW (prod_mem hw hΦM)
   have hWc : IsCardinalIn M.carrier (aleph1In M.carrier) := isCardinalIn_aleph1In
@@ -153,7 +153,7 @@ theorem splittingDiamondIn_iteration (hG : IsGeneric (full S) G) (hAll : AllPic 
   have hZi : HasInjectionIn M.carrier Z (aleph1In M.carrier) :=
     hasInjectionIn_prod_of_bounds hW hWc hwW hW (prod_mem hw hΦM) hWW
       (hasInjectionIn_prod_of_bounds hW hWc hwW hw hΦM (hasInjectionIn_of_subset hw hwW)
-        (b3_hasInjectionIn_finSubsetsIn hW hW hWc hwW hWW))
+        (hasInjectionIn_finSubsetsIn hW hW hWc hwW hWW))
   obtain ⟨α, hα, hCα⟩ := exists_stage_of_small hG hAll hCH hZ hZi
     (inter_mem hC (hsub hZ)) (fun _ h ↦ (ZFSet.mem_inter.mp h).2)
   obtain ⟨e, he, hei, heα⟩ := exists_late_coordinates hα

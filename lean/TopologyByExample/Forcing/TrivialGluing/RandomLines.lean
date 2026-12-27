@@ -46,7 +46,7 @@ variable (M : Set ZFSet.{u}) [TransitiveModel M]
 private noncomputable def pairs : ZFSet.{u} := ZFSet.prod ZFSet.omega ZFSet.omega
 
 /-- The finite sets of finite binary sequences. -/
-private noncomputable def finSets : ZFSet.{u} := b3FinSubsetsIn M rndBinSeqs
+private noncomputable def finSets : ZFSet.{u} := finSubsetsIn M rndBinSeqs
 
 /-- The set of all `(a, (b, (a', b')))` such that the product of `a'` and `b` cannot be mapped into
 the product of `a` and `b'`. -/
@@ -74,7 +74,7 @@ variable {M}
 
 private theorem pairs_mem : pairs.{u} ∈ M := prod_mem omega_mem omega_mem
 
-private theorem finSets_mem : finSets M ∈ M := b3FinSubsetsIn_mem rndBinSeqs_mem
+private theorem finSets_mem : finSets M ∈ M := finSubsetsIn_mem rndBinSeqs_mem
 
 private theorem definable_prod : Definable3 M (fun X a b ↦ X = ZFSet.prod a b) :=
   (DefTerm.prod (.var 0) (.var 1)).graph.of_iff fun _ _ ↦ Iff.rfl
@@ -132,7 +132,7 @@ private theorem mem_levelSet {a b n : ℕ} {F : ZFSet.{u}} : ZFSet.pair (ZFSet.p
   have hiff (hF : F ∈ finSets M) (hd : ∀ s ∈ F, dom s = zfNat n) :
       HasInjectionIn M (ZFSet.prod (zfNat a) (lvl rndBinSeqs (zfNat n)))
         (ZFSet.prod (zfNat b) F) ↔ a * 2 ^ n ≤ b * (rndLevelSet F n).card := by
-    obtain ⟨hFM, hFB, -⟩ := (mem_b3FinSubsetsIn rndBinSeqs_mem).mp hF
+    obtain ⟨hFM, hFB, -⟩ := (mem_finSubsetsIn rndBinSeqs_mem).mp hF
     have he : lvl F (zfNat n) = F := by
       ext s
       exact ZFSet.mem_sep.trans ⟨And.left, fun h ↦ ⟨h, hd s h⟩⟩
@@ -151,7 +151,7 @@ private theorem mem_levelSet {a b n : ℕ} {F : ZFSet.{u}} : ZFSet.pair (ZFSet.p
     exact ⟨hF, hd, (hiff hF hd).mp h⟩
   · rintro ⟨hF, hd, h⟩
     have ho := zfNat_mem_omega.{u}
-    have hFM := ((mem_b3FinSubsetsIn rndBinSeqs_mem).mp hF).1
+    have hFM := ((mem_finSubsetsIn rndBinSeqs_mem).mp hF).1
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ho a, ho b⟩,
       ZFSet.pair_mem_prod.mpr ⟨ho n, hF⟩⟩, _, ho a, _, ho b, _, ho n, F, hF, rfl, hd, _, hL, _,
         prod_mem (hn a) hL, _, prod_mem (hn b) hFM, rfl, rfl, rfl, (hiff hF hd).mpr h⟩
@@ -178,8 +178,8 @@ private theorem le_rndMeas_iff_levels {T : ZFSet.{u}} (hT : T ⊆ rndBinSeqs) {a
     obtain ⟨A, hA, hAs⟩ := finite_mem (V := M) hfin fun s hs ↦
       TransitiveModel.trans rndBinSeqs_mem (hsub hs)
     obtain rfl : A = lvl T (zfNat n) := ZFSet.ext hAs
-    have hF : lvl T (zfNat n) ∈ finSets M := (mem_b3FinSubsetsIn rndBinSeqs_mem).mpr
-      ⟨hA, hsub, PartitionPromise.isFiniteIn_of_finite hA hfin⟩
+    have hF : lvl T (zfNat n) ∈ finSets M := (mem_finSubsetsIn rndBinSeqs_mem).mpr
+      ⟨hA, hsub, isFiniteIn_of_finite hA hfin⟩
     refine ⟨_, hF, mem_levelSet.mpr ⟨hF, fun s hs ↦ (ZFSet.mem_sep.mp hs).2, (h n).trans ?_⟩,
       fun s hs ↦ (ZFSet.mem_sep.mp hs).1⟩
     refine Nat.mul_le_mul_left _ (Finset.card_le_card fun v hv ↦ ?_)

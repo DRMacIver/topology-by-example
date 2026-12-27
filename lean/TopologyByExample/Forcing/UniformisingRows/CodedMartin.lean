@@ -88,7 +88,7 @@ theorem isSigmaCentredIn_of_countable (Q : ForcingPoset V) (hQ : IsCountableIn V
     nsvIsSigmaCentredIn V Q := by
   obtain ⟨f, hf, hff, hfi⟩ := hQ
   refine ⟨f, hf, hff, fun n hn F hF hFn ↦ ?_⟩
-  have hFP := ((mem_nsvFinSubsetsIn Q.P_mem).mp hF).2.1
+  have hFP := ((mem_finSubsetsIn Q.P_mem).mp hF).2.1
   by_cases h : ∃ p, p ∈ F
   · obtain ⟨p, hp⟩ := h
     refine ⟨p, hFP hp, fun q hq ↦ ?_⟩
@@ -153,12 +153,12 @@ theorem CodedMartin.not_existsBinarySouslinTreeIn (h : CodedMartin V N I s) (hs 
     (hIc : IsCountableIn N I) : ¬ ExistsBinarySouslinTreeIn N := by
   rintro ⟨T, hT, hST⟩
   have h1 := aleph1In_mem (M := N)
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
-    b3SouslinTreePoset_le_iff hT hST
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hT hST
   have hR : Definable2 N (fun α t ↦ α ∈ dom t) :=
     ((PureDelta0.mem_dom 0 1).toDefinable2 (M := N) [] (by simp)).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := h.exists_filter (Q := b3SouslinTreePoset T hT hST)
-    (souslinTree_empty_and_inj hT hST).2 (b3SouslinTreePoset_hasCCC T hT hST)
+  obtain ⟨H, hH, hHP, -, -, hHd, hHm⟩ := h.exists_filter (Q := souslinTreePoset T hT hST)
+    (souslinTree_empty_and_inj hT hST).2 (souslinTreePoset_hasCCC T hT hST)
     (.inr ⟨hs, souslinTree_settling hT hST hI hIc⟩) h1 (hasInjectionIn_of_subset h1 fun _ h ↦ h)
     hR fun α hα t ht ↦ by
       have hα1 := isLimitOrdinal_aleph1In.2.2 α hα
@@ -186,7 +186,7 @@ private theorem isSigmaCentredIn_sepPoset {X : ZFSet.{u}} (hX : X ∈ V) :
   have hB := sepB_mem hX
   have hP := sepP_mem hX
   obtain ⟨k, hk, hki⟩ : IsCountableIn V (sepA V) :=
-    b3_hasInjectionIn_finSubsetsIn hWS hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+    hasInjectionIn_finSubsetsIn hWS hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (isCountableIn_prod hω rndBinSeqs_mem isCountableIn_omega isCountableIn_rndBinSeqs)
   let C (p n : ZFSet.{u}) := ∃ a ∈ sepA V, ∃ E ∈ sepB V X, p = ZFSet.pair a E ∧ ZFSet.pair a n ∈ k
   have hC : Definable2 V C := ((PureDelta0.bex 2 (PureDelta0.bex 4 ((PureDelta0.isPair 1 0 2).and
@@ -210,8 +210,7 @@ private theorem isSigmaCentredIn_sepPoset {X : ZFSet.{u}} (hX : X ∈ V) :
   · obtain ⟨a, ha, E, -, rfl, -⟩ := exists_of_mem_sepP hp
     obtain ⟨m, hm, hu⟩ := hki.1.2 a ha
     exact ⟨m, (hCm hp).mpr hm, fun m' hm' ↦ hu m' ((hCm hp).mp hm')⟩
-  · rw [nsvFinSubsetsIn_eq (sepPoset V X hX).P_mem, mem_finSubsetsIn_iff
-      (sepPoset V X hX).P_mem] at hF
+  · rw [mem_finSubsetsIn_iff (sepPoset V X hX).P_mem] at hF
     obtain ⟨hFP, hFf⟩ := hF
     by_cases hne : ∃ p, p ∈ F
     · obtain ⟨p, hp⟩ := hne
@@ -301,10 +300,10 @@ theorem CodedMartin.isQSetIn (h : CodedMartin V N I s) {X : ZFSet.{u}} (hX : X �
         obtain ⟨a, ha, E, hE, rfl, -⟩ := exists_of_mem_sepP hz
         exact ZFSet.pair_mem_prod.mpr ⟨ha, hE⟩)
       (hasInjectionIn_prod_of_bounds h1 h1c hω1 sepA_mem (sepB_mem hX)
-        (b3_hasInjectionIn_finSubsetsIn (prod_mem hωV rndBinSeqs_mem) h1 h1c hω1
+        (hasInjectionIn_finSubsetsIn (prod_mem hωV rndBinSeqs_mem) h1 h1c hω1
           (hasInjectionIn_prod_of_bounds h1 h1c hω1 hωV rndBinSeqs_mem hω1i
             (hasInjectionIn_trans rndBinSeqs_mem hωV h1 isCountableIn_rndBinSeqs hω1i)))
-        (b3_hasInjectionIn_finSubsetsIn (prod_mem hωV hX) h1 h1c hω1
+        (hasInjectionIn_finSubsetsIn (prod_mem hωV hX) h1 h1c hω1
           (hasInjectionIn_prod_of_bounds h1 h1c hω1 hωV hX hω1i hX1)))
   have hWX1 := (hasInjectionIn_prod_of_bounds h1 h1c hω1 hωV hX hω1i hX1).in_larger_model h.subset
   have hJP := prod_mem (prod_mem hω hXN) (sepP_mem hY)

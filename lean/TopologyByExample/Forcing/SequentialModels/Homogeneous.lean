@@ -84,8 +84,8 @@ variable (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
 /-- **Homogeneity.** For each generic branch and each node there is a generic branch through the
 node whose extension is contained in that of the given branch. -/
 theorem ClosedUnderMerging.exists_branch (hm : ClosedUnderMerging N.carrier S)
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) {s : ZFSet.{u}} (hs : s ∈ S) :
-    ∃ (b : Set ZFSet.{u}) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b), s ∈ b ∧
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) {s : ZFSet.{u}} (hs : s ∈ S) :
+    ∃ (b : Set ZFSet.{u}) (hb : IsGeneric (souslinTreePoset S hS hT) b), s ∈ b ∧
       (N.extend _ hb).carrier ⊆ (N.extend _ hG).carrier := by
   have hb := isBranch_of_isGeneric hS hT hG
   have ho := isOrdinal_aleph1In (M := N.carrier)
@@ -148,8 +148,8 @@ theorem ClosedUnderMerging.exists_branch (hm : ClosedUnderMerging N.carrier S)
         exacts [⟨u', hu', h, fun _ h ↦ h⟩, ⟨u, hu, fun _ h ↦ h, h⟩]
       obtain ⟨w', hw', hww, hd⟩ := hlong hw
       obtain ⟨z, hz, -, -, -, hzQ⟩ := hchange (hb.subset _ hw') hd
-      have hle := @b3SouslinTreePoset_le_iff N.carrier _ S hS hT
-      exact b3_souslin_compat_comparable hS hT ⟨z, hz,
+      have hle := @souslinTreePoset_le_iff N.carrier _ S hS hT
+      exact souslin_compat_comparable hS hT ⟨z, hz,
         hle.mpr ⟨hz, hv, hzQ v hv (hmono (huw.trans hww) h)⟩,
         hle.mpr ⟨hz, hv', hzQ v' hv' (hmono (huw'.trans hww) h')⟩⟩
     · obtain ⟨u, hu, hαu⟩ := hb.cofinal α hα
@@ -161,15 +161,15 @@ theorem ClosedUnderMerging.exists_branch (hm : ClosedUnderMerging N.carrier S)
   refine ⟨b, hbG, ⟨hs, _, hG.one_mem, fun p hp ↦ .inl hp⟩, ?_⟩
   -- The new branch belongs to the extension by the old one.
   have hsub : N.carrier ⊆ (N.extend _ hG).carrier :=
-    subset_genericExtension (b3SouslinTreePoset S hS hT) hG.one_mem
-  have hg : genericSet (b3SouslinTreePoset S hS hT) G ∈ (N.extend _ hG).carrier :=
+    subset_genericExtension (souslinTreePoset S hS hT) hG.one_mem
+  have hg : genericSet (souslinTreePoset S hS hT) G ∈ (N.extend _ hG).carrier :=
     genericSet_mem_genericExtension _ hG.toIsFilter
   have hsM := hsub hsN
   have h2M := hsub h2
   have hdM := dom_mem hsM
-  let c := ZFSet.sep (fun v ↦ ∃ u ∈ genericSet (b3SouslinTreePoset S hS hT) G, Q u v) S
+  let c := ZFSet.sep (fun v ↦ ∃ u ∈ genericSet (souslinTreePoset S hS hT) G, Q u v) S
   have hc : c ∈ (N.extend _ hG).carrier := sep_mem_of_definable (by zfdef) (hsub hS)
-  have he : genericSet (b3SouslinTreePoset S hS hT) b = c := by
+  have he : genericSet (souslinTreePoset S hS hT) b = c := by
     ext v
     rw [mem_genericSet hbG.subset, ZFSet.mem_sep]
     exact and_congr_right fun _ ↦ exists_congr fun u ↦ and_congr_left fun _ ↦

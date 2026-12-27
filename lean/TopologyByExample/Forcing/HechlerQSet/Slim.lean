@@ -187,9 +187,9 @@ theorem slim_full : Slim N (aleph1In N) (ZFSet.prod (aleph1In N) (aleph1In N)) :
 /-- A Souslin tree has countable traces. -/
 theorem hasCountableTraces_souslinTree {T : ZFSet.{u}} (hT : T ∈ N)
     (hST : IsBinarySouslinTreeIn N T) :
-    HasCountableTraces N (b3SouslinTreePoset T hT hST) := by
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
-    b3SouslinTreePoset_le_iff hT hST
+    HasCountableTraces N (souslinTreePoset T hT hST) := by
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hT hST
   have ho := isOrdinal_aleph1In (M := N)
   intro A hA hAT hAc
   replace hAT : A ⊆ T := hAT
@@ -326,8 +326,8 @@ theorem not_existsBinarySouslinTreeIn {s : Prop} (hs : s)
   rintro ⟨T, hT, hST⟩
   let N := (M.extend _ hG).carrier
   have h1 := aleph1In_mem (M := N)
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
-    b3SouslinTreePoset_le_iff hT hST
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hT hST
   -- the family of the sets of nodes above a level
   have hR : Definable2 N (fun α A ↦ ∀ t ∈ T, t ∈ A ↔ α ∈ dom t) :=
     ((PureDelta0.ball 2 ((PureDelta0.mem 0 2).iff (PureDelta0.mem_dom 1 0))).toDefinable2
@@ -339,7 +339,7 @@ theorem not_existsBinarySouslinTreeIn {s : Prop} (hs : s)
   have hgi := isFunction_of_isFunc hgf
   have hinj : HasInjectionIn N T (aleph1In N) := (souslinTree_empty_and_inj hT hST).2
   obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := exists_filter hb hbf hs hhit hG
-    (Q := b3SouslinTreePoset T hT hST) hinj (b3SouslinTreePoset_hasCCC T hT hST)
+    (Q := souslinTreePoset T hT hST) hinj (souslinTreePoset_hasCCC T hT hST)
     (hasCountableTraces_souslinTree hT hST) (ran_mem hg) (hasInjectionIn_ran_of_func h1 hg hgf)
     fun D hD t ht ↦ by
       obtain ⟨α, hα⟩ := mem_ran.mp hD

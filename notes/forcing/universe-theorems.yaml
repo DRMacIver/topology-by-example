@@ -464,7 +464,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_power_not_grouping, profile: realised_random_martin_power, also: '~MG'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_not_grouping, profile: realised_random_keeping, also: 'C2, ~MG'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_power_not_grouping, profile: realised_random_keeping_power, also: '~MG'}
-- {theorem: TopologyByExample.Forcing.SplittingCompacta.exists_ctm_model3_splitting, profile: '3', also: 'LS'}
+- {theorem: TopologyByExample.Forcing.SplittingCompacta.exists_ctm_cohen_alephOmega_splitting, profile: '3', also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noPartition_slalom, profile: realised_noPartition, also: 'C2, SP, BL'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noPartition_power_slalom, profile: realised_noPartition_power, also: 'C2, SP, BL'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noPartition_noTree_slalom, profile: realised_noPartition_noTree, also: 'C2, SP, BL'}
@@ -509,11 +509,11 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_separation, profile: 'realised_random_bounding', also: 'C2, LS, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_separation, profile: 'realised_all_large', also: 'C2, MG, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_noTree_separation, profile: 'realised_all_large_noTree', also: 'C2, MG, GK, SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_model2_cohen_splittingColumns, profile: '2', also: 'SC'}
-- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_model3_cohen_splittingColumns, profile: '3', also: 'SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_cohen_aleph2_splittingColumns, profile: '2', also: 'SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_cohen_alephOmega_splittingColumns, profile: '3', also: 'SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_cohen_splittingColumns, profile: 'realised_cohen', also: 'SC'}
-- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_model13_miller_splittingColumns, profile: '13', also: 'BL, SC'}
-- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_modelB_sacks_splittingColumns, profile: 'B', also: 'SP, BL, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_miller_splittingColumns, profile: '13', also: 'BL, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_sacks_splittingColumns, profile: 'B', also: 'SP, BL, SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_miller_splittingColumns, profile: 'realised_miller', also: 'C2, BL, SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_miller_noTree_splittingColumns, profile: 'realised_miller_noTree', also: 'C2, BL, SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_sacks_splittingColumns, profile: 'realised_sacks', also: 'C2, SP, BL, SC'}
@@ -637,7 +637,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profile: realised_filterMiller_noTree, also: 'C2, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profile: realised_filterMiller_noTree_power, also: 'C2, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_martinAxiom_smallSplitting, profile: realised_martinAxiom, also: '~C2, SL'}
-- {theorem: TopologyByExample.Forcing.exists_ctm_model10_splitting_power, profile: realised_martinAxiom, also: '~C2, SL, S2, P2'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_martin_splitting_power, profile: realised_martinAxiom, also: '~C2, SL, S2, P2'}
 - {theorem: TopologyByExample.Forcing.PaddedMartin.exists_ctm_martin_towerFamily_dominating, profile: realised_martinAxiom, also: '~C2, P2, TF, D2'}
 - {theorem: TopologyByExample.Forcing.Tall.exists_martin_columns, profile: realised_martinAxiom, also: '~C2, P2, S2, SC, RC'}
 - {theorem: TopologyByExample.Forcing.Tall.exists_martin_columns_nsv, profile: realised_martinAxiom, also: '~C2, P2, S2, SC, RC, NS'}
@@ -686,7 +686,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_narrow_noTree_compactDenseSystem, profile: realised_noSouslin_narrow, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.realised_narrow_noTree_compactDenseSystem, profile: realised_narrow_noTree_power, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.Capturing.realised_miller_largePower_fanGuessing, profile: realised_miller_power, also: 'C2, BL, ~SC, DP, FG'}
-- {theorem: TopologyByExample.Forcing.Capturing.exists_ctm_model13_miller_fanGuessing, profile: realised_miller, also: 'C2, MR, MG, MB, BL, SC, DP, FG'}
+- {theorem: TopologyByExample.Forcing.Capturing.exists_ctm_miller_fanGuessing, profile: realised_miller, also: 'C2, MR, MG, MB, BL, SC, DP, FG'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_partition_uniformity_localization, profile: realised_random, also: 'C2, LB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_partition_uniformity_localization, profile: realised_random_power, also: 'C2, LB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_partition_uniformity_noTree_localization, profile: realised_partition_uniformity_noTree, also: 'C2, LB'}

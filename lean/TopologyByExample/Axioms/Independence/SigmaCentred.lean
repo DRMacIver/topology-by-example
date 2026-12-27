@@ -223,9 +223,9 @@ def martinAxiomSigmaCentredIndependentOfZFC :
   sentence := martinAxiomSigmaCentredSentence
   isSentence := isSentence_martinAxiomSigmaCentredSentence
   faithful := satisfies_martinAxiomSigmaCentredSentence_univ_iff
-  model := let ⟨M, _, _, h, _⟩ := exists_ctm_model1_batch2_axioms.{0}
+  model := let ⟨M, _, _, h, _⟩ := exists_ctm_ch_centredMartin.{0}
     ⟨M, satisfies_martinAxiomSigmaCentredSentence_iff.mpr h⟩
-  model_not := let ⟨M, _, _, h, _⟩ := exists_ctm_model2_batch2_axioms.{0}
+  model_not := let ⟨M, _, _, h, _⟩ := exists_ctm_cohen_centredMartin.{0}
     ⟨M, fun hsat => h (satisfies_martinAxiomSigmaCentredSentence_iff.mp hsat)⟩
 
 /-! ### Faithfulness and independence of `ExistsSigmaCentredNSVTower` -/
@@ -240,8 +240,8 @@ theorem nsvIsSigmaCentredIn_univ_iff {poset : ForcingPoset (Set.univ : Set ZFSet
     refine ⟨Set.range fiber, Set.countable_range fiber, ?_, ?_⟩
     · rintro _ ⟨n, rfl⟩ F hF
       let F_zf : ZFSet.{0} := ZFSet.range fun x : F => x.val.val
-      have hF_mem : F_zf ∈ nsvFinSubsetsIn (Set.univ : Set ZFSet.{0}) poset.P := by
-        refine (mem_nsvFinSubsetsIn (Set.mem_univ _)).mpr ⟨Set.mem_univ _, ?_, ?_⟩
+      have hF_mem : F_zf ∈ finSubsetsIn (Set.univ : Set ZFSet.{0}) poset.P := by
+        refine (mem_finSubsetsIn (Set.mem_univ _)).mpr ⟨Set.mem_univ _, ?_, ?_⟩
         · intro x hx
           obtain ⟨⟨p, _⟩, rfl⟩ := ZFSet.mem_range.mp hx
           exact p.property
@@ -287,7 +287,7 @@ theorem nsvIsSigmaCentredIn_univ_iff {poset : ForcingPoset (Set.univ : Set ZFSet
     refine ⟨f, Set.mem_univ _, isFunc_funGraph fun p => zfNat_mem_omega (pick p),
       fun wn hwn F hFmem hFfib => ?_⟩
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hwn
-    obtain ⟨-, hFsub, hFfin⟩ := (mem_nsvFinSubsetsIn (Set.mem_univ _)).mp hFmem
+    obtain ⟨-, hFsub, hFfin⟩ := (mem_finSubsetsIn (Set.mem_univ _)).mp hFmem
     rw [isFiniteIn_univ_iff] at hFfin
     let S : Set poset.Conditions := {p | p.val ∈ F}
     have hSfin : S.Finite := by
@@ -377,11 +377,11 @@ def existsSigmaCentredNSVTowerIndependentOfZFC :
   isSentence := isSentence_existsSigmaCentredNSVTowerSentence
   faithful := satisfies_existsSigmaCentredNSVTowerSentence_univ_iff
   model := by
-    obtain ⟨M, -, -, -, -, -, hNSVSC⟩ := exists_ctm_model6b_st_ma_sigma_centred_nsv.{0}
+    obtain ⟨M, -, -, -, -, -, hNSVSC⟩ := exists_ctm_st_ma_sigma_centred_nsv.{0}
     exact ⟨M, satisfies_existsSigmaCentredNSVTowerSentence.mpr hNSVSC⟩
   model_not := by
     obtain ⟨M, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hNotNSV⟩ :=
-      exists_ctm_model8_oca_aleph1_ma_aleph1.{0}
+      exists_ctm_oca_aleph1_ma_aleph1.{0}
     exact ⟨M, fun h => hNotNSV (existsSigmaCentredNSVTowerIn_implies_existsNSVTowerIn
       (satisfies_existsSigmaCentredNSVTowerSentence.mp h))⟩
 
@@ -404,25 +404,25 @@ def model6bConsistentWithZFC :
             existsSigmaCentredNSVTowerIndependentOfZFC.toConsistentWithZFC
             (by
               obtain ⟨M, _, _, _, _, hPow, hNSVSC⟩ :=
-                exists_ctm_model6b_st_ma_sigma_centred_nsv.{0}
+                exists_ctm_st_ma_sigma_centred_nsv.{0}
               exact ⟨M, satisfies_powerAleph1EqContinuumSentence_iff.mpr hPow,
                 satisfies_existsSigmaCentredNSVTowerSentence.mpr hNSVSC⟩))
           (by
             obtain ⟨M, _, _, _, hC2, hPow, hNSVSC⟩ :=
-              exists_ctm_model6b_st_ma_sigma_centred_nsv.{0}
+              exists_ctm_st_ma_sigma_centred_nsv.{0}
             exact ⟨M, satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
               satisfies_powerAleph1EqContinuumSentence_iff.mpr hPow,
               satisfies_existsSigmaCentredNSVTowerSentence.mpr hNSVSC⟩))
         (by
           obtain ⟨M, _, _, hNotCH, hC2, hPow, hNSVSC⟩ :=
-            exists_ctm_model6b_st_ma_sigma_centred_nsv.{0}
+            exists_ctm_st_ma_sigma_centred_nsv.{0}
           exact ⟨M, fun h => hNotCH (satisfies_chSentence_iff.mp h),
             satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
             satisfies_powerAleph1EqContinuumSentence_iff.mpr hPow,
             satisfies_existsSigmaCentredNSVTowerSentence.mpr hNSVSC⟩))
       (by
         obtain ⟨M, _, hMASC, hNotCH, hC2, hPow, hNSVSC⟩ :=
-          exists_ctm_model6b_st_ma_sigma_centred_nsv.{0}
+          exists_ctm_st_ma_sigma_centred_nsv.{0}
         exact ⟨M, satisfies_martinAxiomSigmaCentredSentence_iff.mpr hMASC,
           fun h => hNotCH (satisfies_chSentence_iff.mp h),
           satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
@@ -430,7 +430,7 @@ def model6bConsistentWithZFC :
           satisfies_existsSigmaCentredNSVTowerSentence.mpr hNSVSC⟩))
     (by
       obtain ⟨M, hST, hMASC, hNotCH, hC2, hPow, hNSVSC⟩ :=
-        exists_ctm_model6b_st_ma_sigma_centred_nsv.{0}
+        exists_ctm_st_ma_sigma_centred_nsv.{0}
       exact ⟨M, satisfies_existsBinarySouslinTreeSentence_iff.mpr hST,
         satisfies_martinAxiomSigmaCentredSentence_iff.mpr hMASC,
         fun h => hNotCH (satisfies_chSentence_iff.mp h),
@@ -450,16 +450,16 @@ def model7aConsistentWithZFC :
       (chIndependentOfZFC.neg.toConsistentWithZFC.and
         continuumEqAleph2IndependentOfZFC.toConsistentWithZFC
         (by
-          obtain ⟨M, _, _, hNotCH, hC2, _⟩ := exists_ctm_model7a_st_ma_sigma_centred.{0}
+          obtain ⟨M, _, _, hNotCH, hC2, _⟩ := exists_ctm_st_ma_sigma_centred.{0}
           exact ⟨M, fun h => hNotCH (satisfies_chSentence_iff.mp h),
             satisfies_continuumEqAleph2Sentence_iff.mpr hC2⟩))
       (by
-        obtain ⟨M, _, hMASC, hNotCH, hC2, _⟩ := exists_ctm_model7a_st_ma_sigma_centred.{0}
+        obtain ⟨M, _, hMASC, hNotCH, hC2, _⟩ := exists_ctm_st_ma_sigma_centred.{0}
         exact ⟨M, satisfies_martinAxiomSigmaCentredSentence_iff.mpr hMASC,
           fun h => hNotCH (satisfies_chSentence_iff.mp h),
           satisfies_continuumEqAleph2Sentence_iff.mpr hC2⟩))
     (by
-      obtain ⟨M, hST, hMASC, hNotCH, hC2, _⟩ := exists_ctm_model7a_st_ma_sigma_centred.{0}
+      obtain ⟨M, hST, hMASC, hNotCH, hC2, _⟩ := exists_ctm_st_ma_sigma_centred.{0}
       exact ⟨M, satisfies_existsBinarySouslinTreeSentence_iff.mpr hST,
         satisfies_martinAxiomSigmaCentredSentence_iff.mpr hMASC,
         fun h => hNotCH (satisfies_chSentence_iff.mp h),

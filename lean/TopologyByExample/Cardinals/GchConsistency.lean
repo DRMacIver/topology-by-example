@@ -32,9 +32,9 @@ hypotheses in `TopologyByExample.Cardinals`:
 * `existsHigherSouslinTrees123In_univ_iff`:
   `ExistsHigherSouslinTrees123In (Set.univ : Set ZFSet.{0}) ↔ ExistsHigherSouslinTrees123`.
 * `existsBucketD1WitnessIn_univ_iff`:
-  `ExistsBucketD1WitnessIn (Set.univ : Set ZFSet.{0}) ↔ ExistsBucketD1Witness`.
+  `ExistsSmallLindelofBaseIn (Set.univ : Set ZFSet.{0}) ↔ ExistsBucketD1Witness`.
 * `existsBucketD2WitnessIn_univ_iff`:
-  `ExistsBucketD2WitnessIn (Set.univ : Set ZFSet.{0}) ↔ ExistsBucketD2Witness`.
+  `ExistsClosedDiscreteBaseIn (Set.univ : Set ZFSet.{0}) ↔ ExistsBucketD2Witness`.
 * `gchConsistentWithZFC : ConsistentWithZFC GCH.{0}`.
 * `gchAndHigherSouslinTrees123ConsistentWithZFC :
     ConsistentWithZFC (GCH.{0} ∧ ExistsHigherSouslinTrees123)`.
@@ -587,7 +587,7 @@ private theorem cellularity_encode (W : FirstCountableOmegaTwoBase)
 /-- Internal existence of a Bucket D1 witness in `ZFSet.{0}` is equivalent to
 `ExistsBucketD1Witness`. -/
 theorem existsBucketD1WitnessIn_univ_iff :
-    ExistsBucketD1WitnessIn (Set.univ : Set ZFSet.{0}) ↔ ExistsBucketD1Witness := by
+    ExistsSmallLindelofBaseIn (Set.univ : Set ZFSet.{0}) ↔ ExistsBucketD1Witness := by
   let o₂ := (Cardinal.aleph.{0} 2).ord
   constructor
   · rintro ⟨B, -, hBase, hCell, hLind⟩
@@ -649,7 +649,7 @@ theorem existsBucketD1WitnessIn_univ_iff :
 /-- Internal existence of a Bucket D2 witness in `ZFSet.{0}` is equivalent to
 `ExistsBucketD2Witness`. -/
 theorem existsBucketD2WitnessIn_univ_iff :
-    ExistsBucketD2WitnessIn (Set.univ : Set ZFSet.{0}) ↔ ExistsBucketD2Witness := by
+    ExistsClosedDiscreteBaseIn (Set.univ : Set ZFSet.{0}) ↔ ExistsBucketD2Witness := by
   let o₂ := (Cardinal.aleph.{0} 2).ord
   constructor
   · rintro ⟨B, -, hBase, hCell, E, -, hESub, hEInj, hEDisc⟩
@@ -690,40 +690,42 @@ theorem existsBucketD2WitnessIn_univ_iff :
       rw [apply_encodeBucketDBase, toZFSetOrderIso_mem_setEquivSubset_iff] at hyU
       rw [hn β hβE hyU]
 
-/-- The closed sentence `existsBucketD1Sentence`, read in `ZFSet.{0}`, says
+/-- The closed sentence `existsSmallLindelofBaseSentence`, read in `ZFSet.{0}`, says
 `ExistsBucketD1Witness`. -/
 theorem satisfies_existsBucketD1Sentence_univ_iff :
-    Satisfies (Set.univ : Set ZFSet.{0}) existsBucketD1Sentence ↔ ExistsBucketD1Witness :=
-  (satisfies_existsBucketD1Sentence_iff (Set.univ : Set ZFSet.{0})).trans
+    Satisfies (Set.univ : Set ZFSet.{0}) existsSmallLindelofBaseSentence ↔ ExistsBucketD1Witness :=
+  (satisfies_existsSmallLindelofBaseSentence_iff (Set.univ : Set ZFSet.{0})).trans
     existsBucketD1WitnessIn_univ_iff
 
-/-- The closed sentence `existsBucketD2Sentence`, read in `ZFSet.{0}`, says
+/-- The closed sentence `existsClosedDiscreteBaseSentence`, read in `ZFSet.{0}`, says
 `ExistsBucketD2Witness`. -/
 theorem satisfies_existsBucketD2Sentence_univ_iff :
-    Satisfies (Set.univ : Set ZFSet.{0}) existsBucketD2Sentence ↔ ExistsBucketD2Witness :=
-  (satisfies_existsBucketD2Sentence_iff (Set.univ : Set ZFSet.{0})).trans
+    Satisfies (Set.univ : Set ZFSet.{0}) existsClosedDiscreteBaseSentence ↔ ExistsBucketD2Witness :=
+  (satisfies_existsClosedDiscreteBaseSentence_iff (Set.univ : Set ZFSet.{0})).trans
     existsBucketD2WitnessIn_univ_iff
 
-/-- **Bucket D Relative Consistency Certificate:** the conjunction
-`gchSentence ∧ (existsBucketD1Sentence ∧ existsBucketD2Sentence)`, which in `ZFSet.{0}` says
-`GCH.{0} ∧ ExistsBucketD1Witness ∧ ExistsBucketD2Witness`, holds in a countable transitive model
-of ZFC. -/
+/-- **Bucket D Relative Consistency Certificate:** the conjunction `gchSentence ∧
+(existsSmallLindelofBaseSentence ∧ existsClosedDiscreteBaseSentence)`, which in `ZFSet.{0}` says
+`GCH.{0} ∧ ExistsBucketD1Witness ∧ ExistsBucketD2Witness`, holds in a countable transitive model of
+ZFC. -/
 def gchAndBucketDWitnessesConsistentWithZFC :
     ConsistentWithZFC (GCH.{0} ∧ ExistsBucketD1Witness ∧ ExistsBucketD2Witness) where
-  sentence := gchSentence.and (existsBucketD1Sentence.and existsBucketD2Sentence)
+  sentence := gchSentence.and (existsSmallLindelofBaseSentence.and existsClosedDiscreteBaseSentence)
   isSentence := by
     change max gchSentence.freeBound
-      (max existsBucketD1Sentence.freeBound existsBucketD2Sentence.freeBound) = 0
+      (max existsSmallLindelofBaseSentence.freeBound existsClosedDiscreteBaseSentence.freeBound) = 0
     rw [show gchSentence.freeBound = 0 from isSentence_gchSentence,
-      show existsBucketD1Sentence.freeBound = 0 from isSentence_existsBucketD1Sentence,
-      show existsBucketD2Sentence.freeBound = 0 from isSentence_existsBucketD2Sentence]
+      show existsSmallLindelofBaseSentence.freeBound = 0 from
+        isSentence_existsSmallLindelofBaseSentence,
+      show existsClosedDiscreteBaseSentence.freeBound = 0 from
+        isSentence_existsClosedDiscreteBaseSentence]
     rfl
   faithful := by
     simp only [Satisfies, Realize]
     exact and_congr satisfies_gchSentence_univ_iff
       (and_congr satisfies_existsBucketD1Sentence_univ_iff
         satisfies_existsBucketD2Sentence_univ_iff)
-  model := exists_ctm_satisfies_gch_and_bucketD.{0}
+  model := exists_ctm_satisfies_gch_and_leftSepBase.{0}
 
 /-! ### Axiom Verification -/
 

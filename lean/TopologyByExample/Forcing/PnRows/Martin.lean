@@ -60,13 +60,13 @@ private theorem exists_largest {b : ZFSet.{u}} (hb : b ⊆ aleph1In N) (hf : {x 
   · exact .inr h'
   · exact ((h x hx).not_gt (ZFSet.rank_lt_of_mem h')).elim
 
-private theorem finPart {c : ZFSet.{u}} (hc : c ∈ b3FinSubsetsIn N (aleph1In N)) :
+private theorem finPart {c : ZFSet.{u}} (hc : c ∈ finSubsetsIn N (aleph1In N)) :
     FinPart N (aleph1In N) ZFSet.omega c :=
-  (finPart_iff (trans (b3FinSubsetsIn_mem aleph1In_mem) hc)).mpr hc
+  (finPart_iff (trans (finSubsetsIn_mem aleph1In_mem) hc)).mpr hc
 
 /-- In an uncountable family of good sets there are two whose union is good. -/
 private theorem exists_good_union {S : ZFSet.{u}} (h : IsCoveredNodes N (aleph1In N) ZFSet.omega S)
-    {𝒜 : ZFSet.{u}} (h𝒜 : 𝒜 ∈ N) (hs : 𝒜 ⊆ b3FinSubsetsIn N (aleph1In N))
+    {𝒜 : ZFSet.{u}} (h𝒜 : 𝒜 ∈ N) (hs : 𝒜 ⊆ finSubsetsIn N (aleph1In N))
     (hg : ∀ F ∈ 𝒜, GoodSet (aleph1In N) S F) (hu : ¬ IsCountableIn N 𝒜) :
     ∃ F ∈ 𝒜, ∃ G ∈ 𝒜, F ≠ G ∧ GoodSet (aleph1In N) S (F ∪ G) := by
   have hO := aleph1In_mem (M := N)
@@ -104,7 +104,7 @@ private theorem exists_good_union {S : ZFSet.{u}} (h : IsCoveredNodes N (aleph1I
 private theorem not_homogeneous {S X : ZFSet.{u}}
     (h : IsCoveredNodes N (aleph1In N) ZFSet.omega S) (hX : X ∈ N) (hXs : X ⊆ aleph1In N)
     (hXu : ¬ IsCountableIn N X)
-    (hg : ∀ F ∈ b3FinSubsetsIn N (aleph1In N), F ⊆ X → GoodSet (aleph1In N) S F) : False := by
+    (hg : ∀ F ∈ finSubsetsIn N (aleph1In N), F ⊆ X → GoodSet (aleph1In N) S F) : False := by
   have hO := aleph1In_mem (M := N)
   let Z := ZFSet.pairSep (fun ξ x ↦ x = ξ) (aleph1In N) (aleph1In N)
   have hZ : Z ∈ N := pairSep_mem (((PureDelta0.eq.{u} 1 0).toDefinable2 (M := N) []
@@ -113,10 +113,10 @@ private theorem not_homogeneous {S X : ZFSet.{u}}
     pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hξ, h ▸ hξ, h⟩⟩
   obtain ⟨ξ, hξ, b, hbN, hbf, hbξ, hcov, hzero⟩ := h.covered X hX ∅ (empty_mem N) Z hZ
     (fun _ h ↦ hXs h) (unbounded_of_uncountable_aleph1 hX hXs hXu) fun ξ hξ ↦ by
-      have hc : ({ξ} : ZFSet.{u}) ∈ b3FinSubsetsIn N (aleph1In N) :=
+      have hc : ({ξ} : ZFSet.{u}) ∈ finSubsetsIn N (aleph1In N) :=
         (mem_finSubsetsIn_iff hO).mpr ⟨fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hXs hξ,
           (Set.finite_singleton ξ).subset fun x hx ↦ ZFSet.mem_singleton.mp hx⟩
-      exact ⟨_, trans (b3FinSubsetsIn_mem hO) hc, finPart hc, fun x _ hx ↦
+      exact ⟨_, trans (finSubsetsIn_mem hO) hc, finPart hc, fun x _ hx ↦
         ZFSet.mem_singleton.mpr (hx.elim (fun h ↦ (ZFSet.notMem_empty _ h).elim)
           (hZm (hXs hξ)).mp)⟩
   have hb := (finPart_iff hbN).mp hbf

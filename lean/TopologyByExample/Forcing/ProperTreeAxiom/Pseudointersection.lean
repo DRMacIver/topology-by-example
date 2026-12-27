@@ -90,7 +90,7 @@ theorem CoherentTree.MartinAxiomFor.exists_pseudointersection {T' : ForcingPoset
           ⟨fun m hm ↦ ZFSet.mem_insert_of_mem _ hm, fun _ h ↦ h, fun m hm hm' α hα ↦
             (ZFSet.mem_insert_iff.mp hm).elim (fun h ↦ h ▸ hnT α hα) fun h ↦ (hm' h).elim⟩⟩
   obtain ⟨H, hHM, hHs, -, -, hHd, hHm⟩ :=
-    hMA poset (b3_prod_hasCCC_of_sigmaCentred poset T' hSC hT') hPInj _
+    hMA poset (prod_hasCCC_of_sigmaCentred poset T' hSC hT') hPInj _
       (union_mem h𝒟₁M h𝒟₂M) (hasInjectionIn_union_aleph1 h𝒟₁M h𝒟₂M hInj1 hInj2) hdense
   let S := ZFSet.sep (fun n ↦ ∃ p ∈ H, ∃ s ∈ finSubsetsIn M ZFSet.omega,
       ∃ F ∈ finSubsetsIn M (aleph1In M), p = ZFSet.pair s F ∧ n ∈ s) ZFSet.omega
@@ -116,12 +116,12 @@ end Martin
 for the posets whose product with the tree is ccc. -/
 theorem ProperTreeAxiomIn.martinAxiomFor {N : CTM.{u}} {W : ZFSet.{u}}
     (h : ProperTreeAxiomIn W N.carrier) :
-    MartinAxiomFor N.carrier (b3SouslinTreePoset W h.1 h.2.1) := by
-  have hT := b3SouslinTreePoset_hasCCC W h.1 h.2.1
+    MartinAxiomFor N.carrier (souslinTreePoset W h.1 h.2.1) := by
+  have hT := souslinTreePoset_hasCCC W h.1 h.2.1
   intro Q hQ _
   refine h.hasFiltersIn Q (isProperIn_of_hasCCC Q fun A hA ha ↦ ?_) fun H hH ↦
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q h.1 h.2.1 hQ hH
-  obtain ⟨G, hG, -⟩ := exists_generic N _ (b3SouslinTreePoset W h.1 h.2.1).one_mem_P
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q h.1 h.2.1 hQ hH
+  obtain ⟨G, hG, -⟩ := exists_generic N _ (souslinTreePoset W h.1 h.2.1).one_mem_P
   exact isCountableIn_of_subset_model (N' := (N.extend _ hG).carrier)
     (subset_genericExtension _ hG.one_mem)
     (proper_preserves_aleph1 N _ (isProperIn_of_hasCCC _ hT) hG) hA

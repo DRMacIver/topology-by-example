@@ -36,8 +36,8 @@ variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
 
 private theorem product_insert (hq : q ∈ nsvProdP M B c)
     (hC : C ∈ clubsIn M) (hn : n ∈ ZFSet.omega) (hfresh : ZFSet.pair C n ∉ dom q)
-    {F H : ZFSet.{u}} (hf : F ∈ nsvFinSubsetsIn M (nsvAllTriples M))
-    (hh : H ∈ nsvFinSubsetsIn M (nsvAllTriples M)) (hft : F ⊆ nsvTriplesIn M C)
+    {F H : ZFSet.{u}} (hf : F ∈ finSubsetsIn M (nsvAllTriples M))
+    (hh : H ∈ finSubsetsIn M (nsvAllTriples M)) (hft : F ⊆ nsvTriplesIn M C)
     (hht : H ⊆ nsvTriplesIn M C) (he : F = ∅ ∨ H = ∅) :
     let r := insert (ZFSet.pair (ZFSet.pair C n) (ZFSet.pair F H)) q
     ZFSet.pair r q ∈ nsvProdLe M B c := by
@@ -86,15 +86,15 @@ theorem product_splits (hMN : M ⊆ N) (hB : B ∈ M) (hc : c ∈ N)
   obtain ⟨k, hk, -⟩ := exists_nat_notMem_pair_dom hf C C
   have ht' : t ∈ nsvAllTriples M := (ZFSet.mem_sep.mp ht).1
   have htm := trans nsvAllTriples_mem ht'
-  have hs : insert t ∅ ∈ nsvFinSubsetsIn M (nsvAllTriples M) := by
-    refine (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨insert_mem htm (empty_mem _), ?_,
+  have hs : insert t ∅ ∈ finSubsetsIn M (nsvAllTriples M) := by
+    refine (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨insert_mem htm (empty_mem _), ?_,
       isFiniteIn_insert htm (empty_mem _) isFiniteIn_empty⟩
     intro x hx
     rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
     · exact ht'
     · exact (ZFSet.notMem_empty x hx).elim
-  have he : ∅ ∈ nsvFinSubsetsIn M (nsvAllTriples M) :=
-    (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr
+  have he : ∅ ∈ finSubsetsIn M (nsvAllTriples M) :=
+    (mem_finSubsetsIn nsvAllTriples_mem).mpr
       ⟨empty_mem _, ZFSet.empty_subset _, isFiniteIn_empty⟩
   have hsub : insert t ∅ ⊆ nsvTriplesIn M C := by
     intro x hx

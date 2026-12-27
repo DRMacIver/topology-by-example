@@ -31,7 +31,7 @@ open TransitiveModel _root_.TopologyByExample.Forcing.SplittingColumns CoherentN
 /-- Joint consequences of forcing with a Souslin tree after the narrow iteration. -/
 theorem tree_values (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+    (hG : IsGeneric (souslinTreePoset S hS hT) G)
     (ht : ¬ TowerNumberEqAleph1In M.carrier) (hs : SplitsSmall M.carrier)
     (hc : ContinuumEqAleph3In M.carrier) (hp : PowerAleph2LeContinuumIn M.carrier)
     (h₂ : SplittingNumberLeAleph2In M.carrier)
@@ -47,7 +47,7 @@ theorem tree_values (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
       ContinuumEqAleph3In (M.extend _ hG).carrier ∧
       PowerAleph2LeContinuumIn (M.extend _ hG).carrier ∧
       SplitsSmall (M.extend _ hG).carrier := by
-  have hcc := b3SouslinTreePoset_hasCCC S hS hT
+  have hcc := souslinTreePoset_hasCCC S hS hT
   have h1 := aleph1In_mem (M := M.carrier)
   have h3 := aleph3In_mem (M := M.carrier)
   have hw := omega_mem (M := M.carrier)

@@ -56,7 +56,7 @@ private theorem exists_heights (Z : Heights V K ζ) (hN : N ∈ V) (hNω : N ⊆
 
 /-- The indices of a promise in the submodel belong to the submodel. -/
 theorem promise_indices (hX : X ∈ V) (hK : Model V θ K) (hf : f ∈ proms V X U A) (hfK : f ∈ K) :
-    ∃ w ∈ b3FinSubsetsIn V X, w ⊆ K ∧ BoxesOn V X U A w f := by
+    ∃ w ∈ finSubsetsIn V X, w ⊆ K ∧ BoxesOn V X U A w f := by
   obtain ⟨-, hfs, ⟨w, hw, hfw⟩, hfo⟩ := (mem_proms hX).mp hf
   refine ⟨w, hw, ?_, hfw⟩
   obtain ⟨z, -, b, -, hzb, -⟩ := hfo ∅ (omega_subset_aleph1In ZFSet.omega_zero)
@@ -86,7 +86,7 @@ private theorem limits_closed :
 
 /-- Late limits belong to uncountably many boxes of a promise in the submodel. -/
 private theorem often_limit (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK : A ∈ K)
-    (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X) (hw : w ∈ b3FinSubsetsIn V X)
+    (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X) (hw : w ∈ finSubsetsIn V X)
     (hwK : w ⊆ K) (hwv : w ⊆ v) (hf : f ∈ proms V X U A) (hfK : f ∈ K)
     (hfw : BoxesOn V X U A w f) (ht : t ∈ tuples V X v) (h : Limit V X U A ζ v W t) :
     Often V X (Within V X U t ∅) f := by
@@ -128,7 +128,7 @@ private theorem often_limit (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) 
 /-- Suppose that all limits in the box `p` belong to `o`, and that the closures of the boxes `β k`
 are contained in `p` and in boxes of the track. Then almost all of these closures are contained
 in `o` at the limit numbers. -/
-private theorem eventually_inside (Z : Heights V K ζ) (hv : v ∈ b3FinSubsetsIn V X)
+private theorem eventually_inside (Z : Heights V K ζ) (hv : v ∈ finSubsetsIn V X)
     (hN : N ∈ V) (hNi : IsInfiniteSubOmega N) (hβV : β ∈ V)
     (hβ : ZFSet.IsFunc N (tuples V X v) β) (hυ : ZFSet.IsFunc N (aleph1In V) υ)
     {q : ZFSet.{u}} (hq : q ∈ tuples V X v) (hp : p ∈ tuples V X v) (hqp : Inside V X U A q ∅ p)
@@ -270,7 +270,7 @@ theorem exists_keep (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK : A
   obtain ⟨v₀, hv₀, hv₀K, W₀, hW₀, hW₀t, hTm⟩ := hT
   obtain ⟨w, hw, hwK, hfw⟩ := promise_indices hX hK hf hfK
   have hfV := hK.trans hfK
-  have hv : v₀ ∪ w ∈ b3FinSubsetsIn V X := by
+  have hv : v₀ ∪ w ∈ finSubsetsIn V X := by
     obtain ⟨h7, h8⟩ := (mem_finSubsetsIn_iff hX).mp hv₀
     obtain ⟨h9, h10⟩ := (mem_finSubsetsIn_iff hX).mp hw
     exact (mem_finSubsetsIn_iff hX).mpr ⟨fun x hx ↦ (ZFSet.mem_union.mp hx).elim (h7 ·) (h9 ·),
@@ -409,7 +409,7 @@ theorem exists_apart (hK : Model V θ K) (hXK : X ∈ K) (hUK : U ∈ K) (hAK : 
   have hX := S.index_mem
   have hKV := hK.elem.1
   obtain ⟨v₀, hv₀, hv₀K, W₀, hW₀, hW₀t, hTm⟩ := hT
-  have hv : insert i v₀ ∈ b3FinSubsetsIn V X := by
+  have hv : insert i v₀ ∈ finSubsetsIn V X := by
     obtain ⟨h7, h8⟩ := (mem_finSubsetsIn_iff hX).mp hv₀
     refine (mem_finSubsetsIn_iff hX).mpr ⟨fun x hx ↦ ?_, (h8.insert i).subset fun x hx ↦
       ZFSet.mem_insert_iff.mp hx⟩

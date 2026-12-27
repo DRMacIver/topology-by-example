@@ -231,8 +231,8 @@ private theorem lower_countable {r : ZFSet.{u}} (hα : α ∈ aleph1In M) (hr : 
   have hAc : IsCountableIn M (ZFSet.prod α (zfNat.{u} 2)) :=
     isCountableIn_prod ha zfNat_two_mem (isCountableIn_of_mem_aleph1In hα)
       (hasInjectionIn_of_subset zfNat_two_mem (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))
-  let F := nsvFinSubsetsIn M (ZFSet.prod α (zfNat.{u} 2))
-  have hF : F ∈ M := nsvFinSubsetsIn_mem hA
+  let F := finSubsetsIn M (ZFSet.prod α (zfNat.{u} 2))
+  have hF : F ∈ M := finSubsetsIn_mem hA
   let R (x p : ZFSet.{u}) := ∃ β ∈ α, ∃ v ∈ binSeqsIn M, ∃ a ∈ F, p = ZFSet.pair β a ∧
     ZFSet.pair β v ∈ r ∧ Bin β x ∧ (∀ z ∈ a, z ∈ x ∧ z ∉ v) ∧ ∀ z ∈ x, z ∉ v → z ∈ a
   have hR : Definable2 M R := by
@@ -245,13 +245,13 @@ private theorem lower_countable {r : ZFSet.{u}} (hα : α ∈ aleph1In M) (hr : 
               (DefinablePred.mem hn 0 1)))))))))).of_iff fun _ _ ↦ Iff.rfl
   refine countable_of_relation (lower_mem ha hr) (prod_mem ha hF)
     (isCountableIn_prod ha hF (isCountableIn_of_mem_aleph1In hα)
-      (isCountableIn_nsvFinSubsetsIn hA hAc)) hR ?_ ?_
+      (isCountableIn_finSubsetsIn hA hAc)) hR ?_ ?_
   · intro x hx
     obtain ⟨hx, β, hβ, v, hv, hr, hb, hnear⟩ := ZFSet.mem_sep.mp hx
     have hxM := ht binSeqsIn_mem hx
     have hvM := ht binSeqsIn_mem hv
     have h : x \ v ∈ F := by
-      refine (mem_nsvFinSubsetsIn hA).mpr ⟨sdiff_mem hxM hvM, fun z hz ↦ ?_,
+      refine (mem_finSubsetsIn hA).mpr ⟨sdiff_mem hxM hvM, fun z hz ↦ ?_,
         (near_iff hxM hvM).mpr hnear⟩
       obtain ⟨ξ, hξ, b, hb', rfl⟩ := hb.cases (ZFSet.mem_sdiff.mp hz).1
       exact ZFSet.pair_mem_prod.mpr

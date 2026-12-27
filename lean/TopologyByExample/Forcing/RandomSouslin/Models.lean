@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.RandomExtension.Borel
 public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.RandomSouslin.QSet
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.RandomExtension.Splitting
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
 
@@ -114,7 +115,7 @@ theorem not_power_of_short_union (M : CTM.{u}) {κ t : ZFSet.{u}} (hκ : κ ∈ 
         (hasInjectionIn_card_prod_self hκ hcard hω))
   -- the continuum is `κ`
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) κ :=
-    b3_ch_ccc_powerset_omega_bound M P hccc hκ hω hF hP hG
+    ch_ccc_powerset_omega_bound M P hccc hκ hω hF hP hG
   have hge : HasInjectionIn N κ (powersetIn N ZFSet.omega) :=
     randomPoset_adds_kappa_reals M hκ hω
       (hasInjectionIn_infinite_ord_prod_omega hκ hcard.1 hω) hG

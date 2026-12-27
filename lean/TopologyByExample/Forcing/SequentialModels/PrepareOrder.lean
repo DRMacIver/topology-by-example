@@ -143,7 +143,7 @@ theorem exists_isNext {N : CTM.{u}} (hCH : CHIn N.carrier)
     (hf : IsFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) R)
     (hs : IsSplittingFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) R)
     (hTM : T ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier T)
-    (hno : ∀ b (hb : IsGeneric (b3SouslinTreePoset T hTM hT) b),
+    (hno : ∀ b (hb : IsGeneric (souslinTreePoset T hTM hT) b),
       ¬ HasFreeSequenceOver N.carrier (N.extend _ hb).carrier R) :
     ∃ s, ∃ (hs : s ∈ N.carrier) (h' : IsOrderOn (pairs (aleph2In N.carrier)) s),
       IsNext N T R (pairs_mem aleph2In_mem) hs h' := by

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 public import TopologyByExample.Forcing.SmallPrecaliber.Sentence
+import TopologyByExample.Forcing.Boolean.Inclusion
 
 /-!
 # Souslin trees refute the small precaliber principle
@@ -39,13 +40,9 @@ theorem not_smallPrecaliberIn_of_existsBinarySouslinTreeIn (h : ExistsBinarySous
   obtain ⟨T, hTM, hT⟩ := h
   have hω1M : aleph1In M ∈ M := aleph1In_mem
   obtain ⟨hEmptyT, hTInj⟩ := souslinTree_empty_and_inj hTM hT
-  let poset := souslinTreePoset M hTM hEmptyT
-  have hLeIff : ∀ s t, poset.Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s := fun s t => by
-    rw [ForcingPoset.Le]; simp only [poset, souslinTreePoset]
-    exact ⟨fun h => let ⟨_, s1, hs1, t1, ht1, hEq, hsub⟩ := ZFSet.mem_sep.mp h
-        let ⟨h1, h2⟩ := ZFSet.pair_inj.mp hEq; h1 ▸ h2 ▸ ⟨hs1, ht1, hsub⟩,
-      fun ⟨hs, ht, hsub⟩ => ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, ht⟩,
-        s, hs, t, ht, rfl, hsub⟩⟩
+  let poset := ForcingPoset.ofExtension hTM hEmptyT
+  have hLeIff : ∀ s t, poset.Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s := fun _ _ =>
+    ForcingPoset.ofExtension_le
   have hCCC : HasCCC M poset := fun A hAM ⟨hASub, hAAnti⟩ =>
     hT.2.2.2.2.2 A hAM hASub fun s hs t ht hne hst =>
       hAAnti s hs t ht hne ⟨t, hASub ht, (hLeIff t s).mpr ⟨hASub ht, hASub hs, hst⟩,

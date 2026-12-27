@@ -50,7 +50,7 @@ theorem exists_ctm_denseSystem_noSouslin :
   obtain ⟨hTN, hMA⟩ := hB G hG
   have hTN' : T ∈ N.carrier := subset_genericExtension P hG.one_mem hT
   have hdN : ExistsDenseSystemIn N.carrier := ⟨T, hTN', hTN⟩
-  have hsc : b3MAaleph1SigmaCentred N.carrier := fun Q hQs hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦
+  have hsc : MartinAxiomAleph1SigmaCentredIn N.carrier := fun Q hQs hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦
     hMA Q hQ (keeps_of_isSigmaCentredIn hTN.2.2.2 hQs) 𝒟 h𝒟 h𝒟i h𝒟d
   have hST : ¬ ExistsBinarySouslinTreeIn N.carrier := by
     rintro ⟨S, hS, hSS⟩
@@ -58,14 +58,14 @@ theorem exists_ctm_denseSystem_noSouslin :
     obtain ⟨H, hH, hHQ, -, -, hHd, hHm⟩ := hMA Q hQ (hQk T hTN.2.2.2) 𝒟 h𝒟 h𝒟i h𝒟d
     exact hno H hH hHQ hHd hHm
   have hCH : ¬ CHIn N.carrier := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
+    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
       (chIn_implies_boundingNumberEqAleph1In h)
   have h2 : HasInjectionIn N.carrier (aleph2In N.carrier) (powersetIn N.carrier ZFSet.omega) :=
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
   obtain ⟨h3, h4, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
     hGCH hG
   have hc : ContinuumEqAleph2In N.carrier := ⟨h2, h3⟩
-  exact ⟨N, hdN, b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hST,
+  exact ⟨N, hdN, ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hST,
     fun h ↦ not_existsDenseSystemIn_of_martinAxiomAleph1In h hdN, hCH, hc,
     hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
       h4 h2⟩

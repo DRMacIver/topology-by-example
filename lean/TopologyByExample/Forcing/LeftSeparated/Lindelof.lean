@@ -40,17 +40,17 @@ section GenericBases
 
 /-- Under GCH in `M`, every cover by basic sets of the first generic base, one for each point, has a
 subcover of size at most `ℵ₁`. -/
-lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (bucketDPoset M.carrier) G)
+lemma genericLeftSepBase_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (leftSepBasePoset M.carrier) G)
     {B1G : ZFSet.{u}}
-    (hSelf : ∀ α ∈ aleph2In (M.extend (bucketDPoset M.carrier) hG).carrier, ∀ n ∈ ZFSet.omega,
+    (hSelf : ∀ α ∈ aleph2In (M.extend (leftSepBasePoset M.carrier) hG).carrier, ∀ n ∈ ZFSet.omega,
       α ∈ apply B1G (ZFSet.pair α n))
     (hIncG : ∀ D B1 B2, ZFSet.pair D (ZFSet.pair B1 B2) ∈ G → ∀ α ∈ D, ∀ n ∈ ZFSet.omega,
       ∀ z, z ∈ apply B1 (ZFSet.pair α n) → z ∈ apply B1G (ZFSet.pair α n)) :
-    let MG := (M.extend (bucketDPoset M.carrier) hG).carrier
+    let MG := (M.extend (leftSepBasePoset M.carrier) hG).carrier
     HasBasicLindelofAleph1In MG B1G := by
   have : TransitiveModel M.carrier := M.model
-  let poset := bucketDPoset M.carrier
+  let poset := leftSepBasePoset M.carrier
   let MG := (M.extend poset hG).carrier
   have : TransitiveModel MG := (M.extend poset hG).model
   have hSub : M.carrier ⊆ MG := subset_genericExtension poset hG.one_mem
@@ -61,9 +61,9 @@ lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hW : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem
   have hPM : poset.P ∈ M.carrier := poset.P_mem
   have hCM : cntSubsetsIn M.carrier (aleph2In M.carrier) ∈ M.carrier := cntSubsetsIn_mem h2M
-  have hBM : bucketDBaseSpace M.carrier ∈ M.carrier := bucketDBaseSpace_mem
-  have hClosed := bucketDPoset_countablyClosed (M := M.carrier)
-  have hCC := bucketDPoset_aleph2_cc (M := M.carrier) hGCH
+  have hBM : leftSepBaseSpace M.carrier ∈ M.carrier := leftSepBaseSpace_mem
+  have hClosed := leftSepBasePoset_countablyClosed (M := M.carrier)
+  have hCC := leftSepBasePoset_aleph2_cc (M := M.carrier) hGCH
   have hAleph1Eq : aleph1In MG = aleph1In M.carrier :=
     aleph2CC_and_countablyClosed_preserves_alephNat M poset hClosed hCC hG 1
   have hAleph2Eq : aleph2In MG = aleph2In M.carrier :=
@@ -90,7 +90,7 @@ lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   let Pred : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop := fun q α n =>
     poset.Le q p₀ ∧ ForcesMem poset q (check poset.one (ZFSet.pair α n)) τ ∧
     ∃ Dq ∈ cntSubsetsIn M.carrier (aleph2In M.carrier),
-    ∃ B1 ∈ bucketDBaseSpace M.carrier, ∃ B2 ∈ bucketDBaseSpace M.carrier,
+    ∃ B1 ∈ leftSepBaseSpace M.carrier, ∃ B2 ∈ leftSepBaseSpace M.carrier,
       q = ZFSet.pair Dq (ZFSet.pair B1 B2) ∧ α ∈ Dq
   have hPredDef : Definable3 M.carrier Pred := by
     have hLeDef : Definable2 M.carrier poset.Le :=
@@ -104,7 +104,7 @@ lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
           ((hTriple.reindex (fun | 0 => 3 | 1 => 2 | 2 => 1 | 3 => 0 | n => n)).and
            ((PureDelta0.mem 4 2).toDefinablePred (M := M.carrier)))))))
     exact hD.of_iff fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ, Pred]
-  obtain ⟨γStar, hγStar2, hRefl⟩ := exists_bucketD_reflection_chain hGCH hPredDef
+  obtain ⟨γStar, hγStar2, hRefl⟩ := exists_leftSepBase_reflection_chain hGCH hPredDef
   have hγStarM : γStar ∈ M.carrier := hT h2M hγStar2
   -- `C := γStar` covers all of `ω₂^M`!
   refine ⟨γStar, hSub hγStarM, fun z hz =>
@@ -119,7 +119,7 @@ lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       let Dcov := ZFSet.sep (fun r => ∃ α ∈ γStar, ∃ n ∈ ZFSet.omega,
           ForcesMem poset r (check poset.one (ZFSet.pair α n)) τ ∧
           ∃ Dr ∈ cntSubsetsIn M.carrier (aleph2In M.carrier),
-          ∃ Br1 ∈ bucketDBaseSpace M.carrier, ∃ Br2 ∈ bucketDBaseSpace M.carrier,
+          ∃ Br1 ∈ leftSepBaseSpace M.carrier, ∃ Br2 ∈ leftSepBaseSpace M.carrier,
             r = ZFSet.pair Dr (ZFSet.pair Br1 Br2) ∧ α ∈ Dr ∧
             ∃ U ∈ ran Br1, ZFSet.pair (ZFSet.pair α n) U ∈ Br1 ∧ β ∈ U) poset.P
       have hDcovM : Dcov ∈ M.carrier := by
@@ -166,18 +166,18 @@ lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
           (isName_check poset.one_mem_P _) hτName).mp (by rwa [val_check hG'.one_mem])
         obtain ⟨q0, hq0G', hq0s, hq0t⟩ := hG'.directed hsG' htG'
         obtain ⟨q, hqP, hqq0, Dq, Bq1, Bq2, rfl, hβDq⟩ :=
-          exists_bucketD_extend_domain (hG'.subset hq0G') hβ2
+          exists_leftSepBase_extend_domain (hG'.subset hq0G') hβ2
         have hqs : poset.Le (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) s := poset.le_trans hqq0 hq0s
         have hqF : ForcesMem poset (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2))
             (check poset.one (ZFSet.pair β n)) τ :=
           ForcesMem.mono htF (poset.le_trans hqq0 hq0t)
-        obtain ⟨Dq', Bq1', Bq2', hEq', hCQ⟩ := mem_bucketDPoset_P.mp hqP
+        obtain ⟨Dq', Bq1', Bq2', hEq', hCQ⟩ := mem_leftSepBasePoset_P.mp hqP
         obtain ⟨rfl, hEq2⟩ := ZFSet.pair_inj.mp hEq'
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq2
         have hPrQ : Pred (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2)) β n :=
           ⟨poset.le_trans hqs hsp₀, hqF, Dq, hCQ.1,
-            Bq1, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
-            Bq2, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2, rfl, hβDq⟩
+            Bq1, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
+            Bq2, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2, rfl, hβDq⟩
         obtain ⟨Dp, Bp1, Bp2, α, φ, hCP, hDpStar, hPrP, hαDp, hαNDq, _, hφBij,
           hInitP, hInitQ, hOrder, hφFix, hφE, hφB1, hφB2, hφα⟩ :=
           hRefl Dq Bq1 Bq2 β n hCQ hβDq hIn hnW hPrQ
@@ -190,10 +190,10 @@ lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
           (apply_mem_codomain hCP.2.2.2.1.1 (ZFSet.pair_mem_prod.mpr ⟨hαDp, hnW⟩))).1
         have hV1M : V1 ∈ M.carrier := ((TransitiveModel.mem_powersetIn hDqM).mp
           (apply_mem_codomain hCQ.2.2.2.1.1 (ZFSet.pair_mem_prod.mpr ⟨hβDq, hnW⟩))).1
-        obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, hInc1, _⟩ := bucketD_amalgamate hCP hCQ
+        obtain ⟨Br1, Br2, hrP, hrLeP, hrLeQ, hInc1, _⟩ := leftSepBase_amalgamate hCP hCQ
           hU1M hV1M h0M h0M hInitP hInitQ hOrder hφBij hφFix hφE hφB1 hφB2
           (Or.inr ⟨α, hαDp, hαNDq, n, hnW, rfl, by rw [hφα]⟩) (Or.inl ⟨rfl, rfl⟩)
-        obtain ⟨Dr', Br1', Br2', hEr, hCR⟩ := mem_bucketDPoset_P.mp hrP
+        obtain ⟨Dr', Br1', Br2', hEr, hCR⟩ := mem_leftSepBasePoset_P.mp hrP
         obtain ⟨rfl, hEr2⟩ := ZFSet.pair_inj.mp hEr
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEr2
         have hU1Ne : U1 ≠ ∅ := fun h0 => ZFSet.notMem_empty α (h0 ▸ hCP.2.2.2.1.2.1 α hαDp n hnW)
@@ -204,8 +204,8 @@ lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
             ⟨ZFSet.mem_union.mpr (Or.inl hαDp), hnW⟩)
         refine ⟨_, ZFSet.mem_sep.mpr ⟨hrP, α, hDpStar hαDp, n, hnW,
           ForcesMem.mono hPrP.2.1 hrLeP, Dp ∪ Dq, hCR.1,
-          Br1, mem_bucketDBaseSpace_of_isLeftSepBase hCR.1 hCR.2.1 hCR.2.2.2.1,
-          Br2, mem_bucketDBaseSpace_of_isLeftSepBase hCR.1 hCR.2.2.1 hCR.2.2.2.2,
+          Br1, mem_leftSepBaseSpace_of_isLeftSepBase hCR.1 hCR.2.1 hCR.2.2.2.1,
+          Br2, mem_leftSepBaseSpace_of_isLeftSepBase hCR.1 hCR.2.2.1 hCR.2.2.2.2,
           rfl, ZFSet.mem_union.mpr (Or.inl hαDp), _, mem_ran.mpr ⟨_, hP1⟩, hP1, hβInBr1⟩,
           poset.le_trans hrLeQ hqs⟩
       obtain ⟨r, hrG, hrDcov⟩ := generic_meets_dense_below hG hp₀G hDcovM ZFSet.sep_subset hDense
@@ -218,7 +218,7 @@ lemma genericBucketDBase1_lindelof (M : CTM.{u}) (hGCH : GCHIn M.carrier)
         have := (forcesMem_iff_forall_generic M poset hrP (check_mem poset.one_mem hPM') hτM
           (isName_check poset.one_mem_P _) hτName).mp hrF G hG hrG
         rwa [val_check hG.one_mem] at this
-      obtain ⟨D', B1', B2', hEr, hCR⟩ := mem_bucketDPoset_P.mp hrP
+      obtain ⟨D', B1', B2', hEr, hCR⟩ := mem_leftSepBasePoset_P.mp hrP
       obtain ⟨rfl, hEr2⟩ := ZFSet.pair_inj.mp hEr
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEr2
       have hβApp : β ∈ apply Br1 (ZFSet.pair α n) :=

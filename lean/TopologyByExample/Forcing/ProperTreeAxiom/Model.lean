@@ -39,8 +39,8 @@ variable {N : CTM.{u}} {W : ZFSet.{u}}
 theorem ProperTreeAxiomIn.hasFiltersIn_of_isSigmaCentredIn (h : ProperTreeAxiomIn W N.carrier)
     {Q : ForcingPoset N.carrier} (hQ : IsSigmaCentredIn N.carrier Q) : HasFiltersIn N.carrier Q :=
   h.hasFiltersIn Q (isProperIn_of_hasCCC Q (isSigmaCentredIn_implies_hasCCC Q hQ)) fun _ hH ↦
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q h.1 h.2.1
-      (b3_prod_hasCCC_of_sigmaCentred _ _ hQ (b3SouslinTreePoset_hasCCC W h.1 h.2.1)) hH
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q h.1 h.2.1
+      (prod_hasCCC_of_sigmaCentred _ _ hQ (souslinTreePoset_hasCCC W h.1 h.2.1)) hH
 
 /-- The continuum hypothesis fails under the axiom. -/
 theorem ProperTreeAxiomIn.not_chIn (h : ProperTreeAxiomIn W N.carrier) : ¬ CHIn N.carrier :=
@@ -49,7 +49,7 @@ theorem ProperTreeAxiomIn.not_chIn (h : ProperTreeAxiomIn W N.carrier) : ¬ CHIn
 /-- If `𝔠 = ℵ₂`, the axiom implies Martin's axiom for `σ`-centred posets. -/
 theorem ProperTreeAxiomIn.martinAxiomSigmaCentredIn (h : ProperTreeAxiomIn W N.carrier)
     (hc : ContinuumEqAleph2In N.carrier) : MartinAxiomSigmaCentredIn N.carrier :=
-  b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn
+  ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn
     (fun _ hQ _ ↦ h.hasFiltersIn_of_isSigmaCentredIn hQ) hc
 
 /-- If `𝔠 = ℵ₂`, the axiom determines the profile of the universe. -/

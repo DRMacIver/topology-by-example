@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
 import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.FSRandom.Spec
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.Sequence.Finite
 
@@ -64,11 +65,11 @@ private noncomputable def promises (N : Set ZFSet.{u}) [TransitiveModel N] : ZFS
 
 /-- The graphs of stems. -/
 @[expose] noncomputable def stems (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
-  ZFSet.sep Graph (nsvFinSubsetsIn N (ZFSet.prod ZFSet.omega ZFSet.omega))
+  ZFSet.sep Graph (finSubsetsIn N (ZFSet.prod ZFSet.omega ZFSet.omega))
 
 /-- The pair `y` is a condition of the stage `β`. -/
 private def Pre (N : Set ZFSet.{u}) [TransitiveModel N] (β y : ZFSet.{u}) : Prop :=
-  ∃ s ∈ stems N, ∃ L ∈ nsvFinSubsetsIn N (promises N), y = ZFSet.pair s L ∧
+  ∃ s ∈ stems N, ∃ L ∈ finSubsetsIn N (promises N), y = ZFSet.pair s L ∧
     ∀ x ∈ L, ∃ ζ ∈ β, ∃ ν ∈ names N, x = ZFSet.pair ζ ν
 
 theorem names_mem : names N ∈ N :=
@@ -88,7 +89,7 @@ private theorem promises_mem : promises N ∈ N := by
 
 theorem stems_mem : stems N ∈ N := by
   have hG : Definable1 N Graph := by unfold Graph; zfdef
-  exact sep_mem_of_definable hG (nsvFinSubsetsIn_mem (prod_mem omega_mem omega_mem))
+  exact sep_mem_of_definable hG (finSubsetsIn_mem (prod_mem omega_mem omega_mem))
 
 private theorem pair_mem_promises {ζ ν : ZFSet.{u}} : ZFSet.pair ζ ν ∈ promises N ↔
     ζ ∈ aleph2In N ∧ ν ∈ names N ∧ At N ζ ν := by
@@ -116,7 +117,7 @@ private theorem At.mem {ζ ν i t : ZFSet.{u}} (h : At N ζ ν) (hζ : ζ ∈ al
 /-- Under the continuum hypothesis each stage has at most `ω₁` conditions. -/
 private theorem pre_inj (hCH : CHIn N) {β : ZFSet.{u}} (hβ : β ∈ aleph2In N) :
     HasInjectionIn N
-      (ZFSet.sep (Pre N β) (ZFSet.prod (stems N) (nsvFinSubsetsIn N (promises N))))
+      (ZFSet.sep (Pre N β) (ZFSet.prod (stems N) (finSubsetsIn N (promises N))))
       (aleph1In N) := by
   have h1 := aleph1In_mem (M := N)
   have h2 := aleph2In_mem (M := N)
@@ -132,25 +133,25 @@ private theorem pre_inj (hCH : CHIn N) {β : ZFSet.{u}} (hβ : β ∈ aleph2In N
   have hQ := prod_mem hβN hC
   have hQi := hasInjectionIn_prod_of_bounds h1 hc hω1 hβN hC
     (hasInjectionIn_of_mem_cardSuccIn h1 hβ) hPi
-  have hF := nsvFinSubsetsIn_mem hQ
+  have hF := finSubsetsIn_mem hQ
   have hωω := prod_mem hω hω
-  have hS := nsvFinSubsetsIn_mem hωω
-  have hSi := hasInjectionIn_nsvFinSubsetsIn hωω h1 hc hω1 (hasInjectionIn_prod_of_bounds h1 hc hω1
+  have hS := finSubsetsIn_mem hωω
+  have hSi := hasInjectionIn_finSubsetsIn hωω h1 hc hω1 (hasInjectionIn_prod_of_bounds h1 hc hω1
     hω hω (hasInjectionIn_of_subset hω hω1) (hasInjectionIn_of_subset hω hω1))
   have hYd : Definable1 N (Pre N β) := by
     have hs := stems_mem (N := N)
-    have hX := nsvFinSubsetsIn_mem (promises_mem (N := N))
+    have hX := finSubsetsIn_mem (promises_mem (N := N))
     have hn := names_mem (N := N)
     unfold Pre
     zfdef
   have hY := sep_mem_of_definable hYd
-    (prod_mem stems_mem (nsvFinSubsetsIn_mem (promises_mem (N := N))))
+    (prod_mem stems_mem (finSubsetsIn_mem (promises_mem (N := N))))
   refine hasInjectionIn_trans hY (prod_mem hS hF) h1 (hasInjectionIn_of_subset hY fun y hy ↦ ?_)
     (hasInjectionIn_prod_of_bounds h1 hc hω1 hS hF hSi
-      (hasInjectionIn_nsvFinSubsetsIn hQ h1 hc hω1 hQi))
+      (hasInjectionIn_finSubsetsIn hQ h1 hc hω1 hQi))
   obtain ⟨s, hs, L, hL, rfl, hl⟩ := (ZFSet.mem_sep.mp hy).2
-  have hL := (mem_nsvFinSubsetsIn promises_mem).mp hL
-  refine ZFSet.pair_mem_prod.mpr ⟨(ZFSet.mem_sep.mp hs).1, (mem_nsvFinSubsetsIn hQ).mpr
+  have hL := (mem_finSubsetsIn promises_mem).mp hL
+  refine ZFSet.pair_mem_prod.mpr ⟨(ZFSet.mem_sep.mp hs).1, (mem_finSubsetsIn hQ).mpr
     ⟨hL.1, fun x hx ↦ ?_, hL.2.2⟩⟩
   obtain ⟨ζ, hζ, ν, hν, rfl⟩ := hl x hx
   obtain ⟨hζ2, -, ha⟩ := pair_mem_promises.mp (hL.2.1 hx)
@@ -198,8 +199,8 @@ theorem exists_graph {k : ℕ} {f : ℕ → ℕ → Prop} (h : IsStem k f) :
     exact hy
   refine ⟨s, ZFSet.mem_sep.mpr ⟨?_, zfNat k, zfNat_mem_omega k, ⟨?_, ?_⟩, ?_, ?_⟩,
     funext fun i ↦ funext fun j ↦ propext (hr i j)⟩
-  · have := (mem_b3FinSubsetsIn hωω).mp hs
-    exact (mem_nsvFinSubsetsIn hωω).mpr this
+  · have := (mem_finSubsetsIn hωω).mp hs
+    exact (mem_finSubsetsIn hωω).mpr this
   · intro i hi j hj hij
     obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
@@ -280,15 +281,15 @@ theorem exists_code (hCH : CHIn N) : ∃ D : Code.{u}, D.Ok N ∧ D.Full N := by
   have hS := stems_mem (N := N)
   have hP := promises_mem (N := N)
   have hn := names_mem (N := N)
-  let X := nsvFinSubsetsIn N (promises N)
-  have hX : X ∈ N := nsvFinSubsetsIn_mem hP
+  let X := finSubsetsIn N (promises N)
+  have hX : X ∈ N := finSubsetsIn_mem hP
   let Y := ZFSet.prod (stems N) X
   have hY : Y ∈ N := prod_mem hS hX
   have hPre : Definable2 N (Pre N) := by
     change Definable2 N fun β y ↦ ∃ s ∈ stems N, ∃ L ∈ X, y = ZFSet.pair s L ∧
       ∀ x ∈ L, ∃ ζ ∈ β, ∃ ν ∈ names N, x = ZFSet.pair ζ ν
     zfdef
-  have h0X : (∅ : ZFSet.{u}) ∈ X := (mem_nsvFinSubsetsIn hP).mpr
+  have h0X : (∅ : ZFSet.{u}) ∈ X := (mem_finSubsetsIn hP).mpr
     ⟨empty_mem N, ZFSet.empty_subset _, isFiniteIn_empty⟩
   obtain ⟨s₀, hs₀, hr₀⟩ := exists_graph (N := N) (isStem_zero (f := fun _ _ ↦ False) fun _ _ h ↦ h)
   let P (β e : ZFSet.{u}) : Prop := ZFSet.IsFunc (aleph1In N) Y e ∧
@@ -368,7 +369,7 @@ theorem exists_code (hCH : CHIn N) : ∃ D : Code.{u}, D.Ok N ∧ D.Full N := by
     obtain ⟨ζ, hζ, ν, -, rfl⟩ := h x hx
     exact pair_mem_low.mpr ⟨hx, hζ⟩
   have hXm {L : ZFSet.{u}} : L ∈ X ↔ L ∈ N ∧ L ⊆ promises N ∧ IsFiniteIn N L :=
-    mem_nsvFinSubsetsIn hP
+    mem_finSubsetsIn hP
   have hfin {L : ZFSet.{u}} (hL : L ∈ X) : {x | x ∈ L}.Finite :=
     CohenSymmetry.finite_out (hXm.mp hL).2.2
   refine ⟨D, ⟨hSN, hEN, hX, fun β a x hx ↦ ((hEm β a x).mp hx).2.2.1, fun β hβ a ha ↦ ?_,

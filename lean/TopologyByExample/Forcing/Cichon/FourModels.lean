@@ -34,7 +34,7 @@ section FourUniverses
 
 /-- A model of `V = L`. `CH` and `♢` hold, there are a binary Souslin tree, a Luzin set and a
 Sierpiński set, and `𝔟`, `𝔡`, `cov(ℳ)` and `non(ℳ)` are all `ℵ₁`. -/
-theorem exists_ctm_model1_L_cichon_profile :
+theorem exists_ctm_constructible_cichon_profile :
     ∃ M : CTM.{u},
       CHIn M.carrier ∧
       DiamondIn M.carrier ∧
@@ -56,7 +56,7 @@ theorem exists_ctm_model1_L_cichon_profile :
 
 /-- Adding `ℵ₂` Cohen reals to a model of `V = L` gives a model of `𝔠 = ℵ₂` with `𝔟 = non(ℳ) = ℵ₁`,
 `𝔡 > ℵ₁` and `cov(ℳ) > ℵ₁`. It has a binary Souslin tree and a Luzin set, but no Sierpiński set. -/
-theorem exists_ctm_model2_cohen_cichon_profile :
+theorem exists_ctm_cohen_cichon_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧
@@ -99,7 +99,7 @@ theorem exists_ctm_model2_cohen_cichon_profile :
 /-- Adding `ℵ₂` random reals to a model of `V = L` gives a model of `𝔠 = ℵ₂` with
 `𝔟 = 𝔡 = cov(ℳ) = ℵ₁` and `non(ℳ) > ℵ₁`. It has a binary Souslin tree and a Sierpiński set, but no
 Luzin set. -/
-theorem exists_ctm_model9_random_cichon_profile :
+theorem exists_ctm_random_cichon_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧
@@ -153,7 +153,7 @@ theorem exists_ctm_model9_random_cichon_profile :
 
 /-- There is a model of `MA(ℵ₁)` and `𝔠 = ℵ₂`. In it `𝔟`, `𝔡`, `cov(ℳ)` and `non(ℳ)` are larger than
 `ℵ₁`, and there are no binary Souslin trees, no Luzin sets and no Sierpiński sets. -/
-theorem exists_ctm_model4_ma_aleph1_cichon_profile :
+theorem exists_ctm_ma_aleph1_cichon_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧
@@ -166,7 +166,7 @@ theorem exists_ctm_model4_ma_aleph1_cichon_profile :
       ¬ ExistsLuzinSetIn M.carrier ∧
       ¬ ExistsSierpinskiSetIn M.carrier := by
   obtain ⟨M, hNotCH, hC2, _, _, _, _, hNotB1, _, _, _, hNotST, _, hMA⟩ :=
-    exists_ctm_model4_ma_aleph1_profile.{u}
+    exists_ctm_ma_aleph1_profile.{u}
   have hNotCov : ¬ MeagreCoveringEqAleph1In M.carrier :=
     martinAxiomAleph1In_implies_not_meagreCoveringEqAleph1In hMA
   have hNotNon : ¬ MeagreUniformityEqAleph1In M.carrier := fun h =>
@@ -193,16 +193,17 @@ theorem four_universes_cichon_separation :
     (∃ M : CTM.{u}, ¬ MeagreCoveringEqAleph1In M.carrier ∧ ¬ MeagreUniformityEqAleph1In M.carrier ∧
       ¬ ExistsSierpinskiSetIn M.carrier ∧ ¬ ExistsLuzinSetIn M.carrier) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · obtain ⟨M, _, _, _, _, _, hCov, hNon, hLuz, hSier⟩ := exists_ctm_model1_L_cichon_profile.{u}
+  · obtain ⟨M, _, _, _, _, _, hCov, hNon, hLuz, hSier⟩ :=
+      exists_ctm_constructible_cichon_profile.{u}
     exact ⟨M, hCov, hNon, hSier, hLuz⟩
   · obtain ⟨M, _, _, _, _, _, _, _, _, hNotCov, hNon, hLuz, hNotSier⟩ :=
-      exists_ctm_model2_cohen_cichon_profile.{u}
+      exists_ctm_cohen_cichon_profile.{u}
     exact ⟨M, hNotCov, hNon, hNotSier, hLuz⟩
   · obtain ⟨M, _, _, _, _, _, _, _, _, hCov, hNotNon, hNotLuz, hSier⟩ :=
-      exists_ctm_model9_random_cichon_profile.{u}
+      exists_ctm_random_cichon_profile.{u}
     exact ⟨M, hCov, hNotNon, hSier, hNotLuz⟩
   · obtain ⟨M, _, _, _, _, _, _, hNotCov, hNotNon, hNotLuz, hNotSier⟩ :=
-      exists_ctm_model4_ma_aleph1_cichon_profile.{u}
+      exists_ctm_ma_aleph1_cichon_profile.{u}
     exact ⟨M, hNotCov, hNotNon, hNotSier, hNotLuz⟩
 
 end FourUniverses

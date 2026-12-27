@@ -132,7 +132,7 @@ def trees : ZFSet.{u} := ZFSet.sep (IsBinarySouslinTreeIn V) (powersetIn V (binP
 def nodes : ZFSet.{u} := ZFSet.pairSep (fun T x ↦ x ∈ T) (trees V) (binPairs V)
 
 /-- The set of finite sets of nodes. -/
-abbrev fins : ZFSet.{u} := b3FinSubsetsIn V (nodes V)
+abbrev fins : ZFSet.{u} := finSubsetsIn V (nodes V)
 
 variable {V}
 variable {T S x y c d e s t r a α β γ δ X θ K : ZFSet.{u}}
@@ -186,7 +186,7 @@ theorem nodes_mem : nodes V ∈ V :=
   pairSep_mem ((DefinablePred.mem nonempty 1 0).of_iff fun _ _ ↦ Iff.rfl) trees_mem binPairs_mem
 
 /-- The set of finite sets of nodes is in the model. -/
-theorem fins_mem : fins V ∈ V := b3FinSubsetsIn_mem nodes_mem
+theorem fins_mem : fins V ∈ V := finSubsetsIn_mem nodes_mem
 
 /-- The elements of `fins V` are the finite sets of nodes. -/
 theorem mem_fins : s ∈ fins V ↔ s ⊆ nodes V ∧ Set.Finite {x | x ∈ s} :=

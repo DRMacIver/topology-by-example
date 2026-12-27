@@ -48,7 +48,7 @@ abbrev cells (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) : ZFSet.{u}
 
 /-- The finite sets of pairs of an index and a countable ordinal. -/
 abbrev boxes (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) : ZFSet.{u} :=
-  b3FinSubsetsIn V (cells V X)
+  finSubsetsIn V (cells V X)
 
 /-- Spaces on `ω₁` with a base indexed by `ω₁`, each with a decreasing sequence of nonempty closed
 sets whose intersection is empty. -/
@@ -97,7 +97,7 @@ def BoxesOn (V : Set ZFSet.{u}) [TransitiveModel V] (X U A v f : ZFSet.{u}) : Pr
 
 /-- A promise: an uncountable set of boxes on a finite set of indices. -/
 def IsPromise (V : Set ZFSet.{u}) [TransitiveModel V] (X U A f : ZFSet.{u}) : Prop :=
-  (∃ v ∈ b3FinSubsetsIn V X, BoxesOn V X U A v f) ∧ Often V X (fun _ ↦ True) f
+  (∃ v ∈ finSubsetsIn V X, BoxesOn V X U A v f) ∧ Often V X (fun _ ↦ True) f
 
 /-- The set of promises. -/
 def proms (V : Set ZFSet.{u}) [TransitiveModel V] (X U A : ZFSet.{u}) : ZFSet.{u} :=
@@ -112,7 +112,7 @@ theorem Often.mono {P Q : ZFSet.{u} → Prop} (h : Often V X P f)
 
 theorem cells_mem (hX : X ∈ V) : cells V X ∈ V := prod_mem hX aleph1In_mem
 
-theorem boxes_mem (hX : X ∈ V) : boxes V X ∈ V := b3FinSubsetsIn_mem (cells_mem hX)
+theorem boxes_mem (hX : X ∈ V) : boxes V X ∈ V := finSubsetsIn_mem (cells_mem hX)
 
 theorem mem_boxes (hX : X ∈ V) : b ∈ boxes V X ↔ b ⊆ cells V X ∧ {x | x ∈ b}.Finite :=
   mem_finSubsetsIn_iff (cells_mem hX)
@@ -149,7 +149,7 @@ theorem definable_isPromise : Definable1 V (IsPromise V X U A) := by
   have h1 := S.index_mem
   have h4 := aleph1In_mem (M := V)
   have h5 := boxes_mem (V := V) h1
-  have h6 := b3FinSubsetsIn_mem (M := V) h1
+  have h6 := finSubsetsIn_mem (M := V) h1
   unfold IsPromise Often BoxesOn
   zfdef [S.definable_meets]
 

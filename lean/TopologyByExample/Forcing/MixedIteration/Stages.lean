@@ -345,7 +345,7 @@ theorem fillsRel_limit (hf : IsFunction f)
       obtain ⟨ξ, hξ, p, hp, hγξ, h⟩ := hu γ hγ
       exact ⟨_, h, ξ, hξ, p, hp, rfl, hγξ⟩
   have hgi := isFunction_of_isFunc hgf
-  obtain ⟨d, hdM, hdf, hds⟩ := Singular.select_rel h1 (nsvFinSubsetsIn_mem hαM)
+  obtain ⟨d, hdM, hdf, hds⟩ := Singular.select_rel h1 (finSubsetsIn_mem hαM)
     (R := fun γ s ↦ ∃ x ∈ W, ZFSet.pair γ x ∈ g ∧ ∃ ξ ∈ aleph1In M, ∃ p ∈ fsDomain M α,
       x = ZFSet.pair ξ p ∧ dom p = s)
     ((DefinablePred.bex_const trans hW
@@ -356,7 +356,7 @@ theorem fillsRel_limit (hf : IsFunction f)
       obtain ⟨x, hx, -⟩ := hgf.2 γ hγ
       obtain ⟨ξ, hξ, p, hp, rfl, -⟩ := hgs _ _ hx
       obtain ⟨hpM, hps, -, hpn⟩ := (mem_fsDomain hαM).mp hp
-      exact ⟨dom p, (mem_nsvFinSubsetsIn hαM).mpr ⟨dom_mem hpM, fun δ hδ ↦ by
+      exact ⟨dom p, (mem_finSubsetsIn hαM).mpr ⟨dom_mem hpM, fun δ hδ ↦ by
         obtain ⟨y, hy⟩ := mem_dom.mp hδ
         exact (ZFSet.pair_mem_prod.mp (hps hy)).1, hpn⟩, _,
         (ZFSet.pair_mem_prod.mp (hgf.1 hx)).2, hx, ξ, hξ, p, hp, rfl, rfl⟩
@@ -369,7 +369,7 @@ theorem fillsRel_limit (hf : IsFunction f)
     exact he.symm
   obtain ⟨U, hU, hUs, hUc, r₀, hr₀, hr₀f, hr₀s, hΔ⟩ :=
     exists_uncountable_delta_subset h1 hαM hdM not_isCountableIn_aleph1In hdf
-  obtain ⟨β, hβ, hrβ⟩ := b3_exists_bound_fin_limit hαo h0 hl hr₀ hr₀s hr₀f
+  obtain ⟨β, hβ, hrβ⟩ := exists_bound_finite_subset_limit hαo h0 hl hr₀s hr₀f
   have hβM := trans hαM hβ
   have hβs : β ⊆ α := hαo.isTransitive _ hβ
   let R (ξ q : ZFSet.{u}) := ∃ γ ∈ U, ∃ x ∈ W, ZFSet.pair γ x ∈ g ∧ ∃ p ∈ fsDomain M α,

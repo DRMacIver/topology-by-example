@@ -326,8 +326,8 @@ theorem existsGuessIn_univ_iff :
     obtain ⟨δ, rfl⟩ := mem_aleph1.mp hδ
     exact ⟨δ, ((escapes_iff hΦ hH hb hFf).mp h).2⟩
   · rintro ⟨H, b, hm, hg⟩
-    let Φ := b3FinSubsetsIn (Set.univ : Set ZFSet.{0}) (aleph1In Set.univ)
-    have hΦ : IsFins (aleph1In (Set.univ : Set ZFSet.{0})) Φ := isFins_b3FinSubsetsIn aleph1In_mem
+    let Φ := finSubsetsIn (Set.univ : Set ZFSet.{0}) (aleph1In Set.univ)
+    have hΦ : IsFins (aleph1In (Set.univ : Set ZFSet.{0})) Φ := isFins_finSubsetsIn aleph1In_mem
     let S := ZFSet.sep (fun z ↦ ∃ δ n, z = ZFSet.pair (pt δ) (ZFSet.pair (zfNat n) (fs (H δ n))))
       (ZFSet.prod (aleph1In Set.univ) (ZFSet.prod ZFSet.omega Φ))
     have hS (δ n s) : Tr S (pt δ) (zfNat n) (fs s) ↔ H δ n = s := by

@@ -677,9 +677,9 @@ private theorem realize_hasClosedDiscreteF {M : Set ZFSet.{u}} [TransitiveModel 
     rw [realize_imp, realize_mem, realize_imp, realize_mem, realize_eq]
     exact fun hβE hβU => hDisc β hβE hβU
 
-/-- Closed first-order sentence asserting `ExistsBucketD1WitnessIn M`: there exists a
+/-- Closed first-order sentence asserting `ExistsSmallLindelofBaseIn M`: there exists a
 first-countable clopen base on `ω₂` with cellularity `≤ ℵ₁` and Lindelöf degree `≤ ℵ₁`. -/
-def existsBucketD1Sentence : ZFFormula :=
+def existsSmallLindelofBaseSentence : ZFFormula :=
   .ex (.and (isOmega 0)
     (.ex (.and (isCardSuccF 1 0)
       (.ex (.and (isCardSuccF 1 0)
@@ -687,10 +687,10 @@ def existsBucketD1Sentence : ZFFormula :=
           (.and (hasBasicCellularityF 2 1 3 0)
             (hasBasicLindelofF 2 1 3 0)))))))))
 
-/-- Closed first-order sentence asserting `ExistsBucketD2WitnessIn M`: there exists a
+/-- Closed first-order sentence asserting `ExistsClosedDiscreteBaseIn M`: there exists a
 first-countable clopen base on `ω₂` with cellularity `≤ ℵ₁` and a closed discrete subset of size
 `ℵ₂`. -/
-def existsBucketD2Sentence : ZFFormula :=
+def existsClosedDiscreteBaseSentence : ZFFormula :=
   .ex (.and (isOmega 0)
     (.ex (.and (isCardSuccF 1 0)
       (.ex (.and (isCardSuccF 1 0)
@@ -698,18 +698,20 @@ def existsBucketD2Sentence : ZFFormula :=
           (.and (hasBasicCellularityF 2 1 3 0)
             (hasClosedDiscreteF 1 3 0)))))))))
 
-theorem isSentence_existsBucketD1Sentence : existsBucketD1Sentence.IsSentence := rfl
+theorem isSentence_existsSmallLindelofBaseSentence : existsSmallLindelofBaseSentence.IsSentence :=
+  rfl
 
-theorem isSentence_existsBucketD2Sentence : existsBucketD2Sentence.IsSentence := rfl
+theorem isSentence_existsClosedDiscreteBaseSentence : existsClosedDiscreteBaseSentence.IsSentence :=
+  rfl
 
-theorem satisfies_existsBucketD1Sentence_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
-    Satisfies M existsBucketD1Sentence ↔ ExistsBucketD1WitnessIn M := by
+theorem satisfies_existsSmallLindelofBaseSentence_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
+    Satisfies M existsSmallLindelofBaseSentence ↔ ExistsSmallLindelofBaseIn M := by
   have hT := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have h2 : aleph2In M ∈ M := aleph2In_mem
   have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
-  rw [Satisfies, existsBucketD1Sentence, ExistsBucketD1WitnessIn, realize_ex]
+  rw [Satisfies, existsSmallLindelofBaseSentence, ExistsSmallLindelofBaseIn, realize_ex]
   constructor
   · rintro ⟨w, hwM, h1'⟩
     rw [realize_and, realize_isOmega_iff hT hwM, realize_ex] at h1'
@@ -751,14 +753,14 @@ theorem satisfies_existsBucketD1Sentence_iff (M : Set ZFSet.{u}) [TransitiveMode
       realize_hasBasicLindelofF hρ hρ1 hρ2 hρw hB0]
     exact ⟨hB, hC, hL⟩
 
-theorem satisfies_existsBucketD2Sentence_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
-    Satisfies M existsBucketD2Sentence ↔ ExistsBucketD2WitnessIn M := by
+theorem satisfies_existsClosedDiscreteBaseSentence_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
+    Satisfies M existsClosedDiscreteBaseSentence ↔ ExistsClosedDiscreteBaseIn M := by
   have hT := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have h2 : aleph2In M ∈ M := aleph2In_mem
   have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
-  rw [Satisfies, existsBucketD2Sentence, ExistsBucketD2WitnessIn, realize_ex]
+  rw [Satisfies, existsClosedDiscreteBaseSentence, ExistsClosedDiscreteBaseIn, realize_ex]
   constructor
   · rintro ⟨w, hwM, h1'⟩
     rw [realize_and, realize_isOmega_iff hT hwM, realize_ex] at h1'

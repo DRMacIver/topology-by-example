@@ -61,26 +61,26 @@ theorem exists_levels (hS : S ∈ M) (hT : IsBinarySouslinTreeIn M S) (hD : D �
     (hm : ∀ y ∈ S, ∀ z ∈ S, ∀ i, y ⊆ z → ZFSet.pair y i ∈ D → ZFSet.pair z i ∈ D) :
     ∃ Γ ∈ M, ZFSet.IsFunc (aleph1In M) (aleph1In M) Γ ∧
       ∀ δ ∈ aleph1In M, δ ⊆ apply Γ δ ∧ ∀ s ∈ S, dom s = apply Γ δ → ∀ n ∈ ZFSet.omega,
-        ∀ F ∈ b3FinSubsetsIn M (aleph1In M), F ⊆ δ →
+        ∀ F ∈ finSubsetsIn M (aleph1In M), F ⊆ δ →
           Settles S D s (ZFSet.pair δ (ZFSet.pair n F)) := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  have hΦ := b3FinSubsetsIn_mem (M := M) h1
+  have hΦ := finSubsetsIn_mem (M := M) h1
   have hs := definable_settles hS hD
   have hd := definable_dom (M := M)
   refine exists_selector_of_definable (P := fun δ γ ↦ δ ⊆ γ ∧ ∀ s ∈ S, dom s = γ →
-    ∀ n ∈ ZFSet.omega, ∀ F ∈ b3FinSubsetsIn M (aleph1In M), F ⊆ δ →
+    ∀ n ∈ ZFSet.omega, ∀ F ∈ finSubsetsIn M (aleph1In M), F ⊆ δ →
       Settles S D s (ZFSet.pair δ (ZFSet.pair n F))) h1 h1 (by zfdef [hs, hd]) fun δ hδ ↦ ?_
   have hδM := trans h1 hδ
   have hc := isCountableIn_of_mem_aleph1In hδ
-  have hF := b3FinSubsetsIn_mem (M := M) hδM
+  have hF := finSubsetsIn_mem (M := M) hδM
   obtain ⟨γ, hγ, h⟩ := exists_settled_level hS hT hD hm (prod_mem hw hF)
     (isCountableIn_prod hw hF isCountableIn_omega
-      (b3_hasInjectionIn_finSubsetsIn hδM hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hc)) hδM
+      (hasInjectionIn_finSubsetsIn hδM hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hc)) hδM
   refine ⟨_, union_mem_aleph1In hδ hγ, fun x hx ↦ ZFSet.mem_union.mpr (.inl hx),
     fun s hs hsd n hn F hF' hFδ ↦ h s hs (fun x hx ↦ hsd ▸ ZFSet.mem_union.mpr (.inr hx)) _
       (ZFSet.pair_mem_prod.mpr ⟨hn, ?_⟩)⟩
-  exact (isFins_b3FinSubsetsIn hδM F).mpr ⟨hFδ, ((isFins_b3FinSubsetsIn h1 F).mp hF').2⟩
+  exact (isFins_finSubsetsIn hδM F).mpr ⟨hFδ, ((isFins_finSubsetsIn h1 F).mp hF').2⟩
 
 /-- There is a function on `S × ω` with values in `ω` which is injective on the product of each
 level with `ω`. -/

@@ -53,14 +53,14 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] (V : CTM.{u}) {S : ZFSet.{u}}
 /-- The nodes in a generic branch with codes in a countable set form a set of the ground model. -/
 private theorem branch_mem (hSM : S ∈ M) (hMV : M ⊆ V.carrier) (hS : S ∈ V.carrier)
     (hT : IsBinarySouslinTreeIn V.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) {c o δ : ZFSet.{u}} (hc : c ∈ M)
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) {c o δ : ZFSet.{u}} (hc : c ∈ M)
     (hci : IsInjection S o c) (hδ : δ ∈ M) (hδc : IsCountableIn V.carrier δ) :
     ∃ B ∈ M, ∀ p, p ∈ B ↔ p ∈ G ∧ ∃ x ∈ δ, ZFSet.pair p x ∈ c := by
   have hSV := hS
   have hcV := hMV hc
   have h1 : aleph1In V.carrier ∈ V.carrier := aleph1In_mem
   have ho := isOrdinal_aleph1In (M := V.carrier)
-  have hle := @souslinTreePoset_le_iff V S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   have hdom : Definable2 V.carrier (fun p η : ZFSet.{u} ↦ dom p = η) :=
     (pureDelta0_dom_eq 0 1).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨β, hβ, hb⟩ := exists_bound (V := V.carrier)
@@ -110,9 +110,9 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
     (haleph : aleph1In V.carrier = aleph1In M) (hSM : S ∈ M)
     (hSc : HasInjectionIn M S (aleph1In M)) (hS : S ∈ V.carrier)
     (hT : IsBinarySouslinTreeIn V.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     SupportedSplittingIn (V.extend _ hG).carrier := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let K := (V.extend P hG).carrier
   have hVK : V.carrier ⊆ K := subset_genericExtension P hG.one_mem
   have hK1 : aleph1In K = aleph1In V.carrier := souslinTree_aleph1In_eq V hS hT hG
@@ -224,7 +224,7 @@ theorem SplittingOver.souslinTree (h : SplittingOver M V.carrier) (hMV : M ⊆ V
   obtain ⟨φ, hφ, hφf, hφR⟩ := exists_selector_of_definable hoK hoK hR hRe
   -- The function is bounded by one of the model before the last step.
   obtain ⟨F, hF, hFf, hFd, hFc, hFφ⟩ := ccc_countable_approx V P
-    (b3SouslinTreePoset_hasCCC S hS hT) hG hoV hoV hφ hφf
+    (souslinTreePoset_hasCCC S hS hT) hG hoV hoV hφ hφf
   obtain ⟨g, hg, hgf, hgF⟩ := exists_selector_of_definable
     (P := fun ξ η ↦ ∀ B ∈ ran F, ZFSet.pair ξ B ∈ F → ∀ x ∈ B, x ∈ η) hoV hoV (by
       have := ran_mem hF

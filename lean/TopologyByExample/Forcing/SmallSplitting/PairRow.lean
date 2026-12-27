@@ -73,7 +73,7 @@ section Tree
 
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+  (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 include hG
 
@@ -82,7 +82,7 @@ theorem SplittingNumberLeAleph2In.souslinTree (h : SplittingNumberLeAleph2In M.c
     SplittingNumberLeAleph2In (M.extend _ hG).carrier := by
   obtain ⟨F, hF, h1, h2, h3⟩ := h
   refine ⟨F, subset_genericExtension _ hG.one_mem hF, h1, ?_, ?_⟩
-  · rw [ccc_aleph2In_eq M _ (b3SouslinTreePoset_hasCCC S hS hT) hG]
+  · rw [ccc_aleph2In_eq M _ (souslinTreePoset_hasCCC S hS hT) hG]
     exact (souslinTree_hasInjectionIn_iff M hS hT hG hF aleph2In_mem).mpr h2
   · rwa [souslinTree_powersetIn_omega_eq M hS hT hG]
 
@@ -91,7 +91,7 @@ theorem ContinuumGtAleph2In.souslinTree (h : ContinuumGtAleph2In M.carrier) :
     ContinuumGtAleph2In (M.extend _ hG).carrier := by
   unfold ContinuumGtAleph2In at h ⊢
   rwa [souslinTree_powersetIn_omega_eq M hS hT hG,
-    ccc_aleph2In_eq M _ (b3SouslinTreePoset_hasCCC S hS hT) hG,
+    ccc_aleph2In_eq M _ (souslinTreePoset_hasCCC S hS hT) hG,
     souslinTree_hasInjectionIn_iff M hS hT hG (powersetIn_mem omega_mem) aleph2In_mem]
 
 /-- Forcing with one of two Souslin trees whose product satisfies the countable chain condition
@@ -99,7 +99,7 @@ removes all uncountable `Q`-sets and keeps the other properties. -/
 theorem RemovesQSets.of_pair {T : ZFSet.{u}} (hT' : T ∈ M.carrier)
     (hTT : IsBinarySouslinTreeIn M.carrier T)
     (hc : HasCCC M.carrier
-      (b3ProdPoset (b3SouslinTreePoset S hS hT) (b3SouslinTreePoset T hT' hTT))) :
+      (prodPoset (souslinTreePoset S hS hT) (souslinTreePoset T hT' hTT))) :
     RemovesQSets M.carrier (M.extend _ hG).carrier where
   ch := souslinTree_chIn_iff M hS hT hG
   power := souslinTree_powerAleph1EqContinuumIn_iff M hS hT hG
@@ -113,7 +113,7 @@ theorem RemovesQSets.of_pair {T : ZFSet.{u}} (hT' : T ∈ M.carrier)
   not_borel := fun h h' ↦ h (borelIn_of_souslinTree M hS hT hG h')
   borel := fun hb h ↦ souslinTree_borelIn M hS hT hG h hb
   souslin := ⟨T, subset_genericExtension _ hG.one_mem hT',
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT' hTT hc hG⟩
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT' hTT hc hG⟩
   partition := souslinTree_closedPartitionIn M hS hT hG
 
 end Tree
@@ -138,7 +138,7 @@ theorem exists_holds_all_large_splittingNumberSmall : ∃ N : CTM.{u},
   obtain ⟨S, T, hS, hT, hSS, hTT, hccc⟩ := hW
   obtain ⟨N, hN, h2, h3⟩ : ∃ N : CTM.{u}, RemovesQSets M.carrier N.carrier ∧
       SplittingNumberLeAleph2In N.carrier ∧ ContinuumGtAleph2In N.carrier := by
-    obtain ⟨G, hG, -⟩ := exists_generic M (b3SouslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
+    obtain ⟨G, hG, -⟩ := exists_generic M (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
     exact ⟨M.extend _ hG, .of_pair M hS hSS hG hT hTT hccc, hs2.souslinTree M hS hSS hG,
       (continuumGeAlephOmegaIn_implies_continuumGtAleph2In hc).souslinTree M hS hSS hG⟩
   refine ⟨N, (hcell.removesQSets hN (fun _ ↦ rfl) fun hv ↦ ?_).holds hN.souslin hN.noQSet

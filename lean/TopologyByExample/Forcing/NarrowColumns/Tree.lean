@@ -103,21 +103,21 @@ theorem BoundedTestsIn.splittingColumnsIn_extend {κ : ZFSet.{u}} (h : BoundedTe
   · rw [hreal G hG]
     obtain ⟨i, hi, hii⟩ := hpow
     exact hasInjectionIn_trans (powersetIn_mem (hsub hκ)) (hsub (powersetIn_mem hκ))
-      (hsub (powersetIn_mem omega_mem)) (b3_powerset_le_ground_of_inj M P hG hκ hcard hωκ hPκ)
+      (hsub (powersetIn_mem omega_mem)) (powerset_le_ground_of_inj M P hG hκ hcard hωκ hPκ)
       ⟨i, hsub hi, hii⟩
 
 /-- The last tree preserves splitting columns at continuum `ℵ₃`. -/
 theorem splittingColumnsIn_souslin_aleph3 (h : BoundedTestsIn M.carrier (aleph2In M.carrier))
     (hc : ContinuumEqAleph3In M.carrier) (hp : PowerAleph2LeContinuumIn M.carrier)
     {S : ZFSet.{u}} (hS : S ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier S)
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
-    SplittingColumnsIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier := by
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) :
+    SplittingColumnsIn (M.extend (souslinTreePoset S hS hT) hG).carrier := by
   have hsmall : HasInjectionIn M.carrier S (aleph2In M.carrier) :=
     hasInjectionIn_trans hS aleph1In_mem aleph2In_mem (souslinTree_small hS hT)
       (hasInjectionIn_of_subset aleph1In_mem
         (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In))
   exact h.splittingColumnsIn_extend aleph2In_mem isCardinalIn_aleph2In
-    (omega_subset_alephNatIn 2) hc.1 hc.2 hp hsmall (b3SouslinTreePoset_hasCCC S hS hT)
+    (omega_subset_alephNatIn 2) hc.1 hc.2 hp hsmall (souslinTreePoset_hasCCC S hS hT)
     (fun _ hH ↦ souslinTree_powersetIn_omega_eq M hS hT hH) hG
 
 end TopologyByExample.Forcing.SplittingColumns

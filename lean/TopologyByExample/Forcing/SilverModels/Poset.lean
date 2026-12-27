@@ -128,7 +128,7 @@ theorem silver_finitelyDecisive : FinitelyDecisive V (silver hV) := by
     refine ⟨sep_mem_of_definable (by zfdef) hNV, hD, fun f hf ↦ (hEi.mp hf).2,
       fun f hf F hF s hs hfr ↦ ?_, fun f hf F hF ↦ ?_, fun n hn r hr ↦ ?_⟩
     · obtain ⟨hf, hfs⟩ := hEi.mp hf
-      obtain ⟨-, hFω, hfin⟩ := (mem_b3FinSubsetsIn omega_mem).mp hF
+      obtain ⟨-, hFω, hfin⟩ := (mem_finSubsetsIn omega_mem).mp hF
       have hsN : s ∈ N := by
         refine mem_of_finite hm hne ?_ fun z hz ↦ ?_
         · refine (hfin.finite.image fun i ↦ ZFSet.pair i (apply s i)).subset fun z hz ↦ ?_
@@ -142,7 +142,7 @@ theorem silver_finitelyDecisive : FinitelyDecisive V (silver hV) := by
           (hfr i (ZFSet.pair_mem_prod.mp (hs.1 hc)).1 b
             (ZFSet.pair_mem_prod.mp (hfs.1 hb)).2 hb).elim⟩
     · obtain ⟨hf, hfs⟩ := hEi.mp hf
-      obtain ⟨-, hFω, hfin⟩ := (mem_b3FinSubsetsIn omega_mem).mp hF
+      obtain ⟨-, hFω, hfin⟩ := (mem_finSubsetsIn omega_mem).mp hF
       have hFN : F ∈ N := mem_of_finite hm hne hfin.finite fun z hz ↦ hωs (hFω hz)
       refine hEi.mpr ⟨elemSubmodel_sep_mem_of_pureDelta0 hm.mem hm.regular hm.omega hm.elem hf
         (.ball 1 (.ball 3 (PureDelta0.isPair 1 0 2).not)) [F, zfNat 2] ?_ fun _ _ ↦ Iff.rfl,

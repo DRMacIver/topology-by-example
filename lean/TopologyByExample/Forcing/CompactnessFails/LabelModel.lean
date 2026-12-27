@@ -34,7 +34,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel HechlerSouslin
 
-namespace Frame.IsLabelled
+namespace FSFrame.IsLabelled
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names book}
@@ -106,11 +106,11 @@ theorem isTempered (h : IsLabelled hb hbf raw t d L) (hdW : d.W = aleph1In M.car
     refine ⟨O, hO, hOz, fun ξ hξ hξn z' hz' hξz' hOz' ↦ ?_⟩
     exact (hmeet hζ hξ).mpr (hall ξ hξ hξn z' hz' hξz' hOz')
 
-end Frame.IsLabelled
+end FSFrame.IsLabelled
 
 namespace CompactnessFails
 
-open _root_.TopologyByExample.Forcing.Frame
+open _root_.TopologyByExample.Forcing.FSFrame
 
 /-- **The final model.** Let `T` be a ccc poset on a tree in a ground with an escaping sequence.
 There is a ccc extension with `𝔠 = 2^ℵ₁ = ℵ₂`, with `𝔟 = 𝔰 = ℵ₁ < cov(ℳ), non(ℳ)` and with an
@@ -121,7 +121,7 @@ theorem LabelGround.exists_model {K M₀ M : CTM.{u}} {d : EscapeData.{u}}
     (h0T : ∅ ∈ T.P)
     (hTc : ∀ s ∈ T.P, ∀ s' ∈ T.P, (∃ r ∈ T.P, s ⊆ r ∧ s' ⊆ r) → T.Compat s s') :
     ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
-      HasCCC M.carrier P ∧ HasCCC M.carrier (b3ProdPoset P T) ∧
+      HasCCC M.carrier P ∧ HasCCC M.carrier (prodPoset P T) ∧
       ContinuumEqAleph2In (M.extend P hG).carrier ∧
       PowerAleph1EqContinuumIn (M.extend P hG).carrier ∧
       SplittingNumberEqAleph1In (M.extend P hG).carrier ∧
@@ -177,7 +177,7 @@ theorem LabelGround.exists_model {K M₀ M : CTM.{u}} {d : EscapeData.{u}}
     rw [hd.finite, mem_finSubsetsIn_iff hωK]
   have hFc : IsCountableIn M.carrier d.F := by
     rw [hd.finite]
-    exact (b3_hasInjectionIn_finSubsetsIn hωK hωK (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+    exact (hasInjectionIn_finSubsetsIn hωK hωK (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       isCountableIn_omega).in_larger_model hd.subset
   have hZ0 : ∅ ∈ d.Z := by
     rw [hd.labels]

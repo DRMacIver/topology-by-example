@@ -251,10 +251,10 @@ is proved **true (`T`)**, proved **false (`F`)**, or **currently open in our Lea
 
 | Model | $\mathrm{CH}$ | $\mathfrak{c}=\aleph_2$ | $\aleph_2<\mathfrak{c}$ | $\aleph_\omega\le\mathfrak{c}$ | $\aleph_\omega\le 2^{\mathfrak{c}}$ | $2^{\aleph_1}=\mathfrak{c}$ | $\mathfrak{b}=\aleph_1$ | $\mathfrak{t}=\aleph_1$ | $\mathfrak{t}=\mathfrak{c}$ | $\diamondsuit$ | Souslin | $\clubsuit^*$ | Lean Profile Theorem |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| **1. $L$** (Constructible) | **T** | F | F | F | F | F | **T** | **T** | **T** | **T** | **T** | **T** | [`exists_ctm_model1_L_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) |
-| **2. $L[\mathrm{Add}(\omega, \omega_2)]$** | F | **T** | F | F | F | **T** | **T** | **T** | F | F | **T** | ? | [`exists_ctm_model2_cohen_aleph2_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) |
-| **3. $L[\mathrm{Add}(\omega, \aleph_\omega)]$** | F | F | **T** | **T** | **T** | **T** | **T** | **T** | F | F | **T** | ? | [`exists_ctm_model3_cohen_alephOmega_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) |
-| **4. Solovay–Tennenbaum $\mathrm{MA}(\aleph_1)$** | F | **T** | F | F | F | **T** | F | F | **T** | F | F | F | [`exists_ctm_model4_ma_aleph1_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) |
+| **1. $L$** (Constructible) | **T** | F | F | F | F | F | **T** | **T** | **T** | **T** | **T** | **T** | [`exists_ctm_constructible_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) |
+| **2. $L[\mathrm{Add}(\omega, \omega_2)]$** | F | **T** | F | F | F | **T** | **T** | **T** | F | F | **T** | ? | [`exists_ctm_cohen_aleph2_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) |
+| **3. $L[\mathrm{Add}(\omega, \aleph_\omega)]$** | F | F | **T** | **T** | **T** | **T** | **T** | **T** | F | F | **T** | ? | [`exists_ctm_cohen_alephOmega_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) |
+| **4. Solovay–Tennenbaum $\mathrm{MA}(\aleph_1)$** | F | **T** | F | F | F | **T** | F | F | **T** | F | F | F | [`exists_ctm_ma_aleph1_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean) |
 
 **What these four models already separate:**
 - **Every single one of the 12 axioms** takes both `T` and `F` across these four models—giving full
@@ -331,7 +331,7 @@ collapse of $X$ is literally $L_\gamma$ for some ordinal $\gamma \le \beta$.
 
 **Why each axiom holds or fails in $L$**
 ([`Constructible/Consequences.lean`](../../lean/TopologyByExample/Forcing/Constructible/Consequences.lean),
-[`exists_ctm_model1_L_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
+[`exists_ctm_constructible_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
 
 - **$\mathrm{GCH}$ (hence $\mathrm{CH}$ is T, and $\mathfrak{c} = \aleph_2$, $\aleph_2 < \mathfrak{c}$,
   $\aleph_\omega \le \mathfrak{c}$, $\aleph_\omega \le 2^{\mathfrak{c}}$, $2^{\aleph_1} = \mathfrak{c}$
@@ -386,7 +386,7 @@ forcing preserves all cardinals and cofinalities (`ccc_preserves_cardinals`).
 
 **Why each axiom holds or fails in $L[\mathrm{Add}(\omega, \omega_2)]$**
 ([`Cohen/AlephTwo.lean`](../../lean/TopologyByExample/Forcing/Cohen/AlephTwo.lean),
-[`exists_ctm_model2_cohen_aleph2_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
+[`exists_ctm_cohen_aleph2_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
 
 - **$\mathfrak{c} = \aleph_2$ (T), $\mathrm{CH}$ (F), $\aleph_2 < \mathfrak{c}$ (F),
   $\aleph_\omega \le \mathfrak{c}$ (F):**
@@ -447,7 +447,7 @@ $\mathfrak{c}$ and $2^{\aleph_1}$ at $\aleph_{\omega+1}$!
 
 **Why each axiom holds or fails in $L[\mathrm{Add}(\omega, \aleph_\omega)]$**
 ([`Cohen/AlephOmega.lean`](../../lean/TopologyByExample/Forcing/Cohen/AlephOmega.lean),
-[`exists_ctm_model3_cohen_alephOmega_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
+[`exists_ctm_cohen_alephOmega_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
 
 - **$\aleph_\omega \le \mathfrak{c}$ (T), $\aleph_2 < \mathfrak{c}$ (T),
   $\aleph_\omega \le 2^{\mathfrak{c}}$ (T), $\mathrm{CH}$ (F), $\mathfrak{c} = \aleph_2$ (F):**
@@ -500,7 +500,7 @@ stage-$\alpha$ generic filter produces the desired filter $H \in M_0[G]$
 
 **Why each axiom holds or fails in the $\mathrm{MA}(\aleph_1)$ model**
 ([`Examples/MartinAxiom.lean`](../../lean/TopologyByExample/Forcing/Examples/MartinAxiom.lean),
-[`exists_ctm_model4_ma_aleph1_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
+[`exists_ctm_ma_aleph1_profile`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean)):
 
 - **Four direct consequences of $\mathrm{MA}(\aleph_1)$ (all F):**
   Each is proved purely inside any `[TransitiveModel M]` satisfying `MartinAxiomAleph1In M`, by

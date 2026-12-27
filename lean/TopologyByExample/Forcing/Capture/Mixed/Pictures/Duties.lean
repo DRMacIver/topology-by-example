@@ -61,9 +61,9 @@ include S
 theorem duties (hg : Suits P K N g G) :
     ∃ D, Schedule (world hg) (S.poolSet hg) (S.paths hg) D ∧
       ∀ ⦃p B Q⦄, Run (world hg) (S.poolSet hg) (S.paths hg) D p B Q →
-        Reserved P K N G (b3FinSubsetsIn (world hg) (S.paths hg)) Q := by
+        Reserved P K N G (finSubsetsIn (world hg) (S.paths hg)) Q := by
   obtain ⟨e, hen, he⟩ := S.evaluation hg
-  let Y := b3FinSubsetsIn (world hg) (S.paths hg)
+  let Y := finSubsetsIn (world hg) (S.paths hg)
   let T (H ζ p s : ZFSet.{u}) := ∃ σ ∈ names P K, ZFSet.pair σ p ∈ e ∧ ∃ b ∈ codes P K,
     ZFSet.pair (ZFSet.pair σ ζ) b ∈ H ∧ EvR e b s ∧ Clear p s
   have eq (H ζ p s) : T H ζ p s ↔ Request P K G H ζ p s := by
@@ -77,7 +77,7 @@ theorem duties (hg : Suits P K N g G) :
   have hN := hf.sub S.outer.model.elem.1
   have hn := hf.sub (S.outer.model.trans S.name_set)
   have hc := hf.sub (S.outer.model.trans S.codes_mem)
-  have hy : Y ∈ world hg := b3FinSubsetsIn_mem (S.paths_mem hg)
+  have hy : Y ∈ world hg := finSubsetsIn_mem (S.paths_mem hg)
   have hev := (S.larger hg).trans hen
   have hcl : Definable2 (world hg) Clear := (pure_clear 0 1).toDefinablePred
   have hd : Definable3 (world hg) R := by

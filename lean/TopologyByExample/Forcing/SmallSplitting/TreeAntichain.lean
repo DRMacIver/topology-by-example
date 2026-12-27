@@ -44,13 +44,13 @@ def IsPart (α σ : ZFSet.{u}) : Prop :=
 variable (M) in
 /-- The pairs of a countable ordinal and a finite set which decides values at its elements. -/
 noncomputable def pairs : ZFSet.{u} :=
-  ZFSet.pairSep IsPart (aleph1In M) (b3FinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega))
+  ZFSet.pairSep IsPart (aleph1In M) (finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega))
 
 theorem hen (a : (ℕ → ZFSet.{u}) → ℕ) (ha : FilterMiller.Term M a) : DefTerm M (fun ρ ↦ en (a ρ)) :=
   .en ha
 
-theorem fin_mem : b3FinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega) ∈ M :=
-  b3FinSubsetsIn_mem (prod_mem aleph1In_mem omega_mem)
+theorem fin_mem : finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega) ∈ M :=
+  finSubsetsIn_mem (prod_mem aleph1In_mem omega_mem)
 
 theorem definable_isPart : Definable2 M IsPart := by
   have h0 := empty_mem M
@@ -60,7 +60,7 @@ theorem definable_isPart : Definable2 M IsPart := by
 theorem pairs_mem : pairs M ∈ M := pairSep_mem definable_isPart aleph1In_mem fin_mem
 
 theorem mem_pairs : ZFSet.pair α σ ∈ pairs M ↔ α ∈ aleph1In M ∧
-    σ ∈ b3FinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega) ∧ IsPart α σ := by
+    σ ∈ finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega) ∧ IsPart α σ := by
   refine ZFSet.mem_pairSep.trans ⟨fun ⟨α', h1, σ', h2, he, h⟩ ↦ ?_, fun ⟨h1, h2, h⟩ ↦
     ⟨α, h1, σ, h2, rfl, h⟩⟩
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -127,7 +127,7 @@ theorem definable_isData (he : Definable3 M (fun n x y ↦ de ℕ n = e x y)) (n
 theorem exists_isData
     (hinj : ∀ α ∈ aleph1In M, ∀ β ∈ α, ∀ γ ∈ α, e α β = e α γ → β = γ) (n : ℕ)
     (h : ZFSet.pair α σ ∈ pairs M) :
-    ∃ w ∈ b3FinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega), IsData M e n α σ w := by
+    ∃ w ∈ finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega), IsData M e n α σ w := by
   classical
   obtain ⟨hα, hσ, -⟩ := mem_pairs.mp h
   have hO := aleph1In_mem (M := M)
@@ -211,7 +211,7 @@ theorem exists_same (he : Definable3 M (fun n x y ↦ de ℕ n = e x y))
   have hP := prod_mem hO (omega_mem (M := M))
   have hFin := fin_mem (M := M)
   have hD := definable_isData he (len p)
-  let R (w x : ZFSet.{u}) : Prop := ∃ α ∈ aleph1In M, ∃ σ ∈ b3FinSubsetsIn M
+  let R (w x : ZFSet.{u}) : Prop := ∃ α ∈ aleph1In M, ∃ σ ∈ finSubsetsIn M
     (ZFSet.prod (aleph1In M) ZFSet.omega), x = ZFSet.pair α σ ∧ IsData M e (len p) α σ w
   have hR : Definable2 M R := by
     unfold R
@@ -226,7 +226,7 @@ theorem exists_same (he : Definable3 M (fun n x y ↦ de ℕ n = e x y))
   have hpair {x : ZFSet.{u}} (hx : x ∈ X) : ∃ α σ, x = ZFSet.pair α σ := by
     obtain ⟨α, -, σ, -, rfl, -⟩ := ZFSet.mem_pairSep.mp (hXp hx)
     exact ⟨α, σ, rfl⟩
-  let W := ZFSet.sep (fun w ↦ ∃ x ∈ X, R w x) (b3FinSubsetsIn M
+  let W := ZFSet.sep (fun w ↦ ∃ x ∈ X, R w x) (finSubsetsIn M
     (ZFSet.prod (aleph1In M) ZFSet.omega))
   have hW : W ∈ M := sep_mem_of_definable (by tvdef [hR]) hFin
   have hWu : ¬ IsCountableIn M W := fun hc ↦ by
@@ -239,7 +239,7 @@ theorem exists_same (he : Definable3 M (fun n x y ↦ de ℕ n = e x y))
       obtain ⟨rfl, rfl⟩ := ((hRm hx).mp h).unique (hXp hx) (hXp hy) ((hRm hy).mp h')
       rfl
   obtain ⟨B, hB, hBW, hBu, r, hr, hBr⟩ := delta_system_lemma hW hWu fun w hw ↦
-    ((mem_b3FinSubsetsIn hP).mp (ZFSet.mem_sep.mp hw).1).2.2
+    ((mem_finSubsetsIn hP).mp (ZFSet.mem_sep.mp hw).1).2.2
   have hBd {w : ZFSet.{u}} (hw : w ∈ B) : ∃ α σ, ZFSet.pair α σ ∈ X ∧
       IsData M e (len p) α σ w := by
     obtain ⟨-, x, hx, h⟩ := ZFSet.mem_sep.mp (hBW hw)
@@ -300,7 +300,7 @@ theorem exists_same (he : Definable3 M (fun n x y ↦ de ℕ n = e x y))
       refine hyr (ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ hry hz⟩)
       by_contra hzr
       obtain ⟨β, hβ, n, hn, rfl⟩ := ZFSet.mem_prod.mp
-        (((mem_b3FinSubsetsIn hP).mp (ZFSet.mem_sep.mp (hBW hy)).1).2.1 hz)
+        (((mem_finSubsetsIn hP).mp (ZFSet.mem_sep.mp (hBW hy)).1).2.1 hz)
       refine hyB₀ (ZFSet.mem_sep.mpr ⟨hy, _, ZFSet.pair_mem_prod.mpr ⟨?_, hn⟩, hz, hzr⟩)
       rw [← en_de (α := ℕ) hn] at hz
       rcases (hyd β hβ _).mp hz with ⟨rfl, -⟩ | ⟨hβη, -⟩

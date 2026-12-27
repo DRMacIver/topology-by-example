@@ -45,7 +45,7 @@ theorem safe_def (hmv : M ⊆ V) (D : Params M) (hs : S ∈ V) (hy : Y ∈ V) (h
     (hH : H ∈ V) : Definable2 V (Safe V D S Y e H) := by
   have h1 := hmv (aleph1In_mem (M := M))
   have hω := omega_mem (M := V)
-  have ho := b3FinSubsetsIn_mem hω
+  have ho := finSubsetsIn_mem hω
   have hp := pool_mem (V := V)
   have hE := hmv D.E_mem
   unfold Safe Chosen first OptionAt row
@@ -65,7 +65,7 @@ theorem exists_closed (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
     (hi : IsInjection (pool V) ZFSet.omega e) (hH : H ∈ B) :
     ∃ δ, Closed V D S Y e H δ := by
   have h1 := hmv (aleph1In_mem (M := M))
-  have hA := b3FinSubsetsIn_mem h1
+  have hA := finSubsetsIn_mem h1
   have hΞ := pairSep_mem (safe_def hmv D hs.domain hy he (trans hs.tests hH)) hA h1
   have h0 : ∅ ∈ aleph1In V :=
     isOrdinal_aleph1In.isTransitive _ omega_mem_aleph1In (zfNat_mem_omega 0)
@@ -141,7 +141,7 @@ theorem Closed.large (hc : Closed V D S Y e H δ) (hz : z ∈ S)
 theorem exists_choice (hi : IsInjection (pool V) ZFSet.omega e) {k n : ℕ}
     {A : Set ℕ} (hn : n ≤ k) (hg : D.BigAt k n A)
     (hr : ∀ d ∈ A, ∀ α ∈ a, D.Right Y α k d)
-    (ht : ∀ O ∈ b3FinSubsetsIn V ZFSet.omega, nums O = A →
+    (ht : ∀ O ∈ finSubsetsIn V ZFSet.omega, nums O = A →
       row H z (ZFSet.pair (zfNat n) (ZFSet.pair (zfNat k) O))) :
     ∃ j O, Chosen V D Y e H a z (zfNat n) (ZFSet.pair (zfNat j) O) := by
   obtain ⟨O, ho, hs, rfl⟩ := encode V hg

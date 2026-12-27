@@ -360,7 +360,7 @@ theorem oneStepR_pair_souslinTree {t : ZFSet.{u}} (ht : t ∈ M.carrier)
     (hS : IsBinarySouslinTreeIn M.carrier t) (hT : T.IsIn M.carrier) (hl : l ∈ M.carrier)
     (hr : IsRegularCardinalIn M.carrier l) (h1 : aleph1In M.carrier ∈ l)
     (hA : T.A ∈ heredCardLtIn M.carrier l) (hB : T.B ∈ heredCardLtIn M.carrier l) :
-    OneStepR M T R (b3SouslinTreePoset t ht hS) (ZFSet.pair z₀ (heredCardLtIn M.carrier l)) :=
+    OneStepR M T R (souslinTreePoset t ht hS) (ZFSet.pair z₀ (heredCardLtIn M.carrier l)) :=
   oneStepR_pair_of_totallyProper (PartitionQSet.totallyProper_souslinTree ht hS) hT hl hr h1 hA hB
 
 end TopologyByExample.Forcing.SuppliedRates

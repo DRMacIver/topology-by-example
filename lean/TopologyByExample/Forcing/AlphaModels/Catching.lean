@@ -108,7 +108,7 @@ theorem exists_avoid {P : ForcingPoset M.carrier} {Γ : ZFSet.{u}} (h : IsCode P
     have h2 := P.le_mem
     have h3 := P.P_mem
     exact sep_mem_of_definable (by zfdef) P.P_mem
-  obtain ⟨r, hr, hrp, hav'⟩ := b3_exists_cond_avoiding_of_generic P hG hp hE fun r hr hrG ↦ by
+  obtain ⟨r, hr, hrp, hav'⟩ := exists_cond_avoiding_of_generic P hG hp hE fun r hr hrG ↦ by
     obtain ⟨hrP, j, hj, hjB, q, hq, hjq, hle⟩ := ZFSet.mem_sep.mp hr
     exact hav j hj hjB q (hG.upward hrG hq hle) hjq
   refine ⟨r, hr, hrp, fun j hj hjB q hjq ⟨s, hs, hsr, hsq⟩ ↦ ?_⟩

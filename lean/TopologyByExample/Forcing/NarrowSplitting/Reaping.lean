@@ -29,11 +29,11 @@ open TransitiveModel
 /-- Simultaneous splitting of ℵ₂ reals is preserved by forcing with a Souslin tree. -/
 theorem Tall.SplitsSmall.souslinTree (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) (hs : Tall.SplitsSmall M.carrier) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) (hs : Tall.SplitsSmall M.carrier) :
     Tall.SplitsSmall (M.extend _ hG).carrier := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let N := (M.extend P hG).carrier
-  have hc := b3SouslinTreePoset_hasCCC S hS hT
+  have hc := souslinTreePoset_hasCCC S hS hT
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have h2 := aleph2In_mem (M := M.carrier)
   have hsub : M.carrier ⊆ N := subset_genericExtension P hG.one_mem

@@ -176,14 +176,14 @@ theorem mem_fins {A F : ZFSet.{u}} : F ∈ fins A ↔ F ⊆ A ∧ {x | x ∈ F}.
   rw [fins, ZFSet.mem_sep, ZFSet.mem_powerset]
 
 theorem fins_eq {N : Set ZFSet.{u}} [TransitiveModel N] {A : ZFSet.{u}} (hA : A ∈ N) :
-    fins A = b3FinSubsetsIn N A := by
+    fins A = finSubsetsIn N A := by
   ext F
   rw [mem_fins]
   exact ⟨fun h ↦ fin_of_subset hA h.2 h.1,
     fun h ↦ ⟨fin_subset hA h, CccPrecaliber.finite_of_mem_fin hA h⟩⟩
 
 theorem fins_mem {N : Set ZFSet.{u}} [TransitiveModel N] {A : ZFSet.{u}} (hA : A ∈ N) :
-    fins A ∈ N := fins_eq hA ▸ b3FinSubsetsIn_mem hA
+    fins A ∈ N := fins_eq hA ▸ finSubsetsIn_mem hA
 
 /-- The stems `(n, a)`, where `a` is a finite set of natural numbers. -/
 def stemSet : ZFSet.{u} := ZFSet.prod ZFSet.omega (fins ZFSet.omega)

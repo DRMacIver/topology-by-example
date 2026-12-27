@@ -73,7 +73,7 @@ does not require any encoding of topological rankings.
 
 ## Recommended route using public lower-level results
 
-Begin with exists_ctm_gch_bucketD. Follow the three steps of
+Begin with exists_ctm_gch_leftSepBase. Follow the three steps of
 exists_ctm_gch_higherSouslinTrees123, at κ = ℵ₃, ℵ₂, ℵ₁ in that order.
 The existing iteration after the first line needs only GCH and the appropriate
 regularity facts. In particular higherSouslinPoset_preserves_gchIn,
@@ -160,10 +160,10 @@ joint model and simplify the repeated GCH by .congr.
 ## Alternative with D as the final forcing
 
 Start at exists_ctm_gch_higherSouslinTrees123. Repeat the last 25 lines of
-exists_ctm_gch_bucketD over this model. These rely only on GCH. Extract a public
+exists_ctm_gch_leftSepBase over this model. These rely only on GCH. Extract a public
 generic-extension lemma in BucketDGCH around those private generic base results,
-leaving their proofs intact. The public bucketDPoset_countablyClosed,
-bucketDPoset_aleph2_cc, bucketDPoset_P_size and
+leaving their proofs intact. The public leftSepBasePoset_countablyClosed,
+leftSepBasePoset_aleph2_cc, leftSepBasePoset_P_size and
 countablyClosed_aleph2CC_small_preserves_gchIn give the forcing bounds and GCH.
 Use aleph2CC_and_countablyClosed_preserves_alephNat and
 aleph2CC_and_countablyClosed_preserves_cardSuccIn. The size bound ≤ ℵ₂
@@ -180,26 +180,26 @@ Internal/DeltaSystem.lean only handles finite sets.
   In the ground model consider triples (q,β,t) where q extends p₀, β ∈ Dom(q)
   and q forces f(β) = t ∈ T. The relation is definable from the forcing name.
   Every β occurs since values can be decided and the domain can be enlarged.
-* At each cutoff d < ω₂ classify (q,β) with β ≥ d by their BucketDIsomOver
+* At each cutoff d < ω₂ classify (q,β) with β ≥ d by their LeftSepBaseIsomOver
   type fixing coordinates below d. There are at most ℵ₁ classes by the current
   coding lemmas, using a fixed dummy natural number. Per class take the
   prefix-minimal associated tree nodes. They are an antichain, hence at most
   ℵ₁ in the ground model, and every associated node extends one by minimizing
   prefix length. Choose one representative triple per minimal node per class.
   All these domains together are bounded below a single y < ω₂ with y > d.
-  This replaces the one representative per class in exists_bucketD_reps_bound.
+  This replaces the one representative per class in exists_leftSepBase_reps_bound.
 * Close an increasing chain of length ω₁ under these bounds, as in
-  exists_bucketD_reflection_seq. Let γ be its supremum below ω₂. Pick a triple
+  exists_leftSepBase_reflection_seq. Let γ be its supremum below ω₂. Pick a triple
   (q,γ,t). Countability of Dom(q) bounds Dom(q) ∩ γ below some chain member d.
   The next bound supplies a representative (p,α,s) with Dom(p) ⊆ γ, α ≥ d and
   s ⊆ t. Their common root is the part below d. Off-root domains are ordered,
-  so bucketD_amalgamate with empty targets gives a common extension. It forces
+  so leftSepBase_amalgamate with empty targets gives a common extension. It forces
   comparable nodes at α < γ, a contradiction.
 
 This route entails changing or reproducing the representative and reflection
 steps. The coding and amalgamation arguments themselves can remain intact.
-Relevant private declarations include exists_bucketD_extend_domain,
-bucketD_amalgamate, BucketDIsomOver and the code, boundedness and reflection
+Relevant private declarations include exists_leftSepBase_extend_domain,
+leftSepBase_amalgamate, LeftSepBaseIsomOver and the code, boundedness and reflection
 helpers near lines 5600–8063. Keeping a few new wrapper lemmas in the same file
 or exposing a few helpers is enough. There is no reason to rewrite 7,000 lines.
 

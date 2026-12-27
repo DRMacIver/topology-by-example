@@ -132,11 +132,11 @@ private theorem mem_silverOrd : ZFSet.pair n (ZFSet.pair q p) ∈ silverOrd hV �
 
 /-- The set of all `(t, (d, q))` such that `d` is the union of `q` with the finite set `t`. -/
 private noncomputable def silverPiece : ZFSet.{u} :=
-  ZFSet.sep (fun z ↦ ∃ t ∈ b3FinSubsetsIn V cells,
+  ZFSet.sep (fun z ↦ ∃ t ∈ finSubsetsIn V cells,
     ∃ y ∈ ZFSet.prod (silver hV).P (silver hV).P,
     z = ZFSet.pair t y ∧ ∃ d ∈ (silver hV).P, ∃ q ∈ (silver hV).P, y = ZFSet.pair d q ∧
       (∀ x ∈ d, x ∈ q ∨ x ∈ t) ∧ (∀ x ∈ q, x ∈ d) ∧ ∀ x ∈ t, x ∈ d)
-    (ZFSet.prod (b3FinSubsetsIn V cells) (ZFSet.prod (silver hV).P (silver hV).P))
+    (ZFSet.prod (finSubsetsIn V cells) (ZFSet.prod (silver hV).P (silver hV).P))
 
 private theorem mem_silverPiece (h : ZFSet.pair t (ZFSet.pair d q) ∈ silverPiece hV) :
     d = q ∪ t := by
@@ -147,7 +147,7 @@ private theorem mem_silverPiece (h : ZFSet.pair t (ZFSet.pair d q) ∈ silverPie
   rw [ZFSet.mem_union]
   exact ⟨h3 x, fun h ↦ h.elim (h4 x) (h5 x)⟩
 
-private theorem union_mem_silverPiece (ht : t ∈ b3FinSubsetsIn V cells) (hq : q ∈ (silver hV).P)
+private theorem union_mem_silverPiece (ht : t ∈ finSubsetsIn V cells) (hq : q ∈ (silver hV).P)
     (hd : q ∪ t ∈ (silver hV).P) : ZFSet.pair t (ZFSet.pair (q ∪ t) q) ∈ silverPiece hV := by
   have h1 := ZFSet.pair_mem_prod.mpr ⟨hd, hq⟩
   exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ht, h1⟩, t, ht, _, h1, rfl, _, hd, q, hq, rfl,
@@ -156,20 +156,20 @@ private theorem union_mem_silverPiece (ht : t ∈ b3FinSubsetsIn V cells) (hq : 
 
 /-- A function from a finite set of natural numbers to `2` is a finite set of cells in the
 model. -/
-private theorem function_mem (hF : F ∈ b3FinSubsetsIn V ZFSet.omega)
-    (hs : ZFSet.IsFunc F (zfNat.{u} 2) s) (hsV : s ∈ V) : s ∈ b3FinSubsetsIn V cells := by
-  obtain ⟨-, hFω, hfin⟩ := (mem_b3FinSubsetsIn omega_mem).mp hF
-  refine (mem_b3FinSubsetsIn cells_mem).mpr ⟨hsV, subset_cells hFω hs, ?_⟩
-  refine PartitionPromise.isFiniteIn_of_finite hsV ?_
+private theorem function_mem (hF : F ∈ finSubsetsIn V ZFSet.omega)
+    (hs : ZFSet.IsFunc F (zfNat.{u} 2) s) (hsV : s ∈ V) : s ∈ finSubsetsIn V cells := by
+  obtain ⟨-, hFω, hfin⟩ := (mem_finSubsetsIn omega_mem).mp hF
+  refine (mem_finSubsetsIn cells_mem).mpr ⟨hsV, subset_cells hFω hs, ?_⟩
+  refine isFiniteIn_of_finite hsV ?_
   refine (hfin.finite.image fun i ↦ ZFSet.pair i (apply s i)).subset fun z hz ↦ ?_
   obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hs.1 hz)
   exact ⟨i, hi, congrArg (ZFSet.pair i) (apply_eq_of_mem (isFunction_of_isFunc hs) hz)⟩
 
 /-- Each condition is compatible with some function on a given finite set of places. -/
-private theorem exists_compatible (hF : F ∈ b3FinSubsetsIn V ZFSet.omega) (hr : r ∈ V)
+private theorem exists_compatible (hF : F ∈ finSubsetsIn V ZFSet.omega) (hr : r ∈ V)
     (hrs : IsSilver r) :
     ∃ s ∈ V, ZFSet.IsFunc F (zfNat.{u} 2) s ∧ IsSilver (r ∪ s) := by
-  obtain ⟨hFV, hFω, -⟩ := (mem_b3FinSubsetsIn omega_mem).mp hF
+  obtain ⟨hFV, hFω, -⟩ := (mem_finSubsetsIn omega_mem).mp hF
   have h2 : zfNat.{u} 2 ∈ V := TransitiveModel.trans omega_mem (zfNat_mem_omega 2)
   let s := ZFSet.pairSep (fun i b ↦ ZFSet.pair i b ∈ r ∨
     ((∀ c ∈ zfNat.{u} 2, ZFSet.pair i c ∉ r) ∧ b = ∅)) F (zfNat 2)
@@ -204,10 +204,10 @@ private theorem exists_compatible (hF : F ∈ b3FinSubsetsIn V ZFSet.omega) (hr 
 /-- A dense set is met with each function on a finite set of free places. -/
 private theorem exists_extension (hp : p ∈ (silver hV).P)
     (hden : ∀ r, (silver hV).Le r p → ∃ d ∈ D, (silver hV).Le d r)
-    (hF : F ∈ b3FinSubsetsIn V ZFSet.omega) (hfree : ∀ i ∈ F, Free p i) :
+    (hF : F ∈ finSubsetsIn V ZFSet.omega) (hfree : ∀ i ∈ F, Free p i) :
     ∃ q, (silver hV).Le q p ∧ (∀ i ∈ F, Free q i) ∧
       ∀ s, ZFSet.IsFunc F (zfNat.{u} 2) s → q ∪ s ∈ (silver hV).P ∧ ∃ a ∈ D, a ⊆ q ∪ s := by
-  obtain ⟨hFV, hFω, hfin⟩ := (mem_b3FinSubsetsIn omega_mem).mp hF
+  obtain ⟨hFV, hFω, hfin⟩ := (mem_finSubsetsIn omega_mem).mp hF
   have h2 : zfNat.{u} 2 ∈ V := TransitiveModel.trans omega_mem (zfNat_mem_omega 2)
   have hsV {s : ZFSet.{u}} (hs : ZFSet.IsFunc F (zfNat.{u} 2) s) : s ∈ V := by
     suffices h : {z | z ∈ s}.Finite by
@@ -250,7 +250,7 @@ private theorem exists_extension (hp : p ∈ (silver hV).P)
 
 /-- **Silver forcing** has fusion with finitely many pieces. -/
 private theorem fusing_silver :
-    Fusing V (silver hV) (silverOrd hV) (silverPiece hV) (b3FinSubsetsIn V cells) where
+    Fusing V (silver hV) (silverOrd hV) (silverPiece hV) (finSubsetsIn V cells) where
   mem := by
     have h1 := (silver hV).P_mem
     have h2 := (silver hV).le_mem
@@ -312,13 +312,13 @@ private theorem fusing_silver :
   func _ _ _ _ h h' := (mem_silverPiece hV h).trans (mem_silverPiece hV h').symm
   fin D hD hDP hopen p hp hden n := by
     obtain ⟨hpV, hps⟩ := (mem_silver hV).mp hp
-    have hF : keptSet (zfNat n) p ∈ b3FinSubsetsIn V ZFSet.omega := by
+    have hF : keptSet (zfNat n) p ∈ finSubsetsIn V ZFSet.omega := by
       have h1 := keptSet_mem (TransitiveModel.trans omega_mem (zfNat_mem_omega n)) hpV
-      exact (mem_b3FinSubsetsIn omega_mem).mpr ⟨h1, ZFSet.sep_subset,
-        PartitionPromise.isFiniteIn_of_finite h1 (finite_keptSet hps n)⟩
+      exact (mem_finSubsetsIn omega_mem).mpr ⟨h1, ZFSet.sep_subset,
+        isFiniteIn_of_finite h1 (finite_keptSet hps n)⟩
     obtain ⟨q, hqp, hqF, h⟩ := exists_extension hV hp hden hF
       fun i hi ↦ (mem_keptSet.mp hi).2.1
-    have hfin := ((mem_b3FinSubsetsIn omega_mem).mp hF).2.2.finite
+    have hfin := ((mem_finSubsetsIn omega_mem).mp hF).2.2.finite
     refine ⟨q, (mem_silverOrd hV).mpr ⟨zfNat_mem_omega n, hqp, fun i hi ↦
       hqF i (mem_keptSet.mpr hi)⟩,
       (q ∪ ·) '' {s | s ∈ V ∧ ZFSet.IsFunc (keptSet (zfNat n) p) (zfNat.{u} 2) s},
@@ -340,22 +340,22 @@ private theorem fusing_silver :
 
 /-- The finite subsets of a set of a model are the same in all larger models. -/
 private theorem finSubsets_eq {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    (h : V ⊆ W) {A : ZFSet.{u}} (hA : A ∈ V) : b3FinSubsetsIn W A = b3FinSubsetsIn V A := by
+    (h : V ⊆ W) {A : ZFSet.{u}} (hA : A ∈ V) : finSubsetsIn W A = finSubsetsIn V A := by
   ext F
-  rw [mem_b3FinSubsetsIn hA, mem_b3FinSubsetsIn (h hA)]
+  rw [mem_finSubsetsIn hA, mem_finSubsetsIn (h hA)]
   constructor
   · rintro ⟨-, hFA, hF⟩
     have hfin : {x | x ∈ F}.Finite := hF.finite
     obtain ⟨F', hF', he⟩ := finite_mem hfin fun x hx ↦ TransitiveModel.trans hA (hFA hx)
     obtain rfl : F' = F := ZFSet.ext he
-    exact ⟨hF', hFA, PartitionPromise.isFiniteIn_of_finite hF' hfin⟩
+    exact ⟨hF', hFA, isFiniteIn_of_finite hF' hfin⟩
   · rintro ⟨hFV, hFA, hF⟩
-    exact ⟨h hFV, hFA, PartitionPromise.isFiniteIn_of_finite (h hFV) hF.finite⟩
+    exact ⟨h hFV, hFA, isFiniteIn_of_finite (h hFV) hF.finite⟩
 
 /-- **Silver forcing** has the one-step preservation property for lines, for each parameter `X`
 such that suitable submodels containing `X` contain the set of finite sets of cells. -/
 theorem preservesLines_silver {W : CTM.{u}} (hW : M.carrier ⊆ W.carrier)
-    (hX : ∀ θ N, ArithModel W.carrier θ N → X ∈ N → b3FinSubsetsIn W.carrier cells.{u} ∈ N) :
+    (hX : ∀ θ N, ArithModel W.carrier θ N → X ∈ N → finSubsetsIn W.carrier cells.{u} ∈ N) :
     PreservesLines W.carrier (silver hW) C Ω B X := by
   refine preservesLines_of_fusing (fusing_silver hW) fun θ N A hP hl hXN ↦ ?_
   have hm := A.model
@@ -366,7 +366,7 @@ theorem preservesLines_silver {W : CTM.{u}} (hW : M.carrier ⊆ W.carrier)
   have hPP := prod_mem_submodel hm hP hP
   refine ⟨sep_mem_model hm (prod_mem_submodel hm hω hl) (by bdef hne),
     sep_mem_model hm (prod_mem_submodel hm hI hPP) (by bdef hne), hI, fun t ht ↦ ?_⟩
-  obtain ⟨-, htc, hfin⟩ := (mem_b3FinSubsetsIn cells_mem).mp ht
+  obtain ⟨-, htc, hfin⟩ := (mem_finSubsetsIn cells_mem).mp ht
   refine mem_of_finite hm hne hfin.finite fun z hz ↦ ?_
   obtain ⟨i, hi, b, hb, rfl⟩ := ZFSet.mem_prod.mp (htc hz)
   have hωs := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 hne
@@ -383,7 +383,7 @@ theorem exists_lines_silver (hCH : CHIn M.carrier) {Y : ZFSet.{u}} (hY : Y ∈ M
       ∀ (W : Set ZFSet.{u}) [TransitiveModel W] (θ N : ZFSet.{u}),
         ArithModel W θ N → X ∈ N → Y ∈ N := by
   obtain ⟨C, B, A, e, _, L⟩ := PartitionQSet.exists_lines hCH
-  obtain ⟨X, L, hX⟩ := L.withParam (pair_mem (b3FinSubsetsIn_mem (cells_mem (V := M.carrier))) hY)
+  obtain ⟨X, L, hX⟩ := L.withParam (pair_mem (finSubsetsIn_mem (cells_mem (V := M.carrier))) hY)
   have hp (W : Set ZFSet.{u}) [TransitiveModel W] (θ N : ZFSet.{u}) (hm : ArithModel W θ N)
       (hN : X ∈ N) := elemSubmodel_pair_proj_mem hm.model.mem hm.model.regular hm.model.elem.2.2
         (hX W θ N hm hN)

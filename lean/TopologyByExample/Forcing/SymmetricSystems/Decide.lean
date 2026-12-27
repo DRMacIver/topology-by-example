@@ -76,7 +76,7 @@ section Branch
 
 variable (M : CTM.{u}) {T : ZFSet.{u}} (hTM : T ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier T) {h : Set ZFSet.{u}}
-  (hh : IsGeneric (b3SouslinTreePoset T hTM hT) h)
+  (hh : IsGeneric (souslinTreePoset T hTM hT) h)
 
 /-- A branch adds no function on a countable ordinal with values in a set of the ground model. -/
 theorem branch_func_mem (hα : α ∈ aleph1In M.carrier) {A : ZFSet.{u}} (hA : A ∈ M.carrier)
@@ -89,7 +89,7 @@ theorem branch_func_mem (hα : α ∈ aleph1In M.carrier) {A : ZFSet.{u}} (hA : 
 theorem branch_bound (hα : α ∈ aleph1In M.carrier) (hf : f ∈ (M.extend _ hh).carrier)
     (hff : ZFSet.IsFunc α T f) (hfh : ∀ ξ ∈ α, apply f ξ ∈ h) :
     ∃ t ∈ h, ∀ ξ ∈ α, apply f ξ ⊆ t := by
-  have hle := @souslinTreePoset_le_iff M T hTM hT
+  have hle := @souslinTreePoset_le_iff _ _ T hTM hT
   replace hf := branch_func_mem M hTM hT hh hα hTM hf hff
   have hp {ξ : ZFSet.{u}} (hξ : ξ ∈ α) : ZFSet.pair ξ (apply f ξ) ∈ f :=
     pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hξ)
@@ -179,7 +179,7 @@ set. -/
 
 /-- **The dichotomy.** -/
 theorem exists_decision
-    (hno : ∀ h (hh : IsGeneric (b3SouslinTreePoset T hTM hT) h),
+    (hno : ∀ h (hh : IsGeneric (souslinTreePoset T hTM hT) h),
       ¬ HasFreeSequenceOver M.carrier (M.extend _ hh).carrier Q.R)
     (hF : F ∈ M.carrier) (hmono : ∀ b ∈ infs M.carrier, ∀ b' ∈ infs M.carrier,
       ∀ z, Forcing.AlmostSubset b' b → ZFSet.pair b z ∈ F → ZFSet.pair b' z ∈ F)
@@ -187,8 +187,8 @@ theorem exists_decision
     ∃ b ∈ infs M.carrier, Forcing.AlmostSubset b b₀ ∧ ∃ t ∈ T, t₀ ⊆ t ∧
       (Q.No T F b t ∨ Q.Yes T F b t) := by
   by_contra! hcon
-  obtain ⟨h, hh, hth⟩ := exists_generic M (b3SouslinTreePoset T hTM hT) ht₀
-  have hle := @souslinTreePoset_le_iff M T hTM hT
+  obtain ⟨h, hh, hth⟩ := exists_generic M (souslinTreePoset T hTM hT) ht₀
+  have hle := @souslinTreePoset_le_iff _ _ T hTM hT
   let N := (M.extend _ hh).carrier
   have hsub : M.carrier ⊆ N := subset_genericExtension _ hh.one_mem
   have h1 := aleph1In_mem (M := M.carrier)
@@ -325,7 +325,7 @@ theorem exists_decision
         push Not at hn
         obtain ⟨b', hb', hba, x', hx', s, hs, hsp, hsF, hxa⟩ := hn
         rcases hsp with h | h
-        · exact ⟨p, hp, (b3SouslinTreePoset T hTM hT).le_refl p hp, b', hb', hba, x', hx',
+        · exact ⟨p, hp, (souslinTreePoset T hTM hT).le_refl p hp, b', hb', hba, x', hx',
             Q.mem_tab.mpr ⟨hx', hxa⟩, s, hs, h, hsF⟩
         · exact ⟨s, hs, hle.mpr ⟨hs, hp, h⟩, b', hb', hba, x', hx',
             Q.mem_tab.mpr ⟨hx', hxa⟩, s, hs, fun _ h ↦ h, hsF⟩

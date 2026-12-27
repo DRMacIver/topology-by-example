@@ -39,7 +39,7 @@ section
 /-- A model of `V = L`. It satisfies GCH, `♢*`, `CH`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, `𝔱 = 𝔠`, `♢` and `♣*`, and
 it has a binary Souslin tree. The statements `𝔠 = ℵ₂`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠` and
 `2^{ℵ₁} = 𝔠` fail. -/
-theorem exists_ctm_model1_L_profile :
+theorem exists_ctm_constructible_profile :
     ∃ M : CTM.{u},
       CHIn M.carrier ∧
       ¬ ContinuumEqAleph2In M.carrier ∧
@@ -74,7 +74,7 @@ theorem exists_ctm_model1_L_profile :
 /-- Forcing with `Add(ω, ω₂)` over a model of `V = L` gives a model of `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`,
 `𝔟 = ℵ₁` and `𝔱 = ℵ₁` with a binary Souslin tree. The statements `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`,
 `ℵ_ω ≤ 2^𝔠`, `𝔱 = 𝔠` and `♢` fail. The value of `♣*` is not stated. -/
-theorem exists_ctm_model2_cohen_aleph2_profile :
+theorem exists_ctm_cohen_aleph2_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧
@@ -115,7 +115,7 @@ theorem exists_ctm_model2_cohen_aleph2_profile :
 /-- Forcing with `Add(ω, ℵ_ω)` over a model of `V = L` gives a model of `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`,
 `ℵ_ω ≤ 2^𝔠`, `2^{ℵ₁} = 𝔠`, `𝔟 = ℵ₁` and `𝔱 = ℵ₁` with a binary Souslin tree. The statements `CH`,
 `𝔠 = ℵ₂`, `𝔱 = 𝔠` and `♢` fail. The value of `♣*` is not stated. -/
-theorem exists_ctm_model3_cohen_alephOmega_profile :
+theorem exists_ctm_cohen_alephOmega_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ¬ ContinuumEqAleph2In M.carrier ∧
@@ -152,7 +152,7 @@ theorem exists_ctm_model3_cohen_alephOmega_profile :
 /-- A finite support iteration of length `ω₂` of ccc posets over a model of `V = L` gives a model of
 `MA(ℵ₁)`, `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠` and `𝔱 = 𝔠`. In it `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`,
 `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, `♢` and `♣*` fail, and there is no binary Souslin tree. -/
-theorem exists_ctm_model4_ma_aleph1_profile :
+theorem exists_ctm_ma_aleph1_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧

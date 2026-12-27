@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Iteration
-public import TopologyByExample.Forcing.CompactnessFails.WideChain
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 import TopologyByExample.Forcing.LongMixedTower.WidePad
 import TopologyByExample.Forcing.LongMixedTower.WideParam
@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Tall
 
-open TransitiveModel CoherentTree Frame
+open TransitiveModel CoherentTree FSFrame
 
 /-- A preorder with top zero and no antichain as large as `c`. -/
 def Accept (N : Set ZFSet.{u}) (c W R : ZFSet.{u}) : Prop :=
@@ -82,11 +82,11 @@ private theorem Uses.ccc {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPos
     refine ZFSet.mem_singleton.mpr (by_contra fun hne ↦ ha.2 y hy x hx hne ?_)
     exact ⟨y, ha.1 hy, Q.le_refl _ (ha.1 hy), ht y (ha.1 hy) x (ha.1 hx)⟩
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- At every stage the proposal has been tested in the corresponding extension. -/
-def Book (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+def Book (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) (raw : ZFSet.{u}) : Prop :=
   ∀ α, ∀ hα : α ∈ I.L, HasCCC M.carrier (I.before hb hbf hα) ∧
     ∀ K, ∀ hK : IsGeneric (I.before hb hbf hα) K, Uses (M.extend _ hK).carrier
@@ -104,7 +104,7 @@ theorem stage {α : ZFSet.{u}} (hα : α ∈ I.L)
   rw [← ccc_aleph1In_eq M _ hc hK] at hm
   have hQ := hm.ccc (Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hα)
     (apply_mem_codomain hbf hα) hg hK)
-  refine prod_hasCCC_comm (b3_prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
+  refine prod_hasCCC_comm (prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
     (empty_mem _)), isCountableIn_singleton (singleton_mem (empty_mem _)), fun C hC ↦ ?_,
       fun p hp ↦ ⟨{∅}, ZFSet.mem_singleton.mpr rfl, hp⟩⟩ hQ)
   rw [ZFSet.mem_singleton.mp hC]
@@ -113,7 +113,7 @@ theorem stage {α : ZFSet.{u}} (hα : α ∈ I.L)
   exact ForcingPoset.le_refl _ _ (ZFSet.mem_singleton.mpr rfl)
 
 /-- The iteration built from the listing. -/
-theorem exists_book (I : Frame M.carrier) (hr : raw ∈ M.carrier)
+theorem exists_book (I : FSFrame M.carrier) (hr : raw ∈ M.carrier)
     (hrf : ZFSet.IsFunc I.L I.names raw) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
       Book I hb hbf raw := by
@@ -125,7 +125,7 @@ theorem exists_book (I : Frame M.carrier) (hr : raw ∈ M.carrier)
   have hS : S ∈ (M.extend _ hK).carrier := I.eval_mem_ext hs (apply_mem_codomain hrf hα)
     (genericSet_mem_genericExtension _ hK.toIsFilter)
   by_cases h : Accept (M.extend _ hK).carrier (aleph1In M.carrier) I.W S
-  · exact ⟨S, hS, ZFSet.sep_subset, Or.inl ⟨h, rfl⟩⟩
+  · exact ⟨S, hS, nameValue_subset, Or.inl ⟨h, rfl⟩⟩
   exact ⟨_, prod_mem (hs I.W_mem) (hs I.W_mem), subset_rfl,
     Or.inr ⟨h, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩⟩
 
@@ -135,9 +135,9 @@ theorem Book.ccc (h : Book I hb hbf raw) :
   I.ccc hb hbf _ _ fun β hβ _ ↦ stage hβ (h β hβ).1 (h β hβ).2
 
 /-- Every stage uses a preorder. -/
-theorem Book.good (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
+theorem Book.good [I.AllPreorders] (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
     I.Good α (I.le book α) (apply book α) := by
-  refine (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
+  refine AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
     (apply_mem_codomain hbf hα)).mpr fun K hK ↦ ?_
   let R := I.eval (apply book α) (genericSet (I.before hb hbf hα) K)
   have hits {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ R) := (I.mem_eval.mp h)

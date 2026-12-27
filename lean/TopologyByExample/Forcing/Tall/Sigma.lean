@@ -43,7 +43,7 @@ theorem exists_sigma (M : CTM.{u})
   obtain ⟨book, hb, hbf, h⟩ := exists_sigmaBook I hr hrf
   exact ⟨book, hb, hbf, raw, h, hhit⟩
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
   {G : Set ZFSet.{u}}
 
 /-- Every initial segment has the countable chain condition. -/
@@ -59,8 +59,8 @@ theorem SigmaBook.preserves {hbf : ZFSet.IsFunc I.L I.names book} (h : SigmaBook
     (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
     {S : ZFSet.{u}} (hS : S ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier S) :
     IsBinarySouslinTreeIn (M.extend _ hG).carrier S :=
-  b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS hT
-    (I.prod_ccc hb hbf _ (b3SouslinTreePoset_hasCCC S hS hT) _ _
+  prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS hT
+    (I.prod_ccc hb hbf _ (souslinTreePoset_hasCCC S hS hT) _ _
       (fun α hα _ ↦ h.stages _ α hα)) hG
 
 /-- Cardinal consequences of using only σ-centred orders in the narrow iteration. -/

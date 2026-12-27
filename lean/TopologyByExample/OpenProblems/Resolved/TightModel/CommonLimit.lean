@@ -69,7 +69,7 @@ theorem limit_iff (hf : f ∈ M.carrier) (hb : B ∈ M.carrier) (hx : x ∈ E.Y)
   obtain ⟨G, hg, htg⟩ := exists_generic M E.poset ht
   obtain ⟨r, hr, hh⟩ := (E.tail_iff hg hf hb hi).mp (h G hg i hi ⟨t, htg, hit⟩)
   obtain ⟨q, hq, hqt, hqr⟩ := hg.directed htg hr
-  have le := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have le := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   exact ⟨_, hg.subset hq, (le.mp hqt).2.2, E.inside_up (le.mp hqr).2.2 hh⟩
 
 /-- Existence of a local limit is a thinning test. -/
@@ -86,7 +86,7 @@ theorem thinning (hc : E.BranchCompact) (hf : f ∈ M.carrier)
   obtain ⟨B, hb, hba, x, hx, h⟩ := hc G hg f hf hF A ha
   obtain ⟨s, hs, h⟩ := (E.along_iff hg hf (Indices.mem_pool.mp hb).1 hx).mp h
   obtain ⟨r, hr, hrt, hrs⟩ := hg.directed htg hs
-  have le := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have le := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   exact ⟨_, hg.subset hr, (le.mp hrt).2.2, B, hb, hba, x, hx,
     fun q hq hrq ↦ h q hq fun _ hy ↦ hrq ((le.mp hrs).2.2 hy)⟩
 

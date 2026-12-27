@@ -112,7 +112,7 @@ theorem exists_maxIdeal : ∃ J, MaxIdeal V X τ φ J := by
   have hXR := prod_mem hX hR
   have hY := S₀.pts_mem
   have hE := fms_mem hX
-  have hFE : b3FinSubsetsIn V (fms V X) ∈ V := b3FinSubsetsIn_mem hE
+  have hFE : finSubsetsIn V (fms V X) ∈ V := finSubsetsIn_mem hE
   have hsome := definable_inSome hX
   have hω := omega_mem (M := V)
   have h2 : zfNat.{u} 2 ∈ V := trans hω (zfNat_mem_omega 2)
@@ -123,7 +123,7 @@ theorem exists_maxIdeal : ∃ J, MaxIdeal V X τ φ J := by
   obtain ⟨γ, hγ, hγo, e, he, hef, hes⟩ := TransitiveModel.choice hE
   have heF := isFunction_of_isFunc hef
   let Sg (O : ZFSet.{u}) : Prop := ∃ p ∈ φ, p ∈ ZFSet.prod X (rls V) ∧ Single p O
-  let G (α r : ZFSet.{u}) : Prop := ∀ F ∈ b3FinSubsetsIn V (fms V X), (∀ O ∈ F,
+  let G (α r : ZFSet.{u}) : Prop := ∀ F ∈ finSubsetsIn V (fms V X), (∀ O ∈ F,
     (∃ β ∈ α, ZFSet.pair β (zfNat 1) ∈ r ∧ ZFSet.pair β O ∈ e) ∨ Sg O) →
       ∃ x ∈ pts V X τ, (∀ O ∈ fms V X, ZFSet.pair α O ∈ e → ¬ InSome V X x O) ∧
         ∀ O ∈ F, ¬ InSome V X x O

@@ -213,7 +213,7 @@ theorem exists_isNext_of_eq {N : CTM.{u}} (hCH : CHIn N.carrier)
     (hf : IsFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) R)
     (hs : IsSplittingFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) R)
     (hTM : T ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier T)
-    (hno : ∀ b (hb : IsGeneric (b3SouslinTreePoset T hTM hT) b),
+    (hno : ∀ b (hb : IsGeneric (souslinTreePoset T hTM hT) b),
       ¬ HasFreeSequenceOver N.carrier (N.extend _ hb).carrier R) :
     ∃ s, ∃ (hs : s ∈ N.carrier) (h' : IsOrderOn X s), IsNext N T R hX hs h' := by
   subst hXe
@@ -236,7 +236,7 @@ theorem hasFreeSequenceOver_mixed (hGCH : GCHIn M.carrier) (hbk : IsBookkeeping 
     let R := decodeRel (stage hG hα).carrier α (val (upTo (S := mixed D hS hΛ hb) α G) (apply ν α))
     IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R →
     IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R →
-    (∀ d (hd : IsGeneric (b3SouslinTreePoset S (ground_stage hG hα hS) hTα) d),
+    (∀ d (hd : IsGeneric (souslinTreePoset S (ground_stage hG hα hS) hTα) d),
       ¬ HasFreeSequenceOver (stage hG hα).carrier ((stage hG hα).extend _ hd).carrier R) →
     HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier R := by
   intro R hf hsp hno

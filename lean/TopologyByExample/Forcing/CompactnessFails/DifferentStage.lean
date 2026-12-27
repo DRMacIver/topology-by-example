@@ -20,7 +20,7 @@ functions of the model, and a sequence of zeros and ones avoiding every nowhere 
 model, and which keeps a given family of functions unbounded.
 
 * `DifferentStage`: the properties of the preorder.
-* `Frame.exists_different_book`: iterations of such stages, given their existence.
+* `FSFrame.exists_different_book`: iterations of such stages, given their existence.
 * `DifferentStage.exists_different`, `DifferentStage.exists_cohen`: the reals which are added.
 
 The proofs are adapted from `TopologyByExample.Forcing.CanjarIteration`.
@@ -150,7 +150,7 @@ private theorem pure_property : PureFormula (Property.{u}) := by
 
 private theorem property_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R O Q B : ZFSet.{u}}
     {a : ZFSet.{u}} (hQ : Q ∈ T) (hB : B ∈ T) :
-    Property T (Frame.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair Q B)) a) ↔
+    Property T (FSFrame.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair Q B)) a) ↔
       (Unbounded T O B ∧ DifferentStage T O ZFSet.omega Q B R) ∨
       (¬ Unbounded T O B ∧ ∀ ξ ∈ O, ∀ η ∈ O, ZFSet.pair ξ η ∈ R) := by
   constructor
@@ -231,9 +231,9 @@ private theorem isSigmaCentredIn_of_hasColours {N : Set ZFSet.{u}} [TransitiveMo
     refine sep_mem' hP ?_
     zfdef
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} (I : Frame M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier)
 
 /-- The iterand at `β` is a stage as long as the family `B` is unbounded. -/
 @[expose] def IsDifferentBook (B : ZFSet.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
@@ -246,7 +246,7 @@ variable {M : CTM.{u}} (I : Frame M.carrier)
           (I.eval (apply book β) (genericSet (I.before hb hbf hβ) K))
 
 /-- An iterand which is a stage or trivial. -/
-private theorem different_stage {B Q book : ZFSet.{u}} (hb : book ∈ M.carrier)
+private theorem different_stage [I.AllPreorders] {B Q book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (hc : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hβ) K),
       (Unbounded (M.extend _ hK).carrier I.W B ∧
@@ -256,7 +256,7 @@ private theorem different_stage {B Q book : ZFSet.{u}} (hb : book ∈ M.carrier)
         I.eval (apply book β) (genericSet (I.before hb hbf hβ) K))) :
     I.Good β (I.le book β) (apply book β) ∧
       ∀ T : ForcingPoset M.carrier, I.StageCCC hb hbf T hβ := by
-  refine ⟨(I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
+  refine ⟨AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
     (apply_mem_codomain hbf hβ)).mpr fun K hK ↦ ?_, fun T ↦
       I.stageCCC_of_sigmaCentred hb hbf T hβ fun hg K hK ↦ ?_⟩
   · rcases hc K hK with ⟨-, h⟩ | ⟨-, h⟩
@@ -276,7 +276,7 @@ private theorem different_stage {B Q book : ZFSet.{u}} (hb : book ∈ M.carrier)
 /-- **The iteration of stages.** If stages exist in ccc extensions in which the family is
 unbounded, then there is an iteration whose iterands are stages as long as the family is
 unbounded. -/
-theorem exists_different_book {B : ZFSet.{u}} (hB : B ∈ M.carrier)
+theorem exists_different_book [I.AllPreorders] {B : ZFSet.{u}} (hB : B ∈ M.carrier)
     (hex : ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
       (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) →
       ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
@@ -315,7 +315,7 @@ variable {I} {B book : ZFSet.{u}} {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc 
 /-- The product of the iteration with a ccc poset has the countable chain condition. -/
 theorem IsDifferentBook.prod_ccc (h : I.IsDifferentBook B hb hbf) {T : ForcingPoset M.carrier}
     (hT : HasCCC M.carrier T) {α : ZFSet.{u}} (hα : α ∈ insert I.L I.L) :
-    HasCCC M.carrier (b3ProdPoset (I.poset book hb hbf α hα) T) :=
+    HasCCC M.carrier (prodPoset (I.poset book hb hbf α hα) T) :=
   I.prod_ccc hb hbf T hT α hα fun β hβ _ ↦ (h β hβ).2.1 T
 
 /-- The iteration has the countable chain condition. -/
@@ -323,7 +323,7 @@ theorem IsDifferentBook.ccc (h : I.IsDifferentBook B hb hbf) {α : ZFSet.{u}}
     (hα : α ∈ insert I.L I.L) : HasCCC M.carrier (I.poset book hb hbf α hα) :=
   I.ccc hb hbf α hα fun β hβ _ ↦ (h β hβ).2.1 _
 
-end Frame
+end FSFrame
 
 section Filter
 

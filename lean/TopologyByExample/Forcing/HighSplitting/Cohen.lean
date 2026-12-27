@@ -237,7 +237,7 @@ theorem rich_of_richWith (M : CTM.{u}) (Q : ForcingPoset M.carrier)
         Q.Le q p ∧ ForcesMem Q q (check Q.one x) τ) :=
       (DefinablePred.bex_const ht huM (DefinablePred.bex_const ht Q.P_mem
         ((Delta0Pred.isPair ht hne 1 0 2).toDefinable.and
-          (hl.and (b2_definable2_forcesCheckMem Q hτM))))).of_iff fun _ _ ↦ by
+          (hl.and (definable2_forcesCheckMem Q hτM))))).of_iff fun _ _ ↦ by
             simp only [envCons_succ, envCons_zero]
     exact TransitiveModel.sep_mem_of_definable hd (TransitiveModel.prod_mem huM Q.P_mem)
   have hread {x q : ZFSet.{u}} (hx : ZFSet.pair x q ∈ T)

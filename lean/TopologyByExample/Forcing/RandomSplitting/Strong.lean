@@ -50,7 +50,7 @@ def Single (O B r : ZFSet.{u}) : Prop :=
 
 /-- For some value `(δ, ρ)` of `r` one finite set works for all cells which contain `ρ`. -/
 def UniformAt (N : Set ZFSet.{u}) [TransitiveModel N] (e h B K U r : ZFSet.{u}) : Prop :=
-  ∃ δ ∈ aleph1In N, ∃ ρ ∈ B, ZFSet.pair δ ρ ∈ r ∧ ∃ F ∈ b3FinSubsetsIn N (aleph1In N),
+  ∃ δ ∈ aleph1In N, ∃ ρ ∈ B, ZFSet.pair δ ρ ∈ r ∧ ∃ F ∈ finSubsetsIn N (aleph1In N),
     ∀ k ∈ K, ZFSet.pair k ρ ∈ U → ∀ α ∈ aleph1In N, Works N e h (cell (aleph1In N) B r U k α) F
 
 /-- The uniform covering property. -/
@@ -113,11 +113,11 @@ theorem IsGenExt.exists_table_prod (hX : IsGenExt N N' P R H) (hN : M ⊆ N) (hB
   exact hX.exists_table_of_injection (hN (prod_mem hO hB)) ⟨f, hN hf, h1.symm ▸ hfi⟩ hr
 
 theorem definable_uniform {f : ZFSet.{u}} (he : e ∈ N) (hh : h ∈ N) (hB : B ∈ N) (hK : K ∈ N)
-    (hU : U ∈ N) (hf : f ∈ N) : Definable1 N (fun ρ ↦ ∃ F ∈ b3FinSubsetsIn N (aleph1In N),
+    (hU : U ∈ N) (hf : f ∈ N) : Definable1 N (fun ρ ↦ ∃ F ∈ finSubsetsIn N (aleph1In N),
       ∀ k ∈ K, ZFSet.pair k ρ ∈ U → ∀ α ∈ aleph1In N,
         Works N e h (cell (aleph1In N) B f U k α) F) := by
   have hO := aleph1In_mem (M := N)
-  have hF := b3FinSubsetsIn_mem hO
+  have hF := finSubsetsIn_mem hO
   have hc := definable_covIn he hh
   simp only [Works, ZFSet.subset_def, mem_cell]
   tvdef [hc]
@@ -131,7 +131,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
     (hS : IsStationaryIn N (ZFSet.sep (fun γ ↦ ∃ p ∈ P, (∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y)
       ∧ ∀ η ∈ γ, ZFSet.pair p η ∉ σ) (aleph1In N))) : UniformAt N' e h B K U r := by
   have hO := aleph1In_mem (M := N)
-  have hFin := b3FinSubsetsIn_mem hO
+  have hFin := finSubsetsIn_mem hO
   have hP := hX.P_mem
   have hR := hX.R_mem
   have hBN := hN hB
@@ -158,7 +158,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
     pair_apply_mem hgF ((dom_eq_of_isFunc hgf).symm ▸ h1)
   -- the uniform property for late parts
   have huni {α : ZFSet.{u}} (hα : α ∈ aleph1In N) : ∃ δ ∈ T, α ∈ δ ∧ ∃ ρ ∈ B, ZFSet.pair δ ρ ∈ g ∧
-      ∃ F ∈ b3FinSubsetsIn N (aleph1In N), ∀ k ∈ K, ZFSet.pair k ρ ∈ U → ∀ α ∈ aleph1In N,
+      ∃ F ∈ finSubsetsIn N (aleph1In N), ∀ k ∈ K, ZFSet.pair k ρ ∈ U → ∀ α ∈ aleph1In N,
         Works N e h (cell (aleph1In N) B g U k α) F := by
     have hαN := trans hO hα
     have hm {γ ρ : ZFSet.{u}} : ZFSet.pair γ ρ ∈ ZFSet.pairSep (fun γ ρ ↦ α ∈ γ ∧
@@ -179,7 +179,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
   have hud := definable_uniform he hh hBN hKN hUN hg
   obtain ⟨q₀, hq₀, δ, hδ, ρ, hρ, h1, h2, F, hF, hw⟩ := hX.meets_dense (Φ := fun q ↦ ∃ δ ∈ T,
     ∃ ρ ∈ B, ZFSet.pair δ ρ ∈ g ∧ ZFSet.pair q (ZFSet.pair δ ρ) ∈ Y ∧
-      ∃ F ∈ b3FinSubsetsIn N (aleph1In N), ∀ k ∈ K, ZFSet.pair k ρ ∈ U → ∀ α ∈ aleph1In N,
+      ∃ F ∈ finSubsetsIn N (aleph1In N), ∀ k ∈ K, ZFSet.pair k ρ ∈ U → ∀ α ∈ aleph1In N,
         Works N e h (cell (aleph1In N) B g U k α) F) (by tvdef [hud]) fun q hq ↦ by
     obtain ⟨α, hα, hb⟩ := hs.exists_bound hq
     obtain ⟨δ, hδ, hαδ, ρ, hρ, h1, h2⟩ := huni hα
@@ -198,7 +198,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
   have hαN := trans hO hα
   have hcv := definable_covIn he hh
   have hFN := fin_mem hO hF
-  refine hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ b3FinSubsetsIn N (aleph1In N),
+  refine hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ finSubsetsIn N (aleph1In N),
     (∀ γ ∈ A, α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧ ZFSet.pair q (ZFSet.pair γ ρ) ∈ Y) ∧
       CovIn N (aleph1In N) e h F A β) (by tvdef [hcv]) hq₀
     (fun β hβ q hq _ ↦ ?_) fun β hβ q hq ⟨A, hA, h3, h4⟩ ↦ ⟨A, hA, fun γ hγ ↦ ?_,

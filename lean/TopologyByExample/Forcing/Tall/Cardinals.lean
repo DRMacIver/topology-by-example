@@ -30,13 +30,12 @@ namespace TopologyByExample.Forcing.Tall
 open TransitiveModel
 
 /-- The width and length of the iteration. -/
-def frame (N : Set ZFSet.{u}) [TransitiveModel N] : Frame N where
-  W := aleph2In N
-  L := aleph3In N
-  W_mem := aleph2In_mem
-  L_mem := aleph3In_mem
-  L_ord := isOrdinal_aleph3In
-  zero := omega_subset_alephNatIn 2 ZFSet.omega_zero
+def frame (N : Set ZFSet.{u}) [TransitiveModel N] : FSFrame N :=
+  .allPreorders (W := aleph2In N) (L := aleph3In N) aleph2In_mem aleph3In_mem isOrdinal_aleph3In
+    (omega_subset_alephNatIn 2 ZFSet.omega_zero)
+
+instance (N : Set ZFSet.{u}) [TransitiveModel N] : (frame N).AllPreorders :=
+  ⟨id⟩
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
@@ -86,7 +85,7 @@ theorem names_le (hGCH : GCHIn N) : HasInjectionIn N (frame N).names (aleph3In N
     (hpow h₂₂ (hasInjectionIn_card_prod_self h₂ isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
 
 /-- A listing of the relation names in which each name occurs cofinally often. -/
-theorem listing_of_card (I : Frame N) (hc : IsCardinalIn N I.L) (hw : ZFSet.omega ⊆ I.L)
+theorem listing_of_card (I : FSFrame N) (hc : IsCardinalIn N I.L) (hw : ZFSet.omega ⊆ I.L)
     (hi : HasInjectionIn N I.names I.L) :
     ∃ raw ∈ N, ZFSet.IsFunc I.L I.names raw ∧
       ∀ F ∈ I.names, ∀ β ∈ I.L, ∃ α ∈ I.L, β ∈ α ∧ apply raw α = F := by

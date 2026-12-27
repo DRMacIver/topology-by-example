@@ -65,11 +65,11 @@ private theorem exists_qset_automorphism_model (s : Prop) (M₀ : CTM.{u})
   have h1 := aleph1In_mem (M := M.carrier)
   obtain ⟨j, hj, hJ⟩ := hS.join
   obtain ⟨D, B, hDT, ok, hD, ht, hB, hRet⟩ := MixedTower.exists_nice_book (d := d)
-    (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier))
+    (Fn := finSubsetsIn M.carrier (aleph1In M.carrier))
     (I := d.questions) M hS.gch s (by
       simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
         forall_eq]
-      exact ⟨hd.W, hd.Z, hd.F, b3FinSubsetsIn_mem h1, hI, omega_mem, empty_mem M.carrier,
+      exact ⟨hd.W, hd.Z, hd.F, finSubsetsIn_mem h1, hI, omega_mem, empty_mem M.carrier,
         prod_mem hd.W hI⟩)
   have hr := hS.ready hI hRet
   obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P

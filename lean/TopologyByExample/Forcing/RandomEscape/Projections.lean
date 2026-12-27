@@ -172,8 +172,8 @@ theorem exists_succ_projection (hg : γ ∈ aleph2In M.carrier) (hU : U ∈ M.ca
   intro m hm p hp
   obtain ⟨k, hk, v, hv, hvY, hcomp⟩ := hy.2.2 m hm p hp
   obtain ⟨F, hF, hrest⟩ := hcov m hm k hk v hv hvY
-  obtain ⟨hf, hfsub, hfin⟩ := (mem_b3FinSubsetsIn hW).mp hF
-  have hFU := (mem_b3FinSubsetsIn hU).mpr ⟨hf, fun _ hx ↦ hsub (hfsub hx), hfin⟩
+  obtain ⟨hf, hfsub, hfin⟩ := (mem_finSubsetsIn hW).mp hF
+  have hFU := (mem_finSubsetsIn hU).mpr ⟨hf, fun _ hx ↦ hsub (hfsub hx), hfin⟩
   exact ⟨k, hk, v, hv, (hiff m hm k hk v hv).mpr ⟨F, hFU, hrest⟩, hcomp⟩
 
 end TopologyByExample.Forcing.RandomEscape

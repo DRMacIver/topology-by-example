@@ -371,8 +371,8 @@ private theorem martin_poset {B : ZFSet.{0}} (hx : X ∈ M) (ht : T ∈ M)
       (∀ W ∈ Q.P, ∀ V ∈ B, (∃ x ∈ W, x ∉ U ∧ x ∈ V) →
         ∃ Y ∈ Q.P, Q.Le Y W ∧ Y ⊆ V) ∧
       ∀ W ∈ Q.P, ∀ V ∈ Q.P, (∃ x ∈ W, x ∉ U ∧ x ∈ V) → Q.Compat W V := by
-  let F := nsvFinSubsetsIn M B
-  have hf := nsvFinSubsetsIn_mem hb
+  let F := finSubsetsIn M B
+  have hf := finSubsetsIn_mem hb
   have hd := definable_relativeIntersection hx
   let P := ZFSet.sep (fun W ↦
     (∃ x ∈ W, x ∉ U) ∧ ∃ C ∈ F, RelativeIntersection X C W) T
@@ -382,7 +382,7 @@ private theorem martin_poset {B : ZFSet.{0}} (hx : X ∈ M) (ht : T ∈ M)
       (DefinablePred.bex_const trans hf hd)
   have hp : P ∈ M := sep_mem_of_definable hPdef ht
   have hone : X ∈ P := ZFSet.mem_sep.mpr ⟨htop.1, hne, ∅,
-    (mem_nsvFinSubsetsIn hb).mpr ⟨empty_mem M, ZFSet.empty_subset _, isFiniteIn_empty⟩,
+    (mem_finSubsetsIn hb).mpr ⟨empty_mem M, ZFSet.empty_subset _, isFiniteIn_empty⟩,
     fun x hx ↦ iff_of_true hx (fun V hv ↦ (ZFSet.notMem_empty V hv).elim)⟩
   let L := ZFSet.pairSep (fun W V : ZFSet.{0} ↦ W ⊆ V) P P
   have hl : L ∈ M := pairSep_mem (Delta0Pred.subset trans nonempty 0 1).toDefinable hp hp
@@ -407,9 +407,9 @@ private theorem martin_poset {B : ZFSet.{0}} (hx : X ∈ M) (ht : T ∈ M)
       exact hl_iff.mpr ⟨hW, hY, hWV.trans hVY⟩
     le_one := fun W hw ↦ hl_iff.mpr ⟨hw, hone, htop.2.1 _ (ZFSet.sep_subset hw)⟩ }
   obtain ⟨R, hr, hrt, hri, hhit, _⟩ := selectFamily hf ht aleph1In_mem isOrdinal_aleph1In
-    (hasInjectionIn_nsvFinSubsetsIn hb aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hbi)
+    (hasInjectionIn_finSubsetsIn hb aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hbi)
     hd (fun C hc ↦ relativeIntersection_exists htop
-      ((mem_nsvFinSubsetsIn hb).mp hc).2.2 (((mem_nsvFinSubsetsIn hb).mp hc).2.1.trans hbo))
+      ((mem_finSubsetsIn hb).mp hc).2.2 (((mem_finSubsetsIn hb).mp hc).2.1.trans hbo))
   have hpr : P ⊆ R := by
     intro W hw
     obtain ⟨hwT, _, C, hc, hW⟩ := ZFSet.mem_sep.mp hw
@@ -419,8 +419,8 @@ private theorem martin_poset {B : ZFSet.{0}} (hx : X ∈ M) (ht : T ∈ M)
       (∃ x ∈ W, x ∉ U ∧ x ∈ V) → ∃ Y ∈ P, Q.Le Y W ∧ Y ⊆ V := by
     intro W hw V hv C hc hV hex
     obtain ⟨hwT, _, D, hdF, hW⟩ := ZFSet.mem_sep.mp hw
-    obtain ⟨hC, hCB, hCf⟩ := (mem_nsvFinSubsetsIn hb).mp hc
-    obtain ⟨hD, hDB, hDf⟩ := (mem_nsvFinSubsetsIn hb).mp hdF
+    obtain ⟨hC, hCB, hCf⟩ := (mem_finSubsetsIn hb).mp hc
+    obtain ⟨hD, hDB, hDf⟩ := (mem_finSubsetsIn hb).mp hdF
     have hCD := union_mem hC hD
     have hCDB : C ∪ D ⊆ B := fun _ h ↦ (ZFSet.mem_union.mp h).elim (fun h' ↦ hCB h') fun h' ↦ hDB h'
     have hCDf : IsFiniteIn M (C ∪ D) := isFiniteIn_union hC hD hCf hDf
@@ -430,7 +430,7 @@ private theorem martin_poset {B : ZFSet.{0}} (hx : X ∈ M) (ht : T ∈ M)
       have hxx := htop.2.1 _ hwT hxw
       exact ⟨x, (hY x hxx).mpr fun E he ↦ (ZFSet.mem_union.mp he).elim
         ((hV x hxx).mp hxv E) ((hW x hxx).mp hxw E), hxu⟩,
-      C ∪ D, (mem_nsvFinSubsetsIn hb).mpr ⟨hCD, hCDB, hCDf⟩, hY⟩
+      C ∪ D, (mem_finSubsetsIn hb).mpr ⟨hCD, hCDB, hCDf⟩, hY⟩
     refine ⟨Y, hy', hl_iff.mpr ⟨hy', hw, fun y hyY ↦ ?_⟩, fun y hyY ↦ ?_⟩
     · have hyX := htop.2.1 _ hy hyY
       exact (hW y hyX).mpr fun E he ↦ (hY y hyX).mp hyY E (ZFSet.mem_union.mpr (Or.inr he))
@@ -446,7 +446,7 @@ private theorem martin_poset {B : ZFSet.{0}} (hx : X ∈ M) (ht : T ∈ M)
     have hVfin : IsFiniteIn M ({V} : ZFSet.{0}) := by
       simpa using isFiniteIn_insert hvM (empty_mem M) isFiniteIn_empty
     have hsing : ({V} : ZFSet.{0}) ∈ F :=
-      (mem_nsvFinSubsetsIn hb).mpr ⟨singleton_mem hvM,
+      (mem_finSubsetsIn hb).mpr ⟨singleton_mem hvM,
         fun _ h ↦ ZFSet.mem_singleton.mp h ▸ hv, hVfin⟩
     exact hmeet W hw V (hbo hv) {V} hsing
       (fun x _ ↦ ⟨fun h E he ↦ (ZFSet.mem_singleton.mp he).symm ▸ h,
@@ -683,7 +683,7 @@ private theorem avoid_point {p : ZFSet.{0}} (hx : X ∈ M) (ht : T ∈ M)
 private theorem finite_outside {H V : ZFSet.{0}} (ht : T ∈ M)
     (hk : CompactIn M X T false) (hh : H ∈ M) (hho : H ⊆ T)
     (hv : V ∈ T) (hcov : X \ V ⊆ ZFSet.sUnion H) :
-    ∃ F ∈ nsvFinSubsetsIn M H, X \ V ⊆ ZFSet.sUnion F := by
+    ∃ F ∈ finSubsetsIn M H, X \ V ⊆ ZFSet.sUnion F := by
   have hsub : insert V H ⊆ T := fun _ hu ↦ (ZFSet.mem_insert_iff.mp hu).elim
     (fun h ↦ h ▸ hv) (fun h ↦ hho h)
   have hc : Covers X (insert V H) := by
@@ -694,7 +694,7 @@ private theorem finite_outside {H V : ZFSet.{0}} (ht : T ∈ M)
     exact ⟨U, ZFSet.mem_insert_iff.mpr (Or.inr hu), hxu⟩
   obtain ⟨G, hg, hgs, hgc, hfin⟩ := hk _ (insert_mem (trans ht hv) hh) ⟨hsub, hc⟩
   have hfm := inter_mem hg hh
-  refine ⟨G ∩ H, (mem_nsvFinSubsetsIn hh).mpr ⟨hfm, fun _ h ↦ (ZFSet.mem_inter.mp h).2,
+  refine ⟨G ∩ H, (mem_finSubsetsIn hh).mpr ⟨hfm, fun _ h ↦ (ZFSet.mem_inter.mp h).2,
     isFiniteIn_of_subset hfm hg (fun _ h ↦ (ZFSet.mem_inter.mp h).1)
       ((isFiniteIn_iff_exists_hasInjectionIn_omega hg).mpr hfin)⟩, ?_⟩
   intro x hxv
@@ -713,18 +713,18 @@ private theorem common_neighbourhood {p : ZFSet.{0}} (hx : X ∈ M) (ht : T ∈ 
   have hr : Definable2 M R :=
     DefinablePred.bex_const trans hx ((DefinablePred.mem nonempty 0 2).not.and
       (DefinablePred.ball trans 1 (DefinablePred.mem nonempty 1 0).not))
-  let B := ZFSet.sep (fun F ↦ ∃ V ∈ A, R F V) (nsvFinSubsetsIn M H)
+  let B := ZFSet.sep (fun F ↦ ∃ V ∈ A, R F V) (finSubsetsIn M H)
   have hbm : B ∈ M := by
-    apply sep_mem_of_definable _ (nsvFinSubsetsIn_mem hh)
+    apply sep_mem_of_definable _ (finSubsetsIn_mem hh)
     exact DefinablePred.bex_const trans ha
       (DefinablePred.reindex hr (fun | 0 => 1 | _ => 0))
-  have hbc := isCountableIn_of_subset hbm (nsvFinSubsetsIn_mem hh) ZFSet.sep_subset
-    (isCountableIn_nsvFinSubsetsIn hh hc)
+  have hbc := isCountableIn_of_subset hbm (finSubsetsIn_mem hh) ZFSet.sep_subset
+    (isCountableIn_finSubsetsIn hh hc)
   obtain ⟨C, hm, hs, hcc, hhit, _⟩ :=
     selectCountable hbm ha hbc hr (fun _ h ↦ (ZFSet.mem_sep.mp h).2)
   obtain ⟨V, hv, hlow⟩ := hd C hm hs hcc
   obtain ⟨F, hf, hfc⟩ := finite_outside ht hk hh hho (hao hv) (hcov V (hao hv) (hpa V hv))
-  obtain ⟨_, hfs, hfin⟩ := (mem_nsvFinSubsetsIn hh).mp hf
+  obtain ⟨_, hfs, hfin⟩ := (mem_finSubsetsIn hh).mp hf
   obtain ⟨W, hw, hpw, hwf⟩ := avoid_finite hb.1 hp hfin (fun U hu ↦ hdis U (hfs hu))
   refine ⟨W, hw, hpw, fun U hu x hxw ↦ ?_⟩
   by_contra hxu

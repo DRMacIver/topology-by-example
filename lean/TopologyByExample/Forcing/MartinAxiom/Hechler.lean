@@ -244,7 +244,7 @@ private theorem hechler_extend_seq {ℱ s A n : ZFSet.{u}}
               i, hi, y, hy, rfl, f, hfA, hif, hjy⟩⟩
           · rintro ⟨i, hiy⟩; exact (ZFSet.pair_mem_prod.mp (ZFSet.sep_subset hiy)).2
         rw [hEqY]
-        exact isFiniteIn_ran_of_finSeq hYM hhM hhFunc
+        exact isFiniteIn_ran_of_finSeq hhM hhFunc
       exact sUnion_finSubset_omega_mem ((mem_finSubsetsIn hW).mpr ⟨hYM, ZFSet.sep_subset, hYFin⟩)
     let s' := ZFSet.sep (fun pr => ∃ j ∈ m', ∃ y ∈ ZFSet.omega, pr = ZFSet.pair j y ∧
         ((j ∈ m ∧ ZFSet.pair j y ∈ s) ∨

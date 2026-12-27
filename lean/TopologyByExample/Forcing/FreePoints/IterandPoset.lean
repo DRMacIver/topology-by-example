@@ -142,18 +142,18 @@ theorem small_countable (hA : A ∈ V) (hc : IsCountableIn V A) (h : A ⊆ Sm) :
   small_of_subset hA h (hasInjectionIn_trans hA omega_mem aleph1In_mem hc
     (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1)))
 
-theorem small_fin (hA : A ∈ Sm) : b3FinSubsetsIn V A ∈ Sm := by
+theorem small_fin (hA : A ∈ Sm) : finSubsetsIn V A ∈ Sm := by
   have hAV := trans small_mem hA
   have h2 := aleph2In_mem (M := V)
   have hr := PartitionForcing.aleph2_regular (V := V)
   have hS := finSeqs_mem_heredCardLtIn h2 hr PartitionForcing.omega_mem_aleph2 hA
-  have hFV : b3FinSubsetsIn V A ∈ V := b3FinSubsetsIn_mem hAV
+  have hFV : finSubsetsIn V A ∈ V := finSubsetsIn_mem hAV
   obtain ⟨hSV, μ, hμ, hi⟩ := (mem_heredCardLtIn h2 hr.1).mp hS
   have hμV := trans h2 hμ
   exact mem_heredCardLtIn_of_subset h2 hr PartitionForcing.omega_mem_aleph2 hFV
     (fun E hE ↦ small_subset (trans hFV hE) hA ((mem_finSubsetsIn_iff hAV).mp hE).1)
       ⟨μ, hμ, hasInjectionIn_trans hFV hSV hμV (hasInjectionIn_of_hasSurjectionIn hFV hSV
-        (hasSurjectionIn_finSeqs_nsvFinSubsetsIn hAV))
+        (hasSurjectionIn_finSeqs_finSubsetsIn hAV))
           (hasInjectionIn_trans hSV (tc_mem hSV) hμV
             (hasInjectionIn_of_subset hSV (subset_tc _)) hi)⟩
 
@@ -213,7 +213,7 @@ theorem code_inject (hκ : κ ∈ V) (hpair : ∀ a ∈ κ, ∀ b ∈ κ, ZFSet.
     obtain ⟨h1, h2⟩ := (mem_finSubsetsIn_iff (prod_mem hX rls_mem)).mp hb
     refine small_countable (trans (bxs_mem hX) hb)
       (isCountableIn_of_isFiniteIn (trans (bxs_mem hX) hb)
-        ((mem_b3FinSubsetsIn (prod_mem hX rls_mem)).mp hb).2.2) (h1.trans fun z hz ↦ ?_)
+        ((mem_finSubsetsIn (prod_mem hX rls_mem)).mp hb).2.2) (h1.trans fun z hz ↦ ?_)
     obtain ⟨ξ, hξ, A, hA, rfl⟩ := ZFSet.mem_prod.mp hz
     exact small_pair (hXs hξ) (small_trans hR hA)
   have hpars : pars V (allFams V) (allPoints V) (allCovers V) J ∈ heredCardLtIn V l :=

@@ -55,8 +55,8 @@ theorem Preserving.of_ccc {x : Pattern} (hcover : x.covering)
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
       aleph1In_mem hn, ?_⟩, hT, hx⟩
   rw [ccc_aleph2In_eq M P hccc hG]
-  exact b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-    (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG
+  exact ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
+    (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG
 
 /-- Adding `ℵ₂` Cohen reals. -/
 theorem preserving_cohen : (splitBD true true false).Preserving.{u} := by
@@ -138,21 +138,17 @@ theorem preserving_canjar : (splitBD false true true).Preserving.{u} := by
 small family of functions. -/
 theorem preserving_predictions : (largeB false true false).Preserving.{u} := by
   refine Preserving.of_ccc rfl fun M hCH ↦ ?_
-  obtain ⟨e, he, hef, he0⟩ := b3_exists_eStems (M := M.carrier)
-  obtain ⟨b, hb, hbf, hbook⟩ := b3_exists_book7b M hCH he hef he0
+  obtain ⟨e, he, hef, he0⟩ := exists_eStems (M := M.carrier)
+  obtain ⟨b, hb, hbf, hbook⟩ := exists_stemForcing_book M hCH he hef he0
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   refine ⟨fsIterPoset M.carrier b hb hbf _ hκ, fsIter_hasCCC M hb hbf _ hκ,
     hasInjectionIn_fsDomain_aleph2, fun G hG ↦ ?_⟩
-  have hstage (α) (hα : α ∈ aleph2In M.carrier) :=
-    (⟨(hbook α hα).1, (hbook α hα).2.2.2⟩ : _ ∧ _)
-  have hs := b3_book7b_not_splittingNumberEqAleph1In M hb hbf he hef.1 hstage hG
-  have hB := b3_book7b_not_boundingNumberEqAleph1In M hb hbf he hef.1 hstage hG
-  have hX := book7b_exists_predicts M hb hbf he hef hstage hG
+  have hs := hbook.not_splittingNumberEqAleph1In he hef hG
+  have hB := hbook.not_boundingNumberEqAleph1In he hef hG
+  have hX := stemForcing_book_predicts M hb hbf he hef hbook hG
   have hc := Covering.not_meagreCoveringEqAleph1In_of_exists_predicts hB hX
   exact ⟨fun _ hT hTS ↦ fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
-      (fun β hβ hgood Gβ hGβ ↦ (b3_fsIter_isSigmaCentred_iff M hb hbf
-        (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hgood.1).mp
-        (hbook β hβ).2.2.1 Gβ hGβ) hκ hG hT hTS,
+      (fun β hβ _ Gβ hGβ ↦ (hbook.stageGood he hef hβ).choose_spec Gβ hGβ) hκ hG hT hTS,
     fits_largeBC (iff_of_false Bool.false_ne_true hs) hB hc⟩
 
 end TopologyByExample.Forcing.UniverseProfile.Pattern

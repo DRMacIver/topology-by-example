@@ -37,15 +37,15 @@ with `S` is ccc, and such that in each extension by a generic branch of `S` ever
 of being far has a free sequence. -/
 theorem exists_ctm_martinAxiomFor_free :
     ∃ (V : CTM.{u}) (S : ZFSet.{u}) (hS : S ∈ V.carrier) (hT : IsBinarySouslinTreeIn V.carrier S),
-      Coherent S ∧ MartinAxiomFor V.carrier (b3SouslinTreePoset S hS hT) ∧ ¬ CHIn V.carrier ∧
+      Coherent S ∧ MartinAxiomFor V.carrier (souslinTreePoset S hS hT) ∧ ¬ CHIn V.carrier ∧
       ContinuumEqAleph2In V.carrier ∧ PowerAleph1EqContinuumIn V.carrier ∧
-      ∀ d (hd : IsGeneric (b3SouslinTreePoset S hS hT) d),
+      ∀ d (hd : IsGeneric (souslinTreePoset S hS hT) d),
         SplittingFarHasFreeSequenceIn (V.extend _ hd).carrier := by
   obtain ⟨M, hL, hGCH, -, hdia⟩ := exists_ctm_constructible.{u}
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨S, hS, hT, hm⟩ := exists_closedUnderMerging hdia
   obtain ⟨D⟩ := exists_guides (diamondStatIn_of_satisfies_axL hL)
-  obtain ⟨θ, Λ, f, h, hC⟩ := exists_isCode (b3SouslinTreePoset S hS hT)
+  obtain ⟨θ, Λ, f, h, hC⟩ := exists_isCode (souslinTreePoset S hS hT)
     (souslinTree_empty_and_inj hS hT).2
   have hΛ := hC.mem'
   obtain ⟨b, hb, hbk, hbe⟩ := exists_nearBook hGCH
@@ -71,10 +71,10 @@ theorem exists_ctm_martinAxiomFor_free :
   obtain ⟨hSV, hTV, hMA⟩ := martinAxiomFor_withMartin hΛ hb hS hT hC hCH hpic
     (D.choice hS).orders.names_small hkeep hbk.1 hbk.2 hG
   -- The cardinal invariants.
-  have hMAs : b3MAaleph1SigmaCentred V.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hSV hTV))
+  have hMAs : MartinAxiomAleph1SigmaCentredIn V.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hSV hTV))
   have hnCH : ¬ CHIn V.carrier := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs
+    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs
       (chIn_implies_boundingNumberEqAleph1In h)
   have h2 : HasInjectionIn V.carrier (aleph2In V.carrier) (powersetIn V.carrier ZFSet.omega) :=
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
@@ -87,7 +87,7 @@ theorem exists_ctm_martinAxiomFor_free :
   have hp : PowerAleph1EqContinuumIn V.carrier :=
     hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
       (powersetIn_aleph1_le_of_size M (full T) hGCH hprop hcc hsize hG) h2
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc2
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc2
   have ht : ¬ TowerNumberEqAleph1In V.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hnCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn

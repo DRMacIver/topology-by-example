@@ -108,7 +108,7 @@ theorem ccc_preserves_powerAleph1GeAlephOmega (M : CTM.{u}) (P : ForcingPoset M.
 theorem exists_ctm_two_gaps_at_aleph_one :
     ∃ N : CTM.{u}, Satisfies N.carrier (continuumAtSentence 7) ∧
       Satisfies N.carrier powerAleph1GeAlephOmegaSentence := by
-  obtain ⟨M, hCH, _, hp, _⟩ := exists_ctm_model5a_ch_large_power.{u}
+  obtain ⟨M, hCH, _, hp, _⟩ := exists_ctm_ch_large_powerContinuum.{u}
   have hw := TransitiveModel.omega_mem (M := M.carrier)
   have hP := TransitiveModel.powersetIn_mem hw
   have hp₁ : PowerAleph1GeAlephOmegaIn M.carrier :=

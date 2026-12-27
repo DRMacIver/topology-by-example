@@ -100,7 +100,7 @@ unbounded with labels. -/
 theorem cases_of_nice_or_compatibleAt (hW : d.W = aleph1In M.carrier) {β : ZFSet.{u}}
     {hβ : β ∈ aleph2In M.carrier}
     (h : (∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-      Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
+      Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
         (B.rel hβ K)) ∨ CompatibleAt B d A hβ) (K : Set ZFSet.{u})
     (hK : IsGeneric (B.poset (B.index_lt hβ)) K) :
     (∃ c ∈ (M.extend _ hK).carrier, ∃ e ∈ (M.extend _ hK).carrier, Linked d (B.rel hβ K) c e) ∨
@@ -117,7 +117,7 @@ the poset used there is `σ`-centred. -/
 theorem isSigmaCentredIn_of_nice_or_compatibleAt (hW : d.W = aleph1In M.carrier) (hs : ¬ s)
     {β : ZFSet.{u}} {hβ : β ∈ aleph2In M.carrier}
     (h : (∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-      Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
+      Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
         (B.rel hβ K)) ∨ CompatibleAt B d A hβ) (K : Set ZFSet.{u})
     (hK : IsGeneric (B.poset (B.index_lt hβ)) K)
     (hu : LabelledUnbounded (M.extend _ hK).carrier (aleph1In M.carrier) A d.Z d.F)

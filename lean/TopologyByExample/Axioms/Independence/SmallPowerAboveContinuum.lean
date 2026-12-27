@@ -9,7 +9,7 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Collapse.CH
 public import TopologyByExample.Forcing.Sentences.Blocks
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.StemForcing.Model
 
 /-!
 # A cardinal below the continuum with more than continuum many subsets
@@ -127,7 +127,7 @@ theorem not_smallPowerAboveContinuumIn_of_chIn {M : Set ZFSet.{u}} [TransitiveMo
 continuum many subsets. -/
 theorem exists_ctm_smallPowerAboveContinuum :
     ∃ M : CTM.{u}, SmallPowerAboveContinuumIn M.carrier := by
-  obtain ⟨M, -, -, -, -, hNotCH, hNotPow, -⟩ := exists_ctm_model7b_st_not_s1_large_2aleph1.{u}
+  obtain ⟨M, -, -, -, -, hNotCH, hNotPow, -⟩ := exists_ctm_st_not_s1_large_2aleph1.{u}
   exact ⟨M, aleph1In M.carrier, aleph1In_mem, hNotCH, hNotPow⟩
 
 /-- The sentence `smallPowerAboveContinuumSentence`, which in the universe `ZFSet.{0}` says that

@@ -36,7 +36,7 @@ section
 
 /-- For every condition `p` of `nsvPoset M₁ A C₀` the singleton `{((C₀, 0), p)}` is a condition of
 `nsvProdPoset`. -/
-private theorem b3_cohen_one_nsv_singleton_mem (M₀ : CTM.{u})
+private theorem cohen_one_nsv_singleton_mem (M₀ : CTM.{u})
     {B : ZFSet.{u}} (hBM₀ : B ∈ M₀.carrier)
     {Gc : Set ZFSet.{u}}
     (hGc : IsGeneric (cohenPoset M₀.carrier (zfNat 1)
@@ -81,19 +81,19 @@ private theorem b3_cohen_one_nsv_singleton_mem (M₀ : CTM.{u})
     have hSM₀ := nsvTriplesIn_mem (M := M₀.carrier) hC₀M₀
     have hTriEq : nsvTriplesIn M₁.carrier C₀ = nsvTriplesIn M₀.carrier C₀ := by
       ext t; simp only [mem_nsvTriplesIn, h1Eq]
-    have hFinEq : nsvFinSubsetsIn M₁.carrier (nsvTriplesIn M₁.carrier C₀) =
-        nsvFinSubsetsIn M₀.carrier (nsvTriplesIn M₀.carrier C₀) := by
-      rw [hTriEq]; exact nsvFinSubsetsIn_eq_of_subset hSub01 hSM₀
-    have hF₀M₀ : F₀ ∈ nsvFinSubsetsIn M₀.carrier (nsvTriplesIn M₀.carrier C₀) := hFinEq ▸ hF₀
-    have hF₁M₀ : F₁ ∈ nsvFinSubsetsIn M₀.carrier (nsvTriplesIn M₀.carrier C₀) := hFinEq ▸ hF₁
-    have hF₀All : F₀ ∈ nsvFinSubsetsIn M₀.carrier (nsvAllTriples M₀.carrier) := by
-      obtain ⟨hM, hS, hFin⟩ := (mem_nsvFinSubsetsIn hSM₀).mp hF₀M₀
-      exact (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨hM, fun t ht => by
+    have hFinEq : finSubsetsIn M₁.carrier (nsvTriplesIn M₁.carrier C₀) =
+        finSubsetsIn M₀.carrier (nsvTriplesIn M₀.carrier C₀) := by
+      rw [hTriEq]; exact finSubsetsIn_eq_of_subset hSub01 hSM₀
+    have hF₀M₀ : F₀ ∈ finSubsetsIn M₀.carrier (nsvTriplesIn M₀.carrier C₀) := hFinEq ▸ hF₀
+    have hF₁M₀ : F₁ ∈ finSubsetsIn M₀.carrier (nsvTriplesIn M₀.carrier C₀) := hFinEq ▸ hF₁
+    have hF₀All : F₀ ∈ finSubsetsIn M₀.carrier (nsvAllTriples M₀.carrier) := by
+      obtain ⟨hM, hS, hFin⟩ := (mem_finSubsetsIn hSM₀).mp hF₀M₀
+      exact (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨hM, fun t ht => by
         obtain ⟨ξ, hξ, α, hα, k, hk, rfl, _, _⟩ := mem_nsvTriplesIn.mp (hS ht)
         exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hα⟩, hk⟩, hFin⟩
-    have hF₁All : F₁ ∈ nsvFinSubsetsIn M₀.carrier (nsvAllTriples M₀.carrier) := by
-      obtain ⟨hM, hS, hFin⟩ := (mem_nsvFinSubsetsIn hSM₀).mp hF₁M₀
-      exact (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨hM, fun t ht => by
+    have hF₁All : F₁ ∈ finSubsetsIn M₀.carrier (nsvAllTriples M₀.carrier) := by
+      obtain ⟨hM, hS, hFin⟩ := (mem_finSubsetsIn hSM₀).mp hF₁M₀
+      exact (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨hM, fun t ht => by
         obtain ⟨ξ, hξ, α, hα, k, hk, rfl, _, _⟩ := mem_nsvTriplesIn.mp (hS ht)
         exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hα⟩, hk⟩, hFin⟩
     have hpAll : ZFSet.pair F₀ F₁ ∈ nsvAllConds M₀.carrier :=
@@ -118,8 +118,8 @@ private theorem b3_cohen_one_nsv_singleton_mem (M₀ : CTM.{u})
       · obtain ⟨hiIdx, hFF⟩ := ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hmem)
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hiEq.symm.trans hiIdx)
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hFF
-        exact ⟨((mem_nsvFinSubsetsIn hSM₀).mp hF₀M₀).2.1,
-          ((mem_nsvFinSubsetsIn hSM₀).mp hF₁M₀).2.1⟩
+        exact ⟨((mem_finSubsetsIn hSM₀).mp hF₀M₀).2.1,
+          ((mem_finSubsetsIn hSM₀).mp hF₁M₀).2.1⟩
     refine (mem_nsvProdP (M₀ := M₀.carrier)).mpr ⟨hSingRaw, fun n hnBad hnc => ?_⟩
     obtain ⟨_, i, F₀', F₁', hmem, t₀, ht₀, t₁, ht₁,
       ⟨ξ₀, α₀, k₀, ht₀Eq, h0⟩, ⟨ξ₁, α₁, k₁, ht₁Eq, h1⟩⟩ := ZFSet.mem_sep.mp hnBad
@@ -127,19 +127,19 @@ private theorem b3_cohen_one_nsv_singleton_mem (M₀ : CTM.{u})
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hFF
     have hξ₀1 : ξ₀ ∈ aleph1In M₀.carrier := by
       obtain ⟨ξ', hξ', α', _, k', _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-        (((mem_nsvFinSubsetsIn hSM₀).mp hF₀M₀).2.1 ht₀)
+        (((mem_finSubsetsIn hSM₀).mp hF₀M₀).2.1 ht₀)
       exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₀Eq.symm.trans hE)).1).1.symm ▸ hξ'
     have hα₀1 : α₀ ∈ aleph1In M₀.carrier := by
       obtain ⟨ξ', _, α', hα', k', _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-        (((mem_nsvFinSubsetsIn hSM₀).mp hF₀M₀).2.1 ht₀)
+        (((mem_finSubsetsIn hSM₀).mp hF₀M₀).2.1 ht₀)
       exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₀Eq.symm.trans hE)).1).2.symm ▸ hα'
     have hξ₁1 : ξ₁ ∈ aleph1In M₀.carrier := by
       obtain ⟨ξ', hξ', α', _, k', _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-        (((mem_nsvFinSubsetsIn hSM₀).mp hF₁M₀).2.1 ht₁)
+        (((mem_finSubsetsIn hSM₀).mp hF₁M₀).2.1 ht₁)
       exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₁Eq.symm.trans hE)).1).1.symm ▸ hξ'
     have hα₁1 : α₁ ∈ aleph1In M₀.carrier := by
       obtain ⟨ξ', _, α', hα', k', _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-        (((mem_nsvFinSubsetsIn hSM₀).mp hF₁M₀).2.1 ht₁)
+        (((mem_finSubsetsIn hSM₀).mp hF₁M₀).2.1 ht₁)
       exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₁Eq.symm.trans hE)).1).2.symm ▸ hα'
     have h0A : n ∈ nsvBasicSet A ξ₀ α₀ k₀ := by
       rw [hNSVBasicEq ξ₀ hξ₀1 α₀ hα₀1 k₀]; exact ZFSet.mem_inter.mpr ⟨h0, hnc⟩
@@ -190,7 +190,7 @@ theorem cohenPoset_one_nsvPoset_hasCCC (M₀ : CTM.{u})
     simp only [nsvBasicSet_mem_iff, ZFSet.mem_inter, hAEq α hα, hAEq ξ hξ]
     tauto
   have hInQP : ∀ p ∈ P0.P, ({ZFSet.pair idx p} : ZFSet.{u}) ∈ Q.P :=
-    b3_cohen_one_nsv_singleton_mem M₀ hBM₀ hGc hAM₁ hAEq hC₀M₀ hC₀Club
+    cohen_one_nsv_singleton_mem M₀ hBM₀ hGc hAM₁ hAEq hC₀M₀ hC₀Club
   -- Now map any antichain `X` in `P0` injectively to an antichain in `Q`!
   intro X hXM₁ hXAnti
   let emb := ZFSet.sep (fun z => ∃ p ∈ X, ∃ q ∈ Q.P, z = ZFSet.pair p q ∧
@@ -253,28 +253,28 @@ theorem cohenPoset_one_nsvPoset_hasCCC (M₀ : CTM.{u})
       have hSM₀ := nsvTriplesIn_mem (M := M₀.carrier) hC₀M₀
       have hTriEq : nsvTriplesIn M₁.carrier C₀ = nsvTriplesIn M₀.carrier C₀ := by
         ext t; simp only [mem_nsvTriplesIn, h1Eq]
-      have hFinEq : nsvFinSubsetsIn M₁.carrier (nsvTriplesIn M₁.carrier C₀) =
-          nsvFinSubsetsIn M₀.carrier (nsvTriplesIn M₀.carrier C₀) := by
-        rw [hTriEq]; exact nsvFinSubsetsIn_eq_of_subset hSub01 hSM₀
+      have hFinEq : finSubsetsIn M₁.carrier (nsvTriplesIn M₁.carrier C₀) =
+          finSubsetsIn M₀.carrier (nsvTriplesIn M₀.carrier C₀) := by
+        rw [hTriEq]; exact finSubsetsIn_eq_of_subset hSub01 hSM₀
       have hMem1 : ZFSet.pair idx (ZFSet.pair F₀ F₁) ∈ q₁ := hp₁Eq ▸ hmem1
       have hMem2 : ZFSet.pair idx (ZFSet.pair G₀ G₁) ∈ q₂ := hp₂Eq ▸ hmem2
       refine ⟨fun t₀ ht₀ t₁ ht₁ ξ₀ α₀ k₀ ht₀Eq ξ₁ α₁ k₁ ht₁Eq n hn₀ hn₁ => ?_,
         fun t₀ ht₀ t₁ ht₁ ξ₀ α₀ k₀ ht₀Eq ξ₁ α₁ k₁ ht₁Eq n hn₀ hn₁ => ?_⟩
       · have hξ₀1 : ξ₀ ∈ aleph1In M₀.carrier := by
           obtain ⟨ξ', hξ', _, _, _, _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-            (((mem_nsvFinSubsetsIn hSM₀).mp (hFinEq ▸ hF₀)).2.1 ht₀)
+            (((mem_finSubsetsIn hSM₀).mp (hFinEq ▸ hF₀)).2.1 ht₀)
           exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₀Eq.symm.trans hE)).1).1.symm ▸ hξ'
         have hα₀1 : α₀ ∈ aleph1In M₀.carrier := by
           obtain ⟨_, _, α', hα', _, _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-            (((mem_nsvFinSubsetsIn hSM₀).mp (hFinEq ▸ hF₀)).2.1 ht₀)
+            (((mem_finSubsetsIn hSM₀).mp (hFinEq ▸ hF₀)).2.1 ht₀)
           exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₀Eq.symm.trans hE)).1).2.symm ▸ hα'
         have hξ₁1 : ξ₁ ∈ aleph1In M₀.carrier := by
           obtain ⟨ξ', hξ', _, _, _, _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-            (((mem_nsvFinSubsetsIn hSM₀).mp (hFinEq ▸ hG₁)).2.1 ht₁)
+            (((mem_finSubsetsIn hSM₀).mp (hFinEq ▸ hG₁)).2.1 ht₁)
           exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₁Eq.symm.trans hE)).1).1.symm ▸ hξ'
         have hα₁1 : α₁ ∈ aleph1In M₀.carrier := by
           obtain ⟨_, _, α', hα', _, _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-            (((mem_nsvFinSubsetsIn hSM₀).mp (hFinEq ▸ hG₁)).2.1 ht₁)
+            (((mem_finSubsetsIn hSM₀).mp (hFinEq ▸ hG₁)).2.1 ht₁)
           exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₁Eq.symm.trans hE)).1).2.symm ▸ hα'
         rw [hNSVBasicEq ξ₀ hξ₀1 α₀ hα₀1 k₀, ZFSet.mem_inter] at hn₀
         rw [hNSVBasicEq ξ₁ hξ₁1 α₁ hα₁1 k₁, ZFSet.mem_inter] at hn₁
@@ -283,19 +283,19 @@ theorem cohenPoset_one_nsvPoset_hasCCC (M₀ : CTM.{u})
             ⟨ξ₁, α₁, k₁, ht₁Eq, hn₁.1⟩⟩⟩) hn₀.2
       · have hξ₀1 : ξ₀ ∈ aleph1In M₀.carrier := by
           obtain ⟨ξ', hξ', _, _, _, _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-            (((mem_nsvFinSubsetsIn hSM₀).mp (hFinEq ▸ hG₀)).2.1 ht₀)
+            (((mem_finSubsetsIn hSM₀).mp (hFinEq ▸ hG₀)).2.1 ht₀)
           exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₀Eq.symm.trans hE)).1).1.symm ▸ hξ'
         have hα₀1 : α₀ ∈ aleph1In M₀.carrier := by
           obtain ⟨_, _, α', hα', _, _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-            (((mem_nsvFinSubsetsIn hSM₀).mp (hFinEq ▸ hG₀)).2.1 ht₀)
+            (((mem_finSubsetsIn hSM₀).mp (hFinEq ▸ hG₀)).2.1 ht₀)
           exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₀Eq.symm.trans hE)).1).2.symm ▸ hα'
         have hξ₁1 : ξ₁ ∈ aleph1In M₀.carrier := by
           obtain ⟨ξ', hξ', _, _, _, _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-            (((mem_nsvFinSubsetsIn hSM₀).mp (hFinEq ▸ hF₁)).2.1 ht₁)
+            (((mem_finSubsetsIn hSM₀).mp (hFinEq ▸ hF₁)).2.1 ht₁)
           exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₁Eq.symm.trans hE)).1).1.symm ▸ hξ'
         have hα₁1 : α₁ ∈ aleph1In M₀.carrier := by
           obtain ⟨_, _, α', hα', _, _, hE, _, _⟩ := mem_nsvTriplesIn.mp
-            (((mem_nsvFinSubsetsIn hSM₀).mp (hFinEq ▸ hF₁)).2.1 ht₁)
+            (((mem_finSubsetsIn hSM₀).mp (hFinEq ▸ hF₁)).2.1 ht₁)
           exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp (ht₁Eq.symm.trans hE)).1).2.symm ▸ hα'
         rw [hNSVBasicEq ξ₀ hξ₀1 α₀ hα₀1 k₀, ZFSet.mem_inter] at hn₀
         rw [hNSVBasicEq ξ₁ hξ₁1 α₁ hα₁1 k₁, ZFSet.mem_inter] at hn₁
@@ -313,7 +313,7 @@ theorem cohenPoset_one_nsvPoset_hasCCC (M₀ : CTM.{u})
 
 /-- The Cohen model over `L`: forcing with `Add(ω, 1) * Add(ω, ω₂)` gives a model with `𝔠 = ℵ₂`
 in which `♣*` holds and there is an NSV tower. -/
-theorem exists_ctm_model2_clubGuessingStar :
+theorem exists_ctm_cohen_nsvTower_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧

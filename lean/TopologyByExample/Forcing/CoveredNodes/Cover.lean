@@ -467,14 +467,14 @@ theorem IsLSpaceNodes.isCoveredNodes (hS : S ∈ V)
   have heV := trans (M := V) hO he
   have hsV := insert_mem heV heV
   -- countably many members of the family cover the functions which are not near on `e + 1`
-  let D := b3FinSubsetsIn V (insert e e)
-  have hD : D ∈ V := b3FinSubsetsIn_mem hsV
-  have hDc : IsCountableIn V D := b3_hasInjectionIn_finSubsetsIn hsV omega_mem
+  let D := finSubsetsIn V (insert e e)
+  have hD : D ∈ V := finSubsetsIn_mem hsV
+  have hDc : IsCountableIn V D := hasInjectionIn_finSubsetsIn hsV omega_mem
     (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) (isCountableIn_insert heV heV
       (isCountableIn_of_mem_aleph1In he))
   have hDΦ {a : ZFSet.{u}} (ha : a ∈ finSets V) (hae : ∀ x ∈ a, x ∈ e ∨ x = e) : a ∈ D :=
-    (mem_b3FinSubsetsIn hsV).mpr ⟨trans (M := V) hΦ ha,
-      fun x hx ↦ ZFSet.mem_insert_iff.mpr (hae x hx).symm, ((mem_b3FinSubsetsIn hO).mp ha).2.2⟩
+    (mem_finSubsetsIn hsV).mpr ⟨trans (M := V) hΦ ha,
+      fun x hx ↦ ZFSet.mem_insert_iff.mpr (hae x hx).symm, ((mem_finSubsetsIn hO).mp ha).2.2⟩
   let Cov (a y b : ZFSet.{u}) : Prop := ∀ q ∈ Q, (∀ x ∈ a, ZFSet.pair q x ∈ W ↔ x ∈ y) →
     ∃ η ∈ b, ¬ Off V W Y Z q η
   obtain ⟨c₀, hc₀, hcov⟩ := exists_countable_bound (N := V) (I := ZFSet.prod D D)
@@ -487,7 +487,7 @@ theorem IsLSpaceNodes.isCoveredNodes (hS : S ∈ V)
         obtain ⟨v, hv, hbv⟩ := exists_bound_of_isCountableIn_aleph1 (trans (M := V) hΦ hb)
           (fun x hx ↦ fin_sub hb hx)
           (isCountableIn_of_isFiniteIn (trans (M := V) hΦ hb)
-            ((mem_b3FinSubsetsIn hO).mp hb).2.2)
+            ((mem_finSubsetsIn hO).mp hb).2.2)
         refine ⟨v, hv, fun a' _ y' _ he _ ↦ ?_⟩
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
         exact ⟨b, hb, hbI, hbv, hc⟩

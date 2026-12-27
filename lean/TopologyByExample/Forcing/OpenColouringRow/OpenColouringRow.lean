@@ -164,22 +164,22 @@ theorem exists_forces_noTree_openColouring (M : CTM.{u}) (hGCH : GCHIn M.carrier
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M B.mem B.func _ B.index_top
   have h1 : aleph1In N.carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hccc hG
   have hOM := aleph1In_mem (M := M.carrier)
-  have hsc : b3MAaleph1SigmaCentred N.carrier := fun Q hQs hQ ↦
-    hF Q hQ fun _ i ↦ b3_prod_hasCCC_of_sigmaCentred Q _ hQs (hDN.ccc i)
+  have hsc : MartinAxiomAleph1SigmaCentredIn N.carrier := fun Q hQs hQ ↦
+    hF Q hQ fun _ i ↦ prod_hasCCC_of_sigmaCentred Q _ hQs (hDN.ccc i)
   have hCH : ¬ CHIn N.carrier := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
+    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
       (chIn_implies_boundingNumberEqAleph1In h)
   have hc : ContinuumEqAleph2In N.carrier :=
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH,
       (ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2 hGCH hG).1⟩
   have hp := martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
-    (b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc)
+    (ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc)
   have ht : ¬ TowerNumberEqAleph1In N.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn hp)
   refine ⟨holds_largeTowerNumber ht
     (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In
-      (b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc) hCH)
+      (ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc) hCH)
     hDN.not_martinAxiomAleph1In true (iff_of_true rfl
       (hDN.not_existsBinarySouslinTreeIn fun Q hQ hQp ↦ hF Q hQ fun _ ↦ hQp)), hc, ?_⟩
   -- the open colouring axiom

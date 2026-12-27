@@ -32,7 +32,7 @@ open TransitiveModel
 def SouslinPairIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∃ S T, ∃ (hS : S ∈ M) (hT : T ∈ M) (hSS : IsBinarySouslinTreeIn M S)
     (hTT : IsBinarySouslinTreeIn M T),
-    HasCCC M (b3ProdPoset (b3SouslinTreePoset S hS hSS) (b3SouslinTreePoset T hT hTT))
+    HasCCC M (prodPoset (souslinTreePoset S hS hSS) (souslinTreePoset T hT hTT))
 
 /-- Under diamond some Souslin tree codes a pair of Souslin trees with ccc product. The coding
 works in every larger model with the same `ω₁` in which the tree is still Souslin. -/
@@ -64,7 +64,7 @@ and no uncountable `Q`-set, with the other properties unchanged. -/
 theorem SouslinPairIn.exists_extension (M : CTM.{u}) (h : SouslinPairIn M.carrier) :
     ∃ N : CTM.{u}, RemovesQSets M.carrier N.carrier := by
   obtain ⟨S, T, hS, hT, hSS, hTT, hc⟩ := h
-  obtain ⟨G, hG, -⟩ := exists_generic M (b3SouslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic M (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
   exact ⟨M.extend _ hG, {
     ch := souslinTree_chIn_iff M hS hSS hG
     power := souslinTree_powerAleph1EqContinuumIn_iff M hS hSS hG
@@ -78,7 +78,7 @@ theorem SouslinPairIn.exists_extension (M : CTM.{u}) (h : SouslinPairIn M.carrie
     not_borel := fun h h' ↦ h (borelIn_of_souslinTree M hS hSS hG h')
     borel := fun hb h ↦ souslinTree_borelIn M hS hSS hG h hb
     souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-      b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT hTT hc hG⟩
+      prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT hTT hc hG⟩
     partition := souslinTree_closedPartitionIn M hS hSS hG }⟩
 
 end TopologyByExample.Forcing

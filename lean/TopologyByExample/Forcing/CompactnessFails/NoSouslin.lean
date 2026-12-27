@@ -97,9 +97,9 @@ theorem exists_ctm_noSouslin_noQSet_towerFamily :
       exact ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
   -- The bookkeeping uses countable posets, Souslin trees and the relation `bitRel`.
   obtain ⟨B, hNice, hRet⟩ := Book.exists_nice_of_pow (d := d)
-    (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (I := I) M hb.pow True (by
+    (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (I := I) M hb.pow True (by
       simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-      exact ⟨hd.W, hd.Z, hd.F, b3FinSubsetsIn_mem hW, hI, omega_mem, h0, prod_mem hd.W hI⟩)
+      exact ⟨hd.W, hd.Z, hd.F, finSubsetsIn_mem hW, hI, omega_mem, h0, prod_mem hd.W hI⟩)
   have hr : B.Ready d I True :=
     { data := hd
       index := hdW
@@ -130,7 +130,7 @@ theorem exists_ctm_noSouslin_noQSet_towerFamily :
       fsEvalRel M.carrier F₀ (genericSet (B.poset hα) K) = bitRel (aleph1In M.carrier) :=
     hF₀R _ ((mem_genericSet hK.subset).mpr hK.one_mem)
   have hF₀N {α : ZFSet.{u}} (hα : B.Index α) (K : Set ZFSet.{u}) (hK : IsGeneric (B.poset hα) K) :
-      Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I True (M.extend _ hK).carrier
+      Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) I True (M.extend _ hK).carrier
         (fsEvalRel M.carrier F₀ (genericSet (B.poset hα) K)) := by
     rw [hF₀K hα hK, ← hdW]
     exact hdT.nice_bitRel (N := (M.extend _ hK).carrier)

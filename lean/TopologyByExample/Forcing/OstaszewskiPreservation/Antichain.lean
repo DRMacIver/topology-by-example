@@ -55,15 +55,15 @@ private def Free (W S a : ZFSet.{u}) : Prop :=
 /-- The conditions are finite sets of pairwise unrelated elements which are not maximal. -/
 private noncomputable def conds (N : Set ZFSet.{u}) [TransitiveModel N] (S : ZFSet.{u}) :
     ZFSet.{u} :=
-  ZFSet.sep (Free (aleph1In N) S) (b3FinSubsetsIn N (aleph1In N))
+  ZFSet.sep (Free (aleph1In N) S) (finSubsetsIn N (aleph1In N))
 
 private theorem mem_conds {a : ZFSet.{u}} : a ∈ conds N S ↔ a ⊆ aleph1In N ∧
     {x | x ∈ a}.Finite ∧ Free (aleph1In N) S a := by
-  rw [conds, ZFSet.mem_sep, isFins_b3FinSubsetsIn aleph1In_mem, and_assoc]
+  rw [conds, ZFSet.mem_sep, isFins_finSubsetsIn aleph1In_mem, and_assoc]
 
 private theorem conds_mem (hS : S ∈ N) : conds N S ∈ N := by
   have hW := aleph1In_mem (M := N)
-  refine sep_mem' (b3FinSubsetsIn_mem hW) ?_
+  refine sep_mem' (finSubsetsIn_mem hW) ?_
   unfold Free
   zfdef
 
@@ -120,8 +120,8 @@ private theorem exists_large_bound (hS : S ∈ N) (hT : IsTree N (aleph1In N) S)
   classical
   have hW := aleph1In_mem (M := N)
   have h𝒱N := h𝒱.mem
-  have hΦ := isFins_b3FinSubsetsIn hW
-  have hE := isFins_b3FinSubsetsIn (prod_mem (omega_mem (M := N)) hW)
+  have hΦ := isFins_finSubsetsIn hW
+  have hE := isFins_finSubsetsIn (prod_mem (omega_mem (M := N)) hW)
   refine hT.exists_bound hS hE hΦ k _ (sep_mem' hW (by zfdef)) ZFSet.sep_subset ?_
   intro y hy hyL hyf
   obtain ⟨hyW, hyF⟩ := (hΦ y).mp hy
@@ -164,9 +164,9 @@ private theorem exists_split (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) {A �
   have hJN := trans h𝒱.mem hJ
   have hLc : IsCountableIn N L := isCountableIn_of_subset hL (trans hW hδ) hLδ
     (isCountableIn_of_mem_aleph1In hδ)
-  have hF := isFins_b3FinSubsetsIn hL
-  obtain ⟨w, hw, hwu⟩ := exists_unbounded_piece (N := N) (b3FinSubsetsIn_mem hL)
-    (b3_hasInjectionIn_finSubsetsIn hL omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hLc) hJN
+  have hF := isFins_finSubsetsIn hL
+  obtain ⟨w, hw, hwu⟩ := exists_unbounded_piece (N := N) (finSubsetsIn_mem hL)
+    (hasInjectionIn_finSubsetsIn hL omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hLc) hJN
     (R := fun w c ↦ ∀ t ∈ L, (∃ x ∈ aleph1In N, ZFSet.pair c x ∈ A ∧ ZFSet.pair t x ∈ S) → t ∈ w ∧
       ∃ x ∈ aleph1In N, ZFSet.pair c x ∈ A) (by unfold Definable2; zfdef)
     (h𝒱.unbounded J hJ) (h𝒱.subset J hJ) fun c hc ↦ by
@@ -222,10 +222,10 @@ private theorem keeps (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hSi : ∀ x
   have hW := aleph1In_mem (M := N)
   have hWo := isOrdinal_aleph1In (M := N)
   have hP := conds_mem hS
-  have hΦ := isFins_b3FinSubsetsIn hW
-  have hΦN := b3FinSubsetsIn_mem hW
-  have hE := isFins_b3FinSubsetsIn (prod_mem hw hW)
-  have hEN := b3FinSubsetsIn_mem (prod_mem hw hW)
+  have hΦ := isFins_finSubsetsIn hW
+  have hΦN := finSubsetsIn_mem hW
+  have hE := isFins_finSubsetsIn (prod_mem hw hW)
+  have hEN := finSubsetsIn_mem (prod_mem hw hW)
   have hρi := isFunction_of_isFunc hρf
   have hρc {c : ZFSet.{u}} (hc : c ∈ aleph1In N) : apply ρ c ∈ conds N S :=
     apply_mem_codomain hρf hc
@@ -244,7 +244,7 @@ private theorem keeps (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hSi : ∀ x
   -- the size can be fixed
   obtain ⟨k, hk, hku⟩ := exists_unbounded_piece (N := N) hw isCountableIn_omega hW
     (R := fun k c ↦ ∃ a ∈ conds N S, ZFSet.pair c a ∈ ρ ∧
-      Fits (b3FinSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N))) k a) (by
+      Fits (finSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N))) k a) (by
         unfold Definable2 Fits; zfdef) hu subset_rfl fun c hc ↦ by
       obtain ⟨h₁, h₂, -⟩ := mem_conds.mp (hρc hc)
       obtain ⟨k, hk⟩ := h₂.exists_encard_eq_coe
@@ -252,7 +252,7 @@ private theorem keeps (hS : S ∈ N) (hT : IsTree N (aleph1In N) S) (hSi : ∀ x
   have hkN := trans hw hk
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
   let J₁ := ZFSet.sep (fun c ↦ ∃ a ∈ conds N S, ZFSet.pair c a ∈ ρ ∧
-    Fits (b3FinSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N))) (zfNat.{u} k) a) (aleph1In N)
+    Fits (finSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N))) (zfNat.{u} k) a) (aleph1In N)
   have hJ₁ : J₁ ∈ N := sep_mem' hW (by unfold Fits; zfdef)
   obtain ⟨J, hJ, hJJ, hJu, y, hy, hyJ, hyt⟩ := exists_root hA hJ₁ ZFSet.sep_subset
     (fun β hβ ↦ by
@@ -350,7 +350,7 @@ private theorem exists_code (hS : S ∈ N) (hT : IsTree N (aleph1In N) S)
     (hSa : ∀ X ∈ N, X ⊆ aleph1In N → (∀ x ∈ X, ∃ y ∈ aleph1In N, ZFSet.pair x y ∈ S) →
       (∀ x ∈ X, ∀ y ∈ X, ZFSet.pair x y ∉ S) → ∃ β ∈ aleph1In N, X ⊆ β)
     {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In N) :
-    ∃ γ ∈ aleph1In N, ∀ a ∈ conds N S, ∃ c ∈ b3FinSubsetsIn N γ,
+    ∃ γ ∈ aleph1In N, ∀ a ∈ conds N S, ∃ c ∈ finSubsetsIn N γ,
       ∀ x ∈ δ, Hit S x a ↔ Hit S x c := by
   classical
   have hW := aleph1In_mem (M := N)
@@ -397,7 +397,7 @@ private theorem exists_code (hS : S ∈ N) (hT : IsTree N (aleph1In N) S)
       (and_iff_right_of_imp ?_)⟩
     rintro ⟨y, hy, rfl⟩
     exact (hg y hy).1
-  refine ⟨c, (isFins_b3FinSubsetsIn (trans hW hγ') c).mpr ⟨fun z hz ↦ ?_, ?_⟩, fun x hx ↦ ?_⟩
+  refine ⟨c, (isFins_finSubsetsIn (trans hW hγ') c).mpr ⟨fun z hz ↦ ?_, ?_⟩, fun x hx ↦ ?_⟩
   · obtain ⟨y, hy, rfl⟩ := (hc z).mp hz
     exact (hg y hy).1
   · refine (haf.image g).subset fun z hz ↦ ?_
@@ -433,10 +433,10 @@ private theorem hasCountableTraces (hS : S ∈ N) (hT : IsTree N (aleph1In N) S)
   obtain ⟨γ, hγ, hcode⟩ := exists_code hS hT hSt hSi hSa hδ
   have hγN := trans hW hγ
   let F := ZFSet.sep (fun c ↦ ∃ a ∈ conds N S, ∀ x ∈ δ, Hit S x a ↔ Hit S x c)
-    (b3FinSubsetsIn N γ)
-  have hF : F ∈ N := sep_mem' (b3FinSubsetsIn_mem hγN) (by unfold Hit; zfdef)
-  have hFc : IsCountableIn N F := isCountableIn_of_subset hF (b3FinSubsetsIn_mem hγN)
-    ZFSet.sep_subset (b3_hasInjectionIn_finSubsetsIn hγN omega_mem (isCardinalIn_alephNatIn 0)
+    (finSubsetsIn N γ)
+  have hF : F ∈ N := sep_mem' (finSubsetsIn_mem hγN) (by unfold Hit; zfdef)
+  have hFc : IsCountableIn N F := isCountableIn_of_subset hF (finSubsetsIn_mem hγN)
+    ZFSet.sep_subset (hasInjectionIn_finSubsetsIn hγN omega_mem (isCardinalIn_alephNatIn 0)
       (fun _ h ↦ h) (isCountableIn_of_mem_aleph1In hγ))
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N)
     (P := fun c a ↦ ∀ x ∈ δ, Hit S x a ↔ Hit S x c) hF hP
@@ -498,8 +498,8 @@ theorem exists_antichain_poset {T : ZFSet.{u}} (hTN : T ∈ N)
   refine ⟨antichainPoset hS, ?_, fun T' hT' ↦ keeps hS hST hSi hSa hT',
     hasCountableTraces hS hST hSt hSi hSa, 𝒟, h𝒟, h𝒟i, h𝒟d,
     fun H hH hHP hd hD ↦ ?_⟩
-  · exact hasInjectionIn_trans hP (b3FinSubsetsIn_mem hW) hW
-      (hasInjectionIn_of_subset hP ZFSet.sep_subset) (b3_hasInjectionIn_finSubsetsIn hW hW
+  · exact hasInjectionIn_trans hP (finSubsetsIn_mem hW) hW
+      (hasInjectionIn_of_subset hP ZFSet.sep_subset) (hasInjectionIn_finSubsetsIn hW hW
         isCardinalIn_aleph1In omega_subset_aleph1In (hasInjectionIn_refl hW))
   have hX {x : ZFSet.{u}} (hx : x ∈ ZFSet.sUnion H) : ∃ a ∈ H, x ∈ a ∧ a ⊆ aleph1In N ∧
       Free (aleph1In N) S a := by

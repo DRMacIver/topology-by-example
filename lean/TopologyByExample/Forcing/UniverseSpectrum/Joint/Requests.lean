@@ -72,7 +72,7 @@ def requests : List Joint.{u} :=
     largeTowerNumber true, by decide +kernel, fun _ h => h.1⟩,
    ⟨_, builds_martinAxiom_nontrivialAutomorphism,
     martinAxiom, by decide +kernel, fun _ h => h.1⟩,
-   ⟨_, builds_model10_splitting_power,
+   ⟨_, builds_martin_splitting_power,
     martinAxiom, by decide +kernel, fun _ h => h.1⟩,
    ⟨_, builds_martin_towerFamily_dominating,
     martinAxiom, by decide +kernel, fun _ h => h.1⟩,

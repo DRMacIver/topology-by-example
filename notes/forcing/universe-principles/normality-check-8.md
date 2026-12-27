@@ -120,7 +120,7 @@ Laver, Mathias and Hechler forcing do not have (E) (they add dominating reals), 
 
 ## 4. The models
 
-**(S1) and (S2) in the library.** `Supplies` describes the iterand as a poset computed from the carrier of the preceding extension: `Q = laverPoset N.carrier`, and in the same way miller, sacks, mathias, `fmPoset` (big families), `promisePoset`, `orderPoset N.carrier (aleph1In M.carrier)` (R); for Cohen, Hechler, narrow sets and wide trees `Q = D.poset h` with a ground-model definition D (`Bounded.supplies_spec`, `niceSpec`). `alternate` and `limitMix` choose by a set of stages in the ground model. So (S1) holds. (S2) is `allPic_souslinFree` with the hypothesis on A in each theorem. The aleph2-chain condition is `AllPic.aleph2CC`.
+**(S1) and (S2) in the library.** `Supplies` describes the iterand as a poset computed from the carrier of the preceding extension: `Q = laverPoset N.carrier`, and in the same way miller, sacks, mathias, `fmPoset` (big families), `promisePoset`, `orderPoset N.carrier (aleph1In M.carrier)` (R); for Cohen, Hechler, narrow sets and wide trees `Q = D.poset h` with a ground-model definition D (`Bounded.supplies_spec`, `BoundedPoset.spec`). `alternate` and `limitMix` choose by a set of stages in the ground model. So (S1) holds. (S2) is `allPic_souslinFree` with the hypothesis on A in each theorem. The aleph2-chain condition is `AllPic.aleph2CC`.
 
 **Theorem 4.1 (PROVED HERE).** UC fails and Hp holds in
 (a) the models of N3, Theorem 1 (a), (b) (swap (i));

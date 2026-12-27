@@ -75,7 +75,8 @@ theorem exists_late_companion (hB : B.UsesAll I L) (hG : IsGeneric (B.poset B.in
         Companion (M.extend _ hK).carrier I L (B.rel hα (B.res G α)) S := by
   have hW := aleph1In_mem (M := M.carrier)
   have ho := isOrdinal_aleph2In (M := M.carrier)
-  obtain ⟨F, hF, -, hFS⟩ := b3_exists_fsNicePreorder_of_subset M B.mem B.func B.index_top hG hS hSs
+  obtain ⟨F, hF, -, hFS⟩ := (fsFrame M.carrier).exists_name_of_subset B.mem B.func
+      B.index_top (fsIter_hasCCC M B.mem B.func _ B.index_top) hG hS hSs
   obtain ⟨β, hβ, hFs⟩ := fsNicePreorder_support_bound hF
   have hWW : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
       (aleph1In M.carrier) :=
@@ -135,15 +136,15 @@ theorem not_existsBinarySouslinTreeIn (hB : B.UsesAll I L)
   have hW := aleph1In_mem (M := N)
   rintro ⟨T, hTN, hT⟩
   obtain ⟨𝒟, h𝒟, ⟨i, hi, hif, hii⟩, h𝒟d, hno⟩ := hT.exists_not_filter hTN
-  let Q := b3SouslinTreePoset T hTN hT
+  let Q := souslinTreePoset T hTN hT
   -- With no labels the pulled back relation is settling.
   let d : EscapeData.{u} := ⟨aleph1In N, ZFSet.prod (aleph1In N) {∅}, {∅}, ∅, ∅⟩
   have hd : d.In N := ⟨hW, prod_mem hW singleton_empty_mem, singleton_empty_mem, empty_mem N,
     empty_mem N, isFunc_const _⟩
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := b3_transfer_sc_surj Q (souslinTree_empty_and_inj hTN hT).2
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := transfer_sc_surj Q (souslinTree_empty_and_inj hTN hT).2
   obtain ⟨R, hR, hRs, hRm, c, -, -, e, -, -, hn⟩ := exists_pullback (d := d) (Fn := ∅) (s := True)
     hd rfl (fun A hA ↦ (ZFSet.notMem_empty _ hA).elim) (hMN hI) Q
-      (b3SouslinTreePoset_hasCCC T hTN hT) (.inr ⟨trivial, settlingPoset_souslinTree hTN hT (hMN hI)
+      (souslinTreePoset_hasCCC T hTN hT) (.inr ⟨trivial, settlingPoset_souslinTree hTN hT (hMN hI)
         (let ⟨i, hi, h⟩ := hIc; ⟨i, hMN hi, h⟩)⟩) hπ hπf hπ0 hπs
   have hset : IsSettlingOrder N (aleph1In N) I R := by
     refine ⟨hn.1, ?_⟩

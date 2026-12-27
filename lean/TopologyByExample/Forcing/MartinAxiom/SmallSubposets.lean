@@ -33,7 +33,7 @@ section
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The set of `W`-least dense witnesses for `(p, D) ∈ Qk × 𝒟` lies in `M` and has size `≤ ℵ₁^M`. -/
-theorem b2_closure_W1_inj (poset : ForcingPoset M) {𝒟 θ W Qk : ZFSet.{u}}
+theorem closure_W1_inj (poset : ForcingPoset M) {𝒟 θ W Qk : ZFSet.{u}}
     (h𝒟M : 𝒟 ∈ M) (h𝒟Inj1 : HasInjectionIn M 𝒟 (aleph1In M))
     (h𝒟Dense : ∀ D ∈ 𝒟, poset.IsDense D)
     (hθM : θ ∈ M) (hθOrd : ZFSet.IsOrdinal θ) (hWM : W ∈ M)
@@ -154,7 +154,7 @@ theorem b2_closure_W1_inj (poset : ForcingPoset M) {𝒟 θ W Qk : ZFSet.{u}}
 
 /-- The set of `W`-least common lower bounds for compatible pairs `(p, q) ∈ Qk × Qk` lies in `M`
 and has size `≤ ℵ₁^M`. -/
-private theorem b2_closure_W2_inj (poset : ForcingPoset M) {θ W Qk : ZFSet.{u}}
+private theorem closure_W2_inj (poset : ForcingPoset M) {θ W Qk : ZFSet.{u}}
     (hθM : θ ∈ M) (hθOrd : ZFSet.IsOrdinal θ) (hWM : W ∈ M)
     (hWFunc : ZFSet.IsFunc θ poset.P W) (hWSurj : ∀ y ∈ poset.P, ∃ ξ ∈ θ, ZFSet.pair ξ y ∈ W)
     (hQkM : Qk ∈ M) (hQkInj : HasInjectionIn M Qk (aleph1In M)) :
@@ -292,7 +292,7 @@ private theorem b2_closure_W2_inj (poset : ForcingPoset M) {θ W Qk : ZFSet.{u}}
 /-- For a family `𝒟 ∈ M` of at most `ℵ₁^M` dense sets there is a `P' ⊆ poset.P` in `M` of size at
 most `ℵ₁^M` which contains `poset.one`, in which each `D ∈ 𝒟` is dense, and in which any two members
 compatible in `poset` have a common lower bound. -/
-private theorem b2_subposet_of_aleph1_dense (poset : ForcingPoset M) {𝒟 : ZFSet.{u}}
+private theorem subposet_of_aleph1_dense (poset : ForcingPoset M) {𝒟 : ZFSet.{u}}
     (h𝒟M : 𝒟 ∈ M) (h𝒟Inj1 : HasInjectionIn M 𝒟 (aleph1In M))
     (h𝒟Dense : ∀ D ∈ 𝒟, poset.IsDense D) :
     ∃ P' ∈ M, P' ⊆ poset.P ∧ poset.one ∈ P' ∧ HasInjectionIn M P' (aleph1In M) ∧
@@ -395,10 +395,10 @@ private theorem b2_subposet_of_aleph1_dense (poset : ForcingPoset M) {𝒟 : ZFS
         obtain ⟨j, rfl⟩ := mem_omega_iff.mp
           (isOrdinal_omega.isTransitive _ (zfNat_mem_omega (k + 1)) hw')
         exact hStageMono j k (Nat.lt_succ_iff.mp (zfNat_mem_iff.mp hw'))
-      obtain ⟨hW1M, hW1Inj⟩ := b2_closure_W1_inj poset h𝒟M h𝒟Inj1 h𝒟Dense hθM hθOrd hWM hWFunc
+      obtain ⟨hW1M, hW1Inj⟩ := closure_W1_inj poset h𝒟M h𝒟Inj1 h𝒟Dense hθM hθOrd hWM hWFunc
         hWSurj hQkM (hStageSubP k) ih
       obtain ⟨hW2M, hW2Inj⟩ :=
-        b2_closure_W2_inj poset hθM hθOrd hWM hWFunc hWSurj hQkM ih
+        closure_W2_inj poset hθM hθOrd hWM hWFunc hWSurj hQkM ih
       have hSub : wfRec G (zfNat.{u} (k + 1)) ⊆
           (Qk ∪ ZFSet.sep (fun z => ∃ p ∈ Qk, ∃ D ∈ 𝒟, z ∈ D ∧ poset.Le z p ∧
             ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧
@@ -498,7 +498,7 @@ theorem martinAxiomAleph1In_and_continuumEqAleph2In_implies_martinAxiomSigmaCent
       hasInjectionIn_cardSuccIn_of_not_hasInjectionIn h𝒟M h1M hNo
     exact h𝒟Lt (hasInjectionIn_trans hPW aleph2In_mem h𝒟M hC2.2 h2𝒟)
   obtain ⟨P', hP'M, hP'SubP, hOneP', hP'Inj1, hP'Dense, hP'Compat⟩ :=
-    b2_subposet_of_aleph1_dense poset h𝒟M h𝒟Inj1 h𝒟Dense
+    subposet_of_aleph1_dense poset h𝒟M h𝒟Inj1 h𝒟Dense
   let le' := poset.le ∩ ZFSet.prod P' P'
   let poset' : ForcingPoset M := {
     P := P'

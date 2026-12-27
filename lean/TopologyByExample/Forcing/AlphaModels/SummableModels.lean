@@ -44,10 +44,10 @@ theorem escapesIn_of_treeStep {W N : CTM.{u}} (h : TreeStep W N)
   | refl => exact hW
   | @souslinTree S hS hT G hG =>
     have hw : ZFSet.omega.{u} ∈ W.carrier := omega_mem
-    have hsub := subset_genericExtension (b3SouslinTreePoset S hS hT) hG.one_mem
+    have hsub := subset_genericExtension (souslinTreePoset S hS hT) hG.one_mem
     intro D hD hDω hD1
     obtain ⟨C, hC, hC1, hCω, hDC⟩ := ccc_exists_ground_cover W _
-      (b3SouslinTreePoset_hasCCC S hS hT) hG hD (powersetIn_mem hw) (fun x hx ↦ by
+      (souslinTreePoset_hasCCC S hS hT) hG hD (powersetIn_mem hw) (fun x hx ↦ by
         obtain ⟨hxN, hxw⟩ := (mem_powersetIn omega_mem).mp (hDω hx)
         exact (mem_powersetIn hw).mpr
           ⟨souslinTree_subset_mem W hS hT hG hxN hw isCountableIn_omega hxw, hxw⟩) hD1
@@ -90,8 +90,8 @@ private theorem exists_string_extension (M : CTM.{u}) (hCH : CHIn M.carrier) :
       ⟨_, isLimitOrdinal_aleph2In.2.2 _ hα₀, ZFSet.mem_insert _ _, (hbook' _ _).2⟩) hG
   have hnCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := e2.symm ▸
-    b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
+    ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
+      (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
   exact ⟨P, G, hG, hccc, hasInjectionIn_fsDomain_aleph2,
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH,
       hle⟩, hsplit.splittingNumberEqAleph1In (hsub hX), hB, hC, hE,

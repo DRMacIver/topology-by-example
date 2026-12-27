@@ -16,8 +16,8 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 Consider a mixed iteration of length `ω₂` in which every name for a relation on `ω₁` occurs
 cofinally often.
 
-* `Frame.IsMixed.existsQSetIn`: the final model has an uncountable `Q`-set.
-* `Frame.IsMixed.exists_filter`: in the final model, a poset of size at most `ℵ₁` whose copies on
+* `FSFrame.IsMixed.existsQSetIn`: the final model has an uncountable `Q`-set.
+* `FSFrame.IsMixed.exists_filter`: in the final model, a poset of size at most `ℵ₁` whose copies on
   `ω₁` are admissible has a filter which meets any `ℵ₁` given dense sets.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerQSet.Separate` and
@@ -35,11 +35,11 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel HechlerSouslin
 
-namespace Frame
+namespace FSFrame
 
 section
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- The extension by an earlier stage is contained in the final model. -/
@@ -50,7 +50,7 @@ theorem stage_subset_final {β : ZFSet.{u}} (hβ : β ∈ I.L) {G : Set ZFSet.{u
     (I.L_ord.isTransitive _ hβ) (I.isGeneric_stage hb hbf hβ hG) hG rfl
 
 /-- The generic filter of the iterand at `β` in the final model. -/
-theorem exists_stage_filter (hlim : ∀ β ∈ I.L, insert β β ∈ I.L) {β : ZFSet.{u}} (hβ : β ∈ I.L)
+theorem exists_stage_filter {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (hgood : I.Good β (I.le book β) (apply book β)) {G : Set ZFSet.{u}}
     (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) {R : ZFSet.{u}}
     (hR : R = I.eval (apply book β) (genericSet (I.before hb hbf hβ) (I.res G β))) :
@@ -58,29 +58,10 @@ theorem exists_stage_filter (hlim : ∀ β ∈ I.L, insert β β ∈ I.L) {β : 
       (∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R) ∧
       ∀ D ∈ (M.extend _ (I.isGeneric_stage hb hbf hβ hG)).carrier,
         (∀ ξ ∈ I.W, ∃ η ∈ D, η ∈ I.W ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D := by
-  have hα := hlim β hβ
-  have hr : I.res (I.res G (insert β β)) β = I.res G β := by
-    ext p
-    exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, I.conds_mono (trans I.L_mem hβ)
-      (trans I.L_mem hα) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) h.2⟩, h.2⟩⟩
-  have hKα := I.isGeneric_stage hb hbf hα hG
-  have key (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hβ) K) (he : K = I.res G β)
-      (h : ∃ H ∈ (M.extend _ hKα).carrier, H ⊆ I.W ∧
-        (∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ I.eval (apply book β) (genericSet
-          (I.before hb hbf hβ) K) ∧ ZFSet.pair ζ η ∈
-            I.eval (apply book β) (genericSet (I.before hb hbf hβ) K)) ∧
-        ∀ D ∈ (M.extend _ hK).carrier, (∀ ξ ∈ I.W, ∃ η ∈ D, η ∈ I.W ∧ ZFSet.pair η ξ ∈
-          I.eval (apply book β) (genericSet (I.before hb hbf hβ) K)) → ∃ ξ ∈ H, ξ ∈ D) :
-      ∃ H ∈ (M.extend _ hG).carrier, H ⊆ I.W ∧
-        (∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R) ∧
-        ∀ D ∈ (M.extend _ (I.isGeneric_stage hb hbf hβ hG)).carrier,
-          (∀ ξ ∈ I.W, ∃ η ∈ D, η ∈ I.W ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D := by
-    subst he hR
-    obtain ⟨H, hH, h⟩ := h
-    exact ⟨H, I.stage_subset_final hb hbf hα hG hH, h⟩
-  have hK : IsGeneric (I.before hb hbf hβ) (I.res (I.res G (insert β β)) β) :=
-    hr ▸ I.isGeneric_stage hb hbf hβ hG
-  exact key _ hK hr (I.stage_generic (hβ := hβ) (hα := ZFSet.mem_insert_of_mem _ hα) hgood hKα hK)
+  subst hR
+  obtain ⟨h1, h2, -, -, h3⟩ := I.stage_filter (hb := hb) (hbf := hbf) hβ (ZFSet.mem_insert _ _) hβ
+    hgood hG (I.isGeneric_stage hb hbf hβ hG)
+  exact ⟨_, h1, h2, h3⟩
 
 end
 
@@ -189,7 +170,7 @@ theorem existsQSetIn {x i : ZFSet.{u}} (hB : Avoid.Codes M.carrier x i B) :
   have hsK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hKN : (M.extend _ hK).carrier ⊆ N := I.stage_subset_final hb hbf hα hG
   obtain ⟨H, hH, hHO, hdir, hgen⟩ := I.exists_stage_filter hb hbf
-    isLimitOrdinal_aleph2In.2.2 hα (h.good hα) hG rfl
+    hα (h.good hα) hG rfl
   have hBK := hsK hB.B_mem
   have hW := hsK I.W_mem
   refine hB.exists_family hsub (Avoid.values_mem (hKN (Avoid.small_mem hBK hSK)) (hKN heK) hH)
@@ -265,7 +246,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
       pad (aleph1In M.carrier) l I.W := by
     rcases hm with ⟨h', -⟩ | ⟨-, -, h'⟩ | ⟨-, h', -⟩
     exacts [(hl0 h').elim, h', (h' (hA.anti hKN)).elim]
-  obtain ⟨H, hH, hHs, hHd, hHm⟩ := I.exists_stage_filter hb hbf isLimitOrdinal_aleph2In.2.2 hα
+  obtain ⟨H, hH, hHs, hHd, hHm⟩ := I.exists_stage_filter hb hbf hα
     (h.good hα) hG hR.symm
   have hoW : aleph1In M.carrier ⊆ I.W := isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
   have hpad {ξ a : ZFSet.{u}} (ha : a ∈ aleph1In M.carrier) :
@@ -278,7 +259,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
   have hH' : H' ∈ N := below_mem (hsN h1) hH (pad_mem (hsN h1) hl (hsN I.W_mem))
   obtain ⟨ξ₀, hξ₀, -⟩ := hHm I.W (hsK I.W_mem) fun ξ hξ ↦ ⟨ξ, hξ, hξ, (pair_mem_pad h0).mpr
     ⟨hξ, hξ, hA.refl _ (ret_mem h0)⟩⟩
-  obtain ⟨H₁, hH₁, h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH'
+  obtain ⟨H₁, hH₁, h3, h4, h5, h6, h7⟩ := fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH'
     ZFSet.sep_subset (ZFSet.mem_sep.mpr ⟨h0, ξ₀, hξ₀, (hpad h0).mpr ⟨hHs hξ₀,
       hA.top _ (ret_mem h0) _ h0 rfl⟩⟩) (fun a ha b hb ↦ by
         obtain ⟨ha, ξ, hξ, hξa⟩ := ZFSet.mem_sep.mp ha
@@ -289,7 +270,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
           hA.trans _ hr _ (ret_mem h0) _ ha ((pair_mem_pad h0).mp h1).2.2 ((hpad ha).mp hξa).2,
           hA.trans _ hr _ (ret_mem h0) _ hb ((pair_mem_pad h0).mp h2).2.2 ((hpad hb).mp hηb).2⟩)
     fun γ hγ ↦ by
-      obtain ⟨η, hη, hηE⟩ := hHm _ (Frame.row_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
+      obtain ⟨η, hη, hηE⟩ := hHm _ (FSFrame.row_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
         obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ _ (ret_mem (a := ξ) h0)
         exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hoW hη, (pair_mem_pad h0).mpr
           ⟨hoW hη, hξ, by rwa [ret_of_mem hη]⟩⟩
@@ -300,6 +281,6 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
 
 end IsMixed
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

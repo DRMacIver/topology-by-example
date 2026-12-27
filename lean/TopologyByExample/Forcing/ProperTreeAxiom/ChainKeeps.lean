@@ -125,7 +125,7 @@ theorem chainPoset_aleph1In_eq {G : Set ZFSet.{u}} (hG : IsGeneric (chainPoset E
   proper_preserves_aleph1 M _ (chainPoset_isProperIn E) hG
 
 /-- **The forcing with finite chains keeps the Souslin tree.** -/
-theorem chainPoset_keeps_souslin (hS : E.S = b3SouslinTreePoset T hTM hT) {G : Set ZFSet.{u}}
+theorem chainPoset_keeps_souslin (hS : E.S = souslinTreePoset T hTM hT) {G : Set ZFSet.{u}}
     (hG : IsGeneric (chainPoset E) G) :
     IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
   have h1 := chainPoset_aleph1In_eq hG
@@ -205,7 +205,7 @@ theorem chainPoset_keeps_souslin (hS : E.S = b3SouslinTreePoset T hTM hT) {G : S
   have hva := hmono _ _ _ hvrl hra
   have hvs := hmono _ _ _ (chainPoset_le.mpr ⟨hv, hq', hvq'⟩) ((hF'i hq' hsT).mp hsF)
   rw [hS] at hcomp
-  obtain h | h := b3_souslin_compat_comparable hTM hT hcomp
+  obtain h | h := souslin_compat_comparable hTM hT hcomp
   · exact hno _ s a hv₀ hsT ha h hvs hva ▸ hsK
   · exact hno _ a s hv₀ ha hsT h hva hvs ▸ hsK
 

@@ -321,7 +321,7 @@ theorem nsv_lemma22_ground_combinatorics {B W pStar qMap : ZFSet.{u}}
     have hμ1 : μ ∈ aleph1In M := hCStarClub.1 hμCStar
     have hΔLtμ : ∀ η ∈ Δ, η ∈ μ := fun η hη => (h1Ord.mem hμ1).isTransitive _ hβΔμ (hβΔBound η hη)
     -- Step 3: Thin `W₂` to `W₃` with petals above `μ`.
-    obtain ⟨e2, he2M, he2Func, he2R⟩ := hRestr (nsvFinSubsetsIn_mem h1M) heMapM hW₂M hW₂Sub heMapF
+    obtain ⟨e2, he2M, he2Func, he2R⟩ := hRestr (finSubsetsIn_mem h1M) heMapM hW₂M hW₂Sub heMapF
     have he2Eq : ∀ γ ∈ W₂, apply e2 γ = nsvOrdSupport M R (apply qMap γ) := fun γ hγ => by
       rw [he2R γ hγ, heEq γ (hW₂Sub hγ), hq1Eq γ (hW₂Sub hγ)]
     have hΔDelta2 : ∀ γ₁ ∈ W₂, ∀ γ₂ ∈ W₂, γ₁ ≠ γ₂ → apply e2 γ₁ ∩ apply e2 γ₂ = Δ :=
@@ -341,7 +341,7 @@ theorem nsv_lemma22_ground_combinatorics {B W pStar qMap : ZFSet.{u}}
     obtain ⟨γ₁, hγ₁W₄, _⟩ := exists_mem_ne_of_uncountable hW₄M hW₄Unc (γ₁ := ∅)
     have hγ₁W₃ : γ₁ ∈ W₃ := hW₄Sub hγ₁W₄
     have hγ₁W₂ : γ₁ ∈ W₂ := (ZFSet.mem_sep.mp hγ₁W₃).1
-    have hE₁Fin := (mem_nsvFinSubsetsIn h1M).mp (apply_mem_codomain he2Func hγ₁W₂)
+    have hE₁Fin := (mem_finSubsetsIn h1M).mp (apply_mem_codomain he2Func hγ₁W₂)
     obtain ⟨β₁, hβ₁1, hβ₁Bound⟩ := exists_bound_of_isCountableIn_aleph1 hE₁Fin.1 hE₁Fin.2.1
       (isCountableIn_of_isFiniteIn hE₁Fin.1 hE₁Fin.2.2)
     obtain ⟨ν, hνCStar, hβ₁ν⟩ := hCStarClub.2.1 (β₁ ∪ μ) (by
@@ -357,7 +357,7 @@ theorem nsv_lemma22_ground_combinatorics {B W pStar qMap : ZFSet.{u}}
           fun hx => ZFSet.mem_union.mpr (Or.inl hx)⟩
         rw [hEq]; exact hβ₁1)
     have hν1 : ν ∈ aleph1In M := hCStarClub.1 hνCStar
-    obtain ⟨e4, he4M, he4Func, he4R⟩ := hRestr (nsvFinSubsetsIn_mem h1M) he2M hW₄M
+    obtain ⟨e4, he4M, he4Func, he4R⟩ := hRestr (finSubsetsIn_mem h1M) he2M hW₄M
       (fun _ h => (ZFSet.mem_sep.mp (hW₄Sub h)).1) he2Func
     have hΔDelta4 : ∀ a ∈ W₄, ∀ b ∈ W₄, a ≠ b → apply e4 a ∩ apply e4 b = Δ :=
       fun a ha b hb hne => by
@@ -372,7 +372,7 @@ theorem nsv_lemma22_ground_combinatorics {B W pStar qMap : ZFSet.{u}}
     have hγ₁W : γ₁ ∈ W := hW₁Sub (hW₂Sub hγ₁W₂)
     have hγ₂W : γ₂ ∈ W := hW₁Sub (hW₂Sub hγ₂W₂)
     -- Step 6: Bound all cross-pairs on `E(γ₁) ∪ E(γ₂)` and extend `pStar`.
-    have hE₂Fin := (mem_nsvFinSubsetsIn h1M).mp (apply_mem_codomain he2Func hγ₂W₂)
+    have hE₂Fin := (mem_finSubsetsIn h1M).mp (apply_mem_codomain he2Func hγ₂W₂)
     have hE12Sub : nsvOrdSupport M R (apply qMap γ₁) ∪ nsvOrdSupport M R (apply qMap γ₂) ⊆
         aleph1In M := fun x hx => (ZFSet.mem_union.mp hx).elim
       (fun h => hE₁Fin.2.1 (he2Eq γ₁ hγ₁W₂ ▸ h)) (fun h => hE₂Fin.2.1 (he2Eq γ₂ hγ₂W₂ ▸ h))

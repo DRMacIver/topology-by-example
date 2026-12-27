@@ -37,7 +37,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {T V : ZFSet.{u}}
 /-- Above each countable ordinal there is a set of at most `k` points which meets all but countably
 many rows of `V`. -/
 @[expose] def Hits (N : Set ZFSet.{u}) [TransitiveModel N] (V : ZFSet.{u}) (k : ℕ) : Prop :=
-  ∀ γ ∈ aleph1In N, ∃ G ∈ b3FinSubsetsIn N (aleph1In N), (∀ x ∈ G, x ∉ γ) ∧
+  ∀ γ ∈ aleph1In N, ∃ G ∈ finSubsetsIn N (aleph1In N), (∀ x ∈ G, x ∉ γ) ∧
     {x | x ∈ G}.encard ≤ k ∧ ∃ b ∈ aleph1In N, ∀ β ∈ aleph1In N, β ∉ b → ∃ x ∈ G,
       ZFSet.pair β x ∈ V
 
@@ -50,11 +50,11 @@ theorem not_hits_zero : ¬ Hits N V 0 := fun h ↦ by
 /-- There is an ultrafilter which contains the set of `α ∈ [γ, δ)` with `f α ∉ K`, for each
 compact set `K`. -/
 private theorem exists_ultrafilter {f γ δ : ZFSet.{u}}
-    (h : ∀ s ∈ b3FinSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega),
+    (h : ∀ s ∈ finSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega),
       ∃ α ∈ δ, α ∉ γ ∧ ¬ Cov N T s (apply f α)) :
     ∃ u : Ultrafilter ZFSet.{u}, ∀ K, Cpt N T K → ∀ᶠ α in u, α ∈ δ ∧ α ∉ γ ∧ apply f α ∉ K := by
-  let E := b3FinSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega.{u})
-  have hE := isFins_b3FinSubsetsIn (prod_mem (aleph1In_mem (M := N)) omega_mem)
+  let E := finSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega.{u})
+  have hE := isFins_finSubsetsIn (prod_mem (aleph1In_mem (M := N)) omega_mem)
   let D (s : {s // s ∈ E}) : Set ZFSet.{u} := {α | α ∈ δ ∧ α ∉ γ ∧ ¬ Cov N T s.val (apply f α)}
   have hdir : Directed (· ≥ ·) fun s ↦ Filter.principal (D s) := fun s t ↦ by
     have hsf := (hE _).mp s.property
@@ -111,13 +111,13 @@ private theorem Hits.pred (h : IsDenseSystemIn N T) (hTN : T ∈ N) (hV : V ∈ 
   have hW := aleph1In_mem (M := N)
   have hWo := isOrdinal_aleph1In (M := N)
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  have hΦN := b3FinSubsetsIn_mem hW
-  have hΦ := isFins_b3FinSubsetsIn hW
-  have hEN := b3FinSubsetsIn_mem (prod_mem hw hW)
-  have hE := isFins_b3FinSubsetsIn (prod_mem hw hW)
+  have hΦN := finSubsetsIn_mem hW
+  have hΦ := isFins_finSubsetsIn hW
+  have hEN := finSubsetsIn_mem (prod_mem hw hW)
+  have hE := isFins_finSubsetsIn (prod_mem hw hW)
   have hkN : zfNat.{u} (k + 1) ∈ N := trans hw (zfNat_mem_omega _)
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (M := N) (P := fun α G ↦
-      (∀ x ∈ G, x ∉ α) ∧ Fits (b3FinSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N)))
+      (∀ x ∈ G, x ∉ α) ∧ Fits (finSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N)))
         (zfNat.{u} (k + 1)) G ∧ ∃ b ∈ aleph1In N, ∀ β ∈ aleph1In N, β ∉ b → ∃ x ∈ G,
           ZFSet.pair β x ∈ V) hW hΦN (by unfold Definable2 Fits; zfdef) fun α hα ↦ by
     obtain ⟨G, hG, h₁, h₂, h₃⟩ := hk α hα
@@ -129,7 +129,7 @@ private theorem Hits.pred (h : IsDenseSystemIn N T) (hTN : T ∈ N) (hV : V ∈ 
   have hFp {α : ZFSet.{u}} (hα : α ∈ aleph1In N) : ZFSet.pair α (apply F α) ∈ F :=
     pair_apply_mem hFi ((dom_eq_of_isFunc hFf).symm ▸ hα)
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (P := fun α x ↦
-      ∃ G ∈ b3FinSubsetsIn N (aleph1In N), ZFSet.pair α G ∈ F ∧ x ∈ G) hW hW
+      ∃ G ∈ finSubsetsIn N (aleph1In N), ZFSet.pair α G ∈ F ∧ x ∈ G) hW hW
       (by unfold Definable2; zfdef) fun α hα ↦ by
     obtain ⟨-, -, b, hb, h⟩ := hFs α hα
     obtain ⟨x, hx, -⟩ := h b hb (ZFSet.mem_irrefl b)
@@ -143,7 +143,7 @@ private theorem Hits.pred (h : IsDenseSystemIn N T) (hTN : T ∈ N) (hV : V ∈ 
   have hδW : δ ⊆ aleph1In N := hWo.isTransitive _ hδ
   obtain ⟨u, hu⟩ := exists_ultrafilter hδs
   obtain ⟨b, hb, hbδ⟩ := exists_countable_bound (trans hW hδ) (isCountableIn_of_mem_aleph1In hδ)
-    (R := fun α b ↦ ∀ β ∈ aleph1In N, β ∉ b → ∃ G ∈ b3FinSubsetsIn N (aleph1In N),
+    (R := fun α b ↦ ∀ β ∈ aleph1In N, β ∉ b → ∃ G ∈ finSubsetsIn N (aleph1In N),
       ZFSet.pair α G ∈ F ∧ ∃ x ∈ G, ZFSet.pair β x ∈ V) (by unfold Definable2; zfdef)
     fun α hα ↦ by
       obtain ⟨-, -, b, hb, h⟩ := hFs α (hδW hα)

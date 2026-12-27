@@ -72,7 +72,7 @@ private theorem exists_row_rel {o d : Ordinal.{u}} {r : ZFSet.{u}} (ho : o.toZFS
     (hrr : ∀ a < d, ∀ n : ℕ, Nb r a.toZFSet (zfNat n) a.toZFSet)
     (h : ∀ a < d, IsRow (sys r) a) :
     ∃ y ∈ rows M, StageRel ZFSet.omega o.toZFSet L
-      (nsvFinSubsetsIn M (ZFSet.prod o.toZFSet ZFSet.omega)) J R d.toZFSet r y := by
+      (finSubsetsIn M (ZFSet.prod o.toZFSet ZFSet.omega)) J R d.toZFSet r y := by
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 : o.toZFSet ∈ M := ho ▸ aleph1In_mem
   have hdM : d.toZFSet ∈ M := trans h1 (Ordinal.toZFSet_mem_toZFSet_iff.mpr hd)
@@ -142,11 +142,11 @@ theorem exists_system (hL : L ∈ M) (hLs : L ⊆ ZFSet.prod J (finSets M)) (hJ 
   have hord := isOrdinal_aleph1In (M := M)
   obtain ⟨o, ho⟩ : ∃ o : Ordinal.{u}, o.toZFSet = aleph1In M := ⟨_, hord.toZFSet_rank_eq⟩
   -- the recursion
-  let F := nsvFinSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega)
-  have hF : F ∈ M := nsvFinSubsetsIn_mem (prod_mem h1 hw)
+  let F := finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega)
+  have hF : F ∈ M := finSubsetsIn_mem (prod_mem h1 hw)
   have hFc : F = codes M := by
     ext s
-    rw [mem_nsvFinSubsetsIn (prod_mem h1 hw), codes, mem_b3FinSubsetsIn (prod_mem h1 hw)]
+    rw [mem_finSubsetsIn (prod_mem h1 hw), codes, mem_finSubsetsIn (prod_mem h1 hw)]
   have hR : rows M ∈ M := powersetIn_mem (prod_mem hw h1)
   obtain ⟨T, hT, hTf, hTs⟩ := exists_recursion_of_definable h1 hord hR
     (show ∅ ∈ rows M from (mem_powersetIn (prod_mem hw h1)).mpr

@@ -71,8 +71,8 @@ theorem IsColourPair.exists_cliqueMap {K : CTM.{u}} {D : Bool → ZFSet.{u}}
   have hQE (i : Bool) := hQT (colPoset K.carrier (D i) (hD.mem i))
     (hasInjectionIn_colourPoset hOi) (hD.ccc i) (hD.rows i).hasCountableTraces
   -- the order, transferred to the first uncountable ordinal
-  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := b3_transfer_sc_surj Q hQ.hasInjectionIn
-  obtain ⟨l, hl, hls, hlπ⟩ := b3_transfer_sc_pullback_le Q hπ hπf
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := transfer_sc_surj Q hQ.hasInjectionIn
+  obtain ⟨l, hl, hls, hlπ⟩ := transfer_sc_pullback_le Q hπ hπf
   refine ⟨l, hl, hD.allowed_of_prod hQE hπ hπf hπ0 hπs hls hlπ,
     hQ.exists_cliqueMap hy hyi hi hii hQu (fun x hx x' hx' hne h ↦ ?_) hπ hπf hπs hlπ⟩
   have hm {x : ZFSet.{u}} (hx : x ∈ X) : ZFSet.pair x (apply idx x) ∈ idx :=

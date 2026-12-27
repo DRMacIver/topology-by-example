@@ -53,7 +53,7 @@ theorem works_of_ready (hG : IsGeneric (B.poset B.index_top) G)
       (B.poset (B.index_lt hα)).Le q p → ZFSet.pair p δ ∈ E → ZFSet.pair q δ ∈ E)
     (hES : ∀ δ ∈ aleph1In M.carrier, ∀ q ∈ B.res G α, ZFSet.pair q δ ∈ E → δ ∈ S ∧
       (v = {∅} ↔ δ ∉ s) ∧ ∃ a ∈ α, IsLevel M (gs (G := G) B.index_top) a (s ∩ δ) (r ∩ δ) ∧
-        IsSup α i a δ) (hζ : ζ ∈ α) (hF : F ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier))
+        IsSup α i a δ) (hζ : ζ ∈ α) (hF : F ∈ finSubsetsIn M.carrier (aleph1In M.carrier))
     (hT' : T' ∈ St hG (B.index_lt hα)) (hT's : IsStationaryIn (St hG (B.index_lt hα)) T')
     (hT'r : ∀ δ ∈ T', ∃ p ∈ B.res G α, Ready M α i E e d c ζ F p δ) :
     Works (St hG (B.index_lt hα)) e h S F := by

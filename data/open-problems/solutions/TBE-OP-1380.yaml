@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1380
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Solutions.MichaelSelections.not_op1380
+notes: >-
+  On a fixed compact metrizable domain a lower semicontinuous field
+  of kernels in real Hilbert space has no nowhere-zero selection.
+  A single equation, which is allowed to vanish, defines each kernel.
+  Odd-dimensional quotients would give nonzero tangent fields on
+  even-dimensional spheres. Codimension exactly one is a separate
+  condition in TBE-OP-0800.

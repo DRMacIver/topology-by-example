@@ -199,4 +199,29 @@ theorem exists_isUltrafilterIn : ∃ U, IsUltrafilterIn N U := by
   · refine (hsdiff (hV.ultra _ (hpre hA) hpres) hA).imp (fun h ↦ hU.mpr ⟨⟨hA, hAw⟩, h⟩) fun h ↦
       hU.mpr ⟨⟨sdiff_mem hw hA, fun x hx ↦ (ZFSet.mem_sdiff.mp hx).1⟩, h⟩
 
+/-- Every transitive model contains a nonprincipal ultrafilter whose members are subsets of `ω`. -/
+theorem exists_isUltrafilterIn_subset : ∃ U ∈ N, U ⊆ powersetIn N ZFSet.omega ∧ ZFSet.omega ∈ U ∧
+    (∀ A ∈ U, ∀ n ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, n ∈ m ∧ m ∈ A) ∧
+    (∀ A ∈ U, ∀ B ∈ U, A ∩ B ∈ U) ∧
+    ∀ A ∈ powersetIn N ZFSet.omega, A ∈ U ∨ ZFSet.omega \ A ∈ U := by
+  have hw := omega_mem (M := N)
+  have hP := powersetIn_mem hw
+  obtain ⟨U, h⟩ := exists_isUltrafilterIn (N := N)
+  have hm {A : ZFSet.{u}} : A ∈ U ∩ powersetIn N ZFSet.omega ↔
+      A ∈ U ∧ A ∈ N ∧ A ⊆ ZFSet.omega := by
+    rw [ZFSet.mem_inter, mem_powersetIn hw]
+  refine ⟨U ∩ powersetIn N ZFSet.omega, inter_mem h.mem hP, fun A hA ↦ (ZFSet.mem_inter.mp hA).2,
+    hm.mpr ⟨?_, hw, fun _ h ↦ h⟩, fun A hA ↦ h.often A (hm.mp hA).1, fun A hA B hB ↦ ?_,
+    fun A hA ↦ ?_⟩
+  · refine (h.ultra _ hw fun _ h ↦ h).resolve_right fun h0 ↦ ?_
+    obtain ⟨j, -, -, hj⟩ := h.often _ h0 ∅ ZFSet.omega_zero
+    exact (ZFSet.mem_sdiff.mp hj).2 (ZFSet.mem_sdiff.mp hj).1
+  · have hA := hm.mp hA
+    have hB := hm.mp hB
+    exact hm.mpr ⟨h.inter A hA.1 B hB.1, inter_mem hA.2.1 hB.2.1,
+      fun _ h ↦ hA.2.2 (ZFSet.mem_inter.mp h).1⟩
+  · obtain ⟨hA, hA'⟩ := (mem_powersetIn hw).mp hA
+    exact (h.ultra A hA hA').imp (fun h ↦ hm.mpr ⟨h, hA, hA'⟩) fun h ↦
+      hm.mpr ⟨h, sdiff_mem hw hA, fun _ h ↦ (ZFSet.mem_sdiff.mp h).1⟩
+
 end TopologyByExample.IndependentSplitting

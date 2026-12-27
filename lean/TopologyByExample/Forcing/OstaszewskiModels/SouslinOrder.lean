@@ -60,9 +60,9 @@ private theorem lev_iff (hT : IsBinarySouslinTreeIn N T) {s γ : ZFSet.{u}} (hs 
 /-- Two nodes below a common node are comparable. -/
 private theorem below (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) {s t x : ZFSet.{u}}
     (hs : s ∈ T) (ht : t ∈ T) (hx : x ∈ T) (hsx : s ⊆ x) (htx : t ⊆ x) : s ⊆ t ∨ t ⊆ s :=
-  b3_souslin_compat_comparable hTN hT ⟨x, hx,
-    (b3SouslinTreePoset_le_iff hTN hT).mpr ⟨hx, hs, hsx⟩,
-    (b3SouslinTreePoset_le_iff hTN hT).mpr ⟨hx, ht, htx⟩⟩
+  souslin_compat_comparable hTN hT ⟨x, hx,
+    (souslinTreePoset_le_iff hTN hT).mpr ⟨hx, hs, hsx⟩,
+    (souslinTreePoset_le_iff hTN hT).mpr ⟨hx, ht, htx⟩⟩
 
 /-- Comparable nodes of the same height are equal. -/
 private theorem eq_of_dom (hT : IsBinarySouslinTreeIn N T) {s t : ZFSet.{u}} (hs : s ∈ T)

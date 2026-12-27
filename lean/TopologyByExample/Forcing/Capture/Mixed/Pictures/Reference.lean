@@ -45,7 +45,7 @@ structure Reference (hg : Suits P K N g G) (X Q : ZFSet.{u}) : Prop where
   sub : Q ⊆ genericSubmodel P K G
   names_mem : X ∈ M.carrier
   spec : ∀ σ, σ ∈ X ↔ σ ∈ names P K ∧ val G σ ∈ Q
-  reserved : Reserved P K N G (b3FinSubsetsIn (world hg) (S.paths hg)) Q
+  reserved : Reserved P K N G (finSubsetsIn (world hg) (S.paths hg)) Q
   full : Full (S.order hg) (genericSubmodel P K G) {x | x ∈ Q}
   product : ProductTrace (S.order hg) (S.pat hg) (genericSubmodel P K G) Q
 

@@ -217,4 +217,30 @@ theorem val_unionName {M : Set ZFSet.{u}} [TransitiveModel M] {poset : ForcingPo
     refine ⟨π, r, ZFSet.mem_pairSep.mpr ⟨π, hπU, r, hG.subset hrG, rfl, σ, mem_dom.mpr ⟨p, hστ⟩,
       p, hG.subset hpG, q, hG.subset hqG, hστ, hπσ, hrp, hrq⟩, hrG, rfl⟩
 
+/-- If `K' ∩ P_β = K` and `τ` is a `P_β`-name, then `val K' τ = val K τ`. -/
+theorem val_eq_of_inter_eq {Pβ : ZFSet.{u}} {K K' : Set ZFSet.{u}}
+    (hInter : { p | p ∈ K' ∧ p ∈ Pβ } = K) {τ : ZFSet.{u}} (hτ : IsName Pβ τ) :
+    val K' τ = val K τ := by
+  have hAux : ∀ (o : Ordinal.{u}) (τ : ZFSet.{u}), τ.rank = o → IsName Pβ τ →
+      val K' τ = val K τ := fun o =>
+    WellFounded.induction (C := fun o => ∀ τ : ZFSet.{u}, τ.rank = o → IsName Pβ τ →
+        val K' τ = val K τ) (wellFounded_lt (α := Ordinal.{u})) o (fun o ih τ hr hτ => by
+      ext x; rw [mem_val, mem_val]
+      refine exists_congr fun σ => exists_congr fun p => and_congr_right fun hσp => ?_
+      obtain ⟨σ', p', hpq, hpPβ, hσName⟩ := (isName_iff.mp hτ) _ hσp
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpq
+      have hpIff : p ∈ K' ↔ p ∈ K := by
+        constructor
+        · intro hp; rw [← hInter]; exact ⟨hp, hpPβ⟩
+        · intro hp; rw [← hInter] at hp; exact hp.1
+      have hσLt : σ.rank < o := by
+        rw [← hr]
+        have h1 : σ ∈ ({σ} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
+        have h2 : ({σ} : ZFSet.{u}) ∈ ZFSet.pair σ p := by unfold ZFSet.pair; simp
+        exact lt_trans (lt_trans (ZFSet.rank_lt_of_mem h1) (ZFSet.rank_lt_of_mem h2))
+          (ZFSet.rank_lt_of_mem hσp)
+      rw [ih σ.rank hσLt σ rfl hσName]
+      exact and_congr_left fun _ => hpIff)
+  exact hAux τ.rank τ rfl hτ
+
 end TopologyByExample.Forcing

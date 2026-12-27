@@ -98,10 +98,10 @@ theorem System.exists_lower (S : System V E L) (hN : Model V θ N)
   have hPV : P ∈ V := conds_mem
   have hδ1 : δ ∈ aleph1In V := hN.height_mem
   have hδV := trans aleph1In_mem hδ1
-  let Φ := ZFSet.sep (fun F ↦ ∀ f ∈ F, Colour (aleph1In V) f) (b3FinSubsetsIn V N)
+  let Φ := ZFSet.sep (fun F ↦ ∀ f ∈ F, Colour (aleph1In V) f) (finSubsetsIn V N)
   have hΦV : Φ ∈ V := by
     have hc := definable_colour (V := V)
-    exact sep_mem_of_definable (by zfdef [hc]) (b3FinSubsetsIn_mem hNV)
+    exact sep_mem_of_definable (by zfdef [hc]) (finSubsetsIn_mem hNV)
   have hΦ {F : ZFSet.{u}} : F ∈ Φ ↔ (F ⊆ N ∧ Set.Finite {f | f ∈ F}) ∧
       ∀ f ∈ F, Colour (aleph1In V) f := by
     rw [ZFSet.mem_sep, mem_finSubsetsIn_iff hNV]

@@ -191,13 +191,13 @@ theorem exists_countable_supports (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M
         (∀ x ∈ κ, ZFSet.pair δ x ∈ J → x ∈ W) →
         ∃ T ∈ (M.extend (randomPoset M.carrier W hW hωW)
             ((randomInclusion hκ hωκ hW hωW hWκ).preimage_isGeneric hG)).carrier,
-          ∀ n ∈ ZFSet.omega, ∀ s ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier), s ⊆ δ →
+          ∀ n ∈ ZFSet.omega, ∀ s ∈ finSubsetsIn M.carrier (aleph1In M.carrier), s ⊆ δ →
             (Tr T δ n s ↔ Tr C δ n s) := by
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hO : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hΦ := b3FinSubsetsIn_mem hO
-  set Φ := b3FinSubsetsIn M.carrier (aleph1In M.carrier) with hΦdef
+  have hΦ := finSubsetsIn_mem hO
+  set Φ := finSubsetsIn M.carrier (aleph1In M.carrier) with hΦdef
   let O := ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega Φ)
   have hOM : O ∈ M.carrier := prod_mem hO (prod_mem hω hΦ)
   obtain ⟨S, hS, hSc, hSW⟩ := exists_supports M hκ hωκ hG hOM (inter_mem hC (hsub hOM))
@@ -218,14 +218,14 @@ theorem exists_countable_supports (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M
   have hJc (δ : ZFSet.{u}) (hδ : δ ∈ aleph1In M.carrier) :
       IsCountableIn M.carrier (ZFSet.sep (fun x ↦ ZFSet.pair δ x ∈ J) κ) := by
     have hδM := trans hO hδ
-    have hF := b3FinSubsetsIn_mem (M := M.carrier) hδM
+    have hF := finSubsetsIn_mem (M := M.carrier) hδM
     have hI := prod_mem (singleton_mem hδM) (prod_mem hω hF)
     have hIc : IsCountableIn M.carrier (ZFSet.prod {δ} (ZFSet.prod ZFSet.omega
-        (b3FinSubsetsIn M.carrier δ))) :=
+        (finSubsetsIn M.carrier δ))) :=
       isCountableIn_prod (singleton_mem hδM) (prod_mem hω hF) (isCountableIn_singleton hδM)
-        (isCountableIn_prod hω hF isCountableIn_omega (isCountableIn_nsvFinSubsetsIn hδM
+        (isCountableIn_prod hω hF isCountableIn_omega (isCountableIn_finSubsetsIn hδM
           (isCountableIn_of_mem_aleph1In hδ)))
-    have hIO : ZFSet.prod {δ} (ZFSet.prod ZFSet.omega (b3FinSubsetsIn M.carrier δ)) ⊆ O := by
+    have hIO : ZFSet.prod {δ} (ZFSet.prod ZFSet.omega (finSubsetsIn M.carrier δ)) ⊆ O := by
       intro z hz
       obtain ⟨d, hd, y, hy, rfl⟩ := ZFSet.mem_prod.mp hz
       obtain ⟨n, hn, s, hs, rfl⟩ := ZFSet.mem_prod.mp hy
@@ -236,7 +236,7 @@ theorem exists_countable_supports (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M
     have hU := CccPrecaliber.isCountableIn_biUnion (R := fun z x ↦ ZFSet.pair z x ∈ S) hI hκ hIc
       (by zfdef) fun z hz ↦ hSc z (hIO hz)
     have hUM : ZFSet.sep (fun x ↦ ∃ z ∈ ZFSet.prod {δ} (ZFSet.prod ZFSet.omega
-        (b3FinSubsetsIn M.carrier δ)), ZFSet.pair z x ∈ S) κ ∈ M.carrier :=
+        (finSubsetsIn M.carrier δ)), ZFSet.pair z x ∈ S) κ ∈ M.carrier :=
       sep_mem_of_definable (by zfdef) hκ
     refine isCountableIn_of_subset (sep_mem_of_definable (by zfdef) hκ)
       (TransitiveModel.union_mem hω hUM) (fun x hx ↦ ?_)
@@ -294,16 +294,16 @@ theorem _root_.TopologyByExample.Forcing.randomPoset_splittingDiamondIn_of_subse
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hO : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hO1 : IsCardinalIn M.carrier (aleph1In M.carrier) := isCardinalIn_aleph1In
-  have hΦ := b3FinSubsetsIn_mem hO
-  have eΦ : b3FinSubsetsIn (M.extend _ hG).carrier (aleph1In M.carrier) =
-      b3FinSubsetsIn M.carrier (aleph1In M.carrier) := ZFSet.ext fun a ↦
+  have hΦ := finSubsetsIn_mem hO
+  have eΦ : finSubsetsIn (M.extend _ hG).carrier (aleph1In M.carrier) =
+      finSubsetsIn M.carrier (aleph1In M.carrier) := ZFSet.ext fun a ↦
     (mem_finSubsetsIn_iff (hsub hO)).trans (mem_finSubsetsIn_iff hO).symm
   obtain ⟨π, hπ, hπi⟩ := hasInjectionIn_infinite_ord_prod_omega hκ hcard.1 hωκ
   have hB := ones_mem M hκ hωκ hG
   set B := ones M hκ hωκ G with hBdef
   intro C hC
   rw [e1, eΦ]
-  set Φ := b3FinSubsetsIn M.carrier (aleph1In M.carrier) with hΦdef
+  set Φ := finSubsetsIn M.carrier (aleph1In M.carrier) with hΦdef
   obtain ⟨J, hJ, hJc, hJω, hJW⟩ := exists_countable_supports M hκ hωκ hG hC
   obtain ⟨ι, hι, hιi, hιu, hιJ, hιR⟩ := exists_fresh_indices hκ h1 hπ hπi hJ hJc
   -- The colouring.

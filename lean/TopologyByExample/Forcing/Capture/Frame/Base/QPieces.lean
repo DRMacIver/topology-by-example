@@ -39,30 +39,30 @@ variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
   {R : ZFSet.{u} → Prop}
 
 /-- Internal finite subsets are exactly the finite subsets. -/
-theorem fin_iff (ha : a ∈ V) : O ∈ b3FinSubsetsIn V a ↔ Small a O :=
+theorem fin_iff (ha : a ∈ V) : O ∈ finSubsetsIn V a ↔ Small a O :=
   (mem_finSubsetsIn_iff ha).trans and_comm
 
 /-- The finite subsets of a countable set are countable. -/
 theorem fin_countable (ha : a ∈ V) (hc : IsCountableIn V a) :
-    IsCountableIn V (b3FinSubsetsIn V a) :=
-  b3_hasInjectionIn_finSubsetsIn ha omega_mem (isCardinalIn_alephNatIn 0)
+    IsCountableIn V (finSubsetsIn V a) :=
+  hasInjectionIn_finSubsetsIn ha omega_mem (isCardinalIn_alephNatIn 0)
     (fun _ h ↦ h) hc
 
 /-- The set of all possible pairs of levels and finite label sets. -/
 def pool (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  ZFSet.prod ZFSet.omega (b3FinSubsetsIn V ZFSet.omega)
+  ZFSet.prod ZFSet.omega (finSubsetsIn V ZFSet.omega)
 
 /-- The pool belongs to the model. -/
-theorem pool_mem : pool V ∈ V := prod_mem omega_mem (b3FinSubsetsIn_mem omega_mem)
+theorem pool_mem : pool V ∈ V := prod_mem omega_mem (finSubsetsIn_mem omega_mem)
 
 /-- The pool is countable. -/
 theorem pool_countable : IsCountableIn V (pool V) :=
-  isCountableIn_prod omega_mem (b3FinSubsetsIn_mem omega_mem)
+  isCountableIn_prod omega_mem (finSubsetsIn_mem omega_mem)
     isCountableIn_omega (fin_countable omega_mem isCountableIn_omega)
 
 /-- Finite sets of numbers are configurations. -/
 theorem fin_sub (V : Set ZFSet.{u}) [TransitiveModel V] (h : Domain S) :
-    b3FinSubsetsIn V ZFSet.omega ⊆ S := by
+    finSubsetsIn V ZFSet.omega ⊆ S := by
   intro t ht
   obtain ⟨hf, hs⟩ := (fin_iff omega_mem).mp ht
   exact h.finite hf fun _ he ↦ h.nat (hs he)
@@ -93,7 +93,7 @@ theorem piece_iff {n k : ℕ} :
 /-- A big set of labels has an internal code. -/
 theorem encode (V : Set ZFSet.{u}) [TransitiveModel V] {k n : ℕ} {A : Set ℕ}
     (hg : D.BigAt k n A) :
-    ∃ O ∈ b3FinSubsetsIn V ZFSet.omega, O ⊆ zfNat (D.N k) ∧ nums O = A := by
+    ∃ O ∈ finSubsetsIn V ZFSet.omega, O ⊆ zfNat (D.N k) ∧ nums O = A := by
   have hf : A.Finite := (Set.finite_lt_nat (D.N k)).subset fun d hd ↦ D.sys.lt hg d hd
   obtain ⟨O, -, ho⟩ := finite_mem (V := V) (hf.image zfNat.{u}) (Set.image_subset_iff.mpr
     fun n _ ↦ trans omega_mem (zfNat_mem_omega n))
@@ -125,12 +125,12 @@ theorem presents (hmv : M ⊆ V) (D : Params M) (hy : Y ∈ V) :
     ∃ I, Presents V (Large D Y) I := by
   have hω := omega_mem (M := V)
   have h1 := hmv (aleph1In_mem (M := M))
-  have hf := b3FinSubsetsIn_mem h1
-  have ho := b3FinSubsetsIn_mem hω
+  have hf := finSubsetsIn_mem h1
+  have ho := finSubsetsIn_mem hω
   have hβ := hmv D.β_mem
   have he := hmv D.E_mem
-  let P (A : ZFSet.{u}) := ∀ a ∈ b3FinSubsetsIn V (aleph1In M), ∀ q ∈ ZFSet.omega,
-    ∃ j ∈ ZFSet.omega, ∃ O ∈ b3FinSubsetsIn V ZFSet.omega, Piece D Y a q j O ∧ Inside A j O
+  let P (A : ZFSet.{u}) := ∀ a ∈ finSubsetsIn V (aleph1In M), ∀ q ∈ ZFSet.omega,
+    ∃ j ∈ ZFSet.omega, ∃ O ∈ finSubsetsIn V ZFSet.omega, Piece D Y a q j O ∧ Inside A j O
   have hp : Definable1 V P := by unfold P Piece Inside; zfdef [definable3_pairNat]
   refine ⟨ZFSet.sep P (powersetIn V ZFSet.omega), sep_mem_of_definable hp (powersetIn_mem hω),
     fun R hr ↦ ?_⟩

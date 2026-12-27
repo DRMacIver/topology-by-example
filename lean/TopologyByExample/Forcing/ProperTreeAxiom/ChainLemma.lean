@@ -227,7 +227,7 @@ theorem Good.mem_of_codes (hK : Good E θ K) {q : Finset (Elt E)} (hq : codes q 
     (hb : b ∈ q) : b.carrier ∈ K ∩ E.H ∧
       b.point ∈ K ∩ E.H := by
   have hc := hK.countable_subset hq (isCountableIn_of_isFiniteIn (trans hK.elem.1 hq)
-    ((mem_b3FinSubsetsIn E.elts_mem).mp (codes_mem_fin q)).2.2) (code_mem_codes.mpr hb)
+    ((mem_finSubsetsIn E.elts_mem).mp (codes_mem_fin q)).2.2) (code_mem_codes.mpr hb)
   obtain ⟨h₁, h₂⟩ := hK.unpair hc
   exact ⟨ZFSet.mem_inter.mpr ⟨h₁, b.isModel.mem_H⟩,
     ZFSet.mem_inter.mpr ⟨h₂, E.H_trans E.Pt_H b.point_mem⟩⟩

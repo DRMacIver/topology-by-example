@@ -82,7 +82,7 @@ theorem definable_sparse (he : e ∈ N) (hd : d ∈ N) :
 
 theorem exists_sparse (hi : IsIndexing (aleph1In N) e) (hd : IsBlocks N d) {p γ : ZFSet.{u}}
     (hp : p ∈ cohen N) (hγ1 : γ ∈ aleph1In N) :
-    ∃ F ∈ b3FinSubsetsIn N (aleph1In N), F ⊆ γ ∧ Sparse N e d F p γ := by
+    ∃ F ∈ finSubsetsIn N (aleph1In N), F ⊆ γ ∧ Sparse N e d F p γ := by
   have hO := aleph1In_mem (M := N)
   have hwm {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) :
       n ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}) := ZFSet.mem_insert_of_mem _ hn
@@ -106,7 +106,7 @@ theorem IsGenExt.cohen_works (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     (hi : IsIndexing (aleph1In N) e) (he : e ∈ N) (hd : IsBlocks N d) (hs : s ∈ N) {γ₀ : ZFSet.{u}}
     (hγ₀ : γ₀ ∈ aleph1In N) (hdata : ∀ δ ∈ aleph1In N, γ₀ ∈ δ → ∀ n ∈ ZFSet.omega.{u},
       ZFSet.pair δ n ∈ h ↔ ¬(Bit H (place d δ n) {∅} ↔ δ ∈ s))
-    (hF : F ∈ b3FinSubsetsIn N (aleph1In N)) (hY : Y ∈ N)
+    (hF : F ∈ finSubsetsIn N (aleph1In N)) (hY : Y ∈ N)
     (hYm : ∀ p ∈ cohen N, ∀ q ∈ cohen N, ∀ i, ZFSet.pair q p ∈ cohenLe N → ZFSet.pair p i ∈ Y →
       ZFSet.pair q i ∈ Y) (hYS : ∀ δ ∈ aleph1In N, ∀ q ∈ H, ZFSet.pair q δ ∈ Y → δ ∈ S)
     (hr : r₀ ∈ H) (hs4 : IsStationaryIn N (ZFSet.sep (fun γ ↦ ∃ p ∈ cone (cohen N) (cohenLe N) r₀,

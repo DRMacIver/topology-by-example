@@ -82,7 +82,7 @@ extension shows y_b∉K_a. So {y_b : b∈I} is uncountable, lies in the ground, 
 
 Let P be an FS iteration of length w2 of posets which are sigma-centred at their stages, with unboundedly many stages nontrivial, as known in the ground.
 
-*Nontriviality in the models.* In 7a and in the last step of 6b, `b3_exists_sigmaCentred_book` meets each admissible name at stages above any given one. Apply it to
+*Nontriviality in the models.* In 7a and in the last step of 6b, the book of `exists_forces_martinAxiomAleph1SigmaCentredIn` (from `FSFrame.exists_dynamic_book`) meets each admissible name at stages above any given one. Apply it to
 the canonical name of the countable Cohen poset, padded to size aleph1. In 7b every iterand has a Hechler factor.
 
 *A stage with diamond(non(M)).* Choose a stage a of cofinality w1, the limit of a continuous sequence a_i (i<w1), with a Cohen real over V[G_{a_i}] in V[G_{a_{i+1}}]. In V[G_a] let F be a Borel map on
@@ -140,7 +140,7 @@ closed set is a G_delta. A countable compact set lies in a countable compact ope
 
 **Coordinates.** Let the ground be L[Add(w1,kappa)] with kappa>aleph2 a cardinal of L, and let P be a poset of size aleph2 there which has property K. Add(w1,kappa) has the aleph2-chain condition, so P is in the
 extension by at most aleph2 coordinates. A further coordinate is a generic X over a model V' of CH containing P, so Theorem G applies.
-* 5b, 7b and 9e have the ground with kappa=aleph3 (`exists_ctm_model7b_st_not_s1_large_2aleph1` for 7b).
+* 5b, 7b and 9e have the ground with kappa=aleph3 (`exists_ctm_st_not_s1_large_2aleph1` for 7b).
 * 9a, 9c and A1 (and 11a, 13a, B1) start from `exists_ctm_ch_large_power`, which is model 5a, where kappa=aleph_{w+1}.
 * P is an FS iteration of length w2 of sigma-centred or random posets, or a measure algebra, with a dense set of size aleph2. The ultrafilters used in 7b do not matter.
 

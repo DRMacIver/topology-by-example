@@ -265,7 +265,7 @@ theorem exists_answering_book (M : CTM.{u}) {tag maBook ocaBook : ZFSet.{u}}
     exact (DefinablePred.or (DefinablePred.and (by zfdef) (by zfdef))
       (DefinablePred.and (by zfdef) hI)).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨C, hC, hu, hs⟩ := FSBook.exists_choice fsNicePreorders_mem FSBook.empty_nice hGood
-  obtain ⟨f, hf, hff, hfC⟩ := b3_exists_dynamic_fsBook hC hu
+  obtain ⟨f, hf, hff, hfC⟩ := exists_dynamic_fsBook hC hu
   have h01 : zfNat.{u} 0 ≠ zfNat 1 := fun h ↦ Nat.zero_ne_one (zfNat_injective h)
   refine ⟨⟨f, hf, hff⟩, fun α hα ht ↦ ?_, fun α hα ht p₁ τX τB hI ↦ ?_⟩
   · have htα := (pair_mem_iff_apply htagf hα).mpr ht.symm

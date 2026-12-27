@@ -461,11 +461,11 @@ theorem isQSetIn_of_not_towerNumberEqAleph1In (ht : ¬ TowerNumberEqAleph1In M)
     (mem_cantorRealsIn.mp (hXC hx)).2
   obtain ⟨i, hi, hii⟩ := isCountableIn_rndBinSeqs (M := M)
   obtain ⟨j, hj, hji⟩ := isCountableIn_prod hB hW isCountableIn_rndBinSeqs isCountableIn_omega
-  let I := nsvFinSubsetsIn M X
-  have hI : I ∈ M := nsvFinSubsetsIn_mem hX
-  have hIm (J : ZFSet.{u}) : J ∈ I ↔ J ∈ M ∧ J ⊆ X ∧ IsFiniteIn M J := mem_nsvFinSubsetsIn hX
+  let I := finSubsetsIn M X
+  have hI : I ∈ M := finSubsetsIn_mem hX
+  have hIm (J : ZFSet.{u}) : J ∈ I ↔ J ∈ M ∧ J ⊆ X ∧ IsFiniteIn M J := mem_finSubsetsIn hX
   have hIc : HasInjectionIn M I (aleph1In M) :=
-    hasInjectionIn_nsvFinSubsetsIn hX aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hXc
+    hasInjectionIn_finSubsetsIn hX aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In hXc
   let Z := ZFSet.pairSep (fun J k ↦ ∀ x ∈ J, Agrees A i j x k) I ZFSet.omega
   have hZ : Z ∈ M := by
     have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ x ∈ ρ 0, ∃ w ∈ ρ 2, ∃ m ∈ ρ 3,

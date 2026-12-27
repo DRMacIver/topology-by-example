@@ -213,7 +213,7 @@ def fsRndSuccCovers (M : Set ZFSet.{u}) [TransitiveModel M]
     (le₂ eBook β U s V : ZFSet.{u}) : Prop :=
   ∀ m ∈ ZFSet.omega.{u}, ∀ K₀ ∈ ZFSet.omega.{u}, ∀ w ∈ fsDomain M β,
     ZFSet.pair (ZFSet.pair m K₀) w ∈ V →
-      ∃ F ∈ b3FinSubsetsIn M U, ∃ S ∈ b3FinSubsetsIn M (aleph1In M),
+      ∃ F ∈ finSubsetsIn M U, ∃ S ∈ finSubsetsIn M (aleph1In M),
         (∀ ξ ∈ S, ∃ k ∈ K₀, ∃ r ∈ fsDomain M (insert β β),
           ZFSet.pair (ZFSet.pair m k) r ∈ F ∧
           ZFSet.pair w (restrict r β) ∈ le₂ ∧
@@ -751,7 +751,7 @@ theorem fsRndEscapes_succ (M : CTM.{u}) {book eBook f β U : ZFSet.{u}}
   obtain ⟨m, hmW, hNm, K₀, hK₀f, wV, hwVβ, hInV, w₁, hw₁β, hw₁w₀, hw₁wV⟩ := hVEsc w₀ hw₀P N hNW
   have hK₀W : K₀ ∈ ZFSet.omega.{u} := isOrdinal_omega.isTransitive _ (hfW m hmW) hK₀f
   obtain ⟨F, hFFin, S, hSFin, hSFromF, hWCov⟩ := hVSucc m hmW K₀ hK₀W wV hwVβ hInV
-  obtain ⟨hSM, hSSub, hSFinIn⟩ := (mem_b3FinSubsetsIn aleph1In_mem).mp hSFin
+  obtain ⟨hSM, hSSub, hSFinIn⟩ := (mem_finSubsetsIn aleph1In_mem).mp hSFin
   -- Step 3: Take any generic `K' ∋ w₁` on `Pβ`! Both `effTree ξp` and `⋃_{ξ ∈ S} effTree ξ` have
   -- measure `≥ (3/4) / 2^n` inside `fsRndCylTree s`, so their intersection has positive measure!
   obtain ⟨K', hK', hw₁K'⟩ := exists_generic M Pβ hw₁β
@@ -806,7 +806,7 @@ theorem fsRndEscapes_succ (M : CTM.{u}) {book eBook f β U : ZFSet.{u}}
   have hξS : ξ ∈ S := hξOfMem i₀
   have hξ1 : ξ ∈ aleph1In M.carrier := hSSub hξS
   obtain ⟨k, hkK₀, r, hrSucc, hInF, hwVr, hξFromR⟩ := hSFromF ξ hξS
-  have hInU : ZFSet.pair (ZFSet.pair m k) r ∈ U := ((mem_b3FinSubsetsIn hUM).mp hFFin).2.1 hInF
+  have hInU : ZFSet.pair (ZFSet.pair m k) r ∈ U := ((mem_finSubsetsIn hUM).mp hFFin).2.1 hInF
   have hkf : k ∈ apply f m := (isOrdinal_omega.mem (hfW m hmW)).isTransitive _ hK₀f hkK₀
   -- Step 4: Prune `effTree ξp ∩ effTree ξ` in `M[K']` to get `ζ ∈ ω₁^M` below both `ξp` and `ξ`!
   let MK' := (M.extend Pβ hK').carrier
@@ -875,7 +875,7 @@ theorem fsRndEscapes_succ (M : CTM.{u}) {book eBook f β U : ZFSet.{u}}
 /-- Pointwise successor-stage covering predicate at `(m, K₀, w)`. -/
 def fsRndSuccCoversAt (M : Set ZFSet.{u}) [TransitiveModel M]
     (le₂ eBook β U s m K₀ w : ZFSet.{u}) : Prop :=
-  ∃ F ∈ b3FinSubsetsIn M U, ∃ S ∈ b3FinSubsetsIn M (aleph1In M),
+  ∃ F ∈ finSubsetsIn M U, ∃ S ∈ finSubsetsIn M (aleph1In M),
     (∀ ξ ∈ S, ∃ k ∈ K₀, ∃ r ∈ fsDomain M (insert β β),
       ZFSet.pair (ZFSet.pair m k) r ∈ F ∧
       ZFSet.pair w (restrict r β) ∈ le₂ ∧
@@ -896,7 +896,7 @@ theorem definablePred_fsRndSuccCoversAt {le₂ eBook : ZFSet.{u}}
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have hP2M : fsDomain M (aleph2In M) ∈ M := fsDomain_mem aleph2In_mem
-  have hFin1M : b3FinSubsetsIn M (aleph1In M) ∈ M := b3FinSubsetsIn_mem h1M
+  have hFin1M : finSubsetsIn M (aleph1In M) ∈ M := finSubsetsIn_mem h1M
   -- Outer vars: `0=β, 1=U, 2=s, 3=m, 4=K₀, 5=w`.
   -- Under `∃ F, ∃ S`: `0=S, 1=F, 2=β, 3=U, 4=s, 5=m, 6=K₀, 7=w`.
   -- Under `∀ ξ ∈ S, ∃ k ∈ K₀, ∃ r ∈ P₂`: `0=r, 1=k, 2=ξ, 3=S, 4=F, 5=β, 6=U, 7=s, 8=m, 9=K₀, 10=w`.
@@ -956,7 +956,7 @@ theorem definablePred_fsRndSuccCoversAt {le₂ eBook : ZFSet.{u}}
         fsRndUnionCovers M (σ 2) le₂ eBook (σ 7) (σ 4) (σ 0)) :=
     (definablePred_fsRndUnionCovers (M := M) hle₂M heBookM heBookSpec).reindex
       (fun | 0 => 2 | 1 => 7 | 2 => 4 | _ => 0)
-  -- `F ∈ b3FinSubsetsIn M U` ↔ `F ⊆ U ∧ IsFiniteIn M F`
+  -- `F ∈ finSubsetsIn M U` ↔ `F ⊆ U ∧ IsFiniteIn M F`
   -- (definable via `∃ n ∈ ω, ∃ g, IsBijection n F g`).
   have hFinDef : DefinablePred M (fun σ => σ 0 ⊆ σ 2 ∧ IsFiniteIn M (σ 0)) := by
     have hSub : DefinablePred M (fun σ => σ 0 ⊆ σ 2) :=
@@ -987,9 +987,9 @@ theorem definablePred_fsRndSuccCoversAt {le₂ eBook : ZFSet.{u}}
   have hSuccSub : insert (ρ 0) (ρ 0) ⊆ aleph2In M := isOrdinal_aleph2In.isTransitive _ hSucc2
   constructor
   · rintro ⟨F, hFM, ⟨hFSub, hFFin⟩, S, _, hSFin, hAll, hCov⟩
-    have hSSub : S ⊆ aleph1In M := ((mem_b3FinSubsetsIn h1M).mp hSFin).2.1
+    have hSSub : S ⊆ aleph1In M := ((mem_finSubsetsIn h1M).mp hSFin).2.1
     have hSM : S ∈ M := hTrans hFin1M hSFin
-    refine ⟨F, (mem_b3FinSubsetsIn (hρM 1)).mpr ⟨hFM, hFSub, hFFin⟩, S, hSFin, fun ξ hξS => ?_,
+    refine ⟨F, (mem_finSubsetsIn (hρM 1)).mpr ⟨hFM, hFSub, hFFin⟩, S, hSFin, fun ξ hξS => ?_,
       hCov hβ hSSub⟩
     obtain ⟨k, _, hkK₀, r, _, hr2, q, _, _, hDomR, ⟨mk, _, rfl, hInF⟩, hq1, hq2, hwq, hAtβ⟩ :=
       hAll ξ (hTrans hSM hξS) hξS
@@ -1011,7 +1011,7 @@ theorem definablePred_fsRndSuccCoversAt {le₂ eBook : ZFSet.{u}}
       have hη1 := (ZFSet.pair_mem_prod.mp (((mem_fsDomain aleph2In_mem).mp hr2).2.1 hη)).2
       exact hNotβ η hη1 hη
   · rintro ⟨F, hFFin, S, hSFin, hAll, hCov⟩
-    obtain ⟨hFM, hFSub, hFFinIn⟩ := (mem_b3FinSubsetsIn (hρM 1)).mp hFFin
+    obtain ⟨hFM, hFSub, hFFinIn⟩ := (mem_finSubsetsIn (hρM 1)).mp hFFin
     have hSM : S ∈ M := hTrans hFin1M hSFin
     refine ⟨F, hFM, ⟨hFSub, hFFinIn⟩, S, hSM, hSFin, fun ξ _ hξS => ?_, fun _ _ => hCov⟩
     obtain ⟨k, hkK₀, r, hrSucc, hInF, hwr, hAtβ⟩ := hAll ξ hξS
@@ -1633,8 +1633,8 @@ private theorem exists_cond_succCovers_dense (M : CTM.{u}) {book eBook β U s m 
   have hEntryInU : ∀ j ∈ Iact, entryOf j ∈ U := fun j _ =>
     apply_mem_codomain heUFunc (zfNat_mem_omega j)
   let F := ZFSet.sep (fun z => ∃ j ∈ Iact, z = entryOf j) U
-  have hFFin : F ∈ b3FinSubsetsIn M.carrier U :=
-    finset_image_mem_b3FinSubsetsIn hUM Iact entryOf hEntryInU (fun z => by
+  have hFFin : F ∈ finSubsetsIn M.carrier U :=
+    finset_image_mem_finSubsetsIn hUM Iact entryOf hEntryInU (fun z => by
       simp only [F, ZFSet.mem_sep]
       exact ⟨fun ⟨_, j, hj, h⟩ => ⟨j, hj, h.symm⟩,
         fun ⟨j, hj, h⟩ => ⟨h ▸ hEntryInU j hj, j, hj, h.symm⟩⟩)
@@ -1651,8 +1651,8 @@ private theorem exists_cond_succCovers_dense (M : CTM.{u}) {book eBook β U s m 
         (pair_apply_mem ((mem_fsDomain hSuccM).mp hAct.choose_spec.2.choose_spec.1).2.2.1 hβr))).2
     · exact omega_subset_aleph1In ZFSet.omega_zero
   let S := ZFSet.sep (fun ξ => ∃ j ∈ Iact, ξ = xiOf j) (aleph1In M.carrier)
-  have hSFin : S ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier) :=
-    finset_image_mem_b3FinSubsetsIn h1M Iact xiOf hXiIn1 (fun ξ => by
+  have hSFin : S ∈ finSubsetsIn M.carrier (aleph1In M.carrier) :=
+    finset_image_mem_finSubsetsIn h1M Iact xiOf hXiIn1 (fun ξ => by
       simp only [S, ZFSet.mem_sep]
       exact ⟨fun ⟨_, j, hj, h⟩ => ⟨j, hj, h.symm⟩,
         fun ⟨j, hj, h⟩ => ⟨h ▸ hXiIn1 j hj, j, hj, h.symm⟩⟩)
@@ -1677,7 +1677,7 @@ private theorem exists_cond_succCovers_dense (M : CTM.{u}) {book eBook β U s m 
         ZFSet.sep (fun t => ∃ ξ ∈ S, t ∈ fsRndEffTree (apply eBook β) GSet ξ) rndBinSeqs.{u}) :=
     le_trans hJ₀.le (fsRndMeas_mono fun t ht =>
       ZFSet.mem_inter.mpr ⟨(ZFSet.mem_inter.mp ht).1, hSubS (ZFSet.mem_inter.mp ht).2⟩)
-  obtain ⟨hSM, hSSub, _⟩ := (mem_b3FinSubsetsIn h1M).mp hSFin
+  obtain ⟨hSM, hSSub, _⟩ := (mem_finSubsetsIn h1M).mp hSFin
   obtain ⟨w₁, hw₁K, hw₁Cov⟩ := exists_cond_fsRndUnionCovers M hBookM hBookFunc heBookM
     heFunsAll hβ2 hs hSM hSSub hK hSMeasGe
   have hFoldK : ∀ T : Finset ℕ, T ⊆ Iact →

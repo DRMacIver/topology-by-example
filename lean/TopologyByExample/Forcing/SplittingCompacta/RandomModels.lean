@@ -77,7 +77,7 @@ theorem exists_ctm_random_over_martin_splitting :
       ¬ BorelIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
       ¬ ExistsBinarySouslinTreeIn N.carrier ∧
       SupportedSplittingIn N.carrier := by
-  obtain ⟨M, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{u}
+  obtain ⟨M, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_ma_aleph1_profile.{u}
   obtain ⟨G, hG, -⟩ := exists_generic M (randomAleph2 M) (randomAleph2 M).one_mem_P
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := randomPoset_martinProfile M aleph2In_mem
     isOrdinal_aleph2In (omega_subset_alephNatIn 2) (fun _ h ↦ h) hMA hG
@@ -95,7 +95,7 @@ theorem exists_ctm_random_over_martin_large_power_splitting :
       ¬ BorelIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
       ¬ ExistsBinarySouslinTreeIn N.carrier ∧
       SupportedSplittingIn N.carrier := by
-  obtain ⟨M, -, -, -, -, -, -, -, -, -, -, -, -, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{u}
+  obtain ⟨M, -, -, -, -, -, -, -, -, -, -, -, -, hMA⟩ := exists_ctm_ma_aleph1_profile.{u}
   obtain ⟨κ, hκ, hcard, h2, hF, hc, t, ht, htf, htd, htc, hts⟩ := exists_strong_limit M.carrier
   have hω : ZFSet.omega ⊆ κ := fun _ h ↦ h2 (omega_subset_alephNatIn 2 h)
   let P := randomPoset M.carrier κ hκ hω
@@ -138,7 +138,7 @@ theorem exists_ctm_random_over_large_bounding_large_power_not_borelIn_splitting 
       ¬ DominatingNumberEqAleph1In N.carrier ∧ ¬ PowerAleph1EqContinuumIn N.carrier ∧
       ¬ BorelIn N.carrier ∧
       SupportedSplittingIn N.carrier := by
-  obtain ⟨M, hS, -, hb, hc, hp, hX⟩ := exists_ctm_model7b_predicts.{u}
+  obtain ⟨M, hS, -, hb, hc, hp, hX⟩ := exists_ctm_souslin_predicts.{u}
   obtain ⟨N, hN, hBN, hbN, hdN, hpN, hL⟩ := exists_random_extension_splitting M hc.2 hS
   exact ⟨N, hN, fun h ↦ hb (hbN.mp h),
     fun h ↦ hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In (hdN.mp h)),

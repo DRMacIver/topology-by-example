@@ -68,20 +68,20 @@ theorem exists_ctm_qSet_towerFamily (s : Prop) :
   obtain ⟨K, M₀, M, d, h⟩ := exists_base.{u}
   have hd := h.data
   have hωK : ZFSet.omega.{u} ∈ K.carrier := omega_mem
-  have hF₀ := b3FinSubsetsIn_mem hωK
+  have hF₀ := finSubsetsIn_mem hωK
   have hFc : IsCountableIn M.carrier (ZFSet.prod rndBinSeqs d.F) := by
     rw [h.finite]
     exact (isCountableIn_prod rndBinSeqs_mem hF₀ isCountableIn_rndBinSeqs
-      (b3_hasInjectionIn_finSubsetsIn hωK hωK (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+      (hasInjectionIn_finSubsetsIn hωK hωK (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
         isCountableIn_omega)).in_larger_model h.subset
   have hI := prod_mem (rndBinSeqs_mem (M := M.carrier)) hd.F
   have h1 := aleph1In_mem (M := M.carrier)
   obtain ⟨B, hNice, hRet⟩ := Book.exists_nice_of_pow (d := d)
-    (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (I := ZFSet.prod rndBinSeqs d.F) M h.pow s
+    (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (I := ZFSet.prod rndBinSeqs d.F) M h.pow s
       (by
         simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
           forall_eq]
-        exact ⟨hd.W, hd.Z, hd.F, b3FinSubsetsIn_mem h1, hI, omega_mem, empty_mem M.carrier,
+        exact ⟨hd.W, hd.Z, hd.F, finSubsetsIn_mem h1, hI, omega_mem, empty_mem M.carrier,
           prod_mem hd.W hI⟩)
   have hr : B.Ready d (ZFSet.prod rndBinSeqs d.F) s := by
     refine ⟨hd, h.index, ?_, ?_, ?_, hI, Book.Returns.values hRet⟩

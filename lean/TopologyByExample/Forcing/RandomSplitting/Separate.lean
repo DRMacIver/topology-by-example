@@ -29,7 +29,7 @@ universe u
 namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel CccPrecaliber
-open TopologyByExample.Forcing (b3_finSubset_omega_bounded)
+open TopologyByExample.Forcing (finSubset_omega_bounded)
 
 variable {V N N' : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N] [TransitiveModel N']
   {x i B s v a E ξ η σ : ZFSet.{u}} {H : Set ZFSet.{u}}
@@ -53,7 +53,7 @@ noncomputable abbrev codingSup (V : Set ZFSet.{u}) [TransitiveModel V] (s : ZFSe
 private noncomputable def numbers (V : Set ZFSet.{u}) [TransitiveModel V] (s v X : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (fun k ↦ ∃ σ ∈ X, Ok (aleph1In V) (codingSup V s) v σ ∧
-    ∃ a ∈ b3FinSubsetsIn V ZFSet.omega, ∃ E ∈ b3FinSubsetsIn V (aleph1In V),
+    ∃ a ∈ finSubsetsIn V ZFSet.omega, ∃ E ∈ finSubsetsIn V (aleph1In V),
       ZFSet.pair σ (ZFSet.pair a E) ∈ s ∧ k ∈ a) ZFSet.omega
 
 namespace IsCodingList
@@ -62,14 +62,14 @@ variable (hs : IsCodingList V s)
 include hs
 
 /-- The condition with a given index. -/
-theorem exists_cond (hξ : ξ ∈ aleph1In V) : ∃ a ∈ b3FinSubsetsIn V ZFSet.omega,
-    ∃ E ∈ b3FinSubsetsIn V (aleph1In V), ZFSet.pair ξ (ZFSet.pair a E) ∈ s := by
+theorem exists_cond (hξ : ξ ∈ aleph1In V) : ∃ a ∈ finSubsetsIn V ZFSet.omega,
+    ∃ E ∈ finSubsetsIn V (aleph1In V), ZFSet.pair ξ (ZFSet.pair a E) ∈ s := by
   obtain ⟨p, hp, -⟩ := hs.func.2 ξ hξ
   obtain ⟨a, ha, E, hE, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hs.func.1 hp)).2
   exact ⟨a, ha, E, hE, hp⟩
 
-theorem exists_index (ha : a ∈ b3FinSubsetsIn V ZFSet.omega)
-    (hE : E ∈ b3FinSubsetsIn V (aleph1In V)) :
+theorem exists_index (ha : a ∈ finSubsetsIn V ZFSet.omega)
+    (hE : E ∈ finSubsetsIn V (aleph1In V)) :
     ∃ ξ ∈ aleph1In V, ZFSet.pair ξ (ZFSet.pair a E) ∈ s :=
   hs.surj _ (ZFSet.pair_mem_prod.mpr ⟨ha, hE⟩)
 
@@ -77,9 +77,9 @@ theorem unique {b D : ZFSet.{u}} (h1 : ZFSet.pair ξ (ZFSet.pair a E) ∈ s)
     (h2 : ZFSet.pair ξ (ZFSet.pair b D) ∈ s) : a = b ∧ E = D :=
   ZFSet.pair_inj.mp ((isFunction_of_isFunc hs.func).2 _ _ _ h1 h2)
 
-theorem le_iff {b D : ZFSet.{u}} (ha : a ∈ b3FinSubsetsIn V ZFSet.omega)
-    (hE : E ∈ b3FinSubsetsIn V (aleph1In V)) (hb : b ∈ b3FinSubsetsIn V ZFSet.omega)
-    (hD : D ∈ b3FinSubsetsIn V (aleph1In V)) (h1 : ZFSet.pair ξ (ZFSet.pair b D) ∈ s)
+theorem le_iff {b D : ZFSet.{u}} (ha : a ∈ finSubsetsIn V ZFSet.omega)
+    (hE : E ∈ finSubsetsIn V (aleph1In V)) (hb : b ∈ finSubsetsIn V ZFSet.omega)
+    (hD : D ∈ finSubsetsIn V (aleph1In V)) (h1 : ZFSet.pair ξ (ZFSet.pair b D) ∈ s)
     (h2 : ZFSet.pair η (ZFSet.pair a E) ∈ s) : ZFSet.pair ξ η ∈ codingRel V B s ↔
       a ⊆ b ∧ E ⊆ D ∧ ∀ k ∈ b, k ∉ a → ∀ θ ∈ E, ZFSet.pair θ k ∉ B := by
   have hF := isFunction_of_isFunc hs.func
@@ -89,7 +89,7 @@ theorem le_iff {b D : ZFSet.{u}} (ha : a ∈ b3FinSubsetsIn V ZFSet.omega)
   rw [apply_eq_of_mem hF h1, apply_eq_of_mem hF h2, and_iff_right h3.1, and_iff_right h4.1]
   exact codingLe_iff ha hE hb hD
 
-theorem ok_iff (ha : a ∈ b3FinSubsetsIn V ZFSet.omega) (hE : E ∈ b3FinSubsetsIn V (aleph1In V))
+theorem ok_iff (ha : a ∈ finSubsetsIn V ZFSet.omega) (hE : E ∈ finSubsetsIn V (aleph1In V))
     (h1 : ZFSet.pair ξ (ZFSet.pair a E) ∈ s) :
     Ok (aleph1In V) (codingSup V s) v ξ ↔ ∀ β ∈ E, ZFSet.pair ∅ β ∈ v := by
   have hO := aleph1In_mem (M := V)
@@ -102,8 +102,8 @@ theorem ok_iff (ha : a ∈ b3FinSubsetsIn V ZFSet.omega) (hE : E ∈ b3FinSubset
     fun h β _ hβ ↦ h β (hm.mp hβ).2⟩
 
 /-- The member of the suborder with which `η` is identified. -/
-theorem exists_base (hη : η ∈ aleph1In V) : ∃ a ∈ b3FinSubsetsIn V ZFSet.omega,
-    ∃ E ∈ b3FinSubsetsIn V (aleph1In V),
+theorem exists_base (hη : η ∈ aleph1In V) : ∃ a ∈ finSubsetsIn V ZFSet.omega,
+    ∃ E ∈ finSubsetsIn V (aleph1In V),
       ZFSet.pair (base (aleph1In V) (codingSup V s) v η) (ZFSet.pair a E) ∈ s ∧
         ∀ β ∈ E, ZFSet.pair ∅ β ∈ v := by
   unfold base
@@ -123,17 +123,17 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
   have hw := omega_mem (M := V)
   have hOV := aleph1In_mem (M := V)
   have hNN := hX.subset_model
-  have hF1 := hN (b3FinSubsetsIn_mem hw)
-  have hF2 := hN (b3FinSubsetsIn_mem hOV)
+  have hF1 := hN (finSubsetsIn_mem hw)
+  have hF2 := hN (finSubsetsIn_mem hOV)
   have hO := hN hOV
   have hD := hN hT.D_mem
   have hsN := hN hs.mem
   have hBN := hN h.B_mem
   have h0 := empty_mem N
   -- representatives are extended inside the suborder
-  have hext {η b D : ZFSet.{u}} (hη : η ∈ aleph1In V) (hb : b ∈ b3FinSubsetsIn V ZFSet.omega)
-      (hD : D ∈ b3FinSubsetsIn V (aleph1In V)) (h1 : ∀ β ∈ D, ZFSet.pair ∅ β ∈ v)
-      (h2 : ∀ a ∈ b3FinSubsetsIn V ZFSet.omega, ∀ E ∈ b3FinSubsetsIn V (aleph1In V),
+  have hext {η b D : ZFSet.{u}} (hη : η ∈ aleph1In V) (hb : b ∈ finSubsetsIn V ZFSet.omega)
+      (hD : D ∈ finSubsetsIn V (aleph1In V)) (h1 : ∀ β ∈ D, ZFSet.pair ∅ β ∈ v)
+      (h2 : ∀ a ∈ finSubsetsIn V ZFSet.omega, ∀ E ∈ finSubsetsIn V (aleph1In V),
         ZFSet.pair (base (aleph1In V) (codingSup V s) v η) (ZFSet.pair a E) ∈ s →
           a ⊆ b ∧ E ⊆ D ∧ ∀ k ∈ b, k ∉ a → ∀ θ ∈ E, ZFSet.pair θ k ∉ B) :
       ∃ σ ∈ aleph1In V, ZFSet.pair σ (ZFSet.pair b D) ∈ s ∧
@@ -161,13 +161,13 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
     have := hNN hsN
     unfold numbers
     refine sep_mem_of_definable ?_ omega_mem
-    generalize b3FinSubsetsIn V ZFSet.omega = P, b3FinSubsetsIn V (aleph1In V) = Q at *
+    generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
     tvdef [hOk]
   · obtain ⟨σ, hσ, hσo, a, ha, E, hE, h1, hξE⟩ := hX.meets_dense (Φ := fun σ ↦
-      Ok (aleph1In V) (codingSup V s) v σ ∧ ∃ a ∈ b3FinSubsetsIn V ZFSet.omega,
-        ∃ E ∈ b3FinSubsetsIn V (aleph1In V), ZFSet.pair σ (ZFSet.pair a E) ∈ s ∧ ξ ∈ E) (by
+      Ok (aleph1In V) (codingSup V s) v σ ∧ ∃ a ∈ finSubsetsIn V ZFSet.omega,
+        ∃ E ∈ finSubsetsIn V (aleph1In V), ZFSet.pair σ (ZFSet.pair a E) ∈ s ∧ ξ ∈ E) (by
           have := trans hO hξ
-          generalize b3FinSubsetsIn V ZFSet.omega = P, b3FinSubsetsIn V (aleph1In V) = Q at *
+          generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
           tvdef [hOk]) fun η hη ↦ by
         obtain ⟨a, ha, E, hE, h1, h2⟩ := hs.exists_base (v := v) hη
         have hfin : (insert ξ {y | y ∈ E}).Finite := (finite_of_mem_fin hOV hE).insert ξ
@@ -180,7 +180,7 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
             obtain ⟨rfl, rfl⟩ := hs.unique h1 h3
             exact ⟨fun _ h ↦ h, fun y hy ↦ (hDm y).mpr (.inr hy), fun _ h h' ↦ (h' h).elim⟩
         exact ⟨σ, hσ, h5, h4, a, ha, D, hD, h3, (hDm ξ).mpr (.inl rfl)⟩
-    obtain ⟨m, hm, hb⟩ := b3_finSubset_omega_bounded ha
+    obtain ⟨m, hm, hb⟩ := finSubset_omega_bounded ha
     obtain ⟨k, -, hmk, hkY, hkB⟩ := ho m hm
     obtain ⟨-, τ, hτ, hτo, b, hb', D, hD', h2, hkb⟩ := ZFSet.mem_sep.mp hkY
     obtain ⟨θ, hθ, h3, h4⟩ := hX.directed σ hσ τ ((hXH τ).mp hτ)
@@ -198,12 +198,12 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
   · by_contra hξv
     refine hno fun m hm ↦ ?_
     obtain ⟨σ, hσ, hσo, a, ha, E, hE, h1, k, hka, hmk, hkB⟩ := hX.meets_dense (Φ := fun σ ↦
-      Ok (aleph1In V) (codingSup V s) v σ ∧ ∃ a ∈ b3FinSubsetsIn V ZFSet.omega,
-        ∃ E ∈ b3FinSubsetsIn V (aleph1In V), ZFSet.pair σ (ZFSet.pair a E) ∈ s ∧
+      Ok (aleph1In V) (codingSup V s) v σ ∧ ∃ a ∈ finSubsetsIn V ZFSet.omega,
+        ∃ E ∈ finSubsetsIn V (aleph1In V), ZFSet.pair σ (ZFSet.pair a E) ∈ s ∧
           ∃ k ∈ a, m ∈ k ∧ ZFSet.pair ξ k ∈ B) (by
           have := trans hO hξ
           have := trans (omega_mem (M := N)) hm
-          generalize b3FinSubsetsIn V ZFSet.omega = P, b3FinSubsetsIn V (aleph1In V) = Q at *
+          generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
           tvdef [hOk]) fun η hη ↦ by
         obtain ⟨a, ha, E, hE, h1, h2⟩ := hs.exists_base (v := v) hη
         obtain ⟨k, hk, hmk, hkB, hkE⟩ := exists_new_number h hξ (Z := {y | y ∈ E})

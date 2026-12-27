@@ -41,10 +41,10 @@ structure Task (M : CTM.{u}) (d : EscapeData.{u}) (B : ZFSet.{u})
   destroy : IsSouslinOrder N (aleph1In M.carrier) S →
     Destroys N (Avoid.env R S (aleph1In M.carrier) ∅)
   /-- A proposal with a linked colouring must be used. -/
-  use : Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S → R = S
+  use : Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S → R = S
   /-- Otherwise add an unsplit real if the family is still unbounded. -/
   add : ¬ IsSouslinOrder N (aleph1In M.carrier) S →
-    ¬ Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S →
+    ¬ Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S →
     LabelledUnbounded N (aleph1In M.carrier) B d.Z d.F →
     LabelledStage N (aleph1In M.carrier)
       (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega)) B d.Z d.F R
@@ -74,7 +74,7 @@ private theorem pure_goodList : PureFormula.{u} fun N ρ ↦
 @[expose] noncomputable def taskParams (M : CTM.{u}) (d : EscapeData.{u}) (B : ZFSet.{u}) :=
   ZFSet.pair (params (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega))
     B d.Z d.F) (ZFSet.pair d.Z (ZFSet.pair d.F (ZFSet.pair
-      (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (ZFSet.pair ZFSet.omega ∅))))
+      (finSubsetsIn M.carrier (aleph1In M.carrier)) (ZFSet.pair ZFSet.omega ∅))))
 
 /-- All the parameters can be packaged in a single set of the ground model. -/
 theorem taskParams_mem (hd : d.In M.carrier) (hB : B ∈ M.carrier) :
@@ -84,7 +84,7 @@ theorem taskParams_mem (hd : d.In M.carrier) (hB : B ∈ M.carrier) :
   have h0 := empty_mem M.carrier
   pair_mem (pair_mem hω (pair_mem (singleton_mem h0) (pair_mem
     (prod_mem hw (prod_mem hω hω)) (pair_mem hB (pair_mem hd.Z hd.F)))))
-      (pair_mem hd.Z (pair_mem hd.F (pair_mem (b3FinSubsetsIn_mem hw) (pair_mem hω h0))))
+      (pair_mem hd.Z (pair_mem hd.F (pair_mem (finSubsetsIn_mem hw) (pair_mem hω h0))))
 
 /-- The stage requirements are first-order in a transitive model. -/
 theorem exists_task_formula (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
@@ -122,7 +122,7 @@ theorem exists_task_formula (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier
   have hp := he T R (aleph1In M.carrier) _ B d.Z d.F
     (hs (prod_mem aleph1In_mem (prod_mem hω hω))) (hs hB) (hs hd.Z) (hs hd.F)
   have hn := goodList_iff (N := T) (S := S)
-    (Fn := b3FinSubsetsIn M.carrier (aleph1In M.carrier)) hW
+    (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) hW
   constructor
   · rintro ⟨_, _, e1, _, _, e2, _, _, e3, _, _, e4, _, _, e5, ha, hb, hc, hd⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show taskParams M d B = _ from e1)

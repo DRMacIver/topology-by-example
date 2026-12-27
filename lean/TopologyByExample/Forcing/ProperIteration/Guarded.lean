@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.Iterand.Guarded
+public import TopologyByExample.Forcing.Poset.OnePoint
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 

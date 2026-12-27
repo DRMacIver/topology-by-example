@@ -139,7 +139,7 @@ theorem namesBelow_small (hCH : CHIn M) {β : ZFSet.{u}} (hβ : β ∈ aleph2In 
     zfdef
   have hA : namesBelow M β ∈ M := sep_mem_of_definable hd ocaNamesT_mem
   have hKi : HasInjectionIn M (cntSubsetsIn M (fsDomain M β)) (aleph1In M) :=
-    oca_ch_cntSubsets_inj hCH hD (b3_hasInjectionIn_fsDomain_aleph1 hβ)
+    oca_ch_cntSubsets_inj hCH hD (hasInjectionIn_fsDomain_aleph1 hβ)
   have hPi : HasInjectionIn M (ZFSet.prod codeIndex (cntSubsetsIn M (fsDomain M β)))
       (aleph1In M) :=
     hasInjectionIn_trans (prod_mem hc hK) (prod_mem h1 h1) h1

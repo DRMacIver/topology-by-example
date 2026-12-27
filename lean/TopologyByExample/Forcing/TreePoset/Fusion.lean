@@ -93,7 +93,7 @@ variable (P) in
 def stages (K δ : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep (fun p B ↦ (∀ d ∈ B, IsBranch V δ d) ∧
     ∃ a F, p = ZFSet.pair a F ∧ Free B a) (P.P ∩ K)
-      (b3FinSubsetsIn V (ZFSet.prod K (binPairs V)))
+      (finSubsetsIn V (ZFSet.prod K (binPairs V)))
 
 /-- The branch condition is bounded, with the set of trees as a parameter. -/
 theorem pureDelta0_isBranch (t δ c : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
@@ -129,7 +129,7 @@ theorem stages_mem (hK : K ∈ V) (hδ : δ ∈ V) : stages P K δ ∈ V := by
     (PureDelta0.ball 1 (pureDelta0_isBranch 3 4 0)).and (.bex_pair 0 (pureDelta0_free 3 1))
   refine pairSep_mem ((hR.toDefinable2 (M := V) [trees V, δ] (by
     simp [trees_mem, hδ])).of_iff fun _ _ ↦ Iff.rfl) (inter_mem P.P_mem hK)
-      (b3FinSubsetsIn_mem (prod_mem hK binPairs_mem))
+      (finSubsetsIn_mem (prod_mem hK binPairs_mem))
 
 /-- Extending the condition of a stage into a dense set. -/
 theorem Fusable.exists_dense_step (hfu : Fusable P) (hK : Model V θ K) (hP : nodes V ∈ K)

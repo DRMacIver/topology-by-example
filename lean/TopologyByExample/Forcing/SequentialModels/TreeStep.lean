@@ -55,7 +55,7 @@ set has a free sequence of length `ω₁` in each extension of `N` by a branch o
     ∀ b ∈ powersetIn N.carrier ZFSet.omega, IsInfiniteSubOmega b →
       (∀ c ∈ powersetIn N.carrier ZFSet.omega, c ⊆ b → IsInfiniteSubOmega c →
         IsSplitBy ZFSet.omega (powersetIn N.carrier ZFSet.omega) R c) →
-      ∀ (G : Set ZFSet.{u}) (hG : IsGeneric (b3SouslinTreePoset S hS hT) G),
+      ∀ (G : Set ZFSet.{u}) (hG : IsGeneric (souslinTreePoset S hS hT) G),
         ∃ A ∈ (N.extend _ hG).carrier, ∃ B ∈ (N.extend _ hG).carrier,
           IsFreeSequenceOn (N.extend _ hG).carrier (aleph1In N.carrier)
             (powersetIn N.carrier ZFSet.omega) ZFSet.omega R A B
@@ -146,24 +146,24 @@ model which are splitting below some infinite set, then in these extensions ever
 relation has a free sequence. -/
 theorem splittingFarHasFreeSequenceIn_extend (ht : ¬ TowerNumberEqAleph1In N.carrier)
     (hF : FarSequencesOverTree N hS hT) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     SplittingFarHasFreeSequenceIn (N.extend _ hG).carrier := by
   have hω : ZFSet.omega.{u} ∈ N.carrier := omega_mem
   have hP := powersetIn_mem hω
   have hZ := prod_mem hP hP
   have hZ' := powersetIn_mem hZ
-  have hle := @souslinTreePoset_le_iff N S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   have hPe := souslinTree_powersetIn_omega_eq N hS hT hG
   have h1e := souslinTree_aleph1In_eq N hS hT hG
-  have hsub := subset_genericExtension (b3SouslinTreePoset S hS hT) hG.one_mem
+  have hsub := subset_genericExtension (souslinTreePoset S hS hT) hG.one_mem
   intro R hR hfar hsplit
   rw [hPe] at hfar hsplit ⊢
   rw [h1e]
   obtain ⟨σ, hσ, hσn, rfl⟩ := hR
   -- Below some node the name denotes a relation of being far.
   obtain ⟨t₀, ht₀, hfar₀⟩ := (isFarOn_def 0 1 2).toPureFormula.exists_forcing N _ hG
-    (ρ := fun | 0 => check (b3SouslinTreePoset S hS hT).one ZFSet.omega
-              | 1 => check (b3SouslinTreePoset S hS hT).one (powersetIn N.carrier ZFSet.omega)
+    (ρ := fun | 0 => check (souslinTreePoset S hS hT).one ZFSet.omega
+              | 1 => check (souslinTreePoset S hS hT).one (powersetIn N.carrier ZFSet.omega)
               | _ => σ)
     (fun i ↦ by
       rcases i with _ | _ | i
@@ -173,10 +173,10 @@ theorem splittingFarHasFreeSequenceIn_extend (ht : ¬ TowerNumberEqAleph1In N.ca
       exacts [isName_check (ForcingPoset.one_mem_P _) _, isName_check (ForcingPoset.one_mem_P _) _,
         hσn])
     (by simpa only [Function.comp_apply, val_check hG.one_mem] using hfar)
-  replace hfar₀ (H) (hH : IsGeneric (b3SouslinTreePoset S hS hT) H) (h : t₀ ∈ H) :
+  replace hfar₀ (H) (hH : IsGeneric (souslinTreePoset S hS hT) H) (h : t₀ ∈ H) :
       IsFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) (val H σ) := by
     simpa only [Function.comp_apply, val_check hH.one_mem] using hfar₀ H hH h
-  obtain ⟨T, hTN, hTm⟩ := exists_decided N (b3SouslinTreePoset S hS hT) hσ hσn hZ
+  obtain ⟨T, hTN, hTm⟩ := exists_decided N (souslinTreePoset S hS hT) hσ hσn hZ
   let E (t : ZFSet.{u}) := ZFSet.sep (fun z ↦ ZFSet.pair t z ∈ T)
     (ZFSet.prod (powersetIn N.carrier ZFSet.omega) (powersetIn N.carrier ZFSet.omega))
   have hE {t : ZFSet.{u}} (h : t ∈ S) : E t ∈ N.carrier := by
@@ -184,18 +184,18 @@ theorem splittingFarHasFreeSequenceIn_extend (ht : ¬ TowerNumberEqAleph1In N.ca
     exact sep_mem_of_definable (by zfdef) hZ
   have hEm {t : ZFSet.{u}} (h : t ∈ S) (z : ZFSet.{u}) : z ∈ E t ↔
       z ∈ ZFSet.prod (powersetIn N.carrier ZFSet.omega) (powersetIn N.carrier ZFSet.omega) ∧
-        ∀ H, IsGeneric (b3SouslinTreePoset S hS hT) H → t ∈ H → z ∈ val H σ := by
+        ∀ H, IsGeneric (souslinTreePoset S hS hT) H → t ∈ H → z ∈ val H σ := by
     rw [ZFSet.mem_sep, hTm t h]
     tauto
   have hpre {t : ZFSet.{u}} (h : t ∈ S) (htt : t₀ ⊆ t) :
       IsPreFarOn (powersetIn N.carrier ZFSet.omega) (E t) := by
-    have hH (H) (hH : IsGeneric (b3SouslinTreePoset S hS hT) H) (h' : t ∈ H) :=
+    have hH (H) (hH : IsGeneric (souslinTreePoset S hS hT) H) (h' : t ∈ H) :=
       hfar₀ H hH (hH.upward h' (hG.subset ht₀) (hle.mpr ⟨h, hG.subset ht₀, htt⟩))
     refine ⟨fun A hA B hB hz ↦ ?_, fun A hA B hB hz ↦ ?_, fun A hA A' hA' B hB hAA hz ↦ ?_,
       fun A hA A' hA' B hB C hC hCA hz hz' ↦ ?_⟩
     · exact (hEm h _).mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hB, hA⟩, fun H h1 h2 ↦
         (hH H h1 h2).1 A hA B hB (((hEm h _).mp hz).2 H h1 h2)⟩
-    · obtain ⟨H, h1, h2⟩ := exists_generic N (b3SouslinTreePoset S hS hT) h
+    · obtain ⟨H, h1, h2⟩ := exists_generic N (souslinTreePoset S hS hT) h
       exact (hH H h1 h2).2.1 A hA B hB (((hEm h _).mp hz).2 H h1 h2)
     · exact (hEm h _).mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hA, hB⟩, fun H h1 h2 ↦
         (hH H h1 h2).2.2.1 A hA A' hA' B hB hAA (((hEm h _).mp hz).2 H h1 h2)⟩
@@ -212,7 +212,7 @@ theorem splittingFarHasFreeSequenceIn_extend (ht : ¬ TowerNumberEqAleph1In N.ca
     rw [hPe] at hFZ hFi
     have hFN := (souslinTree_countable_mem N hS hT hG hZ hF hFc hFZ).1
     obtain ⟨s, hs, hsF⟩ := (PureDelta0.subset 0 1).toPureFormula.exists_forcing N _ hG
-      (ρ := fun | 0 => check (b3SouslinTreePoset S hS hT).one F | _ => σ)
+      (ρ := fun | 0 => check (souslinTreePoset S hS hT).one F | _ => σ)
       (fun i ↦ by
         rcases i with _ | i
         exacts [check_mem (ForcingPoset.one_mem _) hFN, hσ])

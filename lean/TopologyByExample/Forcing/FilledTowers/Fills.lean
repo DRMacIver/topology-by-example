@@ -122,12 +122,12 @@ theorem exists_amalgam_family (ok : D.Ok N.carrier) (ht : IsTower D B) (hηT : �
     exact hS2 s _ hq _ hq' (hFη h) (hFη h') h1 h1'
   -- the supports of uncountably many of these form a `Δ`-system
   have hαM := B.index_mem hα
-  obtain ⟨d, hdM, hdf, hds⟩ := exists_selector_of_definable hI₁ (nsvFinSubsetsIn_mem hαM)
+  obtain ⟨d, hdM, hdf, hds⟩ := exists_selector_of_definable hI₁ (finSubsetsIn_mem hαM)
     (P := fun ξ x ↦ ∃ q ∈ fsDomain N.carrier (insert η η), ZFSet.pair ξ q ∈ F ∧ x = dom q)
     (by zfdef) fun ξ hξ ↦ by
       have hq := hFq (hI₁I hξ)
       obtain ⟨hqM, -, -, hfin⟩ := (mem_fsDomain hαM).mp hq
-      exact ⟨_, (mem_nsvFinSubsetsIn hαM).mpr ⟨dom_mem hqM, (cond_spec hα hq).2.2.1, hfin⟩,
+      exact ⟨_, (mem_finSubsetsIn hαM).mpr ⟨dom_mem hqM, (cond_spec hα hq).2.2.1, hfin⟩,
         _, hq, hFp (hI₁I hξ), rfl⟩
   have hda {ξ : ZFSet.{u}} (hξ : ξ ∈ I₁) : apply d ξ = dom (apply F ξ) := by
     obtain ⟨q, -, hqF, h⟩ := hds ξ hξ

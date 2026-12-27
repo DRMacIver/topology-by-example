@@ -35,7 +35,7 @@ open TransitiveModel
 /-- A poset whose order is coded in an inner model is `σ`-centred. -/
 private theorem isSigmaCentredIn_of_codedBy {V N : Set ZFSet.{u}} [TransitiveModel V]
     [TransitiveModel N] (Q : ForcingPoset N) (hQ : Q.P ∈ V) {H e : ZFSet.{u}} (hH : H ∈ N)
-    (he : e ∈ N) (h : CodedBy H (b3FinSubsetsIn V Q.P) Q.P Q.le e) : IsSigmaCentredIn N Q := by
+    (he : e ∈ N) (h : CodedBy H (finSubsetsIn V Q.P) Q.P Q.le e) : IsSigmaCentredIn N Q := by
   obtain ⟨g, hg, hgt, hgc⟩ := h.centred
   have hR : Definable2 N (fun ξ n ↦ ∃ a ∈ Q.P, ZFSet.pair ξ a ∈ e ∧ ZFSet.pair a n ∈ g) :=
     ((PureDelta0.bex 2 ((PureDelta0.pair_mem 1 0 4).and (PureDelta0.pair_mem 0 2 5))).toDefinable2
@@ -68,34 +68,22 @@ theorem exists_coded_iteration (s : Prop) (V : CTM.{u})
   obtain ⟨G₀, hG₀, -⟩ := exists_generic V (addOne V) (addOne V).one_mem_P
   have hVM : V.carrier ⊆ (V.extend _ hG₀).carrier := subset_genericExtension _ hG₀.one_mem
   have hccc₀ : HasCCC V.carrier (addOne V) := cohenPoset_hasCCC aleph1In_mem
-  have h1M : aleph1In (V.extend _ hG₀).carrier = aleph1In V.carrier :=
-    ccc_aleph1In_eq V _ hccc₀ hG₀
   have hpowM := (ccc_aleph2_poset_pow1To2_of_pow1To2 V (addOne V) hccc₀
     (hasInjectionIn_trans (addOne V).P_mem aleph1In_mem aleph2In_mem
       (hasInjectionIn_cohenPoset_card aleph1In_mem isCardinalIn_aleph1In
         (omega_subset_alephNatIn 1)) (hasInjectionIn_of_subset aleph1In_mem
           (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In))) hpow hG₀).2
   have hclub₀ := fun C ↦ ccc_club_contains_ground_club V _ hccc₀ hG₀ (C := C)
-  have hd := cohenData_in hG₀
-  have hesc := cohenData_escapes hG₀
-  obtain ⟨j, hj, hJ⟩ := cohenData_exists_join hG₀
-  have hdW := cohenData_W hG₀
-  have hdL := cohenData_L hG₀
-  have hdZ := cohenData_Z hG₀
-  have hdF := cohenData_F hG₀
+  have h₀ := cohenExtension hG₀
   have hTree₀ : ∀ T ∈ V.carrier, IsBinarySouslinTreeIn V.carrier T →
       IsBinarySouslinTreeIn (V.extend _ hG₀).carrier T := fun T hT hST ↦
     cohenPoset_preserves_binarySouslinTree V aleph1In_mem hG₀ hT hST
   generalize cohenData hG₀ = d at *
   generalize V.extend _ hG₀ = M at *
+  have hFc := h₀.isCountableIn_prod_finite rndBinSeqs_mem isCountableIn_rndBinSeqs
+  obtain ⟨-, h1M, hd, hesc, ⟨j, hj, hJ⟩, hW, hdL, hdZ, hdF⟩ := h₀
   have hω : ZFSet.omega.{u} ∈ V.carrier := omega_mem
-  have hF := b3FinSubsetsIn_mem hω
-  have hFc : IsCountableIn M.carrier (ZFSet.prod rndBinSeqs d.F) := by
-    rw [hdF]
-    exact (isCountableIn_prod rndBinSeqs_mem hF isCountableIn_rndBinSeqs
-      (b3_hasInjectionIn_finSubsetsIn hω hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-        isCountableIn_omega)).in_larger_model hVM
-  have hW : d.W = aleph1In M.carrier := hdW.trans h1M.symm
+  have hF := finSubsetsIn_mem hω
   have hI := prod_mem (rndBinSeqs_mem (M := M.carrier)) hd.F
   have h1 := aleph1In_mem (M := V.carrier)
   have h11 := prod_mem h1 h1
@@ -105,19 +93,19 @@ theorem exists_coded_iteration (s : Prop) (V : CTM.{u})
   obtain ⟨H, hHd⟩ : ∃ H, H = powersetIn V.carrier
     (ZFSet.prod (aleph1In V.carrier) (aleph1In V.carrier)) := ⟨_, rfl⟩
   have hH : H ∈ V.carrier := hHd ▸ powersetIn_mem h11
-  have hFn := b3FinSubsetsIn_mem h1
+  have hFn := finSubsetsIn_mem h1
   obtain ⟨Ψ, hΨ, hΨi⟩ := exists_codedNice_formula.{u} s
   have hp := codedParam_mem (hVM hH) (hVM hFn) hI (hVM h1)
-  replace hΨi := hΨi H (b3FinSubsetsIn V.carrier (aleph1In V.carrier))
+  replace hΨi := hΨi H (finSubsetsIn V.carrier (aleph1In V.carrier))
     (ZFSet.prod rndBinSeqs d.F) (aleph1In V.carrier)
-  generalize codedParam H (b3FinSubsetsIn V.carrier (aleph1In V.carrier))
+  generalize codedParam H (finSubsetsIn V.carrier (aleph1In V.carrier))
     (ZFSet.prod rndBinSeqs d.F) (aleph1In V.carrier) = p at hp hΨi
   obtain ⟨book, hb, hbf, hgood, hhit⟩ :=
     FSBook.exists_book_always M hpowM (Φ := FSBook.Witnessed Ψ) (.ex hΨ) hp
   let B : Book M := ⟨book, hb, hbf⟩
   have hB (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hβ)) K) : ∃ e ∈ (M.extend _ hK).carrier,
-        CodedNice H (b3FinSubsetsIn V.carrier (aleph1In V.carrier)) (ZFSet.prod rndBinSeqs d.F) s
+        CodedNice H (finSubsetsIn V.carrier (aleph1In V.carrier)) (ZFSet.prod rndBinSeqs d.F) s
           (M.extend _ hK).carrier (aleph1In V.carrier) (B.rel hβ K) e := by
     obtain ⟨e, he, h⟩ := hgood β hβ hg K hK
     rw [h1M] at h
@@ -161,7 +149,7 @@ theorem exists_coded_iteration (s : Prop) (V : CTM.{u})
   · obtain ⟨C₁, hC₁, hC₁c, h⟩ := ccc_club_contains_ground_club M _ hccc hG hC hCc
     obtain ⟨C₀, hC₀, hC₀c, h'⟩ := hclub₀ C₁ hC₁ hC₁c
     exact ⟨C₀, hC₀, hC₀c, h'.trans h⟩
-  · have h := Book.escapes_extend_coded (B := B) hVM h1M hd hW hdZ hdF hFc (hVM hj) hJ hH
+  · have h := Book.escapes_extend_coded (B := B) hVM h1M hd hW hdZ hdF hFc hj hJ hH
       (fun β hβ hg K hK ↦ by
         obtain ⟨e, he, -, h⟩ := hB β hβ hg K hK
         rw [h1M]

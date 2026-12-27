@@ -39,10 +39,10 @@ variable (N : Set ZFSet.{u}) [TransitiveModel N]
 
 /-- The finite sets of indices of sets of a system. -/
 @[expose] noncomputable def codes : ZFSet.{u} :=
-  b3FinSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega)
+  finSubsetsIn N (ZFSet.prod (aleph1In N) ZFSet.omega)
 
 /-- The finite sets of countable ordinals. -/
-@[expose] noncomputable def finSets : ZFSet.{u} := b3FinSubsetsIn N (aleph1In N)
+@[expose] noncomputable def finSets : ZFSet.{u} := finSubsetsIn N (aleph1In N)
 
 /-- The set `F` misses the sets with an index in `c`. -/
 @[expose] def Miss (T c F : ZFSet.{u}) : Prop := ∀ x ∈ F, ¬ Cov N T c x
@@ -79,9 +79,9 @@ all members are subsets of one countable ordinal. -/
 
 variable {w : ℕ∞} {N : Set ZFSet.{u}} [TransitiveModel N] {T Y θ K c F : ZFSet.{u}}
 
-theorem codes_mem : codes N ∈ N := b3FinSubsetsIn_mem (prod_mem aleph1In_mem omega_mem)
+theorem codes_mem : codes N ∈ N := finSubsetsIn_mem (prod_mem aleph1In_mem omega_mem)
 
-theorem finSets_mem : finSets N ∈ N := b3FinSubsetsIn_mem aleph1In_mem
+theorem finSets_mem : finSets N ∈ N := finSubsetsIn_mem aleph1In_mem
 
 theorem mem_codes : c ∈ codes N ↔
     c ⊆ ZFSet.prod (aleph1In N) ZFSet.omega ∧ {x | x ∈ c}.Finite :=

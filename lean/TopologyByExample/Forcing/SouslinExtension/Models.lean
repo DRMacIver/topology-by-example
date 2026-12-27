@@ -161,28 +161,19 @@ theorem exists_forces_sigmaCentred (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
       (∀ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W → IsBinarySouslinTreeIn N W) ∧
         ContinuumEqAleph2In N ∧ PowerAleph1EqContinuumIn N ∧ MartinAxiomSigmaCentredIn N ∧
         ¬ CHIn N ∧ ¬ TowerNumberEqAleph1In N ∧ ¬ BoundingNumberEqAleph1In N := by
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := exists_sigmaCentred_book_of_gch (M := M.carrier) hGCH
-  let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
+  obtain ⟨P, hccc, hPi, h⟩ := exists_forces_martinAxiomAleph1SigmaCentredIn M
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
   refine ⟨P, hccc, fun G hG ↦ ?_⟩
   intro N
-  have hMA : b3MAaleph1SigmaCentred N :=
-    b3_fsIter_satisfies_MA_aleph1_sigmaCentred M hb hbf hHit hG
+  obtain ⟨hMA, hT⟩ := h G hG
   have hB : ¬ BoundingNumberEqAleph1In N :=
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
+    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
   have hCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
   have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  have hSCN := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA ⟨h2, h0⟩
-  refine ⟨fun W hW hWT ↦ fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
-      (fun β hβ hGood Gβ hGβ ↦ (b3_fsIter_isSigmaCentred_iff M hb hbf
-        (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hGood.1).mp
-        (hSC β hβ hGood) Gβ hGβ) hκ hG hW hWT,
-    ⟨h2, h0⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
+  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hPi hGCH hG
+  have hSCN := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA ⟨h2, h0⟩
+  refine ⟨hT, ⟨h2, h0⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
       (powersetIn_mem omega_mem) h1 h2, hSCN, hCH, fun ht ↦ ?_, hB⟩
   exact not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH ht
     (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn

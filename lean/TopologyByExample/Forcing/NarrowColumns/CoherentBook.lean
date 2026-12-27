@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Tall
 
-open TransitiveModel CoherentTree Frame HechlerSouslin
+open TransitiveModel CoherentTree FSFrame HechlerSouslin
 
 /-- The relations accepted when preserving the tree `S`. -/
 @[expose] def TreeAccept (S W : ZFSet.{u}) (N : Set ZFSet.{u}) (R : ZFSet.{u}) : Prop :=
@@ -74,11 +74,11 @@ private theorem TreeUses.self {S W R D : ZFSet.{u}} {N : Set ZFSet.{u}}
   · exact Or.inl ⟨h, rfl⟩
   exact Or.inr ⟨h, hall⟩
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw S : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw S : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- The iteration checks products against a fixed tree. -/
-@[expose] def TreeBook (I : Frame M.carrier) (S : ZFSet.{u}) {book : ZFSet.{u}}
+@[expose] def TreeBook (I : FSFrame M.carrier) (S : ZFSet.{u}) {book : ZFSet.{u}}
     (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book) (raw : ZFSet.{u}) : Prop :=
   ∀ α, ∀ hα : α ∈ I.L, HasCCC M.carrier (I.before hb hbf hα) ∧
     ∀ K, ∀ hK : IsGeneric (I.before hb hbf hα) K, TreeUses S I.W (M.extend _ hK).carrier
@@ -101,7 +101,7 @@ theorem exists_treeBook (hW : I.W = aleph1In M.carrier)
     have hD : D ∈ (M.extend _ hK).carrier := I.eval_mem_ext hs (apply_mem_codomain hrf hα)
       (genericSet_mem_genericExtension _ hK.toIsFilter)
     by_cases h : TreeAccept S I.W (M.extend _ hK).carrier D
-    · exact ⟨D, hD, ZFSet.sep_subset, Or.inl ⟨h, rfl⟩⟩
+    · exact ⟨D, hD, nameValue_subset, Or.inl ⟨h, rfl⟩⟩
     exact ⟨_, prod_mem (hs I.W_mem) (hs I.W_mem), subset_rfl,
       Or.inr ⟨h, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩⟩
 

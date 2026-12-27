@@ -170,7 +170,7 @@ theorem resolution_of_splitting (h : SplittingNumberEqAleph1In M) : HasResolutio
 
 /-- In Model 9 the compact resolution witnesses failure of the cube-image sentence. -/
 theorem model9_refutes : ∃ N : CTM.{0}, ¬ Satisfies N.carrier sentence := by
-  obtain ⟨N, -, -, -, -, -, hpow, -, -, hs, -⟩ := exists_ctm_model9_random_aleph2.{0}
+  obtain ⟨N, -, -, -, -, -, hpow, -, -, hs, -⟩ := exists_ctm_random_aleph2.{0}
   exact ⟨N, not_satisfies_sentence_of_resolution hpow (resolution_of_splitting hs)⟩
 
 /-- The CH model and Model 9 disagree on the topological sentence. -/

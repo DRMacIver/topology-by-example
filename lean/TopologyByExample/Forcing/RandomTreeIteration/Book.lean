@@ -75,7 +75,7 @@ theorem Book.exists_nice_or (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
     ((FSBook.definable_loc ψ hp 1 2 0 3).spec (empty_mem M.carrier)).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨C, hC, hCu, hCs⟩ :=
     FSBook.exists_choice (M := M.carrier) fsNicePreorders_mem FSBook.empty_nice hLoc
-  obtain ⟨f, hf, hff, hspec⟩ := b3_exists_dynamic_fsBook
+  obtain ⟨f, hf, hff, hspec⟩ := exists_dynamic_fsBook
     (Choose := fun α leα F ↦ Good α leα F ∨
       (¬ (∃ F' ∈ M.carrier, Good α leα F') ∧ C α leα F))
     (hGd.or (hgex.not.and hC)) fun α hα leα hle ↦ by
@@ -108,13 +108,13 @@ theorem Book.exists_nice_or (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
     · exact hrf.2 _ _ _ h.1 hp
     · exact (h ⟨F, trans hNM hF, hp, hα,
         (htest (B.index_lt hα) hF).mpr (hall α hα hγα)⟩).elim
-  · have hbad := b3FBad_mem_fsNicePreorders (M := M.carrier)
+  · have hbad := emptyRelationName_mem (M := M.carrier)
     obtain ⟨α, hα, hγα, hFα⟩ := hhit _ hbad γ hγ
-    have hp : ZFSet.pair α (b3FBad M.carrier) ∈ raw :=
+    have hp : ZFSet.pair α (emptyRelationName M.carrier) ∈ raw :=
       hFα ▸ pair_apply_mem hrf (dom_eq_of_isFunc hrawf ▸ hα)
     refine ⟨α, hα, hγα, ?_⟩
     rcases hspec α hα with h | ⟨-, h⟩
-    · refine (b3_not_fsIsPreorder_fBad (B.poset (B.index_lt hα)).one_mem_P
+    · refine (not_fsIsPreorder_emptyRelationName (B.poset (B.index_lt hα)).one_mem_P
         ((B.poset (B.index_lt hα)).le_refl ∅ (B.poset (B.index_lt hα)).one_mem_P)
           ((fsIter_isPreorder_iff M B.mem B.func (B.index_lt hα) hbad).mpr fun K hK ↦ ?_)).elim
       obtain ⟨_, _, _, _, hb, -⟩ := (htest (B.index_lt hα) hbad).mp

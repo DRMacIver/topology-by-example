@@ -45,14 +45,14 @@ private theorem hasCCC_souslinTree_prod_of_preserves {V : CTM.{u}} {Q : ForcingP
     (hQ : HasCCC V.carrier Q) {S : ZFSet.{u}} (hS : S ∈ V.carrier)
     (hST : IsBinarySouslinTreeIn V.carrier S)
     (h : ∀ H (hH : IsGeneric Q H), IsBinarySouslinTreeIn (V.extend Q hH).carrier S) :
-    HasCCC V.carrier (b3ProdPoset (b3SouslinTreePoset S hS hST) Q) := by
+    HasCCC V.carrier (prodPoset (souslinTreePoset S hS hST) Q) := by
   refine prod_hasCCC_of_thinIn hQ fun H hH A hA hAS hanti ↦ ?_
   have hSH : S ∈ (V.extend Q hH).carrier := subset_genericExtension Q hH.one_mem hS
-  refine b3SouslinTreePoset_hasCCC S hSH (h H hH) A hA ⟨hAS, fun p hp q hq hne ⟨r, hr, h1, h2⟩ ↦
-    hanti p hp q hq hne ⟨r, hr, (b3SouslinTreePoset_le_iff hS hST).mpr ?_,
-      (b3SouslinTreePoset_le_iff hS hST).mpr ?_⟩⟩
-  · exact (b3SouslinTreePoset_le_iff hSH (h H hH)).mp h1
-  · exact (b3SouslinTreePoset_le_iff hSH (h H hH)).mp h2
+  refine souslinTreePoset_hasCCC S hSH (h H hH) A hA ⟨hAS, fun p hp q hq hne ⟨r, hr, h1, h2⟩ ↦
+    hanti p hp q hq hne ⟨r, hr, (souslinTreePoset_le_iff hS hST).mpr ?_,
+      (souslinTreePoset_le_iff hS hST).mpr ?_⟩⟩
+  · exact (souslinTreePoset_le_iff hSH (h H hH)).mp h1
+  · exact (souslinTreePoset_le_iff hSH (h H hH)).mp h2
 
 /-- The axiom for reducts of `σ`-centred posets gives an uncountable `Q`-set. -/
 theorem CodedMartin.existsQSetIn {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
@@ -107,12 +107,12 @@ private theorem exists_product_model (sh : Bool) : ∃ N : CTM.{u},
   have hclub₀ := fun C ↦ ccc_club_contains_ground_club V₀ _ hcc hGc (C := C)
   -- the auxiliary poset
   obtain ⟨U, hU, hU1, hU2⟩ : ∃ U : ForcingPoset (V₀.extend _ hGc).carrier,
-      HasCCC _ (b3ProdPoset U (nsvProdPoset V₀.carrier (V₀.extend _ hGc).carrier hV hB hc)) ∧
+      HasCCC _ (prodPoset U (nsvProdPoset V₀.carrier (V₀.extend _ hGc).carrier hV hB hc)) ∧
         (sh = true → ∀ x ∈ U.P, x = U.one) ∧
-          (sh = false → U = b3SouslinTreePoset S (hV hS) hSV) := by
+          (sh = false → U = souslinTreePoset S (hV hS) hSV) := by
     cases sh
     · exact ⟨_, hSQ, fun h ↦ (Bool.false_ne_true h).elim, fun _ ↦ rfl⟩
-    · exact ⟨_, CodedMartin.onePoset_prod_hasCCC hQ, fun _ x hx ↦ ZFSet.mem_singleton.mp hx,
+    · exact ⟨_, pointPoset_prod_hasCCC hQ, fun _ x hx ↦ ZFSet.mem_singleton.mp hx,
         fun h ↦ (Bool.false_ne_true h.symm).elim⟩
   obtain ⟨N, I, hI, hIc, hN, hclub, hcover, hc2, hp2, hnon, hcov, hb, hs⟩ :=
     exists_product_iteration (sh = true) (V₀.extend _ hGc) hGCH _ hU
@@ -125,7 +125,7 @@ private theorem exists_product_model (sh : Bool) : ∃ N : CTM.{u},
     · refine iff_of_false Bool.false_ne_true (not_not_intro ⟨S, hN.subset (hV hS), ?_⟩)
       obtain rfl := hU2 rfl
       exact isBinarySouslinTreeIn_of_hasCCC hN.subset hN.aleph1 (hV hS) hSV
-        (hasCCC_of_prod (Q := (b3SouslinTreePoset S (hV hS) hSV).lift hN.subset)
+        (hasCCC_of_prod (Q := (souslinTreePoset S (hV hS) hSV).lift hN.subset)
           (T := (nsvProdPoset V₀.carrier (V₀.extend _ hGc).carrier hV hB hc).lift hN.subset)
             hN.thin)
     · exact iff_of_true rfl (hN.not_existsBinarySouslinTreeIn rfl hI hIc

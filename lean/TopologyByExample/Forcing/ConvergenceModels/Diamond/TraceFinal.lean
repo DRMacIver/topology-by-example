@@ -46,7 +46,7 @@ theorem exists_splitting_colouring (hproper : CSIterAllProper M S) (hlim : ∀ �
       RowHitting.MeetsTraces (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
     {O B Sh Φ : ZFSet.{u}} (hR : Reading S O B Sh) (hO : O ∈ M.carrier) (hB : B ∈ M.carrier)
     (hSh : Sh ∈ M.carrier) (hOlim : ∀ γ ∈ κ, IsLimitOrdinal γ → γ ∈ O)
-    (hΦ : Φ = b3FinSubsetsIn M.carrier (aleph1In M.carrier))
+    (hΦ : Φ = finSubsetsIn M.carrier (aleph1In M.carrier))
     {α x e : ZFSet.{u}} (hα : α ∈ insert κ κ) (hx : x ∈ insert κ κ) (hb : Block M.carrier α x e)
     (hG : IsGeneric (top S) G) {σC : ZFSet.{u}} (hσC : σC ∈ M.carrier)
     (hσCn : IsName (P S hα).P σC) :
@@ -61,7 +61,7 @@ theorem exists_splitting_colouring (hproper : CSIterAllProper M S) (hlim : ∀ �
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hWM : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hPM := (top S).P_mem
-  have hΦM : Φ ∈ M.carrier := hΦ ▸ b3FinSubsetsIn_mem hWM
+  have hΦM : Φ ∈ M.carrier := hΦ ▸ finSubsetsIn_mem hWM
   have hσCn' : IsName (top S).P σC :=
     isName_of_subset (fun _ h ↦ Unpredictable.mem_mono hκ (sub_top S hα) h) hσCn
   obtain ⟨ν, hν, hνn, hνv⟩ := exists_local_colouring hR hlim hO hB hSh hWM hb.mem
@@ -135,15 +135,15 @@ theorem splittingDiamondIn_of_meetsTraces (hG : IsGeneric (full S) G) (hAll : Al
   have hsub := ground_subset hG
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hW : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hΦ : b3FinSubsetsIn (finalModel hG).carrier (aleph1In (finalModel hG).carrier) =
-      b3FinSubsetsIn M.carrier (aleph1In M.carrier) := by
+  have hΦ : finSubsetsIn (finalModel hG).carrier (aleph1In (finalModel hG).carrier) =
+      finSubsetsIn M.carrier (aleph1In M.carrier) := by
     rw [h1]
-    exact ZFSet.ext fun y ↦ (isFins_b3FinSubsetsIn (hsub hW) y).trans
-      (isFins_b3FinSubsetsIn hW y).symm
-  have hΦM := b3FinSubsetsIn_mem (M := M.carrier) hW
+    exact ZFSet.ext fun y ↦ (isFins_finSubsetsIn (hsub hW) y).trans
+      (isFins_finSubsetsIn hW y).symm
+  have hΦM := finSubsetsIn_mem (M := M.carrier) hW
   intro C hC
   rw [hΦ, h1]
-  let Φ := b3FinSubsetsIn M.carrier (aleph1In M.carrier)
+  let Φ := finSubsetsIn M.carrier (aleph1In M.carrier)
   let Z := ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega Φ)
   have hZ : Z ∈ M.carrier := prod_mem hW (prod_mem hw hΦM)
   have hWc : IsCardinalIn M.carrier (aleph1In M.carrier) := isCardinalIn_aleph1In
@@ -152,7 +152,7 @@ theorem splittingDiamondIn_of_meetsTraces (hG : IsGeneric (full S) G) (hAll : Al
   have hZi : HasInjectionIn M.carrier Z (aleph1In M.carrier) :=
     hasInjectionIn_prod_of_bounds hW hWc hwW hW (prod_mem hw hΦM) hWW
       (hasInjectionIn_prod_of_bounds hW hWc hwW hw hΦM (hasInjectionIn_of_subset hw hwW)
-        (b3_hasInjectionIn_finSubsetsIn hW hW hWc hwW hWW))
+        (hasInjectionIn_finSubsetsIn hW hW hWc hwW hWW))
   obtain ⟨α, hα, hCα⟩ := exists_stage_of_small hG hAll hCH hZ hZi
     (inter_mem hC (hsub hZ)) (fun _ h ↦ (ZFSet.mem_inter.mp h).2)
   obtain ⟨σC, hσC, hσCn, hσCv⟩ := hCα

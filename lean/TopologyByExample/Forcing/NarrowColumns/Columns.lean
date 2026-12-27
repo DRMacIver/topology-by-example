@@ -58,11 +58,11 @@ theorem testsIn_of_refinements {N W : CTM.{u}} (hNW : N.carrier ⊆ W.carrier)
 
 end SplittingColumns
 
-namespace Frame
+namespace FSFrame
 
 open _root_.TopologyByExample.Forcing.SplittingColumns
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}}
   (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
   {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
 
@@ -119,8 +119,8 @@ theorem boundedTestsIn (hW : I.W = aleph1In M.carrier)
     rw [h1W]
     exact hrows E hE
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing
 
-assert_standard_axioms TopologyByExample.Forcing.Frame.boundedTestsIn
+assert_standard_axioms TopologyByExample.Forcing.FSFrame.boundedTestsIn

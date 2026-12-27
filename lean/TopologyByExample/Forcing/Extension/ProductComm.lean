@@ -95,25 +95,25 @@ theorem cohenPoset_one_eq_of_subset {M₀ M₀' : Set ZFSet.{u}}
     constructor
     · rintro ⟨hpM₀, hpSub, hpFn, hpFin⟩
       refine ⟨hSub hpM₀, hpSub, hpFn, ?_⟩
-      have hFinMem : dom p ∈ nsvFinSubsetsIn M₀ (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) :=
-        (mem_nsvFinSubsetsIn h1W₀).mpr
+      have hFinMem : dom p ∈ finSubsetsIn M₀ (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) :=
+        (mem_finSubsetsIn h1W₀).mpr
           ⟨dom_mem hpM₀, fun x hx =>
             let ⟨y, hy⟩ := mem_dom.mp hx; (ZFSet.pair_mem_prod.mp (hpSub hy)).1, hpFin⟩
-      rw [← nsvFinSubsetsIn_eq_of_subset hSub h1W₀] at hFinMem
-      exact ((mem_nsvFinSubsetsIn (hSub h1W₀)).mp hFinMem).2.2
+      rw [← finSubsetsIn_eq_of_subset hSub h1W₀] at hFinMem
+      exact ((mem_finSubsetsIn (hSub h1W₀)).mp hFinMem).2.2
     · rintro ⟨hpM', hpSub, hpFn, hpFin⟩
       have hpFin' : IsFiniteIn M₀' p := isFiniteIn_of_isFunction_dom_finite hpM' hpFn hpFin
-      have hpMem : p ∈ nsvFinSubsetsIn M₀'
+      have hpMem : p ∈ finSubsetsIn M₀'
           (ZFSet.prod (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2)) :=
-        (mem_nsvFinSubsetsIn (hSub hDomM₀)).mpr ⟨hpM', hpSub, hpFin'⟩
-      rw [nsvFinSubsetsIn_eq_of_subset hSub hDomM₀] at hpMem
-      have hpM₀ : p ∈ M₀ := ((mem_nsvFinSubsetsIn hDomM₀).mp hpMem).1
-      have hDomMem : dom p ∈ nsvFinSubsetsIn M₀' (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) :=
-        (mem_nsvFinSubsetsIn (hSub h1W₀)).mpr
+        (mem_finSubsetsIn (hSub hDomM₀)).mpr ⟨hpM', hpSub, hpFin'⟩
+      rw [finSubsetsIn_eq_of_subset hSub hDomM₀] at hpMem
+      have hpM₀ : p ∈ M₀ := ((mem_finSubsetsIn hDomM₀).mp hpMem).1
+      have hDomMem : dom p ∈ finSubsetsIn M₀' (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) :=
+        (mem_finSubsetsIn (hSub h1W₀)).mpr
           ⟨dom_mem hpM', fun x hx =>
             let ⟨y, hy⟩ := mem_dom.mp hx; (ZFSet.pair_mem_prod.mp (hpSub hy)).1, hpFin⟩
-      rw [nsvFinSubsetsIn_eq_of_subset hSub h1W₀] at hDomMem
-      exact ⟨hpM₀, hpSub, hpFn, ((mem_nsvFinSubsetsIn h1W₀).mp hDomMem).2.2⟩
+      rw [finSubsetsIn_eq_of_subset hSub h1W₀] at hDomMem
+      exact ⟨hpM₀, hpSub, hpFn, ((mem_finSubsetsIn h1W₀).mp hDomMem).2.2⟩
   refine ⟨hPEq, ?_, rfl⟩
   have hPEq' : finPartialFunsIn M₀ (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2) =
       finPartialFunsIn M₀' (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2) := hPEq

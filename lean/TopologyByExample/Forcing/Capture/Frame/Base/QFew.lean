@@ -79,12 +79,12 @@ theorem values_bound (hm : Matrix S B b E) (hu : u₀ ∈ S) {j k : ℕ}
 /-- All answers from the prescription numbered `i`. -/
 def atIndex (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
     (Y e H δ r E z q u : ZFSet.{u}) (n : ℕ) (i x : ZFSet.{u}) : Prop :=
-  ∃ a ∈ b3FinSubsetsIn V δ, row r a i ∧ ∃ j O,
+  ∃ a ∈ finSubsetsIn V δ, row r a i ∧ ∃ j O,
     Chosen V D Y e H a z q (ZFSet.pair (zfNat j) O) ∧ x ∈ values E u j n O
 
 /-- A number selects at most one piece. -/
 theorem atIndex_bound (h : Domain S) (hm : Matrix S B b E)
-    (hi : IsInjection (pool V) ZFSet.omega e) (hf : IsInjection (b3FinSubsetsIn V δ) ZFSet.omega r)
+    (hi : IsInjection (pool V) ZFSet.omega e) (hf : IsInjection (finSubsetsIn V δ) ZFSet.omega r)
     (ha : Arranged S Γ E v H) (hz : z ∈ S) (hu : u₀ ∈ (unpack z).2) (D : Params M)
     (Y q : ZFSet.{u}) (n : ℕ) (i : ZFSet.{u}) :
     {x | atIndex V D Y e H δ r E z q u₀ n i x}.encard ≤ D.W n := by
@@ -104,7 +104,7 @@ theorem atIndex_bound (h : Domain S) (hm : Matrix S B b E)
 /-- Counting all the pieces up to the cutoff gives a bound eventually below
 every admissible budget. -/
 theorem sample_few (h : Domain S) (hm : Matrix S B b E)
-    (hi : IsInjection (pool V) ZFSet.omega e) (hf : IsInjection (b3FinSubsetsIn V δ) ZFSet.omega r)
+    (hi : IsInjection (pool V) ZFSet.omega e) (hf : IsInjection (finSubsetsIn V δ) ZFSet.omega r)
     (ha : Arranged S Γ E v H) (hz : z ∈ S) (D : Params M) (Y : ZFSet.{u})
     {c : ℕ → ℕ} (hc : Budget M c) :
     ∀ᶠ n in atTop, ∀ q ∈ ZFSet.omega, q ⊆ zfNat n → ∀ u ∈ (unpack z).2,

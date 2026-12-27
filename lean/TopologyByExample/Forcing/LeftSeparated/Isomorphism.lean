@@ -87,7 +87,7 @@ lemma ordIso_unique {T θ1 θ2 g1 g2 : ZFSet.{u}}
     exact apply_mem_codomain hg1.1.1 hxT
 
 /-- Ambient space of canonical codes over `d ∈ ω₂^M`, having cardinality `≤ ℵ₁` under `GCHIn M`. -/
-def bucketDCodeSpace (M : Set ZFSet.{u}) [TransitiveModel M] (d : ZFSet.{u}) : ZFSet.{u} :=
+def leftSepBaseCodeSpace (M : Set ZFSet.{u}) [TransitiveModel M] (d : ZFSet.{u}) : ZFSet.{u} :=
   let S := ZFSet.prod (d ∪ aleph1In M) (zfNat.{u} 2)
   let CS := cntSubsetsIn M S
   let A := ZFSet.prod (ZFSet.prod S ZFSet.omega) CS
@@ -96,9 +96,9 @@ def bucketDCodeSpace (M : Set ZFSet.{u}) [TransitiveModel M] (d : ZFSet.{u}) : Z
     (ZFSet.prod (aleph1In M)
       (ZFSet.prod CA (ZFSet.prod CA (ZFSet.prod CS (ZFSet.prod (aleph1In M) ZFSet.omega)))))
 
-lemma bucketDCodeSpace_mem_and_size (hGCH : GCHIn M) {d : ZFSet.{u}}
+lemma leftSepBaseCodeSpace_mem_and_size (hGCH : GCHIn M) {d : ZFSet.{u}}
     (hd2 : d ∈ aleph2In M) :
-    bucketDCodeSpace M d ∈ M ∧ HasInjectionIn M (bucketDCodeSpace M d) (aleph1In M) := by
+    leftSepBaseCodeSpace M d ∈ M ∧ HasInjectionIn M (leftSepBaseCodeSpace M d) (aleph1In M) := by
   have hT := TransitiveModel.trans (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
@@ -144,7 +144,7 @@ lemma bucketDCodeSpace_mem_and_size (hGCH : GCHIn M) {d : ZFSet.{u}}
   have hCA1 : HasInjectionIn M CA (aleph1In M) := hCnt1 hAM hA1
   have hCdM : cntSubsetsIn M d ∈ M := cntSubsetsIn_mem hdM
   have hCd1 : HasInjectionIn M (cntSubsetsIn M d) (aleph1In M) := hCnt1 hdM hd1
-  unfold bucketDCodeSpace
+  unfold leftSepBaseCodeSpace
   dsimp only
   have hP1M := TransitiveModel.prod_mem h1M hW
   have hP2M := TransitiveModel.prod_mem hCSM hP1M
@@ -156,13 +156,13 @@ lemma bucketDCodeSpace_mem_and_size (hGCH : GCHIn M) {d : ZFSet.{u}}
       (hComb hCAM hP3M hCA1 (hComb hCAM hP2M hCA1
         (hComb hCSM hP1M hCS1 (hComb h1M hW (hasInjectionIn_refl h1M) hW1)))))⟩
 
-/-- Two `bucketDPoset M` conditions with distinguished points `(p, α)` and `(q, β)` are isomorphic
-over `d` (fixing `D ∩ d` pointwise, preserving `limitOrdsOmega2 M`, `B1`, `B2`, and sending
-`α ↦ β`). -/
-def BucketDIsomOver (M : Set ZFSet.{u}) [TransitiveModel M]
+/-- Two `leftSepBasePoset M` conditions with distinguished points `(p, α)` and `(q, β)` are
+isomorphic over `d` (fixing `D ∩ d` pointwise, preserving `limitOrdsOmega2 M`, `B1`, `B2`, and
+sending `α ↦ β`). -/
+def LeftSepBaseIsomOver (M : Set ZFSet.{u}) [TransitiveModel M]
     (d p α q β : ZFSet.{u}) : Prop :=
-  ∃ Dp Bp1 Bp2, p = ZFSet.pair Dp (ZFSet.pair Bp1 Bp2) ∧ IsBucketDCond M Dp Bp1 Bp2 ∧
-  ∃ Dq Bq1 Bq2, q = ZFSet.pair Dq (ZFSet.pair Bq1 Bq2) ∧ IsBucketDCond M Dq Bq1 Bq2 ∧
+  ∃ Dp Bp1 Bp2, p = ZFSet.pair Dp (ZFSet.pair Bp1 Bp2) ∧ IsLeftSepBaseCond M Dp Bp1 Bp2 ∧
+  ∃ Dq Bq1 Bq2, q = ZFSet.pair Dq (ZFSet.pair Bq1 Bq2) ∧ IsLeftSepBaseCond M Dq Bq1 Bq2 ∧
   ∃ φ ∈ M, IsBijection Dp Dq φ ∧
     (∀ r ∈ Dp, r ∈ d → r ∈ Dq ∧ apply φ r = r) ∧
     (∀ r ∈ Dq, r ∈ d → r ∈ Dp) ∧
@@ -173,11 +173,11 @@ def BucketDIsomOver (M : Set ZFSet.{u}) [TransitiveModel M]
       z ∈ apply Bp2 (ZFSet.pair x k) ↔ apply φ z ∈ apply Bq2 (ZFSet.pair (apply φ x) k)) ∧
     ZFSet.pair α β ∈ φ
 
-lemma bucketDIsomOver_refl {d p α : ZFSet.{u}}
-    (hp : p ∈ (bucketDPoset M).P)
+lemma leftSepBaseIsomOver_refl {d p α : ZFSet.{u}}
+    (hp : p ∈ (leftSepBasePoset M).P)
     (hα : ∃ D B1 B2, p = ZFSet.pair D (ZFSet.pair B1 B2) ∧ α ∈ D) :
-    BucketDIsomOver M d p α p α := by
-  obtain ⟨D, B1, B2, rfl, hCond⟩ := mem_bucketDPoset_P.mp hp
+    LeftSepBaseIsomOver M d p α p α := by
+  obtain ⟨D, B1, B2, rfl, hCond⟩ := mem_leftSepBasePoset_P.mp hp
   obtain ⟨D', B1', B2', hEq, hαD'⟩ := hα
   obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hEq
   obtain ⟨hDM, _, _⟩ := (mem_cntSubsetsIn aleph2In_mem).mp hCond.1
@@ -212,8 +212,8 @@ lemma bucketDIsomOver_refl {d p α : ZFSet.{u}}
     fun x hx k _ z hz => by rw [hidApp x hx, hidApp z hz],
     ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hαD', hαD'⟩, α, hαD', rfl⟩⟩
 
-lemma bucketDIsomOver_symm {d p α q β : ZFSet.{u}}
-    (h : BucketDIsomOver M d p α q β) : BucketDIsomOver M d q β p α := by
+lemma leftSepBaseIsomOver_symm {d p α q β : ZFSet.{u}}
+    (h : LeftSepBaseIsomOver M d p α q β) : LeftSepBaseIsomOver M d q β p α := by
   obtain ⟨Dp, Bp1, Bp2, rfl, hCP, Dq, Bq1, Bq2, rfl, hCQ, φ, hφM, hBij, hF1, hF2, hE, hB1, hB2,
     hαβ⟩ := h
   obtain ⟨hDpM, _, _⟩ := (mem_cntSubsetsIn aleph2In_mem).mp hCP.1
@@ -275,9 +275,9 @@ lemma bucketDIsomOver_symm {d p α q β : ZFSet.{u}}
       rw [hφψ y hy, hφψ w hw] at this; exact this.symm,
     (hψMem β hβQ α hαP).mpr hαβ⟩
 
-lemma bucketDIsomOver_trans {d p α q β r γ : ZFSet.{u}}
-    (h1 : BucketDIsomOver M d p α q β) (h2 : BucketDIsomOver M d q β r γ) :
-    BucketDIsomOver M d p α r γ := by
+lemma leftSepBaseIsomOver_trans {d p α q β r γ : ZFSet.{u}}
+    (h1 : LeftSepBaseIsomOver M d p α q β) (h2 : LeftSepBaseIsomOver M d q β r γ) :
+    LeftSepBaseIsomOver M d p α r γ := by
   obtain ⟨Dp, Bp1, Bp2, rfl, hCP, Dq, Bq1, Bq2, rfl, hCQ, φ1, hφ1M, hBij1, hF1a, hF1b, hE1, hB1a,
     hB2a, hαβ⟩ := h1
   obtain ⟨Dq', Bq1', Bq2', hEqQ, _, Dr, Br1, Br2, rfl, hCR, φ2, hφ2M, hBij2, hF2a, hF2b, hE2, hB1b,
@@ -358,13 +358,13 @@ lemma bucketDIsomOver_trans {d p α q β r γ : ZFSet.{u}}
           (apply_mem_codomain hBij1.1.1 hz)),
     ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hαP, hγR⟩, α, hαP, β, hβQ, γ, hγR, hαβ, hβγ, rfl⟩⟩
 
-lemma definable_bucketDIsomOver :
-    DefinablePred M (fun ρ => BucketDIsomOver M (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)) := by
+lemma definable_leftSepBaseIsomOver :
+    DefinablePred M (fun ρ => LeftSepBaseIsomOver M (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)) := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hCM : cntSubsetsIn M (aleph2In M) ∈ M := cntSubsetsIn_mem aleph2In_mem
-  have hBM : bucketDBaseSpace M ∈ M := bucketDBaseSpace_mem
+  have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
   have hEM : limitOrdsOmega2 M ∈ M := limitOrdsOmega2_mem
   have hL0 := definable2_isLeftSepBase (M := M) (TransitiveModel.empty_mem M)
   have hLE := definable2_isLeftSepBase (M := M) hEM
@@ -440,9 +440,9 @@ lemma definable_bucketDIsomOver :
         ((hL0.reindex (fun | 0 => 2 | 1 => 1 | n => n)).and
         ((hLE.reindex (fun | 0 => 2 | 1 => 0 | n => n)).and
         (DefinablePred.ex hBodyDef))))))))))))).of_iff fun ρ _ => ?_
-  simp only [Function.comp_apply, envCons_zero, envCons_succ, BucketDIsomOver]
+  simp only [Function.comp_apply, envCons_zero, envCons_succ, LeftSepBaseIsomOver]
   have hIffBody : ∀ {Dp Bp1 Bp2 Dq Bq1 Bq2 φ : ZFSet.{u}},
-      IsBucketDCond M Dp Bp1 Bp2 → IsBucketDCond M Dq Bq1 Bq2 →
+      IsLeftSepBaseCond M Dp Bp1 Bp2 → IsLeftSepBaseCond M Dq Bq1 Bq2 →
       ((((∀ pr ∈ φ, ∃ x ∈ Dp, ∃ y ∈ Dq, pr = ZFSet.pair x y) ∧
          (∀ x ∈ Dp, ∃ y ∈ Dq, ZFSet.pair x y ∈ φ ∧ ∀ y' ∈ Dq, ZFSet.pair x y' ∈ φ → y' = y) ∧
          (∀ x1 ∈ Dp, ∀ x2 ∈ Dp, ∀ y ∈ Dq, ZFSet.pair x1 y ∈ φ → ZFSet.pair x2 y ∈ φ → x1 = x2) ∧
@@ -543,27 +543,27 @@ lemma definable_bucketDIsomOver :
   constructor
   · rintro ⟨Dp, hDp, Bp1, hBp1, Bp2, hBp2, Dq, hDq, Bq1, hBq1, Bq2, hBq2,
       hpEq, hqEq, hL1, hL2, hL3, hL4, φ, hφM, hBody⟩
-    have hCP : IsBucketDCond M Dp Bp1 Bp2 := ⟨hDp, hT hBM hBp1, hT hBM hBp2, hL1, hL2⟩
-    have hCQ : IsBucketDCond M Dq Bq1 Bq2 := ⟨hDq, hT hBM hBq1, hT hBM hBq2, hL3, hL4⟩
+    have hCP : IsLeftSepBaseCond M Dp Bp1 Bp2 := ⟨hDp, hT hBM hBp1, hT hBM hBp2, hL1, hL2⟩
+    have hCQ : IsLeftSepBaseCond M Dq Bq1 Bq2 := ⟨hDq, hT hBM hBq1, hT hBM hBq2, hL3, hL4⟩
     exact ⟨Dp, Bp1, Bp2, hpEq, hCP, Dq, Bq1, Bq2, hqEq, hCQ, φ, hφM, (hIffBody hCP hCQ).mp hBody⟩
   · rintro ⟨Dp, Bp1, Bp2, hpEq, hCP, Dq, Bq1, Bq2, hqEq, hCQ, φ, hφM, hBody⟩
-    exact ⟨Dp, hCP.1, Bp1, mem_bucketDBaseSpace_of_isLeftSepBase hCP.1 hCP.2.1 hCP.2.2.2.1,
-      Bp2, mem_bucketDBaseSpace_of_isLeftSepBase hCP.1 hCP.2.2.1 hCP.2.2.2.2,
-      Dq, hCQ.1, Bq1, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
-      Bq2, mem_bucketDBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2,
+    exact ⟨Dp, hCP.1, Bp1, mem_leftSepBaseSpace_of_isLeftSepBase hCP.1 hCP.2.1 hCP.2.2.2.1,
+      Bp2, mem_leftSepBaseSpace_of_isLeftSepBase hCP.1 hCP.2.2.1 hCP.2.2.2.2,
+      Dq, hCQ.1, Bq1, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.1 hCQ.2.2.2.1,
+      Bq2, mem_leftSepBaseSpace_of_isLeftSepBase hCQ.1 hCQ.2.2.1 hCQ.2.2.2.2,
       hpEq, hqEq, hCP.2.2.2.1, hCP.2.2.2.2, hCQ.2.2.2.1, hCQ.2.2.2.2,
       φ, hφM, (hIffBody hCP hCQ).mpr hBody⟩
 
-/-- Canonical code relation `BucketDHasCode M d p α n c`: `c ∈ bucketDCodeSpace M d` is the unique
-order-collapsed code of `(p, α, n)` over `d` (with `p = (D, (B1, B2))` and `α ∈ D \ d`). -/
-def BucketDHasCode (M : Set ZFSet.{u}) [TransitiveModel M]
+/-- Canonical code relation `LeftSepBaseHasCode M d p α n c`: `c ∈ leftSepBaseCodeSpace M d` is the
+unique order-collapsed code of `(p, α, n)` over `d` (with `p = (D, (B1, B2))` and `α ∈ D \ d`). -/
+def LeftSepBaseHasCode (M : Set ZFSet.{u}) [TransitiveModel M]
     (d p α n c : ZFSet.{u}) : Prop :=
-  ∃ D B1 B2, p = ZFSet.pair D (ZFSet.pair B1 B2) ∧ IsBucketDCond M D B1 B2 ∧
+  ∃ D B1 B2, p = ZFSet.pair D (ZFSet.pair B1 B2) ∧ IsLeftSepBaseCond M D B1 B2 ∧
   α ∈ D ∧ α ∉ d ∧ n ∈ ZFSet.omega ∧
   ∃ R θ B1c B2c Ec αc,
     c = ZFSet.pair R (ZFSet.pair θ (ZFSet.pair B1c (ZFSet.pair B2c
       (ZFSet.pair Ec (ZFSet.pair αc n))))) ∧
-    c ∈ bucketDCodeSpace M d ∧
+    c ∈ leftSepBaseCodeSpace M d ∧
     R = D ∩ d ∧
     ∃ ψ ∈ M,
       let C := ZFSet.prod R {zfNat.{u} 0} ∪ ZFSet.prod θ {zfNat.{u} 1}

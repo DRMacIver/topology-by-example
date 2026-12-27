@@ -365,12 +365,12 @@ private theorem exists_level_inj_in_model {N : Set ZFSet.{u}} [TransitiveModel N
       ⟨rndOfFinBool_mem_binSeqs p.1, rndOfFinBool_mem_binSeqs p.2⟩,
       rndOfFinBool_mem_binSeqs (embed p)⟩
   let g := ZFSet.sep (fun z => ∃ p ∈ Dom, z = pairOf p) B
-  have hgFin : g ∈ b3FinSubsetsIn N B :=
-    finset_image_mem_b3FinSubsetsIn (M := N) hBM Dom pairOf hPairInB (fun z => by
+  have hgFin : g ∈ finSubsetsIn N B :=
+    finset_image_mem_finSubsetsIn (M := N) hBM Dom pairOf hPairInB (fun z => by
       simp only [g, ZFSet.mem_sep]
       exact ⟨fun ⟨_, p, hp, h⟩ => ⟨p, hp, h.symm⟩,
         fun ⟨p, hp, h⟩ => ⟨h ▸ hPairInB p hp, p, hp, h.symm⟩⟩)
-  have hgM : g ∈ N := TransitiveModel.trans (b3FinSubsetsIn_mem hBM) hgFin
+  have hgM : g ∈ N := TransitiveModel.trans (finSubsetsIn_mem hBM) hgFin
   refine ⟨g, hgM, ?_, ?_⟩
   · intro a ha f hfA
     obtain ⟨q, rfl⟩ := exists_rndOfFinBool ((mem_rndLevel (zfNat_mem_omega d)).mp ha)
@@ -1080,7 +1080,7 @@ theorem rnd_predense_exhaust_cyl {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- Ground-model container for finite partial injections `(3 × 2^{<ω}) ⇀ (4 × 2^{<ω})`. -/
 noncomputable def fsRndCylInjSet (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  b3FinSubsetsIn M (ZFSet.prod
+  finSubsetsIn M (ZFSet.prod
     (ZFSet.prod (zfNat.{u} 3) rndBinSeqs.{u})
     (ZFSet.prod (zfNat.{u} 4) rndBinSeqs.{u}))
 
@@ -1089,7 +1089,7 @@ theorem fsRndCylInjSet_mem : fsRndCylInjSet M ∈ M := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have h3M : zfNat.{u} 3 ∈ M := hTrans hW (zfNat_mem_omega 3)
   have h4M : zfNat.{u} 4 ∈ M := hTrans hW (zfNat_mem_omega 4)
-  exact b3FinSubsetsIn_mem (TransitiveModel.prod_mem
+  exact finSubsetsIn_mem (TransitiveModel.prod_mem
     (TransitiveModel.prod_mem h3M rndBinSeqs_mem)
     (TransitiveModel.prod_mem h4M rndBinSeqs_mem))
 
@@ -1657,7 +1657,7 @@ private theorem exists_cyl_inj_in_model {n L : ℕ} {s U : ZFSet.{u}}
       ⟨zfNat_mem_iff.mpr (embed p).1.isLt, rndOfFinBool_mem_binSeqs (embed p).2⟩⟩
   let f := ZFSet.sep (fun z => ∃ p ∈ Dom, z = pairOf p) Cont
   have hfM : f ∈ fsRndCylInjSet M :=
-    finset_image_mem_b3FinSubsetsIn hContM Dom pairOf hPairInC (fun z => by
+    finset_image_mem_finSubsetsIn hContM Dom pairOf hPairInC (fun z => by
       simp only [f, ZFSet.mem_sep]
       exact ⟨fun ⟨_, p, hp, h⟩ => ⟨p, hp, h.symm⟩,
         fun ⟨p, hp, h⟩ => ⟨h ▸ hPairInC p hp, p, hp, h.symm⟩⟩)

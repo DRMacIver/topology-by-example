@@ -112,7 +112,7 @@ theorem exists_tasks : ∃ p ∈ V, IsTasks V (finSets V) p := by
   have hT := prod_mem hW hF
   have hoW := isOrdinal_aleph1In (M := V)
   have hFi : HasInjectionIn V (finSets V) (aleph1In V) :=
-    b3_hasInjectionIn_finSubsetsIn hW hW hc hω (hasInjectionIn_refl hW)
+    hasInjectionIn_finSubsetsIn hW hW hc hω (hasInjectionIn_refl hW)
   obtain ⟨h, hh, hhf, hinj⟩ := hasInjectionIn_prod_of_bounds hW hc hω hW hF
     (hasInjectionIn_refl hW) hFi
   have hhn := isFunction_of_isFunc hhf

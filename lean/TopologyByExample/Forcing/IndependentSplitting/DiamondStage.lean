@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.IndependentSplitting.LimitStep
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Examples.NSVGammaNModel
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
@@ -123,7 +123,7 @@ theorem diamondIn_stage (hα : α ∈ aleph2In M.carrier) (hdia : DiamondIn M.ca
     DiamondIn (St hG (B.index_lt hα)) := by
   have hi := B.index_lt hα
   refine diamondIn_up (ground_subset hG hi) (aleph1_st hG hi) (fsDomain_mem (B.index_mem hi))
-    (b3_hasInjectionIn_fsDomain_aleph1 hα) (gs_mem hG hi) (fun p hp ↦ ((mem_gs hG hi).mp hp).2)
+    (hasInjectionIn_fsDomain_aleph1 hα) (gs_mem hG hi) (fun p hp ↦ ((mem_gs hG hi).mp hp).2)
       (fun C hC ↦ ?_) (fun C hC hCc ↦ exists_ground_club hG hi hC hCc) hdia
   obtain ⟨E, hE, h⟩ := exists_ground_table hG hi hC
   refine ⟨E, hE, fun η hη ↦ ((h ∅).mem_iff η hη).trans (exists_congr fun p ↦ and_congr_left

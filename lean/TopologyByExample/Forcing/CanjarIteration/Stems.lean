@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stage
 public import TopologyByExample.Forcing.Examples.DominatingNumberBase
-public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 
 /-!
 # Finite sets with a finite sequence
@@ -34,9 +34,9 @@ private theorem exists_stems : ∃ S L E r K : ZFSet.{u}, K ∈ N ∧ Stems N S 
     StemOrder S L E r rndBinSeqs K := by
   have hωN : ZFSet.omega.{u} ∈ N := omega_mem
   have hQ : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
-  let F := b3FinSubsetsIn N ZFSet.omega
-  have hF : F ∈ N := b3FinSubsetsIn_mem hωN
-  have hFm {a} : a ∈ F ↔ a ∈ N ∧ a ⊆ ZFSet.omega ∧ IsFiniteIn N a := mem_b3FinSubsetsIn hωN
+  let F := finSubsetsIn N ZFSet.omega
+  have hF : F ∈ N := finSubsetsIn_mem hωN
+  have hFm {a} : a ∈ F ↔ a ∈ N ∧ a ⊆ ZFSet.omega ∧ IsFiniteIn N a := mem_finSubsetsIn hωN
   let S := ZFSet.prod F rndBinSeqs
   have hS : S ∈ N := prod_mem hF hQ
   let L := ZFSet.sep (fun p ↦ ∃ a ∈ F, ∃ c ∈ rndBinSeqs, ∃ a' ∈ F, ∃ c' ∈ rndBinSeqs,
@@ -99,13 +99,13 @@ private theorem exists_stems : ∃ S L E r K : ZFSet.{u}, K ∈ N ∧ Stems N S 
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
   have hr : ZFSet.pair ∅ ∅ ∈ S := hSm.mpr ⟨h0, h0Q⟩
   have hcount : IsCountableIn N S := isCountableIn_prod hF hQ
-    (b3_hasInjectionIn_finSubsetsIn hωN hωN (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+    (hasInjectionIn_finSubsetsIn hωN hωN (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (hasInjectionIn_refl hωN)) isCountableIn_rndBinSeqs
   refine ⟨S, L, E, ZFSet.pair ∅ ∅, K, hKN, ⟨hS, hLN, hEN, hr, hcount, ?_, ?_⟩, ?_⟩
   · intro s hs t ht _
     obtain ⟨a, c, rfl⟩ := hS' s hs
     obtain ⟨a', c', rfl⟩ := hS' t ht
-    obtain ⟨b, hb, hbd⟩ := b3_finSubset_omega_bounded (hSm.mp ht).1
+    obtain ⟨b, hb, hbd⟩ := finSubset_omega_bounded (hSm.mp ht).1
     exact ⟨b, hb, fun k hk he ↦ hbd k ((hE hs ht hk).mp he).1⟩
   · intro s hs k hk
     obtain ⟨a, c, rfl⟩ := hS' s hs

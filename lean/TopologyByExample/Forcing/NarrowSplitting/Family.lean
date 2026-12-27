@@ -24,11 +24,11 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.Frame
+namespace TopologyByExample.Forcing.FSFrame
 
 open TransitiveModel _root_.TopologyByExample.Forcing.SplittingColumns
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}}
   (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
   {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
 
@@ -95,6 +95,6 @@ theorem small_splitting (hW : I.W = aleph1In M.carrier)
   obtain ⟨n, hn, hmn⟩ := hsplit.1.2 m hm
   exact ⟨n, (ZFSet.mem_inter.mp hn).2, hmn⟩
 
-end TopologyByExample.Forcing.Frame
+end TopologyByExample.Forcing.FSFrame
 
-assert_standard_axioms TopologyByExample.Forcing.Frame.small_splitting
+assert_standard_axioms TopologyByExample.Forcing.FSFrame.small_splitting

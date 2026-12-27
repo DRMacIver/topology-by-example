@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 import TopologyByExample.Forcing.CohenSymmetry.Finite
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
 # The equation `cov(𝒩) = 𝔠` after adding random reals
@@ -47,10 +47,10 @@ smaller numbers. -/
 theorem exists_hasInitialPairs (M : Set ZFSet.{u}) [TransitiveModel M] :
     ∃ K ∈ M, IsCountableIn M K ∧ HasInitialPairs K := by
   have hω := omega_mem (M := M)
-  refine ⟨ZFSet.prod ZFSet.omega (nsvFinSubsetsIn M ZFSet.omega),
-    prod_mem hω (nsvFinSubsetsIn_mem hω), isCountableIn_prod hω (nsvFinSubsetsIn_mem hω)
-      isCountableIn_omega (isCountableIn_nsvFinSubsetsIn hω isCountableIn_omega),
-    fun n hn s hs ↦ ZFSet.pair_mem_prod.mpr ⟨hn, (mem_nsvFinSubsetsIn hω).mpr ?_⟩⟩
+  refine ⟨ZFSet.prod ZFSet.omega (finSubsetsIn M ZFSet.omega),
+    prod_mem hω (finSubsetsIn_mem hω), isCountableIn_prod hω (finSubsetsIn_mem hω)
+      isCountableIn_omega (isCountableIn_finSubsetsIn hω isCountableIn_omega),
+    fun n hn s hs ↦ ZFSet.pair_mem_prod.mpr ⟨hn, (mem_finSubsetsIn hω).mpr ?_⟩⟩
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   have hsM : s ∈ M := mem_of_subset_zfNat hs
   refine ⟨hsM, fun i hi ↦ isOrdinal_omega.isTransitive _ hn (hs hi),
@@ -163,7 +163,7 @@ theorem randomPoset_cardinal_nullCoveringEqContinuumIn (M : CTM.{u}) {κ : ZFSet
           hc))
         (hasInjectionIn_card_prod_self hκ hcard hωκ))
   exact randomPoset_nullCoveringEqContinuumIn M hκ hωκ hcard hω1 hG
-    (b3_ch_ccc_powerset_omega_bound M P (randomPoset_hasCCC hκ hωκ) hκ hωκ hF hP hG)
+    (ch_ccc_powerset_omega_bound M P (randomPoset_hasCCC hκ hωκ) hκ hωκ hF hP hG)
 
 /-! ### The last step -/
 
@@ -187,7 +187,7 @@ theorem LastStep.avoidsSparseIn {W N : CTM.{u}} (h : LastStep W N) {K : ZFSet.{u
   | refl => exact hW
   | souslinTree hS hT hG =>
     refine key (subset_genericExtension _ hG.one_mem) fun D hD hDK hD1 ↦ ?_
-    exact ccc_exists_ground_cover W _ (b3SouslinTreePoset_hasCCC _ hS hT) hG hD
+    exact ccc_exists_ground_cover W _ (souslinTreePoset_hasCCC _ hS hT) hG hD
       (powersetIn_mem hK) (fun F hF ↦ (mem_powersetIn hK).mpr
         ⟨souslinTree_subset_mem W hS hT hG (trans hD hF) hK hKc (hDK F hF), hDK F hF⟩) hD1
   | collapse hG =>

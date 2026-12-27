@@ -42,10 +42,10 @@ variable {J v s F Z : ZFSet.{u}} {K : Set ZFSet.{u}}
 generic over a larger model in which the tree remains Souslin. -/
 theorem valid_of_larger {N : CTM.{u}} (E : Data M.carrier) (l : M.carrier ⊆ N.carrier)
     (hs : IsBinarySouslinTreeIn N.carrier E.T)
-    (h : ∀ K, ∀ hk : IsGeneric (b3SouslinTreePoset E.T (l E.tree) hs) K,
+    (h : ∀ K, ∀ hk : IsGeneric (souslinTreePoset E.T (l E.tree) hs) K,
       Tall (M.extend _ (restrict_generic l E.tree E.souslin hk)).carrier
         (E.domain K) (E.ideal K)) : E.Valid := by
-  have h0 := b2_empty_mem_souslinTree E.souslin
+  have h0 := empty_mem_souslinTree E.souslin
   intro H hh
   have h' := Through.all_branches (F := Tall) l E.tree E.souslin hs uniform
     (Through.name_mem E.tree aleph1In_mem E.points) (Through.name_mem E.tree pool_mem E.sets)
@@ -65,7 +65,7 @@ theorem tall_eq (he : V = W) (h : Tall V S J) : Tall W S J := by
 /-- Use one cone of correctness and the change of prefix to obtain
 a globally valid name agreeing with the original values. -/
 theorem reading (ht : T ∈ M.carrier) (hs : IsBinarySouslinTreeIn M.carrier T) (hm : Merging T)
-    (hh : IsGeneric (b3SouslinTreePoset T ht hs) H)
+    (hh : IsGeneric (souslinTreePoset T ht hs) H)
     (hS : S ∈ (M.extend _ hh).carrier) (hJ : J ∈ (M.extend _ hh).carrier)
     (h : Tall (M.extend _ hh).carrier S J) :
     ∃ E : Data M.carrier, E.T = T ∧ E.Valid ∧ E.domain H = S ∧ E.ideal H = J := by
@@ -74,7 +74,7 @@ theorem reading (ht : T ∈ M.carrier) (hs : IsBinarySouslinTreeIn M.carrier T) 
     (fun _ hi ↦ hsub ((h.2.1.1 _ ha).1 hi))
   obtain ⟨X, hx, rfl⟩ := labels hh aleph1In_mem hS hsub
   obtain ⟨Y, hy, rfl⟩ := labels hh pool_mem hJ hj
-  have h0 := b2_empty_mem_souslinTree hs
+  have h0 := empty_mem_souslinTree hs
   obtain ⟨v, hv, hcone⟩ := Through.cone (F := Tall) uniform
     (Through.name_mem ht aleph1In_mem hx) (Through.name_mem ht pool_mem hy)
     (Through.named h0) (Through.named h0) hh (by

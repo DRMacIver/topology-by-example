@@ -340,7 +340,7 @@ theorem exists_ctm_ch_diamond_clubGuessingStar_binarySouslinTree :
     ∃ M : CTM.{0}, Satisfies M.carrier chSentence ∧ Satisfies M.carrier diamondSentence ∧
       Satisfies M.carrier clubGuessingStarSentence ∧
       Satisfies M.carrier existsBinarySouslinTreeSentence := by
-  obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, hST, hC, _⟩ := exists_ctm_model1_L_profile.{0}
+  obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, hST, hC, _⟩ := exists_ctm_constructible_profile.{0}
   exact ⟨M, satisfies_chSentence_iff.mpr hCH, satisfies_diamondSentence_iff.mpr hD,
     satisfies_clubGuessingStarSentence_iff.mpr hC,
     satisfies_existsBinarySouslinTreeSentence_iff.mpr hST⟩
@@ -352,7 +352,7 @@ theorem exists_ctm_not_ch_not_diamond_not_clubGuessingStar_not_binarySouslinTree
       ¬ Satisfies M.carrier clubGuessingStarSentence ∧
       ¬ Satisfies M.carrier existsBinarySouslinTreeSentence := by
   obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, hST, hC, _⟩ :=
-    exists_ctm_model4_ma_aleph1_profile.{0}
+    exists_ctm_ma_aleph1_profile.{0}
   exact ⟨M, fun hs => hCH (satisfies_chSentence_iff.mp hs),
     fun hs => hD (satisfies_diamondSentence_iff.mp hs),
     fun hs => hC (satisfies_clubGuessingStarSentence_iff.mp hs),
@@ -364,7 +364,7 @@ theorem exists_ctm_continuumEqAleph2_not_diamond_binarySouslinTree :
     ∃ M : CTM.{0}, Satisfies M.carrier continuumEqAleph2Sentence ∧
       ¬ Satisfies M.carrier diamondSentence ∧
       Satisfies M.carrier existsBinarySouslinTreeSentence := by
-  obtain ⟨M, -, hC2, _, _, _, _, _, _, _, hD, hST⟩ := exists_ctm_model2_cohen_aleph2_profile.{0}
+  obtain ⟨M, -, hC2, _, _, _, _, _, _, _, hD, hST⟩ := exists_ctm_cohen_aleph2_profile.{0}
   exact ⟨M, satisfies_continuumEqAleph2Sentence_iff.mpr hC2,
     fun hs => hD (satisfies_diamondSentence_iff.mp hs),
     satisfies_existsBinarySouslinTreeSentence_iff.mpr hST⟩

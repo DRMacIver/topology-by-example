@@ -44,13 +44,8 @@ theorem FSBook.stage_ch (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrie
     (hCH : CHIn M.carrier) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (FSBook.before M hb hbf hα) K) :
     aleph1In (M.extend _ hK).carrier = aleph1In M.carrier ∧ CHIn (M.extend _ hK).carrier := by
-  have hccc := fsIter_hasCCC M hb hbf α (ZFSet.mem_insert_of_mem _ hα)
-  have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier := ccc_aleph1In_eq M _ hccc hK
-  have := b3_ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
-    (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (b3_hasInjectionIn_fsDomain_aleph1 hα) hK
-  refine ⟨h1, ?_⟩
-  change HasInjectionIn _ (powersetIn _ ZFSet.omega) (aleph1In _)
-  rwa [h1]
+  exact ⟨ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf α (ZFSet.mem_insert_of_mem _ hα)) hK,
+    fsIter_chIn M hb hbf hα hCH hK⟩
 
 namespace Book
 
@@ -266,7 +261,7 @@ theorem exists_ruled_book {L : Rule M} (h : IsRule L) {raw : ZFSet.{u}} (hr : ra
       ((Delta0Pred.pair_mem_const trans nonempty hr 1 0).toDefinable.and hP)).of_iff
         fun _ _ ↦ Iff.rfl
   obtain ⟨C, hC, hu, hs⟩ := FSBook.exists_choice fsNicePreorders_mem FSBook.empty_nice hGood
-  obtain ⟨f, hf, hff, hfC⟩ := b3_exists_dynamic_fsBook hC hu
+  obtain ⟨f, hf, hff, hfC⟩ := exists_dynamic_fsBook hC hu
   have hri := isFunction_of_isFunc hrf
   refine ⟨⟨f, hf, hff⟩, fun α hα ⟨F, hF, h⟩ ↦ ?_⟩
   have hF₀ := apply_mem_codomain hrf hα

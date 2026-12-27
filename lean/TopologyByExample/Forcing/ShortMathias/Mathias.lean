@@ -51,12 +51,12 @@ theorem exists_stage (hO : O ∈ N) (hwO : ZFSet.omega ⊆ O)
     obtain ⟨ha, hs, ha'⟩ := hb.mp ha
     obtain ⟨hb', -, hb''⟩ := hb.mp hb'
     exact hb.mpr ⟨inter_mem ha hb', fun _ h ↦ hs (ZFSet.mem_inter.mp h).1, hu.inter _ ha' _ hb''⟩
-  let F := b3FinSubsetsIn N ZFSet.omega
-  have hF : F ∈ N := b3FinSubsetsIn_mem hw
-  have hf {s} : s ∈ F ↔ s ∈ N ∧ s ⊆ ZFSet.omega ∧ IsFiniteIn N s := mem_b3FinSubsetsIn hw
+  let F := finSubsetsIn N ZFSet.omega
+  have hF : F ∈ N := finSubsetsIn_mem hw
+  have hf {s} : s ∈ F ↔ s ∈ N ∧ s ⊆ ZFSet.omega ∧ IsFiniteIn N s := mem_finSubsetsIn hw
   have hF0 : ∅ ∈ F := hf.mpr ⟨empty_mem N, ZFSet.empty_subset _, isFiniteIn_empty⟩
   have hc : IsCountableIn N F :=
-    b3_hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+    hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (hasInjectionIn_refl hw)
   have hFB := prod_mem hF hB
   have hi := hasInjectionIn_trans hFB (prod_mem hO hO) hO (hasInjectionIn_prod_map hF hB hO hO
@@ -170,7 +170,7 @@ theorem exists_stage (hO : O ∈ N) (hwO : ZFSet.omega ⊆ O)
         fun y hy hn ↦ ?_⟩, x, hx, hnx, (e h2 hx).mpr (ZFSet.mem_insert _ _)⟩
       exact (ZFSet.mem_insert_iff.mp hy).elim (fun h ↦ h.symm ▸ hxa) fun h ↦ (hn h).elim
     · obtain ⟨s, hs, a, ha, h1⟩ := get hξ
-      obtain ⟨k, hk, hsk⟩ := b3_finSubset_omega_bounded hs
+      obtain ⟨k, hk, hsk⟩ := finSubset_omega_bounded hs
       have aux {b} (h : b ∈ B) : ∃ η ∈ O, ZFSet.pair η ξ ∈ R ∧
           ∀ ζ ∈ O, ZFSet.pair ζ η ∈ R → ∀ x ∈ ZFSet.omega, k ∈ x →
             ZFSet.pair ζ x ∈ E → x ∈ b := by

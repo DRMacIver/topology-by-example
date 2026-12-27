@@ -54,7 +54,7 @@ def Blocks (W A t J : ZFSet.{u}) :=
 
 /-- The node has a finite obstruction. -/
 def Negative (W H A t : ZFSet.{u}) :=
-  ∃ J ∈ b3FinSubsetsIn V H, D.Blocks W A t J
+  ∃ J ∈ finSubsetsIn V H, D.Blocks W A t J
 
 /-- The node and its successors all lack obstructions. -/
 def Positive (W H A t : ZFSet.{u}) :=
@@ -73,17 +73,17 @@ theorem positive_up (ht : D.Positive W H A t) (hts : t ⊆ s) : D.Positive W H A
 theorem positive_def (hw : W ∈ V) (hh : H ∈ V) : Definable2 V (D.Positive W H) := by
   have ht := D.tree
   have hy : D.tuples W ∈ V := funsIn_mem hw D.names
-  have hf := b3FinSubsetsIn_mem hh
+  have hf := finSubsetsIn_mem hh
   unfold Positive Negative Blocks Passes
   zfdef [D.reached_def hw]
 
 /-- A countable level and one obstruction on each negative cone of that level. -/
 theorem classify (hw : W ∈ V) (hh : H ∈ V) (ha : A ∈ V) :
-    ∃ δ ∈ aleph1In V, ∃ f ∈ V, ZFSet.IsFunc (level D.T δ) (b3FinSubsetsIn V H) f ∧
+    ∃ δ ∈ aleph1In V, ∃ f ∈ V, ZFSet.IsFunc (level D.T δ) (finSubsetsIn V H) f ∧
       ∀ t ∈ level D.T δ, D.Positive W H A t ∨ D.Blocks W A t (apply f t) := by
   have ht := D.tree
   have hy : D.tuples W ∈ V := funsIn_mem hw D.names
-  have hf := b3FinSubsetsIn_mem hh
+  have hf := finSubsetsIn_mem hh
   have hd : Definable1 V (fun t ↦ D.Positive W H A t ∨ D.Negative W H A t) := by
     unfold Negative Blocks Passes
     zfdef [D.reached_def hw, D.positive_def hw hh]

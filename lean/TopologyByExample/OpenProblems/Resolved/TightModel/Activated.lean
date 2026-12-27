@@ -70,8 +70,8 @@ theorem delivers (hψ : Interprets.{u} ψ Effect) (hφ : Interprets.{u} φ (Acti
     (hm : Marked (d₀.argument t G α) T)
     (hav : Available (stage hg ha) ψ (d₀.argument t G α))
     {ht' : T ∈ (M.extend _ hg).carrier} {hs' : IsBinarySouslinTreeIn (M.extend _ hg).carrier T}
-    (hh : IsGeneric (b3SouslinTreePoset T ht' hs') H) :
-    Effect ((M.extend _ hg).extend _ hh).carrier (genericSet (b3SouslinTreePoset T ht' hs') H)
+    (hh : IsGeneric (souslinTreePoset T ht' hs') H) :
+    Effect ((M.extend _ hg).extend _ hh).carrier (genericSet (souslinTreePoset T ht' hs') H)
       (d₀.argument t G α) := by
   have hs := isLimitOrdinal_aleph2In.2.2 α ha
   have hx := stage_mono hg ha hs (fun _ h ↦ ZFSet.mem_insert_of_mem _ h)

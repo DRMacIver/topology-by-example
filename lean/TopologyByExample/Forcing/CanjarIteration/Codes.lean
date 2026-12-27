@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Cardinals.Countable
 public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Poset.Generic
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Generic
 
 /-!
 # Codes for relations on the natural numbers, and increasing families
@@ -123,7 +123,7 @@ theorem IsCode.exists_avoid {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : IsCode P 
   have hE : E ∈ M := by
     refine sep_mem' hP ?_
     zfdef
-  obtain ⟨r, hr, hrp, hav'⟩ := b3_exists_cond_avoiding_of_generic P hG hp hE fun r hr hrG ↦ by
+  obtain ⟨r, hr, hrp, hav'⟩ := exists_cond_avoiding_of_generic P hG hp hE fun r hr hrG ↦ by
     obtain ⟨hrP, n, -, v, -, hZ, q, hq, hjq, hle⟩ := ZFSet.mem_sep.mp hr
     exact hav n v hZ q (hG.upward hrG hq hle) hjq
   refine ⟨r, hr, hrp, fun n v hZ q hjq ⟨s, hs, hsr, hsq⟩ ↦ ?_⟩
@@ -146,7 +146,7 @@ theorem IsCode.exists_forces_total {P : ForcingPoset M} {Γ : ZFSet.{u}} (h : Is
   have hE : E ∈ M := by
     refine sep_mem' hP ?_
     zfdef
-  obtain ⟨p, hp, -, hav⟩ := b3_exists_cond_avoiding_of_generic P hG hG.one_mem hE
+  obtain ⟨p, hp, -, hav⟩ := exists_cond_avoiding_of_generic P hG hG.one_mem hE
     fun r hr hrG ↦ by
       obtain ⟨-, n, hn, hno⟩ := ZFSet.mem_sep.mp hr
       obtain ⟨v, hv, q, hq, hjq⟩ := ho n hn

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Iteration.Iterand.Guarded
+public import TopologyByExample.Forcing.Poset.OnePoint
 public import TopologyByExample.Forcing.Iteration.Iterand.Uniform
 public import TopologyByExample.Forcing.TreePoset.Definable
 public import TopologyByExample.Forcing.TreePoset.Stage

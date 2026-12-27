@@ -141,11 +141,11 @@ theorem IsColourPair.not_martinAxiomAleph1In {D : Bool → ZFSet.{u}} (h : IsCol
 theorem colourConditions_eq {M : Set ZFSet.{u}} [TransitiveModel M] (hMN : M ⊆ N)
     (hX : X ∈ M) : colourConditions N X D = colourConditions M X D := by
   have hP := prod_mem hX (omega_mem (M := M))
-  have h : b3FinSubsetsIn N (ZFSet.prod X ZFSet.omega) =
-      b3FinSubsetsIn M (ZFSet.prod X ZFSet.omega) := ZFSet.ext fun p ↦
+  have h : finSubsetsIn N (ZFSet.prod X ZFSet.omega) =
+      finSubsetsIn M (ZFSet.prod X ZFSet.omega) := ZFSet.ext fun p ↦
     ⟨fun h ↦ IndependentSplitting.fin_of_subset hP (finite_of_mem_fin (hMN hP) h)
-      ((mem_b3FinSubsetsIn (hMN hP)).mp h).2.1, fun h ↦ IndependentSplitting.fin_of_subset (hMN hP)
-        (finite_of_mem_fin hP h) ((mem_b3FinSubsetsIn hP).mp h).2.1⟩
+      ((mem_finSubsetsIn (hMN hP)).mp h).2.1, fun h ↦ IndependentSplitting.fin_of_subset (hMN hP)
+        (finite_of_mem_fin hP h) ((mem_finSubsetsIn hP).mp h).2.1⟩
   unfold colourConditions
   rw [h]
 

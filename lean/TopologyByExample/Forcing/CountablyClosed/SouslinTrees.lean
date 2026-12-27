@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.CountablyClosed.Basic
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.Preservation.CountablyClosed
 public import TopologyByExample.Forcing.Preservation.NiceNames
+public import TopologyByExample.Forcing.Souslin.Poset
 
 /-!
 # Countably closed forcing keeps Souslin trees
@@ -35,7 +36,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-! ### Preservation of Normal Binary Souslin Trees under Countably Closed Forcing -/
 
-theorem b2_definable2_forcesCheckMem (poset : ForcingPoset M) {τ : ZFSet.{u}}
+theorem definable2_forcesCheckMem (poset : ForcingPoset M) {τ : ZFSet.{u}}
     (hτM : τ ∈ M) :
     Definable2 M (fun q y => ForcesMem poset q (check poset.one y) τ) := by
   have hCk := definable2_check (M := M) poset.one_mem
@@ -52,113 +53,7 @@ theorem b2_definable2_forcesCheckMem (poset : ForcingPoset M) {τ : ZFSet.{u}}
     ⟨fun ⟨_, _, hEq, hF⟩ => by dsimp only at hEq hF ⊢; rw [← hEq]; exact hF,
      fun hF => ⟨_, check_mem poset.one_mem (hρ 1), rfl, hF⟩⟩
 
-theorem b2_empty_mem_souslinTree {T : ZFSet.{u}} (hT : IsBinarySouslinTreeIn M T) :
-    (∅ : ZFSet.{u}) ∈ T := by
-  have hex : ∃ t, t ∈ T := by
-    by_contra hno; push Not at hno
-    apply hT.2.1; ext z; simp only [hno z, ZFSet.notMem_empty]
-  obtain ⟨t, htT⟩ := hex
-  obtain ⟨α, hα1, htF⟩ := hT.1 t htT
-  by_cases hα0 : α = ∅
-  · subst hα0
-    have ht0 : t = ∅ := by
-      ext z; simp only [ZFSet.notMem_empty, iff_false]
-      intro hz
-      obtain ⟨γ, hγ, _, _, _⟩ := ZFSet.mem_prod.mp (htF.1 hz)
-      exact ZFSet.notMem_empty γ hγ
-    exact ht0 ▸ htT
-  · have h0α : (∅ : ZFSet.{u}) ∈ α := by
-      rcases ZFSet.IsOrdinal.mem_trichotomous ZFSet.isOrdinal_empty
-        (isOrdinal_aleph1In.mem hα1) with h | h | h
-      · exact h
-      · exact (hα0 h.symm).elim
-      · exact (ZFSet.notMem_empty _ h).elim
-    have h0Dom : (∅ : ZFSet.{u}) ∈ dom t := by rw [dom_eq_of_isFunc htF]; exact h0α
-    have hInit := hT.2.2.1 t htT ∅ h0Dom
-    have hEq0 : ZFSet.sep (fun p => ∃ γ ∈ (∅ : ZFSet.{u}), ∃ b ∈ zfNat.{u} 2,
-        p = ZFSet.pair γ b) t = ∅ := by
-      ext z; simp only [ZFSet.mem_sep, ZFSet.notMem_empty, iff_false]
-      rintro ⟨_, _, hγ, _⟩; exact hγ
-    exact hEq0 ▸ hInit
-
-/-- Reversed-inclusion forcing poset on a normal binary Souslin tree `T ∈ M` (top element `∅`). -/
-private def b2TreePoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet.{u}}
-    (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T) : ForcingPoset M where
-  P := T
-  le := ZFSet.sep (fun pr => ∃ s ∈ T, ∃ t ∈ T, pr = ZFSet.pair s t ∧ t ⊆ s) (ZFSet.prod T T)
-  one := ∅
-  P_mem := hTM
-  le_mem := by
-    have hTrans := TransitiveModel.trans (M := M)
-    have hNe := TransitiveModel.nonempty (M := M)
-    have hP : Definable1 M (fun pr => ∃ s ∈ T, ∃ t ∈ T, pr = ZFSet.pair s t ∧ t ⊆ s) :=
-      (Delta0Pred.bex_const hTrans hTM (Delta0Pred.bex_const hTrans hTM
-        ((Delta0Pred.isPair hTrans hNe 1 0 2).and
-          (Delta0Pred.subset hTrans hNe 0 1)))).toDefinable
-    exact TransitiveModel.sep_mem_of_definable hP (TransitiveModel.prod_mem hTM hTM)
-  one_mem := TransitiveModel.empty_mem M
-  one_mem_P := b2_empty_mem_souslinTree hT
-  le_subset := ZFSet.sep_subset
-  le_refl := fun p hp =>
-    ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, hp⟩, p, hp, p, hp, rfl, fun _ h => h⟩
-  le_trans := fun p q r hpq hqr => by
-    obtain ⟨_, p', hp', q', _, h1, hSub1⟩ := ZFSet.mem_sep.mp hpq
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
-    obtain ⟨_, q'', _, r', hr', h2, hSub2⟩ := ZFSet.mem_sep.mp hqr
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
-    exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp', hr'⟩, p, hp', r, hr', rfl,
-      fun x hx => hSub1 (hSub2 hx)⟩
-  le_one := fun p hp => ZFSet.mem_sep.mpr
-    ⟨ZFSet.pair_mem_prod.mpr ⟨hp, b2_empty_mem_souslinTree hT⟩,
-      p, hp, ∅, b2_empty_mem_souslinTree hT, rfl, ZFSet.empty_subset p⟩
-
-private theorem b2TreePoset_le_iff {T : ZFSet.{u}} (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T)
-    {s t : ZFSet.{u}} :
-    (b2TreePoset M hTM hT).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s := by
-  change ZFSet.pair s t ∈ (b2TreePoset M hTM hT).le ↔ _
-  dsimp only [b2TreePoset]; rw [ZFSet.mem_sep, ZFSet.pair_mem_prod]
-  constructor
-  · rintro ⟨⟨hs, ht⟩, s', _, t', _, hEq, hSub⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq; exact ⟨hs, ht, hSub⟩
-  · rintro ⟨hs, ht, hSub⟩; exact ⟨⟨hs, ht⟩, s, hs, t, ht, rfl, hSub⟩
-
-private theorem b2TreePoset_compat_iff {T : ZFSet.{u}} (hTM : T ∈ M)
-    (hT : IsBinarySouslinTreeIn M T) {s t : ZFSet.{u}} (hs : s ∈ T) (ht : t ∈ T) :
-    (b2TreePoset M hTM hT).Compat s t ↔ s ⊆ t ∨ t ⊆ s := by
-  constructor
-  · rintro ⟨r, hrT, hrs, hrt⟩
-    have hsr : s ⊆ r := ((b2TreePoset_le_iff hTM hT).mp hrs).2.2
-    have htr : t ⊆ r := ((b2TreePoset_le_iff hTM hT).mp hrt).2.2
-    obtain ⟨α, hα1, hsF⟩ := hT.1 s hs
-    obtain ⟨β, hβ1, htF⟩ := hT.1 t ht
-    obtain ⟨_, _, hrF⟩ := hT.1 r hrT
-    have hFnR := isFunction_of_isFunc hrF
-    rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In.mem hα1)
-        (isOrdinal_aleph1In.mem hβ1) with hlt | rfl | hgt
-    · left; intro z hz
-      obtain ⟨γ, hγα, b, _, rfl⟩ := ZFSet.mem_prod.mp (hsF.1 hz)
-      have hγβ := (isOrdinal_aleph1In.mem hβ1).isTransitive _ hlt hγα
-      obtain ⟨b', hγb', _⟩ := htF.2 γ hγβ
-      have hbEq : b = b' := hFnR.2 γ b b' (hsr hz) (htr hγb')
-      exact hbEq ▸ hγb'
-    · left; intro z hz
-      obtain ⟨γ, hγα, b, _, rfl⟩ := ZFSet.mem_prod.mp (hsF.1 hz)
-      obtain ⟨b', hγb', _⟩ := htF.2 γ hγα
-      have hbEq : b = b' := hFnR.2 γ b b' (hsr hz) (htr hγb')
-      exact hbEq ▸ hγb'
-    · right; intro z hz
-      obtain ⟨γ, hγβ, b, _, rfl⟩ := ZFSet.mem_prod.mp (htF.1 hz)
-      have hγα := (isOrdinal_aleph1In.mem hα1).isTransitive _ hgt hγβ
-      obtain ⟨b', hγb', _⟩ := hsF.2 γ hγα
-      have hbEq : b = b' := hFnR.2 γ b b' (htr hz) (hsr hγb')
-      exact hbEq ▸ hγb'
-  · rintro (h | h)
-    · exact ⟨t, ht, (b2TreePoset_le_iff hTM hT).mpr ⟨ht, hs, h⟩,
-        (b2TreePoset_le_iff hTM hT).mpr ⟨ht, ht, fun _ x => x⟩⟩
-    · exact ⟨s, hs, (b2TreePoset_le_iff hTM hT).mpr ⟨hs, hs, fun _ x => x⟩,
-        (b2TreePoset_le_iff hTM hT).mpr ⟨hs, ht, h⟩⟩
-
-private theorem b2_souslin_level_and_below {T α : ZFSet.{u}} (hTM : T ∈ M)
+private theorem souslin_level_and_below {T α : ZFSet.{u}} (hTM : T ∈ M)
     (hT : IsBinarySouslinTreeIn M T) (hα1 : α ∈ aleph1In M) :
     let L := ZFSet.sep (fun t => dom t = α) T
     let B := ZFSet.sep (fun t => dom t ∈ α) T
@@ -177,7 +72,7 @@ private theorem b2_souslin_level_and_below {T α : ZFSet.{u}} (hTM : T ∈ M)
     exact TransitiveModel.sep_mem_of_definable (hP.of_iff fun ρ _ =>
       ⟨fun ⟨d, hd, hEq⟩ => hEq ▸ hd, fun h => ⟨dom (ρ 0), h, rfl⟩⟩) hTM
   have hLNe : ∃ t, t ∈ L := by
-    have h0T : (∅ : ZFSet.{u}) ∈ T := b2_empty_mem_souslinTree hT
+    have h0T : (∅ : ZFSet.{u}) ∈ T := empty_mem_souslinTree hT
     have hdom0 : dom (∅ : ZFSet.{u}) ⊆ α := fun z hz => by
       obtain ⟨y, hy⟩ := mem_dom.mp hz; exact (ZFSet.notMem_empty _ hy).elim
     obtain ⟨s, hsT, hsDom, _⟩ := hT.2.2.2.2.1 ∅ h0T α hα1 hdom0
@@ -267,7 +162,7 @@ private theorem b2_souslin_level_and_below {T α : ZFSet.{u}} (hTM : T ∈ M)
     exact isCountableIn_of_subset hBM (TransitiveModel.sUnion_mem (ran_mem hFM)) hBSub hUCnt
   exact ⟨hLM, hLNe, hLCnt, hBM, hBCnt⟩
 
-private theorem b2_souslin_closure_step_cnt (poset : ForcingPoset M)
+private theorem souslin_closure_step_cnt (poset : ForcingPoset M)
     {T p₀ S Y : ZFSet.{u}} (hTM : T ∈ M)
     {IsBestAnti : ZFSet.{u} → ZFSet.{u} → Prop}
     {IsBestNext : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
@@ -417,7 +312,7 @@ private theorem b2_souslin_closure_step_cnt (poset : ForcingPoset M)
     rcases ZFSet.mem_pair.mp hZ with rfl | rfl <;> assumption
   exact ⟨isCountableIn_of_subset hYM hSU hYSubU hSUCnt, hYLe⟩
 
-private theorem b2_souslin_countable_closure (poset : ForcingPoset M)
+private theorem souslin_countable_closure (poset : ForcingPoset M)
     {T p₀ p : ZFSet.{u}} (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T)
     (hpP : p ∈ poset.P) (hpp₀ : poset.Le p p₀)
     {IsBestAnti : ZFSet.{u} → ZFSet.{u} → Prop}
@@ -493,7 +388,7 @@ private theorem b2_souslin_countable_closure (poset : ForcingPoset M)
             (TransitiveModel.empty_mem M) isFiniteIn_empty),
         fun r hr => (ZFSet.mem_singleton.mp hr) ▸ hpp₀⟩
     | succ n ih =>
-      exact b2_souslin_closure_step_cnt poset hTM hAntiDef hNextDef hAntiSpec hNextSpec
+      exact souslin_closure_step_cnt poset hTM hAntiDef hNextDef hAntiSpec hNextSpec
         (apply_mem_codomain hRSeqFunc (zfNat_mem_omega n)) ih.1 ih.2
         (apply_mem_codomain hRSeqFunc (zfNat_mem_omega (n + 1))) (hRSeqStep n)
   let R := ZFSet.sUnion (ran RSeq)
@@ -606,7 +501,7 @@ private theorem b2_souslin_countable_closure (poset : ForcingPoset M)
   obtain ⟨γ, hγ1, hsF⟩ := hT.1 s (((TransitiveModel.mem_powersetIn hTM).mp hAP).2 hsA)
   exact hαBound (dom s) (ZFSet.mem_sep.mpr ⟨(dom_eq_of_isFunc hsF) ▸ hγ1, s, hsN, rfl⟩)
 
-private theorem b2_souslin_chain_bound (poset : ForcingPoset M)
+private theorem souslin_chain_bound (poset : ForcingPoset M)
     (hClosed : IsCountablyClosedIn M poset) {T τ R p α : ZFSet.{u}}
     (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T)
     (hRM : R ∈ M) (hRSub : R ⊆ poset.P) (hpR : p ∈ R) (hα1 : α ∈ aleph1In M)
@@ -627,7 +522,7 @@ private theorem b2_souslin_chain_bound (poset : ForcingPoset M)
   have hNe := TransitiveModel.nonempty (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hPT := TransitiveModel.powersetIn_mem hTM
-  obtain ⟨hLM, ⟨t₀, ht₀L⟩, hLCnt, _, _⟩ := b2_souslin_level_and_below hTM hT hα1
+  obtain ⟨hLM, ⟨t₀, ht₀L⟩, hLCnt, _, _⟩ := souslin_level_and_below hTM hT hα1
   let L := ZFSet.sep (fun t => dom t = α) T
   obtain ⟨enum, hEnumFuns, hEnumRan⟩ :=
     exists_funsIn_ran_eq_of_isCountableIn hLM hLM (fun _ h => h) hLCnt ht₀L
@@ -692,7 +587,7 @@ private theorem b2_souslin_chain_bound (poset : ForcingPoset M)
 which is forced into the set named by `τ`. Then every `p ≤ p₀` has an extension `q` for which there
 is a level `α ∈ ω₁` such that every node of level `α` extends some `y` which `q` forces into this
 set. -/
-private theorem b2_countablyClosed_souslin_dense_step (poset : ForcingPoset M)
+private theorem countablyClosed_souslin_dense_step (poset : ForcingPoset M)
     (hClosed : IsCountablyClosedIn M poset) {T τ p₀ p : ZFSet.{u}}
     (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T) (hτM : τ ∈ M)
     (hpP : p ∈ poset.P) (hpp₀ : poset.Le p p₀)
@@ -705,7 +600,7 @@ private theorem b2_countablyClosed_souslin_dense_step (poset : ForcingPoset M)
   have hNe := TransitiveModel.nonempty (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hPT := TransitiveModel.powersetIn_mem hTM
-  have hFM := b2_definable2_forcesCheckMem poset hτM
+  have hFM := definable2_forcesCheckMem poset hτM
   obtain ⟨γP, hγPM, hγPOrd, eP, hePM, hePBij⟩ := exists_hasBijectionIn_ordinal poset.P_mem
   obtain ⟨γPT, hγPTM, hγPTOrd, ePT, hePTM, hePTBij⟩ := exists_hasBijectionIn_ordinal hPT
   -- Define canonical definable selectors `IsBestAnti` and `IsBestNext`.
@@ -796,25 +691,25 @@ private theorem b2_countablyClosed_souslin_dense_step (poset : ForcingPoset M)
             simp only [Function.comp_apply, envCons_zero, envCons_succ]
       exact TransitiveModel.sep_mem_of_definable hD hTM
     obtain ⟨A₁, hA₁Ant, hA₁Sub, hA₁Max⟩ :=
-      exists_max_antichain_in_subset (b2TreePoset M hTM hT) hErM ZFSet.sep_subset
-    obtain ⟨hA₁M, hA₁Anti⟩ := (mem_antichainsIn (b2TreePoset M hTM hT)).mp hA₁Ant
+      exists_max_antichain_in_subset (souslinTreePoset T hTM hT) hErM ZFSet.sep_subset
+    obtain ⟨hA₁M, hA₁Anti⟩ := (mem_antichainsIn (souslinTreePoset T hTM hT)).mp hA₁Ant
     have hA₁Good : GoodAnti r A₁ := by
       refine ⟨(TransitiveModel.mem_powersetIn hTM).mpr
           ⟨hA₁M, fun s hs => ZFSet.sep_subset (hA₁Sub hs)⟩,
         fun s hs => (ZFSet.mem_sep.mp (hA₁Sub hs)).2,
         fun s hs t ht hne hst => hA₁Anti.2 s hs t ht hne
-          ((b2TreePoset_compat_iff hTM hT (ZFSet.sep_subset (hA₁Sub hs))
+          ((souslinTreePoset_compat_iff hTM hT (ZFSet.sep_subset (hA₁Sub hs))
             (ZFSet.sep_subset (hA₁Sub ht))).mpr (Or.inl hst)),
         fun x hxT => ?_⟩
       obtain ⟨s, hsT, hxs, r', hr'P, hr'r, y, hyT, hys, hr'F⟩ := hDenseE r hrP hrp₀ x hxT
       have hsEr : s ∈ Er := ZFSet.mem_sep.mpr ⟨hsT, r', hr'P, hr'P, hr'r, y, hyT, hys, hr'F⟩
       obtain ⟨a, haA₁, hComp⟩ := hA₁Max s hsEr
       have haT := ZFSet.sep_subset (hA₁Sub haA₁)
-      rcases (b2TreePoset_compat_iff hTM hT hsT haT).mp hComp with hsa | has
+      rcases (souslinTreePoset_compat_iff hTM hT hsT haT).mp hComp with hsa | has
       · exact ⟨a, haA₁, Or.inl (fun z hz => hsa (hxs hz))⟩
-      · exact ⟨a, haA₁, (b2TreePoset_compat_iff hTM hT hxT haT).mp
-          ⟨s, hsT, (b2TreePoset_le_iff hTM hT).mpr ⟨hsT, hxT, hxs⟩,
-            (b2TreePoset_le_iff hTM hT).mpr ⟨hsT, haT, has⟩⟩⟩
+      · exact ⟨a, haA₁, (souslinTreePoset_compat_iff hTM hT hxT haT).mp
+          ⟨s, hsT, (souslinTreePoset_le_iff hTM hT).mpr ⟨hsT, hxT, hxs⟩,
+            (souslinTreePoset_le_iff hTM hT).mpr ⟨hsT, haT, has⟩⟩⟩
     let S : Set Ordinal.{u} :=
       { γ | ∃ ξ ∈ γPT, γ = ξ.rank ∧ ∃ A ∈ TransitiveModel.powersetIn M T,
           ZFSet.pair ξ A ∈ ePT ∧ GoodAnti r A }
@@ -839,8 +734,8 @@ private theorem b2_countablyClosed_souslin_dense_step (poset : ForcingPoset M)
     · exact (hMin' ξ₀ hgt A₀ hA₀P hξ₀A₀ hA₀G).elim
   -- Run the countable closure to get `R` and level `α ∈ ω₁^M`, then descend along `T_α`.
   obtain ⟨R, hRM, hRSub, hpR, hRLe, hRClosed, α, hα1, hαAbove⟩ :=
-    b2_souslin_countable_closure poset hTM hT hpP hpp₀ hAntiDef hNextDef hAntiSpec hNextSpec
-  obtain ⟨q, hqP, hqp, hqSpec⟩ := b2_souslin_chain_bound poset hClosed hTM hT hRM hRSub hpR hα1
+    souslin_countable_closure poset hTM hT hpP hpp₀ hAntiDef hNextDef hAntiSpec hNextSpec
+  obtain ⟨q, hqP, hqp, hqSpec⟩ := souslin_chain_bound poset hClosed hTM hT hRM hRSub hpR hα1
     hAntiDef hNextDef hRClosed hαAbove
     (fun r hrR => by
       obtain ⟨A, hAP, hBest, _, _, hExNext⟩ := hAntiSpec r (hRSub hrR) (hRLe r hrR)
@@ -849,7 +744,7 @@ private theorem b2_countablyClosed_souslin_dense_step (poset : ForcingPoset M)
     (fun _ _ _ ⟨_, _, _, hG, _⟩ => ⟨hG.2.1, hG.2.2⟩)
   exact ⟨q, hqP, hqp, α, hα1, hqSpec⟩
 
-private theorem b2_extend_tree_antichain_mg (M : CTM.{u}) (poset : ForcingPoset M.carrier)
+private theorem extend_tree_antichain_mg (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric poset G) {T A : ZFSet.{u}}
     (hTM : T ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier T)
     (hAMG : A ∈ (M.extend poset hG).carrier) (hASub : A ⊆ T)
@@ -862,7 +757,7 @@ private theorem b2_extend_tree_antichain_mg (M : CTM.{u}) (poset : ForcingPoset 
   have hTransMG := TransitiveModel.trans (M := MG)
   have hNeMG := TransitiveModel.nonempty (M := MG)
   have hTMG : T ∈ MG := subset_genericExtension poset hG.one_mem hTM
-  have h0T : (∅ : ZFSet.{u}) ∈ T := b2_empty_mem_souslinTree (M := M.carrier) hT
+  have h0T : (∅ : ZFSet.{u}) ∈ T := empty_mem_souslinTree (M := M.carrier) hT
   let tpMG : ForcingPoset MG :=
     { P := T,
       le := ZFSet.sep (fun pr => ∃ s ∈ T, ∃ t ∈ T, pr = ZFSet.pair s t ∧ t ⊆ s) (ZFSet.prod T T),
@@ -889,7 +784,7 @@ private theorem b2_extend_tree_antichain_mg (M : CTM.{u}) (poset : ForcingPoset 
     intro s hs t ht
     have hT_M := hT
     have : TransitiveModel M.carrier := M.model
-    rw [← b2TreePoset_compat_iff hTM hT_M hs ht]
+    rw [← souslinTreePoset_compat_iff hTM hT_M hs ht]
     constructor
     · rintro ⟨r, hr, h1, h2⟩
       dsimp only [ForcingPoset.Le, tpMG] at h1 h2
@@ -897,17 +792,17 @@ private theorem b2_extend_tree_antichain_mg (M : CTM.{u}) (poset : ForcingPoset 
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he1
       obtain ⟨_, _, _, _, _, he2, hs2⟩ := ZFSet.mem_sep.mp h2
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he2
-      exact ⟨r, hr, (b2TreePoset_le_iff hTM hT_M).mpr ⟨hr, hs, hs1⟩,
-        (b2TreePoset_le_iff hTM hT_M).mpr ⟨hr, ht, hs2⟩⟩
+      exact ⟨r, hr, (souslinTreePoset_le_iff hTM hT_M).mpr ⟨hr, hs, hs1⟩,
+        (souslinTreePoset_le_iff hTM hT_M).mpr ⟨hr, ht, hs2⟩⟩
     · rintro ⟨r, hr, h1, h2⟩
       have h1' : tpMG.Le r s := by
         dsimp only [ForcingPoset.Le, tpMG]
         exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hr, hs⟩, r, hr, s, hs, rfl,
-          ((b2TreePoset_le_iff hTM hT_M).mp h1).2.2⟩
+          ((souslinTreePoset_le_iff hTM hT_M).mp h1).2.2⟩
       have h2' : tpMG.Le r t := by
         dsimp only [ForcingPoset.Le, tpMG]
         exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hr, ht⟩, r, hr, t, ht, rfl,
-          ((b2TreePoset_le_iff hTM hT_M).mp h2).2.2⟩
+          ((souslinTreePoset_le_iff hTM hT_M).mp h2).2.2⟩
       exact ⟨r, hr, h1', h2'⟩
   let U := ZFSet.sep (fun s => ∀ a ∈ A, ¬ (a ⊆ s) ∧ ¬ (s ⊆ a)) T
   have hUMG : U ∈ MG := TransitiveModel.sep_mem_of_definable
@@ -946,7 +841,7 @@ theorem countablyClosed_preserves_souslin_tree (M : CTM.{u}) (poset : ForcingPos
   refine ⟨by rw [h1Eq]; exact hT.1, hT.2.1, hT.2.2.1, hT.2.2.2.1, by rw [h1Eq]; exact hT.2.2.2.2.1,
     fun A hAMG hASub hAAnti => ?_⟩
   obtain ⟨A', hA'MG, hAA', hA'Sub, hA'Anti, hA'Max⟩ :=
-    b2_extend_tree_antichain_mg M poset hG hTM hT hAMG hASub hAAnti
+    extend_tree_antichain_mg M poset hG hTM hT hAMG hASub hAAnti
   obtain ⟨τ, hτM, hτName, rfl⟩ := hA'MG
   -- Express maximality of `val H τ` as a `ZFFormula` and apply `truth_lemma`.
   let φMax : ZFFormula :=
@@ -992,11 +887,11 @@ theorem countablyClosed_preserves_souslin_tree (M : CTM.{u}) (poset : ForcingPos
       simp only [envCons_zero, envCons_succ]
   obtain ⟨p₀, hp₀G, hp₀F⟩ := (truth_lemma hG φMax hρM hρN).mp
     ((hRealMax G hG).mpr ⟨hA'Sub, hA'Anti, hA'Max⟩)
-  -- Apply `b2_countablyClosed_souslin_dense_step` and `hG.meets_definable_denseBelow`.
+  -- Apply `countablyClosed_souslin_dense_step` and `hG.meets_definable_denseBelow`.
   have : TransitiveModel M.carrier := M.model
   have hTrans := TransitiveModel.trans (M := M.carrier)
   have hNe := TransitiveModel.nonempty (M := M.carrier)
-  have hFM := b2_definable2_forcesCheckMem poset hτM
+  have hFM := definable2_forcesCheckMem poset hτM
   let Q (q : ZFSet.{u}) : Prop :=
     ∃ α ∈ aleph1In M.carrier, ∀ t ∈ T, dom t = α →
       ∃ y ∈ T, y ⊆ t ∧ ForcesMem poset q (check poset.one y) τ
@@ -1027,11 +922,11 @@ theorem countablyClosed_preserves_souslin_tree (M : CTM.{u}) (poset : ForcingPos
     · exact ⟨x, hxT, fun _ h => h, r', hH.subset hr'H, hr'r, y, hyT, hsub, hr'F⟩
   have hQDense : ∀ p ∈ poset.P, poset.Le p p₀ → ∃ q ∈ poset.P, poset.Le q p ∧ Q q :=
     fun p hpP hpp₀ =>
-      b2_countablyClosed_souslin_dense_step poset hClosed hTM hT hτM hpP hpp₀ hDenseE
+      countablyClosed_souslin_dense_step poset hClosed hTM hT hτM hpP hpp₀ hDenseE
   obtain ⟨q, hqG, ⟨α, hα1, hqSpec⟩, _⟩ := hG.meets_definable_denseBelow hp₀G hQDef hQDense
   -- Every `x ∈ val G τ` has `dom x ∈ insert α α ∈ ω₁^M`!
   have hαSucc1 : insert α α ∈ aleph1In M.carrier := isLimitOrdinal_aleph1In.2.2 α hα1
-  obtain ⟨_, _, _, hBM, hBCnt⟩ := b2_souslin_level_and_below hTM hT hαSucc1
+  obtain ⟨_, _, _, hBM, hBCnt⟩ := souslin_level_and_below hTM hT hαSucc1
   have hA'SubB : val G τ ⊆ ZFSet.sep (fun t => dom t ∈ insert α α) T := by
     intro x hxG
     have hxT := hA'Sub hxG

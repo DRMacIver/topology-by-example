@@ -50,7 +50,7 @@ structure Setting (S : CSIterSpec M κ) (hx : x ∈ insert κ κ)
   indexN : κ ∈ N
   eN : e ∈ N
   aleph : aleph1In M.carrier ∈ N
-  fins : Φ = b3FinSubsetsIn M.carrier (aleph1In M.carrier)
+  fins : Φ = finSubsetsIn M.carrier (aleph1In M.carrier)
   reading : Reading S O B Sh
   limits : ∀ γ ∈ κ, IsLimitOrdinal γ → γ ∈ O
   shows_mem : Sh ∈ M.carrier
@@ -207,8 +207,8 @@ theorem exists_puts_model (hG : IsGeneric (top S) G) (hAN : MeetsIn (top S) N G)
   have hTN := H.table
   obtain ⟨hσN, hσn⟩ := H.nameA
   rw [H.fins] at hs
-  have hsW : s ⊆ aleph1In M.carrier := ((mem_b3FinSubsetsIn hWM).mp hs).2.1
-  have hsf := ((mem_b3FinSubsetsIn hWM).mp hs).2.2.finite
+  have hsW : s ⊆ aleph1In M.carrier := ((mem_finSubsetsIn hWM).mp hs).2.1
+  have hsf := ((mem_finSubsetsIn hWM).mp hs).2.2.finite
   have hs' : s ∈ N := hm.finite_mem hWN hsf fun z hz ↦ hsN hz
   have hT {t ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) (ht : t ∈ (top S).P) :=
     mem_table (σE := σE) (τ := σA) hξ (.inl rfl) ht

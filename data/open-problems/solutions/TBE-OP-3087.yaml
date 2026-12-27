@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3087
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevSelections.op3087
+notes: >-
+  Take a selection of the ambient closures, then successively avoid
+  the closed sets in the complement of the convex Gδ target. Varying
+  continuous tolerances keep the limit inside the target. The proof
+  uses collectionwise normality and the compact-or-full hypothesis.

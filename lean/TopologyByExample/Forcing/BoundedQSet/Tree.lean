@@ -55,14 +55,6 @@ theorem treeOf_mem (hX : X ∈ N) (hw : w ∈ N) (hk : k ∈ N) (hc : c ∈ N) (
   sep_mem_of_definable (by zfdef) (powersetIn_mem hX)
 
 variable (N) in
-/-- The poset with one condition. -/
-def onePoset : ForcingPoset N := .onePoint ∅ (empty_mem N)
-
-/-- The order of the poset with one condition. -/
-theorem onePoset_le {p q : ZFSet.{u}} : (onePoset N).Le p q ↔ p = ∅ ∧ q = ∅ :=
-  ForcingPoset.onePoint_le
-
-variable (N) in
 /-- The set `T` is a Souslin tree, and `w` is the first uncountable ordinal. -/
 def IsTask (w T : ZFSet.{u}) : Prop := w = aleph1In N ∧ IsBinarySouslinTreeIn N T
 
@@ -71,18 +63,18 @@ variable (N) in
 /-- The decoded tree as a poset, if it is a Souslin tree. -/
 def treeStage (hX : X ∈ N) (hw : w ∈ N) (hk : k ∈ N) (hc : c ∈ N) (hg : g ∈ N) : ForcingPoset N :=
   if h : IsTask N w (treeOf N X w k c g) then
-    b3SouslinTreePoset _ (treeOf_mem hX hw hk hc hg) h.2
-  else onePoset N
+    souslinTreePoset _ (treeOf_mem hX hw hk hc hg) h.2
+  else pointPoset N
 
 variable {hX : X ∈ N} {hw : w ∈ N} {hk : k ∈ N} {hc : c ∈ N} {hg : g ∈ N}
 
 /-- The iterand for a Souslin tree. -/
 theorem treeStage_tree (h : IsTask N w (treeOf N X w k c g)) : treeStage N hX hw hk hc hg =
-    b3SouslinTreePoset _ (treeOf_mem hX hw hk hc hg) h.2 := dite_eq_left h
+    souslinTreePoset _ (treeOf_mem hX hw hk hc hg) h.2 := dite_eq_left h
 
 /-- The iterand if no Souslin tree is given. -/
 theorem treeStage_one (h : ¬IsTask N w (treeOf N X w k c g)) :
-    treeStage N hX hw hk hc hg = onePoset N := dite_eq_right h
+    treeStage N hX hw hk hc hg = pointPoset N := dite_eq_right h
 
 /-- The largest condition is the empty sequence. -/
 theorem treeStage_one_eq : (treeStage N hX hw hk hc hg).one = ∅ := by
@@ -105,20 +97,20 @@ theorem treeStage_le {s t : ZFSet.{u}} : (treeStage N hX hw hk hc hg).Le s t ↔
     (IsTask N w (treeOf N X w k c g) ∧ s ∈ treeOf N X w k c g ∧ t ∈ treeOf N X w k c g ∧ t ⊆ s) ∨
       (¬IsTask N w (treeOf N X w k c g) ∧ s = ∅ ∧ t = ∅) := by
   by_cases h : IsTask N w (treeOf N X w k c g)
-  · rw [treeStage_tree h, b3SouslinTreePoset_le_iff]
+  · rw [treeStage_tree h, souslinTreePoset_le_iff]
     simp only [h, true_and, not_true_eq_false, false_and, or_false]
-  · rw [treeStage_one h, onePoset_le]
+  · rw [treeStage_one h, ForcingPoset.onePoint_le]
     simp only [h, false_and, not_false_eq_true, true_and, false_or]
 
 /-- The poset with one condition is finitely decisive. -/
-theorem onePoset_finitelyDecisive : FinitelyDecisive N (onePoset N) :=
+theorem pointPoset_finitelyDecisive : FinitelyDecisive N (pointPoset N) :=
   finitelyDecisive_of_single fun _ hp ↦ ZFSet.mem_singleton.mp hp
 
 /-- The iterand satisfies the isomorphism condition. -/
 theorem treeStage_isPicIn : IsPicIn N (treeStage N hX hw hk hc hg) := by
   by_cases h : IsTask N w (treeOf N X w k c g)
   · rw [treeStage_tree h]
-    exact isPicIn_of_countable (isProperIn_of_hasCCC _ (b3SouslinTreePoset_hasCCC _ _ h.2))
+    exact isPicIn_of_countable (isProperIn_of_hasCCC _ (souslinTreePoset_hasCCC _ _ h.2))
       fun x hx ↦ TreePoset.node_hered
         (TreePoset.mem_trees.mpr ⟨treeOf_mem hX hw hk hc hg, h.2⟩) hx
   · rw [treeStage_one h]
@@ -142,18 +134,18 @@ theorem treeStage_slalom (N : CTM.{u}) {X w k c g : ZFSet.{u}} {hX : X ∈ N.car
     exact (Set.encard_le_one_iff_subsingleton.mpr hs).trans (by exact_mod_cast h1 n)
   · revert hH
     rw [treeStage_one h]
-    exact fun hH ↦ onePoset_finitelyDecisive.slalom hH
+    exact fun hH ↦ pointPoset_finitelyDecisive.slalom hH
 
 /-- A Souslin tree which is used as an iterand is not a Souslin tree in larger models with the same
 `ω₁`. -/
 theorem not_souslinTree_of_generic (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) {H : Set ZFSet.{u}}
-    (hH : IsGeneric (b3SouslinTreePoset S hS hT) H) {W : Set ZFSet.{u}} [TransitiveModel W]
+    (hH : IsGeneric (souslinTreePoset S hS hT) H) {W : Set ZFSet.{u}} [TransitiveModel W]
     (hW : (N.extend _ hH).carrier ⊆ W) (h1 : aleph1In W = aleph1In N.carrier) :
     ¬IsBinarySouslinTreeIn W S := by
   intro hSW
-  have hle {s t : ZFSet.{u}} := b3SouslinTreePoset_le_iff hS hT (s := s) (t := t)
-  have hg {s} : s ∈ genericSet (b3SouslinTreePoset S hS hT) H ↔ s ∈ H := mem_genericSet hH.subset
+  have hle {s t : ZFSet.{u}} := souslinTreePoset_le_iff hS hT (s := s) (t := t)
+  have hg {s} : s ∈ genericSet (souslinTreePoset S hS hT) H ↔ s ∈ H := mem_genericSet hH.subset
   refine souslinTree_no_filter (hW (subset_genericExtension _ hH.one_mem hS)) hSW
     (hW (genericSet_mem_genericExtension _ hH.toIsFilter)) (fun s hs ↦ hH.subset (hg.mp hs))
     (fun s hs t ht ↦ ?_) fun α hα ↦ ?_

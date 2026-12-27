@@ -37,13 +37,13 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {T : ZFSet.{u}}
 /-- Some family of `ℵ₁` dense sets of a Souslin tree is not met by any filter. -/
 theorem exists_not_filter (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) :
     ∃ 𝒟 ∈ N, HasInjectionIn N 𝒟 (aleph1In N) ∧
-      (∀ D ∈ 𝒟, (b3SouslinTreePoset T hTN hT).IsDense D) ∧
+      (∀ D ∈ 𝒟, (souslinTreePoset T hTN hT).IsDense D) ∧
       ∀ H ∈ N, H ⊆ T →
-        (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, (b3SouslinTreePoset T hTN hT).Le r p ∧
-          (b3SouslinTreePoset T hTN hT).Le r q) →
+        (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, (souslinTreePoset T hTN hT).Le r p ∧
+          (souslinTreePoset T hTN hT).Le r q) →
         ¬ ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D := by
   obtain ⟨h0, -⟩ := souslinTree_empty_and_inj hTN hT
-  have hle (s t : ZFSet.{u}) := b3SouslinTreePoset_le_iff hTN hT (s := s) (t := t)
+  have hle (s t : ZFSet.{u}) := souslinTreePoset_le_iff hTN hT (s := s) (t := t)
   obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, h𝒟m⟩ := souslinTree_dense_family hTN hT h0
   refine ⟨𝒟, h𝒟, h𝒟i, h𝒟d, fun H hH hHT hd hm ↦ ?_⟩
   have hfun {s : ZFSet.{u}} (hs : s ∈ H) : ∃ α ∈ aleph1In N, ZFSet.IsFunc α (zfNat.{u} 2) s :=
@@ -133,9 +133,9 @@ theorem not_existsBinarySouslinTreeIn {A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}
     ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf _ _) hG
   obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := hT.exists_not_filter hTN
   obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := exists_filter hb hbf hhit hG
-    (b3SouslinTreePoset T hTN hT) (h1 ▸ (souslinTree_empty_and_inj hTN hT).2)
+    (souslinTreePoset T hTN hT) (h1 ▸ (souslinTree_empty_and_inj hTN hT).2)
     (fun π hπ l hl hπf hπ0 hπs hls hlπ ↦ hname T hTN hT π hπ l hl hπf hπ0 hπs hls
-      fun ξ hξ η hη ↦ (hlπ ξ hξ η hη).trans ((b3SouslinTreePoset_le_iff hTN hT).trans
+      fun ξ hξ η hη ↦ (hlπ ξ hξ η hη).trans ((souslinTreePoset_le_iff hTN hT).trans
         ⟨fun h ↦ h.2.2, fun h ↦ ⟨apply_mem_codomain hπf hξ, apply_mem_codomain hπf hη, h⟩⟩))
     h𝒟 (h1 ▸ h𝒟i) h𝒟d
   exact hno H hH hHT hHd hHm

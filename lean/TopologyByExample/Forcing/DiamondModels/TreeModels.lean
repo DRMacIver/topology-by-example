@@ -78,7 +78,7 @@ theorem realised_sacks_largePower_splittingDiamond :
     hN.splittingDiamondIn (splittingDiamondIn_sacks hM.ch hG)⟩
 
 /-- **Model B, the Sacks model, with the splitting columns condition and the splitting diamond.** -/
-theorem exists_ctm_modelB_sacks_splittingDiamond :
+theorem exists_ctm_sacks_splittingDiamond :
     ∃ N : CTM.{u}, ¬ CHIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       PowerAleph1EqContinuumIn N.carrier ∧ ¬ PowerContinuumGeAlephOmegaIn N.carrier ∧
       (DominatingNumberEqAleph1In N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
@@ -101,7 +101,7 @@ theorem exists_ctm_modelB_sacks_splittingDiamond :
 
 assert_standard_axioms splittingDiamondIn_souslinTree
 assert_standard_axioms splittingDiamondIn_sacks
-assert_standard_axioms exists_ctm_modelB_sacks_splittingDiamond
+assert_standard_axioms exists_ctm_sacks_splittingDiamond
 assert_standard_axioms realised_miller_splittingDiamond
 assert_standard_axioms realised_sacks_splittingDiamond
 assert_standard_axioms realised_sacks_largePower_splittingDiamond

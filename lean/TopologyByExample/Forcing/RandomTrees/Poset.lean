@@ -45,7 +45,7 @@ variable (V) in
 variable (V) in
 /-- The pairs of a finite set of good ideals and a family of countable sets of points. -/
 @[expose] def promises : ZFSet.{u} :=
-  ZFSet.prod (b3FinSubsetsIn V (goods V)) (powersetIn V (ctbl V (points V)))
+  ZFSet.prod (finSubsetsIn V (goods V)) (powersetIn V (ctbl V (points V)))
 
 variable (V) in
 /-- The part of `x` over `F` has room in `Y`. -/
@@ -55,7 +55,7 @@ variable (V) in
 theorem points_mem : points V ∈ V := prod_mem goods_mem aleph1In_mem
 
 theorem promises_mem : promises V ∈ V :=
-  prod_mem (b3FinSubsetsIn_mem goods_mem) (powersetIn_mem (ctbl_mem points_mem))
+  prod_mem (finSubsetsIn_mem goods_mem) (powersetIn_mem (ctbl_mem points_mem))
 
 theorem pair_mem_promises : ZFSet.pair F Y ∈ promises V ↔
     (F ⊆ goods V ∧ Set.Finite {I | I ∈ F}) ∧ Y ∈ V ∧ Y ⊆ ctbl V (points V) := by
@@ -63,7 +63,7 @@ theorem pair_mem_promises : ZFSet.pair F Y ∈ promises V ↔
     mem_powersetIn (ctbl_mem points_mem)]
 
 theorem mem_of_finite (hF : F ⊆ goods V) (hf : Set.Finite {I | I ∈ F}) : F ∈ V :=
-  trans (b3FinSubsetsIn_mem goods_mem) ((mem_finSubsetsIn_iff goods_mem).mpr ⟨hF, hf⟩)
+  trans (finSubsetsIn_mem goods_mem) ((mem_finSubsetsIn_iff goods_mem).mpr ⟨hF, hf⟩)
 
 /-- The product of a finite set of good ideals is a directed ideal. -/
 theorem directed_of_goods (hF : F ⊆ goods V) (hf : Set.Finite {I | I ∈ F}) :
@@ -96,7 +96,7 @@ theorem pureDelta0_holdsForm (w c e f y x : ℕ) : PureDelta0 (fun ρ : ℕ → 
         fun _ ↦ Iff.rfl
 
 theorem holdsForm_iff (hF : F ⊆ goods V) (hf : Set.Finite {I | I ∈ F}) :
-    HoldsForm (aleph1In V) (ctbl V (points V)) (b3FinSubsetsIn V (points V)) F Y x ↔
+    HoldsForm (aleph1In V) (ctbl V (points V)) (finSubsetsIn V (points V)) F Y x ↔
       Holds V x F Y := by
   have hFV := mem_of_finite hF hf
   have hsub {z} (hz : z ⊆ ZFSet.prod F (aleph1In V)) : z ⊆ points V := fun b hb ↦ by
@@ -149,15 +149,15 @@ theorem idealConds_mem : idealConds V ∈ V := by
       (.ball 1 (.bex_pair 0 (pureDelta0_holdsForm 6 7 8 1 0 3)))
   have hd : Definable2 V (fun x S ↦ (∀ I ∈ goods V, Fits V x I) ∧ ∀ t ∈ S, ∃ F Y,
       t = ZFSet.pair F Y ∧ HoldsForm (aleph1In V) (ctbl V (points V))
-        (b3FinSubsetsIn V (points V)) F Y x) :=
+        (finSubsetsIn V (points V)) F Y x) :=
     (hR.toDefinable2 (M := V) [goods V, aleph1In V, ctbl V (points V),
-      b3FinSubsetsIn V (points V)] (by simp [goods_mem, aleph1In_mem, ctbl_mem points_mem,
-        b3FinSubsetsIn_mem points_mem])).of_iff fun _ _ ↦ Iff.rfl
+      finSubsetsIn V (points V)] (by simp [goods_mem, aleph1In_mem, ctbl_mem points_mem,
+        finSubsetsIn_mem points_mem])).of_iff fun _ _ ↦ Iff.rfl
   have hm := pairSep_mem hd (ctbl_mem (points_mem (V := V))) (ctbl_mem (promises_mem (V := V)))
   convert hm using 1
   have key {x S} (hS : S ∈ ctbl V (promises V)) :
       (∀ F Y, ZFSet.pair F Y ∈ S → Holds V x F Y) ↔ ∀ t ∈ S, ∃ F Y, t = ZFSet.pair F Y ∧
-        HoldsForm (aleph1In V) (ctbl V (points V)) (b3FinSubsetsIn V (points V)) F Y x := by
+        HoldsForm (aleph1In V) (ctbl V (points V)) (finSubsetsIn V (points V)) F Y x := by
     have hs := ((mem_ctbl promises_mem).mp hS).2.1
     constructor
     · intro h t ht
@@ -231,7 +231,7 @@ theorem insert_promise (hp : ZFSet.pair x S ∈ idealConds V) (ht : ZFSet.pair F
 private def Bad (V : Set ZFSet.{u}) [TransitiveModel V] (I x a t : ZFSet.{u}) : Prop :=
   ∃ F Y, t = ZFSet.pair F Y ∧ I ∈ F ∧ ∃ x' ∈ ctbl V (points V), (ZFSet.pair I a ∈ x' ∧ x ⊆ x' ∧
     ∀ b ∈ x', b ∈ x ∨ b = ZFSet.pair I a) ∧
-      ¬ HoldsForm (aleph1In V) (ctbl V (points V)) (b3FinSubsetsIn V (points V)) F Y x'
+      ¬ HoldsForm (aleph1In V) (ctbl V (points V)) (finSubsetsIn V (points V)) F Y x'
 
 private theorem definable2_bad (hI : I ∈ V) (hx : x ∈ V) : Definable2 V (Bad V I x) := by
   have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ F Y, ρ 1 = ZFSet.pair F Y ∧ ρ 2 ∈ F ∧
@@ -242,8 +242,8 @@ private theorem definable2_bad (hI : I ∈ V) (hx : x ∈ V) : Definable2 V (Bad
       ((PureDelta0.subset 6 0).and (.ball 0 ((PureDelta0.mem 0 7).or (.isPair 6 4 0))))).and
         (pureDelta0_holdsForm 7 8 9 2 1 0).not)))
   exact (hR.toDefinable2 (M := V) [I, x, aleph1In V, ctbl V (points V),
-    b3FinSubsetsIn V (points V)] (by simp [hI, hx, aleph1In_mem, ctbl_mem points_mem,
-      b3FinSubsetsIn_mem points_mem])).of_iff fun _ _ ↦ Iff.rfl
+    finSubsetsIn V (points V)] (by simp [hI, hx, aleph1In_mem, ctbl_mem points_mem,
+      finSubsetsIn_mem points_mem])).of_iff fun _ _ ↦ Iff.rfl
 
 /-- Two countable ordinals lie below a third one. -/
 private theorem exists_above {α β : ZFSet.{u}} (hα : α ∈ aleph1In V) (hβ : β ∈ aleph1In V) :

@@ -19,7 +19,7 @@ disjoint.
   ground model, and `P(A, C)` is contained in `P(A, C₀)`, which is the same set in both models.
 * `exists_ctm_sigmaCentredNSVTower`: there is a model of `2^ℵ₁ = ℵ₂` with such a tower.
 
-The model is the ground model of the last iteration in `exists_ctm_model6b_st_ma_sigma_centred_nsv`,
+The model is the ground model of the last iteration in `exists_ctm_st_ma_sigma_centred_nsv`,
 and its construction is taken from that proof, which was written by Gemini (Google's AI model).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -39,10 +39,10 @@ theorem nsvPosetP_anti {M : Set ZFSet.{u}} [TransitiveModel M] {A C C₀ : ZFSet
     (hA : A ∈ M) (hC : C ∈ M) (hC₀ : C₀ ∈ M) (h : C₀ ⊆ C) :
     nsvPosetP M A C ⊆ nsvPosetP M A C₀ := fun p hp ↦ by
   obtain ⟨F₀, hF₀, F₁, hF₁, rfl, hd⟩ := (mem_nsvPoset_P hA hC).mp hp
-  have hF {F : ZFSet.{u}} (hF : F ∈ nsvFinSubsetsIn M (nsvTriplesIn M C)) :
-      F ∈ nsvFinSubsetsIn M (nsvTriplesIn M C₀) := by
-    obtain ⟨h1, h2, h3⟩ := (mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC)).mp hF
-    exact (mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC₀)).mpr
+  have hF {F : ZFSet.{u}} (hF : F ∈ finSubsetsIn M (nsvTriplesIn M C)) :
+      F ∈ finSubsetsIn M (nsvTriplesIn M C₀) := by
+    obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn (nsvTriplesIn_mem hC)).mp hF
+    exact (mem_finSubsetsIn (nsvTriplesIn_mem hC₀)).mpr
       ⟨h1, fun t ht ↦ nsvTriplesIn_anti h (h2 ht), h3⟩
   exact (mem_nsvPoset_P hA hC₀).mpr ⟨F₀, hF hF₀, F₁, hF hF₁, rfl, hd⟩
 
@@ -74,22 +74,22 @@ theorem nsvIsSigmaCentredIn.mono {M N : Set ZFSet.{u}} [TransitiveModel M] [Tran
     exact ZFSet.pair_mem_prod.mpr ⟨hp, (ZFSet.pair_mem_prod.mp (hgf.1 hz)).2⟩
   · obtain ⟨y, hy, hu⟩ := hgf.2 p (hsub hp)
     exact ⟨y, mem_restrict.mpr ⟨hy, p, hp, y, rfl⟩, fun y' hy' ↦ hu y' (mem_restrict.mp hy').1⟩
-  · obtain ⟨hFM, hFP, hFf⟩ := (mem_nsvFinSubsetsIn hPN).mp hF
+  · obtain ⟨hFM, hFP, hFf⟩ := (mem_finSubsetsIn hPN).mp hF
     have hPM : nsvPosetP M A C₀ ∈ M := nsvPosetP_mem hA hC₀
-    have hF' : F ∈ nsvFinSubsetsIn M (nsvPosetP M A C₀) := by
-      rw [← nsvFinSubsetsIn_eq_of_subset hMN hPM]
-      exact (mem_nsvFinSubsetsIn (hMN hPM)).mpr ⟨hFM, fun p hp ↦ hsub (hFP hp), hFf⟩
+    have hF' : F ∈ finSubsetsIn M (nsvPosetP M A C₀) := by
+      rw [← finSubsetsIn_eq_of_subset hMN hPM]
+      exact (mem_finSubsetsIn (hMN hPM)).mpr ⟨hFM, fun p hp ↦ hsub (hFP hp), hFf⟩
     obtain ⟨r, hr, hrF⟩ := hgc n hn F hF' fun p hp ↦ (mem_restrict.mp (hFn p hp)).1
     obtain ⟨U₀, hU₀, U₁, hU₁, rfl, hd⟩ := (mem_nsvPoset_P hA hC₀).mp hr
     -- keep the intervals which belong to `C`
-    have hU {U : ZFSet.{u}} (hU : U ∈ nsvFinSubsetsIn M (nsvTriplesIn M C₀)) :
-        U ∩ nsvTriplesIn N C ∈ nsvFinSubsetsIn N (nsvTriplesIn N C) := by
-      have hU' : U ∈ nsvFinSubsetsIn N (nsvTriplesIn M C₀) := by
-        rw [nsvFinSubsetsIn_eq_of_subset hMN (nsvTriplesIn_mem hC₀)]
+    have hU {U : ZFSet.{u}} (hU : U ∈ finSubsetsIn M (nsvTriplesIn M C₀)) :
+        U ∩ nsvTriplesIn N C ∈ finSubsetsIn N (nsvTriplesIn N C) := by
+      have hU' : U ∈ finSubsetsIn N (nsvTriplesIn M C₀) := by
+        rw [finSubsetsIn_eq_of_subset hMN (nsvTriplesIn_mem hC₀)]
         exact hU
-      obtain ⟨h1, -, h2⟩ := (mem_nsvFinSubsetsIn (hMN (nsvTriplesIn_mem hC₀))).mp hU'
+      obtain ⟨h1, -, h2⟩ := (mem_finSubsetsIn (hMN (nsvTriplesIn_mem hC₀))).mp hU'
       have h3 : U ∩ nsvTriplesIn N C ∈ N := inter_mem h1 hT
-      exact (mem_nsvFinSubsetsIn hT).mpr ⟨h3, fun t ht ↦ (ZFSet.mem_inter.mp ht).2,
+      exact (mem_finSubsetsIn hT).mpr ⟨h3, fun t ht ↦ (ZFSet.mem_inter.mp ht).2,
         isFiniteIn_of_subset h3 h1 (fun t ht ↦ (ZFSet.mem_inter.mp ht).1) h2⟩
     have hq : ZFSet.pair (U₀ ∩ nsvTriplesIn N C) (U₁ ∩ nsvTriplesIn N C) ∈
         (nsvPoset N A C hAN hC).P := (mem_nsvPoset_P hAN hC).mpr
@@ -101,8 +101,8 @@ theorem nsvIsSigmaCentredIn.mono {M N : Set ZFSet.{u}} [TransitiveModel M] [Tran
     obtain ⟨F₀, hF₀, F₁, hF₁, rfl, -⟩ := (mem_nsvPoset_P hAN hC).mp hpP
     obtain ⟨h2, h3⟩ := (nsvPoset_le_iff hA hC₀ hr (hsub hpP)).mp hpr
     exact (nsvPoset_le_iff hAN hC hq hpP).mpr
-      ⟨fun t ht ↦ ZFSet.mem_inter.mpr ⟨h2 ht, ((mem_nsvFinSubsetsIn hT).mp hF₀).2.1 ht⟩,
-        fun t ht ↦ ZFSet.mem_inter.mpr ⟨h3 ht, ((mem_nsvFinSubsetsIn hT).mp hF₁).2.1 ht⟩⟩
+      ⟨fun t ht ↦ ZFSet.mem_inter.mpr ⟨h2 ht, ((mem_finSubsetsIn hT).mp hF₀).2.1 ht⟩,
+        fun t ht ↦ ZFSet.mem_inter.mpr ⟨h3 ht, ((mem_finSubsetsIn hT).mp hF₁).2.1 ht⟩⟩
 
 /-- A tower whose posets `P(A, C)` are all `σ`-centred remains one in extensions by ccc posets. -/
 theorem ExistsSigmaCentredNSVTowerIn.extend (M : CTM.{u})

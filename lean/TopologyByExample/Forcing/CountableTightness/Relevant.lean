@@ -80,7 +80,7 @@ structure Relevant (V : Set ZFSet.{u}) [TransitiveModel V] (X U A I : ZFSet.{u})
         ZFSet.pair k (ZFSet.pair j x) ∈ D → At U i γ x) →
           ∀ x ∈ aleph1In V, ZFSet.pair k (ZFSet.pair (apply r k) x) ∈ D → At U i γ x
   /-- Closed subsets of finite products have countable local pi-bases. -/
-  local_pibase : ∀ v ∈ b3FinSubsetsIn V X, ∀ L ∈ V, L ⊆ tuples V X v →
+  local_pibase : ∀ v ∈ finSubsetsIn V X, ∀ L ∈ V, L ⊆ tuples V X v →
     (∀ t ∈ tuples V X v, t ∉ L → ∃ o ∈ tuples V X v, Within V X U t ∅ o ∧
       ∀ s ∈ L, ¬ Within V X U s ∅ o) →
     ∀ t ∈ L, ∃ P ∈ V, P ⊆ tuples V X v ∧ IsCountableIn V P ∧
@@ -91,7 +91,7 @@ structure Relevant (V : Set ZFSet.{u}) [TransitiveModel V] (X U A I : ZFSet.{u})
   safe : Safe V X U A
 
 /-- The values of a sequence of tuples at one index. -/
-theorem exists_coord (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X) (hN : N ∈ V) (hs : s ∈ V)
+theorem exists_coord (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V) (hs : s ∈ V)
     (hsf : ZFSet.IsFunc N (tuples V X v) s) (hi : i ∈ v) : ∃ c ∈ V,
       ZFSet.IsFunc N (aleph1In V) c ∧ ∀ k ∈ N, apply c k = apply (apply s k) i := by
   have h1 := aleph1In_mem (M := V)
@@ -140,7 +140,7 @@ theorem cluster_at (hi : i ∈ X) (hN : N ∈ V) (hNi : IsInfiniteSubOmega N) (h
 
 /-- **Cluster points in finite products.** We first take a subsequence which converges at the
 indices outside `I`, and then the limit along the filter for this subsequence. -/
-theorem cluster (hX : X ∈ V) (hv : v ∈ b3FinSubsetsIn V X) (hN : N ∈ V)
+theorem cluster (hX : X ∈ V) (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V)
     (hNi : IsInfiniteSubOmega N) (hs : s ∈ V) (hsf : ZFSet.IsFunc N (tuples V X v) s) :
     ∃ t ∈ tuples V X v, ∀ o ∈ tuples V X v, Within V X U t ∅ o → ∀ n ∈ ZFSet.omega,
       ∃ k ∈ N, n ∈ k ∧ Within V X U (apply s k) ∅ o := by
@@ -403,7 +403,7 @@ private theorem uniform_at (hi : i ∈ X) (hN : N ∈ V) (hNi : IsInfiniteSubOme
   exact h3 y hy1 h4 (h k (hNω hk) hnk hex y hy1 (hDm.mpr ⟨hk, hrk, _, hrk, fun _ h ↦ h, hy⟩))
 
 /-- **Uniform numbers in finite products.** -/
-theorem uniform (hv : v ∈ b3FinSubsetsIn V X) (hN : N ∈ V) (hNi : IsInfiniteSubOmega N)
+theorem uniform (hv : v ∈ finSubsetsIn V X) (hN : N ∈ V) (hNi : IsInfiniteSubOmega N)
     (hζ : ζ ∈ V) (hζf : ZFSet.IsFunc N (aleph1In V) ζ) (hl : ∀ k ∈ N, Lim (apply ζ k)) (hs : s ∈ V)
     (hsf : ZFSet.IsFunc N (tuples V X v) s) : ∃ r ∈ V, ZFSet.IsFunc N (aleph1In V) r ∧
         (∀ k ∈ N, apply r k ∈ apply ζ k) ∧ ∀ o ∈ tuples V X v, ∀ e ∈ boxes V X,
@@ -494,7 +494,7 @@ theorem uniform (hv : v ∈ b3FinSubsetsIn V X) (hN : N ∈ V) (hNi : IsInfinite
 
 /-- **Countable pi-bases.** The products of the closed sets with one number are separable, and we
 take the local pi-bases at the points of a countable dense set. -/
-theorem pibase (hv : v ∈ b3FinSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈ V,
+theorem pibase (hv : v ∈ finSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E ∈ V,
     E ⊆ ZFSet.prod ZFSet.omega (boxes V X) ∧
       (∀ n ∈ ZFSet.omega, ∀ b ∈ boxes V X, ∀ d ∈ boxes V X, ZFSet.pair n b ∈ E →
         ZFSet.pair n d ∈ E → b = d) ∧
@@ -572,10 +572,10 @@ theorem pibase (hv : v ∈ b3FinSubsetsIn V X) (hz : z ∈ aleph1In V) : ∃ E �
     have hD := apply_mem_codomain hEf hi
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨fin_sub hX hv hi,
       ((mem_ctbl h1).mp hD).2.1 hx⟩, i, hi, _, hD, x, hx, mem_of_func hEf hi, rfl⟩
-  let D := ZFSet.sep (fun t ↦ t ∈ L) (b3FinSubsetsIn V W)
-  have hD : D ∈ V := sep_mem_of_definable (by zfdef) (b3FinSubsetsIn_mem hW)
-  have hDc : IsCountableIn V D := isCountableIn_of_subset hD (b3FinSubsetsIn_mem hW)
-    ZFSet.sep_subset (b3_hasInjectionIn_finSubsetsIn hW hω (isCardinalIn_alephNatIn 0)
+  let D := ZFSet.sep (fun t ↦ t ∈ L) (finSubsetsIn V W)
+  have hD : D ∈ V := sep_mem_of_definable (by zfdef) (finSubsetsIn_mem hW)
+  have hDc : IsCountableIn V D := isCountableIn_of_subset hD (finSubsetsIn_mem hW)
+    ZFSet.sep_subset (hasInjectionIn_finSubsetsIn hW hω (isCardinalIn_alephNatIn 0)
       (fun _ h ↦ h) hWc)
   have hDL : D ⊆ L := fun t ht ↦ (ZFSet.mem_sep.mp ht).2
   have hDd : ∀ o ∈ tuples V X v, Meets V X U A z o → ∃ t ∈ D, Within V X U t ∅ o := by

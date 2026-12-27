@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Iteration
-public import TopologyByExample.Forcing.CompactnessFails.WideChain
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 public import TopologyByExample.Forcing.HechlerSouslin.Trees
@@ -39,7 +39,7 @@ universe u
 namespace TopologyByExample.Forcing.LongMixedTower
 
 open TransitiveModel Hechler HechlerSouslin CoherentTree CompactnessFails
-open _root_.TopologyByExample.Forcing.Frame
+open _root_.TopologyByExample.Forcing.FSFrame
 
 /-- The final model of the mixed iteration for a poset on `t`. -/
 private theorem exists_long_mixed (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
@@ -48,7 +48,7 @@ private theorem exists_long_mixed (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carr
     (hT : HasCCC M.carrier T)
     (hTc : ∀ s ∈ T.P, ∀ s' ∈ T.P, (∃ r ∈ T.P, s ⊆ r ∧ s' ⊆ r) → T.Compat s s') :
     ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
-      HasCCC M.carrier P ∧ HasCCC M.carrier (b3ProdPoset P T) ∧
+      HasCCC M.carrier P ∧ HasCCC M.carrier (prodPoset P T) ∧
       ContinuumEqAleph2In (M.extend P hG).carrier ∧
       PowerAleph1EqContinuumIn (M.extend P hG).carrier ∧
       SplittingNumberEqAleph1In (M.extend P hG).carrier ∧
@@ -87,7 +87,7 @@ private theorem exists_long_mixed (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carr
   have hccc := h.ccc hrf' hB.B_mem rfl hTc hT _ hLi
   obtain ⟨G, hG, -⟩ := exists_generic M (I.poset book hb hbf I.L hLi) (ForcingPoset.one_mem_P _)
   obtain ⟨hcG, hpG⟩ := continuum_of_ccc M _ hccc (hasInjectionIn_conds_wide hLi) hc hp hG
-  obtain ⟨hbo, hco⟩ := Frame.not_bounding_and_not_meagreCovering rfl hccc (fun α hα ↦ by
+  obtain ⟨hbo, hco⟩ := FSFrame.not_bounding_and_not_meagreCovering rfl hccc (fun α hα ↦ by
     obtain ⟨β, hβ, hαβ, he⟩ := hhit _ h0 α hα
     exact ⟨β, hβ, hαβ, h.isHechlerStage hβ he⟩) hG
   have hS := h.eventuallySplits hrf' hB.B_mem rfl hTc hT hA hs _ hLi G hG
@@ -115,30 +115,19 @@ theorem exists_long_mixed_souslin (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carr
       ExistsQSetIn (M.extend P hG).carrier ∧
       ∃ (hSN : S ∈ (M.extend P hG).carrier)
         (hT : IsBinarySouslinTreeIn (M.extend P hG).carrier S),
-        MartinAxiomTraces (M.extend P hG).carrier (b3SouslinTreePoset S hSN hT) := by
-  have hle := @b3SouslinTreePoset_le_iff M.carrier _ S hS hST
+        MartinAxiomTraces (M.extend P hG).carrier (souslinTreePoset S hSN hT) := by
+  have hle := @souslinTreePoset_le_iff M.carrier _ S hS hST
   obtain ⟨P, G, hG, hP, hPT, hc', hp', hs', hb, hC, hQ, hMA⟩ := exists_long_mixed M hc hp hA hs
-    (b3SouslinTreePoset S hS hST) (b3SouslinTreePoset_hasCCC S hS hST) fun s hs s' hs' ↦
+    (souslinTreePoset S hS hST) (souslinTreePoset_hasCCC S hS hST) fun s hs s' hs' ↦
       fun ⟨r, hr, h, h'⟩ ↦ ⟨r, hr, hle.mpr ⟨hr, hs, h⟩, hle.mpr ⟨hr, hs', h'⟩⟩
   exact ⟨P, G, hG, hP, hc', hp', hs', hb, hC, hQ, subset_genericExtension P hG.one_mem hS,
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS hST hPT hG,
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS hST hPT hG,
     fun Q hQc hQt hQi 𝒟 h𝒟 h𝒟i h𝒟d ↦ hMA Q hQi (fun π hπ l hπf hπ0 hπs hl ↦
       admissible_of_poset hQc hQt hπ hπf hπ0 hπs hl) 𝒟 h𝒟 h𝒟i h𝒟d⟩
 
 section Point
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
-
-/-- The product of a ccc poset with the poset with one element is ccc. -/
-private theorem prod_pointPoset_hasCCC {Q : ForcingPoset N} (hQ : HasCCC N Q) :
-    HasCCC N (b3ProdPoset Q (pointPoset N)) := by
-  refine prod_hasCCC_comm (b3_prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
-    (empty_mem _)), isCountableIn_singleton (singleton_mem (empty_mem _)), fun C hC ↦ ?_,
-      fun p hp ↦ ⟨{∅}, ZFSet.mem_singleton.mpr rfl, hp⟩⟩ hQ)
-  rw [ZFSet.mem_singleton.mp hC]
-  refine ⟨subset_rfl, fun F _ hF _ ↦ ⟨∅, ZFSet.mem_singleton.mpr rfl, fun p hp ↦ ?_⟩⟩
-  rw [ZFSet.mem_singleton.mp (hF hp)]
-  exact ForcingPoset.le_refl _ _ (ZFSet.mem_singleton.mpr rfl)
 
 private theorem first_mem {W o : ZFSet.{u}} (hW : W ∈ N) (ho : o ∈ N) :
     ZFSet.pairSep (fun ξ η ↦ ZFSet.pair ξ (ZFSet.pair η ∅) ∈ W) o o ∈ N := by
@@ -174,8 +163,8 @@ theorem not_existsBinarySouslinTreeIn_of_martin
     (hMA : MartinAxiomTraces N (pointPoset N)) : ¬ ExistsBinarySouslinTreeIn N := by
   rintro ⟨T, hT, hST⟩
   have h1 := aleph1In_mem (M := N)
-  have hle {s t : ZFSet.{u}} : (b3SouslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
-    b3SouslinTreePoset_le_iff hT hST
+  have hle {s t : ZFSet.{u}} : (souslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hT hST
   -- the family of the sets of nodes above a level
   have hR : Definable2 N (fun α A ↦ ∀ t ∈ T, t ∈ A ↔ α ∈ dom t) :=
     ((PureDelta0.ball 2 ((PureDelta0.mem 0 2).iff (PureDelta0.mem_dom 1 0))).toDefinable2
@@ -186,8 +175,8 @@ theorem not_existsBinarySouslinTreeIn_of_martin
         fun _ _ ↦ Iff.rfl) hT, ZFSet.sep_subset⟩, fun t ht ↦ by simp [ZFSet.mem_sep, ht]⟩
   have hgi := isFunction_of_isFunc hgf
   have hinj : HasInjectionIn N T (aleph1In N) := (souslinTree_empty_and_inj hT hST).2
-  obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := hMA (b3SouslinTreePoset T hT hST)
-    (prod_pointPoset_hasCCC (b3SouslinTreePoset_hasCCC T hT hST))
+  obtain ⟨H, hH, hHT, -, -, hHd, hHm⟩ := hMA (souslinTreePoset T hT hST)
+    (prod_hasCCC_comm (pointPoset_prod_hasCCC (souslinTreePoset_hasCCC T hT hST)))
     (Avoid.hasCountableTraces_souslinTree hT hST) hinj (ran g) (ran_mem hg)
     (hasInjectionIn_ran_of_func h1 hg hgf) fun D hD t ht ↦ by
       obtain ⟨α, hα⟩ := mem_ran.mp hD
@@ -226,7 +215,7 @@ theorem exists_long_mixed_noSouslin (M : CTM.{u}) (hc : ContinuumEqAleph2In M.ca
       ExistsQSetIn (M.extend P hG).carrier ∧
       ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier := by
   obtain ⟨P, G, hG, hP, -, hc', -, hs', hb, hC, hQ, hMA⟩ := exists_long_mixed M hc hp hA hs
-    (pointPoset M.carrier) (pointPoset_ccc M.carrier) fun s hs s' hs' _ ↦ by
+    (pointPoset M.carrier) pointPoset_hasCCC fun s hs s' hs' _ ↦ by
       rw [ZFSet.mem_singleton.mp hs, ZFSet.mem_singleton.mp hs']
       have h := (pointPoset M.carrier).one_mem_P
       exact ⟨_, h, ForcingPoset.le_refl _ _ h, ForcingPoset.le_refl _ _ h⟩

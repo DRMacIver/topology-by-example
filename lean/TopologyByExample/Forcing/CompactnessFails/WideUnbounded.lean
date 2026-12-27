@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Codes
 public import TopologyByExample.Forcing.CompactnessFails.DifferentStage
-public import TopologyByExample.Forcing.CompactnessFails.WideCond
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.HechlerIteration.Preserve
 
 /-!
@@ -19,7 +19,7 @@ successor step one uses the member of the family given by the stage. At a limit 
 countable support, and each index in the support gives an approximation to the named relation at an
 earlier step; one member of the family works for all these approximations.
 
-* `Frame.IsDifferentBook.unbounded`: the family remains unbounded.
+* `FSFrame.IsDifferentBook.unbounded`: the family remains unbounded.
 
 The proofs are adapted from `TopologyByExample.Forcing.CanjarIteration.Bounding`.
 
@@ -35,11 +35,11 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CanjarIteration Codes
 
-namespace Frame
+namespace FSFrame
 
 section Iteration
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- Every relation on the natural numbers has a code with countable support. -/
@@ -133,17 +133,6 @@ private theorem exists_code {α D : ZFSet.{u}} (hα : α ∈ insert I.L I.L)
     exact fun a ha ↦ ZFSet.mem_sUnion.mpr ⟨_, hmE (ZFSet.mem_sUnion.mpr
       ⟨_, mem_ran.mpr ⟨_, CanjarIteration.Codes.pair_apply hFf hx⟩, hq⟩), ha⟩
 
-/-- Successors of members of a stage are stages. -/
-private theorem succ_stage {α γ : ZFSet.{u}} (hα : α ∈ insert I.L I.L) (hγ : γ ∈ α) :
-    insert γ γ ∈ insert I.L I.L := by
-  have hγL := I.stage_subset hα hγ
-  rcases (ZFSet.isOrdinal_succ (I.L_ord.mem hγL)).mem_trichotomous I.L_ord with h | h | h
-  · exact ZFSet.mem_insert_of_mem _ h
-  · exact h ▸ ZFSet.mem_insert _ _
-  · rcases ZFSet.mem_insert_iff.mp h with h | h
-    · exact (ZFSet.mem_irrefl _ (h ▸ hγL)).elim
-    · exact (ZFSet.mem_asymm h hγL).elim
-
 /-- If the member `ξ` is hit by every approximation then it is hit by the named relation. -/
 private theorem limit_hit {α Γ B S ξ : ZFSet.{u}}
     (hα : α ∈ insert I.L I.L) {G : Set ZFSet.{u}}
@@ -189,7 +178,7 @@ private theorem limit_hit {α Γ B S ξ : ZFSet.{u}}
       rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
       · exact hγα
       · exact hoα.isTransitive _ hγα hx
-    have hδ := succ_stage I hα hγα
+    have hδ := (I.succ_stage hα hγα).1
     obtain ⟨r, hr, hrp, hrq⟩ := hG.directed hp hqG
     have hqα := (hΓ.sub n v q hjq).2.2
     have h2 := I.iter_le_restrict hα hδ hs hrp
@@ -250,7 +239,7 @@ private theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier) (h0L : ∅ ∈ I
   have hrow (γ : ZFSet.{u}) (hγ : γ ∈ S') : ∃ ξ ∈ I.W,
       Hits B ξ (Row Γ (insert γ γ) G) := by
     have hγα := (ZFSet.mem_inter.mp hγ).2
-    have hδ := succ_stage I hα hγα
+    have hδ := (I.succ_stage hα hγα).1
     have hδM := I.stage_mem hδ
     have hK := I.iter_generic_restrict hb hbf hα hδ (hle hγα) hG
     let K := {p | p ∈ G ∧ p ∈ I.conds (insert γ γ)}
@@ -350,7 +339,7 @@ private theorem unbounded_step {B β : ZFSet.{u}} (hB : B ∈ M.carrier)
   have hfn {p : ZFSet.{u}} (hp : p ∈ P.P) := ((I.mem_conds hαM).mp hp).2.2.1
   have hval {p ξ : ZFSet.{u}} (hp : p ∈ P.P) (h : ZFSet.pair β ξ ∈ p) : ξ ∈ I.W :=
     (ZFSet.pair_mem_prod.mp (((I.mem_conds hαM).mp hp).2.1 h)).2
-  have hRO : R ⊆ ZFSet.prod I.W I.W := ZFSet.sep_subset
+  have hRO : R ⊆ ZFSet.prod I.W I.W := nameValue_subset
   have hR : R ∈ N := I.eval_mem_ext hsub (apply_mem_codomain hbf hβ) hKs
   have h0 : (∅ : ZFSet.{u}) ∈ I.W := I.zero
   have hΓM := hΓ.mem
@@ -486,6 +475,6 @@ theorem IsDifferentBook.unbounded {B : ZFSet.{u}} (h : I.IsDifferentBook B hb hb
 
 end Iteration
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

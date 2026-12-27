@@ -36,7 +36,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {K U A B f E : ZFSet.{u}}
 
 /-- A finite set of elements of an internal set belongs to the model. -/
 theorem small_mem (hu : U ∈ V) (he : Small U E) : E ∈ V :=
-  trans (b3FinSubsetsIn_mem hu) ((Capture.Coding.fin_iff hu).mpr he)
+  trans (finSubsetsIn_mem hu) ((Capture.Coding.fin_iff hu).mpr he)
 
 /-- An operation with one value for every finite input. -/
 def Operation (U : ZFSet.{u}) (R : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
@@ -71,7 +71,7 @@ theorem take_step (hu : U ∈ V) (hr : Definable2 V R) (ho : Operation U R)
     (ha : A ∈ powersetIn V U) :
     ∃ B ∈ powersetIn V U, Step U R A B ∧ (IsCountableIn V A → IsCountableIn V B) := by
   obtain ⟨ha, hs⟩ := (mem_powersetIn hu).mp ha
-  have hi := b3FinSubsetsIn_mem ha
+  have hi := finSubsetsIn_mem ha
   have hm {E} (he : Small A E) : Small U E := ⟨he.1, fun _ h ↦ hs (he.2 h)⟩
   obtain ⟨f, hf, hff, h⟩ := exists_selector_of_definable hi hu hr fun E he ↦
     (ho _ (hm ((Capture.Coding.fin_iff ha).mp he))).exists

@@ -243,7 +243,7 @@ theorem map_good (S : Tame V X U A) (Z : Heights V K₁ ζ) (hT : Good V X U A K
   have hvc := CccPrecaliber.isCountableIn_of_finite (hK.trans hvK') hvf
   have hvm {j} : j ∈ apply h v ↔ ∃ i ∈ v, apply h i = j := H.mem_image hvK' hvc
   have hvi {i} (hi : i ∈ K₁) : apply h i ∈ apply h v ↔ i ∈ v := (H.mem_iff hi hvK').symm
-  have hv' : apply h v ∈ b3FinSubsetsIn V X := by
+  have hv' : apply h v ∈ finSubsetsIn V X := by
     refine (mem_finSubsetsIn_iff hX).mpr ⟨fun j hj ↦ ?_, (hvf.image (apply h)).subset fun j hj ↦
       hvm.mp hj⟩
     obtain ⟨i, hi, rfl⟩ := hvm.mp hj

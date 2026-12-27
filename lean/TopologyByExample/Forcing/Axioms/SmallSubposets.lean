@@ -10,11 +10,11 @@ public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 /-!
 # Martin's axiom for `σ`-centred posets of size `ℵ₁`
 
-`b3MAaleph1SigmaCentred M` is Martin's axiom, in a transitive model `M`, for `σ`-centred posets of
-size at most `ℵ₁` and families of at most `ℵ₁` dense sets. A `σ`-centred poset and `ℵ₁` dense
-subsets of it have a `σ`-centred subposet of size `ℵ₁` which is closed under witnesses for the dense
-sets. So, if `𝔠 = ℵ₂`, this axiom implies the axiom for all `σ`-centred posets
-(`b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn`).
+`MartinAxiomAleph1SigmaCentredIn M` is Martin's axiom, in a transitive model `M`, for `σ`-centred
+posets of size at most `ℵ₁` and families of at most `ℵ₁` dense sets. A `σ`-centred poset and `ℵ₁`
+dense subsets of it have a `σ`-centred subposet of size `ℵ₁` which is closed under witnesses for
+the dense sets. So, if `𝔠 = ℵ₂`, this axiom implies the axiom for all `σ`-centred posets
+(`ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn`).
 
 This file was written by Gemini (Google's AI model) and refactored by Claude (Anthropic's AI model)
 working under the direction of David R. MacIver.
@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing
 open ZFFormula
 
 /-- Martin's Axiom at `ℵ₁` for `σ`-centred forcing posets of size `≤ ℵ₁` inside `M`. -/
-def b3MAaleph1SigmaCentred (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+def MartinAxiomAleph1SigmaCentredIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ (poset : ForcingPoset M), IsSigmaCentredIn M poset →
     HasInjectionIn M poset.P (aleph1In M) →
     ∀ 𝒟 ∈ M, HasInjectionIn M 𝒟 (aleph1In M) → (∀ D ∈ 𝒟, poset.IsDense D) →
@@ -38,12 +38,12 @@ def b3MAaleph1SigmaCentred (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
         (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, poset.Le r p ∧ poset.Le r q) ∧
         (∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D)
 
-/-- Helper for `b3_subposet_of_aleph1_sigmaCentred`: definability of the one-step closure operator.
+/-- Helper for `subposet_of_aleph1_sigmaCentred`: definability of the one-step closure operator.
 -/
-theorem b3_subposet_step_def {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem subposet_step_def {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {𝒟 θ W : ZFSet.{u}}
     (h𝒟M : 𝒟 ∈ M) (hθM : θ ∈ M) (hWM : W ∈ M) :
-    let FinP := b3FinSubsetsIn M poset.P
+    let FinP := finSubsetsIn M poset.P
     let stepSet (Q : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun z =>
       z ∈ Q ∨
       (∃ p ∈ Q, ∃ D ∈ 𝒟, z ∈ D ∧ poset.Le z p ∧
@@ -53,8 +53,8 @@ theorem b3_subposet_step_def {M : Set ZFSet.{u}} [TransitiveModel M]
         ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧ ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W →
           ¬ (∀ x ∈ A, poset.Le z' x))) poset.P
     (∀ Q ∈ M, stepSet Q ∈ M) ∧ Definable3 M (fun _ Q Q' => Q' = stepSet Q) := by
-  let FinP := b3FinSubsetsIn M poset.P
-  have hFinPM : FinP ∈ M := b3FinSubsetsIn_mem poset.P_mem
+  let FinP := finSubsetsIn M poset.P
+  have hFinPM : FinP ∈ M := finSubsetsIn_mem poset.P_mem
   let stepSet (Q : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (fun z =>
     z ∈ Q ∨
     (∃ p ∈ Q, ∃ D ∈ 𝒟, z ∈ D ∧ poset.Le z p ∧
@@ -145,21 +145,21 @@ theorem b3_subposet_step_def {M : Set ZFSet.{u}} [TransitiveModel M]
         fun hz => let ⟨hzP, h⟩ := ZFSet.mem_sep.mp hz; hb z hzP h⟩
   exact ⟨hStepM, hStepDef⟩
 
-/-- Helper for `b3_subposet_of_aleph1_sigmaCentred`: finite-lower-bound closure `W2` injects into
+/-- Helper for `subposet_of_aleph1_sigmaCentred`: finite-lower-bound closure `W2` injects into
 `ω₁^M`. -/
-theorem b3_subposet_w2_inj {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem subposet_w2_inj {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {θ W Qk : ZFSet.{u}}
     (hθM : θ ∈ M) (hθOrd : ZFSet.IsOrdinal θ) (hWM : W ∈ M)
     (hWFunc : ZFSet.IsFunc θ poset.P W)
     (hQkM : Qk ∈ M) (ih : HasInjectionIn M Qk (aleph1In M)) :
-    let FinQk := b3FinSubsetsIn M Qk
+    let FinQk := finSubsetsIn M Qk
     let W2 := ZFSet.sep (fun z => ∃ A ∈ FinQk, (∀ x ∈ A, poset.Le z x) ∧
       ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧ ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W →
         ¬ (∀ x ∈ A, poset.Le z' x)) poset.P
     W2 ∈ M ∧ HasInjectionIn M W2 (aleph1In M) := by
   have h1M : aleph1In M ∈ M := aleph1In_mem
-  let FinQk := b3FinSubsetsIn M Qk
-  have hFinQkM : FinQk ∈ M := b3FinSubsetsIn_mem hQkM
+  let FinQk := finSubsetsIn M Qk
+  have hFinQkM : FinQk ∈ M := finSubsetsIn_mem hQkM
   let W2 := ZFSet.sep (fun z => ∃ A ∈ FinQk, (∀ x ∈ A, poset.Le z x) ∧
       ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧
         ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W → ¬ (∀ x ∈ A, poset.Le z' x)) poset.P
@@ -253,27 +253,27 @@ theorem b3_subposet_w2_inj {M : Set ZFSet.{u}} [TransitiveModel M]
       (hasInjectionIn_of_hasSurjectionIn hW2M hFinGoodM hSurj2)
       (hasInjectionIn_trans hFinGoodM hFinQkM h1M
         (hasInjectionIn_of_subset hFinGoodM ZFSet.sep_subset)
-        (b3_hasInjectionIn_finSubsetsIn hQkM h1M isCardinalIn_aleph1In omega_subset_aleph1In ih))
+        (hasInjectionIn_finSubsetsIn hQkM h1M isCardinalIn_aleph1In omega_subset_aleph1In ih))
   exact ⟨hW2M, hW2Inj⟩
 
 /-- Elementary subposet reduction for `σ`-centred posets: given ANY `σ`-centred `poset` in `M`
 and `𝒟 ∈ M` with `𝒟 ↪ ω₁^M` of dense subsets, there exists a `σ`-centred subposet `P' ⊆ poset.P`
 with `poset.one ∈ P'`, `P' ↪ ω₁^M`, and `D ∩ P'` dense in `P'` for all `D ∈ 𝒟`. -/
-theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M)
     {𝒟 : ZFSet.{u}} (h𝒟M : 𝒟 ∈ M) (h𝒟Inj1 : HasInjectionIn M 𝒟 (aleph1In M))
     (h𝒟Dense : ∀ D ∈ 𝒟, poset.IsDense D) :
     ∃ P' ∈ M, P' ⊆ poset.P ∧ poset.one ∈ P' ∧ HasInjectionIn M P' (aleph1In M) ∧
       (∀ D ∈ 𝒟, ∀ p ∈ P', ∃ q ∈ P', q ∈ D ∧ poset.Le q p) ∧
-      (∀ A ∈ b3FinSubsetsIn M P', (∃ r ∈ poset.P, ∀ x ∈ A, poset.Le r x) →
+      (∀ A ∈ finSubsetsIn M P', (∃ r ∈ poset.P, ∀ x ∈ A, poset.Le r x) →
         ∃ r ∈ P', ∀ x ∈ A, poset.Le r x) := by
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   obtain ⟨θ, hθM, hθOrd, W, hWM, hWFunc, hWSurj⟩ := TransitiveModel.choice poset.P_mem
   let PP := TransitiveModel.powersetIn M poset.P
   have hPPM : PP ∈ M := TransitiveModel.powersetIn_mem poset.P_mem
-  let FinP := b3FinSubsetsIn M poset.P
-  have hFinPM : FinP ∈ M := b3FinSubsetsIn_mem poset.P_mem
+  let FinP := finSubsetsIn M poset.P
+  have hFinPM : FinP ∈ M := finSubsetsIn_mem poset.P_mem
   -- One closure step `Q ↦ Q ∪ W1(Q) ∪ W2(Q)` inside `PP`!
   let stepSet (Q : ZFSet.{u}) : ZFSet.{u} :=
     ZFSet.sep (fun z => z ∈ Q ∨
@@ -283,7 +283,7 @@ theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel 
       (∃ A ∈ FinP, A ⊆ Q ∧ (∀ x ∈ A, poset.Le z x) ∧
         ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧
           ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W → ¬ (∀ x ∈ A, poset.Le z' x))) poset.P
-  obtain ⟨hStepM, hStepDef⟩ := b3_subposet_step_def poset h𝒟M hθM hWM
+  obtain ⟨hStepM, hStepDef⟩ := subposet_step_def poset h𝒟M hθM hWM
   have hQ0In : ({poset.one} : ZFSet.{u}) ∈ PP := (TransitiveModel.mem_powersetIn poset.P_mem).mpr
     ⟨TransitiveModel.singleton_mem poset.one_mem,
       fun x hx => ZFSet.mem_singleton.mp hx ▸ poset.one_mem_P⟩
@@ -332,21 +332,21 @@ theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel 
       let W1 := ZFSet.sep (fun z => ∃ p ∈ Qk, ∃ D ∈ 𝒟, z ∈ D ∧ poset.Le z p ∧
           ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧ ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W →
             ¬ (z' ∈ D ∧ poset.Le z' p)) poset.P
-      obtain ⟨hW1M, hW1Inj⟩ := b2_closure_W1_inj poset h𝒟M h𝒟Inj1 h𝒟Dense hθM hθOrd hWM hWFunc
+      obtain ⟨hW1M, hW1Inj⟩ := closure_W1_inj poset h𝒟M h𝒟Inj1 h𝒟Dense hθM hθOrd hWM hWFunc
         hWSurj hQkM hQkSub ih
-      let FinQk := b3FinSubsetsIn M Qk
+      let FinQk := finSubsetsIn M Qk
       let W2 := ZFSet.sep (fun z => ∃ A ∈ FinQk, (∀ x ∈ A, poset.Le z x) ∧
           ∃ ξ ∈ θ, ZFSet.pair ξ z ∈ W ∧ ∀ η ∈ ξ, ∀ z' ∈ poset.P, ZFSet.pair η z' ∈ W →
             ¬ (∀ x ∈ A, poset.Le z' x)) poset.P
-      obtain ⟨hW2M, hW2Inj⟩ := b3_subposet_w2_inj poset hθM hθOrd hWM hWFunc hQkM ih
+      obtain ⟨hW2M, hW2Inj⟩ := subposet_w2_inj poset hθM hθOrd hWM hWFunc hQkM ih
       have hSubStep : stepSet Qk ⊆ (Qk ∪ W1) ∪ W2 := fun z hz => by
         obtain ⟨hzP, hQ | h1 | ⟨A, hAFinP, hAQ, hRest⟩⟩ := ZFSet.mem_sep.mp hz
         · exact ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_union.mpr (Or.inl hQ)))
         · exact ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_sep.mpr ⟨hzP,
             h1⟩))))
-        · obtain ⟨hAM, _, hAFin⟩ := (mem_b3FinSubsetsIn poset.P_mem).mp hAFinP
+        · obtain ⟨hAM, _, hAFin⟩ := (mem_finSubsetsIn poset.P_mem).mp hAFinP
           exact ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_sep.mpr ⟨hzP, A,
-            (mem_b3FinSubsetsIn hQkM).mpr ⟨hAM, hAQ, hAFin⟩, hRest⟩))
+            (mem_finSubsetsIn hQkM).mpr ⟨hAM, hAQ, hAFin⟩, hRest⟩))
       exact hasInjectionIn_trans (hStepM Qk hQkM)
         (TransitiveModel.union_mem (TransitiveModel.union_mem hQkM hW1M) hW2M) h1M
         (hasInjectionIn_of_subset (hStepM Qk hQkM) hSubStep)
@@ -385,7 +385,7 @@ theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel 
         ⟨η, hθOrd.isTransitive _ hξθ hη, rfl, z', hz', hηz', hG.1, hG.2⟩
         (hξrk ▸ ZFSet.rank_lt_of_mem hη)⟩)⟩
   · -- Every finite `A ⊆ P'` is contained in `apply seq (zfNat m)` for some `m : ℕ`!
-    obtain ⟨hAM, hAP', n, f, hfM, hfBij⟩ := (mem_b3FinSubsetsIn hP'M).mp hAFinP'
+    obtain ⟨hAM, hAP', n, f, hfM, hfBij⟩ := (mem_finSubsetsIn hP'M).mp hAFinP'
     have hBoundA : ∀ (sz : ℕ) (B g : ZFSet.{u}), B ∈ M → B ⊆ P' → g ∈ M →
         IsBijection (zfNat sz) B g → ∃ m : ℕ, B ⊆ apply seq (zfNat m) := by
       intro sz
@@ -414,17 +414,17 @@ theorem b3_subposet_of_aleph1_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel 
         ⟨ξ₀.rank, ξ₀, hξ₀θ, rfl, r₀, hr₀P, hξ₀r₀, hr₀Le⟩
     refine ⟨z, (hP'Mem z).mpr ⟨m + 1, ?_⟩, hzLe⟩
     rw [hSeqSucc m]
-    have hAFinP : A ∈ FinP := (mem_b3FinSubsetsIn poset.P_mem).mpr
+    have hAFinP : A ∈ FinP := (mem_finSubsetsIn poset.P_mem).mpr
       ⟨hAM, fun x hx => (hStageMem m).2 (hmSub hx), n, f, hfM, hfBij⟩
     exact ZFSet.mem_sep.mpr ⟨hzP, Or.inr (Or.inr ⟨A, hAFinP, hmSub, hzLe, ξ, hξθ, hξz,
       fun η hη z' hz' hηz' hG => WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
         ⟨η, hθOrd.isTransitive _ hξθ hη, rfl, z', hz', hηz', hG⟩
         (hξrk ▸ ZFSet.rank_lt_of_mem hη)⟩)⟩
 
-/-- `b3MAaleph1SigmaCentred ∧ 𝔠 = ℵ₂` implies full `MartinAxiomSigmaCentredIn`! -/
-theorem b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn
+/-- `MartinAxiomAleph1SigmaCentredIn ∧ 𝔠 = ℵ₂` implies full `MartinAxiomSigmaCentredIn`! -/
+theorem ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn
     {M : Set ZFSet.{u}} [TransitiveModel M]
-    (hMA : b3MAaleph1SigmaCentred M) (hC2 : ContinuumEqAleph2In M) :
+    (hMA : MartinAxiomAleph1SigmaCentredIn M) (hC2 : ContinuumEqAleph2In M) :
     MartinAxiomSigmaCentredIn M := by
   have hPW := TransitiveModel.powersetIn_mem (M := M) TransitiveModel.omega_mem
   have h1M : aleph1In M ∈ M := aleph1In_mem
@@ -434,7 +434,7 @@ theorem b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn
     exact h𝒟Lt (hasInjectionIn_trans hPW aleph2In_mem h𝒟M hC2.2
       (hasInjectionIn_cardSuccIn_of_not_hasInjectionIn h𝒟M h1M hNo))
   obtain ⟨P', hP'M, hP'SubP, hOneP', hP'Inj1, hP'Dense, hP'FinLB⟩ :=
-    b3_subposet_of_aleph1_sigmaCentred poset h𝒟M h𝒟Inj1 h𝒟Dense
+    subposet_of_aleph1_sigmaCentred poset h𝒟M h𝒟Inj1 h𝒟Dense
   let le' := poset.le ∩ ZFSet.prod P' P'
   let poset' : ForcingPoset M := {
     P := P'
@@ -503,7 +503,7 @@ theorem b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn
       refine ⟨hC'Sub, fun A hAM hAC' hAFin => ?_⟩
       obtain ⟨r₀, hr₀P, hr₀Le⟩ := (hCentred C hC𝒞).2 A hAM (fun x hx => (h1 x (hAC' hx)).1) hAFin
       obtain ⟨r, hrP', hrLe⟩ := hP'FinLB A
-        ((mem_b3FinSubsetsIn hP'M).mpr ⟨hAM, fun x hx => hC'Sub (hAC' hx), hAFin⟩) ⟨r₀, hr₀P, hr₀Le⟩
+        ((mem_finSubsetsIn hP'M).mpr ⟨hAM, fun x hx => hC'Sub (hAC' hx), hAFin⟩) ⟨r₀, hr₀P, hr₀Le⟩
       exact ⟨r, hrP', fun x hx => ZFSet.mem_inter.mpr
         ⟨hrLe x hx, ZFSet.pair_mem_prod.mpr ⟨hrP', hC'Sub (hAC' hx)⟩⟩⟩
     · obtain ⟨C, hC𝒞, hpC⟩ := hCov p (hP'SubP hpP')

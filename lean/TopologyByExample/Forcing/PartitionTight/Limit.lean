@@ -55,7 +55,7 @@ theorem allTable_tabs (E : Ctx S hβ C Ω θ N) : allTable S hβ ∈ tabs S hβ 
     ⟨r, (P S hβ).le_refl r hr, ZFSet.pair_mem_prod.mpr ⟨hr, nd_mem_omega _⟩⟩⟩
 
 /-- The tree of all nodes meets the line above some node. -/
-theorem exists_meets_univ (E : Ctx S hk C Ω θ N)
+private theorem exists_meets_univ_of_forall_generic (E : Ctx S hk C Ω θ N)
     (hq : IsNGenericIn M.carrier (P S hk) N q)
     (hF : ∀ K, IsGeneric (P S hk) K → q ∈ K →
       Fast C Ω ℓ (reals (genericSubmodel (P S hk) N K))) : ∃ w, Meets C ℓ Set.univ w := by
@@ -74,7 +74,8 @@ theorem exists_meetP_allTable (E : Ctx S hβ C Ω θ N) (hk : k ∈ insert κ κ
     (hF : ∀ K, IsGeneric (P S hk) K → q ∈ K →
       Fast C Ω ℓ (reals (genericSubmodel (P S hk) N K))) :
     ∃ w, ∀ s ∈ (P S hβ).P, MeetP S hβ (lineRel C ℓ) k (allTable S hβ) s (nd w) (restrict s k) := by
-  obtain ⟨w₁, hw₁⟩ := exists_meets_univ (E.stage hk hkb hkN) hq hF
+  obtain ⟨w₁, hw₁⟩ :=
+    exists_meets_univ_of_forall_generic (E.stage hk hkb hkN) hq hF
   refine ⟨w₁, fun s hs ↦ meetP_of_forall hkb (res_mem hk hs) fun K _ hsK l ↦ ?_⟩
   obtain ⟨w, -, h⟩ := hw₁ l
   exact ⟨w, ⟨s, mem_quot.mpr ⟨hs, hsK⟩, (P S hβ).le_refl s hs,

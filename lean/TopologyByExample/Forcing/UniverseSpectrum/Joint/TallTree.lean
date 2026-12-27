@@ -48,7 +48,7 @@ theorem builds_tree_columns :
       SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier := by
   refine builds_pair_stage.step fun K hk ↦ ?_
   obtain ⟨hs, S, T, hS, hT, hSS, hTT, hccc⟩ := hk
-  refine ⟨b3SouslinTreePoset S hS hSS, fun G hG ↦ ?_⟩
+  refine ⟨souslinTreePoset S hS hSS, fun G hG ↦ ?_⟩
   let N := K.extend _ hG
   have hN := RemovesQSets.of_pair K hS hSS hG hT hTT hccc
   obtain ⟨hs', hb, hcov, hw, he, hu, hs2, hv, hc, hp, hr⟩ :=

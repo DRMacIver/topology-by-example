@@ -63,10 +63,10 @@ private theorem escapesThin_of_lastStep {W N : CTM.{u}} (h : LastStep W N) {b : 
   cases h with
   | refl => exact hW
   | @souslinTree S hS hT G hG =>
-    have hsub := subset_genericExtension (b3SouslinTreePoset S hS hT) hG.one_mem
+    have hsub := subset_genericExtension (souslinTreePoset S hS hT) hG.one_mem
     intro D hD hDω hD1
     obtain ⟨C, hC, hC1, hCω, hDC⟩ := ccc_exists_ground_cover W _
-      (b3SouslinTreePoset_hasCCC S hS hT) hG hD (powersetIn_mem hw) (fun x hx ↦ by
+      (souslinTreePoset_hasCCC S hS hT) hG hD (powersetIn_mem hw) (fun x hx ↦ by
         obtain ⟨hxN, hxw⟩ := (mem_powersetIn omega_mem).mp (hDω hx)
         exact (mem_powersetIn hw).mpr
           ⟨souslinTree_subset_mem W hS hT hG hxN hw isCountableIn_omega hxw, hxw⟩) hD1

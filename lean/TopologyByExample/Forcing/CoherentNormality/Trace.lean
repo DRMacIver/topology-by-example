@@ -66,8 +66,8 @@ theorem exists_common_trace (hT : T ∈ K) (hu : ¬ IsCountableIn K T) (hB : B �
   have hm := marked_def (K := K) hB
   let V := ZFSet.sUnion T ∪ T
   have hV : V ∈ K := union_mem (sUnion_mem hT) hT
-  let F := ZFSet.sep (fun f ↦ ∃ t ∈ T, Marked B t f) (b3FinSubsetsIn K V)
-  have hF : F ∈ K := sep_mem_of_definable (by zfdef [hm]) (b3FinSubsetsIn_mem hV)
+  let F := ZFSet.sep (fun f ↦ ∃ t ∈ T, Marked B t f) (finSubsetsIn K V)
+  have hF : F ∈ K := sep_mem_of_definable (by zfdef [hm]) (finSubsetsIn_mem hV)
   have hFt (t) (ht : t ∈ T) : ∃ f ∈ F, Marked B t f := by
     have hfin : Set.Finite (insert t {z | z ∈ t ∧ z ∉ B}) := (hf t ht).insert t
     obtain ⟨f, hfK, hff, hfm⟩ := CohenSymmetry.realise_finite (M := K) hfin (by
@@ -76,7 +76,7 @@ theorem exists_common_trace (hT : T ∈ K) (hu : ¬ IsCountableIn K T) (hB : B �
     have hmk : Marked B t f :=
       ⟨(hfm _).mpr (.inl rfl), fun z hz ↦ (hfm z).mp hz,
         fun z hz hzB ↦ (hfm z).mpr (.inr ⟨hz, hzB⟩)⟩
-    refine ⟨f, ZFSet.mem_sep.mpr ⟨(mem_b3FinSubsetsIn hV).mpr ⟨hfK, fun z hz ↦ ?_, hff⟩, t, ht,
+    refine ⟨f, ZFSet.mem_sep.mpr ⟨(mem_finSubsetsIn hV).mpr ⟨hfK, fun z hz ↦ ?_, hff⟩, t, ht,
       hmk⟩, hmk⟩
     rcases hmk.2.1 z hz with rfl | ⟨hz, -⟩
     · exact ZFSet.mem_union.mpr (.inr ht)
@@ -84,7 +84,7 @@ theorem exists_common_trace (hT : T ∈ K) (hu : ¬ IsCountableIn K T) (hB : B �
   have hFu : ¬ IsCountableIn K F := fun h ↦ hu (countable_of_relation hT hF h hm hFt
     fun t _ t' _ f _ h h' ↦ h.eq_left h')
   obtain ⟨D, hD, hDF, hDu, r, hr, hDr⟩ := delta_system_lemma hF hFu fun f hf ↦
-    ((mem_b3FinSubsetsIn hV).mp (ZFSet.mem_sep.mp hf).1).2.2
+    ((mem_finSubsetsIn hV).mp (ZFSet.mem_sep.mp hf).1).2.2
   let T₁ := ZFSet.sep (fun t ↦ ∃ f ∈ D, Marked B t f) T
   have hT₁ : T₁ ∈ K := sep_mem_of_definable (by zfdef [hm]) hT
   have hm' : Definable2 K (fun f t ↦ Marked B t f) := by zfdef [hm]

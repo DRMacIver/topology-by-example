@@ -318,16 +318,16 @@ private theorem nsvProdJoin_mem_raw {M₀ : Set ZFSet.{u}} [TransitiveModel M₀
     · obtain ⟨v₂, hp2⟩ := mem_dom.mp hi2
       obtain ⟨G₀, hG0, G₁, hG1, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hq₂S hp2)).2
       obtain ⟨hF0, hF1⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hq₁S hp1)).2
-      have hU0 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF0
-      have hV0 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hG0
-      have hU1 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF1
-      have hV1 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hG1
-      have hFG0 : F₀ ∪ G₀ ∈ nsvFinSubsetsIn M₀ (nsvAllTriples M₀) :=
-        (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU0.1 hV0.1,
+      have hU0 := (mem_finSubsetsIn nsvAllTriples_mem).mp hF0
+      have hV0 := (mem_finSubsetsIn nsvAllTriples_mem).mp hG0
+      have hU1 := (mem_finSubsetsIn nsvAllTriples_mem).mp hF1
+      have hV1 := (mem_finSubsetsIn nsvAllTriples_mem).mp hG1
+      have hFG0 : F₀ ∪ G₀ ∈ finSubsetsIn M₀ (nsvAllTriples M₀) :=
+        (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU0.1 hV0.1,
           fun _ h => (ZFSet.mem_union.mp h).elim (fun hx => hU0.2.1 hx) (fun hx => hV0.2.1 hx),
           isFiniteIn_union hU0.1 hV0.1 hU0.2.2 hV0.2.2⟩
-      have hFG1 : F₁ ∪ G₁ ∈ nsvFinSubsetsIn M₀ (nsvAllTriples M₀) :=
-        (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU1.1 hV1.1,
+      have hFG1 : F₁ ∪ G₁ ∈ finSubsetsIn M₀ (nsvAllTriples M₀) :=
+        (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU1.1 hV1.1,
           fun _ h => (ZFSet.mem_union.mp h).elim (fun hx => hU1.2.1 hx) (fun hx => hV1.2.1 hx),
           isFiniteIn_union hU1.1 hV1.1 hU1.2.2 hV1.2.2⟩
       exact ⟨F₀ ∪ G₀, F₁ ∪ G₁, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
@@ -346,16 +346,16 @@ private theorem nsvProdJoin_mem_raw {M₀ : Set ZFSet.{u}} [TransitiveModel M₀
     · obtain ⟨v₁, hp1⟩ := mem_dom.mp hi1
       obtain ⟨F₀, hF0, F₁, hF1, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp (hq₁S hp1)).2
       obtain ⟨hG0, hG1⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hq₂S hp2)).2
-      have hU0 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF0
-      have hV0 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hG0
-      have hU1 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hF1
-      have hV1 := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hG1
-      have hFG0 : F₀ ∪ G₀ ∈ nsvFinSubsetsIn M₀ (nsvAllTriples M₀) :=
-        (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU0.1 hV0.1,
+      have hU0 := (mem_finSubsetsIn nsvAllTriples_mem).mp hF0
+      have hV0 := (mem_finSubsetsIn nsvAllTriples_mem).mp hG0
+      have hU1 := (mem_finSubsetsIn nsvAllTriples_mem).mp hF1
+      have hV1 := (mem_finSubsetsIn nsvAllTriples_mem).mp hG1
+      have hFG0 : F₀ ∪ G₀ ∈ finSubsetsIn M₀ (nsvAllTriples M₀) :=
+        (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU0.1 hV0.1,
           fun _ h => (ZFSet.mem_union.mp h).elim (fun hx => hU0.2.1 hx) (fun hx => hV0.2.1 hx),
           isFiniteIn_union hU0.1 hV0.1 hU0.2.2 hV0.2.2⟩
-      have hFG1 : F₁ ∪ G₁ ∈ nsvFinSubsetsIn M₀ (nsvAllTriples M₀) :=
-        (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU1.1 hV1.1,
+      have hFG1 : F₁ ∪ G₁ ∈ finSubsetsIn M₀ (nsvAllTriples M₀) :=
+        (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨TransitiveModel.union_mem hU1.1 hV1.1,
           fun _ h => (ZFSet.mem_union.mp h).elim (fun hx => hU1.2.1 hx) (fun hx => hV1.2.1 hx),
           isFiniteIn_union hU1.1 hV1.1 hU1.2.2 hV1.2.2⟩
       exact ⟨F₀ ∪ G₀, F₁ ∪ G₁, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
@@ -475,7 +475,7 @@ private theorem nsvProd_xSeq_exists {M₀ : Set ZFSet.{u}} [TransitiveModel M₀
       have hqS := ((mem_finPartialFunsIn (M := M₀) nsvProdIdx_mem nsvAllConds_mem).mp
         (mem_nsvProdRaw.mp hqR).1).2.1
       have hF0 := (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hqS hpq)).2).1
-      have htT := ((mem_nsvFinSubsetsIn (M := M₀) nsvAllTriples_mem).mp hF0).2.1 htF
+      have htT := ((mem_finSubsetsIn (M := M₀) nsvAllTriples_mem).mp hF0).2.1 htF
       exact ⟨q, hqH, F₀, F₁, hpq, t, htF, (nsvBasicHit_iff_raw (M := M₀) htT).mp hHit⟩
     · rintro ⟨q, hqH, F₀, F₁, hpq, t, htF, hHit⟩
       have hqR := (mem_nsvProdP.mp (hH.toIsFilter.subset
@@ -483,7 +483,7 @@ private theorem nsvProd_xSeq_exists {M₀ : Set ZFSet.{u}} [TransitiveModel M₀
       have hqS := ((mem_finPartialFunsIn (M := M₀) nsvProdIdx_mem nsvAllConds_mem).mp
         (mem_nsvProdRaw.mp hqR).1).2.1
       have hF0 := (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hqS hpq)).2).1
-      have htT := ((mem_nsvFinSubsetsIn (M := M₀) nsvAllTriples_mem).mp hF0).2.1 htF
+      have htT := ((mem_finSubsetsIn (M := M₀) nsvAllTriples_mem).mp hF0).2.1 htF
       exact ⟨q, hqH, _, hpq, _, _, rfl, rfl, F₀, F₁, rfl, t, htF,
         (nsvBasicHit_iff_raw (M := M₀) htT).mpr hHit⟩
   have hXofM : ∀ n ∈ ZFSet.omega, Xof n ∈ M₂.carrier := fun n hnW => by
@@ -571,9 +571,9 @@ theorem nsvProd_dense_sep {M₀ M₁ : Set ZFSet.{u}}
     ext t; simp only [mem_nsvTriplesIn, h1Eq]
   obtain ⟨_, F₀', hF0', F₁', hF1', hpEq, hDisj⟩ := ZFSet.mem_sep.mp hF
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpEq
-  rw [hTrEq, nsvFinSubsetsIn_eq_of_subset hSub (nsvTriplesIn_mem hC₀M₀)] at hF0' hF1'
-  obtain ⟨hF₀M₀, hF₀Sub, hF₀Fin⟩ := (mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC₀M₀)).mp hF0'
-  obtain ⟨hF₁M₀, hF₁Sub, hF₁Fin⟩ := (mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC₀M₀)).mp hF1'
+  rw [hTrEq, finSubsetsIn_eq_of_subset hSub (nsvTriplesIn_mem hC₀M₀)] at hF0' hF1'
+  obtain ⟨hF₀M₀, hF₀Sub, hF₀Fin⟩ := (mem_finSubsetsIn (nsvTriplesIn_mem hC₀M₀)).mp hF0'
+  obtain ⟨hF₁M₀, hF₁Sub, hF₁Fin⟩ := (mem_finSubsetsIn (nsvTriplesIn_mem hC₀M₀)).mp hF1'
   have hDM₁ : D ∈ M₁ := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ n ∈ ρ 1, ∃ p ∈ ρ 0, ∃ i v, p = ZFSet.pair i v ∧ i = ZFSet.pair (ρ 2) n ∧
@@ -632,12 +632,12 @@ theorem nsvProd_dense_sep {M₀ M₁ : Set ZFSet.{u}}
   let q' := insert (ZFSet.pair i (ZFSet.pair F₀ F₁)) q
   have hiIdx : i ∈ nsvProdIdx M₀ := ZFSet.pair_mem_prod.mpr ⟨hC₀, hnW⟩
   have hiM₀ : i ∈ M₀ := TransitiveModel.trans nsvProdIdx_mem hiIdx
-  have hF₀All : F₀ ∈ nsvFinSubsetsIn M₀ (nsvAllTriples M₀) :=
-    (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨hF₀M₀, fun t ht =>
+  have hF₀All : F₀ ∈ finSubsetsIn M₀ (nsvAllTriples M₀) :=
+    (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨hF₀M₀, fun t ht =>
       let ⟨ξ, hξ, α, hα, k, hk, htEq, _⟩ := mem_nsvTriplesIn.mp (hF₀Sub ht)
       htEq ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hα⟩, hk⟩, hF₀Fin⟩
-  have hF₁All : F₁ ∈ nsvFinSubsetsIn M₀ (nsvAllTriples M₀) :=
-    (mem_nsvFinSubsetsIn nsvAllTriples_mem).mpr ⟨hF₁M₀, fun t ht =>
+  have hF₁All : F₁ ∈ finSubsetsIn M₀ (nsvAllTriples M₀) :=
+    (mem_finSubsetsIn nsvAllTriples_mem).mpr ⟨hF₁M₀, fun t ht =>
       let ⟨ξ, hξ, α, hα, k, hk, htEq, _⟩ := mem_nsvTriplesIn.mp (hF₁Sub ht)
       htEq ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hα⟩, hk⟩, hF₁Fin⟩
   have hq'M₀ : q' ∈ M₀ := TransitiveModel.insert_mem
@@ -742,9 +742,9 @@ theorem nsvProdPoset_generic_separates {M₀ : Set ZFSet.{u}} [TransitiveModel M
     ext t; simp only [mem_nsvTriplesIn, h1Eq]
   obtain ⟨_, F₀', hF0', F₁', hF1', hpEq, _⟩ := ZFSet.mem_sep.mp hF
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpEq
-  rw [hTrEq, nsvFinSubsetsIn_eq_of_subset hSub (nsvTriplesIn_mem hC₀M₀)] at hF0' hF1'
-  have hF₀Sub := ((mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC₀M₀)).mp hF0').2.1
-  have hF₁Sub := ((mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC₀M₀)).mp hF1').2.1
+  rw [hTrEq, finSubsetsIn_eq_of_subset hSub (nsvTriplesIn_mem hC₀M₀)] at hF0' hF1'
+  have hF₀Sub := ((mem_finSubsetsIn (nsvTriplesIn_mem hC₀M₀)).mp hF0').2.1
+  have hF₁Sub := ((mem_finSubsetsIn (nsvTriplesIn_mem hC₀M₀)).mp hF1').2.1
   obtain ⟨hDM₁, hDDense⟩ := nsvProd_dense_sep hSub h1Eq hBM hcM hA hC₀ hF
   obtain ⟨q, hqH, hqD⟩ := hH.meets_dense _ hDM₁ hDDense
   obtain ⟨_, n, hnW, G₀, G₁, hqG, hF0G, hF1G⟩ := ZFSet.mem_sep.mp hqD
@@ -769,7 +769,7 @@ theorem nsvProdPoset_generic_separates {M₀ : Set ZFSet.{u}} [TransitiveModel M
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hrFn.2 (ZFSet.pair C₀ n) _ _ hpr1 hpr2)
     have hq'S := ((mem_finPartialFunsIn (M := M₀) nsvProdIdx_mem nsvAllConds_mem).mp
       (mem_nsvProdRaw.mp (mem_nsvProdP.mp (hH.toIsFilter.subset hq'H)).1).1).2.1
-    have ht₀T : t₀ ∈ nsvAllTriples M₀ := ((mem_nsvFinSubsetsIn nsvAllTriples_mem).mp
+    have ht₀T : t₀ ∈ nsvAllTriples M₀ := ((mem_finSubsetsIn nsvAllTriples_mem).mp
       (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hq'S hq'G)).2).1).2.1 ht₀G'
     have ht₁T : t₁ ∈ nsvAllTriples M₀ := by
       obtain ⟨ξ', hξ', α', hα', k', hk', htEq', _⟩ := mem_nsvTriplesIn.mp (hF₁Sub htF₁)

@@ -54,12 +54,12 @@ def Serves (C A B e D F l p x i z E w r : ZFSet.{u}) : Prop :=
   r ⊆ p ∧ (∀ k ∈ F, Free e r k) ∧ (Ev fun k ↦ ZFSet.pair l k ∈ A → ¬Free e r k) ∧
     (∀ k ∈ ZFSet.omega.{u}, z ⊆ k → ZFSet.pair i k ∈ B → Free e r k) ∧
     (∀ k ∈ ZFSet.omega.{u}, k ⊆ x → k ∉ F → Free e p k → Follows e r w k) ∧
-    ∀ v ∈ b3FinSubsetsIn V ZFSet.omega, v ⊆ F → Corn V C B e D F x i z E r v
+    ∀ v ∈ finSubsetsIn V ZFSet.omega, v ⊆ F → Corn V C B e D F x i z E r v
 
 /-- The graded sets for which there are conditions for all values. -/
 noncomputable def served (C A B e D F l p : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun u ↦ ∃ x ∈ ZFSet.omega.{u}, ∃ i ∈ aleph1In V, ∃ z ∈ ZFSet.omega.{u},
-    ∃ E ∈ finSets V, IsTup V u x i z E ∧ ∀ w ∈ b3FinSubsetsIn V ZFSet.omega, (∀ k ∈ w, k ⊆ x) →
+    ∃ E ∈ finSets V, IsTup V u x i z E ∧ ∀ w ∈ finSubsetsIn V ZFSet.omega, (∀ k ∈ w, k ⊆ x) →
       ∃ r ∈ C, Serves V C A B e D F l p x i z E w r) (graded V)
 
 variable {V} {B A e Y T D F l p r x i z E c w u θ N : ZFSet.{u}}
@@ -89,7 +89,7 @@ def CodeTable (V : Set ZFSet.{u}) [TransitiveModel V] (T C D : ZFSet.{u}) : Prop
   ∀ r ∈ C, ∀ m ∈ rows V, ∃ i ∈ graded V, ZFSet.pair m i ∈ rel V T ∧ ∃ a ∈ C, a ⊆ r ∧
     ZFSet.pair a i ∈ D
 
-theorem finSubsets_omega : w ∈ b3FinSubsetsIn V ZFSet.omega ↔
+theorem finSubsets_omega : w ∈ finSubsetsIn V ZFSet.omega ↔
     w ⊆ ZFSet.omega ∧ {x | x ∈ w}.Finite := mem_finSubsetsIn_iff omega_mem
 
 section Step
@@ -144,7 +144,7 @@ private theorem serves_one (hT : CodeTable V T (Cnd V B A e Y) D) (hp : p ∈ Cn
     obtain ⟨g1, g0⟩ := hqw (zfNat k) (zfNat_mem_iff.mpr
       (Nat.lt_succ_of_le (zfNat_subset_iff.mp hkm))) hkF hkp
     exact ⟨fun h ↦ (g1 h).mono fun _ h ↦ hqp₂ (hrq h), fun h ↦ (g0 h).mono fun _ h ↦ hqp₂ (hrq h)⟩
-  · have hvV := trans (b3FinSubsetsIn_mem omega_mem) hv
+  · have hvV := trans (finSubsetsIn_mem omega_mem) hv
     obtain ⟨q, hq, hqr, hqF, hmin⟩ := S.coding.exists_corner hr hF hvV hFm hrF
     obtain ⟨y, hy, hqy⟩ := hΓ q hq hqr hqF
     obtain ⟨hy1, hy2, -, hyD⟩ := Φ.property.2 y hy
@@ -176,7 +176,7 @@ private theorem served_meets (hT : CodeTable V T (Cnd V B A e Y) D) (hp : p ∈ 
   refine ⟨_, ZFSet.mem_sep.mpr ⟨hu, _, zfNat_mem_omega m, j, hj, y, hy, E', hE', isTup hj hy hE',
     fun w hw hwm ↦ ?_⟩, pair_mem_rel.mpr ⟨⟨zfNat_mem_omega m, hc⟩, hu, fun _ h ↦ h, hcE'⟩⟩
   have hw' : w ∈ powersetIn V (zfNat.{u} (m + 1)) := by
-    refine (mem_powersetIn hmV).mpr ⟨trans (b3FinSubsetsIn_mem omega_mem) hw, fun k hk ↦ ?_⟩
+    refine (mem_powersetIn hmV).mpr ⟨trans (finSubsetsIn_mem omega_mem) hw, fun k hk ↦ ?_⟩
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp ((finSubsets_omega.mp hw).1 hk)
     exact zfNat_mem_iff.mpr (Nat.lt_succ_of_le (zfNat_subset_iff.mp (hwm _ hk)))
   obtain ⟨-, h1, h2⟩ := hjoin _ _ _ _ ⟨w, hw', rfl⟩
@@ -201,10 +201,10 @@ theorem exists_step_table {L n : ZFSet.{u}} (hm : Model V θ N)
   have hnN : ∀ n : ℕ, zfNat.{u} n ∈ N := fun n ↦ hm.countable_subset hωN isCountableIn_omega
     (zfNat_mem_omega n)
   have h1N := hm.aleph1 hpN
-  have hfin {v : ZFSet.{u}} (h : v ∈ b3FinSubsetsIn V ZFSet.omega) : v ∈ N :=
+  have hfin {v : ZFSet.{u}} (h : v ∈ finSubsetsIn V ZFSet.omega) : v ∈ N :=
     hm.finite_mem hpN (finSubsets_omega.mp h).2 fun k hk ↦
       hm.countable_subset hωN isCountableIn_omega ((finSubsets_omega.mp h).1 hk)
-  have hnat {v : ZFSet.{u}} {k : ℕ} (h : v ⊆ zfNat k) : v ∈ b3FinSubsetsIn V ZFSet.omega := by
+  have hnat {v : ZFSet.{u}} {k : ℕ} (h : v ⊆ zfNat k) : v ∈ finSubsetsIn V ZFSet.omega := by
     refine finSubsets_omega.mpr ⟨fun y hy ↦ isOrdinal_omega.isTransitive _ (zfNat_mem_omega k)
       (h hy), Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top ?_ (size_mono h))⟩
     rw [size_zfNat]; exact ENat.natCast_ne_top k

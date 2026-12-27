@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3372
+resolution: equivalent
+equivalent_to: TBE-OP-1212
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.lewis_iff
+points: 60
+notes: >-
+  For the pseudo-arc, a nondegenerate connected family of self-maps
+  containing any nonconstant map forces the entire self-map space to
+  be connected, by relative approximate lifting and closedness of the
+  component of the constant maps. In particular such a family exists if
+  and only if one exists through a homeomorphism. The choice between the
+  two alternatives remains open as TBE-OP-1212.

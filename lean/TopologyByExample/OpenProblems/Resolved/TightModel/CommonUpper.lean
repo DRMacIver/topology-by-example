@@ -50,11 +50,11 @@ theorem at_level (ht : t ∈ G) (hα : α ∈ aleph1In M.carrier) (hle : dom t �
       obtain ⟨s, hs, he, hrs⟩ := E.souslin.2.2.2.2.1 r hr _
         (union_mem_of_isOrdinal isOrdinal_aleph1In (E.souslin.isOrdinal_dom hr) hα)
         (fun _ h ↦ ZFSet.mem_union.mpr (.inl h))
-      refine ⟨s, hs, (souslinTreePoset_le_iff M E.tree E.souslin).mpr ⟨hs, hr, hrs⟩, ?_⟩
+      refine ⟨s, hs, (souslinTreePoset_le_iff E.tree E.souslin).mpr ⟨hs, hr, hrs⟩, ?_⟩
       rw [he]
       exact fun _ h ↦ ZFSet.mem_union.mpr (.inr h))
   obtain ⟨r, hr, he, hrs⟩ := TreePoset.exists_restrict E.souslin (hg.subset hs) hα has
-  have h := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have h := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   exact ⟨r, hg.upward hs hr (h.mpr ⟨hg.subset hs, hr, hrs⟩), he,
     TreePoset.subset_of_dom (TreePoset.tree_isFunction E.souslin (hg.subset hs))
       (h.mp hst).2.2 hrs (he.symm ▸ hle)⟩

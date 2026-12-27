@@ -90,7 +90,7 @@ private theorem Codes.lift {r : ZFSet.{u} → ZFSet.{u} → Prop} (h : Codes V I
   let T (d p : ZFSet.{u}) := (∀ x ∈ p, ∃ b ∈ d, U b x) ∧ (∀ b ∈ d, ∃ x ∈ p, U b x)
   have hT : Definable2 V T := by zfdef [hU]
   have hw := omega_mem (M := V)
-  refine ⟨_, b3FinSubsetsIn_mem hB, b3_hasInjectionIn_finSubsetsIn hB hw
+  refine ⟨_, finSubsetsIn_mem hB, hasInjectionIn_finSubsetsIn hB hw
     (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hcB, T, hT, ?_, ?_⟩
   · intro p hpp
     obtain ⟨hpi, hpf⟩ := hp p hpp
@@ -109,7 +109,7 @@ private theorem Codes.lift {r : ZFSet.{u} → ZFSet.{u} → Prop} (h : Codes V I
       intro x hx
       obtain ⟨c, hc, hcx⟩ := h1.1 x hx
       obtain ⟨y, hy, hcy⟩ := h2.2 c hc
-      exact ⟨y, hy, hu' c (((mem_b3FinSubsetsIn hB).mp hd).2.1 hc)
+      exact ⟨y, hy, hu' c (((mem_finSubsetsIn hB).mp hd).2.1 hc)
         x ((hp a ha).1 hx) y ((hp b hb).1 hy) hcx hcy⟩
     exact hs p hpp q hqp (key p q hpp hqp htp htq) (key q p hqp hpp htq htp)
 

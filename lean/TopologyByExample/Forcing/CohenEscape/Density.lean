@@ -86,14 +86,14 @@ theorem escape_at (hG : IsGeneric (Add M) G)
     ∀ N ∈ ZFSet.omega, ∃ n ∈ ZFSet.omega, n ∉ N ∧
       ∃ k ∈ ZFSet.omega, Offers R X a n k ∧ k ∈ apply g n := by
   intro N hN
-  have hd := success_definable (nsvFinSubsetsIn_mem aleph1In_mem) hR.mem hX.mem
+  have hd := success_definable (finSubsetsIn_mem aleph1In_mem) hR.mem hX.mem
     (trans aleph1In_mem ha) (trans omega_mem hN) hπ (trans aleph2In_mem hξ)
   obtain ⟨q, hq, n, hn, hlate, k, hk, s, hs, hsa, hrec, hbits, l, hl, hkl, ho, hz⟩ :=
     meets_of_cofinal hG hd (extend_test hG hR hX hi hξ ha hN hf hh ht)
   have he := hg n hn l hl q hq ((written_iff hi hn hl).mp ho) fun r hr ↦
     (written_iff hi hn (isOrdinal_omega.isTransitive _ hl hr)).mp (hz r hr)
   refine ⟨n, hn, hlate, k, hk, ⟨s, finite_out
-    ((mem_nsvFinSubsetsIn aleph1In_mem).mp hs).2.2, hsa, ?_,
+    ((mem_finSubsetsIn aleph1In_mem).mp hs).2.2, hsa, ?_,
     hR.holds hG (record_mem ha hn hk hs) hq hrec⟩, he.symm ▸ hkl⟩
   exact fun i h ↦ hX.holds hG (isOrdinal_aleph1In.isTransitive _ ha (hsa h)) hq (hbits i h)
 

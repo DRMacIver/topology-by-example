@@ -127,13 +127,13 @@ theorem false_of_idealPrincipleIn (m : MeasureRep.{u, v} M.carrier P)
   have hPM := P.P_mem
   have hle := definable_le P
   have hEM := h₀.mem
-  have hF := b3FinSubsetsIn_mem hW
+  have hF := finSubsetsIn_mem hW
   obtain ⟨r, hr, ⟨e, he, h⟩, -⟩ := hG.meets_definable_denseBelow hpG
-    (Q := fun r ↦ ∃ e ∈ b3FinSubsetsIn M.carrier (aleph1In M.carrier),
+    (Q := fun r ↦ ∃ e ∈ finSubsetsIn M.carrier (aleph1In M.carrier),
       ∀ β ∈ X ∩ b, β ∉ e → ∀ t ∈ P.P, P.Le t r → ZFSet.pair t (ZFSet.pair β b) ∉ E)
     (by
       generalize X ∩ b = Y at *
-      generalize b3FinSubsetsIn M.carrier (aleph1In M.carrier) = F at *
+      generalize finSubsetsIn M.carrier (aleph1In M.carrier) = F at *
       zfdef [hle]) (hf b hbW)
   refine ((mem_finSubsetsIn_iff hW).mp he).2.subset ?_
   rintro a ⟨haX, hab⟩

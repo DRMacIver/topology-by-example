@@ -144,27 +144,27 @@ structure Reading (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
   mem : E ∈ N.carrier
   node : s₀ ∈ S
   mono : ∀ s ∈ S, ∀ t ∈ S, s ⊆ t → ∀ z, ZFSet.pair s z ∈ E → ZFSet.pair t z ∈ E
-  val_mem : ∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b), R b ∈ (N.extend _ hb).carrier
-  read : ∀ b, IsGeneric (b3SouslinTreePoset S hS hT) b → ∀ α ∈ aleph1In N.carrier,
+  val_mem : ∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b), R b ∈ (N.extend _ hb).carrier
+  read : ∀ b, IsGeneric (souslinTreePoset S hS hT) b → ∀ α ∈ aleph1In N.carrier,
     ∀ β ∈ aleph1In N.carrier,
       (ZFSet.pair α β ∈ R b ↔ ∃ s ∈ b, ZFSet.pair s (ZFSet.pair α β) ∈ E)
-  tree : ∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b), s₀ ∈ b →
+  tree : ∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b), s₀ ∈ b →
     IndexTree (N.extend _ hb).carrier (aleph1In N.carrier) (R b)
 
 variable {N : CTM.{u}} {S : ZFSet.{u}} {hS : S ∈ N.carrier}
   {hT : IsBinarySouslinTreeIn N.carrier S} {b : Set ZFSet.{u}}
 
-theorem exists_reading_of_isGeneric (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+theorem exists_reading_of_isGeneric (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (hsou : ExistsBinarySouslinTreeIn (N.extend _ hb).carrier) :
     ∃ E s₀ R, Reading N hS hT E s₀ R ∧ s₀ ∈ b ∧ ∀ A ∈ (N.extend _ hb).carrier,
       A ⊆ aleph1In N.carrier → ¬ IsCountableIn (N.extend _ hb).carrier A →
         ∃ α ∈ A, ∃ β ∈ A, ZFSet.pair α β ∈ R b := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let κ := aleph1In N.carrier
   have hκ : κ ∈ N.carrier := aleph1In_mem
   have hκκ := prod_mem hκ hκ
   have h1 (b) (hb : IsGeneric P b) : aleph1In (N.extend _ hb).carrier = κ :=
-    ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+    ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   obtain ⟨T, hTm, hTs⟩ := hsou
   obtain ⟨_, ⟨σ, hσ, hσn, rfl⟩, htree, hanti⟩ := exists_indexTree hTm hTs
   rw [h1 b hb] at htree hanti
@@ -192,7 +192,7 @@ theorem exists_reading_of_isGeneric (hb : IsGeneric (b3SouslinTreePoset S hS hT)
   refine ⟨_, s₀, fun b ↦ val b σ, ⟨pairSep_mem hR hS hκκ, hb.subset hs₀, fun s hs t ht h z hz ↦ ?_,
     fun b hb ↦ ⟨σ, hσ, hσn, rfl⟩, fun b hb α hα β hβ ↦ ?_, fun b hb h ↦ ?_⟩, hs₀, hanti⟩
   · obtain ⟨-, hz, h'⟩ := (hE s z).mp hz
-    exact (hE t z).mpr ⟨ht, hz, h'.mono ((souslinTreePoset_le_iff N hS hT).mpr ⟨ht, hs, h⟩)⟩
+    exact (hE t z).mpr ⟨ht, hz, h'.mono ((souslinTreePoset_le_iff hS hT).mpr ⟨ht, hs, h⟩)⟩
   · have hz := ZFSet.pair_mem_prod.mpr ⟨hα, hβ⟩
     have h := truth_mem hb (check_mem P.one_mem (N.model.trans hκκ hz)) hσ
       (isName_check P.one_mem_P _) hσn
@@ -227,7 +227,7 @@ private theorem dec_mono (hs : s ∈ S) (ht : t ∈ S) (h : s ⊆ t) (hβ : β' 
   refine (h₂ α hα γ hγ (fun _ h ↦ hβ (hαβ h)) fun _ h ↦ hβ (hγβ h)).imp (r.mono s hs t ht h _)
     fun h' w hw htw ↦ h' w hw fun _ hx ↦ htw (h hx)
 
-private theorem dec_read (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (hs : s ∈ b)
+private theorem dec_read (hb : IsGeneric (souslinTreePoset S hS hT) b) (hs : s ∈ b)
     (hd : Decides s β) (hα : α ∈ aleph1In N.carrier) (hγ : γ ∈ aleph1In N.carrier)
     (hαβ : α ⊆ β) (hγβ : γ ⊆ β) :
     ZFSet.pair α γ ∈ R b ↔ ZFSet.pair s (ZFSet.pair α γ) ∈ E := by
@@ -247,7 +247,7 @@ theorem sub_of_le (hs : ZFSet.pair s β ∈ r.X) (hs' : s' ∈ S) (hd : Decides 
   · exact h
   rw [(mem_specialNodes.mp hs).2.2.2 s' hs' h (r.dec_mono hs' hs' (fun _ h ↦ h) hβ hd)]
 
-theorem order_iff (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+theorem order_iff (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (hs : ZFSet.pair s β ∈ r.X) (hs' : ZFSet.pair s' β' ∈ r.X) (hsb : s ∈ b) (hsb' : s' ∈ b) :
     ZFSet.pair (ZFSet.pair s β) (ZFSet.pair s' β') ∈ r.D ↔ ZFSet.pair β β' ∈ R b := by
   obtain ⟨-, hβ, hd, -⟩ := mem_specialNodes.mp hs
@@ -263,8 +263,8 @@ theorem order_iff (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
 omit r in
 /-- A generic filter through a given node. -/
 private theorem exists_filter (hs : s ∈ S) :
-    ∃ b, IsGeneric (b3SouslinTreePoset S hS hT) b ∧ ∀ t ∈ S, t ⊆ s → t ∈ b := by
-  obtain ⟨b, hb, hsb⟩ := exists_generic N (b3SouslinTreePoset S hS hT) hs
+    ∃ b, IsGeneric (souslinTreePoset S hS hT) b ∧ ∀ t ∈ S, t ⊆ s → t ∈ b := by
+  obtain ⟨b, hb, hsb⟩ := exists_generic N (souslinTreePoset S hS hT) hs
   exact ⟨b, hb, fun t ht h ↦ (isBranch_of_isGeneric hS hT hb).down s hsb t ht h⟩
 
 private theorem order_trans (x y z : ZFSet.{u}) (hxy : ZFSet.pair x y ∈ r.D)
@@ -318,14 +318,14 @@ theorem D_mem : r.D ∈ N.carrier :=
 
 /-- The auxiliary order has no uncountable chain in any extension by a branch. -/
 private theorem chain_countable (hc : Coherent S)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {C : ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) {C : ZFSet.{u}}
     (hC : C ∈ (N.extend _ hb).carrier) (hCX : C ⊆ r.X)
     (hch : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → ZFSet.pair x y ∈ r.D ∨ ZFSet.pair y x ∈ r.D) :
     IsCountableIn (N.extend _ hb).carrier C := by
   let K := (N.extend _ hb).carrier
   let κ := aleph1In N.carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
-  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   have hκ : κ ∈ K := hNK aleph1In_mem
   have hSK : S ∈ K := hNK hS
   let C' := ZFSet.sep (fun β ↦ ∃ s ∈ S, ∃ x ∈ C, x = ZFSet.pair s β) κ
@@ -390,7 +390,7 @@ private theorem chain_countable (hc : Coherent S)
       hd.2.1 ((ord hβ).isTransitive _ hαβ hx)⟩
   have hg := hbr.isGeneric hS hT
   have hsub := extend_subset_of_branch N hS hT hc hb hg hB fun z ↦ Iff.rfl
-  have hgB : genericSet (b3SouslinTreePoset S hS hT) {t | t ∈ B} = B :=
+  have hgB : genericSet (souslinTreePoset S hS hT) {t | t ∈ B} = B :=
     ZFSet.ext fun z ↦ mem_genericSet hg.subset
   have hsub' : (N.extend _ hg).carrier ⊆ K :=
     genericExtension_subset_of_mem _ hg.subset hNK (hgB.symm ▸ hB : _ ∈ K)
@@ -407,7 +407,7 @@ private theorem chain_countable (hc : Coherent S)
   exact hu' ⟨f, hsub' hf, hfi⟩
 
 /-- The auxiliary order is thin in every extension by a branch. -/
-theorem thin (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
+theorem thin (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     ThinOrder (N.extend _ hb).carrier r.X r.D := by
   let K := (N.extend _ hb).carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
@@ -439,11 +439,11 @@ theorem thin (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
   exact ⟨f, hNK hf, hfi⟩
 
 /-- Every branch contains a minimal node deciding the order up to a given ordinal. -/
-theorem exists_node (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (h₀ : s₀ ∈ b)
+theorem exists_node (hb : IsGeneric (souslinTreePoset S hS hT) b) (h₀ : s₀ ∈ b)
     (hβ : β ∈ aleph1In N.carrier) : ∃ s ∈ b, ZFSet.pair s β ∈ r.X := by
   let κ := aleph1In N.carrier
   have ho : ZFSet.IsOrdinal κ := isOrdinal_aleph1In
-  have hle := @souslinTreePoset_le_iff N S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   have hβN := N.model.trans aleph1In_mem hβ
   have hs₀ := N.model.trans hS r.node
   obtain ⟨s, hs, hd, -⟩ := hb.meets_definable_denseBelow h₀ (Q := fun s ↦ Decides s β)
@@ -491,10 +491,10 @@ end Reading
 /-- **A Souslin tree in the extension by a coherent Souslin tree** gives a tree order in the ground
 model which is thin in every extension of this kind, and for which every ground model colouring with
 countably many colours has two comparable elements of one colour. -/
-theorem exists_thinOrder (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+theorem exists_thinOrder (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (hsou : ExistsBinarySouslinTreeIn (N.extend _ hb).carrier) :
     ∃ X ∈ N.carrier, ∃ D ∈ N.carrier, HasInjectionIn N.carrier X (aleph1In N.carrier) ∧
-      (∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b),
+      (∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b),
         ThinOrder (N.extend _ hb).carrier X D) ∧
       ∀ c ∈ N.carrier, (∀ x ∈ X, ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ c) →
         ∃ x ∈ X, ∃ y ∈ X, ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ c ∧ ZFSet.pair y n ∈ c ∧
@@ -510,13 +510,13 @@ theorem exists_thinOrder (hc : Coherent S) (hb : IsGeneric (b3SouslinTreePoset S
   let K := (N.extend _ hb).carrier
   let κ := aleph1In N.carrier
   have hNK : N.carrier ⊆ K := subset_genericExtension _ hb.one_mem
-  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+  have h1 : aleph1In K = κ := ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   have hκ : κ ∈ K := hNK aleph1In_mem
-  have hg : genericSet (b3SouslinTreePoset S hS hT) b ∈ K :=
+  have hg : genericSet (souslinTreePoset S hS hT) b ∈ K :=
     genericSet_mem_genericExtension _ hb.toIsFilter
-  have hgm {z} : z ∈ genericSet (b3SouslinTreePoset S hS hT) b ↔ z ∈ b := mem_genericSet hb.subset
+  have hgm {z} : z ∈ genericSet (souslinTreePoset S hS hT) b ↔ z ∈ b := mem_genericSet hb.subset
   have hXK := hNK r.X_mem
-  have hR : Definable2 K (fun β n ↦ ∃ s ∈ genericSet (b3SouslinTreePoset S hS hT) b, ∃ x ∈ r.X,
+  have hR : Definable2 K (fun β n ↦ ∃ s ∈ genericSet (souslinTreePoset S hS hT) b, ∃ x ∈ r.X,
       x = ZFSet.pair s β ∧ ZFSet.pair x n ∈ c) :=
     (DefinablePred.bex_const trans hg (DefinablePred.bex_const trans hXK
       ((Delta0Pred.isPair trans nonempty 1 2 0).toDefinable.and

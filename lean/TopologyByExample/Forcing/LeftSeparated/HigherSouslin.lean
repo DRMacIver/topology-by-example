@@ -335,11 +335,11 @@ private theorem preserves_lindelof {B : ZFSet.{u}} (hBM : B ∈ M.carrier)
 
 /-- Over a model of GCH, both principles about first-countable bases on `ω₂` survive the forcing
 that adds the higher Souslin tree. We use the original bases on the unchanged ordinal `ω₂`. -/
-theorem higherSouslinPoset_preserves_bucketD
-    (hD₁ : ExistsBucketD1WitnessIn M.carrier) (hD₂ : ExistsBucketD2WitnessIn M.carrier) :
-    ExistsBucketD1WitnessIn (M.extend (higherSouslinPoset M.carrier hκM hκReg.1
+theorem higherSouslinPoset_preserves_leftSepBase
+    (hD₁ : ExistsSmallLindelofBaseIn M.carrier) (hD₂ : ExistsClosedDiscreteBaseIn M.carrier) :
+    ExistsSmallLindelofBaseIn (M.extend (higherSouslinPoset M.carrier hκM hκReg.1
       (hκReg.1.1.isTransitive _ hWκLt)) hG).carrier ∧
-    ExistsBucketD2WitnessIn (M.extend (higherSouslinPoset M.carrier hκM hκReg.1
+    ExistsClosedDiscreteBaseIn (M.extend (higherSouslinPoset M.carrier hκM hκReg.1
       (hκReg.1.1.isTransitive _ hWκLt)) hG).carrier := by
   let P := higherSouslinPoset M.carrier hκM hκReg.1 (hκReg.1.1.isTransitive _ hWκLt)
   let N := (M.extend P hG).carrier
@@ -372,6 +372,6 @@ theorem higherSouslinPoset_preserves_bucketD
 
 end Preservation
 
-assert_standard_axioms higherSouslinPoset_preserves_bucketD
+assert_standard_axioms higherSouslinPoset_preserves_leftSepBase
 
 end TopologyByExample.Forcing

@@ -58,8 +58,8 @@ theorem exists_extension (M : CTM.{u}) (hCH : CHIn M.carrier) :
   have hnCH : ¬ CHIn N := fun h ↦ hC (dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In
     (chIn_implies_dominatingNumberEqAleph1In h))
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := e2.symm ▸
-    b3_ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
+    ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
+      (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
   exact ⟨P, G, hG, hccc, hasInjectionIn_fsDomain_aleph2,
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH,
       hle⟩, boundingNumberEqAleph1In hsub e1 (hU _ hκ G hG) hS hSf hBS, hs, hC,

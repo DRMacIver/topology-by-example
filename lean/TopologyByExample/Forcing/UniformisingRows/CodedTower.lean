@@ -40,8 +40,8 @@ variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N] {I : ZFSe
 /-- The conditions of a restricted poset. -/
 @[expose] noncomputable def restrictedP (N : Set ZFSet.{u}) [TransitiveModel N]
     (A C S₀ S₁ : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun p ↦ ∃ F₀ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
-    ∃ F₁ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧ F₀ ⊆ S₀ ∧ F₁ ⊆ S₁)
+  ZFSet.sep (fun p ↦ ∃ F₀ ∈ finSubsetsIn N (nsvTriplesIn N C),
+    ∃ F₁ ∈ finSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧ F₀ ⊆ S₀ ∧ F₁ ⊆ S₁)
       (nsvPosetP N A C)
 
 theorem mem_restrictedP {A C S₀ S₁ F₀ F₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N) :
@@ -57,10 +57,10 @@ theorem mem_restrictedP {A C S₀ S₁ F₀ F₁ : ZFSet.{u}} (hA : A ∈ N) (hC
 
 theorem restrictedP_mem {A C S₀ S₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N) (h₀ : S₀ ∈ N)
     (h₁ : S₁ ∈ N) : restrictedP N A C S₀ S₁ ∈ N :=
-  have hF := nsvFinSubsetsIn_mem (nsvTriplesIn_mem hC)
+  have hF := finSubsetsIn_mem (nsvTriplesIn_mem hC)
   sep_mem_of_definable (((PureDelta0.bex 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
     ((PureDelta0.subset 1 4).and (PureDelta0.subset 0 5))))).toDefinable1 (M := N)
-      [nsvFinSubsetsIn N (nsvTriplesIn N C), S₀, S₁] (by simp [hF, h₀, h₁])).of_iff
+      [finSubsetsIn N (nsvTriplesIn N C), S₀, S₁] (by simp [hF, h₀, h₁])).of_iff
         fun _ _ ↦ Iff.rfl) (nsvPosetP_mem hA hC)
 
 theorem restrictedP_subset {A C S₀ S₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N) :
@@ -68,8 +68,8 @@ theorem restrictedP_subset {A C S₀ S₁ : ZFSet.{u}} (hA : A ∈ N) (hC : C �
   fun _ h ↦ (ZFSet.mem_sep.mp h).1
 
 theorem exists_of_mem_restrictedP {A C S₀ S₁ p : ZFSet.{u}} (hA : A ∈ N) (hC : C ∈ N)
-    (hp : p ∈ restrictedP N A C S₀ S₁) : ∃ F₀ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
-      ∃ F₁ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧
+    (hp : p ∈ restrictedP N A C S₀ S₁) : ∃ F₀ ∈ finSubsetsIn N (nsvTriplesIn N C),
+      ∃ F₁ ∈ finSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧
         IsRestrictedNSVIn N A C S₀ S₁ F₀ F₁ := by
   obtain ⟨-, F₀, h₀, F₁, h₁, rfl, -⟩ := ZFSet.mem_sep.mp hp
   exact ⟨F₀, h₀, F₁, h₁, rfl, (mem_restrictedP hA hC).mp hp⟩
@@ -91,12 +91,11 @@ theorem isReduct_restricted (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V)
     exact (nsvPoset_le_iff hA hC₀ (hsub hp) (hsub hq)).mpr ((nsvPoset_le_iff hAN hC
       (ZFSet.mem_sep.mp hp).1 (ZFSet.mem_sep.mp hq).1).mp h)
   · obtain ⟨F₀, hF₀, F₁, hF₁, rfl, hd⟩ := (mem_nsvPoset_P hA hC₀).mp hr
-    have hF {F S : ZFSet.{u}} (hF : F ∈ nsvFinSubsetsIn V (nsvTriplesIn V C₀)) (hS : S ∈ N) :
+    have hF {F S : ZFSet.{u}} (hF : F ∈ finSubsetsIn V (nsvTriplesIn V C₀)) (hS : S ∈ N) :
         ZFSet.sep (fun t ↦ t ∈ S ∧ t ∈ nsvTriplesIn N C) F ∈
-          nsvFinSubsetsIn N (nsvTriplesIn N C) := by
-      rw [nsvFinSubsetsIn_eq (nsvTriplesIn_mem hC₀),
-        mem_finSubsetsIn_iff (nsvTriplesIn_mem hC₀)] at hF
-      rw [nsvFinSubsetsIn_eq hT, mem_finSubsetsIn_iff hT]
+          finSubsetsIn N (nsvTriplesIn N C) := by
+      rw [mem_finSubsetsIn_iff (nsvTriplesIn_mem hC₀)] at hF
+      rw [mem_finSubsetsIn_iff hT]
       exact ⟨fun t ht ↦ (ZFSet.mem_sep.mp ht).2.2,
         hF.2.subset fun t ht ↦ (ZFSet.mem_sep.mp ht).1⟩
     have hr' := (mem_restrictedP (S₀ := S₀) (S₁ := S₁) hAN hC).mpr
@@ -108,8 +107,8 @@ theorem isReduct_restricted (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V)
     obtain ⟨H₀, hH₀, H₁, hH₁, rfl, -, hS₀, hS₁⟩ := exists_of_mem_restrictedP hAN hC hp
     obtain ⟨h2, h3⟩ := (nsvPoset_le_iff hA hC₀ hr (hsub hp)).mp hrp
     exact (nsvPoset_le_iff hAN hC (ZFSet.mem_sep.mp hr').1 (ZFSet.mem_sep.mp hp).1).mpr
-      ⟨fun t ht ↦ ZFSet.mem_sep.mpr ⟨h2 ht, hS₀ ht, ((mem_nsvFinSubsetsIn hT).mp hH₀).2.1 ht⟩,
-        fun t ht ↦ ZFSet.mem_sep.mpr ⟨h3 ht, hS₁ ht, ((mem_nsvFinSubsetsIn hT).mp hH₁).2.1 ht⟩⟩
+      ⟨fun t ht ↦ ZFSet.mem_sep.mpr ⟨h2 ht, hS₀ ht, ((mem_finSubsetsIn hT).mp hH₀).2.1 ht⟩,
+        fun t ht ↦ ZFSet.mem_sep.mpr ⟨h3 ht, hS₁ ht, ((mem_finSubsetsIn hT).mp hH₁).2.1 ht⟩⟩
 
 /-- The poset of `A` and `C` has size at most `ℵ₁`. -/
 theorem hasInjectionIn_nsvPosetP {A C : ZFSet.{u}} (hA : A ∈ V) (hC : C ∈ V) :
@@ -125,10 +124,9 @@ theorem hasInjectionIn_nsvPosetP {A C : ZFSet.{u}} (hA : A ∈ V) (hC : C ∈ V)
     hasInjectionIn_trans hT (prod_mem h11 hω) h1 (hasInjectionIn_of_subset hT ZFSet.sep_subset)
       (hasInjectionIn_prod_of_bounds h1 h1c hω1 h11 hω
         (hasInjectionIn_prod_of_bounds h1 h1c hω1 h1 h1 hi hi) (hasInjectionIn_of_subset hω hω1))
-  have hF := nsvFinSubsetsIn_mem hT
-  have hFi : HasInjectionIn V (nsvFinSubsetsIn V (nsvTriplesIn V C)) (aleph1In V) := by
-    rw [nsvFinSubsetsIn_eq hT]
-    exact b3_hasInjectionIn_finSubsetsIn hT h1 h1c hω1 hTi
+  have hF := finSubsetsIn_mem hT
+  have hFi : HasInjectionIn V (finSubsetsIn V (nsvTriplesIn V C)) (aleph1In V) :=
+    hasInjectionIn_finSubsetsIn hT h1 h1c hω1 hTi
   exact hasInjectionIn_trans (nsvPosetP_mem hA hC) (prod_mem hF hF) h1
     (hasInjectionIn_of_subset (nsvPosetP_mem hA hC) ZFSet.sep_subset)
       (hasInjectionIn_prod_of_bounds h1 h1c hω1 hF hF hFi hFi)
@@ -139,8 +137,8 @@ theorem CodedMartin.martinForRestrictedNSVIn (h : CodedMartin V N I s) {A C₀ C
     (hc : nsvIsSigmaCentredIn V (nsvPoset V A C₀ hA hC₀)) : MartinForRestrictedNSVIn N A C := by
   intro S₀ h₀ S₁ h₁ D hD hdense
   have hAN := h.subset hA
-  have hFin := nsvFinSubsetsIn_mem (nsvTriplesIn_mem hC)
-  have hFN {F : ZFSet.{u}} (hF : F ∈ nsvFinSubsetsIn N (nsvTriplesIn N C)) := trans hFin hF
+  have hFin := finSubsetsIn_mem (nsvTriplesIn_mem hC)
+  have hFN {F : ZFSet.{u}} (hF : F ∈ finSubsetsIn N (nsvTriplesIn N C)) := trans hFin hF
   have ho : (nsvPoset N A C hAN hC).one ∈ restrictedP N A C S₀ S₁ :=
     (mem_restrictedP hAN hC).mpr ⟨(nsvPoset N A C hAN hC).one_mem_P, ZFSet.empty_subset _,
       ZFSet.empty_subset _⟩
@@ -152,12 +150,12 @@ theorem CodedMartin.martinForRestrictedNSVIn (h : CodedMartin V N I s) {A C₀ C
           H₀ ⊆ F₀ ∧ H₁ ⊆ F₁ := by
     rw [ForcingPoset.restrictTo_le_iff, hP, hP, and_iff_right hF, and_iff_right hH,
       nsvPoset_le_iff hAN hC hF.1 hH.1]
-  have hR : Definable2 N (fun ξ p ↦ ∃ F₀ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
-      ∃ F₁ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧
+  have hR : Definable2 N (fun ξ p ↦ ∃ F₀ ∈ finSubsetsIn N (nsvTriplesIn N C),
+      ∃ F₁ ∈ finSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧
         ZFSet.pair (ZFSet.pair ξ F₀) F₁ ∈ D) :=
     ((PureDelta0.bex 2 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 3).and
       (PureDelta0.tripleMem 2 1 0 5)))).toDefinable2 (M := N)
-        [nsvFinSubsetsIn N (nsvTriplesIn N C), D] (by simp [hFin, hD])).of_iff fun _ _ ↦ Iff.rfl
+        [finSubsetsIn N (nsvTriplesIn N C), D] (by simp [hFin, hD])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨G, hG, hGP, hG1, hGu, hGd, hGm⟩ := h.exists_filter_reduct
     (isReduct_restricted h.subset h.aleph1 hA hC₀ hAN hC hCC h₀ h₁ ho)
     (hasInjectionIn_nsvPosetP hA hC₀) hc aleph1In_mem

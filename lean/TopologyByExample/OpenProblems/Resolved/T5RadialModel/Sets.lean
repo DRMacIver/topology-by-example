@@ -67,10 +67,10 @@ theorem Term.power (ht : Term t) : Term fun V _ ρ ↦ powersetIn V (t V ρ) := 
   rw [mem_powersetIn (ht.mem V _ fun i ↦ hρ (i + 1)), and_iff_right (hρ 0)]
 
 /-- Finite subsets computed in the model. -/
-theorem Term.fins (ht : Term t) : Term fun V _ ρ ↦ b3FinSubsetsIn V (t V ρ) := by
-  refine of_mem (fun V _ ρ h ↦ b3FinSubsetsIn_mem (ht.mem V ρ h)) ?_
+theorem Term.fins (ht : Term t) : Term fun V _ ρ ↦ finSubsetsIn V (t V ρ) := by
+  refine of_mem (fun V _ ρ h ↦ finSubsetsIn_mem (ht.mem V ρ h)) ?_
   refine (((Term.var 0).subset ht.shift).and (Term.var 0).finite).of_iff fun V _ ρ hρ ↦ ?_
-  rw [mem_b3FinSubsetsIn (ht.mem V _ fun i ↦ hρ (i + 1)), and_iff_right (hρ 0)]
+  rw [mem_finSubsetsIn (ht.mem V _ fun i ↦ hρ (i + 1)), and_iff_right (hρ 0)]
 
 /-- The empty set as a uniform term. -/
 theorem Term.empty : Term.{u} fun _ _ _ ↦ ∅ :=

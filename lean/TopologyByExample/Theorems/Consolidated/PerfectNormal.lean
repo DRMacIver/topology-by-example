@@ -4088,7 +4088,7 @@ The extra hypotheses are retained to allow reuse of this model for other exclusi
 theorem model4_refutes_4864 :
     ∃ N : CTM.{0}, MartinAxiomAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       ¬ Satisfies N.carrier sentence4864 := by
-  obtain ⟨N, hn, h2, _, _, _, _, _, _, _, _, _, _, hma⟩ := exists_ctm_model4_ma_aleph1_profile.{0}
+  obtain ⟨N, hn, h2, _, _, _, _, _, _, _, _, _, _, hma⟩ := exists_ctm_ma_aleph1_profile.{0}
   have hs := martinAxiomAleph1In_and_continuumEqAleph2In_implies_martinAxiomSigmaCentredIn hma h2
   have hp := martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hs
   exact ⟨N, hma, h2, not_sentence4864 hp hn⟩

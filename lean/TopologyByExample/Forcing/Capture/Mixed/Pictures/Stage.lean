@@ -49,7 +49,7 @@ structure Stage (P : ForcingPoset M.carrier) (C : ZFSet.{u}) where
 
 /-- The ground set of codes for finite sets of paths. -/
 def packets (V : Set ZFSet.{u}) [TransitiveModel V] (K : ZFSet.{u}) :=
-  b3FinSubsetsIn V (ZFSet.prod K (binPairs V))
+  finSubsetsIn V (ZFSet.prod K (binPairs V))
 
 /-- The ground set of tables for simultaneous reservations. -/
 def tablesIn (V : Set ZFSet.{u}) [TransitiveModel V] (K : ZFSet.{u}) :=

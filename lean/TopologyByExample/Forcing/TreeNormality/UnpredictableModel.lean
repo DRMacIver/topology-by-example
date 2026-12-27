@@ -189,7 +189,7 @@ private def HasValue (E x a s : ZFSet.{u}) : Prop := ∃ i ∈ x, ZFSet.pair s (
 /-- Above a node which forces the set read to be a function, each node has an extension which
 decides the value at a given ordinal and is longer than this value. -/
 private theorem exists_hasValue (r : Reading N hS hT (ZFSet.prod κ κ) E₂ R₂)
-    (hf : ∀ b (_ : IsGeneric (b3SouslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₂ b))
+    (hf : ∀ b (_ : IsGeneric (souslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₂ b))
     (hc : c ∈ S) (hs : s ∈ S) (hcs : c ⊆ s) (he : e ∈ κ) :
     ∃ t ∈ S, s ⊆ t ∧ HasValue E₂ (dom t) e t := by
   obtain ⟨b, hb, h⟩ := exists_branch hS hT hs
@@ -220,8 +220,8 @@ private theorem HasValue.mono (hm : ∀ s ∈ S, ∀ t ∈ S, s ⊆ t → ∀ x,
 `e` is closed under it. -/
 private theorem exists_bound (r₂ : Reading N hS hT (ZFSet.prod κ κ) E₂ R₂)
     (r₃ : Reading N hS hT (ZFSet.prod κ κ) E₃ R₃)
-    (hf₂ : ∀ b (_ : IsGeneric (b3SouslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₂ b))
-    (hf₃ : ∀ b (_ : IsGeneric (b3SouslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₃ b))
+    (hf₂ : ∀ b (_ : IsGeneric (souslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₂ b))
+    (hf₃ : ∀ b (_ : IsGeneric (souslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₃ b))
     (hc : c ∈ S) :
     ∃ h ∈ N.carrier, ZFSet.IsFunc κ κ h ∧ ∀ a γ, ZFSet.pair a γ ∈ h →
       ∀ s ∈ S, γ ⊆ dom s → KnowsBoth E₂ E₃ c a s := by
@@ -261,12 +261,12 @@ private def Refutes (κ' S E₀ E₁ E₂ E₃ z t : ZFSet.{u}) : Prop :=
 
 /-- Each node of a branch which gives a stationary set has an extension which refutes a
 prediction. -/
-private theorem exists_refutes (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+private theorem exists_refutes (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (r₀ : Reading N hS hT κ E₀ R₀) (hst : Stationary (N.extend _ hb).carrier κ (R₀ b))
     (r₂ : Reading N hS hT (ZFSet.prod κ κ) E₂ R₂)
     (r₃ : Reading N hS hT (ZFSet.prod κ κ) E₃ R₃)
-    (hf₂ : ∀ b (_ : IsGeneric (b3SouslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₂ b))
-    (hf₃ : ∀ b (_ : IsGeneric (b3SouslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₃ b))
+    (hf₂ : ∀ b (_ : IsGeneric (souslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₂ b))
+    (hf₃ : ∀ b (_ : IsGeneric (souslinTreePoset S hS hT) b), c ∈ b → ZFSet.IsFunc κ κ (R₃ b))
     (hm₁ : ∀ s ∈ S, ∀ t ∈ S, s ⊆ t → ∀ x, ZFSet.pair s x ∈ E₁ → ZFSet.pair t x ∈ E₁)
     (hzf : ZFSet.IsFunc κ κ z)
     (hzs : ∀ g γ, ZFSet.pair g γ ∈ z → ∀ s ∈ S, γ ⊆ dom s → Resolves S E₀ E₁ g s) (hcb : c ∈ b) :
@@ -356,10 +356,10 @@ private theorem exists_refutes (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
 
 /-- **The unpredictability principle after forcing with a Souslin tree.** -/
 theorem unpredictabilityPrincipleIn_extend (hS : S ∈ N.carrier)
-    (hT : IsBinarySouslinTreeIn N.carrier S) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
+    (hT : IsBinarySouslinTreeIn N.carrier S) (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     UnpredictabilityPrincipleIn (N.extend _ hb).carrier := by
   intro E hE hEκ hst Q hQ
-  rw [ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb] at hst hEκ ⊢
+  rw [ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb] at hst hEκ ⊢
   have hNK : N.carrier ⊆ (N.extend _ hb).carrier := subset_genericExtension _ hb.one_mem
   have hκ : κ ∈ N.carrier := aleph1In_mem
   have hw : w ∈ N.carrier := omega_mem
@@ -379,7 +379,7 @@ theorem unpredictabilityPrincipleIn_extend (hS : S ∈ N.carrier)
   have hzK := hNK hz
   have hzu {g γ γ'} (h : ZFSet.pair g γ ∈ z) (h' : ZFSet.pair g γ' ∈ z) : γ = γ' :=
     (isFunction_of_isFunc hzf).2 _ _ _ h h'
-  let B := genericSet (b3SouslinTreePoset S hS hT) b
+  let B := genericSet (souslinTreePoset S hS hT) b
   have hB : B ∈ (N.extend _ hb).carrier := genericSet_mem_genericExtension _ hb.toIsFilter
   have hBm {s} : s ∈ B ↔ s ∈ b := mem_genericSet hb.subset
   -- two nodes of the branch take the same values
@@ -409,7 +409,7 @@ theorem unpredictabilityPrincipleIn_extend (hS : S ∈ N.carrier)
     (meets_or_avoids hb hs₀ (Q := Refutes κ S E₀ E₁ E₂ E₃ z)
       (by unfold Refutes Resolves HasValue Says Puts₄; zfdef)).resolve_right
       fun ⟨c, hc, h₀c, hcn⟩ ↦ by
-        have hdown {b' x} (hb' : IsGeneric (b3SouslinTreePoset S hS hT) b') (hx : x ∈ b)
+        have hdown {b' x} (hb' : IsGeneric (souslinTreePoset S hS hT) b') (hx : x ∈ b)
             (hxs : x ⊆ s₀) (h : c ∈ b') : x ∈ b' :=
           (isBranch_of_isGeneric hS hT hb').down c h x (hb.subset hx) fun _ h ↦ h₀c (hxs h)
         obtain ⟨t, ht, hct, h⟩ := exists_refutes hb r₀ hst r₂ r₃

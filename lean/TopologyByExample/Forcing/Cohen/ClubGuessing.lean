@@ -75,7 +75,7 @@ theorem countable_forcing_preserves_gchIn (M : CTM.{u}) (poset : ForcingPoset M.
     (hSub (cardSuccIn_mem hκM)) hPowBound ⟨e, hSub heM, heInj⟩
 
 /-- Given a finite subset `d ∈ M` of `U` and a finite `R ∈ M`, `d \ R` is finite in `M`. -/
-private theorem b3_isFiniteIn_sdiff {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem isFiniteIn_sdiff {M : Set ZFSet.{u}} [TransitiveModel M]
     {d R : ZFSet.{u}} (hdM : d ∈ M) (hRM : R ∈ M) (hdFin : IsFiniteIn M d) :
     IsFiniteIn M (d \ R) :=
   isFiniteIn_of_subset (TransitiveModel.sdiff_mem hdM hRM) hdM
@@ -83,7 +83,7 @@ private theorem b3_isFiniteIn_sdiff {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Given a pairwise-disjoint family indexed by an infinite set `K`, and a finite set `T`, some `γ
 ∈ K` has `F(γ) ∩ T = ∅`. -/
-private theorem b3_exists_disjoint_of_finite {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem exists_disjoint_of_finite {M : Set ZFSet.{u}} [TransitiveModel M]
     {K T : ZFSet.{u}} (hKM : K ∈ M) (hTM : T ∈ M) (hTFin : IsFiniteIn M T)
     (hKInf : ¬ IsFiniteIn M K) {F : ZFSet.{u} → ZFSet.{u}}
     (hDisj : ∀ γ₁ ∈ K, ∀ γ₂ ∈ K, γ₁ ≠ γ₂ → F γ₁ ∩ F γ₂ = ∅)
@@ -115,7 +115,7 @@ private theorem b3_exists_disjoint_of_finite {M : Set ZFSet.{u}} [TransitiveMode
 /-- The following set of conditions belongs to `M`: those `r` for which there is a club `C` of limit
 ordinals `α` such that, for all `β ∈ α` and `t ≤ r`, some `u ≤ t` lies below a member of `F(ξ)` for
 a point `ξ > β` of the ladder at `α`. -/
-private theorem b3_cohen_clubStar_dok_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohen_clubStar_dok_mem {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {L F : ZFSet.{u}} (hLM : L ∈ M)
     (hLLad : ∀ α ∈ aleph1In M, IsLimitOrdinal α → IsLadder α (apply L α))
     (hFM : F ∈ M) :
@@ -233,7 +233,7 @@ private theorem b3_cohen_clubStar_dok_mem {M : Set ZFSet.{u}} [TransitiveModel M
 
 /-- In `M` there is a function which sends every `γ ∈ ω₁` to a pair `(r, ξ)` such that `γ ∈ ξ`,
 `r ≤ p` and `r` lies below a member of `F(ξ)`. -/
-private theorem b3_cohen_clubStar_sel {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohen_clubStar_sel {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {F p : ZFSet.{u}} (hFM : F ∈ M)
     (hFFunc : ZFSet.IsFunc (aleph1In M) (antichainsIn M poset) F) (hpM : p ∈ M)
     (hStep : ∀ γ ∈ aleph1In M, ∃ pr ∈ ZFSet.prod poset.P (aleph1In M),
@@ -344,7 +344,7 @@ private theorem b3_cohen_clubStar_sel {M : Set ZFSet.{u}} [TransitiveModel M]
   exact ⟨hrp, hγξ, q, hSApp ▸ hqS, hrq⟩
 
 /-- The two coordinates `pMap` and `ξMap` of `sel` belong to `M`. -/
-private theorem b3_cohen_clubStar_extract_maps {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohen_clubStar_extract_maps {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {F p sel : ZFSet.{u}}
     (hSelM : sel ∈ M)
     (hSelFunc : ZFSet.IsFunc (aleph1In M) (ZFSet.prod poset.P (aleph1In M)) sel)
@@ -444,7 +444,7 @@ private theorem b3_cohen_clubStar_extract_maps {M : Set ZFSet.{u}} [TransitiveMo
 /-- There are an uncountable `B₀ ⊆ ω₁` and a function `pOf` on `B₀` which sends `ξ` to a condition
 below `p` and below a member of `F(ξ)`. The function `domOf`, which sends `ξ` to the domain of this
 condition, also belongs to `M`. -/
-private theorem b3_cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ F p pMap ξMap : ZFSet.{u}} (hκM : κ ∈ M)
     (hpMapM : pMap ∈ M) (hξMapM : ξMap ∈ M)
     (hpMapFunc : ZFSet.IsFunc (aleph1In M) (cohenPoset M κ hκM).P pMap)
@@ -457,7 +457,7 @@ private theorem b3_cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveMod
       ∃ pOf ∈ M, ZFSet.IsFunc B₀ poset.P pOf ∧
         (∀ ξ ∈ B₀, poset.Le (apply pOf ξ) p ∧ ∃ q ∈ apply F ξ, poset.Le (apply pOf ξ) q) ∧
         ∃ domOf ∈ M,
-          ZFSet.IsFunc B₀ (nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega)) domOf ∧
+          ZFSet.IsFunc B₀ (finSubsetsIn M (ZFSet.prod κ ZFSet.omega)) domOf ∧
           ∀ ξ ∈ B₀, apply domOf ξ = dom (apply pOf ξ) := by
   let poset := cohenPoset M κ hκM
   have h1M : aleph1In M ∈ M := aleph1In_mem
@@ -536,12 +536,12 @@ private theorem b3_cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveMod
     have hSp := hPickSpec (apply invξ ξ) hγ1
     rw [hξEq] at hSp
     exact ⟨hSp.1, hSp.2.2⟩
-  let domOf := ZFSet.sep (fun z => ∃ ξ ∈ B₀, ∃ d ∈ nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega),
+  let domOf := ZFSet.sep (fun z => ∃ ξ ∈ B₀, ∃ d ∈ finSubsetsIn M (ZFSet.prod κ ZFSet.omega),
       z = ZFSet.pair ξ d ∧ ∃ q ∈ poset.P, ZFSet.pair ξ q ∈ pOf ∧
         (∀ x ∈ d, x ∈ dom q) ∧ ∀ x ∈ dom q, x ∈ d)
-    (ZFSet.prod B₀ (nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega)))
+    (ZFSet.prod B₀ (finSubsetsIn M (ZFSet.prod κ ZFSet.omega)))
   have hDomOfM : domOf ∈ M := by
-    have hFinM := nsvFinSubsetsIn_mem (M := M) hκWM
+    have hFinM := finSubsetsIn_mem (M := M) hκWM
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ ξ ∈ ρ 1, ∃ d ∈ ρ 2, ρ 0 = ZFSet.pair ξ d ∧
           ∃ q ∈ ρ 3, ZFSet.pair ξ q ∈ ρ 4 ∧
@@ -551,7 +551,7 @@ private theorem b3_cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveMod
           ((PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).and
             (PureDelta0.ball_dom 0 (PureDelta0.mem 0 2)))))))
     have hD1 := hRaw.toDefinable1 (M := M)
-      [B₀, nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega), poset.P, pOf] (fun z hz => by
+      [B₀, finSubsetsIn M (ZFSet.prod κ ZFSet.omega), poset.P, pOf] (fun z hz => by
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
         rcases hz with rfl | rfl | rfl | rfl
         · exact hB₀M
@@ -561,7 +561,7 @@ private theorem b3_cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveMod
     exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
       simp only [envCons_zero, envCons_succ, envOfList,
         List.getD_cons_zero, List.getD_cons_succ]) (TransitiveModel.prod_mem hB₀M hFinM)
-  have hDomOfFunc : ZFSet.IsFunc B₀ (nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega)) domOf := by
+  have hDomOfFunc : ZFSet.IsFunc B₀ (finSubsetsIn M (ZFSet.prod κ ZFSet.omega)) domOf := by
     refine ⟨ZFSet.sep_subset, fun ξ hξ => ?_⟩
     have hqP : apply pOf ξ ∈ poset.P := apply_mem_codomain hpOfFunc hξ
     have hqPair :=
@@ -569,8 +569,8 @@ private theorem b3_cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveMod
     obtain ⟨hqM, hqSub, _, hqFin⟩ := (mem_cohenPoset_P hκM).mp hqP
     have hDomSub : dom (apply pOf ξ) ⊆ ZFSet.prod κ ZFSet.omega := fun x hx => by
       obtain ⟨y, hxy⟩ := mem_dom.mp hx; exact (ZFSet.pair_mem_prod.mp (hqSub hxy)).1
-    have hdIn : dom (apply pOf ξ) ∈ nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega) :=
-      (mem_nsvFinSubsetsIn hκWM).mpr ⟨dom_mem hqM, hDomSub, hqFin⟩
+    have hdIn : dom (apply pOf ξ) ∈ finSubsetsIn M (ZFSet.prod κ ZFSet.omega) :=
+      (mem_finSubsetsIn hκWM).mpr ⟨dom_mem hqM, hDomSub, hqFin⟩
     refine ⟨dom (apply pOf ξ), ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hdIn⟩,
       ξ, hξ, dom (apply pOf ξ), hdIn, rfl, apply pOf ξ, hqP, hqPair, fun _ h => h, fun _ h => h⟩,
       fun d' hd' => ?_⟩
@@ -592,7 +592,7 @@ private theorem b3_cohen_clubStar_build_domOf {M : Set ZFSet.{u}} [TransitiveMod
 /-- There is an uncountable `J ⊆ B₀` such that the domains of the conditions `pOf ξ` with `ξ ∈ J`
 form a `Δ`-system with root `R` and all these conditions have the same restriction `r₀` to `R`. The
 union `p ∪ r₀` is a condition below `p`. -/
-private theorem b3_cohen_clubStar_pigeonhole {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohen_clubStar_pigeonhole {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ F p B₀ pOf domOf : ZFSet.{u}} (hκM : κ ∈ M)
     (hpP : p ∈ (cohenPoset M κ hκM).P) (hB₀M : B₀ ∈ M) (hB₀Sub : B₀ ⊆ aleph1In M)
     (hB₀Unc : ¬ IsCountableIn M B₀) (hpOfM : pOf ∈ M)
@@ -600,7 +600,7 @@ private theorem b3_cohen_clubStar_pigeonhole {M : Set ZFSet.{u}} [TransitiveMode
     (hpOfSpec : ∀ ξ ∈ B₀, (cohenPoset M κ hκM).Le (apply pOf ξ) p ∧
       ∃ q ∈ apply F ξ, (cohenPoset M κ hκM).Le (apply pOf ξ) q)
     (hDomOfM : domOf ∈ M)
-    (hDomOfFunc : ZFSet.IsFunc B₀ (nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega)) domOf)
+    (hDomOfFunc : ZFSet.IsFunc B₀ (finSubsetsIn M (ZFSet.prod κ ZFSet.omega)) domOf)
     (hDomOfApp : ∀ ξ ∈ B₀, apply domOf ξ = dom (apply pOf ξ)) :
     let poset := cohenPoset M κ hκM
     ∃ I ∈ M, I ⊆ B₀ ∧ ∃ R ∈ M,
@@ -767,7 +767,7 @@ private theorem b3_cohen_clubStar_pigeonhole {M : Set ZFSet.{u}} [TransitiveMode
 
 /-- If the points of the ladder at `α` which lie in `J` are cofinal in `α`, then infinitely many of
 them lie above `β`. -/
-private theorem b3_cohen_clubStar_k_inf {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohen_clubStar_k_inf {M : Set ZFSet.{u}} [TransitiveModel M]
     {L α β J : ZFSet.{u}} (hLM : L ∈ M) (hα1 : α ∈ aleph1In M) (hαLim : IsLimitOrdinal α)
     (hLad : IsLadder α (apply L α)) (hβα : β ∈ α) (hJM : J ∈ M)
     (hαHit : ∀ γ ∈ α, ∃ n ∈ ZFSet.omega, γ ∈ apply (apply L α) n ∧ apply (apply L α) n ∈ J) :
@@ -885,7 +885,7 @@ private theorem b3_cohen_clubStar_k_inf {M : Set ZFSet.{u}} [TransitiveModel M]
 /-- Every condition `t ≤ p ∪ r₀` has an extension below a member of `F(ξ)` for some point `ξ` of the
 ladder at `α` above `β`. The proof takes `ξ ∈ J` such that `dom (pOf ξ)` is disjoint from
 `dom t \ R`. -/
-private theorem b3_cohen_clubStar_disjoint_hit {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem cohen_clubStar_disjoint_hit {M : Set ZFSet.{u}} [TransitiveModel M]
     {κ L F p B₀ I R pOf domOf r₀ J α β t : ZFSet.{u}} (hκM : κ ∈ M)
     (hISub : I ⊆ B₀) (hRM : R ∈ M)
     (hDelta : ∀ ξ₁ ∈ I, ∀ ξ₂ ∈ I, ξ₁ ≠ ξ₂ → apply domOf ξ₁ ∩ apply domOf ξ₂ = R)
@@ -893,7 +893,7 @@ private theorem b3_cohen_clubStar_disjoint_hit {M : Set ZFSet.{u}} [TransitiveMo
     (hpOfSpec : ∀ ξ ∈ B₀, (cohenPoset M κ hκM).Le (apply pOf ξ) p ∧
       ∃ q ∈ apply F ξ, (cohenPoset M κ hκM).Le (apply pOf ξ) q)
     (hDomOfM : domOf ∈ M)
-    (hDomOfFunc : ZFSet.IsFunc B₀ (nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega)) domOf)
+    (hDomOfFunc : ZFSet.IsFunc B₀ (finSubsetsIn M (ZFSet.prod κ ZFSet.omega)) domOf)
     (hDomOfApp : ∀ ξ ∈ B₀, apply domOf ξ = dom (apply pOf ξ))
     (hJSubI : J ⊆ I)
     (hr₀SubOf : ∀ ξ ∈ J, r₀ ⊆ apply pOf ξ ∧ restrict (apply pOf ξ) R = r₀)
@@ -915,16 +915,16 @@ private theorem b3_cohen_clubStar_disjoint_hit {M : Set ZFSet.{u}} [TransitiveMo
   obtain ⟨htM, htSub, _, htFin⟩ := (mem_cohenPoset_P hκM).mp htP
   let T := dom t \ R
   have hTM : T ∈ M := TransitiveModel.sdiff_mem (dom_mem htM) hRM
-  have hTFin : IsFiniteIn M T := b3_isFiniteIn_sdiff (dom_mem htM) hRM htFin
+  have hTFin : IsFiniteIn M T := isFiniteIn_sdiff (dom_mem htM) hRM htFin
   -- Build `hit : { ξ ∈ K | ∃ x ∈ T, x ∈ dom(pOf ξ) \ R } → T` by picking the `≤`-least `x ∈ T`!
   obtain ⟨δT, hδTM, hδTOrd, eT, heTM, heTBij⟩ := exists_hasBijectionIn_ordinal (M := M) hTM
   let hit := ZFSet.sep (fun z => ∃ ξ ∈ K, ∃ x ∈ T, z = ZFSet.pair ξ x ∧
-      ∃ d ∈ nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega), ZFSet.pair ξ d ∈ domOf ∧
+      ∃ d ∈ finSubsetsIn M (ZFSet.prod κ ZFSet.omega), ZFSet.pair ξ d ∈ domOf ∧
         x ∈ d ∧ ∃ i ∈ δT, ZFSet.pair i x ∈ eT ∧
           ∀ j ∈ i, ∀ x' ∈ T, ZFSet.pair j x' ∈ eT → x' ∉ d)
     (ZFSet.prod K T)
   have hHitM : hit ∈ M := by
-    have hFinM := nsvFinSubsetsIn_mem (M := M) hκWM
+    have hFinM := finSubsetsIn_mem (M := M) hκWM
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ ξ ∈ ρ 1, ∃ x ∈ ρ 2, ρ 0 = ZFSet.pair ξ x ∧
           ∃ d ∈ ρ 3, ZFSet.pair ξ d ∈ ρ 4 ∧ x ∈ d ∧
@@ -936,7 +936,7 @@ private theorem b3_cohen_clubStar_disjoint_hit {M : Set ZFSet.{u}} [TransitiveMo
             (PureDelta0.ball 0 (PureDelta0.ball 7
               ((PureDelta0.pair_mem 1 0 12).imp (PureDelta0.mem 0 3).not))))))))))
     have hD1 := hRaw.toDefinable1 (M := M)
-      [K, T, nsvFinSubsetsIn M (ZFSet.prod κ ZFSet.omega), domOf, δT, eT]
+      [K, T, finSubsetsIn M (ZFSet.prod κ ZFSet.omega), domOf, δT, eT]
       (fun z hz => by
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
         rcases hz with rfl | rfl | rfl | rfl | rfl | rfl
@@ -995,7 +995,7 @@ private theorem b3_cohen_clubStar_disjoint_hit {M : Set ZFSet.{u}} [TransitiveMo
       have hdEq : d = dom (apply pOf ξ) :=
         (apply_eq_of_mem (isFunction_of_isFunc hDomOfFunc) hξd).symm.trans (hDomOfApp ξ hξB₀)
       exact ZFSet.mem_sdiff.mpr ⟨hdEq ▸ hxd, (ZFSet.mem_sdiff.mp hxT).2⟩
-  obtain ⟨ξ, hξK, hξDisj⟩ := b3_exists_disjoint_of_finite hKM hTM hTFin hKInf
+  obtain ⟨ξ, hξK, hξDisj⟩ := exists_disjoint_of_finite hKM hTM hTFin hKInf
     (F := fun ξ => dom (apply pOf ξ) \ R)
     (fun ξ₁ hξ₁ ξ₂ hξ₂ hne => by
       have h1I := hJSubI (ZFSet.mem_sep.mp hξ₁).1
@@ -1097,7 +1097,7 @@ theorem cohenPoset_preserves_clubGuessingStarIn (M : CTM.{u}) {κ : ZFSet.{u}}
           ∃ u ∈ poset.P, poset.Le u t ∧ ∃ n ∈ ZFSet.omega,
             β ∈ apply (apply L α) n ∧
             ∃ q ∈ apply F (apply (apply L α) n), poset.Le u q) poset.P
-  have hDOkM : D_ok ∈ M.carrier := b3_cohen_clubStar_dok_mem poset hLM hLLad hFM
+  have hDOkM : D_ok ∈ M.carrier := cohen_clubStar_dok_mem poset hLM hLLad hFM
   have hDOkDense : ∀ p ∈ poset.P, poset.Le p p₀ → ∃ r ∈ poset.P, poset.Le r p ∧ r ∈ D_ok := by
     intro p hpP hpp₀
     have hpM : p ∈ M.carrier := TransitiveModel.trans poset.P_mem hpP
@@ -1113,13 +1113,13 @@ theorem cohenPoset_preserves_clubGuessingStarIn (M : CTM.{u}) {κ : ZFSet.{u}}
       obtain ⟨r, hrH, hrp, hrq⟩ := hH.directed hpH hqH
       exact ⟨ZFSet.pair r ξ, ZFSet.pair_mem_prod.mpr ⟨hH.subset hrH, hξ1⟩,
         r, hH.subset hrH, ξ, hξ1, rfl, hrp, hγξ, q, hqF, hrq⟩
-    obtain ⟨sel, hSelM, hSelFunc, hSelSpec⟩ := b3_cohen_clubStar_sel poset hFM hFFunc hpM hStep
+    obtain ⟨sel, hSelM, hSelFunc, hSelSpec⟩ := cohen_clubStar_sel poset hFM hFFunc hpM hStep
     obtain ⟨pMap, hpMapM, ξMap, hξMapM, hpMapFunc, hξMapFunc, hPickSpec⟩ :=
-      b3_cohen_clubStar_extract_maps poset hSelM hSelFunc hSelSpec
+      cohen_clubStar_extract_maps poset hSelM hSelFunc hSelSpec
     obtain ⟨B₀, hB₀M, hB₀Sub, hB₀Unc, pOf, hpOfM, hpOfFunc, hpOfSpec, domOf, hDomOfM, hDomOfFunc,
-      hDomOfApp⟩ := b3_cohen_clubStar_build_domOf hκM hpMapM hξMapM hpMapFunc hξMapFunc hPickSpec
+      hDomOfApp⟩ := cohen_clubStar_build_domOf hκM hpMapM hξMapM hpMapFunc hξMapFunc hPickSpec
     obtain ⟨I, _, hISub, R, hRM, hDelta, r₀, _, J, hJM, hJSubI, hJSub, hJUnc, hr₀SubOf, hrP,
-      hrLeP⟩ := b3_cohen_clubStar_pigeonhole hκM hpP hB₀M hB₀Sub hB₀Unc hpOfM hpOfFunc hpOfSpec
+      hrLeP⟩ := cohen_clubStar_pigeonhole hκM hpP hB₀M hB₀Sub hB₀Unc hpOfM hpOfFunc hpOfSpec
         hDomOfM hDomOfFunc hDomOfApp
     obtain ⟨C, hCM, hCClub, hCGuess⟩ := hLGuess J
       ((TransitiveModel.mem_powersetIn h1M).mpr ⟨hJM, hJSub⟩) hJUnc
@@ -1129,8 +1129,8 @@ theorem cohenPoset_preserves_clubGuessingStarIn (M : CTM.{u}) {κ : ZFSet.{u}}
     have hα1 : α ∈ aleph1In M.carrier := hCClub.1 hαC
     have hLad := hLLad α hα1 hαLim
     refine ⟨hαLim, fun β hβα t htP htr => ?_⟩
-    obtain ⟨hKM, hKInf⟩ := b3_cohen_clubStar_k_inf hLM hα1 hαLim hLad hβα hJM hαHit
-    exact b3_cohen_clubStar_disjoint_hit hκM hISub hRM hDelta hpOfFunc hpOfSpec hDomOfM
+    obtain ⟨hKM, hKInf⟩ := cohen_clubStar_k_inf hLM hα1 hαLim hLad hβα hJM hαHit
+    exact cohen_clubStar_disjoint_hit hκM hISub hRM hDelta hpOfFunc hpOfSpec hDomOfM
       hDomOfFunc hDomOfApp hJSubI hr₀SubOf hLad htP htr hKM hKInf
   -- Since `D_ok` is dense below `p₀ ∈ G`, pick `r ∈ G ∩ D_ok`!
   obtain ⟨r, hrG, hrDOk, _⟩ := hG.meets_denseBelow hp₀G hDOkM (fun p hpP hpp₀ =>

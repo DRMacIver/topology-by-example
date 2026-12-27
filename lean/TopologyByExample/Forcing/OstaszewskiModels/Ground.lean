@@ -38,9 +38,9 @@ open TransitiveModel PartitionPromise
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The set of finite sets of countable ordinals of a model. -/
-theorem isFins_b3FinSubsetsIn {W : ZFSet.{u}} (hW : W ∈ M) : IsFins W (b3FinSubsetsIn M W) := by
+theorem isFins_finSubsetsIn {W : ZFSet.{u}} (hW : W ∈ M) : IsFins W (finSubsetsIn M W) := by
   intro y
-  rw [mem_b3FinSubsetsIn hW]
+  rw [mem_finSubsetsIn hW]
   refine ⟨fun h ↦ ⟨h.2.1, h.2.2.finite⟩, fun ⟨hs, hf⟩ ↦ ?_⟩
   have key (S : Set ZFSet.{u}) (hS : S.Finite) (hSW : ∀ x ∈ S, x ∈ W) :
       ∃ b ∈ M, ∀ x, x ∈ b ↔ x ∈ S := by
@@ -104,10 +104,10 @@ private theorem exists_club {Φ h : ZFSet.{u}} (hΦ : Φ ∈ M) (hΦf : IsFins (
       have hγM := trans hW hγ
       have hS : ZFSet.sep (fun y ↦ y ⊆ γ) Φ ∈ M := sep_mem_of_definable (by tvdef) hΦ
       obtain ⟨β, hβ, h⟩ := exists_countable_bound (R := fun y v ↦ ZFSet.pair y v ∈ h) hS
-        (isCountableIn_of_subset hS (b3FinSubsetsIn_mem hγM) (fun y hy ↦
-          (isFins_b3FinSubsetsIn hγM y).mpr
+        (isCountableIn_of_subset hS (finSubsetsIn_mem hγM) (fun y hy ↦
+          (isFins_finSubsetsIn hγM y).mpr
             ⟨(ZFSet.mem_sep.mp hy).2, ((hΦf y).mp (ZFSet.mem_sep.mp hy).1).2⟩)
-          (b3_hasInjectionIn_finSubsetsIn hγM omega_mem (isCardinalIn_alephNatIn 0)
+          (hasInjectionIn_finSubsetsIn hγM omega_mem (isCardinalIn_alephNatIn 0)
             (fun _ h ↦ h) (isCountableIn_of_mem_aleph1In hγ))) (by tvdef) fun y hy ↦ by
               have hv := pair_apply_mem (isFunction_of_isFunc hhf)
                 ((dom_eq_of_isFunc hhf).symm ▸ (ZFSet.mem_sep.mp hy).1)
@@ -237,10 +237,10 @@ theorem existsGuessIn_of_diamondIn (hD : DiamondIn M) : ExistsGuessIn M := by
   have hW := aleph1In_mem (M := M)
   have hWo := isOrdinal_aleph1In (M := M)
   have hPW := powersetIn_mem hW
-  obtain ⟨Φ, hΦd⟩ : ∃ Φ, Φ = b3FinSubsetsIn M (aleph1In M) := ⟨_, rfl⟩
-  have hΦ : Φ ∈ M := hΦd ▸ b3FinSubsetsIn_mem hW
-  have hΦf : IsFins (aleph1In M) Φ := hΦd ▸ isFins_b3FinSubsetsIn hW
-  have hΦc : HasInjectionIn M Φ (aleph1In M) := hΦd ▸ b3_hasInjectionIn_finSubsetsIn hW hW
+  obtain ⟨Φ, hΦd⟩ : ∃ Φ, Φ = finSubsetsIn M (aleph1In M) := ⟨_, rfl⟩
+  have hΦ : Φ ∈ M := hΦd ▸ finSubsetsIn_mem hW
+  have hΦf : IsFins (aleph1In M) Φ := hΦd ▸ isFins_finSubsetsIn hW
+  have hΦc : HasInjectionIn M Φ (aleph1In M) := hΦd ▸ hasInjectionIn_finSubsetsIn hW hW
     isCardinalIn_aleph1In omega_subset_aleph1In (hasInjectionIn_refl hW)
   obtain ⟨ι, hι, hιf, hιi⟩ := hasInjectionIn_prod_of_bounds hW isCardinalIn_aleph1In
     omega_subset_aleph1In hΦ hΦ hΦc hΦc

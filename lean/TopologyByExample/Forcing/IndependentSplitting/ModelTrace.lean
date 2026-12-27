@@ -55,13 +55,13 @@ private theorem Good.restrict (hg : Good O e h F S β A K) (hL : L ⊆ K) :
 /-- A set which contains exactly those ordinals that are allowed by its earlier part looks
 everywhere like a suitable trace. -/
 private theorem agree {W : Set ZFSet.{u}}
-    (h0 : ∀ K ∈ b3FinSubsetsIn M (aleph1In M), ∃ A ∈ b3FinSubsetsIn M (aleph1In M),
+    (h0 : ∀ K ∈ finSubsetsIn M (aleph1In M), ∃ A ∈ finSubsetsIn M (aleph1In M),
       Good (aleph1In M) e h F S β A K)
-    (hW : ∀ x ∈ aleph1In M, x ∈ W ↔ ∀ K ∈ b3FinSubsetsIn M (aleph1In M),
-      ∃ A ∈ b3FinSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
+    (hW : ∀ x ∈ aleph1In M, x ∈ W ↔ ∀ K ∈ finSubsetsIn M (aleph1In M),
+      ∃ A ∈ finSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
         (∀ y ∈ K, y ∈ x → (y ∈ A ↔ y ∈ W)) ∧ (x ∈ K → x ∈ A)) (α : ZFSet.{u})
-    (hα : α ⊆ aleph1In M) : ∀ K ∈ b3FinSubsetsIn M (aleph1In M),
-      ∃ A ∈ b3FinSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
+    (hα : α ⊆ aleph1In M) : ∀ K ∈ finSubsetsIn M (aleph1In M),
+      ∃ A ∈ finSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
         ∀ y ∈ K, y ∈ α → (y ∈ A ↔ y ∈ W) := by
   have hO := aleph1In_mem (M := M)
   induction α using ZFSet.inductionOn with
@@ -103,11 +103,11 @@ private theorem agree {W : Set ZFSet.{u}}
 misses `F` and hits no member of `S`. -/
 theorem exists_trace (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈ M) (hF : F ∈ M)
     (hS : S ∈ M) (hS1 : S ⊆ aleph1In M) (hβ : β ∈ aleph1In M)
-    (hn : ¬ ∃ T ∈ b3FinSubsetsIn M (aleph1In M), T ⊆ S ∧ CovIn M (aleph1In M) e h F T β) :
+    (hn : ¬ ∃ T ∈ finSubsetsIn M (aleph1In M), T ⊆ S ∧ CovIn M (aleph1In M) e h F T β) :
     ∃ W ∈ M, W ⊆ aleph1In M ∧ Trace (aleph1In M) e h {x | x ∈ W} ∧ β ∈ W ∧ (∀ η ∈ F, η ∉ W) ∧
       ∀ γ ∈ S, ¬ Strikes e h {x | x ∈ W} γ := by
   have hO := aleph1In_mem (M := M)
-  have hFM := b3FinSubsetsIn_mem hO
+  have hFM := finSubsetsIn_mem hO
   have hβM := trans hO hβ
   have hon {K A γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M) := hitsAt_iff (h := h) (K := K) (A := A) hi hγ
   have hno : ¬ CoversBy (aleph1In M) e h F S β := fun hc ↦ by
@@ -115,8 +115,8 @@ theorem exists_trace (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈
     exact hn ⟨T, h1, h2, (covIn_iff hi hO (fin_subset hO h1) hβ).mpr h3⟩
   simp only [CoversBy, Covers, not_forall, not_or, not_exists, not_and] at hno
   obtain ⟨W₀, hW₀, hβ₀, hF₀, hS₀⟩ := hno
-  have h0 (K : ZFSet.{u}) (hK : K ∈ b3FinSubsetsIn M (aleph1In M)) :
-      ∃ A ∈ b3FinSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K := by
+  have h0 (K : ZFSet.{u}) (hK : K ∈ finSubsetsIn M (aleph1In M)) :
+      ∃ A ∈ finSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K := by
     have hKs := fin_subset hO hK
     have hst {γ : ZFSet.{u}} (hγ : γ ∈ K) (hh : HitsAt ZFSet.omega (aleph1In M) e h K
         (ZFSet.sep (· ∈ W₀) K) γ) : Strikes e h W₀ γ := by
@@ -135,8 +135,8 @@ theorem exists_trace (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈
   have ho0 : o ≠ ∅ := fun he ↦ by
     have h1 : (∅ : ZFSet.{u}) ∈ o := ZFSet.mem_singleton.mpr rfl
     exact ZFSet.notMem_empty _ (he ▸ h1)
-  let C (α t : ZFSet.{u}) : Prop := ∀ K ∈ b3FinSubsetsIn M (aleph1In M),
-    ∃ A ∈ b3FinSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
+  let C (α t : ZFSet.{u}) : Prop := ∀ K ∈ finSubsetsIn M (aleph1In M),
+    ∃ A ∈ finSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
       (∀ y ∈ K, y ∈ α → (y ∈ A ↔ ZFSet.pair y o ∈ t)) ∧ (α ∈ K → α ∈ A)
   have hC : Definable2 M C := by
     unfold C Good HitsAt
@@ -153,11 +153,11 @@ theorem exists_trace (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈
   have hWm {x : ZFSet.{u}} (hx : x ∈ aleph1In M) : x ∈ W ↔ ZFSet.pair x o ∈ T :=
     ZFSet.mem_sep.trans (and_iff_right hx)
   have hW (x : ZFSet.{u}) (hx : x ∈ aleph1In M) :
-      x ∈ {x | x ∈ W} ↔ ∀ K ∈ b3FinSubsetsIn M (aleph1In M),
-        ∃ A ∈ b3FinSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
+      x ∈ {x | x ∈ W} ↔ ∀ K ∈ finSubsetsIn M (aleph1In M),
+        ∃ A ∈ finSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
           (∀ y ∈ K, y ∈ x → (y ∈ A ↔ y ∈ {x | x ∈ W})) ∧ (x ∈ K → x ∈ A) := by
-    have h1 : C x (restrict T x) ↔ ∀ K ∈ b3FinSubsetsIn M (aleph1In M),
-        ∃ A ∈ b3FinSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
+    have h1 : C x (restrict T x) ↔ ∀ K ∈ finSubsetsIn M (aleph1In M),
+        ∃ A ∈ finSubsetsIn M (aleph1In M), Good (aleph1In M) e h F S β A K ∧
           (∀ y ∈ K, y ∈ x → (y ∈ A ↔ y ∈ {x | x ∈ W})) ∧ (x ∈ K → x ∈ A) := by
       refine forall₂_congr fun K hK ↦ exists_congr fun A ↦ and_congr_right fun _ ↦
         and_congr_right fun _ ↦ and_congr_left' (forall₂_congr fun y hy ↦

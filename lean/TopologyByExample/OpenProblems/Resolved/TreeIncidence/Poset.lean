@@ -75,18 +75,18 @@ private theorem ext_trans (h : Extends X R p q) (h' : Extends X R q r) :
   · exact h'.2 a hq har b hb
   exact h.2 a ha hq b (h'.1 hb)
 
-private theorem empty (hx : X ∈ K) : (∅ : Z) ∈ b3FinSubsetsIn K (Tokens X) :=
-  (mem_b3FinSubsetsIn (prod_mem hx omega_mem)).mpr
+private theorem empty (hx : X ∈ K) : (∅ : Z) ∈ finSubsetsIn K (Tokens X) :=
+  (mem_finSubsetsIn (prod_mem hx omega_mem)).mpr
     ⟨empty_mem K, ZFSet.empty_subset _, isFiniteIn_empty⟩
 
 /-- The finite-assignment poset. -/
 def poset (hx : X ∈ K) (hr : R ∈ K) : ForcingPoset K where
-  P := b3FinSubsetsIn K (Tokens X)
-  le := ZFSet.pairSep (Extends X R) (b3FinSubsetsIn K (Tokens X)) (b3FinSubsetsIn K (Tokens X))
+  P := finSubsetsIn K (Tokens X)
+  le := ZFSet.pairSep (Extends X R) (finSubsetsIn K (Tokens X)) (finSubsetsIn K (Tokens X))
   one := ∅
-  P_mem := b3FinSubsetsIn_mem (prod_mem hx omega_mem)
-  le_mem := pairSep_mem (extends_def hx hr) (b3FinSubsetsIn_mem (prod_mem hx omega_mem))
-    (b3FinSubsetsIn_mem (prod_mem hx omega_mem))
+  P_mem := finSubsetsIn_mem (prod_mem hx omega_mem)
+  le_mem := pairSep_mem (extends_def hx hr) (finSubsetsIn_mem (prod_mem hx omega_mem))
+    (finSubsetsIn_mem (prod_mem hx omega_mem))
   one_mem := empty_mem K
   one_mem_P := empty hx
   le_subset z hz := by
@@ -102,10 +102,10 @@ variable {hx : X ∈ K} {hr : R ∈ K}
 
 /-- Membership in the poset. -/
 theorem mem_poset : p ∈ (poset hx hr).P ↔ p ∈ K ∧ p ⊆ Tokens X ∧ IsFiniteIn K p :=
-  mem_b3FinSubsetsIn (prod_mem hx omega_mem)
+  mem_finSubsetsIn (prod_mem hx omega_mem)
 /-- The underlying set of the poset consists of all internal finite subsets. -/
-theorem poset_carrier : (poset hx hr).P = b3FinSubsetsIn K (Tokens X) :=
-  ZFSet.ext fun _ ↦ mem_poset.trans (mem_b3FinSubsetsIn (prod_mem hx omega_mem)).symm
+theorem poset_carrier : (poset hx hr).P = finSubsetsIn K (Tokens X) :=
+  ZFSet.ext fun _ ↦ mem_poset.trans (mem_finSubsetsIn (prod_mem hx omega_mem)).symm
 
 /-- Extension in the poset. -/
 theorem le_poset : (poset hx hr).Le p q ↔

@@ -1,6 +1,6 @@
 ---
 name: Countable sets are closed
-aliases: [countable sets are discrete]
+aliases: [countable sets are discrete, weak P-space]
 role: secondary
 cross_ids:
   pi-base: P000168

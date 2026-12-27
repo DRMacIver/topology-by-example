@@ -117,7 +117,7 @@ with b(n) < d(n) for n >= N. If p' is in P_k, take n >= N with k(n) = k; p' does
 no reals (a Souslin tree) follows, since the closure point alpha is computed in the final model and x is then a real of the iteration. It uses that b > aleph1 in a
 crucial way; without dominating reals (Fischer-Steprans, cell 3) I have no proof.
 
-**2.9b MA* fails in Model 6b.** PROVED HERE, checked against `exists_ctm_model6b_st_ma_sigma_centred_nsv` (Forcing/Examples/SuslinNSVModel.lean) and
+**2.9b MA* fails in Model 6b.** PROVED HERE, checked against `exists_ctm_st_ma_sigma_centred_nsv` (Forcing/Examples/SuslinNSVModel.lean) and
 `nsvPoset`, `nsvProdPoset` (NSVGammaNDefs.lean, NSVGammaNModel.lean). Model 6b is not a sigma-centred iteration over CH: over M1 = L[c], c Cohen, it forces with the
 finite-support product Q of the posets P(A, C), C a club of L (omega copies of each), and only then with a length-omega2 iteration of sigma-centred posets.
 *Notation.* A = (A_xi) is the increasing omega1-tower of L. A triple (xi, alpha, k), xi < alpha < omega1, has u = A_alpha \ A_xi \ k; it is allowed for C if (xi, alpha]
@@ -543,7 +543,7 @@ generic branches give no Menger counterexample directly. **Stops at:** no Menger
   s = aleph1. PROVED HERE: an omega^omega-bounding extension keeps the ground reals splitting (bound the enumeration of a new set A by a ground h, take intervals I_j each meeting A, and
   the union of the I_j, j in T, for T infinite and coinfinite in V, splits A); so random stages are harmless one at a time, but the finite-support iteration with Hechler stages is not
   bounding. **Stops at:** s = aleph1 for finite-support iterations mixing random forcing with the avoiding posets (Judah-Shelah covers Suslin posets only).
-* *(d1) MG in Model 7b.* The ultrafilters of 7b come from `b3_exists_nonprincipal_ultrafilter_of_ch` (Examples/SigmaCentredModel7b.lean), an
+* *(d1) MG in Model 7b.* The ultrafilters of 7b come from `IndependentSplitting.exists_isUltrafilterIn_subset` (IndependentSplitting/Uniform.lean), an
   arbitrary non-principal ultrafilter of the stage model; nothing is assumed of it. A Mathias-Prikry real for U lies almost inside A only if A is in U (mod finite) (if A is in U^+ minus U,
   conditions (s, B) extend by points of B minus A). So MG at a stage needs U to meet the reflected trace of each groupwise dense family, which an arbitrary ultrafilter need not do.
   **Stops at:** MG for every choice of ultrafilters; for ultrafilters chosen to meet the traces the proof of 7.5 works, but that is a different model.

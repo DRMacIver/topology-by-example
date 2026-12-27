@@ -52,7 +52,7 @@ private theorem delta0_val (P Φ E g b β y z : ℕ) : PureDelta0 (fun ρ : ℕ 
     Val (ρ P) (ρ Φ) (ρ E) (ρ g) (ρ b) (ρ β) (ρ y) (ρ z)) :=
   PureDelta0.bex Φ ((PureDelta0.subset 0 (z + 1)).and (PureDelta0.bex (P + 1)
     ((delta0_tr (E + 2) 0 (y + 2) 1).and ((PureDelta0.bex (g + 2)
-      (Hechler.delta0_isRestrict 0 1 (β + 3))).and (PureDelta0.bex (z + 2)
+      (delta0_isRestrict 0 1 (β + 3))).and (PureDelta0.bex (z + 2)
         (PureDelta0.bex_ran (b + 3) ((PureDelta0.pair_mem 1 0 (b + 4)).and
           (PureDelta0.ball_dom 2 ((PureDelta0.mem 0 (β + 5)).or (PureDelta0.mem 0 1))))))))))
 
@@ -95,7 +95,7 @@ private theorem exists_keeper_at (hΦ : Φ ∈ M.carrier) (hΦf : IsFins (aleph1
         pair_apply_mem (isFunction_of_isFunc hbf) ((dom_eq_of_isFunc hbf).symm ▸ hj)
       exact ⟨w, hw, v, hv, fun x hx ↦ (hwS x).mpr (.inr hx), p, hG.subset hp, hpE,
         ⟨_, (mem_genericSet hK.subset).mpr (restrict_mem_res hα hβi hs hG hp),
-          Hechler.isRestrict_iff.mpr rfl⟩, j, (hwS j).mpr (.inl rfl), _, mem_ran.mpr ⟨j, hjb⟩, hjb,
+          isRestrict_iff.mpr rfl⟩, j, (hwS j).mpr (.inl rfl), _, mem_ran.mpr ⟨j, hjb⟩, hjb,
         fun x hx ↦ .inr (hpj hx)⟩
   obtain ⟨F', hF', hFf', h⟩ := ih hK F hF hFf
   refine ⟨F', hF', hFf', fun δ hδ t ht hr hc ↦ (h δ hδ t ht hr hc).mono ?_⟩
@@ -273,7 +273,7 @@ theorem kept_limit (hΦ : Φ ∈ M.carrier) (hΦf : IsFins (aleph1In M.carrier) 
       (hEF _ (ZFSet.pair_mem_prod.mpr ⟨hy, hv⟩)).mpr ⟨p, hpG, hvE⟩, hvz⟩
   push Not at hmeet
   exfalso
-  obtain ⟨p, hp, -, hav⟩ := b3_exists_cond_avoiding_of_generic _ hG hG.one_mem hD hmeet
+  obtain ⟨p, hp, -, hav⟩ := exists_cond_avoiding_of_generic _ hG hG.one_mem hD hmeet
   have hpP := hG.subset hp
   have hbo {i : ZFSet.{u}} (hi : i ∈ δ) : apply b i ∈ α :=
     apply_mem_codomain hbf (isOrdinal_aleph1In.isTransitive.mem_trans hi hδ)
@@ -311,13 +311,13 @@ theorem kept_limit (hΦ : Φ ∈ M.carrier) (hΦf : IsFins (aleph1In M.carrier) 
   obtain ⟨n, hn, hmn, y, hy, z, hz, hyz, ⟨v, hv, hvz, r, hrP, hrE, ⟨r', hr', hrr⟩, j, hj, γ, -,
     hjγ, hrd⟩, hzδ, -⟩ := ((hV δ hδ t ht hr (hF's δ hδ t hr hc i hi k hk)).and_mem hr
       Set.finite_empty fun x hx ↦ hx.elim) m hm
-  obtain rfl := Hechler.isRestrict_iff.mp hrr
+  obtain rfl := isRestrict_iff.mp hrr
   obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hbf) hjγ
   have hr'G : restrict r (apply b i) ∈ B.res G (apply b i) :=
     ⟨(mem_genericSet hG.subset).mp hr', restrict_mem_domain hα hβi hs hrP⟩
   obtain ⟨u, hu, hup, hur⟩ := hK.directed (restrict_mem_res hα hβi hs hG hp) hr'G
   obtain ⟨c, hc, hcp, hcr⟩ : (B.poset hα).Compat p r := by
-    refine b3_fsIter_limit_amalgamate B.mem B.func hα hβ hpP hrP (fun x hx ↦ ?_)
+    refine fsIter_limit_amalgamate B.mem B.func hα hβ hpP hrP (fun x hx ↦ ?_)
       (hK.subset hu) hβi hup hur
     obtain ⟨hxp, hxr⟩ := ZFSet.mem_inter.mp hx
     exact (hrd x hxr).elim id fun h ↦ hpi x ⟨hxp, j, hzδ hj, h⟩

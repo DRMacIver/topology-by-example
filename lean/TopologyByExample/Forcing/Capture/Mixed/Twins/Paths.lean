@@ -66,7 +66,7 @@ theorem canopy_sub (hk : Model V θ K) :
 
 /-- A finite set from the branch pool is an admissible protection. -/
 theorem paths_of_branches (ha : A ∈ V) (hk : Model V θ K)
-    (hb : B ∈ b3FinSubsetsIn V (branches V A K)) : Paths V A K (Model.height V K) B := by
+    (hb : B ∈ finSubsetsIn V (branches V A K)) : Paths V A K (Model.height V K) B := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff (branches_mem ha hk)).mp hb
   refine ⟨hf, fun _ h ↦ (ZFSet.mem_sep.mp (hs h)).2, ?_, ?_⟩
   · intro _ _ h

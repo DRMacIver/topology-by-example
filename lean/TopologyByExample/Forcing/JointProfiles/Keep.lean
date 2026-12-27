@@ -89,7 +89,7 @@ theorem SameReals.slalomPropertyIn (h : SameReals M N) (hM : SlalomPropertyIn M)
 /-- Forcing with a Souslin tree adds no reals and preserves `ω₁`. -/
 theorem sameReals_souslinTree (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+    (hG : IsGeneric (souslinTreePoset S hS hT) G) :
     SameReals M.carrier (M.extend _ hG).carrier :=
   ⟨subset_genericExtension _ hG.one_mem, souslinTree_omegaFunsIn_eq M hS hT hG,
     souslinTree_aleph1In_eq M hS hT hG⟩

@@ -47,7 +47,7 @@ variable (I₀ : Index V D.allRows)
 
 /-- One upper bound on all the tables, independent of level. -/
 abbrev tableBound (D : Chart V) :=
-  powersetIn V (ZFSet.prod (b3FinSubsetsIn V D.partials) D.relations)
+  powersetIn V (ZFSet.prod (finSubsetsIn V D.partials) D.relations)
 
 /-- All admissible table codes. -/
 def stock :=
@@ -58,7 +58,7 @@ def stock :=
 theorem stock_mem : S.stock ∈ V := by
   have ho : aleph1In V ∈ V := aleph1In_mem
   apply sep_mem_of_definable _
-    (prod_mem ho (powersetIn_mem (prod_mem (b3FinSubsetsIn_mem D.partials_mem) D.relations_mem)))
+    (prod_mem ho (powersetIn_mem (prod_mem (finSubsetsIn_mem D.partials_mem) D.relations_mem)))
   zfdef [S.def_tables]
   exact fun _ h ↦ S.tables_mem h
 
@@ -76,7 +76,7 @@ theorem mem_stock : p ∈ S.stock ↔
   have hsub : apply S.f α ⊆ D.relations :=
     ((mem_powersetIn D.relations_mem).mp (D.full_option ha (S.full ha))).2
   refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ha,
-    (mem_powersetIn (prod_mem (b3FinSubsetsIn_mem D.partials_mem) D.relations_mem)).mpr
+    (mem_powersetIn (prod_mem (finSubsetsIn_mem D.partials_mem) D.relations_mem)).mpr
       ⟨hv, fun p h ↦ ?_⟩⟩, α, ha, g, hg, rfl⟩
   obtain ⟨X, hx, F, hf, rfl⟩ := ZFSet.mem_prod.mp ((S.table_func ha hg).1 h)
   exact ZFSet.pair_mem_prod.mpr ⟨D.block_sub ha hx, hsub hf⟩

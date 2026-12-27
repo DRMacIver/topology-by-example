@@ -104,7 +104,7 @@ theorem tree_mem : C.T ∈ (M.extend C.poset hg).carrier :=
 
 /-- In the tree extension the recorded ordinals on the branch form a stationary set. -/
 theorem stationary (h : C.Thick) (hd : C.Rich) {H : Set ZFSet.{u}}
-    (hh : IsGeneric (b3SouslinTreePoset C.T (C.tree_mem hg) (C.souslin_extension hg)) H) :
+    (hh : IsGeneric (souslinTreePoset C.T (C.tree_mem hg) (C.souslin_extension hg)) H) :
     IsStationaryIn ((M.extend C.poset hg).extend _ hh).carrier
       (traceOf (aleph1In M.carrier) (C.recorded G) H) := by
   have hs := TreeTrace.stationary (C.tree_mem hg) (C.souslin_extension hg) hh

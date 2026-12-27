@@ -450,7 +450,7 @@ theorem satisfies_martinAxiomAleph1Sentence_univ_iff :
 /-- The constructible model, where the continuum hypothesis holds, refutes Martin's axiom at
 `ℵ₁`. -/
 theorem exists_ctm_not_martinAxiomAleph1 : ∃ M : CTM.{0}, ¬ MartinAxiomAleph1In M.carrier := by
-  obtain ⟨M, hCH, -⟩ := exists_ctm_model1_L_profile.{0}
+  obtain ⟨M, hCH, -⟩ := exists_ctm_constructible_profile.{0}
   exact ⟨M, chIn_implies_not_martinAxiomAleph1In hCH⟩
 
 /-- The sentence `martinAxiomAleph1Sentence`, which in the universe `ZFSet.{0}` says
@@ -474,7 +474,7 @@ theorem exists_ctm_ma_not_ch_not_diamond_not_clubGuessingStar :
       ¬ Satisfies M.carrier chSentence ∧ ¬ Satisfies M.carrier diamondSentence ∧
       ¬ Satisfies M.carrier clubGuessingStarSentence := by
   obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, _, hC, hMA⟩ :=
-    exists_ctm_model4_ma_aleph1_profile.{0}
+    exists_ctm_ma_aleph1_profile.{0}
   exact ⟨M, satisfies_martinAxiomAleph1Sentence_iff.mpr hMA,
     fun hs => hCH (satisfies_chSentence_iff.mp hs),
     fun hs => hD (satisfies_diamondSentence_iff.mp hs),
@@ -486,7 +486,7 @@ theorem exists_ctm_not_ma_ch_diamond_clubGuessingStar :
     ∃ M : CTM.{0}, ¬ Satisfies M.carrier martinAxiomAleph1Sentence ∧
       Satisfies M.carrier chSentence ∧ Satisfies M.carrier diamondSentence ∧
       Satisfies M.carrier clubGuessingStarSentence := by
-  obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, _, hC, _⟩ := exists_ctm_model1_L_profile.{0}
+  obtain ⟨M, hCH, _, _, _, _, _, _, _, _, hD, _, hC, _⟩ := exists_ctm_constructible_profile.{0}
   exact ⟨M, fun hs => chIn_implies_not_martinAxiomAleph1In hCH
       (satisfies_martinAxiomAleph1Sentence_iff.mp hs),
     satisfies_chSentence_iff.mpr hCH, satisfies_diamondSentence_iff.mpr hD,

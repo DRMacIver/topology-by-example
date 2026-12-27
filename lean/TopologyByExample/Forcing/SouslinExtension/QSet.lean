@@ -166,15 +166,15 @@ end Ground
 
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+  (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 /-- The points of Cantor space are the same after forcing with a Souslin tree. -/
 theorem souslinTree_cantorRealsIn_eq :
-    cantorRealsIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier =
+    cantorRealsIn (M.extend (souslinTreePoset S hS hT) hG).carrier =
       cantorRealsIn M.carrier := by
   have h2 : zfNat.{u} 2 ∈ M.carrier := trans omega_mem (zfNat_mem_omega 2)
   have hP : ZFSet.prod ZFSet.omega (zfNat.{u} 2) ∈ M.carrier := prod_mem omega_mem h2
-  have hs : M.carrier ⊆ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier :=
+  have hs : M.carrier ⊆ (M.extend (souslinTreePoset S hS hT) hG).carrier :=
     subset_genericExtension _ hG.one_mem
   ext x
   unfold cantorRealsIn
@@ -186,13 +186,13 @@ theorem souslinTree_cantorRealsIn_eq :
 
 /-- After forcing with a Souslin tree every `Q`-set of reals is countable. -/
 theorem souslinTree_not_existsQSetIn :
-    ¬ ExistsQSetIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier := by
+    ¬ ExistsQSetIn (M.extend (souslinTreePoset S hS hT) hG).carrier := by
   rintro ⟨X, hX, hXu, hXC, hQ⟩
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let N := (M.extend P hG).carrier
-  have hle := @souslinTreePoset_le_iff M S hS hT
+  have hle := @souslinTreePoset_le_iff _ _ S hS hT
   have h1e : aleph1In N = aleph1In M.carrier :=
-    ccc_aleph1In_eq M P (b3SouslinTreePoset_hasCCC S hS hT) hG
+    ccc_aleph1In_eq M P (souslinTreePoset_hasCCC S hS hT) hG
   have hCe := souslinTree_cantorRealsIn_eq M hS hT hG
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hC : cantorRealsIn M.carrier ∈ M.carrier := cantorRealsIn_mem

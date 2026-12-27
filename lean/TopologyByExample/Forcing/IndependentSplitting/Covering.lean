@@ -41,34 +41,34 @@ section Finite
 
 variable {O A B x : ZFSet.{u}}
 
-theorem fin_subset (hO : O ∈ M) (hA : A ∈ b3FinSubsetsIn M O) : A ⊆ O :=
-  ((mem_b3FinSubsetsIn hO).mp hA).2.1
+theorem fin_subset (hO : O ∈ M) (hA : A ∈ finSubsetsIn M O) : A ⊆ O :=
+  ((mem_finSubsetsIn hO).mp hA).2.1
 
-theorem fin_mem (hO : O ∈ M) (hA : A ∈ b3FinSubsetsIn M O) : A ∈ M :=
-  ((mem_b3FinSubsetsIn hO).mp hA).1
+theorem fin_mem (hO : O ∈ M) (hA : A ∈ finSubsetsIn M O) : A ∈ M :=
+  ((mem_finSubsetsIn hO).mp hA).1
 
 theorem exists_fin (hO : O ∈ M) {s : Set ZFSet.{u}} (hs : s.Finite) (h : ∀ x ∈ s, x ∈ O) :
-    ∃ A ∈ b3FinSubsetsIn M O, ∀ x, x ∈ A ↔ x ∈ s := by
+    ∃ A ∈ finSubsetsIn M O, ∀ x, x ∈ A ↔ x ∈ s := by
   obtain ⟨A, h1, h2⟩ := exists_finite_mem hO hs.toFinset fun x hx ↦ h x (hs.mem_toFinset.mp hx)
   exact ⟨A, h1, fun x ↦ (h2 x).trans hs.mem_toFinset⟩
 
 theorem fin_of_subset (hO : O ∈ M) (hA : {x | x ∈ A}.Finite) (h : A ⊆ O) :
-    A ∈ b3FinSubsetsIn M O := by
+    A ∈ finSubsetsIn M O := by
   obtain ⟨B, h1, h2⟩ := exists_fin hO hA fun x hx ↦ h hx
   exact (ZFSet.ext h2 : B = A) ▸ h1
 
-theorem fin_sep (hO : O ∈ M) (hA : A ∈ b3FinSubsetsIn M O) (p : ZFSet.{u} → Prop) :
-    ZFSet.sep p A ∈ b3FinSubsetsIn M O :=
+theorem fin_sep (hO : O ∈ M) (hA : A ∈ finSubsetsIn M O) (p : ZFSet.{u} → Prop) :
+    ZFSet.sep p A ∈ finSubsetsIn M O :=
   fin_of_subset hO ((finite_of_mem_fin hO hA).subset fun _ hx ↦ (ZFSet.mem_sep.mp hx).1)
     fun _ hx ↦ fin_subset hO hA (ZFSet.mem_sep.mp hx).1
 
-theorem fin_union (hO : O ∈ M) (hA : A ∈ b3FinSubsetsIn M O) (hB : B ∈ b3FinSubsetsIn M O) :
-    A ∪ B ∈ b3FinSubsetsIn M O := by
+theorem fin_union (hO : O ∈ M) (hA : A ∈ finSubsetsIn M O) (hB : B ∈ finSubsetsIn M O) :
+    A ∪ B ∈ finSubsetsIn M O := by
   refine fin_of_subset hO (((finite_of_mem_fin hO hA).union (finite_of_mem_fin hO hB)).subset
     fun _ hx ↦ ZFSet.mem_union.mp hx) fun x hx ↦ ?_
   exact (ZFSet.mem_union.mp hx).elim (fin_subset hO hA ·) (fin_subset hO hB ·)
 
-theorem fin_singleton (hO : O ∈ M) (hx : x ∈ O) : {x} ∈ b3FinSubsetsIn M O := by
+theorem fin_singleton (hO : O ∈ M) (hx : x ∈ O) : {x} ∈ finSubsetsIn M O := by
   refine fin_of_subset hO ((Set.finite_singleton x).subset fun _ h ↦ ZFSet.mem_singleton.mp h)
     fun y hy ↦ ZFSet.mem_singleton.mp hy ▸ hx
 
@@ -86,11 +86,11 @@ def Trace (O e h : ZFSet.{u}) (W : Set ZFSet.{u}) : Prop :=
 
 /-- The covering relation, expressed by certificates in the model. -/
 def CovIn (M : Set ZFSet.{u}) [TransitiveModel M] (O e h F T β : ZFSet.{u}) : Prop :=
-  ∃ K ∈ b3FinSubsetsIn M O, Certifies M ZFSet.omega O e h F T β K
+  ∃ K ∈ finSubsetsIn M O, Certifies M ZFSet.omega O e h F T β K
 
 /-- The finite set `F` witnesses the covering property for `S`. -/
 def Works (M : Set ZFSet.{u}) [TransitiveModel M] (e h S F : ZFSet.{u}) : Prop :=
-  ∀ β ∈ aleph1In M, ∃ T ∈ b3FinSubsetsIn M (aleph1In M), T ⊆ S ∧ CovIn M (aleph1In M) e h F T β
+  ∀ β ∈ aleph1In M, ∃ T ∈ finSubsetsIn M (aleph1In M), T ⊆ S ∧ CovIn M (aleph1In M) e h F T β
 
 section Definable
 
@@ -98,12 +98,12 @@ variable {e h : ZFSet.{u}}
 
 theorem definable_covIn (he : e ∈ M) (hh : h ∈ M) :
     Definable3 M (fun F T β ↦ CovIn M (aleph1In M) e h F T β) := by
-  have hF := b3FinSubsetsIn_mem (aleph1In_mem (M := M))
+  have hF := finSubsetsIn_mem (aleph1In_mem (M := M))
   unfold CovIn Certifies HitsAt
   tvdef
 
 theorem definable_works (he : e ∈ M) (hh : h ∈ M) : Definable2 M (Works M e h) := by
-  have hF := b3FinSubsetsIn_mem (aleph1In_mem (M := M))
+  have hF := finSubsetsIn_mem (aleph1In_mem (M := M))
   have hc := definable_covIn he hh
   unfold Works
   tvdef [hc]
@@ -120,20 +120,20 @@ section Property
 variable {e h S F : ZFSet.{u}}
 
 theorem Works.covers (hi : IsIndexing (aleph1In M) e) (hw : Works M e h S F) {β : ZFSet.{u}}
-    (hβ : β ∈ aleph1In M) : ∃ T ∈ b3FinSubsetsIn M (aleph1In M), T ⊆ S ∧
+    (hβ : β ∈ aleph1In M) : ∃ T ∈ finSubsetsIn M (aleph1In M), T ⊆ S ∧
       CoversBy (aleph1In M) e h F T β := by
   obtain ⟨T, hT, hTS, hc⟩ := hw β hβ
   exact ⟨T, hT, hTS, (covIn_iff hi aleph1In_mem (fin_subset aleph1In_mem hT) hβ).mp hc⟩
 
 theorem works_iff (hi : IsIndexing (aleph1In M) e) : Works M e h S F ↔ ∀ β ∈ aleph1In M,
-    ∃ T ∈ b3FinSubsetsIn M (aleph1In M), T ⊆ S ∧ CoversBy (aleph1In M) e h F T β := by
+    ∃ T ∈ finSubsetsIn M (aleph1In M), T ⊆ S ∧ CoversBy (aleph1In M) e h F T β := by
   refine ⟨fun h _ ↦ h.covers hi, fun h β hβ ↦ ?_⟩
   obtain ⟨T, hT, hTS, hc⟩ := h β hβ
   exact ⟨T, hT, hTS, (covIn_iff hi aleph1In_mem (fin_subset aleph1In_mem hT) hβ).mpr hc⟩
 
 theorem StationaryCoveringIn.exists_works (hc : StationaryCoveringIn M e h)
     (hi : IsIndexing (aleph1In M) e) (hSM : S ∈ M) (hS : IsStationaryIn M S) :
-    ∃ F ∈ b3FinSubsetsIn M (aleph1In M), Works M e h S F :=
+    ∃ F ∈ finSubsetsIn M (aleph1In M), Works M e h S F :=
   let ⟨F, h1, h2⟩ := hc S hSM hS; ⟨F, h1, (works_iff hi).mpr h2⟩
 
 /-- A trace which contains `β` meets `F`, or strikes a member of the covering set. -/
@@ -143,8 +143,8 @@ theorem coversBy_apply {O T β : ZFSet.{u}} {W : Set ZFSet.{u}} (hc : CoversBy O
 
 /-- Finitely many countable ordinals are covered by one finite subset. -/
 theorem Works.exists_finite (hi : IsIndexing (aleph1In M) e) (hw : Works M e h S F)
-    {K : ZFSet.{u}} (hK : K ∈ b3FinSubsetsIn M (aleph1In M)) :
-    ∃ G ∈ b3FinSubsetsIn M (aleph1In M), G ⊆ S ∧ ∀ η ∈ K, CoversBy (aleph1In M) e h F G η := by
+    {K : ZFSet.{u}} (hK : K ∈ finSubsetsIn M (aleph1In M)) :
+    ∃ G ∈ finSubsetsIn M (aleph1In M), G ⊆ S ∧ ∀ η ∈ K, CoversBy (aleph1In M) e h F G η := by
   have hO := aleph1In_mem (M := M)
   have hKf := finite_of_mem_fin hO hK
   have hw' (β : ZFSet.{u}) (hβ : β ∈ aleph1In M) := hw.covers hi hβ
@@ -162,10 +162,10 @@ theorem Works.exists_finite (hi : IsIndexing (aleph1In M) e) (hw : Works M e h S
 /-- One finite set works for all end segments of a stationary set. -/
 theorem StationaryCoveringIn.exists_tail (hc : StationaryCoveringIn M e h)
     (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈ M) (hSM : S ∈ M)
-    (hS : IsStationaryIn M S) : ∃ F ∈ b3FinSubsetsIn M (aleph1In M), ∀ α ∈ aleph1In M,
+    (hS : IsStationaryIn M S) : ∃ F ∈ finSubsetsIn M (aleph1In M), ∀ α ∈ aleph1In M,
       Works M e h (ZFSet.sep (fun δ ↦ α ∈ δ) S) F := by
   have hO := aleph1In_mem (M := M)
-  have hFM := b3FinSubsetsIn_mem hO
+  have hFM := finSubsetsIn_mem hO
   obtain ⟨F₀, hF₀, hw₀⟩ := hc.exists_works hi hSM hS
   have hF₀M := fin_mem hO hF₀
   have hcv := definable_covIn he hh
@@ -173,9 +173,9 @@ theorem StationaryCoveringIn.exists_tail (hc : StationaryCoveringIn M e h)
     have := trans hO hα
     exact sep_mem_of_definable (by tvdef) hSM
   obtain ⟨G, hG, hs⟩ := hS.press_finite hSM (R := fun K γ ↦
-    ∃ F ∈ b3FinSubsetsIn M (aleph1In M), (∀ β ∈ aleph1In M, ∃ T ∈ b3FinSubsetsIn M (aleph1In M),
+    ∃ F ∈ finSubsetsIn M (aleph1In M), (∀ β ∈ aleph1In M, ∃ T ∈ finSubsetsIn M (aleph1In M),
       (∀ x ∈ T, x ∈ S ∧ γ ∈ x) ∧ CovIn M (aleph1In M) e h F T β) ∧
-      ∃ G ∈ b3FinSubsetsIn M (aleph1In M), (∀ x ∈ G, x ∈ S ∧ (x ∈ γ → x ∈ K)) ∧
+      ∃ G ∈ finSubsetsIn M (aleph1In M), (∀ x ∈ G, x ∈ S ∧ (x ∈ γ → x ∈ K)) ∧
         ∀ η ∈ F, CovIn M (aleph1In M) e h F₀ G η) (by tvdef [hcv]) fun γ hγ ↦ by
       have hγ1 := hS.1 hγ
       obtain ⟨F, hF, hw⟩ := hc.exists_works hi (hSα hγ1) (hS.above hγ1)
@@ -231,10 +231,10 @@ theorem StationaryCoveringIn.exists_often (hc : StationaryCoveringIn M e h)
   by_contra! hno
   have hfin {β : ZFSet.{u}} (hβ : β ∈ aleph1In M) : {j | j ∈ D ∧ ZFSet.pair j β ∈ V}.Finite :=
     hno β hβ
-  have hFω := b3FinSubsetsIn_mem hw
+  have hFω := finSubsetsIn_mem hw
   obtain ⟨E, hE, hs⟩ := (isStationaryIn_aleph1 (M := M)).press_countable hO
-    (I := b3FinSubsetsIn M ZFSet.omega) (R := fun E β ↦ ∀ j ∈ D, ZFSet.pair j β ∈ V → j ∈ E) hFω
-    (b3_hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+    (I := finSubsetsIn M ZFSet.omega) (R := fun E β ↦ ∀ j ∈ D, ZFSet.pair j β ∈ V → j ∈ E) hFω
+    (hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       isCountableIn_omega) (by tvdef) fun β hβ ↦ by
         obtain ⟨E, h1, h2⟩ := exists_fin hw (hfin hβ) fun j hj ↦ hDω hj.1
         exact ⟨E, h1, fun j hj hp ↦ (h2 j).mpr ⟨hj, hp⟩⟩

@@ -32,7 +32,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Transfinite recursion step relation for constructing a length-`ω₁` tower from a splitting
 family `𝒮` enumerated by `e : ω₁^M → 𝒮`. -/
-private def b2S1TowerStep (M : Set ZFSet.{u}) [TransitiveModel M]
+private def s1TowerStep (M : Set ZFSet.{u}) [TransitiveModel M]
     (𝒮 e α r P : ZFSet.{u}) : Prop :=
   (α = ∅ ∧ P = ZFSet.omega) ∨
   (∃ β ∈ α, α = insert β β ∧ IsInfiniteSubOmega P ∧
@@ -43,8 +43,8 @@ private def b2S1TowerStep (M : Set ZFSet.{u}) [TransitiveModel M]
     ∀ β ∈ α, ∀ A ∈ TransitiveModel.powersetIn M ZFSet.omega, ZFSet.pair β A ∈ r →
       AlmostSubset P A)
 
-private theorem b2S1TowerStep_definable {𝒮 e : ZFSet.{u}} (h𝒮M : 𝒮 ∈ M) (heM : e ∈ M) :
-    Definable3 M (b2S1TowerStep M 𝒮 e) := by
+private theorem s1TowerStep_definable {𝒮 e : ZFSet.{u}} (h𝒮M : 𝒮 ∈ M) (heM : e ∈ M) :
+    Definable3 M (s1TowerStep M 𝒮 e) := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hPW := TransitiveModel.powersetIn_mem hW
   let infRaw (ia iw : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -79,13 +79,13 @@ private theorem b2S1TowerStep_definable {𝒮 e : ZFSet.{u}} (h𝒮M : 𝒮 ∈ 
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl <;> assumption)
   exact hD.of_iff fun _ _ => by
-    simp only [b2S1TowerStep, IsInfiniteSubOmega, AlmostSubset, envCons_zero, envCons_succ,
+    simp only [s1TowerStep, IsInfiniteSubOmega, AlmostSubset, envCons_zero, envCons_succ,
       envOfList, List.getD_cons_zero, List.getD_cons_succ]
 
-private theorem b2S1TowerStep_partial_props {𝒮 e α r : ZFSet.{u}}
+private theorem s1TowerStep_partial_props {𝒮 e α r : ZFSet.{u}}
     (hα1 : α ∈ aleph1In M)
     (hrFunc : ZFSet.IsFunc α (TransitiveModel.powersetIn M ZFSet.omega) r)
-    (hrStep : ∀ β ∈ α, b2S1TowerStep M 𝒮 e β (restrict r β) (apply r β)) :
+    (hrStep : ∀ β ∈ α, s1TowerStep M 𝒮 e β (restrict r β) (apply r β)) :
     (∀ β ∈ α, IsInfiniteSubOmega (apply r β)) ∧
     (∀ β ∈ α, ∀ γ ∈ α, β ∈ γ →
       AlmostSubset (apply r γ) (apply r β) ∧ ¬ AlmostSubset (apply r β) (apply r γ)) := by
@@ -176,7 +176,7 @@ theorem splittingNumberEqAleph1In_implies_towerNumberEqAleph1In
   obtain ⟨S₀, hS₀𝒮, _⟩ := h𝒮Split ZFSet.omega hWP hWInf
   obtain ⟨e, heM, heFunc, heSurj⟩ := hasSurjectionIn_of_hasInjectionIn h𝒮M h1M hS₀𝒮 h𝒮Inj
   obtain ⟨T, hTFuns, hTStep⟩ := exists_ord_seq_of_step h1M h1Ord hPW hWP
-    (b2S1TowerStep_definable h𝒮M heM) (fun α hα1 r hrM hrFunc hrPrev => by
+    (s1TowerStep_definable h𝒮M heM) (fun α hα1 r hrM hrFunc hrPrev => by
       have hαOrd : ZFSet.IsOrdinal α := h1Ord.mem hα1
       by_cases hα0 : α = ∅
       · exact ⟨ZFSet.omega, hWP, Or.inl ⟨hα0, rfl⟩⟩
@@ -184,7 +184,7 @@ theorem splittingNumberEqAleph1In_implies_towerNumberEqAleph1In
       · obtain ⟨β, hβα, hαEq⟩ := hαSucc
         have hβ1 : β ∈ aleph1In M := h1Ord.isTransitive _ hα1 hβα
         have hAInf : IsInfiniteSubOmega (apply r β) :=
-          (b2S1TowerStep_partial_props hα1 hrFunc hrPrev).1 β hβα
+          (s1TowerStep_partial_props hα1 hrFunc hrPrev).1 β hβα
         have hAP : apply r β ∈ TransitiveModel.powersetIn M ZFSet.omega :=
           apply_mem_codomain hrFunc hβα
         have hAM : apply r β ∈ M := hTrans hPW hAP
@@ -228,7 +228,7 @@ theorem splittingNumberEqAleph1In_implies_towerNumberEqAleph1In
           obtain ⟨hnSD, hnNotP⟩ := ZFSet.mem_sdiff.mp hnDiff
           exact hnNotP (hAS n (ZFSet.mem_sdiff.mp hnSD).1 hNn)
       · push Not at hαSucc
-        obtain ⟨hInf, hDec⟩ := b2S1TowerStep_partial_props hα1 hrFunc hrPrev
+        obtain ⟨hInf, hDec⟩ := s1TowerStep_partial_props hα1 hrFunc hrPrev
         have hExPI : ∃ P ∈ TransitiveModel.powersetIn M ZFSet.omega,
             IsInfiniteSubOmega P ∧ ∀ β ∈ α, AlmostSubset P (apply r β) := by
           by_contra hNo; push Not at hNo
@@ -259,7 +259,7 @@ theorem splittingNumberEqAleph1In_implies_towerNumberEqAleph1In
       apply_eq_of_mem (isFunction_of_isFunc hrFunc) (mem_restrict.mpr
         ⟨pair_apply_mem (isFunction_of_isFunc hTFunc)
           ((dom_eq_of_isFunc hTFunc).symm ▸ h1Ord.isTransitive _ hβS1 hγ), γ, hγ, _, rfl⟩)
-    have hrPrev : ∀ γ ∈ insert β β, b2S1TowerStep M 𝒮 e γ (restrict r γ) (apply r γ) :=
+    have hrPrev : ∀ γ ∈ insert β β, s1TowerStep M 𝒮 e γ (restrict r γ) (apply r γ) :=
       fun γ hγ => by
         have hRestrEq : restrict r γ = restrict T γ := by
           ext p; simp only [r, mem_restrict]
@@ -268,7 +268,7 @@ theorem splittingNumberEqAleph1In_implies_towerNumberEqAleph1In
               ⟨⟨hpT, δ, (h1Ord.mem hβS1).isTransitive _ hγ hδγ, A, hE⟩, δ, hδγ, A, hE⟩⟩
         rw [hRestrEq, hrApp γ hγ]
         exact hTStep γ (h1Ord.isTransitive _ hβS1 hγ)
-    have hRes := (b2S1TowerStep_partial_props hβS1 hrFunc hrPrev).2
+    have hRes := (s1TowerStep_partial_props hβS1 hrFunc hrPrev).2
       α (ZFSet.mem_insert_of_mem _ hαβ) β (ZFSet.mem_insert _ _) hαβ
     rwa [hrApp α (ZFSet.mem_insert_of_mem _ hαβ), hrApp β (ZFSet.mem_insert _ _)] at hRes
   refine ⟨T, hTM, h1Ord, hTFunc, hTInf, hTDec, fun A hAP hAInf => ?_⟩

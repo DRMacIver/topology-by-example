@@ -34,23 +34,6 @@ open TransitiveModel PartitionForcing PPointLimit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {E D F S T X W : ZFSet.{u}}
 
-/-- An externally finite set of the model is finite in the model. -/
-theorem isFiniteIn_of_finite {a : ZFSet.{u}} (ha : a ∈ V) (h : {x | x ∈ a}.Finite) :
-    IsFiniteIn V a := by
-  have key (K : Set ZFSet.{u}) (hK : K.Finite) : (∀ x ∈ K, x ∈ V) →
-      ∃ b ∈ V, IsFiniteIn V b ∧ ∀ x, x ∈ b ↔ x ∈ K := by
-    induction K, hK using Set.Finite.induction_on with
-    | empty => exact fun _ ↦ ⟨∅, empty_mem V, isFiniteIn_empty, fun x ↦
-        ⟨fun h ↦ (ZFSet.notMem_empty x h).elim, fun h ↦ h.elim⟩⟩
-    | @insert x K _ _ ih =>
-      intro hs
-      obtain ⟨b, hb, hf, hi⟩ := ih fun _ h ↦ hs _ (.inr h)
-      refine ⟨insert x b, insert_mem (hs x (.inl rfl)) hb,
-        isFiniteIn_insert (hs x (.inl rfl)) hb hf, fun y ↦ ?_⟩
-      rw [ZFSet.mem_insert_iff, hi, Set.mem_insert_iff]
-  obtain ⟨b, -, hf, hi⟩ := key _ h fun x hx ↦ trans ha hx
-  exact (ZFSet.ext fun x ↦ hi x : b = a) ▸ hf
-
 /-- A set covered by a sequence of finite sets of the model is countable in the model. -/
 theorem countable_of_levels (hX : X ∈ V) (hW : W ∈ V)
     (hc : ∀ x ∈ X, ∃ n : ℕ, ZFSet.pair (zfNat n) x ∈ W)

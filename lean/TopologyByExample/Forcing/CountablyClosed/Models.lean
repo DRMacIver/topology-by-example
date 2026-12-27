@@ -38,7 +38,7 @@ section
 /-- Forcing with `Add(ω₁, ℵ_{ω+1})` over a model of `V = L` gives a model of `CH`, `♢`, `ℵ_ω ≤ 2^𝔠`,
 `𝔟 = 𝔰 = 𝔱 = ℵ₁`, `𝔭 = 𝔱 = 𝔠` and `MA(σ-centred)` with a binary Souslin tree. The statements
 `𝔠 = ℵ₂`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `2^{ℵ₁} = 𝔠` and `MA(ℵ₁)` fail. -/
-theorem exists_ctm_model5a_full :
+theorem exists_ctm_ch_largePower_profile :
     ∃ M : CTM.{u},
       CHIn M.carrier ∧
       ¬ ContinuumEqAleph2In M.carrier ∧
@@ -111,7 +111,7 @@ theorem exists_ctm_model5a_full :
     chIn_implies_not_martinAxiomAleph1In hCH⟩
 
 /-- Adding one Cohen real preserves `CHIn`. -/
-private theorem b3_cohenPoset_one_preserves_chIn (M : CTM.{u}) (hCH : CHIn M.carrier)
+private theorem cohenPoset_one_preserves_chIn (M : CTM.{u}) (hCH : CHIn M.carrier)
     {Gc : Set ZFSet.{u}}
     (hGc : IsGeneric (cohenPoset M.carrier (zfNat 1)
       (TransitiveModel.trans (M := M.carrier) TransitiveModel.omega_mem (zfNat_mem_omega 1))) Gc) :
@@ -128,7 +128,7 @@ private theorem b3_cohenPoset_one_preserves_chIn (M : CTM.{u}) (hCH : CHIn M.car
       (isCountableIn_of_isFiniteIn h1NatM (isFiniteIn_zfNat 1))
   have h1Eq : aleph1In MG = aleph1In M.carrier :=
     ccc_aleph1In_eq M poset (cohenPoset_hasCCC h1NatM) hGc
-  have hPowBound := b3_powerset_le_ground_of_inj M poset hGc TransitiveModel.omega_mem
+  have hPowBound := powerset_le_ground_of_inj M poset hGc TransitiveModel.omega_mem
     (isCardinalIn_alephNatIn 0) (fun _ h => h) hCnt
   obtain ⟨e, heM, heInj⟩ := hCH
   change HasInjectionIn MG (TransitiveModel.powersetIn MG ZFSet.omega) (aleph1In MG)
@@ -140,7 +140,7 @@ private theorem b3_cohenPoset_one_preserves_chIn (M : CTM.{u}) (hCH : CHIn M.car
 /-- The model `L[Add(ω₁, ℵ₃)][Add(ω, 1)][Add(ω, ω₂)]`: a binary Souslin tree, `𝔰 = 𝔟 = 𝔱 = ℵ₁`,
 `𝔠 = ℵ₂`, `¬ (2^{ℵ₁} = 𝔠)` since `ℵ₃ ≤ 2^{ℵ₁}`, `¬ (ℵ_ω ≤ 2^𝔠)`, `¬ ♢`, no `MA(σ-centred)`, and an
 NSV tower. -/
-theorem exists_ctm_model5b_full :
+theorem exists_ctm_largePowerAleph1_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧
@@ -181,7 +181,7 @@ theorem exists_ctm_model5b_full :
     h3Eq₁.symm ▸ addOmega1Poset_adds_kappa_subsets M₀ aleph3In_mem hG₁
   have hPow2To5₁ : HasInjectionIn M₁.carrier
       (TransitiveModel.powersetIn M₁.carrier (aleph2In M₁.carrier)) (alephNatIn M₁.carrier 5) :=
-    b3_addOmega1_aleph3_pow2_le_aleph5 M₀ hGCH₀ hG₁
+    addOmega1_aleph3_pow2_le_aleph5 M₀ hGCH₀ hG₁
   obtain ⟨B₁, hB₁M, hB₁⟩ := exists_incOmega1Tower_of_ch hCH₁
   -- Step 2: `M₂ = M₁[Add(ω, 1)]` preserves `CH`, `ST`, `ℵ₃ ↪ 𝒫(ω₁)`, `|𝒫(ℵ₂)| ≤ ℵ₅`, and adds NSV
   -- tower `A`.
@@ -198,7 +198,7 @@ theorem exists_ctm_model5b_full :
   have h3Eq12 : aleph3In M₂.carrier = aleph3In M₁.carrier := ccc_alephNatIn_eq M₁ pos_c hCCC_c hGc 3
   have h5Eq12 : alephNatIn M₂.carrier 5 = alephNatIn M₁.carrier 5 :=
     ccc_alephNatIn_eq M₁ pos_c hCCC_c hGc 5
-  have hCH₂ : CHIn M₂.carrier := b3_cohenPoset_one_preserves_chIn M₁ hCH₁ hGc
+  have hCH₂ : CHIn M₂.carrier := cohenPoset_one_preserves_chIn M₁ hCH₁ hGc
   have hS₂ : IsBinarySouslinTreeIn M₂.carrier S₀ :=
     cohenPoset_preserves_binarySouslinTree M₁ h1NatM hGc hS₁M hS₁
   obtain ⟨T₂, hT₂M, hT₂⟩ := chIn_implies_towerNumberEqAleph1In hCH₂
@@ -214,7 +214,7 @@ theorem exists_ctm_model5b_full :
     rw [h2Eq12, h5Eq12]
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub12 aleph2In_mem))
       (hSub12 (TransitiveModel.powersetIn_mem aleph2In_mem)) (hSub12 (alephNatIn_mem 5))
-      (b3_powerset_le_ground_of_inj M₁ pos_c hGc aleph2In_mem isCardinalIn_aleph2In
+      (powerset_le_ground_of_inj M₁ pos_c hGc aleph2In_mem isCardinalIn_aleph2In
         (omega_subset_alephNatIn 2) hcInj2) ⟨e, hSub12 heM, heInj⟩
   -- Step 3: `M₃ = M₂[Add(ω, ω₂^{M₂})]`.
   let pos3 := cohenPoset M₂.carrier (aleph2In M₂.carrier) aleph2In_mem
@@ -238,9 +238,9 @@ theorem exists_ctm_model5b_full :
     rw [h2Eq23, h5Eq23]
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub23 aleph2In_mem))
       (hSub23 (TransitiveModel.powersetIn_mem aleph2In_mem)) (hSub23 (alephNatIn_mem 5))
-      (b3_powerset_le_ground_of_inj M₂ pos3 hG₃ aleph2In_mem isCardinalIn_aleph2In
+      (powerset_le_ground_of_inj M₂ pos3 hG₃ aleph2In_mem isCardinalIn_aleph2In
         (omega_subset_alephNatIn 2) hP3Inj) ⟨e, hSub23 heM, heInj⟩
-  have hNotPowGe := b3_not_powerContinuumGeAlephOmega_of_alephNat hC2 hPow2To5₃
+  have hNotPowGe := not_powerContinuumGeAlephOmega_of_alephNat hC2 hPow2To5₃
   have hNotP1 : ¬ PowerAleph1EqContinuumIn M₃.carrier := by
     intro hP1
     obtain ⟨f, hfM₁, hfInj⟩ := h3ToPow1₁
@@ -336,7 +336,7 @@ theorem exists_ctm_model5b_full :
 /-- A model of `MA(ℵ₁)` with an NSV tower. It satisfies `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`, `𝔭 = 𝔱 = 𝔠` and
 `MA(σ-centred)`. The statements `CH`, `ℵ₂ < 𝔠`, `ℵ_ω ≤ 𝔠`, `ℵ_ω ≤ 2^𝔠`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`,
 `𝔰 = ℵ₁`, `♢` and `♣*` fail, and there is no binary Souslin tree. -/
-theorem exists_ctm_model6_full :
+theorem exists_ctm_martin_nsvTower_profile :
     ∃ M₆ : CTM.{u},
       ¬ CHIn M₆.carrier ∧
       ContinuumEqAleph2In M₆.carrier ∧
@@ -383,7 +383,7 @@ theorem exists_ctm_model6_full :
     rw [h2Eq01, h3Eq01]
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub01 aleph2In_mem))
       (hSub01 (TransitiveModel.powersetIn_mem aleph2In_mem)) (hSub01 aleph3In_mem)
-      (b3_powerset_le_ground_of_inj M₀ poset_c hGc aleph2In_mem isCardinalIn_aleph2In
+      (powerset_le_ground_of_inj M₀ poset_c hGc aleph2In_mem isCardinalIn_aleph2In
         (omega_subset_alephNatIn 2) hcInj) ⟨e, hSub01 heM, heInj⟩
   obtain ⟨A, hAM₁, hATower₁, hAEq⟩ := exists_cohen_intersected_tower M₀ hBM₀ hBTower₀ hGc
   let c := cohenReal1 M₀ hGc
@@ -407,7 +407,7 @@ theorem exists_ctm_model6_full :
     rw [h2Eq12, h3Eq12]
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub12 aleph2In_mem))
       (hSub12 (TransitiveModel.powersetIn_mem aleph2In_mem)) (hSub12 aleph3In_mem)
-      (b3_powerset_le_ground_of_inj M₁ Q hH aleph2In_mem isCardinalIn_aleph2In
+      (powerset_le_ground_of_inj M₁ Q hH aleph2In_mem isCardinalIn_aleph2In
         (omega_subset_alephNatIn 2) hQInj) ⟨e, hSub12 heM, heInj⟩
   obtain ⟨book, hBookM, hBookFunc, hBookHit⟩ :=
     exists_fsBookkeeping_of_pow1To2 (M := M₂.carrier) hPow1To2_2
@@ -433,7 +433,7 @@ theorem exists_ctm_model6_full :
     rw [h2Eq26, h3Eq26]
     exact hasInjectionIn_trans (TransitiveModel.powersetIn_mem (hSub26 aleph2In_mem))
       (hSub26 (TransitiveModel.powersetIn_mem aleph2In_mem)) (hSub26 aleph3In_mem)
-      (b3_powerset_le_ground_of_inj M₂ P₂ hK aleph2In_mem isCardinalIn_aleph2In
+      (powerset_le_ground_of_inj M₂ P₂ hK aleph2In_mem isCardinalIn_aleph2In
         (omega_subset_alephNatIn 2) hP₂Inj) ⟨e, hSub26 heM, heInj⟩
   have hMA : MartinAxiomAleph1In M₆.carrier :=
     fsIter_satisfies_MA_aleph1 M₂ hBookM hBookFunc hBookHit hK
@@ -445,7 +445,7 @@ theorem exists_ctm_model6_full :
   have h2ToPowW := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (M := M₆.carrier)
     (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph1In_mem hNotCH
   have hC2 : ContinuumEqAleph2In M₆.carrier := ⟨h2ToPowW, hPowWTo2⟩
-  have hNotPowGe := b3_not_powerContinuumGeAlephOmega_of_alephNat hC2 hPow2To3_6
+  have hNotPowGe := not_powerContinuumGeAlephOmega_of_alephNat hC2 hPow2To3_6
   have hP1 : PowerAleph1EqContinuumIn M₆.carrier :=
     hasInjectionIn_trans (TransitiveModel.powersetIn_mem aleph1In_mem) aleph2In_mem
       (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) hPow1To2 h2ToPowW

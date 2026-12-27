@@ -344,13 +344,13 @@ theorem satisfies_martinAxiomAleph1Sentence_iff {M : Set ZFSet.{u}} [TransitiveM
 theorem not_provable_zfc_splittingNumberEqAleph1 :
     ¬ Provable zfcTheory splittingNumberEqAleph1Sentence :=
   not_provable_zfc_of_ctm <|
-    let ⟨M, h, _⟩ := exists_ctm_model4_batch2_axioms.{0}
+    let ⟨M, h, _⟩ := exists_ctm_martin_centredMartin.{0}
     ⟨M, fun hsat => h (satisfies_splittingNumberEqAleph1Sentence_iff.mp hsat)⟩
 
 theorem not_provable_zfc_not_splittingNumberEqAleph1 :
     ¬ Provable zfcTheory (.not splittingNumberEqAleph1Sentence) :=
   not_provable_zfc_not_of_ctm <|
-    let ⟨M, h, _⟩ := exists_ctm_model1_batch2_axioms.{0}
+    let ⟨M, h, _⟩ := exists_ctm_ch_centredMartin.{0}
     ⟨M, satisfies_splittingNumberEqAleph1Sentence_iff.mpr h⟩
 
 /-- `𝔰 = ℵ₁` is independent of `ZFC`. -/
@@ -363,13 +363,13 @@ theorem splittingNumberEqAleph1_independent_of_zfc :
 theorem not_provable_zfc_pseudoIntersectionNumberEqContinuum :
     ¬ Provable zfcTheory pseudoIntersectionNumberEqContinuumSentence :=
   not_provable_zfc_of_ctm <|
-    let ⟨M, _, h, _⟩ := exists_ctm_model2_batch2_axioms.{0}
+    let ⟨M, _, h, _⟩ := exists_ctm_cohen_centredMartin.{0}
     ⟨M, fun hsat => h (satisfies_pseudoIntersectionNumberEqContinuumSentence_iff.mp hsat)⟩
 
 theorem not_provable_zfc_not_pseudoIntersectionNumberEqContinuum :
     ¬ Provable zfcTheory (.not pseudoIntersectionNumberEqContinuumSentence) :=
   not_provable_zfc_not_of_ctm <|
-    let ⟨M, _, h, _⟩ := exists_ctm_model1_batch2_axioms.{0}
+    let ⟨M, _, h, _⟩ := exists_ctm_ch_centredMartin.{0}
     ⟨M, satisfies_pseudoIntersectionNumberEqContinuumSentence_iff.mpr h⟩
 
 /-- `𝔭 = 𝔠` is independent of `ZFC`. -/
@@ -383,13 +383,13 @@ theorem pseudoIntersectionNumberEqContinuum_independent_of_zfc :
 theorem not_provable_zfc_martinAxiomSigmaCentred :
     ¬ Provable zfcTheory martinAxiomSigmaCentredSentence :=
   not_provable_zfc_of_ctm <|
-    let ⟨M, _, _, h, _⟩ := exists_ctm_model2_batch2_axioms.{0}
+    let ⟨M, _, _, h, _⟩ := exists_ctm_cohen_centredMartin.{0}
     ⟨M, fun hsat => h (satisfies_martinAxiomSigmaCentredSentence_iff.mp hsat)⟩
 
 theorem not_provable_zfc_not_martinAxiomSigmaCentred :
     ¬ Provable zfcTheory (.not martinAxiomSigmaCentredSentence) :=
   not_provable_zfc_not_of_ctm <|
-    let ⟨M, _, _, h, _⟩ := exists_ctm_model1_batch2_axioms.{0}
+    let ⟨M, _, _, h, _⟩ := exists_ctm_ch_centredMartin.{0}
     ⟨M, satisfies_martinAxiomSigmaCentredSentence_iff.mpr h⟩
 
 /-- `MA(σ-centred)` is independent of `ZFC`. -/
@@ -402,13 +402,13 @@ theorem martinAxiomSigmaCentred_independent_of_zfc :
 theorem not_provable_zfc_martinAxiomAleph1 :
     ¬ Provable zfcTheory martinAxiomAleph1Sentence :=
   not_provable_zfc_of_ctm <|
-    let ⟨M, _, _, _, h⟩ := exists_ctm_model1_batch2_axioms.{0}
+    let ⟨M, _, _, _, h⟩ := exists_ctm_ch_centredMartin.{0}
     ⟨M, fun hsat => h (satisfies_martinAxiomAleph1Sentence_iff.mp hsat)⟩
 
 theorem not_provable_zfc_not_martinAxiomAleph1 :
     ¬ Provable zfcTheory (.not martinAxiomAleph1Sentence) :=
   not_provable_zfc_not_of_ctm <|
-    let ⟨M, _, _, _, h⟩ := exists_ctm_model4_batch2_axioms.{0}
+    let ⟨M, _, _, _, h⟩ := exists_ctm_martin_centredMartin.{0}
     ⟨M, satisfies_martinAxiomAleph1Sentence_iff.mpr h⟩
 
 /-- `MA(ℵ₁)` is independent of `ZFC`. -/

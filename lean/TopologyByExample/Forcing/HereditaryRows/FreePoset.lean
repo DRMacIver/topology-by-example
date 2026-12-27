@@ -97,7 +97,7 @@ theorem Thin.lt {N : Set ZFSet.{u}} [TransitiveModel N] {S : ZFSet.{u}} (h : Thi
 @[expose] noncomputable def freeParts (N : Set ZFSet.{u}) [TransitiveModel N] (S : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (fun s ↦ ∀ α ∈ s, ∀ β ∈ s, α ∈ β → ZFSet.pair α β ∉ S)
-    (nsvFinSubsetsIn N (aleph1In N))
+    (finSubsetsIn N (aleph1In N))
 
 /-- The bounded sets of countable ordinals. -/
 @[expose] noncomputable def boundedSets (N : Set ZFSet.{u}) [TransitiveModel N] (S : ZFSet.{u}) :
@@ -107,7 +107,7 @@ theorem Thin.lt {N : Set ZFSet.{u}} [TransitiveModel N] {S : ZFSet.{u}} (h : Thi
 /-- The finite sets of bounded sets. -/
 @[expose] noncomputable def promises (N : Set ZFSet.{u}) [TransitiveModel N] (S : ZFSet.{u}) :
     ZFSet.{u} :=
-  nsvFinSubsetsIn N (boundedSets N S)
+  finSubsetsIn N (boundedSets N S)
 
 /-- The condition `(s, F)` is stronger than `(t, H)`: the new elements of `s` are in no member
 of `H`. -/
@@ -130,9 +130,9 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {S s F A r E I : ZFSet.{u}}
 /-- Membership in the set of finite free sets. -/
 theorem mem_freeParts : s ∈ freeParts N S ↔ s ∈ N ∧ s ⊆ aleph1In N ∧ {x | x ∈ s}.Finite ∧
     ∀ α ∈ s, ∀ β ∈ s, α ∈ β → ZFSet.pair α β ∉ S := by
-  rw [freeParts, ZFSet.mem_sep, mem_nsvFinSubsetsIn aleph1In_mem]
+  rw [freeParts, ZFSet.mem_sep, mem_finSubsetsIn aleph1In_mem]
   exact ⟨fun ⟨⟨h1, h2, h3⟩, h4⟩ ↦ ⟨h1, h2, CohenSymmetry.finite_out h3, h4⟩,
-    fun ⟨h1, h2, h3, h4⟩ ↦ ⟨⟨h1, h2, PartitionPromise.isFiniteIn_of_finite h1 h3⟩, h4⟩⟩
+    fun ⟨h1, h2, h3, h4⟩ ↦ ⟨⟨h1, h2, isFiniteIn_of_finite h1 h3⟩, h4⟩⟩
 
 /-- Membership in the set of bounded sets. -/
 theorem mem_boundedSets : A ∈ boundedSets N S ↔ A ∈ N ∧ A ⊆ aleph1In N ∧
@@ -145,13 +145,13 @@ theorem mem_boundedSets : A ∈ boundedSets N S ↔ A ∈ N ∧ A ⊆ aleph1In N
 /-- Membership in the set of finite sets of bounded sets. -/
 theorem mem_promises (h : boundedSets N S ∈ N) : F ∈ promises N S ↔
     F ∈ N ∧ F ⊆ boundedSets N S ∧ {x | x ∈ F}.Finite := by
-  rw [promises, mem_nsvFinSubsetsIn h]
+  rw [promises, mem_finSubsetsIn h]
   exact ⟨fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, CohenSymmetry.finite_out h3⟩,
-    fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, PartitionPromise.isFiniteIn_of_finite h1 h3⟩⟩
+    fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, isFiniteIn_of_finite h1 h3⟩⟩
 
 /-- The set of finite free sets belongs to the model. -/
 theorem freeParts_mem (hS : S ∈ N) : freeParts N S ∈ N :=
-  sep_mem_of_definable (by zfdef) (nsvFinSubsetsIn_mem aleph1In_mem)
+  sep_mem_of_definable (by zfdef) (finSubsetsIn_mem aleph1In_mem)
 
 /-- The set of bounded sets belongs to the model. -/
 theorem boundedSets_mem (hS : S ∈ N) : boundedSets N S ∈ N :=
@@ -161,7 +161,7 @@ theorem boundedSets_mem (hS : S ∈ N) : boundedSets N S ∈ N :=
         (ZFSet.omega = ZFSet.omega → _) ↔ _)) (powersetIn_mem aleph1In_mem)
 
 /-- The set of finite sets of bounded sets belongs to the model. -/
-theorem promises_mem (hS : S ∈ N) : promises N S ∈ N := nsvFinSubsetsIn_mem (boundedSets_mem hS)
+theorem promises_mem (hS : S ∈ N) : promises N S ∈ N := finSubsetsIn_mem (boundedSets_mem hS)
 
 /-- The sets of predecessors are bounded. -/
 theorem Thin.preds_mem (hS : Thin N S) {β : ZFSet.{u}} (hβ : β ∈ aleph1In N) :

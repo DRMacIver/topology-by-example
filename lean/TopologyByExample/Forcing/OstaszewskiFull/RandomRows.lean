@@ -172,7 +172,7 @@ theorem realised_random_martin_power_splittingDiamond :
       ContinuumGtAleph2In N.carrier ∧ NullCoveringEqContinuumIn N.carrier ∧
       NullUniformityEqAleph1In N.carrier ∧ ¬ MillerGroupingIn N.carrier ∧
       ¬ SmallHittingIn N.carrier ∧ SplittingDiamondIn N.carrier := by
-  obtain ⟨V, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{u}
+  obtain ⟨V, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_ma_aleph1_profile.{u}
   obtain ⟨κ, hκ, hω, hcard, h2, H⟩ := exists_random_large_nullCovering V (hc.power_iff.mpr hp)
   obtain ⟨G, hG, -⟩ := exists_generic V (randomPoset V.carrier κ hκ hω)
     (ForcingPoset.one_mem_P _)

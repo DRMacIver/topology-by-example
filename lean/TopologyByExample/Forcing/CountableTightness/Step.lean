@@ -191,7 +191,7 @@ theorem exists_first (hK : Model V θ K) (hXK : X ∈ K) (Z : Heights V K ζ) :
   have hω := omega_mem (M := V)
   have h0 := empty_mem V
   have h1 := omega_subset_aleph1In (M := V) ZFSet.omega_zero
-  have hv : (∅ : ZFSet.{u}) ∈ b3FinSubsetsIn V X :=
+  have hv : (∅ : ZFSet.{u}) ∈ finSubsetsIn V X :=
     (mem_finSubsetsIn_iff hX).mpr ⟨ZFSet.empty_subset _, by simp⟩
   obtain ⟨b, hb, -⟩ := exists_tuple hX hv (P := fun _ _ ↦ True) fun i hi ↦
     (ZFSet.notMem_empty _ hi).elim

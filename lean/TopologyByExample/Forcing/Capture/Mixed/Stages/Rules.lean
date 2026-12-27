@@ -34,7 +34,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V} {Φ : Reci
 
 /-- The initial, one-point forcing. -/
 def start (V : Set ZFSet.{u}) [TransitiveModel V] : ForcingPoset V :=
-  .onePoint ∅ (empty_mem V)
+  pointPoset V
 
 /-- The initial order has the required form. -/
 theorem start_stage : Stage (start V) ∅ where

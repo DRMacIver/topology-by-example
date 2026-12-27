@@ -108,7 +108,7 @@ theorem clear (hσ : σ ∈ names P K) (hp : val G σ ∈ (S.order hg).P)
 theorem guard (hσ : σ ∈ names P K) (hp : val G σ ∈ (S.order hg).P)
     (hb : B ∈ codes P K) (he : Ev G B s) (hw : Within (S.labels hg) s)
     (hl : Level s (Model.height M.carrier K)) (hc : Clear (val G σ) s) :
-    ∃ t ∈ b3FinSubsetsIn (world hg') (S.paths hg'), Ev G' B t ∧ Clear (val G' σ) t := by
+    ∃ t ∈ finSubsetsIn (world hg') (S.paths hg'), Ev G' B t ∧ Clear (val G' σ) t := by
   obtain ⟨t, he', hf⟩ := S.decode hg' hb
   refine ⟨_, (mem_finSubsetsIn_iff (S.paths_mem hg')).mpr ⟨?_, hf⟩,
     he', S.clear hg hg' hσ hp hb he he' hc⟩

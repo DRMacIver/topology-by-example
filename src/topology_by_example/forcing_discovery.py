@@ -529,7 +529,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Gödel's constructible universe L",
         short_name="L",
         lean_module="TopologyByExample.Forcing.Examples.ModelProfiles",
-        lean_theorem="exists_ctm_model1_L_profile",
+        lean_theorem="exists_ctm_constructible_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "T", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T",
@@ -544,7 +544,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Cohen model L[Add(ω, ω₂)]",
         short_name="Cohen(ω₂)",
         lean_module="TopologyByExample.Forcing.Examples.ModelProfiles",
-        lean_theorem="exists_ctm_model2_cohen_aleph2_profile",
+        lean_theorem="exists_ctm_cohen_aleph2_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
@@ -558,7 +558,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Cohen model L[Add(ω, ℵ_ω)]",
         short_name="Cohen(ℵ_ω)",
         lean_module="TopologyByExample.Forcing.Examples.ModelProfiles",
-        lean_theorem="exists_ctm_model3_cohen_alephOmega_profile",
+        lean_theorem="exists_ctm_cohen_alephOmega_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "F", "T", "T", "T", "T", "T", "T", "F", "T", "F", "F",
@@ -572,7 +572,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Solovay–Tennenbaum MA(ℵ₁) model",
         short_name="MA(ℵ₁)",
         lean_module="TopologyByExample.Forcing.Examples.ModelProfiles",
-        lean_theorem="exists_ctm_model4_ma_aleph1_profile",
+        lean_theorem="exists_ctm_ma_aleph1_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
@@ -586,7 +586,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Countably closed L[Add(ω₁, ℵ_{ω+1})]",
         short_name="CH+2^c≥ℵ_ω",
         lean_module="TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion",
-        lean_theorem="exists_ctm_model5a_full",
+        lean_theorem="exists_ctm_ch_largePower_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "T", "F", "F", "F", "T", "F", "T", "T", "T", "T", "T", "T",
@@ -600,7 +600,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Two-step L[Add(ω₁, ℵ₃)][Add(ω, ω₂)]",
         short_name="ST+s=ℵ₁+2^{ℵ₁}>c",
         lean_module="TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion",
-        lean_theorem="exists_ctm_model5b_full",
+        lean_theorem="exists_ctm_largePowerAleph1_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "T", "T", "F", "T", "F", "F",
@@ -614,7 +614,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="NSV + MA(ℵ₁) model",
         short_name="MA(ℵ₁)+NSV",
         lean_module="TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion",
-        lean_theorem="exists_ctm_model6_full",
+        lean_theorem="exists_ctm_martin_nsvTower_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
@@ -628,7 +628,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Souslin-preserving σ-centred NSV model",
         short_name="ST+MA(σ-c)+NSV_σ",
         lean_module="TopologyByExample.Forcing.Examples.SuslinNSVModel",
-        lean_theorem="exists_ctm_model6b_st_ma_sigma_centred_nsv",
+        lean_theorem="exists_ctm_st_ma_sigma_centred_nsv",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "?", "T", "F", "F", "T", "F", "T", "F",
@@ -642,7 +642,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Souslin tree + MA(σ-centred) + ¬CH",
         short_name="ST+MA(σ-c)",
         lean_module="TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion",
-        lean_theorem="exists_ctm_model7a_st_ma_sigma_centred",
+        lean_theorem="exists_ctm_st_ma_sigma_centred",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
@@ -656,7 +656,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="L[Add(ω₁, ℵ₃)][M^{ω₂}] (p < b, s; 2^{ℵ₁} > c)",
         short_name="ST+p<b,s",
         lean_module="TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion",
-        lean_theorem="exists_ctm_model7b_st_not_s1_large_2aleph1",
+        lean_theorem="exists_ctm_st_not_s1_large_2aleph1",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "F", "?", "?", "F", "F", "F",
@@ -671,7 +671,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="OCA(ℵ₁) + MA(ℵ₁) + ¬NSV model",
         short_name="OCA(ℵ₁)+MA(ℵ₁)",
         lean_module="TopologyByExample.Forcing.OCAZFC.Independence",
-        lean_theorem="exists_ctm_model8_oca_aleph1_ma_aleph1",
+        lean_theorem="exists_ctm_oca_aleph1_ma_aleph1",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
@@ -701,7 +701,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Random real model L[Random(ω₂)]",
         short_name="Random(ω₂)",
         lean_module="TopologyByExample.Forcing.Examples.CohenAndRandomTheory",
-        lean_theorem="exists_ctm_model9_random_cichon_profile",
+        lean_theorem="exists_ctm_random_cichon_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
@@ -785,7 +785,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="MA(ℵ₁) with large continuum (length ℵ_{ω+1})",
         short_name="MA(ℵ₁)+c≥ℵ_ω",
         lean_module="TopologyByExample.Forcing.Examples.RandomAndLargeMA",
-        lean_theorem="exists_ctm_model10_ma_aleph1_large_continuum",
+        lean_theorem="exists_ctm_ma_aleph1_large_continuum",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "F", "T", "T", "T", "?", "F", "F", "?", "F", "?", "F",
@@ -801,7 +801,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Laver model L[Laver_{ω₂}]",
         short_name="Laver",
         lean_module="TopologyByExample.Forcing.Examples.LaverModel",
-        lean_theorem="exists_ctm_model11_laver",
+        lean_theorem="exists_ctm_laver",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "?", "?", "?", "?", "F",
@@ -829,7 +829,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Baumgartner's PFA model (from a supercompact cardinal)",
         short_name="PFA†",
         lean_module="TopologyByExample.Forcing.Examples.PFAModel",
-        lean_theorem="exists_ctm_model12_pfa_of_supercompact_gchAtKappa",
+        lean_theorem="exists_ctm_pfa_of_supercompact_gchAtKappa",
         large_cardinal_assumption="supercompact cardinal (+ GCH at κ for ¬(ℵ_ω ≤ 2^c))",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
@@ -844,7 +844,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Miller model over L",
         short_name="Miller",
         lean_module="TopologyByExample.Forcing.Miller.Model",
-        lean_theorem="exists_ctm_model13_miller",
+        lean_theorem="exists_ctm_miller",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "?", "T", "T", "T", "F", "?", "F", "F",
@@ -872,7 +872,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Finite-support iteration of random forcing over L",
         short_name="FS random",
         lean_module="TopologyByExample.Forcing.FSRandom.Model",
-        lean_theorem="exists_ctm_modelA_fsRandom",
+        lean_theorem="exists_ctm_finiteSupportRandom",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
@@ -900,7 +900,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         name="Countable-support iteration of Sacks forcing over L",
         short_name="Sacks",
         lean_module="TopologyByExample.Forcing.Sacks.Model",
-        lean_theorem="exists_ctm_modelB_sacks",
+        lean_theorem="exists_ctm_sacks",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",

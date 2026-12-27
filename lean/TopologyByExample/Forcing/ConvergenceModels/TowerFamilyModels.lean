@@ -66,7 +66,7 @@ theorem _root_.TopologyByExample.Forcing.TreeStep.keepsCardinals {M N : CTM.{u}}
   cases h with
   | refl => exact ⟨subset_rfl, fun _ _ _ _ h ↦ h, rfl⟩
   | souslinTree hS hT hG =>
-    exact keepsCardinals_of_ccc M _ (b3SouslinTreePoset_hasCCC _ hS hT) hG
+    exact keepsCardinals_of_ccc M _ (souslinTreePoset_hasCCC _ hS hT) hG
 
 /-- **Large tower families in extensions.** If `𝔱 = 𝔠 ≥ ℵ₂` in `M` and `N` is an extension keeping
 cardinals in which `𝔠 ≤ ℵ₂`, then `N` contains a tower family with more than `𝔠` chains. -/
@@ -120,13 +120,13 @@ theorem realised_all_large_noTree_towerFamily :
       ContinuumEqAleph2In N.carrier ∧ LargeTowerFamilyIn N.carrier := by
   obtain ⟨W, S, hS, hT, hco, hMA, hCH, hc, hp⟩ :=
     CoherentTree.exists_ctm_martinAxiomFor_coherent.{u}
-  have hMAs : b3MAaleph1SigmaCentred W.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hS hT))
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
+  have hMAs : MartinAxiomAleph1SigmaCentredIn W.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hS hT))
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
   have htc := towerNumberEqContinuumIn_of_martin hSC
   have ht : ¬ TowerNumberEqAleph1In W.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h htc
-  obtain ⟨G, hG, -⟩ := exists_generic W (b3SouslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
   have hWN : TreeStep W (W.extend _ hG) := .souslinTree hS hT hG
   have hcN := hWN.lastStep.continuumEqAleph2In hc
   have h0 := continuumEqAleph2In_implies_not_chIn hcN
@@ -134,7 +134,7 @@ theorem realised_all_large_noTree_towerFamily :
   have hs := mt (souslinTree_splittingNumberEqAleph1In_iff W hS hT hG).mp
     (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht)
   have hb := mt (souslinTree_boundingNumberEqAleph1In_iff W hS hT hG).mp
-    (b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
+    (ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs)
   have hcov := mt (souslinTree_meagreCoveringEqAleph1In_iff W hS hT hG).mp
     (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hSC hCH)
   have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
@@ -177,7 +177,7 @@ theorem realised_random_martin_towerFamily :
     ∃ N : CTM.{u}, (withoutTree false true true true false true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LargeTowerFamilyIn N.carrier := by
   obtain ⟨V, hCH, hc, -, -, -, hp, -, -, htc, -, -, -, hMA⟩ :=
-    exists_ctm_model4_ma_aleph1_profile.{u}
+    exists_ctm_ma_aleph1_profile.{u}
   obtain ⟨G, hG, -⟩ := exists_generic V (randomAleph2 V) (randomAleph2 V).one_mem_P
   have h := randomPoset_martinProfile V aleph2In_mem isOrdinal_aleph2In
     (omega_subset_alephNatIn 2) (fun _ h ↦ h) hMA hG
@@ -203,7 +203,7 @@ theorem cohenAleph2_cardinals (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := by
     rw [h2e]
-    exact b3_ch_ccc_powerset_omega_bound M _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
+    exact ch_ccc_powerset_omega_bound M _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
       (hasInjectionIn_omega_aleph2 hc.2) (cohenAleph2_card_le M) hG
   have hge : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) := by
     rw [h2e]

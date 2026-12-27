@@ -56,7 +56,7 @@ theorem bound_many (H : Model V θ K) (hp : p ∈ K) {S : Set ZFSet.{u}} (hf : S
 
 /-- All differences from the reading node occur below one common prefix height. -/
 theorem differences (H : Model V θ K) (hp : p ∈ K)
-    (hw : w ∈ b3FinSubsetsIn V (level B.T (Model.height V K)))
+    (hw : w ∈ finSubsetsIn V (level B.T (Model.height V K)))
     (ht : t ∈ level B.T (Model.height V K)) :
     ∃ β ∈ Model.height V K, ∀ s ∈ w, ∀ i b, ZFSet.pair i b ∈ s →
       ZFSet.pair i b ∉ t → i ∈ β := by
@@ -101,9 +101,9 @@ theorem recover (hs : s ∈ B.T) (ht : t ∈ B.T) (hv : v ∈ B.T)
 
 /-- Representation by a pattern with all its prefixes at a height β below δ. -/
 theorem pattern (H : Model V θ K) (hp : B.poset.P ∈ K)
-    (hw : w ∈ b3FinSubsetsIn V (level B.T (Model.height V K)))
+    (hw : w ∈ finSubsetsIn V (level B.T (Model.height V K)))
     (ht : t ∈ level B.T (Model.height V K)) :
-    ∃ u ∈ b3FinSubsetsIn V B.T, u ∈ K ∧ ∃ β ∈ Model.height V K,
+    ∃ u ∈ finSubsetsIn V B.T, u ∈ K ∧ ∃ β ∈ Model.height V K,
       (∀ v ∈ u, dom v = β) ∧ w = B.targets u t := by
   obtain ⟨β, hβ, hdiff⟩ := B.differences H hp hw ht
   obtain ⟨hbk, hbo⟩ := ZFSet.mem_inter.mp hβ

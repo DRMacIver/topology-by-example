@@ -15,8 +15,8 @@ This module provides the first-order forcing semantics over `fsIterPoset M book 
 random forcing (pruned positive-measure binary trees `T ⊆ 2^{<ω}`, ordered by inclusion `⊆`, with
 top element `2^{<ω}`):
 
-* **Finite-subset construction (`finset_image_mem_b3FinSubsetsIn`)**: any external finite set of
-  elements of `X ∈ M` belongs to `b3FinSubsetsIn M X`.
+* **Finite-subset construction (`finset_image_mem_finSubsetsIn`)**: any external finite set of
+  elements of `X ∈ M` belongs to `finSubsetsIn M X`.
 * **Nice tree names (`fsRndTreeNames M α`)**: functions `2^{<ω} → cntSubsetsIn M (fsDomain M α)`,
   evaluated by `fsRndEvalTree τ GSet`.
 * **Syntactic forcing predicates**: `fsRndTreeMem`, `fsRndTreeGood`, `fsRndEffMem`, and
@@ -42,11 +42,11 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 /-! ## Section 1: Finite Subset Helper & Tree Name Primitives -/
 
 /-- Any `ZFSet` whose elements are enumerated by a `Finset` inside `X ∈ M` belongs to
-`b3FinSubsetsIn M X`. -/
-theorem finset_image_mem_b3FinSubsetsIn {ι : Type*}
+`finSubsetsIn M X`. -/
+theorem finset_image_mem_finSubsetsIn {ι : Type*}
     {X A : ZFSet.{u}} (hXM : X ∈ M) (S : Finset ι) (g : ι → ZFSet.{u})
     (hgX : ∀ i ∈ S, g i ∈ X) (hEq : ∀ z, z ∈ A ↔ ∃ i ∈ S, g i = z) :
-    A ∈ b3FinSubsetsIn M X := by
+    A ∈ finSubsetsIn M X := by
   classical
   have hAux : ∀ T : Finset ι, (∀ i ∈ T, g i ∈ X) →
       ∀ B : ZFSet.{u}, (∀ z, z ∈ B ↔ ∃ i ∈ T, g i = z) →
@@ -84,7 +84,7 @@ theorem finset_image_mem_b3FinSubsetsIn {ι : Type*}
       rcases ZFSet.mem_insert_iff.mp hz with rfl | hz'
       · exact haX
       · exact hB'Sub hz'
-  exact (mem_b3FinSubsetsIn hXM).mpr (hAux S hgX A hEq)
+  exact (mem_finSubsetsIn hXM).mpr (hAux S hgX A hEq)
 
 /-- The set of nice `P_α`-names for subsets of `2^{<ω}` in `M`. -/
 def fsRndTreeNames (M : Set ZFSet.{u}) [TransitiveModel M] (α : ZFSet.{u}) : ZFSet.{u} :=
@@ -143,10 +143,10 @@ def fsRndTreeMem (Pα leα τ p s : ZFSet.{u}) : Prop :=
 
 /-- Ground-model container for all finite partial injections `2^{<ω} ⇀ ω × 2^{<ω}`. -/
 def fsRndFinInjSet (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  b3FinSubsetsIn M (ZFSet.prod rndBinSeqs.{u} (ZFSet.prod ZFSet.omega.{u} rndBinSeqs.{u}))
+  finSubsetsIn M (ZFSet.prod rndBinSeqs.{u} (ZFSet.prod ZFSet.omega.{u} rndBinSeqs.{u}))
 
 theorem fsRndFinInjSet_mem : fsRndFinInjSet M ∈ M :=
-  b3FinSubsetsIn_mem (TransitiveModel.prod_mem rndBinSeqs_mem
+  finSubsetsIn_mem (TransitiveModel.prod_mem rndBinSeqs_mem
     (TransitiveModel.prod_mem TransitiveModel.omega_mem rndBinSeqs_mem))
 
 /-- Purely bounded predicate: `f` is an injection `rndLevel n ↪ (k + 1) × rndLevel n`. -/
@@ -841,7 +841,7 @@ private theorem fsRnd_posMeas_iff_finInj {N : Set ZFSet.{u}} [TransitiveModel N]
         exact ⟨v, Finset.mem_univ v, by simp only [g, hyEq]⟩
       · rintro ⟨v, _, rfl⟩; exact hgIn v
     have hfFin : f ∈ fsRndFinInjSet M :=
-      finset_image_mem_b3FinSubsetsIn hProdM Finset.univ g (fun v _ => hfSub (hgIn v)) hfEq
+      finset_image_mem_finSubsetsIn hProdM Finset.univ g (fun v _ => hfSub (hgIn v)) hfEq
     refine ⟨f, hfFin, ⟨fun pr hpr => ?_, h2, h3, h4⟩, fun pr hpr => ?_⟩
     · obtain ⟨s, hs, y, hy, hprEq, hdom, a, ha, t, htT, hyEq, hak, hdomT⟩ := h1 pr hpr
       exact ⟨s, hs, y, hy, hprEq, hdom, a, ha, t, hTSub htT, hyEq, hak, hdomT⟩
@@ -850,7 +850,7 @@ private theorem fsRnd_posMeas_iff_finInj {N : Set ZFSet.{u}} [TransitiveModel N]
   · rintro ⟨k, hk, hAll⟩
     refine ⟨k, hk, fun n hn => ?_⟩
     obtain ⟨f, hfF, hInj, hIn⟩ := hAll n hn
-    obtain ⟨hfM, hfSub, _⟩ := (mem_b3FinSubsetsIn hProdM).mp hfF
+    obtain ⟨hfM, hfSub, _⟩ := (mem_finSubsetsIn hProdM).mp hfF
     refine ⟨f, (TransitiveModel.mem_powersetIn (hSub hProdM)).mpr ⟨hSub hfM, hfSub⟩,
       fun pr hpr => ?_, hInj.2.1, hInj.2.2.1, hInj.2.2.2⟩
     obtain ⟨s, hs, y, hy, hprEq, hdomS, a, ha, t, _, hyEq, hak, hdomT⟩ := hInj.1 pr hpr
@@ -876,7 +876,7 @@ private theorem exists_cond_forcing_injInTree (M : CTM.{u}) {book α τ w f : ZF
       fsRndInjInTree (fsDomain M.carrier α) (fsIterLe M.carrier book α) τ u f := by
   let Pα := fsIterPoset M.carrier book hBookM hBookFunc α hα
   have hFin : IsFiniteIn M.carrier f :=
-    ((mem_b3FinSubsetsIn (TransitiveModel.prod_mem rndBinSeqs_mem
+    ((mem_finSubsetsIn (TransitiveModel.prod_mem rndBinSeqs_mem
       (TransitiveModel.prod_mem TransitiveModel.omega_mem rndBinSeqs_mem))).mp hf).2.2
   obtain ⟨m, bij, _, hBij⟩ := hFin
   have hAux : ∀ k : ℕ, ∀ g : ZFSet.{u}, g ⊆ f →

@@ -227,8 +227,8 @@ theorem infinite_of_uncountable {A : ZFSet.{u}} (hA : A ∈ M) (h : ¬ IsCountab
 
 /-- A finite set of members of a set of the model is a finite set of the model. -/
 theorem exists_finite_mem {A : ZFSet.{u}} (hA : A ∈ M) (S : Finset ZFSet.{u})
-    (hS : ∀ x ∈ S, x ∈ A) : ∃ F ∈ b3FinSubsetsIn M A, ∀ x, x ∈ F ↔ x ∈ S := by
-  refine ⟨ZFSet.sep (· ∈ S) A, finset_image_mem_b3FinSubsetsIn hA S id hS fun z ↦ ?_, fun x ↦ ?_⟩
+    (hS : ∀ x ∈ S, x ∈ A) : ∃ F ∈ finSubsetsIn M A, ∀ x, x ∈ F ↔ x ∈ S := by
+  refine ⟨ZFSet.sep (· ∈ S) A, finset_image_mem_finSubsetsIn hA S id hS fun z ↦ ?_, fun x ↦ ?_⟩
   · rw [ZFSet.mem_sep]
     exact ⟨fun h ↦ ⟨z, h.2, rfl⟩, fun ⟨_, h, he⟩ ↦ he ▸ ⟨hS _ h, h⟩⟩
   · rw [ZFSet.mem_sep]
@@ -297,10 +297,10 @@ theorem mem_fset {F x : ZFSet.{u}} (h : {x | x ∈ F}.Finite) : x ∈ fset F ↔
   rw [fset, dite_eq_left h]
   exact h.mem_toFinset
 
-theorem finite_of_mem_fin {A F : ZFSet.{u}} (hA : A ∈ M) (h : F ∈ b3FinSubsetsIn M A) :
-    {x | x ∈ F}.Finite := CohenSymmetry.finite_out ((mem_b3FinSubsetsIn hA).mp h).2.2
+theorem finite_of_mem_fin {A F : ZFSet.{u}} (hA : A ∈ M) (h : F ∈ finSubsetsIn M A) :
+    {x | x ∈ F}.Finite := CohenSymmetry.finite_out ((mem_finSubsetsIn hA).mp h).2.2
 
-theorem mem_fset_fin {A F x : ZFSet.{u}} (hA : A ∈ M) (h : F ∈ b3FinSubsetsIn M A) :
+theorem mem_fset_fin {A F x : ZFSet.{u}} (hA : A ∈ M) (h : F ∈ finSubsetsIn M A) :
     x ∈ fset F ↔ x ∈ F := mem_fset (finite_of_mem_fin hA h)
 
 /-- Cardinalities of finite sets are computed correctly in a transitive model. -/

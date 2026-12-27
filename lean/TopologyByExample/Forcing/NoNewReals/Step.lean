@@ -44,7 +44,7 @@ structure Ctx (S : CSIterSpec M κ) (o θ₀ θ K X n : ZFSet.{u}) : Prop where
   K_mem : K ∈ X
   pairs_mem : binPairs M.carrier ∈ X
   powK_mem : powersetIn M.carrier K ∈ X
-  codes_mem : powersetIn M.carrier (ZFSet.prod K (b3FinSubsetsIn M.carrier (ZFSet.prod K
+  codes_mem : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
     (binPairs M.carrier)))) ∈ X
 
 /-- The condition is generic for the members of the tower with index in `[b, a)`. -/

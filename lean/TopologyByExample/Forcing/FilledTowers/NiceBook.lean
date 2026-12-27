@@ -106,11 +106,11 @@ theorem exists_nice_or_book (hGCH : GCHIn M.carrier) (s : Prop)
     · exact (h _).mp h'.1
     · exact (h'.1 F hF ((h F).mpr rfl)
         ((htest (B.index_lt hα) hF).mpr (hall α hα hγα))).elim
-  · have hbad := b3FBad_mem_fsNicePreorders (M := M.carrier)
+  · have hbad := emptyRelationName_mem (M := M.carrier)
     obtain ⟨α, hα, hγα, hαT, h⟩ := hstage hbad hγ
     refine ⟨α, hα, hγα, ?_⟩
     rcases hB α hα hαT with h' | h'
-    · refine (b3_not_fsIsPreorder_fBad (B.poset (B.index_lt hα)).one_mem_P
+    · refine (not_fsIsPreorder_emptyRelationName (B.poset (B.index_lt hα)).one_mem_P
         ((B.poset (B.index_lt hα)).le_refl ∅ (B.poset (B.index_lt hα)).one_mem_P)
           ((fsIter_isPreorder_iff M B.mem B.func (B.index_lt hα) hbad).mpr fun K hK ↦ ?_)).elim
       obtain ⟨_, _, _, _, hb, -⟩ := (htest (B.index_lt hα) hbad).mp ((h _).mp h'.1 ▸ h'.2) K hK

@@ -40,7 +40,7 @@ def ocaIndependentOfZFC : IndependentOfZFC SetTheory.OCA where
     obtain ⟨M, hOCA, -⟩ := exists_ctm_oca_ma_aleph1.{0}
     exact ⟨M, satisfies_ocaSentence.mpr hOCA⟩
   model_not := by
-    obtain ⟨M, hMA, _, _, _, _, _, _, _, _, hNSV⟩ := exists_ctm_model6_nsv_ma_aleph1.{0}
+    obtain ⟨M, hMA, _, _, _, _, _, _, _, _, hNSV⟩ := exists_ctm_nsv_ma_aleph1.{0}
     exact ⟨M, fun h ↦ ocaAleph1In_and_maAleph1In_implies_not_existsNSVTowerIn
       (ocaIn_implies_ocaAleph1In (satisfies_ocaSentence.mp h)) hMA hNSV⟩
 

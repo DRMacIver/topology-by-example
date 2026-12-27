@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Axioms.SmallSubposets
 
 Martin's axiom for `σ`-centred posets of size `ℵ₁`, applied to Hechler forcing for a family of `ℵ₁`
 functions, gives one function which is eventually above every function of the family. So `𝔟 > ℵ₁`
-(`b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In`), and `CH` fails
+(`ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In`), and `CH` fails
 (`m6b_ma_aleph1_sigmaCentred_implies_not_chIn`).
 
 This file was written by Gemini (Google's AI model) and refactored by Claude (Anthropic's AI model)
@@ -28,27 +28,27 @@ namespace TopologyByExample.Forcing
 open ZFFormula
 
 /-- Hechler forcing poset `𝔻(ℱ)` for a family `ℱ ⊆ ω^ω` inside `M`: conditions are pairs
-`(s, A) ∈ finSeqs ω × b3FinSubsetsIn M ℱ`, ordered by `(s', A') ≤ (s, A)` iff `s ⊆ s'`,
+`(s, A) ∈ finSeqs ω × finSubsetsIn M ℱ`, ordered by `(s', A') ≤ (s, A)` iff `s ⊆ s'`,
 `A ⊆ A'`, and `∀ n ∈ dom s' \ dom s, ∀ f ∈ A, f(n) ∈ s'(n)`. -/
 private def b3HechlerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {ℱ : ZFSet.{u}}
     (hℱM : ℱ ∈ M) : ForcingPoset M where
-  P := ZFSet.prod (finSeqs ZFSet.omega) (b3FinSubsetsIn M ℱ)
+  P := ZFSet.prod (finSeqs ZFSet.omega) (finSubsetsIn M ℱ)
   le := ZFSet.sep (fun pr =>
-      ∃ s' ∈ finSeqs ZFSet.omega, ∃ A' ∈ b3FinSubsetsIn M ℱ,
-      ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ b3FinSubsetsIn M ℱ,
+      ∃ s' ∈ finSeqs ZFSet.omega, ∃ A' ∈ finSubsetsIn M ℱ,
+      ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ finSubsetsIn M ℱ,
         pr = ZFSet.pair (ZFSet.pair s' A') (ZFSet.pair s A) ∧
         s ⊆ s' ∧ A ⊆ A' ∧
         ∀ n ∈ dom s', n ∉ dom s → ∀ f ∈ A, ∀ y₁ ∈ ZFSet.omega, ∀ y₂ ∈ ZFSet.omega,
           ZFSet.pair n y₁ ∈ f → ZFSet.pair n y₂ ∈ s' → y₁ ∈ y₂)
-    (ZFSet.prod (ZFSet.prod (finSeqs ZFSet.omega) (b3FinSubsetsIn M ℱ))
-      (ZFSet.prod (finSeqs ZFSet.omega) (b3FinSubsetsIn M ℱ)))
+    (ZFSet.prod (ZFSet.prod (finSeqs ZFSet.omega) (finSubsetsIn M ℱ))
+      (ZFSet.prod (finSeqs ZFSet.omega) (finSubsetsIn M ℱ)))
   one := ZFSet.pair ∅ ∅
   P_mem := TransitiveModel.prod_mem (finSeqs_mem_of_mem TransitiveModel.omega_mem)
-    (b3FinSubsetsIn_mem hℱM)
+    (finSubsetsIn_mem hℱM)
   le_mem := by
     have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
     have hFS := finSeqs_mem_of_mem (M := M) hW
-    have hFℱ := b3FinSubsetsIn_mem (M := M) hℱM
+    have hFℱ := finSubsetsIn_mem (M := M) hℱM
     have hPM := TransitiveModel.prod_mem hFS hFℱ
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ p' ∈ ρ 4, ∃ p ∈ ρ 4, ρ 0 = ZFSet.pair p' p ∧
@@ -66,8 +66,8 @@ private def b3HechlerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {ℱ : ZFSet.
                 (PureDelta0.ball 1 (PureDelta0.ball 11 (PureDelta0.ball 12
                   ((PureDelta0.pair_mem 3 1 2).imp
                     ((PureDelta0.pair_mem 3 0 7).imp (PureDelta0.mem 1 0))))))))))))))))))
-    have hD1 := hRaw.toDefinable1 (M := M) [finSeqs ZFSet.omega, b3FinSubsetsIn M ℱ, ZFSet.omega,
-      ZFSet.prod (finSeqs ZFSet.omega) (b3FinSubsetsIn M ℱ)] (fun z hz => by
+    have hD1 := hRaw.toDefinable1 (M := M) [finSeqs ZFSet.omega, finSubsetsIn M ℱ, ZFSet.omega,
+      ZFSet.prod (finSeqs ZFSet.omega) (finSubsetsIn M ℱ)] (fun z hz => by
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
         rcases hz with rfl | rfl | rfl | rfl <;> assumption)
     exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
@@ -82,7 +82,7 @@ private def b3HechlerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {ℱ : ZFSet.
   one_mem_P := ZFSet.pair_mem_prod.mpr
     ⟨mem_finSeqs.mpr ⟨∅, ZFSet.omega_zero, ⟨fun _ h => (ZFSet.notMem_empty _ h).elim,
       fun _ h => (ZFSet.notMem_empty _ h).elim⟩⟩,
-     (mem_b3FinSubsetsIn hℱM).mpr ⟨TransitiveModel.empty_mem M,
+     (mem_finSubsetsIn hℱM).mpr ⟨TransitiveModel.empty_mem M,
       fun _ h => (ZFSet.notMem_empty _ h).elim, isFiniteIn_empty⟩⟩
   le_subset := ZFSet.sep_subset
   le_refl := fun p hp => by
@@ -112,7 +112,7 @@ private def b3HechlerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {ℱ : ZFSet.
     have h0FS : (∅ : ZFSet.{u}) ∈ finSeqs ZFSet.omega := mem_finSeqs.mpr
       ⟨∅, ZFSet.omega_zero, ⟨fun _ h => (ZFSet.notMem_empty _ h).elim,
         fun _ h => (ZFSet.notMem_empty _ h).elim⟩⟩
-    have h0F : (∅ : ZFSet.{u}) ∈ b3FinSubsetsIn M ℱ := (mem_b3FinSubsetsIn hℱM).mpr
+    have h0F : (∅ : ZFSet.{u}) ∈ finSubsetsIn M ℱ := (mem_finSubsetsIn hℱM).mpr
       ⟨TransitiveModel.empty_mem M, fun _ h => (ZFSet.notMem_empty _ h).elim, isFiniteIn_empty⟩
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, ZFSet.pair_mem_prod.mpr ⟨h0FS, h0F⟩⟩,
       s, hs, A, hA, ∅, h0FS, ∅, h0F, rfl, fun _ h => (ZFSet.notMem_empty _ h).elim,
@@ -120,8 +120,8 @@ private def b3HechlerPoset (M : Set ZFSet.{u}) [TransitiveModel M] {ℱ : ZFSet.
 
 private theorem b3HechlerPoset_le_iff {M : Set ZFSet.{u}} [TransitiveModel M] {ℱ : ZFSet.{u}}
     (hℱM : ℱ ∈ M) {s' A' s A : ZFSet.{u}}
-    (hs' : s' ∈ finSeqs ZFSet.omega) (hA' : A' ∈ b3FinSubsetsIn M ℱ)
-    (hs : s ∈ finSeqs ZFSet.omega) (hA : A ∈ b3FinSubsetsIn M ℱ) :
+    (hs' : s' ∈ finSeqs ZFSet.omega) (hA' : A' ∈ finSubsetsIn M ℱ)
+    (hs : s ∈ finSeqs ZFSet.omega) (hA : A ∈ finSubsetsIn M ℱ) :
     (b3HechlerPoset M hℱM).Le (ZFSet.pair s' A') (ZFSet.pair s A) ↔
       s ⊆ s' ∧ A ⊆ A' ∧
       ∀ n ∈ dom s', n ∉ dom s → ∀ f ∈ A, ∀ y₁ ∈ ZFSet.omega, ∀ y₂ ∈ ZFSet.omega,
@@ -138,18 +138,18 @@ private theorem b3HechlerPoset_le_iff {M : Set ZFSet.{u}} [TransitiveModel M] {�
       s', hs', A', hA', s, hs, A, hA, rfl, h⟩
 
 /-- Hechler forcing `b3HechlerPoset M hℱM` is `σ`-centred in `M` (fibres indexed by `finSeqs ω`). -/
-private theorem b3HechlerPoset_isSigmaCentred {M : Set ZFSet.{u}} [TransitiveModel M]
+private theorem hechlerPoset_isSigmaCentred {M : Set ZFSet.{u}} [TransitiveModel M]
     {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) : IsSigmaCentredIn M (b3HechlerPoset M hℱM) := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hFS := finSeqs_mem_of_mem (M := M) hW
-  have hFℱ := b3FinSubsetsIn_mem (M := M) hℱM
+  have hFℱ := finSubsetsIn_mem (M := M) hℱM
   let P := (b3HechlerPoset M hℱM).P
   have hPM : P ∈ M := (b3HechlerPoset M hℱM).P_mem
   let PP := TransitiveModel.powersetIn M P
   have hPPM : PP ∈ M := TransitiveModel.powersetIn_mem hPM
   let mapS := ZFSet.sep (fun pr => ∃ s ∈ finSeqs ZFSet.omega, ∃ C ∈ PP, pr = ZFSet.pair s C ∧
-      (∀ p ∈ C, ∃ A ∈ b3FinSubsetsIn M ℱ, p = ZFSet.pair s A) ∧
-      ∀ A ∈ b3FinSubsetsIn M ℱ, ZFSet.pair s A ∈ C) (ZFSet.prod (finSeqs ZFSet.omega) PP)
+      (∀ p ∈ C, ∃ A ∈ finSubsetsIn M ℱ, p = ZFSet.pair s A) ∧
+      ∀ A ∈ finSubsetsIn M ℱ, ZFSet.pair s A ∈ C) (ZFSet.prod (finSeqs ZFSet.omega) PP)
   have hMapSM : mapS ∈ M := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ s ∈ ρ 1, ∃ C ∈ ρ 2, ρ 0 = ZFSet.pair s C ∧
@@ -158,7 +158,7 @@ private theorem b3HechlerPoset_isSigmaCentred {M : Set ZFSet.{u}} [TransitiveMod
         ((PureDelta0.ball 0 (PureDelta0.bex 6 (PureDelta0.isPair 3 0 1))).and
          (PureDelta0.ball 5 (PureDelta0.pair_mem 2 0 1)))))
     have hD1 := hRaw.toDefinable1 (M := M) [finSeqs ZFSet.omega, PP,
-      b3FinSubsetsIn M ℱ] (fun z hz => by
+      finSubsetsIn M ℱ] (fun z hz => by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl <;> assumption)
     exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
@@ -172,7 +172,7 @@ private theorem b3HechlerPoset_isSigmaCentred {M : Set ZFSet.{u}} [TransitiveMod
       exact ZFSet.pair_mem_prod.mpr ⟨hs, mem_ran.mpr ⟨s, hz⟩⟩,
      fun s hs => by
       have hsM := TransitiveModel.trans hFS hs
-      let Cs := ZFSet.prod {s} (b3FinSubsetsIn M ℱ)
+      let Cs := ZFSet.prod {s} (finSubsetsIn M ℱ)
       have hCsIn : Cs ∈ PP := (TransitiveModel.mem_powersetIn hPM).mpr
         ⟨TransitiveModel.prod_mem (TransitiveModel.singleton_mem hsM) hFℱ, fun p hp => by
           obtain ⟨s', hs', A, hA, rfl⟩ := ZFSet.mem_prod.mp hp
@@ -198,13 +198,13 @@ private theorem b3HechlerPoset_isSigmaCentred {M : Set ZFSet.{u}} [TransitiveMod
     obtain ⟨_, _, hs, _, hCIn, hp, h1, _⟩ := ZFSet.mem_sep.mp hsC
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
     refine ⟨((TransitiveModel.mem_powersetIn hPM).mp hCIn).2, fun F hFM hFC hFFin => ?_⟩
-    -- Take the union `U := ⋃ { A | (s, A) ∈ F } ∈ b3FinSubsetsIn M ℱ`!
+    -- Take the union `U := ⋃ { A | (s, A) ∈ F } ∈ finSubsetsIn M ℱ`!
     obtain ⟨n, f, hfM, hfBij⟩ := hFFin
-    have hUnion : ∃ U ∈ b3FinSubsetsIn M ℱ, ∀ p ∈ F, ∀ A ∈ b3FinSubsetsIn M ℱ,
+    have hUnion : ∃ U ∈ finSubsetsIn M ℱ, ∀ p ∈ F, ∀ A ∈ finSubsetsIn M ℱ,
         p = ZFSet.pair s A → A ⊆ U := by
       induction n generalizing F f with
       | zero =>
-        refine ⟨∅, (mem_b3FinSubsetsIn hℱM).mpr ⟨TransitiveModel.empty_mem M,
+        refine ⟨∅, (mem_finSubsetsIn hℱM).mpr ⟨TransitiveModel.empty_mem M,
           fun _ h => (ZFSet.notMem_empty _ h).elim, isFiniteIn_empty⟩, fun p hp => ?_⟩
         obtain ⟨i, hi, _⟩ := hfBij.2.2 p hp; exact (ZFSet.notMem_empty _ hi).elim
       | succ k ih =>
@@ -212,9 +212,9 @@ private theorem b3HechlerPoset_isSigmaCentred {M : Set ZFSet.{u}} [TransitiveMod
         obtain ⟨U', hU'In, hU'Sub⟩ := ih (F := F \ {p₀}) hF'M
           (fun p hp => hFC (ZFSet.mem_sdiff.mp hp).1) (f := restrict f (zfNat k)) hf'M hf'Bij
         obtain ⟨A₀, hA₀In, hp₀Eq⟩ := h1 p₀ (hFC hp₀F)
-        obtain ⟨hU'M, hU'ℱ, hU'Fin⟩ := (mem_b3FinSubsetsIn hℱM).mp hU'In
-        obtain ⟨hA₀M, hA₀ℱ, hA₀Fin⟩ := (mem_b3FinSubsetsIn hℱM).mp hA₀In
-        have hUIn : A₀ ∪ U' ∈ b3FinSubsetsIn M ℱ := (mem_b3FinSubsetsIn hℱM).mpr
+        obtain ⟨hU'M, hU'ℱ, hU'Fin⟩ := (mem_finSubsetsIn hℱM).mp hU'In
+        obtain ⟨hA₀M, hA₀ℱ, hA₀Fin⟩ := (mem_finSubsetsIn hℱM).mp hA₀In
+        have hUIn : A₀ ∪ U' ∈ finSubsetsIn M ℱ := (mem_finSubsetsIn hℱM).mpr
           ⟨TransitiveModel.union_mem hA₀M hU'M, fun x hx => (ZFSet.mem_union.mp hx).elim
             (fun h => hA₀ℱ h) (fun h => hU'ℱ h), isFiniteIn_union hA₀M hU'M hA₀Fin hU'Fin⟩
         refine ⟨A₀ ∪ U', hUIn, fun p hpF A hAIn hpEq => ?_⟩
@@ -239,7 +239,7 @@ private theorem b3HechlerPoset_isSigmaCentred {M : Set ZFSet.{u}} [TransitiveMod
 `A ⊆ ω^ω`! -/
 private theorem b3_hechler_extend_seq {M : Set ZFSet.{u}} [TransitiveModel M] {ℱ s A n : ZFSet.{u}}
     (hℱM : ℱ ∈ M) (hℱSub : ℱ ⊆ omegaFunsIn M) (hs : s ∈ finSeqs ZFSet.omega)
-    (hA : A ∈ b3FinSubsetsIn M ℱ) (hnW : n ∈ ZFSet.omega) :
+    (hA : A ∈ finSubsetsIn M ℱ) (hnW : n ∈ ZFSet.omega) :
     ∃ s' ∈ finSeqs ZFSet.omega, n ∈ dom s' ∧ s ⊆ s' ∧
       ∀ m ∈ dom s', m ∉ dom s → ∀ f ∈ A, ∀ y₁ ∈ ZFSet.omega, ∀ y₂ ∈ ZFSet.omega,
         ZFSet.pair m y₁ ∈ f → ZFSet.pair m y₂ ∈ s' → y₁ ∈ y₂ := by
@@ -253,7 +253,7 @@ private theorem b3_hechler_extend_seq {M : Set ZFSet.{u}} [TransitiveModel M] {�
   have hBoundAt : ∀ m ∈ ZFSet.omega, ∃ b ∈ ZFSet.omega,
       ∀ f ∈ A, ∀ y ∈ ZFSet.omega, ZFSet.pair m y ∈ f → y ∈ b := by
     intro m hmW
-    obtain ⟨hAM, hAℱ, sz, e, heM, heBij⟩ := (mem_b3FinSubsetsIn hℱM).mp hA
+    obtain ⟨hAM, hAℱ, sz, e, heM, heBij⟩ := (mem_finSubsetsIn hℱM).mp hA
     clear hA
     induction sz generalizing A e with
     | zero =>
@@ -326,7 +326,7 @@ private theorem b3_hechler_extend_seq {M : Set ZFSet.{u}} [TransitiveModel M] {�
   obtain ⟨s', hs', hDom', hsSub, hDomProp⟩ := hStep (nNat + 1)
   refine ⟨s', hs', hDom'.symm ▸ zfNat_mem_iff.mpr (by omega), hsSub, hDomProp⟩
 
-/-- Helper for `b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In`: build the
+/-- Helper for `ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In`: build the
 `≤ ℵ₁`-sized dense family `𝒟`. -/
 private theorem b3_hechler_dense_family {M : Set ZFSet.{u}} [TransitiveModel M]
     {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) (hℱInj : HasInjectionIn M ℱ (aleph1In M))
@@ -337,19 +337,19 @@ private theorem b3_hechler_dense_family {M : Set ZFSet.{u}} [TransitiveModel M]
       (∀ D ∈ ran mapD1 ∪ ran mapD2, poset.IsDense D) ∧
       ZFSet.IsFunc ℱ (ran mapD1) mapD1 ∧ ZFSet.IsFunc ZFSet.omega (ran mapD2) mapD2 ∧
       (∀ f D, ZFSet.pair f D ∈ mapD1 → ∀ p ∈ D,
-        ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ b3FinSubsetsIn M ℱ, p = ZFSet.pair s A ∧ f ∈ A) ∧
+        ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ finSubsetsIn M ℱ, p = ZFSet.pair s A ∧ f ∈ A) ∧
       (∀ n E, ZFSet.pair n E ∈ mapD2 → ∀ p ∈ E,
-        ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ b3FinSubsetsIn M ℱ, p = ZFSet.pair s A ∧ n ∈ dom s) := by
+        ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ finSubsetsIn M ℱ, p = ZFSet.pair s A ∧ n ∈ dom s) := by
   let poset := b3HechlerPoset M hℱM
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have hFS := finSeqs_mem_of_mem (M := M) hW
-  have hFℱ := b3FinSubsetsIn_mem (M := M) hℱM
+  have hFℱ := finSubsetsIn_mem (M := M) hℱM
   let PP := TransitiveModel.powersetIn M poset.P
   have hPPM : PP ∈ M := TransitiveModel.powersetIn_mem poset.P_mem
   let mapD1 := ZFSet.sep (fun pr => ∃ f ∈ ℱ, ∃ D ∈ PP, pr = ZFSet.pair f D ∧
-      (∀ p ∈ D, ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ b3FinSubsetsIn M ℱ, p = ZFSet.pair s A ∧ f ∈ A) ∧
-      ∀ s ∈ finSeqs ZFSet.omega, ∀ A ∈ b3FinSubsetsIn M ℱ, f ∈ A →
+      (∀ p ∈ D, ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ finSubsetsIn M ℱ, p = ZFSet.pair s A ∧ f ∈ A) ∧
+      ∀ s ∈ finSeqs ZFSet.omega, ∀ A ∈ finSubsetsIn M ℱ, f ∈ A →
         ZFSet.pair s A ∈ D) (ZFSet.prod ℱ PP)
   have hMapD1M : mapD1 ∈ M := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -362,16 +362,16 @@ private theorem b3_hechler_dense_family {M : Set ZFSet.{u}} [TransitiveModel M]
          (PureDelta0.ball 5 (PureDelta0.ball 7 ((PureDelta0.mem 3 0).imp
            (PureDelta0.pair_mem 1 0 2)))))))
     have hD1 := hRaw.toDefinable1 (M := M) [ℱ, PP, finSeqs ZFSet.omega,
-      b3FinSubsetsIn M ℱ] (fun z hz => by
+      finSubsetsIn M ℱ] (fun z hz => by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl <;> assumption)
     exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
       simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
       (TransitiveModel.prod_mem hℱM hPPM)
   let mapD2 := ZFSet.sep (fun pr => ∃ n ∈ ZFSet.omega, ∃ E ∈ PP, pr = ZFSet.pair n E ∧
-      (∀ p ∈ E, ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ b3FinSubsetsIn M ℱ, p = ZFSet.pair s A ∧
+      (∀ p ∈ E, ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ finSubsetsIn M ℱ, p = ZFSet.pair s A ∧
         n ∈ dom s) ∧
-      ∀ s ∈ finSeqs ZFSet.omega, ∀ A ∈ b3FinSubsetsIn M ℱ, n ∈ dom s → ZFSet.pair s A ∈ E)
+      ∀ s ∈ finSeqs ZFSet.omega, ∀ A ∈ finSubsetsIn M ℱ, n ∈ dom s → ZFSet.pair s A ∈ E)
     (ZFSet.prod ZFSet.omega PP)
   have hMapD2M : mapD2 ∈ M := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -384,7 +384,7 @@ private theorem b3_hechler_dense_family {M : Set ZFSet.{u}} [TransitiveModel M]
          (PureDelta0.ball 5 (PureDelta0.ball 7 ((PureDelta0.mem_dom 3 1).imp
            (PureDelta0.pair_mem 1 0 2)))))))
     have hD1 := hRaw.toDefinable1 (M := M) [ZFSet.omega, PP, finSeqs ZFSet.omega,
-      b3FinSubsetsIn M ℱ]
+      finSubsetsIn M ℱ]
       (fun z hz => by
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
         rcases hz with rfl | rfl | rfl | rfl <;> assumption)
@@ -400,13 +400,13 @@ private theorem b3_hechler_dense_family {M : Set ZFSet.{u}} [TransitiveModel M]
       obtain ⟨f, hf, D, _, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hz)
       exact ZFSet.pair_mem_prod.mpr ⟨hf, mem_ran.mpr ⟨f, hz⟩⟩,
      fun f hf => by
-      let Df := ZFSet.sep (fun p => ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ b3FinSubsetsIn M ℱ,
+      let Df := ZFSet.sep (fun p => ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ finSubsetsIn M ℱ,
           p = ZFSet.pair s A ∧ f ∈ A) poset.P
       have hDfM : Df ∈ M := by
         have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
             ∃ s ∈ ρ 1, ∃ A ∈ ρ 2, ρ 0 = ZFSet.pair s A ∧ ρ 3 ∈ A) :=
           PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and (PureDelta0.mem 5 0)))
-        have hD1 := hRaw.toDefinable1 (M := M) [finSeqs ZFSet.omega, b3FinSubsetsIn M ℱ,
+        have hD1 := hRaw.toDefinable1 (M := M) [finSeqs ZFSet.omega, finSubsetsIn M ℱ,
           f] (fun z hz => by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
           rcases hz with rfl | rfl | rfl
@@ -432,14 +432,14 @@ private theorem b3_hechler_dense_family {M : Set ZFSet.{u}} [TransitiveModel M]
       obtain ⟨n, hn, E, _, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hz)
       exact ZFSet.pair_mem_prod.mpr ⟨hn, mem_ran.mpr ⟨n, hz⟩⟩,
      fun n hn => by
-      let En := ZFSet.sep (fun p => ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ b3FinSubsetsIn M ℱ,
+      let En := ZFSet.sep (fun p => ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ finSubsetsIn M ℱ,
           p = ZFSet.pair s A ∧ n ∈ dom s) poset.P
       have hEnM : En ∈ M := by
         have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
             ∃ s ∈ ρ 1, ∃ A ∈ ρ 2, ρ 0 = ZFSet.pair s A ∧ ρ 3 ∈ dom s) :=
           PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
             (PureDelta0.mem_dom 5 1)))
-        have hD1 := hRaw.toDefinable1 (M := M) [finSeqs ZFSet.omega, b3FinSubsetsIn M ℱ,
+        have hD1 := hRaw.toDefinable1 (M := M) [finSeqs ZFSet.omega, finSubsetsIn M ℱ,
           n] (fun z hz => by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
           rcases hz with rfl | rfl | rfl
@@ -476,8 +476,8 @@ private theorem b3_hechler_dense_family {M : Set ZFSet.{u}} [TransitiveModel M]
     · obtain ⟨f, hfD⟩ := mem_ran.mp hD1
       obtain ⟨_, _, hfℱ, _, _, hp', _, h2⟩ := ZFSet.mem_sep.mp hfD
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp'
-      obtain ⟨hAM, hASub, hAFin⟩ := (mem_b3FinSubsetsIn hℱM).mp hA
-      have hA' : insert f A ∈ b3FinSubsetsIn M ℱ := (mem_b3FinSubsetsIn hℱM).mpr
+      obtain ⟨hAM, hASub, hAFin⟩ := (mem_finSubsetsIn hℱM).mp hA
+      have hA' : insert f A ∈ finSubsetsIn M ℱ := (mem_finSubsetsIn hℱM).mpr
         ⟨TransitiveModel.insert_mem (TransitiveModel.trans hℱM hfℱ) hAM,
           fun g hg => (ZFSet.mem_insert_iff.mp hg).elim (· ▸ hfℱ) (fun h => hASub h),
           isFiniteIn_insert (TransitiveModel.trans hℱM hfℱ) hAM hAFin⟩
@@ -500,39 +500,39 @@ private theorem b3_hechler_dense_family {M : Set ZFSet.{u}} [TransitiveModel M]
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp''
     exact h1En p hpE
 
-/-- `b3MAaleph1SigmaCentred` implies `¬ BoundingNumberEqAleph1In` (via `σ`-centred Hechler forcing).
--/
-theorem b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In
-    {M : Set ZFSet.{u}} [TransitiveModel M] (hMA : b3MAaleph1SigmaCentred M) :
+/-- `MartinAxiomAleph1SigmaCentredIn` implies `¬ BoundingNumberEqAleph1In` (via `σ`-centred Hechler
+forcing). -/
+theorem ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In
+    {M : Set ZFSet.{u}} [TransitiveModel M] (hMA : MartinAxiomAleph1SigmaCentredIn M) :
     ¬ BoundingNumberEqAleph1In M := by
   rintro ⟨ℱ, hℱM, hℱInj, hℱSub, hℱUnb⟩
   let poset := b3HechlerPoset M hℱM
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have hFS := finSeqs_mem_of_mem (M := M) hW
-  have hFℱ := b3FinSubsetsIn_mem (M := M) hℱM
-  have hSC : IsSigmaCentredIn M poset := b3HechlerPoset_isSigmaCentred hℱM
+  have hFℱ := finSubsetsIn_mem (M := M) hℱM
+  have hSC : IsSigmaCentredIn M poset := hechlerPoset_isSigmaCentred hℱM
   have hPInj : HasInjectionIn M poset.P (aleph1In M) :=
     hasInjectionIn_trans poset.P_mem (TransitiveModel.prod_mem h1M h1M) h1M
       (hasInjectionIn_prod_map hFS hFℱ h1M h1M
         (hasInjectionIn_trans hFS hW h1M
           (hasInjectionIn_finSeqs_card hW (isCardinalIn_alephNatIn 0) (fun _ h => h) hFS)
           (hasInjectionIn_of_subset hW omega_subset_aleph1In))
-        (b3_hasInjectionIn_finSubsetsIn hℱM h1M isCardinalIn_aleph1In omega_subset_aleph1In hℱInj))
+        (hasInjectionIn_finSubsetsIn hℱM h1M isCardinalIn_aleph1In omega_subset_aleph1In hℱInj))
       (hasInjectionIn_card_prod_self h1M isCardinalIn_aleph1In omega_subset_aleph1In)
   -- Build dense family `𝒟 = 𝒟₁ ∪ 𝒟₂` (`D_f` for `f ∈ ℱ`, `E_n` for `n ∈ ω`) inside `𝒫^M(poset.P)`!
   obtain ⟨mapD1, mapD2, h𝒟M, h𝒟Inj, h𝒟Dense, hMap1F, hMap2F, hD1Spec, hD2Spec⟩ :=
     b3_hechler_dense_family hℱM hℱInj hℱSub
   let 𝒟 := ran mapD1 ∪ ran mapD2
   obtain ⟨H, hHM, hHSub, _, _, hHDir, hHMeet⟩ := hMA poset hSC hPInj 𝒟 h𝒟M h𝒟Inj h𝒟Dense
-  let g := ZFSet.sep (fun pr => ∃ p ∈ H, ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ b3FinSubsetsIn M ℱ,
+  let g := ZFSet.sep (fun pr => ∃ p ∈ H, ∃ s ∈ finSeqs ZFSet.omega, ∃ A ∈ finSubsetsIn M ℱ,
       p = ZFSet.pair s A ∧ pr ∈ s) (ZFSet.prod ZFSet.omega ZFSet.omega)
   have hgM : g ∈ M := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ p ∈ ρ 1, ∃ s ∈ ρ 2, ∃ A ∈ ρ 3, p = ZFSet.pair s A ∧ ρ 0 ∈ s) :=
       PureDelta0.bex 1 (PureDelta0.bex 3 (PureDelta0.bex 5
         ((PureDelta0.isPair 1 0 2).and (PureDelta0.mem 3 1))))
-    have hD1 := hRaw.toDefinable1 (M := M) [H, finSeqs ZFSet.omega, b3FinSubsetsIn M ℱ] (fun z hz =>
+    have hD1 := hRaw.toDefinable1 (M := M) [H, finSeqs ZFSet.omega, finSubsetsIn M ℱ] (fun z hz =>
       by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl <;> assumption)
@@ -586,9 +586,9 @@ theorem b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In
 
 /-- Martin's axiom for `σ`-centred posets of size `ℵ₁` refutes `CH`. -/
 theorem m6b_ma_aleph1_sigmaCentred_implies_not_chIn
-    {M : Set ZFSet.{u}} [TransitiveModel M] (hMA : b3MAaleph1SigmaCentred M) :
+    {M : Set ZFSet.{u}} [TransitiveModel M] (hMA : MartinAxiomAleph1SigmaCentredIn M) :
     ¬ CHIn M :=
-  fun hCH => b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
+  fun hCH => ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
     (chIn_implies_boundingNumberEqAleph1In hCH)
 
 end TopologyByExample.Forcing

@@ -60,7 +60,7 @@ variable (D : Chart V) {M : CTM.{u}} (E : Chart M.carrier)
   {G : Set ZFSet.{u}}
 
 /-- The partial order of nodes. -/
-abbrev poset := b3SouslinTreePoset D.T D.tree D.souslin
+abbrev poset := souslinTreePoset D.T D.tree D.souslin
 
 /-- A label at s records membership of x in the open with index i. -/
 def Hit (x s i : ZFSet.{u}) := ZFSet.pair s (ZFSet.pair i x) ∈ D.R

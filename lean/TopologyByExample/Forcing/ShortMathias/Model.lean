@@ -39,8 +39,8 @@ theorem mixed_poset (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
           IsBinarySouslinTreeIn (M.extend P hG).carrier W) ∧
         IsLevels M.carrier (M.extend P hG).carrier V ∧
         ∀ β ∈ aleph1In (M.extend P hG).carrier,
-          Frame.AddsReals (V β) (M.extend P hG).carrier β := by
-  let I := Frame.short M.carrier
+          FSFrame.AddsReals (V β) (M.extend P hG).carrier β := by
+  let I := FSFrame.short M.carrier
   have hL : I.L = aleph1In M.carrier := rfl
   have hLi := ZFSet.mem_insert I.L I.L
   have hpow := hasInjectionIn_trans (powersetIn_mem aleph1In_mem) (powersetIn_mem omega_mem)
@@ -49,16 +49,16 @@ theorem mixed_poset (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
     (hasInjectionIn_card_prod_self aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
     fun book hb hbf α hα hP K hK ↦ by
       have h := (ccc_aleph2_poset_pow1To2_of_pow1To2 M _ hP
-        (Frame.hasInjectionIn_conds_short (ZFSet.mem_insert_of_mem _ hα)) hpow hK).1
+        (FSFrame.hasInjectionIn_conds_short (ZFSet.mem_insert_of_mem _ hα)) hpow hK).1
       rwa [ccc_aleph2In_eq M _ hP hK] at h
   have hall (α) (hα : α ∈ insert I.L I.L) :=
     I.ccc hb hbf α hα fun β hβ _ ↦ (h β hβ).2.1 _
   have hccc := hall _ hLi
-  refine ⟨I.poset book hb hbf I.L hLi, hccc, Frame.hasInjectionIn_conds_short hLi, fun G hG ↦ ?_⟩
+  refine ⟨I.poset book hb hbf I.L hLi, hccc, FSFrame.hasInjectionIn_conds_short hLi, fun G hG ↦ ?_⟩
   have h1 : aleph1In (M.extend _ hG).carrier = I.L := ccc_aleph1In_eq M _ hccc hG
   refine ⟨I.level G, fun W hW hWT ↦ ?_, I.isLevels hb hbf hL hall hG, ?_⟩
-  · exact b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hW hWT
-      (I.prod_ccc hb hbf _ (b3SouslinTreePoset_hasCCC W hW hWT) _ hLi
+  · exact prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hW hWT
+      (I.prod_ccc hb hbf _ (souslinTreePoset_hasCCC W hW hWT) _ hLi
         fun β hβ _ ↦ (h β hβ).2.1 _) hG
   rw [h1]
   intro β hβ
@@ -96,13 +96,13 @@ function and by a real outside all its closed nowhere dense sets, and there is a
 tower. -/
 theorem cofinal {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
     {V : ZFSet.{u} → Set ZFSet.{u}} (hV : IsLevels M N V)
-    (h : ∀ β ∈ aleph1In N, Frame.AddsReals (V β) N β) :
+    (h : ∀ β ∈ aleph1In N, FSFrame.AddsReals (V β) N β) :
     (∀ β ∈ aleph1In N, ∃ g ∈ omegaFunsIn N, ∀ f ∈ V β,
       ZFSet.IsFunc ZFSet.omega ZFSet.omega f → EventuallyLe f g) ∧
     (∀ β ∈ aleph1In N, ∃ c ∈ cantorRealsIn N, ∀ T ∈ V β,
       IsNowhereDenseTree T → ¬ InTreeBody c T) ∧ UltrafilterTowerIn N := by
   have above (β) (hβ : β ∈ aleph1In N) :
-      ∃ γ ∈ aleph1In N, β ∈ γ ∧ Frame.LimitStage γ := by
+      ∃ γ ∈ aleph1In N, β ∈ γ ∧ FSFrame.LimitStage γ := by
     obtain ⟨γ, hγ, hβγ⟩ := (isClubIn_limitPoints aleph1In_mem (fun _ h ↦ h)
       not_isCountableIn_aleph1In).2.2.1 β hβ
     obtain ⟨hγ, hl, -⟩ := ZFSet.mem_sep.mp hγ

@@ -69,11 +69,11 @@ a relation of the model has a free sequence in one extension by a branch, then i
 each extension by a branch. -/
 theorem HasFreeSequenceOver.all_branches (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) (hm : ClosedUnderMerging N.carrier S) {R : ZFSet.{u}}
-    (hR : R ∈ N.carrier) {b G : Set ZFSet.{u}} (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
-    (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+    (hR : R ∈ N.carrier) {b G : Set ZFSet.{u}} (hb : IsGeneric (souslinTreePoset S hS hT) b)
+    (hG : IsGeneric (souslinTreePoset S hS hT) G)
     (h : HasFreeSequenceOver N.carrier (N.extend _ hb).carrier R) :
     HasFreeSequenceOver N.carrier (N.extend _ hG).carrier R := by
-  let c := check (b3SouslinTreePoset S hS hT).one
+  let c := check (souslinTreePoset S hS hT).one
   let ρ : ℕ → ZFSet.{u} := fun
     | 0 => c (aleph1In N.carrier)
     | 1 => c (powersetIn N.carrier ZFSet.omega)
@@ -81,9 +81,9 @@ theorem HasFreeSequenceOver.all_branches (N : CTM.{u}) {S : ZFSet.{u}} (hS : S �
     | _ => c R
   have hc {x : ZFSet.{u}} (hx : x ∈ N.carrier) : c x ∈ N.carrier :=
     check_mem (ForcingPoset.one_mem _) hx
-  have hn (x : ZFSet.{u}) : IsName (b3SouslinTreePoset S hS hT).P (c x) :=
+  have hn (x : ZFSet.{u}) : IsName (souslinTreePoset S hS hT).P (c x) :=
     isName_check (ForcingPoset.one_mem_P _) _
-  have hv {H : Set ZFSet.{u}} (hH : IsGeneric (b3SouslinTreePoset S hS hT) H) (x : ZFSet.{u}) :
+  have hv {H : Set ZFSet.{u}} (hH : IsGeneric (souslinTreePoset S hS hT) H) (x : ZFSet.{u}) :
       val H (c x) = x := val_check hH.one_mem x
   have hd : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ ∃ A ∈ T, ∃ B ∈ T,
       IsFreeSequenceOn T (ρ 0) (ρ 1) (ρ 2) (ρ 3) A B) :=

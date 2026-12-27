@@ -37,16 +37,16 @@ are greater than `ℵ₁`. -/
 theorem exists_largeTowerNumber_tree_free :
     ∃ (V : CTM.{u}) (S : ZFSet.{u}) (hS : S ∈ V.carrier) (hT : IsBinarySouslinTreeIn V.carrier S),
       (largeTowerNumber false).Holds V.carrier ∧ ContinuumEqAleph2In V.carrier ∧
-      CoherentTree.MartinAxiomFor V.carrier (b3SouslinTreePoset S hS hT) ∧
-      ∀ b (hb : IsGeneric (b3SouslinTreePoset S hS hT) b),
+      CoherentTree.MartinAxiomFor V.carrier (souslinTreePoset S hS hT) ∧
+      ∀ b (hb : IsGeneric (souslinTreePoset S hS hT) b),
         (withoutTree false false true true true true false false).Holds (V.extend _ hb).carrier ∧
           ContinuumEqAleph2In (V.extend _ hb).carrier ∧
           SplittingFarHasFreeSequenceIn (V.extend _ hb).carrier := by
   obtain ⟨V, S, hS, hT, hco, hMA, hCH, hc, hp, hfree⟩ :=
     NamedOrder.exists_ctm_martinAxiomFor_free.{u}
-  have hMAs : b3MAaleph1SigmaCentred V.carrier := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hS hT))
-  have hSC := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
+  have hMAs : MartinAxiomAleph1SigmaCentredIn V.carrier := fun Q hQ ↦
+    hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hS hT))
+  have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
   have ht : ¬ TowerNumberEqAleph1In V.carrier := fun h ↦
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
@@ -59,7 +59,7 @@ theorem exists_largeTowerNumber_tree_free :
   obtain ⟨hL, h⟩ := holds_withoutTree_souslinTree (s := false) hS hT hc hp
     (iff_of_false Bool.false_ne_true
       (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht))
-    (b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs) hcov hb
+    (ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs) hcov hb
     (CoherentTree.not_existsBinarySouslinTreeIn V hS hT hco hMA hb)
   exact ⟨h, hL.continuumEqAleph2In hc, hfree b hb⟩
 

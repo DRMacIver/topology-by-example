@@ -90,7 +90,7 @@ short lemma from `thread_mem` and the discreteness of `Res Unit s` (`resTop` of 
 * Models 4, 6, 6b, 7a, 8, 12 satisfy MA(sigma-centred) (or full MA / PFA) with c = aleph2, so p = t = s = c = aleph2 (LEAN for the
   models' t > aleph1 / MA statements; t <= s <= c is ZFC). Model 7b: s = b = aleph2 = c (Mathias iteration of length omega2; from
   the model's specification "p < b, s"). In all seven, **s = c**, and Theorem 1 says nothing.
-* Model 10: c = aleph_{omega+1} (LEAN, `exists_ctm_model10_ma_aleph1_large_continuum`: aleph_omega <= c, MA(aleph1)) and s = aleph2
+* Model 10: c = aleph_{omega+1} (LEAN, `exists_ctm_ma_aleph1_large_continuum`: aleph_omega <= c, MA(aleph1)) and s = aleph2
   (argued in prose in `notes/forcing/topological-extremes.md`; the argument there: the iteration has aleph2 constant Cohen stages
   with empty dependencies; every real lies in a dependency-closed subiteration of size aleph1, which embeds completely; a Cohen real
   from a stage outside it splits the real. I read the argument and find it correct in outline; it is not in Lean). Hence

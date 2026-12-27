@@ -60,7 +60,7 @@ theorem ccc_preserves_powerContinuumGeAlephOmega (M : CTM.{u})
 theorem exists_ctm_two_gaps :
     ∃ N : CTM.{u}, Satisfies N.carrier (continuumAtSentence 7) ∧
       Satisfies N.carrier powerContinuumGeAlephOmegaSentence := by
-  obtain ⟨M, hCH, _, hp, _⟩ := exists_ctm_model5a_ch_large_power.{u}
+  obtain ⟨M, hCH, _, hp, _⟩ := exists_ctm_ch_large_powerContinuum.{u}
   let P := cohenPoset M.carrier (alephNatIn M.carrier 7) (alephNatIn_mem 7)
   have hc : HasCCC M.carrier P := cohenPoset_hasCCC (M := M.carrier) (alephNatIn_mem 7)
   obtain ⟨G, hG, _⟩ := exists_generic M P P.one_mem_P

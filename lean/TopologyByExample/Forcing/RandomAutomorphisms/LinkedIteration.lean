@@ -218,61 +218,13 @@ private theorem snoc (hβ : β ∈ aleph2In M.carrier) (hδ : B.Index δ) (hβδ
   have hil := B.index_lt hβ
   have hsub : insert β β ⊆ δ := fun x hx ↦ (ZFSet.mem_insert_iff.mp hx).elim (· ▸ hβδ)
     (B.subset_of_mem hδ hβδ ·)
-  have hsi : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have hrs := ((mem_fsDomain (B.index_mem hil)).mp hr).2.1
-  have hO := aleph1In_mem (M := M.carrier)
-  -- the condition with the single coordinate
-  have hone : ({ZFSet.pair β η} : ZFSet.{u}) ∈ fsDomain M.carrier (insert β β) := by
-    refine (mem_fsDomain (B.index_mem hi)).mpr ⟨singleton_mem (pair_mem (B.index_mem hil)
-      (TransitiveModel.trans hO hη)), fun z hz ↦ ?_, ⟨fun z hz ↦ ⟨β, η, ZFSet.mem_singleton.mp hz⟩,
-        fun x y z h h' ↦ ?_⟩, ?_⟩
-    · rw [ZFSet.mem_singleton.mp hz]
-      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert _ _, hη⟩
-    · exact (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp h)).2.trans
-        (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp h')).2.symm
-    · have : dom ({ZFSet.pair β η} : ZFSet.{u}) = {β} := by
-        ext x
-        simp only [mem_dom, ZFSet.mem_singleton, ZFSet.pair_inj]
-        exact ⟨fun ⟨_, h, _⟩ ↦ h, fun h ↦ ⟨η, h, rfl⟩⟩
-      rw [this, ← insert_empty_eq]
-      exact isFiniteIn_insert (B.index_mem hil) (empty_mem _) isFiniteIn_empty
-  have hun : r ∪ {ZFSet.pair β η} = insert (ZFSet.pair β η) r := by
-    ext z
-    simp only [ZFSet.mem_union, ZFSet.mem_singleton, ZFSet.mem_insert_iff, or_comm]
-  have hw : insert (ZFSet.pair β η) r ∈ fsDomain M.carrier (insert β β) := by
-    rw [← hun]
-    refine union_mem_domain hi (domain_mono hi hil hsi hr) hone fun γ ξ ξ' h h' ↦ ?_
-    obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp h')
-    exact (ZFSet.mem_irrefl _ (ZFSet.pair_mem_prod.mp (hrs h)).1).elim
-  refine ⟨domain_mono hδ hi hsub hw, ?_, fun p hp hd hrp hη' ↦ ?_⟩
-  · ext z
-    refine ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
-    · obtain ⟨hz, γ, hγ, ξ, rfl⟩ := mem_restrict.mp hz
-      rcases ZFSet.mem_insert_iff.mp hz with h | h
-      · exact (ZFSet.mem_irrefl _ ((ZFSet.pair_inj.mp h).1 ▸ hγ)).elim
-      · exact h
-    · obtain ⟨γ, hγ, ξ, -, rfl⟩ := ZFSet.mem_prod.mp (hrs hz)
-      exact mem_restrict.mpr ⟨ZFSet.mem_insert_of_mem _ hz, γ, hγ, ξ, rfl⟩
-  · have hpi : p ∈ fsDomain M.carrier (insert β β) :=
-      (mem_fsDomain_iff_dom_subset (B.index_mem hi) (B.index_mem hδ) hsub).mpr
-        ⟨hp, fun _ h ↦ hd _ h⟩
-    have hpr := restrict_mem_domain hi hil hsi hpi
-    by_cases hβp : β ∈ dom p
-    · obtain ⟨h1, h2⟩ := dom_apply hi hpi hβp
-      have hle := (lt_iff hil hr hpr).mp hrp
-      exact (lt_iff hi hw hpi).mpr (fsIter_succ_amalgamate hβ hpi hpi hβp hβp hr hη hle hle
-        fun hg ↦ ⟨hη' _ h2 hg, hη' _ h2 hg⟩).2.1
-    · have hpe : restrict p β = p := by
-        ext z
-        refine ⟨fun h ↦ (mem_restrict.mp h).1, fun hz ↦ ?_⟩
-        obtain ⟨γ, hγ, ξ, -, rfl⟩ := ZFSet.mem_prod.mp
-          (((mem_fsDomain (B.index_mem hi)).mp hpi).2.1 hz)
-        rcases ZFSet.mem_insert_iff.mp hγ with rfl | hγ
-        · exact (hβp (mem_dom.mpr ⟨ξ, hz⟩)).elim
-        · exact mem_restrict.mpr ⟨hz, γ, hγ, ξ, rfl⟩
-      rw [hpe] at hrp
-      exact (lt_of_subset hi hw (domain_mono hi hil hsi hr)
-        fun _ h ↦ ZFSet.mem_insert_of_mem _ h).trans hrp
+  obtain ⟨hw, hwr, hle⟩ := fsIter_insert_spec (book := B.f) hβ hr hη
+  refine ⟨domain_mono hδ hi hsub hw, hwr, fun p hp hd hrp hη' ↦ ?_⟩
+  have hpi : p ∈ fsDomain M.carrier (insert β β) :=
+    (mem_fsDomain_iff_dom_subset (B.index_mem hi) (B.index_mem hδ) hsub).mpr ⟨hp, fun _ h ↦ hd _ h⟩
+  have hpr := restrict_mem_domain hi hil (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hpi
+  exact (lt_iff hi hw hpi).mpr (hle p hpi ((lt_iff hil hr hpr).mp hrp) fun hg hβp ↦
+    hη' _ (dom_apply hi hpi hβp).2 hg)
 
 /-! ### Determined conditions -/
 
@@ -554,7 +506,7 @@ private theorem exists_coded {x i j A : ZFSet.{u}} (h : Avoid.Codes M.carrier x 
     (hii : ∀ β γ η, ZFSet.pair β η ∈ i → ZFSet.pair γ η ∈ i → β = γ)
     (hp : p ∈ fsDomain M.carrier α)
     (hd : ∀ β, β ∉ ζ → ∀ ξ, ZFSet.pair β ξ ∈ p → ∃ n ∈ ZFSet.omega.{u}, Dec B C β p n ξ) :
-    ∃ T ∈ b3FinSubsetsIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega),
+    ∃ T ∈ finSubsetsIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega),
       Coded B C ζ α i A T p := by
   let S : Set ZFSet.{u} := {β | β ∈ dom p ∧ β ∉ ζ}
   have hS : S.Finite := (dom_finite hδ hp).subset (Set.sep_subset _ _)
@@ -625,15 +577,15 @@ private theorem exists_codeSet (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In
   obtain ⟨x, j, A, hA⟩ := Avoid.exists_codes (N := M.carrier)
   have hw := omega_mem (M := M.carrier)
   have hww := prod_mem hw hw
-  have hFM := b3FinSubsetsIn_mem hww
+  have hFM := finSubsetsIn_mem hww
   obtain ⟨e, he, hef⟩ : IsCountableIn M.carrier
-      (b3FinSubsetsIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega)) :=
-    b3_hasInjectionIn_finSubsetsIn hww hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+      (finSubsetsIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega)) :=
+    hasInjectionIn_finSubsetsIn hww hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (isCountableIn_prod hw hw isCountableIn_omega isCountableIn_omega)
   have hcd := definable_coded (B := B) hC hCf (B.index_mem hζ) hα' hi hA.B_mem
   have hdom := fsDomain_mem (M := M.carrier) (B.index_mem hα')
   refine ⟨ZFSet.pairSep (fun n p ↦
-    ∃ T ∈ b3FinSubsetsIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega),
+    ∃ T ∈ finSubsetsIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega),
       ZFSet.pair T n ∈ e ∧ Coded B C ζ α i A T p) ZFSet.omega (fsDomain M.carrier α),
     pairSep_mem (by tvdef [hcd]) hw hdom, fun p hp ↦ ?_, fun n hn p hp q hq h1 h2 s hsd h3 h4 ↦ ?_⟩
   · obtain ⟨q, hq, hqp, hd⟩ := hN.exists_determined hζ hα' hs hp

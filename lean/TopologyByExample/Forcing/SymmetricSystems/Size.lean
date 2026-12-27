@@ -110,7 +110,7 @@ theorem symPoset_mem_heredCardLtIn (E : Sys V)
     obtain ⟨p, -, rfl⟩ := mem_conds.mp hz
     have hpV := trans E.conds_mem hz
     refine hered_of_countable hpV (fun c hc ↦ ?_) (isCountableIn_of_isFiniteIn hpV
-      ((mem_b3FinSubsetsIn E.elts_mem).mp (codes_mem_fin p)).2.2)
+      ((mem_finSubsetsIn E.elts_mem).mp (codes_mem_fin p)).2.2)
     obtain ⟨a, -, rfl⟩ := mem_codes.mp hc
     exact hered_pair a.isModel.mem_hered (hered_trans aleph1_mem_hered a.point_mem)
   have hW := (exists_extends E).choose_spec

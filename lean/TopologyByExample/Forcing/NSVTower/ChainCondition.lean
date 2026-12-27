@@ -186,11 +186,11 @@ theorem cohenPoset_one_isCountableIn {M : Set ZFSet.{u}} [TransitiveModel M] :
     isCountableIn_prod (TransitiveModel.prod_mem h1NatM TransitiveModel.omega_mem) h2M hDomCnt
       (isCountableIn_of_isFiniteIn h2M (isFiniteIn_zfNat 2))
   have hSub : poset.P ⊆
-      nsvFinSubsetsIn M (ZFSet.prod (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2)) :=
+      finSubsetsIn M (ZFSet.prod (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2)) :=
     fun p hp => by
       obtain ⟨hpM, hpS, hpFn, k, e, heM, heBij⟩ := (mem_finPartialFunsIn
         (TransitiveModel.prod_mem h1NatM TransitiveModel.omega_mem) h2M).mp hp
-      refine (mem_nsvFinSubsetsIn (TransitiveModel.prod_mem
+      refine (mem_finSubsetsIn (TransitiveModel.prod_mem
         (TransitiveModel.prod_mem h1NatM TransitiveModel.omega_mem) h2M)).mpr ⟨hpM, hpS, ?_⟩
       refine isFiniteIn_of_hasInjectionIn_zfNat (k := k) hpM ?_
       let g := ZFSet.sep (fun pair => ∃ pr ∈ p, ∃ j ∈ zfNat k,
@@ -230,9 +230,9 @@ theorem cohenPoset_one_isCountableIn {M : Set ZFSet.{u}} [TransitiveModel M] :
         rw [hpFn.2 x₁ y₁ y₂ h1p h2p]
   have hProdM : ZFSet.prod (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2) ∈ M :=
     TransitiveModel.prod_mem (TransitiveModel.prod_mem h1NatM TransitiveModel.omega_mem) h2M
-  exact isCountableIn_of_hasInjectionIn poset.P_mem (nsvFinSubsetsIn_mem hProdM)
+  exact isCountableIn_of_hasInjectionIn poset.P_mem (finSubsetsIn_mem hProdM)
     (hasInjectionIn_of_subset poset.P_mem hSub)
-    (isCountableIn_nsvFinSubsetsIn hProdM hProdCnt)
+    (isCountableIn_finSubsetsIn hProdM hProdCnt)
 
 /-- Given `pStar ∈ Add(ω, 1)` and `n ∈ ω` with `((0, n), 0) ∉ pStar`, there exists an extension
 `pExt ≤ pStar` in `Add(ω, 1)` containing `((0, n), 1)`. -/

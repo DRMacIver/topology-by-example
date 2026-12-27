@@ -227,7 +227,7 @@ All directories are under `lean/TopologyByExample/Forcing/`.
 
 1. *The poset.* For D : `CreatureQSet.Params M`, conditions = trees in `D.full` closed downwards, without end nodes, with `D.BigAt (lh t) n (nums (lab p t))` for all n beyond some level. Replace `Big` by its closure under supersets inside N_j (`MeasuredQSet.System` has no monotonicity in the set; `colour`, `remove` and `mono` pass to the closure). Model: `CreatureQSet/Poset.lean`.
 2. *Decision (Lemma 1).* From `CreatureQSet/Decide.lean`: `IsTree.exists_glue`, `IsTree.good_of_succs`, `IsCond.exists_bad`, `IsCond.good`, `IsCond.exists_decide`, with the clause `right` and the hypothesis `Valid` deleted. Bigness is `BigAt.colour`.
-3. *Codes.* Conditions as subsets of omega: `PartitionForcing/Different/{Code,Copy,Nice}.lean`, `isPicIn_code`, `niceSpec`, `supplies_niceSpec`.
+3. *Codes.* Conditions as subsets of omega: `PartitionForcing/Different/{Code,Copy,Nice}.lean`, `isPicIn_code`, `BoundedPoset.spec`, `BoundedPoset.supplies`.
 4. *Fusion.* `PartitionTight.Fusing` for Q0: copy `PartitionTight/WideOrder.lean` (`level`, `Fuses`, `exists_fuse`) and `IsCoded.fusing` from `PartitionTight/Wide.lean`; `fin` is item 2, `fuse` the limit of trees. This is the main new work. Then `preservesLines_of_fusing` and `Supplies (spec) (PreservesLines ..)` as in `supplies_wide_preservesLines`.
 5. *Proper and bounding:* as `widePoset_isProper`, `widePoset_exists_bounded`.
 6. *Souslin trees (Lemma 3):* `PartitionForcing/Souslin.lean`, `souslin_of_bounded`, from item 2.

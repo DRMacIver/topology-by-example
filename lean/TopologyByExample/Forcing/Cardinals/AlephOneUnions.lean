@@ -307,4 +307,19 @@ theorem hasInjectionIn_cardSuccIn_of_not_hasInjectionIn {a b : ZFSet.{u}}
   exact hasInjectionIn_trans (cardSuccIn_mem hb) hγM ha
     (hasInjectionIn_of_subset (cardSuccIn_mem hb) hSub) ⟨g, hgM, hgI⟩
 
+/-- Every uncountable set `a ∈ M` receives an injection from `ω₁^M` inside `M`. -/
+theorem hasInjectionIn_aleph1_of_not_isCountableIn {a : ZFSet.{u}} (ha : a ∈ M)
+    (hUnc : ¬ IsCountableIn M a) : HasInjectionIn M (aleph1In M) a := by
+  obtain ⟨θ, hθM, hθOrd, hBij⟩ := exists_hasBijectionIn_ordinal (M := M) ha
+  have hSub : aleph1In M ⊆ θ := by
+    rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In (M := M)) hθOrd with hlt | rfl | hgt
+    · exact fun ξ hξ => hθOrd.isTransitive _ hlt hξ
+    · exact fun _ h => h
+    · obtain ⟨b, hbM, hbBij⟩ := hasBijectionIn_symm hθM ha hBij
+      exact (hUnc (isCountableIn_of_hasInjectionIn ha hθM ⟨b, hbM, hbBij.1⟩
+        (isCountableIn_of_mem_aleph1In hgt))).elim
+  obtain ⟨f, hfM, hfBij⟩ := hBij
+  exact hasInjectionIn_trans aleph1In_mem hθM ha
+    (hasInjectionIn_of_subset aleph1In_mem hSub) ⟨f, hfM, hfBij.1⟩
+
 end TopologyByExample.Forcing

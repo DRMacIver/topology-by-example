@@ -49,7 +49,7 @@ theorem def_requirement (hv : D ∈ V) (he : E ∈ V) : Definable3 V (Requiremen
   have h1 : aleph1In V ∈ V := aleph1In_mem
   have hs : sections V ∈ V := sections_mem
   have ht := cntSubsetsIn_mem h1
-  have hu := b3FinSubsetsIn_mem hv
+  have hu := finSubsetsIn_mem hv
   unfold Requirement Positive Shut Big Miss
   zfdef
 
@@ -63,7 +63,7 @@ theorem next_set (h : BasicSpace V D) (hv : D ∈ V)
   obtain ⟨S, hs, hm, hd⟩ := decide hv hp
     (trans (cntSubsetsIn_mem h1) (apply_mem_codomain he ha))
   obtain ⟨U, hu, hx, W, hw, hy⟩ := h.shrink _ ha
-  have hw' : ({W} : ZFSet.{u}) ∈ b3FinSubsetsIn V D :=
+  have hw' : ({W} : ZFSet.{u}) ∈ finSubsetsIn V D :=
     (mem_finSubsetsIn_iff hv).mpr ⟨fun _ h ↦ (ZFSet.mem_singleton.mp h).symm ▸ hw, by simp⟩
   obtain ⟨K, hk, hks, ht⟩ := remove hv hs hw'
   have hu' (x) (h : x ∈ K) : Miss D U x :=

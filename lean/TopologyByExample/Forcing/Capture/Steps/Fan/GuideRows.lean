@@ -57,7 +57,6 @@ theorem rows (F : System V) (hm : m ∈ V) (hd : D ∈ V) :
   have hp := F.poset.P_mem
   refine GuideRows.exists (Q := F.poset) hd ?_ fun _ _ _ h ↦ h.1
   zfdef [F.definable_stem]
-  exact DefTerm.apply (.const hm) (.var 0)
 
 theorem cover (hm : Numbering V m) (hd : ZFSet.omega ⊆ D)
     (h : GuideRows D S fun d p ↦ p ∈ F.poset.P ∧ F.Stem p (apply m d)) :

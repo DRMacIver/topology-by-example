@@ -28,7 +28,7 @@ finite-colour poset passes the compatibility test. Coherence gives a finite
 set of deviations from the generic branch at each node. -/
 theorem chainTest : ChainTest := by
   intro N S hS hT G hg hm σ r f R d _ A ha hs hf hu
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let K := (N.extend P hg).carrier
   let B := ZFSet.sUnion (genericSet P G)
   have hB : B ∈ K := sUnion_mem (genericSet_mem_genericExtension _ hg.toIsFilter)
@@ -54,8 +54,8 @@ theorem chainTest : ChainTest := by
 restricted Martin's axiom. -/
 theorem in_extension (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) {G : Set Z}
-    (hg : IsGeneric (b3SouslinTreePoset S hS hT) G) (hm : Merging S)
-    (hma : MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT)) :
+    (hg : IsGeneric (souslinTreePoset S hS hT) G) (hm : Merging S)
+    (hma : MartinAxiomFor N.carrier (souslinTreePoset S hS hT)) :
     In (N.extend _ hg).carrier :=
   in_of_chainTest N hS hT chainTest hg hm hma
 

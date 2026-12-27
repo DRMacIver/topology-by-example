@@ -45,7 +45,7 @@ abbrev rls (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
 
 /-- The set of boxes. -/
 @[expose] def bxs (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) : ZFSet.{u} :=
-  b3FinSubsetsIn V (ZFSet.prod X (rls V))
+  finSubsetsIn V (ZFSet.prod X (rls V))
 
 /-- The point `x` belongs to the box `b`. -/
 @[expose] def InBox (V : Set ZFSet.{u}) [TransitiveModel V] (X x b : ZFSet.{u}) : Prop :=
@@ -80,7 +80,7 @@ structure MaxIdeal (V : Set ZFSet.{u}) [TransitiveModel V] (X τ φ J : ZFSet.{u
 
 theorem rls_mem : rls V ∈ V := powersetIn_mem omega_mem
 
-theorem bxs_mem (hX : X ∈ V) : bxs V X ∈ V := b3FinSubsetsIn_mem (prod_mem hX rls_mem)
+theorem bxs_mem (hX : X ∈ V) : bxs V X ∈ V := finSubsetsIn_mem (prod_mem hX rls_mem)
 
 theorem mem_bxs (hX : X ∈ V) : b ∈ bxs V X ↔
     b ⊆ ZFSet.prod X (rls V) ∧ {x | x ∈ b}.Finite := mem_finSubsetsIn_iff (prod_mem hX rls_mem)
@@ -177,14 +177,14 @@ of `x`. -/
 
 /-- The finite sets of pairs `(ξ, k)` with `ξ ∈ u`. -/
 abbrev gds (V : Set ZFSet.{u}) [TransitiveModel V] (u : ZFSet.{u}) : ZFSet.{u} :=
-  b3FinSubsetsIn V (ZFSet.prod u ZFSet.omega)
+  finSubsetsIn V (ZFSet.prod u ZFSet.omega)
 
 theorem mem_gds (hu : u ∈ V) : g ∈ gds V u ↔
     g ⊆ ZFSet.prod u ZFSet.omega ∧ {x | x ∈ g}.Finite :=
   mem_finSubsetsIn_iff (prod_mem hu omega_mem)
 
 theorem gds_countable (hu : u ∈ V) (huc : IsCountableIn V u) : IsCountableIn V (gds V u) :=
-  b3_hasInjectionIn_finSubsetsIn (prod_mem hu omega_mem) omega_mem (isCardinalIn_alephNatIn 0)
+  hasInjectionIn_finSubsetsIn (prod_mem hu omega_mem) omega_mem (isCardinalIn_alephNatIn 0)
     (fun _ h ↦ h) (isCountableIn_prod hu omega_mem huc isCountableIn_omega)
 
 theorem NearG.mono (h : NearG X x g y) {g' : ZFSet.{u}} (hs : g' ⊆ g) : NearG X x g' y :=
@@ -452,7 +452,7 @@ private theorem exists_good_box (hO : O ∈ fms V X) (hu : u ∈ V) (huX : u ⊆
   have hOb := ((mem_fms hX).mp hO).2.1
   have hJ := I.mem
   have hin := definable_inBox hX
-  have hgV : gds V u ∈ V := b3FinSubsetsIn_mem (prod_mem hu hω)
+  have hgV : gds V u ∈ V := finSubsetsIn_mem (prod_mem hu hω)
   obtain ⟨c, hc, hcf, hcv⟩ := exists_selector_of_definable (I := gds V u) (B := J)
     (P := fun g S ↦ ∃ y ∈ pts V X τ, NearG X z g y ∧ ∀ b ∈ O, InBox V X y b → b ∈ S) hgV hJ
     (by unfold NearG NearAt; zfdef [hin]) fun g hg ↦ by

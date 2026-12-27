@@ -267,9 +267,9 @@ theorem exists_root {A J : ZFSet.{u}} (hA : A ∈ N) (hJ : J ∈ N) (hJW : J ⊆
   have hWo := isOrdinal_aleph1In (M := N)
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hwW := prod_mem hw hW
-  let E := b3FinSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N))
-  have hEN : E ∈ N := b3FinSubsetsIn_mem hwW
-  have hE : IsFins (ZFSet.prod ZFSet.omega (aleph1In N)) E := isFins_b3FinSubsetsIn hwW
+  let E := finSubsetsIn N (ZFSet.prod ZFSet.omega (aleph1In N))
+  have hEN : E ∈ N := finSubsetsIn_mem hwW
+  have hE : IsFins (ZFSet.prod ZFSet.omega (aleph1In N)) E := isFins_finSubsetsIn hwW
   -- the size of the rows can be fixed
   let R (n ζ : ZFSet.{u}) := ∃ y ∈ Φ, (∀ x ∈ aleph1In N, ZFSet.pair ζ x ∈ A → x ∈ y) ∧ Fits E n y
   have hR : Definable2 N R := by

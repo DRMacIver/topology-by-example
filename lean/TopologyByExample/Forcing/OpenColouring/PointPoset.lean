@@ -80,7 +80,7 @@ theorem exists_thinOver_poset_of_ch (hCH : CHIn M) {X eX B : ZFSet.{u}} (hXM : X
     (heXInj : IsInjection X (aleph1In M) eX) (hBM : B ∈ M) (hBSymm : OCABasisSymm B)
     (hNot : ¬ OCASigmaK1HomIn M X B) :
     ∃ Q : ForcingPoset M, ThinOver X Q ∧
-      Q.P ⊆ nsvFinSubsetsIn M X ∧
+      Q.P ⊆ finSubsetsIn M X ∧
       (∀ q ∈ Q.P, ∀ x ∈ q, ∀ y ∈ q, x ≠ y → OCAOpenPair B x y) ∧
       (∀ q₁ ∈ Q.P, ∀ q₂ ∈ Q.P, Q.Le q₁ q₂ ↔ q₂ ⊆ q₁) ∧
       ∀ γ ∈ aleph1In M, ∀ p ∈ Q.P, ∃ q ∈ Q.P, Q.Le q p ∧
@@ -94,28 +94,28 @@ theorem exists_thinOver_poset_of_ch (hCH : CHIn M) {X eX B : ZFSet.{u}} (hXM : X
   have hyv {a x : ZFSet.{u}} (h : ZFSet.pair a x ∈ y) : a ∈ aleph1In M ∧ x = apply y a :=
     ⟨(ZFSet.pair_mem_prod.mp (hyi.1.1 h)).1, (apply_eq_of_mem (isFunction_of_isFunc hyi.1) h).symm⟩
   -- the images of the conditions
-  have hF := nsvFinSubsetsIn_mem hXM
+  have hF := finSubsetsIn_mem hXM
   have hd {K : Set ZFSet.{u}} [TransitiveModel K] (hXK : X ∈ K) (hyK : y ∈ K) :
       Definable2 K (Img X y) := by
     unfold Img
     zfdef
-  have hI (F₀) (h : F₀ ∈ Q.P) : ∃ F ∈ nsvFinSubsetsIn M X, Img X y F₀ F := by
+  have hI (F₀) (h : F₀ ∈ Q.P) : ∃ F ∈ finSubsetsIn M X, Img X y F₀ F := by
     have hFM : ZFSet.sep (fun x ↦ ∃ a ∈ F₀, ZFSet.pair a x ∈ y) X ∈ M := by
       have h' := trans Q.P_mem h
       exact sep_mem_of_definable (by zfdef) hXM
-    refine ⟨_, (mem_nsvFinSubsetsIn hXM).mpr
+    refine ⟨_, (mem_finSubsetsIn hXM).mpr
       ⟨hFM, ZFSet.sep_subset, CohenSymmetry.finite_in hFM ?_⟩, ZFSet.sep_subset,
         fun x hx ↦ ZFSet.mem_sep.trans (and_iff_right hx)⟩
     refine (((hQ.mem_iff _).mp h).2.2.1.image (apply y)).subset fun x hx ↦ ?_
     obtain ⟨-, a, ha, hax⟩ := ZFSet.mem_sep.mp hx
     exact ⟨a, ha, (hyv hax).2.symm⟩
-  let P := ZFSet.sep (fun F ↦ ∃ F₀ ∈ Q.P, Img X y F₀ F) (nsvFinSubsetsIn M X)
+  let P := ZFSet.sep (fun F ↦ ∃ F₀ ∈ Q.P, Img X y F₀ F) (finSubsetsIn M X)
   have hP : P ∈ M := by
     have h' := Q.P_mem
     exact sep_mem_of_definable (by zfdef [hd hXM hy]) hF
   have hsub {F₀ F F₀' F' : ZFSet.{u}} (h₀ : F₀ ∈ Q.P) (h₀' : F₀' ∈ Q.P) (h : Img X y F₀ F)
       (h' : Img X y F₀' F') := h.subset_iff hyi (hQs h₀) (hQs h₀') h'
-  have hPm {F : ZFSet.{u}} : F ∈ P ↔ F ∈ nsvFinSubsetsIn M X ∧ ∃ F₀ ∈ Q.P, Img X y F₀ F :=
+  have hPm {F : ZFSet.{u}} : F ∈ P ↔ F ∈ finSubsetsIn M X ∧ ∃ F₀ ∈ Q.P, Img X y F₀ F :=
     ZFSet.mem_sep
   have hIP {F₀ : ZFSet.{u}} (h : F₀ ∈ Q.P) : ∃ F ∈ P, Img X y F₀ F :=
     let ⟨F, hF, h'⟩ := hI F₀ h

@@ -185,13 +185,13 @@ theorem strikes_iff (hi : IsIndexing O e) {W γ : ZFSet.{u}} (hW : W ⊆ O) (hγ
 /-- Some condition with first coordinate `t` forces the elements of finite sets into the set with
 table `Y`, so that `K` works. -/
 private def Good (N : Set ZFSet.{u}) [TransitiveModel N] (e h F Y t K : ZFSet.{u}) : Prop :=
-  ∀ β ∈ aleph1In N, ∃ T ∈ b3FinSubsetsIn N (aleph1In N),
+  ∀ β ∈ aleph1In N, ∃ T ∈ finSubsetsIn N (aleph1In N),
     (∀ γ ∈ T, ∃ φ ∈ F, ZFSet.pair (ZFSet.pair t φ) γ ∈ Y) ∧ CovIn N (aleph1In N) e h K T β
 
 private theorem definable_good (he : e ∈ N) (hh : h ∈ N) (hF : F ∈ N) (hY : Y ∈ N) :
     Definable2 N (Good N e h F Y) := by
   have hO := aleph1In_mem (M := N)
-  have hFin := b3FinSubsetsIn_mem hO
+  have hFin := finSubsetsIn_mem hO
   have hc := definable_covIn he hh
   unfold Good
   tvdef [hc]
@@ -284,7 +284,7 @@ theorem IsGenExt.laver_stationaryCoveringIn
   intro S hS hSs
   have hO := aleph1In_mem (M := N)
   have hw := omega_mem (M := N)
-  have hFin := b3FinSubsetsIn_mem hO
+  have hFin := finSubsetsIn_mem hO
   have hFN := hF.mem
   have hFS := FS_mem (N := N)
   have h1 := hX.aleph1_eq
@@ -294,10 +294,10 @@ theorem IsGenExt.laver_stationaryCoveringIn
   have hgood := definable_good he hh hFN hY
   -- finite sets which work at the finite sequences where this is possible
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (I := FS)
-    (B := b3FinSubsetsIn N (aleph1In N)) (P := fun t K ↦
-      (∃ L ∈ b3FinSubsetsIn N (aleph1In N), Good N e h F Y t L) → Good N e h F Y t K) hFS hFin
+    (B := finSubsetsIn N (aleph1In N)) (P := fun t K ↦
+      (∃ L ∈ finSubsetsIn N (aleph1In N), Good N e h F Y t L) → Good N e h F Y t K) hFS hFin
     (by tvdef [hgood]) fun t _ ↦ by
-      by_cases h : ∃ L ∈ b3FinSubsetsIn N (aleph1In N), Good N e h F Y t L
+      by_cases h : ∃ L ∈ finSubsetsIn N (aleph1In N), Good N e h F Y t L
       · obtain ⟨L, hL, h2⟩ := h
         exact ⟨L, hL, fun _ ↦ h2⟩
       · obtain ⟨L, hL, -⟩ := exists_fin hO (Set.finite_empty (α := ZFSet.{u})) fun _ h ↦ h.elim
@@ -320,7 +320,7 @@ theorem IsGenExt.laver_stationaryCoveringIn
     · rintro rfl
       exact ⟨ZFSet.pair_mem_prod.mpr ⟨hr, hk⟩, snoc_mem_finSeqs hr hk, r, hr, k, hk, rfl, rfl⟩
   -- the values to be avoided
-  let φs := ZFSet.pairSep (fun r k ↦ ∃ t ∈ FS.{u}, t ⊆ r ∧ ∃ K ∈ b3FinSubsetsIn N (aleph1In N),
+  let φs := ZFSet.pairSep (fun r k ↦ ∃ t ∈ FS.{u}, t ⊆ r ∧ ∃ K ∈ finSubsetsIn N (aleph1In N),
     ZFSet.pair t K ∈ f ∧ Good N e h F Y r K ∧ ∃ v ∈ FS.{u}, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧
       ¬ Good N e h F Y v K) FS ZFSet.omega
   have hφsN : φs ∈ N := pairSep_mem (by tvdef [hgood]) hFS hw
@@ -420,7 +420,7 @@ theorem IsGenExt.laver_stationaryCoveringIn
     exact h3 hal.1 hal.2.2
   have hcv := definable_covIn he hh
   refine ⟨apply f t₂, h1.symm ▸ fin_up hN hO hK, (works_iff (h1.symm ▸ hi)).mp
-    (hX.works_of_dense hi (Φ := fun q β ↦ ∃ T ∈ b3FinSubsetsIn N (aleph1In N),
+    (hX.works_of_dense hi (Φ := fun q β ↦ ∃ T ∈ finSubsetsIn N (aleph1In N),
       (∀ γ ∈ T, ZFSet.pair q γ ∈ Y) ∧ CovIn N (aleph1In N) e h (apply f t₂) T β)
       (by tvdef [hcv]) hp₂ (fun β hβ q hq hqp ↦ ?_) fun β hβ q hq ⟨T, hTf, h3, h4⟩ ↦
         ⟨T, hTf, fun γ hγ ↦ (hT.mem_iff γ (fin_subset hO hTf hγ)).mpr ⟨q, hq, h3 γ hγ⟩,

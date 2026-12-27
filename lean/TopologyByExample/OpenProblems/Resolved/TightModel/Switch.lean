@@ -88,7 +88,7 @@ theorem coincide (hd : d ∈ B.T) (hs : s ∈ B.T) (hv : v ∈ B.T) (hw : w ∈ 
     ((B.shift_dom hw hd hwd).trans (B.shift_dom hv hd hvd).symm)
 
 /-- A rejected long label is rejected on every reading through it. -/
-theorem reject_at (hu : u ∈ b3FinSubsetsIn V B.T) (hv : v ∈ u) (hd : d ∈ B.T)
+theorem reject_at (hu : u ∈ finSubsetsIn V B.T) (hv : v ∈ u) (hd : d ∈ B.T)
     (hs : s ∈ B.T) (h : Fits u s) (hle : dom s ⊆ dom d) (hsv : s ⊆ replacePrefix v d)
     (hx : ZFSet.pair s i ∈ B.mask (B.targets u d) e) :
     i ∈ e ∨ ZFSet.pair (replacePrefix v d) i ∉ B.A := by

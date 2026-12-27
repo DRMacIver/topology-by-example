@@ -34,18 +34,18 @@ them free, if the relation has countable sets of predecessors and countable boun
 forcing with `S`. -/
 theorem exists_colouring (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S)
-    (hMA : MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT)) {X D : ZFSet.{u}}
+    (hMA : MartinAxiomFor N.carrier (souslinTreePoset S hS hT)) {X D : ZFSet.{u}}
     (hX : X ∈ N.carrier) (hD : D ∈ N.carrier)
     (hXi : HasInjectionIn N.carrier X (aleph1In N.carrier)) (hirr : ∀ x, ZFSet.pair x x ∉ D)
-    (hthin : ∀ b : Set ZFSet.{u}, ∀ hb : IsGeneric (b3SouslinTreePoset S hS hT) b,
+    (hthin : ∀ b : Set ZFSet.{u}, ∀ hb : IsGeneric (souslinTreePoset S hS hT) b,
       BoundedThin (N.extend _ hb).carrier X D) :
     ∃ c ∈ N.carrier, (∀ x ∈ X, ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ c) ∧
       ∀ x ∈ X, ∀ y ∈ X, ∀ n ∈ ZFSet.omega, ZFSet.pair x n ∈ c → ZFSet.pair y n ∈ c →
         ZFSet.pair x y ∉ D := by
   have h1 := aleph1In_mem (M := N.carrier)
   let Q := colourPoset N.carrier X D hX hD
-  have hprod : HasCCC N.carrier (b3ProdPoset Q (b3SouslinTreePoset S hS hT)) :=
-    prod_hasCCC_of_thinIn (b3SouslinTreePoset_hasCCC S hS hT) fun H hH ↦
+  have hprod : HasCCC N.carrier (prodPoset Q (souslinTreePoset S hS hT)) :=
+    prod_hasCCC_of_thinIn (souslinTreePoset_hasCCC S hS hT) fun H hH ↦
       (hthin H hH).thinIn (subset_genericExtension _ hH.one_mem)
   -- the dense sets of conditions which colour a given element
   let F := ZFSet.sep (fun A ↦ ∃ x ∈ X, (∀ p ∈ A, p ∈ Q.P ∧ ∃ n ∈ ZFSet.omega, ZFSet.pair x n ∈ p) ∧

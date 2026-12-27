@@ -39,19 +39,19 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {A A' C D P R R' : ZFSet.{u}}
 the two sets are pairwise far in one of the relations. -/
 noncomputable def joinRel (V : Set ZFSet.{u}) [TransitiveModel V] (R R' : ZFSet.{u}) :
     ZFSet.{u} :=
-  ZFSet.pairSep (fun A C ↦ ∃ P ∈ b3FinSubsetsIn V (reals V),
+  ZFSet.pairSep (fun A C ↦ ∃ P ∈ finSubsetsIn V (reals V),
     (∀ n ∈ ZFSet.omega, ∃ p ∈ P, n ∈ p) ∧
       ∀ p ∈ P, ∀ q ∈ P, Far R (p ∩ A) (q ∩ C) ∨ Far R' (p ∩ A) (q ∩ C)) (reals V) (reals V)
 
 theorem joinRel_mem (hR : R ∈ V) (hR' : R' ∈ V) : joinRel V R R' ∈ V := by
   have h1 := reals_mem (V := V)
-  have h2 := b3FinSubsetsIn_mem h1
+  have h2 := finSubsetsIn_mem h1
   refine pairSep_mem ?_ h1 h1
   unfold Far
   zfdef [definable_inter] <;> exact fun _ h _ h' ↦ inter_mem h h'
 
 theorem far_join : Far (joinRel V R R') A C ↔ A ∈ reals V ∧ C ∈ reals V ∧
-    ∃ P ∈ b3FinSubsetsIn V (reals V), (∀ n ∈ ZFSet.omega, ∃ p ∈ P, n ∈ p) ∧
+    ∃ P ∈ finSubsetsIn V (reals V), (∀ n ∈ ZFSet.omega, ∃ p ∈ P, n ∈ p) ∧
       ∀ p ∈ P, ∀ q ∈ P, Far R (p ∩ A) (q ∩ C) ∨ Far R' (p ∩ A) (q ∩ C) := by
   unfold Far joinRel
   exact TreePoset.pair_mem_sep
@@ -100,7 +100,7 @@ theorem join_induct {Q : ZFSet.{u} → ZFSet.{u} → Prop}
   obtain ⟨hA, hC, P, hP, hc, h⟩ := far_join.mp h
   have hr := reals_mem (V := V)
   have hPf := CccPrecaliber.finite_of_mem_fin hr hP
-  have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_b3FinSubsetsIn hr).mp hP).2.1 hp
+  have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_finSubsetsIn hr).mp hP).2.1 hp
   have hne : Set.Nonempty {p | p ∈ P} := let ⟨p, hp, _⟩ := hc ∅ ZFSet.omega_zero; ⟨p, hp⟩
   refine cover_induct (Q := (Q · C)) (fun A hA A' hA' ↦ hm A hA A' hA' C hC)
     (fun A hA A' hA' ↦ hu A hA A' hA' C hC) hPf hne (fun p hp ↦ hPr hp) A hA
@@ -136,7 +136,7 @@ include S S'
 
 private theorem join_symm (h : Far (joinRel V R R') A C) : Far (joinRel V R R') C A := by
   obtain ⟨hA, hC, P, hP, hc, h⟩ := far_join.mp h
-  have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_b3FinSubsetsIn reals_mem).mp hP).2.1 hp
+  have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_finSubsetsIn reals_mem).mp hP).2.1 hp
   exact far_join.mpr ⟨hC, hA, P, hP, hc, fun p hp q hq ↦ (h q hq p hp).imp
     (S.symm (inter_reals (hPr hq) hA) (inter_reals (hPr hp) hC))
     (S'.symm (inter_reals (hPr hq) hA) (inter_reals (hPr hp) hC))⟩
@@ -150,7 +150,7 @@ private theorem far_sub {F F' : ZFSet.{u}} (hA : A ∈ reals V) (hA' : A' ∈ re
 private theorem join_mono (hA : A ∈ reals V) (hs : A ⊆ A') (h : Far (joinRel V R R') A' C) :
     Far (joinRel V R R') A C := by
   obtain ⟨hA', hC, P, hP, hc, h⟩ := far_join.mp h
-  have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_b3FinSubsetsIn reals_mem).mp hP).2.1 hp
+  have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_finSubsetsIn reals_mem).mp hP).2.1 hp
   exact far_join.mpr ⟨hA, hC, P, hP, hc, fun p hp q hq ↦
     have hq' := inter_reals (hPr hq) hC
     far_sub S S' (inter_reals (hPr hp) hA) (inter_reals (hPr hp) hA') hq' hq'
@@ -161,8 +161,8 @@ private theorem join_union (h : Far (joinRel V R R') A C) (h' : Far (joinRel V R
   obtain ⟨hA, hC, P, hP, hc, h⟩ := far_join.mp h
   obtain ⟨hA', -, P', hP', hc', h'⟩ := far_join.mp h'
   have hr := reals_mem (V := V)
-  have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_b3FinSubsetsIn hr).mp hP).2.1 hp
-  have hPr' {p} (hp : p ∈ P') : p ∈ reals V := ((mem_b3FinSubsetsIn hr).mp hP').2.1 hp
+  have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_finSubsetsIn hr).mp hP).2.1 hp
+  have hPr' {p} (hp : p ∈ P') : p ∈ reals V := ((mem_finSubsetsIn hr).mp hP').2.1 hp
   have hu := union_reals hA hA'
   have hE {e} (he : e ∈ ({A, co A} : Set ZFSet.{u})) : e ∈ reals V := by
     rcases he with rfl | rfl
@@ -207,7 +207,7 @@ theorem _root_.TopologyByExample.Forcing.FarRelationRows.FarRel.join :
     fun A hA C hC h n hn hn' ↦ ?_, fun A hA A' _ C _ hs h ↦ join_mono S S' hA hs h,
     fun A _ A' _ C _ D _ hD h h' ↦ hD ▸ join_union S S' h h', fun A hA C hC h ↦ ?_⟩
   · obtain ⟨-, -, P, hP, hc, h⟩ := far_join.mp h
-    have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_b3FinSubsetsIn reals_mem).mp hP).2.1 hp
+    have hPr {p} (hp : p ∈ P) : p ∈ reals V := ((mem_finSubsetsIn reals_mem).mp hP).2.1 hp
     obtain ⟨p, hp, hnp⟩ := hc n (sub_omega hA hn)
     have h1 := ZFSet.mem_inter.mpr ⟨hnp, hn⟩
     have h2 := ZFSet.mem_inter.mpr ⟨hnp, hn'⟩

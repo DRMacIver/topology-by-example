@@ -24,10 +24,10 @@ universe u
 namespace TopologyByExample.Forcing
 
 /-- The set of finite subsets of `S ∈ M` is the same in `M` and in a larger model. -/
-theorem nsvFinSubsetsIn_eq_of_subset {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
-    (hMN : M ⊆ N) {S : ZFSet.{u}} (hS : S ∈ M) : nsvFinSubsetsIn N S = nsvFinSubsetsIn M S := by
+theorem finSubsetsIn_eq_of_subset {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
+    (hMN : M ⊆ N) {S : ZFSet.{u}} (hS : S ∈ M) : finSubsetsIn N S = finSubsetsIn M S := by
   ext q
-  rw [mem_nsvFinSubsetsIn (hMN hS), mem_nsvFinSubsetsIn hS]
+  rw [mem_finSubsetsIn (hMN hS), mem_finSubsetsIn hS]
   refine ⟨fun ⟨_, hq, hf⟩ ↦ ?_, fun ⟨h, hq, n, f, hf, h'⟩ ↦ ⟨hMN h, hq, n, f, hMN hf, h'⟩⟩
   obtain ⟨a, ha, haf, he⟩ := CohenSymmetry.realise_finite (CohenSymmetry.finite_out hf)
     fun _ hx ↦ TransitiveModel.trans hS (hq hx)

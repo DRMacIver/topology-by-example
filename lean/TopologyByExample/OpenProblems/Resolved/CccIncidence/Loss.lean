@@ -38,8 +38,8 @@ variable (T : Ladder V) {i j x y a b t u v α β γ δ e f p q z r : ZFSet.{u}}
 /-- At earlier stages one can omit finitely many points to satisfy a prescribed
 later ban on the same coordinates. -/
 theorem loss (hu : u ∈ T.supports) (ha : α ∈ aleph1In V) (hb : β ∈ aleph1In V)
-    (hab : α ∈ β) (he : e ∈ b3FinSubsetsIn V (aleph1In V)) :
-    ∃ f ∈ b3FinSubsetsIn V α, T.ban u β e ⊆ T.ban u α f := by
+    (hab : α ∈ β) (he : e ∈ finSubsetsIn V (aleph1In V)) :
+    ∃ f ∈ finSubsetsIn V α, T.ban u β e ⊆ T.ban u α f := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff T.labels).mp hu
   let s (i : ZFSet.{u}) := {x | x ∈ aleph1In V ∧ T.Has i α x ∧ ¬ T.Has i β x}
   have hfin := hf.biUnion (t := s) (fun i hi ↦ T.inc i (hs hi) α ha β hb hab)

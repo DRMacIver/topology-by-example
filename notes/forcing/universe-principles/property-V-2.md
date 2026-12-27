@@ -17,7 +17,7 @@ In the Q rows (and the plain rows) 2^aleph1 = c: for Q rows because a Q-set of s
 
 ### 1.2 V => t = aleph1
 V implies 2^t = c (Lean `two_pow_towerNumber`). Thus V together with t > aleph1 needs 2^aleph2 = c and c >= aleph3. Of the three rows with t > aleph1, only the row of MA(aleph1) (Co) has a candidate model: model 10
-(`exists_ctm_model10_ma_aleph1_large_continuum`, `Forcing/Examples/LargeMAModel.lean`, read): a finite-support iteration of length lambda = aleph_{omega+1} over L of ccc posets of size aleph1, with MA(aleph1), c = lambda, and s = aleph2 (`exists_ctm_model10_splitting`). There t = s = aleph2, and
+(`exists_ctm_ma_aleph1_large_continuum`, `Forcing/Examples/LargeMAModel.lean`, read): a finite-support iteration of length lambda = aleph_{omega+1} over L of ccc posets of size aleph1, with MA(aleph1), c = lambda, and s = aleph2 (`exists_ctm_martin_splitting_profile`). There t = s = aleph2, and
 2^aleph2 = lambda^aleph2 = lambda = c (GCH in L, lambda regular and greater than aleph2). So neither V nor not V follows from the known rules there.
 **Literature.** Corral, Dow and Szeptycki (arXiv 2507.14973; read: introduction and section 5) state that Martin's axiom gives a large separable sequentially compact space (via 2^p > c; with full MA, p = c), and ask (Question 4) whether MA or PFA implies that all powers of separable sequentially compact spaces are countably compact. They do not discuss MA(aleph1) with p < c. So for the model-10 row I know of no published answer, from a short search only.
 
@@ -147,7 +147,7 @@ Its maximal branches would give the points of a large Stone space. But a branch 
 I could not show that more than c branches survive. And sequential compactness fails for the algebra of all nodes, since each node is split by its successors. Unfinished.
 
 ### 1.11 V => t = aleph1 
-The only candidate row is that of model 10 (1.2). There t = p = s = aleph2 (MA(aleph1) and `exists_ctm_model10_splitting`), c = lambda = aleph_{omega+1}, and 2^{<c} = c. For n finite, 2^{aleph_n} = lambda^{aleph_n} = lambda.
+The only candidate row is that of model 10 (1.2). There t = p = s = aleph2 (MA(aleph1) and `exists_ctm_martin_splitting_profile`), c = lambda = aleph_{omega+1}, and 2^{<c} = c. For n finite, 2^{aleph_n} = lambda^{aleph_n} = lambda.
 For 2^{aleph_omega}: in L, lambda^{aleph_omega} = 2^{aleph_omega} = lambda, and a ccc poset of size lambda gives (lambda^{aleph_omega})^L = lambda. PROVED HERE, from GCH in L.
 **Side "t > aleph1 refutes V", in model 10.** The known constructions need a kappa <= t (Corollary 1.2 of compact-convergence-2.md) or kappa = p (Corral-Dow-Szeptycki, Theorem 4.10, read) with 2^kappa > c. Here kappa <= aleph2 and 2^aleph2 = c.
 The intermediate models L[G_a] do not help either: in them t <= aleph2 and 2^aleph2 <= lambda. The other invariants that may be large (cov(M) = d = lambda, from Cohen reals added cofinally; I did not check b or non(M)) are large in the Cohen model too, where V holds (compact-convergence.md 3.3). No construction found.

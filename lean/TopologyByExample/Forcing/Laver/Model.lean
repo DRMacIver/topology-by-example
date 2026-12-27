@@ -40,7 +40,7 @@ theorem laverIter_aleph2_injects_powerset_omega (M : CTM.{u}) (hCH : CHIn M.carr
 
 /-- A countable transitive model of ZFC in which the continuum, the bounding number and `2^ℵ₁` are
 `ℵ₂` and `2^𝔠` is below `ℵ_ω`. -/
-theorem exists_ctm_model11_laver :
+theorem exists_ctm_laver :
     ∃ N : CTM.{u},
       ContinuumEqAleph2In N.carrier ∧
       PowerAleph1EqContinuumIn N.carrier ∧

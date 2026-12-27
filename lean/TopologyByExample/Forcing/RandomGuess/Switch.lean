@@ -27,7 +27,6 @@ universe u
 namespace TopologyByExample.Forcing.RandomGuess
 
 open TransitiveModel PPointLimit PartitionTight
-open BoundedQSet (onePoset onePoset_le)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {T : TestSystem.{u}}
   {θ N I A W D C g p x Z : ZFSet.{u}}
@@ -53,32 +52,32 @@ theorem restrict_empty (r : ZFSet.{u}) : restrict r ∅ = ∅ := by
   exact ZFSet.notMem_empty a ha
 
 /-- The poset with one condition as a first stage. -/
-theorem proj_one : Proj (onePoset V) Q ∅ where
+theorem proj_one : Proj (pointPoset V) Q ∅ where
   res _ := by
     rw [restrict_empty]
     exact ZFSet.mem_singleton.mpr rfl
   mono _ := by
     rw [restrict_empty, restrict_empty]
-    exact onePoset_le.mpr ⟨rfl, rfl⟩
+    exact ForcingPoset.onePoint_le.mpr ⟨rfl, rfl⟩
   meet {r s} hr hs := by
     rw [restrict_empty] at hs
-    obtain ⟨rfl, -⟩ := onePoset_le.mp hs
+    obtain ⟨rfl, -⟩ := ForcingPoset.onePoint_le.mp hs
     exact ⟨r, .refl hr, restrict_empty r, fun x hx _ ↦ hx⟩
   top {s} hs := by
     rw [restrict_empty]
-    exact onePoset_le.mpr ⟨ZFSet.mem_singleton.mp hs, rfl⟩
+    exact ForcingPoset.onePoint_le.mpr ⟨ZFSet.mem_singleton.mp hs, rfl⟩
 
 private theorem pair_mem_one {y : ZFSet.{u}} :
     ZFSet.pair ∅ y ∈ ZFSet.prod ({∅} : ZFSet.{u}) g ↔ y ∈ g :=
   ZFSet.pair_mem_prod.trans (and_iff_right (ZFSet.mem_singleton.mpr rfl))
 
 /-- Functions are tables for the poset with one condition. -/
-theorem Values.table (h : Values A W g) : Table (onePoset V) grid A W (ZFSet.prod {∅} g) where
+theorem Values.table (h : Values A W g) : Table (pointPoset V) grid A W (ZFSet.prod {∅} g) where
   sub z hz := by
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, h.func.1 hb⟩
   down {q r y} hle hr := by
-    obtain ⟨rfl, rfl⟩ := onePoset_le.mp hle
+    obtain ⟨rfl, rfl⟩ := ForcingPoset.onePoint_le.mp hle
     exact hr
   unique {q y a b} h1 h2 := (isFunction_of_isFunc h.func).2 _ _ _
     (ZFSet.pair_mem_prod.mp h1).2 (ZFSet.pair_mem_prod.mp h2).2
@@ -87,10 +86,10 @@ theorem Values.table (h : Values A W g) : Table (onePoset V) grid A W (ZFSet.pro
     pair_apply_mem (isFunction_of_isFunc h.func) ((dom_eq_of_isFunc h.func).symm ▸ hy)⟩⟩
 
 /-- Tables for the poset with one condition are functions. -/
-theorem exists_values {E : ZFSet.{u}} (h : Table (onePoset V) grid A W E) :
+theorem exists_values {E : ZFSet.{u}} (h : Table (pointPoset V) grid A W E) :
     E = ZFSet.prod {∅} (ZFSet.sep (fun y ↦ ZFSet.pair ∅ y ∈ E) (ZFSet.prod grid A)) ∧
       Values A W (ZFSet.sep (fun y ↦ ZFSet.pair ∅ y ∈ E) (ZFSet.prod grid A)) := by
-  have h0 : (∅ : ZFSet.{u}) ∈ (onePoset V).P := ZFSet.mem_singleton.mpr rfl
+  have h0 : (∅ : ZFSet.{u}) ∈ (pointPoset V).P := ZFSet.mem_singleton.mpr rfl
   refine ⟨ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩, ⟨⟨ZFSet.sep_subset, fun y hy ↦ ?_⟩,
     fun z hz ↦ ?_⟩⟩
   · obtain ⟨a, ha, y, hy, rfl⟩ := ZFSet.mem_prod.mp (h.sub hz)
@@ -100,7 +99,7 @@ theorem exists_values {E : ZFSet.{u}} (h : Table (onePoset V) grid A W E) :
     obtain rfl := ZFSet.mem_singleton.mp ha
     exact (ZFSet.mem_sep.mp hy).2
   · obtain ⟨q, a, h1, h2⟩ := h.dense ∅ h0 y hy
-    obtain ⟨rfl, -⟩ := onePoset_le.mp h1
+    obtain ⟨rfl, -⟩ := ForcingPoset.onePoint_le.mp h1
     refine ⟨a, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hy, (h.mem h2).2.2⟩, h2⟩,
       fun b hb ↦ h.unique (ZFSet.mem_sep.mp hb).2 h2⟩
   · obtain ⟨hz, h1⟩ := ZFSet.mem_sep.mp hz
@@ -108,8 +107,8 @@ theorem exists_values {E : ZFSet.{u}} (h : Table (onePoset V) grid A W E) :
     exact h.small h1
 
 /-- The two notions of interpretation agree. -/
-theorem reads_iff : Reads A (onePoset V) Q ∅ (ZFSet.prod {∅} g) D ∅ C ↔ ReadsF A Q g D C := by
-  have h0 : (∅ : ZFSet.{u}) ∈ (onePoset V).P := ZFSet.mem_singleton.mpr rfl
+theorem reads_iff : Reads A (pointPoset V) Q ∅ (ZFSet.prod {∅} g) D ∅ C ↔ ReadsF A Q g D C := by
+  have h0 : (∅ : ZFSet.{u}) ∈ (pointPoset V).P := ZFSet.mem_singleton.mpr rfl
   constructor
   · intro h i hi
     obtain ⟨r, hr, h1, -, h2⟩ := h i hi ∅ h0 (.refl h0)
@@ -129,19 +128,19 @@ theorem reads_iff : Reads A (onePoset V) Q ∅ (ZFSet.prod {∅} g) D ∅ C ↔ 
       exact pair_mem_one.mpr h3
 
 /-- The two notions of freeness agree. -/
-theorem freeOn_one : FreeOn (onePoset V) T.bad (ZFSet.prod {∅} g) Z ∅ ↔ FreeF T.bad g Z := by
-  have h0 : (∅ : ZFSet.{u}) ∈ (onePoset V).P := ZFSet.mem_singleton.mpr rfl
+theorem freeOn_one : FreeOn (pointPoset V) T.bad (ZFSet.prod {∅} g) Z ∅ ↔ FreeF T.bad g Z := by
+  have h0 : (∅ : ZFSet.{u}) ∈ (pointPoset V).P := ZFSet.mem_singleton.mpr rfl
   constructor
   · exact fun h z hz a ha ↦ h ∅ (.refl h0) z hz a (pair_mem_one.mpr ha)
   · intro h w hw z hz a ha
-    obtain ⟨rfl, -⟩ := onePoset_le.mp hw
+    obtain ⟨rfl, -⟩ := ForcingPoset.onePoint_le.mp hw
     exact h z hz a (pair_mem_one.mp ha)
 
 /-- **Interpretations exist below every condition.** -/
 theorem exists_interpretation (hA : A ∈ V) (hD : Table Q grid A W D) (hDV : D ∈ V) (hC : C ∈ Q.P) :
     ∃ g ∈ V, Values A W g ∧ ReadsF A Q g D C := by
-  have h0 : (∅ : ZFSet.{u}) ∈ (onePoset V).P := ZFSet.mem_singleton.mpr rfl
-  have hF : Start (onePoset V) Q ∅ (ZFSet.prod {∅} {C}) := by
+  have h0 : (∅ : ZFSet.{u}) ∈ (pointPoset V).P := ZFSet.mem_singleton.mpr rfl
+  have hF : Start (pointPoset V) Q ∅ (ZFSet.prod {∅} {C}) := by
     refine ⟨fun z hz ↦ ?_, fun hle h ↦ ?_, fun h h' ↦ ?_, fun s hs ↦ ?_, fun h' ↦ ?_⟩
     · obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
       obtain rfl := ZFSet.mem_singleton.mp hb
@@ -168,7 +167,7 @@ theorem ReadsF.weaken {C' : ZFSet.{u}} (h : ReadsF A Q g D C) (hC : Q.Le C C') :
   ⟨r, hr, ForcingPoset.Le.trans h1 hC, h2⟩
 
 private theorem one_mem_model (hm : Model V θ N) (hQN : Has N Q) :
-    (∅ : ZFSet.{u}) ∈ N ∧ ({∅} : ZFSet.{u}) ∈ N ∧ Has N (onePoset V) := by
+    (∅ : ZFSet.{u}) ∈ N ∧ ({∅} : ZFSet.{u}) ∈ N ∧ Has N (pointPoset V) := by
   have h0 : (∅ : ZFSet.{u}) ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega
     hm.elem.2.2 ⟨_, hQN.carrier⟩ (zfNat_mem_omega 0)
   have hs {y : ZFSet.{u}} (hy : y ∈ N) : ({y} : ZFSet.{u}) ∈ N := by
@@ -188,18 +187,19 @@ theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hG : T
       Safe T.bad D' Z (zfNat j) p' ∧ Done T {T.W} Q x (zfNat j) (zfNat c) D' p' := by
   obtain ⟨h0, h1, hO⟩ := one_mem_model hm hQN
   have hne : ∃ a, a ∈ N := ⟨_, h0⟩
-  have hP0 : (∅ : ZFSet.{u}) ∈ (onePoset V).P := ZFSet.mem_singleton.mpr rfl
+  have hP0 : (∅ : ZFSet.{u}) ∈ (pointPoset V).P := ZFSet.mem_singleton.mpr rfl
   have hR : ({T.W} : ZFSet.{u}) ∈ N := by
     have := elemSubmodel_upair_mem hm.mem hm.regular hm.omega hm.elem.2.2 hT.W hT.W
     simpa using this
-  have hle {u : ZFSet.{u}} (hu : (onePoset V).Le u ∅) : u = ∅ := (onePoset_le.mp hu).1
-  have hq : IsNGenericIn V (onePoset V) N ∅ := by
+  have hle {u : ZFSet.{u}} (hu : (pointPoset V).Le u ∅) : u = ∅ :=
+    (ForcingPoset.onePoint_le.mp hu).1
+  have hq : IsNGenericIn V (pointPoset V) N ∅ := by
     refine ⟨hP0, fun X _ hXs hXd v hv ↦ ?_⟩
     obtain rfl := hle hv
     obtain ⟨d, hd, hd'⟩ := hXd ∅ hP0
     obtain rfl := hle hd'
     exact ⟨∅, ZFSet.mem_inter.mpr ⟨hd, h0⟩, ∅, hP0, .refl hP0, .refl hP0⟩
-  have hgood : GoodAt T {T.W} (onePoset V) N ∅ := by
+  have hgood : GoodAt T {T.W} (pointPoset V) N ∅ := by
     have hgr := grid_in hm hQN
     have hωN := omega_in hm hQN
     have hA := hT.A

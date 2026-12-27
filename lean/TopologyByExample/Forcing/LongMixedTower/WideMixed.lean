@@ -24,9 +24,9 @@ is used cofinally often. If `S` is empty then the iterand is Hechler forcing. If
 with countable traces whose product with `t` is ccc, then the iterand is this order. Otherwise the
 iterand is the poset which avoids the ideal given by `B` and `S`.
 
-* `Frame.exists_mixed_book`: the iteration.
-* `Frame.IsMixed.prod_ccc`: its product with the tree is ccc.
-* `Frame.IsMixed.eventuallySplits`: it keeps eventually splitting sequences.
+* `FSFrame.exists_mixed_book`: the iteration.
+* `FSFrame.IsMixed.prod_ccc`: its product with the tree is ccc.
+* `FSFrame.IsMixed.eventuallySplits`: it keeps eventually splitting sequences.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerQSet` and
 `TopologyByExample.Forcing.HechlerSouslin`.
@@ -119,11 +119,11 @@ theorem preorder {o : ZFSet.{u}} (h : Mixed N o B t S O R) (h0 : ∅ ∈ o) (h0O
 theorem prod_hasCCC (h : Mixed N (aleph1In N) B t S O R) (hB : B ∈ N) (ht : t ∈ N) (hS : S ∈ N)
     (hoO : aleph1In N ⊆ O) {Q T : ForcingPoset N} (hQP : Q.P = O) (hQl : Q.le = R) (hTP : T.P = t)
     (hTc : ∀ s ∈ t, ∀ s' ∈ t, (∃ r ∈ t, s ⊆ r ∧ s' ⊆ r) → T.Compat s s') (hT : HasCCC N T) :
-    HasCCC N (b3ProdPoset Q T) := by
+    HasCCC N (prodPoset Q T) := by
   rcases h with ⟨-, e, he, hc⟩ | ⟨-, hA, hR⟩ | ⟨-, -, e, he, hc⟩
-  · exact b3_prod_hasCCC_of_sigmaCentred Q _ (hc.isSigmaCentredIn hQP hQl he) hT
+  · exact prod_hasCCC_of_sigmaCentred Q _ (hc.isSigmaCentredIn hQP hQl he) hT
   · exact hA.linked.pad_prod_hasCCC hoO ht hQP (hQl.trans hR) hTP hTc
-  · exact b3_prod_hasCCC_of_sigmaCentred Q _ (hc.isSigmaCentredIn hB hS hQP hQl he) hT
+  · exact prod_hasCCC_of_sigmaCentred Q _ (hc.isSigmaCentredIn hB hS hQP hQl he) hT
 
 /-- The relation is ccc. -/
 theorem hasCCC (h : Mixed N (aleph1In N) B t S O R) (hB : B ∈ N) (ht : t ∈ N) (hS : S ∈ N)
@@ -136,7 +136,7 @@ theorem hasCCC (h : Mixed N (aleph1In N) B t S O R) (hB : B ∈ N) (ht : t ∈ N
 
 end Mixed
 
-namespace Frame
+namespace FSFrame
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names book)
@@ -210,7 +210,7 @@ theorem exists_mixed_book (hpow : HasInjectionIn M.carrier
     have hQ := hm.hasCCC (hsub hB) (hsub ht) hS (h1 ▸ aleph1In_subset)
       (Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hα) (apply_mem_codomain hbf hα) hg hK)
       rfl rfl (T := T.lift hsub) hTP hTc
-    refine prod_hasCCC_comm (b3_prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
+    refine prod_hasCCC_comm (prod_hasCCC_of_sigmaCentred _ _ ⟨{{∅}}, singleton_mem (singleton_mem
       (empty_mem _)), isCountableIn_singleton (singleton_mem (empty_mem _)), fun C hC ↦ ?_,
         fun p hp ↦ ⟨{∅}, ZFSet.mem_singleton.mpr rfl, hp⟩⟩ hQ)
     rw [ZFSet.mem_singleton.mp hC]
@@ -270,7 +270,7 @@ theorem stage_hasCCC {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L) {K : Set
 /-- The product of each stage with a ccc poset on the tree is ccc. -/
 theorem prod_ccc (hT : HasCCC M.carrier T) (α : ZFSet.{u})
     (hα : α ∈ insert (wide M.carrier).L (wide M.carrier).L) :
-    HasCCC M.carrier (b3ProdPoset ((wide M.carrier).poset book hb hbf α hα) T) := by
+    HasCCC M.carrier (prodPoset ((wide M.carrier).poset book hb hbf α hα) T) := by
   induction α using ZFSet.inductionOn with
   | _ α ih =>
   refine (wide M.carrier).prod_ccc hb hbf T hT α hα fun β hβ hβα ↦
@@ -309,7 +309,7 @@ theorem eventuallySplits (hT : HasCCC M.carrier T) {A : ZFSet.{u}} (hA : A ∈ M
   refine I.step_of_test_sets hb hbf hA hβ hδ (hc _ _) (hc _ _) (h.good hβ) hK hL rfl hr hz
     (fun Neg hn Pos hnm hpm hnp ξ₀ hex ↦ ?_) hs
   rcases hm with ⟨-, e, he, hc⟩ | ⟨-, hA, hR⟩ | ⟨-, -, e, he, hc⟩
-  · exact Hechler.exists_test_sets hc (hsub I.W_mem) he hn hnm hpm hnp ZFSet.sep_subset hex
+  · exact Hechler.exists_test_sets hc (hsub I.W_mem) he hn hnm hpm hnp nameValue_subset hex
   · have hQ := h.stage_hasCCC hrf hB hTP hTc hβ hL
     rw [hR] at hnm hpm hex ⊢
     rw [← h1] at hA hnm hpm hex hR ⊢
@@ -318,7 +318,7 @@ theorem eventuallySplits (hT : HasCCC M.carrier T) {A : ZFSet.{u}} (hA : A ∈ M
     exact CountableTraces.exists_test_sets (h1 ▸ aleph1In_subset) hS hA.traces (Q := Q)
       rfl hR hQ hA.trans hn hnm hpm hnp hex
   · exact Avoid.exists_test_sets hc (hsub hB) hS (hsub I.W_mem) he hn hnm hpm hnp
-      ZFSet.sep_subset hex
+      nameValue_subset hex
 
 omit hrf hB hTP hTc in
 /-- A stage at which `raw` names the empty relation uses Hechler forcing. -/
@@ -329,7 +329,7 @@ theorem isHechlerStage {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L)
   have hS : (wide M.carrier).eval (apply raw β)
       (genericSet ((wide M.carrier).before hb hbf hβ) K) = ∅ := by
     refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
-    obtain ⟨hz, x, hx, -⟩ := ZFSet.mem_sep.mp hz
+    obtain ⟨hz, x, hx, -⟩ := mem_nameValue.mp hz
     have hf := ((mem_funsIn (prod_mem (wide M.carrier).W_mem (wide M.carrier).W_mem)
       (cntSubsetsIn_mem ((wide M.carrier).conds_mem (wide M.carrier).L_mem))).mp
         (wide M.carrier).empty_nice).2
@@ -341,6 +341,6 @@ theorem isHechlerStage {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L)
 
 end IsMixed
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

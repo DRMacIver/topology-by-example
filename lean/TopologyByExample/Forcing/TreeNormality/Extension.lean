@@ -38,7 +38,7 @@ open TransitiveModel ProperIteration PartitionForcing SplittingCompacta Universe
 /-- The model `N` is the extension of `W` by a branch of a Souslin tree of `W`. -/
 inductive TreeExtension (W : CTM.{u}) : CTM.{u} → Prop
   | mk {S : ZFSet.{u}} (hS : S ∈ W.carrier) (hT : IsBinarySouslinTreeIn W.carrier S)
-      {G : Set ZFSet.{u}} (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+      {G : Set ZFSet.{u}} (hG : IsGeneric (souslinTreePoset S hS hT) G) :
       TreeExtension W (W.extend _ hG)
 
 namespace TreeExtension
@@ -90,9 +90,9 @@ end TreeExtension
 private theorem removesQSets_extend (W : CTM.{u}) {S T : ZFSet.{u}} (hS : S ∈ W.carrier)
     (hT : T ∈ W.carrier) (hSS : IsBinarySouslinTreeIn W.carrier S)
     (hTT : IsBinarySouslinTreeIn W.carrier T)
-    (hc : HasCCC W.carrier (b3ProdPoset (b3SouslinTreePoset S hS hSS)
-      (b3SouslinTreePoset T hT hTT)))
-    {G : Set ZFSet.{u}} (hG : IsGeneric (b3SouslinTreePoset S hS hSS) G) :
+    (hc : HasCCC W.carrier (prodPoset (souslinTreePoset S hS hSS)
+      (souslinTreePoset T hT hTT)))
+    {G : Set ZFSet.{u}} (hG : IsGeneric (souslinTreePoset S hS hSS) G) :
     RemovesQSets W.carrier (W.extend _ hG).carrier where
   ch := souslinTree_chIn_iff W hS hSS hG
   power := souslinTree_powerAleph1EqContinuumIn_iff W hS hSS hG
@@ -106,7 +106,7 @@ private theorem removesQSets_extend (W : CTM.{u}) {S T : ZFSet.{u}} (hS : S ∈ 
   not_borel := fun h h' ↦ h (borelIn_of_souslinTree W hS hSS hG h')
   borel := fun hb h ↦ souslinTree_borelIn W hS hSS hG h hb
   souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree W _ hT hTT hc hG⟩
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree W _ hT hTT hc hG⟩
   partition := souslinTree_closedPartitionIn W hS hSS hG
 
 namespace UniverseProfile
@@ -132,7 +132,7 @@ theorem exists_treeExtension_of_pair (W : CTM.{u})
     (hB : B = true → b = true) (hP : P = false → d = true ∨ Avoiding W.carrier) :
     ∃ N, TreeExtension W N ∧ (withTree power s b d c n B P).Holds N.carrier := by
   obtain ⟨S, T, hS, hT, hSS, hTT, hc⟩ := hT
-  obtain ⟨G, hG, -⟩ := exists_generic W (b3SouslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
   exact ⟨_, .mk hS hSS hG,
     holds_of_treeExtension (.mk hS hSS hG) (removesQSets_extend W hS hT hSS hTT hc hG) h hB hP⟩
 
@@ -147,7 +147,7 @@ theorem exists_treeExtension_of_pairOver {M : Set ZFSet.{u}} [TransitiveModel M]
     ∃ N, TreeExtension W N ∧ (withTree power s b d c n B P).Holds N.carrier ∧
       SupportedSplittingIn N.carrier := by
   obtain ⟨S, hSM, T, hSc, hS, hT, hSS, hTT, hc⟩ := hT
-  obtain ⟨G, hG, -⟩ := exists_generic W (b3SouslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
   exact ⟨_, .mk hS hSS hG,
     holds_of_treeExtension (.mk hS hSS hG) (removesQSets_extend W hS hT hSS hTT hc hG) h hB hP,
     hs.souslinTree W hMW h1 hSM hSc hS hSS hG⟩

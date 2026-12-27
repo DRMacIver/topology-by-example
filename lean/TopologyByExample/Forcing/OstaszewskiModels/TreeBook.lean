@@ -226,7 +226,7 @@ model. In this model `non(ℳ)` and `cov(ℳ)` are larger than `ℵ₁`. -/
 theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     ∃ B : Book M, (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β ∧ ∀ K,
         ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, Runs.Tame (M.extend _ hK).carrier
-          (aleph1In M.carrier) (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (B.rel hβ K)) ∧
+          (aleph1In M.carrier) (finSubsetsIn M.carrier (aleph1In M.carrier)) (B.rel hβ K)) ∧
       ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G,
         ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier ∧
           ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧
@@ -235,12 +235,12 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hW := aleph1In_mem (M := M.carrier)
   have hwW := prod_mem hw hW
-  let Φ := b3FinSubsetsIn M.carrier (aleph1In M.carrier)
-  let E := b3FinSubsetsIn M.carrier (ZFSet.prod ZFSet.omega (aleph1In M.carrier))
-  have hΦM : Φ ∈ M.carrier := b3FinSubsetsIn_mem hW
-  have hEM : E ∈ M.carrier := b3FinSubsetsIn_mem hwW
-  have hΦ : IsFins (aleph1In M.carrier) Φ := isFins_b3FinSubsetsIn hW
-  have hE : IsFins (ZFSet.prod ZFSet.omega (aleph1In M.carrier)) E := isFins_b3FinSubsetsIn hwW
+  let Φ := finSubsetsIn M.carrier (aleph1In M.carrier)
+  let E := finSubsetsIn M.carrier (ZFSet.prod ZFSet.omega (aleph1In M.carrier))
+  have hΦM : Φ ∈ M.carrier := finSubsetsIn_mem hW
+  have hEM : E ∈ M.carrier := finSubsetsIn_mem hwW
+  have hΦ : IsFins (aleph1In M.carrier) Φ := isFins_finSubsetsIn hW
+  have hE : IsFins (ZFSet.prod ZFSet.omega (aleph1In M.carrier)) E := isFins_finSubsetsIn hwW
   obtain ⟨J, hJ, hJi⟩ := isCountableIn_rndBinSeqs (M := M.carrier)
   have hL : levels J ∈ M.carrier := by
     refine pairSep_mem (((PureDelta0.bex 2 ((PureDelta0.pair_mem 0 1 4).and ((PureDelta0.ball 2
@@ -291,7 +291,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     simp only [hiff hMK]
     by_cases hT : IsTree (M.extend _ hK).carrier (aleph1In M.carrier) S
     · have hΦi : HasInjectionIn (M.extend _ hK).carrier Φ (aleph1In M.carrier) := by
-        obtain ⟨i, hi, hii⟩ := b3_hasInjectionIn_finSubsetsIn hW hW isCardinalIn_aleph1In
+        obtain ⟨i, hi, hii⟩ := hasInjectionIn_finSubsetsIn hW hW isCardinalIn_aleph1In
           omega_subset_aleph1In (hasInjectionIn_refl hW)
         exact ⟨i, hMK hi, hii⟩
       have h := by
@@ -313,13 +313,12 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
     have hS := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hMK hF₀
       (genericSet_mem_genericExtension _ hK.toIsFilter)
-    have hCHK := B.chIn_stage hCH hβ hK
     rcases (hiff hMK _ _).mp (hβΘ K hK) with ⟨hT, e, he, hc⟩ | ⟨-, e, he, hc⟩
     · refine ⟨fun ξ hξ ↦ hc.refl hξ, fun ξ hξ ↦ hc.le_zero hE hΦ h0 hξ,
         fun ξ hξ η hη ζ hζ ↦ hc.trans hξ hη hζ, fun P hP hR ↦ ?_⟩
       rw [← h1] at hT hc hE hΦ hP ⊢
       exact ⟨hc.hasCCC hS hT (hMK hEM) hE (hMK hΦM) hΦ he P hP hR,
-        hc.tame hCHK hS hT (hMK hEM) hE (hMK hΦM) hΦ he P hP hR⟩
+        hc.tame hS hT (hMK hEM) hE (hMK hΦM) hΦ he P hP hR⟩
     · refine ⟨fun ξ hξ ↦ hc.refl hξ, fun ξ hξ ↦ hc.le_zero h0 hξ,
         fun ξ hξ η hη ζ hζ ↦ hc.trans hξ hη hζ, fun P hP hR ↦ ?_⟩
       obtain ⟨c, hcN, h₁, h₂, -⟩ := hc.exists_clustered (hMK hL) (hMK hW) he

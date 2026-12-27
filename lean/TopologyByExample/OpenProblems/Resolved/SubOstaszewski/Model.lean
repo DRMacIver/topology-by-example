@@ -60,12 +60,12 @@ theorem exists_ctm_guess_noSouslin_noQSet :
   have hBq : rndBinSeqs.{u} ⊆ questions := fun _ h ↦ ZFSet.mem_union.mpr (.inl h)
   have hpq : ZFSet.prod ZFSet.omega.{u} ZFSet.omega ⊆ questions :=
     fun _ h ↦ ZFSet.mem_union.mpr (.inr h)
-  have hΦ := isFins_b3FinSubsetsIn hW
-  have hΦM := b3FinSubsetsIn_mem (M := M.carrier) hW
+  have hΦ := isFins_finSubsetsIn hW
+  have hΦM := finSubsetsIn_mem (M := M.carrier) hW
   obtain ⟨B, hstg, hlast⟩ := exists_tree_book M hGCH
   have htame : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
       ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, Runs.Tame (M.extend _ hK).carrier
-        (aleph1In M.carrier) (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) (B.rel hβ K) :=
+        (aleph1In M.carrier) (finSubsetsIn M.carrier (aleph1In M.carrier)) (B.rel hβ K) :=
     fun β hβ _ ↦ (hstg β hβ).2
   let P := B.poset B.index_top
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M B.mem B.func _ B.index_top
@@ -91,11 +91,11 @@ theorem exists_ctm_guess_noSouslin_noQSet :
   -- The guess of the ground model survives.
   have hguess : ExistsGuessIn N.carrier := by
     obtain ⟨Φ, hΦ₁, S, hS, a, ha, h⟩ := existsGuessIn_of_diamondIn hD
-    have he : Φ = b3FinSubsetsIn M.carrier (aleph1In M.carrier) :=
+    have he : Φ = finSubsetsIn M.carrier (aleph1In M.carrier) :=
       ZFSet.ext fun y ↦ (h.fins y).trans (hΦ y).symm
     have hMN : M.carrier ⊆ N.carrier := subset_genericExtension _ hG.one_mem
     refine ⟨Φ, hMN hΦ₁, S, hMN hS, a, hMN ha, .of_kept hΦ₁ hS ha h h1 ?_⟩
-    exact he ▸ Book.kept_extend hΦM hΦ (b3_hasInjectionIn_finSubsetsIn hW hW isCardinalIn_aleph1In
+    exact he ▸ Book.kept_extend hΦM hΦ (hasInjectionIn_finSubsetsIn hW hW isCardinalIn_aleph1In
       omega_subset_aleph1In (hasInjectionIn_refl hW)) htame _ B.index_top G hG
   have h0 : ∅ ∈ aleph2In M.carrier := omega_subset_alephNatIn 2 (zfNat_mem_omega 0)
   obtain ⟨hb, hs⟩ : BoundingNumberEqAleph1In N.carrier ∧ SplittingNumberEqAleph1In N.carrier := by

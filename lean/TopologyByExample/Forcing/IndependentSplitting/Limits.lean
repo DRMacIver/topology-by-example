@@ -149,7 +149,7 @@ theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e
   have hw := omega_mem (M := N)
   have hw1 : insert ZFSet.omega ZFSet.omega ∈ N := insert_mem hw hw
   have hO := aleph1In_mem (M := N)
-  have hFin := b3FinSubsetsIn_mem hO
+  have hFin := finSubsetsIn_mem hO
   have hPw := powersetIn_mem hw
   have hsl := slots_mem N
   have hR := definable_reaches hA hc he hg

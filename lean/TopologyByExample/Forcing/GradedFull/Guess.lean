@@ -153,7 +153,7 @@ private theorem hasSurjectionIn_graded : HasSurjectionIn V (aleph1In V) (graded 
     hasInjectionIn_trans (prod_mem hY hX) (prod_mem h1 h1) h1
       (hasInjectionIn_prod_map hY hX h1 h1 hYi hXi) hsq
   have hF : HasInjectionIn V (finSets V) (aleph1In V) :=
-    b3_hasInjectionIn_finSubsetsIn h1 h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
+    hasInjectionIn_finSubsetsIn h1 h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
       (hasInjectionIn_refl h1)
   exact hasSurjectionIn_of_hasInjectionIn graded_mem h1
     (mem_graded.mpr ⟨ZFSet.omega_zero, omega_subset_alephNatIn 1 ZFSet.omega_zero,

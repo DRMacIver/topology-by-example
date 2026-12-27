@@ -199,7 +199,7 @@ private theorem conds_extend {α : ZFSet.{u}} (hα : B.Index α) {K : Set ZFSet.
 private theorem Late.hasFilters (hL : Late B D) {G : Set ZFSet.{u}}
     (hG : IsGeneric (B.poset B.index_top) G) (Q : ForcingPoset (M.extend _ hG).carrier)
     (hQ : HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier))
-    (hQk : ∀ i, HasCCC (M.extend _ hG).carrier (b3ProdPoset Q (colPoset (M.extend _ hG).carrier
+    (hQk : ∀ i, HasCCC (M.extend _ hG).carrier (prodPoset Q (colPoset (M.extend _ hG).carrier
       (D i) ((hL.pair B.index_top hG).mem i)))) : HasFilters (M.extend _ hG).carrier Q := by
   intro 𝒟 h𝒟 h𝒟i h𝒟d
   have h1 := aleph1In_mem (M := M.carrier)
@@ -263,7 +263,7 @@ private theorem Late.hasFilters (hL : Late B D) {G : Set ZFSet.{u}}
   obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
     fsIter_stage_generic_filter M B.mem B.func hα (hL.good α hα) hG
   rw [show fsEvalRel M.carrier (apply B.f α) _ = val G σ from hrel] at hHu hHd hHm
-  obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := b3_fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
+  obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
     hH0 hHd fun γ hγ ↦ by
       have hγK := hsK hα hK (trans h1 hγ)
       have h1M := hsK hα hK h1
@@ -346,7 +346,7 @@ theorem exists_colour_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hD : IsColour
       (∀ Q : ForcingPoset (M.extend _ hG).carrier,
         HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier) →
         (∀ (h : ∀ i, D i ∈ (M.extend _ hG).carrier) (i : Bool), HasCCC (M.extend _ hG).carrier
-          (b3ProdPoset Q (colPoset (M.extend _ hG).carrier (D i) (h i)))) →
+          (prodPoset Q (colPoset (M.extend _ hG).carrier (D i) (h i)))) →
         HasFilters (M.extend _ hG).carrier Q) ∧
       ∀ A ∈ (M.extend _ hG).carrier, A ⊆ ZFSet.prod (aleph1In (M.extend _ hG).carrier)
           (aleph1In (M.extend _ hG).carrier) → ZFSet.pair ∅ ∅ ∉ A →

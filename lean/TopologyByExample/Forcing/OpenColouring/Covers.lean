@@ -43,7 +43,7 @@ theorem oca_sigmaK1HomIn_of_countable_cover {X B D : ZFSet.{u}} (hX : X ∈ M) (
   have hsi := isFunction_of_isFunc hsf
   obtain ⟨C, hC, hCf, hCs⟩ := exists_selector_of_definable (M := M) (I := ZFSet.omega)
     (B := powersetIn M X) (P := fun n F ↦ ∀ x ∈ X, x ∈ F ↔ x ∈ apply s n) hω
-    (powersetIn_mem hX) (by zfdef; exact .apply (.const hs) (.var 1)) fun n hn ↦ by
+    (powersetIn_mem hX) (by zfdef) fun n hn ↦ by
       have hn := apply_mem hs (trans hω hn)
       exact ⟨_, (mem_powersetIn hX).mpr ⟨inter_mem hX hn, fun _ h ↦ (ZFSet.mem_inter.mp h).1⟩,
         fun x hx ↦ ZFSet.mem_inter.trans (and_iff_right hx)⟩

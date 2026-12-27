@@ -50,7 +50,7 @@ theorem builds_manySplit_power :
         (fun _ hx ↦ isOrdinal_lmaLambda.isTransitive _ alephOmegaIn_mem_lmaLambda hx)) hr
   exact ⟨hMA, hs, power_bound M hg.1 P hcc lma_hasInjectionIn_fsDomain hG hr, hc⟩
 
-theorem builds_model10_splitting_power :
+theorem builds_martin_splitting_power :
     CTM.Builds Ground.{u} fun N ↦ UniverseProfile.martinAxiom.Holds N.carrier ∧
       MartinAxiomAleph1In N.carrier ∧ SplittingNumberLeAleph2In N.carrier ∧
       PowerAleph2LeContinuumIn N.carrier ∧ ContinuumGeAlephOmegaIn N.carrier ∧
@@ -64,11 +64,11 @@ theorem builds_model10_splitting_power :
 
 /-- Martin's axiom at `ℵ₁`, a splitting family of size at most `ℵ₂`, and as few subsets of `ω₂` as
 reals, in the same extension. -/
-theorem _root_.TopologyByExample.Forcing.exists_ctm_model10_splitting_power :
+theorem _root_.TopologyByExample.Forcing.exists_ctm_martin_splitting_power :
     ∃ N : CTM.{u}, UniverseProfile.martinAxiom.Holds N.carrier ∧
       MartinAxiomAleph1In N.carrier ∧ SplittingNumberLeAleph2In N.carrier ∧
       PowerAleph2LeContinuumIn N.carrier ∧ ContinuumGeAlephOmegaIn N.carrier ∧
       ¬ ContinuumEqAleph2In N.carrier ∧ SplittingNumberSmallIn N.carrier :=
-  (byRecipe builds_model10_splitting_power).exists_model
+  (byRecipe builds_martin_splitting_power).exists_model
 
 end TopologyByExample.Forcing.Signed

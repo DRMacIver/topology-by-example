@@ -69,7 +69,7 @@ theorem farSequencesOverTree_of_splitting (N : CTM.{u}) {S : ZFSet.{u}} (hS : S 
         (powersetIn N.carrier ZFSet.omega) →
       IsFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) R →
       IsSplittingFarOn ZFSet.omega (powersetIn N.carrier ZFSet.omega) R →
-      ∀ (G : Set ZFSet.{u}) (hG : IsGeneric (b3SouslinTreePoset S hS hT) G),
+      ∀ (G : Set ZFSet.{u}) (hG : IsGeneric (souslinTreePoset S hS hT) G),
         HasFreeSequenceOver N.carrier (N.extend _ hG).carrier R) :
     FarSequencesOverTree N hS hT := by
   intro R hR hF b hb hbi hsp G hG

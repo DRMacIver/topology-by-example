@@ -73,7 +73,7 @@ theorem exists_narrow_book {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Pattern.
     (sh : Bool) :
     ∃ B : Book M,
       (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-        Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier))
+        Nice d (finSubsetsIn M.carrier (aleph1In M.carrier))
           (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F) sh (M.extend _ hK).carrier
           (B.rel hβ K) ∨
         ∃ J ∈ (M.extend _ hK).carrier, ∃ V ∈ (M.extend _ hK).carrier,

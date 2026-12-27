@@ -15,10 +15,10 @@ import TopologyByExample.Forcing.SmallSplitting.Martin
 /-!
 # Martin's axiom at `ℵ₁` with `𝔰 = ℵ₂` and `𝔠 = ℵ₃`
 
-The model of `exists_ctm_model10_splitting` satisfies Martin's axiom at `ℵ₁` and `𝔰 = ℵ₂`, but its
-continuum is larger than `ℵ_ω`. Collapsing the continuum to `ω₃` with conditions of size `ℵ₂` adds
-no `ω₂`-sequences (`Collapse.result`). So Martin's axiom at `ℵ₁` and the splitting family of size
-`ℵ₂` are kept, and `𝔠 = ℵ₃` in the extension.
+The model of `exists_ctm_martin_splitting_profile` satisfies Martin's axiom at `ℵ₁` and `𝔰 = ℵ₂`,
+but its continuum is larger than `ℵ_ω`. Collapsing the continuum to `ω₃` with conditions of size
+`ℵ₂` adds no `ω₂`-sequences (`Collapse.result`). So Martin's axiom at `ℵ₁` and the splitting
+family of size `ℵ₂` are kept, and `𝔠 = ℵ₃` in the extension.
 
 * `SplittingNumberLeAleph2In.splittingNumberSmallIn`: if `𝔰 ≤ ℵ₂ < 𝔠` then `𝔰 < 𝔠` and `𝔰 < ℵ_ω`.
 * `exists_extension_continuumEqAleph3In`: the collapse of the continuum.
@@ -109,7 +109,7 @@ theorem exists_ctm_martinAxiom_smallSplitting :
       MartinAxiomAleph1In N.carrier ∧ SplittingNumberLeAleph2In N.carrier ∧
       ContinuumEqAleph3In N.carrier ∧ ¬ ContinuumGeAlephOmegaIn N.carrier ∧
       SplittingNumberSmallIn N.carrier := by
-  obtain ⟨M, hs, -, hc, hMA, -⟩ := exists_ctm_model10_splitting.{u}
+  obtain ⟨M, hs, -, hc, hMA, -⟩ := exists_ctm_martin_splitting_profile.{u}
   obtain ⟨N, h, hN⟩ := exists_extension_continuumEqAleph3In M hc
   have hMA' := h.martinAxiomAleph1In hMA
   have hs' := h.splittingNumberLeAleph2In hs

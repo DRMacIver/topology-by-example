@@ -96,7 +96,7 @@ theorem IsIndexing.finiteToOne (he : IsIndexing O e) :
 /-- Finitely many members of a set are enough to cover the traces which contain `β`. -/
 theorem exists_finite_of_covers {M : Set ZFSet.{u}} [TransitiveModel M] (he : IsIndexing O e)
     (hO : O ∈ M) {S : ZFSet.{u}} (hS : S ⊆ O) (hβ : β ∈ O) (hc : CoversBy O e h F S β) :
-    ∃ T ∈ b3FinSubsetsIn M O, T ⊆ S ∧ CoversBy O e h F T β := by
+    ∃ T ∈ finSubsetsIn M O, T ⊆ S ∧ CoversBy O e h F T β := by
   obtain ⟨T, h1, h2⟩ := Covers.exists_finset he.finiteToOne hc hβ hS
   obtain ⟨T', h3, h4⟩ := CccPrecaliber.exists_finite_mem hO T fun x hx ↦ hS (h1 hx)
   refine ⟨T', h3, fun x hx ↦ h1 ((h4 x).mp hx), ?_⟩
@@ -139,17 +139,17 @@ theorem hitsAt_iff (he : IsIndexing O e) (hγ : γ ∈ O) :
     exact h3 ζ hζ hr (zfNat_mem_iff.mp hm)
 
 theorem certifies_iff (he : IsIndexing O e) (hO : O ∈ M) (hT : T ⊆ O)
-    (hK : K ∈ b3FinSubsetsIn M O) :
+    (hK : K ∈ finSubsetsIn M O) :
     Certifies M ZFSet.omega O e h F T β K ↔ β ∈ K ∧ CoversOn {x | x ∈ O} (· ∈ ·) (idx e)
       (fun γ n ↦ ZFSet.pair γ (zfNat n) ∈ h) {x | x ∈ K} {x | x ∈ F} {x | x ∈ T} β := by
-  obtain ⟨hKM, hKO, -⟩ := (mem_b3FinSubsetsIn hO).mp hK
+  obtain ⟨hKM, hKO, -⟩ := (mem_finSubsetsIn hO).mp hK
   have hKf := CccPrecaliber.finite_of_mem_fin hO hK
   refine and_congr_right fun _ ↦ ⟨fun h A hA hβA ht ↦ ?_, fun h A _ hA hβA ht ↦ ?_⟩
   · obtain ⟨A', h1, h2⟩ := CccPrecaliber.exists_finite_mem hKM (hKf.subset hA).toFinset
       fun x hx ↦ hA ((Set.Finite.mem_toFinset _).mp hx)
     have h3 : {x | x ∈ A'} = A := Set.ext fun x ↦ (h2 x).trans (Set.Finite.mem_toFinset _)
     subst h3
-    obtain ⟨hAM, hAK, -⟩ := (mem_b3FinSubsetsIn hKM).mp h1
+    obtain ⟨hAM, hAK, -⟩ := (mem_finSubsetsIn hKM).mp h1
     exact (h A' hAM hAK hβA fun γ hγ hh ↦ ht γ hγ ((hitsAt_iff he (hKO hγ)).mp hh)).imp_right
       fun ⟨γ, h4, h5⟩ ↦ ⟨γ, h4, (hitsAt_iff he (hT h4)).mp h5⟩
   · exact (h {x | x ∈ A} hA hβA fun γ hγ hh ↦ ht γ hγ
@@ -159,7 +159,7 @@ theorem certifies_iff (he : IsIndexing O e) (hO : O ∈ M) (hT : T ⊆ O)
 /-- The covering relation holds if and only if it has a finite certificate in the model. -/
 theorem coversBy_iff_exists (he : IsIndexing O e) (hO : O ∈ M) (hT : T ⊆ O) (hβ : β ∈ O) :
     CoversBy O e h F T β ↔
-      ∃ K ∈ b3FinSubsetsIn M O, Certifies M ZFSet.omega O e h F T β K := by
+      ∃ K ∈ finSubsetsIn M O, Certifies M ZFSet.omega O e h F T β K := by
   refine (covers_iff_exists_finset (T := {x | x ∈ T}) he.finiteToOne hβ hT).trans ?_
   constructor
   · rintro ⟨K, h1, h2⟩
@@ -170,7 +170,7 @@ theorem coversBy_iff_exists (he : IsIndexing O e) (hO : O ∈ M) (hT : T ⊆ O) 
     have hKf := CccPrecaliber.finite_of_mem_fin hO h1
     have h3 := (certifies_iff he hO hT h1).mp h2
     rw [← hKf.coe_toFinset] at h3
-    exact ⟨_, fun x hx ↦ ((mem_b3FinSubsetsIn hO).mp h1).2.1 (hKf.mem_toFinset.mp hx),
+    exact ⟨_, fun x hx ↦ ((mem_finSubsetsIn hO).mp h1).2.1 (hKf.mem_toFinset.mp hx),
       hKf.mem_toFinset.mpr (by simpa using h3.1), h3.2⟩
 
 end Certificates
@@ -184,8 +184,8 @@ variable (M : Set ZFSet.{u}) [TransitiveModel M]
 /-- For each stationary set `S` of the model there is a finite set `F` such that for each countable
 ordinal `β` the traces which contain `β` meet `F` or hit a member of some finite subset of `S`. -/
 def StationaryCoveringIn (e h : ZFSet.{u}) : Prop :=
-  ∀ S ∈ M, IsStationaryIn M S → ∃ F ∈ b3FinSubsetsIn M (aleph1In M), ∀ β ∈ aleph1In M,
-    ∃ T ∈ b3FinSubsetsIn M (aleph1In M), T ⊆ S ∧ CoversBy (aleph1In M) e h F T β
+  ∀ S ∈ M, IsStationaryIn M S → ∃ F ∈ finSubsetsIn M (aleph1In M), ∀ β ∈ aleph1In M,
+    ∃ T ∈ finSubsetsIn M (aleph1In M), T ⊆ S ∧ CoversBy (aleph1In M) e h F T β
 
 /-- The set `h` codes the sets of numbers along the branch `(s, r)`: the number `n` belongs to the
 set at `γ` if the value of the function at the node of length `γ` at `n`, given by `g`, differs
@@ -273,8 +273,8 @@ private theorem finiteAt_def (w O F : ℕ) :
 
 private theorem finiteAt_iff {M : Set ZFSet.{u}} [TransitiveModel M] {O F : ZFSet.{u}}
     (hO : O ∈ M) (hF : F ∈ M) :
-    FiniteAt M ZFSet.omega O F ↔ F ∈ b3FinSubsetsIn M O := by
-  rw [mem_b3FinSubsetsIn hO, and_iff_right hF]
+    FiniteAt M ZFSet.omega O F ↔ F ∈ finSubsetsIn M O := by
+  rw [mem_finSubsetsIn hO, and_iff_right hF]
   refine and_congr_right fun _ ↦ ⟨fun ⟨n, hn, h⟩ ↦ ?_, fun h ↦ ?_⟩
   · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     obtain ⟨f, hf, hff, hi⟩ := h
@@ -348,14 +348,14 @@ private theorem statement_iff (M : Set ZFSet.{0}) [TransitiveModel M] :
       rw [isMeet_iff.mp ha, isMeet_iff.mp hb]
       exact h
   · have hfin {F : ZFSet.{0}} {P : Prop} : (F ∈ M ∧ FiniteAt M ZFSet.omega (aleph1In M) F ∧ P) ↔
-        F ∈ b3FinSubsetsIn M (aleph1In M) ∧ P := by
+        F ∈ finSubsetsIn M (aleph1In M) ∧ P := by
       rw [← and_assoc]
       refine and_congr_left' ⟨fun h ↦ (finiteAt_iff hO h.1).mp h.2, fun h ↦ ?_⟩
-      have h1 := ((mem_b3FinSubsetsIn hO).mp h).1
+      have h1 := ((mem_finSubsetsIn hO).mp h).1
       exact ⟨h1, (finiteAt_iff hO h1).mpr h⟩
     refine exists_congr fun F ↦ hfin.trans (and_congr_right fun _ ↦ forall₂_congr fun β hβ ↦
       exists_congr fun X ↦ hfin.trans (and_congr_right fun hX ↦ and_congr_right fun _ ↦ ?_))
-    rw [coversBy_iff_exists he hO ((mem_b3FinSubsetsIn hO).mp hX).2.1 hβ]
+    rw [coversBy_iff_exists he hO ((mem_finSubsetsIn hO).mp hX).2.1 hβ]
     exact exists_congr fun K ↦ hfin
 
 /-- A closed sentence for the independent splitting principle. -/

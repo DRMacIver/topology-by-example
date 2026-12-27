@@ -99,7 +99,7 @@ section Tree
 variable {T : ZFSet.{u}} (hT : T ∈ V) (hS : IsBinarySouslinTreeIn V T)
 
 /-- The nodes of a Souslin tree are hereditarily countable. -/
-theorem souslinTree_hered : (b3SouslinTreePoset T hT hS).P ⊆ heredCardLtIn V (aleph1In V) := by
+theorem souslinTree_hered : (souslinTreePoset T hT hS).P ⊆ heredCardLtIn V (aleph1In V) := by
   intro x hx
   change x ∈ T at hx
   have h1 : aleph1In V ∈ V := aleph1In_mem
@@ -112,7 +112,7 @@ theorem souslinTree_hered : (b3SouslinTreePoset T hT hS).P ⊆ heredCardLtIn V (
 
 /-- The nodes of a Souslin tree are small. -/
 theorem souslinTree_small :
-    (b3SouslinTreePoset T hT hS).P ⊆ PartitionForcing.Small V := fun x hx ↦ by
+    (souslinTreePoset T hT hS).P ⊆ PartitionForcing.Small V := fun x hx ↦ by
   have h2 : aleph2In V ∈ V := aleph2In_mem
   have hc : IsCardinalIn V (aleph2In V) := isCardinalIn_aleph2In
   obtain ⟨hxV, κ, hκ, hi⟩ := (mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In).mp
@@ -121,11 +121,11 @@ theorem souslinTree_small :
     hc.1.isTransitive.mem_trans hκ aleph1In_mem_aleph2In, hi⟩
 
 /-- **A Souslin tree is totally proper.** -/
-theorem totallyProper_souslinTree : TotallyProper V (b3SouslinTreePoset T hT hS) := by
+theorem totallyProper_souslinTree : TotallyProper V (souslinTreePoset T hT hS) := by
   intro θ hθ hr hl hs K hK hP hle p hp hpK
-  have le {s t : ZFSet.{u}} : (b3SouslinTreePoset T hT hS).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
-    b3SouslinTreePoset_le_iff hT hS
-  obtain ⟨q, hq, hqp, -, hgen⟩ := isProperIn_of_hasCCC _ (b3SouslinTreePoset_hasCCC T hT hS)
+  have le {s t : ZFSet.{u}} : (souslinTreePoset T hT hS).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
+    souslinTreePoset_le_iff hT hS
+  obtain ⟨q, hq, hqp, -, hgen⟩ := isProperIn_of_hasCCC _ (souslinTreePoset_hasCCC T hT hS)
     θ hθ hr hl hs K hK hP hle p hp hpK
   have hKV := hK.1
   have h1 : aleph1In V ∈ V := aleph1In_mem
@@ -151,13 +151,13 @@ theorem totallyProper_souslinTree : TotallyProper V (b3SouslinTreePoset T hT hS)
   have hδa := dom_eq_of_isFunc haf
   have hδK : δ ∈ K := hδa ▸ TreePoset.model_dom_mem ⟨hθ, hr, hl, hK⟩ haK
   have hδγ : δ ∈ γ := hβγ (hb δ (ZFSet.mem_inter.mpr ⟨hδK, hδ⟩))
-  rcases b3_souslin_compat_comparable hT hS hc with h | h
+  rcases souslin_compat_comparable hT hS hc with h | h
   · obtain ⟨y, hy⟩ := mem_dom.mp (hsγ.symm ▸ hδγ)
     exact (ZFSet.mem_irrefl _ (hδa ▸ mem_dom.mpr ⟨y, h hy⟩)).elim
   · exact h
 
 /-- A Souslin tree satisfies the isomorphism condition. -/
-theorem isPicIn_souslinTree : IsPicIn V (b3SouslinTreePoset T hT hS) :=
+theorem isPicIn_souslinTree : IsPicIn V (souslinTreePoset T hT hS) :=
   isPicIn_of_countable (totallyProper_souslinTree hT hS).isProperIn (souslinTree_hered hT hS)
 
 end Tree

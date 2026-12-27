@@ -2,7 +2,7 @@
 name: Iterated Sacks forcing model
 kind: general
 status: lean
-lean: TopologyByExample.Forcing.exists_ctm_modelB_sacks
+lean: TopologyByExample.Forcing.exists_ctm_sacks
 references:
   - source: blass-2003-combinatorial-cardinal
     locator: '§11.5, pp. 86–88, and §11.10, Table 4, pp. 91–92'

@@ -35,7 +35,7 @@ section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! ### Left-Separated Strictly Decreasing Clopen Bases and `bucketDPoset M` -/
+/-! ### Left-Separated Strictly Decreasing Clopen Bases and `leftSepBasePoset M` -/
 
 /-- A countable left-separated, strictly decreasing, Hausdorff, clopen neighborhood base `B` on a
 domain `D ⊆ ω₂^M`, discrete on `E ⊆ ω₂^M`. -/
@@ -98,27 +98,27 @@ lemma isLeftSepBase_antitone_le {E D B : ZFSet.{u}} (hB : IsLeftSepBase M E D B)
     intro x hx
     exact ih ((hB.2.2.2.1 α hα (zfNat _) (zfNat_mem_omega _)).1 hx)
 
-/-- A condition `(D, (B₁, B₂))` in `bucketDPoset M`: common countable `D ⊆ ω₂^M`, `B₁` an
+/-- A condition `(D, (B₁, B₂))` in `leftSepBasePoset M`: common countable `D ⊆ ω₂^M`, `B₁` an
 unconstrained left-separated base on `D`, and `B₂` a left-separated base on `D` discrete on
 `limitOrdsOmega2 M`. -/
-def IsBucketDCond (M : Set ZFSet.{u}) [TransitiveModel M] (D B₁ B₂ : ZFSet.{u}) : Prop :=
+def IsLeftSepBaseCond (M : Set ZFSet.{u}) [TransitiveModel M] (D B₁ B₂ : ZFSet.{u}) : Prop :=
   D ∈ cntSubsetsIn M (aleph2In M) ∧
   B₁ ∈ M ∧ B₂ ∈ M ∧
   IsLeftSepBase M ∅ D B₁ ∧
   IsLeftSepBase M (limitOrdsOmega2 M) D B₂
 
 /-- Ambient ground-model set containing all base functions on countable subsets of `ω₂^M`. -/
-def bucketDBaseSpace (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
+def leftSepBaseSpace (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   cntSubsetsIn M (ZFSet.prod (ZFSet.prod (aleph2In M) ZFSet.omega) (cntSubsetsIn M (aleph2In M)))
 
-lemma bucketDBaseSpace_mem : bucketDBaseSpace M ∈ M :=
+lemma leftSepBaseSpace_mem : leftSepBaseSpace M ∈ M :=
   cntSubsetsIn_mem (TransitiveModel.prod_mem
     (TransitiveModel.prod_mem aleph2In_mem TransitiveModel.omega_mem)
     (cntSubsetsIn_mem aleph2In_mem))
 
-lemma mem_bucketDBaseSpace_of_isLeftSepBase {E D B : ZFSet.{u}}
+lemma mem_leftSepBaseSpace_of_isLeftSepBase {E D B : ZFSet.{u}}
     (hDCnt : D ∈ cntSubsetsIn M (aleph2In M)) (hBM : B ∈ M) (hB : IsLeftSepBase M E D B) :
-    B ∈ bucketDBaseSpace M := by
+    B ∈ leftSepBaseSpace M := by
   have hT := TransitiveModel.trans (M := M)
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -455,8 +455,8 @@ private lemma definable4_leftSepLe_pred :
 `(Dp, Bp)` and `(Dq, Bq)` when `Bp, Bq` are functions). -/
 private lemma definable4_leftSepLe_pair :
     Definable2 M (fun q p =>
-      ∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ Bq1 ∈ bucketDBaseSpace M, ∃ Bq2 ∈ bucketDBaseSpace M,
-      ∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ Bp1 ∈ bucketDBaseSpace M, ∃ Bp2 ∈ bucketDBaseSpace M,
+      ∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ Bq1 ∈ leftSepBaseSpace M, ∃ Bq2 ∈ leftSepBaseSpace M,
+      ∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ Bp1 ∈ leftSepBaseSpace M, ∃ Bp2 ∈ leftSepBaseSpace M,
         q = ZFSet.pair Dq (ZFSet.pair Bq1 Bq2) ∧ p = ZFSet.pair Dp (ZFSet.pair Bp1 Bp2) ∧
         IsLeftSepBase M ∅ Dp Bp1 ∧ IsLeftSepBase M ∅ Dq Bq1 ∧
         IsLeftSepBase M (limitOrdsOmega2 M) Dp Bp2 ∧ IsLeftSepBase M (limitOrdsOmega2 M) Dq Bq2 ∧
@@ -464,7 +464,7 @@ private lemma definable4_leftSepLe_pair :
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have hCM : cntSubsetsIn M (aleph2In M) ∈ M := cntSubsetsIn_mem aleph2In_mem
-  have hBM : bucketDBaseSpace M ∈ M := bucketDBaseSpace_mem
+  have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
   have hL0 := definable2_isLeftSepBase (M := M) (TransitiveModel.empty_mem M)
   have hLE := definable2_isLeftSepBase (M := M) (limitOrdsOmega2_mem (M := M))
   have hLePred := definable4_leftSepLe_pred (M := M)
@@ -577,8 +577,8 @@ private lemma definable4_leftSepLe_pair :
     and_congr_right fun hBp2 => and_congr_right fun hBq2 =>
     and_congr (hLeIff hBp1 hBq1) (hLeIff hBp2 hBq2)
 
-/-- The empty base condition `(∅, (∅, ∅))` satisfies `IsBucketDCond`. -/
-lemma isBucketDCond_empty : IsBucketDCond M ∅ ∅ ∅ := by
+/-- The empty base condition `(∅, (∅, ∅))` satisfies `IsLeftSepBaseCond`. -/
+lemma isLeftSepBaseCond_empty : IsLeftSepBaseCond M ∅ ∅ ∅ := by
   have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
   have h0Cnt : (∅ : ZFSet.{u}) ∈ cntSubsetsIn M (aleph2In M) :=
     (mem_cntSubsetsIn aleph2In_mem).mpr ⟨h0M, fun _ h => (ZFSet.notMem_empty _ h).elim,
@@ -598,35 +598,35 @@ lemma isBucketDCond_empty : IsBucketDCond M ∅ ∅ ∅ := by
 /-- The poset of countable left-separated bases: conditions are `(D, (B₁, B₂))` where `D ⊆ ω₂^M` is
 countable, `B₁` is a left-separated clopen base on `D`, and `B₂` is a left-separated clopen base on
 `D` discrete on `limitOrdsOmega2 M`. -/
-def bucketDPoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
+def leftSepBasePoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
   P := ZFSet.sep (fun p => ∃ D ∈ cntSubsetsIn M (aleph2In M),
-      ∃ B₁ ∈ bucketDBaseSpace M, ∃ B₂ ∈ bucketDBaseSpace M,
+      ∃ B₁ ∈ leftSepBaseSpace M, ∃ B₂ ∈ leftSepBaseSpace M,
         p = ZFSet.pair D (ZFSet.pair B₁ B₂) ∧
         IsLeftSepBase M ∅ D B₁ ∧ IsLeftSepBase M (limitOrdsOmega2 M) D B₂)
     (ZFSet.prod (cntSubsetsIn M (aleph2In M))
-      (ZFSet.prod (bucketDBaseSpace M) (bucketDBaseSpace M)))
+      (ZFSet.prod (leftSepBaseSpace M) (leftSepBaseSpace M)))
   le := ZFSet.sep (fun pr => ∃ q ∈ ZFSet.prod (cntSubsetsIn M (aleph2In M))
-        (ZFSet.prod (bucketDBaseSpace M) (bucketDBaseSpace M)),
+        (ZFSet.prod (leftSepBaseSpace M) (leftSepBaseSpace M)),
       ∃ p ∈ ZFSet.prod (cntSubsetsIn M (aleph2In M))
-        (ZFSet.prod (bucketDBaseSpace M) (bucketDBaseSpace M)),
+        (ZFSet.prod (leftSepBaseSpace M) (leftSepBaseSpace M)),
         pr = ZFSet.pair q p ∧
-        ∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ Bq1 ∈ bucketDBaseSpace M, ∃ Bq2 ∈ bucketDBaseSpace M,
-        ∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ Bp1 ∈ bucketDBaseSpace M, ∃ Bp2 ∈ bucketDBaseSpace M,
+        ∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ Bq1 ∈ leftSepBaseSpace M, ∃ Bq2 ∈ leftSepBaseSpace M,
+        ∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ Bp1 ∈ leftSepBaseSpace M, ∃ Bp2 ∈ leftSepBaseSpace M,
           q = ZFSet.pair Dq (ZFSet.pair Bq1 Bq2) ∧ p = ZFSet.pair Dp (ZFSet.pair Bp1 Bp2) ∧
           IsLeftSepBase M ∅ Dp Bp1 ∧ IsLeftSepBase M ∅ Dq Bq1 ∧
           IsLeftSepBase M (limitOrdsOmega2 M) Dp Bp2 ∧ IsLeftSepBase M (limitOrdsOmega2 M) Dq Bq2 ∧
           LeftSepLe Dp Bp1 Dq Bq1 ∧ LeftSepLe Dp Bp2 Dq Bq2)
     (ZFSet.prod
-      (ZFSet.prod (cntSubsetsIn M (aleph2In M)) (ZFSet.prod (bucketDBaseSpace M)
-        (bucketDBaseSpace M)))
-      (ZFSet.prod (cntSubsetsIn M (aleph2In M)) (ZFSet.prod (bucketDBaseSpace M)
-        (bucketDBaseSpace M))))
+      (ZFSet.prod (cntSubsetsIn M (aleph2In M)) (ZFSet.prod (leftSepBaseSpace M)
+        (leftSepBaseSpace M)))
+      (ZFSet.prod (cntSubsetsIn M (aleph2In M)) (ZFSet.prod (leftSepBaseSpace M)
+        (leftSepBaseSpace M))))
   one := ZFSet.pair ∅ (ZFSet.pair ∅ ∅)
   P_mem := by
     have hT := TransitiveModel.trans (M := M)
     have hNe := TransitiveModel.nonempty (M := M)
     have hCM : cntSubsetsIn M (aleph2In M) ∈ M := cntSubsetsIn_mem aleph2In_mem
-    have hBM : bucketDBaseSpace M ∈ M := bucketDBaseSpace_mem
+    have hBM : leftSepBaseSpace M ∈ M := leftSepBaseSpace_mem
     have hL0 := definable2_isLeftSepBase (M := M) (TransitiveModel.empty_mem M)
     have hLE := definable2_isLeftSepBase (M := M) (limitOrdsOmega2_mem (M := M))
     have hTriple : DefinablePred M (fun ρ => ρ 0 = ZFSet.pair (ρ 1) (ZFSet.pair (ρ 2) (ρ 3))) :=
@@ -636,7 +636,7 @@ def bucketDPoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
         exact ⟨fun ⟨pr, _, hpr, hq⟩ => hpr ▸ hq,
           fun h => ⟨ZFSet.pair (ρ 2) (ρ 3), TransitiveModel.pair_mem (hρ 2) (hρ 3), rfl, h⟩⟩
     have hD1 : Definable1 M (fun p => ∃ D ∈ cntSubsetsIn M (aleph2In M),
-        ∃ B₁ ∈ bucketDBaseSpace M, ∃ B₂ ∈ bucketDBaseSpace M,
+        ∃ B₁ ∈ leftSepBaseSpace M, ∃ B₂ ∈ leftSepBaseSpace M,
           p = ZFSet.pair D (ZFSet.pair B₁ B₂) ∧
           IsLeftSepBase M ∅ D B₁ ∧ IsLeftSepBase M (limitOrdsOmega2 M) D B₂) :=
       (DefinablePred.bex_const hT hCM (DefinablePred.bex_const hT hBM
@@ -651,18 +651,18 @@ def bucketDPoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
     have hT := TransitiveModel.trans (M := M)
     have hNe := TransitiveModel.nonempty (M := M)
     have hAmbM := TransitiveModel.prod_mem (cntSubsetsIn_mem (M := M) aleph2In_mem)
-      (TransitiveModel.prod_mem (bucketDBaseSpace_mem (M := M)) (bucketDBaseSpace_mem (M := M)))
+      (TransitiveModel.prod_mem (leftSepBaseSpace_mem (M := M)) (leftSepBaseSpace_mem (M := M)))
     have hLe2 := definable4_leftSepLe_pair (M := M)
     have hD1 : Definable1 M (fun pr =>
         ∃ q ∈ ZFSet.prod (cntSubsetsIn M (aleph2In M))
-          (ZFSet.prod (bucketDBaseSpace M) (bucketDBaseSpace M)),
+          (ZFSet.prod (leftSepBaseSpace M) (leftSepBaseSpace M)),
         ∃ p ∈ ZFSet.prod (cntSubsetsIn M (aleph2In M))
-          (ZFSet.prod (bucketDBaseSpace M) (bucketDBaseSpace M)),
+          (ZFSet.prod (leftSepBaseSpace M) (leftSepBaseSpace M)),
           pr = ZFSet.pair q p ∧
-          ∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ Bq1 ∈ bucketDBaseSpace M,
-            ∃ Bq2 ∈ bucketDBaseSpace M,
-          ∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ Bp1 ∈ bucketDBaseSpace M,
-            ∃ Bp2 ∈ bucketDBaseSpace M,
+          ∃ Dq ∈ cntSubsetsIn M (aleph2In M), ∃ Bq1 ∈ leftSepBaseSpace M,
+            ∃ Bq2 ∈ leftSepBaseSpace M,
+          ∃ Dp ∈ cntSubsetsIn M (aleph2In M), ∃ Bp1 ∈ leftSepBaseSpace M,
+            ∃ Bp2 ∈ leftSepBaseSpace M,
             q = ZFSet.pair Dq (ZFSet.pair Bq1 Bq2) ∧ p = ZFSet.pair Dp (ZFSet.pair Bp1 Bp2) ∧
             IsLeftSepBase M ∅ Dp Bp1 ∧ IsLeftSepBase M ∅ Dq Bq1 ∧
             IsLeftSepBase M (limitOrdsOmega2 M) Dp Bp2 ∧
@@ -676,9 +676,9 @@ def bucketDPoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
   one_mem := TransitiveModel.pair_mem (TransitiveModel.empty_mem M)
     (TransitiveModel.pair_mem (TransitiveModel.empty_mem M) (TransitiveModel.empty_mem M))
   one_mem_P := by
-    obtain ⟨h0C, h0M, _, hB1, hB2⟩ := isBucketDCond_empty (M := M)
-    have h0B : (∅ : ZFSet.{u}) ∈ bucketDBaseSpace M :=
-      mem_bucketDBaseSpace_of_isLeftSepBase h0C h0M hB1
+    obtain ⟨h0C, h0M, _, hB1, hB2⟩ := isLeftSepBaseCond_empty (M := M)
+    have h0B : (∅ : ZFSet.{u}) ∈ leftSepBaseSpace M :=
+      mem_leftSepBaseSpace_of_isLeftSepBase h0C h0M hB1
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h0C, ZFSet.pair_mem_prod.mpr ⟨h0B, h0B⟩⟩,
       ∅, h0C, ∅, h0B, ∅, h0B, rfl, hB1, hB2⟩
   le_subset := by
@@ -715,9 +715,9 @@ def bucketDPoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
   le_one := by
     intro q hq
     obtain ⟨hqA, Dq, hDq, Bq1, hBq1, Bq2, hBq2, rfl, hL1q, hL2q⟩ := ZFSet.mem_sep.mp hq
-    obtain ⟨h0C, h0M, _, hL10, hL20⟩ := isBucketDCond_empty (M := M)
-    have h0B : (∅ : ZFSet.{u}) ∈ bucketDBaseSpace M :=
-      mem_bucketDBaseSpace_of_isLeftSepBase h0C h0M hL10
+    obtain ⟨h0C, h0M, _, hL10, hL20⟩ := isLeftSepBaseCond_empty (M := M)
+    have h0B : (∅ : ZFSet.{u}) ∈ leftSepBaseSpace M :=
+      mem_leftSepBaseSpace_of_isLeftSepBase h0C h0M hL10
     have h0A := ZFSet.pair_mem_prod.mpr ⟨h0C, ZFSet.pair_mem_prod.mpr ⟨h0B, h0B⟩⟩
     have hLeEmpty : ∀ Bq, LeftSepLe ∅ ∅ Dq Bq := fun Bq =>
       ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ h => (ZFSet.notMem_empty _ h).elim,
@@ -726,28 +726,28 @@ def bucketDPoset (M : Set ZFSet.{u}) [TransitiveModel M] : ForcingPoset M where
       _, hqA, _, h0A, rfl, Dq, hDq, Bq1, hBq1, Bq2, hBq2, ∅, h0C, ∅, h0B, ∅, h0B,
       rfl, rfl, hL10, hL1q, hL20, hL2q, hLeEmpty Bq1, hLeEmpty Bq2⟩
 
-lemma mem_bucketDPoset_P {p : ZFSet.{u}} :
-    p ∈ (bucketDPoset M).P ↔ ∃ D B₁ B₂, p = ZFSet.pair D (ZFSet.pair B₁ B₂) ∧
-      IsBucketDCond M D B₁ B₂ := by
+lemma mem_leftSepBasePoset_P {p : ZFSet.{u}} :
+    p ∈ (leftSepBasePoset M).P ↔ ∃ D B₁ B₂, p = ZFSet.pair D (ZFSet.pair B₁ B₂) ∧
+      IsLeftSepBaseCond M D B₁ B₂ := by
   have hT := TransitiveModel.trans (M := M)
-  unfold bucketDPoset; dsimp only
+  unfold leftSepBasePoset; dsimp only
   constructor
   · intro hp
     obtain ⟨_, D, hDC, B1, hB1, B2, hB2, rfl, hL1, hL2⟩ := ZFSet.mem_sep.mp hp
-    exact ⟨D, B1, B2, rfl, hDC, hT bucketDBaseSpace_mem hB1, hT bucketDBaseSpace_mem hB2, hL1, hL2⟩
+    exact ⟨D, B1, B2, rfl, hDC, hT leftSepBaseSpace_mem hB1, hT leftSepBaseSpace_mem hB2, hL1, hL2⟩
   · rintro ⟨D, B1, B2, rfl, hDC, hB1M, hB2M, hL1, hL2⟩
-    have hB1 := mem_bucketDBaseSpace_of_isLeftSepBase hDC hB1M hL1
-    have hB2 := mem_bucketDBaseSpace_of_isLeftSepBase hDC hB2M hL2
+    have hB1 := mem_leftSepBaseSpace_of_isLeftSepBase hDC hB1M hL1
+    have hB2 := mem_leftSepBaseSpace_of_isLeftSepBase hDC hB2M hL2
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hDC, ZFSet.pair_mem_prod.mpr ⟨hB1, hB2⟩⟩,
       D, hDC, B1, hB1, B2, hB2, rfl, hL1, hL2⟩
 
-lemma le_bucketDPoset_iff {Dq Bq1 Bq2 Dp Bp1 Bp2 : ZFSet.{u}} :
-    (bucketDPoset M).Le (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2))
+lemma le_leftSepBasePoset_iff {Dq Bq1 Bq2 Dp Bp1 Bp2 : ZFSet.{u}} :
+    (leftSepBasePoset M).Le (ZFSet.pair Dq (ZFSet.pair Bq1 Bq2))
       (ZFSet.pair Dp (ZFSet.pair Bp1 Bp2)) ↔
-    IsBucketDCond M Dp Bp1 Bp2 ∧ IsBucketDCond M Dq Bq1 Bq2 ∧
+    IsLeftSepBaseCond M Dp Bp1 Bp2 ∧ IsLeftSepBaseCond M Dq Bq1 Bq2 ∧
     LeftSepLe Dp Bp1 Dq Bq1 ∧ LeftSepLe Dp Bp2 Dq Bq2 := by
   have hT := TransitiveModel.trans (M := M)
-  unfold ForcingPoset.Le bucketDPoset
+  unfold ForcingPoset.Le leftSepBasePoset
   dsimp only
   rw [ZFSet.mem_sep]
   constructor
@@ -758,23 +758,23 @@ lemma le_bucketDPoset_iff {Dq Bq1 Bq2 Dp Bp1 Bp2 : ZFSet.{u}} :
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hqB
     obtain ⟨rfl, hpB⟩ := ZFSet.pair_inj.mp (h2.trans hpEq)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpB
-    exact ⟨⟨hDp', hT bucketDBaseSpace_mem hBp1', hT bucketDBaseSpace_mem hBp2', hL1p, hL2p⟩,
-      ⟨hDq', hT bucketDBaseSpace_mem hBq1', hT bucketDBaseSpace_mem hBq2', hL1q, hL2q⟩,
+    exact ⟨⟨hDp', hT leftSepBaseSpace_mem hBp1', hT leftSepBaseSpace_mem hBp2', hL1p, hL2p⟩,
+      ⟨hDq', hT leftSepBaseSpace_mem hBq1', hT leftSepBaseSpace_mem hBq2', hL1q, hL2q⟩,
       hLe1, hLe2⟩
   · rintro ⟨⟨hDp, hBp1M, hBp2M, hL1p, hL2p⟩, ⟨hDq, hBq1M, hBq2M, hL1q, hL2q⟩, hLe1, hLe2⟩
-    have hBp1 := mem_bucketDBaseSpace_of_isLeftSepBase hDp hBp1M hL1p
-    have hBp2 := mem_bucketDBaseSpace_of_isLeftSepBase hDp hBp2M hL2p
-    have hBq1 := mem_bucketDBaseSpace_of_isLeftSepBase hDq hBq1M hL1q
-    have hBq2 := mem_bucketDBaseSpace_of_isLeftSepBase hDq hBq2M hL2q
+    have hBp1 := mem_leftSepBaseSpace_of_isLeftSepBase hDp hBp1M hL1p
+    have hBp2 := mem_leftSepBaseSpace_of_isLeftSepBase hDp hBp2M hL2p
+    have hBq1 := mem_leftSepBaseSpace_of_isLeftSepBase hDq hBq1M hL1q
+    have hBq2 := mem_leftSepBaseSpace_of_isLeftSepBase hDq hBq2M hL2q
     have hqA := ZFSet.pair_mem_prod.mpr ⟨hDq, ZFSet.pair_mem_prod.mpr ⟨hBq1, hBq2⟩⟩
     have hpA := ZFSet.pair_mem_prod.mpr ⟨hDp, ZFSet.pair_mem_prod.mpr ⟨hBp1, hBp2⟩⟩
     exact ⟨ZFSet.pair_mem_prod.mpr ⟨hqA, hpA⟩, _, hqA, _, hpA, rfl,
       Dq, hDq, Bq1, hBq1, Bq2, hBq2, Dp, hDp, Bp1, hBp1, Bp2, hBp2,
       rfl, rfl, hL1p, hL1q, hL2p, hL2q, hLe1, hLe2⟩
 
-/-- Under `GCHIn M`, `bucketDPoset M` has cardinality at most `ℵ₂^M`. -/
-lemma bucketDPoset_P_size (hGCH : GCHIn M) :
-    HasInjectionIn M (bucketDPoset M).P (aleph2In M) := by
+/-- Under `GCHIn M`, `leftSepBasePoset M` has cardinality at most `ℵ₂^M`. -/
+lemma leftSepBasePoset_P_size (hGCH : GCHIn M) :
+    HasInjectionIn M (leftSepBasePoset M).P (aleph2In M) := by
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -798,29 +798,29 @@ lemma bucketDPoset_P_size (hGCH : GCHIn M) :
       (aleph2In M) :=
     hasInjectionIn_trans hXM (TransitiveModel.prod_mem h2M h2M) h2M
       (hasInjectionIn_prod_map (TransitiveModel.prod_mem h2M hW) hCM h2M h2M hProd1 hCInj2) h22Inj2
-  have hBInj2 : HasInjectionIn M (bucketDBaseSpace M) (aleph2In M) :=
+  have hBInj2 : HasInjectionIn M (leftSepBaseSpace M) (aleph2In M) :=
     hasInjectionIn_cntSubsetsIn_of_gch_regular hGCH h2M h2Reg hW2Lt hXM hXInj2
   have hBBInj2 : HasInjectionIn M
-      (ZFSet.prod (bucketDBaseSpace M) (bucketDBaseSpace M)) (aleph2In M) :=
-    hasInjectionIn_trans (TransitiveModel.prod_mem bucketDBaseSpace_mem bucketDBaseSpace_mem)
+      (ZFSet.prod (leftSepBaseSpace M) (leftSepBaseSpace M)) (aleph2In M) :=
+    hasInjectionIn_trans (TransitiveModel.prod_mem leftSepBaseSpace_mem leftSepBaseSpace_mem)
       (TransitiveModel.prod_mem h2M h2M) h2M
-      (hasInjectionIn_prod_map bucketDBaseSpace_mem bucketDBaseSpace_mem h2M h2M hBInj2 hBInj2)
+      (hasInjectionIn_prod_map leftSepBaseSpace_mem leftSepBaseSpace_mem h2M h2M hBInj2 hBInj2)
       h22Inj2
   have hAmbInj2 : HasInjectionIn M
       (ZFSet.prod (cntSubsetsIn M (aleph2In M))
-        (ZFSet.prod (bucketDBaseSpace M) (bucketDBaseSpace M))) (aleph2In M) :=
+        (ZFSet.prod (leftSepBaseSpace M) (leftSepBaseSpace M))) (aleph2In M) :=
     hasInjectionIn_trans
       (TransitiveModel.prod_mem hCM
-        (TransitiveModel.prod_mem bucketDBaseSpace_mem bucketDBaseSpace_mem))
+        (TransitiveModel.prod_mem leftSepBaseSpace_mem leftSepBaseSpace_mem))
       (TransitiveModel.prod_mem h2M h2M) h2M
       (hasInjectionIn_prod_map hCM
-        (TransitiveModel.prod_mem bucketDBaseSpace_mem bucketDBaseSpace_mem) h2M h2M hCInj2 hBBInj2)
+        (TransitiveModel.prod_mem leftSepBaseSpace_mem leftSepBaseSpace_mem) h2M h2M hCInj2 hBBInj2)
       h22Inj2
-  exact hasInjectionIn_trans (bucketDPoset M).P_mem
+  exact hasInjectionIn_trans (leftSepBasePoset M).P_mem
     (TransitiveModel.prod_mem hCM
-      (TransitiveModel.prod_mem bucketDBaseSpace_mem bucketDBaseSpace_mem))
-    h2M (hasInjectionIn_of_subset (bucketDPoset M).P_mem
-      (by unfold bucketDPoset; dsimp only; exact ZFSet.sep_subset)) hAmbInj2
+      (TransitiveModel.prod_mem leftSepBaseSpace_mem leftSepBaseSpace_mem))
+    h2M (hasInjectionIn_of_subset (leftSepBasePoset M).P_mem
+      (by unfold leftSepBasePoset; dsimp only; exact ZFSet.sep_subset)) hAmbInj2
 
 end
 

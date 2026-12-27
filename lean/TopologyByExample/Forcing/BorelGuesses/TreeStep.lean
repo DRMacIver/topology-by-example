@@ -72,9 +72,9 @@ namespace CoherentNormality
 
 /-- The value of a name is read from the branch. -/
 private theorem exists_reading_of_name {σ Z : ZFSet.{u}} (hσ : σ ∈ N.carrier)
-    (hσn : IsName (b3SouslinTreePoset S hS hT).P σ) (hZ : Z ∈ N.carrier) :
+    (hσn : IsName (souslinTreePoset S hS hT).P σ) (hZ : Z ∈ N.carrier) :
     ∃ E, Reading N hS hT Z E fun b ↦ val b σ := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let R (p z : ZFSet.{u}) := z ∈ Z ∧ ForcesMem P p (check P.one z) σ
   have hR : Definable2 N.carrier R := (((definable3_forcesMem_check N P hZ).reindex
     (fun | 0 => 1 | 1 => 0 | n => n)).spec hσ).of_iff fun _ _ ↦ Iff.rfl
@@ -87,7 +87,7 @@ private theorem exists_reading_of_name {σ Z : ZFSet.{u}} (hσ : σ ∈ N.carrie
   refine ⟨_, pairSep_mem hR hS hZ, hZ, fun s hs t ht h z hz ↦ ?_,
     fun b hb ↦ ⟨σ, hσ, hσn, rfl⟩, fun b hb z hz ↦ ?_⟩
   · obtain ⟨-, hz, h'⟩ := (hE s z).mp hz
-    exact (hE t z).mpr ⟨ht, hz, h'.mono ((souslinTreePoset_le_iff N hS hT).mpr ⟨ht, hs, h⟩)⟩
+    exact (hE t z).mpr ⟨ht, hz, h'.mono ((souslinTreePoset_le_iff hS hT).mpr ⟨ht, hs, h⟩)⟩
   · have h := truth_mem hb (check_mem P.one_mem (N.model.trans hZ hz)) hσ
       (isName_check P.one_mem_P _) hσn
     rw [val_check hb.one_mem] at h
@@ -97,13 +97,13 @@ private theorem exists_reading_of_name {σ Z : ZFSet.{u}} (hσ : σ ∈ N.carrie
 /-- A node of the branch forces that the value of the name `τ` solves the equations given by the
 value of the name `σ`. -/
 private theorem exists_forces_solves {σ τ : ZFSet.{u}} (hσ : σ ∈ N.carrier)
-    (hσn : IsName (b3SouslinTreePoset S hS hT).P σ) (hτ : τ ∈ N.carrier)
-    (hτn : IsName (b3SouslinTreePoset S hS hT).P τ)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+    (hσn : IsName (souslinTreePoset S hS hT).P σ) (hτ : τ ∈ N.carrier)
+    (hτn : IsName (souslinTreePoset S hS hT).P τ)
+    (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (h : SolvesEquations κ w (val b σ) (val b τ)) :
-    ∃ s ∈ b, ∀ b' (_ : IsGeneric (b3SouslinTreePoset S hS hT) b'), s ∈ b' →
+    ∃ s ∈ b, ∀ b' (_ : IsGeneric (souslinTreePoset S hS hT) b'), s ∈ b' →
       SolvesEquations κ w (val b' σ) (val b' τ) := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   have hκ : κ ∈ N.carrier := aleph1In_mem
   let ρ : ℕ → ZFSet.{u} := fun
     | 0 => check P.one κ | 1 => check P.one w | 2 => σ | _ => τ
@@ -136,7 +136,7 @@ private def Settles₂ (κ' S E₁ E₂ d g s : ZFSet.{u}) : Prop :=
 /-- A choice of levels whose nodes decide the function and the relation. -/
 private theorem exists_heights₂ (r₁ : Reading N hS hT (ZFSet.prod κ κ) E₁ R₁)
     (r₂ : Reading N hS hT (ZFSet.prod κ κ) E₂ R₂) (hd : d ∈ S)
-    (hf : ∀ b (_ : IsGeneric (b3SouslinTreePoset S hS hT) b), d ∈ b → ZFSet.IsFunc κ κ (R₂ b)) :
+    (hf : ∀ b (_ : IsGeneric (souslinTreePoset S hS hT) b), d ∈ b → ZFSet.IsFunc κ κ (R₂ b)) :
     ∃ z ∈ N.carrier, ZFSet.IsFunc κ κ z ∧ ∀ g γ, ZFSet.pair g γ ∈ z →
       ∀ s ∈ S, γ ⊆ dom s → Settles₂ κ S E₁ E₂ d g s := by
   have hκ : κ ∈ N.carrier := aleph1In_mem
@@ -197,7 +197,7 @@ private theorem exists_differs (r₁ : Reading N hS hT (ZFSet.prod κ κ) E₁ R
     (hzf : ZFSet.IsFunc κ κ z)
     (hzs : ∀ g γ, ZFSet.pair g γ ∈ z → ∀ s ∈ S, γ ⊆ dom s → Settles₂ κ S E₁ E₂ d g s)
     (hc : c ∈ S) (hdc : d ⊆ c)
-    (hsol : ∀ b (_ : IsGeneric (b3SouslinTreePoset S hS hT) b), c ∈ b →
+    (hsol : ∀ b (_ : IsGeneric (souslinTreePoset S hS hT) b), c ∈ b →
       SolvesEquations κ w (R₁ b) (R₃ b)) :
     ∃ t ∈ S, c ⊆ t ∧ Differs κ S E₂ E₃ z t := by
   have hκ : κ ∈ N.carrier := aleph1In_mem
@@ -262,10 +262,10 @@ open CoherentNormality
 
 /-- **Borel guesses are missed after forcing with a Souslin tree.** -/
 theorem borelGuessesMissedIn_extend (hS : S ∈ N.carrier)
-    (hT : IsBinarySouslinTreeIn N.carrier S) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
+    (hT : IsBinarySouslinTreeIn N.carrier S) (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     BorelGuessesMissedIn (N.extend _ hb).carrier := by
   intro C hC f hf hff
-  rw [ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb] at hff ⊢
+  rw [ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb] at hff ⊢
   have hNK : N.carrier ⊆ (N.extend _ hb).carrier := subset_genericExtension _ hb.one_mem
   have hκ : κ ∈ N.carrier := aleph1In_mem
   have hκK := hNK hκ
@@ -281,7 +281,7 @@ theorem borelGuessesMissedIn_extend (hS : S ∈ N.carrier)
     hb hκ omega_mem hκκ hf hff
   obtain ⟨z, hz, hzf, hzs⟩ := exists_heights₂ r₁ r₂ (hb.subset hd) hfd
   have hzK := hNK hz
-  let B := genericSet (b3SouslinTreePoset S hS hT) b
+  let B := genericSet (souslinTreePoset S hS hT) b
   have hB : B ∈ (N.extend _ hb).carrier := genericSet_mem_genericExtension _ hb.toIsFilter
   have hBm {s} : s ∈ B ↔ s ∈ b := mem_genericSet hb.subset
   let A := ZFSet.sep (fun g ↦ ∃ s ∈ B, ∃ γ ∈ κ,

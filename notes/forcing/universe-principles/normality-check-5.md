@@ -83,7 +83,7 @@ b_j n K inside B(a,n) for almost all j. If e is not in A then y(e,m) is in b_j n
 
 ### Theorem 5, Lemma 5a, Lemma 5b, Theorem 5c
 **The Lean forcing is the one treated.** `ProperIteration.souslinFree A = alternate A (TreePoset.iterSpec ...)`: length omega2, countable supports, A at even stages (limits
-are even), and at odd stages the tree poset of that stage (`eval_eq_treePoset`). Every theorem of `RealisedSouslinFree.lean` goes through `realised_souslinFree` over a ground model of CH. The other posets are
+are even), and at odd stages the tree poset of that stage (`TreePoset.stage_eval_eq_treePoset`). Every theorem of `RealisedSouslinFree.lean` goes through `realised_souslinFree` over a ground model of CH. The other posets are
 Mathias, Miller, filter-Miller, Laver, Hechler, narrow, promise, wide, Sacks, and mixtures with Cohen forcing at limits.
 
 *Lemma 5a.* In `TreePoset/Poset.lean` a condition is (a,F) with a an antichain, each tree of a node of a watched by a promise in F, and a height at which every

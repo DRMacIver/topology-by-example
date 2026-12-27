@@ -41,7 +41,7 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
     (hT1 : HasInjectionIn M.carrier T (aleph1In M.carrier))
     (hTN : T ∈ (M.extend _ hU).carrier)
     (hT' : IsBinarySouslinTreeIn (M.extend _ hU).carrier T) :
-    ∃ D : ChainData (M.extend _ hU).carrier, D.S = b3SouslinTreePoset T hTN hT' ∧ D.Pt = Q.Pt ∧
+    ∃ D : ChainData (M.extend _ hU).carrier, D.S = souslinTreePoset T hTN hT' ∧ D.Pt = Q.Pt ∧
       ∃ X ∈ (M.extend _ hU).carrier, ZFSet.IsFunc Q.Pt (powersetIn M.carrier ZFSet.omega) X ∧
         ZFSet.IsFunc Q.Pt (infs M.carrier) D.nb ∧
           (∀ j ∈ Q.Pt, ZFSet.pair (ZFSet.omega \ apply X j) (apply D.nb j) ∈ Q.R) ∧
@@ -57,7 +57,7 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
   have hR := hsub Q.R_mem
   have hO := hsub Q.offTab_mem
   have hk := hsub Q.tab_mem
-  have hle := @souslinTreePoset_le_iff (M.extend _ hU) T hTN hT'
+  have hle := @souslinTreePoset_le_iff _ _ T hTN hT'
   obtain ⟨H, hHN, hH⟩ : ∃ H ∈ N, ∀ t, t ∈ H ↔ t ∈ U :=
     ⟨_, genericSet_mem_genericExtension _ hU.toIsFilter, fun t ↦ mem_genericSet hU.subset⟩
   have hHi : H ⊆ infs M.carrier := fun b hb ↦ hU.subset ((hH b).mp hb)
@@ -92,7 +92,7 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
     rintro ⟨-, b, hb, i, hi, h, h'⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
     exact ⟨hb, hi, (Q.mem_tab.mp h').2⟩
-  have hfin : b3FinSubsetsIn N Q.Pt ∈ N := b3FinSubsetsIn_mem hPt
+  have hfin : finSubsetsIn N Q.Pt ∈ N := finSubsetsIn_mem hPt
   obtain ⟨θ, hθ, hθr, hθ1, hs⟩ := exists_regular_uncountable_cardinal_with
     (pair_mem (pair_mem hPt hfin) (pair_mem hTN hHN))
   have htr {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ heredCardLtIn N θ) :
@@ -105,9 +105,9 @@ theorem exists_chainData (ht : ¬ TowerNumberEqAleph1In M.carrier)
     θ_mem := hθ
     θ_reg := hθr
     θ_large := hθ1
-    S := b3SouslinTreePoset T hTN hT'
+    S := souslinTreePoset T hTN hT'
     small := (htr (htr hs).2).1
-    ccc := b3SouslinTreePoset_hasCCC T hTN hT'
+    ccc := souslinTreePoset_hasCCC T hTN hT'
     Pt := Q.Pt
     Pt_small := (htr (htr hs).1).1
     fins_small := (htr (htr hs).1).2

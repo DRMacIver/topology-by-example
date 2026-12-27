@@ -55,11 +55,11 @@ private theorem value_mem_nsvPosetP (hA : ∀ α ∈ aleph1In V₀, apply A α =
   have hT : nsvTriplesIn N C = nsvTriplesIn V₀ C := by
     ext t
     simp only [mem_nsvTriplesIn, h1]
-  have hF {G : ZFSet.{u}} (hG : G ∈ nsvFinSubsetsIn V₀ (nsvAllTriples V₀))
-      (hs : G ⊆ nsvTriplesIn V₀ C) : G ∈ nsvFinSubsetsIn N (nsvTriplesIn N C) := by
-    obtain ⟨h, -, h'⟩ := (mem_nsvFinSubsetsIn nsvAllTriples_mem).mp hG
-    rw [hT, nsvFinSubsetsIn_eq_of_subset hVN (nsvTriplesIn_mem hC)]
-    exact (mem_nsvFinSubsetsIn (nsvTriplesIn_mem hC)).mpr ⟨h, hs, h'⟩
+  have hF {G : ZFSet.{u}} (hG : G ∈ finSubsetsIn V₀ (nsvAllTriples V₀))
+      (hs : G ⊆ nsvTriplesIn V₀ C) : G ∈ finSubsetsIn N (nsvTriplesIn N C) := by
+    obtain ⟨h, -, h'⟩ := (mem_finSubsetsIn nsvAllTriples_mem).mp hG
+    rw [hT, finSubsetsIn_eq_of_subset hVN (nsvTriplesIn_mem hC)]
+    exact (mem_finSubsetsIn (nsvTriplesIn_mem hC)).mpr ⟨h, hs, h'⟩
   -- the numbers in a basic set of `A` belong to `c` and to the basic set of `B`
   have hbasic {t ξ α k m : ZFSet.{u}} (ht : t ∈ nsvTriplesIn V₀ C)
       (he : t = ZFSet.pair (ZFSet.pair ξ α) k) (hm : m ∈ nsvBasicSet A ξ α k) :
@@ -81,7 +81,7 @@ namespace ProductMartin
 
 /-- **The posets of the tower are `σ`-centred.** -/
 theorem isSigmaCentredIn_nsvPoset
-    (hM : ProductMartin V N (b3ProdPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
+    (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
     (h1 : aleph1In V = aleph1In V₀) (hcω : c ⊆ ZFSet.omega)
     (hA : ∀ α ∈ aleph1In V₀, apply A α = apply B α ∩ c) (hAV : A ∈ V) {C : ZFSet.{u}}
     (hC : C ∈ clubsIn V₀) (hAN : A ∈ N) (hCN : C ∈ N) :
@@ -137,8 +137,7 @@ theorem isSigmaCentredIn_nsvPoset
           obtain ⟨q, hq, n, hn, h⟩ := hm x hx
           exact ⟨n, hn, q, hq, h⟩
   refine ⟨f, hf, hP ▸ hff, fun n hn F hF hFn ↦ ?_⟩
-  rw [nsvFinSubsetsIn_eq (nsvPoset N A C hAN hCN).P_mem,
-    mem_finSubsetsIn_iff (nsvPoset N A C hAN hCN).P_mem] at hF
+  rw [mem_finSubsetsIn_iff (nsvPoset N A C hAN hCN).P_mem] at hF
   obtain ⟨r, hr, hrF⟩ := exists_mem_filter_forall (Q := nsvProdPoset V₀ V hV hB hc) hH1 hd
     (K := K n) (fun x q r h hrq ↦ hKle h hrq) hF.2 fun x hx ↦ by
       have h := hfe x (hP ▸ hF.1 hx)
@@ -166,8 +165,8 @@ theorem martinForRestrictedNSVIn (h : ProductMartin V N T I s) {C₀ C : ZFSet.{
   intro S₀ h₀ S₁ h₁ D hD hdense
   have hAN := h.subset hA
   have hC₀N := h.subset hC₀
-  have hFin := nsvFinSubsetsIn_mem (nsvTriplesIn_mem hC)
-  have hFN {F : ZFSet.{u}} (hF : F ∈ nsvFinSubsetsIn N (nsvTriplesIn N C)) := trans hFin hF
+  have hFin := finSubsetsIn_mem (nsvTriplesIn_mem hC)
+  have hFN {F : ZFSet.{u}} (hF : F ∈ finSubsetsIn N (nsvTriplesIn N C)) := trans hFin hF
   have ho : (nsvPoset N A C hAN hC).one ∈ restrictedP N A C S₀ S₁ :=
     (mem_restrictedP hAN hC).mpr ⟨(nsvPoset N A C hAN hC).one_mem_P, ZFSet.empty_subset _,
       ZFSet.empty_subset _⟩
@@ -179,12 +178,12 @@ theorem martinForRestrictedNSVIn (h : ProductMartin V N T I s) {C₀ C : ZFSet.{
           H₀ ⊆ F₀ ∧ H₁ ⊆ F₁ := by
     rw [ForcingPoset.restrictTo_le_iff, hP, hP, and_iff_right hF, and_iff_right hH,
       nsvPoset_le_iff hAN hC hF.1 hH.1]
-  have hR : Definable2 N (fun ξ p ↦ ∃ F₀ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C),
-      ∃ F₁ ∈ nsvFinSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧
+  have hR : Definable2 N (fun ξ p ↦ ∃ F₀ ∈ finSubsetsIn N (nsvTriplesIn N C),
+      ∃ F₁ ∈ finSubsetsIn N (nsvTriplesIn N C), p = ZFSet.pair F₀ F₁ ∧
         ZFSet.pair (ZFSet.pair ξ F₀) F₁ ∈ D) :=
     ((PureDelta0.bex 2 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 3).and
       (PureDelta0.tripleMem 2 1 0 5)))).toDefinable2 (M := N)
-        [nsvFinSubsetsIn N (nsvTriplesIn N C), D] (by simp [hFin, hD])).of_iff fun _ _ ↦ Iff.rfl
+        [finSubsetsIn N (nsvTriplesIn N C), D] (by simp [hFin, hD])).of_iff fun _ _ ↦ Iff.rfl
   obtain ⟨G, hG, hGP, hG1, hGu, hGd, hGm⟩ := h.exists_filter_centred
     (isReduct_restricted h.subset h.aleph1 hA hC₀ hAN hC hCC h₀ h₁ ho)
     (hasInjectionIn_nsvPosetP hA hC₀) ((isReduct_restricted (fun _ h ↦ h) rfl hAN hC₀N hAN hC hCC
@@ -208,7 +207,7 @@ theorem martinForRestrictedNSVIn (h : ProductMartin V N T I s) {C₀ C : ZFSet.{
 /-- **The tower.** The tower `A` has `σ`-centred posets in `N`, and all restrictions of its posets
 satisfy Martin's axiom for `ℵ₁` dense sets. -/
 theorem existsMartinNSVTowerIn
-    (hM : ProductMartin V N (b3ProdPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
+    (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
     (h1 : aleph1In V = aleph1In V₀) (hcω : c ⊆ ZFSet.omega)
     (hA : ∀ α ∈ aleph1In V₀, apply A α = apply B α ∩ c) (hAV : A ∈ V)
     (hAt : IsIncOmega1TowerIn V A)
@@ -224,16 +223,16 @@ theorem existsMartinNSVTowerIn
 /-- **Products with Souslin trees.** If `U` is trivial, then the product of `U × Π` with a Souslin
 tree of `N` is ccc in `N`. -/
 theorem hasCCC_souslinTree_prod
-    (hM : ProductMartin V N (b3ProdPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
+    (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
     (h1 : aleph1In V = aleph1In V₀) (hU : ∀ x ∈ U.P, x = U.one)
     (hcover : ∀ F ∈ N, ∀ Z ∈ V, F ⊆ Z → HasInjectionIn N F (aleph1In N) →
       ∃ C ∈ V, HasInjectionIn V C (aleph1In V) ∧ C ⊆ Z ∧ F ⊆ C)
     (S : ZFSet.{u}) (hS : S ∈ N) (hST : IsBinarySouslinTreeIn N S) :
-    HasCCC N (b3ProdPoset (b3SouslinTreePoset S hS hST)
-      ((b3ProdPoset U (nsvProdPoset V₀ V hV hB hc)).lift hM.subset)) := by
+    HasCCC N (prodPoset (souslinTreePoset S hS hST)
+      ((prodPoset U (nsvProdPoset V₀ V hV hB hc)).lift hM.subset)) := by
   have hVN := hM.subset
   set Q := nsvProdPoset V₀ V hV hB hc with hQ
-  set Y := b3SouslinTreePoset S hS hST with hY
+  set Y := souslinTreePoset S hS hST with hY
   have h1N := aleph1In_mem (M := N)
   have hQP := hVN Q.P_mem
   have hUP := hVN U.P_mem
@@ -268,30 +267,30 @@ theorem hasCCC_souslinTree_prod
   have hc1 := hcop.hasCCC_prod he hP hVN hM.thin
   have hsc := hcop.isSigmaCentredIn he hP hM hc1 (hasInjectionIn_nsvPart hV h1 hB hc hJ hJi)
   -- the product of the tree, `U` and the part is ccc
-  let R := (b3ProdPoset U hP.poset).lift hVN
-  have hW : HasCCC N (b3ProdPoset Y R) := by
+  let R := (prodPoset U hP.poset).lift hVN
+  have hW : HasCCC N (prodPoset Y R) := by
     have hr : Definable2 N (fun x y ↦ ∃ t ∈ S, ∃ b ∈ R.P, ∃ x' ∈ U.P, ∃ p ∈ hP.poset.P,
         x = ZFSet.pair t b ∧ b = ZFSet.pair x' p ∧ y = ZFSet.pair p t) :=
       ((PureDelta0.bex 2 (PureDelta0.bex 4 (PureDelta0.bex 6 (PureDelta0.bex 8
         ((PureDelta0.isPair 3 2 4).and ((PureDelta0.isPair 1 0 2).and
           (PureDelta0.isPair 0 3 5))))))).toDefinable2 (M := N) [S, R.P, U.P, hP.poset.P]
             (by simp [hS, R.P_mem, hUP, hVN hP.poset.P_mem])).of_iff fun _ _ ↦ Iff.rfl
-    refine HasCCC.of_relation (b3_prod_hasCCC_of_sigmaCentred (hP.poset.lift hVN) Y
-      hsc.isSigmaCentredIn (b3SouslinTreePoset_hasCCC S hS hST)) hr (fun x hx ↦ ?_) ?_
+    refine HasCCC.of_relation (prod_hasCCC_of_sigmaCentred (hP.poset.lift hVN) Y
+      hsc.isSigmaCentredIn (souslinTreePoset_hasCCC S hS hST)) hr (fun x hx ↦ ?_) ?_
     · obtain ⟨t, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp hx
       obtain ⟨x', hx', p, hp, rfl⟩ := ZFSet.mem_prod.mp hb
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hp, ht⟩, t, ht, _, hb, x', hx', p, hp, rfl, rfl, rfl⟩
     · rintro x - x' - y - y' - ⟨t, ht, b, hb, z, hz, p, hp, rfl, rfl, rfl⟩
         ⟨t', ht', b', hb', z', hz', p', hp', rfl, rfl, rfl⟩ hyy
-      obtain ⟨h2, h3⟩ := (b3ProdPoset_compat_iff (P := hP.poset.lift hVN) (Q := Y)
+      obtain ⟨h2, h3⟩ := (prodPoset_compat_iff (P := hP.poset.lift hVN) (Q := Y)
         hp ht hp' ht').mp hyy
-      refine (b3ProdPoset_compat_iff (P := Y) (Q := R) ht hb ht' hb').mpr ⟨h3,
-        (b3ProdPoset_compat_iff (P := U) (Q := hP.poset) hz hp hz' hp').mpr ⟨?_, h2⟩⟩
+      refine (prodPoset_compat_iff (P := Y) (Q := R) ht hb ht' hb').mpr ⟨h3,
+        (prodPoset_compat_iff (P := U) (Q := hP.poset) hz hp hz' hp').mpr ⟨?_, h2⟩⟩
       rw [hU z hz, hU z' hz']
       exact ⟨_, U.one_mem_P, U.le_refl _ U.one_mem_P, U.le_refl _ U.one_mem_P⟩
   -- the members of the antichain which belong to this product
-  let A' := A ∩ (b3ProdPoset Y R).P
-  have hA' : A' ∈ N := inter_mem hA (b3ProdPoset Y R).P_mem
+  let A' := A ∩ (prodPoset Y R).P
+  have hA' : A' ∈ N := inter_mem hA (prodPoset Y R).P_mem
   have hAc : IsCountableIn N A' := hW A' hA' ⟨fun _ h ↦ (ZFSet.mem_inter.mp h).2,
     fun x hx y hy hne hxy ↦ by
       obtain ⟨hxA, hxP⟩ := ZFSet.mem_inter.mp hx
@@ -300,15 +299,15 @@ theorem hasCCC_souslinTree_prod
       obtain ⟨t', ht', b', hb', rfl⟩ := ZFSet.mem_prod.mp hyP
       obtain ⟨z, hz, p, hp, rfl⟩ := ZFSet.mem_prod.mp hb
       obtain ⟨z', hz', p', hp', rfl⟩ := ZFSet.mem_prod.mp hb'
-      obtain ⟨h2, h3⟩ := (b3ProdPoset_compat_iff (P := Y) (Q := R) ht hb ht' hb').mp hxy
+      obtain ⟨h2, h3⟩ := (prodPoset_compat_iff (P := Y) (Q := R) ht hb ht' hb').mp hxy
       obtain ⟨h3, r, hr, h4, h5⟩ :=
-        (b3ProdPoset_compat_iff (P := U) (Q := hP.poset) hz hp hz' hp').mp h3
+        (prodPoset_compat_iff (P := U) (Q := hP.poset) hz hp hz' hp').mp h3
       have hpQ := hP.subset hp
       have hpQ' := hP.subset hp'
-      exact hanti.2 _ hxA _ hyA hne ((b3ProdPoset_compat_iff (P := Y)
-        (Q := (b3ProdPoset U Q).lift hVN) ht (ZFSet.pair_mem_prod.mpr ⟨hz, hpQ⟩) ht'
+      exact hanti.2 _ hxA _ hyA hne ((prodPoset_compat_iff (P := Y)
+        (Q := (prodPoset U Q).lift hVN) ht (ZFSet.pair_mem_prod.mpr ⟨hz, hpQ⟩) ht'
           (ZFSet.pair_mem_prod.mpr ⟨hz', hpQ'⟩)).mpr ⟨h2,
-          (b3ProdPoset_compat_iff (P := U) (Q := Q) hz hpQ hz' hpQ').mpr
+          (prodPoset_compat_iff (P := U) (Q := Q) hz hpQ hz' hpQ').mpr
             ⟨h3, r, hP.subset hr, (hP.le_iff.mp h4).2.2, (hP.le_iff.mp h5).2.2⟩⟩)⟩
   refine not_isCountableIn_aleph1In (isCountableIn_of_hasInjectionIn h1N hA'
     ⟨f, hf, ⟨fun z hz ↦ ?_, hfi.1.2⟩, fun x hx y hy z hz ↦

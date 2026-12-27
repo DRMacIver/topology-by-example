@@ -45,7 +45,7 @@ theorem exists_nat_bound {S : Set ZFSet.{u}} (hS : S.Finite) (h : ∀ x ∈ S, x
 
 /-- The family with index `i` in `W` has members with arbitrarily large minimum. -/
 @[expose] def Sparse (V : Set ZFSet.{u}) [TransitiveModel V] (W i : ZFSet.{u}) : Prop :=
-  ∀ k ∈ ZFSet.omega.{u}, ∃ t ∈ b3FinSubsetsIn V ZFSet.omega, ZFSet.pair i t ∈ W ∧ ∀ j ∈ t, j ∉ k
+  ∀ k ∈ ZFSet.omega.{u}, ∃ t ∈ finSubsetsIn V ZFSet.omega, ZFSet.pair i t ∈ W ∧ ∀ j ∈ t, j ∉ k
 
 /-- The pair `y` extends the approximation `x` and treats the family with index `i`. -/
 private def Ext (Φ w W i x y : ZFSet.{u}) : Prop :=
@@ -59,11 +59,11 @@ private def Ext (Φ w W i x y : ZFSet.{u}) : Prop :=
 countably many families, and is disjoint from others. -/
 theorem exists_splits_fins (hW : W ∈ V) (hI : I ∈ V) (hc : IsCountableIn V I) (hi₀ : i₀ ∈ I) :
     ∃ a ∈ V, a ⊆ ZFSet.omega ∧ ∀ i ∈ I, Sparse V W i → ∀ k ∈ ZFSet.omega.{u},
-      (∃ t ∈ b3FinSubsetsIn V ZFSet.omega, ZFSet.pair i t ∈ W ∧ t ⊆ a ∧ ∀ j ∈ t, j ∉ k) ∧
-      ∃ t ∈ b3FinSubsetsIn V ZFSet.omega, ZFSet.pair i t ∈ W ∧ ∀ j ∈ t, j ∉ k ∧ j ∉ a := by
+      (∃ t ∈ finSubsetsIn V ZFSet.omega, ZFSet.pair i t ∈ W ∧ t ⊆ a ∧ ∀ j ∈ t, j ∉ k) ∧
+      ∃ t ∈ finSubsetsIn V ZFSet.omega, ZFSet.pair i t ∈ W ∧ ∀ j ∈ t, j ∉ k ∧ j ∉ a := by
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
-  let Φ := b3FinSubsetsIn V ZFSet.omega.{u}
-  have hΦ : Φ ∈ V := b3FinSubsetsIn_mem hw
+  let Φ := finSubsetsIn V ZFSet.omega.{u}
+  have hΦ : Φ ∈ V := finSubsetsIn_mem hw
   have hΦm {t : ZFSet.{u}} : t ∈ Φ ↔ t ⊆ ZFSet.omega ∧ {x | x ∈ t}.Finite :=
     mem_finSubsetsIn_iff hw
   have hun {s t : ZFSet.{u}} (hs : s ∈ Φ) (ht : t ∈ Φ) : s ∪ t ∈ Φ := by

@@ -248,7 +248,7 @@ MA(aleph1) alone does not prove A (Dow, Corollary 6.4, read). His final model do
 
 ## 6. Records which this check supports
 * Rules, paper, checked: `Co, O1 => B`; `C, O1, SZ => B`; `Co => SZ`; `SA, J => B`.
-* B holds in 8 and 8a (`exists_ctm_model8_oca_aleph1_ma_aleph1`, `exists_ctm_oca_ma_aleph1`).
+* B holds in 8 and 8a (`exists_ctm_oca_aleph1_ma_aleph1`, `exists_ctm_oca_ma_aleph1`).
 * Variants without large cardinals: from 5.4, `C, ~Co, O, O1, J, C2, TC`; from 6.2, relative to the published iteration theorem, `Co, O1, C2, J, B` and cell 1 plain S with `B`, `J`, `SA`.
 * Nothing from 6.1 on the strength of this report.
 

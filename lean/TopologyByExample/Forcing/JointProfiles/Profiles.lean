@@ -41,7 +41,7 @@ collapse of the power set of `ω₁` to `ω₂`. -/
 inductive LastStep (W : CTM.{u}) : CTM.{u} → Prop
   | refl : LastStep W W
   | souslinTree {S : ZFSet.{u}} (hS : S ∈ W.carrier) (hT : IsBinarySouslinTreeIn W.carrier S)
-      {G : Set ZFSet.{u}} (hG : IsGeneric (b3SouslinTreePoset S hS hT) G) :
+      {G : Set ZFSet.{u}} (hG : IsGeneric (souslinTreePoset S hS hT) G) :
       LastStep W (W.extend _ hG)
   | collapse {G : Set ZFSet.{u}} (hG : IsGeneric (collapseAleph2Poset W.carrier
       (powersetIn W.carrier (aleph1In W.carrier)) (powersetIn_mem aleph1In_mem)) G) :
@@ -62,7 +62,7 @@ theorem sameReals (h : LastStep W N) : SameReals W.carrier N.carrier := by
 theorem aleph2In_eq (h : LastStep W N) : aleph2In N.carrier = aleph2In W.carrier := by
   cases h with
   | refl => rfl
-  | souslinTree hS hT hG => exact ccc_alephNatIn_eq W _ (b3SouslinTreePoset_hasCCC _ hS hT) hG 2
+  | souslinTree hS hT hG => exact ccc_alephNatIn_eq W _ (souslinTreePoset_hasCCC _ hS hT) hG 2
   | collapse hG => exact (collapseAleph2_noNewAleph1Sequences W _ hG).aleph2In_eq
 
 /-- The last step preserves `𝔠 = ℵ₂`. -/
@@ -104,7 +104,7 @@ end LastStep
 theorem SouslinPairIn.exists_lastStep (W : CTM.{u}) (h : SouslinPairIn W.carrier) :
     ∃ N, LastStep W N ∧ RemovesQSets W.carrier N.carrier := by
   obtain ⟨S, T, hS, hT, hSS, hTT, hc⟩ := h
-  obtain ⟨G, hG, -⟩ := exists_generic W (b3SouslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
   exact ⟨W.extend _ hG, .souslinTree hS hSS hG, {
     ch := souslinTree_chIn_iff W hS hSS hG
     power := souslinTree_powerAleph1EqContinuumIn_iff W hS hSS hG
@@ -118,7 +118,7 @@ theorem SouslinPairIn.exists_lastStep (W : CTM.{u}) (h : SouslinPairIn W.carrier
     not_borel := fun h h' ↦ h (borelIn_of_souslinTree W hS hSS hG h')
     borel := fun hb h ↦ souslinTree_borelIn W hS hSS hG h hb
     souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-      b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree W _ hT hTT hc hG⟩
+      prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree W _ hT hTT hc hG⟩
     partition := souslinTree_closedPartitionIn W hS hSS hG }⟩
 
 namespace UniverseProfile
@@ -237,7 +237,7 @@ theorem exists_isGround (power : Bool) : ∃ M : CTM.{u}, IsGround M.carrier pow
   cases power
   · obtain ⟨M, -, hGCH, -, hD⟩ := exists_ctm_constructible.{u}
     exact ⟨M, hD, fun _ ↦ hGCH, fun h ↦ (Bool.false_ne_true h).elim⟩
-  · obtain ⟨M, hCH, -, -, -, hge, -, -, -, -, hD, -⟩ := exists_ctm_model5a_full.{u}
+  · obtain ⟨M, hCH, -, -, -, hge, -, -, -, -, hD, -⟩ := exists_ctm_ch_largePower_profile.{u}
     refine ⟨M, hD, fun h ↦ (Bool.false_ne_true h.symm).elim, fun _ h ↦ ?_⟩
     have hP := powersetIn_mem (M := M.carrier) omega_mem
     have hκ := aleph1In_mem (M := M.carrier)

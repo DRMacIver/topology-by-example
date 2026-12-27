@@ -141,7 +141,7 @@ noncomputable def two : ZFSet.{u} := {∅, {∅}}
 /-- The poset of finite partial functions from `ω₁` to `2`. -/
 noncomputable def cohen (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
   ZFSet.sep (fun p ↦ ∀ ξ ∈ aleph1In N, ZFSet.pair ξ ∅ ∈ p → ZFSet.pair ξ {∅} ∉ p)
-    (b3FinSubsetsIn N (ZFSet.prod (aleph1In N) two))
+    (finSubsetsIn N (ZFSet.prod (aleph1In N) two))
 
 /-- The order of the poset of finite partial functions. -/
 noncomputable def cohenLe (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
@@ -166,7 +166,7 @@ theorem cohen_mem : cohen N ∈ N := by
   have hO := aleph1In_mem (M := N)
   have h0 := empty_mem N
   have h1 := one_mem N
-  exact sep_mem_of_definable (by tvdef) (b3FinSubsetsIn_mem prod_two_mem)
+  exact sep_mem_of_definable (by tvdef) (finSubsetsIn_mem prod_two_mem)
 
 theorem cohenLe_mem : cohenLe N ∈ N :=
   pairSep_mem (((PureDelta0.subset.{u} 1 0).toDefinable2 (M := N) [] (by simp)).of_iff
@@ -269,20 +269,20 @@ theorem exists_root (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   have h0 := empty_mem N'
   have h1 := one_mem N'
   have hO := aleph1In_mem (M := N')
-  have hFin := b3FinSubsetsIn_mem hO
+  have hFin := finSubsetsIn_mem hO
   have hS1 := hX.aleph1_eq
   have hsep {p γ i η : ZFSet.{u}} (hη : η ∈ γ) :
       ZFSet.pair η i ∈ p ↔ η ∈ ZFSet.sep (fun η ↦ ZFSet.pair η i ∈ p) γ := by
     rw [ZFSet.mem_sep, and_iff_right hη]
   have hfin {p γ i : ZFSet.{u}} (hp : p ∈ H) (hγ : γ ∈ aleph1In N') :
-      ZFSet.sep (fun η ↦ ZFSet.pair η i ∈ p) γ ∈ b3FinSubsetsIn N' (aleph1In N') :=
+      ZFSet.sep (fun η ↦ ZFSet.pair η i ∈ p) γ ∈ finSubsetsIn N' (aleph1In N') :=
     fin_of_subset hO (((mem_cohen.mp (hX.subset p hp)).1.preimage (f := fun ξ ↦ ZFSet.pair ξ i)
       fun a _ b _ h ↦ (ZFSet.pair_inj.mp h).1).subset fun η hη ↦ (ZFSet.mem_sep.mp hη).2)
         fun η hη ↦ mem_aleph1_trans (ZFSet.mem_sep.mp hη).1 hγ
   let Ψ (K L γ : ZFSet.{u}) := ∃ p ∈ G, Φ p γ ∧ (∀ η ∈ γ, ZFSet.pair η ∅ ∈ p ↔ η ∈ K) ∧
     ∀ η ∈ γ, ZFSet.pair η {∅} ∈ p ↔ η ∈ L
   obtain ⟨K, hK, hsK⟩ := hSs.press_finite hS (R := fun K γ ↦
-    ∃ L ∈ b3FinSubsetsIn N' (aleph1In N'), L ⊆ γ ∧ Ψ K L γ) (by unfold Ψ; tvdef [hΦ])
+    ∃ L ∈ finSubsetsIn N' (aleph1In N'), L ⊆ γ ∧ Ψ K L γ) (by unfold Ψ; tvdef [hΦ])
     fun γ hγ ↦ by
       obtain ⟨p, hp, hpγ⟩ := h γ hγ
       have hγ1 := hSs.1 hγ

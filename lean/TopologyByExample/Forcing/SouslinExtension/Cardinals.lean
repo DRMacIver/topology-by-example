@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SouslinExtension.QSet
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
 # Cardinal characteristics after forcing with a Souslin tree
@@ -56,37 +56,30 @@ private theorem antichains_le_continuum (P : ForcingPoset M) (hc : HasCCC M P)
     HasInjectionIn M (antichainsIn M P) (powersetIn M ZFSet.omega) := by
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 : aleph1In M ∈ M := aleph1In_mem
-  have hA := antichainsIn_mem P
   have hPW := powersetIn_mem hW
   have hWW := prod_mem hW hW
-  obtain ⟨e, he, hei⟩ := hP
-  obtain ⟨D, hD, hDs, hsurj⟩ := b3_ch_ccc_surj_antichains P hc h1 he hei
-  have hF := funsIn_mem hW (insert_mem h1 h1)
-  exact hasInjectionIn_trans hA hD hPW (hasInjectionIn_of_hasSurjectionIn hA hD hsurj)
-    (hasInjectionIn_trans hD hF hPW (hasInjectionIn_of_subset hD hDs)
-      (hasInjectionIn_trans hF (funsIn_mem hW h1) hPW
-        (b3_ch_ccc_funs_k1_inj h1 (b3_card_insert_self_inj h1 omega_subset_aleph1In))
-        (hasInjectionIn_trans (funsIn_mem hW h1) (funsIn_mem hW hPW) hPW
-          (hasInjectionIn_funsIn_of_codomain hW h1 hPW (hasInjectionIn_cardSuccIn_powersetIn hW))
-          (hasInjectionIn_trans (funsIn_mem hW hPW) (powersetIn_mem hWW) hPW
-            (hasInjectionIn_funsIn_powersetIn hW hW)
-            (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW
-              hasInjectionIn_omega_prod_omega)))))
+  exact hasInjectionIn_trans (antichainsIn_mem P) (funsIn_mem hW h1) hPW
+    (hasInjectionIn_antichainsIn_funsIn P hc h1 omega_subset_aleph1In hP)
+    (hasInjectionIn_trans (funsIn_mem hW h1) (funsIn_mem hW hPW) hPW
+      (hasInjectionIn_funsIn_of_codomain hW h1 hPW (hasInjectionIn_cardSuccIn_powersetIn hW))
+      (hasInjectionIn_trans (funsIn_mem hW hPW) (powersetIn_mem hWW) hPW
+        (hasInjectionIn_funsIn_powersetIn hW hW)
+        (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW hasInjectionIn_omega_prod_omega)))
 
 end Ground
 
 variable (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
   (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
-  (hG : IsGeneric (b3SouslinTreePoset S hS hT) G)
+  (hG : IsGeneric (souslinTreePoset S hS hT) G)
 
 /-- Forcing with a Souslin tree does not change `ω₁`. -/
 theorem souslinTree_aleph1In_eq :
-    aleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier = aleph1In M.carrier :=
-  ccc_aleph1In_eq M _ (b3SouslinTreePoset_hasCCC S hS hT) hG
+    aleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier = aleph1In M.carrier :=
+  ccc_aleph1In_eq M _ (souslinTreePoset_hasCCC S hS hT) hG
 
 /-- Forcing with a Souslin tree adds no subset of `ω`. -/
 theorem souslinTree_powersetIn_omega_eq :
-    powersetIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ZFSet.omega =
+    powersetIn (M.extend (souslinTreePoset S hS hT) hG).carrier ZFSet.omega =
       powersetIn M.carrier ZFSet.omega := by
   ext x
   rw [mem_powersetIn omega_mem, mem_powersetIn omega_mem]
@@ -95,7 +88,7 @@ theorem souslinTree_powersetIn_omega_eq :
 
 /-- Forcing with a Souslin tree adds no function from `ω` to `ω`. -/
 theorem souslinTree_omegaFunsIn_eq :
-    omegaFunsIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier = omegaFunsIn M.carrier := by
+    omegaFunsIn (M.extend (souslinTreePoset S hS hT) hG).carrier = omegaFunsIn M.carrier := by
   ext x
   rw [mem_omegaFunsIn, mem_omegaFunsIn]
   exact ⟨fun ⟨hx, hf⟩ ↦ ⟨souslinTree_sequence_mem M hS hT hG omega_mem hx hf, hf⟩,
@@ -104,40 +97,40 @@ theorem souslinTree_omegaFunsIn_eq :
 /-- Ground-model sets keep their relations of size. -/
 theorem souslinTree_hasInjectionIn_iff {a b : ZFSet.{u}} (ha : a ∈ M.carrier)
     (hb : b ∈ M.carrier) :
-    HasInjectionIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier a b ↔
+    HasInjectionIn (M.extend (souslinTreePoset S hS hT) hG).carrier a b ↔
       HasInjectionIn M.carrier a b :=
-  ccc_hasInjectionIn_iff M _ (b3SouslinTreePoset_hasCCC S hS hT) hG ha hb
+  ccc_hasInjectionIn_iff M _ (souslinTreePoset_hasCCC S hS hT) hG ha hb
 
 theorem cover {F Z : ZFSet.{u}}
-    (hF : F ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) (hZ : Z ∈ M.carrier)
-    (hFZ : F ⊆ Z) (h1 : HasInjectionIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier F
-      (aleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier)) :
+    (hF : F ∈ (M.extend (souslinTreePoset S hS hT) hG).carrier) (hZ : Z ∈ M.carrier)
+    (hFZ : F ⊆ Z) (h1 : HasInjectionIn (M.extend (souslinTreePoset S hS hT) hG).carrier F
+      (aleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier)) :
     ∃ C ∈ M.carrier, HasInjectionIn M.carrier C (aleph1In M.carrier) ∧ C ⊆ Z ∧ F ⊆ C :=
-  ccc_exists_ground_cover M _ (b3SouslinTreePoset_hasCCC S hS hT) hG hF hZ hFZ h1
+  ccc_exists_ground_cover M _ (souslinTreePoset_hasCCC S hS hT) hG hF hZ hFZ h1
 
 theorem small_up {F : ZFSet.{u}} (hF : F ∈ M.carrier)
     (h : HasInjectionIn M.carrier F (aleph1In M.carrier)) :
-    HasInjectionIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier F
-      (aleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier) := by
+    HasInjectionIn (M.extend (souslinTreePoset S hS hT) hG).carrier F
+      (aleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier) := by
   rw [souslinTree_aleph1In_eq M hS hT hG]
   exact (souslinTree_hasInjectionIn_iff M hS hT hG hF aleph1In_mem).mpr h
 
 theorem ground_mem {x : ZFSet.{u}} (hx : x ∈ M.carrier) :
-    x ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier :=
+    x ∈ (M.extend (souslinTreePoset S hS hT) hG).carrier :=
   subset_genericExtension _ hG.one_mem hx
 
 /-- Forcing with a Souslin tree does not change CH. -/
 theorem souslinTree_chIn_iff :
-    CHIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔ CHIn M.carrier := by
+    CHIn (M.extend (souslinTreePoset S hS hT) hG).carrier ↔ CHIn M.carrier := by
   unfold CHIn
   rw [souslinTree_powersetIn_omega_eq M hS hT hG, souslinTree_aleph1In_eq M hS hT hG]
   exact souslinTree_hasInjectionIn_iff M hS hT hG (powersetIn_mem omega_mem) aleph1In_mem
 
 /-- Forcing with a Souslin tree does not change whether `2^ℵ₁ = 𝔠`. -/
 theorem souslinTree_powerAleph1EqContinuumIn_iff :
-    PowerAleph1EqContinuumIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    PowerAleph1EqContinuumIn (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       PowerAleph1EqContinuumIn M.carrier := by
-  let P := b3SouslinTreePoset S hS hT
+  let P := souslinTreePoset S hS hT
   let N := (M.extend P hG).carrier
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hW : ZFSet.omega.{u} ∈ M.carrier := omega_mem
@@ -162,7 +155,7 @@ theorem souslinTree_powerAleph1EqContinuumIn_iff :
         (antichainsIn M.carrier P)) (powersetIn M.carrier ZFSet.omega) :=
       hasInjectionIn_trans hF hFP hPW
         (hasInjectionIn_funsIn_of_codomain h1 hA hPW (antichains_le_continuum P
-          (b3SouslinTreePoset_hasCCC S hS hT) (souslinTree_empty_and_inj hS hT).2))
+          (souslinTreePoset_hasCCC S hS hT) (souslinTree_empty_and_inj hS hT).2))
         (hasInjectionIn_trans hFP (powersetIn_mem h1W) hPW
           (hasInjectionIn_funsIn_powersetIn h1 hW)
           (hasInjectionIn_trans (powersetIn_mem h1W) hP1 hPW
@@ -175,7 +168,7 @@ theorem souslinTree_powerAleph1EqContinuumIn_iff :
 
 /-- Forcing with a Souslin tree does not change whether `𝔰 = ℵ₁`. -/
 theorem souslinTree_splittingNumberEqAleph1In_iff :
-    SplittingNumberEqAleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    SplittingNumberEqAleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       SplittingNumberEqAleph1In M.carrier := by
   unfold SplittingNumberEqAleph1In
   rw [souslinTree_powersetIn_omega_eq M hS hT hG]
@@ -192,7 +185,7 @@ theorem souslinTree_splittingNumberEqAleph1In_iff :
 
 /-- Forcing with a Souslin tree does not change whether `𝔟 = ℵ₁`. -/
 theorem souslinTree_boundingNumberEqAleph1In_iff :
-    BoundingNumberEqAleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    BoundingNumberEqAleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       BoundingNumberEqAleph1In M.carrier := by
   unfold BoundingNumberEqAleph1In IsUnboundedIn
   rw [souslinTree_omegaFunsIn_eq M hS hT hG]
@@ -207,7 +200,7 @@ theorem souslinTree_boundingNumberEqAleph1In_iff :
 
 /-- Forcing with a Souslin tree does not change whether `𝔡 = ℵ₁`. -/
 theorem souslinTree_dominatingNumberEqAleph1In_iff :
-    DominatingNumberEqAleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    DominatingNumberEqAleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       DominatingNumberEqAleph1In M.carrier := by
   unfold DominatingNumberEqAleph1In IsDominatingIn
   rw [souslinTree_omegaFunsIn_eq M hS hT hG]
@@ -221,7 +214,7 @@ theorem souslinTree_dominatingNumberEqAleph1In_iff :
     exact ⟨F, ground_mem M hS hT hG hF, small_up M hS hT hG hF h1, h⟩
 
 private theorem trees_ground {ℱ : ZFSet.{u}}
-    (hℱ : ℱ ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier)
+    (hℱ : ℱ ∈ (M.extend (souslinTreePoset S hS hT) hG).carrier)
     (hn : ∀ T ∈ ℱ, IsNowhereDenseTree T) :
     ℱ ⊆ ZFSet.sep IsNowhereDenseTree (powersetIn M.carrier rndBinSeqs.{u}) := fun T hT' ↦
   ZFSet.mem_sep.mpr ⟨(mem_powersetIn rndBinSeqs_mem).mpr
@@ -230,7 +223,7 @@ private theorem trees_ground {ℱ : ZFSet.{u}}
 
 /-- Forcing with a Souslin tree does not change whether `cov(ℳ) = ℵ₁`. -/
 theorem souslinTree_meagreCoveringEqAleph1In_iff :
-    MeagreCoveringEqAleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    MeagreCoveringEqAleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       MeagreCoveringEqAleph1In M.carrier := by
   unfold MeagreCoveringEqAleph1In
   rw [souslinTree_cantorRealsIn_eq M hS hT hG]
@@ -246,7 +239,7 @@ theorem souslinTree_meagreCoveringEqAleph1In_iff :
 
 /-- Forcing with a Souslin tree does not change whether `non(ℳ) = ℵ₁`. -/
 theorem souslinTree_meagreUniformityEqAleph1In_iff :
-    MeagreUniformityEqAleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ↔
+    MeagreUniformityEqAleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier ↔
       MeagreUniformityEqAleph1In M.carrier := by
   unfold MeagreUniformityEqAleph1In
   rw [souslinTree_cantorRealsIn_eq M hS hT hG]
@@ -265,7 +258,7 @@ theorem souslinTree_meagreUniformityEqAleph1In_iff :
 
 /-- A tower of length `ω₁` is still one after forcing with a Souslin tree. -/
 theorem souslinTree_towerNumberEqAleph1In (h : TowerNumberEqAleph1In M.carrier) :
-    TowerNumberEqAleph1In (M.extend (b3SouslinTreePoset S hS hT) hG).carrier := by
+    TowerNumberEqAleph1In (M.extend (souslinTreePoset S hS hT) hG).carrier := by
   obtain ⟨t, ht, h⟩ := h
   refine ⟨t, ground_mem M hS hT hG ht, ?_⟩
   unfold IsTowerIn at h ⊢
@@ -273,7 +266,7 @@ theorem souslinTree_towerNumberEqAleph1In (h : TowerNumberEqAleph1In M.carrier) 
 
 /-- A partition of Cantor space into `ℵ₁` closed sets survives forcing with a Souslin tree. -/
 theorem souslinTree_closedPartitionIn (h : ClosedPartitionIn M.carrier) :
-    ClosedPartitionIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier := by
+    ClosedPartitionIn (M.extend (souslinTreePoset S hS hT) hG).carrier := by
   unfold ClosedPartitionIn at h ⊢
   rw [souslinTree_cantorRealsIn_eq M hS hT hG]
   obtain ⟨𝒦, h𝒦, h1, hu, h⟩ := h

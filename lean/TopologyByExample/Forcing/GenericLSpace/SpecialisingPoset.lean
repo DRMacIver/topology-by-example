@@ -152,10 +152,10 @@ theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (incl
   -- the set `ρ` contains the elements of the tree which `s` colours outside this part
   let New (s ρ : ZFSet.{u}) : Prop := ∀ x ∈ T, ∀ n ∈ ZFSet.omega, ZFSet.pair x n ∈ s →
     ZFSet.pair x n ∈ r₀ ∨ x ∈ ρ
-  let Fin := b3FinSubsetsIn V T
+  let Fin := finSubsetsIn V T
   have hFin : Fin ∈ K := TreePoset.model_finSubsets_mem hK hTK
   have hFinP : Fin ⊆ powersetIn V T := fun a ha ↦ by
-    obtain ⟨haV, haT, -⟩ := (mem_b3FinSubsetsIn hT).mp ha
+    obtain ⟨haV, haT, -⟩ := (mem_finSubsetsIn hT).mp ha
     exact (mem_powersetIn hT).mpr ⟨haV, haT⟩
   let F := ZFSet.sep (fun z ↦ ∃ s ∈ P, r₀ ⊆ s ∧ ∃ o ∈ objects V S b, ∃ ρ ∈ Fin,
     z = ZFSet.pair o ρ ∧ ZFSet.pair s o ∈ D ∧ New s ρ) (ZFSet.prod (objects V S b) Fin)
@@ -184,7 +184,7 @@ theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (incl
     · obtain ⟨-, n, hn, hxn, -⟩ := ZFSet.mem_sep.mp hx
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       exact ⟨(x, n), hxn, rfl⟩
-  have hρF : ρ ∈ Fin := (mem_b3FinSubsetsIn hT).mpr
+  have hρF : ρ ∈ Fin := (mem_finSubsetsIn hT).mpr
     ⟨hρV, ZFSet.sep_subset, CohenSymmetry.finite_in hρV hρf⟩
   have hoF : ZFSet.pair o ρ ∈ F := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ho, hρF⟩, r, hr,
     fun _ h ↦ (ZFSet.mem_sep.mp h).1, o, ho, ρ, hρF, rfl, hro, fun x hx n hn hxn ↦
@@ -192,7 +192,7 @@ theorem keepsSystem_specialisingPoset (hT : T ∈ V) (h : IsCopyData V S T (incl
   obtain ⟨o', ρ', hcF, -, hfree⟩ := hcop θ K hK hlK F hF (fun z hz ↦ by
       obtain ⟨a, ha, c, hc, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hz)
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hFinP hc⟩)
-    (fun o ρ hz ↦ CohenSymmetry.finite_out ((mem_b3FinSubsetsIn hT).mp (hFm hz).2.1).2.2) o ρ hoF
+    (fun o ρ hz ↦ CohenSymmetry.finite_out ((mem_finSubsetsIn hT).mp (hFm hz).2.1).2.2) o ρ hoF
     (fun x hx hxK ↦ by
       obtain ⟨-, n, hn, hxn, hxn'⟩ := ZFSet.mem_sep.mp hx
       exact hxn' (ZFSet.mem_sep.mpr ⟨hxn, hK.pair hxK (hωK hn)⟩)) t hoR (hρf.toFinset.card + 1)

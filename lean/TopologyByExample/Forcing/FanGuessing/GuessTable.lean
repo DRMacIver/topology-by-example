@@ -39,12 +39,12 @@ variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
 
 /-- The finite subsets of the set of natural numbers. -/
 @[expose] noncomputable def fins (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  b3FinSubsetsIn V ZFSet.omega
+  finSubsetsIn V ZFSet.omega
 
-theorem fins_mem : fins V ∈ V := b3FinSubsetsIn_mem omega_mem
+theorem fins_mem : fins V ∈ V := finSubsetsIn_mem omega_mem
 
 theorem hasInjectionIn_fins : HasInjectionIn V (fins V) ZFSet.omega :=
-  b3_hasInjectionIn_finSubsetsIn omega_mem omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+  hasInjectionIn_finSubsetsIn omega_mem omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
     (hasInjectionIn_refl omega_mem)
 
 /-- The members of a natural number form a finite set. -/

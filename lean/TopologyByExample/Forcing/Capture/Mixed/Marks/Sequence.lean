@@ -66,16 +66,16 @@ theorem Clear.refl (h : Clear p B) : Further p p := by
 
 /-- Legal stages from the specified pools of conditions and paths. -/
 def stages (V : Set ZFSet.{u}) [TransitiveModel V] (K X : ZFSet.{u}) :=
-  ZFSet.pairSep Clear K (b3FinSubsetsIn V X)
+  ZFSet.pairSep Clear K (finSubsetsIn V X)
 
 /-- The stages form a set in the model. -/
 theorem stages_mem (hk : K ∈ V) (hx : X ∈ V) : stages V K X ∈ V :=
-  pairSep_mem (pure_clear 0 1).toDefinablePred hk (b3FinSubsetsIn_mem hx)
+  pairSep_mem (pure_clear 0 1).toDefinablePred hk (finSubsetsIn_mem hx)
 
 /-- A duty can be met by strengthening the condition and enlarging the protections. -/
 def Dense (V : Set ZFSet.{u}) [TransitiveModel V] (K X d : ZFSet.{u}) :=
-  ∀ p ∈ K, ∀ B ∈ b3FinSubsetsIn V X, Clear p B →
-    ∃ q ∈ K, Further q p ∧ ∃ C ∈ b3FinSubsetsIn V X, B ⊆ C ∧ Clear q C ∧ ZFSet.pair q C ∈ d
+  ∀ p ∈ K, ∀ B ∈ finSubsetsIn V X, Clear p B →
+    ∃ q ∈ K, Further q p ∧ ∃ C ∈ finSubsetsIn V X, B ⊆ C ∧ Clear q C ∧ ZFSet.pair q C ∈ d
 
 private def Advance (d x y : ZFSet.{u}) :=
   ∃ p B, x = ZFSet.pair p B ∧ ∃ q C, y = ZFSet.pair q C ∧ Further q p ∧ B ⊆ C ∧ y ∈ d
@@ -94,11 +94,11 @@ structure Run (V : Set ZFSet.{u}) [TransitiveModel V] (K X D p B Q : ZFSet.{u}) 
   directed : ∀ a ∈ Q, ∀ b ∈ Q, ∃ c ∈ Q, Further c a ∧ Further c b
   protects : ∀ q ∈ Q, Clear q B
   visits : ∀ d ∈ D, ∀ a ∈ Q, ∃ q ∈ Q, Further q a ∧
-    ∃ C ∈ b3FinSubsetsIn V X, ZFSet.pair q C ∈ d ∧ ∀ r ∈ Q, Clear r C
+    ∃ C ∈ finSubsetsIn V X, ZFSet.pair q C ∈ d ∧ ∀ r ∈ Q, Clear r C
 
 /-- Simultaneous countable fusion. -/
 theorem run (hk : K ∈ V) (hx : X ∈ V) (hd : D ∈ V) (hc : IsCountableIn V D) (hi : i ∈ D)
-    (hp : p ∈ K) (hb : B ∈ b3FinSubsetsIn V X) (h : Clear p B)
+    (hp : p ∈ K) (hb : B ∈ finSubsetsIn V X) (h : Clear p B)
     (ht : ∀ d ∈ D, Dense V K X d) : ∃ Q, Run V K X D p B Q := by
   have h0 : ZFSet.pair p B ∈ stages V K X := pair_mem_sep.mpr ⟨hp, hb, h⟩
   obtain ⟨f, hf, -, r, v, hran, hs, he, ht', hv⟩ :=

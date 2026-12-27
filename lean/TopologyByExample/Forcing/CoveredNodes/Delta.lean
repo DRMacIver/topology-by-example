@@ -89,17 +89,17 @@ theorem exists_deltaSystem (hK : K ∈ N) (hKs : K ⊆ aleph1In N) (hKu : IsCofi
     · exact (ZFSet.pair_inj.mp h).2
     · obtain ⟨x, -, n, -, h, -⟩ := h
       exact (h01 (ZFSet.pair_inj.mp h).1).elim
-  have hF := b3FinSubsetsIn_mem hX
-  let 𝒜 := ZFSet.sep (fun d ↦ ∃ k ∈ K, S k d) (b3FinSubsetsIn N X)
+  have hF := finSubsetsIn_mem hX
+  let 𝒜 := ZFSet.sep (fun d ↦ ∃ k ∈ K, S k d) (finSubsetsIn N X)
   have h𝒜 : 𝒜 ∈ N := sep_mem_of_definable (by zfdef [hS]) hF
   have hsub {d} (hd : d ∈ 𝒜) : d ⊆ X ∧ IsFiniteIn N d :=
-    ((mem_b3FinSubsetsIn hX).mp (ZFSet.mem_sep.mp hd).1).2
+    ((mem_finSubsetsIn hX).mp (ZFSet.mem_sep.mp hd).1).2
   have hex (k) (hk : k ∈ K) : ∃ d ∈ 𝒜, S k d := by
     have hkN := trans hK hk
     have hd : ZFSet.sep (φ k) X ∈ N := sep_mem_of_definable (by zfdef [hφ]) hX
     have hdS : S k (ZFSet.sep (φ k) X) := fun z hz ↦ ZFSet.mem_sep.trans (and_iff_right hz)
-    refine ⟨_, ZFSet.mem_sep.mpr ⟨(mem_b3FinSubsetsIn hX).mpr ⟨hd, ZFSet.sep_subset,
-      PartitionPromise.isFiniteIn_of_finite hd (((Set.finite_singleton
+    refine ⟨_, ZFSet.mem_sep.mpr ⟨(mem_finSubsetsIn hX).mpr ⟨hd, ZFSet.sep_subset,
+      isFiniteIn_of_finite hd (((Set.finite_singleton
         (ZFSet.pair (zfNat.{u} 1) k)).union ((hf k hk).image fun z ↦
           ZFSet.pair ∅ (Classical.epsilon fun x ↦ ∃ n, z = ZFSet.pair x n))).subset ?_)⟩,
             k, hk, hdS⟩, hdS⟩
@@ -141,9 +141,9 @@ theorem exists_deltaSystem (hK : K ∈ N) (hKs : K ⊆ aleph1In N) (hKu : IsCofi
     exact (ZFSet.mem_inter.mp ((hroot d hd d' hd' hne).symm ▸ (ZFSet.mem_sep.mp hx).2)).1
   have hr₀c := CccPrecaliber.isCountableIn_of_finite hr₀ hr₀f
   have hV := prod_mem hr₀ hω
-  have hVF := b3FinSubsetsIn_mem hV
-  have hVc : IsCountableIn N (b3FinSubsetsIn N (ZFSet.prod r₀ ZFSet.omega)) :=
-    b3_hasInjectionIn_finSubsetsIn hV hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
+  have hVF := finSubsetsIn_mem hV
+  have hVc : IsCountableIn N (finSubsetsIn N (ZFSet.prod r₀ ZFSet.omega)) :=
+    hasInjectionIn_finSubsetsIn hV hω (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (isCountableIn_prod hr₀ hω hr₀c isCountableIn_omega)
   obtain ⟨a, haV, hau⟩ := CoherentTree.exists_uncountable_class hK₁ hVF hVc hK₁u
     (R := fun k a ↦ ∀ x ∈ r₀, ∀ n ∈ ZFSet.omega.{u}, ZFSet.pair x n ∈ a ↔ Tr g k x n)
@@ -151,8 +151,8 @@ theorem exists_deltaSystem (hK : K ∈ N) (hKs : K ⊆ aleph1In N) (hKu : IsCofi
       have hkN := trans hK₁ hk
       have hs : ZFSet.sep (fun z ↦ ZFSet.pair k z ∈ g) (ZFSet.prod r₀ ZFSet.omega) ∈ N :=
         sep_mem_of_definable (by zfdef) hV
-      refine ⟨_, (mem_b3FinSubsetsIn hV).mpr ⟨hs, ZFSet.sep_subset,
-        PartitionPromise.isFiniteIn_of_finite hs ((hf k (hK₁K hk)).subset fun z hz ↦
+      refine ⟨_, (mem_finSubsetsIn hV).mpr ⟨hs, ZFSet.sep_subset,
+        isFiniteIn_of_finite hs ((hf k (hK₁K hk)).subset fun z hz ↦
           (ZFSet.mem_sep.mp hz).2)⟩, fun x hx n hn ↦ ?_⟩
       exact ZFSet.mem_sep.trans (and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hx, hn⟩))
   let L := ZFSet.sep (fun k ↦ ∀ x ∈ r₀, ∀ n ∈ ZFSet.omega.{u}, ZFSet.pair x n ∈ a ↔ Tr g k x n) K₁

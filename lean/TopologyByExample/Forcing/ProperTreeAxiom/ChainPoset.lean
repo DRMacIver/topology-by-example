@@ -320,10 +320,10 @@ theorem codes_injective : Function.Injective (codes (E := E)) := fun p q h ↦ b
 theorem finite_codes (p : Finset (Elt E)) : {z | z ∈ codes p}.Finite :=
   (p.finite_toSet.image Elt.code).subset fun _ hz ↦ mem_codes.mp hz
 
-theorem codes_mem_fin (p : Finset (Elt E)) : codes p ∈ b3FinSubsetsIn V E.elts :=
+theorem codes_mem_fin (p : Finset (Elt E)) : codes p ∈ finSubsetsIn V E.elts :=
   (mem_finSubsetsIn_iff E.elts_mem).mpr ⟨ZFSet.sep_subset, finite_codes p⟩
 
-theorem exists_codes (h : A ∈ b3FinSubsetsIn V E.elts) :
+theorem exists_codes (h : A ∈ finSubsetsIn V E.elts) :
     ∃ p : Finset (Elt E), codes p = A := by
   obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff E.elts_mem).mp h
   refine ⟨(hf.preimage Elt.code_injective.injOn).toFinset, ZFSet.ext fun z ↦ ?_⟩
@@ -374,7 +374,7 @@ theorem exists_conds : ∃ P ∈ V, ∀ A, A ∈ P ↔
         fun a ha b hb hl ↦ ?_, h.ok⟩
       obtain ⟨c, hc, he, hm⟩ := h.up a ha b hb hl
       exact h.coll c hc b hb he ▸ hm
-  refine ⟨_, sep_mem_of_definable hC (b3FinSubsetsIn_mem E.elts_mem), fun A ↦ ?_⟩
+  refine ⟨_, sep_mem_of_definable hC (finSubsetsIn_mem E.elts_mem), fun A ↦ ?_⟩
   rw [ZFSet.mem_sep]
   constructor
   · rintro ⟨hA, h⟩

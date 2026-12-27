@@ -83,7 +83,7 @@ structure Offers (P : ForcingPoset V) (A K N δ U : ZFSet.{u}) : Prop where
   mem : U ∈ V
   count : IsCountableIn V U
   valid : ∀ f ∈ U, ∀ p ∈ N, ∀ Z ∈ K, Holds p Z →
-    apply f (ZFSet.pair p Z) ∈ b3FinSubsetsIn V (canopy V A K δ) ∧
+    apply f (ZFSet.pair p Z) ∈ finSubsetsIn V (canopy V A K δ) ∧
     Clear p (apply f (ZFSet.pair p Z))
   covers : ∀ G, IsGeneric P G → ∃ f ∈ U, ∀ p ∈ N, ∀ Z ∈ K, Holds p Z →
     ∃ q ∈ G, Gives Z q δ (apply f (ZFSet.pair p Z))

@@ -181,7 +181,7 @@ theorem isPicIn_symPoset (E : Sys V) : IsPicIn V (symPoset E) := by
     exact hK₁.pair (ZFSet.mem_inter.mp h₁).1 (ZFSet.mem_inter.mp h₂).1
   have he : apply h (codes a) = codes a' := by
     have hc : IsCountableIn V (codes a) := isCountableIn_of_isFiniteIn (trans H.left.1 haK)
-      ((mem_b3FinSubsetsIn E.elts_mem).mp (codes_mem_fin a)).2.2
+      ((mem_finSubsetsIn E.elts_mem).mp (codes_mem_fin a)).2.2
     ext z
     constructor
     · intro hz

@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.ColumnModels.RandomSystem
 public import TopologyByExample.Forcing.InternalForms.NullCovering
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.MillerModels.RandomModels
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.RandomExtension.Partition
 
@@ -61,7 +61,7 @@ theorem exists_randomAleph2_randomReadingsIn (M : CTM.{u}) (hM : CHIn M.carrier)
   have := RandomColumns.ae_randomReadingsAt M aleph2In_mem hω2 isOrdinal_aleph2In aleph1In_mem
     isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
     (fun γ hγ ↦ hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hγ) hM
-    (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hM)
+    (hasInjectionIn_funsIn_omega_aleph1_of_ch hM)
   obtain ⟨x, hG, h⟩ := this.exists
   refine ⟨_, hG, ?_⟩
   unfold RandomReadingsIn

@@ -32,7 +32,7 @@ section
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The Mathias–Prikry forcing poset `M(ℱ)` for a family `ℱ ∈ M` of subsets of `ω`. -/
-def b2MathiasPrikryPoset (M : Set ZFSet.{u}) [TransitiveModel M]
+def mathiasPrikryPoset (M : Set ZFSet.{u}) [TransitiveModel M]
     (ℱ : ZFSet.{u}) (hℱM : ℱ ∈ M) : ForcingPoset M :=
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   let FinW := finSubsetsIn M ZFSet.omega
@@ -116,15 +116,15 @@ def b2MathiasPrikryPoset (M : Set ZFSet.{u}) [TransitiveModel M]
         s, hs, F, hF, ∅, h0FW, ∅, h0FF, rfl, ZFSet.empty_subset _, ZFSet.empty_subset _,
         fun _ _ _ X hX => (ZFSet.notMem_empty X hX).elim⟩ }
 
-theorem b2MathiasPrikryPoset_le_iff {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
+theorem mathiasPrikryPoset_le_iff {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
     (s₁ F₁ s₂ F₂ : ZFSet.{u}) :
-    (b2MathiasPrikryPoset M ℱ hℱM).Le (ZFSet.pair s₁ F₁) (ZFSet.pair s₂ F₂) ↔
+    (mathiasPrikryPoset M ℱ hℱM).Le (ZFSet.pair s₁ F₁) (ZFSet.pair s₂ F₂) ↔
       s₁ ∈ finSubsetsIn M ZFSet.omega ∧ F₁ ∈ finSubsetsIn M ℱ ∧
       s₂ ∈ finSubsetsIn M ZFSet.omega ∧ F₂ ∈ finSubsetsIn M ℱ ∧
       s₂ ⊆ s₁ ∧ F₂ ⊆ F₁ ∧ ∀ n ∈ s₁, n ∉ s₂ → ∀ X ∈ F₂, n ∈ X := by
   change ZFSet.pair (ZFSet.pair s₁ F₁) (ZFSet.pair s₂ F₂) ∈
-    (b2MathiasPrikryPoset M ℱ hℱM).le ↔ _
-  simp only [b2MathiasPrikryPoset, ZFSet.mem_sep, ZFSet.pair_mem_prod]; constructor
+    (mathiasPrikryPoset M ℱ hℱM).le ↔ _
+  simp only [mathiasPrikryPoset, ZFSet.mem_sep, ZFSet.pair_mem_prod]; constructor
   · rintro ⟨⟨⟨hs₁, hF₁⟩, ⟨hs₂, hF₂⟩⟩, s₁', _, F₁', _, s₂', _, F₂', _, hp, h1, h2, h3⟩
     obtain ⟨hp1, hp2⟩ := ZFSet.pair_inj.mp hp
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
@@ -132,13 +132,13 @@ theorem b2MathiasPrikryPoset_le_iff {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M)
   · rintro ⟨hs₁, hF₁, hs₂, hF₂, h1, h2, h3⟩
     exact ⟨⟨⟨hs₁, hF₁⟩, ⟨hs₂, hF₂⟩⟩, s₁, hs₁, F₁, hF₁, s₂, hs₂, F₂, hF₂, rfl, h1, h2, h3⟩
 
-/-- The poset `b2MathiasPrikryPoset M ℱ hℱM` is `σ`-centred: for each finite `s ⊆ ω` the conditions
+/-- The poset `mathiasPrikryPoset M ℱ hℱM` is `σ`-centred: for each finite `s ⊆ ω` the conditions
 `(s, F)` form a centred set. -/
-theorem b2MathiasPrikryPoset_isSigmaCentred {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) :
-    IsSigmaCentredIn M (b2MathiasPrikryPoset M ℱ hℱM) := by
+theorem mathiasPrikryPoset_isSigmaCentred {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M) :
+    IsSigmaCentredIn M (mathiasPrikryPoset M ℱ hℱM) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  let poset := b2MathiasPrikryPoset M ℱ hℱM
+  let poset := mathiasPrikryPoset M ℱ hℱM
   let FinW := finSubsetsIn M ZFSet.omega
   let FinF := finSubsetsIn M ℱ
   have hFinWM : FinW ∈ M := finSubsetsIn_mem hW
@@ -252,7 +252,7 @@ theorem b2MathiasPrikryPoset_isSigmaCentred {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M
           obtain ⟨i, hi, hip⟩ := hfBij.2.2 _ hs'F
           exact ⟨i, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hF⟩, i, hi, F, hF, rfl,
             ZFSet.pair s' F, hs'F, hip, rfl⟩⟩
-      exact hRanEq ▸ isFiniteIn_ran_of_finSeq hFcolM hgM hgFunc
+      exact hRanEq ▸ isFiniteIn_ran_of_finSeq hgM hgFunc
     let Fstar := ZFSet.sUnion Fcol
     have hFstarIn : Fstar ∈ FinF := (mem_finSubsetsIn hℱM).mpr
       ⟨TransitiveModel.sUnion_mem hFcolM,
@@ -262,7 +262,7 @@ theorem b2MathiasPrikryPoset_isSigmaCentred {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M
         ((mem_finSubsetsIn hℱM).mp (hFcolSub hF)).2.2⟩
     refine ⟨ZFSet.pair s Fstar, ZFSet.pair_mem_prod.mpr ⟨hsFW, hFstarIn⟩, fun p hpE => ?_⟩
     obtain ⟨F, hF, rfl⟩ := h1 p (hEC hpE)
-    exact (b2MathiasPrikryPoset_le_iff hℱM s Fstar s F).mpr ⟨hsFW, hFstarIn, hsFW, hF,
+    exact (mathiasPrikryPoset_le_iff hℱM s Fstar s F).mpr ⟨hsFW, hFstarIn, hsFW, hF,
       fun _ h => h, fun X hXF => ZFSet.mem_sUnion.mpr ⟨F, mem_ran.mpr ⟨s, hpE⟩, hXF⟩,
       fun _ h hno => (hno h).elim⟩
   · obtain ⟨s, hs, F, hF, rfl⟩ := ZFSet.mem_prod.mp hp
@@ -273,7 +273,7 @@ theorem b2MathiasPrikryPoset_isSigmaCentred {ℱ : ZFSet.{u}} (hℱM : ℱ ∈ M
     exact ⟨apply Φ s, mem_ran.mpr ⟨s, hsΦ⟩, hCEq ▸ h2 F hF⟩
 
 /-- If `A` is countable and `B` injects into an ordinal `κ < 𝔠`, then `A ∪ B` has size `< 𝔠`. -/
-private theorem b2_union_lt_continuum {κ A B : ZFSet.{u}}
+private theorem union_lt_continuum {κ A B : ZFSet.{u}}
     (hκM : κ ∈ M) (hκOrd : ZFSet.IsOrdinal κ)
     (hκLt : ¬ HasInjectionIn M (TransitiveModel.powersetIn M ZFSet.omega) κ)
     (hAM : A ∈ M) (hBM : B ∈ M)
@@ -387,12 +387,12 @@ theorem martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
   have hTrans := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   intro κ hκM hκOrd hκLt ℱ hℱM hℱκ ⟨hℱSub, hℱNe, hSFIP⟩
-  let poset := b2MathiasPrikryPoset M ℱ hℱM
+  let poset := mathiasPrikryPoset M ℱ hℱM
   let FinW := finSubsetsIn M ZFSet.omega
   let FinF := finSubsetsIn M ℱ
   let Pset := poset.P
   have hPM : Pset ∈ M := poset.P_mem
-  have hSC : IsSigmaCentredIn M poset := b2MathiasPrikryPoset_isSigmaCentred hℱM
+  have hSC : IsSigmaCentredIn M poset := mathiasPrikryPoset_isSigmaCentred hℱM
   let fD := ZFSet.sep (fun pr => ∃ N ∈ ZFSet.omega, ∃ D ∈ TransitiveModel.powersetIn M Pset,
       pr = ZFSet.pair N D ∧ (∀ p ∈ D, ∃ s F, p = ZFSet.pair s F ∧ ∃ n ∈ s, N ∈ n) ∧
       ∀ p ∈ Pset, (∃ s F, p = ZFSet.pair s F ∧ ∃ n ∈ s, N ∈ n) → p ∈ D)
@@ -499,7 +499,7 @@ theorem martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
         let ⟨X, hXE⟩ := mem_ran.mp hE
         ⟨X, (ZFSet.pair_mem_prod.mp (hfEFunc.1 hXE)).1, hXE⟩⟩) hℱκ
   have h𝒟Lt : ¬ HasInjectionIn M (TransitiveModel.powersetIn M ZFSet.omega) 𝒟 :=
-    b2_union_lt_continuum hκM hκOrd hκLt (ran_mem hfDM) (ran_mem hfEM) hRanDInj hRanEInj
+    union_lt_continuum hκM hκOrd hκLt (ran_mem hfDM) (ran_mem hfEM) hRanDInj hRanEInj
   have h𝒟Dense : ∀ D ∈ 𝒟, poset.IsDense D := by
     intro D hD𝒟
     rcases ZFSet.mem_union.mp hD𝒟 with hD | hE
@@ -522,7 +522,7 @@ theorem martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
          isFiniteIn_insert (hTrans hW hnW) hsM hsFin⟩
       refine ⟨ZFSet.pair (insert n s) F, h2 _ (ZFSet.pair_mem_prod.mpr ⟨hs'In, hF⟩)
         ⟨insert n s, F, rfl, n, ZFSet.mem_insert _ _, hNn⟩,
-        (b2MathiasPrikryPoset_le_iff hℱM _ _ _ _).mpr ⟨hs'In, hF, hs, hF,
+        (mathiasPrikryPoset_le_iff hℱM _ _ _ _).mpr ⟨hs'In, hF, hs, hF,
           fun _ h => ZFSet.mem_insert_of_mem _ h, fun _ h => h, fun m hm hms X hXF =>
             (ZFSet.mem_insert_iff.mp hm).elim (· ▸ hnF X hXF) (fun h => (hms h).elim)⟩⟩
     · obtain ⟨X, hXE⟩ := mem_ran.mp hE
@@ -537,7 +537,7 @@ theorem martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
          isFiniteIn_insert (hTrans hℱM hXℱ) hFM hFFin⟩
       exact ⟨ZFSet.pair s (insert X F), h2 _ (ZFSet.pair_mem_prod.mpr ⟨hs, hF'In⟩)
         ⟨s, insert X F, rfl, ZFSet.mem_insert _ _⟩,
-        (b2MathiasPrikryPoset_le_iff hℱM _ _ _ _).mpr ⟨hs, hF'In, hs, hF, fun _ h => h,
+        (mathiasPrikryPoset_le_iff hℱM _ _ _ _).mpr ⟨hs, hF'In, hs, hF, fun _ h => h,
           fun _ h => ZFSet.mem_insert_of_mem _ h, fun _ h hno => (hno h).elim⟩⟩
   obtain ⟨H, hHM, hHSub, _, _, hHDir, hHMeet⟩ := hMA poset hSC 𝒟 h𝒟M h𝒟Lt h𝒟Dense
   let P := ZFSet.sep (fun n => ∃ s F, ZFSet.pair s F ∈ H ∧ n ∈ s) ZFSet.omega
@@ -574,8 +574,8 @@ theorem martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
     obtain ⟨_, s₁, F₁, hp₁H, hns₁⟩ := ZFSet.mem_sep.mp hnP
     obtain ⟨p₂, hp₂H, hp₂p₀, hp₂p₁⟩ := hHDir _ hp₀H _ hp₁H
     obtain ⟨s₂, _, F₂, _, rfl⟩ := ZFSet.mem_prod.mp (hHSub hp₂H)
-    have hLe0 := (b2MathiasPrikryPoset_le_iff hℱM _ _ _ _).mp hp₂p₀
-    have hLe1 := (b2MathiasPrikryPoset_le_iff hℱM _ _ _ _).mp hp₂p₁
+    have hLe0 := (mathiasPrikryPoset_le_iff hℱM _ _ _ _).mp hp₂p₀
+    have hLe1 := (mathiasPrikryPoset_le_iff hℱM _ _ _ _).mp hp₂p₁
     have hnNotS₀ : n ∉ s₀ := fun hns₀ =>
       ZFSet.mem_irrefl N₀ (ZFSet.mem_sUnion.mpr ⟨n, hns₀, hN₀n⟩)
     exact hLe0.2.2.2.2.2.2 n (hLe1.2.2.2.2.1 hns₁) hnNotS₀ X hXF₀

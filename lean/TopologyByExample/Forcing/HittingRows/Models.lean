@@ -43,8 +43,8 @@ open TransitiveModel ProperIteration ProperPreservation PartitionForcing.Differe
 /-- A `σ`-centred poset preserves Souslin trees. -/
 theorem preservesSouslin_of_isSigmaCentredIn {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (h : IsSigmaCentredIn N.carrier Q) : PreservesSouslin N Q := fun _ hH T hT hTS ↦
-  b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q hT hTS
-    (b3_prod_hasCCC_of_sigmaCentred _ _ h (b3SouslinTreePoset_hasCCC T hT hTS)) hH
+  prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N Q hT hTS
+    (prod_hasCCC_of_sigmaCentred _ _ h (souslinTreePoset_hasCCC T hT hTS)) hH
 
 /-- The Hechler iterands preserve Souslin trees. -/
 theorem supplies_hechler_preservesSouslin {M : CTM.{u}} {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)

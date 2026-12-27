@@ -43,7 +43,7 @@ open TransitiveModel CoherentTree SouslinPair
 /-- **Martin's axiom for a definable family of requirements.** The requirements are indexed by a set
 of size at most `ℵ₁`. -/
 theorem exists_directed {N : Set ZFSet.{u}} [TransitiveModel N] {T Q : ForcingPoset N}
-    (hMA : MartinAxiomFor N T) (hprod : HasCCC N (b3ProdPoset Q T))
+    (hMA : MartinAxiomFor N T) (hprod : HasCCC N (prodPoset Q T))
     (hQ : HasInjectionIn N Q.P (aleph1In N)) {I : ZFSet.{u}} (hI : I ∈ N)
     (hIi : HasInjectionIn N I (aleph1In N)) {Θ : ZFSet.{u} → ZFSet.{u} → Prop}
     (hΘ : Definable2 N Θ) (hd : ∀ i ∈ I, ∀ p ∈ Q.P, ∃ q ∈ Q.P, Q.Le q p ∧ Θ i q) :
@@ -151,8 +151,8 @@ private theorem exists_extension (r : ColourReading N hS hT E s₀ R) {a s n k p
 
 /-- The relation read from a branch has a colouring. -/
 private theorem exists_colouring (hc : Coherent S)
-    (hMA : MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT))
-    (r : ColourReading N hS hT E s₀ R) (hb : IsGeneric (b3SouslinTreePoset S hS hT) b)
+    (hMA : MartinAxiomFor N.carrier (souslinTreePoset S hS hT))
+    (r : ColourReading N hS hT E s₀ R) (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (hs₀ : s₀ ∈ b) :
     HasColouring (N.extend _ hb).carrier (aleph1In N.carrier) ZFSet.omega (R b) := by
   have hX := r.triples_mem
@@ -163,8 +163,8 @@ private theorem exists_colouring (hc : Coherent S)
   have h0 : (∅ : ZFSet.{u}) ∈ ZFSet.omega := zfNat_mem_omega 0
   have h0N : (∅ : ZFSet.{u}) ∈ N.carrier := trans hw h0
   let Q := colourPoset N.carrier (triples N S E s₀) (conflicts N S E s₀) hX hD
-  have hprod : HasCCC N.carrier (b3ProdPoset Q (b3SouslinTreePoset S hS hT)) :=
-    prod_hasCCC_of_thinIn (b3SouslinTreePoset_hasCCC S hS hT) fun H hH ↦
+  have hprod : HasCCC N.carrier (prodPoset Q (souslinTreePoset S hS hT)) :=
+    prod_hasCCC_of_thinIn (souslinTreePoset_hasCCC S hS hT) fun H hH ↦
       Sparse.thinIn (subset_genericExtension _ hH.one_mem) fun Y₁ hY₁ Y₂ hY₂ h₁ h₂ hu₁ hu₂ ↦
         r.exists_sparse hc hH hY₁ hY₂ h₁ h₂ hu₁ hu₂
   have hXw := prod_mem hX hw
@@ -212,12 +212,12 @@ private theorem exists_colouring (hc : Coherent S)
   have hwK := hNK hw
   have h0K := hNK h0N
   have hVK := hNK hV
-  have hg : genericSet (b3SouslinTreePoset S hS hT) b ∈ (N.extend _ hb).carrier :=
+  have hg : genericSet (souslinTreePoset S hS hT) b ∈ (N.extend _ hb).carrier :=
     genericSet_mem_genericExtension _ hb.toIsFilter
-  have hgm {z} : z ∈ genericSet (b3SouslinTreePoset S hS hT) b ↔ z ∈ b :=
+  have hgm {z} : z ∈ genericSet (souslinTreePoset S hS hT) b ↔ z ∈ b :=
     mem_genericSet hb.subset
   obtain ⟨c, hcK, hcf, hcs⟩ := Singular.select_rel hκK hwK (R := fun a n ↦
-    ∃ s ∈ genericSet (b3SouslinTreePoset S hS hT) b, ZFSet.pair a s ∈ nodes N S E s₀ ∧
+    ∃ s ∈ genericSet (souslinTreePoset S hS hT) b, ZFSet.pair a s ∈ nodes N S E s₀ ∧
       ZFSet.pair (code a s ∅) n ∈ ZFSet.sUnion H) (by unfold code; zfdef) fun a ha ↦ by
     obtain ⟨s, hs, hx⟩ := r.exists_node hb hs₀ ha
     obtain ⟨p, hp, x, -, n, -, k, -, he, ⟨l, hl, h⟩, -⟩ := hm (ZFSet.pair (code a s ∅) ∅)
@@ -247,11 +247,11 @@ private theorem exists_colouring (hc : Coherent S)
 
 /-- **The colouring principle after forcing with a coherent Souslin tree.** -/
 theorem colouringPrincipleIn_extend (hc : Coherent S)
-    (hMA : MartinAxiomFor N.carrier (b3SouslinTreePoset S hS hT))
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) :
+    (hMA : MartinAxiomFor N.carrier (souslinTreePoset S hS hT))
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     ColouringPrincipleIn (N.extend _ hb).carrier := by
   intro A hA h
-  have h1 := ccc_aleph1In_eq N _ (b3SouslinTreePoset_hasCCC S hS hT) hb
+  have h1 := ccc_aleph1In_eq N _ (souslinTreePoset_hasCCC S hS hT) hb
   rw [h1] at h ⊢
   obtain ⟨E, R, r, rfl, s₀, hs₀, hyp⟩ := exists_reading (colouringHypotheses_def 0 1 2) hb
     aleph1In_mem omega_mem (prod_mem (prod_mem aleph1In_mem omega_mem) aleph1In_mem) hA h

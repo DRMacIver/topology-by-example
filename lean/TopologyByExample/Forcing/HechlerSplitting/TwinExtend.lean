@@ -30,16 +30,6 @@ namespace Book
 
 variable {M : CTM.{u}} {B : Book M} {C α β γ δ p : ZFSet.{u}} {G G' G'' K K' : Set ZFSet.{u}}
 
-/-- An ordinal that is not closed under successors is a successor. -/
-theorem eq_succ_of_notMem (hα : ZFSet.IsOrdinal α) (hβ : β ∈ α) (hn : insert β β ∉ α) :
-    insert β β = α := by
-  rcases (ZFSet.isOrdinal_succ (hα.mem hβ)).mem_trichotomous hα with he | he | he
-  · exact (hn he).elim
-  · exact he
-  rcases ZFSet.mem_insert_iff.mp he with rfl | he
-  · exact (ZFSet.mem_irrefl _ hβ).elim
-  · exact (ZFSet.mem_irrefl _ (hα.isTransitive _ hβ he)).elim
-
 /-- Twins for a stage extend to twins for the next stage; one of the extensions is given. -/
 theorem exists_twin_succ (h : B.IsCoded C) (hβ : β ∈ aleph2In M.carrier)
     (hG : IsGeneric (B.poset (B.index_succ hβ)) G) (hK' : IsGeneric (B.poset (B.index_lt hβ)) K')

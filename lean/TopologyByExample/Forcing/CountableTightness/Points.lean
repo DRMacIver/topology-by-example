@@ -42,7 +42,7 @@ variable {a b c d e f g i p q s t v w x y z β γ : ZFSet.{u}}
 
 /-- For every promise all late points of the product belong to uncountably many of its boxes. -/
 @[expose] def Safe (V : Set ZFSet.{u}) [TransitiveModel V] (X U A : ZFSet.{u}) : Prop :=
-  ∀ v ∈ b3FinSubsetsIn V X, ∀ f ∈ proms V X U A, BoxesOn V X U A v f →
+  ∀ v ∈ finSubsetsIn V X, ∀ f ∈ proms V X U A, BoxesOn V X U A v f →
     ∃ a ∈ aleph1In V, ∀ t ∈ boxes V X, Chooses V A v a t → Often V X (Within V X U t ∅) f
 
 /-- The value of a function is unique. -/
@@ -101,7 +101,7 @@ theorem definable_restr (hs : s ∈ V) (ht : t ∈ V) :
 
 /-- A choice of points on `u` can be changed to a choice on `v` with the same points at the common
 indices. -/
-private theorem exists_transfer (hv : v ∈ b3FinSubsetsIn V X) (ha : a ∈ aleph1In V)
+private theorem exists_transfer (hv : v ∈ finSubsetsIn V X) (ha : a ∈ aleph1In V)
     (ht : t ∈ boxes V X) {u : ZFSet.{u}} (hu : Chooses V A u a t) :
     ∃ t' ∈ boxes V X, Chooses V A v a t' ∧ ∀ b, ZFSet.IsFunc v (aleph1In V) b →
       Within V X U t' ∅ b → Within V X U t ∅ b := by
@@ -109,7 +109,7 @@ private theorem exists_transfer (hv : v ∈ b3FinSubsetsIn V X) (ha : a ∈ alep
   have hA := S.closed_mem
   have h1 := aleph1In_mem (M := V)
   have haV := trans h1 ha
-  have hvV := trans (b3FinSubsetsIn_mem hX) hv
+  have hvV := trans (finSubsetsIn_mem hX) hv
   have htV := trans (boxes_mem hX) ht
   obtain ⟨hvX, hvf⟩ := (mem_finSubsetsIn_iff hX).mp hv
   obtain ⟨F, -, hF, hFs⟩ := exists_selector_of_definable hvV h1
@@ -173,7 +173,7 @@ private theorem apart_union {u : ZFSet.{u}} (hs : Apart V X U A s)
 /-- **Adding points.** If the family of spaces is safe, then all late points at finitely many
 indices can be added to a condition, and they are new. -/
 theorem exists_add (hS : Safe V X U A) (hp : p ∈ conds V X U A) {u : ZFSet.{u}}
-    (hu : u ∈ b3FinSubsetsIn V X) :
+    (hu : u ∈ finSubsetsIn V X) :
     ∃ a ∈ aleph1In V, ∀ t ∈ boxes V X, Chooses V A u a t → (∀ e ∈ t, e ∉ sup p) ∧
       ∃ q ∈ conds V X U A, CondLe V X U A q p ∧ sup q = sup p ∪ t := by
   have h1 := aleph1In_mem (M := V)
@@ -182,7 +182,7 @@ theorem exists_add (hS : Safe V X U A) (hp : p ∈ conds V X U A) {u : ZFSet.{u}
   have hB := boxes_mem (V := V) hX
   have hC := cells_mem (V := V) hX
   have hP := S.proms_mem
-  have huV := trans (b3FinSubsetsIn_mem hX) hu
+  have huV := trans (finSubsetsIn_mem hX) hu
   obtain ⟨huX, huf⟩ := (mem_finSubsetsIn_iff hX).mp hu
   obtain ⟨hc1, hc2, hc3, hc4⟩ := mem_conds hp
   obtain ⟨hs1, hs2, hs3⟩ := (mem_ctbl hC).mp hc1

@@ -108,7 +108,7 @@ theorem treeRel_eq {W : Set ZFSet.{u}} [TransitiveModel W] (hVW : V ⊆ W)
 theorem longChain_of_branch (N : CTM.{u}) (hT : T ∈ N.carrier)
     (hS : IsBinarySouslinTreeIn N.carrier T) (hc : c ∈ N.carrier)
     (hci : IsInjection T (powersetIn N.carrier ZFSet.omega) c) {b : Set ZFSet.{u}}
-    (hb : IsGeneric (b3SouslinTreePoset T hT hS) b) :
+    (hb : IsGeneric (souslinTreePoset T hT hS) b) :
     ∃ f ∈ (N.extend _ hb).carrier, IsLongChain (aleph1In N.carrier)
       (powersetIn N.carrier ZFSet.omega) (treeRel N.carrier T c) f := by
   have hbr := CoherentTree.isBranch_of_isGeneric hT hS hb

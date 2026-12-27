@@ -58,9 +58,9 @@ private theorem exists_code (N : Set ZFSet.{u}) [TransitiveModel N] : ∃ b ∈ 
       exact h ▸ succ_mem_aleph1 zero_mem_aleph1
   have hp := hasInjectionIn_prod_of_bounds hO hcard hω hO (two_mem N) (hasInjectionIn_refl hO) htwo
   have hc : HasInjectionIn N (cohen N) (aleph1In N) :=
-    hasInjectionIn_trans cohen_mem (b3FinSubsetsIn_mem prod_two_mem) hO
+    hasInjectionIn_trans cohen_mem (finSubsetsIn_mem prod_two_mem) hO
       (hasInjectionIn_of_subset cohen_mem ZFSet.sep_subset)
-      (b3_hasInjectionIn_finSubsetsIn prod_two_mem hO hcard hω hp)
+      (hasInjectionIn_finSubsetsIn prod_two_mem hO hcard hω hp)
   obtain ⟨b, hb, hbf, hbi⟩ := hasInjectionIn_prod_of_bounds hO hcard hω cohen_mem
     (prod_mem hsl hO) hc (hasInjectionIn_prod_of_bounds hO hcard hω hsl hO
       (hasInjectionIn_of_subset hsl (slots_subset N)) (hasInjectionIn_refl hO))

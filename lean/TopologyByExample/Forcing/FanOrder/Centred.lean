@@ -97,8 +97,8 @@ theorem isPicIn : IsPicIn V F.poset :=
 
 /-- Ultrafilter Laver forcing preserves normal binary Souslin trees. -/
 theorem preservesSouslin (F : System M.carrier) : PreservesSouslin M F.poset :=
-  fun _ hG T hT ht ↦ b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT ht
-    (b3_prod_hasCCC_of_sigmaCentred _ _ F.isSigmaCentred (b3SouslinTreePoset_hasCCC T hT ht)) hG
+  fun _ hG T hT ht ↦ prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT ht
+    (prod_hasCCC_of_sigmaCentred _ _ F.isSigmaCentred (souslinTreePoset_hasCCC T hT ht)) hG
 
 end System
 

@@ -35,11 +35,11 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- The countable set of finite tests for vertices. -/
 def patches (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
-  b3FinSubsetsIn V (ZFSet.prod ZFSet.omega ZFSet.omega)
+  finSubsetsIn V (ZFSet.prod ZFSet.omega ZFSet.omega)
 
 /-- The patches form a set in the model. -/
 theorem patches_mem : patches V ∈ V :=
-  b3FinSubsetsIn_mem (prod_mem omega_mem omega_mem)
+  finSubsetsIn_mem (prod_mem omega_mem omega_mem)
 
 /-- The patch family is internally countable. -/
 theorem patches_count : IsCountableIn V (patches V) :=

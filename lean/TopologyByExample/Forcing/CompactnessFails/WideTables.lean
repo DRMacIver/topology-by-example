@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CompactnessFails.WideCond
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
@@ -17,10 +17,9 @@ generic filter form a filter `H` of the iterand which meets the dense sets of th
 extension. Each subset of a set of the first model in the new extension is given by a table in the
 previous extension: a relation between the conditions of the iterand and the members of the set.
 
-* `Frame.exists_tables`: the filter and the tables.
+* `FSFrame.exists_tables`: the filter and the tables.
 
-The proof is adapted from `TopologyByExample.Forcing.SouslinFree.Preserve` and
-`TopologyByExample.Forcing.CompactnessFails.WideCond`.
+The proof is adapted from `TopologyByExample.Forcing.SouslinFree.Preserve`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -40,9 +39,9 @@ private theorem table_mem {N : Set ZFSet.{u}} [TransitiveModel N] {β W X P E g 
       ZFSet.pair β ζ ∈ p ∧ restrict p β ∈ g) (ZFSet.prod W X) ∈ N :=
   sep_mem_of_definable (by zfdef) (prod_mem hW hX)
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book β : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book β : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book} {hβ : β ∈ I.L} {hα : insert β β ∈ insert I.L I.L}
 
 /-- **The generic filter and the names of a successor stage.** There is a filter `H` of the iterand
@@ -189,6 +188,6 @@ theorem exists_tables (hgood : I.Good β (I.le book β) (apply book β)) {G : Se
           rw [apply_eq_of_mem (hfn hp) hx, ← apply_eq_of_mem (hfn (hG.subset hpK.1)) hx']
           exact h1.2.2.2 _ (mem_dom.mpr ⟨_, hx'⟩) hs'
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

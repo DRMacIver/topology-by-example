@@ -137,11 +137,11 @@ theorem Coherent.overlay (h : Coherent s v) (h' : Coherent e v) :
 
 /-- The finite edits of assignments. -/
 def edits (V : Set ZFSet.{u}) [TransitiveModel V] (D : ZFSet.{u}) :=
-  b3FinSubsetsIn V (ZFSet.prod D ZFSet.omega) ∩ assignments V D
+  finSubsetsIn V (ZFSet.prod D ZFSet.omega) ∩ assignments V D
 
 /-- Edits form an internal set. -/
 theorem edits_mem (hD : D ∈ V) : edits V D ∈ V :=
-  inter_mem (b3FinSubsetsIn_mem (prod_mem hD omega_mem)) (assignments_mem hD)
+  inter_mem (finSubsetsIn_mem (prod_mem hD omega_mem)) (assignments_mem hD)
 
 /-- An edit is a finite assignment. -/
 theorem mem_edits (hD : D ∈ V) :
@@ -168,7 +168,7 @@ theorem edits_countable (hD : D ∈ V) (hE : E ∈ V) (hc : IsCountableIn V E) :
     IsCountableIn V (ZFSet.sep (fun e ↦ dom e ⊆ E) (edits V D)) := by
   have h := prod_mem hE (omega_mem (M := V))
   refine isCountableIn_of_subset (sep_mem_of_definable (by zfdef) (edits_mem hD))
-    (b3FinSubsetsIn_mem h) ?_ (b3_hasInjectionIn_finSubsetsIn h omega_mem
+    (finSubsetsIn_mem h) ?_ (hasInjectionIn_finSubsetsIn h omega_mem
       (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (isCountableIn_prod hE omega_mem hc isCountableIn_omega))
   intro e he

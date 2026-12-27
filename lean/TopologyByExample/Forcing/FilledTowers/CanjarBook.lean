@@ -63,9 +63,9 @@ theorem exists_nice_canjar_book (h : Input M₀ M d A) (hGCH : GCHIn M.carrier)
     ∃ B : Book M, IsTower D B ∧
       (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, β ∉ D.T →
         (∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
-          Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
+          Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
             (B.rel hβ K)) ∨ CompatibleAt B d A hβ) ∧
-      B.Returns d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s ∧
+      B.Returns d (finSubsetsIn M.carrier (aleph1In M.carrier)) I s ∧
       ∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier,
         γ ∈ α ∧ CompatibleAt B d A hα := by
   obtain ⟨Ψ, hΨ, p, hp, h', hex⟩ := h.exists_formula (gchIn_implies_chIn hGCH)

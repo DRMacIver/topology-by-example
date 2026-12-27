@@ -77,8 +77,8 @@ theorem prod (h : Sized V n X) (k : Sized V n Y) : Sized V n (ZFSet.prod X Y) :=
     (isCardinalIn_alephNatIn n) (omega_subset_alephNatIn n) h.mem k.mem h.inj k.inj⟩
 
 /-- The same bound works for all finite subsets. -/
-theorem fin (h : Sized V n X) : Sized V n (b3FinSubsetsIn V X) :=
-  ⟨b3FinSubsetsIn_mem h.mem, hasInjectionIn_nsvFinSubsetsIn h.mem (alephNatIn_mem n)
+theorem fin (h : Sized V n X) : Sized V n (finSubsetsIn V X) :=
+  ⟨finSubsetsIn_mem h.mem, hasInjectionIn_finSubsetsIn h.mem (alephNatIn_mem n)
     (isCardinalIn_alephNatIn n) (omega_subset_alephNatIn n) h.inj⟩
 
 /-- Bound via an internal relation with disjoint nonempty fibres. -/

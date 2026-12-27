@@ -42,14 +42,14 @@ def PairCode (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
     ∀ (K : Set ZFSet.{u}) [TransitiveModel K], M ⊆ K → aleph1In K = aleph1In M →
       IsBinarySouslinTreeIn K W → ∃ (hS : S ∈ K) (hT : T ∈ K) (hSS : IsBinarySouslinTreeIn K S)
         (hTT : IsBinarySouslinTreeIn K T),
-        HasCCC K (b3ProdPoset (b3SouslinTreePoset S hS hSS) (b3SouslinTreePoset T hT hTT))
+        HasCCC K (prodPoset (souslinTreePoset S hS hSS) (souslinTreePoset T hT hTT))
 
 /-- Two Souslin trees of `V` with ccc product belong to `M`. -/
 def PairOver (M V : Set ZFSet.{u}) [TransitiveModel M] [TransitiveModel V] : Prop :=
   ∃ S ∈ M, ∃ T, HasInjectionIn M S (aleph1In M) ∧
     ∃ (hS : S ∈ V) (hT : T ∈ V) (hSS : IsBinarySouslinTreeIn V S)
       (hTT : IsBinarySouslinTreeIn V T),
-      HasCCC V (b3ProdPoset (b3SouslinTreePoset S hS hSS) (b3SouslinTreePoset T hT hTT))
+      HasCCC V (prodPoset (souslinTreePoset S hS hSS) (souslinTreePoset T hT hTT))
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
 
@@ -79,7 +79,7 @@ theorem PairOver.exists_extension (V : CTM.{u}) (h : PairOver M V.carrier) (hMV 
     (h1 : aleph1In V.carrier = aleph1In M) (hs : SplittingOver M V.carrier) :
     ∃ N : CTM.{u}, RemovesQSets V.carrier N.carrier ∧ SupportedSplittingIn N.carrier := by
   obtain ⟨S, hSM, T, hSc, hS, hT, hSS, hTT, hc⟩ := h
-  obtain ⟨G, hG, -⟩ := exists_generic V (b3SouslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
+  obtain ⟨G, hG, -⟩ := exists_generic V (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
   exact ⟨V.extend _ hG, {
     ch := souslinTree_chIn_iff V hS hSS hG
     power := souslinTree_powerAleph1EqContinuumIn_iff V hS hSS hG
@@ -93,7 +93,7 @@ theorem PairOver.exists_extension (V : CTM.{u}) (h : PairOver M V.carrier) (hMV 
     not_borel := fun h h' ↦ h (borelIn_of_souslinTree V hS hSS hG h')
     borel := fun hb h ↦ souslinTree_borelIn V hS hSS hG h hb
     souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-      b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree V _ hT hTT hc hG⟩
+      prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree V _ hT hTT hc hG⟩
     partition := souslinTree_closedPartitionIn V hS hSS hG },
     hs.souslinTree V hMV h1 hSM hSc hS hSS hG⟩
 

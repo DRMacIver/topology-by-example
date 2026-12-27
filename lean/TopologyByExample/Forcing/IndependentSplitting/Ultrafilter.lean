@@ -57,7 +57,7 @@ theorem IsUltraBase.exists_finite {N : Set ZFSet.{u}} (hU : IsUltraBase N U)
 /-- A countable family of sets has an infinite pseudointersection inside `K` if finite
 intersections meet `K` in infinite sets. -/
 theorem exists_pseudointersection (hα : α ∈ aleph1In N) (hT : T ∈ N) (hK : K ∈ N)
-    (h : ∀ L ∈ b3FinSubsetsIn N (aleph1In N), L ⊆ α → ∀ m ∈ ZFSet.omega.{u},
+    (h : ∀ L ∈ finSubsetsIn N (aleph1In N), L ⊆ α → ∀ m ∈ ZFSet.omega.{u},
       ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ j ∈ K ∧ ∀ ξ ∈ L, ∀ B ∈ powersetIn N ZFSet.omega.{u},
         ZFSet.pair ξ B ∈ T → j ∈ B) :
     ∃ S ∈ N, IsInfiniteSubOmega S ∧ S ⊆ K ∧ ∀ ξ ∈ α, ∀ B ∈ powersetIn N ZFSet.omega.{u},
@@ -129,7 +129,7 @@ private def Next (N : Set ZFSet.{u}) [TransitiveModel N] (e E α r Y : ZFSet.{u}
     (∀ β ∈ α, ∀ B ∈ powersetIn N ZFSet.omega.{u}, ZFSet.pair β B ∈ r → AlmostSubset Y B) ∧
     (∃ Z ∈ powersetIn N ZFSet.omega.{u}, ZFSet.pair α Z ∈ e ∧ ((∀ k ∈ Y, k ∈ Z) ∨
       ∀ k ∈ Y, k ∉ Z)) ∧
-    ((∃ L ∈ b3FinSubsetsIn N (aleph1In N), L ⊆ α ∧ ∃ m ∈ ZFSet.omega.{u},
+    ((∃ L ∈ finSubsetsIn N (aleph1In N), L ⊆ α ∧ ∃ m ∈ ZFSet.omega.{u},
       ∀ j ∈ ZFSet.omega.{u}, m ∈ j → (∀ ξ ∈ L, ∀ B ∈ powersetIn N ZFSet.omega.{u},
         ZFSet.pair ξ B ∈ r → j ∈ B) → ZFSet.pair α j ∈ E) ∨ ∀ j ∈ Y, ZFSet.pair α j ∉ E)
 
@@ -137,7 +137,7 @@ private theorem next_def (he : e ∈ N) (hE : E ∈ N) : Definable3 N (Next N e 
   have hw := omega_mem (M := N)
   have hO := aleph1In_mem (M := N)
   have hP := powersetIn_mem hw
-  have hF := b3FinSubsetsIn_mem hO
+  have hF := finSubsetsIn_mem hO
   unfold Next IsInfiniteSubOmega AlmostSubset
   tvdef
 
@@ -184,10 +184,10 @@ private theorem next_exists (hE : E ∈ N)
   -- a pseudointersection which avoids the given set if possible
   obtain ⟨S, hS, hSi, hSb, hSE⟩ : ∃ S ∈ N, IsInfiniteSubOmega S ∧ (∀ ξ ∈ α,
       ∀ B ∈ powersetIn N ZFSet.omega.{u}, ZFSet.pair ξ B ∈ T → AlmostSubset S B) ∧
-      ((∃ L ∈ b3FinSubsetsIn N (aleph1In N), L ⊆ α ∧ ∃ m ∈ ZFSet.omega.{u},
+      ((∃ L ∈ finSubsetsIn N (aleph1In N), L ⊆ α ∧ ∃ m ∈ ZFSet.omega.{u},
         ∀ j ∈ ZFSet.omega.{u}, m ∈ j → (∀ ξ ∈ L, ∀ B ∈ powersetIn N ZFSet.omega.{u},
           ZFSet.pair ξ B ∈ T → j ∈ B) → ZFSet.pair α j ∈ E) ∨ ∀ j ∈ S, ZFSet.pair α j ∉ E) := by
-    by_cases h : ∃ L ∈ b3FinSubsetsIn N (aleph1In N), L ⊆ α ∧ ∃ m ∈ ZFSet.omega.{u},
+    by_cases h : ∃ L ∈ finSubsetsIn N (aleph1In N), L ⊆ α ∧ ∃ m ∈ ZFSet.omega.{u},
         ∀ j ∈ ZFSet.omega.{u}, m ∈ j → (∀ ξ ∈ L, ∀ B ∈ powersetIn N ZFSet.omega.{u},
           ZFSet.pair ξ B ∈ T → j ∈ B) → ZFSet.pair α j ∈ E
     · obtain ⟨S, h1, h2, -, h3⟩ := exists_pseudointersection hα hT hw fun L hL hLα m hm' ↦ by
@@ -214,7 +214,7 @@ contained in the section. -/
 theorem exists_ultraBase (hCH : CHIn N) (hE : E ∈ N) : ∃ U ∈ N, IsUltraBase N U ∧ ∃ T ∈ N,
     (∀ α ∈ aleph1In N, apply T α ∈ U) ∧ (∀ α ∈ aleph1In N, ∀ j, j ∈ apply T α ↔
       ∃ B ∈ powersetIn N ZFSet.omega.{u}, ZFSet.pair α B ∈ T ∧ j ∈ B) ∧ ∀ α ∈ aleph1In N,
-      (∃ L ∈ b3FinSubsetsIn N (aleph1In N), L ⊆ α ∧ ∃ m ∈ ZFSet.omega.{u},
+      (∃ L ∈ finSubsetsIn N (aleph1In N), L ⊆ α ∧ ∃ m ∈ ZFSet.omega.{u},
         ∀ j ∈ ZFSet.omega.{u}, m ∈ j → (∀ ξ ∈ L, j ∈ apply T ξ) → ZFSet.pair α j ∈ E) ∨
       ∀ j ∈ apply T α, ZFSet.pair α j ∉ E := by
   have hw := omega_mem (M := N)

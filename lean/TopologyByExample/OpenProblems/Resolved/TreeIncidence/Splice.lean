@@ -98,7 +98,7 @@ theorem IsBranch.withPrefix (hb : IsBranch K S b) (hT : IsBinarySouslinTreeIn K 
 /-- A cofinal branch belonging to a coherent tree extension generates that very extension. -/
 theorem extension_eq_of_branch (N : CTM.{u}) (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) (hc : Coherent S)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) {a : Set ZFSet.{u}} {c : ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) {a : Set ZFSet.{u}} {c : ZFSet.{u}}
     (ha : IsBranch N.carrier S a) (hmem : c ∈ (N.extend _ hb).carrier)
     (he : ∀ z, z ∈ c ↔ z ∈ a) :
     (N.extend _ (ha.isGeneric hS hT)).carrier = (N.extend _ hb).carrier := by
@@ -114,12 +114,12 @@ theorem extension_eq_of_branch (N : CTM.{u}) (hS : S ∈ N.carrier)
 branch generating that extension. -/
 theorem exists_generic_same_extension (N : CTM.{u}) (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) (hm : Merging S)
-    (hb : IsGeneric (b3SouslinTreePoset S hS hT) b) (hv : v ∈ S) :
-    ∃ a, ∃ ha : IsGeneric (b3SouslinTreePoset S hS hT) a, v ∈ a ∧
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) (hv : v ∈ S) :
+    ∃ a, ∃ ha : IsGeneric (souslinTreePoset S hS hT) a, v ∈ a ∧
       (N.extend _ ha).carrier = (N.extend _ hb).carrier := by
   let W := (N.extend _ hb).carrier
   have hs : N.carrier ⊆ W := subset_genericExtension _ hb.one_mem
-  let B := ZFSet.sUnion (genericSet (b3SouslinTreePoset S hS hT) b)
+  let B := ZFSet.sUnion (genericSet (souslinTreePoset S hS hT) b)
   have hB : B ∈ W := sUnion_mem (genericSet_mem_genericExtension _ hb.toIsFilter)
   have hBm (p) : p ∈ B ↔ ∃ t ∈ b, p ∈ t := by
     simp only [B, ZFSet.mem_sUnion, mem_genericSet hb.subset]

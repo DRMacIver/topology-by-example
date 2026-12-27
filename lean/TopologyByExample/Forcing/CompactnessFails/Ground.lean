@@ -86,7 +86,7 @@ structure Base (K M N : CTM.{u}) (d : EscapeData.{u}) : Prop where
   index : d.W = aleph1In N.carrier
   points : d.L = cantorRealsIn N.carrier
   labels : d.Z = powersetIn K.carrier ZFSet.omega
-  finite : d.F = b3FinSubsetsIn K.carrier ZFSet.omega
+  finite : d.F = finSubsetsIn K.carrier ZFSet.omega
   join : ∃ j ∈ N.carrier, IsJoin d j
   escapes : d.Escapes N.carrier
 
@@ -106,10 +106,10 @@ theorem exists_base : ∃ (K M N : CTM.{u}) (d : EscapeData.{u}), Base K M N d :
       (hasInjectionIn_of_subset aleph1In_mem
         (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In))
   have hZ := hKM (powersetIn_mem hω)
-  have hF := hKM (b3FinSubsetsIn_mem hω)
+  have hF := hKM (finSubsetsIn_mem hω)
   have hd := cohenData_in hG
   refine ⟨K, M, M.extend _ hG, { cohenData hG with
-      Z := powersetIn K.carrier ZFSet.omega, F := b3FinSubsetsIn K.carrier ZFSet.omega },
+      Z := powersetIn K.carrier ZFSet.omega, F := finSubsetsIn K.carrier ZFSet.omega },
     { keeps := keepsCardinals_of_ccc M _ hccc hG
       tower := ht
       not_ch := hCH
@@ -134,8 +134,8 @@ theorem exists_base : ∃ (K M N : CTM.{u}) (d : EscapeData.{u}), Base K M N d :
       (((mem_powersetIn hω).mp hy).imp_left (hKM ·))
   · rw [cohenData_F]
     intro O hO
-    obtain ⟨h1, h2, n, f, hf, hfb⟩ := (mem_b3FinSubsetsIn hω).mp hO
-    exact (mem_b3FinSubsetsIn omega_mem).mpr ⟨hKM h1, h2, n, f, hKM hf, hfb⟩
+    obtain ⟨h1, h2, n, f, hf, hfb⟩ := (mem_finSubsetsIn hω).mp hO
+    exact (mem_finSubsetsIn omega_mem).mpr ⟨hKM h1, h2, n, f, hKM hf, hfb⟩
 
 end CompactnessFails
 

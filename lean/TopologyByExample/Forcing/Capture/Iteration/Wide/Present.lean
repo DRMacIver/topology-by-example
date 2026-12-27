@@ -41,8 +41,8 @@ variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
 theorem prefix_ch (J : C.Iter f j) (hc : HasCCC M.carrier J.poset)
     (hch : CHIn M.carrier) (hj : j ∈ aleph2In M.carrier) (hg : IsGeneric J.poset G) :
     CHIn (M.extend _ hg).carrier := by
-  have h := b3_ch_ccc_powerset_omega_bound M _ hc aleph1In_mem omega_subset_aleph1In
-    (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hch) (C.size_stage hch hj) hg
+  have h := ch_ccc_powerset_omega_bound M _ hc aleph1In_mem omega_subset_aleph1In
+    (hasInjectionIn_funsIn_omega_aleph1_of_ch hch) (C.size_stage hch hj) hg
   change HasInjectionIn _ (powersetIn _ ZFSet.omega) (aleph1In _)
   rwa [ccc_aleph1In_eq _ _ hc hg]
 

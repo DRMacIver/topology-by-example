@@ -148,7 +148,7 @@ What remains is `HasJointIterands` for FP: parts B and C, then `hasJointIterands
 * Ground: `IsGround M true` (diamond, so CH, and no injection of P(omega1) into aleph2), `exists_isGround true`. At the end
   `AllPic.not_powerAleph1EqContinuumIn` (it needs only the pic of all iterands and the ground inequality).
 * `Mixed`: `withJoint T`, by `mix` on a set of stages, for each iteration T whose iterands have the pic and small names. This is the
-  pattern of `withAvoid`/`IsTame` (`HittingRows/AvoidIteration`): `Supplies`, `allPic_mix`, `small_conditions_of_stage`. The iteration T of the
+  pattern of `withAvoid`/`IsTame` (`HittingRows/AvoidIteration`): `Supplies`, `allPic_mix`, `Iterand.small_conditions_of_stage`. The iteration T of the
   row contains `souslinFree`, so Souslin trees are destroyed as before, all trees of a stage at once.
 * Invariants: Q (countably closed) and P (totally proper) add no reals, so they are `RowPreserving`, preserve P-points, have the Laver
   property, are bounding (`TotallyProper.rowPreserving`, `.preservesPPoints`, `hasLaverProperty_of_totallyProper`,

@@ -123,7 +123,7 @@ theorem ProperTreeAxiomIn.seqCompactPointsFullIn (h : ProperTreeAxiomIn W N.carr
       noFree := hfree
       pseudo := fun T hT hTf hfin ↦
         CoherentTree.MartinAxiomFor.exists_pseudointersection
-          (b3SouslinTreePoset_hasCCC W h.1 h.2.1) h.martinAxiomFor hT hTf hfin
+          (souslinTreePoset_hasCCC W h.1 h.2.1) h.martinAxiomFor hT hTf hfin
       tree_mem := h.1
       tree := h.2.1 }
   have h1 := aleph1In_mem (M := N.carrier)

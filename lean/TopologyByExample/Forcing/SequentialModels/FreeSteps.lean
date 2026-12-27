@@ -224,7 +224,7 @@ theorem stepF_iff (h0 : ∅ ∈ X) (hX : X ∈ N.carrier) (hr : r ∈ N.carrier)
 /-! ### The order with one element -/
 
 theorem orderPoset_trivial (hX : X ∈ N.carrier) (hr : r ∈ N.carrier) (h : IsOrderOn X r)
-    (hr' : r = trivialOrder) : orderPoset hX hr h = onePoset N.carrier := by
+    (hr' : r = trivialOrder) : orderPoset hX hr h = pointPoset N.carrier := by
   refine ForcingPoset.ext_fields (ZFSet.ext fun x ↦ ?_) hr' rfl
   subst hr'
   rw [mem_orderPoset, and_iff_right_of_imp fun h' ↦ (ZFSet.pair_mem_prod.mp (h.1 h')).1]
@@ -238,8 +238,8 @@ theorem trivial_step (hX : X ∈ N.carrier) (hr : r ∈ N.carrier) (h : IsOrderO
         IsBinarySouslinTreeIn (N.extend _ hH).carrier S) := by
   rw [orderPoset_trivial hX hr h hr']
   exact ⟨isPicIn_onePoint _, fun hT H hH ↦
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N _ hS hT
-      (CodedMartin.onePoset_prod_hasCCC (b3SouslinTreePoset_hasCCC S hS hT)) hH⟩
+    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N _ hS hT
+      (pointPoset_prod_hasCCC (souslinTreePoset_hasCCC S hS hT)) hH⟩
 
 /-! ### Chosen orders -/
 

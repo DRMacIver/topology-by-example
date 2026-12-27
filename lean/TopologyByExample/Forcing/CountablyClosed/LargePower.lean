@@ -32,7 +32,7 @@ section
 /-- A countable transitive model of ZFC satisfying `CH`, `¬ (ℵ_ω ≤ 𝔠)`, `ℵ_ω ≤ 2^𝔠` (separating
 `2^𝔠` from `𝔠`), a normal binary Souslin tree, `𝔰 = ℵ₁`, `𝔭 = 𝔠`, `MA(σ-centred)`, `¬ (2^{ℵ₁} =
 𝔠)`, and `¬ MA(ℵ₁)`. -/
-theorem exists_ctm_model5a_ch_large_power :
+theorem exists_ctm_ch_large_powerContinuum :
     ∃ M : CTM.{u},
       CHIn M.carrier ∧
       ¬ ContinuumGeAlephOmegaIn M.carrier ∧

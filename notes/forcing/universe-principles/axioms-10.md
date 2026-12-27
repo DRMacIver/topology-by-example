@@ -19,7 +19,7 @@ LEAN = proved in the library; PROVED HERE = proof below, one author; SKETCH = no
 | plain, no tree | `realised_random_martin` | aleph2 random reals over MA(aleph1) |
 | power, no tree | `realised_random_martin_power` | kappa > aleph2 random reals over MA(aleph1); here c > aleph2 |
 
-So b > aleph1 comes from the ground model (a form of MA in three rows, a finite-support iteration of sigma-centred posets, `exists_ctm_model7b_predicts`, in the power row with a tree), so *with* Cohen reals; the last step, random forcing, is bounding (b and the smz sets stay) and lowers s and cov(M) to aleph1. There is no countable-support iterand.
+So b > aleph1 comes from the ground model (a form of MA in three rows, a finite-support iteration of sigma-centred posets, `exists_ctm_souslin_predicts`, in the power row with a tree), so *with* Cohen reals; the last step, random forcing, is bounding (b and the smz sets stay) and lowers s and cov(M) to aleph1. There is no countable-support iterand.
 *LB fails.* cov(N) = c in all four (LEAN, `Forcing/OstaszewskiFull/RandomRows.lean`, statements read). LB gives aleph1 slaloms S_xi of width w below a bound b with every function below b captured everywhere by some S_xi. For the product of the uniform measures on [0, b(n)] the functions captured by one S_xi form a null set, since w(n)/b(n) <= 1/2 for large n. So aleph1 null sets cover, and cov(N) = aleph1 < c.
 *Consequence.* Tr is not reached by LB in these models; it is the question on the random model left in `axioms-4.md` 4.
 

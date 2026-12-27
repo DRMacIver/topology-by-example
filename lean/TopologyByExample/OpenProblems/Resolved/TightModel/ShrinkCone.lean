@@ -100,7 +100,7 @@ include hg
 /-- Combine two branch witnesses. -/
 theorem above_both (ht : t ∈ G) (hs : s ∈ G) : ∃ d ∈ G, t ⊆ d ∧ s ⊆ d := by
   obtain ⟨d, hd, hdt, hds⟩ := hg.directed ht hs
-  have le := @souslinTreePoset_le_iff M E.T E.tree E.souslin
+  have le := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   exact ⟨d, hd, (le.mp hdt).2.2, (le.mp hds).2.2⟩
 
 /-- Ground disjointness agrees with branch disjointness. -/

@@ -763,14 +763,14 @@ and [7a](../../lean/TopologyByExample/Forcing/MartinAxiom/CentredModel.lean)
 the $\sigma$-centred axiom with $\mathfrak c=\aleph_2$ gives W, C, R, M
 and [T](../../content/theorems/ma-sigma-centred-compact-t2-card-at-most-c-implies-sequentially-compact.md)
 as in the ground of the Souslin-tree extension. The tree refutes K and O.
-[Model 7b](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredModel7b.lean#L7361)
+[Model 7b](../../lean/TopologyByExample/Forcing/Examples/StemForcing/Model.lean#L7361)
 keeps a tree and has $\mathfrak s=\mathfrak b=\aleph_2$, giving W and M.
 Now $2^{\aleph_1}>\mathfrak c$ gives E and T, so C fails.
 
 For R in 7b, any $\aleph_1$ meagre Borel codes occur by a bounded stage
 by ccc and finite supports. Use a fresh block of $\omega$ stages beyond
 it. Read one bit per stage, the parity of the first entry of the second
-stem. The [stage conditions](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredModel7b.lean#L1763)
+stem. The [stage conditions](../../lean/TopologyByExample/Forcing/Examples/StemForcing/Model.lean#L1763)
 ensure both one-entry stems are available by surjectivity of the decoding,
 having an entry is dense, and stronger conditions preserve that entry.
 Given a condition on this block, pick a finite length beyond its support,

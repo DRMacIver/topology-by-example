@@ -44,7 +44,7 @@ Regularity of kappa plays no part: lengths below kappa <= t suffice.
 
 **1.2.** With t = c = aleph2 in W, kappa = aleph2 and |(2^{aleph2})^W| >= aleph3^W, which is > aleph2 = c in V if V preserves aleph1, aleph2 and aleph3 is not collapsed to aleph2; for the ccc extensions used here this is clear.
 
-**Grounds of 1.3 and 1.13 (Lean, statements and proofs read).** `exists_ctm_random_over_large_bounding` starts from `exists_ctm_model7a_st_ma_sigma_centred`. `realised_random_bounding` starts from `exists_ctm_sigmaCentred_souslinPair` and uses `exists_random_souslinPair` and `realised_of_pair`.
+**Grounds of 1.3 and 1.13 (Lean, statements and proofs read).** `exists_ctm_random_over_large_bounding` starts from `exists_ctm_st_ma_sigma_centred`. `realised_random_bounding` starts from `exists_ctm_sigmaCentred_souslinPair` and uses `exists_random_souslinPair` and `realised_of_pair`.
 `exists_random_souslinPair` assumes c = aleph2 or CH, an injection of the power set of omega1 into omega2, and a Souslin tree W such that every transitive extension with the same aleph1 in which W is Souslin has a Souslin pair. The model M1 = M0[aleph2 Cohen reals] has all three, because the last property is about all extensions of M0.
 `cohenPoset_meagreUniformityEqAleph1In`, `cohenPoset_not_meagreCoveringEqAleph1In` and `cohenPoset_preserves_binarySouslinTree` have no hypothesis on the ground model except the size of the index set. `randomPoset_boundingNumberEqAleph1In_iff` and `randomPoset_dominatingNumberEqAleph1In_iff` are used by `realised_random_bounding` over a ground without CH. So both assemblies are sound on paper.
 

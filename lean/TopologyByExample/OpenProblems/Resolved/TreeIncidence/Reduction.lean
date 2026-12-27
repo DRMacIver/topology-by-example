@@ -30,13 +30,13 @@ open CoherentTree
 variable (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S)
 
 local notation "κ" => aleph1In N.carrier
-local notation "P" => b3SouslinTreePoset S hS hT
+local notation "P" => souslinTreePoset S hS hT
 local notation "w" => ZFSet.omega
 
 /-- The precise chain condition required of a lifted relation in the extension. -/
 def ChainTest : Prop :=
   ∀ (N : CTM.{0}) {S : Z} (hS : S ∈ N.carrier) (hT : IsBinarySouslinTreeIn N.carrier S)
-    {G : Set Z} (hg : IsGeneric (b3SouslinTreePoset S hS hT) G),
+    {G : Set Z} (hg : IsGeneric (souslinTreePoset S hS hT) G),
     Merging S → ∀ σ r f R, System N hS hT σ r f R → r ∈ G →
     ∀ A ∈ (N.extend _ hg).carrier, (∀ p ∈ A, p ⊆ Tokens (Sites S (aleph1In N.carrier) f r)) →
     (∀ p ∈ A, IsFiniteIn (N.extend _ hg).carrier p) →
@@ -95,7 +95,7 @@ and read the finite-incidence colouring back in the extension. -/
 theorem in_of_chainTest (hc : ChainTest) {G : Set Z} (hg : IsGeneric P G)
     (hm : Merging S) (hma : MartinAxiomFor N.carrier P) : In (N.extend _ hg).carrier := by
   unfold In
-  rw [ccc_aleph1In_eq N P (b3SouslinTreePoset_hasCCC S hS hT) hg]
+  rw [ccc_aleph1In_eq N P (souslinTreePoset_hasCCC S hS hT) hg]
   rintro _ ⟨σ, hσ, hn, rfl⟩ ha
   obtain ⟨r, hr, f, R, d⟩ := exists_system N hS hT hg hσ hn ha
   have hx := sites_mem hS aleph1In_mem d.levels_mem (trans hS d.root)
