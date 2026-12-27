@@ -5,8 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Cardinals.TinyBundle003
-public import Mathlib.SetTheory.Cardinal.SchroederBernstein
+public import TopologyByExample.Spaces.NovakPartition.Matching
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
 /-!
@@ -22,7 +21,8 @@ We also carry out a recursion of length `2 ^ 𝔠` which adds countably many poi
 keeps a relation between all pairs of points.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Codex (OpenAI's AI model) moved the matching lemma to the main library under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -33,52 +33,20 @@ open TopologyByExample.NovakAccumulation TopologyByExample.NovakInvolution
 namespace TopologyByExample.OpenProblems.Resolved.NovakMatching
 
 /-- The stages of the recursion. -/
-abbrev Stage : Type := NovakRecursion.Index κ
+abbrev Stage : Type := NovakPartition.Stage
 
 /-- The image of a nonprincipal ultrafilter under the involution is nonprincipal. -/
 theorem extension_notMem_principals {u : Ultrafilter ℕ} (h : u ∉ principals) :
-    extension u ∉ principals := by
-  rintro ⟨n, hn⟩
-  exact h ⟨swap n, by rw [← extension_pure, hn, extension_involutive]⟩
+    extension u ∉ principals :=
+  NovakPartition.extension_notMem_principals h
 
 /-- A set of nonprincipal ultrafilters disjoint from its image is the range of a selection when
 distinct eligible points can be chosen in it. -/
 theorem exists_selection {P : Set (Ultrafilter ℕ)} (hP : ∀ p ∈ P, p ∉ principals)
     (hd : ∀ p ∈ P, ∀ q ∈ P, p ≠ extension q) {f : Stage → Ultrafilter ℕ}
     (hf : Function.Injective f) (hfP : ∀ a, f a ∈ P) (he : ∀ a, f a ∈ eligible (enumeration a)) :
-    ∃ g, Cardinals.Standard.NovakSelection g ∧ range g = P := by
-  let e : P → Stage := fun p ↦ enumeration.symm
-    (adjoin ⟨extension p.val, extension_notMem_principals (hP _ p.property)⟩)
-  have hinj : Function.Injective e := by
-    intro p q h
-    have h1 := congrArg Subtype.val (adjoin_injective (enumeration.symm.injective h))
-    exact Subtype.ext (extension_involutive.injective h1)
-  have hmem (p : P) : p.val ∈ eligible (enumeration (e p)) := by
-    have h1 : (enumeration (e p)).val = insert (extension p.val) principals := by
-      simp only [e, Equiv.apply_symm_apply]
-      rfl
-    refine ⟨?_, ?_⟩
-    · rw [h1]
-      exact closure_mono (subset_insert _ _) (denseRange_pure p.val)
-    · rw [h1]
-      rintro ((h | h) | h)
-      · exact extension_ne _ h.symm
-      · exact hP _ p.property h
-      · exact hP _ p.property h
-  obtain ⟨g, hg, hge⟩ := Function.Embedding.schroeder_bernstein_of_rel
-    (f := fun a ↦ (⟨f a, hfP a⟩ : P)) (fun a b h ↦ hf (congrArg Subtype.val h)) hinj
-    (fun a p ↦ p.val ∈ eligible (enumeration a)) he hmem
-  refine ⟨fun a ↦ (g a).val, ⟨Subtype.val_injective.comp hg.1, hge, ?_⟩, ?_⟩
-  · refine disjoint_left.mpr ?_
-    rintro _ ⟨a, rfl⟩ ⟨_, ⟨b, rfl⟩, h⟩
-    exact hd _ (g a).property _ (g b).property h.symm
-  · ext p
-    constructor
-    · rintro ⟨a, rfl⟩
-      exact (g a).property
-    · intro hp
-      obtain ⟨a, ha⟩ := hg.2 ⟨p, hp⟩
-      exact ⟨a, congrArg Subtype.val ha⟩
+    ∃ g, Cardinals.Standard.NovakSelection g ∧ range g = P :=
+  NovakPartition.exists_selection hP hd hf hfP he
 
 section Recursion
 
