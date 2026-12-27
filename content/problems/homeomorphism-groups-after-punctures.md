@@ -30,7 +30,6 @@ combinations:
   - [~finite-homeomorphism-group, abelian-homeomorphism-group, ~open-orbits, ~homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, compact, ~metrizable]
   - [~torsion-homeomorphism-group, ~compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, ~connected]
   - [homeomorphism-fixed-point-property, strongly-locally-homogeneous, ~countable-dense-homogeneous, t2, connected]
-  - [~torsion-homeomorphism-group, compact-open-homeo-group, ~strongly-locally-homogeneous, admits-topological-group-structure, ~compact, connected]
   - [~countable-homeomorphism-group, abelian-homeomorphism-group, finitely-many-orbits, homeomorphism-fixed-point-property, t1, ~t2, ~compact, connected]
   - [countable-homeomorphism-group, homogeneous, ~bihomogeneous, ~uniquely-homogeneous, ~homeomorphism-fixed-point-property, compact, connected]
   - [abelian-homeomorphism-group, compact-open-homeo-group, finitely-many-orbits, homeomorphism-fixed-point-property, countable-dense-homogeneous, ~t2, ~compact, connected]
@@ -104,9 +103,12 @@ Can any of the following occur?
   fails strong $2$-homogeneity.
 * $X$ is connected and strongly $2$-homogeneous without being strongly locally
   homogeneous.
-* $X$ is noncompact and connected, admits a homeomorphism of infinite order,
-  has continuous compact-open group operations, and is not strongly locally
-  homogeneous.
+
+The [splitting Bernstein subgroup of the plane](../spaces/splitting-bernstein-plane/index.md)
+answers a related question. It is a noncompact connected metrizable group with
+[continuous compact-open group operations](../families/bernstein-colors/values/compact-open-homeo-group.md).
+Every [nonzero translation has infinite order](../families/bernstein-colors/values/torsion-homeomorphism-group.md),
+yet the space [fails strong local homogeneity](../families/bernstein-colors/values/strongly-locally-homogeneous.md).
 
 ### Double transitivity and interchanges
 
