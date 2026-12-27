@@ -86,4 +86,30 @@ closure suffices both to orient the closed edge and to prove continuity
 across the null family of edges. No closedness of the endpoint set is
 needed for this step.
 
+## Monotone maps of dendrites
+
+The [dendrite argument](../../lean/TopologyByExample/Theorems/MonotoneDendrites)
+orders a dendrite from a root by membership in the arc from the root.
+Choose countably many cuts meeting the interior of every nondegenerate
+arc. It suffices to take dense sets on arcs between members of a countable
+dense set, using the open directions at interior points. The cut order
+has linearly ordered predecessor sets.
+
+Suppose the chosen cuts of X embed in the rooted order on Y by e. Send
+y in Y to the point x in X satisfying both of the following for each cut
+a. If e(a) lies strictly below y then a lies below or at x. If a lies
+strictly below x then e(a) lies below or at y. The strict upper cones
+are open and the weak upper cones are closed. Thus these are closed
+conditions on the pair. Each finite system has a solution by taking the
+largest cut under consideration whose image lies below or at y, or the
+root if none exists. Compactness gives a simultaneous solution. Two
+intermediate cuts separate any two proposed values, so the map is
+well-defined and continuous. It hits the cuts, hence is onto. Each
+fibre is arc convex and therefore connected.
+
+Thus the comparison of countable orders gives better quasi ordering
+of rooted dendrites by monotone surjections in the reverse direction.
+The construction also realises a suitably separated embedded order by
+passing to the quotient identifying points that pass the same cut tests.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
