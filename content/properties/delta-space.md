@@ -1,6 +1,6 @@
 ---
 name: Gerlits–Nagy δ property
-aliases: [Gerlits–Nagy δ-space, lower limit property for ω-covers]
+aliases: [δ-space, Gerlits–Nagy δ-space, lower limit property for ω-covers]
 role: secondary
 counted: false
 lean: (TopologyByExample.SelectionPrinciples.GerlitsNagyDelta X)

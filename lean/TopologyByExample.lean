@@ -49,6 +49,7 @@ public import TopologyByExample.Cardinals.AlmostHereditaryDegree
 public import TopologyByExample.Cardinals.AlmostHereditaryMaps
 public import TopologyByExample.Cardinals.AlmostHereditaryPoints
 public import TopologyByExample.Cardinals.AlmostHereditaryProduct
+public import TopologyByExample.Cardinals.AlmostHereditaryRegularOpens
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.BasisMultiplicity
 public import TopologyByExample.Cardinals.BranchCube
@@ -56,6 +57,9 @@ public import TopologyByExample.Cardinals.BranchSums
 public import TopologyByExample.Cardinals.ClassicSix
 public import TopologyByExample.Cardinals.ClassicSixBucketWitnesses
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
+public import TopologyByExample.Cardinals.ClopenLindelofBound
+public import TopologyByExample.Cardinals.ClopenPowers
+public import TopologyByExample.Cardinals.ClopenRectangles
 public import TopologyByExample.Cardinals.ClosedPseudocharacter
 public import TopologyByExample.Cardinals.ClosedPseudocharacterBounds
 public import TopologyByExample.Cardinals.CompactAtInfinity
@@ -64,6 +68,7 @@ public import TopologyByExample.Cardinals.CompactExamples
 public import TopologyByExample.Cardinals.CompactNumberMaps
 public import TopologyByExample.Cardinals.CompactNumbers
 public import TopologyByExample.Cardinals.CompactOpenCounts
+public import TopologyByExample.Cardinals.CompactOpenCylinders
 public import TopologyByExample.Cardinals.ConsolidatedPart13
 public import TopologyByExample.Cardinals.CoreCoverage
 public import TopologyByExample.Cardinals.CountableExtent
@@ -74,6 +79,13 @@ public import TopologyByExample.Cardinals.CoverPowers
 public import TopologyByExample.Cardinals.CoverReduction
 public import TopologyByExample.Cardinals.CoverRetractions
 public import TopologyByExample.Cardinals.DenseIsolatedPoints
+public import TopologyByExample.Cardinals.DiagonalBounds
+public import TopologyByExample.Cardinals.DiagonalDegree
+public import TopologyByExample.Cardinals.DiagonalFamilies
+public import TopologyByExample.Cardinals.DiagonalPowers
+public import TopologyByExample.Cardinals.DiagonalProducts
+public import TopologyByExample.Cardinals.DiagonalSums
+public import TopologyByExample.Cardinals.DiscreteQuotients
 public import TopologyByExample.Cardinals.FaceDisc
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
@@ -83,6 +95,8 @@ public import TopologyByExample.Cardinals.FiniteProfileCopies
 public import TopologyByExample.Cardinals.FiniteProfileTables
 public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.ForcingBaseTwin006
+public import TopologyByExample.Cardinals.GDeltaCoverMaps
+public import TopologyByExample.Cardinals.GDeltaLindelof
 public import TopologyByExample.Cardinals.GchBaseConsistency
 public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.GchSpaces
@@ -110,6 +124,7 @@ public import TopologyByExample.Cardinals.LargePowerTree
 public import TopologyByExample.Cardinals.LeafBundle001
 public import TopologyByExample.Cardinals.LeafBundle002
 public import TopologyByExample.Cardinals.LeafBundle003
+public import TopologyByExample.Cardinals.LindelofQuotient
 public import TopologyByExample.Cardinals.LocalDegrees
 public import TopologyByExample.Cardinals.LocalKNetworks
 public import TopologyByExample.Cardinals.LocalTightness
@@ -124,10 +139,13 @@ public import TopologyByExample.Cardinals.NodecLindelof
 public import TopologyByExample.Cardinals.NodecSpaces
 public import TopologyByExample.Cardinals.OpenAlgebras
 public import TopologyByExample.Cardinals.OpenFamilySums
+public import TopologyByExample.Cardinals.OpenIntersectionUnions
+public import TopologyByExample.Cardinals.OpenIntersections
 public import TopologyByExample.Cardinals.OpenProducts
 public import TopologyByExample.Cardinals.OpenSetCount
 public import TopologyByExample.Cardinals.Operators
 public import TopologyByExample.Cardinals.ProductAlgebras
+public import TopologyByExample.Cardinals.PseudocharacterConstructions
 public import TopologyByExample.Cardinals.RankedCubeWitness
 public import TopologyByExample.Cardinals.RegularOpenMaps
 public import TopologyByExample.Cardinals.SpacesAdvanced
@@ -1490,6 +1508,7 @@ public import TopologyByExample.Operators.FunctionallyCountable
 public import TopologyByExample.Operators.FunctionallyCountableFibres
 public import TopologyByExample.Operators.FunctionallyCountableLeaves
 public import TopologyByExample.Operators.FunctionallyCountablePrivate
+public import TopologyByExample.Operators.GDeltaModification
 public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.HClosedEnvelope
 public import TopologyByExample.Operators.HClosedEnvelopeCountableType
@@ -1716,6 +1735,10 @@ public import TopologyByExample.Spaces.ArensBridgeTrees
 public import TopologyByExample.Spaces.ArensStrata
 public import TopologyByExample.Spaces.BaloghValues
 public import TopologyByExample.Spaces.BernsteinSet
+public import TopologyByExample.Spaces.BipartiteChain
+public import TopologyByExample.Spaces.BipartiteChainDimension
+public import TopologyByExample.Spaces.BipartiteChainHomology
+public import TopologyByExample.Spaces.BipartiteChainLoops
 public import TopologyByExample.Spaces.BranchLimits
 public import TopologyByExample.Spaces.BranchingSequences
 public import TopologyByExample.Spaces.BrianStackValues
@@ -1926,6 +1949,7 @@ public import TopologyByExample.Theorems.CompactCharacterLocalBases
 public import TopologyByExample.Theorems.CompactCharacterPSpace
 public import TopologyByExample.Theorems.CompactCharacterRemainder
 public import TopologyByExample.Theorems.CompactCharacterSigmaBases
+public import TopologyByExample.Theorems.CompactClopenBases
 public import TopologyByExample.Theorems.CompactInteriorSeparation
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactOuterCharacter
@@ -1940,6 +1964,8 @@ public import TopologyByExample.Theorems.CompletelyBaireMaps
 public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
 public import TopologyByExample.Theorems.ConeBlowUpCovering
 public import TopologyByExample.Theorems.ContractibleCurveFixedPoints
+public import TopologyByExample.Theorems.CountableClopenProducts
+public import TopologyByExample.Theorems.CountableClopenTests
 public import TopologyByExample.Theorems.CountableCompactSubsets
 public import TopologyByExample.Theorems.CountableNetworkProducts
 public import TopologyByExample.Theorems.CountableProductCompactness
@@ -1955,6 +1981,15 @@ public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DeltaDimension
 public import TopologyByExample.Theorems.DeltaRothberger
 public import TopologyByExample.Theorems.DeltaSelection
+public import TopologyByExample.Theorems.DeltaSetSpace
+public import TopologyByExample.Theorems.DeltaSetSpaceCategory
+public import TopologyByExample.Theorems.DeltaSetSpaceCompact
+public import TopologyByExample.Theorems.DeltaSetSpaceCover
+public import TopologyByExample.Theorems.DeltaSetSpaceLocal
+public import TopologyByExample.Theorems.DeltaSetSpaceOrder
+public import TopologyByExample.Theorems.DeltaSetSpacePower
+public import TopologyByExample.Theorems.DeltaSetSpaceRank
+public import TopologyByExample.Theorems.DeltaSetSpaceTree
 public import TopologyByExample.Theorems.DenseFilterCountable
 public import TopologyByExample.Theorems.DenseGraphLaws
 public import TopologyByExample.Theorems.DenseGraphPerfectlyNormal
@@ -1966,10 +2001,12 @@ public import TopologyByExample.Theorems.DenseSetAssignments
 public import TopologyByExample.Theorems.DenseSetExamples
 public import TopologyByExample.Theorems.DenseSetStructure
 public import TopologyByExample.Theorems.DenseSets
+public import TopologyByExample.Theorems.DenseSplitting
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.DiagonalPowers
 public import TopologyByExample.Theorems.DiscreteCovers
 public import TopologyByExample.Theorems.DiscreteCoversCategory
+public import TopologyByExample.Theorems.DiscreteCoversComplete
 public import TopologyByExample.Theorems.DiscreteCoversPerfect
 public import TopologyByExample.Theorems.DiscreteCoversPower
 public import TopologyByExample.Theorems.DiscreteCoversProd
@@ -2011,6 +2048,7 @@ public import TopologyByExample.Theorems.FunctionallyCountableRectangles
 public import TopologyByExample.Theorems.FunctionallyCountableRetractions
 public import TopologyByExample.Theorems.FunctionallyCountableRothberger
 public import TopologyByExample.Theorems.FunctionallyCountableScattered
+public import TopologyByExample.Theorems.GDeltaLindelof
 public import TopologyByExample.Theorems.GDeltaTransfers
 public import TopologyByExample.Theorems.GenericNodec
 public import TopologyByExample.Theorems.HClosedEmbeddings
@@ -2035,6 +2073,7 @@ public import TopologyByExample.Theorems.LindelofDeletedFibres
 public import TopologyByExample.Theorems.LindelofDeletedProducts
 public import TopologyByExample.Theorems.LindelofInduced
 public import TopologyByExample.Theorems.LindelofLeafGraph
+public import TopologyByExample.Theorems.LindelofPartition
 public import TopologyByExample.Theorems.LindelofPoint
 public import TopologyByExample.Theorems.LindelofPowerCovers
 public import TopologyByExample.Theorems.LindelofPowers
@@ -2061,6 +2100,8 @@ public import TopologyByExample.Theorems.LocalCountabilityMetric
 public import TopologyByExample.Theorems.LocalCountabilityProducts
 public import TopologyByExample.Theorems.LocalCountabilitySums
 public import TopologyByExample.Theorems.LocalCountableType
+public import TopologyByExample.Theorems.LocalLindelofComponents
+public import TopologyByExample.Theorems.LocalLindelofCovers
 public import TopologyByExample.Theorems.LocalPiBaseCriteria
 public import TopologyByExample.Theorems.LocalPowerRetracts
 public import TopologyByExample.Theorems.LocalToGlobal
@@ -2081,6 +2122,7 @@ public import TopologyByExample.Theorems.OpenFamilyCriteria
 public import TopologyByExample.Theorems.OpenFamilyPowers
 public import TopologyByExample.Theorems.OpenFamilySums
 public import TopologyByExample.Theorems.OpenMarks
+public import TopologyByExample.Theorems.OpenPartitionRefinements
 public import TopologyByExample.Theorems.OrderGraphFundamental
 public import TopologyByExample.Theorems.OrdinalImages
 public import TopologyByExample.Theorems.PairedMooreHurewicz
@@ -2497,6 +2539,7 @@ public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FiniteSupportScott
 public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Theorems.ProductiveMichael
+public import TopologyByExample.Theorems.ProjectiveLindelofQuotient
 public import TopologyByExample.Theorems.RealBernstein
 public import TopologyByExample.Theorems.RegularDiagonal
 public import TopologyByExample.Theorems.RegularDiagonalCriteria
@@ -2511,6 +2554,9 @@ public import TopologyByExample.Theorems.SmallDiagonalTests
 public import TopologyByExample.Theorems.SpecializationCover
 public import TopologyByExample.Theorems.StarCoverMultiplicity
 public import TopologyByExample.Theorems.StarCoverUltra
+public import TopologyByExample.Theorems.StrategicAlster
+public import TopologyByExample.Theorems.StrategicGDelta
+public import TopologyByExample.Theorems.SuperconnectedCriteria
 public import TopologyByExample.Theorems.SupportHomotopy
 public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Baire

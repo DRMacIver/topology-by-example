@@ -995,6 +995,15 @@ pub(crate) fn norm_key(s: &str) -> String {
         .replace('_', "-")
 }
 
+// The Δ property of decreasing sequences differs from the Gerlits–Nagy δ property.
+fn property_key(s: &str) -> String {
+    if s.contains('Δ') {
+        norm_key(&s.replace('Δ', "capital-delta"))
+    } else {
+        norm_key(s)
+    }
+}
+
 impl KbIndex {
     /// These structural maps may appear only after endpoint properties have propagated.
     pub(crate) fn has_guarded_maps(&self, op: &str) -> bool {
@@ -1014,10 +1023,10 @@ impl KbIndex {
         let mut prop_aliases: HashMap<String, (String, bool)> = HashMap::new();
         for (i, p) in kb.properties.iter().enumerate() {
             prop_idx.insert(p.id.clone(), i);
-            prop_aliases.insert(norm_key(&p.id), (p.id.clone(), true));
-            prop_aliases.insert(norm_key(&p.name), (p.id.clone(), true));
+            prop_aliases.insert(property_key(&p.id), (p.id.clone(), true));
+            prop_aliases.insert(property_key(&p.name), (p.id.clone(), true));
             for a in &p.aliases {
-                prop_aliases.entry(norm_key(a)).or_insert((p.id.clone(), true));
+                prop_aliases.entry(property_key(a)).or_insert((p.id.clone(), true));
             }
         }
         // Standard convenient negative/math aliases.
@@ -1037,7 +1046,7 @@ impl KbIndex {
             ("empty", "empty-space-property", true),
         ] {
             if prop_idx.contains_key(target) {
-                prop_aliases.insert(norm_key(alias), (target.to_string(), pos));
+                prop_aliases.insert(property_key(alias), (target.to_string(), pos));
             }
         }
 
@@ -2125,7 +2134,7 @@ impl KbIndex {
     }
 
     pub fn resolve_property(&self, raw: &str) -> Option<(String, bool)> {
-        self.prop_aliases.get(&norm_key(raw)).cloned()
+        self.prop_aliases.get(&property_key(raw)).cloned()
     }
 
     pub fn resolve_condition(&self, raw: &str) -> Option<String> {
@@ -2165,6 +2174,13 @@ impl KbIndex {
             "piw" | "pi-w" | "πw" | "piweight" | "pi-weight" => Some("piWeight"),
             "nw" | "network-weight" | "networkweight" => Some("networkWeight"),
             "pichi" | "pi-chi" | "πχ" | "picharacter" | "pi-character" => Some("piCharacter"),
+            "delta" | "δ" | "diagonal-degree" | "diagonaldegree" => Some("diagonalDegree"),
+            "rdelta" | "rδ" | "regular-diagonal-degree" | "regulardiagonaldegree" => {
+                Some("regularDiagonalDegree")
+            }
+            "ldelta" | "lδ" | "gdelta-lindelof-degree" | "gdeltalindelofdegree" => {
+                Some("gdeltaLindelofDegree")
+            }
             "psi" | "ψ" | "pseudocharacter" => Some("pseudocharacter"),
             "psic" | "psi-c" | "ψc" | "ψ-c" | "closed-pseudocharacter" | "closedpseudocharacter" => {
                 Some("closedPseudocharacter")

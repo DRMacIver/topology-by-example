@@ -259,6 +259,9 @@ pub const CARD_FUNCS: &[&str] = &[
     "weakExtent",
     "starLindelofDegree",
     "closedPseudocharacter",
+    "diagonalDegree",
+    "regularDiagonalDegree",
+    "gdeltaLindelofDegree",
     "almostHereditaryLindelof",
 ];
 
@@ -266,7 +269,8 @@ pub const CARD_FUNCS: &[&str] = &[
 /// The corresponding countability equivalences have the indicated class argument.
 pub(crate) fn domain_class(func: &str) -> Option<&'static str> {
     match func {
-        "pseudocharacter" => Some("T1Space"),
+        "pseudocharacter" | "diagonalDegree" => Some("T1Space"),
+        "regularDiagonalDegree" => Some("T25Space"),
         "closedPseudocharacter" => Some("T2Space"),
         _ => None,
     }

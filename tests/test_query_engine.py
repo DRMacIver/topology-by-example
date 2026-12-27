@@ -809,6 +809,51 @@ def test_open_family_queries(real_kb_engine: QueryEngine) -> None:
 
 
 @pytest.mark.integration
+def test_diagonal_degree_queries(real_kb_engine: QueryEngine) -> None:
+    for query in (
+        "forall(x, t1(x) -> psi(x) <= delta(x) & delta(x) <= max(aleph0, |x|))",
+        "forall(x, urysohn(x) -> Δ(x) <= rΔ(x) & psic(x) <= rdelta(x))",
+        "forall(x, t1(x) & diagonal-degree(x) = aleph0 -> gdelta-diagonal(x))",
+        "forall(x, regular-gdelta-diagonal(x) -> regular-diagonal-degree(x) = aleph0)",
+        "forall(x, Δ-space(x) -> delta-set-space(x))",
+        "forall(x, δ-space(x) -> delta-space(x))",
+        "forall(x, L(x) <= Ldelta(x) & Lδ(x) <= max(aleph0, |x|))",
+        "forall(x, p-space(x) -> gdelta-lindelof-degree(x) = L(x))",
+        "forall(x, gdelta-points(x) -> Ldelta(x) = max(aleph0, |x|))",
+        "forall(x, L(gdelta-modification(x)) = Ldelta(x))",
+        "forall(x, Ldelta(gdelta-modification(x)) = Ldelta(x))",
+        "forall(x, |gdelta-modification(x)| = |x|)",
+        "forall(x, y, embeds(x, y) & urysohn(y) -> rdelta(x) <= rdelta(y))",
+        "forall(x, y, embeds(x, y) & t1(y) -> delta(x) <= delta(y))",
+        "forall(x, y, embeds(closed, x, y) -> Ldelta(x) <= Ldelta(y))",
+        "forall(x, y, surjects(x, y) -> Ldelta(y) <= Ldelta(x))",
+        "forall(x, y, Ldelta(x + y) = max(Ldelta(x), Ldelta(y)))",
+        "forall(x, y, urysohn(x) & urysohn(y) -> rdelta(x + y) = max(rdelta(x), rdelta(y)))",
+        "forall(x, y, t2(x) & t2(y) -> psic(x + y) = max(psic(x), psic(y)))",
+        "forall(x, y, t1(x) & t1(y) -> psi(x + y) = max(psi(x), psi(y)))",
+        "forall(x, y, t1(x) & t1(y) -> delta(x * y) <= max(delta(x), delta(y)))",
+        "forall(x, y, urysohn(x) & urysohn(y) & |x| > 0 & |y| > 0 -> rdelta(x * y) = max(rdelta(x), rdelta(y)))",
+        "forall(x, y, t2(x) & t2(y) & |x| > 0 & |y| > 0 -> psic(x * y) = max(psic(x), psic(y)))",
+        "forall(x, t1(x) -> delta(countable-power(x)) = delta(x))",
+        "forall(x, t2(x) -> psic(countable-power(x)) = psic(x))",
+        "forall(x, k : card, t1(x) & nondegenerate(x) -> k <= psi(x^k))",
+        "forall(x, k : card, t1(x) & k >= 1 -> delta(x) <= delta(x^k))",
+        "forall(x, k : card, urysohn(x) -> rdelta(x^k) <= max(k, rdelta(x)))",
+        "forall(x, k : card, t2(x) -> psic(x^k) <= max(k, psic(x)))",
+        "forall(x, k : card, t1(x) -> psi(x^k) <= max(k, psi(x)))",
+        "forall(x, y, compact(x) & compact(y) & |x| > 0 & |y| > 0 -> clop(x * y) = max(clop(x), clop(y)))",
+        "forall(x, compact(x) -> clop(countable-power(x)) = clop(x))",
+        "forall(x, k : card, compact(x) -> clop(x^k) <= max(k, clop(x)))",
+        "forall(x, k : card, ~connected(x) -> k <= clop(x^k))",
+        "forall(x, k : card, k >= 1 -> clop(x) <= clop(x^k))",
+        "forall(x, locally-lindelof(x) & para-lindelof(x) -> L(x) <= clop(x))",
+        "forall(x, locally-lindelof(x) & para-lindelof(x) & ~lindelof(x) -> 2^L(x) <= clop(x))",
+    ):
+        result = real_kb_engine.run(query, sweep_axioms=False, timeout_ms=5000)
+        assert result["status"] == "yes", (query, result["status"])
+
+
+@pytest.mark.integration
 def test_closure_point_queries(real_kb_engine: QueryEngine) -> None:
     for query in (
         "psic(finite-orientations) = power",
@@ -827,6 +872,8 @@ def test_closure_point_queries(real_kb_engine: QueryEngine) -> None:
         "forall(x, t2(x) -> psi(x) <= aHL(x))",
         "forall(x, urysohn(x) -> psic(x) <= aHL(x))",
         "forall(x, aL(x) <= aHL(x) & aHL(x) <= hL(x))",
+        "forall(x, aHL(x) <= ro(x))",
+        "forall(x, ultraconnected(x) -> superconnected(x))",
         "forall(x, regular(x) -> almost-hereditary-lindelof(x) = hL(x))",
         "forall(x, y, surjects(x, y) -> aHL(y) <= aHL(x))",
         "forall(x, y, embeds(open, x, y) -> aHL(x) <= aHL(y))",

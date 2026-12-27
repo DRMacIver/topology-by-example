@@ -138,6 +138,7 @@ _OPERATOR_TOPICS: dict[str, tuple[str, ...]] = {
 _COUNTABILITY_CARDINALS = frozenset({
     "weight", "density", "cellularity", "lindelofDegree", "character",
     "piWeight", "networkWeight", "piCharacter", "pseudocharacter", "closedPseudocharacter",
+    "diagonalDegree", "regularDiagonalDegree", "gdeltaLindelofDegree",
     "almostHereditaryLindelof", "starLindelofDegree", "weakExtent",
     "tightness", "hereditaryDensity", "hereditaryLindelof",
     "kNetworkWeight", "kLindelofDegree", "omegaLindelofDegree",

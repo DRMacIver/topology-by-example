@@ -27,6 +27,13 @@ and filter the {{ t.ledger.rows|length }} candidates by order or hypothesis.</p>
 Two further bounds use a maximum.
 {{ cf.proof(t.namespace ~ "piWeight_eq_max_density_piCharacter", "πw = max(d, πχ)") }} and
 {{ cf.proof(t.namespace ~ "weight_le_max_card_character", "w ≤ max(ℵ₀, |X|, χ)") }}.</p>
+<p>The diagonal degree Δ and regular diagonal degree rΔ measure how many open
+neighbourhoods single out the diagonal. For rΔ we intersect their closures.
+The inequalities {{ cf.proof(t.namespace ~ "pseudocharacter_le_diagonalDegree", "ψ ≤ Δ") }}
+in T₁ spaces and {{ cf.proof(t.namespace ~ "closedPseudocharacter_le_regularDiagonalDegree", "ψc ≤ rΔ") }}
+in Urysohn spaces follow by fixing one coordinate.
+The degree Lδ uses covers by Gδ sets. If every point is a Gδ, the singleton cover gives
+{{ cf.proof(t.namespace ~ "gdeltaLindelofDegree_of_gdeltaPoints", "Lδ = max(ℵ₀, |X|)") }}.</p>
 <h2 id="symbols">Reading the values</h2>
 <p>Some exact values are expressed using cardinal arithmetic or a specified ultrafilter.
 For example, ℵ₁ ≤ 𝔡 ≤ 𝔠, and CH gives 𝔡 = ℵ₁.
