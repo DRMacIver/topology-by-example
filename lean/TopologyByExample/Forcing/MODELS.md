@@ -392,3 +392,72 @@ This uses the symmetry of the previous section. `RandomEscape/Induction` proves 
 conclusions about Model A. `Principles/Meagre` also supplies the uniformity part of the joint certificate in
 `Axioms/Independence/RandomEscape`. Both comparison models satisfy
 cov(ℳ) > ℵ₁ and non(ℳ) > ℵ₁.
+
+## Further directories
+
+The directories which are not mentioned above, by subject. The comment at the top of each file has the exact statements.
+
+### Splitting, bounding and towers
+
+| Directory | Subject |
+|---|---|
+| `BoundedLocalization/` | bounded localisation in countable support iterations whose iterands have the Laver property |
+| `PartitionLocalization/` | posets of fat trees: localisation below one bound together with a partition of Cantor space into closed sets and $\mathfrak d=\aleph_1<\mathrm{non}(\mathcal M)$ |
+| `HechlerSplitting/` | copies of Hechler forcing with fixed codes, and models with $\mathfrak c$ splitting reals which have countable supports |
+| `HittingRows/` | small $\omega$-hitting subfamilies in alternations of Laver or Hechler forcing with posets which destroy Souslin trees |
+| `NarrowSplitting/` | simultaneous splitting of $\aleph_1$ reals by a definable choice |
+| `NarrowColumns/` | pseudointersections read in intermediate stages, and quotients with the countable chain condition |
+| `SmallSplitting/` | $\mathfrak s$ in models of Martin's axiom, among them one with $\mathfrak s=\aleph_2$ and $\mathfrak c=\aleph_3$ |
+| `LargeMASplitting/` | Martin's axiom at $\aleph_1$ with $\mathfrak s=\aleph_2<\mathfrak c$, where $\mathfrak c$ is above $\aleph_\omega$ |
+| `ShortMathias/` | an iteration of length $\omega_1$ of Hechler forcing and Mathias forcing for ultrafilters, which keeps Souslin trees |
+| `TowerFamily/` | large families of towers with small splitting, bounding and covering numbers, after Cohen and random reals |
+| `Tall/` | a model of $\mathfrak t=\mathfrak c=2^{\aleph_2}=\aleph_3$ |
+| `CanjarNodes/` | an iteration with $\sigma$-centred stages which gives a Q-set and destroys Souslin trees |
+| `FilteredReals/` | filtrations of the subsets of $\omega$ with countable traces, for example in Cohen extensions |
+
+### Martin's axiom and its restrictions
+
+| Directory | Subject |
+|---|---|
+| `PaddedMartin/` | iterations of small ccc orders and Hechler forcing over $\omega_3$, with blocks of $\aleph_3$ stages |
+| `RestrictedMartin/` | larger models with the same countable sequences: which characteristics and which ccc posets they keep |
+| `FillingAxiom/` | Martin's axiom for filling posets in a model with $\mathfrak t>\aleph_1$ in which $\mathrm{MA}(\aleph_1)$ fails |
+| `Precaliber/` | Martin's axiom at $\aleph_1$ from uncountable centred subsets of ccc posets |
+| `SmallPrecaliber/` | the small precaliber principle: it follows from Martin's axiom and is refuted by a Souslin tree |
+| `PnRows/` | finite support iterations of posets with countable traces, which keep sequences catching the infinite sets |
+
+### Q-sets, partitions and families on $\omega_1$
+
+| Directory | Subject |
+|---|---|
+| `QSetColumns/` | closed stages of finite support iterations, and infinite sets almost contained in the sections of a code |
+| `ConvergenceRows/` | partitions of Cantor space into $\aleph_1$ closed sets, and closed families in measured extensions |
+| `OstaszewskiPreservation/` | posets which keep a dense system of neighbourhoods on $\omega_1$, and such a system with $\mathfrak t>\aleph_1$ |
+| `RandomTrees/` | a poset for uncountable sets inside all good ideals, and its iterations |
+| `AutomorphismModels/` | automorphisms of the algebra of subsets of $\omega$ modulo finite sets in countable support iterations |
+
+### Category, measure and Cohen or random reals
+
+| Directory | Subject |
+|---|---|
+| `BorelGuesses/` | sequences of $\omega_1$ Borel sets which are missed, in models with a Souslin tree |
+| `CohenPairs/` | an array of $\omega_1$ Cohen reals which meets the dense relations on pairs |
+| `FiniteSupportAlpha/` | $\mathrm{cov}(\mathcal N)=\mathfrak c$ after random reals, and the equation $\mathrm{non}(\mathcal N)=\aleph_1$ in a model |
+| `OmegaOneRandom/` | random reals over models with $\mathfrak d=\aleph_1$, with the splitting diamond and without Souslin trees |
+| `RandomBorel/` | random reals over Laver iterations: finite readings of functions of coin tosses, and conditions of large measure |
+| `StringMeasure/` | the weight of sets of finite binary strings, and families of sets which are not meagre |
+| `TestSystems/` | systems of tests avoided almost always and caught infinitely often, and their preservation by iterations |
+
+### Large powers
+
+| Directory | Subject |
+|---|---|
+| `CountablePower/` | bounds for $\kappa^\omega$ above the continuum, with a high splitting family and $2^{\aleph_1}<2^{\mathfrak c}$ |
+
+### Families of rows and Q-sets as sentences
+
+| Directory | Subject |
+|---|---|
+| `Examples/ThinBranch*` | a consistency certificate for a principle on large sparse families |
+| `Examples/TaggedRows*` | a consistency certificate for a large family of rows on $\omega_2$ |
+| `GammaTowerQ*` | a closed sentence for uncountable Q-sets and its meaning in the universe |

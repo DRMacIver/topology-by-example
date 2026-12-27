@@ -14,7 +14,11 @@ inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
   and `Recursion` have sequences of names, and `ForcingAxiom` has the forcing axiom for a class of names in the last model.
   `SigmaCentred` and `SouslinTree` treat $\sigma$-centred iterands. The module `FiniteSupport` is the case
   `FSFrame.cccPreorders` with $W=\omega_1$ and $L=\omega_2$. A poset given in another way is brought into this form with
-  `Transfer`.
+  `Transfer`. `Kept` is the general preservation theorem: a sequence of the ground model which hits all large sets of a
+  given kind (`EventuallyHits`, in `Preservation/Hitting`) still does so in the last model if each iterand satisfies one
+  condition. `Narrow` (towers and splitting families) and `Unbounded` (unbounded families of functions) are cases of it.
+  **To preserve another family with a finite support iteration**, describe it by `EventuallyHits` and prove `HitsBelow` for
+  the iterands. `CountableTraces` has a class of orders to which this applies.
 - `TwoStep/`: the iteration of two posets, with names for the second.
 - `CS/`: iterations with countable support. `Recursion`, `Poset` and `Restrict` define them and compare the stages;
   `Proper` has the theorem that an iteration of proper posets is proper, whose limit step is in `LimitStep`; `KappaCC` and
@@ -90,14 +94,34 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
 
 ### The basic theory
 
+**Look here before proving a small lemma.** These modules hold the elementary facts which the models use again and again.
+
+| Subject | Module |
+|---|---|
+| members of pairs, successors and natural numbers; values, restrictions and ranges of functions | `Model/Elements`, `Model/Functions`, `Model/FunctionValues` |
+| the section of a relation at a point | `Model/Sections` |
+| definability of values, unions, products and one-term extensions; choosing witnesses | `Definability/Operations`, `Definability/Choice` |
+| injections from definable relations; countable sets and countable unions | `Cardinals/Injection`, `Cardinals/Countable`, `Cardinals/CountableCovers` |
+| bounds of countably many countable ordinals; sets of size at most $\aleph_1$; unions of small sets | `Cardinals/AlephOneBounds`, `Cardinals/SmallSets`, `Cardinals/Unions` |
+| the set of finite, of countable, or of functional subsets of a set | `Cardinals/FiniteSubsets`, `Cardinals/CountableSubsets`, `Cardinals/PartialFunctions` |
+| pairs, sets and finite sequences of natural numbers; nodes and subtrees | `Sequence/NaturalNumbers`, `Sequence/Nodes`, `Sequence/Subtrees` |
+| infinite subsets of $\omega$ and almost inclusion; arbitrarily large numbers with a property | `Combinatorics/InfiniteSets`, `Combinatorics/Often` |
+| thinning an uncountable family; the $\Delta$-system lemma | `Combinatorics/UncountableFamilies`, `Combinatorics/DeltaSystem` |
+| posets from definable orders, inclusion or extension; common lower bounds | `Poset/Inclusion`, `Poset/Meets` |
+| countable elementary submodels of $H(\theta)$; clubs of closure points | `Submodels/CountableModel`, `Submodels/SkolemClub` |
+| a relation of the ground model which decides a set of the extension | `Extension/Decisions` |
+
 - `Logic/`, `Model/`, `Satisfaction/`: formulas and provability, transitive models of ZFC, and satisfaction inside a model.
 - `Poset/`, `Names/`, `Forces/`, `Extension/`: posets and generic filters (`Poset/Inclusion` makes a poset of any set
-  ordered by inclusion, by extension or by a definable relation, and `Poset/Product` has products), names and their values, the forcing relation with
-  the truth lemma, and the extension as a model of ZFC.
+  ordered by inclusion, by extension or by a definable relation, and `Poset/Product` has products), names and their
+  values, the forcing relation with the truth lemma, and the extension as a model of ZFC.
 - `Cardinals/`, `Combinatorics/`, `Souslin/`, `Submodels/`, `Sequence/`: cardinal arithmetic, clubs and diamonds, Souslin
   trees, elementary submodels, and finite and binary sequences, all inside a model. `Ambient/` compares cardinals,
   orders, trees and posets inside a model with those of the universe.
-- `Preservation/`: chain conditions, closed forcing and bounds on powers in an extension.
+- `Preservation/`: one theorem for each fact on chain conditions, closed forcing and powers. `KappaCC`, `PropertyK`,
+  `SigmaCentred` and `ProductCCC` treat chain conditions and products, `PartialFunctions` and `AddSubsets` posets of small
+  partial functions and the subsets which they add, `Closed` and `ClosedCCC` closed forcing, and `NiceNames`, `PowerBounds`
+  and `GCH` the powers in an extension.
 - `Proper/`: proper forcing. `Definition` has the definitions; `Closed` and `AxiomA` show that posets with the ccc,
   countably closed posets and posets with Axiom A are proper; `HTheta*` and `GenericSubmodel*` treat $H(\theta)$ of an
   extension, and `IsomorphicSubmodels` finds isomorphic submodels under CH.
@@ -108,7 +132,12 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
   coideal of all infinite sets.
 - `CantorSpace/`: nowhere dense trees and codes of null sets inside a model, Luzin and Sierpiński sets, and the
   inequalities between the characteristics of category and measure.
-- `MartinAxiom/`: Martin's axiom inside a model, for all ccc posets and for $\sigma$-centred ones, and its consequences.
+- `MartinAxiom/`: Martin's axiom inside a model, for all ccc posets and for $\sigma$-centred ones. `Statement` has the
+  axioms, by way of filters which meet given dense sets (`HasFiltersFor`), and `SmallSubposets` the reduction to posets of
+  size at most $\aleph_1$. `Centred` has criteria for $\sigma$-centred posets, and `Approximation` the poset of finite
+  approximations with finitely many promises, of which the posets in `MathiasPrikry` and `Hechler` are cases. `SouslinTrees`
+  and `ClubGuessing` have further consequences, `AlephOneModel`, `CentredModel` and `Models` the models, and `Sentences`
+  the independence of the axioms.
 - `HigherSouslin/`, `LeftSeparated/`: models of GCH with Souslin trees of larger heights, and with small neighbourhood
   bases on $\omega_2$.
 - `BorelConjecture/`, `PsiCohen/`, `NSVTower/`, `OpenColouring/`, `ProperForcingAxiom/`: the principles in their names, with
@@ -127,8 +156,8 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
   `UniverseProfile.realised_iff`, that a profile is realised if and only if it is in the list. `Spectrum/` states a
   profile as one closed sentence and combines the recipes into one Boolean forcing whose possible outcomes are exactly
   these profiles (`exists_spectrum_profiles`). `Joint/` does the same with joint requirements on further properties
-  (`packed_spectrum`). `BorelSentence/` and `TreeSentences/` have the sentences for Borel's conjecture and for Souslin
-  trees.
+  (`packed_spectrum`). `TreeSentences/` has the sentences for Souslin trees; the one for Borel's conjecture is in
+  `Principles/BorelConjecture`.
 
 ## Cichoń's maximum
 
@@ -156,7 +185,8 @@ The order of the argument is as follows.
    countable transitive models to the forcing relation over the universe.
 5. `Alephs/`, `Easton/`, `Return/`: the cube of intermediate models, and its comparison with the 101 profiles.
 
-`Diagram/`, `System/` and `Joint/` have the statements about diagrams of forcings which these steps share. The namespaces are not those of the directories: most of the last step is in `Forcing.Reflection`.
+`Diagram/`, `System/` and `Joint/` have the statements about diagrams of forcings which these steps share. The namespaces
+are not those of the directories: most of the last step is in `Forcing.Reflection`.
 
 ## Constructions of models
 

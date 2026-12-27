@@ -46,7 +46,7 @@ Bounding at limits: the general theorem in `ProperPreservation/Covering`.
 Successors: `PartitionForcing.Meeting` (`PartitionForcing/Meeting.lean`): countably many sets, dense in Q∩N but not in N, are
 predense below one condition. **CLAIM:** each such poset preserves (O^m): for a task (E,t) the conditions of Q∩N which put
 some o*→t into E, or below which no o of type t can be put into E, are dense in Q∩N by 9, 2.2. `Meeting` is in Lean for
-Miller's poset (`meetsDense_miller`) and for all finitely decisive posets (`meetsDense_of_finitelyDecisive`), so for the
+Miller's poset (`meetsDense_miller`) and for all finitely decisive posets (`FinitelyDecisive.meeting`), so for the
 poset with promises (`promisePoset_finitelyDecisive`), which destroys the partitions in cell 11. sigma-closed posets have it too (not in Lean).
 
 ## 3. Parts and lines
