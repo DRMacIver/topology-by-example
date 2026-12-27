@@ -9,8 +9,9 @@ strongest version precisely.
 
 These are restrictions on the construction route in the
 [separable cut analysis](conjecture-5-separable-cut-algebras.md), not a
-resolution of the separable conjecture. The arguments received independent
-mathematical review and remain informal; no Lean formalization is asserted.
+resolution of the separable conjecture. The [finite selection theorem](../../lean/TopologyByExample/Theorems/ConnectedCuts/EndpointForest.lean)
+now gives the conclusion for Fréchet–Urysohn spaces without a separate
+forest assumption.
 
 ## 1. Full-vector notation
 
@@ -268,3 +269,4 @@ Density also matters. A merely clopen-hitting set in a totally disconnected non-
 These are exclusions of the stated Hindman graphic realizations. They do not resolve the existence of a general Polish biconnected space without a dispersion point.
 
 This note was written by Codex (OpenAI's AI model), working under the direction of David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

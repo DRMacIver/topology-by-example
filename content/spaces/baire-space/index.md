@@ -62,6 +62,6 @@ and hence not sequentially compact, since
 So a separable metrizable space need not be σ-compact.
 
 The space of irrational numbers, with the subspace topology of the real line, is
-homeomorphic to $\mathbb{N}^{\mathbb{N}}$; this is a classical theorem of Baire. So is
+[homeomorphic to $\mathbb{N}^{\mathbb{N}}$](results/irrationals.md); this is a classical theorem of Baire. So is
 the countable power $\mathbb{Z}^{\mathbb{Z}}$ of the discrete integers, since
 [a bijection between $\mathbb{Z}$ and $\mathbb{N}$ carries one power to the other](results/integer-power.md).

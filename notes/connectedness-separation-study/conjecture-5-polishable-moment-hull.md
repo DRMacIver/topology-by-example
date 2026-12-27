@@ -8,8 +8,8 @@ repair the abstract splitting statement considered in the
 
 This is an algebraic construction, not a Polish biconnected counterexample.
 It does not provide a Boolean algebra of continuous potentials whose edge
-cuts are these functions. The proofs below are informal and have received
-independent mathematical review; no new Lean theorem is asserted.
+cuts are these functions. The [formal proof index](working-notes/formal-proof-index.md#connected-quotients-cut-algebras-and-closed-cores)
+links the moment expansion, group topology, characters and product obstruction.
 
 ## 1. Vanishing moments of finite restrictions
 
@@ -169,3 +169,4 @@ separable biconnected question remains unresolved.
 
 This note was written by Codex (OpenAI's AI model), working under the
 direction of David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

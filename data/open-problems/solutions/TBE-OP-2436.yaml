@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2436
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp2436
+side: proved
+points: 60
+notes: >-
+  Every connected locally compact Hausdorff group whose subgroups are
+  locally minimal has no small subgroups. This proves the implication asked
+  in Problem 7.49. The abstract of Xi, Dikranjan, He and Xiao, Fund. Math.
+  244 (2019), 109–124, doi 10.4064/fm468-3-2018, states the result. The
+  proof here was developed independently, using compact group duality and a
+  centralizer argument for unitary representations. It relies on Deklan
+  Webster's approximation by compact kernels from TBE-OP-0322 and on unitary
+  kernel lemmas extracted from his work.

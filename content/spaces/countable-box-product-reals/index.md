@@ -33,7 +33,8 @@ The countable box product of the reals is [completely regular](completely-regula
 [not weakly locally compact](weakly-locally-compact.md), and [not pseudocompact](pseudocompact.md).
 It has a [closed discrete subset of cardinality $\mathfrak{c}$](closed-discrete-continuum.md), does
 [not satisfy the countable chain condition](countable-chain-condition.md), and is
-[not completely normal](completely-normal.md). The space is [not connected](connected.md) and
+[not completely normal](completely-normal.md), with an
+[explicit nonnormal subspace](results/nonnormal-subspace.md). The space is [not connected](connected.md) and
 [not locally connected](locally-connected.md), yet
 [not totally path disconnected](totally-path-disconnected.md).
 

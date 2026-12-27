@@ -121,6 +121,10 @@ solved catalogue. We also tested the products of the solutions with the six
 spaces just mentioned. The list has 74 questions with 392 deletions, 16 of
 them verified by recipes.
 
+The splitting Bernstein subgroup of the plane and the additive Jones graph
+bring the complete examples to 2,100 and leave 854 profiles. The list now has
+76 questions with 403 deletions.
+
 Informal arguments answer two of the new refinements positively. In the
 cocountable refinement of the real projective plane, inversion of
 homeomorphisms appears to be discontinuous, which would answer the question about
@@ -187,7 +191,7 @@ needed. Fifteen of these use solutions of retired questions, one each, and
 the other uses `van-mill-remainder`. These recipes have no bearing on the
 count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks all 392 deletions, the match with the problem pages, the catalogue
+checks all 403 deletions, the match with the problem pages, the catalogue
 statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
@@ -208,8 +212,8 @@ For reproduction, sort each set of distinct binary strings
 lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
-* candidates `d86155b5789c58d1f82e104ff82628a36de11e7afbdebe37de362c806ca0ba6e`
-* complete witnesses `3983454d5deeddb960ffa364677f717078bc27833138b70093c99bba72663821`
+* candidates `16ed9e02f558d7c6cdfefbe10610a5d59237ccaaeeccf9995d866a927221d762`
+* complete witnesses `88d93b85de44c1f5c1168bfcdbfc22b03b9d55e5b96f628a73d4857fc136ee63`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.

@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4075
+resolution: consistent
+side: consistent
+points: 30
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EscapingTraceSolution.op4075
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH assign integer traces to a base while building a maximal almost
+  disjoint family on the integers. Each member tracks an ultrafilter on
+  the original space. Attach a limit point whenever that ultrafilter does
+  not converge. Completeness of the given development allows a sequence
+  of covers avoiding all such ultrafilters. The embedding has closed
+  image in a separable Moore space in which even locally finite families
+  of nonempty open sets are finite. This establishes the positive
+  consistency direction. The question in ZFC remains open here.

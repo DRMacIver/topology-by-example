@@ -50,6 +50,17 @@ The [research account](research-account.md) explains their mathematical role.
   proper compact Cantor subset meeting every nonempty clopen in the actual
   totally disconnected Polish completed-jump strip. The binary factorization
   and explicit continuous section are proved, not assumed.
+* [Permutation amalgam](../../../lean/TopologyByExample/Theorems/ConnectedGluing/PermutationAmalgam.lean)
+  proves connectedness and failure of biconnectedness for the gluing
+  indexed by the finitely supported permutations of the transversal.
+* [Deletion of two dense halves of a row](../../../lean/TopologyByExample/Theorems/ConnectedGluing/NonIdeal.lean)
+  shows that the subsets of a countable closed discrete dispersion set
+  with connected complement can fail to be closed under finite unions.
+  This example uses CH and is nonseparable.
+* [Countable carriers](../../../lean/TopologyByExample/Theorems/ConnectedGluing/Resolution.lean)
+  gives a connected Polish light resolution for each nontrivial countable
+  first-countable connected $T_1$ carrier and exhibits two disjoint
+  nondegenerate connected subspaces of the resolution.
 * [Dispersion-point double](../../../lean/TopologyByExample/Spaces/DispersionDouble.lean):
   two closed copies of the complete Erdős dispersion space, joined at their
   apex and one other point, form a Polish dispersion-point space.
@@ -77,7 +88,7 @@ The [research entry point](../../../lean/TopologyByExample/Wip/Conjecture5Resear
 imports the following modules and their prerequisites without adding them
 to the published library root.
 
-* [Counterexample obstruction](../../../lean/TopologyByExample/Wip/Conj5CounterexampleObstruction.lean):
+* [Counterexample obstruction](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5CounterexampleObstruction.lean):
   the Polish-or-nonseparably-connected reduction, uniqueness of a dispersion
   point in the relevant setting, and
   `exists_compl_atMostOne_locallyTotallyDisconnected`.
@@ -88,7 +99,7 @@ to the published library root.
   The underlying normal-space transversal and two-closed-set
   lemmas are in its prerequisites; the
   [earlier formalization record](../conjecture-5-formalization.md) lists them.
-* [Polish intersections](../../../lean/TopologyByExample/Wip/Conj5IntersectionDispersion.lean):
+* [Polish intersections](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5IntersectionDispersion.lean):
   `exists_countable_dispersion_subset_inter_of_polish_biconnected` gives a
   countable subset of the intersection dispersing one of two connected
   Polish subspaces. The proof includes a robust-component reduction in
@@ -100,7 +111,7 @@ to the published library root.
   Combined with the at-most-one-puncture lemma, this is the diameter
   obstruction from impossibility-route §12. The pairwise-distance statement
   avoids conventions for the diameter of unbounded sets.
-* [Restoration dichotomy](../../../lean/TopologyByExample/Wip/Conj5Restoration.lean):
+* [Restoration dichotomy](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5Restoration.lean):
   `two_cores_or_free_ultrafilter` proves the complete alternative of
   impossibility-route §17, including the actual connected Polish subspace
   with two disjoint countable dispersion sets, or the normalized exact
@@ -109,7 +120,7 @@ to the published library root.
   exclude nontrivial dispersion-point subspaces in the normalized branch.
   The accompanying `Basic`, `Filter`, `Normalization`, and `Splitting`
   modules prove all required reductions.
-* [Unsplittable subgroup](../../../lean/TopologyByExample/Wip/Conj5PolishCutSubgroup.lean):
+* [Unsplittable subgroup](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5PolishCutSubgroup.lean):
   `exists_nat_finFree_nonsplittable_subgroup` constructs a subgroup of binary
   sequences containing no nonzero finite-support vector, for which every
   two-colouring admits a nonzero vector with monochromatic support.
@@ -141,15 +152,56 @@ to the published library root.
   sequences are eventually constant have clopen fibres; connectedness
   forces such maps to be constant.
 
-## Reading the unformalized record
+## Connected quotients, cut algebras and closed cores
 
-The archive also preserves discarded construction sketches and more recent
-informal reductions. In particular, its moment-hull topology, transfinite
-component certificates and projective-complexity bounds, and canonical
-closed-core kernel are not represented by the
-algebraic subgroup theorem or the restoration theorem. Their stated proofs
-and limitations remain in the corresponding notebooks. They are not
-published as Lean-verified results.
+The [ConnectedCuts modules](../../../lean/TopologyByExample/Theorems/ConnectedCuts)
+contain the following proofs. A cut is the difference of two endpoint
+values of a continuous binary function.
+
+* [Double fan](../../../lean/TopologyByExample/Theorems/ConnectedCuts/DoubleFan.lean). A zero-dimensional Polish space has a connected
+  Hausdorff quotient with countably infinitely many double fibres, all other
+  fibres singletons, and a closed discrete off-diagonal relation. Every
+  continuous real function downstairs is constant. Either parity of columns
+  already suffices. The [metric obstruction](../../../lean/TopologyByExample/Theorems/ConnectedCuts/MetricQuotient.lean) also applies
+  to finite exceptional fibres under the given discreteness assumptions.
+* [Coset obstruction](../../../lean/TopologyByExample/Theorems/ConnectedCuts/CosetObstruction.lean). The coset ring cannot contain all
+  cuts in the second-countable model with constant kernel and all the
+  prescribed subspace indicators. The [norm hull](../../../lean/TopologyByExample/Theorems/ConnectedCuts/NormObstruction.lean) escapes
+  the algebraic restriction but admits no compatible Polish group topology.
+  The proof uses a countable cover by closed subgroups of uncountable index.
+  Separate tests treat [separated ports](../../../lean/TopologyByExample/Theorems/ConnectedCuts/PortObstruction.lean) and
+  [locally compact matchings](../../../lean/TopologyByExample/Theorems/ConnectedCuts/TwoSpaces.lean).
+* [Moment hull](../../../lean/TopologyByExample/Theorems/ConnectedCuts/SeriesGraph.lean). The graph of the moment expansion carries a
+  complete separable group topology. The construction also works after
+  puncturing at zero. The [characters](../../../lean/TopologyByExample/Theorems/ConnectedCuts/Characters.lean) give a nonsplittable
+  family. The full hull [fails multiplicative closure](../../../lean/TopologyByExample/Theorems/ConnectedCuts/MomentProduct.lean).
+* [Two copies of Baire space](../../../lean/TopologyByExample/Theorems/ConnectedCuts/LayerCuts.lean) give a closed discrete matching
+  with the prescribed expansion properties. A [saturated open set](../../../lean/TopologyByExample/Theorems/ConnectedCuts/SeedProjection.lean)
+  also witnesses failure of the quotient map test for the thin seed.
+* [Boolean lift](../../../lean/TopologyByExample/Theorems/ConnectedCuts/CompactLift.lean). Under CH the lift gives a zero-dimensional
+  compact Hausdorff space with a countable dense matching. The cut image
+  contains all the prescribed indicators with no nonzero finite supports.
+  The square of the space fails the Fréchet–Urysohn property.
+* [Finite selections](../../../lean/TopologyByExample/Theorems/ConnectedCuts/EndpointForest.lean). In a Fréchet–Urysohn space
+  carrying the prescribed cuts with constant kernel, a finite choice of
+  components with dense union of endpoints yields a nonzero cut supported
+  on at most two edges. This includes the [finite-component case](../../../lean/TopologyByExample/Theorems/ConnectedCuts/FiniteNetwork.lean)
+  and requires no separate acyclicity hypothesis. The proof uses uniform
+  annihilation and the limits of parity tests along paths.
+* [Transfinite certificates](../../../lean/TopologyByExample/Theorems/ConnectedCuts/ComponentCertificate.lean) give countable codes
+  for component separation. The [connected-fibre theorem](../../../lean/TopologyByExample/Theorems/ConnectedCuts/ConnectedFibers.lean)
+  bounds the complexity by Π¹₂ for Borel families. In the
+  [restoration alternative](../../../lean/TopologyByExample/Theorems/ConnectedCuts/RestorationComplexity.lean) the ultrafilter branch
+  is Δ¹₂ and fails the Baire property. The sharpness assertion cited in
+  the historical discussion is separate from these upper bounds.
+* [Canonical closed core](../../../lean/TopologyByExample/Theorems/ConnectedCuts/CorePuncture.lean). The results include uncountability,
+  inheritance and puncture lemmas from the impossibility route. The
+  [descent argument](../../../lean/TopologyByExample/Theorems/ConnectedCuts/ClosedDescent.lean) applies to closed countable deletions.
+
+The separable question remains open. Neither the Polishable group nor
+the compact realization under CH supplies a Polish space with all the
+required cuts and incidence properties.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

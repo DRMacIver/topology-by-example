@@ -1032,7 +1032,7 @@ private theorem extend_marked (hNest : HasNestedSubcontinua X)
   have hstep (m : ℕ) : Refines (S m) (S (m + 1)) := hr (m + 1) (S m)
   unfold Refines at hstep
   choose r hc hd using hstep
-  obtain ⟨h, hmatch⟩ := matching_homeomorph (fun m ↦ (S m).C) (fun m ↦ (S m).D)
+  obtain ⟨h, hmatch, _⟩ := matching_homeomorph (fun m ↦ (S m).C) (fun m ↦ (S m).D)
     (fun m ↦ (S m).len) (fun m ↦ (hmesh m).1) (fun m ↦ (hmesh m).2) r hc hd
   refine ⟨h, fun x ↦ hmatch x (e x) ?_, hmatch A.q B.q ?_⟩
   · intro m

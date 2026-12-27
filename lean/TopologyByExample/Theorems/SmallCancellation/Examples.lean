@@ -13,8 +13,8 @@ public import TopologyByExample.Theorems.PresentationWeights.Examples
 
 The orientable surface words of genera two and three satisfy the
 strict sixth bound. The torus, Klein bottle and two squares sharing a
-generator admit the four-by-four test. The index condition also detects
-proper powers and redundant relators.
+generator admit the four-by-four test. The index condition also rejects
+proper powers and relators repeated up to cyclic permutation and inversion.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
