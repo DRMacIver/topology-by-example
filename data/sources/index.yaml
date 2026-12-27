@@ -856,12 +856,14 @@
   title: On two topological cardinal invariants of an order-theoretic flavour
   year: 2012
   url: https://arxiv.org/abs/1212.5725v1
+
 - id: wu-kurepa-2025
   kind: reference
   authors: [Fanxin Wu]
   title: Two-cardinal Kurepa Hypotheses
   year: 2025
   url: https://arxiv.org/abs/2510.08860v2
+
 - id: basak-et-al-kurepa-2026
   kind: reference
   authors: [Dianthe Basak, Matteo Casarosa, Chris Lambie-Hanson, Pedro Marun, Boban Veličković, Alessandro Vignati]
@@ -2061,6 +2063,7 @@
     Version 3 of 27 September 2026. Theorem 4.1 announces the hereditary
     Lindelöf countable power example under CH. Theorem 4.4 states the
     stronger pattern conclusion under diamond.
+
 - id: gruenhage-szeptycki-2011-game
   kind: reference
   authors: [Gary Gruenhage, Paul J. Szeptycki]
@@ -2302,6 +2305,24 @@
   year: 2003
   series: Encyclopedia of Mathematics and its Applications, vol. 93
   publisher: Cambridge University Press, Cambridge
+
+- id: tall-2011-productively
+  kind: reference
+  authors: [Franklin D. Tall]
+  title: Productively Lindelöf spaces may all be D
+  year: 2011
+  publisher: arXiv
+  edition: arXiv preprint 1104.2794v1
+  url: https://arxiv.org/abs/1104.2794v1
+
+- id: tall-tsaban-2011-productively
+  kind: reference
+  authors: [Franklin D. Tall, Boaz Tsaban]
+  title: On productively Lindelöf spaces
+  year: 2011
+  publisher: arXiv
+  edition: arXiv preprint 1104.1759v1
+  url: https://arxiv.org/abs/1104.1759v1
 
 - id: tao-2011-gleason
   kind: reference
