@@ -5,6 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Algebra.Order.AbsoluteValue.Basic
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import TopologyByExample.Forcing.Capture.Steps.Cone.Filter
 public import TopologyByExample.Forcing.Model.Naturals
 
 /-!

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import TopologyByExample.Forcing.Boolean.CCC
+public import TopologyByExample.Forcing.Boolean.Cardinals
 
 /-!
 # A ccc matrix cannot cover too many columns

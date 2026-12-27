@@ -5,8 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Axioms.CichonDiagram
+public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Forcing.InternalForms.NullCodes
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.LindelofCones.Syntax
 

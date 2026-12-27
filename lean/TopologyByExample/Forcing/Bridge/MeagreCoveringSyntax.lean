@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # Sentences for category on Cantor space

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Frame.Traces.Ground
 public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.Internal.InductiveClosure

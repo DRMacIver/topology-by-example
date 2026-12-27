@@ -544,4 +544,9 @@ theorem hasInjectionIn_finSeqs_map {B κ : ZFSet.{u}} (hBM : B ∈ M) (hκM : κ
       have hxeq := heInj.2 x₁ hx₁ x₂ hx₂ y₂ hy₂ (hyeq ▸ hxy₁) hxy₂
       exact hxeq ▸ hix₁
 
+/-- The set of finite sequences of natural numbers is countable in the model. -/
+theorem isCountableIn_finSeqs_omega : IsCountableIn M (finSeqs ZFSet.omega) :=
+  hasInjectionIn_finSeqs_card TransitiveModel.omega_mem (isCardinalIn_alephNatIn 0)
+    (fun _ h => h) (finSeqs_mem_of_mem TransitiveModel.omega_mem)
+
 end TopologyByExample.Forcing

@@ -5,6 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Algebra.Order.AbsoluteValue.Basic
+public import Mathlib.Data.Rat.Floor
+public import TopologyByExample.Forcing.CohenSymmetry.Finite
+public import TopologyByExample.Forcing.Constructible.Condensation
+public import TopologyByExample.Forcing.FSRandom.Spec
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!

@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.CategoryTheory.Category.Basic
+public import Mathlib.Order.Hom.CompleteLattice
+public import TopologyByExample.Forcing.Boolean.Subalgebra
 
 /-!
 # The category of forcing algebras

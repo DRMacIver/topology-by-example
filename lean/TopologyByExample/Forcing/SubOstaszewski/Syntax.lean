@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.LindelofCones.Syntax
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 
 /-!
 # A sentence for dense systems of neighbourhoods

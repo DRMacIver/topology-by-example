@@ -144,10 +144,6 @@ theorem isCountableIn_finSubsetsIn_omega :
   hasInjectionIn_finSubsetsIn TransitiveModel.omega_mem TransitiveModel.omega_mem
     (isCardinalIn_alephNatIn 0) (fun _ h => h) (hasInjectionIn_refl TransitiveModel.omega_mem)
 
-theorem isCountableIn_finSeqs_omega : IsCountableIn M (finSeqs ZFSet.omega) :=
-  hasInjectionIn_finSeqs_card TransitiveModel.omega_mem (isCardinalIn_alephNatIn 0)
-    (fun _ h => h) (finSeqs_mem_of_mem TransitiveModel.omega_mem)
-
 /-- Every `σ`-centered forcing poset (whose conditions are pairs `(s, F) ∈ C × B` with `C`
 countable in `M`, and any two conditions with the same first coordinate `s` are compatible) has
 the countable chain condition in `M`. -/

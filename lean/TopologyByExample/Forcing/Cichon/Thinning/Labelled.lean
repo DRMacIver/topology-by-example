@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Order.WellFounded
+public import TopologyByExample.Forcing.Cichon.Thinning.Avoidance
 
 /-!
 # Labelling the predecessors of a request

@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.BourbakiWitt
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import TopologyByExample.Forcing.Cichon.Preparation.Names
+public import TopologyByExample.Forcing.Cichon.Thinning.Spec
 
 /-!
 # Boolean values of membership and inclusion for null codes

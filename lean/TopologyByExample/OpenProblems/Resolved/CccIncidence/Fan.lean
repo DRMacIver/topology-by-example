@@ -5,9 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.HighSplitting.Select
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Souslin.Levels
+public import TopologyByExample.Forcing.SouslinExtension.Sequences
+public import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.Internal.DependentChoice
 
 /-!

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Collapse.CH
 public import TopologyByExample.Forcing.Sentences.Blocks

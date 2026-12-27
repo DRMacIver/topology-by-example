@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Combinatorics.Axioms
+public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Theorems.TinyBundle001
 import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.LindelofCones.Syntax
 

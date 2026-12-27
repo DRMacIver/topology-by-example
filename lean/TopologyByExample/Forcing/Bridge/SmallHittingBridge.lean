@@ -6,9 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
+public import TopologyByExample.Forcing.Bridge.MillerPrinciplesCoding
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.LaverHitting.Tests
 public import TopologyByExample.Theorems.HittingPrinciples
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 import TopologyByExample.Forcing.LindelofCones.Syntax
 

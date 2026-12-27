@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FillingAxiom.Axiom
+public import TopologyByExample.Forcing.FillingAxiom.Consistent
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Definitions
 import TopologyByExample.OpenProblems.Resolved.UniverseRules
 import TopologyByExample.Theorems.SubOstaszewski.FillingSpaces

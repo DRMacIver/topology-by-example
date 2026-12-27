@@ -5,9 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
 public import TopologyByExample.Forcing.Ambient.Cardinals
 public import TopologyByExample.Forcing.ColumnModels.RandomReadings
+public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.LindelofCones.Syntax
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!

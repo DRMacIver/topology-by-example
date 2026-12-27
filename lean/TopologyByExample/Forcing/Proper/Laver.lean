@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Proper.Basic
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 
 /-!
 # Laver Forcing is Axiom A and Proper
@@ -243,11 +242,6 @@ theorem exists_snoc_subset_of_ssubset {s t : ZFSet.{u}} (hs : s ∈ finSeqs ZFSe
   rcases mem_snoc.mp hpr with rfl | hprs
   · exact pair_apply_mem (finSeqs_isFunction ht) hmem
   · exact hst hprs
-
-theorem isCountableIn_finSeqs_omega :
-    IsCountableIn M (finSeqs ZFSet.omega.{u}) :=
-  hasInjectionIn_finSeqs_card TransitiveModel.omega_mem (isCardinalIn_alephNatIn 0)
-    (fun _ h => h) (finSeqs_mem_of_mem TransitiveModel.omega_mem)
 
 theorem empty_mem_finSeqs_omega : (∅ : ZFSet.{u}) ∈ finSeqs ZFSet.omega.{u} :=
   mem_finSeqs.mpr ⟨∅, ZFSet.omega_zero, fun _ h => (ZFSet.notMem_empty _ h).elim,

@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Field.Basic
+public import TopologyByExample.Forcing.Capture.Signs.Small.Binary
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Option

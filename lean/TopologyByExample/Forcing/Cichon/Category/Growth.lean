@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.Category.Read
 public import TopologyByExample.Forcing.Cichon.Category.Search
+public import TopologyByExample.Forcing.Cichon.Category.Words
 import Mathlib.Logic.Function.Iterate
 
 /-!

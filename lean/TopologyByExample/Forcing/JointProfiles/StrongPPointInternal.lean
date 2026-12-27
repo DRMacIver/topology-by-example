@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSyntax
 public import TopologyByExample.Forcing.JointProfiles.StrongPPoint
 public import TopologyByExample.Forcing.LindelofCones.Syntax
 public import TopologyByExample.Forcing.PPoint.Basic
+public import TopologyByExample.Forcing.PPoint.Chain
+import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 import TopologyByExample.Forcing.Bridge.MillerPrinciplesBridge
 
 /-!

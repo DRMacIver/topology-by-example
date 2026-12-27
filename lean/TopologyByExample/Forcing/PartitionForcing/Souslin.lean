@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PPoint.LimitDense
 import TopologyByExample.Forcing.SouslinExtension.Basic
 

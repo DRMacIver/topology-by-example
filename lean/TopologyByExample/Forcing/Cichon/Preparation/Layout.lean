@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Data.Set.BooleanAlgebra
 public import Mathlib.Data.Set.Finite.Basic
+public import TopologyByExample.Forcing.Boolean.Label.Step
+public import TopologyByExample.Forcing.Boolean.Projection
 
 /-!
 # A finite-support forcing with explicit dependencies

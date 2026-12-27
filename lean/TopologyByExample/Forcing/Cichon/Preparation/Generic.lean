@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Order.Hom.CompleteLattice
 public import TopologyByExample.Forcing.Boolean.Label.Step
+public import TopologyByExample.Forcing.Cichon.Preparation.Layout
+public import TopologyByExample.Forcing.Cichon.Preparation.Names
 
 /-!
 # Local interfaces for a stage of the iteration

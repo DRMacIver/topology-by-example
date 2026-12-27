@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.RandomSouslin.Cross
+public import TopologyByExample.Forcing.RandomSouslin.Unrelated
 import TopologyByExample.Forcing.QSetIteration.Bookkeeping
+import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!
 # Definability of approximate measures

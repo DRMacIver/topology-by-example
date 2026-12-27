@@ -5,9 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Algebra.Order.BigOperators.Expect
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Complex.Order
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 public import TopologyByExample.Forcing.Capture.Signs.Small.Code
+public import TopologyByExample.Forcing.Capture.Signs.Small.Independent
 public import TopologyByExample.Forcing.Capture.Signs.Small.Masks
 public import TopologyByExample.Forcing.Capture.Signs.Small.Restrict
+public import TopologyByExample.Forcing.Capture.Signs.Small.Sampling
+public import TopologyByExample.Forcing.Capture.Signs.Small.Ticket
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 

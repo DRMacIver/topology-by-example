@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.SetTheory.Cardinal.Continuum
+public import TopologyByExample.Forcing.Cichon.Alephs.Indices
 public import TopologyByExample.Forcing.Cichon.Thinning.Jump
 
 /-!
