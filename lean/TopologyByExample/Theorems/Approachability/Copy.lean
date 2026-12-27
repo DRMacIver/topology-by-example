@@ -19,9 +19,10 @@ namespace TopologyByExample.Approachability
 
 open Set
 
-variable {T : Type} {f : T → T} {s t : Set T} {v : List T}
+variable {T : Type} {f : T → T} {s : Set T} {v : List T}
 
-theorem Inside.map (h : Inside s v) (hf : MapsTo f s t) : Inside t (v.map f) := by
+theorem Inside.map {U : Type} {f : T → U} {t : Set U}
+    (h : Inside s v) (hf : MapsTo f s t) : Inside t (v.map f) := by
   intro y hy
   obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy
   exact hf (h x hx)
