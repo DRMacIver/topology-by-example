@@ -8,9 +8,9 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.HoustonAndNadlerContinua.heathIndecomposableArcLikeAdmitsExactlyTwoToOneMap
 points: 180
 notes: >-
-  J. Krzempek, Bull. Polish Acad. Sci. Math. 52 (2004), 335–339,
-  Example 2, doi 10.4064/ba52-3-13. An explicit inverse sequence of
-  odd cosine folds gives the initial continuum and involution. A row
-  of copies and the three-branch tent yield an indecomposable arc-like
-  continuum mapping continuously onto a metric continuum, with all
-  fibres of size two.
+  A variant of J. Krzempek, Bull. Polish Acad. Sci. Math. 52 (2004),
+  335–339, Example 2, doi 10.4064/ba52-3-13. An explicit inverse sequence of
+  odd cosine folds gives the initial continuum and involution. A row of
+  copies and the three-branch tent yield an indecomposable arc-like
+  continuum mapping continuously onto a metric continuum, with all fibres of
+  size two.

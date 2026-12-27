@@ -11,7 +11,7 @@ references:
 
 Write $\mathcal B,\mathcal B_\Omega,\mathcal B_\Gamma$ for the
 countable Borel [covers, $\omega$-covers and $\gamma$-covers](gamma-and-omega-covers.md)
-of a space $X$. Fix either of these three cover conditions at
+of a space $X$. Fix any one of these three cover conditions at
 each end of any [selection principle](selection-principles.md)
 $S_1$, $S_{\mathrm{fin}}$ or $U_{\mathrm{fin}}$.
 

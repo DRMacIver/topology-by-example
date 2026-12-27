@@ -1,5 +1,5 @@
 ---
-name: 'Lifting a countable local base from a Gδ subspace'
+name: 'Lifting a countable local base from a $G_\delta$ subspace'
 kind: general
 status: lean
 lean: TopologyByExample.CompactHausdorff.countable_character_of_isGδ

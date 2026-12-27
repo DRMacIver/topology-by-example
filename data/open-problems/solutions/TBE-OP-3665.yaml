@@ -9,7 +9,10 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp3665
 points: 60
 notes: >-
   For a compact set in three-space of covering dimension two, the
-  two-dimensional Cantor-manifold kernel can be nonanalytic. Its trace
-  on a Cantor set codes well-founded trees. See Jackson and Mauldin,
-  Fundamenta Mathematicae 141 (1992), Theorem 2(b), pp. 76–79. Their
-  separate question about coanalyticity is left open here.
+  two-dimensional Cantor-manifold kernel can be nonanalytic. Its trace on a
+  Cantor set codes well-founded trees. See Jackson and Mauldin, Fundamenta
+  Mathematicae 141 (1992), Theorem 2(b), pp. 76–79. The survey cites this
+  paper and still lists analyticity in three-space as unknown, which appears
+  to be a slip. The paper's Question 1 asks whether the kernel of a compact
+  set in three-space is always coanalytic. That question is not answered
+  here and is recorded as TBE-OP-11740.
