@@ -71,7 +71,7 @@ theorem exists_name (hα : B.Index α) (hK : IsGeneric (B.poset hα) K)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact (apply_eq_of_mem hFi hA).symm ▸ ht'
   refine ⟨ν, (mem_cntSubsetsIn hωP).mpr ⟨hν, ZFSet.sep_subset, ?_⟩, fun i ↦ ?_⟩
-  · refine CccPrecaliber.isCountableIn_of_cover (R := fun n x ↦ ∃ t ∈ fsDomain N.carrier α,
+  · refine isCountableIn_of_cover (R := fun n x ↦ ∃ t ∈ fsDomain N.carrier α,
       x = ZFSet.pair n t) hω hν isCountableIn_omega (by zfdef) (fun n hn ↦ ?_) fun x hx ↦ ?_
     · have hnN := trans hω hn
       have hAN := (hFA hn).1

@@ -707,6 +707,7 @@ public import TopologyByExample.Forcing.Cardinals.BinarySequences
 public import TopologyByExample.Forcing.Cardinals.Cardinality
 public import TopologyByExample.Forcing.Cardinals.ClosureOrdinals
 public import TopologyByExample.Forcing.Cardinals.Countable
+public import TopologyByExample.Forcing.Cardinals.CountableCovers
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.Cardinals.CountableUnions
@@ -1932,6 +1933,7 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.FormulaBook
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Frame
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Generic
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.Kept
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.LateNames
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.NamedOrder
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Order
@@ -2286,6 +2288,7 @@ public import TopologyByExample.Forcing.Model.Recursion
 public import TopologyByExample.Forcing.Model.Separation
 public import TopologyByExample.Forcing.Names.Basic
 public import TopologyByExample.Forcing.Names.Check
+public import TopologyByExample.Forcing.Names.Decisions
 public import TopologyByExample.Forcing.Names.Pair
 public import TopologyByExample.Forcing.Names.Pools
 public import TopologyByExample.Forcing.Names.Relation
@@ -2708,6 +2711,7 @@ public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.Preservation.CCCAlephs
 public import TopologyByExample.Forcing.Preservation.ContinuumBound
 public import TopologyByExample.Forcing.Preservation.CountablyClosed
+public import TopologyByExample.Forcing.Preservation.Hitting
 public import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 public import TopologyByExample.Forcing.Preservation.NiceNames
 public import TopologyByExample.Forcing.Preservation.ProductCCC

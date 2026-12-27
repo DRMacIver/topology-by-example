@@ -171,7 +171,7 @@ theorem localizesMod_fmPoset {L : Set ZFSet.{u}} [TransitiveModel L] (hLV : L �
   have hXV := hLV hX
   -- number the elements of `F`
   have hFc : IsCountableIn V.carrier F :=
-    CccPrecaliber.isCountableIn_of_cover (R := fun n z ↦ ∃ y ∈ X, z = ZFSet.pair n y) omega_mem hF
+    isCountableIn_of_cover (R := fun n z ↦ ∃ y ∈ X, z = ZFSet.pair n y) omega_mem hF
       isCountableIn_omega (by zfdef) (fun n hn ↦ by
         obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
         have hnV : zfNat.{u} n ∈ V.carrier := trans omega_mem hn

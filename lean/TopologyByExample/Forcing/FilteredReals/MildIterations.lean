@@ -77,7 +77,7 @@ private theorem exists_union {E : ZFSet.{u}} (hE : E ∈ N) (hJ : J ∈ N) (hJc 
   have hv {j D : ZFSet.{u}} (h : ZFSet.pair j D ∈ f) : D ∈ N ∧ D ⊆ E ∧ IsCountableIn N D :=
     (mem_cntSubsetsIn hE).mp (ZFSet.pair_mem_prod.mp (hfun.1 h)).2
   refine ⟨ZFSet.sep (fun c ↦ ∃ j ∈ J, ∃ D ∈ cntSubsetsIn N E, ZFSet.pair j D ∈ f ∧ c ∈ D) E,
-    sep_mem_of_definable (by zfdef) hE, CccPrecaliber.isCountableIn_biUnion hJ hE hJc hR
+    sep_mem_of_definable (by zfdef) hE, isCountableIn_biUnion hJ hE hJc hR
       fun j hj ↦ ?_, ZFSet.sep_subset, fun c hc ↦ ?_, fun j hj ↦ ?_⟩
   · obtain ⟨D, hD, hu⟩ := hfun.2 j hj
     have he : ZFSet.sep (fun c ↦ ∃ D ∈ cntSubsetsIn N E, ZFSet.pair j D ∈ f ∧ c ∈ D) E = D := by

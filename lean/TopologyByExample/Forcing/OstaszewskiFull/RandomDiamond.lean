@@ -235,7 +235,7 @@ theorem exists_countable_supports (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M
       obtain ⟨hs, hf⟩ := (mem_finSubsetsIn_iff hδM).mp hs
       exact ZFSet.pair_mem_prod.mpr ⟨hδ, ZFSet.pair_mem_prod.mpr ⟨hn, (mem_finSubsetsIn_iff hO).mpr
         ⟨fun _ h ↦ isOrdinal_aleph1In.isTransitive _ hδ (hs h), hf⟩⟩⟩
-    have hU := CccPrecaliber.isCountableIn_biUnion (R := fun z x ↦ ZFSet.pair z x ∈ S) hI hκ hIc
+    have hU := isCountableIn_biUnion (R := fun z x ↦ ZFSet.pair z x ∈ S) hI hκ hIc
       (by zfdef) fun z hz ↦ hSc z (hIO hz)
     have hUM : ZFSet.sep (fun x ↦ ∃ z ∈ ZFSet.prod {δ} (ZFSet.prod ZFSet.omega
         (finSubsetsIn M.carrier δ)), ZFSet.pair z x ∈ S) κ ∈ M.carrier :=
