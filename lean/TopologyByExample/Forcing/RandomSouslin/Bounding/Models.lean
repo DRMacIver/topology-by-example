@@ -16,11 +16,12 @@ import TopologyByExample.Forcing.Examples.ModelProfiles
 /-!
 # Random reals over a model with a small bounding number
 
-The ground model satisfies Martin's axiom for the ccc posets of size `ℵ₁` which keep a family of
-`ℵ₁` functions unbounded. In it `𝔟 = ℵ₁`, and `𝔡 = cov(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂`. After adding `ℵ₂`
-random reals, `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡 = non(ℳ) = 𝔠 = ℵ₂`, and there are neither Souslin
-trees nor uncountable `Q`-sets. Adding `κ` random reals, for a suitable cardinal `κ` of cofinality
-`ω₁`, gives in addition `2^ℵ₁ > 𝔠`.
+This file proves the properties of the random extensions from which
+`SplittingCompacta/RandomModels.lean` obtains two models. The ground model satisfies Martin's axiom
+for the ccc posets of size `ℵ₁` which keep a family of `ℵ₁` functions unbounded. In it `𝔟 = ℵ₁`, and
+`𝔡 = cov(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂`. After adding `ℵ₂` random reals, `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡 = non(ℳ)
+= 𝔠 = ℵ₂`, and there are neither Souslin trees nor uncountable `Q`-sets. Adding `κ` random reals,
+for a suitable cardinal `κ` of cofinality `ω₁`, gives in addition `2^ℵ₁ > 𝔠`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver. The uniform forcing formulation was added by Codex (OpenAI's AI model)
@@ -122,28 +123,5 @@ theorem randomPoset_keepingProfile (M : CTM.{u}) {κ B : ZFSet.{u}} (hκ : κ �
     randomPoset_not_existsQSetIn M hκ hω h1 hG,
     (randomMeasureRep hκ hω).not_existsBinarySouslinTreeIn_of_keepingMartinAxiom
       (randomPoset_hasCCC hκ hω) hB hinc hu hMA hG⟩
-
-/-- There is a model with `𝔠 = 2^ℵ₁ = ℵ₂`, `𝔰 = 𝔟 = cov(ℳ) = ℵ₁`, `𝔡, non(ℳ) > ℵ₁`, no Souslin
-trees and no uncountable `Q`-sets. -/
-theorem exists_ctm_random_over_keeping :
-    ∃ N : CTM.{u}, ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
-      RandomKeepingProfile N := by
-  obtain ⟨M, ⟨B, hB, hinc, hu, hMA⟩, hb, hC, hc, hp⟩ := exists_ctm_keepingMartinAxiom.{u}
-  obtain ⟨G, hG, -⟩ := exists_generic M (randomAleph2 M) (randomAleph2 M).one_mem_P
-  exact ⟨M.extend (randomAleph2 M) hG, randomAleph2_continuum M hG hc.2,
-    (randomAleph2_power_iff M hG hc.2).mpr hp, randomPoset_keepingProfile M aleph2In_mem
-      isOrdinal_aleph2In (omega_subset_alephNatIn 2) (fun _ h ↦ h) hB hinc hu hMA hb hC hG⟩
-
-/-- There is a model with `2^ℵ₁ > 𝔠`, `𝔰 = 𝔟 = cov(ℳ) = ℵ₁`, `𝔡, non(ℳ) > ℵ₁` and no Souslin
-trees. -/
-theorem exists_ctm_random_over_keeping_large_power :
-    ∃ N : CTM.{u}, ¬ PowerAleph1EqContinuumIn N.carrier ∧ RandomKeepingProfile N := by
-  obtain ⟨M, ⟨B, hB, hinc, hu, hMA⟩, hb, hC, -, -⟩ := exists_ctm_keepingMartinAxiom.{u}
-  obtain ⟨κ, hκ, hcard, h2, hF, hc, t, ht, htf, htd, htc, hts⟩ := exists_strong_limit M.carrier
-  have hω : ZFSet.omega ⊆ κ := fun _ h ↦ h2 (omega_subset_alephNatIn 2 h)
-  let P := randomPoset M.carrier κ hκ hω
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  exact ⟨M.extend P hG, not_power_of_short_union M hκ hcard hω hF hc ht htf htd htc hts hG,
-    randomPoset_keepingProfile M hκ hcard.1 hω h2 hB hinc hu hMA hb hC hG⟩
 
 end TopologyByExample.Forcing

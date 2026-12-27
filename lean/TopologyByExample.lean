@@ -3176,7 +3176,6 @@ public import TopologyByExample.Forcing.SplittingCompacta.CohenOver
 public import TopologyByExample.Forcing.SplittingCompacta.Extension
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
 public import TopologyByExample.Forcing.SplittingCompacta.Iteration
-public import TopologyByExample.Forcing.SplittingCompacta.IterationMarks
 public import TopologyByExample.Forcing.SplittingCompacta.IterationModels
 public import TopologyByExample.Forcing.SplittingCompacta.IterationSupport
 public import TopologyByExample.Forcing.SplittingCompacta.LargeCohen

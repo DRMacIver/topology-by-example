@@ -117,7 +117,7 @@ theorem rndReal_splits (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ) (h�
     (mem_cantorRealsIn.mp (rndReal_mem_cantorRealsIn M hκ hωκ hπ hπi hi hG).1).2
   have key (b : ZFSet.{u}) (hb : b ∈ zfNat.{u} 2) :
       ∃ n ∈ D, m ∈ n ∧ ZFSet.pair n b ∉ rndReal M hκ hωκ π G i := by
-    obtain ⟨c, hc, hcn, h⟩ := exists_nullCode_const hD hDi hb
+    obtain ⟨c, hc, hcn, h⟩ := exists_nullCode_of_eventually_const hD hDi hb
     by_contra! hcon
     exact avoids_nullCode M hκ hωκ hπ hπi hG hW hωW hWκ hi hiW hc hcn (h _ hx ⟨m, hm, hcon⟩)
   refine ⟨?_, key _ (zfNat_mem_iff.mpr (by omega))⟩

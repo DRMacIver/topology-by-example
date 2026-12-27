@@ -73,10 +73,11 @@ theorem exists_late_block {p : ℕ → ℕ → ℕ}
     exact Fin.ext (by omega)
   simpa using Fintype.card_le_of_injective _ hinj
 
-/-- The sequences eventually equal to `b` on an infinite set lie in one internal null set. -/
-private theorem exists_nullCode_eventually_const {A b : ZFSet.{u}} (hA : A ∈ M)
+/-- The sequences eventually equal to `b` on an infinite set lie in one internal null set. The
+sequences need not belong to the model. -/
+theorem exists_nullCode_of_eventually_const {A b : ZFSet.{u}} (hA : A ∈ M)
     (hi : IsInfiniteSubOmega A) (hb : b ∈ zfNat.{u} 2) :
-    ∃ c ∈ M, IsNullCodeIn M c ∧ ∀ x ∈ cantorRealsIn M,
+    ∃ c ∈ M, IsNullCodeIn M c ∧ ∀ x, ZFSet.IsFunc ZFSet.omega (zfNat.{u} 2) x →
       (∃ N ∈ ZFSet.omega, ∀ n ∈ A, N ∈ n → ZFSet.pair n b ∈ x) → InNullCode x c := by
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have hWW := prod_mem hW hW
@@ -87,7 +88,8 @@ private theorem exists_nullCode_eventually_const {A b : ZFSet.{u}} (hA : A ∈ M
       hπi.2 x hx y hy z (ZFSet.pair_mem_prod.mp (hπi.1.1 h1)).2 h1 h2⟩
     obtain ⟨a, ha, c, hc, rfl⟩ := ZFSet.mem_prod.mp (hπi.1.1 hp)
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hi.1 hc⟩
-  have hbM : b ∈ M := trans (trans hW (zfNat_mem_omega 2)) hb
+  have hbM : b ∈ M :=
+    trans (trans hW (zfNat_mem_omega 2)) hb
   let y := ZFSet.prod ZFSet.omega.{u} ({b} : ZFSet.{u})
   have hy : y ∈ M := prod_mem hW (singleton_mem hbM)
   have hyF : ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) y := by
@@ -97,8 +99,7 @@ private theorem exists_nullCode_eventually_const {A b : ZFSet.{u}} (hA : A ∈ M
     obtain ⟨a, ha, d, hd, rfl⟩ := ZFSet.mem_prod.mp hp
     exact ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.mem_singleton.mp hd ▸ hb⟩
   obtain ⟨c, hc, -, hnull, happ⟩ := exists_xorRothCode hπ hπω hy hyF
-  refine ⟨c, hc, hnull, fun x hx ⟨N, hN, hN'⟩ k hbody ↦ ?_⟩
-  have hxF := (mem_cantorRealsIn.mp hx).2
+  refine ⟨c, hc, hnull, fun x hxF ⟨N, hN, hN'⟩ k hbody ↦ ?_⟩
   obtain ⟨N, rfl⟩ := mem_omega_iff.mp hN
   have hval (m j : ℕ) : ∃ a : ℕ, zfNat.{u} a ∈ A ∧
       ZFSet.pair (ZFSet.pair (zfNat.{u} m) (zfNat.{u} j)) (zfNat.{u} a) ∈ π := by
@@ -214,8 +215,8 @@ theorem existsSierpinskiSetIn_implies_splittingNumberEqAleph1In
       fun h ↦ (hAe n (hBs h)).mpr ((hBe n (hBs h)).mp h)⟩
   refine ⟨C, hC, fun _ h ↦ (ZFSet.mem_sep.mp h).2.1, hC1, fun A hA hi ↦ ?_⟩
   have hAM := ((mem_powersetIn hW).mp hA).1
-  obtain ⟨c, hc, hcn, hc0⟩ := exists_nullCode_eventually_const hAM hi (b := ∅) zero_mem_two
-  obtain ⟨d, hd, hdn, hd1⟩ := exists_nullCode_eventually_const hAM hi (b := zfNat 1)
+  obtain ⟨c, hc, hcn, hc0⟩ := exists_nullCode_of_eventually_const hAM hi (b := ∅) zero_mem_two
+  obtain ⟨d, hd, hdn, hd1⟩ := exists_nullCode_of_eventually_const hAM hi (b := zfNat 1)
     (zfNat_mem_iff.mpr (by omega))
   have hPB := powersetIn_mem (rndBinSeqs_mem (M := M))
   have hcM := sep_inNullCode_mem hSM hc ((mem_funsIn hW hPB).mp hcn.1).2
@@ -235,7 +236,7 @@ theorem existsSierpinskiSetIn_implies_splittingNumberEqAleph1In
   have hin : IsInfiniteSubOmega (A ∩ ones x) := by
     refine ⟨fun _ h ↦ hi.1 (ZFSet.mem_inter.mp h).1, fun N hN ↦ ?_⟩
     by_contra! h
-    refine hxc (hc0 x hxC ⟨N, hN, fun n hn hNn ↦ ?_⟩)
+    refine hxc (hc0 x hxF ⟨N, hN, fun n hn hNn ↦ ?_⟩)
     obtain ⟨b, hb, -⟩ := hxF.2 n (hi.1 hn)
     rcases eq_zero_or_one_of_mem_two (ZFSet.pair_mem_prod.mp (hxF.1 hb)).2 with rfl | rfl
     · exact hb
@@ -243,7 +244,7 @@ theorem existsSierpinskiSetIn_implies_splittingNumberEqAleph1In
   have hout : IsInfiniteSubOmega (A \ ones x) := by
     refine ⟨fun _ h ↦ hi.1 (ZFSet.mem_sdiff.mp h).1, fun N hN ↦ ?_⟩
     by_contra! h
-    refine hxd (hd1 x hxC ⟨N, hN, fun n hn hNn ↦ ?_⟩)
+    refine hxd (hd1 x hxF ⟨N, hN, fun n hn hNn ↦ ?_⟩)
     by_contra hb
     exact h n (ZFSet.mem_sdiff.mpr ⟨hn, fun ho ↦ hb (mem_ones.mp ho).2⟩) hNn
   refine ⟨ones x, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hW).mpr

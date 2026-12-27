@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.IterationMarks
+public import TopologyByExample.Forcing.RandomEscape.Induction
 import TopologyByExample.Forcing.RandomEscape.Support
 import TopologyByExample.Forcing.RandomEscape.Decide
 import TopologyByExample.Forcing.RandomEscape.Fixed

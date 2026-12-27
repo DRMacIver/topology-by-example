@@ -7173,28 +7173,26 @@ theorem b3_book7b_not_boundingNumberEqAleph1In (M : CTM.{u}) {book eStems : ZFSe
   have hnNotN₀ : n ∉ N₀ := fun hnN₀ => ZFSet.mem_irrefl n (hN₀n hnN₀)
   exact hDom ξ'' hξ''1 hR' s'' hs'' t'' ht'' η'' hη'' hξ''e n hn hnNotN₀ _ hy₁W _ hy₂W hgn hnt''
 
-/-- **Model 7b (14/14 = 100% of `content/consistency.yaml`, Entries #8 and #12):**
-Forcing over `M₁ = L[Add(ω₁, ℵ₃)]` with a length-`ω₂` finite-support iteration of `M(U_α) × 𝔻_α`
-(every iterand is `σ`-centred!) produces a CTM satisfying:
-- `ST` (preserved by `Add(ω₁, ℵ₃)` and Kunen VII Ex. H10!),
-- `¬(𝔰 = ℵ₁)` and `¬(𝔟 = ℵ₁)` (hence `𝔟 = 𝔰 = 𝔠 = ℵ₂`),
-- `𝔠 = ℵ₂` and `¬ CH`,
-- `¬(2^{ℵ₁} = 𝔠)` (`ℵ₃ ≤ 2^{ℵ₁}` preserved from `M₁`!),
-- `¬(𝔭 = 𝔠)` (hence separating `𝔭 = ℵ₁ < 𝔟 = 𝔰 = ℵ₂`!),
-- `¬ MA(σ-centred)`, `¬ MA(ℵ₁)`, `¬ ⋄`, and `¬(ℵ_ω ≤ 2^𝔠)`. -/
-theorem exists_ctm_model7b_st_not_s1_large_2aleph1 :
-    ∃ M : CTM.{u},
-      ExistsBinarySouslinTreeIn M.carrier ∧
-      ¬ SplittingNumberEqAleph1In M.carrier ∧
-      ¬ BoundingNumberEqAleph1In M.carrier ∧
-      ContinuumEqAleph2In M.carrier ∧
-      ¬ CHIn M.carrier ∧
-      ¬ PowerAleph1EqContinuumIn M.carrier ∧
-      ¬ PseudoIntersectionNumberEqContinuumIn M.carrier ∧
-      ¬ MartinAxiomSigmaCentredIn M.carrier ∧
-      ¬ MartinAxiomAleph1In M.carrier ∧
-      ¬ DiamondIn M.carrier ∧
-      ¬ PowerContinuumGeAlephOmegaIn M.carrier := by
+/-- A model `N` of `ℵ₁ < 𝔰`, `ℵ₁ < 𝔟` and `𝔠 = ℵ₂ < 2^ℵ₁` with a Souslin tree, given with the
+finite support iteration of length `ω₂` of stem forcings whose generic extension it is. The ground
+model is obtained from the constructible universe by adding `ℵ₃` subsets of `ω₁`. -/
+theorem exists_ctm_model7b_iteration :
+    ∃ (M : CTM.{u}) (book e : ZFSet.{u}) (hb : book ∈ M.carrier)
+      (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
+      (G : Set ZFSet.{u}) (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+        (ZFSet.mem_insert _ _)) G), e ∈ M.carrier ∧
+      IsSurjection (aleph1In M.carrier)
+        (ZFSet.prod (ZFSet.prod (b3FinSubsetsIn M.carrier ZFSet.omega) (finSeqs ZFSet.omega))
+          (aleph1In M.carrier)) e ∧
+      (∀ γ ∈ aleph2In M.carrier,
+        b3FSStage7bGood M.carrier e γ (fsIterLe M.carrier book γ) (apply book γ) ∧
+          FSStageGood M.carrier γ (fsIterLe M.carrier book γ) (apply book γ)) ∧
+      ExistsBinarySouslinTreeIn (M.extend _ hG).carrier ∧
+      ¬ SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      ¬ PowerAleph1EqContinuumIn (M.extend _ hG).carrier ∧
+      ¬ PowerContinuumGeAlephOmegaIn (M.extend _ hG).carrier := by
   -- Step 1: `M₁ = L[Add(ω₁, ℵ₃)]` with `CH`, `ST`, `ℵ₃ ↪ 𝒫(ω₁)`, and `|𝒫(ω₂)| ≤ ℵ₅`.
   obtain ⟨M₀, _, hGCH₀, _, hD₀⟩ := exists_ctm_constructible.{u}
   have : TransitiveModel M₀.carrier := M₀.model
@@ -7283,17 +7281,7 @@ theorem exists_ctm_model7b_st_not_s1_large_2aleph1 :
           (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph2In_mem hEq1 hPowWLe2)
     exact (isCardinalIn_alephNatIn (M := M₂.carrier) 3).2 (aleph2In M₂.carrier)
       (alephNatIn_mem_succ 2) h3To2
-  -- (7) `¬ (𝔭 = 𝔠)`, (8) `¬ MA(σ-centred)`, (9) `¬ MA(ℵ₁)`, (10) `¬ ⋄`!
-  have hNotPC : ¬ PseudoIntersectionNumberEqContinuumIn M₂.carrier := fun hPC =>
-    hNotPow1
-      (pseudoIntersectionNumberEqContinuumIn_and_not_chIn_implies_powerAleph1EqContinuumIn hPC
-      hNotCH)
-  have hNotMASC : ¬ MartinAxiomSigmaCentredIn M₂.carrier := fun hMASC =>
-    hNotPC (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hMASC)
-  have hNotMA1 : ¬ MartinAxiomAleph1In M₂.carrier := fun hMA1 =>
-    martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn hMA1 hST
-  have hNotDiam : ¬ DiamondIn M₂.carrier := fun hD => hNotCH (diamondIn_implies_chIn hD)
-  -- (11) `¬ (ℵ_ω ≤ 2^𝔠)` (`𝒫(ω₂) ↪ ℵ₅ < ℵ_ω`)!
+  -- (7) `¬ (ℵ_ω ≤ 2^𝔠)` (`𝒫(ω₂) ↪ ℵ₅ < ℵ_ω`)!
   have hPow2To5₂ : HasInjectionIn M₂.carrier
       (TransitiveModel.powersetIn M₂.carrier (aleph2In M₂.carrier)) (alephNatIn M₂.carrier 5) := by
     obtain ⟨e, heM, heInj⟩ := hPow2To5₁
@@ -7304,7 +7292,46 @@ theorem exists_ctm_model7b_st_not_s1_large_2aleph1 :
         (omega_subset_alephNatIn 2) hasInjectionIn_fsDomain_aleph2) ⟨e, hSub12 heM, heInj⟩
   have hNotPowCGeW : ¬ PowerContinuumGeAlephOmegaIn M₂.carrier :=
     b3_not_powerContinuumGeAlephOmega_of_alephNat (M := M₂.carrier) hC2 hPow2To5₂
-  exact ⟨M₂, hST, hNotS1, hNotB1, hC2, hNotCH, hNotPow1, hNotPC, hNotMASC, hNotMA1, hNotDiam,
+  exact ⟨M₁, book, eStems, hBookM, hBookFunc, G₂, hG₂, heM, heSurj,
+    fun α hα2 ↦ ⟨(hBookAll α hα2).1, (hBookAll α hα2).2.2.2⟩, hST, hNotS1, hNotB1, hC2, hNotPow1,
+    hNotPowCGeW⟩
+
+/-- **Model 7b (14/14 = 100% of `content/consistency.yaml`, Entries #8 and #12):**
+Forcing over `M₁ = L[Add(ω₁, ℵ₃)]` with a length-`ω₂` finite-support iteration of `M(U_α) × 𝔻_α`
+(every iterand is `σ`-centred!) produces a CTM satisfying:
+- `ST` (preserved by `Add(ω₁, ℵ₃)` and Kunen VII Ex. H10!),
+- `¬(𝔰 = ℵ₁)` and `¬(𝔟 = ℵ₁)` (hence `𝔟 = 𝔰 = 𝔠 = ℵ₂`),
+- `𝔠 = ℵ₂` and `¬ CH`,
+- `¬(2^{ℵ₁} = 𝔠)` (`ℵ₃ ≤ 2^{ℵ₁}` preserved from `M₁`!),
+- `¬(𝔭 = 𝔠)` (hence separating `𝔭 = ℵ₁ < 𝔟 = 𝔰 = ℵ₂`!),
+- `¬ MA(σ-centred)`, `¬ MA(ℵ₁)`, `¬ ⋄`, and `¬(ℵ_ω ≤ 2^𝔠)`. -/
+theorem exists_ctm_model7b_st_not_s1_large_2aleph1 :
+    ∃ M : CTM.{u},
+      ExistsBinarySouslinTreeIn M.carrier ∧
+      ¬ SplittingNumberEqAleph1In M.carrier ∧
+      ¬ BoundingNumberEqAleph1In M.carrier ∧
+      ContinuumEqAleph2In M.carrier ∧
+      ¬ CHIn M.carrier ∧
+      ¬ PowerAleph1EqContinuumIn M.carrier ∧
+      ¬ PseudoIntersectionNumberEqContinuumIn M.carrier ∧
+      ¬ MartinAxiomSigmaCentredIn M.carrier ∧
+      ¬ MartinAxiomAleph1In M.carrier ∧
+      ¬ DiamondIn M.carrier ∧
+      ¬ PowerContinuumGeAlephOmegaIn M.carrier := by
+  obtain ⟨M₁, book, e, hb, hbf, G, hG, -, -, -, hST, hNotS1, hNotB1, hC2, hNotPow1, hNotPowCGeW⟩ :=
+    exists_ctm_model7b_iteration.{u}
+  let M := M₁.extend _ hG
+  have hNotCH : ¬ CHIn M.carrier := fun hCH ↦ hNotB1 (chIn_implies_boundingNumberEqAleph1In hCH)
+  have hNotPC : ¬ PseudoIntersectionNumberEqContinuumIn M.carrier := fun hPC =>
+    hNotPow1
+      (pseudoIntersectionNumberEqContinuumIn_and_not_chIn_implies_powerAleph1EqContinuumIn hPC
+      hNotCH)
+  have hNotMASC : ¬ MartinAxiomSigmaCentredIn M.carrier := fun hMASC =>
+    hNotPC (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hMASC)
+  have hNotMA1 : ¬ MartinAxiomAleph1In M.carrier := fun hMA1 =>
+    martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn hMA1 hST
+  have hNotDiam : ¬ DiamondIn M.carrier := fun hD => hNotCH (diamondIn_implies_chIn hD)
+  exact ⟨M, hST, hNotS1, hNotB1, hC2, hNotCH, hNotPow1, hNotPC, hNotMASC, hNotMA1, hNotDiam,
     hNotPowCGeW⟩
 
 end Part2DModel7b

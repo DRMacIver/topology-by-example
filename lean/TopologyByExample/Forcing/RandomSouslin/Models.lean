@@ -16,10 +16,12 @@ import TopologyByExample.Forcing.Examples.ModelProfiles
 /-!
 # Random reals over a model of Martin's axiom
 
-Add `ℵ₂` random reals to a model of Martin's axiom for `ℵ₁` dense sets with `𝔠 = 2^ℵ₁ = ℵ₂`. The
-extension satisfies Souslin's hypothesis and `𝔠 = 2^ℵ₁ = ℵ₂`. The splitting number and the
-covering number of the meagre ideal are `ℵ₁`, but the bounding number and the uniformity of the
-meagre ideal are not. Borel's conjecture fails, and there is no uncountable `Q`-set.
+This file proves the properties of random extensions of models of Martin's axiom from which
+`SplittingCompacta/RandomModels.lean` obtains two models. Add `ℵ₂` random reals to a model of
+Martin's axiom for `ℵ₁` dense sets with `𝔠 = 2^ℵ₁ = ℵ₂`. The extension satisfies Souslin's
+hypothesis and `𝔠 = 2^ℵ₁ = ℵ₂`. The splitting number and the covering number of the meagre ideal are
+`ℵ₁`, but the bounding number and the uniformity of the meagre ideal are not. Borel's conjecture
+fails, and there is no uncountable `Q`-set.
 
 To obtain `2^ℵ₁ > 𝔠`, add `κ` random reals, where `κ` is a cardinal of cofinality `ω₁` with
 `κ^ω = κ` in the ground model. Then `𝔠 = κ` in the extension, and by König's theorem `κ^ℵ₁ > κ`.
@@ -75,22 +77,6 @@ theorem randomPoset_martinProfile (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M
       (martinAxiomAleph1In_implies_not_meagreCoveringEqAleph1In hMA)),
     randomPoset_not_existsQSetIn M hκ hω h1 hG,
     randomPoset_not_existsBinarySouslinTreeIn M hκ hω hMA hG⟩
-
-/-- Souslin's hypothesis holds in the model obtained by adding `ℵ₂` random reals to a model of
-Martin's axiom, which has `𝔠 = 2^ℵ₁ = ℵ₂`. -/
-theorem exists_ctm_random_over_martin :
-    ∃ N : CTM.{u}, ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
-      SplittingNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
-      ¬ MeagreUniformityEqAleph1In N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
-      ¬ BorelIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
-      ¬ ExistsBinarySouslinTreeIn N.carrier := by
-  obtain ⟨M, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{u}
-  obtain ⟨G, hG, -⟩ := exists_generic M (randomAleph2 M) (randomAleph2 M).one_mem_P
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := randomPoset_martinProfile M aleph2In_mem
-    isOrdinal_aleph2In (omega_subset_alephNatIn 2) (fun _ h ↦ h) hMA hG
-  exact ⟨M.extend (randomAleph2 M) hG, randomAleph2_continuum M hG hc.2,
-    (randomAleph2_power_iff M hG hc.2).mpr (hasInjectionIn_trans (powersetIn_mem aleph1In_mem)
-      (powersetIn_mem omega_mem) aleph2In_mem hp hc.2), h1, h2, h3, h4, h5, h6, h7⟩
 
 /-- Adding `κ` random reals, for a cardinal `κ` of cofinality `ω₁` with `κ^ω ≤ κ` and `2^ω ≤ κ`,
 gives a model of `2^ℵ₁ > 𝔠`. -/
@@ -153,22 +139,5 @@ theorem not_power_of_short_union (M : CTM.{u}) {κ t : ZFSet.{u}} (hκ : κ ∈ 
         (hasInjectionIn_powersetIn_of_hasInjectionIn hPr h1
           (hasInjectionIn_infinite_ord_prod_omega h1 isOrdinal_aleph1In omega_subset_aleph1In))
         (hasInjectionIn_trans (powersetIn_mem h1) hPω hκN hp hle)))
-
-/-- Souslin's hypothesis holds in the model obtained by adding `κ` random reals to a model of
-Martin's axiom, for a suitable cardinal `κ` of cofinality `ω₁`. It has `2^ℵ₁ > 𝔠`. -/
-theorem exists_ctm_random_over_martin_large_power :
-    ∃ N : CTM.{u}, ¬ PowerAleph1EqContinuumIn N.carrier ∧
-      SplittingNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
-      ¬ MeagreUniformityEqAleph1In N.carrier ∧ MeagreCoveringEqAleph1In N.carrier ∧
-      ¬ BorelIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
-      ¬ ExistsBinarySouslinTreeIn N.carrier := by
-  obtain ⟨M, -, -, -, -, -, -, -, -, -, -, -, -, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{u}
-  obtain ⟨κ, hκ, hcard, h2, hF, hc, t, ht, htf, htd, htc, hts⟩ := exists_strong_limit M.carrier
-  have hω : ZFSet.omega ⊆ κ := fun _ h ↦ h2 (omega_subset_alephNatIn 2 h)
-  let P := randomPoset M.carrier κ hκ hω
-  obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  obtain ⟨h3, h4, h5, h6, h7, h8, h9⟩ := randomPoset_martinProfile M hκ hcard.1 hω h2 hMA hG
-  exact ⟨M.extend P hG, not_power_of_short_union M hκ hcard hω hF hc ht htf htd htc hts hG,
-    h3, h4, h5, h6, h7, h8, h9⟩
 
 end TopologyByExample.Forcing

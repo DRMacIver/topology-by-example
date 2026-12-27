@@ -101,33 +101,19 @@ theorem martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In {M : Set 
     hMA P (isSigmaCentredIn_of_isCountableIn P hP) D hD
       (fun h ↦ hCH (hasInjectionIn_trans (powersetIn_mem omega_mem) hD aleph1In_mem h hDi)) hDd
 
-/-- The random extension of a ground model in which Borel's conjecture fails. -/
-private theorem exists_random_extension_not_borelIn (M : CTM.{u})
-    (hc : HasInjectionIn M.carrier (powersetIn M.carrier ZFSet.omega) (aleph2In M.carrier))
-    (hS : ExistsBinarySouslinTreeIn M.carrier) (hB : ¬ BorelIn M.carrier) :
-    ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BorelIn N.carrier ∧
-      (BoundingNumberEqAleph1In N.carrier ↔ BoundingNumberEqAleph1In M.carrier) ∧
-      (DominatingNumberEqAleph1In N.carrier ↔ DominatingNumberEqAleph1In M.carrier) ∧
-      (PowerAleph1EqContinuumIn N.carrier ↔
-        HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
-          (aleph2In M.carrier)) := by
-  obtain ⟨G, hG, -⟩ := exists_generic M (randomAleph2 M) (randomAleph2 M).one_mem_P
-  exact ⟨M.extend _ hG, randomAleph2_profile M hG hc hS, randomPoset_not_borelIn M _ _ hG hB,
-    randomPoset_boundingNumberEqAleph1In_iff M _ _ hG,
-    randomPoset_dominatingNumberEqAleph1In_iff M _ _ hG, randomAleph2_power_iff M hG hc⟩
-
 /-- Random reals over a model of `ℵ₁ < 𝔟` in which Borel's conjecture fails, with `2^ℵ₁ = 𝔠`. -/
 theorem exists_ctm_random_over_large_bounding_not_borelIn :
     ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
       ¬ BorelIn N.carrier := by
   obtain ⟨M, hS, hMA, hCH, hc, hp, -, -, hb, -⟩ := exists_ctm_model7a_st_ma_sigma_centred.{u}
-  obtain ⟨N, hN, hB, hbN, hdN, hpN⟩ := exists_random_extension_not_borelIn M hc.2 hS
-    (not_borelIn_of_not_meagreCoveringEqAleph1In
+  obtain ⟨G, hG, -⟩ := exists_generic M (randomAleph2 M) (randomAleph2 M).one_mem_P
+  have hB := randomPoset_not_borelIn M _ _ hG (not_borelIn_of_not_meagreCoveringEqAleph1In
       (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hMA hCH))
-  exact ⟨N, hN, fun h ↦ hb (hbN.mp h),
-    fun h ↦ hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In (hdN.mp h)),
-    hpN.mpr ((power_iff_of_continuum hc).mpr hp), hB⟩
+  have hb' := fun h ↦ hb ((randomPoset_boundingNumberEqAleph1In_iff M _ _ hG).mp h)
+  exact ⟨M.extend _ hG, randomAleph2_profile M hG hc.2 hS, hb',
+    fun h ↦ hb' (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In h),
+    (randomAleph2_power_iff M hG hc.2).mpr ((power_iff_of_continuum hc).mpr hp), hB⟩
 
 /-! ### The finite-support iteration
 
@@ -421,101 +407,8 @@ theorem exists_ctm_model7b_predicts :
         HasInjectionIn M.carrier X (aleph1In M.carrier) →
         ∀ f : ℕ → ℕ, BorelIn.code.{u} f ∈ M.carrier →
           ∃ g : ℕ → ℕ, BorelIn.code.{u} g ∈ M.carrier ∧ BorelIn.Predicts X f g := by
-  -- Step 1: `M₁ = L[Add(ω₁, ℵ₃)]` with `CH`, `ST`, `ℵ₃ ↪ 𝒫(ω₁)`, and `|𝒫(ω₂)| ≤ ℵ₅`.
-  obtain ⟨M₀, _, hGCH₀, _, hD₀⟩ := exists_ctm_constructible.{u}
-  have : TransitiveModel M₀.carrier := M₀.model
-  have hCH₀ : CHIn M₀.carrier := gchIn_implies_chIn hGCH₀
-  obtain ⟨S₀, hS₀M, hS₀⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD₀
-  let pos1 := addOmega1Poset M₀.carrier (aleph3In M₀.carrier) aleph3In_mem
-  have hClosed₁ : IsCountablyClosedIn M₀.carrier pos1 :=
-    addOmega1Poset_isCountablyClosed aleph3In_mem
-  have hcc₁ : HasAleph2CC M₀.carrier pos1 := addOmega1Poset_aleph2_cc_of_ch hCH₀ aleph3In_mem
-  obtain ⟨G₁, hG₁, _⟩ := exists_generic M₀ pos1 pos1.one_mem_P
-  let M₁ := M₀.extend pos1 hG₁
-  have : TransitiveModel M₁.carrier := M₁.model
-  have hCH₁ : CHIn M₁.carrier := countablyClosed_preserves_chIn M₀ pos1 hClosed₁ hG₁ hCH₀
-  have hS₁M : S₀ ∈ M₁.carrier := subset_genericExtension pos1 hG₁.one_mem hS₀M
-  have hS₁ : IsBinarySouslinTreeIn M₁.carrier S₀ :=
-    countablyClosed_preserves_souslin_tree M₀ pos1 hClosed₁ hG₁ hS₀M hS₀
-  have h3Eq₁ : aleph3In M₁.carrier = aleph3In M₀.carrier :=
-    aleph2CC_and_countablyClosed_preserves_alephNat M₀ pos1 hClosed₁ hcc₁ hG₁ 3
-  have h3ToPow1₁ : HasInjectionIn M₁.carrier (aleph3In M₁.carrier)
-      (TransitiveModel.powersetIn M₁.carrier (aleph1In M₁.carrier)) :=
-    h3Eq₁.symm ▸ addOmega1Poset_adds_kappa_subsets M₀ aleph3In_mem hG₁
-  -- Step 2: Run the length-`ω₂` FS iteration of `M(U_α) × 𝔻_α` over `M₁`!
-  obtain ⟨eStems, heM, heSurj, he0⟩ := b3_exists_eStems (M := M₁.carrier)
-  obtain ⟨book, hBookM, hBookFunc, hBookAll⟩ := b3_exists_book7b M₁ hCH₁ heM heSurj he0
-  let hω2Ins : aleph2In M₁.carrier ∈ insert (aleph2In M₁.carrier) (aleph2In M₁.carrier) :=
-    ZFSet.mem_insert _ _
-  let P₂ := fsIterPoset M₁.carrier book hBookM hBookFunc (aleph2In M₁.carrier) hω2Ins
-  have hCCC₂ : HasCCC M₁.carrier P₂ :=
-    fsIter_hasCCC M₁ hBookM hBookFunc (aleph2In M₁.carrier) hω2Ins
-  obtain ⟨G₂, hG₂, _⟩ := exists_generic M₁ P₂ P₂.one_mem_P
-  let M₂ := M₁.extend P₂ hG₂
-  have : TransitiveModel M₂.carrier := M₂.model
-  have hSub12 : M₁.carrier ⊆ M₂.carrier := subset_genericExtension P₂ hG₂.one_mem
-  have h1Eq : aleph1In M₂.carrier = aleph1In M₁.carrier := ccc_aleph1In_eq M₁ P₂ hCCC₂ hG₂
-  have h2Eq : aleph2In M₂.carrier = aleph2In M₁.carrier := ccc_aleph2In_eq M₁ P₂ hCCC₂ hG₂
-  have h3Eq : aleph3In M₂.carrier = aleph3In M₁.carrier := ccc_alephNatIn_eq M₁ P₂ hCCC₂ hG₂ 3
-  -- (1) `ST` preserved by Kunen VII Ex. H10!
-  have hST : ExistsBinarySouslinTreeIn M₂.carrier :=
-    ⟨S₀, hSub12 hS₁M, fsIter_sigmaCentred_preserves_binarySouslinTree M₁ hBookM hBookFunc
-      (fun β hβ2 hGood Gβ hGβ =>
-        (b3_fsIter_isSigmaCentred_iff M₁ hBookM hBookFunc (ZFSet.mem_insert_of_mem _ hβ2)
-          (apply_mem_codomain hBookFunc hβ2) hGood.1).mp (hBookAll β hβ2).2.2.1 Gβ hGβ)
-      hω2Ins hG₂ hS₁M hS₁⟩
-  have hNotS1 : ¬ SplittingNumberEqAleph1In M₂.carrier :=
-    b3_book7b_not_splittingNumberEqAleph1In M₁ hBookM hBookFunc heM heSurj.1
-      (fun α hα2 => ⟨(hBookAll α hα2).1, (hBookAll α hα2).2.2.2⟩) hG₂
-  have hNotB1 : ¬ BoundingNumberEqAleph1In M₂.carrier :=
-    b3_book7b_not_boundingNumberEqAleph1In M₁ hBookM hBookFunc heM heSurj.1
-      (fun α hα2 => ⟨(hBookAll α hα2).1, (hBookAll α hα2).2.2.2⟩) hG₂
-  -- (4) `¬ CH` and (5) `𝔠 = ℵ₂`!
-  have hNotCH : ¬ CHIn M₂.carrier := fun hCH => hNotB1 (chIn_implies_boundingNumberEqAleph1In hCH)
-  have hPowWLe2 : HasInjectionIn M₂.carrier
-      (TransitiveModel.powersetIn M₂.carrier ZFSet.omega) (aleph2In M₂.carrier) :=
-    h2Eq.symm ▸ b3_ch_ccc_powerset_omega_bound M₁ P₂ hCCC₂ aleph2In_mem
-      (omega_subset_alephNatIn 2) (b2_hasInjectionIn_funsIn_omega_aleph2_of_ch hCH₁)
-      hasInjectionIn_fsDomain_aleph2 hG₂
-  have hC2 : ContinuumEqAleph2In M₂.carrier :=
-    ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn
-      (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph1In_mem hNotCH, hPowWLe2⟩
-  -- (6) `¬ (2^{ℵ₁} = 𝔠)` (`ℵ₃ ↪ 𝒫(ω₁)` preserved from `M₁`, while `𝒫(ω) ↪ ℵ₂`)!
-  have hNotPow1 : ¬ PowerAleph1EqContinuumIn M₂.carrier := by
-    intro hEq1
-    obtain ⟨e3, he3M, he3Inj⟩ := h3ToPow1₁
-    have h3ToPow1₂ : HasInjectionIn M₂.carrier (aleph3In M₂.carrier)
-        (TransitiveModel.powersetIn M₂.carrier (aleph1In M₂.carrier)) := by
-      rw [h3Eq, h1Eq]
-      exact hasInjectionIn_trans (hSub12 aleph3In_mem) (hSub12
-        (TransitiveModel.powersetIn_mem aleph1In_mem))
-        (TransitiveModel.powersetIn_mem (hSub12 aleph1In_mem)) ⟨e3, hSub12 he3M, he3Inj⟩
-        (hasInjectionIn_of_subset (hSub12 (TransitiveModel.powersetIn_mem aleph1In_mem)) fun X hX =>
-          by
-          obtain ⟨hXM,
-            hXSub⟩ := (TransitiveModel.mem_powersetIn (M := M₁.carrier) aleph1In_mem).mp hX
-          exact (TransitiveModel.mem_powersetIn (M :=
-            M₂.carrier) (hSub12 aleph1In_mem)).mpr ⟨hSub12 hXM, hXSub⟩)
-    have h3To2 : HasInjectionIn M₂.carrier (aleph3In M₂.carrier) (aleph2In M₂.carrier) :=
-      hasInjectionIn_trans aleph3In_mem
-        (TransitiveModel.powersetIn_mem aleph1In_mem) aleph2In_mem h3ToPow1₂
-        (hasInjectionIn_trans (TransitiveModel.powersetIn_mem aleph1In_mem)
-          (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph2In_mem hEq1 hPowWLe2)
-    exact (isCardinalIn_alephNatIn (M := M₂.carrier) 3).2 (aleph2In M₂.carrier)
-      (alephNatIn_mem_succ 2) h3To2
-  exact ⟨M₂, hST, hNotS1, hNotB1, hC2, hNotPow1, book7b_exists_predicts M₁ hBookM hBookFunc heM
-    heSurj (fun α hα2 ↦ ⟨(hBookAll α hα2).1, (hBookAll α hα2).2.2.2⟩) hG₂⟩
-
-/-- Random reals over a model of `ℵ₁ < 𝔟` in which Borel's conjecture fails, with `2^ℵ₁ > 𝔠`. -/
-theorem exists_ctm_random_over_large_bounding_large_power_not_borelIn :
-    ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
-      ¬ DominatingNumberEqAleph1In N.carrier ∧ ¬ PowerAleph1EqContinuumIn N.carrier ∧
-      ¬ BorelIn N.carrier := by
-  obtain ⟨M, hS, -, hb, hc, hp, hX⟩ := exists_ctm_model7b_predicts.{u}
-  obtain ⟨N, hN, hBN, hbN, hdN, hpN⟩ := exists_random_extension_not_borelIn M hc.2 hS
-    (BorelIn.not_borelIn_of_exists_predicts hX)
-  exact ⟨N, hN, fun h ↦ hb (hbN.mp h),
-    fun h ↦ hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In (hdN.mp h)),
-    fun h ↦ hp ((power_iff_of_continuum hc).mp (hpN.mp h)), hBN⟩
+  obtain ⟨M, book, e, hb, hbf, G, hG, he, hes, hgood, hST, hs, hB, hc, hp, -⟩ :=
+    exists_ctm_model7b_iteration.{u}
+  exact ⟨_, hST, hs, hB, hc, hp, book7b_exists_predicts M hb hbf he hes hgood hG⟩
 
 end TopologyByExample.Forcing
