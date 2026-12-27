@@ -64,6 +64,14 @@
   pages: 123–133
   doi: 10.4064/fm-29-1-123-135
 
+- id: li-2026-para-lindelof-dowker
+  kind: reference
+  authors: [Zhongshu Li]
+  title: "A Submetrizable Para-Lindelöf Dowker Space"
+  year: 2026
+  publisher: preprint, version 1, 27 December 2026
+  url: https://hexagonmath.org/abs/2612.09250v1
+
 - id: lipham-2016-dissertation
   kind: reference
   authors: [David Sumner Lipham]
