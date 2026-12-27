@@ -67,11 +67,14 @@ give the declarations and credit. The links below go to the arguments.
   nullhomotopic self-map would lift in the circle coordinate and
   therefore [cannot be onto](../../content/theorems/spoked-circle-lift-obstruction.md).
   Both proposed sufficient conditions for $g$-contractibility fail.
+  A negative answer to 2464 was published by Krzemińska and Prajs
+  (Topology Appl. 91 (1999), 151–158).
 * **3336, no.** In the [folded fan](../../lean/TopologyByExample/OpenProblems/Resolved/DisjointShore.lean) each of two
   disjoint closed levels can be avoided by subcontinua approximating
   the whole space. Every continuum meeting a suitable bottom and
   top region crosses at least one level. The union fails the shore
-  condition.
+  condition. A negative answer was published by Bobok, Marciňa, Pyrih
+  and Vejnar (Topology Appl. 161 (2014), 206–214).
 * **4444, no.** [Pseudo-instability fails to be local](../../lean/TopologyByExample/OpenProblems/Resolved/PseudoInstabilityLocality.lean).
   Two contractible metric continua agree near the designated point.
   A [family parametrised by a pseudo-arc](../../content/theorems/pseudo-instability-not-local.md)

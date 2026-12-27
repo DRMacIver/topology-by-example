@@ -72960,7 +72960,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 64, p. 377",
       "axioms_or_forcing_note": "ZFC open problem; related to Houston P65 (solved negatively by Prajs 1989).",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by I. Krzemińska and J. R. Prajs, 'A non-g-contractible uniformly path connected continuum', Topology and its Applications 91 (1999), no. 2, 151-158, DOI 10.1016/S0166-8641(97)00194-6; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Negative in ZFC. Answered by I. Krzemińska and J. R. Prajs, 'A non-g-contractible uniformly path connected continuum', Topology and its Applications 91 (1999), no. 2, 151-158, DOI 10.1016/S0166-8641(97)00194-6, whose abstract reports a uniformly path connected plane continuum with no null-homotopic self-surjection (abstract read, full text not read). Since resolved here, with a Lean proof of its negation; see the solutions list.",
       "rank": 2464,
       "id": "TBE-OP-2464"
     },
@@ -97475,7 +97475,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 51, p. 334",
       "axioms_or_forcing_note": "ZFC (proved by Illanes for pairwise disjoint shore subcontinua)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Bobok, R. Marciňa, P. Pyrih, B. Vejnar, Union of shore sets in a dendroid, Topology Appl. 161 (2014) 206-214, DOI 10.1016/j.topol.2013.10.020 (PII S0166864113004069); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here. Page number corrected 2026-12-18 from p. 332 to p. 334 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
+      "status_notes": "Negative in ZFC. Answered by J. Bobok, R. Marciňa, P. Pyrih, B. Vejnar, Union of shore sets in a dendroid, Topology Appl. 161 (2014) 206-214, DOI 10.1016/j.topol.2013.10.020 (PII S0166864113004069), whose abstract reports a planar dendroid with two disjoint closed shore sets whose union is not a shore set (known from summaries of the abstract, full text not read). Since resolved here, with a Lean proof of its negation; see the solutions list. Page number corrected 2026-12-18 from p. 332 to p. 334 (reported in issue #46 from the printed page numbers of the volume; not re-checked here against the source).",
       "rank": 3336,
       "id": "TBE-OP-3336"
     },
@@ -116815,7 +116815,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 132, p. 179",
       "axioms_or_forcing_note": "ZFC (equivalently, every uniformly path-connected continuum is g-contractible)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every continuous image of the Cantor fan admits a null-homotopic self-surjection.",
+      "status_notes": "Negative in ZFC. Continuous images of the Cantor fan are the uniformly pathwise connected continua (W. Kuperberg, Uniformly pathwise connected continua, Studies in Topology, Academic Press, 1975, 315-324, as cited in later papers), so this is equivalent to TBE-OP-2464, answered negatively by I. Krzemińska and J. R. Prajs, Topology and its Applications 91 (1999), no. 2, 151-158. Since resolved here, with a Lean proof of its negation; see the solutions list.",
       "rank": 4025,
       "id": "TBE-OP-4031"
     },
