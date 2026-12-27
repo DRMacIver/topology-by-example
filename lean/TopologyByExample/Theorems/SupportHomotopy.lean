@@ -5,129 +5,117 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.InductiveDimension.Classes
-public import TopologyByExample.Spaces.FiniteSupportExtension
-public import TopologyByExample.Theorems.LocalHomotopy
-import all TopologyByExample.Theorems.LocalHomotopy
-import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SupportMotion
 import TopologyByExample.Theorems.SpecializationContractions
+import all TopologyByExample.Theorems.LocalHomotopy
 
 /-!
-# Homotopies in finite support extensions of zero-dimensional spaces
+# Contractions in finite support extensions
 
-In a finite chart, a clopen set disjoint from the indexing set separates
-its base points from all the vertices. For a zero-dimensional T₁ space
-this forces connected compact images in the extension to be finite. Thus
-all sphere maps contract. A homotopy on a compact subset of the original
-space must keep all but finitely many points fixed.
+In a finite support extension of a totally separated space, a map contracts precisely
+when every point has a neighbourhood with finite image. The extension is semilocally
+contractible precisely when the original space is discrete. The same criterion works
+for local contractibility and for contractibility.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
-public section
+public noncomputable section
 
-open Set Topology TopologicalSpace
-open scoped unitInterval
+open Set Filter TopologicalSpace Topology
 
 namespace TopologyByExample.FiniteSupportExtension
 
-variable {X : Type*} [TopologicalSpace X] [ZeroDimensionalSpace X] [T1Space X]
+open scoped unitInterval
 
-private theorem eq_base_of_preconnected {A : Finset X} {C : Set (FiniteSupportExtension X)}
-    (hC : IsPreconnected C) (hc : C ⊆ chart A) {x : X} (hx : x ∉ A) (hb : base x ∈ C) :
-    C ⊆ {base x} := by
-  classical
-  intro y hy
-  by_contra he
-  have hxy : x ∉ support y := by
-    cases y with
-    | base z =>
-      intro h
-      exact he (congrArg base (Finset.mem_singleton.mp h).symm)
-    | vertex F => exact fun h ↦ hx ((vertex_mem_chart.mp (hc hy)) h)
-  have hout : x ∈ ((A : Set X) ∪ (support y : Set X))ᶜ :=
-    fun h ↦ h.elim hx hxy
-  obtain ⟨U, hu, hxu, hsub⟩ := exists_isClopen_mem_of_isOpen
-    ((A.finite_toSet.union (support y).finite_toSet).isClosed.isOpen_compl) hout
-  let V := base '' U
-  let W := {z : FiniteSupportExtension X | (support z : Set X) ⊆ Uᶜ}
-  have hv : IsOpen V := isOpenEmbedding_base.isOpenMap _ hu.isOpen
-  have hw : IsOpen W := isOpen_support_subset hu.isClosed.isOpen_compl
-  have hcov : C ⊆ V ∪ W := by
-    rintro (z | F) hz
-    · by_cases hm : z ∈ U
-      · exact Or.inl (mem_image_of_mem base hm)
-      · exact Or.inr (show (support (base z) : Set X) ⊆ Uᶜ from by simpa using hm)
-    · exact Or.inr fun _ h hu ↦ hsub hu (Or.inl (vertex_mem_chart.mp (hc hz) h))
-  have hyw : y ∈ W := fun _ h hu ↦ hsub hu (Or.inr h)
-  obtain ⟨_, _, ⟨z, hz, rfl⟩, he⟩ :=
-    hC V W hv hw hcov ⟨_, hb, mem_image_of_mem base hxu⟩ ⟨_, hy, hyw⟩
-  exact he (Finset.mem_singleton_self z) hz
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Every compact preconnected subset of the extension is finite. -/
-theorem finite_of_compact_preconnected {K : Set (FiniteSupportExtension X)}
-    (hk : IsCompact K) (hc : IsPreconnected K) : K.Finite := by
-  obtain ⟨A, ha⟩ := exists_chart hk
-  by_cases h : ∃ x ∉ A, base x ∈ K
-  · obtain ⟨x, hx, hb⟩ := h
-    exact (finite_singleton _).subset (eq_base_of_preconnected hc ha hx hb)
-  refine ((A.finite_toSet.image base).union ((finite_vertices hk).image vertex)).subset ?_
+omit [TopologicalSpace X] in
+/-- The labels in any fixed finite set determine only finitely many points. -/
+theorem finite_of_support_subset (A : Finset X) :
+    {z : FiniteSupportExtension X | support z ⊆ A}.Finite := by
+  refine ((A.finite_toSet.image base).union
+    (A.powerset.finite_toSet.image vertex)).subset ?_
   rintro (x | F) hx
-  · exact Or.inl (mem_image_of_mem base (by_contra fun he ↦ h ⟨x, he, hx⟩))
-  · exact Or.inr (mem_image_of_mem vertex hx)
+  · exact Or.inl ⟨x, hx (Finset.mem_singleton_self x), rfl⟩
+  · exact Or.inr ⟨F, Finset.mem_powerset.mpr hx, rfl⟩
 
-/-- Every finite support extension of a zero-dimensional T₁ space is weakly contractible. -/
-theorem weakContractible : LocalHomotopy.WeakContractible (FiniteSupportExtension X) := by
+variable [TotallySeparatedSpace X]
+
+/-- A map is nullhomotopic if and only if it has finite image on some neighbourhood
+of each point. No compactness or separation hypothesis on the domain is needed. -/
+theorem nullhomotopic_iff_finite_near (f : C(Y, FiniteSupportExtension X)) :
+    f.Nullhomotopic ↔ ∀ y, ∃ S ∈ 𝓝 y, (f '' S).Finite := by
   classical
-  refine ⟨inferInstance, fun n f ↦ ?_⟩
-  have h : (range f).Finite := by
-    cases n with
-    | zero =>
-      have : Finite (EuclSphere 0) := Finite.of_injective _ euclSphereZeroHomeomorphBool.injective
-      exact finite_range f
-    | succ n =>
-      have := euclSphere_pathConnected n
-      exact finite_of_compact_preconnected (isCompact_range f.continuous)
-        (isPreconnected_range f.continuous)
-  let A := h.toFinset.biUnion support
-  refine ⟨vertex A, SpecializationContractions.homotopic_of_specializes fun t ↦
-    specializes_vertex fun x hx ↦ ?_⟩
-  exact Finset.mem_biUnion.mpr ⟨f t, h.mem_toFinset.mpr (mem_range_self t), hx⟩
+  constructor
+  · rintro ⟨w, h⟩ y
+    obtain ⟨A, ha⟩ := changes_of_homotopic h y
+    let S := {z : Y | f z ≠ w → support (f z) ⊆ A ∧ support w ⊆ A}
+    refine ⟨S, ha, ((finite_of_support_subset A).insert w).subset ?_⟩
+    rintro _ ⟨z, hz, rfl⟩
+    exact or_iff_not_imp_left.mpr fun hn ↦ (hz hn).1
+  · intro h
+    refine ⟨vertex ∅, (homotopic_iff _ _).mpr fun y ↦ ?_⟩
+    obtain ⟨S, hs, hf⟩ := h y
+    refine ⟨hf.toFinset.biUnion support, ?_⟩
+    filter_upwards [hs] with z hz _
+    exact ⟨fun x hx ↦ Finset.mem_biUnion.mpr
+      ⟨_, hf.mem_toFinset.mpr (mem_image_of_mem f hz), hx⟩, Finset.empty_subset _⟩
 
-/-- A homotopy of the inclusion of a neighbourhood to a constant would fix
-all but finitely many points of every compact part of its base trace. -/
-theorem discrete_of_semiContractible [LocallyCompactSpace X]
+/-- Semilocal contractibility forces the original points to be isolated. -/
+theorem discrete_of_semiContractible
     (h : LocalHomotopy.SemiContractible (FiniteSupportExtension X)) : DiscreteTopology X := by
-  classical
   apply discreteTopology_iff_isOpen_singleton.mpr
   intro x
-  obtain ⟨S, hs, p, ⟨H⟩⟩ := h (base x)
-  obtain ⟨K, hk, hks, hkc⟩ := LocallyCompactSpace.local_compact_nhds x _
-    (continuous_base.continuousAt.preimage_mem_nhds hs)
-  have : CompactSpace K := isCompact_iff_compactSpace.mp hkc
-  let e (z : K) : S := ⟨base z.val, hks z.property⟩
-  have he : Continuous e :=
-    (continuous_base.comp continuous_subtypeVal).subtype_mk (fun z ↦ hks z.property)
-  let F (z : I × K) := H (z.1, e z.2)
-  have hF : Continuous F :=
-    H.continuous.comp (continuous_fst.prodMk (he.comp continuous_snd))
-  obtain ⟨A, ha⟩ := exists_chart (isCompact_range hF)
-  apply isOpen_singleton_of_finite_mem_nhds x hk
-  refine (A.finite_toSet.union (support p).finite_toSet).subset ?_
-  intro y hy
-  by_cases hya : y ∈ A
-  · exact Or.inl hya
-  let z : K := ⟨y, hy⟩
-  let f (t : I) := F (t, z)
-  have hf : Continuous f := hF.comp (continuous_id.prodMk continuous_const)
-  have hc : range f ⊆ chart A := by
-    rintro _ ⟨t, rfl⟩
-    exact ha (mem_range_self (t, z))
-  have h0 : f 0 = base y := H.map_zero_left (e z)
-  have h1 : f 1 = p := H.map_one_left (e z)
-  have hp : p = base y := eq_base_of_preconnected (isPreconnected_range hf) hc hya
-    ⟨0, h0⟩ ⟨1, h1⟩
-  exact Or.inr (by simp [hp])
+  obtain ⟨S, hs, hn⟩ := h (base x)
+  let i : C(S, FiniteSupportExtension X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  obtain ⟨U, hu, hf⟩ := (nullhomotopic_iff_finite_near i).mp hn ⟨base x, mem_of_mem_nhds hs⟩
+  have hm : i '' U ∈ 𝓝 (base x) := by
+    have hm : Subtype.val '' U ∈ map Subtype.val (𝓝 (⟨base x, mem_of_mem_nhds hs⟩ : S)) :=
+      image_mem_map hu
+    rw [map_nhds_subtypeVal, nhdsWithin_eq_nhds.mpr hs] at hm
+    exact hm
+  exact isOpen_singleton_of_finite_mem_nhds x
+    (continuous_base.continuousAt.preimage_mem_nhds hm)
+    (hf.preimage isOpenEmbedding_base.injective.injOn)
+
+omit [TotallySeparatedSpace X] in
+/-- On a discrete base, each point has a smallest open neighbourhood with an extremum. -/
+theorem localContractible_of_discrete [DiscreteTopology X] :
+    LocalHomotopy.LocalContractible (FiniteSupportExtension X) := by
+  rintro (x | A) U hU
+  · have ho := isOpenEmbedding_base.isOpenMap {x} (isOpen_discrete _)
+    rw [image_singleton] at ho
+    refine ⟨_, ho.mem_nhds (mem_singleton _), ho,
+      singleton_subset_iff.mpr (mem_of_mem_nhds hU), ?_⟩
+    infer_instance
+  · let V := {z : FiniteSupportExtension X | support z ⊆ A}
+    have ho : IsOpen V := isOpen_iff.mpr ⟨isOpen_discrete _,
+      fun _ h _ ha ↦ Finset.Subset.trans ha h⟩
+    have hv : vertex A ∈ V := Finset.Subset.refl _
+    refine ⟨V, ho.mem_nhds hv, ho, fun z hz ↦
+      (specializes_vertex hz).pure_le_nhds hU, ?_⟩
+    exact SpecializationContractions.contractible_of_extremum ⟨vertex A, hv⟩
+      (.inl fun z ↦ (subtype_specializes_iff ..).mpr (specializes_vertex z.property))
+
+/-- The extension is locally contractible precisely for discrete bases. -/
+theorem localContractible_iff :
+    LocalHomotopy.LocalContractible (FiniteSupportExtension X) ↔ DiscreteTopology X :=
+  ⟨fun h ↦ discrete_of_semiContractible (LocalHomotopy.semi_of_weak
+    (LocalHomotopy.weak_of_local h)), fun _ ↦ localContractible_of_discrete⟩
+
+/-- The extension is contractible precisely for discrete bases. -/
+theorem contractible_iff : ContractibleSpace (FiniteSupportExtension X) ↔ DiscreteTopology X := by
+  refine ⟨fun _ ↦ discrete_of_semiContractible (LocalHomotopy.semi_of_weak
+    LocalHomotopy.weak_of_contractible), fun hd ↦ ?_⟩
+  apply (contractible_iff_id_nullhomotopic _).mpr
+  apply (nullhomotopic_iff_finite_near _).mpr
+  rintro (x | A)
+  · have ho := isOpenEmbedding_base.isOpenMap {x} (isOpen_discrete _)
+    rw [image_singleton] at ho
+    exact ⟨_, ho.mem_nhds (mem_singleton _), (finite_singleton _).image _⟩
+  · have ho := isOpen_support_subset (isOpen_discrete (A : Set X))
+    exact ⟨_, ho.mem_nhds (show (support (vertex A) : Set X) ⊆ A from Subset.rfl),
+      (finite_of_support_subset A).image _⟩
 
 end TopologyByExample.FiniteSupportExtension

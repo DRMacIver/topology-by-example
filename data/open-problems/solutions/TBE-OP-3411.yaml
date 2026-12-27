@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3411
+resolution: proved
+points: 60
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op3411
+notes: >-
+  Split the graph of coherent finite-to-one functions on countable ordinals
+  into left and right copies of the vertex set. Its points have three colours,
+  with disjoint open expansions within each colour. A stationary set of
+  indices in an injective list therefore has a stationary separated subfamily.
+  The union of the vertex sets is closed discrete of cardinality ℵ₁. A
+  disjoint expansion would give constant thresholds on uncountably many
+  vertices on each side, contradicted by a sufficiently high edge across them.

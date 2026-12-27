@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowMain
-public import TopologyByExample.OpenProblems.Resolved.BlowRational
-public import TopologyByExample.OpenProblems.Resolved.BlowPi
+public import TopologyByExample.Spaces.BlowUp.BlowMain
+public import TopologyByExample.Spaces.BlowUp.BlowRational
+public import TopologyByExample.Spaces.BlowUp.BlowPi
 public import TopologyByExample.Spaces.CWTubeGroups
 public import TopologyByExample.Spaces.CWTubeTorsion
 public import TopologyByExample.Theorems.LeafBundle024
@@ -35,6 +35,8 @@ public section
 open Set Topology Metric TopologyByExample.McCord TopologyByExample.CWTube
 
 namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+
+open TopologyByExample.BlowUp
 
 /-- Torsion of a rationally acyclic face complex survives in the blow-up. -/
 theorem second_vanish {V : Type} [Fintype V] (K : Complex V) (hg : Ghosts K 4) {m : ℕ}

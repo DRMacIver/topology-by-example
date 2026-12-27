@@ -38,3 +38,21 @@ admit nonconstant paths, all their
 [positive homotopy groups vanish](../theorems/cofinite-positive-homotopy-groups.md).
 In particular every loop contracts in the whole space, so these spaces
 answer neither question affirmatively.
+
+## Restrictions on an example
+
+An affirmative answer to the first question would also answer the
+second, since [semilocal simple connectedness gives finite generation](../theorems/toronto-semilocally-simply-connected-implies-finitely-generated-fundamental-group.md)
+in Toronto spaces. Either example must have cardinality strictly above
+the [compact partition number](../theorems/compact-partition-number.md).
+Up to and including that cardinal, both
+[semilocal simple connectedness](../theorems/toronto-compact-partition-semilocal.md)
+and [finite generation](../theorems/toronto-compact-partition-fundamental.md)
+hold.
+
+Such an example would be [path connected](../theorems/infinite-toronto-not-totally-path-disconnected-implies-path-connected.md)
+and [T₁](../theorems/infinite-toronto-not-t1-implies-contractible.md).
+Every continuous image in it of a compact second countable space would
+have smaller cardinality than the whole space. Indeed, a
+[full-sized image](../theorems/toronto-full-compact-image-contraction.md)
+would make the space contractible and every loop would contract.

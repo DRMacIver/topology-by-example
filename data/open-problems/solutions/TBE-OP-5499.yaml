@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5499
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_homogeneous_contractible_curve_off_line
+points: 180
+notes: >-
+  Every nondegenerate contractible homogeneous second-countable Hausdorff
+  Baire space containing no circle is homeomorphic to the line. Arcs vary
+  lower semicontinuously in both endpoints. At each point all limiting
+  directions lie along one arc, so successive limiting directions cannot
+  reverse. This gives local path connectedness and a cut point. The
+  dimension bound excludes circles and the singleton embeds as well.

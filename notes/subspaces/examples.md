@@ -216,6 +216,24 @@ failure of normality. In particular this construction falls short of a
 Dowker subspace. No inference from a countable union of point-finite
 families to a point-finite refinement is used.
 
+There is also a [proof for every uncountable discrete alphabet](../../lean/TopologyByExample/Theorems/Subspaces/FullTails.lean).
+Both failures persist in any subspace omitting the constant infinity
+sequence and containing all sequences with a finite initial string of
+infinities followed entirely by letters. For the covering assertion,
+intersect the first $n+1$ ambient open expansions and test the result at
+each tail constant from position $n$ on. For each possible constant $a$,
+finitely many forbidden letters $L_n(a)$ suffice on the first $n$
+coordinates. Restrict to uncountably many $a$ giving the same finite size
+and take a largest set $R_n$ included in uncountably many of these lists.
+Among lists containing $R_n$, each additional letter occurs for only
+countably many choices of $a$. Discard the countable union of the $R_n$
+from the alphabet. Any finite word on the remaining letters now extends
+into any prescribed expansion, by taking $n$ large and choosing an allowed
+constant tail. The expansions are dense open on the power of the remaining
+discrete alphabet, so Baire's theorem gives a point in all of them.
+The [separate normality argument](dowker.md#tails-in-a-countable-power)
+uses only finite prefixes.
+
 ## Stonean ambient spaces
 
 **Dowker subspaces.** Dow and van Mill, [An extremally disconnected Dowker

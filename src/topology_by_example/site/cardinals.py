@@ -34,11 +34,21 @@ class CardinalTables:
                                     "novak-cofinite-extension-square", "countable-power-novak-cofinite-extension")},
     }
     functions = cf.FUNCTIONS
+    domain_labels = {
+        **cf.DOMAIN_LABELS,
+        "functionally-hausdorff": "functional Hausdorffness",
+        "urysohn": "the Urysohn axiom",
+    }
+    unfloored_functions = cf.UNFLOORED
     symbols = cf.SYMBOLS
     orders = cf.ORDERS
     namespace = cf.NS
     keys = (*cf.FUNCTIONS, *(k for k in cf.CONSTANTS if k not in cf.SMALL))
-    conditional = tuple(rule for rule in cf.RULES if rule.theorem.startswith("Standard."))
+    conditional = tuple(
+        rule for rule in cf.RULES
+        if rule.guards and not rule.needs and (rule.left, rule.right, *rule.guards) not in cf.ORDERS
+        and rule.left in cf.FUNCTIONS and rule.right in cf.FUNCTIONS
+    )
 
     def __init__(self, content, published):
         self.ledger = Ledger(content.root.parent)
@@ -123,13 +133,12 @@ class CardinalTables:
                     bset = {k for k in cf.FUNCTIONS if cmp("aleph1", k) in le_eq and cmp(k, "c") in le_eq}
                     ohit = order_between_cache[oid] = (p.order, bset)
                 between = ohit[1]
-            has_not_t1 = "~t1" in facts
             pid_p = id(p)
             phit = prof_summary_cache.get(pid_p)
             if phit is None or phit[0] is not p:
                 exact_keys: list[str] = []
                 all_props_s: set[str] = set()
-                has_domain = False
+                domains: set[str] = set()
                 entries: list[tuple[str, bool, str | None, frozenset[str], frozenset[str]]] = []
                 for key, v in p.values.items():
                     vid = id(v)
@@ -147,28 +156,26 @@ class CardinalTables:
                         exact_keys.append(key)
                     dom = bool(v.domain)
                     if dom:
-                        has_domain = True
+                        domains.add(cf.DOMAINS[key])
                     all_props_s.update(props)
                     entries.append((key, dom, exact, props, results))
                 all_props_f = frozenset(all_props_s)
-                all_props_t1 = (all_props_f | {"t1"}) if has_domain else all_props_f
-                phit = prof_summary_cache[pid_p] = (p, tuple(exact_keys), all_props_f, all_props_t1, tuple(entries))
-            _, exact_keys_t, all_props_f, all_props_t1, entries_t = phit
+                phit = prof_summary_cache[pid_p] = (p, tuple(exact_keys), all_props_f, frozenset(domains), tuple(entries))
+            _, exact_keys_t, all_props_f, domains_t, entries_t = phit
             for key in exact_keys_t:
                 counts[key] += 1
-            used_props = all_props_t1 if has_not_t1 else all_props_f
-            if used_props:
-                used_update((sid, pid) for pid in used_props)
+            if all_props_f:
+                used_update((sid, pid) for pid in all_props_f)
+            used_update((sid, pid) for pid in domains_t if "~" + pid in facts)
             if between is not None:
                 for key, dom, exact, _, _ in entries_t:
                     if not dom and exact not in aleph1_c and key in between:
                         ch_add((sid, key))
             if only or names:
                 for key, dom, _, props, results in entries_t:
-                    if dom and has_not_t1 and "t1" not in props:
-                        if (only and ("t1" in only or not props.isdisjoint(only))) or (names and not names.isdisjoint(results)):
-                            witness_add((sid, key))
-                    elif (only and not props.isdisjoint(only)) or (names and not names.isdisjoint(results)):
+                    if dom and "~" + cf.DOMAINS[key] in facts:
+                        props = props | {cf.DOMAINS[key]}
+                    if (only and not props.isdisjoint(only)) or (names and not names.isdisjoint(results)):
                         witness_add((sid, key))
 
     def comparisons(self, sid: str) -> str:

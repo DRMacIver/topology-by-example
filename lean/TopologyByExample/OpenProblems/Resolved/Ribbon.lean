@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Definitions
 public import Mathlib.Topology.UnitInterval
 import TopologyByExample.OpenProblems.Resolved.Basic
-import TopologyByExample.OpenProblems.Resolved.CrookedCover
+import TopologyByExample.Theorems.CrookedCover
 import TopologyByExample.OpenProblems.Resolved.Krasinkiewicz
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.Consolidated.Deep

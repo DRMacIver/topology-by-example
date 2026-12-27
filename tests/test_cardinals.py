@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from topology_by_example.cardinals import BRIDGES, NS, RELATIONAL_CARDINAL_LAWS, deduce, read_computations
+from topology_by_example.cardinals import BRIDGES, FUNCTIONS, NS, RELATIONAL_CARDINAL_LAWS, deduce, read_computations
 from topology_by_example.content import Content
 
 LEAN = Path(__file__).resolve().parents[1] / "lean"
@@ -12,7 +12,7 @@ LEAN = Path(__file__).resolve().parents[1] / "lean"
 
 def test_finite_sizes_are_not_floored():
     p = deduce(frozenset({"~subsingleton", "~at-least-three-points", "second-countable", "~t1"}))
-    assert len(p.values) == 15
+    assert p.values.keys() == FUNCTIONS.keys()
     assert p.values["size"].exact == "2"
     assert set(p.values["size"].proof.facts) == {"~subsingleton", "~at-least-three-points"}
     assert p.values["weight"].exact == "aleph0"
@@ -25,6 +25,126 @@ def test_finite_sizes_are_not_floored():
 def test_only_infinite_when_just_countable_and_not_finite():
     assert deduce(frozenset({"countable"})).values["size"].exact is None
     assert deduce(frozenset({"countable", "~finite"})).values["size"].exact == "aleph0"
+
+
+def test_counting_open_families():
+    topology = deduce(frozenset({"countably-many-open-sets"}))
+    assert topology.order.binary("second-countable")
+    assert topology.order.binary("countably-many-regular-open-sets")
+    assert topology.order.binary("countably-many-clopen-sets")
+    assert topology.order.binary("countable") is None
+    assert deduce(frozenset({"countably-many-open-sets", "t0"})).order.binary("countable")
+    clopens = deduce(frozenset({"zero-dimensional", "countably-many-clopen-sets"}))
+    assert clopens.order.binary("second-countable")
+    assert clopens.order.binary("countably-many-open-sets") is None
+    compact = deduce(frozenset({"compact", "countable-k-network"}))
+    assert compact.order.binary("countably-many-clopen-sets")
+    assert compact.order.binary("countably-many-regular-open-sets") is None
+    assert deduce(frozenset({"countable-k-network", "noetherian"})).order.binary("countably-many-open-sets")
+
+
+def test_open_set_counts_on_chains():
+    base = frozenset({"hereditarily-connected", "countable"})
+    assert deduce(base).values["openSetCount"].exact is None
+    assert deduce(base | {"quasi-sober"}).values["openSetCount"].exact == "aleph0"
+    chain = base | {"alexandrov", "t0"}
+    assert deduce(chain).values["openSetCount"].exact is None
+    assert deduce(chain | {"fixed-point-property"}).values["openSetCount"].exact == "aleph0"
+    assert deduce(chain | {"~scott"}).values["openSetCount"].exact is None
+    assert deduce(chain | {"homogeneous", "~scott"}).values["openSetCount"].exact == "c"
+
+
+def test_star_degree_bounds_and_guards():
+    p = deduce(frozenset({"t1", "countable-extent"}))
+    assert p.order.binary("strongly-star-lindelof") is True
+    assert p.order.binary("star-lindelof") is True
+    assert p.order.binary("lindelof") is None
+    assert deduce(frozenset({"countable-extent"})).order.binary("strongly-star-lindelof") is None
+    p = deduce(frozenset({"collectionwise-hausdorff", "strongly-star-lindelof"}))
+    assert p.order.binary("countable-extent") is True
+    p = deduce(frozenset({"star-lindelof", "fully-t4"}))
+    assert p.order.binary("lindelof") is True
+    assert deduce(frozenset({"weakly-lindelof"})).order.binary("star-lindelof") is True
+
+
+def test_multiplicity_bounds():
+    for basis, small in (
+        ("point-countable-base", "separable"),
+        ("sigma-disjoint-base", "countable-chain-condition"),
+        ("sigma-locally-countable-base", "weakly-lindelof"),
+    ):
+        assert deduce(frozenset({basis, small})).order.binary("second-countable") is True
+        assert deduce(frozenset({basis})).order.binary("second-countable") is None
+
+
+def test_nodec_covering_degrees():
+    p = deduce(frozenset({"weakly-lindelof", "countable-extent", "nodec"}))
+    assert p.order.binary("lindelof")
+    assert p.order.compare("hereditaryLindelof", "spread") == "="
+    assert deduce(frozenset({"countable-spread", "nodec"})).order.binary("hereditarily-lindelof")
+    assert deduce(frozenset({"weakly-lindelof", "countable-extent"})).order.binary("lindelof") is None
+
+
+def test_isolated_points_and_nodec_bounds():
+    inputs = {"dense-isolated-points", "countable-chain-condition", "countable-tightness"}
+    p = deduce(frozenset(inputs))
+    assert p.order.binary("countable-pi-weight")
+    assert p.order.binary("countable-pi-character")
+    inputs = {"nodec", "countable-extent", "countable-chain-condition"}
+    assert deduce(frozenset(inputs)).order.binary("countable-spread")
+    for missing in inputs:
+        assert deduce(frozenset(inputs - {missing})).order.binary("countable-spread") is None
+    inputs = {"t-d", "nodec", "countable-extent", "resolvable"}
+    assert deduce(frozenset(inputs)).order.binary("countable-spread")
+
+
+def test_crowded_nodec_bound_needs_a_negative_fact():
+    inputs = {"t0", "nodec", "countable-extent"}
+    assert deduce(frozenset(inputs)).order.binary("countable-spread") is None
+    for sign, result in [("~", True), ("", None)]:
+        p = deduce(frozenset(inputs | {sign + "has-isolated-point"}))
+        assert p.order.binary("countable-spread") is result
+    assert deduce(frozenset({"van-douwen-d-space", "countable-extent"})).order.binary("lindelof")
+
+
+def test_weak_and_almost_degrees_remain_distinct():
+    p = deduce(frozenset({"countable-chain-condition"}))
+    assert p.order.binary("weakly-lindelof")
+    assert p.order.binary("almost-lindelof") is None
+    assert p.order.binary("lindelof") is None
+    assert deduce(frozenset({"regular", "almost-lindelof"})).order.binary("lindelof")
+    assert deduce(frozenset({"paracompact", "weakly-lindelof"})).order.binary("lindelof")
+    assert deduce(frozenset({"weakly-lindelof", "sigma-locally-finite-base"})).order.binary("second-countable")
+    assert deduce(frozenset({"lindelof", "sigma-locally-finite-k-network"})).order.binary("countable-k-network")
+    assert not deduce(frozenset({"regular", "~lindelof"})).order.binary("almost-lindelof")
+
+
+def test_cover_and_network_bounds_keep_their_hypotheses():
+    p = deduce(frozenset({"sigma-compact"}))
+    assert p.order.binary("omega-lindelof") is True
+    assert p.order.binary("hemicompact") is None
+    assert p.order.binary("k-lindelof") is None
+    p = deduce(frozenset({"weakly-locally-compact", "lindelof"}))
+    assert p.order.binary("hemicompact") is True
+    assert p.order.binary("k-lindelof") is True
+    assert set(p.values["compactCofinality"].proof.facts) == {"lindelof", "weakly-locally-compact"}
+    p = deduce(frozenset({"countable-k-network"}))
+    assert p.order.binary("countable-network") is True
+    assert p.order.binary("k-lindelof") is True
+    assert p.order.binary("second-countable") is None
+    assert deduce(frozenset({"countable-k-network", "locally-compact"})).order.binary("second-countable")
+
+
+def test_compact_cover_negative_bridge_and_unbounded_cardinals():
+    p = deduce(frozenset({"~countable", "anticompact"}))
+    assert p.order.binary("sigma-compact") is False
+    assert p.order.binary("hemicompact") is False
+    assert p.order.compare("compactCofinality", "compactCoveringNumber") == "="
+    assert p.order.compare("omegaLindelofDegree", "kLindelofDegree") == "="
+    assert p.order.compare("networkWeight", "kNetworkWeight") == "="
+    assert p.order.binary("omega-lindelof") is None
+    with pytest.raises(ValueError, match="inconsistent cardinal bounds"):
+        deduce(frozenset({"~sigma-compact", "hemicompact"}))
 
 
 def test_two_sided_bounds_are_not_collapsed_by_ch():
@@ -67,6 +187,37 @@ def test_vacuous_and_contradictory_values_are_rejected():
     unknown = deduce(frozenset())
     assert unknown.values["pseudocharacter"].domain
     assert unknown.values["density"].label("density") == "Currently unknown"
+
+
+def test_separation_domains():
+    from topology_by_example.cardinals import Rule, deduce_reference
+
+    rule = Rule("weight", "2^max(aleph0,closedPseudocharacter)", "Test", needs=(("pseudocharacter", "c"),))
+    assert set(rule.required_properties) == {"t1", "t2"}
+    for infer in (deduce, deduce_reference):
+        with pytest.raises(ValueError, match="T₂"):
+            infer(frozenset({"t1"}), (("closedPseudocharacter", "=", "aleph0", "Example.psic"),))
+        with pytest.raises(ValueError, match="functionally Hausdorff"):
+            infer(frozenset({"t1", "t2", "urysohn"}), (("iWeight", "=", "aleph0", "Example.iw"),))
+        compact = infer(frozenset({"t1", "t2", "urysohn", "functionally-hausdorff",
+                                   "compact", "gdelta-diagonal"}))
+        for key in ("weight", "networkWeight", "iWeight", "regularDiagonalDegree", "diagonalDegree"):
+            assert compact.values[key].exact == "aleph0"
+        assert compact.order.binary("separable-compression")
+        p = infer(frozenset({"t1", "~t2", "first-countable"}))
+        assert p.values["pseudocharacter"].exact == "aleph0"
+        assert p.values["closedPseudocharacter"].domain == "Undefined outside T₂"
+        assert p.values["iWeight"].domain == "Functional Hausdorffness unknown"
+        assert infer(frozenset({"~functionally-hausdorff"})).values["iWeight"].domain == (
+            "Undefined outside functionally Hausdorff spaces")
+        assert p.order.binary("countable-closed-pseudocharacter") is None
+        q = infer(frozenset({"t1", "t2", "lindelof", "gdelta-points"}))
+        assert q.order.binary("countable-closed-pseudocharacter")
+        assert NS + "closedPseudocharacter_le_of_bounds" in q.values["closedPseudocharacter"].proof.results
+        assert "t2" in q.values["closedPseudocharacter"].proof.facts
+        a = infer(frozenset({"regular", "almost-hereditarily-lindelof"}))
+        assert a.values["hereditaryLindelof"].exact == "aleph0"
+        assert a.order.binary("countable-chain-condition")
 
 
 def test_bad_computation(tmp_path):

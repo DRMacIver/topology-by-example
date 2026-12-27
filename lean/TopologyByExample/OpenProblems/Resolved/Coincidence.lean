@@ -32,7 +32,7 @@ open Set Topology Filter unitInterval
 
 namespace TopologyByExample.OpenProblems.Resolved.Coincidences
 
-open Dendroids
+open _root_.TopologyByExample.OpenProblems.Resolved.Dendroids
 
 /-! ### Two paths without coincidences -/
 

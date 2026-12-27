@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4057
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevSelections.op4057
+notes: >-
+  Apply the selection theorem of TBE-OP-3087. This needs no C-space
+  assumption and covers collectionwise normal C-spaces even without
+  countable paracompactness.

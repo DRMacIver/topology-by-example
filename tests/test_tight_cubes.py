@@ -1,4 +1,4 @@
-"""The twelve 34-cubes with countable tightness, which no recorded property extends."""
+"""The twelve 34-cubes with countable tightness, which no formerly counted property extends."""
 
 import json
 from pathlib import Path
@@ -39,7 +39,7 @@ def test_the_cubes_are_full(real_content):
 
 
 @pytest.mark.integration
-def test_no_recorded_property_extends_the_cubes(real_content, certificate, combined):
+def test_no_historical_coordinate_extends_the_cubes(real_content, certificate, combined):
     assert maximal_cubes.check(real_content, certificate, maximal_cubes.tight_cubes()) == []
     assert maximal_cubes.check(real_content, combined, maximal_cubes.tight_cubes(weight=True)) == []
 

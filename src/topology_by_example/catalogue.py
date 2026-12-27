@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import re
 import subprocess
 from pathlib import Path
 import tempfile
@@ -403,7 +404,6 @@ def facts(c):
 
 
 def families(c):
-    import re
 
     for f in c.families.values():
         if not f.lean:
@@ -547,6 +547,11 @@ EXPRESSIONS = {
 
 
 def endpoint(key, subject="X"):
+    if key.startswith("2^"):
+        return ["apply", ["apply", "HPow.hPow", ["cardinal", "2"]], endpoint(key[2:], subject)]
+    if match := re.fullmatch(r"max\((\w+),(\w+)\)", key):
+        a, b = match.groups()
+        return ["apply", ["apply", "max", endpoint(a, subject)], endpoint(b, subject)]
     if key in cf.CONSTANTS:
         return ["cardinal", EXPRESSIONS.get(key, cf.CONSTANTS[key])]
     return ["apply", "Cardinal.mk" if key == "size" else cf.NS + key, subject]
@@ -559,16 +564,11 @@ def order(c):
             vs.append(["inst", "domain", c.properties[b.domain].lean])
         relation = [b.op, endpoint(b.left), endpoint(b.right)]
         yield claim(pid, vs, ["iff", relation, c.properties[pid].lean], b.proof)
-    for r in cf.RULES:
+    for r in (*cf.RULES, *cf.MAX_RULES, *cf.POWER_RULES):
         fixed = bool({r.left, r.right}.intersection(cf.FIXED))
         vs = spaces(level="Type" if fixed else "Type u")
-        if r.guard == "closed-discrete-continuum":
-            vs.append(["hyp", "h", c.properties[r.guard].lean])
-        else:
-            vs.extend(
-                ["inst", f"guard{i}", c.properties[g].lean]
-                for i, g in enumerate(r.guards)
-            )
+        vs.extend(premise(f"guard{i}", c.properties[g.removeprefix("~")].lean,
+                          value=not g.startswith("~")) for i, g in enumerate(r.guards))
         vs.extend(
             ["hyp", f"h{i}", ["≤", endpoint(a), endpoint(b)]]
             for i, (a, b) in enumerate(r.needs)

@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.BlowMain
-public import TopologyByExample.OpenProblems.Resolved.BlowTube
-public import TopologyByExample.OpenProblems.Resolved.BlowPi
+public import TopologyByExample.Spaces.BlowUp.BlowMain
+public import TopologyByExample.Spaces.BlowUp.BlowTube
+public import TopologyByExample.Spaces.BlowUp.BlowPi
 public import TopologyByExample.Spaces.CWTubePerfect
 public import TopologyByExample.Spaces.CWTubeGroups
 public import TopologyByExample.Theorems.LeafBundle024
@@ -34,6 +34,8 @@ public section
 open Set Topology Metric TopologyByExample.McCord TopologyByExample.CWTube
 
 namespace TopologyByExample.OpenProblems.Resolved.BlowUp
+
+open TopologyByExample.BlowUp
 
 /-- The blow-up around an acyclic complex which is not simply connected. -/
 theorem exists_blow (P : Type) [PartialOrder P] [Fintype P] [PathConnectedSpace (Realization P)]
