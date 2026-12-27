@@ -1,0 +1,24 @@
+problem_id: TBE-OP-4097
+resolution: disproved
+side: disproved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitPowers.op4097
+points: 60
+notes: >-
+  The cube of a nonmetrizable split Cantor compactum is compact
+  Hausdorff, separable and countable dense homogeneous in ZFC.
+  This answers Fitzpatrick and Zhou, Open Problems in Topology,
+  Chapter 15, Section 2, p. 254, negatively for the implication
+  from normal to hereditarily normal. Use the split compactum of
+  Hernández-Gutiérrez, Hrušák and van Mill, Fundamenta Mathematicae
+  226 (2014), Section 5, and extend the single-factor argument
+  from TBE-OP-0149. A back-and-forth construction using clopen
+  fan swaps and simultaneous control of the splitting coordinates
+  works on every countable power. If the cube were hereditarily
+  normal, Katětov's product theorem would make the square perfectly
+  normal. Its diagonal would be a G-delta, contradicting Šneider's
+  theorem.

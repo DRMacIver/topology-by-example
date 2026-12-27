@@ -486,6 +486,21 @@
   doi: 10.1016/j.topol.2025.109467
   url: https://arxiv.org/abs/2502.16764v1
 
+- id: hernandez-hrusak-van-mill-2014-lambda
+  kind: reference
+  authors: [Rodrigo Hernández-Gutiérrez, Michael Hrušák, Jan van Mill]
+  title: Countable dense homogeneity and λ-sets
+  year: 2014
+  journal: Fundamenta Mathematicae
+  volume: '226'
+  pages: '157–172'
+  doi: 10.4064/fm226-2-5
+  url: https://staff.fnwi.uva.nl/j.vanmill/papers/papers2014/CountableDenseLambda.pdf
+  notes: >-
+    Section 5 splits Cantor space along saturated λ′-sets. Theorems
+    5.5 and 5.7 give compact linearly ordered countable dense
+    homogeneous spaces and an example of weight aleph one in ZFC.
+
 - id: hernandez-gutierrez-2013-double-arrow
   kind: reference
   authors: [Rodrigo Hernández-Gutiérrez]
