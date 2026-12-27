@@ -701,14 +701,21 @@ def real_kb_engine(real_content, _bg_kb_reference_check) -> QueryEngine:
 
 
 @pytest.mark.integration
-def test_proximal_subspace_of_countable_extent(real_kb_engine: QueryEngine) -> None:
+@pytest.mark.parametrize(
+    ("conditions", "theorem"),
+    [
+        ("proximal(x) & t1(y) & countable-extent(y)", "proximal_countableExtent"),
+        ("corson-compact(x) & scattered(x) & normal(y)", "scattered_corson"),
+        ("corson-compact(x) & scattered(y) & locally-compact(y) & normal(y)", "locallyCompact_scattered"),
+    ],
+)
+def test_dowker_subspace_obstructions(real_kb_engine: QueryEngine, conditions: str, theorem: str) -> None:
     result = real_kb_engine.run(
-        "forall(x, y, (proximal(x) & embeds(y, x) & t1(y) & countable-extent(y)) "
-        "-> countably-paracompact(y))",
+        f"forall(x, y, (embeds(y, x) & {conditions}) -> countably-paracompact(y))",
         sweep_axioms=False,
     )
     assert result["status"] == "yes"
-    assert "countablyParacompact_of_proximal_countableExtent" in result["proof"]["lean"]
+    assert f"countablyParacompact_of_{theorem}" in result["proof"]["lean"]
 
 
 @pytest.mark.integration

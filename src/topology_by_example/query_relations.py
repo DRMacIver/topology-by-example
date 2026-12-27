@@ -343,6 +343,13 @@ def _subspace_transfers():
     yield _embedding("proximal", "countably-paracompact", modules + "Proximal",
                      ns + "countablyParacompact_of_proximal_countableExtent hf hg1",
                      guards=(("source", "t1", True), ("source", "countable-extent", True)))
+    yield _embedding("corson-compact", "countably-paracompact", modules + "Scattered",
+                     ns + "countablyParacompact_of_scattered_corson hf",
+                     guards=(("target", "scattered", True), ("source", "normal", True)))
+    yield _embedding("corson-compact", "countably-paracompact", modules + "Scattered",
+                     ns + "countablyParacompact_of_locallyCompact_scattered hf",
+                     guards=(("source", "scattered", True), ("source", "locally-compact", True),
+                             ("source", "normal", True)))
     for premise, conclusion, module, term in (
         ("corson-compact", "meta-lindelof", "Compacta", "metaLindelof_of_corson hf"),
         ("corson-compact", "van-douwen-d-space", "CorsonKernel", "dSpace_of_corsonCompact hf"),
