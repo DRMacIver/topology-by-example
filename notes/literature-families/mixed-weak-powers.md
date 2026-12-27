@@ -22,6 +22,13 @@ The D-space argument for monotonically monolithic spaces works also
 at singular cardinals. The examples do not decide TBE-OP-3100 for
 general factors.
 
+Countable dimension and weak infinite dimension each reduce to a
+condition on the finite powers of the connected group. The finite
+powers also control the orbit counts for finite L. The real line
+and the group of bounded real sequences with pointwise convergence
+show why these results depend on the group. The three examples
+have continuum cardinality, so the aleph-one question is exactly CH.
+
 The proofs, example specializations, references and links received
 a separate review.
 

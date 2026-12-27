@@ -48,7 +48,7 @@ conditions:
 lean:
   binders: '(I G : Type) [Infinite I] [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [TopologicalSpace.MetrizableSpace G] [Nontrivial G] [PreconnectedSpace G] (L : Set I)'
   space: 'TopologyByExample.WeakProduct.Switch.Mixed G L'
-  module: TopologyByExample.Spaces.WeakProductExamples
+  module: TopologyByExample.Spaces.WeakMoreExamples
 forms:
   subject: 'a mixed weak power'
 references:
