@@ -173,13 +173,13 @@ private theorem exists_index (h : Data V θ N B A e Y E p t l D) (hEV : E ∈ V)
   have hone (m : ℕ) {j} (hj : j ∈ ZFSet.omega.{u}) : ∃ b₀ ∈ aleph1In V, ∀ b ∈ aleph1In V,
       b₀ = b ∨ b₀ ∈ b → ∃ i ∈ ZFSet.omega.{u}, ∃ z ∈ ZFSet.omega.{u},
         Good (Cnd V B A e Y) A B e E b p t l D (zfNat m) j i z := by
-    obtain ⟨q, hq, hqp, -, hqv⟩ := S.exists_fill h.cond (empty_mem V) htV m
+    obtain ⟨q, hq, hqp, -, hqv⟩ := S.coding.exists_fill h.cond (empty_mem V) htV m
     obtain ⟨i, hi, hji, a, ha, haq, hai⟩ := h.table q hq j hj
-    obtain ⟨r, hr, hra, -, hrl⟩ := S.exists_decide ha (empty_mem V) h.row (m := 0)
+    obtain ⟨r, hr, hra, -, hrl⟩ := S.coding.exists_decide ha (empty_mem V) h.row (m := 0)
       fun _ h ↦ (ZFSet.notMem_empty _ h).elim
     obtain ⟨b₀, hb₀, hb⟩ := (S.mem_iff.mp hr).2.2.2.2.1
     refine ⟨b₀, hb₀, fun b hb1 hbb ↦ ?_⟩
-    obtain ⟨z, hz⟩ := hfree (S.index_mono hb1 hbb (ev_iff.mp hb))
+    obtain ⟨z, hz⟩ := hfree (S.coding.index_mono hb1 hbb (ev_iff.mp hb))
     refine ⟨i, hi, _, zfNat_mem_omega z, r, hr, ⟨fun _ h ↦ hqp (haq (hra h)), fun k hk hkp ↦ ?_,
       ev_iff.mpr hrl, hji, a, ha, hra, hai⟩, hz⟩
     obtain ⟨h₁, h₂⟩ := hqv k hk (ZFSet.notMem_empty k) hkp
@@ -342,7 +342,7 @@ theorem exists_readings (h : Data V θ N B A e Y E p t l D) (hEV : E ∈ V)
       -- Put the values of `v` on `F`.
       obtain ⟨r₀, hr₀N, hr₀⟩ := hm.pick (h.closed.put [r, F, v] (.cons ⟨hrN, hr⟩ (.cons
         ⟨hfin hFn, hsub hF hFn⟩ (.cons ⟨hfin hvn, hsub hvV hvn⟩ .nil)))) (by
-          obtain ⟨r₀, h₀, h₁, h₂, h₃⟩ := S.exists_put hr hF hvV hFn hrF
+          obtain ⟨r₀, h₀, h₁, h₂, h₃⟩ := S.coding.exists_put hr hF hvV hFn hrF
           exact ⟨r₀, ZFSet.mem_sep.mpr ⟨h₀, h₁, h₂, h₃⟩⟩)
       obtain ⟨hr₀, hr₀r, hr₀f, hval⟩ := ZFSet.mem_sep.mp hr₀
       replace hr₀r : r₀ ⊆ r := hr₀r
@@ -354,12 +354,12 @@ theorem exists_readings (h : Data V θ N B A e Y E p t l D) (hEV : E ∈ V)
       -- Remove the values on `F`.
       obtain ⟨r₂, hr₂N, hr₂⟩ := hm.pick (h.closed.drop [r₁, F] (.cons ⟨hr₁N, hr₁⟩ (.cons
         ⟨hfin hFn, hsub hF hFn⟩ .nil))) (by
-          obtain ⟨r₂, h₀, h₁⟩ := S.exists_drop hr₁ hF
+          obtain ⟨r₂, h₀, h₁⟩ := S.coding.exists_drop hr₁ hF
           exact ⟨r₂, ZFSet.mem_sep.mpr ⟨h₀, h₁⟩⟩)
       obtain ⟨hr₂, hhas⟩ := ZFSet.mem_sep.mp hr₂
       replace hhas : ∀ k ∈ ZFSet.omega.{u}, ∀ b ∈ zfNat.{u} 2,
         Has e r₂ k b ↔ Has e r₁ k b ∧ k ∉ F := hhas
-      have hr₂r : r₂ ⊆ r := S.subset hr₂ hr fun k hk b hb hh ↦ (hhas k hk b hb).mpr
+      have hr₂r : r₂ ⊆ r := S.coding.subset hr₂ hr fun k hk b hb hh ↦ (hhas k hk b hb).mpr
         ⟨hh.mono fun _ h ↦ hr₀r (hr₁₀ h), fun hkF ↦ hrF k hkF b hb hh⟩
       have hr₂F : ∀ k ∈ F, Free e r₂ k := fun k hk b hb hh ↦ ((hhas k (hFω hk) b hb).mp hh).2 hk
       have hdef {k} (hk : k ∈ ZFSet.omega.{u}) (hkF : k ∉ F) (hf : ¬Free e r₁ k) :
@@ -370,17 +370,17 @@ theorem exists_readings (h : Data V θ N B A e Y E p t l D) (hEV : E ∈ V)
       refine ⟨r₂, hr₂N, hr₂, fun _ h ↦ hrp (hr₂r h), hr₂F, fun s hs hsr hsF v' hv' hvs ↦ ?_,
         fun _ ↦ ?_, fun k hkB hkr hkp ↦ ?_⟩
       · rcases hv' with rfl | hv'
-        · have hs₁ : s ⊆ r₁ := S.subset hs hr₁ fun k hk b hb hh ↦ by
+        · have hs₁ : s ⊆ r₁ := S.coding.subset hs hr₁ fun k hk b hb hh ↦ by
             by_cases hkF : k ∈ F
             · by_cases hkv : k ∈ v'
               · have h1 := ((hval k hkF).1 hkv).mono hr₁₀
                 rcases mem_zfNat_two_iff.mp hb with rfl | rfl
-                · exact (S.single hr₁ hk hh h1).elim
+                · exact (S.coding.single hr₁ hk hh h1).elim
                 · exact (hvs k hkF).mp hkv
               · have h0 := ((hval k hkF).2 hkv).mono hr₁₀
                 rcases mem_zfNat_two_iff.mp hb with rfl | rfl
                 · exact (not_free.mp (hsF k hkF)).resolve_right fun h ↦ hkv ((hvs k hkF).mpr h)
-                · exact (S.single hr₁ hk h0 hh).elim
+                · exact (S.coding.single hr₁ hk h0 hh).elim
             · exact ((hhas k hk b hb).mpr ⟨hh, hkF⟩).mono hsr
           obtain ⟨i, hi, a, ha, hai, hra⟩ := hr₁H
           exact ⟨i, hi, a, ha, hai, fun _ h ↦ hra (hs₁ h)⟩

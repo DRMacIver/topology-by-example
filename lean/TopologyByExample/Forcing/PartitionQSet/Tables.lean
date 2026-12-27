@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Extend
+public import TopologyByExample.Forcing.BoundedQSet.RowCoding
 public import TopologyByExample.Forcing.PartitionTight.Join
 import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.PartitionTight.Sets
@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.PartitionQSet
 
 open TransitiveModel PartitionTight BoundedQSet Encodable
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y C Ω P le T T' p r s b : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e C Ω P le T T' p r s b : ZFSet.{u}}
   {n n' c m : ℕ} {u v w w₀ : Node} {F F' : List ℕ}
 
 /-- A positive table below `p` which is closed under replacing the labels from level `n` on by
@@ -169,13 +169,13 @@ theorem setOf_subset (F : List ℕ) : ∃ m : ℕ, setOf.{u} F ⊆ zfNat m := by
 
 section Extend
 
-variable (S : Setting V B A e Y)
+variable {W : ZFSet.{u} → ZFSet.{u} → Prop} (S : RowCoding V B A e P W)
 
 include S
 
 /-- Conditions can be extended to be defined on a finite set. -/
-theorem exists_full (hr : r ∈ Cnd V B A e Y) (F : List ℕ) :
-    ∃ s ∈ Cnd V B A e Y, s ⊆ r ∧ Full e s F := by
+theorem exists_full (hr : r ∈ P) (F : List ℕ) :
+    ∃ s ∈ P, s ⊆ r ∧ Full e s F := by
   obtain ⟨m, hm⟩ := setOf_subset F
   obtain ⟨q, hq, hqr, -, h⟩ := S.exists_fill hr (empty_mem V) (empty_mem V) m
   refine ⟨q, hq, hqr, fun k hk hf ↦ ?_⟩
@@ -184,16 +184,16 @@ theorem exists_full (hr : r ∈ Cnd V B A e Y) (F : List ℕ) :
 
 /-- Extending a condition without values on `F`, so that an open property holds for all extensions
 which are defined on `F`. -/
-theorem exists_off {σ : Type*} [Preorder σ] {Γ : σ → ZFSet.{u} → Prop} (hr : r ∈ Cnd V B A e Y)
-    (hf : Off e r F) (hΓ : ∀ a, ∀ s ∈ Cnd V B A e Y, s ⊆ r → Full e s F →
-      ∃ a', a ≤ a' ∧ ∃ s' ∈ Cnd V B A e Y, s' ⊆ s ∧ Γ a' s')
-    (hmono : ∀ a a' s s', Γ a s → a ≤ a' → s ∈ Cnd V B A e Y → s ⊆ r → s' ∈ Cnd V B A e Y →
+theorem exists_off {σ : Type*} [Preorder σ] {Γ : σ → ZFSet.{u} → Prop} (hr : r ∈ P)
+    (hf : Off e r F) (hΓ : ∀ a, ∀ s ∈ P, s ⊆ r → Full e s F →
+      ∃ a', a ≤ a' ∧ ∃ s' ∈ P, s' ⊆ s ∧ Γ a' s')
+    (hmono : ∀ a a' s s', Γ a s → a ≤ a' → s ∈ P → s ⊆ r → s' ∈ P →
       s' ⊆ s → Γ a' s') (a : σ) :
-    ∃ a', a ≤ a' ∧ ∃ t ∈ Cnd V B A e Y, t ⊆ r ∧ Off e t F ∧
-      ∀ s ∈ Cnd V B A e Y, s ⊆ t → Full e s F → Γ a' s := by
+    ∃ a', a ≤ a' ∧ ∃ t ∈ P, t ⊆ r ∧ Off e t F ∧
+      ∀ s ∈ P, s ⊆ t → Full e s F → Γ a' s := by
   obtain ⟨m, hm⟩ := setOf_subset F
   obtain ⟨a', h1, t, ht, h2, h3, h4⟩ := S.exists_decided
-    (Γ := fun a s ↦ s ∈ Cnd V B A e Y ∧ s ⊆ r ∧ Γ a s) (p := r) (fun a s hs hsr ↦ by
+    (Γ := fun a s ↦ s ∈ P ∧ s ⊆ r ∧ Γ a s) (p := r) (fun a s hs hsr ↦ by
       obtain ⟨s₁, hs₁, h1, h2⟩ := exists_full S hs F
       obtain ⟨a', ha, s', hs', h3, h4⟩ := hΓ a s₁ hs₁ (fun _ hx ↦ hsr (h1 hx)) h2
       exact ⟨a', ha, s', hs', fun _ hx ↦ h1 (h3 hx), hs', fun _ hx ↦ hsr (h1 (h3 hx)), h4⟩)
@@ -206,10 +206,10 @@ theorem exists_off {σ : Type*} [Preorder σ] {Γ : σ → ZFSet.{u} → Prop} (
 /-- **Extending a state.** If all extensions of `r` defined on `F` are paired with `u`, then after
 extending `r` without values on `F` they are paired with one extension of `u` by a label which is
 good for a given requirement. -/
-theorem Tab.exists_dcd (h : Tab C Ω (Cnd V B A e Y) T n r) (hr : r ∈ Cnd V B A e Y)
-    (hf : Off e r F) (hd : Dcd e (Cnd V B A e Y) T r F u) (hn : n ≤ u.length) (hb : b ∈ Ω)
-    (m : ℕ) : ∃ x, Good C b m x ∧ ∃ t ∈ Cnd V B A e Y, t ⊆ r ∧ Off e t F ∧
-      Dcd e (Cnd V B A e Y) T t F (u ++ [x]) := by
+theorem Tab.exists_dcd (h : Tab C Ω P T n r) (hr : r ∈ P)
+    (hf : Off e r F) (hd : Dcd e P T r F u) (hn : n ≤ u.length) (hb : b ∈ Ω)
+    (m : ℕ) : ∃ x, Good C b m x ∧ ∃ t ∈ P, t ⊆ r ∧ Off e t F ∧
+      Dcd e P T t F (u ++ [x]) := by
   let _ : Preorder {x // Good C b m x} :=
     { le := fun x y ↦ Part x.val y.val
       lt := fun x y ↦ Part x.val y.val ∧ ¬ Part y.val x.val

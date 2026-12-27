@@ -30,11 +30,6 @@ open TransitiveModel PartitionForcing PPointLimit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y p F D E l θ N R I : ZFSet.{u}}
 
-/-- The order of the coding forcing. -/
-theorem codePoset_le {hI : I ∈ V} {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V}
-    {s t : ZFSet.{u}} : (codePoset V hI hB hA he hY).Le s t ↔
-      s ∈ codeP V I B A e Y ∧ t ∈ codeP V I B A e Y ∧ s ⊆ t := pair_mem_codeLe
-
 /-- A forcing with a single condition is finitely decisive. -/
 theorem finitelyDecisive_of_single {Q : ForcingPoset V} (h : ∀ p ∈ Q.P, p = Q.one) :
     FinitelyDecisive V Q := by
@@ -63,17 +58,6 @@ theorem codePoset_single {hI : I ∈ V} {hB : B ∈ V} {hA : A ∈ V} {he : e �
     FinitelyDecisive V (codePoset V hI hB hA he hY) :=
   finitelyDecisive_of_single fun _ hp ↦ (mem_codeP.mp hp).2.resolve_right fun h' ↦ h h'.1
 
-/-- A set of conditions that is dense below `p` and open. -/
-structure Open (C p E : ZFSet.{u}) : Prop where
-  sub : E ⊆ C
-  down : ∀ r ∈ E, ∀ s ∈ C, s ⊆ r → s ∈ E
-  dense : ∀ r ∈ C, r ⊆ p → ∃ s ∈ E, s ⊆ r
-
-/-- The weakest extension of `r` with values on `F` given by `v`. -/
-def Corner (C e r F v q : ZFSet.{u}) : Prop :=
-  q ⊆ r ∧ (∀ k ∈ F, ¬Free e q k) ∧
-    ∀ s ∈ C, s ⊆ r → (∀ k ∈ F, ¬Free e s k ∧ (k ∈ v ↔ Has e s k (zfNat 1))) → s ⊆ q
-
 namespace Setting
 
 variable (S : Setting V B A e Y)
@@ -86,10 +70,10 @@ theorem meets {r n : ZFSet.{u}} (hE : Open (Cnd V B A e Y) p E) (hEN : E ∈ N)
     (hFm : F ⊆ zfNat m₀) (hf : ∀ k ∈ F, Free e r k) :
     Meets V N (Cnd V B A e Y) e R n r F := by
   refine ⟨E, hEN, hE.sub, hR, fun m w hw hwm ↦ ?_⟩
-  obtain ⟨q, hq, hqr, hqF, hqw⟩ := S.exists_fill hr hF ((mem_powersetIn omega_mem).mp hw).1 m
+  obtain ⟨q, hq, hqr, hqF, hqw⟩ := S.coding.exists_fill hr hF ((mem_powersetIn omega_mem).mp hw).1 m
   have hFω {k} (hk : k ∈ F) : k ∈ ZFSet.omega :=
     isOrdinal_omega.isTransitive _ (zfNat_mem_omega m₀) (hFm hk)
-  obtain ⟨-, -, t, ht, htq, htF, hdec⟩ := S.exists_decided (σ := Unit) (p := r)
+  obtain ⟨-, -, t, ht, htq, htF, hdec⟩ := S.coding.exists_decided (σ := Unit) (p := r)
     (Γ := fun _ s ↦ s ∈ E) (fun _ s hs hsr ↦ by
       obtain ⟨s', hs', h⟩ := hE.dense s hs fun _ h ↦ hrp (hsr h)
       exact ⟨(), le_rfl, s', hE.sub hs', h, hs'⟩)
@@ -97,54 +81,6 @@ theorem meets {r n : ZFSet.{u}} (hE : Open (Cnd V B A e Y) p E) (hEN : E ∈ N)
     (fun k hk ↦ hqF k (.inl hk) (hf k hk) (hFω hk)) ()
   exact ⟨t, ht, fun _ h ↦ hqr (htq h), htF, hdec, fun k hk hkF hkr ↦
     ⟨fun h ↦ ((hqw k hk hkF hkr).1 h).mono htq, fun h ↦ ((hqw k hk hkF hkr).2 h).mono htq⟩⟩
-
-/-- Every condition can be extended to be defined on a finite set. -/
-theorem exists_total {s : ZFSet.{u}} (hs : s ∈ Cnd V B A e Y) (m : ℕ) :
-    ∃ t ∈ Cnd V B A e Y, t ⊆ s ∧ ∀ k ∈ zfNat.{u} m, ¬Free e t k := by
-  have hE : (∅ : ZFSet.{u}) ∈ V := TransitiveModel.empty_mem _
-  obtain ⟨t, ht, hts, -, h⟩ := S.exists_fill hs hE hE m
-  refine ⟨t, ht, hts, fun k hk ↦ ?_⟩
-  by_cases hf : Free e s k
-  · exact not_free.mpr (.inl ((h k hk (ZFSet.notMem_empty k) hf).2 (ZFSet.notMem_empty k)))
-  · exact fun h ↦ hf fun b hb hh ↦ h b hb (hh.mono hts)
-
-/-- The values of a condition on a finite set. -/
-theorem values_mem {s : ZFSet.{u}} (hs : s ∈ Cnd V B A e Y) (hF : F ∈ V) :
-    ZFSet.sep (fun k ↦ Has e s k (zfNat 1)) F ∈ V := by
-  have hsV := trans S.memC hs
-  have h1 : zfNat.{u} 1 ∈ V := trans omega_mem (zfNat_mem_omega 1)
-  have hhas := definable_has S.meme
-  exact sep_mem_of_definable (by zfdef [hhas]) hF
-
-/-- If all extensions of `r` defined on the finite set `F` belong to a dense open set of a
-submodel, then each of them extends a member of the submodel in the dense set. -/
-theorem exists_corner_mem (hm : Model V θ N)
-    (hcl : ClosedSections N (Cnd V B A e Y) [Cnd V B A e Y, powersetIn V ZFSet.omega,
-      powersetIn V ZFSet.omega] fun ν ↦ Corner (Cnd V B A e Y) e (ν 1) (ν 2) (ν 3) (ν 0))
-    {r s : ZFSet.{u}} (hr : r ∈ Cnd V B A e Y) (hrN : r ∈ N) (hF : F ∈ V) {m : ℕ}
-    (hFm : F ⊆ zfNat m) (hf : ∀ k ∈ F, Free e r k) (hs : s ∈ Cnd V B A e Y) (hsr : s ⊆ r)
-    (hsF : ∀ k ∈ F, ¬Free e s k) :
-    ∃ q ∈ N, q ∈ Cnd V B A e Y ∧ s ⊆ q ∧ q ⊆ r ∧ ∀ k ∈ F, ¬Free e q k := by
-  have hω := omega_mem (M := V)
-  have hfin {w : ZFSet.{u}} (hw : w ⊆ zfNat m) : w ∈ N := by
-    refine hm.finite_mem hrN (Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top ?_ (size_mono hw)))
-      fun z hz ↦ elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 ⟨r, hrN⟩
-        (isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) (hw hz))
-    rw [size_zfNat]; exact ENat.natCast_ne_top m
-  have hsub {w : ZFSet.{u}} (hwV : w ∈ V) (hw : w ⊆ zfNat m) : w ∈ powersetIn V ZFSet.omega :=
-    (mem_powersetIn hω).mpr ⟨hwV, fun k hk ↦
-      isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) (hw hk)⟩
-  have hv := S.values_mem hs hF
-  have hvF : ZFSet.sep (fun k ↦ Has e s k (zfNat 1)) F ⊆ zfNat m := fun k hk ↦
-    hFm (ZFSet.mem_sep.mp hk).1
-  obtain ⟨q, hqN, hq⟩ := hm.pick (hcl [r, F, _] (.cons ⟨hrN, hr⟩ (.cons ⟨hfin hFm, hsub hF hFm⟩
-    (.cons ⟨hfin hvF, hsub hv hvF⟩ .nil)))) (by
-      obtain ⟨q, hq, h⟩ := S.exists_corner hr hF hv hFm hf
-      exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, h⟩⟩)
-  obtain ⟨hq, hqr, hqF, hmin⟩ := ZFSet.mem_sep.mp hq
-  have hiff {k} (hk : k ∈ F) : k ∈ ZFSet.sep (fun k ↦ Has e s k (zfNat 1)) F ↔
-      Has e s k (zfNat 1) := ZFSet.mem_sep.trans (and_iff_right hk)
-  exact ⟨q, hqN, hq, hmin s hs hsr fun k hk ↦ ⟨hsF k hk, hiff hk⟩, hqr, hqF⟩
 
 /-- For all submodels containing a certain parameter there are generic conditions. -/
 private theorem exists_parameter : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈ N → Cnd V B A e Y ∈ N →
@@ -212,8 +148,8 @@ private theorem exists_parameter : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈
   obtain ⟨n, hn, hnD⟩ := hν.2 D hDN
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   obtain ⟨F, hF, m, hFm, -, r, hrN, hr, hqr, hrF, hdec⟩ := hfus n
-  obtain ⟨s, hs, hsv, hst⟩ := S.exists_total hv m
-  obtain ⟨x, hxN, hx, hsx, hxr, hxF⟩ := S.exists_corner_mem hm hcorner hr hrN hF hFm hrF hs
+  obtain ⟨s, hs, hsv, hst⟩ := S.coding.exists_total hv m
+  obtain ⟨x, hxN, hx, hsx, hxr, hxF⟩ := S.coding.exists_corner_mem hm hcorner hr hrN hF hFm hrF hs
     (fun _ h ↦ hqr (hvq (hsv h))) fun k hk ↦ hst k (hFm hk)
   obtain ⟨d, hd, hxd⟩ := (hRi.mp (hdec x hx hxr hxF)).2.2 D hDN hnD ⟨hDC, hDd⟩
   obtain ⟨d, hdN, hd⟩ := hm.pick (hup [D, x] (.cons ⟨hDN, (mem_powersetIn hC).mpr

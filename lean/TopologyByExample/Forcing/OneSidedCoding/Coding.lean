@@ -69,31 +69,6 @@ section Trees
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {I B A e : ZFSet.{u}}
   {h : ZFSet.{u} → ZFSet.{u} → Prop} {y : ZFSet.{u} → Prop}
 
-/-- A tree is a coding condition if its function is one. -/
-theorem isCoding_tree (he : IsCode e) (h1 : ∀ k ∈ ZFSet.omega, ¬(h k ∅ ∧ h k (zfNat 1)))
-    (h2 : ∃ i ∈ I, ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ B →
-      ∀ b ∈ zfNat.{u} 2, ¬h (zfNat k) b)
-    (h3 : ∀ i ∈ I, y i → ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ A →
-      ¬h (zfNat k) (zfNat 1))
-    (h4 : ∀ i ∈ I, ¬y i → ∃ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ A ∧
-      ¬h (zfNat k) ∅) :
-    IsCoding I B A e y (tree e h) := by
-  refine ⟨ZFSet.sep_subset, fun s hs hn ↦ ?_, fun k hk ⟨h₀, h₁⟩ ↦ ?_, ?_, fun i hi ↦
-    ⟨fun hy ↦ ?_, fun hy ↦ ?_⟩⟩
-  · by_contra h'
-    exact hn (ZFSet.mem_sep.mpr ⟨hs, fun ⟨k, hk, b, hb, hse, _⟩ ↦ h' ⟨k, hk, b, hb, hse⟩⟩)
-  · exact h1 k hk ⟨(has_tree he hk empty_mem_zfNat_two).mp h₀, (has_tree he hk
-    zfNat_one_mem_two).mp h₁⟩
-  · obtain ⟨i, hi, h⟩ := h2
-    exact ⟨i, hi, ev_iff.mpr (h.mono fun k hk hkB b hb hh ↦
-      hk hkB b hb ((has_tree he (zfNat_mem_omega k) hb).mp hh))⟩
-  · refine ev_iff.mpr ((h3 i hi hy).mono fun k hk hkA ↦ ?_)
-    rw [has_tree he (zfNat_mem_omega k) zfNat_one_mem_two]
-    exact hk hkA
-  · refine fr_iff.mpr ((h4 i hi hy).mono fun k hk ↦ ?_)
-    rw [has_tree he (zfNat_mem_omega k) empty_mem_zfNat_two]
-    exact hk
-
 /-- Coding conditions are definable. -/
 theorem definable_isCoding (hI : I ∈ V) (hB : B ∈ V) (hA : A ∈ V) (he : e ∈ V)
     (hy : Definable1 V y) : Definable1 V (IsCoding I B A e y) := by

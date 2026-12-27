@@ -53,36 +53,6 @@ variable (S : Setting V B A e Y)
 
 include S
 
-/-- If all extensions of `r` defined on the finite set `F` belong to a dense open set of a
-submodel, then each of them extends a member of the submodel in the dense set. -/
-theorem exists_corner_mem (hm : Model V θ N)
-    (hcl : ClosedSections N (Cnd V B A e Y) [Cnd V B A e Y, powersetIn V ZFSet.omega,
-      powersetIn V ZFSet.omega] fun ν ↦ Corner (Cnd V B A e Y) e (ν 1) (ν 2) (ν 3) (ν 0))
-    {r s : ZFSet.{u}} (hr : r ∈ Cnd V B A e Y) (hrN : r ∈ N) (hF : F ∈ V) {m : ℕ}
-    (hFm : F ⊆ zfNat m) (hf : ∀ k ∈ F, Free e r k) (hs : s ∈ Cnd V B A e Y) (hsr : s ⊆ r)
-    (hsF : ∀ k ∈ F, ¬Free e s k) :
-    ∃ q ∈ N, q ∈ Cnd V B A e Y ∧ s ⊆ q ∧ q ⊆ r ∧ ∀ k ∈ F, ¬Free e q k := by
-  have hω := omega_mem (M := V)
-  have hfin {w : ZFSet.{u}} (hw : w ⊆ zfNat m) : w ∈ N := by
-    refine hm.finite_mem hrN (Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top ?_ (size_mono hw)))
-      fun z hz ↦ elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 ⟨r, hrN⟩
-        (isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) (hw hz))
-    rw [size_zfNat]; exact ENat.natCast_ne_top m
-  have hsub {w : ZFSet.{u}} (hwV : w ∈ V) (hw : w ⊆ zfNat m) : w ∈ powersetIn V ZFSet.omega :=
-    (mem_powersetIn hω).mpr ⟨hwV, fun k hk ↦
-      isOrdinal_omega.isTransitive _ (zfNat_mem_omega m) (hw hk)⟩
-  have hv := S.values_mem hs hF
-  have hvF : ZFSet.sep (fun k ↦ Has e s k (zfNat 1)) F ⊆ zfNat m := fun k hk ↦
-    hFm (ZFSet.mem_sep.mp hk).1
-  obtain ⟨q, hqN, hq⟩ := hm.pick (hcl [r, F, _] (.cons ⟨hrN, hr⟩ (.cons ⟨hfin hFm, hsub hF hFm⟩
-    (.cons ⟨hfin hvF, hsub hv hvF⟩ .nil)))) (by
-      obtain ⟨q, hq, h⟩ := S.exists_corner hr hF hv hFm hf
-      exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, h⟩⟩)
-  obtain ⟨hq, hqr, hqF, hmin⟩ := ZFSet.mem_sep.mp hq
-  have hiff {k} (hk : k ∈ F) : k ∈ ZFSet.sep (fun k ↦ Has e s k (zfNat 1)) F ↔
-      Has e s k (zfNat 1) := ZFSet.mem_sep.trans (and_iff_right hk)
-  exact ⟨q, hqN, hq, hmin s hs hsr fun k hk ↦ ⟨hsF k hk, hiff hk⟩, hqr, hqF⟩
-
 omit S in
 /-- A condition is not a pair of a condition and another set. -/
 private theorem pair_notMem {a i : ZFSet.{u}} (ha : a ∈ Cnd V B A e Y) :
@@ -206,7 +176,7 @@ private theorem exists_parameter (hw : w ∈ V) : ∃ c ∈ V, ∀ θ N, Model V
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     obtain ⟨m, r, hrN, hr, hqr, -, hdec⟩ := hfus n
     obtain ⟨s, hs, hsv, hst⟩ := S.exists_total_le hv m
-    obtain ⟨x, hxN, hx, hsx, hxr, hxF⟩ := S.exists_corner_mem hm hcorner hr hrN
+    obtain ⟨x, hxN, hx, hsx, hxr, hxF⟩ := S.coding.exists_corner_mem hm hcorner hr hrN
       (front_mem S.meme (trans hC hr) m) front_subset (fun k hk ↦ (ZFSet.mem_sep.mp hk).2) hs
       (fun _ h ↦ hqr (hvq (hsv h))) hst.front
     obtain ⟨d, hd, hxd⟩ := ((hRi.mp (hdec x hx hxr (total_of_front hxr hxF))).2.2 D hDN hnD).1
@@ -341,8 +311,8 @@ private theorem exists_hit {Q : ForcingPoset V}
       (f := fun x ↦ {k | k ∈ front e q m ∧ Has e (s x) k (zfNat 1)}) (fun x _ k hk ↦ hk.1) ?_
       hfin.powerset
     intro x hx y hy hxy
-    obtain ⟨c, hc, hcq, hcF, hmin⟩ := S.exists_corner hq hF (S.values_mem (hs x hx) hF)
-      front_subset hFq
+    obtain ⟨c, hc, hcq, hcF, hmin⟩ := S.coding.exists_corner hq hF
+      (S.coding.values_mem (hs x hx) hF) front_subset hFq
     obtain ⟨-, -, z, -, hz⟩ := hEi.mp (hm c hc hcq (total_of_front hcq hcF))
     have hsx : s x ⊆ c := hmin _ (hs x hx) (hsq x hx) fun k hk ↦
       ⟨(hsm x hx).front k hk, ZFSet.mem_sep.trans (and_iff_right hk)⟩

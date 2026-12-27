@@ -69,7 +69,7 @@ theorem Setting.exists_separates (M : CTM.{u}) {B A e Y : ZFSet.{u}}
   obtain ⟨q, hqH, hq⟩ := hH.meets_dense (ZFSet.sep (fun q ↦ ∃ m ∈ ZFSet.omega.{u},
     ∀ k ∈ ZFSet.omega.{u}, m ⊆ k → ZFSet.pair i k ∈ A → ¬Free e q k) (Cnd M.carrier B A e Y))
     (sep_mem_of_definable (by zfdef [hfr]) hC) fun p hp ↦ by
-      obtain ⟨q, hq, hqp, -, h⟩ := S.exists_decide hp (empty_mem _) hi (m := 0)
+      obtain ⟨q, hq, hqp, -, h⟩ := S.coding.exists_decide hp (empty_mem _) hi (m := 0)
         fun _ h ↦ (ZFSet.notMem_empty _ h).elim
       exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, ev_iff.mpr h⟩, codePoset_le.mpr ⟨hq, hp, hqp⟩⟩
   obtain ⟨hqC, hq⟩ := ZFSet.mem_sep.mp hq
@@ -82,7 +82,7 @@ theorem Setting.exists_separates (M : CTM.{u}) {B A e Y : ZFSet.{u}}
     by_contra hiY
     rcases not_free.mp (h₁ hkA) with h | h
     · obtain ⟨r, hr, hrp, hrq⟩ := hH.directed (hgH.mp hp) hqH
-      exact S.single (hH.subset hr) hk (h.mono (codePoset_le.mp hrq).2.2)
+      exact S.coding.single (hH.subset hr) hk (h.mono (codePoset_le.mp hrq).2.2)
         (hhp.mono (codePoset_le.mp hrp).2.2)
     · exact (h₂ hkA).2 hiY h
   · intro hiY

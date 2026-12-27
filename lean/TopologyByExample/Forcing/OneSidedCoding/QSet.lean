@@ -51,14 +51,14 @@ theorem Setting.exists_codes (M : CTM.{u}) {B A e Y : ZFSet.{u}} (S : Setting M.
     obtain ⟨q, hqH, hq⟩ := hH.meets_dense (ZFSet.sep (fun q ↦ ∃ m ∈ ZFSet.omega.{u},
       ∀ k ∈ ZFSet.omega.{u}, m ⊆ k → ZFSet.pair i k ∈ A → ¬Free e q k) (Cnd M.carrier B A e Y))
       (sep_mem_of_definable (by zfdef [hfr]) hC) fun p hp ↦ by
-        obtain ⟨q, hq, hqp, -, h⟩ := S.exists_decide hp (empty_mem _) hi (m := 0)
+        obtain ⟨q, hq, hqp, -, h⟩ := S.coding.exists_decide hp (empty_mem _) hi (m := 0)
           fun _ h ↦ (ZFSet.notMem_empty _ h).elim
         exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, ev_iff.mpr h⟩, codePoset_le.mpr ⟨hq, hp, hqp⟩⟩
     obtain ⟨hqC, hq⟩ := ZFSet.mem_sep.mp hq
     filter_upwards [ev_iff.mp hq, S.no_ones hqC hi hiY] with k h₁ h₂ hkA
     refine ZFSet.mem_sep.mpr ⟨zfNat_mem_omega k, fun ⟨p, hp, hhp⟩ ↦ ?_⟩
     obtain ⟨r, hr, hrp, hrq⟩ := hH.directed (hgH.mp hp) hqH
-    exact S.single (hH.subset hr) (zfNat_mem_omega k)
+    exact S.coding.single (hH.subset hr) (zfNat_mem_omega k)
       (((not_free.mp (h₁ hkA)).resolve_right (h₂ hkA)).mono (codePoset_le.mp hrq).2.2)
       (hhp.mono (codePoset_le.mp hrp).2.2)
   · by_contra hiY
@@ -72,7 +72,7 @@ theorem Setting.exists_codes (M : CTM.{u}) {B A e Y : ZFSet.{u}} (S : Setting M.
         have hkω := zfNat_mem_omega.{u} k
         have hsub := zfNat_subset_iff.{u}.mpr hk
         by_cases hf : Free e p (zfNat k)
-        · obtain ⟨q, hq, hqp, -, h⟩ := S.exists_fill hp (F := zfNat k) (w := zfNat (k + 1))
+        · obtain ⟨q, hq, hqp, -, h⟩ := S.coding.exists_fill hp (F := zfNat k) (w := zfNat (k + 1))
             (trans omega_mem hkω) (trans omega_mem (zfNat_mem_omega _)) (k + 1)
           have hk' : zfNat.{u} k ∈ zfNat (k + 1) := zfNat_mem_iff.mpr (Nat.lt_succ_self k)
           exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, _, hkω, hsub, hkA,

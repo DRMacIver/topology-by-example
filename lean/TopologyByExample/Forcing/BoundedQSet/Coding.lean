@@ -142,26 +142,6 @@ theorem subset_of_has (hS : S ⊆ rndBinSeqs) (hT : ∀ s ∈ rndBinSeqs.{u}, s 
   obtain ⟨r, -, -, hr⟩ := he.1 k hk b hb
   exact htS ((hr t ht hte).trans (hr s (hS hs) hse).symm ▸ hs)
 
-/-- A tree is a coding condition if its function is one. -/
-theorem isCoding_tree (he : IsCode e) (h1 : ∀ k ∈ ZFSet.omega, ¬(h k ∅ ∧ h k (zfNat 1)))
-    (h2 : ∃ i ∈ I, ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ B →
-      ∀ b ∈ zfNat.{u} 2, ¬h (zfNat k) b)
-    (h3 : ∀ i ∈ I, ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ A →
-      (y i → ¬h (zfNat k) ∅) ∧ (¬y i → ¬h (zfNat k) (zfNat 1))) :
-    IsCoding I B A e y (tree e h) := by
-  refine ⟨ZFSet.sep_subset, fun s hs hn ↦ ?_, fun k hk ⟨h₀, h₁⟩ ↦ ?_, ?_, fun i hi ↦ ?_⟩
-  · by_contra h'
-    exact hn (ZFSet.mem_sep.mpr ⟨hs, fun ⟨k, hk, b, hb, hse, _⟩ ↦ h' ⟨k, hk, b, hb, hse⟩⟩)
-  · exact h1 k hk ⟨(has_tree he hk empty_mem_zfNat_two).mp h₀, (has_tree he hk
-    zfNat_one_mem_two).mp h₁⟩
-  · obtain ⟨i, hi, h⟩ := h2
-    refine ⟨i, hi, ev_iff.mpr (h.mono fun k hk hkB b hb hh ↦ hk hkB b hb ?_)⟩
-    exact (has_tree he (zfNat_mem_omega k) hb).mp hh
-  · refine ev_iff.mpr ((h3 i hi).mono fun k hk hkA ↦ ?_)
-    rw [has_tree he (zfNat_mem_omega k) empty_mem_zfNat_two, has_tree he (zfNat_mem_omega k)
-      zfNat_one_mem_two]
-    exact hk hkA
-
 /-- The values of the function represented by a tree are definable. -/
 theorem definable_has (he : e ∈ V) : Definable3 V (Has e) := by
   have hB := rndBinSeqs_mem (M := V)
@@ -257,6 +237,11 @@ def codePoset (V : Set ZFSet.{u}) [TransitiveModel V] (hI : I ∈ V) (hB : B ∈
     exact pair_mem_codeLe.mpr ⟨hp, hr, fun _ h ↦ h₂ (h₁ h)⟩
   le_one := fun _ h ↦ pair_mem_codeLe.mpr ⟨h, mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩,
     codeP_subset h⟩
+
+/-- The order of the coding forcing. -/
+theorem codePoset_le {hI : I ∈ V} {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V}
+    {s t : ZFSet.{u}} : (codePoset V hI hB hA he hY).Le s t ↔
+      s ∈ codeP V I B A e Y ∧ t ∈ codeP V I B A e Y ∧ s ⊆ t := pair_mem_codeLe
 
 end Poset
 

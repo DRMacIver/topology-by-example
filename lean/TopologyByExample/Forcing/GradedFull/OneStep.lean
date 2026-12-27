@@ -184,7 +184,7 @@ theorem oneStep_code {B A c Y T L : ZFSet.{u}} (S : Setting M.carrier B A c Y)
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   obtain ⟨F, hF, m, hFm, -, t, -, ht, hqt, -, hdec⟩ := hfus n
   obtain ⟨hr, -, hrq⟩ := hQle.mp hr
-  obtain ⟨s, hs, hsr, hsF⟩ := S.exists_total hr m
+  obtain ⟨s, hs, hsr, hsF⟩ := S.coding.exists_total hr m
   obtain ⟨a, haN, ha, hsa, h⟩ := (hEi.mp (hdec s hs (fun _ h ↦ hqt (hrq (hsr h)))
     fun k hk ↦ hsF k (hFm hk))).2.2 D hD x hx hnf (htable hDT)
   exact ⟨s, hQle.mpr ⟨hs, hr, hsr⟩, a, haN, hQle.mpr ⟨hs, ha, hsa⟩, h⟩

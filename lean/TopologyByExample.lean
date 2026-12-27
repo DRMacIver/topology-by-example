@@ -524,6 +524,7 @@ public import TopologyByExample.Forcing.BoundedQSet.Mixed
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.BoundedQSet.QSet
 public import TopologyByExample.Forcing.BoundedQSet.Realised
+public import TopologyByExample.Forcing.BoundedQSet.RowCoding
 public import TopologyByExample.Forcing.BoundedQSet.Separate
 public import TopologyByExample.Forcing.BoundedQSet.Slalom
 public import TopologyByExample.Forcing.BoundedQSet.Souslin
@@ -2295,11 +2296,7 @@ public import TopologyByExample.Forcing.OneSidedCoding.Extend
 public import TopologyByExample.Forcing.OneSidedCoding.FreeTasks
 public import TopologyByExample.Forcing.OneSidedCoding.Fusion
 public import TopologyByExample.Forcing.OneSidedCoding.LastModel
-public import TopologyByExample.Forcing.OneSidedCoding.LineExtend
-public import TopologyByExample.Forcing.OneSidedCoding.LineLimit
 public import TopologyByExample.Forcing.OneSidedCoding.LineLines
-public import TopologyByExample.Forcing.OneSidedCoding.LineRun
-public import TopologyByExample.Forcing.OneSidedCoding.LineStage
 public import TopologyByExample.Forcing.OneSidedCoding.QSet
 public import TopologyByExample.Forcing.OneSidedCoding.Reading
 public import TopologyByExample.Forcing.OneSidedCoding.Rows
