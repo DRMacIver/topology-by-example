@@ -7,6 +7,12 @@ with subsequent contributions by Codex (OpenAI) and Gemini (Google). All work un
 of David R. MacIver, who reviews the work and is responsible for it. External community
 contributions are credited to their respective authors.
 
+For homotopy groups, coverings, homology, CW-complexes and their
+applications see the [algebraic topology guide](../notes/algebraic-topology/README.md).
+It links the proofs to the examples and questions, with a
+[reproducible inventory](../notes/algebraic-topology/verification.md)
+that distinguishes references in theorem statements from uses in proofs.
+
 ## Setup
 
 Needs [`elan`](https://github.com/leanprover/elan). The `lean-toolchain` file selects the

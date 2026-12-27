@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4673
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_kuperbergUnstableHomotopy
+points: 20
+notes: >-
+  The apex of the metrizable gate space admits arbitrarily small
+  deformations whose final maps miss the apex. An instantaneous push
+  would preserve the parameters of the lower tips up to a crossing,
+  by winding numbers on small circles. The resulting family of weights
+  is excluded by a cubical parity argument. This refutes the homotopy
+  criterion and, by the equivalence recorded for TBE-OP-4674, also
+  the retraction criterion.

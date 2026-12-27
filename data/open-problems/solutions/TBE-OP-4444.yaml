@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4444
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_kuperbergPseudoUnstabilityLocalInvariant
+points: 60
+notes: >-
+  The example uses compact subsets of a pseudo-arc with a size bound
+  depending on height. Away from the apex, each path keeps the subset
+  constant. On the nonnegative part, adding a point of the pseudo-arc
+  gives a connected family through the identity that misses the chosen
+  point at every other parameter. Extending the central segment below
+  height zero leaves an open neighbourhood of the chosen point unchanged,
+  but now every sufficiently small perturbation hits it. Both spaces
+  are contractible metric continua.
