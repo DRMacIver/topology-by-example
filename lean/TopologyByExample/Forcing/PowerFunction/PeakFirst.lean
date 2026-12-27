@@ -150,41 +150,6 @@ theorem addOmega2Poset_preserves_alephOmega_of_power (M : CTM.{u})
   exact exists_congr fun n => by
     rw [addOmega2Poset_preserves_alephNat_of_power M hp hΛ hG n]
 
-theorem addOmega2Poset_preserves_cardinals (M : CTM.{u}) (hGCH : GCHIn M.carrier)
-    {Λ : ZFSet.{u}} (hΛ : Λ ∈ M.carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (addOmega2Poset M.carrier Λ hΛ) G)
-    {θ : ZFSet.{u}} (hθ : θ ∈ M.carrier) (hc : IsCardinalIn M.carrier θ)
-    (h2θ : aleph2In M.carrier ⊆ θ) :
-    IsCardinalIn (M.extend (addOmega2Poset M.carrier Λ hΛ) hG).carrier θ :=
-  addOmega2Poset_preserves_cardinals_of_power M (powerOneLeTwoIn_of_gch hGCH)
-    hΛ hG hθ hc h2θ
-
-theorem addOmega2Poset_preserves_cardSuccIn (M : CTM.{u})
-    (hGCH : GCHIn M.carrier) {Λ : ZFSet.{u}} (hΛ : Λ ∈ M.carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (addOmega2Poset M.carrier Λ hΛ) G)
-    {κ : ZFSet.{u}} (hκM : κ ∈ M.carrier) (hκCard : IsCardinalIn M.carrier κ)
-    (h1Sub : aleph1In M.carrier ⊆ κ) :
-    cardSuccIn (M.extend (addOmega2Poset M.carrier Λ hΛ) hG).carrier κ =
-      cardSuccIn M.carrier κ :=
-  addOmega2Poset_preserves_cardSuccIn_of_power M (powerOneLeTwoIn_of_gch hGCH)
-    hΛ hG hκM hκCard h1Sub
-
-theorem addOmega2Poset_preserves_alephNat (M : CTM.{u})
-    (hGCH : GCHIn M.carrier) {Λ : ZFSet.{u}} (hΛ : Λ ∈ M.carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (addOmega2Poset M.carrier Λ hΛ) G) (n : ℕ) :
-    alephNatIn (M.extend (addOmega2Poset M.carrier Λ hΛ) hG).carrier n =
-      alephNatIn M.carrier n :=
-  addOmega2Poset_preserves_alephNat_of_power M (powerOneLeTwoIn_of_gch hGCH)
-    hΛ hG n
-
-theorem addOmega2Poset_preserves_alephOmega (M : CTM.{u})
-    (hGCH : GCHIn M.carrier) {Λ : ZFSet.{u}} (hΛ : Λ ∈ M.carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (addOmega2Poset M.carrier Λ hΛ) G) :
-    alephOmegaIn (M.extend (addOmega2Poset M.carrier Λ hΛ) hG).carrier =
-      alephOmegaIn M.carrier :=
-  addOmega2Poset_preserves_alephOmega_of_power M (powerOneLeTwoIn_of_gch hGCH)
-    hΛ hG
-
 /-- Raise the power at ℵ₂ while keeping a smaller cardinal closed under ℵ₁ powers.
 The predicate W records any further conclusion about this extension. -/
 theorem exists_ctm_peak_first_from (M : CTM.{u}) (hCH : CHIn M.carrier)
