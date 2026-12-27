@@ -8396,6 +8396,10 @@
     {
       "recipe": "splitting-bernstein-plane",
       "pattern": "00000111001100011101100"
+    },
+    {
+      "recipe": "additive-jones-graph",
+      "pattern": "00000011101100011101100"
     }
   ]
 }
