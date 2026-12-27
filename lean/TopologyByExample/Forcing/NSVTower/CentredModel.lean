@@ -21,6 +21,7 @@ import TopologyByExample.Forcing.Constructible.Consequences
 import TopologyByExample.Forcing.Extension.ProductComm
 import TopologyByExample.Forcing.Iteration.FiniteSupport.PowerBounds
 import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+import TopologyByExample.Forcing.MartinAxiom.Hechler
 import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 import TopologyByExample.Forcing.Preservation.PowerBounds
 
