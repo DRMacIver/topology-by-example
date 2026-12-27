@@ -1,5 +1,11 @@
 # Algebraic topology survey and working questions
 
+This is the original plan. The [survey](README.md) records the results
+after checking the proposed arguments, including changes of example and
+cases where a separate solution reached the catalogue first. In
+particular the sphere product used in the example has a three-sphere
+as its second factor.
+
 The starting revision is `bc1c08a36`. The catalogue records 11,689 questions.
 The compact CW study at this revision lists 320 witnesses among 443 candidates.
 The counts and mathematical statements in older notes need comparison with
