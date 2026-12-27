@@ -288,7 +288,7 @@ private theorem poset_congr {D : Params N} {T Y Y' : ZFSet.{u}} (hT : T ∈ N) (
 /-- The formula describes the order of the posets. -/
 theorem clubOn_iff {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num.s' s)
     (hMN : M ⊆ N) (hc : c ∈ N) (hg : g ∈ N) {p q : ZFSet.{u}} (hp : p ∈ N) (hq : q ∈ N) :
-    ClubOn N (assign (K.consts σ s) c g p q) ↔ (K.clubPoset N hMN hc hg).Le p q := by
+    ClubOn N (Iterand.assign (K.consts σ s) c g p q) ↔ (K.clubPoset N hMN hc hg).Le p q := by
   have hI : aleph1In M ∈ N := hMN aleph1In_mem
   have hZ : triples M ∈ N := hMN (prod_mem aleph1In_mem (prod_mem omega_mem omega_mem))
   have h1 : zfNat.{u} 1 ∈ N := TowerCoding.nat_mem 1
@@ -303,10 +303,10 @@ theorem clubOn_iff {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num
   have hE := edges_mem hI hx hU
   have hv : Params.ValidOn N (K.fam c g) (aleph1In M) ZFSet.omega σ ↔ K.Good N c g :=
     validOn_iff_avoiding hMN hσ fun l j a h ↦ (mem_clubFamily.mp h).2.2.1
-  have key : ClubOn N (assign (K.consts σ s) c g p q) ↔
-      (K.Good N c g ∧ FullOn N (upd (assign (K.consts σ s) c g p q) (K.fam c g)
+  have key : ClubOn N (Iterand.assign (K.consts σ s) c g p q) ↔
+      (K.Good N c g ∧ FullOn N (upd (Iterand.assign (K.consts σ s) c g p q) (K.fam c g)
         (edges (aleph1In M) (K.fam c g) K.U))) ∨
-          (¬K.Good N c g ∧ FullOn N (assign (K.consts σ s) c g p q)) := by
+          (¬K.Good N c g ∧ FullOn N (Iterand.assign (K.consts σ s) c g p q)) := by
     rw [← hv]
     constructor
     · rintro ⟨U, hU', B, hB', f, hf', y, hy', σ', hσ', o, ho', Z, hZ', C, hC', h, hh', x, hx', E,
@@ -339,7 +339,7 @@ theorem clubOn_iff {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num
 
 /-- The posets, given by a formula. -/
 def described {σ s : ZFSet.{u}} (hσ : Width M Num.s σ) (hs : Width M Num.s' s) :
-    Described M where
+    Iterand.Described M where
   form := ClubOn
   par := K.consts σ s
   X := K.D.full

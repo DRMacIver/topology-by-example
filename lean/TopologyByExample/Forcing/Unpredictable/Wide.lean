@@ -288,12 +288,12 @@ theorem realised_noSouslin_wide_unpredictable (power : Bool) : ∃ N : CTM.{u},
     (fun M ↦ supplies_wide_isPicIn M _ _)
     (fun M ↦ (supplies_wide_makesMeagre M _ _).mono fun _ _ ↦
       PartitionPromise.addsReal_of_makesMeagre)
-    (fun M ↦ (isDetermined_niceSpec _ _ _).invariant_souslinFree) fun M ↦ ?_
+    (fun M ↦ (isDetermined_spec _ _ _).invariant_souslinFree) fun M ↦ ?_
   obtain ⟨s, hs, hl, hne⟩ := exists_node.{u}
   have h := isLocalSwap_wide M hs hl hne
   obtain ⟨T, c, hT, hc, hi⟩ := h.exists_hasSwap 3 fun i hi ↦ by
     obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le' hi
     rfl
-  exact ⟨T, c, _, hT, hc, h.cond_mem, Supplies.atLimits_alternate (supplies_niceSpec _ _ _ hi)⟩
+  exact ⟨T, c, _, hT, hc, h.cond_mem, Supplies.atLimits_alternate (BoundedPoset.supplies _ _ _ hi)⟩
 
 end TopologyByExample.Forcing.Unpredictable

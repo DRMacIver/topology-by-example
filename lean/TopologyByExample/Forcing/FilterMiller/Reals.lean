@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FilterMiller.Finite
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Internal.DependentChoice
+import TopologyByExample.Forcing.Definability.Tail
 
 /-!
 # Sets of natural numbers and of finite sets in a transitive model
@@ -260,39 +261,10 @@ theorem STerm.const {T : Set α} (h : Real N T) : STerm N (fun _ ↦ T) := by
 theorem STerm.real {T : Set α} (h : STerm N (fun _ ↦ T)) : Real N T :=
   sep_mem_of_definable (h.of_iff fun _ _ ↦ Iff.rfl) omega_mem
 
-omit [TransitiveModel N] in
-/-- All but the first `k` variables of a definable predicate can be replaced by members of the
-model. -/
-theorem _root_.TopologyByExample.Forcing.DefinablePred.fix {P : (ℕ → ZFSet.{u}) → Prop}
-    (h : DefinablePred N P) {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ N) (k : ℕ) :
-    DefinablePred N (fun ν ↦ P (fun n ↦ if n < k then ν n else ρ (n - k))) := by
-  obtain ⟨φ, σ, hσ, h⟩ := h
-  refine ⟨φ.reindex fun n ↦ if n % 2 = 0 then (if n / 2 < k then n else 4 * (n / 2 - k) + 1)
-    else 4 * (n / 2) + 3, interleave ρ σ, interleave_mem hρ hσ, fun ν hν ↦ ?_⟩
-  have hm (i : ℕ) : (if i < k then ν i else ρ (i - k)) ∈ N := by
-    split_ifs
-    exacts [hν _, hρ _]
-  refine (h _ hm).trans ?_
-  rw [realize_reindex]
-  apply Iff.of_eq
-  congr 1
-  funext n
-  obtain ⟨m, rfl | rfl⟩ : ∃ m, n = 2 * m ∨ n = 2 * m + 1 := ⟨n / 2, by omega⟩
-  · rw [interleave_even]
-    simp only [Function.comp_apply, Nat.mul_mod_right, ite_true,
-      Nat.mul_div_cancel_left m Nat.two_pos]
-    split_ifs with hm
-    · rw [interleave_even]
-    · rw [show 4 * (m - k) + 1 = 2 * (2 * (m - k)) + 1 by omega, interleave_odd, interleave_even]
-  · rw [interleave_odd]
-    simp only [Function.comp_apply, show (2 * m + 1) % 2 = 1 by omega, one_ne_zero, ite_false,
-      show (2 * m + 1) / 2 = m by omega]
-    rw [show 4 * m + 3 = 2 * (2 * m + 1) + 1 by omega, interleave_odd, interleave_odd]
-
 /-- A set given by a definable predicate belongs to the model. -/
 theorem STerm.real_of {T : (ℕ → ZFSet.{u}) → Set α} (h : STerm N T) {ρ : ℕ → ZFSet.{u}}
     (hρ : ∀ i, ρ i ∈ N) : Real N (T ρ) := by
-  refine sep_mem_of_definable ((DefinablePred.fix h hρ 1).of_iff fun ν _ ↦ ?_) omega_mem
+  refine sep_mem_of_definable ((h.spec_tail 1 hρ).of_iff fun ν _ ↦ ?_) omega_mem
   simp
 
 /-- The set of elements read from a member of the model is in the model. -/
@@ -339,7 +311,7 @@ theorem Term.natRec {b : (ℕ → ZFSet.{u}) → β} {s : ℕ → β → (ℕ �
       have h1 : DefinablePred N (fun ρ ↦ de β (ρ 2) = s (de ℕ (ρ 0)) (de β (ρ 1))
           (fun n ↦ ρ (n + 3))) :=
         (hs.reindex (fun | 0 => 2 | 1 => 0 | 2 => 1 | n + 3 => n + 3)).of_iff fun _ _ ↦ Iff.rfl
-      exact (DefinablePred.fix h1 hρ 3).of_iff fun ν _ ↦ by simp
+      exact (h1.spec_tail 3 hρ).of_iff fun ν _ ↦ by simp
     obtain ⟨f, hf, hfF, h0, h1⟩ := exists_sequence_of_definable (M := N) omega_mem
       (en_mem_omega (b ρ)) hD fun k _ x _ ↦ ⟨_, en_mem_omega (s (de ℕ k) (de β x) ρ), by simp⟩
     refine ⟨f, hf, hfF, fun y _ hy ↦ ?_, fun x hx y _ z _ hy hz ↦ ?_⟩

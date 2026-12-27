@@ -51,7 +51,7 @@ private theorem isLocalizing_mix {F : SplittingPoset M} {A A' : CSIterSpec M (al
     F.IsLocalizing (mix A A' hs) where
   pic := supplies_mix hs h.pic h'.pic
   localizes := supplies_mix hs h.localizes h'.localizes
-  small := mix_small hs h.small h'.small
+  small := .mix hs h.small h'.small
 
 /-- **Free sequences with an uncountable `Q`-set, Borel's conjecture and `𝔰 = cov(ℳ) = ℵ₁ < 𝔟`.**
 The model has no Souslin trees. -/
@@ -81,12 +81,7 @@ theorem exists_qSet_measured_free :
       (supplies_laver.mono fun _ _ h _ ↦ .inl (.laver h))
       ((supplies_smallTree_totallyProper M).mono fun _ _ h _ ↦ .inr h))
   obtain ⟨hs, hBo⟩ := MeasuredModel.splitting_and_borel_of_totallyProper splittingKeeps hCH hD hF
-    hAll (fun γ P hcc hs ↦ by
-      by_cases h : γ ∈ tasks M b
-      · simp only [SplittingPoset.withSplitting, mix, ite_eq_left h]
-        exact F.E.names_small hcc hs F.small F.size
-      · simp only [SplittingPoset.withSplitting, mix, ite_eq_right h]
-        exact hT.small γ P hcc hs)
+    hAll (.mix _ (fun _ _ hcc hs ↦ F.E.names_small hcc hs F.small F.size) hT.small)
     (fun γ hγ K hK ↦ F.withSplitting_stage hb (F.E.supplies_spec hb
       fun N hN _ _ hd hg _ ↦ .inl (.split hd hg rfl)) hI hγ hK _)
     (fun α hα ↦ (hL α hα).imp fun _ ⟨hβ, hαβ, h⟩ ↦ ⟨hβ, hαβ, h hβ⟩) hG

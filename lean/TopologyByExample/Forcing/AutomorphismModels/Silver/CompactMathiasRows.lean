@@ -47,16 +47,6 @@ open TrivialGluing TrivialInPowerRows
 
 variable {M : CTM.{u}}
 
-/-- The Cohen iterands with nice names keep systems which are hit by single points. -/
-theorem SubOstaszewski.supplies_niceCohen_keepsHit : Supplies (niceCohen M) (KeepsHit 1) :=
-  supplies_niceSpec _ _ _ fun _ hN ↦ keepsHit_of_countable (isPicIn_cohenBounded hN).proper
-    ((cohenBounded_P (hV := hN)).symm ▸ isCountableIn_rndBinSeqs)
-
-/-- The Cohen iterands with nice names preserve Souslin trees. -/
-private theorem supplies_niceCohen_preservesSouslin : Supplies (niceCohen M) PreservesSouslin :=
-  supplies_niceSpec _ _ _ fun _ hN ↦ preservesSouslin_of_countable
-    (isPicIn_cohenBounded hN).proper ((cohenBounded_P (hV := hN)).symm ▸ isCountableIn_rndBinSeqs)
-
 /-- **An uncountable `Q`-set and a countably compact dense system in the Mathias model.** The model
 has `𝔱 = ℵ₁` and larger `𝔰`, `𝔟`, `cov(ℳ)`, `non(ℳ)`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set
 and no strong P-point. The argument says whether there are no Souslin trees. -/
@@ -78,16 +68,16 @@ theorem exists_qSet_mathias_compactDenseSystem (sh : Bool) :
       Supplies X (KeepsHit 1) ∧
         cond sh (X = smallTreeSpec M) (Supplies X PreservesSouslin) := by
     cases sh
-    · exact ⟨_, isTame_cohen M, supplies_niceCohen_keepsHit, supplies_niceCohen_preservesSouslin⟩
+    · exact ⟨_, isTame_cohen M, supplies_cohen_keepsHit _ _, supplies_cohen_preservesSouslin M _ _⟩
     · exact ⟨_, isTame_smallTree, supplies_smallTree_keepsHit, rfl⟩
-  let A := mix (niceCohen M) X hT
+  let A := mix (cohenSpec M aleph2In_mem isOrdinal_aleph2In) X hT
   let R := alternate A (mathiasIterSpec M)
   have hA : IsTame A := isTame_mix hT (isTame_cohen M) hX
   have hR : IsSlight R := isSlight_mix _ hA.isSlight (isSlight_mathias M)
   have hAll := hR.allPic hB hb
-  have hRk : Supplies R (KeepsHit 1) := CreatureTower.supplies_mix _
-    (CreatureTower.supplies_mix hT supplies_niceCohen_keepsHit hXk) supplies_mathias_keepsHit
-  have hRt : Supplies R KeepsTowers := CreatureTower.supplies_mix _
+  have hRk : Supplies R (KeepsHit 1) := supplies_mix _
+    (supplies_mix hT (supplies_cohen_keepsHit _ _) hXk) supplies_mathias_keepsHit
+  have hRt : Supplies R KeepsTowers := supplies_mix _
     (hA.rows.mono fun _ _ h ↦ keepsTowers_of_rowPreservingFor h) supplies_mathias_keepsTowers
   have hfree : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b →
       SameStage (withAvoid hB hb R) R β := fun β hβ h ↦
@@ -100,7 +90,7 @@ theorem exists_qSet_mathias_compactDenseSystem (sh : Bool) :
   have hcoh : Cofinally (withAvoid hB hb R) AddsCohen := fun α hα ↦ by
     obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := exists_limit h1 hα
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((hlim hβ hβl).trans (.mix_left _ hβT)).stage
-      (Φ := AddsCohen) (supplies_niceSpec _ _ _ fun _ hN ↦ addsCohen_cohenBounded hN) hβ hK⟩
+      (Φ := AddsCohen) (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsCohen_cohenBounded hN) hβ hK⟩
   have hother (Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop) (h : Supplies X Φ) :
       Cofinally (withAvoid hB hb R) Φ := fun α hα ↦ by
     obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := exists_limit h2 hα
@@ -112,8 +102,8 @@ theorem exists_qSet_mathias_compactDenseSystem (sh : Bool) :
     cases sh
     · exact iff_of_false Bool.false_ne_true (not_not_intro (existsSouslinTree_of_stages hM hAll
         (fun γ hγ K hK ↦ withAvoid_stage hB hb (supplies_avoid_preservesSouslin hB hb)
-          (CreatureTower.supplies_mix _
-            (CreatureTower.supplies_mix hT supplies_niceCohen_preservesSouslin hXs)
+          (supplies_mix _
+            (supplies_mix hT (supplies_cohen_preservesSouslin M _ _) hXs)
             (supplies_mathias.mono fun N _ h ↦ h ▸ preservesSouslin_mathias N)) hγ hK) hG))
     · cases (hXs : X = smallTreeSpec M)
       exact iff_of_true rfl (not_existsBinarySouslinTreeIn_of_smallTree hAll hCH hother hG)

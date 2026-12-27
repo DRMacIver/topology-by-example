@@ -39,7 +39,7 @@ variable {M : CTM.{u}} {E J o b : ZFSet.{u}} (hE : E ∈ M.carrier) (ho : o ∈ 
 /-- The iterand satisfies the isomorphism condition. -/
 theorem supplies_fillSpec_isPicIn :
     Supplies (fillSpec hE ho hne hJ hJc hb) fun N Q ↦ IsPicIn N.carrier Q :=
-  Described.supplies_spec _ _ fun N hN _ _ _ _ ↦
+  Iterand.Described.supplies_spec _ _ fun N hN _ _ _ _ ↦
     fillStep_cases (Φ := fun Q ↦ IsPicIn N.carrier Q) (hN hJ) hJc (hN ho) hne _
       (fun _ hH ↦ coidealPoset_isPicIn hH) fun _ hC ↦ codedPoset_isPicIn hC (hN hJ) hJc
 
@@ -69,11 +69,7 @@ theorem fillSpec_eval {B : CSIterSpec M (aleph2In M.carrier)} {β : ZFSet.{u}}
               (subset_genericExtension _ hK.one_mem ho) hne hv := by
   refine ⟨famOf_mem (subset_genericExtension _ hK.one_mem ho) (subset_genericExtension _ hK.one_mem
     (entry_mem hb (trans aleph2In_mem hβ))) (genericSet_mem_genericExtension _ hK.toIsFilter), ?_⟩
-  refine ((fillData M.carrier hE ho hne hJ hJc).eval_eq hb (trans aleph2In_mem hβ) _ rfl _
-    ?_ ?_ ?_ hK).trans rfl
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
+  exact (fillData M.carrier hE ho hne hJ hJc).eval_of_sameStage hb (.mix_left hE hβE) hβ hK
 
 /-- An iteration with this iterand at the stages in `E` prolongs a tower. -/
 theorem usesSteps_mix {B : CSIterSpec M (aleph2In M.carrier)}

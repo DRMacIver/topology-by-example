@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.FilterMiller.Reaping
 public import TopologyByExample.Forcing.FilterMiller.Spec
 public import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.Boolean.Equality
 import TopologyByExample.Forcing.FilterMiller.Real
 import TopologyByExample.Forcing.ProperIteration.Iterands
 
@@ -72,11 +71,8 @@ theorem preservesPPoints_fmPoset : PreservesPPoints N (fmPoset N.carrier) :=
   fun _ hu _ hH ↦ generates_of_decisions hu (fun _ _ h _ hx ↦ decisions hu h hx) hH
 
 /-- The iterand is the forcing with big families. -/
-theorem supplies_fmPoset : Supplies (iterSpec M) fun N Q ↦ Q = fmPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact ForcingPoset.ext_fields ((Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK))
-    ((Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK))
-    ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
+theorem supplies_fmPoset : Supplies (iterSpec M) fun N Q ↦ Q = fmPoset N.carrier :=
+  (described M.carrier).supplies_spec (empty_mem _) fun _ _ _ _ _ _ ↦ rfl
 
 /-- The iterand satisfies the isomorphism condition. -/
 theorem supplies_isPicIn : Supplies (iterSpec M) fun N Q ↦ IsPicIn N.carrier Q :=

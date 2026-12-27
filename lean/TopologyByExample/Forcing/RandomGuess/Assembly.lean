@@ -127,30 +127,12 @@ theorem steps_totallyProper (h : IsGround V ι r U) {N : CTM.{u}} {Q : ForcingPo
   obtain ⟨δ, hδ, rfl⟩ := hT
   exact ⟨h1, h2⟩
 
-/-- The trivial poset is totally proper. -/
-private theorem totallyProper_onePoset (N : Set ZFSet.{u}) [TransitiveModel N] :
-    TotallyProper N (onePoset N) := by
-  intro θ _ _ _ _ K _ _ _ t ht htK
-  refine ⟨t, (onePoset N).le_refl t ht, fun D hD hs hd ↦ ?_⟩
-  obtain ⟨d, hdD, hdt⟩ := hd t ht
-  obtain rfl : d = t := (ZFSet.mem_singleton.mp (hs hdD)).trans (ZFSet.mem_singleton.mp ht).symm
-  exact ⟨d, hdD, htK, hdt⟩
-
 /-- The iterands for decoded trees have the one-step property for the systems of the ground
 model. -/
 theorem supplies_tree_steps {M : CTM.{u}} (h : IsGround V ι r U) {k b : ZFSet.{u}}
     (hk : k ∈ M.carrier) (hb : b ∈ M.carrier) :
     Supplies (treeSpec M hk hb) (SystemSteps V U O J p₀) :=
-  (treeData M hk).supplies_spec hb fun N hN c g hc hg ↦ by
-    refine steps_totallyProper h ?_
-    change TotallyProper N.carrier
-      (treeStage N.carrier (hN digits_mem) (hN aleph1In_mem) (hN hk) hc hg)
-    by_cases ht : BoundedQSet.IsTask N.carrier (aleph1In M.carrier)
-      (BoundedQSet.treeOf N.carrier (digits M.carrier) (aleph1In M.carrier) k c g)
-    · rw [treeStage_tree ht]
-      exact PartitionQSet.totallyProper_souslinTree _ ht.2
-    · rw [treeStage_one ht]
-      exact totallyProper_onePoset _
+  (PartitionQSet.supplies_tree_totallyProper M hk hb).mono fun _ _ hQ ↦ steps_totallyProper h hQ
 
 /-! ### The iteration -/
 
@@ -167,9 +149,7 @@ structure IsCompanion (M : CTM.{u}) (U : ZFSet.{u} → Set ℕ) (O J p₀ : ZFSe
     (T : CSIterSpec M (aleph2In M.carrier)) : Prop where
   pic : Supplies T fun N Q ↦ IsPicIn N.carrier Q
   steps : Supplies T (SystemSteps M.carrier U O J p₀)
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      T.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames T
 
 variable {T : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
@@ -180,10 +160,7 @@ theorem eval_task (hf : IsFunction b) {β d : ZFSet.{u}} (hβ : β ∈ aleph2In 
     (csIterStageQ M (withCodes h hb T) hβ).eval hK =
       (codeDescribed h).stagePoset _ hK hb (trans aleph2In_mem hβ) := by
   have hs : β ∈ tasks M b := (mem_tasks hf hβ hd).mpr ⟨h0, h1⟩
-  refine (codeDescribed h).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withCodes, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withCodes, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withCodes, mix, ite_eq_left hs]; rfl)
+  exact (codeDescribed h).eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 /-- The iterands for tasks are coding posets. -/
 theorem supplies_code : Supplies ((codeDescribed h).spec hb) fun N Q ↦
@@ -206,14 +183,11 @@ theorem allPic : AllPic (withCodes h hb T) :=
 theorem small_conditions (hCH : CHIn M.carrier) :
     (csIterPoset M (withCodes h hb T) (ZFSet.mem_insert _ _)).P ⊆
       PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((hT.allPic h hb).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h' : γ ∈ tasks M b
-  · simp only [withCodes, mix, ite_eq_left h']
-    have hX : codeT.{u} fullTree ⊆ ZFSet.omega := natSet_subset _
-    refine (codeDescribed h).names_small hcc hs (fun x hx ↦ small_trans omega_small (hX hx)) ?_
-    exact hasInjectionIn_of_subset fullTree_mem fun x hx ↦ omega_subset_alephNatIn 1 (hX hx)
-  · simp only [withCodes, mix, ite_eq_right h']
-    exact hT.small γ P hcc hs
+  refine Iterand.small_conditions_of_stage _ ((hT.allPic h hb).aleph2CC hCH)
+    (.mix _ (fun _ _ hcc hs ↦ ?_) hT.small) _ _
+  have hX : codeT.{u} fullTree ⊆ ZFSet.omega := natSet_subset _
+  refine (codeDescribed h).names_small hcc hs (fun x hx ↦ small_trans omega_small (hX hx)) ?_
+  exact hasInjectionIn_of_subset fullTree_mem fun x hx ↦ omega_subset_alephNatIn 1 (hX hx)
 
 /-- **There are good submodels at all stages of the iteration.** -/
 theorem supplied (hO : O ∈ M.carrier) (hJ : J ∈ M.carrier) (hp : p₀ ∈ M.carrier)

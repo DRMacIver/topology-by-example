@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.Iteration.CHStages
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Iteration.SmallFamilies
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
 # The continuum after a countable-support iteration over CH

@@ -45,7 +45,7 @@ theorem isPartner_miller : IsPartner (millerIterSpec M) where
   localizes := fun _ β hβ P ho Q h₁ h₂ h₃ K hK H hH ↦
     ((supplies_miller_hasLaverProperty β hβ P ho Q h₁ h₂ h₃ K hK H hH).of_subset
       (subset_genericExtension P hK.one_mem)).localizesIn _ _
-  small := fun _ _ hcc hs _ hτ ↦ small_niceName hcc hs hτ
+  small := fun _ _ hcc hs _ hτ ↦ Iterand.small_niceName hcc hs hτ
 
 /-- Souslin trees and Miller forcing can be used at the odd stages without a task. -/
 theorem isPartner_trees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
@@ -57,12 +57,7 @@ theorem isPartner_trees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
     exact CreatureModel.localizesIn_of_slalom (V := (M.extend P hK).carrier)
       (subset_genericExtension P hK.one_mem)
       (supplies_tree_slalom M hk hb β hβ P ho Q h₁ h₂ h₃ K hK H hH) _ _
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [withTrees, mix, ite_eq_left h]
-      exact treeSpec_small M hk hb γ P hcc hs
-    · simp only [withTrees, mix, ite_eq_right h]
-      exact isPartner_miller.small γ P hcc hs
+  small := .mix _ (treeSpec_small M hk hb) isPartner_miller.small
 
 /-- The iteration uses the trees at the tagged stages if the bookkeeping gives the empty set at even
 stages. -/

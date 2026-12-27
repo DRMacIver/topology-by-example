@@ -160,34 +160,17 @@ structure IsFiller (J : CSIterSpec M (aleph2In M.carrier)) : Prop where
   /-- No countable sequences are added. -/
   total : Supplies J fun N Q ↦ TotallyProper N.carrier Q
   /-- The names are small. -/
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      J.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
-
-/-- The names of the conditions in a mixture are small. -/
-theorem mix_small {A A' : CSIterSpec M (aleph2In M.carrier)} {s : ZFSet.{u}} (hs : s ∈ M.carrier)
-    (h : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-      P.P ⊆ PartitionForcing.Small M.carrier →
-        A.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier)
-    (h' : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-      P.P ⊆ PartitionForcing.Small M.carrier →
-        A'.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier)
-    (γ : ZFSet.{u}) (P : ForcingPoset M.carrier) (hcc : HasAleph2CC M.carrier P)
-    (hP : P.P ⊆ PartitionForcing.Small M.carrier) :
-    (mix A A' hs).stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier := by
-  by_cases hγ : γ ∈ s
-  · simpa only [mix, ite_eq_left hγ] using h γ P hcc hP
-  · simpa only [mix, ite_eq_right hγ] using h' γ P hcc hP
+  small : Iterand.HasSmallNames J
 
 /-- The infinite sets modulo finite sets. -/
 theorem isFiller_inf : IsFiller (infChoice M).orders.spec :=
-  ⟨supplies_inf_isPicIn, supplies_inf_totallyProper, fun _ P _ _ ↦
-    (infChoice M).orders.names_small P⟩
+  ⟨supplies_inf_isPicIn, supplies_inf_totallyProper,
+    (infChoice M).orders.names_small⟩
 
 /-- The iterand which adds free sequences. -/
 theorem isFiller_free (F : FarRelationRows.Book M) : IsFiller (freeChoice F).orders.spec :=
   ⟨(supplies_free_isPicIn F).mono fun _ _ h ↦ h.1, (supplies_free_isPicIn F).mono fun _ _ h ↦ h.2,
-    fun _ P _ _ ↦ (freeChoice F).orders.names_small P⟩
+    (freeChoice F).orders.names_small⟩
 
 namespace IsFiller
 
@@ -242,14 +225,14 @@ variable {A A' : CSIterSpec M (aleph2In M.carrier)} {s : ZFSet.{u}} (hs : s ∈ 
 /-- Mixtures can be used in iterations with `𝔡 = ℵ₁`. -/
 theorem isBackdrop_mix (h : IsBackdrop A) (h' : IsBackdrop A') : IsBackdrop (mix A A' hs) :=
   ⟨supplies_mix hs h.pic h'.pic, supplies_mix hs h.bounding h'.bounding,
-    mix_small hs h.small h'.small⟩
+    .mix hs h.small h'.small⟩
 
 /-- Mixtures can be used together with splitting posets. -/
 theorem isPartner_mix {F : SplittingPoset M} (h : F.IsPartner A) (h' : F.IsPartner A') :
     F.IsPartner (mix A A' hs) where
   pic := supplies_mix hs h.pic h'.pic
   localizes := supplies_mix hs h.localizes h'.localizes
-  small := mix_small hs h.small h'.small
+  small := .mix hs h.small h'.small
   rows p hpM hp := supplies_mix hs (h.rows p hpM hp) (h'.rows p hpM hp)
 
 /-- Mixtures can be used together with splitting posets and iterands which add unsplit reals. -/
@@ -257,13 +240,13 @@ theorem isCompanion_mix {F : SplittingPoset M} (h : FiniteNorm.IsCompanion F A)
     (h' : FiniteNorm.IsCompanion F A') : FiniteNorm.IsCompanion F (mix A A' hs) where
   pic := supplies_mix hs h.pic h'.pic
   localizes := supplies_mix hs h.localizes h'.localizes
-  small := mix_small hs h.small h'.small
+  small := .mix hs h.small h'.small
   almostBounding := supplies_mix hs h.almostBounding h'.almostBounding
 
 /-- Mixtures can be used together with the coding posets for `non(ℳ) = ℵ₁ < 𝔡`. -/
 theorem companion_mix {D : RandomGuess.CodingGround M} (h : D.Companion A)
     (h' : D.Companion A') : D.Companion (mix A A' hs) :=
-  ⟨supplies_mix hs h.pic h'.pic, supplies_mix hs h.steps h'.steps, mix_small hs h.small h'.small⟩
+  ⟨supplies_mix hs h.pic h'.pic, supplies_mix hs h.steps h'.steps, .mix hs h.small h'.small⟩
 
 end Mixtures
 

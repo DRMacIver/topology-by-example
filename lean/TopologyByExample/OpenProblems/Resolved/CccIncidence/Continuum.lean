@@ -8,6 +8,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.CH
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Stages
+import TopologyByExample.Forcing.Iteration.SmallFamilies
 
 /-!
 # The power gap for iterations with common labels

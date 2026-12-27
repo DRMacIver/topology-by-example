@@ -6,13 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Iteration.Iterand.Names
 
 /-!
 # Nice names for sets of finite sequences
 
 `laverNiceB M P le` is the set of nice `P`-names for subsets of the tree of finite sequences of
 natural numbers: for every sequence `s` the conditions which are paired with the check name of `s`
-form an antichain. The set is in the model and is definable from the poset. The check names are
+form an antichain. The set is in the model and is definable from the poset. The canonical names are
 members of every countable elementary submodel of a structure `H(θ)`.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
@@ -25,140 +26,40 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-/-- Precomputed map `s ↦ check ∅ s` on `finSeqs ω` inside `M`. -/
-theorem exists_finSeqsCkMap (M : Set ZFSet.{u}) [TransitiveModel M] :
-    ∃ Φ ∈ M, ZFSet.IsFunc (finSeqs ZFSet.omega.{u}) (ran Φ) Φ ∧
-      ∀ s ∈ finSeqs ZFSet.omega.{u}, ZFSet.pair s (check (∅ : ZFSet.{u}) s) ∈ Φ := by
-  have hTrans := TransitiveModel.trans (M := M)
-  have hNe := TransitiveModel.nonempty (M := M)
-  have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
-  have hFS : finSeqs ZFSet.omega.{u} ∈ M := finSeqs_mem_of_mem TransitiveModel.omega_mem
-  have hCk := definable2_check (M := M) h0M
-  obtain ⟨S, hSM, hSMem⟩ := TransitiveModel.replacement_of_definable hCk hFS fun s hs =>
-    ⟨check ∅ s, ⟨check_mem h0M (hTrans hFS hs), rfl⟩, fun _ ⟨_, h⟩ => h⟩
-  let Φ := ZFSet.sep (fun z => ∃ s ∈ finSeqs ZFSet.omega.{u}, ∃ c ∈ S,
-    z = ZFSet.pair s c ∧ c = check (∅ : ZFSet.{u}) s) (ZFSet.prod (finSeqs ZFSet.omega.{u}) S)
-  have hΦM : Φ ∈ M := TransitiveModel.sep_mem_of_definable
-    ((DefinablePred.bex_const hTrans hFS (DefinablePred.bex_const hTrans hSM
-      ((Delta0Pred.isPair hTrans hNe 1 0 2).toDefinable.and
-        (hCk.reindex (fun | 0 => 1 | _ => 0))))).of_iff fun _ _ => by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ])
-    (TransitiveModel.prod_mem hFS hSM)
-  refine ⟨Φ, hΦM, ⟨fun z hz => by
-      obtain ⟨_, s, hs, _, _, rfl, _⟩ := ZFSet.mem_sep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨hs, mem_ran.mpr ⟨s, hz⟩⟩,
-    fun s hs => by
-      have hcS : check ∅ s ∈ S := (hSMem _).mpr ⟨check_mem h0M (hTrans hFS hs), s, hs, rfl⟩
-      refine ⟨check ∅ s, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hcS⟩,
-        s, hs, check ∅ s, hcS, rfl, rfl⟩, fun c' hc' => ?_⟩
-      obtain ⟨_, _, _, _, _, hEq, hc'Eq⟩ := ZFSet.mem_sep.mp hc'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq; exact hc'Eq⟩,
-    fun s hs => by
-      have hcS : check ∅ s ∈ S := (hSMem _).mpr ⟨check_mem h0M (hTrans hFS hs), s, hs, rfl⟩
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hcS⟩, s, hs, check ∅ s, hcS, rfl, rfl⟩⟩
+/-- The nice names for sets of finite sequences of natural numbers. -/
+def laverNiceB (M : Set ZFSet.{u}) [TransitiveModel M] (P le : ZFSet.{u}) : ZFSet.{u} :=
+  Iterand.niceN M (Iterand.checkN (finSeqs ZFSet.omega)) P le
 
-/-- Lookup map `s ↦ check ∅ s` on `finSeqs ω`. -/
-noncomputable def finSeqsCkMap (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  (exists_finSeqsCkMap M).choose
+section
 
-/-- Image `{ check ∅ s | s ∈ finSeqs ω }`. -/
-noncomputable def finSeqsCkImg (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  ran (finSeqsCkMap M)
+variable {M : Set ZFSet.{u}} [TransitiveModel M] {P le τ : ZFSet.{u}}
 
-theorem finSeqsCkMap_mem (M : Set ZFSet.{u}) [TransitiveModel M] : finSeqsCkMap M ∈ M :=
-  (exists_finSeqsCkMap M).choose_spec.1
+/-- The set of nice names belongs to the model. -/
+theorem laverNiceB_mem (hP : P ∈ M) (hl : le ∈ M) : laverNiceB M P le ∈ M :=
+  Iterand.niceN_mem (Iterand.checkN_mem (finSeqs_mem_of_mem TransitiveModel.omega_mem)) hP hl
 
-theorem finSeqsCkImg_mem (M : Set ZFSet.{u}) [TransitiveModel M] : finSeqsCkImg M ∈ M :=
-  ran_mem (finSeqsCkMap_mem M)
-
-theorem finSeqsCkMap_isFunc (M : Set ZFSet.{u}) [TransitiveModel M] :
-    ZFSet.IsFunc (finSeqs ZFSet.omega.{u}) (finSeqsCkImg M) (finSeqsCkMap M) :=
-  (exists_finSeqsCkMap M).choose_spec.2.1
-
-theorem pair_mem_finSeqsCkMap {M : Set ZFSet.{u}} [TransitiveModel M] {s c : ZFSet.{u}} :
-    ZFSet.pair s c ∈ finSeqsCkMap M ↔ s ∈ finSeqs ZFSet.omega.{u} ∧ c = check (∅ : ZFSet.{u}) s :=
-  ⟨fun h => let hs := (ZFSet.pair_mem_prod.mp ((finSeqsCkMap_isFunc M).1 h)).1
-      ⟨hs, (isFunction_of_isFunc (finSeqsCkMap_isFunc M)).2 s c _ h
-        ((exists_finSeqsCkMap M).choose_spec.2.2 s hs)⟩,
-    fun ⟨hs, hc⟩ => hc ▸ (exists_finSeqsCkMap M).choose_spec.2.2 s hs⟩
-
-theorem mem_finSeqsCkImg {M : Set ZFSet.{u}} [TransitiveModel M] {c : ZFSet.{u}} :
-    c ∈ finSeqsCkImg M ↔ ∃ s ∈ finSeqs ZFSet.omega.{u}, c = check (∅ : ZFSet.{u}) s := by
-  simp only [finSeqsCkImg, mem_ran, pair_mem_finSeqsCkMap]
-
-/-- Nice `P`-names for subsets of `finSeqs ω`: subsets `τ ⊆ finSeqsCkImg M × P`
-whose fibers `{ q ∈ P | (c, q) ∈ τ }` are antichains with respect to `(P, le)`. -/
-noncomputable def laverNiceB (M : Set ZFSet.{u}) [TransitiveModel M] (P le : ZFSet.{u}) :
-    ZFSet.{u} :=
-  ZFSet.sep (fun τ => ∀ c ∈ finSeqsCkImg M, ∀ p₁ ∈ P, ∀ p₂ ∈ P,
-    ZFSet.pair c p₁ ∈ τ → ZFSet.pair c p₂ ∈ τ → p₁ ≠ p₂ →
-      ¬ ∃ r ∈ P, ZFSet.pair r p₁ ∈ le ∧ ZFSet.pair r p₂ ∈ le)
-    (TransitiveModel.powersetIn M (ZFSet.prod (finSeqsCkImg M) P))
-
-theorem laverNiceB_mem {M : Set ZFSet.{u}} [TransitiveModel M] {P le : ZFSet.{u}}
-    (hPM : P ∈ M) (hleM : le ∈ M) : laverNiceB M P le ∈ M := by
-  have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∀ c ∈ ρ 1, ∀ p₁ ∈ ρ 2, ∀ p₂ ∈ ρ 2,
-        ZFSet.pair c p₁ ∈ ρ 0 → ZFSet.pair c p₂ ∈ ρ 0 → p₁ ≠ p₂ →
-          ¬ ∃ r ∈ ρ 2, ZFSet.pair r p₁ ∈ ρ 3 ∧ ZFSet.pair r p₂ ∈ ρ 3) :=
-    PureDelta0.ball 1 (PureDelta0.ball 3 (PureDelta0.ball 4
-      ((PureDelta0.pair_mem 2 1 3).imp ((PureDelta0.pair_mem 2 0 3).imp
-        ((PureDelta0.eq 1 0).not.imp
-          (PureDelta0.bex 5 ((PureDelta0.pair_mem 0 2 7).and (PureDelta0.pair_mem 0 1 7))).not)))))
-  have hD1 := hRaw.toDefinable1 (M := M) [finSeqsCkImg M, P, le] fun z hz => by
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-    rcases hz with rfl | rfl | rfl
-    · exact finSeqsCkImg_mem M
-    · exact hPM
-    · exact hleM
-  exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-    (TransitiveModel.powersetIn_mem (TransitiveModel.prod_mem (finSeqsCkImg_mem M) hPM))
-
-theorem mem_laverNiceB {M : Set ZFSet.{u}} [TransitiveModel M] {P le τ : ZFSet.{u}}
-    (hPM : P ∈ M) :
+/-- The members of the set of nice names. -/
+theorem mem_laverNiceB (hP : P ∈ M) :
     τ ∈ laverNiceB M P le ↔
-      τ ∈ M ∧ τ ⊆ ZFSet.prod (finSeqsCkImg M) P ∧
-      ∀ c ∈ finSeqsCkImg M, ∀ p₁ ∈ P, ∀ p₂ ∈ P,
+      τ ∈ M ∧ τ ⊆ ZFSet.prod (Iterand.checkN (finSeqs ZFSet.omega)) P ∧
+      ∀ c ∈ Iterand.checkN (finSeqs ZFSet.omega.{u}), ∀ p₁ ∈ P, ∀ p₂ ∈ P,
         ZFSet.pair c p₁ ∈ τ → ZFSet.pair c p₂ ∈ τ → p₁ ≠ p₂ →
           ¬ ∃ r ∈ P, ZFSet.pair r p₁ ∈ le ∧ ZFSet.pair r p₂ ∈ le := by
-  unfold laverNiceB
-  rw [ZFSet.mem_sep,
-    TransitiveModel.mem_powersetIn (TransitiveModel.prod_mem (finSeqsCkImg_mem M) hPM)]
-  exact ⟨fun ⟨⟨h1, h2⟩, h3⟩ => ⟨h1, h2, h3⟩, fun ⟨h1, h2, h3⟩ => ⟨⟨h1, h2⟩, h3⟩⟩
+  rw [laverNiceB, Iterand.niceN, ZFSet.mem_sep, Iterand.mem_powN hP
+    (Iterand.checkN_mem (finSeqs_mem_of_mem TransitiveModel.omega_mem)), and_assoc]
 
-theorem definable_laverNiceB (M : Set ZFSet.{u}) [TransitiveModel M] :
-    DefinablePred M (fun ρ => ρ 2 = laverNiceB M (ρ 0) (ρ 1)) := by
-  have hCkImgM : finSeqsCkImg M ∈ M := finSeqsCkImg_mem M
-  have hSubRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      -- `0=τ, 1=P, 2=le, 3=CkImg`
-      (∀ z ∈ ρ 0, ∃ c ∈ ρ 3, ∃ p ∈ ρ 1, z = ZFSet.pair c p) ∧
-      (∀ c ∈ ρ 3, ∀ p₁ ∈ ρ 1, ∀ p₂ ∈ ρ 1,
-        ZFSet.pair c p₁ ∈ ρ 0 → ZFSet.pair c p₂ ∈ ρ 0 → p₁ ≠ p₂ →
-          ¬ ∃ r ∈ ρ 1, ZFSet.pair r p₁ ∈ ρ 2 ∧ ZFSet.pair r p₂ ∈ ρ 2)) :=
-    (PureDelta0.ball 0 (PureDelta0.bex 4 (PureDelta0.bex 3 (PureDelta0.isPair 1 0 2)))).and
-    (PureDelta0.ball 3 (PureDelta0.ball 2 (PureDelta0.ball 3
-      ((PureDelta0.pair_mem 2 1 3).imp ((PureDelta0.pair_mem 2 0 3).imp
-        ((PureDelta0.eq 1 0).not.imp
-          (PureDelta0.bex 4 ((PureDelta0.pair_mem 0 2 6).and (PureDelta0.pair_mem 0 1 6))).not))))))
-  have hMemB : DefinablePred M (fun ρ => ρ 0 ∈ laverNiceB M (ρ 1) (ρ 2)) :=
-    ((hSubRaw.toDefinablePred.reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).spec hCkImgM
-      |>.of_iff fun ρ hρ => by
-        simp only [Function.comp_apply, envCons_zero, envCons_succ]
-        rw [mem_laverNiceB (hρ 1), and_iff_right (hρ 0)]
-        refine and_congr ⟨fun h z hz => let ⟨c, hc, p, hp, hEq⟩ := h z hz
-            hEq ▸ ZFSet.pair_mem_prod.mpr ⟨hc, hp⟩,
-          fun h z hz => let ⟨c, hc, p, hp, hEq⟩ := ZFSet.mem_prod.mp (h hz)
-            ⟨c, hc, p, hp, hEq⟩⟩ Iff.rfl)
-  refine (DefinablePred.all ((PureDelta0.mem 0 3).toPureFormula.toDefinablePred.iff
-    (hMemB.reindex (fun | 0 => 0 | 1 => 1 | _ => 2)))).of_iff fun ρ hρ => ?_
-  simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  constructor
-  · intro hAll
-    ext τ; constructor
-    · intro hτ; exact (hAll τ (TransitiveModel.trans (hρ 2) hτ)).mp hτ
-    · intro hτ; exact (hAll τ (TransitiveModel.trans (laverNiceB_mem (hρ 0) (hρ 1)) hτ)).mpr hτ
-  · rintro hEq τ _; rw [hEq]
+variable (M) in
+/-- The set of nice names is definable from the poset. -/
+theorem definable_laverNiceB : DefinablePred M (fun ρ ↦ ρ 2 = laverNiceB M (ρ 0) (ρ 1)) :=
+  Iterand.definable_niceN (Iterand.checkN_mem (finSeqs_mem_of_mem TransitiveModel.omega_mem))
+
+/-- Nice names are names. -/
+theorem isName_of_mem_laverNiceB (P : ForcingPoset M) (ho : P.one = ∅)
+    (hτ : τ ∈ laverNiceB M P.P P.le) : IsName P.P τ :=
+  Iterand.isName_niceN (Iterand.checkN_mem (finSeqs_mem_of_mem TransitiveModel.omega_mem)) P.P_mem
+    (fun _ ↦ Iterand.isName_checkN (ho ▸ P.one_mem_P)) hτ
+
+end
 
 /-- A countable elementary submodel of `H(θ)`, where `ω ∈ θ`, contains the check name of the tree of
 finite sequences and the check name of every finite sequence. -/

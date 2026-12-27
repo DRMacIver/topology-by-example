@@ -51,10 +51,9 @@ coding forcings and the parameter `w`, and for lists with hits for all late poin
           (hitSet W.carrier T D.B N (Model.height W.carrier N) L)
 
 /-- The forcings for the tasks have guarded generic conditions. -/
-theorem supplies_task_keepsLists : Supplies (spec M D hb) (KeepsLists D w) := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK _ hsub T hT _ θ N L hA hB he hS _ _ _
-  rw [eval_eq_stagePoset D hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
-  exact oneStep_mix (isIndex_extend M hK) (hsub hT) hA hB he hS
+theorem supplies_task_keepsLists : Supplies (spec M D hb) (KeepsLists D w) :=
+  (mixData D).supplies_spec hb fun _ hN _ _ hc hg _ hsub _ hT _ _ _ _ hA hB he hS _ _ _ ↦
+    oneStep_mix (hx := hc) (hg := hg) (isIndex_of_subset hN) (hsub hT) hA hB he hS
 
 /-- **Iterations over a model of `♢*`.** If all iterands of a proper iteration of length `ω₂` have
 guarded generic conditions for lists with hits for all late points, then the last model has a

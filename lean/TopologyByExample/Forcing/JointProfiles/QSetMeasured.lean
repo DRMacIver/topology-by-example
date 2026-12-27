@@ -51,7 +51,7 @@ theorem LaverAlternation.IsAlternation.oneBoundLocalizationIn {M : CTM.{u}}
             ((M.extend _ hK).extend _ hH).carrier) H hH
       · exact hlav (h ▸ hasLaverProperty_of_totallyProper
           (PartitionQSet.totallyProper_souslinTree hT hTS))
-      · exact hlav (h ▸ hasLaverProperty_of_totallyProper (MeasuredModel.totallyProper_one _)))
+      · exact hlav (h ▸ hasLaverProperty_of_totallyProper (RowHitting.totallyProper_onePoint _)))
     (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) (ZFSet.mem_insert _ _)
     hG
   rw [h𝒲, h𝓑] at h

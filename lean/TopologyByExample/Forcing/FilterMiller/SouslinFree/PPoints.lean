@@ -55,32 +55,7 @@ theorem _root_.TopologyByExample.Forcing.RowHitting.TotallyProper.preservesPPoin
       · exact (h w hw.mem_left (hw.trans hv) h').elim
     · exact ⟨w, hw, h'⟩
 
-/-- A poset with only one condition is totally proper. -/
-theorem totallyProper_of_subsingleton {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    (h : ∀ p ∈ Q.P, ∀ q ∈ Q.P, p = q) : TotallyProper V Q := by
-  intro θ _ _ _ _ N _ _ _ T hT hTN
-  refine ⟨T, .refl hT, fun D _ hs hd ↦ ?_⟩
-  obtain ⟨d, hdD, -⟩ := hd T hT
-  obtain rfl := h d (hs hdD) T hT
-  exact ⟨d, hdD, hTN, .refl hT⟩
-
 variable {M : CTM.{u}}
-
-/-- The iterand which destroys all Souslin trees is totally proper. -/
-theorem supplies_treePoset_totallyProper {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
-    (ho : ZFSet.IsOrdinal κ) :
-    Supplies (TreePoset.iterSpec M hκ ho) fun N Q ↦ TotallyProper N.carrier Q := by
-  refine (supplies_treePoset hκ ho).mono fun N _ h ↦ ?_
-  subst h
-  by_cases hw : aleph1In M.carrier = aleph1In N.carrier
-  · rw [hw, TreePoset.orderPoset_aleph1]
-    exact totallyProper_treePoset
-  · have key : ∀ p ∈ (TreePoset.orderPoset N.carrier (aleph1In M.carrier)).P,
-        p = ZFSet.pair ∅ ∅ := fun p hp ↦ by
-      rcases TreePoset.orderPoset_le_iff.mp (ForcingPoset.le_refl _ _ hp) with h | h
-      exacts [(hw h.1).elim, h.2.1]
-    exact totallyProper_of_subsingleton fun p hp q hq ↦ (key p hp).trans (key q hq).symm
-
 variable {A : CSIterSpec M (aleph2In M.carrier)}
 
 /-- If the given iterand preserves P-points, then over a model of the continuum hypothesis the

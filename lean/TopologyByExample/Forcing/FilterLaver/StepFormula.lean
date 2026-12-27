@@ -320,7 +320,7 @@ theorem fillConsts_mem (hE : E ∈ N) (ho : o ∈ N) (hJ : J ∈ N) (i : ℕ) :
 
 /-- The forcings of the stages, as posets given by a formula. -/
 def fillData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) (ho : o ∈ M)
-    (hne : o.Nonempty) (hJ : J ∈ M) (hJc : IsCoding J) : BoundedQSet.Described M where
+    (hne : o.Nonempty) (hJ : J ∈ M) (hJc : IsCoding J) : Iterand.Described M where
   form := FillOn
   par := fillConsts E o J
   X := finSeqs ZFSet.omega
@@ -341,11 +341,11 @@ def fillData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) (ho : o ∈ 
         obtain ⟨s, A, -, rfl⟩ := (mem_coidealP h).mp hp
         exact ZFSet.sep_subset) fun _ hC ↦ codedPoset_subset hC (hN hJ) hJc
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
-    refine fillOn_iff (ρ := BoundedQSet.assign (fillConsts E o J) c g σ τ) (fun i ↦ ?_) (hN hJ)
+    refine fillOn_iff (ρ := Iterand.assign (fillConsts E o J) c g σ τ) (fun i ↦ ?_) (hN hJ)
       hJc (hN ho) hne hc hg rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
     have h (i) : fillConsts E o J i ∈ N := fillConsts_mem (hN hE) (hN ho) (hN hJ) i
-    unfold BoundedQSet.assign
+    unfold Iterand.assign
     split
-    exacts [hσ, hτ, h _, h _, h _, h _, h _, h _, hc, hg, h _, h _, h _, h _]
+    exacts [hσ, hτ, hc, hg, h _]
 
 end TopologyByExample.Forcing.FilterLaver.Iteration

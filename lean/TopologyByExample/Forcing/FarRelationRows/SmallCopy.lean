@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 import TopologyByExample.Forcing.FarRelationRows.TotallyProper
 import TopologyByExample.Forcing.Internal.Club
+import TopologyByExample.Forcing.ProperIteration.Guarded
 
 /-!
 # Iterands with small names
@@ -38,14 +39,6 @@ section Trivial
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-theorem totallyProper_of_subsingleton (Q : ForcingPoset N) (h : ∀ p ∈ Q.P, p = ∅) :
-    TotallyProper N Q := by
-  intro θ _ _ _ _ K _ _ _ t ht htK
-  refine ⟨t, Q.le_refl t ht, fun D hD hs hd ↦ ?_⟩
-  obtain ⟨d, hdD, hdt⟩ := hd t ht
-  obtain rfl : d = t := (h d (hs hdD)).trans (h t ht).symm
-  exact ⟨d, hdD, htK, hdt⟩
-
 variable {X r : ZFSet.{u}} {hX : X ∈ N} {hr : r ∈ N} {h : IsOrderOn X r}
 
 theorem eq_empty_of_trivial (he : r = trivialOrder) : ∀ p ∈ (orderPoset hX hr h).P, p = ∅ := by
@@ -55,7 +48,8 @@ theorem eq_empty_of_trivial (he : r = trivialOrder) : ∀ p ∈ (orderPoset hX h
   exact (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hp)).1
 
 theorem totallyProper_trivial (he : r = trivialOrder) : TotallyProper N (orderPoset hX hr h) :=
-  totallyProper_of_subsingleton _ (eq_empty_of_trivial he)
+  totallyProper_of_subsingleton fun p hp q hq ↦
+    (eq_empty_of_trivial he p hp).trans (eq_empty_of_trivial he q hq).symm
 
 theorem isPicIn_trivial (he : r = trivialOrder) : IsPicIn N (orderPoset hX hr h) := by
   refine isPicIn_of_countable (totallyProper_trivial he).isProperIn fun p hp ↦ ?_

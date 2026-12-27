@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureModel.Iteration
 public import TopologyByExample.Forcing.FilterLaver.SoleFormula
 public import TopologyByExample.Forcing.FilterLaver.StepReflect
-public import TopologyByExample.Forcing.ProperIteration.SameStage
+public import TopologyByExample.Forcing.Iteration.Iterand.Mix
 import TopologyByExample.Forcing.FilterLaver.Filled
 
 /-!
@@ -83,13 +83,13 @@ variable {M : CTM.{u}} {J o b : ZFSet.{u}} (ho : o ∈ M.carrier) (hne : o.Nonem
 /-- The iterand satisfies the isomorphism condition. -/
 theorem supplies_soleSpec_isPicIn :
     Supplies (soleSpec ho hne hJ hJc hb) fun N Q ↦ IsPicIn N.carrier Q :=
-  Described.supplies_spec _ _ fun N hN _ _ hc hg ↦
+  Iterand.Described.supplies_spec _ _ fun N hN _ _ hc hg ↦
     solePoset_isPicIn N (hN hJ) hJc (hN ho) hne (famOf_mem (hN ho) hc hg)
 
 /-- The iterand preserves Souslin trees. -/
 theorem supplies_soleSpec_souslin :
     Supplies (soleSpec ho hne hJ hJc hb) PartitionForcing.Different.PreservesSouslin :=
-  Described.supplies_spec _ _ fun N hN _ _ hc hg ↦
+  Iterand.Described.supplies_spec _ _ fun N hN _ _ hc hg ↦
     preservesSouslin_solePoset N (hN hJ) hJc (hN ho) hne (famOf_mem (hN ho) hc hg)
 
 /-- The iterand can be used at the stages without a task. -/
@@ -98,7 +98,7 @@ theorem isLocalizing_soleSpec (F : SplittingPoset M) :
   pic := supplies_soleSpec_isPicIn ho hne hJ hJc hb
   localizes β hβ P hP Q h₁ h₂ h₃ K hK H hH := by
     have h : Supplies (soleSpec ho hne hJ hJc hb) fun _ Q ↦ HasLaverProperty Q :=
-      Described.supplies_spec _ _ fun N hN _ _ hc hg ↦
+      Iterand.Described.supplies_spec _ _ fun N hN _ _ hc hg ↦
         hasLaverProperty_solePoset N (hN hJ) hJc (hN ho) hne (famOf_mem (hN ho) hc hg)
     exact ((h β hβ P hP Q h₁ h₂ h₃ K hK H hH).of_subset
       (subset_genericExtension P hK.one_mem)).localizesIn _ _

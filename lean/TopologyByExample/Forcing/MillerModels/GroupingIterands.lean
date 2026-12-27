@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.Laver.DominatingReal
 public import TopologyByExample.Forcing.Mathias.Real
 public import TopologyByExample.Forcing.Miller.Grouping
 

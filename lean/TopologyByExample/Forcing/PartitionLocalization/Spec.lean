@@ -75,12 +75,12 @@ theorem consts_mem (D : Params M) (i : ℕ) : consts D i ∈ M := by
 /-- The formula describes the order of the poset of fat trees. -/
 theorem orderOn_iff (D : Params M) (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆ N)
     {c g σ τ : ZFSet.{u}} (hσ : σ ∈ N) (hτ : τ ∈ N) :
-    OrderOn N (assign (consts D) c g σ τ) ↔ (fatPoset D hN).Le σ τ := by
+    OrderOn N (Iterand.assign (consts D) c g σ τ) ↔ (fatPoset D hN).Le σ τ := by
   rw [fatPoset_le hN, ← fatF_iff hσ, ← fatF_iff hτ]
   exact Iff.rfl
 
 /-- The poset of fat trees, given by a formula. -/
-def fatDescribed (D : Params M) : Described M where
+def fatDescribed (D : Params M) : Iterand.Described M where
   form := OrderOn
   par := consts D
   X := D.full

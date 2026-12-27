@@ -151,46 +151,34 @@ theorem withFree_third {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (h : �
     (h' : β ∉ nexts M) (ht : β ∈ thirds M) {K : Set ZFSet.{u}}
     (hK : IsGeneric (poset (S := withFree B (withTree B A)) hβ) K) :
     ∃ π, IsCopy ((csIterStageQ M (withFree B (withTree B A)) hβ).eval hK)
-      ((guessChoice pure_longChainF B).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ)) π := by
-  have hA' := supplies_withTree_isPicIn (B := B) hA
-  obtain ⟨hcc, hs', hpw, -, -, h2⟩ := stage_facts (allPic_withFree B hA') hGCH
-    (small_withFree B hA' hGCH) hβ hK
-  obtain ⟨Q, -, h₁, h₂, h₃⟩ :=
-    (withTree B A).stage_forced β hβ (poset (S := withFree B (withTree B A)) hβ) rfl
-  have he : Q.eval hK = (guessChoice pure_longChainF B).orders.stagePoset _ rfl hK
-      (trans aleph2In_mem hβ) := by
-    refine (guessChoice pure_longChainF B).orders.eval_eq (trans aleph2In_mem hβ) _ rfl _
-      ?_ ?_ ?_ hK
-    · exact h₁.trans (by simp only [withTree, mix, ite_eq_left ht])
-    · exact h₂.trans (by simp only [withTree, mix, ite_eq_left ht])
-    · exact h₃.trans (by simp only [withTree, mix, ite_eq_left ht])
-  rw [eval_rest hβ hK h h', ← he]
-  refine exists_isCopy hβ _ rfl hK hcc hs' hpw h2 Q h₁ h₂ fun x hx ↦ ?_
-  rw [he] at hx
-  have h3 : pairs (aleph2In (M.extend _ hK).carrier) ⊆
-      PartitionForcing.Small (M.extend _ hK).carrier := pairs_small
-  rw [h2] at h3
-  exact h3 (mem_orderPoset.mp hx).1
+      ((guessChoice pure_longChainF B).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ)) π :=
+  withFree_iterand B (supplies_withTree_isPicIn hA) hGCH
+    (I := (guessChoice pure_longChainF B).orders.iterand) (.mix_left _ ht) (.mix_left _ ht)
+    (supplies_choice_small _) hβ h h' hK
 
 /-- **The other stages.** At a stage of none of the three kinds the iterand is a copy of a poset
-with all properties supplied by `A`. -/
-theorem withFree_free {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hΦ : Supplies A Φ)
-    (hs : Supplies A fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier) {β : ZFSet.{u}}
-    (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M) (h' : β ∉ nexts M) (ht : β ∉ thirds M)
+with all properties supplied by an iteration which agrees with `A` at this stage. -/
+theorem withFree_free {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    {R : CSIterSpec M (aleph2In M.carrier)} {β : ZFSet.{u}} (hR : SameStage A R β)
+    (hΦ : Supplies R Φ) (hs : Supplies A fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier)
+    (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M ∧ β ∉ nexts M ∧ β ∉ thirds M)
     {K : Set ZFSet.{u}} (hK : IsGeneric (poset (S := withFree B (withTree B A)) hβ) K) :
     ∃ Q, Φ (M.extend _ hK) Q ∧ ∃ π,
-      IsCopy ((csIterStageQ M (withFree B (withTree B A)) hβ).eval hK) Q π := by
-  have hA' := supplies_withTree_isPicIn (B := B) hA
-  obtain ⟨hcc, hs', hpw, -, -, h2⟩ := stage_facts (allPic_withFree B hA') hGCH
-    (small_withFree B hA' hGCH) hβ hK
-  obtain ⟨Q, -, h₁, h₂, h₃⟩ :=
-    (withTree B A).stage_forced β hβ (poset (S := withFree B (withTree B A)) hβ) rfl
-  have h₁' := h₁
-  have h₂' := h₂
-  simp only [withTree, mix, ite_eq_right ht] at h₁' h₂' h₃
-  refine ⟨Q.eval hK, hΦ β hβ _ rfl Q h₁' h₂' h₃ K hK, ?_⟩
-  rw [eval_rest hβ hK h h']
-  exact exists_isCopy hβ _ rfl hK hcc hs' hpw h2 Q h₁ h₂ (hs β hβ _ rfl Q h₁' h₂' h₃ K hK)
+      IsCopy ((csIterStageQ M (withFree B (withTree B A)) hβ).eval hK) Q π :=
+  withFree_rest B (supplies_withTree_isPicIn hA) hGCH ((SameStage.mix_right _ h.2.2).trans hR) hΦ
+    (supplies_mix _ (supplies_choice_small _) hs) hβ h.1 h.2.1 hK
+
+/-- If the iterand of `A` at a stage of none of the three kinds is given by `I`, then the iterand at
+this stage is a copy of the poset given by `I`. -/
+theorem withFree_free_iterand {I : Iterand M} {β : ZFSet.{u}}
+    (hI : SameStage A (I.spec aleph2In_mem isOrdinal_aleph2In) β)
+    (hs : Supplies A fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier)
+    (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M ∧ β ∉ nexts M ∧ β ∉ thirds M)
+    {K : Set ZFSet.{u}} (hK : IsGeneric (poset (S := withFree B (withTree B A)) hβ) K) :
+    ∃ π, IsCopy ((csIterStageQ M (withFree B (withTree B A)) hβ).eval hK)
+      (I.poset (trans aleph2In_mem hβ) _ rfl hK) π :=
+  withFree_iterand B (supplies_withTree_isPicIn hA) hGCH ((SameStage.mix_right _ h.2.2).trans hI)
+    (.mix_right _ h.2.2) hs hβ h.1 h.2.1 hK
 
 /-- **Arbitrarily late stages.** If the conditions of `A` are small, then every property supplied by
 `A` which passes to copies holds at arbitrarily late stages of the iteration. -/
@@ -200,7 +188,7 @@ theorem cofinally_withTree {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Pro
   intro α hα
   obtain ⟨β, hβ, hαβ, h, h', ht⟩ := exists_free_stage hα
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-  obtain ⟨Q, hQ, π, C⟩ := withFree_free hA hGCH hΦ hs hβ h h' ht hK
+  obtain ⟨Q, hQ, π, C⟩ := withFree_free hA hGCH (.refl _ _) hΦ hs hβ ⟨h, h', ht⟩ hK
   exact hc _ _ _ _ C hQ
 
 /-- **There are no Souslin trees in the last model.** -/

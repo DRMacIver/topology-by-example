@@ -65,19 +65,9 @@ theorem codes_borel_tower (sh : Bool) : (largeB false false true).Codes.{u} sh :
         ZFSet.notMem_empty _ (hbe β he c hc ▸ h0)
       have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
       have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-      refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-      · exact (csIterStageQ_QP _ hβ).trans (by
-          simp only [iterOver, oddSpec, T, ite_true, withTrees, mix, ite_eq_right he,
-            ite_eq_right hs, ite_eq_left ht]
-          rfl)
-      · exact (csIterStageQ_Qle _ hβ).trans (by
-          simp only [iterOver, oddSpec, T, ite_true, withTrees, mix, ite_eq_right he,
-            ite_eq_right hs, ite_eq_left ht]
-          rfl)
-      · exact (csIterStageQ_Qone _ hβ).trans (by
-          simp only [iterOver, oddSpec, T, ite_true, withTrees, mix, ite_eq_right he,
-            ite_eq_right hs, ite_eq_left ht]
-          rfl)
+      exact (treeData M hk).eval_of_sameStage hb
+        (.trans (.mix_right (evens_mem aleph2In_mem) he)
+          (.trans (.mix_right (tasks_mem hb) hs) (.mix_left (tagged_mem hb) ht))) hβ hK
     · obtain ⟨β, hβ, hαβ, -, h⟩ := hbs x hx α hα
       exact ⟨β, hβ, hαβ, h⟩
 

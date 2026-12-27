@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.QSetIteration.Ground
+import TopologyByExample.Forcing.SequentialModels.MartinIterand
 import TopologyByExample.Forcing.UniformisingRows.ProductModel
 import TopologyByExample.Forcing.UniformisingRows.ProductTower
 import TopologyByExample.Forcing.Universe.Borel
@@ -37,36 +38,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel CoherentTree
-
-/-- The poset with one condition. -/
-private noncomputable def onePoset (V : Set ZFSet.{u}) [TransitiveModel V] : ForcingPoset V where
-  P := {∅}
-  le := ZFSet.prod {∅} {∅}
-  one := ∅
-  P_mem := singleton_mem (empty_mem V)
-  le_mem := prod_mem (singleton_mem (empty_mem V)) (singleton_mem (empty_mem V))
-  one_mem := empty_mem V
-  one_mem_P := ZFSet.mem_singleton.mpr rfl
-  le_subset _ h := h
-  le_refl _ h := ZFSet.pair_mem_prod.mpr ⟨h, h⟩
-  le_trans _ _ _ h h' := ZFSet.pair_mem_prod.mpr
-    ⟨(ZFSet.pair_mem_prod.mp h).1, (ZFSet.pair_mem_prod.mp h').2⟩
-  le_one _ h := ZFSet.pair_mem_prod.mpr ⟨h, ZFSet.mem_singleton.mpr rfl⟩
-
-/-- The product of a ccc poset with the poset with one condition is ccc. -/
-private theorem hasCCC_onePoset_prod {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
-    (hQ : HasCCC V Q) : HasCCC V (b3ProdPoset (onePoset V) Q) := by
-  have hR : Definable2 V (fun x p ↦ ∃ z ∈ (onePoset V).P, x = ZFSet.pair z p) :=
-    ((PureDelta0.bex 2 (PureDelta0.isPair 0 2 1)).toDefinable2 (M := V) [(onePoset V).P]
-      (by simp [(onePoset V).P_mem])).of_iff fun _ _ ↦ Iff.rfl
-  refine HasCCC.of_relation hQ hR (fun x hx ↦ ?_) ?_
-  · obtain ⟨z, hz, p, hp, rfl⟩ := ZFSet.mem_prod.mp hx
-    exact ⟨p, hp, z, hz, rfl⟩
-  · rintro x - x' - p hp q hq ⟨z, hz, rfl⟩ ⟨z', hz', rfl⟩ hpq
-    refine (b3ProdPoset_compat_iff (P := onePoset V) (Q := Q) hz hp hz' hq).mpr ⟨?_, hpq⟩
-    have h1 := (onePoset V).one_mem_P
-    rw [ZFSet.mem_singleton.mp hz, ZFSet.mem_singleton.mp hz']
-    exact ⟨_, h1, (onePoset V).le_refl _ h1, (onePoset V).le_refl _ h1⟩
 
 /-- If `S` remains a Souslin tree in the extensions by a ccc poset `Q`, then its product with `Q` is
 ccc. -/
@@ -141,7 +112,7 @@ private theorem exists_product_model (sh : Bool) : ∃ N : CTM.{u},
           (sh = false → U = b3SouslinTreePoset S (hV hS) hSV) := by
     cases sh
     · exact ⟨_, hSQ, fun h ↦ (Bool.false_ne_true h).elim, fun _ ↦ rfl⟩
-    · exact ⟨_, hasCCC_onePoset_prod hQ, fun _ x hx ↦ ZFSet.mem_singleton.mp hx,
+    · exact ⟨_, CodedMartin.onePoset_prod_hasCCC hQ, fun _ x hx ↦ ZFSet.mem_singleton.mp hx,
         fun h ↦ (Bool.false_ne_true h.symm).elim⟩
   obtain ⟨N, I, hI, hIc, hN, hclub, hcover, hc2, hp2, hnon, hcov, hb, hs⟩ :=
     exists_product_iteration (sh = true) (V₀.extend _ hGc) hGCH _ hU

@@ -6,7 +6,5 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Laver.DominatingReal
-public import TopologyByExample.Forcing.Laver.IterandNames
 public import TopologyByExample.Forcing.Laver.Iteration
 public import TopologyByExample.Forcing.Laver.Model
-public import TopologyByExample.Forcing.Laver.StageReals

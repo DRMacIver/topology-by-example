@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Hereditary
-public import TopologyByExample.Forcing.TreePoset.Stage
-import TopologyByExample.Forcing.Boolean.Equality
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 
 /-!
 # Iterands given by names for their orders
@@ -30,7 +28,8 @@ universe u
 
 namespace TopologyByExample.Forcing.NamedOrder
 
-open TransitiveModel PartitionForcing TreePoset
+open TransitiveModel PartitionForcing
+open Iterand (checkN mem_checkN checkN_mem)
 
 /-! ### Orders on subsets of a set -/
 
@@ -316,103 +315,11 @@ theorem definable_forcesLe (β P le p σ τ : ℕ) : DefinablePred M.carrier fun
   · intro h
     exact ⟨_, opairName_mem he (hρ σ) (hρ τ), _, E.name_mem (hρ β) (hρ P) (hρ le), rfl, rfl, h⟩
 
-/-- A name for the conditions at stage `β`. -/
-def stageQP (β P le : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pairSep (fun τ p ↦ E.ForcesLe β P le p τ τ) (pool M.carrier P) P
+variable {β : ZFSet.{u}}
 
-/-- A name for the order at stage `β`. -/
-def stageQle (β P le : ZFSet.{u}) : ZFSet.{u} :=
-  let B := pool M.carrier P
-  ZFSet.pairSep (fun z p ↦ ∃ σ ∈ B, ∃ τ ∈ B,
-    z = opairName ∅ σ τ ∧ E.ForcesLe β P le p σ τ) (opairNameAmbient M.carrier B) P
+section Poset
 
-variable {β P le : ZFSet.{u}}
-
-/-- The name for the conditions belongs to the model. -/
-theorem stageQP_mem (hβ : β ∈ M.carrier) (hP : P ∈ M.carrier) (hl : le ∈ M.carrier) :
-    E.stageQP β P le ∈ M.carrier := by
-  refine pairSep_mem ?_ (pool_mem hP) hP
-  exact (((E.definable_forcesLe 0 1 2 4 3 3).spec hβ).spec hP).spec hl
-
-/-- The name for the order belongs to the model. -/
-theorem stageQle_mem (hβ : β ∈ M.carrier) (hP : P ∈ M.carrier) (hl : le ∈ M.carrier) :
-    E.stageQle β P le ∈ M.carrier := by
-  have hB := pool_mem hP
-  refine pairSep_mem ?_ (opairNameAmbient_mem hB) hP
-  exact DefinablePred.bex_const trans hB (DefinablePred.bex_const trans hB
-    (((definable3_opairName (empty_mem M.carrier)).reindex
-      (fun | 0 => 1 | 1 => 0 | _ => 2)).and
-        ((((E.definable_forcesLe 0 1 2 6 4 3).spec hβ).spec hP).spec hl)))
-
-/-- The members of the name for the order. -/
-theorem mem_stageQle (hP : P ∈ M.carrier) {z : ZFSet.{u}} :
-    z ∈ E.stageQle β P le ↔ ∃ σ ∈ pool M.carrier P, ∃ τ ∈ pool M.carrier P,
-      ∃ p ∈ P, z = ZFSet.pair (opairName ∅ σ τ) p ∧ E.ForcesLe β P le p σ τ := by
-  rw [stageQle, ZFSet.mem_pairSep]
-  constructor
-  · rintro ⟨op, -, p, hp, rfl, σ, hσ, τ, hτ, rfl, h⟩
-    exact ⟨σ, hσ, τ, hτ, p, hp, rfl, h⟩
-  · rintro ⟨σ, hσ, τ, hτ, p, hp, rfl, h⟩
-    exact ⟨_, opairName_mem_ambient (pool_mem hP) hσ hτ, p, hp, rfl, σ, hσ, τ, hτ, rfl, h⟩
-
-/-- An operation with values in the model is definable if membership in its values is. -/
-private theorem eq_value {F : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
-    (hm : ∀ β P le, β ∈ M.carrier → P ∈ M.carrier → le ∈ M.carrier → F β P le ∈ M.carrier)
-    (hd : DefinablePred M.carrier (fun ρ ↦ ρ 0 ∈ F (ρ 1) (ρ 2) (ρ 3))) :
-    DefinablePred M.carrier (fun ρ ↦ ρ 3 = F (ρ 0) (ρ 1) (ρ 2)) := by
-  refine (DefinablePred.all ((DefinablePred.mem nonempty 0 4).iff hd)).of_iff fun ρ hρ ↦ ?_
-  change (∀ x ∈ M.carrier, x ∈ ρ 3 ↔ x ∈ F (ρ 0) (ρ 1) (ρ 2)) ↔ _
-  constructor
-  · intro h
-    exact ZFSet.ext fun x ↦ ⟨fun hx ↦ (h x (trans (hρ 3) hx)).mp hx, fun hx ↦
-      (h x (trans (hm _ _ _ (hρ 0) (hρ 1) (hρ 2)) hx)).mpr hx⟩
-  · intro h x _
-    rw [h]
-
-/-- The name for the conditions is definable from the stage and its poset. -/
-theorem definable_stageQP :
-    DefinablePred M.carrier (fun ρ ↦ ρ 3 = E.stageQP (ρ 0) (ρ 1) (ρ 2)) := by
-  apply eq_value fun β P le hβ hP hl ↦ E.stageQP_mem hβ hP hl
-  have hB := (definable_pool (V := M.carrier)).reindex (fun | 0 => 3 | 1 => 4 | _ => 0)
-  refine (DefinablePred.ex (hB.and (DefinablePred.bex trans 0 (DefinablePred.bex trans 4
-    ((PureDelta0.isPair 1 0 3).toDefinablePred.and
-      (E.definable_forcesLe 4 5 6 0 1 1)))))).of_iff fun ρ hρ ↦ ?_
-  simp only [Function.comp_apply, envCons_zero, envCons_succ, stageQP, ZFSet.mem_pairSep]
-  exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, pool_mem (hρ 2), rfl, h⟩⟩
-
-/-- The name for the order is definable from the stage and its poset. -/
-theorem definable_stageQle :
-    DefinablePred M.carrier (fun ρ ↦ ρ 3 = E.stageQle (ρ 0) (ρ 1) (ρ 2)) := by
-  apply eq_value fun β P le hβ hP hl ↦ E.stageQle_mem hβ hP hl
-  have hB := (definable_pool (V := M.carrier)).reindex (fun | 0 => 3 | 1 => 4 | _ => 0)
-  refine (DefinablePred.ex (hB.and (DefinablePred.bex trans 0 (DefinablePred.bex trans 1
-    (DefinablePred.bex trans 5 ((DefinablePred.pairOpairName 4 2 1 0).and
-      (E.definable_forcesLe 5 6 7 0 2 1))))))).of_iff fun ρ hρ ↦ ?_
-  rw [E.mem_stageQle (hρ 2)]
-  simp only [Function.comp_apply, envCons_zero, envCons_succ]
-  exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, pool_mem (hρ 2), rfl, h⟩⟩
-
-section Eval
-
-variable (P : ForcingPoset M.carrier) (ho : P.one = ∅)
-
-/-- The set `stageQP` is a name. -/
-theorem isName_stageQP : IsName P.P (E.stageQP β P.P P.le) := by
-  rw [isName_iff]
-  intro z hz
-  obtain ⟨τ, hτ, p, hp, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-  exact ⟨τ, p, rfl, hp, (ZFSet.mem_sep.mp hτ).2⟩
-
-include ho in
-/-- The set `stageQle` is a name. -/
-theorem isName_stageQle : IsName P.P (E.stageQle β P.P P.le) := by
-  rw [isName_iff]
-  intro z hz
-  obtain ⟨σ, hs, τ, ht, p, hp, rfl, -⟩ := (E.mem_stageQle P.P_mem).mp hz
-  exact ⟨_, p, rfl, hp, isName_opairName (ho ▸ P.one_mem_P)
-    (ZFSet.mem_sep.mp hs).2 (ZFSet.mem_sep.mp ht).2⟩
-
-variable {G : Set ZFSet.{u}} (hG : IsGeneric P G) (hβ : β ∈ M.carrier)
+variable (P : ForcingPoset M.carrier) (ho : P.one = ∅) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
 
 include ho in
 /-- The order at stage `β` belongs to the model of the stage. -/
@@ -420,155 +327,69 @@ theorem order_mem (hβ : β ∈ M.carrier) :
     val G (E.name β P.P P.le) ∈ (M.extend P hG).carrier :=
   ⟨_, E.name_mem hβ P.P_mem P.le_mem, E.isName hβ P ho, rfl⟩
 
+variable (hβ : β ∈ M.carrier)
+
 /-- The poset at stage `β`. -/
 abbrev stagePoset : ForcingPoset (M.extend P hG).carrier :=
   orderPoset (subset_genericExtension P hG.one_mem E.X_mem) (E.order_mem P ho hG hβ)
     (E.isOrderOn hβ P ho G hG)
 
-include ho hG hβ
+end Poset
 
-/-- The truth lemma for the order of the iterand at stage `β`. -/
-theorem forcesLe_iff {σ τ : ZFSet.{u}} (hσ : σ ∈ pool M.carrier P.P)
-    (hτ : τ ∈ pool M.carrier P.P) :
-    (∃ p ∈ G, E.ForcesLe β P.P P.le p σ τ) ↔
-      ZFSet.pair (val G σ) (val G τ) ∈ val G (E.name β P.P P.le) := by
-  have hB := pool_mem P.P_mem
-  have hop := opairName_mem (empty_mem M.carrier) (trans hB hσ) (trans hB hτ)
-  have hn := E.name_mem hβ P.P_mem P.le_mem
-  have h0 : (∅ : ZFSet.{u}) ∈ G := ho ▸ hG.one_mem
-  rw [← val_opairName h0, truth_mem hG hop hn (isName_opairName (ho ▸ P.one_mem_P)
-    (ZFSet.mem_sep.mp hσ).2 (ZFSet.mem_sep.mp hτ).2) (E.isName hβ P ho)]
-  exact exists_congr fun p ↦ and_congr_right fun hp ↦
-    uniformForcesMem_iff_forcesMem P (trans P.P_mem (hG.subset hp)) hop hn
-
-omit hβ in
-include E in
-/-- The elements of `X` have small names. -/
-theorem exists_name {x : ZFSet.{u}} (hx : x ∈ X) :
-    ∃ τ ∈ pool M.carrier P.P, val G τ = x :=
-  ⟨_, check_mem_pool ho (E.X_small hx), val_check (ho ▸ hG.one_mem) x⟩
-
-/-- The name for the conditions is evaluated to the set of conditions. -/
-theorem val_stageQP : val G (E.stageQP β P.P P.le) = (E.stagePoset P ho hG hβ).P := by
-  ext x
-  have hi : x ∈ (E.stagePoset P ho hG hβ).P ↔
-      x ∈ X ∧ ZFSet.pair x x ∈ val G (E.name β P.P P.le) := mem_orderPoset
-  rw [mem_val, hi]
-  constructor
-  · rintro ⟨τ, p, hp, hg, rfl⟩
-    obtain ⟨σ, hs, q, -, he, hf⟩ := ZFSet.mem_pairSep.mp hp
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    have h := (E.forcesLe_iff P ho hG hβ hs hs).mp ⟨p, hg, hf⟩
-    exact ⟨(ZFSet.pair_mem_prod.mp ((E.isOrderOn hβ P ho G hG).1 h)).1, h⟩
-  · rintro ⟨hx, h⟩
-    obtain ⟨τ, ht, rfl⟩ := E.exists_name P ho hG hx
-    obtain ⟨p, hg, hf⟩ := (E.forcesLe_iff P ho hG hβ ht ht).mpr h
-    exact ⟨τ, p, ZFSet.mem_pairSep.mpr ⟨τ, ht, p, hG.subset hg, rfl, hf⟩, hg, rfl⟩
-
-/-- The name for the order is evaluated to the order. -/
-theorem val_stageQle : val G (E.stageQle β P.P P.le) = (E.stagePoset P ho hG hβ).le := by
-  have he : (∅ : ZFSet.{u}) ∈ G := ho ▸ hG.one_mem
-  change _ = val G (E.name β P.P P.le)
-  ext z
-  rw [mem_val]
-  constructor
-  · rintro ⟨op, p, hp, hg, rfl⟩
-    obtain ⟨σ, hs, τ, ht, q, -, h, hf⟩ := (E.mem_stageQle P.P_mem).mp hp
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-    rw [val_opairName he]
-    exact (E.forcesLe_iff P ho hG hβ hs ht).mp ⟨p, hg, hf⟩
-  · intro hz
-    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp ((E.isOrderOn hβ P ho G hG).1 hz)
-    obtain ⟨σ, hs, rfl⟩ := E.exists_name P ho hG hx
-    obtain ⟨τ, ht, rfl⟩ := E.exists_name P ho hG hy
-    obtain ⟨p, hg, hf⟩ := (E.forcesLe_iff P ho hG hβ hs ht).mpr hz
-    exact ⟨_, p, (E.mem_stageQle P.P_mem).mpr
-      ⟨σ, hs, τ, ht, p, hG.subset hg, rfl, hf⟩, hg, val_opairName he⟩
-
-end Eval
-
-/-- The iterand at stage `β`. -/
-def stageForced (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier) (ho : P.one = ∅) :
-    ForcedPosetData M P where
-  B := pool M.carrier P.P
-  qP := E.stageQP β P.P P.le
-  qLe := E.stageQle β P.P P.le
-  qOne := ∅
-  B_mem := pool_mem P.P_mem
-  Q_P_mem := E.stageQP_mem hβ P.P_mem P.le_mem
-  Q_le_mem := E.stageQle_mem hβ P.P_mem P.le_mem
-  Q_one_mem := empty_mem _
-  B_names := fun _ ht ↦ (ZFSet.mem_sep.mp ht).2
-  Q_P_name := E.isName_stageQP P
-  Q_le_name := E.isName_stageQle P ho
-  Q_one_name := isName_iff.mpr fun _ h ↦ (ZFSet.notMem_empty _ h).elim
-  Q_one_mem_B := ZFSet.mem_sep.mpr
+/-- The named orders as iterands, with small names for the conditions. -/
+def iterand : Iterand M where
+  names P _ := pool M.carrier P
+  ForcesLe := E.ForcesLe
+  one := ∅
+  poset hβ P ho _ hG := E.stagePoset P ho hG hβ
+  names_mem hP _ := pool_mem hP
+  definable_names := definable_pool
+  isName_names _ _ _ hτ := (ZFSet.mem_sep.mp hτ).2
+  definable_forcesLe := E.definable_forcesLe 0 1 2 3 4 5
+  forcesLe_iff hβ P ho G hG σ hσ τ hτ := by
+    have hB := pool_mem P.P_mem
+    have hop := opairName_mem (empty_mem M.carrier) (trans hB hσ) (trans hB hτ)
+    have hn := E.name_mem hβ P.P_mem P.le_mem
+    refine Iff.trans ?_ orderPoset_le.symm
+    rw [← val_opairName (ho ▸ hG.one_mem), truth_mem hG hop hn (isName_opairName
+      (ho ▸ P.one_mem_P) (ZFSet.mem_sep.mp hσ).2 (ZFSet.mem_sep.mp hτ).2) (E.isName hβ P ho)]
+    exact exists_congr fun p ↦ and_congr_right fun hp ↦
+      uniformForcesMem_iff_forcesMem P (trans P.P_mem (hG.subset hp)) hop hn
+  one_mem := empty_mem _
+  one_mem_names _ _ := ZFSet.mem_sep.mpr
     ⟨small_empty, isName_iff.mpr fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
-  evalPoset := fun {G} hG ↦ ⟨E.stagePoset P ho hG hβ,
-    (E.val_stageQP P ho hG hβ).symm, (E.val_stageQle P ho hG hβ).symm, by
-      refine (ZFSet.ext fun z ↦ ?_ : (∅ : ZFSet.{u}) = val G ∅)
-      rw [mem_val]
-      exact ⟨fun h ↦ (ZFSet.notMem_empty _ h).elim,
-        fun ⟨_, _, h, _⟩ ↦ (ZFSet.notMem_empty _ h).elim⟩⟩
-  B_full := by
-    intro r hr σ hσ hσn hf
-    have hq {G : Set ZFSet.{u}} (hG : IsGeneric P G) (hrG : r ∈ G) :
-        val G σ ∈ X ∧ ZFSet.pair (val G σ) (val G σ) ∈ val G (E.name β P.P P.le) := by
-      have hm := (truth_mem hG hσ (E.stageQP_mem hβ P.P_mem P.le_mem) hσn
-        (E.isName_stageQP P)).mpr ⟨r, hrG, hf⟩
-      rw [E.val_stageQP P ho hG hβ] at hm
-      exact mem_orderPoset.mp hm
-    obtain ⟨τ, ht, hv⟩ : ∃ τ ∈ pool M.carrier P.P, ∀ G, IsGeneric P G → r ∈ G →
-        val G τ = val G σ := by
-      rcases E.trivial_or hβ P ho with ⟨hcc, hs⟩ | h
-      · obtain ⟨τ, ht, hv⟩ := exists_small_name P ho hcc hs E.X_mem E.X_small hσ hσn
-        exact ⟨τ, ht, fun G hG hrG ↦ hv G hG (hq hG hrG).1⟩
-      · refine ⟨_, check_mem_pool ho small_empty, fun G hG hrG ↦ ?_⟩
-        have hp := (hq hG hrG).2
-        rw [h G hG] at hp
-        rw [val_check (ho ▸ hG.one_mem)]
-        exact (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hp)).1.symm
-    exact ⟨τ, ht, (forcesEq_iff_forall_generic M P hr (trans (pool_mem P.P_mem) ht) hσ
-      (ZFSet.mem_sep.mp ht).2 hσn).mpr hv⟩
+  poset_one _ _ _ _ _ := (val_empty _).symm
+  exists_name hβ P ho σ hσ hσn := by
+    rcases E.trivial_or hβ P ho with ⟨hcc, hs⟩ | h
+    · obtain ⟨τ, hτ, hv⟩ := exists_small_name P ho hcc hs E.X_mem E.X_small hσ hσn
+      exact ⟨τ, hτ, fun hG hm ↦ hv _ hG (orderPoset_subset hm)⟩
+    · refine ⟨_, check_mem_pool ho small_empty, fun hG hm ↦ ?_⟩
+      have hp := (mem_orderPoset.mp hm).2
+      rw [h _ hG] at hp
+      rw [val_check (ho ▸ hG.one_mem)]
+      exact (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hp)).1.symm
 
 /-- **The iteration of length `ω₂` with the named orders.** -/
-def spec : CSIterSpec M (aleph2In M.carrier) where
-  κ_mem := aleph2In_mem
-  κ_ord := isOrdinal_aleph2In
-  stageB := fun _ P _ ↦ pool M.carrier P
-  stageQP := E.stageQP
-  stageQle := E.stageQle
-  stageQone := fun _ _ _ ↦ ∅
-  stageB_mem := fun _ _ _ _ hP _ ↦ pool_mem hP
-  stageQP_mem := fun _ _ _ ↦ E.stageQP_mem
-  stageQle_mem := fun _ _ _ ↦ E.stageQle_mem
-  stageQone_mem := fun _ _ _ _ _ _ ↦ empty_mem _
-  stageB_def := definable_pool.reindex (· + 1)
-  stageQP_def := E.definable_stageQP
-  stageQle_def := E.definable_stageQle
-  stage_forced := fun _ hβ P ho ↦
-    ⟨E.stageForced (trans aleph2In_mem hβ) P ho, rfl, rfl, rfl, rfl⟩
+def spec : CSIterSpec M (aleph2In M.carrier) := E.iterand.spec aleph2In_mem isOrdinal_aleph2In
 
 /-- Over every poset, the iterand is the named order. -/
 theorem eval_eq (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
     (ho : P.one = ∅) (Q : ForcedPosetData M P) (h₁ : Q.qP = E.spec.stageQP β P.P P.le)
     (h₂ : Q.qLe = E.spec.stageQle β P.P P.le) (h₃ : Q.qOne = E.spec.stageQone β P.P P.le)
     {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
-    Q.eval hK = E.stagePoset P ho hK hβ := by
-  have hp := (Q.eval_P hK).trans ((congrArg (val K) h₁).trans (E.val_stageQP P ho hK hβ))
-  have hl := (Q.eval_le hK).trans ((congrArg (val K) h₂).trans (E.val_stageQle P ho hK hβ))
-  have h1 : (Q.eval hK).one = (E.stagePoset P ho hK hβ).one := by
-    refine ((Q.eval_one hK).trans (congrArg (val K) h₃)).trans (ZFSet.ext fun z ↦ ?_ :
-      val K ∅ = (∅ : ZFSet.{u}))
-    rw [mem_val]
-    exact ⟨fun ⟨_, _, h, _⟩ ↦ (ZFSet.notMem_empty _ h).elim,
-      fun h ↦ (ZFSet.notMem_empty _ h).elim⟩
-  exact ForcingPoset.ext_fields hp hl h1
+    Q.eval hK = E.stagePoset P ho hK hβ :=
+  E.iterand.eval_eq P ho hβ hK Q h₁ h₂ h₃
+
+/-- At a stage at which an iteration agrees with that of `E`, the iterand is the named order. -/
+theorem eval_of_sameStage {S : CSIterSpec M (aleph2In M.carrier)} (h : SameStage S E.spec β)
+    (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K) :
+    (csIterStageQ M S hβ).eval hK = E.stagePoset _ rfl hK (trans aleph2In_mem hβ) :=
+  E.iterand.eval_of_sameStage _ _ h hβ hK
 
 /-- The names of the conditions are small. -/
-theorem names_small (P : ForcingPoset M.carrier) :
-    E.spec.stageB β P.P P.le ⊆ PartitionForcing.Small M.carrier :=
-  fun _ h ↦ (ZFSet.mem_sep.mp (show _ ∈ pool M.carrier P.P from h)).1
+theorem names_small : Iterand.HasSmallNames E.spec :=
+  fun _ P _ _ _ h ↦ (ZFSet.mem_sep.mp (show _ ∈ pool M.carrier P.P from h)).1
 
 end Orders
 

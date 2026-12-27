@@ -113,7 +113,7 @@ private theorem prepared (hCH : CHIn M.carrier) (hB : IsBookkeeping M b)
     _, _, h2, h1, fun ξ hξ hξT h ↦ ?_, fun ξ hξ hξT h ↦ ?_⟩,
     hAll.not_meagreUniformity hCH hG fun α hα ↦ ?_⟩
   · exact ((sameStage_limit D hb hT hB hBe hRs hξ (hl hξ h)).trans
-      (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_niceSilver hξ _
+      (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_silver hξ _
   · exact ((sameStage_limit D hb hT hB hBe hRs hξ (hl hξ h)).trans
       (.mix_left _ hξT)).stage (supplies_random_separable M) hξ _
   · obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := exists_limit h1 hα

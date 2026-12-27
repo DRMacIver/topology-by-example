@@ -68,7 +68,7 @@ theorem CreatureModel.SplittingPoset.IsLocalizing.cofinally_avoidsThin (hT : F.I
   rw [F.eval_task hb (isFunction_of_isFunc hB.1) hβ hβb tag_ne_empty
     (fun h ↦ tag_ne_empty (ZFSet.mem_singleton.mp h)) hK]
   have hv := hT.valid (D := D) hb h𝒲 h𝓑 _ hK
-  have key (E : Described M.carrier) (hE : E = fullDescribed D hs) {N : CTM.{u}}
+  have key (E : Iterand.Described M.carrier) (hE : E = fullDescribed D hs) {N : CTM.{u}}
       (hN : M.carrier ⊆ N.carrier) {d g : ZFSet.{u}} (hd : d ∈ N.carrier) (hg : g ∈ N.carrier)
       (hv : D.Valid N.carrier) : AvoidsThin D.N N (E.poset N.carrier hN hd hg) := by
     subst hE

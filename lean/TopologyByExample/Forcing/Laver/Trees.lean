@@ -195,6 +195,35 @@ theorem isLaverStem_iff_pureDelta0 {T s : ZFSet.{u}}
   · intro hsnT
     exact ⟨snoc t k, hsnT, (isSnoc_iff_pureDelta0 (hSub htT)).mpr rfl⟩
 
+/-- The bounded formula which says that `T` is a Laver tree, with the parameters `F = finSeqs ω` and
+`w = ω`. -/
+def LaverTreeOn (T F w : ZFSet.{u}) : Prop :=
+  T ⊆ F ∧ (∀ t ∈ T, ∀ m ∈ dom t, ∃ r ∈ T, r = restrict t m) ∧
+    ∃ s ∈ T, s ∈ T ∧ (∀ t ∈ T, t ⊆ s ∨ s ⊆ t) ∧
+      (∀ t ∈ T, s ⊆ t → ∀ N ∈ w, ∃ k ∈ w, N ∈ k ∧
+        ∃ u ∈ T, ∃ d ∈ w, (∀ a ∈ d, a ∈ dom t) ∧ (∀ a ∈ dom t, a ∈ d) ∧
+          (∀ x ∈ u, x = ZFSet.pair d k ∨ x ∈ t) ∧ ZFSet.pair d k ∈ u ∧ t ⊆ u)
+
+theorem pureDelta0_laverTreeOn (T F w : ℕ) :
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ LaverTreeOn (ρ T) (ρ F) (ρ w)) :=
+  (PureDelta0.subset T F).and
+    ((PureDelta0.ball T (PureDelta0.ball_dom 0
+        (PureDelta0.bex (T + 2) (pureDelta0_isRestrict 0 2 1)))).and
+      (PureDelta0.bex T (pureDelta0_isLaverStem (w + 1) (T + 1) 0)))
+
+omit [TransitiveModel M] in
+/-- The formula describes the Laver trees of each transitive model. -/
+theorem laverTreeOn_iff {T : ZFSet.{u}} (hT : T ∈ M) :
+    LaverTreeOn T (finSeqs ZFSet.omega) ZFSet.omega ↔ IsLaverTree M T := by
+  constructor
+  · rintro ⟨hSub, hPref, s, _, hSt⟩
+    refine ⟨hT, hSub, fun t ht m hm => ?_, s, (isLaverStem_iff_pureDelta0 hSub).mp hSt⟩
+    obtain ⟨r, hr, rfl⟩ := hPref t ht m hm
+    exact hr
+  · rintro ⟨_, hSub, hPref, s, hSt⟩
+    exact ⟨hSub, fun t ht m hm => ⟨restrict t m, hPref t ht m hm, rfl⟩,
+      s, hSt.1, (isLaverStem_iff_pureDelta0 hSub).mpr hSt⟩
+
 /-- The set of all Laver trees in `M`. -/
 noncomputable def laverP (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   ZFSet.sep (fun T => IsLaverTree M T)
@@ -203,36 +232,9 @@ noncomputable def laverP (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
 theorem laverP_mem : laverP M ∈ M := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hFS : finSeqs ZFSet.omega.{u} ∈ M := finSeqs_mem_of_mem hW
-  have hPow : TransitiveModel.powersetIn M (finSeqs ZFSet.omega.{u}) ∈ M :=
-    TransitiveModel.powersetIn_mem hFS
-  -- Indices: `0 = T, 1 = finSeqs ω, 2 = ω`
-  have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ρ 0 ⊆ ρ 1 ∧
-      (∀ t ∈ ρ 0, ∀ m ∈ dom t, ∃ r ∈ ρ 0, r = restrict t m) ∧
-      ∃ s ∈ ρ 0, s ∈ ρ 0 ∧ (∀ t ∈ ρ 0, t ⊆ s ∨ s ⊆ t) ∧
-        (∀ t ∈ ρ 0, s ⊆ t → ∀ N ∈ ρ 2, ∃ k ∈ ρ 2, N ∈ k ∧
-          ∃ u ∈ ρ 0, ∃ d ∈ ρ 2, (∀ a ∈ d, a ∈ dom t) ∧ (∀ a ∈ dom t, a ∈ d) ∧
-            (∀ x ∈ u, x = ZFSet.pair d k ∨ x ∈ t) ∧ ZFSet.pair d k ∈ u ∧ t ⊆ u)) :=
-    (PureDelta0.subset 0 1).and
-      ((PureDelta0.ball 0 (PureDelta0.ball_dom 0
-          (PureDelta0.bex 2 (pureDelta0_isRestrict 0 2 1)))).and
-        (PureDelta0.bex 0 (pureDelta0_isLaverStem 3 1 0)))
-  have hD1 := hRaw.toDefinable1 (M := M) [finSeqs ZFSet.omega.{u}, ZFSet.omega.{u}] (fun z hz => by
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-    rcases hz with rfl | rfl <;> assumption)
-  have hD1' : Definable1 M (fun T => IsLaverTree M T) := hD1.of_iff fun ρ hρ => by
-    simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-    unfold IsLaverTree
-    have hTM : ρ 0 ∈ M := hρ 0
-    constructor
-    · rintro ⟨hSub, hPref, s, _, hSt⟩
-      refine ⟨hTM, hSub, fun t ht m hm => ?_, s, (isLaverStem_iff_pureDelta0 hSub).mp hSt⟩
-      obtain ⟨r, hr, rfl⟩ := hPref t ht m hm
-      exact hr
-    · rintro ⟨_, hSub, hPref, s, hSt⟩
-      exact ⟨hSub, fun t ht m hm => ⟨restrict t m, hPref t ht m hm, rfl⟩,
-        s, hSt.1, (isLaverStem_iff_pureDelta0 hSub).mpr hSt⟩
-  exact TransitiveModel.sep_mem_of_definable hD1' hPow
+  exact TransitiveModel.sep_mem_of_definable (((pureDelta0_laverTreeOn 0 1 2).toDefinable1 (M := M)
+    [finSeqs ZFSet.omega, ZFSet.omega] (by simp [hFS, hW])).of_iff fun _ hρ ↦
+      laverTreeOn_iff (hρ 0)) (TransitiveModel.powersetIn_mem hFS)
 
 theorem mem_laverP {T : ZFSet.{u}} : T ∈ laverP M ↔ IsLaverTree M T := by
   unfold laverP

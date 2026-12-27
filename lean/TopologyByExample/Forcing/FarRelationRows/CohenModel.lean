@@ -60,7 +60,7 @@ theorem cofinally_withFree {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Pro
   intro α hα
   obtain ⟨β, hβ, hαβ, ⟨h, h'⟩, -⟩ := exists_rest hα
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-  obtain ⟨Q, hQ, π, C⟩ := withFree_rest B hA hGCH hΦ hs hβ h h' hK
+  obtain ⟨Q, hQ, π, C⟩ := withFree_rest B hA hGCH (.refl _ _) hΦ hs hβ h h' hK
   exact hc _ _ _ _ C hQ
 
 /-! ### Cohen forcing -/

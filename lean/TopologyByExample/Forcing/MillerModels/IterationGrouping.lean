@@ -63,13 +63,7 @@ theorem Supplies.atLimits_limitMix (h : Supplies A Φ) :
   intro β hβ hl K hK
   have hs : β ∈ limits (aleph2In M.carrier) := ZFSet.mem_sep.mpr ⟨hβ, hl⟩
   have he := mem_evens_of_isLimitOrdinal hβ hl
-  refine h β hβ _ rfl _ ?_ ?_ ?_ _ hK
-  · exact (csIterStageQ_QP _ hβ).trans
-      (by simp only [alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]; rfl)
+  exact SameStage.stage (.trans (.mix_left _ he) (.mix_left _ hs)) h hβ hK
 
 /-- **Grouping at limit stages gives the grouping principle.** -/
 theorem AllPic.millerGroupingIn (hAll : AllPic S) (hCH : CHIn M.carrier)

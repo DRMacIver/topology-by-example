@@ -55,7 +55,7 @@ theorem IsFreeing.supplies_freeMix (hJ : IsFreeing J)
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hA : Supplies A Φ) (hB : Supplies B Φ)
     (h : ∀ N (Q : ForcingPoset N.carrier), TotallyProper N.carrier Q → Φ N Q) :
     Supplies (freeMix J A B) Φ :=
-  CreatureTower.supplies_mix _ (supplies_limitMix (hJ.total.mono h) hA)
+  supplies_mix _ (supplies_limitMix (hJ.total.mono h) hA)
     (supplies_limitSuccMix hB ((supplies_smallTree_totallyProper M).mono h))
 
 /-- What the four iterands supply holds at every stage of the mixed iteration. -/
@@ -80,7 +80,7 @@ theorem IsFreeing.freeMix_stage_one (hJ : IsFreeing J)
 theorem IsFreeing.allPic_freeMix (hJ : IsFreeing J)
     (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q)
     (hB : Supplies B fun N Q ↦ IsPicIn N.carrier Q) : AllPic (freeMix J A B) :=
-  (CreatureTower.supplies_mix _ (supplies_limitMix hJ.pic hA)
+  (supplies_mix _ (supplies_limitMix hJ.pic hA)
     (supplies_limitSuccMix hB (isBackdrop_smallTree M).pic)).stage
 
 /-- The mixed iteration has small names. -/

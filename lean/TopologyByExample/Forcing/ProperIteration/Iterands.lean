@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Laver.Iteration
 public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.Miller.Proper
 public import TopologyByExample.Forcing.ProperIteration.Alternate
 public import TopologyByExample.Forcing.Sacks.Spec
-import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.Laver.DominatingReal
 import TopologyByExample.Forcing.Mathias.Real
 import TopologyByExample.Forcing.Miller.Real
 import TopologyByExample.Forcing.Sacks.ThinTrees
@@ -75,33 +76,20 @@ theorem addsReal_of_function {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (M := N.carrier) [x, c] (by simp [hx, hc])).of_iff fun _ _ ↦ Iff.rfl) hww
 
 /-- The Laver iterand is Laver forcing. -/
-theorem supplies_laver : Supplies (laverIterSpec M) fun N Q ↦ Q = laverPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact ForcingPoset.ext_fields ((Q.eval_P hK).trans (h₁ ▸ val_laverStageQP M P ho hK))
-    ((Q.eval_le hK).trans (h₂ ▸ val_laverStageQle M P ho hK))
-    ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
+theorem supplies_laver : Supplies (laverIterSpec M) fun N Q ↦ Q = laverPoset N.carrier :=
+  (laverDescribed M.carrier).supplies_spec (empty_mem _) fun _ _ _ _ _ _ ↦ rfl
 
 /-- The Miller iterand is Miller forcing. -/
-theorem supplies_miller : Supplies (millerIterSpec M) fun N Q ↦ Q = millerPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact ForcingPoset.ext_fields ((Q.eval_P hK).trans (h₁ ▸ val_millerStageQP M P ho hK))
-    ((Q.eval_le hK).trans (h₂ ▸ val_millerStageQle M P ho hK))
-    ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
+theorem supplies_miller : Supplies (millerIterSpec M) fun N Q ↦ Q = millerPoset N.carrier :=
+  (millerDescribed M.carrier).supplies_spec (empty_mem _) fun _ _ _ _ _ _ ↦ rfl
 
 /-- The Sacks iterand is Sacks forcing. -/
-theorem supplies_sacks : Supplies (sacksIterSpec M) fun N Q ↦ Q = sacksPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact ForcingPoset.ext_fields ((Q.eval_P hK).trans (h₁ ▸ val_sacksStageQP M P ho hK))
-    ((Q.eval_le hK).trans (h₂ ▸ val_sacksStageQle M P ho hK))
-    ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
+theorem supplies_sacks : Supplies (sacksIterSpec M) fun N Q ↦ Q = sacksPoset N.carrier :=
+  (sacksDescribed M.carrier).supplies_spec (empty_mem _) fun _ _ _ _ _ _ ↦ rfl
 
 /-- The Mathias iterand is Mathias forcing. -/
-theorem supplies_mathias :
-    Supplies (mathiasIterSpec M) fun N Q ↦ Q = mathiasPoset N.carrier := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  exact ForcingPoset.ext_fields ((Q.eval_P hK).trans (h₁ ▸ val_mathiasStageQP M P ho hK))
-    ((Q.eval_le hK).trans (h₂ ▸ val_mathiasStageQle M P ho hK))
-    ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _))
+theorem supplies_mathias : Supplies (mathiasIterSpec M) fun N Q ↦ Q = mathiasPoset N.carrier :=
+  (mathiasDescribed M.carrier).supplies_spec (empty_mem _) fun _ _ _ _ _ _ ↦ rfl
 
 section Pic
 

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
+public import TopologyByExample.Forcing.ProperIteration.Stages
 import TopologyByExample.Forcing.PartitionForcing.NewPoint
 import TopologyByExample.Forcing.ProperIteration.Iterands
 

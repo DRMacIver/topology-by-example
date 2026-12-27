@@ -64,12 +64,8 @@ theorem towerSpec_eval (hE : E ∈ M.carrier) {B : CSIterSpec M (aleph2In M.carr
     (hK : IsGeneric (P (mix (towerSpec M hE) B hE) (ZFSet.mem_insert_of_mem _ hβ)) K) :
     (csIterStageQ M (mix (towerSpec M hE) B hE) hβ).eval hK = stepPoset (M.extend _ hK).carrier
       (tower (M.extend _ hK).carrier E (genericSet (P (mix (towerSpec M hE) B hE)
-        (ZFSet.mem_insert_of_mem _ hβ)) K)) := by
-  refine ((towerData M.carrier hE).eval_eq (empty_mem _) (trans aleph2In_mem hβ) _ rfl _
-    ?_ ?_ ?_ hK).trans rfl
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [mix, ite_eq_left hβE]; rfl)
+        (ZFSet.mem_insert_of_mem _ hβ)) K)) :=
+  (towerData M.carrier hE).eval_of_sameStage (empty_mem _) (.mix_left hE hβE) hβ hK
 
 /-- An iteration which prolongs the tower at the stages in `E` and uses a proper iterand at the
 other stages. -/

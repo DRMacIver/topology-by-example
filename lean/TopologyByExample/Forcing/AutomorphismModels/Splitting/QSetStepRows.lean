@@ -85,9 +85,9 @@ private theorem IsGood.mix {n : Bool} {C B X s : ZFSet.{u}}
     {R R' : CSIterSpec M (aleph2In M.carrier)} (h : IsGood n C B X R) (h' : IsGood n C B X R')
     (hs : s ∈ M.carrier) : IsGood n C B X (ProperIteration.mix R R' hs) :=
   ⟨FarQSetRows.isBackdrop_mix hs h.backdrop h'.backdrop,
-    Forcing.CreatureTower.supplies_mix hs h.lines h'.lines,
-    fun e he ↦ Forcing.CreatureTower.supplies_mix hs (h.two e he) (h'.two e he),
-    fun hn ↦ Forcing.CreatureTower.supplies_mix hs (h.rows hn) (h'.rows hn)⟩
+    ProperIteration.supplies_mix hs h.lines h'.lines,
+    fun e he ↦ ProperIteration.supplies_mix hs (h.two e he) (h'.two e he),
+    fun hn ↦ ProperIteration.supplies_mix hs (h.rows hn) (h'.rows hn)⟩
 
 private theorem isGood_filler {n : Bool} {C B X : ZFSet.{u}}
     {R : CSIterSpec M (aleph2In M.carrier)} (h : IsFiller R) : IsGood n C B X R :=
@@ -98,26 +98,26 @@ private theorem isGood_filler {n : Bool} {C B X : ZFSet.{u}}
 Silver forcing and wide trees. -/
 private theorem exists_lines_good (hCH : CHIn M.carrier) :
     ∃ C B A e X : ZFSet.{u}, PartitionQSet.Lines M.carrier C B A e X ∧
-      (∀ n, IsGood n C B X (niceSplit M)) ∧ (∀ n, IsGood n C B X (niceSilver M)) ∧
+      (∀ n, IsGood n C B X (splitSpec M)) ∧ (∀ n, IsGood n C B X (silverSpec M)) ∧
         IsGood true C B X (wideSpec M aleph2In_mem isOrdinal_aleph2In) := by
   obtain ⟨C, B, A, e, X, L, hs, hX⟩ := exists_lines_silver hCH
     (pair_mem (lineParams_mem (V := M.carrier)) (nodeCode_mem M))
   have hp (W : Set ZFSet.{u}) [TransitiveModel W] {θ N : ZFSet.{u}} (hm : ArithModel W θ N)
       (hN : X ∈ N) := elemSubmodel_pair_proj_mem hm.model.mem hm.model.regular hm.model.elem.2.2
         (hX W θ N hm hN)
-  have hr1 : Supplies (niceSplit M) fun N Q ↦ RowPreserving N.carrier Q :=
-    supplies_niceSplit.mono fun _ _ ⟨h, he⟩ ↦ he ▸ rowPreserving_split h
-  have hr2 : Supplies (niceSilver M) fun N Q ↦ RowPreserving N.carrier Q :=
-    supplies_niceSilver_finitelyDecisive.mono fun _ _ h ↦
+  have hr1 : Supplies (splitSpec M) fun N Q ↦ RowPreserving N.carrier Q :=
+    supplies_split.mono fun _ _ ⟨h, he⟩ ↦ he ▸ rowPreserving_split h
+  have hr2 : Supplies (silverSpec M) fun N Q ↦ RowPreserving N.carrier Q :=
+    supplies_silver_finitelyDecisive.mono fun _ _ h ↦
       PartitionPromise.rowPreserving_of_finitelyDecisive h
-  exact ⟨C, B, A, e, X, L, fun _ ↦ ⟨⟨supplies_niceSplit.mono fun _ _ ⟨h, he⟩ ↦
-      he ▸ isPicIn_split h, supplies_niceSplit.mono fun _ _ ⟨h, he⟩ ↦ he ▸ givesBounding_split h,
-      niceSplit_small⟩, supplies_niceSplit.mono fun W _ ⟨h, he⟩ ↦
+  exact ⟨C, B, A, e, X, L, fun _ ↦ ⟨⟨supplies_split.mono fun _ _ ⟨h, he⟩ ↦
+      he ▸ isPicIn_split h, supplies_split.mono fun _ _ ⟨h, he⟩ ↦ he ▸ givesBounding_split h,
+      splitSpec_small⟩, supplies_split.mono fun W _ ⟨h, he⟩ ↦
         he ▸ preservesLines_split h fun θ N hm hN ↦ (hp W.carrier hm hN).1,
       fun e _ ↦ hr1.mono fun _ _ h ↦ h e, fun _ ↦ hr1⟩,
-    fun _ ↦ ⟨⟨supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h,
-      supplies_niceSilver_givesBounding, niceSilver_small⟩,
-      supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ hs h,
+    fun _ ↦ ⟨⟨supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h,
+      supplies_silver_givesBounding, silverSpec_small⟩,
+      supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ hs h,
       fun e _ ↦ hr2.mono fun _ _ h ↦ h e, fun _ ↦ hr2⟩,
     ⟨isBackdrop_wide M, supplies_wide_preservesLines M (C := C) (Ω := Index M.carrier) (B := B)
       aleph2In_mem isOrdinal_aleph2In fun W _ θ N hm hN ↦ (hp W hm hN).2,
@@ -131,7 +131,7 @@ variable {T T' s b : ZFSet.{u}} (hT : T ∈ M.carrier) (hT' : T' ∈ M.carrier)
 `R` at all other stages. -/
 private noncomputable def limitTrees (R : CSIterSpec M (aleph2In M.carrier)) :
     CSIterSpec M (aleph2In M.carrier) :=
-  mix (niceSplit M) (mix (niceSilver M) R (inter_mem hT' limits_mem)) (inter_mem hT limits_mem)
+  mix (splitSpec M) (mix (silverSpec M) R (inter_mem hT' limits_mem)) (inter_mem hT limits_mem)
 
 variable {R C : CSIterSpec M (aleph2In M.carrier)} (hs : s ∈ M.carrier)
 
@@ -182,16 +182,15 @@ private theorem last_model {n part sh : Bool} {C X p : ZFSet.{u}} (hGCH : GCHIn 
       (h' : Supplies (limitTrees hT hT' R) Φ) {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier)
       {K : Set ZFSet.{u}} (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K) :
       Φ (M.extend _ hK) ((csIterStageQ M S hγ).eval hK) :=
-    Forcing.CreatureTower.supplies_mix hs h h' γ hγ _ rfl _ (csIterStageQ_QP _ hγ)
-      (csIterStageQ_Qle _ hγ) (csIterStageQ_Qone _ hγ) K hK
+    (ProperIteration.supplies_mix hs h h').stage _ hγ _ hK
   have hbd {γ : ZFSet.{u}} (hγ : γ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
       {K : Set ZFSet.{u}} (hK : IsGeneric (csIterPoset M S hγ) K) :
       Forcing.PartitionForcing.Different.Bounding M.carrier (M.extend _ hK).carrier :=
     PartitionForcing.Different.bounding_iteration hprop (fun _ hγ _ hK _ hH ↦
       hstage (supplies_task_givesBounding D hb) hR.backdrop.bounding hγ hK _ hH) _ hγ _ hK
   have hsm : (last S).P ⊆ PartitionForcing.Small M.carrier :=
-    PartitionForcing.Different.small_conditions_of_stage _ (hAll.aleph2CC hCH)
-      (FarQSetRows.mix_small hs (fun _ _ hcc h ↦ taskData_small D hcc h) hR.backdrop.small) _ _
+    Iterand.small_conditions_of_stage _ (hAll.aleph2CC hCH)
+      (.mix hs (fun _ _ hcc h ↦ taskData_small D hcc h) hR.backdrop.small) _ _
   have hQ := existsQSetIn_of_codesOccur D hb L.setting
     (fun β hβ K hK _ hf ↦ (hbd hβ hK).dominated hf) hprop (hAll.aleph2CC hCH) hsm
     hB.isBookkeeping.1 hcodes hG
@@ -232,10 +231,10 @@ private theorem last_model {n part sh : Bool} {C X p : ZFSet.{u}} (hGCH : GCHIn 
   · have hx := hl hξ h
     exact (((SameStage.mix_right hs fun h ↦ hsl ξ h hx).trans (SameStage.mix_right _ fun h ↦
       h12 ξ (ZFSet.mem_inter.mp h).1 hξT)).trans (SameStage.mix_left _
-        (ZFSet.mem_inter.mpr ⟨hξT, hx⟩))).stage supplies_niceSilver hξ _
+        (ZFSet.mem_inter.mpr ⟨hξT, hx⟩))).stage supplies_silver hξ _
   · have hx := hl hξ h
     exact ((SameStage.mix_right hs fun h ↦ hsl ξ h hx).trans (SameStage.mix_left _
-      (ZFSet.mem_inter.mpr ⟨hξT, hx⟩))).stage supplies_niceSplit_catching hξ _
+      (ZFSet.mem_inter.mpr ⟨hξT, hx⟩))).stage supplies_split_catching hξ _
 
 /-- The iteration uses the posets which add free sequences at the stages outside `T` and `T'`. -/
 private theorem usesFree_limitTrees (F : FarRelationRows.Book M) {U : ZFSet.{u}}
@@ -276,13 +275,13 @@ theorem exists_qSet_automorphismsInduced_steps (n part sh : Bool) : ∃ N : CTM.
   let D : BoundedQSet.Ground M.carrier :=
     ⟨B, A, e, L.setting.memB, L.setting.memA, L.setting.meme⟩
   -- The iterand at the late free stages.
-  let R₀ := if n then wideSpec M aleph2In_mem isOrdinal_aleph2In else niceSilver M
+  let R₀ := if n then wideSpec M aleph2In_mem isOrdinal_aleph2In else silverSpec M
   have hR₀ : IsGood n C B X R₀ := by
     cases n
     exacts [hsilver _, hwide]
   have hR₀S : Supplies R₀ PreservesSouslin := by
     cases n
-    exacts [supplies_niceSilver_preservesSouslin, supplies_wide_preservesSouslin M _ _]
+    exacts [supplies_silver_preservesSouslin, supplies_wide_preservesSouslin M _ _]
   have hR₀n (hn : n = true) : Supplies R₀ MakesMeagre := by
     subst hn
     exact supplies_wide_makesMeagre M _ _
@@ -332,13 +331,12 @@ theorem exists_qSet_automorphismsInduced_steps (n part sh : Bool) : ∃ N : CTM.
       | false =>
         obtain ⟨W, hW, hWT⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD
         have hS : Supplies (mix (taskSpec D hb) (limitTrees hT hT' R) hs) PreservesSouslin :=
-          Forcing.CreatureTower.supplies_mix hs (supplies_task_preservesSouslin D hb)
-            (Forcing.CreatureTower.supplies_mix _
-              (supplies_niceSplit.mono fun _ _ ⟨h, he⟩ ↦ he ▸ preservesSouslin_split h)
-              (Forcing.CreatureTower.supplies_mix _ supplies_niceSilver_preservesSouslin hR₀S))
+          ProperIteration.supplies_mix hs (supplies_task_preservesSouslin D hb)
+            (ProperIteration.supplies_mix _
+              (supplies_split.mono fun _ _ ⟨h, he⟩ ↦ he ▸ preservesSouslin_split h)
+              (ProperIteration.supplies_mix _ supplies_silver_preservesSouslin hR₀S))
         have hWG := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH hTK ↦
-          hS γ hγ _ rfl _ (csIterStageQ_QP _ hγ) (csIterStageQ_Qle _ hγ) (csIterStageQ_Qone _ hγ)
-            K hK H hH W (subset_genericExtension _ hK.one_mem hW) hTK) hW hWT _
+          hS.stage γ hγ K hK H hH W (subset_genericExtension _ hK.one_mem hW) hTK) hW hWT _
               (ZFSet.mem_insert _ _) G hG
         exact iff_of_false Bool.false_ne_true (not_not_intro
           ⟨W, subset_genericExtension _ hG.one_mem hW, hWG⟩)
@@ -357,8 +355,8 @@ theorem exists_qSet_automorphismsInduced_steps (n part sh : Bool) : ∃ N : CTM.
     subst hsh
     exact (usesFree_limitTrees hT hT' hs F hgU (fun α h ↦ (hTd α h).2) hTd'
       hsf).splittingFarHasFreeSequenceIn hAll hGCH
-        (PartitionForcing.Different.small_conditions_of_stage _ (hAll.aleph2CC hCH)
-          (FarQSetRows.mix_small hs (fun _ _ hcc h ↦ taskData_small D hcc h) hT0.backdrop.small)
+        (Iterand.small_conditions_of_stage _ (hAll.aleph2CC hCH)
+          (.mix hs (fun _ _ hcc h ↦ taskData_small D hcc h) hT0.backdrop.small)
             _ _) hG
   cases part with
   | false =>

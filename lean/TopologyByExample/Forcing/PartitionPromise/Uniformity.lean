@@ -64,7 +64,7 @@ theorem promiseStages_limitMix (B C : CSIterSpec M (aleph2In M.carrier)) :
     exact ⟨β, hβ, ZFSet.mem_sep.mpr ⟨hβ, hl⟩, hαβ⟩
   · obtain ⟨hβ', hl⟩ := ZFSet.mem_sep.mp hβ
     have he := mem_evens_of_isLimitOrdinal hβ' hl
-    simp only [alternate, limitMix, mix, ite_eq_left hβ, ite_eq_left he, and_self]
+    exact .trans (.mix_left _ he) (.mix_left _ hβ)
 
 /-- When the iterands at the even stages which are not limits are the forcing with promises, all
 promises are met. -/
@@ -83,7 +83,7 @@ theorem promiseStages_nonlimit_of_supplies {B : CSIterSpec M (aleph2In M.carrier
         ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))⟩,
       fun x hx ↦ ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ (hαγ hx))⟩
   · obtain ⟨he, hl⟩ := ZFSet.mem_sdiff.mp hβ
-    simp only [alternate, limitMix, mix, ite_eq_right hl, ite_eq_left he, and_self]
+    exact .trans (.mix_left _ he) (.mix_right _ hl)
 
 /-- When the forcing with promises is used at the even stages which are not limits, all promises are
 met. -/

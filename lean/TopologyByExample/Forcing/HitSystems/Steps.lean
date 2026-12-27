@@ -65,18 +65,14 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}}
 /-- The iterands which destroy all Souslin trees keep systems with hits. -/
 theorem supplies_treePoset_keepsHit (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
     Supplies (TreePoset.iterSpec M hκ ho) (KeepsHit w) := by
-  refine ((supplies_treePoset hκ ho).and (supplies_treePoset_isPicIn hκ ho)).mono fun N _ h ↦ ?_
-  obtain ⟨rfl, h⟩ := h
+  refine (supplies_treePoset hκ ho).mono fun N _ h ↦ ?_
+  subst h
   by_cases hw : aleph1In M.carrier = aleph1In N.carrier
   · rw [hw, TreePoset.orderPoset_aleph1]
     exact fun T hT hd hf H hH ↦ isHitIn_treePoset hT hd hf hH
-  · have hs : (TreePoset.orderPoset N.carrier (aleph1In M.carrier)).P ⊆ {ZFSet.pair ∅ ∅} :=
-      fun p hp ↦ ZFSet.mem_singleton.mpr (by
-        rcases TreePoset.orderPoset_le_iff.mp (ForcingPoset.le_refl _ _ hp) with h | h
-        exacts [(hw h.1).elim, h.2.1])
-    have h0 := pair_mem (empty_mem N.carrier) (empty_mem N.carrier)
-    exact keepsHit_of_countable h.proper (isCountableIn_of_subset (ForcingPoset.P_mem _)
-      (singleton_mem h0) hs (isCountableIn_singleton h0))
+  · refine keepsHit_of_countable (isPicIn_orderPoset _).proper ?_
+    rw [TreePoset.orderPoset, ForcingPoset.guarded_of_not hw]
+    exact isCountableIn_singleton (ForcingPoset.one_mem _)
 
 /-- The Cohen iterands keep systems with hits. -/
 theorem supplies_cohen_keepsHit (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :

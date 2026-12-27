@@ -18,6 +18,7 @@ public import TopologyByExample.Forcing.SouslinExtension.Profile
 import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.Laver.Model
 
 /-!
 # The usual models with a suitable pair of Souslin trees

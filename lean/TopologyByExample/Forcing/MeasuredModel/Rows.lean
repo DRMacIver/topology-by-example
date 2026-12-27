@@ -92,13 +92,6 @@ structure SplittingKeeps : Prop where
   points : ∀ (M : CTM.{u}) (U : ZFSet.{u} → Set ℕ) (D : Params M.carrier), IsMeasured M U D →
     KeepsPoints M D
 
-theorem totallyProper_one (V : CTM.{u}) : TotallyProper V.carrier (onePoset V.carrier) := by
-  intro θ _ _ _ _ K _ _ _ t ht htK
-  refine ⟨t, (onePoset V.carrier).le_refl t ht, fun D hD hs hd ↦ ?_⟩
-  obtain ⟨d, hdD, hdt⟩ := hd t ht
-  obtain rfl : d = t := (ZFSet.mem_singleton.mp (hs hdD)).trans (ZFSet.mem_singleton.mp ht).symm
-  exact ⟨d, hdD, htK, hdt⟩
-
 /-- The parameter may be replaced by a parameter which gives it. -/
 theorem oneStepR_mono {V : CTM.{u}} {T : TestSystem.{u}} {R z z' : ZFSet.{u}}
     {Q : ForcingPoset V.carrier} (h : OneStepR V T R Q z')
@@ -175,7 +168,7 @@ theorem exists_points_step (hK : KeepsPoints M D) {s : ZFSet.{u}}
     exact oneStepR_mono (hp N hMN h1 l hl hreg h1' hd hg hpw k y hk hy) fst_mem
   · exact oneStepR_point_pair (hasLaverProperty_of_totallyProper
       (PartitionQSet.totallyProper_souslinTree hT hTS)) hpr hy (hMN hl) hreg h1'
-  · exact oneStepR_point_pair (hasLaverProperty_of_totallyProper (totallyProper_one _)) hpr hy
+  · exact oneStepR_point_pair (hasLaverProperty_of_totallyProper (totallyProper_onePoint _)) hpr hy
       (hMN hl) hreg h1'
 
 /-- **The splitting number and Borel's conjecture after the alternation.** -/

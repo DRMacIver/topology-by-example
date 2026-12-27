@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.TrivialGluing.Separable
+import TopologyByExample.Forcing.FSRandom.Exhaust
 
 /-!
 # Random forcing is separable

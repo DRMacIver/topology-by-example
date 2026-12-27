@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.BranchingTower.RandomReal
 public import TopologyByExample.Forcing.BranchingTower.Separated
-public import TopologyByExample.Forcing.SilverModels.Described
+public import TopologyByExample.Forcing.SilverModels.Spec
 import TopologyByExample.Forcing.BranchingTower.Escape
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.HittingRows.AvoidIteration
@@ -69,12 +69,9 @@ variable (D : Ground M.carrier) (hb : b ∈ M.carrier)
 first uncountable cardinal of the ground model. -/
 theorem task_keepsEscape (hP : P ∈ M.carrier) (hsep : Separated (aleph1In M.carrier) D.A P) :
     Supplies (spec M D hb) fun N Q ↦
-      aleph1In N.carrier = aleph1In M.carrier → KeepsEscape N.carrier Q := by
-  intro β hβ R ho Q h₁ h₂ h₃ K hK h1
-  have := (M.extend R hK).model
-  rw [eval_eq_stagePoset D hb (TransitiveModel.trans aleph2In_mem hβ) R ho Q h₁ h₂ h₃ hK]
-  exact mixPoset_keepsEscape (W := (M.extend R hK).carrier)
-    (subset_genericExtension R hK.one_mem) h1 _ _ _ _ _ _ hP hsep
+      aleph1In N.carrier = aleph1In M.carrier → KeepsEscape N.carrier Q :=
+  (mixData D).supplies_spec hb fun _ hN _ _ hc hg h1 ↦
+    mixPoset_keepsEscape hN h1 _ _ _ _ hc hg hP hsep
 
 /-- **All iterands preserve the rows used for escaping pairs**, if this holds for the iterands at
 the stages without a task and the tower is separated. -/
@@ -94,33 +91,28 @@ theorem withTasks_keepsEscape {R : CSIterSpec M (aleph2In M.carrier)} (hR : IsBa
 /-- The iteration which uses random forcing at the stages in `T` and Silver forcing at the
 others. -/
 noncomputable abbrev randomSilver (hT : T ∈ M.carrier) : CSIterSpec M (aleph2In M.carrier) :=
-  mix (randomSpec M) (niceSilver M) hT
+  mix (randomSpec M) (silverSpec M) hT
 
 /-- Random forcing and Silver forcing can be used at the stages without a task. -/
 theorem isBackdrop_randomSilver (hT : T ∈ M.carrier) : IsBackdrop (randomSilver hT) where
-  pic := CreatureTower.supplies_mix hT (supplies_random_isPicIn M)
-    (supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h)
-  bounding := CreatureTower.supplies_mix hT (supplies_random_givesBounding M)
-    supplies_niceSilver_givesBounding
-  small γ R hcc hs := by
-    by_cases h : γ ∈ T
-    · simp only [randomSilver, mix, ite_eq_left h]
-      exact randomSpec_small M γ R hcc hs
-    · simp only [randomSilver, mix, ite_eq_right h]
-      exact niceSilver_small γ R hcc hs
+  pic := supplies_mix hT (supplies_random_isPicIn M)
+    (supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h)
+  bounding := supplies_mix hT (supplies_random_givesBounding M)
+    supplies_silver_givesBounding
+  small := .mix _ (randomSpec_small M) silverSpec_small
 
 /-- Random forcing and Silver forcing preserve the rows used for escaping pairs. -/
 theorem randomSilver_keepsEscape (hT : T ∈ M.carrier) :
     Supplies (randomSilver hT) fun N Q ↦ KeepsEscape N.carrier Q :=
-  CreatureTower.supplies_mix hT (supplies_random_keepsEscape M)
-    (supplies_niceSilver_finitelyDecisive.mono fun _ _ h ↦
+  supplies_mix hT (supplies_random_keepsEscape M)
+    (supplies_silver_finitelyDecisive.mono fun _ _ h ↦
       (rowPreserving_of_finitelyDecisive h).keepsEscape)
 
 /-- Random forcing and Silver forcing preserve Souslin trees. -/
 theorem randomSilver_preservesSouslin (hT : T ∈ M.carrier) :
     Supplies (randomSilver hT) PreservesSouslin :=
-  CreatureTower.supplies_mix hT (supplies_random_preservesSouslin M)
-    supplies_niceSilver_preservesSouslin
+  supplies_mix hT (supplies_random_preservesSouslin M)
+    supplies_silver_preservesSouslin
 
 /-- The decoded Souslin trees preserve the rows used for escaping pairs. -/
 theorem withTrees_keepsEscape (hk : k ∈ M.carrier) {R : CSIterSpec M (aleph2In M.carrier)}

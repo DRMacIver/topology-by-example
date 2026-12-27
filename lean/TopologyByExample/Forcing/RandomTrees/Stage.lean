@@ -26,6 +26,8 @@ universe u
 namespace TopologyByExample.Forcing.RandomTrees
 
 open TransitiveModel TreePoset
+open Iterand (powN pairN checkN powN_mem pairN_mem checkN_mem defTerm_powN defTerm_pairN isName_powN
+  isName_pairN isName_checkN Covers covers_checkN)
 
 section Pool
 

@@ -66,17 +66,7 @@ private theorem supplies_miller_pairs : Supplies (millerIterSpec M) fun N Q ↦
 
 private theorem supplies_tree_pairs (hk : k ∈ M.carrier) (hb : b ∈ M.carrier) :
     Supplies (treeSpec M hk hb) fun N Q ↦ RowPreservingFor N.carrier Q (pairRows p) :=
-  (treeData M hk).supplies_spec hb fun N hN c g hc hg ↦ by
-    refine RowHitting.TotallyProper.rowPreserving ?_ _
-    change RowHitting.TotallyProper N.carrier
-      (treeStage N.carrier (hN digits_mem) (hN aleph1In_mem) (hN hk) hc hg)
-    by_cases h : IsTask N.carrier (aleph1In M.carrier)
-        (treeOf N.carrier (digits M.carrier) (aleph1In M.carrier) k c g)
-    · rw [treeStage_tree h]
-      exact PartitionQSet.totallyProper_souslinTree _ h.2
-    · rw [treeStage_one h]
-      exact totallyProper_of_subsingleton fun p hp q hq ↦
-        (ZFSet.mem_singleton.mp hp).trans (ZFSet.mem_singleton.mp hq).symm
+  (PartitionQSet.supplies_tree_totallyProper M hk hb).mono fun _ _ h ↦ h.rowPreserving _
 
 theorem atStages_pairs {D : RandomGuess.CodingGround M} (hb : b ∈ M.carrier)
     (hp : IsCoding p) {T : CSIterSpec M (aleph2In M.carrier)} (hT : Supplies T fun N Q ↦

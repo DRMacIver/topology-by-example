@@ -46,7 +46,7 @@ theorem supplies_smallTree_keepsHit {w : ℕ∞} : Supplies (smallTreeSpec M) (K
   · rw [hw, codedAt_aleph1]
     exact keepsHit_codedPoset
   · refine keepsHit_of_countable totallyProper_codedAt.isProperIn ?_
-    rw [codedAt, ite_eq_right hw]
+    rw [codedAt, ForcingPoset.guarded_of_not hw]
     exact isCountableIn_singleton (empty_mem _)
 
 /-- The iterand destroys the Souslin trees of each preceding extension with the same `ω₁`. -/

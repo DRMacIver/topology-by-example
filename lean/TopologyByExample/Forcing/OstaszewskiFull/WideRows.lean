@@ -38,7 +38,7 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}}
 /-- The iterands with wide trees keep full systems. -/
 theorem SubOstaszewski.supplies_wide_keepsFull (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
     Supplies (wideSpec M hκ ho) KeepsFull :=
-  supplies_niceSpec _ hκ ho fun N hN T hT h hf G hG ↦ by
+  BoundedPoset.supplies _ hκ ho fun N hN T hT h hf G hG ↦ by
     obtain ⟨e, he⟩ := exists_copy (isInjection_nodeCode M) (nodeCode_mem M) hN
     obtain ⟨H, hH, heq⟩ := he.exists_extend hG
     have := isFullIn_of_wide hT h hf hH

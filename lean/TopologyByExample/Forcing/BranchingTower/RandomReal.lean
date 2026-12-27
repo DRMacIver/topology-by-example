@@ -457,9 +457,8 @@ theorem supplies_random_preservesSouslin : Supplies (randomSpec M) PreservesSous
   (supplies_random M).mono fun N _ h ↦ h ▸ preservesSouslin_randomTrees N
 
 /-- The names of the conditions of random forcing are small. -/
-theorem randomSpec_small (γ : ZFSet.{u}) (P : ForcingPoset M.carrier)
-    (hcc : HasAleph2CC M.carrier P) (hs : P.P ⊆ PartitionForcing.Small M.carrier) :
-    (randomSpec M).stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier := by
+theorem randomSpec_small : Iterand.HasSmallNames (randomSpec M) := by
+  intro γ P hcc hs
   have h1 := aleph1In_mem (M := M.carrier)
   have hB := rndBinSeqs_mem (M := M.carrier)
   have hBf : (finSeqs ZFSet.omega.{u}) ∈ M.carrier := finSeqs_mem_of_mem omega_mem

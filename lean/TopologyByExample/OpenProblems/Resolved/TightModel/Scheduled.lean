@@ -8,7 +8,9 @@ module
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Spec
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Size
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Specification
+import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.SequentialModels.SizeBound
 
 /-!
 # The actual prefixes are answered and have size at most ℵ₂
@@ -101,7 +103,16 @@ theorem size (hc : GCHIn M.carrier)
     have hcc' := csIter_stage_hasAleph2CC (d₀.run t) hcc (ZFSet.mem_insert_of_mem _ hb)
     exact hr.size rfl hx hn hc hcc' hs
   rw [h, he]
-  exact hasInjectionIn_niceB_aleph2 (d₀.run t) hcc hc hb hs
+  let A := csIterPoset M (d₀.run t) (ZFSet.mem_insert_of_mem _ hb)
+  have hC := Iterand.checkN_mem (M := M.carrier) (finSeqs_mem_of_mem omega_mem)
+  have h1 := Iterand.hasInjectionIn_checkN_finSeqs M.carrier
+  exact hasInjectionIn_pool hc A hC (hasInjectionIn_trans hC aleph1In_mem aleph2In_mem h1
+    (hasInjectionIn_of_subset aleph1In_mem
+      (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)))
+    hs (laverNiceB_mem A.P_mem A.le_mem)
+    fun τ (hτ : τ ∈ Iterand.niceN M.carrier (Iterand.checkN (finSeqs ZFSet.omega)) A.P A.le) ↦
+      ⟨((Iterand.mem_powN A.P_mem hC).mp (ZFSet.mem_sep.mp hτ).1).2,
+        Iterand.niceN_card (csIter_stage_hasAleph2CC (d₀.run t) hcc _) hC h1 hτ⟩
 
 /-- At even stages the chosen order is used, for every preceding generic. -/
 theorem placed (ha : α ∈ aleph2In M.carrier) (he : α ∈ evens (aleph2In M.carrier))

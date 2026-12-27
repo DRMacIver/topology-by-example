@@ -75,8 +75,7 @@ theorem denseSystem_iterSpec (hT : T ∈ M.carrier) (h : IsDenseSystemIn M.carri
     hc.extend (hS.noNew _) hG (aleph1_stage hS.proper _ hG)⟩
   refine isDenseIn_csIteration hS.proper hT h (fun γ hγ K hK hd ↦ ?_) _ _ G hG
   have h1 := aleph1_stage hS.proper _ hK
-  rw [TreePoset.eval_eq_treePoset rfl _ (csIterStageQ_QP _ hγ) (csIterStageQ_Qle _ hγ)
-    (csIterStageQ_Qone _ hγ) hK h1]
+  rw [TreePoset.stage_eval_eq_treePoset hκ ho hγ hK h1]
   intro H hH
   have hMK := subset_genericExtension _ hK.one_mem hT
   exact isDenseIn_treePoset hMK (h.mono (subset_genericExtension _ hK.one_mem) h1 hd)

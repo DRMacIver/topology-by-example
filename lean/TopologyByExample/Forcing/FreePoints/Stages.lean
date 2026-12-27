@@ -126,17 +126,8 @@ theorem noSequences_third {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (h 
   have hs' : Supplies (withTree B (withSets A)) fun N Q ↦
       Q.P ⊆ PartitionForcing.Small N.carrier :=
     supplies_mix _ (supplies_choice_small _) (supplies_withSets_small hs)
-  obtain ⟨hcc, hsm, hpw, -, -, h2⟩ := stage_facts (allPic_withFree B hA') hGCH
-    (small_withFree B hA' hGCH) hβ hK
-  obtain ⟨Q, -, h₁, h₂, h₃⟩ :=
-    (withTree B (withSets A)).stage_forced β hβ (poset (S := freeSets B A) hβ) rfl
-  have h₁' := h₁
-  have h₂' := h₂
-  have h₃' := h₃
-  simp only [withTree, mix, ite_eq_left ht] at h₁' h₂' h₃'
-  have hQ := supplies_guess_isPicIn pure_longChainF B β hβ _ rfl Q h₁' h₂' h₃' K hK
-  rw [eval_rest hβ hK h h']
-  obtain ⟨π, C⟩ := exists_isCopy hβ _ rfl hK hcc hsm hpw h2 Q h₁ h₂ (hs' β hβ _ rfl Q h₁ h₂ h₃ K hK)
+  obtain ⟨Q, hQ, π, C⟩ := withFree_rest B hA' hGCH (.mix_left _ ht)
+    (supplies_guess_isPicIn pure_longChainF B) hs' hβ h h' hK
   exact passesToCopies_noSequences _ _ _ _ C (noSequences_of_totallyProper hQ.2)
 
 /-- **The iterand at the stages of the fourth kind adds free sets of points.** -/
@@ -148,17 +139,15 @@ theorem addsFreeSets_fourth {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (
   have hs' : Supplies (withTree B (withSets A)) fun N Q ↦
       Q.P ⊆ PartitionForcing.Small N.carrier :=
     supplies_mix _ (supplies_choice_small _) (supplies_withSets_small hs)
-  obtain ⟨hcc, hsm, hpw, -, -, h2⟩ := stage_facts (allPic_withFree B hA') hGCH
+  obtain ⟨hcc, hsm, -⟩ := stage_facts (allPic_withFree B hA') hGCH
     (small_withFree B hA' hGCH) hβ hK
-  obtain ⟨Q, -, h₁, h₂, h₃⟩ :=
-    (withTree B (withSets A)).stage_forced β hβ (poset (S := freeSets B A) hβ) rfl
-  rw [eval_rest hβ hK h h']
-  obtain ⟨π, C⟩ := exists_isCopy hβ _ rfl hK hcc hsm hpw h2 Q h₁ h₂ (hs' β hβ _ rfl Q h₁ h₂ h₃ K hK)
-  refine passesToCopies_addsFreeSets _ _ _ _ C ((isFreeing_freeingChoice M).free β hβ _ rfl hcc hsm
-    Q ?_ ?_ ?_ K hK (iter_aleph1 (allPic_withFree B hA').proper (ZFSet.mem_insert_of_mem _ hβ) hK))
-  · exact h₁.trans (by simp only [withTree, withSets, mix, ite_eq_right ht, ite_eq_left hf]; rfl)
-  · exact h₂.trans (by simp only [withTree, withSets, mix, ite_eq_right ht, ite_eq_left hf]; rfl)
-  · exact h₃.trans (by simp only [withTree, withSets, mix, ite_eq_right ht, ite_eq_left hf]; rfl)
+  obtain ⟨Q, h₁, h₂, h₃, π, C⟩ := exists_copy_data B hA' hGCH hβ h h' (.refl _ _) hs' hK
+  have he : SameStage (withTree B (withSets A)) (freeingChoice M).orders.spec β :=
+    (SameStage.mix_right _ ht).trans (.mix_left _ hf)
+  exact passesToCopies_addsFreeSets _ _ _ _ C ((isFreeing_freeingChoice M).free β hβ _ rfl hcc hsm
+    Q (h₁.trans (congrFun₂ he.qp _ _)) (h₂.trans (congrFun₂ he.qle _ _))
+    (h₃.trans (congrFun₂ he.qone _ _)) K hK
+    (iter_aleph1 (allPic_withFree B hA').proper (ZFSet.mem_insert_of_mem _ hβ) hK))
 
 /-- **Arbitrarily late stages.** Every property supplied by `A` which passes to copies holds at
 arbitrarily late stages of the iteration. -/
@@ -167,18 +156,9 @@ theorem cofinally_freeSets {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Pro
   intro α hα
   obtain ⟨β, hβ, hαβ, h, h', ht, hf⟩ := exists_other_stage hα
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-  have hA' := supplies_withTree_isPicIn (B := B) (supplies_withSets_isPicIn hA)
-  obtain ⟨hcc, hsm, hpw, -, -, h2⟩ := stage_facts (allPic_withFree B hA') hGCH
-    (small_withFree B hA' hGCH) hβ hK
-  obtain ⟨Q, -, h₁, h₂, h₃⟩ :=
-    (withTree B (withSets A)).stage_forced β hβ (poset (S := freeSets B A) hβ) rfl
-  have h₁' := h₁
-  have h₂' := h₂
-  simp only [withTree, withSets, mix, ite_eq_right ht, ite_eq_right hf] at h₁' h₂' h₃
-  rw [eval_rest hβ hK h h']
-  obtain ⟨π, C⟩ := exists_isCopy hβ _ rfl hK hcc hsm hpw h2 Q h₁ h₂
-    (hs β hβ _ rfl Q h₁' h₂' h₃ K hK)
-  exact hc _ _ _ _ C (hΦ β hβ _ rfl Q h₁' h₂' h₃ K hK)
+  obtain ⟨Q, hQ, π, C⟩ := withFree_free (supplies_withSets_isPicIn hA) hGCH (.mix_right _ hf) hΦ
+    (supplies_withSets_small hs) hβ ⟨h, h', ht⟩ hK
+  exact hc _ _ _ _ C hQ
 
 /-- **Every point family of the last model has an uncountable free set of points.** -/
 theorem pointFamiliesFreeIn_freeSets {G : Set ZFSet.{u}}

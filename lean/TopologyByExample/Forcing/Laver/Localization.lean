@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.Laver.Iteration
+import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperPreservation.BoundedReals
 import TopologyByExample.Forcing.ProperPreservation.Model
 
@@ -35,7 +36,8 @@ theorem laverIter_localization (M : CTM.{u}) {G : Set ZFSet.{u}}
     (hG : IsGeneric (laverIterPoset M) G) :
     ∃ w ∈ omegaFunsIn M.carrier, ∀ δ (hδ : δ ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)),
       let N := (M.extend (csIterPoset M (laverIterSpec M) hδ)
-        (laverStageGeneric_isGeneric M hδ hG)).carrier
+        (csIter_generic_restrict (laverIterSpec M) hδ (ZFSet.mem_insert _ _)
+          (csIter_subset_kappa (laverIterSpec M) hδ) hG)).carrier
       ∀ f ∈ omegaFunsIn N, ∀ g ∈ omegaFunsIn (M.extend (laverIterPoset M) hG).carrier,
         ∃ A ∈ N, IsFunction A ∧ dom A = ZFSet.omega ∧ ∀ n ∈ ZFSet.omega,
           apply A n ⊆ insert (apply f n) (apply f n) ∧ HasInjectionIn N (apply A n) (apply w n) ∧

@@ -54,8 +54,7 @@ theorem treeIter_iterSpec (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
     exact (ProperIteration.supplies_treePoset_isPicIn hκ ho c hc _ rfl _
       (csIterStageQ_QP _ hc) (csIterStageQ_Qle _ hc) (csIterStageQ_Qone _ hc) G hG).proper
   refine ⟨⟨stageOne_mem, fun c hc ↦ csIterStageQ_Qone _ hc⟩, hp, fun c hc G hG ↦ ?_⟩
-  exact eval_eq_treePoset rfl _ (csIterStageQ_QP _ hc) (csIterStageQ_Qle _ hc)
-    (csIterStageQ_Qone _ hc) hG (aleph1_stage hp _ hG)
+  exact stage_eval_eq_treePoset hκ ho hc hG (aleph1_stage hp _ hG)
 
 /-- The successor of a stage before the last one is a stage. -/
 theorem succ_stage (hc : c ∈ κ) (S : CSIterSpec M κ) : insert c c ∈ insert κ κ := by

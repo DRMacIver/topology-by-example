@@ -38,38 +38,6 @@ open NamedOrder (IsCopy)
 
 variable {M : CTM.{u}} (D : FarRelationRows.Book M) {A : CSIterSpec M (aleph2In M.carrier)}
 
-/-- **The free stages.** At a stage of none of the three reserved kinds the iterand is a copy of the
-iterand of `A` over the same model. -/
-theorem exists_free_copy (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) (hGCH : GCHIn M.carrier)
-    (hs : Supplies A fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier) {β : ZFSet.{u}}
-    (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M ∧ β ∉ nexts M ∧ β ∉ thirds M)
-    {K : Set ZFSet.{u}} (hK : IsGeneric (csIterPoset M (withFree D (withTree D A))
-      (ZFSet.mem_insert_of_mem _ hβ)) K) :
-    ∃ Q : ForcedPosetData M (csIterPoset M (withFree D (withTree D A))
-        (ZFSet.mem_insert_of_mem _ hβ)),
-      (Q.qP = A.stageQP β (csIterPoset M (withFree D (withTree D A))
-          (ZFSet.mem_insert_of_mem _ hβ)).P
-          (csIterPoset M (withFree D (withTree D A)) (ZFSet.mem_insert_of_mem _ hβ)).le ∧
-        Q.qLe = A.stageQle β (csIterPoset M (withFree D (withTree D A))
-          (ZFSet.mem_insert_of_mem _ hβ)).P
-          (csIterPoset M (withFree D (withTree D A)) (ZFSet.mem_insert_of_mem _ hβ)).le ∧
-        Q.qOne = A.stageQone β (csIterPoset M (withFree D (withTree D A))
-          (ZFSet.mem_insert_of_mem _ hβ)).P
-          (csIterPoset M (withFree D (withTree D A)) (ZFSet.mem_insert_of_mem _ hβ)).le) ∧
-      ∃ π, IsCopy ((csIterStageQ M (withFree D (withTree D A)) hβ).eval hK) (Q.eval hK) π := by
-  obtain ⟨h, h', ht⟩ := h
-  have hA' := supplies_withTree_isPicIn (B := D) hA
-  obtain ⟨hcc, hs', hpw, -, -, h2⟩ := stage_facts (allPic_withFree D hA') hGCH
-    (small_withFree D hA' hGCH) hβ hK
-  obtain ⟨Q, -, h₁, h₂, h₃⟩ := (withTree D A).stage_forced β hβ
-    (csIterPoset M (withFree D (withTree D A)) (ZFSet.mem_insert_of_mem _ hβ)) rfl
-  have h₁' := h₁
-  have h₂' := h₂
-  simp only [withTree, mix, ite_eq_right ht] at h₁' h₂' h₃
-  refine ⟨Q, ⟨h₁', h₂', h₃⟩, ?_⟩
-  rw [eval_rest hβ hK h h']
-  exact exists_isCopy hβ _ rfl hK hcc hs' hpw h2 Q h₁ h₂ (hs β hβ _ rfl Q h₁' h₂' h₃ K hK)
-
 variable {T : CSIterSpec M (aleph2In M.carrier)} {B b : ZFSet.{u}} (hB : B ∈ M.carrier)
   (hb : b ∈ M.carrier)
 
@@ -110,10 +78,9 @@ theorem cofinally_withFreeAvoid (hbf : IsFreeBook M b)
   have ht : β ∉ tasks M b :=
     fun h ↦ ((mem_tasks (isFunction_of_isFunc hbf.1) hβ hβb).mp h).1 rfl
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-  obtain ⟨Q, ⟨h₁, h₂, h₃⟩, π, C⟩ := exists_free_copy D (supplies_withAvoid_isPicIn hB hb hT) hGCH
-    (supplies_withAvoid_small hB hb hs) hβ hfree hK
-  simp only [withAvoid, mix, ite_eq_right ht] at h₁ h₂ h₃
-  exact hc _ _ _ _ C (hΦ β hβ _ rfl Q h₁ h₂ h₃ K hK)
+  obtain ⟨Q, hQ, π, C⟩ := withFree_free (supplies_withAvoid_isPicIn hB hb hT) hGCH
+    (.mix_right _ ht) hΦ (supplies_withAvoid_small hB hb hs) hβ hfree hK
+  exact hc _ _ _ _ C hQ
 
 /-- **The coding stages.** If the bookkeeping gives a task at a free stage, then the iterand is a
 copy of the avoiding poset for this task. -/
@@ -122,12 +89,10 @@ theorem exists_task_copy (hf : IsFunction b) {β E : ZFSet.{u}} (hβ : β ∈ al
     (h1 : tag ∉ E) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (withFreeAvoid D hB hb T) (ZFSet.mem_insert_of_mem _ hβ)) K) :
     ∃ π, IsCopy ((csIterStageQ M (withFreeAvoid D hB hb T) hβ).eval hK)
-      ((avoidData hB).stagePoset _ hK hb (trans aleph2In_mem hβ)) π := by
-  have ht : β ∈ tasks M b := (mem_tasks hf hβ hE).mpr ⟨h0, h1⟩
-  obtain ⟨Q, ⟨h₁, h₂, h₃⟩, π, C⟩ := exists_free_copy D (supplies_withAvoid_isPicIn hB hb hT) hGCH
+      ((avoidData hB).stagePoset _ hK hb (trans aleph2In_mem hβ)) π :=
+  withFree_free_iterand (supplies_withAvoid_isPicIn hB hb hT) hGCH
+    (I := (avoidData hB).iterand hb) (.mix_left _ ((mem_tasks hf hβ hE).mpr ⟨h0, h1⟩))
     (supplies_withAvoid_small hB hb hs) hβ h hK
-  simp only [withAvoid, mix, ite_eq_left ht] at h₁ h₂ h₃
-  exact ⟨π, (avoidData hB).eval_eq hb (trans aleph2In_mem hβ) _ rfl Q h₁ h₂ h₃ hK ▸ C⟩
 
 /-- **An uncountable `Q`-set.** If the bookkeeping takes all small values at arbitrarily late free
 stages, then the coded reals form an uncountable `Q`-set in the last model. -/

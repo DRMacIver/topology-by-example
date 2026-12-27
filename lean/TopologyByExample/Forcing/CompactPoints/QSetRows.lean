@@ -60,9 +60,7 @@ private theorem usesTaskSpec_withPoints (F : FarRelationRows.Book M)
     {D : BoundedQSet.Ground M.carrier} {b : ZFSet.{u}} {hb : b ∈ M.carrier}
     {A : CSIterSpec M (aleph2In M.carrier)} (hB : IsPointBook M b) (hU : UsesTaskSpec D hb A) :
     UsesTaskSpec D hb (withPoints F A) := fun β hβ ↦
-  let h := withPoints_of_isFree F A (hB.isFree_of_mem_tasks hβ)
-  let ⟨h₁, h₂, h₃⟩ := hU β hβ
-  ⟨h.qp.trans h₁, h.qle.trans h₂, h.qone.trans h₃⟩
+  (withPoints_of_isFree F A (hB.isFree_of_mem_tasks hβ)).trans (hU β hβ)
 
 /-- **Sequentially compact families with an uncountable `Q`-set and `𝔡 = non(ℳ) = ℵ₁`.** -/
 theorem exists_qSet_points : ∃ N : CTM.{u},
@@ -109,8 +107,7 @@ theorem exists_qSet_points_uniformity : ∃ N : CTM.{u},
   obtain ⟨p, hpM, hp⟩ := exists_isCoding M.carrier
   let D : BoundedQSet.Ground M.carrier := ⟨B, A, e, C.memB, C.memA, C.meme⟩
   let W := wideSpec M aleph2In_mem isOrdinal_aleph2In
-  have hU : UsesTaskSpec D hb (withOneSided D hb W) := fun β hβ ↦ by
-    simp only [withOneSided, mix, ite_eq_left hβ, and_self]
+  have hU : UsesTaskSpec D hb (withOneSided D hb W) := fun _ hβ ↦ .mix_left _ hβ
   have hA : Supplies (withOneSided D hb W) fun N Q ↦ IsPicIn N.carrier Q :=
     supplies_mix (BoundedQSet.tasks_mem hb) (supplies_task_isPicIn D hb)
       (supplies_wide_isPicIn M aleph2In_mem isOrdinal_aleph2In)
@@ -140,7 +137,7 @@ theorem exists_qSet_points_uniformity : ∃ N : CTM.{u},
       obtain ⟨β, hβ, hαβ, hβf, hβb⟩ := hbk.late ∅ PartitionForcing.small_empty α hα
       have ht : β ∉ BoundedQSet.tasks M b := fun h ↦
         ((BoundedQSet.mem_tasks (isFunction_of_isFunc hbk.func) hβ hβb).mp h).1 rfl
-      exact ⟨β, hβ, hαβ, hβf, by simp only [withOneSided, mix, ite_eq_right ht, and_self]⟩)
+      exact ⟨β, hβ, hαβ, hβf, .mix_right _ ht⟩)
       (supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In) passesToCopies_makesMeagre)
   have hv : InvariantValues (finalModel hG).carrier true false false false true false false :=
     .of_dominating hd (iff_of_true rfl hn)

@@ -99,13 +99,8 @@ theorem exists_ctm_qSet_noSouslin_uniformity :
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
   have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hβb).mp h).1 rfl
   have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-  refine supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In β hβ _ rfl _ ?_ ?_ ?_ K hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withTasks, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withTasks, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withTasks, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
+  exact SameStage.stage (.trans (.mix_right _ hs) (.mix_right _ ht))
+    (supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In) hβ hK
 
 end BoundedQSet
 

@@ -70,7 +70,7 @@ theorem supplies_miller_keepsTight : Supplies (millerIterSpec M) KeepsTight :=
 /-- The iterands with wide trees keep tight systems tight. -/
 theorem supplies_wide_keepsTight (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
     Supplies (Different.wideSpec M hκ ho) KeepsTight :=
-  Different.supplies_niceSpec _ hκ ho fun N hN J O C L R h hf G hG ↦ by
+  BoundedPoset.supplies _ hκ ho fun N hN J O C L R h hf G hG ↦ by
     obtain ⟨e, he⟩ := Different.exists_copy (Different.isInjection_nodeCode M)
       (Different.nodeCode_mem M) hN
     obtain ⟨H, hH, heq⟩ := he.exists_extend hG

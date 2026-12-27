@@ -190,13 +190,7 @@ theorem exists_qSet_noPartition_splitting (sh : Bool) :
       refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
       have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hβb).mp h).1 rfl
       have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-      refine hRm β hβ _ rfl _ ?_ ?_ ?_ K hK
-      · exact (csIterStageQ_QP _ hβ).trans (by
-          simp only [withTasks, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-      · exact (csIterStageQ_Qle _ hβ).trans (by
-          simp only [withTasks, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-      · exact (csIterStageQ_Qone _ hβ).trans (by
-          simp only [withTasks, withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
+      exact SameStage.stage (.trans (.mix_right _ hs) (.mix_right _ ht)) hRm hβ hK
   obtain ⟨G, hG, -⟩ := exists_generic M
     (csIterPoset M (withTasks D hb T) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   obtain ⟨hQ, ha, hc, hp, hd⟩ := hT.last_model D hb C (hM.gch rfl) hbf hbs hG

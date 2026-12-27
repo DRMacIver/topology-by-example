@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.FilterMiller.Reals
+import TopologyByExample.Forcing.Definability.Tail
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.Precaliber.Diagonal
 
@@ -75,8 +76,8 @@ private theorem exists_next {ev : ZFSet.{u} → ZFSet.{u} → ℕ}
       have hαM := trans h1 hα
       refine ⟨ZFSet.pairSep (fun ξ n ↦ de ℕ n = sInf {v | W α r ξ v}) α ZFSet.omega,
         (mem_powersetIn hPM).mpr ⟨?_, fun z hz ↦ ?_⟩, fun ξ hξ n hn ↦ ?_⟩
-      · have h := ((hW.reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)).fix
-          (ρ := fun i ↦ if i = 0 then α else r) (fun i ↦ by split_ifs <;> assumption) 2)
+      · have h := DefinablePred.spec_tail (hW.reindex (fun | 0 => 1 | 1 => 2 | 2 => 3 | _ => 0)) 2
+          (ν := fun i ↦ if i = 0 then α else r) (fun i ↦ by split_ifs <;> assumption)
         exact pairSep_mem (h.of_iff fun ρ _ ↦ by simp) hαM omega_mem
       · obtain ⟨ξ, hξ, n, hn, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
         exact ZFSet.pair_mem_prod.mpr ⟨hO.isTransitive _ hα hξ, hn⟩

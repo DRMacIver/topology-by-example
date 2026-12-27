@@ -82,7 +82,7 @@ iteration. -/
 theorem supplies_withClubs {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : Supplies (clubSpec K hσ hs hb') Φ) (h' : Supplies W Φ) :
     Supplies (withClubs K hσ hs hb' W) Φ :=
-  CreatureTower.supplies_mix _ h h'
+  supplies_mix _ h h'
 
 /-- The iterands preserve Souslin trees if those of `W` do. -/
 theorem supplies_withClubs_preservesSouslin (h : Supplies W PreservesSouslin) :
@@ -96,12 +96,7 @@ theorem isLocalizing_withClubs (h𝒲 : F.𝒲 = widths M.carrier)
   pic := supplies_withClubs K hσ hs hb' (isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).pic hW.pic
   localizes := supplies_withClubs K hσ hs hb' (isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).localizes
     hW.localizes
-  small γ P hcc hs' := by
-    by_cases h : γ ∈ towerStages M b'
-    · simp only [withClubs, mix, ite_eq_left h]
-      exact (isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).small γ P hcc hs'
-    · simp only [withClubs, mix, ite_eq_right h]
-      exact hW.small γ P hcc hs'
+  small := .mix _ (isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).small hW.small
 
 /-- The posets for codes can be used together with a partner of the splitting posets. -/
 theorem isPartner_withClubs (h𝒲 : F.𝒲 = widths M.carrier)

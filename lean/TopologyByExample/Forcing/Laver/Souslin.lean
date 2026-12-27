@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Laver.Iteration
 public import TopologyByExample.Forcing.ProperPreservation.TreeSouslin
 import TopologyByExample.Forcing.Laver.TreeFusion
 import TopologyByExample.Forcing.ProperIteration.Iterands

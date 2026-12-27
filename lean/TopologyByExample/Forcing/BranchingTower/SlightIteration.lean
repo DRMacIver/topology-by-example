@@ -44,9 +44,7 @@ structure IsSlight (T : CSIterSpec M (aleph2In M.carrier)) : Prop where
   /-- The iterands satisfy the isomorphism condition. -/
   pic : Supplies T fun N Q ↦ IsPicIn N.carrier Q
   /-- The names of the conditions are small. -/
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      T.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames T
 
 /-- Tame iterations are slight. -/
 theorem _root_.TopologyByExample.Forcing.AvoidCoding.IsTame.isSlight
@@ -55,13 +53,8 @@ theorem _root_.TopologyByExample.Forcing.AvoidCoding.IsTame.isSlight
 /-- Mixtures of slight iterations are slight. -/
 theorem isSlight_mix {A C : CSIterSpec M (aleph2In M.carrier)} {s : ZFSet.{u}} (hs : s ∈ M.carrier)
     (hA : IsSlight A) (hC : IsSlight C) : IsSlight (mix A C hs) where
-  pic := CreatureTower.supplies_mix hs hA.pic hC.pic
-  small γ P hcc hP := by
-    by_cases h : γ ∈ s
-    · simp only [mix, ite_eq_left h]
-      exact hA.small γ P hcc hP
-    · simp only [mix, ite_eq_right h]
-      exact hC.small γ P hcc hP
+  pic := supplies_mix hs hA.pic hC.pic
+  small := .mix _ hA.small hC.small
 
 variable {T : CSIterSpec M (aleph2In M.carrier)}
 
@@ -72,13 +65,9 @@ theorem IsSlight.allPic (hT : IsSlight T) : AllPic (withAvoid hB hb T) :=
 /-- The conditions of the mixed iteration are small. -/
 theorem IsSlight.small_withAvoid (hT : IsSlight T) (hCH : CHIn M.carrier) :
     (csIterPoset M (withAvoid hB hb T) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((hT.allPic hB hb).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h : γ ∈ tasks M b
-  · simp only [withAvoid, mix, ite_eq_left h]
-    exact avoidSpec_small hB hb γ P hcc hs
-  · simp only [withAvoid, mix, ite_eq_right h]
-    exact hT.small γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((hT.allPic hB hb).aleph2CC hCH)
+    (.mix _ (avoidSpec_small hB hb) hT.small) _ _
 
 /-- **An uncountable `Q`-set.** If the bookkeeping takes all small values arbitrarily late, then the
 coded reals form an uncountable `Q`-set in the last model of the mixed iteration. -/
@@ -151,12 +140,7 @@ variable {k : ZFSet.{u}} (hk : k ∈ M.carrier)
 /-- The decoded trees together with a slight iteration are slight. -/
 theorem IsSlight.withTrees (hT : IsSlight T) : IsSlight (withTrees hb hk T) where
   pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) hT.pic
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [BoundedQSet.withTrees, mix, ite_eq_left h]
-      exact treeSpec_small M hk hb γ P hcc hs
-    · simp only [BoundedQSet.withTrees, mix, ite_eq_right h]
-      exact hT.small γ P hcc hs
+  small := .mix _ (treeSpec_small M hk hb) hT.small
 
 /-- **No Souslin trees.** If the iteration uses the decoded trees at the tagged stages, then there
 are no Souslin trees in the last model. -/
@@ -173,12 +157,6 @@ theorem IsSlight.no_souslinTree (hT : IsSlight T)
     (hT'.small_withAvoid hB hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hbf hbs hG
   have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
   have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-  refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withAvoid, BoundedQSet.withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withAvoid, BoundedQSet.withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withAvoid, BoundedQSet.withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
+  exact (treeData M hk).eval_of_sameStage hb (.trans (.mix_right _ hs) (.mix_left _ ht)) hβ hK
 
 end TopologyByExample.Forcing.BranchingTower

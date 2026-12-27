@@ -84,8 +84,7 @@ theorem cofinally_avoid {E : CSIterSpec M (aleph2In M.carrier)} {x : ZFSet.{u}}
   have ht : β ∉ BoundedQSet.tasks M b := fun h ↦
     have h := (BoundedQSet.mem_tasks (isFunction_of_isFunc hbk.func) hβ hβb).mp h
     hx'.elim h.1 h.2
-  have h : SameStage (withAvoid hB hb T) E β := (SameStage.mix_right _ ht).trans (hE β hβ hβb)
-  exact ⟨β, hβ, hαβ, hβf, h.qp, h.qle, h.qone⟩
+  exact ⟨β, hβ, hαβ, hβf, (SameStage.mix_right _ ht).trans (hE β hβ hβb)⟩
 
 end Avoid
 

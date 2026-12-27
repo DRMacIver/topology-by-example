@@ -10,6 +10,7 @@ import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.JointProfiles.Localization
+import TopologyByExample.Forcing.Laver.Model
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionForcing.Different.Model

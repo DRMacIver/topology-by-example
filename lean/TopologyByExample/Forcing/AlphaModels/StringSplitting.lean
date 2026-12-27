@@ -134,21 +134,6 @@ theorem splittingNumberEqAleph1In_of_catchesLevels {M V : Set ZFSet.{u}} [Transi
     exact ⟨zfNat j, ZFSet.mem_sdiff.mpr ⟨zfNat_mem_natSet.mpr hjA, fun h ↦
       hj (zfNat_mem_natSet.mp h)⟩, zfNat_mem_iff.mpr hmj⟩
 
-/-- The iterand destroying Souslin trees keeps all hitting sets for sequences of relations. -/
-private theorem rowsPreservingAt_orderPoset {V : Set ZFSet.{u}} [TransitiveModel V]
-    (w : ZFSet.{u}) {L c H : ZFSet.{u}} :
-    RowsPreservingAt V (TreePoset.orderPoset V w) L c H := by
-  by_cases hw : w = aleph1In V
-  · rw [hw, TreePoset.orderPoset_aleph1]
-    exact rowsPreservingAt_of_totallyProper totallyProper_treePoset
-  · have h0 : ZFSet.pair ∅ ∅ ∈ V := pair_mem (empty_mem V) (empty_mem V)
-    refine rowsPreservingAt_of_countable (hasInjectionIn_trans
-      (TreePoset.orderPoset V w).P_mem (singleton_mem h0) omega_mem
-        (hasInjectionIn_of_subset (TreePoset.orderPoset V w).P_mem fun x hx ↦ ?_)
-          (isCountableIn_singleton h0))
-    rcases TreePoset.orderPoset_le_iff.mp ((TreePoset.orderPoset V w).le_refl _ hx) with h | h
-    exacts [(hw h.1).elim, ZFSet.mem_singleton.mpr h.2.1]
-
 /-- The poset of strings as an iterand of length `ω₂`. -/
 @[expose] noncomputable def stringSpec (M : CTM.{u}) : CSIterSpec M (aleph2In M.carrier) :=
   summablePoset.spec M aleph2In_mem isOrdinal_aleph2In
@@ -173,8 +158,9 @@ theorem string_treePoset_splittingNumberEqAleph1In {M : CTM.{u}} (hCH : CHIn M.c
     refine (hasLevelTests_of_copy hCH' he hcopy fun H hH ↦ ?_).rowsPreservingAt hccc hB
     obtain ⟨a, ha, h⟩ := mem_hitFamily.mp hH
     exact ⟨a, subset_genericExtension _ hK.one_mem ha, h⟩
-  · exact mix_of_notMem (evens_mem (stringSpec M).κ_mem) ((supplies_treePoset _ _).mono
-      (Ψ := fun N Q ↦ RowsPreservingAt N.carrier Q measureRows (hitFamily M.carrier) B)
-        fun _ _ h ↦ h ▸ rowsPreservingAt_orderPoset _) hγ he hK
+  · exact mix_of_notMem (evens_mem (stringSpec M).κ_mem)
+      ((supplies_treePoset_totallyProper _ _).mono (Ψ := fun N Q ↦
+        RowsPreservingAt N.carrier Q measureRows (hitFamily M.carrier) B) fun _ _ h ↦
+          rowsPreservingAt_of_totallyProper h) hγ he hK
 
 end TopologyByExample.Forcing.SummableLaver

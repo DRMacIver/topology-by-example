@@ -14,6 +14,7 @@ public import TopologyByExample.Forcing.RandomBorel.HitIteration
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
+import TopologyByExample.Forcing.Laver.Model
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 import TopologyByExample.Forcing.RandomBorel.RandomBorel
 

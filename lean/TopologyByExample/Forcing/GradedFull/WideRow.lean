@@ -46,7 +46,7 @@ the nodes. -/
 theorem supplies_wide_keepsLists {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ)
     (ht : IsTower M.carrier (aleph1In M.carrier) D.B D.A) :
     Supplies (wideSpec M hκ ho) (KeepsLists D (nodeCode M)) :=
-  supplies_niceSpec _ hκ ho fun _ hW h1 hsub _ hT _ _ _ _ _ hB _ _ hw _ _ ↦
+  BoundedPoset.supplies _ hκ ho fun _ hW h1 hsub _ hT _ _ _ _ _ hB _ _ hw _ _ ↦
     oneStep_code_wide (isInjection_nodeCode M) (nodeCode_mem M) hW (hsub hT) (h1 ▸ ht.1) hB hw
 
 end Stages

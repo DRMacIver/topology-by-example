@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedLocalization.Internal
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.Bridge.SmallHitting
+public import TopologyByExample.Forcing.Laver.Iteration
 public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
 public import TopologyByExample.Forcing.ProperModels.Assembly

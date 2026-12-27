@@ -8,6 +8,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Reflect
 import TopologyByExample.Forcing.CohenSymmetry.Sequence
+import TopologyByExample.Forcing.Iteration.SmallFamilies
 
 /-!
 # Reflection of a table of incidences together with countable tests

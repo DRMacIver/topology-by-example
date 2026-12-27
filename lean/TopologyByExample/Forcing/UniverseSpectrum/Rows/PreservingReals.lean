@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Preserving
 import TopologyByExample.Forcing.FilterMiller.Model
+import TopologyByExample.Forcing.Laver.Model
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.Mathias.Model
 import TopologyByExample.Forcing.Miller.Uniformity

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Mathias.Model
 public import TopologyByExample.Forcing.Miller.Uniformity
 public import TopologyByExample.Forcing.ShortIteration.Model
+import TopologyByExample.Forcing.Laver.Model
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows

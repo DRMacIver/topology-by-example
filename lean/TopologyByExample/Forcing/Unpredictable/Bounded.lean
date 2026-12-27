@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.Image
-public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
 public import TopologyByExample.Forcing.Unpredictable.LocalSwap
 
 /-!
@@ -48,12 +48,6 @@ theorem isDetermined_spec (D : BoundedPoset M) {κ : ZFSet.{u}} (hκ : κ ∈ M.
     (ho : κ.IsOrdinal) : IsDetermined (D.spec hκ ho) :=
   let ⟨a, b, h⟩ := exists_determined D
   ⟨a, b, D.supplies hκ ho h⟩
-
-/-- The iterands given by bounded formulas, with nice names, are determined by the model. -/
-theorem isDetermined_niceSpec (D : BoundedPoset M) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
-    (ho : κ.IsOrdinal) : IsDetermined (PartitionForcing.Different.niceSpec D hκ ho) :=
-  let ⟨a, b, h⟩ := exists_determined D
-  ⟨a, b, PartitionForcing.Different.supplies_niceSpec D hκ ho h⟩
 
 /-- An involution of `(ω × ω) ∪ ω` in the ground model which gives an automorphism of the
 conditions meeting the set `C`, and which moves the condition `e` to an incompatible one. -/

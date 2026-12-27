@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.Bounded
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
 import TopologyByExample.Forcing.RandomTreeIteration.Copy
 
 /-!

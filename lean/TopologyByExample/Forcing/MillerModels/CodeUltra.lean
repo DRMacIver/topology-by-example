@@ -196,7 +196,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {M : CTM.{u}} {ι r Z : ZFSet.{
 private theorem totallyProper_codePoset (h : IsGround V ι r U) (hVM : V ⊆ M.carrier)
     (hZ : Z ∈ M.carrier) (hc : ¬ Catching V M.carrier U) :
     RowHitting.TotallyProper M.carrier (codePoset h hVM hZ) :=
-  totallyProper_of_subsingleton fun _ hp _ hq ↦
+  RowHitting.totallyProper_of_subsingleton fun _ hp _ hq ↦
     ((mem_codePoset_of_not h hVM hZ hc).mp hp).trans ((mem_codePoset_of_not h hVM hZ hc).mp hq).symm
 
 private theorem natSet_mono {F G : Set ℕ} : natSet.{u} F ⊆ natSet G ↔ F ⊆ G := by

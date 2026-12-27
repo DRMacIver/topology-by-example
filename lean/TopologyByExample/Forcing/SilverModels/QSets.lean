@@ -57,12 +57,12 @@ theorem exists_qSet_splitting_silver :
   obtain ⟨b, hb, hB, hfree⟩ := exists_splitsFreeStages (hM.gch rfl)
   have hR := isPartner_alternate (isPartner_miller F) (isPartner_silver F)
   obtain ⟨T, hT, h, G, hG, hs⟩ := F.exists_filler hb hM hB (fun _ h ↦ h.toIsLocalizing) hR
-    (fun _ hk ↦ isPartner_withTrees hb hk hR) (CreatureTower.supplies_mix _
-      supplies_miller_preservesSouslin supplies_niceSilver_preservesSouslin) sh
+    (fun _ hk ↦ isPartner_withTrees hb hk hR) (supplies_mix _
+      supplies_miller_preservesSouslin supplies_silver_preservesSouslin) sh
   obtain ⟨hm, hr⟩ := hfree.cofinally h
   obtain ⟨hc, hh⟩ := hT.holds hb (hM.gch rfl) hB hG (hm _ supplies_miller_addsUnbounded) hs
   exact ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT, hc, hh,
-    (hT.allPic hb).not_millerReaping hM.ch hG (hr _ supplies_niceSilver_addsSplitting)⟩
+    (hT.allPic hb).not_millerReaping hM.ch hG (hr _ supplies_silver_addsSplitting)⟩
 
 /-- **An uncountable `Q`-set with `𝔟 = cov(ℳ) = ℵ₁ < 𝔰, 𝔯`, with the profile.** The model is an
 iteration of splitting posets, of iterands which add unsplit reals alternating with Silver forcing,
@@ -85,13 +85,13 @@ theorem exists_qSet_unsplit_silver :
   obtain ⟨b, hb, hB, hfree⟩ := exists_splitsFreeStages (hM.gch rfl)
   have hR := isCompanion_alternate (FiniteNorm.isCompanion_unsplit U) (isCompanion_silver F)
   obtain ⟨T, hT, h, G, hG, hs⟩ := F.exists_filler hb hM hB (fun _ h ↦ h.toIsLocalizing) hR
-    (fun _ hk ↦ isCompanion_withTrees hb hk hR) (CreatureTower.supplies_mix _
-      (U.supplies.mono fun _ _ h ↦ h.souslin) supplies_niceSilver_preservesSouslin) sh
+    (fun _ hk ↦ isCompanion_withTrees hb hk hR) (supplies_mix _
+      (U.supplies.mono fun _ _ h ↦ h.souslin) supplies_silver_preservesSouslin) sh
   obtain ⟨hu, hr⟩ := hfree.cofinally h
   obtain ⟨hc, hh⟩ :=
     hT.holds hb (hM.gch rfl) hB hG (hu _ (U.supplies.mono fun _ _ h ↦ h.unsplit)) hs
   exact ⟨M, F, b, hb, T, G, hG, hM, hB, h𝒲, h𝓑, hT.toIsLocalizing, hc, hh,
-    (hT.allPic hb).not_millerReaping hM.ch hG (hr _ supplies_niceSilver_addsSplitting)⟩
+    (hT.allPic hb).not_millerReaping hM.ch hG (hr _ supplies_silver_addsSplitting)⟩
 
 namespace UniverseProfile
 

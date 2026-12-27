@@ -96,8 +96,8 @@ theorem supplies_codes_preservesLines {C Ω X : ZFSet.{u}} (hX : ∀ (W : Set ZF
         rndBinSeqs.{u} ∈ N) (h : ∀ β ∈ aleph2In M.carrier, ∅ ∈ entry b β) :
     Supplies (spec M D hb) fun N Q ↦ PreservesLines N.carrier Q C Ω D.B X := by
   intro β hβ P ho Q h₁ h₂ h₃ K hK
-  rw [eval_eq_stagePoset D hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
-  exact preservesLines_stagePoset D hb hX _ (h β hβ) hK
+  rw [(mixData D).eval_eq hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
+  exact preservesLines_stagePoset D hb hX (trans aleph2In_mem hβ) (h β hβ) hK
 
 /-! ### The mixed iteration -/
 
@@ -114,20 +114,16 @@ theorem withCodes_stage {T : CSIterSpec M (aleph2In M.carrier)}
     (h : Supplies (spec M D hb) Φ) (h' : Supplies T Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (withCodes D hb T) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (withCodes D hb T) hγ).eval hK) := by
-  by_cases hs : γ ∈ codes M b
-  exacts [mix_of_mem _ h hγ hs hK, mix_of_notMem _ h' hγ hs hK]
+    Φ (M.extend _ hK) ((csIterStageQ M (withCodes D hb T) hγ).eval hK) :=
+  (supplies_mix _ h h').stage _ hγ _ hK
 
 /-- At a stage with a set to be coded the iterand is the coding forcing. -/
 theorem withCodes_eval {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hs : β ∈ codes M b)
     {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (withCodes D hb T) (ZFSet.mem_insert_of_mem _ hβ)) K) :
     (csIterStageQ M (withCodes D hb T) hβ).eval hK =
-      stagePoset M D _ hK hb (trans aleph2In_mem hβ) := by
-  refine eval_eq_stagePoset D hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withCodes, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withCodes, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withCodes, mix, ite_eq_left hs]; rfl)
+      stagePoset M D _ hK hb (trans aleph2In_mem hβ) :=
+  (mixData D).eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 /-- The mixed iteration uses the coding forcing for the given sets. -/
 theorem usesCodes_withCodes (hf : IsFunction b) : UsesCodes D hb (withCodes D hb T) :=
@@ -139,13 +135,7 @@ theorem usesTrees_withCodes {k : ZFSet.{u}} (hk : k ∈ M.carrier) (hf : IsFunct
   intro β hβ c hc h0 K hK
   have hs : β ∉ codes M b := fun h ↦ ((mem_codes hf hβ hc).mp h).2 h0
   have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-  refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
+  exact (treeData M hk).eval_of_sameStage hb (.trans (.mix_right _ hs) (.mix_left _ ht)) hβ hK
 
 variable {T}
 
@@ -171,14 +161,9 @@ theorem allPic_withCodes (hT : IsBackdrop T) : AllPic (withCodes D hb T) :=
 /-- The conditions of the mixed iteration are small. -/
 theorem small_withCodes (hT : IsBackdrop T) (hCH : CHIn M.carrier) :
     (csIterPoset M (withCodes D hb T) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((allPic_withCodes D hb hT).aleph2CC hCH)
-    (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h : γ ∈ codes M b
-  · simp only [withCodes, mix, ite_eq_left h]
-    exact mixData_small M D hcc hs
-  · simp only [withCodes, mix, ite_eq_right h]
-    exact hT.small γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((allPic_withCodes D hb hT).aleph2CC hCH)
+    (.mix _ (fun _ _ ↦ mixData_small M D) hT.small) _ _
 
 /-- **The last model of the mixed iteration.** Over a model of GCH there are an uncountable `Q`-set
 and `𝔡 = ℵ₁`, `2^ℵ₁ = 𝔠 = ℵ₂`. -/

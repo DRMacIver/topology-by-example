@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperIteration.Alternate
-public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
+public import TopologyByExample.Forcing.ProperIteration.Guarded
 public import TopologyByExample.Forcing.TreePoset.Iterand
-import TopologyByExample.Forcing.Boolean.Equality
 import TopologyByExample.Forcing.TreePoset.Generic
 
 /-!
@@ -44,30 +43,18 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsO
 
 /-- The iterand is the tree poset, or a poset with one condition if `ω₁` is not preserved. -/
 theorem supplies_treePoset :
-    Supplies (iterSpec M hκ ho) fun N Q ↦ Q = orderPoset N.carrier (aleph1In M.carrier) := by
-  intro β _ P ho Q h₁ h₂ h₃ K hK
-  refine ForcingPoset.ext_fields ?_ ?_ ?_
-  · exact (Q.eval_P hK).trans (h₁ ▸ val_stageQP M P ho hK)
-  · exact (Q.eval_le hK).trans (h₂ ▸ val_stageQle M P ho hK)
-  · exact (Q.eval_one hK).trans (h₃ ▸ val_stageOne (ho ▸ hK.one_mem))
+    Supplies (iterSpec M hκ ho) fun N Q ↦ Q = orderPoset N.carrier (aleph1In M.carrier) :=
+  (iterand M).supplies_spec hκ ho fun _ _ _ _ _ ↦ rfl
 
-theorem orderPoset_eq {V : Set ZFSet.{u}} [TransitiveModel V] {w : ZFSet.{u}}
-    (hw : w ≠ aleph1In V) : (orderPoset V w).P = {ZFSet.pair ∅ ∅} := by
-  ext x
-  rw [ZFSet.mem_singleton]
-  refine ⟨fun hx ↦ ?_, fun h ↦ h ▸ (orderPoset V w).one_mem_P⟩
-  rcases orderPoset_le_iff.mp ((orderPoset V w).le_refl _ hx) with h | h
-  exacts [(hw h.1).elim, h.2.1]
+/-- The iterand is totally proper. -/
+theorem totallyProper_orderPoset {V : Set ZFSet.{u}} [TransitiveModel V] (w : ZFSet.{u}) :
+    TotallyProper V (orderPoset V w) := .guarded fun _ ↦ totallyProper_treePoset
 
 /-- The iterand is row preserving, for every set of indices. -/
 theorem _root_.TopologyByExample.Forcing.IndexedRows.rowPreserving_orderPoset
     {V : Set ZFSet.{u}} [TransitiveModel V] (w : ZFSet.{u}) :
-    IndexedRows.RowPreserving V (orderPoset V w) := by
-  by_cases hw : w = aleph1In V
-  · rw [hw, orderPoset_aleph1]
-    exact IndexedRows.rowPreserving_of_totallyProper totallyProper_treePoset
-  · exact IndexedRows.rowPreserving_of_countable (orderPoset_eq hw ▸
-      isCountableIn_singleton (pair_mem (empty_mem V) (empty_mem V)))
+    IndexedRows.RowPreserving V (orderPoset V w) :=
+  IndexedRows.rowPreserving_of_totallyProper (totallyProper_orderPoset w)
 
 /-- The iterand is row preserving. -/
 theorem rowPreserving_orderPoset {V : Set ZFSet.{u}} [TransitiveModel V] (w : ZFSet.{u}) :
@@ -76,16 +63,12 @@ theorem rowPreserving_orderPoset {V : Set ZFSet.{u}} [TransitiveModel V] (w : ZF
 
 /-- The iterand satisfies the isomorphism condition. -/
 theorem isPicIn_orderPoset {V : Set ZFSet.{u}} [TransitiveModel V] (w : ZFSet.{u}) :
-    IsPicIn V (orderPoset V w) := by
-  by_cases hw : w = aleph1In V
-  · rw [hw, orderPoset_aleph1]
-    exact isPicIn_treePoset
-  · refine isPicIn_of_countable (rowPreserving_orderPoset w).isProperIn fun x hx ↦ ?_
-    rw [orderPoset_eq hw, ZFSet.mem_singleton] at hx
-    have h1 : aleph1In V ∈ V := aleph1In_mem
-    have hr : IsRegularCardinalIn V (aleph1In V) := isRegularCardinalIn_aleph1In
-    have he := empty_mem_heredCardLtIn h1 hr.1 omega_mem_aleph1In
-    exact hx ▸ pair_mem_heredCardLtIn h1 hr omega_mem_aleph1In he he
+    IsPicIn V (orderPoset V w) := .guarded fun _ ↦ isPicIn_treePoset
+
+/-- The iterand is totally proper in every preceding extension. -/
+theorem supplies_treePoset_totallyProper :
+    Supplies (iterSpec M hκ ho) fun N Q ↦ TotallyProper N.carrier Q :=
+  (supplies_treePoset hκ ho).mono fun _ _ h ↦ h ▸ totallyProper_orderPoset _
 
 /-- The iterand satisfies the isomorphism condition in every preceding extension. -/
 theorem supplies_treePoset_isPicIn :

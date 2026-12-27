@@ -156,7 +156,7 @@ private theorem IsMixed.localizes (hS : IsMixed F S) {γ : ZFSet.{u}}
   · exact ((hasLaverProperty_laver H hH).of_subset hsub).localizesIn _ _
   · exact F.localizes _ hsub hd hg H hH
   · exact key (PartitionQSet.totallyProper_souslinTree hT hTS)
-  · exact key (totallyProper_one _)
+  · exact key (RowHitting.totallyProper_onePoint _)
   · exact key h
 
 /-- The family of functions avoids small slaloms at all stages. -/

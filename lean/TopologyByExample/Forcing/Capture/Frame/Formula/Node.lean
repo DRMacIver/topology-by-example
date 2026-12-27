@@ -30,7 +30,8 @@ namespace TopologyByExample.Forcing.CaptureFormula
 
 open TransitiveModel TreePoset
 
-open PartitionForcing CreatureQSet Capture.Trace
+open PartitionForcing hiding entry
+open CreatureQSet Capture.Trace
 open Filter (atTop)
 
 variable {M V : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]

@@ -52,9 +52,7 @@ the names of its conditions are small. -/
 structure IsTame (T : CSIterSpec M (aleph2In M.carrier)) : Prop where
   pic : Supplies T fun N Q ↦ IsPicIn N.carrier Q
   rows : Supplies T fun N Q ↦ RowPreservingFor N.carrier Q tailRows
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      T.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames T
 
 /-- The iterations of the avoiding posets are tame. -/
 theorem isTame_avoid : IsTame (avoidSpec hB hb) :=
@@ -73,9 +71,8 @@ theorem withAvoid_stage {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : Supplies (avoidSpec hB hb) Φ) (h' : Supplies T Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (withAvoid hB hb T) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (withAvoid hB hb T) hγ).eval hK) := by
-  by_cases hs : γ ∈ tasks M b
-  exacts [mix_of_mem _ h hγ hs hK, mix_of_notMem _ h' hγ hs hK]
+    Φ (M.extend _ hK) ((csIterStageQ M (withAvoid hB hb T) hγ).eval hK) :=
+  (supplies_mix _ h h').stage _ hγ _ hK
 
 /-- All iterands of the mixed iteration satisfy the isomorphism condition. -/
 theorem IsTame.allPic (hT : IsTame T) : AllPic (withAvoid hB hb T) :=
@@ -84,13 +81,9 @@ theorem IsTame.allPic (hT : IsTame T) : AllPic (withAvoid hB hb T) :=
 /-- The conditions of the mixed iteration are small. -/
 theorem IsTame.small_withAvoid (hT : IsTame T) (hCH : CHIn M.carrier) :
     (csIterPoset M (withAvoid hB hb T) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((hT.allPic hB hb).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h : γ ∈ tasks M b
-  · simp only [withAvoid, mix, ite_eq_left h]
-    exact avoidSpec_small hB hb γ P hcc hs
-  · simp only [withAvoid, mix, ite_eq_right h]
-    exact hT.small γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((hT.allPic hB hb).aleph2CC hCH)
+    (.mix _ (avoidSpec_small hB hb) hT.small) _ _
 
 /-- At a stage with a task the iterand is the avoiding poset for the given family. -/
 theorem withAvoid_eval (hf : IsFunction b) {β E : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
@@ -99,10 +92,7 @@ theorem withAvoid_eval (hf : IsFunction b) {β E : ZFSet.{u}} (hβ : β ∈ alep
     (csIterStageQ M (withAvoid hB hb T) hβ).eval hK =
       (avoidData hB).stagePoset _ hK hb (trans aleph2In_mem hβ) := by
   have hs : β ∈ tasks M b := (mem_tasks hf hβ hE).mpr ⟨h0, h1⟩
-  refine (avoidData hB).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withAvoid, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withAvoid, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withAvoid, mix, ite_eq_left hs]; rfl)
+  exact (avoidData hB).eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 /-! ### The `Q`-set -/
 
@@ -242,12 +232,7 @@ theorem IsTame.withTrees (hT : IsTame T) : IsTame (withTrees hb hk T) where
   pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) hT.pic
   rows := supplies_withTrees hb hk
     ((supplies_tree_rowPreserving hb hk).mono fun _ _ h ↦ h tailRows) hT.rows
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [BoundedQSet.withTrees, mix, ite_eq_left h]
-      exact treeSpec_small M hk hb γ P hcc hs
-    · simp only [BoundedQSet.withTrees, mix, ite_eq_right h]
-      exact hT.small γ P hcc hs
+  small := .mix _ (treeSpec_small M hk hb) hT.small
 
 /-- **No Souslin trees.** If the iteration uses the decoded trees at the tagged stages, then there
 are no Souslin trees in the last model. -/
@@ -264,13 +249,7 @@ theorem IsTame.no_souslinTree (hT : IsTame T)
     (hT'.small_withAvoid hB hb hCH) (fun β hβ c hc h0 K hK ↦ ?_) hbf hbs hG
   have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
   have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-  refine (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withAvoid, BoundedQSet.withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withAvoid, BoundedQSet.withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withAvoid, BoundedQSet.withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
+  exact (treeData M hk).eval_of_sameStage hb (.trans (.mix_right _ hs) (.mix_left _ ht)) hβ hK
 
 /-- The iterands of `T` are used cofinally often, also together with the decoded trees. -/
 theorem cofinally_withAvoid {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies T Φ)
@@ -288,12 +267,6 @@ theorem cofinally_withAvoid {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Pr
   · exact mix_of_notMem _ h hβ (hs hβ hβb) hK
   have hs := hs hβ hβb
   have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-  refine h β hβ _ rfl _ ?_ ?_ ?_ K hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withAvoid, BoundedQSet.withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withAvoid, BoundedQSet.withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withAvoid, BoundedQSet.withTrees, mix, ite_eq_right hs, ite_eq_right ht]; rfl)
+  exact SameStage.stage (.trans (.mix_right _ hs) (.mix_right _ ht)) h hβ hK
 
 end TopologyByExample.Forcing.AvoidCoding

@@ -42,7 +42,7 @@ theorem mem_val_nice (ho : P.one = ∅) (hG : IsGeneric P G)
   · intro h
     obtain ⟨c, u, hu, hug, he⟩ := mem_val.mp h
     have hc := (ZFSet.pair_mem_prod.mp (((mem_laverNiceB P.P_mem).mp ha).2.1 hu)).1
-    obtain ⟨t, -, rfl⟩ := mem_finSeqsCkImg.mp hc
+    obtain ⟨t, -, rfl⟩ := Iterand.mem_checkN.mp hc
     rw [val_check h0] at he
     exact ⟨u, (mem_genericSet hG.subset).mpr hug, he ▸ hu⟩
   rintro ⟨u, hug, hu⟩

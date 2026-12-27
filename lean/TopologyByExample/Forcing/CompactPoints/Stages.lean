@@ -205,37 +205,31 @@ possible. -/
 theorem points_fourth (hf : β ∈ fourths M) {K : Set ZFSet.{u}}
     (hK : IsGeneric (poset (S := points B A) hβ) K) :
     ∃ π, IsCopy ((csIterStageQ M (points B A) hβ).eval hK)
-      ((firstChoice B).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ)) π := by
-  obtain ⟨Q, ⟨h₁, h₂, h₃⟩, π, C⟩ := FarQSetRows.exists_free_copy B
-    (supplies_withPoints_isPicIn hA) hGCH (supplies_withPoints_small hs) hβ h hK
-  simp only [withPoints, mix, ite_eq_left hf] at h₁ h₂ h₃
-  exact ⟨π, (firstChoice B).orders.eval_eq (trans aleph2In_mem hβ) _ rfl _ h₁ h₂ h₃ hK ▸ C⟩
+      ((firstChoice B).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ)) π :=
+  withFree_free_iterand (supplies_withPoints_isPicIn hA) hGCH (I := (firstChoice B).orders.iterand)
+    (.mix_left _ hf) (supplies_withPoints_small hs) hβ h hK
 
 /-- The iterand at a stage of the fifth kind is a copy of the iterand which adds a free
 sequence. -/
 theorem points_fifth (hf : β ∉ fourths M) (hf' : β ∈ fifths M) {K : Set ZFSet.{u}}
     (hK : IsGeneric (poset (S := points B A) hβ) K) :
     ∃ π, IsCopy ((csIterStageQ M (points B A) hβ).eval hK)
-      ((secondChoice B).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ)) π := by
-  obtain ⟨Q, ⟨h₁, h₂, h₃⟩, π, C⟩ := FarQSetRows.exists_free_copy B
-    (supplies_withPoints_isPicIn hA) hGCH (supplies_withPoints_small hs) hβ h hK
-  simp only [withPoints, mix, ite_eq_right hf, ite_eq_left hf'] at h₁ h₂ h₃
-  exact ⟨π, (secondChoice B).orders.eval_eq (trans aleph2In_mem hβ) _ rfl _ h₁ h₂ h₃ hK ▸ C⟩
+      ((secondChoice B).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ)) π :=
+  withFree_free_iterand (supplies_withPoints_isPicIn hA) hGCH (I := (secondChoice B).orders.iterand)
+    ((SameStage.mix_right _ hf).trans (.mix_left _ hf')) (supplies_withPoints_small hs) hβ h hK
 
 omit h in
 /-- **The free stages.** Let `E` be an iteration which has the same iterand as `A` at a stage of
 none of the five kinds. Then the iterand at this stage is a copy of a poset with all properties
 supplied by `E`. -/
 theorem points_free (h : IsFree M β) {E : CSIterSpec M (aleph2In M.carrier)}
-    (hE : A.stageQP β = E.stageQP β ∧ A.stageQle β = E.stageQle β ∧ A.stageQone β = E.stageQone β)
+    (hE : SameStage A E β)
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hΦ : Supplies E Φ) {K : Set ZFSet.{u}}
     (hK : IsGeneric (poset (S := points B A) hβ) K) :
-    ∃ Q, Φ (M.extend _ hK) Q ∧ ∃ π, IsCopy ((csIterStageQ M (points B A) hβ).eval hK) Q π := by
-  obtain ⟨Q, ⟨h₁, h₂, h₃⟩, hC⟩ := FarQSetRows.exists_free_copy B
-    (supplies_withPoints_isPicIn hA) hGCH (supplies_withPoints_small hs) hβ h.1 hK
-  simp only [withPoints, mix, ite_eq_right h.2.1, ite_eq_right h.2.2, hE.1, hE.2.1, hE.2.2]
-    at h₁ h₂ h₃
-  exact ⟨_, hΦ β hβ _ rfl Q h₁ h₂ h₃ K hK, hC⟩
+    ∃ Q, Φ (M.extend _ hK) Q ∧ ∃ π, IsCopy ((csIterStageQ M (points B A) hβ).eval hK) Q π :=
+  withFree_free (supplies_withPoints_isPicIn hA) hGCH
+    ((SameStage.mix_right _ h.2.1).trans ((SameStage.mix_right _ h.2.2).trans hE)) hΦ
+    (supplies_withPoints_small hs) hβ h.1 hK
 
 end Stages
 
@@ -246,8 +240,7 @@ theorem cofinally_points_of_stages (hA : Supplies A fun N Q ↦ IsPicIn N.carrie
     (hGCH : GCHIn M.carrier)
     (hs : Supplies A fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier)
     {E : CSIterSpec M (aleph2In M.carrier)}
-    (hE : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ IsFree M β ∧
-      A.stageQP β = E.stageQP β ∧ A.stageQle β = E.stageQle β ∧ A.stageQone β = E.stageQone β)
+    (hE : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ IsFree M β ∧ SameStage A E β)
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hΦ : Supplies E Φ)
     (hc : PassesToCopies Φ) : Cofinally (points B A) Φ := by
   intro α hα
@@ -262,7 +255,7 @@ theorem cofinally_points (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) (hGCH
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hΦ : Supplies A Φ)
     (hc : PassesToCopies Φ) : Cofinally (points B A) Φ :=
   cofinally_points_of_stages hA hGCH hs (fun _ hα ↦
-    let ⟨β, hβ, h, hf⟩ := exists_isFree hα; ⟨β, hβ, h, hf, rfl, rfl, rfl⟩) hΦ hc
+    let ⟨β, hβ, h, hf⟩ := exists_isFree hα; ⟨β, hβ, h, hf, .refl _ _⟩) hΦ hc
 
 /-! ### Properties of all iterands -/
 

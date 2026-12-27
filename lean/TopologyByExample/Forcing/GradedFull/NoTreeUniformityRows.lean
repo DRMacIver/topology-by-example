@@ -51,24 +51,14 @@ noncomputable def wideOrSmall : CSIterSpec M (aleph2In M.carrier) :=
 /-- A property of the wide trees and of the poset of codes is supplied by the mixed iteration. -/
 theorem supplies_wideOrSmall {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : Supplies (wideSpec M aleph2In_mem isOrdinal_aleph2In) Φ)
-    (h' : Supplies (smallTreeSpec M) Φ) : Supplies (wideOrSmall hb) Φ := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  by_cases hs : β ∈ tagged M b
-  · simp only [wideOrSmall, mix, ite_eq_left hs] at h₁ h₂ h₃
-    exact h β hβ P ho Q h₁ h₂ h₃ K hK
-  · simp only [wideOrSmall, mix, ite_eq_right hs] at h₁ h₂ h₃
-    exact h' β hβ P ho Q h₁ h₂ h₃ K hK
+    (h' : Supplies (smallTreeSpec M) Φ) : Supplies (wideOrSmall hb) Φ :=
+  supplies_mix _ h h'
 
 /-- The mixed iteration can be used at the stages without a task. -/
 theorem isBackdrop_wideOrSmall : IsBackdrop (wideOrSmall hb) where
   pic := supplies_wideOrSmall hb (isBackdrop_wide M).pic (isBackdrop_smallTree M).pic
   bounding := supplies_wideOrSmall hb (isBackdrop_wide M).bounding (isBackdrop_smallTree M).bounding
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [wideOrSmall, mix, ite_eq_left h]
-      exact (isBackdrop_wide M).small γ P hcc hs
-    · simp only [wideOrSmall, mix, ite_eq_right h]
-      exact (isBackdrop_smallTree M).small γ P hcc hs
+  small := .mix _ ((isBackdrop_wide M).small) ((isBackdrop_smallTree M).small)
 
 /-- The iterands of the mixed iteration keep lists, for submodels which contain the enumeration of
 the nodes. -/
@@ -95,13 +85,8 @@ theorem cofinally_makesMeagre (h : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β 
   obtain ⟨β, hβ, hαβ, hβb⟩ := hbs _ h1 α hα
   have ht : β ∈ tagged M b := (mem_tagged hf hβ hβb).mpr (ZFSet.mem_singleton.mpr rfl)
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-  refine supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In β hβ _ rfl _ ?_ ?_ ?_ K hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [mix, wideOrSmall, ite_eq_right (h β hβ hβb), ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [mix, wideOrSmall, ite_eq_right (h β hβ hβb), ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [mix, wideOrSmall, ite_eq_right (h β hβ hβb), ite_eq_left ht]; rfl)
+  exact SameStage.stage (.trans (.mix_right _ (h β hβ hβb)) (.mix_left _ ht))
+    (supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In) hβ hK
 
 /-- If the bookkeeping takes the value `∅` only outside `S`, then there are no Souslin trees in the
 last model of the iteration which uses `wideOrSmall` outside `S`. -/
@@ -113,14 +98,9 @@ theorem no_souslinTree_wideOrSmall (h : ∀ β ∈ aleph2In M.carrier, ZFSet.pai
     obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
     have ht : β ∉ tagged M b := fun ht ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp ht)
     refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-    refine supplies_smallTree_destroys β hβ _ rfl _ ?_ ?_ ?_ K hK
-      (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK)
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [mix, wideOrSmall, ite_eq_right (h β hβ hβb), ite_eq_right ht]; rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [mix, wideOrSmall, ite_eq_right (h β hβ hβb), ite_eq_right ht]; rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [mix, wideOrSmall, ite_eq_right (h β hβ hβb), ite_eq_right ht]; rfl)
+    exact SameStage.stage (.trans (.mix_right _ (h β hβ hβb)) (.mix_right _ ht))
+      supplies_smallTree_destroys hβ hK (ProperIteration.iter_aleph1 hAll.proper
+      (ZFSet.mem_insert_of_mem _ hβ) hK)
 
 end Mixed
 

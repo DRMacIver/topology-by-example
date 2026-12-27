@@ -57,12 +57,8 @@ theorem exists_ctm_martinAxiomFor_free :
       ∀ H (hH : IsGeneric Q H), IsBinarySouslinTreeIn (N.extend Q hH).carrier S :=
     hsup.mono fun _ _ h ↦ h.2
   have hAll : AllPic T := allPic_withMartin hΛ hb hC hpic
-  have hnames : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-      P.P ⊆ PartitionForcing.Small M.carrier →
-        (D.choice hS).orders.spec.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier :=
-    fun _ P _ _ ↦ (D.choice hS).orders.names_small P
   have hPs : (full T).P ⊆ PartitionForcing.Small M.carrier :=
-    small_withMartin hΛ hb hAll hCH hnames
+    small_withMartin hΛ hb hAll hCH (D.choice hS).orders.names_small
   have hcc := hAll.aleph2CC hCH
   have hprop := hAll.isProper_stage (ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier))
   -- The guesses.
@@ -72,8 +68,8 @@ theorem exists_ctm_martinAxiomFor_free :
     D.e_mem D.isPairing hcM hcf hcs D.i_mem D.isTripling
   obtain ⟨G, hG, -⟩ := exists_generic M (full T) (full T).one_mem_P
   let V := finalModel hG
-  obtain ⟨hSV, hTV, hMA⟩ := martinAxiomFor_withMartin hΛ hb hS hT hC hCH hpic hnames hkeep hbk.1
-    hbk.2 hG
+  obtain ⟨hSV, hTV, hMA⟩ := martinAxiomFor_withMartin hΛ hb hS hT hC hCH hpic
+    (D.choice hS).orders.names_small hkeep hbk.1 hbk.2 hG
   -- The cardinal invariants.
   have hMAs : b3MAaleph1SigmaCentred V.carrier := fun Q hQ ↦
     hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hSV hTV))

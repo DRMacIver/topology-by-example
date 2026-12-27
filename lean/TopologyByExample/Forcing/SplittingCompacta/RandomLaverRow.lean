@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.Laver.Model
 import TopologyByExample.Forcing.RandomBorel.RandomBorel
 import TopologyByExample.Forcing.RandomSouslin.QSet
 import TopologyByExample.Forcing.SouslinExtension.Models

@@ -67,13 +67,7 @@ theorem at_limit (hG : FinalGeneric (schedule I X) G) (h : ProperIteration.Suppl
     Φ (stage hG ha) (step hG ha) := by
   have he := mem_evens_of_isLimitOrdinal ha hl
   have hs : α ∈ limits (aleph2In M.carrier) := ZFSet.mem_sep.mpr ⟨ha, hl⟩
-  refine h α ha _ rfl _ ?_ ?_ ?_ _ (generic_upTo hG ha)
-  · exact (csIterStageQ_QP _ ha).trans
-      (by simp only [schedule, alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]; rfl)
-  · exact (csIterStageQ_Qle _ ha).trans
-      (by simp only [schedule, alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]; rfl)
-  · exact (csIterStageQ_Qone _ ha).trans
-      (by simp only [schedule, alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]; rfl)
+  exact SameStage.stage (.trans (.mix_left _ he) (.mix_left _ hs)) h ha (generic_upTo hG ha)
 
 /-- The second iterand is used immediately after any limit. -/
 theorem after_limit (hG : FinalGeneric (schedule I X) G) (h : ProperIteration.Supplies X Φ)

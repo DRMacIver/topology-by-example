@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Formula
-public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+import TopologyByExample.Forcing.FSRandom.TreeSpec
 import TopologyByExample.Forcing.RandomExtension.PartitionReading
+public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
+public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 
 /-!
 # Random forcing as an iterand
@@ -37,7 +39,7 @@ open Set
 namespace TopologyByExample.TrivialGluing
 
 open Forcing Forcing.TransitiveModel Forcing.FilterMiller Forcing.ProperIteration
-open Forcing.TrivialInPowerRows Forcing.BoundedQSet
+open Forcing.TrivialInPowerRows
 open TopologyByExample.Forcing.RandomPartition (restrict_mem)
 open TopologyByExample.Forcing (pair_pair_mem)
 
@@ -211,7 +213,7 @@ private theorem treeOn_iff (N : Set ZFSet.{u}) [TransitiveModel N] {ρ : ℕ →
           fun s hs ↦ (ZFSet.mem_inter.mp hs).1⟩
 
 /-- Random forcing for one real, given by a formula. -/
-noncomputable def randomDescribed : Described M where
+noncomputable def randomDescribed : Iterand.Described M where
   form := OrderOn
   par := consts M
   X := rndBinSeqs
@@ -226,8 +228,8 @@ noncomputable def randomDescribed : Described M where
   poset_subset := fun _ _ _ _ _ _ _ _ hp _ h ↦ randomTreesP_subset hp h
   form_iff := fun N _ _ _ _ _ _ σ hσ τ hτ ↦ by
     rw [randomTrees_le, OrderOn,
-      treeOn_iff M N rfl rfl rfl rfl rfl rfl (T := assign _ _ _ _ _ 0) hσ,
-      treeOn_iff M N rfl rfl rfl rfl rfl rfl (T := assign _ _ _ _ _ 1) hτ]
+      treeOn_iff M N rfl rfl rfl rfl rfl rfl (T := Iterand.assign _ _ _ _ _ 0) hσ,
+      treeOn_iff M N rfl rfl rfl rfl rfl rfl (T := Iterand.assign _ _ _ _ _ 1) hτ]
     exact Iff.rfl
 
 theorem randomDescribed_X : (randomDescribed M).X = rndBinSeqs := by

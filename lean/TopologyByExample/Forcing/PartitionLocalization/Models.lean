@@ -225,16 +225,7 @@ theorem exists_partition_localization_qSet (sh : Bool) :
       refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
       have hs := hs hβ hβb
       have ht : β ∉ tagged M b := fun h ↦ ZFSet.notMem_empty _ ((mem_tagged hf hβ hβb).mp h)
-      refine hRm β hβ _ rfl _ ?_ ?_ ?_ K hK
-      · exact (csIterStageQ_QP _ hβ).trans (by
-          simp only [PartitionQSet.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-          rfl)
-      · exact (csIterStageQ_Qle _ hβ).trans (by
-          simp only [PartitionQSet.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-          rfl)
-      · exact (csIterStageQ_Qone _ hβ).trans (by
-          simp only [PartitionQSet.withCodes, withTrees, mix, ite_eq_right hs, ite_eq_right ht]
-          rfl)
+      exact SameStage.stage (.trans (.mix_right _ hs) (.mix_right _ ht)) hRm hβ hK
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (PartitionQSet.withCodes D hb T)
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   obtain ⟨hQ, hc, hp, hd⟩ :=

@@ -50,41 +50,21 @@ variable {M : CTM.{u}}
 /-- Mixtures of tame iterations are tame. -/
 theorem isTame_mix {A B : CSIterSpec M (aleph2In M.carrier)} {s : ZFSet.{u}} (hs : s ∈ M.carrier)
     (hA : IsTame A) (hB : IsTame B) : IsTame (mix A B hs) where
-  pic := CreatureTower.supplies_mix hs hA.pic hB.pic
-  rows := CreatureTower.supplies_mix hs hA.rows hB.rows
-  small γ P hcc hP := by
-    by_cases h : γ ∈ s
-    · simp only [mix, ite_eq_left h]
-      exact hA.small γ P hcc hP
-    · simp only [mix, ite_eq_right h]
-      exact hB.small γ P hcc hP
-
-/-- The iteration of Cohen forcing with nice names for the conditions. -/
-noncomputable def niceCohen (M : CTM.{u}) : CSIterSpec M (aleph2In M.carrier) :=
-  niceSpec (cohenBounded M) aleph2In_mem isOrdinal_aleph2In
-
-/-- The iterands of Cohen forcing preserve all rows. -/
-theorem supplies_niceCohen_rowPreserving :
-    Supplies (niceCohen M) fun N Q ↦ RowPreserving N.carrier Q :=
-  supplies_niceSpec _ _ _ fun _ hN ↦ rowPreserving_cohenBounded hN
+  pic := supplies_mix hs hA.pic hB.pic
+  rows := supplies_mix hs hA.rows hB.rows
+  small := .mix _ hA.small hB.small
 
 /-- The iteration of Cohen forcing is tame. -/
-theorem isTame_cohen (M : CTM.{u}) : IsTame (niceCohen M) where
-  pic := supplies_niceSpec _ _ _ fun _ hN ↦ isPicIn_cohenBounded hN
-  rows := supplies_niceCohen_rowPreserving.mono fun _ _ h ↦ h tailRows
-  small := fun _ _ hcc hs ↦ niceN_small hcc hs (TreePoset.checkN_mem base_mem)
-    checkN_base_small.1 checkN_base_small.2
-
-/-- The iterands of Silver forcing preserve all rows. -/
-theorem supplies_niceSilver_rowPreserving :
-    Supplies (niceSilver M) fun N Q ↦ RowPreserving N.carrier Q :=
-  supplies_niceSilver_finitelyDecisive.mono fun _ _ h ↦ rowPreserving_of_finitelyDecisive h
+theorem isTame_cohen (M : CTM.{u}) : IsTame (cohenSpec M aleph2In_mem isOrdinal_aleph2In) where
+  pic := supplies_cohen_isPicIn M _ _
+  rows := (supplies_cohen_rowPreserving M _ _).mono fun _ _ h ↦ h tailRows
+  small := (cohenBounded M).spec_small
 
 /-- The iteration of Silver forcing is tame. -/
-theorem isTame_silver (M : CTM.{u}) : IsTame (niceSilver M) where
-  pic := supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h
-  rows := supplies_niceSilver_rowPreserving.mono fun _ _ h ↦ h tailRows
-  small := niceSilver_small
+theorem isTame_silver (M : CTM.{u}) : IsTame (silverSpec M) where
+  pic := supplies_silver_isPicIn
+  rows := supplies_silver_rowPreserving.mono fun _ _ h ↦ h tailRows
+  small := silverSpec_small
 
 /-! ### The iterands at the stages without a task -/
 
@@ -92,11 +72,11 @@ variable {b k T B : ZFSet.{u}}
 
 /-- Cohen forcing on `T` and Silver forcing outside `T`. -/
 noncomputable abbrev cohenSilver (hT : T ∈ M.carrier) : CSIterSpec M (aleph2In M.carrier) :=
-  mix (niceCohen M) (niceSilver M) hT
+  mix (cohenSpec M aleph2In_mem isOrdinal_aleph2In) (silverSpec M) hT
 
 /-- Cohen forcing and Silver forcing at the even stages, and Hechler forcing at the odd stages. -/
 noncomputable abbrev hechlerMix (hT : T ∈ M.carrier) : CSIterSpec M (aleph2In M.carrier) :=
-  alternate (cohenSilver hT) (niceHechler M)
+  alternate (cohenSilver hT) (hechlerSpec M aleph2In_mem isOrdinal_aleph2In)
 
 /-- The iteration is tame. -/
 theorem isTame_hechlerMix (hT : T ∈ M.carrier) : IsTame (hechlerMix hT) :=
@@ -105,22 +85,22 @@ theorem isTame_hechlerMix (hT : T ∈ M.carrier) : IsTame (hechlerMix hT) :=
 /-- The iterands preserve the rows used for escaping pairs. -/
 theorem hechlerMix_keepsEscape (hT : T ∈ M.carrier) :
     Supplies (hechlerMix hT) fun N Q ↦ KeepsEscape N.carrier Q :=
-  CreatureTower.supplies_mix _ (CreatureTower.supplies_mix hT
-    (supplies_niceCohen_rowPreserving.mono fun _ _ h ↦ h.keepsEscape)
-    (supplies_niceSilver_rowPreserving.mono fun _ _ h ↦ h.keepsEscape))
-    (supplies_niceSpec _ _ _ fun _ hN ↦ by
+  supplies_mix _ (supplies_mix hT
+    ((supplies_cohen_rowPreserving M _ _).mono fun _ _ h ↦ h.keepsEscape)
+    (supplies_silver_rowPreserving.mono fun _ _ h ↦ h.keepsEscape))
+    (BoundedPoset.supplies _ _ _ fun _ hN ↦ by
       obtain ⟨e, he, hc⟩ := exists_isCopy_hechler _ _ hN
       exact (sigmaLinkedIn_of_isSigmaCentredIn (hc.isSigmaCentredIn rfl rfl he)).keepsEscape)
 
 /-- The iterands preserve Souslin trees. -/
 theorem hechlerMix_preservesSouslin (hT : T ∈ M.carrier) :
     Supplies (hechlerMix hT) PreservesSouslin :=
-  CreatureTower.supplies_mix _ (CreatureTower.supplies_mix hT
-    (supplies_niceSpec _ _ _ fun _ hN ↦ preservesSouslin_of_countable
+  supplies_mix _ (supplies_mix hT
+    (BoundedPoset.supplies _ _ _ fun _ hN ↦ preservesSouslin_of_countable
       (isPicIn_cohenBounded hN).proper
       ((cohenBounded_P (hV := hN)).symm ▸ isCountableIn_rndBinSeqs))
-    supplies_niceSilver_preservesSouslin)
-    (supplies_niceSpec _ _ _ fun _ hN ↦ by
+    supplies_silver_preservesSouslin)
+    (BoundedPoset.supplies _ _ _ fun _ hN ↦ by
       obtain ⟨e, he, hc⟩ := exists_isCopy_hechler _ _ hN
       exact preservesSouslin_of_isSigmaCentredIn (hc.isSigmaCentredIn rfl rfl he))
 
@@ -156,10 +136,10 @@ private theorem prepared (hCH : CHIn M.carrier) (hBe : SplitsFreeStages M b)
   refine ⟨hR.allPic hB hb, hCH, fun γ hγ K hK ↦ withAvoid_stage hB hb
     (Φ := fun N Q ↦ KeepsEscape N.carrier Q) (supplies_avoid_keepsEscape hB hb) hRk hγ hK,
     _, _, h2, h1, fun ξ hξ hξT h ↦ ?_, fun ξ hξ hξT h ↦ ?_⟩
-  · exact ((key hξ h).trans (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_niceSilver
+  · exact ((key hξ h).trans (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_silver
       hξ _
   · exact ((key hξ h).trans (.mix_left _ hξT)).stage (Φ := Separable)
-      (supplies_niceSpec _ _ _ fun _ hN ↦ separable_cohenBounded hN) hξ _
+      (BoundedPoset.supplies _ _ _ fun _ hN ↦ separable_cohenBounded hN) hξ _
 
 end Iteration
 
@@ -200,9 +180,9 @@ theorem exists_prepared_qSet_hechler (sh : Bool) :
     have hco := (hBe.cofinally (hfree hRs)).2
     obtain ⟨hQ, hc, hs, hsm⟩ := hR.last_model hB hb hx hCH hBk.1 hBk.2 hG
     have hbd := hAll.not_bounding hCH hG (hco AddsDominating
-      (supplies_niceSpec _ _ _ fun _ hN ↦ addsDominating_hechler _ _ hN))
+      (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsDominating_hechler _ _ hN))
     have hcov := hAll.not_meagreCovering hCH hG (hco AddsCohen
-      (supplies_niceSpec _ _ _ fun _ hN ↦ addsCohen_hechler _ _ hN))
+      (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsCohen_hechler _ _ hN))
     have hv : InvariantValues (M.extend _ hG).carrier true true true true true false false :=
       .of_large (iff_of_true rfl hs) (iff_of_true rfl hbd) (iff_of_true rfl hcov)
         (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd))

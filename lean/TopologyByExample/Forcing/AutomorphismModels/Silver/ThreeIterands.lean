@@ -40,33 +40,6 @@ open LaverHitting.Successor (stage)
 variable {M : CTM.{u}} {A A' B C : CSIterSpec M (aleph2In M.carrier)} {T : ZFSet.{u}}
   {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
 
-/-- The iterand at the stage `β` satisfies `Φ`, whatever forcing precedes it. -/
-private def SuppliesAt (A : CSIterSpec M (aleph2In M.carrier)) (β : ZFSet.{u})
-    (Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop) : Prop :=
-  ∀ P : ForcingPoset M.carrier, P.one = ∅ → ∀ Q : ForcedPosetData M P,
-    Q.qP = A.stageQP β P.P P.le → Q.qLe = A.stageQle β P.P P.le →
-    Q.qOne = A.stageQone β P.P P.le → ∀ K (hK : IsGeneric P K), Φ (M.extend P hK) (Q.eval hK)
-
-private theorem SuppliesAt.mix_left {β : ZFSet.{u}} (hT : T ∈ M.carrier) (h : SuppliesAt A β Φ)
-    (hs : β ∈ T) : SuppliesAt (mix A B hT) β Φ := by
-  intro P ho Q h₁ h₂ h₃
-  simp only [mix, ite_eq_left hs] at h₁ h₂ h₃
-  exact h P ho Q h₁ h₂ h₃
-
-private theorem SuppliesAt.mix_right {β : ZFSet.{u}} (hT : T ∈ M.carrier) (h : SuppliesAt B β Φ)
-    (hs : β ∉ T) : SuppliesAt (mix A B hT) β Φ := by
-  intro P ho Q h₁ h₂ h₃
-  simp only [mix, ite_eq_right hs] at h₁ h₂ h₃
-  exact h P ho Q h₁ h₂ h₃
-
-/-- What two iterands supply is supplied by their mixture. -/
-theorem supplies_mix (hT : T ∈ M.carrier) (hA : Supplies A Φ) (hB : Supplies B Φ) :
-    Supplies (mix A B hT) Φ := by
-  intro β hβ
-  by_cases hs : β ∈ T
-  · exact SuppliesAt.mix_left hT (hA β hβ) hs
-  · exact SuppliesAt.mix_right hT (hB β hβ) hs
-
 /-- The iterand at a limit stage in `T`. -/
 theorem limit_stage_of_mem (hT : T ∈ M.carrier) (h : Supplies A Φ) {β : ZFSet.{u}}
     (hβ : β ∈ aleph2In M.carrier) (hβl : IsLimitOrdinal β) (hs : β ∈ T)
@@ -75,11 +48,7 @@ theorem limit_stage_of_mem (hT : T ∈ M.carrier) (h : Supplies A Φ) {β : ZFSe
     Φ (M.extend _ hK) ((csIterStageQ M (alternate (limitMix (mix A A' hT) B) C) hβ).eval hK) := by
   have hl : β ∈ limits (aleph2In M.carrier) := ZFSet.mem_sep.mpr ⟨hβ, hβl⟩
   have he := mem_evens_of_isLimitOrdinal hβ hβl
-  have h1 := SuppliesAt.mix_left (A := A) (B := A') hT (h β hβ) hs
-  have h2 : SuppliesAt (limitMix (mix A A' hT) B) β Φ := h1.mix_left (limits_mem A.κ_mem) hl
-  have h3 : SuppliesAt (alternate (limitMix (mix A A' hT) B) C) β Φ :=
-    h2.mix_left (evens_mem A.κ_mem) he
-  exact h3 _ rfl _ (csIterStageQ_QP _ hβ) (csIterStageQ_Qle _ hβ) (csIterStageQ_Qone _ hβ) _ hK
+  exact SameStage.stage (.trans (.mix_left _ he) (.trans (.mix_left _ hl) (.mix_left _ hs))) h hβ hK
 
 /-- The iterand at a limit stage outside `T`. -/
 theorem limit_stage_of_notMem (hT : T ∈ M.carrier) (h : Supplies A' Φ) {β : ZFSet.{u}}
@@ -89,11 +58,8 @@ theorem limit_stage_of_notMem (hT : T ∈ M.carrier) (h : Supplies A' Φ) {β : 
     Φ (M.extend _ hK) ((csIterStageQ M (alternate (limitMix (mix A A' hT) B) C) hβ).eval hK) := by
   have hl : β ∈ limits (aleph2In M.carrier) := ZFSet.mem_sep.mpr ⟨hβ, hβl⟩
   have he := mem_evens_of_isLimitOrdinal hβ hβl
-  have h1 := SuppliesAt.mix_right (A := A) (B := A') hT (h β hβ) hs
-  have h2 : SuppliesAt (limitMix (mix A A' hT) B) β Φ := h1.mix_left (limits_mem A.κ_mem) hl
-  have h3 : SuppliesAt (alternate (limitMix (mix A A' hT) B) C) β Φ :=
-    h2.mix_left (evens_mem A.κ_mem) he
-  exact h3 _ rfl _ (csIterStageQ_QP _ hβ) (csIterStageQ_Qle _ hβ) (csIterStageQ_Qone _ hβ) _ hK
+  exact SameStage.stage (.trans (.mix_left _ he) (.trans (.mix_left _ hl) (.mix_right _ hs))) h
+    hβ hK
 
 /-- Ordinals below `ω₂` of uncountable cofinality are limit ordinals. -/
 theorem limit_of_countablyBounded {N : Set ZFSet.{u}} [TransitiveModel N] {ξ : ZFSet.{u}}

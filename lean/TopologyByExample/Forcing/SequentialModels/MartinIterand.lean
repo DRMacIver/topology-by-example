@@ -218,9 +218,7 @@ theorem martinStage_isPicIn (hC : IsCode T θ Λ f h) :
     rw [hφi ξ hξ, hφi η hη]
     exact Iff.rfl
   · rw [martinStage_one hr]
-    refine isPicIn_of_countable onePoset_finitelyDecisive.isProper fun x hx ↦ ?_
-    rw [ZFSet.mem_singleton.mp hx]
-    exact empty_mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In omega_mem_aleph1In
+    exact isPicIn_onePoint _
 
 end Properties
 
@@ -290,7 +288,7 @@ include hΛ in
 /-- The formula describes the order of the iterand. -/
 theorem martinOn_iff {N : Set ZFSet.{u}} [TransitiveModel N] (hN : M.carrier ⊆ N)
     {c g : ZFSet.{u}} (hc : c ∈ N) (hg : g ∈ N) {σ τ : ZFSet.{u}} :
-    MartinOn N (assign (martinPar M Λ) c g σ τ) ↔
+    MartinOn N (Iterand.assign (martinPar M Λ) c g σ τ) ↔
       (martinStage N Λ (hN aleph1In_mem) hc hg).Le σ τ := by
   let w := aleph1In M.carrier
   have hw : w ∈ N := hN aleph1In_mem
@@ -309,10 +307,10 @@ theorem martinOn_iff {N : Set ZFSet.{u}} [TransitiveModel N] (hN : M.carrier ⊆
     rintro rfl z -
     exact hi z
   have key (R) (hRN : R ∈ N) (S) (hSN : S ∈ N) :
-      DescribedOn N R S (assign (martinPar M Λ) c g σ τ) ∧
-        AdmissibleOn N R S (assign (martinPar M Λ) c g σ τ) ↔
+      DescribedOn N R S (Iterand.assign (martinPar M Λ) c g σ τ) ∧
+        AdmissibleOn N R S (Iterand.assign (martinPar M Λ) c g σ τ) ↔
       (R = relOf w c g ∧ S = twistRel w Λ (relOf w c g)) ∧ IsMartinCode N w Λ (relOf w c g) := by
-    have h1 : DescribedOn N R S (assign (martinPar M Λ) c g σ τ) ↔
+    have h1 : DescribedOn N R S (Iterand.assign (martinPar M Λ) c g σ τ) ↔
         R = relOf w c g ∧ S = twistRel w Λ (relOf w c g) := by
       refine (and_congr_left' (hsep hRN hR)).trans (and_congr_right fun he ↦ ?_)
       subst he
@@ -321,8 +319,9 @@ theorem martinOn_iff {N : Set ZFSet.{u}} [TransitiveModel N] (hN : M.carrier ⊆
     refine and_congr_right fun ⟨h, h'⟩ ↦ ?_
     subst h h'
     exact Iff.rfl
-  have hex : (∃ R ∈ N, ∃ S ∈ N, DescribedOn N R S (assign (martinPar M Λ) c g σ τ) ∧
-      AdmissibleOn N R S (assign (martinPar M Λ) c g σ τ)) ↔ IsMartinCode N w Λ (relOf w c g) :=
+  have hex : (∃ R ∈ N, ∃ S ∈ N, DescribedOn N R S (Iterand.assign (martinPar M Λ) c g σ τ) ∧
+      AdmissibleOn N R S (Iterand.assign (martinPar M Λ) c g σ τ)) ↔
+        IsMartinCode N w Λ (relOf w c g) :=
     ⟨fun ⟨R, hR, S, hS, h⟩ ↦ ((key R hR S hS).mp h).2,
       fun h ↦ ⟨_, hR, _, hS, (key _ hR _ hS).mpr ⟨⟨rfl, rfl⟩, h⟩⟩⟩
   rw [martinStage_le, MartinOn, hex]
@@ -333,7 +332,7 @@ theorem martinOn_iff {N : Set ZFSet.{u}} [TransitiveModel N] (hN : M.carrier ⊆
   exact ⟨ht, h'⟩
 
 /-- The posets given by the described relations. -/
-def martinData : Described M.carrier where
+def martinData : Iterand.Described M.carrier where
   form := MartinOn
   par := martinPar M Λ
   X := aleph1In M.carrier

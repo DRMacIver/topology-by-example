@@ -231,18 +231,13 @@ theorem orderPoset_trivial (hX : X ∈ N.carrier) (hr : r ∈ N.carrier) (h : Is
   refine ZFSet.mem_singleton.trans (ZFSet.pair_inj.trans ?_)
   exact (and_self_iff).trans ZFSet.mem_singleton.symm
 
-theorem isPicIn_onePoset : IsPicIn N.carrier (onePoset N.carrier) := by
-  refine isPicIn_of_countable onePoset_finitelyDecisive.isProper fun x hx ↦ ?_
-  rw [ZFSet.mem_singleton.mp hx]
-  exact empty_mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In omega_mem_aleph1In
-
 /-- The order with one element satisfies the isomorphism condition and preserves the tree. -/
 theorem trivial_step (hX : X ∈ N.carrier) (hr : r ∈ N.carrier) (h : IsOrderOn X r)
     (hr' : r = trivialOrder) (hS : S ∈ N.carrier) : IsPicIn N.carrier (orderPoset hX hr h) ∧
       (IsBinarySouslinTreeIn N.carrier S → ∀ H (hH : IsGeneric (orderPoset hX hr h) H),
         IsBinarySouslinTreeIn (N.extend _ hH).carrier S) := by
   rw [orderPoset_trivial hX hr h hr']
-  exact ⟨isPicIn_onePoset, fun hT H hH ↦
+  exact ⟨isPicIn_onePoint _, fun hT H hH ↦
     b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree N _ hS hT
       (CodedMartin.onePoset_prod_hasCCC (b3SouslinTreePoset_hasCCC S hS hT)) hH⟩
 

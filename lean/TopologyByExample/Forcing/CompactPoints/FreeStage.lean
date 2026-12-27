@@ -95,23 +95,22 @@ theorem hasFreeSequenceOver_points (hA : Supplies A fun N Q ↦ IsPicIn N.carrie
     subst hδ hγ
     exact fun h ↦ noLast_succ _ ((succ_mem_nexts hs4).mp h)
   have hA' := supplies_withTree_isPicIn (B := B) (supplies_withPoints_isPicIn (B := B) hA)
-  have h2 : AgreesAt (withTree B (withPoints B A)) β (guessChoice pure_longChainF B) := by
-    constructor <;> simp only [withTree, mix, ite_eq_left ht2]
-  have h3 : AgreesAt (withTree B (withPoints B A)) γ (firstChoice B) := by
-    constructor <;> simp only [withTree, withPoints, mix, ite_eq_right ht3, ite_eq_left hf3]
-  have h4 : AgreesAt (withTree B (withPoints B A)) δ (secondChoice B) := by
-    constructor <;> simp only [withTree, withPoints, mix, ite_eq_right ht4, ite_eq_right hf4,
-      ite_eq_left hv4]
+  have h2 : SameStage (withTree B (withPoints B A)) (guessChoice pure_longChainF B).orders.spec β :=
+    .mix_left _ ht2
+  have h3 : SameStage (withTree B (withPoints B A)) (firstChoice B).orders.spec γ :=
+    (SameStage.mix_right _ ht3).trans (.mix_left _ hf3)
+  have h4 : SameStage (withTree B (withPoints B A)) (secondChoice B).orders.spec δ :=
+    (SameStage.mix_right _ ht4).trans ((SameStage.mix_right _ hf4).trans (.mix_left _ hv4))
   refine hasFreeSequenceOver_of_chosenAt hG (allPic_points hA) hGCH (small_withFree B hA' hGCH) hα
     hβ.symm hγ.symm hδ.symm
     (keepsRealsAt_of_totallyProper fun hβ K hK ↦ stage_limit
       (Φ := fun N Q ↦ TotallyProper N.carrier Q) hβ hK supplies_inf_totallyProper hl)
     (keepsRealsAt_of_totallyProper fun hβ K hK ↦ withFree_totallyProper hβ hK succ_notMem_limits
       ((succ_mem_nexts hβ).mpr hlast))
-    ((h2.chosenAt hA' hGCH hl2 hn2).keepsRealsAt
+    ((chosenAt_withFree hA' hGCH h2 hl2 hn2).keepsRealsAt
       ((supplies_guess_isPicIn _ B).mono fun _ _ h ↦ h.2))
     twoBack_mem definable_twoBack threeBack_mem definable_threeBack ?_ ?_
-    (h3.chosenAt hA' hGCH hl3 hn3) (h4.chosenAt hA' hGCH hl4 hn4) hC hp hS
+    (chosenAt_withFree hA' hGCH h3 hl3 hn3) (chosenAt_withFree hA' hGCH h4 hl4 hn4) hC hp hS
   · simp only [twoBack, hu3, hu2, hu1]
   · simp only [threeBack, twoBack, hu4, hu3, hu2, hu1]
 

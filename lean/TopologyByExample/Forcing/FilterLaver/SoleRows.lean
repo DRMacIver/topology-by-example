@@ -70,9 +70,7 @@ conjecture hold in the last model. -/
 theorem splitting_and_borel_of_sole (hK : SplittingKeeps.{u}) (hCH : CHIn M.carrier)
     (hD : IsMeasured M U D) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
     (hF : F.E = fullDescribed D hs) (hAll : AllPic S) (hJ : J ∈ M.carrier) (hJc : IsCoding J)
-    (hB : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-      P.P ⊆ PartitionForcing.Small M.carrier →
-        S.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier)
+    (hB : Iterand.HasSmallNames S)
     (hstage : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
         IsIterand F (M.extend _ hK) (subset_genericExtension _ hK.one_mem)
@@ -161,12 +159,7 @@ private theorem last_model_sole (sh : Bool) (hGCH : GCHIn M.carrier) (hD : IsMea
   have hAll := hT.allPic hb
   have hL := (hfree.cofinally hcof).2 _ supplies_laver
   obtain ⟨hs, hBo⟩ := splitting_and_borel_of_sole splittingKeeps hCH hD hF hAll hJ hJc
-    (fun γ P hcc hs ↦ by
-      by_cases h : γ ∈ tasks M b
-      · simp only [SplittingPoset.withSplitting, mix, ite_eq_left h]
-        exact F.E.names_small hcc hs F.small F.size
-      · simp only [SplittingPoset.withSplitting, mix, ite_eq_right h]
-        exact hT.small γ P hcc hs)
+    (.mix _ (fun _ _ hcc hs ↦ F.E.names_small hcc hs F.small F.size) hT.small)
     (fun γ hγ K hK ↦ F.withSplitting_stage hb (F.E.supplies_spec hb
       fun N hN _ _ hd hg _ ↦ .inl (.split hd hg rfl)) hI hγ hK _)
     (fun α hα ↦ (hL α hα).imp fun _ ⟨hβ, hαβ, h⟩ ↦ ⟨hβ, hαβ, h hβ⟩) hG
@@ -208,7 +201,7 @@ private theorem realised_sole (sh : Bool) : ∃ N : CTM.{u},
     (isLocalizing_laver F)
   have hI : Supplies (alternate (soleSpec aleph1In_mem hne hJ hJc hc) (laverIterSpec M))
       fun N Q ↦ ∀ hN : M.carrier ⊆ N.carrier, IsIterand F N hN Q ∨ IsSole N (hN hJ) hJc Q :=
-    CreatureTower.supplies_mix _ (Described.supplies_spec _ _ fun N hN _ _ hd hg _ ↦
+    supplies_mix _ (Iterand.Described.supplies_spec _ _ fun N hN _ _ hd hg _ ↦
       .inr ⟨_, _, hN aleph1In_mem, hne, famOf_mem (hN aleph1In_mem) hd hg, rfl⟩)
         (supplies_laver.mono fun _ _ h _ ↦ .inl (.laver h))
   cases sh with
@@ -217,7 +210,7 @@ private theorem realised_sole (sh : Bool) : ∃ N : CTM.{u},
       (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
     exact ⟨_, last_model_sole false hGCH hD hF hJ hJc hc hcs hne hb hB hfree hA
       (fun _ _ _ ↦ ⟨rfl, rfl, rfl⟩) hI hG (iff_of_false Bool.false_ne_true (not_not_intro
-        (existsSouslinTree_withSplitting hb hM hA (CreatureTower.supplies_mix _
+        (existsSouslinTree_withSplitting hb hM hA (supplies_mix _
           (supplies_soleSpec_souslin aleph1In_mem hne hJ hJc hc)
             (supplies_laver.mono fun N _ h ↦ h ▸ preservesSouslin_laver N)) hG)))⟩
   | true =>

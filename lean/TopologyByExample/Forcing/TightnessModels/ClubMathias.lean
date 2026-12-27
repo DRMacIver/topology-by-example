@@ -52,14 +52,9 @@ variable {M : CTM.{u}} {F : SplittingPoset M} {A B : CSIterSpec M (aleph2In M.ca
 /-- Two iterations can be mixed at the stages without a task. -/
 theorem isLocalizing_mix {E : ZFSet.{u}} (hE : E ∈ M.carrier) (hA : F.IsLocalizing A)
     (hB : F.IsLocalizing B) : F.IsLocalizing (mix A B hE) where
-  pic := CreatureTower.supplies_mix _ hA.pic hB.pic
-  localizes := CreatureTower.supplies_mix _ hA.localizes hB.localizes
-  small γ P hcc hs := by
-    by_cases h : γ ∈ E
-    · simp only [mix, ite_eq_left h]
-      exact hA.small γ P hcc hs
-    · simp only [mix, ite_eq_right h]
-      exact hB.small γ P hcc hs
+  pic := supplies_mix _ hA.pic hB.pic
+  localizes := supplies_mix _ hA.localizes hB.localizes
+  small := .mix _ hA.small hB.small
 
 /-- Mathias forcing can be used at the stages without a task. -/
 theorem isLocalizing_mathias : F.IsLocalizing (mathiasIterSpec M) where
@@ -67,7 +62,7 @@ theorem isLocalizing_mathias : F.IsLocalizing (mathiasIterSpec M) where
   localizes β hβ P ho Q h₁ h₂ h₃ K hK H hH :=
     ((supplies_mathias_hasLaverProperty β hβ P ho Q h₁ h₂ h₃ K hK H hH).of_subset
       (subset_genericExtension P hK.one_mem)).localizesIn _ _
-  small _ _ hcc hs _ hτ := small_niceName hcc hs hτ
+  small _ _ hcc hs _ hτ := Iterand.small_niceName hcc hs hτ
 
 /-- The stages at which the bookkeeping gives the set `{{∅}}`. -/
 noncomputable def markedStages (M : CTM.{u}) (b : ZFSet.{u}) : ZFSet.{u} :=
@@ -104,9 +99,9 @@ theorem exists_qSet_mathias_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
     ∀ hN : M.carrier ⊆ N.carrier, IsClubIterand F K N hN Q ∨ Q = mathiasPoset N.carrier
   have hRI : Supplies (withClubs K hσ hs hb' W) Ψ := supplies_withClubs K hσ hs hb'
     ((supplies_clubSpec_isClubIterand hσ hs hb').mono fun _ _ h hN ↦ .inl (h hN))
-    (CreatureTower.supplies_mix _ (supplies_mathias.mono fun _ _ h _ ↦ .inr h)
+    (supplies_mix _ (supplies_mathias.mono fun _ _ h _ ↦ .inr h)
       (supplies_laver.mono fun _ _ h _ ↦ .inl (.inl (.laver h))))
-  have hW : Supplies W PreservesSouslin := CreatureTower.supplies_mix _
+  have hW : Supplies W PreservesSouslin := supplies_mix _
     (supplies_mathias.mono fun N _ h ↦ h ▸ preservesSouslin_mathias N)
     (supplies_laver.mono fun N _ h ↦ h ▸ preservesSouslin_laver N)
   obtain ⟨T, hT, hTI, h, hS⟩ : ∃ T, F.IsLocalizing T ∧ Supplies T Ψ ∧ (∀ G

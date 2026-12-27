@@ -29,8 +29,8 @@ universe u
 namespace TopologyByExample.Forcing.TraceIteration
 
 open TransitiveModel PPointLimit DiamondModels Unpredictable Runs
+open Iterand (powN powN_mem)
 open LaverHitting.Successor (stage)
-open TreePoset (powN powN_mem)
 open PartitionPromise (treeN treeN_mem isName_treeN)
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {O B Sh W e x : ZFSet.{u}}

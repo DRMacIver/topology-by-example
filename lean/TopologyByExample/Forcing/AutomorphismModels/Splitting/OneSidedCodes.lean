@@ -77,21 +77,16 @@ theorem withOneSidedCodes_stage {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier �
     (h : Supplies (taskSpec D hb) Φ) (h' : Supplies T Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (withOneSidedCodes D hb T) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (withOneSidedCodes D hb T) hγ).eval hK) := by
-  by_cases hs : γ ∈ codes M b
-  exacts [mix_of_mem _ h hγ hs hK, mix_of_notMem _ h' hγ hs hK]
+    Φ (M.extend _ hK) ((csIterStageQ M (withOneSidedCodes D hb T) hγ).eval hK) :=
+  (supplies_mix _ h h').stage _ hγ _ hK
 
 /-- At a stage with a set to be coded the iterand is the coding forcing. -/
 theorem withOneSidedCodes_eval {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hs : β ∈ codes M b)
     {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (withOneSidedCodes D hb T) (ZFSet.mem_insert_of_mem _ hβ)) K) :
     (csIterStageQ M (withOneSidedCodes D hb T) hβ).eval hK =
-      (taskData D).stagePoset _ hK hb (trans aleph2In_mem hβ) := by
-  refine (taskData D).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withOneSidedCodes, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withOneSidedCodes, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [withOneSidedCodes, mix, ite_eq_left hs]; rfl)
+      (taskData D).stagePoset _ hK hb (trans aleph2In_mem hβ) :=
+  (taskData D).eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 /-- If the iterands of `T` preserve lines, then so do all iterands of the mixed iteration. -/
 theorem withOneSidedCodes_preservesLines {C Ω X : ZFSet.{u}} (hX : ∀ (W : Set ZFSet.{u})
@@ -146,14 +141,9 @@ theorem withOneSidedCodes_rowPreserving (hT : Supplies T fun N Q ↦ RowPreservi
 /-- The conditions of the mixed iteration are small. -/
 theorem small_withOneSidedCodes (hT : IsBackdrop T) (hCH : CHIn M.carrier) :
     (csIterPoset M (withOneSidedCodes D hb T) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((allPic_withOneSidedCodes D hb hT).aleph2CC hCH)
-    (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h : γ ∈ codes M b
-  · simp only [withOneSidedCodes, mix, ite_eq_left h]
-    exact taskData_small D hcc hs
-  · simp only [withOneSidedCodes, mix, ite_eq_right h]
-    exact hT.small γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((allPic_withOneSidedCodes D hb hT).aleph2CC hCH)
+    (.mix _ (fun _ _ ↦ taskData_small D) hT.small) _ _
 
 variable {k : ZFSet.{u}} (hk : k ∈ M.carrier)
 
@@ -163,13 +153,8 @@ theorem usesTrees_withOneSidedCodes (hf : IsFunction b) :
   intro β hβ c hc h0 K hK
   have hs : β ∉ codes M b := fun h ↦ ((mem_codes hf hβ hc).mp h).2 h0
   have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-  refine (BoundedQSet.treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withOneSidedCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withOneSidedCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withOneSidedCodes, withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
+  exact (BoundedQSet.treeData M hk).eval_of_sameStage hb (.trans (.mix_right _ hs) (.mix_left _ ht))
+    hβ hK
 
 /-- There are no Souslin trees in the last model of the iteration with codes and trees. -/
 theorem no_souslinTree_withOneSidedCodes (hT : IsBackdrop T)

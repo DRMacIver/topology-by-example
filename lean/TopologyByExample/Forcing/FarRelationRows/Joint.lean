@@ -7,11 +7,13 @@ module
 
 public import TopologyByExample.Forcing.FarRelationRows.Reflect
 public import TopologyByExample.Forcing.LadderRows.TwoIterands
-public import TopologyByExample.Forcing.ProperIteration.SameStage
+public import TopologyByExample.Forcing.Iteration.Iterand.Mix
 public import TopologyByExample.Forcing.UnseparatedSteps.Linked
 import TopologyByExample.Forcing.FarRelationRows.Alternation
 import TopologyByExample.Forcing.FarRelationRows.Collapse
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+import TopologyByExample.Forcing.Iteration.SequenceIterands
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
 # Iterations with a totally proper iterand at the limit stages

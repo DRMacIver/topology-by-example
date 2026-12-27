@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.SuppliedRates.Large
 
@@ -68,9 +69,7 @@ a given set `x` of the ground model belongs to `H(l)`, and at all stages the sec
 iterand belongs to `H(l)`. -/
 theorem exists_large_stages (S : CSIterSpec M (aleph2In M.carrier))
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
-    (hB : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-      P.P ⊆ PartitionForcing.Small M.carrier →
-        S.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier)
+    (hB : Iterand.HasSmallNames S)
     {x : ZFSet.{u}} (hx : x ∈ M.carrier) :
     ∃ l ∈ M.carrier, IsRegularCardinalIn M.carrier l ∧ aleph1In M.carrier ∈ l ∧
       x ∈ heredCardLtIn M.carrier l ∧
@@ -109,7 +108,8 @@ theorem exists_large_stages (S : CSIterSpec M (aleph2In M.carrier))
   let Q := csIterStageQ M S hγ
   have hQB : Q.B ⊆ PartitionForcing.Small M.carrier := by
     rw [csIterStageQ_B]
-    exact hB γ Pγ (csIter_stage_hasAleph2CC S hcc _) (small_conditions_of_stage S hcc hB _ _)
+    exact hB γ Pγ (csIter_stage_hasAleph2CC S hcc _)
+      (Iterand.small_conditions_of_stage S hcc hB _ _)
   have hn1 := isName_powName Q.B_mem Q.B_names
   have hm1 := powName_mem Q.B_mem Pγ.P_mem
   have hm2 := powName_mem hm1 Pγ.P_mem

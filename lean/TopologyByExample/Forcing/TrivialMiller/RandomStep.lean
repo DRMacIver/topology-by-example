@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.TestSystems.Merge
 public import TopologyByExample.Forcing.TrivialMiller.Reading
 import TopologyByExample.Forcing.RandomGuess.Submodel
 import TopologyByExample.Forcing.TestSystems.Names
+import TopologyByExample.Forcing.TreePoset.Model
 import TopologyByExample.Forcing.TrivialMiller.Fubini
 
 /-!

@@ -35,6 +35,7 @@ universe u
 namespace TopologyByExample.Forcing.CreatureTower
 
 open TransitiveModel Mathias TreePoset PPointLimit ProperPreservation
+open Iterand (mem_powN mem_checkN checkN_mem)
 open PartitionForcing.Different (PreservesSouslin)
 
 section Real
@@ -131,13 +132,13 @@ structure UsesSteps (S : CSIterSpec M κ) (E O : ZFSet.{u}) : Prop where
   proper : CSIterAllProper M S
 
 /-- The value of a nice name for a subset of `X`. -/
-theorem mem_val_names {D : BoundedQSet.Described M.carrier} {R : ForcingPoset M.carrier}
+theorem mem_val_names {D : Iterand.Described M.carrier} {R : ForcingPoset M.carrier}
     (ho : R.one = ∅) {K : Set ZFSet.{u}} (hK : IsGeneric R K) {σ t : ZFSet.{u}}
     (hσ : σ ∈ D.names R.P R.le) :
     t ∈ val K σ ↔ t ∈ D.X ∧ ∃ q ∈ K, ZFSet.pair (check ∅ t) q ∈ σ := by
   have h0 : (∅ : ZFSet.{u}) ∈ K := ho ▸ hK.one_mem
   have hs := ((mem_powN R.P_mem (checkN_mem D.X_mem)).mp
-    (ZFSet.mem_sep.mp (show σ ∈ PartitionForcing.Different.niceN M.carrier _ _ _ from hσ)).1).2
+    (ZFSet.mem_sep.mp (show σ ∈ Iterand.niceN M.carrier _ _ _ from hσ)).1).2
   rw [mem_val]
   constructor
   · rintro ⟨c, q, hc, hq, rfl⟩
@@ -190,7 +191,7 @@ theorem coordSet_restrict (hδγ : δ ⊆ γ) (hG : IsGeneric (P S hγ) G) (hξ 
         ∃ q ∈ genericSet (P S hγ) G, ZFSet.pair (check ∅ t) q ∈ σ := by
     have hσ := (coord_name hS hξ hξE hp h).2.2.2
     have hs := ((mem_powN (P S _).P_mem (checkN_mem (towerData M.carrier hS.mem).X_mem)).mp
-      (ZFSet.mem_sep.mp (show σ ∈ PartitionForcing.Different.niceN M.carrier _ _ _ from hσ)).1).2
+      (ZFSet.mem_sep.mp (show σ ∈ Iterand.niceN M.carrier _ _ _ from hσ)).1).2
     refine exists_congr fun q ↦ and_congr_left fun hq ↦ ?_
     rw [hg, hd]
     exact and_iff_right (lift_le hδ hξδ' (.refl (ZFSet.pair_mem_prod.mp (hs hq)).2)).mem_left
@@ -250,7 +251,7 @@ theorem exists_coord_read (hG : IsGeneric (P S hγ) G) (hξ : ξ ∈ κ) (hξE :
             ZFSet.pair (check ∅ t) q ∈ σ := by
       have hσ := (coord_name hS hξ hξE hp h).2.2.2
       have hs' := ((mem_powN (P S _).P_mem (checkN_mem (towerData M.carrier hS.mem).X_mem)).mp
-        (ZFSet.mem_sep.mp (show σ ∈ PartitionForcing.Different.niceN M.carrier _ _ _
+        (ZFSet.mem_sep.mp (show σ ∈ Iterand.niceN M.carrier _ _ _
           from hσ)).1).2
       refine (mem_val_names rfl hK hσ).trans (and_congr_right fun _ ↦ exists_congr fun q ↦
         and_congr_left fun hq ↦ ?_)

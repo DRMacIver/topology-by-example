@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.FarRelationRows.SmallCode
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.FarRelationRows.InfStage
 import TopologyByExample.Forcing.PowerFunction.PeakSecond
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
 # Models after totally proper posets and after small posets

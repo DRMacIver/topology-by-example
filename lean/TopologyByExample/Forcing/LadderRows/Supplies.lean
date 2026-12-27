@@ -95,15 +95,15 @@ variable {M : CTM.{u}} {κ E L : ZFSet.{u}} (S : System M.carrier E L) (hκ : κ
 
 /-- The iteration of the poset for a ladder system. -/
 noncomputable abbrev System.spec : CSIterSpec M κ :=
-  iterSpec M hκ ho S.param_mem ⟨E, L, rfl⟩
+  iterSpec S.param_mem ⟨E, L, rfl⟩ hκ ho
 
 /-- In every extension the iterand is the poset for the ladder system. -/
 theorem System.supplies {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : ∀ N : CTM.{u}, M.carrier ⊆ N.carrier →
       Φ N (ladderPoset N.carrier (param (aleph1In M.carrier) E L))) :
-    Supplies (S.spec hκ ho) Φ := fun β _ P hP Q h₁ h₂ h₃ K hK ↦ by
-  rw [eval_eq_ladderPoset hP S.param_mem ⟨E, L, rfl⟩ Q h₁ h₂ h₃ hK]
-  exact h _ (subset_genericExtension _ hK.one_mem)
+    Supplies (S.spec hκ ho) Φ :=
+  (ladderIterand S.param_mem ⟨E, L, rfl⟩).supplies_spec hκ ho fun _ _ _ _ hG ↦
+    h _ (subset_genericExtension _ hG.one_mem)
 
 /-- The iterand is totally proper. -/
 theorem System.supplies_totallyProper :

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.FiniteNorm.Alternate
-public import TopologyByExample.Forcing.SilverModels.Described
+public import TopologyByExample.Forcing.SilverModels.Spec
 public import TopologyByExample.Forcing.SilverModels.SplittingReal
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Assembly
@@ -92,26 +92,21 @@ variable {F : SplittingPoset M} {A B : CSIterSpec M (aleph2In M.carrier)}
 /-- Two iterations can alternate at the stages without a task. -/
 theorem isLocalizing_alternate (hA : F.IsLocalizing A) (hB : F.IsLocalizing B) :
     F.IsLocalizing (alternate A B) where
-  pic := CreatureTower.supplies_mix _ hA.pic hB.pic
-  localizes := CreatureTower.supplies_mix _ hA.localizes hB.localizes
-  small γ P hcc hs := by
-    by_cases h : γ ∈ evens (aleph2In M.carrier)
-    · simp only [alternate, mix, ite_eq_left h]
-      exact hA.small γ P hcc hs
-    · simp only [alternate, mix, ite_eq_right h]
-      exact hB.small γ P hcc hs
+  pic := supplies_mix _ hA.pic hB.pic
+  localizes := supplies_mix _ hA.localizes hB.localizes
+  small := .mix _ hA.small hB.small
 
 /-- Two partners of the splitting posets can alternate. -/
 theorem isPartner_alternate (hA : F.IsPartner A) (hB : F.IsPartner B) :
     F.IsPartner (alternate A B) where
   toIsLocalizing := isLocalizing_alternate hA.toIsLocalizing hB.toIsLocalizing
-  rows p hpM hp := CreatureTower.supplies_mix _ (hA.rows p hpM hp) (hB.rows p hpM hp)
+  rows p hpM hp := supplies_mix _ (hA.rows p hpM hp) (hB.rows p hpM hp)
 
 /-- Two companions of the splitting posets can alternate. -/
 theorem isCompanion_alternate (hA : FiniteNorm.IsCompanion F A)
     (hB : FiniteNorm.IsCompanion F B) : FiniteNorm.IsCompanion F (alternate A B) where
   toIsLocalizing := isLocalizing_alternate hA.toIsLocalizing hB.toIsLocalizing
-  almostBounding := CreatureTower.supplies_mix _ hA.almostBounding hB.almostBounding
+  almostBounding := supplies_mix _ hA.almostBounding hB.almostBounding
 
 end Partners
 
@@ -119,43 +114,26 @@ end Partners
 
 namespace Silver
 
-/-- The iterand is finitely decisive. -/
-theorem supplies_niceSilver_finitelyDecisive :
-    Supplies (niceSilver M) fun N Q ↦ FinitelyDecisive N.carrier Q :=
-  supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ silver_finitelyDecisive h
-
-/-- The iterand gives bounding extensions. -/
-theorem supplies_niceSilver_givesBounding : Supplies (niceSilver M) GivesBounding :=
-  supplies_niceSilver_finitelyDecisive.mono fun _ _ ↦ givesBounding_of_finitelyDecisive
-
-/-- The iterand preserves Souslin trees. -/
-theorem supplies_niceSilver_preservesSouslin : Supplies (niceSilver M) PreservesSouslin :=
-  supplies_niceSilver_finitelyDecisive.mono fun _ _ ↦ preservesSouslin_of_finitelyDecisive
-
-/-- The iterand splits the infinite sets of the previous model. -/
-theorem supplies_niceSilver_addsSplitting : Supplies (niceSilver M) AddsSplitting :=
-  supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ addsSplitting_silver h
-
 variable (F : SplittingPoset M)
 
 /-- Silver forcing can be used together with splitting posets. -/
-theorem isPartner_silver : F.IsPartner (niceSilver M) where
-  pic := supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h
+theorem isPartner_silver : F.IsPartner (silverSpec M) where
+  pic := supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h
   localizes β hβ P ho Q h₁ h₂ h₃ K hK _ hH :=
     localizesIn_of_slalom (V := (M.extend P hK).carrier) (subset_genericExtension P hK.one_mem)
-      ((supplies_niceSilver_finitelyDecisive β hβ P ho Q h₁ h₂ h₃ K hK).slalom hH) _ _
-  small := niceSilver_small
+      ((supplies_silver_finitelyDecisive β hβ P ho Q h₁ h₂ h₃ K hK).slalom hH) _ _
+  small := silverSpec_small
   rows _ hpM hp := fun β hβ P ho Q h₁ h₂ h₃ K hK ↦
     rowPreservingOn_intervals
-      (supplies_niceSilver_finitelyDecisive β hβ P ho Q h₁ h₂ h₃ K hK).isProper
-      (supplies_niceSilver_givesBounding β hβ P ho Q h₁ h₂ h₃ K hK)
+      (supplies_silver_finitelyDecisive β hβ P ho Q h₁ h₂ h₃ K hK).isProper
+      (supplies_silver_givesBounding β hβ P ho Q h₁ h₂ h₃ K hK)
       (subset_genericExtension P hK.one_mem hpM) hp
 
 /-- Silver forcing can be used together with splitting posets and iterands which add unsplit
 reals. -/
-theorem isCompanion_silver : FiniteNorm.IsCompanion F (niceSilver M) where
+theorem isCompanion_silver : FiniteNorm.IsCompanion F (silverSpec M) where
   toIsLocalizing := (isPartner_silver F).toIsLocalizing
-  almostBounding := supplies_niceSilver_givesBounding.mono fun _ _ ↦ .of_givesBounding
+  almostBounding := supplies_silver_givesBounding.mono fun _ _ ↦ .of_givesBounding
 
 end Silver
 

@@ -23,6 +23,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureIteration
 
 open TransitiveModel
+open Iterand (checkN mem_checkN checkN_mem isName_checkN)
 
 namespace Plan
 
@@ -32,7 +33,6 @@ variable {j p T d z t a : ZFSet.{u}}
 open CapturePatterns CaptureEvents
 open TreePoset (ctbl ctbl_mem mem_ctbl)
 
-open TreePoset (checkN mem_checkN checkN_mem isName_checkN)
 
 /-- Convert a code to a name by ignoring all conditions outside the prefix. -/
 def slotName (C : Plan V) (T j a : ZFSet.{u}) :=

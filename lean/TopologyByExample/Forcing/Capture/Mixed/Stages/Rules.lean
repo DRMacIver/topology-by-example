@@ -33,21 +33,8 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {P : ForcingPoset V} {Φ : Reci
   {A E L T X a b c d f i j k p q r u x y z : ZFSet.{u}}
 
 /-- The initial, one-point forcing. -/
-def start (V : Set ZFSet.{u}) [TransitiveModel V] : ForcingPoset V where
-  P := {∅}
-  le := {ZFSet.pair ∅ ∅}
-  one := ∅
-  P_mem := singleton_mem (empty_mem V)
-  le_mem := singleton_mem (pair_mem (empty_mem V) (empty_mem V))
-  one_mem := empty_mem _
-  one_mem_P := ZFSet.mem_singleton.mpr rfl
-  le_subset := fun _ h ↦ by rw [ZFSet.mem_singleton.mp h]; simp
-  le_refl := fun _ hp ↦ by rw [ZFSet.mem_singleton.mp hp]; simp
-  le_trans := by
-    intro p q r hl hk
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hl)
-    exact hk
-  le_one := fun _ hp ↦ by rw [ZFSet.mem_singleton.mp hp]; simp
+def start (V : Set ZFSet.{u}) [TransitiveModel V] : ForcingPoset V :=
+  .onePoint ∅ (empty_mem V)
 
 /-- The initial order has the required form. -/
 theorem start_stage : Stage (start V) ∅ where

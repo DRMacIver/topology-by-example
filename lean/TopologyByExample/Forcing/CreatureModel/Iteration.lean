@@ -50,9 +50,7 @@ structure IsLocalizing (T : CSIterSpec M (aleph2In M.carrier)) : Prop where
   pic : Supplies T fun N Q ↦ IsPicIn N.carrier Q
   localizes : Supplies T fun N Q ↦ ∀ H (hH : IsGeneric Q H),
     LocalizesIn F.𝒲 F.𝓑 N.carrier (N.extend Q hH).carrier
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      T.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames T
 
 /-- The iterands of `T` can be used at the stages without a task, and they preserve the sets of
 intervals which are closed under shrinking. -/
@@ -67,9 +65,8 @@ theorem withSplitting_stage {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Pr
     (h : Supplies (F.E.spec hb) Φ) (h' : Supplies T Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (F.withSplitting hb T) hγ).eval hK) := by
-  by_cases hs : γ ∈ tasks M b
-  exacts [mix_of_mem _ h hγ hs hK, mix_of_notMem _ h' hγ hs hK]
+    Φ (M.extend _ hK) ((csIterStageQ M (F.withSplitting hb T) hγ).eval hK) :=
+  (supplies_mix _ h h').stage _ hγ _ hK
 
 /-- At a stage with a task the iterand is the splitting poset. -/
 theorem eval_task (hf : IsFunction b) {β d : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
@@ -78,10 +75,7 @@ theorem eval_task (hf : IsFunction b) {β d : ZFSet.{u}} (hβ : β ∈ aleph2In 
     (csIterStageQ M (F.withSplitting hb T) hβ).eval hK =
       F.E.stagePoset _ hK hb (trans aleph2In_mem hβ) := by
   have hs : β ∈ tasks M b := (mem_tasks hf hβ hd).mpr ⟨h0, h1⟩
-  refine F.E.eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withSplitting, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withSplitting, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withSplitting, mix, ite_eq_left hs]; rfl)
+  exact F.E.eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 namespace IsLocalizing
 
@@ -96,13 +90,9 @@ theorem allPic : AllPic (F.withSplitting hb T) :=
 /-- The conditions of the mixed iteration are small. -/
 theorem small_conditions (hCH : CHIn M.carrier) :
     (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((hT.allPic hb).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h : γ ∈ tasks M b
-  · simp only [withSplitting, mix, ite_eq_left h]
-    exact F.E.names_small hcc hs F.small F.size
-  · simp only [withSplitting, mix, ite_eq_right h]
-    exact hT.small γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((hT.allPic hb).aleph2CC hCH)
+    (.mix _ (fun _ _ hcc hs ↦ F.E.names_small hcc hs F.small F.size) hT.small) _ _
 
 /-- The family avoids slaloms at all stages of the iteration. -/
 theorem avoiding {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))

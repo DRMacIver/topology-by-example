@@ -10,7 +10,9 @@ public import TopologyByExample.Forcing.SequentialModels.MartinLast
 public import TopologyByExample.Forcing.SequentialModels.StageName
 import TopologyByExample.Forcing.Boolean.Extension
 import TopologyByExample.Forcing.CreatureTower.Book
+import TopologyByExample.Forcing.Iteration.SequenceIterands
 import TopologyByExample.Forcing.MixedIteration.Rule
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 import TopologyByExample.Forcing.SequentialModels.PrepareOrder
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.SymmetricSystems.Size
@@ -201,13 +203,8 @@ theorem eval_mixed {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hs : β �
     {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (mixed D hS hΛ hb) (ZFSet.mem_insert_of_mem _ hβ)) K) :
     (csIterStageQ M (mixed D hS hΛ hb) hβ).eval hK =
-      (D.choice hS).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ) := by
-  refine (D.choice hS).orders.eval_eq (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [mixed, withMartin, mix, ite_eq_right hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [mixed, withMartin, mix, ite_eq_right hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [mixed, withMartin, mix, ite_eq_right hs]; rfl)
+      (D.choice hS).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ) :=
+  (D.choice hS).orders.eval_of_sameStage (.mix_right (tasks_mem hb) hs) hβ hK
 
 theorem exists_isNext_of_eq {N : CTM.{u}} (hCH : CHIn N.carrier)
     (hP2 : HasInjectionIn N.carrier (powersetIn N.carrier (aleph1In N.carrier))

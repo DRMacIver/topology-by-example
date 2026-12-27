@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge
 public import TopologyByExample.Forcing.Unpredictable.LimitMix
 import TopologyByExample.Forcing.HitSystems.HechlerRows
 import TopologyByExample.Forcing.HitSystems.MathiasRows
+import TopologyByExample.Forcing.HitSystems.NoTreeHechlerRows
 import TopologyByExample.Forcing.HittingRows.Iteration
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.MillerModels.GroupingModels

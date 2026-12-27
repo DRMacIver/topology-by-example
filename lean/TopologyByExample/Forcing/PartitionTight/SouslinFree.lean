@@ -40,14 +40,8 @@ namespace PartitionTight
 
 /-- The poset of countable trees which destroys Souslin trees preserves lines. -/
 theorem preservesLines_orderPoset {M : CTM.{u}} (w C Ω B X : ZFSet.{u}) :
-    PreservesLines M.carrier (orderPoset M.carrier w) C Ω B X := by
-  by_cases hw : w = aleph1In M.carrier
-  · rw [hw, orderPoset_aleph1]
-    exact preservesLines_of_totallyProper totallyProper_treePoset
-  · refine PartitionQSet.preservesLines_of_single (fun p hp ↦ ?_) C Ω B X
-    have h1 := (orderPoset M.carrier w).one_mem_P
-    rw [orderPoset_eq hw, ZFSet.mem_singleton] at hp h1
-    exact hp.trans h1.symm
+    PreservesLines M.carrier (orderPoset M.carrier w) C Ω B X :=
+  preservesLines_of_totallyProper (totallyProper_orderPoset w)
 
 /-- The iterand which destroys Souslin trees preserves lines in every preceding extension. -/
 theorem supplies_treePoset_preservesLines {M : CTM.{u}} {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)

@@ -47,13 +47,8 @@ noncomputable def withLines (W : CSIterSpec M (aleph2In M.carrier)) :
 iteration. -/
 theorem supplies_withLines {W : CSIterSpec M (aleph2In M.carrier)}
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies (lineSpec M he hB₀ hb') Φ)
-    (h' : Supplies W Φ) : Supplies (withLines he hB₀ hb' W) Φ := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  by_cases hs : β ∈ towerStages M b'
-  · simp only [withLines, mix, ite_eq_left hs] at h₁ h₂ h₃
-    exact h β hβ P ho Q h₁ h₂ h₃ K hK
-  · simp only [withLines, mix, ite_eq_right hs] at h₁ h₂ h₃
-    exact h' β hβ P ho Q h₁ h₂ h₃ K hK
+    (h' : Supplies W Φ) : Supplies (withLines he hB₀ hb' W) Φ :=
+  supplies_mix _ h h'
 
 /-- The coding forcings for towers together with another iteration can be used at the stages without
 a task. -/
@@ -61,12 +56,7 @@ theorem isBackdrop_withLines {W : CSIterSpec M (aleph2In M.carrier)} (hW : IsBac
     IsBackdrop (withLines he hB₀ hb' W) where
   pic := supplies_withLines he hB₀ hb' (supplies_line_isPicIn M he hB₀ hb') hW.pic
   bounding := supplies_withLines he hB₀ hb' (supplies_line_givesBounding M he hB₀ hb') hW.bounding
-  small γ P hcc hs := by
-    by_cases h : γ ∈ towerStages M b'
-    · simp only [withLines, mix, ite_eq_left h]
-      exact (isBackdrop_line M he hB₀ hb').small γ P hcc hs
-    · simp only [withLines, mix, ite_eq_right h]
-      exact hW.small γ P hcc hs
+  small := .mix _ ((isBackdrop_line M he hB₀ hb').small) hW.small
 
 /-- The relation of a tower is not empty. -/
 theorem _root_.TopologyByExample.Forcing.BoundedQSet.IsTower.ne_empty {W : Set ZFSet.{u}}
@@ -88,12 +78,13 @@ theorem supplies_withLines_preservesLines {W : CSIterSpec M (aleph2In M.carrier)
       PartitionTight.PreservesLines N.carrier Q C Ω B₀ X := by
   intro β hβ P ho Q h₁ h₂ h₃ K hK
   by_cases hs : β ∈ towerStages M b'
-  · simp only [withLines, mix, ite_eq_left hs] at h₁ h₂ h₃
+  · have h := SameStage.mix_left (A := lineSpec M he hB₀ hb') (B := W) (towerStages_mem hb') hs
     obtain ⟨y, -, hy, h0⟩ := (ZFSet.mem_sep.mp hs).2
-    rw [(lineData he hB₀).eval_eq hb' (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
+    rw [(lineData he hB₀).eval_eq hb' (trans aleph2In_mem hβ) P ho Q
+      (h₁.trans (congrFun₂ h.qp _ _)) (h₂.trans (congrFun₂ h.qle _ _))
+      (h₃.trans (congrFun₂ h.qone _ _)) hK]
     exact preservesLines_line he hB₀ hb' hX hB₀0 _ (entry_eq hf hy ▸ h0) hK
-  · simp only [withLines, mix, ite_eq_right hs] at h₁ h₂ h₃
-    exact hW β hβ P ho Q h₁ h₂ h₃ K hK
+  · exact (SameStage.mix_right (towerStages_mem hb') hs).eval hW hβ P ho Q h₁ h₂ h₃ K hK
 
 variable {S W : CSIterSpec M (aleph2In M.carrier)}
 
@@ -105,12 +96,8 @@ theorem servesLines_of_sameStage (hf : ServesFreeStages M b b')
   intro x hx h0 α hα
   obtain ⟨β, hβ, hαβ, hβb, hβb'⟩ := hf.2 x hx α hα
   refine ⟨β, hβ, hαβ, entry_eq hf.1 hβb', fun K hK ↦ ?_⟩
-  have h := (hS β hβ hβb).trans
-    (.mix_left (towerStages_mem hb') ((mem_towerStages hf.1 hβ hβb').mpr h0))
-  exact (lineData he hB₀).eval_eq hb' (trans aleph2In_mem hβ) _ rfl _
-    ((csIterStageQ_QP _ hβ).trans (congrFun₂ h.qp _ _))
-    ((csIterStageQ_Qle _ hβ).trans (congrFun₂ h.qle _ _))
-    ((csIterStageQ_Qone _ hβ).trans (congrFun₂ h.qone _ _)) hK
+  exact (lineData he hB₀).eval_of_sameStage hb' ((hS β hβ hβb).trans
+    (.mix_left (towerStages_mem hb') ((mem_towerStages hf.1 hβ hβb').mpr h0))) hβ hK
 
 /-- If `S` uses the iterands of the mixed iteration at the stages without a task, then what `W`
 supplies occurs at arbitrarily late stages of `S`. -/

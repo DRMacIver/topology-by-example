@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Spec
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
+public import TopologyByExample.Forcing.Laver.Iteration
 public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.Miller.Spec
-public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
@@ -35,9 +36,7 @@ universe u
 
 namespace TopologyByExample.Forcing.ProperIteration
 
-open TransitiveModel PartitionForcing.Different
-open PartitionForcing (small_niceName)
-open TreePoset (checkN_mem)
+open TransitiveModel
 
 variable {M : CTM.{u}}
 
@@ -53,9 +52,7 @@ variable {M : CTM.{u}}
 /-- An iterand has small names if its names are small over all posets with the `ℵ₂`-chain condition
 and small conditions. -/
 theorem SmallNames.of_forall {S : CSIterSpec M (aleph2In M.carrier)}
-    (h : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-      P.P ⊆ PartitionForcing.Small M.carrier →
-        S.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier) : SmallNames S :=
+    (h : Iterand.HasSmallNames S) : SmallNames S :=
   fun γ P _ hcc hs _ _ ↦ h γ P hcc hs
 
 /-- Two iterands with small names have small names when they are mixed. -/
@@ -114,72 +111,43 @@ theorem SmallNames.conditions {S : CSIterSpec M (aleph2In M.carrier)} (hS : Smal
 /-! ### Forcing with trees -/
 
 /-- Laver forcing has small names. -/
-theorem smallNames_laver : SmallNames (laverIterSpec M) := .of_forall fun _ _ hcc hs _ hτ ↦
-  small_niceName hcc hs hτ
+theorem smallNames_laver : SmallNames (laverIterSpec M) :=
+  .of_forall fun _ _ ↦ Iterand.small_niceName
 
 /-- Mathias forcing has small names. -/
-theorem smallNames_mathias : SmallNames (mathiasIterSpec M) := .of_forall fun _ _ hcc hs _ hτ ↦
-  small_niceName hcc hs hτ
+theorem smallNames_mathias : SmallNames (mathiasIterSpec M) :=
+  .of_forall fun _ _ ↦ Iterand.small_niceName
 
 /-- Miller forcing has small names. -/
-theorem smallNames_miller : SmallNames (millerIterSpec M) := .of_forall fun _ _ hcc hs _ hτ ↦
-  small_niceName hcc hs hτ
+theorem smallNames_miller : SmallNames (millerIterSpec M) :=
+  .of_forall fun _ _ ↦ Iterand.small_niceName
 
 /-- Sacks forcing has small names. -/
-theorem smallNames_sacks : SmallNames (sacksIterSpec M) := .of_forall fun _ _ hcc hs _ hτ ↦
-  small_niceName hcc hs hτ
+theorem smallNames_sacks : SmallNames (sacksIterSpec M) :=
+  .of_forall fun _ _ ↦ Iterand.small_niceName
 
 /-- Filter Miller forcing has small names. -/
 theorem smallNames_filterMiller : SmallNames (FilterMiller.iterSpec M) :=
-  .of_forall fun _ _ hcc hs _ hτ ↦ small_niceName hcc hs hτ
+  
+  .of_forall fun _ _ ↦ Iterand.small_niceName
 
 /-! ### Forcing with subsets of a countable set -/
 
 /-- The nice names for the conditions of a definable poset are small. -/
-theorem smallNames_niceSpec (D : BoundedPoset M) :
-    SmallNames (niceSpec D aleph2In_mem isOrdinal_aleph2In) := .of_forall fun _ _ hcc hs ↦
-  niceN_small hcc hs (checkN_mem base_mem) checkN_base_small.1 checkN_base_small.2
+theorem smallNames_spec (D : BoundedPoset M) :
+    SmallNames (D.spec aleph2In_mem isOrdinal_aleph2In) :=
+  .of_forall D.spec_small
 
-variable (M) in
-/-- The iterand with Cohen forcing and nice names. -/
-@[expose] noncomputable def niceCohen : CSIterSpec M (aleph2In M.carrier) :=
-  niceSpec (cohenBounded M) aleph2In_mem isOrdinal_aleph2In
+/-- Cohen forcing has small names. -/
+theorem smallNames_cohen : SmallNames (cohenSpec M aleph2In_mem isOrdinal_aleph2In) :=
+  smallNames_spec _
 
-variable (M) in
-/-- The iterand with Hechler forcing and nice names. -/
-noncomputable def niceHechler : CSIterSpec M (aleph2In M.carrier) :=
-  niceSpec (hechlerBounded M (pairCode_mem M) (isInjection_pairCode M)) aleph2In_mem
-    isOrdinal_aleph2In
+/-- Hechler forcing has small names. -/
+theorem smallNames_hechler : SmallNames (hechlerSpec M aleph2In_mem isOrdinal_aleph2In) :=
+  smallNames_spec _
 
-variable (M) in
-/-- The iterand with the forcing with narrow sets and nice names. -/
-noncomputable def niceNarrow : CSIterSpec M (aleph2In M.carrier) :=
-  niceSpec (narrowBounded M (levels_binCode_mem M)) aleph2In_mem isOrdinal_aleph2In
-
-/-- Cohen forcing with nice names has small names. -/
-theorem smallNames_cohen : SmallNames (niceCohen M) := smallNames_niceSpec _
-
-/-- Hechler forcing with nice names has small names. -/
-theorem smallNames_hechler : SmallNames (niceHechler M) := smallNames_niceSpec _
-
-/-- The forcing with narrow sets and nice names has small names. -/
-theorem smallNames_narrow : SmallNames (niceNarrow M) := smallNames_niceSpec _
-
-variable {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
-
-/-- What Cohen forcing supplies is supplied with nice names as well. -/
-theorem Supplies.niceCohen (h : Supplies (cohenSpec M aleph2In_mem isOrdinal_aleph2In) Φ) :
-    Supplies (niceCohen M) Φ :=
-  fun β hβ P hP Q h₁ h₂ h₃ ↦ h β hβ P hP Q h₁ h₂ h₃
-
-/-- What Hechler forcing supplies is supplied with nice names as well. -/
-theorem Supplies.niceHechler (h : Supplies (hechlerSpec M aleph2In_mem isOrdinal_aleph2In) Φ) :
-    Supplies (niceHechler M) Φ :=
-  fun β hβ P hP Q h₁ h₂ h₃ ↦ h β hβ P hP Q h₁ h₂ h₃
-
-/-- What the forcing with narrow sets supplies is supplied with nice names as well. -/
-theorem Supplies.niceNarrow (h : Supplies (narrowSpec M aleph2In_mem isOrdinal_aleph2In) Φ) :
-    Supplies (niceNarrow M) Φ :=
-  fun β hβ P hP Q h₁ h₂ h₃ ↦ h β hβ P hP Q h₁ h₂ h₃
+/-- The forcing with narrow sets has small names. -/
+theorem smallNames_narrow : SmallNames (narrowSpec M aleph2In_mem isOrdinal_aleph2In) :=
+  smallNames_spec _
 
 end TopologyByExample.Forcing.ProperIteration

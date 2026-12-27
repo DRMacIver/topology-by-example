@@ -52,23 +52,27 @@ theorem totallyProper_souslinTree {V : Set ZFSet.{u}} [TransitiveModel V] {S : Z
     obtain ⟨hd, hdN⟩ := ZFSet.mem_inter.mp hd
     exact (h v hv ((hle _ _).mp hvz).2.2 ⟨d, hd, hdN, ((hle _ _).mp hvd).2.2⟩).elim
 
-/-- The iterand for a decoded tree preserves lines. -/
-theorem preservesLines_treeStage {N : CTM.{u}} {X w k c g : ZFSet.{u}} {hX : X ∈ N.carrier}
-    {hw : w ∈ N.carrier} {hk : k ∈ N.carrier} {hc : c ∈ N.carrier} {hg : g ∈ N.carrier}
-    (C Ω B Y : ZFSet.{u}) :
-    PreservesLines N.carrier (treeStage N.carrier hX hw hk hc hg) C Ω B Y := by
-  by_cases h : BoundedQSet.IsTask N.carrier w (treeOf N.carrier X w k c g)
+/-- The iterand for a decoded tree is totally proper. -/
+theorem totallyProper_treeStage {N : Set ZFSet.{u}} [TransitiveModel N] {X w k c g : ZFSet.{u}}
+    {hX : X ∈ N} {hw : w ∈ N} {hk : k ∈ N} {hc : c ∈ N} {hg : g ∈ N} :
+    TotallyProper N (treeStage N hX hw hk hc hg) := by
+  by_cases h : BoundedQSet.IsTask N w (treeOf N X w k c g)
   · rw [treeStage_tree h]
-    exact preservesLines_of_totallyProper (totallyProper_souslinTree _ h.2)
+    exact totallyProper_souslinTree _ h.2
   · rw [treeStage_one h]
-    exact preservesLines_of_single (fun _ hp ↦ ZFSet.mem_singleton.mp hp) C Ω B Y
+    exact RowHitting.totallyProper_onePoint _
+
+/-- The iterands for decoded trees are totally proper. -/
+theorem supplies_tree_totallyProper (M : CTM.{u}) {k b : ZFSet.{u}} (hk : k ∈ M.carrier)
+    (hb : b ∈ M.carrier) : Supplies (treeSpec M hk hb) fun N Q ↦ TotallyProper N.carrier Q :=
+  (treeData M hk).supplies_spec hb fun _ hN _ _ hc hg ↦
+    totallyProper_treeStage (hX := hN digits_mem) (hw := hN aleph1In_mem) (hk := hN hk)
+      (hc := hc) (hg := hg)
 
 /-- The iteration of the decoded trees supplies forcings which preserve lines. -/
 theorem supplies_tree_preservesLines (M : CTM.{u}) {k b : ZFSet.{u}} (hk : k ∈ M.carrier)
     (hb : b ∈ M.carrier) (C Ω B Y : ZFSet.{u}) :
     Supplies (treeSpec M hk hb) fun N Q ↦ PreservesLines N.carrier Q C Ω B Y :=
-  (treeData M hk).supplies_spec hb fun _ hN _ _ hc hg ↦
-    preservesLines_treeStage (hX := hN digits_mem) (hw := hN aleph1In_mem) (hk := hN hk)
-      (hc := hc) (hg := hg) C Ω B Y
+  (supplies_tree_totallyProper M hk hb).mono fun _ _ h ↦ preservesLines_of_totallyProper h
 
 end TopologyByExample.Forcing.PartitionQSet

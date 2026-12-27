@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeSelect
+import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # States which interpret a name

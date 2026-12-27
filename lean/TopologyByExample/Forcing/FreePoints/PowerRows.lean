@@ -127,17 +127,17 @@ theorem exists_cohen_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power true false true true false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
   refine exists_noTree_pointFamiliesFreeIn_one
-    (niceCohen)
-    (fun M ↦ (supplies_cohen_isPicIn M _ _).niceCohen)
+    (fun M ↦ cohenSpec M aleph2In_mem isOrdinal_aleph2In)
+    (fun M ↦ supplies_cohen_isPicIn M _ _)
     (fun _ ↦ smallNames_cohen)
-    (fun M ↦ (supplies_cohen_addsReal M _ _).niceCohen)
+    (fun M ↦ supplies_cohen_addsReal M _ _)
     (fun M J hCH hJ hAll G hG ↦ by
       have hn := csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2
         (fun γ hγ K hK ↦ hJ.freeMix_stage_one (Φ := fun N Q ↦ RowPreserving N.carrier Q)
-          (supplies_cohen_rowPreserving M _ _).niceCohen (fun _ _ h ↦ h.rowPreserving) hγ hK)
+          (supplies_cohen_rowPreserving M _ _) (fun _ _ h ↦ h.rowPreserving) hγ hK)
         (ZFSet.mem_insert _ _) hG
       have hcov := hAll.not_meagreCovering hCH hG
-        (supplies_cohen_addsCohen M _ _).niceCohen.cofinally_nonlimit
+        (supplies_cohen_addsCohen M _ _).cofinally_nonlimit
       have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
       exact .of_large
         (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
@@ -152,20 +152,20 @@ theorem exists_narrow_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power true false true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
   refine exists_noTree_pointFamiliesFreeIn_one
-    (fun M ↦ niceNarrow M)
-    (fun M ↦ (supplies_narrow_isPicIn M _ _).niceNarrow)
+    (fun M ↦ narrowSpec M aleph2In_mem isOrdinal_aleph2In)
+    (fun M ↦ supplies_narrow_isPicIn M _ _)
     (fun _ ↦ smallNames_narrow)
-    (fun M ↦ (supplies_narrow_addsReal M _ _).niceNarrow)
+    (fun M ↦ supplies_narrow_addsReal M _ _)
     (fun M J hCH hJ hAll G hG ↦ by
       have hcov := hAll.not_meagreCovering hCH hG
-        (supplies_narrow_addsCohen M _ _).niceNarrow.cofinally_nonlimit
+        (supplies_narrow_addsCohen M _ _).cofinally_nonlimit
       have hn := hAll.not_meagreUniformity hCH hG
-        (supplies_narrow_makesMeagre M _ _).niceNarrow.cofinally_nonlimit
+        (supplies_narrow_makesMeagre M _ _).cofinally_nonlimit
       obtain ⟨p, hpM, hp⟩ := exists_tripleCode (V := M.carrier)
       obtain ⟨hb, hs⟩ := csIter_bounding_splitting hCH hAll.proper isLimitOrdinal_aleph2In.2.2
         hpM hp (fun γ hγ K hK ↦ hJ.freeMix_stage_one
           (Φ := fun N Q ↦ RowPreservingOn N.carrier Q (intervalRows p) (shrinking p))
-          (supplies_narrow_rowPreservingOn M _ _ hpM hp).niceNarrow
+          (supplies_narrow_rowPreservingOn M _ _ hpM hp)
           (fun _ _ h ↦ RowPreservingFor.on (h.rowPreserving _)) hγ hK)
         (ZFSet.mem_insert _ _) hG
       exact .of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
@@ -201,21 +201,21 @@ theorem exists_bigFamilies_cohen_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power false false true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
   refine exists_noTree_pointFamiliesFreeIn
-    FilterMiller.iterSpec (niceCohen)
-    (fun _ ↦ FilterMiller.supplies_isPicIn) (fun M ↦ (supplies_cohen_isPicIn M _ _).niceCohen)
+    FilterMiller.iterSpec (fun M ↦ cohenSpec M aleph2In_mem isOrdinal_aleph2In)
+    (fun _ ↦ FilterMiller.supplies_isPicIn) (fun M ↦ supplies_cohen_isPicIn M _ _)
     (fun _ ↦ smallNames_filterMiller) (fun _ ↦ smallNames_cohen)
     (fun _ ↦ FilterMiller.supplies_addsUnsplit.mono fun _ _ h ↦ h.addsReal)
     (fun M J hCH hJ hAll G hG ↦ by
       have hs := hAll.not_splitting hCH hG FilterMiller.supplies_addsUnsplit.cofinally_nonlimit
       have hcov := hAll.not_meagreCovering hCH hG
-        (supplies_cohen_addsCohen M _ _).niceCohen.cofinally_limitSucc
+        (supplies_cohen_addsCohen M _ _).cofinally_limitSucc
       have hb : BoundingNumberEqAleph1In (M.extend _ hG).carrier :=
         csIter_bounding hCH hAll.proper isLimitOrdinal_aleph2In.2.2
           (fun γ hγ K hK ↦ hJ.freeMix_stage
             (Φ := fun N Q ↦ RowPreservingOn N.carrier Q columnRows lowerRight)
             (FilterMiller.supplies_fmPoset.mono fun _ _ h ↦ h ▸
               FilterMiller.fmPoset_rowPreservingOn directedRows lowerRight_mem)
-            ((supplies_cohen_rowPreserving M _ _).niceCohen.mono
+            ((supplies_cohen_rowPreserving M _ _).mono
               fun _ _ h ↦ RowPreservingFor.on (h _))
             (fun _ _ h ↦ RowPreservingFor.on (h.rowPreserving _)) hγ hK)
           (ZFSet.mem_insert _ _) hG
@@ -250,19 +250,19 @@ theorem exists_hechler_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power true true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
   refine exists_noTree_pointFamiliesFreeIn_one
-    (fun M ↦ niceHechler M)
-    (fun M ↦ (supplies_hechler_isPicIn M _ _).niceHechler)
+    (fun M ↦ hechlerSpec M aleph2In_mem isOrdinal_aleph2In)
+    (fun M ↦ supplies_hechler_isPicIn M _ _)
     (fun _ ↦ smallNames_hechler)
-    (fun M ↦ (supplies_hechler_addsReal M _ _).niceHechler)
+    (fun M ↦ supplies_hechler_addsReal M _ _)
     (fun M J hCH hJ hAll G hG ↦ by
       have hcov := hAll.not_meagreCovering hCH hG
-        (supplies_hechler_addsCohen M _ _).niceHechler.cofinally_nonlimit
+        (supplies_hechler_addsCohen M _ _).cofinally_nonlimit
       have hb := hAll.not_bounding hCH hG
-        (supplies_hechler_addsDominating M _ _).niceHechler.cofinally_nonlimit
+        (supplies_hechler_addsDominating M _ _).cofinally_nonlimit
       have hs := csIter_splittingNumberEqAleph1In hCH hAll.proper isLimitOrdinal_aleph2In.2.2
         (fun γ hγ K hK ↦ hJ.freeMix_stage_one
           (Φ := fun N Q ↦ RowPreservingFor N.carrier Q tailRows)
-          (supplies_hechler_rowPreservingFor _ _).niceHechler (fun _ _ h ↦ h.rowPreserving _) hγ hK)
+          (supplies_hechler_rowPreservingFor _ _) (fun _ _ h ↦ h.rowPreserving _) hγ hK)
         (ZFSet.mem_insert _ _) hG
       exact .of_large (iff_of_true rfl hs) (iff_of_true rfl hb) (iff_of_true rfl hcov)
         (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
@@ -290,16 +290,16 @@ theorem exists_mathias_cohen_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power false true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
   refine exists_noTree_pointFamiliesFreeIn
-    mathiasIterSpec (niceCohen)
+    mathiasIterSpec (fun M ↦ cohenSpec M aleph2In_mem isOrdinal_aleph2In)
     (fun M ↦ supplies_mathias.mono fun _ _ h ↦ h ▸ isPicIn_mathias)
-    (fun M ↦ (supplies_cohen_isPicIn M _ _).niceCohen)
+    (fun M ↦ supplies_cohen_isPicIn M _ _)
     (fun _ ↦ smallNames_mathias) (fun _ ↦ smallNames_cohen)
     (fun M ↦ supplies_mathias.mono fun _ _ h ↦ h ▸ addsReal_mathias _)
     (fun M J hCH hJ hAll G hG ↦ by
       have hb := hAll.not_bounding hCH hG supplies_mathias_addsDominating.cofinally_nonlimit
       have hs := hAll.not_splitting hCH hG supplies_mathias_addsUnsplit.cofinally_nonlimit
       have hcov := hAll.not_meagreCovering hCH hG
-        (supplies_cohen_addsCohen M _ _).niceCohen.cofinally_limitSucc
+        (supplies_cohen_addsCohen M _ _).cofinally_limitSucc
       exact .of_large (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hb)
         (iff_of_true rfl hcov)
         (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))

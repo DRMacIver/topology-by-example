@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FiniteNorm.Conditions
-public import TopologyByExample.Forcing.FilterMiller.Submodel
 public import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.FilterMiller.Submodel
+public import TopologyByExample.Forcing.FiniteNorm.Conditions
 import TopologyByExample.Forcing.FiniteNorm.Merge
-public import TopologyByExample.Forcing.BoundedQSet.Formula
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 
 /-!
 # The forcing with good families
@@ -127,11 +127,11 @@ theorem orderOn_pure : PureDelta0 (OrderOn.{u}) := by
 
 /-- The environment with two given sets and the parameters. -/
 noncomputable def env (q p : ZFSet.{u}) : ℕ → ZFSet.{u} :=
-  envCons ∅ (BoundedQSet.assign par ∅ ∅ q p)
+  envCons ∅ (Iterand.assign par ∅ ∅ q p)
 
 /-- The bookkeeping sets are not used in the formula. -/
 theorem orderOn_assign (c g q p : ZFSet.{u}) :
-    OrderOn (envCons ∅ (BoundedQSet.assign par c g q p)) ↔ OrderOn (env q p) := Iff.rfl
+    OrderOn (envCons ∅ (Iterand.assign par c g q p)) ↔ OrderOn (env q p) := Iff.rfl
 
 /-- The meaning of `CondOn` with the intended parameters. -/
 theorem condOn_iff {q p : ZFSet.{u}} :
@@ -411,7 +411,7 @@ theorem cd_le (hq : RealP N q) (hp : RealP N p) (hqo : FCond q o) (hpt : FCond p
 
 /-- The forcing with good families is given by one formula in all models. -/
 noncomputable def fkDescribed (M : Set ZFSet.{u}) [TransitiveModel M] :
-    BoundedQSet.Described M where
+    Iterand.Described M where
   form := OrderForm
   par := par
   X := finSeqs ZFSet.omega

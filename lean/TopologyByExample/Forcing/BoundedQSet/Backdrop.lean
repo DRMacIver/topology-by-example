@@ -35,37 +35,26 @@ variable {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}} (hb : b ∈ M.carr
 
 /-! ### The iterands for the tasks -/
 
-/-- Over every poset, the iterand is the forcing for the task given by the bookkeeping. -/
-theorem eval_eq_stagePoset {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
-    (ho : P.one = ∅) (Q : ForcedPosetData M P) (h₁ : Q.qP = (spec M D hb).stageQP β P.P P.le)
-    (h₂ : Q.qLe = (spec M D hb).stageQle β P.P P.le)
-    (h₃ : Q.qOne = (spec M D hb).stageQone β P.P P.le) {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
-    Q.eval hK = stagePoset M D P hK hb hβ :=
-  (mixData D).eval_eq hb hβ P ho Q h₁ h₂ h₃ hK
-
 /-- The iterands for the tasks satisfy the isomorphism condition. -/
-theorem supplies_task_isPicIn : Supplies (spec M D hb) fun N Q ↦ IsPicIn N.carrier Q := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  rw [eval_eq_stagePoset D hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
-  exact isPicIn_of_finSeqs (mixPoset_isProper (isIndex_extend M hK))
-    fun T hT _ hx ↦ rndBinSeqs_subset_finSeqs (mixPoset_subset hT hx)
+theorem supplies_task_isPicIn : Supplies (spec M D hb) fun N Q ↦ IsPicIn N.carrier Q :=
+  (mixData D).supplies_spec hb fun _ hN _ _ hc hg ↦
+    isPicIn_of_finSeqs (mixPoset_isProper (hc := hc) (hg := hg) (isIndex_of_subset hN))
+      fun _ hT _ hx ↦ rndBinSeqs_subset_finSeqs (mixPoset_subset (hc := hc) (hg := hg) hT hx)
 
 /-- The iterands for the tasks have the slalom property. -/
 theorem supplies_task_slalom : Supplies (spec M D hb) fun N Q ↦
-    ∀ H (hH : IsGeneric Q H), Slalom N.carrier (N.extend Q hH).carrier := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK H hH
-  exact mixPoset_slalom (isIndex_extend M hK)
-    (eval_eq_stagePoset D hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK) hH
+    ∀ H (hH : IsGeneric Q H), Slalom N.carrier (N.extend Q hH).carrier :=
+  (mixData D).supplies_spec hb fun _ hN _ _ hc hg _ hH ↦
+    mixPoset_slalom (hc := hc) (hg := hg) (isIndex_of_subset hN) rfl hH
 
 /-- The iterands for the tasks give bounding extensions. -/
 theorem supplies_task_givesBounding : Supplies (spec M D hb) GivesBounding :=
   (supplies_task_slalom D hb).mono fun _ _ h H hH ↦ (h H hH).bounding
 
 /-- The iterands for the tasks preserve Souslin trees. -/
-theorem supplies_task_preservesSouslin : Supplies (spec M D hb) PreservesSouslin := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK H hH T hT hTS
-  exact mixPoset_souslin (M.extend P hK) (isIndex_extend M hK)
-    (eval_eq_stagePoset D hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK) hT hTS hH
+theorem supplies_task_preservesSouslin : Supplies (spec M D hb) PreservesSouslin :=
+  (mixData D).supplies_spec hb fun N hN _ _ hc hg _ hH _ hT hTS ↦
+    mixPoset_souslin N (hc := hc) (hg := hg) (isIndex_of_subset hN) rfl hT hTS hH
 
 /-! ### The mixed iteration -/
 
@@ -102,27 +91,21 @@ theorem withTasks_stage {T : CSIterSpec M (aleph2In M.carrier)}
     (h : Supplies (spec M D hb) Φ) (h' : Supplies T Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (withTasks D hb T) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (withTasks D hb T) hγ).eval hK) := by
-  by_cases hs : γ ∈ tasks M b
-  exacts [mix_of_mem _ h hγ hs hK, mix_of_notMem _ h' hγ hs hK]
+    Φ (M.extend _ hK) ((csIterStageQ M (withTasks D hb T) hγ).eval hK) :=
+  (supplies_mix _ h h').stage _ hγ _ hK
 
 /-- The mixed iteration uses the forcing for the given task. -/
 theorem usesTasks_withTasks (hf : IsFunction b) : UsesTasks D hb (withTasks D hb T) := by
   intro β hβ c hc h0 h1 K hK
   have hs : β ∈ tasks M b := (mem_tasks hf hβ hc).mpr ⟨h0, h1⟩
-  refine eval_eq_stagePoset D hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withTasks, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withTasks, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withTasks, mix, ite_eq_left hs]; rfl)
+  exact (mixData D).eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 /-- The iteration `T` can be used at the stages without a task: its iterands satisfy the
 isomorphism condition and give bounding extensions, and the names of its conditions are small. -/
 structure IsBackdrop : Prop where
   pic : Supplies T fun N Q ↦ IsPicIn N.carrier Q
   bounding : Supplies T GivesBounding
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      T.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames T
 
 variable {T}
 
@@ -133,13 +116,9 @@ theorem IsBackdrop.allPic (hT : IsBackdrop T) : AllPic (withTasks D hb T) :=
 /-- The conditions of the mixed iteration are small. -/
 theorem IsBackdrop.small_withTasks (hT : IsBackdrop T) (hCH : CHIn M.carrier) :
     (csIterPoset M (withTasks D hb T) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((hT.allPic D hb).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h : γ ∈ tasks M b
-  · simp only [withTasks, mix, ite_eq_left h]
-    exact mixData_small M D hcc hs
-  · simp only [withTasks, mix, ite_eq_right h]
-    exact hT.small γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((hT.allPic D hb).aleph2CC hCH)
+    (.mix _ (fun _ _ ↦ mixData_small M D) hT.small) _ _
 
 /-- **The last model of the mixed iteration.** Over a model of GCH there are an uncountable `Q`-set
 and `𝔡 = ℵ₁`, `2^ℵ₁ = 𝔠 = ℵ₂`, and point-countable families of closed sets omit points. -/

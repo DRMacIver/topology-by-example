@@ -518,7 +518,6 @@ public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.BoundedQSet.Coding
 public import TopologyByExample.Forcing.BoundedQSet.Decide
 public import TopologyByExample.Forcing.BoundedQSet.Extend
-public import TopologyByExample.Forcing.BoundedQSet.Formula
 public import TopologyByExample.Forcing.BoundedQSet.Fusion
 public import TopologyByExample.Forcing.BoundedQSet.Ground
 public import TopologyByExample.Forcing.BoundedQSet.Iterate
@@ -1345,6 +1344,8 @@ public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Forcing.Definability.PureBridges
 public import TopologyByExample.Forcing.Definability.PurePairs
 public import TopologyByExample.Forcing.Definability.PureTags
+public import TopologyByExample.Forcing.Definability.Tail
+public import TopologyByExample.Forcing.Definability.Uniform
 public import TopologyByExample.Forcing.DiamondModels.Category
 public import TopologyByExample.Forcing.DiamondModels.Colouring
 public import TopologyByExample.Forcing.DiamondModels.Core
@@ -1887,6 +1888,15 @@ public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+public import TopologyByExample.Forcing.Iteration.Iterand.Basic
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
+public import TopologyByExample.Forcing.Iteration.Iterand.Described
+public import TopologyByExample.Forcing.Iteration.Iterand.Formula
+public import TopologyByExample.Forcing.Iteration.Iterand.Guarded
+public import TopologyByExample.Forcing.Iteration.Iterand.Mix
+public import TopologyByExample.Forcing.Iteration.Iterand.Names
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+public import TopologyByExample.Forcing.Iteration.Iterand.Uniform
 public import TopologyByExample.Forcing.Iteration.LabelledFusion.Limit
 public import TopologyByExample.Forcing.Iteration.LabelledFusion.Rules
 public import TopologyByExample.Forcing.Iteration.Listing
@@ -2445,7 +2455,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.Different.Model
-public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Different.PowerSet
@@ -2460,7 +2469,6 @@ public import TopologyByExample.Forcing.PartitionForcing.Iterate
 public import TopologyByExample.Forcing.PartitionForcing.LabelFusion
 public import TopologyByExample.Forcing.PartitionForcing.Meeting
 public import TopologyByExample.Forcing.PartitionForcing.Model
-public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.PartitionForcing.NewPoint
 public import TopologyByExample.Forcing.PartitionForcing.NoPartition
 public import TopologyByExample.Forcing.PartitionForcing.Nodes
@@ -2662,6 +2670,7 @@ public import TopologyByExample.Forcing.ProperIteration.Continuum
 public import TopologyByExample.Forcing.ProperIteration.Coordinate
 public import TopologyByExample.Forcing.ProperIteration.Extension
 public import TopologyByExample.Forcing.ProperIteration.Frame
+public import TopologyByExample.Forcing.ProperIteration.Guarded
 public import TopologyByExample.Forcing.ProperIteration.Iterands
 public import TopologyByExample.Forcing.ProperIteration.Lift
 public import TopologyByExample.Forcing.ProperIteration.Master
@@ -2669,7 +2678,6 @@ public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.ProperIteration.Names
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.ProperIteration.ReflectReals
-public import TopologyByExample.Forcing.ProperIteration.SameStage
 public import TopologyByExample.Forcing.ProperIteration.Souslin
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.ProperIteration.TwoStep
@@ -2677,7 +2685,6 @@ public import TopologyByExample.Forcing.ProperModels.Assembly
 public import TopologyByExample.Forcing.ProperModels.BigFamilyModel
 public import TopologyByExample.Forcing.ProperModels.BigFamilyRows
 public import TopologyByExample.Forcing.ProperModels.BigFamilyWindows
-public import TopologyByExample.Forcing.ProperModels.Bounded
 public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.ProperModels.CohenModel
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
@@ -3003,12 +3010,12 @@ public import TopologyByExample.Forcing.ShortMathias.Tower
 public import TopologyByExample.Forcing.SilverModels.CodingQSets
 public import TopologyByExample.Forcing.SilverModels.DecisiveMerge
 public import TopologyByExample.Forcing.SilverModels.DecisiveStep
-public import TopologyByExample.Forcing.SilverModels.Described
 public import TopologyByExample.Forcing.SilverModels.FreeStages
 public import TopologyByExample.Forcing.SilverModels.Fusion
 public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.Forcing.SilverModels.Poset
 public import TopologyByExample.Forcing.SilverModels.QSets
+public import TopologyByExample.Forcing.SilverModels.Spec
 public import TopologyByExample.Forcing.SilverModels.SplittingReal
 public import TopologyByExample.Forcing.SilverModels.Unsplit
 public import TopologyByExample.Forcing.SmallCategory

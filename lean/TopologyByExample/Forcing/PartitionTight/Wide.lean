@@ -466,7 +466,7 @@ theorem supplies_wide_preservesLines (M : CTM.{u}) {κ C Ω B X : ZFSet.{u}} (h�
       ArithModel W θ N → X ∈ N → nodeCode M ∈ N) :
     Supplies (wideSpec M hκ ho) fun N Q ↦ PreservesLines N.carrier Q C Ω B X := by
   obtain ⟨a, b, hab⟩ := exists_programs.{u}
-  refine supplies_niceSpec _ hκ ho fun N hN ↦ ?_
+  refine BoundedPoset.supplies _ hκ ho fun N hN ↦ ?_
   have h := isCoded (isInjection_nodeCode M) (nodeCode_mem M) hN
   exact preservesLines_of_fusing (h.fusing hab) fun θ N' A hP hl hXN ↦
     wide_mem_submodel A hP hl (hX _ θ N' A hXN)

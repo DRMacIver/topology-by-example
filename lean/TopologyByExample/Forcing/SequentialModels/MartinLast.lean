@@ -176,10 +176,7 @@ theorem usesMartin_withMartin (hf : IsFunction b) : UsesMartin hΛ hb (withMarti
   intro β hβ c hc h0 h1 K hK
   have hs : β ∈ tasks M b :=
     (mem_tasks hf hβ hc).mpr ⟨fun he ↦ ZFSet.notMem_empty _ (he ▸ h0), h1⟩
-  refine (martinData M hΛ).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withMartin, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withMartin, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withMartin, mix, ite_eq_left hs]; rfl)
+  exact (martinData M hΛ).eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 /-- All iterands of the mixed iteration satisfy the isomorphism condition. -/
 theorem allPic_withMartin (hC : IsCode T θ Λ f h)
@@ -188,18 +185,11 @@ theorem allPic_withMartin (hC : IsCode T θ Λ f h)
 
 /-- The conditions of the mixed iteration are small. -/
 theorem small_withMartin (hAll : AllPic (withMartin hΛ hb R)) (hCH : CHIn M.carrier)
-    (hR : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-      P.P ⊆ PartitionForcing.Small M.carrier →
-        R.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier) :
+    (hR : Iterand.HasSmallNames R) :
     (csIterPoset M (withMartin hΛ hb R) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine PartitionForcing.Different.small_conditions_of_stage _ (hAll.aleph2CC hCH)
-    (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h' : γ ∈ tasks M b
-  · simp only [withMartin, mix, ite_eq_left h']
-    exact martin_names_small hΛ hcc hs
-  · simp only [withMartin, mix, ite_eq_right h']
-    exact hR γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ (hAll.aleph2CC hCH)
+    (.mix _ (fun _ _ ↦ martin_names_small hΛ) hR) _ _
 
 /-- The Souslin tree is a Souslin tree in the models of all stages of the mixed iteration, if the
 other iterands preserve it. -/
@@ -225,9 +215,7 @@ small names, and preserves `X`. There is a countable support iteration of length
 theorem martinAxiomFor_withMartin {X : ZFSet.{u}} (hX : X ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier X) (hC : IsCode (b3SouslinTreePoset X hX hT) θ Λ f h)
     (hCH : CHIn M.carrier) (hRp : Supplies R fun N Q ↦ IsPicIn N.carrier Q)
-    (hRs : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-      P.P ⊆ PartitionForcing.Small M.carrier →
-        R.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier)
+    (hRs : Iterand.HasSmallNames R)
     (hRt : Supplies R fun N Q ↦ IsBinarySouslinTreeIn N.carrier X →
       ∀ H (hH : IsGeneric Q H), IsBinarySouslinTreeIn (N.extend Q hH).carrier X)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)

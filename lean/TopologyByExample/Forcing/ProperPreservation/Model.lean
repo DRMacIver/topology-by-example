@@ -50,25 +50,10 @@ theorem hasLaverProperty_miller : HasLaverProperty (millerPoset V) :=
 theorem hasLaverProperty_mathias : HasLaverProperty (mathiasPoset V) :=
   Mathias.coidealPoset_parts (N := V) ▸ Mathias.hasLaverProperty_coidealPoset Mathias.coideal_parts
 
-/-- A poset with one condition is totally proper. -/
-theorem totallyProper_of_subsingleton {Q : ForcingPoset V} (h : ∀ p ∈ Q.P, p = Q.one) :
-    TotallyProper V Q := by
-  intro θ _ _ _ _ N _ _ _ T hT hTN
-  refine ⟨T, Q.le_refl _ hT, fun D _ hs hd ↦ ?_⟩
-  obtain ⟨d, hd, -⟩ := hd T hT
-  obtain rfl : d = T := (h d (hs hd)).trans (h T hT).symm
-  exact ⟨d, hd, hTN, Q.le_refl _ hT⟩
-
 /-- The tree poset has the Laver property. -/
 theorem hasLaverProperty_orderPoset (w : ZFSet.{u}) :
-    HasLaverProperty (TreePoset.orderPoset V w) := by
-  by_cases hw : w = aleph1In V
-  · rw [hw, TreePoset.orderPoset_aleph1]
-    exact hasLaverProperty_of_totallyProper totallyProper_treePoset
-  · have h {p} (hp : p ∈ (TreePoset.orderPoset V w).P) : p = ZFSet.pair ∅ ∅ :=
-      ZFSet.mem_singleton.mp (orderPoset_eq hw ▸ hp)
-    exact hasLaverProperty_of_totallyProper <| totallyProper_of_subsingleton fun p hp ↦
-      (h hp).trans (h (TreePoset.orderPoset V w).one_mem_P).symm
+    HasLaverProperty (TreePoset.orderPoset V w) :=
+  hasLaverProperty_of_totallyProper (totallyProper_orderPoset w)
 
 end OneStep
 

@@ -272,7 +272,7 @@ private theorem soleOn_iff (hJ : J ∈ N) (hJc : IsCoding J) (ho : o ∈ N) (hne
 
 /-- The forcings of the stages, as posets given by a formula. -/
 def soleData (M : Set ZFSet.{u}) [TransitiveModel M] (ho : o ∈ M) (hne : o.Nonempty) (hJ : J ∈ M)
-    (hJc : IsCoding J) : BoundedQSet.Described M where
+    (hJc : IsCoding J) : Iterand.Described M where
   form := SoleOn
   par := fillConsts ∅ o J
   X := finSeqs ZFSet.omega
@@ -286,7 +286,7 @@ def soleData (M : Set ZFSet.{u}) [TransitiveModel M] (ho : o ∈ M) (hne : o.Non
   poset_one := fun _ _ _ _ _ _ _ ↦ rfl
   poset_subset := fun _ _ hN _ _ _ _ ↦ codedPoset_subset _ (hN hJ) hJc
   form_iff := fun N _ hN c g hc hg σ _ τ _ ↦ by
-    exact soleOn_iff (ρ := BoundedQSet.assign (fillConsts ∅ o J) c g σ τ) (hN hJ) hJc (hN ho) hne
+    exact soleOn_iff (ρ := Iterand.assign (fillConsts ∅ o J) c g σ τ) (hN hJ) hJc (hN ho) hne
       hc hg rfl rfl rfl rfl rfl rfl rfl rfl rfl
 
 end TopologyByExample.Forcing.FilterLaver.Iteration

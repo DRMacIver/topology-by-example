@@ -33,8 +33,8 @@ universe u
 namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing ProperIteration
-open BoundedQSet (Ev Has Free IsCode IsTower target target_mem IsIndex isIndex_extend HasOn CodeOn
-  TowerOn Ground consts consts_mem Described)
+open BoundedQSet (Ev Has Free IsCode IsTower target target_mem IsIndex isIndex_of_subset HasOn
+  CodeOn TowerOn Ground consts consts_mem)
 open RowHitting (RowPreserving)
 open PartitionForcing.Different (GivesBounding)
 
@@ -184,7 +184,7 @@ theorem taskOn_iff {W : Set ZFSet.{u}} [TransitiveModel W] {I : ZFSet.{u}} {ρ :
 /-! ### The iterands -/
 
 /-- The forcings for the tasks, as posets given by a formula. -/
-def taskData {M : Set ZFSet.{u}} [TransitiveModel M] (D : Ground M) : Described M where
+def taskData {M : Set ZFSet.{u}} [TransitiveModel M] (D : Ground M) : Iterand.Described M where
   form := TaskOn
   par := consts D
   X := rndBinSeqs
@@ -199,13 +199,13 @@ def taskData {M : Set ZFSet.{u}} [TransitiveModel M] (D : Ground M) : Described 
   poset_one := fun _ _ _ _ _ _ _ ↦ taskPoset_one
   poset_subset := fun _ _ _ _ _ _ _ _ ↦ taskPoset_subset
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
-    refine taskOn_iff (I := aleph1In M) (ρ := BoundedQSet.assign (consts D) c g σ τ) (fun i ↦ ?_)
+    refine taskOn_iff (I := aleph1In M) (ρ := Iterand.assign (consts D) c g σ τ) (fun i ↦ ?_)
       (hI := hN aleph1In_mem) (hB := hN D.memB) (hA := hN D.memA) (he := hN D.meme) (hc := hc)
       (hg := hg) fun i h2 h8 ↦ ?_
     · have h (i) : consts D i ∈ N := hN (consts_mem D i)
-      unfold BoundedQSet.assign
+      unfold Iterand.assign
       split
-      exacts [hσ, hτ, h _, h _, h _, h _, h _, h _, hc, hg, h _, h _, h _, h _]
+      exacts [hσ, hτ, hc, hg, h _]
     · rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | i <;> first | omega | rfl
 
 section Supplies
@@ -219,10 +219,8 @@ abbrev taskSpec : CSIterSpec M (aleph2In M.carrier) := (taskData D).spec hb
 theorem supplies_task {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : ∀ (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier), IsIndex N.carrier (aleph1In M.carrier) →
       ∀ {c g : ZFSet.{u}} (hc : c ∈ N.carrier) (hg : g ∈ N.carrier),
-        Φ N ((taskData D).poset N.carrier hN hc hg)) : Supplies (taskSpec D hb) Φ := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  rw [(taskData D).eval_eq hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
-  exact h _ _ (isIndex_extend M hK) _ _
+        Φ N ((taskData D).poset N.carrier hN hc hg)) : Supplies (taskSpec D hb) Φ :=
+  (taskData D).supplies_spec hb fun _ hN ↦ h _ hN (isIndex_of_subset hN)
 
 /-- The iterands for the tasks are row preserving. -/
 theorem supplies_task_rowPreserving :

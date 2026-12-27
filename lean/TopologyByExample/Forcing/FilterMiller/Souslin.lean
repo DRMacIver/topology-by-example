@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.Proper
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+import TopologyByExample.Forcing.Definability.Tail
 
 /-!
 # The forcing with big families preserves Souslin trees
@@ -152,10 +153,10 @@ theorem exists_bounded (M : CTM.{u}) (hT : T ∈ M.carrier)
       obtain ⟨d, hd, h, h'⟩ := h
       exact ⟨d, hd, hE.up _ _ _ hy h hxy, h'⟩
     have hputs' : DefinablePred M.carrier (fun ρ ↦ Puts M.carrier E p' t (ρ 0)) := by
-      have h := hputs.fix (ρ := fun | 0 => cd p' | _ => en t) (by
+      have h := DefinablePred.spec_tail hputs 1 (ν := fun | 0 => cd p' | _ => en t) (by
         rintro (_ | _)
         · exact hcl.trans hp'
-        · exact trans omega_mem (en_mem_omega t)) 1
+        · exact trans omega_mem (en_mem_omega t))
       refine h.of_iff fun ρ _ ↦ ?_
       change Puts M.carrier E (dp (cd p')) (de (Finset ℕ) (en t)) (ρ 0) ↔ _
       rw [dp_cd, de_en]

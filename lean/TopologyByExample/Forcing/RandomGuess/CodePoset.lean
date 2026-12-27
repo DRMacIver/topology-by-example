@@ -5,12 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Formula
 public import TopologyByExample.Forcing.BoundedQSet.Mixed
+import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.RandomGuess.Catching
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 public import TopologyByExample.Forcing.RandomGuess.Tree
-import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!
 # The posets which code sets of ordinals
@@ -31,8 +32,7 @@ universe u
 
 namespace TopologyByExample.Forcing.RandomGuess
 
-open TransitiveModel PartitionForcing PartitionForcing.Different PartitionTight CreatureQSet
-open BoundedQSet Encodable
+open TransitiveModel PartitionForcing PartitionTight CreatureQSet BoundedQSet Encodable
 open scoped ENNReal
 
 /-! ### Codes of trees -/
@@ -595,7 +595,7 @@ theorem pure_order {Q : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hQ : Pu
     | with_reducible exact (PureDelta0.mem _ _).toPureFormula
 
 /-- **The posets which code sets of ordinals are given by one formula.** -/
-def codeDescribed (h : IsGround V ι r U) : Described V where
+def codeDescribed (h : IsGround V ι r U) : Iterand.Described V where
   form := fun W ρ ↦ ∃ Y ∈ W, Body (exists_form h).choose W (envCons Y ρ)
   par := consts V r
   X := codeT fullTree
@@ -612,9 +612,9 @@ def codeDescribed (h : IsGround V ι r U) : Described V where
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
     have hI : aleph1In V ∈ N := hN aleph1In_mem
     have e := (exists_form h).choose_spec.2 N hN (target (aleph1In V) c g)
-    have h1 := e (envCons (target (aleph1In V) c g) (assign (consts V r) c g σ τ) ∘
+    have h1 := e (envCons (target (aleph1In V) c g) (Iterand.assign (consts V r) c g σ τ) ∘
       fun | 0 => 1 | 1 => 0 | i + 2 => i + 3) ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ hσ
-    have h2 := e (envCons (target (aleph1In V) c g) (assign (consts V r) c g σ τ) ∘
+    have h2 := e (envCons (target (aleph1In V) c g) (Iterand.assign (consts V r) c g σ τ) ∘
       fun | 0 => 2 | 1 => 0 | i + 2 => i + 3) ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ hτ
     have hi {l : ZFSet.{u}} (hl : l ∈ aleph1In V) : (∃ z ∈ N, z = ∅ ∧ ∃ q ∈ N,
         q = ZFSet.pair l z ∧ ∃ p ∈ g, ZFSet.pair p q ∈ c) ↔ l ∈ target (aleph1In V) c g := by

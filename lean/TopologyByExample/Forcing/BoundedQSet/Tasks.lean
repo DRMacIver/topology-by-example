@@ -66,7 +66,7 @@ theorem UsesTasks.usesCodes {D : Ground M.carrier} {hb : b ∈ M.carrier} (h : U
 /-- Each small set `x` with `T x` and without the tag is given by the bookkeeping function at
 arbitrarily late stages, at which the iterand adds a generic filter for the forcing which `Q` gives
 for this set. The iterand itself may be this forcing or a copy of it. -/
-def TasksOccur (Q : Described M.carrier) (hb : b ∈ M.carrier)
+def TasksOccur (Q : Iterand.Described M.carrier) (hb : b ∈ M.carrier)
     (S : CSIterSpec M (aleph2In M.carrier)) (T : ZFSet.{u} → Prop) : Prop :=
   ∀ x ∈ PartitionForcing.Small M.carrier, T x → tag ∉ x → ∀ α ∈ aleph2In M.carrier,
     ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b ∧
@@ -150,7 +150,7 @@ theorem exists_targetCode
 /-- **Partitions.** Suppose that all tasks occur, and that the forcing for a point-countable family
 of closed sets is the one which adds a point outside these sets. Then point-countable families of
 closed sets omit points in the last model. -/
-theorem avoiding_of_tasksOccur {Q : Described M.carrier}
+theorem avoiding_of_tasksOccur {Q : Iterand.Described M.carrier}
     (hthin : ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M.carrier ⊆ N) {c g : ZFSet.{u}}
       (hc : c ∈ N) (hg : g ∈ N), ∅ ∉ c → Q.poset N hN hc hg =
         thinPoset N (hN aleph1In_mem) (decode_mem (hN aleph1In_mem) hc hg))
@@ -171,7 +171,7 @@ theorem avoiding_of_tasksOccur {Q : Described M.carrier}
 
 /-- The forcings which `Q` gives for the sets with the element `∅` add codes for the sets of
 indices. -/
-def AddsCodes (Q : Described M.carrier) (D : Ground M.carrier) : Prop :=
+def AddsCodes (Q : Iterand.Described M.carrier) (D : Ground M.carrier) : Prop :=
   ∀ (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) {c g : ZFSet.{u}} (hc : c ∈ N.carrier)
     (hg : g ∈ N.carrier), ∅ ∈ c → aleph1In N.carrier = aleph1In M.carrier →
     (∀ Z ∈ N.carrier, Setting N.carrier D.B D.A D.e Z) →
@@ -180,7 +180,7 @@ def AddsCodes (Q : Described M.carrier) (D : Ground M.carrier) : Prop :=
 
 /-- **An uncountable `Q`-set.** If tasks which add codes for all sets of indices occur and new
 functions are dominated by old ones, then there is an uncountable `Q`-set in the last model. -/
-theorem existsQSetIn_of_tasksOccur {Q : Described M.carrier} (hcode : AddsCodes Q D)
+theorem existsQSetIn_of_tasksOccur {Q : Iterand.Described M.carrier} (hcode : AddsCodes Q D)
     (hD : Setting M.carrier D.B D.A D.e ∅)
     (hdom : ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) K
       (hK : IsGeneric (csIterPoset M S hβ) K), ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,

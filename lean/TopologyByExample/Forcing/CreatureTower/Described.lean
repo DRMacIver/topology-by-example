@@ -219,10 +219,10 @@ def treePoset (D : Params M) (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆
 theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
     (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆ N) {c g : ZFSet.{u}} (hc : c ∈ N)
     (hg : g ∈ N) {σ τ : ZFSet.{u}} (hσ : σ ∈ N) (hτ : τ ∈ N) :
-    TreeOn N (assign (treeConsts D s) c g σ τ) ↔ (treePoset D N hN hc hg).Le σ τ := by
+    TreeOn N (Iterand.assign (treeConsts D s) c g σ τ) ↔ (treePoset D N hN hc hg).Le σ τ := by
   have hI : aleph1In M ∈ N := hN aleph1In_mem
   have hm {p : ZFSet.{u}} (hp : p ∈ N) :
-      MemOn N (assign (treeConsts D s) c g σ τ) (levels c g) ∅ p ↔
+      MemOn N (Iterand.assign (treeConsts D s) c g σ τ) (levels c g) ∅ p ↔
         p ∈ D.conds N (levels c g) (indices (aleph1In M) c g) := by
     rw [Params.mem_conds hN, and_iff_right hp]
     exact or_congr Iff.rfl (and_congr (Params.validOn_iff hN hs)
@@ -238,7 +238,7 @@ theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
 
 /-- The posets of trees, given by a formula. -/
 def treeDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s) :
-    Described M where
+    Iterand.Described M where
   form := TreeOn
   par := treeConsts D s
   X := D.full

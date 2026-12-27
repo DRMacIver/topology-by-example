@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.Internal.Selector
+public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.Cardinals.SmallSubsets
+import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -238,27 +240,7 @@ theorem powersetIn_aleph1_le_of_size (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (hG : IsGeneric P G) :
     HasInjectionIn (M.extend P hG).carrier
       (powersetIn (M.extend P hG).carrier (aleph1In (M.extend P hG).carrier))
-      (aleph2In (M.extend P hG).carrier) := by
-  let N := (M.extend P hG).carrier
-  have hsub : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have hAM := antichainsIn_mem P
-  have hA : HasInjectionIn M.carrier (antichainsIn M.carrier P) (aleph2In M.carrier) :=
-    hasInjectionIn_aleph2_of_small_subsets_of_gch hGCH hAM P.P_mem hsize
-      (fun A hA ↦ let ⟨hAM, hA⟩ := (mem_antichainsIn P).mp hA
-        (mem_powersetIn P.P_mem).mpr ⟨hAM, hA.1⟩)
-      fun A hA ↦ let ⟨hAM, hA⟩ := (mem_antichainsIn P).mp hA; hcc A hAM hA
-  have hFA := funsIn_mem h1 hAM
-  obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans hFA (funsIn_mem h1 h2) h2
-    (hasInjectionIn_funsIn_of_codomain h1 hAM h2 hA)
-    (hasInjectionIn_funsIn_aleph1_aleph2_of_gch hGCH)
-  have e1 : aleph1In N = aleph1In M.carrier :=
-    proper_and_aleph2CC_preserves_alephNat M P hprop hcc hG 1
-  have e2 : aleph2In N = aleph2In M.carrier :=
-    proper_and_aleph2CC_preserves_alephNat M P hprop hcc hG 2
-  rw [e1, e2]
-  exact hasInjectionIn_trans (powersetIn_mem (hsub h1)) (hsub hFA) (hsub h2)
-    (ccc_powersetIn_injects_funsIn_antichains M P hG h1) ⟨f, hsub hf, hfi⟩
+      (aleph2In (M.extend P hG).carrier) :=
+  (cardinal_upper_bounds_of_size M P hGCH hprop hcc hsize hG).1
 
 end TopologyByExample.Forcing

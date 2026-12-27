@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.LaverModel
 public import TopologyByExample.Forcing.PartitionForcing.Width
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Numbering
+import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.LaverHitting.Names
 

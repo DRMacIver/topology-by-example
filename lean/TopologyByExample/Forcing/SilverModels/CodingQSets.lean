@@ -56,25 +56,20 @@ theorem steps_finitelyDecisive {V : Set ZFSet.{u}} [TransitiveModel V] {ι r O J
 variable (D : CodingGround M)
 
 /-- Silver forcing can be used together with coding posets. -/
-theorem companion_silver : D.Companion (niceSilver M) where
-  pic := supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h
-  steps := supplies_niceSilver_finitelyDecisive.mono fun _ _ ↦
+theorem companion_silver : D.Companion (silverSpec M) where
+  pic := supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h
+  steps := supplies_silver_finitelyDecisive.mono fun _ _ ↦
     steps_finitelyDecisive D.ground D.merges
-  small := niceSilver_small
+  small := silverSpec_small
 
 variable {D} {A B : CSIterSpec M (aleph2In M.carrier)}
 
 /-- Two companions of the coding posets can alternate. -/
 theorem companion_alternate (hA : D.Companion A) (hB : D.Companion B) :
     D.Companion (alternate A B) where
-  pic := CreatureTower.supplies_mix _ hA.pic hB.pic
-  steps := CreatureTower.supplies_mix _ hA.steps hB.steps
-  small γ P hcc hs := by
-    by_cases h : γ ∈ evens (aleph2In M.carrier)
-    · simp only [alternate, mix, ite_eq_left h]
-      exact hA.small γ P hcc hs
-    · simp only [alternate, mix, ite_eq_right h]
-      exact hB.small γ P hcc hs
+  pic := supplies_mix _ hA.pic hB.pic
+  steps := supplies_mix _ hA.steps hB.steps
+  small := .mix _ hA.small hB.small
 
 end RandomGuess
 
@@ -96,13 +91,13 @@ theorem exists_qSet_coding_silver :
   obtain ⟨D⟩ := UniverseProfile.exists_codingGround M (hM.gch rfl)
   obtain ⟨b, hb, hB, hfree⟩ := exists_splitsFreeStages (hM.gch rfl)
   obtain ⟨T, hT, h, -, G, hG, hs⟩ := D.exists_filler hb hM hB (RandomGuess.companion_alternate
-    (RandomGuess.companion_miller D) (RandomGuess.companion_silver D)) (CreatureTower.supplies_mix _
-      supplies_miller_preservesSouslin supplies_niceSilver_preservesSouslin) sh
+    (RandomGuess.companion_miller D) (RandomGuess.companion_silver D)) (supplies_mix _
+      supplies_miller_preservesSouslin supplies_silver_preservesSouslin) sh
   obtain ⟨hm, hr⟩ := hfree.cofinally h
   obtain ⟨hc, hh⟩ :=
     RandomGuess.CodingGround.holds hb hT (hM.gch rfl) hB hG (hm _ supplies_miller_addsUnbounded) hs
   exact ⟨M, D, b, hb, T, G, hG, hM, hB, hT, hc, hh, (hT.allPic D.ground hb).not_millerReaping hM.ch
-    hG (hr _ supplies_niceSilver_addsSplitting)⟩
+    hG (hr _ supplies_silver_addsSplitting)⟩
 
 namespace UniverseProfile
 

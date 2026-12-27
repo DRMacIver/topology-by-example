@@ -79,9 +79,9 @@ private theorem automorphismsInducedIn_oneSided (hCH : CHIn M.carrier) (hB : IsB
     (fun γ hγ K hK ↦ (withOneSided_rowPreserving D hb hRr hγ hK).keepsEscape) hG h2 h1
     (fun ξ hξ hξT h ↦ ?_) fun ξ hξ hξT h ↦ ?_
   · exact ((sameStage_oneSided D hb hT hB hBe hRs hξ (hl hξ h)).trans
-      (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_niceSilver hξ _
+      (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_silver hξ _
   · exact ((sameStage_oneSided D hb hT hB hBe hRs hξ (hl hξ h)).trans
-      (.mix_left _ hξT)).stage supplies_niceSplit_catching hξ _
+      (.mix_left _ hξT)).stage supplies_split_catching hξ _
 
 /-- The profile of the last model. -/
 private theorem holds_oneSided {sh : Bool} (hGCH : GCHIn M.carrier) (hB : IsBookkeeping M b)

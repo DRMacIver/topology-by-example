@@ -48,7 +48,7 @@ splits the graphs of the functions according to a set of indices. The parameter 
 the pair of `δ` and a code for the set of indices. -/
 structure SplittingAlong (D : Params M.carrier) where
   /-- The poset, for a set given by a bookkeeping function and a generic filter. -/
-  E : Described M.carrier
+  E : Iterand.Described M.carrier
   small : E.X ⊆ PartitionForcing.Small M.carrier
   size : HasInjectionIn M.carrier E.X (aleph1In M.carrier)
   isPicIn : ∀ (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) {c g : ZFSet.{u}} (hc : c ∈ N.carrier)
@@ -70,17 +70,6 @@ structure SplittingAlong (D : Params M.carrier) where
         IsInfiniteSubOmega (coordSet g δ) → ∀ H (hH : IsGeneric (E.poset N.carrier hN hc hg) H),
           ∃ Δ ∈ (N.extend _ hH).carrier, SplitsAlong (coordSet g δ) (aleph1In M.carrier) D.x Δ
             (target (aleph1In M.carrier) t g)
-
-/-- A property of both parts is supplied by a mixed iteration. -/
-theorem supplies_mix {A B : CSIterSpec M (aleph2In M.carrier)} {S : ZFSet.{u}} (hS : S ∈ M.carrier)
-    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies A Φ) (h' : Supplies B Φ) :
-    Supplies (mix A B hS) Φ := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  by_cases hs : β ∈ S
-  · simp only [mix, ite_eq_left hs] at h₁ h₂ h₃
-    exact h β hβ P ho Q h₁ h₂ h₃ K hK
-  · simp only [mix, ite_eq_right hs] at h₁ h₂ h₃
-    exact h' β hβ P ho Q h₁ h₂ h₃ K hK
 
 /-- The names of the conditions of the iterand which prolongs the tower are small. -/
 theorem towerSpec_small {E : ZFSet.{u}} (hE : E ∈ M.carrier) {P : ForcingPoset M.carrier}
@@ -107,9 +96,7 @@ structure IsPartner (T : CSIterSpec M (aleph2In M.carrier)) : Prop where
   pic : Supplies T fun N Q ↦ IsPicIn N.carrier Q
   localizes : ∀ 𝓑 : (ℕ → ℕ) → Prop, Supplies T fun N Q ↦ ∀ H (hH : IsGeneric Q H),
     LocalizesIn (widths M.carrier) 𝓑 N.carrier (N.extend _ hH).carrier
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      T.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames T
 
 /-- The iteration of length `ω₂` which uses the iterands of `A` at the even stages. -/
 @[expose] noncomputable def iterOver (A T : CSIterSpec M (aleph2In M.carrier)) :
@@ -128,28 +115,17 @@ variable (A : CSIterSpec M (aleph2In M.carrier)) {T : CSIterSpec M (aleph2In M.c
 theorem iter_partner {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (h : Supplies T Φ)
     (hγ : γ ∈ aleph2In M.carrier) (ho : γ ∉ evens (aleph2In M.carrier)) (hs : γ ∉ tasks M b)
     (hK : IsGeneric (csIterPoset M (F.iterOver hb A T) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (F.iterOver hb A T) hγ).eval hK) := by
-  refine h γ hγ _ rfl _ ?_ ?_ ?_ K hK
-  · exact (csIterStageQ_QP _ hγ).trans (by
-      simp only [iterOver, oddSpec, mix, ite_eq_right ho, ite_eq_right hs]; rfl)
-  · exact (csIterStageQ_Qle _ hγ).trans (by
-      simp only [iterOver, oddSpec, mix, ite_eq_right ho, ite_eq_right hs]; rfl)
-  · exact (csIterStageQ_Qone _ hγ).trans (by
-      simp only [iterOver, oddSpec, mix, ite_eq_right ho, ite_eq_right hs]; rfl)
+    Φ (M.extend _ hK) ((csIterStageQ M (F.iterOver hb A T) hγ).eval hK) :=
+  SameStage.stage (.trans (.mix_right _ ho) (.mix_right _ hs)) h hγ hK
 
 /-- At an odd stage with a task the iterand is the splitting poset. -/
 theorem iter_task (hγ : γ ∈ aleph2In M.carrier) (ho : γ ∉ evens (aleph2In M.carrier))
     (hs : γ ∈ tasks M b)
     (hK : IsGeneric (csIterPoset M (F.iterOver hb A T) (ZFSet.mem_insert_of_mem _ hγ)) K) :
     (csIterStageQ M (F.iterOver hb A T) hγ).eval hK = F.E.stagePoset _ hK
-      (predBook_mem (V := M.carrier) aleph2In_mem hb) (trans aleph2In_mem hγ) := by
-  refine F.E.eval_eq (predBook_mem aleph2In_mem hb) (trans aleph2In_mem hγ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hγ).trans (by
-      simp only [iterOver, oddSpec, mix, ite_eq_right ho, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hγ).trans (by
-      simp only [iterOver, oddSpec, mix, ite_eq_right ho, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hγ).trans (by
-      simp only [iterOver, oddSpec, mix, ite_eq_right ho, ite_eq_left hs]; rfl)
+      (predBook_mem (V := M.carrier) aleph2In_mem hb) (trans aleph2In_mem hγ) :=
+  F.E.eval_of_sameStage (predBook_mem aleph2In_mem hb)
+    (.trans (.mix_right _ ho) (.mix_left _ hs)) hγ hK
 
 namespace IsPartner
 
@@ -187,9 +163,7 @@ structure IsEvenPart (A : CSIterSpec M (aleph2In M.carrier)) (O : ZFSet.{u}) : P
   /-- The iterands satisfy the isomorphism condition. -/
   pic : Supplies A fun N Q ↦ IsPicIn N.carrier Q
   /-- The names of the conditions are small. -/
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      A.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames A
   /-- With each iterand at the odd stages a tower is prolonged at the even stages. -/
   uses : ∀ B : CSIterSpec M (aleph2In M.carrier), (Supplies B fun N Q ↦ IsPicIn N.carrier Q) →
     UsesSteps (mix A B (evens_mem aleph2In_mem)) (evens (aleph2In M.carrier)) O
@@ -220,18 +194,10 @@ theorem allPic : AllPic (F.iterOver hb A T) := allPic_mix _ hA.pic (hT.pic_odd h
 /-- The conditions of the iteration are small. -/
 theorem small_conditions (hCH : CHIn M.carrier) :
     (csIterPoset M (F.iterOver hb A T) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((hA.allPic hb hT).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
-  by_cases ho : γ ∈ evens (aleph2In M.carrier)
-  · simp only [SplittingAlong.iterOver, mix, ite_eq_left ho]
-    exact hA.small γ P hcc hs
-  by_cases h : γ ∈ tasks M b
-  · simp only [SplittingAlong.iterOver, SplittingAlong.oddSpec, mix, ite_eq_right ho,
-      ite_eq_left h]
-    exact F.E.names_small hcc hs F.small F.size
-  · simp only [SplittingAlong.iterOver, SplittingAlong.oddSpec, mix, ite_eq_right ho,
-      ite_eq_right h]
-    exact hT.small γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((hA.allPic hb hT).aleph2CC hCH)
+    (.mix _ hA.small (.mix _ (fun _ _ hcc hs ↦ F.E.names_small hcc hs F.small F.size) hT.small))
+    _ _
 
 /-- The iteration prolongs a tower at even stages. -/
 theorem usesSteps : UsesSteps (F.iterOver hb A T) (evens (aleph2In M.carrier)) O :=

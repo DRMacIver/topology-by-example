@@ -16,6 +16,7 @@ public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.Sacks.Souslin
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.Laver.Model
 
 /-!
 # Iterated models with 2^ℵ₁ > 𝔠

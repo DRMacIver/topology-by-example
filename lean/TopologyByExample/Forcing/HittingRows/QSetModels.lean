@@ -39,19 +39,13 @@ open PartitionForcing hiding stagePoset
 open PartitionForcing.Different
 open Avoid (Codes)
 
-/-- The iteration of Hechler forcing with nice names for the conditions. -/
-@[expose] noncomputable def niceHechler (M : CTM.{u}) : CSIterSpec M (aleph2In M.carrier) :=
-  niceSpec (hechlerBounded M (pairCode_mem M) (isInjection_pairCode M)) aleph2In_mem
-    isOrdinal_aleph2In
-
 /-- The iteration of Hechler forcing is tame. -/
-theorem isTame_hechler (M : CTM.{u}) : IsTame (niceHechler M) where
-  pic := supplies_niceSpec _ _ _ fun _ hN ↦ isPicIn_hechler _ _ hN
-  rows := supplies_niceSpec _ _ _ fun _ hN ↦ by
+theorem isTame_hechler (M : CTM.{u}) : IsTame (hechlerSpec M aleph2In_mem isOrdinal_aleph2In) where
+  pic := supplies_hechler_isPicIn M _ _
+  rows := BoundedPoset.supplies _ _ _ fun _ hN ↦ by
     obtain ⟨e, he, hc⟩ := exists_isCopy_hechler _ _ hN
     exact ((hasTests_hechler he hc).rowPreservingOn (hasCCC_hechler _ _ hN)).rowPreservingFor
-  small := fun _ _ hcc hs ↦ niceN_small hcc hs (TreePoset.checkN_mem base_mem)
-    checkN_base_small.1 checkN_base_small.2
+  small := (hechlerBounded M _ _).spec_small
 
 /-- **An uncountable `Q`-set and small `ω`-hitting subfamilies, with the profile.** The model is a
 countable support iteration of Hechler forcing, of avoiding posets and of Souslin trees over a
@@ -71,12 +65,8 @@ theorem exists_hechler_qSet (sh : Bool) :
   have hB := hx.B_mem
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
   have hH := isTame_hechler M
-  have hdom : Supplies (niceHechler M) AddsDominating :=
-    supplies_niceSpec _ _ _ fun _ hN ↦ addsDominating_hechler _ _ hN
-  have hcoh : Supplies (niceHechler M) AddsCohen :=
-    supplies_niceSpec _ _ _ fun _ hN ↦ addsCohen_hechler _ _ hN
-  obtain ⟨hd, hd'⟩ := cofinally_withAvoid hB hb hk hdom hbf hbs
-  obtain ⟨hc, hc'⟩ := cofinally_withAvoid hB hb hk hcoh hbf hbs
+  obtain ⟨hd, hd'⟩ := cofinally_withAvoid hB hb hk (supplies_hechler_addsDominating M _ _) hbf hbs
+  obtain ⟨hc, hc'⟩ := cofinally_withAvoid hB hb hk (supplies_hechler_addsCohen M _ _) hbf hbs
   obtain ⟨T, hT, hd, hc, htree⟩ : ∃ T, IsTame T ∧ Cofinally (withAvoid hB hb T) AddsDominating ∧
       Cofinally (withAvoid hB hb T) AddsCohen ∧ ∀ G
       (hG : IsGeneric (csIterPoset M (withAvoid hB hb T) (ZFSet.mem_insert _ _)) G),
@@ -85,9 +75,7 @@ theorem exists_hechler_qSet (sh : Bool) :
     · refine ⟨_, hH, hd, hc, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
         (existsSouslinTree_of_stages hM (hH.allPic hB hb) (fun γ hγ K hK ↦ withAvoid_stage hB hb
           (supplies_avoid_preservesSouslin hB hb) ?_ hγ hK) hG))⟩
-      refine supplies_niceSpec _ _ _ fun _ hN ↦ ?_
-      obtain ⟨e, he, hc⟩ := exists_isCopy_hechler _ _ hN
-      exact preservesSouslin_of_isSigmaCentredIn (hc.isSigmaCentredIn rfl rfl he)
+      exact supplies_hechler_preservesSouslin _ _
     · exact ⟨_, hH.withTrees hb hk, hd', hc', fun G hG ↦
         iff_of_true rfl (hH.no_souslinTree hB hb hk hkf hCH hbf hbs hG)⟩
   obtain ⟨G, hG, -⟩ := exists_generic M

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
+import TopologyByExample.Forcing.ProperIteration.Continuum
 import TopologyByExample.Forcing.Universe.Borel
 
 /-!

@@ -55,10 +55,10 @@ private theorem exists_lines_splitSilver {M : CTM.{u}} (hCH : CHIn M.carrier) :
       ∀ {T : ZFSet.{u}} (hT : T ∈ M.carrier), Supplies (splitSilver hT) fun N Q ↦
         PreservesLines N.carrier Q C (Index M.carrier) B X := by
   obtain ⟨C, B, A, e, X, L, hs, hX⟩ := exists_lines_silver hCH lineParams_mem
-  exact ⟨C, B, A, e, X, L, fun hT ↦ Forcing.CreatureTower.supplies_mix
+  exact ⟨C, B, A, e, X, L, fun hT ↦ ProperIteration.supplies_mix
     (Φ := fun N Q ↦ PreservesLines N.carrier Q C (Index M.carrier) B X) hT
-    (supplies_niceSplit.mono fun W _ ⟨h, he⟩ ↦ he ▸ preservesLines_split h (hX W.carrier))
-    (supplies_niceSilver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ hs h)⟩
+    (supplies_split.mono fun W _ ⟨h, he⟩ ↦ he ▸ preservesLines_split h (hX W.carrier))
+    (supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ hs h)⟩
 
 section Iteration
 
@@ -94,9 +94,9 @@ private theorem automorphismsInducedIn_codes (hCH : CHIn M.carrier) (hB : IsBook
     (fun γ hγ K hK ↦ (withOneSidedCodes_rowPreserving D hb hRr hγ hK).keepsEscape) hG h2 h1
     (fun ξ hξ hξT h ↦ ?_) fun ξ hξ hξT h ↦ ?_
   · exact ((sameStage_codes D hb hT hB hBe hRs hξ (hl hξ h)).trans
-      (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_niceSilver hξ _
+      (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_silver hξ _
   · exact ((sameStage_codes D hb hT hB hBe hRs hξ (hl hξ h)).trans
-      (.mix_left _ hξT)).stage supplies_niceSplit_catching hξ _
+      (.mix_left _ hξT)).stage supplies_split_catching hξ _
 
 /-- The profile of the last model. -/
 private theorem holds_codes {sh : Bool} {C X : ZFSet.{u}} (hGCH : GCHIn M.carrier)

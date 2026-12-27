@@ -107,8 +107,7 @@ theorem exists_qSet_freeSequences_uniformity : ∃ N : CTM.{u},
   let D : BoundedQSet.Ground M.carrier := ⟨B, A, e, C.memB, C.memA, C.meme⟩
   let W := wideSpec M aleph2In_mem isOrdinal_aleph2In
   have hbt := isFunction_of_isFunc hbf.1
-  have hU : UsesTaskSpec D hb (withOneSided D hb W) := fun β hβ ↦ by
-    simp only [withOneSided, mix, ite_eq_left hβ, and_self]
+  have hU : UsesTaskSpec D hb (withOneSided D hb W) := fun _ hβ ↦ .mix_left _ hβ
   have hA := supplies_mix (BoundedQSet.tasks_mem hb) (supplies_task_isPicIn D hb)
     (supplies_wide_isPicIn M aleph2In_mem isOrdinal_aleph2In)
   have hs := supplies_mix (BoundedQSet.tasks_mem hb) (supplies_task_small D hb)
@@ -131,10 +130,9 @@ theorem exists_qSet_freeSequences_uniformity : ∃ N : CTM.{u},
     have ht : β ∉ BoundedQSet.tasks M b :=
       fun h ↦ ((BoundedQSet.mem_tasks hbt hβ hβb).mp h).1 rfl
     refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-    obtain ⟨Q, ⟨h₁, h₂, h₃⟩, π, C⟩ := exists_free_copy F hA hGCH hs hβ hβf hK
-    simp only [mix, ite_eq_right ht] at h₁ h₂ h₃
-    exact passesToCopies_makesMeagre _ _ _ _ C
-      (supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In β hβ _ rfl Q h₁ h₂ h₃ K hK)
+    obtain ⟨Q, hQ, π, C⟩ := withFree_free hA hGCH (.mix_right _ ht)
+      (supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In) hs hβ hβf hK
+    exact passesToCopies_makesMeagre _ _ _ _ C hQ
   have hv : InvariantValues (finalModel hG).carrier true false false false true false false :=
     .of_dominating hd (iff_of_true rfl hn)
       (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding ha))

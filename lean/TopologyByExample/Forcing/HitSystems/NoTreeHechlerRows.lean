@@ -51,18 +51,15 @@ theorem isTame_smallTree : IsTame (smallTreeSpec M) where
 /-- Two tame iterations can alternate. -/
 theorem isTame_alternate {A B : CSIterSpec M (aleph2In M.carrier)} (hA : IsTame A)
     (hB : IsTame B) : IsTame (alternate A B) where
-  pic := CreatureTower.supplies_mix _ hA.pic hB.pic
-  rows := CreatureTower.supplies_mix _ hA.rows hB.rows
-  small γ P hcc hs := by
-    by_cases h : γ ∈ evens (aleph2In M.carrier)
-    · simp only [alternate, mix, ite_eq_left h]
-      exact hA.small γ P hcc hs
-    · simp only [alternate, mix, ite_eq_right h]
-      exact hB.small γ P hcc hs
+  pic := supplies_mix _ hA.pic hB.pic
+  rows := supplies_mix _ hA.rows hB.rows
+  small := .mix _ hA.small hB.small
 
-/-- The Hechler iterands with nice names keep systems which are hit by single points. -/
-theorem SubOstaszewski.supplies_niceHechler_keepsHit : Supplies (niceHechler M) (KeepsHit 1) :=
-  supplies_niceSpec _ _ _ fun _ hN _ hT hd hf _ hH ↦ by
+/-- The Hechler iterands keep systems which are hit by single points. -/
+theorem SubOstaszewski.supplies_hechler_keepsHit {M : CTM.{u}} {κ : ZFSet.{u}}
+    (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
+    Supplies (hechlerSpec M hκ ho) (KeepsHit 1) :=
+  (hechlerBounded M _ _).supplies hκ ho fun N hN T hT hd hf H hH ↦ by
     obtain ⟨e, he, hc⟩ := exists_isCopy_hechler (pairCode_mem M) (isInjection_pairCode M) hN
     exact isHitIn_hechler he hc (hasCCC_hechler _ _ hN) hT hd hf hH
 
@@ -82,26 +79,26 @@ theorem exists_qSet_hechler_compactDenseSystem (sh : Bool) :
   have hf := isFunction_of_isFunc hbf
   have hH := isTame_hechler M
   obtain ⟨T, hT, hTk, hco, htree⟩ : ∃ T, IsTame T ∧ Supplies T (KeepsHit 1) ∧
-      (∀ Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop, Supplies (niceHechler M) Φ →
-        Cofinally (withAvoid hB hb T) Φ) ∧ ∀ G
+      (∀ Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop,
+        Supplies (hechlerSpec M aleph2In_mem isOrdinal_aleph2In) Φ →
+          Cofinally (withAvoid hB hb T) Φ) ∧ ∀ G
       (hG : IsGeneric (csIterPoset M (withAvoid hB hb T) (ZFSet.mem_insert _ _)) G),
       (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
     cases sh
-    · refine ⟨_, hH, supplies_niceHechler_keepsHit, fun Φ h α hα ↦ ?_, fun G hG ↦
+    · refine ⟨_, hH, supplies_hechler_keepsHit _ _, fun Φ h α hα ↦ ?_, fun G hG ↦
         iff_of_false Bool.false_ne_true (not_not_intro
         (existsSouslinTree_of_stages hM (hH.allPic hB hb) (fun γ hγ K hK ↦ withAvoid_stage hB hb
           (supplies_avoid_preservesSouslin hB hb) ?_ hγ hK) hG))⟩
       · obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
         exact ⟨β, hβ, hαβ, fun hβ K hK ↦ mix_of_notMem _ h hβ
           (fun hs ↦ ((mem_tasks hf hβ hβb).mp hs).1 rfl) hK⟩
-      · refine supplies_niceSpec _ _ _ fun _ hN ↦ ?_
-        obtain ⟨e, he, hc⟩ := exists_isCopy_hechler _ _ hN
-        exact preservesSouslin_of_isSigmaCentredIn (hc.isSigmaCentredIn rfl rfl he)
+      · exact supplies_hechler_preservesSouslin _ _
     · have hT := isTame_alternate hH isTame_smallTree
       obtain ⟨hm, ht⟩ := hBe.cofinally (S := withAvoid hB hb
-        (alternate (niceHechler M) (smallTreeSpec M))) fun β hβ h ↦ SameStage.mix_right _
+        (alternate (hechlerSpec M aleph2In_mem isOrdinal_aleph2In) (smallTreeSpec M)))
+        fun β hβ h ↦ SameStage.mix_right _
           fun hs ↦ ((mem_tasks hf hβ h).mp hs).1 rfl
-      exact ⟨_, hT, CreatureTower.supplies_mix _ supplies_niceHechler_keepsHit
+      exact ⟨_, hT, supplies_mix _ (supplies_hechler_keepsHit _ _)
         supplies_smallTree_keepsHit, hm, fun G hG ↦ iff_of_true rfl
           (not_existsBinarySouslinTreeIn_of_smallTree (hT.allPic hB hb) hCH ht hG)⟩
   obtain ⟨G, hG, -⟩ := exists_generic M
@@ -109,9 +106,9 @@ theorem exists_qSet_hechler_compactDenseSystem (sh : Bool) :
   have hAll := hT.allPic hB hb
   obtain ⟨hQ, hc, hs, hsm⟩ := hT.last_model hB hb hx hCH hbf hbs hG
   have hbd := hAll.not_bounding hCH hG (hco AddsDominating
-    (supplies_niceSpec _ _ _ fun _ hN ↦ addsDominating_hechler _ _ hN))
+    (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsDominating_hechler _ _ hN))
   have hcov := hAll.not_meagreCovering hCH hG (hco AddsCohen
-    (supplies_niceSpec _ _ _ fun _ hN ↦ addsCohen_hechler _ _ hN))
+    (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsCohen_hechler _ _ hN))
   have hv : InvariantValues (M.extend _ hG).carrier true true true true true false false :=
     .of_large (iff_of_true rfl hs) (iff_of_true rfl hbd) (iff_of_true rfl hcov)
       (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd))

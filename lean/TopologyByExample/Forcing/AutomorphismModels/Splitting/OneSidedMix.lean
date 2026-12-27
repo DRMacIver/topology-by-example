@@ -37,8 +37,8 @@ universe u
 namespace TopologyByExample.Forcing.OneSidedCoding
 
 open TransitiveModel PartitionForcing PartitionForcing.Different ProperIteration
-open BoundedQSet (Ground Described tag IsBackdrop tasks tasks_mem mem_tasks tagged mem_tagged
-  withTrees digits)
+open BoundedQSet (Ground tag IsBackdrop tasks tasks_mem mem_tasks tagged mem_tagged withTrees
+  digits)
 open RowHitting (RowPreserving)
 open TrivialInPowerRows (KeepsEscape)
 
@@ -90,9 +90,8 @@ theorem withOneSided_stage {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Pro
     (h : Supplies (taskSpec D hb) Φ) (h' : Supplies T Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (withOneSided D hb T) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (withOneSided D hb T) hγ).eval hK) := by
-  by_cases hs : γ ∈ tasks M b
-  exacts [mix_of_mem _ h hγ hs hK, mix_of_notMem _ h' hγ hs hK]
+    Φ (M.extend _ hK) ((csIterStageQ M (withOneSided D hb T) hγ).eval hK) :=
+  (supplies_mix _ h h').stage _ hγ _ hK
 
 /-- The mixed iteration uses the forcing for the given task. -/
 theorem withOneSided_eval (hf : IsFunction b) {β c : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
@@ -101,10 +100,7 @@ theorem withOneSided_eval (hf : IsFunction b) {β c : ZFSet.{u}} (hβ : β ∈ a
     (csIterStageQ M (withOneSided D hb T) hβ).eval hK =
       (taskData D).stagePoset _ hK hb (trans aleph2In_mem hβ) := by
   have hs : β ∈ tasks M b := (mem_tasks hf hβ hc).mpr ⟨h0, h1⟩
-  refine (taskData D).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [withOneSided, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [withOneSided, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [withOneSided, mix, ite_eq_left hs]; rfl)
+  exact (taskData D).eval_of_sameStage hb (.mix_left _ hs) hβ hK
 
 /-- Equal posets have the same generic extensions. -/
 theorem exists_generic_of_eq {N : CTM.{u}} {Q Q' : ForcingPoset N.carrier} (h : Q = Q')
@@ -161,14 +157,9 @@ theorem taskData_small {P : ForcingPoset M.carrier} (hcc : HasAleph2CC M.carrier
 /-- The conditions of the mixed iteration are small. -/
 theorem small_withOneSided (hT : IsBackdrop T) (hCH : CHIn M.carrier) :
     (csIterPoset M (withOneSided D hb T) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier := by
-  refine small_conditions_of_stage _ ((allPic_withOneSided D hb hT).aleph2CC hCH)
-    (fun γ P hcc hs ↦ ?_) _ _
-  by_cases h : γ ∈ tasks M b
-  · simp only [withOneSided, mix, ite_eq_left h]
-    exact taskData_small D hcc hs
-  · simp only [withOneSided, mix, ite_eq_right h]
-    exact hT.small γ P hcc hs
+      PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((allPic_withOneSided D hb hT).aleph2CC hCH)
+    (.mix _ (fun _ _ ↦ taskData_small D) hT.small) _ _
 
 variable {k : ZFSet.{u}} (hk : k ∈ M.carrier)
 
@@ -178,13 +169,8 @@ theorem usesTrees_withOneSided (hf : IsFunction b) :
   intro β hβ c hc h0 K hK
   have hs : β ∉ tasks M b := fun h ↦ ((mem_tasks hf hβ hc).mp h).2 h0
   have ht : β ∈ tagged M b := (mem_tagged hf hβ hc).mpr h0
-  refine (BoundedQSet.treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _ ?_ ?_ ?_ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by
-      simp only [withOneSided, withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by
-      simp only [withOneSided, withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by
-      simp only [withOneSided, withTrees, mix, ite_eq_right hs, ite_eq_left ht]; rfl)
+  exact (BoundedQSet.treeData M hk).eval_of_sameStage hb (.trans (.mix_right _ hs) (.mix_left _ ht))
+    hβ hK
 
 /-- There are no Souslin trees in the last model of the iteration with tasks and trees. -/
 theorem no_souslinTree_withOneSided (hT : IsBackdrop T)

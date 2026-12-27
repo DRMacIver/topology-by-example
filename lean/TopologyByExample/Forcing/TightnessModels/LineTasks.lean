@@ -151,7 +151,7 @@ theorem lineConsts_mem {e B₀ : ZFSet.{u}} (he : e ∈ M) (hB₀ : B₀ ∈ M) 
   exacts [prod_mem aleph1In_mem omega_mem, hB₀, he, constants_mem aleph1In_mem i]
 
 /-- The coding forcings for towers, as posets given by a formula. -/
-def lineData {e B₀ : ZFSet.{u}} (he : e ∈ M) (hB₀ : B₀ ∈ M) : Described M where
+def lineData {e B₀ : ZFSet.{u}} (he : e ∈ M) (hB₀ : B₀ ∈ M) : Iterand.Described M where
   form := LineMixOn
   par := lineConsts M e B₀
   X := rndBinSeqs
@@ -171,7 +171,7 @@ def lineData {e B₀ : ZFSet.{u}} (he : e ∈ M) (hB₀ : B₀ ∈ M) : Describe
     have hB := part_mem (n := zfNat 1) hK (nat_mem 1) hc hg
     have hA := gate_mem (I := aleph1In M) (B₀ := B₀) (B := part K (zfNat 1) c g)
       (part_mem (n := zfNat 2) hK (nat_mem 2) hc hg)
-    let ρ := change (assign (lineConsts M e B₀) c g σ τ) (part K (zfNat 1) c g)
+    let ρ := change (Iterand.assign (lineConsts M e B₀) c g σ τ) (part K (zfNat 1) c g)
       (gate N (aleph1In M) B₀ (part K (zfNat 1) c g) (part K (zfNat 2) c g))
     have hρ (i) : ρ i ∈ N := by
       have h (i) : lineConsts M e B₀ i ∈ N := hN (lineConsts_mem he hB₀ i)
@@ -180,9 +180,9 @@ def lineData {e B₀ : ZFSet.{u}} (he : e ∈ M) (hB₀ : B₀ ∈ M) : Describe
       · exact hB
       split
       · exact hA
-      unfold assign
+      unfold Iterand.assign
       split
-      exacts [hσ, hτ, h _, h _, h _, h _, h _, h _, hc, hg, h _, h _, h _, h _]
+      exacts [hσ, hτ, hc, hg, h _]
     have key : MixOn N ρ ↔ (linePoset N B₀ (hN aleph1In_mem) hK (hN he) hc hg).Le σ τ := by
       refine mixOn_iff (I := aleph1In M) (ρ := ρ) hρ (hI := hN aleph1In_mem) (hB := hB) (hA := hA)
         (he := hN he) (hc := hc) (hg := hg) fun i h2 h8 ↦ ?_
@@ -211,34 +211,25 @@ abbrev lineSpec : CSIterSpec M (aleph2In M.carrier) := (lineData he hB₀).spec 
 
 /-- The iterands satisfy the isomorphism condition. -/
 theorem supplies_line_isPicIn :
-    Supplies (lineSpec M he hB₀ hb) fun N Q ↦ IsPicIn N.carrier Q := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  rw [(lineData he hB₀).eval_eq hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
-  exact isPicIn_of_finSeqs (mixPoset_isProper (W := (M.extend P hK).carrier)
-    (hc := subset_genericExtension P hK.one_mem (entry_mem hb (trans aleph2In_mem hβ)))
-    (hg := genericSet_mem_genericExtension P hK.toIsFilter) (isIndex_extend M hK))
-    fun T hT _ hx ↦ rndBinSeqs_subset_finSeqs ((lineData he hB₀).poset_subset _ _ _ _ T hT hx)
+    Supplies (lineSpec M he hB₀ hb) fun N Q ↦ IsPicIn N.carrier Q :=
+  (lineData he hB₀).supplies_spec hb fun _ hN _ _ hc hg ↦
+    isPicIn_of_finSeqs (mixPoset_isProper (hc := hc) (hg := hg) (isIndex_of_subset hN))
+      fun _ hT _ hx ↦ rndBinSeqs_subset_finSeqs (mixPoset_subset (hc := hc) (hg := hg) hT hx)
 
 /-- The iterands have the slalom property. -/
 theorem supplies_line_slalom : Supplies (lineSpec M he hB₀ hb) fun N Q ↦
-    ∀ H (hH : IsGeneric Q H), Slalom N.carrier (N.extend Q hH).carrier := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK H hH
-  exact mixPoset_slalom (W := (M.extend P hK).carrier) (hc := subset_genericExtension P hK.one_mem
-    (entry_mem hb (trans aleph2In_mem hβ)))
-    (hg := genericSet_mem_genericExtension P hK.toIsFilter) (isIndex_extend M hK)
-    ((lineData he hB₀).eval_eq hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK) hH
+    ∀ H (hH : IsGeneric Q H), Slalom N.carrier (N.extend Q hH).carrier :=
+  (lineData he hB₀).supplies_spec hb fun _ hN _ _ hc hg _ hH ↦
+    mixPoset_slalom (hc := hc) (hg := hg) (isIndex_of_subset hN) rfl hH
 
 /-- The iterands give bounding extensions. -/
 theorem supplies_line_givesBounding : Supplies (lineSpec M he hB₀ hb) GivesBounding :=
   (supplies_line_slalom M he hB₀ hb).mono fun _ _ h H hH ↦ (h H hH).bounding
 
 /-- The iterands preserve Souslin trees. -/
-theorem supplies_line_preservesSouslin : Supplies (lineSpec M he hB₀ hb) PreservesSouslin := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK H hH T hT hTS
-  exact mixPoset_souslin (M.extend P hK) (hc := subset_genericExtension P hK.one_mem (entry_mem hb
-    (trans aleph2In_mem hβ))) (hg := genericSet_mem_genericExtension P hK.toIsFilter)
-    (isIndex_extend M hK)
-    ((lineData he hB₀).eval_eq hb (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK) hT hTS hH
+theorem supplies_line_preservesSouslin : Supplies (lineSpec M he hB₀ hb) PreservesSouslin :=
+  (lineData he hB₀).supplies_spec hb fun N hN _ _ hc hg _ hH _ hT hTS ↦
+    mixPoset_souslin N (hc := hc) (hg := hg) (isIndex_of_subset hN) rfl hT hTS hH
 
 /-- The coding forcings for towers can be used at the stages without a task. -/
 theorem isBackdrop_line : IsBackdrop (lineSpec M he hB₀ hb) where

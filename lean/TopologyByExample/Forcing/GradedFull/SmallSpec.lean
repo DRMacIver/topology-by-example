@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.Coded
 public import TopologyByExample.Forcing.JointProfiles.QSets
-import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+public import TopologyByExample.Forcing.ProperIteration.Guarded
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
@@ -30,37 +30,16 @@ namespace TopologyByExample.Forcing.PartitionForcing.SmallTrees
 
 open TransitiveModel PPointLimit ProperIteration TreePoset RowHitting BoundedQSet
 
-/-- The poset with the empty set as its only condition. -/
-def unitPoset (V : Set ZFSet.{u}) [TransitiveModel V] : ForcingPoset V where
-  P := {∅}
-  le := {ZFSet.pair ∅ ∅}
-  one := ∅
-  P_mem := singleton_mem (empty_mem V)
-  le_mem := singleton_mem (pair_mem (empty_mem V) (empty_mem V))
-  one_mem := empty_mem V
-  one_mem_P := ZFSet.mem_singleton.mpr rfl
-  le_subset := fun z hz ↦ by
-    rw [ZFSet.mem_singleton.mp hz]
-    exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, ZFSet.mem_singleton.mpr rfl⟩
-  le_refl := fun p hp ↦ by rw [ZFSet.mem_singleton.mp hp]; exact ZFSet.mem_singleton.mpr rfl
-  le_trans := fun p q r h h' ↦ by
-    rw [(ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp h)).1,
-      (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp h')).2]
-    exact ZFSet.mem_singleton.mpr rfl
-  le_one := fun p hp ↦ by rw [ZFSet.mem_singleton.mp hp]; exact ZFSet.mem_singleton.mpr rfl
-
-open Classical in
 /-- The poset of codes if `w` is `ω₁`, and otherwise the poset with one condition. -/
 def codedAt (V : Set ZFSet.{u}) [TransitiveModel V] (w : ZFSet.{u}) : ForcingPoset V :=
-  if w = aleph1In V then codedPoset V else unitPoset V
+  .guarded (w = aleph1In V) (codedPoset V)
 
 section
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {w σ τ : ZFSet.{u}}
 
 /-- For the correct value of `ω₁` we obtain the poset of codes. -/
-theorem codedAt_aleph1 : codedAt V (aleph1In V) = codedPoset V := by
-  rw [codedAt, ite_eq_left rfl]
+theorem codedAt_aleph1 : codedAt V (aleph1In V) = codedPoset V := ForcingPoset.guarded_of rfl
 
 /-- The set `s` includes only pairs of members of `w` and members of `w`. -/
 def Within (w s : ZFSet.{u}) : Prop :=
@@ -126,28 +105,16 @@ theorem orderAt_iff (hσ : σ ∈ V) (hτ : τ ∈ V) : OrderAt V w σ τ ↔ (c
       obtain ⟨hx', hy', hc⟩ := small_le_iff.mp ((coded_le_iff h.mem_left h.mem_right hcx hcy).mp h)
       exact .inl ⟨rfl, ⟨h₁, h₂⟩, x, trans conds'_mem hx, y, trans conds'_mem hy,
         le_iff.mpr ⟨(ZFSet.mem_inter.mp hx').1, (ZFSet.mem_inter.mp hy').1, hc⟩, hcx, hcy⟩
-  · rw [codedAt, ite_eq_right hw]
-    refine Iff.trans ⟨fun h ↦ (h.resolve_left fun h ↦ hw h.1).2, fun h ↦ .inr ⟨hw, h⟩⟩ ?_
-    exact ZFSet.pair_inj.symm.trans ZFSet.mem_singleton.symm
+  · rw [codedAt, ForcingPoset.guarded_of_not hw]
+    exact Iff.trans ⟨fun h ↦ (h.resolve_left fun h ↦ hw h.1).2, fun h ↦ .inr ⟨hw, h⟩⟩
+      ForcingPoset.onePoint_le.symm
 
 /-- The iterand is totally proper. -/
-theorem totallyProper_codedAt : TotallyProper V (codedAt V w) := by
-  by_cases hw : w = aleph1In V
-  · subst hw
-    exact codedAt_aleph1 (V := V) ▸ totallyProper_codedPoset
-  · rw [codedAt, ite_eq_right hw]
-    exact totallyProper_of_subsingleton fun p hp q hq ↦
-      (ZFSet.mem_singleton.mp hp).trans (ZFSet.mem_singleton.mp hq).symm
+theorem totallyProper_codedAt : TotallyProper V (codedAt V w) :=
+  .guarded fun _ ↦ totallyProper_codedPoset
 
 /-- The iterand satisfies the isomorphism condition. -/
-theorem isPicIn_codedAt : IsPicIn V (codedAt V w) := by
-  by_cases hw : w = aleph1In V
-  · subst hw
-    exact codedAt_aleph1 (V := V) ▸ isPicIn_codedPoset
-  · refine isPicIn_of_countable totallyProper_codedAt.isProperIn fun x hx ↦ ?_
-    rw [codedAt, ite_eq_right hw] at hx
-    rw [ZFSet.mem_singleton.mp hx]
-    exact empty_mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In omega_mem_aleph1In
+theorem isPicIn_codedAt : IsPicIn V (codedAt V w) := .guarded fun _ ↦ isPicIn_codedPoset
 
 end
 
@@ -170,7 +137,7 @@ theorem slalom_of_totallyProper {N : CTM.{u}} {Q : ForcingPoset N.carrier}
 variable (M : CTM.{u})
 
 /-- The iterand as a poset whose order is given by a formula. -/
-def codedData : Described M.carrier where
+def codedData : Iterand.Described M.carrier where
   form := fun T ρ ↦ Realize T (Classical.choose uniform_orderAt.{u}) ρ
   par := fun _ ↦ aleph1In M.carrier
   X := base M.carrier
@@ -181,21 +148,16 @@ def codedData : Described M.carrier where
   one_mem := empty_mem _
   one_subset := ZFSet.empty_subset _
   poset := fun N _ _ _ _ _ _ ↦ codedAt N (aleph1In M.carrier)
-  poset_one := fun N _ _ _ _ _ _ ↦ by
-    unfold codedAt
-    split <;> rfl
+  poset_one := fun _ _ _ _ _ _ _ ↦ ForcingPoset.guarded_one
   poset_subset := fun N _ _ _ _ _ _ p hp ↦ by
-    unfold codedAt at hp
-    split at hp
-    case isTrue h => exact base.eq_1 M.carrier ▸ h ▸ (mem_codeConds.mp hp).2.1
-    case isFalse h => exact ZFSet.mem_singleton.mp hp ▸ ZFSet.empty_subset _
+    rcases ForcingPoset.mem_guarded.mp hp with ⟨h, hp⟩ | ⟨-, rfl⟩
+    · exact base.eq_1 M.carrier ▸ h ▸ (mem_codeConds.mp hp).2.1
+    · exact ZFSet.empty_subset _
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
     refine (Classical.choose_spec uniform_orderAt.{u} N _ fun i ↦ ?_).trans (orderAt_iff hσ hτ)
-    unfold assign
+    unfold Iterand.assign
     split
-    exacts [hσ, hτ, hN aleph1In_mem, hN aleph1In_mem, hN aleph1In_mem, hN aleph1In_mem,
-      hN aleph1In_mem, hN aleph1In_mem, hc, hg, hN aleph1In_mem, hN aleph1In_mem,
-      hN aleph1In_mem, hN aleph1In_mem]
+    exacts [hσ, hτ, hc, hg, hN aleph1In_mem]
 
 /-- **The countable support iteration which destroys all Souslin trees at every stage**, with small
 names for the conditions. -/
@@ -216,9 +178,8 @@ theorem suppliesSlalom_smallTree : SuppliesSlalom (smallTreeSpec M) :=
   (supplies_smallTree_totallyProper M).mono fun _ _ h _ hH ↦ slalom_of_totallyProper h hH
 
 /-- The names of the conditions are small. -/
-theorem smallTree_small (γ : ZFSet.{u}) (P : ForcingPoset M.carrier)
-    (hcc : HasAleph2CC M.carrier P) (hs : P.P ⊆ Small M.carrier) :
-    (smallTreeSpec M).stageB γ P.P P.le ⊆ Small M.carrier := by
+theorem smallTree_small : Iterand.HasSmallNames (smallTreeSpec M) := by
+  intro γ P hcc hs
   have h1 := aleph1In_mem (M := M.carrier)
   have hp := prod_mem h1 h1
   have hc1 := isCardinalIn_aleph1In (M := M.carrier)

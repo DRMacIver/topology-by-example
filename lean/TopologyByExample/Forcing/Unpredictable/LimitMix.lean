@@ -41,16 +41,12 @@ variable {M : CTM.{u}} {A B C : CSIterSpec M (aleph2In M.carrier)}
 
 /-- The values of an iterand at a stage at which it agrees with a determined one. -/
 private theorem exists_values {S X : CSIterSpec M (aleph2In M.carrier)} (h : IsDetermined X)
-    {c : ZFSet.{u}} (hc : c ∈ aleph2In M.carrier) (h1 : S.stageQP c = X.stageQP c)
-    (h2 : S.stageQle c = X.stageQle c) (h3 : S.stageQone c = X.stageQone c) :
+    {c : ZFSet.{u}} (hc : c ∈ aleph2In M.carrier) (hs : SameStage S X c) :
     ∃ a b : Set ZFSet.{u} → ZFSet.{u}, ∀ K (hK : IsGeneric (stage S hc) K),
       ((csIterStageQ M S hc).eval hK).P = a (M.extend _ hK).carrier ∧
         ((csIterStageQ M S hc).eval hK).le = b (M.extend _ hK).carrier := by
   obtain ⟨a, b, h⟩ := h
-  refine ⟨a, b, fun K hK ↦ h c hc _ rfl _ ?_ ?_ ?_ _ hK⟩
-  · exact (csIterStageQ_QP _ hc).trans (by rw [h1]; rfl)
-  · exact (csIterStageQ_Qle _ hc).trans (by rw [h2]; rfl)
-  · exact (csIterStageQ_Qone _ hc).trans (by rw [h3]; rfl)
+  exact ⟨a, b, fun K hK ↦ hs.stage h hc hK⟩
 
 /-- An iteration with three determined iterands is invariant. -/
 theorem invariant_limitMix (hA : IsDetermined A) (hB : IsDetermined B) (hC : IsDetermined C)
@@ -63,12 +59,9 @@ theorem invariant_limitMix (hA : IsDetermined A) (hB : IsDetermined B) (hC : IsD
           ((csIterStageQ M _ hc).eval hK).le = b (M.extend _ hK).carrier := by
     by_cases he : c ∈ evens (aleph2In M.carrier)
     · by_cases hs : c ∈ limits (aleph2In M.carrier)
-      · refine exists_values hA hc ?_ ?_ ?_ <;>
-          simp only [alternate, limitMix, mix, ite_eq_left hs, ite_eq_left he]
-      · refine exists_values hB hc ?_ ?_ ?_ <;>
-          simp only [alternate, limitMix, mix, ite_eq_right hs, ite_eq_left he]
-    · refine exists_values hC hc ?_ ?_ ?_ <;>
-        simp only [alternate, mix, ite_eq_right he]
+      · exact exists_values hA hc (.trans (.mix_left _ he) (.mix_left _ hs))
+      · exact exists_values hB hc (.trans (.mix_left _ he) (.mix_right _ hs))
+    · exact exists_values hC hc (.mix_right _ he)
   obtain ⟨a, b, key⟩ := key
   obtain ⟨h1, h2⟩ := key K hK
   obtain ⟨h3, h4⟩ := key K' hK'
@@ -129,7 +122,7 @@ theorem realised_noSouslin_promise_wide_unpredictable (power : Bool) : ∃ N : C
     (fun M ↦ supplies_limitMix (supplies_promise_addsReal M _ _)
       ((supplies_wide_makesMeagre M _ _).mono fun _ _ ↦ addsReal_of_makesMeagre))
     (fun M ↦ invariant_limitMix (isDetermined_of_eq promisePoset (supplies_promise M _ _))
-      (isDetermined_niceSpec _ _ _) (isDetermined_treePoset _ _) ∅) fun M ↦ ?_
+      (isDetermined_spec _ _ _) (isDetermined_treePoset _ _) ∅) fun M ↦ ?_
   exact ⟨T, c, e, hT, (hc _ M.model).1, (hc _ M.model).2, Supplies.atLimits_limitMix
     ((supplies_promise M _ _).mono fun N _ h ↦ h ▸ hi N)⟩
 

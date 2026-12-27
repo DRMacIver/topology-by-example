@@ -30,6 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.PartitionPromise
 
 open TransitiveModel PartitionForcing TreePoset ProperIteration
+open Iterand (powN mem_powN mem_pairN checkN_mem)
 
 /-- A condition of a larger model with the same `ω₁` is a condition of each smaller model to which
 it belongs. -/
@@ -193,7 +194,7 @@ theorem PromiseStages.exists_point (hE : PromiseStages S E) (hS : CSIterAllPrope
   have hc' := mem_conds_of_subset (upTo_subset hG hα)
     ((iter_aleph1 hS (ZFSet.mem_insert _ _) hG).trans
       (iter_aleph1 hS (ZFSet.mem_insert_of_mem _ hα) hGα).symm) hcα hc
-  obtain ⟨τ, hτ, hτv⟩ := exists_name M (csIterPoset M S (ZFSet.mem_insert_of_mem _ hα)) rfl hGα hc'
+  obtain ⟨τ, hτ, hτv⟩ := (promiseIterand M).exists_val_eq _ rfl hαM hGα hc'
   have hPα := csIterP_mem S hαM
   have hτM : τ ∈ M.carrier := trans (condN_mem hPα) hτ
   have hτα : IsName (csIterP M S α) τ :=

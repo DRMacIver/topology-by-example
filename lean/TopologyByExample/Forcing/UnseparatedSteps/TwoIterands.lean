@@ -55,12 +55,8 @@ theorem cofinally_twoIterands
     Cofinally (withFreeAvoid D hB hb (twoIterands hb A A')) Φ := by
   have hf := isFunction_of_isFunc hbf.1
   have key {x : ZFSet.{u}} (hx : x ∈ PartitionForcing.Small M.carrier) (hx' : x = ∅ ∨ tag ∈ x)
-      (hΦ : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β x ∈ b → ∀ (P : ForcingPoset M.carrier),
-        P.one = ∅ → ∀ Q : ForcedPosetData M P,
-          Q.qP = (twoIterands hb A A').stageQP β P.P P.le →
-          Q.qLe = (twoIterands hb A A').stageQle β P.P P.le →
-          Q.qOne = (twoIterands hb A A').stageQone β P.P P.le →
-          ∀ K (hK : IsGeneric P K), Φ (M.extend P hK) (Q.eval hK)) :
+      {R : CSIterSpec M (aleph2In M.carrier)} (hΦ : Supplies R Φ)
+      (hR : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β x ∈ b → SameStage (twoIterands hb A A') R β) :
       Cofinally (withFreeAvoid D hB hb (twoIterands hb A A')) Φ := by
     intro α hα
     obtain ⟨β, hβ, hαβ, hfree, hβb⟩ := hbf.2 x hx α hα
@@ -68,25 +64,20 @@ theorem cofinally_twoIterands
       let h := (mem_tasks hf hβ hβb).mp h
       hx'.elim h.1 h.2
     refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-    obtain ⟨Q, ⟨h₁, h₂, h₃⟩, π, C⟩ := exists_free_copy D (supplies_withAvoid_isPicIn hB hb hT) hGCH
-      (supplies_withAvoid_small hB hb hs) hβ hfree hK
-    simp only [withAvoid, mix, ite_eq_right ht] at h₁ h₂ h₃
-    exact hc _ _ _ _ C (hΦ β hβ hβb _ rfl Q h₁ h₂ h₃ K hK)
+    obtain ⟨Q, hQ, π, C⟩ := withFree_free (supplies_withAvoid_isPicIn hB hb hT) hGCH
+      ((SameStage.mix_right _ ht).trans (hR β hβ hβb)) hΦ (supplies_withAvoid_small hB hb hs) hβ
+      hfree hK
+    exact hc _ _ _ _ C hQ
   have hm {β x : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hx : ZFSet.pair β x ∈ b) :
       β ∈ emptyStages M b ↔ x = ∅ :=
     ZFSet.mem_sep.trans ((and_iff_right hβ).trans
       ⟨fun h ↦ hf.2 _ _ _ hx h, fun h ↦ h ▸ hx⟩)
   rcases h with h | h
-  · refine key PartitionForcing.small_empty (.inl rfl) fun β hβ hx P hP Q h₁ h₂ h₃ K hK ↦ ?_
-    have hs := (hm hβ hx).mpr rfl
-    simp only [twoIterands, mix, ite_eq_left hs] at h₁ h₂ h₃
-    exact h β hβ P hP Q h₁ h₂ h₃ K hK
+  · exact key PartitionForcing.small_empty (.inl rfl) h fun β hβ hx ↦
+      .mix_left _ ((hm hβ hx).mpr rfl)
   · have h0 := PartitionForcing.small_empty (V := M.carrier)
     have ht : tag.{u} ∈ ZFSet.pair ∅ ∅ := ZFSet.mem_pair.mpr (.inl rfl)
-    refine key (PartitionForcing.small_pair h0 h0) (.inr ht) fun β hβ hx P hP Q h₁ h₂ h₃ K hK ↦ ?_
-    have hs : β ∉ emptyStages M b := fun hs ↦ ZFSet.notMem_empty tag
-      (((hm hβ hx).mp hs).subset ht)
-    simp only [twoIterands, mix, ite_eq_right hs] at h₁ h₂ h₃
-    exact h β hβ P hP Q h₁ h₂ h₃ K hK
+    exact key (PartitionForcing.small_pair h0 h0) (.inr ht) h fun β hβ hx ↦
+      .mix_right _ fun hs ↦ ZFSet.notMem_empty tag (((hm hβ hx).mp hs).subset ht)
 
 end TopologyByExample.Forcing.FarQSetRows

@@ -40,34 +40,27 @@ model, with one whose iterands are the forcing with promises. -/
 theorem PromiseStages.of_eq {A : CSIterSpec M (aleph2In M.carrier)}
     (hA : Supplies A fun N Q ↦ Q = promisePoset N.carrier) (hE : E ∈ M.carrier)
     (hc : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, β ∈ E ∧ α ⊆ β)
-    (h : ∀ β ∈ E, S.stageQP β = A.stageQP β ∧ S.stageQle β = A.stageQle β ∧
-      S.stageQone β = A.stageQone β) : PromiseStages S E where
+    (h : ∀ β ∈ E, SameStage S A β) : PromiseStages S E where
   mem := hE
   cofinal := hc
-  eval := fun β hβE hβ K hK ↦ hA β hβ _ rfl _
-    ((csIterStageQ_QP _ hβ).trans (congrFun (congrFun (h β hβE).1 _) _))
-    ((csIterStageQ_Qle _ hβ).trans (congrFun (congrFun (h β hβE).2.1 _) _))
-    ((csIterStageQ_Qone _ hβ).trans (congrFun (congrFun (h β hβE).2.2 _) _)) K hK
+  eval := fun β hβE hβ _ hK ↦ (h β hβE).stage hA hβ hK
 
 /-- When the forcing with promises alternates with another iterand, it is used at the even
 stages. -/
 theorem promiseStages_alternate (hκ : aleph2In M.carrier ∈ M.carrier)
     (ho : ZFSet.IsOrdinal (aleph2In M.carrier)) (B : CSIterSpec M (aleph2In M.carrier)) :
     PromiseStages (alternate (promiseSpec M hκ ho) B) (evens (aleph2In M.carrier)) := by
-  refine .of_eq (supplies_promise M hκ ho) (evens_mem hκ) (fun α hα ↦ ?_) fun β hβ ↦ ?_
-  · obtain ⟨β, hβ, hαβ, he⟩ := (exists_even_odd hα).1
-    exact ⟨β, hβ, he, hαβ⟩
-  · simp only [alternate, mix, ite_eq_left hβ, and_self]
+  refine .of_eq (supplies_promise M hκ ho) (evens_mem hκ) (fun α hα ↦ ?_) fun _ hβ ↦ .mix_left _ hβ
+  obtain ⟨β, hβ, hαβ, he⟩ := (exists_even_odd hα).1
+  exact ⟨β, hβ, he, hαβ⟩
 
 /-- What both iterands supply holds at every stage of an alternating iteration. -/
 theorem alternate_stage {A B : CSIterSpec M (aleph2In M.carrier)}
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hA : Supplies A Φ) (hB : Supplies B Φ)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M (alternate A B) (ZFSet.mem_insert_of_mem _ hγ)) K) :
-    Φ (M.extend _ hK) ((csIterStageQ M (alternate A B) hγ).eval hK) := by
-  by_cases he : γ ∈ evens (aleph2In M.carrier)
-  · exact mix_of_mem (evens_mem A.κ_mem) hA hγ he hK
-  · exact mix_of_notMem (evens_mem A.κ_mem) hB hγ he hK
+    Φ (M.extend _ hK) ((csIterStageQ M (alternate A B) hγ).eval hK) :=
+  (supplies_mix _ hA hB).stage _ hγ _ hK
 
 /-- Two iterands which give bounding extensions give `𝔡 = ℵ₁` when they alternate. -/
 theorem alternate_dominatingNumberEqAleph1In {A B : CSIterSpec M (aleph2In M.carrier)}

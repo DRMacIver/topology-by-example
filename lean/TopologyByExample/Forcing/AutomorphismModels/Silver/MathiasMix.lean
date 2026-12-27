@@ -59,17 +59,17 @@ private theorem supplies_cohenSilver {T : ZFSet.{u}} (hT : T ∈ M.carrier)
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : ∀ (N : CTM.{u}) (Q : ForcingPoset N.carrier), RowPreserving N.carrier Q → Φ N Q) :
     Supplies (cohenSilver hT) Φ :=
-  CreatureTower.supplies_mix hT (supplies_niceCohen_rowPreserving.mono h)
-    (supplies_niceSilver_rowPreserving.mono h)
+  supplies_mix hT ((supplies_cohen_rowPreserving M _ _).mono h)
+    (supplies_silver_rowPreserving.mono h)
 
 /-- Cohen forcing and Silver forcing preserve Souslin trees. -/
 private theorem cohenSilver_preservesSouslin {T : ZFSet.{u}} (hT : T ∈ M.carrier) :
     Supplies (cohenSilver hT) PreservesSouslin :=
-  CreatureTower.supplies_mix hT
-    (supplies_niceSpec _ _ _ fun _ hN ↦ preservesSouslin_of_countable
+  supplies_mix hT
+    (BoundedPoset.supplies _ _ _ fun _ hN ↦ preservesSouslin_of_countable
       (isPicIn_cohenBounded hN).proper
       ((cohenBounded_P (hV := hN)).symm ▸ isCountableIn_rndBinSeqs))
-    supplies_niceSilver_preservesSouslin
+    supplies_silver_preservesSouslin
 
 section Iteration
 
@@ -101,12 +101,12 @@ private theorem prepared_of_iterand (hCH : CHIn M.carrier) (hBe : SplitsFreeStag
     _, _, h2, h1, fun ξ hξ hξT h ↦ ?_, fun ξ hξ hξT h ↦ ?_⟩,
     hAll.not_meagreCovering hCH hG fun α hα ↦ ?_⟩
   · exact ((key hξ (hl hξ h)).trans (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage
-      supplies_niceSilver hξ _
+      supplies_silver hξ _
   · exact ((key hξ (hl hξ h)).trans (.mix_left _ hξT)).stage (Φ := Separable)
-      (supplies_niceSpec _ _ _ fun _ hN ↦ separable_cohenBounded hN) hξ _
+      (BoundedPoset.supplies _ _ _ fun _ hN ↦ separable_cohenBounded hN) hξ _
   · obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := exists_limit h1 hα
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((key hβ hβl).trans (.mix_left _ hβT)).stage
-      (Φ := AddsCohen) (supplies_niceSpec _ _ _ fun _ hN ↦ addsCohen_cohenBounded hN) hβ hK⟩
+      (Φ := AddsCohen) (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsCohen_cohenBounded hN) hβ hK⟩
 
 end Iteration
 
@@ -134,11 +134,11 @@ theorem exists_prepared_qSet_of_iterand (C : ∀ M : CTM.{u}, CSIterSpec M (alep
   have hR : IsSlight (iterandMix hT (C M)) :=
     isSlight_mix _ (isTame_mix hT (isTame_cohen M) (isTame_silver M)).isSlight (hC M)
   have hRk : Supplies (iterandMix hT (C M)) fun N Q ↦ KeepsEscape N.carrier Q :=
-    CreatureTower.supplies_mix _ (supplies_cohenSilver hT fun _ _ h ↦ h.keepsEscape) (hCk M)
+    supplies_mix _ (supplies_cohenSilver hT fun _ _ h ↦ h.keepsEscape) (hCk M)
   have hRs : Supplies (iterandMix hT (C M)) PreservesSouslin :=
-    CreatureTower.supplies_mix _ (cohenSilver_preservesSouslin hT) (hCs M)
+    supplies_mix _ (cohenSilver_preservesSouslin hT) (hCs M)
   have hRt (h : Supplies (C M) KeepsTowers) : Supplies (iterandMix hT (C M)) KeepsTowers :=
-    CreatureTower.supplies_mix _ (supplies_cohenSilver hT fun _ _ h ↦
+    supplies_mix _ (supplies_cohenSilver hT fun _ _ h ↦
       keepsTowers_of_rowPreservingFor (h ProperPreservation.tailRows)) h
   have hAt : Supplies (avoidSpec hB hb) KeepsTowers :=
     (supplies_avoid_rowPreservingFor hB hb).mono fun _ _ h ↦ keepsTowers_of_rowPreservingFor h
@@ -188,7 +188,7 @@ theorem exists_prepared_qSet_of_iterand (C : ∀ M : CTM.{u}, CSIterSpec M (alep
 /-- The Mathias iteration is slight. -/
 theorem isSlight_mathias (M : CTM.{u}) : IsSlight (mathiasIterSpec M) where
   pic := supplies_mathias.mono fun _ _ h ↦ h ▸ isPicIn_mathias
-  small := fun _ _ hcc hs _ h ↦ PartitionForcing.small_niceName hcc hs h
+  small := fun _ _ hcc hs _ h ↦ Iterand.small_niceName hcc hs h
 
 /-- **An uncountable `Q`-set with `𝔱 = ℵ₁` and `𝔰 = 𝔟 = cov(ℳ) = ℵ₂` in the last model of a prepared
 iteration.** There are models with and without Souslin trees; in both `𝔠 = 2^ℵ₁ = ℵ₂`. -/

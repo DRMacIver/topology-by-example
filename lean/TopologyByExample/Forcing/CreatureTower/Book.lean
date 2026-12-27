@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.Iterand.Names
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
-public import TopologyByExample.Forcing.PartitionForcing.Names
 public import TopologyByExample.Forcing.ProperIteration.Alternate
-public import TopologyByExample.Forcing.Square.Bound
 import TopologyByExample.Forcing.ProperModels.LimitStages
+public import TopologyByExample.Forcing.Square.Bound
 
 /-!
 # Bookkeeping at odd stages

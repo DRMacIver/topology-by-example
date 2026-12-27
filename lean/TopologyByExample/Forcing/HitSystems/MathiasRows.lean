@@ -110,10 +110,7 @@ theorem cofinally_mix_limit (h : Supplies A Φ) : Cofinally (limitMix A B) Φ :=
   obtain ⟨β, hβ, hαβ, hl⟩ := exists_limit_stage hα
   refine ⟨β, hβ, hαβ, fun hβ _ hK ↦ ?_⟩
   have hs : β ∈ limits (aleph2In M.carrier) := ZFSet.mem_sep.mpr ⟨hβ, hl⟩
-  refine h β hβ _ rfl _ ?_ ?_ ?_ _ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [limitMix, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [limitMix, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [limitMix, mix, ite_eq_left hs]; rfl)
+  exact SameStage.stage (.mix_left _ hs) h hβ hK
 
 /-- What the second iterand supplies occurs cofinally in the combined iteration. -/
 theorem cofinally_mix_succ (h : Supplies B Φ) : Cofinally (limitMix A B) Φ := fun α hα ↦ by
@@ -121,18 +118,12 @@ theorem cofinally_mix_succ (h : Supplies B Φ) : Cofinally (limitMix A B) Φ := 
   refine ⟨_, hβ, fun _ ↦ ZFSet.mem_insert_of_mem _, fun hβ _ hK ↦ ?_⟩
   have hs : insert α α ∉ limits (aleph2In M.carrier) := fun h ↦
     ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))
-  refine h _ hβ _ rfl _ ?_ ?_ ?_ _ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [limitMix, mix, ite_eq_right hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [limitMix, mix, ite_eq_right hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [limitMix, mix, ite_eq_right hs]; rfl)
+  exact SameStage.stage (.mix_right _ hs) h hβ hK
 
 /-- What the first iterand supplies occurs at the limit stages of the combined iteration. -/
 private theorem atLimits_mix (h : Supplies A Φ) : AtLimits (limitMix A B) Φ := fun β hβ hl _ hK ↦ by
   have hs : β ∈ limits (aleph2In M.carrier) := ZFSet.mem_sep.mpr ⟨hβ, hl⟩
-  refine h β hβ _ rfl _ ?_ ?_ ?_ _ hK
-  · exact (csIterStageQ_QP _ hβ).trans (by simp only [limitMix, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans (by simp only [limitMix, mix, ite_eq_left hs]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans (by simp only [limitMix, mix, ite_eq_left hs]; rfl)
+  exact SameStage.stage (.mix_left _ hs) h hβ hK
 
 end Mix
 

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
 public import TopologyByExample.Forcing.PartitionForcing.Different.Copy
-public import TopologyByExample.Forcing.ProperModels.Bounded
+public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 
 /-!
 # Codes for wide trees

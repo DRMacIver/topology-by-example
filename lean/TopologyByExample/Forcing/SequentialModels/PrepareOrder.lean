@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.SequentialModels.CodedOrder
 public import TopologyByExample.Forcing.SequentialModels.FreeSteps
 public import TopologyByExample.Forcing.SymmetricSystems.FreeSequence
 import TopologyByExample.Forcing.Boolean.Extension
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 import TopologyByExample.Forcing.SymmetricSystems.Size
 
 /-!

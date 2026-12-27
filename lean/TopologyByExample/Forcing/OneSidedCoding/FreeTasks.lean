@@ -46,11 +46,10 @@ variable {M : CTM.{u}} (F : FarRelationRows.Book M) (D : Ground M.carrier) {b : 
 /-- The iterand `A` is the forcing for the task at the stages at which the bookkeeping function
 gives a task. -/
 def UsesTaskSpec (A : CSIterSpec M (aleph2In M.carrier)) : Prop :=
-  ∀ β ∈ tasks M b, A.stageQP β = (taskSpec D hb).stageQP β ∧
-    A.stageQle β = (taskSpec D hb).stageQle β ∧ A.stageQone β = (taskSpec D hb).stageQone β
+  ∀ β ∈ tasks M b, SameStage A (taskSpec D hb) β
 
 /-- The iterand for the tasks can be used at all stages. -/
-theorem usesTaskSpec_taskSpec : UsesTaskSpec D hb (taskSpec D hb) := fun _ _ ↦ ⟨rfl, rfl, rfl⟩
+theorem usesTaskSpec_taskSpec : UsesTaskSpec D hb (taskSpec D hb) := fun _ _ ↦ .refl _ _
 
 variable {D hb}
 
@@ -69,10 +68,8 @@ theorem tasksOccur (hbf : IsFreeBook M b) :
   intro x hx h0 h1 α hα
   obtain ⟨β, hβ, hαβ, hfree, hbx⟩ := hbf.2 x hx α hα
   refine ⟨β, hβ, hαβ, hbx, fun K hK H hH ↦ ?_⟩
-  obtain ⟨h₁', h₂', h₃'⟩ := hU β ((mem_tasks (isFunction_of_isFunc hbf.1) hβ hbx).mpr ⟨h0, h1⟩)
-  obtain ⟨Q, ⟨h₁, h₂, h₃⟩, π, C⟩ := FarQSetRows.exists_free_copy F hA hGCH hs hβ hfree hK
-  have C := (taskData D).eval_eq hb (trans aleph2In_mem hβ) _ rfl Q (h₁.trans (congrFun₂ h₁' _ _))
-    (h₂.trans (congrFun₂ h₂' _ _)) (h₃.trans (congrFun₂ h₃' _ _)) hK ▸ C
+  obtain ⟨π, C⟩ := withFree_free_iterand (I := (taskData D).iterand hb) hA hGCH
+    (hU β ((mem_tasks (isFunction_of_isFunc hbf.1) hβ hbx).mpr ⟨h0, h1⟩)) hs hβ hfree hK
   obtain ⟨H', hH', he⟩ := C.exists_extend hH
   exact ⟨H', hH', he.le⟩
 

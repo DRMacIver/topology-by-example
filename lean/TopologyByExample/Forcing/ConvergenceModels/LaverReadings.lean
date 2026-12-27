@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ColumnModels.RandomContinuumRows
 public import TopologyByExample.Forcing.RandomBorel.HitIteration
+import TopologyByExample.Forcing.Laver.Model
 import TopologyByExample.Forcing.RandomBorel.RandomBorel
 import TopologyByExample.Forcing.RandomExtension.Splitting
 import TopologyByExample.Forcing.SouslinExtension.Models

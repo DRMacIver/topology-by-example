@@ -10,6 +10,7 @@ module
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.CH
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Chain
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
 # Cardinal preservation for iterations with common labels

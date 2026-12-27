@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
+import TopologyByExample.Forcing.Cardinals.SmallSubsets
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
 # The power set of `ω₁` after a mixed iteration

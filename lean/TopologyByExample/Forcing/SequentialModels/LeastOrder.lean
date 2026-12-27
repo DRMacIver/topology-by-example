@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
-public import TopologyByExample.Forcing.SequentialModels.NamedOrder
 import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
 import TopologyByExample.Forcing.LaverHitting.Names
 import TopologyByExample.Forcing.QSetIteration.Truth
+public import TopologyByExample.Forcing.SequentialModels.NamedOrder
 
 /-!
 # The least name for an order with a given property
@@ -31,7 +31,8 @@ universe u
 
 namespace TopologyByExample.Forcing.NamedOrder
 
-open TransitiveModel PartitionForcing PartitionForcing.Different ProperIteration TreePoset
+open TransitiveModel PartitionForcing ProperIteration
+open Iterand (powN checkN mem_powN powN_mem mem_checkN checkN_mem exists_niceN)
 
 /-- A definable predicate may be specialised at infinitely many variables. -/
 theorem definable_specialise {V : Set ZFSet.{u}}

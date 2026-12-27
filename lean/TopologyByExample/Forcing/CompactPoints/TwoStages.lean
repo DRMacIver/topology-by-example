@@ -25,7 +25,7 @@ We consider an iteration with the isomorphism condition and small conditions.
   are chosen for the two formulas for two consecutive good posets. If the relation guessed at the
   stage `α` describes a sequentially compact family which omits the point of an ultrafilter, then
   the relation of being far which it describes has a free sequence in the last model.
-* `AgreesAt.chosenAt`: the iterands of `withFree B A` at the remaining stages.
+* `chosenAt_withFree`: the iterands of `withFree B A` at the remaining stages.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -41,16 +41,6 @@ open TransitiveModel ProperIteration CanjarIteration NamedOrder RowHitting Stage
 open MillerReflect SymmetricSystems FarRelationRows
 
 variable {M : CTM.{u}}
-
-/-- The iterand `A` at the stage `β` is given by the choice `E`. -/
-structure AgreesAt (A : CSIterSpec M (aleph2In M.carrier)) (β : ZFSet.{u})
-    (E : Choice M (Pairs M)) : Prop where
-  /-- The names for the sets of conditions agree. -/
-  conds : A.stageQP β = E.orders.spec.stageQP β
-  /-- The names for the orders agree. -/
-  order : A.stageQle β = E.orders.spec.stageQle β
-  /-- The names for the largest conditions agree. -/
-  one : A.stageQone β = E.orders.spec.stageQone β
 
 /-- The iterand of `S` at the stage `β` is a copy of the order given by the choice `E`. -/
 @[expose] def ChosenAt (S : CSIterSpec M (aleph2In M.carrier)) (β : ZFSet.{u})
@@ -75,24 +65,13 @@ theorem keepsRealsAt_of_totallyProper {S : CSIterSpec M (aleph2In M.carrier)} {�
 
 /-- At the stages of the iteration `withFree B A` which are not reserved the iterand is a copy of
 the chosen order. -/
-theorem AgreesAt.chosenAt {B : FarRelationRows.Book M} {A : CSIterSpec M (aleph2In M.carrier)}
+theorem chosenAt_withFree {B : FarRelationRows.Book M} {A : CSIterSpec M (aleph2In M.carrier)}
     (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) (hGCH : GCHIn M.carrier) {β : ZFSet.{u}}
-    {E : Choice M (Pairs M)} (hE : AgreesAt A β E) (h : β ∉ limits M) (h' : β ∉ nexts M) :
-    ChosenAt (withFree B A) β E := by
-  intro hβ K hK
-  obtain ⟨hcc, hs, hpw, -, -, h2⟩ := stage_facts (allPic_withFree B hA) hGCH
-    (small_withFree B hA hGCH) hβ hK
-  obtain ⟨Q, -, h₁, h₂, h₃⟩ := A.stage_forced β hβ (poset (S := withFree B A) hβ) rfl
-  have he : Q.eval hK = E.orders.stagePoset _ rfl hK (trans aleph2In_mem hβ) :=
-    E.orders.eval_eq (trans aleph2In_mem hβ) _ rfl _ (h₁.trans (by rw [hE.conds]))
-      (h₂.trans (by rw [hE.order])) (h₃.trans (by rw [hE.one])) hK
-  rw [eval_rest hβ hK h h', ← he]
-  refine FarRelationRows.exists_isCopy hβ _ rfl hK hcc hs hpw h2 Q h₁ h₂ fun x hx ↦ ?_
-  rw [he] at hx
-  have h3 : pairs (aleph2In (M.extend _ hK).carrier) ⊆
-      PartitionForcing.Small (M.extend _ hK).carrier := pairs_small
-  rw [h2] at h3
-  exact h3 (mem_orderPoset.mp hx).1
+    {E : Choice M (Pairs M)} (hE : SameStage A E.orders.spec β) (h : β ∉ limits M)
+    (h' : β ∉ nexts M) :
+    ChosenAt (withFree B A) β E :=
+  fun hβ _ hK ↦ withFree_iterand B hA hGCH (I := E.orders.iterand) hE hE (supplies_choice_small E)
+    hβ h h' hK
 
 /-- A property which is supplied by a choice holds for the chosen orders. -/
 theorem supplies_stagePoset {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}

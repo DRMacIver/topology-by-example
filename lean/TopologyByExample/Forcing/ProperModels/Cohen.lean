@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.Bounded
+import TopologyByExample.Forcing.CanjarIteration.Definable
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
+import TopologyByExample.Forcing.ProperIteration.Iterands
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.Sequence.Binary
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # Cohen forcing as an iterand

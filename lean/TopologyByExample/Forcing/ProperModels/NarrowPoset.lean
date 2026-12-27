@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.Stem
 public import TopologyByExample.Forcing.RandomTreeIteration.Copy
+import TopologyByExample.Forcing.Definability.Tail
 import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
 
@@ -209,8 +210,9 @@ theorem levels_binCode_mem (M : CTM.{u}) : levels (binCode M) ∈ M.carrier := b
       (∀ m ∈ ρ 1, m ∈ dom t) ∧ ∀ m ∈ dom t, m ∈ ρ 1 :=
     .bex 2 ((PureDelta0.pair_mem 0 1 4).and ((PureDelta0.ball 2 (.mem_dom 0 1)).and
       (.ball_dom 0 (.mem 0 3))))
-  exact pairSep_mem ((h.toDefinablePred.spec_tail 2 (ν := fun | 0 => rndBinSeqs | _ => binCode M)
-    fun i ↦ by rcases i with _ | i <;> assumption).of_iff fun _ _ ↦ Iff.rfl) omega_mem omega_mem
+  exact pairSep_mem ((DefinablePred.spec_tail h.toDefinablePred 2
+    (ν := fun | 0 => rndBinSeqs | _ => binCode M) fun i ↦ by
+      rcases i with _ | i <;> assumption).of_iff fun _ _ ↦ Iff.rfl) omega_mem omega_mem
 
 section Spec
 

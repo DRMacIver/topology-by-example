@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.FreeStage
-public import TopologyByExample.Forcing.ProperIteration.SameStage
+public import TopologyByExample.Forcing.Iteration.Iterand.Mix
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
 import TopologyByExample.Forcing.Iteration.SequenceIterands
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.Unpredictable.Twin
 
@@ -110,28 +111,6 @@ theorem exists_rest {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
 
 /-! ### The iteration -/
 
-/-- Properties of both iterands are properties of the mixed iterand. -/
-theorem supplies_mix {κ S : ZFSet.{u}} {A B : CSIterSpec M κ} (hS : S ∈ M.carrier)
-    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hA : Supplies A Φ) (hB : Supplies B Φ) :
-    Supplies (mix A B hS) Φ := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  by_cases hs : β ∈ S
-  · simp only [mix, ite_eq_left hs] at h₁ h₂ h₃
-    exact hA β hβ P ho Q h₁ h₂ h₃ K hK
-  · simp only [mix, ite_eq_right hs] at h₁ h₂ h₃
-    exact hB β hβ P ho Q h₁ h₂ h₃ K hK
-
-/-- At a stage at which the names are those of a family of named orders, the iterand is the named
-order. -/
-theorem eval_eq_of_sameStage {X : ZFSet.{u}} (E : Orders M X)
-    {S : CSIterSpec M (aleph2In M.carrier)} {β : ZFSet.{u}} (h : SameStage S E.spec β)
-    (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K) :
-    (csIterStageQ M S hβ).eval hK = E.stagePoset _ rfl hK (trans aleph2In_mem hβ) :=
-  E.eval_eq (trans aleph2In_mem hβ) _ rfl _ ((csIterStageQ_QP _ hβ).trans (congrFun₂ h.qp _ _))
-    ((csIterStageQ_Qle _ hβ).trans (congrFun₂ h.qle _ _))
-    ((csIterStageQ_Qone _ hβ).trans (congrFun₂ h.qone _ _)) hK
-
 variable (B : Book M) (A : CSIterSpec M (aleph2In M.carrier))
 
 /-- The iteration with free sequences which uses the iterands of `A` at the other stages. -/
@@ -166,21 +145,10 @@ theorem supplies_guessStages {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → P
     (supplies_mix nexts_mem ((supplies_free_isPicIn B).mono fun N Q hQ ↦ h N Q hQ.1 hQ.2) hA)
 
 /-- The names for the conditions are small. -/
-theorem guessStages_small
-    (hA : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-      P.P ⊆ PartitionForcing.Small M.carrier →
-        A.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier)
-    (γ : ZFSet.{u}) (P : ForcingPoset M.carrier) (hcc : HasAleph2CC M.carrier P)
-    (hs : P.P ⊆ PartitionForcing.Small M.carrier) :
-    (guessStages B A).stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier := by
-  by_cases h : γ ∈ limits M
-  · simp only [guessStages, mix, ite_eq_left h]
-    exact (infChoice M).orders.names_small P
-  by_cases h' : γ ∈ nexts M
-  · simp only [guessStages, mix, ite_eq_right h, ite_eq_left h']
-    exact (freeChoice B).orders.names_small P
-  · simp only [guessStages, mix, ite_eq_right h, ite_eq_right h']
-    exact hA γ P hcc hs
+theorem guessStages_small (hA : Iterand.HasSmallNames A) :
+    Iterand.HasSmallNames (guessStages B A) :=
+  .mix _ (infChoice M).orders.names_small
+    (.mix _ (freeChoice B).orders.names_small hA)
 
 section Properties
 
@@ -191,7 +159,7 @@ variable {B} {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
 theorem eval_rest (h : β ∉ limits M) (h' : β ∉ nexts M) :
     (csIterStageQ M (withFree B A) hβ).eval hK =
       (copyChoice A).orders.stagePoset _ rfl hK (trans aleph2In_mem hβ) :=
-  eval_eq_of_sameStage _ (sameStage_rest B h h') hβ hK
+  (copyChoice A).orders.eval_of_sameStage (sameStage_rest B h h') hβ hK
 
 /-- A property of the infinite sets modulo finite sets at the stages without largest element. -/
 theorem stage_limit (hI : Supplies (infChoice M).orders.spec Φ) (h : β ∈ limits M) :
@@ -357,8 +325,8 @@ theorem UsesFree.splittingFarHasFreeSequenceIn {B : Book M} {U : ZFSet.{u}}
   have hRm := decodeRel_mem hαN hY
   -- The infinite sets modulo finite sets.
   obtain ⟨H, hH, he⟩ := exists_split_upTo hG hα hs
-  rw! (castMode := .all) [eval_eq_of_sameStage _ (hU.limit α hl hαU) hα (generic_upTo hG hα)]
-    at hH he
+  rw! (castMode := .all) [(infChoice M).orders.eval_of_sameStage (hU.limit α hl hαU) hα
+    (generic_upTo hG hα)] at hH he
   obtain ⟨π, C⟩ := exists_isCopy_inf (trans aleph2In_mem hα) (poset hα) rfl (generic_upTo hG hα)
     hcc0 hs0 hpw0 h20
   obtain ⟨U', hU', heU⟩ := C.exists_extend hH
@@ -370,8 +338,8 @@ theorem UsesFree.splittingFarHasFreeSequenceIn {B : Book M} {U : ZFSet.{u}}
       (stage_subset hG hs) hf0 hRR)
   -- The poset which adds a free sequence.
   obtain ⟨H', hH', he'⟩ := exists_split_upTo hG hs hs'
-  rw! (castMode := .all) [eval_eq_of_sameStage _ (hU.next _ succ_notMem_limits hn) hs
-    (generic_upTo hG hs)] at hH' he'
+  rw! (castMode := .all) [(freeChoice B).orders.eval_of_sameStage
+    (hU.next _ succ_notMem_limits hn) hs (generic_upTo hG hs)] at hH' he'
   have hun : ZFSet.sUnion (insert α α) = α := by
     ext x
     refine ZFSet.mem_sUnion.trans ⟨?_, fun h ↦ ⟨α, ZFSet.mem_insert _ _, h⟩⟩
@@ -403,24 +371,51 @@ include hA hGCH
 
 /-- The conditions are small. -/
 theorem small_withFree : (full (withFree B A)).P ⊆ PartitionForcing.Small M.carrier :=
-  PartitionForcing.Different.small_conditions_of_stage _
+  Iterand.small_conditions_of_stage _
     ((allPic_withFree B hA).aleph2CC (gchIn_implies_chIn hGCH))
-    (guessStages_small B fun _ P _ _ ↦ (copyChoice A).orders.names_small P) _ _
+    (guessStages_small B (copyChoice A).orders.names_small) _ _
 
-/-- **The other stages.** If the conditions of `A` are small, then the iterand at each of the other
-stages is a copy of a poset with all the properties supplied by `A`. -/
-theorem withFree_rest {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hΦ : Supplies A Φ)
-    (hs : Supplies A fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier) {β : ZFSet.{u}}
-    (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M) (h' : β ∉ nexts M) {K : Set ZFSet.{u}}
+/-- **The other stages.** If the conditions of an iteration `R` which agrees with `A` at the stage
+are small, then the iterand is a copy of the iterand of `A` over the same model. -/
+theorem exists_copy_data {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M)
+    (h' : β ∉ nexts M) {R : CSIterSpec M (aleph2In M.carrier)} (hR : SameStage A R β)
+    (hs : Supplies R fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (poset (S := withFree B A) hβ) K) :
-    ∃ Q, Φ (M.extend _ hK) Q ∧ ∃ π,
-      IsCopy ((csIterStageQ M (withFree B A) hβ).eval hK) Q π := by
+    let P := poset (S := withFree B A) hβ
+    ∃ Q : ForcedPosetData M P, Q.qP = A.stageQP β P.P P.le ∧ Q.qLe = A.stageQle β P.P P.le ∧
+      Q.qOne = A.stageQone β P.P P.le ∧
+        ∃ π, IsCopy ((csIterStageQ M (withFree B A) hβ).eval hK) (Q.eval hK) π := by
   obtain ⟨hcc, hs', hpw, -, -, h2⟩ := stage_facts (allPic_withFree B hA) hGCH
     (small_withFree B hA hGCH) hβ hK
   obtain ⟨Q, -, h₁, h₂, h₃⟩ := A.stage_forced β hβ (poset (S := withFree B A) hβ) rfl
-  refine ⟨Q.eval hK, hΦ β hβ _ rfl Q h₁ h₂ h₃ K hK, ?_⟩
+  refine ⟨Q, h₁, h₂, h₃, ?_⟩
   rw [eval_rest hβ hK h h']
-  exact exists_isCopy hβ _ rfl hK hcc hs' hpw h2 Q h₁ h₂ (hs β hβ _ rfl Q h₁ h₂ h₃ K hK)
+  exact exists_isCopy hβ _ rfl hK hcc hs' hpw h2 Q h₁ h₂ (hR.eval hs hβ _ rfl Q h₁ h₂ h₃ K hK)
+
+/-- If the conditions of `A` are small, then the iterand at each of the other stages is a copy of a
+poset with all properties supplied by an iteration which agrees with `A` at this stage. -/
+theorem withFree_rest {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    {R : CSIterSpec M (aleph2In M.carrier)} {β : ZFSet.{u}} (hR : SameStage A R β)
+    (hΦ : Supplies R Φ) (hs : Supplies A fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier)
+    (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M) (h' : β ∉ nexts M) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (poset (S := withFree B A) hβ) K) :
+    ∃ Q, Φ (M.extend _ hK) Q ∧ ∃ π,
+      IsCopy ((csIterStageQ M (withFree B A) hβ).eval hK) Q π :=
+  let ⟨Q, h₁, h₂, h₃, hC⟩ := exists_copy_data B hA hGCH hβ h h' (.refl _ _) hs hK
+  ⟨Q.eval hK, hR.eval hΦ hβ _ rfl Q h₁ h₂ h₃ K hK, hC⟩
+
+/-- If the iterand is given by `I` at one of the other stages and its conditions are small, then the
+iterand at this stage is a copy of the poset given by `I`. -/
+theorem withFree_iterand {I : Iterand M} {R : CSIterSpec M (aleph2In M.carrier)} {β : ZFSet.{u}}
+    (hI : SameStage A (I.spec aleph2In_mem isOrdinal_aleph2In) β) (hR : SameStage A R β)
+    (hs : Supplies R fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier)
+    (hβ : β ∈ aleph2In M.carrier) (h : β ∉ limits M) (h' : β ∉ nexts M) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (poset (S := withFree B A) hβ) K) :
+    ∃ π, IsCopy ((csIterStageQ M (withFree B A) hβ).eval hK)
+      (I.poset (trans aleph2In_mem hβ) _ rfl hK) π :=
+  let ⟨Q, h₁, h₂, h₃, π, C⟩ := exists_copy_data B hA hGCH hβ h h' hR hs hK
+  ⟨π, I.eval_eq _ rfl (trans aleph2In_mem hβ) hK Q (h₁.trans (congrFun₂ hI.qp _ _))
+    (h₂.trans (congrFun₂ hI.qle _ _)) (h₃.trans (congrFun₂ hI.qone _ _)) ▸ C⟩
 
 /-- **Every relation of being far which is splitting has a free sequence of length `ω₁` in the last
 model.** -/

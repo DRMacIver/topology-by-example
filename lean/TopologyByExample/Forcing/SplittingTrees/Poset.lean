@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Computability.Primrec.List
 public import TopologyByExample.Forcing.FilterMiller.Reals
-public import TopologyByExample.Forcing.Internal.Naturals
-public import TopologyByExample.Forcing.ProperModels.Bounded
-public import TopologyByExample.Forcing.SplittingTrees.Split
 import TopologyByExample.Forcing.FiniteNorm.Definable
+public import TopologyByExample.Forcing.Internal.Naturals
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
+public import TopologyByExample.Forcing.SplittingTrees.Split
 
 /-!
 # Forcing with splitting trees

@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.Miller.Spec
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.ProperModels.LimitStages
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-public import TopologyByExample.Forcing.SilverModels.SplittingReal
+public import TopologyByExample.Forcing.SilverModels.Spec
 import TopologyByExample.Forcing.CreatureModel.MillerSouslin
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
@@ -73,50 +73,6 @@ theorem AddsSplitting.addsReal {N : CTM.{u}} {Q : ForcingPoset N.carrier}
       exact ⟨zfNat (max m k + 1), ZFSet.mem_sep.mpr ⟨zfNat_mem_omega _,
         fun h ↦ hkc _ h (zfNat_mem_iff.mpr (by omega))⟩, zfNat_mem_iff.mpr (by omega)⟩⟩
     exact (ZFSet.mem_sep.mp hn).2 hnc
-
-variable (M : CTM.{u})
-
-/-- The iteration of Silver forcing. -/
-@[expose] noncomputable def silverSpec : CSIterSpec M (aleph2In M.carrier) :=
-  (silverBounded M).spec aleph2In_mem isOrdinal_aleph2In
-
-variable {M}
-
-/-- The iterand is Silver forcing. -/
-theorem supplies_silver : Supplies (silverSpec M) fun N Q ↦
-    ∃ h : M.carrier ⊆ N.carrier, Q = silver h :=
-  (silverBounded M).supplies_spec _ _
-
-/-- The iterand is finitely decisive. -/
-theorem supplies_silver_finitelyDecisive :
-    Supplies (silverSpec M) fun N Q ↦ FinitelyDecisive N.carrier Q :=
-  supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ silver_finitelyDecisive h
-
-/-- The iterand satisfies the isomorphism condition. -/
-theorem supplies_silver_isPicIn : Supplies (silverSpec M) fun N Q ↦ IsPicIn N.carrier Q :=
-  supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ isPicIn_silver h
-
-/-- The iterand gives bounding extensions. -/
-theorem supplies_silver_givesBounding : Supplies (silverSpec M) GivesBounding :=
-  supplies_silver_finitelyDecisive.mono fun _ _ ↦ givesBounding_of_finitelyDecisive
-
-/-- The iterand preserves Souslin trees. -/
-theorem supplies_silver_preservesSouslin : Supplies (silverSpec M) PreservesSouslin :=
-  supplies_silver_finitelyDecisive.mono fun _ _ ↦ preservesSouslin_of_finitelyDecisive
-
-/-- The iterand is row preserving. -/
-theorem supplies_silver_rowPreserving :
-    Supplies (silverSpec M) fun N Q ↦ RowPreserving N.carrier Q :=
-  supplies_silver_finitelyDecisive.mono fun _ _ ↦ rowPreserving_of_finitelyDecisive
-
-/-- The iterand has the Laver property. -/
-theorem supplies_silver_hasLaverProperty :
-    Supplies (silverSpec M) fun _ Q ↦ HasLaverProperty Q :=
-  supplies_silver_finitelyDecisive.mono fun _ _ ↦ hasLaverProperty_of_finitelyDecisive
-
-/-- The iterand splits the infinite sets of the previous model. -/
-theorem supplies_silver_addsSplitting : Supplies (silverSpec M) AddsSplitting :=
-  supplies_silver.mono fun _ _ ⟨h, he⟩ ↦ he ▸ addsSplitting_silver h
 
 end Silver
 

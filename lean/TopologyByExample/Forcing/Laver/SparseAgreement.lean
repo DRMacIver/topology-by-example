@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.AgreementIn
-public import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.Laver.Iteration
+import TopologyByExample.Forcing.Constructible.Consequences
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 
 /-!

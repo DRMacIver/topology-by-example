@@ -56,9 +56,7 @@ structure IsFreeing (J : CSIterSpec M (aleph2In M.carrier)) : Prop where
         Q.qOne = J.stageQone β P.P P.le → ∀ K (hK : IsGeneric P K),
           aleph1In (M.extend P hK).carrier = aleph1In M.carrier →
             AddsFreeSets (M.extend P hK) (Q.eval hK)
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      J.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames J
 
 namespace IsFreeing
 
@@ -128,14 +126,9 @@ end IsFreeing
 /-- Two iterations with `𝔡 = ℵ₁` can alternate at the stages without a task. -/
 theorem isBackdrop_alternate (hA : IsBackdrop A) (hB : IsBackdrop B) :
     IsBackdrop (alternate A B) where
-  pic := CreatureTower.supplies_mix _ hA.pic hB.pic
-  bounding := CreatureTower.supplies_mix _ hA.bounding hB.bounding
-  small γ P hcc hs := by
-    by_cases h : γ ∈ evens (aleph2In M.carrier)
-    · simp only [alternate, mix, ite_eq_left h]
-      exact hA.small γ P hcc hs
-    · simp only [alternate, mix, ite_eq_right h]
-      exact hB.small γ P hcc hs
+  pic := supplies_mix _ hA.pic hB.pic
+  bounding := supplies_mix _ hA.bounding hB.bounding
+  small := .mix _ hA.small hB.small
 
 /-- At a stage with the empty set as its value there is no task for an iteration with
 `𝔡 = ℵ₁`. -/

@@ -287,14 +287,14 @@ variable (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (ho : ZFSet.IsO
 /-- The iterands with wide trees preserve rows with at most two elements. -/
 theorem supplies_wide_rowPreservingFor (he : RowsOfTwo e) :
     Supplies (wideSpec M hκ ho) fun N Q ↦ RowPreservingFor N.carrier Q e :=
-  supplies_niceSpec _ hκ ho fun _ hN ↦ by
+  BoundedPoset.supplies _ hκ ho fun _ hN ↦ by
     obtain ⟨π, h⟩ := exists_copy (isInjection_nodeCode M) (nodeCode_mem M) hN
     exact (isCopy_of_copy h.symm).rowPreservingFor (widePoset_rowPreservingFor he)
 
 /-- The iterands with wide trees have small conditions. -/
 theorem supplies_wide_small :
     Supplies (wideSpec M hκ ho) fun N Q ↦ Q.P ⊆ PartitionForcing.Small N.carrier :=
-  supplies_niceSpec _ hκ ho fun _ hN x hx ↦ by
+  BoundedPoset.supplies _ hκ ho fun _ hN x hx ↦ by
     obtain ⟨hxN, h, -⟩ := (mem_code_iff (isInjection_nodeCode M) (nodeCode_mem M) hN).mp hx
     refine subset_mem_heredCardLtIn_of_mem aleph2In_mem isCardinalIn_aleph2In hxN omega_small
       fun i hi ↦ ?_

@@ -91,7 +91,7 @@ theorem exists_qSet_noPartition_pointFamiliesFreeIn (n : Bool) :
     cases n
     · exact fun γ hγ K hK H hH ↦ withTasks_stage D hb (supplies_task_slalom D hb)
         (supplies_withTrees hb hk (supplies_tree_slalom M hk hb)
-          (CreatureTower.supplies_mix _ hJ.suppliesSlalom hJ.suppliesSlalom)) hγ hK H hH
+          (supplies_mix _ hJ.suppliesSlalom hJ.suppliesSlalom)) hγ hK H hH
     · exact (hfree.cofinally hcof).2 _ (supplies_wide_makesMeagre M _ _)) hG
   exact ⟨_, holds_of_dominating _ hc hQ hd hn
     (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding ha))
@@ -126,7 +126,7 @@ theorem exists_qSet_partition_pointFamiliesFreeIn (n : Bool) :
   have hT := (isBackdrop_alternate hJ.isBackdrop hR).withTrees hb hk
   have hTL := supplies_withTrees hb hk
     (PartitionQSet.supplies_tree_preservesLines M hk hb C (Index M.carrier) B X)
-    (CreatureTower.supplies_mix (evens_mem aleph2In_mem) (hJ.preservesLines _ _ _ _) hRL)
+    (supplies_mix (evens_mem aleph2In_mem) (hJ.preservesLines _ _ _ _) hRL)
   have hAll := PartitionQSet.allPic_withCodes D hb hT
   have hcof (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) (h : ZFSet.pair β ∅ ∈ b) :=
     (sameStage_withCodes (D := D) (A := withTrees hb hk (alternate J R)) hb hB hβ h).trans
@@ -141,7 +141,7 @@ theorem exists_qSet_partition_pointFamiliesFreeIn (n : Bool) :
     cases n
     · exact fun γ hγ K hK H hH ↦ PartitionQSet.withCodes_stage D hb (supplies_task_slalom D hb)
         (supplies_withTrees hb hk (supplies_tree_slalom M hk hb)
-          (CreatureTower.supplies_mix _ hJ.suppliesSlalom hJ.suppliesSlalom)) hγ hK H hH
+          (supplies_mix _ hJ.suppliesSlalom hJ.suppliesSlalom)) hγ hK H hH
     · exact (hfree.cofinally hcof).2 _ (supplies_wide_makesMeagre M _ _)) hG
   exact ⟨_, holds_of_dominating _ hc hQ hd hn (iff_of_true rfl hP)
     (iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf hAll hCH

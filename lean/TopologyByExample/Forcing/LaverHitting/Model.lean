@@ -6,8 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Bridge.SmallHitting
-public import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.Laver.Iteration
+import TopologyByExample.Forcing.Constructible.Consequences
 import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
+import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 
 /-!
@@ -38,30 +40,8 @@ theorem smallHittingIn_laver (M : CTM.{u}) (hCH : CHIn M.carrier)
 /-- Every family of at most ℵ₁ functions is bounded by a later Laver real. -/
 theorem not_boundingNumberEqAleph1In_laver (M : CTM.{u}) (hCH : CHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (laverIterPoset M) G) :
-    ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier := by
-  rintro ⟨F, hm, hc, hf, hu⟩
-  obtain ⟨α, ha, he⟩ := laverIter_catch_aleph1_family M hCH hG hm hf hc
-  let A := StageReflect.stage hG ha
-  have hk := stageLaverFilter_isGeneric M ha hG
-  let f := stageLaverReal M ha hG
-  have hfn : ZFSet.IsFunc ZFSet.omega ZFSet.omega f :=
-    (mem_omegaFunsIn.mp (laverReal_mem_omegaFunsIn A hk)).2
-  let R := val G (laverAllRealsName M)
-  have hR : R ∈ (M.extend _ hG).carrier :=
-    ⟨_, laverAllRealsName_mem M, isName_laverAllRealsName M, rfl⟩
-  have hα := StageReflect.ground_subset hG (trans aleph2In_mem ha)
-  have hd : Definable1 (M.extend _ hG).carrier (fun z ↦ ZFSet.pair α z ∈ R) :=
-    ((Delta0Pred.pair_mem_const trans nonempty hR 0 1).spec hα).toDefinable
-  have hfm : f ∈ (M.extend _ hG).carrier := by
-    have eq : f = ZFSet.sep (fun z ↦ ZFSet.pair α z ∈ R)
-        (ZFSet.prod ZFSet.omega ZFSet.omega) := by
-      ext z
-      rw [ZFSet.mem_sep, mem_val_laverAllRealsName M hG ha]
-      exact ⟨fun hz ↦ ⟨hfn.1 hz, hz⟩, And.right⟩
-    rw [eq]
-    exact sep_mem_of_definable hd (prod_mem omega_mem omega_mem)
-  obtain ⟨g, hg, hnot⟩ := hu f (mem_omegaFunsIn.mpr ⟨hfm, hfn⟩)
-  exact hnot (laverReal_dominates_ground A hk (he hg))
+    ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier :=
+  allPic_laver.not_bounding hCH hG supplies_laver_addsDominating.cofinally
 
 /-- The two principles hold in every Laver extension of the indicated form. -/
 theorem laverPrinciplesIn_laver (M : CTM.{u}) (hCH : CHIn M.carrier)

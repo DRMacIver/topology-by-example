@@ -58,7 +58,7 @@ noncomputable def limitSuccMix (A B : CSIterSpec M (aleph2In M.carrier)) :
 /-- What both iterands supply is supplied by the combined one. -/
 theorem supplies_limitSuccMix (hA : Supplies A Φ) (hB : Supplies B Φ) :
     Supplies (limitSuccMix A B) Φ :=
-  CreatureTower.supplies_mix _ hA hB
+  supplies_mix _ hA hB
 
 /-- What the first iterand supplies occurs cofinally when the combined one is used at odd
 stages. -/
@@ -72,13 +72,7 @@ theorem Supplies.cofinally_limitSucc (h : Supplies A Φ) :
     (succ_mem_evens hγ h1).mp h (mem_evens_of_isLimitOrdinal hγ hl)
   have hs : insert γ γ ∈ limitSuccs (aleph2In M.carrier) :=
     ZFSet.mem_sep.mpr ⟨h1, γ, ZFSet.mem_insert _ _, hl, rfl⟩
-  refine h _ hβ _ rfl _ ?_ ?_ ?_ _ hK
-  · exact (csIterStageQ_QP _ hβ).trans
-      (by simp only [alternate, limitSuccMix, mix, ite_eq_left hs, ite_eq_right he]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [alternate, limitSuccMix, mix, ite_eq_left hs, ite_eq_right he]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [alternate, limitSuccMix, mix, ite_eq_left hs, ite_eq_right he]; rfl)
+  exact SameStage.stage (.trans (.mix_right _ he) (.mix_left _ hs)) h hβ hK
 
 /-- What the second iterand supplies occurs cofinally when the combined one is used at odd
 stages. -/
@@ -104,13 +98,7 @@ theorem Supplies.cofinally_not_limitSucc (h : Supplies B Φ) :
         · exact he
         · exact (ZFSet.mem_asymm hd he).elim
     exact ZFSet.mem_irrefl _ ((hd ▸ hδl).2.2 _ (ZFSet.mem_insert _ _))
-  refine h _ hβ _ rfl _ ?_ ?_ ?_ _ hK
-  · exact (csIterStageQ_QP _ hβ).trans
-      (by simp only [alternate, limitSuccMix, mix, ite_eq_right hs, ite_eq_right he]; rfl)
-  · exact (csIterStageQ_Qle _ hβ).trans
-      (by simp only [alternate, limitSuccMix, mix, ite_eq_right hs, ite_eq_right he]; rfl)
-  · exact (csIterStageQ_Qone _ hβ).trans
-      (by simp only [alternate, limitSuccMix, mix, ite_eq_right hs, ite_eq_right he]; rfl)
+  exact SameStage.stage (.trans (.mix_right _ he) (.mix_right _ hs)) h hβ hK
 
 end ProperIteration
 

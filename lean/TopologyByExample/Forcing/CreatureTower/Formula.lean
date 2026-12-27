@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Formula
-public import TopologyByExample.Forcing.Mathias.Fusion
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Examples.OCADefs
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+public import TopologyByExample.Forcing.Mathias.Fusion
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -30,6 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.CreatureTower
 
 open TransitiveModel Mathias TreePoset
+open Iterand (checkN mem_checkN checkN_mem)
 
 /-- The graph of the function which gives the canonical names of finite sequences. -/
 def checkGraph : ZFSet.{u} :=
@@ -381,7 +382,7 @@ theorem stepPoset_subset : ∀ p ∈ (stepPoset N T).P, p ⊆ finSeqs ZFSet.omeg
     exact ZFSet.sep_subset
 
 /-- The forcings which prolong the tower, as posets given by a formula. -/
-def towerData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) : BoundedQSet.Described M where
+def towerData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) : Iterand.Described M where
   form := StageOn
   par := consts E
   X := finSeqs ZFSet.omega
@@ -396,11 +397,11 @@ def towerData (M : Set ZFSet.{u}) [TransitiveModel M] (hE : E ∈ M) : BoundedQS
     stepPoset_cases (Φ := fun Q ↦ Q.one = code ∅ ZFSet.omega) fun _ _ ↦ rfl
   poset_subset := fun _ _ _ _ _ _ _ ↦ stepPoset_subset
   form_iff := fun N _ hN c g hc hg σ hσ τ hτ ↦ by
-    refine stageOn_iff (ρ := BoundedQSet.assign (consts E) c g σ τ) (fun i ↦ ?_) hg rfl rfl
+    refine stageOn_iff (ρ := Iterand.assign (consts E) c g σ τ) (fun i ↦ ?_) hg rfl rfl
       rfl rfl rfl
     have h (i) : consts E i ∈ N := consts_mem (hN hE) i
-    unfold BoundedQSet.assign
+    unfold Iterand.assign
     split
-    exacts [hσ, hτ, h _, h _, h _, h _, h _, h _, hc, hg, h _, h _, h _, h _]
+    exacts [hσ, hτ, hc, hg, h _]
 
 end TopologyByExample.Forcing.CreatureTower

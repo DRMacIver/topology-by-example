@@ -114,7 +114,7 @@ unsplit reals with Silver forcing. No family of `ℵ₁` infinite sets of natura
 and localisation below one bound holds. -/
 theorem exists_unsplit_silver_tree (power : Bool) :
     ∃ (M : CTM.{u}) (F : SplittingPoset M) (U : FiniteNorm.UnsplitIteration M F.𝒲 F.𝓑)
-      (G : Set ZFSet.{u}) (hG : IsGeneric (csIterPoset M (alternate U.T (niceSilver M))
+      (G : Set ZFSet.{u}) (hG : IsGeneric (csIterPoset M (alternate U.T (silverSpec M))
         (ZFSet.mem_insert _ _)) G) (N : CTM.{u}),
       IsGround M.carrier true ∧ ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       LastStep (M.extend _ hG) N ∧
@@ -124,9 +124,9 @@ theorem exists_unsplit_silver_tree (power : Bool) :
   obtain ⟨M, F, hM, h𝒲, h𝓑, ⟨U⟩⟩ := exists_ground.{u}
   have hCH := hM.ch
   have hs := isCompanion_silver F
-  have hAll : AllPic (alternate U.T (niceSilver M)) :=
+  have hAll : AllPic (alternate U.T (silverSpec M)) :=
     allPic_alternate (U.supplies.mono fun _ _ h ↦ h.isPicIn) hs.pic
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (alternate U.T (niceSilver M))
+  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (alternate U.T (silverSpec M))
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   obtain ⟨hv, hc, hr, hl⟩ := last_model_unsplit_silver (F := F) hCH hAll
     (fun _ hγ _ hK ↦ alternate_stage (Φ := F.Localizes)
@@ -134,11 +134,11 @@ theorem exists_unsplit_silver_tree (power : Bool) :
     (fun _ hγ _ hK ↦ alternate_stage (Φ := fun N Q ↦ FiniteNorm.AlmostBounding N.carrier Q)
       (U.supplies.mono fun _ _ h ↦ h.almostBounding) hs.almostBounding hγ hK)
     (U.supplies.mono fun _ _ h ↦ h.unsplit).cofinally_left
-    supplies_niceSilver_addsSplitting.cofinally_right h𝒲 h𝓑 hG
+    supplies_silver_addsSplitting.cofinally_right h𝒲 h𝓑 hG
   obtain ⟨T, hTM, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
   have hT := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH ↦
     alternate_stage (U.supplies.mono fun _ _ h ↦ h.souslin)
-      supplies_niceSilver_preservesSouslin hγ hK H hH T
+      supplies_silver_preservesSouslin hγ hK H hH T
       (subset_genericExtension _ hK.one_mem hTM)) hTM hTS _ (ZFSet.mem_insert _ _) G hG
   obtain ⟨N, hN, h⟩ := exists_withTree_of_power power _ (hv.cell_withTree true hc
     (iff_of_true rfl (hAll.not_powerAleph1EqContinuumIn hCH hG (hM.large rfl))))
@@ -154,7 +154,7 @@ below one bound holds. -/
 theorem exists_unsplit_silver_noTree (power : Bool) :
     ∃ (M : CTM.{u}) (F : SplittingPoset M) (U : FiniteNorm.UnsplitIteration M F.𝒲 F.𝓑)
       (G : Set ZFSet.{u}) (hG : IsGeneric (csIterPoset M
-        (souslinFree (limitMix U.T (niceSilver M))) (ZFSet.mem_insert _ _)) G) (N : CTM.{u}),
+        (souslinFree (limitMix U.T (silverSpec M))) (ZFSet.mem_insert _ _)) G) (N : CTM.{u}),
       IsGround M.carrier true ∧ ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       LastStep (M.extend _ hG) N ∧
       (withoutTree power false false true false true false false).Holds N.carrier ∧
@@ -165,10 +165,10 @@ theorem exists_unsplit_silver_noTree (power : Bool) :
   have hs := isCompanion_silver F
   have hκ := aleph2In_mem (M := M.carrier)
   have ho := isOrdinal_aleph2In (M := M.carrier)
-  have hAll : AllPic (souslinFree (limitMix U.T (niceSilver M))) :=
+  have hAll : AllPic (souslinFree (limitMix U.T (silverSpec M))) :=
     allPic_souslinFree (supplies_limitMix (U.supplies.mono fun _ _ h ↦ h.isPicIn) hs.pic)
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (souslinFree
-    (limitMix U.T (niceSilver M))) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
+    (limitMix U.T (silverSpec M))) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   obtain ⟨hv, hc, hr, hl⟩ := last_model_unsplit_silver (F := F) hCH hAll
     (fun _ hγ _ hK ↦ alternate_stage (Φ := F.Localizes)
       (supplies_limitMix (U.supplies.mono fun _ _ h ↦ h.localizes) hs.localizes)
@@ -178,10 +178,10 @@ theorem exists_unsplit_silver_noTree (power : Bool) :
       (supplies_limitMix (U.supplies.mono fun _ _ h ↦ h.almostBounding) hs.almostBounding)
       ((supplies_treePoset_givesBounding _ _).mono fun _ _ ↦ .of_givesBounding) hγ hK)
     (U.supplies.mono fun _ _ h ↦ h.unsplit).cofinally_limit
-    supplies_niceSilver_addsSplitting.cofinally_nonlimit h𝒲 h𝓑 hG
+    supplies_silver_addsSplitting.cofinally_nonlimit h𝒲 h𝓑 hG
   have hS := hAll.not_existsBinarySouslinTreeIn hCH hG fun α hα ↦ by
     obtain ⟨β, hβ, hαβ, h⟩ := (supplies_treePoset_destroys (M := M) hκ ho).cofinally_right
-      (A := limitMix U.T (niceSilver M)) α hα
+      (A := limitMix U.T (silverSpec M)) α hα
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ h hβ K hK
       (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK)⟩
   obtain ⟨N, hN, h⟩ := exists_withoutTree_of_power power _ (hv.cell_withoutTree true hc

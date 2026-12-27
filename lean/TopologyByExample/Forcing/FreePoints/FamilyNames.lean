@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
-public import TopologyByExample.Forcing.PartitionPromise.Iterand
+public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
 import TopologyByExample.Forcing.LaverHitting.Names
+public import TopologyByExample.Forcing.PartitionPromise.Iterand
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.SymmetricSystems.Operations
 
@@ -29,7 +29,9 @@ universe u
 
 namespace TopologyByExample.Forcing.PartitionPromise
 
-open TransitiveModel TreePoset PartitionForcing.Different
+open TransitiveModel TreePoset
+open Iterand (powN checkN mem_powN powN_mem mem_pairN mem_checkN checkN_mem isName_powN
+  isName_checkN niceN niceN_mem exists_niceN)
 open PartitionForcing hiding Small
 open SymmetricSystems (aleph1_mem_hered card_hered)
 

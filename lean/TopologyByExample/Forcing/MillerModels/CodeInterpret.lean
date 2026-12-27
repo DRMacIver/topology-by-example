@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MillerModels.CodeReading
 public import TopologyByExample.Forcing.PPoint.LimitColour
+import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Interpretations of names for the forcing which codes a set

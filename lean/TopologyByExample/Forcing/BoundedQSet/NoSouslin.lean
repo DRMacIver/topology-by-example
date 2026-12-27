@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.BoundedQSet.Tree
-public import TopologyByExample.Forcing.ProperIteration.SameStage
+public import TopologyByExample.Forcing.Iteration.Iterand.Mix
 
 /-!
 # Destroying Souslin trees one at a time
@@ -201,25 +201,15 @@ noncomputable def withTrees (R : CSIterSpec M (aleph2In M.carrier)) :
 theorem supplies_withTrees {R : CSIterSpec M (aleph2In M.carrier)}
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : ProperIteration.Supplies (treeSpec M hk hb) Φ) (h' : ProperIteration.Supplies R Φ) :
-    ProperIteration.Supplies (withTrees hb hk R) Φ := by
-  intro β hβ P ho Q h₁ h₂ h₃ K hK
-  by_cases hs : β ∈ tagged M b
-  · simp only [withTrees, ProperIteration.mix, ite_eq_left hs] at h₁ h₂ h₃
-    exact h β hβ P ho Q h₁ h₂ h₃ K hK
-  · simp only [withTrees, ProperIteration.mix, ite_eq_right hs] at h₁ h₂ h₃
-    exact h' β hβ P ho Q h₁ h₂ h₃ K hK
+    ProperIteration.Supplies (withTrees hb hk R) Φ :=
+  ProperIteration.supplies_mix _ h h'
 
 /-- The trees together with another iteration can be used at the stages without a task. -/
 theorem IsBackdrop.withTrees {R : CSIterSpec M (aleph2In M.carrier)} (hR : IsBackdrop R) :
     IsBackdrop (withTrees hb hk R) where
   pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) hR.pic
   bounding := supplies_withTrees hb hk (supplies_tree_givesBounding M hk hb) hR.bounding
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [BoundedQSet.withTrees, ProperIteration.mix, ite_eq_left h]
-      exact treeSpec_small M hk hb γ P hcc hs
-    · simp only [BoundedQSet.withTrees, ProperIteration.mix, ite_eq_right h]
-      exact hR.small γ P hcc hs
+  small := .mix _ (treeSpec_small M hk hb) hR.small
 
 /-- An iteration uses the decoded trees if it agrees with the iteration of these trees at the stages
 where the bookkeeping gives a set with the element `{∅}`. -/
@@ -227,11 +217,7 @@ theorem usesTrees_of_sameStage {S : CSIterSpec M (aleph2In M.carrier)}
     (h : ∀ β ∈ aleph2In M.carrier, ∀ c, ZFSet.pair β c ∈ b → tag ∈ c →
       SameStage S (treeSpec M hk hb) β) : UsesTrees hb hk S := by
   intro β hβ c hc h0 K hK
-  have h := h β hβ c hc h0
-  exact (treeData M hk).eval_eq hb (trans aleph2In_mem hβ) _ rfl _
-    ((csIterStageQ_QP _ hβ).trans (congrFun₂ h.qp _ _))
-    ((csIterStageQ_Qle _ hβ).trans (congrFun₂ h.qle _ _))
-    ((csIterStageQ_Qone _ hβ).trans (congrFun₂ h.qone _ _)) hK
+  exact (treeData M hk).eval_of_sameStage hb (h β hβ c hc h0) hβ hK
 
 /-- An iteration with any iterands at the stages with a task, and with trees, uses the trees at the
 tagged stages. -/

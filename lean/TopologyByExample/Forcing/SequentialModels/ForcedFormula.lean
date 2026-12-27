@@ -27,6 +27,7 @@ universe u
 namespace TopologyByExample.Forcing.NamedOrder
 
 open TransitiveModel CanjarIteration TreePoset
+open Iterand (checkN mem_checkN checkN_mem)
 
 /-- The set `c` is the canonical name of `x`, for the formula below. The function `f` assigns to
 each element of the transitive set `d` its canonical name. -/

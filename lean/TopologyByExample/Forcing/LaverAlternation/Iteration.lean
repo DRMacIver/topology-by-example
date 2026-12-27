@@ -78,7 +78,7 @@ theorem isLocalizing_laver : F.IsLocalizing (laverIterSpec M) where
   localizes β hβ P ho Q h₁ h₂ h₃ K hK H hH :=
     ((supplies_laver_hasLaverProperty β hβ P ho Q h₁ h₂ h₃ K hK H hH).of_subset
       (subset_genericExtension P hK.one_mem)).localizesIn _ _
-  small _ _ hcc hs _ hτ := small_niceName hcc hs hτ
+  small _ _ hcc hs _ hτ := Iterand.small_niceName hcc hs hτ
 
 /-- Souslin trees and Laver forcing can be used at the stages without a task. -/
 theorem isLocalizing_laverTrees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SequentialModels.NamedOrder
 public import TopologyByExample.Forcing.SequentialModels.Transport
+import TopologyByExample.Forcing.TreePoset.Nodes
 
 /-!
 # The order on pairs of ordinals which describes a poset
@@ -26,7 +27,8 @@ universe u
 
 namespace TopologyByExample.Forcing.NamedOrder
 
-open TransitiveModel ProperIteration PartitionForcing TreePoset
+open TransitiveModel ProperIteration PartitionForcing
+open TreePoset (zfNat_mem)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 

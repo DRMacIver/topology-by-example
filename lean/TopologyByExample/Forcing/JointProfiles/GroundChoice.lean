@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.Examples.SigmaCentredPart1
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
 # Ground models with a definable choice

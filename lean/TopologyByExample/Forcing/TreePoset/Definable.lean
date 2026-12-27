@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Uniform
 public import TopologyByExample.Forcing.TreePoset.Poset
 
 /-!
@@ -24,95 +25,6 @@ universe u
 namespace TopologyByExample.Forcing.TreePoset
 
 open TransitiveModel
-
-/-- A predicate defined by one formula in all transitive models. -/
-@[expose]
-def Uniform (P : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop) : Prop :=
-  ∃ φ : ZFFormula, ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (ρ : ℕ → ZFSet.{u}),
-    (∀ i, ρ i ∈ V) → (Realize V φ ρ ↔ P V ρ)
-
-namespace Uniform
-
-variable {P Q : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop}
-
-/-- A predicate equivalent to a uniform one on tuples of the model is uniform. -/
-theorem of_iff (hP : Uniform P)
-    (h : ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (ρ : ℕ → ZFSet.{u}), (∀ i, ρ i ∈ V) →
-      (P V ρ ↔ Q V ρ)) : Uniform Q :=
-  hP.imp fun _ hφ V _ ρ hρ ↦ (hφ V ρ hρ).trans (h V ρ hρ)
-
-/-- Bounded predicates are uniform. -/
-theorem bounded {R : (ℕ → ZFSet.{u}) → Prop} (hR : PureDelta0 R) : Uniform fun _ _ ρ ↦ R ρ := by
-  obtain ⟨φ, -, hφ⟩ := hR
-  exact ⟨φ, fun V _ ρ hρ ↦ hφ V trans ρ hρ⟩
-
-/-- Uniform predicates are closed under conjunction. -/
-theorem and (hP : Uniform P) (hQ : Uniform Q) : Uniform fun V _ ρ ↦ P V ρ ∧ Q V ρ := by
-  obtain ⟨φ, hφ⟩ := hP
-  obtain ⟨ψ, hψ⟩ := hQ
-  exact ⟨.and φ ψ, fun V _ ρ hρ ↦ and_congr (hφ V ρ hρ) (hψ V ρ hρ)⟩
-
-/-- Uniform predicates are closed under negation. -/
-theorem not (hP : Uniform P) : Uniform fun V _ ρ ↦ ¬ P V ρ := by
-  obtain ⟨φ, hφ⟩ := hP
-  exact ⟨.not φ, fun V _ ρ hρ ↦ not_congr (hφ V ρ hρ)⟩
-
-/-- Uniform predicates are closed under disjunction. -/
-theorem or (hP : Uniform P) (hQ : Uniform Q) : Uniform fun V _ ρ ↦ P V ρ ∨ Q V ρ :=
-  (hP.not.and hQ.not).not.of_iff fun _ _ _ _ ↦ by rw [not_and_or, not_not, not_not]
-
-/-- Uniform predicates are closed under equivalence. -/
-theorem iff (hP : Uniform P) (hQ : Uniform Q) : Uniform fun V _ ρ ↦ (P V ρ ↔ Q V ρ) :=
-  ((hP.and hQ).or (hP.not.and hQ.not)).of_iff fun _ _ _ _ ↦ iff_iff_and_or_not_and_not.symm
-
-/-- Uniform predicates are closed under quantification over the model. -/
-theorem ex (hP : Uniform P) : Uniform fun V _ ρ ↦ ∃ x ∈ V, P V (envCons x ρ) := by
-  obtain ⟨φ, hφ⟩ := hP
-  refine ⟨.ex φ, fun V _ ρ hρ ↦ exists_congr fun x ↦ and_congr_right fun hx ↦ hφ V _ ?_⟩
-  rintro (_ | i)
-  exacts [hx, hρ i]
-
-/-- Uniform predicates are closed under renaming of variables. -/
-theorem reindex (hP : Uniform P) (σ : ℕ → ℕ) : Uniform fun V _ ρ ↦ P V (ρ ∘ σ) := by
-  obtain ⟨φ, hφ⟩ := hP
-  refine ⟨φ.reindex σ, fun V _ ρ hρ ↦ ?_⟩
-  rw [realize_reindex]
-  exact hφ V _ fun i ↦ hρ (σ i)
-
-/-- A set is uniformly definable if membership in it is. -/
-theorem eq_value {F : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], ZFSet.{u}}
-    (hm : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], F V ∈ V)
-    (h : Uniform fun V _ ρ ↦ ρ 0 ∈ F V) : Uniform fun V _ ρ ↦ ρ 0 = F V := by
-  refine ((bounded (PureDelta0.mem 0 1)).iff h).not.ex.not.of_iff fun V _ ρ hρ ↦ ?_
-  push Not
-  constructor
-  · intro h
-    exact ZFSet.ext fun x ↦ ⟨fun hx ↦ (h x (trans (hρ 0) hx)).mp hx,
-      fun hx ↦ (h x (trans (hm V) hx)).mpr hx⟩
-  · intro h x _
-    change x ∈ ρ 0 ↔ x ∈ F V
-    rw [h]
-
-/-- Substitution of a uniformly definable set for the first variable. -/
-theorem subst {F : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], ZFSet.{u}}
-    (hm : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], F V ∈ V)
-    (hF : Uniform fun V _ ρ ↦ ρ 0 = F V) (hP : Uniform P) :
-    Uniform fun V _ ρ ↦ P V (envCons (F V) ρ) :=
-  (hF.and hP).ex.of_iff fun V _ _ _ ↦
-    ⟨fun ⟨_, _, h, hp⟩ ↦ (show _ = F V from h) ▸ hp, fun h ↦ ⟨F V, hm V, rfl, h⟩⟩
-
-end Uniform
-
-/-- The first uncountable cardinal of the model is uniformly definable. -/
-theorem uniform_aleph1 : Uniform.{u} fun V _ ρ ↦ ρ 0 = aleph1In V := by
-  have h : Uniform.{u} fun V _ ρ ↦ ρ 0 = ZFSet.omega → ρ 1 = aleph1In V := by
-    refine ⟨.not (.and (ZFFormula.isOmega 0) (.not (ZFFormula.isCardSuccF 0 1))),
-      fun V _ ρ hρ ↦ ?_⟩
-    rw [realize_not, realize_and, realize_not, realize_isOmega_iff trans (hρ 0), not_and_not_right]
-    exact forall_congr' fun h ↦ realize_isCardSuccF_omega h (hρ 1)
-  have hw : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ZFSet.omega := .bounded (PureDelta0.isOmega 0)
-  refine (hw.and h).ex.of_iff fun V _ ρ _ ↦ ⟨fun ⟨_, _, h₁, h₂⟩ ↦ h₂ h₁, fun h ↦ ?_⟩
-  exact ⟨ZFSet.omega, omega_mem, rfl, fun _ ↦ h⟩
 
 /-- Being a binary Souslin tree is uniformly definable. -/
 theorem uniform_tree : Uniform.{u} fun V _ ρ ↦ IsBinarySouslinTreeIn V (ρ 0) := by

@@ -49,16 +49,7 @@ theorem cofinally_mix (hI : I ∈ M.carrier)
   cases sh with
   | false => exact mix_of_notMem hI h hβ hn hK
   | true =>
-    refine h β hβ _ rfl _ ?_ ?_ ?_ K hK
-    · exact (csIterStageQ_QP _ hβ).trans (by
-        simp only [ite_true, withTrees, mix, ite_eq_right hn, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qle _ hβ).trans (by
-        simp only [ite_true, withTrees, mix, ite_eq_right hn, ite_eq_right ht]
-        rfl)
-    · exact (csIterStageQ_Qone _ hβ).trans (by
-        simp only [ite_true, withTrees, mix, ite_eq_right hn, ite_eq_right ht]
-        rfl)
+    exact SameStage.stage (.trans (.mix_right hI hn) (.mix_right (tagged_mem hb) ht)) h hβ hK
 
 include hf hs in
 /-- A specialisation to iterations using every task. -/

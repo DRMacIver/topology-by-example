@@ -33,7 +33,7 @@ open PartitionForcing hiding stagePoset
 
 /-- The coding forcings for all towers, as posets given by a formula. -/
 abbrev towerData {M : Set ZFSet.{u}} [TransitiveModel M] {e : ZFSet.{u}} (he : e ∈ M) :
-    Described M :=
+    Iterand.Described M :=
   lineData he (empty_mem M)
 
 variable (M : CTM.{u}) {e b : ZFSet.{u}} (he : e ∈ M.carrier) (hb : b ∈ M.carrier)

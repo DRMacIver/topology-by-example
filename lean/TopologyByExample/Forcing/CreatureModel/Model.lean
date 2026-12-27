@@ -47,7 +47,7 @@ theorem isPartner_miller : F.IsPartner (millerIterSpec M) where
       (subset_genericExtension P hK.one_mem)).localizesIn _ _
   rows := fun _ _ _ ↦ supplies_miller.mono fun _ _ h ↦ h ▸
     RowHitting.RowPreservingFor.on (RowHitting.rowPreserving_miller _)
-  small := fun _ _ hcc hs _ hτ ↦ small_niceName hcc hs hτ
+  small := fun _ _ hcc hs _ hτ ↦ Iterand.small_niceName hcc hs hτ
 
 /-- Souslin trees can be used together with an iteration at the stages without a task. -/
 theorem _root_.TopologyByExample.Forcing.isLocalizing_withTrees {F : SplittingPoset M}
@@ -58,12 +58,7 @@ theorem _root_.TopologyByExample.Forcing.isLocalizing_withTrees {F : SplittingPo
   localizes := supplies_withTrees hb hk (fun β hβ P ho Q h₁ h₂ h₃ K hK H hH ↦
     localizesIn_of_slalom (V := (M.extend P hK).carrier) (subset_genericExtension P hK.one_mem)
       (supplies_tree_slalom M hk hb β hβ P ho Q h₁ h₂ h₃ K hK H hH) _ _) hA.localizes
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [withTrees, mix, ite_eq_left h]
-      exact treeSpec_small M hk hb γ P hcc hs
-    · simp only [withTrees, mix, ite_eq_right h]
-      exact hA.small γ P hcc hs
+  small := .mix _ (treeSpec_small M hk hb) hA.small
 
 /-- Souslin trees can be used together with a partner of the splitting posets. -/
 theorem _root_.TopologyByExample.Forcing.isPartner_withTrees {F : SplittingPoset M}

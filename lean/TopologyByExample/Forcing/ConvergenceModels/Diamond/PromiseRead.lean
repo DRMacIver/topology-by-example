@@ -31,8 +31,8 @@ universe u
 namespace TopologyByExample.Forcing.TraceIteration
 
 open TransitiveModel DiamondModels PartitionPromise ProperIteration Runs PPointLimit
+open Iterand (mem_powN mem_pairN checkN_mem)
 open LaverHitting.Successor (stage)
-open TreePoset (powN powN_mem mem_powN mem_pairN checkN_mem)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Sh n π κ : ZFSet.{u}}
 

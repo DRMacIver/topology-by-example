@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.MillerModels.SouslinHitting
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.Laver.Model
 import TopologyByExample.Forcing.Laver.Splitting
 import TopologyByExample.Forcing.MillerModels.Grouping
 import TopologyByExample.Forcing.RandomExtension.Borel

@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionForcing.Names
-public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Realised
+public import TopologyByExample.Forcing.Iteration.Iterand.Names
 import TopologyByExample.Forcing.PartitionQSet.Codes
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
+public import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # An uncountable `Q`-set and a partition with `𝔡 = non(ℳ) = ℵ₁`

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HitSystems.Rows
 public import TopologyByExample.Forcing.HittingRows.Models
-import TopologyByExample.Forcing.HitSystems.StemKeeps
+import TopologyByExample.Forcing.HitSystems.NoTreeHechlerRows
 import TopologyByExample.Forcing.HittingRows.Iteration
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
@@ -34,14 +34,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel ProperIteration ProperPreservation UniverseProfile SubOstaszewski
 open PartitionForcing PartitionForcing.Different
-
-/-- The Hechler iterands keep systems which are hit by single points. -/
-theorem SubOstaszewski.supplies_hechler_keepsHit {M : CTM.{u}} {κ : ZFSet.{u}}
-    (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
-    Supplies (hechlerSpec M hκ ho) (KeepsHit 1) :=
-  (hechlerBounded M _ _).supplies hκ ho fun N hN T hT hd hf H hH ↦ by
-    obtain ⟨e, he, hc⟩ := exists_isCopy_hechler (pairCode_mem M) (isInjection_pairCode M) hN
-    exact isHitIn_hechler he hc (hasCCC_hechler _ _ hN) hT hd hf hH
 
 /-- **The Hechler model with a Souslin tree and a countably compact dense system.** The model has
 `𝔰 = ℵ₁` and larger `𝔟`, `cov(ℳ)`, `non(ℳ)`, a Souslin tree and no uncountable `Q`-sets. It has

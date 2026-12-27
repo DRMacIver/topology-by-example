@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 public import TopologyByExample.Forcing.PartitionForcing.NewPoint
 public import TopologyByExample.Forcing.PartitionForcing.Spec
 public import TopologyByExample.Forcing.ProperIteration.Stages
+import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
@@ -285,7 +286,8 @@ theorem iter_avoiding (hCH : CHIn M.carrier)
       α ⊆ β ∧ ZFSet.pair β x ∈ b) (hG : IsGeneric (iter M hb) G) :
     Avoiding (M.extend _ hG).carrier :=
   avoiding_of_stages hb (spec_proper M hb) (iter_cc M hb hCH)
-    (small_conditions _ (iter_cc M hb hCH) (fun _ _ _ ↦ rfl) _ (ZFSet.mem_insert _ _))
+    (Iterand.small_conditions_of_stage _ (iter_cc M hb hCH)
+      (fun _ _ hc hs ↦ Iterand.small_niceName hc hs) _ (ZFSet.mem_insert _ _))
     (fun _ hβ _ _ hK ↦ stage_eval M hb hβ hK) hbf hbs hG
 
 end TopologyByExample.Forcing.PartitionForcing

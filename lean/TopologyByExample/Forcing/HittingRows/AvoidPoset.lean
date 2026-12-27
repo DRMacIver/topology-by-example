@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Formula
-public import TopologyByExample.Forcing.HechlerQSet.Poset
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Definability.Tail
+public import TopologyByExample.Forcing.HechlerQSet.Poset
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 
 /-!
 # The avoiding posets with conditions which are sets of the ground model
@@ -30,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.AvoidCoding
 
-open TransitiveModel Hechler Avoid BoundedQSet
+open TransitiveModel Hechler Avoid
 
 variable {x y s t c g W B : ZFSet.{u}}
 
@@ -140,7 +141,7 @@ theorem par_mem {N : Set ZFSet.{u}} [TransitiveModel N] (hW : W ∈ N) (hB : B �
 
 /-- The condition `x` is below `y`. -/
 def Below (N : Set ZFSet.{u}) (W B c g x y : ZFSet.{u}) : Prop :=
-  AvoidOn N (assign (par W B) c g x y)
+  AvoidOn N (Iterand.assign (par W B) c g x y)
 
 end Formula
 
@@ -199,10 +200,10 @@ theorem below_iff (hx : x ∈ N) (hy : y ∈ N) : Below N W B c g x y ↔
 /-- The order is definable in the model. -/
 theorem definable_below (hW : W ∈ N) (hB : B ∈ N) (hc : c ∈ N) (hg : g ∈ N) :
     Definable2 N (Below N W B c g) := by
-  refine (pure_avoidOn.toDefinablePred.spec_tail 2
-    (ν := fun i ↦ assign (par W B) c g ∅ ∅ (i + 2)) fun i ↦ ?_).of_iff fun ρ _ ↦
+  refine (DefinablePred.spec_tail pure_avoidOn.toDefinablePred 2
+    (ν := fun i ↦ Iterand.assign (par W B) c g ∅ ∅ (i + 2)) fun i ↦ ?_).of_iff fun ρ _ ↦
       iff_of_eq (congrArg (AvoidOn N) (funext fun i ↦ ?_))
-  · unfold assign
+  · unfold Iterand.assign
     split
     all_goals first | exact par_mem hW hB _ | exact hc | exact hg | exact empty_mem N
   · rcases i with _ | _ | i
@@ -374,7 +375,7 @@ theorem exists_isCopy : ∃ e ∈ N, IsCopy (small N B (rel W c g)) (poset hW hB
 
 /-- The avoiding posets, as posets given by a formula with parameters of the ground model. -/
 def avoidData {M : Set ZFSet.{u}} [TransitiveModel M] {B : ZFSet.{u}} (hB : B ∈ M) :
-    Described M where
+    Iterand.Described M where
   form := AvoidOn
   par := par (aleph1In M) B
   X := cells

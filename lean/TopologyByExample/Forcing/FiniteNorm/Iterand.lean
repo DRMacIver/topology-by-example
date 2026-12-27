@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.BoundedQSet.Formula
 public import TopologyByExample.Forcing.CreatureModel.Interface
 public import TopologyByExample.Forcing.CreatureQSet.Class
+public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.PartitionForcing.Table
 
@@ -62,13 +62,12 @@ structure UnsplitIteration (M : CTM.{u}) (𝒲 : WidthClass M.carrier) (𝓑 : (
   /-- The iteration. -/
   T : CSIterSpec M (aleph2In M.carrier)
   supplies : Supplies T (IsUnsplitIterand 𝒲 𝓑)
-  small : ∀ γ, ∀ P : ForcingPoset M.carrier, HasAleph2CC M.carrier P →
-    P.P ⊆ PartitionForcing.Small M.carrier →
-      T.stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier
+  small : Iterand.HasSmallNames T
 
 /-- A poset given by one formula in all larger models can be iterated. -/
 noncomputable def UnsplitIteration.ofDescribed {M : CTM.{u}} {𝒲 : WidthClass M.carrier}
-    {𝓑 : (ℕ → ℕ) → Prop} (E : Described M.carrier) (hs : E.X ⊆ PartitionForcing.Small M.carrier)
+    {𝓑 : (ℕ → ℕ) → Prop} (E : Iterand.Described M.carrier)
+    (hs : E.X ⊆ PartitionForcing.Small M.carrier)
     (hi : HasInjectionIn M.carrier E.X (aleph1In M.carrier))
     (h : ∀ (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) {d g : ZFSet.{u}} (hd : d ∈ N.carrier)
       (hg : g ∈ N.carrier), IsUnsplitIterand 𝒲 𝓑 N (E.poset N.carrier hN hd hg)) :

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ColumnModels.RandomContinuumRows
 public import TopologyByExample.Forcing.PartitionForcing.Different.Model
+import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.ConvergenceRows.PartitionCoding
 import TopologyByExample.Forcing.RandomExtension.Splitting
 import TopologyByExample.Forcing.SouslinExtension.Models

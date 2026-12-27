@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Internal.BoundedClosure
 public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 public import TopologyByExample.Forcing.ProperIteration.Stages
+import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
 # Families of reals at the stages of a countable support iteration

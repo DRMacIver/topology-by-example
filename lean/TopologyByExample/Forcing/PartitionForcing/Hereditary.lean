@@ -5,19 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.LaverModel
-public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Submodels.HTheta
+import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.Iteration.Listing
-import TopologyByExample.Forcing.Iteration.SequenceIterands
 
 /-!
 # Sets hereditarily of size at most `ℵ₁`
 
 Under the generalised continuum hypothesis there are only `ℵ₂` sets hereditarily of size at most
-`ℵ₁`, and a function on `ω₂` takes each of them as value arbitrarily late. Conditions in
-countable support iterations whose iterands consist of sets of finite sequences are such sets.
+`ℵ₁`, and a function on `ω₂` takes each of them as value arbitrarily late.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -217,89 +216,5 @@ theorem small_check {x : ZFSet.{u}} (hx : x ∈ Small V) : check ∅ x ∈ Small
 /-- The set of natural numbers is small. -/
 theorem omega_small : ZFSet.omega.{u} ∈ Small V :=
   omega_mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In omega_mem_aleph2
-
-/-- Names for sets of finite sequences over a small poset are small. -/
-theorem small_niceName {P : ForcingPoset V} (hcc : HasAleph2CC V P) (hs : P.P ⊆ Small V)
-    {τ : ZFSet.{u}} (hτ : τ ∈ laverNiceB V P.P P.le) : τ ∈ Small V := by
-  have hP := P.P_mem
-  obtain ⟨hτV, hτs, hanti⟩ := (mem_laverNiceB hP).mp hτ
-  have h1 := aleph1In_mem (M := V)
-  have hC := finSeqsCkImg_mem V
-  have hpow := powersetIn_mem hP
-  have hsub : ZFSet.omega ⊆ aleph1In V := omega_subset_alephNatIn 1
-  have hCc : IsCountableIn V (finSeqsCkImg V) :=
-    isCountableIn_of_hasSurjectionIn hC (finSeqs_mem_of_mem omega_mem)
-      ⟨finSeqsCkMap V, finSeqsCkMap_mem V, finSeqsCkMap_isFunc V, fun c hc ↦
-        let ⟨s, hs, hcs⟩ := mem_finSeqsCkImg.mp hc
-        ⟨s, hs, pair_mem_finSeqsCkMap.mpr ⟨hs, hcs⟩⟩⟩ isCountableIn_finSeqs_omega
-  have hC1 : HasInjectionIn V (finSeqsCkImg V) (aleph1In V) :=
-    hasInjectionIn_trans hC omega_mem h1 hCc (hasInjectionIn_of_subset omega_mem hsub)
-  obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable
-    (P := fun c A ↦ ∀ q ∈ P.P, q ∈ A ↔ ZFSet.pair c q ∈ τ) hC hpow (by zfdef) (fun c hc ↦ by
-      have hcV := trans hC hc
-      exact ⟨ZFSet.sep (fun q ↦ ZFSet.pair c q ∈ τ) P.P, (mem_powersetIn hP).mpr
-        ⟨sep_mem_of_definable (by zfdef) hP, ZFSet.sep_subset⟩,
-        fun q hq ↦ ⟨fun h ↦ (ZFSet.mem_sep.mp h).2, fun h ↦ ZFSet.mem_sep.mpr ⟨hq, h⟩⟩⟩)
-  have hU := sUnion_mem (ran_mem hF)
-  have hU1 : HasInjectionIn V (ZFSet.sUnion (ran F)) (aleph1In V) :=
-    hasInjectionIn_sUnion_of_indexed_card h1 isCardinalIn_aleph1In hsub hC hC1 hF
-      (isFunction_of_isFunc hFf) (dom_eq_of_isFunc hFf) fun c hc ↦ by
-        obtain ⟨hA, hAP⟩ := (mem_powersetIn hP).mp (apply_mem_codomain hFf hc)
-        refine hcc _ hA ⟨hAP, fun p hp q hq hne ↦ ?_⟩
-        exact hanti c hc p (hAP hp) q (hAP hq) ((hFs c hc p (hAP hp)).mp hp)
-          ((hFs c hc q (hAP hq)).mp hq) hne
-  have hprod := prod_mem hC hU
-  refine small_of_subset hτV (fun z hz ↦ ?_) (hasInjectionIn_trans hτV hprod h1
-    (hasInjectionIn_of_subset hτV fun z hz ↦ ?_) (hasInjectionIn_trans hprod (prod_mem h1 h1) h1
-      (hasInjectionIn_prod_map hC hU h1 h1 hC1 hU1)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In hsub)))
-  · obtain ⟨c, hc, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hτs hz)
-    obtain ⟨s, hs', rfl⟩ := mem_finSeqsCkImg.mp hc
-    have hf : finSeqs ZFSet.omega.{u} ∈ Small V := finSeqs_mem_heredCardLtIn aleph2In_mem
-      aleph2_regular omega_mem_aleph2 omega_small
-    exact small_pair (small_check (small_trans hf hs')) (hs hq)
-  · obtain ⟨c, hc, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hτs hz)
-    refine ZFSet.pair_mem_prod.mpr ⟨hc, ZFSet.mem_sUnion.mpr ⟨apply F c, mem_ran.mpr ⟨c,
-      pair_apply_mem (isFunction_of_isFunc hFf) ((dom_eq_of_isFunc hFf).symm ▸ hc)⟩, ?_⟩⟩
-    exact (hFs c hc q hq).mpr hz
-
-/-- The conditions of an iteration are small. -/
-theorem small_conditions {M : CTM.{u}} (S : CSIterSpec M (aleph2In M.carrier))
-    (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
-    (hB : ∀ γ P le, S.stageB γ P le = laverNiceB M.carrier P le) :
-    ∀ α (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)),
-      (csIterPoset M S hα).P ⊆ Small M.carrier := by
-  intro α
-  induction α using ZFSet.inductionOn with
-  | h α ih =>
-    intro hα p hp
-    obtain ⟨hpM, hpf, hd, hc, hv⟩ := (mem_csIterP S hα).mp hp
-    have h2 := aleph2In_mem (M := M.carrier)
-    have h1 := aleph1In_mem (M := M.carrier)
-    refine small_of_subset hpM (fun z hz ↦ ?_) (hasInjectionIn_trans hpM (dom_mem hpM) h1 ?_
-      (hasInjectionIn_trans (dom_mem hpM) omega_mem h1 hc
-        (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1))))
-    · obtain ⟨β, y, rfl⟩ := hpf.1 z hz
-      have hβd := mem_dom.mpr ⟨y, hz⟩
-      have hβα := hd hβd
-      have hβ := csIter_subset_kappa S hα hβα
-      have h := (hv β hβα hβd).1
-      rw [apply_eq_of_mem hpf hz, csIterStageQ_B, hB] at h
-      exact small_pair (ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In hβ)
-        (small_niceName (P := csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ))
-          (csIter_stage_hasAleph2CC S hcc _) (ih β hβα _) h)
-    · obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable
-        (P := fun z β ↦ ∃ y ∈ M.carrier, z = ZFSet.pair β y) hpM (dom_mem hpM) (by zfdef)
-        (fun z hz ↦ by
-          obtain ⟨β, y, rfl⟩ := hpf.1 z hz
-          exact ⟨β, mem_dom.mpr ⟨y, hz⟩, y, trans (ran_mem hpM) (mem_ran.mpr ⟨β, hz⟩), rfl⟩)
-      refine ⟨F, hF, hFf, fun z hz z' hz' c hc h h' ↦ ?_⟩
-      have hn := isFunction_of_isFunc hFf
-      obtain ⟨y, -, hy⟩ := hFs z hz
-      obtain ⟨y', -, hy'⟩ := hFs z' hz'
-      rw [apply_eq_of_mem hn h] at hy
-      rw [apply_eq_of_mem hn h'] at hy'
-      subst hy hy'
-      rw [hpf.2 _ _ _ hz hz']
 
 end TopologyByExample.Forcing.PartitionForcing

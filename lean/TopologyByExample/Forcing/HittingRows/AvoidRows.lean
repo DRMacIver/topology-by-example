@@ -180,9 +180,8 @@ theorem supplies_avoid_preservesSouslin : Supplies (avoidSpec hB hb) PreservesSo
     preservesSouslin_of_isSigmaCentredIn (isSigmaCentredIn_poset (hN aleph1In_mem) (hN hB) hc hg)
 
 /-- The names of the conditions are small. -/
-theorem avoidSpec_small (γ : ZFSet.{u}) (P : ForcingPoset M.carrier)
-    (hcc : HasAleph2CC M.carrier P) (hs : P.P ⊆ PartitionForcing.Small M.carrier) :
-    (avoidSpec hB hb).stageB γ P.P P.le ⊆ PartitionForcing.Small M.carrier := by
+theorem avoidSpec_small : Iterand.HasSmallNames (avoidSpec hB hb) := by
+  intro γ P hcc hs
   have h : cells.{u} ∈ PartitionForcing.Small M.carrier :=
     cells_small aleph2In_mem aleph2_regular omega_mem_aleph2
   exact (avoidData hB).names_small hcc hs (fun _ hz ↦ small_trans h hz)

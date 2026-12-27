@@ -52,7 +52,7 @@ variable (D : CodingGround M)
 theorem companion_miller : D.Companion (millerIterSpec M) where
   pic := supplies_miller.mono fun _ _ h ↦ h ▸ isPicIn_miller
   steps := supplies_miller.mono fun N _ h ↦ h ▸ steps_miller D.ground D.merges N
-  small := fun _ _ hcc hs _ hτ ↦ small_niceName hcc hs hτ
+  small := fun _ _ hcc hs _ hτ ↦ Iterand.small_niceName hcc hs hτ
 
 /-- Souslin trees can be used together with a companion of the coding posets. -/
 theorem companion_withTrees {D : CodingGround M} (hb : b ∈ M.carrier) (hk : k ∈ M.carrier)
@@ -60,12 +60,7 @@ theorem companion_withTrees {D : CodingGround M} (hb : b ∈ M.carrier) (hk : k 
     D.Companion (withTrees hb hk A) where
   pic := supplies_withTrees hb hk (supplies_tree_isPicIn M hk hb) hA.pic
   steps := supplies_withTrees hb hk (supplies_tree_steps D.ground hk hb) hA.steps
-  small γ P hcc hs := by
-    by_cases h : γ ∈ tagged M b
-    · simp only [withTrees, mix, ite_eq_left h]
-      exact treeSpec_small M hk hb γ P hcc hs
-    · simp only [withTrees, mix, ite_eq_right h]
-      exact hA.small γ P hcc hs
+  small := .mix _ (treeSpec_small M hk hb) hA.small
 
 /-- Souslin trees and Miller forcing can be used together with coding posets. -/
 theorem companion_trees (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
