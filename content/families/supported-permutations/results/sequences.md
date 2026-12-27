@@ -20,9 +20,10 @@ The following conditions on $G$ are equivalent.
 *Countable supports imply the topological conditions.* Take the
 pointwise embedding into the product of copies of the discrete
 set $I$, with base point the identity map. The support condition
-puts its image in the $\Sigma$-product. By the [coordinate
-strategy](../../../theorems/sigma-products-first-countable-w-space.md)
-any such embedding yields the $W$ property. Playing replies from
+puts its image in the $\Sigma$-product. First countable spaces are
+[$W$-spaces](../../../theorems/first-countable-implies-w-space.md), so
+any such embedding yields the $W$ property by the
+[theorem on $\Sigma$-products](../../../theorems/sigma-products-w-spaces.md). Playing replies from
 a set accumulating at the target gives a sequence from it
 converging to the target. Hence the space is Fréchet–Urysohn,
 and therefore sequential. Sequential spaces have countable

@@ -28,4 +28,4 @@ admission rule.
 The proof of [Lindelöfness](../../families/ranked-support-products/values/lindelof.md)
 allows different rank bounds in the two factors. Their product
 has a [rational factor](../../families/ranked-support-products/results/rationals.md)
-and is [meagre in itself](../../families/ranked-support-products/values/baire.md).
+and is [meagre in itself](../../families/ranked-support-products/values/second-category.md).

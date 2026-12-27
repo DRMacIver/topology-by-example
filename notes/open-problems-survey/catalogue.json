@@ -3497,8 +3497,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, Problem 14, p. 112; Ch. 13, Question 1, p. 130",
-      "axioms_or_forcing_note": "ZFC (see status_notes regarding Boaz Tsaban's September 2026 preprint)",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) proved under d = aleph_1 (hence CH) that there is a zero-dimensional ultraparacompact hereditarily Lindelof non-D space; the open question is whether it is consistent with ZFC (forcing d > aleph_1) that every regular Lindelof space is a D-space. Boaz Tsaban released a preprint in September 2026 claiming a resolution of the Lindelof D-space problem; as of late 2026, community verification and peer review are still ongoing, and closely related D-space variants (paracompact, subparacompact, metacompact, hereditary Lindelof) remain of major interest. Re-rated on 2026-12-14 from difficulty unknown to D5 (tier unchanged): the direction still open is van Douwen's D-space problem or a variant of it, while the half already paid was the CH direction.",
+      "axioms_or_forcing_note": "ZFC (refuted).",
+      "status_notes": "Refuted in ZFC. The space of ranked supports is Lindelöf and not a D-space. Tsaban's preprint arXiv:2609.08039 gave a counterexample from CH in version 3 and a ZFC solution in version 4 (15 December 2026).",
       "rank": 12,
       "id": "TBE-OP-0012",
       "difficulty": "D5",
@@ -18219,7 +18219,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 14, Problem 4.18, p. 643",
       "axioms_or_forcing_note": "Consistency question; in dimension 1 the long line is a ZFC T5 non-metrizable manifold, while in dimension >= 2 no ZFC example is known (consistent examples exist under CH / diamond).",
-      "status_notes": "Under CH the assertion fails even for a path-connected, hereditarily separable, perfectly normal surface. The counterexample is formalized here using the CH result of Rudin and Zenor as the target. The positive consistency direction asked in the source is reported by Alan Dow and Franklin D. Tall, Hereditarily normal manifolds of dimension > 1 may all be metrizable, arXiv:1607.04756, Theorems 1.1, 1.2, 1.4 and Section 4. That direction has not been formalized here.",
+      "status_notes": "Half solved. Under CH the assertion fails: Rudin and Zenor (Houston J. Math. 2 (1976), 129–134) constructed a perfectly normal nonmetrizable manifold. A path-connected, hereditarily separable, perfectly normal surface is formalised here by a different construction. The positive consistency direction asked in the source is reported by Alan Dow and Franklin D. Tall, Hereditarily normal manifolds of dimension > 1 may all be metrizable, arXiv:1607.04756, Theorems 1.1, 1.2, 1.4 and Section 4. That direction has not been formalized here.",
       "rank": 526,
       "id": "TBE-OP-0526"
     },
@@ -30961,7 +30961,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 28, Problem 5, p. 244",
       "axioms_or_forcing_note": "Consistency with ZFC (with large cardinals) is open",
-      "status_notes": "Open as of 2026. Also discussed in van-mill-reed-1990-open-problems (Ch. 9, p. 174) for Moore spaces; full reflection of point-countable bases to aleph_1 remains open.",
+      "status_notes": "The negative direction is consistent (from square, or a nonreflecting stationary subset of ω₂). The consistency of full reflection of point-countable bases to aleph_1 remains open. Also discussed in van-mill-reed-1990-open-problems (Ch. 9, p. 174) for Moore spaces.",
       "rank": 976,
       "id": "TBE-OP-0976"
     },
@@ -33334,7 +33334,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Question 2.4(1), p. 473",
       "axioms_or_forcing_note": "ZFC existence question; Buzyakova constructed such a space under CH.",
-      "status_notes": "Remains open in ZFC; note that with a regular G_delta-diagonal every feebly compact regular space is compact metrizable (McArthur).",
+      "status_notes": "Half solved. Buzyakova constructed such a space under CH (Gruenhage, Theorem 2.3(2)). A different construction from diamond is formalised here. Existence in ZFC remains open, and the unpaid half is a certified model with no such space. With a regular G_delta-diagonal every feebly compact regular space is compact metrizable (McArthur).",
       "rank": 1060,
       "id": "TBE-OP-1060",
       "difficulty": "D3",
@@ -39744,7 +39744,7 @@
       "logical_type": "Type C (Consistency)",
       "importance_score": 84,
       "tier": "B",
-      "statement_prose": "Is every T_1 omega_1-Lindelof P-space a D-space? Even the consistency of a counterexample is unknown.",
+      "statement_prose": "Is every T_1 omega_1-Lindelof P-space a D-space?",
       "standing_assumptions": [
         "T_1 P-space (every countable intersection of open sets is open)",
         "Lindelof degree at most aleph_1"
@@ -39754,8 +39754,8 @@
       ],
       "source_id": "qagt-v32n1-p1-martinez",
       "locator": "Question 1, p. 2",
-      "axioms_or_forcing_note": "Consistency / ZFC. Every Lindelof P-space is D (in fact Alster), and under GMA + CH every omega_1-Lindelof P-space of size < 2^{omega_1} is D; the general question is open even consistently.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "Consistency / ZFC. Every Lindelof P-space is D (in fact Alster), and under GMA + CH every omega_1-Lindelof P-space of size < 2^{omega_1} is D. Under CH there is a Tychonoff counterexample, of size at least 2^{omega_1}.",
+      "status_notes": "Under CH the sparse space of ranked supports is an omega_1-Lindelof Tychonoff P-space that is not a D-space, so the negative answer is consistent. Whether it is consistent that every T_1 omega_1-Lindelof P-space is a D-space remains open.",
       "rank": 1287,
       "id": "TBE-OP-1287"
     },
@@ -39783,7 +39783,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 59, p. 32",
       "axioms_or_forcing_note": "ZFC vs. independence. Consistent example exists under 2^omega = omega_1 and 2^{omega_1} = omega_2 (Theorem 6.10).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Open in the source. Since resolved here, with a Lean proof in ZFC; see the solutions list.",
       "rank": 1288,
       "id": "TBE-OP-1288"
     },
@@ -43170,7 +43170,7 @@
         "R. Buzyakova"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 474",
+      "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 472",
       "axioms_or_forcing_note": "ZFC question.",
       "status_notes": "Buzyakova proved submetrizability when X^2 has countable extent; weakening e(X^2) <= aleph_0 to e(X) <= aleph_0 remains open.",
       "rank": 1407,
@@ -52001,8 +52001,8 @@
       ],
       "source_id": "qagt-v32n1-p1-martinez",
       "locator": "Remark after Question 1, p. 2",
-      "axioms_or_forcing_note": "Consistency / ZFC. Regular restriction of Martinez's Question 1; neither a ZFC proof nor a consistent counterexample is known.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "Consistency / ZFC. Regular restriction of Martinez's Question 1. CH gives a Tychonoff counterexample; no proof of consistency of the positive statement is known here.",
+      "status_notes": "Under CH the sparse space of ranked supports is an omega_1-Lindelof Tychonoff P-space that is not a D-space, so the negative answer is consistent. Whether it is consistent that every regular T_1 omega_1-Lindelof P-space is a D-space remains open.",
       "rank": 1719,
       "id": "TBE-OP-1719"
     },
@@ -54889,7 +54889,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 16(a), p. 29",
       "axioms_or_forcing_note": "ZFC metrization problem; positive if the cover is point-finite or consists of closed subsets.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 16(a), p. 29).",
+      "status_notes": "Since resolved here, with a Lean proof of its negation; see the solutions list. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 16(a), p. 29).",
       "rank": 1822,
       "id": "TBE-OP-1822"
     },
@@ -55457,9 +55457,9 @@
         "R. Buzyakova"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 474",
-      "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Buzyakova proved X admits a weaker second-countable Hausdorff topology, but submetrizability (a weaker metrizable topology) remains open.",
+      "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 472",
+      "axioms_or_forcing_note": "ZFC (refuted).",
+      "status_notes": "Refuted in ZFC. The closed sample of labelled Cantor patches over Roy's upper lattice is separable, first countable, locally compact and Tychonoff. It has a regular G_delta-diagonal and its square has countable extent, but it is not submetrizable. Buzyakova proved that under these hypotheses X has a weaker second-countable Hausdorff topology, and that a zero-set diagonal does give submetrizability.",
       "rank": 1842,
       "id": "TBE-OP-1842",
       "difficulty": "D3",
@@ -67295,9 +67295,9 @@
         "R. Buzyakova"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 474",
-      "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Natural strengthening of both variants following Buzyakova's Theorem 2.2; remains open.",
+      "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 472",
+      "axioms_or_forcing_note": "ZFC (refuted).",
+      "status_notes": "Refuted in ZFC by the counterexample to TBE-OP-1842, since countable extent of X^2 implies countable extent of X. Gruenhage's text varies one hypothesis of Theorem 2.2 at a time. This entry changes both. The version with a zero-set diagonal and countable extent of X is TBE-OP-1407, which this does not settle.",
       "rank": 2262,
       "id": "TBE-OP-2262"
     },
@@ -78960,7 +78960,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 16(b), p. 29",
       "axioms_or_forcing_note": "ZFC topological-group metrization problem; positive if cover elements are metric or cosmic.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 16(b), p. 29). Formalization corrected on 2026-12-11 (issue #46). The sets selected in the A-space condition are closed in the ambient space.",
+      "status_notes": "Since resolved here, with a Lean proof; see the solutions list. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 16(b), p. 29). Formalization corrected on 2026-12-11 (issue #46). The sets selected in the A-space condition are closed in the ambient space.",
       "rank": 2675,
       "id": "TBE-OP-2675"
     },
@@ -89457,8 +89457,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 15.7, p. 60",
-      "axioms_or_forcing_note": "Conditional on CH; under CH a non-metrizable compact CDH space X exists, so the square hypothesis is essential.",
-      "status_notes": "Open as of 2026. Originally posed conditionally on CH; restated 2026-12-14 as the plain statement, for which a proof from CH earns half credit as a consistency result.",
+      "axioms_or_forcing_note": "The source assumes CH. The counterexample is in ZFC, so it answers both versions.",
+      "status_notes": "Disproved in ZFC. The square of a split Cantor compactum of weight ℵ_1 is countable dense homogeneous. This also answers the source's question, which assumes CH. Without CH, Steprāns and Zhou's theorem that 2^{ω_1} is countable dense homogeneous under MA_{ℵ_1} already gave a consistent counterexample, since 2^{ω_1} is homeomorphic to its square.",
       "rank": 3048,
       "id": "TBE-OP-3048"
     },
@@ -95927,7 +95927,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 58 (group case), p. 32",
       "axioms_or_forcing_note": "ZFC. Intermediate between general spaces and C_p(Y) spaces.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Open in the source. Since resolved here, with a Lean proof in ZFC; see the solutions list.",
       "rank": 3280,
       "id": "TBE-OP-3280"
     },
@@ -118701,8 +118701,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 15, Section 2, p. 254",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. No normal T_1 CDH space failing hereditary normality is known.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "Disproved in ZFC by the cube of a nonmetrizable split Cantor compactum. Under MA_{ℵ_1} the Cantor cube 2^{ω_1}, countable dense homogeneous by a theorem of Steprāns and Zhou, was already a consistent counterexample.",
       "rank": 4091,
       "id": "TBE-OP-4097"
     },
@@ -118730,8 +118730,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 15, Section 2, p. 254",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. No normal T_1 CDH space failing perfect normality is known.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "Disproved in ZFC by the square of a nonmetrizable split Cantor compactum. Under MA_{ℵ_1} the Cantor cube 2^{ω_1}, countable dense homogeneous by a theorem of Steprāns and Zhou, was already a consistent counterexample.",
       "rank": 4092,
       "id": "TBE-OP-4098"
     },

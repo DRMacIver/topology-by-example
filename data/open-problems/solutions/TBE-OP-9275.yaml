@@ -12,3 +12,5 @@ notes: >-
   translations act transitively. Dropping below the support of a label gives a
   contraction, while projection to the current rational label obstructs a connected
   neighbourhood basis.
+  Deklan Webster's space for TBE-OP-9680 is also contractible and homogeneous,
+  and the argument there adapts to show that it is not locally connected.

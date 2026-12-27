@@ -15,6 +15,8 @@ subspace of size at most $\aleph_1$ is metrizable and has a
 point-countable base. Pressing down prevents such a base globally.
 
 This establishes the negative consistency direction of TBE-OP-0976.
+That direction already follows from Proposition 1.5 or 6.3 of the paper,
+since a point-countable base implies meta-Lindelöfness.
 The source asks for the positive consistency direction, which remains
 unsettled here. There is no additional award for the equivalent question.
 

@@ -11,9 +11,10 @@ points: 60
 notes: >-
   The cube of a nonmetrizable split Cantor compactum is compact
   Hausdorff, separable and countable dense homogeneous in ZFC.
-  This answers Fitzpatrick and Zhou, Open Problems in Topology,
-  Chapter 15, Section 2, p. 254, negatively for the implication
-  from normal to hereditarily normal. Use the split compactum of
+  Fitzpatrick and Zhou, Open Problems in Topology, Chapter 15,
+  Section 2, p. 254, say they have no example showing that T4 does
+  not imply T5 for countable dense homogeneous spaces. The cube is
+  one. Use the split compactum of
   Hernández-Gutiérrez, Hrušák and van Mill, Fundamenta Mathematicae
   226 (2014), Section 5, and extend the single-factor argument
   from TBE-OP-0149. A back-and-forth construction using clopen

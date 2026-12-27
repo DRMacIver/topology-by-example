@@ -16,7 +16,7 @@ Every [completely regular](../properties/completely-regular.md)
 ## Proof
 
 A coarser metric topology gives a
-[regular $G_\delta$-diagonal](regular-diagonal-injection.md).
+[regular $G_\delta$-diagonal](submetrizable-implies-regular-gdelta-diagonal.md).
 The space is feebly compact by the
 [locally finite open family criterion](pseudocompact-locally-finite-open.md).
 Apply [McArthur’s theorem](regular-diagonal-compact.md). $\blacksquare$

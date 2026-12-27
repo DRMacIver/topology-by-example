@@ -62,7 +62,7 @@ theorem infinite_of_nontrivial [Nontrivial G] : Infinite G :=
 variable [Finite I] [Finite J]
 
 /-- Independent finite presentations admit a finite aspherical model
-of height at most two. -/
+of height at most two (the height bound is `Diagram.height`). -/
 theorem finite_model :
     ∃ D : Diagram I J, AsphericalSpace D.Point ∧ Nonempty (FundamentalGroup D.Point D.root ≃* G) ∧
       ∀ j, FreeGroup.mk (D.word j) = r j := by

@@ -25,7 +25,7 @@ This is a point-countable basis. In fact a node lies on tails
 from at most one tip, and that tip contributes countably many
 basic sets.
 
-A point-countable basis [gives meta-Lindelöfness](../../../theorems/ladder-system-point-countable.md).
+A point-countable basis [gives meta-Lindelöfness](../../../theorems/point-countable-base-implies-meta-lindelof.md).
 The subspace $Y$ is first countable and locally countable, so
 [meta-Lindelöfness gives a $\sigma$-locally finite basis](../../../theorems/locally-countable-first-countable-meta-lindelof-implies-sigma-locally-finite-base.md).
 It is regular and $T_0$ by the

@@ -1,5 +1,5 @@
 problem_id: TBE-OP-0976
-resolution: consistent
+resolution: literature_resolution
 side: consistent_not
 points: 30
 date: "2026-12-26"
@@ -18,5 +18,12 @@ notes: >-
   of size at most ℵ₁ of the ranked ladder space are metrizable and have
   point-countable bases. Pressing down excludes a point-countable
   basis for the whole space. This proves the negative consistency
-  direction for the catalogue assertion. The source asks for the
-  positive consistency direction, which remains open.
+  direction for the catalogue assertion. That direction was known. Hajnal
+  and Juhász (1976) obtained nonmetrizable spaces with all smaller subspaces
+  metrizable from a nonreflecting stationary set of ordinals of countable
+  cofinality. Fuchino, Juhász, Soukup, Szentmiklóssy and Usuba (Topology
+  Appl. 157 (2010), extended version, Propositions 1.5 and 6.3) give locally
+  compact, locally countable ladder spaces of this kind that are not
+  meta-Lindelöf, hence have no point-countable base. The proof here obtains
+  the disjoint tails from the closure-free square principle. The source asks
+  for the positive consistency direction, which remains open.

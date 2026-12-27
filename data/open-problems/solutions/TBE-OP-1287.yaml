@@ -17,4 +17,5 @@ notes: >-
   absence of a point's own representative gives a neighbourhood assignment
   with no closed discrete kernel. Under CH this answers Martínez’s Question 1
   negatively, earning a half award. The proof leaves the universal
-  implication in the absence of CH unresolved.
+  implication in the absence of CH unresolved. The same space settles this half
+  of the regular variant, TBE-OP-1719.

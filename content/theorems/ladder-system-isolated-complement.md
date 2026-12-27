@@ -27,6 +27,6 @@ of $D$ to pairwise disjoint open neighbourhoods. Within each
 neighbourhood take a countable open local basis at its designated
 point. The union of these bases and the singletons of points outside
 $D$ is a point-countable basis, since any point belongs to at most
-one expanded neighbourhood. This [gives meta-Lindelöfness](ladder-system-point-countable.md)
+one expanded neighbourhood. This [gives meta-Lindelöfness](point-countable-base-implies-meta-lindelof.md)
 and hence a [$\sigma$-locally finite basis](locally-countable-first-countable-meta-lindelof-implies-sigma-locally-finite-base.md).
 Apply the [metrization theorem](regular-t0-sigma-locally-finite-base-implies-metrizable.md). $\blacksquare$

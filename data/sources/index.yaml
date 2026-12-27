@@ -1947,9 +1947,12 @@
   publisher: arXiv
   url: https://arxiv.org/abs/2609.08039v4
   notes: >-
-    Version 4, 15 December 2026. Sections 3–5 give the ranked construction
-    and its Boolean ring variant in ZFC, including their countable
-    powers. Section 7 gives covering and neighbourhood consequences.
+    Version 4, 15 December 2026. Sections 3 and 4 construct, in ZFC, a
+    Lindelöf space that is not a D-space by adding closed discrete sets in
+    ω₁ stages, and a variant that is an ideal and a topological Boolean ring.
+    Section 5 shows that their countable powers are Lindelöf. Section 7 gives
+    covering and neighbourhood consequences. Section 6 contains announcements
+    only.
 
 - id: tsaban-2026-d-space
   kind: reference
@@ -1957,9 +1960,10 @@
   title: A consistent solution of the D-space Problem
   year: 2026
   publisher: arXiv
-  url: https://arxiv.org/abs/2609.08039
+  url: https://arxiv.org/abs/2609.08039v3
   notes: >-
-    Preprint arXiv:2609.08039 (September 2026). Theorem 1.1 constructs under CH
+    Preprint arXiv:2609.08039v3 (27 September 2026). Version 4 replaces the
+    results and renumbers them. Theorem 1.1 constructs under CH
     a zero-dimensional, regular, hereditarily Lindelöf subspace of 2^{ω₁} of
     cardinality ℵ₁ that is not a D-space, giving consistent negative answers to
     TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297.

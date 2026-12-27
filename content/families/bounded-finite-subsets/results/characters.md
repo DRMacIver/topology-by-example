@@ -7,11 +7,10 @@ lean: TopologyByExample.FiniteLevels.Point.characters
 ## Statement
 
 When $k<n$, character and pseudocharacter both equal $|D|$.
-This equality holds locally at each point below the top level.
 
 ## Proof
 
-At such a point $s$ suppose a family of open sets has intersection
+At a point $s$ below the top level suppose a family of open sets has intersection
 $\{s\}$. Shrink each to a basic neighbourhood of $s$. Every
 $i\in D\setminus s$ must be forbidden by some test, for otherwise
 $s\cup\{i\}$ belongs to the intersection. Each test forbids only

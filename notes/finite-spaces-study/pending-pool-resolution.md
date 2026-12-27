@@ -162,7 +162,8 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Automorphisms | `FiniteT0ReductionPendingAutomorphisms` checks noncommutation, nonrigidity and the fixed-point coordinates for four exact codes. A uniquely determined degree profile certifies positive fixed-point decisions. |
 | Torsion in amalgam presentations | `FiniteT0ReductionPendingAmalgamTorsion` checks a power derivation and a permutation action for each of six presentations. |
 
-The next proof work includes geometric presentation changes, and the links from replay evidence to specific Lean declarations.
+The next proof work includes geometric presentation changes and the links
+from replay evidence to specific Lean declarations.
 Computationally resolved rows remain distinct from kernel-checked row certificates.
 
 [hatcher]: https://pi.math.cornell.edu/~hatcher/AT/ATchapters.html

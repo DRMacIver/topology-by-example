@@ -12,8 +12,9 @@ public import Mathlib.Topology.Homotopy.Path
 /-!
 # Attaching cones and homotopy invariance
 
-The adjunction space for a family of cones is unchanged up to homotopy
-when each attaching map is changed by a homotopy.
+For a nonempty locally compact space S, the adjunction space for a
+family of cones on S is unchanged up to homotopy when each attaching
+map is changed by a homotopy.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
