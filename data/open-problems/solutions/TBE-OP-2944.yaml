@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2944
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Gap.op2944
+notes: >-
+  Two successive binary cuts on a compact metrizable example leave a finite-dimensional
+  subset, giving transfinite large inductive dimension at most ω + 1. The row and column
+  covers of six glued products of triangles extend to essential lists of arbitrarily large
+  length on the example. Borst’s list rank therefore exceeds ω + 1.
+points: 60

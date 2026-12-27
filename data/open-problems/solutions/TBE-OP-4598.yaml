@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4598
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Gap.op4598
+notes: >-
+  The binary cuts on the example give Ind₂ at most ω + 1. Two fixed ternary covers force
+  Ind₃ above ω + 1 because disjoint refinements on successive residual sets extend to
+  disjoint open refinements of the whole space.
+points: 20
