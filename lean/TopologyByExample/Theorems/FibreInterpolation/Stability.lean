@@ -54,35 +54,38 @@ theorem Links.near (h : Links F L) :
   · exact h₀
   · exact h₁
 
-/-- The closed rectangles corresponding to matched labels lie in the prescribed relation. -/
-def Fits (F : Set X) (L D : Fin n → Set X) (R : Set (X × X)) : Prop :=
-  ∀ i, ∀ x ∈ F, ∀ y ∈ F, x ∈ closure (L i) → y ∈ closure (D i) → (x, y) ∈ R
+variable {G : NonemptyCompacts X}
 
-theorem Fits.near (h : Fits F L D R) (hr : IsOpen R) :
-    ∀ᶠ G : NonemptyCompacts X in 𝓝 F, Fits G L D R := by
+/-- Closed rectangles from the source and target lie in the prescribed relation. -/
+def Fits (F G : Set X) (L D : Fin n → Set X) (R : Set (X × X)) : Prop :=
+  ∀ i, ∀ x ∈ F, ∀ y ∈ G, x ∈ closure (L i) → y ∈ closure (D i) → (x, y) ∈ R
+
+theorem Fits.near (h : Fits F G L D R) (hr : IsOpen R)
+    {α : Type*} {l : Filter α} {P Q : α → NonemptyCompacts X}
+    (hP : Tendsto P l (𝓝 F)) (hQ : Tendsto Q l (𝓝 G)) :
+    ∀ᶠ i in l, Fits (P i) (Q i) L D R := by
   unfold Fits
   refine eventually_all.mpr fun i ↦ ?_
   let W := (closure (L i) ×ˢ closure (D i))ᶜ ∪ R
   have ho : IsOpen W := (isClosed_closure.prod isClosed_closure).isOpen_compl.union hr
-  have hs : ((F : Set X) ×ˢ (F : Set X)) ⊆ W := by
+  have hs : ((F : Set X) ×ˢ (G : Set X)) ⊆ W := by
     rintro ⟨x, y⟩ ⟨hx, hy⟩
     by_cases h' : (x, y) ∈ closure (L i) ×ˢ closure (D i)
     · exact Or.inr (h i x hx y hy h'.1 h'.2)
     · exact Or.inl h'
-  have hp : Continuous (fun G : NonemptyCompacts X ↦ G ×ˢ G) :=
-    NonemptyCompacts.continuous_prod.comp (continuous_id.prodMk continuous_id)
-  have hw := (hp.tendsto F).eventually (inside_near (F := F ×ˢ F) ho hs)
-  filter_upwards [hw] with G hg x hx y hy hi hj
-  exact (hg (show (x, y) ∈ ((G ×ˢ G : NonemptyCompacts (X × X)) : Set (X × X)) from
+  have ht : Tendsto (fun i ↦ P i ×ˢ Q i) l (𝓝 (F ×ˢ G)) :=
+    NonemptyCompacts.continuous_prod.continuousAt.tendsto.comp (hP.prodMk_nhds hQ)
+  filter_upwards [ht.eventually (inside_near (F := F ×ˢ G) ho hs)] with k hg x hx y hy hi hj
+  exact (hg (show (x, y) ∈ ((P k ×ˢ Q k : NonemptyCompacts (X × X)) : Set (X × X)) from
     ⟨hx, hy⟩)).resolve_left (fun hh ↦ hh ⟨hi, hj⟩)
 
-/-- The fibre admits an autohomeomorphism whose graph is in the relation. -/
-def Admits (F : Set X) (R : Set (X × X)) : Prop :=
-  ∃ u : F ≃ₜ F, ∀ x : F, (x.val, (u x).val) ∈ R
+/-- The relation contains the graph of a homeomorphism between the two parts. -/
+def Admits (F G : Set X) (R : Set (X × X)) : Prop :=
+  ∃ u : F ≃ₜ G, ∀ x : F, (x.val, (u x).val) ∈ R
 
-theorem Fits.admits {A : Set X} (h : Fits A L D R) (hf : Fibre A) (hn : 2 ≤ n)
-    (hL : Links A L) (hD : Links A D) : Admits A R := by
-  obtain ⟨u, hu⟩ := hf.matching hn hL hD
+theorem Fits.admits {A B : Set X} (h : Fits A B L D R) (hf : Fibre A) (hg : Fibre B)
+    (hn : 2 ≤ n) (hL : Links A L) (hD : Links B D) : Admits A B R := by
+  obtain ⟨u, hu⟩ := hf.matching hg hn hL hD
   refine ⟨u, fun x ↦ ?_⟩
   obtain ⟨i, hi, hj⟩ := hu x
   exact h i _ x.property _ (u x).property (subset_closure hi) (subset_closure hj)

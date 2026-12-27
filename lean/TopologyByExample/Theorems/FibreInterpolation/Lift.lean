@@ -69,8 +69,8 @@ def Marked (C : TautCoverChain X) : Prop :=
   ∀ k, k = 0 ∨ k = C.length - 1 → ∃ x, ∀ i, x ∈ C.link i → i.val = k
 
 /-- Lift a pullback through a homeomorphism. Shrinking keeps the tips and a chosen label. -/
-theorem lift_pullback (hf : IsCompact F) (C : TautCoverChain F) (ht : Marked C)
-    (u : F ≃ₜ F) (a : F) (j : Fin C.length) (ha : u a ∈ C.link j) :
+theorem lift_pullback {G : Set X} (hf : IsCompact F) (C : TautCoverChain G) (ht : Marked C)
+    (u : F ≃ₜ G) (a : F) (j : Fin C.length) (ha : u a ∈ C.link j) :
     ∃ L : Fin C.length → Set X, Links F L ∧ a.val ∈ L j ∧
       ∀ i (x : F), x.val ∈ closure (L i) → u x ∈ C.link i := by
   obtain ⟨L, hl, hcov, hm, hs⟩ :=

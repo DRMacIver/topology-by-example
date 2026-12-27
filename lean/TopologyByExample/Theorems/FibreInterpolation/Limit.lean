@@ -43,32 +43,34 @@ theorem unique_section (h : ∀ n, Narrow (U n) (1 / (n + 1 : ℝ))) {x y z : X}
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt (dist_pos.mpr e)
   exact hn.not_ge (h n _ _ _ (hy n) (hz n)).le
 
-variable {B : Type*} [MetricSpace B] (d : Projection X B)
+variable {B : Type*} [MetricSpace B] (d e : Projection X B)
 
-/-- Fibre interpolation. An open relation admitting a homeomorphism on each part
-contains the graph of a single homeomorphism preserving every part. -/
+/-- Fibre interpolation. If an open relation admits a homeomorphism between each
+pair of corresponding parts, a single homeomorphism respecting the partitions
+can be chosen in the relation. Its action on one part may be prescribed. -/
 theorem Projection.interpolate [CompactSpace X] [ConnectedSpace X] [CompactSpace B]
-    (hn : HasNestedSubcontinua X) (hf : FineChains X) {R : Set (X × X)}
-    (hr : IsOpen R) (ha : ∀ b, Admits (d.part b) R) :
-    ∃ u : X ≃ₜ X, (∀ x, d.q (u x) = d.q x) ∧ ∀ x, (x, u x) ∈ R := by
-  obtain ⟨U, h₀, hd, hv, hh, hu⟩ := shrinking hn hf hr ha
-  have full (x : X) : ∃ y ∈ d.part (d.q x), ∀ n, (x, y) ∈ U n := by
-    refine full_section hd (d.part _).isCompact (continuous_const.prodMk continuous_id) ?_
+    {H R : Set (X × X)} (hH : Prescribed d e H) (hp : H ⊆ R) (hf : FineChains X)
+    (hr : IsOpen R) (ha : ∀ b, Admits (d.part b) (e.part b) R) :
+    ∃ u : X ≃ₜ X, (∀ x, e.q (u x) = d.q x) ∧ (∀ x, (x, u x) ∈ R) ∧
+      ∀ x y, (x, y) ∈ H → u x = y := by
+  obtain ⟨U, h₀, hd, hv, hh, hu, hk⟩ := shrinking hH hp hf hr ha
+  have full (x : X) : ∃ y ∈ e.part (d.q x), ∀ n, (x, y) ∈ U n := by
+    refine full_section hd (e.part _).isCompact (continuous_const.prodMk continuous_id) ?_
     intro n
     obtain ⟨u, h⟩ := hu n (d.q x)
     let a := (⟨x, d.own x⟩ : (d.part (d.q x) : Set X))
     exact ⟨_, (u a).property, h a⟩
   choose f hpart hmem using full
-  have eq (x) := (d.mem _ _).mp (hpart x)
+  have eq (x) := (e.mem _ _).mp (hpart x)
   have hinj : Function.Injective f := by
     intro x y he
     exact unique_section (U := fun n ↦ Prod.swap ⁻¹' U n) hh
       (x := f x) (hmem x) (by rw [he]; exact hmem y)
   have hsur : Function.Surjective f := by
     intro y
-    have hm (n) : ∃ x ∈ d.part (d.q y), (x, y) ∈ U n := by
-      obtain ⟨u, h⟩ := (hu n (d.q y)).swap
-      let b := (⟨y, d.own y⟩ : (d.part (d.q y) : Set X))
+    have hm (n) : ∃ x ∈ d.part (e.q y), (x, y) ∈ U n := by
+      obtain ⟨u, h⟩ := (hu n (e.q y)).swap
+      let b := (⟨y, e.own y⟩ : (e.part (e.q y) : Set X))
       exact ⟨_, (u b).property, h b⟩
     obtain ⟨x, -, hx⟩ := full_section hd (d.part _).isCompact
       (f := fun x ↦ (x, y)) (continuous_id.prodMk continuous_const) hm
@@ -85,7 +87,8 @@ theorem Projection.interpolate [CompactSpace X] [ConnectedSpace X] [CompactSpace
         exact unique_section hv (hmem x) fun n ↦ hd n (mem_iInter.mp h (n + 1))
     rw [eg]
     exact isClosed_iInter fun _ ↦ isClosed_closure
-  let e := Equiv.ofBijective f ⟨hinj, hsur⟩
-  exact ⟨Continuous.homeoOfEquivCompactToT2 (f := e) hcont, eq, fun x ↦ h₀ (hmem x 0)⟩
+  let u := Equiv.ofBijective f ⟨hinj, hsur⟩
+  exact ⟨Continuous.homeoOfEquivCompactToT2 (f := u) hcont, eq, fun x ↦ h₀ (hmem x 0),
+    fun x _ h ↦ unique_section hv (hmem x) fun n ↦ hk n h⟩
 
 end TopologyByExample.FibreInterpolation
