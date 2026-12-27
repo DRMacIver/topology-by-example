@@ -35,7 +35,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 /-- Each total definable relation on the model `V` contains a definable function. -/
-@[expose] def HasDefinableChoice (V : Set ZFSet.{u}) [TransitiveModel V] : Prop :=
+@[expose] def HasDefinableChoice (V : Set ZFSet.{u}) : Prop :=
   ∀ Φ : ZFSet.{u} → ZFSet.{u} → Prop, Definable2 V Φ → (∀ p ∈ V, ∃ x ∈ V, Φ p x) →
     ∃ f : ZFSet.{u} → ZFSet.{u}, (∀ p ∈ V, f p ∈ V ∧ Φ p (f p)) ∧ Definable2 V fun p x ↦ x = f p
 

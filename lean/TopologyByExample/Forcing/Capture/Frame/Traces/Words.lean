@@ -94,9 +94,10 @@ theorem def_fibre (hp : P ∈ V) (hf : F ∈ V) :
   exact h.of_iff fun _ _ ↦ by simp only [fibre, ZFSet.mem_sep]
 
 /-- At each coordinate the relation `H` allows only countably many letters. -/
-def CountablyMany (V : Set ZFSet.{u}) [TransitiveModel V] (Y H : ZFSet.{u}) : Prop :=
+def CountablyMany (V : Set ZFSet.{u}) (Y H : ZFSet.{u}) : Prop :=
   ∀ j ∈ ZFSet.omega.{u}, ∃ A ∈ V, IsCountableIn V A ∧ A ⊆ Y ∧ ∀ y ∈ Y, ZFSet.pair j y ∈ H → y ∈ A
 
+omit [TransitiveModel V] in
 /-- A countable set of letters allows countably many at each coordinate. -/
 theorem CountablyMany.of_countable (hy : Y ∈ V) (hc : IsCountableIn V Y) : CountablyMany V Y H :=
   fun _ _ ↦ ⟨Y, hy, hc, fun _ h ↦ h, fun _ h _ ↦ h⟩
