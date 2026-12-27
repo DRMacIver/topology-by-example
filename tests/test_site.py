@@ -1558,6 +1558,7 @@ def test_transfer_clauses_of_an_equivalence_read_as_one(built):
     (r"G_\delta", "Gδ"), (r"F_\sigma", "Fσ"), (r"\omega_1", "ω₁"), (r"T_2", "T₂"), (r"c_n", "cₙ"),
     (r"2^{\mathfrak{t}} \le \mathfrak{c}", "2^𝔱 ≤ 𝔠"), (r"X^{\mathbb{N}}", "X^ℕ"),
     (r"(\omega_1^{\mathbb{N}})^+", "(ω₁^ℕ)⁺"), (r"\mathfrak{t} = \aleph_1", "𝔱 = ℵ₁"), (r"[0, \Omega)", "[0, Ω)"),
+    (r"\#P", "#P"), (r"\mathbb{CP}^2\mathbin{\#}(S^1 \times S^3)", "ℂℙ² # (S¹ × S³)"),
 ])
 def test_tex_to_text(tex, text):
     from topology_by_example.site.render import tex_to_text
