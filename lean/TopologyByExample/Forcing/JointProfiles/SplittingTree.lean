@@ -52,7 +52,7 @@ theorem souslinPairIn_of_stages {M : CTM.{u}} (hM : IsGround M.carrier false)
     SouslinPairIn (M.extend _ hG).carrier := by
   obtain ⟨W, hW, hWT, hN⟩ := hM.treeBase.codes rfl
   exact hN _ (subset_genericExtension _ hG.one_mem)
-    (PartitionForcing.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG)
+    (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG)
     (souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH hTK ↦
       h γ hγ K hK H hH W (subset_genericExtension _ hK.one_mem hW) hTK) hW hWT _
         (ZFSet.mem_insert _ _) G hG)

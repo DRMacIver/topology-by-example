@@ -218,12 +218,12 @@ private theorem exists_splits (hprop : CSIterAllProper M S)
       exact small_pair (hsm hi) (small_pair (hsm (hω1 hk)) (hsm (hω1 ha)))) hZ3 hX
   have hEs : insert ∅ E ∈ PartitionForcing.Small M.carrier := small_insert small_empty hE
   obtain ⟨β, hβ, hαβ, hen, hev⟩ := hst _ hEs (ZFSet.mem_insert ∅ E) α hα
-  have hK := PartitionForcing.generic_upTo hG hβ
+  have hK := ProperIteration.generic_upTo hG hβ
   let P := csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)
-  let U := PartitionForcing.upTo (S := S) β G
+  let U := ProperIteration.upTo (S := S) β G
   let N := (M.extend P hK).carrier
   have hMN : M.carrier ⊆ N := subset_genericExtension _ hK.one_mem
-  have h1N : aleph1In N = I := PartitionForcing.iter_aleph1 hprop _ hK
+  have h1N : aleph1In N = I := ProperIteration.iter_aleph1 hprop _ hK
   have hgK {p} : p ∈ genericSet P U ↔ p ∈ U := mem_genericSet hK.subset
   have hpair {p z : ZFSet.{u}} : ZFSet.pair p z ≠ ∅ := fun h ↦ by
     have : ({p} : ZFSet.{u}) ∈ ZFSet.pair p z := ZFSet.mem_pair.mpr (.inl rfl)
@@ -255,7 +255,7 @@ private theorem exists_splits (hprop : CSIterAllProper M S)
     · exact (((key (ZFSet.mem_union.mpr (.inr hz)) h1n).mp h).resolve_left fun h ↦ h01 h.1.symm).2
     · exact (key (ZFSet.mem_union.mpr (.inr (hhK hz))) h1n).mpr (.inr ⟨rfl, hz⟩)
   -- The generic object of the stage splits the family.
-  obtain ⟨H, hH, hsubV⟩ := PartitionForcing.exists_step hG hβ
+  obtain ⟨H, hH, hsubV⟩ := ProperIteration.exists_step hG hβ
   have hcN : entry b' β ∈ N := hen.symm ▸ hMN (trans small_mem hEs)
   have hgN : genericSet P U ∈ N := genericSet_mem_genericExtension _ hK.toIsFilter
   have hfam : K.fam (entry b' β) (genericSet P U) = clubFamily I C h K.B K.f K.y := by
@@ -286,7 +286,7 @@ theorem existsUniformisingTowerIn_of_servesClubs (hprop : CSIterAllProper M S)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     ExistsUniformisingTowerIn (M.extend _ hG).carrier := by
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := PartitionForcing.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
+  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
   obtain ⟨A, hA, hAt, h⟩ := K.tower.exists_tower
   refine ⟨A, hsub hA, hAt _ hsub h1, fun C hC hCc hCs g hg ↦ ?_⟩
   have hCI : C ⊆ aleph1In M.carrier := h1 ▸ hCc.1

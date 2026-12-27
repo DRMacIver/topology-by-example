@@ -50,6 +50,7 @@ namespace MeasuredModel
 open TransitiveModel PPointLimit PartitionTight PartitionForcing RandomGuess PointKept
 open CreatureModel CreatureTower LaverAlternation ProperPreservation MeasuredQSet
 open RowHitting BoundedQSet
+open ProperIteration (iter_aleph1)
 open CreatureQSet hiding Avoiding
 
 /-- The splitting posets with the parameters `D` have the one-step property for the tests with

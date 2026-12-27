@@ -32,6 +32,7 @@ universe u
 namespace TopologyByExample.Forcing.PartitionForcing.Different
 
 open TransitiveModel
+open ProperIteration (upTo generic_upTo upTo_subset exists_step iter_aleph1)
 
 theorem exists_point {N : Set ZFSet.{u}} [TransitiveModel N] : ∃ y, y ∈ N ∧ IsPoint y := by
   have hw := omega_mem (M := N)

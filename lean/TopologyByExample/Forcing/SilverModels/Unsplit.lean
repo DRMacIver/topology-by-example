@@ -60,7 +60,7 @@ theorem meagreCoveringEqAleph1In_of_stages (hAll : AllPic S)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := PartitionForcing.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG
+  have h1 := ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG
   have hx := F.family.extend hsub h1
   refine (F.avoiding_extend hsub h1 (SplittingPoset.localizesIn_of_stages hAll hL _ hG)
     ).meagreCoveringEqAleph1In F.one_le_s' hx.mem fun l hl j ↦ ?_

@@ -212,7 +212,7 @@ theorem avoiding (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Smal
         exact h _ fun b hb ↦ hb.prod_le.mono fun _ h _ ↦ h)
     (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) hβ hG
   exact D.avoiding.extend D.family hπ (fun _ h ↦ h) (subset_genericExtension _ hG.one_mem)
-    (PartitionForcing.iter_aleph1 hprop hβ hG) hL (fun _ h ↦ h.pow) bound_P hσ grows_s'
+    (ProperIteration.iter_aleph1 hprop hβ hG) hL (fun _ h ↦ h.pow) bound_P hσ grows_s'
       (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) wide_s' hσ fun n ↦ (Num.s'_mul n).le
 
 /-- If the bookkeeping takes all small values at arbitrarily late odd stages, then in the last model
@@ -256,9 +256,9 @@ theorem splits (hCH : CHIn M.carrier)
     ⟨fun h ↦ ZFSet.notMem_empty _ (h ▸ ZFSet.mem_insert ∅ E),
       fun h ↦ (ZFSet.mem_insert_iff.mp h).elim tag_ne_empty hE1⟩
   have hδκ := isOrdinal_aleph2In.isTransitive _ hβ hδβ
-  have hK := PartitionForcing.generic_upTo hG hβ
+  have hK := ProperIteration.generic_upTo hG hβ
   let P := csIterPoset M (F.iter hb T) (ZFSet.mem_insert_of_mem _ hβ)
-  let K := PartitionForcing.upTo (S := F.iter hb T) (insert δ δ) G
+  let K := ProperIteration.upTo (S := F.iter hb T) (insert δ δ) G
   have hgK {p} : p ∈ genericSet P K ↔ p ∈ K := mem_genericSet hK.subset
   have hpair {p i : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair i ∅) ≠ ∅ := fun h ↦ by
     have : ({p} : ZFSet.{u}) ∈ ZFSet.pair p (ZFSet.pair i ∅) := ZFSet.mem_pair.mpr (.inl rfl)
@@ -272,7 +272,7 @@ theorem splits (hCH : CHIn M.carrier)
     simp only [ZFSet.mem_singleton, and_true, hi, true_and] at this
     rw [this]
     exact exists_congr fun p ↦ and_congr hgK (ZFSet.mem_insert_iff.trans (or_iff_right hpair))
-  obtain ⟨H, hH, hsubW⟩ := PartitionForcing.exists_step hG hβ
+  obtain ⟨H, hH, hsubW⟩ := ProperIteration.exists_step hG hβ
   have hU := hT.usesTower (F := F) hb
   have hinf := coordSet_infinite hU spaced_evens hδβ hδ hK
   have hC : coordSet (genericSet P K) δ ∈ (M.extend _ hG).carrier := by
@@ -284,7 +284,7 @@ theorem splits (hCH : CHIn M.carrier)
   rw [F.iter_task hb hβ ho hs hK]
   intro hH hsubW
   obtain ⟨Δ, hΔ, -, h⟩ := F.splits (M.extend P hK) _ _ _ (entry_predBook hf hδκ hβ hbβ)
-    (PartitionForcing.iter_aleph1 hprop _ hK) (hT.avoiding hb hbf _ hK) hinf H hH
+    (ProperIteration.iter_aleph1 hprop _ hK) (hT.avoiding hb hbf _ hK) hinf H hH
   exact ⟨Δ, hsubW hΔ, _, hC, hinf, fun i hi ↦ (h i hi).mono fun j h hj a ha ↦
     (h hj a ha).trans (ht hi)⟩
 
@@ -308,7 +308,7 @@ theorem last_model (hGCH : GCHIn M.carrier)
   have hprop := hAll.proper
   have hf := isFunction_of_isFunc hbf
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := PartitionForcing.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
+  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
   have hx := D.family.extend hsub h1
   have hU := hT.usesTower (F := F) hb
   have hn := hAll.not_meagreUniformity hCH hG fun α hα ↦ by
@@ -320,7 +320,7 @@ theorem last_model (hGCH : GCHIn M.carrier)
     obtain ⟨δ, hδβ, rfl, hδ, -⟩ := exists_pred hβ ho
     exact F.meagre (M.extend _ hK) _ _ _ (entry_predBook hf
       (isOrdinal_aleph2In.isTransitive _ hβ hδβ) hβ hβb)
-        (PartitionForcing.iter_aleph1 hprop _ hK) (hT.avoiding hb hbf _ hK)
+        (ProperIteration.iter_aleph1 hprop _ hK) (hT.avoiding hb hbf _ hK)
           (coordSet_infinite hU spaced_evens hδβ hδ hK)
   have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
     aleph1In_mem fun h ↦ hn (exists_notMeagre h)

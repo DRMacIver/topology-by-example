@@ -138,33 +138,12 @@ private theorem exists_mixture {V : Set ZFSet.{u}} [TransitiveModel V] {j Z₁ Z
     ∃ Z, Fat V X Z ∧ ∀ n ∈ ZFSet.omega.{u}, ∀ x,
       (Thr ρ j n → (ZFSet.pair n x ∈ Z ↔ ZFSet.pair n x ∈ Z₁)) ∧
       (¬ Thr ρ j n → (ZFSet.pair n x ∈ Z ↔ ZFSet.pair n x ∈ Z₂)) := by
-  have hm₁ := h₁.mem
-  have hm₂ := h₂.mem
-  have ht := definable_thr hc.mem
-  let R n x := (Thr ρ j n ∧ ZFSet.pair n x ∈ Z₁) ∨ (¬ Thr ρ j n ∧ ZFSet.pair n x ∈ Z₂)
-  let Z := ZFSet.pairSep R ZFSet.omega X
-  have hZ : Z ∈ V := pairSep_mem (by unfold R; zfdef [ht]) omega_mem hX
-  have hi {n x} : ZFSet.pair n x ∈ Z ↔ R n x := by
-    constructor
-    · intro h
-      obtain ⟨_, -, _, -, heq, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      exact h
-    · intro h
-      have := ZFSet.pair_mem_prod.mp (h.elim (fun h ↦ h₁.sub h.2) fun h ↦ h₂.sub h.2)
-      exact ZFSet.mem_pairSep.mpr ⟨_, this.1, _, this.2, rfl, h⟩
-  have key : ∀ n ∈ ZFSet.omega.{u}, ∀ x,
-      (Thr ρ j n → (ZFSet.pair n x ∈ Z ↔ ZFSet.pair n x ∈ Z₁)) ∧
-      (¬ Thr ρ j n → (ZFSet.pair n x ∈ Z ↔ ZFSet.pair n x ∈ Z₂)) := fun n _ x ↦
-    ⟨fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (·.2) fun h' ↦ (h'.1 h).elim, fun h' ↦ .inl ⟨h, h'⟩⟩,
-      fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (fun h' ↦ (h h'.1).elim) (·.2), fun h' ↦ .inr ⟨h, h'⟩⟩⟩
-  refine ⟨Z, ⟨hZ, fun z hz ↦ ?_, fun n ↦ ?_⟩, key⟩
-  · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  · have hk := key _ (zfNat_mem_omega n)
-    by_cases h : Thr ρ j (zfNat n)
-    · exact (h₁.fin n).subset fun x hx ↦ ((hk x).1 h).mp hx
-    · exact (h₂.fin n).subset fun x hx ↦ ((hk x).2 h).mp hx
+  obtain ⟨Z, hZ, hs, key⟩ := exists_mixture_of_subset hX hc.mem hj h₁.mem h₂.mem h₁.sub h₂.sub
+  refine ⟨Z, ⟨hZ, hs, fun n ↦ ?_⟩, key⟩
+  have hk := key _ (zfNat_mem_omega n)
+  by_cases h : Thr ρ j (zfNat n)
+  · exact (h₁.fin n).subset fun x hx ↦ ((hk x).1 h).mp hx
+  · exact (h₂.fin n).subset fun x hx ↦ ((hk x).2 h).mp hx
 
 /-- Candidates of every index occur in the generic extension. -/
 theorem exists_cand (hkb : k ⊆ β) (hlb : l ⊆ β) (hD : Table (P S hβ) p X D)

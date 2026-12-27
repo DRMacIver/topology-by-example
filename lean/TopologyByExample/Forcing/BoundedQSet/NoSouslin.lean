@@ -31,7 +31,7 @@ universe u
 namespace TopologyByExample.Forcing.BoundedQSet
 
 open TransitiveModel PartitionForcing PartitionForcing.Different
-open ProperIteration (AllPic)
+open ProperIteration (AllPic upTo generic_upTo exists_step iter_aleph1)
 
 variable {M : CTM.{u}} {b k : ZFSet.{u}} (hb : b ∈ M.carrier) (hk : k ∈ M.carrier)
 

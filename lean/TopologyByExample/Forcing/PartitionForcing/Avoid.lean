@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Spec
 public import TopologyByExample.Forcing.PartitionForcing.NewPoint
+public import TopologyByExample.Forcing.ProperIteration.Stages
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.PartitionForcing.Iterate
@@ -32,6 +33,7 @@ universe u
 namespace TopologyByExample.Forcing.PartitionForcing
 
 open TransitiveModel
+open ProperIteration (upTo generic_upTo upTo_subset exists_step iter_aleph1)
 
 /-- Point-countable families of `ℵ₁` closed sets, nowhere dense in some perfect set, do not cover
 Cantor space. -/
@@ -40,51 +42,6 @@ def Avoiding (W : Set ZFSet.{u}) [TransitiveModel W] : Prop :=
     ∃ y ∈ W, IsPoint y ∧ ∀ i ∈ aleph1In W, ¬RowBranch R i y
 
 variable {M : CTM.{u}} {b : ZFSet.{u}} (hb : b ∈ M.carrier) {G : Set ZFSet.{u}}
-
-/-- The part of a filter below the index `α`. -/
-def upTo {S : CSIterSpec M (aleph2In M.carrier)} (α : ZFSet.{u}) (G : Set ZFSet.{u}) :
-    Set ZFSet.{u} := {p | p ∈ csIterP M S α ∧ p ∈ G}
-
-/-- The part of a generic filter below an index is generic for that stage. -/
-theorem generic_upTo {S : CSIterSpec M (aleph2In M.carrier)}
-    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {α : ZFSet.{u}}
-    (hα : α ∈ aleph2In M.carrier) :
-    IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hα)) (upTo (S := S) α G) :=
-  csIter_generic_restrict S _ (ZFSet.mem_insert _ _) (isOrdinal_aleph2In.isTransitive _ hα) hG
-
-/-- The extension at an intermediate stage is contained in the final model. -/
-theorem upTo_subset {S : CSIterSpec M (aleph2In M.carrier)}
-    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {α : ZFSet.{u}}
-    (hα : α ∈ aleph2In M.carrier) :
-    (M.extend _ (generic_upTo hG hα)).carrier ⊆ (M.extend _ hG).carrier := by
-  have h := (csIterInclEmbedding M S (ZFSet.mem_insert_of_mem _ hα)
-    (ZFSet.mem_insert _ _) (isOrdinal_aleph2In.isTransitive _ hα)).genericExtension_subset G
-  rw [csIterInclEmbedding_preimage] at h
-  exact h
-
-/-- The final model contains an extension of the model at stage `α` by the iterand. -/
-theorem exists_step {S : CSIterSpec M (aleph2In M.carrier)}
-    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {α : ZFSet.{u}}
-    (hα : α ∈ aleph2In M.carrier) :
-    ∃ H, ∃ hH : IsGeneric ((csIterStageQ M S hα).eval (generic_upTo hG hα)) H,
-      ((M.extend _ (generic_upTo hG hα)).extend _ hH).carrier ⊆ (M.extend _ hG).carrier := by
-  have hs : insert α α ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 _ hα
-  have hi := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hs
-  have hJ := generic_upTo hG hs
-  let s : CSIterSucc.Stage := ⟨M, _, S, α, hα, hi, _, hJ⟩
-  have hk : s.K = upTo (S := S) α G := by
-    refine Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, ?_, h.2⟩⟩
-    exact csIterP_mono S s.index_mem (csIter_mem_M S hi) s.lo_subset h.1
-  obtain ⟨H, hH, h, -⟩ := split_full s (generic_upTo hG hα) hk rfl
-  exact ⟨H, hH, h ▸ upTo_subset hG hs⟩
-
-/-- The extension at each stage of a proper iteration has the same `ω₁` as the ground model. -/
-theorem iter_aleph1 {S : CSIterSpec M (aleph2In M.carrier)} (hS : CSIterAllProper M S)
-    {α : ZFSet.{u}} (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
-    {K : Set ZFSet.{u}} (hK : IsGeneric (csIterPoset M S hα) K) :
-    aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-  proper_preserves_aleph1 M _ (csIter_isProper_of_shelahIH S hα
-    (csIter_shelah_extension S hS hα)) hK
 
 /-- A set of nodes of size at most `ℵ₁` in the final model is coded by a small set. -/
 theorem exists_smallName (hCH : CHIn M.carrier) (hG : IsGeneric (iter M hb) G) {X Z : ZFSet.{u}}

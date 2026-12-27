@@ -145,29 +145,9 @@ theorem exists_mixture {j Z₁ Z₂ : ZFSet.{u}} (hX : X ∈ V) (hρ : ρ ∈ V)
     ∃ Z, Named R X ρ B Z ∧ ∀ n ∈ ZFSet.omega.{u}, ∀ a,
       (Thr ρ j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₁)) ∧
       (¬ Thr ρ j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₂)) := by
-  have hm₁ := h₁.1.mem
-  have hm₂ := h₂.1.mem
-  have ht := definable_thr hρ
-  let E n a := (Thr ρ j n ∧ ZFSet.pair n a ∈ Z₁) ∨ (¬ Thr ρ j n ∧ ZFSet.pair n a ∈ Z₂)
-  let Z := ZFSet.pairSep E ZFSet.omega (ZFSet.prod R.P X)
-  have hZ : Z ∈ V := pairSep_mem (by unfold E; zfdef [ht]) omega_mem (prod_mem R.P_mem hX)
-  have hi {n a} : ZFSet.pair n a ∈ Z ↔ E n a := by
-    constructor
-    · intro h
-      obtain ⟨_, -, _, -, heq, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      exact h
-    · intro h
-      have := ZFSet.pair_mem_prod.mp (h.elim (fun h ↦ h₁.1.sub h.2) fun h ↦ h₂.1.sub h.2)
-      exact ZFSet.mem_pairSep.mpr ⟨_, this.1, _, this.2, rfl, h⟩
-  have key : ∀ n ∈ ZFSet.omega.{u}, ∀ a,
-      (Thr ρ j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₁)) ∧
-      (¬ Thr ρ j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₂)) := fun n _ x ↦
-    ⟨fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (·.2) fun h' ↦ (h'.1 h).elim, fun h' ↦ .inl ⟨h, h'⟩⟩,
-      fun h ↦ hi.trans ⟨fun h' ↦ h'.elim (fun h' ↦ (h h'.1).elim) (·.2), fun h' ↦ .inr ⟨h, h'⟩⟩⟩
-  refine ⟨Z, ⟨⟨hZ, fun z hz ↦ ?_, fun n hn v hv ↦ ?_⟩, fun n hn w hw x hx h ↦ ?_⟩, key⟩
-  · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
+  obtain ⟨Z, hZ, hs, key⟩ := PartitionForcing.exists_mixture_of_subset
+    (prod_mem R.P_mem hX) hρ hj h₁.1.mem h₂.1.mem h₁.1.sub h₂.1.sub
+  refine ⟨Z, ⟨⟨hZ, hs, fun n hn v hv ↦ ?_⟩, fun n hn w hw x hx h ↦ ?_⟩, key⟩
   · by_cases h : Thr ρ j n
     · obtain ⟨w, hw, hwv, y, hy, hA, hr⟩ := h₁.1.dec n hn v hv
       exact ⟨w, hw, hwv, y, hy, hA, fun r hr' hrw u hu x hx hZ ↦
@@ -175,7 +155,9 @@ theorem exists_mixture {j Z₁ Z₂ : ZFSet.{u}} (hX : X ∈ V) (hρ : ρ ∈ V)
     · obtain ⟨w, hw, hwv, y, hy, hA, hr⟩ := h₂.1.dec n hn v hv
       exact ⟨w, hw, hwv, y, hy, hA, fun r hr' hrw u hu x hx hZ ↦
         hr r hr' hrw u hu x hx (((key n hn _).2 h).mp hZ)⟩
-  · exact (hi.mp h).elim (fun h ↦ h₁.2 n hn w hw x hx h.2) fun h ↦ h₂.2 n hn w hw x hx h.2
+  · by_cases ht : Thr ρ j n
+    · exact h₁.2 n hn w hw x hx (((key n hn _).1 ht).mp h)
+    · exact h₂.2 n hn w hw x hx (((key n hn _).2 ht).mp h)
 
 end Relations
 

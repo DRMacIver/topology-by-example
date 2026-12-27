@@ -46,7 +46,7 @@ theorem CreatureModel.SplittingPoset.IsLocalizing.oneBoundLocalizationIn {M : CT
     hG
   rw [h𝒲, h𝓑] at h
   exact h.oneBoundLocalizationIn (subset_genericExtension _ hG.one_mem) hCH
-    (PartitionForcing.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG)
+    (ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG)
 
 namespace UniverseProfile
 

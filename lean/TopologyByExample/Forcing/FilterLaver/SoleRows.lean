@@ -93,7 +93,7 @@ theorem splitting_and_borel_of_sole (hK : SplittingKeeps.{u}) (hCH : CHIn M.carr
   have h1K {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
       {K : Set ZFSet.{u}} (hK : IsGeneric (csIterPoset M S hβ) K) :
       aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-    PartitionForcing.iter_aleph1 hprop hβ hK
+    ProperIteration.iter_aleph1 hprop hβ hK
   obtain ⟨ι, r, hB⟩ := hD.base
   obtain ⟨z₃, hz₃, h₃⟩ := exists_oneStepR_solePoset hB hJ hJc
   constructor

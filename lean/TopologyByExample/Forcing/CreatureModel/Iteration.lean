@@ -110,7 +110,7 @@ theorem avoiding {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (ale
     CreatureQSet.Avoiding (M.extend _ hG).carrier F.s' F.x := by
   have hprop := (hT.allPic hb).proper
   refine F.avoiding_extend (subset_genericExtension _ hG.one_mem)
-    (PartitionForcing.iter_aleph1 hprop hβ hG)
+    (ProperIteration.iter_aleph1 hprop hβ hG)
     (localizesIn_iteration F.bound_width F.bound_pow ⟨_, F.bound_P⟩ hprop (fun γ hγ K hK H hH ↦
       F.withSplitting_stage hb (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ F.localizes N hN hd hg)
         hT.localizes hγ hK H hH)
@@ -151,9 +151,9 @@ theorem splits (hCH : CHIn M.carrier)
       exact small_pair (hsm hi) (ZFSet.mem_singleton.mp hx ▸ small_empty)) hinj hX
   have hEs : insert ∅ E ∈ PartitionForcing.Small M.carrier := small_insert small_empty hE
   obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs _ hEs α hα
-  have hK := PartitionForcing.generic_upTo hG hβ
+  have hK := ProperIteration.generic_upTo hG hβ
   let P := csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert_of_mem _ hβ)
-  let K := PartitionForcing.upTo (S := F.withSplitting hb T) β G
+  let K := ProperIteration.upTo (S := F.withSplitting hb T) β G
   have hen : entry b β = insert ∅ E := entry_eq (isFunction_of_isFunc hbf) hbβ
   have hgK {p} : p ∈ genericSet P K ↔ p ∈ K := mem_genericSet hK.subset
   have hpair {p i : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair i ∅) ≠ ∅ := fun h ↦ by
@@ -168,14 +168,14 @@ theorem splits (hCH : CHIn M.carrier)
     simp only [ZFSet.mem_singleton, and_true, hi, true_and] at this
     rw [this, hen]
     exact exists_congr fun p ↦ and_congr hgK (ZFSet.mem_insert_iff.trans (or_iff_right hpair))
-  obtain ⟨H, hH, hsubW⟩ := PartitionForcing.exists_step hG hβ
+  obtain ⟨H, hH, hsubW⟩ := ProperIteration.exists_step hG hβ
   have hev := F.eval_task hb (T := T) (isFunction_of_isFunc hbf) hβ hbβ
     (fun h ↦ ZFSet.notMem_empty _ (h ▸ ZFSet.mem_insert ∅ E))
     (fun h ↦ (ZFSet.mem_insert_iff.mp h).elim tag_ne_empty hE1) hK
   revert hH
   rw [hev]
   intro hH hsubW
-  obtain ⟨D, hD, hs⟩ := F.splits (M.extend P hK) _ _ _ (PartitionForcing.iter_aleph1 hprop _ hK)
+  obtain ⟨D, hD, hs⟩ := F.splits (M.extend P hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
     (hT.avoiding hb _ hK) H hH
   exact ⟨D, hsubW hD, fun i hi ↦ (hs i hi).mono fun j h a ha ↦ (h a ha).trans (ht hi)⟩
 
@@ -194,7 +194,7 @@ theorem last_model_of_not_ch (hGCH : GCHIn M.carrier)
   have hAll := hT.allPic hb
   have hprop := hAll.proper
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := PartitionForcing.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
+  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
   have hx := F.family.extend hsub h1
   have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
     aleph1In_mem h
@@ -236,7 +236,7 @@ theorem last_model (hGCH : GCHIn M.carrier)
     refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
     rw [F.eval_task hb hf hβ hβb tag_ne_empty
       (fun h ↦ tag_ne_empty (ZFSet.mem_singleton.mp h)) hK]
-    exact F.meagre (M.extend _ hK) _ _ _ (PartitionForcing.iter_aleph1 hprop _ hK)
+    exact F.meagre (M.extend _ hK) _ _ _ (ProperIteration.iter_aleph1 hprop _ hK)
       (hT.avoiding hb _ hK)
   obtain ⟨p, hpM, hp⟩ := exists_tripleCode (V := M.carrier)
   obtain ⟨hbd, hsp⟩ := csIter_bounding_splitting hCH hprop isLimitOrdinal_aleph2In.2.2 hpM hp

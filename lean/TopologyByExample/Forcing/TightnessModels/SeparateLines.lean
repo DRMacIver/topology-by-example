@@ -32,6 +32,7 @@ namespace TopologyByExample.Forcing.TowerCoding
 
 open TransitiveModel BoundedQSet
 open PartitionForcing hiding stagePoset
+open ProperIteration (upTo generic_upTo upTo_subset exists_step iter_aleph1)
 
 variable {M : CTM.{u}} {e B₀ b : ZFSet.{u}} (he : e ∈ M.carrier)
   (hB₀ : B₀ ∈ M.carrier) (hb : b ∈ M.carrier)

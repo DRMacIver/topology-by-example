@@ -85,7 +85,7 @@ theorem splitting_and_borel_of_totallyProper (hK : SplittingKeeps.{u}) (hCH : CH
   have h1K {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
       {K : Set ZFSet.{u}} (hK : IsGeneric (csIterPoset M S hβ) K) :
       aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-    PartitionForcing.iter_aleph1 hprop hβ hK
+    ProperIteration.iter_aleph1 hprop hβ hK
   obtain ⟨ι, r, hB⟩ := hD.base
   constructor
   · refine SuppliedRates.splittingNumberEqAleph1In_of_suppliedR hB
