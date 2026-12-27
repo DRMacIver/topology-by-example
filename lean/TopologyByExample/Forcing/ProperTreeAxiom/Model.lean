@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.ProperTreeAxiom.Cardinals
 public import TopologyByExample.Forcing.ProperTreeAxiom.Combinatorial
 public import TopologyByExample.Forcing.ProperTreeAxiom.Ground
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.RandomExtension.Borel
 
 /-!
@@ -44,7 +43,7 @@ theorem ProperTreeAxiomIn.hasFiltersIn_of_isSigmaCentredIn (h : ProperTreeAxiomI
 
 /-- The continuum hypothesis fails under the axiom. -/
 theorem ProperTreeAxiomIn.not_chIn (h : ProperTreeAxiomIn W N.carrier) : ¬ CHIn N.carrier :=
-  m6b_ma_aleph1_sigmaCentred_implies_not_chIn fun _ hQ _ ↦ h.hasFiltersIn_of_isSigmaCentredIn hQ
+  MartinAxiomAleph1SigmaCentredIn.not_chIn fun _ hQ _ ↦ h.hasFiltersIn_of_isSigmaCentredIn hQ
 
 /-- If `𝔠 = ℵ₂`, the axiom implies Martin's axiom for `σ`-centred posets. -/
 theorem ProperTreeAxiomIn.martinAxiomSigmaCentredIn (h : ProperTreeAxiomIn W N.carrier)

@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.OpenColouring.Statement
 public import TopologyByExample.Forcing.OpenColouringRow.CohenColours
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.OpenColouringRow.ColourTrees
 import TopologyByExample.Forcing.OpenColouringRow.OpenColouringStep
 import TopologyByExample.Forcing.RandomExtension.Borel

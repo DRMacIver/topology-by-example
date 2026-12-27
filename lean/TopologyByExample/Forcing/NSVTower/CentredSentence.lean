@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.Boolean.Product.Extension
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 public import TopologyByExample.Forcing.NSVTower.Amalgamation

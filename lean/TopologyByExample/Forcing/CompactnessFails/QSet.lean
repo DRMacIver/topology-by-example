@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.Ground
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting

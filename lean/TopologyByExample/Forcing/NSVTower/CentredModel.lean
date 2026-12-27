@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.Boolean.Product.Extension
 public import TopologyByExample.Forcing.Extension.ProductComm
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
@@ -18,6 +17,7 @@ public import TopologyByExample.Forcing.NSVTower.Model
 public import TopologyByExample.Forcing.NSVTower.Product
 public import TopologyByExample.Forcing.NSVTower.Stabilise
 public import TopologyByExample.Forcing.Preservation.CCCClubs
+public import TopologyByExample.Forcing.Preservation.SouslinProduct
 public import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
@@ -247,7 +247,7 @@ theorem exists_ctm_st_ma_sigma_centred_nsv :
   obtain ⟨hMA1SC, hT₂⟩ := hP₂ K hK
   have hST : ExistsBinarySouslinTreeIn M₆b.carrier :=
     ⟨T₀, hSub26 (hSub12 (hSub01 hT₀M₀)), hT₂ T₀ (hSub12 (hSub01 hT₀M₀)) hST₂⟩
-  have hNotCH : ¬ CHIn M₆b.carrier := m6b_ma_aleph1_sigmaCentred_implies_not_chIn hMA1SC
+  have hNotCH : ¬ CHIn M₆b.carrier := hMA1SC.not_chIn
   have h2ToPowW : HasInjectionIn M₆b.carrier (aleph2In M₆b.carrier)
       (TransitiveModel.powersetIn M₆b.carrier ZFSet.omega) :=
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn

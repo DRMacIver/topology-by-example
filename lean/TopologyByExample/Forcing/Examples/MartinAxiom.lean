@@ -9,10 +9,9 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.LateNames
+public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
 public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-public import TopologyByExample.Forcing.MartinAxiom.Towers
-public import TopologyByExample.Forcing.MartinAxiom.Unions
 import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
 
 /-!
@@ -28,7 +27,7 @@ at arbitrarily late stages. The final model satisfies Martin's axiom at `ℵ₁`
 * `fsIter_satisfies_MA_aleph1`: Martin's axiom in the final model.
 * `exists_ctm_martinAxiomAleph1`: a model of Martin's axiom at `ℵ₁`.
 * `exists_ctm_not_towerNumberEqAleph1`, `exists_ctm_not_boundingNumberEqAleph1`,
-  `exists_ctm_not_existsBinarySouslinTree`: the consequences.
+  `exists_ctm_not_existsBinarySouslinTree`, `exists_ctm_not_clubGuessingStar`: the consequences.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
@@ -166,5 +165,11 @@ theorem exists_ctm_not_existsBinarySouslinTree :
     ∃ M : CTM.{u}, ¬ ExistsBinarySouslinTreeIn M.carrier := by
   obtain ⟨M, hMA⟩ := exists_ctm_martinAxiomAleph1.{u}
   exact ⟨M, martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn hMA⟩
+
+/-- The principle `♣*` fails in some countable transitive model of ZFC. -/
+theorem exists_ctm_not_clubGuessingStar :
+    ∃ M : CTM.{u}, ¬ ClubGuessingStarIn M.carrier := by
+  obtain ⟨M, hMA⟩ := exists_ctm_martinAxiomAleph1.{u}
+  exact ⟨M, martinAxiomAleph1In_implies_not_clubGuessingStarIn hMA⟩
 
 end TopologyByExample.Forcing

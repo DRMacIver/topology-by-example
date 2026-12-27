@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 public import TopologyByExample.Forcing.Universe.Realised
-import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiPreservation.Antichain
 import TopologyByExample.Forcing.OstaszewskiPreservation.Discrete

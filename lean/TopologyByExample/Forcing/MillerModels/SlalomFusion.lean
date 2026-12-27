@@ -9,8 +9,6 @@ public import Mathlib.Data.Set.Card
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-public import TopologyByExample.Forcing.MartinAxiom.Towers
-public import TopologyByExample.Forcing.MartinAxiom.Unions
 public import TopologyByExample.Forcing.Miller.Cone
 public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Definability

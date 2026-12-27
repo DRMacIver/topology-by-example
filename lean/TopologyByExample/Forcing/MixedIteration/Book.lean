@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
+import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 

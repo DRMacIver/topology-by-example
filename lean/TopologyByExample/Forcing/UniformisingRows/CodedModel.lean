@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.UniformisingRows.CodedStep
 import TopologyByExample.Forcing.UniformisingRows.NamedBook

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 public import TopologyByExample.Forcing.UniformisingRows.ProductClass
 import TopologyByExample.Forcing.Boolean.ChainCondition
+import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.QSetIteration.Model
 
 /-!

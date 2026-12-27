@@ -339,9 +339,6 @@ public import TopologyByExample.Forcing.AutomorphismModels.Splitting.QSetStepRow
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplitSilver
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.SplittingTreeRows
 public import TopologyByExample.Forcing.AutomorphismModels.Stage
-public import TopologyByExample.Forcing.Axioms.CentredColours
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
-public import TopologyByExample.Forcing.Axioms.SmallSubposets
 public import TopologyByExample.Forcing.Boolean
 public import TopologyByExample.Forcing.Boolean.Algebra.Adjunction
 public import TopologyByExample.Forcing.Boolean.Algebra.Ambient
@@ -1186,10 +1183,12 @@ public import TopologyByExample.Forcing.Combinatorics.DiamondCH
 public import TopologyByExample.Forcing.Combinatorics.DiamondStar
 public import TopologyByExample.Forcing.Combinatorics.ListThinning
 public import TopologyByExample.Forcing.Combinatorics.PressingDown
+public import TopologyByExample.Forcing.Combinatorics.Pseudointersection
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Branches
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Diamond
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Levels
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Sealing
+public import TopologyByExample.Forcing.Combinatorics.Splitting
 public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 public import TopologyByExample.Forcing.CompactLSpaces.Approximation
 public import TopologyByExample.Forcing.CompactLSpaces.ApproximationLimit
@@ -2124,6 +2123,9 @@ public import TopologyByExample.Forcing.LongMixedTower.WideQSet
 public import TopologyByExample.Forcing.LongMixedTower.WideSplitting
 public import TopologyByExample.Forcing.LongMixedTower.WideStages
 public import TopologyByExample.Forcing.LongMixedTower.WideTraces
+public import TopologyByExample.Forcing.MartinAxiom.Approximation
+public import TopologyByExample.Forcing.MartinAxiom.Centred
+public import TopologyByExample.Forcing.MartinAxiom.CentredColours
 public import TopologyByExample.Forcing.Mathias.Basic
 public import TopologyByExample.Forcing.Mathias.Catch
 public import TopologyByExample.Forcing.Mathias.Coideal

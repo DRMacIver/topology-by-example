@@ -9,8 +9,6 @@ public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
-public import TopologyByExample.Forcing.MartinAxiom.Towers
-public import TopologyByExample.Forcing.MartinAxiom.Unions
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Bins
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Levels
 import Mathlib.MeasureTheory.Measure.SeparableMeasure

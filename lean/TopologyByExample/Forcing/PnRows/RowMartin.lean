@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PnRows.CentredOrder
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Axioms.HechlerBounding
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.Precaliber.Toolkit
 

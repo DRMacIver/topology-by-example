@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.SmallSubposets
 public import TopologyByExample.Forcing.Examples.MartinAxiom
+public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
-import TopologyByExample.Forcing.Axioms.CentredColours
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
+public import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
 import TopologyByExample.Forcing.Iteration.FiniteSupport.FormulaBook
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
@@ -166,7 +167,7 @@ theorem exists_forces_martinAxiomAleph1SigmaCentredIn (M : CTM.{u})
       hbh hG Q hQi (fun π hπ hπf hπ0 hπs ↦ ?_) h𝒟 h𝒟i h𝒟d
     · have h' := h.1 rfl
       exact ⟨h'.refl, h'.top, h'.trans, fun A hA ↦ h'.bounded A (hN hA)⟩
-    · obtain ⟨c, hcN, hcs, hct, hcc⟩ := hQ.exists_colours (hs h1) h0
+    · obtain ⟨c, hcN, hcs, hct, hcc⟩ := hQ.exists_colours (hs h1)
         (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (fun A hA ↦ by
           obtain ⟨h, h', n, f, hf, hfb⟩ := (mem_finSubsetsIn h1).mp hA
           exact ⟨hs h, h', n, f, hs hf, hfb⟩) hπ hπf hπs

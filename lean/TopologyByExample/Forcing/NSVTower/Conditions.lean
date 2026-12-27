@@ -14,8 +14,6 @@ public import TopologyByExample.Forcing.Cohen.Profiles
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.Logic.CountableModels
 public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
-public import TopologyByExample.Forcing.MartinAxiom.LadderChain
-public import TopologyByExample.Forcing.MartinAxiom.LadderPoset
 public import TopologyByExample.Forcing.Preservation.PowerBounds
 
 /-!

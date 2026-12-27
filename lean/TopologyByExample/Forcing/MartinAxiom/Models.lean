@@ -20,9 +20,6 @@ public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
 public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
 public import TopologyByExample.Forcing.Logic.CountableModels
 public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
-public import TopologyByExample.Forcing.MartinAxiom.Definitions
-public import TopologyByExample.Forcing.MartinAxiom.LadderChain
-public import TopologyByExample.Forcing.MartinAxiom.LadderPoset
 public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat

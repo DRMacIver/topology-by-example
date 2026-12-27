@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.FillingAxiom.Model
 public import TopologyByExample.Forcing.MixedIteration.Axiom
 public import TopologyByExample.Forcing.QSetIteration.Stage
