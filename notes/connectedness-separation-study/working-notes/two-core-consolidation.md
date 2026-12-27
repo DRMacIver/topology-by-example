@@ -57,8 +57,8 @@ $p$. A different dispersion point is excluded by the first remainder,
 which stays connected after removing any point other than $p$.
 Countability of the deletion gives Polishness. The connected deletion
 in the [weighted and ideal versions](two-core-weighted-removal.md) is
-formalized in `Theorems/WeightedRemoval`. The versions retaining a
-candidate remain informal. Their thinning step must retain positive size in the ideal,
+formalized in `Theorems/WeightedRemoval`, with the versions
+[retaining a candidate](../../deferred-proofs/candidate-deletions.md). Their thinning step must retain positive size in the ideal,
 which infinitude alone does not ensure.
 
 ## What survives refinement

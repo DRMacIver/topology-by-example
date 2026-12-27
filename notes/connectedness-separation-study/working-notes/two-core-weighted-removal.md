@@ -3,9 +3,10 @@
 This is an informal extension of [infinite removal](two-core-infinite-removal.md).
 The connected deletion for any Fσ P-ideal, including the finite-weight
 case, is formalized in `Theorems/WeightedRemoval` by the argument in the
-[proof guide](../../deferred-proofs/positive-deletions.md). Retaining a
-candidate, allowing the surviving subcandidate to vary, and the
-simultaneous version for countably many spaces have not been formalized.
+[proof guide](../../deferred-proofs/positive-deletions.md). The versions
+that retain a candidate, or let the surviving subcandidate vary, are
+treated in the [guide to candidates](../../deferred-proofs/candidate-deletions.md).
+The simultaneous version for countably many spaces has not been formalized.
 A candidate is a nontrivial Polish
 biconnected space without a dispersion point.
 
