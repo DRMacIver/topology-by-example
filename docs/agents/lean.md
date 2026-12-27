@@ -283,6 +283,12 @@ to avoid accidentally regressing either number.
      Do not rerun a failed worker on its own (`gh run rerun --failed`): it measures its
      speed again, so its rebalanced share can differ from what the other workers built.
      Use a full rerun. If every worker passed, rerunning only the merge job is safe.
+   - **Turns (`wait-turn`, the last step of `lean-plan`)**: a worker holds its runner while it waits
+     for its siblings, so several cold builds at once can each get a few runners and time out together
+     (2026-12-27). A cold build therefore starts its workers only when the runners can hold them beside
+     the builds ahead of it: pushes to `main` first, then the oldest run. A pull request opened in a
+     burst can show "Lean plan" as running for a long time; it is waiting. If the queue cannot be read,
+     or after five hours, the build goes ahead.
    - **Wave 0 speed calibration & adaptive rebalancing**: workers boot once, mount the SquashFS
      deps image, and build Wave 0 (`20s` budget, zero duplication) to measure live per-VM speed
      ratios (GitHub runners vary ~0.72x–1.38x). After syncing Waves 0, 1, and 2, every worker and
