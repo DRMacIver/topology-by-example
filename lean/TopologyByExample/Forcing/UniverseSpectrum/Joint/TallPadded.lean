@@ -45,6 +45,7 @@ theorem builds_martin_towerFamily_dominating :
   obtain ⟨B⟩ := exists_blocks (N := M.carrier)
   let I : Frame M.carrier := .allPreorders (W := aleph3In M.carrier) (L := B.L) aleph3In_mem B.mem
     B.ord (omega_subset_alephNatIn 3 ZFSet.omega_zero)
+  have : I.AllPreorders := ⟨id⟩
   have hw : I.W = aleph3In M.carrier := rfl
   have hi : HasInjectionIn M.carrier I.L (aleph3In M.carrier) := B.size
   have hwi : HasInjectionIn M.carrier I.W (aleph3In M.carrier) :=

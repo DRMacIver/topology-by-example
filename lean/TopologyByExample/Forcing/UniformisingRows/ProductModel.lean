@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
-public import TopologyByExample.Forcing.UniformisingRows.ProductStages
+public import TopologyByExample.Forcing.CoherentTree.Iteration
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.GenericLSpace.MixedBook
 import TopologyByExample.Forcing.RandomTreeIteration.QSet
@@ -136,7 +136,8 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
     obtain ⟨e, he, h⟩ := h K hK
     rw [h1M] at h
     exact ⟨e, he, (hΨi _ _ _).mp h⟩
-  refine ⟨B, fsIter_prod_hasCCC_of_step B.mem B.func hT fun β hβ hP K hK Q hQP hQl ↦ ?_,
+  refine ⟨B, fun α hα ↦ prod_hasCCC_of_step (fsFrame M.carrier) B.mem B.func
+    (T := fun _ : Unit ↦ T) (fun _ ↦ hT) (fun β hβ hP K hK Q hQP hQl _ ↦ ?_) α hα (),
     fun β hβ K hK ↦ ?_, hhit, fun G hG ↦ ?_⟩
   · have hccc : HasCCC M.carrier (FSBook.before M B.mem B.func hβ) :=
       fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)
@@ -148,7 +149,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
       exact h
     · obtain ⟨c, hc, hcl, hcc⟩ := (good_of_isCopy hL hβ (hcopy hβ h)).2 K hK
       refine b3_prod_hasCCC_of_sigmaCentred Q _ (isSigmaCentredIn_of_colours (M := M.carrier) Q
-        (hQP ▸ hW) hc (hQP ▸ hcl.func) fun n _ A hA hAn ↦ ?_) (lift_hasCCC_of_prod hccc hP hK)
+        (hQP ▸ hW) hc (hQP ▸ hcl.func) fun n _ A hA hAn ↦ ?_) (lift_hasCCC_of_prod hccc (hP ()) hK)
       rw [hQP] at hA ⊢
       rw [hQl]
       exact hcc {ξ | ξ ∈ A} ((mem_finSubsetsIn_iff hW).mp hA).2 n hAn

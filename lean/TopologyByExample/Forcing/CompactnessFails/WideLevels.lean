@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport
 /-!
 # Iterations of length `ω₁` with a large continuum
 
-* `hasInjectionIn_finPartialFunsIn`: the number of finite partial functions.
 * `Frame.short`: iterations of length `ω₁` of posets on `ω₂`.
 * `Frame.isLevels`: in a ccc iteration of length `ω₁` each subset of a countable set of the ground
   model belongs to an earlier extension, and the earlier extensions are uniformly definable.
@@ -31,102 +30,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CompactnessFails
 
-private theorem empty_mem_finPartialFunsIn {M : Set ZFSet.{u}} [TransitiveModel M] {A C : ZFSet.{u}}
-    (hA : A ∈ M) (hC : C ∈ M) : ∅ ∈ finPartialFunsIn M A C := by
-  have hdom : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp [mem_dom]
-  exact (mem_finPartialFunsIn hA hC).mpr ⟨empty_mem M, ZFSet.empty_subset _,
-    ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩,
-    by rw [hdom]; exact isFiniteIn_empty⟩
-
-/-- There are at most `κ` finite partial functions between sets of size at most `κ`. -/
-theorem hasInjectionIn_finPartialFunsIn {M : Set ZFSet.{u}} [TransitiveModel M] {A C κ : ZFSet.{u}}
-    (hA : A ∈ M) (hC : C ∈ M) (hκM : κ ∈ M) (hκ : IsCardinalIn M κ) (hωκ : ZFSet.omega ⊆ κ)
-    (hAκ : HasInjectionIn M A κ) (hCκ : HasInjectionIn M C κ) :
-    HasInjectionIn M (finPartialFunsIn M A C) κ := by
-  let B := ZFSet.prod A C
-  have hBM : B ∈ M := TransitiveModel.prod_mem hA hC
-  have hPM := finPartialFunsIn_mem (M := M) hA hC
-  have hFB := finSeqs_mem_of_mem hBM
-  have hF2 := finSeqs_mem_of_mem hκM
-  let Φ := ZFSet.sep (fun pr => ∃ s p, pr = ZFSet.pair s p ∧ s ∈ finSeqs B ∧
-      p ∈ finPartialFunsIn M A C ∧
-      ((ran s ∈ finPartialFunsIn M A C ∧ p = ran s) ∨
-       (ran s ∉ finPartialFunsIn M A C ∧ p = ∅)))
-    (ZFSet.prod (finSeqs B) (finPartialFunsIn M A C))
-  have hΦM : Φ ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ s p, ρ 0 = ZFSet.pair s p ∧ s ∈ ρ 1 ∧ p ∈ ρ 2 ∧
-          ((∃ r ∈ ρ 2, (∀ z ∈ r, z ∈ ran s) ∧ (∀ z ∈ ran s, z ∈ r) ∧ p = r) ∨
-           ((∀ r ∈ ρ 2, ¬ ((∀ z ∈ r, z ∈ ran s) ∧ (∀ z ∈ ran s, z ∈ r))) ∧ p = ∅))) :=
-      PureDelta0.bex_pair 0 ((PureDelta0.mem 1 3).and ((PureDelta0.mem 0 4).and
-        ((PureDelta0.bex 4 ((PureDelta0.ball 0 (PureDelta0.mem_ran 0 3)).and
-          ((PureDelta0.ball_ran 2 (PureDelta0.mem 0 1)).and (PureDelta0.eq 1 0)))).or
-         ((PureDelta0.ball 4 (((PureDelta0.ball 0 (PureDelta0.mem_ran 0 3)).and
-          (PureDelta0.ball_ran 2 (PureDelta0.mem 0 1))).not)).and (PureDelta0.isEmpty 0)))))
-    have hD1 := hRaw.toDefinable1 (M := M) [finSeqs B, finPartialFunsIn M A C] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-      refine exists_congr fun s => exists_congr fun p => and_congr_right fun _ =>
-        and_congr_right fun _ => and_congr_right fun _ => ?_
-      have hEqRan : ∀ r, ((∀ z ∈ r, z ∈ ran s) ∧ (∀ z ∈ ran s, z ∈ r)) ↔ r = ran s := fun r =>
-        ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun z => ⟨h1 z, h2 z⟩,
-         fun h => h ▸ ⟨fun _ hz => hz, fun _ hz => hz⟩⟩
-      exact or_congr
-        ⟨fun ⟨r, hrP, h1, h2, hpr⟩ => by rw [hpr, ← (hEqRan r).mp ⟨h1, h2⟩]; exact ⟨hrP, rfl⟩,
-         fun ⟨hrP, hpr⟩ => ⟨ran s, hrP, fun _ h => h, fun _ h => h, hpr⟩⟩
-        (and_congr_left fun _ =>
-          ⟨fun hall hrP => hall (ran s) hrP ⟨fun _ h => h, fun _ h => h⟩,
-           fun hnot r hrP hiff => hnot ((hEqRan r).mp hiff ▸ hrP)⟩))
-      (TransitiveModel.prod_mem hFB hPM)
-  have hSurj : HasSurjectionIn M (finSeqs B) (finPartialFunsIn M A C) := by
-    refine ⟨Φ, hΦM, ⟨fun pr hpr => (ZFSet.mem_sep.mp hpr).1, fun s hs => ?_⟩, fun p hp => ?_⟩
-    · by_cases hrP : ran s ∈ finPartialFunsIn M A C
-      · refine ⟨ran s, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hrP⟩,
-          s, ran s, rfl, hs, hrP, Or.inl ⟨hrP, rfl⟩⟩, fun p' hp' => ?_⟩
-        obtain ⟨_, _, _, hp, _, _, ⟨_, rfl⟩ | ⟨hno, _⟩⟩ := ZFSet.mem_sep.mp hp'
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; rfl
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact (hno hrP).elim
-      · have h0P := empty_mem_finPartialFunsIn (M := M) hA hC
-        refine ⟨∅, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, h0P⟩,
-          s, ∅, rfl, hs, h0P, Or.inr ⟨hrP, rfl⟩⟩, fun p' hp' => ?_⟩
-        obtain ⟨_, _, _, hp, _, _, ⟨hyes, _⟩ | ⟨_, rfl⟩⟩ := ZFSet.mem_sep.mp hp'
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact (hrP hyes).elim
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; rfl
-    · obtain ⟨hpM, hpSub, hpFn, k, f, hfM, hfI, hfS⟩ := (mem_finPartialFunsIn hA hC).mp hp
-      let eval := ZFSet.sep (fun q => ∃ x y, q = ZFSet.pair x y ∧ ∃ v, y = ZFSet.pair x v ∧ y ∈ p)
-        (ZFSet.prod (dom p) B)
-      have hEvalFunc : ZFSet.IsFunc (dom p) B eval := by
-        refine ⟨fun q hq => (ZFSet.mem_sep.mp hq).1, fun x hx => ?_⟩
-        obtain ⟨v, hxv⟩ := mem_dom.mp hx
-        refine ⟨ZFSet.pair x v, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hpSub hxv⟩,
-          x, ZFSet.pair x v, rfl, v, rfl, hxv⟩, fun y hy => ?_⟩
-        obtain ⟨_, _, _, hq, v', rfl, hxv'⟩ := ZFSet.mem_sep.mp hy
-        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq
-        rw [hpFn.2 x v' v hxv' hxv]
-      let s := compFunc (zfNat.{u} k) (dom p) B f eval
-      have hsIn : s ∈ finSeqs B := mem_finSeqs.mpr
-        ⟨zfNat k, zfNat_mem_omega k, isFunc_compFunc hfI.1 hEvalFunc⟩
-      have hRanEq : ran s = p := by
-        ext y; rw [mem_ran]; constructor
-        · rintro ⟨i, hiy⟩
-          obtain ⟨_, _, x, _, _, hxy⟩ := pair_mem_compFunc.mp hiy
-          obtain ⟨_, _, _, hq, v, rfl, hxv⟩ := ZFSet.mem_sep.mp hxy
-          obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq; exact hxv
-        · intro hyp
-          obtain ⟨x, v, rfl⟩ := hpFn.1 y hyp
-          obtain ⟨i, hik, hix⟩ := hfS.2 x (mem_dom.mpr ⟨v, hyp⟩)
-          exact ⟨i, pair_mem_compFunc.mpr ⟨hik, hpSub hyp, x, mem_dom.mpr ⟨v, hyp⟩, hix,
-            ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨v, hyp⟩, hpSub hyp⟩,
-              x, ZFSet.pair x v, rfl, v, rfl, hyp⟩⟩⟩
-      exact ⟨s, hsIn, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hsIn, hp⟩,
-        s, p, rfl, hsIn, hp, Or.inl ⟨hRanEq.symm ▸ hp, hRanEq.symm⟩⟩⟩
-  exact hasInjectionIn_trans hPM hFB hκM (hasInjectionIn_of_hasSurjectionIn hPM hFB hSurj)
-    (hasInjectionIn_trans hFB hF2 hκM (hasInjectionIn_finSeqs_map hBM hκM
-      (hasInjectionIn_prod_of_bounds hκM hκ hωκ hA hC hAκ hCκ))
-      (hasInjectionIn_finSeqs_card hκM hκ hωκ hF2))
-
 private theorem level_mem {N : Set ZFSet.{u}} [TransitiveModel N] {A L Q F g : ZFSet.{u}}
     (hA : A ∈ N) (hL : L ∈ N) (hQ : Q ∈ N) (hF : F ∈ N) (hg : g ∈ N)
     (hP : powersetIn N A ∈ N) : ZFSet.sep (fun p ↦ ∃ β ∈ L, ∃ x ∈ powersetIn N A,
@@ -145,6 +48,9 @@ namespace Frame
 def short (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M :=
   .allPreorders (W := aleph2In M) (L := aleph1In M) aleph2In_mem aleph1In_mem isOrdinal_aleph1In
     (omega_subset_alephNatIn 2 ZFSet.omega_zero)
+
+instance (N : Set ZFSet.{u}) [TransitiveModel N] : (short N).AllPreorders :=
+  ⟨id⟩
 
 /-- The stages have size at most `ℵ₂`. -/
 theorem hasInjectionIn_conds_short {M : Set ZFSet.{u}} [TransitiveModel M] {α : ZFSet.{u}}

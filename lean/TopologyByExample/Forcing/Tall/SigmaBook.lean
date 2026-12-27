@@ -64,7 +64,7 @@ structure SigmaBook (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.ca
   stages : ∀ (T : ForcingPoset M.carrier) (α : ZFSet.{u}) (hα : α ∈ I.L), I.StageCCC hb hbf T hα
 
 /-- The iteration can be built for any list of proposals. -/
-theorem exists_sigmaBook (I : Frame M.carrier) (hr : raw ∈ M.carrier)
+theorem exists_sigmaBook (I : Frame M.carrier) [I.AllPreorders] (hr : raw ∈ M.carrier)
     (hrf : ZFSet.IsFunc I.L I.names raw) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
       SigmaBook I hb hbf raw := by
@@ -76,7 +76,7 @@ theorem exists_sigmaBook (I : Frame M.carrier) (hr : raw ∈ M.carrier)
       have hS : S ∈ (M.extend _ hK).carrier := I.eval_mem_ext hs (apply_mem_codomain hrf hα)
         (genericSet_mem_genericExtension _ hK.toIsFilter)
       by_cases h : Centred (M.extend _ hK).carrier ZFSet.omega I.W S
-      · exact ⟨S, hS, ZFSet.sep_subset, Or.inl ⟨h, rfl⟩⟩
+      · exact ⟨S, hS, nameValue_subset, Or.inl ⟨h, rfl⟩⟩
       exact ⟨_, prod_mem (hs I.W_mem) (hs I.W_mem), subset_rfl,
         Or.inr ⟨h, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩⟩)
   have hs (T : ForcingPoset M.carrier) (α) (hα : α ∈ I.L) : I.StageCCC hb hbf T hα :=
@@ -84,7 +84,7 @@ theorem exists_sigmaBook (I : Frame M.carrier) (hr : raw ∈ M.carrier)
   refine ⟨book, hb, hbf, ⟨I.ccc hb hbf _ _ (fun α hα _ ↦ hs _ α hα),
     fun α hα ↦ (h α hα).1, fun α hα ↦ ?_, fun α hα K hK ha ↦
       (((h α hα).2 K hK).resolve_right fun hn ↦ hn.1 ha).2⟩, hs⟩
-  refine (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
+  refine AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
     (apply_mem_codomain hbf hα)).mpr fun K hK ↦ ?_
   let R := I.eval (apply book α) (genericSet (I.before hb hbf hα) K)
   have hits {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ R) := (I.mem_eval.mp h)

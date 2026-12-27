@@ -34,6 +34,9 @@ def frame (N : Set ZFSet.{u}) [TransitiveModel N] : Frame N :=
   .allPreorders (W := aleph2In N) (L := aleph3In N) aleph2In_mem aleph3In_mem isOrdinal_aleph3In
     (omega_subset_alephNatIn 2 ZFSet.omega_zero)
 
+instance (N : Set ZFSet.{u}) [TransitiveModel N] : (frame N).AllPreorders :=
+  ⟨id⟩
+
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 theorem limit : IsLimitOrdinal (aleph3In N) :=

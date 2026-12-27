@@ -309,7 +309,7 @@ theorem eventuallySplits (hT : HasCCC M.carrier T) {A : ZFSet.{u}} (hA : A ∈ M
   refine I.step_of_test_sets hb hbf hA hβ hδ (hc _ _) (hc _ _) (h.good hβ) hK hL rfl hr hz
     (fun Neg hn Pos hnm hpm hnp ξ₀ hex ↦ ?_) hs
   rcases hm with ⟨-, e, he, hc⟩ | ⟨-, hA, hR⟩ | ⟨-, -, e, he, hc⟩
-  · exact Hechler.exists_test_sets hc (hsub I.W_mem) he hn hnm hpm hnp ZFSet.sep_subset hex
+  · exact Hechler.exists_test_sets hc (hsub I.W_mem) he hn hnm hpm hnp nameValue_subset hex
   · have hQ := h.stage_hasCCC hrf hB hTP hTc hβ hL
     rw [hR] at hnm hpm hex ⊢
     rw [← h1] at hA hnm hpm hex hR ⊢
@@ -318,7 +318,7 @@ theorem eventuallySplits (hT : HasCCC M.carrier T) {A : ZFSet.{u}} (hA : A ∈ M
     exact CountableTraces.exists_test_sets (h1 ▸ aleph1In_subset) hS hA.traces (Q := Q)
       rfl hR hQ hA.trans hn hnm hpm hnp hex
   · exact Avoid.exists_test_sets hc (hsub hB) hS (hsub I.W_mem) he hn hnm hpm hnp
-      ZFSet.sep_subset hex
+      nameValue_subset hex
 
 omit hrf hB hTP hTc in
 /-- A stage at which `raw` names the empty relation uses Hechler forcing. -/
@@ -329,7 +329,7 @@ theorem isHechlerStage {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L)
   have hS : (wide M.carrier).eval (apply raw β)
       (genericSet ((wide M.carrier).before hb hbf hβ) K) = ∅ := by
     refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
-    obtain ⟨hz, x, hx, -⟩ := ZFSet.mem_sep.mp hz
+    obtain ⟨hz, x, hx, -⟩ := mem_nameValue.mp hz
     have hf := ((mem_funsIn (prod_mem (wide M.carrier).W_mem (wide M.carrier).W_mem)
       (cntSubsetsIn_mem ((wide M.carrier).conds_mem (wide M.carrier).L_mem))).mp
         (wide M.carrier).empty_nice).2

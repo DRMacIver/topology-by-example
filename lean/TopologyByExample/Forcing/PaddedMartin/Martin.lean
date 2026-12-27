@@ -52,7 +52,7 @@ private theorem directed {N : Set ZFSet.{u}} {H c W S : ZFSet.{u}} (h0 : ∅ ∈
 
 /-- If all orders on ω₁ are proposed cofinally often, the final extension satisfies
 Martin's axiom for ℵ₁ dense sets. -/
-theorem Book.martin (h : Book I hb hbf raw) (hw : I.W = aleph3In M.carrier)
+theorem Book.martin [I.AllPreorders] (h : Book I hb hbf raw) (hw : I.W = aleph3In M.carrier)
     (hlim : IsLimitOrdinal I.L)
     (hbound : ∀ K ∈ M.carrier, HasInjectionIn M.carrier K (aleph1In M.carrier) →
       K ⊆ I.L → ∃ γ ∈ I.L, K ⊆ γ)

@@ -49,7 +49,7 @@ theorem exists_isCopy {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L)
   have hS : (wide M.carrier).eval (apply raw β)
       (genericSet ((wide M.carrier).before hb hbf hβ) K) = ∅ := by
     refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
-    obtain ⟨hz, x, hx, -⟩ := ZFSet.mem_sep.mp hz
+    obtain ⟨hz, x, hx, -⟩ := mem_nameValue.mp hz
     have hf := ((mem_funsIn (prod_mem (wide M.carrier).W_mem (wide M.carrier).W_mem)
       (cntSubsetsIn_mem ((wide M.carrier).conds_mem (wide M.carrier).L_mem))).mp
         (wide M.carrier).empty_nice).2

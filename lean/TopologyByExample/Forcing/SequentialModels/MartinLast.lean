@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.SequentialModels.MartinIterand
-import TopologyByExample.Forcing.CoherentTree.Martin
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 
 /-!
@@ -84,7 +84,9 @@ theorem UsesMartin.martinAxiomFor (hst : UsesMartin hΛ hb S) (hC : IsCode T θ 
   intro Q hQ hQi 𝒟 h𝒟 h𝒟i h𝒟d
   obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := b3_transfer_sc_surj Q hQi
   obtain ⟨le, hle, hles, hlei⟩ := b3_transfer_sc_pullback_le Q hπ hπf
-  obtain ⟨E, hE, hEs, hEd, hEc⟩ := exists_dense_code Q hπ hπf hπs h𝒟 h𝒟i h𝒟d
+  obtain ⟨E, hE, hEs, hEd, hEc'⟩ := exists_dense_relation Q aleph1In_mem hπ hπf hπs h𝒟 h𝒟i h𝒟d
+  have hEc (D) (hD : D ∈ 𝒟) : ∃ γ ∈ aleph1In N, ∀ ξ ∈ aleph1In N, ZFSet.pair γ ξ ∈ E →
+      apply π ξ ∈ D := (hEc' D hD).imp fun _ h ↦ ⟨h.1, fun ξ _ ↦ h.2 ξ⟩
   rw [hω] at hπf hπs hles hlei hEs hEd hEc
   have hv {ξ} (hξ : ξ ∈ aleph1In M.carrier) := apply_mem_codomain hπf hξ
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero

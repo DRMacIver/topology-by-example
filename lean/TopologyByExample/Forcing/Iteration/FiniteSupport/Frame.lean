@@ -163,6 +163,14 @@ def allPreorders {W L : ZFSet.{u}} (hW : W ∈ M) (hL : L ∈ M) (ho : ZFSet.IsO
   good_definable := definable_namesPreorder hW
   good_preorder := id
 
+/-- All names for preorders are used at every stage. -/
+class AllPreorders : Prop where
+  good : ∀ {α l F}, NamesPreorder I.W (finPartialFunsIn M α I.W) l ∅ F → I.Good α l F
+
+instance {W L : ZFSet.{u}} (hW : W ∈ M) (hL : L ∈ M) (ho : ZFSet.IsOrdinal L) (h0 : ∅ ∈ W) :
+    (allPreorders hW hL ho h0).AllPreorders :=
+  ⟨id⟩
+
 /-- The conditions of the stage `α`: finite partial functions from `α` to `W` in `M`. -/
 def conds (α : ZFSet.{u}) : ZFSet.{u} := finPartialFunsIn M α I.W
 

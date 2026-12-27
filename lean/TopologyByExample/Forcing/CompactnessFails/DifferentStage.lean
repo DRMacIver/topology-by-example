@@ -246,7 +246,7 @@ variable {M : CTM.{u}} (I : Frame M.carrier)
           (I.eval (apply book β) (genericSet (I.before hb hbf hβ) K))
 
 /-- An iterand which is a stage or trivial. -/
-private theorem different_stage {B Q book : ZFSet.{u}} (hb : book ∈ M.carrier)
+private theorem different_stage [I.AllPreorders] {B Q book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (hc : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hβ) K),
       (Unbounded (M.extend _ hK).carrier I.W B ∧
@@ -256,7 +256,7 @@ private theorem different_stage {B Q book : ZFSet.{u}} (hb : book ∈ M.carrier)
         I.eval (apply book β) (genericSet (I.before hb hbf hβ) K))) :
     I.Good β (I.le book β) (apply book β) ∧
       ∀ T : ForcingPoset M.carrier, I.StageCCC hb hbf T hβ := by
-  refine ⟨(I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
+  refine ⟨AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
     (apply_mem_codomain hbf hβ)).mpr fun K hK ↦ ?_, fun T ↦
       I.stageCCC_of_sigmaCentred hb hbf T hβ fun hg K hK ↦ ?_⟩
   · rcases hc K hK with ⟨-, h⟩ | ⟨-, h⟩
@@ -276,7 +276,7 @@ private theorem different_stage {B Q book : ZFSet.{u}} (hb : book ∈ M.carrier)
 /-- **The iteration of stages.** If stages exist in ccc extensions in which the family is
 unbounded, then there is an iteration whose iterands are stages as long as the family is
 unbounded. -/
-theorem exists_different_book {B : ZFSet.{u}} (hB : B ∈ M.carrier)
+theorem exists_different_book [I.AllPreorders] {B : ZFSet.{u}} (hB : B ∈ M.carrier)
     (hex : ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
       (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) →
       ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),

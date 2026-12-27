@@ -157,7 +157,7 @@ theorem fewTraces_limit (hα : α ∈ N) (ho : ZFSet.IsOrdinal α)
     obtain ⟨p, hp, hno⟩ := hall
     have hs : insert ζ (dom p) ⊆ α := fun _ hx ↦
       (ZFSet.mem_insert_iff.mp hx).elim (fun e ↦ e ▸ hζ) fun hd ↦ hcond.dom_subset (hTQ hp) hd
-    obtain ⟨β, hβ, hb⟩ := lma_exists_bound_finite_subset_limit ho
+    obtain ⟨β, hβ, hb⟩ := exists_bound_finite_subset_limit ho
       (fun h ↦ ZFSet.notMem_empty ζ (h ▸ hζ)) hl hs
       (isFiniteIn_insert hζN (dom_mem (trans hT hp)) (hcond _ (hTQ hp)).2.2)
     have hζβ := (ho.mem hβ).isTransitive _ (hb (ZFSet.mem_insert _ _))

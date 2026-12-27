@@ -166,7 +166,7 @@ theorem cccPreorders_exists_filter {L : ZFSet.{u}} (hLM : L ∈ M.carrier) (ho :
     {σ : ℕ → ZFSet.{u}} (hσ : ∀ i, σ i ∈ M.carrier)
     {Y₁ : ZFSet.{u}} (hY₁ : Y₁ ∈ M.carrier)
     (hY₁κ : HasInjectionIn M.carrier Y₁ (aleph1In M.carrier))
-    (hpre : ∀ (N : Set ZFSet.{u}) (R Z : ZFSet.{u}), Ψ N (envCons Z (envCons R σ)) →
+    (hpre : ∀ (N : Set ZFSet.{u}) (R Z : ZFSet.{u}), Z ∈ N → Ψ N (envCons Z (envCons R σ)) →
       BoundedPreorder N (aleph1In M.carrier) R)
     (hdown : ∀ N N' : CTM.{u}, N.carrier ⊆ N'.carrier → ∀ X ∈ N.carrier, ∀ Z ∈ N.carrier,
       Ψ N'.carrier (envCons Z (envCons X σ)) → Ψ N.carrier (envCons Z (envCons X σ)))
@@ -217,8 +217,8 @@ theorem cccPreorders_exists_filter {L : ZFSet.{u}} (hLM : L ∈ M.carrier) (ho :
       exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩) hZ hZY hΨZ
   exact ⟨F, hF, α₀, hα₀, fun α hα h0 ↦ ⟨⟨hα, (h α hα h0).1⟩,
     cccPreorders_good hb hLM ho hbf hα hF fun K hK ↦ by
-      obtain ⟨Z, -, hZ⟩ := (h α hα h0).1 K hK
-      exact hpre _ _ _ hZ, (h α hα h0).2⟩⟩
+      obtain ⟨Z, hZM, hZ⟩ := (h α hα h0).1 K hK
+      exact hpre _ _ _ hZM hZ, (h α hα h0).2⟩⟩
 
 /-- **Martin's axiom.** If the length is not the supremum of `ℵ₁` smaller ordinals and the book uses
 each name at arbitrarily late stages, then the final model satisfies Martin's axiom at `ℵ₁`. -/
@@ -240,7 +240,7 @@ theorem cccPreorders_martinAxiomAleph1In {L : ZFSet.{u}} (hLM : L ∈ M.carrier)
   refine cccPreorders_exists_filter hb hLM ho hbf hL
     (Ψ := fun N ρ ↦ ρ 3 = ∅ → BoundedPreorder N (ρ 2) (ρ 1)) (pureFormula_boundedPreorder 1 2 3) hσ
     (empty_mem _) (hasInjectionIn_of_subset (empty_mem _) (ZFSet.empty_subset _))
-    (fun N R Z h ↦ h rfl) (fun N N' hN X _ Z _ h _ ↦ ?_) (fun α hα K hK ↦ ⟨∅,
+    (fun N R Z _ h ↦ h rfl) (fun N N' hN X _ Z _ h _ ↦ ?_) (fun α hα K hK ↦ ⟨∅,
       empty_mem (M.extend _ hK).carrier, fun _ ↦ boundedPreorder_prod (cccPreorders hLM ho).zero⟩)
     (fun F hF α₀ hα₀ _ ↦ hhit F hF α₀ hα₀) hG Q hQ (fun π hπ hπf hπ0 hπs ↦ ⟨∅,
       empty_mem (M.extend _ hG).carrier, ZFSet.empty_subset _, fun _ ↦ ?_⟩) h𝒟 h𝒟i h𝒟d

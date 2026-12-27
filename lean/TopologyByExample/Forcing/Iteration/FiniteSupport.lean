@@ -7,11 +7,13 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
+public import TopologyByExample.Forcing.Cardinals.SmallSubsets
 public import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Generic
 public import TopologyByExample.Forcing.Preservation.CCCAlephs
 public import TopologyByExample.Forcing.Preservation.NiceNames
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
 import TopologyByExample.Forcing.Iteration.Listing
 
 /-!
@@ -104,386 +106,51 @@ theorem fsNicePreorders_mem : fsNicePreorders M ∈ M :=
   TransitiveModel.funsIn_mem (TransitiveModel.prod_mem aleph1In_mem aleph1In_mem)
     (cntSubsetsIn_mem (fsDomain_mem aleph2In_mem))
 
-/-- `fsDomain M ω₂^M` injects into `ω₂^M` inside `M`. -/
-theorem hasInjectionIn_fsDomain_aleph2 :
-    HasInjectionIn M (fsDomain M (aleph2In M)) (aleph2In M) := by
-  have hω1M : aleph1In M ∈ M := aleph1In_mem
-  have hω2M : aleph2In M ∈ M := aleph2In_mem
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  let B := ZFSet.prod (aleph2In M) (aleph1In M)
-  have hBM : B ∈ M := TransitiveModel.prod_mem hω2M hω1M
-  have hPM := fsDomain_mem (M := M) hω2M
-  have hFB := finSeqs_mem_of_mem hBM
-  have hF2 := finSeqs_mem_of_mem hω2M
-  let Φ := ZFSet.sep (fun pr => ∃ s p, pr = ZFSet.pair s p ∧ s ∈ finSeqs B ∧
-      p ∈ fsDomain M (aleph2In M) ∧
-      ((ran s ∈ fsDomain M (aleph2In M) ∧ p = ran s) ∨
-       (ran s ∉ fsDomain M (aleph2In M) ∧ p = ∅)))
-    (ZFSet.prod (finSeqs B) (fsDomain M (aleph2In M)))
-  have hΦM : Φ ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ s p, ρ 0 = ZFSet.pair s p ∧ s ∈ ρ 1 ∧ p ∈ ρ 2 ∧
-          ((∃ r ∈ ρ 2, (∀ z ∈ r, z ∈ ran s) ∧ (∀ z ∈ ran s, z ∈ r) ∧ p = r) ∨
-           ((∀ r ∈ ρ 2, ¬ ((∀ z ∈ r, z ∈ ran s) ∧ (∀ z ∈ ran s, z ∈ r))) ∧ p = ∅))) :=
-      PureDelta0.bex_pair 0 ((PureDelta0.mem 1 3).and ((PureDelta0.mem 0 4).and
-        ((PureDelta0.bex 4 ((PureDelta0.ball 0 (PureDelta0.mem_ran 0 3)).and
-          ((PureDelta0.ball_ran 2 (PureDelta0.mem 0 1)).and (PureDelta0.eq 1 0)))).or
-         ((PureDelta0.ball 4 (((PureDelta0.ball 0 (PureDelta0.mem_ran 0 3)).and
-          (PureDelta0.ball_ran 2 (PureDelta0.mem 0 1))).not)).and (PureDelta0.isEmpty 0)))))
-    have hD1 := hRaw.toDefinable1 (M := M) [finSeqs B, fsDomain M (aleph2In M)] (fun z hz => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-      rcases hz with rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-      refine exists_congr fun s => exists_congr fun p => and_congr_right fun _ =>
-        and_congr_right fun _ => and_congr_right fun _ => ?_
-      have hEqRan : ∀ r, ((∀ z ∈ r, z ∈ ran s) ∧ (∀ z ∈ ran s, z ∈ r)) ↔ r = ran s := fun r =>
-        ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun z => ⟨h1 z, h2 z⟩,
-         fun h => h ▸ ⟨fun _ hz => hz, fun _ hz => hz⟩⟩
-      exact or_congr
-        ⟨fun ⟨r, hrP, h1, h2, hpr⟩ => by rw [hpr, ← (hEqRan r).mp ⟨h1, h2⟩]; exact ⟨hrP, rfl⟩,
-         fun ⟨hrP, hpr⟩ => ⟨ran s, hrP, fun _ h => h, fun _ h => h, hpr⟩⟩
-        (and_congr_left fun _ =>
-          ⟨fun hall hrP => hall (ran s) hrP ⟨fun _ h => h, fun _ h => h⟩,
-           fun hnot r hrP hiff => hnot ((hEqRan r).mp hiff ▸ hrP)⟩))
-      (TransitiveModel.prod_mem hFB hPM)
-  have hSurj : HasSurjectionIn M (finSeqs B) (fsDomain M (aleph2In M)) := by
-    refine ⟨Φ, hΦM, ⟨fun pr hpr => (ZFSet.mem_sep.mp hpr).1, fun s hs => ?_⟩, fun p hp => ?_⟩
-    · by_cases hrP : ran s ∈ fsDomain M (aleph2In M)
-      · refine ⟨ran s, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hrP⟩,
-          s, ran s, rfl, hs, hrP, Or.inl ⟨hrP, rfl⟩⟩, fun p' hp' => ?_⟩
-        obtain ⟨_, _, _, hp, _, _, ⟨_, rfl⟩ | ⟨hno, _⟩⟩ := ZFSet.mem_sep.mp hp'
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; rfl
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact (hno hrP).elim
-      · have h0P := empty_mem_fsDomain (M := M) hω2M
-        refine ⟨∅, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hs, h0P⟩,
-          s, ∅, rfl, hs, h0P, Or.inr ⟨hrP, rfl⟩⟩, fun p' hp' => ?_⟩
-        obtain ⟨_, _, _, hp, _, _, ⟨hyes, _⟩ | ⟨_, rfl⟩⟩ := ZFSet.mem_sep.mp hp'
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact (hrP hyes).elim
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; rfl
-    · obtain ⟨hpM, hpSub, hpFn, k, f, hfM, hfI, hfS⟩ := (mem_fsDomain hω2M).mp hp
-      let eval := ZFSet.sep (fun q => ∃ x y, q = ZFSet.pair x y ∧ ∃ v, y = ZFSet.pair x v ∧ y ∈ p)
-        (ZFSet.prod (dom p) B)
-      have hEvalFunc : ZFSet.IsFunc (dom p) B eval := by
-        refine ⟨fun q hq => (ZFSet.mem_sep.mp hq).1, fun x hx => ?_⟩
-        obtain ⟨v, hxv⟩ := mem_dom.mp hx
-        refine ⟨ZFSet.pair x v, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hpSub hxv⟩,
-          x, ZFSet.pair x v, rfl, v, rfl, hxv⟩, fun y hy => ?_⟩
-        obtain ⟨_, _, _, hq, v', rfl, hxv'⟩ := ZFSet.mem_sep.mp hy
-        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq
-        rw [hpFn.2 x v' v hxv' hxv]
-      let s := compFunc (zfNat.{u} k) (dom p) B f eval
-      have hsIn : s ∈ finSeqs B := mem_finSeqs.mpr
-        ⟨zfNat k, zfNat_mem_omega k, isFunc_compFunc hfI.1 hEvalFunc⟩
-      have hRanEq : ran s = p := by
-        ext y; rw [mem_ran]; constructor
-        · rintro ⟨i, hiy⟩
-          obtain ⟨_, _, x, _, _, hxy⟩ := pair_mem_compFunc.mp hiy
-          obtain ⟨_, _, _, hq, v, rfl, hxv⟩ := ZFSet.mem_sep.mp hxy
-          obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq; exact hxv
-        · intro hyp
-          obtain ⟨x, v, rfl⟩ := hpFn.1 y hyp
-          obtain ⟨i, hik, hix⟩ := hfS.2 x (mem_dom.mpr ⟨v, hyp⟩)
-          exact ⟨i, pair_mem_compFunc.mpr ⟨hik, hpSub hyp, x, mem_dom.mpr ⟨v, hyp⟩, hix,
-            ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨v, hyp⟩, hpSub hyp⟩,
-              x, ZFSet.pair x v, rfl, v, rfl, hyp⟩⟩⟩
-      exact ⟨s, hsIn, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hsIn, hp⟩,
-        s, p, rfl, hsIn, hp, Or.inl ⟨hRanEq.symm ▸ hp, hRanEq.symm⟩⟩⟩
-  have hBInj : HasInjectionIn M B (aleph2In M) :=
-    hasInjectionIn_trans hBM (TransitiveModel.prod_mem hω2M hω2M) hω2M
-      (hasInjectionIn_prod_map hω2M hω1M hω2M hω2M (hasInjectionIn_refl hω2M)
-        (hasInjectionIn_of_subset hω1M (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)))
-      (hasInjectionIn_card_prod_self hω2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
-  exact hasInjectionIn_trans hPM hFB hω2M (hasInjectionIn_of_hasSurjectionIn hPM hFB hSurj)
-    (hasInjectionIn_trans hFB hF2 hω2M (hasInjectionIn_finSeqs_map hBM hω2M hBInj)
-      (hasInjectionIn_finSeqs_card hω2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2) hF2))
+private theorem aleph1In_subset_aleph2In : aleph1In M ⊆ aleph2In M :=
+  isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
 
-/-- Under `GCHIn M`, `cntSubsetsIn M P` injects into `ω₂^M` whenever `P ∈ M` injects into `ω₂^M`
-and `P` is nonempty (`p₀ ∈ P`). -/
+/-- There are at most `ℵ₂` conditions. -/
+theorem hasInjectionIn_fsDomain_aleph2 : HasInjectionIn M (fsDomain M (aleph2In M)) (aleph2In M) :=
+  hasInjectionIn_finPartialFunsIn aleph2In_mem aleph1In_mem aleph2In_mem isCardinalIn_aleph2In
+    (omega_subset_alephNatIn 2) (hasInjectionIn_refl aleph2In_mem)
+    (hasInjectionIn_of_subset aleph1In_mem aleph1In_subset_aleph2In)
+
+/-- If there are at most `ℵ₂` functions from `ω₁` to `ω₂`, then a set of size at most `ℵ₂` has at
+most `ℵ₂` countable subsets. -/
+theorem hasInjectionIn_cntSubsets_aleph2
+    (h : HasInjectionIn M (TransitiveModel.funsIn M (aleph1In M) (aleph2In M)) (aleph2In M))
+    {P : ZFSet.{u}} (hPM : P ∈ M) (hPInj : HasInjectionIn M P (aleph2In M)) :
+    HasInjectionIn M (cntSubsetsIn M P) (aleph2In M) :=
+  hasInjectionIn_cntSubsetsIn aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
+    (hasInjectionIn_trans (TransitiveModel.funsIn_mem TransitiveModel.omega_mem aleph2In_mem)
+      (TransitiveModel.funsIn_mem aleph1In_mem aleph2In_mem) aleph2In_mem
+      (hasInjectionIn_funsIn_of_domain_inj TransitiveModel.omega_mem aleph1In_mem aleph2In_mem
+        (omega_subset_alephNatIn 2 ZFSet.omega_zero)
+        (hasInjectionIn_of_subset TransitiveModel.omega_mem omega_subset_aleph1In)) h) hPM hPInj
+
+/-- Under the generalized continuum hypothesis, a set of size at most `ℵ₂` has at most `ℵ₂`
+countable subsets. -/
 theorem hasInjectionIn_cntSubsets_aleph2_of_gch (hGCH : GCHIn M) {P p₀ : ZFSet.{u}}
-    (hPM : P ∈ M) (hp₀ : p₀ ∈ P) (hPInj : HasInjectionIn M P (aleph2In M)) :
-    HasInjectionIn M (cntSubsetsIn M P) (aleph2In M) := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hω2M : aleph2In M ∈ M := aleph2In_mem
-  have hCntM := cntSubsetsIn_mem hPM
-  have hFPM := TransitiveModel.funsIn_mem hW hPM
-  have hFunsPTo2 : HasInjectionIn M (TransitiveModel.funsIn M ZFSet.omega.{u} P) (aleph2In M) :=
-    hasInjectionIn_trans hFPM (TransitiveModel.funsIn_mem hW hω2M) hω2M
-      (hasInjectionIn_funsIn_of_codomain hW hPM hω2M hPInj)
-      (hasInjectionIn_funsIn_omega_aleph2_of_gch hGCH)
-  let NonemptyCnt := cntSubsetsIn M P \ {∅}
-  have hNCM : NonemptyCnt ∈ M := TransitiveModel.sdiff_mem hCntM
-    (TransitiveModel.singleton_mem (TransitiveModel.empty_mem M))
-  have hp₀M := TransitiveModel.trans hPM hp₀
-  let s0 : ZFSet.{u} := {p₀}
-  have hs0NC : s0 ∈ NonemptyCnt := ZFSet.mem_sdiff.mpr
-    ⟨(mem_cntSubsetsIn hPM).mpr ⟨TransitiveModel.singleton_mem hp₀M,
-      fun q hq => (ZFSet.mem_singleton.mp hq) ▸ hp₀, isCountableIn_singleton hp₀M⟩,
-     fun h => ZFSet.notMem_empty p₀ ((ZFSet.mem_singleton.mp h) ▸ ZFSet.mem_singleton.mpr rfl)⟩
-  have hs0M := TransitiveModel.trans hNCM hs0NC
-  let Φ := ZFSet.sep (fun pr => ∃ f A, pr = ZFSet.pair f A ∧
-      f ∈ TransitiveModel.funsIn M ZFSet.omega.{u} P ∧ A ∈ NonemptyCnt ∧
-      ((ran f ∈ NonemptyCnt ∧ A = ran f) ∨ (ran f ∉ NonemptyCnt ∧ A = s0)))
-    (ZFSet.prod (TransitiveModel.funsIn M ZFSet.omega.{u} P) NonemptyCnt)
-  have hΦM : Φ ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ f A, ρ 0 = ZFSet.pair f A ∧ f ∈ ρ 1 ∧ A ∈ ρ 2 ∧
-          ((∃ B ∈ ρ 2, (∀ z ∈ B, z ∈ ran f) ∧ (∀ z ∈ ran f, z ∈ B) ∧ A = B) ∨
-           ((∀ B ∈ ρ 2, ¬ ((∀ z ∈ B, z ∈ ran f) ∧ (∀ z ∈ ran f, z ∈ B))) ∧ A = ρ 3))) :=
-      PureDelta0.bex_pair 0 ((PureDelta0.mem 1 3).and ((PureDelta0.mem 0 4).and
-        ((PureDelta0.bex 4 ((PureDelta0.ball 0 (PureDelta0.mem_ran 0 3)).and
-          ((PureDelta0.ball_ran 2 (PureDelta0.mem 0 1)).and (PureDelta0.eq 1 0)))).or
-         ((PureDelta0.ball 4 (((PureDelta0.ball 0 (PureDelta0.mem_ran 0 3)).and
-          (PureDelta0.ball_ran 2 (PureDelta0.mem 0 1))).not)).and (PureDelta0.eq 0 5)))))
-    have hD1 := hRaw.toDefinable1 (M := M)
-      [TransitiveModel.funsIn M ZFSet.omega.{u} P, NonemptyCnt, s0] (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl <;> assumption)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
-      refine exists_congr fun f => exists_congr fun A => and_congr_right fun _ =>
-        and_congr_right fun _ => and_congr_right fun _ => ?_
-      have hEqRan : ∀ B, ((∀ z ∈ B, z ∈ ran f) ∧ (∀ z ∈ ran f, z ∈ B)) ↔ B = ran f := fun B =>
-        ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun z => ⟨h1 z, h2 z⟩,
-         fun h => h ▸ ⟨fun _ hz => hz, fun _ hz => hz⟩⟩
-      exact or_congr
-        ⟨fun ⟨B, hB, h1, h2, hAB⟩ => by rw [hAB, ← (hEqRan B).mp ⟨h1, h2⟩]; exact ⟨hB, rfl⟩,
-         fun ⟨hB, hAB⟩ => ⟨ran f, hB, fun _ h => h, fun _ h => h, hAB⟩⟩
-        (and_congr_left fun _ =>
-          ⟨fun hall hr => hall (ran f) hr ⟨fun _ h => h, fun _ h => h⟩,
-           fun hnot B hB hiff => hnot ((hEqRan B).mp hiff ▸ hB)⟩))
-      (TransitiveModel.prod_mem hFPM hNCM)
-  have hSurj : HasSurjectionIn M (TransitiveModel.funsIn M ZFSet.omega.{u} P) NonemptyCnt := by
-    refine ⟨Φ, hΦM, ⟨fun pr hpr => (ZFSet.mem_sep.mp hpr).1, fun f hf => ?_⟩, fun A hA => ?_⟩
-    · by_cases hrNC : ran f ∈ NonemptyCnt
-      · refine ⟨ran f, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hf, hrNC⟩,
-          f, ran f, rfl, hf, hrNC, Or.inl ⟨hrNC, rfl⟩⟩, fun A' hA' => ?_⟩
-        obtain ⟨_, _, _, hp, _, _, ⟨_, rfl⟩ | ⟨hno, _⟩⟩ := ZFSet.mem_sep.mp hA'
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; rfl
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact (hno hrNC).elim
-      · refine ⟨s0, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hf, hs0NC⟩,
-          f, s0, rfl, hf, hs0NC, Or.inr ⟨hrNC, rfl⟩⟩, fun A' hA' => ?_⟩
-        obtain ⟨_, _, _, hp, _, _, ⟨hyes, _⟩ | ⟨_, rfl⟩⟩ := ZFSet.mem_sep.mp hA'
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact (hrNC hyes).elim
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; rfl
-    · obtain ⟨hACnt, hAne⟩ := ZFSet.mem_sdiff.mp hA
-      obtain ⟨hAM, hAP, hCnt⟩ := (mem_cntSubsetsIn hPM).mp hACnt
-      rcases ZFSet.eq_empty_or_nonempty A with rfl | ⟨x₀, hx₀⟩
-      · exact (hAne (ZFSet.mem_singleton.mpr rfl)).elim
-      · obtain ⟨f, hfFP, hran⟩ := exists_funsIn_ran_eq_of_isCountableIn hAM hPM hAP hCnt hx₀
-        exact ⟨f, hfFP, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hfFP, hA⟩,
-          f, A, rfl, hfFP, hA, Or.inl ⟨hran.symm ▸ hA, hran.symm⟩⟩⟩
-  have hNCTo2 : HasInjectionIn M NonemptyCnt (aleph2In M) :=
-    hasInjectionIn_trans hNCM hFPM hω2M
-      (hasInjectionIn_of_hasSurjectionIn hNCM hFPM hSurj) hFunsPTo2
-  obtain ⟨eNC, heNCM, heNCInj⟩ := hNCTo2
-  let eAll := insert (ZFSet.pair ∅ (aleph2In M)) eNC
-  have hIns2M := TransitiveModel.insert_mem hω2M hω2M
-  have heAllInj : HasInjectionIn M (insert ∅ NonemptyCnt) (insert (aleph2In M) (aleph2In M)) := by
-    refine ⟨eAll, TransitiveModel.insert_mem
-      (TransitiveModel.pair_mem (TransitiveModel.empty_mem M) hω2M) heNCM,
-      ⟨fun p hp => ?_, fun A hA => ?_⟩, fun A₁ _ A₂ _ y _ h1 h2 => ?_⟩
-    · rcases ZFSet.mem_insert_iff.mp hp with rfl | h'
-      · exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert _ _, ZFSet.mem_insert _ _⟩
-      · obtain ⟨A, hA, y, hy, rfl⟩ := ZFSet.mem_prod.mp (heNCInj.1.1 h')
-        exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_of_mem _ hA, ZFSet.mem_insert_of_mem _ hy⟩
-    · rcases ZFSet.mem_insert_iff.mp hA with rfl | hA'
-      · refine ⟨aleph2In M, ZFSet.mem_insert _ _, fun y' hy' => ?_⟩
-        rcases ZFSet.mem_insert_iff.mp hy' with hp | h'
-        · exact (ZFSet.pair_inj.mp hp).2
-        · exact ((ZFSet.mem_sdiff.mp (ZFSet.pair_mem_prod.mp (heNCInj.1.1 h')).1).2
-            (ZFSet.mem_singleton.mpr rfl)).elim
-      · obtain ⟨y, hAy, hU⟩ := heNCInj.1.2 A hA'
-        refine ⟨y, ZFSet.mem_insert_of_mem _ hAy, fun y' hy' => ?_⟩
-        rcases ZFSet.mem_insert_iff.mp hy' with hp | h'
-        · exact ((ZFSet.mem_sdiff.mp hA').2 (ZFSet.mem_singleton.mpr (ZFSet.pair_inj.mp hp).1)).elim
-        · exact hU y' h'
-    · rcases ZFSet.mem_insert_iff.mp h1 with hp1 | h1' <;>
-        rcases ZFSet.mem_insert_iff.mp h2 with hp2 | h2'
-      · exact (ZFSet.pair_inj.mp hp1).1.trans (ZFSet.pair_inj.mp hp2).1.symm
-      · exact (ZFSet.mem_irrefl (aleph2In M)
-          ((ZFSet.pair_inj.mp hp1).2 ▸ (ZFSet.pair_mem_prod.mp (heNCInj.1.1 h2')).2)).elim
-      · exact (ZFSet.mem_irrefl (aleph2In M)
-          ((ZFSet.pair_inj.mp hp2).2 ▸ (ZFSet.pair_mem_prod.mp (heNCInj.1.1 h1')).2)).elim
-      · exact heNCInj.2 A₁ (ZFSet.pair_mem_prod.mp (heNCInj.1.1 h1')).1
-          A₂ (ZFSet.pair_mem_prod.mp (heNCInj.1.1 h2')).1 y
-          (ZFSet.pair_mem_prod.mp (heNCInj.1.1 h1')).2 h1' h2'
-  have hSubIns : cntSubsetsIn M P ⊆ insert ∅ NonemptyCnt := fun A hA => by
-    by_cases h0 : A = ∅
-    · exact h0 ▸ ZFSet.mem_insert _ _
-    · exact ZFSet.mem_insert_of_mem _
-        (ZFSet.mem_sdiff.mpr ⟨hA, fun h => h0 (ZFSet.mem_singleton.mp h)⟩)
-  exact hasInjectionIn_trans hCntM (TransitiveModel.insert_mem (TransitiveModel.empty_mem M) hNCM)
-    hω2M (hasInjectionIn_of_subset hCntM hSubIns)
-    (hasInjectionIn_trans (TransitiveModel.insert_mem (TransitiveModel.empty_mem M) hNCM)
-      hIns2M hω2M heAllInj (hasInjectionIn_insert_card hω2M (omega_subset_alephNatIn 2) hω2M))
+    (hPM : P ∈ M) (_hp₀ : p₀ ∈ P) (hPInj : HasInjectionIn M P (aleph2In M)) :
+    HasInjectionIn M (cntSubsetsIn M P) (aleph2In M) :=
+  hasInjectionIn_cntSubsets_aleph2 (hasInjectionIn_funsIn_aleph1_aleph2_of_gch hGCH) hPM hPInj
 
-/-- Precomposition with a surjection `b ↠ a` gives `funsIn M a c ↪ funsIn M b c` inside `M`. -/
-theorem hasInjectionIn_funsIn_of_domain_inj {a b c : ZFSet.{u}}
-    (ha : a ∈ M) (hb : b ∈ M) (hc : c ∈ M) (h0c : (∅ : ZFSet.{u}) ∈ c)
-    (hinj : HasInjectionIn M a b) :
-    HasInjectionIn M (TransitiveModel.funsIn M a c) (TransitiveModel.funsIn M b c) := by
-  obtain ⟨e, heM, heInj⟩ := hinj
-  have hFac := TransitiveModel.funsIn_mem ha hc
-  have hFbc := TransitiveModel.funsIn_mem hb hc
-  let Φ := ZFSet.sep (fun pr => ∃ f g, pr = ZFSet.pair f g ∧ f ∈ TransitiveModel.funsIn M a c ∧
-      g ∈ TransitiveModel.funsIn M b c ∧
-      (∀ x ∈ a, ∀ y ∈ b, ZFSet.pair x y ∈ e → ∀ z ∈ c, ZFSet.pair x z ∈ f → ZFSet.pair y z ∈ g) ∧
-      (∀ y ∈ b, (∀ x ∈ a, ZFSet.pair x y ∉ e) → ZFSet.pair y ∅ ∈ g))
-    (ZFSet.prod (TransitiveModel.funsIn M a c) (TransitiveModel.funsIn M b c))
-  have hΦM : Φ ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        -- `0=pr, 1=Fac, 2=Fbc, 3=a, 4=b, 5=e, 6=c, 7=∅`
-        ∃ f g, ρ 0 = ZFSet.pair f g ∧ f ∈ ρ 1 ∧ g ∈ ρ 2 ∧
-          (∀ x ∈ ρ 3, ∀ y ∈ ρ 4, ZFSet.pair x y ∈ ρ 5 →
-            ∀ z ∈ ρ 6, ZFSet.pair x z ∈ f → ZFSet.pair y z ∈ g) ∧
-          (∀ y ∈ ρ 4, (∀ x ∈ ρ 3, ZFSet.pair x y ∉ ρ 5) → ZFSet.pair y (ρ 7) ∈ g)) :=
-      PureDelta0.bex_pair 0 ((PureDelta0.mem 1 3).and ((PureDelta0.mem 0 4).and
-        ((PureDelta0.ball 5 (PureDelta0.ball 7 ((PureDelta0.pair_mem 1 0 9).imp
-          (PureDelta0.ball 10 ((PureDelta0.pair_mem 2 0 4).imp (PureDelta0.pair_mem 1 0 3)))))).and
-         (PureDelta0.ball 6 ((PureDelta0.ball 6 (PureDelta0.pair_mem 0 1 9).not).imp
-          (PureDelta0.pair_mem 0 10 1))))))
-    have hD1 := hRaw.toDefinable1 (M := M)
-      [TransitiveModel.funsIn M a c, TransitiveModel.funsIn M b c, a, b, e, c, ∅] (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-        · exact hFac
-        · exact hFbc
-        · exact ha
-        · exact hb
-        · exact heM
-        · exact hc
-        · exact TransitiveModel.empty_mem M)
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList,
-        List.getD_cons_zero, List.getD_cons_succ]) (TransitiveModel.prod_mem hFac hFbc)
-  refine ⟨Φ, hΦM, ⟨fun pr hpr => (ZFSet.mem_sep.mp hpr).1, fun f hf => ?_⟩,
-    fun f₁ hf₁ f₂ hf₂ g _ h1 h2 => ?_⟩
-  · obtain ⟨hfM, hfFunc⟩ := (TransitiveModel.mem_funsIn ha hc).mp hf
-    let g := ZFSet.sep (fun pr => ∃ y z, pr = ZFSet.pair y z ∧ y ∈ b ∧ z ∈ c ∧
-        ((∃ x ∈ a, ZFSet.pair x y ∈ e ∧ ZFSet.pair x z ∈ f) ∨
-         ((∀ x ∈ a, ZFSet.pair x y ∉ e) ∧ z = ∅))) (ZFSet.prod b c)
-    have hgM : g ∈ M := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-          ∃ y z, ρ 0 = ZFSet.pair y z ∧ y ∈ ρ 1 ∧ z ∈ ρ 2 ∧
-            ((∃ x ∈ ρ 3, ZFSet.pair x y ∈ ρ 4 ∧ ZFSet.pair x z ∈ ρ 5) ∨
-             ((∀ x ∈ ρ 3, ZFSet.pair x y ∉ ρ 4) ∧ z = ∅))) :=
-        PureDelta0.bex_pair 0 ((PureDelta0.mem 1 3).and ((PureDelta0.mem 0 4).and
-          ((PureDelta0.bex 5 ((PureDelta0.pair_mem 0 2 7).and (PureDelta0.pair_mem 0 1 8))).or
-           ((PureDelta0.ball 5 (PureDelta0.pair_mem 0 2 7).not).and (PureDelta0.isEmpty 0)))))
-      have hD1 := hRaw.toDefinable1 (M := M) [b, c, a, e, f] (fun z hz => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-        rcases hz with rfl | rfl | rfl | rfl | rfl <;> assumption)
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList,
-          List.getD_cons_zero, List.getD_cons_succ]) (TransitiveModel.prod_mem hb hc)
-    have hgFunc : ZFSet.IsFunc b c g := by
-      refine ⟨fun pr hpr => (ZFSet.mem_sep.mp hpr).1, fun y hy => ?_⟩
-      by_cases hHit : ∃ x ∈ a, ZFSet.pair x y ∈ e
-      · obtain ⟨x, hx, hxy⟩ := hHit
-        obtain ⟨z, hxz, _⟩ := hfFunc.2 x hx
-        have hzc := (ZFSet.pair_mem_prod.mp (hfFunc.1 hxz)).2
-        refine ⟨z, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hy, hzc⟩,
-          y, z, rfl, hy, hzc, Or.inl ⟨x, hx, hxy, hxz⟩⟩, fun z' hz' => ?_⟩
-        obtain ⟨_, _, _, hp, _, _, ⟨x', hx', hx'y, hx'z'⟩ | ⟨hNo, _⟩⟩ := ZFSet.mem_sep.mp hz'
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-          have hxEq := heInj.2 x' hx' x hx y hy hx'y hxy
-          exact (isFunction_of_isFunc hfFunc).2 x z' z (hxEq ▸ hx'z') hxz
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact (hNo x hx hxy).elim
-      · have hNo : ∀ x ∈ a, ZFSet.pair x y ∉ e := fun x hx h => hHit ⟨x, hx, h⟩
-        refine ⟨∅, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hy, h0c⟩,
-          y, ∅, rfl, hy, h0c, Or.inr ⟨hNo, rfl⟩⟩, fun z' hz' => ?_⟩
-        obtain ⟨_, _, _, hp, _, _, ⟨x', hx', hx'y, _⟩ | ⟨_, rfl⟩⟩ := ZFSet.mem_sep.mp hz'
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; exact (hNo x' hx' hx'y).elim
-        · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp; rfl
-    have hgFbc : g ∈ TransitiveModel.funsIn M b c :=
-      (TransitiveModel.mem_funsIn hb hc).mpr ⟨hgM, hgFunc⟩
-    refine ⟨g, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hf, hgFbc⟩, f, g, rfl, hf, hgFbc,
-      fun x hx y hy hxy z hz hxz => ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hy, hz⟩,
-        y, z, rfl, hy, hz, Or.inl ⟨x, hx, hxy, hxz⟩⟩,
-      fun y hy hNo => ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hy, h0c⟩,
-        y, ∅, rfl, hy, h0c, Or.inr ⟨hNo, rfl⟩⟩⟩, fun g' hg' => ?_⟩
-    obtain ⟨_, _, _, hp, _, hg'Fbc, h1', h2'⟩ := ZFSet.mem_sep.mp hg'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
-    have hg'Func := ((TransitiveModel.mem_funsIn hb hc).mp hg'Fbc).2
-    ext pr; constructor
-    · intro hpr
-      obtain ⟨y, hy, z, _, rfl⟩ := ZFSet.mem_prod.mp (hg'Func.1 hpr)
-      by_cases hHit : ∃ x ∈ a, ZFSet.pair x y ∈ e
-      · obtain ⟨x, hx, hxy⟩ := hHit
-        obtain ⟨z₀, hxz₀, _⟩ := hfFunc.2 x hx
-        have hz₀c := (ZFSet.pair_mem_prod.mp (hfFunc.1 hxz₀)).2
-        rw [(isFunction_of_isFunc hg'Func).2 y z z₀ hpr (h1' x hx y hy hxy z₀ hz₀c hxz₀)]
-        exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hy, hz₀c⟩,
-          y, z₀, rfl, hy, hz₀c, Or.inl ⟨x, hx, hxy, hxz₀⟩⟩
-      · have hNo : ∀ x ∈ a, ZFSet.pair x y ∉ e := fun x hx h => hHit ⟨x, hx, h⟩
-        rw [(isFunction_of_isFunc hg'Func).2 y z ∅ hpr (h2' y hy hNo)]
-        exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hy, h0c⟩,
-          y, ∅, rfl, hy, h0c, Or.inr ⟨hNo, rfl⟩⟩
-    · intro hpr
-      obtain ⟨_, y, z, rfl, hy, hz, ⟨x, hx, hxy, hxz⟩ | ⟨hNo, rfl⟩⟩ := ZFSet.mem_sep.mp hpr
-      · exact h1' x hx y hy hxy z hz hxz
-      · exact h2' y hy hNo
-  · obtain ⟨_, _, _, hp1, _, hgFbc, h1a, _⟩ := ZFSet.mem_sep.mp h1
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1
-    obtain ⟨_, _, _, hp2, _, _, h2a, _⟩ := ZFSet.mem_sep.mp h2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
-    have hf1F := ((TransitiveModel.mem_funsIn ha hc).mp hf₁).2
-    have hf2F := ((TransitiveModel.mem_funsIn ha hc).mp hf₂).2
-    have hgFunc := ((TransitiveModel.mem_funsIn hb hc).mp hgFbc).2
-    ext pr; constructor
-    · intro hpr
-      obtain ⟨x, hx, z₁, hz₁, rfl⟩ := ZFSet.mem_prod.mp (hf1F.1 hpr)
-      obtain ⟨z₂, hxz₂, _⟩ := hf2F.2 x hx
-      have hz₂ := (ZFSet.pair_mem_prod.mp (hf2F.1 hxz₂)).2
-      obtain ⟨y, hxy, _⟩ := heInj.1.2 x hx
-      have hyb := (ZFSet.pair_mem_prod.mp (heInj.1.1 hxy)).2
-      rw [(isFunction_of_isFunc hgFunc).2 y z₁ z₂ (h1a x hx y hyb hxy z₁ hz₁ hpr)
-        (h2a x hx y hyb hxy z₂ hz₂ hxz₂)]; exact hxz₂
-    · intro hpr
-      obtain ⟨x, hx, z₂, hz₂, rfl⟩ := ZFSet.mem_prod.mp (hf2F.1 hpr)
-      obtain ⟨z₁, hxz₁, _⟩ := hf1F.2 x hx
-      have hz₁ := (ZFSet.pair_mem_prod.mp (hf1F.1 hxz₁)).2
-      obtain ⟨y, hxy, _⟩ := heInj.1.2 x hx
-      have hyb := (ZFSet.pair_mem_prod.mp (heInj.1.1 hxy)).2
-      rw [(isFunction_of_isFunc hgFunc).2 y z₂ z₁ (h2a x hx y hyb hxy z₂ hz₂ hpr)
-        (h1a x hx y hyb hxy z₁ hz₁ hxz₁)]; exact hxz₁
+/-- If there are at most `ℵ₂` functions from `ω₁` to `ω₂`, then there are at most `ℵ₂` names. -/
+theorem hasInjectionIn_fsNicePreorders_aleph2
+    (h : HasInjectionIn M (TransitiveModel.funsIn M (aleph1In M) (aleph2In M)) (aleph2In M)) :
+    HasInjectionIn M (fsNicePreorders M) (aleph2In M) :=
+  Frame.cccPreorders_hasInjectionIn_names aleph2In_mem isOrdinal_aleph2In isCardinalIn_aleph2In
+    aleph1In_subset_aleph2In h
 
 /-- Under `GCHIn M`, `fsNicePreorders M` injects into `ω₂^M`. -/
 theorem hasInjectionIn_fsNicePreorders_aleph2_of_gch (hGCH : GCHIn M) :
-    HasInjectionIn M (fsNicePreorders M) (aleph2In M) := by
-  have hω1M : aleph1In M ∈ M := aleph1In_mem
-  have hω2M : aleph2In M ∈ M := aleph2In_mem
-  have hP11M := TransitiveModel.prod_mem hω1M hω1M
-  have hDomM := fsDomain_mem (M := M) hω2M
-  have hCntM := cntSubsetsIn_mem hDomM
-  have hCntInj : HasInjectionIn M (cntSubsetsIn M (fsDomain M (aleph2In M))) (aleph2In M) :=
-    hasInjectionIn_cntSubsets_aleph2_of_gch hGCH hDomM (empty_mem_fsDomain hω2M)
-      hasInjectionIn_fsDomain_aleph2
-  have h0ω2 : (∅ : ZFSet.{u}) ∈ aleph2In M := omega_subset_alephNatIn 2 (zfNat_mem_omega 0)
-  have h1 := hasInjectionIn_funsIn_of_codomain hP11M hCntM hω2M hCntInj
-  have h2 := hasInjectionIn_funsIn_of_domain_inj hP11M hω1M hω2M h0ω2
-    (hasInjectionIn_card_prod_self hω1M isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
-  exact hasInjectionIn_trans fsNicePreorders_mem (TransitiveModel.funsIn_mem hP11M hω2M) hω2M h1
-    (hasInjectionIn_trans (TransitiveModel.funsIn_mem hP11M hω2M)
-      (TransitiveModel.funsIn_mem hω1M hω2M) hω2M h2
-      (hasInjectionIn_funsIn_aleph1_aleph2_of_gch hGCH))
+    HasInjectionIn M (fsNicePreorders M) (aleph2In M) :=
+  hasInjectionIn_fsNicePreorders_aleph2 (hasInjectionIn_funsIn_aleph1_aleph2_of_gch hGCH)
 
-open TransitiveModel in
 /-- The name with the empty values is a nice name. -/
 theorem FSBook.empty_nice : ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) {∅} ∈
-    fsNicePreorders M := by
-  have h1 := prod_mem (aleph1In_mem (M := M)) aleph1In_mem
-  have hP2 : fsDomain M (aleph2In M) ∈ M := fsDomain_mem aleph2In_mem
-  have h0 := empty_mem M
-  refine (mem_funsIn h1 (cntSubsetsIn_mem hP2)).mpr
-    ⟨prod_mem h1 (singleton_mem h0), fun z hz ↦ ?_, fun z hz ↦ ?_⟩
-  · obtain ⟨x, hx, A, hA, rfl⟩ := ZFSet.mem_prod.mp hz
-    rw [ZFSet.mem_singleton.mp hA]
-    exact ZFSet.pair_mem_prod.mpr ⟨hx, (mem_cntSubsetsIn hP2).mpr ⟨h0,
-      ZFSet.empty_subset _, isCountableIn_empty⟩⟩
-  · exact ⟨∅, ZFSet.pair_mem_prod.mpr ⟨hz, ZFSet.mem_singleton.mpr rfl⟩,
-      fun A hA ↦ ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hA).2⟩
+    fsNicePreorders M :=
+  (Frame.cccPreorders aleph2In_mem isOrdinal_aleph2In).emptyName_mem
 
 /-- If `M` has at most `ℵ₂` nice preorders, then there is a bookkeeping function
 `book : ω₂^M → fsNicePreorders M` in `M` hitting every `F ∈ fsNicePreorders M` at arbitrarily large

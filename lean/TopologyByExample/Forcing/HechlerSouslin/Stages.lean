@@ -34,110 +34,19 @@ namespace TopologyByExample.Forcing.HechlerSouslin
 
 open TransitiveModel CoherentTree Hechler Filling
 
-section Truncate
-
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {book α : ZFSet.{u}}
-
-/-- The book which agrees with the given one below `α` and has invalid entries from `α` on. -/
-@[expose] noncomputable def trunc (M : Set ZFSet.{u}) [TransitiveModel M] (book α : ZFSet.{u}) :
-    ZFSet.{u} :=
-  ZFSet.pairSep (fun β F ↦ (β ∈ α ∧ ZFSet.pair β F ∈ book) ∨ (β ∉ α ∧ F = b3FBad M))
-    (aleph2In M) (fsNicePreorders M)
-
-theorem trunc_mem (hb : book ∈ M) (hα : α ∈ M) : trunc M book α ∈ M := by
-  have hB : b3FBad M ∈ M := trans fsNicePreorders_mem b3FBad_mem_fsNicePreorders
-  exact pairSep_mem (((((PureDelta0.mem 0 2).and (PureDelta0.pair_mem 0 1 3)).or
-    ((PureDelta0.mem 0 2).not.and (PureDelta0.eq 1 4))).toDefinable2 (M := M)
-      [α, book, b3FBad M] (by simp [hα, hb, hB])).of_iff fun _ _ ↦ Iff.rfl)
-        aleph2In_mem fsNicePreorders_mem
-
-theorem trunc_func (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book) :
-    ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) (trunc M book α) := by
-  refine ⟨pairSep_subset, fun β hβ ↦ ?_⟩
-  by_cases h : β ∈ α
-  · obtain ⟨F, hF, hu⟩ := hbf.2 β hβ
-    refine ⟨F, pair_mem_pairSep.mpr ⟨hβ, (ZFSet.pair_mem_prod.mp (hbf.1 hF)).2, .inl ⟨h, hF⟩⟩,
-      fun F' hF' ↦ ?_⟩
-    rcases (pair_mem_pairSep.mp hF').2.2 with h' | h'
-    exacts [hu _ h'.2, (h'.1 h).elim]
-  · refine ⟨b3FBad M, pair_mem_pairSep.mpr ⟨hβ, b3FBad_mem_fsNicePreorders, .inr ⟨h, rfl⟩⟩,
-      fun F' hF' ↦ ?_⟩
-    rcases (pair_mem_pairSep.mp hF').2.2 with h' | h'
-    exacts [(h h'.1).elim, h'.2]
-
-theorem apply_trunc (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book)
-    {β : ZFSet.{u}} (hβ : β ∈ aleph2In M) (h : β ∈ α) :
-    apply (trunc M book α) β = apply book β :=
-  apply_eq_of_mem (isFunction_of_isFunc (trunc_func hbf)) (pair_mem_pairSep.mpr
-    ⟨hβ, apply_mem_codomain hbf hβ, .inl ⟨h, pair_apply_mem (isFunction_of_isFunc hbf)
-      ((dom_eq_of_isFunc hbf).symm ▸ hβ)⟩⟩)
-
-theorem apply_trunc_of_notMem
-    (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book) {β : ZFSet.{u}}
-    (hβ : β ∈ aleph2In M) (h : β ∉ α) : apply (trunc M book α) β = b3FBad M :=
-  apply_eq_of_mem (isFunction_of_isFunc (trunc_func hbf)) (pair_mem_pairSep.mpr
-    ⟨hβ, b3FBad_mem_fsNicePreorders, .inr ⟨h, rfl⟩⟩)
-
-theorem poset_trunc (hb : book ∈ M) (hαM : α ∈ M)
-    (hbf : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book) (γ : ZFSet.{u})
-    (hγ : γ ∈ insert (aleph2In M) (aleph2In M)) (hγα : γ ⊆ α) :
-    fsIterPoset M (trunc M book α) (trunc_mem hb hαM) (trunc_func hbf) γ hγ =
-      fsIterPoset M book hb hbf γ hγ := by
-  have h2 := isOrdinal_aleph2In (M := M)
-  have hle : fsIterLe M (trunc M book α) γ = fsIterLe M book γ := by
-    induction γ using ZFSet.inductionOn with
-    | _ γ ih =>
-    have hs : γ ⊆ aleph2In M := by
-      rcases ZFSet.mem_insert_iff.mp hγ with rfl | h
-      exacts [fun _ h ↦ h, h2.isTransitive _ h]
-    have hγM : γ ∈ M := by
-      rcases ZFSet.mem_insert_iff.mp hγ with rfl | h
-      exacts [aleph2In_mem, trans aleph2In_mem h]
-    have hγo : ZFSet.IsOrdinal γ := by
-      rcases ZFSet.mem_insert_iff.mp hγ with rfl | h
-      exacts [h2, h2.mem h]
-    have hiff (p q : ZFSet.{u}) : ZFSet.pair p q ∈ fsIterLe M (trunc M book α) γ ↔
-        ZFSet.pair p q ∈ fsIterLe M book γ := by
-      rw [mem_fsIterLe_iff hs hγM, mem_fsIterLe_iff hs hγM]
-      refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr_right fun hd ↦
-        forall₂_congr fun β hβ ↦ ?_
-      have hβγ : β ∈ γ := by
-        have hq : q ∈ fsDomain M γ := by assumption
-        exact ((mem_fsDomain_iff_dom_subset hγM aleph2In_mem hs).mp hq).2 hβ
-      rw [ih β hβγ (ZFSet.mem_insert_of_mem _ (hs hβγ))
-        fun _ h ↦ hγα (hγo.isTransitive _ hβγ h), apply_trunc hbf (hs hβγ) (hγα hβγ)]
-    ext z
-    constructor
-    · intro hz
-      obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp
-        ((fsIterPoset M (trunc M book α) (trunc_mem hb hαM) (trunc_func hbf) γ hγ).le_subset hz)
-      exact (hiff p q).mp hz
-    · intro hz
-      obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp
-        ((fsIterPoset M book hb hbf γ hγ).le_subset hz)
-      exact (hiff p q).mpr hz
-  dsimp only [fsIterPoset, Frame.poset]
-  simp only [hle]
-
-end Truncate
-
 variable {M : CTM.{u}} {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
   {S : ZFSet.{u}} {hS : S ∈ M.carrier} {hT : IsBinarySouslinTreeIn M.carrier S}
 
-/-- The product of the poset named by `F` with `T` is ccc in all extensions by `P`. -/
-@[expose] def ProdAt (T P : ForcingPoset M.carrier) (F : ZFSet.{u}) : Prop :=
-  ∀ (K : Set ZFSet.{u}) (hK : IsGeneric P K) (Q : ForcingPoset (M.extend P hK).carrier),
-    Q.P = aleph1In M.carrier → Q.le = fsEvalRel M.carrier F (genericSet P K) →
-      HasCCC (M.extend P hK).carrier
-        (b3ProdPoset Q (T.lift (subset_genericExtension _ hK.one_mem)))
-
 private theorem prodAt {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
     (h : FSBook.Always M hb hbf Adm S F hα ∨ AlwaysCopy M hb hbf F hα)
     (hP : HasCCC M.carrier (b3ProdPoset (FSBook.before M hb hbf hα)
-      (b3SouslinTreePoset S hS hT))) :
-    ProdAt (b3SouslinTreePoset S hS hT) (FSBook.before M hb hbf hα) F := by
-  intro K hK Q hQP hQl
+      (b3SouslinTreePoset S hS hT))) (K : Set ZFSet.{u})
+    (hK : IsGeneric (FSBook.before M hb hbf hα) K) (Q : ForcingPoset (M.extend _ hK).carrier)
+    (hQP : Q.P = aleph1In M.carrier)
+    (hQl : Q.le = fsEvalRel M.carrier F (genericSet (FSBook.before M hb hbf hα) K)) :
+    HasCCC (M.extend _ hK).carrier (b3ProdPoset Q ((b3SouslinTreePoset S hS hT).lift
+      (subset_genericExtension _ hK.one_mem))) := by
   let T := b3SouslinTreePoset S hS hT
   let P := FSBook.before M hb hbf hα
   have hPc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf α _
@@ -163,34 +72,10 @@ include hbook
 theorem stage_prod_hasCCC (α : ZFSet.{u})
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) :
     HasCCC M.carrier (b3ProdPoset (fsIterPoset M.carrier book hb hbf α hα)
-      (b3SouslinTreePoset S hS hT)) := by
-  induction α using ZFSet.inductionOn with
-  | _ α ih =>
-  have hαM : α ∈ M.carrier := by
-    rcases ZFSet.mem_insert_iff.mp hα with rfl | h
-    exacts [aleph2In_mem, trans aleph2In_mem h]
-  have hαo : ZFSet.IsOrdinal α := by
-    rcases ZFSet.mem_insert_iff.mp hα with rfl | h
-    exacts [isOrdinal_aleph2In, isOrdinal_aleph2In.mem h]
-  have hst : StagesProdCCC (trunc_mem hb hαM) (trunc_func (α := α) hbf)
-      (b3SouslinTreePoset S hS hT) := by
-    intro β hβ hg K hK
-    have hβ' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hβ
-    by_cases hβα : β ∈ α
-    · have h := prodAt hb hbf hβ (hbook β hβ) (ih β hβα hβ')
-      have h' : ProdAt (b3SouslinTreePoset S hS hT) (fsIterPoset M.carrier
-          (trunc M.carrier book α) (trunc_mem hb hαM) (trunc_func hbf) β hβ')
-            (apply (trunc M.carrier book α) β) := by
-        rw [poset_trunc hb hαM hbf β hβ' (hαo.isTransitive _ hβα), apply_trunc hbf hβ hβα]
-        exact h
-      exact h' K hK _ rfl rfl
-    · let P := fsIterPoset M.carrier (trunc M.carrier book α) (trunc_mem hb hαM)
-        (trunc_func hbf) β hβ'
-      have hp := hg.1
-      rw [apply_trunc_of_notMem hbf hβ hβα] at hp
-      exact (b3_not_fsIsPreorder_fBad P.one_mem_P (P.le_refl ∅ P.one_mem_P) hp).elim
-  have h := fsIter_prod_hasCCC _ _ (b3SouslinTreePoset_hasCCC S hS hT) hst α hα
-  rwa [poset_trunc hb hαM hbf α hα fun _ h ↦ h] at h
+      (b3SouslinTreePoset S hS hT)) :=
+  prod_hasCCC_of_step (fsFrame M.carrier) hb hbf (T := fun _ : Unit ↦ b3SouslinTreePoset S hS hT)
+    (fun _ ↦ b3SouslinTreePoset_hasCCC S hS hT) (fun β hβ hP K hK Q hQP hQl _ ↦
+      prodAt hb hbf hβ (hbook β hβ) (hP ()) K hK Q hQP hQl) α hα ()
 
 /-- The tree remains a Souslin tree at each stage of the iteration. -/
 theorem stage_souslin (hS : S ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier S) {α : ZFSet.{u}}

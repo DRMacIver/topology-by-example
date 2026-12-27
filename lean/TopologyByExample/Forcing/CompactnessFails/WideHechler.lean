@@ -150,14 +150,14 @@ variable {M : CTM.{u}} (I : Frame M.carrier)
         (I.eval (apply book β) (genericSet (I.before hb hbf hβ) K)) I.W e
 
 /-- A stage whose iterand is a copy of Hechler forcing. -/
-theorem hechler_stage {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+theorem hechler_stage [I.AllPreorders] {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (hc : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hβ) K),
       ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier
         (I.eval (apply book β) (genericSet (I.before hb hbf hβ) K)) I.W e) :
     I.Good β (I.le book β) (apply book β) ∧
       ∀ T : ForcingPoset M.carrier, I.StageCCC hb hbf T hβ := by
-  refine ⟨(I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
+  refine ⟨AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
     (apply_mem_codomain hbf hβ)).mpr fun K hK ↦ ?_, fun T ↦
       I.stageCCC_of_sigmaCentred hb hbf T hβ fun hg K hK ↦ ?_⟩
   · obtain ⟨e, he, hc⟩ := hc K hK
@@ -169,7 +169,7 @@ theorem hechler_stage {book : ZFSet.{u}} (hb : book ∈ M.carrier)
 
 /-- **The iteration of Hechler forcing.** If the continuum is at most the size of `W` at all stages
 of ccc iterations, then there is an iteration whose iterands are copies of Hechler forcing. -/
-theorem exists_hechler_book (hW : ZFSet.omega ⊆ I.W)
+theorem exists_hechler_book [I.AllPreorders] (hW : ZFSet.omega ⊆ I.W)
     (hWW : HasInjectionIn M.carrier (ZFSet.prod I.W I.W) I.W)
     (hpow : ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
       (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) →

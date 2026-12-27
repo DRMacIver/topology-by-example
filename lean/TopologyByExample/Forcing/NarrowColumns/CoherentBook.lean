@@ -101,7 +101,7 @@ theorem exists_treeBook (hW : I.W = aleph1In M.carrier)
     have hD : D ∈ (M.extend _ hK).carrier := I.eval_mem_ext hs (apply_mem_codomain hrf hα)
       (genericSet_mem_genericExtension _ hK.toIsFilter)
     by_cases h : TreeAccept S I.W (M.extend _ hK).carrier D
-    · exact ⟨D, hD, ZFSet.sep_subset, Or.inl ⟨h, rfl⟩⟩
+    · exact ⟨D, hD, nameValue_subset, Or.inl ⟨h, rfl⟩⟩
     exact ⟨_, prod_mem (hs I.W_mem) (hs I.W_mem), subset_rfl,
       Or.inr ⟨h, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩⟩
 

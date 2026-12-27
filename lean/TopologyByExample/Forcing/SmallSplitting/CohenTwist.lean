@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Iteration
-public import TopologyByExample.Forcing.SmallSplitting.CohenStages
-public import TopologyByExample.Forcing.SmallSplitting.IterationProduct
-public import TopologyByExample.Forcing.SmallSplitting.LargeIteration
+public import TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.CoherentTree.Martin
+import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 
 /-!
@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CoherentTree
 
-open TransitiveModel IterationData
+open TransitiveModel
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} {hB : book ∈ M.carrier}
   {hF : ZFSet.IsFunc (lmaLambda M.carrier) (lmaNicePreorders M.carrier) book}
@@ -38,30 +38,34 @@ the iterands with the coded poset are ccc. -/
 theorem twistGood_of_isCohenName {dec F : ZFSet.{u}} (hc : IsCohenName M hB hF dec F)
     {T : ForcingPoset M.carrier} (hT : HasCCC M.carrier T) {θ Λ : ZFSet.{u}}
     {f g : ZFSet.{u} → ZFSet.{u}} (hC : IsCode T θ Λ f g)
-    (hst : (lmaData hB hF).StagesProdCCC T) {α : ZFSet.{u}} (hα : α ∈ lmaLambda M.carrier) :
-    (lmaData hB hF).TwistGood Λ α F := by
-  have hI := lawful_lmaData hB hF
-  obtain ⟨F₂, hF₂, ht⟩ := exists_isTwistName_of_length (lmaLambda_mem (M := M.carrier)) hC hc.mem
-  refine ⟨hc.good α hα, F₂, hF₂, ht, (hI.good_iff α hα F₂ hF₂).mpr fun K hK ↦ ?_⟩
-  obtain ⟨h1, h2, h3, -⟩ := (hI.good_iff α hα F hc.mem).mp (hc.good α hα) K hK
-  obtain ⟨h1', h2', h3'⟩ := hC.twistRel_preorder h1 h2 h3
-  have hs := isStage_of_mem (I := lmaData hB hF) hα
-  let P := (lmaData hB hF).stage hs
-  have hMK : M.carrier ⊆ (M.extend P hK).carrier := subset_genericExtension P hK.one_mem
-  have hTK : HasCCC (M.extend P hK).carrier (T.lift hMK) := fun A hA hAa ↦
-    thinIn_of_prod_hasCCC (hI.hasCCC α hs)
-      (prod_hasCCC_comm (prod_hasCCC hI hT hst α hs)) hK A hA hAa.1 hAa.2
-  have hdec := hMK hc.dec_mem
-  let Q := cohenOnePoset (M.extend P hK).carrier
-  have hthin : RelThin (M.extend P hK).carrier (aleph1In M.carrier)
-      (twistRel (aleph1In M.carrier) Λ (fsEvalRel M.carrier F (genericSet P K))) := by
-    refine hC.relThin_twistRel hMK (Q := Q) hdec hc.dec_func hc.dec_surj (fun ξ hξ η hη ↦ ?_)
+    (hst : ∀ (β : ZFSet.{u}) (hβ : β ∈ lmaLambda M.carrier),
+      (lmaFrame M.carrier).StageCCC hB hF T hβ) {α : ZFSet.{u}} (hα : α ∈ lmaLambda M.carrier) :
+    TwistGood (lmaFrame M.carrier) Λ α (lmaIterLe M.carrier book α) F := by
+  obtain ⟨F₂, hF₂, ht⟩ :=
+    exists_isTwistName hC ((lmaFrame M.carrier).conds_mem lmaLambda_mem) hc.mem
+  have hs := ZFSet.mem_insert_of_mem (lmaLambda M.carrier) hα
+  have hcc := lmaIter_hasCCC M hB hF α hs
+  refine ⟨hc.good α hα, F₂, hF₂, ht, Frame.cccPreorders_good hB lmaLambda_mem isOrdinal_lmaLambda hF
+    hα hF₂ fun K hK ↦ ?_⟩
+  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  have hTK : HasCCC (M.extend _ hK).carrier (T.lift hMK) :=
+    lift_hasCCC_of_prod hcc ((lmaFrame M.carrier).prod_ccc hB hF T hT α hs fun β hβ _ ↦ hst β hβ) hK
+  have hR := hc.eval α hs K hK
+  let Q := cohenOnePoset (M.extend _ hK).carrier
+  change BoundedPreorder _ (aleph1In M.carrier)
+    (nameValue (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) F₂ _)
+  rw [nameValue_isTwistName ht]
+  refine boundedPreorder_twistRel hC (ccc_aleph1In_eq M _ hcc hK)
+    (fun ξ hξ ↦ (hR ξ ξ).mpr ⟨hξ, hξ, subset_rfl⟩) (fun ξ hξ ↦ (hR ξ ∅).mpr ⟨hξ,
+      omega_subset_aleph1In ZFSet.omega_zero, by rw [hc.dec_empty]; exact ZFSet.empty_subset _⟩)
+    (fun ξ η ζ h h' ↦ (hR ξ ζ).mpr ⟨((hR ξ η).mp h).1, ((hR η ζ).mp h').2.1,
+      ((hR η ζ).mp h').2.2.trans ((hR ξ η).mp h).2.2⟩)
+    (hC.relThin_twistRel hMK (Q := Q) (hMK hc.dec_mem) hc.dec_func (fun s hs ↦
+      let ⟨ξ, hξ, h⟩ := hc.dec_surj s hs; ⟨ξ, omega_subset_aleph1In hξ, h⟩) (fun ξ hξ η hη ↦ ?_)
       (b3_prod_hasCCC_of_sigmaCentred Q _
-        (isSigmaCentredIn_of_isCountableIn Q isCountableIn_rndBinSeqs) hTK)
-    refine (hc.eval α hs K hK ξ η).trans (Iff.trans ?_ cohenOnePoset_le_iff.symm)
-    exact ⟨fun h ↦ ⟨apply_mem_codomain hc.dec_func hξ, apply_mem_codomain hc.dec_func hη, h.2.2⟩,
-      fun h ↦ ⟨hξ, hη, h.2.2⟩⟩
-  rw [eval, fsEvalRel_isTwistName ht]
-  exact ⟨h1', h2', h3', hthin⟩
+        (isSigmaCentredIn_of_isCountableIn Q isCountableIn_rndBinSeqs) hTK))
+  refine (hR ξ η).trans (Iff.trans ?_ cohenOnePoset_le_iff.symm)
+  exact ⟨fun h ↦ ⟨apply_mem_codomain hc.dec_func hξ, apply_mem_codomain hc.dec_func hη, h.2.2⟩,
+    fun h ↦ ⟨hξ, hη, h.2.2⟩⟩
 
 end TopologyByExample.Forcing.CoherentTree

@@ -645,6 +645,7 @@ public import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
 public import TopologyByExample.Forcing.Cardinals.PartialFunctions
 public import TopologyByExample.Forcing.Cardinals.Powerset
 public import TopologyByExample.Forcing.Cardinals.Regular
+public import TopologyByExample.Forcing.Cardinals.SmallSubsets
 public import TopologyByExample.Forcing.Cardinals.Successor
 public import TopologyByExample.Forcing.Certificates.Axioms
 public import TopologyByExample.Forcing.Certificates.CH
@@ -1898,6 +1899,7 @@ public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Amalgamation
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedPreorder
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.ChainCondition
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.CohenReals
@@ -3030,12 +3032,7 @@ public import TopologyByExample.Forcing.SmallSplitting.Coherent
 public import TopologyByExample.Forcing.SmallSplitting.Diagonal
 public import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
 public import TopologyByExample.Forcing.SmallSplitting.Dominating
-public import TopologyByExample.Forcing.SmallSplitting.DynamicBook
 public import TopologyByExample.Forcing.SmallSplitting.Initial
-public import TopologyByExample.Forcing.SmallSplitting.IterationData
-public import TopologyByExample.Forcing.SmallSplitting.IterationMartin
-public import TopologyByExample.Forcing.SmallSplitting.IterationProduct
-public import TopologyByExample.Forcing.SmallSplitting.LargeIteration
 public import TopologyByExample.Forcing.SmallSplitting.ManySplit
 public import TopologyByExample.Forcing.SmallSplitting.Martin
 public import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
@@ -3355,7 +3352,6 @@ public import TopologyByExample.Forcing.UniformisingRows.ProductCopies
 public import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 public import TopologyByExample.Forcing.UniformisingRows.ProductModel
 public import TopologyByExample.Forcing.UniformisingRows.ProductParts
-public import TopologyByExample.Forcing.UniformisingRows.ProductStages
 public import TopologyByExample.Forcing.UniformisingRows.ProductTower
 public import TopologyByExample.Forcing.UniformisingRows.QSetNarrowTower
 public import TopologyByExample.Forcing.UniformisingRows.QSetTower

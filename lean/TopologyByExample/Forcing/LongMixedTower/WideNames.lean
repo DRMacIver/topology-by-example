@@ -201,22 +201,22 @@ theorem exists_smallName {G : Set ZFSet.{u}}
   ext z
   constructor
   · intro hz
-    obtain ⟨hzW, t, ht, htG⟩ := ZFSet.mem_sep.mp hz
+    obtain ⟨hzW, t, ht, htG⟩ := mem_nameValue.mp hz
     have hp := pair_apply_mem hF'i ((dom_eq_of_isFunc hF'f).symm ▸ hzW)
     by_cases hz1 : z ∈ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)
     · have he := apply_eq_of_mem (isFunction_of_isFunc hFf) ((hin hz1).mp hp)
       rw [← he] at ht
-      refine hFe ▸ ZFSet.mem_sep.mpr ⟨hzW, t, ht, (mem_genericSet hK.subset).mpr ?_⟩
+      refine hFe ▸ mem_nameValue.mpr ⟨hzW, t, ht, (mem_genericSet hK.subset).mpr ?_⟩
       exact ⟨((mem_genericSet hKα.subset).mp htG).1, hFc z hzW ht⟩
     · rw [(hout hzW hz1).mp hp] at ht
       exact (ZFSet.notMem_empty _ ht).elim
   · intro hz
     have hz1 := hSs hz
-    obtain ⟨hzW, t, ht, htG⟩ := ZFSet.mem_sep.mp (hFe.symm ▸ hz :
+    obtain ⟨hzW, t, ht, htG⟩ := mem_nameValue.mp (hFe.symm ▸ hz :
       z ∈ I.eval F (genericSet (I.before hb hbf hβ) (I.res G β)))
     have hp := pair_apply_mem (isFunction_of_isFunc hFf) ((dom_eq_of_isFunc hFf).symm ▸ hzW)
     have htβ := (mem_genericSet hK.subset).mp htG
-    refine ZFSet.mem_sep.mpr ⟨hzW, t, (apply_eq_of_mem hF'i ((hin hz1).mpr hp)).symm ▸ ht,
+    refine mem_nameValue.mpr ⟨hzW, t, (apply_eq_of_mem hF'i ((hin hz1).mpr hp)).symm ▸ ht,
       (mem_genericSet hKα.subset).mpr ⟨htβ.1, I.conds_mono (trans I.L_mem hβ) (trans I.L_mem hα)
         hs htβ.2⟩⟩
 

@@ -250,32 +250,8 @@ theorem prod_hasCCC_of_step {M : CTM.{u}} (B : Book M) {T : Bool → ForcingPose
           ∀ i, HasCCC (M.extend _ hK).carrier
             (b3ProdPoset Q ((T i).lift (subset_genericExtension _ hK.one_mem))))
     (α : ZFSet.{u}) (hα : B.Index α) (i : Bool) :
-    HasCCC M.carrier (b3ProdPoset (B.poset hα) (T i)) := by
-  have hb := B.mem
-  have hbf := B.func
-  induction α using ZFSet.inductionOn generalizing i with
-  | _ α ih =>
-  have hαM := B.index_mem hα
-  have hαo := B.index_ordinal hα
-  have hst : StagesProdCCC (trunc_mem hb hαM) (trunc_func (α := α) hbf) (T i) := by
-    intro β hβ hg K hK
-    have hβ' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hβ
-    by_cases hβα : β ∈ α
-    · have h : ProdAt (T i) (B.poset (B.index_lt hβ)) (apply B.f β) := fun K hK Q hQ hQ' ↦
-        h β hβ (fun i ↦ ih β hβα hβ' i) K hK Q hQ hQ' i
-      have h' : ProdAt (T i) (fsIterPoset M.carrier
-          (trunc M.carrier B.f α) (trunc_mem hb hαM) (trunc_func hbf) β hβ')
-            (apply (trunc M.carrier B.f α) β) := by
-        rw [poset_trunc hb hαM hbf β hβ' (hαo.isTransitive _ hβα), apply_trunc hbf hβ hβα]
-        exact h
-      exact h' K hK _ rfl rfl
-    · let P := fsIterPoset M.carrier (trunc M.carrier B.f α) (trunc_mem hb hαM)
-        (trunc_func hbf) β hβ'
-      have hp := hg.1
-      rw [apply_trunc_of_notMem hbf hβ hβα] at hp
-      exact (b3_not_fsIsPreorder_fBad P.one_mem_P (P.le_refl ∅ P.one_mem_P) hp).elim
-  have h := fsIter_prod_hasCCC _ _ (hT i) hst α hα
-  rwa [poset_trunc hb hαM hbf α hα fun _ h ↦ h] at h
+    HasCCC M.carrier (b3ProdPoset (B.poset hα) (T i)) :=
+  CoherentTree.prod_hasCCC_of_step (fsFrame M.carrier) B.mem B.func hT h α hα i
 
 variable {M : CTM.{u}} {B : Book M} {D : Bool → ZFSet.{u}}
 

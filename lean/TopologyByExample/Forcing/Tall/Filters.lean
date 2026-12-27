@@ -65,7 +65,7 @@ structure Policy (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carri
       I.eval (apply book α) (genericSet (I.before hb hbf hα) K) =
         I.eval (apply raw α) (genericSet (I.before hb hbf hα) K)
 
-theorem Book.policy (h : Book I hb hbf raw) :
+theorem Book.policy [I.AllPreorders] (h : Book I hb hbf raw) :
     Policy I hb hbf raw (fun N ↦ Accept N (aleph1In M.carrier) I.W) :=
   ⟨h.ccc, fun α hα ↦ (h α hα).1, fun _ ↦ h.good, fun α hα K hK ha ↦
     (((h α hα).2 K hK).resolve_right fun hn ↦ hn.1 ha).2⟩
@@ -101,7 +101,7 @@ private theorem Policy.eventually_read (h : Policy I hb hbf raw A) (hl : Long I)
   have hKα := I.isGeneric_stage hb hbf hα hG
   rw [← hFe]
   ext z
-  refine ZFSet.mem_sep.trans (Iff.trans ?_ ZFSet.mem_sep.symm)
+  refine mem_nameValue.trans (Iff.trans ?_ mem_nameValue.symm)
   refine and_congr_right fun hz ↦ exists_congr fun p ↦ and_congr_right fun hp ↦ ?_
   rw [mem_genericSet hKα.subset, mem_genericSet hK.subset]
   exact ⟨fun h ↦ ⟨h.1, hFc z hz hp⟩, fun h ↦ ⟨h.1,
@@ -193,7 +193,7 @@ theorem reflects_accept (hl : Long I)
   exact ⟨β, hβ, fun _ hα _ ↦ hr.restrict (I.stage_subset_final hb hbf hα hG)⟩
 
 /-- All ccc orders on the width admit filters meeting the dense rows. -/
-theorem Book.rowsAt (h : Book I hb hbf raw) (hl : Long I)
+theorem Book.rowsAt [I.AllPreorders] (h : Book I hb hbf raw) (hl : Long I)
     (hhit : ∀ F ∈ I.names, ∀ β ∈ I.L, ∃ α ∈ I.L, β ∈ α ∧ apply raw α = F)
     (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) :
     Rows (M.extend _ hG).carrier (aleph1In M.carrier) I.W :=

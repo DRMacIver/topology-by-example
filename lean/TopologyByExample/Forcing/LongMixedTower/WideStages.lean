@@ -41,6 +41,9 @@ def wide (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M :=
   .allPreorders (W := aleph2In M) (L := aleph2In M) aleph2In_mem aleph2In_mem isOrdinal_aleph2In
     (omega_subset_alephNatIn 2 ZFSet.omega_zero)
 
+instance (N : Set ZFSet.{u}) [TransitiveModel N] : (wide N).AllPreorders :=
+  ⟨id⟩
+
 /-- The stages have size at most `ℵ₂`. -/
 theorem hasInjectionIn_conds_wide {M : Set ZFSet.{u}} [TransitiveModel M] {α : ZFSet.{u}}
     (hα : α ∈ insert (wide M).L (wide M).L) :

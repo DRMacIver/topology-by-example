@@ -60,7 +60,7 @@ def IsMixedBook {book : ZFSet.{u}} (hb : book ∈ M.carrier)
       Alternating (M.extend _ hK).carrier β I.W
         (I.eval (apply book β) (genericSet (I.before hb hbf hβ) K))
 
-private theorem mixed_stage {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+private theorem mixed_stage [I.AllPreorders] {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (hc : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hβ) K),
       Alternating (M.extend _ hK).carrier β I.W
@@ -69,7 +69,7 @@ private theorem mixed_stage {book : ZFSet.{u}} (hb : book ∈ M.carrier)
       ∀ T : ForcingPoset M.carrier, I.StageCCC hb hbf T hβ := by
   by_cases hl : LimitStage β
   · exact I.hechler_stage hb hbf hβ fun K hK ↦ (hc K hK).1 hl
-  refine ⟨(I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
+  refine ⟨AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hβ)
     (apply_mem_codomain hbf hβ)).mpr fun K hK ↦ ?_, fun T ↦
       I.stageCCC_of_sigmaCentred hb hbf T hβ fun _ K hK ↦
         ((hc K hK).2 hl).sigmaCentred rfl rfl⟩
@@ -80,7 +80,7 @@ private theorem mixed_stage {book : ZFSet.{u}} (hb : book ∈ M.carrier)
 
 /-- The alternating iteration exists whenever all the intermediate reals can be indexed by
 the common carrier of the posets. -/
-theorem exists_hechler_mathias_book (hW : ZFSet.omega ⊆ I.W)
+theorem exists_hechler_mathias_book [I.AllPreorders] (hW : ZFSet.omega ⊆ I.W)
     (hWW : HasInjectionIn M.carrier (ZFSet.prod I.W I.W) I.W)
     (hpow : ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
       (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) →

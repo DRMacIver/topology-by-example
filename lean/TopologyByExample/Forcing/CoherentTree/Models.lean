@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Axioms.HechlerBounding
 public import TopologyByExample.Forcing.CoherentTree.Martin
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
@@ -31,7 +30,38 @@ universe u
 namespace TopologyByExample.Forcing.CoherentTree
 
 open TransitiveModel
-open FilteredBook (exists_book)
+
+/-- **Martin's axiom for a Souslin tree.** For each Souslin tree in a model of the generalized
+continuum hypothesis there is a ccc poset of size at most `ℵ₂` which forces that `𝔠 = 2^ℵ₁ = ℵ₂`,
+that the tree is a Souslin tree, and that Martin's axiom at `ℵ₁` holds for the posets whose product
+with the tree is ccc. -/
+theorem exists_martinAxiomFor_extension (M : CTM.{u}) (hGCH : GCHIn M.carrier) {S : ZFSet.{u}}
+    (hS : S ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier S) :
+    ∃ P : ForcingPoset M.carrier, HasCCC M.carrier P ∧
+      HasInjectionIn M.carrier P.P (aleph2In M.carrier) ∧ ∀ (G : Set ZFSet.{u})
+        (hG : IsGeneric P G), ∃ (hSN : S ∈ (M.extend P hG).carrier)
+          (hTN : IsBinarySouslinTreeIn (M.extend P hG).carrier S),
+          MartinAxiomFor (M.extend P hG).carrier (b3SouslinTreePoset S hSN hTN) ∧
+          ¬ CHIn (M.extend P hG).carrier ∧ ContinuumEqAleph2In (M.extend P hG).carrier ∧
+          PowerAleph1EqContinuumIn (M.extend P hG).carrier := by
+  obtain ⟨P, hccc, hPi, hp, hMA⟩ := exists_martinAxiomFor hGCH (b3SouslinTreePoset_hasCCC S hS hT)
+    (souslinTree_empty_and_inj hS hT).2
+  refine ⟨P, hccc, hPi, fun G hG ↦ ?_⟩
+  have : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
+  have hSN : S ∈ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem hS
+  have hTN : IsBinarySouslinTreeIn (M.extend P hG).carrier S :=
+    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M P hS hT hp hG
+  have hMA : MartinAxiomFor (M.extend P hG).carrier (b3SouslinTreePoset S hSN hTN) := hMA G hG
+  have hMAs : b3MAaleph1SigmaCentred (M.extend P hG).carrier := fun Q hQ ↦
+    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S hSN hTN))
+  have hCH : ¬ CHIn (M.extend P hG).carrier := fun h ↦
+    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs
+      (chIn_implies_boundingNumberEqAleph1In h)
+  have h2 := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
+    aleph1In_mem hCH
+  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hPi hGCH hG
+  exact ⟨hSN, hTN, hMA, hCH, ⟨h2, h0⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem)
+    aleph2In_mem (powersetIn_mem omega_mem) h1 h2⟩
 
 /-- **Martin's axiom for a coherent Souslin tree.** There is a model with a coherent Souslin tree in
 which `𝔠 = 2^ℵ₁ = ℵ₂` and Martin's axiom at ℵ₁ holds for the posets whose product with the tree is
@@ -42,34 +72,10 @@ theorem exists_ctm_martinAxiomFor_coherent :
       ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier := by
   obtain ⟨M, -, hGCH, -, hD⟩ := exists_ctm_constructible.{u}
   obtain ⟨S, hS, hT, hm⟩ := SouslinPair.diamondIn_exists_merging_souslin hD
-  let T := b3SouslinTreePoset S hS hT
-  have hTc : HasCCC M.carrier T := b3SouslinTreePoset_hasCCC S hS hT
-  obtain ⟨θ, Λ, f, g, hC⟩ := exists_isCode T (souslinTree_empty_and_inj hS hT).2
-  obtain ⟨b, hb, hbf, hgood, hhit⟩ := exists_book hGCH (definable3_twistGood hC.mem')
-  have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
-  have hst : StagesProdCCC hb hbf T := stagesProdCCC_of_twistGood hb hbf hC hgood
+  obtain ⟨P, -, -, h⟩ := exists_martinAxiomFor_extension M hGCH hS hT
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let N := (M.extend P hG).carrier
-  have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  have hTN : IsBinarySouslinTreeIn N S :=
-    b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M P hS hT
-      (fsIter_prod_hasCCC hb hbf hTc hst _ hκ) hG
-  have hMA : MartinAxiomFor N (b3SouslinTreePoset S (hs hS) hTN) :=
-    martinAxiomFor_extension hb hbf hC hTc hst hhit hG
-  have hMAs : b3MAaleph1SigmaCentred N := fun Q hQ ↦
-    hMA Q (b3_prod_hasCCC_of_sigmaCentred Q _ hQ (b3SouslinTreePoset_hasCCC S (hs hS) hTN))
-  have hCH : ¬ CHIn N := fun h ↦
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMAs
-      (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  exact ⟨M.extend P hG, S, hs hS, hTN, coherent_of_merging hS hT hm, hMA, hCH, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2⟩
+  obtain ⟨hSN, hTN, hMA, hCH, hc, hp⟩ := h G hG
+  exact ⟨M.extend P hG, S, hSN, hTN, coherent_of_merging hS hT hm, hMA, hCH, hc, hp⟩
 
 /-- **Souslin's hypothesis without uncountable Q-sets and with large cardinal invariants.** There
 is a model of `𝔠 = 2^ℵ₁ = ℵ₂` with no Souslin tree and no uncountable `Q`-set, in which none of the

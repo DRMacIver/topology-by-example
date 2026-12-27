@@ -9,8 +9,9 @@ public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.InternalForms.Splitting
 public import TopologyByExample.Forcing.LargeMASplitting.Splitting
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.CoherentTree.Martin
+import TopologyByExample.Forcing.SmallSplitting.CohenStages
 import TopologyByExample.Forcing.SmallSplitting.CohenTwist
-import TopologyByExample.Forcing.SmallSplitting.IterationMartin
 import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 import TopologyByExample.Forcing.SmallSplitting.Model
 import TopologyByExample.Forcing.SmallSplitting.PairRow
@@ -43,7 +44,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel CoherentTree CoherentTree.IterationData
+open TransitiveModel CoherentTree
 
 /-- **Martin's axiom for a coherent Souslin tree with a large continuum.** There is a model with a
 coherent Souslin tree in which `𝔰 ≤ ℵ₂`, `ℵ_ω ≤ 𝔠`, and Martin's axiom at `ℵ₁` holds for the posets
@@ -58,9 +59,9 @@ theorem exists_ctm_martinAxiomFor_splitting :
   have hTc : HasCCC M.carrier T := b3SouslinTreePoset_hasCCC S hS hT
   obtain ⟨θ, Λ, f, g, hC⟩ := exists_isCode T (souslinTree_empty_and_inj hS hT).2
   obtain ⟨b, hb, hbf, hgood, hhit⟩ :=
-    exists_lma_restricted_book hGCH (definable3_lmaTwistGood hC.mem')
-  have hI := lawful_lmaData hb hbf
-  have hst : (lmaData hb hbf).StagesProdCCC T := stagesProdCCC_of_twistGood hC hgood
+    lma_exists_restricted_book hGCH (definable3_twistGood (lmaFrame M.carrier) hC.mem')
+  have hst (β) (hβ : β ∈ lmaLambda M.carrier) : (lmaFrame M.carrier).StageCCC hb hbf T hβ :=
+    stageCCC_of_twistGood hb lmaLambda_mem isOrdinal_lmaLambda hbf hβ hC (hgood β hβ)
   have hκ := ZFSet.mem_insert (lmaLambda M.carrier) (lmaLambda M.carrier)
   let P := lmaIterPoset M.carrier b hb hbf (lmaLambda M.carrier) hκ
   have hccc : HasCCC M.carrier P := lmaIter_hasCCC M hb hbf _ hκ
@@ -68,9 +69,10 @@ theorem exists_ctm_martinAxiomFor_splitting :
   have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
   have hTN : IsBinarySouslinTreeIn (M.extend P hG).carrier S :=
     b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M P hS hT
-      (prod_hasCCC hI hTc hst _ hκ) hG
+      ((lmaFrame M.carrier).prod_ccc hb hbf T hTc _ hκ fun β hβ _ ↦ hst β hβ) hG
   have hMA : MartinAxiomFor (M.extend P hG).carrier (b3SouslinTreePoset S (hs hS) hTN) :=
-    martinAxiomFor_extension hI hC hTc hst hhit hG
+    cccPreorders_martinAxiomFor lmaLambda_mem isOrdinal_lmaLambda hb hbf (long_lmaFrame M) hC hTc
+      hst hhit hG
   obtain ⟨dec, F, hc⟩ := exists_isCohenName M hb hbf
   have hH (α₀) (h : α₀ ∈ lmaLambda M.carrier) :
       ∃ α ∈ lmaLambda M.carrier, α₀ ∈ α ∧ apply b α = F :=

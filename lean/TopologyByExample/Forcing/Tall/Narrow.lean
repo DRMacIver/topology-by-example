@@ -58,6 +58,9 @@ noncomputable def narrow (N : Set ZFSet.{u}) [TransitiveModel N] : Frame N :=
   .allPreorders (W := aleph1In N) (L := aleph3In N) aleph1In_mem aleph3In_mem isOrdinal_aleph3In
     (omega_subset_aleph1In ZFSet.omega_zero)
 
+instance (N : Set ZFSet.{u}) [TransitiveModel N] : (narrow N).AllPreorders :=
+  ⟨id⟩
+
 variable {M : CTM.{u}}
 
 theorem narrow_long : Long (narrow M.carrier) :=

@@ -150,7 +150,8 @@ theorem Policy.splits_stage {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSe
   exact split_of_cohen hs hH hP hdir hmeet
 
 /-- A splitting real over each stage of the full Martin iteration. -/
-theorem Book.splits_stage {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+theorem Book.splits_stage {M : CTM.{u}} {I : Frame M.carrier} [I.AllPreorders]
+    {book raw : ZFSet.{u}}
     {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
     (h : Book I hb hbf raw) (hl : Long I)
     (hhit : ∀ F ∈ I.names, ∀ β ∈ I.L, ∃ α ∈ I.L, β ∈ α ∧ apply raw α = F)

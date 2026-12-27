@@ -103,9 +103,9 @@ theorem Book.ccc (h : Book I hb hbf raw) (hw : I.W = aleph3In M.carrier) :
   I.ccc hb hbf _ _ fun β hβ _ ↦ stage hw hβ (h β hβ).1 (h β hβ).2
 
 /-- The order named at each stage is a preorder. -/
-theorem Book.good (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
+theorem Book.good [I.AllPreorders] (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
     I.Good α (I.le book α) (apply book α) := by
-  refine (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
+  refine AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
     (apply_mem_codomain hbf hα)).mpr fun K hK ↦ ?_
   let R := I.eval (apply book α) (genericSet (I.before hb hbf hα) K)
   have hits {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ R) := I.mem_eval.mp h
@@ -114,13 +114,13 @@ theorem Book.good (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
   exact ⟨hre, ht, fun x y z a b ↦ htr x (hits a).1 y (hits a).2.1 z (hits b).2.1 a b⟩
 
 /-- An empty proposal gives Hechler forcing. -/
-theorem Book.hechler (h : Book I hb hbf raw) {β : ZFSet.{u}} (hβ : β ∈ I.L)
+theorem Book.hechler [I.AllPreorders] (h : Book I hb hbf raw) {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (h0 : apply raw β = ZFSet.prod (ZFSet.prod I.W I.W) {∅}) :
     I.IsHechlerStage hb hbf hβ := by
   refine ⟨h.good hβ, fun K hK ↦ ?_⟩
   rcases (h β hβ).2 K hK with ⟨ha, -⟩ | ⟨-, hc⟩
   · have hz : ∅ ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
-    obtain ⟨hz, x, hx, -⟩ := ZFSet.mem_sep.mp (ha.1 _ hz)
+    obtain ⟨hz, x, hx, -⟩ := mem_nameValue.mp (ha.1 _ hz)
     have hf := ((mem_funsIn (prod_mem I.W_mem I.W_mem)
       (cntSubsetsIn_mem (I.conds_mem I.L_mem))).mp I.empty_nice).2
     rw [h0, apply_eq_of_mem (isFunction_of_isFunc hf)

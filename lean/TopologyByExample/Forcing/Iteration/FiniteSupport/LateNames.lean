@@ -99,6 +99,20 @@ theorem mem_setNames {α F : ZFSet.{u}} (hα : α ∈ insert I.L I.L)
   exact ZFSet.pair_mem_prod.mpr ⟨hy, (mem_cntSubsetsIn hP).mpr ⟨hSM, fun t ht ↦
     I.conds_mono (I.stage_mem hα) I.L_mem (I.stage_subset hα) (hSa.1 ht), hc S hSM hSa⟩⟩
 
+/-- A name for a subset of `Y` in the extension by a stage can be replaced by a nice name. -/
+theorem exists_nice_name {α : ZFSet.{u}} (hα : α ∈ insert I.L I.L)
+    (hc : HasCCC M.carrier (I.poset book hb hbf α hα)) {Y τ : ZFSet.{u}} (hY : Y ∈ M.carrier)
+    (hτ : τ ∈ M.carrier) (hτn : IsName (I.conds α) τ) :
+    ∃ F ∈ I.setNames Y, (∀ y ∈ Y, apply F y ⊆ I.conds α) ∧
+      ∀ G, IsGeneric (I.poset book hb hbf α hα) G → val G τ ⊆ Y →
+        nameValue Y F (genericSet (I.poset book hb hbf α hα) G) = val G τ := by
+  obtain ⟨F, hF, -, h⟩ := ccc_nice_antichain_map M (I.poset book hb hbf α hα) hY hτ hτn
+  have hFf := ((mem_funsIn hY (antichainsIn_mem _)).mp hF).2
+  refine ⟨F, I.mem_setNames hb hbf hα hc hY hF, fun y hy ↦ ((mem_antichainsIn _).mp
+    (apply_mem_codomain hFf hy)).2.1, fun G hG hs ↦ ZFSet.ext fun y ↦ ?_⟩
+  rw [mem_nameValue_genericSet hG]
+  exact ⟨fun ⟨hy, ht⟩ ↦ (h y hy G hG).mpr ht, fun hy ↦ ⟨hs hy, (h y (hs hy) G hG).mp hy⟩⟩
+
 /-- Let `Ψ` be a first-order property of a subset of `Y₁`, the witness, and a subset of `Y`, with
 parameters from `M`. Suppose that it passes from an extension to the extensions by earlier stages,
 and that `X₀` has witnesses in the extensions by all stages. Each subset of `Y` in the final model

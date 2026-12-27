@@ -125,7 +125,7 @@ theorem exists_book (I : Frame M.carrier) (hr : raw ∈ M.carrier)
   have hS : S ∈ (M.extend _ hK).carrier := I.eval_mem_ext hs (apply_mem_codomain hrf hα)
     (genericSet_mem_genericExtension _ hK.toIsFilter)
   by_cases h : Accept (M.extend _ hK).carrier (aleph1In M.carrier) I.W S
-  · exact ⟨S, hS, ZFSet.sep_subset, Or.inl ⟨h, rfl⟩⟩
+  · exact ⟨S, hS, nameValue_subset, Or.inl ⟨h, rfl⟩⟩
   exact ⟨_, prod_mem (hs I.W_mem) (hs I.W_mem), subset_rfl,
     Or.inr ⟨h, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩⟩
 
@@ -135,9 +135,9 @@ theorem Book.ccc (h : Book I hb hbf raw) :
   I.ccc hb hbf _ _ fun β hβ _ ↦ stage hβ (h β hβ).1 (h β hβ).2
 
 /-- Every stage uses a preorder. -/
-theorem Book.good (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
+theorem Book.good [I.AllPreorders] (h : Book I hb hbf raw) {α : ZFSet.{u}} (hα : α ∈ I.L) :
     I.Good α (I.le book α) (apply book α) := by
-  refine (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
+  refine AllPreorders.good <| (I.iter_isPreorder_iff hb hbf (ZFSet.mem_insert_of_mem _ hα)
     (apply_mem_codomain hbf hα)).mpr fun K hK ↦ ?_
   let R := I.eval (apply book α) (genericSet (I.before hb hbf hα) K)
   have hits {x y : ZFSet.{u}} (h : ZFSet.pair x y ∈ R) := (I.mem_eval.mp h)
