@@ -330,7 +330,7 @@ jobs:
     needs: [lean-plan]
     if: needs.lean-plan.outputs.cold == 'true' && needs.lean-plan.outputs.workers_matrix != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 80  # includes up to 45 minutes until every sibling has a runner
     permissions:
       contents: read
       actions: read

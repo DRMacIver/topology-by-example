@@ -1454,3 +1454,22 @@ def test_live_plan_independent_of_pythonhashseed(_heavy_shard_runs):
     """Live compute_plan (workers=8, issue #1353) must not depend on PYTHONHASHSEED."""
     outputs = _heavy_shard_runs["live"]
     assert outputs["0"] == outputs["7"]
+
+
+def test_wait_does_not_time_out_while_siblings_are_queued(monkeypatch):
+    shards = _load_shards_module()
+    jobs = [
+        {"name": "Lean worker 00", "status": "in_progress", "conclusion": None},
+        {"name": "Lean worker 01", "status": "queued", "conclusion": None},
+        {"name": "Python (tests)", "status": "queued", "conclusion": None},
+    ]
+    monkeypatch.setattr(shards, "_github_api_json", lambda *a, **k: ({"jobs": jobs}, None))
+    assert shards._check_worker_failures("r", "1", "t") == 1
+    # One sibling is queued: the timeout starts again, up to the limit for the whole wait.
+    assert shards._next_deadline(1500, 0, 1200, 1500, 1) == 2700
+    assert shards._next_deadline(1500, 0, 600, 1500, 1) == 2100
+    assert shards._next_deadline(2700, 0, 2600, 1500, 1) == shards.QUEUE_LIMIT_S
+    assert shards._next_deadline(1500, 0, 600, 1500, 0) == 1500
+    jobs[1] = {"name": "Lean worker 01", "status": "completed", "conclusion": "failure"}
+    with pytest.raises(RuntimeError, match="Lean worker 01"):
+        shards._check_worker_failures("r", "1", "t")

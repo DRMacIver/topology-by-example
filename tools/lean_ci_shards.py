@@ -2679,15 +2679,22 @@ def _list_run_artifacts(
     return out, min_rem
 
 
+# How long a worker waits in all for siblings which have not got a runner yet.
+QUEUE_LIMIT_S = 2700
+
+
 def _check_worker_failures(
     repo: str,
     run_id: str,
     token: str,
     etag_cache: dict[str, tuple[str, dict]] | None = None,
-) -> None:
-    """Abort fast if any persistent Lean worker job has failed/cancelled."""
+) -> int:
+    """Abort fast if any persistent Lean worker job has failed/cancelled.
+
+    Return the number of worker jobs which are still queued for a runner."""
     page = 1
     failed: list[str] = []
+    queued = 0
     while True:
         url = (
             f"https://api.github.com/repos/{repo}/actions/runs/{run_id}"
@@ -2698,6 +2705,13 @@ def _check_worker_failures(
         for j in jobs:
             name = str(j.get("name", ""))
             concl = j.get("conclusion")
+            if name.startswith("Lean worker ") and j.get("status") in (
+                "queued",
+                "waiting",
+                "pending",
+                "requested",
+            ):
+                queued += 1
             if name.startswith("Lean worker ") and concl in (
                 "failure",
                 "cancelled",
@@ -2709,6 +2723,14 @@ def _check_worker_failures(
         page += 1
     if failed:
         raise RuntimeError(f"Sibling worker job(s) failed: {', '.join(failed)}")
+    return queued
+
+
+def _next_deadline(deadline: float, t0: float, now: float, timeout_s: float, queued: int) -> float:
+    """The deadline of a wait: while siblings are queued, the timeout has not begun to run."""
+    if not queued:
+        return deadline
+    return max(deadline, min(now + timeout_s, t0 + QUEUE_LIMIT_S))
 
 
 def _expected_artifacts(
@@ -2771,7 +2793,8 @@ def wait_wave(
                 f"Timed out waiting for {label} artifacts: {missing[:5]}"
             )
         if now - last_job_check >= job_check_s:
-            _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
+            queued = _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
+            deadline = _next_deadline(deadline, t0, now, timeout_s, queued)
             last_job_check = now
         time.sleep(min(deadline - now, poll.next_delay(
             len(found), min_rem, len(expected) - len(found))))
@@ -3021,7 +3044,8 @@ def sync_wave(
                     f"Timed out waiting for wave {wave_idx} artifacts: {missing[:5]}"
                 )
             if now - last_job_check >= 60.0:
-                _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
+                queued = _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
+                deadline = _next_deadline(deadline, t0, now, timeout_s, queued)
                 last_job_check = now
             time.sleep(min(deadline - now, poll.next_delay(
                 len(found), min_rem, len(expected) - len(found))))
