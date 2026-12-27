@@ -38271,7 +38271,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 106, p. 176",
       "axioms_or_forcing_note": "ZFC (known for dim(X) > 2, locally connected X, HI X, and products)",
-      "status_notes": "Open in ZFC as of 2026. Only the 2-dimensional non-locally-connected non-HI case remains open. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Levin, Y. Sternfeld, The space of subcontinua of a 2-dimensional continuum is infinite dimensional, Proc. Amer. Math. Soc. 125 (1997) 2771-2775, DOI 10.1090/S0002-9939-97-04172-5 (main theorem: dim X = 2 implies dim C(X) = infinity); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Yes in ZFC. The formal argument applies to arbitrary compact metrizable spaces of dimension greater than one. It uses the selection method in M. Levin and Y. Sternfeld, Hyperspaces of two-dimensional continua, Fund. Math. 150 (1996), 17–24, DOI 10.4064/fm-150-1-17-24. That paper also discusses their 1997 Proc. Amer. Math. Soc. theorem. The latter paper was not consulted directly.",
       "rank": 1236,
       "id": "TBE-OP-1236"
     },

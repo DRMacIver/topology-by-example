@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1236
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.lewis106RogersDimGtOneImpliesHyperspaceInfiniteDim
+side: proved
+points: 60
+notes: >-
+  If the subcontinuum hyperspace of a compact metrizable space has finite covering dimension, the underlying space has dimension at most one. The proof adapts the Whitney-level selection of Levin and Sternfeld, Fund. Math. 150 (1996), §§1–2, and uses a sequence of three-sheet folds to transfer a zero-free extension property. The stronger property C result is not used.
