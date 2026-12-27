@@ -16,6 +16,8 @@ awards:
       Dikranjan and Uspenskij, arXiv:2112.08488, Corollary 1.6(a), to countably
       compact minimal abelian groups. It uses primary exponents, rationalization of
       the discrete character group, and countable compactness on countable projections.
+      The compact completion and the minimality criterion are reused from the solutions
+      of TBE-OP-0898 and TBE-OP-1153 by Lucas Wiman.
   - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-27"

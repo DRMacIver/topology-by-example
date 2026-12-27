@@ -9,4 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.nadlerHalfHomogeneous
 side: proved
 points: 60
 notes: >-
-  Over the dyadic solenoid take an interval of terminal pseudo-arcs with the two endpoint levels collapsed at each seam. The result is an indecomposable circle-like continuum. The seam is one orbit and its complement is the other. Pyrih and Vejnar, Topology Appl. 160 (2013), 56–58, give the positive answer. This is a direct construction based on the bibliographic account and the discussion in arXiv:1412.8508, p. 3.
+  Over the dyadic solenoid take an interval of terminal pseudo-arcs with the two endpoint levels collapsed at each seam. The result is an indecomposable circle-like continuum. The seam is one orbit and its complement is the other. Pyrih and Vejnar, Topology Appl. 160 (2013), 56–58, give the positive answer, and Boroński found one independently (see arXiv:1412.8508, p. 3). The construction here was made from these accounts, without access to the original articles.

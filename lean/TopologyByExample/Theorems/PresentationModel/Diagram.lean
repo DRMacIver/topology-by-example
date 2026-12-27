@@ -16,6 +16,11 @@ A four-point circle per generator and a coned crown per relator form
 a path-connected poset of height at most two. Its Euler number is one
 plus the number of relators minus the number of generators.
 
+The poset is the one of `FinitePoset.PresentationModel.Pt`, whose vertex group in the
+free groupoid is computed in `FinitePoset.PresentationModel.vertexGroupMulEquiv`. Here
+it is written with cyclic successor maps on the crowns, a form suited to the Euler
+number and to edge-path labels.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 

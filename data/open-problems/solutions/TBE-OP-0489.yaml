@@ -13,6 +13,9 @@ notes: >-
   with unique arcs has the fixed-point property. The graph closure
   construction gives a hereditarily unicoherent continuum, rules out
   nondegenerate indecomposable subcontinua by a winding argument and
-  lifts each self-map. This proves the result of Hagopian, Trans. Amer.
-  Math. Soc. 248 (1979), 85–104. The abstract was checked. The original
-  proof was inaccessible and this proof was developed independently.
+  lifts each self-map. The last step uses Deklan Webster's theorem, from
+  the solution of TBE-OP-0250, that a self-map of a hereditarily unicoherent
+  continuum has a fixed point or meets an indecomposable subcontinuum.
+  This proves the result of Hagopian, Trans. Amer. Math. Soc. 248 (1979),
+  85–104. The abstract was checked. The original proof was not consulted,
+  and the rest of this argument was worked out independently of it.
