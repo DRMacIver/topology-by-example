@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2267
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp2267
+points: 60
+notes: >-
+  Soukup and Szentmiklóssy, arXiv:2512.10854v1, Theorems 1.1 and 2.10.
+  Every regular T₁ space of size below every strongly inaccessible cardinal
+  has a Noetherian base. The proof also treats a uniform local bound. It
+  handles nonisolated points of finite local trace by combining all finite
+  levels.

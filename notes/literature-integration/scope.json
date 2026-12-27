@@ -159,16 +159,31 @@
       "name": "Moore's L-space",
       "source_evidence": "Moore, *A solution to the L space problem*, Theorem 1.3: a nonseparable hereditarily Lindelöf subspace of a product of circles.",
       "selection_notes": "Missing signature. Direct. Regularity comes from the ambient product. Hereditary Lindelöfness implies ccc. ZFC; do not import CH from older L-space constructions.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "lean/TopologyByExample/Spaces/MooreLSpace/",
+        "lean/TopologyByExample/Spaces/LSpaces/MooreRange.lean",
+        "content/spaces/moore-zfc-l-space/",
+        "content/theorems/moore-circle-product.md"
+      ],
+      "progress": "The existing oscillation construction is now also expressed as an actual range in a product of circles. Its range is regular, hereditarily Lindelöf, ccc and nonseparable in ZFC."
     },
     {
       "id": "S08",
       "name": "Peng–Wu L-group and powers",
       "source_evidence": "Peng–Wu (2018), Theorems 1 and 4, pp. 216, 218; §6, especially Proposition 20 and Lemmas 21–22, pp. 239–241. For each positive integer n there is a group G ⊂ ℝ^ω₁ with Gⁿ an L-space and Gⁿ⁺¹ neither normal nor metacompact.",
       "selection_notes": "Missing signature for the L-space members; additional interest in the product threshold. The n = 1 group overlaps queued S000179. Use a family and selected powers, not an unmotivated row for every integer. In this paper **weakly paracompact means metacompact**.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/peng-wu-powers.md",
+        "lean/TopologyByExample/Spaces/PengWuPowers/Threshold.lean",
+        "lean/TopologyByExample/Spaces/PengWuPowers/Values.lean",
+        "content/spaces/peng-wu-group/",
+        "content/families/peng-wu-powers/",
+        "content/spaces/oscillation-lindelof-power/",
+        "content/spaces/oscillation-nonnormal-power/"
+      ],
+      "progress": "In ZFC each positive n is realized by a subgroup of the indicated real product. Its positive powers through n are L-spaces. Every greater finite power fails normality and metacompactness. The family includes explicit square and cube examples. The independent construction proves the existence statements without identifying the groups with the authors’ particular models."
     },
     {
       "id": "S09",
@@ -217,16 +232,29 @@
       "name": "Regular countably compact ℝ-rigid space",
       "source_evidence": "Bardyla–Nyikos–Zdomskyy (2024), introduction, reports the ZFC example of Bardyla–Osipov: a nontrivial regular countably compact space with only constant continuous real functions.",
       "selection_notes": "Missing signature; **survey lead**, not the construction proved in the supplied paper. Connectedness follows because a nontrivial clopen partition gives a nonconstant real function. Find the original construction before implementation. Do not add first countability.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/bardyla-osipov.md",
+        "lean/TopologyByExample/Theorems/BardylaOsipov/",
+        "lean/TopologyByExample/Spaces/BardylaOsipov.lean",
+        "content/spaces/bardyla-osipov/",
+        "content/theorems/bardyla-osipov-constant-maps.md"
+      ],
+      "progress": "The countable case of the Bardyla–Osipov construction gives a regular nontrivial ω-bounded space on which every real-valued continuous function is constant. The general results retain the bounds on the sizes of subsets and the pseudocharacters of the targets."
     },
     {
       "id": "S13",
       "name": "Ostaszewski's perfectly normal space",
       "source_evidence": "*Open Problems in Topology* (1990), Nyikos's chapter, around pp. 130–133; compare the 2007 Nyikos survey's construction discussion. Under ◇: a first-countable, countably compact, noncompact perfectly normal space.",
       "selection_notes": "Missing signature. This is the normal Ostaszewski example, not the separate nonnormal variant mentioned in Vaughan (1979). Survey lead for the original construction.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "lean/TopologyByExample/Spaces/CompactHausdorffOstaszewski.lean",
+        "lean/TopologyByExample/Spaces/OstaszewskiSpace.lean",
+        "lean/TopologyByExample/Spaces/OstaszewskiCardinals.lean",
+        "content/spaces/ostaszewski-space/"
+      ],
+      "progress": "Ostaszewski’s original space under diamond has its own entry. Its open initial segments, the tail property and the closed-set dichotomy give the requested first countability, perfect normality, countable compactness and noncompactness. There are fifteen explicit cardinal computations."
     },
     {
       "id": "S14",
@@ -249,16 +277,29 @@
       "name": "Filippov compactum",
       "source_evidence": "Same chapter, p. 151: under CH, resolve points of a Luzin subset of the sphere into circles, obtaining a perfectly normal locally connected nonmetrizable compactum.",
       "selection_notes": "Missing signature. Survey lead. Distinctive even without adding a new main property.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "lean/TopologyByExample/Spaces/LSpaces/SphereChart.lean",
+        "lean/TopologyByExample/Spaces/LSpaces/SphereFibres.lean",
+        "lean/TopologyByExample/Spaces/LSpaces/SphereProperties.lean",
+        "lean/TopologyByExample/Spaces/LSpaces/SphereCardinals.lean",
+        "content/spaces/filippov-sphere/"
+      ],
+      "progress": "The CH example resolves the points of a Luzin set on the two-sphere into circles. It is compact, locally path connected, perfectly normal, hereditarily separable, hereditarily Lindelöf and nonmetrizable. The older disk entry is separate."
     },
     {
       "id": "S16",
       "name": "Fedorchuk's compact S-space",
       "source_evidence": "*Open Problems II*, Hart's chapter on Efimov's problem, p. 173: the ◇ construction gives a hereditarily separable compact space without nontrivial convergent sequences.",
       "selection_notes": "Interest and likely strong new combinations; no machine signature asserted here. The construction is not in the supplied survey. Retain one prototype, not every subsequent variant.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "lean/TopologyByExample/Spaces/CompactHausdorffFedorchuk.lean",
+        "content/spaces/fedorchuk-compactum/compact.md",
+        "content/spaces/fedorchuk-compactum/hereditarily-separable.md",
+        "content/spaces/fedorchuk-compactum/has-nontrivial-convergent-sequence.md"
+      ],
+      "progress": "The existing Fedorchuk compactum under diamond already has the requested compactness, hereditary separability and absence of nontrivial convergent sequences. These are the properties of the original prototype."
     },
     {
       "id": "S17",
@@ -280,8 +321,13 @@
       "name": "First-countable locally compact Dowker space",
       "source_evidence": "*Open Problems II*, Szeptycki's Dowker chapter, p. 233: existence from a Souslin tree.",
       "selection_notes": "Interest and a different signature from the classic Rudin witness. Survey lead. Keep the tree assumption; do not silently identify it with CH.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/souslin-dowker.md",
+        "lean/TopologyByExample/Spaces/SouslinDowker.lean",
+        "content/spaces/souslin-tree-dowker/"
+      ],
+      "progress": "From a binary Souslin tree the construction gives a first-countable locally compact collectionwise normal Dowker space of size ℵ₁. Its compact clopen neighbourhoods are obtained by a modification of Rudin’s construction."
     },
     {
       "id": "S19",
@@ -447,24 +493,43 @@
       "name": "Small Dowker variants",
       "source_evidence": "*Open Problems II*, Szeptycki, pp. 234–236",
       "selection_notes": "Balogh's continuum-sized example and Kojman–Shelah's ℵω+1-sized example are cardinal-invariant priorities. Survey leads. Their cardinalities need not distinguish them in every model; do not generate separate rows solely from names.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/kojman-shelah.md",
+        "lean/TopologyByExample/Theorems/KojmanShelah/Scale.lean",
+        "lean/TopologyByExample/Spaces/KojmanShelah.lean",
+        "content/spaces/kojman-shelah-dowker/",
+        "content/spaces/balogh-dowker/cardinality-c.md"
+      ],
+      "progress": "The existing Balogh space has cardinality continuum. The Kojman–Shelah example now has a ZFC proof including construction of the pcf scale and the exact size ℵ_(ω+1). The interval product is nonnormal. No assumption comparing these two cardinalities enters either argument."
     },
     {
       "id": "S30",
       "name": "Todorčević's pair X,Y",
       "source_evidence": "*Partition Problems*, Theorem 3.1, p. 27",
       "selection_notes": "First-countable Hausdorff X,Y are hereditarily separable and hereditarily Lindelöf in every finite power, but X×Y has an uncountable discrete subspace. Intrinsic product interest. **Do not add regularity**: the text explicitly warns about absence of uncountable regular subspaces.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/todorcevic-pairs.md",
+        "lean/TopologyByExample/Spaces/TodorcevicPairs/Pair.lean",
+        "content/spaces/todorcevic-left/",
+        "content/spaces/todorcevic-right/"
+      ],
+      "progress": "The two first-countable Hausdorff spaces have hereditarily separable and hereditarily Lindelöf finite powers. Their mixed product contains an uncountable discrete subspace. The construction was checked against the stated target and does not add regularity."
     },
     {
       "id": "S31",
       "name": "Todorčević's finite-power threshold family",
       "source_evidence": "Same book, Theorem 3.6, p. 31",
       "selection_notes": "For each n > 1 a zero-dimensional space with no weakly separated subspace of size 𝔟 in its nth power, but a closed discrete subspace of size 𝔟 in its next power. Later cardinal-invariant work; do not replace “weakly separated” with “discrete.”",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/todorcevic-pairs.md",
+        "lean/TopologyByExample/Spaces/TodorcevicPairs/Threshold.lean",
+        "content/families/todorcevic-threshold/",
+        "content/spaces/todorcevic-threshold-example/"
+      ],
+      "progress": "The threshold family realizes the weak-separation bound at the specified power and a closed discrete subspace of size 𝔟 at the next power. The family and the concrete case n = 2 use a reconstruction from the stated target."
     },
     {
       "id": "S32",
@@ -496,8 +561,14 @@
       "id": "S34",
       "name": "Todorčević compact ccc nonseparable space of size continuum",
       "source_evidence": "Partition Problems in Topology, Theorem 7.3, pp. 59–60",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/todorcevic-pairs.md",
+        "lean/TopologyByExample/Spaces/TodorcevicPairs/Tower.lean",
+        "lean/TopologyByExample/Spaces/TodorcevicPairs/TowerInvariants.lean",
+        "content/spaces/todorcevic-tower-compactum/"
+      ],
+      "progress": "The tower compactum is ccc, compact Hausdorff and nonseparable in ZFC. Its size is exactly the continuum and its density is 𝔱. This is a reconstruction from the stated target."
     }
   ],
   "theorem_packages": [
@@ -886,8 +957,16 @@
       "id": "T13",
       "name": "Ellentuck category/Ramsey equivalence.",
       "requirements": "Ellentuck (1974), Corollary 8, Theorem 9 and Corollary 11: meager sets are nowhere dense in this topology; the Baire-property characterization of completely Ramsey sets; usual analytic sets are completely Ramsey. These enrich the existing Ellentuck space rather than adding a duplicate.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/ellentuck.md",
+        "lean/TopologyByExample/Spaces/Ellentuck/Silver.lean",
+        "lean/TopologyByExample/Theorems/BaireSouslin.lean",
+        "content/spaces/ellentuck-topology/results/completely-ramsey.md",
+        "content/spaces/ellentuck-topology/results/analytic-completely-ramsey.md",
+        "content/spaces/ellentuck-topology/results/meagre-nowhere-dense.md"
+      ],
+      "progress": "The Ellentuck space now has the meagre, nowhere dense and Ramsey-null equivalences, the Baire-property characterization of completely Ramsey sets and the analytic-set theorem via closure under the Souslin operation."
     },
     {
       "id": "T14",
@@ -944,29 +1023,57 @@
       "id": "T17",
       "name": "PFA and hereditary normality.",
       "requirements": "Nyikos–Soukup–Veličković (1995), Theorem 0.1, Corollary 0.3 and Corollary 1.4: under PFA a countably compact T5 space has compact Fréchet–Urysohn closures of countable subsets; hence it is sequentially compact, and arbitrary products of such spaces are countably compact. This is more useful than merely copying one consequence from a survey.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/pfa-compactness.md",
+        "lean/TopologyByExample/Theorems/PfaCompactness/Frechet.lean",
+        "lean/TopologyByExample/Theorems/PfaCompactness/Applications.lean",
+        "content/theorems/pfa-compact-frechet-countable-closures.md",
+        "content/theorems/pfa-countably-compact-completely-normal-products.md",
+        "content/theorems/pfa-countably-compact-completely-normal-sequentially-compact.md"
+      ],
+      "progress": "The PFA argument gives compact Fréchet–Urysohn closures of countable sets in countably compact T₅ spaces, sequential compactness and countable compactness of arbitrary products."
     },
     {
       "id": "T18",
       "name": "OCA obstruction to γℕ-spaces.",
       "requirements": "Same paper, Theorem 1.1: under OCA no γℕ-space is hereditarily normal. Its consistency construction also shows that MA plus failure of CH does not suffice for all the stronger conclusions. This is directly relevant to the Franklin–Rajagopalan family; identify the actual space with the theorem's γℕ hypotheses before attaching a conditional value.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/pfa-compactness.md",
+        "lean/TopologyByExample/Theorems/PfaCompactness/Oca.lean",
+        "content/theorems/oca-no-completely-normal-gamma-n.md",
+        "content/theorems/oca-franklin-rajagopalan-initial-not-completely-normal.md",
+        "content/theorems/oca-franklin-rajagopalan-not-completely-normal.md"
+      ],
+      "progress": "The OCA obstruction applies to every γℕ-space. The Franklin–Rajagopalan result follows via the subspace over the first ω₁ indices without an extra tower hypothesis. The reference to a separate consistency construction is historical context."
     },
     {
       "id": "T19",
       "name": "No regular S-spaces under PFA.",
       "requirements": "Todorčević, Theorem 8.9: PFA implies every regular hereditarily separable space is hereditarily Lindelöf. It is not a prohibition on L-spaces; Moore's ZFC L-space is compatible with it.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "lean/TopologyByExample/Theorems/PfaCompactness/Applications.lean",
+        "content/theorems/pfa-regular-hereditarily-separable-hereditarily-lindelof.md"
+      ],
+      "progress": "The existing regular countable-spread theorem under PFA now has the requested explicit hereditary-separability corollary."
     },
     {
       "id": "T20",
       "name": "PFA and compact countable tightness.",
       "requirements": "Todorčević, Corollary 8.16: a nonempty compact countably tight space has a point of countable character. Keep the nonempty qualification when formalising. The source assumes Hausdorff spaces throughout. Related sequentiality results are cited in Nyikos–Soukup–Veličković, Theorem 1.3.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/countable-character.md",
+        "lean/TopologyByExample/Theorems/PfaCharacter/Singleton.lean",
+        "lean/TopologyByExample/Theorems/PfaCharacter/Transfer.lean",
+        "lean/TopologyByExample/Theorems/PfaCharacter/Balogh.lean",
+        "content/theorems/pfa-compact-countable-character.md",
+        "content/theorems/pfa-dense-countable-character.md",
+        "content/theorems/pfa-compact-countably-tight-sequential.md"
+      ],
+      "progress": "The PFA character theorem includes the nonempty and Hausdorff assumptions. Points of countable character are dense, and compact Hausdorff spaces of countable tightness are sequential and sequentially compact under PFA."
     },
     {
       "id": "T21",
@@ -1002,16 +1109,38 @@
       "id": "T23",
       "name": "𝔭 = 𝔱.",
       "requirements": "Malliaris–Shelah, *Cofinality spectrum theorems*, main theorem and its cardinal-characteristic application. This should eventually identify two axiom interfaces rather than pretend they are independent assumptions. Full formalisation is a major project; the equality alone does not settle the existing Nyikos question.",
-      "status": "pending",
-      "evidence": [],
-      "execution_policy": "Owner decision, 2 December 2026: formalize the exact p=t statement over actual cardinal definitions as an explicit trusted external theorem, with checked literature provenance and dependency tracking. Defer the cofinality-spectrum proof to later or another project. This is a known ZFC theorem, not an independent set-theoretic assumption. Interface and publication support remain pending; do not label the external proof Lean-verified."
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/pseudointersection.md",
+        "notes/deferred-proofs/bell.md",
+        "notes/deferred-proofs/cofinality-spectrum.md",
+        "lean/TopologyByExample/Axioms/PseudoIntersectionTower.lean",
+        "lean/TopologyByExample/Axioms/Bell.lean",
+        "lean/TopologyByExample/Theorems/CofinalitySpectrum.lean",
+        "content/theorems/pseudo-intersection-number-eq-tower-number.md",
+        "content/theorems/bell-sigma-centred.md",
+        "content/theorems/cofinality-spectrum-theorem.md"
+      ],
+      "execution_policy": "Owner decision, 2 December 2026: formalize the exact p=t statement over actual cardinal definitions as an explicit trusted external theorem, with checked literature provenance and dependency tracking. Defer the cofinality-spectrum proof to later or another project. This is a known ZFC theorem, not an independent set-theoretic assumption. Interface and publication support remain pending; do not label the external proof Lean-verified.",
+      "progress": "Both the equality of the two actual cardinal invariants and the cofinality spectrum theorem have direct Lean proofs. The former uses a separate combinatorial argument. Bell’s theorem, the consequences for the axioms equating these numbers to the continuum and the cardinal comparison graph are integrated. The earlier external-theorem proposal is superseded."
     },
     {
       "id": "T24",
       "name": "Extension theorems for Nyikos spaces.",
       "requirements": "Bardyla–Nyikos–Zdomskyy (2024), Theorems 3.1–3.5: equivalences involving CH, `𝔟 = 𝔠`, and `𝔟 = 𝔰 = 𝔠` and embeddings into countably compact extensions. Their different weight, separation, and first-countability hypotheses must remain separate. In particular, the ℝ-rigid existence theorem has extra hypotheses; do not infer it solely from `𝔟 = 𝔰 = 𝔠`.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/nyikos-extensions.md",
+        "notes/deferred-proofs/tychonoff-extensions.md",
+        "lean/TopologyByExample/Theorems/NyikosExtensions/",
+        "content/theorems/nyikos-compact.md",
+        "content/theorems/nyikos-regular.md",
+        "content/theorems/nyikos-locally-compact.md",
+        "content/theorems/nyikos-rigid.md",
+        "content/theorems/nyikos-rigid-existence.md",
+        "content/theorems/nyikos-tychonoff.md"
+      ],
+      "progress": "The five extension theorems retain their individual hypotheses on weight, separation, first countability and cardinal characteristics. The real-rigid existence theorem is separate from the extensions. The Tychonoff extension also answers TBE-OP-11173."
     },
     {
       "id": "T25",
@@ -1033,8 +1162,18 @@
       "id": "T26",
       "name": "Selection principles and critical cardinalities.",
       "requirements": "Tsaban's survey, §§2–3 and the diagrams: Menger/Hurewicz/Rothberger-type distinctions, their cardinal thresholds, and concrete sets of reals satisfying stronger finite-power properties. These mostly repeat existing metric rows; postpone columns and focus first on definitions and implications. The survey includes updates to its own historical problem list: do not extract an “open” problem from an earlier paragraph without reading its update.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/deferred-proofs/selection.md",
+        "lean/TopologyByExample/Theorems/TsabanSelection/CriticalTable.lean",
+        "lean/TopologyByExample/Theorems/TsabanSelection/Equivalences.lean",
+        "content/theorems/selection-critical-cardinals.md",
+        "content/theorems/selection-finite-powers.md",
+        "content/theorems/borel-selection-diagram.md",
+        "content/theorems/borel-selection-cardinals.md",
+        "content/theorems/hurewicz-f-sigma-delta.md"
+      ],
+      "progress": "The survey’s open and Borel cover implications, critical cardinalities and finite-power examples now have proofs. The countable-cover conventions, size restrictions and separation assumptions are explicit. The Fσδ separation counterexample answers TBE-OP-0395 in ZFC."
     },
     {
       "id": "T27",

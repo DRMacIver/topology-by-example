@@ -1,0 +1,25 @@
+problem_id: TBE-OP-11358
+resolution: consistent
+side: consistent
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PartialRows.triple477
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH give the columns of the dense hereditarily Lindelöf binary
+  matrix a well-order of type the initial ordinal of 2^𝔠. Take every
+  initial segment of every row and give these partial rows the topology of finite bit
+  tests. Density of the full rows makes the basic open sets regular open.
+  For an open cover of any subspace, project the subordinate finite
+  tests to the corresponding open sets of full rows. Countably many
+  suffice to cover the representatives. Each missed prefix is shorter
+  than a selected prefix, so induction on the lengths gives hereditary
+  Lindelöfness and hence countable spread. Dense sets
+  have cofinal lengths and hence size greater than the continuum. This
+  proves consistency of the requested example in the semiregular sense
+  of the catalogue, without Hausdorff separation. The ZFC question
+  remains unsettled here.

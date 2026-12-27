@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11500
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.no_torsion_homology_curve_gdelta
+points: 10
+notes: >-
+  Monotone–light factorisation and the dimension bound for light maps
+  to spaces with Gδ points give the compact curve test. Integral
+  homology is torsion-free and vanishes above degree one.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11402
+resolution: proved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.lcOne_shrinking_not_stronglyCollectionwiseNormal
+points: 10
+notes: >-
+  Take all finite-range real functions on the power set of the reals,
+  with pointwise neighbourhoods at the principal evaluations and uniform
+  neighbourhoods elsewhere. Convex basic neighbourhoods contract to their
+  centres. Halving the radii of tubes shrinks around the evaluations, using
+  finite range for the closure estimate. The complement is metrizable.
+  Bing's finite-coordinate argument prevents even a pairwise disjoint open
+  expansion of the closed discrete set of evaluations.

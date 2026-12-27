@@ -367,6 +367,56 @@ fn cardinal_rules_lean_compiles() {
     verify_lean(&source, "cardinal rules");
 }
 
+/// Here the discrete topology of an empty function space follows from
+/// emptiness of the whole power. No empty factor is given.
+#[test]
+fn nonempty_literal_on_a_countable_power_compiles() {
+    let query = "forall(x, dense-isolated-points(countable-power(x)) -> dense-isolated-points(x))";
+    let proof = positive_proof(load_engine(), query);
+    verify_lean(&proof.lean, query);
+}
+
+/// Compare the same two terms in either introduction order and retain
+/// the nonemptiness hypotheses in the proof, even for nested factors.
+#[test]
+fn selection_product_sum_comparisons_compile() {
+    for query in [
+        "forall(x, y, ~empty(x) & ~empty(y) & omega-hurewicz(x * y) -> omega-hurewicz(x + y))",
+        "forall(x, y, ~empty(x) & ~empty(y) & powerfully-lindelof(x + y) -> powerfully-lindelof(x * y))",
+        "forall(x, y, ~empty(x) & ~empty(y) & delta-space(x + y) -> delta-space(x * y))",
+        "forall(x, ~empty(x) & gamma-space(x * (x + x)) -> gamma-space(x + (x + x)))",
+    ] {
+        let proof = positive_proof(load_engine(), query);
+        assert!(proof.lean.contains("prod_iff_sum"), "{query}: {}", proof.lean);
+        verify_lean(&proof.lean, query);
+    }
+}
+
+/// Both equalities must elaborate together, including their different separation guards.
+#[test]
+fn compact_diagonal_and_iweight_compile_together() {
+    let query = "forall(x, compact(x) & t2(x) -> w(x) = delta(x) & iw(x) = w(x))";
+    let proof = positive_proof(load_engine(), query);
+    verify_lean(&proof.lean, query);
+}
+
+/// Symbolic powers use the chosen representative of the cardinal. The exponent can
+/// enter a bound directly, through a maximum, or as a proof that a coordinate exists.
+#[test]
+fn symbolic_power_and_reversed_product_bounds_compile() {
+    for query in [
+        "forall(x, k : card, t1(x) & k >= 1 -> delta(x) <= delta(x^k))",
+        "forall(x, k : card, compact(x) -> clop(x^k) <= max(k, clop(x)))",
+        "forall(x, k : card, ~connected(x) -> k <= clop(x^k))",
+        "forall(x, k : card, k >= 1 -> clop(x) <= clop(x^k))",
+        "forall(x, k : card, k > 0 -> clop(x) <= clop(x^k))",
+        "forall(x, y, aHL(x * y) <= max(aHL(y), nw(x)))",
+    ] {
+        let proof = positive_proof(load_engine(), query);
+        verify_lean(&proof.lean, query);
+    }
+}
+
 /// Both witnesses need `card ≤ cellularity`, which holds because the space is almost discrete.
 #[test]
 fn guarded_cardinal_rules_are_stated_with_their_guards() {
@@ -375,10 +425,9 @@ fn guarded_cardinal_rules_are_stated_with_their_guards() {
         "forall(x, compact(x) & density(x) > 2^aleph_1 -> weight(x) <= c)",
         "forall(x, compact(x) & cellularity(x) >= 2^aleph_1 -> weight(x) <= c)",
     ] {
-        let res = load_engine().run(query, SearchBudget::default(), false).unwrap();
-        let QueryResult::No { proof, .. } = &res else { panic!("{query}: {res:?}") };
-        assert!(proof.lean.contains(&format!("  apply {rule}")), "{}", proof.lean);
-        verify_result_lean(&res, query);
+        let (_, lean) = no_proof(query);
+        assert!(lean.contains(&format!("  apply {rule}")), "{lean}");
+        verify_lean(&lean, query);
     }
 }
 
@@ -1306,8 +1355,12 @@ fn separate_relations_are_not_assumed_to_share_a_map() {
     // Satisfied by a one-point space and an infinite particular-point space: the particular point
     // is dense, every other point is closed, and the target is not compact.
     let query = "exists(x, exists(y, closed_embeds(x, y) & dense_embeds(x, y) & compact(x) & ~compact(y)))";
-    let result = engine.run(query, budget, false).unwrap();
-    assert!(!matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+    let first = SearchBudget { max_candidates_per_var: 1, ..budget };
+    let result = engine.run(query, first, false).unwrap();
+    let QueryResult::Yes { proof, .. } = result else {
+        panic!("{query}\n{result:?}");
+    };
+    verify_lean(&proof.lean, query);
 
     for query in [
         "forall(x, forall(y, (closed_embeds(x, y) & dense_embeds(x, y)) -> embeds(closed dense, x, y)))",
@@ -1606,7 +1659,9 @@ fn upgraded_maps_keep_their_own_qualifiers() {
         format!("forall(x, forall(y, ({guard} & compact(x) & t2(y)) -> {goal}))")
     };
     let light = "open_surjects(x, y) & surjects(light, x, y)";
-    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    // This negative check can exhaust the entire witness search. Keep the
+    // default search limits and allow time for debug builds on shared runners.
+    let budget = SearchBudget { timeout_ms: 20000, ..Default::default() };
     let unprovable = query(light, "surjects(open light, x, y)");
     let result = load_engine().run(&unprovable, budget, false).unwrap();
     assert!(!matches!(result, QueryResult::Yes { .. }), "{unprovable}\n{result:?}");

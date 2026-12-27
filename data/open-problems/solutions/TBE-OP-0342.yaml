@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0342
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HoehnExample.mohler
+points: 180
+notes: >-
+  A five-arm variant of Hoehn's construction answers Lewis's Question 7
+  in the negative. The inverse limit is atriodic and tree-like and is a
+  continuous image of a chainable continuum. A uniform lower bound on
+  the size of a fibre of any map to the interval obstructs chainability.
+  Only those properties are asserted here. See Fund. Math. 211 (2011),
+  149–174, doi 10.4064/fm211-2-3, especially p. 150.

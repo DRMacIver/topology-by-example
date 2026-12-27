@@ -8,7 +8,7 @@ from itertools import chain
 from pysat.solvers import Solver
 
 from .content import axiom_closure, consistency_covered, space_requirements, space_row
-from .finite_sums import EMPTY, _product_batches, forced_rows
+from .finite_sums import EMPTY, _product_batches, _row_key, forced_rows
 from .profile_clauses import irredundant_prefix
 from .profile_dag import OperatorEngine
 from .profile_seeds import verified_values
@@ -118,7 +118,7 @@ def extension_product_batches(engine, inputs, named):
         def close(op, source, partner=None):
             if not source or not _available(engine, op, 2 if partner is not None else 1):
                 return []
-            key = op, frozenset((partner or {}).items())
+            key = op, _row_key(partner or {}, theory.var)
             if key not in fixed:
                 common = ops.forced_result_literals(op, {EMPTY: False}, partner,
                                                     full_sat_backbone=True)
@@ -172,7 +172,7 @@ def guarded_rows(engine, space_rows, eligible, theory):
     """Strengthen ZFC seeds and add compatible named seeds in one certified model."""
     c = engine.content
     reach = axiom_closure(c, CH_CONTEXT)
-    known = {frozenset(row.items()) for row in eligible}
+    known = {_row_key(row, theory.var) for row in eligible}
 
     def additions():
         yield from eligible
@@ -185,7 +185,7 @@ def guarded_rows(engine, space_rows, eligible, theory):
             if not zfc or extra.keys() - values.keys():
                 yield values | extra
 
-    return [r for r in forced_rows(theory, additions()) if frozenset(r.items()) not in known]
+    return [r for r in forced_rows(theory, additions()) if _row_key(r, theory.var) not in known]
 
 
 def guarded_batches(engine, rows, partners, theory, *, share=None, code=None):

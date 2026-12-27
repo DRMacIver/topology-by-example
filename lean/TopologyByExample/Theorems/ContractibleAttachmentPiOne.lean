@@ -29,11 +29,10 @@ open scoped unitInterval
 
 namespace TopologyByExample.ContractibleAttachmentPiOne
 
-variable {Y : Type} [TopologicalSpace Y] {A B : Set Y}
-
 /-- Replace a map from a normal space by one landing in the first open set,
 preserving prescribed values there on a closed subset. -/
-private theorem replaceMap {Z : Type} [TopologicalSpace Z] [NormalSpace Z]
+theorem replaceMap {Y : Type*} [TopologicalSpace Y] {A B : Set Y}
+    {Z : Type*} [TopologicalSpace Z] [NormalSpace Z]
     (ha : IsOpen A) (hb : IsOpen B) (hc : A ∪ B = univ)
     [ContractibleSpace (A ∩ B : Set Y)] {S : Set Z} (hS : IsClosed S)
     {f : Z → Y} (hf : Continuous f) (hfs : MapsTo f S A) :
@@ -94,6 +93,8 @@ private theorem replaceMap {Z : Type} [TopologicalSpace Z] [NormalSpace Z]
     · exact h₁ (subset_closure ‹z ∈ L›)
     · exact c.property.1
   exact ⟨⟨fun z ↦ ⟨g z, hA z⟩, hg.subtype_mk _⟩, fun _ h ↦ left (h₀ (Or.inl h))⟩
+
+variable {Y : Type} [TopologicalSpace Y] {A B : Set Y}
 
 private theorem reflect (ha : IsOpen A) (hb : IsOpen B) (hc : A ∪ B = univ)
     [ContractibleSpace (A ∩ B : Set Y)] {a : A} {p q : Path a a}

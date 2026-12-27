@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4674
+resolution: disproved
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.not_kuperbergUnstableRetraction
+points: 20
+notes: >-
+  For a homotopy starting at the identity, avoiding the distinguished
+  point at every positive time is exactly the condition that the fibre
+  of that point under the cylinder retraction is a singleton. So this
+  criterion is equivalent to that of TBE-OP-4673
+  (kuperbergUnstableRetraction_iff_homotopy), and the apex of the gate
+  space refutes both.

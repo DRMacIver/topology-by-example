@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4423
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.InjectiveGroup.refuted
+points: 60
+notes: >-
+  Peng, Xie and Yang, arXiv:2611.01802v1, Theorems A and B.
+  The semidirect product is injective in the left uniformity. A bounded
+  right uniformly continuous function fails to be left uniformly continuous.
+  The proof uses finite averaging, a metric extension argument and a
+  uniform retraction by independent threshold tests.

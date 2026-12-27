@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0999
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbeOp0999
+side: consistent_not
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  Under V = L there is no coanalytic set whose sections are exactly
+  the non-Borel coanalytic subsets of Baire space. The argument uses
+  coanalytic induction. Hjorth’s negative result was checked through the
+  introduction to Hjorth, Humphries and Miller’s later paper. This pays
+  the consistent negative half only. The positive side needs a separate
+  certificate.
