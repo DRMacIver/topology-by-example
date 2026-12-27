@@ -142,6 +142,16 @@ importing the open problems.
   with $T_0$ separation. The earlier [pull request 1886](https://github.com/DRMacIver/topology-by-example/pull/1886)
   already addresses the triple. At this snapshot the ledger still
   lists it as open. There is no duplicate award here.
+* **1615** was answered separately on main after the inventory.
+  [Rigidity for products](../../lean/TopologyByExample/Spaces/PseudoArcFactors.lean)
+  controls full products. A subcontinuum of a finite power need
+  not come with a splitting of a coordinate map. The
+  [fourth-power construction](https://github.com/DRMacIver/topology-by-example/blob/f5e71b49762054d3de966afda410cd434c82475e/lean/TopologyByExample/Theorems/BellamyPower/Product.lean)
+  gives a nondegenerate subcontinuum $K$. Every continuous map
+  $X\to K$ is constant if $X$ is connected and each continuous map
+  $X\to S^1$ has a continuous real argument. The pseudo-arc has
+  this lifting property. Thus the subcontinuum
+  [contains no copy of the pseudo-arc](https://github.com/DRMacIver/topology-by-example/blob/f5e71b49762054d3de966afda410cd434c82475e/lean/TopologyByExample/OpenProblems/Resolved/BellamyPseudoArc.lean).
 
 ## What the partial results leave open
 
@@ -174,11 +184,6 @@ This implication leaves both questions open. The
 [kernel is compact and path connected when nonempty](../../content/theorems/dendroid-kernel-continuum.md).
 When the kernel is nondegenerate, 4007 asks whether collapsing it
 gives a contractible quotient.
-
-**The pseudo-arc, 1615.** [Rigidity for products](../../lean/TopologyByExample/Spaces/PseudoArcFactors.lean)
-controls the full products. A subcontinuum of a finite power need
-not be presented with a splitting of a coordinate map. The product
-theorem does not answer Bellamy's subcontinuum question.
 
 **Toronto spaces, 11570 and 11571.** A counterexample to finite
 generation of the fundamental group or to semilocal simple

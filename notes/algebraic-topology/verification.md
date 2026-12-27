@@ -62,6 +62,12 @@ counts double-counts overlaps.
 
 ## Coverage at `634f5ce85`
 
+The tables describe this checkout. The [library guide](library.md)
+and [questions](questions.md) also link to subsequent results on
+[main at `f5e71b497`](https://github.com/DRMacIver/topology-by-example/commit/f5e71b49762054d3de966afda410cd434c82475e).
+Those links come from a separate reading of the changed sources.
+For counts on a later revision, rerun the scanner there.
+
 The core topics are homotopy, fundamental groups, covering spaces,
 homology, cohomology, CW cells and Lefschetz theory. The interface
 topics are paths, fixed points, retracts, manifolds and polyhedra.

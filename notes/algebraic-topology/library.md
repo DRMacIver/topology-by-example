@@ -230,7 +230,19 @@ the current files, including sections which used to be separate imports.
   [homology](../../lean/TopologyByExample/Slices/FiniteT0/HomologyCertificatesPart01.lean) certificates.
   There is [an eleven-point example](../../lean/TopologyByExample/Slices/FiniteT0/BundlePart11.lean)
   showing the distinction between the fixed-point property and
-  simple connectivity.
+  simple connectivity. Two calculations on main after the inventory
+  make the comparison particularly concrete. The order complex of
+  the [eleven-point space](https://github.com/DRMacIver/topology-by-example/blob/f5e71b49762054d3de966afda410cd434c82475e/lean/TopologyByExample/Spaces/ElevenCircle/Homotopy.lean)
+  has the homotopy type of the circle. That of a
+  [ten-point space](https://github.com/DRMacIver/topology-by-example/blob/f5e71b49762054d3de966afda410cd434c82475e/lean/TopologyByExample/Spaces/TenSphere/Model.lean)
+  is homeomorphic to the two-sphere. Each finite space has the
+  fixed-point property and the singular homology of the corresponding
+  sphere over every commutative ring.
+* In the same revision, the [Euler formula](https://github.com/DRMacIver/topology-by-example/blob/f5e71b49762054d3de966afda410cd434c82475e/lean/TopologyByExample/Slices/FiniteT0/AbelianEuler.lean)
+  for a finite aspherical $T_0$ space with abelian fundamental groups
+  counts its simply connected path components. Each component has
+  the rational Betti numbers of a torus. Only rank zero contributes
+  to the alternating sum.
 * A finite model may also retain parameters. In an
   [Artinian space](../../lean/TopologyByExample/Theorems/ArtinianMarkedDeformation.lean) a finite set of
   marks lies in a finite retract, with the homotopy relative to
@@ -280,6 +292,16 @@ the full cohomology ring.
   has Euler characteristic zero. The [rationally acyclic case](../../content/theorems/h-space-rationally-acyclic-fg-homology-acyclic.md)
   uses prime coefficients. On a [compact connected CW-complex](../../content/theorems/cw-compact-connected-h-space-not-contractible-implies-euler-zero.md)
   noncontractibility already suffices for the Euler conclusion.
+* Another example added on main after the inventory concerns a
+  **mean**, a continuous symmetric idempotent binary operation.
+  An edge labelling modulo two is [exact](https://github.com/DRMacIver/topology-by-example/blob/f5e71b49762054d3de966afda410cd434c82475e/lean/TopologyByExample/Theorems/MeanChainable/Exact.lean)
+  if one can label the vertices so that each edge label is the
+  sum of its endpoint labels.
+  [Transport across a square](https://github.com/DRMacIver/topology-by-example/blob/f5e71b49762054d3de966afda410cd434c82475e/lean/TopologyByExample/Theorems/MeanChainable/Transport.lean)
+  uses such local descriptions to constrain the boundary values.
+  The [application to 0940](https://github.com/DRMacIver/topology-by-example/blob/f5e71b49762054d3de966afda410cd434c82475e/lean/TopologyByExample/OpenProblems/Resolved/MeanChainable.lean)
+  shows that a nondegenerate chainable metric continuum with a mean
+  is an arc.
 
 For nonempty compact Hausdorff manifolds without boundary,
 [top homology modulo two](../../content/theorems/compact-manifold-mod-two-top-homology.md)
