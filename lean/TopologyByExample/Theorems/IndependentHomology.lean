@@ -91,14 +91,13 @@ theorem eventually_map_zero (r : ι → C(X, Y)) {l : Filter ι}
   rw [← singularHomologyMap_comp]
   exact map_zero_of_nullhomotopic A hi hn b
 
-/-- Split off a direct sum of copies of a chosen model of the homology of the target.
-No connectivity, local contractibility or finiteness assumption is needed. -/
-theorem split {N : Type*} [AddCommGroup N] [Module A N]
+/-- For splitting it suffices to know vanishing in the degree being computed. -/
+theorem split_of_vanishing {N : Type*} [AddCommGroup N] [Module A N]
     (r : ι → C(X, Y)) (s : ι → C(Y, X))
     (hd : ∀ i, ((r i).comp (s i)).Homotopic (ContinuousMap.id Y))
-    (ho : ∀ i j, i ≠ j → ((r i).comp (s j)).Nullhomotopic)
-    (hc : ∀ K : Set X, IsCompact K → ∀ᶠ i in cofinite, ((r i).restrict K).Nullhomotopic)
-    (hn : 1 ≤ n) (e : SingularHomology A Y n ≃ₗ[A] N) :
+    (ho : ∀ i j, i ≠ j → ∀ a, singularHomologyMap A ((r i).comp (s j)) n a = 0)
+    (hc : ∀ a, ∀ᶠ i in cofinite, singularHomologyMap A (r i) n a = 0)
+    (e : SingularHomology A Y n ≃ₗ[A] N) :
     ∃ u : (ι →₀ N) →ₗ[A] SingularHomology A X n,
     ∃ v : SingularHomology A X n →ₗ[A] (ι →₀ N), LeftInverse v u := by
   refine split_finsupp (fun i ↦ e.toLinearMap.comp (singularHomologyMap A (r i) n).hom)
@@ -110,10 +109,59 @@ theorem split {N : Type*} [AddCommGroup N] [Module A N]
     exact e.apply_symm_apply a
   · intro i j hij a
     change e ((singularHomologyMap A (s j) n ≫ singularHomologyMap A (r i) n) (e.symm a)) = 0
-    rw [← singularHomologyMap_comp, map_zero_of_nullhomotopic A (ho i j hij) hn, map_zero]
+    rw [← singularHomologyMap_comp, ho i j hij, map_zero]
   intro a
-  filter_upwards [eventually_map_zero A r hc hn a] with i hi
+  filter_upwards [hc a] with i hi
   exact (congrArg e hi).trans (map_zero e)
+
+/-- Split off a direct sum of copies of a chosen model of the homology of the target.
+No connectivity, local contractibility or finiteness assumption is needed. -/
+theorem split {N : Type*} [AddCommGroup N] [Module A N]
+    (r : ι → C(X, Y)) (s : ι → C(Y, X))
+    (hd : ∀ i, ((r i).comp (s i)).Homotopic (ContinuousMap.id Y))
+    (ho : ∀ i j, i ≠ j → ((r i).comp (s j)).Nullhomotopic)
+    (hc : ∀ K : Set X, IsCompact K → ∀ᶠ i in cofinite, ((r i).restrict K).Nullhomotopic)
+    (hn : 1 ≤ n) (e : SingularHomology A Y n ≃ₗ[A] N) :
+    ∃ u : (ι →₀ N) →ₗ[A] SingularHomology A X n,
+    ∃ v : SingularHomology A X n →ₗ[A] (ι →₀ N), LeftInverse v u := by
+  exact split_of_vanishing A r s hd (fun i j hij ↦ map_zero_of_nullhomotopic A (ho i j hij) hn)
+    (eventually_map_zero A r hc hn) e
+
+variable {Z : Type u} [TopologicalSpace Z]
+
+/-- If one coordinate contracts, the map on homology factors through the other
+coordinate. This kills all classes when the other factor has vanishing homology. -/
+theorem map_zero_prodMk {f : C(X, Y)} (h : f.Nullhomotopic) (g : C(X, Z))
+    (hz : Subsingleton (SingularHomology A Z n)) (a : SingularHomology A X n) :
+    singularHomologyMap A (f.prodMk g) n a = 0 := by
+  obtain ⟨y, h⟩ := h
+  let i : C(Z, Y × Z) := (ContinuousMap.const _ y).prodMk (ContinuousMap.id _)
+  rw [singularHomologyMap_congr_homotopic A (h.prodMk (.refl g)),
+    show (ContinuousMap.const X y).prodMk g = i.comp g from rfl, singularHomologyMap_comp]
+  change singularHomologyMap A i n (singularHomologyMap A g n a) = 0
+  rw [hz.elim (singularHomologyMap A g n a) 0, map_zero]
+
+/-- For projections to a product, partial contractions suffice if the
+remaining coordinate has no homology in the given degree. -/
+theorem split_prod {N : Type*} [AddCommGroup N] [Module A N]
+    (r : ι → C(X, Y)) (q : ι → C(X, Z)) (s : ι → C(Y × Z, X))
+    (hd : ∀ i, LeftInverse ((r i).prodMk (q i)) (s i))
+    (ho : ∀ i j, i ≠ j → ((r i).comp (s j)).Nullhomotopic)
+    (hc : ∀ K : Set X, IsCompact K → ∀ᶠ i in cofinite, ((r i).restrict K).Nullhomotopic)
+    (hz : Subsingleton (SingularHomology A Z n)) (e : SingularHomology A (Y × Z) n ≃ₗ[A] N) :
+    ∃ u : (ι →₀ N) →ₗ[A] SingularHomology A X n,
+    ∃ v : SingularHomology A X n →ₗ[A] (ι →₀ N), LeftInverse v u := by
+  refine split_of_vanishing A (fun i ↦ (r i).prodMk (q i)) s ?_ ?_ ?_ e
+  · intro i
+    rw [show ((r i).prodMk (q i)).comp (s i) = ContinuousMap.id _ from ContinuousMap.ext (hd i)]
+  · exact fun i j hij ↦ map_zero_prodMk A (ho i j hij) ((q i).comp (s j)) hz
+  intro a
+  obtain ⟨K, hk, b, rfl⟩ := compact_support_singularHomology A n a
+  filter_upwards [hc K hk] with i hi
+  let f : C(K, X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  change (singularHomologyMap A f n ≫ singularHomologyMap A ((r i).prodMk (q i)) n) b = 0
+  rw [← singularHomologyMap_comp]
+  exact map_zero_prodMk A hi ((q i).restrict K) hz b
 
 end
 
