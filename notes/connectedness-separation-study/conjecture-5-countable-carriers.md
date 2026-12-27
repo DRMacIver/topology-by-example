@@ -17,6 +17,9 @@ set meeting each fibre once whose complement is totally disconnected.
 For a Hausdorff carrier the kernel relation is closed. The representatives
 need not form a continuous section. The [Cantor transversal](../../lean/TopologyByExample/Spaces/ClopenTransversalSeed.lean)
 is covered by `exists_compact_cantor_transversal`.
+The [upper-seed proofs](../../lean/TopologyByExample/Theorems/ConnectedUpper)
+give a second route via the open projection and a general continuous
+section theorem in §5. They also give the unthinned version in §1.
 
 ## 1. Seed data
 
@@ -53,6 +56,13 @@ Upper points remain over every port coordinate, so its binary reflection
 persists on the *whole* base after boundary-port deletion. This stronger
 property is not required below. The two seed versions have different fibers
 over their ports and should not be identified.
+In [the unthinned construction](../../lean/TopologyByExample/Theorems/ConnectedUpper/Reflection.lean),
+the crossing argument only needs the **projection** of the deletion to
+be countable and the surviving midpoint coordinates dense on each internal
+row. For the generic domain one may use any countable set with the same
+projection. The colour closures still refer to the actual deletion. On
+the surviving generic rays, a binary colouring agrees with its pullback
+along the section. Density extends the agreement to the entire remainder.
 
 ## 2. Fans inside the port coordinates
 
