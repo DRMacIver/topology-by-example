@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BackwardCircles
-public import TopologyByExample.Theorems.ComplexDynamics.QuadraticBackwardOrbits
+public import TopologyByExample.Theorems.ComplexDynamics.JuliaBackwardDensity
 import TopologyByExample.Theorems.ComplexDynamics.QuadraticMisiurewicz
-import TopologyByExample.Theorems.ComplexDynamics.QuadraticExamples
 import TopologyByExample.Theorems.ComplexDynamics.QuadraticExpansion
-import TopologyByExample.Theorems.ComplexDynamics.HolomorphicBackward
-import TopologyByExample.Theorems.ComplexDynamics.PlaneSchottky
 
 /-!
 # A dichotomy for small circles in arbitrary quadratic Julia sets
@@ -31,20 +28,7 @@ open Function Set Topology
 
 namespace TopologyByExample
 
-variable {c y : ℂ}
-
-/-- The backward orbit of each Julia point is dense in the Julia set.
-This also covers the power map, whose exceptional point is interior. -/
-theorem closure_backwardSaturation_eq_juliaSet (hy : y ∈ juliaSet c) :
-    closure (backwardSaturation (quadraticMap c) {y}) = juliaSet c := by
-  apply Subset.antisymm (closure_minimal (backwardSaturation_singleton_subset_juliaSet hy)
-    (isCompact_juliaSet c).isClosed)
-  apply frontier_subset_closure_backwardSaturation plane_schottky (differentiable_quadraticMap c)
-    (isCompact_filledJuliaSet c).isClosed
-  apply nontrivial_backwardSaturation_singleton_iff.mpr
-  by_contra! h
-  obtain ⟨rfl, rfl⟩ := h
-  simp [juliaSet_zero] at hy
+variable {c : ℂ}
 
 /-- A quadratic Julia set with arbitrarily small circles at one
 point has arbitrarily small circles everywhere. -/
