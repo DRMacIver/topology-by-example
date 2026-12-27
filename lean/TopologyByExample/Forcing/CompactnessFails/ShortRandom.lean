@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.CompactnessFails.RandomLevels
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
+import TopologyByExample.Forcing.Combinatorics.Scales
 
 /-!
 # Large tower families with `𝔡 = ℵ₁ < non(ℳ)` and a partition into `ℵ₁` closed sets
