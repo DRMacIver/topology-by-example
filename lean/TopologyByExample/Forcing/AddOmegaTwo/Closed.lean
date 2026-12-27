@@ -26,8 +26,8 @@ the ground model.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 
-The proofs adapt those for `Add(ω₁, κ)` and for the posets which add Souslin trees of larger heights,
-written by Gemini under the same direction.
+The proofs adapt those for `Add(ω₁, κ)` and for the posets which add Souslin trees of larger
+heights, written by Gemini under the same direction.
 -/
 
 @[expose] public noncomputable section

@@ -16,8 +16,9 @@ posets which keep an iterable property. The first theorem applies to every guide
 `V_κ` and to every poset whose names are the value at `κ` of the image of the guide.
 
 The first two results are adapted from the proof of `pfa_reflection_lemma` in
-`TopologyByExample.Forcing.ProperForcingAxiom.Reflection`, which was written by Gemini (Google's AI model)
-and refactored by Antigravity (Google's AI model) working under the direction of David R. MacIver.
+`TopologyByExample.Forcing.ProperForcingAxiom.Reflection`, which was written by Gemini (Google's
+AI model) and refactored by Antigravity (Google's AI model) working under the direction of
+David R. MacIver.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
