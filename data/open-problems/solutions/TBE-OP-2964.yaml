@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2964
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WeaklyUniformBase.op2964
+side: consistent
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  The positive consistency direction of Reed's question. In the
+  constructible universe, a pairwise almost disjoint family can be made
+  point-finite by deleting countably many entries from each member.
+  The isolated stars of a weakly uniform base satisfy this hypothesis.
+  The proof applies to first-countable T₁ spaces and more generally when
+  every nonisolated point accumulates a countable set of other points.
+  The opposite consistency direction remains open here.

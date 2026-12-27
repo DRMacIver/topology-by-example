@@ -9,7 +9,11 @@ public import TopologyByExample.Theorems.CantorColouring.Matrix
 public import TopologyByExample.Theorems.CantorColouring.Cuts
 
 /-!
-# Capturing limits from countably many columns
+# Controlling a set operation by countably many columns
+
+Both the set of sequential limits and the set of rows meeting a given set
+in infinitely many places in a pairwise almost disjoint family satisfy the
+same monotonicity and cardinal bounds.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -21,26 +25,37 @@ namespace TopologyByExample.CantorColouring
 open Set Filter Topology TopologicalSpace Cardinal
 open Order
 
-variable {X L : Type} [TopologicalSpace X] [LinearOrder L] {μ : Cardinal.{0}}
+variable {X L : Type} [LinearOrder L] {μ : Cardinal.{0}}
 
-/-- A bound on the ranks of all sequential limits from each column associated
+/-- A bound on the ranks of all outputs from each column associated
 with a given small set of indices. -/
-def Controls (μ : Cardinal) (r : X → L) (E : L → ℕ → Set X) (F : Set L → L) : Prop :=
-  ∀ V : Set L, #V < μ → ∀ n, ∀ D ⊆ ⋃ j ∈ V, E j n, ∀ x ∈ seqClosure D, r x ≤ F V
+def ControlsFor (J : Set X → Set X) (μ : Cardinal) (r : X → L)
+    (E : L → ℕ → Set X) (F : Set L → L) : Prop :=
+  ∀ V : Set L, #V < μ → ∀ n, ∀ D ⊆ ⋃ j ∈ V, E j n, ∀ x ∈ J D, r x ≤ F V
 
-theorem exists_control [T2Space X] (r : X → Idx (succ μ)) (hm : ℵ₀ ≤ μ)
+/-- The outputs on countable subsets of a suitably thinned uncountable
+set have bounded rank below the cut. -/
+def GoodCutFor (J : Set X → Set X) (r : X → L) (a : L) : Prop :=
+  ∀ U : Set X, (∀ x ∈ U, r x < a) → ¬ U.Countable →
+    ∃ V ⊆ U, ¬ V.Countable ∧ ∀ D ⊆ V, D.Countable →
+      ∃ b < a, ∀ x ∈ J D, r x ≤ b
+
+variable {J : Set X → Set X}
+
+theorem exists_control_for (hJ : Monotone J) (hsize : ∀ D, #(J D) ≤ #D ^ ℵ₀)
+    (r : X → Idx (succ μ)) (hm : ℵ₀ ≤ μ)
     (hp : ∀ ν < μ, ν ^ ℵ₀ ≤ μ) (E : Idx (succ μ) → ℕ → Set X)
     (hb : ∀ n, ∃ κ < μ, ∀ i, #(E i n) ≤ κ) :
-    ∃ F, Controls μ r E F := by
+    ∃ F, ControlsFor J μ r E F := by
   have hc := cof_next hm
   have hn : ℵ₀ < Order.cof (Idx (succ μ)) := (hm.trans_lt (lt_succ _)).trans_eq hc.symm
   have hg (V : Set (Idx (succ μ))) (n : ℕ) :
-      ∃ i, #V < μ → ∀ x ∈ seqClosure (⋃ j ∈ V, E j n), r x < i := by
+      ∃ i, #V < μ → ∀ x ∈ J (⋃ j ∈ V, E j n), r x < i := by
     by_cases hv : #V < μ
     · let P := ⋃ j ∈ V, E j n
-      have h := (mk_seq P).trans (hp _ (mk_columns hm E hb V hv n))
+      have h := (hsize P).trans (hp _ (mk_columns hm E hb V hv n))
       obtain ⟨i, hi⟩ := above (h.trans_lt ((lt_succ _).trans_eq hc.symm))
-        (fun x : seqClosure P ↦ r x.val)
+        (fun x : J P ↦ r x.val)
       exact ⟨i, fun _ x hx ↦ hi ⟨x, hx⟩⟩
     have : Nonempty (Idx (succ μ)) := mk_ne_zero_iff.mp (by rw [mk_idx]; exact
       (aleph0_pos.trans_le hm |>.trans (lt_succ _)).ne')
@@ -48,13 +63,12 @@ theorem exists_control [T2Space X] (r : X → Idx (succ μ)) (hm : ℵ₀ ≤ μ
   choose g hg using hg
   choose F hF using fun V ↦ above (mk_nat.trans_lt hn) (g V)
   refine ⟨F, fun V hv n D hd x hx ↦ ?_⟩
-  obtain ⟨s, hs, ht⟩ := hx
-  exact ((hg V n hv x ⟨s, fun k ↦ hd (hs k), ht⟩).trans (hF V n)).le
+  exact ((hg V n hv x (hJ hd hx)).trans (hF V n)).le
 
-theorem of_approached {a : L} {F : Set L → L} (hm : ℵ₀ ≤ μ)
+theorem goodCutFor_of_approached {a : L} {F : Set L → L} (hm : ℵ₀ ≤ μ)
     (h : Approached μ F a) (hc : ∀ b < a, F {b} < a)
     {r : X → L} {E : L → ℕ → Set X} (he : ∀ x i, r x ≤ i → ∃ n, x ∈ E i n)
-    (hb : Controls μ r E F) : GoodCut r a := by
+    (hb : ControlsFor J μ r E F) : GoodCutFor J r a := by
   intro U hs hu
   obtain ⟨S, ha, hd⟩ := h
   have hp (x) (hx : x ∈ U) : ∃ j : S, ∃ n, x ∈ E j n := by
@@ -79,5 +93,24 @@ theorem of_approached {a : L} {F : Set L → L} (hm : ℵ₀ ≤ μ)
     obtain ⟨V, hv, hm, hf⟩ := hd (range j) (range_subset_iff.mpr hj) (countable_range _)
     refine ⟨_, hf, hb V hm n D ?_⟩
     exact fun x hx ↦ mem_iUnion₂.mpr ⟨_, hv (mem_range_self (⟨x, hx⟩ : D)), hjx ⟨x, hx⟩⟩
+
+variable [TopologicalSpace X]
+
+/-- Sequential-closure specialization of column control. -/
+abbrev Controls (μ : Cardinal) (r : X → L) (E : L → ℕ → Set X) (F : Set L → L) :=
+  ControlsFor seqClosure μ r E F
+
+theorem exists_control [T2Space X] (r : X → Idx (succ μ)) (hm : ℵ₀ ≤ μ)
+    (hp : ∀ ν < μ, ν ^ ℵ₀ ≤ μ) (E : Idx (succ μ) → ℕ → Set X)
+    (hb : ∀ n, ∃ κ < μ, ∀ i, #(E i n) ≤ κ) :
+    ∃ F, Controls μ r E F :=
+  exists_control_for (J := seqClosure (X := X))
+    (fun _ _ h _ ⟨s, hs, ht⟩ ↦ ⟨s, fun n ↦ h (hs n), ht⟩) mk_seq r hm hp E hb
+
+theorem of_approached {a : L} {F : Set L → L} (hm : ℵ₀ ≤ μ)
+    (h : Approached μ F a) (hc : ∀ b < a, F {b} < a)
+    {r : X → L} {E : L → ℕ → Set X} (he : ∀ x i, r x ≤ i → ∃ n, x ∈ E i n)
+    (hb : Controls μ r E F) : GoodCut r a :=
+  goodCutFor_of_approached hm h hc he hb
 
 end TopologyByExample.CantorColouring
