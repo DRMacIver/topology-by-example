@@ -226,7 +226,59 @@ theorem supplies_miller_addsPredictor {M : CTM.{u}} : Supplies (millerIterSpec M
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-open StageReflect in
+open StageReflect
+
+/-- **A predictor for all reals of the last model.** Suppose that all iterands have the Laver
+property, and that the iterand at `α` adds a predictor. Then the model of the next stage has a
+function `d` with the following property. For each set `x` of naturals in the last model there is a
+sequence `a` of sets of naturals in the model of stage `α`, such that every function `b` of that
+model satisfies `b n < d n` and `x ∩ b n = a n ∩ b n` for some `n`. -/
+theorem exists_stage_predictor (hP : CSIterAllProper M S) (hL : AllLaver S)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {α : ZFSet.{u}}
+    (hα : α ∈ aleph2In M.carrier)
+    (hQ : ∀ K (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hα)) K),
+      AddsPredictor (M.extend _ hK) ((csIterStageQ M S hα).eval hK)) :
+    let N := (stage hG hα).carrier
+    ∃ d ∈ omegaFunsIn (stage hG (isLimitOrdinal_aleph2In.2.2 _ hα)).carrier,
+      ∀ x ∈ powersetIn (M.extend _ hG).carrier ZFSet.omega,
+        ∃ a ∈ funsIn N ZFSet.omega (powersetIn N ZFSet.omega),
+          ∀ b ∈ omegaFunsIn N, ∃ n ∈ ZFSet.omega, apply b n ∈ apply d n ∧
+            ∀ j ∈ apply b n, (j ∈ x ↔ j ∈ apply a n) := by
+  have hsα : insert α α ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 _ hα
+  have hd := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hsα
+  have hdk := csIter_subset_kappa S hd
+  have hJ := csIter_generic_restrict S hd (ZFSet.mem_insert _ _) hdk hG
+  obtain ⟨hK, H, hH, he⟩ := exists_split_restrict (S := S) hα hd hJ
+  have hst : stage hG hα = M.extend _ hK := by
+    have heq {K K' : Set ZFSet.{u}} (h : K = K')
+        (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hα)) K)
+        (hK' : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hα)) K') :
+        M.extend _ hK = M.extend _ hK' := by subst h; rfl
+    refine heq ?_ (generic_upTo hG hα) hK
+    exact Set.ext fun p ↦ ⟨fun h ↦ ⟨h.1,
+      csIterP_mono S (trans aleph2In_mem hα) (trans aleph2In_mem hsα)
+        (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) h.1, h.2⟩, fun h ↦ ⟨h.1, h.2.2⟩⟩
+  have hloc := laver_iteration hP hL _ (ZFSet.mem_insert _ _) _ hd hdk G hG
+  have hle := restrict_extension_subset (S := S) (hd := hd) (hk := ZFSet.mem_insert _ _) hdk hG
+  rw [he] at hloc hle
+  obtain ⟨d, hdm, hpred⟩ := hQ _ hK H hH
+  have h := hpred M (M.extend _ hG) (subset_genericExtension _ hK.one_mem) hle hloc
+  rw [← hst] at h
+  exact ⟨d, mem_omegaFunsIn.mpr (he.symm ▸ mem_omegaFunsIn.mp hdm), h⟩
+
+/-- In the iteration of Miller forcing each stage adds a predictor for all reals of the last
+model. -/
+theorem millerIter_predictor (hG : IsGeneric (millerIterPoset M) G) {α : ZFSet.{u}}
+    (hα : α ∈ aleph2In M.carrier) :
+    let N := (stage hG hα).carrier
+    ∃ d ∈ omegaFunsIn (stage hG (isLimitOrdinal_aleph2In.2.2 _ hα)).carrier,
+      ∀ x ∈ powersetIn (M.extend _ hG).carrier ZFSet.omega,
+        ∃ a ∈ funsIn N ZFSet.omega (powersetIn N ZFSet.omega),
+          ∀ b ∈ omegaFunsIn N, ∃ n ∈ ZFSet.omega, apply b n ∈ apply d n ∧
+            ∀ j ∈ apply b n, (j ∈ x ↔ j ∈ apply a n) :=
+  exists_stage_predictor allPic_miller.proper supplies_miller_hasLaverProperty.stage hG hα
+    (supplies_miller_addsPredictor.stage α hα)
+
 /-- **Predictors at limit stages give simultaneous approximation**, if all iterands have the
 Laver property. -/
 theorem AllPic.millerApproximationIn (hAll : AllPic S) (hL : AllLaver S) (hCH : CHIn M.carrier)
@@ -237,24 +289,11 @@ theorem AllPic.millerApproximationIn (hAll : AllPic S) (hL : AllLaver S) (hCH : 
   obtain ⟨α, hα, hcb, href⟩ := reflect_approximation hG hAll hCH hF hFunc hsmall
   have hl := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα)
     (ground_subset hG (trans aleph2In_mem hα)) hcb
-  have hsα : insert α α ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 _ hα
-  have hd := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hsα
-  have hdk := csIter_subset_kappa S hd
-  have hJ := csIter_generic_restrict S hd (ZFSet.mem_insert _ _) hdk hG
-  obtain ⟨hK, H, hH, he⟩ := exists_split_restrict (S := S) hα hd hJ
-  have hst : (stage hG hα).carrier = (M.extend _ hK).carrier :=
-    extend_congr (generic_upTo hG hα) hK (Set.ext fun p ↦ ⟨fun h ↦ ⟨h.1,
-      csIterP_mono S (trans aleph2In_mem hα) (trans aleph2In_mem hsα)
-        (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) h.1, h.2⟩, fun h ↦ ⟨h.1, h.2.2⟩⟩)
-  have hloc := laver_iteration hAll.proper hL _ (ZFSet.mem_insert _ _) _ hd hdk G hG
-  have hle := restrict_extension_subset (S := S) (hd := hd) (hk := ZFSet.mem_insert _ _) hdk hG
-  rw [he] at hloc hle
   have hsub := stage_subset hG hα
-  rw [hst] at href hsub
-  obtain ⟨d, hdm, hpred⟩ := hS α hα hl _ hK H hH
-  obtain ⟨hdV, hdf⟩ := mem_omegaFunsIn.mp hdm
-  refine ⟨d, mem_omegaFunsIn.mpr ⟨hle hdV, hdf⟩, fun x hx ↦ ?_⟩
-  obtain ⟨a, ha, h⟩ := hpred M (M.extend _ hG) (subset_genericExtension _ hK.one_mem) hle hloc x hx
+  obtain ⟨d, hd, hpred⟩ := exists_stage_predictor hAll.proper hL hG hα (hS α hα hl)
+  obtain ⟨hdV, hdf⟩ := mem_omegaFunsIn.mp hd
+  refine ⟨d, mem_omegaFunsIn.mpr ⟨stage_subset hG _ hdV, hdf⟩, fun x hx ↦ ?_⟩
+  obtain ⟨a, ha, h⟩ := hpred x hx
   have ha' : a ∈ funsIn (M.extend _ hG).carrier ZFSet.omega
       (powersetIn (M.extend _ hG).carrier ZFSet.omega) := by
     obtain ⟨ham, haf⟩ := (mem_funsIn omega_mem (powersetIn_mem omega_mem)).mp ha

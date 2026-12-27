@@ -2,7 +2,7 @@
 name: Approximating final reals at one Miller coordinate
 kind: general
 status: lean
-lean: TopologyByExample.Forcing.MillerApprox.Site.predictor
+lean: TopologyByExample.Forcing.ProperIteration.millerIter_predictor
 references:
   - source: zdomskyy-2018-menger
     locator: 'arXiv version, Lemma 2.4'
