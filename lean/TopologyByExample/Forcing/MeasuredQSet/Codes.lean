@@ -218,14 +218,6 @@ theorem ar_node₂ (h : ArithModel V θ N) (hS : S ∈ N) :
     obtain ⟨v, rfl⟩ := mem_omega_iff.mp hv
     exact ⟨(hψ' i v).mpr, (hψ' i v).mp⟩
 
-/-- Trees in a submodel are arithmetical. -/
-theorem ar_node (h : ArithModel V θ N) (hS : S ∈ N) :
-    Ar (reals N) fun l : List ℕ ↦ node l ∈ S := by
-  have hω := h.omega
-  have h1 : ZFSet.prod ZFSet.omega S ∈ N := prod_mem_submodel h.model hω hS
-  refine ((ar_node₂ h h1).comp h.arithClosed ((Primrec.const 0).pair .id)).of_iff fun l ↦ ?_
-  exact ZFSet.pair_mem_prod.trans (and_iff_right (zfNat_mem_omega 0))
-
 end Model
 
 end TopologyByExample.Forcing.MeasuredQSet
