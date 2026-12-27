@@ -37,6 +37,50 @@
     The Borel intersection condition is given on p. 58. Item 5 on
     pp. 60–61 discusses density, category and connectedness.
 
+- id: jaswal-mandelbrot-locally-connected
+  kind: reference
+  authors: [Manvir Jaswal]
+  title: The Mandelbrot set is locally connected
+  edition: Preprint, version 3
+  year: 2026
+  doi: 10.5281/zenodo.25506929
+  url: https://doi.org/10.5281/zenodo.25506929
+
+- id: jaswal-primitive-copies
+  kind: reference
+  authors: [Manvir Jaswal]
+  title: The size of primitive copies of the Mandelbrot set and local connectivity
+  edition: Preprint, version 3
+  year: 2026
+  doi: 10.5281/zenodo.25506930
+  url: https://doi.org/10.5281/zenodo.25506930
+
+- id: jaswal-satellite-parameters
+  kind: reference
+  authors: [Manvir Jaswal]
+  title: Local connectivity of the Mandelbrot set at satellite parameters with unbounded denominators
+  edition: Preprint, version 2
+  year: 2026
+  doi: 10.5281/zenodo.25506943
+  url: https://doi.org/10.5281/zenodo.25506943
+
+- id: mlc-audit
+  kind: reference
+  authors: [MLC audit project]
+  title: Audit of Jaswal’s Mandelbrot papers
+  edition: Private edition 1.0.0
+  year: 2026
+  url: https://github.com/elliotglazer/mlc-audit/tree/audit-v1.0.0
+  notes: >-
+    AI-assisted audit. The repository names no individual author.
+
+- id: kurik-mandelbrot
+  kind: reference
+  authors: [Kaarel Kurik]
+  title: The Mandelbrot set is locally connected, in Lean 4
+  year: 2026
+  url: https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296
+
 - id: michael-1981-selections
   kind: reference
   authors: [Ernest Michael]
@@ -63,6 +107,14 @@
   volume: 29
   pages: 123–133
   doi: 10.4064/fm-29-1-123-135
+
+- id: li-2026-para-lindelof-dowker
+  kind: reference
+  authors: [Zhongshu Li]
+  title: "A Submetrizable Para-Lindelöf Dowker Space"
+  year: 2026
+  publisher: preprint, version 1, 27 December 2026
+  url: https://hexagonmath.org/abs/2612.09250v1
 
 - id: lipham-2016-dissertation
   kind: reference
@@ -96,6 +148,46 @@
   notes: >-
     The preprint describes the Cantor fan both as a union of segments
     and as a quotient collapsing one end of a Cantor cylinder.
+
+- id: banakh-guran-protasov-permutation-topologies
+  kind: reference
+  authors:
+  - Taras Banakh
+  - Igor Guran
+  - Igor Protasov
+  title: Algebraically determined topologies on permutation groups
+  year: 2012
+  journal: Topology and its Applications
+  volume: '159'
+  number: '9'
+  pages: 2258–2268
+  doi: 10.1016/j.topol.2012.04.010
+  url: https://arxiv.org/abs/1201.0087v4
+
+- id: gruenhage-michael-tanaka-determining-covers
+  kind: reference
+  authors:
+  - Gary Gruenhage
+  - Ernest Michael
+  - Yoshio Tanaka
+  title: Spaces determined by point-countable covers
+  year: 1984
+  journal: Pacific Journal of Mathematics
+  volume: '113'
+  number: '2'
+  pages: 303–332
+  doi: 10.2140/pjm.1984.113.303
+  url: https://msp.org/pjm/1984/113-2/pjm-v113-n2-p04-p.pdf
+- id: tanaka-determining-covers-and-covering-properties
+  kind: reference
+  authors:
+  - Yoshio Tanaka
+  title: Determining covers, and covering properties
+  year: 2007
+  journal: RIMS Kôkyûroku
+  volume: '1531'
+  pages: 94–107
+  url: https://hdl.handle.net/2433/58934
 
 - id: banakh-vovk-wojcik-2009
   kind: reference
@@ -379,6 +471,21 @@
     every normal first countable countably compact separable space is compact,
     as reported there).
 
+- id: njastad-1965-nearly-open
+  kind: reference
+  authors: [Olav Njåstad]
+  title: On some classes of nearly open sets
+  year: 1965
+  journal: Pacific Journal of Mathematics
+  volume: '15'
+  pages: 961–970
+  doi: 10.2140/pjm.1965.15.961
+  url: https://msp.org/pjm/1965/15-3/p20.xhtml
+  notes: >-
+    Propositions 4–6 and 8–10 describe the α-topology obtained by
+    deleting nowhere dense sets from open sets and properties shared
+    by topologies in the same α-class.
+
 - id: njamcul-pavlovic-2023-ideal-expansion
   kind: reference
   authors: [Anika Njamcul, Aleksandar Pavlović]
@@ -500,6 +607,62 @@
   doi: 10.1016/j.topol.2025.109467
   url: https://arxiv.org/abs/2502.16764v1
 
+- id: medini-milovich-2012-ultrafilters
+  kind: reference
+  authors: [Andrea Medini, David Milovich]
+  title: The topology of ultrafilters as subspaces of 2^ω
+  journal: Topology and its Applications
+  year: 2012
+  volume: '159'
+  number: '5'
+  pages: 1318–1333
+  doi: 10.1016/j.topol.2011.12.009
+  url: https://arxiv.org/abs/1108.2533
+  notes: >-
+    Locators refer to arXiv:1108.2533v2. The claim in Theorem 41 is corrected
+    by Kunen, Medini and Zdomskyy, Seven characterizations of non-meager P-filters,
+    arXiv:1311.1677v2, p. 2 and Theorem 10.
+- id: kunen-medini-zdomskyy-2015-p-filters
+  kind: reference
+  authors: [Kenneth Kunen, Andrea Medini, Lyubomyr Zdomskyy]
+  title: Seven characterizations of non-meager P-filters
+  journal: Fundamenta Mathematicae
+  year: 2015
+  volume: '231'
+  number: '2'
+  pages: 189–208
+  doi: 10.4064/fm231-2-5
+  url: https://arxiv.org/abs/1311.1677
+  notes: 'Locators refer to arXiv:1311.1677v2.'
+- id: chodounsky-repovs-zdomskyy-2015-mathias
+  kind: reference
+  authors: [David Chodounský, Dušan Repovš, Lyubomyr Zdomskyy]
+  title: Mathias forcing and combinatorial covering properties of filters
+  journal: The Journal of Symbolic Logic
+  year: 2015
+  volume: '80'
+  number: '4'
+  pages: 1398–1410
+  doi: 10.1017/jsl.2014.73
+  url: https://arxiv.org/abs/1401.2283
+  notes: 'Locators refer to arXiv:1401.2283v2.'
+- id: haberl-szewczak-zdomskyy-2025-menger
+  kind: reference
+  authors: [Valentin Haberl, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: Menger and consonant sets in the Sacks model
+  journal: The Journal of Symbolic Logic
+  year: 2025
+  doi: 10.1017/jsl.2025.21
+  url: https://arxiv.org/abs/2406.05457
+  notes: 'Locators refer to arXiv:2406.05457v3.'
+- id: flaskova-2012-rapid
+  kind: reference
+  authors: [Jana Flašková]
+  title: Rapid ultrafilters and summable ideals
+  year: 2012
+  url: https://arxiv.org/abs/1208.3690
+  notes: 'Preprint, arXiv:1208.3690v1.'
+
 - id: hernandez-gutierrez-2013-double-arrow
   kind: reference
   authors: [Rodrigo Hernández-Gutiérrez]
@@ -528,6 +691,17 @@
     Answer of 25 November, with clarification of the open-separation argument
     in the comments. Gives T₀ separation for biconnected spaces with at least
     four points; used here for the infinite-space consequence.
+
+- id: gauthier-2019-order-isomorphisms
+  kind: reference
+  authors: [P. M. Gauthier]
+  title: Universal Entire Functions That Define Order Isomorphisms of Countable Real Sets
+  year: 2019
+  journal: Canadian Mathematical Bulletin
+  volume: '62'
+  pages: 767–779
+  doi: 10.4153/S0008439519000158
+  url: https://doi.org/10.4153/S0008439519000158
 
 - id: gao-path-dispersion
   kind: reference
@@ -709,6 +883,49 @@
   doi: 10.4064/fm-88-2-127-132
   url: https://matwbn.icm.edu.pl/ksiazki/fm/fm88/fm88113.pdf
   notes: Section 2 on pp. 128–129 was checked directly. Its finite-prefix diagonal argument and Katětov corollary give the obstruction to hereditary normality.
+
+- id: spadaro-noetherian-2012
+  kind: reference
+  authors: [Santi Spadaro]
+  title: On two topological cardinal invariants of an order-theoretic flavour
+  year: 2012
+  url: https://arxiv.org/abs/1212.5725v1
+
+- id: wu-kurepa-2025
+  kind: reference
+  authors: [Fanxin Wu]
+  title: Two-cardinal Kurepa Hypotheses
+  year: 2025
+  url: https://arxiv.org/abs/2510.08860v2
+
+- id: basak-et-al-kurepa-2026
+  kind: reference
+  authors: [Dianthe Basak, Matteo Casarosa, Chris Lambie-Hanson, Pedro Marun, Boban Veličković, Alessandro Vignati]
+  title: Higher derived limits, Kurepa families and Chang’s Conjecture
+  year: 2026
+  url: https://arxiv.org/abs/2611.18011v1
+
+- id: galindo-recoder-tkachenko-2010
+  kind: reference
+  authors: [Jorge Galindo, Luis Recoder-Núñez, Mikhail Tkachenko]
+  title: Nondiscrete P-groups can be reflexive
+  year: 2010
+  url: https://arxiv.org/abs/1002.4730v1
+  notes: >-
+    The introduction reports Leptin’s discrete bidual example.
+    The first paragraphs of sections 3 and 7 give the underlying
+    finite-support group and the surrounding questions.
+
+- id: reznichenko-sipacheva-2025-weird
+  kind: reference
+  authors: [Evgenii Reznichenko, Ol’ga Sipacheva]
+  title: Weird ℝ-factorizable groups
+  year: 2025
+  url: https://arxiv.org/abs/2506.18733v1
+  notes: >-
+    See the definition of real factorization on p. 1 and the
+    statement of its consequence for narrowness immediately
+    after Definition 1.2 on p. 6.
 
 - id: roitman-williams-2015-box-products
   kind: reference
@@ -1162,6 +1379,19 @@
   url: https://topology.nipissingu.ca/tp/reprints/v24/tp24119.pdf
   notes: The complete primary article was checked. Section 1 supplies the diamond
     construction; Section 2 adds a separate alpha-one compactification refinement.
+- id: fuchino-et-al-2010-reflection
+  kind: reference
+  authors: [Sakaé Fuchino, István Juhász, Lajos Soukup, Zoltán Szentmiklóssy, Toshimichi Usuba]
+  title: Fodor-type Reflection Principle and reflection of metrizability and meta-Lindelöfness
+  year: 2010
+  journal: Topology and its Applications
+  volume: '157'
+  number: '8'
+  pages: '1415–1429'
+  doi: 10.1016/j.topol.2009.04.068
+  url: https://fuchino.ddo.jp/papers/ssmL-erice-x.pdf
+  notes: Page and proposition locators refer to the extended version dated 8 December 2024.
+
 - id: laberge-landver-1994-reflection
   kind: reference
   authors: [Tim LaBerge, Avner Landver]
@@ -1769,6 +1999,19 @@
     be sober"); published as J. London Math. Soc. 113(6) (2026), e70606.
     Used in TBE-OP-0221 and TBE-OP-1415.
 
+- id: aviles-finite-sets
+  kind: reference
+  authors: [Antonio Avilés]
+  title: Countable products of spaces of finite sets
+  year: 2005
+  journal: Fundamenta Mathematicae
+  volume: '186'
+  pages: 147–159
+  url: https://arxiv.org/abs/0903.0068v1
+  notes: >-
+    The manuscript posted in 2009 defines the spaces on p. 1 and
+    treats finite and countable products in Section 2.
+
 - id: aviles-krupski-2026-metrizably-fibered
   kind: reference
   authors: [Antonio Avilés, Mikołaj Krupski]
@@ -1806,6 +2049,14 @@
     lattice with sober Scott space that is not C_σ-determined. Used in
     TBE-OP-2255.
 
+- id: buzyakova-2002-strong-sigma
+  kind: reference
+  authors: [Raushan Z. Buzyakova]
+  title: On D-property of strong Σ spaces
+  year: 2002
+  publisher: 'Commentationes Mathematicae Universitatis Carolinae 43 (3), 493–495'
+  url: https://cmuc.karlin.mff.cuni.cz/pdf/cmuc0203/Buzyakov.pdf
+
 - id: gruenhage-2011-d-spaces
   kind: reference
   authors: [Gary Gruenhage]
@@ -1817,18 +2068,74 @@
     Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
     Locators refer to the linked manuscript.
 
+- id: gruenhage-szeptycki-2011-game
+  kind: reference
+  authors: [Gary Gruenhage, Paul J. Szeptycki]
+  title: A game and its relation to netweight and D-spaces
+  year: 2011
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 52
+  pages: '561–568'
+  url: https://cmuc.karlin.mff.cuni.cz/cmuc1104/abs/gruesze.htm
+  notes: >-
+    The games are defined on page 561. Theorem 2 uses the strategy
+    of offering the uncovered points. Questions 3 and 4 concern spaces
+    satisfying hereditary Lindelöf conditions on powers.
+
+- id: tsaban-2026-d-space-v2
+  kind: reference
+  authors: [Boaz Tsaban]
+  title: A solution of the D-space problem
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.08039v2
+  notes: >-
+    Version 2 of 14 September 2026. Section 4 defines the two pattern
+    properties and announces Theorem 4.1 under diamond. The argument
+    for the simultaneous patterns is supplied separately here.
+
+- id: uzcategui-aylwin-2019-ideals
+  kind: reference
+  authors: [Carlos Uzcátegui Aylwin]
+  title: 'Ideals on countable sets: a survey with questions'
+  year: 2019
+  publisher: arXiv
+  url: https://arxiv.org/abs/1902.08677v1
+  notes: >-
+    Page references use the preprint dated 22 February 2019. The
+    journal publication has DOI 10.18273/revint.v37n1-2019009.
+
+- id: tsaban-2026-d-space-v4
+  kind: reference
+  authors: [Boaz Tsaban]
+  title: A solution of the D-space problem
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.08039v4
+  notes: >-
+    Version 4, 15 December 2026. Sections 3 and 4 construct, in ZFC, a
+    Lindelöf space that is not a D-space by adding closed discrete sets in
+    ω₁ stages, and a variant that is an ideal and a topological Boolean ring.
+    Section 5 shows that their countable powers are Lindelöf. Section 7 gives
+    covering and neighbourhood consequences. Section 6 contains announcements
+    only.
+
 - id: tsaban-2026-d-space
   kind: reference
   authors: [Boaz Tsaban]
   title: A consistent solution of the D-space Problem
   year: 2026
   publisher: arXiv
-  url: https://arxiv.org/abs/2609.08039
+  url: https://arxiv.org/abs/2609.08039v3
   notes: >-
-    Preprint arXiv:2609.08039 (September 2026). Theorem 1.1 constructs under CH
+    Preprint arXiv:2609.08039v3 (27 September 2026). Version 4 replaces the
+    results and renumbers them. Theorem 1.1 constructs under CH
     a zero-dimensional, regular, hereditarily Lindelöf subspace of 2^{ω₁} of
     cardinality ℵ₁ that is not a D-space, giving consistent negative answers to
-    TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297.
+    TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297. Theorem 4.1
+    announces, without proof, an example under CH whose countable power is
+    hereditarily Lindelöf. Theorem 4.4 announces the stronger pattern
+    conclusion under diamond.
 
 - id: yokoyama-2026-degroot-dual
   kind: reference
@@ -1996,6 +2303,25 @@
   year: 2003
   series: Encyclopedia of Mathematics and its Applications, vol. 93
   publisher: Cambridge University Press, Cambridge
+
+- id: tall-2011-productively
+  kind: reference
+  authors: [Franklin D. Tall]
+  title: Productively Lindelöf spaces may all be D
+  year: 2011
+  publisher: arXiv
+  edition: arXiv preprint 1104.2794v1
+  url: https://arxiv.org/abs/1104.2794v1
+
+- id: tall-tsaban-2011-productively
+  kind: reference
+  authors: [Franklin D. Tall, Boaz Tsaban]
+  title: On productively Lindelöf spaces
+  year: 2011
+  publisher: arXiv
+  edition: arXiv preprint 1104.1759v1
+  url: https://arxiv.org/abs/1104.1759v1
+
 - id: tao-2011-gleason
   kind: reference
   authors: [Terence Tao]
@@ -3163,6 +3489,21 @@
   notes: >-
     Preprint arXiv:2611.11025v1. Corollary 6.6 gives the upper bound ℵ₁
     for weak λ-sets after adding ℵ₂ Cohen reals over a model of CH.
+- id: hernandez-hrusak-van-mill-2014-lambda
+  kind: reference
+  authors: [Rodrigo Hernández-Gutiérrez, Michael Hrušák, Jan van Mill]
+  title: Countable dense homogeneity and λ-sets
+  year: 2014
+  journal: Fundamenta Mathematicae
+  volume: '226'
+  pages: '157–172'
+  doi: 10.4064/fm226-2-5
+  url: https://staff.fnwi.uva.nl/j.vanmill/papers/papers2014/CountableDenseLambda.pdf
+  notes: >-
+    Section 5 splits Cantor space along saturated λ′-sets. Theorems
+    5.5 and 5.7 give compact linearly ordered countable dense
+    homogeneous spaces and an example of weight aleph one in ZFC.
+
 - id: hernandez-hernandez-hrusak-2005-q-sets
   kind: reference
   authors: [Fernando Hernández-Hernández, Michael Hrušák]
@@ -3248,6 +3589,16 @@
     All spaces Hausdorff (p. 1091). Under V = L, locally compact normal
     spaces are collectionwise Hausdorff, and locally compact normal
     metacompact spaces are paracompact.
+
+- id: kladz-duda-szewczak-zdomskyy-2026-scheepers
+  kind: reference
+  authors: [Marta Kładź–Duda, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: Productively Scheepers spaces and their relatives
+  edition: arXiv preprint 2602.16046v2
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2602.16046v2
+
 - id: szewczak-tsaban-2017-general-menger
   kind: reference
   authors: [Piotr Szewczak, Boaz Tsaban]

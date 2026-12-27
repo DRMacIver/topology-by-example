@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1288
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ordinalFunction1288
+points: 60
+notes: >-
+  Take the Tychonoff topological group of continuous real functions on
+  [0, ω₂] in the topology of pointwise convergence. A neighbourhood
+  player wins on every compact scattered domain by testing the highest
+  Cantor–Bendixson levels of finite intersections of past deviation sets.
+  For an embedding into a Σ-product, thin the finite supports of the
+  ω₂ coordinate tests at zero to a Δ-system with constant neighbourhoods
+  on its root. Any function meeting the common root test would then pass
+  all but countably many of the retained tests. The indicator of a
+  bounded interval can miss the finitely many coordinates forcing the
+  root test while violating uncountably many retained tests. This rules
+  out arbitrary first-countable factors, with no separation assumption,
+  in ZFC.

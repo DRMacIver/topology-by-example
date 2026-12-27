@@ -29,3 +29,6 @@ All other levels are copies of $B$.
 This [compact](compact.md) [connected](connected.md) space is
 [nonmetrizable](metrizable.md) and has
 [finitely many homeomorphism orbits](finitely-many-orbits.md).
+Sliding to the pole [contracts the cone](contractible.md).
+The pole is the [only point with a connected neighbourhood basis](results/connected-neighbourhoods.md).
+Every [continuous self-map has a fixed point](fixed-point-property.md).

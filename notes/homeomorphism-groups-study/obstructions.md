@@ -125,6 +125,13 @@ The splitting Bernstein subgroup of the plane and the additive Jones graph
 bring the complete examples to 2,100 and leave 854 profiles. The list now has
 76 questions with 403 deletions.
 
+The Cantor cube and the split Cantor power with $\mathfrak c$ factors
+realise both profiles of the compact disconnected question. Two products of
+incomparable Bernstein groups answer the question about noncompact connected
+nonmetrizable groups. The two stronger patterns with strong $2$-homogeneity
+remain covered by other questions. There are now 2,104 complete examples and
+850 remaining profiles. The list has 74 questions with 391 deletions.
+
 Informal arguments answer two of the new refinements positively. In the
 cocountable refinement of the real projective plane, inversion of
 homeomorphisms appears to be discontinuous, which would answer the question about
@@ -213,7 +220,7 @@ lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
 * candidates `16ed9e02f558d7c6cdfefbe10610a5d59237ccaaeeccf9995d866a927221d762`
-* complete witnesses `88d93b85de44c1f5c1168bfcdbfc22b03b9d55e5b96f628a73d4857fc136ee63`
+* complete witnesses `8eb4a8fc59f52805b3db65c21f821543f41b1c37419381c89fa0be674436c8bf`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.

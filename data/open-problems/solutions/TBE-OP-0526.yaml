@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0526
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NormalSurface.op0526
+side: consistent_not
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  CH gives a path-connected, hereditarily separable and perfectly normal
+  surface which is not metrizable. The construction adds a ray to an open
+  plane at each countable stage. This gives the negative consistency
+  direction of the universal statement, as in the theorem of Rudin and
+  Zenor. The positive consistency question asked in the source remains
+  separate. See the proof guide in notes/deferred-proofs/normal-surface.md.

@@ -323,7 +323,7 @@ end Terms
 /-- Closes the goal that a standard constant of the model is a definable term. Modules which define
 such constants add them by further macro rules. A module can also add a rule for a function, which
 leaves the goals that its arguments are definable terms. -/
-syntax "zfdef_const" : tactic
+syntax (name := zfdefConst) "zfdef_const" : tactic
 
 macro_rules
 | `(tactic| zfdef_const) =>

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.ArtinianAlgebra
 public import TopologyByExample.Theorems.ArtinianAlgebraRetraction
 public import TopologyByExample.Theorems.ArtinianModelPi
+public import TopologyByExample.Theorems.FixedPointRetractions
 import TopologyByExample.Slices.FiniteT0.FiniteT0FullFixedPointSimplyConnected
 import TopologyByExample.Theorems.ArtinianFiniteUnit
 import TopologyByExample.Theorems.EmbeddingHeredity
@@ -28,14 +29,7 @@ public section
 
 namespace TopologyByExample
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
-/-- A continuous self-map of a retract extends to a self-map with image in the retract. -/
-theorem FixedPointProperty.of_retraction [h : FixedPointProperty X]
-    (r : C(X, Y)) (i : C(Y, X)) (hr : ∀ y, r (i y) = y) : FixedPointProperty Y := by
-  refine ⟨fun g hg ↦ ?_⟩
-  obtain ⟨x, hx⟩ := h.out (fun x ↦ i (g (r x))) (i.continuous.comp (hg.comp r.continuous))
-  exact ⟨r x, (hr _).symm.trans (congrArg r hx)⟩
+variable {X : Type*} [TopologicalSpace X]
 
 namespace ArtinianSpace
 

@@ -9,6 +9,10 @@ lean:
   module: TopologyByExample.Spaces.RankedSupports
 forms:
   subject: the space of ranked supports
+references:
+  - source: tsaban-2026-d-space-v4
+    locator: 'Section 3'
+    note: 'A closely related construction, without labels.'
 ---
 ## Definition
 

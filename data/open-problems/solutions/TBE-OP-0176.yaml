@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0176
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Mandelbrot.arcwiseConnected
+points: 180
+notes: >-
+  Proved for the original Cartesian recurrence. The complex bounded-orbit
+  locus is compact and connected, and is locally connected by the proof
+  of TBE-OP-0059 using Kaarel Kurik’s formalisation and the audit of
+  Manvir Jaswal’s argument. The arc theorem for completely metrisable
+  connected locally connected spaces supplies arcs in this locus.
+  The coordinate homeomorphism transports them to the space in the question.

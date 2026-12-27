@@ -8400,6 +8400,22 @@
     {
       "recipe": "additive-jones-graph",
       "pattern": "00000011101100011101100"
+    },
+    {
+      "recipe": "split-cantor-continuum-power",
+      "pattern": "00000111101101001110000"
+    },
+    {
+      "recipe": "cantor-cube-continuum",
+      "pattern": "00000111101101011110000"
+    },
+    {
+      "recipe": "bernstein-product-continuum",
+      "pattern": "00000111001100011101000"
+    },
+    {
+      "recipe": "bernstein-product-full",
+      "pattern": "00000111001100111101000"
     }
   ]
 }

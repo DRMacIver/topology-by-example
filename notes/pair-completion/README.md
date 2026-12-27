@@ -68,15 +68,14 @@ witness and 7,941 are excluded in ZFC.
 Another 768 have conditional evidence. Among these, 517 have evidence
 in both directions, 120 have examples alone, and 131 have exclusions alone.
 
-The following 15 cells occur in open questions. A cell may represent
+The following 14 cells occur in open questions. A cell may represent
 a variant of a published question. Each entry gives its own scope.
 
 * Four ask whether a [Menger strategy](../../content/problems/two-markov-menger.md)
   or one of [three stronger strategies](../../content/problems/two-markov-menger-variants.md)
   can coexist with the failure of 2-Markov Menger.
-* Five ask for Dowker spaces which are
+* Four ask for Dowker spaces which are
   [contractible](../../content/problems/contractible-dowker.md),
-  [para-Lindelöf](../../content/problems/para-lindelof-dowker.md),
   [symmetrizable](../../content/problems/symmetrizable-dowker.md),
   [uniquely homogeneous](../../content/problems/uniquely-homogeneous-dowker.md)
   or [embeddable in a topological W-group](../../content/problems/w-group-embeddings.md).
@@ -90,6 +89,9 @@ a variant of a published question. Each entry gives its own scope.
 The other two cells have published answers awaiting formalisation.
 There is a [Dowker group](../../content/problems/dowker-group.md), and
 [monotone normality implies shrinking](../../content/problems/monotonically-normal-shrinking.md).
+A [para-Lindelöf Dowker space](../../content/problems/para-lindelof-dowker.md) is
+constructed in `OpenProblems/Resolved/DowkerConstruction.lean`. Its cell awaits
+a page for the space.
 
 The catalogue comparison also yielded 15 further ZFC resolutions and three negative
 consistency results under GCH (TBE-OP-0035, TBE-OP-0359 and TBE-OP-1260).

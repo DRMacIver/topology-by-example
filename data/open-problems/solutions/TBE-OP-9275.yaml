@@ -1,0 +1,16 @@
+problem_id: TBE-OP-9275
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op9275
+points: 10
+notes: >-
+  Use the rational tree from TBE-OP-11479. Integer level shifts and rational label
+  translations act transitively. Dropping below the support of a label gives a
+  contraction, while projection to the current rational label obstructs a connected
+  neighbourhood basis.
+  Deklan Webster's space for TBE-OP-9680 is also contractible and homogeneous,
+  and the argument there adapts to show that it is not locally connected.

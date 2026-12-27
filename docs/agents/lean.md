@@ -360,6 +360,9 @@ etc.):
      `OpenProblems/Resolved/ExternalOAI.lean`, `OpenProblems/Resolved/ExternalVaught.lean`, and
      `Theorems/Consolidated/ExternalHilbertSmith.lean`) so the silos stay off the main wave barriers
      and `extra_merge` stays tiny.
+   - The libraries under `lean/ComplexDynamics` are not a silo: the main library imports them, so the
+     waves build them. `TauCetiPlane` also imports some `TauCeti` modules. The waves own and upload
+     those, and `silo-0` builds its own copy (`shared_inputs` in `tools/lean_ci_shards.py`).
 7. **Handle Lean 4 `module` visibility (`import all`) when splitting files.**
    This library uses Lean 4's `module` system. `import all Foo` exposes `private` declarations
    defined directly in `Foo`, **not** `private` declarations moved into a `public import`ed submodule
