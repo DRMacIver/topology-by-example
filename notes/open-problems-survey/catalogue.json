@@ -85650,7 +85650,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 6, p. 627",
       "axioms_or_forcing_note": "ZFC (Charalambous 2006 gave snake-like compacta with 1 <= Dg < ind = Ind = n, without determining whether Dg must equal 1).",
-      "status_notes": "Open in ZFC as of 2026. Fedorchuk, Levin, and Shchepin showed Dg = dim on compact metrizable spaces, but for non-metrizable chainable compacta it remains unknown whether Dg can exceed 1. Literature check 2026-12-09: reported resolved (no, in ZFC) by M. G. Charalambous and J. Krzempek, On Dimensionsgrad, resolutions, and chainable continua, Fund. Math. 209 (2010), no. 3, 243-265, DOI 10.4064/fm209-3-3; Theorem 5.7 and Remark 5.8(2), p. 256 (supporting: Prop. 3.1, 3.2, Thm 4.5, Prop. 5.1, Cor. 5.2); full text audited; not yet formalised here.",
+      "status_notes": "No in ZFC. M. G. Charalambous and J. Krzempek, On Dimensionsgrad, resolutions, and chainable continua, Fund. Math. 209 (2010), 243–265, DOI 10.4064/fm209-3-3, Theorem 5.7 and Remark 5.8(2). The formalisation uses a variant over the tent inverse limit. The resulting connected nondegenerate chainable compact Hausdorff space admits two closed levels such that every closed cut between them contains an arc.",
       "rank": 2913,
       "id": "TBE-OP-2913"
     },
