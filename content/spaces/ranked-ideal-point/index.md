@@ -13,7 +13,7 @@ example_name: 'the one-point space of the ranked support ideal'
 order: 3
 construction: base
 lean:
-  module: TopologyByExample.Spaces.IdealPointStudy
+  module: TopologyByExample.Spaces.IdealPointMore
 forms:
   subject: 'the one-point space of the ranked support ideal'
 ---
@@ -35,3 +35,12 @@ A [sequence of distinct labels](../../families/ideal-point-spaces/results/marks.
 converges to $p$, yet a [countable array](../../families/ideal-point-spaces/results/array.md)
 witnesses failure both of the [Fréchet–Urysohn property](../../families/ideal-point-spaces/values/ranked-not-frechet.md)
 and of [countable fan tightness](../../families/ideal-point-spaces/values/ranked-no-fan.md).
+The point nevertheless has the
+[Pytkeev property](../../families/ideal-point-spaces/values/ranked-pytkeev.md).
+
+There are [uncountably many disjoint small sets](../../families/ideal-point-spaces/results/rows.md)
+such that one compact set can meet every member of a subcollection
+exactly when that subcollection is countable. Their complements witness the
+failure of [$k$-Lindelöfness](../../families/ideal-point-spaces/values/not-k-lindelof.md).
+The same construction rules out
+[$K$-analyticity](../../families/ideal-point-spaces/values/not-k-analytic.md).
