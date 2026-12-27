@@ -1,6 +1,6 @@
 # V = L: countably paracompact spaces that are close to Lindelöf are Lindelöf
 
-Status: informal, 2026-12-22, not in Lean. Independent check: passed. A separate agent checked every step, found no gap, and shortened Step 1.
+The argument of 2026-12-22 is formalised in [DiamondCovers](../../../lean/TopologyByExample/Theorems/DiamondCovers). See the [clopen partition](../../../content/theorems/diamond-stat-clopen-partition.md) and the [non-Lindelöf case](../../../lean/TopologyByExample/Theorems/DiamondCovers/Consequences.lean). A separate agent checked every step, found no gap, and shortened Step 1.
 
 ## Theorem
 
@@ -52,11 +52,11 @@ x_α ∈ cl ⋃{V_β : β < α, h(β) ≤ f(α)}. This contradicts Step 2. So S 
 ## Hypotheses
 
 The checker's examples: countable paracompactness is needed (K × [0,1] minus the point (∞,1), where K is the one-point compactification of ω₁ copies of (0,1]), meta-Lindelöf is needed (the long line), and so is weak local compactness (the metric hedgehog with 𝔠 spines).
-The checker also sketched a version with submetacompact in place of meta-Lindelöf. That sketch has not been checked.
+The [submetacompact version](../../../lean/TopologyByExample/Theorems/DiamondCovers/Submeta.lean) also holds under diamond for stationary systems. This proof first uses the [cardinal arithmetic consequence](../../../content/theorems/diamond-stat-implies-gch.md) to find a small open refinement.
 
 ## What was used
 
 Only ♢ on stationary subsets of ω₁. Regularity, countable tightness, countable π-character, finitely many orbits and local connectedness were not used.
 For regular spaces this kind of result under V = L goes back to W. S. Watson (*Separation in countably paracompact spaces*, Trans. AMS 290, 1985); only secondary descriptions of that paper were seen, not its text.
 
-This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
