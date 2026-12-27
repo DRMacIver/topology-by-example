@@ -59,3 +59,8 @@ Passing to the boundary [preserves the space of components](results/components.m
 The boundary has [dimension at most one](values/dim-at-most-one.md).
 When $M_z$ contains an open disc, the whole set
 [exceeds this bound](../marked-mandelbrot-sets/values/higher-dimension.md).
+The integral homology of this family is
+[never finitely generated](values/finitely-generated-homology.md).
+At zero the obstruction lies in degree one and at all other marks
+it lies in degree zero. In [higher degrees](results/higher.md)
+homotopy and integral homology vanish.

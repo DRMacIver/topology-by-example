@@ -71,3 +71,7 @@ A compact set between $\partial M_z$ and $M_z$
 [determines $z^2$ continuously](results/recovery.md). Such sets
 [stay a positive distance away](results/separation.md) from all
 Julia sets and filled Julia sets, uniformly over both parameters.
+Every based map from a positive-dimensional sphere [contracts](results/homotopy.md), even though
+the space need not be connected. For a noncritical mark the only
+nonzero integral homology group is in degree zero and has
+[rank continuum](results/rank.md).

@@ -227,6 +227,29 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   set using a single open Cantor patch.
   [MarkedActions](TopologyByExample/Spaces/Mandelbrot/MarkedActions.lean)
   applies this to every noncritical mark.
+* [JordanFilling](TopologyByExample/Theorems/PlaneTopology/JordanFilling.lean)
+  asks whether each Jordan curve in a plane set encloses only points of
+  the set. [PeanoHulls](TopologyByExample/Theorems/PlaneTopology/PeanoHulls.lean)
+  gives extensions and based contractions with control of the image.
+  [JordanDetection](TopologyByExample/Theorems/PlaneTopology/JordanDetection.lean)
+  tests the condition by vanishing of first homology over any nonzero
+  commutative ring.
+  [JordanPaths](TopologyByExample/Theorems/PlaneTopology/JordanPaths.lean)
+  applies the test locally. [ThinHomology](TopologyByExample/Theorems/PlaneTopology/ThinHomology.lean)
+  applies the compact factorisation tests to arbitrary subsets of the
+  plane with empty interior.
+* [EntireFamilyBounds](TopologyByExample/Theorems/PlaneTopology/EntireFamilyBounds.lean)
+  applies the maximum principle to the pointwise bounded locus of a
+  family with a continuous majorant there.
+  [UnicriticalFilling](TopologyByExample/Theorems/ComplexDynamics/UnicriticalFilling.lean)
+  handles simultaneous bounded orbits on entire sections.
+  [QuadraticFilling](TopologyByExample/Theorems/ComplexDynamics/QuadraticFilling.lean)
+  proves that positive homotopy and singular homology vanish on both
+  kinds of filled fibre, even in the absence of local connectedness.
+  [ComponentCardinality](TopologyByExample/Theorems/ComponentCardinality.lean)
+  calculates degree-zero rank, with applications to
+  [Julia sets](TopologyByExample/Theorems/ComplexDynamics/QuadraticHomology.lean)
+  and [marked loci](TopologyByExample/Spaces/Mandelbrot/MarkedHomology.lean).
 
 ### Partition topologies
 

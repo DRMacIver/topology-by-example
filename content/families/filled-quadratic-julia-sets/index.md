@@ -103,3 +103,7 @@ The filled Julia sets have [no proper inclusions](results/containment.md).
 Their [convergence forces convergence of parameters](results/limit.md).
 Exchanging the roles of the parameter and the starting point gives
 the [marked Mandelbrot sets](../marked-mandelbrot-sets/index.md).
+All filled Julia sets have [trivial positive homotopy groups](results/homotopy.md)
+and [vanishing positive singular homology](results/homology.md).
+The same Jordan curve argument applies to
+[entire sections of the filled graph](results/entire.md).

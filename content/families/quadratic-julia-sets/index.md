@@ -124,3 +124,6 @@ One can [recover $c$ continuously](results/recovery.md) from any compact
 set between $J_c$ and $K_c$. Even with this freedom there is a
 [uniform Hausdorff gap](../marked-mandelbrot-sets/results/separation.md)
 from the marked parameter sets.
+[Higher homotopy and higher integral homology](results/higher.md)
+vanish in every case. When $K_c$ has empty interior there is
+[no positive homology](results/thin.md) at all.
