@@ -61246,7 +61246,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 36, p. 285",
       "axioms_or_forcing_note": "ZFC (the n = 1 case is a classical theorem characterizing m-cells in C(X) via m-ods)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Illanes and V. Martinez-de-la-Vega, 'Cells in n-fold hyperspaces', Colloq. Math. 152 (2018), no. 1, 45-53, DOI 10.4064/cm7223-9-2017, main theorem (abstract). The case n >= m is settled by an elementary argument (boundary bumping); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved in ZFC. An m-cell in the n-fold hyperspace yields at most n disjoint subcontinua with od sizes totalling m. The proof uses ideas from A. Illanes, Fund. Math. 130 (1988), 57–65, and a direct argument on the parameter cube. It covers every positive m and n. The abstract of A. Illanes and V. Martínez-de-la-Vega, Colloq. Math. 152 (2018), 45–53, DOI 10.4064/cm7223-9-2017, announces a stronger equivalence for n ≤ m. Only the requested implication is formalized here.",
       "rank": 2047,
       "id": "TBE-OP-2047"
     },
@@ -98332,7 +98332,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 20, p. 168",
       "axioms_or_forcing_note": "ZFC (Ingram built uncountably many disjoint nonhomeomorphic planar tree-like non-chainable continua)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether uncountably many pairwise disjoint homeomorphic copies of a single tree-like non-chainable continuum can sit in R^2. Literature check 2026-12-09: reported resolved (yes, in ZFC) by L. C. Hoehn, An uncountable family of copies of a non-chainable tree-like continuum in the plane, Proc. Amer. Math. Soc. 141 (2013), no. 7, 2543-2556, DOI 10.1090/S0002-9939-2013-11760-0 (main theorem, stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved in ZFC. Uncountably many pairwise disjoint copies of a single non-chainable tree-like continuum embed in the plane. The proof gives an embedding of the product with Cantor space. It adapts L. C. Hoehn, Non-chainable Continua and Lelek’s Problem, Toronto dissertation (2011), Chapter 3, Proposition 5 and Chapter 4, Example 2. See also the article in Proc. Amer. Math. Soc. 141 (2013), 2543–2556, DOI 10.1090/S0002-9939-2013-11760-0.",
       "rank": 3367,
       "id": "TBE-OP-3367"
     },

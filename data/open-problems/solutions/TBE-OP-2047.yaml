@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2047
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NFoldCellsExample.cell_criterion
+side: proved
+points: 60
+notes: >-
+  An m-cell in the n-fold hyperspace yields at most n disjoint subcontinua with od sizes totalling m. The proof uses ideas from A. Illanes, Fund. Math. 130 (1988), 57–65, and a direct argument on the parameter cube. It covers every positive m and n. The abstract of A. Illanes and V. Martínez-de-la-Vega, Colloq. Math. 152 (2018), 45–53, DOI 10.4064/cm7223-9-2017, announces a stronger equivalence for n ≤ m. Only the requested implication is formalized here.
