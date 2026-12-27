@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Extension.ProductComm
 import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.NSVTower.CentredModel
-import TopologyByExample.Forcing.NSVTower.CentredSentence
 import TopologyByExample.Forcing.QSetIteration.Ground
 import TopologyByExample.Forcing.SequentialModels.MartinIterand
 import TopologyByExample.Forcing.Souslin.ProductCCC

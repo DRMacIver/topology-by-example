@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.MartinAxiom
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.FinalModel
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.PowerBounds
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 public import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom

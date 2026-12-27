@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Forcing.Principles.Sentences
 public import TopologyByExample.Theorems.FreeOrBounded.Separable
 import TopologyByExample.Forcing.Cardinals.Finite
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.SplittingCompacta.Bridge
 

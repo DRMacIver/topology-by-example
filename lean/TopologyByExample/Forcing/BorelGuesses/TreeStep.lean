@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BorelGuesses.Model
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentNormality.Reading
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
 import TopologyByExample.Forcing.CoherentTree.Truth

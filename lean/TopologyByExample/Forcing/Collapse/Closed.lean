@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Collapse.ShortSequences
 public import TopologyByExample.Forcing.Preservation.CountablyClosed
+import TopologyByExample.Forcing.Model.ChoiceRecursion
 import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!

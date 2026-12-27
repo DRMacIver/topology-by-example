@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.NSVTower.CentredModel
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.MixedIteration.Axiom
-public import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.MixedIteration.Posets
 import TopologyByExample.Forcing.MixedIteration.Souslin
@@ -94,7 +94,7 @@ and which has an increasing `ω₁`-tower whose posets `P(A, C)` are all `σ`-ce
 theorem realised_largeTowerNumber_noTree_sigmaCentredNSVTower : ∃ N : CTM.{u},
     (largeTowerNumber true).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       ExistsSigmaCentredNSVTowerIn N.carrier := by
-  obtain ⟨M, hp, hA⟩ := exists_ctm_sigmaCentredNSVTower.{u}
+  obtain ⟨M, hp, hA, -⟩ := exists_ctm_sigmaCentredNSVTower.{u}
   let R := CohenReal.realPoset M.carrier
   have hR : HasCCC M.carrier R := CohenReal.realPoset_hasCCC
   obtain ⟨H, hH, -⟩ := exists_generic M R R.one_mem_P

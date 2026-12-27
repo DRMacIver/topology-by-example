@@ -9,13 +9,6 @@ public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Insert
-import TopologyByExample.Forcing.NSVTower.Amalgamation
-import TopologyByExample.Forcing.NSVTower.ChainCondition
-import TopologyByExample.Forcing.NSVTower.CohenTower
-import TopologyByExample.Forcing.NSVTower.Conditions
-import TopologyByExample.Forcing.NSVTower.Model
-import TopologyByExample.Forcing.NSVTower.Product
-import TopologyByExample.Forcing.NSVTower.Stabilise
 import TopologyByExample.Forcing.Preservation.CCCClubs
 
 /-!

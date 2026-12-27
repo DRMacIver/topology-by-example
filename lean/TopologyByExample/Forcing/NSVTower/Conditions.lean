@@ -11,9 +11,9 @@ public import TopologyByExample.Forcing.Cardinals.TowerLength
 public import TopologyByExample.Forcing.Cohen.BoundingNumber
 public import TopologyByExample.Forcing.Cohen.Precaliber
 public import TopologyByExample.Forcing.Cohen.Profiles
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.Logic.CountableModels
 public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
+public import TopologyByExample.Forcing.NSVTower.Definitions
 public import TopologyByExample.Forcing.Preservation.PowerBounds
 
 /-!
@@ -40,16 +40,6 @@ open ZFFormula
 section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- Absoluteness of `nsvPosetP` between transitive models `M ⊆ N` sharing the same `ω₁`. -/
-theorem nsvPosetP_eq_of_aleph1_eq {N : Set ZFSet.{u}} [TransitiveModel N]
-    (hSub : M ⊆ N) (h1Eq : aleph1In N = aleph1In M)
-    {A C : ZFSet.{u}} (hCM : C ∈ M) :
-    nsvPosetP N A C = nsvPosetP M A C := by
-  have hTrEq : nsvTriplesIn N C = nsvTriplesIn M C := by
-    ext t; simp only [mem_nsvTriplesIn, h1Eq]
-  unfold nsvPosetP
-  rw [hTrEq, finSubsetsIn_eq_of_subset hSub (nsvTriplesIn_mem hCM)]
 
 /-- The set of clubs in `ω₁^M` inside `M`. -/
 def clubsIn (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
@@ -240,10 +230,6 @@ theorem hasInjectionIn_nsvProdRaw_aleph2_of_gch (hGCH : GCHIn M) :
   exact hasInjectionIn_trans nsvProdRaw_mem (finSubsetsIn_mem hBM) h2M
     (hasInjectionIn_of_subset nsvProdRaw_mem hRawSubFin)
     (hasInjectionIn_finSubsetsIn hBM h2M isCardinalIn_aleph2In (omega_subset_alephNatIn 2) hBTo2)
-
-/-- Predicate: `n ∈ u_B(t)` for a coded triple `t = ((ξ, α), k)`. -/
-def NSVBasicHit (B t n : ZFSet.{u}) : Prop :=
-  ∃ ξ α k, t = ZFSet.pair (ZFSet.pair ξ α) k ∧ n ∈ nsvBasicSet B ξ α k
 
 /-- Ground-model set of integers `n ∈ ω` lying in `u_B(t₀) ∩ u_B(t₁)` for some `i ∈ dom q`
 with `q(i) = (F₀, F₁)`, `t₀ ∈ F₀`, `t₁ ∈ F₁`. -/

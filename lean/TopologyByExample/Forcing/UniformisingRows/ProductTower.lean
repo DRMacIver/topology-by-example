@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.UniformisingRows.ProductParts
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.Definability.PureNotions
 import TopologyByExample.Forcing.UniformisingRows.CodedTower
-import TopologyByExample.Forcing.UniformisingRows.SigmaCentredTower
 
 /-!
 # A tower with Martin's axiom from a ccc product
@@ -85,7 +84,7 @@ theorem isSigmaCentredIn_nsvPoset
     (h1 : aleph1In V = aleph1In V₀) (hcω : c ⊆ ZFSet.omega)
     (hA : ∀ α ∈ aleph1In V₀, apply A α = apply B α ∩ c) (hAV : A ∈ V) {C : ZFSet.{u}}
     (hC : C ∈ clubsIn V₀) (hAN : A ∈ N) (hCN : C ∈ N) :
-    nsvIsSigmaCentredIn N (nsvPoset N A C hAN hCN) := by
+    IsSigmaCentredIn N (nsvPoset N A C hAN hCN) := by
   have hVN := hM.subset
   have hC₀ : C ∈ V₀ := (mem_clubsIn.mp hC).1
   have hCV := hV hC₀
@@ -136,7 +135,7 @@ theorem isSigmaCentredIn_nsvPoset
         (by simp [hH, hCN])).of_iff fun _ _ ↦ Iff.rfl) fun x hx ↦ by
           obtain ⟨q, hq, n, hn, h⟩ := hm x hx
           exact ⟨n, hn, q, hq, h⟩
-  refine ⟨f, hf, hP ▸ hff, fun n hn F hF hFn ↦ ?_⟩
+  refine isSigmaCentredIn_iff_exists_colouring.mpr ⟨f, hf, hP ▸ hff, fun n hn F hF hFn ↦ ?_⟩
   rw [mem_finSubsetsIn_iff (nsvPoset N A C hAN hCN).P_mem] at hF
   obtain ⟨r, hr, hrF⟩ := exists_mem_filter_forall (Q := nsvProdPoset V₀ V hV hB hc) hH1 hd
     (K := K n) (fun x q r h hrq ↦ hKle h hrq) hF.2 fun x hx ↦ by
@@ -160,7 +159,7 @@ theorem isSigmaCentredIn_nsvPoset
 /-- Martin's axiom for the restricted posets of a club which contains a club of `V`. -/
 theorem martinForRestrictedNSVIn (h : ProductMartin V N T I s) {C₀ C : ZFSet.{u}}
     (hA : A ∈ V) (hC₀ : C₀ ∈ V) (hC : C ∈ N) (hCC : C₀ ⊆ C)
-    (hc : nsvIsSigmaCentredIn N (nsvPoset N A C₀ (h.subset hA) (h.subset hC₀))) :
+    (hc : IsSigmaCentredIn N (nsvPoset N A C₀ (h.subset hA) (h.subset hC₀))) :
     MartinForRestrictedNSVIn N A C := by
   intro S₀ h₀ S₁ h₁ D hD hdense
   have hAN := h.subset hA
@@ -276,7 +275,7 @@ theorem hasCCC_souslinTree_prod
           (PureDelta0.isPair 0 3 5))))))).toDefinable2 (M := N) [S, R.P, U.P, hP.poset.P]
             (by simp [hS, R.P_mem, hUP, hVN hP.poset.P_mem])).of_iff fun _ _ ↦ Iff.rfl
     refine HasCCC.of_relation (prod_hasCCC_of_sigmaCentred (hP.poset.lift hVN) Y
-      hsc.isSigmaCentredIn (souslinTreePoset_hasCCC S hS hST)) hr (fun x hx ↦ ?_) ?_
+      hsc (souslinTreePoset_hasCCC S hS hST)) hr (fun x hx ↦ ?_) ?_
     · obtain ⟨t, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp hx
       obtain ⟨x', hx', p, hp, rfl⟩ := ZFSet.mem_prod.mp hb
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hp, ht⟩, t, ht, _, hb, x', hx', p, hp, rfl, rfl, rfl⟩

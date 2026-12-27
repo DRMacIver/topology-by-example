@@ -40,26 +40,6 @@ open TransitiveModel CoherentTree
 
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
 
-/-- Two notions of `σ`-centred posets agree. -/
-theorem nsvIsSigmaCentredIn.isSigmaCentredIn {Q : ForcingPoset N} (h : nsvIsSigmaCentredIn N Q) :
-    IsSigmaCentredIn N Q := by
-  obtain ⟨f, hf, hff, hfc⟩ := h
-  exact isSigmaCentredIn_of_colours (M := N) Q Q.P_mem hf hff fun n hn A hA ↦
-    hfc n hn A hA
-
-/-- A reduct of a `σ`-centred poset is `σ`-centred. -/
-theorem IsReduct.isSigmaCentredIn (hVN : V ⊆ N) {Q₀ : ForcingPoset V} {Q : ForcingPoset N}
-    (h : IsReduct Q₀ Q) (hc : nsvIsSigmaCentredIn V Q₀) : nsvIsSigmaCentredIn N Q := by
-  obtain ⟨f, hf, hff, hfc⟩ := hc
-  refine ⟨restrict f Q.P, restrict_mem (hVN hf) Q.P_mem, ⟨fun z hz ↦ ?_, fun p hp ↦ ?_⟩,
-    fun n hn F hF hFn ↦ ?_⟩
-  · obtain ⟨hz, p, hp, y, rfl⟩ := mem_restrict.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hp, (ZFSet.pair_mem_prod.mp (hff.1 hz)).2⟩
-  · obtain ⟨y, hy, hu⟩ := hff.2 p (h.subset hp)
-    exact ⟨y, mem_restrict.mpr ⟨hy, p, hp, y, rfl⟩, fun y' hy' ↦ hu y' (mem_restrict.mp hy').1⟩
-  · rw [mem_finSubsetsIn_iff Q.P_mem] at hF
-    exact h.exists_le (hfc n hn) hF.2 fun p hp ↦ ⟨hF.1 hp, (mem_restrict.mp (hFn p hp)).1⟩
-
 /-- **Copies on `ω₁` belong to the class.** Let `π` be a map from `ω₁` onto a poset `Q` whose
 product with `T` is ccc. If `Q` is a reduct of a poset of size `ℵ₁` in `V`, or if `Q` settles all
 questions in `I`, then the relation on `ω₁` induced by `π` belongs to the class `ProductNice`. -/
@@ -205,7 +185,7 @@ theorem exists_filter (h : ProductMartin V N T I s) {Q : ForcingPoset N}
 /-- The axiom for a `σ`-centred reduct. -/
 theorem exists_filter_centred (h : ProductMartin V N T I s) {Q₀ : ForcingPoset V}
     {Q : ForcingPoset N} (hr : IsReduct Q₀ Q) (hi : HasInjectionIn V Q₀.P (aleph1In V))
-    (hc : nsvIsSigmaCentredIn N Q)
+    (hc : IsSigmaCentredIn N Q)
     {J : ZFSet.{u}} (hJ : J ∈ N) (hJi : HasInjectionIn N J (aleph1In N))
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R)
     (hdense : ∀ j ∈ J, ∀ p ∈ Q.P, ∃ q, Q.Le q p ∧ R j q) :
@@ -213,7 +193,7 @@ theorem exists_filter_centred (h : ProductMartin V N T I s) {Q₀ : ForcingPoset
       (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧ ∀ j ∈ J, ∃ q ∈ H, R j q :=
   h.exists_filter (hasInjectionIn_trans Q.P_mem (h.subset Q₀.P_mem) aleph1In_mem
     (hasInjectionIn_of_subset Q.P_mem hr.subset) (h.aleph1 ▸ hi.in_larger_model h.subset))
-      (prod_hasCCC_of_sigmaCentred _ _ hc.isSigmaCentredIn h.thin) (.inl ⟨Q₀, hr, hi⟩) hJ hJi hR
+      (prod_hasCCC_of_sigmaCentred _ _ hc h.thin) (.inl ⟨Q₀, hr, hi⟩) hJ hJi hR
         hdense
 
 /-- The axiom applies to all reducts of `σ`-centred posets of size `ℵ₁` in `V`. -/
@@ -223,7 +203,7 @@ theorem codedMartin (h : ProductMartin V N T I s) : CodedMartin V N I False wher
   filter Q hQ _ hc := by
     obtain ⟨Q₀, hr, hi, hc⟩ := hc.resolve_right fun h ↦ h.1
     exact h.filter Q hQ (prod_hasCCC_of_sigmaCentred _ _
-      (hr.isSigmaCentredIn h.subset hc).isSigmaCentredIn h.thin) (.inl ⟨Q₀, hr, hi⟩)
+      (hr.isSigmaCentredIn h.subset hc) h.thin) (.inl ⟨Q₀, hr, hi⟩)
 
 /-- If settling posets are used and the products of Souslin trees with `T` are ccc, then there are
 no Souslin trees. -/

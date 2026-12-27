@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.ConvergenceModels.Step
 public import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.Cardinals.Finite
-import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

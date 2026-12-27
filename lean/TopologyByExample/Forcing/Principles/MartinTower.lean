@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Certificates.Sentence
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
+public import TopologyByExample.Forcing.NSVTower.Sentence
 public import TopologyByExample.Theorems.UniverseProperties.MartinTower
 import all TopologyByExample.Axioms.Independence.SigmaCentred
 import TopologyByExample.Forcing.Principles.Sentences
@@ -63,7 +63,7 @@ poset of the tower and `C` is `σ`-centred and all its restrictions satisfy Mart
 dense sets. -/
 @[expose] def ExistsMartinNSVTowerIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∃ A, ∃ hA : A ∈ M, IsIncOmega1TowerIn M A ∧ ∀ C, ∀ hC : C ∈ M, IsClubIn M C →
-    nsvIsSigmaCentredIn M (nsvPoset M A C hA hC) ∧ MartinForRestrictedNSVIn M A C
+    IsSigmaCentredIn M (nsvPoset M A C hA hC) ∧ MartinForRestrictedNSVIn M A C
 
 section Syntax
 
@@ -161,7 +161,7 @@ private def Statement (T : Set ZFSet.{u}) (_ a p w : ZFSet.{u}) : Prop :=
   ∃ A ∈ T, Realize T (ZFFormula.isIncOmega1TowerF 5 4 3 2) (vec A A A a p w) ∧
     ∀ C ∈ T, Realize T (ZFFormula.isClubF 3 1) (vec A C A a p w) →
       ∃ P ∈ T, (∀ q ∈ T, q ∈ P ↔
-        Realize T (ZFFormula.memNSVPosetPF 5 4 3 2 1 0) (vec q C A a p w)) ∧
+        Realize T (ZFFormula.memNSVPosetPF 5 3 2 1 0) (vec q C A a p w)) ∧
         CentredAt T P w ∧ MartinAt T a P
 
 private theorem statement_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
@@ -172,16 +172,12 @@ private theorem statement_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ �
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-private theorem mem_of_pair_mem {A C F₀ F₁ : ZFSet.{u}} (hA : A ∈ M) (hC : C ∈ M)
-    (h : ZFSet.pair F₀ F₁ ∈ nsvPosetP M A C) : F₀ ∈ M ∧ F₁ ∈ M := by
-  obtain ⟨F₀', h₀, F₁', h₁, he, -⟩ := (mem_nsvPoset_P hA hC).mp h
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨((mem_finSubsetsIn (nsvTriplesIn_mem hC)).mp h₀).1,
-    ((mem_finSubsetsIn (nsvTriplesIn_mem hC)).mp h₁).1⟩
-
 private theorem centredAt_iff {A C : ZFSet.{u}} (hA : A ∈ M) (hC : C ∈ M) :
-    CentredAt M (nsvPosetP M A C) ZFSet.omega ↔ nsvIsSigmaCentredIn M (nsvPoset M A C hA hC) := by
+    CentredAt M (nsvPosetP M A C) ZFSet.omega ↔ IsSigmaCentredIn M (nsvPoset M A C hA hC) := by
   have hP : nsvPosetP M A C ∈ M := nsvPosetP_mem hA hC
+  have hm {F₀ F₁ : ZFSet.{u}} (h : ZFSet.pair F₀ F₁ ∈ nsvPosetP M A C) :=
+    mem_of_pair_mem (trans hP h)
+  rw [isSigmaCentredIn_iff_exists_colouring]
   refine exists_congr fun f ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦
     forall₂_congr fun n _ ↦ ?_
   constructor
@@ -191,27 +187,27 @@ private theorem centredAt_iff {A C : ZFSet.{u}} (hA : A ∈ M) (hC : C ∈ M) :
       ⟨hs, (isFiniteIn_iff_exists_hasInjectionIn_omega hFM).mp hf⟩ hn
     refine ⟨_, hK, fun p hp ↦ ?_⟩
     obtain ⟨F₀, -, F₁, -, rfl, -⟩ := (mem_nsvPoset_P hA hC).mp (hs hp)
-    obtain ⟨h₀, h₁⟩ := mem_of_pair_mem hA hC (hs hp)
+    obtain ⟨h₀, h₁⟩ := hm (hs hp)
     exact (nsvPoset_le_iff hA hC hK (hs hp)).mpr (h F₀ h₀ F₁ h₁ hp)
   · intro h F hFM ⟨hs, hf⟩ hn
     obtain ⟨r, hr, h⟩ := h F ((mem_finSubsetsIn hP).mpr
       ⟨hFM, hs, (isFiniteIn_iff_exists_hasInjectionIn_omega hFM).mpr hf⟩) hn
     obtain ⟨K₀, -, K₁, -, rfl, -⟩ := (mem_nsvPoset_P hA hC).mp hr
-    obtain ⟨h₀, h₁⟩ := mem_of_pair_mem hA hC hr
+    obtain ⟨h₀, h₁⟩ := hm hr
     exact ⟨K₀, h₀, K₁, h₁, hr, fun F₀ _ F₁ _ hF ↦
       (nsvPoset_le_iff hA hC hr (hs hF)).mp (h _ hF)⟩
 
 private theorem statement_iff : Statement M (aleph2In M) (aleph1In M) (powersetIn M ZFSet.omega)
     ZFSet.omega ↔ ExistsMartinNSVTowerIn M := by
   have key {A : ZFSet.{u}} (hA : A ∈ M) (ht : IsIncOmega1TowerIn M A) {C : ZFSet.{u}}
-      (hC : C ∈ M) : (∃ P ∈ M, (∀ q ∈ M, q ∈ P ↔ Realize M (ZFFormula.memNSVPosetPF 5 4 3 2 1 0)
+      (hC : C ∈ M) : (∃ P ∈ M, (∀ q ∈ M, q ∈ P ↔ Realize M (ZFFormula.memNSVPosetPF 5 3 2 1 0)
         (vec q C A (aleph1In M) (powersetIn M ZFSet.omega) ZFSet.omega)) ∧
         CentredAt M P ZFSet.omega ∧ MartinAt M (aleph1In M) P) ↔
-      nsvIsSigmaCentredIn M (nsvPoset M A C hA hC) ∧ MartinForRestrictedNSVIn M A C := by
-    have hr {q : ZFSet.{u}} (hq : q ∈ M) : Realize M (ZFFormula.memNSVPosetPF 5 4 3 2 1 0)
+      IsSigmaCentredIn M (nsvPoset M A C hA hC) ∧ MartinForRestrictedNSVIn M A C := by
+    have hr {q : ZFSet.{u}} (hq : q ∈ M) : Realize M (ZFFormula.memNSVPosetPF 5 3 2 1 0)
         (vec q C A (aleph1In M) (powersetIn M ZFSet.omega) ZFSet.omega) ↔ q ∈ nsvPosetP M A C :=
-      realize_memNSVPosetPF (w := 5) (pw := 4) (w1 := 3) (A := 2) (C := 1) (p := 0)
-        rfl rfl rfl hA hC hq ht.1
+      realize_memNSVPosetPF (w := 5) (w1 := 3) (A := 2) (C := 1) (p := 0)
+        rfl rfl hA hC hq
     have hP : nsvPosetP M A C ∈ M := nsvPosetP_mem hA hC
     constructor
     · rintro ⟨P, hPM, h, h₁, h₂⟩
@@ -416,10 +412,10 @@ private theorem exists_club {C : ZFSet.{0}} (h : C ⊆ aleph1In V) : ∃ C', cod
 /-- In the universe of all sets the internal principle has its usual meaning. -/
 theorem existsMartinNSVTowerIn_univ_iff :
     ExistsMartinNSVTowerIn (Set.univ : Set ZFSet.{0}) ↔ ExistsMartinNSVTower := by
-  have hc (A : W → Set ℕ) (C : Set W) : nsvIsSigmaCentredIn V (nsvPoset V (codeOmegaOneTower A)
+  have hc (A : W → Set ℕ) (C : Set W) : IsSigmaCentredIn V (nsvPoset V (codeOmegaOneTower A)
       (codeSpaceClub C) (mem_univ _) (mem_univ _)) ↔
         SetTheory.IsSigmaCentred (OrdinalCombinatorics.nsvPoset A C) :=
-    nsvIsSigmaCentredIn_univ_iff.trans
+    isSigmaCentredIn_univ_iff.trans
       ⟨isSigmaCentred_of_orderIso (nsvPosetOrderIso A C).symm,
         isSigmaCentred_of_orderIso (nsvPosetOrderIso A C)⟩
   constructor

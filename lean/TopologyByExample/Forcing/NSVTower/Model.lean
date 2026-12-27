@@ -5,20 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.Continuum
-public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Cardinals.TowerLength
-public import TopologyByExample.Forcing.Cohen.BoundingNumber
-public import TopologyByExample.Forcing.Cohen.Precaliber
-public import TopologyByExample.Forcing.Cohen.Profiles
-public import TopologyByExample.Forcing.Logic.CountableModels
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.FinalModel
 public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
-public import TopologyByExample.Forcing.NSVTower.ChainCondition
-public import TopologyByExample.Forcing.NSVTower.CohenTower
-public import TopologyByExample.Forcing.NSVTower.Conditions
-public import TopologyByExample.Forcing.NSVTower.Product
-public import TopologyByExample.Forcing.Preservation.CCCClubs
-public import TopologyByExample.Forcing.Preservation.PowerBounds
+public import TopologyByExample.Forcing.MartinAxiom.Hechler
+public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+public import TopologyByExample.Forcing.NSVTower.CentredModel
 
 /-!
 # A model with an NSV tower
@@ -37,7 +30,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open ZFFormula
+open TransitiveModel ZFFormula
 
 section
 
@@ -45,130 +38,36 @@ section
 bounding number is not `ℵ₁`, there is no binary Souslin tree, `♣*` fails and there is an NSV tower
 (Nyikos–Soukup–Veličković 1995, Theorem 0.6). -/
 theorem exists_ctm_nsv_ma_aleph1 :
-    ∃ M₆ : CTM.{u},
-      MartinAxiomAleph1In M₆.carrier ∧
-      ContinuumEqAleph2In M₆.carrier ∧
-      PowerAleph1EqContinuumIn M₆.carrier ∧
-      ¬ CHIn M₆.carrier ∧
-      ¬ BoundingNumberEqAleph1In M₆.carrier ∧
-      ¬ TowerNumberEqAleph1In M₆.carrier ∧
-      TowerNumberEqContinuumIn M₆.carrier ∧
-      ¬ ExistsBinarySouslinTreeIn M₆.carrier ∧
-      ¬ ClubGuessingStarIn M₆.carrier ∧
-      ExistsNSVTowerIn M₆.carrier := by
-  -- Step 0: Constructible ground model `M₀ ⊨ GCH` with an increasing `ω₁`-tower `B`.
-  obtain ⟨M₀, _, hGCH₀, _⟩ := exists_ctm_constructible.{u}
-  have : TransitiveModel M₀.carrier := M₀.model
-  obtain ⟨B, hBM₀, hBTower₀⟩ := exists_incOmega1Tower_of_ch (gchIn_implies_chIn hGCH₀)
-  -- Step 1: Add one Cohen real `c` to obtain `M₁ = M₀[c]` and `A(α) = B(α) ∩ c`.
-  have h1NatM : zfNat.{u} 1 ∈ M₀.carrier :=
-    TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 1)
-  let poset_c := cohenPoset M₀.carrier (zfNat 1) h1NatM
-  have hCCC_c : HasCCC M₀.carrier poset_c := cohenPoset_hasCCC h1NatM
-  have hcInj : HasInjectionIn M₀.carrier poset_c.P (aleph2In M₀.carrier) :=
-    hasInjectionIn_trans poset_c.P_mem TransitiveModel.omega_mem aleph2In_mem
-      (cohenPoset_one_isCountableIn (M := M₀.carrier))
-      (hasInjectionIn_of_subset TransitiveModel.omega_mem (omega_subset_alephNatIn 2))
-  obtain ⟨Gc, hGc, _⟩ := exists_generic M₀ poset_c poset_c.one_mem_P
-  let M₁ := M₀.extend poset_c hGc
-  have : TransitiveModel M₁.carrier := M₁.model
-  have hSub01 : M₀.carrier ⊆ M₁.carrier := subset_genericExtension poset_c hGc.one_mem
-  have h1Eq01 : aleph1In M₁.carrier = aleph1In M₀.carrier :=
-    ccc_aleph1In_eq M₀ poset_c hCCC_c hGc
-  have h2Eq01 : aleph2In M₁.carrier = aleph2In M₀.carrier :=
-    ccc_aleph2In_eq M₀ poset_c hCCC_c hGc
-  have hPow1To2_1 : HasInjectionIn M₁.carrier
-      (TransitiveModel.powersetIn M₁.carrier (aleph1In M₁.carrier)) (aleph2In M₁.carrier) :=
-    (ccc_aleph2_poset_cardinal_bounds M₀ poset_c hCCC_c hcInj hGCH₀ hGc).2.1
-  obtain ⟨A, hAM₁, hATower₁, hAEq⟩ := exists_cohen_intersected_tower M₀ hBM₀ hBTower₀ hGc
-  let c := cohenReal1 M₀ hGc
-  have hcM₁ : c ∈ M₁.carrier := cohenReal1_mem M₀ hGc
-  have hcSub : c ⊆ ZFSet.omega := fun n hn => ((mem_cohenReal1_iff M₀ hGc).mp hn).1
-  -- Step 2: Force with the ccc product `ℚ = nsvProdPoset M₀ M₁` of size `≤ ℵ₂`.
-  let Q := nsvProdPoset M₀.carrier M₁.carrier hSub01 hBM₀ hcM₁
-  have hCCC_Q : HasCCC M₁.carrier Q := nsvProdPoset_hasCCC M₀ hBM₀ hBTower₀ hGc
-  have hQInj : HasInjectionIn M₁.carrier Q.P (aleph2In M₁.carrier) :=
-    hasInjectionIn_nsvProdPoset_aleph2 hSub01 hGCH₀ h2Eq01 hBM₀ hcM₁
-  obtain ⟨H, hH, _⟩ := exists_generic M₁ Q Q.one_mem_P
-  let M₂ := M₁.extend Q hH
-  have : TransitiveModel M₂.carrier := M₂.model
-  have hSub12 : M₁.carrier ⊆ M₂.carrier := subset_genericExtension Q hH.one_mem
-  have h1Eq12 : aleph1In M₂.carrier = aleph1In M₁.carrier := ccc_aleph1In_eq M₁ Q hCCC_Q hH
-  have hPow1To2_2 : HasInjectionIn M₂.carrier
-      (TransitiveModel.powersetIn M₂.carrier (aleph1In M₂.carrier)) (aleph2In M₂.carrier) :=
-    (ccc_aleph2_poset_pow1To2_of_pow1To2 M₁ Q hCCC_Q hQInj hPow1To2_1 hH).2
-  -- Step 3: Solovay–Tennenbaum length-`ω₂` finite-support ccc iteration over `M₂`.
-  obtain ⟨book, hBookM, hBookFunc, hBookHit⟩ :=
-    exists_fsBookkeeping_of_pow1To2 (M := M₂.carrier) hPow1To2_2
-  let P₂ := fsIterPoset M₂.carrier book hBookM hBookFunc (aleph2In M₂.carrier)
-    (ZFSet.mem_insert _ _)
-  have hCCC₂ : HasCCC M₂.carrier P₂ :=
-    fsIter_hasCCC M₂ hBookM hBookFunc (aleph2In M₂.carrier) (ZFSet.mem_insert _ _)
-  have hP₂Inj : HasInjectionIn M₂.carrier P₂.P (aleph2In M₂.carrier) :=
-    hasInjectionIn_fsDomain_aleph2 (M := M₂.carrier)
-  obtain ⟨K, hK, _⟩ := exists_generic M₂ P₂ P₂.one_mem_P
-  let M₆ := M₂.extend P₂ hK
-  have : TransitiveModel M₆.carrier := M₆.model
-  have hSub26 : M₂.carrier ⊆ M₆.carrier := subset_genericExtension P₂ hK.one_mem
-  have h1Eq26 : aleph1In M₆.carrier = aleph1In M₂.carrier := ccc_aleph1In_eq M₂ P₂ hCCC₂ hK
-  obtain ⟨hPowWTo2, hPow1To2⟩ :=
-    ccc_aleph2_poset_pow1To2_of_pow1To2 M₂ P₂ hCCC₂ hP₂Inj hPow1To2_2 hK
-  -- Verify all Model 6 properties.
-  have hMA : MartinAxiomAleph1In M₆.carrier :=
-    fsIter_satisfies_MA_aleph1 M₂ hBookM hBookFunc hBookHit hK
-  have hNotB1 : ¬ BoundingNumberEqAleph1In M₆.carrier :=
-    martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In hMA
-  have hNotT1 : ¬ TowerNumberEqAleph1In M₆.carrier :=
-    martinAxiomAleph1In_implies_not_towerNumberEqAleph1In hMA
-  have hNotST : ¬ ExistsBinarySouslinTreeIn M₆.carrier :=
-    martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn hMA
-  have hNotClub : ¬ ClubGuessingStarIn M₆.carrier :=
-    martinAxiomAleph1In_implies_not_clubGuessingStarIn hMA
-  have hNotCH : ¬ CHIn M₆.carrier := fun hCH => hNotT1 (chIn_implies_towerNumberEqAleph1In hCH)
-  have h2ToPowW : HasInjectionIn M₆.carrier (aleph2In M₆.carrier)
-      (TransitiveModel.powersetIn M₆.carrier ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn
-      (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph1In_mem hNotCH
-  have hC2 : ContinuumEqAleph2In M₆.carrier := ⟨h2ToPowW, hPowWTo2⟩
-  have hP1 : PowerAleph1EqContinuumIn M₆.carrier :=
-    hasInjectionIn_trans (TransitiveModel.powersetIn_mem aleph1In_mem) aleph2In_mem
-      (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) hPow1To2 h2ToPowW
-  have hTC : TowerNumberEqContinuumIn M₆.carrier :=
-    towerNumberEqContinuumIn_of_not_aleph1_and_le_aleph2 hNotT1 hPowWTo2
-  have hSub16 : M₁.carrier ⊆ M₆.carrier := fun _ hx => hSub26 (hSub12 hx)
-  have h1Eq16 : aleph1In M₆.carrier = aleph1In M₁.carrier := h1Eq26.trans h1Eq12
-  have hAM₆ : A ∈ M₆.carrier := hSub16 hAM₁
-  have hATower₆ : IsIncOmega1TowerIn M₆.carrier A := by
-    refine ⟨⟨fun pr hpr => ?_, fun α hα => hATower₁.1.2 α (h1Eq16 ▸ hα)⟩,
-      fun α hα => hATower₁.2.1 α (h1Eq16 ▸ hα),
-      fun α hα β hβ => hATower₁.2.2 α (h1Eq16 ▸ hα) β (h1Eq16 ▸ hβ)⟩
-    obtain ⟨α, hα, a, ha, rfl⟩ := ZFSet.mem_prod.mp (hATower₁.1.1 hpr)
-    obtain ⟨haM₁, haSub⟩ :=
-      (TransitiveModel.mem_powersetIn (M := M₁.carrier) TransitiveModel.omega_mem).mp ha
-    exact ZFSet.pair_mem_prod.mpr ⟨h1Eq16.symm ▸ hα,
-      (TransitiveModel.mem_powersetIn TransitiveModel.omega_mem).mpr ⟨hSub16 haM₁, haSub⟩⟩
-  have hNSV : ExistsNSVTowerIn M₆.carrier := by
-    refine ⟨A, hAM₆, hATower₆, fun C hCM₆ hClub₆ => ?_⟩
-    obtain ⟨C₂, hC₂M₂, hClub₂, hC₂Sub⟩ :=
-      ccc_club_contains_ground_club M₂ P₂ hCCC₂ hK hCM₆ hClub₆
-    obtain ⟨C₁, hC₁M₁, hClub₁, hC₁Sub⟩ :=
-      ccc_club_contains_ground_club M₁ Q hCCC_Q hH hC₂M₂ hClub₂
-    obtain ⟨C₀, hC₀M₀, hClub₀, hC₀Sub⟩ :=
-      ccc_club_contains_ground_club M₀ poset_c hCCC_c hGc hC₁M₁ hClub₁
-    have hC₀In : C₀ ∈ clubsIn M₀.carrier := mem_clubsIn.mpr ⟨hC₀M₀, hClub₀⟩
-    obtain ⟨XSeq, hXSeqM₂, hSep⟩ :=
-      nsvProdPoset_generic_separates M₁ hSub01 h1Eq01 hBM₀ hcM₁ hcSub hAM₁ hAEq hH hC₀In
-    have hC₀M₁ : C₀ ∈ M₁.carrier := hSub01 hC₀M₀
-    have hC₀M₆ : C₀ ∈ M₆.carrier := hSub16 hC₀M₁
-    have hPEq : nsvPosetP M₆.carrier A C₀ = nsvPosetP M₁.carrier A C₀ :=
-      nsvPosetP_eq_of_aleph1_eq hSub16 h1Eq16 hC₀M₁
-    have hCCC₀ : HasCCC M₆.carrier (nsvPoset M₆.carrier A C₀ hAM₆ hC₀M₆) :=
-      nsvIsSigmaCentredIn_implies_hasCCC
-        (nsvPoset_isSigmaCentredIn_of_separating_seq hAM₆ hC₀M₆ (hSub26 hXSeqM₂)
-          fun F₀ F₁ hF => hSep F₀ F₁ (hPEq ▸ hF))
-    exact nsvPoset_hasCCC_of_subset hAM₆ hC₀M₆ hCM₆
-      (fun x hx => hC₂Sub (hC₁Sub (hC₀Sub hx))) hCCC₀
-  exact ⟨M₆, hMA, hC2, hP1, hNotCH, hNotB1, hNotT1, hTC, hNotST, hNotClub, hNSV⟩
+    ∃ M : CTM.{u},
+      MartinAxiomAleph1In M.carrier ∧
+      ContinuumEqAleph2In M.carrier ∧
+      PowerAleph1EqContinuumIn M.carrier ∧
+      ¬ CHIn M.carrier ∧
+      ¬ BoundingNumberEqAleph1In M.carrier ∧
+      ¬ TowerNumberEqAleph1In M.carrier ∧
+      TowerNumberEqContinuumIn M.carrier ∧
+      ¬ ExistsBinarySouslinTreeIn M.carrier ∧
+      ¬ ClubGuessingStarIn M.carrier ∧
+      ExistsNSVTowerIn M.carrier := by
+  obtain ⟨M₀, hp, hA, -⟩ := exists_ctm_sigmaCentredNSVTower.{u}
+  obtain ⟨book, hb, hbf, hbh⟩ := exists_fsBookkeeping_of_pow1To2 hp
+  let P := fsIterPoset M₀.carrier book hb hbf (aleph2In M₀.carrier) (ZFSet.mem_insert _ _)
+  have hP : HasCCC M₀.carrier P := fsIter_hasCCC M₀ hb hbf _ _
+  obtain ⟨G, hG, -⟩ := exists_generic M₀ P P.one_mem_P
+  obtain ⟨hpω, hp1⟩ :=
+    ccc_aleph2_poset_pow1To2_of_pow1To2 M₀ P hP hasInjectionIn_fsDomain_aleph2 hp hG
+  have hMA := fsIter_satisfies_MA_aleph1 M₀ hb hbf hbh hG
+  have ht := martinAxiomAleph1In_implies_not_towerNumberEqAleph1In hMA
+  have hCH := hMA.sigmaCentred.not_chIn
+  have h2 := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
+    aleph1In_mem hCH
+  exact ⟨M₀.extend P hG, hMA, ⟨h2, hpω⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem)
+    aleph2In_mem (powersetIn_mem omega_mem) hp1 h2, hCH,
+    martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In hMA, ht,
+    towerNumberEqContinuumIn_of_not_aleph1_and_le_aleph2 ht hpω,
+    martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn hMA,
+    martinAxiomAleph1In_implies_not_clubGuessingStarIn hMA,
+    existsSigmaCentredNSVTowerIn_implies_existsNSVTowerIn (hA.extend M₀ P hP hG)⟩
 
 /-- ZFC does not prove the negation of `existsNSVTowerSentence`. -/
 theorem not_provable_zfc_not_existsNSVTower :

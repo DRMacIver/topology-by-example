@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Cohen.AlephOmega
 public import TopologyByExample.Forcing.Cohen.AlephTwo
 public import TopologyByExample.Forcing.Cohen.Tower
-public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.Preservation.PowerBounds
 import TopologyByExample.Forcing.Cardinals.SplittingTower
 import TopologyByExample.Forcing.Cardinals.UnderCH

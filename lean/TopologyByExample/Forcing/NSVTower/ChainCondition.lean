@@ -19,6 +19,7 @@ public import TopologyByExample.Forcing.NSVTower.Conditions
 public import TopologyByExample.Forcing.NSVTower.Product
 public import TopologyByExample.Forcing.NSVTower.Stabilise
 public import TopologyByExample.Forcing.Preservation.PowerBounds
+public import TopologyByExample.Forcing.Sentences.Blocks
 
 /-!
 # The product has the countable chain condition

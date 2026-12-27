@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.StemForcing.Preorder
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Iteration.FiniteSupport.CentredStages
 import TopologyByExample.Forcing.Iteration.FiniteSupport.FormulaBook
 import TopologyByExample.Forcing.MartinAxiom.CentredColours

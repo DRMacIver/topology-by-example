@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Ambient.PosetSets
 public import TopologyByExample.Forcing.Certificates.Basic
+public import TopologyByExample.Forcing.MartinAxiom.AlephOneModel
 public import TopologyByExample.Forcing.SmallPrecaliber.Martin
 public import TopologyByExample.Forcing.SmallPrecaliber.Souslin
 public import TopologyByExample.Theorems.CorsonCcc.Poset

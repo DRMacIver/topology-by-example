@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.AlephOneUnions
 public import TopologyByExample.Forcing.CoherentTree.Thin
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Preservation.ProductCCC
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Names.Pools

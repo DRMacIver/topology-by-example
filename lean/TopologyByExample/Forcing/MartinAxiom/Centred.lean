@@ -74,6 +74,23 @@ theorem isSigmaCentredIn_of_stems {C : ZFSet.{u}} (hC : C ∈ M) (hCc : IsCounta
     exact ⟨_, mem_ran.mpr ⟨s, pair_apply_mem (isFunction_of_isFunc hFf)
       ((dom_eq_of_isFunc hFf).symm ▸ hs)⟩, ((hFR s hs).2 p hp).mpr hsp⟩
 
+/-- A poset is `σ`-centred if each condition has a stem in a countable set `C` and two conditions
+with a common stem have a common extension with the same stem. -/
+theorem isSigmaCentredIn_of_directed_stems {C : ZFSet.{u}} (hC : C ∈ M) (hCc : IsCountableIn M C)
+    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R) (hcov : ∀ p ∈ Q.P, ∃ s ∈ C, R s p)
+    (h : ∀ s ∈ C, ∀ p ∈ Q.P, ∀ q ∈ Q.P, R s p → R s q →
+      ∃ r ∈ Q.P, R s r ∧ Q.Le r p ∧ Q.Le r q) : IsSigmaCentredIn M Q := by
+  refine isSigmaCentredIn_of_stems hC hCc hR hcov fun s hs F hF hFR ↦ ?_
+  obtain ⟨-, hFP, hFf⟩ := (mem_finSubsetsIn Q.P_mem).mp hF
+  rcases F.eq_empty_or_nonempty with rfl | ⟨p₀, hp₀⟩
+  · exact ⟨Q.one, Q.one_mem_P, fun p hp ↦ (ZFSet.notMem_empty _ hp).elim⟩
+  suffices ∃ r ∈ Q.P, R s r ∧ ∀ p ∈ {x | x ∈ F}, Q.Le r p from
+    this.imp fun _ hr ↦ ⟨hr.1, hr.2.2⟩
+  refine hFf.finite.induction_on_subset _ ⟨p₀, hFP hp₀, hFR p₀ hp₀, by simp⟩ ?_
+  rintro p S hp - - ⟨r, hr, hsr, hrS⟩
+  obtain ⟨q, hq, hsq, hqp, hqr⟩ := h s hs p (hFP hp) r hr (hFR p hp) hsr
+  exact ⟨q, hq, hsq, Set.forall_mem_insert.mpr ⟨hqp, fun x hx ↦ Q.le_trans hqr (hrS x hx)⟩⟩
+
 /-- A poset is `σ`-centred if and only if it has a map to `ω` whose fibres are centred. -/
 theorem isSigmaCentredIn_iff_exists_colouring : IsSigmaCentredIn M Q ↔
     ∃ f ∈ M, ZFSet.IsFunc Q.P ZFSet.omega f ∧ ∀ n ∈ ZFSet.omega, ∀ F ∈ finSubsetsIn M Q.P,

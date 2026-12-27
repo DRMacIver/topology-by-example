@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
 import TopologyByExample.Forcing.Extension.ProductComm
-import TopologyByExample.Forcing.NSVTower.CentredModel
-import TopologyByExample.Forcing.NSVTower.CentredSentence
 import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!

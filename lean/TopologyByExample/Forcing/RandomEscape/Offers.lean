@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Cardinals.AlephOne
+public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Poset.Basic
 import TopologyByExample.Forcing.CohenEscape.Meeting
 
 /-!

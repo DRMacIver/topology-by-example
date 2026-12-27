@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.Sentences.Cardinals
 public import TopologyByExample.Forcing.Sentences.Reals
 import TopologyByExample.Forcing.Cohen.AlephOmega
 import TopologyByExample.Forcing.Constructible.Consequences
-import TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.MartinAxiom.AlephOneModel
 import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
 
 /-!

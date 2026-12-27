@@ -62,8 +62,7 @@ private theorem countable_filter {A : ZFSet.{u} → Prop}
     intro z hz
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  have hc := (isSigmaCentredIn_of_countable (Q.lift hs)
-    (HasInjectionIn.in_larger_model hq hs)).isSigmaCentredIn
+  have hc := isSigmaCentredIn_of_isCountableIn (Q.lift hs) (HasInjectionIn.in_larger_model hq hs)
   obtain ⟨H, hH, hHW, hdir, hmeet⟩ := h R (hs hR) hRs
     (ht _ hc R π (hs hπ) hπf hπ0 hπs hr)
   have hπN := hs hπ

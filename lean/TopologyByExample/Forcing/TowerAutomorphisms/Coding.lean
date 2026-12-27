@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.FSRandom.Spec

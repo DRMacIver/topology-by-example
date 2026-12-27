@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Size
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Catalog
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.PowerBounds
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 
 /-!
