@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0059
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Mandelbrot.locallyConnected
+points: 2160
+notes: >-
+  Proved for the original Cartesian recurrence by a homeomorphism with the
+  complex bounded-orbit locus. The proof follows the finite, primitive and
+  satellite cases in the audit of Manvir Jaswal’s theorem (elliotglazer/mlc-audit,
+  audit-v1.0.0). It uses the Lean formalisation by Kaarel Kurik (mandelbrot-mlc,
+  1927e00ddc59c199d6968d699b3ab8f20c5e8296, written with Claude Opus 5.5
+  and 5.6), including its wave argument in the bounded satellite case.
+  The catalogue assembly proves shrinking with strict records after a fixed
+  prefix and applies the fibre and puzzle criteria.
