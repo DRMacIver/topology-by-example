@@ -9,8 +9,11 @@ model: GPT-6
 points: 0
 lean_declaration: TopologyByExample.OpenProblems.Resolved.StripSelections.op11742
 notes: >-
-  The strip ω₁ × [0,1] has subordinate partitions of unity for
-  point-finite open covers. The field in TBE-OP-2705 admits a global
-  constant map taking allowed values wherever zero is absent and has
-  no selection. This also answers the formulation with the stronger
-  cover condition missing from TBE-OP-3850.
+  The domain is the strip ω₁ × [0,1], on which every point-finite open cover
+  has a subordinate partition of unity. A lower semicontinuous closed convex
+  field takes the single value (1,0) on the bottom edge and closed linear
+  subspaces elsewhere. The constant (1,0) selects wherever zero is absent,
+  but there is no continuous selection. The same field answers TBE-OP-2705
+  and TBE-OP-3850, which Deklan Webster had already settled with a different
+  example. The points are waived because this corrected form of TBE-OP-3850
+  was added to the catalogue in the same batch.

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.OpenProblems.Resolved.BanachAdFamilies
+import TopologyByExample.Axioms.LeafBundle001
 import TopologyByExample.Theorems.BanachCK.PsiMartin
 
 /-!
@@ -66,5 +67,21 @@ public theorem isomorphic_of_ma (h : SetTheory.MartinsAxiom) :
   obtain ⟨f⟩ := homeo_compactification hf
   obtain ⟨i⟩ := nonempty_onePoint_equiv_of_ma (h _ hA) hd hd' heq
   exact isomorphic ⟨((compEquiv e).trans i).trans (compEquiv f).symm⟩
+
+/-- The affirmative answer to the square question in the form certified by a model of `MA(ℵ₁)`
+with continuum `ℵ₂`. -/
+public theorem square_of_maAleph1_continuumEqAleph2
+    (h : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1) ∧
+      Cardinal.continuum.{0} = Cardinal.aleph 2) :
+    KoszmiderMaSmallAdCfIsomorphicSquare :=
+  square_of_ma (Forcing.martinsAxiom_and_not_ch_of_maAleph1_continuumEqAleph2 h).1
+
+/-- The affirmative answer to the equal-size question in the form certified by a model of
+`MA(ℵ₁)` with continuum `ℵ₂`. -/
+public theorem isomorphic_of_maAleph1_continuumEqAleph2
+    (h : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1) ∧
+      Cardinal.continuum.{0} = Cardinal.aleph 2) :
+    KoszmiderMaSmallEqualCardAdIsomorphicCf :=
+  isomorphic_of_ma (Forcing.martinsAxiom_and_not_ch_of_maAleph1_continuumEqAleph2 h).1
 
 end TopologyByExample.OpenProblems.Solutions.SmallAdFamilies

@@ -13,7 +13,7 @@ public import TopologyByExample.Theorems.Banach.Unitary.Neighborhood
 # Unitary subgroup quotients of Polish groups
 
 Apply the closed subgroup theorem to the variable-space formulation.
-The equivalence already proved for the two questions passes to any
+Evgenii Pavlov's equivalence of the two questions passes to any
 prescribed infinite-dimensional separable complex Hilbert space.
 
 This file was written by Codex (OpenAI's AI model) working under the direction

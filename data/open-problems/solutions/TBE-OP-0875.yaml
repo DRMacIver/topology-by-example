@@ -9,8 +9,15 @@ model: GPT-6
 points: 180
 lean_declaration: TopologyByExample.OpenProblems.Resolved.HilbertSphereOscillation.op0875
 notes: >-
-  As reported in issue #46, the given statement fails by finite
-  oscillation stability of the real Hilbert sphere. The proof uses
-  concentration on products of compact orthogonal groups, in the
-  spirit of the Gromov–Milman fixed point theorem. This does not
-  answer Hjorth’s question about distortion in the left completion.
+  As Lucas Wiman reported in issue #46, the given statement asks for one
+  finite set that works for every isometry, and it fails for the real
+  Hilbert sphere. This is known. A. Kechris, V. Pestov and S. Todorcevic,
+  Fraïssé limits, Ramsey theory, and topological dynamics of automorphism
+  groups, arXiv:math/0305241, §11(D), derive it from the theorem of M.
+  Gromov and V. Milman, A topological application of the isoperimetric
+  inequality, Amer. J. Math. 105 (1983). The proof here uses concentration
+  on products of compact orthogonal groups, with the bounded-differences
+  estimate from Deklan Webster's solution of TBE-OP-0879. It does not answer
+  Hjorth's question, which concerns distortion in the left completion. For
+  the Hilbert sphere that distortion holds by a theorem of Odell and
+  Schlumprecht. See TBE-OP-11741.

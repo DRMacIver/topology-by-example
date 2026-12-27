@@ -9,7 +9,11 @@ model: GPT-6
 points: 60
 lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevSelections.op2089_iff_op3352
 notes: >-
-  On a metrizable C-space, split the open graph projection over
-  a lower semicontinuous map with perfect compact fibres and take
-  two disjoint compact sections. This proves the sufficient
-  direction. The converse is exactly TBE-OP-2089.
+  On a metrizable C-space, split the open graph projection over a lower
+  semicontinuous map with perfect compact fibres and take two disjoint
+  compact sections. This proves the sufficient direction. The converse is
+  exactly TBE-OP-2089. This direction is known. See V. Gutev and V. Valov,
+  Open maps having the Bula property, Fund. Math. 205 (2009), 91–104,
+  Corollary 4.4, for completely metrizable ranges. The proof uses the
+  splitting and compact section lemmas formalised by Evgenii Pavlov for
+  TBE-OP-2065, 2507 and 2508.

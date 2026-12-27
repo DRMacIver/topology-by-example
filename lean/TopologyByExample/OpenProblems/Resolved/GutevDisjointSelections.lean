@@ -17,6 +17,9 @@ its fibers has two disjoint open sections. Each can be shrunk
 to a compact upper semicontinuous section. Thus the converse
 alone is equivalent to the characterization.
 
+The splitting and compact section lemmas come from Evgenii Pavlov's formalisation of
+the work of Gutev and Valov.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/

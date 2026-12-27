@@ -12,4 +12,6 @@ notes: >-
   yield a countable family of obstructions. A well-founded tree construction
   with real supremum blocks and ℓ² sums produces a separable complete
   abelian group with stable norm which cannot embed. Its stable norm gives a
-  reflexive representation by weak compactness and interpolation.
+  reflexive representation by weak compactness and interpolation. The
+  permutation argument builds on Lucas Wiman's formalisation of the
+  Ferri–Galindo shuffle argument.

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-4949
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-26"
 contributor: David R. MacIver
 github: DRMacIver
@@ -8,11 +9,17 @@ model: GPT-6
 points: 180
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4949.disproved
 notes: >-
-  Complete the periodic real sequences in the fourth-power mean norm.
-  The result is separable and uniformly convex, hence reflexive. Splitting
-  residue classes and weighting the pieces gives the constant unit vector
-  e a dense orbit under the full linear isometry group. On the unit sphere
-  the function x ↦ ‖e + x‖ is bounded and right uniformly continuous.
-  A weakly null sequence of asymmetric mean-zero patterns and its negative
-  give two different constant values, so there is no continuous extension
-  to the weak closed unit ball.
+  Complete the periodic real sequences in the fourth-power mean norm. The
+  result is separable and uniformly convex, hence reflexive. Splitting
+  residue classes and weighting the pieces gives the constant unit vector e
+  a dense orbit under the full linear isometry group. On the unit sphere the
+  function x ↦ ‖e + x‖ is bounded and right uniformly continuous. A weakly
+  null sequence of asymmetric mean-zero patterns and its negative give two
+  different constant values, so there is no continuous extension to the weak
+  closed unit ball. The answer is not new. T. Ibarlucía and M.
+  Megrelishvili, Maximal equivariant compactification of the Urysohn spaces
+  and other metric structures, Adv. Math. (2021), arXiv:2001.07228, Theorem
+  4.12, show for 1 < p < ∞, p ≠ 2, that the weak unit ball is not the
+  maximal equivariant compactification of the sphere of L^p[0,1], which
+  answers Pestov's question. The proof here likewise uses the distance to a
+  fixed vector.

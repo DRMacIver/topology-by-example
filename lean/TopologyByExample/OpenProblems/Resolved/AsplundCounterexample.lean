@@ -17,6 +17,8 @@ space. Restriction gives the same conclusion for the closed subgroup c₀.
 The Ferri–Galindo obstruction rules out embeddings on reflexive spaces in
 both cases. The group c₀ is Polish, so it answers TBE-OP-1974 and TBE-OP-2745.
 
+The Ferri–Galindo obstruction was formalised by Lucas Wiman.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/

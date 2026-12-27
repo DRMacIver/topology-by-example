@@ -12,4 +12,5 @@ notes: >-
   continuous selection over the one-point compactification of a disjoint
   union of finite cubes. The domain is strongly countable-dimensional and
   has property C. A common estimate for the retractions gives uniform small
-  extensions. Each value is an absolute extensor for metric spaces.
+  extensions. Each value is an absolute extensor for metric spaces. The same
+  example answers TBE-OP-2088 and TBE-OP-2942.

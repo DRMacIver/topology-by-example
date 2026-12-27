@@ -9,6 +9,9 @@ points: 60
 lean_declaration: TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.op2745
 notes: >-
   The additive group of c₀ from TBE-OP-1974 is Polish as a closed subgroup
-  of the space of convergent real sequences. Its Asplund representation
-  and the obstruction to a reflexive one also satisfy the strong operator
-  topology formulation used here.
+  of the space of convergent real sequences. Its Asplund representation and
+  the obstruction to a reflexive one also satisfy the strong operator
+  topology formulation used here. The failure of reflexive representability
+  is Lucas Wiman's formalisation of the theorem of Ferri and Galindo
+  (TBE-OP-0164), and the construction uses his representation of positive
+  definite kernels.

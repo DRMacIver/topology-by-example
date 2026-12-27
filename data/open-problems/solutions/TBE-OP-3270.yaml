@@ -8,8 +8,9 @@ model: GPT-6
 points: 60
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op3270
 notes: >-
-  A Polish semidirect product with dense proper algebraic difference
-  span is Rosenthal-trivial and hence reflexively trivial. Its
-  underlying discrete group admits a nonzero real character, giving
-  a nontrivial orthogonal representation on the real plane. This
-  also settles the formulation TBE-OP-3893.
+  A Polish semidirect product with dense proper algebraic difference span is
+  Rosenthal-trivial and hence reflexively trivial. Its underlying discrete
+  group admits a nonzero real character, giving a nontrivial orthogonal
+  representation on the real plane. This also settles the formulation
+  TBE-OP-3893. The Boolean group in the notes to TBE-OP-1577 gives another
+  example.

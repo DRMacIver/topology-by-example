@@ -9,8 +9,15 @@ points: 60
 lean_declaration: TopologyByExample.OpenProblems.Resolved.HilbertCubeGroup.op1148
 notes: >-
   The Hilbert cube homeomorphism group is topologically simple, so a
-  nontrivial continuous action by linear isometries would be faithful.
-  The embedded generalized Heisenberg group of convergent sequences
-  then forces a topological embedding of the additive group of the
-  null sequences into a reflexive isometry group, contrary to the
-  obstruction used for TBE-OP-1974. This settles TBE-OP-1879 as well.
+  nontrivial continuous action by linear isometries would be faithful. The
+  embedded generalized Heisenberg group of convergent sequences then forces
+  a topological embedding of the additive group of the null sequences into a
+  reflexive isometry group, contrary to the obstruction used for
+  TBE-OP-1974. This settles TBE-OP-1879 as well. The conclusion follows
+  quickly from known results, though we found no source stating it.
+  Megrelishvili notes under the question that topological simplicity
+  suffices, and V. Uspenskij (arXiv:math/0004119) records that the group is
+  known to be simple. Simplicity was first formalised here by Deklan Webster
+  (TBE-OP-0837), and this proof uses a separate argument. The obstruction
+  for null sequences is the Ferri–Galindo theorem, formalised by Lucas
+  Wiman.

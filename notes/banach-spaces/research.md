@@ -44,7 +44,7 @@ of the Hilbert cube. Three gaps recurred in the applications.
 | Basic homogeneity | 2843 follows from Deklan Webster's proof of 2193 by comparing the two basis conventions. The power theorems also construct bases using Banach factors. |
 | [Unitary actions](parcels/unitary.md) | 0165 holds with a closed subgroup and a continuous section. The construction on generators proves 0675, 1445 and 2298. Changing scalars identifies 1446 with 0876. |
 | Other group representations | 0637 and 0836 are negative. 1148, 1974, 2404, 2745, 3270 and 4391 are positive. 1546, 1549, 1577, 1976, 2406 and 2407 have counterexamples. 2839 gives a precompactness test. |
-| Sphere actions | Finite oscillation stability refutes 0875 as stated. A periodic sequence construction refutes 4949. The [rotation argument](parcels/rotation.md) relates 4950 to the reflexive rotation problem. |
+| Sphere actions | Finite oscillation stability refutes 0875 as stated. A periodic sequence construction refutes 4949, recovering the case p = 4 of a theorem of Ibarlucía and Megrelishvili. The [rotation argument](parcels/rotation.md) relates 4950 to the reflexive rotation problem. |
 
 The equivalences already recorded for 0227, 1671, 1878, 1879, 2092,
 2621 and 3893 carry the corresponding conclusions. Existing awards on

@@ -11,4 +11,5 @@ notes: >-
   Apply the c₀ selection test for property C from TBE-OP-0945 with the
   convexity parameters in the order used by Repovš and Semenov. The
   implication holds for every paracompact Hausdorff space, so in particular
-  it holds for compact Hausdorff spaces.
+  it holds for compact Hausdorff spaces. This is an immediate consequence of
+  TBE-OP-0945.

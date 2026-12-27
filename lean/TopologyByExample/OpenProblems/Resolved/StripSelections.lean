@@ -23,6 +23,9 @@ then gives a closed convex field without a selection even though
 a single constant works everywhere zero fails. The domain is both
 collectionwise normal and PF-normal in the partition of unity sense.
 
+Deklan Webster gave the first counterexamples to TBE-OP-1837, 2250, 2705 and 3850 in
+`Resolved/Gutev.lean`.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/

@@ -15,6 +15,8 @@ The diagonal action on many copies of a finite-dimensional space converts
 pointwise tests on the large group into averaged squared distances.
 Concentration on powers of the compact orthogonal group then applies.
 
+The concentration estimate is from Deklan Webster's solution of TBE-OP-0879.
+
 This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
 -/

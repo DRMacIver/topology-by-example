@@ -1,6 +1,6 @@
 problem_id: TBE-OP-3417
 awards:
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-26"
     contributor: David R. MacIver
@@ -8,14 +8,17 @@ awards:
     agent: Codex
     model: GPT-6
     points: 30
-    lean_declaration: TopologyByExample.OpenProblems.Solutions.SmallAdFamilies.square_of_ch
-    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.SmallAdFamilies.square_of_maAleph1_continuumEqAleph2
+    forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
     notes: >-
-      Under CH the family is countable and its compactification has finite
-      Cantor–Bendixson rank. The space of continuous functions is isomorphic
-      to c₀ and hence to its square. This establishes the positive side of
-      the unconditional statement in the catalogue. The argument applies to
-      countable families and does not use the general result under Martin's axiom.
+      Published: Theorem 1.1(b) of F. Cabello Sánchez, J. M. F. Castillo, W.
+      Marciszewski, G. Plebanek and A. Salguero-Alarcón, Sailing over three
+      problems of Koszmider, J. Funct. Anal. 279 (2020), 108571, proves the
+      statement under Martin's axiom, which answers the question as printed.
+      The formal proof covers every size below the continuum, and the
+      certificate is a model of Martin's axiom in which the continuum is ℵ₂.
+      Under CH the family is countable and the space of continuous functions
+      is isomorphic to c₀.
   - resolution: consistent
     side: consistent_not
     date: "2026-12-26"

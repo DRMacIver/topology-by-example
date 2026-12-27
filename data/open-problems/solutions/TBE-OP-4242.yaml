@@ -12,4 +12,7 @@ notes: >-
   height t the allowed real values have absolute value at least t. Away from
   the bottom edge the union omits zero, so every point tested for equi-local
   connectivity has interval neighborhoods of one sign. A sign-changing
-  selection on the edge cannot extend over any positive strip.
+  selection on the edge cannot extend over any positive strip. The sets of
+  allowed values are those of Example 5.5 in V. Gutev, Selections and higher
+  separation axioms, which shows that the family is equi-LCⁿ but not
+  equi-LC⁰ in the line.

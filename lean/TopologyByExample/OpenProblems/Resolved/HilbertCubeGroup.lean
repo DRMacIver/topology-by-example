@@ -14,6 +14,9 @@ public import TopologyByExample.Theorems.Banach.Homeomorphisms.CubeSimple
 The product decomposition and commutator argument proves topological
 simplicity for precisely the compact-open topology of TBE-OP-0837.
 
+Deklan Webster gave the first proof here, in `Resolved/SimpleHomeo.lean`. This is an
+alternative argument.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/

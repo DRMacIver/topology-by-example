@@ -1,5 +1,6 @@
 problem_id: TBE-OP-2407
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-26"
 contributor: David R. MacIver
 github: DRMacIver
@@ -8,9 +9,13 @@ model: GPT-6
 points: 60
 lean_declaration: TopologyByExample.OpenProblems.Resolved.GridGroup.op2407
 notes: >-
-  Use the additive group of a separable reflexive space whose norm
-  is the supremum of the Euclidean norms along finite chains in the
-  product order on the natural number grid. The identity is a uniform
-  embedding. A permutation argument for commuting operators rules
-  out reflexive representability. This is a different counterexample
-  from the Tsirelson space example cited in the catalogue.
+  The answer is due to I. Ben Yaacov, A. Berenstein and S. Ferri, Reflexive
+  representability and stable metrics, Math. Z. (2011), arXiv:0901.1003,
+  Theorem 4.2, who show that Tsirelson's space is not reflexively
+  representable. The proof here uses a different space, the separable
+  reflexive space whose norm is the supremum of the Euclidean norms along
+  finite chains in the product order on the natural number grid. The
+  identity is a uniform embedding, and a permutation argument for commuting
+  operators rules out reflexive representability. The permutation argument
+  builds on Lucas Wiman's formalisation of the Ferri–Galindo shuffle
+  argument.
