@@ -30,3 +30,7 @@ Every connected subset of $B$ is [locally connected](results/hereditary.md),
 even when it is not closed.
 The parameters giving a connected Julia set which fails to be locally
 connected have [closure exactly $B$](results/julia-connectivity.md).
+Every neighbourhood contains [small circles](results/small-circles.md)
+and [a continuum of distinguishable loops](results/small-loops.md).
+A homotopy equivalence to any quadratic Julia set
+[must be a homeomorphism](results/julia-equivalences.md).

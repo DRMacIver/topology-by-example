@@ -104,6 +104,22 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Theorems.CurveGroups` detects semilocal simple connectivity by
   countability of rational first homology and applies to the Hawaiian
   earring as well as the parameter and dynamical planes.
+* [JordanContacts](TopologyByExample/Theorems/PlaneTopology/JordanContacts.lean)
+  and [NullInteriorComponents](TopologyByExample/Theorems/PlaneTopology/NullInteriorComponents.lean)
+  bound the intersection and diameter of interior components.
+  [SmallLoops](TopologyByExample/Spaces/Mandelbrot/SmallLoops.lean)
+  and [QuadraticSmallLoops](TopologyByExample/Theorems/ComplexDynamics/QuadraticSmallLoops.lean)
+  use the small components to construct a continuum of loops in each
+  neighbourhood, distinguishable by integer-valued characters.
+* [WildPoints](TopologyByExample/Theorems/WildPoints.lean) identifies the
+  failure of semilocal simple connectivity at a point of a locally path
+  connected curve. [FiniteOpenCircles](TopologyByExample/Theorems/FiniteOpenCircles.lean)
+  lifts small circles through maps with finite fibres, including at branch
+  points. [QuadraticHomotopy](TopologyByExample/Theorems/ComplexDynamics/QuadraticHomotopy.lean)
+  compares the homotopy types of Julia sets. See
+  [BoundaryHomotopy](TopologyByExample/Spaces/Mandelbrot/BoundaryHomotopy.lean)
+  for the parameter boundary and [QuadraticComparisons](TopologyByExample/Theorems/ComplexDynamics/QuadraticComparisons.lean)
+  for the Menger curve and Hawaiian earring.
 
 ### Partition topologies
 

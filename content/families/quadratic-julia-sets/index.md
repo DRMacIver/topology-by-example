@@ -95,3 +95,6 @@ Whenever $J_c$ is locally connected, the same holds for
 For a [Cremer cycle](../../spaces/quadratic-julia-cremer/index.md) the Julia set
 is connected and fails to be locally connected. In this case a countable
 union of paths [misses a dense set](results/paths.md).
+The points with arbitrarily small circles are [all of $J_c$ or none](results/small-circle-dichotomy.md).
+Among locally connected Julia sets [homotopy type](results/homotopy-types.md)
+distinguishes homeomorphism types except among dendrites.

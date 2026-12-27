@@ -31,3 +31,5 @@ $-1$ are the [main cardioid](results/cardioid.md) and a
 Topologically $U$ is a [countably infinite disjoint union of planes](results/planes.md).
 On each component boundary [return multipliers](results/multipliers.md)
 give a circle coordinate, and the [Cremer parameters](results/cremer.md) are residual.
+The component closures [meet at most once in pairs](results/contact.md).
+Only [finitely many](results/diameters.md) exceed any prescribed positive diameter.

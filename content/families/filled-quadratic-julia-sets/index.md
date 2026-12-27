@@ -82,3 +82,7 @@ It is a [closed disc precisely when $J_c$ is a circle](results/closed-disc.md).
 The [number of components of its interior](results/components.md) is zero, one or infinite.
 The [Cremer examples](../../spaces/filled-quadratic-julia-cremer/index.md)
 are connected and fail to be locally connected.
+When the interior is disconnected, every plane neighbourhood of a Julia
+point meets [infinitely many components](results/many-nearby.md).
+If $J_c$ is also locally connected, each such neighbourhood contains
+[the closures of infinitely many components](results/small-domains.md).
