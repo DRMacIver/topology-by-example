@@ -615,7 +615,8 @@ def main():
 
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True, help='output directory for all.csv and gaps.csv')
-    parser.add_argument('--recipes', type=Path, default=REPO_ROOT / 'notes/pair-completion/recipes.txt')
+    parser.add_argument('--recipes', type=Path,
+                        help='use this recipe file in place of the pair and property expansion lists')
     parser.add_argument('--triples-with', type=Path, metavar='FILE',
                         help='also audit unconditional triples touching the property IDs in FILE')
     args = parser.parse_args()
@@ -634,7 +635,12 @@ def main():
         def inspect_profiles(theory, keys, support, pairs):
             report(args.out, theory, support, pairs, content.properties, focus, progress=print)
 
-    answers = coverage(content, extra=args.recipes.read_text().splitlines(), progress=print,
+    lists = [args.recipes] if args.recipes else [
+        REPO_ROOT / 'notes/pair-completion/recipes.txt',
+        REPO_ROOT / 'notes/property-expansion/recipes.txt',
+    ]
+    extra = [name for path in lists for name in path.read_text().splitlines()]
+    answers = coverage(content, extra=extra, progress=print,
                        inspect_profiles=inspect_profiles)
     write_csv(args.out / 'all.csv', answers)
     write_csv(args.out / 'gaps.csv', answers, missing_only=True)
