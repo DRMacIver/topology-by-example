@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.Forcing.Preservation.CCC
+public import TopologyByExample.Forcing.Preservation.PropertyK
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.HechlerIteration.Ground

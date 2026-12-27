@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 import TopologyByExample.Forcing.FormulaMeta.Lib
 import TopologyByExample.Forcing.IndependentSplitting.Uniform
+public import TopologyByExample.Forcing.Satisfaction.Basic
 
 /-!
 # The product of Mathias forcing with an ultrafilter and Hechler forcing
