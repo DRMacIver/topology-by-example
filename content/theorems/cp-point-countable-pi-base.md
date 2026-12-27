@@ -9,8 +9,8 @@ references:
     locator: 'Problem 57, p. 31'
     note: 'Asks for a characterisation for arbitrary Tychonoff domains.'
   - source: tkachuk-point-countable-pi-bases
-    locator: 'Theorem 3.12, pp. 61–62'
-    note: 'Gives a criterion using concentration around finite diagonals when every finite power of the domain is Lindelöf.'
+    locator: 'Theorem 3.12, p. 61, and Problem 4.10, p. 68'
+    note: 'Gives a criterion using concentration around finite diagonals when every finite power of the domain is Lindelöf, and asks for one for arbitrary domains.'
 ---
 ## Statement
 

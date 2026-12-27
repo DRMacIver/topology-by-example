@@ -112644,8 +112644,8 @@
       ],
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 57, p. 31",
-      "axioms_or_forcing_note": "ZFC. Proven necessary when X^n is Lindelof for all n (Theorem 6.5).",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The condition is sufficient for every X (Theorem 6.2) and necessary when all finite powers of X are Lindelöf (Theorem 6.5), but not in general.",
+      "status_notes": "Refuted in ZFC; see the solution record. The Prüfer half-plane X with all boundary lines has a Gδ diagonal, so every set of tuples of distinct points concentrated around a finite diagonal is countable, while |X| = 𝔠 and C_p(X) has a point-countable π-base. The question is the second half of Problem 57; it also appears as Problem 4.10, p. 68, of Tkachuk, Fund. Math. 186 (2005). The first half asks for a characterisation for arbitrary X; the finite-set criterion proved with the solution gives one.",
       "rank": 3876,
       "id": "TBE-OP-3882"
     },

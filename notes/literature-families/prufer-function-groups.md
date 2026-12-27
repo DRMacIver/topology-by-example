@@ -15,8 +15,9 @@ negative answer to TBE-OP-3882. The three examples separate the
 countable, first uncountable and continuum cases. In the middle
 case the existence of the π-base is equivalent to CH.
 
-This uses the surface family of #1851 and the bibliography entry
-for Tkachuk’s 2005 paper in the study of ordinal function groups.
+This uses the surface family of #1851. The bibliography entry for
+Tkachuk’s 2005 paper is shared with the study of ordinal function
+groups (#1986).
 The surface-specific arguments are separate from the general
 function-space criterion.
 
