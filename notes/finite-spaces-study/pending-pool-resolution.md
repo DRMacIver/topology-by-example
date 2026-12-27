@@ -148,11 +148,12 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Triviality from rewriting | `FiniteT0ReductionPendingTrivial` replays normal-closure derivations for six historically pending recipe presentations. |
 | Second group homology | `Theorems.PresentationHomology` constructs the first two maps of a free resolution directly from a presentation. After taking coinvariants the exponent matrix has cokernel H₁ and its kernel surjects onto H₂. The resulting asphericity obstructions for finite T₀ spaces include the Betti bound over fields and the generator bound over ℤ, including torsion. |
 | Fox derivatives | `Theorems.PresentationAsphericity` proves stable finiteness of the integral group ring by an integer trace argument. Injectivity of the Fox boundary implies torsion-freeness. For a path-connected finite T₀ space of dimension at most two with the given fundamental group and Euler characteristic equal to that of the presentation, `Presents.aspherical` deduces asphericity by comparison with the universal cover. |
+| One-relator presentations | `Theorems.OneRelator` proves the Freiheitssatz, the order of a root, and injectivity of the Fox boundary for a nonpower relator. For a nontrivial relator the finite proper-power test decides torsion-freeness. It also decides asphericity for a connected finite T₀ space of dimension at most two with that group and the matching Euler characteristic. The exact word `BBAABabaa` and seven other single-word tests are checked. The example applies to any matching space, as the test supplies no poset code. |
 | Weight test | `FiniteT0ReductionWeightCurvature` proves the corner-weight Euler inequality and its uniform face and vertex degree form. The reduction of spherical diagrams and the passage from diagrammatic reducibility to asphericity remain to be checked. |
 | Automorphisms | `FiniteT0ReductionPendingAutomorphisms` checks noncommutation, nonrigidity and the fixed-point coordinates for four exact codes. A uniquely determined degree profile certifies positive fixed-point decisions. |
 | Torsion in amalgam presentations | `FiniteT0ReductionPendingAmalgamTorsion` checks a power derivation and a permutation action for each of six presentations. |
 
-The next proof work includes small-cancellation and one-relator asphericity, geometric
+The next proof work includes small-cancellation asphericity, geometric
 presentation changes, and the links from replay evidence to specific Lean declarations.
 Computationally resolved rows remain distinct from kernel-checked row certificates.
 
