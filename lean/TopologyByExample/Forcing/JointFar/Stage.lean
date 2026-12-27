@@ -31,8 +31,8 @@ The poset is a two-step iteration. The first step is the poset of infinite sets 
 modulo finite sets. The second step is the joint poset for the relations which have no free sequence
 yet, or the trivial poset if there are none.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex (OpenAI's
+AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -92,25 +92,18 @@ private theorem exists_second {N : CTM.{u}} (hCH : CHIn N.carrier) {U : Set ZFSe
         IsFreeSequenceOn _ (aleph1In K.carrier) (realsIn K.carrier) _ _ _ _ at h
       rwa [h1, hr] at h
     · exact hold hn hH
-  · have hX : ({∅} : ZFSet.{u}) ∈ K.carrier := singleton_mem (empty_mem _)
-    have hr₀ : trivialOrder ∈ K.carrier := singleton_mem (pair_mem (empty_mem _) (empty_mem _))
-    have ho := isOrderOn_trivialOrder (ZFSet.mem_singleton.mpr rfl : ∅ ∈ ({∅} : ZFSet.{u}))
-    exact ⟨orderPoset hX hr₀ ho, rfl, isPicIn_trivial rfl, totallyProper_trivial rfl,
+  · obtain ⟨Q, ho, hpic, ht⟩ := exists_trivial_pic K.carrier
+    exact ⟨Q, ho, hpic, ht,
       fun R hR hs hf hsp H hH ↦ hold (fun hn ↦ hne ⟨R, hfar hR hs hf hsp hn⟩) hH⟩
 
 /-- The formula for the second step. The variable `2` is a set of triples as in `HasFreeF`. -/
 private def SecondF (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
   PicF T (ρ 0) (ρ 1) ∧ TotF T (ρ 0) (ρ 1) ∧
-    ∀ x ∈ T, x ∈ ρ 2 → freePsi T (envCons (ρ 0) (envCons (ρ 1) fun _ ↦ x))
+    ∀ x ∈ T, x ∈ ρ 2 → ForcesFree T (ρ 0) (ρ 1) x
 
-private theorem pure_secondF : PureFormula SecondF.{u} := by
-  have hpsi : PureFormula (freePsi.{u}) :=
-    (modelFormula_forcedF.{u} (pure_hasFreeF.{u}).exists_formula.choose 0 1 2).choose_spec.1
-  refine .and (pure_picF 0 1) (.and (pure_totF 0 1) (pure_all (.imp
-    (PureDelta0.mem 0 3).toPureFormula ?_)))
-  refine (hpsi.reindex (fun | 0 => 1 | 1 => 2 | _ => 0)).of_iff fun T _ ρ _ ↦ ?_
-  refine Iff.of_eq (congrArg _ (funext fun i ↦ ?_))
-  rcases i with _ | _ | i <;> rfl
+private theorem pure_secondF : PureFormula SecondF.{u} :=
+  .and (pure_picF 0 1) (.and (pure_totF 0 1) (pure_all (.imp
+    (PureDelta0.mem 0 3).toPureFormula (pure_forcesFree 1 2 0))))
 
 private theorem empty_notMem_infs {V : Set ZFSet.{u}} [TransitiveModel V] : ∅ ∉ (infPoset V).P :=
   fun h ↦ let ⟨n, hn, _⟩ := (mem_infs.mp h).2.2 _ ZFSet.omega_zero
@@ -157,10 +150,8 @@ theorem exists_stagePoset (N : CTM.{u}) (hCH : CHIn N.carrier) :
       obtain rfl := ZFSet.mem_singleton.mp ho'
       obtain ⟨hR, hRf, hRs⟩ := ZFSet.mem_sep.mp hR
       obtain ⟨hRN, hRP⟩ := (mem_powersetIn hPP).mp hR
-      refine (freePsi_iff _ Q hQo hx).mpr fun H hH ↦ ?_
-      have hs := (subset_genericExtension _ hU.one_mem).trans (subset_genericExtension Q hH.one_mem)
-      exact (hasFreeF_iff (T := ((N.extend _ hU).extend Q hH).carrier) (hs h1) (hs hP)
-        (hs hRN)).mpr (hQ3 R hRN hRP hRf hRs H hH)
+      exact (forcesFree_iff hQo (subset_genericExtension _ hU.one_mem) hRN).mpr
+        (hQ3 R hRN hRP hRf hRs)
   have hD1 (G) (hG : IsGeneric I G) : IsPicIn (N.extend I hG).carrier (D.eval hG) :=
     (picF_iff _).mp (hD G hG).2.1
   have hD2 (G) (hG : IsGeneric I G) : TotallyProper (N.extend I hG).carrier (D.eval hG) :=
@@ -182,8 +173,6 @@ theorem exists_stagePoset (N : CTM.{u}) (hCH : CHIn N.carrier) :
   have h := (hD _ hG).2.2.2 _ hx (by
     change _ ∈ val _ (check I.one X)
     rwa [val_check hG.one_mem])
-  have hs := hsub.trans (subset_genericExtension _ hK.one_mem)
-  exact (hasFreeF_iff (T := ((N.extend I hG).extend _ hK).carrier) (hs h1) (hs hP) (hs hR)).mp
-    ((freePsi_iff _ _ (hD _ hG).1 hx).mp h _ hK)
+  exact (forcesFree_iff (hD _ hG).1 hsub hR).mp h _ hK
 
 end TopologyByExample.Forcing.FarRelationRows.Joint

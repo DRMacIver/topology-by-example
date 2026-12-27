@@ -344,6 +344,21 @@ def test_named_theorems_exist(tables):
 
 
 @pytest.mark.integration
+def test_joint_families(tables):
+    """The kernel gets the exact values and all extra principles in one existential claim."""
+    lean = Universe("lean", tables)
+    checks = {c["label"]: c for c in tool.joint_claims()}
+    free = {key: c for key, c in checks.items() if ".FarRelationRows." in key and "_joint (" in key}
+    assert len(free) == 26
+    assert len({tuple(lean.assignment(lean.realised[k]).values()) for k in free}) == 26
+    assert all(lean.realised[k]["FP"] and lean.realised[k]["O"] for k in free)
+    for key, check in free.items():
+        assert "hasJointIterands_splittingFar" in check["proof"]
+        assert "SplittingFarHasFreeSequenceIn N.carrier" in check["target"]
+        assert check["target"].count("∃") == 1
+
+
+@pytest.mark.integration
 def test_recorded_levels(tables):
     """The rules without a Lean proof exclude no further combination of the exact properties."""
     counts = [Universe(level, tables).count(names=None) for level in tool.LEVELS]
@@ -368,8 +383,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1216,
-        ("refuted", "checked"): 52,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1218,
+        ("refuted", "checked"): 50,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -395,12 +410,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15390, "ordinary": 12, "checked": 1546, "paper": 153,
+        "lean": 15459, "ordinary": 12, "checked": 1477, "paper": 153,
         "excluded": 3629, "undetermined": 2670,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
     assert sum(all(p.level for p in t.pairs) for t in gaps) == 939
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 416
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 425
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -454,8 +469,10 @@ def test_universe_functions(tables):
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
     assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 27, 3: 960}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
-    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7}
-    assert set(full) == {eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
+    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
+    assert {eq for eq in full if len(eq.inputs) <= 3} == {
+        eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
+    assert Equation("T", ("X", "Hu", "B", "Al"), "0-0-00101-1-1111") in full
     law = Equation("L", ("M", "O", "Hp"), "00000001")
     assert law in full
     assert [level for level, _, _ in search.evidence(law)] == ["lean"] * 8
@@ -476,7 +493,7 @@ def test_universe_functions(tables):
     assert together(law, guarded, third) == 12512
     assert search.compatible([law, guarded, third])
     groups = search.largest([eq for eq in full if eq.output != "BN"])
-    assert [len(g) for g in groups] == [8] * 3
+    assert [len(g) for g in groups] == [9]
     assert all(rival in g and law not in g for g in groups)
 
     # A certificate for arbitrary arity. Except for BN each bit can flip

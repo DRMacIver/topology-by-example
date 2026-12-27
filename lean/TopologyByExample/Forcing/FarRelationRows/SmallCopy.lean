@@ -56,6 +56,14 @@ theorem isPicIn_trivial (he : r = trivialOrder) : IsPicIn N (orderPoset hX hr h)
   rw [eq_empty_of_trivial he p hp]
   exact empty_mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In omega_mem_aleph1In
 
+/-- A default iterand for stages where no action is required. -/
+theorem exists_trivial_pic (N : Set ZFSet.{u}) [TransitiveModel N] :
+    ∃ Q : ForcingPoset N, Q.one = ∅ ∧ IsPicIn N Q ∧ TotallyProper N Q := by
+  have hX : ({∅} : ZFSet.{u}) ∈ N := singleton_mem (empty_mem _)
+  have hr : trivialOrder ∈ N := singleton_mem (pair_mem (empty_mem _) (empty_mem _))
+  have ho := isOrderOn_trivialOrder (ZFSet.mem_singleton.mpr rfl : ∅ ∈ ({∅} : ZFSet.{u}))
+  exact ⟨orderPoset hX hr ho, rfl, isPicIn_trivial rfl, totallyProper_trivial rfl⟩
+
 end Trivial
 
 /-! ### Small conditions -/

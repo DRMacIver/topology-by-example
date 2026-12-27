@@ -24,7 +24,8 @@ confirmed, and ``paper`` the other drafts. This is the default, except for ``tab
 The thirteen *exact* properties are those equivalent to a statement about cardinals or trees. Each
 realised combination of them names its theorem in ``universe-combinations.yaml``;
 ``python -m topology_by_example.catalogue universe-profiles`` has the kernel confirm that the
-theorem realises that combination.
+theorem realises that combination. The ``universe-joint`` section checks the full profile
+and the further principles of each parametrised family against one existential theorem.
 """
 
 from __future__ import annotations
@@ -100,6 +101,7 @@ class Tables:
     recorded: list[dict] = field(default_factory=list)
     variants: list[dict] = field(default_factory=list)
     joint: list[dict] = field(default_factory=list)
+    predicates: dict[str, str] = field(default_factory=dict)
     translations: list[dict] = field(default_factory=list)
     open: list[dict] = field(default_factory=list)
     #: ledger entries not yet put in a class
@@ -120,6 +122,19 @@ class Tables:
         """In every cell CH and MA(aleph_1) fail and t = aleph_1."""
         base = {"BN": False, "Co": False, "C": False, "O": not souslin}
         return base | self.combinations["cells"][cell] | self.combinations["rows"][row]
+
+
+def joint_instances(families: Iterable[dict], combinations: Mapping[str, Any]) -> Iterator[dict]:
+    """Apply each family at its listed cells and switches, keeping the theorem arguments."""
+    profiles = {(m["cell"], m["row"], m["souslin"]): m["lean"].split(".")[-1]
+                for m in combinations["realised"]}
+    for family in families:
+        for case in family["cases"]:
+            for row, tree in product(family["rows"], family["trees"]):
+                profile = profiles[case["cell"], row, tree]
+                args = {"power": str(row == "power").lower(), "tree": str(tree).lower()}
+                yield dict(theorem=case["theorem"], profile=profile, also=case["also"],
+                           args=[args.get(arg, arg) for arg in family["args"]])
 
 
 def load_tables() -> Tables:
@@ -143,16 +158,18 @@ def load_tables() -> Tables:
             items += found.get(part) or []
     # A manuscript may describe a principle again under the same code. The first entry stands.
     lists["principles"] = list({item["code"]: item for item in reversed(lists["principles"])}.values())[::-1]
+    combinations = read("universe-combinations.yaml")
     return Tables(
         classes=properties["classes"],
         unclassified=properties["unclassified"],
         theorems=proved["rules"],
-        joint=proved["joint"],
+        joint=proved["joint"] + list(joint_instances(proved["families"], combinations)),
+        predicates=proved["predicates"],
         translations=proved["translations"],
         aliases=extra["aliases"],
         bundles=extra["bundles"],
         open=extra["open"],
-        combinations=read("universe-combinations.yaml"),
+        combinations=combinations,
         library={model.number: model.values for model in FORCING_MODELS},
         **lists,
     )
@@ -514,18 +531,39 @@ def coverage(tables: Tables) -> list[str]:
     return result
 
 
-def profile_claims(_content: Any = None) -> Iterator[dict]:
-    """For :mod:`.catalogue`: each theorem named in ``universe-combinations.yaml`` realises its combination."""
-    from .catalogue import claim
-
-    lean = Universe("lean")
+def lean_profiles(lean: Universe) -> Iterator[tuple[str, str]]:
+    """The theorem name and its complete Boolean record, in structure field order."""
     fields = {item["code"]: item["field"] for item in lean.tables.classes if item["tier"] == "exact"}
     for item, values in lean.tables.realised():
         if "lean" in item:
             profile = ", ".join(f"{fields[name]} := {str(value).lower()}"
                                 for name, value in lean.assignment(values).items())
-            yield claim(item["lean"], [], f"TopologyByExample.Forcing.UniverseProfile.Realised {{ {profile} }}",
-                        item["lean"])
+            yield item["lean"], f"{{ {profile} }}"
+
+
+def profile_claims(_content: Any = None) -> Iterator[dict]:
+    """For :mod:`.catalogue`: each theorem named in ``universe-combinations.yaml`` realises its combination."""
+    from .catalogue import claim
+
+    for name, profile in lean_profiles(Universe("lean")):
+        yield claim(name, [], f"TopologyByExample.Forcing.UniverseProfile.Realised {profile}", name)
+
+
+def joint_claims(_content: Any = None) -> Iterator[dict]:
+    """Check the named joint instances with their extra conclusions in the *same* CTM."""
+    from .catalogue import claim
+
+    root = "TopologyByExample.Forcing"
+    lean = Universe("lean")
+    records = {name.split(".")[-1]: record for name, record in lean_profiles(lean)}
+    for item in lean.tables.joint:
+        if "args" not in item:
+            continue
+        name, profile = item["theorem"], item["profile"]
+        target = (f"∃ N : {root}.CTM.{{u}}, {root}.UniverseProfile.Holds {records[profile]} N.carrier")
+        for code, sign in lean.literals(item["also"]):
+            target += f" ∧ {'' if sign else '¬ '}{root}.{lean.tables.predicates[code]} N.carrier"
+        yield claim(f"{name} ({profile})", [], target, " ".join([name, *item["args"]]))
 
 
 # --- signed implications between the properties -----------------------------------------------

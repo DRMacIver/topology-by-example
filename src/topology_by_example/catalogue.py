@@ -780,6 +780,7 @@ def main():
         "finite-t0": finite_t0_claims,
         "compact-inputs": compact_profiles.claims,
         "universe-profiles": universes.profile_claims,
+        "universe-joint": universes.joint_claims,
         "crosswalk": crosswalk,
     }
     parser.add_argument("sections", nargs="*")

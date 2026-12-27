@@ -1412,6 +1412,7 @@ public import TopologyByExample.Forcing.CreatureTower.Step
 public import TopologyByExample.Forcing.Definability.Basic
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Definability.ChoiceTables
+public import TopologyByExample.Forcing.Definability.ClassChoice
 public import TopologyByExample.Forcing.Definability.Formulas
 public import TopologyByExample.Forcing.Definability.InductiveClosure
 public import TopologyByExample.Forcing.Definability.Omega
@@ -1942,6 +1943,7 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.Stage
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Unbounded
 public import TopologyByExample.Forcing.Iteration.Iterand.Basic
+public import TopologyByExample.Forcing.Iteration.Iterand.Choice
 public import TopologyByExample.Forcing.Iteration.Iterand.Bounded
 public import TopologyByExample.Forcing.Iteration.Iterand.Described
 public import TopologyByExample.Forcing.Iteration.Iterand.Formula
@@ -1977,6 +1979,7 @@ public import TopologyByExample.Forcing.Iteration.ValuationGraph
 public import TopologyByExample.Forcing.JointFar.Dense
 public import TopologyByExample.Forcing.JointFar.FreeSequence
 public import TopologyByExample.Forcing.JointFar.Fusion
+public import TopologyByExample.Forcing.JointFar.Iteration
 public import TopologyByExample.Forcing.JointFar.Join
 public import TopologyByExample.Forcing.JointFar.JoinFree
 public import TopologyByExample.Forcing.JointFar.Params
