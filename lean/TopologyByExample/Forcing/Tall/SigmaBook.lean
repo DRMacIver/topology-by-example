@@ -24,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Tall
 
-open TransitiveModel Frame
+open TransitiveModel FSFrame
 
 /-- The proposed order is used if it passes the test, and otherwise all conditions
 are equivalent. -/
@@ -47,7 +47,7 @@ private theorem Chooses.sigma {N : Set ZFSet.{u}} [TransitiveModel N] {Q : Forci
   exact ⟨subset_rfl, fun F _ hs _ ↦ ⟨Q.one, Q.one_mem_P,
     fun x hx ↦ ht _ Q.one_mem_P x (hs hx)⟩⟩
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
 private theorem centred_stage (T : ForcingPoset M.carrier) {α : ZFSet.{u}} (hα : α ∈ I.L)
@@ -58,13 +58,13 @@ private theorem centred_stage (T : ForcingPoset M.carrier) {α : ZFSet.{u}} (hα
   I.stageCCC_of_sigmaCentred hb hbf T hα fun _ K hK ↦ Chooses.sigma (h K hK)
 
 /-- A σ-centred iteration realising all the acceptable proposals. -/
-structure SigmaBook (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+structure SigmaBook (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) (raw : ZFSet.{u}) : Prop extends
     Policy I hb hbf raw (fun N ↦ Centred N ZFSet.omega I.W) where
   stages : ∀ (T : ForcingPoset M.carrier) (α : ZFSet.{u}) (hα : α ∈ I.L), I.StageCCC hb hbf T hα
 
 /-- The iteration can be built for any list of proposals. -/
-theorem exists_sigmaBook (I : Frame M.carrier) [I.AllPreorders] (hr : raw ∈ M.carrier)
+theorem exists_sigmaBook (I : FSFrame M.carrier) [I.AllPreorders] (hr : raw ∈ M.carrier)
     (hrf : ZFSet.IsFunc I.L I.names raw) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
       SigmaBook I hb hbf raw := by

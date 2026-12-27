@@ -15,15 +15,15 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 /-!
 # Reals added by the stages of a finite support iteration
 
-* `Frame.cccPreorders_exists_name_of_mem`: a relation of the ground model has a name which has this
-  value at all stages.
-* `Frame.hasInjectionIn_powersetIn`: if the relation `R` of the ground model is used at the stages
+* `FSFrame.cccPreorders_exists_name_of_mem`: a relation of the ground model has a name which has
+  this value at all stages.
+* `FSFrame.hasInjectionIn_powersetIn`: if the relation `R` of the ground model is used at the stages
   in `S`, and each element has incompatible extensions in a set `T`, then the final model has an
   injection of `S` into the power set of `T`.
 * `exists_enumeration_binSeqs`: the finite binary sequences are enumerated by countable ordinals.
-* `Frame.cccPreorders_exists_cohenName`: there is a name for the poset of finite binary sequences.
-* `Frame.cccPreorders_hasInjectionIn_powersetIn_omega`: the reals added at the stages which use this
-  name are distinct.
+* `FSFrame.cccPreorders_exists_cohenName`: there is a name for the poset of finite binary sequences.
+* `FSFrame.cccPreorders_hasInjectionIn_powersetIn_omega`: the reals added at the stages which use
+  this name are distinct.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -73,11 +73,11 @@ theorem exists_enumeration_binSeqs {M : Set ZFSet.{u}} [TransitiveModel M] :
       rw [h, ← Nat.succ.inj hij, apply_eq_of_mem hdi hns]
     · exact (h n hn rfl).elim
 
-namespace Frame
+namespace FSFrame
 
 section Reals
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book α β δ : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book α β δ : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- Suppose that the relation `R` of the ground model is the order at the stages in `S`, and that
@@ -164,7 +164,7 @@ theorem cccPreorders_exists_name_of_mem {R : ZFSet.{u}} (hR : R ∈ M.carrier)
       (K : Set ZFSet.{u}), IsGeneric ((cccPreorders hLM ho).poset book hb hbf α hα) K →
         (cccPreorders hLM ho).eval F (genericSet ((cccPreorders hLM ho).poset book hb hbf α hα) K) =
           R := by
-  let I : Frame M.carrier := cccPreorders hLM ho
+  let I : FSFrame M.carrier := cccPreorders hLM ho
   have hw : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hww := prod_mem hw hw
   have hP := I.conds_mem hLM
@@ -293,6 +293,6 @@ theorem cccPreorders_hasInjectionIn_powersetIn_omega {dec F S : ZFSet.{u}}
 
 end Names
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

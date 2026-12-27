@@ -60,32 +60,13 @@ theorem exists_pair_tower : ∃ K M : CTM.{u}, K.carrier ⊆ M.carrier ∧ CHIn 
         ∀ (N : Set ZFSet.{u}) [TransitiveModel N], M.carrier ⊆ N →
           aleph1In N = aleph1In M.carrier → IsBinarySouslinTreeIn N W → SouslinPairIn N := by
   obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := exists_sigmaCentred_book_of_gch (M := M.carrier) hGCH
-  let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
+  obtain ⟨P, hccc, hP⟩ := exists_forces_sigmaCentred M hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  let N := (M.extend P hG).carrier
-  have hMA : b3MAaleph1SigmaCentred N :=
-    b3_fsIter_satisfies_MA_aleph1_sigmaCentred M hb hbf hHit hG
-  have hB : ¬ BoundingNumberEqAleph1In N :=
-    b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
-  have hCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  have hSCN := b3_ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA ⟨h2, h0⟩
-  have hs : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
+  obtain ⟨hT, hc, hp, hMA, hCH, -, -⟩ := hP G hG
+  have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
   have h1N := ccc_aleph1In_eq M P hccc hG
   exact ⟨M, M.extend P hG, hs, gchIn_implies_chIn hGCH, h1N,
-    towerNumberEqContinuumIn_of_martin hSCN, hCH, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2, W, hs hW, fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
-      (fun β hβ hGood Gβ hGβ ↦ (b3_fsIter_isSigmaCentred_iff M hb hbf
-        (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hGood.1).mp
-        (hSC β hβ hGood) Gβ hGβ) hκ hG hW hWT,
+    towerNumberEqContinuumIn_of_martin hMA, hCH, hc, hp, W, hs hW, hT W hW hWT,
     fun K _ hK h1 hT ↦ hN K (hs.trans hK) (h1.trans h1N) hT⟩
 
 /-- A model `N` with an escaping sequence given by `d`, which keeps the cardinals of a model `M` of

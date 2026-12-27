@@ -19,7 +19,7 @@ import TopologyByExample.Forcing.Iteration.Listing
 /-!
 # Finite support iterations of length `ω₂` of ccc preorders on `ω₁`
 
-This is the case of the frame `Frame.cccPreorders` in which the length is `ω₂`. Every iterand is a
+This is the case of the frame `FSFrame.cccPreorders` in which the length is `ω₂`. Every iterand is a
 preorder on `ω₁` with largest element `∅` and with the countable chain condition, given by a name
 for a relation on `ω₁`. At a stage whose name does not have this property the iteration does
 nothing.
@@ -115,13 +115,20 @@ theorem hasInjectionIn_fsDomain_aleph2 : HasInjectionIn M (fsDomain M (aleph2In 
     (omega_subset_alephNatIn 2) (hasInjectionIn_refl aleph2In_mem)
     (hasInjectionIn_of_subset aleph1In_mem aleph1In_subset_aleph2In)
 
+/-- There are at most `ℵ₁` conditions with support in a given `α < ω₂`. -/
+theorem b3_hasInjectionIn_fsDomain_aleph1 {α : ZFSet.{u}} (hα : α ∈ aleph2In M) :
+    HasInjectionIn M (fsDomain M α) (aleph1In M) :=
+  hasInjectionIn_finPartialFunsIn (TransitiveModel.trans aleph2In_mem hα) aleph1In_mem aleph1In_mem
+    isCardinalIn_aleph1In omega_subset_aleph1In
+    (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hα) (hasInjectionIn_refl aleph1In_mem)
+
 /-- If there are at most `ℵ₂` functions from `ω₁` to `ω₂`, then a set of size at most `ℵ₂` has at
 most `ℵ₂` countable subsets. -/
 theorem hasInjectionIn_cntSubsets_aleph2
     (h : HasInjectionIn M (TransitiveModel.funsIn M (aleph1In M) (aleph2In M)) (aleph2In M))
     {P : ZFSet.{u}} (hPM : P ∈ M) (hPInj : HasInjectionIn M P (aleph2In M)) :
     HasInjectionIn M (cntSubsetsIn M P) (aleph2In M) :=
-  hasInjectionIn_cntSubsetsIn aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
+  hasInjectionIn_cntSubsetsIn aleph2In_mem (omega_subset_alephNatIn 2)
     (hasInjectionIn_trans (TransitiveModel.funsIn_mem TransitiveModel.omega_mem aleph2In_mem)
       (TransitiveModel.funsIn_mem aleph1In_mem aleph2In_mem) aleph2In_mem
       (hasInjectionIn_funsIn_of_domain_inj TransitiveModel.omega_mem aleph1In_mem aleph2In_mem
@@ -139,7 +146,7 @@ theorem hasInjectionIn_cntSubsets_aleph2_of_gch (hGCH : GCHIn M) {P p₀ : ZFSet
 theorem hasInjectionIn_fsNicePreorders_aleph2
     (h : HasInjectionIn M (TransitiveModel.funsIn M (aleph1In M) (aleph2In M)) (aleph2In M)) :
     HasInjectionIn M (fsNicePreorders M) (aleph2In M) :=
-  Frame.cccPreorders_hasInjectionIn_names aleph2In_mem isOrdinal_aleph2In isCardinalIn_aleph2In
+  FSFrame.cccPreorders_hasInjectionIn_names aleph2In_mem isOrdinal_aleph2In isCardinalIn_aleph2In
     aleph1In_subset_aleph2In h
 
 /-- Under `GCHIn M`, `fsNicePreorders M` injects into `ω₂^M`. -/
@@ -150,7 +157,7 @@ theorem hasInjectionIn_fsNicePreorders_aleph2_of_gch (hGCH : GCHIn M) :
 /-- The name with the empty values is a nice name. -/
 theorem FSBook.empty_nice : ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) {∅} ∈
     fsNicePreorders M :=
-  (Frame.cccPreorders aleph2In_mem isOrdinal_aleph2In).emptyName_mem
+  (FSFrame.cccPreorders aleph2In_mem isOrdinal_aleph2In).emptyName_mem
 
 /-- If `M` has at most `ℵ₂` nice preorders, then there is a bookkeeping function
 `book : ω₂^M → fsNicePreorders M` in `M` hitting every `F ∈ fsNicePreorders M` at arbitrarily large
@@ -200,7 +207,7 @@ def FSStageGood (M : Set ZFSet.{u}) [TransitiveModel M] (α leα F : ZFSet.{u}) 
 
 /-- The iterations with finite supports of length `ω₂` in which the iterands are ccc preorders on
 `ω₁`. -/
-def fsFrame (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M :=
+def fsFrame (M : Set ZFSet.{u}) [TransitiveModel M] : FSFrame M :=
   .cccPreorders aleph2In_mem isOrdinal_aleph2In
 
 /-- Raw `PureDelta0` form of `FSNameMem` using `dom` membership for `Pα = { p ∈ P₂ | dom p ⊆ α }`:
@@ -471,90 +478,6 @@ def fsIterStep (M : Set ZFSet.{u}) [TransitiveModel M] (book α r : ZFSet.{u}) :
 def fsIterLe (M : Set ZFSet.{u}) [TransitiveModel M] (book α : ZFSet.{u}) : ZFSet.{u} :=
   wfRec (fsIterStep M book) α
 
-/-- Raw `PureDelta0` predicate for `fsIterStep` over `P₂ × P₂` with env
-`0=pr, 1=α, 2=r, 3=ω₁, 4=P₂, 5=CntFuns, 6=book, 7=∅`. -/
-theorem pureDelta0_fsIterStep :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∃ p q, ρ 0 = ZFSet.pair p q ∧ dom p ⊆ ρ 1 ∧ dom q ⊆ ρ 1 ∧
-        (∀ β ∈ dom q, β ∈ dom p) ∧
-        ∀ β ∈ dom q, ∀ leβ ∈ ran (ρ 2), ZFSet.pair β leβ ∈ ρ 2 →
-          ∀ Fβ ∈ ran (ρ 6), ZFSet.pair β Fβ ∈ ρ 6 →
-            ∀ p' ∈ ρ 4,
-              ((∀ z ∈ p', z ∈ p ∧ ∃ γ ∈ β, ∃ ξ ∈ ρ 3, z = ZFSet.pair γ ξ) ∧
-               (∀ z ∈ p, (∃ γ ∈ β, ∃ ξ ∈ ρ 3, z = ZFSet.pair γ ξ) → z ∈ p')) →
-              (((∀ ξ ∈ ρ 3, ∀ q₀ ∈ ρ 4, dom q₀ ⊆ β → ZFSet.pair q₀ (ρ 7) ∈ leβ →
-                  ∃ r₀ ∈ ρ 4, dom r₀ ⊆ β ∧ ZFSet.pair r₀ q₀ ∈ leβ ∧
-                    ∃ S ∈ ran Fβ, ZFSet.pair (ZFSet.pair ξ ξ) S ∈ Fβ ∧
-                      ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r₀ t ∈ leβ) ∧
-                (∀ ξ ∈ ρ 3, ∀ q₀ ∈ ρ 4, dom q₀ ⊆ β → ZFSet.pair q₀ (ρ 7) ∈ leβ →
-                  ∃ r₀ ∈ ρ 4, dom r₀ ⊆ β ∧ ZFSet.pair r₀ q₀ ∈ leβ ∧
-                    ∃ S ∈ ran Fβ, ZFSet.pair (ZFSet.pair ξ (ρ 7)) S ∈ Fβ ∧
-                      ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r₀ t ∈ leβ) ∧
-                (∀ p₀ ∈ ρ 4, dom p₀ ⊆ β → ∀ ξ ∈ ρ 3, ∀ η ∈ ρ 3, ∀ ζ ∈ ρ 3,
-                  (∀ q₀ ∈ ρ 4, dom q₀ ⊆ β → ZFSet.pair q₀ p₀ ∈ leβ →
-                    ∃ r₀ ∈ ρ 4, dom r₀ ⊆ β ∧ ZFSet.pair r₀ q₀ ∈ leβ ∧
-                      ∃ S ∈ ran Fβ, ZFSet.pair (ZFSet.pair ξ η) S ∈ Fβ ∧
-                        ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r₀ t ∈ leβ) →
-                  (∀ q₀ ∈ ρ 4, dom q₀ ⊆ β → ZFSet.pair q₀ p₀ ∈ leβ →
-                    ∃ r₀ ∈ ρ 4, dom r₀ ⊆ β ∧ ZFSet.pair r₀ q₀ ∈ leβ ∧
-                      ∃ S ∈ ran Fβ, ZFSet.pair (ZFSet.pair η ζ) S ∈ Fβ ∧
-                        ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r₀ t ∈ leβ) →
-                  (∀ q₀ ∈ ρ 4, dom q₀ ⊆ β → ZFSet.pair q₀ p₀ ∈ leβ →
-                    ∃ r₀ ∈ ρ 4, dom r₀ ⊆ β ∧ ZFSet.pair r₀ q₀ ∈ leβ ∧
-                      ∃ S ∈ ran Fβ, ZFSet.pair (ZFSet.pair ξ ζ) S ∈ Fβ ∧
-                        ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r₀ t ∈ leβ))) ∧
-               (∀ g ∈ ρ 5, ∀ p₀ ∈ ρ 4, dom p₀ ⊆ β →
-                 ¬ ((∀ γ ∈ ρ 3, ∀ q₀ ∈ ρ 4, dom q₀ ⊆ β → ZFSet.pair q₀ p₀ ∈ leβ →
-                       ∃ r₀ ∈ ρ 4, dom r₀ ⊆ β ∧ ZFSet.pair r₀ q₀ ∈ leβ ∧
-                         ∃ ξ ∈ ρ 3, γ ∈ ξ ∧
-                           ∀ q' ∈ ρ 4, dom q' ⊆ β → ZFSet.pair q' r₀ ∈ leβ →
-                             ∃ r' ∈ ρ 4, dom r' ⊆ β ∧ ZFSet.pair r' q' ∈ leβ ∧
-                               ∃ S ∈ ran g, ZFSet.pair ξ S ∈ g ∧
-                                 ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r' t ∈ leβ) ∧
-                    (∀ ξ ∈ ρ 3, ∀ η ∈ ρ 3, ξ ≠ η →
-                       ∀ q₀ ∈ ρ 4, dom q₀ ⊆ β → ZFSet.pair q₀ p₀ ∈ leβ →
-                         (∀ q' ∈ ρ 4, dom q' ⊆ β → ZFSet.pair q' q₀ ∈ leβ →
-                           ∃ r' ∈ ρ 4, dom r' ⊆ β ∧ ZFSet.pair r' q' ∈ leβ ∧
-                             ∃ S ∈ ran g, ZFSet.pair ξ S ∈ g ∧
-                               ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r' t ∈ leβ) →
-                         (∀ q' ∈ ρ 4, dom q' ⊆ β → ZFSet.pair q' q₀ ∈ leβ →
-                           ∃ r' ∈ ρ 4, dom r' ⊆ β ∧ ZFSet.pair r' q' ∈ leβ ∧
-                             ∃ S ∈ ran g, ZFSet.pair η S ∈ g ∧
-                               ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r' t ∈ leβ) →
-                         ∀ r₀ ∈ ρ 4, dom r₀ ⊆ β → ZFSet.pair r₀ q₀ ∈ leβ → ∀ ζ ∈ ρ 3,
-                           ¬ ((∀ q' ∈ ρ 4, dom q' ⊆ β → ZFSet.pair q' r₀ ∈ leβ →
-                                 ∃ r' ∈ ρ 4, dom r' ⊆ β ∧ ZFSet.pair r' q' ∈ leβ ∧
-                                   ∃ S ∈ ran Fβ, ZFSet.pair (ZFSet.pair ζ ξ) S ∈ Fβ ∧
-                                     ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r' t ∈ leβ) ∧
-                              (∀ q' ∈ ρ 4, dom q' ⊆ β → ZFSet.pair q' r₀ ∈ leβ →
-                                 ∃ r' ∈ ρ 4, dom r' ⊆ β ∧ ZFSet.pair r' q' ∈ leβ ∧
-                                   ∃ S ∈ ran Fβ, ZFSet.pair (ZFSet.pair ζ η) S ∈ Fβ ∧
-                                     ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r' t ∈ leβ)))))) →
-              ∀ ξp ∈ ρ 3, ZFSet.pair β ξp ∈ p → ∀ ξq ∈ ρ 3, ZFSet.pair β ξq ∈ q →
-                ∀ q₀ ∈ ρ 4, dom q₀ ⊆ β → ZFSet.pair q₀ p' ∈ leβ →
-                  ∃ r₀ ∈ ρ 4, dom r₀ ⊆ β ∧ ZFSet.pair r₀ q₀ ∈ leβ ∧
-                    ∃ S ∈ ran Fβ, ZFSet.pair (ZFSet.pair ξp ξq) S ∈ Fβ ∧
-                      ∃ t ∈ S, t ∈ ρ 4 ∧ dom t ⊆ β ∧ ZFSet.pair r₀ t ∈ leβ) := by
-  have hDomSub (a b : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ a) ⊆ ρ b) :=
-    PureDelta0.ball_dom a (PureDelta0.mem 0 (b + 1))
-  let shGood' : ℕ → ℕ | 0 => 3 | 1 => 2 | 2 => 1 | 3 => 9 | 4 => 10 | 5 => 11 | _ => 13
-  let shMem' : ℕ → ℕ | 0 => 5 | 1 => 4 | 2 => 3 | 3 => 2 | 4 => 1 | 5 => 0 | _ => 12
-  have hRestrP : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      (∀ z ∈ ρ 0, z ∈ ρ 5 ∧ ∃ γ ∈ ρ 3, ∃ ξ ∈ ρ 9, z = ZFSet.pair γ ξ) ∧
-      (∀ z ∈ ρ 5, (∃ γ ∈ ρ 3, ∃ ξ ∈ ρ 9, z = ZFSet.pair γ ξ) → z ∈ ρ 0)) :=
-    (PureDelta0.ball 0 ((PureDelta0.mem 0 6).and
-      (PureDelta0.bex 4 (PureDelta0.bex 11 (PureDelta0.isPair 1 0 2))))).and
-    (PureDelta0.ball 5 ((PureDelta0.bex 4 (PureDelta0.bex 11 (PureDelta0.isPair 1 0 2))).imp
-      (PureDelta0.mem 0 1)))
-  exact PureDelta0.bex_pair 0 ((hDomSub 1 3).and ((hDomSub 0 3).and
-    ((PureDelta0.ball_dom 0 (PureDelta0.mem_dom 0 2)).and
-     (PureDelta0.ball_dom 0 (PureDelta0.ball_ran 5 ((PureDelta0.pair_mem 1 0 6).imp
-       (PureDelta0.ball_ran 10 ((PureDelta0.pair_mem 2 0 11).imp
-         (PureDelta0.ball 9 (hRestrP.imp ((pureDelta0_fsStageGood.reindex shGood').imp
-           (PureDelta0.ball 9 ((PureDelta0.pair_mem 4 0 6).imp
-             (PureDelta0.ball 10 ((PureDelta0.pair_mem 5 0 6).imp
-               (pureDelta0_fsNameMem.reindex shMem'))))))))))))))))
-
 theorem restrict_mem_fsDomain {α β p : ZFSet.{u}} (hαM : α ∈ M) (hβM : β ∈ M)
     (_hβSub : β ⊆ α) (hp : p ∈ fsDomain M α) : restrict p β ∈ fsDomain M β :=
   (fsFrame M).restrict_mem_conds hαM hβM _hβSub hp
@@ -654,7 +577,7 @@ theorem fsIter_generic_extend (M : CTM.{u}) {book α β p₀ : ZFSet.{u}}
     ∃ K' : Set ZFSet.{u},
       IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc α hα) K' ∧
       p₀ ∈ K' ∧ { p | p ∈ K' ∧ p ∈ fsDomain M.carrier β } = K :=
-  Frame.iter_generic_extend M (fsFrame M.carrier) hBookM hBookFunc hα hβ hβSubα hK hp₀ hp₀K
+  FSFrame.iter_generic_extend M (fsFrame M.carrier) hBookM hBookFunc hα hβ hβSubα hK hp₀ hp₀K
 
 /-! ### The iterands -/
 
@@ -753,7 +676,7 @@ theorem fsIter_hasCCC (M : CTM.{u}) {book : ZFSet.{u}} (hBookM : book ∈ M.carr
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book) :
     ∀ (α : ZFSet.{u}) (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)),
       HasCCC M.carrier (fsIterPoset M.carrier book hBookM hBookFunc α hα) :=
-  Frame.cccPreorders_hasCCC hBookM aleph2In_mem isOrdinal_aleph2In hBookFunc
+  FSFrame.cccPreorders_hasCCC hBookM aleph2In_mem isOrdinal_aleph2In hBookFunc
 
 /-- Semantic characterization of `FSIsCCC` at a ccc stage `α ≤ ω₂^M` where `FSIsPreorder` holds:
 `FSIsCCC` holds iff every generic evaluation `fsStagePoset` has the ccc in `M[K]`. -/
@@ -768,7 +691,7 @@ theorem fsIter_isCCC_iff (M : CTM.{u}) {book α F : ZFSet.{u}} (hBookM : book �
         (hK : IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc α hα) K),
         HasCCC (M.extend (fsIterPoset M.carrier book hBookM hBookFunc α hα) hK).carrier
           (fsStagePoset M hBookM hBookFunc hα hFN hPre hK) :=
-  have key := Frame.cccPreorders_good_iff hBookM aleph2In_mem isOrdinal_aleph2In hBookFunc hα hCCC
+  have key := FSFrame.cccPreorders_good_iff hBookM aleph2In_mem isOrdinal_aleph2In hBookFunc hα hCCC
     hFN
   ⟨fun h ↦ (key.mp ⟨hPre, h⟩).2, fun h ↦ (key.mpr ⟨hPre, h⟩).2⟩
 

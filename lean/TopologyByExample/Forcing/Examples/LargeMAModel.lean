@@ -86,7 +86,7 @@ theorem lma_unbounded_inj_lambda {S : ZFSet.{u}} (hSM : S ∈ M) (hSSub : S ⊆ 
 
 /-- The finite support iterations of length `ℵ_{ω+1}` in which the iterands are ccc preorders on
 `ω₁`. -/
-def lmaFrame (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M :=
+def lmaFrame (M : Set ZFSet.{u}) [TransitiveModel M] : FSFrame M :=
   .cccPreorders lmaLambda_mem isOrdinal_lmaLambda
 
 /-- The set of nice names for binary relations on `ω₁`. -/
@@ -169,7 +169,7 @@ theorem lma_exists_bookkeeping_of_gch (hGCH : GCHIn M) :
     ∃ book ∈ M, ZFSet.IsFunc (lmaLambda M) (lmaNicePreorders M) book ∧
       ∀ F ∈ lmaNicePreorders M, ∀ α₀ ∈ lmaLambda M,
         ∃ α ∈ lmaLambda M, α₀ ∈ α ∧ apply book α = F :=
-  Frame.cccPreorders_exists_book lmaLambda_mem isOrdinal_lmaLambda isCardinalIn_lmaLambda
+  FSFrame.cccPreorders_exists_book lmaLambda_mem isOrdinal_lmaLambda isCardinalIn_lmaLambda
     aleph1In_subset_lmaLambda (lma_hasInjectionIn_funsIn_aleph1_of_gch hGCH)
 
 /-- **Bookkeeping for a definable class of iterands.** Under the generalized continuum hypothesis,
@@ -184,7 +184,7 @@ theorem lma_exists_restricted_book (hGCH : GCHIn M)
       ∀ F ∈ lmaNicePreorders M, ∀ α₀ ∈ lmaLambda M,
         (∀ α ∈ lmaLambda M, α₀ ∈ α → A α (lmaIterLe M book α) F) →
           ∃ α ∈ lmaLambda M, α₀ ∈ α ∧ apply book α = F :=
-  Frame.cccPreorders_exists_restricted_book lmaLambda_mem isOrdinal_lmaLambda
+  FSFrame.cccPreorders_exists_restricted_book lmaLambda_mem isOrdinal_lmaLambda
     isCardinalIn_lmaLambda aleph1In_subset_lmaLambda (lma_hasInjectionIn_funsIn_aleph1_of_gch hGCH)
     hA
 
@@ -198,7 +198,7 @@ variable (M : CTM.{u}) {book : ZFSet.{u}} (hB : book ∈ M.carrier)
 theorem lmaIter_hasCCC (α : ZFSet.{u})
     (hα : α ∈ insert (lmaLambda M.carrier) (lmaLambda M.carrier)) :
     HasCCC M.carrier (lmaIterPoset M.carrier book hB hF α hα) :=
-  Frame.cccPreorders_hasCCC hB lmaLambda_mem isOrdinal_lmaLambda hF α hα
+  FSFrame.cccPreorders_hasCCC hB lmaLambda_mem isOrdinal_lmaLambda hF α hα
 
 /-- No set of size at most `ℵ₁` is cofinal in the length. -/
 theorem long_lmaFrame : (lmaFrame M.carrier).Long (aleph1In M.carrier) := fun _ hK hi hs ↦
@@ -214,7 +214,7 @@ theorem lmaIter_satisfies_MA_aleph1
       (ZFSet.mem_insert _ _)) G) :
     MartinAxiomAleph1In (M.extend (lmaIterPoset M.carrier book hB hF (lmaLambda M.carrier)
       (ZFSet.mem_insert _ _)) hG).carrier :=
-  Frame.cccPreorders_martinAxiomAleph1In hB lmaLambda_mem isOrdinal_lmaLambda hF (long_lmaFrame M)
+  FSFrame.cccPreorders_martinAxiomAleph1In hB lmaLambda_mem isOrdinal_lmaLambda hF (long_lmaFrame M)
     hHit hG
 
 /-- In the iteration with the book `book`, the name `F` is evaluated to the reverse inclusion of the
@@ -242,7 +242,7 @@ structure IsCohenName (dec F : ZFSet.{u}) : Prop where
 /-- There is a name for the poset of finite binary sequences. -/
 theorem exists_isCohenName : ∃ dec F, IsCohenName M hB hF dec F := by
   obtain ⟨dec, hD, hDf, hD0, hDs⟩ := exists_enumeration_binSeqs (M := M.carrier)
-  obtain ⟨F, hFN, hFe, hFg⟩ := Frame.cccPreorders_exists_cohenName hB lmaLambda_mem
+  obtain ⟨F, hFN, hFe, hFg⟩ := FSFrame.cccPreorders_exists_cohenName hB lmaLambda_mem
     isOrdinal_lmaLambda hF hD hDf hD0
   exact ⟨dec, F, hD, hDf, hD0, hDs, hFN, hFe, hFg⟩
 
@@ -270,7 +270,7 @@ theorem IsCohenName.lambda_reals {dec F : ZFSet.{u}} (hC : IsCohenName M hB hF d
       ⟨α, ZFSet.mem_sep.mpr ⟨hα, he⟩, h⟩
   exact hasInjectionIn_trans (hs hL) (hs hS)
     (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) (hSi.imp fun _ h ↦ ⟨hs h.1, h.2⟩)
-    (Frame.cccPreorders_hasInjectionIn_powersetIn_omega hB hL isOrdinal_lmaLambda hF hC.dec_func
+    (FSFrame.cccPreorders_hasInjectionIn_powersetIn_omega hB hL isOrdinal_lmaLambda hF hC.dec_func
       hC.dec_surj hC.eval hC.good hS (fun _ h ↦ ZFSet.mem_sep.mp h) hG)
 
 variable (M hB hF)

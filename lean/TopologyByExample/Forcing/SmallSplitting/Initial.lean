@@ -22,11 +22,11 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.Frame
+namespace TopologyByExample.Forcing.FSFrame
 
 open TransitiveModel
 
-variable {M : CTM.{u}} {I : Frame M.carrier}
+variable {M : CTM.{u}} {I : FSFrame M.carrier}
 
 /-- A proper initial segment has at most ℵ₂ conditions. -/
 theorem conds_le_aleph2 (hW : I.W = aleph1In M.carrier) (hL : I.L = aleph3In M.carrier)
@@ -40,4 +40,4 @@ theorem conds_le_aleph2 (hW : I.W = aleph1In M.carrier) (hL : I.L = aleph3In M.c
     isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
     (hasInjectionIn_of_mem_cardSuccIn aleph2In_mem (show α ∈ aleph3In M.carrier from hL ▸ hα)) hw
 
-end TopologyByExample.Forcing.Frame
+end TopologyByExample.Forcing.FSFrame

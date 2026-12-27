@@ -13,7 +13,7 @@ public import TopologyByExample.Forcing.MillerModels.RandomModels
 public import TopologyByExample.Forcing.RandomTrees.NoTree
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.DiamondModels.SouslinStep
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
 

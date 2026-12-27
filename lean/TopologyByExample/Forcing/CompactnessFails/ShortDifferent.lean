@@ -54,7 +54,7 @@ theorem exists_short_different (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier
       (∀ β ∈ aleph1In (M.extend P hG).carrier, ∃ c ∈ cantorRealsIn (M.extend P hG).carrier,
         ∀ T ∈ V β, IsNowhereDenseTree T → ¬ InTreeBody c T) ∧
       Unbounded (M.extend P hG).carrier (aleph2In M.carrier) B := by
-  let I := Frame.short M.carrier
+  let I := FSFrame.short M.carrier
   have hL : I.L = aleph1In M.carrier := rfl
   have hW : I.W = aleph2In M.carrier := rfl
   have hLi := ZFSet.mem_insert I.L I.L
@@ -69,7 +69,7 @@ theorem exists_short_different (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier
         (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1)))
   obtain ⟨book, hb, hbf, h⟩ := I.exists_different_book hB fun book hb hbf α hα hP K hK hKu ↦ by
     have h := (ccc_aleph2_poset_pow1To2_of_pow1To2 M _ hP
-      (Frame.hasInjectionIn_conds_short (ZFSet.mem_insert_of_mem _ hα)) hpow hK).1
+      (FSFrame.hasInjectionIn_conds_short (ZFSet.mem_insert_of_mem _ hα)) hpow hK).1
     have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     rw [ccc_aleph2In_eq M _ hP hK] at h
     exact Different.exists_stage (hsub I.W_mem) (omega_subset_alephNatIn 2)
@@ -77,7 +77,7 @@ theorem exists_short_different (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier
         (omega_subset_alephNatIn 2)).in_larger_model hsub) h (hsub hB) (hbound _ hP K hK) hinc hKu
       hdown
   have hccc := h.ccc hLi
-  have hub := Frame.IsDifferentBook.unbounded I hb hbf h hB
+  have hub := FSFrame.IsDifferentBook.unbounded I hb hbf h hB
     (omega_subset_alephNatIn 1 ZFSet.omega_zero)
     (isLimitOrdinal_aleph2In (M := M.carrier)).2.2 isOrdinal_aleph2In
     (fun α hα G hG ↦ hbound _ (h.ccc hα) G hG) hinc hu
@@ -118,7 +118,7 @@ theorem exists_short_different (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier
     exact ⟨⟨x, hsub hx, hxs, hlev ▸ hxa⟩, c, mem_cantorRealsIn.mpr ⟨hsub hcN, hcf⟩,
       fun T hT ↦ hcT T (hlev ▸ hT)⟩
   have h1 : aleph1In (M.extend _ hG).carrier = I.L := ccc_aleph1In_eq M _ hccc hG
-  refine ⟨_, G, hG, I.level G, hccc, Frame.hasInjectionIn_conds_short hLi, fun W hW hWT ↦ ?_,
+  refine ⟨_, G, hG, I.level G, hccc, FSFrame.hasInjectionIn_conds_short hLi, fun W hW hWT ↦ ?_,
     I.isLevels hb hbf hL (fun α hα ↦ h.ccc hα) hG, ?_, ?_, hub I.L hLi G hG⟩
   · exact b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hW hWT
       (h.prod_ccc (b3SouslinTreePoset_hasCCC W hW hWT) hLi) hG

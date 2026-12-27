@@ -13,12 +13,12 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.Frame
 The conditions of a stage of a finite support iteration are preordered, and the restrictions to an
 earlier stage are conditions of that stage.
 
-* `Frame.mem_le_iff`: the recursive description of the order.
-* `Frame.poset`: the stages of the iteration given by a sequence of names.
-* `Frame.iter_compat_of_le_restrict`: a condition of an earlier stage below the restriction of `p`
+* `FSFrame.mem_le_iff`: the recursive description of the order.
+* `FSFrame.poset`: the stages of the iteration given by a sequence of names.
+* `FSFrame.iter_compat_of_le_restrict`: a condition of an earlier stage below the restriction of `p`
   is compatible with `p`.
-* `Frame.iter_generic_restrict`: a generic filter gives generic filters of the earlier stages.
-* `Frame.iter_generic_extend`: a generic filter of a stage extends to later stages.
+* `FSFrame.iter_generic_restrict`: a generic filter gives generic filters of the earlier stages.
+* `FSFrame.iter_generic_extend`: a generic filter of a stage extends to later stages.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
@@ -32,9 +32,9 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-namespace Frame
+namespace FSFrame
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : Frame M)
+variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M)
 
 theorem restrict_mem_conds {α β p : ZFSet.{u}} (hαM : α ∈ M) (hβM : β ∈ M)
     (_hβSub : β ⊆ α) (hp : p ∈ I.conds α) : restrict p β ∈ I.conds β := by
@@ -430,7 +430,7 @@ theorem iter_generic_restrict {book α β : ZFSet.{u}} (hBookM : book ∈ M)
 
 section
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : Frame M) {book α β : ZFSet.{u}}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M) {book α β : ZFSet.{u}}
   (hb : book ∈ M) (hbf : ZFSet.IsFunc I.L I.names book)
   {hα : α ∈ insert I.L I.L} {hβ : β ∈ insert I.L I.L}
 
@@ -474,7 +474,7 @@ end
 
 /-- Every generic filter `K` on the stage `β ≤ α` extends to a generic filter on the stage `α` that
 contains a given condition whose restriction belongs to `K`. -/
-theorem iter_generic_extend (M : CTM.{u}) (I : Frame M.carrier) {book α β p₀ : ZFSet.{u}}
+theorem iter_generic_extend (M : CTM.{u}) (I : FSFrame M.carrier) {book α β p₀ : ZFSet.{u}}
     (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book) (hα : α ∈ insert I.L I.L)
     (hβ : β ∈ insert I.L I.L) (hs : β ⊆ α) {K : Set ZFSet.{u}}
     (hK : IsGeneric (I.poset book hb hbf β hβ) K) (hp₀ : p₀ ∈ I.conds α)
@@ -560,6 +560,6 @@ theorem iter_generic_extend (M : CTM.{u}) (I : Frame M.carrier) {book α β p₀
         exact (I.iter_le_iff_of_mem hα hβ hs (hK.subset hu) hkβ).mpr huk
     exact ⟨hK'.upward hp hkR (ZFSet.mem_sep.mp hpD).2, hkβ⟩
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

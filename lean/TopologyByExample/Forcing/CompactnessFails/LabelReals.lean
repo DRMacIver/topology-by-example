@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel Narrow
 
-namespace Frame.IsLabelled
+namespace FSFrame.IsLabelled
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names book}
@@ -106,6 +106,6 @@ theorem not_meagreUniformity_and_not_meagreCovering {J : ZFSet.{u}} (hJM : J ∈
   obtain ⟨S, hS, h⟩ := exists_stems hc (hMK hL) (hMK I.W_mem) he hKG hH hHO hdir hgen
   exact ⟨_, (M.extend _ hK).model, hMK, hKG, fun X hX ↦ hγK (hγX X hX), S, hS, h⟩
 
-end Frame.IsLabelled
+end FSFrame.IsLabelled
 
 end TopologyByExample.Forcing

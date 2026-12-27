@@ -200,34 +200,6 @@ theorem cardinals (hr : B.Ready d I s) (hGCH : GCHIn M.carrier)
 
 end Book.Ready
 
-/-- A poset on `ω₁` with centred colour classes is `σ`-centred. -/
-theorem isSigmaCentredIn_of_colours {N M : Set ZFSet.{u}} [TransitiveModel N]
-    [TransitiveModel M] (Q : ForcingPoset N) (hQ : Q.P ∈ M) {c : ZFSet.{u}} (hc : c ∈ N)
-    (hcf : ZFSet.IsFunc Q.P ZFSet.omega c)
-    (h : CentredColours Q.P (b3FinSubsetsIn M Q.P) Q.le c) : IsSigmaCentredIn N Q := by
-  have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hR : Definable2 N (fun n C ↦ ∀ ξ ∈ Q.P, ξ ∈ C ↔ ZFSet.pair ξ n ∈ c) :=
-    ((PureDelta0.ball 2 ((PureDelta0.mem 0 2).iff (PureDelta0.pair_mem 0 1 4))).toDefinable2
-      (M := N) [Q.P, c] (by simp [Q.P_mem, hc])).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨F, hF, hFf, hFR⟩ := exists_selector_of_definable hω (powersetIn_mem Q.P_mem) hR
-    fun n hn ↦ ⟨ZFSet.sep (fun ξ ↦ ZFSet.pair ξ n ∈ c) Q.P, (mem_powersetIn Q.P_mem).mpr
-      ⟨sep_mem_of_definable (((PureDelta0.pair_mem 0 1 2).toDefinable1 (M := N) [n, c]
-        (by simp [trans hω hn, hc])).of_iff fun _ _ ↦ Iff.rfl) Q.P_mem, ZFSet.sep_subset⟩,
-          fun ξ hξ ↦ by simp [ZFSet.mem_sep, hξ]⟩
-  have hFF := isFunction_of_isFunc hFf
-  refine ⟨ran F, ran_mem hF, hasInjectionIn_ran_of_func hω hF hFf, fun C hC ↦ ?_, fun p hp ↦ ?_⟩
-  · obtain ⟨n, hn⟩ := mem_ran.mp hC
-    obtain ⟨hnω, hCP⟩ := ZFSet.pair_mem_prod.mp (hFf.1 hn)
-    have hCP := ((mem_powersetIn Q.P_mem).mp hCP).2
-    have hCn := hFR n hnω
-    rw [apply_eq_of_mem hFF hn] at hCn
-    refine ⟨hCP, fun A hA hAC hAf ↦ h n hnω A ?_ fun ξ hξ ↦ (hCn ξ (hCP (hAC hξ))).mp (hAC hξ)⟩
-    exact b3_finSubset_mem_ground hQ hA (fun _ h ↦ hCP (hAC h)) hAf
-  · obtain ⟨n, hn, -⟩ := hcf.2 p hp
-    have hnω := (ZFSet.pair_mem_prod.mp (hcf.1 hn)).2
-    exact ⟨_, mem_ran.mpr ⟨n, pair_apply_mem hFF (dom_eq_of_isFunc hFf ▸ hnω)⟩,
-      (hFR n hnω p hp).mpr hn⟩
-
 /-- **The iteration.** The model `M` is an extension of `M₀` by `ω₁` Cohen reals, with the data `d`
 of the corresponding escaping sequence. Each stage is linked or settles all questions, so that the
 Cohen reals are not meagre in the last model. If the parameter `s` is false, then the iteration

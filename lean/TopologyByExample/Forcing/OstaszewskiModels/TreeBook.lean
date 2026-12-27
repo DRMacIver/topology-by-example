@@ -313,13 +313,12 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
     have hS := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hMK hF₀
       (genericSet_mem_genericExtension _ hK.toIsFilter)
-    have hCHK := B.chIn_stage hCH hβ hK
     rcases (hiff hMK _ _).mp (hβΘ K hK) with ⟨hT, e, he, hc⟩ | ⟨-, e, he, hc⟩
     · refine ⟨fun ξ hξ ↦ hc.refl hξ, fun ξ hξ ↦ hc.le_zero hE hΦ h0 hξ,
         fun ξ hξ η hη ζ hζ ↦ hc.trans hξ hη hζ, fun P hP hR ↦ ?_⟩
       rw [← h1] at hT hc hE hΦ hP ⊢
       exact ⟨hc.hasCCC hS hT (hMK hEM) hE (hMK hΦM) hΦ he P hP hR,
-        hc.tame hCHK hS hT (hMK hEM) hE (hMK hΦM) hΦ he P hP hR⟩
+        hc.tame hS hT (hMK hEM) hE (hMK hΦM) hΦ he P hP hR⟩
     · refine ⟨fun ξ hξ ↦ hc.refl hξ, fun ξ hξ ↦ hc.le_zero h0 hξ,
         fun ξ hξ η hη ζ hζ ↦ hc.trans hξ hη hζ, fun P hP hR ↦ ?_⟩
       obtain ⟨c, hcN, h₁, h₂, -⟩ := hc.exists_clustered (hMK hL) (hMK hW) he

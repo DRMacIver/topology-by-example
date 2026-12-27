@@ -30,7 +30,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-namespace Frame
+namespace FSFrame
 
 section
 
@@ -220,6 +220,6 @@ theorem exists_smallName {G : Set ZFSet.{u}}
       (mem_genericSet hKα.subset).mpr ⟨htβ.1, I.conds_mono (trans I.L_mem hβ) (trans I.L_mem hα)
         hs htβ.2⟩⟩
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

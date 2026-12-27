@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

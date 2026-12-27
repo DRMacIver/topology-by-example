@@ -34,7 +34,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel HechlerSouslin
 
-namespace Frame.IsLabelled
+namespace FSFrame.IsLabelled
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names book}
@@ -106,11 +106,11 @@ theorem isTempered (h : IsLabelled hb hbf raw t d L) (hdW : d.W = aleph1In M.car
     refine ⟨O, hO, hOz, fun ξ hξ hξn z' hz' hξz' hOz' ↦ ?_⟩
     exact (hmeet hζ hξ).mpr (hall ξ hξ hξn z' hz' hξz' hOz')
 
-end Frame.IsLabelled
+end FSFrame.IsLabelled
 
 namespace CompactnessFails
 
-open _root_.TopologyByExample.Forcing.Frame
+open _root_.TopologyByExample.Forcing.FSFrame
 
 /-- **The final model.** Let `T` be a ccc poset on a tree in a ground with an escaping sequence.
 There is a ccc extension with `𝔠 = 2^ℵ₁ = ℵ₂`, with `𝔟 = 𝔰 = ℵ₁ < cov(ℳ), non(ℳ)` and with an

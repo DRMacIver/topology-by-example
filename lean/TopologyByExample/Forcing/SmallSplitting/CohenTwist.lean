@@ -45,8 +45,8 @@ theorem twistGood_of_isCohenName {dec F : ZFSet.{u}} (hc : IsCohenName M hB hF d
     exists_isTwistName hC ((lmaFrame M.carrier).conds_mem lmaLambda_mem) hc.mem
   have hs := ZFSet.mem_insert_of_mem (lmaLambda M.carrier) hα
   have hcc := lmaIter_hasCCC M hB hF α hs
-  refine ⟨hc.good α hα, F₂, hF₂, ht, Frame.cccPreorders_good hB lmaLambda_mem isOrdinal_lmaLambda hF
-    hα hF₂ fun K hK ↦ ?_⟩
+  refine ⟨hc.good α hα, F₂, hF₂, ht, FSFrame.cccPreorders_good hB lmaLambda_mem isOrdinal_lmaLambda
+    hF hα hF₂ fun K hK ↦ ?_⟩
   have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hTK : HasCCC (M.extend _ hK).carrier (T.lift hMK) :=
     lift_hasCCC_of_prod hcc ((lmaFrame M.carrier).prod_ccc hB hF T hT α hs fun β hβ _ ↦ hst β hβ) hK

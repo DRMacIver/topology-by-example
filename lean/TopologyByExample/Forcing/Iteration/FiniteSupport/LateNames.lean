@@ -14,11 +14,13 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 Let the length of the iteration be long: no set of size at most `κ` is cofinal in it. A subset of a
 set of size at most `κ` in the final model then has a name which is a name at all late stages.
 
-* `Frame.Long`: no set of size at most `κ` is cofinal in the length.
-* `Frame.exists_support_bound`: the conditions in a nice name belong to one stage.
-* `Frame.exists_late_name`: a set in the final model with a first-order property has a name whose
+* `FSFrame.Long`: no set of size at most `κ` is cofinal in the length.
+* `FSFrame.exists_support_bound`: the conditions in a nice name belong to one stage.
+* `FSFrame.exists_nice_name`, `FSFrame.exists_name_of_subset`: nice names for the sets and relations
+  in the extension by a stage.
+* `FSFrame.exists_late_name`: a set in the final model with a first-order property has a name whose
   values have the property in all generic extensions by the late stages.
-* `Frame.exists_stage_mem`: small sets of the final model belong to the extensions by late stages.
+* `FSFrame.exists_stage_mem`: small sets of the final model belong to the extensions by late stages.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -32,31 +34,32 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel ZFFormula
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
-  (hbf : ZFSet.IsFunc I.L I.names book)
+section
+
+variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M)
 
 /-- The nice names for subsets of `Y`. -/
 abbrev setNames (Y : ZFSet.{u}) : ZFSet.{u} :=
-  funsIn M.carrier Y (cntSubsetsIn M.carrier (I.conds I.L))
+  funsIn M Y (cntSubsetsIn M (I.conds I.L))
 
 /-- No set of size at most `κ` is cofinal in the length. -/
 def Long (κ : ZFSet.{u}) : Prop :=
-  ∀ K ∈ M.carrier, HasInjectionIn M.carrier K κ → K ⊆ I.L → ∃ γ ∈ I.L, K ⊆ γ
+  ∀ K ∈ M, HasInjectionIn M K κ → K ⊆ I.L → ∃ γ ∈ I.L, K ⊆ γ
 
 variable {κ Y : ZFSet.{u}}
 
 /-- The conditions occurring in a nice name for a subset of a set of size at most `κ` belong to one
 stage. -/
-theorem exists_support_bound (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ) (hL : I.Long κ)
-    (hY : Y ∈ M.carrier) (hYκ : HasInjectionIn M.carrier Y κ) {F : ZFSet.{u}}
+theorem exists_support_bound (hκ : κ ∈ M) (hωκ : ZFSet.omega ⊆ κ) (hL : I.Long κ)
+    (hY : Y ∈ M) (hYκ : HasInjectionIn M Y κ) {F : ZFSet.{u}}
     (hF : F ∈ I.setNames Y) : ∃ γ ∈ I.L, ∀ y ∈ Y, ∀ t ∈ apply F y, t ∈ I.conds γ := by
   have hP := I.conds_mem I.L_mem
   have hLt := I.L_ord
   obtain ⟨hFM, hFf⟩ := (mem_funsIn hY (cntSubsetsIn_mem hP)).mp hF
-  have hωi {S : ZFSet.{u}} (hS : S ∈ M.carrier) (h : IsCountableIn M.carrier S) :
-      HasInjectionIn M.carrier S κ :=
+  have hωi {S : ZFSet.{u}} (hS : S ∈ M) (h : IsCountableIn M S) :
+      HasInjectionIn M S κ :=
     hasInjectionIn_trans hS omega_mem hκ h (hasInjectionIn_of_subset omega_mem hωκ)
   have h1 (y : ZFSet.{u}) (hy : y ∈ Y) : ∃ γ ∈ I.L, ∀ t ∈ apply F y, dom t ⊆ γ := by
     obtain ⟨hS, hSs, hSc⟩ := (mem_cntSubsetsIn hP).mp (apply_mem_codomain hFf hy)
@@ -75,6 +78,13 @@ theorem exists_support_bound (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ �
   have hts := ((mem_cntSubsetsIn hP).mp (apply_mem_codomain hFf hy)).2.1 ht
   exact (I.mem_conds_iff (trans I.L_mem hδ) I.L_mem (hLt.isTransitive _ hδ)).mpr
     ⟨hts, fun x hx ↦ (hLt.mem hδ).isTransitive _ hγ (h t ht hx)⟩
+
+end
+
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+  (hbf : ZFSet.IsFunc I.L I.names book)
+
+variable {κ Y : ZFSet.{u}}
 
 omit hb hbf in
 /-- Two elements of the length have a common bound. -/
@@ -112,6 +122,17 @@ theorem exists_nice_name {α : ZFSet.{u}} (hα : α ∈ insert I.L I.L)
     (apply_mem_codomain hFf hy)).2.1, fun G hG hs ↦ ZFSet.ext fun y ↦ ?_⟩
   rw [mem_nameValue_genericSet hG]
   exact ⟨fun ⟨hy, ht⟩ ↦ (h y hy G hG).mpr ht, fun hy ↦ ⟨hs hy, (h y (hs hy) G hG).mp hy⟩⟩
+
+/-- A relation on `W` in the extension by a stage has a nice name by conditions of the stage. -/
+theorem exists_name_of_subset {α : ZFSet.{u}} (hα : α ∈ insert I.L I.L)
+    (hc : HasCCC M.carrier (I.poset book hb hbf α hα)) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (I.poset book hb hbf α hα) G) {R : ZFSet.{u}}
+    (hR : R ∈ (M.extend (I.poset book hb hbf α hα) hG).carrier) (hRs : R ⊆ ZFSet.prod I.W I.W) :
+    ∃ F ∈ I.names, (∀ z ∈ ZFSet.prod I.W I.W, apply F z ⊆ I.conds α) ∧
+      I.eval F (genericSet (I.poset book hb hbf α hα) G) = R := by
+  obtain ⟨τ, hτ, hτn, rfl⟩ := hR
+  obtain ⟨F, hF, h1, h2⟩ := I.exists_nice_name hb hbf hα hc (prod_mem I.W_mem I.W_mem) hτ hτn
+  exact ⟨F, hF, h1, h2 G hG hRs⟩
 
 /-- Let `Ψ` be a first-order property of a subset of `Y₁`, the witness, and a subset of `Y`, with
 parameters from `M`. Suppose that it passes from an extension to the extensions by earlier stages,
@@ -330,6 +351,6 @@ theorem exists_stage_mem (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ)
       (cntSubsetsIn_mem (I.conds_mem I.L_mem))) hF))
     (genericSet_mem_genericExtension _ hK.toIsFilter)
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

@@ -188,7 +188,7 @@ theorem exists_root {A g : ZFSet.{u}} (hA : A ∈ N) (hAW : A ⊆ aleph1In N)
     hAW hu (SouslinPair.countable_of_relation hA hF hc hDd
       (fun ξ hξ ↦ hex hξ) fun ξ hξ η hη d hd h h' ↦ hinj hξ hη hd h h')
   obtain ⟨C, hC, hCF, hCu, r, hr, hΔ⟩ := delta_system_lemma hF hFu fun d hd ↦ by
-    refine PartitionPromise.isFiniteIn_of_finite (trans hF hd) ?_
+    refine isFiniteIn_of_finite (trans hF hd) ?_
     obtain ⟨-, ξ, hξ, h⟩ := ZFSet.mem_sep.mp hd
     obtain ⟨s, -, hξs, -, hfin⟩ := hgs ξ hξ
     exact (hfin.union (Set.finite_singleton (ZFSet.pair ξ ξ))).subset fun x hx ↦

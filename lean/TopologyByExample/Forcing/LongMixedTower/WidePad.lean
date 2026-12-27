@@ -20,7 +20,8 @@ iteration whose iterands are orders on a larger set.
 
 * `pad`: the extended order.
 * `Linked.pad_prod_hasCCC`: its product with a poset `T` is ccc if the first order is linked to `T`.
-* `Frame.stageCCC_of_prod`: an iterand whose product with `T` is ccc is ccc in the extension by `T`.
+* `FSFrame.stageCCC_of_prod`: an iterand whose product with `T` is ccc is ccc in the extension by
+  `T`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -170,9 +171,9 @@ theorem Linked.pad_prod_hasCCC {O S R : ZFSet.{u}} (hoO : aleph1In N ⊆ O) (hS 
 
 end HechlerSouslin
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- If the iterand at `β` has a ccc product with `T` in the extensions by the earlier part, then it
@@ -243,6 +244,6 @@ theorem stageCCC_of_prod (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (hβ : β
   obtain ⟨i, hi, hin⟩ := thinIn_of_prod_hasCCC hT' hp hH₂ A (hNN₂ hA) hAW hanti
   exact ⟨i, hN₂N hi, hin⟩
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

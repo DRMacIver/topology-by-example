@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.ColumnModels.RandomSystem
 public import TopologyByExample.Forcing.InternalForms.NullCovering
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.MillerModels.RandomModels
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.FiniteSupportAlpha.NullCoveringModels
 import TopologyByExample.Forcing.RandomExtension.Partition
 

@@ -143,16 +143,12 @@ theorem preserving_predictions : (largeB false true false).Preserving.{u} := by
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   refine ⟨fsIterPoset M.carrier b hb hbf _ hκ, fsIter_hasCCC M hb hbf _ hκ,
     hasInjectionIn_fsDomain_aleph2, fun G hG ↦ ?_⟩
-  have hstage (α) (hα : α ∈ aleph2In M.carrier) :=
-    (⟨(hbook α hα).1, (hbook α hα).2.2.2⟩ : _ ∧ _)
-  have hs := b3_book7b_not_splittingNumberEqAleph1In M hb hbf he hef.1 hstage hG
-  have hB := b3_book7b_not_boundingNumberEqAleph1In M hb hbf he hef.1 hstage hG
-  have hX := book7b_exists_predicts M hb hbf he hef hstage hG
+  have hs := hbook.not_splittingNumberEqAleph1In he hef hG
+  have hB := hbook.not_boundingNumberEqAleph1In he hef hG
+  have hX := book7b_exists_predicts M hb hbf he hef hbook hG
   have hc := Covering.not_meagreCoveringEqAleph1In_of_exists_predicts hB hX
   exact ⟨fun _ hT hTS ↦ fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
-      (fun β hβ hgood Gβ hGβ ↦ (b3_fsIter_isSigmaCentred_iff M hb hbf
-        (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hgood.1).mp
-        (hbook β hβ).2.2.1 Gβ hGβ) hκ hG hT hTS,
+      (fun β hβ _ Gβ hGβ ↦ (hbook.stageGood he hef hβ).choose_spec Gβ hGβ) hκ hG hT hTS,
     fits_largeBC (iff_of_false Bool.false_ne_true hs) hB hc⟩
 
 end TopologyByExample.Forcing.UniverseProfile.Pattern

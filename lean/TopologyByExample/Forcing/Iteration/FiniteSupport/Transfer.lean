@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.Extension.Model
+import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -38,50 +39,9 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {W : ZFSet.{u}} (Q : ForcingPos
 condition. -/
 theorem exists_surjection_map_empty (hW : W ∈ N) (h0 : ∅ ∈ W) (hQ : HasInjectionIn N Q.P W) :
     ∃ π ∈ N, ZFSet.IsFunc W Q.P π ∧ apply π ∅ = Q.one ∧ ∀ p ∈ Q.P, ∃ ξ ∈ W, apply π ξ = p := by
-  obtain ⟨d, hd, hdf, hds⟩ := hasSurjectionIn_of_hasInjectionIn Q.P_mem hW Q.one_mem_P hQ
-  have hdi := isFunction_of_isFunc hdf
-  have hPM := Q.P_mem
-  have h1M := trans Q.P_mem Q.one_mem_P
-  obtain ⟨ξ₁, hξ₁, h1⟩ := hds _ Q.one_mem_P
-  have hξM := trans hW hξ₁
-  have h0N := empty_mem N
-  -- exchange the values at `∅` and at `ξ₁`
-  have hR : Definable2 N fun ξ p ↦ (ξ = ∅ ∧ p = Q.one) ∨ (ξ ≠ ∅ ∧ ((ξ = ξ₁ ∧ p = apply d ∅) ∨
-      (ξ ≠ ξ₁ ∧ p = apply d ξ))) := by zfdef
-  have hf : ZFSet.IsFunc W Q.P (ZFSet.pairSep (fun ξ p ↦ (ξ = ∅ ∧ p = Q.one) ∨ (ξ ≠ ∅ ∧
-      ((ξ = ξ₁ ∧ p = apply d ∅) ∨ (ξ ≠ ξ₁ ∧ p = apply d ξ)))) W Q.P) := by
-    refine ⟨fun z hz ↦ ?_, fun ξ hξ ↦ ?_⟩
-    · obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-    · have key : ∃! p, p ∈ Q.P ∧ ((ξ = ∅ ∧ p = Q.one) ∨ (ξ ≠ ∅ ∧ ((ξ = ξ₁ ∧ p = apply d ∅) ∨
-          (ξ ≠ ξ₁ ∧ p = apply d ξ)))) := by
-        by_cases h : ξ = ∅
-        · exact ⟨Q.one, ⟨Q.one_mem_P, by simp [h]⟩, fun y ⟨_, hy⟩ ↦ by simpa [h] using hy⟩
-        by_cases h' : ξ = ξ₁
-        · exact ⟨apply d ∅, ⟨apply_mem_codomain hdf h0, by simp [h' ▸ h, h']⟩,
-            fun y ⟨_, hy⟩ ↦ by simpa [h' ▸ h, h'] using hy⟩
-        · exact ⟨apply d ξ, ⟨apply_mem_codomain hdf hξ, by simp [h, h']⟩,
-            fun y ⟨_, hy⟩ ↦ by simpa [h, h'] using hy⟩
-      obtain ⟨p, ⟨hp, h⟩, hu⟩ := key
-      refine ⟨p, ZFSet.mem_pairSep.mpr ⟨ξ, hξ, p, hp, rfl, h⟩, fun y hy ↦ hu y ?_⟩
-      obtain ⟨a, -, b, hb, he, h⟩ := ZFSet.mem_pairSep.mp hy
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨hb, h⟩
-  have hv {ξ p : ZFSet.{u}} (hξ : ξ ∈ W) (hp : p ∈ Q.P) (h : (ξ = ∅ ∧ p = Q.one) ∨ (ξ ≠ ∅ ∧
-      ((ξ = ξ₁ ∧ p = apply d ∅) ∨ (ξ ≠ ξ₁ ∧ p = apply d ξ)))) :=
-    apply_eq_of_mem (isFunction_of_isFunc hf) (ZFSet.mem_pairSep.mpr ⟨ξ, hξ, p, hp, rfl, h⟩)
-  refine ⟨_, pairSep_mem hR hW hPM, hf, hv h0 Q.one_mem_P (.inl ⟨rfl, rfl⟩), fun p hp ↦ ?_⟩
-  obtain ⟨ξ, hξ, hp'⟩ := hds p hp
-  obtain rfl := (apply_eq_of_mem hdi hp').symm
-  by_cases h : ξ = ∅
-  · by_cases h' : ξ₁ = ∅
-    · refine ⟨∅, h0, hv h0 hp (.inl ⟨rfl, ?_⟩)⟩
-      rw [h, ← h', apply_eq_of_mem hdi h1]
-    · exact ⟨ξ₁, hξ₁, hv hξ₁ hp (.inr ⟨h', .inl ⟨rfl, by rw [h]⟩⟩)⟩
-  by_cases h' : ξ = ξ₁
-  · refine ⟨∅, h0, hv h0 hp (.inl ⟨rfl, ?_⟩)⟩
-    rw [h', apply_eq_of_mem hdi h1]
-  · exact ⟨ξ, hξ, hv hξ hp (.inr ⟨h, .inr ⟨h', rfl⟩⟩)⟩
+  obtain ⟨π, hπ, hs, h1⟩ := exists_surjection_apply_empty hW h0 Q.P_mem Q.one_mem_P hQ
+  exact ⟨π, hπ, hs.1, h1, fun p hp ↦ have ⟨ξ, hξ, h⟩ := hs.2 p hp
+    ⟨ξ, hξ, apply_eq_of_mem (isFunction_of_isFunc hs.1) h⟩⟩
 
 /-- The preorder on `W` induced by a map into a poset belongs to the model. -/
 theorem pullback_le_mem (hW : W ∈ N) {π : ZFSet.{u}} (hπ : π ∈ N) :

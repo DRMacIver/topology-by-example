@@ -18,14 +18,14 @@ element `∅`. The conditions of the stage `α ≤ L` are the finite partial fun
 and the iterand of a stage is given by a name: a function on `W × W` whose values are sets of
 conditions.
 
-A `Frame` consists of `W`, `L` and a definable class of names for such preorders. At a stage whose
-name does not belong to the class, the iteration does nothing. The class can be the class of all
-names for preorders (`Frame.allPreorders`), or that of the names for preorders with the countable
-chain condition.
+An `FSFrame` consists of `W`, `L` and a definable class of names for such preorders. At a stage
+whose name does not belong to the class, the iteration does nothing. The class can be the class of
+all names for preorders (`FSFrame.allPreorders`), or that of the names for preorders with the
+countable chain condition.
 
-* `Frame.conds`, `Frame.names`: the conditions of a stage and the names for relations on `W`.
-* `Frame.le`: the order of a stage of the iteration given by a sequence of names.
-* `Frame.le_mem`: the order belongs to the model.
+* `FSFrame.conds`, `FSFrame.names`: the conditions of a stage and the names for relations on `W`.
+* `FSFrame.le`: the order of a stage of the iteration given by a sequence of names.
+* `FSFrame.le_mem`: the order belongs to the model.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
@@ -129,7 +129,7 @@ end Sets
 
 /-- The set `W` on which the iterands are defined, the length `L` of an iteration, and the names
 that are used: `Good α l F` says that `F` is used at the stage `α` with order `l`. -/
-structure Frame (M : Set ZFSet.{u}) [TransitiveModel M] where
+structure FSFrame (M : Set ZFSet.{u}) [TransitiveModel M] where
   /-- The set of the conditions of the iterands. -/
   W : ZFSet.{u}
   /-- The length of the iteration. -/
@@ -143,16 +143,16 @@ structure Frame (M : Set ZFSet.{u}) [TransitiveModel M] where
   good_definable : Definable3 M Good
   good_preorder : ∀ {α l F}, Good α l F → NamesPreorder W (finPartialFunsIn M α W) l ∅ F
 
-namespace Frame
+namespace FSFrame
 
 section
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : Frame M) {α β γ p : ZFSet.{u}}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M) {α β γ p : ZFSet.{u}}
 
 /-- The frame in which all names for preorders are used. -/
 @[simps W L Good]
 def allPreorders {W L : ZFSet.{u}} (hW : W ∈ M) (hL : L ∈ M) (ho : ZFSet.IsOrdinal L)
-    (h0 : ∅ ∈ W) : Frame M where
+    (h0 : ∅ ∈ W) : FSFrame M where
   W := W
   L := L
   W_mem := hW
@@ -301,6 +301,6 @@ theorem le_mem {book α : ZFSet.{u}} (hBookM : book ∈ M) (hα : α ∈ insert 
 
 end
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

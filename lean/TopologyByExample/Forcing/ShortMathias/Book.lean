@@ -24,7 +24,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 universe u
 
-namespace TopologyByExample.Forcing.Frame
+namespace TopologyByExample.Forcing.FSFrame
 
 open TransitiveModel Hechler
 
@@ -49,7 +49,7 @@ private theorem formula_iff {N : Set ZFSet.{u}} [TransitiveModel N] {R O α : ZF
   refine and_congr (imp_congr Iff.rfl Hechler.raw_iff) (imp_congr Iff.rfl ?_)
   exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, omega_mem, rfl, h⟩⟩
 
-variable {M : CTM.{u}} (I : Frame M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier)
 
 /-- The data at a stage of the iteration. -/
 def IsMixedBook {book : ZFSet.{u}} (hb : book ∈ M.carrier)
@@ -137,4 +137,4 @@ theorem IsMixedBook.exists_reals (h : I.IsMixedBook hb hbf) (hβ : β ∈ I.L)
     fun f hf hff ↦ h.dominates hE hE' (mem_omegaFunsIn.mpr ⟨hf, hff⟩)⟩,
     h.exists_cohen (hsub hEM) hE hE' hNK hS⟩
 
-end TopologyByExample.Forcing.Frame
+end TopologyByExample.Forcing.FSFrame

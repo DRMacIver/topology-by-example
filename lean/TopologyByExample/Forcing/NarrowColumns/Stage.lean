@@ -24,11 +24,11 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.Frame
+namespace TopologyByExample.Forcing.FSFrame
 
 open TransitiveModel MillerReflect _root_.TopologyByExample.Forcing.SplittingColumns
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book α β : ZFSet.{u}}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book α β : ZFSet.{u}}
   (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
   {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
 
@@ -159,6 +159,6 @@ theorem exists_reflecting_stage (hW : I.W = aleph1In M.carrier)
     ((I.stageRead_iff hb hbf hG hβL x).mpr ((mem_powersetIn (hMB h1)).mpr ⟨hx', hxs⟩))
   exact ⟨y, (I.stageRead_iff hb hbf hG hα y).mp hy, hxy⟩
 
-end TopologyByExample.Forcing.Frame
+end TopologyByExample.Forcing.FSFrame
 
-assert_standard_axioms TopologyByExample.Forcing.Frame.exists_reflecting_stage
+assert_standard_axioms TopologyByExample.Forcing.FSFrame.exists_reflecting_stage

@@ -14,7 +14,7 @@ public import TopologyByExample.Forcing.Miller.Model
 public import TopologyByExample.Forcing.Miller.Souslin
 public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.Sacks.Souslin
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.Iteration.PowerBounds
 
 /-!

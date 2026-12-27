@@ -27,13 +27,13 @@ universe u
 
 namespace TopologyByExample.Forcing.PaddedMartin
 
-open TransitiveModel Frame HechlerSouslin CoherentTree
+open TransitiveModel FSFrame HechlerSouslin CoherentTree
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- At each stage the proposal is tested in that extension. -/
-def Book (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+def Book (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) (raw : ZFSet.{u}) : Prop :=
   ∀ α, ∀ hα : α ∈ I.L, HasCCC M.carrier (I.before hb hbf hα) ∧
     ∀ K, ∀ hK : IsGeneric (I.before hb hbf hα) K, Uses (M.extend _ hK).carrier

@@ -41,20 +41,20 @@ def RowsFor (N : Set ZFSet.{u}) (W : ZFSet.{u}) (A : ZFSet.{u} → Prop) : Prop 
 abbrev Rows (N : Set ZFSet.{u}) (c W : ZFSet.{u}) : Prop :=
   RowsFor N W (Accept N c W)
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book}
   {G : Set ZFSet.{u}} {hG : IsGeneric (I.poset book hb hbf
     I.L (ZFSet.mem_insert _ _)) G}
 
 /-- Size and cofinality requirements to reflect every relation on the width. -/
-structure Long (I : Frame M.carrier) : Prop where
+structure Long (I : FSFrame M.carrier) : Prop where
   lim : IsLimitOrdinal I.L
   card : IsCardinalIn M.carrier I.W
   omega : ZFSet.omega ⊆ I.W
   bounded : ∀ K ∈ M.carrier, HasInjectionIn M.carrier K I.W → K ⊆ I.L → ∃ γ ∈ I.L, K ⊆ γ
 
 /-- A ccc iteration realising all proposals accepted by the test `A`. -/
-structure Policy (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+structure Policy (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) (raw : ZFSet.{u})
     (A : Set ZFSet.{u} → ZFSet.{u} → Prop) : Prop where
   ccc : HasCCC M.carrier (I.poset book hb hbf I.L (ZFSet.mem_insert _ _))
@@ -109,7 +109,7 @@ private theorem Policy.eventually_read (h : Policy I hb hbf raw A) (hl : Long I)
       ((I.L_ord.mem hα).isTransitive _ hβα) h.2⟩⟩
 
 /-- Every accepted relation in the final model passes the test at all sufficiently late stages. -/
-def Reflects (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+def Reflects (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book)
     (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
     (A : Set ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=

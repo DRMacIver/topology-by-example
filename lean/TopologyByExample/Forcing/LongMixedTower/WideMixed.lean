@@ -24,9 +24,9 @@ is used cofinally often. If `S` is empty then the iterand is Hechler forcing. If
 with countable traces whose product with `t` is ccc, then the iterand is this order. Otherwise the
 iterand is the poset which avoids the ideal given by `B` and `S`.
 
-* `Frame.exists_mixed_book`: the iteration.
-* `Frame.IsMixed.prod_ccc`: its product with the tree is ccc.
-* `Frame.IsMixed.eventuallySplits`: it keeps eventually splitting sequences.
+* `FSFrame.exists_mixed_book`: the iteration.
+* `FSFrame.IsMixed.prod_ccc`: its product with the tree is ccc.
+* `FSFrame.IsMixed.eventuallySplits`: it keeps eventually splitting sequences.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerQSet` and
 `TopologyByExample.Forcing.HechlerSouslin`.
@@ -136,7 +136,7 @@ theorem hasCCC (h : Mixed N (aleph1In N) B t S O R) (hB : B ∈ N) (ht : t ∈ N
 
 end Mixed
 
-namespace Frame
+namespace FSFrame
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names book)
@@ -341,6 +341,6 @@ theorem isHechlerStage {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L)
 
 end IsMixed
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

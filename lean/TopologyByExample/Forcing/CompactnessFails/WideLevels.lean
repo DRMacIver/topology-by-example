@@ -11,8 +11,8 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport
 /-!
 # Iterations of length `ω₁` with a large continuum
 
-* `Frame.short`: iterations of length `ω₁` of posets on `ω₂`.
-* `Frame.isLevels`: in a ccc iteration of length `ω₁` each subset of a countable set of the ground
+* `FSFrame.short`: iterations of length `ω₁` of posets on `ω₂`.
+* `FSFrame.isLevels`: in a ccc iteration of length `ω₁` each subset of a countable set of the ground
   model belongs to an earlier extension, and the earlier extensions are uniformly definable.
 
 The count of finite partial functions is adapted from
@@ -42,10 +42,10 @@ private theorem section_mem {N : Set ZFSet.{u}} [TransitiveModel N] {A Q f g : Z
     ZFSet.sep (fun a ↦ ∃ B ∈ Q, ZFSet.pair a B ∈ f ∧ ∃ t ∈ B, t ∈ g) A ∈ N :=
   sep_mem_of_definable (by zfdef) hA
 
-namespace Frame
+namespace FSFrame
 
 /-- The frame of an iteration of length `ω₁` whose iterands are posets on `ω₂`. -/
-def short (M : Set ZFSet.{u}) [TransitiveModel M] : Frame M :=
+def short (M : Set ZFSet.{u}) [TransitiveModel M] : FSFrame M :=
   .allPreorders (W := aleph2In M) (L := aleph1In M) aleph2In_mem aleph1In_mem isOrdinal_aleph1In
     (omega_subset_alephNatIn 2 ZFSet.omega_zero)
 
@@ -62,7 +62,7 @@ theorem hasInjectionIn_conds_short {M : Set ZFSet.{u}} [TransitiveModel M] {α :
   exact hasInjectionIn_finPartialFunsIn hαM aleph2In_mem aleph2In_mem isCardinalIn_aleph2In
     (omega_subset_alephNatIn 2) (hasInjectionIn_of_subset hαM hs) (hasInjectionIn_refl aleph2In_mem)
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- The extension by the part of the generic filter below `β`. -/
@@ -183,6 +183,6 @@ theorem isLevels (hL : I.L = aleph1In M.carrier)
         exact ⟨γ, hL ▸ hγ, h⟩) hG hA hAc hxN hx
     exact ⟨β, hβ, h⟩
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

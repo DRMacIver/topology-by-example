@@ -41,59 +41,6 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- If `2^ℵ₁ = ℵ₂` then there is a bookkeeping function whose active iterands satisfy a definable
-condition `A`, and which uses every name satisfying `A` at all late stages. -/
-theorem FilteredBook.exists_book_of_pow {M : Set ZFSet.{u}} [TransitiveModel M]
-    (hp : HasInjectionIn M (powersetIn M (aleph1In M)) (aleph2In M))
-    {A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-    (hA : Definable3 M fun α l F ↦ α ∈ aleph2In M ∧ F ∈ fsNicePreorders M ∧ A α l F) :
-    ∃ book ∈ M, ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book ∧
-      (∀ β ∈ aleph2In M, FSStageGood M β (fsIterLe M book β) (apply book β) →
-        A β (fsIterLe M book β) (apply book β)) ∧
-      ∀ F ∈ fsNicePreorders M, ∀ α₀ ∈ aleph2In M,
-        (∀ α ∈ aleph2In M, α₀ ∈ α → A α (fsIterLe M book α) F) →
-        ∃ α ∈ aleph2In M, α₀ ∈ α ∧ apply book α = F := by
-  obtain ⟨raw, hr, hrf, hrh⟩ := exists_fsBookkeeping_of_pow1To2 (M := M) hp
-  have hN : fsNicePreorders M ∈ M := fsNicePreorders_mem
-  have hri := isFunction_of_isFunc hrf
-  have hB : b3FBad M ∈ fsNicePreorders M := b3FBad_mem_fsNicePreorders
-  let Good (α l F : ZFSet.{u}) : Prop :=
-    ZFSet.pair α F ∈ raw ∧ α ∈ aleph2In M ∧ F ∈ fsNicePreorders M ∧ A α l F
-  have hG : Definable3 M Good :=
-    ((Delta0Pred.pair_mem_const trans nonempty hr 0 2).toDefinable.and hA).of_iff
-      fun _ _ ↦ Iff.rfl
-  have hE : DefinablePred M (fun ρ ↦ ∃ F ∈ M, Good (ρ 0) (ρ 1) F) :=
-    (DefinablePred.reindex hG (fun | 0 => 1 | 1 => 2 | _ => 0)).ex
-  let Choose (α l F : ZFSet.{u}) : Prop :=
-    Good α l F ∨ (¬ ∃ F' ∈ M, Good α l F') ∧ F = b3FBad M
-  have hC : Definable3 M Choose :=
-    DefinablePred.or hG (hE.not.and (DefinablePred.eq_const (trans hN hB) 2))
-  obtain ⟨book, hb, hbf, hbs⟩ := b3_exists_dynamic_fsBook hC fun α _ l _ ↦ by
-    by_cases h : ∃ F' ∈ M, Good α l F'
-    · obtain ⟨F, hF, hFG⟩ := h
-      refine ⟨F, ⟨hFG.2.2.1, .inl hFG⟩, fun F' ⟨_, h'⟩ ↦ ?_⟩
-      rcases h' with h' | ⟨h', -⟩
-      · exact hri.2 _ _ _ h'.1 hFG.1
-      · exact (h' ⟨F, hF, hFG⟩).elim
-    · refine ⟨b3FBad M, ⟨hB, .inr ⟨h, rfl⟩⟩, fun F' ⟨hF', h'⟩ ↦ ?_⟩
-      rcases h' with h' | ⟨-, h'⟩
-      · exact (h ⟨F', trans hN hF', h'⟩).elim
-      · exact h'
-  refine ⟨book, hb, hbf, fun β hβ hg ↦ ?_, fun F hF α₀ hα₀ h ↦ ?_⟩
-  · rcases hbs β hβ with h | ⟨-, h⟩
-    · exact h.2.2.2
-    · let P := fsIterPoset M book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)
-      rw [h] at hg
-      exact (b3_not_fsIsPreorder_fBad P.one_mem_P (P.le_refl ∅ P.one_mem_P) hg.1).elim
-  · obtain ⟨α, hα, hα₀α, hrα⟩ := hrh F hF α₀ hα₀
-    have hp : ZFSet.pair α F ∈ raw :=
-      hrα ▸ pair_apply_mem hri ((dom_eq_of_isFunc hrf).symm ▸ hα)
-    have hFG : Good α (fsIterLe M book α) F := ⟨hp, hα, hF, h α hα hα₀α⟩
-    refine ⟨α, hα, hα₀α, ?_⟩
-    rcases hbs α hα with h' | ⟨h', -⟩
-    · exact hri.2 _ _ _ h'.1 hp
-    · exact (h' ⟨F, trans hN hF, hFG⟩).elim
-
 /-- If `2^ℵ₁ = ℵ₂` and there is a filling family in which initial segments recur, then some ccc
 extension satisfies Martin's axiom for `σ`-centred posets and has no Souslin tree, while `MA(ℵ₁)`
 fails in it. -/

@@ -75,7 +75,8 @@ theorem exists_late_companion (hB : B.UsesAll I L) (hG : IsGeneric (B.poset B.in
         Companion (M.extend _ hK).carrier I L (B.rel hα (B.res G α)) S := by
   have hW := aleph1In_mem (M := M.carrier)
   have ho := isOrdinal_aleph2In (M := M.carrier)
-  obtain ⟨F, hF, -, hFS⟩ := b3_exists_fsNicePreorder_of_subset M B.mem B.func B.index_top hG hS hSs
+  obtain ⟨F, hF, -, hFS⟩ := (fsFrame M.carrier).exists_name_of_subset B.mem B.func
+      B.index_top (fsIter_hasCCC M B.mem B.func _ B.index_top) hG hS hSs
   obtain ⟨β, hβ, hFs⟩ := fsNicePreorder_support_bound hF
   have hWW : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
       (aleph1In M.carrier) :=

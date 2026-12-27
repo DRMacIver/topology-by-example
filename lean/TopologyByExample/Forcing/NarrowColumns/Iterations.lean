@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.NarrowColumns.Projection
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

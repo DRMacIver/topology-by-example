@@ -16,8 +16,8 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 Consider a mixed iteration of length `ω₂` in which every name for a relation on `ω₁` occurs
 cofinally often.
 
-* `Frame.IsMixed.existsQSetIn`: the final model has an uncountable `Q`-set.
-* `Frame.IsMixed.exists_filter`: in the final model, a poset of size at most `ℵ₁` whose copies on
+* `FSFrame.IsMixed.existsQSetIn`: the final model has an uncountable `Q`-set.
+* `FSFrame.IsMixed.exists_filter`: in the final model, a poset of size at most `ℵ₁` whose copies on
   `ω₁` are admissible has a filter which meets any `ℵ₁` given dense sets.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerQSet.Separate` and
@@ -35,11 +35,11 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel HechlerSouslin
 
-namespace Frame
+namespace FSFrame
 
 section
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- The extension by an earlier stage is contained in the final model. -/
@@ -270,7 +270,7 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
           hA.trans _ hr _ (ret_mem h0) _ ha ((pair_mem_pad h0).mp h1).2.2 ((hpad ha).mp hξa).2,
           hA.trans _ hr _ (ret_mem h0) _ hb ((pair_mem_pad h0).mp h2).2.2 ((hpad hb).mp hηb).2⟩)
     fun γ hγ ↦ by
-      obtain ⟨η, hη, hηE⟩ := hHm _ (Frame.row_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
+      obtain ⟨η, hη, hηE⟩ := hHm _ (FSFrame.row_mem (hsK h1) hEK (hsK (trans h1 hγ))) fun ξ hξ ↦ by
         obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ _ (ret_mem (a := ξ) h0)
         exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hoW hη, (pair_mem_pad h0).mpr
           ⟨hoW hη, hξ, by rwa [ret_of_mem hη]⟩⟩
@@ -281,6 +281,6 @@ theorem exists_filter {Q : ForcingPoset (M.extend _ hG).carrier}
 
 end IsMixed
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

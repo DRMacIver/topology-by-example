@@ -109,37 +109,6 @@ theorem exists_comp (hW : W ∈ N) (hP : P ∈ N) (hπ : π ∈ N) (hπf : ZFSet
   · obtain ⟨y, hy, hu⟩ := hcf.2 _ (apply_mem_codomain hπf hξ)
     exact ⟨y, (hm ξ hξ y).mpr hy, fun y' hy' ↦ hu y' ((hm ξ hξ y').mp hy')⟩
 
-/-- Finite sets of one colour have lower bounds when the colour classes are directed. -/
-private theorem centredColours_of_directed {R c Fn : ZFSet.{u}} (h0 : ∅ ∈ W)
-    (hFn : ∀ A ∈ Fn, A ⊆ W ∧ Set.Finite {x | x ∈ A}) (hrefl : ∀ ξ ∈ W, ZFSet.pair ξ ξ ∈ R)
-    (htrans : ∀ ξ ∈ W, ∀ η ∈ W, ∀ ζ ∈ W, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R →
-      ZFSet.pair ξ ζ ∈ R)
-    (h : ∀ n ∈ ZFSet.omega, ∀ ξ ∈ W, ∀ η ∈ W, ZFSet.pair ξ n ∈ c → ZFSet.pair η n ∈ c →
-      ∃ ζ ∈ W, ZFSet.pair ζ n ∈ c ∧ ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R) :
-    CentredColours W Fn R c := by
-  intro n hn A hA hAc
-  obtain ⟨hAW, hAf⟩ := hFn A hA
-  have key : ∀ S : Set ZFSet.{u}, S.Finite → (∀ ξ ∈ S, ξ ∈ W ∧ ZFSet.pair ξ n ∈ c) →
-      S = ∅ ∨ ∃ ζ ∈ W, ZFSet.pair ζ n ∈ c ∧ ∀ ξ ∈ S, ZFSet.pair ζ ξ ∈ R := by
-    intro S hS
-    induction S, hS using Set.Finite.induction_on with
-    | empty => exact fun _ ↦ .inl rfl
-    | @insert x S _ _ ih =>
-      intro hall
-      obtain ⟨hx, hxn⟩ := hall x (Set.mem_insert _ _)
-      right
-      rcases ih fun ξ hξ ↦ hall ξ (Set.mem_insert_of_mem _ hξ) with rfl | ⟨ζ, hζ, hζn, hb⟩
-      · refine ⟨x, hx, hxn, fun ξ hξ ↦ ?_⟩
-        rcases hξ with rfl | hξ
-        exacts [hrefl _ hx, hξ.elim]
-      · obtain ⟨ζ', hζ', hn', h1, h2⟩ := h n hn x hx ζ hζ hxn hζn
-        refine ⟨ζ', hζ', hn', fun ξ hξ ↦ ?_⟩
-        rcases hξ with rfl | hξ
-        exacts [h1, htrans _ hζ' _ hζ _ (hall ξ (Set.mem_insert_of_mem _ hξ)).1 h2 (hb ξ hξ)]
-  rcases key _ hAf fun ξ hξ ↦ ⟨hAW hξ, hAc ξ hξ⟩ with he | ⟨ζ, hζ, -, h⟩
-  · exact ⟨∅, h0, fun ξ hξ ↦ ((Set.ext_iff.mp he ξ).mp hξ).elim⟩
-  · exact ⟨ζ, hζ, h⟩
-
 /-- A poset which is the image of `ω₁` gives a relation on `ω₁` which belongs to the class. -/
 theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} (hd : d.In N)
     (hW : d.W = aleph1In N) (hFn : ∀ A ∈ Fn, A ⊆ d.W ∧ Set.Finite {x | x ∈ A}) (hI : I ∈ N)
@@ -223,7 +192,7 @@ theorem exists_pullback {d : EscapeData.{u}} {Fn I : ZFSet.{u}} {s : Prop} (hd :
   · obtain ⟨c', hc', hcf, hcm⟩ := exists_comp hd.W Q.P_mem hπ hπf omega_mem hc hL.colour
     obtain ⟨e', he', hef, hem⟩ := exists_comp hd.W Q.P_mem hπ hπf hd.Z he hL.label
     refine ⟨c', hc', hcf.1, e', he', hef.1, hpre, .inl ⟨⟨hcf, hef,
-      fun ζ hζ η hη hle n hn hηn z hz hηz ↦ ?_⟩, centredColours_of_directed h0 hFn hrefl htrans
+      fun ζ hζ η hη hle n hn hηn z hz hηz ↦ ?_⟩, centredColours_of_directed ⟨∅, h0⟩ hFn hrefl htrans
         fun n hn ξ hξ η hη h1 h2 ↦ ?_⟩⟩
     · obtain ⟨O, hO, hOz, h⟩ := hL.compat _ _ ((hR ζ hζ η hη).mp hle) n hn ((hcm η hη n).mp hηn) z
         hz ((hem η hη z).mp hηz)

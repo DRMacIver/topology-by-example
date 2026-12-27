@@ -100,10 +100,10 @@ theorem realised_narrow_qset_noTree_towerFamily :
   obtain ⟨K, M₀, hKM, hK, h1, ht, hCH, hc, hp, -⟩ := exists_coherent_tower.{u}
   obtain ⟨M, d, hd, -⟩ := exists_labelGround hKM hK h1 ht hCH hc hp
   obtain ⟨P, G, hG, hP, -, hc', hp', hs, hb, hC, hn, hQ, hMA⟩ := hd.exists_model
-    (Frame.pointPoset M.carrier) (Frame.pointPoset_ccc M.carrier) (ZFSet.mem_singleton.mpr rfl)
+    (FSFrame.pointPoset M.carrier) (FSFrame.pointPoset_ccc M.carrier) (ZFSet.mem_singleton.mpr rfl)
     fun s hs s' hs' _ ↦ by
       rw [ZFSet.mem_singleton.mp hs, ZFSet.mem_singleton.mp hs']
-      have h := (Frame.pointPoset M.carrier).one_mem_P
+      have h := (FSFrame.pointPoset M.carrier).one_mem_P
       exact ⟨_, h, ForcingPoset.le_refl _ _ h, ForcingPoset.le_refl _ _ h⟩
   have hv : Values (M.extend P hG) := ⟨hc', hp', hs, hb, hC, hn⟩
   have hT := LongMixedTower.not_existsBinarySouslinTreeIn_of_martin

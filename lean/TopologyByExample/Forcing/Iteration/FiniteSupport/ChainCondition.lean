@@ -17,10 +17,10 @@ condition in the extension by the earlier stages and by `T`, then the product of
 `T` has the countable chain condition. If `T` has one point, this is the countable chain condition
 of the iteration.
 
-* `Frame.prod_ccc`: the countable chain condition of the product.
-* `Frame.ccc`: the countable chain condition of the iteration.
-* `Frame.stageCCC_of_sigmaCentred`: `σ`-centred iterands satisfy the hypothesis for every `T`.
-* `Frame.cccPreorders_hasCCC`: the countable chain condition of an iteration of ccc preorders.
+* `FSFrame.prod_ccc`: the countable chain condition of the product.
+* `FSFrame.ccc`: the countable chain condition of the iteration.
+* `FSFrame.stageCCC_of_sigmaCentred`: `σ`-centred iterands satisfy the hypothesis for every `T`.
+* `FSFrame.cccPreorders_hasCCC`: the countable chain condition of an iteration of ccc preorders.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
@@ -34,7 +34,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-namespace Frame
+namespace FSFrame
 
 /-- Every subset in `N` of `W` whose members have pairwise no common lower bound in `W` with respect
 to `R` is countable in `N`. -/
@@ -44,7 +44,7 @@ def RelCCC (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop :=
 
 section CTM
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- The poset before the stage `β`. -/
@@ -309,7 +309,7 @@ theorem pointPoset_ccc (M : Set ZFSet.{u}) [TransitiveModel M] : HasCCC M (point
 
 section CTM
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- If the iterands have the countable chain condition in the extensions by the earlier part and by
@@ -397,11 +397,11 @@ theorem stageCCC_of_sigmaCentred (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (
 
 end CTM
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- An iterand that is ccc in the extension by the earlier stages satisfies the condition of
-`Frame.ccc`. -/
+`FSFrame.ccc`. -/
 theorem stageCCC_pointPoset {β : ZFSet.{u}} (hβ : β ∈ I.L)
     (h : ∀ (hg : I.Good β (I.le book β) (apply book β)) (K : Set ZFSet.{u})
       (hK : IsGeneric (I.before hb hbf hβ) K), HasCCC (M.extend _ hK).carrier
@@ -448,7 +448,7 @@ theorem cccPreorders_good_iff {L : ZFSet.{u}} (hL : L ∈ M.carrier) (ho : ZFSet
           HasCCC (M.extend _ hK).carrier
             (namedPoset (P := (cccPreorders hL ho).poset book hb hbf α hα) aleph1In_mem
               (cccPreorders hL ho).zero (trans (cccPreorders hL ho).names_mem hF) h hK) := by
-  let I : Frame M.carrier := cccPreorders hL ho
+  let I : FSFrame M.carrier := cccPreorders hL ho
   have hC := cntSubsetsIn_mem (I.conds_mem hL)
   have key (h) := namesCCC_iff (h0 := I.zero) hP (trans I.names_mem hF) (funsIn_mem aleph1In_mem hC)
     (fun g hg hgf ↦ ?_) h
@@ -470,6 +470,6 @@ theorem cccPreorders_hasCCC {L : ZFSet.{u}} (hL : L ∈ M.carrier) (ho : ZFSet.I
     (apply_mem_codomain hbf hβ)).mp hg
   exact h K hK
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

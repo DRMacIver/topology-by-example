@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Tall
 
-open TransitiveModel CoherentTree _root_.TopologyByExample.Forcing.Frame HechlerSouslin
+open TransitiveModel CoherentTree _root_.TopologyByExample.Forcing.FSFrame HechlerSouslin
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {S W : ZFSet.{u}}
 
@@ -79,10 +79,11 @@ theorem RowsFor.martin_tree (hW : W = aleph1In N) (hS : S ∈ N)
   · obtain ⟨x, hx, he⟩ := hit a ha
     exact ⟨x, sub hx, he⟩
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
-theorem TreeBook.policy (h : TreeBook I S hb hbf raw) (hW : I.W = aleph1In M.carrier) :
+theorem TreeBook.policy [I.AllPreorders] (h : TreeBook I S hb hbf raw)
+    (hW : I.W = aleph1In M.carrier) :
     Policy I hb hbf raw (TreeAccept S I.W) :=
   ⟨(h.toBook hW).ccc, fun α hα ↦ (h α hα).1, fun _ ↦ (h.toBook hW).good,
     fun α hα K hK ha ↦ (((h α hα).2 K hK).resolve_right fun hn ↦ hn.1 ha).2⟩

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SouslinExtension.QSet
 public import TopologyByExample.Forcing.SouslinExtension.Sequences
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
 # Cardinal characteristics after forcing with a Souslin tree
@@ -56,22 +56,15 @@ private theorem antichains_le_continuum (P : ForcingPoset M) (hc : HasCCC M P)
     HasInjectionIn M (antichainsIn M P) (powersetIn M ZFSet.omega) := by
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 : aleph1In M ∈ M := aleph1In_mem
-  have hA := antichainsIn_mem P
   have hPW := powersetIn_mem hW
   have hWW := prod_mem hW hW
-  obtain ⟨e, he, hei⟩ := hP
-  obtain ⟨D, hD, hDs, hsurj⟩ := b3_ch_ccc_surj_antichains P hc h1 he hei
-  have hF := funsIn_mem hW (insert_mem h1 h1)
-  exact hasInjectionIn_trans hA hD hPW (hasInjectionIn_of_hasSurjectionIn hA hD hsurj)
-    (hasInjectionIn_trans hD hF hPW (hasInjectionIn_of_subset hD hDs)
-      (hasInjectionIn_trans hF (funsIn_mem hW h1) hPW
-        (b3_ch_ccc_funs_k1_inj h1 (b3_card_insert_self_inj h1 omega_subset_aleph1In))
-        (hasInjectionIn_trans (funsIn_mem hW h1) (funsIn_mem hW hPW) hPW
-          (hasInjectionIn_funsIn_of_codomain hW h1 hPW (hasInjectionIn_cardSuccIn_powersetIn hW))
-          (hasInjectionIn_trans (funsIn_mem hW hPW) (powersetIn_mem hWW) hPW
-            (hasInjectionIn_funsIn_powersetIn hW hW)
-            (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW
-              hasInjectionIn_omega_prod_omega)))))
+  exact hasInjectionIn_trans (antichainsIn_mem P) (funsIn_mem hW h1) hPW
+    (hasInjectionIn_antichainsIn_funsIn P hc h1 omega_subset_aleph1In hP)
+    (hasInjectionIn_trans (funsIn_mem hW h1) (funsIn_mem hW hPW) hPW
+      (hasInjectionIn_funsIn_of_codomain hW h1 hPW (hasInjectionIn_cardSuccIn_powersetIn hW))
+      (hasInjectionIn_trans (funsIn_mem hW hPW) (powersetIn_mem hWW) hPW
+        (hasInjectionIn_funsIn_powersetIn hW hW)
+        (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW hasInjectionIn_omega_prod_omega)))
 
 end Ground
 

@@ -69,7 +69,7 @@ theorem exists_short_hechler (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
       (∀ β ∈ aleph1In (M.extend P hG).carrier, ∃ K : CTM.{u}, K.carrier = V β) ∧
       ∀ A ∈ M.carrier, ∃ S ∈ (M.extend P hG).carrier, ∀ β ∈ aleph1In (M.extend P hG).carrier,
         ∀ x, x ⊆ A → (ZFSet.pair β x ∈ S ↔ x ∈ V β) := by
-  let I := Frame.short M.carrier
+  let I := FSFrame.short M.carrier
   have hL : I.L = aleph1In M.carrier := rfl
   have hLi := ZFSet.mem_insert I.L I.L
   have hpow := hasInjectionIn_trans (powersetIn_mem aleph1In_mem) (powersetIn_mem omega_mem)
@@ -78,7 +78,7 @@ theorem exists_short_hechler (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
     (hasInjectionIn_card_prod_self aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
     fun book hb hbf α hα hP K hK ↦ by
       have h := (ccc_aleph2_poset_pow1To2_of_pow1To2 M _ hP
-        (Frame.hasInjectionIn_conds_short (ZFSet.mem_insert_of_mem _ hα)) hpow hK).1
+        (FSFrame.hasInjectionIn_conds_short (ZFSet.mem_insert_of_mem _ hα)) hpow hK).1
       rwa [ccc_aleph2In_eq M _ hP hK] at h
   have hccc := h.ccc hLi
   obtain ⟨G, hG, -⟩ := exists_generic M (I.poset book hb hbf I.L hLi) (ForcingPoset.one_mem_P _)
@@ -110,7 +110,7 @@ theorem exists_short_hechler (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
       h1 f (mem_omegaFunsIn.mpr ⟨hlev ▸ hf, hff⟩)⟩, c, mem_cantorRealsIn.mpr ⟨hsub hcN, hcf⟩,
       fun T hT ↦ h2 T (hlev ▸ hT)⟩
   have h1 : aleph1In (M.extend _ hG).carrier = I.L := ccc_aleph1In_eq M _ hccc hG
-  refine ⟨_, G, hG, I.level G, hccc, Frame.hasInjectionIn_conds_short hLi, fun W hW hWT ↦ ?_,
+  refine ⟨_, G, hG, I.level G, hccc, FSFrame.hasInjectionIn_conds_short hLi, fun W hW hWT ↦ ?_,
     I.isLevels hb hbf hL (fun α hα ↦ h.ccc hα) hG, ?_, ?_, ?_, ?_⟩
   · exact b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hW hWT
       (h.prod_ccc (b3SouslinTreePoset_hasCCC W hW hWT) hLi) hG

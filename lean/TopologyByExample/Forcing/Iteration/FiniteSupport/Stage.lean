@@ -15,10 +15,10 @@ In the extension by a generic filter of the stage `α`, the name of the iterand 
 `W`. If the name belongs to the class of the frame, then this relation is a preorder with largest
 element `∅`.
 
-* `Frame.eval`: the relation given by a name.
-* `Frame.stagePoset`: the iterand, a poset of the extension.
-* `Frame.cccPreorders`: the frame of the names for ccc preorders on `ω₁`.
-* `Frame.iter_isPreorder_iff`: the names whose relation is a preorder in every extension.
+* `FSFrame.eval`: the relation given by a name.
+* `FSFrame.stagePoset`: the iterand, a poset of the extension.
+* `FSFrame.cccPreorders`: the frame of the names for ccc preorders on `ω₁`.
+* `FSFrame.iter_isPreorder_iff`: the names whose relation is a preorder in every extension.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
@@ -32,11 +32,11 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-namespace Frame
+namespace FSFrame
 
 section
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : Frame M)
+variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M)
 
 /-- The relation on `W` named by `F` for the generic set `G`. -/
 def eval (F G : ZFSet.{u}) : ZFSet.{u} := nameValue (ZFSet.prod I.W I.W) F G
@@ -52,7 +52,7 @@ theorem eval_mem_ext {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- The frame of the iterations of preorders on `ω₁` with the countable chain condition. -/
 @[simps W L Good]
-def cccPreorders {L : ZFSet.{u}} (hL : L ∈ M) (ho : ZFSet.IsOrdinal L) : Frame M where
+def cccPreorders {L : ZFSet.{u}} (hL : L ∈ M) (ho : ZFSet.IsOrdinal L) : FSFrame M where
   W := aleph1In M
   L := L
   W_mem := aleph1In_mem
@@ -79,7 +79,7 @@ end
 
 section Extension
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book α β F p ξ η : ZFSet.{u}}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book α β F p ξ η : ZFSet.{u}}
   (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book) (hα : α ∈ insert I.L I.L)
 
 /-- A condition forces a pair to belong to a named relation if and only if the pair belongs to the
@@ -112,6 +112,6 @@ theorem iter_isPreorder_iff (hF : F ∈ I.names) :
 
 end Extension
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

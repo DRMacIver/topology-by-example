@@ -1364,14 +1364,7 @@ theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
       (TransitiveModel.powersetIn M₂.carrier (aleph1In M₂.carrier)) (aleph2In M₂.carrier) :=
     (ccc_aleph2_poset_pow1To2_of_pow1To2 M₁ Q hCCC_Q hQInj hPow1To2_1 hH).2
   -- Step 3: Length-`ω₂` FS iteration of `σ`-centred posets of size `≤ ℵ₁` over `M₂`.
-  obtain ⟨book, hBookM, hBookFunc, hBookSC, hBookHit⟩ :=
-    b3_exists_sigmaCentred_book (M := M₂.carrier) hPow1To2_2
-  let P₂ := fsIterPoset M₂.carrier book hBookM hBookFunc (aleph2In M₂.carrier)
-    (ZFSet.mem_insert _ _)
-  have hCCC₂ : HasCCC M₂.carrier P₂ :=
-    fsIter_hasCCC M₂ hBookM hBookFunc (aleph2In M₂.carrier) (ZFSet.mem_insert _ _)
-  have hP₂Inj : HasInjectionIn M₂.carrier P₂.P (aleph2In M₂.carrier) :=
-    hasInjectionIn_fsDomain_aleph2 (M := M₂.carrier)
+  obtain ⟨P₂, hCCC₂, hP₂Inj, hP₂⟩ := exists_forces_b3MAaleph1SigmaCentred M₂ hPow1To2_2
   obtain ⟨K, hK, _⟩ := exists_generic M₂ P₂ P₂.one_mem_P
   let M₆b := M₂.extend P₂ hK
   have : TransitiveModel M₆b.carrier := M₆b.model
@@ -1380,15 +1373,9 @@ theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
   obtain ⟨hPowWTo2, hPow1To2⟩ :=
     ccc_aleph2_poset_pow1To2_of_pow1To2 M₂ P₂ hCCC₂ hP₂Inj hPow1To2_2 hK
   -- Verify all Model 6b properties!
+  obtain ⟨hMA1SC, hT₂⟩ := hP₂ K hK
   have hST : ExistsBinarySouslinTreeIn M₆b.carrier :=
-    ⟨T₀, hSub26 (hSub12 (hSub01 hT₀M₀)),
-      fsIter_sigmaCentred_preserves_binarySouslinTree M₂ hBookM hBookFunc
-        (fun β hβ2 hGood Gβ hGβ => (b3_fsIter_isSigmaCentred_iff M₂ hBookM hBookFunc
-          (ZFSet.mem_insert_of_mem _ hβ2) (apply_mem_codomain hBookFunc hβ2) hGood.1).mp
-          (hBookSC β hβ2 hGood) Gβ hGβ)
-        (ZFSet.mem_insert _ _) hK (hSub12 (hSub01 hT₀M₀)) hST₂⟩
-  have hMA1SC : b3MAaleph1SigmaCentred M₆b.carrier :=
-    b3_fsIter_satisfies_MA_aleph1_sigmaCentred M₂ hBookM hBookFunc hBookHit hK
+    ⟨T₀, hSub26 (hSub12 (hSub01 hT₀M₀)), hT₂ T₀ (hSub12 (hSub01 hT₀M₀)) hST₂⟩
   have hNotCH : ¬ CHIn M₆b.carrier := m6b_ma_aleph1_sigmaCentred_implies_not_chIn hMA1SC
   have h2ToPowW : HasInjectionIn M₆b.carrier (aleph2In M₆b.carrier)
       (TransitiveModel.powersetIn M₆b.carrier ZFSet.omega) :=

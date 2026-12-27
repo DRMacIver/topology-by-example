@@ -14,12 +14,12 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 /-!
 # Forcing axioms in the final models of finite support iterations
 
-* `Frame.exists_filter`: the forcing axiom for a class of names. The bookkeeping function uses the
+* `FSFrame.exists_filter`: the forcing axiom for a class of names. The bookkeeping function uses the
   names which are in the class at all late stages.
-* `Frame.cccPreorders_good`: a name whose values are preorders with bounded antichains is used.
-* `Frame.cccPreorders_exists_filter`: the forcing axiom for a class of posets of size `ℵ₁` that is
+* `FSFrame.cccPreorders_good`: a name whose values are preorders with bounded antichains is used.
+* `FSFrame.cccPreorders_exists_filter`: the forcing axiom for a class of posets of size `ℵ₁` that is
   given by the existence of a witness with a first-order property.
-* `Frame.cccPreorders_martinAxiomAleph1In`: Martin's axiom at `ℵ₁`.
+* `FSFrame.cccPreorders_martinAxiomAleph1In`: Martin's axiom at `ℵ₁`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -33,9 +33,9 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel ZFFormula
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book κ : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book κ : ZFSet.{u}}
   (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- Suppose that the book uses each name which satisfies `A` at all late stages, and that `F` names
@@ -137,7 +137,7 @@ theorem cccPreorders_good {L : ZFSet.{u}} (hLM : L ∈ M.carrier) (ho : ZFSet.Is
       BoundedPreorder (M.extend _ hK).carrier (aleph1In M.carrier) ((cccPreorders hLM ho).eval F
         (genericSet ((cccPreorders hLM ho).before hb hbf hα) K))) :
     (cccPreorders hLM ho).Good α ((cccPreorders hLM ho).le book α) F := by
-  let I : Frame M.carrier := cccPreorders hLM ho
+  let I : FSFrame M.carrier := cccPreorders hLM ho
   have hα' := ZFSet.mem_insert_of_mem L hα
   have hP := cccPreorders_hasCCC hb hLM ho hbf α hα'
   have hpre : NamesPreorder (aleph1In M.carrier) (I.conds α) (I.le book α) ∅ F :=
@@ -195,7 +195,7 @@ theorem cccPreorders_exists_filter {L : ZFSet.{u}} (hLM : L ∈ M.carrier) (ho :
     ∃ H ∈ (M.extend _ hG).carrier, H ⊆ Q.P ∧ Q.one ∈ H ∧
       (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
       (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧ ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D := by
-  let I : Frame M.carrier := cccPreorders hLM ho
+  let I : FSFrame M.carrier := cccPreorders hLM ho
   have hw : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hww := prod_mem hw hw
   have hwi := hasInjectionIn_of_subset (M := M.carrier) hw fun _ h ↦ h
@@ -250,6 +250,6 @@ theorem cccPreorders_martinAxiomAleph1In {L : ZFSet.{u}} (hLM : L ∈ M.carrier)
     rw [h1] at h'
     exact h'
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

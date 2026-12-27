@@ -20,7 +20,7 @@ functions of the model, and a sequence of zeros and ones avoiding every nowhere 
 model, and which keeps a given family of functions unbounded.
 
 * `DifferentStage`: the properties of the preorder.
-* `Frame.exists_different_book`: iterations of such stages, given their existence.
+* `FSFrame.exists_different_book`: iterations of such stages, given their existence.
 * `DifferentStage.exists_different`, `DifferentStage.exists_cohen`: the reals which are added.
 
 The proofs are adapted from `TopologyByExample.Forcing.CanjarIteration`.
@@ -150,7 +150,7 @@ private theorem pure_property : PureFormula (Property.{u}) := by
 
 private theorem property_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R O Q B : ZFSet.{u}}
     {a : ZFSet.{u}} (hQ : Q ∈ T) (hB : B ∈ T) :
-    Property T (Frame.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair Q B)) a) ↔
+    Property T (FSFrame.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair Q B)) a) ↔
       (Unbounded T O B ∧ DifferentStage T O ZFSet.omega Q B R) ∨
       (¬ Unbounded T O B ∧ ∀ ξ ∈ O, ∀ η ∈ O, ZFSet.pair ξ η ∈ R) := by
   constructor
@@ -231,9 +231,9 @@ private theorem isSigmaCentredIn_of_hasColours {N : Set ZFSet.{u}} [TransitiveMo
     refine sep_mem' hP ?_
     zfdef
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} (I : Frame M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier)
 
 /-- The iterand at `β` is a stage as long as the family `B` is unbounded. -/
 @[expose] def IsDifferentBook (B : ZFSet.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
@@ -323,7 +323,7 @@ theorem IsDifferentBook.ccc (h : I.IsDifferentBook B hb hbf) {α : ZFSet.{u}}
     (hα : α ∈ insert I.L I.L) : HasCCC M.carrier (I.poset book hb hbf α hα) :=
   I.ccc hb hbf α hα fun β hβ _ ↦ (h β hβ).2.1 _
 
-end Frame
+end FSFrame
 
 section Filter
 

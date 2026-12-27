@@ -26,11 +26,11 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.Frame
+namespace TopologyByExample.Forcing.FSFrame
 
 open TransitiveModel LargeMASplitting _root_.TopologyByExample.Forcing.SplittingColumns
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book α β ζ : ZFSet.{u}}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book α β ζ : ZFSet.{u}}
   (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- Projection from an iteration onto an initial stage by restriction. -/
@@ -163,6 +163,6 @@ theorem fewTraces_remainder (hW : I.W = aleph1In M.carrier)
     exact ⟨_, ⟨hβ', hz, rfl⟩, I.projects_remainder hb hbf hK hδ hβ' hd hz
       ((I.ordinal hδ).isTransitive _ hβ)⟩
 
-end TopologyByExample.Forcing.Frame
+end TopologyByExample.Forcing.FSFrame
 
-assert_standard_axioms TopologyByExample.Forcing.Frame.fewTraces_remainder
+assert_standard_axioms TopologyByExample.Forcing.FSFrame.fewTraces_remainder

@@ -39,7 +39,7 @@ universe u
 namespace TopologyByExample.Forcing.LongMixedTower
 
 open TransitiveModel Hechler HechlerSouslin CoherentTree CompactnessFails
-open _root_.TopologyByExample.Forcing.Frame
+open _root_.TopologyByExample.Forcing.FSFrame
 
 /-- The final model of the mixed iteration for a poset on `t`. -/
 private theorem exists_long_mixed (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
@@ -87,7 +87,7 @@ private theorem exists_long_mixed (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carr
   have hccc := h.ccc hrf' hB.B_mem rfl hTc hT _ hLi
   obtain ⟨G, hG, -⟩ := exists_generic M (I.poset book hb hbf I.L hLi) (ForcingPoset.one_mem_P _)
   obtain ⟨hcG, hpG⟩ := continuum_of_ccc M _ hccc (hasInjectionIn_conds_wide hLi) hc hp hG
-  obtain ⟨hbo, hco⟩ := Frame.not_bounding_and_not_meagreCovering rfl hccc (fun α hα ↦ by
+  obtain ⟨hbo, hco⟩ := FSFrame.not_bounding_and_not_meagreCovering rfl hccc (fun α hα ↦ by
     obtain ⟨β, hβ, hαβ, he⟩ := hhit _ h0 α hα
     exact ⟨β, hβ, hαβ, h.isHechlerStage hβ he⟩) hG
   have hS := h.eventuallySplits hrf' hB.B_mem rfl hTc hT hA hs _ hLi G hG

@@ -74,7 +74,7 @@ theorem exists_long_hechler (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
       SplittingNumberEqAleph1In (M.extend P hG).carrier ∧
       ¬ BoundingNumberEqAleph1In (M.extend P hG).carrier ∧
       ¬ MeagreCoveringEqAleph1In (M.extend P hG).carrier := by
-  let I := Frame.wide M.carrier
+  let I := FSFrame.wide M.carrier
   have hLi := ZFSet.mem_insert I.L I.L
   have hpow := hasInjectionIn_trans (powersetIn_mem aleph1In_mem) (powersetIn_mem omega_mem)
     aleph2In_mem hp hc.2
@@ -82,12 +82,12 @@ theorem exists_long_hechler (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
     (hasInjectionIn_card_prod_self aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
     fun book hb hbf α hα hP K hK ↦ by
       have h := (ccc_aleph2_poset_pow1To2_of_pow1To2 M _ hP
-        (Frame.hasInjectionIn_conds_wide (ZFSet.mem_insert_of_mem _ hα)) hpow hK).1
+        (FSFrame.hasInjectionIn_conds_wide (ZFSet.mem_insert_of_mem _ hα)) hpow hK).1
       rwa [ccc_aleph2In_eq M _ hP hK] at h
   have hccc := h.ccc hLi
   obtain ⟨G, hG, -⟩ := exists_generic M (I.poset book hb hbf I.L hLi) (ForcingPoset.one_mem_P _)
-  obtain ⟨hcG, hpG⟩ := continuum_of_ccc M _ hccc (Frame.hasInjectionIn_conds_wide hLi) hc hp hG
-  obtain ⟨hB, hC⟩ := Frame.not_bounding_and_not_meagreCovering rfl hccc (fun α hα ↦ by
+  obtain ⟨hcG, hpG⟩ := continuum_of_ccc M _ hccc (FSFrame.hasInjectionIn_conds_wide hLi) hc hp hG
+  obtain ⟨hB, hC⟩ := FSFrame.not_bounding_and_not_meagreCovering rfl hccc (fun α hα ↦ by
     have hα' := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2 α hα
     exact ⟨_, hα', ZFSet.mem_insert _ _, (h _ hα').1, (h _ hα').2.2⟩) hG
   have hS := h.eventuallySplits hA hs hLi hG

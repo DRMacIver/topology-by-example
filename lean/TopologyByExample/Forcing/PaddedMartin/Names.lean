@@ -27,10 +27,10 @@ namespace TopologyByExample.Forcing.PaddedMartin
 
 open TransitiveModel
 
-variable {N : Set ZFSet.{u}} [TransitiveModel N] {I : Frame N}
+variable {N : Set ZFSet.{u}} [TransitiveModel N] {I : FSFrame N}
 
 /-- Relation names with empty values outside the square of ω₁. -/
-@[expose] noncomputable def proposals (I : Frame N) : ZFSet.{u} :=
+@[expose] noncomputable def proposals (I : FSFrame N) : ZFSet.{u} :=
   ZFSet.sep (fun F ↦ ∀ z ∈ ZFSet.prod I.W I.W,
     z ∉ ZFSet.prod (aleph1In N) (aleph1In N) → ZFSet.pair z ∅ ∈ F) I.names
 
@@ -110,7 +110,7 @@ theorem proposals_le (h : aleph1In N ⊆ I.W) (hw : HasInjectionIn N I.W (aleph3
   exact ZFSet.ext fun _ ↦ ⟨fun h ↦ sub hF hF' hs hs' h, fun h ↦ sub hF' hF hs' hs h⟩
 
 
-variable {M : CTM.{u}} {J : Frame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} {J : FSFrame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc J.L J.names book} {G : Set ZFSet.{u}}
 
 /-- Every relation on ω₁ in the extension is proposed arbitrarily late. -/

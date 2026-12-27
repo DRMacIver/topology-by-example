@@ -101,11 +101,11 @@ theorem nameValue_isTwistName {Λ F F₂ G : ZFSet.{u}} (h : IsTwistName M Λ F 
 
 /-- The name `F` and the name for its twist are used at the stage `α` with the order `l`. For the
 names of preorders this says that the product with the coded poset is ccc. -/
-def TwistGood (I : Frame M) (Λ α l F : ZFSet.{u}) : Prop :=
+def TwistGood (I : FSFrame M) (Λ α l F : ZFSet.{u}) : Prop :=
   I.Good α l F ∧ ∃ F₂ ∈ I.names, IsTwistName M Λ F F₂ ∧ I.Good α l F₂
 
 /-- The condition on the names in the bookkeeping is definable. -/
-theorem definable3_twistGood (I : Frame M) {Λ : ZFSet.{u}} (hΛ : Λ ∈ M) :
+theorem definable3_twistGood (I : FSFrame M) {Λ : ZFSet.{u}} (hΛ : Λ ∈ M) :
     Definable3 M fun α l F ↦ α ∈ I.L ∧ F ∈ I.names ∧ TwistGood I Λ α l F := by
   have hg := I.good_definable
   have ht := definable2_isTwistName hΛ

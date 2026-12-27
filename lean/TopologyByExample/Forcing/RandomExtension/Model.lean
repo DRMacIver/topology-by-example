@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 public import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Splitting
 
@@ -86,18 +87,10 @@ private theorem randomPoset_card_le
 theorem antichains_card_le (P : ForcingPoset M) (hccc : HasCCC M P)
     (hP : HasInjectionIn M P.P (aleph2In M))
     (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
-    HasInjectionIn M (antichainsIn M P) (aleph2In M) := by
-  have hW : ZFSet.omega.{u} ∈ M := omega_mem
-  have h2 : aleph2In M ∈ M := aleph2In_mem
-  have hA := antichainsIn_mem P
-  obtain ⟨e, he, hei⟩ := hP
-  obtain ⟨D, hD, hDs, hsurj⟩ := b3_ch_ccc_surj_antichains P hccc h2 he hei
-  have hF := funsIn_mem hW (insert_mem h2 h2)
-  exact hasInjectionIn_trans hA hD h2 (hasInjectionIn_of_hasSurjectionIn hA hD hsurj)
-    (hasInjectionIn_trans hD hF h2 (hasInjectionIn_of_subset hD hDs)
-      (hasInjectionIn_trans hF (funsIn_mem hW h2) h2
-        (b3_ch_ccc_funs_k1_inj h2 (b3_card_insert_self_inj h2 (omega_subset_alephNatIn 2)))
-        (hasInjectionIn_omega_aleph2 hc)))
+    HasInjectionIn M (antichainsIn M P) (aleph2In M) :=
+  hasInjectionIn_trans (antichainsIn_mem P) (funsIn_mem omega_mem aleph2In_mem) aleph2In_mem
+    (hasInjectionIn_antichainsIn_funsIn P hccc aleph2In_mem (omega_subset_alephNatIn 2) hP)
+    (hasInjectionIn_omega_aleph2 hc)
 
 end Arithmetic
 

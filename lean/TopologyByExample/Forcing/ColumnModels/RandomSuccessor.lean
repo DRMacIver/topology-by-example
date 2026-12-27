@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ColumnModels.ContinuumReadings
 public import TopologyByExample.Forcing.ColumnModels.RandomSystem
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Preservation.ContinuumBound
 
 /-!
 # Adding `μ⁺` random reals
@@ -74,15 +74,9 @@ private theorem randomPoset_le {κ : ZFSet.{u}} (hκ : κ ∈ M) (hω : ZFSet.om
 private theorem antichains_le {κ : ZFSet.{u}} (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ)
     (P : ForcingPoset M) (hccc : HasCCC M P) (hP : HasInjectionIn M P.P κ)
     (hF : HasInjectionIn M (funsIn M ZFSet.omega κ) κ) :
-    HasInjectionIn M (antichainsIn M P) κ := by
-  have hA := antichainsIn_mem P
-  obtain ⟨e, he, hei⟩ := hP
-  obtain ⟨D, hD, hDs, hsurj⟩ := b3_ch_ccc_surj_antichains P hccc hκ he hei
-  have hF' := funsIn_mem (omega_mem (M := M)) (insert_mem hκ hκ)
-  exact hasInjectionIn_trans hA hD hκ (hasInjectionIn_of_hasSurjectionIn hA hD hsurj)
-    (hasInjectionIn_trans hD hF' hκ (hasInjectionIn_of_subset hD hDs)
-      (hasInjectionIn_trans hF' (funsIn_mem omega_mem hκ) hκ
-        (b3_ch_ccc_funs_k1_inj hκ (b3_card_insert_self_inj hκ hω)) hF))
+    HasInjectionIn M (antichainsIn M P) κ :=
+  hasInjectionIn_trans (antichainsIn_mem P) (funsIn_mem omega_mem hκ) hκ
+    (hasInjectionIn_antichainsIn_funsIn P hccc hκ hω hP) hF
 
 end Arithmetic
 

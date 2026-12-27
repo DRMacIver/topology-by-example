@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Tall
 
-open TransitiveModel CoherentTree Frame HechlerSouslin
+open TransitiveModel CoherentTree FSFrame HechlerSouslin
 
 private theorem TreeUses.linked {N : Set ZFSet.{u}} [TransitiveModel N] {S W R D : ZFSet.{u}}
     (h : TreeUses S W N R D) (hW : W = aleph1In N) (hS : S ∈ N)
@@ -42,7 +42,7 @@ private theorem TreeUses.linked {N : Set ZFSet.{u}} [TransitiveModel N] {S W R D
   rw [he]
   exact (admissible_full hS hT).linked
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw S : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw S : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- All initial segments have ccc product with the fixed tree. -/
@@ -59,7 +59,7 @@ theorem TreeBook.prod_ccc (h : TreeBook I S hb hbf raw) (hW : I.W = aleph1In M.c
   have hW' := hW.trans (ccc_aleph1In_eq M _ (h β hβ).1 hK).symm
   have hT' := b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS hT
     (ih β hβα (ZFSet.mem_insert_of_mem _ hβ)) hK
-  have hl := ((h β hβ).2 K hK).linked hW' (hs hS) hT' ZFSet.sep_subset
+  have hl := ((h β hβ).2 K hK).linked hW' (hs hS) hT' nameValue_subset
   exact Linked.prod_hasCCC (Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hβ)
     (apply_mem_codomain hbf hβ) hg hK) (T := T.lift hs) hW' rfl
     (fun _ ha _ hb ↦ (tree_compat (hS := hS) (hT := hT) ha hb).mpr) hl

@@ -272,9 +272,7 @@ theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈
     (he : e ∈ M.carrier) (hes : IsSurjection (aleph1In M.carrier)
       (ZFSet.prod (ZFSet.prod (b3FinSubsetsIn M.carrier ZFSet.omega) (finSeqs ZFSet.omega))
         (aleph1In M.carrier)) e)
-    (hgood : ∀ γ ∈ aleph2In M.carrier,
-      b3FSStage7bGood M.carrier e γ (fsIterLe M.carrier book γ) (apply book γ) ∧
-        FSStageGood M.carrier γ (fsIterLe M.carrier book γ) (apply book γ)) {G : Set ZFSet.{u}}
+    (hbook : IsStemIteration M hb hbf e) {G : Set ZFSet.{u}}
     (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
       (ZFSet.mem_insert _ _)) G) :
     ∀ X ∈ (M.extend _ hG).carrier, X ⊆ omegaFunsIn (M.extend _ hG).carrier →
@@ -314,9 +312,9 @@ theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈
     have hγ := apply_mem_codomain hsf (zfNat_mem_omega n)
     have hGγ := fsIter_generic_restrict hb hbf hω2Ins (ZFSet.mem_insert_of_mem _ hγ)
       (isOrdinal_aleph2In.isTransitive _ hγ) hG
-    obtain ⟨-, hH1, -, -, hdir, -⟩ := fsIter_stage_filter_basic M hb hbf hγ (hgood _ hγ).2 hG
-    have hp := b3_all_generics_of_local7bGood M hb hbf hγ he (apply_mem_codomain hbf hγ)
-      (hgood _ hγ).1 hGγ hGγ.one_mem
+    obtain ⟨-, hH1, -, -, hdir, -⟩ := fsIter_stage_filter_basic M hb hbf hγ
+      (hbook.stageGood he hes hγ).choose hG
+    have hp := hbook _ hγ _ hGγ
     have hH (i : ℕ) (hi : ∃ p ∈ G, ZFSet.pair (apply s (zfNat n)) (apply c (zfNat i)) ∈ p) :
         apply c (zfNat i) ∈ ZFSet.sep (fun ξ ↦ ∃ p ∈ genericSet P G,
           ZFSet.pair (apply s (zfNat n)) ξ ∈ p) (aleph1In M.carrier) :=
@@ -392,7 +390,8 @@ theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈
       obtain ⟨m, h, h'⟩ := hbs n
       exact h'.symm.trans (congrArg a h.symm)
     exact this ▸ hb
-  obtain ⟨n, hn, h⟩ := exists_guess M hb hbf (fun γ hγ ↦ (hgood γ hγ).2) hα hs hsf hlt hsub hc hcf
+  obtain ⟨n, hn, h⟩ := exists_guess M hb hbf (fun γ hγ ↦ (hbook.stageGood he hes hγ).choose)
+    hα hs hsf hlt hsub hc hcf
     hG hGα hcomp N
   exact ⟨n, hn, hgs n _ h⟩
 
@@ -408,8 +407,8 @@ theorem exists_ctm_model7b_predicts :
         HasInjectionIn M.carrier X (aleph1In M.carrier) →
         ∀ f : ℕ → ℕ, BorelIn.code.{u} f ∈ M.carrier →
           ∃ g : ℕ → ℕ, BorelIn.code.{u} g ∈ M.carrier ∧ BorelIn.Predicts X f g := by
-  obtain ⟨M, book, e, hb, hbf, G, hG, he, hes, hgood, hST, hs, hB, hc, hp, -⟩ :=
+  obtain ⟨M, book, e, hb, hbf, G, hG, he, hes, hbook, hST, hs, hB, hc, hp, -⟩ :=
     exists_ctm_model7b_iteration.{u}
-  exact ⟨_, hST, hs, hB, hc, hp, book7b_exists_predicts M hb hbf he hes hgood hG⟩
+  exact ⟨_, hST, hs, hB, hc, hp, book7b_exists_predicts M hb hbf he hes hbook hG⟩
 
 end TopologyByExample.Forcing

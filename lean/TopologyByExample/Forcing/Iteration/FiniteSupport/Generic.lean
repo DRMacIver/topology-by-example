@@ -13,11 +13,12 @@ import TopologyByExample.Forcing.Internal.Selector
 /-!
 # The generic filters of the iterands of a finite support iteration
 
-* `Frame.res`: the part of a generic filter in an earlier stage.
-* `Frame.extend_subset`: later extensions contain the earlier ones.
-* `Frame.no_new_limit`: at a limit stage of large cofinality no subset of a small set is added.
-* `Frame.coord`, `Frame.stage_generic`: the last coordinates form a generic filter of the iterand.
-* `Frame.stage_filter`: the filter of an iterand as a set of the final extension.
+* `FSFrame.res`: the part of a generic filter in an earlier stage.
+* `FSFrame.extend_subset`: later extensions contain the earlier ones.
+* `FSFrame.no_new_limit`: at a limit stage of large cofinality no subset of a small set is added.
+* `FSFrame.coord`, `FSFrame.stage_generic`: the last coordinates form a generic filter of the
+  iterand.
+* `FSFrame.stage_filter`: the filter of an iterand as a set of the final extension.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
@@ -56,11 +57,41 @@ theorem exists_bound_of_definable {M : Set ZFSet.{u}} [TransitiveModel M] {α : 
   obtain ⟨y, hy, -⟩ := hfun.2 i hi
   exact ⟨y, hb (mem_ran.mpr ⟨i, hy⟩), apply_eq_of_mem (isFunction_of_isFunc hfun) hy ▸ hfs i hi⟩
 
-namespace Frame
+/-- If each condition below `p` is compatible with a member of `A`, then a generic filter with the
+member `p` has a member stronger than a member of `A`. -/
+theorem IsGeneric.exists_le_of_predense {M : Set ZFSet.{u}} [TransitiveModel M]
+    {P : ForcingPoset M} {G : Set ZFSet.{u}} (hG : IsGeneric P G) {p : ZFSet.{u}} (hp : p ∈ G)
+    {A : ZFSet.{u}} (hA : A ∈ M) (h : ∀ q ∈ P.P, P.Le q p → ∃ a ∈ A, P.Compat q a) :
+    ∃ q ∈ G, ∃ a ∈ A, P.Le q a := by
+  obtain ⟨q, hq, h, -⟩ := hG.meets_definable_denseBelow hp (Q := fun q ↦ ∃ a ∈ A, P.Le q a)
+    ((DefinablePred.bex_const trans hA (P.delta0_le 1 0).toDefinable).of_iff fun _ _ ↦ Iff.rfl)
+    fun q hq hqp ↦ by
+      obtain ⟨a, ha, r, hr, hrq, hra⟩ := h q hq hqp
+      exact ⟨r, hr, hrq, a, ha, hra⟩
+  exact ⟨q, hq, h⟩
+
+/-- If a member `E` of the model is disjoint from a generic filter with the member `p`, then some
+member of the filter below `p` has no extension in `E`. -/
+theorem b3_exists_cond_avoiding_of_generic {M : Set ZFSet.{u}} [TransitiveModel M]
+    (poset : ForcingPoset M) {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
+    {p E : ZFSet.{u}} (hpG : p ∈ G) (hEM : E ∈ M) (hDisj : ∀ r ∈ E, r ∉ G) :
+    ∃ r ∈ G, poset.Le r p ∧ ∀ r' ∈ poset.P, poset.Le r' r → r' ∉ E := by
+  obtain ⟨r, hr, hrE, hrp⟩ := hG.meets_definable_denseBelow hpG
+    (Q := fun r ↦ r ∈ E ∨ ∀ r' ∈ poset.P, poset.Le r' r → r' ∉ E)
+    (((DefinablePred.mem_const hEM 0).or (DefinablePred.ball_const trans poset.P_mem
+      ((poset.delta0_le 0 1).toDefinable.imp (DefinablePred.mem_const hEM 0).not))).of_iff
+        fun _ _ ↦ Iff.rfl) fun q hq _ ↦ by
+      by_cases h : ∃ r ∈ poset.P, poset.Le r q ∧ r ∈ E
+      · obtain ⟨r, hr, hrq, hrE⟩ := h
+        exact ⟨r, hr, hrq, .inl hrE⟩
+      · exact ⟨q, hq, poset.le_refl q hq, .inr fun r hr hrq hrE ↦ h ⟨r, hr, hrq, hrE⟩⟩
+  exact ⟨r, hr, hrp, hrE.resolve_left fun h ↦ hDisj r h hr⟩
+
+namespace FSFrame
 
 section
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : Frame M) {α β γ : ZFSet.{u}}
+variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M) {α β γ : ZFSet.{u}}
 
 /-- The part of a filter below a stage. -/
 def res (G : Set ZFSet.{u}) (β : ZFSet.{u}) : Set ZFSet.{u} := {p | p ∈ G ∧ p ∈ I.conds β}
@@ -133,7 +164,7 @@ end
 
 section CTM
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book α β : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book α β : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- At a limit stage without a cofinal set of size at most `κ`, every subset of a ground-model set
@@ -453,7 +484,7 @@ theorem stage_generic (hgood : I.Good β (I.le book β) (apply book β)) {G : Se
 end CTM
 
 /-- The extension by the part of a generic filter below a stage is a part of the extension. -/
-theorem extension_res_subset {M : CTM.{u}} (I : Frame M.carrier) {book α β : ZFSet.{u}}
+theorem extension_res_subset {M : CTM.{u}} (I : FSFrame M.carrier) {book α β : ZFSet.{u}}
     (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book) (hα : α ∈ insert I.L I.L)
     (hβ : β ∈ insert I.L I.L) {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf α hα) G)
     (hK : IsGeneric (I.poset book hb hbf β hβ) (I.res G β)) :
@@ -470,11 +501,11 @@ theorem extension_res_subset {M : CTM.{u}} (I : Frame M.carrier) {book α β : Z
   exact genericExtension_subset_of_mem (N := (M.extend _ hG).carrier) _ hK.subset
     (subset_genericExtension _ hG.one_mem) (this ▸ inter_mem hGN hβN)
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book α β : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book α β : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- The successor of a member of a stage is a stage. -/
-theorem succ_stage {M : Set ZFSet.{u}} [TransitiveModel M] (I : Frame M) {α β : ZFSet.{u}}
+theorem succ_stage {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M) {α β : ZFSet.{u}}
     (hα : α ∈ insert I.L I.L) (hβ : β ∈ α) : insert β β ∈ insert I.L I.L ∧ insert β β ⊆ α := by
   by_cases h : insert β β ∈ α
   · exact ⟨I.stage_of_mem hα h, (I.ordinal hα).isTransitive _ h⟩
@@ -534,6 +565,6 @@ theorem stage_filter (hβ : β ∈ I.L) (hα : α ∈ insert I.L I.L) (hβα : �
     hG.toIsFilter) (hsG (I.stage_mem hβ')), ZFSet.sep_subset, hu ξ hξ ∅ I.zero
       (Q.le_one ξ (ZFSet.mem_sep.mp hξ).1), hu, hd, fun D hD ↦ hm D (hsub hD)⟩
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

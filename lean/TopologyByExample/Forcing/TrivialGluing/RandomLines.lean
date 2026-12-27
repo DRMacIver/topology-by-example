@@ -178,7 +178,7 @@ private theorem le_rndMeas_iff_levels {T : ZFSet.{u}} (hT : T ⊆ rndBinSeqs) {a
       TransitiveModel.trans rndBinSeqs_mem (hsub hs)
     obtain rfl : A = lvl T (zfNat n) := ZFSet.ext hAs
     have hF : lvl T (zfNat n) ∈ finSets M := (mem_b3FinSubsetsIn rndBinSeqs_mem).mpr
-      ⟨hA, hsub, PartitionPromise.isFiniteIn_of_finite hA hfin⟩
+      ⟨hA, hsub, isFiniteIn_of_finite hA hfin⟩
     refine ⟨_, hF, mem_levelSet.mpr ⟨hF, fun s hs ↦ (ZFSet.mem_sep.mp hs).2, (h n).trans ?_⟩,
       fun s hs ↦ (ZFSet.mem_sep.mp hs).1⟩
     refine Nat.mul_le_mul_left _ (Finset.card_le_card fun v hv ↦ ?_)

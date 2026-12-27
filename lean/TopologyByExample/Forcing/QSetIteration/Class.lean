@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Axioms.CentredColours
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedPreorder
 public import TopologyByExample.Forcing.QSetIteration.NoNew
 
@@ -26,11 +27,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel
-
-/-- Finite sets of elements of one colour have lower bounds. -/
-@[expose] def CentredColours (W Fn R c : ZFSet.{u}) : Prop :=
-  ∀ n ∈ ZFSet.omega, ∀ A ∈ Fn, (∀ ξ ∈ A, ZFSet.pair ξ n ∈ c) →
-    ∃ ζ ∈ W, ∀ ξ ∈ A, ZFSet.pair ζ ξ ∈ R
 
 /-- The class of relations, with witnesses `c` and `e`. The parameter `s` says whether relations
 which settle all questions in `I` are allowed. -/

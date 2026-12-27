@@ -20,8 +20,8 @@ Each successor stage adds a function which dominates the functions of the earlie
 of the Cantor space outside the nowhere dense trees of the earlier stage.
 
 * `Hechler.exists_isCopy_of_power`: copies of Hechler forcing on large sets.
-* `Frame.exists_hechler_book`: the iteration.
-* `Frame.exists_hechler_reals`: the reals added at a successor stage.
+* `FSFrame.exists_hechler_book`: the iteration.
+* `FSFrame.exists_hechler_reals`: the reals added at a successor stage.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerIteration`.
 
@@ -134,11 +134,11 @@ theorem exists_often : ∃ E ∈ N, Often (· ∈ E) ∧ Often (· ∉ E) := by
 
 end Hechler
 
-namespace Frame
+namespace FSFrame
 
 open Hechler
 
-variable {M : CTM.{u}} (I : Frame M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier)
 
 /-- The iterand at `β` is a copy of Hechler forcing. -/
 @[expose] def IsHechlerBook {book : ZFSet.{u}} (hb : book ∈ M.carrier)
@@ -232,6 +232,6 @@ theorem IsHechlerBook.exists_reals {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   exact ⟨⟨_, mem_omegaFunsIn.mpr ⟨sUnion_mem hS, h.isFunc hE hE'⟩, fun f hf ↦
     h.dominates hE hE' hf⟩, h.exists_cohen (hsub hEM) hE hE' hNK hS⟩
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

@@ -19,7 +19,7 @@ successor step one uses the member of the family given by the stage. At a limit 
 countable support, and each index in the support gives an approximation to the named relation at an
 earlier step; one member of the family works for all these approximations.
 
-* `Frame.IsDifferentBook.unbounded`: the family remains unbounded.
+* `FSFrame.IsDifferentBook.unbounded`: the family remains unbounded.
 
 The proofs are adapted from `TopologyByExample.Forcing.CanjarIteration.Bounding`.
 
@@ -35,11 +35,11 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CanjarIteration Codes
 
-namespace Frame
+namespace FSFrame
 
 section Iteration
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- Every relation on the natural numbers has a code with countable support. -/
@@ -475,6 +475,6 @@ theorem IsDifferentBook.unbounded {B : ZFSet.{u}} (h : I.IsDifferentBook B hb hb
 
 end Iteration
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

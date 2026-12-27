@@ -27,9 +27,9 @@ universe u
 
 namespace TopologyByExample.Forcing.PaddedMartin
 
-open TransitiveModel Frame HechlerSouslin
+open TransitiveModel FSFrame HechlerSouslin
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
 private theorem directed {N : Set ZFSet.{u}} {H c W S : ZFSet.{u}} (h0 : ∅ ∈ c)

@@ -160,7 +160,7 @@ private theorem function_mem (hF : F ∈ b3FinSubsetsIn V ZFSet.omega)
     (hs : ZFSet.IsFunc F (zfNat.{u} 2) s) (hsV : s ∈ V) : s ∈ b3FinSubsetsIn V cells := by
   obtain ⟨-, hFω, hfin⟩ := (mem_b3FinSubsetsIn omega_mem).mp hF
   refine (mem_b3FinSubsetsIn cells_mem).mpr ⟨hsV, subset_cells hFω hs, ?_⟩
-  refine PartitionPromise.isFiniteIn_of_finite hsV ?_
+  refine isFiniteIn_of_finite hsV ?_
   refine (hfin.finite.image fun i ↦ ZFSet.pair i (apply s i)).subset fun z hz ↦ ?_
   obtain ⟨i, hi, b, -, rfl⟩ := ZFSet.mem_prod.mp (hs.1 hz)
   exact ⟨i, hi, congrArg (ZFSet.pair i) (apply_eq_of_mem (isFunction_of_isFunc hs) hz)⟩
@@ -315,7 +315,7 @@ private theorem fusing_silver :
     have hF : keptSet (zfNat n) p ∈ b3FinSubsetsIn V ZFSet.omega := by
       have h1 := keptSet_mem (TransitiveModel.trans omega_mem (zfNat_mem_omega n)) hpV
       exact (mem_b3FinSubsetsIn omega_mem).mpr ⟨h1, ZFSet.sep_subset,
-        PartitionPromise.isFiniteIn_of_finite h1 (finite_keptSet hps n)⟩
+        isFiniteIn_of_finite h1 (finite_keptSet hps n)⟩
     obtain ⟨q, hqp, hqF, h⟩ := exists_extension hV hp hden hF
       fun i hi ↦ (mem_keptSet.mp hi).2.1
     have hfin := ((mem_b3FinSubsetsIn omega_mem).mp hF).2.2.finite
@@ -348,9 +348,9 @@ private theorem finSubsets_eq {V W : Set ZFSet.{u}} [TransitiveModel V] [Transit
     have hfin : {x | x ∈ F}.Finite := hF.finite
     obtain ⟨F', hF', he⟩ := finite_mem hfin fun x hx ↦ TransitiveModel.trans hA (hFA hx)
     obtain rfl : F' = F := ZFSet.ext he
-    exact ⟨hF', hFA, PartitionPromise.isFiniteIn_of_finite hF' hfin⟩
+    exact ⟨hF', hFA, isFiniteIn_of_finite hF' hfin⟩
   · rintro ⟨hFV, hFA, hF⟩
-    exact ⟨h hFV, hFA, PartitionPromise.isFiniteIn_of_finite (h hFV) hF.finite⟩
+    exact ⟨h hFV, hFA, isFiniteIn_of_finite (h hFV) hF.finite⟩
 
 /-- **Silver forcing** has the one-step preservation property for lines, for each parameter `X`
 such that suitable submodels containing `X` contain the set of finite sets of cells. -/

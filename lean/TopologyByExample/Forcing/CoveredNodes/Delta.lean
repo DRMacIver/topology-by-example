@@ -99,7 +99,7 @@ theorem exists_deltaSystem (hK : K ∈ N) (hKs : K ⊆ aleph1In N) (hKu : IsCofi
     have hd : ZFSet.sep (φ k) X ∈ N := sep_mem_of_definable (by zfdef [hφ]) hX
     have hdS : S k (ZFSet.sep (φ k) X) := fun z hz ↦ ZFSet.mem_sep.trans (and_iff_right hz)
     refine ⟨_, ZFSet.mem_sep.mpr ⟨(mem_b3FinSubsetsIn hX).mpr ⟨hd, ZFSet.sep_subset,
-      PartitionPromise.isFiniteIn_of_finite hd (((Set.finite_singleton
+      isFiniteIn_of_finite hd (((Set.finite_singleton
         (ZFSet.pair (zfNat.{u} 1) k)).union ((hf k hk).image fun z ↦
           ZFSet.pair ∅ (Classical.epsilon fun x ↦ ∃ n, z = ZFSet.pair x n))).subset ?_)⟩,
             k, hk, hdS⟩, hdS⟩
@@ -152,7 +152,7 @@ theorem exists_deltaSystem (hK : K ∈ N) (hKs : K ⊆ aleph1In N) (hKu : IsCofi
       have hs : ZFSet.sep (fun z ↦ ZFSet.pair k z ∈ g) (ZFSet.prod r₀ ZFSet.omega) ∈ N :=
         sep_mem_of_definable (by zfdef) hV
       refine ⟨_, (mem_b3FinSubsetsIn hV).mpr ⟨hs, ZFSet.sep_subset,
-        PartitionPromise.isFiniteIn_of_finite hs ((hf k (hK₁K hk)).subset fun z hz ↦
+        isFiniteIn_of_finite hs ((hf k (hK₁K hk)).subset fun z hz ↦
           (ZFSet.mem_sep.mp hz).2)⟩, fun x hx n hn ↦ ?_⟩
       exact ZFSet.mem_sep.trans (and_iff_right (ZFSet.pair_mem_prod.mpr ⟨hx, hn⟩))
   let L := ZFSet.sep (fun k ↦ ∀ x ∈ r₀, ∀ n ∈ ZFSet.omega.{u}, ZFSet.pair x n ∈ a ↔ Tr g k x n) K₁

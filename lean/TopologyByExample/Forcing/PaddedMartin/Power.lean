@@ -46,7 +46,7 @@ theorem sequences {A : ZFSet.{u}} (hp : HasInjectionIn N (powersetIn N (aleph2In
         (hasInjectionIn_powersetIn_of_hasInjectionIn hB h₂ hle) hp))
 
 /-- An upper bound for the number of conditions in a stage. -/
-theorem conds_le {I : Frame N} (hw : HasInjectionIn N I.W (aleph3In N))
+theorem conds_le {I : FSFrame N} (hw : HasInjectionIn N I.W (aleph3In N))
     (hi : HasInjectionIn N I.L (aleph3In N)) {α} (hα : α ∈ insert I.L I.L) :
     HasInjectionIn N (I.conds α) (aleph3In N) := by
   have h₃ := aleph3In_mem (M := N)
@@ -78,7 +78,7 @@ theorem power_le {M : CTM.{u}} {P : ForcingPoset M.carrier}
     (ccc_powersetIn_injects_funsIn_antichains M P hG h₂) (hfi.in_larger_model hs)
 
 /-- The old ℵ₃ is large enough to index the Hechler posets in every ccc intermediate model. -/
-theorem stage_power {M : CTM.{u}} {I : Frame M.carrier}
+theorem stage_power {M : CTM.{u}} {I : FSFrame M.carrier}
     (hw : HasInjectionIn M.carrier I.W (aleph3In M.carrier))
     (hi : HasInjectionIn M.carrier I.L (aleph3In M.carrier))
     (hp : HasInjectionIn M.carrier (powersetIn M.carrier (aleph2In M.carrier)) (aleph3In M.carrier))

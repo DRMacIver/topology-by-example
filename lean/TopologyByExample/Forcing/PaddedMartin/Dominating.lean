@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing.PaddedMartin
 
 open TransitiveModel
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book} {G : Set ZFSet.{u}}
 
 theorem dominates_level (hlim : IsLimitOrdinal I.L)

@@ -16,9 +16,9 @@ model keeps this property in a finite support iteration of posets of any size an
 provided that each iterand keeps it. An iterand keeps it if each name for an infinite set of natural
 numbers has countably many test sets.
 
-* `Frame.eventuallySplits_of_steps`: the limit stages keep the property.
-* `Frame.step_of_test_sets`: a stage with test sets keeps the property.
-* `Frame.IsHechlerBook.eventuallySplits`: the iteration of Hechler forcing keeps the property.
+* `FSFrame.eventuallySplits_of_steps`: the limit stages keep the property.
+* `FSFrame.step_of_test_sets`: a stage with test sets keeps the property.
+* `FSFrame.IsHechlerBook.eventuallySplits`: the iteration of Hechler forcing keeps the property.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerIteration.Preserve` and
 `TopologyByExample.Forcing.HechlerQSet.Preserve`.
@@ -35,9 +35,9 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel Hechler
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- Every set of natural numbers has a code with countably many conditions for each number. -/
@@ -498,6 +498,6 @@ theorem IsHechlerBook.eventuallySplits {hb : book ∈ M.carrier}
       Hechler.exists_test_sets hc (subset_genericExtension _ hL.one_mem I.W_mem) he hn hnm hpm hnp
         nameValue_subset hex) hs
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

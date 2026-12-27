@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stems
 public import TopologyByExample.Forcing.HechlerIteration.Book
+import TopologyByExample.Forcing.Axioms.CentredColours
 
 /-!
 # The bookkeeping of the iteration
@@ -104,69 +105,10 @@ theorem Stage.isSigmaCentredIn {N : Set ZFSet.{u}} [TransitiveModel N] {O R Q B 
     IsSigmaCentredIn N P := by
   subst hO hR
   obtain ⟨c, hc, htot, hcol⟩ := h.colour
-  have hωN : ZFSet.omega.{u} ∈ N := omega_mem
-  have hP := P.P_mem
-  have hPP := powersetIn_mem hP
-  let 𝒞 := ZFSet.sep (fun X ↦ ∃ k ∈ ZFSet.omega, ∀ ξ ∈ P.P, ξ ∈ X ↔ ZFSet.pair ξ k ∈ c)
-    (powersetIn N P.P)
-  have h𝒞 : 𝒞 ∈ N := by
-    refine sep_mem' hPP ?_
-    zfdef
-  obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (I := 𝒞) (B := ZFSet.omega)
-    (P := fun X k ↦ ∀ ξ ∈ P.P, ξ ∈ X ↔ ZFSet.pair ξ k ∈ c) h𝒞 hωN (by
-      unfold Definable2
-      zfdef) (fun X hX ↦ (ZFSet.mem_sep.mp hX).2)
-  refine ⟨𝒞, h𝒞, ⟨F, hF, isInjection_of_apply_inj hFf fun X hX Y hY he ↦ ?_⟩, fun X hX ↦ ?_,
-    fun ξ hξ ↦ ?_⟩
-  · have hXP := ((mem_powersetIn hP).mp (ZFSet.mem_sep.mp hX).1).2
-    have hYP := ((mem_powersetIn hP).mp (ZFSet.mem_sep.mp hY).1).2
-    have h₁ := hFs X hX
-    have h₂ := hFs Y hY
-    rw [← he] at h₂
-    ext ξ
-    exact ⟨fun h ↦ (h₂ ξ (hXP h)).mpr ((h₁ ξ (hXP h)).mp h),
-      fun h ↦ (h₁ ξ (hYP h)).mpr ((h₂ ξ (hYP h)).mp h)⟩
-  · obtain ⟨hXm, k, hk, hXk⟩ := ZFSet.mem_sep.mp hX
-    have hXP := ((mem_powersetIn hP).mp hXm).2
-    refine ⟨hXP, fun A hA hAX ⟨n, f, hf, hfb⟩ ↦ ?_⟩
-    have aux (n : ℕ) : ∀ A ∈ N, A ⊆ X → ∀ g ∈ N, IsBijection (zfNat n) A g →
-        A = ∅ ∨ ∃ ζ ∈ P.P, ZFSet.pair ζ k ∈ c ∧ ∀ η ∈ A, ZFSet.pair ζ η ∈ P.le := by
-      induction n with
-      | zero =>
-        intro A _ _ g _ hg
-        refine .inl ((ZFSet.eq_empty _).mpr fun η hη ↦ ?_)
-        obtain ⟨i, hi, _⟩ := hg.2.2 η hη
-        exact ZFSet.notMem_empty _ hi
-      | succ n ih =>
-        intro A hA hAX g hg hgb
-        obtain ⟨η, hη, h1, h2, h3⟩ := isBijection_sdiff_singleton hA hg hgb
-        have hηP := hXP (hAX hη)
-        have hηk := (hXk η hηP).mp (hAX hη)
-        have hcase {x : ZFSet.{u}} (hx : x ∈ A) : x = η ∨ x ∈ A \ {η} := by
-          by_cases hxη : x = η
-          · exact .inl hxη
-          · exact .inr (ZFSet.mem_sdiff.mpr ⟨hx, fun h ↦ hxη (ZFSet.mem_singleton.mp h)⟩)
-        have hs : A \ {η} ⊆ X := fun x hx ↦ hAX (ZFSet.mem_sdiff.mp hx).1
-        rcases ih _ h1 hs _ h2 h3 with h0 | ⟨ζ, hζ, hζk, hle⟩
-        · refine .inr ⟨η, hηP, hηk, fun x hx ↦ ?_⟩
-          rcases hcase hx with rfl | hx
-          · exact h.refl _ hηP
-          · exact (ZFSet.notMem_empty x (h0 ▸ hx)).elim
-        · obtain ⟨θ, hθ, hθk, h₁, h₂⟩ := hcol k hk ζ hζ η hηP hζk hηk
-          refine .inr ⟨θ, hθ, hθk, fun x hx ↦ ?_⟩
-          rcases hcase hx with rfl | hx
-          · exact h₂
-          · exact P.le_trans h₁ (hle x hx)
-    rcases aux n A hA hAX f hf hfb with rfl | ⟨ζ, hζ, -, hle⟩
-    · exact ⟨P.one, P.one_mem_P, fun p hp ↦ (ZFSet.notMem_empty _ hp).elim⟩
-    · exact ⟨ζ, hζ, hle⟩
-  · obtain ⟨k, hk, hξk⟩ := htot ξ hξ
-    have hkN := TransitiveModel.trans hωN hk
-    refine ⟨ZFSet.sep (fun ξ ↦ ZFSet.pair ξ k ∈ c) P.P, ZFSet.mem_sep.mpr
-      ⟨(mem_powersetIn hP).mpr ⟨?_, ZFSet.sep_subset⟩, k, hk, fun ξ hξ ↦
-        ZFSet.mem_sep.trans (and_iff_right hξ)⟩, ZFSet.mem_sep.mpr ⟨hξ, hξk⟩⟩
-    refine sep_mem' hP ?_
-    zfdef
+  exact isSigmaCentredIn_of_covering_colours (M := N) P P.P_mem hc htot
+    (centredColours_of_directed ⟨_, P.one_mem_P⟩ (fun A hA ↦
+      have hA := (mem_b3FinSubsetsIn P.P_mem).mp hA
+      ⟨hA.2.1, hA.2.2.finite⟩) h.refl h.trans hcol)
 
 /-- The iteration has the stage property wherever the family is still unbounded. -/
 theorem exists_book (M : CTM.{u}) (hch : CHIn M.carrier) {B : ZFSet.{u}} (hB : B ∈ M.carrier)
@@ -186,11 +128,7 @@ theorem exists_book (M : CTM.{u}) (hch : CHIn M.carrier) {B : ZFSet.{u}} (hB : B
     have hccc := fsIter_hasCCC M hb hbf α (ZFSet.mem_insert_of_mem _ hα)
     have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
       ccc_aleph1In_eq M _ hccc hK
-    have hch' : CHIn (M.extend _ hK).carrier := by
-      have := b3_ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
-        (b3_hasInjectionIn_funsIn_omega_aleph1_of_ch hch) (b3_hasInjectionIn_fsDomain_aleph1 hα) hK
-      change HasInjectionIn _ (powersetIn _ ZFSet.omega) (aleph1In _)
-      rwa [h1]
+    have hch' : CHIn (M.extend _ hK).carrier := fsIter_chIn M hb hbf hα hch hK
     have hB' : B ∈ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem hB
     by_cases hu : Unbounded (M.extend _ hK).carrier (aleph1In M.carrier) B
     · obtain ⟨R, hR, hRs, h⟩ := exists_stage hch' hB' (h1.symm ▸ hu) hdown
@@ -215,21 +153,10 @@ theorem stageGood (h : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (FSBook.before M 
     ∃ hG : FSStageGood M.carrier α (fsIterLe M.carrier book α) (apply book α),
       ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (FSBook.before M hb hbf hα) K),
         IsSigmaCentredIn (M.extend _ hK).carrier (fsStagePoset M hb hbf
-          (ZFSet.mem_insert_of_mem _ hα) (apply_mem_codomain hbf hα) hG.1 hK) := by
-  have hα' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα
-  have hF := apply_mem_codomain hbf hα
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
-  have hpre : FSIsPreorder M.carrier α (fsIterLe M.carrier book α) (apply book α) := by
-    refine (fsIter_isPreorder_iff M hb hbf hα' hF).mpr fun K hK ↦ ?_
-    have hc := h K hK
-    refine ⟨fun ξ hξ ↦ hc.refl ξ hξ, fun ξ hξ ↦ hc.top ξ hξ ∅ h0 rfl, fun ξ η ζ h1 h2 ↦ ?_⟩
-    obtain ⟨hξ, hη, -⟩ := mem_fsEvalRel.mp h1
-    exact hc.trans ξ hξ η hη ζ (mem_fsEvalRel.mp h2).2.1 h1 h2
-  have hs (K) (hK : IsGeneric (FSBook.before M hb hbf hα) K) :
-      IsSigmaCentredIn (M.extend _ hK).carrier (fsStagePoset M hb hbf hα' hF hpre hK) := by
-    exact (h K hK).isSigmaCentredIn rfl rfl
-  exact ⟨⟨hpre, (fsIter_isCCC_iff M hb hbf hα' hF hpre (fsIter_hasCCC M hb hbf α hα')).mpr
-    fun K hK ↦ isSigmaCentredIn_implies_hasCCC _ (hs K hK)⟩, hs⟩
+          (ZFSet.mem_insert_of_mem _ hα) (apply_mem_codomain hbf hα) hG.1 hK) :=
+  fsIter_good_of_sigmaCentred M hb hbf hα fun K hK ↦ ⟨_, rfl, (h K hK).refl,
+    fun ξ hξ ↦ (h K hK).top ξ hξ ∅ (omega_subset_aleph1In ZFSet.omega_zero) rfl, (h K hK).trans,
+    fun _ hQ hR ↦ (h K hK).isSigmaCentredIn hQ hR⟩
 
 end
 

@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing.Signed
 
 open TransitiveModel
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book : ZFSet.{u}} {hb : book ∈ M.carrier}
   {hbf : ZFSet.IsFunc I.L I.names book} {G : Set ZFSet.{u}}
 
 theorem strict_of_hechler (hlim : IsLimitOrdinal I.L)

@@ -23,8 +23,8 @@ is used cofinally often. If `S` is a ccc order with countable traces whose produ
 or an order with a linked colouring and centred colours, then the iterand is this order. Otherwise
 the iterand adds a sequence which avoids narrow sets.
 
-* `Frame.exists_labelled_book`: the iteration.
-* `Frame.IsLabelled.prod_ccc`: its product with the tree is ccc.
+* `FSFrame.exists_labelled_book`: the iteration.
+* `FSFrame.IsLabelled.prod_ccc`: its product with the tree is ccc.
 
 The proofs are adapted from `TopologyByExample.Forcing.HechlerQSet` and
 `TopologyByExample.Forcing.HechlerSouslin`.
@@ -246,7 +246,7 @@ theorem hasCCC {M : Set ZFSet.{u}} [TransitiveModel M]
 
 end Labelled
 
-namespace Frame
+namespace FSFrame
 
 variable {M : CTM.{u}} {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (wide M.carrier).L (wide M.carrier).names book)
@@ -408,6 +408,6 @@ theorem ccc (hT : HasCCC M.carrier T) (α : ZFSet.{u})
 
 end IsLabelled
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

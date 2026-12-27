@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Cardinals.Countable
 public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Poset.Generic
-import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Generic
 
 /-!
 # Codes for relations on the natural numbers, and increasing families

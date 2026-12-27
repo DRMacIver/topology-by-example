@@ -127,7 +127,7 @@ private theorem split_of_cohen (hs : K ⊆ N) {H : ZFSet.{u}} (hH : H ∈ N)
       (((cohenPoset_le_iff hw).mp hrp).2.2 h₀) (((cohenPoset_le_iff hw).mp hrq).2.2 h₁))
 
 /-- A single real splitting all the old infinite subsets of the integers. -/
-theorem Policy.splits_stage {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+theorem Policy.splits_stage {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
     {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
     {A : Set ZFSet.{u} → ZFSet.{u} → Prop}
     (h : Policy I hb hbf raw A) (hl : Long I)
@@ -150,7 +150,7 @@ theorem Policy.splits_stage {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSe
   exact split_of_cohen hs hH hP hdir hmeet
 
 /-- A splitting real over each stage of the full Martin iteration. -/
-theorem Book.splits_stage {M : CTM.{u}} {I : Frame M.carrier} [I.AllPreorders]
+theorem Book.splits_stage {M : CTM.{u}} {I : FSFrame M.carrier} [I.AllPreorders]
     {book raw : ZFSet.{u}}
     {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
     (h : Book I hb hbf raw) (hl : Long I)

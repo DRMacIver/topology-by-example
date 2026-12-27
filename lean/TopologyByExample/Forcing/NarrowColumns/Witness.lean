@@ -23,11 +23,11 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.Frame
+namespace TopologyByExample.Forcing.FSFrame
 
 open TransitiveModel _root_.TopologyByExample.Forcing.SplittingColumns
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book α : ZFSet.{u}}
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book α : ZFSet.{u}}
   (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
   {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
 
@@ -48,6 +48,6 @@ theorem exists_stage_quotient (hW : I.W = aleph1In M.carrier)
     I.fewTraces_remainder hb hbf hK hW hcc (ZFSet.mem_insert _ _) hs,
     D.extension_subset hK hG (fun _ ↦ Iff.rfl)⟩
 
-end TopologyByExample.Forcing.Frame
+end TopologyByExample.Forcing.FSFrame
 
-assert_standard_axioms TopologyByExample.Forcing.Frame.exists_stage_quotient
+assert_standard_axioms TopologyByExample.Forcing.FSFrame.exists_stage_quotient

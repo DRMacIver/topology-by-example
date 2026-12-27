@@ -192,27 +192,18 @@ theorem realised_random_bounding_readings :
     ∃ N : CTM.{u}, (withTree false true true true false true false false).Holds N.carrier ∧
       SuccessorProfile N.carrier := by
   obtain ⟨M, hGCH, W, hW, hWT, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨b, hb, hbf, hSC, hHit⟩ := exists_sigmaCentred_book_of_gch (M := M.carrier) hGCH
-  let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
-    ZFSet.mem_insert _ _
-  let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) hκ
-  have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ hκ
+  obtain ⟨P, hccc, hP, h⟩ := exists_forces_b3MAaleph1SigmaCentred M
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  have hMA : b3MAaleph1SigmaCentred (M.extend P hG).carrier :=
-    b3_fsIter_satisfies_MA_aleph1_sigmaCentred M hb hbf hHit hG
+  obtain ⟨hMA, hT⟩ := h G hG
   have hB := b3_ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hMA
   have hCH : ¬ CHIn (M.extend P hG).carrier := fun h ↦
     hB (chIn_implies_boundingNumberEqAleph1In h)
-  have hP : HasInjectionIn M.carrier P.P (aleph2In M.carrier) := hasInjectionIn_fsDomain_aleph2
   have hc : ContinuumEqAleph2In (M.extend P hG).carrier :=
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH,
       (ccc_aleph2_poset_cardinal_bounds M P hccc hP hGCH hG).1⟩
-  have hT := fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
-    (fun β hβ hGood Gβ hGβ ↦ (b3_fsIter_isSigmaCentred_iff M hb hbf
-      (ZFSet.mem_insert_of_mem _ hβ) (apply_mem_codomain hbf hβ) hGood.1).mp
-      (hSC β hβ hGood) Gβ hGβ) hκ hG hW hWT
   exact exists_tree_readings (.of_ccc hGCH P hccc hP hG hc)
-    ⟨W, subset_genericExtension P hG.one_mem hW, hT⟩
+    ⟨W, subset_genericExtension P hG.one_mem hW, hT W hW hWT⟩
     (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hB)
     (not_borelIn_of_not_meagreCoveringEqAleph1In
       (martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In

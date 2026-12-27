@@ -43,7 +43,7 @@ theorem exists_sigma (M : CTM.{u})
   obtain ⟨book, hb, hbf, h⟩ := exists_sigmaBook I hr hrf
   exact ⟨book, hb, hbf, raw, h, hhit⟩
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
   {G : Set ZFSet.{u}}
 
 /-- Every initial segment has the countable chain condition. -/

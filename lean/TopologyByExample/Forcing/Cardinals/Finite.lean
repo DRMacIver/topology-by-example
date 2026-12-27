@@ -6,12 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Countable
+import Mathlib.Data.Set.Finite.Range
 
 /-!
 # Finite sets in a model
 
 Finite sets of a transitive model: subsets, unions, images and one-point extensions, and induction
-on finite sets.
+on finite sets. A set of the model is finite in the model if and only if it is finite
+(`isFiniteIn_of_finite`, `IsFiniteIn.finite`).
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
@@ -163,70 +165,43 @@ theorem isFiniteIn_insert {x a : ZFSet.{u}} (hx : x ∈ M) (ha : a ∈ M)
   · obtain ⟨k, hbij⟩ := hfin
     exact ⟨k + 1, hasBijectionIn_insert_of_notMem ha hx hxa hbij⟩
 
-theorem isFiniteIn_of_subset {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
-    (hsub : a ⊆ b) (hfin : IsFiniteIn M b) : IsFiniteIn M a := by
-  obtain ⟨n, hbij⟩ := hfin
-  induction n generalizing a b with
-  | zero =>
-    have hb0 : b = ∅ := by
-      ext y; simp only [ZFSet.notMem_empty, iff_false]
-      intro hy
-      obtain ⟨_, _, _, hfS⟩ := hbij
-      obtain ⟨x, hx, _⟩ := hfS.2 y hy
-      exact ZFSet.notMem_empty _ hx
-    have ha0 : a = ∅ := by
-      ext y; simp only [ZFSet.notMem_empty, iff_false]
-      exact fun hy => ZFSet.notMem_empty _ (hb0 ▸ hsub hy)
-    rw [ha0]; exact isFiniteIn_empty
-  | succ k ih =>
-    rcases ZFSet.eq_empty_or_nonempty a with rfl | ⟨x, hxa⟩
-    · exact isFiniteIn_empty
-    · have hxb : x ∈ b := hsub hxa
-      have hxM : x ∈ M := TransitiveModel.trans ha hxa
-      have ha'M : a \ {x} ∈ M := TransitiveModel.sdiff_mem ha (TransitiveModel.singleton_mem hxM)
-      have hb'M : b \ {x} ∈ M := TransitiveModel.sdiff_mem hb (TransitiveModel.singleton_mem hxM)
-      have hsub' : a \ {x} ⊆ b \ {x} := fun z hz => by
-        obtain ⟨hza, hzx⟩ := ZFSet.mem_sdiff.mp hz
-        exact ZFSet.mem_sdiff.mpr ⟨hsub hza, hzx⟩
-      have hfin' := ih ha'M hb'M hsub' (hasBijectionIn_sdiff_singleton hb hxb hbij)
-      have heq : a = insert x (a \ {x}) := by
-        ext z
-        rw [ZFSet.mem_insert_iff, ZFSet.mem_sdiff, ZFSet.mem_singleton]
-        exact ⟨fun hz => by
-            by_cases h : z = x
-            · exact Or.inl h
-            · exact Or.inr ⟨hz, h⟩,
-          fun h => h.elim (· ▸ hxa) And.left⟩
-      rw [heq]
-      exact isFiniteIn_insert hxM ha'M hfin'
+omit [TransitiveModel M] in
+/-- An internally finite set is finite externally. -/
+theorem IsFiniteIn.finite {A : ZFSet.{u}} (ha : IsFiniteIn M A) : A.toSet.Finite := by
+  obtain ⟨n, f, -, hf⟩ := ha
+  let g (i : Fin n) := apply f (zfNat i)
+  refine (Set.finite_range g).subset fun x hx ↦ ?_
+  obtain ⟨i, hi, hix⟩ := hf.2.2 x hx
+  obtain ⟨m, rfl⟩ := mem_omega_iff.mp
+    (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hi)
+  exact ⟨⟨m, zfNat_mem_iff.mp hi⟩, apply_eq_of_mem (isFunction_of_isFunc hf.2.1) hix⟩
+
+/-- A finite set of elements of the model is a finite set of the model. -/
+theorem exists_isFiniteIn_of_finite {K : Set ZFSet.{u}} (hK : K.Finite) (h : ∀ x ∈ K, x ∈ M) :
+    ∃ b ∈ M, IsFiniteIn M b ∧ ∀ x, x ∈ b ↔ x ∈ K := by
+  induction K, hK using Set.Finite.induction_on with
+  | empty => exact ⟨∅, TransitiveModel.empty_mem M, isFiniteIn_empty, fun x ↦
+      ⟨fun h ↦ (ZFSet.notMem_empty x h).elim, fun h ↦ h.elim⟩⟩
+  | @insert x K _ _ ih =>
+    obtain ⟨b, hb, hf, hi⟩ := ih fun _ hx ↦ h _ (.inr hx)
+    refine ⟨insert x b, TransitiveModel.insert_mem (h x (.inl rfl)) hb,
+      isFiniteIn_insert (h x (.inl rfl)) hb hf, fun y ↦ ?_⟩
+    rw [ZFSet.mem_insert_iff, hi, Set.mem_insert_iff]
+
+/-- An externally finite set of the model is finite in the model. -/
+theorem isFiniteIn_of_finite {a : ZFSet.{u}} (ha : a ∈ M) (h : {x | x ∈ a}.Finite) :
+    IsFiniteIn M a := by
+  obtain ⟨b, -, hf, hi⟩ := exists_isFiniteIn_of_finite h fun x hx ↦ TransitiveModel.trans ha hx
+  exact (ZFSet.ext fun x ↦ hi x : b = a) ▸ hf
+
+theorem isFiniteIn_of_subset {a b : ZFSet.{u}} (ha : a ∈ M) (_ : b ∈ M)
+    (hsub : a ⊆ b) (hfin : IsFiniteIn M b) : IsFiniteIn M a :=
+  isFiniteIn_of_finite ha (hfin.finite.subset fun _ h ↦ hsub h)
 
 theorem isFiniteIn_union {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
-    (hfa : IsFiniteIn M a) (hfb : IsFiniteIn M b) : IsFiniteIn M (a ∪ b) := by
-  obtain ⟨n, hbij⟩ := hfb
-  induction n generalizing b with
-  | zero =>
-    have hb0 : b = ∅ := by
-      ext y; simp only [ZFSet.notMem_empty, iff_false]
-      intro hy; obtain ⟨_, _, _, hfS⟩ := hbij
-      obtain ⟨x, hx, _⟩ := hfS.2 y hy; exact ZFSet.notMem_empty _ hx
-    have : a ∪ ∅ = a := by ext z; simp only [ZFSet.mem_union, ZFSet.notMem_empty, or_false]
-    rw [hb0, this]; exact hfa
-  | succ k ih =>
-    obtain ⟨f, hfM, hfI, hfS⟩ := hbij
-    obtain ⟨x, hkx, _⟩ := hfS.1.2 (zfNat.{u} k) (ZFSet.mem_insert _ _)
-    have hxb : x ∈ b := (ZFSet.pair_mem_prod.mp (hfS.1.1 hkx)).2
-    have hxM : x ∈ M := TransitiveModel.trans hb hxb
-    have hb'M : b \ {x} ∈ M := TransitiveModel.sdiff_mem hb (TransitiveModel.singleton_mem hxM)
-    have hfin' := ih hb'M (hasBijectionIn_sdiff_singleton hb hxb ⟨f, hfM, hfI, hfS⟩)
-    have heq : a ∪ b = insert x (a ∪ (b \ {x})) := by
-      ext z
-      rw [ZFSet.mem_union, ZFSet.mem_insert_iff, ZFSet.mem_union, ZFSet.mem_sdiff,
-        ZFSet.mem_singleton]
-      by_cases hzx : z = x
-      · subst hzx; exact ⟨fun _ => Or.inl rfl, fun _ => Or.inr hxb⟩
-      · simp only [hzx, not_false_eq_true, and_true, false_or]
-    rw [heq]
-    exact isFiniteIn_insert hxM (TransitiveModel.union_mem ha hb'M) hfin'
+    (hfa : IsFiniteIn M a) (hfb : IsFiniteIn M b) : IsFiniteIn M (a ∪ b) :=
+  isFiniteIn_of_finite (TransitiveModel.union_mem ha hb)
+    ((hfa.finite.union hfb.finite).subset fun _ h ↦ ZFSet.mem_union.mp h)
 
 theorem definable1_isCountableIn : Definable1 M (IsCountableIn M) := by
   have hTrans := TransitiveModel.trans (M := M)
@@ -258,50 +233,20 @@ omit [TransitiveModel M] in
 theorem exists_bound_finite_subset_limit {α d : ZFSet.{u}}
     (hαOrd : ZFSet.IsOrdinal α) (hαNe : α ≠ ∅) (hαLim : ∀ β ∈ α, insert β β ∈ α)
     (hdSub : d ⊆ α) (hdFin : IsFiniteIn M d) : ∃ β ∈ α, d ⊆ β := by
-  obtain ⟨n, f, _, hfBij⟩ := hdFin
-  have h0α : (∅ : ZFSet.{u}) ∈ α := by
-    rcases ZFSet.IsOrdinal.mem_trichotomous ZFSet.isOrdinal_empty hαOrd with h | h | h
-    · exact h
-    · exact (hαNe h.symm).elim
-    · exact (ZFSet.notMem_empty _ h).elim
-  have hAux : ∀ k ≤ n, ∃ β ∈ α, ∀ j < k, apply f (zfNat.{u} j) ∈ β := by
-    intro k; induction k with
-    | zero => intro _; exact ⟨∅, h0α, fun _ hj => (Nat.not_lt_zero _ hj).elim⟩
-    | succ k ih =>
-      intro hkn
-      obtain ⟨β₁, hβ₁α, hβ₁⟩ := ih (Nat.le_of_succ_le hkn)
-      have hkMem : zfNat.{u} k ∈ zfNat.{u} n := zfNat_mem_iff.mpr hkn
-      have hkf := pair_apply_mem (isFunction_of_isFunc hfBij.1.1)
-        ((dom_eq_of_isFunc hfBij.1.1).symm ▸ hkMem)
-      have hγα : apply f (zfNat.{u} k) ∈ α := hdSub (ZFSet.pair_mem_prod.mp (hfBij.1.1.1 hkf)).2
-      have hγIns : insert (apply f (zfNat.{u} k)) (apply f (zfNat.{u} k)) ∈ α := hαLim _ hγα
-      rcases ZFSet.IsOrdinal.mem_trichotomous (hαOrd.mem hβ₁α) (hαOrd.mem hγIns) with
-        hlt | heq | hgt
-      · refine ⟨insert (apply f (zfNat.{u} k)) (apply f (zfNat.{u} k)), hγIns, fun j hj => ?_⟩
-        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjk | rfl
-        · exact (hαOrd.mem hγIns).isTransitive _ hlt (hβ₁ j hjk)
-        · exact ZFSet.mem_insert _ _
-      · refine ⟨β₁, hβ₁α, fun j hj => ?_⟩
-        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjk | rfl
-        · exact hβ₁ j hjk
-        · rw [heq]; exact ZFSet.mem_insert _ _
-      · refine ⟨β₁, hβ₁α, fun j hj => ?_⟩
-        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjk | rfl
-        · exact hβ₁ j hjk
-        · exact (hαOrd.mem hβ₁α).isTransitive _ hgt (ZFSet.mem_insert _ _)
-  obtain ⟨β, hβα, hβ⟩ := hAux n le_rfl
-  refine ⟨β, hβα, fun x hx => ?_⟩
-  obtain ⟨k, hk, hkx⟩ := hfBij.2.2 x hx
-  have hkEx : ∃ j < n, k = zfNat.{u} j := by
-    clear hkx hβ hAux hfBij
-    induction n with
-    | zero => exact (ZFSet.notMem_empty k hk).elim
-    | succ m ihm =>
-      rcases ZFSet.mem_insert_iff.mp hk with rfl | hkm
-      · exact ⟨m, Nat.lt_succ_self m, rfl⟩
-      · obtain ⟨j, hjm, rfl⟩ := ihm hkm; exact ⟨j, Nat.lt_succ_of_lt hjm, rfl⟩
-  obtain ⟨j, hjn, rfl⟩ := hkEx
-  rw [← apply_eq_of_mem (isFunction_of_isFunc hfBij.1.1) hkx]
-  exact hβ j hjn
+  have key (K : Set ZFSet.{u}) (hK : K.Finite) : (∀ x ∈ K, x ∈ α) → ∃ β ∈ α, ∀ x ∈ K, x ∈ β := by
+    induction K, hK using Set.Finite.induction_on with
+    | empty => exact fun _ ↦ have ⟨β, hβ⟩ := (ZFSet.eq_empty_or_nonempty α).resolve_left hαNe
+        ⟨β, hβ, fun _ h ↦ h.elim⟩
+    | @insert x K _ _ ih =>
+      intro h
+      obtain ⟨β, hβ, hK⟩ := ih fun y hy ↦ h y (.inr hy)
+      have hx := h x (.inl rfl)
+      rcases ZFSet.IsOrdinal.mem_trichotomous (hαOrd.mem hx) (hαOrd.mem hβ) with h | rfl | h
+      · exact ⟨β, hβ, fun y hy ↦ hy.elim (· ▸ h) (hK y)⟩
+      · exact ⟨_, hαLim x hx, fun y hy ↦ hy.elim (· ▸ ZFSet.mem_insert _ _) fun hy ↦
+          ZFSet.mem_insert_of_mem _ (hK y hy)⟩
+      · exact ⟨_, hαLim x hx, fun y hy ↦ hy.elim (· ▸ ZFSet.mem_insert _ _) fun hy ↦
+          ZFSet.mem_insert_of_mem _ ((hαOrd.mem hx).isTransitive _ h (hK y hy))⟩
+  exact key _ hdFin.finite fun _ h ↦ hdSub h
 
 end TopologyByExample.Forcing

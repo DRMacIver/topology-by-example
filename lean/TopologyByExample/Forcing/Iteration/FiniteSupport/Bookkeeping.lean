@@ -13,12 +13,12 @@ import TopologyByExample.Forcing.Iteration.Listing
 /-!
 # Bookkeeping functions for finite support iterations
 
-* `Frame.emptyName`: a name for the empty relation, which is never used.
-* `Frame.cccPreorders_hasInjectionIn_names`: if `L ^ ω₁ = L`, then there are at most `L` names for
+* `FSFrame.emptyName`: a name for the empty relation, which is never used.
+* `FSFrame.cccPreorders_hasInjectionIn_names`: if `L ^ ω₁ = L`, then there are at most `L` names for
   relations on `ω₁` in an iteration of length `L`.
-* `Frame.cccPreorders_exists_book`: then there is a function on `L` which has each name as value at
-  arbitrarily late stages.
-* `Frame.cccPreorders_exists_restricted_book`: given a definable condition, there is a book which
+* `FSFrame.cccPreorders_exists_book`: then there is a function on `L` which has each name as value
+  at arbitrarily late stages.
+* `FSFrame.cccPreorders_exists_restricted_book`: given a definable condition, there is a book which
   only uses names with this condition, and which has each name that satisfies the condition at all
   late stages as value at arbitrarily late stages.
 
@@ -30,13 +30,13 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.Frame
+namespace TopologyByExample.Forcing.FSFrame
 
 open TransitiveModel
 
 section
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : Frame M)
+variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M)
 
 /-- A name for the empty relation. -/
 @[expose] def emptyName : ZFSet.{u} := ZFSet.prod (ZFSet.prod I.W I.W) {∅}
@@ -81,7 +81,7 @@ theorem cccPreorders_hasInjectionIn_names (hc : IsCardinalIn M L) (h1 : aleph1In
   have h0 := hωL ZFSet.omega_zero
   have hP : finPartialFunsIn M L (aleph1In M) ∈ M := finPartialFunsIn_mem hLM hw
   have hC := cntSubsetsIn_mem hP
-  have hCi := hasInjectionIn_cntSubsetsIn hLM hc hωL (hasInjectionIn_trans (funsIn_mem hW hLM)
+  have hCi := hasInjectionIn_cntSubsetsIn hLM hωL (hasInjectionIn_trans (funsIn_mem hW hLM)
     (funsIn_mem hw hLM) hLM (hasInjectionIn_funsIn_of_domain_inj hW hw hLM h0
       (hasInjectionIn_of_subset hW hω1)) hp) hP (hasInjectionIn_finPartialFunsIn hLM hw hLM hc hωL
         (hasInjectionIn_refl hLM) (hasInjectionIn_of_subset hw h1))
@@ -114,11 +114,11 @@ theorem cccPreorders_exists_restricted_book (hc : IsCardinalIn M L) (h1 : aleph1
       ∀ F ∈ (cccPreorders hLM ho).names, ∀ α₀ ∈ L,
         (∀ α ∈ L, α₀ ∈ α → A α ((cccPreorders hLM ho).le book α) F) →
           ∃ α ∈ L, α₀ ∈ α ∧ apply book α = F := by
-  let I : Frame M := cccPreorders hLM ho
+  let I : FSFrame M := cccPreorders hLM ho
   obtain ⟨raw, hr, hrf, hh⟩ := cccPreorders_exists_book hLM ho hc h1 hp
   obtain ⟨b, hb, hbf, hbA, hbh⟩ := I.exists_restricted_book I.emptyName_mem hr hrf hh hA
   exact ⟨b, hb, hbf, fun β hβ hg ↦ ((hbA β hβ).resolve_left fun h ↦ I.not_good_emptyName
     (ZFSet.mem_insert_of_mem _ hβ) (h ▸ hg)).2.2, fun F hF α₀ hα₀ h ↦ hbh F hF α₀ hα₀
       fun α hα h' ↦ ⟨hα, hF, h α hα h'⟩⟩
 
-end TopologyByExample.Forcing.Frame
+end TopologyByExample.Forcing.FSFrame

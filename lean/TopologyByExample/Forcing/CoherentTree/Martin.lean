@@ -70,20 +70,20 @@ with its twist at all late stages is used by the book at some late stage. Then M
 holds in the extension for the posets whose product with `T` is ccc. -/
 theorem cccPreorders_martinAxiomFor {L book : ZFSet.{u}} (hLM : L ∈ M.carrier)
     (ho : ZFSet.IsOrdinal L) (hB : book ∈ M.carrier)
-    (hf : ZFSet.IsFunc L (Frame.cccPreorders hLM ho).names book)
-    (hL : (Frame.cccPreorders hLM ho).Long (aleph1In M.carrier)) (hC : IsCode T θ Λ f g)
+    (hf : ZFSet.IsFunc L (FSFrame.cccPreorders hLM ho).names book)
+    (hL : (FSFrame.cccPreorders hLM ho).Long (aleph1In M.carrier)) (hC : IsCode T θ Λ f g)
     (hT : HasCCC M.carrier T)
-    (hst : ∀ (β : ZFSet.{u}) (hβ : β ∈ L), (Frame.cccPreorders hLM ho).StageCCC hB hf T hβ)
-    (hhit : ∀ F ∈ (Frame.cccPreorders hLM ho).names, ∀ α₀ ∈ L, (∀ α ∈ L, α₀ ∈ α →
-      TwistGood (.cccPreorders hLM ho) Λ α ((Frame.cccPreorders hLM ho).le book α) F) →
+    (hst : ∀ (β : ZFSet.{u}) (hβ : β ∈ L), (FSFrame.cccPreorders hLM ho).StageCCC hB hf T hβ)
+    (hhit : ∀ F ∈ (FSFrame.cccPreorders hLM ho).names, ∀ α₀ ∈ L, (∀ α ∈ L, α₀ ∈ α →
+      TwistGood (.cccPreorders hLM ho) Λ α ((FSFrame.cccPreorders hLM ho).le book α) F) →
         ∃ α ∈ L, α₀ ∈ α ∧ apply book α = F) {G : Set ZFSet.{u}}
-    (hG : IsGeneric ((Frame.cccPreorders hLM ho).poset book hB hf L (ZFSet.mem_insert _ _)) G) :
+    (hG : IsGeneric ((FSFrame.cccPreorders hLM ho).poset book hB hf L (ZFSet.mem_insert _ _)) G) :
     MartinAxiomFor (M.extend _ hG).carrier (T.lift (subset_genericExtension _ hG.one_mem)) := by
-  let I : Frame M.carrier := .cccPreorders hLM ho
+  let I : FSFrame M.carrier := .cccPreorders hLM ho
   let W := aleph1In M.carrier
   have hW : W ∈ M.carrier := aleph1In_mem
   have hWW := prod_mem hW hW
-  have hPc := Frame.cccPreorders_hasCCC hB hLM ho hf
+  have hPc := FSFrame.cccPreorders_hasCCC hB hLM ho hf
   have h1 := ccc_aleph1In_eq M _ (hPc L (ZFSet.mem_insert _ _)) hG
   have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have htwM {N : Set ZFSet.{u}} [TransitiveModel N] (hN : M.carrier ⊆ N) {R : ZFSet.{u}}
@@ -102,7 +102,7 @@ theorem cccPreorders_martinAxiomFor {L book : ZFSet.{u}} (hLM : L ∈ M.carrier)
       z ∈ twistRel W Λ R ↔ ∃ w ∈ R, ZFSet.pair z w ∈ Λ :=
     ⟨fun z hz ↦ (ZFSet.mem_sep.mp hz).1, fun z hz ↦ ZFSet.mem_sep.trans (and_iff_right hz)⟩
   -- the witness for a relation is its twist
-  refine Frame.cccPreorders_exists_filter hB hLM ho hf hL (Y₁ := ZFSet.prod W W)
+  refine FSFrame.cccPreorders_exists_filter hB hLM ho hf hL (Y₁ := ZFSet.prod W W)
     (Ψ := fun N ρ ↦ (ρ 5 = ∅ → BoundedPreorder N (ρ 2) (ρ 1)) ∧
       (ρ 5 = ∅ → BoundedPreorder N (ρ 2) (ρ 0)) ∧ (∀ z ∈ ρ 0, z ∈ ρ 3) ∧
         ∀ z ∈ ρ 3, z ∈ ρ 0 ↔ ∃ w ∈ ρ 1, ZFSet.pair z w ∈ ρ 4)
@@ -129,8 +129,8 @@ theorem cccPreorders_martinAxiomFor {L book : ZFSet.{u}} (hLM : L ∈ M.carrier)
   · -- a name whose values have witnesses is used together with its twist
     have h := h α hα hα₀α
     obtain ⟨F₂, hF₂, ht⟩ := exists_isTwistName hC (I.conds_mem hLM) hF
-    refine ⟨Frame.cccPreorders_good hB hLM ho hf hα hF fun K hK ↦ ?_, F₂, hF₂, ht,
-      Frame.cccPreorders_good hB hLM ho hf hα hF₂ fun K hK ↦ ?_⟩ <;>
+    refine ⟨FSFrame.cccPreorders_good hB hLM ho hf hα hF fun K hK ↦ ?_, F₂, hF₂, ht,
+      FSFrame.cccPreorders_good hB hLM ho hf hα hF₂ fun K hK ↦ ?_⟩ <;>
       obtain ⟨Z, -, h1, h2, h3, h4⟩ := h K hK
     · exact h1 rfl
     · have : Z = I.eval F₂ (genericSet (I.before hB hf hα) K) := by
@@ -167,8 +167,8 @@ theorem exists_martinAxiomFor (hGCH : GCHIn M.carrier) (hT : HasCCC M.carrier T)
         (T.lift (subset_genericExtension _ hG.one_mem)) := by
   obtain ⟨θ, Λ, f, g, hC⟩ := exists_isCode T hTi
   obtain ⟨b, hb, hbf, hgood, hhit⟩ :=
-    Frame.cccPreorders_exists_restricted_book aleph2In_mem isOrdinal_aleph2In isCardinalIn_aleph2In
-      (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)
+    FSFrame.cccPreorders_exists_restricted_book aleph2In_mem isOrdinal_aleph2In
+      isCardinalIn_aleph2In (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)
       (hasInjectionIn_funsIn_aleph1_aleph2_of_gch hGCH)
       (definable3_twistGood (fsFrame M.carrier) hC.mem')
   have hst (β) (hβ : β ∈ aleph2In M.carrier) : (fsFrame M.carrier).StageCCC hb hbf T hβ :=

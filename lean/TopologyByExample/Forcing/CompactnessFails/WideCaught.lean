@@ -259,7 +259,7 @@ private theorem exists_predense {J Y : ZFSet.{u}} (hR : R ∈ N) (hRW : R ⊆ ZF
       (aleph1In N)) (hrefl : ∀ ζ ∈ aleph1In N, ZFSet.pair ζ ζ ∈ R)
     (htop : ∀ ζ ∈ aleph1In N, ZFSet.pair ζ ∅ ∈ R)
     (htr : ∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R)
-    (hccc : Frame.RelCCC N (aleph1In N) R) (hY : Y ∈ N) (hJ : J ∈ N) (hJc : IsCountableIn N J) :
+    (hccc : FSFrame.RelCCC N (aleph1In N) R) (hY : Y ∈ N) (hJ : J ∈ N) (hJc : IsCountableIn N J) :
     ∃ δ ∈ aleph1In N, ∀ j ∈ J, ∀ ζ ∈ aleph1In N, ZFSet.pair ζ j ∈ Y →
       ∃ κ ∈ δ, ZFSet.pair κ j ∈ Y ∧ Meets (aleph1In N) R κ ζ := by
   have ho := aleph1In_mem (M := N)
@@ -305,7 +305,7 @@ private theorem traces_decide (hZ : Z ∈ N) (hF : F ∈ N) (hI : I ∈ N)
     (hrefl : ∀ ζ ∈ aleph1In N, ZFSet.pair ζ ζ ∈ R)
     (htop : ∀ ζ ∈ aleph1In N, ZFSet.pair ζ ∅ ∈ R)
     (htr : ∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R)
-    (hccc : Frame.RelCCC N (aleph1In N) R) (htraces : CountableTraces (aleph1In N) R) (hT : T ∈ N)
+    (hccc : FSFrame.RelCCC N (aleph1In N) R) (htraces : CountableTraces (aleph1In N) R) (hT : T ∈ N)
     (hTd : ∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ R → ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T)
     (h : CatchesLabelled (aleph1In N) Z F r E N) {η₀ : ZFSet.{u}} (hη₀ : η₀ ∈ aleph1In N) :
     ∃ q ∈ aleph1In N, ZFSet.pair q η₀ ∈ R ∧ (CoversOn (aleph1In N) (aleph1In N) Z F r E R T q ∨
@@ -385,7 +385,7 @@ theorem CountableTraces.covers_or_bounds (hWO : aleph1In N ⊆ O) (hZ : Z ∈ N)
     (hrefl : ∀ ζ ∈ aleph1In N, ZFSet.pair ζ ζ ∈ R)
     (htop : ∀ ζ ∈ aleph1In N, ZFSet.pair ζ ∅ ∈ R)
     (htr : ∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R)
-    (hccc : Frame.RelCCC N (aleph1In N) R) (htraces : CountableTraces (aleph1In N) R) (hT : T ∈ N)
+    (hccc : FSFrame.RelCCC N (aleph1In N) R) (htraces : CountableTraces (aleph1In N) R) (hT : T ∈ N)
     (hTd : ∀ ζ ζ' i, ZFSet.pair ζ' ζ ∈ pad (aleph1In N) R O →
       ZFSet.pair ζ i ∈ T → ZFSet.pair ζ' i ∈ T)
     (h : CatchesLabelled (aleph1In N) Z F r E N) {η₀ : ZFSet.{u}} (hη₀ : η₀ ∈ O) :

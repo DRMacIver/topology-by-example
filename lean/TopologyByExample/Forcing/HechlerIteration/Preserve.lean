@@ -101,23 +101,22 @@ theorem exists_code_of_subset_omega {α x : ZFSet.{u}}
     ∃ Γ, IsCode (fsIterPoset M.carrier book hb hbf α hα) Γ ∧
       (∀ j ∈ ZFSet.omega.{u}, j ∈ x ↔ ∃ q ∈ G, ZFSet.pair j q ∈ Γ) ∧
       ∃ S ∈ M.carrier, IsCountableIn M.carrier S ∧ ∀ j q, ZFSet.pair j q ∈ Γ → dom q ⊆ S := by
-  obtain ⟨g, hg, hgx⟩ := b3_exists_fsCntFun_of_subset M hb hbf hα hG hx
-  have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hP2 : fsDomain M.carrier (aleph2In M.carrier) ∈ M.carrier := fsDomain_mem h2
   have hP := (fsIterPoset M.carrier book hb hbf α hα).P_mem
-  obtain ⟨hgM, hgf⟩ := (mem_funsIn h1 (cntSubsetsIn_mem hP2)).mp hg
-  obtain ⟨D, hD, hDm⟩ := exists_graph h1 hP hgM hgf
-  let Γ := D ∩ ZFSet.prod ZFSet.omega (fsDomain M.carrier α)
-  have hΓm (j q : ZFSet.{u}) : ZFSet.pair j q ∈ Γ ↔
-      j ∈ ZFSet.omega.{u} ∧ q ∈ fsDomain M.carrier α ∧ q ∈ apply g j := by
-    rw [ZFSet.mem_inter, hDm, ZFSet.pair_mem_prod]
-    exact ⟨fun h ↦ ⟨h.2.1, h.2.2, h.1.2.2⟩,
-      fun h ↦ ⟨⟨omega_subset_aleph1In h.1, h.2.1, h.2.2⟩, h.1, h.2.1⟩⟩
-  have hΓ : Γ ∈ M.carrier := inter_mem hD (prod_mem hw hP)
+  obtain ⟨τ, hτ, hτn, hτx⟩ := inter_mem hx (subset_genericExtension _ hG.one_mem hw)
+  obtain ⟨g, hg, -, hgx⟩ := (fsFrame M.carrier).exists_nice_name hb hbf hα
+    (fsIter_hasCCC M hb hbf α hα) hw hτ hτn
+  replace hgx := hgx G hG (hτx ▸ fun _ h ↦ (ZFSet.mem_inter.mp h).2)
+  replace hgx (j : ZFSet.{u}) (hj : j ∈ ZFSet.omega) :
+      j ∈ x ↔ ∃ q ∈ apply g j, q ∈ genericSet (fsIterPoset M.carrier book hb hbf α hα) G := by
+    rw [← and_iff_left (a := j ∈ x) hj, ← ZFSet.mem_inter, ← hτx, ← hgx, mem_nameValue]
+    exact and_iff_right hj
+  obtain ⟨hgM, hgf⟩ := (mem_funsIn hw (cntSubsetsIn_mem hP2)).mp hg
+  obtain ⟨Γ, hΓ, hΓm⟩ := exists_graph hw hP hgM hgf
   refine ⟨Γ, ⟨hΓ, fun j q h ↦ ⟨((hΓm j q).mp h).1, ((hΓm j q).mp h).2.1⟩⟩, fun j hj ↦ ?_, ?_⟩
-  · rw [hgx j (omega_subset_aleph1In hj)]
+  · rw [hgx j hj]
     constructor
     · rintro ⟨q, hq, hqG⟩
       have hqG := (mem_genericSet hG.subset).mp hqG
@@ -130,7 +129,7 @@ theorem exists_code_of_subset_omega {α x : ZFSet.{u}}
     have hQc : IsCountableIn M.carrier Q := by
       refine isCountableIn_sUnion_of_isCountableIn hF hFi fun s hs ↦ ?_
       obtain ⟨j, hj, rfl⟩ := hFe s hs
-      have hc := (mem_cntSubsetsIn hP2).mp (apply_mem_codomain hgf (omega_subset_aleph1In hj))
+      have hc := (mem_cntSubsetsIn hP2).mp (apply_mem_codomain hgf hj)
       exact hasInjectionIn_trans (trans hF hs) hc.1 hw (hasInjectionIn_of_subset (trans hF hs)
         fun q hq ↦ ((hΓm j q).mp (ZFSet.mem_sep.mp hq).2).2.2) hc.2.2
     let T := ZFSet.sep (fun p ↦ ∃ q ∈ Q, ∃ γ ∈ aleph2In M.carrier, p = ZFSet.pair q γ ∧ γ ∈ dom q)

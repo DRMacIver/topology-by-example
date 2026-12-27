@@ -132,7 +132,7 @@ theorem mem_freeParts : s ∈ freeParts N S ↔ s ∈ N ∧ s ⊆ aleph1In N ∧
     ∀ α ∈ s, ∀ β ∈ s, α ∈ β → ZFSet.pair α β ∉ S := by
   rw [freeParts, ZFSet.mem_sep, mem_nsvFinSubsetsIn aleph1In_mem]
   exact ⟨fun ⟨⟨h1, h2, h3⟩, h4⟩ ↦ ⟨h1, h2, CohenSymmetry.finite_out h3, h4⟩,
-    fun ⟨h1, h2, h3, h4⟩ ↦ ⟨⟨h1, h2, PartitionPromise.isFiniteIn_of_finite h1 h3⟩, h4⟩⟩
+    fun ⟨h1, h2, h3, h4⟩ ↦ ⟨⟨h1, h2, isFiniteIn_of_finite h1 h3⟩, h4⟩⟩
 
 /-- Membership in the set of bounded sets. -/
 theorem mem_boundedSets : A ∈ boundedSets N S ↔ A ∈ N ∧ A ⊆ aleph1In N ∧
@@ -147,7 +147,7 @@ theorem mem_promises (h : boundedSets N S ∈ N) : F ∈ promises N S ↔
     F ∈ N ∧ F ⊆ boundedSets N S ∧ {x | x ∈ F}.Finite := by
   rw [promises, mem_nsvFinSubsetsIn h]
   exact ⟨fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, CohenSymmetry.finite_out h3⟩,
-    fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, PartitionPromise.isFiniteIn_of_finite h1 h3⟩⟩
+    fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, isFiniteIn_of_finite h1 h3⟩⟩
 
 /-- The set of finite free sets belongs to the model. -/
 theorem freeParts_mem (hS : S ∈ N) : freeParts N S ∈ N :=

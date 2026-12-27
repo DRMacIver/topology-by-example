@@ -14,10 +14,10 @@ The order of the stage `α` of a finite support iteration depends only on the na
 iterands. So the sequence of names can be chosen by recursion, with a definable condition on the
 order of the stage.
 
-* `Frame.exists_dynamic_book`: a sequence of names with a definable relation between the order of
+* `FSFrame.exists_dynamic_book`: a sequence of names with a definable relation between the order of
   the stage and the name.
-* `Frame.exists_restricted_book`: a sequence of names which takes the names of a given list whenever
-  they are acceptable for the order of the stage.
+* `FSFrame.exists_restricted_book`: a sequence of names which takes the names of a given list
+  whenever they are acceptable for the order of the stage.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
@@ -31,9 +31,9 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-namespace Frame
+namespace FSFrame
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : Frame M)
+variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M)
 
 /-- The order of a stage from the names `b` and the orders `l` of the earlier stages. -/
 def order (b l : ZFSet.{u} → ZFSet.{u}) (α : ZFSet.{u}) : ZFSet.{u} :=
@@ -229,6 +229,6 @@ theorem exists_restricted_book {F₀ raw : ZFSet.{u}} (hF₀ : F₀ ∈ I.names)
   · obtain ⟨α, hα, h0, rfl⟩ := hhit F hF α₀ hα₀
     exact ⟨α, hα, h0, (h α hα).elim And.right fun h' ↦ (h'.1 (hF' α hα h0)).elim⟩
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

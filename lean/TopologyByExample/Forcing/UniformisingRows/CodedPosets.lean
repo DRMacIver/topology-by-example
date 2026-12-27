@@ -44,11 +44,6 @@ structure IsReduct (Q₀ : ForcingPoset V) (Q : ForcingPoset N) : Prop where
   le : ∀ p q, Q.Le p q → Q₀.Le p q
   reduce : ∀ r ∈ Q₀.P, ∃ r' ∈ Q.P, ∀ p ∈ Q.P, Q₀.Le r p → Q.Le r' p
 
-/-- The two notions of finite subsets in a model agree. -/
-theorem nsvFinSubsetsIn_eq {A : ZFSet.{u}} (hA : A ∈ V) :
-    nsvFinSubsetsIn V A = b3FinSubsetsIn V A :=
-  ZFSet.ext fun _ ↦ (mem_nsvFinSubsetsIn hA).trans (mem_b3FinSubsetsIn hA).symm
-
 /-- A finite set of conditions with one colour has a lower bound in a reduct. -/
 theorem IsReduct.exists_le {Q₀ : ForcingPoset V} {Q : ForcingPoset N} (h : IsReduct Q₀ Q)
     {f n : ZFSet.{u}} (hc : ∀ F ∈ nsvFinSubsetsIn V Q₀.P, (∀ p ∈ F, ZFSet.pair p n ∈ f) →

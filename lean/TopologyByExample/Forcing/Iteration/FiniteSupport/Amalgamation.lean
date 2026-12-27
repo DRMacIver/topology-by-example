@@ -19,10 +19,10 @@ their restrictions to a stage `β` are, where `β` contains all coordinates that
 supports. With the `Δ`-system lemma it follows that the countable chain condition is preserved at
 limit stages.
 
-* `Frame.insert_spec`: the extension of a condition of a stage by one more coordinate.
-* `Frame.compat_succ`: compatibility of two conditions of a successor stage.
-* `Frame.compat_limit`: compatibility of two conditions of a limit stage.
-* `Frame.prod_ccc_limit`: the countable chain condition at limit stages, for the product of the
+* `FSFrame.insert_spec`: the extension of a condition of a stage by one more coordinate.
+* `FSFrame.compat_succ`: compatibility of two conditions of a successor stage.
+* `FSFrame.compat_limit`: compatibility of two conditions of a limit stage.
+* `FSFrame.prod_ccc_limit`: the countable chain condition at limit stages, for the product of the
   iteration with a poset of the ground model.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
@@ -37,11 +37,11 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-namespace Frame
+namespace FSFrame
 
 section
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : Frame M)
+variable {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M)
 
 /-- A condition is extended at the last coordinate of a successor stage by a value that is forced
 to be strong enough. -/
@@ -526,6 +526,6 @@ theorem prod_ccc_limit
 
 end
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

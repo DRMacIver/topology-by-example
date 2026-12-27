@@ -24,8 +24,8 @@ preserved by finite support ccc iterations of posets on a set `W ⊇ ω₁` in w
 
 The set `W` may have size larger than `ℵ₁`, and the continuum of the first model may be large.
 
-* `Frame.IsTempered`: the condition on the stages.
-* `Frame.catchesLabelled_extend`: the preservation theorem.
+* `FSFrame.IsTempered`: the condition on the stages.
+* `FSFrame.catchesLabelled_extend`: the preservation theorem.
 
 The proof is adapted from `TopologyByExample.Forcing.RandomTreeIteration.Labels`.
 
@@ -44,7 +44,7 @@ open TransitiveModel CanjarIteration HechlerSouslin
 /-- An admissible order is ccc. -/
 theorem HechlerSouslin.Admissible.relCCC {N : Set ZFSet.{u}} [TransitiveModel N] {S R : ZFSet.{u}}
     (hS : S ∈ N) (h0 : ∅ ∈ S) (h : Admissible N S (aleph1In N) R) :
-    Frame.RelCCC N (aleph1In N) R := by
+    FSFrame.RelCCC N (aleph1In N) R := by
   intro A hA hAW hAa
   by_contra hu
   obtain ⟨i, hi, hif, hii⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hA hu
@@ -73,9 +73,9 @@ theorem HechlerSouslin.Admissible.relCCC {N : Set ZFSet.{u}} [TransitiveModel N]
   have hA2 := (ZFSet.pair_mem_prod.mp (hif.1 hi2)).2
   exact hAa η hA1 η' hA2 (fun he ↦ hne (hii ξ hξ ξ' hξ' _ hA1 hi1 (he ▸ hi2))) h4
 
-namespace Frame
+namespace FSFrame
 
-variable {M : CTM.{u}} (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+variable {M : CTM.{u}} (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc I.L I.names book)
 
 /-- The iterand at each stage has a clustered colouring, or is a padded order on `ω₁` which has a
@@ -317,6 +317,6 @@ theorem catchesLabelled_extend {d : EscapeData.{u}} (hd : d.In M.carrier)
     exact catchesLabelled_succ hd hW hj hJ hFb hFs hX hXc hWI hB hr hE hEX hs hβL hα
       (hccc β _) hG hK (ih β hβ _ _ hK)
 
-end Frame
+end FSFrame
 
 end TopologyByExample.Forcing

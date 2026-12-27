@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.AddOmegaTwo.Poset
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedPreorder
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 
 /-!
 # Martin's axiom at `ℵ₁` in extensions with no new `ω₁`-sequences
@@ -15,9 +17,6 @@ import TopologyByExample.Forcing.Internal.Selector
 Let `M ⊆ N` be transitive models such that `N` has no new functions from `ω₁` into members of `M`.
 If Martin's axiom at `ℵ₁` holds in `M` then it holds in `N`: a ccc poset of size at most `ℵ₁` in `N`
 together with `ℵ₁` dense sets is described by two relations on `ω₁`, and these belong to `M`.
-
-The description of a poset by relations on `ω₁` and the way back follow the proof of
-`lmaIter_satisfies_MA_aleph1`, which was written by Gemini (Google's AI model).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -92,82 +91,62 @@ private theorem exists_sections (hE : E ∈ M) : ∃ 𝒟 ∈ M, HasInjectionIn 
 
 end Preorder
 
-/-- A filter on `ω₁` meeting the sections of `E` gives a filter on a poset described by `le`, `π`
-and `E`. -/
-private theorem push_filter {N : Set ZFSet.{u}} [TransitiveModel N] (P : ForcingPoset N)
-    {w le π H : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc w P.P π) (hπ0 : apply π ∅ = P.one)
-    (hiff : ∀ ξ ∈ w, ∀ η ∈ w, ZFSet.pair ξ η ∈ le ↔ P.Le (apply π ξ) (apply π η))
-    (hH : H ∈ N) (hHw : H ⊆ w) (h0 : ∅ ∈ H)
-    (hdir : ∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, ZFSet.pair r p ∈ le ∧ ZFSet.pair r q ∈ le) :
-    ∃ K ∈ N, K ⊆ P.P ∧ P.one ∈ K ∧ (∀ p ∈ K, ∀ q ∈ P.P, P.Le p q → q ∈ K) ∧
-      (∀ p ∈ K, ∀ q ∈ K, ∃ r ∈ K, P.Le r p ∧ P.Le r q) ∧ ∀ ξ ∈ H, apply π ξ ∈ K := by
-  have hm {ξ : ZFSet.{u}} (hξ : ξ ∈ H) : apply π ξ ∈ P.P := apply_mem_codomain hπf (hHw hξ)
-  have hp {ξ : ZFSet.{u}} (hξ : ξ ∈ H) : ZFSet.pair ξ (apply π ξ) ∈ π :=
-    pair_apply_mem (isFunction_of_isFunc hπf) ((dom_eq_of_isFunc hπf).symm ▸ hHw hξ)
-  let K := ZFSet.sep (fun q ↦ ∃ ξ ∈ H, ∃ p ∈ P.P, ZFSet.pair ξ p ∈ π ∧ ZFSet.pair p q ∈ P.le) P.P
-  have hK : K ∈ N := by
-    have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-        ∃ ξ ∈ ρ 1, ∃ p ∈ ρ 2, ZFSet.pair ξ p ∈ ρ 3 ∧ ZFSet.pair p (ρ 0) ∈ ρ 4) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.pair_mem 1 0 5).and
-        (PureDelta0.pair_mem 0 2 6)))
-    exact sep_mem_of_definable ((h.toDefinable1 (M := N) [H, P.P, π, P.le]
-      (by simp [hH, P.P_mem, hπ, P.le_mem])).of_iff fun _ _ ↦ Iff.rfl) P.P_mem
-  have hK' {q : ZFSet.{u}} : q ∈ K ↔ q ∈ P.P ∧ ∃ ξ ∈ H, P.Le (apply π ξ) q := by
-    rw [ZFSet.mem_sep]
-    refine and_congr_right fun _ ↦ exists_congr fun ξ ↦ and_congr_right fun hξ ↦ ⟨?_, fun h ↦
-      ⟨_, hm hξ, hp hξ, h⟩⟩
-    rintro ⟨p, -, hξp, h⟩
-    rwa [apply_eq_of_mem (isFunction_of_isFunc hπf) hξp]
-  refine ⟨K, hK, ZFSet.sep_subset, hK'.mpr ⟨P.one_mem_P, ∅, h0, by
-      rw [hπ0]; exact P.le_refl _ P.one_mem_P⟩,
-    fun p hp q hq hpq ↦ ?_, fun p hp q hq ↦ ?_, fun ξ hξ ↦
-      hK'.mpr ⟨hm hξ, ξ, hξ, P.le_refl _ (hm hξ)⟩⟩
-  · obtain ⟨-, ξ, hξ, h⟩ := hK'.mp hp
-    exact hK'.mpr ⟨hq, ξ, hξ, P.le_trans h hpq⟩
-  · obtain ⟨-, ξ, hξ, hξp⟩ := hK'.mp hp
-    obtain ⟨-, η, hη, hηq⟩ := hK'.mp hq
-    obtain ⟨ζ, hζ, h1, h2⟩ := hdir ξ hξ η hη
-    exact ⟨apply π ζ, hK'.mpr ⟨hm hζ, ζ, hζ, P.le_refl _ (hm hζ)⟩,
-      P.le_trans ((hiff ζ (hHw hζ) ξ (hHw hξ)).mp h1) hξp,
-      P.le_trans ((hiff ζ (hHw hζ) η (hHw hη)).mp h2) hηq⟩
-
 /-- **Martin's axiom at `ℵ₁` passes to extensions with no new `ω₁`-sequences.** -/
 theorem NoNewAleph1Sequences.martinAxiomAleph1In {M N : Set ZFSet.{u}} [TransitiveModel M]
     [TransitiveModel N] (h : NoNewAleph1Sequences M N) (hMA : MartinAxiomAleph1In M) :
     MartinAxiomAleph1In N := by
   intro P hccc hP 𝒟 h𝒟 h𝒟1 hd
   have h1 : aleph1In M ∈ M := aleph1In_mem
+  have h1N := h.subset h1
   have h11 := prod_mem h1 h1
+  have h0 : ∅ ∈ aleph1In M := omega_subset_aleph1In ZFSet.omega_zero
+  have he := h.aleph1In_eq
   have hs : HasInjectionIn N (ZFSet.prod (aleph1In M) (aleph1In M)) (aleph1In N) :=
-    h.aleph1In_eq.symm ▸ h.up (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In
-      omega_subset_aleph1In)
+    he.symm ▸ h.up (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In omega_subset_aleph1In)
   have hmem {X : ZFSet.{u}} (hX : X ∈ N) (hs' : X ⊆ ZFSet.prod (aleph1In M) (aleph1In M)) :
       X ∈ M := by
     have hX' := (mem_powersetIn (h.subset h11)).mpr ⟨hX, hs'⟩
     rw [h.powersetIn_eq h11 hs] at hX'
     exact ((mem_powersetIn h11).mp hX').1
-  obtain ⟨le, π, E, hle, hsub, hr, ht, hT, hc, hπ, hπf, hπ0, hiff, hE, hEs, hEd, hcov⟩ :=
-    fsIter_transfer_poset P hccc hP (insert_mem P.P_mem h𝒟) (ZFSet.mem_insert _ _)
-      (smallIn_insert P.P_mem h𝒟 h𝒟1) fun D hD ↦ by
-        rcases ZFSet.mem_insert_iff.mp hD with rfl | hD
-        · exact fun p hp ↦ ⟨p, hp, P.le_refl p hp⟩
-        · exact hd D hD
-  rw [h.aleph1In_eq] at hsub hr ht hc hπf hiff hEs hEd hcov
-  let Q := preorderPoset (hmem hle hsub) hsub hr ht hT
-  have hQ : HasCCC M Q := fun A hA hAa ↦ (h.countable_mem (h.subset hA) hA (fun _ hx ↦ hx)
-    (hc A (h.subset hA) hAa.1 fun ξ hξ η hη hne ζ hζ hh ↦ hAa.2 ξ hξ η hη hne ⟨ζ, hζ, hh⟩)).2
+  rw [he] at hP h𝒟1
+  obtain ⟨π, hπ, hπf, hπ0, hπs⟩ := exists_surjection_map_empty P h1N h0 hP
+  have hl := boundedPreorder_pullback P hccc hπ (he.symm ▸ hπf) hπ0 (he.symm ▸ hπs)
+  obtain ⟨E, hE, hEs, hEd, hcov⟩ := exists_dense_relation P h1N hπ hπf hπs h𝒟 h𝒟1 hd
+  rw [he] at hl
+  have hls : ZFSet.pairSep (fun ξ η ↦ P.Le (apply π ξ) (apply π η)) (aleph1In M) (aleph1In M) ⊆
+      ZFSet.prod (aleph1In M) (aleph1In M) := fun z hz ↦ by
+    obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
+  have hin {ξ η : ZFSet.{u}} (h : ZFSet.pair ξ η ∈ ZFSet.pairSep (fun ξ η ↦
+      P.Le (apply π ξ) (apply π η)) (aleph1In M) (aleph1In M)) := ZFSet.pair_mem_prod.mp (hls h)
+  let Q := preorderPoset (hmem (pullback_le_mem P h1N hπ) hls) hls hl.refl hl.top
+    fun ξ η ζ h1 h2 ↦ hl.trans ξ (hin h1).1 η (hin h1).2 ζ (hin h2).2 h1 h2
+  have hQ : HasCCC M Q := fun A hA hAa ↦ by
+    obtain ⟨α, hα, hαA⟩ := hl.bounded A (h.subset hA) fun p hp ↦ ⟨hAa.1 hp,
+      fun q hq hne ⟨r, hr, h⟩ ↦ hAa.2 p hp q hq hne ⟨r, hr, h⟩⟩
+    have hα' : insert α α ∈ aleph1In M := isLimitOrdinal_aleph1In.2.2 α hα
+    refine isCountableIn_of_subset hA (trans h1 hα') (fun ξ hξ ↦ ?_)
+      (isCountableIn_of_mem_aleph1In hα')
+    rcases (isOrdinal_aleph1In.mem (hAa.1 hξ)).mem_trichotomous (isOrdinal_aleph1In.mem hα) with
+      h | rfl | h
+    · exact ZFSet.mem_insert_of_mem _ h
+    · exact ZFSet.mem_insert _ _
+    · exact (hαA ξ hξ h).elim
   obtain ⟨𝒮, h𝒮, h𝒮1, h𝒮E, h𝒮s⟩ := exists_sections (hmem hE hEs)
   obtain ⟨H, hH, hHw, h0, -, hdir, hmeet⟩ := hMA Q hQ (hasInjectionIn_refl h1) 𝒮 h𝒮 h𝒮1
     fun X hX ξ hξ ↦ by
       obtain ⟨γ, hγ, hX'⟩ := h𝒮E X hX
       obtain ⟨η, hη, hγη, hηξ⟩ := hEd γ hγ ξ hξ
-      exact ⟨η, (hX' η).mpr ⟨hη, hγη⟩, hηξ⟩
-  obtain ⟨K, hK, hKP, hK1, hKu, hKd, hKπ⟩ :=
-    push_filter P hπ hπf hπ0 hiff (h.subset hH) hHw h0 hdir
+      exact ⟨η, (hX' η).mpr ⟨hη, hγη⟩, ZFSet.mem_pairSep.mpr ⟨η, hη, ξ, hξ, rfl, hηξ⟩⟩
+  obtain ⟨K, hK, hKP, hK1, hKu, hKd, hKπ⟩ := exists_filter_of_pullback P hπ hπf
+    (fun ξ _ η _ h ↦ (ZFSet.mem_pairSep.mp h).elim fun a h ↦ by
+      obtain ⟨_, b, _, he, h⟩ := h
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+      exact h) (h.subset hH) hHw ⟨_, h0⟩ hdir
   refine ⟨K, hK, hKP, hK1, hKu, hKd, fun D hD ↦ ?_⟩
-  obtain ⟨γ, hγ, hγD⟩ := hcov D (ZFSet.mem_insert_of_mem _ hD)
+  obtain ⟨γ, hγ, hγD⟩ := hcov D hD
   obtain ⟨X, hX, hX'⟩ := h𝒮s γ hγ
   obtain ⟨ξ, hξ, hξX⟩ := hmeet X hX
-  exact ⟨apply π ξ, hKπ ξ hξ, hγD ξ (hHw hξ) ((hX' ξ).mp hξX).2⟩
+  exact ⟨apply π ξ, hKπ ξ hξ, hγD ξ ((hX' ξ).mp hξX).2⟩
 
 end TopologyByExample.Forcing

@@ -27,7 +27,7 @@ universe u
 
 namespace TopologyByExample.Forcing.Tall
 
-open TransitiveModel CoherentTree Frame
+open TransitiveModel CoherentTree FSFrame
 
 /-- A preorder with top zero and no antichain as large as `c`. -/
 def Accept (N : Set ZFSet.{u}) (c W R : ZFSet.{u}) : Prop :=
@@ -82,11 +82,11 @@ private theorem Uses.ccc {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPos
     refine ZFSet.mem_singleton.mpr (by_contra fun hne ↦ ha.2 y hy x hx hne ?_)
     exact ⟨y, ha.1 hy, Q.le_refl _ (ha.1 hy), ht y (ha.1 hy) x (ha.1 hx)⟩
 
-variable {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
 /-- At every stage the proposal has been tested in the corresponding extension. -/
-def Book (I : Frame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
+def Book (I : FSFrame M.carrier) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc I.L I.names book) (raw : ZFSet.{u}) : Prop :=
   ∀ α, ∀ hα : α ∈ I.L, HasCCC M.carrier (I.before hb hbf hα) ∧
     ∀ K, ∀ hK : IsGeneric (I.before hb hbf hα) K, Uses (M.extend _ hK).carrier
@@ -113,7 +113,7 @@ theorem stage {α : ZFSet.{u}} (hα : α ∈ I.L)
   exact ForcingPoset.le_refl _ _ (ZFSet.mem_singleton.mpr rfl)
 
 /-- The iteration built from the listing. -/
-theorem exists_book (I : Frame M.carrier) (hr : raw ∈ M.carrier)
+theorem exists_book (I : FSFrame M.carrier) (hr : raw ∈ M.carrier)
     (hrf : ZFSet.IsFunc I.L I.names raw) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
       Book I hb hbf raw := by

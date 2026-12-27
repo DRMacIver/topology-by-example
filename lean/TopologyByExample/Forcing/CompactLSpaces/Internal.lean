@@ -182,7 +182,7 @@ theorem finPart_enc (a : Finset OmegaOne) :
     (a.finite_toSet.image ov).subset fun _ hx ↦ mem_enc.mp hx
   ⟨fun _ hx ↦ let ⟨b, _, hb⟩ := mem_enc.mp hx; (mem_aleph1 _).mpr ⟨b, hb⟩,
     (isFiniteIn_iff_exists_hasInjectionIn_omega (mem_univ _)).mp
-      (PartitionPromise.isFiniteIn_of_finite (mem_univ _) h)⟩
+      (isFiniteIn_of_finite (mem_univ _) h)⟩
 
 theorem mem_enc_finset {a : Finset OmegaOne} {x : OmegaOne} :
     ov x ∈ en ov (a : Set OmegaOne) ↔ x ∈ a :=
