@@ -5,6 +5,7 @@ hypotheses: [semiregular, countably-many-regular-open-sets]
 conclusion: second-countable
 status: lean
 lean: TopologyByExample.Cardinals.secondCountable_of_countablyManyRegularOpenSets
+lean_proof: "TopologyByExample.Cardinals.secondCountable_of_countablyManyRegularOpenSets h2"
 ---
 ## Statement
 
