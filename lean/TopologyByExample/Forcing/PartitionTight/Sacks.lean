@@ -8,9 +8,13 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.Sacks.Fusion
 import Mathlib.Data.Set.Finite.Range
-import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Sacks forcing preserves that positive trees meet a line

@@ -8,8 +8,11 @@ module
 public import TopologyByExample.Axioms.Independence.MeagreCovering
 public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Principles.Meagre
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Extension.ProductComm
+import TopologyByExample.Forcing.NSVTower.CentredModel
+import TopologyByExample.Forcing.NSVTower.CentredSentence
 import TopologyByExample.Forcing.Sacks.Model
+import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Category in the σ-centred models and independence of small uniformity and Luzin sets

@@ -12,7 +12,13 @@ public import TopologyByExample.Forcing.Iteration.CS.Recursion
 public import TopologyByExample.Forcing.Iteration.CS.Reflect
 public import TopologyByExample.Forcing.Iteration.CS.Restrict
 public import TopologyByExample.Forcing.Poset.CompleteEmbedding
-public import TopologyByExample.Forcing.Proper.Basic
+public import TopologyByExample.Forcing.Proper.AlephOne
+public import TopologyByExample.Forcing.Proper.AtomicFormulas
+public import TopologyByExample.Forcing.Proper.AxiomA
+public import TopologyByExample.Forcing.Proper.CheckNames
+public import TopologyByExample.Forcing.Proper.Closed
+public import TopologyByExample.Forcing.Proper.Decisions
+public import TopologyByExample.Forcing.Proper.Definition
 public import TopologyByExample.Forcing.Proper.HThetaExtension
 public import TopologyByExample.Forcing.Proper.HThetaTruth
 

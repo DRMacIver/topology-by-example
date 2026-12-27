@@ -17,7 +17,7 @@ which are forced by all conditions to name a proper poset which keeps the proper
 condition of the generic filter they name `Q`, and elsewhere a trivial poset.
 
 The mixing of names and the treatment of the trivial poset are adapted from
-`TopologyByExample.Forcing.Examples.PFAModelCore`, which was written by Gemini (Google's AI model)
+`TopologyByExample.Forcing.ProperForcingAxiom.GoodStages`, which was written by Gemini (Google's AI model)
 and refactored by Antigravity (Google's AI model) working under the direction of David R. MacIver.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of

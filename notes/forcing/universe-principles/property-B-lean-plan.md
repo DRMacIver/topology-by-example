@@ -61,7 +61,7 @@ Build p_n in N decreasing and good pairs (O_n,O_n') in N^+, O_n decreasing, O_0 
 
 ## 3. The route in Lean
 ### 3.1 Which large cardinal
-In `Forcing/LargeCardinals/Supercompact.lean` (LIB): `IsSupercompactIn`, `existsSupercompactSentence`, `isStronglyInaccessibleIn_of_isSupercompactIn`, `IsLaverFunctionIn`, `exists_laverFunction_of_supercompact`. In `Forcing/Examples/PFAModelCore.lean`: `pfaIterSpec`, `pfaIterPoset_hasKappaCC`, `pfa_reflection_lemma`, `pfaIter_satisfies_PFAIn`, `pfaIter_collapses_lt_kappa`, `pfaIter_aleph2_eq_kappa`. In `Axioms/Independence/PFA.lean`: `ConsistentRelativeToSupercompact`. A search of `lean/TopologyByExample` for "Mahlo" finds nothing.
+In `Forcing/LargeCardinals/Supercompact.lean` (LIB): `IsSupercompactIn`, `existsSupercompactSentence`, `isStronglyInaccessibleIn_of_isSupercompactIn`, `IsLaverFunctionIn`, `exists_laverFunction_of_supercompact`. In `Forcing/ProperForcingAxiom/Iteration.lean`: `pfaIterSpec`, `pfaIterPoset_hasKappaCC`, `pfa_reflection_lemma`, `pfaIter_satisfies_PFAIn`, `pfaIter_collapses_lt_kappa`, `pfaIter_aleph2_eq_kappa`. In `Axioms/Independence/PFA.lean`: `ConsistentRelativeToSupercompact`. A search of `lean/TopologyByExample` for "Mahlo" finds nothing.
 
 | | supercompact | Mahlo |
 |---|---|---|

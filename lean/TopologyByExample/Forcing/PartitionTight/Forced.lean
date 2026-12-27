@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.PartitionTight.Sets
 public import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

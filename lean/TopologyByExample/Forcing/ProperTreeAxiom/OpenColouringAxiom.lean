@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.OCADefs
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.OpenColouring.Statement
 public import TopologyByExample.Forcing.ProperTreeAxiom.TwoStep
-import TopologyByExample.Forcing.Examples.PFAImpliesOCA
+import TopologyByExample.Forcing.ProperForcingAxiom.OpenColouring
 import TopologyByExample.Forcing.ProperTreeAxiom.Cardinals
 import TopologyByExample.Forcing.ProperTreeAxiom.ThinKeeps
 

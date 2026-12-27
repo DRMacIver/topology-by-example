@@ -38,7 +38,7 @@ hold in ZFC. The table makes no claim about their converses in arbitrary models.
 
 The [separation theorem](../../content/theorems/four-universes-cichon-separation.md)
 `TopologyByExample.Forcing.four_universes_cichon_separation` in
-[`CohenAndRandomTheory.lean`](../../lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean)
+[`CohenAndRandomTheory.lean`](../../lean/TopologyByExample/Forcing/Cichon/FourModels.lean)
 constructs four countable transitive models of ZFC in Lean's ambient theory. Each entry
 concerns the invariants and sets computed *inside* its model. The proof uses Models 1, 2,
 9 and **4**. A finite-support ccc iteration giving $\mathsf{MA}(\aleph_1)$ suffices for
@@ -46,7 +46,7 @@ the lower right corner.
 
 The last column of the larger tables below uses **Model 12**. It occupies the same corner
 because $\mathsf{PFA}$ implies $\mathsf{MA}(\aleph_1)$. Its separate construction in
-[`PFAModel.lean`](../../lean/TopologyByExample/Forcing/Examples/PFAModel.lean)
+[`PFAModel.lean`](../../lean/TopologyByExample/Forcing/ProperForcingAxiom/Model.lean)
 assumes a countable transitive ground model with a supercompact cardinal $\kappa$.
 For row 10 we also assume $2^\kappa = \kappa^+$ in that ground model, as in
 `exists_ctm_pfa_of_supercompact_gchAtKappa`.
@@ -153,10 +153,10 @@ $\mathsf{PFA}$:
 **Lean** covers the model profiles and consequences of formalised implications.
 The table combines results from several proofs. Each profile certifies its own
 conjunction of statements.
-See [`ModelProfiles.lean`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean),
-[`RandomModel.lean`](../../lean/TopologyByExample/Forcing/Examples/RandomModel.lean)
+See [`Cohen/Profiles.lean`](../../lean/TopologyByExample/Forcing/Cohen/Profiles.lean),
+[`Random/Model.lean`](../../lean/TopologyByExample/Forcing/Random/Model.lean)
 and the constructions in Section 1. The full OCA implication is in
-[`PFAImpliesOCA.lean`](../../lean/TopologyByExample/Forcing/Examples/PFAImpliesOCA.lean).
+[`ProperForcingAxiom/OpenColouring.lean`](../../lean/TopologyByExample/Forcing/ProperForcingAxiom/OpenColouring.lean).
 **ZFC** and **lit** indicate supplementary mathematical or literature arguments.
 All entries for Model 12 are relative to the ground-model assumptions in Section 1.
 
@@ -474,10 +474,10 @@ Luzin/Sierpiński existence patterns are realised by countable transitive models
 
 - [`lean/TopologyByExample/Axioms/CichonDiagram.lean`](../../lean/TopologyByExample/Axioms/CichonDiagram.lean) — Crowded Polish Baire-space embedding, Cichoń invariants ($\mathrm{cov}(\mathcal{M}), \mathrm{non}(\mathcal{M}), \mathrm{cov}(\mathcal{N}), \mathrm{non}(\mathcal{N})$), Rothberger's inequalities, $\mathsf{MA}(\aleph_1)$ refutations, Sierpiński sets, and the consequences of Luzin and Sierpiński sets for the category invariants.
 - [`lean/TopologyByExample/Theorems/CohenAndRandomTopology.lean`](../../lean/TopologyByExample/Theorems/CohenAndRandomTopology.lean) — Small Lindelöf Menger/Rothberger/Hurewicz theorems and sharpness, Cohen-regime Rothberger non-Hurewicz witness, crowded separable metrizable second-category obstruction and sharpness, $\aleph_1$-Baire category theorem, Rothberger $\mathbb{R}$-subset nullness, Luzin and Sierpiński topological duality profiles, and `not_cohenTwoColumns_of_diamond`.
-- [`lean/TopologyByExample/Forcing/Examples/CichonInternal.lean`](../../lean/TopologyByExample/Forcing/Examples/CichonInternal.lean) — Internal CTM definitions (`MeagreCoveringEqAleph1In`, `MeagreUniformityEqAleph1In`, `ExistsLuzinSetIn`, `ExistsSierpinskiSetIn`) and ZFC internal implications.
-- [`lean/TopologyByExample/Forcing/Examples/CichonCohen.lean`](../../lean/TopologyByExample/Forcing/Examples/CichonCohen.lean) — Internal CH constructions (`CHIn → ExistsLuzinSetIn ∧ ExistsSierpinskiSetIn`) and Cohen Model 2 certifications (`¬MeagreCoveringEqAleph1In`, `¬ExistsSierpinskiSetIn`, `ExistsLuzinSetIn`, `MeagreUniformityEqAleph1In`).
-- [`lean/TopologyByExample/Forcing/Examples/RandomCichonBase.lean`](../../lean/TopologyByExample/Forcing/Examples/RandomCichonBase.lean) — Random forcing base: binary Souslin tree preservation (`randomPoset_preserves_binarySouslinTree`), random real coding, support bounds, tree measure algebra, cylinder trees, product measure, and fixed-support finite exhaustion.
-- [`lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean`](../../lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean) — Random Model 9 certifications (`randomPoset_existsSierpinskiSetIn`, `randomPoset_not_meagreUniformityEqAleph1In`, `randomPoset_not_existsLuzinSetIn`), full CTM profiles for Models 1, 2, 4, and 9, and `four_universes_cichon_separation`.
+- [`lean/TopologyByExample/Forcing/CantorSpace/Basic.lean`](../../lean/TopologyByExample/Forcing/CantorSpace/Basic.lean) — Internal CTM definitions (`MeagreCoveringEqAleph1In`, `MeagreUniformityEqAleph1In`, `ExistsLuzinSetIn`, `ExistsSierpinskiSetIn`) and ZFC internal implications.
+- [`CantorSpace/Luzin.lean`](../../lean/TopologyByExample/Forcing/CantorSpace/Luzin.lean), [`CantorSpace/Sierpinski.lean`](../../lean/TopologyByExample/Forcing/CantorSpace/Sierpinski.lean) and [`Cohen/Luzin.lean`](../../lean/TopologyByExample/Forcing/Cohen/Luzin.lean) — internal CH constructions (`CHIn → ExistsLuzinSetIn ∧ ExistsSierpinskiSetIn`) and Cohen Model 2 certifications (`¬MeagreCoveringEqAleph1In`, `¬ExistsSierpinskiSetIn`, `ExistsLuzinSetIn`, `MeagreUniformityEqAleph1In`).
+- [`lean/TopologyByExample/Forcing/Random/SouslinTrees.lean`](../../lean/TopologyByExample/Forcing/Random/SouslinTrees.lean) — Random forcing base: binary Souslin tree preservation (`randomPoset_preserves_binarySouslinTree`), random real coding, support bounds, tree measure algebra, cylinder trees, product measure, and fixed-support finite exhaustion.
+- [`lean/TopologyByExample/Forcing/Random/Sierpinski.lean`](../../lean/TopologyByExample/Forcing/Random/Sierpinski.lean) — Random Model 9 certifications (`randomPoset_existsSierpinskiSetIn`, `randomPoset_not_meagreUniformityEqAleph1In`, `randomPoset_not_existsLuzinSetIn`), full CTM profiles for Models 1, 2, 4, and 9, and `four_universes_cichon_separation`.
 - [`lean/TopologyByExample/Forcing/FSRandom/`](../../lean/TopologyByExample/Forcing/FSRandom/Model.lean) — **Model A** (length-$\omega_2$ finite-support iteration of single-real random forcing over $L$): tree-name bookkeeping, random real coding, cardinal arithmetic, $\mathrm{cov}(\mathcal{M}) > \aleph_1$ via $0$-th-bit Cohen reals, $\mathrm{non}(\mathcal{M}) > \aleph_1$ via Rothberger-XOR covering, $\mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \aleph_1$ via a uniform bound and alternating intervals, productive ccc and binary Souslin tree preservation, and `exists_ctm_finiteSupportRandom`.
 - [`lean/TopologyByExample/Forcing/Sacks/`](../../lean/TopologyByExample/Forcing/Sacks/Model.lean) — **Model B** (length-$\omega_2$ countable-support iteration of Sacks forcing over $L$): perfect binary trees, fusion, finite antichain narrowing and the Sacks slalom property, cardinal arithmetic, $\mathfrak{d} = \mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \mathrm{cov}(\mathcal{M}) = \aleph_1$, Luzin and Sierpiński set preservation (yielding $\mathrm{non}(\mathcal{M}) = \aleph_1$), binary Souslin tree preservation, `exists_ctm_sacks`, and `four_models_diagonal_regrouping`.
 

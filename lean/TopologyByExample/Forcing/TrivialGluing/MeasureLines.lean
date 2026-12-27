@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.PartitionTight.Fusion
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.ProperModels.TraceReflect

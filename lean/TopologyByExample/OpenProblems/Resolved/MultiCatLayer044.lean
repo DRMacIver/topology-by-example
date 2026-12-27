@@ -5,9 +5,22 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer043
 public import Mathlib.SetTheory.ZFC.Basic
-import TopologyByExample.Forcing.Examples.RandomModel
+public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer043
+import TopologyByExample.Forcing.Random.Bounding
+import TopologyByExample.Forcing.Random.BoundingTree
+import TopologyByExample.Forcing.Random.ChainCondition
+import TopologyByExample.Forcing.Random.Counting
+import TopologyByExample.Forcing.Random.Definable
+import TopologyByExample.Forcing.Random.Exhaustion
+import TopologyByExample.Forcing.Random.Levels
+import TopologyByExample.Forcing.Random.Merge
+import TopologyByExample.Forcing.Random.Model
+import TopologyByExample.Forcing.Random.Poset
+import TopologyByExample.Forcing.Random.Pullback
+import TopologyByExample.Forcing.Random.Reals
+import TopologyByExample.Forcing.Random.Supports
+import TopologyByExample.Forcing.Random.TreeMeasure
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer044`

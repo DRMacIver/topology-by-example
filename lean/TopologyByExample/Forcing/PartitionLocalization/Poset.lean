@@ -8,8 +8,9 @@ module
 public import TopologyByExample.Forcing.PartitionLocalization.Decide
 public import TopologyByExample.Forcing.PartitionLocalization.Order
 public import TopologyByExample.Forcing.PartitionTight.Fusion
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!

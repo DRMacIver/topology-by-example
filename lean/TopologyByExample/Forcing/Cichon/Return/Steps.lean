@@ -8,7 +8,13 @@ module
 public import TopologyByExample.Forcing.Boolean.Builds
 public import TopologyByExample.Forcing.Cichon.Reflection.SameReals
 public import TopologyByExample.Forcing.NoNewReals.Main
-import TopologyByExample.Forcing.Examples.SigmaCentredPart1
+import TopologyByExample.Forcing.Cohen.ChainCondition
+import TopologyByExample.Forcing.Cohen.ClubGuessing
+import TopologyByExample.Forcing.Cohen.NSVTower
+import TopologyByExample.Forcing.CountablyClosed.Diamond
+import TopologyByExample.Forcing.CountablyClosed.DiamondNames
+import TopologyByExample.Forcing.CountablyClosed.Models
+import TopologyByExample.Forcing.Preservation.PowerOfAleph2
 
 /-!
 # Switching the two CH profiles without adding a real

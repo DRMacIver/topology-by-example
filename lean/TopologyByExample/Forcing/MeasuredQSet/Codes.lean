@@ -7,10 +7,14 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
 public import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Examples.PFADefs
 import Mathlib.Computability.Primrec.List
+import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
+import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Trees of finite sequences and arithmetical predicates on lists

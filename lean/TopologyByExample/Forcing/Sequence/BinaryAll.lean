@@ -5,12 +5,25 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Continuum
+public import TopologyByExample.Forcing.Cardinals.SplittingTower
+public import TopologyByExample.Forcing.Cardinals.TowerLength
+public import TopologyByExample.Forcing.Cardinals.UnderCH
+public import TopologyByExample.Forcing.Cohen.BoundingNumber
+public import TopologyByExample.Forcing.Cohen.Precaliber
+public import TopologyByExample.Forcing.Cohen.Profiles
+public import TopologyByExample.Forcing.Cohen.SplittingNumber
+public import TopologyByExample.Forcing.Logic.CountableModels
+public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
+public import TopologyByExample.Forcing.MartinAxiom.Definitions
+public import TopologyByExample.Forcing.MartinAxiom.LadderChain
+public import TopologyByExample.Forcing.MartinAxiom.LadderPoset
+public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
+public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
+public import TopologyByExample.Forcing.Preservation.PowerBounds
+public import TopologyByExample.Forcing.Sentences.BlocksReals
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Forcing.Cohen.Gaps
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Examples.ModelProfiles
-public import TopologyByExample.Forcing.Logic.CountableModels
-public import TopologyByExample.Forcing.Sentences.BlocksReals
 
 /-!
 # The set of finite binary sequences

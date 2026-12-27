@@ -8,8 +8,12 @@ module
 public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
 public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Sacks.Poset
-import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Copies of Miller forcing and Sacks forcing

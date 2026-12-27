@@ -7,7 +7,13 @@ module
 
 public import TopologyByExample.Axioms.Independence.Cichon
 public import TopologyByExample.Forcing.Collapse.CH
-import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.CantorSpace.Luzin
+import TopologyByExample.Forcing.CantorSpace.NullCodes
+import TopologyByExample.Forcing.CantorSpace.Rothberger
+import TopologyByExample.Forcing.CantorSpace.Sierpinski
+import TopologyByExample.Forcing.Cohen.Covering
+import TopologyByExample.Forcing.Cohen.Luzin
+import TopologyByExample.Forcing.Cohen.Reals
 import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
 

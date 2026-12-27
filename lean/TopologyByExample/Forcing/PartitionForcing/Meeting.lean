@@ -5,9 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitReflect
-public import TopologyByExample.Forcing.Proper.Basic
 public import Mathlib.Data.Set.Card
+public import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.Proper.AlephOne
+public import TopologyByExample.Forcing.Proper.AtomicFormulas
+public import TopologyByExample.Forcing.Proper.AxiomA
+public import TopologyByExample.Forcing.Proper.CheckNames
+public import TopologyByExample.Forcing.Proper.Closed
+public import TopologyByExample.Forcing.Proper.Decisions
+public import TopologyByExample.Forcing.Proper.Definition
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

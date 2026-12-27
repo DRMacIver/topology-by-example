@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
-public import TopologyByExample.Forcing.Examples.OCAInternalNSV
 public import TopologyByExample.Forcing.OCAZFC.Reflect
+public import TopologyByExample.Forcing.OpenColouring.NoTower
 import TopologyByExample.Forcing.OpenColouring.Covers
 
 /-!

@@ -8,8 +8,9 @@ module
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.HereditaryRows.FreePoset
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.HereditaryRows.FreeLimit
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # Copies on `ω₁` of the poset of finite free sets

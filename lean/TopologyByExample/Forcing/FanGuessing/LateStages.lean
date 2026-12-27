@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SequentialModels.GroundBound
 

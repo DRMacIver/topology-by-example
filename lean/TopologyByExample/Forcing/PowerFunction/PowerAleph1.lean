@@ -10,7 +10,10 @@ public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
 public import TopologyByExample.Forcing.Sentences.Cardinals
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
+import TopologyByExample.Forcing.CountablyClosed.LargePower
+import TopologyByExample.Forcing.MartinAxiom.Formulas
+import TopologyByExample.Forcing.MartinAxiom.Models
+import TopologyByExample.Forcing.MartinAxiom.Sentences
 
 /-!
 # Many subsets of `ω₁` with a small continuum

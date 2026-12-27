@@ -6,9 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Poset
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
+public import TopologyByExample.Forcing.CountablyClosed.Basic
+public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
+public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
+public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
+public import TopologyByExample.Forcing.Preservation.Aleph2CC
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.GchRegularBounds
+import TopologyByExample.Forcing.Cardinals.RegularPowers
+import TopologyByExample.Forcing.Preservation.PowerSetNames
 
 /-!
 # Closure of `Add(ω₂, κ)`
@@ -19,8 +26,8 @@ the ground model.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 
-The proofs adapt those in `TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals` and
-`TopologyByExample.Forcing.Examples.HigherSouslinGCH`, written by Gemini under the same direction.
+The proofs adapt those for `Add(ω₁, κ)` and for the posets which add Souslin trees of larger heights,
+written by Gemini under the same direction.
 -/
 
 @[expose] public noncomputable section

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.OCADefs
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.Cardinals.DefinableInjection
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

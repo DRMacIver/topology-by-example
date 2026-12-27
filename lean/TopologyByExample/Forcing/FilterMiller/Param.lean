@@ -6,14 +6,18 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
-public import TopologyByExample.Forcing.Examples.PFADefs
+public import TopologyByExample.Forcing.Proper.ClubWitness
+public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+public import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+public import TopologyByExample.Forcing.ProperForcingAxiom.Statement
+public import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Properness for submodels with a parameter
 
 To prove that a poset is proper, it is enough to consider countable elementary submodels which
 contain a fixed parameter. The proof builds a closure function whose closed sets are the traces
-of such submodels. It is adapted from the proof without a parameter in `Forcing/Examples/PFADefs`,
+of such submodels. It is adapted from the proof without a parameter in `Forcing/Proper/ClubWitness`,
 which was written by Gemini and Antigravity (Google's AI models).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of

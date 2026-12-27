@@ -7,7 +7,13 @@ module
 
 public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Principles.Meagre
-import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.CantorSpace.Luzin
+import TopologyByExample.Forcing.CantorSpace.NullCodes
+import TopologyByExample.Forcing.CantorSpace.Rothberger
+import TopologyByExample.Forcing.CantorSpace.Sierpinski
+import TopologyByExample.Forcing.Cohen.Covering
+import TopologyByExample.Forcing.Cohen.Luzin
+import TopologyByExample.Forcing.Cohen.Reals
 
 /-!
 # Independence of the covering number of category being ℵ₁

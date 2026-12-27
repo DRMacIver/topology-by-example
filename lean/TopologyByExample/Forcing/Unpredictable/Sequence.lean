@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

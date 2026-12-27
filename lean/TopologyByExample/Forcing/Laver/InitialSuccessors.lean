@@ -7,7 +7,13 @@ module
 
 public import TopologyByExample.Forcing.Definability.Restrict
 public import TopologyByExample.Forcing.Laver.Trees
-public import TopologyByExample.Forcing.Proper.Basic
+public import TopologyByExample.Forcing.Proper.AlephOne
+public import TopologyByExample.Forcing.Proper.AtomicFormulas
+public import TopologyByExample.Forcing.Proper.AxiomA
+public import TopologyByExample.Forcing.Proper.CheckNames
+public import TopologyByExample.Forcing.Proper.Closed
+public import TopologyByExample.Forcing.Proper.Decisions
+public import TopologyByExample.Forcing.Proper.Definition
 public import TopologyByExample.Forcing.Sequence.Append
 
 /-!

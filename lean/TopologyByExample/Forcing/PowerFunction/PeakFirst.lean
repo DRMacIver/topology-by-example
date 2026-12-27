@@ -9,8 +9,9 @@ public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.PowerFunction.CountableBound
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.GchRegularBounds
+import TopologyByExample.Forcing.Cardinals.RegularPowers
 import TopologyByExample.Forcing.Preservation.KappaCCCardinals
+import TopologyByExample.Forcing.Preservation.PowerSetNames
 
 /-!
 # Raising the power of `ℵ₂`
@@ -21,9 +22,8 @@ cardinal `κ` above `ℵ_ω` still satisfies `κ^ℵ₁ = κ`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 
-The proofs that successors and small alephs are preserved adapt those in
-`TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals`, written by Gemini under the same
-direction.
+The proofs that successors and small alephs are preserved adapt those for `Add(ω₁, κ)`, written by
+Gemini under the same direction.
 -/
 
 @[expose] public noncomputable section

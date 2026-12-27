@@ -10,8 +10,12 @@ public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
 public import TopologyByExample.Forcing.JointProfiles.TowerSteps
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasEscape
-import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.FarRelationRows.TreePosets
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Copies of Mathias forcing

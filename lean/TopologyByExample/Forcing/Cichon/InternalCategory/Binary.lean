@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Dominating
+public import TopologyByExample.Forcing.Cardinals.DominatingSentence
 public import TopologyByExample.Forcing.Cichon.InternalCategory.Blocks
 public import TopologyByExample.Forcing.Cichon.Reflection.Words
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.Cohen.Dominating
+public import TopologyByExample.Forcing.Sequence.BinaryAll
 
 /-!
 # Binary words and finite graphs

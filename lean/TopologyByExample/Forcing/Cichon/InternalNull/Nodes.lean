@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.Cichon.Reflection.Charts
-public import TopologyByExample.Forcing.Examples.CichonInternal
 
 /-!
 # Binary nodes and the internal level counts

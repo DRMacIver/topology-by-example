@@ -6,7 +6,13 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Forcing.Collapse.CH
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
+public import TopologyByExample.Forcing.CountablyClosed.Basic
+public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
+public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
+public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
+public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Sentences.Blocks
 public import TopologyByExample.Theorems.SparseTwin010
 import Mathlib.Tactic.TypeStar

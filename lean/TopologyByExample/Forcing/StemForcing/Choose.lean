@@ -9,10 +9,14 @@ public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.StemForcing.Reading
 import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.Cardinals.InfiniteSets
-import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.MeasuredQSet.Codes
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Sequences of conditions in an elementary submodel

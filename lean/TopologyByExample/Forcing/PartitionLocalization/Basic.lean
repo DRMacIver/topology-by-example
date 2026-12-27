@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # Fat trees

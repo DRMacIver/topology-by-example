@@ -106,7 +106,7 @@ with Q *and e* in K1 and h(Q) = Q, h(e) = e, the conclusion holds. Here e = (E, 
 h(e) = e, and the lift h' fixes e because it fixes the check name of e. Lemma 10 (iv) then applies. For A and R the parameter is not used.
 
 **What the Lean change really involves.** The text says that the proof uses of the hulls only that they are countable elementary submodels containing {xi} u S0, given by a
-function in M. This is right for the mathematics. In Lean, `exists_isomorphic_submodels_of_ch` (`Forcing/Iteration/CountableSupport.lean`) is
+function in M. This is right for the mathematics. In Lean, `exists_isomorphic_submodels_of_ch` (`Forcing/Proper/IsomorphicSubmodels.lean`) is
 stated and proved for one map `Nmap` equal to the Skolem hull (`hNmapApp`), so it must first be restated for an arbitrary map in M with these properties. Equality of heights
 is already there (`IsoPair.height_eq`). In `succ_step` and `exists_master` the uses of `hAll.proper` become uses of `CSIterAllProper`; `exists_coord` gets the height hypothesis; `AllPic.isProper_stage`,
 `Frame.exists_agree`, `csIter_ch`, `alternate_spec`, `allPic_mix` and `souslinFree_spec` must accept the weaker hypothesis. The text does not name the last three.

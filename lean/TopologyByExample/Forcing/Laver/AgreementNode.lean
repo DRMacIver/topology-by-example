@@ -5,9 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Combinatorics.ListThinning
-public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 public import TopologyByExample.Forcing.Laver.Decision
+public import TopologyByExample.Forcing.MartinAxiom.Hechler
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+public import TopologyByExample.Forcing.MartinAxiom.Towers
+public import TopologyByExample.Forcing.MartinAxiom.Unions
 
 /-!
 # Avoiding decisions throughout a Laver tree

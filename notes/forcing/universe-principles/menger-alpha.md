@@ -117,7 +117,7 @@ with b(n) < d(n) for n >= N. If p' is in P_k, take n >= N with k(n) = k; p' does
 no reals (a Souslin tree) follows, since the closure point alpha is computed in the final model and x is then a real of the iteration. It uses that b > aleph1 in a
 crucial way; without dominating reals (Fischer-Steprans, cell 3) I have no proof.
 
-**2.9b MA* fails in Model 6b.** PROVED HERE, checked against `exists_ctm_st_ma_sigma_centred_nsv` (Forcing/Examples/SuslinNSVModel.lean) and
+**2.9b MA* fails in Model 6b.** PROVED HERE, checked against `exists_ctm_st_ma_sigma_centred_nsv` (Forcing/NSVTower/CentredModel.lean) and
 `nsvPoset`, `nsvProdPoset` (NSVGammaNDefs.lean, NSVGammaNModel.lean). Model 6b is not a sigma-centred iteration over CH: over M1 = L[c], c Cohen, it forces with the
 finite-support product Q of the posets P(A, C), C a club of L (omega copies of each), and only then with a length-omega2 iteration of sigma-centred posets.
 *Notation.* A = (A_xi) is the increasing omega1-tower of L. A triple (xi, alpha, k), xi < alpha < omega1, has u = A_alpha \ A_xi \ k; it is allowed for C if (xi, alpha]

@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuessing.CorrectGuess
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Combinatorics.PressingDown
-import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.FanGuessing.Iteration
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # Extensions which predict first-order relations

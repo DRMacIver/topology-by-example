@@ -6,8 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stage
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.Cardinals.Dominating
+public import TopologyByExample.Forcing.Cardinals.DominatingSentence
+public import TopologyByExample.Forcing.Cohen.Dominating
 public import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+public import TopologyByExample.Forcing.Sequence.BinaryAll
 
 /-!
 # Finite sets with a finite sequence

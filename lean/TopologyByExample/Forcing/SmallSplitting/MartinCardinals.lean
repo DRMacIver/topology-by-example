@@ -7,7 +7,10 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Poset
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Extension.ProductComm
+import TopologyByExample.Forcing.NSVTower.CentredModel
+import TopologyByExample.Forcing.NSVTower.CentredSentence
+import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Martin's axiom for a ccc poset and cardinal characteristics
@@ -21,7 +24,7 @@ continuum can have any value.
 * `MartinAxiomFor.not_meagreCoveringEqAleph1In`: `cov(ℳ) > ℵ₁`.
 
 The proof of the first statement is adapted from
-`TopologyByExample.Forcing.Examples.MartinAxiomConsequences`, which was written by Gemini (Google's
+`TopologyByExample.Forcing.MartinAxiom.Towers`, which was written by Gemini (Google's
 AI model) working under the direction of David R. MacIver.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of

@@ -8,8 +8,9 @@ module
 public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.Forcing.Submodels.HTheta
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
-import TopologyByExample.Forcing.Examples.GchRegularBounds
+import TopologyByExample.Forcing.Cardinals.RegularPowers
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Preservation.PowerSetNames
 
 /-!
 # Power sets of small sets in an extension

@@ -6,9 +6,17 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Shift
+import TopologyByExample.Forcing.Cichon.FourModels
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Random.AvoidanceDense
+import TopologyByExample.Forcing.Random.AvoidanceMeasure
+import TopologyByExample.Forcing.Random.Complement
+import TopologyByExample.Forcing.Random.ExhaustionSequence
+import TopologyByExample.Forcing.Random.NullAvoidance
+import TopologyByExample.Forcing.Random.Predense
+import TopologyByExample.Forcing.Random.Sierpinski
+import TopologyByExample.Forcing.Random.Uniformity
 import TopologyByExample.Forcing.RandomEscape.Support
 
 /-!

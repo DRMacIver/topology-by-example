@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.OCA
-public import TopologyByExample.Forcing.Examples.PFAModel
 public import TopologyByExample.Forcing.PreorderFilters
+public import TopologyByExample.Forcing.ProperForcingAxiom.Model
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -16,7 +16,7 @@ import Mathlib.Tactic.TypeStar
 The forcing library formalizes Baumgartner's Proper Forcing Axiom by the closed first-order
 sentence `pfaSentence`, equivalent in every transitive model `M` of ZFC to `PFAIn M`, and proves
 its relative consistency from a supercompact cardinal (`exists_ctm_pfa_of_supercompact`
-in `TopologyByExample.Forcing.Examples.PFAModel`). Elsewhere in `TopologyByExample`, `PFA` is
+in `TopologyByExample.Forcing.ProperForcingAxiom.Model`). Elsewhere in `TopologyByExample`, `PFA` is
 stated via the Baumgartner–Shelah properness game as `TopologyByExample.SetTheory.PFA`
 (`TopologyByExample.Axioms.ProperForcingAxiom`).
 

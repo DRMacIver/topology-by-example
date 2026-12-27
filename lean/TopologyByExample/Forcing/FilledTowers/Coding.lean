@@ -7,11 +7,12 @@ module
 
 public import TopologyByExample.Forcing.FilledTowers.Normal
 public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.FSRandom.Spec
 import TopologyByExample.Forcing.Iteration.FiniteSupport
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

@@ -12,7 +12,11 @@ public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardNovakDouble
 public import TopologyByExample.Cardinals.StandardOrdered
 public import TopologyByExample.Cardinals.StandardPlank
-public import TopologyByExample.Forcing.Examples.JointBucketD
+public import TopologyByExample.Forcing.HigherSouslin.ApproximateNames
+public import TopologyByExample.Forcing.HigherSouslin.CofinalChains
+public import TopologyByExample.Forcing.HigherSouslin.DenseChains
+public import TopologyByExample.Forcing.HigherSouslin.Iterate
+public import TopologyByExample.Forcing.LeftSeparated.HigherSouslin
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.LongLexicographicProduct

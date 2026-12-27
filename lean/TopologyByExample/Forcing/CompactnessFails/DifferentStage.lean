@@ -6,9 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Promise
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.CompactnessFails.WideBook
 public import TopologyByExample.Forcing.Definability.Choice
-public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!

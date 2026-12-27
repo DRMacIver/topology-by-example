@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.OCA
-public import TopologyByExample.Forcing.Examples.OCADefs
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
+public import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # `TopologyByExample.Axioms.OCAReduction`

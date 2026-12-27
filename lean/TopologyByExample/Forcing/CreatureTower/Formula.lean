@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.Examples.OCADefs
 public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 public import TopologyByExample.Forcing.Mathias.Fusion
+import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

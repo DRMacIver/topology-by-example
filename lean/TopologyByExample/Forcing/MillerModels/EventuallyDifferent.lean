@@ -6,13 +6,21 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.MillerModels.SparseHitting
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.CantorSpace.Luzin
+import TopologyByExample.Forcing.CantorSpace.NullCodes
+import TopologyByExample.Forcing.CantorSpace.Rothberger
+import TopologyByExample.Forcing.CantorSpace.Sierpinski
+import TopologyByExample.Forcing.Cohen.Covering
+import TopologyByExample.Forcing.Cohen.Luzin
+import TopologyByExample.Forcing.Cohen.Reals
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.StringMeasure.Weight
 

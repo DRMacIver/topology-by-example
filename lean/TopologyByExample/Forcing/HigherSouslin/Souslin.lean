@@ -5,17 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Tactic.Lemma
+public import TopologyByExample.Forcing.Cardinals.RegularPowers
 public import TopologyByExample.Forcing.Constructible.Consequences
-public import TopologyByExample.Forcing.Examples.GchRegularBounds
 public import TopologyByExample.Forcing.HigherSouslin.Cardinals
 public import TopologyByExample.Forcing.HigherSouslin.GenericTree
 public import TopologyByExample.Forcing.HigherSouslin.Poset
 public import TopologyByExample.Forcing.HigherSouslin.Sealing
 public import TopologyByExample.Forcing.HigherSouslin.Sentence
 public import TopologyByExample.Forcing.HigherSouslin.Sequences
+public import TopologyByExample.Forcing.Preservation.PowerSetNames
 public import TopologyByExample.Forcing.Sentences.BlocksReals
 public import TopologyByExample.Forcing.Sentences.Cardinals
+import Mathlib.Tactic.Lemma
 
 /-!
 # The generic tree is a Souslin tree

@@ -5,13 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.PartitionTight.Labels
 public import TopologyByExample.Forcing.Principles.NullCovering
 import Mathlib.Order.CompletePartialOrder
 import Mathlib.Order.Interval.Set.Nat
+import TopologyByExample.Forcing.Cichon.FourModels
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+import TopologyByExample.Forcing.Random.AvoidanceDense
+import TopologyByExample.Forcing.Random.AvoidanceMeasure
+import TopologyByExample.Forcing.Random.Complement
+import TopologyByExample.Forcing.Random.ExhaustionSequence
+import TopologyByExample.Forcing.Random.NullAvoidance
+import TopologyByExample.Forcing.Random.Predense
+import TopologyByExample.Forcing.Random.Sierpinski
+import TopologyByExample.Forcing.Random.Uniformity
 import TopologyByExample.Forcing.RandomGuess.System
 
 /-!

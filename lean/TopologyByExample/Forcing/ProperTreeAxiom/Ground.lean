@@ -7,8 +7,34 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.ProperTreeAxiom.SmallForcing
-import TopologyByExample.Forcing.Examples.PFAModelCore
-import TopologyByExample.Forcing.Examples.SigmaCentredPart1
+import TopologyByExample.Forcing.Cohen.ChainCondition
+import TopologyByExample.Forcing.Cohen.ClubGuessing
+import TopologyByExample.Forcing.Cohen.NSVTower
+import TopologyByExample.Forcing.Collapse.ToAlephOne
+import TopologyByExample.Forcing.CountablyClosed.Diamond
+import TopologyByExample.Forcing.CountablyClosed.DiamondNames
+import TopologyByExample.Forcing.CountablyClosed.Models
+import TopologyByExample.Forcing.Iteration.CS.ExtendGeneric
+import TopologyByExample.Forcing.LargeCardinals.StageClosure
+import TopologyByExample.Forcing.LargeCardinals.UltrapowerSets
+import TopologyByExample.Forcing.LargeCardinals.UltrapowerSubsets
+import TopologyByExample.Forcing.Names.MixTwo
+import TopologyByExample.Forcing.Names.PairFormula
+import TopologyByExample.Forcing.Preservation.PowerOfAleph2
+import TopologyByExample.Forcing.ProperForcingAxiom.Collapses
+import TopologyByExample.Forcing.ProperForcingAxiom.GoodStages
+import TopologyByExample.Forcing.ProperForcingAxiom.Graph
+import TopologyByExample.Forcing.ProperForcingAxiom.Holds
+import TopologyByExample.Forcing.ProperForcingAxiom.Iteration
+import TopologyByExample.Forcing.ProperForcingAxiom.Lift
+import TopologyByExample.Forcing.ProperForcingAxiom.MixNames
+import TopologyByExample.Forcing.ProperForcingAxiom.Powers
+import TopologyByExample.Forcing.ProperForcingAxiom.Reflection
+import TopologyByExample.Forcing.ProperForcingAxiom.Size
+import TopologyByExample.Forcing.ProperForcingAxiom.StageFormulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Stages
+import TopologyByExample.Forcing.ProperForcingAxiom.Ultrapower
+import TopologyByExample.Forcing.ProperForcingAxiom.UltrapowerProper
 
 /-!
 # A supercompact cardinal and a coherent Souslin tree

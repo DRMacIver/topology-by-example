@@ -10,8 +10,14 @@ public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 public import TopologyByExample.Forcing.PowerCollapse.Realised
 public import TopologyByExample.Forcing.ProperModels.Assembly
-import TopologyByExample.Forcing.Examples.SigmaCentredPart1
+import TopologyByExample.Forcing.Cohen.ChainCondition
+import TopologyByExample.Forcing.Cohen.ClubGuessing
+import TopologyByExample.Forcing.Cohen.NSVTower
+import TopologyByExample.Forcing.CountablyClosed.Diamond
+import TopologyByExample.Forcing.CountablyClosed.DiamondNames
+import TopologyByExample.Forcing.CountablyClosed.Models
 import TopologyByExample.Forcing.Iteration.PowerBounds
+import TopologyByExample.Forcing.Preservation.PowerOfAleph2
 import TopologyByExample.Forcing.Universe.Partition
 
 /-!

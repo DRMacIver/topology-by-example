@@ -8,9 +8,10 @@ module
 public import TopologyByExample.Forcing.CompactPoints.Descend
 public import TopologyByExample.Forcing.CompactPoints.Promise
 public import TopologyByExample.Forcing.FarRelationRows.TotallyProper
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.CompactPoints.ClosedTower
-import TopologyByExample.Forcing.Examples.OCADefs
 import TopologyByExample.Forcing.FarRelationRows.InfStage
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # The model after adding a generic sequence of closed sets of points

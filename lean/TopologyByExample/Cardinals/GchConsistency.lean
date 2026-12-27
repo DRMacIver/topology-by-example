@@ -7,7 +7,24 @@ module
 
 public import TopologyByExample.Cardinals.GchBaseConsistency
 public import TopologyByExample.Cardinals.GchSpaces
-public import TopologyByExample.Forcing.Examples.BucketDGCH
+public import TopologyByExample.Forcing.LeftSeparated.Amalgamation
+public import TopologyByExample.Forcing.LeftSeparated.Blocks
+public import TopologyByExample.Forcing.LeftSeparated.Cellularity
+public import TopologyByExample.Forcing.LeftSeparated.ChainCondition
+public import TopologyByExample.Forcing.LeftSeparated.Closed
+public import TopologyByExample.Forcing.LeftSeparated.CodeDefinable
+public import TopologyByExample.Forcing.LeftSeparated.Codes
+public import TopologyByExample.Forcing.LeftSeparated.FreshPoints
+public import TopologyByExample.Forcing.LeftSeparated.GenericBase
+public import TopologyByExample.Forcing.LeftSeparated.Isomorphism
+public import TopologyByExample.Forcing.LeftSeparated.Limits
+public import TopologyByExample.Forcing.LeftSeparated.Lindelof
+public import TopologyByExample.Forcing.LeftSeparated.Model
+public import TopologyByExample.Forcing.LeftSeparated.Poset
+public import TopologyByExample.Forcing.LeftSeparated.Principles
+public import TopologyByExample.Forcing.LeftSeparated.Reflection
+public import TopologyByExample.Forcing.LeftSeparated.Sentences
+public import TopologyByExample.Forcing.Preservation.GCHAleph2CC
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -24,8 +41,8 @@ section _Consolidated_003
 # Faithfulness and Relative Consistency Certificates for Buckets B and D under GCH
 
 This module bridges the forcing models built in
-`TopologyByExample.Forcing.Examples.HigherSouslinGCH` (for Bucket B) and
-`TopologyByExample.Forcing.Examples.BucketDGCH` (for Bucket D) to the Lean-level topological
+`TopologyByExample.Forcing.HigherSouslin.Model` (for Bucket B) and
+`TopologyByExample.Forcing.LeftSeparated.Model` (for Bucket D) to the Lean-level topological
 hypotheses in `TopologyByExample.Cardinals`:
 
 * `gchIn_univ_iff`: `GCHIn (Set.univ : Set ZFSet.{0}) ↔ GCH.{0}`.

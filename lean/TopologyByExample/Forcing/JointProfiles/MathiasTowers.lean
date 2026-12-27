@@ -11,7 +11,19 @@ public import TopologyByExample.Forcing.Mathias.Real
 public import TopologyByExample.Forcing.Mathias.Slalom
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Order.Interval.Set.Infinite
-import TopologyByExample.Forcing.Examples.HigherSouslinGCH
+import TopologyByExample.Forcing.HigherSouslin.Cardinals
+import TopologyByExample.Forcing.HigherSouslin.Chains
+import TopologyByExample.Forcing.HigherSouslin.Distributive
+import TopologyByExample.Forcing.HigherSouslin.GenericTree
+import TopologyByExample.Forcing.HigherSouslin.LowerBounds
+import TopologyByExample.Forcing.HigherSouslin.Model
+import TopologyByExample.Forcing.HigherSouslin.Poset
+import TopologyByExample.Forcing.HigherSouslin.PosetSize
+import TopologyByExample.Forcing.HigherSouslin.Sealing
+import TopologyByExample.Forcing.HigherSouslin.Sentence
+import TopologyByExample.Forcing.HigherSouslin.Sequences
+import TopologyByExample.Forcing.HigherSouslin.SmallForcing
+import TopologyByExample.Forcing.HigherSouslin.Souslin
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinFree.Countable.Family

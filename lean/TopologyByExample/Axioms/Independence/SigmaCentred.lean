@@ -6,11 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.NSVTower
-public import TopologyByExample.Forcing.Examples.SuslinNSVModel
+public import TopologyByExample.Forcing.Extension.ProductComm
+public import TopologyByExample.Forcing.NSVTower.CentredModel
+public import TopologyByExample.Forcing.NSVTower.CentredSentence
 public import TopologyByExample.Forcing.PreorderFilters
+public import TopologyByExample.Forcing.Souslin.ProductCCC
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
-import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
 
 /-!
 # `MA(σ-centred)` and `σ`-centred NSV towers: faithfulness and independence

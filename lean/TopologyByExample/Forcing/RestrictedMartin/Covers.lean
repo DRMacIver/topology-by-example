@@ -6,9 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Lift
-public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
-import TopologyByExample.Forcing.Preservation.KappaCCCardinals
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsets
+public import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
+public import TopologyByExample.Forcing.CountablyClosed.Basic
+public import TopologyByExample.Forcing.CountablyClosed.NewSubsets
+public import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
+public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
+public import TopologyByExample.Forcing.Preservation.Aleph2CC
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Preservation.KappaCCCardinals
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 
 /-!

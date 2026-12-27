@@ -7,7 +7,10 @@ module
 
 public import TopologyByExample.Axioms.Independence.CH
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
+import TopologyByExample.Forcing.CountablyClosed.LargePower
+import TopologyByExample.Forcing.MartinAxiom.Formulas
+import TopologyByExample.Forcing.MartinAxiom.Models
+import TopologyByExample.Forcing.MartinAxiom.Sentences
 
 /-!
 # The continuum hypothesis with a large power of the continuum

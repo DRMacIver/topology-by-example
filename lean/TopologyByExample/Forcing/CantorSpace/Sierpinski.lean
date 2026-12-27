@@ -5,12 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.CantorSpace.Luzin
 public import TopologyByExample.Forcing.CantorSpace.NullCodes
 public import TopologyByExample.Forcing.CantorSpace.Rothberger
-public import TopologyByExample.Forcing.Examples.CichonInternal
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Sierpiński sets under CH

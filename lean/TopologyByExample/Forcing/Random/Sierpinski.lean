@@ -5,13 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Random.AvoidanceDense
+public import TopologyByExample.Forcing.Random.CantorReals
+public import TopologyByExample.Forcing.Random.Complement
+public import TopologyByExample.Forcing.Random.Cylinders
+public import TopologyByExample.Forcing.Random.FiniteExhaustion
+public import TopologyByExample.Forcing.Random.MeasureAlgebra
+public import TopologyByExample.Forcing.Random.NullAvoidance
+public import TopologyByExample.Forcing.Random.SouslinTrees
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
-public import TopologyByExample.Forcing.Examples.RandomCichonBase
-public import TopologyByExample.Forcing.Random.AvoidanceDense
-public import TopologyByExample.Forcing.Random.Complement
-public import TopologyByExample.Forcing.Random.NullAvoidance
 
 /-!
 # Random reals form a Sierpiński set

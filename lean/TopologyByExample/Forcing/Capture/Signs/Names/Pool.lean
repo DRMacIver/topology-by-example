@@ -7,7 +7,11 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Base.Reach
 public import TopologyByExample.Forcing.Capture.Frame.Base.Stored
-public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
+public import TopologyByExample.Forcing.MartinAxiom.Hechler
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+public import TopologyByExample.Forcing.MartinAxiom.Towers
+public import TopologyByExample.Forcing.MartinAxiom.Unions
 import TopologyByExample.Forcing.Cardinals.Finite
 
 /-!

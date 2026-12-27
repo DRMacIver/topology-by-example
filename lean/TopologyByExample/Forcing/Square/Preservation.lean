@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Forcing.Examples.GchRegularBounds
 public import TopologyByExample.Forcing.Square.OmegaOneChain
+import TopologyByExample.Forcing.Cardinals.RegularPowers
+import TopologyByExample.Forcing.Preservation.PowerSetNames
 
 /-!
 # The poset for the square principle preserves `ω₁` and `ω₂`

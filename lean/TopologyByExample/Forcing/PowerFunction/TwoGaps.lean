@@ -6,10 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.CH
-import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
+import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.CountablyClosed.LargePower
+import TopologyByExample.Forcing.MartinAxiom.Formulas
+import TopologyByExample.Forcing.MartinAxiom.Models
+import TopologyByExample.Forcing.MartinAxiom.Sentences
 
 /-!
 # A continuum of size `ℵ₇` with a large power

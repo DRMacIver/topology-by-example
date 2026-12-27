@@ -6,8 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
-public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.MartinAxiom.Hechler
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+public import TopologyByExample.Forcing.MartinAxiom.Towers
+public import TopologyByExample.Forcing.MartinAxiom.Unions
 public import TopologyByExample.Forcing.ShortIteration.Strategy
 
 /-!

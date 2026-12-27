@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.ProperPreservation.Decided
 

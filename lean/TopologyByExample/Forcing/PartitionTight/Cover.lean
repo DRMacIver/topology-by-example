@@ -7,8 +7,14 @@ module
 
 public import TopologyByExample.Forcing.PartitionTight.Ground
 public import TopologyByExample.Forcing.Universe.Properties
+import TopologyByExample.Forcing.CantorSpace.Luzin
+import TopologyByExample.Forcing.CantorSpace.NullCodes
+import TopologyByExample.Forcing.CantorSpace.Rothberger
+import TopologyByExample.Forcing.CantorSpace.Sierpinski
+import TopologyByExample.Forcing.Cohen.Covering
+import TopologyByExample.Forcing.Cohen.Luzin
+import TopologyByExample.Forcing.Cohen.Reals
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.PartitionTight.Strings
 
 /-!

@@ -7,8 +7,12 @@ module
 
 public import TopologyByExample.Forcing.StemForcing.GroundSystems
 public import TopologyByExample.Forcing.StemForcing.Laver.Reading
-import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.StemForcing.Laver.Stems
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # The one-step property of Laver forcing for tests with values

@@ -6,16 +6,26 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
-public import TopologyByExample.Forcing.Proper.Basic
+public import TopologyByExample.Forcing.Proper.AlephOne
+public import TopologyByExample.Forcing.Proper.AtomicFormulas
+public import TopologyByExample.Forcing.Proper.AxiomA
+public import TopologyByExample.Forcing.Proper.CheckNames
+public import TopologyByExample.Forcing.Proper.Closed
+public import TopologyByExample.Forcing.Proper.Decisions
+public import TopologyByExample.Forcing.Proper.Definition
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 import TopologyByExample.Forcing.Cardinals.CountableFunctions
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Preservation.Aleph2CC
+import TopologyByExample.Forcing.Proper.ClubWitness
 import TopologyByExample.Forcing.Proper.CountableGeneric
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Countable submodels of the ground model at stationary many heights

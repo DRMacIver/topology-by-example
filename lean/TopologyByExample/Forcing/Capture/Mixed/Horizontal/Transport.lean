@@ -11,7 +11,10 @@ public import TopologyByExample.Forcing.Capture.Frame.Patterns.Joint
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.OrderMatch
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Split
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Extension.ProductComm
+import TopologyByExample.Forcing.NSVTower.CentredModel
+import TopologyByExample.Forcing.NSVTower.CentredSentence
+import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Relabelling pattern systems and splitting preparations

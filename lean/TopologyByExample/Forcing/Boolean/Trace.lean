@@ -6,7 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Names.Valuation
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+import TopologyByExample.Forcing.CountablyClosed.AddSubsets
+import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
+import TopologyByExample.Forcing.CountablyClosed.Basic
+import TopologyByExample.Forcing.CountablyClosed.NewSubsets
+import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
+import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
+import TopologyByExample.Forcing.Preservation.Aleph2CC
 
 /-!
 # Reading subsets of old sets from a generic filter

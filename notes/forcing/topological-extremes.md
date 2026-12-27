@@ -712,7 +712,7 @@ and C. E was checked above.
 For T in both Miller and Laver use $2^{\aleph_1}=\mathfrak c=\aleph_2$.
 Over GCH, all stages have the $\aleph_2$ chain condition
 ([Miller](../../lean/TopologyByExample/Forcing/ProperIteration/Iterands.lean),
-[Laver](../../lean/TopologyByExample/Forcing/Examples/LaverModel.lean)).
+[Laver](../../lean/TopologyByExample/Forcing/Laver/Iteration.lean)).
 Inductively each stage has a dense presentation of size at most $\aleph_2$.
 Names for trees on a countable set need at most $\aleph_1$ conditions each,
 by using deciding antichains at the earlier stage. There are at most
@@ -739,13 +739,13 @@ corresponding choices and fill in unused indices arbitrarily.
 
 ### What changing the arithmetic buys
 
-In Models [1](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean#L4699)
-and [5a](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredPart1.lean#L3898)
+In Models [1](../../lean/TopologyByExample/Forcing/Cohen/Profiles.lean#L47)
+and [5a](../../lean/TopologyByExample/Forcing/CountablyClosed/Models.lean#L60)
 use CH and diamond. The small cardinal characteristics and the Luzin set
 follow from CH. Diamond gives the tree. Both T and E hold since
 $2^{\aleph_1}>\mathfrak c$.
 
-For the Cohen models 2, 3 and [5b](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredPart1.lean#L3999)
+For the Cohen models 2, 3 and [5b](../../lean/TopologyByExample/Forcing/CountablyClosed/Models.lean#L162)
 the first $\aleph_1$ Cohen reals form a Luzin set. A Borel meagre hull
 depends on only countably many coordinates, and all the other Cohen reals
 avoid it. The same support argument gives
@@ -754,11 +754,11 @@ the supports of $\aleph_1$ codes. The ground Souslin tree survives, since
 the product of Cohen forcing with the tree is ccc by the finite
 $\Delta$-system argument. A cofinal branch in a splitting tree would also
 give an uncountable antichain. The difference lies in T. In
-[2 and 3](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean#L4735)
+[2 and 3](../../lean/TopologyByExample/Forcing/Cohen/Profiles.lean#L82)
 the cube $2^{\omega_1}$ has size continuum. In 5b it is larger, and
 [$2^{\aleph_1}>\mathfrak c$ gives T](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-card-at-most-c-implies-sequentially-compact.md).
 
-In [6b](../../lean/TopologyByExample/Forcing/Examples/SuslinNSVModel.lean#L4720)
+In [6b](../../lean/TopologyByExample/Forcing/NSVTower/CentredModel.lean#L169)
 and [7a](../../lean/TopologyByExample/Forcing/MartinAxiom/CentredModel.lean)
 the $\sigma$-centred axiom with $\mathfrak c=\aleph_2$ gives W, C, R, M
 and [T](../../content/theorems/ma-sigma-centred-compact-t2-card-at-most-c-implies-sequentially-compact.md)
@@ -843,8 +843,8 @@ many points.
 * The forcing library supplies [simultaneous internal profiles for the four
   category models](../../lean/TopologyByExample/Forcing/Sacks/Model.lean),
   including [small splitting in A](../../lean/TopologyByExample/Forcing/FSRandom/Splitting.lean),
-  and separately [the Martin’s axiom model](../../lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean)
-  and [the PFA model from a supercompact](../../lean/TopologyByExample/Forcing/Examples/PFAModel.lean).
+  and separately [the Martin’s axiom model](../../lean/TopologyByExample/Forcing/Cichon/FourModels.lean)
+  and [the PFA model from a supercompact](../../lean/TopologyByExample/Forcing/ProperForcingAxiom/Model.lean).
 * The first-order interpretations cover the [covering number](../../lean/TopologyByExample/Axioms/Independence/MeagreCovering.lean)
   and [uniformity number at $\aleph_1$ and the existence of a Luzin set](../../lean/TopologyByExample/Axioms/Independence/Cichon.lean). The [joint consistency certificates](../../lean/TopologyByExample/Axioms/Independence/TopologicalAlternatives.lean)
   give opposite answers to T under hypotheses with the same two powers,

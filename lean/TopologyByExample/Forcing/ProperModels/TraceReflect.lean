@@ -9,9 +9,13 @@ public import TopologyByExample.Forcing.Proper.CountableWitnesses
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Cardinals.InfiniteSets
-import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 import TopologyByExample.Forcing.Submodels.HTheta
 
 /-!
@@ -24,7 +28,7 @@ submodel which contains `A` also contains a closure relation with this property.
 the generic conditions which preserve the sets meeting the rows of a relation.
 
 The closure relation is adapted from the characterisation of proper posets in
-`Forcing/Examples/PFADefs`, which was written by Gemini and Antigravity (Google's AI models).
+`Forcing/Proper/ClubWitness`, which was written by Gemini and Antigravity (Google's AI models).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

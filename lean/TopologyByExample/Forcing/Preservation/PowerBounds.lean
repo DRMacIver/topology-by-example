@@ -8,8 +8,13 @@ module
 public import TopologyByExample.Forcing.Cohen.AlephOmega
 public import TopologyByExample.Forcing.Cohen.AlephTwo
 public import TopologyByExample.Forcing.Cohen.Tower
-import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 public import TopologyByExample.Forcing.Examples.MartinAxiom
+import TopologyByExample.Forcing.Cardinals.SplittingTower
+import TopologyByExample.Forcing.Cardinals.UnderCH
+import TopologyByExample.Forcing.Cohen.SplittingNumber
+import TopologyByExample.Forcing.MartinAxiom.Definitions
+import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
+import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 
 /-!
 # Powers of small cardinals in ccc extensions

@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.CreatureQSet.Homogeneous
 public import TopologyByExample.Forcing.PartitionLocalization.Meagre
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # Homogeneous fat trees

@@ -5,8 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.Basic
-import TopologyByExample.Forcing.Examples.CountablyClosedForcing
+public import TopologyByExample.Forcing.Proper.AlephOne
+public import TopologyByExample.Forcing.Proper.AtomicFormulas
+public import TopologyByExample.Forcing.Proper.AxiomA
+public import TopologyByExample.Forcing.Proper.CheckNames
+public import TopologyByExample.Forcing.Proper.Closed
+public import TopologyByExample.Forcing.Proper.Decisions
+public import TopologyByExample.Forcing.Proper.Definition
+import TopologyByExample.Forcing.CountablyClosed.AddSubsets
+import TopologyByExample.Forcing.CountablyClosed.AddSubsetsChain
+import TopologyByExample.Forcing.CountablyClosed.Basic
+import TopologyByExample.Forcing.CountablyClosed.NewSubsets
+import TopologyByExample.Forcing.CountablyClosed.SouslinTrees
+import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
+import TopologyByExample.Forcing.Preservation.Aleph2CC
 
 /-!
 # Cardinals after proper forcing with the `ℵ₂`-chain condition

@@ -7,7 +7,11 @@ module
 
 public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+import TopologyByExample.Forcing.Cardinals.AlephOneUnions
+import TopologyByExample.Forcing.Cardinals.CountableSubsets
+import TopologyByExample.Forcing.Cohen.Inclusion
+import TopologyByExample.Forcing.MartinAxiom.Statement
+import TopologyByExample.Forcing.Model.ChoiceRecursion
 
 /-!
 # Increasing enumerations of unbounded sets of countable ordinals

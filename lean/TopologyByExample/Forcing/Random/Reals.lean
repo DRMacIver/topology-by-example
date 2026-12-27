@@ -5,17 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.TypeStar
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.Cardinals.Dominating
+public import TopologyByExample.Forcing.Cardinals.DominatingSentence
+public import TopologyByExample.Forcing.Cohen.Dominating
 public import TopologyByExample.Forcing.Random.Levels
 public import TopologyByExample.Forcing.Random.Poset
 public import TopologyByExample.Forcing.Random.Pullback
 public import TopologyByExample.Forcing.Random.Supports
 public import TopologyByExample.Forcing.Random.TreeMeasure
+public import TopologyByExample.Forcing.Sequence.BinaryAll
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Random reals at different coordinates

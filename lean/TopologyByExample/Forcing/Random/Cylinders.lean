@@ -5,10 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CantorSpace.Luzin
+public import TopologyByExample.Forcing.CantorSpace.NullCodes
+public import TopologyByExample.Forcing.CantorSpace.Rothberger
+public import TopologyByExample.Forcing.CantorSpace.Sierpinski
+public import TopologyByExample.Forcing.Cohen.Covering
+public import TopologyByExample.Forcing.Cohen.Luzin
+public import TopologyByExample.Forcing.Cohen.Reals
+public import TopologyByExample.Forcing.Random.MeasureAlgebra
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import TopologyByExample.Forcing.Examples.CichonCohen
-public import TopologyByExample.Forcing.Random.MeasureAlgebra
 
 /-!
 # Independent coordinates

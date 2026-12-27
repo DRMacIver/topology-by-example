@@ -5,11 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Cardinals.FunctionsGCH
 public import TopologyByExample.Forcing.Cohen.Support
 public import TopologyByExample.Forcing.Combinatorics.TowerOfCH
-public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 public import TopologyByExample.Forcing.MartinAxiom.Definitions
+public import TopologyByExample.Forcing.MartinAxiom.Hechler
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+public import TopologyByExample.Forcing.MartinAxiom.Towers
+public import TopologyByExample.Forcing.MartinAxiom.Unions
 
 /-!
 # Pseudointersections from Martin's axiom

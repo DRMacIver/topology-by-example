@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.PPoint.Limit
 public import TopologyByExample.Forcing.PPoint.LimitCofinal
 public import TopologyByExample.Forcing.PartitionTight.Sets
 public import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # Tables at the stages of an iteration

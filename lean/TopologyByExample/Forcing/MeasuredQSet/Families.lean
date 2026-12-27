@@ -7,8 +7,12 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Codes
 public import TopologyByExample.Forcing.PointKept.Seq
-import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Sequences of trees and of tables in a submodel

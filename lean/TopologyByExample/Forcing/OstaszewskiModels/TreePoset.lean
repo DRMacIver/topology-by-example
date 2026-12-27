@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Width
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.HechlerIteration.Poset
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # A poset which adds an antichain to a tree

@@ -7,7 +7,11 @@ module
 
 public import TopologyByExample.Forcing.GradedFull.OneStep
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
-import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # One step of the iteration for wide trees

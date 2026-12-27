@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.EfimovSpace.Internal
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Combinatorics.PressingDown
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # Systems of nodes with refinements in extensions without new sequences

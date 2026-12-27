@@ -38,8 +38,8 @@
 
 | Module | Key Verified Theorems & Models | Impact |
 |---|---|---|
-| `Forcing/Examples/CountablyClosedAndCardinals.lean` | Countably closed forcing (`Add(ω₁, κ)`), Models 5a & 5b, Cohen preservation of `𝔰 = ℵ₁` and `ST` | Certified `ST ∧ 𝔰=ℵ₁ ∧ 2^{ℵ₁}>c` and `CH ∧ ℵ_ω≤2^c` |
-| `Forcing/Examples/NSVGammaNModel.lean` | Three-step ccc forcing Model 6 ($L[\mathrm{Add}(\omega, 1)][\mathbb{Q}_{\mathsf{NSV}}][\mathsf{MA}(\aleph_1)]$) | Certified `MA(ℵ₁) ∧ NSV` inside Lean 4 (`19/19` profile) |
+| `Forcing/CountablyClosed/Models.lean` | Countably closed forcing (`Add(ω₁, κ)`), Models 5a & 5b, Cohen preservation of `𝔰 = ℵ₁` and `ST` | Certified `ST ∧ 𝔰=ℵ₁ ∧ 2^{ℵ₁}>c` and `CH ∧ ℵ_ω≤2^c` |
+| `Forcing/NSVTower/Model.lean` | Three-step ccc forcing Model 6 ($L[\mathrm{Add}(\omega, 1)][\mathbb{Q}_{\mathsf{NSV}}][\mathsf{MA}(\aleph_1)]$) | Certified `MA(ℵ₁) ∧ NSV` inside Lean 4 (`19/19` profile) |
 | `Spaces/CompactHausdorffBatch10NSVGammaN.lean` | `NsvGammaNCompact.Space` ($K_{\mathrm{NSV}} = \alpha(\gamma\mathbb{N}(A))$) + `oca_not_completelyNormal_gammaN` | +3 resolved profiles (`423 → 426`), eliminated 2 size-3 triples (`9 → 7`), `Sc` → `39/43` (`90.7%`) |
 | `Forcing/Examples/SigmaCentredAndCompletion.lean` | Kunen VII Ex. H10 (`fsIter_sigmaCentred_preserves_binarySouslinTree`), Models 7a & 7b, open matrix cells (`♣*`, `⋄`, `¬(ℵ_ω≤2^c)`, `ExistsNSVTower`) | **14 / 14 (`100%`)** certification of `content/consistency.yaml` |
 | `Forcing/{OCAZFC, OpenColouring}` (then one file on the open colouring model) | `OCAAleph1In`, internal NSV Theorem 1.1, pure-CH ccc poset $\mathbb{Q}(Y, K_0)$, Model 8 ($\mathsf{OCA}(\aleph_1) + \mathsf{MA}(\aleph_1) + \neg\mathsf{NSV}$) | Full syntactic ZFC independence of **both** `ExistsNSVTower` and `OCAAleph1In` (`19/19` profile) |

@@ -38,7 +38,7 @@ under `GCH` together with normal binary `κ⁺`-Souslin trees at `κ ∈ {ℵ₁
 
 Together with the `286` GCH witnesses already proved in `ClassicSixWitnesses`, this lifts verified
 GCH-core coverage to `290 / 304` (`95.4%`). The consistency of `GCH ∧ ExistsHigherSouslinTrees123`
-with `ZFC` is established in `TopologyByExample.Forcing.Examples.HigherSouslinGCH`.
+with `ZFC` is established in `TopologyByExample.Forcing.HigherSouslin.Model`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -1037,7 +1037,7 @@ Arhangel'skiĭ, `|X| ≤ 2 ^ (L · χ)`). Thus `L(X) ≤ ℵ₁` pins `(1, 2, 2,
 discrete subset of size `ℵ₂` pins `(1, 2, 2, 2, 0, 2)`.
 
 The consistency of `GCH ∧ ExistsBucketD1Witness ∧ ExistsBucketD2Witness` with `ZFC` is proved by
-countably closed `ℵ₂`-cc forcing over `L` in `TopologyByExample.Forcing.Examples.BucketDGCH`.
+countably closed `ℵ₂`-cc forcing over `L` in `TopologyByExample.Forcing.LeftSeparated.Model`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

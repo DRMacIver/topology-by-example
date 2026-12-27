@@ -6,9 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Definability.Choice
-public import TopologyByExample.Forcing.Examples.PFADefs
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Proper.ClubWitness
+public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+public import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+public import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
+public import TopologyByExample.Forcing.Submodels.FiniteCharacter
 import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.ProperTreeAxiom.NamedKeeping
 import TopologyByExample.Forcing.SequentialModels.FreeCriterion

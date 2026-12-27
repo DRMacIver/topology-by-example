@@ -6,7 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.LaverHitting.Fusion
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+import TopologyByExample.Forcing.Cardinals.FiniteSubsets
+import TopologyByExample.Forcing.MartinAxiom.Hechler
+import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+import TopologyByExample.Forcing.MartinAxiom.Towers
+import TopologyByExample.Forcing.MartinAxiom.Unions
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!

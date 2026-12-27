@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Dominating
+public import TopologyByExample.Forcing.Cardinals.DominatingSentence
 public import TopologyByExample.Forcing.Cichon.Families.Covers
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.Cohen.Dominating
+public import TopologyByExample.Forcing.Sequence.BinaryAll
 
 /-!
 # Exact bounding, dominating and Baire cardinalities in a model

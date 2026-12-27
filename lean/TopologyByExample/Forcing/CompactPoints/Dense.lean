@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Poset
 public import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.TreePoset.Params
 

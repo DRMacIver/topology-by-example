@@ -81,7 +81,7 @@ Reasons.
   - 2, 3, 5b: Cohen reals over CH (3.2), PUBLISHED (read).
   - 11, 11a, 13, 13a, B, B1: the Laver property over CH (3.2), PUBLISHED (read) with the step of 3.2 PROVED HERE, CHECKED.
   - 8a, 12: OCA, LEAN (`trivial_autohomeo_of_oca`, `OpenProblems/Resolved/RemainderTrivialUnderOCA.lean`), together with OCA in the model (LEAN).
-- **diamond.** 1: LEAN. 5a: LEAN (`addOmega1Poset_forces_diamondIn`, `Forcing/Examples/SigmaCentredPart1.lean`; `exists_ctm_ch_largePower_profile`). Elsewhere F, since CH fails.
+- **diamond.** 1: LEAN. 5a: LEAN (`addOmega1Poset_forces_diamondIn`, `Forcing/CountablyClosed/Models.lean`; `exists_ctm_ch_largePower_profile`). Elsewhere F, since CH fails.
 - **DS.** 1: LEAN. DS gives diamond at every regular uncountable cardinal, hence GCH; 5a has 2^aleph1 > aleph2.
 - **t = c.** T in 4, 5a, 6, 6b, 7a, 8, 8a, 12 by CH, or by MA(sigma-centred) with c = aleph2. F in 7b (t < b there), and in 2, 3, 5b, the 9-family, 11, 13, A, B and their variants, where t = aleph1 < c. 10: 2.5.
 - **OCA.** F wherever OCA(aleph1) is F. T in 8a and 12 (LEAN: `exists_ctm_oca_ma_aleph1`; `oca_of_pfa` with Model 12).

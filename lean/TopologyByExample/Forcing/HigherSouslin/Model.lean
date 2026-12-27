@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Tactic.Lemma
+public import TopologyByExample.Forcing.Cardinals.RegularPowers
 public import TopologyByExample.Forcing.Constructible.Consequences
-public import TopologyByExample.Forcing.Examples.GchRegularBounds
 public import TopologyByExample.Forcing.HigherSouslin.Cardinals
 public import TopologyByExample.Forcing.HigherSouslin.GenericTree
 public import TopologyByExample.Forcing.HigherSouslin.Poset
@@ -15,8 +14,10 @@ public import TopologyByExample.Forcing.HigherSouslin.PosetSize
 public import TopologyByExample.Forcing.HigherSouslin.Sentence
 public import TopologyByExample.Forcing.HigherSouslin.SmallForcing
 public import TopologyByExample.Forcing.HigherSouslin.Souslin
+public import TopologyByExample.Forcing.Preservation.PowerSetNames
 public import TopologyByExample.Forcing.Sentences.BlocksReals
 public import TopologyByExample.Forcing.Sentences.Cardinals
+import Mathlib.Tactic.Lemma
 
 /-!
 # A model of GCH with three Souslin trees

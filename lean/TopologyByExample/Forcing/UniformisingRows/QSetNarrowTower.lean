@@ -11,10 +11,13 @@ public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Extension.ProductComm
 import TopologyByExample.Forcing.JointProfiles.Profiles
+import TopologyByExample.Forcing.NSVTower.CentredModel
+import TopologyByExample.Forcing.NSVTower.CentredSentence
 import TopologyByExample.Forcing.QSetIteration.Ground
 import TopologyByExample.Forcing.SequentialModels.MartinIterand
+import TopologyByExample.Forcing.Souslin.ProductCCC
 import TopologyByExample.Forcing.UniformisingRows.ProductModel
 import TopologyByExample.Forcing.UniformisingRows.ProductTower
 import TopologyByExample.Forcing.Universe.Partition

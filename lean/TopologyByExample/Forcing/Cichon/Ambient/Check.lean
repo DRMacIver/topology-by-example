@@ -5,13 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Cichon.Reflection.Base
+public import TopologyByExample.Forcing.Proper.AlephOne
+public import TopologyByExample.Forcing.Proper.AtomicFormulas
+public import TopologyByExample.Forcing.Proper.AxiomA
+public import TopologyByExample.Forcing.Proper.CheckNames
+public import TopologyByExample.Forcing.Proper.Closed
+public import TopologyByExample.Forcing.Proper.Decisions
+public import TopologyByExample.Forcing.Proper.Definition
 
 /-!
 # Check names in an elementary hull
 
-Use the approximation tables of `Forcing.Proper.Basic` to obtain a
+Use the approximation tables of `Forcing.Proper.CheckNames` to obtain a
 visible certificate for the value of a check name. The certificate is
 bounded, so the collapsed table certifies the collapsed check name.
 

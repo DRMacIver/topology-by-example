@@ -9,11 +9,14 @@ public import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 public import TopologyByExample.Forcing.Examples.StemForcing.Model
 public import TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Examples.SuslinNSVModel
+import TopologyByExample.Forcing.Extension.ProductComm
 import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.Model.Naturals
+import TopologyByExample.Forcing.NSVTower.CentredModel
+import TopologyByExample.Forcing.NSVTower.CentredSentence
 import TopologyByExample.Forcing.RandomExtension.Bounding
+import TopologyByExample.Forcing.Souslin.ProductCCC
 
 /-!
 # Borel's conjecture after adding random reals

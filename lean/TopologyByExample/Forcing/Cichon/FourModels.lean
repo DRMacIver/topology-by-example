@@ -5,12 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Random.CantorReals
+public import TopologyByExample.Forcing.Random.Cylinders
+public import TopologyByExample.Forcing.Random.FiniteExhaustion
+public import TopologyByExample.Forcing.Random.MeasureAlgebra
+public import TopologyByExample.Forcing.Random.Sierpinski
+public import TopologyByExample.Forcing.Random.SouslinTrees
+public import TopologyByExample.Forcing.Random.Uniformity
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
-public import TopologyByExample.Forcing.Examples.RandomCichonBase
-public import TopologyByExample.Forcing.Random.Sierpinski
-public import TopologyByExample.Forcing.Random.Uniformity
 
 /-!
 # Four models for Cichoń's diagram

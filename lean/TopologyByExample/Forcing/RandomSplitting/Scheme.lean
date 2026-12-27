@@ -7,7 +7,19 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Rows
 public import TopologyByExample.Forcing.RandomSplitting.Cover
-import TopologyByExample.Forcing.Examples.HigherSouslinGCH
+import TopologyByExample.Forcing.HigherSouslin.Cardinals
+import TopologyByExample.Forcing.HigherSouslin.Chains
+import TopologyByExample.Forcing.HigherSouslin.Distributive
+import TopologyByExample.Forcing.HigherSouslin.GenericTree
+import TopologyByExample.Forcing.HigherSouslin.LowerBounds
+import TopologyByExample.Forcing.HigherSouslin.Model
+import TopologyByExample.Forcing.HigherSouslin.Poset
+import TopologyByExample.Forcing.HigherSouslin.PosetSize
+import TopologyByExample.Forcing.HigherSouslin.Sealing
+import TopologyByExample.Forcing.HigherSouslin.Sentence
+import TopologyByExample.Forcing.HigherSouslin.Sequences
+import TopologyByExample.Forcing.HigherSouslin.SmallForcing
+import TopologyByExample.Forcing.HigherSouslin.Souslin
 
 /-!
 # Spreads from partitions into closed sets

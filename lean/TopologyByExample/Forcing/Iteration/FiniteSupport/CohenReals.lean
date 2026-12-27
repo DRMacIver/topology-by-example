@@ -5,10 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.Cardinals.Dominating
+public import TopologyByExample.Forcing.Cardinals.DominatingSentence
+public import TopologyByExample.Forcing.Cohen.Dominating
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
+public import TopologyByExample.Forcing.Sequence.BinaryAll
+import TopologyByExample.Forcing.CantorSpace.Basic
+import TopologyByExample.Forcing.CantorSpace.Category
+import TopologyByExample.Forcing.CantorSpace.CountableForcing
 import TopologyByExample.Forcing.Combinatorics.Club
-import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

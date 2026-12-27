@@ -7,11 +7,30 @@ module
 
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Examples.DominatingNumberBase
-import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.MartinAxiom.CentredModel
+public import TopologyByExample.Forcing.Cardinals.Dominating
+public import TopologyByExample.Forcing.Cardinals.DominatingSentence
+public import TopologyByExample.Forcing.Cohen.Dominating
+public import TopologyByExample.Forcing.CountablyClosed.LargePower
+public import TopologyByExample.Forcing.MartinAxiom.Formulas
+public import TopologyByExample.Forcing.MartinAxiom.Models
+public import TopologyByExample.Forcing.MartinAxiom.Sentences
+public import TopologyByExample.Forcing.Sequence.BinaryAll
 import TopologyByExample.Forcing.Examples.StemForcing.Model
+import TopologyByExample.Forcing.MartinAxiom.CentredModel
+import TopologyByExample.Forcing.Random.Bounding
+import TopologyByExample.Forcing.Random.BoundingTree
+import TopologyByExample.Forcing.Random.ChainCondition
+import TopologyByExample.Forcing.Random.Counting
+import TopologyByExample.Forcing.Random.Definable
+import TopologyByExample.Forcing.Random.Exhaustion
+import TopologyByExample.Forcing.Random.Levels
+import TopologyByExample.Forcing.Random.Merge
+import TopologyByExample.Forcing.Random.Model
+import TopologyByExample.Forcing.Random.Poset
+import TopologyByExample.Forcing.Random.Pullback
+import TopologyByExample.Forcing.Random.Reals
+import TopologyByExample.Forcing.Random.Supports
+import TopologyByExample.Forcing.Random.TreeMeasure
 
 /-!
 # Cardinal characteristics of the continuum: faithfulness and independence

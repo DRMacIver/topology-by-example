@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.Definability.PureNotions
 # Four sentences about closed subsets of Cantor space
 
 Use the closed codes in `Universe.Properties` and the nowhere dense
-codes in `Examples.CichonInternal`. The two category sentences work
+trees in `CantorSpace.Basic`. The two category sentences work
 in every universe level. The Q-set and partition sentences use the
 same body test without imposing nowhere density on the codes.
 

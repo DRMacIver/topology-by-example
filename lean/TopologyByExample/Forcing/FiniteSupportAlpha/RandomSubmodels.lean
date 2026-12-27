@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.SplittingCompacta.Random
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.SplittingCompacta.Random
 
 /-!
 # Random reals over submodels containing a small family

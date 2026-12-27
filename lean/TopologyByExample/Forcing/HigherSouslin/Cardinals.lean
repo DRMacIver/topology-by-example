@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Tactic.Lemma
+public import TopologyByExample.Forcing.Cardinals.RegularPowers
 public import TopologyByExample.Forcing.Constructible.Consequences
-public import TopologyByExample.Forcing.Examples.GchRegularBounds
 public import TopologyByExample.Forcing.HigherSouslin.Chains
 public import TopologyByExample.Forcing.HigherSouslin.Distributive
 public import TopologyByExample.Forcing.HigherSouslin.LowerBounds
@@ -15,8 +14,10 @@ public import TopologyByExample.Forcing.HigherSouslin.Poset
 public import TopologyByExample.Forcing.HigherSouslin.PosetSize
 public import TopologyByExample.Forcing.HigherSouslin.Sequences
 public import TopologyByExample.Forcing.HigherSouslin.SmallForcing
+public import TopologyByExample.Forcing.Preservation.PowerSetNames
 public import TopologyByExample.Forcing.Sentences.BlocksReals
 public import TopologyByExample.Forcing.Sentences.Cardinals
+import Mathlib.Tactic.Lemma
 
 /-!
 # Cardinals after forcing with trees

@@ -7,9 +7,13 @@ module
 
 public import TopologyByExample.Forcing.OpenColouring.CliquePoset
 public import TopologyByExample.Forcing.OpenColouringRow.NamedSlices
+import TopologyByExample.Forcing.Laver.AxiomA
+import TopologyByExample.Forcing.Laver.Fusion
+import TopologyByExample.Forcing.Laver.InitialSuccessors
+import TopologyByExample.Forcing.Laver.Trees
 import TopologyByExample.Forcing.OpenColouring.Avoiding
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Proper.Laver
+import TopologyByExample.Forcing.Sequence.Append
 
 /-!
 # The clique poset of an open colouring and posets with countable traces

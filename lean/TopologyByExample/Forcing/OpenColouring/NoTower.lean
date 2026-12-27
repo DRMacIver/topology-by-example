@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.CountablePowers
 public import TopologyByExample.Forcing.Examples.NSVGammaNDefs
-public import TopologyByExample.Forcing.Examples.OCADefs
+public import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # There is no NSV tower under open colouring and Martin's axiom

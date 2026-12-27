@@ -18,9 +18,7 @@ preserved, then the extension has an injection of `κ` into the power set of `ω
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 
-The proofs about the poset adapt those for `Add(ω₁, κ)` in
-`TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals`, written by Gemini under the same
-direction.
+The proofs about the poset adapt those for `Add(ω₁, κ)`, written by Gemini under the same direction.
 -/
 
 @[expose] public noncomputable section

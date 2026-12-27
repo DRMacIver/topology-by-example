@@ -37,8 +37,8 @@ assumption along either route below.
 
 Cardinals/GchConsistency.lean proves faithfulness for GCH.{0},
 ExistsHigherSouslinTrees123, ExistsBucketD1Witness and ExistsBucketD2Witness.
-The models and satisfaction lemmas in Forcing/Examples/HigherSouslinGCH.lean
-and BucketDGCH.lean are universe-polymorphic. Instantiate them at u = 0 for the
+The models and satisfaction lemmas in Forcing/HigherSouslin/Model.lean
+and Forcing/LeftSeparated/Model.lean are universe-polymorphic. Instantiate them at u = 0 for the
 bridge. Their common ZFSet universe allows iteration. It does not identify
 their CTMs or their internal cardinals. The latter are alephNatIn M.carrier n,
 not the ambient alephs. Track equalities of the internal alephs between successive

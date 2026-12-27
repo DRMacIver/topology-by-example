@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CichonInternal
+public import TopologyByExample.Forcing.CantorSpace.Basic
+public import TopologyByExample.Forcing.CantorSpace.Category
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.Laver.Decision
 import TopologyByExample.Forcing.Model.DependentChoice

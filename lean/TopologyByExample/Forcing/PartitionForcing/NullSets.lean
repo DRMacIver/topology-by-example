@@ -7,9 +7,15 @@ module
 
 public import TopologyByExample.Forcing.FiniteSupportAlpha.SparseCodes
 public import TopologyByExample.Forcing.PartitionForcing.Cardinals
+import TopologyByExample.Forcing.CantorSpace.Luzin
+import TopologyByExample.Forcing.CantorSpace.NullCodes
+import TopologyByExample.Forcing.CantorSpace.Rothberger
+import TopologyByExample.Forcing.CantorSpace.Sierpinski
+import TopologyByExample.Forcing.Cohen.Covering
+import TopologyByExample.Forcing.Cohen.Luzin
+import TopologyByExample.Forcing.Cohen.Reals
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.PartitionTight.Uniform
 import TopologyByExample.Forcing.Sequence.Binary
 

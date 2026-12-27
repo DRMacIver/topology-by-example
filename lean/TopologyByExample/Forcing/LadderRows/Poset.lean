@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.LadderRows.Extend
 public import TopologyByExample.Forcing.TreePoset.Definable
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.OpenColouring.Statement
 
 /-!
 # The forcing poset uniformising a ladder system

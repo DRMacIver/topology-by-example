@@ -5,9 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.Iteration.SequenceNames
+public import TopologyByExample.Forcing.MartinAxiom.Hechler
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+public import TopologyByExample.Forcing.MartinAxiom.Towers
+public import TopologyByExample.Forcing.MartinAxiom.Unions
 import TopologyByExample.Forcing.Cardinals.SmallSubsets
 import TopologyByExample.Forcing.Combinatorics.AxiomsCardinal
 import TopologyByExample.Forcing.Iteration.Iterand.SmallNames

@@ -6,8 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PointKept.Readable
+import TopologyByExample.Forcing.Proper.ClubWitness
+import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
+import TopologyByExample.Forcing.ProperForcingAxiom.Sentence
+import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.Examples.PFADefs
+import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
 # Sequences of conditions in a submodel

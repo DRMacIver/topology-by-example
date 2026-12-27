@@ -20,7 +20,7 @@ implies this form of Martin's axiom for the tree.
 * `ProperTreeAxiomIn.martinAxiomFor`.
 
 The proof of the first statement is adapted from
-`TopologyByExample.Forcing.Examples.MartinAxiomConsequences`, which was written by Gemini (Google's
+`TopologyByExample.Forcing.MartinAxiom.Towers`, which was written by Gemini (Google's
 AI model) working under the direction of David R. MacIver.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of

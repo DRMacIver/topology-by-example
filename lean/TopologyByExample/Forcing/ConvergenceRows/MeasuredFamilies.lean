@@ -9,8 +9,10 @@ public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.RandomSouslin.Points
 public import TopologyByExample.Forcing.Souslin.Levels
 import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.CantorSpace.Basic
+import TopologyByExample.Forcing.CantorSpace.Category
+import TopologyByExample.Forcing.CantorSpace.CountableForcing
 import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Names.Pools
 
 /-!

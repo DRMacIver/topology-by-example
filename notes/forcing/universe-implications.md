@@ -244,7 +244,7 @@ That removes the familiar hereditarily separable examples
 in [the attempts at $K ⇒ B$](universe-principles/joint-values-3.md). I have less
 confidence in $K ⇒ B$ or $N ⇒ B$ alone.
 
-**I lean against $B ⇒ J$.** The [Model 6 theorem](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredPart1.lean)
+**I lean against $B ⇒ J$.** The [Model 6 theorem](../../lean/TopologyByExample/Forcing/NSVTower/Model.lean)
 gives Martin's axiom at $\aleph_1$ with an NSV tower. So $Co,C,K,N$ all hold
 and $J$ fails. If $B$ holds in this model, $B ⇒ J$ fails. If $B$ fails,
 all four implications from $Co,C,K,N$ to $B$ fail. The

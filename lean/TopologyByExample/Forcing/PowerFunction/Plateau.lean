@@ -9,7 +9,8 @@ public import TopologyByExample.Forcing.AddOmegaOne.Bounds
 public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.PowerFunction.PowerAleph1
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.GchRegularBounds
+import TopologyByExample.Forcing.Cardinals.RegularPowers
+import TopologyByExample.Forcing.Preservation.PowerSetNames
 
 /-!
 # Equal powers of `ℵ₁` and of the continuum

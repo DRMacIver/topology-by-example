@@ -6,10 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Logic.Equiv.Fin.Basic
-public import TopologyByExample.Forcing.Miller.Fusion
 public import TopologyByExample.Forcing.Laver.FiniteUnions
+public import TopologyByExample.Forcing.Miller.Fusion
 import Mathlib.Data.Set.Finite.Range
-import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+import TopologyByExample.Forcing.Cardinals.FiniteSubsets
+import TopologyByExample.Forcing.MartinAxiom.Hechler
+import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+import TopologyByExample.Forcing.MartinAxiom.Towers
+import TopologyByExample.Forcing.MartinAxiom.Unions
 
 /-!
 # Grafting Miller trees

@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Forcing.DiamondModels.Swap
 public import TopologyByExample.Forcing.Unpredictable.LastStep
-import TopologyByExample.Forcing.Examples.OCADefs
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.JointProfiles.Iterations
+import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!

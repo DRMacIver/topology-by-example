@@ -12,7 +12,15 @@ public import TopologyByExample.Forcing.HighSplitting.Rows
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.Examples.ModelProfiles
+import TopologyByExample.Forcing.Cardinals.Continuum
+import TopologyByExample.Forcing.Cardinals.TowerLength
+import TopologyByExample.Forcing.Cohen.BoundingNumber
+import TopologyByExample.Forcing.Cohen.Precaliber
+import TopologyByExample.Forcing.Cohen.Profiles
+import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
+import TopologyByExample.Forcing.MartinAxiom.LadderChain
+import TopologyByExample.Forcing.MartinAxiom.LadderPoset
+import TopologyByExample.Forcing.Preservation.PowerBounds
 
 /-!
 # Large countable powers of `ℵ_ω` with a high splitting family

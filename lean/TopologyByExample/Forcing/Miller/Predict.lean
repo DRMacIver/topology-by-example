@@ -6,8 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Finite
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.Definability.Choice
-public import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
+public import TopologyByExample.Forcing.MartinAxiom.Hechler
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
+public import TopologyByExample.Forcing.MartinAxiom.Towers
+public import TopologyByExample.Forcing.MartinAxiom.Unions
 public import TopologyByExample.Forcing.Miller.Real
 public import TopologyByExample.Forcing.Sequence.Finite
 

@@ -16,7 +16,13 @@ public import TopologyByExample.Forcing.Iteration.CS.Successor
 public import TopologyByExample.Forcing.Iteration.TwoStep.Poset
 public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 public import TopologyByExample.Forcing.Preservation.KappaCC
-public import TopologyByExample.Forcing.Proper.Basic
+public import TopologyByExample.Forcing.Proper.AlephOne
+public import TopologyByExample.Forcing.Proper.AtomicFormulas
+public import TopologyByExample.Forcing.Proper.AxiomA
+public import TopologyByExample.Forcing.Proper.CheckNames
+public import TopologyByExample.Forcing.Proper.Closed
+public import TopologyByExample.Forcing.Proper.Decisions
+public import TopologyByExample.Forcing.Proper.Definition
 public import TopologyByExample.Forcing.Proper.GenericSubmodelIso
 public import TopologyByExample.Forcing.Proper.IsomorphicSubmodels
 
