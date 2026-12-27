@@ -110,7 +110,7 @@ and [Nice efficient presentations for all small simple groups and their covers](
   The tables for `816a326bc5` and `02d4159672` are isomorphic to contractions 11 and 28.
   The other five historical codes have yet to be identified with particular contractions.
   The five other fixed-point certificates and five other Tietze certificates still need
-  Lean replay.
+  Lean replay, unless those codes are identified with members of this family.
 - The 65-point sample `e2fa22ca` has nonabelian fundamental group of order 203.
   The 77-point sample `3742e6af` has infinite nonabelian fundamental group, witnessed
   by a nonzero period in the integral weights of its sixteen-point action. Lean checks
