@@ -270,9 +270,9 @@ recorded:
 - {property: LS, holds: ['2', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1, realised_fsRandom_power, realised_fsRandom, realised_cohen, realised_random, realised_random_cohen, realised_random_bounding, realised_cohen_power, realised_random_power, realised_random_cohen_power, realised_random_bounding_power, realised_random_martin, realised_random_martin_power, realised_random_keeping, realised_random_keeping_power], kind: lean, source: 'theorems *_splitting in Forcing/SplittingCompacta'}
 - {property: FM, holds: [realised_largeTowerNumber_noTree], kind: lean, source: 'exists_ctm_fillingMartinAxiom_largeTowerNumber'}
 - {property: I, fails: ['10'], kind: lean, source: 'EfimovSplitting.not_trilemma_of_martinsAxiom_and_splittingNumber'}
-- {property: SL, holds: ['10'], kind: lean, source: 'exists_ctm_model10_splitting'}
-- {property: S2, holds: ['10'], kind: lean, source: 'exists_ctm_model10_splitting_power'}
-- {property: P2, holds: ['10'], kind: lean, source: 'exists_ctm_model10_splitting_power'}
+- {property: SL, holds: ['10'], kind: lean, source: 'exists_ctm_martin_splitting_profile'}
+- {property: S2, holds: ['10'], kind: lean, source: 'exists_ctm_martin_splitting_power'}
+- {property: P2, holds: ['10'], kind: lean, source: 'exists_ctm_martin_splitting_power'}
 # Further models, each with the values known there.
 variants: []
 # Open questions. Each is a set of values which no rule excludes and no known model realises, although
