@@ -1,5 +1,5 @@
 ---
-name: 'Split Cantor compactum over a saturated $\lambda^\prime$-set'
+name: 'Split Cantor compactum over a saturated λ′-set'
 family: split-cantor-powers
 hypothesis: [single]
 order: 1

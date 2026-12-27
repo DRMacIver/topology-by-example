@@ -1,7 +1,7 @@
 ---
 name: Powers of split Cantor compacta
-aliases: ['Double arrows over saturated $\lambda^\prime$-sets']
-parameters: 'an uncountable saturated $\lambda^\prime$-set $Y$ of binary sequences with infinitely many zeros and ones, and a nonempty index set $I$'
+aliases: ['Double arrows over saturated λ′-sets']
+parameters: 'an uncountable saturated λ′-set $Y$ of binary sequences with infinitely many zeros and ones, and a nonempty index set $I$'
 conditions:
   - id: single
     statement: '$I$ has one element'
