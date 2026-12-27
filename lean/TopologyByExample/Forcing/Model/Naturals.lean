@@ -11,9 +11,8 @@ public import TopologyByExample.Forcing.Model.Ordinals
 /-!
 # The finite ordinals
 
-The von Neumann numeral `zfNat n` of a natural number. The elements of `ω` are exactly the numerals,
-membership and inclusion of numerals are the order of the natural numbers, and `ω` is a limit
-ordinal.
+The von Neumann numeral `zfNat n` is the ordinal `n`. Membership and inclusion of numerals are the
+order of the natural numbers, and `ω` is a limit ordinal.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
@@ -38,38 +37,12 @@ theorem toZFSet_succ (a : Ordinal.{u}) :
     · exact ⟨a, Order.lt_succ a, rfl⟩
     · exact ⟨c, Order.lt_succ_iff.mpr (le_of_lt hlt), rfl⟩
 
-/-- The finite von Neumann ordinal `n` inside `ZFSet.{u}`. -/
-def zfNat : ℕ → ZFSet.{u}
-  | 0 => ∅
-  | n + 1 => insert (zfNat n) (zfNat n)
-
-private theorem zfNat_eq_ofNat (n : ℕ) : zfNat.{u} n = ZFSet.mk (PSet.ofNat n) := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    simp only [zfNat, ih, PSet.ofNat]
-    rfl
-
-theorem mem_omega_iff {x : ZFSet.{u}} : x ∈ ZFSet.omega ↔ ∃ n : ℕ, x = zfNat.{u} n := by
-  induction x using Quotient.inductionOn with
-  | _ x =>
-    constructor
-    · rintro ⟨⟨n⟩, h⟩
-      exact ⟨n, (ZFSet.sound h).trans (zfNat_eq_ofNat n).symm⟩
-    · rintro ⟨n, h⟩
-      rw [h, zfNat_eq_ofNat]
-      exact ⟨⟨n⟩, PSet.Equiv.rfl⟩
-
 theorem zfNat_eq_toZFSet (n : ℕ) : zfNat.{u} n = (n : Ordinal.{u}).toZFSet := by
   induction n with
   | zero =>
     simp [zfNat]
   | succ n ih =>
     rw [zfNat, ih, Nat.cast_succ, ← Order.succ_eq_add_one, toZFSet_succ]
-
-theorem isOrdinal_zfNat (n : ℕ) : (zfNat.{u} n).IsOrdinal := by
-  rw [zfNat_eq_toZFSet]
-  exact ZFSet.isOrdinal_toZFSet _
 
 theorem rank_zfNat (n : ℕ) : (zfNat.{u} n).rank = (n : Ordinal.{u}) := by
   rw [zfNat_eq_toZFSet, Ordinal.rank_toZFSet]

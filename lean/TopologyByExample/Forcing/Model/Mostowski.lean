@@ -13,9 +13,12 @@ public import TopologyByExample.Forcing.Logic.Realize
 
 The Mostowski collapse of a class of sets. On an extensional class it is an isomorphism for `∈` and
 preserves the truth of all formulas. The file also translates the formulas of set theory into the
-formulas of Mathlib's model theory and shows that elementary substructures preserve truth.
+formulas of Mathlib's model theory. If one structure for the language of set theory is elementarily
+embedded in another, and both are embedded into the class of all sets, then a formula has the same
+meaning in the two images; in particular elementary substructures preserve truth.
 
-This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -84,12 +87,11 @@ def toBoundedFormula (m : ℕ) : ∀ (n : ℕ), ZFFormula → setLang.BoundedFor
   | n, .and φ ψ => (toBoundedFormula m n φ) ⊓ (toBoundedFormula m n ψ)
   | n, .ex φ => ∃' (toBoundedFormula m (n + 1) φ)
 
-private theorem realize_varTerm_substructure {S : setLang.Substructure ZFSet.{u}}
-    {m n i : ℕ} (hi : i < m + 1 + n)
-    {v : Fin (m + 1) → S} {xs : Fin n → S} {ρ : ℕ → ZFSet.{u}}
-    (hxs : ∀ j (hj : j < n), ρ j = (xs ⟨n - 1 - j, by omega⟩).val)
-    (hv : ∀ j (hj₁ : n ≤ j) (hj₂ : j < m + 1 + n), ρ j = (v ⟨j - n, by omega⟩).val) :
-    ((varTerm m n i).realize (Sum.elim v xs)).val = ρ i := by
+private theorem realize_varTerm {X : Type*} [setLang.Structure X] {e : X → ZFSet.{u}} {m n i : ℕ}
+    (hi : i < m + 1 + n) {v : Fin (m + 1) → X} {xs : Fin n → X} {ρ : ℕ → ZFSet.{u}}
+    (hxs : ∀ j (hj : j < n), ρ j = e (xs ⟨n - 1 - j, by omega⟩))
+    (hv : ∀ j (hj₁ : n ≤ j) (hj₂ : j < m + 1 + n), ρ j = e (v ⟨j - n, by omega⟩)) :
+    e ((varTerm m n i).realize (Sum.elim v xs)) = ρ i := by
   unfold varTerm
   split_ifs with h₁ h₂
   · simp only [Term.realize_var, Sum.elim_inr]
@@ -98,48 +100,40 @@ private theorem realize_varTerm_substructure {S : setLang.Substructure ZFSet.{u}
     exact (hv i (by omega) hi).symm
   · omega
 
-private theorem realize_toBoundedFormula_substructure {S : setLang.Substructure ZFSet.{u}}
-    {m : ℕ} :
+/-- Let `e` embed a structure `X` for the language of set theory into the class of all sets. The
+translation of `φ` holds in `X` if and only if `φ` holds in the range of `e`. -/
+theorem realize_toBoundedFormula {X : Type*} [setLang.Structure X] {e : X → ZFSet.{u}}
+    (he : Function.Injective e)
+    (hmem : ∀ xs : Fin 2 → X, Structure.RelMap setLang.memRel xs ↔ e (xs 0) ∈ e (xs 1)) {m : ℕ} :
     ∀ {n : ℕ} (φ : ZFFormula), φ.freeBound ≤ m + 1 + n →
-      ∀ {v : Fin (m + 1) → S} {xs : Fin n → S} {ρ : ℕ → ZFSet.{u}},
-      (∀ j (hj : j < n), ρ j = (xs ⟨n - 1 - j, by omega⟩).val) →
-      (∀ j (hj₁ : n ≤ j) (hj₂ : j < m + 1 + n), ρ j = (v ⟨j - n, by omega⟩).val) →
-      ((toBoundedFormula m n φ).Realize v xs ↔ Realize (S : Set ZFSet.{u}) φ ρ)
+      ∀ {v : Fin (m + 1) → X} {xs : Fin n → X} {ρ : ℕ → ZFSet.{u}},
+      (∀ j (hj : j < n), ρ j = e (xs ⟨n - 1 - j, by omega⟩)) →
+      (∀ j (hj₁ : n ≤ j) (hj₂ : j < m + 1 + n), ρ j = e (v ⟨j - n, by omega⟩)) →
+      ((toBoundedFormula m n φ).Realize v xs ↔ Realize (Set.range e) φ ρ)
   | n, .mem i j, hbd, v, xs, ρ, hxs, hv => by
-    have hi : i < m + 1 + n := lt_of_lt_of_le (Nat.lt_succ_self i)
-      ((le_max_left _ _).trans hbd)
-    have hj : j < m + 1 + n := lt_of_lt_of_le (Nat.lt_succ_self j)
-      ((le_max_right _ _).trans hbd)
-    simp only [toBoundedFormula, BoundedFormula.realize_rel, realize_mem]
-    change (((varTerm m n i).realize (Sum.elim v xs)).val ∈
-      ((varTerm m n j).realize (Sum.elim v xs)).val) ↔ ρ i ∈ ρ j
-    rw [realize_varTerm_substructure hi hxs hv, realize_varTerm_substructure hj hxs hv]
+    have hi : i < m + 1 + n := lt_of_lt_of_le (Nat.lt_succ_self i) ((le_max_left _ _).trans hbd)
+    have hj : j < m + 1 + n := lt_of_lt_of_le (Nat.lt_succ_self j) ((le_max_right _ _).trans hbd)
+    simp only [toBoundedFormula, BoundedFormula.realize_rel, realize_mem, hmem]
+    exact Iff.of_eq (congrArg₂ (· ∈ ·) (realize_varTerm hi hxs hv) (realize_varTerm hj hxs hv))
   | n, .eq i j, hbd, v, xs, ρ, hxs, hv => by
-    have hi : i < m + 1 + n := lt_of_lt_of_le (Nat.lt_succ_self i)
-      ((le_max_left _ _).trans hbd)
-    have hj : j < m + 1 + n := lt_of_lt_of_le (Nat.lt_succ_self j)
-      ((le_max_right _ _).trans hbd)
+    have hi : i < m + 1 + n := lt_of_lt_of_le (Nat.lt_succ_self i) ((le_max_left _ _).trans hbd)
+    have hj : j < m + 1 + n := lt_of_lt_of_le (Nat.lt_succ_self j) ((le_max_right _ _).trans hbd)
     simp only [toBoundedFormula, BoundedFormula.realize_bdEqual, realize_eq]
-    rw [Subtype.ext_iff, realize_varTerm_substructure hi hxs hv,
-      realize_varTerm_substructure hj hxs hv]
+    rw [← he.eq_iff, realize_varTerm hi hxs hv, realize_varTerm hj hxs hv]
   | n, .not φ, hbd, _, _, _, hxs, hv => by
     simp only [toBoundedFormula, BoundedFormula.realize_not, realize_not]
-    exact not_congr (realize_toBoundedFormula_substructure φ hbd hxs hv)
+    exact not_congr (realize_toBoundedFormula he hmem φ hbd hxs hv)
   | n, .and φ ψ, hbd, _, _, _, hxs, hv => by
     simp only [toBoundedFormula, BoundedFormula.realize_inf, realize_and]
-    exact and_congr
-      (realize_toBoundedFormula_substructure φ ((le_max_left _ _).trans hbd) hxs hv)
-      (realize_toBoundedFormula_substructure ψ ((le_max_right _ _).trans hbd) hxs hv)
+    exact and_congr (realize_toBoundedFormula he hmem φ ((le_max_left _ _).trans hbd) hxs hv)
+      (realize_toBoundedFormula he hmem ψ ((le_max_right _ _).trans hbd) hxs hv)
   | n, .ex φ, hbd, v, xs, ρ, hxs, hv => by
     have hbd' : φ.freeBound ≤ m + 1 + (n + 1) := by
       simp only [freeBound] at hbd
       omega
-    simp only [toBoundedFormula, BoundedFormula.realize_ex, realize_ex]
-    constructor
-    · rintro ⟨a, ha⟩
-      refine ⟨a.val, a.property, ?_⟩
-      refine (realize_toBoundedFormula_substructure φ hbd' (v := v) (xs := Fin.snoc xs a)
-        (ρ := envCons a.val ρ) ?_ ?_).mp ha
+    have key (a : X) : (toBoundedFormula m (n + 1) φ).Realize v (Fin.snoc xs a) ↔
+        Realize (Set.range e) φ (envCons (e a) ρ) := by
+      refine realize_toBoundedFormula he hmem φ hbd' ?_ ?_
       · intro j hj
         cases j with
         | zero =>
@@ -160,30 +154,25 @@ private theorem realize_toBoundedFormula_substructure {S : setLang.Substructure 
             ext; simp
           rw [hidx, envCons_succ]
           exact hv j (by omega) (by omega)
-    · rintro ⟨x, hxS, hx⟩
-      refine ⟨⟨x, hxS⟩, ?_⟩
-      refine (realize_toBoundedFormula_substructure φ hbd' (v := v) (xs := Fin.snoc xs ⟨x, hxS⟩)
-        (ρ := envCons x ρ) ?_ ?_).mpr hx
-      · intro j hj
-        cases j with
-        | zero =>
-          have hidx : (⟨n + 1 - 1 - 0, by omega⟩ : Fin (n + 1)) = Fin.last n := by
-            ext; simp
-          rw [hidx, Fin.snoc_last]; rfl
-        | succ j =>
-          have hidx : (⟨n + 1 - 1 - (j + 1), by omega⟩ : Fin (n + 1)) =
-              Fin.castSucc ⟨n - 1 - j, by omega⟩ := by
-            ext; simp; omega
-          rw [hidx, Fin.snoc_castSucc, envCons_succ]
-          exact hxs j (by omega)
-      · intro j hj₁ hj₂
-        cases j with
-        | zero => omega
-        | succ j =>
-          have hidx : (⟨j + 1 - (n + 1), by omega⟩ : Fin (m + 1)) = ⟨j - n, by omega⟩ := by
-            ext; simp
-          rw [hidx, envCons_succ]
-          exact hv j (by omega) (by omega)
+    simp only [toBoundedFormula, BoundedFormula.realize_ex, realize_ex, key, Set.exists_range_iff]
+
+/-- Let `f` be an elementary embedding between two structures for the language of set theory which
+are embedded into the class of all sets by `e` and `e'`. If `f` commutes with the embeddings, then
+a formula has the same meaning in the ranges of `e` and `e'`. -/
+theorem realize_range_iff_of_elementaryEmbedding {X Y : Type*} [setLang.Structure X]
+    [setLang.Structure Y] (f : X ↪ₑ[setLang] Y) {e' : Y → ZFSet.{u}} (he : Function.Injective e')
+    (hmem : ∀ xs : Fin 2 → Y, Structure.RelMap setLang.memRel xs ↔ e' (xs 0) ∈ e' (xs 1))
+    (φ : ZFFormula) (ρ : ℕ → ZFSet.{u}) (hρ : ∀ i, ρ i ∈ Set.range (e' ∘ f)) :
+    Realize (Set.range (e' ∘ f)) φ ρ ↔ Realize (Set.range e') φ ρ := by
+  choose v hv using hρ
+  have h₁ := realize_toBoundedFormula (e := e' ∘ f) (he.comp f.injective)
+    (fun xs => (f.map_rel setLang.memRel xs).symm.trans (hmem _)) (m := φ.freeBound) (n := 0) φ
+    (by omega) (v := fun i => v i) (xs := Fin.elim0) (ρ := ρ)
+    (fun _ h => (Nat.not_lt_zero _ h).elim) (fun j _ _ => (hv j).symm)
+  have h₂ := realize_toBoundedFormula he hmem (m := φ.freeBound) (n := 0) φ
+    (by omega) (v := fun i => f (v i)) (xs := Fin.elim0) (ρ := ρ)
+    (fun _ h => (Nat.not_lt_zero _ h).elim) (fun j _ _ => (hv j).symm)
+  exact h₁.symm.trans ((f.map_formula (toBoundedFormula φ.freeBound 0 φ) _).symm.trans h₂)
 
 /-- An elementary `setLang`-substructure `S ⪯ ZFSet.{u}` preserves `Realize` for every
 `ZFFormula` on assignments taking values in `S`. -/
@@ -191,27 +180,9 @@ theorem realize_elementarySubstructure_iff
     (S : setLang.ElementarySubstructure ZFSet.{u})
     (φ : ZFFormula) (ρ : ℕ → ZFSet.{u}) (hρ : ∀ i, ρ i ∈ (S : Set ZFSet.{u})) :
     Realize (S : Set ZFSet.{u}) φ ρ ↔ Realize Set.univ φ ρ := by
-  let m := φ.freeBound
-  let vS : Fin (m + 1) → S := fun i => ⟨ρ i.val, hρ i.val⟩
-  let vTop : Fin (m + 1) → (⊤ : setLang.Substructure ZFSet.{u}) :=
-    fun i => ⟨ρ i.val, Set.mem_univ _⟩
-  have hS : (toBoundedFormula m 0 φ).Realize vS Fin.elim0 ↔ Realize (S : Set ZFSet.{u}) φ ρ :=
-    realize_toBoundedFormula_substructure (S := (S : setLang.Substructure ZFSet.{u}))
-      φ (by omega) (fun _ hj => (Nat.not_lt_zero _ hj).elim) (fun j _ _ => rfl)
-  have hTop : (toBoundedFormula m 0 φ).Realize vTop Fin.elim0 ↔ Realize Set.univ φ ρ :=
-    realize_toBoundedFormula_substructure (S := (⊤ : setLang.Substructure ZFSet.{u}))
-      φ (by omega) (fun _ hj => (Nat.not_lt_zero _ hj).elim) (fun j _ _ => rfl)
-  have hTop_eq : (toBoundedFormula m 0 φ).Realize (Subtype.val ∘ vS) Fin.elim0 ↔
-      (toBoundedFormula m 0 φ).Realize vTop Fin.elim0 := by
-    change Formula.Realize (toBoundedFormula m 0 φ) (Subtype.val ∘ vS) ↔
-      Formula.Realize (toBoundedFormula m 0 φ) vTop
-    have h := Substructure.realize_formula_top (L := setLang) (M := ZFSet.{u})
-      (φ := toBoundedFormula m 0 φ) (v := vTop)
-    exact h.symm
-  have hElem : (toBoundedFormula m 0 φ).Realize (Subtype.val ∘ vS) Fin.elim0 ↔
-      (toBoundedFormula m 0 φ).Realize vS Fin.elim0 :=
-    S.isElementary (toBoundedFormula m 0 φ) vS
-  rw [← hS, ← hElem, hTop_eq, hTop]
+  have h := realize_range_iff_of_elementaryEmbedding S.subtype (e' := id) Function.injective_id
+    (fun _ => Iff.rfl) φ ρ
+  simpa using h (by simpa using hρ)
 
 /-! ### Mostowski Collapse -/
 

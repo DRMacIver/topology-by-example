@@ -10,7 +10,8 @@ public import TopologyByExample.Forcing.Definability.Formulas
 /-!
 # A bounded formula for `ω`
 
-A `Δ₀` formula which defines the set `ω` in every transitive class.
+The finite von Neumann ordinals `zfNat n`, which are the elements of `ω`, and a `Δ₀` formula which
+defines the set `ω` in every transitive class.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
@@ -37,30 +38,31 @@ theorem ZFFormula.isDelta0_isOmega (w : ℕ) : IsDelta0Formula (isOmega w) :=
       (.and (.ball w (.bex _ (isDelta0_isSucc 1 0)))
         (.ball w (.or (isDelta0_isEmpty 0) (.bex _ (isDelta0_isSucc 0 1))))))
 
-/-- The `n`-th finite von Neumann ordinal as a `ZFSet.{u}`. -/
-def natToZF : ℕ → ZFSet.{u}
+/-- The finite von Neumann ordinal `n` inside `ZFSet.{u}`. -/
+def zfNat : ℕ → ZFSet.{u}
   | 0 => ∅
-  | n + 1 => insert (natToZF n) (natToZF n)
+  | n + 1 => insert (zfNat n) (zfNat n)
 
-private theorem natToZF_eq_ofNat (n : ℕ) : natToZF.{u} n = ZFSet.mk (PSet.ofNat n) := by
+private theorem zfNat_eq_ofNat (n : ℕ) : zfNat.{u} n = ZFSet.mk (PSet.ofNat n) := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [natToZF, ih, PSet.ofNat]
+    simp only [zfNat, ih, PSet.ofNat]
     rfl
 
-private theorem mem_omega_iff_exists_natToZF {x : ZFSet.{u}} :
-    x ∈ ZFSet.omega ↔ ∃ n : ℕ, x = natToZF n := by
+/-- The elements of `ω` are the finite von Neumann ordinals. -/
+theorem mem_omega_iff {x : ZFSet.{u}} :
+    x ∈ ZFSet.omega ↔ ∃ n : ℕ, x = zfNat n := by
   induction x using Quotient.inductionOn with
   | _ x =>
     constructor
     · rintro ⟨⟨n⟩, h⟩
-      exact ⟨n, (ZFSet.sound h).trans (natToZF_eq_ofNat n).symm⟩
+      exact ⟨n, (ZFSet.sound h).trans (zfNat_eq_ofNat n).symm⟩
     · rintro ⟨n, h⟩
-      rw [h, natToZF_eq_ofNat]
+      rw [h, zfNat_eq_ofNat]
       exact ⟨⟨n⟩, PSet.Equiv.rfl⟩
 
-private theorem isOrdinal_natToZF (n : ℕ) : ZFSet.IsOrdinal (natToZF.{u} n) := by
+theorem isOrdinal_zfNat (n : ℕ) : (zfNat.{u} n).IsOrdinal := by
   induction n with
   | zero => exact ZFSet.isOrdinal_empty
   | succ n ih => exact ZFSet.isOrdinal_succ ih
@@ -68,17 +70,17 @@ private theorem isOrdinal_natToZF (n : ℕ) : ZFSet.IsOrdinal (natToZF.{u} n) :=
 theorem isOrdinal_omega : ZFSet.IsOrdinal (ZFSet.omega.{u}) := by
   rw [ZFSet.isOrdinal_iff_forall_mem_isOrdinal]
   refine ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · obtain ⟨n, rfl⟩ := mem_omega_iff_exists_natToZF.mp hy
+  · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hy
     clear hy
     induction n with
     | zero => exact ZFSet.empty_subset _
     | succ n ih =>
       intro z hz
       rcases ZFSet.mem_insert_iff.mp hz with rfl | hzn
-      · exact mem_omega_iff_exists_natToZF.mpr ⟨n, rfl⟩
+      · exact mem_omega_iff.mpr ⟨n, rfl⟩
       · exact ih hzn
-  · obtain ⟨n, rfl⟩ := mem_omega_iff_exists_natToZF.mp hy
-    exact isOrdinal_natToZF n
+  · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hy
+    exact isOrdinal_zfNat n
 
 theorem realize_isOmega_iff {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {w : ℕ} {ρ : ℕ → ZFSet.{u}} (hw : ρ w ∈ M) :
@@ -95,17 +97,17 @@ theorem realize_isOmega_iff {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     have h0 : (∅ : ZFSet.{u}) ∈ ρ w := hz0 ▸ hzw
     have hsub : ZFSet.omega ⊆ ρ w := by
       intro x hx
-      obtain ⟨n, rfl⟩ := mem_omega_iff_exists_natToZF.mp hx
+      obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx
       clear hx
       induction n with
       | zero => exact h0
       | succ n ih =>
-        have hstep := hsucc (natToZF n) ih
+        have hstep := hsucc (zfNat n) ih
         rw [realize_bex_of_transitive hM (by simpa using hw)] at hstep
         obtain ⟨s, hsw, hs⟩ := hstep
         rw [realize_isSucc hM (x := 1) (y := 0) (by simpa using hM hw ih) (hM hw hsw)] at hs
         simp only [envCons_zero, envCons_succ] at hs
-        change insert (natToZF n) (natToZF n) ∈ ρ w
+        change insert (zfNat n) (zfNat n) ∈ ρ w
         exact hs ▸ hsw
     have hsup : ρ w ⊆ ZFSet.omega := by
       intro x hx
@@ -136,13 +138,13 @@ theorem realize_isOmega_iff {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     · intro n hn
       rw [realize_or, realize_isEmpty hM (hM hw hn),
         realize_bex_of_transitive hM (by simpa using hw)]
-      obtain ⟨k, rfl⟩ := mem_omega_iff_exists_natToZF.mp (heq ▸ hn)
+      obtain ⟨k, rfl⟩ := mem_omega_iff.mp (heq ▸ hn)
       cases k with
       | zero => exact Or.inl rfl
       | succ k =>
         right
-        have hkw : natToZF k ∈ ρ w := heq ▸ mem_omega_iff_exists_natToZF.mpr ⟨k, rfl⟩
-        refine ⟨natToZF k, hkw, ?_⟩
+        have hkw : zfNat k ∈ ρ w := heq ▸ mem_omega_iff.mpr ⟨k, rfl⟩
+        refine ⟨zfNat k, hkw, ?_⟩
         rw [realize_isSucc hM (x := 0) (y := 1) (hM hw hkw) (by simpa using hM hw hn)]
         rfl
 
