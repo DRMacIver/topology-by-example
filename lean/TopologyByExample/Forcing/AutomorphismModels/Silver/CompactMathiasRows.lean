@@ -20,7 +20,7 @@ import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SilverModels.FreeStages
-import TopologyByExample.Forcing.TightnessModels.MathiasSouslin
+import TopologyByExample.Forcing.Mathias.Souslin
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasMix
 import TopologyByExample.Forcing.HitSystems.StemKeeps

@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.QSetIteration.Limit
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!

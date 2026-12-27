@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HechlerIteration.Step
 public import TopologyByExample.Forcing.Examples.CichonCohen
+public import TopologyByExample.Forcing.HechlerIteration.Step
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.Sacks.Tree
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # An eventually splitting sequence

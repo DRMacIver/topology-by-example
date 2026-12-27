@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MillerModels.SlalomFusion
 public import TopologyByExample.Forcing.Miller.Predict
+public import TopologyByExample.Forcing.MillerModels.SlalomFusion
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
-public import TopologyByExample.Forcing.Miller.ReflectCodes
-import TopologyByExample.Forcing.Miller.HitsGenericActive
+public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 
 /-!
 # Guessing sets of naturals which are captured by a slalom along the Miller real

@@ -17,7 +17,6 @@ import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.RandomExtension.Borel
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinExtension.QSet
 import TopologyByExample.Forcing.SouslinPair.Coherent

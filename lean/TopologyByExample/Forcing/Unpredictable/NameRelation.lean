@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Layer007
 public import TopologyByExample.Forcing.Layer015
-import TopologyByExample.Forcing.Miller.Uniform
+import TopologyByExample.Forcing.Iteration.UniformForces
 
 /-!
 # Definability of forcing for varying names

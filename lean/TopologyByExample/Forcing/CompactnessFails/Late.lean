@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Sequences of late stages

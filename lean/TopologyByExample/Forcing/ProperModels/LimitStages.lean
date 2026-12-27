@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperModels.Assembly
 public import TopologyByExample.Forcing.ProperModels.Reals
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers

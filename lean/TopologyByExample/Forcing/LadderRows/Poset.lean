@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 public import TopologyByExample.Forcing.LadderRows.Extend
 import TopologyByExample.Forcing.Examples.OCADefs
 

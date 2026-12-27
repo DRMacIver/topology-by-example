@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
 public import TopologyByExample.Forcing.Proper.Laver
-import TopologyByExample.Forcing.Laver.AgreementNodeChoice
+import TopologyByExample.Forcing.Laver.AgreementNode
 import TopologyByExample.Forcing.LaverHitting.Elementary
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
-import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.TreePoset.Promise
 
 /-!
 # Laver forcing keeps systems which are hit by single points

@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!

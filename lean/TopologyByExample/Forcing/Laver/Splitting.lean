@@ -5,15 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.LaverHitting.Model
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-import TopologyByExample.Forcing.PPoint.Chain
+public import TopologyByExample.Forcing.LaverHitting.Model
+import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.Examples.BucketDGCH
+import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer028
-import TopologyByExample.Forcing.Sacks.Tree
-import TopologyByExample.Forcing.Constructible.Axioms
-import TopologyByExample.Forcing.Examples.CichonInternal
-import TopologyByExample.Forcing.Examples.CichonCohen
+import TopologyByExample.Forcing.PPoint.Chain
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # The splitting number in the Laver model

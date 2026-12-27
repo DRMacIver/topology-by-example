@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.Examples.MartinAxiom
 import TopologyByExample.Forcing.Layer010
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Sets of finite width in a tree order

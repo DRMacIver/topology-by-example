@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.DiamondModels.MillerSplit
-public import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

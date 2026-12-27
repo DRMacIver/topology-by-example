@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.InternalForms.TrivialAutomorphisms
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BranchingTower.RandomReal
 import TopologyByExample.Forcing.JointProfiles.Iterations
-import TopologyByExample.Forcing.LaverAlternation.Souslin
+import TopologyByExample.Forcing.Laver.Souslin
 import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.AutomorphismModels.Silver.LaverEscape

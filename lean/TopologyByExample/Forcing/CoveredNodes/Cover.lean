@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Layer020
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionPromise.Fusion
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import Mathlib.Order.Filter.Ultrafilter.Basic
 

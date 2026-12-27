@@ -6,13 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Decide
-public import TopologyByExample.Forcing.PartitionQSet.System
 public import TopologyByExample.Forcing.OneSidedCoding.Extend
+public import TopologyByExample.Forcing.PartitionQSet.System
 import TopologyByExample.Forcing.PPoint.LimitReflect
-import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.PartitionTight.Sets
+import TopologyByExample.Forcing.PartitionTight.Uniform
+import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Tables for the one-sided coding

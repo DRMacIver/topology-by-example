@@ -6,11 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Miller.Fusion
-public import TopologyByExample.Forcing.Miller.Antichain
+public import TopologyByExample.Forcing.Miller.Graft
 public import TopologyByExample.Forcing.Miller.Spec
+import TopologyByExample.Forcing.Iteration.SequenceIterands
 
 /-!
-# Axiom A and properness of Miller forcing
+# Properness and the chain condition of the Miller iteration
+
+Miller forcing satisfies Axiom A, so the countable support iteration is proper. Its conditions are
+sets of finite sequences, so over a model of the continuum hypothesis the iteration of length `ω₂`
+has the `ℵ₂`-chain condition.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -57,5 +62,18 @@ theorem millerIterSpec_allProper : CSIterAllProper N (millerIterSpec N) := by
 /-- The countable-support Miller iteration is proper. -/
 theorem millerIterPoset_isProper : IsProperIn N.carrier (millerIterPoset N) :=
   csIter_isProper _ (millerIterSpec_allProper N)
+
+/-- The iterands of the Miller iteration satisfy the isomorphism condition. -/
+theorem millerIterSpec_isoFixed (N : CTM.{u}) : CSIterStageIsoFixed N (millerIterSpec N) := by
+  apply csIterStageIsoFixed_of_finSeqs
+  intro γ hγ K hK T ht
+  rw [millerIterStageQ_eval N hγ hK] at ht
+  exact (mem_millerP.mp ht).2.1
+
+/-- Under CH the countable-support Miller iteration has the ℵ₂-chain condition. -/
+theorem millerIterPoset_hasAleph2CC (N : CTM.{u}) (hCH : CHIn N.carrier) :
+    HasAleph2CC N.carrier (millerIterPoset N) :=
+  (hasKappaCC_aleph2In_iff _).mp
+    (csIter_hasAleph2CC_of_ch _ hCH (millerIterSpec_allProper N) (millerIterSpec_isoFixed N))
 
 end TopologyByExample.Forcing

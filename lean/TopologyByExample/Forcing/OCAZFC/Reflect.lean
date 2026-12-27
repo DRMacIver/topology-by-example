@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OCAZFC.Bound
-import TopologyByExample.Forcing.Miller.ReflectBound
-import TopologyByExample.Forcing.Layer030
 import TopologyByExample.Forcing.Examples.OCAModel
+import TopologyByExample.Forcing.Internal.BoundedClosure
+import TopologyByExample.Forcing.Layer030
 
 /-!
 # Reflection of the failure of homogeneity to a closed stage

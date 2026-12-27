@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.FanGuessing.GuessTable
 public import TopologyByExample.Forcing.FanGuessing.Late
-import TopologyByExample.Forcing.Miller.ReflectClosure
-import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.FanGuessing.SlowWidth
 import TopologyByExample.Forcing.DiamondModels.MillerSplit
 import TopologyByExample.Forcing.FanGuessing.Internal
+import TopologyByExample.Forcing.FanGuessing.SlowWidth
+import TopologyByExample.Forcing.Internal.BoundedClosure
+import TopologyByExample.Forcing.Precaliber.Toolkit
 
 /-!
 # A ground model guess which is correct

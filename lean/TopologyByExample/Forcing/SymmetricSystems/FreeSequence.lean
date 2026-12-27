@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.SymmetricSystems.Levels
 public import TopologyByExample.Forcing.SymmetricSystems.FarData
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # The forcing with symmetric systems adds a free sequence

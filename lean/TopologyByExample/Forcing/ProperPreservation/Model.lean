@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.TreeIteration.Laver
-import TopologyByExample.Forcing.TreeIteration.Miller
+import TopologyByExample.Forcing.Laver.TreeFusion
+import TopologyByExample.Forcing.Miller.TreeFusion
 import TopologyByExample.Forcing.ProperPreservation.Category
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.PartitionForcing.Iterate
@@ -40,17 +40,17 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- Laver forcing has the Laver property. -/
 theorem hasLaverProperty_laver : HasLaverProperty (laverPoset V) :=
-  let _ := laverTreeIteration.{u}
+  let _ := laverTreeFusion.{u}
   hasLaverProperty_poset
 
 /-- Miller forcing has the Laver property. -/
 theorem hasLaverProperty_miller : HasLaverProperty (millerPoset V) :=
-  let _ := millerTreeIteration.{u}
+  let _ := millerTreeFusion.{u}
   hasLaverProperty_poset
 
 /-- Mathias forcing has the Laver property. -/
 theorem hasLaverProperty_mathias : HasLaverProperty (mathiasPoset V) :=
-  let _ := mathiasTreeIteration.{u}
+  let _ := mathiasTreeFusion.{u}
   hasLaverProperty_poset
 
 /-- A poset with one condition is totally proper. -/

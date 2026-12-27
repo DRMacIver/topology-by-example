@@ -17,7 +17,7 @@ import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.Miller.Uniformity
+import TopologyByExample.Forcing.Sequence.Binary
 import TopologyByExample.Forcing.ProperPreservation.Category
 
 /-!
@@ -38,7 +38,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CreatureModel
 
-open TransitiveModel PartitionForcing ProperPreservation CreatureQSet MillerUniformity
+open TransitiveModel PartitionForcing ProperPreservation CreatureQSet BinarySequence
 
 /-- The sequence `s` describes the value `a` at the place `j`: in the part of `s` with number `j`,
 the first value different from zero occurs at `a`. -/

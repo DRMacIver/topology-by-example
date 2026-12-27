@@ -7,12 +7,12 @@ module
 
 public import TopologyByExample.Forcing.QSetColumns.Shadow
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.MeasuredModel.EarlyNames
+import TopologyByExample.Forcing.Proper.CountableWitnesses
+import TopologyByExample.Forcing.ProperIteration.ReflectReals
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.Miller.ReflectCodes
-import TopologyByExample.Forcing.Proper.CountableWitnesses
-import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Shadows at limit stages of countable cofinality

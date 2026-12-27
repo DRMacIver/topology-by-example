@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # The data of a relation of being far

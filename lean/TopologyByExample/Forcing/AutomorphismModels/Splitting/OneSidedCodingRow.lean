@@ -15,7 +15,6 @@ import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.Constructible.DiamondStat
 import TopologyByExample.Forcing.JointProfiles.QSets
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
 import TopologyByExample.Forcing.SouslinFree.Countable.Meagre
 import TopologyByExample.Forcing.FSRandom.Bounding

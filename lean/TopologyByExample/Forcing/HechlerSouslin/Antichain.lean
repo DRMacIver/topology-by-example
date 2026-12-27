@@ -10,7 +10,6 @@ import TopologyByExample.Forcing.CoherentTree.Branches
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # The auxiliary order of a Souslin tree has no uncountable antichain

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.AlphaModels.HittingIn
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.LaverAlternation.Souslin
+import TopologyByExample.Forcing.Laver.Souslin
 import TopologyByExample.Forcing.AlphaModels.MeasuredAlternation
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.PowerCollapse.Sequences

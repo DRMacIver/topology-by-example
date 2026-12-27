@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Maximum
 public import TopologyByExample.OpenProblems.Resolved.T5RadialModel.Choices
-public import TopologyByExample.Forcing.Miller.Uniform
+public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!

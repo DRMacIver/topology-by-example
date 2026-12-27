@@ -7,7 +7,6 @@ module
 
 
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Ideal
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Adding a positive point to a tall coordinate

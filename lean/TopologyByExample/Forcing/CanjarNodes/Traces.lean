@@ -11,7 +11,6 @@ public import TopologyByExample.Forcing.PnRows.SetNames
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Layer029
 import TopologyByExample.Forcing.SouslinExtension.Basic
 

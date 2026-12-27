@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Stage
 public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
-import TopologyByExample.Forcing.CanjarIteration.Definable
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.CanjarIteration.Book
+import TopologyByExample.Forcing.CanjarIteration.Definable
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # A stage that keeps a family unbounded with labels

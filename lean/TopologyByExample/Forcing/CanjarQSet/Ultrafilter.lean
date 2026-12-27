@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.CanjarQSet.Promise
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 
 /-!

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Bridge.MillerPrinciples
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
+public import TopologyByExample.Forcing.ProperIteration.ReflectReals
 public import TopologyByExample.Forcing.ProperPreservation.Model
-public import TopologyByExample.Forcing.Miller.ReflectRows
 import TopologyByExample.Forcing.MillerModels.SlalomApproximation
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperPreservation.Iterate

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.EfimovTree.Reduce
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

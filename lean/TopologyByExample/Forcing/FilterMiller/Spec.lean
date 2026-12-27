@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Poset
-public import TopologyByExample.Forcing.Miller.Stage
-public import TopologyByExample.Forcing.Miller.ChainCondition
+public import TopologyByExample.Forcing.Iteration.SequenceIterands
+public import TopologyByExample.Forcing.Miller.Proper
+public import TopologyByExample.Forcing.Miller.Spec
 import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!

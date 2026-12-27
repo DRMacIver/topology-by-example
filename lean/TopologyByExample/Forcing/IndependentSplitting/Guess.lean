@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.IndependentSplitting.NewData
 public import TopologyByExample.Forcing.IndependentSplitting.Limits
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
 /-!

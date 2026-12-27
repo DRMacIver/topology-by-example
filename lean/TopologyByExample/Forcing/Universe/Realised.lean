@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.LargePower.Models
 import TopologyByExample.Forcing.Laver.Splitting
+import TopologyByExample.Forcing.Miller.Category
 import TopologyByExample.Forcing.Miller.Uniformity
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.RandomExtension.Model

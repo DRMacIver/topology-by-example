@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.ProperTreeAxiom.Names
 import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 import TopologyByExample.Forcing.SymmetricSystems.FarLevels
 import TopologyByExample.Forcing.SymmetricSystems.FreeSequence
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # The forcing with finite chains adds a free sequence

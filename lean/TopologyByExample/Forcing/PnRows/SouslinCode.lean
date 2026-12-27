@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.PnRows.SouslinOrder
 public import TopologyByExample.Forcing.Layer009
 import TopologyByExample.Forcing.CoherentTree.Skeleton
 import TopologyByExample.Forcing.OstaszewskiTrees.Reflect
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Poset
 

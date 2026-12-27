@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.PPoint.Recursion
+public import TopologyByExample.Forcing.Souslin.Levels
 import Mathlib.Data.Finset.Max
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.PPoint.Recursion
 
 /-!
 # Unbounded subsets of `ω₁` in a transitive model

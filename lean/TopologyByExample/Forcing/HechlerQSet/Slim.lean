@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.HechlerSouslin.Colour
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.QSetIteration.Model
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base

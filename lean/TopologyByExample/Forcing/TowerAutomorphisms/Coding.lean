@@ -15,7 +15,6 @@ import TopologyByExample.Forcing.Internal.Club
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # A coding of the conditions of tower forcings

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.ReflectClosure
+public import TopologyByExample.Forcing.Internal.BoundedClosure
 public import TopologyByExample.Forcing.Layer009
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

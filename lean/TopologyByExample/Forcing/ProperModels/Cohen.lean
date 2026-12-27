@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.CanjarIteration.Definable
-public import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # Cohen forcing as an iterand

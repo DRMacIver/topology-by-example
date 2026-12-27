@@ -5,24 +5,28 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.IterationReaping
-public import TopologyByExample.Forcing.Miller.Grouping
-public import TopologyByExample.Forcing.Miller.IterSuccessor
-public import TopologyByExample.Forcing.Miller.Approximation
 public import TopologyByExample.Forcing.Miller.Cardinals
 public import TopologyByExample.Forcing.Miller.CardinalsReaping
 public import TopologyByExample.Forcing.Miller.Category
-public import TopologyByExample.Forcing.Constructible.Axioms
+public import TopologyByExample.Forcing.Miller.Reaping
+import TopologyByExample.Forcing.Constructible.Axioms
+import TopologyByExample.Forcing.MillerModels.GroupingIterands
+import TopologyByExample.Forcing.MillerModels.IterationApproximation
+import TopologyByExample.Forcing.MillerModels.IterationGrouping
+import TopologyByExample.Forcing.ProperIteration.Iterands
+import TopologyByExample.Forcing.ProperPreservation.Model
 
 /-!
-# Joint realization of the three principles in a Miller iteration
+# The three Miller principles in the Miller model
 
-The one-step generics needed for grouping are obtained by splitting the
-iteration at successor stages. For approximation, schedule a successful
-extension at each finite node. Reaping uses preservation of a P-point
-along the same iteration.
+Consider the countable support iteration of Miller forcing of length `ω₂` over a model of CH. Miller
+forcing has the Laver property and adds a predicting real, so the last model satisfies the
+approximation principle. It adds a real which groups the families of the ground model, so the last
+model satisfies the grouping principle. The iteration preserves a P-point, which gives the
+reaping principle.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -31,13 +35,21 @@ universe u
 
 namespace TopologyByExample.Forcing
 
+open ProperIteration ProperPreservation
+
+/-- The Miller iteration over CH satisfies the approximation principle. -/
+theorem millerApproximationIn_miller (M : CTM.{u}) (hCH : CHIn M.carrier)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (millerIterPoset M) G) :
+    MillerApproximationIn (M.extend _ hG).carrier :=
+  AllPic.millerApproximationIn (S := millerIterSpec M) allPic_miller
+    supplies_miller_hasLaverProperty.stage hCH supplies_miller_addsPredictor.atLimits hG
+
 /-- The Miller iteration over CH satisfies the grouping principle. -/
 theorem millerGroupingIn_miller (M : CTM.{u}) (hCH : CHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (millerIterPoset M) G) :
-    MillerGroupingIn (M.extend _ hG).carrier := by
-  refine millerIter_grouping M hCH hG fun α hα ↦ ?_
-  obtain ⟨H, hH, hs, -⟩ := millerIter_stage M hG hα
-  exact ⟨H, hH, hs⟩
+    MillerGroupingIn (M.extend _ hG).carrier :=
+  AllPic.millerGroupingIn (S := millerIterSpec M) allPic_miller hCH
+    (supplies_miller.mono fun N _ h ↦ h ▸ addsGrouping_miller N).atLimits hG
 
 /-- All three principles hold in the same Miller extension of any ground
 model of CH. -/

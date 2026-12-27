@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.CoherentTree.Truth
 public import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.Layer012
-import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.CoherentTree.Antichains
 import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.Sacks.Luzin
+import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.Layer012
+import TopologyByExample.Forcing.Layer026
 
 /-!
 # One node on every level of a Souslin tree

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Capture.Steps.Branch.Marks
 public import TopologyByExample.Forcing.Capture.Frame.Events.Indexed
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # High levels meet countably many dense requirements

@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Stage
 import TopologyByExample.Forcing.QSetIteration.NoNew
 import TopologyByExample.Forcing.QSetIteration.Step
+import TopologyByExample.Forcing.Souslin.Levels
 import TopologyByExample.Forcing.SouslinFree.Preserve
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Iterands with countable traces

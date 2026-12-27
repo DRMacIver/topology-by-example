@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.SequenceIterands
 public import TopologyByExample.Forcing.Mathias.Pieces
-public import TopologyByExample.Forcing.Miller.Stage
-public import TopologyByExample.Forcing.Miller.ChainCondition
-public import TopologyByExample.Forcing.TreeIteration.Basic
+public import TopologyByExample.Forcing.Miller.Proper
+public import TopologyByExample.Forcing.Miller.Spec
+public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
 import TopologyByExample.Forcing.Examples.LaverModel
 
 /-!
@@ -359,12 +360,9 @@ theorem mathiasIter_stage_hasAleph2CC (hCH : CHIn M.carrier)
     HasAleph2CC M.carrier (csIterPoset M (mathiasIterSpec M) hγ) :=
   csIter_stage_hasAleph2CC _ (mathiasIterPoset_hasAleph2CC M hCH) hγ
 
-/-- The fusion orders of the iteration of Mathias forcing. -/
-@[instance_reducible] def mathiasTreeIteration : TreeIteration.{u} where
-  spec := mathiasIterSpec
-  proper := mathiasIterSpec_allProper
+/-- Mathias forcing with its fusion orders. -/
+@[instance_reducible] def mathiasTreeFusion : TreeFusion.{u} where
   poset := mathiasPoset
-  eval := fun N {_} hξ {_} hG ↦ mathiasIterStageQ_eval N hξ hG
   leAt N _ := LeAt N
   le h := h.le
   refl h := LeAt.refl h

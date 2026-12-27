@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Constructible.DiamondStat
-public import TopologyByExample.Forcing.Miller.ReflectClosure
+public import TopologyByExample.Forcing.Internal.BoundedClosure
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.Layer030

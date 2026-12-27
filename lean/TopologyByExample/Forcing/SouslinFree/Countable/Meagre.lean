@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Proper.CountableWitnesses
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.PPoint.LimitMaster
 import TopologyByExample.Forcing.Iteration.CountableSupport
 

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TreePoset.Properness
 public import TopologyByExample.Forcing.ProperIteration.Souslin
+import TopologyByExample.Forcing.SouslinExtension.Basic
 
 /-!
 # The generic extension

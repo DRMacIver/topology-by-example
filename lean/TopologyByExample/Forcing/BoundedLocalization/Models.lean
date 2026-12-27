@@ -12,8 +12,7 @@ import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.ProperIteration.CH
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperPreservation.OneStep
-import TopologyByExample.Forcing.TreeIteration.Laver
-import TopologyByExample.Forcing.TreeIteration.Miller
+import TopologyByExample.Forcing.Sacks.ThinTrees
 
 /-!
 # Bounded localisation in extensions with the Laver property
@@ -134,46 +133,36 @@ theorem AllLaver.boundedLocalizationIn (hS : AllLaver S) (hAll : AllPic S) (hCH 
 /-- Sacks forcing has the Laver property. -/
 theorem hasLaverProperty_sacks {V : Set ZFSet.{u}} [TransitiveModel V] :
     HasLaverProperty (sacksPoset V) :=
-  let _ := sacksTreeIteration.{u}
-  hasLaverProperty_poset
+  hasLaverProperty_of_finitelyDecisive finitelyDecisive_sacksPoset
 
 /-- The Sacks iterand has the Laver property. -/
 theorem supplies_sacks_hasLaverProperty :
     Supplies (sacksIterSpec M) fun _ Q ↦ HasLaverProperty Q :=
   supplies_sacks.mono fun _ _ h ↦ h ▸ hasLaverProperty_sacks
 
-/-- Bounded localisation holds in the extension by the iteration of a tree forcing. -/
-private theorem boundedLocalizationIn_tree (I : TreeIteration.{u})
-    (hI : ∀ (N : Set ZFSet.{u}) [TransitiveModel N], IsPicIn N (I.poset N)) (hCH : CHIn M.carrier)
-    (hG : IsGeneric (csIterPoset M (I.spec M) (ZFSet.mem_insert _ _)) G) :
-    BoundedLocalizationIn (M.extend _ hG).carrier := by
-  refine AllLaver.boundedLocalizationIn (fun γ hγ K hK ↦ ?_) (fun γ hγ K hK ↦ ?_) hCH hG
-  · have : TransitiveModel (M.extend _ hK).carrier := (M.extend _ hK).model
-    have he := I.eval M hγ hK
-    exact he ▸ hasLaverProperty_poset
-  · have : TransitiveModel (M.extend _ hK).carrier := (M.extend _ hK).model
-    have he := I.eval M hγ hK
-    exact he ▸ hI _
-
 /-- Bounded localisation by `ℵ₁` slaloms holds in the Laver model. -/
 theorem boundedLocalizationIn_laver (hCH : CHIn M.carrier)
     (hG : IsGeneric (laverIterPoset M) G) : BoundedLocalizationIn (M.extend _ hG).carrier :=
-  boundedLocalizationIn_tree laverTreeIteration (fun _ _ ↦ isPicIn_laver) hCH hG
+  AllLaver.boundedLocalizationIn (S := laverIterSpec M) supplies_laver_hasLaverProperty.stage
+    allPic_laver hCH hG
 
 /-- Bounded localisation by `ℵ₁` slaloms holds in the Mathias model. -/
 theorem boundedLocalizationIn_mathias (hCH : CHIn M.carrier)
     (hG : IsGeneric (mathiasIterPoset M) G) : BoundedLocalizationIn (M.extend _ hG).carrier :=
-  boundedLocalizationIn_tree mathiasTreeIteration (fun _ _ ↦ isPicIn_mathias) hCH hG
+  AllLaver.boundedLocalizationIn (S := mathiasIterSpec M) supplies_mathias_hasLaverProperty.stage
+    allPic_mathias hCH hG
 
 /-- Bounded localisation by `ℵ₁` slaloms holds in the Miller model. -/
 theorem boundedLocalizationIn_miller (hCH : CHIn M.carrier)
     (hG : IsGeneric (millerIterPoset M) G) : BoundedLocalizationIn (M.extend _ hG).carrier :=
-  boundedLocalizationIn_tree millerTreeIteration (fun _ _ ↦ isPicIn_miller) hCH hG
+  AllLaver.boundedLocalizationIn (S := millerIterSpec M) supplies_miller_hasLaverProperty.stage
+    allPic_miller hCH hG
 
 /-- Bounded localisation by `ℵ₁` slaloms holds in the Sacks model. -/
 theorem boundedLocalizationIn_sacks (hCH : CHIn M.carrier)
     (hG : IsGeneric (sacksIterPoset M) G) : BoundedLocalizationIn (M.extend _ hG).carrier :=
-  boundedLocalizationIn_tree sacksTreeIteration (fun _ _ ↦ isPicIn_sacks) hCH hG
+  AllLaver.boundedLocalizationIn (S := sacksIterSpec M) supplies_sacks_hasLaverProperty.stage
+    allPic_sacks hCH hG
 
 /-- Alternating a poset with the Laver property, such as Laver, Mathias, Miller or Sacks forcing,
 with the tree poset gives bounded localisation by `ℵ₁` slaloms. -/

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.Recursion
-public import TopologyByExample.Forcing.Sacks.Tree
+public import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Definability of composite terms

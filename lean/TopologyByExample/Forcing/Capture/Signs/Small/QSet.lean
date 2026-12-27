@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 
 /-!

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.HereditaryRows.ListedBook
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.TreeIteration.FusionAssembly
+import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
 # Listed iterations whose stages have a given property
@@ -30,7 +30,6 @@ universe u
 namespace TopologyByExample.Forcing.Book
 
 open TransitiveModel
-open TreeIterFusion (restrict_twice)
 
 variable {M : CTM.{u}}
 
@@ -117,7 +116,7 @@ theorem pair_mem_succ_iff (B : Book M) {α p q : ZFSet.{u}}
   have hr {β} (hβ : β ∈ α) (hβq : β ∈ dom q) :
       restrict (restrict p α) β = restrict p β ∧ apply (restrict p α) β = apply p β ∧
         apply (restrict q α) β = apply q β :=
-    ⟨restrict_twice (B.subset_of_mem hi' hβ), apply_restrict hpf (hd hβq) hβ,
+    ⟨restrict_restrict_of_subset (B.subset_of_mem hi' hβ), apply_restrict hpf (hd hβq) hβ,
       apply_restrict hqf hβq hβ⟩
   constructor
   · intro h

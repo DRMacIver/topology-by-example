@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Poset
+public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.OstaszewskiFull.Meets
-import TopologyByExample.Forcing.Miller.Antichain
+import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.Miller.Fusion
 import TopologyByExample.Forcing.Miller.Graft
-import TopologyByExample.Forcing.Miller.Keep
-import TopologyByExample.Forcing.Miller.Narrow
-import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

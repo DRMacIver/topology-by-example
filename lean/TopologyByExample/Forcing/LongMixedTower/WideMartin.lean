@@ -14,7 +14,6 @@ import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Forcing.LongMixedTower.WideSplitting

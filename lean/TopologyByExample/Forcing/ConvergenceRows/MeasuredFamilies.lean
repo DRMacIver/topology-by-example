@@ -10,11 +10,9 @@ public import TopologyByExample.Forcing.RandomSouslin.Points
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Examples.PFAImpliesOCA
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 
 /-!
 # Families of closed sets in a measured extension

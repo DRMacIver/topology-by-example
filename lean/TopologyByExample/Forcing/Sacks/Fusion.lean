@@ -5,22 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Sacks.Tree
+public import TopologyByExample.Forcing.Sacks.Splitting
 public import TopologyByExample.Forcing.Proper.Basic
 
 /-!
-# Sacks Fusion, Finite-Piece Thinning, Axiom A, and Properness
+# Fusion of Sacks trees, Axiom A and properness
 
-This module establishes the fusion and combinatorial properties of single-step Sacks forcing
-`sacksPoset M`:
-
-- `sacks_fusion`: the intersection of an internal fusion sequence `T_{n+1} ≤_n T_n` is a Sacks
-  tree satisfying `SacksLeAt M n T T_n` for all `n ∈ ω`.
-- `sacks_keep_pieces`: gluing `2^(n - 1)` subtrees `V w ≤ sacksSubtree T (sacksBranch T (n - 1) w)`
-  yields `S` with `SacksLeAt M (zfNat n) S T` such that every `R ≤ S` has an extension `R' ≤ V w`
-  for some `w`.
-- `sacks_axiomA_compat`, `sacks_narrow_antichain` (with `sacksWidth n = 2 ^ (n - 1)`).
-- `sacksPoset_isAxiomA` and `sacksPoset_isProper`.
+* `sacks_fusion`: let `T n` be a sequence of Sacks trees in the model such that each member keeps
+  the first `n` splitting levels of the one before. Then the intersection is a Sacks tree which
+  keeps the first `n` splitting levels of `T n`, for all `n`.
+* `sacks_keep_pieces`: replace the parts of `T` above its `2 ^ (n - 1)` branches of level `n - 1` by
+  smaller Sacks trees `V w`. The union `S` keeps the first `n` splitting levels of `T`, and each
+  `R ≤ S` has an extension below some `V w`.
+* `sacks_axiomA_compat`: `T` can be refined, keeping its first splitting levels, so that only
+  countably many members of an antichain stay compatible with it.
+* `sacksPoset_isAxiomA`, `sacksPoset_isProper`: Sacks forcing satisfies Axiom A, so it is proper.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
@@ -35,7 +34,7 @@ open TransitiveModel
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! ## Section 1: Sacks Fusion -/
+/-! ### The intersection of a fusion sequence -/
 
 omit [TransitiveModel M] in
 /-- No node `t ∈ T` of domain `d = zfNat k` has `k + 1` strict splitting predecessors in `T`. -/
@@ -239,10 +238,7 @@ theorem sacks_fusion {s : ZFSet.{u}} (hs : s ∈ M)
   exact ⟨sacksPoset_le_iff.mpr ⟨hIsTree, hTree k, fun x hx => (hMemT x).mp hx k⟩,
     fun x hxk hNo => hKeep k x hxk hNo⟩
 
-/-! ## Section 2: Finite-Piece Gluing, Narrowing, Axiom A, and Properness -/
-
-/-- The number of branches at Sacks fusion level `n`: `2 ^ (n - 1)`. -/
-def sacksWidth (n : ℕ) : ℕ := 2 ^ (n - 1)
+/-! ### Gluing finitely many pieces, Axiom A and properness -/
 
 /-- Finite union of a family of sets indexed by `Fin k → Bool`. -/
 def sacksUnion : (k : ℕ) → ((Fin k → Bool) → ZFSet.{u}) → ZFSet.{u}
@@ -439,62 +435,6 @@ theorem sacks_axiomA_compat {T A : ZFSet.{u}} (hT : IsSacksTree M T) {n : ZFSet.
     by_contra hne
     exact ha.2 a haA (Classical.choose hEx) ha'A hne hComp
   exact isCountableIn_of_subset hC_mem (sacksUnion_mem hBM) hSub (sacksUnion_isCountableIn hBM hBC)
-
-/-- Narrowing a predense antichain to finitely many colours (at most `sacksWidth n = 2^(n-1)`)
-and finitely many compatible elements in `M`, while preserving Sacks fusion level `n`. -/
-theorem sacks_narrow_antichain {T A : ZFSet.{u}} (hT : IsSacksTree M T) (n : ℕ)
-    (hA : A ∈ M) (ha : (sacksPoset M).IsAntichain A)
-    (hd : IsPredenseBelow (sacksPoset M) A T)
-    {ι : Type*} (D : ι → ZFSet.{u}) (_hD : ∀ i, D i ∈ M)
-    (_hs : ∀ i, D i ⊆ A) (hcov : ∀ a ∈ A, ∃ i, a ∈ D i) :
-    ∃ S, SacksLeAt M (zfNat.{u} n) S T ∧
-      ∃ C ∈ M, IsCountableIn M C ∧ ∃ f : Fin (sacksWidth n) → ι,
-        ∀ a ∈ A, (sacksPoset M).Compat S a → a ∈ C ∧ ∃ j, a ∈ D (f j) := by
-  let k := n - 1
-  have hPick : ∀ w : Fin k → Bool,
-      ∃ a ∈ A, ∃ i : ι, a ∈ D i ∧ ∃ V, (sacksPoset M).Le V (sacksSubtree T (sacksBranch T k w)) ∧
-        (sacksPoset M).Le V a := by
-    intro w
-    obtain ⟨a, haA, V, _, hVT, hVa⟩ := hd _ (sacksSubtree_le hT (sacksBranch_mem hT k w))
-    obtain ⟨i, hi⟩ := hcov a haA
-    exact ⟨a, haA, i, hi, V, hVT, hVa⟩
-  choose aFun haA iFun hiFun V hVT hVa using hPick
-  obtain ⟨hLeAt, hPieces⟩ := sacks_keep_pieces hT n V hVT
-  let S := sacksUnion k V
-  have hSP : S ∈ (sacksPoset M).P := mem_sacksP.mpr (sacksPoset_le_iff.mp hLeAt.le).1
-  have hCardEq : Fintype.card (Fin k → Bool) = sacksWidth n := by
-    simp [sacksWidth, k]
-  let e' : Fin (sacksWidth n) ≃ (Fin k → Bool) :=
-    (finCongr hCardEq.symm).trans (Fintype.equivFin (Fin k → Bool)).symm
-  let C := ZFSet.sep (fun a => (sacksPoset M).Compat S a) A
-  have hC_mem : C ∈ M := sep_mem_of_definable
-    ((((sacksPoset M).delta0_compat 0 1).toDefinable.spec
-      (trans (sacksPoset M).P_mem hSP)).of_iff fun _ _ => by
-      simp only [envCons_zero, envCons_succ]) hA
-  have hInRange : ∀ a ∈ C, ∃ w : Fin k → Bool, a = aFun w := by
-    intro a haC
-    obtain ⟨haMem, R, _, hRS, hRa⟩ := ZFSet.mem_sep.mp haC
-    obtain ⟨w, R', hR'R, hR'V⟩ := hPieces R hRS
-    have hR'P : R' ∈ (sacksPoset M).P := mem_sacksP.mpr (sacksPoset_le_iff.mp hR'R).1
-    refine ⟨w, ?_⟩
-    by_contra hne
-    exact ha.2 a haMem (aFun w) (haA w) hne
-      ⟨R', hR'P, (sacksPoset M).le_trans hR'R hRa, (sacksPoset M).le_trans hR'V (hVa w)⟩
-  let B : (Fin k → Bool) → ZFSet.{u} := fun w => {aFun w}
-  have hBM : ∀ w, B w ∈ M := fun w => singleton_mem (trans hA (haA w))
-  have hBC : ∀ w, IsCountableIn M (B w) := fun w => isCountableIn_singleton (trans hA (haA w))
-  have hC_ctbl : IsCountableIn M C :=
-    isCountableIn_of_subset hC_mem (sacksUnion_mem hBM) (fun a haC => by
-      obtain ⟨w, rfl⟩ := hInRange a haC
-      exact mem_sacksUnion_iff.mpr ⟨w, ZFSet.mem_singleton.mpr rfl⟩)
-      (sacksUnion_isCountableIn hBM hBC)
-  refine ⟨S, hLeAt, C, hC_mem, hC_ctbl, fun j => iFun (e' j), fun a haMem hComp => ?_⟩
-  have haC : a ∈ C := ZFSet.mem_sep.mpr ⟨haMem, hComp⟩
-  obtain ⟨w, rfl⟩ := hInRange a haC
-  refine ⟨haC, e'.symm w, ?_⟩
-  dsimp only
-  rw [Equiv.apply_symm_apply]
-  exact hiFun w
 
 /-- The set of pairs `(R, T)` satisfying `SacksLeAt M n R T`. -/
 def sacksLeAtSet (M : Set ZFSet.{u}) [TransitiveModel M] (n : ZFSet.{u}) : ZFSet.{u} :=

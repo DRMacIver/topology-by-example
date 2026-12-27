@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.LaverModel
+public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.Mathias.Model
+public import TopologyByExample.Forcing.Miller.Category
 public import TopologyByExample.Forcing.Miller.Uniformity
 public import TopologyByExample.Forcing.ShortIteration.Model
-public import TopologyByExample.Forcing.JointProfiles.Profiles
 import TopologyByExample.Forcing.Bridge.BorelIn
 import TopologyByExample.Forcing.Examples.CichonCohen
 import TopologyByExample.Forcing.Iteration.Continuum

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Late
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Countable posets keep systems with hits

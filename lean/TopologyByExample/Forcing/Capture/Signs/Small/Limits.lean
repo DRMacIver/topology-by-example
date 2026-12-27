@@ -12,7 +12,6 @@ import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperPreservation.Decided
-import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # Eventual membership in a sequence of relatively closed unions

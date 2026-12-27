@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.ProperModels.Assembly
 import TopologyByExample.Forcing.ProperModels.Cohen
 import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.ProperModels.TreeReals
-import TopologyByExample.Forcing.TightnessModels.MathiasSouslin
+import TopologyByExample.Forcing.Mathias.Souslin
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasEscape

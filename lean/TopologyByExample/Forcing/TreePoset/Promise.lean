@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Souslin.Levels
+public import TopologyByExample.Forcing.Souslin.Submodel
 public import TopologyByExample.Forcing.TreePoset.Nodes
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 
 /-!

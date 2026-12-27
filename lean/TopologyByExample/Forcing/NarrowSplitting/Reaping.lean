@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Tall.Narrow
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # Preserving simultaneous splitting through a Souslin tree

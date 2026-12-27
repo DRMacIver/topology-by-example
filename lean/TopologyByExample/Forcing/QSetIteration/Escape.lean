@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Reals escaping nowhere dense sets with parameters

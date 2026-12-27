@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Laver.AgreementNodeGeneric
-public import TopologyByExample.Forcing.Laver.AgreementSlalomTree
+public import TopologyByExample.Forcing.Laver.AgreementSlalom
 public import TopologyByExample.Forcing.RandomBorel.HitNode
-import TopologyByExample.Forcing.Laver.AgreementSlalomTruth
 import TopologyByExample.Forcing.Proper.LaverPureFusion
 
 /-!

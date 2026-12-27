@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 import TopologyByExample.Forcing.LongMixedTower.WidePad
-import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import TopologyByExample.Forcing.LindelofCones.Syntax
 

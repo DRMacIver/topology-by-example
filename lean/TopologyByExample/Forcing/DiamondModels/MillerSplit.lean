@@ -5,15 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.DiamondModels.Iteration
 public import TopologyByExample.Forcing.DiamondModels.Swap
 public import TopologyByExample.Forcing.JointProfiles.Iterations
-public import TopologyByExample.Forcing.DiamondModels.Iteration
 import TopologyByExample.Forcing.ConvergenceModels.IterationModels
 import TopologyByExample.Forcing.CreatureQSet.Primitive
-import TopologyByExample.Forcing.Miller.Stem
+import TopologyByExample.Forcing.DiamondModels.Category
+import TopologyByExample.Forcing.Miller.Tree
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import TopologyByExample.Forcing.DiamondModels.Category
 
 /-!
 # The splitting diamond in the Miller model

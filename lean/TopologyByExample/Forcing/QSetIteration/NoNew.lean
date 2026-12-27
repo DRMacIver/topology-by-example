@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.QSetIteration.Step
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.SouslinExtension.Basic
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Stages without new subsets of a countable set

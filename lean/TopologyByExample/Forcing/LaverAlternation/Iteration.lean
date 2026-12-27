@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.CreatureModel.Iteration
 import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.LaverAlternation.Souslin
+import TopologyByExample.Forcing.Laver.Souslin
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperModels.TreeReals

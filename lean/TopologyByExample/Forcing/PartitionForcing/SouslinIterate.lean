@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Souslin
+public import TopologyByExample.Forcing.Souslin.Levels
 import TopologyByExample.Forcing.PPoint.LimitDense
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+import TopologyByExample.Forcing.Souslin.Submodel
 
 /-!
 # Iterations of finitely decisive posets preserve Souslin trees
@@ -46,7 +47,7 @@ theorem exists_nodeList (M : CTM.{u}) {T : ZFSet.{u}} (hT : T ∈ M.carrier)
   obtain ⟨C, hC, hcl⟩ := code_sections (V := M.carrier) (domains := [aleph1In M.carrier]) hT
     (by simp [h1M]) (R := fun ν ↦ dom (ν 0) = ν 1) (by zfdef)
   refine ⟨C, hC, fun θ N hm hN ↦ ?_⟩
-  obtain ⟨-, -, hδ, -, e, he, hef, hes⟩ := treeIter_souslin_level_enum M hT hTS hm
+  obtain ⟨-, -, hδ, -, e, he, hef, hes⟩ := exists_enumeration_souslin_level M hT hTS hm
   have hei (i : ℕ) := ZFSet.mem_sep.mp (apply_mem_codomain hef (zfNat_mem_omega i))
   refine ⟨_, e, he, hδ, ⟨fun z hz ↦ ?_, hef.2⟩, fun x hx hδx ↦ ?_, fun γ hγN hγ i ↦ ?_⟩
   · obtain ⟨n, hn, x, hx, rfl⟩ := ZFSet.mem_prod.mp (hef.1 hz)

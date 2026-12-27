@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Iteration.Listing
-import TopologyByExample.Forcing.Miller.ChainCondition
+import TopologyByExample.Forcing.Miller.Proper
+import TopologyByExample.Forcing.Iteration.SequenceIterands
 
 /-!
 # Sets hereditarily of size at most `ℵ₁`

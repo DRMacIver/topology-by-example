@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
-public import TopologyByExample.Forcing.Miller.Uniform
+public import TopologyByExample.Forcing.Iteration.UniformForces
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

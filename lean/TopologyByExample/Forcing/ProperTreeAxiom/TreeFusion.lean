@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 public import TopologyByExample.Forcing.FarRelationRows.Components
 import TopologyByExample.Forcing.Internal.DependentChoice
 import TopologyByExample.Forcing.Internal.Selector

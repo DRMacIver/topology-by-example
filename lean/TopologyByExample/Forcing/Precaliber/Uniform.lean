@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Precaliber.Complex
 public import TopologyByExample.Forcing.Precaliber.Core
-import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Width
 

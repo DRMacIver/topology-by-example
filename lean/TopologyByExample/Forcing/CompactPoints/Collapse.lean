@@ -13,7 +13,6 @@ import TopologyByExample.Forcing.Layer008
 import TopologyByExample.Forcing.Layer018
 import TopologyByExample.Forcing.Layer028
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.Sacks.Luzin
 import TopologyByExample.Forcing.SequentialModels.FreeTransfer
 import TopologyByExample.Forcing.PowerCollapse.Structure
 import TopologyByExample.Forcing.PowerCollapse.Sequences

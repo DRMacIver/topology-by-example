@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Decide
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # The coding forcing preserves Souslin trees

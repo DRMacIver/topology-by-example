@@ -7,7 +7,6 @@ module
 
 
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Safe
-public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Thinning to a common restriction

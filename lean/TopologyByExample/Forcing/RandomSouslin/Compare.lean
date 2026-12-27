@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Examples.RandomModel
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Constructible.Condensation
+import TopologyByExample.Forcing.Internal.HTheta
 
 /-!
 # Comparison of the measures of random conditions in the model

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Extend
+public import TopologyByExample.Forcing.Examples.BucketDGCH
 public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Internal.DependentChoice
 

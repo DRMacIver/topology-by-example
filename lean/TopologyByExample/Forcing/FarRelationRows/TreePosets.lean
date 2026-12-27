@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Poset
-public import TopologyByExample.Forcing.Sacks.Tree
 public import TopologyByExample.Forcing.FarRelationRows.RowsOfCopies
+public import TopologyByExample.Forcing.Miller.Tree
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.PFADefs
-import TopologyByExample.Forcing.Miller.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 

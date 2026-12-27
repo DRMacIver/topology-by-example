@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Iteration.Succ
 public import TopologyByExample.Forcing.Examples.LaverModel
-import TopologyByExample.Forcing.Miller.ChainCondition
+import TopologyByExample.Forcing.Miller.Proper
+import TopologyByExample.Forcing.Iteration.SequenceIterands
 
 /-!
 # Powers of cardinals after a countable-support iteration over GCH

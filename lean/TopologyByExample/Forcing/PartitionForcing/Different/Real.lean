@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Poset
 public import TopologyByExample.Forcing.ProperModels.Reals
-import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
 
 /-!

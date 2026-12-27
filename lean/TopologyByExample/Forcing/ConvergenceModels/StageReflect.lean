@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.ProperIteration.Stages
+public import TopologyByExample.Forcing.Internal.BoundedClosure
 public import TopologyByExample.Forcing.ProperIteration.CH
-public import TopologyByExample.Forcing.Miller.ReflectCodes
-public import TopologyByExample.Forcing.Miller.ReflectClosure
+public import TopologyByExample.Forcing.ProperIteration.ReflectReals
+public import TopologyByExample.Forcing.ProperIteration.Stages
 
 /-!
 # Families of reals at the stages of a countable support iteration

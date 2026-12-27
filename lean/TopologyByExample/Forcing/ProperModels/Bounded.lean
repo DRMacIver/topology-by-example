@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.ProperIteration.Alternate
-public import TopologyByExample.Forcing.Miller.Uniform
 public import TopologyByExample.Forcing.TreePoset.Stage
-import TopologyByExample.Forcing.Miller.Stage
-import TopologyByExample.Forcing.Boolean.Inclusion
-import TopologyByExample.Forcing.QSetIteration.Bookkeeping
-import TopologyByExample.Forcing.Examples.LaverModel
 import TopologyByExample.Forcing.Boolean.Equality
+import TopologyByExample.Forcing.Boolean.Inclusion
+import TopologyByExample.Forcing.Examples.LaverModel
+import TopologyByExample.Forcing.Miller.Spec
+import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 
 /-!
 # Iterands with hereditarily countable conditions

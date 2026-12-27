@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.SouslinFree.Preserve
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Posets with cluster points keep catching sequences

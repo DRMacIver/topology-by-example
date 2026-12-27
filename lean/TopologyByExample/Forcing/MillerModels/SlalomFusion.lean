@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Miller.Codes
 public import TopologyByExample.Forcing.Miller.Cone
-public import TopologyByExample.Forcing.Miller.CodeRelation
 public import TopologyByExample.Forcing.Miller.Fusion
-public import TopologyByExample.Forcing.Miller.Keep
 public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Internal.DependentChoice
 

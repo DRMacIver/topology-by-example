@@ -11,8 +11,8 @@ import TopologyByExample.Forcing.RandomGuess.MillerFan
 import TopologyByExample.Forcing.RandomGuess.MillerGame
 import TopologyByExample.Forcing.TestSystems.Names
 public import TopologyByExample.Forcing.TestSystems.Merge
-public import TopologyByExample.Forcing.Miller.Poset
 import TopologyByExample.Forcing.TestSystems.Limit
+public import TopologyByExample.Forcing.Miller.Tree
 
 /-!
 # Miller forcing has the one-step property

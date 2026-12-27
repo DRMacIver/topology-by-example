@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nice
 public import TopologyByExample.Forcing.PartitionForcing.Names
-public import TopologyByExample.Forcing.Miller.ChainCondition
+public import TopologyByExample.Forcing.Miller.Proper
+public import TopologyByExample.Forcing.Iteration.SequenceIterands
 import TopologyByExample.Forcing.Boolean.Inclusion
 import TopologyByExample.Forcing.Examples.LaverModel
 import TopologyByExample.Forcing.PartitionForcing.Spec

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.FilterLaver.CoidealProper
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Laver forcing relative to a family of coideals preserves Souslin trees

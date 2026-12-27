@@ -20,7 +20,6 @@ import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.SouslinFree.Model
 import TopologyByExample.Forcing.TightnessKept.Stems
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting

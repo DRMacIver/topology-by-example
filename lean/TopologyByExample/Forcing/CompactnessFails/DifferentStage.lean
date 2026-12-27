@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CanjarIteration.Bounding
-public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.CompactnessFails.WideCond
-import TopologyByExample.Forcing.Sacks.Tree
-import TopologyByExample.Forcing.FSRandom.Cichon
+public import TopologyByExample.Forcing.Examples.CichonInternal
 import TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
+import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Stages which add an eventually different relation

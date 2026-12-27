@@ -11,7 +11,6 @@ import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 
 /-!
 # Families of closed sets in mixed iterations

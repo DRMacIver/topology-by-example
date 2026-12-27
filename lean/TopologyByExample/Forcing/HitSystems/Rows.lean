@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.HitSystems.Steps
 import TopologyByExample.Forcing.JointProfiles.Localize
 import TopologyByExample.Forcing.JointProfiles.IterationPower
-import TopologyByExample.Forcing.LaverAlternation.Souslin
+import TopologyByExample.Forcing.Laver.Souslin
 import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.ProperPreservation.Model

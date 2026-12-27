@@ -8,7 +8,6 @@ module
 public import TopologyByExample.OpenProblems.Resolved.TightModel.Guards
 public import TopologyByExample.Forcing.PartitionForcing.Souslin
 import TopologyByExample.Forcing.CoherentTree.Branches
-import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
 
 /-!
 # Tree tasks and bounded dense markings

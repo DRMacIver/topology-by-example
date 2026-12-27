@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OneSidedCoding.Extend
+import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import Mathlib.Order.Filter.Finite
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # The extension step of the one-sided coding in a countable submodel

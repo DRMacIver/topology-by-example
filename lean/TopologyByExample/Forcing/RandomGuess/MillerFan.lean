@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Miller.Stem
-public import TopologyByExample.Forcing.Miller.Poset
+public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.RandomGuess.Switch
-import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.FilterMiller.Coding
-import TopologyByExample.Forcing.Miller.Definable
+import TopologyByExample.Forcing.PartitionTight.Closure
 
 /-!
 # Fans of interpreted Miller trees

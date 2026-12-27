@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Width
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+import TopologyByExample.Forcing.Souslin.Levels
 
 /-!
 # Partitions of Cantor space and perfect trees

@@ -12,7 +12,8 @@ import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PartitionForcing.Different.Nice
-import TopologyByExample.Forcing.Miller.ChainCondition
+import TopologyByExample.Forcing.Miller.Proper
+import TopologyByExample.Forcing.Iteration.SequenceIterands
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.Unpredictable.Twin
 

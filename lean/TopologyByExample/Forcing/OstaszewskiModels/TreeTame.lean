@@ -15,7 +15,6 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.RandomTreeIteration.Narrow
 import TopologyByExample.Forcing.SouslinFree.Catch
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 
 /-!
