@@ -46,6 +46,9 @@ def full (M : System) : Carrier :=
 
 variable (D : Carrier)
 
+/-- Each carrier has the same cardinality as the Cantor set. -/
+theorem cardinality : #D.Space = 𝔠 := D.size
+
 theorem embedding : IsClosedEmbedding (Subtype.val : D.Space → D.system.Space) :=
   D.closed.isClosedEmbedding_subtypeVal
 

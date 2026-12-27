@@ -2,8 +2,8 @@
 property: cardinality-c
 value: true
 status: lean
-lean: TopologyByExample.TwinPatches.Carrier.size
-lean_proof: 'TopologyByExample.TwinPatches.Carrier.size D'
+lean: TopologyByExample.TwinPatches.Carrier.cardinality
+lean_proof: 'TopologyByExample.TwinPatches.Carrier.cardinality D'
 ---
 The carrier is required to have cardinality $\mathfrak c$.
 For the full set this follows from $|2^{\mathbb N}\times\{0,1\}|=\mathfrak c$,
