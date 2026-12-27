@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1383
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Matveev.op1383
+points: 60
+notes: >-
+  In ZFC the extent can be exactly continuum. Put a discrete closed
+  boundary of size continuum over countably many compact cubes.
+  An increasing sequence of clopen pieces with locally dense union
+  controls each boundary neighbourhood. The space is normal and
+  discretely star-Lindelöf. Every closed discrete set meets each
+  compact level only finitely often, giving the matching upper bound.
