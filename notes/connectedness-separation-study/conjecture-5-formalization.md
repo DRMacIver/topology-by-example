@@ -224,7 +224,7 @@ until a result materially advances the main question.
 
 ### An unsplittable subgroup
 
-[`Conj5PolishCutSubgroup`](../../lean/TopologyByExample/Wip/Conj5PolishCutSubgroup.lean)
+[`Conj5PolishCutSubgroup`](../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5PolishCutSubgroup.lean)
 proves `Conj5PolishCutSubgroup.exists_nat_finFree_nonsplittable_subgroup`.
 There is a subgroup H of the Boolean group indexed by the natural numbers
 such that every nonzero member has infinite support, yet every two-coloring
@@ -285,8 +285,7 @@ nontrivial connected metric target, so the restriction is surjective and
 perfect. Compact inverse images of convergent sequences then show that
 the exceptional images are closed discrete. Clopen neighborhoods of the
 finite fibers, chosen to meet no other exceptional fiber, descend to a
-clopen basis downstairs, a contradiction. This proof was independently
-checked but is not Lean-formalized. It requires the actual quotient topology
+clopen basis downstairs, a contradiction. See the [metric quotient obstruction](../../lean/TopologyByExample/Theorems/ConnectedCuts/MetricQuotient.lean). It requires the actual quotient topology
 to be metrizable; it does not exclude an intermediate nonmetrizable quotient.
 
 Two subsequent direct results delimit this route further. The
@@ -305,8 +304,7 @@ a zero-dimensional Polish source with a nontrivial connected Hausdorff
 quotient, countably many two-point fibers, and a closed discrete matching.
 Its quotient is nonmetrizable. The constraints split into two independently
 sufficient families, so it does not supply the required unsplittability or
-a biconnected counterexample. These two follow-ups received independent
-mathematical review and are not Lean-formalized.
+a biconnected counterexample. Both follow-ups are now recorded in the [formal proof index](working-notes/formal-proof-index.md#connected-quotients-cut-algebras-and-closed-cores).
 
 Further tests in §§6–7 of the cut analysis exclude the explicit norm
 subgroup K for the usual port model when clopens separate distinct port
@@ -316,10 +314,9 @@ not exclude models with clopen-indistinguishable ports. In the other
 direction, a CH recursion now supplies an abstract Boolean cut algebra
 containing H, with no nonzero finite supports and only constant zero-cut
 functions. Its Stone space is separable compact and nonmetrizable. No
-Polish realization of that algebra has been obtained. These paper proofs
-also passed independent mathematical review.
+Polish realization of that algebra has been obtained. The obstruction and lift are formalised in the same group of modules.
 
-Sections 9–10 of the cut analysis give two further informal exclusions.
+Sections 9–10 of the cut analysis give two further formalised exclusions.
 No subgroup between H and the norm hull K has a separable Baire group
 topology with continuous coordinates: the finite norm kernels form a
 countable closed cover, but each has uncountable index. For zero-dimensional
@@ -398,7 +395,7 @@ imports, canonical content and study counts have not changed.
 ### Verification of the intersection dispersion theorem
 
 Completed 5 December 2026. The theorem
-[`TopologyByExample.exists_countable_dispersion_subset_inter_of_polish_biconnected`](../../lean/TopologyByExample/Wip/Conj5IntersectionDispersion.lean)
+[`TopologyByExample.exists_countable_dispersion_subset_inter_of_polish_biconnected`](../../lean/TopologyByExample/Theorems/ConnectedCuts/Conj5IntersectionDispersion.lean)
 formalizes §16 of the [impossibility note](conjecture-5-impossibility-route.md).
 For two connected Polish subspaces C₀,C₁ of a biconnected space X, it gives
 a countable D⊂C₀∩C₁ such that C₀∖D or C₁∖D is totally disconnected.
@@ -406,7 +403,7 @@ The ambient space need not be Polish or satisfy any additional separation
 axiom. The subspaces need not be closed, nondegenerate, or without
 dispersion points.
 
-Four new modules remain isolated under `Wip/`:
+The four modules now reside under `Theorems/ConnectedCuts/`:
 
 * `Conj5IntersectionDispersionRobust` proves the least-closure extraction
   and its exact connectedness conclusion after all prescribed countable
@@ -436,8 +433,9 @@ transitive import closure and `lean/lakefile.toml`,
 This is an isolated-Wip verification: library-root imports, canonical
 content, generated assertions and study counts remain unchanged. A clean
 canonical build and full Python suite were not rerun for this checkpoint.
-The other separable reductions remain informal, and the separable
-conjecture is still unresolved.
+Subsequent work on the separable reductions is recorded in the
+[formal proof index](working-notes/formal-proof-index.md#connected-quotients-cut-algebras-and-closed-cores). The separable conjecture remains unresolved.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The formalisation update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

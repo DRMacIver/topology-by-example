@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Wip.Conj5Restoration
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5Restoration
 
 /-!
 # Passing from linked subcandidates to arbitrary connected sets

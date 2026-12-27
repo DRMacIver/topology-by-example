@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Wip.Conj5CompactSeparatorReduction
 public import TopologyByExample.Wip.Conj5ClosedCoreMap
-public import TopologyByExample.Wip.Conj5IntersectionDispersion
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5IntersectionDispersion
 public import TopologyByExample.Wip.Conj5P1Boundary
 public import TopologyByExample.Wip.Conj5PerfectCore
-public import TopologyByExample.Wip.Conj5PolishCutSubgroup
-public import TopologyByExample.Wip.Conj5Restoration
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5PolishCutSubgroup
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5Restoration
 public import TopologyByExample.Wip.Conj5StructureSequential
 public import TopologyByExample.Wip.Conj5UniformConnectedScale
 

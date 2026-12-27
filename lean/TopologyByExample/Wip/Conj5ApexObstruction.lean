@@ -6,8 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Wip.Conj5SeparatorPacking
-public import TopologyByExample.Wip.Conj5ClosedCoreObstruction
-public import TopologyByExample.Wip.Conj5IntersectionDispersion
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5ClosedCoreObstruction
+public import TopologyByExample.Theorems.ConnectedCuts.Conj5IntersectionDispersion
 public import Mathlib.SetTheory.Ordinal.Arithmetic
 public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.Topology.UrysohnsLemma
