@@ -5,6 +5,12 @@ works for any Fσ P-ideal containing all finite sets. We can use the
 two prescribed open sides of the infinite removal proof to avoid
 any choice of uncountably many cuts.
 
+Let X be second countable and completely normal, and let A be a positive
+subset of X. If X \ D is connected for every small D ⊆ A, then some
+countable positive B ⊆ A leaves X \ B connected. Only connectedness is
+asserted. The versions in the linked note that retain a biconnected space
+without a dispersion point are not proved here for general ideals.
+
 A positive set has a finite witness at every level. For an Fσ ideal
 write the codes of small sets in the binary cube as a countable union
 of closed sets. A positive set has no superset coded by a point of
