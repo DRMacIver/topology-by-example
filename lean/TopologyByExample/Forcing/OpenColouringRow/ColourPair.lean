@@ -28,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.KeptPair
 
-open TransitiveModel CoherentTree CccPrecaliber
+open TransitiveModel CoherentTree CccPrecaliber HechlerSouslin
 
 /-- Any `ℵ₁` dense subsets of the poset are met by a filter of the model. -/
 @[expose] def HasFilters (N : Set ZFSet.{u}) [TransitiveModel N] (Q : ForcingPoset N) : Prop :=

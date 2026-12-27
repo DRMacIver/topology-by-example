@@ -31,7 +31,7 @@ universe u
 
 namespace TopologyByExample.Forcing.KeptPair
 
-open TransitiveModel CoherentTree CccPrecaliber FilterMiller CohenReal CohenTree
+open TransitiveModel CoherentTree CccPrecaliber HechlerSouslin FilterMiller CohenReal CohenTree
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {e : ZFSet.{u} → ZFSet.{u} → ℕ}
 

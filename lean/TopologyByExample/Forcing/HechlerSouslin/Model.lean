@@ -9,11 +9,9 @@ public import TopologyByExample.Forcing.HechlerIteration.Ground
 public import TopologyByExample.Forcing.HechlerSouslin.Book
 public import TopologyByExample.Forcing.HechlerSouslin.Trees
 public import TopologyByExample.Forcing.Universe.Properties
-import TopologyByExample.Forcing.FSRandom.Cichon
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerSouslin.Preserve
 import TopologyByExample.Forcing.HechlerSouslin.Stages
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
@@ -48,56 +46,11 @@ theorem not_bounding_and_not_meagreCovering (M : CTM.{u}) {book A : ZFSet.{u}}
       (ZFSet.mem_insert _ _)) G) :
     ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
-  have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  obtain ⟨E, hEM, hE, hE'⟩ : ∃ E ∈ M.carrier, Often (· ∈ E) ∧ Often (· ∉ E) := by
-    obtain ⟨ξ, hξ, h⟩ := hs _ hw fun m hm ↦
-      ⟨_, ZFSet.omega_succ hm, ZFSet.mem_insert _ _, ZFSet.omega_succ hm⟩
-    have hη := succ_mem_aleph1 hξ
-    obtain ⟨h1, h2⟩ := h _ hη (ZFSet.mem_insert _ _)
-    exact ⟨_, sec_mem hA hw (TransitiveModel.trans aleph1In_mem hη),
-      h1.mono fun j hj h ↦ ZFSet.mem_sep.mpr ⟨hj, h.1⟩,
-      h2.mono fun j hj h h' ↦ h.1 (ZFSet.mem_sep.mp h').2⟩
-  have hwi {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hc : IsCountableIn M.carrier B) :
-      HasInjectionIn M.carrier B (aleph1In M.carrier) :=
-    hasInjectionIn_trans hB hw aleph1In_mem hc (hasInjectionIn_of_subset hw omega_subset_aleph1In)
-  -- a Hechler stage after the one which contains a given family
-  have hlate (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) :
-      ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier),
-        (M.extend _ (FilteredBook.isGeneric_stage M hb hbf hβ hG)).carrier ⊆
-          (M.extend _ (FilteredBook.isGeneric_stage M hb hbf hα hG)).carrier ∧
-        AlwaysCopy M hb hbf (apply book α) hα := by
-    obtain ⟨α, hα, hβα, hc⟩ := hcof β hβ
-    have hs := (isOrdinal_aleph2In.mem hα).isTransitive _ hβα
-    refine ⟨α, hα, fsIter_extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hα)
-      (ZFSet.mem_insert_of_mem _ hβ) hs (FilteredBook.isGeneric_stage M hb hbf hβ hG)
-        (FilteredBook.isGeneric_stage M hb hbf hα hG) (Set.ext fun p ↦ ⟨fun h ↦ ⟨h.1.1, h.2⟩,
-        fun h ↦ ⟨⟨h.1, ?_⟩, h.2⟩⟩), hc⟩
-    exact fsDomain_mono (trans aleph2In_mem hβ) (trans aleph2In_mem hα) hs h.2
-  constructor
-  · rintro ⟨F, hF, hFi, hFs, hFu⟩
-    have hww := prod_mem hw hw
-    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf hww (hwi hww
-      (hasInjectionIn_card_prod_self hw (isCardinalIn_alephNatIn 0) fun _ h ↦ h)) hG hF
-      (fun f hf ↦ (mem_powersetIn (hsub hww)).mpr ⟨(mem_omegaFunsIn.mp (hFs hf)).1,
-        (mem_omegaFunsIn.mp (hFs hf)).2.1⟩) hFi
-    obtain ⟨α, hα, hβα, hc⟩ := hlate β hβ
-    obtain ⟨⟨h, hh, hd⟩, -⟩ := exists_reals M hb hbf hα
-      (hc.stageGood M hb hbf (apply_mem_codomain hbf hα)).1 hc hEM hE hE' hG
-        (FilteredBook.isGeneric_stage M hb hbf hα hG)
-    obtain ⟨f, hf, hn⟩ := hFu h hh
-    exact hn (hd f (mem_omegaFunsIn.mpr ⟨hβα (hFβ f hf), (mem_omegaFunsIn.mp (hFs hf)).2⟩))
-  · rintro ⟨F, hF, hFi, hFn, hFc⟩
-    obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf rndBinSeqs_mem
-      (hwi rndBinSeqs_mem isCountableIn_rndBinSeqs) hG hF
-      (fun T hT ↦ (mem_powersetIn rndBinSeqs_mem).mpr ⟨TransitiveModel.trans hF hT,
-        (hFn T hT).1⟩) hFi
-    obtain ⟨α, hα, hβα, hc⟩ := hlate β hβ
-    obtain ⟨-, c, hcr, hd⟩ := exists_reals M hb hbf hα
-      (hc.stageGood M hb hbf (apply_mem_codomain hbf hα)).1 hc hEM hE hE' hG
-        (FilteredBook.isGeneric_stage M hb hbf hα hG)
-    obtain ⟨T, hT, hcT⟩ := hFc c hcr
-    exact hd T (hβα (hFβ T hT)) (hFn T hT) hcT
+  obtain ⟨E, hEM, hE, hE'⟩ := hs.exists_often hA
+  refine not_bounding_and_not_meagreCovering_of_reals M hb hbf hG fun β hβ ↦ ?_
+  obtain ⟨α, hα, hβα, hc⟩ := hcof β hβ
+  exact ⟨α, hα, (isOrdinal_aleph2In.mem hα).isTransitive _ hβα, exists_reals M hb hbf hα
+    (hc.stageGood M hb hbf (apply_mem_codomain hbf hα)).1 hc hEM hE hE' hG⟩
 
 /-- There is a model of `𝔠 = 2^ℵ₁ = ℵ₂` with a coherent Souslin tree `S`, in which `𝔰 = ℵ₁`,
 neither `𝔟` nor `cov(ℳ)` is `ℵ₁`, and Martin's axiom at `ℵ₁` holds for the posets with countable
