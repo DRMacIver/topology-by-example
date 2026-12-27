@@ -29,7 +29,7 @@ $d^{-1}(U)$ retracts to
 [simply connected projective space](../families/complex-projective-spaces/values/simple.md)
 by [the side projection](blow-up-side.md). Since $d$ is a
 [homeomorphism over $V$](blow-up-down.md), the intersections
-agree. Applying [the open attachment theorem](simply-connected-open-attachment.md)
+agree. Applying [the open attachment theorem](van-kampen-open-attachment.md)
 to both covers gives isomorphisms induced by
 $V\hookrightarrow M$ and $d^{-1}(V)\hookrightarrow B$.
 Blow-down commutes with these inclusions, so it induces an

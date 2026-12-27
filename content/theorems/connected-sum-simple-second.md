@@ -28,7 +28,7 @@ therefore simply connected.
 
 In $X$ the punctured summand and the open cell give a cover
 with the same overlap. In both covers the second open set is
-simply connected. By the [attachment theorem](simply-connected-open-attachment.md)
+simply connected. By the [attachment theorem](van-kampen-open-attachment.md)
 the inclusion of the first induces an isomorphism on fundamental
 groups. Projection identifies the two first open sets by a
 homeomorphism, giving the result there. Since $C$ is path
