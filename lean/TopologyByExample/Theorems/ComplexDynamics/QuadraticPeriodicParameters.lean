@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticParabolic
 public import TopologyByExample.Theorems.FrontierParameters
+import TopologyByExample.Theorems.ComplexDynamics.QuadraticGraph
 import MLC.FiniteOrbit
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
@@ -98,13 +99,6 @@ theorem isGδ_setOf_quadraticPeriodic_mem_juliaSet (hp : 0 < p)
   refine isGδ_setOf_forall_mem_frontier (K := fun x ↦ filledJuliaSet (c x))
     (isCompact_quadraticPeriodicGraph hp hc hm) (fun y ↦ ?_)
     (fun _ _ h ↦ mem_filledJuliaSet_of_periodic hp h.1)
-  have hcl : IsClosed {u : ℂ × ℂ | quadraticPotential u.1 u.2 = 0} :=
-    isClosed_eq continuous_quadraticPotential continuous_const
-  have he : {x | y ∈ filledJuliaSet (c x)} =
-      (fun x ↦ (c x, y)) ⁻¹' {u : ℂ × ℂ | quadraticPotential u.1 u.2 = 0} :=
-    Set.ext fun _ ↦ mem_filledJuliaSet_iff_potential_eq_zero
-  rw [he]
-  exact hcl.preimage (hc.prodMk continuous_const)
-
+  exact (isClosed_setOf_mem_filledJuliaSet y).preimage hc
 
 end TopologyByExample
