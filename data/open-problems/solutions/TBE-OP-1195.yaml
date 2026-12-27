@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1195
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.HoustonAndNadlerContinua.tymchatynSeparableMetricHlcDimAtMostOne
+points: 60
+notes: >-
+  The corrected statement includes connectedness, allows the singleton and requires no
+  compactness. The proof establishes countable separation and a dimension criterion
+  for a closed neighbourhood basis. Levin's 1999 survey, Theorem 4, was checked for the
+  nondegenerate case of the Levin–Tymchatyn result.

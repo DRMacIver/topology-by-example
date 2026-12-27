@@ -37097,7 +37097,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 202, p. 395",
       "axioms_or_forcing_note": "ZFC open problem; known for compacta (hereditarily locally connected continua are 1-dimensional curves) and implied by Houston Problem 205.",
-      "status_notes": "Open in ZFC. Lean statement corrected on 2026-12-09: added ConnectedSpace X, matching the literature's convention (without connectedness, totally disconnected 2-dimensional separable metrizable spaces vacuously satisfied IsHereditarilyLocallyConnected). Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Levin and E. D. Tymchatyn, On the dimension of almost n-dimensional spaces, Proc. Amer. Math. Soc. 127 (1999), no. 9, 2793-2795, DOI 10.1090/S0002-9939-99-04846-7 (corollary answering Duda's question); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved in ZFC. The 2026-12-09 correction includes connectedness, without which hereditary local connectedness on connected subspaces is automatic for totally disconnected spaces. The formal proof gives the bound of Levin and Tymchatyn, Proc. Amer. Math. Soc. 127 (1999), 2793–2795, DOI 10.1090/S0002-9939-99-04846-7, including direct proofs of countable separation and the dimension criterion. The nondegenerate statement was checked in M. Levin, Almost n-dimensional spaces, Theorem 4. The singleton also satisfies the bound.",
       "rank": 1195,
       "id": "TBE-OP-1195"
     },
