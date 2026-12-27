@@ -9,7 +9,8 @@ The space is [normal](normal.md) but [not perfectly normal](perfectly-normal.md)
 is completely normal, then $2^{\aleph_1} \le \mathfrak{c}$, by the result that
 [complete normality forces $2^{\aleph_1} \le \mathfrak{c}$](results/complete-normality-bound.md).
 So it is not completely normal whenever $\mathfrak{c} < 2^{\aleph_1}$, in particular
-under the [continuum hypothesis](../../axioms/ch.md). It is completely normal if the
+under the [continuum hypothesis](../../axioms/ch.md). It also
+[fails under the Open Colouring Axiom](../../theorems/oca-franklin-rajagopalan-initial-not-completely-normal.md). It is completely normal if the
 Franklin–Rajagopalan space is, since
 [subspaces of completely normal spaces are completely normal](../../theorems/subspace-completely-normal.md).
 

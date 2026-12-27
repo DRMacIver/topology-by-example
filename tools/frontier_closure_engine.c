@@ -1093,26 +1093,28 @@ static void *verify_bin_worker(void *arg) {
             uint32_t b_i = idxs[ib];
             uint32_t cm1 = state_cm(&base_states[b_i]);
             uint32_t pid = ops[op_i].prog_ids[cm0 * n_masks + cm1];
+            /* Reserve both slots before taking any pointers. A miss in either
+               slot could otherwise invalidate a hit in the other on realloc. */
+            if (n_cache + 2 > cap) {
+                cap *= 2;
+                CacheEntry *grown = realloc(cache, cap * sizeof(CacheEntry));
+                if (!grown) { perror("growing verification cache"); exit(1); }
+                cache = grown;
+            }
             const ArgCache *pa1 = NULL, *pa2 = NULL;
             for (uint32_t c = 0; c < n_cache; c++) {
                 if (cache[c].pid == pid && cache[c].slot == 1 && cache[c].idx == a_i) pa1 = &cache[c].ac;
                 if (cache[c].pid == pid && cache[c].slot == 2 && cache[c].idx == b_i) pa2 = &cache[c].ac;
             }
             if (!pa1) {
-                if (n_cache == cap) { cap *= 2; cache = realloc(cache, cap * sizeof(CacheEntry)); }
                 cache[n_cache].pid = pid; cache[n_cache].slot = 1; cache[n_cache].idx = a_i;
                 build_arg_cache(&progs[pid], 1, &base_states[a_i], &cache[n_cache].ac);
                 pa1 = &cache[n_cache].ac;
                 n_cache++;
             }
             if (!pa2) {
-                if (n_cache == cap) { cap *= 2; cache = realloc(cache, cap * sizeof(CacheEntry)); }
                 cache[n_cache].pid = pid; cache[n_cache].slot = 2; cache[n_cache].idx = b_i;
                 build_arg_cache(&progs[pid], 2, &base_states[b_i], &cache[n_cache].ac);
-                pa1 = NULL;
-                for (uint32_t c = 0; c < n_cache; c++) {
-                    if (cache[c].pid == pid && cache[c].slot == 1 && cache[c].idx == a_i) { pa1 = &cache[c].ac; break; }
-                }
                 pa2 = &cache[n_cache].ac;
                 n_cache++;
             }

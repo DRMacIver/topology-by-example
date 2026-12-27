@@ -20,7 +20,7 @@ neither value is refuted. Five were excluded by the owner:
   with no large cardinals is acceptable if ever needed);
 * `p-space`, `locally-orderable` and `countable-endomorphisms`, after a first attempt at each
   (notes in [`obstructions/excluded-properties.md`](obstructions/excluded-properties.md));
-* `uniquely-homogeneous` was attempted and is still open; it is now TBE-OP-11259 (below).
+* `uniquely-homogeneous` was attempted and is still open in ZFC; it is now TBE-OP-11259 (below).
 
 ## Results
 
@@ -80,6 +80,9 @@ Run over the open-problem catalogue, the query tools found the following.
   * TBE-OP-11259: is there a uniquely homogeneous Lipham space?
   * TBE-OP-11260: is there a biconnected Hausdorff Boolean topological group?
   * TBE-OP-11261: is there a countably compact Hausdorff Lipham space?
+
+  The first two now have positive answers under cov(ℳ) = 𝔠, in particular under CH; see
+  `notes/deferred-proofs/boolean-lipham.md`. Their ZFC questions remain open.
 
   Lemma KL from the countably compact notebook was already in the catalogue as the negation of
   TBE-OP-5173, which now points to TBE-OP-11261.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2072
+resolution: literature_resolution
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.PearlTopologyProceedings2.lewis140NadlerQuinnChainablePointAccessibleEmbedding
+points: 60
+notes: >-
+  Ammerlaan, Anušić and Hoehn, Advances in Mathematics 480 (2025),
+  110491, Theorem 1.1, arXiv:2407.09677. Each prescribed point of a
+  chainable continuum can be made accessible by an embedding in the
+  plane. The proof uses a discrete adaptation of the authors’ earlier
+  bridging lemma, arXiv:2311.14128, Lemma 4.1. The access arc is a
+  straight segment.

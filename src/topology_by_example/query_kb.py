@@ -36,6 +36,7 @@ from .content_lean import (
     _hand_written_index,
     kb_reference,
     one_module_listing,
+    required_axiom_name,
 )
 from .mathlib_crosswalk import CLASS_EXPR_RE
 from .query_relations import CONCRETE_RELATIONS, RELATIONAL_TRANSFERS
@@ -2572,8 +2573,11 @@ def compile_kb(
                             "lean_expr": inh_expr,
                         })
 
+        # Computations on a conditional space take its axioms as explicit hypotheses, in this order.
+        card_hyps = " ".join(map(required_axiom_name, space_requirements(content, sid)))
         sp_cards = [
-            {"left": a, "op": "<=" if op == "≤" else op, "right": b, "lean": decl,
+            {"left": a, "op": "<=" if op == "≤" else op, "right": b,
+             "lean": f"({decl} {card_hyps})" if card_hyps else decl,
              "lean_modules": _mods_for(decl)}
             for (a, op, b, decl) in cardinal_computations.get(sid, ())
         ]
