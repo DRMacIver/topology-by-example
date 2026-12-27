@@ -139,6 +139,25 @@ theorem extent_eq : extent Space = 2 ^ 𝔠 := by
   apply (extent_le_iff (aleph0_le_continuum.trans (cantor _).le)).mpr
   exact fun t _ _ ↦ (mk_set_le t).trans_eq cardinality
 
+/-- At a point of the remainder, a basic open set adds just that point to a trace on
+the dense core. The number of these choices bounds the weight. -/
+theorem weight_eq : weight Space = 2 ^ 𝔠 := by
+  refine le_antisymm ?_ (extent_eq.ge.trans ((extent_le_lindelofDegree _).trans
+    ((lindelofDegree_le_networkWeight _).trans (networkWeight_le_weight _))))
+  have hp : ℵ₀ ≤ (2 : Cardinal.{0}) ^ 𝔠 := aleph0_le_continuum.trans (cantor _).le
+  let f (p : Space × Set D) : Set Space := insert p.1 (val ⁻¹' (Subtype.val '' p.2))
+  let B := {V ∈ range f | IsOpen V}
+  refine (weight_le_iff hp).mpr ⟨B, ?_, ?_⟩
+  · refine isTopologicalBasis_of_isOpen_of_nhds (fun _ hv ↦ hv.2) ?_
+    intro x W hx ho
+    obtain ⟨U, hu, hxu, hsub⟩ := ho x hx
+    refine ⟨_, ⟨?_, isOpen_basic x hu hxu⟩, mem_insert _ _, insert_subset hx hsub⟩
+    refine ⟨(x, Subtype.val ⁻¹' U), ?_⟩
+    simp only [f, image_preimage_eq_inter_range, Subtype.range_val]
+  · have h : B ⊆ range f := fun _ hv ↦ hv.1
+    refine (mk_le_mk_of_subset h).trans (mk_range_le.trans ?_)
+    rw [mk_prod, mk_set, cardinality, mk_core, lift_id, mul_eq_self hp]
+
 /-- A closed discrete set of size at least continuum. -/
 theorem closedDiscrete :
     ∃ s : Set Space, IsClosed s ∧ IsDiscrete s ∧ 𝔠 ≤ #s := by

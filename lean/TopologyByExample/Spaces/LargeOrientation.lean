@@ -48,6 +48,15 @@ theorem extent_power : extent Space = 2 ^ 𝔠 := extent_eq.trans names
 /-- The weak extent is the power of the continuum. -/
 theorem weakExtent_power : weakExtent Space = 2 ^ 𝔠 := weakExtent_eq.trans names
 
+/-- The lower bound on weak extent already determines the density. -/
+theorem density_power : density Space = 2 ^ 𝔠 :=
+  le_antisymm ((density_le_weight _).trans weight_le_power)
+    (weakExtent_power.ge.trans (weakExtent_le_density _))
+
+/-- The upper bound from finite prescriptions is sharp. -/
+theorem weight_power : weight Space = 2 ^ 𝔠 :=
+  le_antisymm weight_le_power (density_power.ge.trans (density_le_weight _))
+
 /-- The closed pseudocharacter is the power of the continuum. -/
 theorem closedPseudocharacter_power : closedPseudocharacter Space = 2 ^ 𝔠 :=
   closedPseudocharacter_eq.trans names

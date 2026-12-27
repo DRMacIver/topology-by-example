@@ -37,6 +37,13 @@ theorem closed_discrete_selection [T1Space X]
   have hi := separated_isDiscrete ho hc hd
   exact ⟨D, countableExtent_iff.mp h D hh hi, hh, hi, he⟩
 
+/-- Countable extent suffices for the point-selection form of star-Lindelöfness. -/
+theorem StronglyStarLindelof.of_countableExtent [T1Space X]
+    (h : ∀ A : Set X, ¬ A.Countable → ∃ x, AccPt x (𝓟 A)) : StronglyStarLindelof X := by
+  intro 𝒰 ho hc
+  obtain ⟨D, hd, _, _, he⟩ := closed_discrete_selection h 𝒰 ho hc
+  exact ⟨D, hd, he⟩
+
 /-- A point selection can be forced to meet all the assigned open neighbourhoods. -/
 theorem PointStar.hit_discrete (h : PointStar b X) {D : Set X} (hc : IsClosed D)
     (hd : IsDiscrete D) {f : ι → X} (hi : Function.Injective f) (hf : ∀ i, f i ∈ D)

@@ -118,4 +118,9 @@ theorem HasSigmaLocallyCountableBase.secondCountable [h : WeaklyLindelofSpace X]
       (weakLindelofDegree_eq_aleph0_iff.mpr h))
     (aleph0_le_weight X))
 
+/-- A point-countable base transfers the continuum bound from density to weight. -/
+theorem HasPointCountableBase.weightAtMostContinuum (hb : HasPointCountableBase X)
+    (hd : density X ≤ 𝔠) : WeightAtMostContinuum X :=
+  weight_le_continuum_iff.mp ((weight_le_density_of_pointCountableBase hb).trans hd)
+
 end TopologyByExample

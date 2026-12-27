@@ -43,6 +43,11 @@ private theorem step_zero : Order.succ (width ℵ₀) = aleph 2 := by
 
 theorem first_size : #First = aleph 2 := (size _).trans step_zero
 
+/-- The power of the continuum is at least the successor of the first uncountable cardinal. -/
+theorem first_size_le_power : #First ≤ 2 ^ 𝔠 := by
+  rw [first_size, ← one_add_one_eq_two, ← succ_aleph, Order.succ_le_iff]
+  exact aleph_one_le_continuum.trans_lt (cantor _)
+
 theorem first_extent : extent First = ℵ₀ := (extent_eq _).trans bound_zero
 
 theorem first_cellularity : cellularity First = ℵ₁ := (cellularity_eq _).trans width_zero

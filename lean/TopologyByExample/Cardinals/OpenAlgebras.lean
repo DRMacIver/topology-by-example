@@ -84,6 +84,13 @@ theorem weight_le_regularOpenCount (X : Type u) [TopologicalSpace X] [h : Semire
   (weight_le_iff (aleph0_le_regularOpenCount X)).mpr
     ⟨_, (semiregularSpace_iff_isRegularOpen (X := X)).mp h, le_max_right _ _⟩
 
+/-- In a semiregular space, countably many regular open sets give a countable base. -/
+theorem secondCountable_of_countablyManyRegularOpenSets [SemiregularSpace X]
+    (h : CountablyManyRegularOpenSets X) : SecondCountableTopology X :=
+  weight_eq_aleph0_iff.mp (le_antisymm
+    ((weight_le_regularOpenCount X).trans_eq (regularOpenCount_eq_aleph0_iff.mpr h))
+    (aleph0_le_weight X))
+
 /-- A clopen base bounds weight in a zero-dimensional space. -/
 theorem weight_le_clopenCount (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
     weight X ≤ clopenCount X :=
