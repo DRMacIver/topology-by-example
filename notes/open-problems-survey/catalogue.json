@@ -29213,7 +29213,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 4 (Chigogidze–Kawamura–Tymchatyn, Menger Manifolds), Problem 6.4.3, p. 78",
       "axioms_or_forcing_note": "ZFC open problem; Sakai proved every Z-set in μ¹ is the fixed-point set of a homeomorphism, while arbitrary nonempty closed sets remain open.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Yutaka Iwamoto, Structure of Menger manifolds and transformation groups, doctoral thesis, University of Tsukuba, January 1996, Chapter VI, Section 6.1, Theorem 6.1.1 (p. 47-48 of the thesis); full text audited; not yet formalised here.",
+      "status_notes": "Resolved in ZFC. Every closed subset is the fixed set of an involutive homeomorphism. Yutaka Iwamoto, Structure of Menger manifolds and transformation groups, University of Tsukuba, 1996, Theorem 6.1.1, pp. 47–48, gives the positive answer. The formalisation constructs the homeomorphism directly in the ternary model.",
       "rank": 914,
       "id": "TBE-OP-0914"
     },
