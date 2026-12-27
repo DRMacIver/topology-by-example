@@ -1915,8 +1915,17 @@ def _projections(a: str, op: str, b: str, name: str):
             upper = ("TopologyByExample.towerNumber_le_continuum" if b == "tower"
                      else CHARACTERISTICS + "boundingNumber_le_continuum")
             yield a + "-at-most-c", True, f"{le}.trans {upper}"
-    if a == "size" and op == "=" and b == "powerOne":
-        yield "cardinality-aleph-one", False, f"ne_of_gt ((Cardinal.cantor _).trans_eq {name}.symm)"
+    if a == "size" and op == "=":
+        two = "Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)"
+        omega = f"({two}).trans {NS}aleph_two_lt_aleph_omega"
+        above_one = {
+            "aleph2": two,
+            "alephOmega": omega,
+            "alephOmegaSucc": f"({omega}).trans {NS}aleph_omega_lt_succ",
+            "powerOne": "Cardinal.cantor _",
+        }.get(b)
+        if above_one:
+            yield "cardinality-aleph-one", False, f"ne_of_gt (({above_one}).trans_eq {name}.symm)"
     if a == "size" and op == "=" and b == "doublePowerOne":
         monotone = "Cardinal.power_le_power_left two_ne_zero"
         bound = f"{monotone} ((Cardinal.two_power_aleph0).symm.trans_le ({monotone} Cardinal.aleph0_lt_aleph_one.le))"

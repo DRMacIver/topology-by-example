@@ -199,10 +199,28 @@ def test_first_singular_and_successor():
     assert p.order.compare("tightness", "c") == "?"
     assert p.order.compare("size", "c") == "?"
     assert p.order.binary("countable-tightness") is False
+    assert p.order.binary("cardinality-aleph-one") is False
     assert p.values["size"].exact == "alephOmegaSucc"
     assert p.values["tightness"].exact == "alephOmega"
     q = deduce(frozenset(), (("alephOmega", "<", "density", "X.large"),))
     assert q.order.compare("alephOmegaSucc", "density") == "≤"
+
+
+@pytest.mark.parametrize("size", ["aleph2", "alephOmega", "alephOmegaSucc", "powerOne"])
+def test_direct_size_above_aleph_one(tmp_path, size):
+    from topology_by_example.cardinals import direct_values
+    from topology_by_example.content import Property, Space
+
+    c = Content(tmp_path)
+    c.spaces["x"] = Space("x", "X", (), {}, None, (), (), {"type": "X"}, "", tmp_path)
+    pid = "cardinality-aleph-one"
+    c.properties[pid] = Property(pid, pid, (), {}, "Q", "", tmp_path)
+    (tmp_path / "cardinals.yaml").write_text(f"- [x, size, '=', {size}, X.size]")
+    direct_values(c)
+    v = c.spaces["x"].values[pid]
+    assert v.bool_value is False
+    assert v.lean == "X.size"
+    assert "X.size.symm" in v.lean_proof
 
 
 def test_powers_and_successors_under_ch():
