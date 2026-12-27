@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section CCCClubContainment
+section
 
 /-- `Orbits` of finite iterations of `h` starting at `β₀` lies in `M`. -/
 private theorem closedOrd_orbits_mem {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -302,9 +302,8 @@ theorem exists_closed_ordinal_above {M : Set ZFSet.{u}} [TransitiveModel M]
         rw [hSeqStep (k + 1), ← hSeqStep k]; exact hInc _ (hBSub (hSeqMemB (k + 1)))⟩
     exact ⟨apply seq (zfNat k), hbδ, hαb, hhbδ⟩
 
-/-- General CCC Club-Containment Lemma (`ccc_club_contains_ground_club`): for any CTM `M`, any ccc
-forcing poset `poset` in `M`, any `M`-generic filter `G`, and any club `C ⊆ ω₁^{M[G]}` in `M[G]`,
-there exists a ground-model club `C₀ ∈ M` with `C₀ ⊆ C`. -/
+/-- If `poset` is ccc in `M` and `C` is a club of `ω₁` in `M[G]`, then there is a club `C₀` of `ω₁`
+in `M` with `C₀ ⊆ C`. -/
 theorem ccc_club_contains_ground_club (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     (hccc : HasCCC M.carrier poset) {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
     {C : ZFSet.{u}} (hCMG : C ∈ (M.extend poset hG).carrier)
@@ -490,6 +489,6 @@ theorem ccc_club_contains_ground_club (M : CTM.{u}) (poset : ForcingPoset M.carr
     exact ⟨apply f α, (hfProp α hα1).1, (hfProp α hα1).2,
       hδCl α hαδ (apply F α) (mem_ran.mpr ⟨α, hpF⟩) hpF (apply f α) (hFCov α hα1)⟩
 
-end CCCClubContainment
+end
 
 end TopologyByExample.Forcing

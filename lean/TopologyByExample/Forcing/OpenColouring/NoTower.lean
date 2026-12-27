@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Part2InternalNSV
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -106,8 +106,8 @@ private theorem hasInjectionIn_oca_tripleAll_aleph1 :
         (hasInjectionIn_refl h1M))
       hP1)
 
-/-- The 4-valued Baire code of a triple `((ξ, η), μ)` with respect to an `ω₁`-tower `A`:
-`0` outside `W = A μ`, `1` on `W \ V`, `2` on `V \ U`, `3` on `U = A ξ ∩ A η ∩ A μ`. -/
+/-- The code in `ω^ω` of a triple `((ξ, η), μ)` with respect to an `ω₁`-tower `A`. Its value is `0`
+outside `A μ`, `1` on `A μ \ A η`, `2` on `(A η ∩ A μ) \ A ξ` and `3` on `A ξ ∩ A η ∩ A μ`. -/
 private def oca_tripleCode (A ξ η μ : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun pr => ∃ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, pr = ZFSet.pair n v ∧
       ((n ∉ apply A μ ∧ v = ∅) ∨
@@ -672,7 +672,8 @@ private theorem oca_tower_mem_omega {A α n : ZFSet.{u}} (hATower : IsIncOmega1T
   exact ((TransitiveModel.mem_powersetIn TransitiveModel.omega_mem).mp
     (ZFSet.pair_mem_prod.mp (hATower.1.1 hPr)).2).2 hn
 
-/-- Auxiliary witness predicate for `oca_nsv_half2_contradiction`. -/
+/-- `n ∈ A(μ)`, and there are `ξ < η < μ` such that the code of `((ξ, η), μ)` belongs to `C(k)` and
+`n ∈ A(η) \ A(ξ)`. -/
 private def oca_nsv_half2_hasWit (M : Set ZFSet.{u}) [TransitiveModel M]
     (A C k n μ : ZFSet.{u}) : Prop :=
   ∃ ξ ∈ aleph1In M, ∃ η ∈ aleph1In M, ξ ∈ η ∧ η ∈ μ ∧
@@ -840,7 +841,8 @@ private theorem oca_nsv_half2_bound {A C : ZFSet.{u}} (hAM : A ∈ M)
       k, hk, n, hn, μ₀, hμ₀1, rfl, hW₀, hMin⟩
   exact ⟨μ₀, hαStarBnd μ₀ (mem_ran.mpr ⟨_, hMemG⟩), hW₀⟩
 
-/-- Auxiliary predicate `K'(η)` for `oca_nsv_half2_contradiction`. -/
+/-- For all but finitely many `n ∈ A(η) \ A(αStar)` some `μ < αStar` satisfies
+`oca_nsv_half2_hasWit M A C k n μ`. -/
 private def oca_nsv_half2_inK' (M : Set ZFSet.{u}) [TransitiveModel M]
     (A C αStar η k : ZFSet.{u}) : Prop :=
   ∃ N ∈ ZFSet.omega.{u}, ∀ n ∈ ZFSet.omega.{u},
@@ -961,8 +963,8 @@ private theorem oca_nsv_half2_phi_mem {A C αStar : ZFSet.{u}} (hAM : A ∈ M)
   have hk'W : k' ∈ ZFSet.omega.{u} := isOrdinal_omega.isTransitive _ hkW hk'
   rw [hEq1 η hη1 k' hk'W, hEq2 k' hk'W]
 
-/-- NSV Half 2 (`OCASigmaK1HomIn` contradiction): the NSV coloring on `ran (oca_nsvCodeMap M A)`
-cannot be `σ`-`K₁`-homogeneous in `M`. -/
+/-- For an increasing `ω₁`-tower `A` in `M`, the set `ran (oca_nsvCodeMap M A)` is not
+`σ`-`K₁`-homogeneous for `oca_nsvBasis` in `M`. -/
 private theorem oca_nsv_half2_contradiction {A : ZFSet.{u}} (hAM : A ∈ M)
     (hATower : IsIncOmega1TowerIn M A)
     (hSig : OCASigmaK1HomIn M (ran (oca_nsvCodeMap M A)) oca_nsvBasis.{u}) : False := by
@@ -1254,8 +1256,8 @@ private theorem oca_nsv_half1_Txi_and_bndF_mem {A H ξ : ZFSet.{u}}
             exact ⟨hzf, i, hiK, v, (ZFSet.pair_mem_prod.mp (hfFunc.1 hzf)).2, rfl⟩,
           fun z hzf ⟨i, hiK, v, _, hEq⟩ => mem_restrict.mpr ⟨hzf, i, hiK, v, hEq⟩⟩
 
-/-- NSV Half 1 Helper: For an uncountable `K₀`-homogeneous subset `H ⊆ ran (oca_nsvCodeMap M A)`,
-the slice `{ t ∈ T_H | ξ(t) = ξ }` is countable for every fixed `ξ ∈ ω₁^M`. -/
+/-- Let `H ⊆ ran (oca_nsvCodeMap M A)` be `K₀`-homogeneous. For every `ξ ∈ ω₁^M`, the set of triples
+`((ξ, η), μ)` whose code belongs to `H` is countable. -/
 private theorem oca_nsv_half1_fix_countable {A H ξ : ZFSet.{u}}
     (hAM : A ∈ M) (hATower : IsIncOmega1TowerIn M A)
     (hHM : H ∈ M) (hHSub : H ⊆ ran (oca_nsvCodeMap M A))
@@ -1433,13 +1435,15 @@ private theorem oca_nsv_isTrip_iff (t a b c : ZFSet.{u}) :
    fun ht => ⟨{ZFSet.pair a b}, ht ▸ ZFSet.mem_pair.mpr (Or.inl rfl), ZFSet.pair a b,
      ZFSet.mem_singleton.mpr rfl, ht, rfl⟩⟩
 
-/-- Auxiliary lex order on triples `((ξ, η), μ)` for `oca_nsv_half1_contradiction`. -/
+/-- The lexicographic order on triples `((ξ, η), μ)`. -/
 private def oca_nsv_lexLt (t₁ t₂ : ZFSet.{u}) : Prop :=
   ∃ ξ₁ η₁ μ₁ ξ₂ η₂ μ₂,
     t₁ = ZFSet.pair (ZFSet.pair ξ₁ η₁) μ₁ ∧ t₂ = ZFSet.pair (ZFSet.pair ξ₂ η₂) μ₂ ∧
     (ξ₁ ∈ ξ₂ ∨ (ξ₁ = ξ₂ ∧ η₁ ∈ η₂) ∨ (ξ₁ = ξ₂ ∧ η₁ = η₂ ∧ μ₁ ∈ μ₂))
 
-/-- Auxiliary recursion step building an increasing `ω₁`-sequence in `T_H`. -/
+/-- One step of a recursion which builds an `ω₁`-sequence in `T_H`: the lexicographically least
+triple `((ξ, η), μ)` in `T_H` whose `ξ` is above the supremum of the last ordinals of the earlier
+triples. -/
 private noncomputable def oca_nsv_seqStep (M : Set ZFSet.{u}) [TransitiveModel M]
     (T_H α r : ZFSet.{u}) : ZFSet.{u} :=
   open Classical in
@@ -2764,7 +2768,9 @@ private theorem oca_nsv_half1_dense_family {QP seq : ZFSet.{u}}
   exact ⟨hD₀Mem, hD₁Mem, TransitiveModel.union_mem h𝒟₀M h𝒟₁M,
     hasInjectionIn_union_aleph1 h𝒟₀M h𝒟₁M h𝒟₀Inj h𝒟₁Inj⟩
 
-/-- Auxiliary predicate `HasK` for `oca_nsv_half1_contradiction`. -/
+/-- The triple `((ξ, η), μ)` with index `α` in `seq` is such that some condition `(F₀, F₁)` in `G`
+has `((ξ, η), k₀) ∈ F₀` with `k₀ ≤ K`, and some condition `(F₀, F₁)` in `G` has `((η, μ), k₁) ∈ F₁`
+with `k₁ ≤ K`. -/
 private def oca_nsv_half1_hasK (M : Set ZFSet.{u}) [TransitiveModel M]
     (seq G α K : ZFSet.{u}) : Prop :=
   ∃ ξ ∈ aleph1In M, ∃ η ∈ aleph1In M, ∃ μ ∈ aleph1In M,
@@ -2987,8 +2993,8 @@ private theorem oca_nsv_half1_phi_isFunc {A seq G QP : ZFSet.{u}}
     · exact (hMin' K hgt hHasK).elim
   subst hKEq; have htEq : t' = t := hSeqFn.2 α t' t hαt' hαPair; subst htEq; rw [hs'Eq]
 
-/-- NSV Half 1 (`K₀`-homogeneous contradiction): under `MA(ℵ₁)` and an NSV tower `A`, no
-uncountable `K₀`-homogeneous subset `H ⊆ ran (oca_nsvCodeMap M A)` can exist in `M`. -/
+/-- Assume `MA(ℵ₁)` in `M`, and let `A` be an increasing `ω₁`-tower in `M` all of whose posets for
+clubs are ccc. Then `ran (oca_nsvCodeMap M A)` has no uncountable `K₀`-homogeneous subset in `M`. -/
 private theorem oca_nsv_half1_contradiction {A H : ZFSet.{u}}
     (hMA : MartinAxiomAleph1In M) (hAM : A ∈ M) (hATower : IsIncOmega1TowerIn M A)
     (hACCC : ∀ C, (hCM : C ∈ M) → IsClubIn M C → HasCCC M (nsvPoset M A C hAM hCM))
@@ -3182,8 +3188,8 @@ private theorem oca_nsv_half1_contradiction {A H : ZFSet.{u}}
   · exact hKill hξα1 hηα1 hμα1 hξβ1 hηβ1 hμβ1 hαEq hβEq hHasα hHasβ hPrefEq hE
   · exact hKill hξβ1 hηβ1 hμβ1 hξα1 hηα1 hμα1 hβEq hαEq hHasβ hHasα hPrefEq.symm hE
 
-/-- Internal NSV Theorem 1.1 (Nyikos–Soukup–Veličković 1995): inside any `TransitiveModel M`,
-`OCA(ℵ₁)` and `MA(ℵ₁)` together refute the existence of an NSV tower (`¬ ExistsNSVTowerIn M`). -/
+/-- If `OCA(ℵ₁)` and `MA(ℵ₁)` hold in a transitive model `M`, then `M` has no NSV tower
+(Nyikos–Soukup–Veličković 1995, Theorem 1.1). -/
 theorem ocaAleph1In_and_maAleph1In_implies_not_existsNSVTowerIn
     (hOCA : OCAAleph1In M) (hMA : MartinAxiomAleph1In M) : ¬ ExistsNSVTowerIn M := by
   rintro ⟨A, hAM, hATower, hACCC⟩
@@ -3208,6 +3214,6 @@ theorem ocaAleph1In_and_maAleph1In_implies_not_existsNSVTowerIn
   · exact oca_nsv_half1_contradiction hMA hAM hATower hACCC hHM hHSub hHUnc hHHom
   · exact oca_nsv_half2_contradiction hAM hATower hSig
 
-end Part2InternalNSV
+end
 
 end TopologyByExample.Forcing

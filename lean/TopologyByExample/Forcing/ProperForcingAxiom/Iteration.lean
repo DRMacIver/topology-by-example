@@ -19,8 +19,9 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.Stages
 /-!
 # The iteration guided by a Laver function
 
-The countable support iteration of length `κ` which follows a function from `κ` to `V_κ`. It is
-proper and preserves `ω₁`.
+Let `κ` be an ordinal and `f` a set in `M`. We define the countable support iteration of length `κ`
+which uses at stage `β` the poset named by `f(β)` if this is a triple of names forced to be a proper
+poset, and the poset with one element otherwise. It is proper in `M` and preserves `ω₁`.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -34,10 +35,10 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section LaverCSIteration
+section
 
-/-- The Laver-guided countable-support iteration specification `pfaIterSpec M κ f : CSIterSpec M κ`,
-defined uniformly for ANY `CTM` `M`, ordinal `κ ∈ M`, and parameter `f ∈ M`. -/
+/-- The countable support iteration guided by `f`, for an ordinal `κ ∈ M` and a parameter
+`f ∈ M`. -/
 def pfaIterSpec (M : CTM.{u}) {κ f : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hκOrd : ZFSet.IsOrdinal κ) (hfM : f ∈ M.carrier) :
     CSIterSpec M κ where
@@ -194,7 +195,7 @@ theorem pfaIterSpec_allProper (M : CTM.{u}) {κ f : ZFSet.{u}}
             rw [hEq]; exact isFiniteIn_insert (TransitiveModel.empty_mem MG)
               (TransitiveModel.empty_mem MG) isFiniteIn_empty))
 
-/-- The length-`κ` Laver-guided CS iteration `pfaIterPoset` is proper in `M`. -/
+/-- The poset `pfaIterPoset` of the iteration of length `κ` is proper in `M`. -/
 theorem pfaIterPoset_isProper (M : CTM.{u}) {κ f : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hκOrd : ZFSet.IsOrdinal κ) (hfM : f ∈ M.carrier) :
     IsProperIn M.carrier (pfaIterPoset M hκM hκOrd hfM) :=
@@ -208,6 +209,6 @@ theorem pfaIterPoset_preserves_aleph1 (M : CTM.{u}) {κ f : ZFSet.{u}}
   csIter_preserves_aleph1 (pfaIterSpec M hκM hκOrd hfM)
     (pfaIterSpec_allProper M hκM hκOrd hfM) hG
 
-end LaverCSIteration
+end
 
 end TopologyByExample.Forcing

@@ -21,8 +21,8 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.Size
 /-!
 # The iteration forces the proper forcing axiom
 
-If `κ` is supercompact and the function is a Laver function, then the iteration of length `κ`
-forces the proper forcing axiom.
+Let `κ` be supercompact in `M`. Every extension of `M` by the iteration of length `κ` guided by a
+Laver function satisfies the proper forcing axiom.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -36,7 +36,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 /-- First-order formula expressing "there exists a filter `F` on `(v_0, v_1, v_2)` meeting every
 member of `v_3`". -/
@@ -85,8 +85,10 @@ theorem mem_vStageIn_of_mem {M : CTM.{u}} {κ : ZFSet.{u}}
   (mem_vStageIn_iff hSC.1 hSC.2.2.1.1.1).mpr
     ⟨TransitiveModel.trans hSC.1 hx, ZFSet.rank_lt_of_mem hx⟩
 
-/-- If an embedding of a model maps some generic filter for `Q` onto a set of the target model, then
-`Q` has filters meeting any `ℵ₁` dense sets. -/
+/-- Let `liftEmb` be an elementary embedding of a model `V` into a model `N_ext` which fixes `ω₁`
+and its elements. If it maps some generic filter for `Q` onto a set of `N_ext`, then for every
+family in `V` of at most `ℵ₁` dense sets of `Q` there is a filter of `Q` in `V` which meets all its
+members. -/
 theorem filter_of_reflection (V : CTM.{u}) (Q : ForcingPoset V.carrier)
     (N_ext : CTM.{u}) (liftEmb : ZFSet.{u} → ZFSet.{u}) (H : Set ZFSet.{u}) (H' : ZFSet.{u})
     (hLiftMem : ∀ x ∈ V.carrier, liftEmb x ∈ N_ext.carrier)
@@ -253,6 +255,6 @@ theorem pfaIter_satisfies_PFAIn (M : CTM.{u}) {κ f : ZFSet.{u}}
   exact filter_of_reflection _ Q N i H H' hi he (h1 ▸ hfix _ hV)
     (fun ξ hξ ↦ hfix ξ (vStageIn_trans hSC.1 hSC.2.2.1.1.1 hV (h1 ▸ hξ))) hH hH' hiff
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

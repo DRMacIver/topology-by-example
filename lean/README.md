@@ -2569,8 +2569,8 @@ Every countable subset of a ground-model set in the extension is covered by
 a countable set in the ground model. `Examples/LaverCountable` applies this
 at each stage of the Laver iteration. The catching lemma in
 `Examples/LaverModel` captures a family of at most ℵ₁ reals as a set in an
-intermediate extension. `Proper/LaverDecision`, `Proper/LaverPureFusion`
-and `Proper/LaverSlalomSequence` give pure decision, simultaneous pruning
+intermediate extension. `Laver/Decision`, `Laver/PureFusion`
+and `Laver/SlalomSequence` give pure decision, simultaneous pruning
 at all nodes and localization of sequences of finite choices for one step
 of Laver forcing.
 
@@ -2954,7 +2954,7 @@ in `Theorems/Consolidated/GeneralLayer025.lean`.
 `Forcing/CohenEscape/Statement.lean` formulates escape for partial rules
 using finite positive observations. `Records` and `Support` bound the
 coordinates needed by a rule and by individual branch bits. `Gaps` uses
-`Forcing/Examples/CohenGaps` to put the family of functions in the extension.
+`Forcing/Cohen/Gaps` to put the family of functions in the extension.
 `Meeting`, `Witnesses` and `Density` handle definability, finite common
 extensions and escape at a stage. `Model` proves the joint result with
 cov(ℳ) > ℵ₁. `Syntax` supplies the closed sentence. `Bounding` derives

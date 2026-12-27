@@ -10,11 +10,12 @@ public import TopologyByExample.Forcing.Sentences.Blocks
 public import TopologyByExample.Forcing.Submodels.FiniteCharacter
 
 /-!
-# Proper posets and closed families of submodels
+# Proper posets and countable sets closed under a function
 
-A poset is proper if and only if some function on finite sequences has the following property: for
-every countable set which is closed under it, every condition in the set is extended by a
-condition which is generic over the set.
+Let `μ` be the union of the set of conditions of a poset and its power set. The poset is proper if
+and only if some function, which assigns a countable subset of `μ` to every finite sequence in `μ`,
+has the following property. For every countable set `X ⊆ μ` which is closed under the function,
+every condition in `X` is extended by a condition which is generic over `X`.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -28,7 +29,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section ClubProperAndPFA
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -561,6 +562,6 @@ theorem isProperIn_iff_exists_clubProperWitness (poset : ForcingPoset M) :
   ⟨isProperIn_to_clubProperWitness poset,
    fun ⟨_, hgM, hgWit⟩ => clubProperWitness_to_isProperIn poset hgM hgWit⟩
 
-end ClubProperAndPFA
+end
 
 end TopologyByExample.Forcing

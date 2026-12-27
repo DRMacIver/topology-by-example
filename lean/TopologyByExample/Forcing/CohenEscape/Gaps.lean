@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CohenSymmetry.Density
-import TopologyByExample.Forcing.Examples.CohenGaps
+import TopologyByExample.Forcing.Cohen.Gaps
 import TopologyByExample.Forcing.Internal.Selector
 
 /-!

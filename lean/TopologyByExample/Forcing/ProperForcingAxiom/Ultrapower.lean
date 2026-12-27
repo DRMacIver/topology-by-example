@@ -22,8 +22,10 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.Size
 /-!
 # The iteration in the ultrapower
 
-The iteration of the ultrapower which is guided by the image of the function agrees with the
-original one up to `κ`.
+Let `κ` be supercompact in `M`, let `f` be a function from `κ` to `V_κ`, and let `j` be the
+ultrapower embedding of a normal fine `κ`-complete ultrafilter on `P_κ(λ)`, where `κ ≤ λ`. Then `j`
+maps the iteration guided by `f` to the iteration of the ultrapower guided by `j(f)`, and the stage
+`κ` of the latter is the iteration guided by `f`.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -37,7 +39,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 private theorem pfaIter_stage_kappa_eq_of_lt (M : CTM.{u}) {κ f lam U : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) (hfM : f ∈ M.carrier)
@@ -193,10 +195,10 @@ private theorem pfaIter_stage_kappa_eq_of_lt (M : CTM.{u}) {κ f lam U : ZFSet.{
          fun β _ hβd => hLeNγ'.2.2.2 β (ZFSet.mem_union.mpr (Or.inr (hαBd β hβd))) hβd⟩
   exact ⟨hStageκP, hStageκLe⟩
 
-/-- For any normal fine `κ`-complete ultrafilter `U` on `P_κ(λ)` (`κ ⊆ λ`), the ultrapower
-embedding `j_U : M ≺ N_U` maps `pfaIterPoset M κ f` to `pfaIterPoset N_U (j_U κ) (j_U f)`, fixes
-every condition `p ∈ P_κ`, and the length-`κ` initial segment of `pfaIterSpec N_U (j_U κ) (j_U f)`
-IS literally `pfaIterPoset M κ f`. -/
+/-- For any normal fine `κ`-complete ultrafilter `U` on `P_κ(λ)` (`κ ⊆ λ`), the ultrapower embedding
+`j_U : M ≺ N_U` maps `pfaIterPoset M κ f` to `pfaIterPoset N_U (j_U κ) (j_U f)` and fixes every
+condition `p ∈ P_κ`. The stage `κ` of `pfaIterSpec N_U (j_U κ) (j_U f)` has the same conditions and
+order as `pfaIterPoset M κ f`. -/
 theorem pfaIter_ultrapower_eq (M : CTM.{u}) {κ f lam U : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) (hfM : f ∈ M.carrier)
     (hfFunc : ZFSet.IsFunc κ (vStageIn M.carrier κ) f)
@@ -366,6 +368,6 @@ theorem pfaIter_ultrapower_eq (M : CTM.{u}) {κ f lam U : ZFSet.{u}}
   exact ⟨hκLt, hjP, hjLe, hStageκP, hStageκLe, fun p hp =>
     hjFix p (pfaIterPoset_subset_vStageIn M hSC hfM hfFunc hp)⟩
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

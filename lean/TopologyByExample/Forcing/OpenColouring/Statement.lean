@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Part1OCADefs
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -211,7 +211,7 @@ theorem realize_ocaOpenPairF {fs B x y : ℕ} {ρ : ℕ → ZFSet.{u}}
 
 /-- `OCASigmaK1HomIn M v_X v_B` (assuming `ρ w = ω`, `ρ fs = finSeqs ω`). -/
 def ZFFormula.ocaSigmaK1HomF (w fs X B : ℕ) : ZFFormula :=
-  -- `0 = C`; we avoid binding `𝒫(X)` by stating `C : ω → 𝒫(X)` directly!
+  -- `0 = C`; we avoid binding `𝒫(X)` by stating `C : ω → 𝒫(X)` directly.
   .ex (.and (ball 0 (bex (w + 2) (.ex (.and (isPair 1 0 2) (subset 0 (X + 4))))))
     (.and (ball (w + 1) (.ex (.and (pairMemF 1 0 2)
         (all ((pairMemF 2 0 3).imp (.eq 0 1))))))
@@ -546,6 +546,6 @@ theorem satisfies_ocaSentence {M : Set ZFSet.{u}} [TransitiveModel M] :
       exact fun hX B hBM => (realize_ocaDichotomy (w := 1) rfl hXM hBM).mpr
         (hOCA X hXM (oca_funsIn_omega_eq_omegaFunsIn (M := M) ▸ hX) B hBM)
 
-end Part1OCADefs
+end
 
 end TopologyByExample.Forcing

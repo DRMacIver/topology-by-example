@@ -20,8 +20,11 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.GoodStages
 /-!
 # Properness in an extension of the ultrapower
 
-A poset which is proper in a generic extension of the model is proper in the extension of the
-ultrapower.
+Let `κ` be supercompact in `M`, let `N` be the ultrapower of `M` by a normal fine `κ`-complete
+ultrafilter on `P_κ(λ)`, and let `P` be a poset with greatest element `∅` and the `κ`-chain
+condition. Consider names which are forced over `M` by the empty condition to be a proper poset. If
+`λ ≥ κ` is a cardinal of `M` which is large enough for `P` and the names, then they are forced over
+`N` to be a proper poset.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -35,7 +38,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 /-- If `S ∈ M` consists of `P`-names and `Y ∈ M[G]` satisfies `Y ⊆ { val G σ | σ ∈ S }`, then
 `HasInjectionIn M[G] Y S`. -/
@@ -194,8 +197,9 @@ theorem heredCardLtIn_extension_subset_ultrapower (M : CTM.{u}) (poset : Forcing
   exact mem_ultrapower_extension_of_hasInjectionIn_tc M poset hSC hlamM hlamCard hWlam hU hPH hLeH
     hG'_N hxMG hTcInjLam
 
-/-- If `QP' ∈ H(λ^+)^M` is a `P`-name and `𝒫^M(dom QP' × P.P)` injects into `λ`, then both `val G'
-QP'` and `𝒫^{M[G']}(val G' QP')` lie in `H(λ^+)^{M[G']}`. -/
+/-- Let `poset` have the `κ`-chain condition, let `λ ≥ κ` be a cardinal in `M`, and let
+`QP' ∈ H(λ^+)^M` be a `P`-name such that `𝒫^M(dom QP' × P.P)` injects into `λ`. Then both
+`val G' QP'` and `𝒫^{M[G']}(val G' QP')` lie in `H(λ^+)^{M[G']}`. -/
 theorem val_and_powerset_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {κ lam QP' : ZFSet.{u}} (hSC : IsSupercompactIn M.carrier κ)
     (hKcc : HasKappaCC M.carrier poset κ)
@@ -329,7 +333,7 @@ theorem val_and_powerset_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M
 
 /-- If `(QP', Qle', Qone')` is forced by `∅` over `(poset, M)` to be a proper forcing poset,
 `poset` has `κ`-cc, and `λ ≥ κ` is a cardinal in `M` large enough to capture `poset`, `QP', Qle',
-Qone'`, and `𝒫^M(dom QP' × poset.P)`, then `(QP', Qle', Qone')` is ALSO forced by `∅` over
+Qone'`, and `𝒫^M(dom QP' × poset.P)`, then `(QP', Qle', Qone')` is also forced by `∅` over
 `(poset, N_U)` to be a proper forcing poset. -/
 theorem isProperIn_ultrapower_transfer (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {κ lam U QP' Qle' Qone' : ZFSet.{u}}
@@ -462,6 +466,6 @@ theorem isProperIn_ultrapower_transfer (M : CTM.{u}) (poset : ForcingPoset M.car
     have hXCnt' : IsCountableIn MG X := let ⟨e, heNG, heInj⟩ := hXCnt; ⟨e, hNGSubMG heNG, heInj⟩
     exact hgClose X (hNGSubMG hXNG) hXSub' hXCnt' hXCl p hpP hpX
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

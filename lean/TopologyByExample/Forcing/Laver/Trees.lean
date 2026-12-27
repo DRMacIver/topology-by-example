@@ -26,7 +26,7 @@ universe u
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-section LaverPoset
+section
 
 /-- `IsLaverStem T s`: `s ∈ T` is the stem of `T` — every node in `T` is comparable with `s`, and
 every node in `T` extending `s` has infinitely many immediate successors in `T`. -/
@@ -296,6 +296,6 @@ theorem laverPoset_le_iff {T' T : ZFSet.{u}} :
   · rintro ⟨h1, h2, hsub⟩
     exact ⟨⟨h1, h2⟩, T', T, rfl, hsub⟩
 
-end LaverPoset
+end
 
 end TopologyByExample.Forcing

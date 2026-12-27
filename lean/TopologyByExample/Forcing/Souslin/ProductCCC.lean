@@ -14,8 +14,9 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 /-!
 # Products with a Souslin tree
 
-A poset preserves a binary Souslin tree if it is ccc in the generic extension by the tree. One
-Cohen real preserves every binary Souslin tree.
+Let `T` be a binary Souslin tree in `M`. If a poset of `M` is ccc in every generic extension by `T`,
+then its product with `T` is ccc in `M`. Adding one Cohen real to `M` preserves every binary Souslin
+tree of `M`.
 
 This file was written by Gemini (Google's AI model) and revised by Codex
 (OpenAI's AI model) working under the direction of David R. MacIver.
@@ -29,7 +30,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section NSVProdPreservesBinarySouslinTree
+section
 
 /-- Any countable forcing poset in `M` is `σ`-centred in `M` (partition into singletons). -/
 theorem isSigmaCentredIn_of_isCountableIn {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -638,10 +639,9 @@ private theorem prod_ccc_D_dense (M₁ : CTM.{u}) (Q : ForcingPoset M₁.carrier
   exact ⟨t₁, ZFSet.mem_sep.mpr ⟨ht₁T, prod_ccc_slice_countable_of_sub Q hTM hST hAM hAAnti
     hSM₁ hSCnt (hT₁ hTM ht₁T) hSliceSubS⟩, ht₁t⟩
 
-/-- Product-CCC Criterion over a Binary Souslin Tree: if `Q` is a forcing poset in `M₁` and `T` is
-a normal binary Souslin tree in `M₁` such that for every `M₁`-generic branch `G_T` of `Tpos =
-b3SouslinTreePoset T`, every antichain of `Q` in `M₁[G_T]` is countable in `M₁[G_T]`, then
-`b3ProdPoset Q Tpos` has ccc in `M₁`. -/
+/-- Let `T` be a binary Souslin tree in `M₁`, let `Tpos = b3SouslinTreePoset T`, and let `Q` be a
+poset in `M₁`. If for every `Tpos`-generic `G_T` over `M₁` every antichain of `Q` in `M₁[G_T]` is
+countable in `M₁[G_T]`, then `b3ProdPoset Q Tpos` has ccc in `M₁`. -/
 theorem prod_ccc_of_generic_ccc_for_souslin (M₁ : CTM.{u})
     (Q : ForcingPoset M₁.carrier) {T : ZFSet.{u}}
     (hTM : T ∈ M₁.carrier) (hST : IsBinarySouslinTreeIn M₁.carrier T)
@@ -764,6 +764,6 @@ theorem prod_ccc_of_generic_ccc_for_souslin (M₁ : CTM.{u})
     (hSFamSpec _).mpr ⟨prodSlice_mem Q.P_mem hTM hAM (hT₁ hMinDM heMinD), e, heMinD, rfl⟩,
     ZFSet.mem_sep.mpr ⟨hxA, q, hqP, s, hsT, rfl, hseComp⟩⟩
 
-end NSVProdPreservesBinarySouslinTree
+end
 
 end TopologyByExample.Forcing

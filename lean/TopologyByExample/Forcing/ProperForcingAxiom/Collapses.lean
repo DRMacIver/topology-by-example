@@ -23,7 +23,9 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.Size
 /-!
 # The iteration makes `κ` the second uncountable cardinal
 
-Every ordinal below `κ` is collapsed to `ω₁`, so `κ` is `ω₂` in the extension.
+Let `κ` be supercompact in `M`, and consider an extension of `M` by the iteration of length `κ`
+guided by a Laver function. Every ordinal below `κ` has size at most `ℵ₁` in the extension, and `κ`
+is `ω₂` of the extension.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -37,10 +39,11 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Model12Cardinals
+section
 
-/-- If an embedding of a model maps some generic filter for the collapse of `μ` to `ω₁` onto a set
-of the target model, then `μ` has size at most `ℵ₁`. -/
+/-- Let `liftEmb` be an elementary embedding of a model `V` into a model `N_ext` which fixes `ω₁`,
+`μ` and their elements. If it maps some generic filter for the collapse of `μ` to `ω₁` onto a set of
+`N_ext`, then `μ` has size at most `ℵ₁` in `V`. -/
 theorem collapse_of_reflection (V : CTM.{u}) {μ y₀ : ZFSet.{u}} (hμMG : μ ∈ V.carrier)
     (hy₀ : y₀ ∈ μ) (N_ext : CTM.{u}) (liftEmb : ZFSet.{u} → ZFSet.{u}) (H : Set ZFSet.{u})
     (H' : ZFSet.{u}) (hLiftMem : ∀ x ∈ V.carrier, liftEmb x ∈ N_ext.carrier)
@@ -191,8 +194,8 @@ theorem collapse_of_reflection (V : CTM.{u}) {μ y₀ : ZFSet.{u}} (hμMG : μ �
   obtain ⟨eMG, heMG, hInjMG⟩ := hRealMG
   exact ⟨eMG, heMG, (realize_isInjectionF hTransMG hμMG aleph1In_mem heMG).mp hInjMG⟩
 
-/-- In Model 12, every `μ ∈ κ` injects into `ω₁^{M[G_κ]}` (proved by applying Baumgartner's master
-reflection lemma `pfa_reflection_lemma` to the `σ`-closed collapse poset `Col(ω₁, μ)`). -/
+/-- If `κ` is supercompact in `M` and `f` is a Laver function, then every `μ ∈ κ` injects into
+`ω₁^{M[G_κ]}` inside `M[G_κ]`. -/
 theorem pfaIter_collapses_lt_kappa (M : CTM.{u}) {κ f μ : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) (hfLaver : IsLaverFunctionIn M.carrier κ f)
     {G_κ : Set ZFSet.{u}}
@@ -213,8 +216,7 @@ theorem pfaIter_collapses_lt_kappa (M : CTM.{u}) {κ f μ : ZFSet.{u}}
   exact collapse_of_reflection _ hμM hy₀ N i H H' hi he (h1 ▸ hfix _ hV) (hfix _ hμV)
     (fun ξ hξ ↦ hfix ξ (htr hV (h1 ▸ hξ))) (fun ξ hξ ↦ hfix ξ (htr hμV hξ)) hH hH' hiff
 
-/-- Since `P_κ` preserves `ω₁` and all cardinals `≥ κ` while collapsing every ordinal `< κ` to
-`ω₁`, the supercompact cardinal `κ` becomes `ℵ₂` in Model 12. -/
+/-- If `κ` is supercompact in `M` and `f` is a Laver function, then `κ` is `ω₂^{M[G_κ]}`. -/
 theorem pfaIter_aleph2_eq_kappa (M : CTM.{u}) {κ f : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) (hfLaver : IsLaverFunctionIn M.carrier κ f)
     {G_κ : Set ZFSet.{u}}
@@ -238,6 +240,6 @@ theorem pfaIter_aleph2_eq_kappa (M : CTM.{u}) {κ f : ZFSet.{u}}
   · exact (hκCardMG.2 (aleph1In MG) hω₁κ
       (hasInjectionIn_of_mem_cardSuccIn (M := MG) aleph1In_mem hgt)).elim
 
-end Model12Cardinals
+end
 
 end TopologyByExample.Forcing

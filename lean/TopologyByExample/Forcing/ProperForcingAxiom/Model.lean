@@ -15,9 +15,10 @@ public import TopologyByExample.Forcing.Sentences.Reals
 /-!
 # Consistency of the proper forcing axiom
 
-From a countable transitive model of ZFC with a supercompact cardinal we get one of the proper
-forcing axiom, in which the values of several other principles are computed. The corresponding
-statements on provability from ZFC are derived.
+From a countable transitive model of ZFC with a supercompact cardinal we get a countable transitive
+model of the proper forcing axiom, in which the values of several other principles are computed. So
+if there is a countable transitive model of ZFC with a supercompact cardinal, then ZFC does not
+refute the proper forcing axiom, nor its conjunction with these values.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -31,19 +32,12 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Model12MainTheorems
+section
 
-/-- Model 12 (Baumgartner 1984): Consistency of Full `PFA` from a Supercompact Cardinal.
-Given ANY countable transitive model `M` of ZFC and a supercompact cardinal `κ ∈ M`, there exists
-a countable-support proper generic extension `M₁₂ = M[G_κ]` satisfying full `PFA` together with all
-of its flagship combinatorial and cardinal-arithmetic consequences:
-* `PFAIn M₁₂.carrier` (and `Satisfies M₁₂.carrier pfaSentence`)
-* `MartinAxiomAleph1In M₁₂.carrier` and `OCAAleph1In M₁₂.carrier`
-* `ContinuumEqAleph2In M₁₂.carrier` (`𝔠 = ℵ₂`) and `PowerAleph1EqContinuumIn M₁₂.carrier`
-* `¬ CHIn M₁₂.carrier`, `¬ ExistsBinarySouslinTreeIn M₁₂.carrier`, `¬ ExistsNSVTowerIn M₁₂.carrier`
-* `¬ ClubGuessingStarIn M₁₂.carrier`, `¬ BoundingNumberEqAleph1In M₁₂.carrier`
-* `¬ TowerNumberEqAleph1In M₁₂.carrier`, `TowerNumberEqContinuumIn M₁₂.carrier`
-* and, whenever `2^κ = κ^+` holds in `M`, also `¬ PowerContinuumGeAlephOmegaIn M₁₂.carrier`. -/
+/-- Let `M` be a countable transitive model of ZFC with a supercompact cardinal `κ`. Then there is a
+countable transitive model of `PFA`, `MA(ℵ₁)` and `OCA(ℵ₁)` in which `𝔱 = 𝔠 = 2^ℵ₁ = ℵ₂`, the
+bounding number is not `ℵ₁`, there is no binary Souslin tree and no NSV tower, and `♣*` fails
+(Baumgartner 1984). If `2^κ = κ⁺` in `M`, then also `2^𝔠 < ℵ_ω` in this model. -/
 theorem exists_ctm_model12_pfa_of_supercompact (M : CTM.{u}) {κ : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) :
     ∃ M₁₂ : CTM.{u},
@@ -92,8 +86,9 @@ theorem exists_ctm_model12_pfa_of_supercompact (M : CTM.{u}) {κ : ZFSet.{u}}
   exact ⟨M₁₂, hPFA, hPFASat, hMA, hOCA, hC2, hPow1, hNotCH, hNotST, hNotNSV, hNotClub,
     hNotB1, hNotT1, hTC, hNotPowC⟩
 
-/-- Yields all 13 properties unconditionally, including `¬ PowerContinuumGeAlephOmegaIn
-M₁₂.carrier`. -/
+/-- If `κ` is supercompact in `M` and `2^κ = κ⁺` holds in `M`, then there is a countable transitive
+model of `PFA` with all the properties in `exists_ctm_model12_pfa_of_supercompact` and with
+`2^𝔠 < ℵ_ω`. -/
 theorem exists_ctm_model12_pfa_of_supercompact_gchAtKappa (M : CTM.{u}) {κ : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ)
     (hGCHκ : HasInjectionIn M.carrier
@@ -118,9 +113,9 @@ theorem exists_ctm_model12_pfa_of_supercompact_gchAtKappa (M : CTM.{u}) {κ : ZF
   exact ⟨M₁₂, hPFA, hSat, hMA, hOCA, hC2, hPow1, hNotCH, hNotST, hNotNSV, hNotClub,
     hNotB1, hNotT1, hTC, hNotPowC hGCHκ⟩
 
-/-- Joint closed first-order sentence asserting `PFA` together with its 11 unconditional Model 12
-consequences (`MA(ℵ₁)`, `OCA(ℵ₁)`, `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`, `¬ CH`, no binary Souslin tree,
-no NSV tower, `¬ ♣*`, `𝔟 > ℵ₁`, `𝔱 > ℵ₁`, and `𝔱 = 𝔠`). -/
+/-- Closed first-order sentence which is the conjunction of `PFA`, `MA(ℵ₁)`, `OCA(ℵ₁)`, `𝔠 = ℵ₂`,
+`2^{ℵ₁} = 𝔠`, `¬ CH`, no binary Souslin tree, no NSV tower, `¬ ♣*`, `𝔟 > ℵ₁`, `𝔱 > ℵ₁`, and
+`𝔱 = 𝔠`. -/
 def pfaProfileSentence : ZFFormula :=
   .and pfaSentence
     (.and martinAxiomAleph1Sentence
@@ -194,6 +189,6 @@ theorem not_provable_zfc_not_pfa_profile_of_supercompact
     fun h => hNotT1 (satisfies_towerNumberEqAleph1Sentence_iff.mp h),
     satisfies_towerNumberEqContinuumSentence_iff.mpr hTC⟩
 
-end Model12MainTheorems
+end
 
 end TopologyByExample.Forcing

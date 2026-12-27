@@ -15,8 +15,9 @@ public import TopologyByExample.Forcing.Sequence.Append
 /-!
 # Laver forcing satisfies Axiom A
 
-Every antichain is met in countably many members below a tree with the same first nodes. So Laver
-forcing satisfies Axiom A, and it is proper.
+Let `A` be an antichain of Laver forcing in `M`. For every Laver tree `T` and every `n` there is a
+tree `T' ≤ₙ T` which is compatible with only countably many members of `A`. So Laver forcing
+satisfies Axiom A in `M`, and it is proper in `M`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -30,7 +31,7 @@ universe u
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-section LaverCountableCompat
+section
 
 theorem mem_of_union_mem_omega {a b c : ZFSet.{u}}
     (ha : a ∈ ZFSet.omega.{u}) (hb : b ∈ ZFSet.omega.{u}) (hc : c ∈ ZFSet.omega.{u})
@@ -1031,11 +1032,11 @@ theorem laver_axiomA_compat {T n A : ZFSet.{u}} (hT : IsLaverTree M T)
     exact ⟨S, hSP, ⟨mem_laverP.mp hSP, hT, fun z hz => laverSubtree_subset T s (hSSub hz),
       s, hs, hSSt, hK0⟩, hSCnt⟩
 
-end LaverCountableCompat
+end
 
-/-! ## Flagship Validation — Laver Forcing is Axiom A and Proper -/
+/-! ## Laver forcing satisfies Axiom A and is proper -/
 
-section LaverMain
+section
 
 /-- Laver forcing satisfies Baumgartner's Axiom A in any transitive model `M` of ZFC. -/
 theorem laverPoset_isAxiomA : IsAxiomAIn M (laverPoset M) := by
@@ -1067,6 +1068,6 @@ theorem laverPoset_isAxiomA : IsAxiomAIn M (laverPoset M) := by
 theorem laverPoset_isProper : IsProperIn M (laverPoset M) :=
   isProperIn_of_isAxiomA (laverPoset M) laverPoset_isAxiomA
 
-end LaverMain
+end
 
 end TopologyByExample.Forcing

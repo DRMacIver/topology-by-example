@@ -32,10 +32,10 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
-/-- Two-way name mixing: given `p₀ ∈ P` and two `P`-names `σ, τ`, `mixTwo poset p₀ σ τ` is a
-`P`-name that evaluates to `val G σ` when `p₀ ∈ G` and to `val G τ` when `p₀ ∉ G`. -/
+/-- Given `p₀ ∈ P` and two `P`-names `σ, τ`, `mixTwo poset p₀ σ τ` is a `P`-name that evaluates to
+`val G σ` when `p₀ ∈ G` and to `val G τ` when `p₀ ∉ G`. -/
 def mixTwo {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) (p₀ σ τ : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun pr => ∃ x ∈ dom σ, ∃ r ∈ poset.P, poset.Le r p₀ ∧
@@ -174,6 +174,6 @@ theorem val_mixTwo_of_notMem {M : Set ZFSet.{u}} [TransitiveModel M]
       ⟨ZFSet.pair_mem_prod.mpr ⟨hxDom, hG.subset hrG⟩, x, hxDom, r, hG.subset hrG, hrIncomp,
        s, hG.subset hsG, hxs, hrs, rfl⟩)), hrG, rfl⟩
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

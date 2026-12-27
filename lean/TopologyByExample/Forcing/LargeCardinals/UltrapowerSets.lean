@@ -18,8 +18,10 @@ public import TopologyByExample.Forcing.LargeCardinals.UltrapowerSubsets
 /-!
 # Small sets in an extension of the ultrapower
 
-A set in a generic extension of the model whose transitive closure is small belongs to the
-extension of the ultrapower.
+Let `κ` be supercompact in `M`, let `λ` be an infinite cardinal of `M`, and let `N` be the
+ultrapower of `M` by a normal fine `κ`-complete ultrafilter on `P_κ(λ)`. Let `P` be a poset whose
+set of conditions and order lie in `H(λ⁺)`, and let `G` be generic for `P` over `N`. Then every set
+in `M[G]` whose transitive closure has size at most `λ` in `M[G]` belongs to `N[G]`.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -33,9 +35,10 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
-/-- Well-founded rank collapse step for a relation `(S, E)` inside a transitive model `N`. -/
+/-- One step of the recursion on rank which computes the collapsing map of a relation `E` on a set
+`S` inside a transitive model `N`. -/
 private def relCollapseStep (N : Set ZFSet.{u}) [TransitiveModel N] (S E : ZFSet.{u})
     (_α r : ZFSet.{u}) : ZFSet.{u} :=
   let U := ZFSet.sUnion (ran r)
@@ -328,8 +331,9 @@ private theorem relCollapse_mem_of_iso {N : Set ZFSet.{u}} [TransitiveModel N]
         exact (hFUniq β u huT w (hbEq ▸ hbwS)) ▸ (hMemE u huT y hyT).mp (hbEq ▸ hba)
   exact fun y hyT => (hFHit y hyT).1
 
-/-- Every set `x ∈ M[G']` whose transitive closure `tc {x}` injects into `λ` inside `M[G']`
-already belongs to the ultrapower generic extension `N_U[G']`. -/
+/-- Let `λ` be an infinite cardinal in `M`, let `poset.P, poset.le ∈ H(λ^+)^M`, and let `G'` be
+`N_U`-generic for `poset`. Every set `x ∈ M[G']` whose transitive closure `tc {x}` injects into `λ`
+inside `M[G']` belongs to `N_U[G']`. -/
 theorem mem_ultrapower_extension_of_hasInjectionIn_tc (M : CTM.{u})
     (poset : ForcingPoset M.carrier) {κ lam U x : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ)
@@ -436,6 +440,6 @@ theorem mem_ultrapower_extension_of_hasInjectionIn_tc (M : CTM.{u})
       (ord_mem_ultrapowerCarrier hSC.1 hSC.2.1 hlamM hU hyRkM (ZFSet.isOrdinal_toZFSet _))
   exact relCollapse_mem_of_iso (isTransitive_tc _) hS₀NG hENG hιInj rfl hMemE hRkNG x hxT
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

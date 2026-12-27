@@ -19,8 +19,10 @@ public import TopologyByExample.Forcing.Proper.Laver
 /-!
 # Names for Laver forcing in an extension
 
-Nice names for the Laver trees of an extension and for their order, defined from the poset of an
-earlier stage.
+Let `P` be a poset of `M` with greatest element `∅`. We define from `P` and its order two `P`-names
+in `M`, for the set of Laver trees of the extension by `P` and for their order. Every Laver tree of
+the extension is the value of a nice name, and forcing of the relevant statements on nice names is
+expressed inside `M`.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
@@ -32,9 +34,9 @@ namespace TopologyByExample.Forcing
 
 universe u
 
-/-! ## The iteration -/
+/-! ## Names for the iterand -/
 
-section LaverIterationSpec
+section
 
 /-- Precomputed map `(t, m) ↦ check ∅ (restrict t m)` for `t ∈ finSeqs ω, m ∈ dom t`. -/
 noncomputable def finSeqsRestrCkMap (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
@@ -328,13 +330,14 @@ private theorem definable_laverForcesSub (M : Set ZFSet.{u}) [TransitiveModel M]
   exact (hRaw.toDefinablePred.spec (finSeqsCkImg_mem M)).of_iff fun _ _ => by
     simp only [LaverForcesSub, envCons_zero, envCons_succ]
 
-/-- Stage `Q_P` name for Laver forcing over `(P, le)` (with top element `∅`). -/
+/-- The name for the set of Laver trees of the extension by `(P, le)`, where `P` has top element
+`∅`. -/
 noncomputable def laverStageQP (M : Set ZFSet.{u}) [TransitiveModel M] (P le : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (fun z => ∃ τ ∈ laverNiceB M P le, ∃ p ∈ P,
     z = ZFSet.pair τ p ∧ LaverForcesTree M P le p τ) (ZFSet.prod (laverNiceB M P le) P)
 
-/-- Ambient set of all `opairName ∅ τ₁ τ₂` for `τ₁, τ₂ ∈ B`. -/
+/-- A set which contains `opairName ∅ τ₁ τ₂` for all `τ₁, τ₂ ∈ B`. -/
 noncomputable def opairNameAmbient (M : Set ZFSet.{u}) [TransitiveModel M]
     (B : ZFSet.{u}) : ZFSet.{u} :=
   let s0 : ZFSet.{u} := {∅}
@@ -376,7 +379,8 @@ theorem opairName_mem_ambient {M : Set ZFSet.{u}} [TransitiveModel M]
   · exact ZFSet.pair_mem_prod.mpr ⟨hu1, ZFSet.mem_singleton.mpr rfl⟩
   · exact ZFSet.pair_mem_prod.mpr ⟨hu2, ZFSet.mem_singleton.mpr rfl⟩
 
-/-- Stage `Q_le` name for Laver forcing over `(P, le)` (with top element `∅`). -/
+/-- The name for the order of the Laver trees of the extension by `(P, le)`, where `P` has top
+element `∅`. -/
 noncomputable def laverStageQle (M : Set ZFSet.{u}) [TransitiveModel M] (P le : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (fun z => ∃ τ₁ ∈ laverNiceB M P le, ∃ τ₂ ∈ laverNiceB M P le, ∃ p ∈ P,
@@ -762,8 +766,8 @@ private theorem laverForcesSub_iff_forall_generic {M : CTM.{u}} (P : ForcingPose
     obtain ⟨u, huG, hur, huq'⟩ := hG.directed hrG hq'G
     exact ⟨u, hG.subset huG, hur, q', hG.subset hq'G, huq', hcq'⟩
 
-/-- Nice antichain name conversion: any `P`-name `σ` in `M` has an equivalent nice name
-`τ ∈ laverNiceB M P.P P.le` agreeing with `val G σ ∩ finSeqs ω` in every `M`-generic extension. -/
+/-- For every `P`-name `σ` in `M` there is a nice name `τ ∈ laverNiceB M P.P P.le` such that
+`val G τ = val G σ ∩ finSeqs ω` for every filter `G` which is generic for `P` over `M`. -/
 theorem exists_laverNiceB_equiv (M : CTM.{u}) (P : ForcingPoset M.carrier) (hOne : P.one = ∅)
     {σ : ZFSet.{u}} (hσM : σ ∈ M.carrier) (hσName : IsName P.P σ) :
     ∃ τ ∈ laverNiceB M.carrier P.P P.le, ∀ (G : Set ZFSet.{u}), IsGeneric P G →
@@ -984,6 +988,6 @@ theorem val_laverStageQle (M : CTM.{u}) (P : ForcingPoset M.carrier) (hOne : P.o
         τ₁, h1B, τ₂, h2B, p, hpP, rfl, hpF1, hpF2, hpSub⟩, hpG, ?_⟩
     rw [val_opairName (hOne ▸ hG.one_mem), hVal₁, hVal₂]
 
-end LaverIterationSpec
+end
 
 end TopologyByExample.Forcing

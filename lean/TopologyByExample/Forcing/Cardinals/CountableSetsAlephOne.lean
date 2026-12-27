@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section OCACountableSubsetInjections
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -225,6 +225,6 @@ theorem oca_ch_cntSubsets_inj (hCH : CHIn M) {A : ZFSet.{u}} (hAM : A ∈ M)
         exact heInj.2 x (h2Sub hx) x' (h1Sub hx') y hy1 hxy hx'y ▸ hx'
   exact hasInjectionIn_trans hCA hC1 h1M hSubCnt (oca_ch_cntSubsets_aleph1_inj hCH)
 
-end OCACountableSubsetInjections
+end
 
 end TopologyByExample.Forcing

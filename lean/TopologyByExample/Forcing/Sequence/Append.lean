@@ -25,7 +25,7 @@ universe u
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-section OmegaFinSeqs
+section
 
 /-- Immediate extension of a finite sequence `t ∈ ω^{<ω}` by `k ∈ ω`. -/
 def snoc (t k : ZFSet.{u}) : ZFSet.{u} :=
@@ -229,6 +229,6 @@ theorem empty_mem_finSeqs_omega : (∅ : ZFSet.{u}) ∈ finSeqs ZFSet.omega.{u} 
   mem_finSeqs.mpr ⟨∅, ZFSet.omega_zero, fun _ h => (ZFSet.notMem_empty _ h).elim,
     fun _ h => (ZFSet.notMem_empty _ h).elim⟩
 
-end OmegaFinSeqs
+end
 
 end TopologyByExample.Forcing

@@ -33,7 +33,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 /-- Formula defining `pfaStageB M f β P le` with parameter indices for
 `f, β, P, le, out, trivConst`. -/
@@ -205,6 +205,6 @@ theorem realize_isPfaStageQleF {M : Set ZFSet.{u}} [TransitiveModel M]
         (by simpa using hLeM) h1' (by simpa using hQleM) h3').mp hR
       exact ⟨hR'.1, QP', ρ iQle, Qone', hR'.2.1, hR'.2.2⟩) id, Or.inr⟩
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

@@ -19,8 +19,8 @@ public import TopologyByExample.Forcing.Proper.Laver
 /-!
 # The Laver real dominates the ground model
 
-The generic real of Laver forcing is a function on `ω` which eventually dominates every function
-of the ground model.
+The generic real of Laver forcing is a function from `ω` to `ω` which eventually dominates every
+function from `ω` to `ω` of the ground model. So it does not belong to the ground model.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
@@ -34,7 +34,7 @@ universe u
 
 /-! ## The Laver real dominates the ground model -/
 
-section SingleStepLaverReal
+section
 
 /-- `opairName one (check one n) (check one k)` mapped over `ω × ω` inside `M`. -/
 theorem exists_omegaOpairNameMap {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -537,6 +537,6 @@ theorem laverReal_not_mem_ground (M : CTM.{u}) {G : Set ZFSet.{u}}
   rw [hAppf] at hSub
   exact ZFSet.mem_irrefl (apply g N) (hSub (ZFSet.mem_insert _ _))
 
-end SingleStepLaverReal
+end
 
 end TopologyByExample.Forcing

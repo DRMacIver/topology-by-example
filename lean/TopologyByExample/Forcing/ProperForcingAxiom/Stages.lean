@@ -32,7 +32,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section LaverCSIteration
+section
 
 /-- Forced poset carrier name at stage `β` of the Laver-guided CS iteration `pfaIterSpec M κ f`. -/
 def pfaStageQP (M : Set ZFSet.{u}) [TransitiveModel M] (f β P le : ZFSet.{u}) : ZFSet.{u} :=
@@ -302,6 +302,6 @@ theorem pfaStageQle_def {M : Set ZFSet.{u}} [TransitiveModel M]
         exact ⟨hR'.1, QP', ρ 3, Qone', hR'.2.1, hR'.2.2⟩
       · exact hEq
 
-end LaverCSIteration
+end
 
 end TopologyByExample.Forcing

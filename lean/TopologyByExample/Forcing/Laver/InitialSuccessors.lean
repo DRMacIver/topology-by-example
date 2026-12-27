@@ -13,7 +13,10 @@ public import TopologyByExample.Forcing.Sequence.Append
 /-!
 # The first successors of the nodes of a Laver tree
 
-For each `n` the finite set of nodes above the stem which the `n`-th order of Laver forcing keeps.
+Every node above the stem of a Laver tree has infinitely many immediate successors, which are
+ordered by their last value. For each `n` we define the set of nodes above the stem, of length at
+most `n`, which are reached from the stem by taking at each step one of the first `n` successors.
+This set belongs to `M` and increases with `n`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -27,10 +30,10 @@ universe u
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-section InitialSuccessors
+section
 
-/-- `IsInitialSuccs T u n f`: `f : n → ω` strictly enumerates the first `n` immediate successors
-of `u` in `T`. -/
+/-- `IsInitialSuccs T u n f`: `f : n → ω` enumerates in increasing order the last values of the
+first `n` immediate successors of `u` in `T`. -/
 def IsInitialSuccs (T u n f : ZFSet.{u}) : Prop :=
   ZFSet.IsFunc n ZFSet.omega.{u} f ∧
   (∀ i ∈ n, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ f → snoc u k ∈ T) ∧
@@ -742,6 +745,6 @@ theorem KeepNodes.mem_M {T s n : ZFSet.{u}} (hT : IsLaverTree M T)
     simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
     exact mem_keepNodes_iff_pureDelta0 hT) hT.1
 
-end InitialSuccessors
+end
 
 end TopologyByExample.Forcing

@@ -25,13 +25,14 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section ClubProperAndPFA
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-! ### Internal `PFAIn M`, `pfaIn_implies_martinAxiomAleph1In`, and `pfaSentence` -/
+/-! ### The axiom and Martin's axiom -/
 
-/-- There are filters of `Q` in `N` which meet all members of a family of `ℵ₁` dense sets. -/
+/-- For every family in `N` of at most `ℵ₁` dense sets of `Q` there is a filter of `Q` in `N` which
+meets all its members. -/
 def HasFiltersIn (N : Set ZFSet.{u}) [TransitiveModel N] (Q : ForcingPoset N) : Prop :=
   ∀ 𝒟 ∈ N, HasInjectionIn N 𝒟 (aleph1In N) → (∀ D ∈ 𝒟, Q.IsDense D) →
     ∃ H ∈ N, H ⊆ Q.P ∧ Q.one ∈ H ∧ (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
@@ -52,6 +53,6 @@ theorem pfaIn_implies_martinAxiomAleph1In (hPFA : PFAIn M) : MartinAxiomAleph1In
   fun poset hCCC _ 𝒟 h𝒟M h𝒟Inj h𝒟Dense =>
     hPFA poset (isProperIn_of_hasCCC poset hCCC) 𝒟 h𝒟M h𝒟Inj h𝒟Dense
 
-end ClubProperAndPFA
+end
 
 end TopologyByExample.Forcing

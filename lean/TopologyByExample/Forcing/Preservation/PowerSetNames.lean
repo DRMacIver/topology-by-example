@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
-# The power set of a cardinal in an extension
+# The power set of a ground model set in an extension
 
 The power set of a ground model set `A` in an extension by `P` injects into the ground model power
 set of `P × A`.
@@ -29,8 +29,7 @@ namespace TopologyByExample.Forcing
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- General Forcing Powerset Bound: for any CTM `M`, forcing poset `poset`, generic `G`, and
-ground set `A ∈ M`, `𝒫^{M[G]}(A)` injects inside `M[G]` into `𝒫^M(poset.P × A)`. -/
+/-- For every set `A ∈ M`, `𝒫^{M[G]}(A)` injects inside `M[G]` into `𝒫^M(poset.P × A)`. -/
 theorem forcing_powersetIn_bound (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric poset G) {A : ZFSet.{u}} (hAM : A ∈ M.carrier) :
     let MG := (M.extend poset hG).carrier

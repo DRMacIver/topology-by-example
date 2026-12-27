@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section SigmaCentredNSVTowerSentence
+section
 
 /-- Existence of an increasing `ω₁`-tower `A` on `ℕ` inside `M` whose NSV poset `P(A, C)` is
 `σ`-centred for every club `C ⊆ ω₁^M` in `M`. -/
@@ -267,6 +267,6 @@ theorem satisfies_existsSigmaCentredNSVTowerSentence {M : Set ZFSet.{u}} [Transi
       rw [realize_nsvLeF (p := 1) (q := 0) rfl rfl hAM hCM hrP (hFSub hp)]
       exact hrLe p hp
 
-end SigmaCentredNSVTowerSentence
+end
 
 end TopologyByExample.Forcing

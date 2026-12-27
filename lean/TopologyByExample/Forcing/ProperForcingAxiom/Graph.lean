@@ -35,7 +35,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 /-- Clause P of `isPfaIterGraphF`: at env `0=leα, 1=Pα, 2=α, 3=κ, 4=f, 5=g, 6=trivB, 7=trivQP,
 8=trivQle, 9=ω`, expresses `Pα = csIterP M spec α` given `g` on `< α`. -/
@@ -411,8 +411,7 @@ theorem realize_isPfaIterGraphF_self (M : CTM.{u}) {κ f : ZFSet.{u}}
       (realize_isPfaIterLeClauseF M hκM hκOrd hfM hgM hgFn hα hLeαM (fun β hβα =>
         hInG β (ZFSet.mem_insert_of_mem κ (csIter_subset_kappa spec hα hβα)))).mpr rfl⟩
 
-/-- Uniqueness of `isPfaIterGraphF`: any `g ∈ M` satisfying `isPfaIterGraphF` equals
-`pfaIterFullGraph M hκM hκOrd hfM`. -/
+/-- Any `g ∈ M` which satisfies `isPfaIterGraphF` equals `pfaIterFullGraph M hκM hκOrd hfM`. -/
 theorem eq_pfaIterFullGraph_of_realize (M : CTM.{u}) {κ f g : ZFSet.{u}}
     (hκM : κ ∈ M.carrier) (hκOrd : ZFSet.IsOrdinal κ) (hfM : f ∈ M.carrier) (hgM : g ∈ M.carrier)
     (hReal : Realize M.carrier ZFFormula.isPfaIterGraphF
@@ -471,6 +470,6 @@ theorem eq_pfaIterFullGraph_of_realize (M : CTM.{u}) {κ f g : ZFSet.{u}}
       ⟨α, hα, hEq.trans (congrArg (ZFSet.pair α) (hgFn.2 α y _ (hEq ▸ hpr) (hAt α hα)))⟩,
     fun ⟨α, hα, hEq⟩ => hEq ▸ hAt α hα⟩
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

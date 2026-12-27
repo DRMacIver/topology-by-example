@@ -17,8 +17,9 @@ public import TopologyByExample.Forcing.Preservation.CCCClubs
 /-!
 # A model with an NSV tower
 
-A countable transitive model of ZFC and Martin's axiom for `ℵ₁` dense sets which has an NSV tower.
-So ZFC does not refute the existence of such a tower.
+There is a countable transitive model of ZFC and Martin's axiom for `ℵ₁` dense sets which has an NSV
+tower. In it the continuum, the tower number and `2^ℵ₁` are `ℵ₂`. So ZFC does not refute the
+existence of such a tower.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -32,23 +33,11 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Model6NSV
+section
 
-/-- Model 6 (Nyikos–Soukup–Veličković 1995, Theorem 0.6):
-there exists a countable transitive model `M₆` of ZFC satisfying `MA(ℵ₁)`, `𝔠 = ℵ₂`,
-`2^{ℵ₁} = 𝔠`, `¬ CH`, `𝔟 > ℵ₁`, `𝔱 = 𝔠 > ℵ₁`, no Souslin tree, `¬ ♣*`, and the existence
-of an NSV tower (`ExistsNSVTowerIn M₆.carrier`).
-
-Constructed in three ccc forcing steps over a constructible CTM `M₀ ⊨ GCH`:
-1. Add one Cohen real `c` via `Add(ω, 1)`, obtaining `M₁ = M₀[c]` and the intersected tower
-   `A(α) = B(α) ∩ c`.
-2. Force with the finite-support ccc product `ℚ = nsvProdPoset M₀ M₁` of `ω`-many copies of
-   `nsvPoset M₁ A C₀` across all ground-model clubs `C₀ ∈ clubsIn M₀`, obtaining `M₂ = M₁[H]`
-   in which `2^{ℵ₁} = ℵ₂` still holds and every `nsvPoset M₁ A C₀` is `σ`-centred.
-3. Force with the length-`ω₂` Solovay–Tennenbaum finite-support ccc iteration over `M₂`,
-   obtaining `M₆ = M₂[K] ⊨ MA(ℵ₁) + 𝔠 = ℵ₂ + 2^{ℵ₁} = 𝔠`. By three applications of
-   `ccc_club_contains_ground_club`, every club `C ∈ M₆` contains a ground-model club `C₀ ∈ M₀`,
-   so `nsvPoset M₆ A C` inherits ccc from the `σ`-centred poset `nsvPoset M₆ A C₀`. -/
+/-- There is a countable transitive model of ZFC and `MA(ℵ₁)` in which `2^ℵ₁ = 𝔱 = 𝔠 = ℵ₂`, the
+bounding number is not `ℵ₁`, there is no binary Souslin tree, `♣*` fails and there is an NSV tower
+(Nyikos–Soukup–Veličković 1995, Theorem 0.6). -/
 theorem exists_ctm_model6_nsv_ma_aleph1 :
     ∃ M₆ : CTM.{u},
       MartinAxiomAleph1In M₆.carrier ∧
@@ -175,13 +164,13 @@ theorem exists_ctm_model6_nsv_ma_aleph1 :
       (fun x hx => hC₂Sub (hC₁Sub (hC₀Sub hx))) hCCC₀
   exact ⟨M₆, hMA, hC2, hP1, hNotCH, hNotB1, hNotT1, hTC, hNotST, hNotClub, hNSV⟩
 
-/-- Relative consistency of `ExistsNSVTowerIn` with ZFC (expressed via `existsNSVTowerSentence`). -/
+/-- ZFC does not prove the negation of `existsNSVTowerSentence`. -/
 theorem not_provable_zfc_not_existsNSVTower :
     ¬ Provable zfcTheory (.not existsNSVTowerSentence) := by
   apply not_provable_zfc_not_of_ctm
   obtain ⟨M, _, _, _, _, _, _, _, _, _, hNSV⟩ := exists_ctm_model6_nsv_ma_aleph1.{0}
   exact ⟨M, satisfies_existsNSVTowerSentence.mpr hNSV⟩
 
-end Model6NSV
+end
 
 end TopologyByExample.Forcing

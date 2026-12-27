@@ -17,8 +17,9 @@ public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 /-!
 # Stages at which a Laver function names a proper poset
 
-A formula says that the value of a function at a stage is a name for a proper poset. At the other
-stages the trivial poset is used.
+A formula says that the value of a function at a stage is a triple of names which the empty
+condition forces to be a proper poset. We also define names for the poset with one element, which is
+proper in every extension.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -32,7 +33,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section LaverCSIteration
+section
 
 /-- Trivial 1-element forcing poset carrier name `{∅}` over any poset with `P.one = ∅`. -/
 def trivQP : ZFSet.{u} := check (∅ : ZFSet.{u}) {∅}
@@ -300,8 +301,9 @@ def PFAStageGood (M : Set ZFSet.{u}) [TransitiveModel M] (f β P le : ZFSet.{u})
     ZFSet.pair β (ZFSet.pair (ZFSet.pair QP Qle) Qone) ∈ f ∧
     IsGoodStageTriple M P le QP Qle Qone
 
-/-- First-order formula expressing `PFAStageGood M (ρ if_) (ρ iβ) (ρ iP) (ρ iLe)` AND extracting
-the unique `(QP, Qle, Qone)` when it holds. -/
+/-- First-order formula which says that `ρ if_` is a function, that its value at `ρ iβ` is the
+triple `((ρ iQP, ρ iQle), ρ iQone)`, and that this triple satisfies `IsGoodStageTriple` over
+`(ρ iP, ρ iLe)`. -/
 def ZFFormula.isPfaStageTripleF (if_ iβ iP iLe iQP iQle iQone : ℕ) : ZFFormula :=
   .and (isFunctionF if_)
     (.and (isGoodStageTripleF iP iLe iQP iQle iQone)
@@ -335,6 +337,6 @@ theorem realize_isPfaStageTripleF {M : Set ZFSet.{u}} [TransitiveModel M]
     refine ⟨hG, _, hwM, (realize_isPair hT hwM).mpr rfl, _, htM, (realize_isPair hT htM).mpr rfl,
       (realize_pairMemF (by simpa only [envCons_succ] using hfM)).mpr hIn⟩
 
-end LaverCSIteration
+end
 
 end TopologyByExample.Forcing

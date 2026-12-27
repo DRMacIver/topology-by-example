@@ -21,8 +21,9 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.Stages
 /-!
 # The size and the chain condition of the iteration
 
-If `κ` is supercompact, then the earlier stages lie in `V_κ`, and the iteration has size at most
-`κ` and the `κ`-chain condition.
+Let `κ` be supercompact in `M`, and let the iteration be guided by a function from `κ` to `V_κ`.
+Then the stages before `κ` lie in `V_κ`, and the iteration has size at most `κ` and the `κ`-chain
+condition in `M`.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -36,7 +37,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section LaverCSIteration
+section
 
 /-- When `κ` is supercompact in `M` and `f : κ → V_κ^M`, every proper initial stage `(P_α, le_α)`
 (`α ∈ κ`) belongs to `V_κ^M`. -/
@@ -288,6 +289,6 @@ theorem hasInjectionIn_pfaIterPoset_kappa (M : CTM.{u}) {κ f : ZFSet.{u}}
       (pfaIterPoset_subset_vStageIn M hSC hfM hfFunc))
     (hasInjectionIn_vStageIn_kappa_of_isSupercompactIn hSC)
 
-end LaverCSIteration
+end
 
 end TopologyByExample.Forcing

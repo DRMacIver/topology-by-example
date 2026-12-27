@@ -17,8 +17,11 @@ public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 /-!
 # Subsets in an extension of the ultrapower
 
-A subset of a small set in a generic extension of the model belongs to the extension of the
-ultrapower.
+Let `κ` be supercompact in `M`, let `λ` be an ordinal of `M`, and let `N` be the ultrapower of `M`
+by a normal fine `κ`-complete ultrafilter on `P_κ(λ)`. Let `P` be a poset whose set of conditions
+and order lie in `H(λ⁺)`. Then every filter which is generic for `P` over `N` is generic over `M`.
+If `λ` is an infinite cardinal of `M` and `A ∈ H(λ⁺)`, then every subset of `A` in `M[G]` belongs to
+`N[G]`.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -32,7 +35,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 theorem check_inj_pfa {one x y : ZFSet.{u}} (h : check one x = check one y) : x = y := by
   have h1 := val_check (G := ({one} : Set ZFSet.{u})) (Set.mem_singleton one) x
@@ -192,6 +195,6 @@ theorem subset_mem_ultrapower_extension (M : CTM.{u}) (poset : ForcingPoset M.ca
     (truth_eq hG'_M ((mem_heredCardLtIn hθM hθReg.1).mp hτH).1 hσM hτName hσN).mpr ⟨r, hrG', hτEq⟩
   exact ⟨τ, hτN, hτName, hValEq⟩
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

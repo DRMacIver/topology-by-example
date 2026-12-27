@@ -12,8 +12,11 @@ public import TopologyByExample.Forcing.Logic.CountableModels
 /-!
 # Conditions for all clubs at once
 
-The finite partial choices of conditions of the posets of a tower, for all clubs and all natural
-numbers. The obstacles to compatibility are sets of natural numbers in the ground model.
+For a transitive model `M` we define the finite partial functions which assign to a pair of a club
+of `ω₁` and a natural number two finite sets of triples for that club. Under GCH there are at most
+`ℵ₂` of them. Let `B ∈ M` be a tower. The numbers which lie in basic sets of both sides of such a
+function at one coordinate form a set in `M`, and so do the numbers which lie in basic sets of
+opposite sides of two such functions at a common coordinate.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -27,7 +30,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section NSVProductSetup
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -74,7 +77,7 @@ def nsvProdIdx (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
 theorem nsvProdIdx_mem : nsvProdIdx M ∈ M :=
   TransitiveModel.prod_mem clubsIn_mem TransitiveModel.omega_mem
 
-/-- Universal triple domain `(ω₁^M × ω₁^M) × ω` and raw condition domain `Fin × Fin` in `M`. -/
+/-- The set `(ω₁^M × ω₁^M) × ω` of all triples. -/
 def nsvAllTriples (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) ZFSet.omega
 
@@ -535,6 +538,6 @@ theorem nsvCrossMap_mem_and_isFunc {B : ZFSet.{u}} (hBM : B ∈ M) :
     (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hq₁, hq₂⟩, hSPW⟩,
       q₁, hq₁, q₂, hq₂, _, hSPW, rfl, rfl⟩)
 
-end NSVProductSetup
+end
 
 end TopologyByExample.Forcing

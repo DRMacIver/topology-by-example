@@ -14,8 +14,10 @@ public import TopologyByExample.Forcing.NSVTower.Stabilise
 /-!
 # Two compatible conditions
 
-Among uncountably many conditions there are two which a finite extension of a given Cohen
-condition makes compatible.
+Let `B` be an increasing `ω₁`-tower in `M`, and let `p` be a Cohen condition. Consider a family in
+`M`, with an uncountable index set, of finite partial functions such that `p` forces the Cohen real
+to avoid the bad set of each of them. Then some extension of `p` forces the Cohen real to avoid the
+numbers at which two members with different indices clash.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -29,7 +31,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section NSVGroundCombinatorics
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -110,8 +112,13 @@ private theorem cohenCond_extend_zeros {pStar NStar : ZFSet.{u}}
         · exact (hDomInv x hxOld).elim Or.inl
             (fun ⟨j, hj, hEq⟩ => Or.inr ⟨j, ZFSet.mem_insert_of_mem _ hj, hEq⟩)
 
-/-- Verify that for a pair `(q₁, q₂)` with stabilized LOW parts & traces and separated HIGH petals
-(`Δ < μ < HIGH₁ < ν < HIGH₂`), every `n ∈ nsvCrossBad B q₁ q₂` gets forced to `0` by `p'`. -/
+/-- Let `R` be the intersection of the domains of `q₁` and `q₂`, and let `μ` belong to every club
+which occurs in `R`. Suppose that at each coordinate in `R` the two functions have the same triples
+with ordinals in `Δ` and the same trace on `mStar`, that their other ordinals there lie above `μ`,
+and that those of `q₁` lie below `ν` and those of `q₂` above `ν`. Suppose also that the domain of
+`pStar` lies below `mStar` and that `pStar` takes the value `0` on the bad set of `q₁`. If `p'`
+extends `pStar` by zeros on a large enough `NStar`, then `p'` takes the value `0` at every
+`n ∈ nsvCrossBad B q₁ q₂`. -/
 private theorem nsv_lemma22_verify_cross {B q₁ q₂ R CStar Δ μ ν mStar NStar pStar p' : ZFSet.{u}}
     (hRSub : R ⊆ nsvProdIdx M) (hCStarSub : ∀ C k, ZFSet.pair C k ∈ R → CStar ⊆ C)
     (hμCStar : μ ∈ CStar) (hΔLtμ : ∀ η ∈ Δ, η ∈ μ)
@@ -248,11 +255,10 @@ private theorem nsv_lemma22_verify_cross {B q₁ q₂ R CStar Δ μ ν mStar NSt
     · exact hIfInNStar hnN (Or.inr ⟨⟨t₀, ht₀G, ξ₀, α₀, k₀, ht0Eq, hm0⟩,
         ⟨t₁, ht₁F, ξ₁, α₁, k₁, ht1Eq, hm1⟩⟩)
 
-/-- Pure Ground-Model Combinatorics of NSV Lemma 2.2: given an increasing `ω₁`-tower `B` in `M`,
-an uncountable `W ⊆ ω₁^M` in `M`, a fixed Cohen condition `pStar ∈ Add(ω, 1)`, and `qMap : W →
-nsvProdRaw M` in `M` such that every `n` in `nsvBadSet B (qMap γ)` is forced to `0` by `pStar`,
-there exist distinct `γ₁, γ₂ ∈ W` and an extension `p' ≤ pStar` in `Add(ω, 1)` forcing every `n ∈
-nsvCrossBad B (qMap γ₁) (qMap γ₂)` to `0`. -/
+/-- Let `B` be an increasing `ω₁`-tower in `M`, let `W ⊆ ω₁^M` be uncountable in `M`, and let
+`qMap : W → nsvProdRaw M` be in `M`. Suppose that `pStar ∈ Add(ω, 1)` takes the value `0` at every
+`n ∈ nsvBadSet B (qMap γ)`, for all `γ ∈ W`. Then there are distinct `γ₁, γ₂ ∈ W` and an extension
+`p'` of `pStar` which takes the value `0` at every `n ∈ nsvCrossBad B (qMap γ₁) (qMap γ₂)`. -/
 theorem nsv_lemma22_ground_combinatorics {B W pStar qMap : ZFSet.{u}}
     (hBM : B ∈ M) (hB : IsIncOmega1TowerIn M B)
     (hWM : W ∈ M) (hWUnc : ¬ IsCountableIn M W)
@@ -400,6 +406,6 @@ theorem nsv_lemma22_ground_combinatorics {B W pStar qMap : ZFSet.{u}}
       exact hInter ▸ ZFSet.mem_inter.mpr ⟨mem_dom.mpr ⟨_, hp1⟩, mem_dom.mpr ⟨_, hp2⟩⟩
     exact (hRne ⟨i, hiR⟩).elim
 
-end NSVGroundCombinatorics
+end
 
 end TopologyByExample.Forcing

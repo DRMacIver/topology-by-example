@@ -18,9 +18,10 @@ public import TopologyByExample.Forcing.LargeCardinals.StageClosure
 /-!
 # Extending generic filters along a countable support iteration
 
-A generic filter for one stage of a countable support iteration, together with a generic filter
-for the next iterand, gives one for the next stage. A generic filter for a stage extends to every
-later stage.
+Let `G` be generic over `N` for the stage `P_κ` of a countable support iteration. If `H` is generic
+over `N[G]` for the iterand at `κ`, then `G` and `H` together give a filter generic over `N` for
+`P_{κ+1}`. Every filter which is generic for a stage extends to a filter which is generic for the
+whole iteration.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -34,10 +35,10 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
-/-- Inserting a single coordinate `(κ, τ)` into `w ∈ P_κ` produces a valid condition in `P_{κ+1}`
-extending `w` with restriction `w`. -/
+/-- If `w ∈ P_κ` forces the name `τ` to belong to the iterand at `κ`, then `w ∪ {(κ, τ)}` is a
+condition in `P_{κ+1}` below `w`, and its restriction to `κ` is `w`. -/
 theorem csIterInsertCoord_props {N : CTM.{u}} {κ' κ w τ : ZFSet.{u}}
     (spec : CSIterSpec N κ') (hκ : κ ∈ κ')
     (hw : w ∈ (csIterPoset N spec (ZFSet.mem_insert_of_mem κ' hκ)).P)
@@ -773,6 +774,6 @@ theorem csIter_extend_tail_generic {N : CTM.{u}} {κ' β : ZFSet.{u}}
         ⟨h, a, hpS.2.2.1 (mem_dom.mpr ⟨y, hE ▸ h⟩), y, hE⟩⟩
     exact hG_β.upward (hSeqInv n).2 hpPβ (hRestrP ▸ hRestrLe)
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

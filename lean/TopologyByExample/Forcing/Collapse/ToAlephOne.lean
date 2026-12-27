@@ -17,7 +17,9 @@ public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 /-!
 # Collapsing a set to `ω₁`
 
-The countably closed poset of countable partial functions from `ω₁` to a set.
+We define the poset of countable partial functions from `ω₁` to a set `B`, ordered by reverse
+inclusion. It is countably closed, and for every `y ∈ B` the conditions with `y` in their range are
+dense.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -31,7 +33,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Model12Cardinals
+section
 
 /-- The `σ`-closed forcing poset `Col(ω₁, B)` of countable partial functions `ω₁^M ⇀ B`, ordered
 by reverse inclusion (`p ≤ q ↔ q ⊆ p`) with top element `∅`. -/
@@ -255,6 +257,6 @@ theorem collOmega1Poset_dense_ran {M : Set ZFSet.{u}} [TransitiveModel M]
   exact ⟨q, ZFSet.mem_sep.mpr ⟨hqP, α, hα1, ZFSet.mem_insert _ _⟩,
     (collOmega1Poset_le_iff hBM).mpr ⟨hqP, hpP, fun z hz => ZFSet.mem_insert_of_mem _ hz⟩⟩
 
-end Model12Cardinals
+end
 
 end TopologyByExample.Forcing

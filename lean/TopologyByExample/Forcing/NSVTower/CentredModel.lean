@@ -16,8 +16,10 @@ public import TopologyByExample.Forcing.Souslin.ProductCCC
 /-!
 # A model with a Souslin tree and an NSV tower
 
-A countable transitive model of Martin's axiom for `σ`-centred posets with a binary Souslin tree
-and a tower whose posets are `σ`-centred.
+The product of the posets of a tower, forced after a Cohen real, preserves the binary Souslin trees
+of the ground model. There is a countable transitive model of Martin's axiom for `σ`-centred posets
+which has a binary Souslin tree and a tower whose posets are `σ`-centred, and in which the continuum
+and `2^ℵ₁` are `ℵ₂`. So ZFC does not refute the existence of such a tower.
 
 This file was written by Gemini (Google's AI model) and revised by Codex
 (OpenAI's AI model) working under the direction of David R. MacIver.
@@ -31,12 +33,11 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section NSVProdPreservesBinarySouslinTree
+section
 
-/-- Step 2 Souslin Tree Preservation (`nsvProdPoset`): After adding a single Cohen real `c` over
-`M₀` (carrying an increasing `ω₁`-tower `B` and a normal binary Souslin tree `T₀`), forcing with
-the finite-support NSV product `Q = nsvProdPoset M₀ M₁` preserves `T₀` as a normal binary Souslin
-tree in `M₂ = M₁[H]`. -/
+/-- Let `B` be an increasing `ω₁`-tower and `T₀` a binary Souslin tree in `M₀`, and let `M₁ = M₀[c]`
+for a Cohen real `c`. If `H` is generic over `M₁` for the product `nsvProdPoset M₀ M₁`, then `T₀` is
+a binary Souslin tree in `M₁[H]`. -/
 theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
     {B T₀ : ZFSet.{u}} (hBM : B ∈ M₀.carrier) (hB : IsIncOmega1TowerIn M₀.carrier B)
     (hT₀M : T₀ ∈ M₀.carrier) (hST₀ : IsBinarySouslinTreeIn M₀.carrier T₀)
@@ -149,31 +150,15 @@ theorem nsvProdPoset_preserves_binarySouslinTree (M₀ : CTM.{u})
     exact ⟨f, hExtEq.symm ▸ hfM₂', hfFunc, hfInj⟩
   exact b3_prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M₁ Q hT₀M₁ hST₁ hProdCCC hH
 
-end NSVProdPreservesBinarySouslinTree
+end
 
-/-! ## Model 6b (`ST + MA(σ-centred) + ¬CH + ExistsSigmaCentredNSVTower`) -/
+/-! ## The model -/
 
-section Model6bNSV
+section
 
-/-- Model 6b (`ST + MA(σ-centred) + ¬CH + 𝔠 = ℵ₂ + 2^{ℵ₁} = 𝔠 + ExistsSigmaCentredNSVTower`):
-there exists a countable transitive model `M₆b` of ZFC simultaneously satisfying:
-* a normal binary Souslin tree (`ExistsBinarySouslinTreeIn`),
-* full `MA(σ-centred)` (`MartinAxiomSigmaCentredIn`),
-* `¬ CH`, `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`,
-* `𝔭 = 𝔠`, `𝔱 = 𝔠`, `¬ MA(ℵ₁)`,
-* an increasing `ω₁`-tower whose NSV club posets `P(A, C)` are all `σ`-centred
-  (`ExistsSigmaCentredNSVTowerIn`, hence also `ExistsNSVTowerIn`).
-
-Constructed in three ccc forcing steps over `M₀ = L ⊨ GCH + ⋄`:
-1. Add one Cohen real `c` via `Add(ω, 1)`, preserving `T₀` and `2^{ℵ₁} = ℵ₂`.
-2. Force with the finite-support NSV product `Q = nsvProdPoset M₀ M₁`, which preserves `T₀`
-   (`nsvProdPoset_preserves_binarySouslinTree`), preserves `2^{ℵ₁} = ℵ₂`, and makes every
-   ground-model club poset `nsvPoset M₁ A C₀` `σ`-centred.
-3. Force with the length-`ω₂` finite-support iteration of `σ`-centred posets of size `≤ ℵ₁` over
-   `M₂`, which preserves `T₀` (`fsIter_sigmaCentred_preserves_binarySouslinTree`), forces
-   `MA(σ-centred) + ¬CH + 𝔠 = ℵ₂ + 2^{ℵ₁} = 𝔠`, and keeps every club poset `nsvPoset M₆b A C`
-   `σ`-centred via `ccc_club_contains_ground_club` and
-   `nsvPoset_isSigmaCentredIn_of_separating_seq`. -/
+/-- There is a countable transitive model of ZFC and `MA(σ-centred)` in which `2^ℵ₁ = 𝔠 = ℵ₂`, there
+is a binary Souslin tree, and there is an increasing `ω₁`-tower whose posets `P(A, C)` for the clubs
+`C` are all `σ`-centred. -/
 theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
     ∃ M₆b : CTM.{u},
       ExistsBinarySouslinTreeIn M₆b.carrier ∧
@@ -320,14 +305,13 @@ theorem exists_ctm_model6b_st_ma_sigma_centred_nsv :
         ⟨hF₁M, fun t ht => nsvTriplesIn_anti hC₀SubC (hF₁S ht), hF₁Fin⟩, rfl, hDisj⟩
   exact ⟨M₆b, hST, hMASC, hNotCH, hC2, hP1, hNSVSC⟩
 
-/-- Relative consistency of `ExistsSigmaCentredNSVTowerIn` with ZFC (expressed via
-`existsSigmaCentredNSVTowerSentence`). -/
+/-- ZFC does not prove the negation of `existsSigmaCentredNSVTowerSentence`. -/
 theorem not_provable_zfc_not_existsSigmaCentredNSVTower :
     ¬ Provable zfcTheory (.not existsSigmaCentredNSVTowerSentence) := by
   apply not_provable_zfc_not_of_ctm
   obtain ⟨M, _, _, _, _, _, hNSVSC⟩ := exists_ctm_model6b_st_ma_sigma_centred_nsv.{0}
   exact ⟨M, satisfies_existsSigmaCentredNSVTowerSentence.mpr hNSVSC⟩
 
-end Model6bNSV
+end
 
 end TopologyByExample.Forcing

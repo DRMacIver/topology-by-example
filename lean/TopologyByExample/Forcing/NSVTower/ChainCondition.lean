@@ -17,7 +17,9 @@ public import TopologyByExample.Forcing.NSVTower.Stabilise
 /-!
 # The product has the countable chain condition
 
-After adding a Cohen real, the product for the tower which it cuts is ccc.
+Let `B` be an increasing `ω₁`-tower in `M₀`, and let `c` be a Cohen real over `M₀`. The product of
+the posets of all clubs of `M₀` for the tower with members `B(α) ∩ c` has the countable chain
+condition in `M₀[c]`.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -31,7 +33,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section NSVLemma22CCC
+section
 
 /-- Formula asserting `∃ p ∈ v_gSet, ZFSet.pair (ZFSet.pair v_z0 v_n) v_one ∈ p`. -/
 private def ZFFormula.nsvInCohenF (gSet z0 one n : ℕ) : ZFFormula :=
@@ -553,9 +555,9 @@ private theorem nsv_extract_forced_pairs (M₀ : CTM.{u})
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
   exact (hChoiceSpec γ (ZFSet.mem_sep.mp hγW).1 pStar (apply qMap γ) hγc).2
 
-/-- NSV Lemma 2.2 (CCC of the Finite-Support NSV Product `ℚ`): after adding a single Cohen real
-`c` over `M₀` (which carries an increasing `ω₁`-tower `B`), the finite-support NSV product
-`nsvProdPoset M₀ M₁` has the countable chain condition in `M₁`. -/
+/-- Let `B` be an increasing `ω₁`-tower in `M₀`, and let `c` be the Cohen real added to `M₀` by a
+generic filter for `Add(ω, 1)`. Then `nsvProdPoset M₀ M₁` has the countable chain condition in
+`M₁ = M₀[c]` (Nyikos–Soukup–Veličković 1995, Lemma 2.2). -/
 theorem nsvProdPoset_hasCCC (M₀ : CTM.{u})
     {B : ZFSet.{u}} (hBM : B ∈ M₀.carrier) (hB : IsIncOmega1TowerIn M₀.carrier B)
     {Gc : Set ZFSet.{u}}
@@ -745,6 +747,6 @@ theorem nsvProdPoset_hasCCC (M₀ : CTM.{u})
     (hPairInH hH hpStarH γ₂ hγ₂W)
   exact not_mem_cohenReal1_of_zero M₀ hH hp'H (hp'Zero n hnCross) hnc
 
-end NSVLemma22CCC
+end
 
 end TopologyByExample.Forcing

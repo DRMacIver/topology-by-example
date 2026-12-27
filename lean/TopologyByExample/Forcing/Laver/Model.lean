@@ -22,8 +22,10 @@ public import TopologyByExample.Forcing.Proper.Laver
 /-!
 # The Laver model
 
-Every set of `ℵ₁` reals of the extension belongs to the extension by an earlier stage, so it is
-dominated by one real. Hence the bounding number and the continuum are `ℵ₂`.
+Assume CH in `M`. Every set of at most `ℵ₁` functions from `ω` to `ω` in the extension by the
+iteration of Laver forcing belongs to the extension by an earlier stage. There is a countable
+transitive model in which the continuum, the bounding number and `2^ℵ₁` are `ℵ₂` and `2^𝔠` is less
+than `ℵ_ω`.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
@@ -35,7 +37,7 @@ namespace TopologyByExample.Forcing
 
 universe u
 
-section Model11Laver
+section
 
 /-- Any `≤ ℵ₁`-sized set `AllConds ⊆ (laverIterPoset M).P` in `M` is contained in `csIterP M
 (laverIterSpec M) α` for some `α ∈ ω₂^M`. -/
@@ -117,7 +119,8 @@ private theorem laverIter_exists_stage_containing_aleph1_conds (M : CTM.{u})
   exact hRestrEq ▸ csIterP_restrict_mem (laverIterSpec M) (isOrdinal_aleph2In.mem hα2)
     (hTrans h2M hα2) h2M hp2
 
-/-- The family as a set belongs to one intermediate model. -/
+/-- Assume CH in `M`. If `F ∈ M[G]` is a set of at most `ℵ₁` functions from `ω` to `ω`, then
+`F ∈ M[G_α]` for some stage `α ∈ ω₂^M`. -/
 theorem laverIter_catch_aleph1_set (M : CTM.{u}) (hCH : CHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (laverIterPoset M) G)
     {F : ZFSet.{u}}
@@ -247,8 +250,8 @@ theorem laverIter_catch_aleph1_set (M : CTM.{u}) (hCH : CHIn M.carrier)
     exact (hEq ξ hξ g hgF hg x (hf hx)).mpr ((hfx x (hf hx)).mp hx)
   exact hgf ▸ hgF
 
-/-- Every `ℵ₁`-sized family `F ⊆ omegaFunsIn M[G]` in the Laver extension is contained in
-`omegaFunsIn M[G_α]` for some stage `α ∈ ω₂^M`. -/
+/-- Assume CH in `M`. If `F ∈ M[G]` is a set of at most `ℵ₁` functions from `ω` to `ω`, then
+`F ⊆ omegaFunsIn M[G_α]` for some stage `α ∈ ω₂^M`. -/
 theorem laverIter_catch_aleph1_family (M : CTM.{u}) (hCH : CHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (laverIterPoset M) G)
     {F : ZFSet.{u}}
@@ -356,6 +359,6 @@ theorem exists_ctm_model11_laver :
         aleph3In_mem hGe hPowContTo3)
   exact ⟨N, hCont, hPow1Eq, hNotCH, hNotB, hNotPow⟩
 
-end Model11Laver
+end
 
 end TopologyByExample.Forcing

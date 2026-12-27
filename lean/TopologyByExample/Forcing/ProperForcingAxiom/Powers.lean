@@ -21,8 +21,8 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.Size
 /-!
 # Powers in the extension
 
-The extension satisfies `2^ℵ₀ = 2^ℵ₁ = ℵ₂`. The power set of the continuum is small if `2^κ = κ⁺`
-in the ground model.
+Let `κ` be supercompact in `M`, and consider an extension of `M` by the iteration guided by a Laver
+function. It satisfies `2^ℵ₀ = 2^ℵ₁ = ℵ₂`. If `2^κ = κ⁺` in `M`, then it satisfies `2^𝔠 < ℵ_ω`.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -36,7 +36,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Model12Cardinals
+section
 
 /-- For any `κ`-cc forcing poset of size `≤ κ` in a model where `κ` is supercompact (hence strongly
 inaccessible), `|antichainsIn M poset|^M ≤ κ`. -/
@@ -292,7 +292,9 @@ private theorem hasInjectionIn_funsIn_aleph1_kappa {M : Set ZFSet.{u}} [Transiti
         rw [hFapp γ hγ]; dsimp only [funAt]; simp only [hγ, ↓reduceIte]
         exact hSI.2.2.2.2.1 γ hγ _ hω₁κ)
 
-/-- A poset of size `κ` with the `κ`-chain condition forces `2^ℵ₁ ≤ κ` if `κ` is supercompact. -/
+/-- Let `κ` be supercompact in `M`, and let `P` be a poset of size at most `κ` with the `κ`-chain
+condition. In every extension by `P` with the same `ω₁` as `M`, the power set of `ω₁` has size at
+most `κ`. -/
 theorem powersetIn_aleph1_le_of_hasKappaCC (M : CTM.{u}) {κ : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) (P : ForcingPoset M.carrier)
     (hcc : HasKappaCC M.carrier P κ) (hsize : HasInjectionIn M.carrier P.P κ) {G : Set ZFSet.{u}}
@@ -335,8 +337,7 @@ theorem pfaIter_powerset_aleph1_le_kappa (M : CTM.{u}) {κ f : ZFSet.{u}}
     (hasInjectionIn_pfaIterPoset_kappa M hSC hfLaver.1 hfLaver.2.1) hG_κ
     (pfaIterPoset_preserves_aleph1 M hSC.1 hSC.2.2.1.1.1 hfLaver.1 hG_κ)
 
-/-- `𝔠 = ℵ₂` and `2^{ℵ₁} = 𝔠` in Model 12 (combining `PFA → MA(ℵ₁) → ¬ CH`, `ℵ₂^{M[G_κ]} = κ`, and
-`2^{ℵ₁} ≤ κ`). -/
+/-- `𝔠 = ℵ₂` and `2^{ℵ₁} = 𝔠` in `M[G_κ]`. -/
 theorem pfaIter_continuum_and_powerAleph1 (M : CTM.{u}) {κ f : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) (hfLaver : IsLaverFunctionIn M.carrier κ f)
     {G_κ : Set ZFSet.{u}}
@@ -463,6 +464,6 @@ theorem pfaIter_not_powerContinuumGeAlephOmega (M : CTM.{u}) {κ f : ZFSet.{u}}
           (TransitiveModel.powersetIn_mem aleph2In_mem) (alephNatIn_mem 3) hPPWToPow2 hPow2To3))
   exact not_hasInjectionIn_cardSuccIn (alephNatIn_mem 3) h4To3
 
-end Model12Cardinals
+end
 
 end TopologyByExample.Forcing

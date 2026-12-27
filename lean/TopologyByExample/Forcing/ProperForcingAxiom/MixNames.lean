@@ -19,8 +19,8 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.GoodStages
 /-!
 # Names which are always proper posets
 
-Every proper poset of a generic extension is the value of a name which the empty condition forces
-to be a proper poset.
+Let `P` be a poset of `M` with greatest element `∅`. Every proper poset of a generic extension by
+`P` is the value of a triple of names which the condition `∅` forces to be a proper poset.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -34,7 +34,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 /-- Given any proper forcing poset `Q` in `M[G]` (for `P` with `P.one = ∅`), there exist `P`-names
 `QP', Qle', Qone' ∈ M` forced by `∅` to be a proper forcing poset (`IsGoodStageTriple M P.P P.le
@@ -143,6 +143,6 @@ theorem mixProperPosetNames (M : CTM.{u}) (poset : ForcingPoset M.carrier)
           (hasInjectionIn_of_subset hPMH fun z hz => by
             rw [ZFSet.mem_singleton.mp hz]; exact zfNat_mem_omega 0))⟩
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

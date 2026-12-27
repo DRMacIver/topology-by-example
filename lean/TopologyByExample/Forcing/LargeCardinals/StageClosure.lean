@@ -15,10 +15,12 @@ public import TopologyByExample.Forcing.Internal.NamePools
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
 
 /-!
-# Closure of `V_κ` for a supercompact cardinal
+# Closure of `V_κ` for a cardinal of a model
 
-For a supercompact cardinal `κ` of the model, `V_κ` is closed under pairs, products, power sets
-and pools of names.
+Let `κ` be an uncountable cardinal of a transitive model `M`. Then `V_κ` of `M` is closed under
+pairs, products, power sets and pools of names, and it contains every subset in `M` of each of its
+members. If `κ` is regular, then every subset in `M` of `V_κ` of size less than `κ` belongs to
+`V_κ`.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -32,9 +34,9 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section LaverCSIteration
+section
 
-section VStageClosure
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -46,7 +48,7 @@ theorem isOrdinal_succ {α : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) :
       (fun h => hα.isTransitive.mem_trans hv h))),
     fun u hu => (ZFSet.mem_insert_iff.mp hu).elim (fun h => h ▸ hα) (fun h => hα.mem h)⟩
 
-/-- For an infinite cardinal `κ` in `M`, `κ.rank` is closed under `+ 1`. -/
+/-- For an uncountable cardinal `κ` in `M`, `κ.rank` is closed under `+ 1`. -/
 private theorem rank_add_one_lt_of_isCardinalIn {κ : ZFSet.{u}} (hκM : κ ∈ M)
     (hWκ : ZFSet.omega.{u} ∈ κ) (hκCard : IsCardinalIn M κ) {r : Ordinal.{u}}
     (hr : r < κ.rank) : r + 1 < κ.rank := by
@@ -431,8 +433,8 @@ theorem mem_vStageIn_of_subset_and_small {κ y : ZFSet.{u}} (hκM : κ ∈ M)
     · exact ZFSet.rank_lt_of_mem ((hκReg.1.1.mem hγκ).isTransitive.mem_trans huα hαγ)
   exact lt_of_lt_of_le hzLt (hSuccLe.trans (le_of_lt (Order.lt_succ _)))
 
-end VStageClosure
+end
 
-end LaverCSIteration
+end
 
 end TopologyByExample.Forcing

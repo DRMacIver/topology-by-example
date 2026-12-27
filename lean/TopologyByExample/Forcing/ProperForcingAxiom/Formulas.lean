@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section ClubProperAndPFA
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -354,8 +354,8 @@ theorem realize_isClubProperWitnessF (poset : ForcingPoset M)
       realize_isNGenericF_iff poset (by simpa using hP) (by simpa using hLe) (by simpa using hXM)]
     simp only [envCons_zero, envCons_succ, hLe]; rfl
 
-/-- Universe-independent first-order formula expressing: "`(v_iP, v_ile, v_ione)` is a proper
-forcing poset" (for arbitrary universe `u`!). -/
+/-- First-order formula expressing that `(v_iP, v_ile, v_ione)` is a proper forcing poset. It does
+not depend on the universe `u`. -/
 def ZFFormula.isProperPosetF (iP ile ione : ℕ) : ZFFormula :=
   .and (isRawForcingPosetF iP ile ione)
     (.ex (.and (isOmega 0)
@@ -417,6 +417,6 @@ theorem realize_isProperPosetF {iP ile ione : ℕ} {ρ : ℕ → ZFSet.{u}}
       (by simp) (by simp [mkForcingPosetOfRaw]) (by simp [mkForcingPosetOfRaw])
       (by simp [mkForcingPosetOfRaw]) (by simp [mkForcingPosetOfRaw]) hgM).mpr hgWit
 
-end ClubProperAndPFA
+end
 
 end TopologyByExample.Forcing

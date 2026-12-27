@@ -28,7 +28,7 @@ universe u
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-section LaverFusion
+section
 
 /-- `LaverLeAt M n T' T`: `T' ≤_n T` in Laver forcing — `T' ⊆ T` share the same stem `s` and
 `KeepNodes T s n ⊆ T'`. -/
@@ -57,7 +57,7 @@ theorem LaverLeAt.mono {m n T' T : ZFSet.{u}} (hmW : m ∈ ZFSet.omega.{u})
   obtain ⟨hT', hT, hSub, s, hs, hs', hKeep⟩ := h
   exact ⟨hT', hT, hSub, s, hs, hs', fun t ht => hKeep (KeepNodes.mono hT hs hmW hnW hmn ht)⟩
 
-/-- The sequence `n ↦ ≤_n` of Axiom A partial orders on `laverPoset M` as a set in `M`. -/
+/-- The order `≤_n` on `laverP M` as a set of pairs. -/
 noncomputable def laverLeAtSet (M : Set ZFSet.{u}) [TransitiveModel M] (n : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (fun pr => ∃ T' T, pr = ZFSet.pair T' T ∧ LaverLeAt M n T' T)
@@ -484,6 +484,6 @@ theorem laver_fusion {seq : ZFSet.{u}} (hseqM : seq ∈ M)
   exact ⟨hTinfTree, (hTn m).1, fun t ht => (hMemTinf t).mp ht m,
     s, (hTn m).2, hStemInf, hKeepInTinf m⟩
 
-end LaverFusion
+end
 
 end TopologyByExample.Forcing

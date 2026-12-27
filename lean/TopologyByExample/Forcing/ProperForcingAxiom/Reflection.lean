@@ -26,8 +26,10 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.UltrapowerProper
 /-!
 # Reflection of proper posets
 
-A proper poset of the extension has, in an extension of the ultrapower, a filter whose image under
-the lifted embedding is a set.
+Let `κ` be supercompact in `M`, and let `V` be an extension of `M` by the iteration guided by a
+Laver function. For every proper poset `Q` of `V` there are an elementary embedding of `V` into a
+countable transitive model and a filter generic for `Q` over `V` whose pointwise image is a set of
+that model. The embedding fixes the elements of `V_κ` of `M`.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -41,7 +43,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 /-- Given a surjection `e : λ ↠ dom QP'` in `M`, builds `je : λ → ran (j_U e)` inside `N_U`
 satisfying `apply je α = j_U (apply e α)` for all `α ∈ λ`. -/
@@ -441,10 +443,10 @@ theorem exists_lifted_H_mem (M : CTM.{u}) {κ f lam U QP' Qle' Qone' : ZFSet.{u}
     exact ⟨apply je α, p, hPrIn, hG₁Sub p hpG₁,
       by rw [hjeEq, hLiftVal σ (TransitiveModel.trans hDomM hσDom) hσName]⟩
 
-/-- For any proper forcing poset `Q` in the Model 12 extension `M[G_κ]`, there exists a countable
-transitive model `N_ext`, an elementary embedding `liftEmb : M[G_κ] ≺ N_ext` fixing `V_κ^M`, a
-filter `H` on `Q` meeting EVERY dense set `D ∈ 𝒫^{M[G_κ]}(Q.P)`, AND a set `H' ∈ N_ext` equal to
-`{ liftEmb q | q ∈ H }`. -/
+/-- Let `κ` be supercompact in `M`, let `f` be a Laver function, and let `Q` be a proper poset in
+`M[G_κ]`. Then there are a countable transitive model `N_ext`, an elementary embedding
+`liftEmb : M[G_κ] ≺ N_ext` fixing the elements of `V_κ^M`, a filter `H` generic for `Q` over
+`M[G_κ]`, and a set `H' ∈ N_ext` equal to `{ liftEmb q | q ∈ H }`. -/
 theorem pfa_reflection_lemma (M : CTM.{u}) {κ f : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ) (hfLaver : IsLaverFunctionIn M.carrier κ f)
     {G_κ : Set ZFSet.{u}}
@@ -652,6 +654,6 @@ theorem pfa_reflection_lemma (M : CTM.{u}) {κ f : ZFSet.{u}}
   exact ⟨N_U.extend (pfaIterPoset N_U hκ'N hκ'Ord hf'N) hG_full, liftEmb, H, H',
     hLiftMem, hLiftElem, hLiftFix, hH_MG, hH'Mem, hH'Iff⟩
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

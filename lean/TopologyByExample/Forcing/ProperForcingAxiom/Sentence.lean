@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section ClubProperAndPFA
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -154,6 +154,6 @@ theorem satisfies_pfaSentence : Satisfies M pfaSentence ↔ PFAIn M := by
       rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hHM)]
       exact hMeet D hD𝒟
 
-end ClubProperAndPFA
+end
 
 end TopologyByExample.Forcing

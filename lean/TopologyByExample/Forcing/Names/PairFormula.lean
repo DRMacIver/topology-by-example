@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 /-- First-order formula expressing `ρ iw = upairName (ρ i0) (ρ ia) (ρ ib)`. -/
 def ZFFormula.isUpairNameF (i0 ia ib iw : ℕ) : ZFFormula :=
@@ -113,6 +113,6 @@ theorem realize_isOpairName0F {M : Set ZFSet.{u}} [TransitiveModel M]
       (realize_isUpairNameF (by simpa using h0M) (by simpa using hu1M)
         (by simpa only [envCons_zero] using hu2M) (by simpa only [envCons_succ] using hwM)).mpr hEq⟩
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing

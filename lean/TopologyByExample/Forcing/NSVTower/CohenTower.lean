@@ -12,8 +12,8 @@ public import TopologyByExample.Forcing.Logic.CountableModels
 /-!
 # A tower cut by a Cohen real
 
-Under CH there is an increasing tower of length `ω₁`. Its members meet a Cohen real in a tower of
-the extension.
+Under CH there is an increasing tower of length `ω₁`. If `B` is such a tower in `M` and `c` is a
+Cohen real over `M`, then the sets `B(α) ∩ c` form an increasing tower of length `ω₁` in `M[c]`.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -27,7 +27,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section Step1CohenTower
+section
 
 /-- From `CHIn M`, construct an increasing `ω₁`-tower `B ∈ M` by taking `B(α) = ω \ T(α + 1)`
 where `T` is the decreasing `ω₁`-tower from `chIn_implies_towerNumberEqAleph1In`. -/
@@ -434,6 +434,6 @@ theorem exists_cohen_intersected_tower (M : CTM.{u}) {B : ZFSet.{u}} (hBM : B �
       obtain ⟨hnB, hnNotA⟩ := ZFSet.mem_sdiff.mp hnDiff
       exact hnNotA (ZFSet.mem_inter.mp (hN n (ZFSet.mem_inter.mpr ⟨hnB, hnc⟩) hNn)).1
 
-end Step1CohenTower
+end
 
 end TopologyByExample.Forcing

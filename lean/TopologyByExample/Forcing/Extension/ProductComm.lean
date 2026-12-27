@@ -13,8 +13,9 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 /-!
 # Exchanging the factors of a product
 
-For generic filters of two posets of the ground model, the order in which they are added does not
-matter.
+Let `P` and `Q` be posets of a countable transitive model `M`, let `G` be generic for `P` over `M`,
+and let `H` be generic for `Q` over `M[G]`. Then `H` is generic for `Q` over `M`, `G` is generic for
+`P` over `M[H]`, and `M[G][H] = M[H][G]`.
 
 This file was written by Gemini (Google's AI model) and revised by Codex
 (OpenAI's AI model) working under the direction of David R. MacIver.
@@ -28,7 +29,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section GenericExtensionMinimalityAndProductComm
+section
 
 /-- If `p ∈ M` is a function with finite domain in `M`, then `p` itself is finite in `M`. -/
 theorem isFiniteIn_of_isFunction_dom_finite {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -119,11 +120,10 @@ theorem cohenPoset_one_eq_of_subset {M₀ M₀' : Set ZFSet.{u}}
   ext pr
   simp only [cohenPoset, ZFSet.mem_sep, hPEq']
 
-/-- Product Forcing Commutativity: given forcing posets `P, Q` in `M₀`, an `M₀`-generic `G₁` for
-`P` yielding `M₁ = M₀[G₁]`, a poset `Q₁` in `M₁` with the same underlying `(P, le, one)` as `Q`,
-an `M₁`-generic `G₂` for `Q₁`, and a poset `P'` in `M₀' = M₀[G₂]` with the same `(P, le, one)` as
-`P`: `G₂` is `M₀`-generic for `Q`, `G₁` is `M₀'`-generic for `P'`, and the two iterated extensions
-coincide (`M₀[G₁][G₂] = M₀[G₂][G₁]`). -/
+/-- Let `P` and `Q` be posets of `M₀`, let `G₁` be generic for `P` over `M₀`, and let `G₂` be
+generic over `M₀[G₁]` for a poset `Q₁` of `M₀[G₁]` with the same `P`, `le` and `one` as `Q`. Then
+`G₂` is generic for `Q` over `M₀`. If `P'` is a poset of `M₀[G₂]` with the same `P`, `le` and `one`
+as `P`, then `G₁` is generic for `P'` over `M₀[G₂]`, and `M₀[G₁][G₂] = M₀[G₂][G₁]`. -/
 theorem prod_generic_comm (M₀ : CTM.{u})
     (P Q : ForcingPoset M₀.carrier)
     {G₁ : Set ZFSet.{u}} (hG₁ : IsGeneric P G₁)
@@ -144,6 +144,6 @@ theorem prod_generic_comm (M₀ : CTM.{u})
   subst P'
   exact ⟨hG₁', he⟩
 
-end GenericExtensionMinimalityAndProductComm
+end
 
 end TopologyByExample.Forcing

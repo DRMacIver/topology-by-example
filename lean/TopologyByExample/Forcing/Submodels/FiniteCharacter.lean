@@ -25,11 +25,12 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section ClubProperAndPFA
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- `skolemStep` monotonicity and stage monotonicity. -/
+/-- If `X₁ ⊆ X₂ ⊆ A`, then each finite stage of the recursion for the Skolem hull of `X₁` is
+contained in the same stage for `X₂`. -/
 private theorem skolemRecStep_wfRec_mono {A R X₁ X₂ : ZFSet.{u}}
     (hX₁A : X₁ ⊆ A) (hX₂A : X₂ ⊆ A) (hSub : X₁ ⊆ X₂) (n : ℕ) :
     wfRec (skolemRecStep A R (finSeqs A) (satRel A) X₁) (zfNat.{u} n) ⊆
@@ -49,8 +50,8 @@ private theorem skolemRecStep_wfRec_mono {A R X₁ X₂ : ZFSet.{u}}
       obtain ⟨k, v, hpEq, hvY₁⟩ := hRng p hp
       exact ⟨k, v, hpEq, ih hvY₁⟩
 
-/-- Concatenate two finite sequences `s₁ : m₁ → X` and `s₂ : m₂ → X` into a finite sequence `s :
-(m₁ + m₂) → X` with `ran s = ran s₁ ∪ ran s₂`. -/
+/-- For two finite sequences `s₁, s₂` in `X` there is a finite sequence in `X` whose range contains
+the ranges of `s₁` and `s₂`. -/
 private theorem exists_finSeq_union_ran {X s₁ s₂ : ZFSet.{u}}
     (hs₁ : s₁ ∈ finSeqs X) (hs₂ : s₂ ∈ finSeqs X) :
     ∃ s ∈ finSeqs X, ran s₁ ⊆ ran s ∧ ran s₂ ⊆ ran s := by
@@ -210,6 +211,6 @@ theorem skolemHull_finite_char {A R X B : ZFSet.{u}} (hXA : X ⊆ A) (hBA : B �
   obtain ⟨s, hsIn, hxs⟩ := hStage n x hxn
   exact ⟨s, hsIn, skolemHull_mem_iff.mpr ⟨n, hxs⟩⟩
 
-end ClubProperAndPFA
+end
 
 end TopologyByExample.Forcing

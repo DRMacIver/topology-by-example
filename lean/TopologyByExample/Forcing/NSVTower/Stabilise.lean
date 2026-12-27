@@ -13,8 +13,12 @@ public import TopologyByExample.Forcing.NSVTower.Conditions
 /-!
 # Uncountable families of conditions
 
-An uncountable family of conditions has an uncountable subfamily whose members agree on the root
-of a `Δ`-system and have the same small parts and traces.
+Consider an uncountable family of finite partial functions as in the product for a tower, whose
+domains all contain a finite set `R` of coordinates. For every finite set `Δ` and every `m ∈ ω`
+there is an uncountable subfamily whose members have, at each coordinate in `R`, the same triples
+with ordinals in `Δ` and the same trace on `m`. We also show that finitely many clubs contain a
+common club, and that uncountably many members of a `Δ`-system of finite sets of countable ordinals
+lie above a given ordinal outside the root.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -28,7 +32,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section NSVGroundCombinatorics
+section
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
@@ -529,8 +533,8 @@ theorem exists_ordSupport_map {W₁ R qMap : ZFSet.{u}}
     (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hγW, hSupFin _ (apply_mem_codomain hqFunc hγW)⟩,
       γ, hγW, _, hSupFin _ (apply_mem_codomain hqFunc hγW), rfl, rfl⟩)⟩
 
-/-- Stabilize the LOW part `F_side(γ, i) ∩ ((Δ × Δ) × ω)` at a single coordinate `i` on an
-uncountable subset `U' ⊆ U`. -/
+/-- On an uncountable subset `U' ⊆ U` the part in `(Δ × Δ) × ω` of the set of triples `F_side(γ, i)`
+at a single coordinate `i` does not depend on `γ`. -/
 private theorem stabilize_single_low {U qMap i Δ : ZFSet.{u}}
     (hUM : U ∈ M) (hqM : qMap ∈ M) (hiM : i ∈ M) (hΔM : Δ ∈ M)
     (hUUnc : ¬ IsCountableIn M U) (hΔFin : IsFiniteIn M Δ)
@@ -655,8 +659,8 @@ private theorem stabilize_single_low {U qMap i Δ : ZFSet.{u}}
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
   exact (hLowVal γ hγU F₀ F₁ hp).symm.trans hLEq.symm
 
-/-- Stabilize the initial-segment hit trace `{ n ∈ mStar | ∃ t ∈ F_side(γ, i), hit B t n }` at a
-single coordinate `i` on an uncountable subset `U' ⊆ U`. -/
+/-- On an uncountable subset `U' ⊆ U` the trace `{ n ∈ mStar | ∃ t ∈ F_side(γ, i), hit B t n }` at a
+single coordinate `i` does not depend on `γ`. -/
 private theorem stabilize_single_trace {U qMap B i mStar : ZFSet.{u}}
     (hUM : U ∈ M) (hqM : qMap ∈ M) (hBM : B ∈ M) (hiM : i ∈ M) (hmW : mStar ∈ ZFSet.omega)
     (hUUnc : ¬ IsCountableIn M U) (hqFunc : ZFSet.IsFunc U (nsvProdRaw M) qMap)
@@ -798,8 +802,10 @@ private theorem stabilize_single_trace {U qMap B i mStar : ZFSet.{u}}
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hqFn.2 i _ _ hp' hp)
   exact ⟨t, ht, hHit⟩
 
-/-- Stabilize LOW parts and initial-segment hit traces on EVERY coordinate `i ∈ R` simultaneously
-(by induction on the finite size of `R`). -/
+/-- Let `R` be a finite set contained in the domain of `qMap γ` for all `γ ∈ W₃`, where `W₃` is
+uncountable, and let `Δ` be finite. Then there is an uncountable `W₄ ⊆ W₃` such that for `γ ∈ W₄`
+the two sets of triples of `qMap γ` at each `i ∈ R` have the same part in `(Δ × Δ) × ω` and the same
+trace on `mStar`. -/
 theorem stabilize_on_root {W₃ R qMap B Δ mStar : ZFSet.{u}}
     (hW₃M : W₃ ∈ M) (hRM : R ∈ M) (hqM : qMap ∈ M) (hBM : B ∈ M) (hΔM : Δ ∈ M)
     (hmW : mStar ∈ ZFSet.omega) (hW₃Unc : ¬ IsCountableIn M W₃)
@@ -908,7 +914,7 @@ theorem stabilize_on_root {W₃ R qMap B Δ mStar : ZFSet.{u}}
   exact hStab j (zfNat_mem_iff.mp hjW) i hji γ₁ hγ₁ γ₂ hγ₂ F₀ F₁ G₀ G₁ hp1 hp2
 
 /-- For any finite subset `E ⊆ ω₁^M` and any increasing `ω₁`-tower `B`, there is a single
-`NStar ∈ ω` bounding `B(α) \ B(ξ)` for EVERY pair `α, ξ ∈ E` with `α ∈ ξ`. -/
+`NStar ∈ ω` which bounds `B(α) \ B(ξ)` for every pair `α, ξ ∈ E` with `α ∈ ξ`. -/
 theorem exists_omega_bound_of_fin_ord_pairs {B E : ZFSet.{u}}
     (hB : IsIncOmega1TowerIn M B) (hESub : E ⊆ aleph1In M) (hEFin : IsFiniteIn M E) :
     ∃ NStar ∈ ZFSet.omega, ∀ α ∈ E, ∀ ξ ∈ E, α ∈ ξ →
@@ -976,6 +982,6 @@ theorem exists_omega_bound_of_fin_ord_pairs {B E : ZFSet.{u}}
   obtain ⟨j₂, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega k) hj₂W)
   exact hN j₁ (zfNat_mem_iff.mp hj₁W) j₂ (zfNat_mem_iff.mp hj₂W) α ξ hj₁α hj₂ξ hlt n hnW hnα hnξ
 
-end NSVGroundCombinatorics
+end
 
 end TopologyByExample.Forcing

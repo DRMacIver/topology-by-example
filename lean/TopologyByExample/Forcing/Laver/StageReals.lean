@@ -22,8 +22,10 @@ public import TopologyByExample.Forcing.Proper.Laver
 /-!
 # The Laver reals of the stages
 
-The generic filter for the iterand at a stage, and the Laver real which it gives. The reals of
-different stages are different.
+Let `G` be generic over `M` for the iteration of Laver forcing of length `ω₂`. For each `α < ω₂` it
+gives a filter which is generic for Laver forcing over the extension `M[G_α]` by the stage `α`, and
+so a Laver real. The sequence of these reals has a name in `M`. If CH holds in `M`, then `M[G]` has
+at least `ℵ₂` reals.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
@@ -35,9 +37,9 @@ namespace TopologyByExample.Forcing
 
 universe u
 
-/-! ## The reals of the stages, and the model -/
+/-! ## The reals of the stages -/
 
-section Model11Laver
+section
 
 /-- Restricted generic filter `G_α := G ∩ P_α` for `α ≤ ω₂^M`. -/
 def laverStageGeneric (M : CTM.{u}) {α : ZFSet.{u}}
@@ -413,8 +415,8 @@ theorem stageLaverFilter_isGeneric (M : CTM.{u}) {α : ZFSet.{u}} (hα : α ∈ 
       · rw [hT1Eq]; exact (laverPoset Mα).le_refl _ (mem_laverP.mpr finSeqs_omega_isLaverTree)
       · rw [hT2Eq]; exact (laverPoset Mα).le_refl _ (mem_laverP.mpr finSeqs_omega_isLaverTree)
 
-/-- Build the set `{ opairName ∅ (check ∅ α) (opairName ∅ (check ∅ n) (check ∅ k)) | α ∈ ω₂, n ∈
-ω, k ∈ ω }` in `M`. -/
+/-- The map `(α, (n, k)) ↦ opairName ∅ (check ∅ α) (opairName ∅ (check ∅ n) (check ∅ k))` on
+`ω₂ × (ω × ω)` belongs to `M`. -/
 theorem exists_laverTriplesNameMap (M : CTM.{u}) :
     ∃ Ψ ∈ M.carrier,
       ZFSet.IsFunc (ZFSet.prod (aleph2In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}))
@@ -504,7 +506,8 @@ theorem exists_laverTriplesNameMap (M : CTM.{u}) :
       have hyS : y ∈ S := (hSMem y).mpr ⟨hyM, _, ht, hyP⟩
       exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ht, hyS⟩, _, ht, y, hyS, rfl, hyP⟩⟩
 
-/-- Clean `laverIterPoset M`-name for the relation `R = { (α, (n, k)) | (n, k) ∈ ℓ_α }`. -/
+/-- A `laverIterPoset M`-name for the relation `{ (α, (n, k)) | (n, k) ∈ ℓ_α }`, where `ℓ_α` is the
+Laver real of stage `α`. -/
 noncomputable def laverAllRealsName (M : CTM.{u}) : ZFSet.{u} :=
   let Ψ := (exists_laverTriplesNameMap M).choose
   ZFSet.sep (fun z => ∃ α ∈ aleph2In M.carrier, ∃ n ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
@@ -932,8 +935,7 @@ private theorem stageLaverReal_mem_later (M : CTM.{u}) {G : Set ZFSet.{u}}
         n, hn, k, hk, pβ, hpβP, rfl, hInAll⟩, hpβGβ, ?_⟩
     rw [val_opairName h0Gβ, val_check h0Gβ, val_check h0Gβ]
 
-/-- The `ω₂`-many stage Laver reals are pairwise distinct and form an injection `ω₂ ↪ 𝒫^{M[G]}(ω)`
-inside `M[G]`. -/
+/-- If CH holds in `M`, then `ω₂` injects into `𝒫^{M[G]}(ω)` inside `M[G]`. -/
 theorem laverIter_aleph2_injects_powerset_omega (M : CTM.{u}) (hCH : CHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (laverIterPoset M) G) :
     let MG := (M.extend (laverIterPoset M) hG).carrier
@@ -1037,6 +1039,6 @@ theorem laverIter_aleph2_injects_powerset_omega (M : CTM.{u}) (hCH : CHIn M.carr
   exact hasInjectionIn_trans h2MG hPWW (TransitiveModel.powersetIn_mem hW) hfInj
     (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW hasInjectionIn_omega_prod_omega)
 
-end Model11Laver
+end
 
 end TopologyByExample.Forcing

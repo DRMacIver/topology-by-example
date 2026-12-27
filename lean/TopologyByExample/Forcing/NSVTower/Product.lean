@@ -13,8 +13,12 @@ public import TopologyByExample.Forcing.NSVTower.Conditions
 /-!
 # The product of the posets of a tower
 
-The finite support product of countably many copies of the poset for each club. A generic filter
-for it separates the conditions for each club by a sequence of sets.
+Let `M₀ ⊆ M₁` be transitive models with the same `ω₁`, let `B` be a tower in `M₀` and let `c ⊆ ω` be
+a set in `M₁`. We define in `M₁` the finite support product of countably many copies of the poset of
+each club of `M₀` for the sets `B(α) ∩ c`. Let `H` be generic for it over `M₁`. For each club of
+`M₀` there is in `M₁[H]` a sequence of sets `X(n) ⊆ ω` such that every condition `(F₀, F₁)` of the
+poset of the club has an `n` for which `X(n)` contains the basic sets of the triples in `F₀` and is
+disjoint from those of the triples in `F₁`.
 
 This file was written by Gemini (Google's AI model) and refactored by
 Antigravity (Google's AI model) working under the direction of David R. MacIver.
@@ -28,7 +32,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section NSVProductPoset
+section
 
 /-- Underlying condition set of the finite-support NSV product `ℚ` in `M₁`: raw ground-model
 finite partial functions `q ∈ nsvProdRaw M₀` whose bad set `nsvBadSet B q` is disjoint from `c`. -/
@@ -416,7 +420,7 @@ theorem nsvProdPoset_compat_iff {M₀ M₁ : Set ZFSet.{u}} [TransitiveModel M�
     exact ⟨nsvProdJoin M₀ q₁ q₂, hJP, mem_nsvProdLe.mpr ⟨hJP, hq₁, hE1⟩,
       mem_nsvProdLe.mpr ⟨hJP, hq₂, hE2⟩⟩
 
-/-- Size bound: if `M₀ ⊨ GCH` and `ω₂^{M₁} = ω₂^{M₀}`, then `ℚ.P ↪ ω₂^{M₁}` in `M₁`. -/
+/-- If `M₀ ⊨ GCH` and `ω₂^{M₁} = ω₂^{M₀}`, then `ℚ.P ↪ ω₂^{M₁}` in `M₁`. -/
 theorem hasInjectionIn_nsvProdPoset_aleph2 {M₀ M₁ : Set ZFSet.{u}}
     [TransitiveModel M₀] [TransitiveModel M₁] (hSub : M₀ ⊆ M₁)
     (hGCH : GCHIn M₀) (h2Eq : aleph2In M₁ = aleph2In M₀)
@@ -548,8 +552,8 @@ private theorem nsvProd_xSeq_exists {M₀ : Set ZFSet.{u}} [TransitiveModel M₀
   exact apply_eq_of_mem (isFunction_of_isFunc hXSeqFunc)
     (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hnW, hSPW⟩, n, hnW, _, hSPW, rfl, rfl⟩)
 
-/-- For any `(F₀, F₁) ∈ nsvPosetP M₁ A C₀`, the set of conditions in `ℚ` placing `(F₀, F₁)` on
-some coordinate `(C₀, n)` is dense in `ℚ` and belongs to `M₁`. -/
+/-- For any `(F₀, F₁) ∈ nsvPosetP M₁ A C₀`, the set of conditions in `ℚ` whose value `(G₀, G₁)` at
+some coordinate `(C₀, n)` satisfies `F₀ ⊆ G₀` and `F₁ ⊆ G₁` is dense in `ℚ` and belongs to `M₁`. -/
 theorem nsvProd_dense_sep {M₀ M₁ : Set ZFSet.{u}}
     [TransitiveModel M₀] [TransitiveModel M₁]
     (hSub : M₀ ⊆ M₁) (h1Eq : aleph1In M₁ = aleph1In M₀)
@@ -776,6 +780,6 @@ theorem nsvProdPoset_generic_separates {M₀ : Set ZFSet.{u}} [TransitiveModel M
       ⟨hmW, ZFSet.pair C₀ n, H₀, H₁, hpr1, t₀, hG0'H ht₀G', t₁, hG1H (hF1G htF₁),
         hHitB0, hHitB1⟩) hmc
 
-end NSVProductPoset
+end
 
 end TopologyByExample.Forcing

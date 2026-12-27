@@ -20,8 +20,10 @@ public import TopologyByExample.Forcing.Proper.Laver
 /-!
 # The countable support iteration of Laver forcing
 
-The iteration of length `ω₂`. It is proper, and under CH it has the `ℵ₂`-chain condition. Under
-GCH we bound the powers in its extension.
+The countable support iteration of length `ω₂` whose iterand at each stage is Laver forcing of the
+extension by that stage. It is proper in `M`, and it has the `ℵ₂`-chain condition if CH holds in
+`M`. If GCH holds in `M`, then `2^ℵ₀` and `2^ℵ₁` are at most `ℵ₂` and `2^ℵ₂` is at most `ℵ₃` in the
+extension.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
@@ -33,10 +35,9 @@ namespace TopologyByExample.Forcing
 
 universe u
 
-section LaverIterationSpec
+section
 
-/-- Stage `ForcedPosetData` for Laver forcing over any `P : ForcingPoset M.carrier`
-(`P.one = ∅`). -/
+/-- The names for Laver forcing of the extension by `P`, where `P.one = ∅`. -/
 noncomputable def laverStageForced (M : CTM.{u}) (P : ForcingPoset M.carrier) (hOne : P.one = ∅) :
     ForcedPosetData M P where
   B := laverNiceB M.carrier P.P P.le
@@ -84,7 +85,7 @@ noncomputable def laverStageForced (M : CTM.{u}) (P : ForcingPoset M.carrier) (h
     rw [hτEq G hG]; ext x; rw [ZFSet.mem_inter]
     exact ⟨fun h => h.1, fun hx => ⟨hx, hMemQP.2.1 hx⟩⟩
 
-/-- The Length-`ω₂^M` Countable-Support Laver Iteration Specification (`laverIterSpec M`). -/
+/-- The countable support iteration of Laver forcing of length `ω₂^M`. -/
 noncomputable def laverIterSpec (M : CTM.{u}) : CSIterSpec M (aleph2In M.carrier) where
   κ_mem := by have : TransitiveModel M.carrier := M.model; exact aleph2In_mem
   κ_ord := by have : TransitiveModel M.carrier := M.model; exact isOrdinal_aleph2In
@@ -168,14 +169,14 @@ theorem laverIterSpec_isoFixed (M : CTM.{u}) : CSIterStageIsoFixed M (laverIterS
 theorem laverIterPoset_isProper (M : CTM.{u}) : IsProperIn M.carrier (laverIterPoset M) :=
   csIter_isProper (laverIterSpec M) (laverIterSpec_allProper M)
 
-/-- `laverIterPoset M` satisfies `HasAleph2CC`. -/
+/-- If CH holds in `M`, then `laverIterPoset M` has the `ℵ₂`-chain condition in `M`. -/
 theorem laverIterPoset_hasAleph2CC (M : CTM.{u}) (hCH : CHIn M.carrier) :
     HasAleph2CC M.carrier (laverIterPoset M) :=
   (hasKappaCC_aleph2In_iff (laverIterPoset M)).mp
     (csIter_hasAleph2CC_of_ch (laverIterSpec M) hCH
       (laverIterSpec_allProper M) (laverIterSpec_isoFixed M))
 
-end LaverIterationSpec
+end
 
 /-- Cardinal upper bounds in `M[G]` for `G` generic for `laverIterPoset M` under `GCH`:
 `𝒫^{M[G]}(ω₁) ↪ ω₂`, `𝒫^{M[G]}(ω) ↪ ω₂`, and `𝒫^{M[G]}(ω₂) ↪ ω₃`. -/

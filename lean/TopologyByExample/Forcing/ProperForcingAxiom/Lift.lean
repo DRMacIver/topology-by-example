@@ -21,8 +21,10 @@ public import TopologyByExample.Forcing.ProperForcingAxiom.Ultrapower
 /-!
 # Lifting the embedding to a generic extension
 
-The ultrapower embedding extends to an embedding between the generic extensions by the iteration
-and by its image.
+Let `κ` be supercompact in `M`, and let `G` be generic over `M` for the iteration guided by a
+function from `κ` to `V_κ`. Let `G*` be generic over the ultrapower for the image of the iteration,
+with `G ⊆ G*`. Then the ultrapower embedding extends to an elementary embedding of the extension by
+`G` into the extension by `G*`.
 
 This file was written by Gemini (Google's AI model) and refactored by Antigravity (Google's AI
 model) and Claude (Anthropic's AI model) working under the direction of David R. MacIver.
@@ -36,10 +38,10 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-section UltrapowerAndPFAReflection
+section
 
 /-- Inside the ultrapower `N_U`, the function `jLam : λ → j_U '' λ` sending `α ↦ j_U α` belongs to
-`N_U.carrier`. (Constructed in 20 lines via `ordCollapse_graph_mem` on `ultCollapse ⟦id⟧`.) -/
+`N_U.carrier`. -/
 theorem exists_jLamFun_mem_ultrapower (M : CTM.{u}) {κ lam U : ZFSet.{u}}
     (hSC : IsSupercompactIn M.carrier κ)
     (hlamM : lam ∈ M.carrier) (hlamOrd : ZFSet.IsOrdinal lam)
@@ -339,6 +341,6 @@ theorem ultrapower_generic_lift (M : CTM.{u}) {κ f lam U : ZFSet.{u}}
     exact h1
   exact ⟨liftEmb, hLiftVal, hLiftMem, hLiftElem, hLiftFix⟩
 
-end UltrapowerAndPFAReflection
+end
 
 end TopologyByExample.Forcing
