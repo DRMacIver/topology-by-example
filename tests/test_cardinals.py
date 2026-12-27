@@ -43,6 +43,17 @@ def test_counting_open_families():
     assert deduce(frozenset({"countable-k-network", "noetherian"})).order.binary("countably-many-open-sets")
 
 
+def test_open_set_counts_on_chains():
+    base = frozenset({"hereditarily-connected", "countable"})
+    assert deduce(base).values["openSetCount"].exact is None
+    assert deduce(base | {"quasi-sober"}).values["openSetCount"].exact == "aleph0"
+    chain = base | {"alexandrov", "t0"}
+    assert deduce(chain).values["openSetCount"].exact is None
+    assert deduce(chain | {"fixed-point-property"}).values["openSetCount"].exact == "aleph0"
+    assert deduce(chain | {"~scott"}).values["openSetCount"].exact is None
+    assert deduce(chain | {"homogeneous", "~scott"}).values["openSetCount"].exact == "c"
+
+
 def test_star_degree_bounds_and_guards():
     p = deduce(frozenset({"t1", "countable-extent"}))
     assert p.order.binary("strongly-star-lindelof") is True

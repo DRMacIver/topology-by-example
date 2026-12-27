@@ -316,6 +316,10 @@ ORDERS = (
 )
 RULES = (
     *(Rule(a, b, a + "_le_" + b, *guard) for a, b, *guard in ORDERS),
+    Rule("openSetCount", "card", "openSetCount_le_card_of_quasiSober",
+         ("hereditarily-connected", "quasi-sober")),
+    Rule("openSetCount", "card", "openSetCount_le_card_of_fixedPoint",
+         ("hereditarily-connected", "t0", "alexandrov", "fixed-point-property")),
     Rule("weight", "diagonalDegree", "weight_le_diagonalDegree", ("compact", "t2")),
     Rule("lindelofDegree", "clopenCount", "lindelofDegree_le_clopenCount",
          ("locally-lindelof", "para-lindelof")),
@@ -347,6 +351,8 @@ RULES = (
          (("networkWeight", "aleph0"),)),
     Rule("regularOpenCount", "c", "regularOpenCount_le_continuum_of_density", "",
          (("density", "aleph0"),)),
+    Rule("c", "openSetCount", "continuum_le_openSetCount_of_not_scott",
+         ("hereditarily-connected", "t0", "alexandrov", "homogeneous", "~scott")),
     Rule("c", "openSetCount", "continuum_le_openSetCount_of_infinite_discrete",
          "~no-infinite-discrete-subspace"),
     Rule("c", "regularOpenCount", "continuum_le_regularOpenCount", "~countably-many-regular-open-sets"),

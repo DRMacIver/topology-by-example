@@ -656,3 +656,4 @@
 - [aleph-one-deletion-toronto, lindelofDegree, '=', size, TopologyByExample.DeletionToronto.second_lindelof]
 - [aleph-one-deletion-toronto, hereditaryLindelof, '=', size, TopologyByExample.DeletionToronto.second_hl]
 - [aleph-one-deletion-toronto, networkWeight, '=', size, TopologyByExample.DeletionToronto.second_network]
+- [rational-upper-sets, openSetCount, '=', c, TopologyByExample.RationalUpperSets.openSetCount_eq_continuum]
