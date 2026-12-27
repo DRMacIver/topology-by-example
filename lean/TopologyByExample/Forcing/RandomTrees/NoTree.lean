@@ -38,13 +38,6 @@ namespace TopologyByExample.Forcing.RandomTrees
 open TransitiveModel
 open Hechler (mem_iff_apply)
 
-/-- `HasBijectionIn N a b` is definable in `(a, b)`. -/
-private theorem definable_hasBijectionIn {N : Set ZFSet.{u}} [TransitiveModel N] :
-    Definable2 N (HasBijectionIn N) :=
-  DefinablePred.ex (((PureDelta0.isInjection 1 2 0).and
-    (PureDelta0.ball 2 (PureDelta0.bex 2 (PureDelta0.pair_mem 0 1 2)))).of_iff fun _ ↦
-      ⟨fun ⟨h, hs⟩ ↦ ⟨h, h.1, hs⟩, fun ⟨h, _, hs⟩ ↦ ⟨h, hs⟩⟩).toDefinablePred
-
 /-- **A transitive Souslin relation has no uncountable set of points with finitely many
 predecessors in the set.** -/
 theorem not_forall_finite {N : Set ZFSet.{u}} [TransitiveModel N]
@@ -53,7 +46,8 @@ theorem not_forall_finite {N : Set ZFSet.{u}} [TransitiveModel N]
     (hXu : IsCofinalAleph1In N X) (hfin : ∀ b ∈ X, {a | a ∈ X ∧ R a b}.Finite) : False := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hpX := powersetIn_mem hX
-  have hbd := definable_hasBijectionIn (N := N)
+  have hbd : Definable2 N (HasBijectionIn N) := DefinablePred.ex
+    ((Delta0Pred.isBijection TransitiveModel.trans TransitiveModel.nonempty 1 2 0).toDefinable)
   let K (b n : ZFSet.{u}) := ∃ F ∈ powersetIn N X, (∀ a ∈ X, a ∈ F ↔ R a b) ∧ HasBijectionIn N n F
   have hK : Definable2 N K := by
     unfold K
