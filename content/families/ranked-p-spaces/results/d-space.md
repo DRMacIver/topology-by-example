@@ -2,7 +2,7 @@
 name: 'The D property and the support rule'
 order: 11
 status: lean
-lean: TopologyByExample.RankedP.d_iff
+lean: TopologyByExample.RankedSigma.d_iff
 ---
 ## Statement
 
@@ -19,9 +19,9 @@ range. Since points are closed, the range is closed discrete.
 Its assigned neighbourhoods cover $X_c$.
 
 *From the D property to countable supports.* We rule out each
-of the other two choices.
+of the other three choices.
 
-In $X_s$ choose an admitted label $a_x$ with $S(a_x)=x$ for
+In $X_s$ or $X_\sigma$ choose an admitted label $a_x$ with $S(a_x)=x$ for
 each point $x$. Assign $U_x=\{y:a_x\notin y\}$, which contains
 $x$ since all labels in $x$ have rank below $r(a_x)$.
 
@@ -31,7 +31,8 @@ $B=\{a_x:x\in D\}$ and rank above all theirs. For any admitted
 $b$, some countable test at $S(b)$ meets $D$ in at most
 $S(b)$ itself. If $S(b)\in D$ add $a_{S(b)}$ to the test.
 This witnesses sparsity of $B$ at $b$. The label formed is
-therefore admitted, so $B$ is a point missing every $U_x$
+therefore admitted, using just [one piece](pieces.md) in
+$X_\sigma$. Thus $B$ is a point missing every $U_x$
 for $x\in D$.
 
 In $X_f$ simply choose any $a_x\in\Gamma\setminus x$, possible

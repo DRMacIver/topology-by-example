@@ -1,14 +1,14 @@
 ---
-name: 'Lindelöf degrees for the three support rules'
+name: 'Lindelöf degrees for the four support rules'
 order: 9
 status: lean
-lean: TopologyByExample.RankedP.degrees
+lean: TopologyByExample.RankedSigma.degrees
 ---
 ## Statement
 
 The Lindelöf degrees are
 $$
-L(X_c)=L(X_s)=\mathfrak c,\qquad L(X_f)=\mathfrak c^+.
+L(X_c)=L(X_s)=L(X_\sigma)=\mathfrak c,\qquad L(X_f)=\mathfrak c^+.
 $$
 
 ## Proof
@@ -23,6 +23,8 @@ $\kappa=\mathfrak c$. For $X_f$ take $R$ the initial ordinal of
 $\mathfrak c^+$ and $\kappa=\mathfrak c^+$. The required strict
 bounds follow from regularity of the successor cardinals.
 For $X_s$ use the [sparse cover bound](sparse-cover.md).
+For $X_\sigma$ use the [cover bound for pieces](piece-cover.md)
+with the identity map.
 
 Finally $|\Gamma|>\mathfrak c$ by the
 [cardinality calculation](cardinals.md). The sets

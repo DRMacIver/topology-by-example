@@ -299,3 +299,15 @@ Vinicius de Oliveira Rodrigues authorised use of the accompanying Lean developme
 under Apache-2.0. He obtained the original proof by prompting Astra 6.3.
 `lean/TopologyByExample/Theorems/Katowice.lean` combines the supplied modules,
 ports them to the pinned Mathlib, and adapts the discrete topology arguments.
+
+## Submetrizable para-Lindelöf Dowker space
+
+Zhongshu Li adapted his own [Lean development](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/tree/90450c46ea960b17e85f564ebf727fd0f4b87ae4)
+(Apache-2.0, originally contributed to Our Goldbach, with Codex assistance).
+`OpenProblems/Resolved/DowkerConstruction.lean` combines the shared parts of
+`BookProblem492` and `BookProblem502` with the layered construction from
+`RealParaDowker`, omitting the separate examples and porting the proof to the
+pinned Mathlib. `DowkerWatson.lean` applies this project's product criterion
+and catalogue definitions. The [source notices](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/blob/90450c46ea960b17e85f564ebf727fd0f4b87ae4/NOTICE)
+credit The Formal Conjectures Authors for the earlier problem statements and
+David R. MacIver and contributors for the Balogh developments consulted.

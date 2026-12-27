@@ -1,0 +1,18 @@
+id: 2026-12-27-drmaciver-diagonals-fans-traces-and-additive-graphs
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-27-1157-4d80321ab
+head_snapshot: 2026-12-27-1315-2d7575e47
+delta_bits_mature: 0.023409
+points: 70
+commit: "2d7575e47"
+notes: >-
+  David R. MacIver directed all the work between the two measurements
+  (Codex), merged in #2075. The spaces and theorems are from #1995, #1996,
+  #1997, #2002, #2008, #2009, #2020, #2022 and #2032: transversal and split
+  sequence fans, integer trace extensions, Bernstein partitions and groups,
+  Moore space extensions under CH, Jones graphs and paired Cantor patches.

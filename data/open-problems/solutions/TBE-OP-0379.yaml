@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0379
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Zhongshu Li"
+github: "CARL-JOSEPH-LEE"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.DowkerWatson.problem502"
+notes: >-
+  The joint example is a para-Lindelöf Dowker space (Tall and Watson, OPIT II 502, also Watson 40).
+  Adapted from Zhongshu Li, A Submetrizable Para-Lindelöf Dowker Space, Theorem 1.1
+  (https://hexagonmath.org/abs/2612.09250v1) and the author's Lean construction.
+points: 180

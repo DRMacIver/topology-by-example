@@ -3,7 +3,7 @@ property: meta-lindelof
 value: false
 when: [full]
 status: lean
-lean: TopologyByExample.RankedP.no_meta
+lean: TopologyByExample.RankedSigma.no_meta
 ---
 If every open cover had a point-countable open refinement,
 repeating that refinement would give

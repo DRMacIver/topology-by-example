@@ -1,12 +1,26 @@
 problem_id: TBE-OP-0556
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_0556"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `luzin-levels`)."
-points: 90
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_0556"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `luzin-levels`)."
+    points: 90
+  - resolution: literature_resolution
+    side: proved
+    date: "2026-12-27"
+    contributor: "Zhongshu Li"
+    github: "CARL-JOSEPH-LEE"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.DowkerWatson.problem492"
+    notes: >-
+      A continuous injection into the real line gives the same Dowker space a coarser metrizable topology in ZFC, completing OPIT II 492.
+      Adapted from Zhongshu Li, A Submetrizable Para-Lindelöf Dowker Space, Theorem 1.1
+      (https://hexagonmath.org/abs/2612.09250v1) and the author's Lean construction.
+    points: 90

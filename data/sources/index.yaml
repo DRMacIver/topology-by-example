@@ -108,6 +108,14 @@
   pages: 123–133
   doi: 10.4064/fm-29-1-123-135
 
+- id: li-2026-para-lindelof-dowker
+  kind: reference
+  authors: [Zhongshu Li]
+  title: "A Submetrizable Para-Lindelöf Dowker Space"
+  year: 2026
+  publisher: preprint, version 1, 27 December 2026
+  url: https://hexagonmath.org/abs/2612.09250v1
+
 - id: lipham-2016-dissertation
   kind: reference
   authors: [David Sumner Lipham]
@@ -849,6 +857,17 @@
   doi: 10.4064/fm-88-2-127-132
   url: https://matwbn.icm.edu.pl/ksiazki/fm/fm88/fm88113.pdf
   notes: Section 2 on pp. 128–129 was checked directly. Its finite-prefix diagonal argument and Katětov corollary give the obstruction to hereditary normality.
+
+- id: reznichenko-sipacheva-2025-weird
+  kind: reference
+  authors: [Evgenii Reznichenko, Ol’ga Sipacheva]
+  title: Weird ℝ-factorizable groups
+  year: 2025
+  url: https://arxiv.org/abs/2506.18733v1
+  notes: >-
+    See the definition of real factorization on p. 1 and the
+    statement of its consequence for narrowness immediately
+    after Definition 1.2 on p. 6.
 
 - id: roitman-williams-2015-box-products
   kind: reference
@@ -1982,6 +2001,17 @@
   notes: >-
     Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
     Locators refer to the linked manuscript.
+
+- id: uzcategui-aylwin-2019-ideals
+  kind: reference
+  authors: [Carlos Uzcátegui Aylwin]
+  title: 'Ideals on countable sets: a survey with questions'
+  year: 2019
+  publisher: arXiv
+  url: https://arxiv.org/abs/1902.08677v1
+  notes: >-
+    Page references use the preprint dated 22 February 2019. The
+    journal publication has DOI 10.18273/revint.v37n1-2019009.
 
 - id: tsaban-2026-d-space-v4
   kind: reference

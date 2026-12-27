@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3240
+resolution: disproved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.narrowP3240
+points: 60
+notes: >-
+  The catalogue assumes regularity, T₁ and the P-space property
+  of the source. The space of countable ranked supports with a
+  single tag satisfies these assumptions and is crowded and strongly
+  Choquet. A continuous injection into a Hausdorff ω-narrow P-group
+  forces a strongly Choquet space to be scattered. Otherwise a binary
+  tree of plays produces continuum many points separated by a single
+  identity neighbourhood, contradicting narrowness. Every Hausdorff
+  ℝ-factorizable group is ω-narrow, so even a continuous injection
+  is impossible. The countable subsets of ω₁ with
+  agreement on countable sets give a simpler example by the same
+  argument. The catalogue statement agrees with the printed question,
+  Open Problem 8.6.2 on p. 561 of the 2008 monograph, whose spaces are
+  assumed T₁.
