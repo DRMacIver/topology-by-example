@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.NoSouslin
 public import TopologyByExample.Forcing.OneSidedCoding.LastModel
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
-import TopologyByExample.Forcing.BranchingTower.Souslin
+import TopologyByExample.Forcing.OneSidedCoding.Souslin
 
 /-!
 # One-sided tasks together with other iterands
