@@ -327,7 +327,8 @@ private theorem avoids_countable {α : Type*} (u : Ultrafilter α)
 /-- Suppose each discrete factor carries a countably complete free
 ultrafilter, also closed under intersections indexed by all earlier
 prefixes. If a subspace of the punctured product meets all ultrafilter
-boxes at height zero and at arbitrarily large heights, it cannot be normal. -/
+boxes at height zero and at arbitrarily large heights, it cannot be normal.
+Such ultrafilters exist only if there is a measurable cardinal. -/
 theorem not_normalSpace_of_boxes [∀ i, TopologicalSpace (X i)] [∀ i, DiscreteTopology (X i)]
     (U : ∀ i, Ultrafilter (X i)) [∀ i, CountableInterFilter (U i : Filter (X i))]
     (hf : ∀ i, (U i : Filter (X i)) ≤ cofinite) (h : CompleteForPrefixes U)

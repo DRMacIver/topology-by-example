@@ -31,6 +31,12 @@ but no direct answer to the three embedding questions.
   semi-proximal Dowker space can exist. That question concerns a game
   on the space itself. Here the winning strategy is on an ambient space,
   and a play may converge outside the subspace.
+* Kemoto asked whether $\omega_1^\omega$ contains a Dowker subspace. This
+  is recorded as TBE-OP-1294 in the [catalogue](../open-problems-survey/RANKED_OPEN_PROBLEMS.md).
+  The space $\omega_1$ is proximal, and
+  [countable products of proximal spaces are proximal](https://zbmath.org/1301.54041),
+  so a positive answer would also answer the proximal question. The results
+  on $\omega_1^\omega$ below are partial and leave the problem open.
 * Dimov, [*An internal topological characterization of the subspaces of
   Eberlein compacts and related compacts – I*](https://arxiv.org/abs/1207.6802),
   Theorem 3.6 and Corollaries 3.15(a) and 3.22, gives characterizations by
@@ -242,7 +248,8 @@ pairwise distinct at every coordinate, realisations of all mixed finite
 prefixes from those sets, and compatible tails of arbitrarily large
 height. The theorem `not_normalSpace_of_boxes` gives sufficient conditions
 using free countably complete ultrafilters closed also under intersections
-indexed by all earlier prefixes.
+indexed by all earlier prefixes. Such ultrafilters exist only if there is a
+measurable cardinal.
 
 ## Cutting at countable ordinals
 
