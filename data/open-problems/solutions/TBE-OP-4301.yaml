@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4301
+resolution: equivalent
+equivalent_to: TBE-OP-3429
+date: "2026-12-27"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AnalyticRigidReal.op4301_iff_op3429
+points: 60
+notes: >-
+  Embed the abstract zero-dimensional separable metrizable space in the
+  real line. The parametrization by Baire space composes with the embedding,
+  and conjugation transports rigidity. Conversely, a nonempty analytic
+  subset receives a continuous surjection from Baire space.
