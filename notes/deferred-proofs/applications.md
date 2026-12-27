@@ -1,7 +1,10 @@
 # Applications of the deferred prerequisites
 
-This continues the [first inventory](research.md). The second group adds
-thirteen answers to the questions as stated, and one consistency result.
+This continues the [first inventory](research.md). The second group covers
+thirteen questions as stated, and one consistency result. The independent
+answer to 3336 in the 27 December integration carries the award. The
+folded-arm proof here also supplies the quotient construction for the
+Prajs curve.
 
 * [Seven constructions](seven-applications.md) cover 1997, 2885, 2903,
   3336, 3678, 4035 and 4081. The counterexample for 1997 concerns the

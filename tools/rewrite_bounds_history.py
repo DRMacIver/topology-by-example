@@ -64,12 +64,7 @@ def _load(path: Path) -> dict:
 
 def dropped_properties() -> list[str]:
     """Properties the original history measured that are no longer in the scoring set."""
-    roster = {p.stem for p in (ROOT / "content/properties").glob("*.md")}
-    raw = _load(HISTORY / "properties.yaml")
-    scored = set(raw["initial"]) | {e["property"] for e in raw["admissions"]}
-    uncounted = {p for p in roster if "\ncounted: false\n" in
-                 (ROOT / f"content/properties/{p}.md").read_text(encoding="utf-8").split("\n---\n")[0] + "\n"}
-    return sorted(uncounted - scored)
+    return (HISTORY / "retired.txt").read_text(encoding="utf-8").splitlines()
 
 
 def _git(*args: str, cwd: Path = ROOT) -> None:

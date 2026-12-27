@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DendriteContraction
+public import TopologyByExample.Theorems.DendriteMaps
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Slices.FiniteT0.BundlePart01
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-import TopologyByExample.Theorems.TinyBundle020
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 
 /-!
@@ -69,22 +68,6 @@ theorem weakContractible_of_no_circle {X : Type u} [TopologicalSpace X] [T2Space
   | succ n =>
     have := euclSphere_pathConnected n
     have := sphere_locallyConnected n
-    let g : C(EuclSphere (n + 1), range f) := ⟨_, f.continuous.rangeFactorization⟩
-    let i : C(range f, X) := ⟨Subtype.val, continuous_subtypeVal⟩
-    have hs : Surjective g := rangeFactorization_surjective
-    have : CompactSpace (range f) := isCompact_iff_compactSpace.mp (isCompact_range f.continuous)
-    have : ConnectedSpace (range f) :=
-      isConnected_iff_connectedSpace.mp (isConnected_range f.continuous)
-    have : LocallyConnectedSpace (range f) :=
-      (IsQuotientMap.of_surjective_continuous hs g.continuous).isCoinducing.locallyConnectedSpace
-    have : SecondCountableTopology (range f) :=
-      secondCountable_of_compact_surjection g.continuous hs
-    have : LocallyPathConnectedSpace (range f) := by
-      let := metrizableSpaceMetric (range f)
-      exact locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
-    have : ContractibleSpace (range f) :=
-      NoSimpleClosedCurve.contractibleSpace fun e he ↦
-        hn (i.comp e) (Subtype.val_injective.comp he)
-    exact ((id_nullhomotopic (range f)).comp_left g).comp_right i
+    exact hn.nullhomotopic f
 
 end TopologyByExample.PolishSpaces

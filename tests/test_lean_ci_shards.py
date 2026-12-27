@@ -861,6 +861,35 @@ def test_github_api_json_waits_for_a_spent_quota_to_reset(monkeypatch):
     assert now[0] < 1010
 
 
+def test_github_api_json_outlasts_a_short_network_outage(monkeypatch):
+    import io
+    import urllib.error
+
+    shards = _load_shards_module()
+    now = [1000.0]
+    monkeypatch.setattr(shards.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(shards.time, "sleep", lambda s: now.__setitem__(0, now[0] + s))
+    end = 1240
+
+    class _Resp(io.BytesIO):
+        headers: dict[str, str] = {}
+
+    def fake_open(req, timeout=30):
+        if now[0] >= end:
+            return _Resp(b"{}")
+        now[0] += timeout
+        raise urllib.error.URLError(TimeoutError("timed out"))
+
+    monkeypatch.setattr(shards._HTTP_OPENER, "open", fake_open)
+    assert shards._github_api_json("https://api.github.com/x", "tok")[0] == {}
+
+    # A longer outage still ends in an error.
+    now[0], end = 1000.0, 9000
+    with pytest.raises(RuntimeError, match="timed out"):
+        shards._github_api_json("https://api.github.com/x", "tok")
+    assert 1300 <= now[0] < 1600
+
+
 def test_wave_artifact_listing_stops_only_after_all_current_outputs(monkeypatch):
     shards = _load_shards_module()
     monkeypatch.setenv("LEAN_ARTIFACT_PREFIX", "attempt-2-")
@@ -925,6 +954,57 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not (dst_build / "lib" / "lean" / "Foo" / "A.olean").exists()
     assert (dst_build / "lib" / "lean" / "Foo" / "B.olean").read_text(encoding="utf-8") == "bbb"
     assert not dl_dir.exists()
+
+
+def test_fallback_rejoins_finished_silo(monkeypatch):
+    """Force the grid to run out of waves even on a small graph, in both planners."""
+    shards = _load_shards_module()
+    monkeypatch.setattr(shards, "_wave_budgets", lambda *_: ([1.0], 90.0))
+    deps = {f"m{i:02d}": set() for i in range(80)}
+    cpu = dict.fromkeys(deps, 20.0)
+
+    def plan():
+        return shards._plan_remaining_waves(
+            set(deps), set(), set(), ["00"], [1.0], deps, deps, cpu, cpu,
+            start_wave=5, max_waves=8,
+            silo_rejoin_candidates=[("01", 1.0, 55.0), ("02", 1.0, 150.0)],
+        )
+
+    native = plan()
+    monkeypatch.setattr(shards, "_NATIVE_PLAN_WAVES", None)
+    waves, extra, params = plan()
+    assert native == (waves, extra, params)
+    assert params["mode"] == "cp_first_fallback"
+    assert params["silo_rejoin"] == {"01": 6}
+    assert params["_wave_rosters"] == [
+        (["00"], [1.0]),
+        (["00", "01"], [1.0, 1.2]),
+        (["00", "01"], [1.0, 1.0]),
+    ]
+    assert waves[1][0][1] and waves[2][0][1]
+    assert not extra
+    assert sorted(m for _, owned in waves for m in owned) == sorted(deps)
+
+
+@pytest.mark.parametrize("python_only", [False, True])
+def test_large_wave_pool_keeps_silo_rejoin(monkeypatch, python_only):
+    """Two workers cannot fit this load into eight 110s waves, even with a late helper."""
+    shards = _load_shards_module()
+    if python_only:
+        monkeypatch.setattr(shards, "_NATIVE_PLAN_WAVES", None)
+        monkeypatch.setattr(shards, "_NATIVE_PACK_WAVE", None)
+    nodes = {f"M{i}" for i in range(900)}
+    deps = {m: set() for m in nodes}
+    cpu = dict.fromkeys(nodes, 8.0)
+    waves, merge, meta = shards._plan_remaining_waves(
+        nodes, set(), set(), ["00", "01"], [1.0, 1.0], deps, deps, cpu, cpu,
+        start_wave=1, max_waves=9, silo_rejoin_candidates=[("02", 1.0, 500.0)],
+    )
+    assert meta["mode"] == "cp_first_autotune"
+    assert meta["silo_rejoin"] == {"02": 6}
+    assert 6 <= len(waves) <= 8
+    assert len(waves[5][0]) == 3 and waves[5][0][2]
+    assert set.union(merge, *(done for _, done in waves)) == nodes
 
 
 @pytest.mark.parametrize("case", ["mixed", "fast"])

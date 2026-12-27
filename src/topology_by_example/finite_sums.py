@@ -133,17 +133,30 @@ def sum_laws(engine: OperatorEngine, target: Sequence[str]) -> dict[str, bool]:
     return {p: val for p in target if (val := law_cache.get(p)) is not None}
 
 
+def _row_key(row: Mapping[str, bool], var: Mapping[str, int]) -> bytes:
+    """Encode a partial row in the theory's one-based SAT variable order.
+
+    Keep every property, including uncounted ones, since it may affect
+    closure. Zero denotes unknown. A byte per variable avoids keeping a
+    set of hundreds of (name, sign) tuples per input in the backbone cache.
+    """
+    key = bytearray(len(var) + 1)
+    for prop, value in row.items():
+        key[var[prop]] = 1 if value else 2
+    return bytes(key)
+
+
 def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
     """Deduplicate and add literals true in every completion of each partial row."""
     seen = set()
     all_props = theory.all_props
     var = theory.var
     nvars = theory.nvars
-    cache: dict[frozenset[tuple[str, bool]], dict[str, bool]] = theory.__dict__.setdefault("_forced_rows_cache", {})
-    ordered_keys: list[frozenset[tuple[str, bool]]] = []
-    pending: list[tuple[frozenset[tuple[str, bool]], Mapping[str, bool]]] = []
+    cache: dict[bytes, dict[str, bool]] = theory.__dict__.setdefault("_forced_rows_cache", {})
+    ordered_keys: list[bytes] = []
+    pending: list[tuple[bytes, Mapping[str, bool]]] = []
     for row in rows:
-        key = frozenset(row.items())
+        key = _row_key(row, var)
         if key in seen:
             continue
         seen.add(key)

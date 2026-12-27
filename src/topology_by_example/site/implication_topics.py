@@ -6,7 +6,11 @@ These are editorial selections of property IDs only. The graph supplies every ar
 TOPICS = [
     ("separation", "Separation axioms", """
         tychonoff-space completely-regular regular-hausdorff regular functionally-hausdorff urysohn t2
-        t1 t0 r1 r0 semi-hausdorff t-d semiregular
+        t1 t-half t0 r1 r0 semi-hausdorff t-d semiregular
+    """),
+    ("dense-sets", "Dense sets and isolated points", """
+        discrete door submaximal nodec t-half t-d t1 scattered dense-isolated-points
+        finite-cantor-bendixson-rank baire has-isolated-point resolvable empty-space-property
     """),
     ("normality", "Normality", """
         perfectly-normal-t1 perfectly-normal completely-normal-hausdorff completely-normal
@@ -34,6 +38,22 @@ TOPICS = [
         compact omega-bounded countably-compact sequentially-compact pseudocompact limit-point-compact
         countable-extent sigma-compact lindelof hemicompact
     """),
+    ("closure-covers", "Covering by closures", """
+        compact h-closed quasi-h-closed feebly-compact pseudocompact countably-compact
+        almost-lindelof weakly-lindelof lindelof t2 regular quasi-regular baire
+    """),
+    ("countable-type", "Compact sets of countable character", """
+        compact weakly-locally-compact countable-type first-countable pointwise-countable-type
+        has-compact-set-of-countable-character cech-complete metrizable
+        hemicompact empty-space-property
+    """),
+    ("sequence-compactness", "Sequences and choices from open sets", """
+        compact omega-bounded sequentially-compact totally-countably-compact
+        compact-bounded weakly-compact-bounded countably-compact countably-pracompact
+        selectively-sequentially-pseudocompact
+        selectively-pseudocompact sequentially-pseudocompact feebly-compact pseudocompact
+        k1-space
+    """),
     ("local-compactness", "Local compactness", """
         compact locally-compact locally-relatively-compact weakly-locally-compact core-compact
         sigma-locally-compact sigma-compact compact-open-basis c-space b-space k1-space scott
@@ -57,6 +77,15 @@ TOPICS = [
         van-douwen-d-space finite-cantor-bendixson-rank scattered door symmetrizable semimetrizable t1
         t-d almost-discrete
     """),
+    ("star-covers", "Stars of open covers", """
+        compact countably-compact quasi-h-closed feebly-compact pseudocompact
+        strongly-star-compact star-compact strongly-star-lindelof star-lindelof
+        weakly-lindelof lindelof countable-extent countable-spread separable
+    """),
+    ("lindelof-products", "Lindelöf products and powers", """
+        compact sigma-compact alster productively-lindelof powerfully-lindelof lindelof-sigma
+        omega-lindelof lindelof-square lindelof hurewicz omega-hurewicz menger
+    """),
     ("lindelof", "Lindelöfness and separability", """
         second-countable countable-network hereditarily-separable hereditarily-lindelof
         countable-spread countable-extent separable lindelof countable-chain-condition weakly-lindelof
@@ -67,17 +96,32 @@ TOPICS = [
         locally-countable locally-finite countable-tightness countable-spread hereditarily-connected
         almost-discrete finite hereditarily-separable
     """),
+    ("local-countability", "Countability on neighbourhoods", """
+        locally-countable locally-second-countable locally-countable-k-network
+        locally-countable-network locally-separable locally-ccc locally-lindelof
+        locally-sigma-compact weakly-locally-compact locally-pseudometrizable
+        first-countable second-countable countable-k-network countable-network
+        separable countable-chain-condition sigma-compact lindelof weakly-lindelof
+    """),
+    ("basis-multiplicity", "Multiplicity of bases", """
+        second-countable locally-countable-base locally-finite-base
+        point-countable-base point-finite-base sigma-discrete-base sigma-disjoint-base
+        sigma-point-finite-base sigma-locally-finite-base sigma-locally-countable-base
+        locally-second-countable first-countable pseudometrizable
+    """),
     ("networks", "Bases and networks", """
         second-countable countable-k-network countable-network sigma-locally-finite-base
         sigma-locally-finite-k-network sigma-locally-finite-network aleph-zero-space aleph-space cosmic
-        sigma-space regular-hausdorff
+        sigma-space regular-hausdorff sigma-locally-finite-pi-base countable-pi-weight
     """),
     ("sequences", "Sequences and tightness", """
-        first-countable w-space frechet-urysohn weakly-first-countable sequential countable-tightness
+        first-countable w-space strictly-frechet-urysohn strongly-frechet-urysohn frechet-urysohn
+        weakly-first-countable sequential countable-tightness
         well-based radial pseudoradial countable-pi-character countable-pi-weight second-countable
     """),
     ("alpha", "Convergence of sequences", """
         first-countable w-space alpha-1 alpha-1-5 alpha-2 alpha-3 alpha-4 well-based p-space
+        strictly-frechet-urysohn strongly-frechet-urysohn frechet-urysohn
         locally-orderable go-space ordinal-space
     """),
     ("k-spaces", "Compactly generated spaces", """
@@ -92,6 +136,11 @@ TOPICS = [
     ("diagonal", "Diagonals and submetrizability", """
         metrizable separable-compression submetrizable functionally-hausdorff urysohn t2
         gdelta-diagonal gdelta-points t1 strongly-kc kc-space gdelta-space r0
+    """),
+    ("volterra", "Dense intersections", """
+        p-space almost-p-space volterra weakly-volterra baire second-category
+        sigma-locally-finite-pi-base countable-pi-weight
+        dense-isolated-points countable-sets-closed gdelta-points has-isolated-point resolvable
     """),
     ("completeness", "Completeness and category", """
         polish completely-metrizable metrizable separable cech-complete tychonoff-space
@@ -162,6 +211,12 @@ TOPICS = [
         finite finitely-many-open-sets noetherian artinian locally-finite locally-countable alexandrov
         compact has-cofinite-topology scott second-countable toronto indiscrete discrete
     """),
+    ("open-families", "Counting open, regular open and clopen sets", """
+        finitely-many-open-sets countably-many-open-sets countably-many-regular-open-sets
+        countably-many-clopen-sets no-infinite-discrete-subspace hyperconnected connected
+        noetherian artinian countable-spread countable-chain-condition quasi-h-closed
+        partition-topology quasi-regular zero-dimensional second-countable
+    """),
     ("chain-conditions", "Ascending and descending chains of open sets", """
         finitely-many-open-sets noetherian artinian hereditarily-lindelof hereditarily-paracompact
         locally-connected sequentially-compact hereditarily-separable limit-point-compact pseudocompact
@@ -198,6 +253,17 @@ TOPICS = [
         countable sigma-compact markov-rothberger markov-menger 2-markov-menger strategically-menger
         strategically-rothberger menger rothberger lindelof finitely-many-open-sets has-focal-point
         noetherian omega-menger omega-rothberger
+    """),
+    ("selection-powers", "Finite powers and the Gerlits–Nagy properties", """
+        sigma-compact hurewicz omega-hurewicz menger omega-menger omega-lindelof
+        gamma-space delta-space omega-choose-groupable rothberger omega-rothberger functionally-countable
+        strategically-rothberger countable
+    """),
+    ("projective", "Separable metrizable images", """
+        countable functionally-countable strongly-connected pseudocompact
+        gamma-space projectively-gamma projectively-rothberger projectively-hurewicz
+        projectively-sigma-compact projectively-menger
+        sigma-compact hurewicz menger rothberger lindelof
     """),
     ("selection-variants", "Selection principles for k-covers and ω-covers", """
         markov-k-rothberger markov-k-menger strategically-k-rothberger strategically-k-menger

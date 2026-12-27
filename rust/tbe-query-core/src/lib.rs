@@ -856,6 +856,7 @@ mod tests {
                     desc: "clopen summand embedding (right)".to_string(),
                 },
             ],
+            product_sum_comparisons: vec![],
             universal_relations: vec![],
             relational_transfers: vec![
                 RelationalPropTransfer {
