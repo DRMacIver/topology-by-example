@@ -42,3 +42,6 @@ Every relatively open nonempty subset contains
 Cremer parameters are [dense](results/cremer.md) and
 [meagre](results/meagre-cremer.md) on $B$, while they are
 [residual on the boundary of each component of $\operatorname{int}M$](../mandelbrot-interior/results/cremer.md).
+The dynamics on the Julia sets within the quadratic family lose
+[structural stability](results/structural-stability.md) precisely on $B$.
+In the Euclidean metric it [fails bounded turning](results/bounded-turning.md).

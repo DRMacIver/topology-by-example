@@ -35,3 +35,5 @@ The component closures [meet at most once in pairs](results/contact.md).
 Only [finitely many](results/diameters.md) exceed any prescribed positive diameter.
 On each component boundary the [parabolic parameters are dense](results/parabolic.md),
 and every open arc contains a [Cantor set of transcendental Cremer parameters](results/cantor-cremer.md).
+On each component the Julia dynamics are [quasiconformally conjugate](results/conjugacy.md).
+The open cardioid [fails bounded turning](results/bounded-turning.md) in the plane metric.

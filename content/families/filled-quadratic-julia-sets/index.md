@@ -90,3 +90,6 @@ The map $c\mapsto K_c$ is [upper semicontinuous](results/upper-semicontinuity.md
 and [continuous wherever $c\mapsto J_c$ is continuous](results/continuity.md).
 For any starting point $z$, the parameters with $z\in K_c$ satisfy a
 [bound depending only on $|z|$](results/parameter-bound.md).
+The [closed quasidiscs](results/quasidisc.md) occur precisely on the
+open main cardioid. At the [cusp](../quadratic-julia-sets/results/jordan-locus.md),
+$K_{1/4}$ is still a [closed topological disc](results/closed-disc.md), but [fails bounded turning](results/cusp.md).

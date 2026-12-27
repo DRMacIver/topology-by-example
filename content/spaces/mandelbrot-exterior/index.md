@@ -26,3 +26,4 @@ closed unit disc. In particular $E$ is an [open cylinder](results/cylinder.md).
 The [fundamental group](results/fundamental-group.md) records the winding number
 around the omitted set. Despite the shape of the [boundary](../mandelbrot-boundary/index.md),
 $E$ admits a [topological group structure](admits-topological-group-structure.md).
+The Julia sets over $E$ form [one quasiconformal conjugacy class](results/conjugacy.md).

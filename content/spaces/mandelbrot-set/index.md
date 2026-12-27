@@ -40,3 +40,6 @@ The parameters giving a locally connected Julia set have
 [closure exactly $M$](results/julia-connectivity.md).
 The only [rational parameters with finite critical orbit](results/rational-parameters.md)
 are $-2,-1,0$.
+The cusp shows that $M$ [fails bounded turning](results/bounded-turning.md).
+One can [choose a fixed point continuously](results/right-fixed-point.md)
+on the Julia sets over all of $M$.
