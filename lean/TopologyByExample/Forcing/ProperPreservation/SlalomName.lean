@@ -70,6 +70,14 @@ theorem definable_small (hX : X ∈ V) (hA : Definable2 V A) : Definable1 V (Sma
     zfdef [hA, hle]
   exact hd.of_iff fun ρ hρ ↦ ⟨fun h ↦ ⟨hρ 0, h.1, h.2⟩, fun h ↦ ⟨h.sub, h.dec⟩⟩
 
+/-- Names for relations with small sections, for a weaker notion of smallness. -/
+theorem Small.imp {A' : ZFSet.{u} → ZFSet.{u} → Prop} (h : Small Q X A Z)
+    (hA : ∀ n ∈ ZFSet.omega, ∀ y ∈ TransitiveModel.powersetIn V X, A n y → A' n y) :
+    Small Q X A' Z :=
+  ⟨h.mem, h.sub, fun n hn v hv ↦
+    let ⟨w, hw, hwv, y, hy, hAy, h⟩ := h.dec n hn v hv
+    ⟨w, hw, hwv, y, hy, hA n hn y hy hAy, h⟩⟩
+
 /-- The set of names belongs to the model. -/
 theorem names_mem (hX : X ∈ V) : names Q X ∈ V :=
   powersetIn_mem (prod_mem omega_mem (prod_mem Q.P_mem hX))

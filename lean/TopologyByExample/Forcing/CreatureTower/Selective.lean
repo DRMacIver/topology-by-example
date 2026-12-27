@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CreatureTower.Decode
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
+import TopologyByExample.Forcing.Proper.CountableCover
+import TopologyByExample.Forcing.PartitionForcing.Width
 
 /-!
 # The coideals of the tower are selective

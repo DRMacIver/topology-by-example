@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MillerModels.UltraLocalize
-public import TopologyByExample.Forcing.ProperPreservation.Limit
+public import TopologyByExample.Forcing.PPoint.Basic
+public import TopologyByExample.Forcing.ProperPreservation.HitName
+import TopologyByExample.Forcing.Proper.CountableWitnesses
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -18,9 +20,7 @@ relations whose sections are forced to be as small as a given width allows, for 
 some member of the ultrafilter. If the ultrafilter is a P-point, a single name of larger width
 almost contains all those in a countable submodel.
 
-The proofs adapt those for slaloms in
-`TopologyByExample.Forcing.ProperPreservation.SlalomName` and
-`TopologyByExample.Forcing.ProperPreservation.Limit`.
+The proofs adapt those for slaloms in `TopologyByExample.Forcing.ProperPreservation.SlalomName`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -104,39 +104,21 @@ theorem exists_namedMod (h : SmallMod U R X ρ Z) (hX : X ∈ V) (hB : B ∈ V)
     (hG : IsGeneric R G) :
     ∃ Z', NamedMod U R X ρ B Z' ∧ ∀ n x, Reads G Z n x → Reads G B n x → Reads G Z' n x := by
   obtain ⟨A, hA, h⟩ := h
-  have hP := R.P_mem
-  have hle := definable_le R
-  have hZ := h.mem
-  let E n a := ∃ r ∈ R.P, ∃ x ∈ X, a = ZFSet.pair r x ∧ (∃ u ∈ R.P,
-    ZFSet.pair n (ZFSet.pair u x) ∈ Z ∧ R.Le r u) ∧ ∃ v ∈ R.P,
-      ZFSet.pair n (ZFSet.pair v x) ∈ B ∧ R.Le r v
-  let Z' := ZFSet.pairSep E ZFSet.omega (ZFSet.prod R.P X)
-  have hZ' : Z' ∈ V := pairSep_mem (by unfold E; zfdef [hle]) omega_mem (prod_mem hP hX)
-  have hi {n r x} : ZFSet.pair n (ZFSet.pair r x) ∈ Z' ↔ n ∈ ZFSet.omega ∧ r ∈ R.P ∧ x ∈ X ∧
-      (∃ u ∈ R.P, ZFSet.pair n (ZFSet.pair u x) ∈ Z ∧ R.Le r u) ∧
-      ∃ v ∈ R.P, ZFSet.pair n (ZFSet.pair v x) ∈ B ∧ R.Le r v := by
-    constructor
-    · intro h
-      obtain ⟨_, hn, _, -, heq, r', hr, x', hx, rfl, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, heq'⟩ := ZFSet.pair_inj.mp heq
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq'
-      exact ⟨hn, hr, hx, h⟩
-    · rintro ⟨hn, hr, hx, h⟩
-      exact ZFSet.mem_pairSep.mpr ⟨_, hn, _, ZFSet.pair_mem_prod.mpr ⟨hr, hx⟩, rfl, r, hr, x, hx,
-        rfl, h⟩
-  refine ⟨Z', ⟨⟨A, hA, hZ', fun z hz ↦ ?_, fun n hn v hv ↦ ?_⟩, fun n _ w _ x _ h ↦ ?_⟩,
-    fun n x ⟨u, hu, hx⟩ ⟨v, hv, hB⟩ ↦ ?_⟩
-  · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  · obtain ⟨w, hw, hwv, y, hy, hA, h⟩ := h.dec n hn v hv
-    refine ⟨w, hw, hwv, y, hy, hA, fun r hr hrw u _ x hx hxZ hru ↦ ?_⟩
-    obtain ⟨-, -, -, ⟨u', hu', hZ, huu'⟩, -⟩ := hi.mp hxZ
-    exact h r hr hrw u' hu' x hx hZ (hru.trans huu')
-  · exact (hi.mp h).2.2.2.2
-  · obtain ⟨r, hr, hru, hrv⟩ := hG.directed hu hv
-    have h' := ZFSet.pair_mem_prod.mp (h.sub hx)
-    exact ⟨r, hr, hi.mpr ⟨h'.1, hG.subset hr, (ZFSet.pair_mem_prod.mp h'.2).2,
-      ⟨u, hG.subset hu, hx, hru⟩, v, hG.subset hv, hB, hrv⟩⟩
+  obtain ⟨Z', ⟨hZ', hu⟩, h⟩ := h.exists_under hX hB hG
+  exact ⟨Z', ⟨⟨A, hA, hZ'⟩, hu⟩, h⟩
+
+/-- Use one name where the width is above `j` and the other elsewhere. -/
+theorem NamedMod.mixture {j Z₁ Z₂ ε : ZFSet.{u}} (hU : ∀ A ∈ U, ∀ B ∈ U, A ∩ B ∈ U) (hX : X ∈ V)
+    (hε : ε ∈ V) (hj : j ∈ V) (h₁ : NamedMod U R X ρ B Z₁) (h₂ : NamedMod U R X ρ B Z₂) :
+    ∃ Z, NamedMod U R X ρ B Z ∧ ∀ n ∈ ZFSet.omega.{u}, ∀ a,
+      (Thr ε j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₁)) ∧
+      (¬ Thr ε j n → (ZFSet.pair n a ∈ Z ↔ ZFSet.pair n a ∈ Z₂)) := by
+  obtain ⟨⟨A₁, hA₁, hn₁⟩, hu₁⟩ := h₁
+  obtain ⟨⟨A₂, hA₂, hn₂⟩, hu₂⟩ := h₂
+  obtain ⟨Z, hZ, key⟩ := (hn₁.imp (A' := NarrowOn V (A₁ ∩ A₂) ρ)
+    fun _ _ _ _ h hn ↦ h (ZFSet.mem_inter.mp hn).1).mixture hX hε hj
+      (hn₂.imp fun _ _ _ _ h hn ↦ h (ZFSet.mem_inter.mp hn).2)
+  exact ⟨Z, ⟨⟨_, hU _ hA₁ _ hA₂, hZ⟩, hu₁.mixture hu₂ key⟩, key⟩
 
 end
 
@@ -180,52 +162,31 @@ theorem exists_slimMod (hU : U ∈ M.carrier) (hc : Width M.carrier c ρ) (hX : 
 
 /-- A set of triples is a name for a narrow relation if it describes one in every generic
 extension. -/
-theorem small_of_bound_on (hA : A ∈ M.carrier) (hc : Width M.carrier c ρ) (hX : X ∈ M.carrier)
+theorem small_of_bound_on (hc : Width M.carrier c ρ) (hX : X ∈ M.carrier)
     (hZ : Z ∈ M.carrier) (hs : Z ⊆ ZFSet.prod ZFSet.omega (ZFSet.prod R.P X))
     (h : ∀ G, IsGeneric R G → ∀ n, zfNat n ∈ A → (slice (read G X Z) n).encard ≤ c n) :
-    Small R X (NarrowOn M.carrier A ρ) Z := by
-  let Z₀ := ZFSet.pairSep (fun n a ↦ n ∈ A ∧ ZFSet.pair n a ∈ Z) ZFSet.omega (ZFSet.prod R.P X)
-  have hZ₀ : Z₀ ∈ M.carrier := pairSep_mem (by zfdef) omega_mem (prod_mem R.P_mem hX)
-  have hi {n a} : ZFSet.pair n a ∈ Z₀ ↔ n ∈ A ∧ ZFSet.pair n a ∈ Z := by
-    constructor
-    · intro h
-      obtain ⟨_, -, _, -, heq, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      exact h
-    · intro h
-      have := ZFSet.pair_mem_prod.mp (hs h.2)
-      exact ZFSet.mem_pairSep.mpr ⟨_, this.1, _, this.2, rfl, h⟩
-  have hs₀ : Z₀ ⊆ ZFSet.prod ZFSet.omega (ZFSet.prod R.P X) := fun z hz ↦ by
-    obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  have h₀ : Small R X (Narrow M.carrier ρ) Z₀ := .of_bound hc hX hZ₀ hs₀ fun G hG n ↦ by
-    by_cases hn : zfNat n ∈ A
-    · refine (Set.encard_le_encard fun x hx ↦ ?_).trans (h G hG n hn)
-      obtain ⟨u, hu, hx⟩ := (mem_read hs₀).mp hx
-      exact (mem_read hs).mpr ⟨u, hu, (hi.mp hx).2⟩
-    · refine le_of_eq_of_le (Set.encard_eq_zero.mpr
-        (Set.eq_empty_iff_forall_notMem.mpr fun x hx ↦ ?_)) zero_le
-      obtain ⟨u, hu, hx⟩ := (mem_read hs₀).mp hx
-      exact hn (hi.mp hx).1
-  refine ⟨hZ, hs, fun n hn v hv ↦ ?_⟩
-  by_cases hnA : n ∈ A
-  · obtain ⟨w, hw, hwv, y, hy, hA, h⟩ := h₀.dec n hn v hv
-    exact ⟨w, hw, hwv, y, hy, fun _ ↦ hA, fun r hr hrw u hu x hx hxZ ↦
-      h r hr hrw u hu x hx (hi.mpr ⟨hnA, hxZ⟩)⟩
-  · exact ⟨v, hv, .refl hv, X, (mem_powersetIn hX).mpr ⟨hX, fun _ h ↦ h⟩, fun h ↦ (hnA h).elim,
-      fun _ _ _ _ _ _ hx _ _ ↦ hx⟩
+    Small R X (NarrowOn M.carrier A ρ) Z :=
+  .of_forall hX hZ hs fun G hG n hn ↦ by
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
+    by_cases hnA : zfNat n ∈ A
+    · obtain ⟨y, hy, hyr⟩ := slice_mem (V := M.carrier) (T := read G X Z) hX read_sub
+        (Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top (ENat.natCast_ne_top _) (h G hG n hnA)))
+      exact ⟨y, hy, fun _ ↦ (narrow_iff hc ((mem_powersetIn hX).mp hy).1 n).mpr
+        ((Set.encard_le_encard fun x hx ↦ (hyr x).mp hx).trans (h G hG n hnA)),
+        fun x hx ↦ (hyr x).mpr ((mem_read hs).mpr hx)⟩
+    · exact ⟨X, (mem_powersetIn hX).mpr ⟨hX, fun _ h ↦ h⟩, fun h ↦ (hnA h).elim, fun x ⟨_, _, h⟩ ↦
+        (ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hs h)).2).2⟩
 
 /-- Names for narrow relations may be regarded as names of larger width. -/
 theorem SmallMod.mono {d : ℕ → ℕ} (hc : Width M.carrier c ρ)
     (hd : Width M.carrier d σ) (hcd : ∀ n, c n ≤ d n) (hX : X ∈ M.carrier)
     (h : SmallMod U R X ρ Z) : SmallMod U R X σ Z := by
   obtain ⟨A, hA, h⟩ := h
-  refine ⟨A, hA, h.mem, h.sub, fun n hn v hv ↦ ?_⟩
-  obtain ⟨w, hw, hwv, y, hy, hAy, h⟩ := h.dec n hn v hv
+  refine ⟨A, hA, h.imp fun n hn y hy hAy hnA ↦ ?_⟩
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   have hyV := ((mem_powersetIn hX).mp hy).1
-  exact ⟨w, hw, hwv, y, hy, fun hnA ↦ (narrow_iff hd hyV n).mpr
-    (((narrow_iff hc hyV n).mp (hAy hnA)).trans (by exact_mod_cast hcd n)), h⟩
+  exact (narrow_iff hd hyV n).mpr
+    (((narrow_iff hc hyV n).mp (hAy hnA)).trans (by exact_mod_cast hcd n))
 
 /-- The name `g` almost contains every name in `N` for a relation of width `σ` modulo `U`. -/
 @[expose] def CapturesMod (U : ZFSet.{u}) (R : ForcingPoset M.carrier) (N X σ g : ZFSet.{u}) :
@@ -286,7 +247,7 @@ theorem exists_capturesMod (hu : IsPPointIn M.carrier U) {ζ : ZFSet.{u}} (hX : 
   have hgs : g ⊆ ZFSet.prod ZFSet.omega (ZFSet.prod R.P X) := fun z hz ↦ by
     obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  refine ⟨g, ⟨_, hAU, small_of_bound_on hAm hζ hX hg hgs fun G hG n hnA ↦ ?_⟩, fun z hz ↦ ?_,
+  refine ⟨g, ⟨_, hAU, small_of_bound_on hζ hX hg hgs fun G hG n hnA ↦ ?_⟩, fun z hz ↦ ?_,
     fun T hTN hT ↦ ?_⟩
   · let K (i : ℕ) : Prop := ∃ B ∈ U, ZFSet.pair (apply e (zfNat i)) B ∈ b ∧ zfNat n ∈ B
     classical

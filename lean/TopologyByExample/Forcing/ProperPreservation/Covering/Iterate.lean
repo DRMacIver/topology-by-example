@@ -20,6 +20,7 @@ then the extension at each later stage catches functions over the extension at s
 
 * `between_limit`: the property at limit stages.
 * `between_iteration`: the property at all stages.
+* `catches_iteration`: the property over the ground model.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -44,6 +45,36 @@ structure BoundSystem {M : CTM.{u}} (R : ForcingPoset M.carrier) where
     F ⊆ ZFSet.prod ZFSet.omega X → Bound G F → ∃ B ∈ M.carrier,
       B ⊆ ZFSet.prod ZFSet.omega (ZFSet.prod R.P X) ∧ (∀ n x, ZFSet.pair n x ∈ F → Reads G B n x) ∧
         ∀ H, IsGeneric R H → Bound H (read H X B)
+
+section Bounds
+
+variable {M : CTM.{u}}
+
+/-- No restriction on the bounding relations. -/
+@[expose] def noBound (R : ForcingPoset M.carrier) : BoundSystem R where
+  Bound _ _ := True
+  subsections _ _ := trivial
+  name {G X F} hG hX hF hFX _ := by
+    have h1 := R.one_mem
+    refine ⟨ZFSet.prod ZFSet.omega (ZFSet.prod {R.one} X), prod_mem omega_mem
+      (prod_mem (singleton_mem h1) hX), fun z hz ↦ ?_, fun n x hx ↦ ?_, fun _ _ ↦ trivial⟩
+    · obtain ⟨n, hn, a, ha, rfl⟩ := ZFSet.mem_prod.mp hz
+      obtain ⟨r, hr, x, hx, rfl⟩ := ZFSet.mem_prod.mp ha
+      obtain rfl := ZFSet.mem_singleton.mp hr
+      exact ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.pair_mem_prod.mpr ⟨R.one_mem_P, hx⟩⟩
+    · obtain ⟨hn, hx⟩ := ZFSet.pair_mem_prod.mp (hFX hx)
+      exact ⟨_, hG.one_mem, ZFSet.pair_mem_prod.mpr ⟨hn,
+        ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, hx⟩⟩⟩
+
+/-- Relations with finite sections. -/
+@[expose] def finiteBound (R : ForcingPoset M.carrier) : BoundSystem R where
+  Bound _ F := ∀ n, (slice F n).Finite
+  subsections _ := finite_subsections
+  name hG hX hF hFX h := by
+    obtain ⟨B, hB, hBF⟩ := exists_fin hX hG hF hFX h
+    exact ⟨B, hB.mem, hB.sub, fun n x ↦ (hBF n x).mpr, fun H hH ↦ hB.finite hX hH⟩
+
+end Bounds
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ} {𝒲 : SizeSystem M.carrier}
   {β d k X B ε ρ δ σ γ : ZFSet.{u}} {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ}
@@ -71,10 +102,7 @@ theorem SizeSystem.scheme (hX : X ∈ M.carrier) (hB : B ∈ M.carrier) (hc : Wi
   memE h := h.mem_names hX
   mixture j Z₁ Z₂ h₁ h₂ := by
     obtain ⟨Z, hZ, key⟩ := h₁.1.mixture hX hc.mem (trans omega_mem (zfNat_mem_omega j)) h₂.1
-    refine ⟨Z, ⟨hZ, fun n hn w hw x hx h ↦ ?_⟩, key⟩
-    by_cases ht : Thr ε (zfNat j) n
-    · exact h₁.2 n hn w hw x hx (((key n hn _).1 ht).mp h)
-    · exact h₂.2 n hn w hw x hx (((key n hn _).2 ht).mp h)
+    exact ⟨Z, ⟨hZ, h₁.2.mixture h₂.2 key⟩, key⟩
   capture hm hZN hZ := exists_capture hX hc hcg (𝒲.mem hρ) hσ hσ0 hγ hm hZN hZ.1
 
 /-- If functions are caught, they are captured by names. -/
@@ -192,5 +220,21 @@ theorem between_iteration (hprop : CSIterAllProper M S) :
     (fun _ _ ↦ .of_no_new fun _ _ _ hf _ ↦ hf)
     (fun hMV hVW h₁ h₂ ↦ h₁.trans hMV hVW (fun _ hX _ ↦ 𝓑.subsections hX) h₂) hS
     (fun _ _ hdβ hl hdb h ↦ between_limit hprop hdβ hdb hl h) β hβ
+
+/-- **Catching over the ground model.** If each iterand of a proper countable support iteration
+catches functions over the preceding model, the iteration catches functions over the ground
+model. -/
+theorem catches_iteration {𝒲 : SizeSystem M.carrier} {𝓕 : ZFSet.{u} → Prop}
+    (𝓑 : BoundSystem (P S (zero_stage S))) (h𝓑 : ∀ G, 𝓑.Bound G = 𝓕)
+    (hprop : CSIterAllProper M S)
+    (hS : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem κ hγ)) K) H
+      (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
+        Catches 𝒲 𝓕 (M.extend _ hK).carrier ((M.extend _ hK).extend _ hH).carrier)
+    {β : ZFSet.{u}} (hβ : β ∈ insert κ κ) {G : Set ZFSet.{u}} (hG : IsGeneric (P S hβ) G) :
+    Catches 𝒲 𝓕 M.carrier (M.extend _ hG).carrier := by
+  have h := between_iteration (𝒲 := 𝒲) hprop β hβ ∅ (zero_stage S) 𝓑
+    (fun γ hγ _ K hK H hH ↦ by rw [h𝓑]; exact hS γ hγ K hK H hH) (ZFSet.empty_subset _) G hG
+  simp only [h𝓑] at h
+  rwa [extend_zero (zero_stage S)] at h
 
 end TopologyByExample.Forcing.ProperPreservation.Covering

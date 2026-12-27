@@ -1301,7 +1301,6 @@ public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 public import TopologyByExample.Forcing.CreatureQSet.BoundName
 public import TopologyByExample.Forcing.CreatureQSet.Class
 public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
-public import TopologyByExample.Forcing.CreatureQSet.ClassLimit
 public import TopologyByExample.Forcing.CreatureQSet.Creature
 public import TopologyByExample.Forcing.CreatureQSet.Decide
 public import TopologyByExample.Forcing.CreatureQSet.Family
@@ -2193,12 +2192,10 @@ public import TopologyByExample.Forcing.MillerModels.StableReading
 public import TopologyByExample.Forcing.MillerModels.StageGrouping
 public import TopologyByExample.Forcing.MillerModels.UltraApproximation
 public import TopologyByExample.Forcing.MillerModels.UltraBigFamily
-public import TopologyByExample.Forcing.MillerModels.UltraFound
 public import TopologyByExample.Forcing.MillerModels.UltraLimit
 public import TopologyByExample.Forcing.MillerModels.UltraLocalize
 public import TopologyByExample.Forcing.MillerModels.UltraName
 public import TopologyByExample.Forcing.MillerModels.UltraPredictor
-public import TopologyByExample.Forcing.MillerModels.UltraStep
 public import TopologyByExample.Forcing.MixedIteration.Axiom
 public import TopologyByExample.Forcing.MixedIteration.Base
 public import TopologyByExample.Forcing.MixedIteration.Basic
@@ -2698,16 +2695,13 @@ public import TopologyByExample.Forcing.ProperPreservation.Covering.Names
 public import TopologyByExample.Forcing.ProperPreservation.Covering.Reflection
 public import TopologyByExample.Forcing.ProperPreservation.Covering.Sizes
 public import TopologyByExample.Forcing.ProperPreservation.Covering.Step
-public import TopologyByExample.Forcing.ProperPreservation.Covering.Systems
 public import TopologyByExample.Forcing.ProperPreservation.Decided
 public import TopologyByExample.Forcing.ProperPreservation.FixedLimit
 public import TopologyByExample.Forcing.ProperPreservation.FixedName
 public import TopologyByExample.Forcing.ProperPreservation.FixedSuccessor
-public import TopologyByExample.Forcing.ProperPreservation.Found
 public import TopologyByExample.Forcing.ProperPreservation.HitName
 public import TopologyByExample.Forcing.ProperPreservation.Intervals
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-public import TopologyByExample.Forcing.ProperPreservation.Limit
 public import TopologyByExample.Forcing.ProperPreservation.Localize
 public import TopologyByExample.Forcing.ProperPreservation.Model
 public import TopologyByExample.Forcing.ProperPreservation.NarrowTests
@@ -2717,7 +2711,6 @@ public import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 public import TopologyByExample.Forcing.ProperPreservation.Splitting
 public import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 public import TopologyByExample.Forcing.ProperPreservation.Stages
-public import TopologyByExample.Forcing.ProperPreservation.Step
 public import TopologyByExample.Forcing.ProperPreservation.Tests
 public import TopologyByExample.Forcing.ProperPreservation.TotallyProper
 public import TopologyByExample.Forcing.ProperPreservation.TreeFusion
