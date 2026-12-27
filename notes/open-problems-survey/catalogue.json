@@ -5642,7 +5642,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Problem 5 (?407), p. 283",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Equivalent to whether there exists an infinite-dimensional compactum of integral cohomological dimension 2; Dranishnikov (1988) constructed a 3-dimensional example, while 1-dimensional compacta cannot raise dimension (Walsh). Literature check 2026-12-09: reported true by J. Dydak and J. J. Walsh, Infinite dimensional compacta having cohomological dimension two: an application of the Sullivan conjecture, Topology 32 (1993) 93-104, with the Edwards-Walsh resolution (reported in issue #47; consistent with the equivalence stated above; the paper was not read here); not yet formalised here.",
+      "status_notes": "Resolved positively in ZFC. The cell-like map is constructed from a compact metrizable space of dimension exactly two onto an infinite-dimensional compact metrizable space. The proof reconstructs the result of Dydak and Walsh (Topology 32 (1993), 93–104) with the resolution step, using Dranishnikov’s survey and Miller’s work on towers. The full Dydak–Walsh article was unavailable. The formal theorem permits any exact finite source dimension at least two.",
       "rank": 87,
       "id": "TBE-OP-0087"
     },
