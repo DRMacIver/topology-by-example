@@ -1306,8 +1306,12 @@ fn separate_relations_are_not_assumed_to_share_a_map() {
     // Satisfied by a one-point space and an infinite particular-point space: the particular point
     // is dense, every other point is closed, and the target is not compact.
     let query = "exists(x, exists(y, closed_embeds(x, y) & dense_embeds(x, y) & compact(x) & ~compact(y)))";
-    let result = engine.run(query, budget, false).unwrap();
-    assert!(!matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+    let first = SearchBudget { max_candidates_per_var: 1, ..budget };
+    let result = engine.run(query, first, false).unwrap();
+    let QueryResult::Yes { proof, .. } = result else {
+        panic!("{query}\n{result:?}");
+    };
+    verify_lean(&proof.lean, query);
 
     for query in [
         "forall(x, forall(y, (closed_embeds(x, y) & dense_embeds(x, y)) -> embeds(closed dense, x, y)))",

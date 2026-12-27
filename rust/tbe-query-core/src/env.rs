@@ -2413,17 +2413,21 @@ impl DpllEnv {
         Ok(out)
     }
 
-    /// In space order, a product proof can finish before the projection rule is enabled.
-    /// Deleting steps from its core cannot find that shortcut. For large conflicts try
-    /// the same selectors with transfers and givens before one-space implications.
+    /// A contradiction on a product may be found before the projection rule is
+    /// activated. Try establishing the factors' own properties before applying
+    /// the transfers, leaving implications on the result until last.
     fn try_transfer_shortcut(&mut self, core: Vec<Lit>) -> Vec<Lit> {
-        // Spare short proofs the cost of another solve.
         if core.len() <= 24 || self.spaces.len() == 1 {
             return core;
         }
         let mut ordered = self.selectors.clone();
-        ordered.sort_by_key(|sel| {
-            matches!(self.stored_label_for(*sel), Some(StoredLabel::Implication { .. }))
+        ordered.sort_by_key(|&sel| match self.stored_label_for(sel) {
+            Some(StoredLabel::Implication { space, .. }) => match self.spaces[*space].expr {
+                SpaceExpr::Op { .. } => 3,
+                _ => 1,
+            },
+            Some(StoredLabel::Other(label)) if matches!(label.as_ref(), ClauseLabel::Transfer { .. }) => 2,
+            _ => 0,
         });
         match self.sat.solve(&ordered) {
             SolveResult::Unsat(other) if other.len() < core.len() => other,

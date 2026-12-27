@@ -1442,6 +1442,7 @@ public import TopologyByExample.Operators.BernsteinExtensionLaws
 public import TopologyByExample.Operators.ChoquetTransfers
 public import TopologyByExample.Operators.CircleEuler
 public import TopologyByExample.Operators.CircleExtension
+public import TopologyByExample.Operators.ClosedExtensionSingletons
 public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.ClosureCoverExtensions
 public import TopologyByExample.Operators.ClosureCoverFibres
