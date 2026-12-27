@@ -361,7 +361,7 @@ in `Theorems/Consolidated/GeneralLayer025.lean`.
 
 ### Countable tests
 
-`Forcing.PropertyDCohenExtension` proves the countable test principle
+`CountableTests/Extension` proves the countable test principle
 by matching the supports of nice names. `Axioms.Independence.PropertyDCohenConsistency`
 certifies its interpretation. `Theorems.PropertyDCohenSeparation`
 applies the principle to first countable regular spaces, and

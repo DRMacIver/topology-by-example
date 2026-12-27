@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PropertyDCohenTransfer
+public import TopologyByExample.Forcing.CountableTests.Transfer
 public import TopologyByExample.Forcing.PsiCohenMatrix
 import all TopologyByExample.Forcing.PsiCohenHit
 

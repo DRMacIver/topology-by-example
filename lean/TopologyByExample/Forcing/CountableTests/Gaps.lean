@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PropertyDCohenFill
-public import TopologyByExample.Forcing.PropertyDCohenTargets
-public import TopologyByExample.Forcing.PropertyDCohenArray
+public import TopologyByExample.Forcing.CountableTests.Fill
+public import TopologyByExample.Forcing.CountableTests.Targets
+public import TopologyByExample.Forcing.CountableTests.Array
 
 /-!
 # Gaps in every nonempty target set

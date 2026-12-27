@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PropertyDCohenGaps
-public import TopologyByExample.Forcing.PropertyDCohenTransfer
+public import TopologyByExample.Forcing.CountableTests.Gaps
+public import TopologyByExample.Forcing.CountableTests.Transfer
 
 /-!
 # A countable family of sets of rows

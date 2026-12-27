@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-public import TopologyByExample.Forcing.PropertyDCohenBridge
-public import TopologyByExample.Forcing.PropertyDCohenSyntax
-public import TopologyByExample.Forcing.PropertyDCohenExtension
+public import TopologyByExample.Forcing.CountableTests.Bridge
+public import TopologyByExample.Forcing.CountableTests.Syntax
+public import TopologyByExample.Forcing.CountableTests.Extension
 
 /-!
 # Consistency of the countable test principle

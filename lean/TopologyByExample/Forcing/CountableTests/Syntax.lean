@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PropertyDCohenStatement
+public import TopologyByExample.Forcing.CountableTests.Statement
 public import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.FormulaMeta.Lib
 

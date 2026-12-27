@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PropertyDCohenBits
-public import TopologyByExample.Forcing.PropertyDCohenStatement
+public import TopologyByExample.Forcing.CountableTests.Bits
+public import TopologyByExample.Forcing.CountableTests.Statement
 public import TopologyByExample.Forcing.CohenSymmetry.Matrix
 public import TopologyByExample.Forcing.CohenSymmetry.Density
 

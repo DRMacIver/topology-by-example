@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PropertyDCohenTargets
+public import TopologyByExample.Forcing.CountableTests.Targets
 
 /-!
 # Transport through a reference row

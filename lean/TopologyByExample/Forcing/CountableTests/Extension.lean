@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PropertyDCohenFamily
-public import TopologyByExample.Forcing.PropertyDCohenHits
+public import TopologyByExample.Forcing.CountableTests.Family
+public import TopologyByExample.Forcing.CountableTests.Hits
 
 /-!
 # Countable tests in a Cohen extension

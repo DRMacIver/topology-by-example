@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PropertyDCohenStatement
-public import TopologyByExample.Forcing.PropertyDCohenPrinciple
+public import TopologyByExample.Forcing.CountableTests.Statement
+public import TopologyByExample.Forcing.CountableTests.Principle
 public import TopologyByExample.Forcing.CohenSymmetry.Maps
 public import Mathlib.Order.Interval.Finset.Nat
 
