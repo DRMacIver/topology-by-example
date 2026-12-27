@@ -23,6 +23,20 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: baron-2017-big-graphs
+  kind: reference
+  authors: [Karol Baron]
+  title: On orthogonally additive functions with big graphs
+  year: 2017
+  journal: Annales Mathematicae Silesianae
+  volume: 31
+  pages: 57–62
+  doi: 10.1515/amsil-2016-0016
+  url: https://doi.org/10.1515/amsil-2016-0016
+  notes: >-
+    The Borel intersection condition is given on p. 58. Item 5 on
+    pp. 60–61 discusses density, category and connectedness.
+
 - id: michael-1981-selections
   kind: reference
   authors: [Ernest Michael]
@@ -1818,6 +1832,18 @@
     rational and irrational x-axis points and adjoining a point at infinity;
     every closed set is a G-delta set and every singleton is a zero-set.
 
+- id: medini-2014-products-cdh
+  kind: reference
+  authors: [Andrea Medini]
+  title: Products and countable dense homogeneity
+  year: 2014
+  edition: arXiv:1307.0184v3
+  url: https://arxiv.org/abs/1307.0184v3
+  notes: >-
+    Section 2 gives a corrected matching argument for the Cantor space
+    under Martin’s axiom for σ-centred partial orders. Section 3 uses
+    growing orbits to build a countable dense homogeneous space.
+
 - id: agostini-medini-zdomskyy-2025-cdh-groups
   kind: reference
   authors: [Claudio Agostini, Andrea Medini, Lyubomyr Zdomskyy]
@@ -1831,9 +1857,10 @@
     Preprint dated January 2025. Theorem 3.3 constructs in ZFC a dense subgroup
     of Z^ω of size b that is a λ-set (hence meager, non-Polish, and not locally
     precompact), yielding via Medvedev's theorems the first ZFC non-Polish
-    countable dense homogeneous topological group (Corollary 3.4). Lemma 4.2
-    shows every crowded Baire CDH group admits a homeomorphism h with
-    (h - id)[X] uncountable.
+    countable dense homogeneous topological group (Corollary 3.4).
+    Conjecture 4.2 on p. 5 concerns Cantor subsets of crowded Baire CDH
+    groups. Lemma 4.3 on p. 6 gives a homeomorphism h of every such group
+    for which (h - id)[X] is uncountable.
 
 # --- Catalogue & core project references ---
 

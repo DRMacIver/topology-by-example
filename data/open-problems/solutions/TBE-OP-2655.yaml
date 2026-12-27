@@ -1,0 +1,27 @@
+problem_id: TBE-OP-2655
+resolution: consistent
+side: consistent
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JonesGraphs.op2655
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH construct a Jones graph in the real plane. Its intersection
+  with every closed set of uncountable horizontal projection ensures
+  connectedness over intervals, so each homeomorphism preserves or
+  reverses the horizontal order. Exclude every reversal by testing
+  closed relations. To match any two countable dense subsets, enlarge
+  a countable group of ambient maps acting by increasing horizontal
+  diffeomorphisms and positive affine maps on verticals. Simultaneous
+  finite interpolation, regular values and a countable list of cycle
+  constraints ensure that each remaining horizontal stabilizer acts
+  trivially on its vertical. Thus the graph can keep growing after
+  every match. No two different points can be exchanged. This proves
+  the consistency of the metrizable example asked for in the
+  catalogue and in Question 6.4 of van Mill (2013). The construction
+  uses CH to keep the previous group and assignments countable.
+  The ZFC question remains unsettled here.

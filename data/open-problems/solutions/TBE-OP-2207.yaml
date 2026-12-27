@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2207
+resolution: literature_resolution
+side: consistent
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BernsteinColors.cdhBernstein
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH suffices for a real-line variant of the Cantor-space existence result
+  attributed to Baldwin and Beaudoin
+  in Agostini, Medini and Zdomskyy, arXiv:2501.09455, §4. We prove
+  directly that every nontrivial separable real Banach space can then be
+  partitioned into two countable dense homogeneous Bernstein subspaces.
+  Keep disjoint countable dense colors and countably many ambient
+  symmetries at every countable stage. Match a pair of dense sets contained
+  in one color while preserving the opposite color, and close up under
+  the enlarged family of maps and inverses. Otherwise put an outsider
+  in the opposite color to rule out that request. Meet each uncountable
+  closed set on both sides. Restricting the construction to the real
+  line gives this consistency result. The ZFC question remains open here.
