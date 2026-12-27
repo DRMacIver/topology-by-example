@@ -1,0 +1,17 @@
+---
+value: independent
+cases:
+  - axioms: [ch]
+    value: true
+    status: lean
+    lean: TopologyByExample.TwinPatches.Carrier.size
+    lean_proof: 'fun h ↦ (TopologyByExample.TwinPatches.Carrier.size TopologyByExample.TwinPatches.paired).trans h'
+  - axioms: [~ch]
+    value: false
+    status: lean
+    lean: TopologyByExample.TwinPatches.Carrier.size
+    lean_proof: 'fun h e ↦ h ((TopologyByExample.TwinPatches.Carrier.size TopologyByExample.TwinPatches.paired).symm.trans e)'
+---
+The [cardinality](../../families/paired-cantor-patches/values/cardinality-c.md) is $\mathfrak c$.
+Thus it equals $\aleph_1$ exactly when the
+[continuum hypothesis](../../axioms/ch.md) holds. $\blacksquare$
