@@ -6,6 +6,7 @@ lean: TopologyByExample.RankedP.tuple_selection
 ---
 ## Statement
 
+Use the admission rule for $\Gamma$.
 Let $r$ be a rank bound, possibly $\infty$, and let $T$ be a
 family of sequences of admitted labels of ranks below $r$.
 There is a set $C$ of at most $\mathfrak c$ labels with the

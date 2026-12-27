@@ -9,7 +9,7 @@ disconnected.
 
 ## What survives deletion (Lean)
 
-[InfiniteRemoval](../../../lean/TopologyByExample/Theorems/InfiniteRemoval.lean)
+[LeafBundle014](../../../lean/TopologyByExample/Theorems/LeafBundle014.lean)
 proves that **every infinite subset of a candidate contains a countably
 infinite subset whose complement is a candidate**. No closedness or
 discreteness assumption on the prescribed set is needed. This controls
@@ -55,9 +55,10 @@ the theorem on the deleted set in the punctured original space.
 The smaller deletion now leaves a connected space even after removing
 $p$. A different dispersion point is excluded by the first remainder,
 which stays connected after removing any point other than $p$.
-Countability of the deletion gives Polishness. The
-[weighted and ideal versions](two-core-weighted-removal.md) remain
-informal. Their thinning step must retain positive size in the ideal,
+Countability of the deletion gives Polishness. The connected deletion
+in the [weighted and ideal versions](two-core-weighted-removal.md) is
+formalized in `Theorems/WeightedRemoval`, with the versions
+[retaining a candidate](../../deferred-proofs/candidate-deletions.md). Their thinning step must retain positive size in the ideal,
 which infinitude alone does not ensure.
 
 ## What survives refinement

@@ -1,8 +1,19 @@
 # Removing a set of infinite weight
 
-This is an informal extension of [infinite removal](two-core-infinite-removal.md).
-It has not been formalized in Lean. A candidate is a nontrivial Polish
-biconnected space without a dispersion point.
+This extends [infinite removal](two-core-infinite-removal.md).
+Both assertions are now proved in
+[CandidateWeight](../../../lean/TopologyByExample/Theorems/WeightedRemoval/CandidateWeight.lean),
+and the countable family version in
+[UniformWeight](../../../lean/TopologyByExample/Theorems/WeightedRemoval/UniformWeight.lean).
+The versions for general ideals are in the same directory, in `Candidate`,
+`Survival` and `Uniform`. The family argument is in the
+[guide to shared deletions](../../deferred-proofs/shared-deletions.md).
+The almost disjoint positive sets and the block examples under Scope are
+also proved, with a [guide](../../deferred-proofs/block-ideals.md). The
+remark there about the separator conclusion is informal.
+The [connected deletion proof](../../deferred-proofs/positive-deletions.md)
+uses two prescribed open sides to simplify the argument below.
+A candidate is a nontrivial Polish biconnected space without a dispersion point.
 
 Let $A$ be a countably infinite subset of a candidate $X$. Give
 its points finite nonnegative weights of infinite total sum.
@@ -129,7 +140,7 @@ Under the first assertion's hypothesis take a positive $B_0$
 leaving a connected complement $Y$. If $Y$ has a dispersion
 point $p$, apply the connected deletion argument in
 $X\setminus\{p\}$ on $B_0$. Every small deletion there leaves
-a connected space by [finite removal](../../../lean/TopologyByExample/Theorems/CompactBiconnectedObstructions.lean#L508)
+a connected space by [finite removal](../../../lean/TopologyByExample/Theorems/BiconnectedFiniteRemoval.lean#L357)
 in the corresponding candidate. The resulting positive
 $B\subseteq B_0$ leaves $X\setminus B$ connected by density
 of $Y$. Any dispersion point would have to be the

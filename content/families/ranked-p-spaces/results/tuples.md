@@ -6,6 +6,7 @@ lean: TopologyByExample.RankedP.approx_hull
 ---
 ## Statement
 
+Use the admission rule for $\Gamma$.
 Let $T$ be a set of sequences of labels. There is a set $M$ of
 at most $\mathfrak c$ labels with the following property.
 Suppose $t\in T$ has every entry admitted and outside $M$.

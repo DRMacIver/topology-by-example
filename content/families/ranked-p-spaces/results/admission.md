@@ -6,8 +6,8 @@ lean: TopologyByExample.RankedP.admission
 ---
 ## Statement
 
-We have $X_c\subseteq X_s\subseteq X_f$. For each admitted label
-$a$ and each set of labels $M$, some admitted $b$ satisfies
+For the first three rules we have $X_c\subseteq X_s\subseteq X_f$. For each label
+$a\in\Gamma$ and each set of labels $M$, some $b\in\Gamma$ satisfies
 $r(b)=r(a)$ and $S(b)=S(a)\cap M$.
 
 ## Proof

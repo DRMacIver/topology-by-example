@@ -1,8 +1,8 @@
 ---
-name: 'The extent in all three spaces'
+name: 'The extent in all four spaces'
 order: 3
 status: lean
-lean: TopologyByExample.RankedP.extent
+lean: TopologyByExample.RankedSigma.extent_eq
 ---
 ## Statement
 
@@ -22,7 +22,8 @@ whenever possible. Put all their coordinates in $M$. The rule
 adds at most $\mathfrak c$ labels per $K$ since there are at most
 $\mathfrak c$ traces and each support has size at most $\mathfrak c$.
 
-Fix $S\in D$. The [truncation](admission.md) $S\cap M$ is a point.
+Fix $S\in D$. The intersection $S\cap M$ is a point by
+[truncation](admission.md) or the [rule for pieces](pieces.md).
 Choose a countable test $H$ about it meeting $D$ only possibly at
 that point. At $K=H\cap M$ consider the two representatives of
 $S\cap K$. Both agree with $S\cap M$ on $H$, since both are subsets

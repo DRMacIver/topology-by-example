@@ -6075,12 +6075,12 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4, Problem 39, p. 52",
-      "axioms_or_forcing_note": "ZFC (the central open problem on para-Lindelof spaces; open even consistently)",
-      "status_notes": "Open as of 2026. Fleissner and Reed proved that every para-Lindelof regular space is collectionwise Hausdorff (for certain subclasses) and Navy constructed normal para-Lindelof non-paracompact spaces, yet no para-Lindelof regular space failing countable paracompactness is known even consistently.",
+      "axioms_or_forcing_note": "ZFC. Refuted by a para-Lindelöf Dowker space of cardinality continuum.",
+      "status_notes": "Answered negatively in ZFC. Z. Li (A Submetrizable Para-Lindelöf Dowker Space, preprint, December 2026, Theorem 1.1) constructs a normal T1 para-Lindelöf space that is not countably paracompact; the proof is formalised here. Navy had constructed normal para-Lindelöf non-paracompact spaces.",
       "rank": 102,
       "id": "TBE-OP-0102",
       "difficulty": "D4",
-      "difficulty_reason": "Deep open Watson problem despite Fleissner-Reed and Navy's partial results; no counterexample known even consistently.",
+      "difficulty_reason": "Long-open Watson problem; the counterexample needs para-Lindelöfness and the failure of countable paracompactness in one ZFC construction.",
       "bounty": 180
     },
     {
@@ -14050,8 +14050,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 27, Problem 16, p. 237",
-      "axioms_or_forcing_note": "ZFC (not even a consistent example is known; closely linked to Watson Problem 39)",
-      "status_notes": "Open as of 2026. Also Problem 40 of van-mill-reed-1990-open-problems (Ch. 4, p. 53). No consistent example is known; a positive answer would also refute Watson's Problem 39 (every para-Lindelof regular space is countably paracompact).",
+      "axioms_or_forcing_note": "ZFC. A positive answer refutes Watson's Problem 39 (TBE-OP-0102).",
+      "status_notes": "Answered positively in ZFC by Z. Li (A Submetrizable Para-Lindelöf Dowker Space, preprint, December 2026, Theorem 1.1); the proof is formalised here. Also Problem 40 of van-mill-reed-1990-open-problems (Ch. 4, p. 53). The collectionwise normal version is TBE-OP-0539, which this does not settle.",
       "rank": 379,
       "id": "TBE-OP-0379"
     },
@@ -18582,7 +18582,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Watson/Balogh), Problem 6(1), p. 104",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Watson/Balogh), Problem 6(1), p. 104; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Also listed in pearl-2003-topology-proceedings-problems (Nyikos Survey Note, Problem 110 Notes, p. 138).",
+      "status_notes": "Open in Pearl (2003), New Classic Problems (Watson/Balogh), Problem 6(1), p. 104; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Also listed in pearl-2003-topology-proceedings-problems (Nyikos Survey Note, Problem 110 Notes, p. 138). Without collectionwise normality the answer is yes (TBE-OP-0379).",
       "rank": 539,
       "id": "TBE-OP-0539"
     },
@@ -19063,12 +19063,12 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 27, Problem 6, p. 235",
-      "axioms_or_forcing_note": "ZFC (consistent examples exist under CH via Juhasz-Kunen-Rudin real-line refinements; ZFC existence is open)",
-      "status_notes": "Open in ZFC as of 2026. Submetrizable Dowker spaces exist under CH (as refinements of the real line), but no ZFC construction is known.",
+      "axioms_or_forcing_note": "ZFC. Examples under CH are due to Juhasz, Kunen and Rudin.",
+      "status_notes": "Answered positively in ZFC by Z. Li (A Submetrizable Para-Lindelöf Dowker Space, preprint, December 2026, Theorem 1.1): a Dowker space of cardinality continuum with a continuous injection into the real line. The proof is formalised here. Submetrizable Dowker spaces were known earlier under CH (as refinements of the real line).",
       "rank": 556,
       "id": "TBE-OP-0556",
       "difficulty": "D4",
-      "difficulty_reason": "ZFC construction problem where CH examples exist but no ZFC submetrizable Dowker space is known.",
+      "difficulty_reason": "ZFC construction problem; earlier examples used CH.",
       "bounty": 180
     },
     {
@@ -43172,11 +43172,11 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 472",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Buzyakova proved submetrizability when X^2 has countable extent; weakening e(X^2) <= aleph_0 to e(X) <= aleph_0 remains open.",
+      "status_notes": "Refuted in ZFC. Cantor patches keeping both points of each reserved isolated pair, and one point over every other code, form a first countable, locally compact, ultranormal, countably paracompact Tychonoff space of countable extent. It has a zero-set diagonal and is not submetrizable. Its square has a closed discrete set of size continuum. Buzyakova proved submetrizability when X^2 has countable extent.",
       "rank": 1407,
       "id": "TBE-OP-1407",
       "difficulty": "D3",
-      "difficulty_reason": "Buzyakova proved the e(X^2) <= aleph_0 case; weakening to e(X) <= aleph_0 remains open."
+      "difficulty_reason": "Buzyakova proved the e(X^2) <= aleph_0 case; the counterexample has to combine countable extent with large extent of the square."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RecentProgress3Part2.GerlitsNagyMetricSigmaPropertyImpliesGammaSpace",
@@ -67297,7 +67297,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 2 (after Theorem 2.2), p. 472",
       "axioms_or_forcing_note": "ZFC (refuted).",
-      "status_notes": "Refuted in ZFC by the counterexample to TBE-OP-1842, since countable extent of X^2 implies countable extent of X. Gruenhage's text varies one hypothesis of Theorem 2.2 at a time. This entry changes both. The version with a zero-set diagonal and countable extent of X is TBE-OP-1407, which this does not settle.",
+      "status_notes": "Refuted in ZFC by the counterexample to TBE-OP-1842, since countable extent of X^2 implies countable extent of X. Gruenhage's text varies one hypothesis of Theorem 2.2 at a time. This entry changes both. The version with a zero-set diagonal and countable extent of X is TBE-OP-1407, which is refuted by a different space.",
       "rank": 2262,
       "id": "TBE-OP-2262"
     },
@@ -94796,7 +94796,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.6, Open Problem 8.6.2, p. 561",
       "axioms_or_forcing_note": "ZFC (P-groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Answered negatively in ZFC. A Hausdorff ω-narrow P-group admits no continuous injection from a crowded strongly Choquet space, while there are crowded strongly Choquet regular P-spaces, such as the countable subsets of an uncountable set with the topology of agreement on countable sets. Every ℝ-factorizable group is ω-narrow. The wording was checked against p. 561 of the source.",
       "rank": 3240,
       "id": "TBE-OP-3240"
     },
