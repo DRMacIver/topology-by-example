@@ -42,6 +42,7 @@ combinations:
   - [homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, compact, ~metrizable]
   - [homogeneous, ~bihomogeneous, ~uniquely-homogeneous, connected, metrizable]
   - [compact-open-homeo-group, ~strongly-2-homogeneous, finitely-many-orbits, countable-dense-homogeneous, connected, metrizable]
+  - [~torsion-homeomorphism-group, compact-open-homeo-group, ~strongly-locally-homogeneous, admits-topological-group-structure, ~compact, connected, ~metrizable]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
@@ -103,6 +104,9 @@ Can any of the following occur?
   fails strong $2$-homogeneity.
 * $X$ is connected and strongly $2$-homogeneous without being strongly locally
   homogeneous.
+* $X$ is noncompact, connected and nonmetrizable, has a homeomorphism of
+  infinite order and continuous compact-open group operations, and fails
+  strong local homogeneity.
 
 The [splitting Bernstein subgroup of the plane](../spaces/splitting-bernstein-plane/index.md)
 answers a related question. It is a noncompact connected metrizable group with
