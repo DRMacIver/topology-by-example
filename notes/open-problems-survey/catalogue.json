@@ -104374,7 +104374,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 4.6, p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; generalizes Problem 4.4 from compacta to Lindelof Sigma-spaces.",
+      "status_notes": "Open in ZFC. Peter Flor's review Zbl 0893.22002 recalls that every compact Mal'tsev space is a retract of its free topological group (Gartside, Reznichenko and Sipacheva, 1997). The negative answer to Problem 4.4 (TBE-OP-1168) concerns retracts of compact groups and does not settle this question.",
       "rank": 3582,
       "id": "TBE-OP-3582"
     },
