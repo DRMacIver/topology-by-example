@@ -58,7 +58,7 @@ recorded:
 # OCA and OCA(aleph1)
 - {property: O1, fails: [realised_qSet_measured, realised_qSet_measured_noSouslin], kind: paper, source: 'axioms-2.md 3.1 with axioms.md 2.9 (d) and 9.2 Attempt 1', checked: true}
 - {property: OC, holds: ['8a'], kind: lean, source: 'exists_ctm_oca_ma_aleph1'}
-- {property: O1, holds: ['8'], kind: lean, source: 'exists_ctm_model8_oca_aleph1_ma_aleph1'}
+- {property: O1, holds: ['8'], kind: lean, source: 'exists_ctm_oca_aleph1_ma_aleph1'}
 - {property: O1, fails: ['6'], kind: lean, source: 'ocaIndependentOfZFC (model_not)'}
 - {property: O1, fails: [6b, 7a, 7b, 9d, 9e], kind: paper, checked: true, source: 'axioms.md 2.3'}
 - {property: O1, fails: ['11', 11a], kind: paper, checked: true, source: 'axioms.md 2.9 (d)'}
