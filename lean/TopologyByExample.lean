@@ -1096,6 +1096,7 @@ public import TopologyByExample.Forcing.Combinatorics.ClubGuessing
 public import TopologyByExample.Forcing.Combinatorics.ClubIntersections
 public import TopologyByExample.Forcing.Combinatorics.ClubRegular
 public import TopologyByExample.Forcing.Combinatorics.DeltaSystem
+public import TopologyByExample.Forcing.Combinatorics.DeltaSystemFunction
 public import TopologyByExample.Forcing.Combinatorics.DiamondCH
 public import TopologyByExample.Forcing.Combinatorics.DiamondStar
 public import TopologyByExample.Forcing.Combinatorics.SouslinTree.Branches
@@ -2636,6 +2637,7 @@ public import TopologyByExample.Forcing.Preservation.CCC
 public import TopologyByExample.Forcing.Preservation.CCCAlephs
 public import TopologyByExample.Forcing.Preservation.CountablyClosed
 public import TopologyByExample.Forcing.Preservation.NiceNames
+public import TopologyByExample.Forcing.Preservation.ProductCCC
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Proper.CountableCover
 public import TopologyByExample.Forcing.Proper.CountableGeneric

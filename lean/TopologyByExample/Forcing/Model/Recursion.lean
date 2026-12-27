@@ -299,4 +299,12 @@ theorem wfRec_definable {M : Set ZFSet.{u}} [TransitiveModel M]
     rw [heq, ← haf.apply_eq hxd]
     exact pair_apply_mem haf.1 hxd
 
+theorem isFunction_wfRecGraph (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (x : ZFSet.{u}) :
+    IsFunction (wfRecGraph G x) :=
+  ⟨fun _ hp => let ⟨y, _, hy⟩ := mem_wfRecGraph.mp hp; ⟨y, wfRec G y, hy⟩,
+   fun _ _ _ h1 h2 => by
+     obtain ⟨_, _, hp1⟩ := mem_wfRecGraph.mp h1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1
+     obtain ⟨_, _, hp2⟩ := mem_wfRecGraph.mp h2; obtain ⟨hEq, rfl⟩ := ZFSet.pair_inj.mp hp2
+     exact congrArg (wfRec G) hEq⟩
+
 end TopologyByExample.Forcing

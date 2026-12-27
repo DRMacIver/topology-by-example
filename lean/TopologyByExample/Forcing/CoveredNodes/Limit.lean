@@ -81,7 +81,7 @@ private theorem exists_thin (B : Book M) (hα : B.Index α) (h0 : α ≠ ∅)
     rw [← he, apply_eq_of_mem hfi hp]
   obtain ⟨U, hU, hUI, hUc, r, hr, hrf, hrs, hΔ⟩ := exists_uncountable_delta_subset hI hαM hd
     (not_isCountableIn_of_cofinal hI hIO hIu) hdf
-  obtain ⟨β, hβ, hrβ⟩ := b3_exists_bound_fin_limit (B.index_ordinal hα) h0 hl hr hrs hrf
+  obtain ⟨β, hβ, hrβ⟩ := exists_bound_finite_subset_limit (B.index_ordinal hα) h0 hl hrs hrf
   refine ⟨U, hU, hUI, isCofinal_of_uncountable hU (fun i hi ↦ hIO (hUI hi)) hUc, β, hβ,
     fun i hi j hj hij ↦ ?_⟩
   rw [← hda (hUI hi), ← hda (hUI hj), hΔ i hi j hj hij]

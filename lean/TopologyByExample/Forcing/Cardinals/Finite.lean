@@ -253,4 +253,55 @@ theorem definable1_isFiniteIn : Definable1 M (IsFiniteIn M) := by
   · rintro ⟨k, f, hfM, hbij⟩
     exact ⟨zfNat.{u} k, zfNat_mem_omega k, f, hfM, hbij⟩
 
+omit [TransitiveModel M] in
+/-- Every finite subset `d` of a limit ordinal `α` is bounded below `α`. -/
+theorem exists_bound_finite_subset_limit {α d : ZFSet.{u}}
+    (hαOrd : ZFSet.IsOrdinal α) (hαNe : α ≠ ∅) (hαLim : ∀ β ∈ α, insert β β ∈ α)
+    (hdSub : d ⊆ α) (hdFin : IsFiniteIn M d) : ∃ β ∈ α, d ⊆ β := by
+  obtain ⟨n, f, _, hfBij⟩ := hdFin
+  have h0α : (∅ : ZFSet.{u}) ∈ α := by
+    rcases ZFSet.IsOrdinal.mem_trichotomous ZFSet.isOrdinal_empty hαOrd with h | h | h
+    · exact h
+    · exact (hαNe h.symm).elim
+    · exact (ZFSet.notMem_empty _ h).elim
+  have hAux : ∀ k ≤ n, ∃ β ∈ α, ∀ j < k, apply f (zfNat.{u} j) ∈ β := by
+    intro k; induction k with
+    | zero => intro _; exact ⟨∅, h0α, fun _ hj => (Nat.not_lt_zero _ hj).elim⟩
+    | succ k ih =>
+      intro hkn
+      obtain ⟨β₁, hβ₁α, hβ₁⟩ := ih (Nat.le_of_succ_le hkn)
+      have hkMem : zfNat.{u} k ∈ zfNat.{u} n := zfNat_mem_iff.mpr hkn
+      have hkf := pair_apply_mem (isFunction_of_isFunc hfBij.1.1)
+        ((dom_eq_of_isFunc hfBij.1.1).symm ▸ hkMem)
+      have hγα : apply f (zfNat.{u} k) ∈ α := hdSub (ZFSet.pair_mem_prod.mp (hfBij.1.1.1 hkf)).2
+      have hγIns : insert (apply f (zfNat.{u} k)) (apply f (zfNat.{u} k)) ∈ α := hαLim _ hγα
+      rcases ZFSet.IsOrdinal.mem_trichotomous (hαOrd.mem hβ₁α) (hαOrd.mem hγIns) with
+        hlt | heq | hgt
+      · refine ⟨insert (apply f (zfNat.{u} k)) (apply f (zfNat.{u} k)), hγIns, fun j hj => ?_⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjk | rfl
+        · exact (hαOrd.mem hγIns).isTransitive _ hlt (hβ₁ j hjk)
+        · exact ZFSet.mem_insert _ _
+      · refine ⟨β₁, hβ₁α, fun j hj => ?_⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjk | rfl
+        · exact hβ₁ j hjk
+        · rw [heq]; exact ZFSet.mem_insert _ _
+      · refine ⟨β₁, hβ₁α, fun j hj => ?_⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjk | rfl
+        · exact hβ₁ j hjk
+        · exact (hαOrd.mem hβ₁α).isTransitive _ hgt (ZFSet.mem_insert _ _)
+  obtain ⟨β, hβα, hβ⟩ := hAux n le_rfl
+  refine ⟨β, hβα, fun x hx => ?_⟩
+  obtain ⟨k, hk, hkx⟩ := hfBij.2.2 x hx
+  have hkEx : ∃ j < n, k = zfNat.{u} j := by
+    clear hkx hβ hAux hfBij
+    induction n with
+    | zero => exact (ZFSet.notMem_empty k hk).elim
+    | succ m ihm =>
+      rcases ZFSet.mem_insert_iff.mp hk with rfl | hkm
+      · exact ⟨m, Nat.lt_succ_self m, rfl⟩
+      · obtain ⟨j, hjm, rfl⟩ := ihm hkm; exact ⟨j, Nat.lt_succ_of_lt hjm, rfl⟩
+  obtain ⟨j, hjn, rfl⟩ := hkEx
+  rw [← apply_eq_of_mem (isFunction_of_isFunc hfBij.1.1) hkx]
+  exact hβ j hjn
+
 end TopologyByExample.Forcing

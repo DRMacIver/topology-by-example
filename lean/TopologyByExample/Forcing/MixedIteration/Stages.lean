@@ -369,7 +369,7 @@ theorem fillsRel_limit (hf : IsFunction f)
     exact he.symm
   obtain ⟨U, hU, hUs, hUc, r₀, hr₀, hr₀f, hr₀s, hΔ⟩ :=
     exists_uncountable_delta_subset h1 hαM hdM not_isCountableIn_aleph1In hdf
-  obtain ⟨β, hβ, hrβ⟩ := b3_exists_bound_fin_limit hαo h0 hl hr₀ hr₀s hr₀f
+  obtain ⟨β, hβ, hrβ⟩ := exists_bound_finite_subset_limit hαo h0 hl hr₀s hr₀f
   have hβM := trans hαM hβ
   have hβs : β ⊆ α := hαo.isTransitive _ hβ
   let R (ξ q : ZFSet.{u}) := ∃ γ ∈ U, ∃ x ∈ W, ZFSet.pair γ x ∈ g ∧ ∃ p ∈ fsDomain M α,

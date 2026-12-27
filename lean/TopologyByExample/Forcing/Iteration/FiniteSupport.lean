@@ -922,14 +922,6 @@ theorem restrict_eq_self_of_mem_fsDomain {α p : ZFSet.{u}} (hαM : α ∈ M) (h
     obtain ⟨γ, hγ, ξ, _, rfl⟩ := ZFSet.mem_prod.mp (hpSub hz)
     exact mem_restrict.mpr ⟨hz, γ, hγ, ξ, rfl⟩
 
-theorem isFunction_wfRecGraph (G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (x : ZFSet.{u}) :
-    IsFunction (wfRecGraph G x) :=
-  ⟨fun _ hp => let ⟨y, _, hy⟩ := mem_wfRecGraph.mp hp; ⟨y, wfRec G y, hy⟩,
-   fun _ _ _ h1 h2 => by
-     obtain ⟨_, _, hp1⟩ := mem_wfRecGraph.mp h1; obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1
-     obtain ⟨_, _, hp2⟩ := mem_wfRecGraph.mp h2; obtain ⟨hEq, rfl⟩ := ZFSet.pair_inj.mp hp2
-     exact congrArg (wfRec G) hEq⟩
-
 /-- `wfRecGraph (fsIterStep M book) (insert ω₂^M ω₂^M) ∈ M` for `book` in `M`. -/
 theorem fsIterLe_graph_mem {book : ZFSet.{u}} (hBookM : book ∈ M)
     (hBookFunc : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book) :
@@ -1872,21 +1864,6 @@ theorem fsIter_generic_extend (M : CTM.{u}) {book α β p₀ : ZFSet.{u}}
 
 /-! ### Section 3: Semantic Equivalence and CCC Preservation (`fsIter_hasCCC`) -/
 
-/-- Every uncountable set `a ∈ M` receives an injection from `ω₁^M` inside `M`. -/
-theorem hasInjectionIn_aleph1_of_not_isCountableIn {a : ZFSet.{u}} (ha : a ∈ M)
-    (hUnc : ¬ IsCountableIn M a) : HasInjectionIn M (aleph1In M) a := by
-  obtain ⟨θ, hθM, hθOrd, hBij⟩ := exists_hasBijectionIn_ordinal (M := M) ha
-  have hSub : aleph1In M ⊆ θ := by
-    rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph1In (M := M)) hθOrd with hlt | rfl | hgt
-    · exact fun ξ hξ => hθOrd.isTransitive _ hlt hξ
-    · exact fun _ h => h
-    · obtain ⟨b, hbM, hbBij⟩ := hasBijectionIn_symm hθM ha hBij
-      exact (hUnc (isCountableIn_of_hasInjectionIn ha hθM ⟨b, hbM, hbBij.1⟩
-        (isCountableIn_of_mem_aleph1In hgt))).elim
-  obtain ⟨f, hfM, hfBij⟩ := hBij
-  exact hasInjectionIn_trans aleph1In_mem hθM ha
-    (hasInjectionIn_of_subset aleph1In_mem hSub) ⟨f, hfM, hfBij.1⟩
-
 /-- Evaluation of a nice binary relation name `F ∈ fsNicePreorders M` by a generic set `GSet`. -/
 def fsEvalRel (M : Set ZFSet.{u}) [TransitiveModel M] (F GSet : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun z => ∃ t ∈ apply F z, t ∈ GSet) (ZFSet.prod (aleph1In M) (aleph1In M))
@@ -2173,51 +2150,6 @@ theorem fsIter_isPreorder_iff (M : CTM.{u}) {book α F : ZFSet.{u}} (hBookM : bo
           (hAll K hK).2.2 ξ η ζ
             ((fsNameMem_iff_forall_generic M hBookM hBookFunc hα hFN hpP hξ hη).mp h1 K hK hpK)
             ((fsNameMem_iff_forall_generic M hBookM hBookFunc hα hFN hpP hη hζ).mp h2 K hK hpK)⟩
-
-/-- Helper for `fsIter_isCCC_iff`: if `A ⊆ ω₁^M` is unbounded in `ω₁^M` and `HasCCC M P_α`, then
-`A` is uncountable in `M[K]`; conversely if `A ∈ M[K]` is uncountable and `A ⊆ ω₁^M`, it is
-unbounded in `ω₁^M`. -/
-theorem unbounded_aleph1_iff_not_isCountableIn_ext (M : CTM.{u})
-    (poset : ForcingPoset M.carrier) (hCCC : HasCCC M.carrier poset)
-    {K : Set ZFSet.{u}} (hK : IsGeneric poset K) {A : ZFSet.{u}}
-    (hAM : A ∈ (M.extend poset hK).carrier) (hASub : A ⊆ aleph1In M.carrier) :
-    (∀ γ ∈ aleph1In M.carrier, ∃ ξ ∈ A, γ ∈ ξ) ↔
-      ¬ IsCountableIn (M.extend poset hK).carrier A := by
-  let MK := (M.extend poset hK).carrier
-  have hω1Eq : aleph1In MK = aleph1In M.carrier := by
-    have h1 := ccc_alephNatIn_eq M poset hCCC hK 1
-    simpa only [alephNatIn, aleph1In] using h1
-  have hω1Ord : ZFSet.IsOrdinal (aleph1In M.carrier) := isOrdinal_aleph1In
-  constructor
-  · intro hUnb hCnt
-    have hSU : ZFSet.sUnion A ∈ MK := TransitiveModel.sUnion_mem hAM
-    have hSUCnt : IsCountableIn MK (ZFSet.sUnion A) :=
-      isCountableIn_sUnion_of_isCountableIn hAM hCnt fun ξ hξ =>
-        isCountableIn_of_mem_aleph1In (hω1Eq.symm ▸ hASub hξ)
-    have hNe : ZFSet.sUnion A ≠ aleph1In M.carrier := fun hEq =>
-      not_isCountableIn_aleph1In (M := MK) (hω1Eq ▸ hEq ▸ hSUCnt)
-    have hSub : ZFSet.sUnion A ⊆ aleph1In M.carrier := fun γ hγ => by
-      obtain ⟨ξ, hξA, hγξ⟩ := ZFSet.mem_sUnion.mp hγ
-      exact hω1Ord.isTransitive _ (hASub hξA) hγξ
-    have hEx : ∃ γ ∈ aleph1In M.carrier, γ ∉ ZFSet.sUnion A := by
-      by_contra hAll; push Not at hAll
-      exact hNe (ZFSet.ext fun z => ⟨fun hz => hSub hz, fun hz => hAll z hz⟩)
-    obtain ⟨γ, hγ1, hγNot⟩ := hEx
-    obtain ⟨ξ, hξA, hγξ⟩ := hUnb γ hγ1
-    exact hγNot (ZFSet.mem_sUnion.mpr ⟨ξ, hξA, hγξ⟩)
-  · intro hUnc γ hγ1
-    by_contra hNo; push Not at hNo
-    have hSub : A ⊆ insert γ γ := fun ξ hξA => by
-      rcases ZFSet.IsOrdinal.mem_trichotomous (hω1Ord.mem (hASub hξA)) (hω1Ord.mem hγ1) with
-        hlt | heq | hgt
-      · exact ZFSet.mem_insert_of_mem _ hlt
-      · exact heq ▸ ZFSet.mem_insert _ _
-      · exact (hNo ξ hξA hgt).elim
-    have hγMK : γ ∈ MK :=
-      subset_genericExtension poset hK.toIsFilter.one_mem (TransitiveModel.trans aleph1In_mem hγ1)
-    have hInsCnt : IsCountableIn MK (insert γ γ) :=
-      isCountableIn_insert hγMK hγMK (isCountableIn_of_mem_aleph1In (hω1Eq.symm ▸ hγ1))
-    exact hUnc (isCountableIn_of_subset hAM (TransitiveModel.insert_mem hγMK hγMK) hSub hInsCnt)
 
 /-- Helper for `fsIter_isCCC_mp`: the deciding set `D = D_good ∪ D_fail1 ∪ D_fail2` lies in `M`. -/
 theorem fsIter_isCCC_decide_mem {book α F g : ZFSet.{u}}
@@ -3359,56 +3291,6 @@ private theorem fsIter_hasCCC_succ (M : CTM.{u}) {book β : ZFSet.{u}}
         exact hNoComp p₁ hp₁ p₂ hp₂ hne ⟨q, hqP, hEq1 ▸ Pβ.le_refl q hqP, hEq2 ▸ Pβ.le_refl q hqP⟩
     exact hA₁Unc (isCountableIn_of_hasInjectionIn hA₁M hRM hgInj (hCCCβ R hRM hRAnti))
 
-omit [TransitiveModel M] in
-/-- Every finite subset `d` of a limit ordinal `α` is bounded below `α`. -/
-theorem exists_bound_finite_subset_limit {α d : ZFSet.{u}}
-    (hαOrd : ZFSet.IsOrdinal α) (hαNe : α ≠ ∅) (hαLim : ∀ β ∈ α, insert β β ∈ α)
-    (hdSub : d ⊆ α) (hdFin : IsFiniteIn M d) : ∃ β ∈ α, d ⊆ β := by
-  obtain ⟨n, f, _, hfBij⟩ := hdFin
-  have h0α : (∅ : ZFSet.{u}) ∈ α := by
-    rcases ZFSet.IsOrdinal.mem_trichotomous ZFSet.isOrdinal_empty hαOrd with h | h | h
-    · exact h
-    · exact (hαNe h.symm).elim
-    · exact (ZFSet.notMem_empty _ h).elim
-  have hAux : ∀ k ≤ n, ∃ β ∈ α, ∀ j < k, apply f (zfNat.{u} j) ∈ β := by
-    intro k; induction k with
-    | zero => intro _; exact ⟨∅, h0α, fun _ hj => (Nat.not_lt_zero _ hj).elim⟩
-    | succ k ih =>
-      intro hkn
-      obtain ⟨β₁, hβ₁α, hβ₁⟩ := ih (Nat.le_of_succ_le hkn)
-      have hkMem : zfNat.{u} k ∈ zfNat.{u} n := zfNat_mem_iff.mpr hkn
-      have hkf := pair_apply_mem (isFunction_of_isFunc hfBij.1.1)
-        ((dom_eq_of_isFunc hfBij.1.1).symm ▸ hkMem)
-      have hγα : apply f (zfNat.{u} k) ∈ α := hdSub (ZFSet.pair_mem_prod.mp (hfBij.1.1.1 hkf)).2
-      have hγIns : insert (apply f (zfNat.{u} k)) (apply f (zfNat.{u} k)) ∈ α := hαLim _ hγα
-      rcases ZFSet.IsOrdinal.mem_trichotomous (hαOrd.mem hβ₁α) (hαOrd.mem hγIns) with
-        hlt | heq | hgt
-      · refine ⟨insert (apply f (zfNat.{u} k)) (apply f (zfNat.{u} k)), hγIns, fun j hj => ?_⟩
-        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjk | rfl
-        · exact (hαOrd.mem hγIns).isTransitive _ hlt (hβ₁ j hjk)
-        · exact ZFSet.mem_insert _ _
-      · refine ⟨β₁, hβ₁α, fun j hj => ?_⟩
-        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjk | rfl
-        · exact hβ₁ j hjk
-        · rw [heq]; exact ZFSet.mem_insert _ _
-      · refine ⟨β₁, hβ₁α, fun j hj => ?_⟩
-        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjk | rfl
-        · exact hβ₁ j hjk
-        · exact (hαOrd.mem hβ₁α).isTransitive _ hgt (ZFSet.mem_insert _ _)
-  obtain ⟨β, hβα, hβ⟩ := hAux n le_rfl
-  refine ⟨β, hβα, fun x hx => ?_⟩
-  obtain ⟨k, hk, hkx⟩ := hfBij.2.2 x hx
-  have hkEx : ∃ j < n, k = zfNat.{u} j := by
-    clear hkx hβ hAux hfBij
-    induction n with
-    | zero => exact (ZFSet.notMem_empty k hk).elim
-    | succ m ihm =>
-      rcases ZFSet.mem_insert_iff.mp hk with rfl | hkm
-      · exact ⟨m, Nat.lt_succ_self m, rfl⟩
-      · obtain ⟨j, hjm, rfl⟩ := ihm hkm; exact ⟨j, Nat.lt_succ_of_lt hjm, rfl⟩
-  obtain ⟨j, hjn, rfl⟩ := hkEx
-  rw [← apply_eq_of_mem (isFunction_of_isFunc hfBij.1.1) hkx]
-  exact hβ j hjn
 
 /-- Amalgamation at a limit stage `α`: if `p₁, p₂ ∈ P_α` have `dom p₁ ∩ dom p₂ ⊆ β` (`β ∈ α`)
 and `u ∈ P_β` satisfies `u ≤_β restrict p₁ β` and `u ≤_β restrict p₂ β`, then

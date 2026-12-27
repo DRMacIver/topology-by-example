@@ -610,4 +610,25 @@ theorem PureDelta0.isInjection (a b f : ℕ) :
   (isFunc a b f).and (ball a (ball (a + 1) (ball (b + 2)
     ((pair_mem 2 0 (f + 3)).imp ((pair_mem 1 0 (f + 3)).imp (eq 2 1))))))
 
+/-- The restriction of a function to a set is given by a bounded formula. -/
+theorem delta0_isRestrict (r q δ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+    ρ r ⊆ ρ q ∧ ∀ z ∈ ρ q, z ∈ ρ r ↔ ∃ a b, z = ZFSet.pair a b ∧ a ∈ ρ δ) :=
+  (PureDelta0.subset r q).and (PureDelta0.ball q ((PureDelta0.mem 0 (r + 1)).iff
+    (PureDelta0.bex_pair 0 (PureDelta0.mem 1 (δ + 3)))))
+
+/-- The bounded formula of `delta0_isRestrict` defines the restriction. -/
+theorem isRestrict_iff {r q δ : ZFSet.{u}} :
+    (r ⊆ q ∧ ∀ z ∈ q, z ∈ r ↔ ∃ a b, z = ZFSet.pair a b ∧ a ∈ δ) ↔ r = restrict q δ := by
+  have h (z : ZFSet.{u}) : z ∈ restrict q δ ↔ z ∈ q ∧ ∃ a b, z = ZFSet.pair a b ∧ a ∈ δ := by
+    rw [mem_restrict]
+    exact and_congr_right fun _ ↦ ⟨fun ⟨a, ha, b, h⟩ ↦ ⟨a, b, h, ha⟩,
+      fun ⟨a, b, h, ha⟩ ↦ ⟨a, ha, b, h⟩⟩
+  constructor
+  · rintro ⟨h1, h2⟩
+    ext z
+    rw [h]
+    exact ⟨fun hz ↦ ⟨h1 hz, (h2 z (h1 hz)).mp hz⟩, fun hz ↦ (h2 z hz.1).mpr hz.2⟩
+  · rintro rfl
+    exact ⟨fun z hz ↦ ((h z).mp hz).1, fun z hz ↦ (h z).trans (and_iff_right hz)⟩
+
 end TopologyByExample.Forcing

@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module -- shake: keep-all
 
+public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.Model.Functions
 public import TopologyByExample.Forcing.Model.Naturals
 public import TopologyByExample.Forcing.PPoint.Recursion
 public import TopologyByExample.Forcing.Poset.Basic
-public import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Definability of composite terms
@@ -71,6 +71,11 @@ theorem DefTerm.shift (ht : DefTerm V t) : DefTerm V (fun ρ ↦ t (fun n ↦ ρ
 theorem DefTerm.lift (ht : DefTerm V t) (k : ℕ) : DefTerm V (fun ρ ↦ t (fun n ↦ ρ (n + k))) :=
   ⟨fun _ hρ ↦ ht.mem _ fun i ↦ hρ (i + k),
     (ht.graph.reindex (fun | 0 => 0 | n + 1 => n + k + 1)).of_iff fun _ _ ↦ Iff.rfl⟩
+
+/-- A definable term stays definable when its variables are renamed. -/
+theorem DefTerm.reindex (ht : DefTerm V t) (f : ℕ → ℕ) : DefTerm V (fun ρ ↦ t (fun n ↦ ρ (f n))) :=
+  ⟨fun _ hρ ↦ ht.mem _ fun i ↦ hρ (f i),
+    (ht.graph.reindex (fun | 0 => 0 | n + 1 => f n + 1)).of_iff fun _ _ ↦ Iff.rfl⟩
 
 /-- A definable binary relation can be applied to definable terms. -/
 theorem Definable2.app {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 V P)
@@ -328,6 +333,8 @@ macro_rules
       | with_reducible refine DefTerm.sep ?_ ?_
       | with_reducible refine DefTerm.union ?_ ?_
       | with_reducible refine DefTerm.singleton ?_
+      | with_reducible refine DefTerm.apply ?_ ?_
+      | with_reducible refine DefTerm.prod ?_ ?_
       | with_reducible exact DefinablePred.prop' _
       | with_reducible refine DefinablePred.mem' ?_ ?_
       | with_reducible refine DefinablePred.eq' ?_ ?_

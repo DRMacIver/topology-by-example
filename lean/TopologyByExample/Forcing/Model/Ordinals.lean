@@ -54,4 +54,15 @@ lemma mem_zfSucc_self (x : ZFSet.{u}) : x ∈ zfSucc x := ZFSet.mem_insert_iff.m
 lemma isOrdinal_zfSucc {x : ZFSet.{u}} (hx : ZFSet.IsOrdinal x) : ZFSet.IsOrdinal (zfSucc x) :=
   ZFSet.isOrdinal_succ hx
 
+/-- An ordinal that is not closed under successors is a successor. -/
+theorem eq_succ_of_notMem {α β : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) (hβ : β ∈ α)
+    (hn : insert β β ∉ α) : insert β β = α := by
+  rcases (ZFSet.isOrdinal_succ (hα.mem hβ)).mem_trichotomous hα with he | he | he
+  · exact (hn he).elim
+  · exact he
+  rcases ZFSet.mem_insert_iff.mp he with rfl | he
+  · exact (ZFSet.mem_irrefl _ hβ).elim
+  · exact (ZFSet.mem_irrefl _ (hα.isTransitive _ hβ he)).elim
+
+
 end TopologyByExample.Forcing

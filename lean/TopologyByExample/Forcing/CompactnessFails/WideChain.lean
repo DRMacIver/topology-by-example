@@ -407,7 +407,7 @@ theorem prod_ccc_limit
   -- Apply `exists_uncountable_delta_subset` to `domMap`!
   obtain ⟨W, hWM, hWSub, hWUnc, R, hRM, hRFin, hRSub, hDelta⟩ :=
     exists_uncountable_delta_subset hAM hαM hDomMapM hUnc hDomMapFunc
-  obtain ⟨β, hβα, hRSubβ⟩ := b3_exists_bound_fin_limit hαOrd hαNe hαLim hRM hRSub hRFin
+  obtain ⟨β, hβα, hRSubβ⟩ := exists_bound_finite_subset_limit hαOrd hαNe hαLim hRSub hRFin
   have hβM : β ∈ M := TransitiveModel.trans hαM hβα
   have hβSubα : β ⊆ α := hαOrd.isTransitive _ hβα
   have hβIns : β ∈ insert I.L I.L :=
@@ -604,21 +604,21 @@ theorem prod_ccc_succ (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (hβ : β �
     h1 (prod_mem hPβ T.P_mem)
     (((PureDelta0.bex_ran.{u} 2 ((PureDelta0.pair_mem 1 0 3).and (PureDelta0.bex 4
       (PureDelta0.bex 6 ((PureDelta0.isPair 1 0 2).and (PureDelta0.bex 8
-        ((PureDelta0.isPair 0 1 5).and (Hechler.delta0_isRestrict 0 2 10)))))))).toDefinable2
+        ((PureDelta0.isPair 0 1 5).and (delta0_isRestrict 0 2 10)))))))).toDefinable2
           (M := M.carrier) [e, I.conds (insert β β), T.P, I.conds β, β] (by
             simp [he, hP2, T.P_mem, hPβ, hβM])).of_iff fun _ _ ↦ Iff.rfl) fun c hc ↦ by
       obtain ⟨p, hp, t, ht, hx⟩ := hex c hc
       have hq := I.restrict_mem_conds hδM hβM hsubδ hp
       exact ⟨ZFSet.pair (restrict p β) t, ZFSet.pair_mem_prod.mpr ⟨hq, ht⟩, _,
         mem_ran.mpr ⟨c, hep hc⟩, hep hc, p, hp, t, ht, hx, _, hq, rfl,
-        Hechler.isRestrict_iff.mpr rfl⟩
+        isRestrict_iff.mpr rfl⟩
   have hgr {c p t : ZFSet.{u}} (hc : c ∈ aleph1In M.carrier) (hx : apply e c = ZFSet.pair p t) :
       apply g c = ZFSet.pair (restrict p β) t := by
     obtain ⟨x, -, hcx, p', -, t', -, rfl, q, -, hy, h⟩ := hgs c hc
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((apply_eq_of_mem hef hcx).symm.trans hx)
-    rw [hy, Hechler.isRestrict_iff.mp h]
+    rw [hy, isRestrict_iff.mp h]
   obtain ⟨H, hH, B, hB, hBs, hBc, hBH⟩ :=
-    SubOstaszewski.exists_generic_uncountable M _ ih h1 subset_rfl
+    exists_generic_uncountable M _ ih h1 subset_rfl
     not_isCountableIn_aleph1In hg hgf
   let N := (M.extend _ hH).carrier
   have hκ : aleph1In N = aleph1In M.carrier := ccc_aleph1In_eq M _ ih hH
@@ -826,7 +826,7 @@ theorem prod_ccc (T : ForcingPoset M.carrier) (hT : HasCCC M.carrier T)
         hS γ hγ (hαO.isTransitive _ hβ h)
     · push Not at hlim
       obtain ⟨β, hβα, hn⟩ := hlim
-      have he : α = insert β β := (Book.eq_succ_of_notMem hαO hβα hn).symm
+      have he : α = insert β β := (eq_succ_of_notMem hαO hβα hn).symm
       have hβ : β ∈ I.L := by
         rcases ZFSet.mem_insert_iff.mp hα with rfl | h
         · exact hβα
@@ -841,7 +841,7 @@ theorem ccc (α : ZFSet.{u}) (hα : α ∈ insert I.L I.L)
     (hS : ∀ (β : ZFSet.{u}) (hβ : β ∈ I.L), β ∈ α →
       I.StageCCC hb hbf (pointPoset M.carrier) hβ) :
     HasCCC M.carrier (I.poset book hb hbf α hα) :=
-  CoherentTree.hasCCC_of_prod (I.prod_ccc hb hbf _ (pointPoset_ccc _) α hα hS)
+  hasCCC_of_prod (I.prod_ccc hb hbf _ (pointPoset_ccc _) α hα hS)
 
 /-- A σ-centred iterand has the countable chain condition in every further extension. -/
 theorem stageCCC_of_sigmaCentred (T : ForcingPoset M.carrier) {β : ZFSet.{u}} (hβ : β ∈ I.L)

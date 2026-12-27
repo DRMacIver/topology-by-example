@@ -31,58 +31,6 @@ namespace TopologyByExample.Forcing.SubOstaszewski
 
 open TransitiveModel
 
-/-- Some generic filter of a ccc poset contains uncountably many terms of a sequence of `ω₁`
-conditions, with indices in a given uncountable set. -/
-theorem exists_generic_uncountable (M : CTM.{u}) (P : ForcingPoset M.carrier)
-    (hP : HasCCC M.carrier P) {W g : ZFSet.{u}} (hW : W ∈ M.carrier)
-    (hWs : W ⊆ aleph1In M.carrier) (hWc : ¬ IsCountableIn M.carrier W) (hg : g ∈ M.carrier)
-    (hgf : ZFSet.IsFunc (aleph1In M.carrier) P.P g) :
-    ∃ (G : Set ZFSet.{u}) (hG : IsGeneric P G), ∃ A ∈ (M.extend P hG).carrier, A ⊆ W ∧
-      ¬ IsCountableIn (M.extend P hG).carrier A ∧ ∀ c ∈ A, apply g c ∈ G := by
-  have h1 := aleph1In_mem (M := M.carrier)
-  have hWu := unbounded_of_uncountable_aleph1 hW hWs hWc
-  have hgp {c : ZFSet.{u}} (hc : c ∈ W) : ZFSet.pair c (apply g c) ∈ g :=
-    pair_apply_mem (isFunction_of_isFunc hgf) ((dom_eq_of_isFunc hgf).symm ▸ hWs hc)
-  by_contra! hno
-  refine b3_fsIter_prod_succ_contra M P hP
-    (f := ZFSet.sep (fun z ↦ ∃ c ∈ W, ∃ ξ ∈ aleph1In M.carrier,
-      ∃ y ∈ P.P, z = ZFSet.pair ξ y ∧ ξ ∈ c ∧ ZFSet.pair c y ∈ g)
-      (ZFSet.prod (aleph1In M.carrier) P.P)) ?_ (fun ξ hξ ↦ ?_) fun G hG ↦ ?_
-  · have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 3 (PureDelta0.bex 5
-      ((PureDelta0.isPair 1 0 3).and ((PureDelta0.mem 1 2).and (PureDelta0.pair_mem 2 0 7)))))
-    exact sep_mem_of_definable ((hraw.toDefinable1 (M := M.carrier)
-      [W, aleph1In M.carrier, P.P, g] (by simp [hW, h1, P.P_mem, hg])).of_iff
-        fun _ _ ↦ Iff.rfl) (prod_mem h1 P.P_mem)
-  · obtain ⟨c, hc, hξc⟩ := hWu ξ hξ
-    have hy := apply_mem_codomain hgf (hWs hc)
-    exact ⟨_, hy, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hy⟩, c, hc, ξ, hξ, _, hy, rfl,
-      hξc, hgp hc⟩⟩
-  · have hsub : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension _ hG.one_mem
-    have hκ := ccc_aleph1In_eq M P hP hG
-    let A := ZFSet.sep (fun c ↦ ∃ y ∈ genericSet P G, ZFSet.pair c y ∈ g) W
-    have hA : A ∈ (M.extend P hG).carrier :=
-      sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.pair_mem 1 0 3)).toDefinable1
-        (M := (M.extend P hG).carrier) [genericSet P G, g] fun z hz ↦ by
-          simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-          rcases hz with rfl | rfl
-          exacts [genericSet_mem_genericExtension P hG.toIsFilter, hsub hg]).of_iff
-            fun _ _ ↦ Iff.rfl) (hsub hW)
-    have hAG (c : ZFSet.{u}) (hc : c ∈ A) : apply g c ∈ G := by
-      obtain ⟨-, y, hy, hcy⟩ := ZFSet.mem_sep.mp hc
-      rw [apply_eq_of_mem (isFunction_of_isFunc hgf) hcy]
-      exact (mem_genericSet hG.subset).mp hy
-    have hAc : IsCountableIn (M.extend P hG).carrier A := by
-      by_contra hAc
-      obtain ⟨c, hc, h⟩ := hno G hG A hA ZFSet.sep_subset hAc
-      exact h (hAG c hc)
-    obtain ⟨b, hb, hAb⟩ := exists_bound_of_isCountableIn_aleph1 hA
-      (hκ.symm ▸ ZFSet.sep_subset.trans hWs) hAc
-    refine ⟨b, hκ ▸ hb, fun ξ _ hbξ y _ hy hyG ↦ ?_⟩
-    obtain ⟨-, c, hc, ξ', -, y', -, he, hξc, hcy⟩ := ZFSet.mem_sep.mp hy
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    have hcb := hAb c (ZFSet.mem_sep.mpr ⟨hc, y, (mem_genericSet hG.subset).mpr hyG, hcy⟩)
-    exact ZFSet.mem_asymm hbξ ((isOrdinal_aleph1In.mem hb).isTransitive.mem_trans hξc hcb)
-
 section Iteration
 
 variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
@@ -101,14 +49,14 @@ theorem exists_restrict {α β ρ : ZFSet.{u}} (hα : α ∈ M.carrier) (hβ : �
     (P := fun c q ↦ ∃ p ∈ ran ρ, ZFSet.pair c p ∈ ρ ∧
       (q ⊆ p ∧ ∀ z ∈ p, z ∈ q ↔ ∃ a b, z = ZFSet.pair a b ∧ a ∈ β))
     aleph1In_mem (fsDomain_mem hβ) (((PureDelta0.bex_ran.{u} 2 ((PureDelta0.pair_mem 1 0 3).and
-      (Hechler.delta0_isRestrict 2 0 4))).toDefinable2 (M := M.carrier) [ρ, β] (by
+      (delta0_isRestrict 2 0 4))).toDefinable2 (M := M.carrier) [ρ, β] (by
         simp [hρ, hβ])).of_iff fun _ _ ↦ Iff.rfl) fun c hc ↦
       ⟨_, restrict_mem_fsDomain hα hβ hβα (apply_mem_codomain hρf hc), _,
-        mem_ran.mpr ⟨c, hp hc⟩, hp hc, Hechler.isRestrict_iff.mpr rfl⟩
+        mem_ran.mpr ⟨c, hp hc⟩, hp hc, isRestrict_iff.mpr rfl⟩
   refine ⟨g, hg, hgf, fun c hc ↦ ?_⟩
   obtain ⟨p, -, hcp, h⟩ := hgs c hc
   rw [apply_eq_of_mem (isFunction_of_isFunc hρf) hcp]
-  exact Hechler.isRestrict_iff.mp h
+  exact isRestrict_iff.mp h
 
 /-- Two conditions of a successor stage are compatible if their restrictions belong to one generic
 filter in whose extension the last coordinates have a common lower bound. -/
@@ -181,7 +129,7 @@ theorem isDenseIn_limitStage {α : ZFSet.{u}}
     exact ZFSet.ext fun γ ↦ ⟨h γ, h' γ⟩
   obtain ⟨W, hW, hWs, hWc, R, hR, hRfin, hRs, hΔ⟩ :=
     exists_uncountable_delta_subset h1 hαM hD not_isCountableIn_aleph1In hDf
-  obtain ⟨β, hβα, hRβ⟩ := b3_exists_bound_fin_limit hαo hne hlim hR hRs hRfin
+  obtain ⟨β, hβα, hRβ⟩ := exists_bound_finite_subset_limit hαo hne hlim hRs hRfin
   have hβ := ZFSet.mem_insert_of_mem (aleph2In M.carrier) (FSCond.stage_sub hα hβα)
   have hβM : β ∈ M.carrier := trans hαM hβα
   have hβs : β ⊆ α := hαo.isTransitive _ hβα

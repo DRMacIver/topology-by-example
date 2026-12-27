@@ -48,32 +48,6 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-! ### Section 1: `MartinAxiomAleph1In` and Model 4 (`exists_ctm_martinAxiomAleph1`) -/
 
-/-- If `K' ∩ P_β = K` and `τ` is a `P_β`-name, then `val K' τ = val K τ`. -/
-theorem val_eq_of_inter_eq {Pβ : ZFSet.{u}} {K K' : Set ZFSet.{u}}
-    (hInter : { p | p ∈ K' ∧ p ∈ Pβ } = K) {τ : ZFSet.{u}} (hτ : IsName Pβ τ) :
-    val K' τ = val K τ := by
-  have hAux : ∀ (o : Ordinal.{u}) (τ : ZFSet.{u}), τ.rank = o → IsName Pβ τ →
-      val K' τ = val K τ := fun o =>
-    WellFounded.induction (C := fun o => ∀ τ : ZFSet.{u}, τ.rank = o → IsName Pβ τ →
-        val K' τ = val K τ) (wellFounded_lt (α := Ordinal.{u})) o (fun o ih τ hr hτ => by
-      ext x; rw [mem_val, mem_val]
-      refine exists_congr fun σ => exists_congr fun p => and_congr_right fun hσp => ?_
-      obtain ⟨σ', p', hpq, hpPβ, hσName⟩ := (isName_iff.mp hτ) _ hσp
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpq
-      have hpIff : p ∈ K' ↔ p ∈ K := by
-        constructor
-        · intro hp; rw [← hInter]; exact ⟨hp, hpPβ⟩
-        · intro hp; rw [← hInter] at hp; exact hp.1
-      have hσLt : σ.rank < o := by
-        rw [← hr]
-        have h1 : σ ∈ ({σ} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
-        have h2 : ({σ} : ZFSet.{u}) ∈ ZFSet.pair σ p := by unfold ZFSet.pair; simp
-        exact lt_trans (lt_trans (ZFSet.rank_lt_of_mem h1) (ZFSet.rank_lt_of_mem h2))
-          (ZFSet.rank_lt_of_mem hσp)
-      rw [ih σ.rank hσLt σ rfl hσName]
-      exact and_congr_left fun _ => hpIff)
-  exact hAux τ.rank τ rfl hτ
-
 /-- If `β ⊆ α` and `K' ∩ P_β = K`, then `M[K] ⊆ M[K']`. -/
 theorem fsIter_extend_subset {book α β : ZFSet.{u}} (hBookM : book ∈ M)
     (hBookFunc : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book)
