@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitMaster
-public import TopologyByExample.Forcing.RandomGuess.TablesInModel
+public import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.LaverHitting.Successor

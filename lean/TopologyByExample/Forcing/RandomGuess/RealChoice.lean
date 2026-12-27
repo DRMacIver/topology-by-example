@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.Submodel
 public import TopologyByExample.Forcing.RandomGuess.PureArith
-public import TopologyByExample.Forcing.RandomGuess.TablesInModel
+public import TopologyByExample.Forcing.TestSystems.Tables
 
 /-!
 # Choice of sets of natural numbers in a submodel

@@ -11,8 +11,8 @@ public import TopologyByExample.Forcing.MeasuredModel.Family
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.PartitionForcing.Avoid
-import TopologyByExample.Forcing.RandomGuess.Mix
-import TopologyByExample.Forcing.RandomGuess.Names
+import TopologyByExample.Forcing.TestSystems.LastValue
+import TopologyByExample.Forcing.TestSystems.Names
 import TopologyByExample.Forcing.Examples.MartinAxiom
 
 /-!

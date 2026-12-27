@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.TestSystems.Selection
 public import TopologyByExample.Forcing.TestSystems.Basic
-public import TopologyByExample.Forcing.RandomGuess.Selection
-import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!
 # Names of functions and tables

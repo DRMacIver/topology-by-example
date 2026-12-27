@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.RandomGuess.System
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Tactic.NormNum
 import TopologyByExample.Forcing.RandomGuess.Nonmeagre
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
+import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.Internal.Naturals
 
 /-!

@@ -10,8 +10,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.PartitionTight.OneStep
 import TopologyByExample.Forcing.RandomGuess.MillerStep
-import TopologyByExample.Forcing.RandomGuess.Names
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
+import TopologyByExample.Forcing.TestSystems.Names
+import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
-public import TopologyByExample.Forcing.RandomGuess.Names
+public import TopologyByExample.Forcing.TestSystems.Names
 import TopologyByExample.Forcing.TestSystems.Submodels
 import Mathlib.Computability.Primrec.Basic
 import TopologyByExample.Forcing.CreatureQSet.Primitive

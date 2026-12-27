@@ -7,14 +7,14 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.NoNewReals.Induct
-public import TopologyByExample.Forcing.RandomGuess.Selection
+public import TopologyByExample.Forcing.TestSystems.Selection
 import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.PartitionQSet.Trees
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.PartitionTight.OneStep
 import TopologyByExample.Forcing.PartitionTight.Uniform
-import TopologyByExample.Forcing.RandomGuess.Names
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
+import TopologyByExample.Forcing.TestSystems.Names
+import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.TestSystems.Submodels
 
 /-!

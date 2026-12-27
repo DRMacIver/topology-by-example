@@ -13,7 +13,7 @@ import TopologyByExample.Forcing.Iteration.Splice
 import TopologyByExample.Forcing.Layer026
 import TopologyByExample.Forcing.MeasuredModel.EarlyNames
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RandomGuess.Join
+import TopologyByExample.Forcing.TestSystems.Quotient
 import TopologyByExample.Forcing.Unpredictable.Choose
 import TopologyByExample.Forcing.Unpredictable.NameRelation
 import TopologyByExample.Forcing.Unpredictable.Values

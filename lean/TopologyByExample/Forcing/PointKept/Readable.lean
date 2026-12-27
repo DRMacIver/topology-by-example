@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PointKept.Names
 public import TopologyByExample.Forcing.PointKept.System
 public import TopologyByExample.Forcing.CreatureQSet.Proper
 public import TopologyByExample.Forcing.MeasuredQSet.Codes
-public import TopologyByExample.Forcing.RandomGuess.Selection
+public import TopologyByExample.Forcing.TestSystems.Selection
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.Lattice
 

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Stages.ModelArithmetic
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SubsetCodes
 public import TopologyByExample.Forcing.Capture.Iteration.Locate.Support
-public import TopologyByExample.Forcing.RandomGuess.Coordinate
+public import TopologyByExample.Forcing.TestSystems.Quotient
 public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 public import TopologyByExample.Forcing.Boolean.GuidedIter.GoodParameters
 public import TopologyByExample.Forcing.Capture.Steps.Wide.PrefixPool

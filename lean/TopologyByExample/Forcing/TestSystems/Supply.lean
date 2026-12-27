@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.Successor
+public import TopologyByExample.Forcing.TestSystems.Successor
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.RandomGuess.Names
-import TopologyByExample.Forcing.RandomGuess.Coordinate
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
-import TopologyByExample.Forcing.RandomGuess.Stages
+import TopologyByExample.Forcing.TestSystems.Names
+import TopologyByExample.Forcing.TestSystems.Quotient
+import TopologyByExample.Forcing.TestSystems.Tables
+import TopologyByExample.Forcing.TestSystems.Stages
 import TopologyByExample.Forcing.PartitionTight.Closure
 import TopologyByExample.Forcing.PartitionForcing.Iterate
 import TopologyByExample.Forcing.PartitionForcing.Definability

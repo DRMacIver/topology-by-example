@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredQSet.Supply
 public import TopologyByExample.Forcing.MeasuredQSet.Start
-import TopologyByExample.Forcing.RandomGuess.Merge
+import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.RandomGuess.System
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.CreatureQSet.Primitive

@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.RandomGuess.Tables
+import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.SplittingCompacta.Cohen
 import TopologyByExample.Forcing.CohenSymmetry.Names
 import TopologyByExample.Forcing.SouslinExtension.Cardinals

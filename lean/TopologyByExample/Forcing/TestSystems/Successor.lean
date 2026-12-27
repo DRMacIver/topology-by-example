@@ -5,17 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.RandomGuess.LastValue
-public import TopologyByExample.Forcing.RandomGuess.Limit
-import TopologyByExample.Forcing.PartitionTight.Tail
+public import TopologyByExample.Forcing.TestSystems.LastValue
+public import TopologyByExample.Forcing.TestSystems.Limit
 import TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.PPoint.LimitOrder
+import TopologyByExample.Forcing.PartitionTight.Tail
 
 /-!
-# Successor stages
+# The successor step for test systems
 
 If the iterand at a stage has the one-step property for a set of rates, then the extension property
-of good conditions passes to the next stage.
+of good conditions passes to the next stage. With the limit step it holds at all stages.
 
 We prove this for a set of bad tests given at a stage `β₀`, and derive the case of a set in the
 model.
@@ -31,6 +31,7 @@ universe u
 namespace TopologyByExample.Forcing.RandomGuess
 
 open TransitiveModel PPointLimit PartitionTight
+
 open LaverHitting (predecessor)
 open LaverHitting.Successor (stage steps)
 

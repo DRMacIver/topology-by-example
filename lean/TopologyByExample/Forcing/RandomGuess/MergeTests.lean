@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomGuess.Ground
-public import TopologyByExample.Forcing.RandomGuess.Merge
+public import TopologyByExample.Forcing.TestSystems.Merge
 
 /-!
 # Merging lists of strings

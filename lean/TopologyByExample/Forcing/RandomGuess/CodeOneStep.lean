@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomGuess.CodeNames
 import TopologyByExample.Forcing.RandomGuess.MillerStep
-import TopologyByExample.Forcing.RandomGuess.Limit
+import TopologyByExample.Forcing.TestSystems.Limit
 import TopologyByExample.Forcing.RandomGuess.MergeTests
 import Mathlib.Analysis.SpecificLimits.Basic
 

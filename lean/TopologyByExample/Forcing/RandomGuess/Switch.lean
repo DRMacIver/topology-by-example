@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Tree
 public import TopologyByExample.Forcing.TestSystems.Basic
-public import TopologyByExample.Forcing.RandomGuess.Selection
+public import TopologyByExample.Forcing.TestSystems.Selection
 import TopologyByExample.Forcing.CanjarIteration.Definable
 
 /-!

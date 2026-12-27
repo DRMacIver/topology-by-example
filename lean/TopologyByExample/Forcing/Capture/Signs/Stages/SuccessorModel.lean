@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SubsetCodes
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideLink
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.LastProjection
-public import TopologyByExample.Forcing.RandomGuess.Coordinate
+public import TopologyByExample.Forcing.TestSystems.Quotient
 
 /-!
 # The generic submodel at a successor stage

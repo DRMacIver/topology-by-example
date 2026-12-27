@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PointKept.Sequence
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
 import TopologyByExample.Forcing.CreatureQSet.Fusion
 import TopologyByExample.Forcing.CreatureQSet.Thin
-import TopologyByExample.Forcing.RandomGuess.Stages
+import TopologyByExample.Forcing.TestSystems.Stages
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Examples.PFADefs

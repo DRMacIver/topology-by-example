@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
-public import TopologyByExample.Forcing.RandomGuess.Merge
+public import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 import TopologyByExample.Forcing.PartitionTight.Closure
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
+import TopologyByExample.Forcing.TestSystems.Tables
 
 /-!
 # Finitely decisive posets bound names of tests by tests of the ground model

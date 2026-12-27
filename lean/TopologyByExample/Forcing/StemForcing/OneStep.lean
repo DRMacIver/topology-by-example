@@ -10,12 +10,12 @@ public import TopologyByExample.Forcing.StemForcing.Construct
 import TopologyByExample.Forcing.StemForcing.Listing
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-import TopologyByExample.Forcing.RandomGuess.Names
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
-import TopologyByExample.Forcing.RandomGuess.Translate
+import TopologyByExample.Forcing.TestSystems.Names
+import TopologyByExample.Forcing.TestSystems.Tables
+import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.MeasuredModel.Ground
 import TopologyByExample.Forcing.TestSystems.Submodels
-import TopologyByExample.Forcing.RandomGuess.Thread
+import TopologyByExample.Forcing.TestSystems.Stages
 
 /-!
 # The one-step property of forcings with stems for tests with values

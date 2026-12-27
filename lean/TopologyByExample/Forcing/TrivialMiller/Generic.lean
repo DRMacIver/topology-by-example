@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.PartitionTight.Strings
 public import TopologyByExample.Forcing.TrivialGluing.RandomTrees
 public import TopologyByExample.Forcing.TrivialMiller.Counting
-import TopologyByExample.Forcing.RandomGuess.Tables
+import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.RandomGuess.Bits
 import TopologyByExample.Forcing.TrivialGluing.Embedding
 import TopologyByExample.Forcing.RandomSouslin.RandomMeasure

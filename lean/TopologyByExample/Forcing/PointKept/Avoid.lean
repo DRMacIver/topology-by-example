@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.PointKept.Fusion
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredQSet.Narrow
 import TopologyByExample.Forcing.ProperModels.TraceReflect
-public import TopologyByExample.Forcing.RandomGuess.TablesInModel
+public import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.Examples.PFADefs
 
 /-!

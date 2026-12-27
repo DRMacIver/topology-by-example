@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Forcing.StemForcing.Choose
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
-public import TopologyByExample.Forcing.RandomGuess.Tables
-import TopologyByExample.Forcing.RandomGuess.TablesInModel
+public import TopologyByExample.Forcing.TestSystems.Tables
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.MeasuredQSet.Codes

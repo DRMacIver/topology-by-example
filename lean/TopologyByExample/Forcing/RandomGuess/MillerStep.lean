@@ -9,10 +9,10 @@ public import TopologyByExample.Forcing.RandomGuess.Switch
 public import TopologyByExample.Forcing.TestSystems.Basic
 import TopologyByExample.Forcing.RandomGuess.MillerFan
 import TopologyByExample.Forcing.RandomGuess.MillerGame
-import TopologyByExample.Forcing.RandomGuess.Names
-public import TopologyByExample.Forcing.RandomGuess.Merge
+import TopologyByExample.Forcing.TestSystems.Names
+public import TopologyByExample.Forcing.TestSystems.Merge
 public import TopologyByExample.Forcing.Miller.Poset
-import TopologyByExample.Forcing.RandomGuess.Limit
+import TopologyByExample.Forcing.TestSystems.Limit
 
 /-!
 # Miller forcing has the one-step property

@@ -11,9 +11,9 @@ import TopologyByExample.Forcing.TestSystems.Submodels
 import TopologyByExample.Forcing.MeasuredModel.Family
 import TopologyByExample.Forcing.MeasuredModel.Param
 import TopologyByExample.Forcing.PartitionForcing.Avoid
-import TopologyByExample.Forcing.RandomGuess.Coordinate
-import TopologyByExample.Forcing.RandomGuess.Mix
-import TopologyByExample.Forcing.RandomGuess.Translate
+import TopologyByExample.Forcing.TestSystems.Quotient
+import TopologyByExample.Forcing.TestSystems.LastValue
+import TopologyByExample.Forcing.TestSystems.Merge
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.LaverHitting.Successor
 
