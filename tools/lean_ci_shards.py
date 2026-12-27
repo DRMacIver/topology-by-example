@@ -104,7 +104,10 @@ WAVE0_MAX_DUP_S = 0.0
 SYNC_OVERHEAD_S = 22.0
 # Wave budgets which the auto-tuner tries. The larger ones are needed when the library is too large
 # for the smaller ones to finish within `max_waves`.
-TUNE_BUDGETS_S = (58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0, 88.0, 94.0, 102.0, 110.0)
+TUNE_BUDGETS_S = (
+    58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0, 88.0, 94.0, 102.0, 110.0,
+    116.0, 124.0, 130.0, 138.0, 148.0, 158.0, 166.0,
+)
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 COLD_MAX_DIRECT_FILES = 80
@@ -984,6 +987,19 @@ def _compute_silo_set(
     if ext_deps:
         return set(), set(base_merge_set)
 
+    # The plane library reuses the original TauCeti homology and analysis
+    # modules. Waves own those sources and their dependencies. Lake also builds
+    # any of them missing after wave 0 on the Hilbert–Smith worker, so neither
+    # branch waits for the other and each artifact still has a single owner.
+    shared = {
+        m for m in silo_cand
+        if m.startswith("TauCeti.") and any(w.startswith("TauCetiPlane.") for w in rdeps[m])
+    }
+    if shared:
+        silo_cand -= _closure(shared, deps, silo_cand)
+        if len(silo_cand) < 20:
+            return set(), set(base_merge_set)
+
     consumers: set[str] = set()
     st = [w for m in silo_cand for w in rdeps[m] if w not in silo_cand]
     while st:
@@ -1043,6 +1059,7 @@ def _assign_silo_workers(
     rem_wave_cpu: float,
     deps: dict[str, set[str]],
     cpu: dict[str, float],
+    w0_done: set[str],
 ) -> list[tuple[str, set[str]]]:
     """Assign each barrier-free silo to the slowest remaining VM that finishes safely in time.
 
@@ -1066,7 +1083,7 @@ def _assign_silo_workers(
     # silos (e.g. HSFormal ~470s @ 1.0x) get the fastest VM and never block Merge.
     scored = []
     for idx, s in enumerate(non_empty):
-        _, _, s_1x = _sim_4cpu(s, deps, cpu)
+        _, _, s_1x = _sim_4cpu(_closure(s, deps) - w0_done, deps, cpu)
         scored.append((s_1x, idx, s))
     scored.sort(key=lambda item: (item[0], item[1]))
 
@@ -1180,10 +1197,12 @@ def _make_silo_record(
     deps: dict[str, set[str]],
     rdeps: dict[str, set[str]],
     cpu: dict[str, float],
+    w0_done: set[str],
 ) -> dict:
     """Build the shard record for a barrier-free silo worker."""
-    targets = _ordered_targets(silo_mods, deps, rdeps, cpu)
-    tot, mcp, wall = _sim_4cpu(silo_mods, deps, cpu)
+    built = _closure(silo_mods, deps) - w0_done
+    targets = _ordered_targets(built, deps, rdeps, cpu)
+    tot, mcp, wall = _sim_4cpu(built, deps, cpu)
     ups = sorted(silo_mods)
     return {
         "id": f"silo-{silo_worker}",
@@ -1191,7 +1210,8 @@ def _make_silo_record(
         "wave_index": -1,
         "worker": silo_worker,
         "targets": targets,
-        "build_count": len(silo_mods),
+        "build_count": len(built),
+        "shared_inputs": sorted(built - silo_mods),
         "upload_modules": ups,
         "upload_count": len(ups),
         "lint_modules": [],
@@ -2011,12 +2031,12 @@ def compute_plan(
         speed_by_w = {worker_ids[i]: live_speeds[i] for i in range(workers)}
         rem_wave_cpu = math.fsum(cpu[m] for m in rem0)
         assigned = _assign_silo_workers(
-            worker_ids, speed_by_w, silo_rems, rem_wave_cpu, deps, cpu
+            worker_ids, speed_by_w, silo_rems, rem_wave_cpu, deps, cpu, w0_done
         )
         silo_worker_set: set[str] = set()
         for silo_w, s_mods in assigned:
             silo_records.append(
-                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu)
+                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu, w0_done)
             )
             silo_worker_set.add(silo_w)
         rem_worker_ids = [w for w in worker_ids if w not in silo_worker_set]
@@ -2256,12 +2276,13 @@ def rebalance_plan(
             ]
         else:
             assigned = _assign_silo_workers(
-                worker_ids, speed_by_w, silo_rems, math.fsum(cpu[m] for m in rem), deps, cpu
+                worker_ids, speed_by_w, silo_rems, math.fsum(cpu[m] for m in rem), deps, cpu,
+                w0_owned,
             )
         silo_worker_set: set[str] = set()
         for silo_w, s_mods in assigned:
             silo_records.append(
-                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu)
+                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu, w0_owned)
             )
             silo_worker_set.add(silo_w)
         rem_worker_ids = [w for w in worker_ids if w not in silo_worker_set]
@@ -2368,8 +2389,14 @@ def verify_plan(
                 raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
             seen[m] = sid
             this_silo.add(m)
-        silo_allowed = this_silo | w0_set
-        for m in this_silo:
+        shared = set(s.get("shared_inputs", ()))
+        if shared:
+            if (not all(m.startswith("TauCeti.") for m in shared)
+                    or not shared.issubset(set().union(*wave_mods))
+                    or shared != _closure(this_silo, deps) - this_silo - w0_set):
+                raise AssertionError(f"Invalid shared inputs for {sid}: {sorted(shared)[:5]}")
+        silo_allowed = this_silo | w0_set | shared
+        for m in this_silo | shared:
             if not deps[m].issubset(silo_allowed):
                 bad = deps[m] - silo_allowed
                 raise AssertionError(
