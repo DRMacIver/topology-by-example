@@ -1511,6 +1511,7 @@ public import TopologyByExample.Operators.DiscreteTailExtensionCovers
 public import TopologyByExample.Operators.DiscreteTailExtensionDensity
 public import TopologyByExample.Operators.DiscreteTailExtensionSeparation
 public import TopologyByExample.Operators.DuplicateClosureCovers
+public import TopologyByExample.Operators.DuplicateDensity
 public import TopologyByExample.Operators.DuplicateFrechetSelection
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.DyadicStepFunctions
@@ -5181,7 +5182,10 @@ public import TopologyByExample.Theorems.TychonoffCubeSymmetries
 public import TopologyByExample.Theorems.FibredHomeomorphismGroups
 public import TopologyByExample.Theorems.TwoShrinkings
 public import TopologyByExample.Theorems.UltraconnectedSelection
+public import TopologyByExample.Theorems.UltranormalClopenBases
 public import TopologyByExample.Theorems.UltranormalClosedSum
+public import TopologyByExample.Theorems.UltranormalMetricSubspaces
+public import TopologyByExample.Theorems.UltranormalQCofinality
 public import TopologyByExample.Theorems.UltranormalQCovers
 public import TopologyByExample.Theorems.UniformBridgeSize
 public import TopologyByExample.Theorems.UniformUltrafilterDoubledExtra
