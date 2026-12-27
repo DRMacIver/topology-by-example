@@ -367,6 +367,14 @@ fn cardinal_rules_lean_compiles() {
     verify_lean(&source, "cardinal rules");
 }
 
+/// Both equalities must elaborate together, including their different separation guards.
+#[test]
+fn compact_diagonal_and_iweight_compile_together() {
+    let query = "forall(x, compact(x) & t2(x) -> w(x) = delta(x) & iw(x) = w(x))";
+    let proof = positive_proof(load_engine(), query);
+    verify_lean(&proof.lean, query);
+}
+
 /// Both witnesses need `card ≤ cellularity`, which holds because the space is almost discrete.
 #[test]
 fn guarded_cardinal_rules_are_stated_with_their_guards() {
@@ -375,10 +383,9 @@ fn guarded_cardinal_rules_are_stated_with_their_guards() {
         "forall(x, compact(x) & density(x) > 2^aleph_1 -> weight(x) <= c)",
         "forall(x, compact(x) & cellularity(x) >= 2^aleph_1 -> weight(x) <= c)",
     ] {
-        let res = load_engine().run(query, SearchBudget::default(), false).unwrap();
-        let QueryResult::No { proof, .. } = &res else { panic!("{query}: {res:?}") };
-        assert!(proof.lean.contains(&format!("  apply {rule}")), "{}", proof.lean);
-        verify_result_lean(&res, query);
+        let (_, lean) = no_proof(query);
+        assert!(lean.contains(&format!("  apply {rule}")), "{lean}");
+        verify_lean(&lean, query);
     }
 }
 

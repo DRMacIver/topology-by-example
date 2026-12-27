@@ -3016,6 +3016,10 @@ pub fn render_proof(
         lean.push_str(&format!("import {imp}\n"));
     }
     lean.push_str("\nopen Set Filter Topology Cardinal\n\n");
+    // Lean charges every branch of a compound query to one declaration. Even two
+    // equalities can need several independent refutations and repeated class guards.
+    // Scope the larger, finite budget to this theorem so it cannot affect later proofs.
+    lean.push_str("set_option maxHeartbeats 800000 in\n");
     lean.push_str(&format!(
         "theorem query_result{axiom_binders} :\n    {stmt} := by\n"
     ));
