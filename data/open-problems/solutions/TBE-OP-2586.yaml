@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2586
+resolution: disproved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchBox.counterexample
+notes: >-
+  Test a countable alphabet by levels and finitely many branches of
+  Baire space. Playing the level bounds in order forces every legal
+  play to stabilize. Each entourage in this strategy is an equivalence
+  relation, so allowing four steps as in Nyikos's printed game has the
+  same effect. Whenever the tests contain a Cantor set, the uniform
+  power has a closed graph of marked paths. The graph sits inside
+  the open set where one test succeeds infinitely often. Every open
+  enlargement has a limit point with only finitely many marks, so
+  normality fails. The alphabet itself is discrete, so a different
+  compatible uniformity gives a discrete power. TBE-OP-3727 is separate.
