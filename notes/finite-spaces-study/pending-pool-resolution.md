@@ -57,7 +57,13 @@ and [Nice efficient presentations for all small simple groups and their covers](
 - The alternative 27-point candidate `749cf4fa210b` collapses to a two-dimensional
   simplicial complex with a small-cancellation presentation. Asphericity completes row
   `00000011000001000000100100100101`. The candidate has 101 comparable pairs, compared
-  with 103 for the previous 27-point witness.
+  with 103 for the previous 27-point witness. For the exact order,
+  `PresentationModel.Case749cf4fa.aspherical` checks this coordinate by deleting four
+  comparisons. The inclusion has contractible lower fibres. The smaller order
+  has 97 comparable pairs and 70 triangles, so its Euler characteristic is zero.
+  The two relators say that one generator commutes with each of the other two.
+  They satisfy C(4) and T(4), and `Case749cf4fa.product` identifies the original
+  fundamental group with the direct product of the integers and a free group of rank two.
 - A second 27-point candidate `2e5e1768c625` also collapses to dimension two. Its
   simplified presentation has relators `abAB` and `AbaBcBC`, with uppercase letters
   denoting inverses. After attaching the first relation, the second attaching loop is
@@ -151,7 +157,7 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Fox derivatives | `Theorems.PresentationAsphericity` proves stable finiteness of the integral group ring by an integer trace argument. Injectivity of the Fox boundary implies torsion-freeness. For a path-connected finite T₀ space of dimension at most two with the given fundamental group and Euler characteristic equal to that of the presentation, `Presents.aspherical` deduces asphericity by comparison with the universal cover. |
 | One-relator presentations | `Theorems.OneRelator` proves the Freiheitssatz, the order of a root, and injectivity of the Fox boundary for a nonpower relator. For a nontrivial relator the finite proper-power test decides torsion-freeness. It also decides asphericity for a connected finite T₀ space of dimension at most two with that group and the matching Euler characteristic. The exact word `BBAABabaa` and seven other single-word tests are checked. The example applies to any matching space, as the test supplies no poset code. |
 | Weight test | `Theorems.PresentationIdentities` turns an identity among relators into a closed spherical diagram and cancels opposite faces, so the Fox boundary is injective when there is no nonempty reduced diagram. `Theorems.PresentationWeights` deduces injectivity from the corner-weight test, with finite certificates by potentials or two-colourings, and checks the four-relator comparison presentation. The corner-weight Euler inequality is in `FiniteT0ReductionWeightCurvature`. |
-| Small cancellation | `Theorems.SmallCancellation` proves injectivity of the Fox boundary for nonempty cyclically reduced relators satisfying C(p) and T(q) with 2p + 2q ≤ pq. Pieces are compared at indexed positions, so proper powers and relators repeated up to cyclic permutation and inversion fail C(2). Asphericity of a given finite space of dimension at most two still needs its fundamental group and Euler number. |
+| Small cancellation | `Theorems.SmallCancellation` proves injectivity of the Fox boundary for nonempty cyclically reduced relators satisfying C(p) and T(q) with 2p + 2q ≤ pq. Pieces are compared at indexed positions, so proper powers and relators repeated up to cyclic permutation and inversion fail C(2). It applies to the two commutators used for `749cf4fa210b`. Asphericity of a given finite space of dimension at most two still needs its fundamental group and Euler number. |
 | Two-relator presentations | `Theorems.PresentationPeaks` gives a test by shifted leading occurrences for injectivity of the Fox boundary and applies it to six presentations. `Theorems.PresentationModel` computes the fundamental group and Euler characteristic of a finite model of any finite presentation with nonempty words. It identifies the exact 84-point sample `917c0b5b` with such a model and proves it aspherical. |
 | Automorphisms | `FiniteT0ReductionPendingAutomorphisms` checks noncommutation, nonrigidity and the fixed-point coordinates for four exact codes. A uniquely determined degree profile certifies positive fixed-point decisions. |
 | Torsion in amalgam presentations | `FiniteT0ReductionPendingAmalgamTorsion` checks a power derivation and a permutation action for each of six presentations. |
