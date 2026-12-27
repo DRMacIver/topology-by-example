@@ -141,17 +141,28 @@ A negative answer to the first gives a negative answer to the second, and a posi
 to the second gives a positive answer to the first. The question in the statement of this page,
 for an arbitrary tower, has a definite answer only when the two agree.
 
-*For $X_1$.* Both questions have the answer no when $\mathfrak{c} < 2^{\aleph_1}$, and
-under the Open Colouring Axiom, whatever the tower. In the model of Martin's axiom with
-$\mathfrak{c} \ge \aleph_2$ above, Martin's axiom implies $\mathfrak{t} = \mathfrak{c}$ (see
-below). If every sequence $(a_\alpha)_{\alpha < \omega_1}$ as above extends to a tower of
-least length whose first $\omega_1$ sets $C_\alpha$ agree with $a_\alpha$, then $X_1$ built
-from an extension of a sequence giving a completely normal $\gamma\mathbb{N}$-space is
-completely normal, whereas $X_1$ built from an extension of a sequence with a non-normal
-subspace is not. In that case the first question is independent of ZFC, and the second has the
-answer no in that model as well as under the Open Colouring Axiom and when
-$\mathfrak{c} < 2^{\aleph_1}$. Whether the answer to the second question is no in ZFC is not
-known.
+*For $X_1$.* Given a tower, complete normality of the initial part
+is equivalent to an [interval separation test](../theorems/gamma-tower-initial-test.md).
+It [requires an uncountable $Q$-set](../spaces/franklin-rajagopalan-initial/results/q-set.md).
+
+The first question for $X_1$ has
+[opposite answers under two consistent hypotheses](../theorems/gamma-tower-initial-cases.md),
+both giving $2^{\aleph_1}=\mathfrak c$. When there is no uncountable
+$Q$-set in Cantor space, no choice works. Under Martin’s axiom for
+$\aleph_1$ dense sets and the NSV ccc tower principle,
+[some choices work and some fail](../theorems/gamma-tower-nsv-choices.md).
+Indeed $\mathfrak t>\aleph_1$ then, so
+[every increasing chain as above extends](../families/gamma-towers/results/realisable.md)
+to give the shifted complements of a tower of least length.
+A [second pair of choices](../theorems/gamma-tower-centred-choices.md)
+uses principles for $\sigma$-centred orders.
+
+For the second question the
+[obstruction from the successor subspace](../theorems/gamma-tower-realisable-obstruction.md)
+gives a negative answer unless $\mathfrak b=\mathfrak t=\aleph_1$
+and there is an uncountable $Q$-set in Cantor space. Here
+[$\mathfrak b$](../axioms/bounding-number-aleph-one.md) is the bounding number.
+Whether every choice can work remains open.
 
 *For $X$.* No model is known in which $X$ is completely normal for some tower. Write
 $\mathfrak{p}$ for the *pseudo-intersection number*, the least cardinality of a family of
@@ -189,9 +200,25 @@ $N \subseteq \mathbb{N}$ almost containing every member of the first subfamily a
 disjoint from every member of the second.
 
 Because the basic neighbourhoods $B(\beta, \beta + 1, F)$ contain no smaller indices,
-pressing-down arguments on the ordinals do not apply directly to this subspace. When
-$2^{\mathfrak{t}} = \mathfrak{c}$, neither a pair of subfamilies that cannot be separated nor
-a model separating every pair is known.
+pressing-down arguments on the ordinals do not apply directly to this subspace.
+
+For the initial part, the analogous
+[successor subspace](../families/gamma-towers/results/successors.md)
+can be normal for some tower
+[exactly when there is an uncountable $Q$-set](../theorems/gamma-tower-realisable-successors.md).
+This test can miss failure of complete normality. For instance, if
+$\mathfrak t>\aleph_1$ then [such a $Q$-set exists](../theorems/large-tower-uncountable-q.md).
+We can [stretch a chain](../theorems/gamma-tower-successor-gap.md)
+to give normal successors without complete normality, and in this case
+[every chain is realisable](../families/gamma-towers/results/realisable.md).
+
+For the full space, [it is consistent](../theorems/equal-powers-without-q.md)
+that $2^{\aleph_1}=\mathfrak c$ and no uncountable $Q$-set exists
+in Cantor space. Then [$\mathfrak t=\aleph_1$](../theorems/large-tower-uncountable-q.md),
+so $X=X_1$ and $2^{\mathfrak t}=\mathfrak c$. Even with this equality
+there are disjoint subfamilies admitting no separator for every choice of tower,
+by the [successor criterion](../families/gamma-towers/results/successor-q.md)
+and the [partition test for normality](../families/psi-spaces/results/normality.md).
 
 ## Why it matters here
 
