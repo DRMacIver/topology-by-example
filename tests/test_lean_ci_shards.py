@@ -927,6 +927,36 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not dl_dir.exists()
 
 
+def test_fallback_rejoins_finished_silo(monkeypatch):
+    """Force the grid to run out of waves even on a small graph, in both planners."""
+    shards = _load_shards_module()
+    monkeypatch.setattr(shards, "TUNE_BUDGETS_S", (1.0,))
+    deps = {f"m{i:02d}": set() for i in range(80)}
+    cpu = dict.fromkeys(deps, 20.0)
+
+    def plan():
+        return shards._plan_remaining_waves(
+            set(deps), set(), set(), ["00"], [1.0], deps, deps, cpu, cpu,
+            start_wave=5, max_waves=8,
+            silo_rejoin_candidates=[("01", 1.0, 55.0), ("02", 1.0, 150.0)],
+        )
+
+    native = plan()
+    monkeypatch.setattr(shards, "_NATIVE_PLAN_WAVES", None)
+    waves, extra, params = plan()
+    assert native == (waves, extra, params)
+    assert params["mode"] == "cp_first_fallback"
+    assert params["silo_rejoin"] == {"01": 6}
+    assert params["_wave_rosters"] == [
+        (["00"], [1.0]),
+        (["00", "01"], [1.0, 1.2]),
+        (["00", "01"], [1.0, 1.0]),
+    ]
+    assert waves[1][0][1] and waves[2][0][1]
+    assert not extra
+    assert sorted(m for _, owned in waves for m in owned) == sorted(deps)
+
+
 @pytest.mark.parametrize("case", ["mixed", "fast"])
 def test_dual_silos_persist_across_rebalances(_heavy_shard_runs, capsys, case):
     shards = _load_shards_module()

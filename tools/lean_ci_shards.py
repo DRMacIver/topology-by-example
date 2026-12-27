@@ -104,7 +104,7 @@ WAVE0_MAX_DUP_S = 0.0
 SYNC_OVERHEAD_S = 22.0
 # Wave budgets which the auto-tuner tries. The larger ones are needed when the library is too large
 # for the smaller ones to finish within `max_waves`.
-TUNE_BUDGETS_S = (58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0, 88.0, 94.0, 102.0, 110.0)
+TUNE_BUDGETS_S = (58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0, 88.0, 94.0, 102.0, 110.0, 120.0)
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 COLD_MAX_DIRECT_FILES = 80
@@ -1631,113 +1631,100 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Fast auto-tune grid, one packing for each budget.
-    best: tuple | None = None
-    for b_base in TUNE_BUDGETS_S:
-        budget = round(b_base * avg_s, 1)
-        for md1, md in ((24.0, 36.0),):
-            rem = set(rem0)
-            done = set(done0)
-            waves_out: list[tuple[list[set[str]], set[str]]] = []
-            wave_rosters: list[tuple[list[str], list[float]]] = []
-            rejoin_map: dict[str, int] = {}
-            tot_wall = 0.0
-            t_start = elapsed_before_start
-            extra_merge: set[str] = set()
+    def pack_budget(budget: float, *, fallback: bool = False) -> tuple | None:
+        # Even when no tuned budget fits, keep the clock and returning workers in sync.
+        md1, md = (80.0, 80.0) if fallback else (24.0, 36.0)
+        rem = set(rem0)
+        done = set(done0)
+        waves_out: list[tuple[list[set[str]], set[str]]] = []
+        wave_rosters: list[tuple[list[str], list[float]]] = []
+        rejoin_map: dict[str, int] = {}
+        tot_wall = 0.0
+        t_start = elapsed_before_start
+        extra_merge: set[str] = set()
 
-            for wi in range(start_wave, max_waves):
-                if not rem:
+        for wi in range(start_wave, max_waves):
+            if not rem:
+                break
+            # Fold a tiny residual tail (<= 25 modules, <= 14s on Merge) so a handful of
+            # small leaves never triggers an extra 22s+ wave sync barrier.
+            if not fallback and len(rem) <= 25:
+                _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
+                if mw_cand <= max(14.0, base_mw + 8.0):
+                    extra_merge = set(rem)
+                    rem = set()
                     break
-                # Fold a tiny residual tail (<= 25 modules, <= 14s on Merge) so a handful of
-                # small leaves never triggers an extra 22s+ wave sync barrier.
-                if len(rem) <= 25:
-                    _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
-                    if mw_cand <= max(14.0, base_mw + 8.0):
-                        extra_merge = set(rem)
-                        rem = set()
-                        break
 
-                cur_workers = list(worker_ids)
-                cur_speeds = list(speeds)
-                if silo_rejoin_candidates and wi >= 6:
-                    for sw, sw_sp, est_fin in silo_rejoin_candidates:
-                        if sw in rejoin_map:
-                            cur_workers.append(sw)
-                            cur_speeds.append(sw_sp)
-                        elif wi == 6 and est_fin + 25.0 <= t_start:
-                            rejoin_map[sw] = wi
-                            cur_workers.append(sw)
-                            # Give a rejoining silo worker ~17% headroom on its first wave to
-                            # absorb catching up on earlier waves' artifacts cleanly.
-                            cur_speeds.append(round(sw_sp * 1.20, 4))
+            cur_workers = list(worker_ids)
+            cur_speeds = list(speeds)
+            if silo_rejoin_candidates and wi >= 6:
+                for sw, sw_sp, est_fin in silo_rejoin_candidates:
+                    if sw in rejoin_map:
+                        cur_workers.append(sw)
+                        cur_speeds.append(sw_sp)
+                    elif wi == 6 and est_fin + 25.0 <= t_start:
+                        rejoin_map[sw] = wi
+                        cur_workers.append(sw)
+                        # Give a rejoining silo worker ~17% headroom on its first wave to
+                        # absorb catching up on earlier waves' artifacts cleanly.
+                        cur_speeds.append(round(sw_sp * 1.20, 4))
 
-                wn, wd = _pack_wave_cp_first(
-                    rem,
-                    done,
-                    cur_speeds,
-                    deps,
-                    rdeps,
-                    cpu,
-                    rcp,
-                    budget=budget,
-                    max_dup=(md1 if wi == 1 else md),
-                )
-                walls = [
-                    cur_speeds[i] * _sim_4cpu(wn[i], deps, cpu)[2]
-                    for i in range(len(cur_workers))
-                    if wn[i]
-                ]
-                w_wall = max(walls, default=0.0)
-                tot_wall += w_wall
-                t_start += w_wall + SYNC_OVERHEAD_S
-                waves_out.append((wn, wd))
-                wave_rosters.append((cur_workers, cur_speeds))
-                done |= wd
-                rem -= wd
+            wn, wd = _pack_wave_cp_first(
+                rem,
+                done,
+                cur_speeds,
+                deps,
+                rdeps,
+                cpu,
+                rcp,
+                budget=1e9 if fallback and wi == max_waves - 1 else budget,
+                max_dup=(md1 if wi == 1 else md),
+            )
+            walls = [
+                cur_speeds[i] * _sim_4cpu(wn[i], deps, cpu)[2]
+                for i in range(len(cur_workers))
+                if wn[i]
+            ]
+            w_wall = max(walls, default=0.0)
+            tot_wall += w_wall
+            t_start += w_wall + SYNC_OVERHEAD_S
+            waves_out.append((wn, wd))
+            wave_rosters.append((cur_workers, cur_speeds))
+            done |= wd
+            rem -= wd
 
-            if rem:
-                continue
-
+        if rem and not fallback:
+            return None
+        if fallback:
+            score = 0.0  # No comparison is needed if the grid was exhausted.
+            extra_merge = rem
+            meta = {"mode": "cp_first_fallback", "budget_s": budget}
+        else:
             sync = len(waves_out) * SYNC_OVERHEAD_S
             _, _, mw_tot = _sim_4cpu(extra_merge | base_merge_set, deps, cpu)
-            extra_mw = max(0.0, mw_tot - base_mw)
-            score = tot_wall + sync + extra_mw
-            if best is None or score < best[0]:
-                meta_cand: dict = {
-                    "mode": "cp_first_autotune",
-                    "budget_s": budget,
-                    "md1": md1,
-                    "md": md,
-                    "est_rem_score_s": round(score, 1),
-                }
-                if rejoin_map:
-                    meta_cand["silo_rejoin"] = dict(rejoin_map)
-                    meta_cand["_wave_rosters"] = wave_rosters
-                best = (
-                    score,
-                    waves_out,
-                    extra_merge,
-                    meta_cand,
-                )
+            score = tot_wall + sync + max(0.0, mw_tot - base_mw)
+            meta = {
+                "mode": "cp_first_autotune",
+                "budget_s": budget,
+                "md1": md1,
+                "md": md,
+                "est_rem_score_s": round(score, 1),
+            }
+        if rejoin_map:
+            meta["silo_rejoin"] = rejoin_map
+            meta["_wave_rosters"] = wave_rosters
+        return score, waves_out, extra_merge, meta
 
-    if best is not None:
-        _, waves_out, extra_merge, meta = best
-        return waves_out, extra_merge, meta
-
-    rem = set(rem0)
-    done = set(done0)
-    waves_out = []
-    for wi in range(start_wave, max_waves):
-        if not rem:
-            break
-        b = 1e9 if wi == max_waves - 1 else round(90.0 * avg_s, 1)
-        wn, wd = _pack_wave_cp_first(
-            rem, done, speeds, deps, rdeps, cpu, rcp, budget=b, max_dup=80.0
-        )
-        waves_out.append((wn, wd))
-        done |= wd
-        rem -= wd
-    return waves_out, rem, {"mode": "cp_first_fallback", "budget_s": round(90.0 * avg_s, 1)}
+    best = None
+    for b_base in TUNE_BUDGETS_S:
+        candidate = pack_budget(round(b_base * avg_s, 1))
+        if candidate is not None and (best is None or candidate[0] < best[0]):
+            best = candidate
+    if best is None:
+        best = pack_budget(round(90.0 * avg_s, 1), fallback=True)
+        assert best is not None
+    _, waves_out, extra_merge, meta = best
+    return waves_out, extra_merge, meta
 
 
 def _assemble_plan(
