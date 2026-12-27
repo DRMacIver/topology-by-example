@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2493
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EndpointSets.op2493
+notes: >-
+  An analytic subset A of the Cantor set is the projection of a G-delta set in the product
+  of the Cantor set with a zero-dimensional compact space. The dendroid has a leg for each
+  point z of the Cantor set, all starting at one point, and an arm for each point over z of
+  the product, which reaches the end of the leg exactly when that point lies in the G-delta
+  set. The end of the leg is an end point of the dendroid exactly when z is not in A, so for
+  a non-Borel set A the set of end points is not even a Borel set.
+points: 60

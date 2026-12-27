@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4746
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinaryPolyhedra.op4746
+notes: >-
+  An arc with vertices 0, 1, 2 is the union of the edge 01 with the point 2 and of the edge
+  12 with the point 0. These two sets and their intersection are disconnected, and a
+  disconnected compact polyhedron is ordinary, because a map to the two-point space detects
+  weak infinite dimension. The arc is an absolute extensor for normal spaces, so the Hilbert
+  cube is weakly infinite-dimensional modulo the arc, and the arc is not ordinary.
+points: 20

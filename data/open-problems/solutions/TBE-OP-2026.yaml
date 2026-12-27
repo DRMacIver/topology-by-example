@@ -1,0 +1,40 @@
+problem_id: TBE-OP-2026
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LocallyCountableBase.op2026
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      The space has an upper level, whose points carry a code and a sequence of patches
+      (sequences of codes with weights), and a lower level of sequences of codes; codes are
+      functions from the natural numbers to themselves, and each code numbers countably many
+      other codes. The basic sets are clopen and form a sigma-locally countable base, and the
+      space has the cardinality of the continuum. No point-finite open refinement exists for a
+      suitable open cover, since for every choice of neighbourhoods of the lower points some
+      upper point lies in infinitely many of them. Under the continuum hypothesis the space has
+      cardinality aleph-one, so the space asked for exists under that hypothesis.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.GapBases.op2026
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      No such space exists under the Proper Forcing Axiom. Under the Proper Forcing Axiom, a
+      proper forcing whose conditions are bounded sets of countable ordinals gives, for ℵ₁
+      sequences of countable ordinals, an unbounded set of ordinals missing an interval of each
+      sequence. For a regular space of cardinality ℵ₁ with a sigma-locally countable base, this
+      lets one number the basic sets around the points of a neighbourhood of each point by
+      natural numbers, coherently at some level. Every open cover then has a sigma-disjoint open
+      refinement, closed sets are G-delta sets, and the space is metacompact. Consistency here
+      is relative to a supercompact cardinal.
+    points: 30

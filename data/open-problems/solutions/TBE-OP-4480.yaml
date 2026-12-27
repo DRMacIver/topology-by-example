@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4480
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DowkerCantor.op4480
+notes: >-
+  Rudin's Dowker space X is a normal space whose product with the Cantor set is not normal.
+  In a non-normal space some pair of disjoint closed sets has no separation at all, so the
+  transfinite covering dimension of the product, as it is defined in the statement, has no
+  value, while that of X has one. This answers the question as stated for all normal spaces
+  and leaves open the case in which the product with the Cantor set is normal.
+points: 60
