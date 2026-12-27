@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0373
+resolution: consistent
+side: consistent_not
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 90
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WideDiscrete.under_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH the real power at the first uncountable cardinal contains
+  a closed copy of the Lindelöf non-D space of ranked supports.
+  For any Lindelöf subspace of a product of at most continuum many
+  countable discrete factors, add a natural-number coordinate for
+  each unrealizable countable list of coordinate prescriptions. Its
+  value is the first index of disagreement. Lindelöfness allows every
+  point missing from the original projection to be excluded by some
+  such test. This gives a closed embedding using at most continuum
+  many positions. The D-property is closed-hereditary. The proof
+  applies in ZFC to every power with at least continuum many factors.
+  It leaves the first uncountable power under failure of CH open.
