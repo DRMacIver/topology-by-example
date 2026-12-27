@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MengerRecognition
-public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.SmallCovers
 import Mathlib.Algebra.Order.Round
 
 /-!
@@ -97,9 +97,8 @@ private theorem two_boxes {n : ℕ} {x : MengerCurve} {a b c : Grid} (ha : Near 
 
 /-- The Menger curve has covering dimension at most one. -/
 theorem dimension : DimAtMostOneSpace MengerCurve := by
-  constructor
-  intro m U ho hu
-  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric isCompact_univ ho hu.ge
+  apply dimAtMostOneSpace_of_small_covers (ι := Grid)
+  intro δ hδ
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (half_pos hδ)
     (show (1 / 3 : ℝ) < 1 by norm_num)
   let box (a : Grid) : Set MengerCurve := {x | Near n x.val a}
@@ -109,12 +108,12 @@ theorem dimension : DimAtMostOneSpace MengerCurve := by
     refine isOpen_iInter_of_finite fun i ↦ isOpen_lt ?_ continuous_const
     exact ((continuous_const.mul ((continuous_apply i).comp continuous_subtypeVal)).sub
       continuous_const).abs
-  have small (a : Grid) : ∃ i, box a ⊆ U i := by
-    rcases (box a).eq_empty_or_nonempty with h | ⟨x, hx⟩
-    · obtain ⟨i, -⟩ := hball (⟨0, zero_mem⟩ : MengerCurve) trivial
-      exact ⟨i, h ▸ empty_subset _⟩
-    obtain ⟨i, hi⟩ := hball x trivial
-    refine ⟨i, fun y hy ↦ hi ?_⟩
+  refine ⟨box, hopen, ?_, ?_, fun x a b c ha hb hc ↦
+    two_boxes (x := x) (n := n) (a := a) (b := b) (c := c) ha hb hc⟩
+  · intro x
+    exact ⟨fun i ↦ round (3 ^ n * x.val i), fun i ↦
+      (abs_sub_round (3 ^ n * x.val i)).trans_lt (by norm_num)⟩
+  · intro a x hx y hy
     change dist y.val x.val < δ
     apply (dist_pi_lt_iff hδ).mpr
     intro j
@@ -127,21 +126,5 @@ theorem dimension : DimAtMostOneSpace MengerCurve := by
     rw [Real.dist_eq, abs_lt]
     constructor <;> apply lt_of_mul_lt_mul_left _ (by positivity : (0 : ℝ) ≤ 3 ^ n) <;>
       linarith
-  choose f hf using small
-  let V (i : Fin m) := ⋃ a : {a // f a = i}, box a.val
-  refine ⟨V, fun _ ↦ isOpen_iUnion fun a ↦ hopen _, fun i ↦ iUnion_subset fun a ↦
-    (hf a).trans (congrArg U a.property).le, eq_univ_of_forall fun x ↦ ?_, fun x ↦ ?_⟩
-  · let a : Grid := fun i ↦ round (3 ^ n * x.val i)
-    exact mem_iUnion.mpr ⟨f a, mem_iUnion.mpr ⟨⟨a, rfl⟩, fun i ↦
-      (abs_sub_round (3 ^ n * x.val i)).trans_lt (by norm_num)⟩⟩
-  · by_contra! h
-    obtain ⟨i, j, k, hi, hj, hk, hij, hik, hjk⟩ := (two_lt_ncard_iff (toFinite _)).mp h
-    obtain ⟨⟨a, rfl⟩, ha⟩ := mem_iUnion.mp (show x ∈ V i from hi)
-    obtain ⟨⟨b, rfl⟩, hb⟩ := mem_iUnion.mp (show x ∈ V j from hj)
-    obtain ⟨⟨c, rfl⟩, hc⟩ := mem_iUnion.mp (show x ∈ V k from hk)
-    rcases two_boxes (x := x) ha hb hc with h | h | h
-    · exact hij (congrArg f h)
-    · exact hik (congrArg f h)
-    · exact hjk (congrArg f h)
 
 end TopologyByExample.MengerCurve

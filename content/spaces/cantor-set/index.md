@@ -55,3 +55,5 @@ from $[0, 1]$, then the open middle thirds of the two intervals that remain, and
 so on. What is left is a closed subset of the line that is
 [homeomorphic to $C$](results/middle-thirds.md), the sequence $x$ corresponding
 to the real number $\sum_n 2 x_n / 3^{n+1}$.
+Every countable group acts faithfully by homeomorphisms
+[fixing any prescribed finite set pointwise](results/finite-stabilisers.md).

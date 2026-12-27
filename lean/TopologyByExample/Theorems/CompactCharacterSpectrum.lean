@@ -15,6 +15,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.Topology.Separation.CompletelyRegular
+import TopologyByExample.Theorems.CountableRootsOfUnity
 
 /-!
 # Infinite-order eigenvalues in connected sets of unitary matrices
@@ -32,17 +33,9 @@ open scoped ComplexOrder
 
 namespace TopologyByExample.CompactGroup
 
-private theorem countable_torsion : {z : ℂ | IsOfFinOrder z}.Countable := by
-  classical
-  refine (countable_iUnion fun n : ℕ ↦
-    (Polynomial.nthRootsFinset n (1 : ℂ)).finite_toSet.countable).mono ?_
-  intro z hz
-  obtain ⟨n, hn, he⟩ := IsOfFinOrder.exists_pow_eq_one hz
-  exact mem_iUnion.mpr ⟨n, (Polynomial.mem_nthRootsFinset hn _).mpr he⟩
-
 private theorem countable_torsion_sums :
     {z : ℂ | ∃ L : Multiset ℂ, (∀ w ∈ L, IsOfFinOrder w) ∧ L.sum = z}.Countable := by
-  have : Countable {z : ℂ // IsOfFinOrder z} := countable_torsion.to_subtype
+  have : Countable {z : ℂ // IsOfFinOrder z} := (countable_setOf_isOfFinOrder ℂ).to_subtype
   refine (countable_range fun L : Multiset {z : ℂ // IsOfFinOrder z} ↦
     (L.map Subtype.val).sum).mono ?_
   rintro _ ⟨L, hL, rfl⟩

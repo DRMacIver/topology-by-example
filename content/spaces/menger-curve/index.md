@@ -43,3 +43,6 @@ The boundaries of opposite faces give disjoint circles, forcing a
 [topological group structure](../../theorems/admits-topological-group-structure-implies-abelian-fundamental-group.md)
 and [simple connectedness](../../theorems/simply-connected-implies-abelian-fundamental-group.md),
 hence also [contractibility](../../theorems/contractible-implies-simply-connected.md).
+Each neighbourhood supports [a continuum of loops](results/small-loops.md)
+distinguished in the abelianised fundamental group of the whole curve.
+The homeomorphism group is [totally separated](results/homeomorphisms.md).
