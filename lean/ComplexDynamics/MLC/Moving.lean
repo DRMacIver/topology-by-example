@@ -454,17 +454,17 @@ theorem net {Cξ : ℝ} (hC : 1 ≤ Cξ) : ∃ c₀ K : ℝ, 0 < c₀ ∧ 1 ≤ 
   have hε1 : ε ≤ ε * L := le_mul_of_one_le_right h1.le hL1
   have hbε : (C₆ + 16) * (ε * L) ≤ b / 4 := by linarith
   have hC6ε : 0 < C₆ * (ε * L) := by positivity
-  have hb16 : 16 * ε ≤ b / 4 := by nlinarith
+  have hb16 : 16 * ε ≤ b / 4 := by linarith only [hε1, hbε, hC6ε]
   have hsub : ball (0 : ℂ) (1 - 4 * ε) ⊆ ball 0 (1 - ε) := ball_subset_ball (by linarith)
   have hu4 : u ∈ ball (0 : ℂ) (1 - 4 * ε) := by rw [mem_ball_zero_iff, hu]; linarith
   have hIam : MapsTo Ia (ball 0 (1 - 4 * ε)) (ball 0 (1 - ε)) := fun v hv => by
     have h3 := T.inv_le hIa (hsub hv)
     rw [mem_ball_zero_iff] at hv ⊢
-    nlinarith [norm_nonneg v]
+    nlinarith only [h1, hv, h3]
   -- the modulus of `Ia u`
   set v := Ia u with hv
   have hv1 : ‖v‖ ≤ 1 - b + 2 * ε := by
-    have h3 := T.inv_le hIa (hsub hu4); rw [hu] at h3; rw [hv]; nlinarith
+    have h3 := T.inv_le hIa (hsub hu4); rw [hu] at h3; rw [hv]; nlinarith only [h1, hb16, h3]
   have hv2 : 1 - b - 3 * ε ≤ ‖v‖ := by
     have e1 : π (i - a₀ - (k * nm - a₀ : ℕ)) = π i := T.π_congr ⟨-k, by push_cast [ha₀n]; ring⟩
     have e2 := comp (hIa.mono (by linarith : 1 - 4 * ε ≤ 1 - ε)) hIb hIam
@@ -476,7 +476,7 @@ theorem net {Cξ : ℝ} (hC : 1 ≤ Cξ) : ∃ c₀ K : ℝ, 0 < c₀ ∧ 1 ≤ 
     have e6 := norm_sub_norm_le u (In u)
     rw [norm_sub_rev, hu] at e6
     by_contra! hcon
-    nlinarith [norm_nonneg v]
+    nlinarith only [h1, hb16, e4, e5, e6, hcon]
   -- the rotation
   have hb1 : (0 : ℝ) < 1 - b := by linarith
   set w₀ : ℂ := ((‖v‖ / (1 - b) : ℝ) : ℂ) * w with hw₀
@@ -513,12 +513,12 @@ theorem net {Cξ : ℝ} (hC : 1 ≤ Cξ) : ∃ c₀ K : ℝ, 0 < c₀ ∧ 1 ≤ 
     have hdist : ‖J m v - w‖ ≤ 1 / 4 * (1 - ‖w‖) := by
       have e4 : J m v - w = (J m v - ζ ^ m * v) - (w₀ - ζ ^ m * v) - (w - w₀) := by ring
       have e5 : 2 * Real.pi / k ≤ 7 * ε := by
-        rw [← mul_one_div]; nlinarith [Real.pi_pos]
+        rw [← mul_one_div]; nlinarith only [h1, hpi, hkε, Real.pi_pos]
       rw [e4, hw]
       calc _ ≤ ‖J m v - ζ ^ m * v‖ + ‖w₀ - ζ ^ m * v‖ + ‖w - w₀‖ :=
             (norm_sub_le _ _).trans (add_le_add_left (norm_sub_le _ _) _)
         _ ≤ C₆ * (ε * L) + 7 * ε + 3 * ε := by linarith
-        _ ≤ _ := by nlinarith
+        _ ≤ _ := by linarith only [hε1, hbε, hv1, hv2]
     rw [e3]
     have hJD := (hJ m hmk.le).maps (hIam hu4)
     exact dD_of_near (mem_D.1 hJD) (by rw [hw]; linarith) le_rfl hdist
@@ -668,13 +668,13 @@ theorem circles {C C₁ : ℝ} (hC : 1 ≤ C) (hC₁ : 0 ≤ C₁) : ∃ C₂ b�
   have hq1 : q < 1 := by linarith
   set v : ℂ := (q : ℂ) * h i₀ u₀ with hv
   have hvn : ‖v‖ = q * R := by rw [hv, norm_mul, norm_real, Real.norm_of_nonneg hq0.le]
-  have hvR : ‖v‖ < R := by rw [hvn]; nlinarith
+  have hvR : ‖v‖ < R := by rw [hvn]; nlinarith only [hR0, hq1]
   have hvD : v ∈ ball (0 : ℂ) 1 := by rw [mem_ball_zero_iff]; linarith
   have d1 : dD v (h i₀ u₀) ≤ 1 := by
     refine dD_of_near (mem_D.1 hvD) hR1 le_rfl ?_
     have e1 : v - h i₀ u₀ = ((q - 1 : ℝ) : ℂ) * h i₀ u₀ := by rw [hv]; push_cast; ring
     rw [e1, norm_mul, norm_real, Real.norm_eq_abs, abs_of_neg (by linarith), ← hRdef]
-    nlinarith
+    nlinarith only [hR1, hq]
   set x := g i₀ v with hx
   have hxn : ‖x‖ < 1 - b := hins i₀ v hvR
   have hxD : x ∈ ball (0 : ℂ) 1 := T.gmaps i₀ v hvD
@@ -682,7 +682,7 @@ theorem circles {C C₁ : ℝ} (hC : 1 ≤ C) (hC₁ : 0 ≤ C₁) : ∃ C₂ b�
   have d2 : dD x u₀ ≤ 2 * C := by
     have := (T.qi i₀ x hxD u₀ hu₀D).2
     rw [hhx] at this
-    nlinarith
+    nlinarith only [hC, d1, this]
   have hxε : x ∈ ball (0 : ℂ) (1 - ε) := by rw [mem_ball_zero_iff]; linarith
   have hu₀ε : u₀ ∈ ball (0 : ℂ) (1 - ε) := by rw [mem_ball_zero_iff]; linarith
   -- all circles lie outside `r` and inside `r + C`
@@ -737,7 +737,8 @@ theorem circles {C C₁ : ℝ} (hC : 1 ≤ C) (hC₁ : 0 ≤ C₁) : ∃ C₂ b�
   have hbpos : (0 : ℝ) < 1 - b := by linarith
   have m1 := (T.modulus i₀ (1 - b) R hbpos (by linarith) hR0 hR1).1 fun u hu => hmin i₀ u hu
   set t := 1 - (1 - R) / C₄ with ht
-  have htq : (1 - R) / C₄ ≤ 1 / 8 := by rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+  have htq : (1 - R) / C₄ ≤ 1 / 8 := by rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith only [hC₄1,
+      hR0]
   have htq0 : 0 < (1 - R) / C₄ := div_pos (by linarith) (by positivity)
   have m2 := (T.modulus i₀ (1 - b) t hbpos (by linarith) (by linarith) (by linarith)).2 fun u hu => by
     have := hall i₀ u hu
@@ -747,20 +748,20 @@ theorem circles {C C₁ : ℝ} (hC : 1 ≤ C) (hC₁ : 0 ≤ C₁) : ∃ C₂ b�
   have l2 : ∀ y : ℝ, 1 / 2 ≤ y → y ≤ 1 → Real.log (1 / y) ≤ 2 * (1 - y) := fun y hy hy1 => by
     have h1 := Real.log_le_sub_one_of_pos (show 0 < 1 / y by positivity)
     refine h1.trans ?_
-    rw [sub_le_iff_le_add, div_le_iff₀ (by linarith)]; nlinarith
+    rw [sub_le_iff_le_add, div_le_iff₀ (by linarith)]; nlinarith only [hy, hy1]
   have hRb : 1 - R ≤ 6 * C₄ * b := by
     have h1 := l1 t (by linarith)
     have h2 := l2 (1 - b) (by linarith) (by linarith)
     have h3 : (1 - R) / C₄ ≤ 6 * b := by linarith
     rw [div_le_iff₀ (by positivity)] at h3; linarith
-  have hR2 : 1 / 2 ≤ R := by nlinarith
+  have hR2 : 1 / 2 ≤ R := by linarith only [hbC, hRb]
   refine ⟨R, hR2, hR1, ?_, hRb, fun i u hu => ⟨hmin i u hu, ?_⟩, hins⟩
   · have h1 := l1 (1 - b) hbpos
     have h2 := l2 R hR2 hR1.le
-    nlinarith
+    nlinarith only [hC₄1, hε, hεb, m1, h1, h2]
   · have h1 := hall i u hu
     have h2 : 0 < 1 - R := by linarith
-    nlinarith
+    linarith only [h1, h2]
 
 /-! ## 9. The relation (7.2) and the core of Lemma 7.2 -/
 
@@ -957,13 +958,13 @@ theorem exists_moved {C C₁ Cξ : ℝ} (hC : 1 ≤ C) (hC₁ : 0 ≤ C₁) (hC�
   have hbε : b = Q₀ * (ε * L) := by rw [hεL, hb]; ring
   have hb0 : 0 < b := by rw [hbε]; positivity
   have hbb : b ≤ b₀ := by
-    have h2 : Q₀ / b₀ * (ε * L) ≤ 1 := by nlinarith
+    have h2 : Q₀ / b₀ * (ε * L) ≤ 1 := by nlinarith only [hcp, hεLC, hεL0]
     rw [div_mul_eq_mul_div, div_le_one hb₀] at h2
     rw [hbε]; exact h2
   have hcc : ε * L ≤ c₀ := by
-    have h2 : 1 / c₀ * (ε * L) ≤ 1 := by nlinarith
+    have h2 : 1 / c₀ * (ε * L) ≤ 1 := by nlinarith only [hQb, hεLC, hεL0]
     rw [div_mul_eq_mul_div, one_mul, div_le_one hc₀] at h2; exact h2
-  have h2ε : 4 * ε ≤ b := by rw [hbε]; nlinarith
+  have h2ε : 4 * ε ≤ b := by rw [hbε]; nlinarith only [hK₀, hεL0, hεε]
   -- the lifts
   have hex : ∀ i, ∃ h g, IsLift (π i) (π' i) (M.H s₁) h ∧ ContinuousOn g (ball 0 1) ∧
       (∀ u ∈ ball (0 : ℂ) 1, g u ∈ ball (0 : ℂ) 1) ∧ g 0 = 0 ∧ (∀ u ∈ ball (0 : ℂ) 1, g (h u) = u) ∧
@@ -979,7 +980,7 @@ theorem exists_moved {C C₁ Cξ : ℝ} (hC : 1 ≤ C) (hC₁ : 0 ≤ C₁) (hC�
       rw [D.cf.π_congr hii, D.π'_congr hii] at h2
       exact (hh i).uniq (D.based' i) h2
     · obtain ⟨j, hj, hji, hjI⟩ := hnet k nm (c 0) _ _ π ε A L ζ D.cf hA hεA hL hζ hm hnear hcc b
-        (by rw [hbε]; nlinarith) (hbb.trans hb₀2) i i' u z hu hz
+        (by rw [hbε]; linarith only [hεL0]) (hbb.trans hb₀2) i i' u z hu hz
       obtain ⟨I, hI⟩ := D.cf.exists_inv i hj.le
       obtain ⟨I', a1, a2, a3, a4, a5, a6⟩ := D.transfer hS hQ h1 hh hgc hgh hhg hg0 i hj.le hI
       exact ⟨i - j, I, I', hji, hjI I hI, hI.diff, hI.maps, a1, a2, a3, a5, a6⟩
@@ -2111,25 +2112,25 @@ theorem eq_7_1 (K : Consts) : ∃ c₈ : ℝ, 0 < c₈ ∧ c₈ ≤ K.c₉ / 2 �
   have e3 : c₈ ≤ K.cV / 64 := (min_le_right _ _).trans (min_le_right _ _)
   have h8 : 0 < c₈ := by positivity
   refine ⟨c₈, h8, e1, fun H ζ δ hζ hδ hδ1 hζδ μ hμ => ?_⟩
-  have hδ2 : δ ^ 2 ≤ δ := by nlinarith
+  have hδ2 : δ ^ 2 ≤ δ := by nlinarith only [hδ, hδ1]
   have hδ0 : 0 < δ ^ 2 := by positivity
   have hsq : ∀ z : ℂ, ‖z‖ ≤ 1 → ‖1 - z‖ ^ 2 ≤ 2 * (1 - z.re) := fun z hz => by
     have h4 : ‖1 - z‖ ^ 2 = 1 - 2 * z.re + ‖z‖ ^ 2 := by
       rw [Complex.sq_norm, Complex.sq_norm, normSq_apply, normSq_apply]; simp; ring
-    rw [h4]; nlinarith [norm_nonneg z]
+    rw [h4]; nlinarith only [hz, norm_nonneg z]
   have hre : ∀ z : ℂ, ‖z‖ ≤ 1 → K.cV / 2 * ‖1 - z‖ ^ 2 ≤ (H.Z z).re := fun z hz => by
     refine le_trans ?_ (H.Z_re z hz)
-    nlinarith [hsq z hz]
+    nlinarith only [hV, hsq z hz]
   have h1 : ‖μ‖ < 1 + K.c₉ / 2 ∧ δ / 4 ≤ ‖1 - μ‖ ∧ K.cV * δ ^ 2 / 32 ≤ (H.Z μ).re := by
     rcases hμ with ⟨h1, h2⟩ | h1
     · refine ⟨by linarith, h2, le_trans ?_ (hre μ h1.le)⟩
       have : (δ / 4) ^ 2 ≤ ‖1 - μ‖ ^ 2 := by gcongr
-      nlinarith
+      nlinarith only [hV, this]
     · rw [mem_ball_iff_norm] at h1
       have h2 : ‖μ‖ ≤ ‖ζ‖ + ‖μ - ζ‖ := by simpa using norm_add_le ζ (μ - ζ)
       have h3 : ‖1 - ζ‖ ≤ ‖1 - μ‖ + ‖μ - ζ‖ := by simpa using norm_add_le (1 - μ) (μ - ζ)
-      have h4 : c₈ * δ ^ 2 ≤ c₈ := by nlinarith
-      have h5 : c₈ * δ ^ 2 ≤ δ / 4 := by nlinarith
+      have h4 : c₈ * δ ^ 2 ≤ c₈ := by nlinarith only [h8, hδ1, hδ2]
+      have h5 : c₈ * δ ^ 2 ≤ δ / 4 := by nlinarith only [hV', e3, hδ2]
       refine ⟨by linarith, by linarith, ?_⟩
       have hsub : ball ζ K.c₉ ⊆ ball 0 (1 + K.c₉) := ball_subset_ball' (by rw [dist_zero_right, hζ]; linarith)
       have h6 := dist_le_div_mul_dist_of_mapsTo_ball (f := H.Z) (c := ζ) (R₁ := K.c₉) (R₂ := 2 * K.CZ + 1) (H.Z_diff.mono hsub)
@@ -2147,7 +2148,7 @@ theorem eq_7_1 (K : Consts) : ∃ c₈ : ℝ, 0 < c₈ ∧ c₈ ≤ K.c₉ / 2 �
       rw [sub_re] at h8'
       have h9'' := hre ζ hζ.le
       have h10 : δ ^ 2 ≤ ‖1 - ζ‖ ^ 2 := by gcongr
-      nlinarith
+      nlinarith only [e3, h8, h8', h9'', h10]
   refine ⟨h1.1, h1.2.1, fun i => ?_⟩
   have hb : μ ∈ ball (0 : ℂ) (1 + K.c₉) := by rw [mem_ball_zero_iff]; linarith [h1.1]
   have hk2 : (2 : ℝ) ≤ H.k := by exact_mod_cast H.two_le
@@ -2160,7 +2161,7 @@ theorem eq_7_1 (K : Consts) : ∃ c₈ : ℝ, 0 < c₈ ∧ c₈ ≤ K.c₉ / 2 �
     rw [this]; field_simp
   set x := K.cV * δ ^ 2 / 32 with hx
   have hx0 : 0 < x := by positivity
-  have hx1 : x ≤ 1 := by rw [hx]; nlinarith
+  have hx1 : x ≤ 1 := by rw [hx]; nlinarith only [hV', hδ1, hδ2]
   have hy1 : x / H.k ≤ 1 := by rw [div_le_one hk0]; linarith
   have hy0 : 0 < x / H.k := by positivity
   have h2 : Real.exp (-((H.Z μ).re / H.k)) ≤ Real.exp (-(x / H.k)) := by
@@ -2168,11 +2169,11 @@ theorem eq_7_1 (K : Consts) : ∃ c₈ : ℝ, 0 < c₈ ∧ c₈ ≤ K.c₉ / 2 �
   have h3 : Real.exp (-(x / H.k)) ≤ 1 - x / H.k / 2 := by
     rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by linarith)]
     refine le_trans ?_ (Real.add_one_le_exp _)
-    rw [inv_le_iff_one_le_mul₀ (by linarith)]; nlinarith
+    rw [inv_le_iff_one_le_mul₀ (by linarith)]; nlinarith only [hy1, hy0]
   have h4 : c₈ * δ ^ 2 / H.k ≤ x / H.k / 2 := by
     rw [div_div, mul_comm (H.k : ℝ) 2, ← div_div]
     gcongr
-    rw [hx]; nlinarith
+    rw [hx]; nlinarith only [e3]
   rw [hm]; linarith
 
 end Sat
@@ -2792,7 +2793,7 @@ theorem lemma_7_3 (hS : Slodkowski) (hSch : Near.Schottky) (hU : Uniformization)
     apply Real.log_le_log (by positivity)
     rw [div_le_iff₀ hδ0]
     rw [div_le_iff₀ (by linarith)] at hpδ
-    nlinarith
+    linarith only [hpδ]
   have hB2 : 2 ≤ B := by
     rw [hB]
     have h1 : 1 ≤ √L := Real.one_le_sqrt.2 hL1
@@ -2817,7 +2818,8 @@ theorem lemma_7_3 (hS : Slodkowski) (hSch : Near.Schottky) (hU : Uniformization)
     rw [← hB] at h1
     have h2 : C' * (L * ((C * L) ^ N * max K.a₁ K.C₅)) ≤ B ^ M := by
       refine le_of_eq_of_le ?_ h1; ring
-    refine ⟨(C * L) ^ N * max K.a₁ K.C₅, le_mul_of_one_le_left (by linarith) (one_le_pow₀ (by nlinarith)), h2, ?_⟩
+    refine ⟨(C * L) ^ N * max K.a₁ K.C₅, le_mul_of_one_le_left (by linarith) (one_le_pow₀ (by nlinarith only [hC,
+        hL1])), h2, ?_⟩
     exact H.scale_steps hC hC' (fun φ s₁ hs A₀ L' a1 a2 a3 a4 => (h72 H φ s₁ hs A₀ L' a1 a2 a3 a4).2) hL1 hLk hk₁ hst
       (h2.trans ((hpow M (by omega)).trans hk))
   have hfacts : ∀ A₀ : ℝ, max K.a₁ K.C₅ ≤ A₀ → C' * (L * A₀) ≤ B ^ M → 1 ≤ A₀ ∧ L * A₀ ≤ B ^ M ∧ A₀ ≤ B ^ M ∧ 32 * A₀ ≤ B ^ M ∧
