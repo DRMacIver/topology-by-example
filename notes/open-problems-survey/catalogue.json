@@ -49583,7 +49583,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 36 (Nadler), Problem 3.13, p. 340",
       "axioms_or_forcing_note": "ZFC (decomposable examples exist; indecomposable case open)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-08: reported resolved (yes: half-homogeneous indecomposable circle-like continua exist) by P. Pyrih and B. Vejnar, Topology Appl. 160 (2013) 56-58; not yet formalised here.",
+      "status_notes": "Resolved in ZFC. P. Pyrih and B. Vejnar, Topology Appl. 160 (2013), 56–58, DOI 10.1016/j.topol.2012.09.015. The formalisation constructs an indecomposable circle-like continuum with two homeomorphism orbits by collapsing selected fibres over the dyadic solenoid.",
       "rank": 1634,
       "id": "TBE-OP-1634"
     },

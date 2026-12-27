@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1634
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.nadlerHalfHomogeneousIndecomposableCircleLike
+side: proved
+points: 60
+notes: >-
+  Over the dyadic solenoid take an interval of terminal pseudo-arcs with the two endpoint levels collapsed at each seam. The result is an indecomposable circle-like continuum. The seam is one orbit and its complement is the other. Pyrih and Vejnar, Topology Appl. 160 (2013), 56–58, give the positive answer. This is a direct construction based on the bibliographic account and the discussion in arXiv:1412.8508, p. 3.
