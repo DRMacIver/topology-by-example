@@ -43,8 +43,9 @@ give the declarations and credit. The links below go to the arguments.
 * **5499, no.** A homogeneous contractible Polish space of dimension
   at most one [embeds in the line](../../lean/TopologyByExample/OpenProblems/Resolved/HomogeneousCurvesLine.lean).
   The nondegenerate case gives [the whole line](../../content/theorems/homogeneous-contractible-dimension-one-line-characterisation.md).
-  The conclusion excludes eight complete assignments in the Polish
-  study, including choices of signs beyond the four in the question.
+  This excludes ten complete assignments in the Polish study. Two
+  compact cases were already ruled out by the [orbit obstruction](../../content/theorems/nondegenerate-contractible-compact-metrizable-dim-one-not-open-orbits.md),
+  leaving eight additional exclusions.
 
 ### Continua
 

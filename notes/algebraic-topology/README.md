@@ -73,9 +73,11 @@ The CW study has gained 54 distinct assignments over the 320 in
 version 0.9.0. They include the
 [small cover](../../content/spaces/rationally-acyclic-small-cover/index.md) answering the
 [aspherical manifold question](../../content/problems/aspherical-rationally-acyclic-manifold.md).
-The [recognition theorem for the line](../../content/theorems/homogeneous-contractible-dimension-one-line-characterisation.md)
-removes eight assignments from the Polish candidates. The two studies
-illustrate the two ways the bounds improve.
+In the Polish study the [orbit obstruction for compact curves](../../content/theorems/nondegenerate-contractible-compact-metrizable-dim-one-not-open-orbits.md)
+first reduced the number of candidates from 2,327 to 2,325. The
+[recognition theorem for the line](../../content/theorems/homogeneous-contractible-dimension-one-line-characterisation.md)
+then excluded eight more. It also accounts for the two compact cases
+on its own. The two studies illustrate the two ways the bounds improve.
 
 The [initial questions](research.md) and [briefs](parcels/) are
 historical. Use the guides above for the current hypotheses, proofs,
