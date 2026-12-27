@@ -87,10 +87,11 @@ The theorems `fan_solves`, `cone_solves` and `tree_solves` treat the three order
 
 * `Frame`: the set `X`, configurations of its points, Borel tests on them, names for tests,
   and the preparation.
-* `Iteration`: guided iterations, quotients and projections.
+* `Interface`: guides, tasks and services, that is, most of the declarations named above.
+* `Iteration`: guided iterations, quotients and projections. `Iteration/Wide` has the
+  iteration which chooses between several orders at a coordinate.
 * `Localize`: short lists of values for new bounded sequences.
-* `Steps`: fans, positive cones and trees. `Steps/Wide` has the choice between them at a
-  coordinate and most of the declarations named above.
+* `Steps`: fans, positive cones and trees, and their transfer to larger preparations.
 * `Signs`: polynomials in signs, labels of names, and the preservation of splitting.
 * `Mixed`: the second iteration, which adds antichains to all trees at once and leaves
   `2 ^ ℵ₁` large.

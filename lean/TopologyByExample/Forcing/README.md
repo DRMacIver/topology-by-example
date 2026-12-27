@@ -51,10 +51,20 @@ uniform formula or a sentence. `elem_sep_mem`, `elem_witness` and `elem_unique_m
 submodels. The attributes `zf_formula` and `zf_term` register lemmas for them. `InternalForms/` has the forms inside a
 model of several principles and cardinal characteristics.
 
-### `Examples/`, `Bridge/`, `Constructible/` and the files `Layer*`
+### The basic theory
 
-The basic posets with their models, the passage from internal statements to statements about spaces, the constructible
-universe, and the ordinary theory of forcing over countable transitive models.
+- `Logic/`, `Model/`, `Satisfaction/`: formulas and provability, transitive models of ZFC, and satisfaction inside a model.
+- `Poset/`, `Names/`, `Forces/`, `Extension/`: posets and generic filters, names and their values, the forcing relation with
+  the truth lemma, and the extension as a model of ZFC.
+- `Cardinals/`, `Combinatorics/`, `Submodels/`, `Definability/`, `Internal/`: cardinal arithmetic, clubs, diamonds and
+  Souslin trees, elementary submodels and definable sets, all inside a model.
+- `Preservation/`, `Proper/`: chain conditions, closed forcing and proper forcing.
+- `Constructible/`, `LargeCardinals/`: the constructible universe, and models with supercompact cardinals.
+- `Cohen/`, `Collapse/`, `AddOmegaOne/`, `AddOmegaTwo/`, `PowerFunction/`, `HighSplitting/`, `Square/`, `Sacks/`, `Miller/`,
+  `Laver/`, `Mathias/`: the basic posets with their models.
+- `Bridge/`, `Sentences/`, `Certificates/`: statements inside a model as closed sentences, their meaning in the universe,
+  and the resulting consistency and independence theorems.
+- `Examples/`: longer constructions of single models, among them those for Martin's axiom and the proper forcing axiom.
 
 ## The thirteen properties of a universe
 
@@ -108,17 +118,22 @@ about a new order (`CaptureWide.Guides`), and which theorems then give the final
 
 - `Frame/`: the protected set of reals, configurations of its points, Borel tests on them, names for tests, and the
   preparation.
-- `Iteration/`: guided iterations, quotients and projections.
+- `Iteration/`: guided iterations, quotients and projections. `Iteration/Wide/` has the iteration which chooses
+  between several orders at a coordinate.
+- `Interface/`: what an order and a task have to satisfy (`Guides`, `Task`, `Service`), and the final theorems for
+  them.
 - `Localize/`: short lists of values for new bounded sequences.
-- `Steps/`: fans of filters, positive cones and trees. `Steps/Wide/` has the choice between them at a coordinate and
-  most of the main interface.
-- `Signs/`: polynomials in signs, labels of names, and the preservation of a small splitting family.
+- `Steps/`: fans of filters, positive cones and trees, and their transfer to larger preparations.
+- `Signs/`: polynomials in signs, labels of names, and the preservation of a small splitting family. `Small/` has the
+  estimates for one step and `Steps/` applies them to the three orders.
 - `Mixed/`: the second iteration, which adds antichains to all trees at once and leaves $2^{\aleph_1}$ large.
 - `Models/`: the resulting universes. [lean.md](../../../notes/forcing/eight-models/lean.md) lists the theorems and
   matches the written arguments with modules.
 
-The namespaces do not follow the directories. For example `CaptureWords` covers `Localize/Words` and `Iteration/Global`,
-and most of the interface is in `CaptureWide`.
+The namespaces do not follow the directories. For example `CaptureWords` covers `Localize/Words`, and `CaptureWide`
+covers `Interface` and `Iteration/Wide`. Two parts are also useful elsewhere: `FanOrder/` has the Laver trees whose
+successors above the stem are large in given ultrafilters, and `OneRandomReal/` shows that one random real adds a small
+splitting family and keeps an uncountable Q-set, Souslin trees and $\mathrm{cov}(\mathcal M)=\aleph_1<\mathfrak b$.
 
 ### The other directories
 
