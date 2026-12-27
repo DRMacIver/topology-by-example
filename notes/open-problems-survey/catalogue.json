@@ -33332,7 +33332,7 @@
         "R. Buzyakova"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 2.4(1), p. 475",
+      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 2.4(1), p. 473",
       "axioms_or_forcing_note": "ZFC existence question; Buzyakova constructed such a space under CH.",
       "status_notes": "Remains open in ZFC; note that with a regular G_delta-diagonal every feebly compact regular space is compact metrizable (McArthur).",
       "rank": 1060,
@@ -66926,8 +66926,8 @@
       ],
       "source_id": "qagt-v34n1-p1-clontz",
       "locator": "Questions 1.6 & 1.7 (tactical part), pp. 2-3",
-      "axioms_or_forcing_note": "ZFC. Gruenhage proved that a winning 1-tactic characterizes metacompactness for locally compact spaces; Clontz built a locally compact space with a winning full-information strategy but no winning k-tactic for any k.",
-      "status_notes": "Open as of 2026. Lean definitions GruenhageCompactPointKTacticWins / GruenhageCompactPointKMarkovWins corrected on 2026-12-09: required cumulative avoidance (∀ i ≤ n) and 1 ≤ k.",
+      "axioms_or_forcing_note": "ZFC. Gruenhage proved that a winning 1-tactic characterizes metacompactness for locally compact spaces. Clontz (Corollary 3.10) gave a locally compact space with a winning full-information strategy but no winning k-Markov strategy, hence no winning k-tactic, for any k.",
+      "status_notes": "Open as of 2026 for k ≥ 2. The case k = 1 is Gruenhage's theorem. A winning k-tactic is in particular a winning k-Markov strategy, so by the solution of TBE-OP-2704 a space as in the question is σ-metacompact and K has a winning 1-Markov strategy. What remains is whether the round number can be dispensed with, that is, whether X must be metacompact. A counterexample would be a σ-metacompact, non-metacompact locally compact Hausdorff space on which K has a winning k-tactic for some k ≥ 2. Lean definitions GruenhageCompactPointKTacticWins / GruenhageCompactPointKMarkovWins corrected on 2026-12-09: required cumulative avoidance (∀ i ≤ n) and 1 ≤ k.",
       "rank": 2249,
       "id": "TBE-OP-2249"
     },
@@ -67264,7 +67264,7 @@
         "R. Buzyakova"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 2.4(2), p. 475",
+      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 2.4(2), p. 473",
       "axioms_or_forcing_note": "ZFC question.",
       "status_notes": "Without countable paracompactness, Buzyakova gave a separable locally compact counterexample; the countably paracompact case remains open.",
       "rank": 2261,
@@ -79769,8 +79769,8 @@
       ],
       "source_id": "qagt-v34n1-p1-clontz",
       "locator": "Questions 1.6 & 1.7 (Markov part), pp. 2-3",
-      "axioms_or_forcing_note": "ZFC. Gruenhage proved that a winning 1-Markov strategy characterizes sigma-metacompactness for locally compact spaces.",
-      "status_notes": "Open as of 2026. Lean definitions GruenhageCompactPointKTacticWins / GruenhageCompactPointKMarkovWins corrected on 2026-12-09: required cumulative avoidance (∀ i ≤ n) and 1 ≤ k.",
+      "axioms_or_forcing_note": "Theorem of ZFC. Gruenhage's theorem is the case k = 1: a winning 1-Markov strategy characterizes σ-metacompactness for locally compact spaces.",
+      "status_notes": "Resolved affirmatively in ZFC. If X is locally compact Hausdorff and K has a winning k-Markov strategy in Gruenhage's compact-point game for some finite k, then X is σ-metacompact, so K has a winning 1-Markov strategy. The reduction from k moves of memory to one needs only a compact neighbourhood of each point. The σ-metacompactness conclusion is proved for Hausdorff spaces. Clontz's paper says only 'locally compact' and does not state a separation axiom. This settles the Markov parts of Questions 1.6 and 1.7 for Hausdorff spaces. The tactical parts are TBE-OP-2249 and remain open. Literature search (2026-12-27): no later answer to either part was found. Lean definitions GruenhageCompactPointKTacticWins / GruenhageCompactPointKMarkovWins corrected on 2026-12-09: required cumulative avoidance (∀ i ≤ n) and 1 ≤ k.",
       "rank": 2704,
       "id": "TBE-OP-2704"
     },
@@ -111939,7 +111939,7 @@
         "R. Buzyakova"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 2.4(2) (first-countable case), p. 475",
+      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 2.4(2) (first-countable case), p. 473",
       "axioms_or_forcing_note": "ZFC question.",
       "status_notes": "Open special case of Buzyakova's Question 2.4(2).",
       "rank": 3850,
@@ -111968,7 +111968,7 @@
         "R. Buzyakova"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 2.4(2) (locally compact case), p. 475",
+      "locator": "Gruenhage, Generalized Metrizable Spaces, Question 2.4(2) (locally compact case), p. 473",
       "axioms_or_forcing_note": "ZFC question.",
       "status_notes": "Open special case of Buzyakova's Question 2.4(2).",
       "rank": 3851,

@@ -7,6 +7,7 @@ lean: TopologyByExample.CompactPoint.tactical_iff_sparse
 references:
   - source: qagt-v34n1-p1-clontz
     locator: 'Game 1.1, p. 1 and Definition 1.3, p. 2'
+    note: 'For the game and the definition of a tactic. The reformulation as a compact-valued map is proved here directly.'
 ---
 ## Statement
 

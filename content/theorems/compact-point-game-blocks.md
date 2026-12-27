@@ -16,8 +16,8 @@ starts with K playing a compact set $K_n$. Then P chooses
 $$
 p_n\in X\setminus\bigcup_{j\le n}K_j.
 $$
-K wins if each point of $X$ has a neighbourhood visited at only
-finitely many indices. A **$k$-Markov strategy** for K can use
+K wins if P has no legal choice at some round, or if each point
+of $X$ has a neighbourhood containing $p_n$ for only finitely many $n$. A **$k$-Markov strategy** for K can use
 $n$ and the list of the last $k$ points, or the whole list so
 far if $n<k$. A **$k$-tactic** uses just that list.
 

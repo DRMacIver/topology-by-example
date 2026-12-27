@@ -7,7 +7,7 @@ lean: TopologyByExample.CompactPoint.markov_iff
 references:
   - source: qagt-v34n1-p1-clontz
     locator: 'Theorem 1.5 and Questions 1.6–1.7, pp. 2–3'
-    note: 'The theorem records Gruenhage''s one-move characterization. The finite-memory direction answers the Markov part of the questions.'
+    note: 'The theorem records Gruenhage''s one-move characterization. The finite-memory direction answers the Markov part of the questions for Hausdorff spaces.'
 ---
 ## Statement
 

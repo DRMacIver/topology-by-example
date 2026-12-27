@@ -32,7 +32,8 @@ along ladders gives such a system.
 These spaces have a [$G_\delta$-diagonal](../../families/ordinal-patches/results/diagonal.md)
 and [countable extent](../../families/ordinal-patches/results/extent.md).
 They cannot come from [one closed carrier](../../families/ordinal-patches/results/no-carrier.md).
-Like every proper refinement in the family they are
-[not pseudocompact](../../families/ordinal-patches/results/pseudocompactness.md),
-since a countably compact space with a $G_\delta$-diagonal
-[would be compact](../../theorems/countably-compact-gdelta-diagonal-implies-compact.md).
+A countably compact space with a $G_\delta$-diagonal
+[is compact](../../theorems/countably-compact-gdelta-diagonal-implies-compact.md),
+while these spaces are [not compact](../../families/ordinal-patches/values/not-compact.md).
+Hence their topology is strictly finer than the order topology, and they are
+[not pseudocompact](../../families/ordinal-patches/results/pseudocompactness.md).

@@ -1,5 +1,5 @@
 ---
-name: 'Compact ordinal patches with countable extent and a $G_\delta$-diagonal'
+name: 'Diamond gives compact ordinal patches with countable extent and a $G_\delta$-diagonal'
 kind: general
 concerns:
   properties: [countable-extent, gdelta-diagonal]
@@ -8,8 +8,8 @@ status: lean
 lean: TopologyByExample.OrdinalPatches.exists_of_diamond
 references:
   - source: hart-van-mill-simon-2014-recent-progress-iii
-    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.3(2) and Question 2.4(1), author copy p. 5'
-    note: 'Motivation for the diagonal and extent requirements. The theorem cited there gives a pseudocompact example under CH. The patch construction here uses diamond and precedes the addition of isolated points.'
+    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.3 and Question 2.4(1), p. 473'
+    note: 'Motivation for the diagonal and extent requirements. Theorem 2.3(1) gives such a space without patches, and 2.3(2) a pseudocompact one under CH. The construction here uses diamond.'
 ---
 ## Statement
 

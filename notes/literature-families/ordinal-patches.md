@@ -1,8 +1,9 @@
 # Compact ordinal patches
 
 Gruenhage's Generalized metrizable spaces in Recent Progress in
-General Topology III, Theorem 2.3(2) and Question 2.4(1) on page 5
-of the author version, motivates the construction. The results about
+General Topology III, Theorem 2.3 and Question 2.4(1) on page 473,
+motivates the construction. Theorem 2.3(1) already gives countable extent
+with a Gδ diagonal in a locally compact, locally countable space. The results about
 compact patches use the order structure of the countable ordinals.
 The diamond example is an independent construction. The published
 motivation discusses a pseudocompact example under CH.

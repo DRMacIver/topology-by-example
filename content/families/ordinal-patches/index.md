@@ -43,8 +43,8 @@ lean:
   module: TopologyByExample.Spaces.OrdinalPatchCriteria
 references:
   - source: hart-van-mill-simon-2014-recent-progress-iii
-    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.3(2) and Question 2.4(1), author copy p. 5'
-    note: 'Motivation for combining countable extent and a Gδ diagonal. The patches and their construction under diamond are an independent approach.'
+    locator: 'Gruenhage, Generalized metrizable spaces, Theorem 2.3 and Question 2.4(1), p. 473'
+    note: 'Theorem 2.3(1) gives a locally compact, locally countable space with countable extent and a $G_\delta$-diagonal, and 2.3(2) a pseudocompact one under CH. They motivate the two tests; the patches and their construction under diamond are a different approach.'
 forms:
   subject: a space of compact ordinal patches
 ---
