@@ -764,20 +764,20 @@ theorem oca_restrict_omega {x L : ZFSet.{u}}
 
 /-- Todorčević's bad slice predicate: `x ∈ cl(π_k[W']) \ { x' | ∃ u ∈ W', (u k, x') ∈ K₀ }`,
 where `W' = { u ∈ W | IsFunc n X u ∧ (∀ i ∈ n, V i ⊆ u i) ∧ ∀ j ∈ k, (u j, z j) ∈ K₀ }`. -/
-def oca_inW' (X B W n k z V u : ZFSet.{u}) : Prop :=
+def ocaInW' (X B W n k z V u : ZFSet.{u}) : Prop :=
   u ∈ W ∧ ZFSet.IsFunc n X u ∧ (∀ i ∈ n, apply V i ⊆ apply u i) ∧
     ∀ j ∈ k, OCAOpenPair B (apply u j) (apply z j)
 
 /-- All finite parts of `x` are contained in reals `u k` of good sequences `u ∈ W`, but no such real
 forms an open pair with `x`. -/
-def oca_badSlicePred (X B W n k z V x : ZFSet.{u}) : Prop :=
-  (∀ s ∈ finSeqs ZFSet.omega.{u}, s ⊆ x → ∃ u ∈ W, oca_inW' X B W n k z V u ∧ s ⊆ apply u k) ∧
-    ¬ ∃ u ∈ W, oca_inW' X B W n k z V u ∧ OCAOpenPair B (apply u k) x
+def ocaBadSlicePred (X B W n k z V x : ZFSet.{u}) : Prop :=
+  (∀ s ∈ finSeqs ZFSet.omega.{u}, s ⊆ x → ∃ u ∈ W, ocaInW' X B W n k z V u ∧ s ⊆ apply u k) ∧
+    ¬ ∃ u ∈ W, ocaInW' X B W n k z V u ∧ OCAOpenPair B (apply u k) x
 
 /-- Every Todorčević bad slice `F ⊆ X` (`F ∈ M`) is `K₁`-homogeneous (hence `σ`-`K₁`-homogeneous).
 -/
 private theorem oca_badSlice_sigmaK1 {X B W n k z V F : ZFSet.{u}}
-    (hFM : F ∈ M) (hSub : ∀ x ∈ F, oca_badSlicePred X B W n k z V x) :
+    (hFM : F ∈ M) (hSub : ∀ x ∈ F, ocaBadSlicePred X B W n k z V x) :
     OCASigmaK1HomIn M F B := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hPFM : TransitiveModel.powersetIn M F ∈ M := TransitiveModel.powersetIn_mem hFM
@@ -866,9 +866,9 @@ theorem oca_ch_enum_cntFinSeqs {X : ZFSet.{u}} (hCH : CHIn M) (hXM : X ∈ M)
   exact ⟨δ, hδ, apply_eq_of_mem (isFunction_of_isFunc heWFunc)
     (ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hδ, hWIn⟩, δ, hδ, W, hWIn, rfl, Or.inl hWδ⟩)⟩
 
-/-- `PureDelta0` formula equivalent to `oca_inW' X B W n k z V u` when `u ∈ W`, `n ∈ ω`, `k ∈ n`,
+/-- `PureDelta0` formula equivalent to `ocaInW' X B W n k z V u` when `u ∈ W`, `n ∈ ω`, `k ∈ n`,
 `IsFunc n (finSeqs ω) V`, and `IsFunc k X z`. -/
-def oca_inW'Raw (X B n k z V u : ZFSet.{u}) : Prop :=
+def ocaInW'Raw (X B n k z V u : ZFSet.{u}) : Prop :=
   (∀ p ∈ u, ∃ i ∈ n, ∃ y ∈ X, p = ZFSet.pair i y) ∧
   (∀ i ∈ n, ∃ y ∈ X, ZFSet.pair i y ∈ u ∧ ∀ y' ∈ X, ZFSet.pair i y' ∈ u → y' = y) ∧
   (∀ i ∈ n, ∀ s ∈ ran V, ZFSet.pair i s ∈ V → ∀ y ∈ ran u, ZFSet.pair i y ∈ u → s ⊆ y) ∧
@@ -903,7 +903,7 @@ theorem oca_inW'Raw_pureDelta0 (uI nI kI zI VI XI fsI BI : ℕ) :
 theorem oca_inW'Raw_iff {X B W n k z V u : ZFSet.{u}}
     (huW : u ∈ W) (hn : n ∈ ZFSet.omega.{u}) (hk : k ∈ n)
     (hVF : ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V) (hzF : ZFSet.IsFunc k X z) :
-    oca_inW'Raw X B n k z V u ↔ oca_inW' X B W n k z V u := by
+    ocaInW'Raw X B n k z V u ↔ ocaInW' X B W n k z V u := by
   have hkSub : k ⊆ n := fun _ hj => (isOrdinal_omega.mem hn).isTransitive _ hk hj
   have hFuncIff : ((∀ p ∈ u, ∃ i ∈ n, ∃ y ∈ X, p = ZFSet.pair i y) ∧
       (∀ i ∈ n, ∃ y ∈ X, ZFSet.pair i y ∈ u ∧ ∀ y' ∈ X, ZFSet.pair i y' ∈ u → y' = y)) ↔
@@ -942,7 +942,7 @@ theorem oca_inW'Raw_iff {X B W n k z V u : ZFSet.{u}}
         ← apply_eq_of_mem (isFunction_of_isFunc hzF) hjw]
       exact h4 j hj
 
-/-- `PureDelta0` formula equivalent to `oca_badSlicePred X B W n k z V x`. -/
+/-- `PureDelta0` formula equivalent to `ocaBadSlicePred X B W n k z V x`. -/
 private theorem oca_badSlice_pureDelta0 (xI WI nI kI zI VI XI fsI BI : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       (∀ s ∈ ρ fsI, s ⊆ ρ xI → ∃ u ∈ ρ WI,
@@ -982,12 +982,12 @@ private theorem oca_badSlice_pureDelta0 (xI WI nI kI zI VI XI fsI BI : ℕ) :
 private theorem oca_badSliceRaw_iff {X B W n k z V x : ZFSet.{u}}
     (hn : n ∈ ZFSet.omega.{u}) (hk : k ∈ n)
     (hVF : ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V) (hzF : ZFSet.IsFunc k X z) :
-    ((∀ s ∈ finSeqs ZFSet.omega.{u}, s ⊆ x → ∃ u ∈ W, oca_inW'Raw X B n k z V u ∧
+    ((∀ s ∈ finSeqs ZFSet.omega.{u}, s ⊆ x → ∃ u ∈ W, ocaInW'Raw X B n k z V u ∧
         ∃ y ∈ ran u, ZFSet.pair k y ∈ u ∧ s ⊆ y) ∧
-     ¬ ∃ u ∈ W, oca_inW'Raw X B n k z V u ∧
+     ¬ ∃ u ∈ W, ocaInW'Raw X B n k z V u ∧
         ∃ y ∈ ran u, ZFSet.pair k y ∈ u ∧ OCAOpenPair B y x) ↔
-    oca_badSlicePred X B W n k z V x := by
-  have hAtK : ∀ u, oca_inW' X B W n k z V u → ∀ P : ZFSet.{u} → Prop,
+    ocaBadSlicePred X B W n k z V x := by
+  have hAtK : ∀ u, ocaInW' X B W n k z V u → ∀ P : ZFSet.{u} → Prop,
       (∃ y ∈ ran u, ZFSet.pair k y ∈ u ∧ P y) ↔ P (apply u k) := by
     intro u ⟨_, huF, _, _⟩ P
     constructor
@@ -1021,7 +1021,7 @@ private theorem oca_stage_avoid_phi_mem {X B eW α r : ZFSet.{u}}
       ∃ V ∈ finSeqs (finSeqs ZFSet.omega.{u}),
         q = ZFSet.pair (ZFSet.pair (ZFSet.pair (ZFSet.pair δ n) k) z) V ∧
         ZFSet.IsFunc k (ran r) z ∧ ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V ∧
-        ∀ x, x ∈ F ↔ x ∈ X ∧ oca_badSlicePred X B (apply eW δ) n k z V x
+        ∀ x, x ∈ F ↔ x ∈ X ∧ ocaBadSlicePred X B (apply eW δ) n k z V x
     PDom ∈ M ∧ IsCountableIn M PDom ∧
     ZFSet.sep (fun pr => ∃ q ∈ PDom, ∃ F ∈ PXM, pr = ZFSet.pair q F ∧ IsSlicePair q F)
       (ZFSet.prod PDom PXM) ∈ M := by
@@ -1185,7 +1185,7 @@ private theorem oca_stage_avoid_nonempty {X B eW α r : ZFSet.{u}}
       ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
         ∀ z ∈ finSeqs (ran r), ZFSet.IsFunc k (ran r) z →
         ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
-          ¬ oca_badSlicePred X B (apply eW δ) n k z V x := by
+          ¬ ocaBadSlicePred X B (apply eW δ) n k z V x := by
   have hT := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
   have hFS := finSeqs_mem_of_mem (M := M) hW
@@ -1213,7 +1213,7 @@ private theorem oca_stage_avoid_nonempty {X B eW α r : ZFSet.{u}}
     ∃ V ∈ finSeqs (finSeqs ZFSet.omega.{u}),
       q = ZFSet.pair (ZFSet.pair (ZFSet.pair (ZFSet.pair δ n) k) z) V ∧
       ZFSet.IsFunc k (ran r) z ∧ ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V ∧
-      ∀ x, x ∈ F ↔ x ∈ X ∧ oca_badSlicePred X B (apply eW δ) n k z V x
+      ∀ x, x ∈ F ↔ x ∈ X ∧ ocaBadSlicePred X B (apply eW δ) n k z V x
   let φ := ZFSet.sep (fun pr => ∃ q ∈ PDom, ∃ F ∈ PXM, pr = ZFSet.pair q F ∧ IsSlicePair q F)
     (ZFSet.prod PDom PXM)
   obtain ⟨hPDomM, hPDomCnt, hφM⟩ :=
@@ -1228,7 +1228,7 @@ private theorem oca_stage_avoid_nonempty {X B eW α r : ZFSet.{u}}
     have hzFX : ZFSet.IsFunc k X z :=
       ⟨fun p hp => let ⟨i, hi, y, hy, hE⟩ := ZFSet.mem_prod.mp (hzF.1 hp)
         hE ▸ ZFSet.pair_mem_prod.mpr ⟨hi, hRSub hy⟩, hzF.2⟩
-    let F := ZFSet.sep (oca_badSlicePred X B (apply eW δ) n k z V) X
+    let F := ZFSet.sep (ocaBadSlicePred X B (apply eW δ) n k z V) X
     have hFM : F ∈ M := by
       have hD1 := (oca_badSlice_pureDelta0 0 1 2 3 4 5 6 7 8).toDefinable1 (M := M)
         [apply eW δ, n, k, z, V, X, finSeqs ZFSet.omega.{u}, B] (fun w hw => by
@@ -1311,9 +1311,9 @@ private def oca_ySeq_good (X B eW α r x : ZFSet.{u}) : Prop :=
       ((∀ p ∈ V, ∃ i ∈ n, ∃ s ∈ finSeqs ZFSet.omega.{u}, p = ZFSet.pair i s) ∧
        ∀ i ∈ n, ∃ s ∈ finSeqs ZFSet.omega.{u}, ZFSet.pair i s ∈ V ∧
          ∀ s' ∈ finSeqs ZFSet.omega.{u}, ZFSet.pair i s' ∈ V → s' = s) →
-      ¬ ((∀ s ∈ finSeqs ZFSet.omega.{u}, s ⊆ x → ∃ u ∈ W, oca_inW'Raw X B n k z V u ∧
+      ¬ ((∀ s ∈ finSeqs ZFSet.omega.{u}, s ⊆ x → ∃ u ∈ W, ocaInW'Raw X B n k z V u ∧
             ∃ v ∈ ran u, ZFSet.pair k v ∈ u ∧ s ⊆ v) ∧
-         ¬ ∃ u ∈ W, oca_inW'Raw X B n k z V u ∧
+         ¬ ∃ u ∈ W, ocaInW'Raw X B n k z V u ∧
             ∃ v ∈ ran u, ZFSet.pair k v ∈ u ∧ OCAOpenPair B v x)
 
 /-- Auxiliary minimal-index choice predicate for `oca_build_y_seq`. -/
@@ -1423,7 +1423,7 @@ private theorem oca_build_y_step_def {X B eW idx : ZFSet.{u}}
       fun h => Or.inr ⟨h, hEx⟩⟩
 
 /-- Pure-`CH` transfinite construction of `y : ω₁^M → X` avoiding every earlier value and every
-Todorčević bad slice `oca_badSlicePred` from earlier countable sets `eW δ` (`δ < α`). -/
+Todorčević bad slice `ocaBadSlicePred` from earlier countable sets `eW δ` (`δ < α`). -/
 theorem oca_build_y_seq {X B eW : ZFSet.{u}}
     (hXM : X ∈ M) (hBM : B ∈ M) (hXInj : HasInjectionIn M X (aleph1In M))
     (heWM : eW ∈ M) (heWFunc : ZFSet.IsFunc (aleph1In M) (cntSubsetsIn M (finSeqs X)) eW)
@@ -1432,7 +1432,7 @@ theorem oca_build_y_seq {X B eW : ZFSet.{u}}
       ∀ α ∈ aleph1In M, ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
         ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
         ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
-          ¬ oca_badSlicePred X B (apply eW δ) n k z V (apply y α) := by
+          ¬ ocaBadSlicePred X B (apply eW δ) n k z V (apply y α) := by
   have hT := TransitiveModel.trans (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   obtain ⟨idx, hIdxM, hIdxInj⟩ := hXInj
@@ -3101,7 +3101,7 @@ private theorem oca_finPoset_ccc_ind {X B eW y R W₀ Fη eη uη δ : ZFSet.{u}
     (hyAvoid : ∀ α ∈ aleph1In M, ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
       ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
       ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
-        ¬ oca_badSlicePred X B (apply eW δ) n k z V (apply y α)) :
+        ¬ ocaBadSlicePred X B (apply eW δ) n k z V (apply y α)) :
     ∀ k ≤ m, ∀ V ∈ TransitiveModel.funsIn M (zfNat m) (finSeqs ZFSet.omega.{u}),
       (∀ i ∈ zfNat.{u} m, apply V i ⊆ apply uη i) →
       ∃ w ∈ W₀, (∀ i ∈ zfNat.{u} m, apply V i ⊆ apply w i) ∧
@@ -3161,13 +3161,13 @@ private theorem oca_finPoset_ccc_ind {X B eW y R W₀ Fη eη uη δ : ZFSet.{u}
       have huηF := ((TransitiveModel.mem_funsIn hnM hXM).mp huηIn).2
       exact apply_eq_of_mem (isFunction_of_isFunc hzF) (pair_mem_restrict.mpr
         ⟨pair_apply_mem (isFunction_of_isFunc huηF) ((dom_eq_of_isFunc huηF).symm ▸ hjm), hj⟩)
-    have hNotBad : ¬ oca_badSlicePred X B W₀ (zfNat m) (zfNat k) z V (apply uη (zfNat k)) := by
+    have hNotBad : ¬ ocaBadSlicePred X B W₀ (zfNat m) (zfNat k) z V (apply uη (zfNat k)) := by
       rw [huηEq _ hkmIn, ← hδEq]
       exact hyAvoid α hα1 δ hδα (zfNat m) (zfNat_mem_omega m) (zfNat k) hkmIn z
         (mem_finSeqs.mpr ⟨zfNat k, zfNat_mem_omega k, hzF⟩) hzF V
         (mem_finSeqs.mpr ⟨zfNat m, zfNat_mem_omega m, hVF⟩) hVF
     have hFirst : ∀ s ∈ finSeqs ZFSet.omega.{u}, s ⊆ apply uη (zfNat k) →
-        ∃ w ∈ W₀, oca_inW' X B W₀ (zfNat m) (zfNat k) z V w ∧ s ⊆ apply w (zfNat k) := by
+        ∃ w ∈ W₀, ocaInW' X B W₀ (zfNat m) (zfNat k) z V w ∧ s ⊆ apply w (zfNat k) := by
       intro s hs hsu
       have hukX : apply uη (zfNat k) ∈ X := by
         have huηF := ((TransitiveModel.mem_funsIn hnM hXM).mp huηIn).2
@@ -3245,7 +3245,7 @@ private theorem oca_finPoset_ccc_ind {X B eW y R W₀ Fη eη uη δ : ZFSet.{u}
       · rw [hzApp j hj]; exact hwEdges j hj
       · have h1 := hwSubV' (zfNat k) hkmIn; rw [hV'App _ hkmIn, ite_eq_left rfl] at h1
         exact fun _ hx => h1 (hsSubStar hx)
-    have hSecond : ∃ w ∈ W₀, oca_inW' X B W₀ (zfNat m) (zfNat k) z V w ∧
+    have hSecond : ∃ w ∈ W₀, ocaInW' X B W₀ (zfNat m) (zfNat k) z V w ∧
         OCAOpenPair B (apply w (zfNat k)) (apply uη (zfNat k)) := by
       by_contra hNo; exact hNotBad ⟨hFirst, hNo⟩
     obtain ⟨w, hwW₀, ⟨_, _, hwSubV, hwEdges⟩, hEdgeK⟩ := hSecond
@@ -3264,7 +3264,7 @@ private theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}}
     (hyAvoid : ∀ α ∈ aleph1In M, ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
       ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
       ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
-        ¬ oca_badSlicePred X B (apply eW δ) n k z V (apply y α))
+        ¬ ocaBadSlicePred X B (apply eW δ) n k z V (apply y α))
     (hASub : A ⊆ nsvFinSubsetsIn M (aleph1In M))
     (hAClique : ∀ F ∈ A, ∀ a ∈ F, ∀ b ∈ F, a ≠ b → OCAOpenPair B (apply y a) (apply y b))
     (hAUnc : ¬ IsCountableIn M A) :
@@ -3443,7 +3443,7 @@ theorem oca_ch_Qbase_poset {X B eW y : ZFSet.{u}}
     (hyAvoid : ∀ α ∈ aleph1In M, ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
       ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
       ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
-        ¬ oca_badSlicePred X B (apply eW δ) n k z V (apply y α)) :
+        ¬ ocaBadSlicePred X B (apply eW δ) n k z V (apply y α)) :
     let Qbase := ZFSet.sep (fun F => ∀ a ∈ F, ∀ b ∈ F, a ≠ b →
       OCAOpenPair B (apply y a) (apply y b)) (nsvFinSubsetsIn M (aleph1In M))
     let leQ := ZFSet.sep (fun p => ∃ q ∈ Qbase, ∃ r ∈ Qbase, p = ZFSet.pair q r ∧ r ⊆ q)
@@ -4831,7 +4831,7 @@ theorem oca_fsIter_book_data {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : GCH
           δ, hδ2, β, hβ2, zfNat 1, h12', hDecPr, hβIp⟩)⟩
 
 /-- Predense membership `p ⊩ check k ∈ nameOf τ` for a general nice name `τ : D → cntSubsets P₂`. -/
-def oca_fsNiceMem (Pα leα τ p k : ZFSet.{u}) : Prop :=
+def ocaFsNiceMem (Pα leα τ p k : ZFSet.{u}) : Prop :=
   ∀ q ∈ Pα, ZFSet.pair q p ∈ leα →
     ∃ r ∈ Pα, ZFSet.pair r q ∈ leα ∧ ∃ t ∈ apply τ k, t ∈ Pα ∧ ZFSet.pair r t ∈ leα
 
@@ -4852,14 +4852,14 @@ def OCAGoodPair (M : Set ZFSet.{u}) [TransitiveModel M]
       (∀ q ∈ fsDomain M α, ZFSet.pair q p ∈ leα →
         ∃ r ∈ fsDomain M α, ZFSet.pair r q ∈ leα ∧
           ∃ n ∈ ZFSet.omega.{u}, ∃ m₁ ∈ ZFSet.omega.{u}, ∃ m₂ ∈ ZFSet.omega.{u}, m₁ ≠ m₂ ∧
-            oca_fsNiceMem (fsDomain M α) leα τX r (ZFSet.pair a (ZFSet.pair n m₁)) ∧
-            oca_fsNiceMem (fsDomain M α) leα τX r (ZFSet.pair b (ZFSet.pair n m₂))) ∧
+            ocaFsNiceMem (fsDomain M α) leα τX r (ZFSet.pair a (ZFSet.pair n m₁)) ∧
+            ocaFsNiceMem (fsDomain M α) leα τX r (ZFSet.pair b (ZFSet.pair n m₂))) ∧
       (∀ q ∈ fsDomain M α, ZFSet.pair q p ∈ leα →
         ∃ r ∈ fsDomain M α, ZFSet.pair r q ∈ leα ∧
           ∃ s ∈ finSeqs ZFSet.omega.{u}, ∃ t ∈ finSeqs ZFSet.omega.{u},
-            oca_fsNiceMem (fsDomain M α) leα τB r (ZFSet.pair s t) ∧
-            (∀ pr ∈ s, oca_fsNiceMem (fsDomain M α) leα τX r (ZFSet.pair a pr)) ∧
-            (∀ pr ∈ t, oca_fsNiceMem (fsDomain M α) leα τX r (ZFSet.pair b pr)))) ∧
+            ocaFsNiceMem (fsDomain M α) leα τB r (ZFSet.pair s t) ∧
+            (∀ pr ∈ s, ocaFsNiceMem (fsDomain M α) leα τX r (ZFSet.pair a pr)) ∧
+            (∀ pr ∈ t, ocaFsNiceMem (fsDomain M α) leα τX r (ZFSet.pair b pr)))) ∧
   (∀ ξ ∈ aleph1In M, ∀ η ∈ aleph1In M, ∀ p ∈ fsDomain M α, ZFSet.pair p p₁ ∈ leα →
     FSNameMem (fsDomain M α) leα F p ξ η → FSInA (fsDomain M α) leα gU p η →
     FSInA (fsDomain M α) leα gU p ξ ∧ apply eFin η ⊆ apply eFin ξ) ∧
@@ -4868,8 +4868,8 @@ def OCAGoodPair (M : Set ZFSet.{u}) [TransitiveModel M]
       ∃ ξ ∈ aleph1In M, FSInA (fsDomain M α) leα gU r ξ ∧
         FSNameMem (fsDomain M α) leα F r ξ η ∧ ∃ δ ∈ apply eFin ξ, γ ∈ δ)
 
-/-- Raw `PureDelta0` form of `FSNameMem` / `oca_fsNiceMem` with pair key `(ρ aI, ρ bI)`. -/
-def oca_fsNameMemRaw (α le F p a b P₂ : ZFSet.{u}) : Prop :=
+/-- Raw `PureDelta0` form of `FSNameMem` / `ocaFsNiceMem` with pair key `(ρ aI, ρ bI)`. -/
+def ocaFsNameMemRaw (α le F p a b P₂ : ZFSet.{u}) : Prop :=
   ∀ q ∈ P₂, dom q ⊆ α → ZFSet.pair q p ∈ le →
     ∃ r ∈ P₂, dom r ⊆ α ∧ ZFSet.pair r q ∈ le ∧
       ∃ S ∈ ran F, ZFSet.pair (ZFSet.pair a b) S ∈ F ∧
@@ -4877,12 +4877,12 @@ def oca_fsNameMemRaw (α le F p a b P₂ : ZFSet.{u}) : Prop :=
 
 private theorem oca_pd_fsNameMemRaw (αI leI FI pI aI bI P2I : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      oca_fsNameMemRaw (ρ αI) (ρ leI) (ρ FI) (ρ pI) (ρ aI) (ρ bI) (ρ P2I)) :=
+      ocaFsNameMemRaw (ρ αI) (ρ leI) (ρ FI) (ρ pI) (ρ aI) (ρ bI) (ρ P2I)) :=
   pureDelta0_fsNameMem.reindex (fun
     | 0 => αI | 1 => leI | 2 => FI | 3 => pI | 4 => aI | 5 => bI | _ => P2I)
 
 /-- Raw `PureDelta0` form of `FSInA` with single key `ρ ξI`. -/
-def oca_fsInARaw (α le g p ξ P₂ : ZFSet.{u}) : Prop :=
+def ocaFsInARaw (α le g p ξ P₂ : ZFSet.{u}) : Prop :=
   ∀ q ∈ P₂, dom q ⊆ α → ZFSet.pair q p ∈ le →
     ∃ r ∈ P₂, dom r ⊆ α ∧ ZFSet.pair r q ∈ le ∧
       ∃ S ∈ ran g, ZFSet.pair ξ S ∈ g ∧
@@ -4890,11 +4890,11 @@ def oca_fsInARaw (α le g p ξ P₂ : ZFSet.{u}) : Prop :=
 
 private theorem oca_pd_fsInARaw (αI leI gI pI ξI P2I : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      oca_fsInARaw (ρ αI) (ρ leI) (ρ gI) (ρ pI) (ρ ξI) (ρ P2I)) :=
+      ocaFsInARaw (ρ αI) (ρ leI) (ρ gI) (ρ pI) (ρ ξI) (ρ P2I)) :=
   pureDelta0_fsInA.reindex (fun | 0 => αI | 1 => leI | 2 => gI | 3 => pI | 4 => ξI | _ => P2I)
 
-/-- Raw `PureDelta0` form of `oca_fsNiceMem` with nested pair key `(ρ aI, (ρ nI, ρ mI))`. -/
-def oca_fsNiceMem3Raw (α le τ p a n m P₂ : ZFSet.{u}) : Prop :=
+/-- Raw `PureDelta0` form of `ocaFsNiceMem` with nested pair key `(ρ aI, (ρ nI, ρ mI))`. -/
+def ocaFsNiceMem3Raw (α le τ p a n m P₂ : ZFSet.{u}) : Prop :=
   ∀ q ∈ P₂, dom q ⊆ α → ZFSet.pair q p ∈ le →
     ∃ r ∈ P₂, dom r ⊆ α ∧ ZFSet.pair r q ∈ le ∧
       ∃ S ∈ ran τ, ZFSet.pair (ZFSet.pair a (ZFSet.pair n m)) S ∈ τ ∧
@@ -4927,7 +4927,7 @@ private theorem oca_pd_ball_sUnion (k : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} 
 
 private theorem oca_pd_fsNiceMem3Raw (αI leI τI pI aI nI mI P2I : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      oca_fsNiceMem3Raw (ρ αI) (ρ leI) (ρ τI) (ρ pI) (ρ aI) (ρ nI) (ρ mI) (ρ P2I)) := by
+      ocaFsNiceMem3Raw (ρ αI) (ρ leI) (ρ τI) (ρ pI) (ρ aI) (ρ nI) (ρ mI) (ρ P2I)) := by
   have hDomSub (i j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ i) ⊆ ρ j) :=
     PureDelta0.ball_dom i (PureDelta0.mem 0 (j + 1))
   have hKey3 (a n m v f : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -4952,25 +4952,25 @@ private theorem oca_pd_fsNiceMem3Raw (αI leI τI pI aI nI mI P2I : ℕ) :
           (PureDelta0.pair_mem 2 0 (leI + 4))))))))))))
 
 /-- Raw `PureDelta0` form of `FSStageGood M α leα F`. -/
-def oca_fsStageGoodRaw (α leα F ω₁ P₂ cntFuns emp : ZFSet.{u}) : Prop :=
-  ((∀ ξ ∈ ω₁, oca_fsNameMemRaw α leα F emp ξ ξ P₂) ∧
-   (∀ ξ ∈ ω₁, oca_fsNameMemRaw α leα F emp ξ emp P₂) ∧
+def ocaFsStageGoodRaw (α leα F ω₁ P₂ cntFuns emp : ZFSet.{u}) : Prop :=
+  ((∀ ξ ∈ ω₁, ocaFsNameMemRaw α leα F emp ξ ξ P₂) ∧
+   (∀ ξ ∈ ω₁, ocaFsNameMemRaw α leα F emp ξ emp P₂) ∧
    (∀ p ∈ P₂, dom p ⊆ α → ∀ ξ ∈ ω₁, ∀ η ∈ ω₁, ∀ ζ ∈ ω₁,
-     oca_fsNameMemRaw α leα F p ξ η P₂ → oca_fsNameMemRaw α leα F p η ζ P₂ →
-     oca_fsNameMemRaw α leα F p ξ ζ P₂)) ∧
+     ocaFsNameMemRaw α leα F p ξ η P₂ → ocaFsNameMemRaw α leα F p η ζ P₂ →
+     ocaFsNameMemRaw α leα F p ξ ζ P₂)) ∧
   (∀ g ∈ cntFuns, ∀ p ∈ P₂, dom p ⊆ α →
     ¬ ((∀ γ ∈ ω₁, ∀ q ∈ P₂, dom q ⊆ α → ZFSet.pair q p ∈ leα →
           ∃ r ∈ P₂, dom r ⊆ α ∧ ZFSet.pair r q ∈ leα ∧
-            ∃ ξ ∈ ω₁, γ ∈ ξ ∧ oca_fsInARaw α leα g r ξ P₂) ∧
+            ∃ ξ ∈ ω₁, γ ∈ ξ ∧ ocaFsInARaw α leα g r ξ P₂) ∧
        (∀ ξ ∈ ω₁, ∀ η ∈ ω₁, ξ ≠ η →
           ∀ q ∈ P₂, dom q ⊆ α → ZFSet.pair q p ∈ leα →
-            oca_fsInARaw α leα g q ξ P₂ → oca_fsInARaw α leα g q η P₂ →
+            ocaFsInARaw α leα g q ξ P₂ → ocaFsInARaw α leα g q η P₂ →
             ∀ r ∈ P₂, dom r ⊆ α → ZFSet.pair r q ∈ leα → ∀ ζ ∈ ω₁,
-              ¬ (oca_fsNameMemRaw α leα F r ζ ξ P₂ ∧ oca_fsNameMemRaw α leα F r ζ η P₂))))
+              ¬ (ocaFsNameMemRaw α leα F r ζ ξ P₂ ∧ ocaFsNameMemRaw α leα F r ζ η P₂))))
 
 private theorem oca_pd_fsStageGoodRaw (αI leI FI w1I P2I cntI empI : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      oca_fsStageGoodRaw (ρ αI) (ρ leI) (ρ FI) (ρ w1I) (ρ P2I) (ρ cntI) (ρ empI)) := by
+      ocaFsStageGoodRaw (ρ αI) (ρ leI) (ρ FI) (ρ w1I) (ρ P2I) (ρ cntI) (ρ empI)) := by
   have hDom (i j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ i) ⊆ ρ j) :=
     PureDelta0.ball_dom i (PureDelta0.mem 0 (j + 1))
   exact
@@ -5004,14 +5004,14 @@ private theorem oca_fsNameMemRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     {α leα D τ p a b : ZFSet.{u}} (hαM : α ∈ M) (hαSub : α ⊆ aleph2In M) (hDM : D ∈ M)
     (hτIn : τ ∈ TransitiveModel.funsIn M D (cntSubsetsIn M (fsDomain M (aleph2In M))))
     (hab : ZFSet.pair a b ∈ D) :
-    oca_fsNameMemRaw α leα τ p a b (fsDomain M (aleph2In M)) ↔
-      oca_fsNiceMem (fsDomain M α) leα τ p (ZFSet.pair a b) := by
+    ocaFsNameMemRaw α leα τ p a b (fsDomain M (aleph2In M)) ↔
+      ocaFsNiceMem (fsDomain M α) leα τ p (ZFSet.pair a b) := by
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hDomIff : ∀ q, q ∈ fsDomain M α ↔ q ∈ fsDomain M (aleph2In M) ∧ dom q ⊆ α :=
     fun q => mem_fsDomain_iff_dom_subset hαM h2M hαSub
   have hτF := ((TransitiveModel.mem_funsIn hDM (cntSubsetsIn_mem (fsDomain_mem h2M))).mp hτIn).2
   have hApp := pair_apply_mem (isFunction_of_isFunc hτF) ((dom_eq_of_isFunc hτF).symm ▸ hab)
-  simp only [oca_fsNameMemRaw, oca_fsNiceMem, hDomIff, and_imp]
+  simp only [ocaFsNameMemRaw, ocaFsNiceMem, hDomIff, and_imp]
   refine forall_congr' fun q => imp_congr_right fun _ => imp_congr_right fun _ =>
     imp_congr_right fun _ => exists_congr fun r =>
     ⟨fun ⟨hrP, hrD, hrq, S, _, hτS, t, ht, htP, htD, hrt⟩ =>
@@ -5023,8 +5023,8 @@ private theorem oca_fsNiceMem3Raw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     {α leα τ p a n m : ZFSet.{u}} (hαM : α ∈ M) (hαSub : α ⊆ aleph2In M)
     (hτIn : τ ∈ ocaNiceX M) (ha : a ∈ aleph1In M) (hn : n ∈ ZFSet.omega.{u})
     (hm : m ∈ ZFSet.omega.{u}) :
-    oca_fsNiceMem3Raw α leα τ p a n m (fsDomain M (aleph2In M)) ↔
-      oca_fsNiceMem (fsDomain M α) leα τ p (ZFSet.pair a (ZFSet.pair n m)) := by
+    ocaFsNiceMem3Raw α leα τ p a n m (fsDomain M (aleph2In M)) ↔
+      ocaFsNiceMem (fsDomain M α) leα τ p (ZFSet.pair a (ZFSet.pair n m)) := by
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hDomIff : ∀ q, q ∈ fsDomain M α ↔ q ∈ fsDomain M (aleph2In M) ∧ dom q ⊆ α :=
     fun q => mem_fsDomain_iff_dom_subset hαM h2M hαSub
@@ -5033,7 +5033,7 @@ private theorem oca_fsNiceMem3Raw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
   have hτF := ((TransitiveModel.mem_funsIn hDM (cntSubsetsIn_mem (fsDomain_mem h2M))).mp hτIn).2
   have hKey := ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.pair_mem_prod.mpr ⟨hn, hm⟩⟩
   have hApp := pair_apply_mem (isFunction_of_isFunc hτF) ((dom_eq_of_isFunc hτF).symm ▸ hKey)
-  simp only [oca_fsNiceMem3Raw, oca_fsNiceMem, hDomIff, and_imp]
+  simp only [ocaFsNiceMem3Raw, ocaFsNiceMem, hDomIff, and_imp]
   refine forall_congr' fun q => imp_congr_right fun _ => imp_congr_right fun _ =>
     imp_congr_right fun _ => exists_congr fun r =>
     ⟨fun ⟨hrP, hrD, hrq, S, _, hτS, t, ht, htP, htD, hrt⟩ =>
@@ -5044,14 +5044,14 @@ private theorem oca_fsNiceMem3Raw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
 private theorem oca_fsInARaw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     {α leα g p ξ : ZFSet.{u}} (hαM : α ∈ M) (hαSub : α ⊆ aleph2In M)
     (hgIn : g ∈ fsCntFuns M) (hξ : ξ ∈ aleph1In M) :
-    oca_fsInARaw α leα g p ξ (fsDomain M (aleph2In M)) ↔ FSInA (fsDomain M α) leα g p ξ := by
+    ocaFsInARaw α leα g p ξ (fsDomain M (aleph2In M)) ↔ FSInA (fsDomain M α) leα g p ξ := by
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hDomIff : ∀ q, q ∈ fsDomain M α ↔ q ∈ fsDomain M (aleph2In M) ∧ dom q ⊆ α :=
     fun q => mem_fsDomain_iff_dom_subset hαM h2M hαSub
   have hgF :=
       ((TransitiveModel.mem_funsIn aleph1In_mem (cntSubsetsIn_mem (fsDomain_mem h2M))).mp hgIn).2
   have hApp := pair_apply_mem (isFunction_of_isFunc hgF) ((dom_eq_of_isFunc hgF).symm ▸ hξ)
-  simp only [oca_fsInARaw, FSInA, hDomIff, and_imp]
+  simp only [ocaFsInARaw, FSInA, hDomIff, and_imp]
   refine forall_congr' fun q => imp_congr_right fun _ => imp_congr_right fun _ =>
     imp_congr_right fun _ => exists_congr fun r =>
     ⟨fun ⟨hrP, hrD, hrq, S, _, hgS, t, ht, htP, htD, hrt⟩ =>
@@ -5061,7 +5061,7 @@ private theorem oca_fsInARaw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
 
 private theorem oca_fsStageGoodRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     {α leα F : ZFSet.{u}} (hαM : α ∈ M) (hαSub : α ⊆ aleph2In M) (hFN : F ∈ fsNicePreorders M) :
-    oca_fsStageGoodRaw α leα F (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ ↔
+    ocaFsStageGoodRaw α leα F (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ ↔
       FSStageGood M α leα F := by
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
@@ -5069,11 +5069,11 @@ private theorem oca_fsStageGoodRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
   have hDomIff : ∀ q, q ∈ fsDomain M α ↔ q ∈ fsDomain M (aleph2In M) ∧ dom q ⊆ α :=
     fun q => mem_fsDomain_iff_dom_subset hαM h2M hαSub
   have hMem : ∀ p ξ η, ξ ∈ aleph1In M → η ∈ aleph1In M →
-      (oca_fsNameMemRaw α leα F p ξ η (fsDomain M (aleph2In M)) ↔
+      (ocaFsNameMemRaw α leα F p ξ η (fsDomain M (aleph2In M)) ↔
         FSNameMem (fsDomain M α) leα F p ξ η) := fun p ξ η hξ hη =>
     oca_fsNameMemRaw_iff hαM hαSub (TransitiveModel.prod_mem h1M h1M) hFN
       (ZFSet.pair_mem_prod.mpr ⟨hξ, hη⟩)
-  unfold oca_fsStageGoodRaw FSStageGood FSIsPreorder FSIsCCC
+  unfold ocaFsStageGoodRaw FSStageGood FSIsPreorder FSIsCCC
   refine and_congr
     (and_congr (forall_congr' fun ξ => imp_congr_right fun hξ => hMem ∅ ξ ξ hξ hξ)
       (and_congr (forall_congr' fun ξ => imp_congr_right fun hξ => hMem ∅ ξ ∅ hξ h01)
@@ -5109,36 +5109,36 @@ private theorem oca_fsStageGoodRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
                     not_congr (and_congr (hMem r ζ ξ hζ hξ) (hMem r ζ η hζ hη)))))
 
 /-- Raw `PureDelta0` form of `OCAGoodPair`. -/
-def oca_goodPairRaw (eFin α leα p₁ τX τB gU F ω₁ ω fs P₂ cntFuns emp : ZFSet.{u}) : Prop :=
-  oca_fsStageGoodRaw α leα F ω₁ P₂ cntFuns emp ∧
+def ocaGoodPairRaw (eFin α leα p₁ τX τB gU F ω₁ ω fs P₂ cntFuns emp : ZFSet.{u}) : Prop :=
+  ocaFsStageGoodRaw α leα F ω₁ P₂ cntFuns emp ∧
   (∀ ξ ∈ ω₁, ∀ S ∈ ran eFin, ZFSet.pair ξ S ∈ eFin →
     ∀ p ∈ P₂, dom p ⊆ α → ZFSet.pair p p₁ ∈ leα →
-      oca_fsInARaw α leα gU p ξ P₂ →
+      ocaFsInARaw α leα gU p ξ P₂ →
       ∀ a ∈ S, ∀ b ∈ S, a ≠ b →
         (∀ q ∈ P₂, dom q ⊆ α → ZFSet.pair q p ∈ leα →
           ∃ r ∈ P₂, dom r ⊆ α ∧ ZFSet.pair r q ∈ leα ∧
             ∃ n ∈ ω, ∃ m₁ ∈ ω, ∃ m₂ ∈ ω, m₁ ≠ m₂ ∧
-              oca_fsNiceMem3Raw α leα τX r a n m₁ P₂ ∧
-              oca_fsNiceMem3Raw α leα τX r b n m₂ P₂) ∧
+              ocaFsNiceMem3Raw α leα τX r a n m₁ P₂ ∧
+              ocaFsNiceMem3Raw α leα τX r b n m₂ P₂) ∧
         (∀ q ∈ P₂, dom q ⊆ α → ZFSet.pair q p ∈ leα →
           ∃ r ∈ P₂, dom r ⊆ α ∧ ZFSet.pair r q ∈ leα ∧
-            ∃ s ∈ fs, ∃ t ∈ fs, oca_fsNameMemRaw α leα τB r s t P₂ ∧
-              (∀ pr ∈ s, oca_fsNameMemRaw α leα τX r a pr P₂) ∧
-              (∀ pr ∈ t, oca_fsNameMemRaw α leα τX r b pr P₂))) ∧
+            ∃ s ∈ fs, ∃ t ∈ fs, ocaFsNameMemRaw α leα τB r s t P₂ ∧
+              (∀ pr ∈ s, ocaFsNameMemRaw α leα τX r a pr P₂) ∧
+              (∀ pr ∈ t, ocaFsNameMemRaw α leα τX r b pr P₂))) ∧
   (∀ ξ ∈ ω₁, ∀ η ∈ ω₁, ∀ p ∈ P₂, dom p ⊆ α → ZFSet.pair p p₁ ∈ leα →
-    oca_fsNameMemRaw α leα F p ξ η P₂ → oca_fsInARaw α leα gU p η P₂ →
-    oca_fsInARaw α leα gU p ξ P₂ ∧
+    ocaFsNameMemRaw α leα F p ξ η P₂ → ocaFsInARaw α leα gU p η P₂ →
+    ocaFsInARaw α leα gU p ξ P₂ ∧
       ∀ Sξ ∈ ran eFin, ZFSet.pair ξ Sξ ∈ eFin →
         ∀ Sη ∈ ran eFin, ZFSet.pair η Sη ∈ eFin → Sη ⊆ Sξ) ∧
   (∀ γ ∈ ω₁, ∀ η ∈ ω₁, ∀ q ∈ P₂, dom q ⊆ α → ZFSet.pair q p₁ ∈ leα →
     ∃ r ∈ P₂, dom r ⊆ α ∧ ZFSet.pair r q ∈ leα ∧
-      ∃ ξ ∈ ω₁, oca_fsInARaw α leα gU r ξ P₂ ∧ oca_fsNameMemRaw α leα F r ξ η P₂ ∧
+      ∃ ξ ∈ ω₁, ocaFsInARaw α leα gU r ξ P₂ ∧ ocaFsNameMemRaw α leα F r ξ η P₂ ∧
         ∃ S ∈ ran eFin, ZFSet.pair ξ S ∈ eFin ∧ ∃ δ ∈ S, γ ∈ δ)
 
 private theorem oca_pd_goodPairRaw
     (eFinI αI leI p1I τXI τBI gUI FI w1I wI fsI P2I cntI empI : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      oca_goodPairRaw (ρ eFinI) (ρ αI) (ρ leI) (ρ p1I) (ρ τXI) (ρ τBI) (ρ gUI) (ρ FI)
+      ocaGoodPairRaw (ρ eFinI) (ρ αI) (ρ leI) (ρ p1I) (ρ τXI) (ρ τBI) (ρ gUI) (ρ FI)
         (ρ w1I) (ρ wI) (ρ fsI) (ρ P2I) (ρ cntI) (ρ empI)) := by
   have hDom (i j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ i) ⊆ ρ j) :=
     PureDelta0.ball_dom i (PureDelta0.mem 0 (j + 1))
@@ -5192,7 +5192,7 @@ theorem oca_goodPairRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     (heFinF : ZFSet.IsFunc (aleph1In M) (nsvFinSubsetsIn M (aleph1In M)) eFin)
     (hτX : τX ∈ ocaNiceX M) (hτB : τB ∈ ocaNiceB M)
     (hgU : gU ∈ fsCntFuns M) (hFN : F ∈ fsNicePreorders M) :
-    oca_goodPairRaw eFin α leα p₁ τX τB gU F (aleph1In M) ZFSet.omega.{u}
+    ocaGoodPairRaw eFin α leα p₁ τX τB gU F (aleph1In M) ZFSet.omega.{u}
       (finSeqs ZFSet.omega.{u}) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ ↔
     OCAGoodPair M eFin α leα p₁ τX τB gU F := by
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -5203,7 +5203,7 @@ theorem oca_goodPairRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
     fun q => mem_fsDomain_iff_dom_subset hαM h2M hαSub
   have hXDM := TransitiveModel.prod_mem h1M (TransitiveModel.prod_mem hW hW)
   have hBDM := TransitiveModel.prod_mem hFS hFS
-  unfold oca_goodPairRaw OCAGoodPair
+  unfold ocaGoodPairRaw OCAGoodPair
   refine and_congr (oca_fsStageGoodRaw_iff hαM hαSub hFN) (and_congr ?_ (and_congr ?_ ?_))
   · refine forall_congr' fun ξ => imp_congr_right fun hξ => ?_
     have hEpr := pair_apply_mem (isFunction_of_isFunc heFinF) ((dom_eq_of_isFunc heFinF).symm ▸ hξ)
@@ -5292,13 +5292,13 @@ theorem oca_goodPairRaw_iff {M : Set ZFSet.{u}} [TransitiveModel M]
 2. Hits every `(p₁, τX, τB) ∈ ocaInstSpace M` cofinally in `ω₂^M`, and at every such OCA stage `α`,
    if `p₁ ∈ fsDomain M α` and there exists `(gU, F)` satisfying `OCAGoodPair` at stage `α`, then
    `apply book α = F` for such a pair `(gU, F)`! -/
-def oca_book_stepLe (M : Set ZFSet.{u}) [TransitiveModel M] (α r : ZFSet.{u}) : ZFSet.{u} :=
+def ocaBookStepLe (M : Set ZFSet.{u}) [TransitiveModel M] (α r : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun pr => ∃ p ∈ fsDomain M (aleph2In M), ∃ q ∈ fsDomain M (aleph2In M),
       pr = ZFSet.pair p q ∧ dom p ⊆ α ∧ dom q ⊆ α ∧ dom q ⊆ dom p ∧
       ∀ β ∈ dom q, ∀ pairβ ∈ ran r, ZFSet.pair β pairβ ∈ r →
         ∀ leβ ∈ ZFSet.sUnion pairβ, ∀ Fβ ∈ ZFSet.sUnion pairβ, pairβ = ZFSet.pair leβ Fβ →
-          oca_fsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
-          oca_fsNameMemRaw β leβ Fβ (restrict p β) (apply p β) (apply q β)
+          ocaFsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
+          ocaFsNameMemRaw β leβ Fβ (restrict p β) (apply p β) (apply q β)
             (fsDomain M (aleph2In M)))
     (ZFSet.prod (fsDomain M (aleph2In M)) (fsDomain M (aleph2In M)))
 
@@ -5308,12 +5308,12 @@ private theorem oca_book_stepLeCondPD (prI αI rI P2I w1I cntI empI : ℕ) :
         (∀ β ∈ dom q, ∃ ξ ∈ ran p, ZFSet.pair β ξ ∈ p) ∧
         ∀ β ∈ dom q, ∀ pairβ ∈ ran (ρ rI), ZFSet.pair β pairβ ∈ ρ rI →
           ∀ leβ ∈ ZFSet.sUnion pairβ, ∀ Fβ ∈ ZFSet.sUnion pairβ, pairβ = ZFSet.pair leβ Fβ →
-            oca_fsStageGoodRaw β leβ Fβ (ρ w1I) (ρ P2I) (ρ cntI) (ρ empI) →
+            ocaFsStageGoodRaw β leβ Fβ (ρ w1I) (ρ P2I) (ρ cntI) (ρ empI) →
             ∀ p' ∈ ρ P2I,
               ((∀ z ∈ p', z ∈ p ∧ ∃ γ ∈ β, ∃ ξ ∈ ρ w1I, z = ZFSet.pair γ ξ) ∧
                (∀ z ∈ p, (∃ γ ∈ β, ∃ ξ ∈ ρ w1I, z = ZFSet.pair γ ξ) → z ∈ p')) →
               ∀ a ∈ ran p, ZFSet.pair β a ∈ p → ∀ b ∈ ran q, ZFSet.pair β b ∈ q →
-                oca_fsNameMemRaw β leβ Fβ p' a b (ρ P2I)) :=
+                ocaFsNameMemRaw β leβ Fβ p' a b (ρ P2I)) :=
   let hDom (i j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ i) ⊆ ρ j) :=
     PureDelta0.ball_dom i (PureDelta0.mem 0 (j + 1))
   let hDomSub (i j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -5346,18 +5346,18 @@ private theorem oca_book_stepLeCond_iff {M : Set ZFSet.{u}} [TransitiveModel M]
       (∀ β ∈ dom q, ∃ ξ ∈ ran p, ZFSet.pair β ξ ∈ p) ∧
       ∀ β ∈ dom q, ∀ pairβ ∈ ran r, ZFSet.pair β pairβ ∈ r →
         ∀ leβ ∈ ZFSet.sUnion pairβ, ∀ Fβ ∈ ZFSet.sUnion pairβ, pairβ = ZFSet.pair leβ Fβ →
-          oca_fsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
+          ocaFsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
           ∀ p' ∈ fsDomain M (aleph2In M),
             ((∀ z ∈ p', z ∈ p ∧ ∃ γ ∈ β, ∃ ξ ∈ aleph1In M, z = ZFSet.pair γ ξ) ∧
              (∀ z ∈ p, (∃ γ ∈ β, ∃ ξ ∈ aleph1In M, z = ZFSet.pair γ ξ) → z ∈ p')) →
             ∀ a ∈ ran p, ZFSet.pair β a ∈ p → ∀ b ∈ ran q, ZFSet.pair β b ∈ q →
-              oca_fsNameMemRaw β leβ Fβ p' a b (fsDomain M (aleph2In M))) ↔
+              ocaFsNameMemRaw β leβ Fβ p' a b (fsDomain M (aleph2In M))) ↔
     (∃ p ∈ fsDomain M (aleph2In M), ∃ q ∈ fsDomain M (aleph2In M),
       pr = ZFSet.pair p q ∧ dom p ⊆ α ∧ dom q ⊆ α ∧ dom q ⊆ dom p ∧
       ∀ β ∈ dom q, ∀ pairβ ∈ ran r, ZFSet.pair β pairβ ∈ r →
         ∀ leβ ∈ ZFSet.sUnion pairβ, ∀ Fβ ∈ ZFSet.sUnion pairβ, pairβ = ZFSet.pair leβ Fβ →
-          oca_fsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
-          oca_fsNameMemRaw β leβ Fβ (restrict p β) (apply p β) (apply q β)
+          ocaFsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
+          ocaFsNameMemRaw β leβ Fβ (restrict p β) (apply p β) (apply q β)
             (fsDomain M (aleph2In M))) := by
   have hT := TransitiveModel.trans (M := M)
   have h2M : aleph2In M ∈ M := aleph2In_mem
@@ -5400,7 +5400,7 @@ private theorem oca_book_stepLeCond_iff {M : Set ZFSet.{u}} [TransitiveModel M]
       rw [(hRestrChar p').mp hp'Eq, ← apply_eq_of_mem hpF hβa, ← apply_eq_of_mem hqF hβb]; exact h⟩
 
 theorem oca_book_stepLe_mem {M : Set ZFSet.{u}} [TransitiveModel M]
-    {α r : ZFSet.{u}} (hαM : α ∈ M) (hrM : r ∈ M) : oca_book_stepLe M α r ∈ M := by
+    {α r : ZFSet.{u}} (hαM : α ∈ M) (hrM : r ∈ M) : ocaBookStepLe M α r ∈ M := by
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
   have hP2M := fsDomain_mem (M := M) h2M
@@ -5422,27 +5422,27 @@ theorem oca_book_stepLe_mem {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- The bookkeeping `ocaBook` lists at `α` names for a good pair, and `enumPair` lists its
 homogeneous poset `F` with the start `gU` at `γ`. -/
-def oca_book_hasOcaWit (M : Set ZFSet.{u}) [TransitiveModel M]
+def ocaBookHasOcaWit (M : Set ZFSet.{u}) [TransitiveModel M]
     (eFin enumPair ocaBook α leα γ gU F : ZFSet.{u}) : Prop :=
   ∃ p₁ ∈ fsDomain M (aleph2In M), ∃ tb ∈ ZFSet.prod (ocaNiceX M) (ocaNiceB M),
     ZFSet.pair α (ZFSet.pair p₁ tb) ∈ ocaBook ∧
     ∃ τX ∈ ocaNiceX M, ∃ τB ∈ ocaNiceB M, tb = ZFSet.pair τX τB ∧
     dom p₁ ⊆ α ∧ ZFSet.pair γ (ZFSet.pair gU F) ∈ enumPair ∧
-    oca_goodPairRaw eFin α leα p₁ τX τB gU F (aleph1In M) ZFSet.omega.{u}
+    ocaGoodPairRaw eFin α leα p₁ τX τB gU F (aleph1In M) ZFSet.omega.{u}
       (finSeqs ZFSet.omega.{u}) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅
 
 /-- The iterand at `α` is `F`: the one listed by `maBook` if the tag is `0`, and the poset of the
 first good pair listed by `ocaBook`, or `trivF` if there is none, if the tag is `1`. -/
-def oca_book_isStepF (M : Set ZFSet.{u}) [TransitiveModel M]
+def ocaBookIsStepF (M : Set ZFSet.{u}) [TransitiveModel M]
     (eFin enumPair tag maBook ocaBook trivF α leα F : ZFSet.{u}) : Prop :=
   (ZFSet.pair α (zfNat 0) ∈ tag ∧ ZFSet.pair α F ∈ maBook) ∨
   (ZFSet.pair α (zfNat 1) ∈ tag ∧
     ((∃ γ ∈ aleph2In M, ∃ gU ∈ fsCntFuns M,
-      oca_book_hasOcaWit M eFin enumPair ocaBook α leα γ gU F ∧
+      ocaBookHasOcaWit M eFin enumPair ocaBook α leα γ gU F ∧
         ∀ γ' ∈ γ, ∀ gU' ∈ fsCntFuns M, ∀ F' ∈ fsNicePreorders M,
-          ¬ oca_book_hasOcaWit M eFin enumPair ocaBook α leα γ' gU' F') ∨
+          ¬ ocaBookHasOcaWit M eFin enumPair ocaBook α leα γ' gU' F') ∨
      (F = trivF ∧ ∀ γ ∈ aleph2In M, ∀ gU ∈ fsCntFuns M, ∀ F' ∈ fsNicePreorders M,
-        ¬ oca_book_hasOcaWit M eFin enumPair ocaBook α leα γ gU F')))
+        ¬ ocaBookHasOcaWit M eFin enumPair ocaBook α leα γ gU F')))
 
 theorem oca_book_exUniqF {M : Set ZFSet.{u}} [TransitiveModel M]
     {eFin enumPair tag maBook ocaBook trivF : ZFSet.{u}}
@@ -5452,7 +5452,7 @@ theorem oca_book_exUniqF {M : Set ZFSet.{u}} [TransitiveModel M]
     (hTrivFM : trivF ∈ fsNicePreorders M) :
     ∀ α ∈ aleph2In M, ∀ leα,
       ∃! F, F ∈ fsNicePreorders M ∧
-        oca_book_isStepF M eFin enumPair tag maBook ocaBook trivF α leα F := by
+        ocaBookIsStepF M eFin enumPair tag maBook ocaBook trivF α leα F := by
   intro α hα leα
   obtain ⟨b, hαb, _⟩ := hTagF.2 α hα
   have hb2 := (ZFSet.pair_mem_prod.mp (hTagF.1 hαb)).2
@@ -5465,16 +5465,16 @@ theorem oca_book_exUniqF {M : Set ZFSet.{u}} [TransitiveModel M]
     · exact huF F' hαF'
     · exact (Nat.zero_ne_one (zfNat_injective ((isFunction_of_isFunc hTagF).2 α _ _ hαb hα1))).elim
   · by_cases hEx : ∃ γ ∈ aleph2In M, ∃ gU ∈ fsCntFuns M, ∃ F ∈ fsNicePreorders M,
-        oca_book_hasOcaWit M eFin enumPair ocaBook α leα γ gU F
+        ocaBookHasOcaWit M eFin enumPair ocaBook α leα γ gU F
     · obtain ⟨γ₀, hγ₀, gU₀, hgU₀, F₀, hF₀, hW₀⟩ := hEx
       let S : Set Ordinal.{u} := { rk | ∃ γ ∈ aleph2In M, ∃ gU ∈ fsCntFuns M,
-        ∃ F ∈ fsNicePreorders M, oca_book_hasOcaWit M eFin enumPair ocaBook α leα γ gU F ∧
+        ∃ F ∈ fsNicePreorders M, ocaBookHasOcaWit M eFin enumPair ocaBook α leα γ gU F ∧
           rk = γ.rank }
       obtain ⟨γ, hγ2, gU, hgU, F, hFN, hW, hrk⟩ :=
         WellFounded.min_mem (wellFounded_lt (α := Ordinal.{u})) S
           ⟨γ₀.rank, γ₀, hγ₀, gU₀, hgU₀, F₀, hF₀, hW₀, rfl⟩
       have hMin : ∀ γ' ∈ γ, ∀ gU' ∈ fsCntFuns M, ∀ F' ∈ fsNicePreorders M,
-          ¬ oca_book_hasOcaWit M eFin enumPair ocaBook α leα γ' gU' F' :=
+          ¬ ocaBookHasOcaWit M eFin enumPair ocaBook α leα γ' gU' F' :=
             fun γ' hγ' gU' hgU' F' hF' hW' =>
         WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
           ⟨γ', isOrdinal_aleph2In.isTransitive _ hγ2 hγ', gU', hgU', F', hF', hW', rfl⟩
@@ -5508,11 +5508,11 @@ theorem oca_book_G_def {M : Set ZFSet.{u}} [TransitiveModel M]
     (hMaBookM : maBook ∈ M) (hOcaBookM : ocaBook ∈ M) (hTrivFM : trivF ∈ fsNicePreorders M)
     (hExUniqF : ∀ α ∈ aleph2In M, ∀ leα,
       ∃! F, F ∈ fsNicePreorders M ∧
-        oca_book_isStepF M eFin enumPair tag maBook ocaBook trivF α leα F) :
-    Definable3 M (fun α r y => y = ZFSet.pair (oca_book_stepLe M α r)
+        ocaBookIsStepF M eFin enumPair tag maBook ocaBook trivF α leα F) :
+    Definable3 M (fun α r y => y = ZFSet.pair (ocaBookStepLe M α r)
       (by classical
           exact if h : α ∈ aleph2In M then
-            Classical.choose (hExUniqF α h (oca_book_stepLe M α r)).exists else trivF)) := by
+            Classical.choose (hExUniqF α h (ocaBookStepLe M α r)).exists else trivF)) := by
   classical
   have hT := TransitiveModel.trans (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -5536,7 +5536,7 @@ theorem oca_book_G_def {M : Set ZFSet.{u}} [TransitiveModel M]
         ∃ p₁ ∈ ρ P2I, ∃ tb ∈ ρ tbMI, ZFSet.pair (ρ αI) (ZFSet.pair p₁ tb) ∈ ρ obI ∧
           ∃ τX ∈ ρ nxI, ∃ τB ∈ ρ nbI, tb = ZFSet.pair τX τB ∧
           dom p₁ ⊆ ρ αI ∧ ZFSet.pair (ρ γI) (ZFSet.pair (ρ gUI) (ρ FI)) ∈ ρ epI ∧
-          oca_goodPairRaw (ρ eFinI) (ρ αI) (ρ leI) p₁ τX τB (ρ gUI) (ρ FI)
+          ocaGoodPairRaw (ρ eFinI) (ρ αI) (ρ leI) p₁ τX τB (ρ gUI) (ρ FI)
             (ρ w1I) (ρ wI) (ρ fsI) (ρ P2I) (ρ cntI) (ρ empI)) :=
     PureDelta0.bex P2I (PureDelta0.bex (tbMI + 1)
       ((hPairMemNested (αI + 2) 1 0 (obI + 2)).and
@@ -5604,27 +5604,27 @@ theorem oca_book_G_def {M : Set ZFSet.{u}} [TransitiveModel M]
           (∀ β ∈ dom q, ∃ ξ ∈ ran p, ZFSet.pair β ξ ∈ p) ∧
           ∀ β ∈ dom q, ∀ pairβ ∈ ran r, ZFSet.pair β pairβ ∈ r →
             ∀ leβ ∈ ZFSet.sUnion pairβ, ∀ Fβ ∈ ZFSet.sUnion pairβ, pairβ = ZFSet.pair leβ Fβ →
-              oca_fsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
+              ocaFsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
               ∀ p' ∈ fsDomain M (aleph2In M),
                 ((∀ z ∈ p', z ∈ p ∧ ∃ γ ∈ β, ∃ ξ ∈ aleph1In M, z = ZFSet.pair γ ξ) ∧
                  (∀ z ∈ p, (∃ γ ∈ β, ∃ ξ ∈ aleph1In M, z = ZFSet.pair γ ξ) → z ∈ p')) →
                 ∀ a ∈ ran p, ZFSet.pair β a ∈ p → ∀ b ∈ ran q, ZFSet.pair β b ∈ q →
-                  oca_fsNameMemRaw β leβ Fβ p' a b (fsDomain M (aleph2In M)))) ∧
+                  ocaFsNameMemRaw β leβ Fβ p' a b (fsDomain M (aleph2In M)))) ∧
        ∀ pr ∈ ZFSet.prod (fsDomain M (aleph2In M)) (fsDomain M (aleph2In M)),
         (∃ p ∈ fsDomain M (aleph2In M), ∃ q ∈ fsDomain M (aleph2In M),
           pr = ZFSet.pair p q ∧ dom p ⊆ α ∧ dom q ⊆ α ∧
           (∀ β ∈ dom q, ∃ ξ ∈ ran p, ZFSet.pair β ξ ∈ p) ∧
           ∀ β ∈ dom q, ∀ pairβ ∈ ran r, ZFSet.pair β pairβ ∈ r →
             ∀ leβ ∈ ZFSet.sUnion pairβ, ∀ Fβ ∈ ZFSet.sUnion pairβ, pairβ = ZFSet.pair leβ Fβ →
-              oca_fsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
+              ocaFsStageGoodRaw β leβ Fβ (aleph1In M) (fsDomain M (aleph2In M)) (fsCntFuns M) ∅ →
               ∀ p' ∈ fsDomain M (aleph2In M),
                 ((∀ z ∈ p', z ∈ p ∧ ∃ γ ∈ β, ∃ ξ ∈ aleph1In M, z = ZFSet.pair γ ξ) ∧
                  (∀ z ∈ p, (∃ γ ∈ β, ∃ ξ ∈ aleph1In M, z = ZFSet.pair γ ξ) → z ∈ p')) →
                 ∀ a ∈ ran p, ZFSet.pair β a ∈ p → ∀ b ∈ ran q, ZFSet.pair β b ∈ q →
-                  oca_fsNameMemRaw β leβ Fβ p' a b (fsDomain M (aleph2In M))) → pr ∈ leα) ↔
-      leα = oca_book_stepLe M α r := fun leα =>
+                  ocaFsNameMemRaw β leβ Fβ p' a b (fsDomain M (aleph2In M))) → pr ∈ leα) ↔
+      leα = ocaBookStepLe M α r := fun leα =>
     ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun pr => by
-       rw [oca_book_stepLe, ZFSet.mem_sep]
+       rw [ocaBookStepLe, ZFSet.mem_sep]
        exact ⟨fun h => let ⟨hp, hc⟩ := h1 pr h; ⟨hp, (oca_book_stepLeCond_iff α r pr).mp hc⟩,
          fun ⟨hp, hc⟩ => h2 pr hp ((oca_book_stepLeCond_iff α r pr).mpr hc)⟩,
      fun hEq => hEq ▸ ⟨fun pr hpr => let ⟨hp, hc⟩ := ZFSet.mem_sep.mp hpr
@@ -5632,40 +5632,40 @@ theorem oca_book_G_def {M : Set ZFSet.{u}} [TransitiveModel M]
        fun pr hp hc => ZFSet.mem_sep.mpr ⟨hp, (oca_book_stepLeCond_iff α r pr).mp hc⟩⟩⟩
   constructor
   · rintro ⟨leα, _, F, _, hyEq, hFN, hLeRaw, hFC⟩
-    have hLeEq : leα = oca_book_stepLe M α r := (hLeEqIff leα).mp hLeRaw
+    have hLeEq : leα = ocaBookStepLe M α r := (hLeEqIff leα).mp hLeRaw
     subst hLeEq; rw [hyEq]; congr 1
     rcases hFC with ⟨hα2, hStep⟩ | ⟨hNot, hEq⟩
     · rw [dite_eq_left hα2]
-      exact (hExUniqF α hα2 (oca_book_stepLe M α r)).unique ⟨hFN, hStep⟩
-        (Classical.choose_spec (hExUniqF α hα2 (oca_book_stepLe M α r)).exists)
+      exact (hExUniqF α hα2 (ocaBookStepLe M α r)).unique ⟨hFN, hStep⟩
+        (Classical.choose_spec (hExUniqF α hα2 (ocaBookStepLe M α r)).exists)
     · rw [dite_eq_right hNot]; exact hEq
   · intro hy; rw [hy]
     set F := if h : α ∈ aleph2In M then
-      Classical.choose (hExUniqF α h (oca_book_stepLe M α r)).exists else trivF
-    have hIn1 : oca_book_stepLe M α r ∈ ZFSet.sUnion (ZFSet.pair (oca_book_stepLe M α r) F) :=
-      ZFSet.mem_sUnion.mpr ⟨{oca_book_stepLe M α r}, ZFSet.mem_pair.mpr (Or.inl rfl),
+      Classical.choose (hExUniqF α h (ocaBookStepLe M α r)).exists else trivF
+    have hIn1 : ocaBookStepLe M α r ∈ ZFSet.sUnion (ZFSet.pair (ocaBookStepLe M α r) F) :=
+      ZFSet.mem_sUnion.mpr ⟨{ocaBookStepLe M α r}, ZFSet.mem_pair.mpr (Or.inl rfl),
         ZFSet.mem_singleton.mpr rfl⟩
-    have hIn2 : F ∈ ZFSet.sUnion (ZFSet.pair (oca_book_stepLe M α r) F) :=
-      ZFSet.mem_sUnion.mpr ⟨{oca_book_stepLe M α r, F}, ZFSet.mem_pair.mpr (Or.inr rfl),
+    have hIn2 : F ∈ ZFSet.sUnion (ZFSet.pair (ocaBookStepLe M α r) F) :=
+      ZFSet.mem_sUnion.mpr ⟨{ocaBookStepLe M α r, F}, ZFSet.mem_pair.mpr (Or.inr rfl),
         ZFSet.mem_pair.mpr (Or.inr rfl)⟩
-    refine ⟨oca_book_stepLe M α r, hIn1, F, hIn2, rfl, ?_,
-        (hLeEqIff (oca_book_stepLe M α r)).mpr rfl, ?_⟩
+    refine ⟨ocaBookStepLe M α r, hIn1, F, hIn2, rfl, ?_,
+        (hLeEqIff (ocaBookStepLe M α r)).mpr rfl, ?_⟩
     · by_cases h : α ∈ aleph2In M
       · dsimp only [F]; rw [dite_eq_left h]
-        exact (Classical.choose_spec (hExUniqF α h (oca_book_stepLe M α r)).exists).1
+        exact (Classical.choose_spec (hExUniqF α h (ocaBookStepLe M α r)).exists).1
       · dsimp only [F]; rw [dite_eq_right h]; exact hTrivFM
     · by_cases h : α ∈ aleph2In M
       · left; refine ⟨h, ?_⟩
         dsimp only [F]; rw [dite_eq_left h]
-        exact (Classical.choose_spec (hExUniqF α h (oca_book_stepLe M α r)).exists).2
+        exact (Classical.choose_spec (hExUniqF α h (ocaBookStepLe M α r)).exists).2
       · right; refine ⟨h, ?_⟩; dsimp only [F]; rw [dite_eq_right h]
 
 theorem oca_book_leSync {M : Set ZFSet.{u}} [TransitiveModel M]
     {book : ZFSet.{u}} {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
     (hBookF : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book)
     (hGraphVal : ∀ α ∈ aleph2In M,
-      wfRec G α = ZFSet.pair (oca_book_stepLe M α (wfRecGraph G α)) (apply book α)) :
-    ∀ α ∈ aleph2In M, oca_book_stepLe M α (wfRecGraph G α) = fsIterLe M book α := by
+      wfRec G α = ZFSet.pair (ocaBookStepLe M α (wfRecGraph G α)) (apply book α)) :
+    ∀ α ∈ aleph2In M, ocaBookStepLe M α (wfRecGraph G α) = fsIterLe M book α := by
   have hT := TransitiveModel.trans (M := M)
   have h1M : aleph1In M ∈ M := aleph1In_mem
   have h2M : aleph2In M ∈ M := aleph2In_mem
@@ -5681,7 +5681,7 @@ theorem oca_book_leSync {M : Set ZFSet.{u}} [TransitiveModel M]
   | h α ih =>
     have hαM : α ∈ M := hT h2M hα
     have hαSub : α ⊆ aleph2In M := fun β hβ => isOrdinal_aleph2In.isTransitive _ hα hβ
-    rw [fsIterLe, wfRec_eq, fsIterStep, oca_book_stepLe]
+    rw [fsIterLe, wfRec_eq, fsIterStep, ocaBookStepLe]
     ext pr; rw [ZFSet.mem_sep, ZFSet.mem_sep]
     refine and_congr_right fun hpr => ?_
     have hDomIff : ∀ q, q ∈ fsDomain M α ↔ q ∈ fsDomain M (aleph2In M) ∧ dom q ⊆ α :=
@@ -5694,7 +5694,7 @@ theorem oca_book_leSync {M : Set ZFSet.{u}} [TransitiveModel M]
       have hβ2 : β ∈ aleph2In M := hαSub hβα
       have hβM : β ∈ M := hT h2M hβ2
       have hβSub : β ⊆ aleph2In M := fun γ hγ => isOrdinal_aleph2In.isTransitive _ hβ2 hγ
-      have hIH : oca_book_stepLe M β (wfRecGraph G β) = fsIterLe M book β := ih β hβα hβ2
+      have hIH : ocaBookStepLe M β (wfRecGraph G β) = fsIterLe M book β := ih β hβα hβ2
       have hAppR : apply (wfRecGraph (fsIterStep M book) α) β = fsIterLe M book β :=
         apply_eq_of_mem (hIsFnWf (fsIterStep M book) α) (mem_wfRecGraph.mpr ⟨β, hβα, rfl⟩)
       have hFβN : apply book β ∈ fsNicePreorders M :=
@@ -5732,7 +5732,7 @@ theorem oca_book_leSync {M : Set ZFSet.{u}} [TransitiveModel M]
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hGeq
       rw [hGraphVal β hβ2] at hPairEq
       obtain ⟨hLeEq, hFEq⟩ := ZFSet.pair_inj.mp hPairEq
-      have hIH : oca_book_stepLe M β (wfRecGraph G β) = fsIterLe M book β := ih β hβα hβ2
+      have hIH : ocaBookStepLe M β (wfRecGraph G β) = fsIterLe M book β := ih β hβα hβ2
       have hLe' : leβ = fsIterLe M book β := hLeEq.symm.trans hIH
       subst hLe'; subst hFEq
       have hFβN : apply book β ∈ fsNicePreorders M :=
@@ -5791,14 +5791,14 @@ private theorem oca_build_bookkeeping {M : Set ZFSet.{u}} [TransitiveModel M] (h
     hEnumPairF hTagF hMaBookF hTrivFM
   classical
   let G (α r : ZFSet.{u}) : ZFSet.{u} :=
-    ZFSet.pair (oca_book_stepLe M α r)
+    ZFSet.pair (ocaBookStepLe M α r)
       (if h : α ∈
-        aleph2In M then Classical.choose (hExUniqF α h (oca_book_stepLe M α r)).exists else trivF)
+        aleph2In M then Classical.choose (hExUniqF α h (ocaBookStepLe M α r)).exists else trivF)
   have hGM : ∀ α ∈ M, ∀ r ∈ M, G α r ∈ M := fun α hαM r hrM => by
     refine TransitiveModel.pair_mem (oca_book_stepLe_mem hαM hrM) ?_
     by_cases h : α ∈ aleph2In M
     · rw [dite_eq_left h]; exact hT hPreM (Classical.choose_spec (hExUniqF α h
-        (oca_book_stepLe M α r)).exists).1
+        (ocaBookStepLe M α r)).exists).1
     · rw [dite_eq_right h]; exact hT hPreM hTrivFM
   have hGDef : Definable3 M (fun α r y => y = G α r) :=
     oca_book_G_def heFinM hEnumPairM hTagM hMaBookM hOcaBookM hTrivFM hExUniqF
@@ -5823,12 +5823,12 @@ private theorem oca_build_bookkeeping {M : Set ZFSet.{u}} [TransitiveModel M] (h
       simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
       (TransitiveModel.prod_mem h2M hPreM)
   have hGraphVal : ∀ α (hα : α ∈ aleph2In M),
-      wfRec G α = ZFSet.pair (oca_book_stepLe M α (wfRecGraph G α))
-        (Classical.choose (hExUniqF α hα (oca_book_stepLe M α (wfRecGraph G α))).exists) := by
+      wfRec G α = ZFSet.pair (ocaBookStepLe M α (wfRecGraph G α))
+        (Classical.choose (hExUniqF α hα (ocaBookStepLe M α (wfRecGraph G α))).exists) := by
     intro α hα; rw [wfRec_eq]; dsimp only [G]; rw [dite_eq_left hα]
   have hBookF : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book := by
     refine ⟨ZFSet.sep_subset, fun α hα => ?_⟩
-    set leα := oca_book_stepLe M α (wfRecGraph G α)
+    set leα := ocaBookStepLe M α (wfRecGraph G α)
     set F := Classical.choose (hExUniqF α hα leα).exists
     have hFN : F ∈ fsNicePreorders M := (Classical.choose_spec (hExUniqF α hα leα).exists).1
     have hGpr : ZFSet.pair α (ZFSet.pair leα F) ∈ graph :=
@@ -5845,9 +5845,9 @@ private theorem oca_build_bookkeeping {M : Set ZFSet.{u}} [TransitiveModel M] (h
     exact (ZFSet.pair_inj.mp hPairEq).2.symm
   have hBookApp : ∀ α (hα : α ∈ aleph2In M),
       apply book α =
-        Classical.choose (hExUniqF α hα (oca_book_stepLe M α (wfRecGraph G α))).exists := by
+        Classical.choose (hExUniqF α hα (ocaBookStepLe M α (wfRecGraph G α))).exists := by
     intro α hα
-    set leα := oca_book_stepLe M α (wfRecGraph G α)
+    set leα := ocaBookStepLe M α (wfRecGraph G α)
     set F := Classical.choose (hExUniqF α hα leα).exists
     have hFN : F ∈ fsNicePreorders M := (Classical.choose_spec (hExUniqF α hα leα).exists).1
     have hGpr : ZFSet.pair α (ZFSet.pair leα F) ∈ graph :=
@@ -5863,7 +5863,7 @@ private theorem oca_build_bookkeeping {M : Set ZFSet.{u}} [TransitiveModel M] (h
     obtain ⟨α, hα2, hα₀α, hTag0, hMaEq⟩ := hMaCof F hFN α₀ hα₀
     refine ⟨α, hα2, hα₀α, ?_⟩
     have hSpec :=
-        (Classical.choose_spec (hExUniqF α hα2 (oca_book_stepLe M α (wfRecGraph G α))).exists).2
+        (Classical.choose_spec (hExUniqF α hα2 (ocaBookStepLe M α (wfRecGraph G α))).exists).2
     rw [hBookApp α hα2]
     have hTag0p : ZFSet.pair α (zfNat 0) ∈ tag :=
       hTag0 ▸ pair_apply_mem (isFunction_of_isFunc hTagF) ((dom_eq_of_isFunc hTagF).symm ▸ hα2)
@@ -5892,13 +5892,13 @@ private theorem oca_build_bookkeeping {M : Set ZFSet.{u}} [TransitiveModel M] (h
     have hEnum0p : ZFSet.pair γ₀ (ZFSet.pair gU₀ F₀) ∈ enumPair :=
       hEnum0 ▸
         pair_apply_mem (isFunction_of_isFunc hEnumPairF) ((dom_eq_of_isFunc hEnumPairF).symm ▸ hγ₀2)
-    have hWit0 : oca_book_hasOcaWit M eFin enumPair ocaBook α (oca_book_stepLe M α
+    have hWit0 : ocaBookHasOcaWit M eFin enumPair ocaBook α (ocaBookStepLe M α
         (wfRecGraph G α)) γ₀ gU₀ F₀ :=
       ⟨p₁, hp₁, ZFSet.pair τX τB, ZFSet.pair_mem_prod.mpr ⟨hτX, hτB⟩, hOcaP,
        τX, hτX, τB, hτB, rfl, hdomP₁, hEnum0p,
        (hLeSync α hα2).symm ▸ (oca_goodPairRaw_iff hαM hαSub heFinF hτX hτB hgU₀ hF₀).mpr hGood₀⟩
     have hSpec :=
-        Classical.choose_spec (hExUniqF α hα2 (oca_book_stepLe M α (wfRecGraph G α))).exists
+        Classical.choose_spec (hExUniqF α hα2 (ocaBookStepLe M α (wfRecGraph G α))).exists
     rw [hBookApp α hα2]
     rcases hSpec.2 with ⟨hTag0p, _⟩ | ⟨_, hC1⟩
     · exact (Nat.zero_ne_one (zfNat_injective
@@ -5915,17 +5915,17 @@ private theorem oca_build_bookkeeping {M : Set ZFSet.{u}} [TransitiveModel M] (h
 /-! #### Piece 4.4: Nice-Name Evaluation, Antichain Mixing, and Stage Witness Existence -/
 
 /-- Evaluate a general nice name `τ : D → cntSubsets P₂` on a generic filter set `GSet`. -/
-def oca_evalNice (D τ GSet : ZFSet.{u}) : ZFSet.{u} :=
+def ocaEvalNice (D τ GSet : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun k => ∃ t ∈ apply τ k, t ∈ GSet) D
 
 theorem mem_oca_evalNice {D τ GSet k : ZFSet.{u}} :
-    k ∈ oca_evalNice D τ GSet ↔ k ∈ D ∧ ∃ t ∈ apply τ k, t ∈ GSet :=
+    k ∈ ocaEvalNice D τ GSet ↔ k ∈ D ∧ ∃ t ∈ apply τ k, t ∈ GSet :=
   ZFSet.mem_sep
 
 theorem oca_evalNice_mem_ext (M : CTM.{u})
     {poset : ForcingPoset M.carrier} {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
     {D τ : ZFSet.{u}} (hDM : D ∈ M.carrier) (hτM : τ ∈ M.carrier) :
-    oca_evalNice D τ (genericSet poset G) ∈ (M.extend poset hG).carrier := by
+    ocaEvalNice D τ (genericSet poset G) ∈ (M.extend poset hG).carrier := by
   let MG := (M.extend poset hG).carrier
   have : TransitiveModel MG := (M.extend poset hG).model
   have hSub := subset_genericExtension poset hG.one_mem
@@ -5945,7 +5945,7 @@ theorem oca_evalNice_mem_ext (M : CTM.{u})
   exact ⟨fun ⟨U, hU, hkU, t, htU, htG⟩ => ⟨t, ⟨U, ⟨hU, hkU⟩, htU⟩, htG⟩,
     fun ⟨t, ⟨U, ⟨hU, hkU⟩, htU⟩, htG⟩ => ⟨U, hU, hkU, t, htU, htG⟩⟩
 
-/-- Semantic characterization of `oca_fsNiceMem`: holds iff `k ∈ oca_evalNice D τ K` in every
+/-- Semantic characterization of `ocaFsNiceMem`: holds iff `k ∈ ocaEvalNice D τ K` in every
 `P_α`-generic filter `K ∋ p`. -/
 private theorem oca_fsNiceMem_iff_forall_generic (M : CTM.{u}) {book α D τ p k : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
@@ -5955,10 +5955,10 @@ private theorem oca_fsNiceMem_iff_forall_generic (M : CTM.{u}) {book α D τ p k
     (hτIn : τ ∈ TransitiveModel.funsIn M.carrier D
       (cntSubsetsIn M.carrier (fsDomain M.carrier (aleph2In M.carrier))))
     (hp : p ∈ fsDomain M.carrier α) (hk : k ∈ D) :
-    oca_fsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τ p k ↔
+    ocaFsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τ p k ↔
       ∀ K : Set ZFSet.{u},
         IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc α hα) K → p ∈ K →
-        k ∈ oca_evalNice D τ
+        k ∈ ocaEvalNice D τ
           (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α hα) K) := by
   have : TransitiveModel M.carrier := M.model
   let Pα := fsIterPoset M.carrier book hBookM hBookFunc α hα
@@ -6011,13 +6011,13 @@ private theorem oca_fsNiceMem_iff_forall_generic (M : CTM.{u}) {book α D τ p k
     exact ⟨r, hK.subset hrK, hrq, t, htApp, hK.subset htK, hrt⟩
 
 /-- Build a `P_α`-name `σ ∈ M` whose generic valuation under every `P_α`-generic `K` equals
-`oca_evalNice D τ (genericSet P_α K)`. -/
+`ocaEvalNice D τ (genericSet P_α K)`. -/
 theorem oca_nameOfNice_exists {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) (hOneEmpty : poset.one = ∅) {D τ : ZFSet.{u}}
     (hDM : D ∈ M) (hτM : τ ∈ M) (hτF : IsFunction τ) :
     ∃ σ ∈ M, IsName poset.P σ ∧
       ∀ G : Set ZFSet.{u}, IsGeneric poset G →
-        val G σ = oca_evalNice D τ (genericSet poset G) := by
+        val G σ = ocaEvalNice D τ (genericSet poset G) := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
@@ -7082,10 +7082,10 @@ private theorem oca_local_force_names (M : CTM.{u}) {eFin book α τX τB q U_id
     (hReal0 : Realize (M.extend (fsIterPoset M.carrier book hBookM hBookFunc α
       (ZFSet.mem_insert_of_mem _ hα2)) hK₀).carrier oca_stage_local_formula (envOfList
       [U_idx, R,
-       oca_evalNice (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}))
+       ocaEvalNice (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}))
          τX (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α
            (ZFSet.mem_insert_of_mem _ hα2)) K₀),
-       oca_evalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
+       ocaEvalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
          τB (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α
            (ZFSet.mem_insert_of_mem _ hα2)) K₀),
        eFin, aleph1In M.carrier, ZFSet.omega.{u}, finSeqs ZFSet.omega.{u}])) :
@@ -7095,10 +7095,10 @@ private theorem oca_local_force_names (M : CTM.{u}) {eFin book α τX τB q U_id
     ∃ r ∈ Pα.P, Pα.Le r q ∧ ∃ g0Ant ∈ fsCntFuns M.carrier, ∃ F0Ant ∈ fsNicePreorders M.carrier,
       ∀ (K : Set ZFSet.{u}) (hK : IsGeneric Pα K), r ∈ K →
         Realize (M.extend Pα hK).carrier oca_stage_local_formula (envOfList
-          [oca_evalNice (aleph1In M.carrier) g0Ant (genericSet Pα K),
-           oca_evalNice (ZFSet.prod (aleph1In M.carrier)
+          [ocaEvalNice (aleph1In M.carrier) g0Ant (genericSet Pα K),
+           ocaEvalNice (ZFSet.prod (aleph1In M.carrier)
              (aleph1In M.carrier)) F0Ant (genericSet Pα K),
-           oca_evalNice DX τX (genericSet Pα K), oca_evalNice DB τB (genericSet Pα K), eFin,
+           ocaEvalNice DX τX (genericSet Pα K), ocaEvalNice DB τB (genericSet Pα K), eFin,
            aleph1In M.carrier, ZFSet.omega.{u}, finSeqs ZFSet.omega.{u}]) := by
   have : TransitiveModel M.carrier := M.model
   have hT := TransitiveModel.trans (M := M.carrier)
@@ -7172,16 +7172,16 @@ private theorem oca_local_force_names (M : CTM.{u}) {eFin book α τX τB q U_id
     | 7 => exact isName_check h0P (finSeqs ZFSet.omega.{u})
     | _ + 8 => exact isName_empty Pα.P
   have hVal0Eq : val K₀ ∘ ρN = envOfList
-      [U_idx, R, oca_evalNice DX τX (genericSet Pα K₀), oca_evalNice DB τB (genericSet Pα K₀),
+      [U_idx, R, ocaEvalNice DX τX (genericSet Pα K₀), ocaEvalNice DB τB (genericSet Pα K₀),
        eFin, aleph1In M.carrier, ZFSet.omega.{u}, finSeqs ZFSet.omega.{u}] := by
-    have hUeq : oca_evalNice (aleph1In M.carrier) g0Ant (genericSet Pα K₀) = U_idx := by
+    have hUeq : ocaEvalNice (aleph1In M.carrier) g0Ant (genericSet Pα K₀) = U_idx := by
       ext ξ; rw [mem_oca_evalNice]; constructor
       · rintro ⟨hξ, t, ht, htG⟩
         exact hValU ▸ (hg0Eval ξ hξ K₀ hK₀).mpr ⟨t, ht, (mem_genericSet hK₀.subset).mp htG⟩
       · intro hξU
         obtain ⟨t, ht, htK⟩ := (hg0Eval ξ (hUIdxSub hξU) K₀ hK₀).mp (hValU.symm ▸ hξU)
         exact ⟨hUIdxSub hξU, t, ht, (mem_genericSet hK₀.subset).mpr htK⟩
-    have hReq : oca_evalNice (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
+    have hReq : ocaEvalNice (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
         F0Ant (genericSet Pα K₀) = R := by
       ext pr; rw [mem_oca_evalNice]; constructor
       · rintro ⟨hpr, t, ht, htG⟩
@@ -7218,9 +7218,9 @@ private theorem oca_local_force_names (M : CTM.{u}) {eFin book α τX τB q U_id
     ⟨r₀, hK.upward hrK (hK₀.subset hr₀K₀) hrr₀, hr₀Forc⟩
   have h0K : (∅ : ZFSet.{u}) ∈ K := hK.one_mem
   have hValKEq : val K ∘ ρN = envOfList
-      [oca_evalNice (aleph1In M.carrier) g0Ant (genericSet Pα K),
-       oca_evalNice (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) F0Ant (genericSet Pα K),
-       oca_evalNice DX τX (genericSet Pα K), oca_evalNice DB τB (genericSet Pα K), eFin,
+      [ocaEvalNice (aleph1In M.carrier) g0Ant (genericSet Pα K),
+       ocaEvalNice (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) F0Ant (genericSet Pα K),
+       ocaEvalNice DX τX (genericSet Pα K), ocaEvalNice DB τB (genericSet Pα K), eFin,
        aleph1In M.carrier, ZFSet.omega.{u}, finSeqs ZFSet.omega.{u}] := by
     funext i; match i with
     | 0 => simp only [envOfList_cons, Function.comp_apply, envCons_zero, hσUVal K hK, ρN]
@@ -7392,14 +7392,14 @@ private theorem oca_local_condition_r (M : CTM.{u}) {eFin book α τX τB r g0An
         (ZFSet.mem_insert_of_mem _ hα2)) K),
       r ∈ K → Realize (M.extend (fsIterPoset M.carrier book hBookM hBookFunc α
         (ZFSet.mem_insert_of_mem _ hα2)) hK).carrier oca_stage_local_formula (envOfList
-        [oca_evalNice (aleph1In M.carrier) g0Ant (genericSet
+        [ocaEvalNice (aleph1In M.carrier) g0Ant (genericSet
            (fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)) K),
-         oca_evalNice (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) F0Ant (genericSet
+         ocaEvalNice (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) F0Ant (genericSet
            (fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)) K),
-         oca_evalNice (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}))
+         ocaEvalNice (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}))
            τX (genericSet
              (fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)) K),
-         oca_evalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
+         ocaEvalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
            τB (genericSet
              (fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)) K),
          eFin, aleph1In M.carrier, ZFSet.omega.{u}, finSeqs ZFSet.omega.{u}])) :
@@ -7412,8 +7412,8 @@ private theorem oca_local_condition_r (M : CTM.{u}) {eFin book α τX τB r g0An
         let GK := genericSet Pα K
         let UK := fsEvalSet M.carrier g_r GK
         let RK := fsEvalRel M.carrier F_r GK
-        let EXK := oca_evalNice DX τX GK
-        let BK := oca_evalNice DB τB GK
+        let EXK := ocaEvalNice DX τX GK
+        let BK := ocaEvalNice DB τB GK
         (∀ ξ ∈ UK, ∀ a ∈ apply eFin ξ, ∀ b ∈ apply eFin ξ, a ≠ b →
           (∃ n ∈ ZFSet.omega.{u}, ∃ m₁ ∈ ZFSet.omega.{u}, ∃ m₂ ∈ ZFSet.omega.{u}, m₁ ≠ m₂ ∧
             ZFSet.pair a (ZFSet.pair n m₁) ∈ EXK ∧ ZFSet.pair b (ZFSet.pair n m₂) ∈ EXK) ∧
@@ -7484,8 +7484,8 @@ private theorem oca_local_condition_r (M : CTM.{u}) {eFin book α τX τB r g0An
       let GK := genericSet Pα K
       let UK := fsEvalSet M.carrier g_r GK
       let RK := fsEvalRel M.carrier F_r GK
-      let EXK := oca_evalNice DX τX GK
-      let BK := oca_evalNice DB τB GK
+      let EXK := ocaEvalNice DX τX GK
+      let BK := ocaEvalNice DB τB GK
       ((∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ξ ∈ RK) ∧
        (∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ∅ ∈ RK) ∧
        (∀ ξ ∈ aleph1In M.carrier, ∀ η ∈ aleph1In M.carrier, ∀ ζ ∈ aleph1In M.carrier,
@@ -7510,23 +7510,23 @@ private theorem oca_local_condition_r (M : CTM.{u}) {eFin book α τX τB r g0An
     have h1EqK : aleph1In MK = aleph1In M.carrier := ccc_aleph1In_eq M Pα hCCC hK
     have hFinEqK : nsvFinSubsetsIn MK (aleph1In MK) =
         nsvFinSubsetsIn M.carrier (aleph1In M.carrier) := oca_nsvFinSubsetsIn_eq hSubK h1EqK
-    have hUEq : oca_evalNice (aleph1In M.carrier) g0Ant (genericSet Pα K) =
+    have hUEq : ocaEvalNice (aleph1In M.carrier) g0Ant (genericSet Pα K) =
         fsEvalSet M.carrier g_r (genericSet Pα K) := by
       ext ξ; rw [mem_oca_evalNice, mem_fsEvalSet]
       refine and_congr_right fun hξ => ?_
       have h1 := (hg_rEval K hK ξ hξ).1 r (ZFSet.mem_singleton.mpr rfl) hrK
       rw [hgMapApp] at h1; simpa only [mem_genericSet hK.subset] using h1.symm
-    have hREq : oca_evalNice (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
+    have hREq : ocaEvalNice (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
         F0Ant (genericSet Pα K) = fsEvalRel M.carrier F_r (genericSet Pα K) := by
       ext pr; rw [mem_oca_evalNice, fsEvalRel, ZFSet.mem_sep]
       refine and_congr_right fun hpr => ?_
       have h1 := (hF_rEval K hK pr hpr).1 r (ZFSet.mem_singleton.mpr rfl) hrK
       rw [hFMapApp] at h1; simpa only [mem_genericSet hK.subset] using h1.symm
     have hRealK : Realize MK oca_stage_local_formula (envOfList
-        [oca_evalNice (aleph1In M.carrier) g0Ant (genericSet Pα K),
-         oca_evalNice (ZFSet.prod (aleph1In M.carrier)
+        [ocaEvalNice (aleph1In M.carrier) g0Ant (genericSet Pα K),
+         ocaEvalNice (ZFSet.prod (aleph1In M.carrier)
            (aleph1In M.carrier)) F0Ant (genericSet Pα K),
-         oca_evalNice DX τX (genericSet Pα K), oca_evalNice DB τB (genericSet Pα K),
+         ocaEvalNice DX τX (genericSet Pα K), ocaEvalNice DB τB (genericSet Pα K),
          eFin, aleph1In M.carrier, ZFSet.omega.{u}, finSeqs ZFSet.omega.{u}]) := hForcR K hK hrK
     rw [hUEq, hREq, ← h1EqK] at hRealK
     have heFinFK : ZFSet.IsFunc (aleph1In MK) (nsvFinSubsetsIn MK (aleph1In MK)) eFin := by
@@ -7566,9 +7566,9 @@ private theorem oca_stage_local_witness (M : CTM.{u}) (hGCH : GCHIn M.carrier)
         (ZFSet.mem_insert_of_mem _ hα2)) K), p₁ ∈ K →
       let Pα := fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)
       let MG := (M.extend Pα hK).carrier
-      let EX := oca_evalNice (ZFSet.prod (aleph1In M.carrier)
+      let EX := ocaEvalNice (ZFSet.prod (aleph1In M.carrier)
         (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX (genericSet Pα K)
-      let B := oca_evalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
+      let B := ocaEvalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
         τB (genericSet Pα K)
       ∃ xEnum ∈ MG, ZFSet.IsFunc (aleph1In MG) (omegaFunsIn MG) xEnum ∧
         (∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
@@ -7660,13 +7660,13 @@ private theorem oca_stage_local_witness (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       obtain ⟨kt, rfl⟩ := mem_omega_iff.mp hntW
       have hFinBind (k : ℕ) (u a' : ZFSet.{u}) (huF : ZFSet.IsFunc (zfNat k) ZFSet.omega.{u} u)
           (ha'1 : a' ∈ aleph1In M.carrier)
-          (hall : ∀ pr ∈ u, ZFSet.pair a' pr ∈ oca_evalNice DX τX (genericSet Pα K)) :
+          (hall : ∀ pr ∈ u, ZFSet.pair a' pr ∈ ocaEvalNice DX τX (genericSet Pα K)) :
           ∀ w₀ ∈ K, ∃ w ∈ K, Pα.Le w w₀ ∧ ∀ pr ∈ u,
-            oca_fsNiceMem Pα.P Pα.le τX w (ZFSet.pair a' pr) := by
+            ocaFsNiceMem Pα.P Pα.le τX w (ZFSet.pair a' pr) := by
         intro w₀ hw₀
         have hStep : ∀ m ≤ k, ∃ w ∈ K, Pα.Le w w₀ ∧ ∀ i < m, ∀ pr ∈ u,
             ZFSet.pair (zfNat i) (apply u (zfNat i)) = pr →
-            oca_fsNiceMem Pα.P Pα.le τX w (ZFSet.pair a' pr) := by
+            ocaFsNiceMem Pα.P Pα.le τX w (ZFSet.pair a' pr) := by
           intro m; induction m with
           | zero => exact fun _ => ⟨w₀, hw₀, Pα.le_refl w₀ (hK.subset hw₀), fun _ h =>
             (Nat.not_lt_zero _ h).elim⟩
@@ -7779,11 +7779,11 @@ private theorem oca_stage_pick_maps {M : Set ZFSet.{u}} [TransitiveModel M]
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ∃ r gf, ρ 0 = ZFSet.pair r gf ∧ r ∈ ρ 1 ∧
           ∃ g ∈ ρ 2, ∃ F ∈ ρ 3, gf = ZFSet.pair g F ∧
-            oca_goodPairRaw (ρ 4) (ρ 5) (ρ 6) r (ρ 7) (ρ 8) g F
+            ocaGoodPairRaw (ρ 4) (ρ 5) (ρ 6) r (ρ 7) (ρ 8) g F
               (ρ 9) (ρ 10) (ρ 11) (ρ 12) (ρ 2) (ρ 13) ∧
             ∃ ξ ∈ ρ 14, ZFSet.pair ξ (ZFSet.pair g F) ∈ ρ 15 ∧
               ∀ η ∈ ξ, ∀ g' ∈ ρ 2, ∀ F' ∈ ρ 3, ZFSet.pair η (ZFSet.pair g' F') ∈ ρ 15 →
-                ¬ oca_goodPairRaw (ρ 4) (ρ 5) (ρ 6) r (ρ 7) (ρ 8) g' F'
+                ¬ ocaGoodPairRaw (ρ 4) (ρ 5) (ρ 6) r (ρ 7) (ρ 8) g' F'
                   (ρ 9) (ρ 10) (ρ 11) (ρ 12) (ρ 2) (ρ 13)) :=
       PureDelta0.bex_pair 0 ((PureDelta0.mem 1 3).and
         (PureDelta0.bex 4 (PureDelta0.bex 6 ((PureDelta0.isPair 1 0 2).and
@@ -8021,9 +8021,9 @@ theorem oca_stage_witness_exists (M : CTM.{u}) (hGCH : GCHIn M.carrier)
         (ZFSet.mem_insert_of_mem _ hα2)) K), p₁ ∈ K →
       let Pα := fsIterPoset M.carrier book hBookM hBookFunc α (ZFSet.mem_insert_of_mem _ hα2)
       let MG := (M.extend Pα hK).carrier
-      let EX := oca_evalNice (ZFSet.prod (aleph1In M.carrier)
+      let EX := ocaEvalNice (ZFSet.prod (aleph1In M.carrier)
         (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX (genericSet Pα K)
-      let B := oca_evalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
+      let B := ocaEvalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
         τB (genericSet Pα K)
       ∃ xEnum ∈ MG, ZFSet.IsFunc (aleph1In MG) (omegaFunsIn MG) xEnum ∧
         (∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
@@ -8055,7 +8055,7 @@ theorem oca_stage_witness_exists (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hGoodM : GoodLocal ∈ M.carrier := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 2 ∧ ∃ g ∈ ρ 3, ∃ F ∈ ρ 4,
-          oca_goodPairRaw (ρ 5) (ρ 6) (ρ 2) (ρ 0) (ρ 7) (ρ 8) g F
+          ocaGoodPairRaw (ρ 5) (ρ 6) (ρ 2) (ρ 0) (ρ 7) (ρ 8) g F
             (ρ 9) (ρ 10) (ρ 11) (ρ 12) (ρ 3) (ρ 13)) :=
       (PureDelta0.pair_mem 0 1 2).and
         (PureDelta0.bex 3 (PureDelta0.bex 5
@@ -9115,7 +9115,7 @@ private theorem oca_final_step4_allGen (M : CTM.{u})
     (hσXVal : ∀ (K : Set ZFSet.{u}),
       IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
         (ZFSet.mem_insert _ _)) K →
-      val K σX = oca_evalNice (ZFSet.prod (aleph1In M.carrier)
+      val K σX = ocaEvalNice (ZFSet.prod (aleph1In M.carrier)
         (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τXAnt
         (genericSet (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
           (ZFSet.mem_insert _ _)) K))
@@ -9125,7 +9125,7 @@ private theorem oca_final_step4_allGen (M : CTM.{u})
     (hσBVal : ∀ (K : Set ZFSet.{u}),
       IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
         (ZFSet.mem_insert _ _)) K →
-      val K σB = oca_evalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
+      val K σB = ocaEvalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
         τBAnt (genericSet (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
           (ZFSet.mem_insert _ _)) K))
     (hp₁P2 : p₁ ∈ fsDomain M.carrier (aleph2In M.carrier))
@@ -9143,8 +9143,8 @@ private theorem oca_final_step4_allGen (M : CTM.{u})
     let DB := ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})
     ∀ K : Set ZFSet.{u}, ∀ (hK : IsGeneric Pα K), p₁ ∈ K →
       let MK := (M.extend Pα hK).carrier
-      let EXK := oca_evalNice DX τXAnt (genericSet Pα K)
-      let BK := oca_evalNice DB τBAnt (genericSet Pα K)
+      let EXK := ocaEvalNice DX τXAnt (genericSet Pα K)
+      let BK := ocaEvalNice DB τBAnt (genericSet Pα K)
       ∃ xE ∈ MK, ZFSet.IsFunc (aleph1In MK) (omegaFunsIn MK) xE ∧
         (∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
           ZFSet.pair a (ZFSet.pair n m) ∈ EXK ↔ ZFSet.pair n m ∈ apply xE a) ∧
@@ -9192,21 +9192,21 @@ private theorem oca_final_step4_allGen (M : CTM.{u})
   have hSubKG' : MK ⊆ MG' := fsIter_extend_subset hBookM hBookFunc h2I hαI hαSub hK hG' hInterK
   have h1EqK : aleph1In MK = aleph1In M.carrier := ccc_aleph1In_eq M Pα hCCCα hK
   have h1EqG' : aleph1In MG' = aleph1In M.carrier := ccc_aleph1In_eq M P₂ hCCC₂ hG'
-  have hEXEq : oca_evalNice DX τXAnt (genericSet Pα K) =
-      oca_evalNice DX τXAnt (genericSet P₂ G') := by
+  have hEXEq : ocaEvalNice DX τXAnt (genericSet Pα K) =
+      ocaEvalNice DX τXAnt (genericSet P₂ G') := by
     ext k; rw [mem_oca_evalNice, mem_oca_evalNice]
     refine and_congr_right fun hk => exists_congr fun t => and_congr_right fun ht => ?_
     rw [mem_genericSet hK.subset, mem_genericSet hG'.subset, ← hInterK]
     exact ⟨fun h => h.1, fun h => ⟨h, hτXInα k hk t ht⟩⟩
-  have hBEq : oca_evalNice DB τBAnt (genericSet Pα K) =
-      oca_evalNice DB τBAnt (genericSet P₂ G') := by
+  have hBEq : ocaEvalNice DB τBAnt (genericSet Pα K) =
+      ocaEvalNice DB τBAnt (genericSet P₂ G') := by
     ext k; rw [mem_oca_evalNice, mem_oca_evalNice]
     refine and_congr_right fun hk => exists_congr fun t => and_congr_right fun ht => ?_
     rw [mem_genericSet hK.subset, mem_genericSet hG'.subset, ← hInterK]
     exact ⟨fun h => h.1, fun h => ⟨h, hτBInα k hk t ht⟩⟩
   have h0G' : (∅ : ZFSet.{u}) ∈ G' := hG'.one_mem
-  have hValG'Eq : val G' ∘ ρN = envOfList [oca_evalNice DX τXAnt (genericSet P₂ G'),
-      oca_evalNice DB τBAnt (genericSet P₂ G'), aleph1In MG', ZFSet.omega.{u},
+  have hValG'Eq : val G' ∘ ρN = envOfList [ocaEvalNice DX τXAnt (genericSet P₂ G'),
+      ocaEvalNice DB τBAnt (genericSet P₂ G'), aleph1In MG', ZFSet.omega.{u},
       finSeqs ZFSet.omega.{u}] := by
     funext i; match i with
     | 0 => simp only [envOfList_cons, Function.comp_apply, envCons_zero, hσXVal G' hG', ρN, DX, P₂]
@@ -9234,7 +9234,7 @@ private theorem oca_final_step4_allGen (M : CTM.{u})
       obtain ⟨m, hm, hIn, hUniq⟩ := hTotG' a (h1EqG'.symm ▸ h1EqK ▸ ha) n hn
       exact ⟨m, hm, hEXEq.symm ▸ hIn, fun m' hm' hIn' => hUniq m' hm' (hEXEq ▸ hIn')⟩
   have hIffK : ∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
-      ZFSet.pair a (ZFSet.pair n m) ∈ oca_evalNice DX τXAnt (genericSet Pα K) ↔
+      ZFSet.pair a (ZFSet.pair n m) ∈ ocaEvalNice DX τXAnt (genericSet Pα K) ↔
       ZFSet.pair n m ∈ apply xE a := fun a ha => hIffK0 a (h1EqK.symm ▸ ha)
   have hRanEqX' : ran xE = X' := ZFSet.ext fun x => ⟨fun hx => by
     obtain ⟨a, hax⟩ := mem_ran.mp hx
@@ -9426,7 +9426,7 @@ theorem oca_final_J_unb (M : CTM.{u}) {eFin book α p₁ gU : ZFSet.{u}}
         (∃ ξ ∈ ρ 1, ZFSet.pair (ρ 2) ξ ∈ ρ 0 ∧
           ∃ p' ∈ ρ 5, ((∀ z ∈ p', z ∈ ρ 0 ∧ ∃ β ∈ ρ 2, ∃ ζ ∈ ρ 1, z = ZFSet.pair β ζ) ∧
             (∀ z ∈ ρ 0, (∃ β ∈ ρ 2, ∃ ζ ∈ ρ 1, z = ZFSet.pair β ζ) → z ∈ p')) ∧
-          oca_fsInARaw (ρ 2) (ρ 3) (ρ 4) p' ξ (ρ 5) ∧
+          ocaFsInARaw (ρ 2) (ρ 3) (ρ 4) p' ξ (ρ 5) ∧
           ∃ S ∈ ran (ρ 6), ZFSet.pair ξ S ∈ ρ 6 ∧ ∃ δ ∈ S, ρ 7 ∈ δ) ∨
         ∀ w ∈ ρ 5, ZFSet.pair w (ρ 0) ∈ ρ 8 → ZFSet.pair w (ρ 9) ∉ ρ 8) :=
       (PureDelta0.bex 1 ((PureDelta0.pair_mem 3 0 1).and
@@ -9455,7 +9455,7 @@ theorem oca_final_J_unb (M : CTM.{u}) {eFin book α p₁ gU : ZFSet.{u}}
           ∃ p' ∈ fsDomain M.carrier (aleph2In M.carrier),
             ((∀ z ∈ p', z ∈ p ∧ ∃ β ∈ α, ∃ ζ ∈ aleph1In M.carrier, z = ZFSet.pair β ζ) ∧
              (∀ z ∈ p, (∃ β ∈ α, ∃ ζ ∈ aleph1In M.carrier, z = ZFSet.pair β ζ) → z ∈ p')) ∧
-            oca_fsInARaw α (fsIterLe M.carrier book α) gU p' ξ
+            ocaFsInARaw α (fsIterLe M.carrier book α) gU p' ξ
               (fsDomain M.carrier (aleph2In M.carrier)) ∧
             ∃ S ∈ ran eFin, ZFSet.pair ξ S ∈ eFin ∧ ∃ δ ∈ S, γ ∈ δ) ∨
         ∀ w ∈ P₂.P, P₂.Le w p → ¬ P₂.Le w p₁) P₂.P := by
@@ -9544,16 +9544,16 @@ private theorem oca_final_diff_dense (M : CTM.{u}) {book α τXAnt EX xEnum δ�
     (hxFunc : ZFSet.IsFunc (aleph1In M.carrier) (omegaFunsIn MG) xEnum)
     (hEXIff : ∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
       ZFSet.pair a (ZFSet.pair n m) ∈ EX ↔ ZFSet.pair n m ∈ apply xEnum a)
-    (hEXEqK : oca_evalNice (ZFSet.prod (aleph1In M.carrier)
+    (hEXEqK : ocaEvalNice (ZFSet.prod (aleph1In M.carrier)
       (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τXAnt
       (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α
         (ZFSet.mem_insert_of_mem _ hα2)) K) = EX)
     (hDiffD : ∀ q ∈ fsDomain M.carrier α, ZFSet.pair q w ∈ fsIterLe M.carrier book α →
       ∃ r ∈ fsDomain M.carrier α, ZFSet.pair r q ∈ fsIterLe M.carrier book α ∧
         ∃ n ∈ ZFSet.omega.{u}, ∃ m₁ ∈ ZFSet.omega.{u}, ∃ m₂ ∈ ZFSet.omega.{u}, m₁ ≠ m₂ ∧
-        oca_fsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τXAnt r
+        ocaFsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τXAnt r
           (ZFSet.pair δ₁ (ZFSet.pair n m₁)) ∧
-        oca_fsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τXAnt r
+        ocaFsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τXAnt r
           (ZFSet.pair δ₂ (ZFSet.pair n m₂))) :
     apply xEnum δ₁ ≠ apply xEnum δ₂ := by
   have : TransitiveModel M.carrier := M.model
@@ -9572,14 +9572,14 @@ private theorem oca_final_diff_dense (M : CTM.{u}) {book α τXAnt EX xEnum δ�
   have hwPα := hK.subset hwK
   let D1 := ZFSet.sep (fun r => (∃ n ∈ ZFSet.omega.{u}, ∃ m₁ ∈ ZFSet.omega.{u},
       ∃ m₂ ∈ ZFSet.omega.{u}, m₁ ≠ m₂ ∧
-      oca_fsNiceMem Pα.P Pα.le τXAnt r (ZFSet.pair δ₁ (ZFSet.pair n m₁)) ∧
-      oca_fsNiceMem Pα.P Pα.le τXAnt r (ZFSet.pair δ₂ (ZFSet.pair n m₂))) ∨
+      ocaFsNiceMem Pα.P Pα.le τXAnt r (ZFSet.pair δ₁ (ZFSet.pair n m₁)) ∧
+      ocaFsNiceMem Pα.P Pα.le τXAnt r (ZFSet.pair δ₂ (ZFSet.pair n m₂))) ∨
       ∀ u ∈ Pα.P, Pα.Le u r → ¬ Pα.Le u w) Pα.P
   have hD1M : D1 ∈ M.carrier := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         (∃ n ∈ ρ 1, ∃ m₁ ∈ ρ 1, ∃ m₂ ∈ ρ 1, m₁ ≠ m₂ ∧
-          oca_fsNiceMem3Raw (ρ 2) (ρ 3) (ρ 4) (ρ 0) (ρ 5) n m₁ (ρ 7) ∧
-          oca_fsNiceMem3Raw (ρ 2) (ρ 3) (ρ 4) (ρ 0) (ρ 6) n m₂ (ρ 7)) ∨
+          ocaFsNiceMem3Raw (ρ 2) (ρ 3) (ρ 4) (ρ 0) (ρ 5) n m₁ (ρ 7) ∧
+          ocaFsNiceMem3Raw (ρ 2) (ρ 3) (ρ 4) (ρ 0) (ρ 6) n m₂ (ρ 7)) ∨
         ∀ u ∈ ρ 8, ZFSet.pair u (ρ 0) ∈ ρ 3 → ZFSet.pair u (ρ 9) ∉ ρ 3) :=
       (PureDelta0.bex 1 (PureDelta0.bex 2 (PureDelta0.bex 3
         ((PureDelta0.eq 1 0).not.and
@@ -9644,20 +9644,20 @@ private theorem oca_final_edge_dense (M : CTM.{u}) {book α τXAnt τBAnt EX B x
     (hwK : w ∈ K)
     (hEXIff : ∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
       ZFSet.pair a (ZFSet.pair n m) ∈ EX ↔ ZFSet.pair n m ∈ apply xEnum a)
-    (hEXEqK : oca_evalNice (ZFSet.prod (aleph1In M.carrier)
+    (hEXEqK : ocaEvalNice (ZFSet.prod (aleph1In M.carrier)
       (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τXAnt
       (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α
         (ZFSet.mem_insert_of_mem _ hα2)) K) = EX)
-    (hBEqK : oca_evalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τBAnt
+    (hBEqK : ocaEvalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τBAnt
       (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α
         (ZFSet.mem_insert_of_mem _ hα2)) K) = B)
     (hEdgeD : ∀ q ∈ fsDomain M.carrier α, ZFSet.pair q w ∈ fsIterLe M.carrier book α →
       ∃ r ∈ fsDomain M.carrier α, ZFSet.pair r q ∈ fsIterLe M.carrier book α ∧
         ∃ s ∈ finSeqs ZFSet.omega.{u}, ∃ t ∈ finSeqs ZFSet.omega.{u},
-        oca_fsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τBAnt r (ZFSet.pair s t) ∧
-        (∀ pr ∈ s, oca_fsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τXAnt r
+        ocaFsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τBAnt r (ZFSet.pair s t) ∧
+        (∀ pr ∈ s, ocaFsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τXAnt r
           (ZFSet.pair δ₁ pr)) ∧
-        (∀ pr ∈ t, oca_fsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τXAnt r
+        (∀ pr ∈ t, ocaFsNiceMem (fsDomain M.carrier α) (fsIterLe M.carrier book α) τXAnt r
           (ZFSet.pair δ₂ pr))) :
     OCAOpenPair B (apply xEnum δ₁) (apply xEnum δ₂) := by
   have : TransitiveModel M.carrier := M.model
@@ -9680,16 +9680,16 @@ private theorem oca_final_edge_dense (M : CTM.{u}) {book α τXAnt τBAnt EX B x
   have hτBM := ((TransitiveModel.mem_funsIn hDBM hCnt2M).mp hτB).1
   have hwPα := hK.subset hwK
   let D2 := ZFSet.sep (fun r => (∃ s ∈ finSeqs ZFSet.omega.{u}, ∃ t ∈ finSeqs ZFSet.omega.{u},
-      oca_fsNiceMem Pα.P Pα.le τBAnt r (ZFSet.pair s t) ∧
-      (∀ pr ∈ s, oca_fsNiceMem Pα.P Pα.le τXAnt r (ZFSet.pair δ₁ pr)) ∧
-      (∀ pr ∈ t, oca_fsNiceMem Pα.P Pα.le τXAnt r (ZFSet.pair δ₂ pr))) ∨
+      ocaFsNiceMem Pα.P Pα.le τBAnt r (ZFSet.pair s t) ∧
+      (∀ pr ∈ s, ocaFsNiceMem Pα.P Pα.le τXAnt r (ZFSet.pair δ₁ pr)) ∧
+      (∀ pr ∈ t, ocaFsNiceMem Pα.P Pα.le τXAnt r (ZFSet.pair δ₂ pr))) ∨
       ∀ u ∈ Pα.P, Pα.Le u r → ¬ Pα.Le u w) Pα.P
   have hD2M : D2 ∈ M.carrier := by
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         (∃ s ∈ ρ 1, ∃ t ∈ ρ 1,
-          oca_fsNameMemRaw (ρ 2) (ρ 3) (ρ 4) (ρ 0) s t (ρ 8) ∧
-          (∀ pr ∈ s, oca_fsNameMemRaw (ρ 2) (ρ 3) (ρ 5) (ρ 0) (ρ 6) pr (ρ 8)) ∧
-          (∀ pr ∈ t, oca_fsNameMemRaw (ρ 2) (ρ 3) (ρ 5) (ρ 0) (ρ 7) pr (ρ 8))) ∨
+          ocaFsNameMemRaw (ρ 2) (ρ 3) (ρ 4) (ρ 0) s t (ρ 8) ∧
+          (∀ pr ∈ s, ocaFsNameMemRaw (ρ 2) (ρ 3) (ρ 5) (ρ 0) (ρ 6) pr (ρ 8)) ∧
+          (∀ pr ∈ t, ocaFsNameMemRaw (ρ 2) (ρ 3) (ρ 5) (ρ 0) (ρ 7) pr (ρ 8))) ∨
         ∀ u ∈ ρ 9, ZFSet.pair u (ρ 0) ∈ ρ 3 → ZFSet.pair u (ρ 10) ∉ ρ 3) :=
       (PureDelta0.bex 1 (PureDelta0.bex 2
         ((oca_pd_fsNameMemRaw 4 5 6 2 1 0 10).and
@@ -9777,11 +9777,11 @@ theorem oca_final_J_clique (M : CTM.{u})
     (hxFunc : ZFSet.IsFunc (aleph1In M.carrier) (omegaFunsIn MG) xEnum)
     (hEXIff : ∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
       ZFSet.pair a (ZFSet.pair n m) ∈ EX ↔ ZFSet.pair n m ∈ apply xEnum a)
-    (hEXEqK : oca_evalNice (ZFSet.prod (aleph1In M.carrier)
+    (hEXEqK : ocaEvalNice (ZFSet.prod (aleph1In M.carrier)
       (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τXAnt
       (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α
         (ZFSet.mem_insert_of_mem _ hα2)) K) = EX)
-    (hBEqK : oca_evalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τBAnt
+    (hBEqK : ocaEvalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})) τBAnt
       (genericSet (fsIterPoset M.carrier book hBookM hBookFunc α
         (ZFSet.mem_insert_of_mem _ hα2)) K) = B)
     (hH'Sub : H' ⊆ aleph1In M.carrier)
@@ -9871,11 +9871,11 @@ private theorem oca_final_step2_names (M : CTM.{u}) {book EX B : ZFSet.{u}}
       ∃ σX ∈ M.carrier, ∃ σB ∈ M.carrier, ∃ p₁ ∈ G,
         IsName P₂.P σX ∧ IsName P₂.P σB ∧
         (∀ (K : Set ZFSet.{u}), IsGeneric P₂ K →
-          val K σX = oca_evalNice DX τXAnt (genericSet P₂ K)) ∧
+          val K σX = ocaEvalNice DX τXAnt (genericSet P₂ K)) ∧
         (∀ (K : Set ZFSet.{u}), IsGeneric P₂ K →
-          val K σB = oca_evalNice DB τBAnt (genericSet P₂ K)) ∧
-        oca_evalNice DX τXAnt (genericSet P₂ G) = EX ∧
-        oca_evalNice DB τBAnt (genericSet P₂ G) = B ∧
+          val K σB = ocaEvalNice DB τBAnt (genericSet P₂ K)) ∧
+        ocaEvalNice DX τXAnt (genericSet P₂ G) = EX ∧
+        ocaEvalNice DB τBAnt (genericSet P₂ G) = B ∧
         Forces P₂ oca_outer_formula p₁
           (envOfList [σX, σB, check ∅ (aleph1In M.carrier), check ∅ ZFSet.omega.{u},
             check ∅ (finSeqs ZFSet.omega.{u})]) := by
@@ -9934,14 +9934,14 @@ private theorem oca_final_step2_names (M : CTM.{u}) {book EX B : ZFSet.{u}}
     | 3 => exact isName_check P₂.one_mem_P ZFSet.omega.{u}
     | 4 => exact isName_check P₂.one_mem_P (finSeqs ZFSet.omega.{u})
     | _ + 5 => exact isName_empty P₂.P
-  have hEXEqG : oca_evalNice DX τXAnt (genericSet P₂ G) = EX := by
+  have hEXEqG : ocaEvalNice DX τXAnt (genericSet P₂ G) = EX := by
     ext k; rw [mem_oca_evalNice]; constructor
     · rintro ⟨hk, t, ht, htG⟩
       exact hValEX0 ▸ (hτXEval k hk G hG).mpr ⟨t, ht, (mem_genericSet hG.subset).mp htG⟩
     · intro hkEX
       obtain ⟨t, ht, htG⟩ := (hτXEval k (hEXSub hkEX) G hG).mp (hValEX0.symm ▸ hkEX)
       exact ⟨hEXSub hkEX, t, ht, (mem_genericSet hG.subset).mpr htG⟩
-  have hBEqG : oca_evalNice DB τBAnt (genericSet P₂ G) = B := by
+  have hBEqG : ocaEvalNice DB τBAnt (genericSet P₂ G) = B := by
     ext k; rw [mem_oca_evalNice]; constructor
     · rintro ⟨hk, t, ht, htG⟩
       exact hValB0 ▸ (hτBEval k hk G hG).mpr ⟨t, ht, (mem_genericSet hG.subset).mp htG⟩
@@ -10169,12 +10169,12 @@ private theorem oca_fsIter_satisfies_OCAAleph1In (M : CTM.{u}) (hGCH : GCHIn M.c
       oca_final_J_unb M heFinM heFinF hBookM hBookFunc hα2 hp₁P2 hRestrP₁ hgUIn hGoodα.2.2.2
         hG hp₁G hRestrMemK γ hγ1
     exact ⟨δ, (hJIff δ).mpr ⟨hδ1, hEx⟩, hγδ⟩
-  have hEXEqK : oca_evalNice DX τXAnt (genericSet Pα K) = EX := by
+  have hEXEqK : ocaEvalNice DX τXAnt (genericSet Pα K) = EX := by
     rw [← hEXEqG]; ext k; rw [mem_oca_evalNice, mem_oca_evalNice]
     refine and_congr_right fun hk => exists_congr fun t => and_congr_right fun ht => ?_
     rw [mem_genericSet hK.subset, mem_genericSet hG.subset]
     exact ⟨fun h => h.1, fun h => ⟨h, hτXInα k hk t ht⟩⟩
-  have hBEqK : oca_evalNice DB τBAnt (genericSet Pα K) = B := by
+  have hBEqK : ocaEvalNice DB τBAnt (genericSet Pα K) = B := by
     rw [← hBEqG]; ext k; rw [mem_oca_evalNice, mem_oca_evalNice]
     refine and_congr_right fun hk => exists_congr fun t => and_congr_right fun ht => ?_
     rw [mem_genericSet hK.subset, mem_genericSet hG.subset]

@@ -82,14 +82,14 @@ private theorem exists_book {M : Set ZFSet.{u}} [TransitiveModel M]
     hEnumPairF hTagF hMaBookF hTrivFM
   classical
   let G (α r : ZFSet.{u}) : ZFSet.{u} :=
-    ZFSet.pair (oca_book_stepLe M α r)
+    ZFSet.pair (ocaBookStepLe M α r)
       (if h : α ∈
-        aleph2In M then Classical.choose (hExUniqF α h (oca_book_stepLe M α r)).exists else trivF)
+        aleph2In M then Classical.choose (hExUniqF α h (ocaBookStepLe M α r)).exists else trivF)
   have hGM : ∀ α ∈ M, ∀ r ∈ M, G α r ∈ M := fun α hαM r hrM => by
     refine TransitiveModel.pair_mem (oca_book_stepLe_mem hαM hrM) ?_
     by_cases h : α ∈ aleph2In M
     · rw [dite_eq_left h]; exact hT hPreM (Classical.choose_spec (hExUniqF α h
-        (oca_book_stepLe M α r)).exists).1
+        (ocaBookStepLe M α r)).exists).1
     · rw [dite_eq_right h]; exact hT hPreM hTrivFM
   have hGDef : Definable3 M (fun α r y => y = G α r) :=
     oca_book_G_def heFinM hEnumPairM hTagM hMaBookM hOcaBookM hTrivFM hExUniqF
@@ -114,12 +114,12 @@ private theorem exists_book {M : Set ZFSet.{u}} [TransitiveModel M]
       simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
       (TransitiveModel.prod_mem h2M hPreM)
   have hGraphVal : ∀ α (hα : α ∈ aleph2In M),
-      wfRec G α = ZFSet.pair (oca_book_stepLe M α (wfRecGraph G α))
-        (Classical.choose (hExUniqF α hα (oca_book_stepLe M α (wfRecGraph G α))).exists) := by
+      wfRec G α = ZFSet.pair (ocaBookStepLe M α (wfRecGraph G α))
+        (Classical.choose (hExUniqF α hα (ocaBookStepLe M α (wfRecGraph G α))).exists) := by
     intro α hα; rw [wfRec_eq]; dsimp only [G]; rw [dite_eq_left hα]
   have hBookF : ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) book := by
     refine ⟨ZFSet.sep_subset, fun α hα => ?_⟩
-    set leα := oca_book_stepLe M α (wfRecGraph G α)
+    set leα := ocaBookStepLe M α (wfRecGraph G α)
     set F := Classical.choose (hExUniqF α hα leα).exists
     have hFN : F ∈ fsNicePreorders M := (Classical.choose_spec (hExUniqF α hα leα).exists).1
     have hGpr : ZFSet.pair α (ZFSet.pair leα F) ∈ graph :=
@@ -136,9 +136,9 @@ private theorem exists_book {M : Set ZFSet.{u}} [TransitiveModel M]
     exact (ZFSet.pair_inj.mp hPairEq).2.symm
   have hBookApp : ∀ α (hα : α ∈ aleph2In M),
       apply book α =
-        Classical.choose (hExUniqF α hα (oca_book_stepLe M α (wfRecGraph G α))).exists := by
+        Classical.choose (hExUniqF α hα (ocaBookStepLe M α (wfRecGraph G α))).exists := by
     intro α hα
-    set leα := oca_book_stepLe M α (wfRecGraph G α)
+    set leα := ocaBookStepLe M α (wfRecGraph G α)
     set F := Classical.choose (hExUniqF α hα leα).exists
     have hFN : F ∈ fsNicePreorders M := (Classical.choose_spec (hExUniqF α hα leα).exists).1
     have hGpr : ZFSet.pair α (ZFSet.pair leα F) ∈ graph :=
@@ -152,7 +152,7 @@ private theorem exists_book {M : Set ZFSet.{u}} [TransitiveModel M]
   refine ⟨book, hBookM, hBookF, ?_, ?_⟩
   · intro α hα2 hTag0
     have hSpec :=
-        (Classical.choose_spec (hExUniqF α hα2 (oca_book_stepLe M α (wfRecGraph G α))).exists).2
+        (Classical.choose_spec (hExUniqF α hα2 (ocaBookStepLe M α (wfRecGraph G α))).exists).2
     rw [hBookApp α hα2]
     have hTag0p : ZFSet.pair α (zfNat 0) ∈ tag :=
       hTag0 ▸ pair_apply_mem (isFunction_of_isFunc hTagF) ((dom_eq_of_isFunc hTagF).symm ▸ hα2)
@@ -174,13 +174,13 @@ private theorem exists_book {M : Set ZFSet.{u}} [TransitiveModel M]
     have hEnum0p : ZFSet.pair γ₀ (ZFSet.pair gU₀ F₀) ∈ enumPair :=
       hEnum0 ▸
         pair_apply_mem (isFunction_of_isFunc hEnumPairF) ((dom_eq_of_isFunc hEnumPairF).symm ▸ hγ₀2)
-    have hWit0 : oca_book_hasOcaWit M eFin enumPair ocaBook α (oca_book_stepLe M α
+    have hWit0 : ocaBookHasOcaWit M eFin enumPair ocaBook α (ocaBookStepLe M α
         (wfRecGraph G α)) γ₀ gU₀ F₀ :=
       ⟨p₁, hp₁, ZFSet.pair τX τB, ZFSet.pair_mem_prod.mpr ⟨hτX, hτB⟩, hOcaP,
        τX, hτX, τB, hτB, rfl, hdomP₁, hEnum0p,
        (hLeSync α hα2).symm ▸ (oca_goodPairRaw_iff hαM hαSub heFinF hτX hτB hgU₀ hF₀).mpr hGood₀⟩
     have hSpec :=
-        Classical.choose_spec (hExUniqF α hα2 (oca_book_stepLe M α (wfRecGraph G α))).exists
+        Classical.choose_spec (hExUniqF α hα2 (ocaBookStepLe M α (wfRecGraph G α))).exists
     rw [hBookApp α hα2]
     rcases hSpec.2 with ⟨hTag0p, _⟩ | ⟨_, hC1⟩
     · exact (Nat.zero_ne_one (zfNat_injective
@@ -220,9 +220,9 @@ private theorem exists_homogeneous_of_goodPair (M : CTM.{u})
     let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
       (ZFSet.mem_insert _ _)
     let MG := (M.extend P₂ hG).carrier
-    let EX := oca_evalNice (ZFSet.prod (aleph1In M.carrier)
+    let EX := ocaEvalNice (ZFSet.prod (aleph1In M.carrier)
       (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τXAnt (genericSet P₂ G)
-    let B := oca_evalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
+    let B := ocaEvalNice (ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u}))
       τBAnt (genericSet P₂ G)
     ∀ xEnum ∈ MG, ZFSet.IsFunc (aleph1In M.carrier) (omegaFunsIn MG) xEnum →
       (∀ a ∈ aleph1In M.carrier, ∀ n ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u},
@@ -249,13 +249,13 @@ private theorem exists_homogeneous_of_goodPair (M : CTM.{u})
   let DB := ZFSet.prod (finSeqs ZFSet.omega.{u}) (finSeqs ZFSet.omega.{u})
   have hDXM : DX ∈ M.carrier := TransitiveModel.prod_mem h1M (TransitiveModel.prod_mem hW hW)
   have hDBM : DB ∈ M.carrier := TransitiveModel.prod_mem hFS hFS
-  let EX := oca_evalNice DX τXAnt (genericSet P₂ G)
-  let B := oca_evalNice DB τBAnt (genericSet P₂ G)
+  let EX := ocaEvalNice DX τXAnt (genericSet P₂ G)
+  let B := ocaEvalNice DB τBAnt (genericSet P₂ G)
   change ∀ xEnum ∈ MG, _
   intro xEnum hxM hxFunc hEXIff
   have : TransitiveModel MG := (M.extend P₂ hG).model
-  have hEXEqG : oca_evalNice DX τXAnt (genericSet P₂ G) = EX := rfl
-  have hBEqG : oca_evalNice DB τBAnt (genericSet P₂ G) = B := rfl
+  have hEXEqG : ocaEvalNice DX τXAnt (genericSet P₂ G) = EX := rfl
+  have hBEqG : ocaEvalNice DB τBAnt (genericSet P₂ G) = B := rfl
   have hαM : α ∈ M.carrier := hT h2M hα2
   have hαSub : α ⊆ aleph2In M.carrier := fun _ h => isOrdinal_aleph2In.isTransitive _ hα2 h
   have hαI : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) := ZFSet.mem_insert_of_mem _ hα2
@@ -321,12 +321,12 @@ private theorem exists_homogeneous_of_goodPair (M : CTM.{u})
       oca_final_J_unb M heFinM heFinF hBookM hBookFunc hα2 hp₁P2 hRestrP₁ hgUIn hGoodα.2.2.2
         hG hp₁G hRestrMemK γ hγ1
     exact ⟨δ, (hJIff δ).mpr ⟨hδ1, hEx⟩, hγδ⟩
-  have hEXEqK : oca_evalNice DX τXAnt (genericSet Pα K) = EX := by
+  have hEXEqK : ocaEvalNice DX τXAnt (genericSet Pα K) = EX := by
     rw [← hEXEqG]; ext k; rw [mem_oca_evalNice, mem_oca_evalNice]
     refine and_congr_right fun hk => exists_congr fun t => and_congr_right fun ht => ?_
     rw [mem_genericSet hK.subset, mem_genericSet hG.subset]
     exact ⟨fun h => h.1, fun h => ⟨h, hτXInα k hk t ht⟩⟩
-  have hBEqK : oca_evalNice DB τBAnt (genericSet Pα K) = B := by
+  have hBEqK : ocaEvalNice DB τBAnt (genericSet Pα K) = B := by
     rw [← hBEqG]; ext k; rw [mem_oca_evalNice, mem_oca_evalNice]
     refine and_congr_right fun hk => exists_congr fun t => and_congr_right fun ht => ?_
     rw [mem_genericSet hK.subset, mem_genericSet hG.subset]

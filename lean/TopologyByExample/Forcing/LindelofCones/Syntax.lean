@@ -66,6 +66,7 @@ theorem isApply (f x v : ℕ) :
   · intro h z _
     rw [h, hm]
 
+/-- `a` is the least ordinal which does not inject into `w` in `T`. -/
 @[expose] def AlephAt (T : Set ZFSet.{u}) (w a : ZFSet.{u}) : Prop :=
   ZFSet.IsOrdinal a ∧ ¬ HasInjectionIn T a w ∧ ∀ b ∈ a, HasInjectionIn T b w
 

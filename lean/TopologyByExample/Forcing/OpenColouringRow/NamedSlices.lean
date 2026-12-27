@@ -192,8 +192,8 @@ theorem exists_bad_shadow {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
     (hW : ∀ u, u ∈ W ↔ u ∈ finSeqs X ∧ ∃ a ∈ G, ZFSet.pair a u ∈ R)
     (hn : n ∈ ZFSet.omega.{u}) (hk : k ∈ n) (hVK : V ∈ K) (hzK : z ∈ K)
     (hV : ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V) (hz : ZFSet.IsFunc k X z)
-    (h : oca_badSlicePred X B W n k z V x) :
-    ∃ p ∈ G, oca_badSlicePred X B (shadow Q (finSeqs X) R p) n k z V x := by
+    (h : ocaBadSlicePred X B W n k z V x) :
+    ∃ p ∈ G, ocaBadSlicePred X B (shadow Q (finSeqs X) R p) n k z V x := by
   have hPP := Q.P_mem
   have hle := Q.le_mem
   have hw : (ZFSet.omega : ZFSet.{u}) ∈ K := omega_mem
@@ -201,7 +201,7 @@ theorem exists_bad_shadow {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
   have hFX : finSeqs X ∈ K := finSeqs_mem_of_mem hX
   have hnK := trans hw hn
   have hkK := trans hnK hk
-  let Hit (u : ZFSet.{u}) : Prop := oca_inW'Raw X B n k z V u ∧ ∃ y ∈ ran u, ZFSet.pair k y ∈ u ∧
+  let Hit (u : ZFSet.{u}) : Prop := ocaInW'Raw X B n k z V u ∧ ∃ y ∈ ran u, ZFSet.pair k y ∈ u ∧
     ∃ s ∈ finSeqs ZFSet.omega.{u}, ∃ t ∈ finSeqs ZFSet.omega.{u}, ZFSet.pair s t ∈ B ∧ s ⊆ y ∧
       t ⊆ x
   have hHit : Definable1 K Hit := by
@@ -213,7 +213,7 @@ theorem exists_bad_shadow {G : Set ZFSet.{u}} (hG : IsGeneric Q G)
       (by simp [hnK, hkK, hzK, hVK, hX, hF, hB, hx])).of_iff fun _ _ ↦ Iff.rfl
   let U := ZFSet.sep Hit (finSeqs X)
   have hU : U ∈ K := sep_mem_of_definable hHit hFX
-  have hHi {W' u : ZFSet.{u}} (hu : u ∈ W') : Hit u ↔ oca_inW' X B W' n k z V u ∧
+  have hHi {W' u : ZFSet.{u}} (hu : u ∈ W') : Hit u ↔ ocaInW' X B W' n k z V u ∧
       OCAOpenPair B (apply u k) x := by
     refine and_congr_left' (oca_inW'Raw_iff hu hn hk hV hz) |>.trans (and_congr_right fun hin ↦ ?_)
     have huF := hin.2.1

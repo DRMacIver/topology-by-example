@@ -28,6 +28,7 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
+/-- The nice name for the empty relation on `ω₁`, which is not a preorder. -/
 def b3FBad (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) {∅}
 

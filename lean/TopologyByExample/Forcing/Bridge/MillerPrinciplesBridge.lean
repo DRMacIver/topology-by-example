@@ -23,7 +23,9 @@ namespace TopologyByExample.Forcing.MillerBridge
 
 open UniverseCode SelectionPrinciples TransitiveModel Set Cardinal
 
+/-- The class of all sets, as the model to which the sentences are applied. -/
 public abbrev U := (univ : Set ZFSet.{0})
+/-- The coding of sets of natural numbers. -/
 public abbrev R := nat.pow
 private abbrev W := nat.maps nat
 private abbrev S := nat.maps R

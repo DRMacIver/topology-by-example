@@ -235,7 +235,7 @@ theorem exists_clique_poset {K : CTM.{u}} (hCH : CHIn K.carrier) {X B : ZFSet.{u
   have havoid : ∀ α ∈ aleph1In N, ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
       ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
       ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
-        ¬ oca_badSlicePred X B (apply e' δ) n k z V (apply y α) := by
+        ¬ ocaBadSlicePred X B (apply e' δ) n k z V (apply y α) := by
     intro α hα δ hδ n hn k hk z hz hzf V hV hVf hbad
     rw [h1] at hα
     have hδO := isOrdinal_aleph1In.isTransitive _ hα hδ
