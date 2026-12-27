@@ -63,16 +63,20 @@ theorem bijOn_quadraticExteriorMap (hc : c ∈ mandelbrotSet) :
         hz (MLC.RootActual.mem_Kf.mpr he.symm)
     exact MLC.Btt.ext.surj c z hp
 
+/-- At infinity the inverse Böttcher coordinate is asymptotic to the identity. -/
+theorem tendsto_div_quadraticExteriorMap (c : ℂ) :
+    Tendsto (fun w ↦ quadraticExteriorMap c w / w) (cobounded ℂ) (𝓝 1) :=
+  MLC.Btt.ext.norm c
+
 /-- The map sends infinity to infinity. -/
 theorem tendsto_quadraticExteriorMap (c : ℂ) :
     Tendsto (quadraticExteriorMap c) (cobounded ℂ) (cobounded ℂ) := by
   rw [← tendsto_norm_atTop_iff_cobounded]
-  have h := (MLC.Btt.ext.norm c).norm.pos_mul_atTop (by simp)
+  have h := (tendsto_div_quadraticExteriorMap c).norm.pos_mul_atTop (by simp)
     (tendsto_norm_cobounded_atTop (E := ℂ))
   refine h.congr' ?_
   filter_upwards [tendsto_norm_cobounded_atTop.eventually_gt_atTop 0] with w hw
   rw [norm_div, div_mul_cancel₀ _ hw.ne']
-  rfl
 
 /-- The `n`th iterate raises the exterior coordinate to the power `2 ^ n`. -/
 theorem iterate_quadraticExteriorMap (hc : c ∈ mandelbrotSet) (hw : 1 < ‖w‖) (n : ℕ) :
