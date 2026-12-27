@@ -19408,7 +19408,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 32, Problem 1.8 (?1067), p. 621",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. Navarro-Bermudez (1979) proved E(r) is always countable and equals {r, 1 - r} for rational or transcendental r; finiteness for arbitrary algebraic r remains open.",
+      "status_notes": "Proved in ZFC: every class E(r) is finite. A homeomorphism makes each measure a continuous image of the other, so this follows from TBE-OP-1314. Navarro-Bermudez (1979) had proved E(r) countable, and equal to {r, 1 - r} for rational or transcendental r.",
       "rank": 569,
       "id": "TBE-OP-0569",
       "difficulty": "D4",
@@ -20661,8 +20661,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17, Question 1.1(b) (?392), p. 273",
-      "axioms_or_forcing_note": "ZFC for the stated unrestricted question. Additional definability assumptions lead to different problems.",
-      "status_notes": "No. Restricting an explicit projection to a Bernstein base gives compact fibers and compact lifts of compact sets but no closed surjective restriction. This refutes the unrestricted statement. A secondary report of an affirmative result attributed to Just and Wicke cannot apply as stated here. Their exact hypotheses were not checked. The construction gives no answer with a prescribed Borel domain.",
+      "axioms_or_forcing_note": "ZFC for the question as printed. Additional definability assumptions lead to different problems.",
+      "status_notes": "No, in ZFC, for the question as printed. Restricting an explicit projection to a Bernstein base gives compact fibers and compact lifts of compact sets but no closed surjective restriction. Just and Wicke (1994), Theorem 2.4, as stated in Michael's review Zbl 0794.54019, claimed a positive answer under the same hypotheses, using a result of Cho and Just later reported to be incorrect (Zbl 0830.54012). Gruenhage (Recent Progress in General Topology II, 2002, pp. 203–204) reports that a counterexample of Debs and Saint Raymond (1996) contradicts it. The results depending on determinacy or constructibility concern Borel or coanalytic spaces, a different question.",
       "rank": 613,
       "id": "TBE-OP-0613"
     },
@@ -31580,7 +31580,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Question 33.8, p. 122",
       "axioms_or_forcing_note": "Pure descriptive-set-theoretic problem in ZFC.",
-      "status_notes": "No under V = L, with the existing constructibility certificate. Yes under determinacy for differences of two analytic payoffs in the indicated finite-alphabet games, a consequence of projective determinacy. The positive hypothesis has no consistency certificate here, so only the negative half is credited. See the introduction and Theorem 2.1(b) of Hjorth, Humphries and Miller, Universal sets for pointsets properly on the nth level of the projective hierarchy, for the results and attribution to G. Hjorth, Proc. Amer. Math. Soc. 124 (1996), 3867–3873, DOI 10.1090/S0002-9939-96-03494-6.",
+      "status_notes": "No under V = L, with the existing constructibility certificate. Yes under determinacy for differences of two analytic payoffs in the indicated finite-alphabet games, a consequence of projective determinacy. The positive hypothesis has no consistency certificate here, so only the negative half is credited. See the introduction and Theorem 2.1(b) of Hjorth, Humphries and Miller, Universal sets for pointsets properly on the nth level of the projective hierarchy, for the results and attribution to G. Hjorth, Proc. Amer. Math. Soc. 124 (1996), 3867–3873, DOI 10.1090/S0002-9939-96-03494-6. Theorem 3.1 of the same paper gives a positive answer under MA(ℵ₁) and ℵ₁ = ℵ₁^L, which is equiconsistent with ZFC.",
       "rank": 999,
       "id": "TBE-OP-0999"
     },
@@ -40505,7 +40505,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 32, Problem 1.8 continuous-image counterpart (?1067), p. 621",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026. Finiteness of F(r) is strictly stronger than finiteness of E(r) following Austin (2007).",
+      "status_notes": "Proved in ZFC: every class F(r) is finite. Lucas Wiman's reduction puts the class of an algebraic r among the solutions of the unit equation in Z[r, 1/r, 1/(1 - r)], and the classical two-term S-unit theorem, proved here in Lean, gives finiteness. Austin (2007) showed that E(r) and F(r) can differ.",
       "rank": 1314,
       "id": "TBE-OP-1314"
     },
@@ -59285,7 +59285,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 14, p. 442",
       "axioms_or_forcing_note": "ZFC. The acting group may be given the discrete topology.",
-      "status_notes": "Proved in ZFC for every Urysohn sphere. The Steinhaus estimate for its isometry group gives uniform control of the action on the compact metrizable space near the identity. Hamming concentration on finite powers and compactness give a common fixed point.",
+      "status_notes": "Proved in ZFC for every Urysohn sphere. The Steinhaus estimate for its isometry group gives uniform control of the action on the compact metrizable space near the identity. Hamming concentration on finite powers and compactness give a common fixed point. Both ingredients were known: automatic continuity is Theorem 1.1 of M. Sabok, Automatic continuity for isometry groups, arXiv:1312.5141, and extreme amenability is due to V. Pestov, Israel J. Math. 127 (2002), arXiv:math/0004010. A note directed by Lucas Wiman had recorded the combination.",
       "rank": 1977,
       "id": "TBE-OP-1977"
     },
@@ -61275,7 +61275,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 26, p. 310",
       "axioms_or_forcing_note": "ZFC for every n ≥ 2.",
-      "status_notes": "Proved in ZFC. The stationary inverse limits adapt L. C. Hoehn and H. A. Maldonado-Garcia, Combinatorial n-od covers of graphs, arXiv:2506.11979v1, Theorem 7.1, pp. 23–28. That statement starts at n = 3. A common straight passage and a parity argument work also for n = 2, the case previously established by Ingram.",
+      "status_notes": "Proved in ZFC. The stationary inverse limits adapt L. C. Hoehn and H. A. Maldonado-Garcia, Combinatorial n-od covers of graphs, arXiv:2506.11979v1, Theorem 7.1, pp. 23–28. That statement starts at n = 3. A common straight passage and a parity argument work also for n = 2, the case previously established by Ingram. The levels n ≥ 3 were established earlier by C. T. Kennaugh, Complexity of atriodic continua, dissertation, Texas Tech University, 2009, arXiv:0905.1978, Theorem 4.1; the examples of Hoehn and Maldonado-Garcia are in addition planar.",
       "rank": 2048,
       "id": "TBE-OP-2048"
     },
@@ -67424,7 +67424,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 19 (end of section), p. 494",
       "axioms_or_forcing_note": "Proved in ZFC, with no size restriction if there are no strongly inaccessible cardinals.",
-      "status_notes": "Soukup and Szentmiklóssy's affirmative answer (arXiv:2512.10854v1, Theorems 1.1 and 2.10) is formalised, including the local version. A nonisolated point may meet more than one cell in every neighbourhood even when its minimum trace is finite. The proof treats all finite trace sizes before combining the bases.",
+      "status_notes": "Soukup and Szentmiklóssy's affirmative answer (arXiv:2512.10854v1, Theorems 1.1 and 2.10) is formalised, including the local version. The formal proof uses pairwise disjoint cells in place of the paper's cells with disjoint closures, so it treats all finite trace sizes before combining the bases.",
       "rank": 2267,
       "id": "TBE-OP-2267"
     },
@@ -71004,7 +71004,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 41(iii), p. 397",
       "axioms_or_forcing_note": "ZFC. The cardinality is ℵ₁ regardless of the continuum hypothesis.",
-      "status_notes": "Proved in ZFC. A central extension on countably many rows and ω₁ columns contains a set of involutions closed for every Hausdorff group topology whose Zariski closure contains the identity. This adapts the construction in TBE-OP-0052.",
+      "status_notes": "Proved in ZFC. A central extension on countably many rows and ω₁ columns contains a set of involutions closed for every Hausdorff group topology whose Zariski closure contains the identity. This adapts the construction in TBE-OP-0052. The answer also follows from Poór and Rinot, A Shelah group in ZFC, arXiv:2305.11155v1, Lemma 5.11(2) and Corollary 5.12 with λ = ℵ₀.",
       "rank": 2395,
       "id": "TBE-OP-2395"
     },
@@ -74648,7 +74648,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G1, p. 114",
       "axioms_or_forcing_note": "ZFC (classic Erdos plane-connectivity problem)",
-      "status_notes": "Yes in ZFC. A transfinite selection with marked curves gives a connected plane set with exactly two points per vertical and no nondegenerate connected simple graph. The checked bibliographic record and abstract for B. D. Garrett, Proc. Amer. Math. Soc. 113 (1991), 451–459, DOI 10.1090/S0002-9939-1991-0991696-9, report a related stronger theorem. The abstract appears to have a sign error and the formal proof is independent.",
+      "status_notes": "Yes in ZFC. A transfinite selection with marked curves gives a connected plane set with exactly two points per vertical and no nondegenerate connected simple graph. B. D. Garrett, Proc. Amer. Math. Soc. 113 (1991), 451–459, DOI 10.1090/S0002-9939-1991-0991696-9, solved the problem, according to the review Zbl 0733.54006. The paper itself was not read, and the formal proof is independent.",
       "rank": 2525,
       "id": "TBE-OP-2525"
     },
@@ -97147,7 +97147,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 19, Problem 5 discussion, p. 299",
       "axioms_or_forcing_note": "ZFC. This is the n = 3 instance of the construction for TBE-OP-2048.",
-      "status_notes": "Proved in ZFC. The four-od inverse limit has only arcs as nondegenerate proper subcontinua and a uniform positive lower bound on the largest fibre diameter of maps to the triod. The proof uses Hoehn and Maldonado-Garcia, arXiv:2506.11979v1, Theorem 7.1. The earlier result of P. Minc, Trans. Amer. Math. Soc. 338 (1993), 537–552, was identified from its abstract. The equivalence with TBE-OP-4227 was proved separately.",
+      "status_notes": "Proved in ZFC. The four-od inverse limit has only arcs as nondegenerate proper subcontinua and a uniform positive lower bound on the largest fibre diameter of maps to the triod. The proof uses Hoehn and Maldonado-Garcia, arXiv:2506.11979v1, Theorem 7.1. The earlier result of P. Minc, Trans. Amer. Math. Soc. 338 (1993), 537–552, was identified from its abstract. The equivalence with TBE-OP-4227 was proved separately. The case was established earlier by C. T. Kennaugh, Complexity of atriodic continua, dissertation, Texas Tech University, 2009, arXiv:0905.1978, Theorem 4.1.",
       "rank": 3324,
       "id": "TBE-OP-3324"
     },
@@ -106653,7 +106653,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 15 (Pol-Torunczyk), Unknown in Section 14F, p. 413",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "No in ZFC, already for n = 2. The formal construction of a compact set in three-space tests well-foundedness on a Cantor set of points in the kernel problem. See S. Jackson and R. D. Mauldin, Some complexity results in topology and analysis, Fund. Math. 141 (1992), 75–83, Theorem 2(b), DOI 10.4064/fm-141-1-75-83. The paper’s Question 1 about coanalyticity is separate.",
+      "status_notes": "No in ZFC, already for n = 2. The formal construction of a compact set in three-space tests well-foundedness on a Cantor set of points in the kernel problem. See S. Jackson and R. D. Mauldin, Some complexity results in topology and analysis, Fund. Math. 141 (1992), 75–83, Theorem 2(b), DOI 10.4064/fm-141-1-75-83. The survey cites this paper and still lists analyticity in three-space as unknown, which appears to be a slip. The paper's Question 1 asks whether the kernel of a compact set in three-space is always coanalytic. That question is not answered here and is recorded as TBE-OP-11740.",
       "rank": 3665,
       "id": "TBE-OP-3665"
     },
@@ -107920,7 +107920,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C65, p. 20",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C65, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 reports a consistent positive answer: Bardyla, Nyikos and Zdomskyy (J. Symb. Logic (2025), doi:10.1017/jsl.2025.13, Theorem 3.6) construct, assuming ω₁ < 𝔟 = 𝔰 = 𝔠, a regular, separable, first-countable, countably compact space on which every continuous real-valued function is constant. Not checked here; a consistent example does not settle the question in ZFC.",
+      "status_notes": "Half solved: Bardyla, Nyikos and Zdomskyy (doi:10.1017/jsl.2025.13, Theorem 3.6) construct such a space assuming ω₁ < 𝔟 = 𝔰 = 𝔠. This is formalised under MA(ℵ₁) and 𝔠 = ℵ₂. Whether such a space exists in ZFC, or its nonexistence is consistent, remains open here. The question is C65 in Pearl (2003), Contributed Problems, p. 20.",
       "rank": 3708,
       "id": "TBE-OP-3708"
     },
@@ -319437,8 +319437,8 @@
       ],
       "source_id": "bardyla-nyikos-zdomskyy-2025",
       "locator": "Question 3.9 (the question as posed; follow-up to TBE-OP-1726)",
-      "axioms_or_forcing_note": "Stated as the implication from 𝔟 = 𝔰 = 𝔠; a model question, answered by a model of 𝔟 = 𝔰 = 𝔠 in which the conclusion fails.",
-      "status_notes": "The conclusion holds under the stronger hypothesis (♥) of the source, and for regular spaces the corresponding statement is equivalent to 𝔟 = 𝔰 = 𝔠. Follow-up to TBE-OP-1726, which states the conclusion alone; this entry is the source's question, answered by a model of 𝔟 = 𝔰 = 𝔠 in which the conclusion fails or by a proof in ZFC.",
+      "axioms_or_forcing_note": "Proved in ZFC as an implication from 𝔟 = 𝔰 = 𝔠.",
+      "status_notes": "Answered yes in ZFC: 𝔟 = 𝔰 = 𝔠 implies the conclusion, and is equivalent to it. The source proves the conclusion under the stronger hypothesis (♥) (Theorem 3.8) and asks whether 𝔟 = 𝔰 = 𝔠 suffices (Question 3.9). Follow-up to TBE-OP-1726, which states the conclusion alone.",
       "rank": 11126,
       "id": "TBE-OP-11173",
       "follow_up_to": "TBE-OP-1726",
@@ -322094,7 +322094,7 @@
       "rank": 11212,
       "id": "TBE-OP-11259",
       "difficulty": "D4",
-      "difficulty_reason": "In a connected functionally Hausdorff abelian group, a homeomorphism h such that h(x) or h(x) − x lies in a fixed set of size below 𝔠 for every x is a translation (an informal lemma). So unique homogeneity costs nothing beyond a diagonalisation, once a biconnected Boolean group can be built by a suitably monotone recursion. The plane-power recursion (ZFC) fails that monotonicity, and Miller's composant method for biconnected sets (CH) has not been adapted to Boolean groups.",
+      "difficulty_reason": "Under cov(ℳ) = 𝔠 the group for TBE-OP-11260 is uniquely homogeneous, by a diagonalisation on single output coordinates. The recursion uses that hypothesis to avoid fewer than 𝔠 meagre sets. The remaining possibilities are a ZFC construction or a model with no such space.",
       "literature_search": "We have not found this question in the literature on uniquely homogeneous spaces (Arhangel'skii and van Mill, van Mill) or on biconnected spaces and semigroups (Swingle, Miller, Lipham), though our search was limited to search-result snippets and we have not searched exhaustively."
     },
     {
@@ -322124,7 +322124,7 @@
       "rank": 11213,
       "id": "TBE-OP-11260",
       "difficulty": "D4",
-      "difficulty_reason": "The plane-power recursion for biconnected groups has not been adapted to binary coefficients. Under CH, Miller's composant method needs a translation-invariant composant structure on the ambient group. Compact connected groups such as solenoids have one, but none is Boolean, because compact connected groups are divisible. Pulling the method back along a non-homomorphic map leaves unproved a separator lemma for the translates of the forbidden sets.",
+      "difficulty_reason": "Under cov(ℳ) = 𝔠 a recursion in a power of a measure-algebra group gives an example. Its category argument must avoid fewer than 𝔠 meagre sets at each stage, and no replacement in ZFC is known here. The remaining possibilities are a ZFC construction or a model with no such group.",
       "literature_search": "We have not found this question in the literature on biconnected and widely connected groups and semigroups (Swingle) or on connected Boolean groups, though our search was limited to search-result snippets and we have not searched exhaustively."
     },
     {
@@ -335548,6 +335548,36 @@
       "difficulty": "D2",
       "difficulty_reason": "The literature gives the forcing argument. The remaining work includes verifying definability of a concrete example and translating the preservation and destruction arguments to the Borel tests.",
       "bounty": 30
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CantorManifoldKernel.compactInR3KernelCoanalytic",
+      "lean_module": "TopologyByExample.OpenProblems.CantorManifoldKernel",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CantorManifoldKernel.lean",
+      "lean_line": 28,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Coanalyticity of the n-dimensional Cantor-manifold kernel of compacta in R^3",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "For every n-dimensional compact subset X of R^3 (n >= 1), is its n-dimensional kernel K(X) (the union of all n-dimensional Cantor manifolds in X) a coanalytic subset of X?",
+      "standing_assumptions": [
+        "n-dimensional compact subset of R^3"
+      ],
+      "origin_authors": [
+        "S. Jackson",
+        "R. D. Mauldin"
+      ],
+      "source_id": "husek-van-mill-2002-recent-progress-ii",
+      "locator": "Question 1, p. 81 of S. Jackson and R. D. Mauldin, Fund. Math. 141 (1992), 75–83. The survey, Ch. 15, Section 14F, p. 413, asks about analyticity instead.",
+      "axioms_or_forcing_note": "ZFC",
+      "status_notes": "Open here. Jackson and Mauldin show that the kernel is always a continuous image of a coanalytic set, and that for a two-dimensional compact set in three-space it can be coanalytic but not analytic. TBE-OP-3665 records the version with analytic in place of coanalytic, which fails.",
+      "rank": 11693,
+      "id": "TBE-OP-11740",
+      "follow_up_to": "TBE-OP-3665",
+      "literature_search": "We searched the web for later work on this question and found none. Jackson and Mauldin, Some complexity results in topology and analysis, Fund. Math. 141 (1992), https://doi.org/10.4064/fm-141-1-75-83, is the only source we found that discusses it."
     }
   ],
   "legacy_points": {

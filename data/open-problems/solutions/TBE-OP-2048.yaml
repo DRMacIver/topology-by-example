@@ -8,8 +8,11 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.OdLike.lewis
 points: 60
 notes: >-
-  Yes for every n at least two. Adapt the stationary system of Hoehn
-  and Maldonado-Garcia, arXiv:2506.11979v1, Theorem 7.1. The published
-  range in that preprint starts at three. The parity argument here
-  also covers two. Every nondegenerate proper subcontinuum is an arc,
-  and every map to the smaller star has a uniformly large fibre.
+  Yes for every n at least two. Adapt the stationary system of Hoehn and
+  Maldonado-Garcia, arXiv:2506.11979v1, Theorem 7.1. The theorem stated in
+  that preprint starts at three. The parity argument here also covers two.
+  Every nondegenerate proper subcontinuum is an arc, and every map to the
+  smaller star has a uniformly large fibre. The levels n ≥ 3 were
+  established earlier by C. T. Kennaugh, Complexity of atriodic continua,
+  dissertation, Texas Tech University, 2009, arXiv:0905.1978, Theorem 4.1;
+  the examples of Hoehn and Maldonado-Garcia are in addition planar.

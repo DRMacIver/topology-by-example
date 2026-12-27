@@ -17,8 +17,7 @@ for every $a\in A$ below all the $b_j$.
 ## Proof
 
 Use the [lower traces and weights](../../../spaces/peng-wu-group/index.md)
-of the walks on $\omega_1$. We recall two features of the oscillation
-argument. At a suitable countable limit $\lambda$ one can extend
+of the walks on $\omega_1$. The oscillation argument has two features. At a suitable countable limit $\lambda$ one can extend
 an initial lower trace $L(\lambda,b)$ by a nonempty final segment
 on which the row and column weights are equal, or by one on which
 the row weights are strictly greater. The row and column may

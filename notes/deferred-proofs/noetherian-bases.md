@@ -27,10 +27,10 @@ In `Theorems/NoetherianBase` the proof uses the following results.
 - The separate solution is `TopologyByExample.OpenProblems.Solutions.tbeOp2267`.
   Mathlib regularity gives the small union property in the stated problem.
 
-The proof avoids an issue in the finite case on page 10 of the preprint.
-A point may have finite local trace of size greater than one. Take the origin
-in the real line with the two complementary open rays as cells. Each open
-neighborhood then meets both cells. We treat the isolated points separately,
+The preprint uses a maximal family of cells with pairwise disjoint closures,
+so a point of finite local trace has trace one. Our cells are only pairwise
+disjoint, so a point may have finite local trace greater than one: take the
+origin in the real line with the two complementary open rays as cells. We treat the isolated points separately,
 prove the fixed-level statement for every finite trace size as well, and
 compress the countable union of the finite levels using the infinitude of ρ
 at every nonisolated point. At uncountable limit cardinals κ the number of

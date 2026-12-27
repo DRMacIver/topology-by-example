@@ -1,6 +1,6 @@
 # Extension theorems and cardinal characteristics
 
-The targets are Theorems 3.1–3.5 and the corollary 3.6 of Bardyla, Nyikos
+The targets are Theorems 3.1–3.6 of Bardyla, Nyikos
 and Zdomskyy, *Countably compact extensions and cardinal characteristics
 of the continuum*. All spaces below are Hausdorff and first countable.
 Regularity and normality include the separation axiom.

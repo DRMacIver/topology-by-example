@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 Lucas Wiman, David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
@@ -14,6 +14,9 @@ import Mathlib.Topology.Order.Completion
 For infinite κ take the plank of lengths κ⁺⁺ and κ⁺⁺⁺. Continuity at
 the top of each column forces eventual equality to its endpoint value.
 There are fewer columns than the cofinality of the right edge.
+
+Adapted from the plank construction in `Plank.lean`, whose original proof was written
+by Claude (Anthropic's AI model) working under Lucas Wiman's direction.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

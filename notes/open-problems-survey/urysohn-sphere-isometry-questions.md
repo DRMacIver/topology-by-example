@@ -51,8 +51,9 @@ The small involutions also settle two of Pestov's questions that are not in the 
 contains some `σ ≠ 1`; Pestov's footnote reports, as a private communication from J. Melleray,
 that the answer is yes. **Question 12** (is `Iso(U₁)` with the uniform topology a Banach–Lie
 group?): no, since a Banach–Lie group has a neighbourhood of `1` with no non-trivial subgroup,
-which `3576` excludes. Neither deduction is in Lean; both are immediate from
-`exists_small_involution`.
+which `3576` excludes. The answer to Question 9 is now in Lean
+(`Urysohn.Sphere.not_discrete_uniform`); the deduction for Question 12 is not. Both are
+immediate from `exists_small_involution`.
 
 ## 3. TBE-OP-1977 (Question 14): positive, by combining two theorems
 

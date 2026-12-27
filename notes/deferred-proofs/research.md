@@ -50,8 +50,10 @@ Other uses of the prerequisites include [Noetherian bases](noetherian-bases.md),
 
 The continuum arguments include [atriodic star examples](ods.md),
 [Mohler's question](hoehn.md), [accessibility](accessible.md), the
-[universal hereditarily indecomposable continuum](universal-hi.md) and
-[means on chainable continua](chainable-means.md).
+[universal hereditarily indecomposable continuum](universal-hi.md) [means on chainable continua](chainable-means.md) and
+[an exactly two-to-one map](krzempek.md). Three of Michael's questions on
+compact-covering maps are treated in [covering maps](michael-maps.md) and
+[inductively perfect maps](inductive-perfect.md).
 
 This first batch touches 39 solution records. The ZFC refutation of 0395
 completes the existing CH result. The prior award for 3327 remains with

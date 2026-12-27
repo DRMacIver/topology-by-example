@@ -9,8 +9,10 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.OdLike.young
 points: 60
 notes: >-
   Yes. Use the four-armed instance of Hoehn and Maldonado-Garcia,
-  arXiv:2506.11979v1, Theorem 7.1. Late projections are injective on
-  each nondegenerate proper subcontinuum. A uniform obstruction for
-  triod covers of every iterated subdivision rules out arbitrarily
-  small fibres of maps to the triod. This also resolves the equivalent
-  TBE-OP-4227, whose equivalence was already credited.
+  arXiv:2506.11979v1, Theorem 7.1. Late projections are injective on each
+  nondegenerate proper subcontinuum. A uniform obstruction for triod covers
+  of every iterated subdivision rules out arbitrarily small fibres of maps
+  to the triod. This also resolves the equivalent TBE-OP-4227, whose
+  equivalence was already credited. The case was established earlier by C.
+  T. Kennaugh, Complexity of atriodic continua, dissertation, Texas Tech
+  University, 2009, arXiv:0905.1978, Theorem 4.1.

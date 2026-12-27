@@ -40,11 +40,15 @@ height zero is forbidden, a contradiction.
 ## Provenance and handoff
 
 The proof adapts the verified unit-square argument by restricting to a
-Bernstein base and using closed rows. The catalogue reports conflicting
-secondary accounts regarding Just and Wicke and Debs and Saint Raymond.
-The positive result reported for the unrestricted statement fails by this
-direct example. The primary texts were unavailable to this check, so no
-inference about the exact qualifiers of those results is intended. The
+Bernstein base and using closed rows. Just and Wicke
+(1994), Theorem 2.4, as stated in Michael's review Zbl 0794.54019, claimed a
+positive answer under the same hypotheses, using a result of Cho and Just
+later reported to be incorrect (Zbl 0830.54012). Gruenhage, *Recent Progress
+in General Topology II* (2002), pp. 203–204, reports that a counterexample of
+Debs and Saint Raymond (1996) contradicts it. The original papers were not
+read. The repository's earlier literature audit recorded a positive answer,
+which was wrong. Results depending on determinacy or constructibility
+concern Borel or coanalytic spaces, a different question. The
 catalogue adapters are the only modules depending on OpenProblems. All
 other files are suitable for the main theory library.
 

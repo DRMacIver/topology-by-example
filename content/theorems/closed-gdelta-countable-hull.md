@@ -1,5 +1,5 @@
 ---
-name: 'Closed Gδ sets inside countable closures'
+name: 'Closed $G_\delta$ sets inside countable closures'
 kind: general
 status: lean
 lean: TopologyByExample.OpenProblems.Solutions.TbeOp0080.exists_isClosed_isGδ_subset_closure_countable

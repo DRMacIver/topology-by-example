@@ -1,5 +1,6 @@
 problem_id: TBE-OP-2395
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-26"
 contributor: David R. MacIver
 github: DRMacIver
@@ -8,10 +9,13 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.MarkovAlephOne.proved
 points: 60
 notes: >-
-  The answer is yes in ZFC. Adapt the central extension in Evgenii Pavlov’s
-  solution of TBE-OP-0052 to a grid with countably many rows and ω₁ columns.
-  A neighbourhood in a Hausdorff group topology meets at most one grid
-  point per row after shrinking. The corresponding columns are bounded,
-  so a test of an initial segment with finitely many exceptions separates
-  any exterior point from the grid. A fresh involution puts the identity
-  in its Zariski closure. The group has cardinality ℵ₁ independently of CH.
+  Yes in ZFC. The answer also follows from Poór and Rinot, A Shelah group in
+  ZFC, arXiv:2305.11155v1, Lemma 5.11(2) and Corollary 5.12 with λ = ℵ₀. The
+  formal proof uses a different witness. Adapt the central extension in
+  Evgenii Pavlov’s solution of TBE-OP-0052 to a grid with countably many
+  rows and ω₁ columns. A neighbourhood in a Hausdorff group topology meets
+  at most one grid point per row after shrinking. The corresponding columns
+  are bounded, so a test of an initial segment with finitely many exceptions
+  separates any exterior point from the grid. A fresh involution puts the
+  identity in its Zariski closure. The group has cardinality ℵ₁
+  independently of CH.

@@ -1,6 +1,6 @@
 # An indecomposable arc-like continuum with a two-to-one map
 
-TBE-OP-0495 is Heath's Question 7. The construction follows J. Krzempek,
+TBE-OP-0495 is Heath's Question 7. The construction is a variant of J. Krzempek,
 [*An exactly two-to-one map from an indecomposable chainable continuum*](https://doi.org/10.4064/ba52-3-13),
 Bull. Polish Acad. Sci. Math. 52 (2004), 335–339, Example 2. An explicit
 sequence of odd folds supplies the first ingredient.
