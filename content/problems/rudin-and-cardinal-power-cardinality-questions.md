@@ -19,8 +19,6 @@ cells:
   - {space: hewitt-tpd-rudin-bernstein, property: cardinality-c}
   - {space: khalimsky-omega-one, property: cardinality-c}
   - {space: khalimsky-omega-one, property: cardinality-less-than-c}
-  - {space: moore-zfc-l-space, property: cardinality-c}
-  - {space: moore-zfc-l-space, property: cardinality-less-than-c}
   - {space: ordinal-fan, property: cardinality-c}
   - {space: ordinal-fan, property: cardinality-less-than-c}
   - {space: ray-extension-rudin-arc, property: cardinality-at-most-2-to-c}

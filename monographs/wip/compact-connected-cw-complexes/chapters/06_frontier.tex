@@ -69,7 +69,159 @@ Mayer--Vietoris therefore bounds the first Betti number of the complement
 between $m-2$ and $m+1$. Points in a common orbit have homeomorphic
 complements, so the cylinder has infinitely many orbits.
 
-\section{Two questions about homogeneous complexes}
+\section{Two small covers}
+\label{sec:small-covers}
+
+Can a homogeneous compact connected CW-complex with at least two
+points be both rationally acyclic and aspherical? The following
+four-manifold $U$ answers this question affirmatively. A second
+four-manifold $V$ exhibits a different fixed-point phenomenon. Both
+have Euler characteristic one, but $V$ has a fixed-point-free
+self-map even though every homeomorphism of $V$ fixes a point.
+
+\subsection*{The graphs and the action}
+
+For a graph $\Gamma$ on a finite set $I$, put
+\[
+ Z_\Gamma=\{x\in[-1,1]^I:\{i:|x_i|<1\}\text{ is a clique}\}.
+\]
+This union of faces contains the edges of the cube, so it is connected.
+Label the vertices by vectors $c_i\in\mathbb F_2^4$ and take the
+quotient by the group $G$ of coordinate sign changes $g$ with
+$\sum_{g_i=-1}c_i=0$.
+
+Start each graph with four disjoint pairs of nonadjacent vertices
+and all edges between pairs. To subdivide an edge $ij$ by $k$, remove $ij$ and
+join $k$ to both ends and to their common neighbours.
+
+\begin{itemize}
+\item For $U$ start with $(0,2),(1,3),(5,7),(6,8)$. Subdivide
+  $30$ by $4$, $85$ by $9$, then $05$ by $10$. In vertex order
+  $0,\ldots,10$ use the labels
+  \[
+    \mathtt{0111,\ 1000,\ 1001,\ 0101,\ 1100,\ 0100,\ 0010,\ 0100,\ 1110,\ 0011,\ 0001}.
+  \]
+\item For $V$ start with $(0,1),(2,3),(4,5),(6,7)$. Subdivide
+  $57$ by $8$ and $12$ by $9$. In vertex order $0,\ldots,9$ use
+  \[
+    \mathtt{1000,\ 0100,\ 0100,\ 1100,\ 0010,\ 0111,\ 0001,\ 0011,\ 1001,\ 1011}.
+  \]
+\end{itemize}
+
+The labels on each maximal clique form a basis. One finite check
+starts with the sixteen choices of one vertex per pair. At each
+subdivision replace a clique containing the edge by two, replacing
+one endpoint at a time by the new vertex. After all subdivisions,
+the $29$ matrices for $U$ and the $25$ for $V$ all have determinant
+one over $\mathbb F_2$.
+An element stabilising an open face must be supported on the free
+coordinates, so this check gives a free action on the open faces
+and on the space. The quotient is a finite CW-complex, with one
+cell for each orbit of open faces, and the projection is a covering.
+
+The part of $Z_\Gamma$ where no coordinate equals $-1$ is a chart. Applying
+$t\mapsto(1-t)/(1+t)$ in each coordinate gives the nonnegative
+vectors supported on cliques. For the initial graph these are the
+positive and negative parts of four real coordinates. Subdivision
+preserves this description up to homeomorphism. Subtract
+$m=\min(u_i,u_j)$ from both endpoints and set $u_k=m$. Positive
+$u_k$ allows only common neighbours besides the endpoints, and at
+least one endpoint coordinate is now zero. The inverse adds $u_k$
+to both ends and forgets $k$. The translates by the full sign group
+cover $Z_\Gamma$. The covering projection maps sufficiently small
+parts of these charts homeomorphically downstairs, so the quotients
+are closed four-manifolds. In a chart, homeomorphisms
+supported in a ball move its centre to nearby points. Every orbit
+is open, hence connectedness gives homogeneity.
+
+\subsection*{Higher homotopy and the sign characters}
+
+The space $Z_\Gamma$ is aspherical for every finite graph.
+Induct from the graph with no vertices, whose space is a point.
+For a vertex $i$ use the open cover $x_i<1$, $x_i>-1$.
+Each side retracts by deformation onto the face at its extreme
+value, a copy of the space with $i$ deleted. In the intersection
+the non-neighbours other than $i$ have fixed signs on each component. Each
+component is an open interval times the cubical space on the
+neighbours. Projection onto those coordinates is a homotopy
+equivalence on each component and extends to the whole space.
+Similarly dropping $i$ is a homotopy equivalence on either side.
+Thus each side and each intersection component inject on fundamental
+groups in the whole space. Small enough boxes about a point meet
+only closed faces containing it and cut out star-shaped neighbourhoods.
+This gives the local contractibility needed for the aspherical
+union theorem. In the universal cover
+the lifts of the two sides are joined along lifts of these
+components in a tree, with all pieces and intersections contractible
+by induction. The covering projection
+to the quotient preserves all higher homotopy groups.
+
+Over $\Q$, transfer identifies the homology of the quotient with the
+$G$-invariants. The full group of sign changes acts by commuting
+involutions. Its simultaneous characters trivial on $G$ have supports
+\[
+ S_a=\{i:a\cdot c_i=1\},\qquad a\in\mathbb F_2^4.
+\]
+Indeed, they factor through the surjective label map. On each
+interval use the half-sum and half-difference of the endpoints
+and half the oriented edge. Only the first vector is invariant
+under reflection, and the boundary of the last is the second.
+Thus in the cellular chains of character $S_a$ the coordinates
+outside $S_a$ are fixed to the half-sum. Inside $S_a$ choose the
+edge on a clique and the half-difference elsewhere. With product
+orientations, the differential deletes one vertex of the clique
+at a time with alternating signs. This gives the augmented chains
+of the clique complex on $S_a$, shifted up one degree.
+
+In the induced graph delete a vertex whose closed neighbourhood
+is contained in that of another vertex. Sending the first to the
+second gives a simplicial retraction homotopic to the identity
+after inclusion, since any affected simplex can be enlarged by
+the second vertex. Recompute the neighbourhoods after each deletion.
+For clarity, always delete the largest eligible vertex. The zero
+character has empty support. For the fifteen nonzero characters,
+in increasing binary order, the final numbers of vertices are
+\[
+\begin{array}{c|rrrrrrrrrrrrrrr}
+ U&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1\\
+ V&1&1&2&1&1&1&1&1&1&1&1&1&4&1&1.
+\end{array}
+\]
+For instance, $a=\mathtt{0010}$ for $U$ gives $\{0,6,8,9\}$,
+from which one deletes $9,8,6$. Thus $U$ is rationally acyclic.
+Its profile in the order of \Cref{tab:cw-property-coverage} is
+\[
+  \texttt{0000110\,010001\,001011}.
+\]
+For $V$ the two exceptions are the nonadjacent pair $\{4,8\}$
+and the square on $\{0,1,6,7\}$. Their reduced homology contributes
+one generator in each of degrees one and two after the shift.
+Hence $V$ has rational Betti numbers $(1,1,1,0,0)$.
+
+\subsection*{The two fixed-point tests}
+
+Every self-map of $U$ has Lefschetz number one. For $V$, a
+homeomorphism acts by a sign in each nonzero rational homology
+group. Indeed it preserves the image of the integral homology
+modulo torsion, which in each of these degrees is an infinite cyclic
+lattice. Its Lefschetz number is therefore odd. This proves the
+homeomorphism fixed-point property for both spaces.
+
+To see the difference for general maps, on the cubical space
+for $V$ set $s=x_4x_6$ and $t=x_8$. These give a point of the
+square boundary, since $8$ is adjacent to neither $4$ nor $6$.
+Realise the quarter turn by setting
+\[
+ y_4=y_9=t,\qquad y_8=-s,\qquad y_i=1\quad(i\notin\{4,8,9\}).
+\]
+This stays in the cubical space, since $4$ and $9$ are adjacent.
+The character $\mathtt{0011}$ gives $g_4g_6g_8=1$ for $g\in G$,
+so $s,t$ change by a common sign. The corresponding simultaneous
+change of signs at $4,8,9$ lies in $G$, as their labels sum to zero.
+The map descends. A fixed orbit would give $(t,-s)=\pm(s,t)$,
+impossible on the boundary of the square.
+
+\section{A question about homogeneous complexes}
 
 A top-dimensional open cell in a nonempty finite complex gives a Euclidean
 chart. Homogeneity carries that chart to every point. We must therefore
@@ -85,18 +237,7 @@ no fixed points would dispose only of the cases requiring FPP.
 The translations available on topological groups need a multiplication
 which homogeneity alone does not supply.
 
-\paragraph{Rational acyclicity and asphericity.}
-Can a homogeneous compact connected CW-complex with at least two
-points be both rationally acyclic and aspherical? Here there is no
-condition on $\chi$ in the question. Rational acyclicity forces $\chi=1$
-and the fixed-point property. Vanishing first integral homology would
-contradict the top homology obstruction for compact manifolds. Thus the
-first integral homology is finite and nonzero. Asphericity forces the
-fundamental group to be torsion-free, so it must be infinite and
-nonabelian. In fact these requirements select a single surviving profile,
-\[
-  \texttt{0000110\,010001\,001011}.
-\]
-Neither question presumes that the answer is unknown in the literature.
+This formulation makes no assumption about the status of the
+question in the literature.
 
 \input{generated/frontier_triage}

@@ -863,3 +863,99 @@ case, choose a homeomorphism carrying one of two distinct points to the
 other. By total separation and continuity, we can shrink a clopen
 neighbourhood of the first point until it misses its image. Exchange
 these clopen sets by the given map and its inverse, fixing the rest.
+
+\subsection*{Removing local connectedness for homogeneous spaces}
+
+\begin{theorem}\label{thm:polish-homogeneous-line}
+A homogeneous contractible Polish space of dimension at most one
+embeds in $\R$. More generally, a nondegenerate homogeneous
+contractible Polish space containing no circle is homeomorphic to $\R$.
+\end{theorem}
+
+\begin{proof}
+As in \Cref{thm:polish-arc-dimension}, the circle extension argument
+excludes circles under the dimension hypothesis. A singleton embeds,
+so assume there are at least two points and no circle. Any path
+between distinct points contains an arc between them and this arc
+is unique, since two different arcs would contain a circle. Write
+$[x,y]$ for this arc, taking $[x,x]=\{x\}$. Concatenation of paths
+gives $[x,z]\subseteq[x,y]\cup[y,z]$.
+
+\emph{Detecting intersection with an open set.}
+Choose a contraction. Following one track to the common endpoint
+and then a second track backwards gives a path from $x$ to $y$
+varying continuously with $(x,y)$. Its image $K(x,y)$ contains
+$[x,y]$ and is locally path connected. Indeed, the parametrisation
+$f\colon I\to K(x,y)$ is a quotient map by compactness. For an open
+$O\subseteq K(x,y)$, the inverse image of a path component of $O$
+is a union of path components of $f^{-1}(O)$, each open in $I$.
+Thus every connected subset of $K(x,y)$ containing $x,y$ contains
+$[x,y]$. If it missed a point $p$ strictly between the endpoints,
+the component of $K(x,y)\setminus\{p\}$ containing the endpoints
+would supply another arc.
+
+If $[x,y]$ hits an open set $U$, nearby arcs also hit $U$. This is
+immediate at an endpoint in $U$. Otherwise $x,y$ are in different
+components of $K(x,y)\setminus U$, so this compact set splits into
+two compact parts separating them. Choose disjoint open neighbourhoods
+of the two parts. By compactness of the parameter interval, all nearby
+path images lie in the union of these neighbourhoods and $U$, with
+their endpoints still on opposite sides. The corresponding arcs must
+therefore meet $U$.
+
+\emph{Limiting sets.} Put
+\[
+ D(x)=\bigcap_{W\ni x}\overline{\bigcup_{y\in W}[x,y]},
+\]
+where $W$ ranges over open neighbourhoods. Every open set containing
+$D(x)$ contains $[x,y]$ for all sufficiently near $y$. Otherwise
+take $y_n\to x$ with a point of each $[x,y_n]$ outside that open
+set. Each such point occurs on the indicated path. Pass to a
+subsequence of the corresponding parameters converging in $[0,1]$.
+Continuity gives a limit outside the open set, necessarily in $D(x)$.
+
+We next show that $D(x)$ lies in an arc starting at $x$, possibly
+a singleton. Fix $o$. For each basic open $U$, the set of $p$ for
+which $[p,o]$ meets $U$ is open by the preceding argument. By
+the Baire theorem choose $p$ off all these boundaries for a countable
+base. If $z\notin[p,o]$, some basic neighbourhood of $z$ misses
+$[p,o]$ and hence also $[y,o]$ for all $y$ close to $p$. It then
+misses $[p,y]$, proving $D(p)\subseteq[p,o]$. Homeomorphisms
+preserve this definition, so homogeneity gives the assertion at $x$.
+We can end the arc at the last point of $D(x)$ on it, since $D(x)$
+is closed and contains $x$.
+
+If $z\in D(x)$ and $t\in[x,z]$, then $z\in D(t)$. Indeed, for
+neighbourhoods $U$ of $t$ and $V$ of $z$, all arcs from near $x$ to
+near $z$ meet $U$. Choose $y$ near $x$ and $w\in[x,y]\cap V$
+sufficiently near $z$. One of $a=x,y$ satisfies $w\in[t,a]$.
+Choose $s\in[a,w]\cap U$. Then $w\in[t,s]\cap V$, as required.
+Consequently if $u\in D(z)$ then $[x,z]$ and $[z,u]$ meet only
+at $z$. Otherwise take $t$ strictly between another point of their
+intersection and $z$. The preceding argument puts both $z$ and $u$
+in $D(t)$. A single arc starting at $t$ cannot contain both,
+since $t$ lies strictly between them.
+
+\emph{Recovering local path connectedness.}
+If $D(x)=\{x\}$ anywhere, this holds everywhere by homogeneity.
+The small arcs above then give path connected neighbourhoods at
+every scale by taking their union at a common endpoint.
+
+Otherwise choose $p$ and $z\in D(p)$ with $D(p)\subseteq[p,z]$,
+then $x\in D(z)\setminus\{z\}$ and $q\in D(x)\setminus\{x\}$.
+The intersection property just proved shows that $x\notin[p,z]$
+and $x\notin D(q)$. It also gives $x\in[z,q]$, hence
+$x\in[p,q]$. Since $x$ belongs to neither $D(p)$ nor $D(q)$,
+there are neighbourhoods of $p,q$ such that $[p,a]$ and $[q,b]$
+miss $x$ for any $a,b$ in the respective neighbourhoods.
+Thus $[a,b]$ contains $x$. Transporting these two neighbourhoods by
+homeomorphisms, we find that arcs with endpoints in a fixed countable
+dense set cover $X$. They are closed, so one has nonempty interior.
+There an interval supplies a basis of path connected neighbourhoods.
+Homogeneity again gives local path connectedness everywhere.
+
+A point strictly between the endpoints of an arc is now a cut point,
+since otherwise its open complement would be path connected and
+supply another arc with the same endpoints. The cut point theorem in
+\Cref{sec:polish-homogeneous-cuts} identifies $X$ with $\R$.
+\end{proof}

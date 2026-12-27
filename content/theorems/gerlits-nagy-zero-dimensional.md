@@ -1,7 +1,14 @@
 ---
 name: The γ-property and Boolean pointwise convergence
-kind: general
-concerns: {properties: [zero-dimensional, metrizable, frechet-urysohn]}
+kind: transfer
+operator: pointwise-function-space
+clauses:
+  - [~arg1.zero-dimensional, ~arg2.metrizable, ~result.frechet-urysohn, arg1.gamma-space, arg2.subsingleton]
+  - [~arg1.zero-dimensional, ~arg2.metrizable, ~arg1.gamma-space, result.frechet-urysohn, arg2.subsingleton]
+lean_proof: >-
+  ⟨TopologyByExample.PointwiseFunctionSpace.gamma_or_subsingleton,
+   fun _ _ h ↦ Or.inl (TopologyByExample.PointwiseFunctionSpace.frechet_of_gerlitsNagy
+   (TopologyByExample.SelectionPrinciples.selectionS1_of_omegaGamma h))⟩
 status: lean
 lean: TopologyByExample.PointwiseFunctionSpace.frechet_iff_gerlitsNagy_of_zeroDimensional
 ---

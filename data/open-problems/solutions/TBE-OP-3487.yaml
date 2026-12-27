@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3487
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevSelections.op3487
+notes: >-
+  Translate by the approximate selection. Successive approximants
+  stay strictly inside the lower semicontinuous field of balls.
+  The preceding approximant handles a neighborhood of the full fibres.
+  On the closed remainder, relative compactness gives point-finite
+  inverse covers, with labels contracted toward zero. Collectionwise
+  normality glues the choices. The limit satisfies the non-strict
+  radius bound.
