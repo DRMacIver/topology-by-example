@@ -179,9 +179,14 @@ Secondary-source disagreement settled: the space **is** locally compact and comp
 indeed zero-dimensional, as the paper's abstract says. The non-completely-regular space in the paper's closing
 Remark (Jones's construction applied to this space) is a different space.
 
-## Possible follow-ups (not done)
+## Follow-ups
 
-- Paper's property (5): the map ω₁ × ℕ → X, (α, i) ↦ pt α i, is an open embedding (cheap).
-- Locally countable and cardinality ℵ₁ (cheap; not needed for the grid).
-- The nonexplicit Lemma (two-point compactification of a countable zero-dimensional space) is not formalised;
-  our explicit choice via the coherent sequence replaces it.
+- [The ordinary columns](../../deferred-proofs/vaughan-columns.md) are open and dense.
+  `VaughanSpace.isOpenEmbedding_columns` proves property (5).
+- `VaughanSpace.exists_countable_compact_open_nhds` gives local countability and
+  `Cardinals.Standard.mk_vaughan` gives cardinality ℵ₁.
+- [The general lemma](../../deferred-proofs/two-point-extension.md) gives a compact extension
+  and characterises when it can be dense. In this construction `VaughanSpace.two_point_stage`
+  proves that the earlier stage is dense in the compact space at every limit column.
+
+This follow-up was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

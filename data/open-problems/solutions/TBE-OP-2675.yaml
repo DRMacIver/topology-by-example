@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2675
+resolution: proved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.determiningCover2675
+points: 60
+notes: >-
+  In a regular T₁ space with a point-countable determining cover by
+  first-countable subspaces each point is Gδ. Shrinking neighbourhoods
+  at a point x and deleting increasingly many cover members through x
+  would contradict Michael's A-space condition unless finitely many
+  such members cover a neighbourhood. Indeed a union of closed
+  selections could have no missing limit other than x, yet on members
+  through x its trace is relatively closed. The finite local covers
+  imply first countability. Thus a Hausdorff group as in the question
+  is metrizable by the Birkhoff–Kakutani theorem.

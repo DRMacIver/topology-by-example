@@ -5815,6 +5815,7 @@ public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NetworkExtensions
 public import TopologyByExample.Theorems.NetworkKernels
 public import TopologyByExample.Theorems.NetworkMultiplicity
+public import TopologyByExample.Theorems.NetworkSize
 public import TopologyByExample.Theorems.CompactTransversal
 public import TopologyByExample.Theorems.FibreRecognition
 public import TopologyByExample.Theorems.QuotientLifts
@@ -6889,3 +6890,8 @@ public import TopologyByExample.Spaces.LinkedTracksSequences
 public import TopologyByExample.Spaces.LinkedTracksSigns
 public import TopologyByExample.Spaces.LinkedTracks
 public import TopologyByExample.Spaces.SignLimitTracks
+public import TopologyByExample.Spaces.MadLimitAlmostDiscrete
+public import TopologyByExample.Spaces.RationalKTopologyGames
+public import TopologyByExample.Spaces.UltrafilterSelection
+public import TopologyByExample.Theorems.HittingFilter
+public import TopologyByExample.Spaces.HittingFilterSpace

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2262
+resolution: disproved
+points: 60
+date: "2026-12-27"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FibrePatchSolution.op2262
+notes: >-
+  A ZFC counterexample to the regular G-delta diagonal implication.
+  The closed sample over Roy's upper lattice is Tychonoff, first
+  countable, locally compact and separable. Its two continuous
+  coordinates give a regular G-delta diagonal. Paired selections
+  give countable extent in the space and in its square. A separable
+  metrizable compression would restrict on some full fibre to a
+  continuous injection of the countable connected label space.
+  This rules out submetrizability and refutes both TBE-OP-1842
+  and TBE-OP-2262.

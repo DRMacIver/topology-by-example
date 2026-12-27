@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1168
+resolution: literature_resolution
+date: "2026-12-27"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.RecentProgress2.not_compactMaltsevRetractOfCompactGroup
+side: disproved
+points: 60
+notes: >-
+  The quotient Orbit 7 carries a continuous Mal'tsev operation.
+  A compact group retraction would yield a scalar-equivariant
+  map to the quaternion sphere, contradicted by the unitary
+  frame obstruction. Peter Flor's review Zbl 0893.22002 reports
+  the negative resolution by R. Cauty in 1998. It says that
+  for each prime p ≥ 7 there are finite simply connected CW-complexes
+  which are Mal'tsev spaces and not retracts of compact groups, and
+  calls the proofs very sketchy. The review was checked. The paper
+  itself was unavailable. The present argument uses a different construction.

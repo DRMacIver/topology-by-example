@@ -1,0 +1,24 @@
+problem_id: TBE-OP-3048
+resolution: disproved
+side: disproved
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitPowers.op3048
+points: 60
+notes: >-
+  Arhangel'skii and van Mill, Topological Homogeneity, Recent
+  Progress in General Topology III, Problem 15.7, ask under CH
+  whether compact spaces with CDH square have countable weight.
+  The catalogue drops CH. The split Cantor compactum of
+  Hernández-Gutiérrez, Hrušák and van Mill, Fundamenta Mathematicae
+  226 (2014), Section 5, has a realization of weight aleph one
+  whose square is countable dense homogeneous in ZFC. This refutes
+  both versions. Close countably many projected bases under
+  replacement of finite prefixes. The λ′ condition lets us protect
+  all split cuts in countably many stages of a back-and-forth
+  construction. Homeomorphisms and their inverses stabilize on
+  every protected test, producing matches on all countable powers.
+  The construction extends the single-factor argument from TBE-OP-0149.
