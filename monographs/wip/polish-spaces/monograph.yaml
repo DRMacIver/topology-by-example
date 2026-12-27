@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Polish Spaces
 subtitle: A Work-in-Progress Partial Classification of Thirty-One Properties of Polish Spaces
-version: "0.28.0"
-date: "2026-12-22"
+version: "0.29.0"
+date: "2026-12-27"
 slice: polish-spaces
 summary: >-
   An unnumbered work-in-progress monograph classifying thirty-one connectedness,
