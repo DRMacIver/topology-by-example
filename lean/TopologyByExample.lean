@@ -89,6 +89,7 @@ public import TopologyByExample.Cardinals.DiagonalFamilies
 public import TopologyByExample.Cardinals.DiagonalPowers
 public import TopologyByExample.Cardinals.DiagonalProducts
 public import TopologyByExample.Cardinals.DiagonalSums
+public import TopologyByExample.Cardinals.DiscreteCovers
 public import TopologyByExample.Cardinals.DiscreteQuotients
 public import TopologyByExample.Cardinals.FaceDisc
 public import TopologyByExample.Cardinals.Finite
@@ -1449,6 +1450,7 @@ public import TopologyByExample.Operators.CocountableExtension
 public import TopologyByExample.Operators.CocountableExtensionGames
 public import TopologyByExample.Operators.CocountableGamma
 public import TopologyByExample.Operators.CocountableHurewicz
+public import TopologyByExample.Operators.CocountablePointRestrictions
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CocountableRefinementBaire
 public import TopologyByExample.Operators.CocountableRefinementChains
@@ -1544,10 +1546,12 @@ public import TopologyByExample.Operators.LindelofLeaves
 public import TopologyByExample.Operators.LindelofPrivate
 public import TopologyByExample.Operators.LindelofShared
 public import TopologyByExample.Operators.LocallyCountableTransfers
+public import TopologyByExample.Operators.LocallyFinitePiCylinders
 public import TopologyByExample.Operators.LocallyFinitePiExtensions
 public import TopologyByExample.Operators.LocallyFinitePiFibres
 public import TopologyByExample.Operators.LocallyFinitePiPower
 public import TopologyByExample.Operators.LocallyFinitePiProducts
+public import TopologyByExample.Operators.LocallyFinitePiProjection
 public import TopologyByExample.Operators.MarkedPrivate
 public import TopologyByExample.Operators.NowhereDenseRefinement
 public import TopologyByExample.Operators.NowhereDenseRefinementCardinals
@@ -1570,6 +1574,7 @@ public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.PrivateCocountableExtensionCountableType
 public import TopologyByExample.Operators.PrivateCocountableExtensionNormal
+public import TopologyByExample.Operators.PrivatePiBase
 public import TopologyByExample.Operators.PrivateSequenceDensity
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
@@ -1613,6 +1618,7 @@ public import TopologyByExample.Operators.SumPreconnected
 public import TopologyByExample.Operators.SumRetractProperties
 public import TopologyByExample.Operators.SumWellBased
 public import TopologyByExample.Operators.TiltedKnasterBouquet
+public import TopologyByExample.Operators.TwoPoleDensity
 public import TopologyByExample.Operators.TwoPoleTransfers
 public import TopologyByExample.Operators.UniformAttachment
 public import TopologyByExample.Operators.VolterraCocountable
@@ -2005,6 +2011,7 @@ public import TopologyByExample.Theorems.CountableClopenProducts
 public import TopologyByExample.Theorems.CountableClopenTests
 public import TopologyByExample.Theorems.CountableCompactSubsets
 public import TopologyByExample.Theorems.CountableNetworkProducts
+public import TopologyByExample.Theorems.CountableParacompactnessFrontiers
 public import TopologyByExample.Theorems.CountableProductCompactness
 public import TopologyByExample.Theorems.CountableTopologySelections
 public import TopologyByExample.Theorems.CountableTypeAt
@@ -2047,11 +2054,13 @@ public import TopologyByExample.Theorems.DiagonalPowers
 public import TopologyByExample.Theorems.DiscreteCovers
 public import TopologyByExample.Theorems.DiscreteCoversCategory
 public import TopologyByExample.Theorems.DiscreteCoversComplete
+public import TopologyByExample.Theorems.DiscreteCoversNetwork
 public import TopologyByExample.Theorems.DiscreteCoversPerfect
 public import TopologyByExample.Theorems.DiscreteCoversPower
 public import TopologyByExample.Theorems.DiscreteCoversProd
 public import TopologyByExample.Theorems.DiscreteCoversSize
 public import TopologyByExample.Theorems.DiscreteCoversSum
+public import TopologyByExample.Theorems.DiscreteCoversUnions
 public import TopologyByExample.Theorems.DiscreteFamilyExpansions
 public import TopologyByExample.Theorems.EverySubsetGDelta
 public import TopologyByExample.Theorems.EverySubsetGDeltaCompact
@@ -2593,6 +2602,7 @@ public import TopologyByExample.Theorems.ProductiveMichael
 public import TopologyByExample.Theorems.ProjectiveCompactClosure
 public import TopologyByExample.Theorems.ProjectiveLindelofQuotient
 public import TopologyByExample.Theorems.ProjectiveScattered
+public import TopologyByExample.Theorems.QDeltaProducts
 public import TopologyByExample.Theorems.RealBernstein
 public import TopologyByExample.Theorems.RegularDiagonal
 public import TopologyByExample.Theorems.RegularDiagonalCriteria
@@ -2611,6 +2621,7 @@ public import TopologyByExample.Theorems.StarCoverMultiplicity
 public import TopologyByExample.Theorems.StarCoverUltra
 public import TopologyByExample.Theorems.StrategicAlster
 public import TopologyByExample.Theorems.StrategicGDelta
+public import TopologyByExample.Theorems.SubmaximalHomology
 public import TopologyByExample.Theorems.SuperconnectedCriteria
 public import TopologyByExample.Theorems.SupportHomotopy
 public import TopologyByExample.Spaces.FiniteT0Wave2
@@ -5171,6 +5182,7 @@ public import TopologyByExample.Theorems.FibredHomeomorphismGroups
 public import TopologyByExample.Theorems.TwoShrinkings
 public import TopologyByExample.Theorems.UltraconnectedSelection
 public import TopologyByExample.Theorems.UltranormalClosedSum
+public import TopologyByExample.Theorems.UltranormalQCovers
 public import TopologyByExample.Theorems.UniformBridgeSize
 public import TopologyByExample.Theorems.UniformUltrafilterDoubledExtra
 public import TopologyByExample.Theorems.UniformConeReflections

@@ -363,6 +363,8 @@ RULES = (
     Rule("kNetworkWeight", "lindelofDegree", "kNetworkWeight_le_of_k1_locallyCountableKNetwork",
          ("k1-hausdorff", "locally-countable-k-network")),
     Rule("size", "card", "mk_le_card"),
+    Rule("card", "spread", "card_le_spread_of_sigmaDiscrete", "sigma-discrete"),
+    Rule("card", "extent", "card_le_extent_of_sigmaClosedDiscrete", "sigma-closed-discrete"),
     Rule("card", "cellularity", "card_le_cellularity_of_discrete", "discrete"),
     Rule("card", "extent", "card_le_extent_of_discrete", "discrete"),
     Rule("c", "extent", "continuum_le_extent_of_exists_closed_discrete", "closed-discrete-continuum"),

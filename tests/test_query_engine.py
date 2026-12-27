@@ -892,6 +892,13 @@ def test_closure_point_queries(real_kb_engine: QueryEngine) -> None:
         "forall(x, scattered(x) & compact-bounded(x) -> functionally-countable(x))",
         "forall(x, completely-baire(x) & t-d(x) & locally-countable(x) -> scattered(x))",
         "forall(x, sigma-closed-discrete(x) -> gdelta-diagonal(x))",
+        "forall(x, submaximal(x) -> torsion-free-homology(x))",
+        "forall(x, sigma-discrete(x) -> s(x) = max(aleph0, |x|))",
+        "forall(x, sigma-closed-discrete(x) -> e(x) = max(aleph0, |x|))",
+        "forall(x, y, every-subset-gdelta(x) & sigma-closed-discrete(y) -> every-subset-gdelta(x * y))",
+        "forall(x, y, delta-set-space(x) & sigma-closed-discrete(y) -> delta-set-space(x * y))",
+        "forall(x, y, sigma-locally-finite-pi-base(x * y) & weakly-locally-compact(y) & |y| > 0"
+        " -> sigma-locally-finite-pi-base(x))",
         "forall(x, sigma-discrete(countable-power(x)) -> subsingleton(x))",
         "forall(x, y, sigma-discrete(x) & sigma-discrete(y) -> sigma-discrete(x * y))",
         "forall(x, y, completely-baire(x) & completely-baire(y) -> completely-baire(x + y))",
