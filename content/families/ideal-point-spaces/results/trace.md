@@ -12,8 +12,6 @@ $$
 A\in\mathcal I\quad\Longleftrightarrow\quad f[A]\in\mathcal J
 \qquad(A\subseteq D).
 $$
-In particular, a bijection identifying the two ideals induces a
-homeomorphism.
 
 ## Proof
 
@@ -25,3 +23,6 @@ $B\in\mathcal J$, then $f[f^{-1}(B)]\subseteq B$ gives continuity.
 A closed set of labels maps to a closed set by the forward implication.
 Every set containing the extra point is closed, so the extension is
 a continuous closed injection. $\blacksquare$
+
+In particular, a bijection identifying the two ideals induces a
+homeomorphism.

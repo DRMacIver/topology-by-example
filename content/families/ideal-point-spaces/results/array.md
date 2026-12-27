@@ -15,7 +15,8 @@ $A_n$ in a finite set is small.
 Use the [marked labels](marks.md) and put $E_j=\{t_i:i<j\}$.
 If all but finitely many of a set of labels have support containing
 $E_j$ for each fixed $j$, that set is sparse at every admitted
-label $b$. Indeed, some $t_i$ is missing from the support of $b$.
+label $b$. Indeed, some $t_i$ is missing from the support of $b$, since the
+sequence $(t_i)$ eventually avoids every small set.
 Requiring zero at that coordinate excludes all but finitely many
 of the given labels.
 

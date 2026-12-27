@@ -1,7 +1,12 @@
 # Removing a set of infinite weight
 
 This is an informal extension of [infinite removal](two-core-infinite-removal.md).
-It has not been formalized in Lean. A candidate is a nontrivial Polish
+The connected deletion for any Fσ P-ideal, including the finite-weight
+case, is formalized in `Theorems/WeightedRemoval` by the argument in the
+[proof guide](../../deferred-proofs/positive-deletions.md). Retaining a
+candidate, allowing the surviving subcandidate to vary, and the
+simultaneous version for countably many spaces have not been formalized.
+A candidate is a nontrivial Polish
 biconnected space without a dispersion point.
 
 Let $A$ be a countably infinite subset of a candidate $X$. Give

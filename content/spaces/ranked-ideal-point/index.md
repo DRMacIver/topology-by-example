@@ -23,8 +23,8 @@ Take the admitted labels $D$ of the
 [ranked support ideal](../ranked-ideal/index.md).
 For the [ideal point construction](../../families/ideal-point-spaces/index.md),
 let a subset of $D$ be small if it is contained in an admitted
-support. Thus $D$ is discrete and we adjoin a point $p$ whose
-neighbourhoods omit just such sets.
+support. Thus $D$ is discrete, and the neighbourhoods of the added point $p$
+are the sets containing $p$ that omit just such sets.
 
 ## Description
 
