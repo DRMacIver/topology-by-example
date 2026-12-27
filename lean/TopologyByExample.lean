@@ -2377,6 +2377,7 @@ public import TopologyByExample.Spaces.Mandelbrot.Retractions
 public import TopologyByExample.Spaces.Mandelbrot.Separators
 public import TopologyByExample.Spaces.Mandelbrot.SmallComponents
 public import TopologyByExample.Spaces.Mandelbrot.SmallLoops
+public import TopologyByExample.Spaces.Mandelbrot.CountableParameters
 public import TopologyByExample.Spaces.Mandelbrot.BoundaryDensity
 public import TopologyByExample.Spaces.Mandelbrot.GraphSpaces
 public import TopologyByExample.Spaces.Mandelbrot.JuliaDensePaths
@@ -5922,6 +5923,14 @@ public import TopologyByExample.Theorems.BoundedFunctionRFactorizable
 public import TopologyByExample.Spaces.FilledQuadraticJuliaSets
 public import TopologyByExample.Spaces.QuadraticJuliaSets
 public import TopologyByExample.Theorems.ComplexDynamics.JuliaSections
+public import TopologyByExample.Spaces.CantorFanCylinder
+public import TopologyByExample.Spaces.QuadraticJuliaStrip
+public import TopologyByExample.Theorems.ComplexDynamics.RealQuadraticBranches
+public import TopologyByExample.Theorems.CylinderComparison
+public import TopologyByExample.Theorems.CylinderNoncuts
+public import TopologyByExample.Theorems.FirstIntervalFixed
+public import TopologyByExample.Theorems.QuotientCharts
+public import TopologyByExample.Theorems.SmallBackwardOrbits
 public import TopologyByExample.Theorems.AttractingBasins
 public import TopologyByExample.Theorems.AttractingLimits
 public import TopologyByExample.Theorems.AttractingOrbits

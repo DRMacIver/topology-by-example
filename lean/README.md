@@ -178,6 +178,21 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   uses both results to exhibit dense path components.
   [JuliaSelectionObstruction](TopologyByExample/Theorems/ComplexDynamics/JuliaSelectionObstruction.lean)
   rules out continuous selections over large parameter circles.
+* [MappingCylinder](TopologyByExample/Theorems/MappingCylinder.lean)
+  gives a deformation fixing the base. For totally disconnected labels
+  [CylinderFixedPoints](TopologyByExample/Theorems/CylinderFixedPoints.lean)
+  transfers the fixed point property in both directions. Applications include
+  [Cantor cube cones](TopologyByExample/Spaces/CantorFanCylinder.lean)
+  and the [real Julia strip](TopologyByExample/Spaces/QuadraticJuliaStrip.lean).
+  [CylinderPaths](TopologyByExample/Theorems/CylinderPaths.lean)
+  and [CylinderNoncuts](TopologyByExample/Theorems/CylinderNoncuts.lean)
+  distinguish the effects of puncturing the strip on connectedness and
+  path connectedness.
+* [CountablePerfectClosure](TopologyByExample/Theorems/CountablePerfectClosure.lean)
+  identifies copies of the rationals among
+  [parameters](TopologyByExample/Spaces/Mandelbrot/CountableParameters.lean),
+  [backward orbits](TopologyByExample/Theorems/ComplexDynamics/JuliaBackwardTopology.lean)
+  and [cut points](TopologyByExample/Theorems/ComplexDynamics/RealJuliaStripCutLocus.lean).
 
 ### Partition topologies
 
