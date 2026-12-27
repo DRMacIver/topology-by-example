@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1719
+resolution: consistent
+side: consistent_not
+date: '2026-12-27'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.rankedP1719
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The sparse family of ranked supports with countable coordinate tests
+  gives a regular T₁ P-space of Lindelöf degree continuum in ZFC.
+  Every closed discrete set has size at most continuum, and the set of
+  its chosen representatives is again an admissible support. Requiring
+  absence of a point's own representative gives a neighbourhood assignment
+  with no closed discrete kernel. Under CH this answers the regular variant
+  following Martínez’s Question 1
+  negatively, earning a half award. The proof leaves the universal
+  implication in the absence of CH unresolved.
